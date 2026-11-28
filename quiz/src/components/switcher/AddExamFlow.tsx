@@ -5,7 +5,7 @@
 
 import { useId, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Calendar, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Calendar, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
@@ -57,6 +57,21 @@ export function useAddExam() {
   }
 }
 
+/** Close, at the end of a screen's top row: the way out of the flow at any step. */
+function CloseButton({ onClose }: { onClose: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClose}
+      aria-label="Close"
+      data-testid="add-exam-close"
+      className={cn('-mr-3 ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full', FOCUS_RING)}
+    >
+      <X className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
+    </button>
+  )
+}
+
 // ── When is your exam? ───────────────────────────────────────────────────────
 
 type DateChoice = { kind: 'sitting'; id: string } | { kind: 'other' } | { kind: 'unsure' }
@@ -67,9 +82,11 @@ const OPTION = cn(
 )
 
 export function ExamDateStep({
-  exam, current, mode, onBack, onConfirm, error,
+  exam, current, mode, onBack, onClose, onConfirm, error,
 }: {
   exam: ExamChoice
+  /** Closes the popup the step is drawn in. */
+  onClose?: () => void
   /** The reader's date so far, when changing it. */
   current?: string | null
   mode: 'add' | 'edit'
@@ -119,6 +136,7 @@ export function ExamDateStep({
         )}
         <ExamLogo examKey={exam.key} size="md" />
         <span className="truncate text-[17px] font-semibold">{exam.name}</span>
+        {onClose && <CloseButton onClose={onClose} />}
       </div>
 
       <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">When is your exam?</h2>
@@ -270,9 +288,11 @@ function DevelopmentFold({ section, alone, onLeave }: { section: AddExamSection;
 }
 
 export function AddExamList({
-  onPick, onBack, onLeave, titleId,
+  onPick, onBack, onClose, onLeave, titleId,
 }: {
   onPick: (exam: ExamChoice) => void
+  /** Closes the popup the list is drawn in. */
+  onClose?: () => void
   /** Back to the reader's exams, when the list was opened from them. */
   onBack?: () => void
   /** Called when a row leaves for a study guide, so a sheet can close. */
@@ -301,6 +321,7 @@ export function AddExamList({
           </button>
         )}
         <h2 id={titleId} className="text-[22px] font-bold leading-tight">Add an exam</h2>
+        {onClose && <CloseButton onClose={onClose} />}
       </div>
 
       <div role="group" aria-label="Society" className="grid grid-cols-3 gap-1 rounded-3xl border border-border p-1">
@@ -354,11 +375,12 @@ export function AddExamList({
  * Practice passes its own address, so an exam added there opens its quiz setup.
  */
 export function AddExamFlow({
-  initial = null, onBack, onDone, onLeave, titleId, to = '/dashboard',
+  initial = null, onBack, onClose, onDone, onLeave, titleId, to = '/dashboard',
 }: {
   initial?: ExamChoice | null
   to?: string
   onBack?: () => void
+  onClose?: () => void
   onDone?: () => void
   onLeave?: () => void
   titleId?: string
@@ -369,7 +391,7 @@ export function AddExamFlow({
   const [error, setError] = useState<string | null>(null)
 
   if (!picked) {
-    return <AddExamList onPick={exam => { setError(null); setPicked(exam) }} onBack={onBack} onLeave={onLeave} titleId={titleId} />
+    return <AddExamList onPick={exam => { setError(null); setPicked(exam) }} onBack={onBack} onClose={onClose} onLeave={onLeave} titleId={titleId} />
   }
   return (
     <ExamDateStep
@@ -377,6 +399,7 @@ export function AddExamFlow({
       mode="add"
       error={error}
       onBack={initial ? onBack : () => setPicked(null)}
+      onClose={onClose}
       onConfirm={async date => {
         if (!await addExam(picked, date)) {
           setError(`${picked.name} wasn't added. Check your connection and try again.`)

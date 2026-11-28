@@ -246,7 +246,7 @@ test.describe('learn', () => {
     // The rest is behind "N more"; the objective ends in the page's one filled button.
     await general.getByRole('button', { name: /^\d+ more$/ }).click()
     await expect(general.getByRole('link', { name: 'Bayes Theorem, New' })).toBeVisible()
-    await expect(general.getByRole('link', { name: 'Practice General Probability' }))
+    await expect(general.getByRole('link', { name: 'Practice', exact: true }))
       .toHaveAttribute('href', /^\/quiz\?exam=Probability&.*concepts=.*&count=10$/, { timeout: 30_000 })
     await expect(page.getByTestId('practice-button')).toHaveCount(1)
 

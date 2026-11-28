@@ -1,6 +1,5 @@
 // The filled Practice button (docs/redesign-spec.md §7): "Practice" at
-// the foot of a concept, "Practice <objective>" at the end of an opened
-// objective. A link, so it can be opened in a new tab like any other. Given
+// the foot of a concept and at the end of an opened objective. A link, so it can be opened in a new tab like any other. Given
 // a `concept`, a plain click opens the concept's questions over the page
 // (components/practice/PracticeOverlay.tsx) instead of going to the search.
 

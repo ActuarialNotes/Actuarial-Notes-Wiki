@@ -2,7 +2,7 @@
 // with its name, the reader's percentage and its share of the exam. Folded, it
 // shows its concepts as level squares; opened, the syllabus's own sentences,
 // each with the concepts it names as pills, ending in the page's one filled
-// button, "Practice <objective>".
+// button, Practice.
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { ChevronDown, ChevronUp } from 'lucide-react'
@@ -173,7 +173,7 @@ export function ObjectiveCard({
       </button>
 
       {mounted && (
-        <div className="reveal" data-leaving={leaving || undefined} {...(leaving ? { inert: '' } : {})}>
+        <div className="reveal min-w-0" data-leaving={leaving || undefined} {...(leaving ? { inert: '' } : {})}>
         <div className="flex flex-col gap-[18px] pt-[18px]">
           <div className="flex flex-col gap-4 border-t border-border">
             {objective.lines.slice(0, shown).map((line, i) => (

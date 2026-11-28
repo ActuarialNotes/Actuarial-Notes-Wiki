@@ -141,7 +141,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `/search?tab=questions&concept=…` is still what a new tab gets): the reader ticks the ones to
   practise, or steps a count (3 to start, `PRACTICE_DEFAULT`) drawn at random (`practiceCount` / `drawIds` / `pickedIds` in `lib/oneSearch.ts`). **An exam's title is text too and opens no menu**: the exam page
   (`pages/wiki/WikiExam.tsx`) prints the syllabus bar in its header, starts a quiz from an
-  opened objective's **Practice <objective>**, and keeps Fact Check as a row at its foot. A
+  opened objective's **Practice**, and keeps Fact Check as a row at its foot. A
   surface adds only rows about *itself* (a card's Study and Remove) through `leading` /
   `trailing`. The menu always portals to the body and is placed by `lib/menuPlacement.ts`, so
   no host's stacking context or viewport edge can clip it.
@@ -462,7 +462,7 @@ before touching that area**:
   — the page's markdown read into objectives, their lines and each line's concepts as pills, a
   concept once per objective under the first line that names it, the set `parseExamSyllabus`
   counts (`examPage.test.ts` holds every exam page to it) — with `components/learn/ObjectiveCard.tsx`
-  (one open at a time, ending in **Practice <objective>**), the labelled **Official syllabus**
+  (one open at a time, ending in **Practice**), the labelled **Official syllabus**
   and **Dates and fees** buttons (the sitting picker is in that panel), and foot rows for
   Readings (the Source Material shelf), the page's notes and Fact Check. **A pill opens the
   concept in the concept popup**, over the exam page, never by navigating; the open concept's

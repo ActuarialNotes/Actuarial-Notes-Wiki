@@ -273,6 +273,7 @@ def _find_tables(page) -> list[tuple[float, float, float, float, str]]:
                 rows = table.extract()
             except Exception:  # pragma: no cover
                 continue
+            rows = _cells_from_words(page, table, rows)
             # Cells come straight off the page, so they carry the same exotic
             # word gaps the prose does — and `TOTAL POINT VALUE` has to match
             # in a cell for `swallows_structure` to reject a page-as-table.
@@ -287,6 +288,47 @@ def _find_tables(page) -> list[tuple[float, float, float, float, str]]:
         if out:
             return out
     return []
+
+
+def _cells_from_words(page, table, rows: list[list[str | None]]) -> list[list[str | None]]:
+    """Each cell's text rebuilt from the page's words inside it.
+
+    `table.extract()` reads a cell glyph by glyph, which goes wrong on a text
+    layer that sets its word gaps by position rather than with a space: Exam
+    6U Spring 2017's exhibits came out as `Netlossreserve | 2450\n,` for
+    `Net loss reserve | 2,450`, the comma of every figure set on a line of its
+    own. The page's own word list keeps both the gaps and the order, so a cell
+    is the words whose box lies mostly inside it, in reading order. A cell the
+    words don't reach keeps what `extract()` gave.
+    """
+    try:
+        words = page.get_text("words")
+        table_rows = table.rows
+    except Exception:  # pragma: no cover - best-effort, as the finder is
+        return rows
+    out: list[list[str | None]] = []
+    for r, row in enumerate(rows):
+        cells = table_rows[r].cells if r < len(table_rows) else []
+        new_row: list[str | None] = []
+        for c, value in enumerate(row):
+            box = cells[c] if c < len(cells) else None
+            if value is None or box is None:
+                new_row.append(value)
+                continue
+            x0, y0, x1, y1 = box
+            inside = []
+            for w in words:
+                wx0, wy0, wx1, wy1 = w[:4]
+                area = max(0.0, wx1 - wx0) * max(0.0, wy1 - wy0)
+                ix = max(0.0, min(x1, wx1) - max(x0, wx0))
+                iy = max(0.0, min(y1, wy1) - max(y0, wy0))
+                if area and ix * iy > 0.5 * area:
+                    inside.append(w)
+            inside.sort(key=lambda w: (w[5], w[6], w[7]))
+            text = " ".join(w[4] for w in inside)
+            new_row.append(text if text.strip() else value)
+        out.append(new_row)
+    return out
 
 
 # The markers that carry a document's skeleton. A real CAS report page is full
@@ -584,12 +626,21 @@ LONE_BULLET_RE = re.compile(
 )
 
 
+# Word's second-level bullet is a plain `o` set in Courier New, so it reaches
+# the text layer as the letter itself, opening the line: `o OR the size of
+# deficiency` (Exam 6U Spring 2017). Read as prose it runs every sub-item of a
+# list onto one line; it becomes a nested item instead.
+SUB_BULLET_RE = re.compile(r"^\s*o\s+(?=\S)")
+SUB_ITEM = "  - "
+
+
 def merge_lone_bullets(lines: list[str]) -> list[str]:
     """Attach a bullet that sits on its own line to the text it introduces.
 
     Left alone, the bullet is just another line with no sentence-ending
     punctuation, so `reflow_block` folds it into its neighbour and then folds
-    the next item in too — a whole list collapses onto one line.
+    the next item in too — a whole list collapses onto one line. A
+    second-level `o` bullet becomes a nested item (`SUB_BULLET_RE`).
     """
     out: list[str] = []
     pending = False
@@ -600,6 +651,8 @@ def merge_lone_bullets(lines: list[str]) -> list[str]:
         if pending and line.strip():
             out.append(f"- {line.strip()}")
             pending = False
+        elif SUB_BULLET_RE.match(line):
+            out.append(SUB_ITEM + SUB_BULLET_RE.sub("", line).strip())
         else:
             out.append(line)
     return out
@@ -620,7 +673,8 @@ def reflow_block(text: str) -> str:
     text = DEHYPHEN_RE.sub(r"\1\2", COMPOUND_WRAP_RE.sub(r"\1", text))
     out: list[str] = []
     for raw in merge_lone_bullets(text.splitlines()):
-        line = raw.strip()
+        # A nested item keeps its indent; markdown nests it by that alone.
+        line = raw.rstrip() if raw.startswith(SUB_ITEM) else raw.strip()
         if not line:
             # A blank line inside a block is the PDF's own paragraph break —
             # the SOA FM booklet sets each question as one block, its
@@ -1691,6 +1745,9 @@ def soa_records(
     return records
 
 
+END_OF_EXAM_RE = re.compile(r"(?m)^[ \t]*END OF EXAMINATION[ \t]*$")
+
+
 def cas_records(
     exam: str,
     year: int,
@@ -1708,6 +1765,12 @@ def cas_records(
     """
     b_text, b_index = _joined(booklet_pages, furniture)
     r_text, r_index = _joined(report_pages, furniture)
+    # The booklet ends where it says it does. What follows `END OF EXAMINATION`
+    # (Exam 6U Spring 2017: a scanned point-value chart, OCR'd) is no question's,
+    # and the last question's span would otherwise run on through all of it.
+    end = END_OF_EXAM_RE.search(b_text)
+    if end:
+        b_text = b_text[: end.start()]
 
     numbered = {b.num: (b.start, b.end) for b in segment(b_text)} if b_text.strip() else {}
     suffix = ""
@@ -2607,6 +2670,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--questions", help="question booklet PDF")
     ap.add_argument("--solutions", help="solutions / examiner's report PDF")
     ap.add_argument("--pdf", help="one combined PDF (CAS booklet + report)")
+    ap.add_argument("--source", help="in place of --pdf: an id in scripts/question_sources.json "
+                                     "(fetched into the shared cache and held to its sha256)")
     ap.add_argument("--out", required=True, help="output directory")
     ap.add_argument("--year", type=int, help="sitting year (CAS)")
     ap.add_argument("--session", help="Spring | Fall (CAS)")
@@ -2624,6 +2689,12 @@ def main(argv: list[str] | None = None) -> int:
                          "instead of leaving them for vision")
     args = ap.parse_args(argv)
 
+    if args.source:
+        import question_sources  # the manifest; no address is typed twice
+        entry = question_sources.find(question_sources.load(), args.source)
+        if entry is None:
+            ap.error(f"--source {args.source!r} is not in scripts/question_sources.json")
+        args.pdf = str(question_sources.cached_path(entry))
     out = Path(args.out)
     (out / "pages").mkdir(parents=True, exist_ok=True)
     want_tables = not args.no_tables

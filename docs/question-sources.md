@@ -74,6 +74,18 @@ outlived the syllabus is `off_syllabus`, and one that moved carries `originally_
    catalogue's `bank`, `EXAM_LABEL_TO_ID`, `QUIZ_EXAMS`, `EXAM_BODIES`, the pace and practice
    exam shape (content-plan §3.1a lists them).
 
+**Status, 28 Nov:** 2 and 3 (for 6U) are built; 1 waits, since 6U needs no workbook reader.
+`python3 scripts/question_sources.py build` reads Appendices A to D into the manifest (354
+documents: CAS 37, SOA 227, CIA 36, AICT 48, IAI 6) and `hash` fetched every one of them; all
+354 answered, and each of the 28 file sizes the appendices print matched. It lists what it leaves out:
+the Fall 2011 paper (no link), the addresses the research elided (`…/Exam8-IQ.pdf`, the
+*Answering & Grading Insights* workbooks) and the new FSA sittings' Excel, case-study and
+Solution-Excel files, which are in the research's `inv.json` and not in this doc.
+`pdf_extract.py --source <id>` and `verify_sources.py fetch <id>` take a manifest id, and both
+hold the file to its sha256. Exam 6U's content outline at the address the exam page cites now
+hashes `ced4223b…`, not the page's `11d626dc…`: the CAS re-saved it on 2026-11-19 under the same
+version line (`v02 2026_4_2`). That is a finding for the page's next check, not a change made here.
+
 ### Step 1. Exam 6U (CAS papers)
 
 The pilot is **Spring 2017**, the one paper whose booklet has a text layer. Then the other
@@ -88,6 +100,17 @@ The Spring 2014 addendum replaces that paper's Q18 report.
 - Two things owed first, both already in the content plan: 6U's links read for country
   (the DISC campaign's lesson, content-plan Appendix A.2), and its objective codes reconciled with its numbering.
 - Then vault-written questions for the concepts no paper reaches, and `--check 6u` for beta.
+
+**The pilot, 28 Nov.** Spring 2017 is converted: 27 questions, 73.5 points (the cover's total),
+`questions/exam-6u/cas6u-2017s-q1`–`q27`, unverified. One is `off_syllabus`: Q1, on usage-based
+insurance, whose reading (the NAIC CIPR telematics paper) the Fall 2026 outline no longer lists.
+Two stay on the syllabus with a stale premise for the fact check to weigh: Q21 (the company's own
+payment pattern for tax discounting, an election the 2017 tax act repealed) and Q14 (the
+provision for reinsurance before the 2019 Schedule F revision). The extractor learned three
+things from it, each general: a ruled table's cells are read from the page's words, so their
+word gaps and thousands commas survive; the booklet ends at `END OF EXAMINATION`; and Word's
+second-level `o` bullet becomes a nested item. What was still left was fixed by hand, 19 edits
+and 5 rewritten explanations, each listed in the pilot's report to the maintainer.
 
 Size: 14 papers. Exam 5's and 6C's papers ran at about 300k tokens each to verify; conversion
 is on top of that and is mostly OCR residue.

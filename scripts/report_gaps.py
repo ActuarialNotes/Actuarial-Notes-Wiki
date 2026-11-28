@@ -53,7 +53,7 @@ import mdmath  # noqa: E402
 
 # The CAS papers whose questions carry written parts and an examiner's report.
 # MAS-I and MAS-II are multiple choice: their reports print no commentary.
-CAS_WRITTEN_EXAMS = ("Exam 5", "Exam 6C", "Exam 7", "Exam 8", "Exam 9")
+CAS_WRITTEN_EXAMS = ("Exam 5", "Exam 6C", "Exam 6U", "Exam 7", "Exam 8", "Exam 9")
 
 PRESENT_SHARE = 0.8
 PARAPHRASE_SHARE = 0.5

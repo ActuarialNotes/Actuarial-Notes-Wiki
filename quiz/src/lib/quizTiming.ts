@@ -47,6 +47,12 @@ export const EXAM_PACE: Record<string, ExamPace> = {
   'Exam MAS-II': { minutes: 240, per: 'question', units: 45 },
   // Guides/Exam 5 (CAS): a 4-hour written paper worth roughly 55 points.
   'Exam 5': { minutes: 240, per: 'point', units: 55 },
+  // No format guide yet. The CAS's Fall 2026 content outline gives the exam
+  // 4 hours and no point total; the fourteen released papers (Fall 2012–Fall
+  // 2019, each a 4-hour paper) ran 67 to 87 points and 24 to 31 questions,
+  // 1,076.5 points and 376 questions in all (their covers, transcribed in
+  // docs/question-sources.md, Appendix A §1) — about 77 points in 27 questions.
+  'Exam 6U': { minutes: 240, per: 'point', units: 77, questions: 27 },
   // The DISCs have no format guide; CAS's DISC page (transcribed in
   // `data/examSittingDetails.ts`): "100 minutes to complete 75
   // application-based multiple-choice questions" — each of the three alike.

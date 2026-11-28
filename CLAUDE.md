@@ -303,8 +303,12 @@ before touching that area**:
   (content-plan C22, read 2026-11-28): what the CAS, SOA and CIA publish on their own sites, every
   link transcribed from the publisher's page (Appendices A to D), and the conversion plan: Exam
   6U's fourteen papers first, then the CAS's sample and practice-item workbooks, the FSA courses'
-  curated sets and released sittings, the CIA's papers. Its decisions D32 to D37 are open. Read
-  before converting a paper for an exam that has no bank.
+  curated sets and released sittings, the CIA's papers. Its decisions D32 to D37 are open. Its
+  appendices are built into **`scripts/question_sources.json`** by `scripts/question_sources.py`
+  (each document's URL, the page it was read from, the date and its sha256): never hand-edit it,
+  and give a converter the manifest id (`pdf_extract.py --source cas-6u-spring-2017-paper`,
+  `verify_sources.py fetch <id>`) rather than retyping an address. Read before converting a
+  paper for an exam that has no bank.
 - `docs/research-ai-disabled.md` — what the two Research feature flags hide and the exact
   re-enable checklist (read before touching anything under `Research`/`research`).
 - `docs/research-corpus-plan.md` — the plan for the Canadian P&C `Resources/` markdown corpus.
@@ -962,9 +966,11 @@ Other important `lib/` modules:
   exam. The quiz builder offers any exam with a question bank (its hand-kept `QUIZ_EXAMS` in
   `lib/quizBuilder.ts`, a practice exam's shape — length or points, formats, section weights — in `lib/practiceExam.ts`) and would show an
   in-development one dimmed, under the same dashed *In Development* tag. Exam 6's regional variants share the
-  `CAS-6` progress key and only 6C has a bank, so `bankLabelFor` in `lib/examIds.ts` binds
-  the 6C syllabus to `Exam 6C` and leaves 6U unbound — read a syllabus's bank label through
-  it (or `questionExamLabel`), never through `EXAM_ID_TO_LABEL[progressKey]`. The credential tracks in
+  `CAS-6` progress key and two have banks, so `bankLabelFor` in `lib/examIds.ts` binds
+  the 6C syllabus to `Exam 6C` and the 6U one to `Exam 6U` (6I and 6T stay unbound) — read a
+  syllabus's bank label through it (or `questionExamLabel`), never through
+  `EXAM_ID_TO_LABEL[progressKey]`, which names only Exam 6C; `labelsForExamId('CAS-6')` is
+  both, for a store filed by label (`quiz_sessions.exam`). The credential tracks in
   `data/tracks.ts` list ~50 requirements and the vault has a page for every one of them
   (`Exam *.md`, including the non-exam requirements), but most are still in development, so
   an exam can be tracked on a credential path without being studiable — `data/tracks.test.ts` pins the
@@ -2071,7 +2077,9 @@ compile — don't "clean up" the flagged code as dead.
   projects, so the SOA publishes nothing to convert into a bank),
   `exam-mas-i`, `exam-mas-ii`, the three DISCs' `exam-disc-da` / `exam-disc-rm` / `exam-disc-ia`
   (the vault's own questions, `discda-an-001` …), `exam-5` (hundreds of questions each), `exam-6c` — the
-  thirteen Fall 2013–Fall 2019 Exam 6-Canada papers, 394 questions — and `exam-7` /
+  thirteen Fall 2013–Fall 2019 Exam 6-Canada papers, 394 questions — `exam-6u` (the CAS's
+  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; Spring 2017 converted as the pilot, the other
+  thirteen to follow — `docs/question-sources.md`, Step 1; 6U is still `development`) and `exam-7` /
   `exam-8` / `exam-9` — the 2012–2019 Exam 7 and Exam 8 papers: reserving in `exam-7`,
   classification and individual risk rating in `exam-8`, and in `exam-9` with
   `originally_exam:` Exam 7's ERM questions (CAS moved Brehm's ERM there) and Exam 8's

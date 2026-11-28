@@ -217,6 +217,9 @@ export const PRACTICE_EXAM_QUESTIONS: Readonly<Record<string, number>> = {
   // seven Spring 2013–2019 Exam 9 papers 172 (`cas6c-*` / `cas7-*` / `cas8-*` /
   // `cas9-*` across the bank, wherever the syllabus has since filed them).
   'Exam 6C': 30,
+  // The fourteen Fall 2012–Fall 2019 Exam 6-US papers held 376 questions
+  // (their covers; docs/question-sources.md, Appendix A §1).
+  'Exam 6U': 27,
   'Exam 7': 25,
   'Exam 8': 22,
   'Exam 9': 25,

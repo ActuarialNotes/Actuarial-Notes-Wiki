@@ -10,7 +10,7 @@
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import { ChevronDown, ChevronRight, ChevronUp, Loader2, Plus } from 'lucide-react'
+import { ChevronDown, ChevronRight, ChevronUp, Loader2 } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
 import { extractWikiLinksFromText } from '@/lib/wikiExtract'
 import { fromSlug, examIdFromFile, examDisplayName, renamedSyllabusPage, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
@@ -24,7 +24,7 @@ import { storedSessionConcepts } from '@/hooks/useTodaySession'
 import { countQuestions, practiceSettings, useQuestionBank } from '@/hooks/usePractice'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
 import { SourceMaterialGallery } from '@/components/wiki/SourceMaterialGallery'
-import { ExamSyllabusButton, LABELLED_HEADER_BUTTON } from '@/components/wiki/ExamSyllabusButton'
+import { ExamSyllabusButton } from '@/components/wiki/ExamSyllabusButton'
 import { ExamSittingInfoButton } from '@/components/wiki/ExamSittingInfoButton'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { FloatingSearchBack } from '@/components/FloatingSearchBar'
@@ -53,7 +53,6 @@ import { buildWikiIndex, isInWikiIndex } from '@/lib/wikiIndex'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
 import { addressFocus } from '@/lib/examFocus'
-import { useExamSwitcher } from '@/stores/examSwitcher'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import type { BackOptions } from '@/lib/navTrail'
@@ -134,7 +133,6 @@ function WikiExamPage() {
   const { user } = useAuth()
   const { isPro } = useSubscription()
   const { examRows, progress, targetDates, focusId, setFocusId } = useExamProgress()
-  const openAddExam = useExamSwitcher(s => s.openAdd)
   // The page's own id (`P-1`, `6C`). An address that names one of the reader's
   // exams puts it in focus; any other exam is a visit, and the focus stays
   // where it was (lib/examFocus.ts).
@@ -207,15 +205,12 @@ function WikiExamPage() {
   const examDate = examState === 'in_progress' ? targetDates[progressKey] : null
   const daysLeft = examDate ? daysBetween(today, examDate) : null
 
-  // "Probability · 30 questions · 3 hours": the subject, and the paper's size
-  // where the pace table holds it.
+  // The subject, then on a line of its own the paper's size ("30 questions ·
+  // 3 hours") where the pace table holds it.
   const bankLabel = examQuizTopic(examFileName)
   const pace = paceForExam(bankLabel)
-  const subjectLine = [
-    syllabus?.examTopic,
-    pace ? formatExamUnits(pace) : null,
-    pace ? formatExamLength(pace.minutes) : null,
-  ].filter(Boolean).join(' · ')
+  const subjectLine = syllabus?.examTopic ?? ''
+  const sizeLine = pace ? [formatExamUnits(pace), formatExamLength(pace.minutes)].join(' · ') : ''
 
   // ── The objectives ────────────────────────────────────────────────────────
   const [openIndex, setOpenIndex] = useState<number | null>(() => readOpenObjective(examFileName))
@@ -523,9 +518,10 @@ function WikiExamPage() {
             <div className="flex flex-col gap-1.5">
               <h1 className="text-[30px] font-bold leading-tight tracking-tight">{title}</h1>
               {subjectLine && <p className="text-base">{subjectLine}</p>}
+              {sizeLine && <p className="text-base">{sizeLine}</p>}
             </div>
 
-            <div
+            {isMine && (<div
               role="img"
               aria-label={[
                 `${syllabusPct}% of the syllabus covered`,
@@ -544,17 +540,11 @@ function WikiExamPage() {
                     ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}`
                     : null}
               </span>
-            </div>
+            </div>)}
 
             <div className="flex flex-wrap gap-2.5">
               <ExamSyllabusButton examId={wikiExamId} examLabel={title} labelled />
               <ExamSittingInfoButton progressKey={progressKey} wikiExamId={wikiExamId} examLabel={title} labelled />
-              {!examsLoading && !isMine && contentStatus !== 'development' && (
-                <button type="button" onClick={() => openAddExam(pageId)} className={LABELLED_HEADER_BUTTON}>
-                  <Plus aria-hidden="true" />
-                  Add exam
-                </button>
-              )}
             </div>
           </header>
 

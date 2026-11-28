@@ -144,7 +144,9 @@ export default function Landing() {
   const scopeSwitch = <ExamScopeSwitch value={scope} onChange={changeScope} className="mt-4" />
 
   const [selectedConcept, setSelectedConcept] = useState(initialConcept)
-  const [selectedConcepts, setSelectedConcepts] = useState<string[]>([])
+  // Empty is every topic; `null` is none, after the reader unticks them all.
+  const [selectedConcepts, setSelectedConcepts] = useState<string[] | null>([])
+  const noTopics = selectedConcepts === null && !selectedConcept
   const [count, setCount] = useState<number>(3)
   const [sheet, setSheet] = useState<Sheet | null>(null)
   const closeSheet = useCallback(() => setSheet(null), [])
@@ -325,7 +327,7 @@ export default function Landing() {
 
   // Persist the picked topics to localStorage.
   useEffect(() => {
-    if (!topic) return
+    if (!topic || selectedConcepts === null) return
     saveConcepts(topic, selectedConcepts)
   }, [selectedConcepts, topic])
 
@@ -336,7 +338,7 @@ export default function Landing() {
 
   // A quiz opened on one concept (a `?concept=` link) becomes an ordinary
   // topic selection the moment the reader changes it in the popup.
-  function changeTopics(next: (current: string[]) => string[]) {
+  function changeTopics(next: (current: string[] | null) => string[] | null) {
     setSelectedConcepts(prev => next(selectedConcept ? [selectedConcept] : prev))
     if (selectedConcept) setSelectedConcept('')
   }
@@ -373,7 +375,7 @@ export default function Landing() {
     source: 'custom',
     sitting: null,
     concept: selectedConcept,
-    concepts: selectedConcepts,
+    concepts: selectedConcepts ?? [],
     todaysPlanPool: null,
     inLevels,
     attempted: attemptsByQuestionId,
@@ -396,7 +398,7 @@ export default function Landing() {
     if (quizPool.length > 0 && count > quizPool.length) setCount(quizPool.length)
   }, [quizPool.length, count])
 
-  const quizCount = Math.min(count, quizPool.length)
+  const quizCount = noTopics ? 0 : Math.min(count, quizPool.length)
   const practiceCount = Math.min(mockExamCount, practicePool.length)
 
   const estimateFor = (pool: typeof quizPool, n: number) => {
@@ -411,12 +413,14 @@ export default function Landing() {
     () => settingPills({
       topics: selectedConcept
         ? { labels: [selectedConcept], more: 0 }
-        : topicPills(groupedConcepts, selectedConcepts),
+        : noTopics
+          ? { labels: ['No topics'], more: 0 }
+          : topicPills(groupedConcepts, selectedConcepts ?? []),
       levels: difficulties,
       timed: quizSettings.timed,
       revealDuring: quizSettings.reveal === 'during',
     }),
-    [selectedConcept, groupedConcepts, selectedConcepts, difficulties, quizSettings.timed, quizSettings.reveal],
+    [selectedConcept, noTopics, groupedConcepts, selectedConcepts, difficulties, quizSettings.timed, quizSettings.reveal],
   )
 
   // Each topic's questions under the levels picked, for the popup's counts.
@@ -439,7 +443,7 @@ export default function Landing() {
     navigate(quizLaunchUrl({
       kind: 'exam',
       exam: topic,
-      concepts: selectedConcepts,
+      concepts: selectedConcepts ?? [],
       levels: levelsParam,
       count: quizCount,
     }, quizLaunch))
@@ -626,14 +630,14 @@ export default function Landing() {
           onClose={closeSheet}
           startLabel={`Start ${quizCount} ${questionsWord(quizCount)}`}
           startDisabled={quizCount === 0}
-          emptyNote="No questions match. Pick other topics or levels."
+          emptyNote={noTopics ? undefined : 'No questions match. Pick other topics or levels.'}
           onStart={startQuiz}
           focus={sheetFocus}
         >
           <PopupSection
             section="topics"
             title="Topics"
-            aside={(selectedConcept || selectedConcepts.length > 0) && (
+            aside={(selectedConcept || selectedConcepts === null || selectedConcepts.length > 0) && (
               <button
                 type="button"
                 onClick={() => { setSelectedConcept(''); setSelectedConcepts([]) }}

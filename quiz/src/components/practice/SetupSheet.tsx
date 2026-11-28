@@ -116,8 +116,8 @@ export function TopicChoices({
 }: {
   loading: boolean
   groups: readonly ConceptGroup[]
-  /** The concepts picked; none means every topic. */
-  selected: readonly string[]
+  /** The concepts picked; empty means every topic, `null` none. */
+  selected: readonly string[] | null
   counts: ReadonlyMap<string, number>
   levels: ReadonlyMap<string, MasteryState>
   /** The concepts in today's session. */
@@ -160,7 +160,7 @@ export function TopicChoices({
             {isOpen && (
               <div className="flex flex-col pb-2 pl-[38px]">
                 {group.subtopics.map(concept => {
-                  const on = selected.length === 0 || selected.includes(concept)
+                  const on = selected !== null && (selected.length === 0 || selected.includes(concept))
                   const level = levels.get(concept)
                   return (
                     <button

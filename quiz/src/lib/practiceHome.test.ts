@@ -80,6 +80,12 @@ describe('topics', () => {
     expect(toggleTopic(groups, ['D'], 'One')).toEqual(['A', 'B', 'D'])
     expect(toggleTopic(groups, ['D'], 'Nope')).toEqual(['D'])
   })
+  it('unticks the last topic to none, and ticks one back in from none', () => {
+    expect(toggleTopic(groups, ['D'], 'Three')).toBeNull()
+    expect(topicTick(['A', 'B'], null)).toBe('none')
+    expect(toggleTopic(groups, null, 'Three')).toEqual(['D'])
+    expect(toggleTopic(groups, null, 'Nope')).toBeNull()
+  })
 })
 
 describe('toggleTopicConcept', () => {
@@ -87,7 +93,8 @@ describe('toggleTopicConcept', () => {
     expect(toggleTopicConcept(groups, [], 'B')).toEqual(['A', 'C', 'D'])
     expect(toggleTopicConcept(groups, ['A', 'C', 'D'], 'B')).toEqual([])
     expect(toggleTopicConcept(groups, ['A'], 'D')).toEqual(['A', 'D'])
-    expect(toggleTopicConcept(groups, ['A'], 'A')).toEqual([])
+    expect(toggleTopicConcept(groups, ['A'], 'A')).toBeNull()
+    expect(toggleTopicConcept(groups, null, 'C')).toEqual(['C'])
   })
 })
 

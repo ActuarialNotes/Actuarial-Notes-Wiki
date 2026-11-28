@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:01e14dc6fb548950eaf111f25807b10b0eda49281e891eaba66b173f3c685412
+  content_hash: sha256:cba5d58280de9a71f7ab7a41bbbfa2d31a10bf0dc310ed84de7999727fd4d34d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -23,8 +23,8 @@ verification:
 A text providing a basic foundation of knowledge concerning two fundamental building blocks of property/casualty actuarial work: ratemaking and loss reserving. The publisher says its methods may apply in other areas, including health insurance and risk management, and that it has worked examples and end-of-chapter exercises. The fourth edition reverses the order of chapters three and four from previous editions, so the loss reserving chapter now comes before the ratemaking chapter; it revises the frequency and severity section of the loss reserving chapter to demonstrate the closure method, and adds deductible pricing to the chapter on intermediate topics.
 
 > [!info] On the syllabus
-> - [[Exam ASF (SOA)|Exam ASF]] — on the ASF module's book list; no chapters are assigned
-> - [[Exam FAP (SOA)|Exam FAP]] — on the FAP course's book list; no chapters are assigned
+> - [[ASF (SOA)|ASF]] — on the ASF module's book list; no chapters are assigned
+> - [[FAP (SOA)|FAP]] — on the FAP course's book list; no chapters are assigned
 > - [[Exam ACIA-CAPSTONE (CIA)|ACIA Capstone Exam]] — A4.7 Severity models (C) — alternate reading; A4.14 Short-term insurance and reinsurance coverages (C): Chapters 2 and 5 (Sections 5.5.1 and 5.5.2) — alternate reading; A4.15 Pricing and reserving for short-term insurance coverages (SST): Chapters 3, 4 and 5 (Sections 5.5.3 and 5.5.4) — alternate reading.
 
 > [!note] Contents unavailable

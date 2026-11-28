@@ -26,7 +26,7 @@
 
 import fm from 'front-matter'
 import { parseQuestion, type AnswerOption, type Difficulty, type QuestionType } from './parser'
-import { parseExamMetadata, parseExamSyllabus } from './wikiParser'
+import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './wikiParser'
 import { extractSourceMaterial } from './sourceMaterial'
 import {
   factCheckBadge,
@@ -486,7 +486,7 @@ export async function readKnowledgeBaseSources(
 ): Promise<Pick<KnowledgeBaseSources, 'pages' | 'questions' | 'catalog' | 'aliases'>> {
   const pages: Record<string, string> = {}
   for (const entry of await vault.list('')) {
-    if (entry.isDirectory || !/^Exam\b.*\.md$/i.test(entry.name)) continue
+    if (entry.isDirectory || !(isSyllabusPage(entry.name) && entry.name.endsWith('.md'))) continue
     const text = await vault.read(entry.name)
     if (text != null) pages[entry.name] = text
   }

@@ -10,8 +10,8 @@ those plain phrases per exam, so the lint stops asking and a re-render leaves
 them alone (docs/syllabus-pipeline.md, "Curating the links").
 
 Usage:
-    python3 scripts/syllabus_plain.py list "Exam ACIA-M1 (CIA).md"    # what the lint would ask about
-    python3 scripts/syllabus_plain.py record "Exam ACIA-M1 (CIA).md"  # record them as read and plain
+    python3 scripts/syllabus_plain.py list "ACIA-M1 (CIA).md"    # what the lint would ask about
+    python3 scripts/syllabus_plain.py record "ACIA-M1 (CIA).md"  # record them as read and plain
 
 `record` replaces the exam's entry with what the page leaves plain now, so a
 phrase a person later links drops out of the list. Stdlib only.

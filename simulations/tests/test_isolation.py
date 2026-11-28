@@ -41,6 +41,7 @@ from learner_sim.profiles import profile_from_dict  # noqa: E402
 from learner_sim.scripted import ScriptedPolicy  # noqa: E402
 from learner_sim.session import RunConfig, SimulationRun  # noqa: E402
 from learner_sim.textmatch import shingles, tokens  # noqa: E402
+from vault_links import is_syllabus_page  # noqa: E402
 from learner_sim.vault_parse import load_bank, parse_question_text  # noqa: E402
 
 ROOT = learner_sim.REPO_ROOT
@@ -126,7 +127,7 @@ class OnlyStudyPagesOpen(unittest.TestCase):
         loader = fm_loader()
         for title, (rel, kind) in loader.pages.items():
             top = rel.split("/")[0]
-            self.assertTrue(top in ("Concepts", "Guides") or (rel.startswith("Exam ") and "/" not in rel), rel)
+            self.assertTrue(top in ("Concepts", "Guides") or ("/" not in rel and is_syllabus_page(rel)), rel)
             if top == "Guides" and rel.count("/") == 2:
                 self.assertTrue(rel.startswith(f"Guides/{loader.exam.title}/"), "another exam's tips")
 

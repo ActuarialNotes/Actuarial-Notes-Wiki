@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0988cb8399609932a600a7536e4667a137c281da436f451dd7008dd559fad094
+  content_hash: sha256:3d979f2cfbd233694c149ee551818f42cdab6cbaa16784b7c1cab6550a967fc2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -24,8 +24,8 @@ The ACIA modules are a core educational requirement toward ACIA designation. The
 
 > [!info] On the syllabus
 > - [[Exam ACIA-CAPSTONE (CIA)|ACIA Capstone Exam]] — ACIA Capstone Exam (pp. 8–31)
-> - [[Exam ACIA-M1 (CIA)|ACIA Module 1]] — ACIA Module 1 (pp. 3–5)
-> - [[Exam ACIA-M2 (CIA)|ACIA Module 2]] — ACIA Module 2 (pp. 6–7)
+> - [[ACIA-M1 (CIA)|ACIA Module 1]] — ACIA Module 1 (pp. 3–5)
+> - [[ACIA-M2 (CIA)|ACIA Module 2]] — ACIA Module 2 (pp. 6–7)
 
 ## ACIA Module Syllabus
 - ACIA Module 1

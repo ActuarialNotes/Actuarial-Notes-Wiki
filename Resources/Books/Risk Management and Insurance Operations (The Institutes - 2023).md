@@ -7,11 +7,11 @@ date: "2023"
 Type: "Course"
 Available from: "[web.theinstitutes.org](https://web.theinstitutes.org/casualty-actuarial-society)"
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1d51c5c8d701579685e755ec8bbd5576fe315346f63a105e8f209018aeead432
+  content_hash: sha256:6ee30998d2e6d379bc0f0d2ef1aaa98c15aa2b875b55f3a5744c0ac53cef6e73
   sources:
     - "The Institutes, CAS DISC RM – Risk Management and Insurance Operations Course Syllabus (© 2023), PDF pp.1-4, sha256:34fbee38024d3433de5d84c09138114c56edfb0336468dfefefdc78e23f67eac — https://www.casact.org/sites/default/files/2022-12/DISC_RM.pdf"
     - "CAS, CAS Data and Insurance Series Courses page, copy fetched 2026-10-10 (browser user agent; the cache fetcher got HTTP 504): 'Candidates taking the virtual online courses will have 100 minutes to complete 75 application-based multiple-choice questions'; Study Materials: 'Introduction to Data and Analytics (New!)', 'Risk Management and Insurance Operations (Previously Online Course 1)', 'Insurance Accounting, Coverage Analysis, Insurance Law, and Insurance Regulation (Previously Online Course 2)', each linking its 2022-12 syllabus PDF; 'Each course itself contains learning objectives and all the educational material to meet these objectives and successfully complete the exam. The course fee includes one attempt at the exam.'; Textbook 'identical to the online course', Review Notes 'a condensed version of the textbook', Course Guide 'sample questions and answers', Flashcards — 'supplemental ... but are not required'; 'Register for CAS DISCs' links https://web.theinstitutes.org/casualty-actuarial-society, sha256:da8a31d8a4e331bb240d5924a56b3eb1f037469fc043f20151abbe63020ae947 — https://www.casact.org/exams-admissions/exams/acas-exams/cas-data-and-insurance-series-courses"
@@ -22,10 +22,10 @@ verification:
 ---
 ![[Risk Management and Insurance Operations (The Institutes - 2023) - Cover.svg]]
 
-The Institutes' online course for **CAS DISC RM**, and the only source material the [[Exam DISC-RM (CAS)|DISC RM]] syllabus names: the course contains the learning objectives and all the material needed to meet them, and ends in the exam. The printed textbook has the same content; review notes, a course guide of sample questions and answers, and flashcards are optional extras.
+The Institutes' online course for **CAS DISC RM**, and the only source material the [[DISC-RM (CAS)|DISC RM]] syllabus names: the course contains the learning objectives and all the material needed to meet them, and ends in the exam. The printed textbook has the same content; review notes, a course guide of sample questions and answers, and flashcards are optional extras.
 
 > [!info] On the syllabus
-> - [[Exam DISC-RM (CAS)|DISC RM]] — topics 1–15, the whole course, which the CAS says "contains learning objectives and all the educational material to meet these objectives".
+> - [[DISC-RM (CAS)|DISC RM]] — topics 1–15, the whole course, which the CAS says "contains learning objectives and all the educational material to meet these objectives".
 
 ## 1 Introduction to Risk Management
 

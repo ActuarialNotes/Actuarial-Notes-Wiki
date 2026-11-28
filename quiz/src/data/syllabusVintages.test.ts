@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url'
 import { SYLLABUS_VINTAGES } from './syllabusVintages'
 import { extractSourceMaterial } from '../lib/sourceMaterial'
 import { examPillLabel } from '../lib/resourceExams'
+import { isSyllabusPage } from '../lib/wikiParser'
 
 // Holds the vintage table to the vault: every exam it names has a page, and
 // every reading it names is spelled the vault's way — or, for one the vault
@@ -14,7 +15,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 
 const EXAM_PAGES = new Map(
   readdirSync(REPO_ROOT)
-    .filter(file => /^Exam .*\.md$/.test(file))
+    .filter(file => isSyllabusPage(file))
     .map(file => [examPillLabel(file.replace(/\.md$/, '')), file] as const),
 )
 

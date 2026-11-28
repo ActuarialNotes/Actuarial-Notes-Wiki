@@ -90,8 +90,21 @@ FINDING_ID_RE = re.compile(r"^F-\d{3,}$")
 #: Directories under the vault root whose every `.md` file carries a block.
 CONTENT_DIRS = ("questions", "Concepts", "Resources", "Assumptions")
 
-#: Root-level exam pages, matched by filename.
-EXAM_PAGE_RE = re.compile(r"^Exam\b.*\.md$", re.IGNORECASE)
+#: A root-level syllabus page's file or page name. An exam is filed as
+#: `Exam <code> (<body>).md`; what a body requires but doesn't call an exam (a
+#: VEE, a DISC, a module, a professionalism course) under its code alone, as
+#: `VEE-MS (SOA).md`. Mirrors `SYLLABUS_PAGE_RE` in quiz/src/lib/wikiParser.ts.
+EXAM_PAGE_RE = re.compile(r"^(?:Exam [^/]+|[A-Z0-9][A-Z0-9-]*) \((?:SOA|CAS|CIA)\)(?:\.md)?$")
+
+
+def is_syllabus_page(name: str) -> bool:
+    """True for a root-level syllabus page's file or page name (`EXAM_PAGE_RE`)."""
+    return bool(EXAM_PAGE_RE.match(name))
+
+
+def syllabus_pages(root: Path) -> list[Path]:
+    """The syllabus pages at `root`, sorted by name."""
+    return sorted(p for p in root.glob("*.md") if is_syllabus_page(p.name))
 
 
 def iter_content_files(root: Path | None = None) -> Iterator[Path]:

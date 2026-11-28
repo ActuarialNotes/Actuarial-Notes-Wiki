@@ -1,5 +1,21 @@
 export const BREADCRUMB_RE = /^\[\[[^\]|]*(?:\|[^\]]+)?\]\][^\n]* \/ [^\n]*\n?/
 
+/**
+ * A syllabus page's name, with or without `.md`: a root-level page for one
+ * requirement of an examining body. An exam is filed as `Exam <code> (<body>)`
+ * (`Exam P-1 (SOA)`); what a body requires but doesn't call an exam — a VEE, a
+ * DISC, an e-learning module, a professionalism course, a CIA module — is filed
+ * under its code alone (`VEE-MS (SOA)`, `DISC-DA (CAS)`, `PC-M1 (CIA)`). The code
+ * is capitals, digits and hyphens, so a concept such as `Canadian Institute of
+ * Actuaries (CIA)` never reads as one.
+ */
+export const SYLLABUS_PAGE_RE = /^(?:Exam [^/]+|[A-Z0-9][A-Z0-9-]*) \((?:SOA|CAS|CIA)\)(?:\.md)?$/
+
+/** True for a root-level syllabus page's file or page name (`SYLLABUS_PAGE_RE`). */
+export function isSyllabusPage(name: string): boolean {
+  return SYLLABUS_PAGE_RE.test(name)
+}
+
 export function stripFrontmatter(raw: string): string {
   return raw.replace(/^---\n[\s\S]*?\n---\n?/, '')
 }

@@ -26,6 +26,7 @@ import {
   lastModifiedFromGitLog,
   type SeoPage,
 } from './seo'
+import { isSyllabusPage } from './wikiParser'
 
 const QUIZ_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const REPO_ROOT = path.resolve(QUIZ_ROOT, '..')
@@ -304,7 +305,7 @@ describe('serialisation', () => {
 function readVault(): Record<string, string> {
   const files: Record<string, string> = {}
   for (const name of readdirSync(REPO_ROOT)) {
-    if (/^Exam\b.*\.md$/i.test(name)) files[name] = readFileSync(path.join(REPO_ROOT, name), 'utf-8')
+    if (isSyllabusPage(name)) files[name] = readFileSync(path.join(REPO_ROOT, name), 'utf-8')
   }
   for (const dir of ['Concepts', 'Resources/Books']) {
     for (const name of readdirSync(path.join(REPO_ROOT, dir))) {
@@ -333,7 +334,7 @@ describe('every page in the vault', () => {
 
   it('is described: the hub, each exam, each concept and each resource', () => {
     const count = (re: RegExp) => Object.keys(files).filter(f => re.test(f)).length
-    expect(pages.filter(p => p.kind === 'exam')).toHaveLength(count(/^Exam\b/))
+    expect(pages.filter(p => p.kind === 'exam')).toHaveLength(Object.keys(files).filter(f => isSyllabusPage(f)).length)
     expect(pages.filter(p => p.kind === 'concept')).toHaveLength(count(/^Concepts\//))
     expect(pages.filter(p => p.kind === 'resource')).toHaveLength(count(/^Resources\/Books\//))
     expect(pages.filter(p => p.kind === 'hub')).toHaveLength(1)

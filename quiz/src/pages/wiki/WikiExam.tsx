@@ -9,11 +9,11 @@
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronRight, ChevronUp, Loader2, Plus } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
 import { extractWikiLinksFromText } from '@/lib/wikiExtract'
-import { fromSlug, examIdFromFile, examDisplayName, type WikiEntryRef } from '@/lib/wikiRoutes'
+import { fromSlug, examIdFromFile, examDisplayName, renamedSyllabusPage, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { useConceptPopup, type OccurrenceRef } from '@/hooks/useConceptPopup'
 import { useConceptHighlight } from '@/hooks/useConceptHighlight'
@@ -114,7 +114,7 @@ function FootRow({
 const FOOT_LINK =
   'flex min-h-14 w-full items-center gap-3.5 border-t border-border text-left text-[17px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-export default function WikiExam() {
+function WikiExamPage() {
   const { slug = '' } = useParams()
   const [searchParams] = useSearchParams()
   const conceptParam = searchParams.get('concept')
@@ -633,4 +633,16 @@ export default function WikiExam() {
       )}
     </div>
   )
+}
+
+/**
+ * The exam page, or for an address under a requirement's old file name
+ * (`/wiki/exam/Exam+VEE-MS+(SOA)`) the same page under its new one.
+ */
+export default function WikiExam() {
+  const { slug = '' } = useParams()
+  const location = useLocation()
+  const renamed = renamedSyllabusPage(fromSlug(slug))
+  if (renamed) return <Navigate to={`${wikiRoute({ kind: 'exam', name: renamed })}${location.search}${location.hash}`} replace />
+  return <WikiExamPage />
 }

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bb231756fd562461c710d4037d9955a309125a12b35ffb2bfba228bb2383412c
+  content_hash: sha256:fce2f72f5f0414cf301e21e4728b335fcbeef5ea1bdbc2b308f13c6b71adc6b3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -19,11 +19,11 @@ A **Fellow of the Canadian Institute of Actuaries (FCIA)** is an actuary who has
 
 Each track is two online modules and three open-book, four-hour exams:
 
-1. **Property and casualty**: modules [[Exam PC-M1 (CIA)|PC Module 1]] and [[Exam PC-M2 (CIA)|PC Module 2]], then exams [[Exam F1PC (CIA)|F1PC]] Pricing; [[Exam F2PC (CIA)|F2PC]] Estimating Unpaid Claims and Financial Reporting under IFRS 17; [[Exam F3PC (CIA)|F3PC]] ERM, Economic Capital Modelling, and Stress and Scenario Testing.
-2. **Individual life and annuities**: modules [[Exam ILA-M1 (CIA)|ILA Module 1]] and [[Exam ILA-M2 (CIA)|ILA Module 2]], then exams [[Exam F1ILA (CIA)|F1ILA]] Finance and Valuation; [[Exam F2ILA (CIA)|F2ILA]] Product Design and Pricing; [[Exam F3ILA (CIA)|F3ILA]] Risk Management.
-3. **Group benefits**: modules [[Exam GB-M1 (CIA)|GB Module 1]] and [[Exam GB-M2 (CIA)|GB Module 2]], then exams [[Exam F1GB (CIA)|F1GB]] Product Design and Group Benefits Environment; [[Exam F2GB (CIA)|F2GB]] Group Benefits Product Pricing; [[Exam F3GB (CIA)|F3GB]] Group Benefits Reserving.
-4. **Retirement benefits**: modules [[Exam RET-M1 (CIA)|RET Module 1]] and [[Exam RET-M2 (CIA)|RET Module 2]], then exams [[Exam F1RET (CIA)|F1RET]] Pension Funding and Regulation; [[Exam F2RET (CIA)|F2RET]] Pension Financial Reporting; [[Exam F3RET (CIA)|F3RET]] Pension Risk Management.
-5. **Finance, investments and ERM**: modules [[Exam FIE-M1 (CIA)|FIE Module 1]] and [[Exam FIE-M2 (CIA)|FIE Module 2]], then exams [[Exam F1FIE (CIA)|F1FIE]] Financial Products; [[Exam F2FIE (CIA)|F2FIE]] Valuation and Financial Considerations; [[Exam F3FIE (CIA)|F3FIE]] Risk Management or, in the banking option, [[Exam F3BNK (CIA)|F3BNK]] Banking Applications.
+1. **Property and casualty**: modules [[PC-M1 (CIA)|PC Module 1]] and [[PC-M2 (CIA)|PC Module 2]], then exams [[Exam F1PC (CIA)|F1PC]] Pricing; [[Exam F2PC (CIA)|F2PC]] Estimating Unpaid Claims and Financial Reporting under IFRS 17; [[Exam F3PC (CIA)|F3PC]] ERM, Economic Capital Modelling, and Stress and Scenario Testing.
+2. **Individual life and annuities**: modules [[ILA-M1 (CIA)|ILA Module 1]] and [[ILA-M2 (CIA)|ILA Module 2]], then exams [[Exam F1ILA (CIA)|F1ILA]] Finance and Valuation; [[Exam F2ILA (CIA)|F2ILA]] Product Design and Pricing; [[Exam F3ILA (CIA)|F3ILA]] Risk Management.
+3. **Group benefits**: modules [[GB-M1 (CIA)|GB Module 1]] and [[GB-M2 (CIA)|GB Module 2]], then exams [[Exam F1GB (CIA)|F1GB]] Product Design and Group Benefits Environment; [[Exam F2GB (CIA)|F2GB]] Group Benefits Product Pricing; [[Exam F3GB (CIA)|F3GB]] Group Benefits Reserving.
+4. **Retirement benefits**: modules [[RET-M1 (CIA)|RET Module 1]] and [[RET-M2 (CIA)|RET Module 2]], then exams [[Exam F1RET (CIA)|F1RET]] Pension Funding and Regulation; [[Exam F2RET (CIA)|F2RET]] Pension Financial Reporting; [[Exam F3RET (CIA)|F3RET]] Pension Risk Management.
+5. **Finance, investments and ERM**: modules [[FIE-M1 (CIA)|FIE Module 1]] and [[FIE-M2 (CIA)|FIE Module 2]], then exams [[Exam F1FIE (CIA)|F1FIE]] Financial Products; [[Exam F2FIE (CIA)|F2FIE]] Valuation and Financial Considerations; [[Exam F3FIE (CIA)|F3FIE]] Risk Management or, in the banking option, [[Exam F3BNK (CIA)|F3BNK]] Banking Applications.
 
 ## Coming from another body's fellowship
 

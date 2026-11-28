@@ -23,7 +23,8 @@ Preview, one approved account (`lib/tutor/access.ts`); see "The Tutor" at the en
 and `docs/tutor.md`.
 
 1. **Content vault** (repo root) — an Obsidian-style markdown wiki: exam syllabus pages
-   (`Exam *.md`), concept pages (`Concepts/*.md`), resource/timeline pages
+   (`Exam *.md` for an exam; `VEE-MS (SOA).md`, `DISC-DA (CAS).md`, `PC-M1 (CIA).md` — the code
+   alone — for a requirement that isn't one), concept pages (`Concepts/*.md`), resource/timeline pages
    (`Resources/{Books,Regulation,Events,Benchmarks,Data}/*.md`), and a practice-question
    bank (`questions/<exam-id>/*.md`).
 2. **Quiz app** (`quiz/`) — a React + Vite + TypeScript SPA that reads the markdown content
@@ -46,7 +47,14 @@ the repo root is the "database" the app is built on top of.
 ## Repo layout cheat sheet
 
 ```
-Exam *.md, Concepts/*.md                          — wiki content (Obsidian [[wiki-links]])
+Exam *.md, <code> (<body>).md, Concepts/*.md     — wiki content (Obsidian [[wiki-links]]). A syllabus
+                                                    page is `Exam <code> (<body>).md` for an exam and
+                                                    `<code> (<body>).md` for a requirement that isn't one
+                                                    (a VEE, a DISC, a module, COP, ATPA): `isSyllabusPage`
+                                                    in lib/wikiParser.ts, `is_syllabus_page` in
+                                                    scripts/vault_links.py and verify_lib.py. Never glob
+                                                    `Exam *.md` for them; the old names redirect
+                                                    (`renamedSyllabusPage` in lib/wikiRoutes.ts)
 .syllabus/<wiki id>/syllabus.json                 — a syllabus PDF, extracted (docs/syllabus-pipeline.md)
 Resources/<folder>/*.md                           — resource pages: one real document each, written to
                                                     the standard in docs/resource-pages.md. Books/ holds
@@ -264,7 +272,7 @@ before touching that area**:
   ASTAM, ATPA and the 23 FSA exams, all `development`); P and FM keep hand-made pages. Its CIA
   reader (`--cia`) wrote the Canadian Institute of Actuaries' own pathway: ACIA Modules 1–2 and
   the Capstone Exam, and each FCIA track's two modules and three exams (`Exam F1PC (CIA).md`,
-  `Exam PC-M1 (CIA).md`, all `development`), whose one source is the syllabus document itself —
+  `PC-M1 (CIA).md`, all `development`), whose one source is the syllabus document itself —
   the FCIA syllabi list no readings. The linker's links are then curated by hand: a re-render
   keeps a line's links while its words are unchanged, and `scripts/syllabus_plain.json`
   (`syllabus_plain.py list` / `record`) holds, per exam, the phrases read and left plain, which
@@ -950,7 +958,7 @@ Other important `lib/` modules:
   `"source_pages": "partial"` in `scripts/exam_catalog.json`, and `syllabus_lint.py` warns
   about a missing source on it rather than failing — drop the key once the pages exist. No
   exam carries it today (Exam 9's and then Exam 8's readings all have pages). The DISC pages
-  (`Exam DISC-DA (CAS).md` …) transcribe The Institutes' course syllabi, which carry no
+  (`DISC-DA (CAS).md` …) transcribe The Institutes' course syllabi, which carry no
   section weights — `"weighted": false` in `scripts/exam_catalog.json`, and the app counts
   each topic equally. The one definition; the exam rows on both tabs dim
   those exams under a dashed *In Development* tag instead of a Beta one (`components/ExamRow.tsx`),
@@ -966,7 +974,7 @@ Other important `lib/` modules:
   the 6C syllabus to `Exam 6C` and leaves 6U unbound — read a syllabus's bank label through
   it (or `questionExamLabel`), never through `EXAM_ID_TO_LABEL[progressKey]`. The credential tracks in
   `data/tracks.ts` list ~50 requirements and the vault has a page for every one of them
-  (`Exam *.md`, including the non-exam requirements), but most are still in development, so
+  (a syllabus page, `isSyllabusPage`), but most are still in development, so
   an exam can be tracked on a credential path without being studiable — `data/tracks.test.ts` pins the
   DEFAULT track (what a new account lands on) to exams that *are*.
 - `data/tracks.ts` — the credential tracks. Each associate credential's sections run
@@ -2041,7 +2049,7 @@ compile — don't "clean up" the flagged code as dead.
   name — the exam pages transcribe CAS's and the SOA's words and put the vault's additions
   there (content decision D8). `sourceMaterial.test.ts` holds Exam 5's, 6C's and MAS-I's
   readings to their objectives.
-- **Every** content file (`questions/`, `Concepts/`, `Resources/`, root `Exam *.md`) carries a
+- **Every** content file (`questions/`, `Concepts/`, `Resources/`, the root syllabus pages) carries a
   `verification:` block as the last key of its YAML frontmatter — including concept and exam
   pages, which is why they now have frontmatter at all (`WikiArticle` already stripped it).
   Never hand-edit `content_hash`, `status`, `open_findings` or `open_critical`: they are
@@ -2188,7 +2196,7 @@ npm run size       # after a build: first-paint bytes against the CI budget
 
 Vite plugins (`vite.config.ts`) bundle the markdown content at build time via virtual
 modules that read directly from the repo root:
-- `virtual:exam-pages` — just the root `Exam*.md` syllabus pages (~80 KB), read by
+- `virtual:exam-pages` — just the root syllabus pages (`isSyllabusPage`, ~80 KB), read by
   `hooks/useWikiSyllabus.ts`. Separate from `virtual:wiki-content` on purpose: that
   module is megabytes and is imported from `WikiLayout`'s lazy chunk, but the Dashboard,
   the navigation, the quiz builder and Flashcards all need to know *which exams exist* and none of
@@ -2196,7 +2204,7 @@ modules that read directly from the repo root:
   runtime, so a rate-limit or outage left the app with no exams at all — an account
   could add one and never see it appear. **Which exams exist is a build-time fact; keep
   it off the network.**
-- `virtual:wiki-content` — `Exam*.md`, `Concepts/`, every folder under `Resources/` (resource
+- `virtual:wiki-content` — the syllabus pages, `Concepts/`, every folder under `Resources/` (resource
   pages in any folder are indexed as documents; `installWikiBundle` in `lib/wikiBundle.ts`
   registers where each lives — `lib/resourceFolders.ts`, `resourceRepoPath`)
 - `virtual:cowork-vault` — the practice resource pages read for Cowork's catalogue

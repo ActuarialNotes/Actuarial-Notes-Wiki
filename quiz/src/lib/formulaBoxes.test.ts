@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { splitAlignedRows, splitEquations, splitFormulaBoxes } from './formulaBoxes'
 import { normalizeVaultMath } from './vaultMath'
+import { isSyllabusPage } from './wikiParser'
 
 describe('splitEquations', () => {
   it('splits equations joined by a comma and spacing, or a bare \\qquad', () => {
@@ -129,7 +130,7 @@ describe('formula boxes across the vault', () => {
     return acc
   }
   const files = [
-    ...readdirSync(root).filter(f => f.startsWith('Exam ') && f.endsWith('.md')).map(f => join(root, f)),
+    ...readdirSync(root).filter(f => isSyllabusPage(f) && f.endsWith('.md')).map(f => join(root, f)),
     ...['Concepts', 'Resources', 'Guides', 'questions'].flatMap(dir => walk(join(root, dir))),
   ]
   // Every character but whitespace and `&`, so a split can be shown to have

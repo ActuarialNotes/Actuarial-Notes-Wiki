@@ -11,7 +11,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3d2f89ce32795ab0dfb00fa5eec98605cb9da8292032d1bef8526155b4677b30
+  content_hash: sha256:b02a8e245020fd6962ed3d82ad49b55a7239911aec8551ed025f3fa35113f8d4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -22,9 +22,9 @@ verification:
 The Society of Actuaries' guidelines for the three Validation by Educational Experience (VEE) requirements, effective November 1, 2024. The VEE Administration Committee uses them to determine whether specific courses or educational experiences are appropriate to fulfill the VEE requirements; a course is submitted with the VEE Course Approval Application and, if approved, added to the Directory of Approved VEE Courses/Experiences or the Alternate VEE Options list.
 
 > [!info] On the syllabus
-> - [[Exam VEE-AF (SOA)|Exam VEE-AF]] — VEE–Accounting and Corporate Finance: Accounting (updated 4/24/19); Corporate Finance
-> - [[Exam VEE-ECON (SOA)|Exam VEE-ECON]] — VEE–Economics: Microeconomics; Macroeconomics
-> - [[Exam VEE-MS (SOA)|Exam VEE-MS]] — VEE–Mathematical Statistics (updated November 1, 2024)
+> - [[VEE-AF (SOA)|VEE-AF]] — VEE–Accounting and Corporate Finance: Accounting (updated 4/24/19); Corporate Finance
+> - [[VEE-ECON (SOA)|VEE-ECON]] — VEE–Economics: Microeconomics; Macroeconomics
+> - [[VEE-MS (SOA)|VEE-MS]] — VEE–Mathematical Statistics (updated November 1, 2024)
 
 ## VEE–Accounting and Corporate Finance
 - Separate courses are likely to be used for accounting and for corporate finance, and the application should then say which are for which topic; most of the topics listed should be covered.

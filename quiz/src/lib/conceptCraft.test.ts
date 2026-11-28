@@ -341,7 +341,7 @@ describe('topics', () => {
   })
 
   it('makes a topic of each objective with enough concept pages, in ladder order', () => {
-    const topics = craftTopics({ 'Exam 5 (CAS).md': exam5, 'Exam P-1 (SOA).md': examP, 'Exam DISC-DA (CAS).md': disc }, pageName)
+    const topics = craftTopics({ 'Exam 5 (CAS).md': exam5, 'Exam P-1 (SOA).md': examP, 'DISC-DA (CAS).md': disc }, pageName)
     expect(topics.map(t => t.id)).toEqual(['exam-p-general-probability', 'exam-5-ratemaking'])
     const t = topics[1]
     expect(t).toMatchObject({ exam: 'CAS-5', examPage: 'Exam 5 (CAS)', objective: 'A. Ratemaking', title: 'Ratemaking', weight: '45–55%' })

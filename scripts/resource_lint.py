@@ -249,7 +249,7 @@ def host_label(url: str) -> str:
 def exam_listings(root: str = ROOT) -> dict[str, list[str]]:
     """resource page name → the exam pages whose Source Material callout lists it."""
     out: dict[str, list[str]] = {}
-    for path in sorted(glob.glob(os.path.join(root, "Exam *.md"))):
+    for path in sorted(os.path.join(root, n) for n in os.listdir(root) if n.endswith(".md") and vl.is_syllabus_page(n)):
         page = sl.parse_exam_page(path)
         exam = os.path.splitext(os.path.basename(path))[0]
         for _, link, _ in sl.source_entries(page):
@@ -424,7 +424,7 @@ def lint_body(page: Page, report: Report, listings: dict[str, list[str]], vault:
                 report.error(rel, cln, "syllabus", f"the syllabus callout holds one `- ` bullet per exam, not `{inner[:50]}`")
                 continue
             links = [vl.link_basename(lk.target) for lk in vl.iter_links(inner)]
-            exam_links = [x for x in links if x.startswith("Exam ")]
+            exam_links = [x for x in links if vl.is_syllabus_page(x)]
             if not exam_links or not links or links[0] != exam_links[0]:
                 report.error(rel, cln, "syllabus", f"each bullet opens with the exam's link: `{inner[:60]}`")
                 continue

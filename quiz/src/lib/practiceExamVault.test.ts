@@ -11,6 +11,7 @@ import { parseExamMetadata, parseExamSyllabus, type WikiExamSyllabus } from './w
 import { drawPracticeExam, practiceExamBlueprint, sectionOf, syllabusForBank } from './practiceExam'
 import { parseSectionWeight } from './readiness'
 import { QUIZ_EXAMS } from './quizBuilder'
+import { isSyllabusPage } from './wikiParser'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -30,7 +31,7 @@ function bank(): Question[] {
 
 function syllabi(): WikiExamSyllabus[] {
   return readdirSync(REPO_ROOT)
-    .filter(f => f.startsWith('Exam') && f.endsWith('.md'))
+    .filter(f => isSyllabusPage(f) && f.endsWith('.md'))
     .flatMap(f => {
       const md = readFileSync(path.join(REPO_ROOT, f), 'utf-8')
       const meta = parseExamMetadata(md)

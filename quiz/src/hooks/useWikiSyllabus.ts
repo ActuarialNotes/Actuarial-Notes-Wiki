@@ -17,7 +17,7 @@
 import { useState, useEffect } from 'react'
 import examPages from 'virtual:exam-pages'
 import { listRepoContents, fetchWikiFile } from '@/lib/github'
-import { parseExamMetadata, parseExamSyllabus, type WikiExamSyllabus } from '@/lib/wikiParser'
+import { isSyllabusPage, parseExamMetadata, parseExamSyllabus, type WikiExamSyllabus } from '@/lib/wikiParser'
 
 function parseExamPage(fileName: string, content: string): WikiExamSyllabus | null {
   const meta = parseExamMetadata(content)
@@ -49,7 +49,7 @@ function readBundledSyllabi(): WikiExamSyllabus[] {
 async function fetchAllExamSyllabi(): Promise<WikiExamSyllabus[]> {
   const rootItems = await listRepoContents()
   const examFiles = rootItems.filter(
-    item => item.type === 'file' && item.name.startsWith('Exam') && item.name.endsWith('.md'),
+    item => item.type === 'file' && isSyllabusPage(item.name) && item.name.endsWith('.md'),
   )
 
   const results = await Promise.allSettled(

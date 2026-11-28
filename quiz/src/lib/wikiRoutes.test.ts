@@ -1,18 +1,49 @@
 import { describe, it, expect } from 'vitest'
-import { examDisplayName, headingSlug, hrefToEntryRef, isNonExamRequirement, requirementDisplayName, studyGuidesSection, RESOURCES_ROUTE, FROM_SEARCH, remembersWikiPlace } from './wikiRoutes'
+import { readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { isSyllabusPage } from './wikiParser'
+import { examDisplayName, headingSlug, hrefToEntryRef, isNonExamRequirement, pathToEntryRef, renamedSyllabusPage, requirementDisplayName, studyGuidesSection, RESOURCES_ROUTE, FROM_SEARCH, remembersWikiPlace } from './wikiRoutes'
+
+describe('syllabus page names', () => {
+  it('reads an exam page and a non-exam requirement\'s page as syllabus pages', () => {
+    for (const name of ['Exam P-1 (SOA).md', 'Exam ACIA-CAPSTONE (CIA)', 'VEE-MS (SOA).md', 'PC-M1 (CIA)', 'DISC-DA (CAS)']) {
+      expect(isSyllabusPage(name)).toBe(true)
+      expect(pathToEntryRef(name)?.kind).toBe('exam')
+    }
+    for (const name of ['Canadian Institute of Actuaries (CIA).md', 'README.md', 'Concepts/Probability.md']) {
+      expect(isSyllabusPage(name)).toBe(false)
+    }
+  })
+
+  it('files only an exam under "Exam"', () => {
+    const root = resolve(__dirname, '../../..')
+    const pages = readdirSync(root).filter(f => f.endsWith('.md') && isSyllabusPage(f))
+    for (const page of pages) {
+      const id = page.replace(/^Exam /, '').replace(/ \((?:SOA|CAS|CIA)\)\.md$/, '')
+      expect(page.startsWith('Exam '), page).toBe(!isNonExamRequirement(id))
+    }
+  })
+
+  it('sends an old file name to the page it was renamed to', () => {
+    expect(renamedSyllabusPage('Exam VEE-MS (SOA)')).toBe('VEE-MS (SOA)')
+    expect(renamedSyllabusPage('Exam PC-M1 (CIA).md')).toBe('PC-M1 (CIA)')
+    expect(renamedSyllabusPage('Exam P-1 (SOA)')).toBeNull()
+    expect(renamedSyllabusPage('VEE-MS (SOA)')).toBeNull()
+  })
+})
 
 describe('requirementDisplayName', () => {
   it('titles a non-exam requirement without "Exam"', () => {
-    expect(requirementDisplayName('Exam VEE-MS (SOA).md')).toBe('VEE-MS')
-    expect(requirementDisplayName('Exam COP (CAS).md')).toBe('COP')
-    expect(requirementDisplayName('Exam DISC-DA (CAS)')).toBe('DISC-DA')
-    expect(requirementDisplayName('Exam ATPA (SOA).md')).toBe('ATPA')
-    expect(requirementDisplayName('Exam DMAC (SOA).md')).toBe('DMAC')
+    expect(requirementDisplayName('VEE-MS (SOA).md')).toBe('VEE-MS')
+    expect(requirementDisplayName('COP (CAS).md')).toBe('COP')
+    expect(requirementDisplayName('DISC-DA (CAS)')).toBe('DISC-DA')
+    expect(requirementDisplayName('ATPA (SOA).md')).toBe('ATPA')
+    expect(requirementDisplayName('DMAC (SOA).md')).toBe('DMAC')
   })
 
   it('names a CIA module the way the CIA does', () => {
-    expect(requirementDisplayName('Exam PC-M1 (CIA).md')).toBe('PC Module 1')
-    expect(requirementDisplayName('Exam ACIA-M2 (CIA).md')).toBe('ACIA Module 2')
+    expect(requirementDisplayName('PC-M1 (CIA).md')).toBe('PC Module 1')
+    expect(requirementDisplayName('ACIA-M2 (CIA).md')).toBe('ACIA Module 2')
     expect(requirementDisplayName('Exam F1PC (CIA).md')).toBe('Exam F1PC')
     expect(requirementDisplayName('Exam ACIA-CAPSTONE (CIA).md')).toBe('ACIA Capstone Exam')
   })

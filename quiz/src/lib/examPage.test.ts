@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { examFootNotes, linesShown, nextInObjective, noteLabel, objectiveOf, objectiveWalk, parseExamPage, stopOf } from './examPage'
 import { objectiveMarks } from './syllabusChapters'
 import { parseExamMetadata, parseExamSyllabus } from './wikiParser'
+import { isSyllabusPage } from './wikiParser'
 
 const PAGE = `---
 verification:
@@ -141,7 +142,7 @@ describe('examFootNotes', () => {
 // about the same set, and no word of an objective is lost.
 describe('the vault', () => {
   const root = join(__dirname, '../../..')
-  const files = readdirSync(root).filter(f => /^Exam .*\.md$/.test(f))
+  const files = readdirSync(root).filter(f => isSyllabusPage(f))
 
   it('has exam pages to read', () => {
     expect(files.length).toBeGreaterThan(50)

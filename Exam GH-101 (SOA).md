@@ -5,11 +5,11 @@ syllabus:
   source_sha256: fb38566593b51f11720abf5149d56c97dd9fe9da3ba1b784894060c5ed065806
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-17
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e3afec353d3f2bb17a225b0d821f9d21a3a9f7512edb448f877da539c300999f
+  content_hash: sha256:a3fbe18e1087c6bc36a68f055b889e1c1f90b5b1f12818b3bed6aad7c877a060
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-101, all pages, sha256:fb38566593b51f11720abf5149d56c97dd9fe9da3ba1b784894060c5ed065806 — https://www.soa.org/globalassets/assets/files/edu/2026/gh-101/2026-2027-gh-101-syllabus.pdf"
   open_findings: 0
@@ -27,12 +27,13 @@ verification:
 ## Learning Objectives
 
 > [!example]- Plan and Product Provisions {10–20%}
-> The candidate will understand how to describe [[Group Health Insurance|plan provisions]] typically offered under [[Short-Term Insurance Coverage|short duration contracts]] (medical, dental, vision, [[Pharmacy Benefit|prescription drug]], [[Group Life Insurance|group life]]).
+> The candidate will understand how to describe plan provisions typically offered under [[Short-Term Insurance Coverage|short duration contracts]] ([[Group Health Insurance|medical]], [[Dental Benefit|dental]], [[Vision Benefit|vision]], [[Pharmacy Benefit|prescription drug]], [[Group Life Insurance|group life]]).
 >
-> 1. Describe typical organizations offering these [[Contract|contracts]]
-> 2. Describe each of the [[Contract|contracts]] listed above
-> 3. Evaluate the potential [[Moral Hazard|moral hazard]] and financial and [[Operational Risk|legal risks]] associated with each type of contract
-> 4. Describe the [[Product Development Process|product development process]] including [[Risk|risks]] and opportunities to be considered during the process
+> 1. Describe typical organizations offering these contracts
+> 2. Describe each of the contracts listed above
+>    - *Key concepts:* [[Short-Term Insurance Coverage]]
+> 3. Evaluate the potential [[Moral Hazard|moral hazard]] and financial and [[Legal Risk|legal risks]] associated with each type of contract
+> 4. Describe the [[Product Development Process|product development process]] including risks and opportunities to be considered during the process
 >
 > **Readings:**
 > - Video: The Variety of Short-Term Health and Group Benefits (Background)
@@ -48,12 +49,12 @@ verification:
 > [!example]- Manual Rates {25–40%}
 > The candidate will understand how to calculate and recommend a [[Manual Rate|manual rate]] for each of the contracts described in Learning Objective 1.
 >
-> 1. Identify and evaluate sources of data needed for pricing, including the quality, appropriateness, and limitations of each [[Data Quality|data source]]
-> 2. Develop a [[Medical Cost Trend|medical cost trend experience]] analysis
-> 3. Calculate and recommend [[Assumption|assumptions]]
+> 1. Identify and evaluate sources of data needed for pricing, including the [[Data Quality|quality]], appropriateness, and limitations of each data source
+> 2. Develop a [[Medical Cost Trend|medical cost trend]] experience analysis
+> 3. Calculate and recommend [[Actuarial Assumptions|assumptions]]
 > 4. Calculate and recommend a [[Manual Rate|manual rate]] (includes developing a [[Manual Rate|base rate]] and applying a [[Manual Rate|rating manual]])
-> 5. Identify [[Actual vs Expected Analysis|critical metrics]] to evaluate actual vs. expected results
-> 6. Apply actuarial [[Best Practice|best practices]] in evaluating and projecting [[Claim Data|claim data]]
+> 5. Identify critical metrics to evaluate [[Actual vs Expected Analysis|actual vs. expected results]]
+> 6. Apply actuarial best practices in evaluating and projecting claim data
 >
 > **Readings:**
 > - Group Insurance, Skwire, Daniel D., 8th Edition, 2021
@@ -72,13 +73,13 @@ verification:
 > - ASOP 41: Actuarial Communications (excluding Appendices) (2f)
 
 > [!example]- Underwriting and Funding {25–40%}
-> The candidate will understand how to apply principles of pricing, [[Risk Assessment|risk assessment]], and [[Funding|funding]] to an [[Underwriting|underwriting situation]].
+> The candidate will understand how to apply principles of pricing, [[Risk Assessment|risk assessment]], and [[Funding|funding]] to an [[Underwriting|underwriting]] situation.
 >
-> 1. Understand the [[Risk|risks]] and opportunities associated with a given contract, [[Underwriting|eligibility requirement]], or [[Funding|funding mechanism]]
+> 1. Understand the risks and opportunities associated with a given contract, [[Underwriting|eligibility requirement]], or [[Funding|funding mechanism]]
 > 2. Understand, evaluate, and apply [[Health Risk Adjustment|risk assessment mechanisms]]
-> 3. Recommend strategies for appropriately pricing, [[Underwriting|underwriting]], and [[Funding|funding case-specific risks]]
-> 4. Describe and apply approaches to [[Credibility|claim credibility]] and pooling
-> 5. Apply [[Total Risk]] Analysis (TRA) strategies to [[Experience Rating|case-specific pricing]]
+> 3. Recommend strategies for appropriately pricing, [[Underwriting|underwriting]], and [[Funding|funding]] case-specific risks
+> 4. Describe and apply approaches to claim [[Credibility|credibility]] and [[Claim Pooling|pooling]]
+> 5. Apply [[Total Risk Analysis|Total Risk Analysis]] (TRA) strategies to [[Experience Rating|case-specific pricing]]
 >
 > **Readings:**
 > - Group Insurance, Skwire, Daniel D., 8th Edition, 2021 (3d)

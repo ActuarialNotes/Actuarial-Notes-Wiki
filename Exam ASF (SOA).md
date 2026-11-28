@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7196ca78ccdf86441a99fa389a5ed5293bcf22c99ec670cfbd4615346dc865a6
+  content_hash: sha256:27ecb566a2297812011a21e9a8726f514e1263c72a48042936a9187487616e7b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -44,29 +44,29 @@ The Actuarial Science Foundations Module provides candidates with insights into 
 
 > [!example]- How We Do Our Work
 >
-> 1. Explain how the Actuarial Control [[Cycle Facilitate|Cycle facilitates]] actuarial work
-> 2. Describe common types of [[Communications Actuary|communications actuaries]] use to facilitate actuarial work
+> 1. Explain how the [[Actuarial Control Cycle]] facilitates actuarial work
+> 2. Describe common types of [[Actuarial Communication|communications]] actuaries use to facilitate actuarial work
 
 > [!example]- External Forces
 >
 > 1. Define [[External Force|external forces]]
-> 2. Describe and explain how the following categories of [[External Force|external forces]] apply within and across global areas of actuarial practice and fit into the Actuarial Control Cycle framework
->    - [[Cultural-social Value|Cultural/social values]]
+> 2. Describe and explain how the following categories of [[External Force|external forces]] apply within and across global [[Actuarial Practice Areas|areas of actuarial practice]] and fit into the [[Actuarial Control Cycle]] framework
+>    - Cultural/social values
 >    - Demographics
->    - [[Governmental Influence|Governmental influences]]
->    - Economic and [[External Environment|business environment]]
->    - [[Physical Environment|Physical environment]]
-> 3. Describe the [[Changing Nature|changing nature]] of [[External Force|external forces]]
+>    - Governmental influences
+>    - Economic and business environment
+>    - Physical environment
+> 3. Describe the changing nature of [[External Force|external forces]]
 > 4. Explain how changes in [[External Force|external forces]] can lead to [[Risk|risk]]
 
 > [!example]- Actuarial Solutions
 >
-> 1. Identify typical actuarial [[Solution|solutions]]
-> 2. Describe [[Important Aspect|important aspects]] of designing solutions
-> 3. Identify [[Data|data]] needed to design a solution
-> 4. Describe and use appropriate [[Modeling|modeling]] techniques to design a solution
-> 5. Describe the importance of assumptions when [[Designing|designing]] a solution
-> 6. Describe the importance of [[Model Validation|validation]] and reconciliation techniques when designing a solution
+> 1. Identify typical actuarial solutions
+> 2. Describe important aspects of [[Solution Design|designing solutions]]
+> 3. Identify data needed to design a solution
+> 4. Describe and use appropriate [[Actuarial Model|modeling]] techniques to design a solution
+> 5. Describe the importance of [[Actuarial Assumptions|assumptions]] when designing a solution
+> 6. Describe the importance of [[Model Validation|validation]] and [[Data Reconciliation|reconciliation]] techniques when designing a solution
 
 ## Source Material
 > [!answer]- Source Material

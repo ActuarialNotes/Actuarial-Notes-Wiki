@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-10-17
   last_checked_by: agent:validate-v1
-  content_hash: sha256:78b546bc4bd10ac02aafdea9770930f914aeb0108ba7ff6ff5e77c97bb524a05
+  content_hash: sha256:723d271c13a09df3196892d51625934c62a2894ba84fc06c4aa8a9741adfb431
   sources:
     - "CAS, Exam Content Outline — United States Regulation and Financial Reporting – Exam 6U, Fall 2026 (Exam_6U_CO_2026_F v02 2026_4_2, 12 pp.), PDF pp.1-12, sha256:11d626dc3093e467832cce0b86eca970c6add2904bb028d36f4c5b6e80356951 — https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf"
     - "CAS, Exam 6U — Regulation and Financial Reporting (US) exam page, read 2026-10-09: window October 19 - October 27, 2026; register by Sep. 29, 2026; refund deadline October 6, 2026; fee $850 ($680 students); 'October 2026 Content Outline' the only outline linked, sha256:ec11b08b8decba6cb4c7372bbb5b3a6afdf164ae5042fbc1b9017d996008713c — https://www.casact.org/exam/exam-6u-regulation-and-financial-reporting-us"
@@ -30,13 +30,13 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 > 3. Describe the current state of [[Insurance Regulation|insurance regulation]] (e.g., [[Sarbanes-Oxley]], [[Dodd-Frank]]) and how current [[Insurance Regulation|regulations]] address [[Specialized Insurance Topics|specialized insurance topics]] (e.g., [[Excess and Surplus Lines]], [[Credit-Based Insurance Scoring]], [[Risk Retention Groups]]).
 > 4. Discuss current [[Solvency Monitoring|programs used to monitor solvency]] ([[Risk-Based Capital|RBC]]).
 > 5. Describe [[Insurance Regulation|regulation]] related to [[Emerging Regulatory Issues|emerging issues]] (e.g., [[Price Optimization]] models, [[Predictive Analytics]]).
-> 6. Discuss [[Tort Litigation|trends]] in [[Tort Litigation]] (e.g., [[Tort Reform]], [[Nuclear Verdicts]], [[Class Action|class action suits]]) and types of [[Litigation Costs|litigation costs]].
+> 6. Discuss trends in [[Tort Litigation]] (e.g., [[Tort Reform]], [[Nuclear Verdicts]], [[Class Action|class action suits]]) and types of [[Litigation Costs|litigation costs]].
 > 7. Describe ways in which [[Latent Liability]] (e.g., [[Mass Tort|mass torts]] like [[Asbestos]]) can affect [[Insurance Industry|P/C insurance companies]].
 >
 > **Readings:** AAA Retained Risk · CASTF Predictive Models · CAS Financial Reporting · Cole and Marzen · Emmanuel · Feldblum (Rating Agencies) · FIO Report · Kucera · McCarty · NAIC APPM Preamble · NAIC IRIS · NAIC Price · NAIC RRG · NAIC Solvency Regulatory Framework · Porter 1 · Porter 2 · Vaughn
 
 > [!example]- B. Government Programs {5–15%}
-> Candidates identify major U.S. [[Government and Industry Insurance Programs|insurance programs]] administered by [[Government and Industry Insurance Programs|government agencies]] and [[Government and Industry Insurance Programs|industry organizations]], understanding objectives, operations, and effectiveness of programs such as [[Automobile Plans]], [[Crop Insurance]], [[Flood Insurance]], [[TRIA]], [[Florida Hurricane Catastrophe Fund|FHCF]], [[Guaranty Funds]], [[Residual Market|Residual Markets]], and [[Workers Compensation Insurance|Workers Compensation]].
+> Candidates identify major U.S. [[Government and Industry Insurance Programs|insurance programs]] administered by government agencies and industry organizations, understanding objectives, operations, and effectiveness of programs such as [[Automobile Plans]], [[Crop Insurance]], [[Flood Insurance]], [[TRIA]], [[Florida Hurricane Catastrophe Fund|FHCF]], [[Guaranty Funds]], [[Residual Market|Residual Markets]], and [[Workers Compensation Insurance|Workers Compensation]].
 >
 > 8. Describe the purpose of [[Government and Industry Insurance Programs|government and industry insurance programs]].
 > 9. Describe the operations and [[Risk Transfer]] process for [[Government and Industry Insurance Programs|government/industry programs]] and their interaction with [[Voluntary Private Insurance Market|voluntary private insurance sector]].
@@ -64,7 +64,7 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 > Candidates use [[Reinsurance Accounting]] terminology and practice, including evaluating [[Risk Transfer|risk transfer]], [[Commutations]], and the [[Financial Statements|financial statement]] impact of [[Reinsurance Strategy|reinsurance strategies]].
 >
 > 21. Describe [[Reinsurance Accounting]] and its impact on [[Financial Statements|financial statements]].
-> 22. Evaluate whether a [[Reinsurance|contract]] qualifies for [[Insurance Accounting]] treatment or [[Deposit Accounting|deposit treatment]].
+> 22. Evaluate whether a contract qualifies for [[Insurance Accounting]] treatment or [[Deposit Accounting|deposit treatment]].
 > 23. Describe the [[Reinsurance Accounting|accounting]] and [[Tax Treatment of Reinsurance|tax treatments]] of [[Commutations]].
 > 24. Evaluate the effectiveness of [[Reinsurance Strategy|reinsurance strategies]] based on the impact to the [[Financial Statements|financial statements]] and [[Key Financial Measures|key financial metrics]].
 > 25. Evaluate the [[Financial Health|health]] of an [[Insurer|insurance entity]] using [[Schedule F]].

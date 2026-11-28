@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2a523c9f1546b7254fac8cc8da1f4c9637c32da852b72df5b9700e1155b448ea
+  content_hash: sha256:774502ebf0bd39860ff4a30af499870ebd40a7eeaf35ce3ff2c7dc770dc407f6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,18 +28,18 @@ verification:
 ## Learning Objectives
 
 > [!example]- Accounting
-> 1. Describe the basic principles of [[Corporate Taxation|corporate taxation]] and the taxation of [[Taxation of Investments|investments held]] by institutions.
+> 1. Describe the basic principles of [[Corporate Taxation|corporate taxation]] and the [[Taxation of Investments|taxation of investments]] held by institutions.
 > 2. Explain why companies are required to produce [[Annual Report|annual reports]].
-> 3. Explain fundamental [[Accounting Standards|accounting concepts]] and terms, and describe the main sources of [[Accounting Regulation|accounting regulation]].
+> 3. Explain fundamental [[Accounting Principles|accounting concepts]] and terms, and describe the main sources of [[Accounting Standards|accounting regulation]].
 > 4. Explain the structure and purpose of the [[Income Statement|income statement]], [[Balance Sheet|balance sheet]], and [[Cash Flow Statement|statement of cash flows]]. and the interactions between them.
-> 5. Construct [[Financial Statements|simple statements]] of [[Financial Position|financial position]] and profit or loss.
+> 5. Construct [[Financial Statements|simple statements of financial position and profit or loss]].
 > 6. Calculate and interpret [[Financial Ratio|financial ratios]].
 
 > [!example]- Corporate Finance
 > 1. Explain the characteristics of various forms of [[Equity Capital|equity capital]] from the point of view of the issuer and the investor.
 > 2. Explain the characteristics of various forms of [[Long-Term Debt|long-term debt capital]] from the point of view of the issuer and the investor.
 > 3. Explain the characteristics of various forms of [[Short-Term Financing|short- and medium-term financing]] from the point of view of the issuer and the investor.
-> 4. Calculate [[Weighted Average Cost of Capital|weighted-average cost of capital]].
+> 4. Calculate [[Cost of Capital|weighted-average cost of capital]].
 > 5. Explain the main methods of [[Capital Budgeting|capital budgeting]].
 > 6. Calculate a project’s [[Internal Rate of Return|investment return]].
 

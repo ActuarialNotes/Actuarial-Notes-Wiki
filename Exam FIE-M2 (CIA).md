@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:57fb4295e179d0294f95b042af0c0c1496c8ce5006e7763888bde9b627ae864e
+  content_hash: sha256:73cd8217212e16d2269da741e3ec093e88aaf7a8bee858211dc2bc4a31487f19
   sources: []
   open_findings: 0
   open_critical: 0
@@ -35,87 +35,87 @@ verification:
 
 > [!example]- Overview of the regulatory framework in Canada
 >
-> 1. Summarize the regulation applicable to the [[Insurance Market|insurance market]] in Canada.
-> 2. Summarize the regulation applicable to the [[Investment Market|investment market]] in Canada.
-> 3. Summarize the regulation applicable to the [[Retirement Market|retirement market]] in Canada.
-> 4. Identify the major regulators of the [[Insurance Sector|insurance sector]] in Canada.
-> 5. Identify the major regulators of the [[Investment Sector|investment sector]] in Canada.
-> 6. Identify the major regulators of the [[Retirement Sector|retirement sector]] in Canada.
+> 1. Summarize the [[Insurance Regulation|regulation applicable to the insurance market]] in Canada.
+> 2. Summarize the [[Securities Regulation|regulation applicable to the investment market]] in Canada.
+> 3. Summarize the [[Canadian Pension Legislation|regulation applicable to the retirement market]] in Canada.
+> 4. Identify the [[Insurance Regulator|major regulators of the insurance sector]] in Canada.
+> 5. Identify the [[Securities Regulator|major regulators of the investment sector]] in Canada.
+> 6. Identify the [[Pension Regulator|major regulators of the retirement sector]] in Canada.
 > 7. Summarize the activities of [[Insurance Regulator|insurance regulators]].
-> 8. Summarize the activities of [[Investment Regulator|investment regulators]].
-> 9. Summarize the activities of the [[Retirement Regulator|retirement regulators]].
+> 8. Summarize the activities of [[Securities Regulator|investment regulators]].
+> 9. Summarize the activities of the [[Pension Regulator|retirement regulators]].
 > 10. Summarize the activities of [[Banking Regulator|banking regulators]].
-> 11. Describe the goals of regulation and laws in the investment and [[Insurance Sector|insurance sectors]].
-> 12. Explain how [[Regulation Protects Consumer|regulation protects consumers]] and investors.
-> 13. Understand the compliance function in an [[Investment Management Organization|investment management organization]].
+> 11. Describe the [[Reasons for Insurance Regulation|goals of regulation]] and laws in the investment and insurance sectors.
+> 12. Explain how [[Consumer Protection|regulation protects consumers]] and investors.
+> 13. Understand the [[Compliance Function|compliance function]] in an investment management organization.
 
 > [!example]- Canadian financial reporting
 >
-> 1. Understand the [[IFRS 17]] framework and contrast the [[General Measurement Model|general measurement model]] and building-block approach with the [[Variable Fee|variable fee]] approach for [[Insurance Contract Liability Measurement|insurance contract liability measurement]].
-> 2. Calculate the components of [[Insurance Contract Liabilities|insurance contract liabilities]] under [[IFRS]] 17.
-> 3. Evaluate profit and losses, including the [[Amortization|amortization]] of the [[Contractual Service Margin|contractual service margin]] (CSM) , under the [[IFRS 17]] framework, with use of [[Insurance Cash Flows|insurance cash flows]] that vary and do not vary with underlying items.
-> 4. Discuss the methods of construction of [[Discount Rate|discount rates]] and [[Yield Curve|yield curve]] under [[IFRS 17]] including the estimation of the [[Illiquidity Premium|illiquidity premium]].
-> 5. Describe how [[Climate-Related Risk|climate-related risks]] could impact the [[Valuation|valuation]] assumptions for pricing and reserving.
-> 6. Determine key actuarial components of [[IFRS 17 Financial Statement|IFRS 17 financial statements]].
-> 7. Calculate key [[Key Financial Measures|financial metrics]] and evaluate an [[Insurer's Financial Performance|insurer’s financial performance]] and strength based on such metrics.
-> 8. Describe the [[Appointed Actuary's|Appointed Actuary’s]] role with respect to [[IFRS 17 Financial Reporting|IFRS 17 financial reporting]].
+> 1. Understand the [[IFRS 17]] framework and contrast the [[General Measurement Model|general measurement model]] and building-block approach with the [[Variable Fee Approach|variable fee approach]] for insurance contract liability measurement.
+> 2. Calculate the components of [[Insurance Contract Liabilities|insurance contract liabilities]] under [[IFRS 17]].
+> 3. Evaluate profit and losses, including the amortization of the [[Contractual Service Margin|contractual service margin]] (CSM) , under the [[IFRS 17]] framework, with use of [[Insurance Cash Flows|insurance cash flows]] that vary and do not vary with underlying items.
+> 4. Discuss the methods of construction of [[IFRS 17 Discount Rates|discount rates]] and [[Yield Curve|yield curve]] under [[IFRS 17]] including the estimation of the [[Illiquidity Premium|illiquidity premium]].
+> 5. Describe how [[Climate Risk|climate-related risks]] could impact the valuation assumptions for pricing and reserving.
+> 6. Determine key actuarial components of [[IFRS 17 Financial Statements|IFRS 17 financial statements]].
+> 7. Calculate key [[Key Financial Measures|financial metrics]] and evaluate an insurer’s financial performance and strength based on such metrics.
+> 8. Describe the [[Appointed Actuary Responsibilities|Appointed Actuary’s role]] with respect to IFRS 17 financial reporting.
 
 > [!example]- Considerations in Canadian practice
 >
-> 1. Describe and explain the [[Insurance Market Stakeholder|insurance market stakeholders]], how they interact, and their needs.
-> 2. Describe and explain the [[Investment Market Stakeholder|investment market stakeholders]], how they interact, and their needs.
-> 3. Describe and explain the [[Banking Market Stakeholder|banking market stakeholders]], how they interact, and their needs.
-> 4. Understand the implications of [[Replacing LIBOR|replacing LIBOR]] with alternative [[Reference Rate|reference rates]].
-> 5. Understand and discuss the [[Latest Development|latest developments]] of environmental, social, and [[Corporate Governance|governance]] (ESG) investing in Canada.
+> 1. Describe and explain the insurance market stakeholders, how they interact, and their needs.
+> 2. Describe and explain the investment market stakeholders, how they interact, and their needs.
+> 3. Describe and explain the banking market stakeholders, how they interact, and their needs.
+> 4. Understand the implications of [[LIBOR Transition|replacing LIBOR]] with [[Alternative Reference Rate|alternative reference rates]].
+> 5. Understand and discuss the latest developments of [[ESG Investing|environmental, social, and governance (ESG) investing]] in Canada.
 > 6. Discuss the impacts and potential of [[Insurtech|insurtech]].
-> 7. Discuss the application of blockchain and cryptocurrencies on [[Insurance|insurance]].
+> 7. Discuss the application of [[Blockchain|blockchain]] and [[Cryptocurrency|cryptocurrencies]] on insurance.
 > 8. Explain the basic properties of a [[Smart Contract|smart contract]].
-> 9. Understand centralization versus decentralization and the concept of [[Distributed Consensus|distributed consensus]] in the context of cryptocurrencies.
-> 10. Understand the basics of [[Climate Science|climate science]] and its impact on the work of [[Actuary|actuaries]].
-> 11. Describe the process to [[Conduct Climate-Scenario|conduct climate-scenario]] analysis for [[Financial Institution|financial institutions]].
+> 9. Understand centralization versus decentralization and the concept of [[Distributed Consensus|distributed consensus]] in the context of [[Cryptocurrency|cryptocurrencies]].
+> 10. Understand the basics of [[Climate Science|climate science]] and its impact on the work of actuaries.
+> 11. Describe the process to conduct [[Climate Scenario Analysis|climate-scenario analysis]] for financial institutions.
 
 > [!example]- Strategic decision-making
 >
-> 1. Analyze an [[Organization's External Environment|organization’s external environment]] and [[Internal Organization|internal organization]].
-> 2. Describe and apply strategic management models, including [[Porter's Five Forces|Porter’s five forces]] and value-chain analysis.
+> 1. Analyze an organization’s [[External Environment|external environment]] and internal organization.
+> 2. Describe and apply [[Strategic Management|strategic management]] models, including [[Porter's Five Forces|Porter’s five forces]] and [[Value Chain Analysis|value-chain analysis]].
 > 3. Describe types of [[Business-Level Strategy|business-level strategies]] and recommend an appropriate [[Business-Level Strategy|business-level strategy]] for a given situation.
 > 4. Explain the impact of [[Competitive Dynamics|competitive dynamics]] on strategic management.
-> 5. Develop and apply [[Causal Loop Diagram|causal loop diagrams]] that model the [[Feedback Structure|feedback structure]] of [[Complex System|complex systems]].
-> 6. Apply stocks and flows to [[Dynamic Modelling|dynamic modelling]].
-> 7. Apply [[Dynamic Modelling|dynamic modelling]] to business decisions.
-> 8. Understand what is meant by [[Strategic Thinking|strategic thinking]] and management process.
-> 9. Determine [[Strategic Question|strategic questions]] related to [[Business Sustainability|business sustainability]] and [[Corporate Governance|corporate governance]].
-> 10. Develop a [[Strategic Plan|strategic plan]].
-> 11. Evaluate the impact of a [[Strategic Plan|strategic plan]] on the [[Financial Statement|financial statement]] and [[Capital Resource|capital resources]] of an entity.
+> 5. Develop and apply [[Causal Loop Diagram|causal loop diagrams]] that model the feedback structure of [[Complex System|complex systems]].
+> 6. Apply [[Stock and Flow Diagram|stocks and flows]] to [[System Dynamics|dynamic modelling]].
+> 7. Apply [[System Dynamics|dynamic modelling]] to business decisions.
+> 8. Understand what is meant by [[Strategic Thinking|strategic thinking]] and [[Strategic Management Process|management process]].
+> 9. Determine strategic questions related to [[Business Sustainability|business sustainability]] and [[Corporate Governance|corporate governance]].
+> 10. Develop a [[Strategic Planning|strategic plan]].
+> 11. Evaluate the impact of a [[Strategic Planning|strategic plan]] on the [[Financial Statements|financial statement]] and capital resources of an entity.
 
 > [!example]- Asset and portfolio management
 >
-> 1. Describe the [[Portfolio Management Process|portfolio management process]], and the role of [[Investment Policy Statement|investment policy]], the [[Investment Actuary|investment actuary]], and [[External Portfolio Manager|external portfolio managers]].
-> 2. Describe and evaluate how a company's objectives, needs, and [[Constraint|constraints]] affect [[Investment Strategy|investment strategy]] and [[Portfolio|portfolio]] construction.
+> 1. Describe the [[Portfolio Management Process|portfolio management process]], and the role of [[Investment Policy Statement|investment policy]], the [[Investment Actuary|investment actuary]], and external portfolio managers.
+> 2. Describe and evaluate how a company's objectives, needs, and constraints affect [[Investment Strategy|investment strategy]] and [[Portfolio Construction|portfolio construction]].
 > 3. Describe the role of and significant considerations related to the design and function of [[Asset Allocation|asset-allocation strategies]].
-> 4. Describe [[Fixed-Asset Portfolio|fixed-asset portfolio]] management methods, [[Immunization|immunization]] (including derivatives), [[Cash-Matching Strategy|cash-matching strategies]], and [[Convexity|convexity]].
-> 5. Describe and assess alternative [[Portfolio|investment portfolios]] in the context of an [[Insurance Company Portfolio|insurance company portfolio]].
-> 6. Describe and apply methods and processes for evaluating [[Portfolio Performance|portfolio performance]], including [[Performance Attribution|performance attribution]], sources of earnings analysis on [[Investment Income|investment income]], benchmarks, metrics, and [[Risk-Adjusted Performance Appraisal|risk-adjusted performance appraisals]].
+> 4. Describe [[Fixed Income Portfolio|fixed-asset portfolio]] management methods, [[Immunization|immunization]] (including derivatives), [[Cash Flow Matching|cash-matching strategies]], and [[Convexity|convexity]].
+> 5. Describe and assess [[Alternative Investment|alternative investment]] portfolios in the context of an insurance company portfolio.
+> 6. Describe and apply methods and processes for evaluating [[Performance Measurement|portfolio performance]], including [[Performance Attribution|performance attribution]], [[Sources of Earnings|sources of earnings]] analysis on investment income, benchmarks, metrics, and [[Risk-Adjusted Performance|risk-adjusted performance]] appraisals.
 > 7. Describe the principles of [[Liquidity Risk|liquidity risk]] management.
-> 8. Describe [[Hedging|hedging]] against the cost of borrowing through [[Forward Rate|forward rate]], futures and perform related calculations.
-> 9. Demonstrate understanding of [[Regulator Guidance|regulator guidance]] and context for different approaches to [[Responsible Investment|responsible investment]] and, specifically, the integration of ESG factors in the [[Investment Process|investment process]].
+> 8. Describe [[Hedging|hedging]] against the cost of borrowing through [[Forward Rate Agreement|forward rate]], [[Futures Contract|futures]] and perform related calculations.
+> 9. Demonstrate understanding of regulator guidance and context for different approaches to [[Responsible Investment|responsible investment]] and, specifically, the integration of [[ESG|ESG factors]] in the investment process.
 > 10. Demonstrate an understanding of the underlying issues that constitute factors within each of the [[ESG]] areas.
-> 11. Demonstrate an understanding of the [[ESG Market|ESG market]]: relevance, size, scope, key drivers and challenges, and [[Risk|risks]] and opportunities.
+> 11. Demonstrate an understanding of the [[ESG Market|ESG market]]: relevance, size, scope, key drivers and challenges, and risks and opportunities.
 
 > [!example]- Communication and organizational behaviour
 >
-> 1. Explain differences between good and [[Poor Communication|poor communication]] techniques and their implications.
-> 2. Apply techniques to [[Structure Ideas|structure ideas]] logically.
+> 1. Explain differences between [[Effective Communication|good and poor communication]] techniques and their implications.
+> 2. Apply techniques to [[Structuring Ideas|structure ideas]] logically.
 > 3. Develop clear, [[Fact-Based Message|fact-based messages]] that can be communicated persuasively.
-> 4. Explain the role of [[Cognitive Bias|cognitive biases]] on [[Making Suboptimal Individual|making suboptimal individual]] decisions.
-> 5. Evaluate the role of organizational behavior on [[Organizational Decision-Making Process|organizational decision-making processes]] and efficacy.
-> 6. Explain why communication is strategically important to [[Organization|organizations]].
-> 7. Describe how information is communicated within [[Organization|organizations]].
-> 8. Describe organizational and [[Individual Barrier|individual barriers]] to [[Effective Communication|effective communication]].
-> 9. Identify the [[Risk|risks]] of [[Ineffective Communication|ineffective communication]].
-> 10. Explain how to [[Overcome Communication Barrier|overcome communication barriers]] and [[Minimize Risk|minimize risks]] of [[Ineffective Communication|ineffective communication]].
-> 11. Recognize the influence of culture and diversity on [[Communication|communication]].
-> 12. Apply the [[CIA Standard|CIA Standards]] of Practice and Rules of [[Professional Conduct]] in [[Business Communication|business communication]].
+> 4. Explain the role of [[Cognitive Bias|cognitive biases]] on making suboptimal individual decisions.
+> 5. Evaluate the role of [[Organizational Behavior|organizational behavior]] on organizational decision-making processes and efficacy.
+> 6. Explain why [[Organizational Communication|communication]] is strategically important to organizations.
+> 7. Describe how information is [[Organizational Communication|communicated within organizations]].
+> 8. Describe [[Communication Barrier|organizational and individual barriers]] to [[Effective Communication|effective communication]].
+> 9. Identify the risks of [[Ineffective Communication|ineffective communication]].
+> 10. Explain how to overcome [[Communication Barrier|communication barriers]] and minimize risks of [[Ineffective Communication|ineffective communication]].
+> 11. Recognize the influence of culture and diversity on [[Cross-Cultural Communication|communication]].
+> 12. Apply the [[Standards of Practice|CIA Standards of Practice]] and [[CIA Rules of Professional Conduct|Rules of Professional Conduct]] in [[Business Communication|business communication]].
 
 ## Source Material
 > [!answer]- Source Material

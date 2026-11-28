@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0dcb7513f39a37b4ed0b10b1453de249a22d552046a624a03e7bd40100f28cb3
+  content_hash: sha256:73217ed99edf3afecd3241d91e0ee6cf615d31eac04ebe5cf36060cf1694643b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,60 +40,62 @@ verification:
 ## Learning Objectives
 
 > [!example]- D. Traditional actuarial solutions
-> The [[Fourth Portion|fourth portion]] of the [[Module Complements University|module complements university]] or other [[Recognized Education|recognized education]] by reintroducing actuarial solutions to traditional problems. Fields of application of such traditional solutions could be [[Pension|pensions]], [[Life Insurance|life insurance]], or general insurance.
+> The fourth portion of the module complements university or other recognized education by reintroducing actuarial solutions to traditional problems. Fields of application of such traditional solutions could be [[Pension Plan|pensions]], [[Life Insurance|life insurance]], or [[Property and Casualty Insurance|general insurance]].
 >
 > **1. Complement of long-term actuarial mathematics**
 >
-> 1. Describe why and how models are used for pricing, reserving, and assessing profitability and sustainability of [[Life Insurance Product|life insurance products]] or [[Pension Arrangement|pension arrangements]].
-> 2. Apply actuarial models and [[Cash Flow|cash-flow]] techniques used in pricing, reserving, and assessing profitability of contracts for [[Contingent Payment|contingent payments]] with appropriate allowance for [[Expenses|expenses]] of [[Life Insurance|life insurance]] and [[Pension Fund|pension fund]] applications.
-> 3. Describe typical and practical applications of [[Traditional Long-Term|traditional long-term]] solutions, building on solutions commonly considered in a [[University Education|university education]].
+> 1. Describe why and how models are used for [[Insurance Pricing|pricing]], [[Reserve|reserving]], and [[Profit Testing|assessing profitability]] and sustainability of [[Life Insurance|life insurance products]] or [[Pension Plan|pension arrangements]].
+> 2. Apply actuarial models and [[Cash Flow Projection|cash-flow techniques]] used in pricing, reserving, and assessing profitability of contracts for [[Contingent Payment|contingent payments]] with appropriate allowance for [[Expenses|expenses]] of [[Life Insurance|life insurance]] and [[Pension Plan|pension fund]] applications.
+> 3. Describe typical and practical applications of traditional long-term solutions, building on solutions commonly considered in a university education.
 > 4. Compare and justify actuarial solutions relative to long-term applications in the context of [[Life Insurance|life insurance]] and [[Pension|pension]].
-> 5. Draw connections between simple solutions part of a [[University Education|university education]] and [[Advanced Actuarial Problems Relative|advanced actuarial problems relative]] to long-term applications.
+> 5. Draw connections between simple solutions part of a university education and advanced actuarial problems relative to long-term applications.
 >
 > **2. Complement of short-term actuarial mathematics**
 >
-> 1. Describe why and how models are used for pricing, reserving, and assessing profitability of [[Short-Term Insurance Product|short-term insurance products]].
-> 2. Apply actuarial models and [[Projected Cash-Flow|projected cash-flow]] techniques in pricing, reserving, and assessing profitability of contracts for [[Contingent Payment|contingent payments]], with appropriate allowance for [[Expenses|expenses]] of [[Short-Term Insurance Coverage|short-term insurance]].
-> 3. Describe typical and practical applications of [[Traditional Short-Term|traditional short-term]] solutions, building on solutions already considered in [[University Education|university education]].
-> 4. Compare and justify actuarial solutions relative to [[Short-Term|short-term]] applications.
-> 5. Draw connections between simple solutions part of a [[University Education|university education]] and [[Advanced Actuarial Problems Relative|advanced actuarial problems relative]] to short-term applications.
+> 1. Describe why and how models are used for [[Insurance Pricing|pricing]], [[Loss Reserving|reserving]], and [[Insurance Profitability|assessing profitability]] of [[Short-Term Insurance Coverage|short-term insurance products]].
+> 2. Apply actuarial models and [[Cash Flow Projection|projected cash-flow techniques]] in pricing, reserving, and assessing profitability of contracts for [[Contingent Payment|contingent payments]], with appropriate allowance for [[Expenses|expenses]] of [[Short-Term Insurance Coverage|short-term insurance]].
+> 3. Describe typical and practical applications of traditional short-term solutions, building on solutions already considered in university education.
+> 4. Compare and justify actuarial solutions relative to short-term applications.
+> 5. Draw connections between simple solutions part of a university education and advanced actuarial problems relative to short-term applications.
 >
 > **3. Communication of results and uncertainties**
 >
-> 1. Recognize appropriate [[Model Output|model outputs]] to communicate the key elements of an actuarial solution and uncertainties, tailored to the intended audience.
+> 1. Recognize appropriate model outputs to [[Actuarial Communication|communicate]] the key elements of an actuarial solution and [[Uncertainty|uncertainties]], tailored to the intended [[Audience|audience]].
 
 > [!example]- E. Advanced actuarial models and predictive analytics applications
-> This final portion of the [[Module Introduces Predictive Modelling|module introduces predictive modelling]] to actuarial problems, building on the [[Predictive Analytics Models Taught|predictive analytics models taught]] at [[Canadian University|Canadian universities]] or through other [[Recognized Actuarial Education|recognized actuarial education]] to prepare participants for the workplace. Examples will be applicable to all practice areas.
+> This final portion of the module introduces [[Predictive Analytics|predictive modelling]] to actuarial problems, building on the predictive analytics models taught at Canadian universities or through other recognized actuarial education to prepare participants for the workplace. Examples will be applicable to all practice areas.
 >
 > **1. Notions in predictive analytics**
 >
 > 1. Identify the problem to be solved using [[Predictive Analytics|predictive analytics]] techniques.
-> 2. Understand the business objectives, statistical objectives, and [[Constraint|constraints]] of a problem, including implementation limitations and challenges.
-> 3. Explain how to create models that fit a [[Business|business]] problem and that can be validated, monitored, and updated.
-> 4. Identify common issues and pitfalls such as [[Correlation|correlation]] and causation, impact of [[Data Biase|data biases]], and [[Overfitting|overfitting]] models.
+> 2. Understand the business objectives, statistical objectives, and constraints of a problem, including implementation limitations and challenges.
+>    - *Key concepts:* [[Problem Definition]]
+> 3. Explain how to create models that fit a business problem and that can be [[Model Validation|validated]], [[Model Monitoring|monitored]], and updated.
+> 4. Identify common issues and pitfalls such as [[Correlation and Causation|correlation and causation]], impact of [[Data Bias|data biases]], and [[Overfitting|overfitting]] models.
 >
 > **2. Data and systems**
 >
 > 1. Describe measures of [[Data Quality|data quality]] and understand the importance of appropriate data.
-> 2. Construct datasets and use appropriate tools for cleaning, restructuring, and transforming data to be suitable for solving real-world problems, including how to [[Missing Data|handle missing data]].
-> 3. Describe various [[Tidy Data|data structures]], sources of data, and their characteristics, including extremely [[Large Dataset|large datasets]].
-> 4. Describe the possible aims of a data analysis (e.g., descriptive, inferential, [[Predictive|predictive]]).
-> 5. Explain the ethical, legal, and regulatory issues involved in using [[Personal Data|personal data]] and others’ work.
-> 6. Explain the main issues to be addressed by a [[Data Governance Policy|data governance policy]] and its importance for an organization.
-> 7. Explain the [[Risk|risks]] associated with use of data (including [[Algorithmic Decision-Making|algorithmic decision-making]]).
+> 2. Construct datasets and use appropriate tools for [[Data Cleaning|cleaning]], restructuring, and transforming data to be suitable for solving real-world problems, including how to handle [[Missing Data|missing data]].
+> 3. Describe various [[Structured Data|data structures]], sources of data, and their characteristics, including extremely [[Big Data|large datasets]].
+> 4. Describe the possible aims of a data analysis (e.g., [[Descriptive Statistics|descriptive]], [[Statistical Inference|inferential]], [[Predictive Analytics|predictive]]).
+> 5. Explain the [[Data Ethics|ethical]], legal, and regulatory issues involved in using [[Personal Data|personal data]] and others’ work.
+> 6. Explain the main issues to be addressed by a [[Data Governance|data governance policy]] and its importance for an organization.
+> 7. Explain the risks associated with use of data (including [[Algorithmic Decision-Making|algorithmic decision-making]]).
 >
 > **3. Model selection and validation**
 >
-> 1. Evaluate the appropriateness of a model and its assumptions for addressing the [[Business|business]] problem.
-> 2. Understand the difference between a stochastic and a deterministic model and identify the [[Advantages-disadvantage|advantages/disadvantages]] of each.
-> 3. Explain the purposes of scenario-based and [[Proxy|proxy]] models.
-> 4. Understand the short- and [[Long-Run Property|long-run properties]] of a model, and how this may be relevant in deciding whether a model is suitable for a particular application.
-> 5. Apply parsimony to model selection, balancing model complexity and [[Accuracy|accuracy]].
-> 6. Discuss the [[Operational Excellence|business processes]] and [[Limitations Relative|limitations relative]] to the implementation of a predictive model.
-> 7. Use test data to estimate and confirm model [[Parameter|parameters]].
-> 8. Use graphical and [[Quantitative|quantitative]] tools to validate and monitor the model.
-> 9. Plan and produce a model with [[Clear Documentation|clear documentation]], enabling detailed checking and [[High-Level Scrutiny|high-level scrutiny]].
-> 10. Perform checks on the results of a model, including applying sensitivity of assumptions and/or scenario [[Test|tests]].
+> 1. Evaluate the appropriateness of a model and its assumptions for addressing the business problem.
+>    - *Key concepts:* [[Model Validation]]
+> 2. Understand the difference between a [[Stochastic Model|stochastic]] and a [[Deterministic Model|deterministic model]] and identify the advantages/disadvantages of each.
+> 3. Explain the purposes of [[Scenario-Based Model|scenario-based]] and [[Proxy Model|proxy models]].
+> 4. Understand the short- and long-run properties of a model, and how this may be relevant in deciding whether a model is suitable for a particular application.
+> 5. Apply [[Parsimony|parsimony]] to [[Model Selection|model selection]], balancing model complexity and accuracy.
+> 6. Discuss the business processes and limitations relative to the [[Model Implementation|implementation of a predictive model]].
+> 7. Use [[Model Training and Evaluation|test data]] to estimate and confirm model parameters.
+> 8. Use graphical and quantitative tools to [[Model Validation|validate]] and [[Model Monitoring|monitor]] the model.
+> 9. Plan and produce a model with clear [[Model Documentation|documentation]], enabling detailed checking and high-level scrutiny.
+> 10. Perform checks on the results of a model, including applying [[Sensitivity Testing|sensitivity of assumptions]] and/or [[Scenario Testing|scenario tests]].
 >
 > **4. Communication of results and uncertainties**
 >

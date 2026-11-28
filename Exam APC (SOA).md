@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:03562b20094d957f6826ed73e89040d888c34cac1b26b480bfc551fbc5aeb9d2
+  content_hash: sha256:228f28761999c359e2b7ff9810f61d00b540d9d4660c8b3b61dc45b15428d0fa
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,8 +37,8 @@ The **Associateship Professionalism Course (APC)** is the final requirement for 
 > 4. [[Legal Liability|Legal liability]]
 
 > [!example]- Case Discussion
-> 1. Examine and discuss [[Professional Ethics|ethics]] [[Case Study|case studies]].
-> 2. Analyze and recommend solutions that align with the [[Code of Professional Conduct]], [[Actuarial Standards of Practice|Standards of Practice]], ethics and [[Legal Liability|legal liability]].
+> 1. Examine and discuss [[Professional Ethics|ethics]] case studies.
+> 2. Analyze and recommend solutions that align with the [[Code of Professional Conduct]], [[Actuarial Standards of Practice|Standards of Practice]], [[Professional Ethics|ethics]] and [[Legal Liability|legal liability]].
 
 ## Source Material
 > [!answer]- Source Material

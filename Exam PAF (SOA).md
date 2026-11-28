@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5020fc9733110885817682796ac0011aa620c4e4aaa5798a24d65619bca19b44
+  content_hash: sha256:40e6ffc0a6d53b43f310bc521a49efc7d524b6e2c8e33ef81bd71db4b4ad244b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -42,35 +42,35 @@ Welcome to the Pre-Actuarial Foundations Module! As you embark on this journey o
 ## Learning Objectives
 
 > [!example]- Role of the Professional Actuary
-> The purpose of this topic is to provide a [[Brief History|brief history]] of the actuarial profession, to consider the future of the profession, to explore the role of [[Today's Actuary|today’s actuary]], to detail the [[Actuary's Skill Set|actuary’s skill sets]] and to review the [[Profession's Code|profession’s codes]] of conduct.
+> The purpose of this topic is to provide a brief [[History of the Actuarial Profession|history of the actuarial profession]], to consider the future of the profession, to explore the role of today’s [[Actuary|actuary]], to detail the actuary’s skill sets and to review the profession’s [[Code of Professional Conduct|codes of conduct]].
 >
-> 1. Describe important historical [[Events Influencing|events influencing]] the actuarial profession
-> 2. Describe today’s and [[Tomorrow's|tomorrow's]] actuarial practice
+> 1. Describe important [[History of the Actuarial Profession|historical events influencing the actuarial profession]]
+> 2. Describe today’s and tomorrow's [[Actuarial Practice Areas|actuarial practice]]
 > 3. Define “[[Actuary|actuary]]”
-> 4. Identify the [[Actuary's|actuary’s]] knowledge, skills and abilities
-> 5. Describe what an [[Actuary Contribute|actuary contributes]] as a professional
+> 4. Identify the actuary’s knowledge, skills and abilities
+> 5. Describe what an actuary contributes as a [[Professionalism|professional]]
 
 > [!example]- What Actuaries Do
-> What do [[Actuary|actuaries]] do, day-to-day? How do they identify, assess, and manage [[Risk|risk]] in various areas of specialization or function? How do they reduce [[Financial Insecurity|financial insecurity]]? How do they protect individuals, companies, and other organizations from unforeseen or burdensome financial effects of random, [[Contingent Event|contingent events]]? And how do they communicate most effectively to bring about their desired results? [[Actuaries Focus|Actuaries focus]] on understanding the objectives of the [[Financial Security System|financial security system]]. They understand that, in their work, tradeoffs are often needed. There are [[Many Stakeholder|many stakeholders]] with [[Disparate Need|disparate needs]] associated with [[Modern Financial Security System|modern financial security systems]]. [[Actuary|Actuaries]] must work with the available products, plans, and programs to design policies to meet the [[Stakeholders' Need|stakeholders’ needs]], whether within a private, public, or [[Governmental Financial Security System|governmental financial security system]].
+> What do [[Actuary|actuaries]] do, day-to-day? How do they identify, assess, and manage [[Risk|risk]] in various areas of specialization or function? How do they reduce financial insecurity? How do they protect individuals, companies, and other organizations from unforeseen or burdensome financial effects of random, contingent events? And how do they communicate most effectively to bring about their desired results? Actuaries focus on understanding the objectives of the [[Financial Security System|financial security system]]. They understand that, in their work, tradeoffs are often needed. There are many [[Stakeholder|stakeholders]] with disparate needs associated with modern [[Financial Security System|financial security systems]]. [[Actuary|Actuaries]] must work with the available products, plans, and programs to design policies to meet the stakeholders’ needs, whether within a private, public, or governmental [[Financial Security System|financial security system]].
 >
 > 1. Define [[Risk|risk]].
-> 2. Explain how [[Financial Security Systems Interact|financial security systems interact]] to [[Combat Financial Insecurity|combat financial insecurity]]
-> 3. Explain ways in which [[Actuary|actuaries]] manage [[Risk|risk]]
-> 4. Describe the [[Actuary's Contribution|actuary’s contributions]] within each area of practice
-> 5. Identify [[Services Actuary|services actuaries]] provide for [[Financial Security System|financial security systems]]
-> 6. Describe how [[Actuary|actuaries]] use the Actuarial Control Cycle to manage [[Risk|risk]]
-> 7. Explain why it is crucial for [[Professional Actuary|professional actuaries]] to be [[Effective Communicator|effective communicators]]
+> 2. Explain how [[Financial Security System|financial security systems]] interact to combat financial insecurity
+> 3. Explain ways in which [[Actuary|actuaries]] [[Risk Management|manage risk]]
+> 4. Describe the actuary’s contributions within each [[Actuarial Practice Areas|area of practice]]
+> 5. Identify services actuaries provide for [[Financial Security System|financial security systems]]
+> 6. Describe how [[Actuary|actuaries]] use the [[Actuarial Control Cycle]] to manage [[Risk|risk]]
+> 7. Explain why it is crucial for professional actuaries to be [[Actuarial Communication|effective communicators]]
 
 > [!example]- Building Your Emotional Intelligence Skills
-> [[Actuaries Need High Emotional Intelligence|Actuaries need high emotional intelligence]] skills, as well as technical skills, to be successful in their work. This section will introduce you to the topic of [[Emotional Intelligence]], the Reflect-Adapt-Relate model, and how [[Emotional Intelligence]] will help you to become a [[Better Actuary|better actuary]].
+> Actuaries need high [[Emotional Intelligence|emotional intelligence]] skills, as well as technical skills, to be successful in their work. This section will introduce you to the topic of [[Emotional Intelligence]], the [[Reflect-Adapt-Relate Model|Reflect-Adapt-Relate model]], and how [[Emotional Intelligence]] will help you to become a better actuary.
 >
-> 1. Define [[Emotional Intelligence|emotional intelligence]] and explain its importance to an [[Actuary's Success|actuary’s success]] in their career
+> 1. Define [[Emotional Intelligence|emotional intelligence]] and explain its importance to an actuary’s success in their career
 > 2. Plan specific actions to improve your [[Emotional Intelligence|emotional intelligence]]
-> 3. Use self-awareness techniques to identify [[Emotional Trigger|emotional triggers]]
-> 4. Use adaptability approaches to manage [[Impulse|impulses]]
-> 5. Use [[Social Awareness|social awareness]] techniques to [[Plan Simple Communication|plan simple communication]]
-> 6. Recall the importance of identifying problems and proposing solutions in [[Problem-Solving Process|problem-solving processes]].
-> 7. Explain the importance of [[Emotional Intelligence|emotional intelligence]] to an actuarial [[Leader's Success|leader’s success]] in their career
+> 3. Use [[Self-Awareness|self-awareness]] techniques to identify [[Emotional Trigger|emotional triggers]]
+> 4. Use [[Adaptability|adaptability]] approaches to manage impulses
+> 5. Use [[Social Awareness|social awareness]] techniques to plan simple communication
+> 6. Recall the importance of identifying problems and proposing solutions in [[Problem Solving|problem-solving processes]].
+> 7. Explain the importance of [[Emotional Intelligence|emotional intelligence]] to an actuarial leader’s success in their career
 
 ## Source Material
 > [!answer]- Source Material

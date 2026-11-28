@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2bb0b47dfe94ae9f0e0202bb577a4cf9428777f58d2082b91c2e4b1726fd81ab
+  content_hash: sha256:23a29e8c3e159bd0828f82da0cd88d11233a5c0f611361ca093980dad7615afe
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,9 +29,9 @@ verification:
 
 > [!example]- Mathematical Statistics
 > 1. Explain the concepts of [[Random Sample|random sampling]], [[Statistical Inference|statistical inference]] and [[Sampling Distribution|sampling distribution]], and state and use basic [[Sampling Distribution|sampling distributions]].
-> 2. Describe the main methods of estimation and the [[Properties of Estimators|main properties]] of [[Estimator|estimators]], and apply them. The only required method is [[Maximum Likelihood Estimation|maximum likelihood]] and properties include [[Bias|bias]], [[Variance|variance]], [[Mean Square Error|mean squared error]], [[Consistency|consistency]], [[Efficiency|efficiency]], and [[Minimum Variance|UMVUE]].
-> 3. Construct [[Confidence Interval|confidence intervals]] for [[Parameter Estimation|unknown parameters]], including the mean, differences of two means, [[Variance|variances]], and proportions.
-> 4. Test [[Hypothesis Testing|hypotheses]]. Concepts to be covered include [[Neyman-Pearson Lemma]], significance and [[Power of a Test|power]], [[Likelihood Ratio Test|likelihood ratio test]], and [[Information Criteria|information criteria]]. Tests should include for mean, [[Variance|variance]], [[Contingency Table|contingency tables]], and [[Chi-Square Goodness-of-Fit Test|goodness-of-fit]].
+> 2. Describe the main [[Parameter Estimation|methods of estimation]] and the main properties of [[Estimator|estimators]], and apply them. The only required method is [[Maximum Likelihood Estimation|maximum likelihood]] and properties include [[Bias|bias]], [[Variance|variance]], [[Mean Square Error|mean squared error]], [[Consistency|consistency]], [[Efficiency|efficiency]], and [[Minimum Variance|UMVUE]].
+> 3. Construct [[Confidence Interval|confidence intervals]] for unknown parameters, including the mean, differences of two means, [[Variance|variances]], and proportions.
+> 4. Test [[Hypothesis Testing|hypotheses]]. Concepts to be covered include [[Neyman-Pearson Lemma]], [[Type I Error|significance]] and [[Power of a Test|power]], [[Likelihood Ratio Test|likelihood ratio test]], and [[Information Criteria|information criteria]]. Tests should include for mean, [[Variance|variance]], [[Contingency Table|contingency tables]], and [[Chi-Square Goodness-of-Fit Test|goodness-of-fit]].
 
 ## Source Material
 > [!answer]- Source Material

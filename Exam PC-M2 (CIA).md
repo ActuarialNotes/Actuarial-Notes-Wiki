@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:06fd615191c7d222578bd919894da66c7a05bb456c83a6fb318b142680dcef5e
+  content_hash: sha256:cbbc6066bac28545dd36f596613bffac2dacd2ed744652f1d442fe3c88502e72
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,83 +38,84 @@ verification:
 > [!example]- Introduction to property insurance
 >
 > 1. Explain [[Property Insurance|property insurance]] and how it works.
-> 2. Describe the elements of a [[Property Insurance Policy|property insurance policy]].
+> 2. Describe the elements of a [[Property Insurance|property insurance]] policy.
 > 3. Describe the evolution of [[Property Insurance|property insurance]].
 > 4. Describe who and what are covered in [[Property Insurance|property insurance]].
-> 5. Identify and describe the development of [[Property Insurance Contract|property insurance contracts]] and key concepts, including [[Claim|claim]] concepts.
+> 5. Identify and describe the development of [[Property Insurance|property insurance]] contracts and key concepts, including claim concepts.
 
 > [!example]- Legislation and general principles in common-law provinces and territories and Québec
 >
 > 1. Explain the legal context for [[Property Insurance|property insurance]].
-> 2. Describe the legislation and its interaction with [[Property Policy|property policies]].
-> 3. Describe the impact of [[Privacy Law|privacy laws]] in [[Property Insurance|property insurance]].
+> 2. Describe the legislation and its interaction with property policies.
+>    - *Key concepts:* [[Statutory Condition]]
+> 3. Describe the impact of [[Privacy Law|privacy laws]] in property insurance.
 
 > [!example]- Perils and hazards
 >
 > 1. Define “[[Peril|peril]].”
-> 2. Explain the scope of [[Property Insurance|property insurance]] including key concepts such as [[Fortuitous Event|fortuitous event]] and perils and [[Risk|risk]].
-> 3. Identify and describe the [[Named Peril|named perils]] in [[Insurance Bureau of Canada]] [[Habitational Form|Habitational Forms]]: discussion.
+> 2. Explain the scope of [[Property Insurance|property insurance]] including key concepts such as [[Fortuitous Event|fortuitous event]] and perils and risk.
+> 3. Identify and describe the [[Named Peril|named perils]] in [[IBC Habitational Forms|Insurance Bureau of Canada Habitational Forms]]: discussion.
 > 4. Identify and describe [[Non-Standard Peril|non-standard perils]].
 > 5. Describe and provide examples of [[Hazard|hazards]].
 
 > [!example]- Anatomy of a property policy: Overview
 >
-> 1. Describe the structure and types of [[Personal Property Policy|personal property policies]].
-> 2. Describe key [[Policy Form|policy forms]] and clauses in [[Property Insurance|property insurance]].
-> 3. Explain how to read a [[Property Policy|property policy]].
+> 1. Describe the structure and types of [[Personal Lines Property Policy|personal property policies]].
+> 2. Describe key [[Policy Form|policy forms]] and clauses in property insurance.
+> 3. Explain how to read a property policy.
 
 > [!example]- Anatomy of a property policy: The homeowners form
 >
-> 1. Identify and describe the opening sections of [[Homeowner Form|homeowner forms]].
-> 2. Describe [[Property Insurance Coverage|property insurance coverages]], including:
->    - a. Coverage A – [[Dwelling Building|dwelling building]].
->    - b. Coverage B – [[Detached Private Structure|detached private structures]].
->    - c. Coverage C – [[Personal Property|personal property]].
->    - d. Coverage D – additional [[Living Expense|living expense]].
-> 3. Describe extensions, applications, and limitations of [[Coverage|coverage]].
-> 4. Explain the basis of [[Claim Payment|claim payment]] in [[Property Insurance|property insurance]].
+> 1. Identify and describe the opening sections of [[Homeowners Policy|homeowner forms]].
+> 2. Describe property insurance coverages, including:
+>    - a. Coverage A – [[Dwelling Coverage|dwelling building]].
+>    - b. Coverage B – [[Detached Private Structures Coverage|detached private structures]].
+>    - c. Coverage C – [[Personal Property Coverage|personal property]].
+>    - d. Coverage D – [[Additional Living Expense|additional living expense]].
+> 3. Describe extensions, applications, and limitations of coverage.
+> 4. Explain the [[Basis of Claim Payment|basis of claim payment]] in property insurance.
 
 > [!example]- Anatomy of a property policy: Exclusions
 >
-> 1. Provide an overview of exclusions in a [[Property Policy|property policy]].
-> 2. Describe exclusions for [[Property|property]] not insured.
-> 3. Describe exclusions for loss or [[Damage|damage]] not insured.
+> 1. Provide an overview of [[Property Insurance Exclusions|exclusions in a property policy]].
+> 2. Describe [[Property Insurance Exclusions|exclusions]] for property not insured.
+> 3. Describe [[Property Insurance Exclusions|exclusions]] for loss or damage not insured.
 > 4. Describe application of the [[Water-Damage Exclusion|water-damage exclusion]].
 
 > [!example]- Endorsements and floaters
 >
-> 1. Describe and provide examples of [[Endorsement|endorsements]] in [[Property Insurance|property insurance]].
-> 2. Describe and provide examples of floaters in [[Property Insurance|property insurance]].
+> 1. Describe and provide examples of [[Endorsement|endorsements]] in property insurance.
+> 2. Describe and provide examples of [[Floater|floaters]] in property insurance.
 
 > [!example]- Other property coverages
 >
-> 1. Describe [[Property Coverage|property coverage]] for condominiums.
-> 2. Describe [[Property Coverage|property coverage]] for tenants.
+> 1. Describe property coverage for [[Condominium Insurance|condominiums]].
+> 2. Describe property coverage for [[Tenants Insurance|tenants]].
 
 > [!example]- Commercial property insurance
 >
-> 1. Describe the [[Named Peril|named perils]] and [[Broad-Form Peril|broad-form perils]] associated with [[Commercial Property Insurance|commercial property insurance]].
-> 2. Describe exclusions of the [[Commercial Property Broad|commercial property broad]] form.
-> 3. Explain limits of insurance of the [[Commercial Property Broad|commercial property broad]] form.
+> 1. Describe the [[Named Peril|named perils]] and [[Commercial Property Broad Form|broad-form perils]] associated with [[Commercial Property Insurance|commercial property insurance]].
+> 2. Describe exclusions of the [[Commercial Property Broad Form|commercial property broad form]].
+> 3. Explain limits of insurance of the [[Commercial Property Broad Form|commercial property broad form]].
 
 ### Part B – Insurance against liability
 
 > [!example]- Introduction to liability insurance
 >
-> 1. Describe liability imposed by [[Law|law]].
-> 2. Describe [[Canadian Law|Canadian law]], including.
+> 1. Describe [[Legal Liability|liability imposed by law]].
+> 2. Describe [[Canadian Legal System|Canadian law]], including.
 >    - a. Jurisdiction.
->    - b. Two systems of [[Civil Law|civil law]] in Canada.
+>    - b. Two systems of civil law in Canada.
 
 > [!example]- Negligence: The ABC rule (common Law)
 >
-> 1. Describe [[Negligence|negligence]] in tort.
-> 2. Describe the duty of care, including:
->    - a. [[Duty-to-your-neighbour Principle|Duty-to-your-neighbour principle]].
->    - b. [[Duty-of-care Legislation|Duty-of-care legislation]].
->    - c. [[Contractual Duty|Contractual duty]].
->    - d. [[Bailee's Duty|Bailee’s duty]] of care.
-> 3. Describe breach of duty including foreseeability and the causal relationship between breach and [[Damage|damages]].
+> 1. Describe [[Negligence|negligence]] in [[Tort Law|tort]].
+> 2. Describe the [[Duty of Care|duty of care]], including:
+>    - a. [[Neighbour Principle|Duty-to-your-neighbour principle]].
+>    - b. Duty-of-care legislation.
+>    - c. Contractual duty.
+>    - d. [[Bailment|Bailee’s duty of care]].
+> 3. Describe breach of duty including [[Foreseeability|foreseeability]] and the [[Proximate Cause|causal relationship]] between breach and damages.
 
 > [!example]- Defenses against negligence in common law
 >
@@ -122,51 +123,52 @@ verification:
 >    - a. Common defenses.
 >    - b. Defenses to [[Strict Liability|strict liability]].
 >    - c. Defenses to [[Absolute Liability|absolute liability]].
-> 2. Describe the effect of onus of [[Proof|proof]].
+> 2. Describe the effect of [[Burden of Proof|onus of proof]].
 
 > [!example]- Québec: Extra-contractual liability
 >
 > 1. Describe [[Extra-Contractual Liability|extra-contractual liability]] in Québec.
-> 2. Describe causal relationship between the fault and the [[Injury|injury]].
-> 3. Explain injury or [[Damage|damage]] suffered.
+> 2. Describe [[Proximate Cause|causal relationship]] between the fault and the injury.
+> 3. Explain injury or damage suffered.
 
 > [!example]- Québec: Defenses against extra-contractual liability
 >
 > 1. Identify and describe defenses against [[Extra-Contractual Liability|extra-contractual liability]] in Québec.
-> 2. Identify and describe defenses for manufacturers and distributors of [[Product|products]].
+> 2. Identify and describe defenses for manufacturers and distributors of products.
+>    - *Key concepts:* [[Products Liability]]
 > 3. Explain [[Limitation Period|limitation periods]].
 
 > [!example]- General legal principles
 >
-> 1. Describe legal concepts between parties in a [[Liability Lawsuit|liability lawsuit]].
-> 2. Describe the [[Principal|principal]] and [[Agent|agent]] relationship in a [[Liability Lawsuit|liability lawsuit]].
+> 1. Describe legal concepts between parties in a liability lawsuit.
+> 2. Describe the [[Vicarious Liability|principal and agent relationship]] in a liability lawsuit.
 > 3. Explain [[Municipal Liability|municipal liability]] and categories of [[Negligence|negligence]].
-> 4. Describe [[Class Action|class actions]], including [[Limitation Period|limitation periods]] and [[Judgment Interest|judgment interest]].
+> 4. Describe [[Class Action|class actions]], including [[Limitation Period|limitation periods]] and [[Prejudgment Interest|judgment interest]].
 
 > [!example]- Products liability and its effects
 >
-> 1. Describe [[Products Liability|products liability]], including burden of proof for [[Products Claim|products claims]] and [[Contract Theory|contract theory]] of [[Products Liability|products liability]].
-> 2. Explain the effect of warnings and labels in [[Product Liability|product liability]].
-> 3. Describe other defences to [[Product Liability|product liability]] including [[Contributory Negligence|contributory negligence]] and [[Intermediate Examination|intermediate examination]].
+> 1. Describe [[Products Liability|products liability]], including [[Burden of Proof|burden of proof]] for products claims and contract theory of products liability.
+> 2. Explain the effect of warnings and labels in [[Products Liability|product liability]].
+> 3. Describe other defences to [[Products Liability|product liability]] including [[Contributory Negligence|contributory negligence]] and intermediate examination.
 
 > [!example]- Standard commercial general liability policy
 >
-> 1. Identify and describe [[Insuring Agreement|insuring agreements]] and their exclusions in [[Commercial General Liability|commercial general liability]] ([[Commercial General Liability|CGL]]) policy, including:
+> 1. Identify and describe [[Insuring Agreement|insuring agreements]] and their exclusions in [[Commercial General Liability|commercial general liability (CGL)]] policy, including:
 >    - a. Section I – Coverages.
->    - b. Section II – Who is insured.
->    - c. Section III – Limits of insurance.
+>    - b. Section II – [[CGL Who Is an Insured|Who is insured]].
+>    - c. Section III – [[CGL Limits of Insurance|Limits of insurance]].
 >    - d. Section IV – Conditions.
 >    - e. Section V – Definitions.
-> 2. Identify and describe common exclusions of the [[CGL Policy|CGL policy]].
+> 2. Identify and describe common [[CGL Exclusions|exclusions of the CGL policy]].
 
 > [!example]- Declarations page, other employer’s liability coverages
 >
-> 1. Describe the [[CGL Policy Declaration|CGL policy declarations]].
-> 2. Identify and describe other [[Employer Liability Coverage|employer liability coverages]], including [[Workers' Compensation|workers’ compensation]] and [[Employer's Liability Insurance|employer’s liability insurance]].
+> 1. Describe the [[Declarations Page|CGL policy declarations]].
+> 2. Identify and describe other employer liability coverages, including [[Workers Compensation Insurance|workers’ compensation]] and [[Employers Liability Insurance|employer’s liability insurance]].
 
 > [!example]- Emerging trends in liability insurance
 >
-> 1. Describe [[Emerging Trend|emerging trends]] in [[Liability Insurance|liability insurance]], including:
+> 1. Describe [[Emerging Risk|emerging trends]] in [[Liability Insurance|liability insurance]], including:
 >    - a. [[Cyber Insurance|Cyber risk]].
 >    - b. The [[Sharing Economy|sharing economy]].
 >    - c. The [[Autonomous Vehicle|autonomous vehicle]].

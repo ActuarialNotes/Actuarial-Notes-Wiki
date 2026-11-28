@@ -194,13 +194,15 @@ def _lint_links(rel: str, page: sl.ExamPage, vault: vl.Vault, report: Report, st
     def has_page(phrase: str) -> bool:
         return linker.existing(phrase) is not None
 
+    exempt = linker.plain
+
     for s in page.sections:
         lines = [(ln, l) for ln, l in zip(s.line_nos, s.lines) if l in s.preamble and prose(l)]
         for o in s.objectives:
             lines.append((o.line_no, o.text))
             lines += [(ln, l) for ln, l in zip(o.extra_line_nos, o.extra) if prose(l)]
         for ln, line in lines:
-            missing = sl.unlinked_noun_phrases(line, has_page)
+            missing = sl.unlinked_noun_phrases(line, has_page, exempt)
             if missing:
                 report.warn(rel, ln, "unlinked-noun",
                             "noun phrase(s) with no note: " + ", ".join(f"`{m}`" for m in missing))

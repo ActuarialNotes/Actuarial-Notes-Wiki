@@ -1,0 +1,4 @@
+{
+  "_comment": "Read by scripts/syllabus_lib.py (load_plain): per exam (the wiki id of scripts/exam_catalog.json), the noun phrases the chunker finds on that exam page that a person has read and judged to name no concept — \"first portion\", \"module introduces\". The renderer (syllabus_write.py) leaves them plain and the lint (syllabus_lint.py, test_syllabus_lib's every-noun-phrase rule) doesn't ask for a note on them. Keys are compared after vault_links.normalize_term. Write a phrase here only after reading it in its line; a phrase that names a concept is linked instead, to the page that should exist if none does.",
+  "exams": {}
+}

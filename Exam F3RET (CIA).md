@@ -41,7 +41,7 @@ verification:
 
 > [!example]- Principal terms {0%}
 >
-> 1. Define [[Principal|principal]] terms used in [[Enterprise Risk Management|ERM]]. (A1)
+> 1. Define principal terms used in [[Enterprise Risk Management|ERM]]. (A1)
 
 > [!example]- ERM concept, framework, and process {15%}
 >
@@ -54,87 +54,87 @@ verification:
 >    - b. [[Risk Identification|Risk identification]].
 >    - c. [[Risk Assessment|Risk assessment]].
 >    - d. [[Risk Monitoring|Risk monitoring]].
->    - e. [[Risk Appetite|Risk limits]].
+>    - e. [[Risk Limit|Risk limits]].
 >    - f. [[Risk Mitigation|Risk mitigation]].
 >    - g. [[Risk Capacity|Risk capacity]].
 >    - h. [[Risk Tolerance|Risk tolerances]].
 >    - i. [[Desired Risk Profile|Desired risk profile]].
->    - j. [[Risk]] objectives.
+>    - j. [[Risk Management Objectives|Risk objectives]].
 >    - k. [[Risk Reporting|Risk reporting]].
-> 6. Assess the implications of financial and other [[Risk|risks]] and opportunities for strategic planning. (C4)
-> 7. Describe the [[Risk Management|risk management]] control cycle, including the relevance of [[External Influence|external influences]] and [[Emerging Risk|emerging risks]]. (C2)
-> 8. Utilize methods to identify [[Risk|risks]] and their causes and implications. (D4)
+> 6. Assess the implications of financial and other risks and opportunities for [[Strategic Planning|strategic planning]]. (C4)
+> 7. Describe the [[Risk Management Process|risk management control cycle]], including the relevance of external influences and [[Emerging Risk|emerging risks]]. (C2)
+> 8. Utilize methods to [[Risk Identification|identify risks]] and their causes and implications. (D4)
 
 > [!example]- Risk categories and risk identification {15%}
 >
-> 1. Explain what is meant by [[Risk|risk]] and uncertainty, including different definitions and concepts of [[Risk|risk]]. (B2)
-> 2. Describe [[Risk Taxonomy|risk taxonomy]], including an awareness of how [[Individual Risk Model|individual risks]] might be categorized in different ways. (B1)
-> 3. Describe common [[Risk|risks]] faced by [[Pension Plans Insurer|pension plans insurers]], including: (B2)
+> 1. Explain what is meant by [[Risk|risk]] and uncertainty, including different definitions and concepts of risk. (B2)
+> 2. Describe [[Risk Taxonomies|risk taxonomy]], including an awareness of how individual risks might be categorized in different ways. (B1)
+> 3. Describe common risks faced by pension plans insurers, including: (B2)
 >    - a. [[Interest Rate Risk|Interest rate risk]].
 >    - b. [[Credit Risk|Credit risk]].
 >    - c. [[Market Risk|Market risk]].
 >    - d. [[Liquidity Risk|Liquidity risk]].
 >    - e. [[Mortality Risk|Mortality risk]].
 >    - f. [[Operational Risk|Operational risk]].
->    - g. ESG and [[Climate-Related Risk|climate-related risks]].
->    - h. [[Foreign-exchange Risk|Foreign-exchange risk]].
+>    - g. [[ESG]] and [[Climate Risk|climate-related risks]].
+>    - h. [[Foreign Exchange Risk|Foreign-exchange risk]].
 >    - i. [[Regulatory Risk|Regulatory risk]].
 >    - j. [[Political Risk|Political risk]].
 >    - k. [[Demographic Risk|Demographic risk]].
 >    - l. [[Strategic Risk|Strategic risk]].
->    - m. [[Asset-liability Duration Mismatch Risk|Asset/liability duration mismatch risk]].
-> 4. Analyze the relationship between [[Systemic Risk|systemic risk]] vs. non-systemic and specific [[Risk|risk]] vs. concentration of [[Risk|risk]].
+>    - m. [[Asset-Liability Mismatch Risk|Asset/liability duration mismatch risk]].
+> 4. Analyze the relationship between [[Systemic Risk|systemic risk]] vs. non-systemic and [[Specific Risk|specific risk]] vs. [[Concentration Risk|concentration of risk]].
 
 > [!example]- Investment risk management {25%}
 >
-> 1. Identify and assess the sources of [[Market Risk|investment risk]] applicable to [[Investment Policy Statement|retirement fund assets]]. (C3)
-> 2. Evaluate the interaction of [[Investment Policy Statement|plan investments]] with [[Plan Design|plan design]], [[Valuation|valuation]], accounting, and [[Funding|funding]]. (C5)
-> 3. Evaluate the interaction and relationship between [[Investment Policy Statement|plan investments]] and [[Valuation Assumptions-method|valuation assumptions/methods]]. (C5)
-> 4. Evaluate how factors including [[Investment Policy Statement|cash-flow requirements]], various [[Plan Design|plan designs]], and various [[Economic Environment|economic environments]] affect setting [[Investment Strategy|investment strategy]]. (B5)
-> 5. Apply and evaluate strategies and techniques for asset/liability management. ([[D5]])
+> 1. Identify and assess the sources of [[Market Risk|investment risk]] applicable to retirement fund assets. (C3)
+> 2. Evaluate the interaction of plan investments with [[Plan Design|plan design]], [[Valuation|valuation]], accounting, and [[Funding|funding]]. (C5)
+> 3. Evaluate the interaction and relationship between plan investments and [[Actuarial Assumption|valuation assumptions]]/methods. (C5)
+> 4. Evaluate how factors including cash-flow requirements, various [[Plan Design|plan designs]], and various economic environments affect setting [[Investment Strategy|investment strategy]]. (B5)
+> 5. Apply and evaluate strategies and techniques for [[Asset-Liability Management|asset/liability management]]. (D5)
 > 6. Provide advice and analysis to [[Plan Sponsor|plan sponsors]] regarding the mitigation of [[Pension Plan Risk|pension plan risks]]. (D6)
-> 7. Given a context, interpret a statement of [[Investment Policy Statement|investment policy]] and evaluate if changes are required. (C5)
-> 8. Given a context, interpret a statement of [[Funding Policy|funding policy]] and evaluate if changes are required. (C5)
+> 7. Given a context, interpret a [[Investment Policy Statement|statement of investment policy]] and evaluate if changes are required. (C5)
+> 8. Given a context, interpret a [[Funding Policy|statement of funding policy]] and evaluate if changes are required. (C5)
 
 > [!example]- Risk management and financial economics {10%}
 >
-> 1. Compare and analyze the [[Interest|interests]] of [[Plan Sponsor|plan sponsors]], employees, shareholders, taxpayers, and other stakeholders related to the financial management of a [[Retirement Plan|retirement plan]]. (C4)
-> 2. Analyze how the [[Retirement Plan's|retirement plan’s]] financial and design [[Risk|risks]] integrate with the [[Sponsor's Risk Management Strategy|sponsor’s risk management strategy]]. (C4)
-> 3. Analyze how the [[Retirement Plan Integrate|retirement plan integrates]] with the [[Sponsor's Overall Financial Position|sponsor’s overall financial position]]. (C4)
-> 4. Understand and apply the principles of [[Financial Economics|financial economics]] with respect to [[Pension Plan Investing|pension plan investing]]. (C3)
-> 5. Provide advice and analysis to stakeholders regarding the economic assumptions used in the [[Valuation|valuation]] of their [[Retirement Plan|retirement plans]]. (B6)
+> 1. Compare and analyze the interests of [[Plan Sponsor|plan sponsors]], employees, shareholders, taxpayers, and other stakeholders related to the financial management of a [[Retirement Plan|retirement plan]]. (C4)
+> 2. Analyze how the retirement plan’s financial and design risks integrate with the sponsor’s [[Risk Management|risk management strategy]]. (C4)
+> 3. Analyze how the retirement plan integrates with the sponsor’s overall financial position. (C4)
+> 4. Understand and apply the principles of [[Financial Economics|financial economics]] with respect to pension plan investing. (C3)
+> 5. Provide advice and analysis to stakeholders regarding the [[Actuarial Assumption|economic assumptions]] used in the [[Valuation|valuation]] of their retirement plans. (B6)
 > 6. Provide advice and analysis to various stakeholders regarding the mitigation of [[Pension Plan Risk|pension plan risks]]. (B6)
 
 > [!example]- Mathematics of financial risks {10%}
 >
 > 1. Understand how [[Predictive Analytics|predictive analytics]] are used in retirement applications. (C3)
 > 2. Understand and analyze properties of [[Financial Time Series|financial time series]]. (C4)
-> 3. Understand and analyze stochastic models. ([[C4]])
+> 3. Understand and analyze [[Stochastic Processes|stochastic models]]. (C4)
 > 4. Analyze [[Stochastic Modelling|stochastic modelling]] from a regulatory requirement perspective. (C4)
 > 5. Calculate and describe the concept of [[Duration|duration]], [[Convexity|convexity]], and [[Immunization|immunization]]. (B4)
 > 6. Understand and apply [[Plausible Adverse Scenario|plausible adverse scenarios]]. (C3)
 
 > [!example]- Pension plan de-risking {25%}
 >
-> 1. Design and construct [[Replication Portfolio|replication portfolios]] using available assets or products to [[Defray Risk|defray risk]]. (C6)
-> 2. Apply [[Immunization Strategy|immunization strategies]] using [[Duration|duration]] and [[Convexity|convexity]]. (C3)
+> 1. Design and construct [[Liability Replicating Portfolio|replication portfolios]] using available assets or products to defray risk. (C6)
+> 2. Apply [[Immunization|immunization strategies]] using [[Duration|duration]] and [[Convexity|convexity]]. (C3)
 > 3. Identify, evaluate, and manage [[Longevity Risk|longevity risk]]. (B5)
-> 4. Analyze, evaluate, and construct [[Glide Path|glide paths]] in order to de-risk a [[Pension Plan|pension plan]]. (C6)
-> 5. Analyze, evaluate, and create margins in assumptions in order to de-risk a [[Pension Plan|pension plan]]. (C6)
-> 6. Evaluate and apply change in [[Group Health Insurance|plan provisions]] in order to de-risk a [[Pension Plan|pension plan]]. (C6)
-> 7. Consider, assess, and design [[Target-Benefit Pension Plan|target-benefit pension plans]] and [[Shared Risk Pension Plan|shared risk pension plans]]. (C6)
-> 8. Apply the [[Process Relative|process relative]] to [[Annuity Purchase|annuity purchases]]: (D5)
->    - a. [[Annuities Buy-In|Annuities buy-ins]] versus buyouts.
+> 4. Analyze, evaluate, and construct [[Glide Path|glide paths]] in order to de-risk a pension plan. (C6)
+> 5. Analyze, evaluate, and create [[Margin for Adverse Deviations|margins in assumptions]] in order to de-risk a pension plan. (C6)
+> 6. Evaluate and apply change in [[Plan Design|plan provisions]] in order to de-risk a pension plan. (C6)
+> 7. Consider, assess, and design [[Target Benefit Plan|target-benefit pension plans]] and [[Shared-Risk Pension Plan|shared risk pension plans]]. (C6)
+> 8. Apply the process relative to [[Annuity Purchase|annuity purchases]]: (D5)
+>    - a. [[Annuity Buy-In|Annuities buy-ins]] versus [[Annuity Buyout|buyouts]].
 >    - b. Legal requirements.
 >    - c. Contribution requirements.
->    - d. Transfers in kind.
->    - e. [[Legal Contract Review|Legal contract reviews]].
->    - f. Coordination among [[Annuity Provider|annuity providers]].
+>    - d. [[Transfer in Kind|Transfers in kind]].
+>    - e. Legal contract reviews.
+>    - f. Coordination among annuity providers.
 >    - g. Conversion from [[Annuity Buy-In|annuity buy-in]] to buyout.
->    - h. Discharge of liabilities under applicable legislation.
-> 9. Describe how [[Assuris Protection|Assuris protection]] can be optimized. (B2)
->    - a. Calculate and consider the impact of [[Ancillary Benefit|ancillary benefits]] (e.g., indexation, [[Survivor Benefit|survivor benefits]], etc.). (C4)
-> 10. Apply legislative requirements to [[Plan Provisions Allowing Annuity Purchase|plan provisions allowing annuity purchases]]. (C4)
+>    - h. [[Statutory Discharge|Discharge of liabilities]] under applicable legislation.
+> 9. Describe how [[Assuris]] protection can be optimized. (B2)
+>    - a. Calculate and consider the impact of [[Ancillary Benefit|ancillary benefits]] (e.g., [[Indexation|indexation]], [[Survivor Benefit|survivor benefits]], etc.). (C4)
+> 10. Apply legislative requirements to plan provisions allowing [[Annuity Purchase|annuity purchases]]. (C4)
 
 ## Source Material
 > [!answer]- Source Material

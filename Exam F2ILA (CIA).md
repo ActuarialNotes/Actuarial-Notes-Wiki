@@ -114,7 +114,7 @@ verification:
 >    - c. [[Market-consistent Pricing|Market-consistent pricing]]; and
 >    - d. [[Embedded Value|Embedded value]].
 > 4. Analyze the [[Regulatory Capital|capital requirements]] for a product and solutions such as [[Reinsurance|reinsurance]] and [[Securitization|securitization]]. (C4)
-> 5. Describe the use of [[Generalized Linear Model|generalized linear]], [[Stochastic Modelling|stochastic]], and [[Multi-State Model|multi-state models]], the advantages and disadvantages of each, and the methods for their construction (C2).
+> 5. Describe the use of [[Generalized Linear Model|generalized linear]], [[Stochastic Model|stochastic]], and [[Multi-State Model|multi-state models]], the advantages and disadvantages of each, and the methods for their construction (C2).
 > 6. Interpret and analyze model results described in 5. (B4)
 > 7. Describe and apply methods for modelling guarantees linked to investment performance and their [[Hedging|hedges]] ([[Guaranteed Minimum Maturity Benefit|GMMB]], [[Guaranteed Minimum Death Benefit|GMDB]], [[Guaranteed Minimum Accumulation Benefit|GMAB]]) (C2)
 > 8. Draw insights from financial data to validate past decisions and support future proposals. (C3)

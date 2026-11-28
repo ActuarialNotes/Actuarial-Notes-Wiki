@@ -41,7 +41,7 @@ verification:
 
 > [!example]- Principal terms {0%}
 >
-> 1. Define principal terms used in [[Enterprise Risk Management|ERM]], [[Economic Capital Modelling|economic capital modelling]], and [[Stress Testing|stress and scenario testing]]. (A1)
+> 1. Define principal terms used in [[Enterprise Risk Management|ERM]], [[Economic Capital Model|economic capital modelling]], and [[Stress Testing|stress and scenario testing]]. (A1)
 
 > [!example]- ERM concept, framework, and process {10%}
 >
@@ -96,13 +96,13 @@ verification:
 > 6. Demonstrate how [[Model Risk|model]] and [[Parameter Risk|parameter risk]] can be incorporated into an [[Economic Capital|economic capital]] model. (C4)
 > 7. Use [[Economic Capital|economic capital]] models in the overall ERM decision-making process. (C4)
 >    - a. Describe the development and use of models for decision-making purposes in [[Enterprise Risk Management|ERM]]. (B2)
->    - b. Demonstrate how the decision-making process considers the organization’s [[Risk Appetite|risk appetite]] and [[Corporate Governance|corporate governance]] and builds on the results of [[Stochastic Modelling|stochastic modelling]], scenario analysis, [[Stress Testing|stress testing]], and analysis of [[Model Risk|model]] and [[Parameter Risk|parameter risk]]. (D4)
+>    - b. Demonstrate how the decision-making process considers the organization’s [[Risk Appetite|risk appetite]] and [[Corporate Governance|corporate governance]] and builds on the results of [[Stochastic Model|stochastic modelling]], scenario analysis, [[Stress Testing|stress testing]], and analysis of [[Model Risk|model]] and [[Parameter Risk|parameter risk]]. (D4)
 >    - c. Evaluate different types of models for a given purpose. (D5)
 
 > [!example]- Risk measurement and assessment {30%}
 >
 > 1. Using common [[Risk Measure|risk measures]] (such as [[Value at Risk|VAR]], [[Tail Value at Risk|TVAR]], and [[Probability of Ruin|probability of ruin]]), determine risk exposures and [[Risk Tolerance|tolerances]] using these measures. (C3)
-> 2. Understand the key considerations in deriving and applying [[Economic Capital Modelling|economic capital modelling]] techniques using deterministic and stochastic models. (D2)
+> 2. Understand the key considerations in deriving and applying [[Economic Capital Model|economic capital modelling]] techniques using deterministic and stochastic models. (D2)
 > 3. Recommend a specific choice of model based on the results of both quantitative and qualitative analysis of financial and insurance data. (D5)
 > 4. Describe approaches, including parameterization and [[Model Validation|validation]], for the assessment of [[Regulatory Capital|capital requirements]] for the following risk types: (C2)
 >    - a. Catastrophe.
@@ -112,7 +112,7 @@ verification:
 >    - e. Climate related.
 >    - f. Liquidity.
 >    - g. Operational.
-> 5. Describe the practical considerations (including data availability, parameterization, and [[Model Validation|validation]] procedures) that should be borne in mind when undertaking [[Economic Capital Modelling|capital modelling]]. (D2)
+> 5. Describe the practical considerations (including data availability, parameterization, and [[Model Validation|validation]] procedures) that should be borne in mind when undertaking [[Economic Capital Model|capital modelling]]. (D2)
 > 6. Calculate [[MCT|regulatory capital requirement]] (P&C-4). (C4)
 > 7. Demonstrate an understanding of regulators’ guidance and context for different approaches to [[Responsible Investment|responsible investment]] and, specifically, the integration of [[ESG|environmental, social, and governance (ESG)]] factors in the investment process. (C3)
 > 8. Demonstrate an understanding of the underlying issues that constitute factors within each of the [[ESG]] areas. (C3)
@@ -134,7 +134,7 @@ verification:
 > 2. Demonstrate an understanding of [[Risk Capital|capital]] calculations.
 >    - a. Utilize the concept of [[Economic Value|economic measures of value]] and [[Economic Capital|capital]] and their uses in corporate decision-making processes. (D5)
 >    - b. Evaluate different [[Risk Measure|risk measures]] and capital-assessment approaches. (D5)
->    - c. Demonstrate the ability to develop a [[Economic Capital Modelling|capital model]] for a representative financial firm. (D6)
+>    - c. Demonstrate the ability to develop a [[Economic Capital Model|capital model]] for a representative financial firm. (D6)
 > 3. Compare techniques for [[Capital Allocation|allocating capital]] across an organization. (C4)
 
 ## Source Material

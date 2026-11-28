@@ -100,7 +100,7 @@ verification:
 > 6. Demonstrate how [[Model Risk|model]] and [[Parameter Risk|parameter risk]] can be incorporated into an [[Economic Capital Model|economic capital model]]. (C4)
 > 7. Use [[Economic Capital Model|economic capital models]] in the overall ERM decision-making process. (C4)
 >    - a. Describe the development and use of models for decision-making purposes in [[Enterprise Risk Management|ERM]]. (B2)
->    - b. Demonstrate how the decision-making process considers the organization’s [[Risk Appetite|risk appetite]] and [[Corporate Governance|corporate governance]], and builds on the results of [[Stochastic Modelling|stochastic modelling]], [[Scenario Analysis|scenario analysis]], [[Stress Testing|stress testing]], and analysis of [[Model Risk|model]] and [[Parameter Risk|parameter risk]]. (D4)
+>    - b. Demonstrate how the decision-making process considers the organization’s [[Risk Appetite|risk appetite]] and [[Corporate Governance|corporate governance]], and builds on the results of [[Stochastic Model|stochastic modelling]], [[Scenario Analysis|scenario analysis]], [[Stress Testing|stress testing]], and analysis of [[Model Risk|model]] and [[Parameter Risk|parameter risk]]. (D4)
 >    - c. Evaluate different types of models for a given purpose. (D5)
 
 > [!example]- Risk measurement and assessment {25%}

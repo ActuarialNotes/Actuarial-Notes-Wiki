@@ -89,7 +89,7 @@ verification:
 > 2. Describe and evaluate how a company's objectives, needs, and constraints affect [[Investment Strategy|investment strategy]] and [[Portfolio Construction|portfolio construction]].
 > 3. Describe the role of, and significant considerations related to the design and function of, [[Asset Allocation|asset-allocation strategies]].
 > 4. Describe [[Fixed Income Portfolio|fixed-asset portfolio]] management methods, [[Immunization|immunization]] (including derivatives) and [[Cash Flow Matching|cash-matching strategies]], and [[Convexity|convexity]].
-> 5. Describe and assess [[Alternative Investments|alternative investment]] portfolios in the context of an insurance company portfolio.
+> 5. Describe and assess [[Alternative Investment|alternative investment]] portfolios in the context of an insurance company portfolio.
 > 6. Describe and apply methods and processes for evaluating [[Performance Measurement|portfolio performance]], including [[Performance Attribution|performance attribution]], [[Analysis of Surplus|sources of earnings analysis]] on investment income, benchmarks, metrics, and [[Risk-Adjusted Performance Appraisal|risk-adjusted performance appraisals]].
 > 7. Describe the principles of [[Liquidity Risk|liquidity risk]] management in the context of insurance company portfolio management.
 > 8. Describe how an insurance company can [[Hedging|hedge]] against the cost of borrowing through [[Forward Rate Agreement|forward rate]], [[Futures Contract|futures]] and perform related calculations.
@@ -103,7 +103,7 @@ verification:
 > 2. Apply techniques to [[Structuring Ideas|structure ideas]] logically.
 > 3. Develop clear, [[Fact-Based Message|fact-based messages]] that can be communicated persuasively.
 > 4. Explain the role of [[Cognitive Bias|cognitive biases]] on making suboptimal individual decisions.
-> 5. Evaluate the role of [[Organizational Behaviour|organizational behavior]] on [[Organizational Decision-Making Process|organizational decision-making processes]] and efficacy.
+> 5. Evaluate the role of [[Organizational Behavior|organizational behavior]] on [[Organizational Decision-Making Process|organizational decision-making processes]] and efficacy.
 > 6. Explain why communication is strategically important to organizations.
 > 7. Describe how information is communicated within organizations.
 > 8. Describe organizational and individual [[Communication Barrier|barriers]] to [[Effective Communication|effective communication]].

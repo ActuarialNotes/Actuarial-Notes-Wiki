@@ -75,7 +75,7 @@ FAP encompasses real-world applications and uses examples to demonstrate actuari
 > 11. Describe [[Risk Management|risk management]].
 > 12. Define [[Risk|risk]] types that need to be managed within a [[Financial Security System|financial security system]].
 > 13. Explain how [[Risk Transfer|risk is transferred]] from a consumer to a [[Financial Security System|financial security system]].
-> 14. Explain [[Risk Classification|risk classification]].
+> 14. Explain [[Underwriting Risk Classification|risk classification]].
 >
 > **Section 4: Define the Problem and Identify Risks**
 >

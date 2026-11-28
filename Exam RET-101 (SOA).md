@@ -33,7 +33,7 @@ verification:
 >    - Traditional [[Defined Benefit Plan|defined benefit plans]]
 >    - [[Defined Contribution Plan|Defined contribution]] and [[Savings Plan|savings plans]]
 >    - [[Hybrid Plan|Hybrid plans]]
->    - Other alternative retirement plans such as [[Executive Retirement Plan|executive retirement plans]], [[Shared Risk Pension Plan|shared risk plans]], [[Target Benefit Plan|target benefit plans]], etc.
+>    - Other alternative retirement plans such as [[Executive Retirement Plan|executive retirement plans]], [[Shared-Risk Pension Plan|shared risk plans]], [[Target Benefit Plan|target benefit plans]], etc.
 > 2. Given a plan type, explain the relevance and range of plan features including the following:
 >    - [[Plan Eligibility|Plan eligibility requirements]]
 >    - Benefit eligibility requirements, [[Accrued Benefit|accrual]], [[Vesting|vesting]]

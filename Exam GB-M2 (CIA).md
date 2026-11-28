@@ -131,7 +131,7 @@ verification:
 > 2. Apply techniques to structure ideas logically.
 > 3. Develop clear fact-based messages that can be communicated persuasively.
 > 4. Explain the role of [[Cognitive Bias|cognitive biases]] on making suboptimal individual decisions.
-> 5. Evaluate the role of [[Organizational Behaviour|organizational behavior]] on organizational [[Decision-Making|decision-making processes]] and efficacy.
+> 5. Evaluate the role of [[Organizational Behavior|organizational behavior]] on organizational [[Decision-Making|decision-making processes]] and efficacy.
 > 6. Explain why communication is strategically important to organizations.
 > 7. Describe how information is communicated within organizations.
 > 8. Describe organizational and individual barriers to [[Effective Communication|effective communication]].

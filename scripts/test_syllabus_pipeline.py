@@ -313,7 +313,7 @@ class ChosenTest(unittest.TestCase):
             ">    - *Key concepts:* [[Analysis of Surplus]]\n"
         )
         chosen = sw.Chosen(page)
-        self.assertEqual(chosen.key_concepts, {"Analyze and interpret gains by source.":
+        self.assertEqual(chosen.key_concepts, {("Profit Analysis", None, "Analyze and interpret gains by source."):
                                                ["   - *Key concepts:* [[Analysis of Surplus]]"]})
 
     def test_a_curated_line_survives_a_re_render(self):
@@ -329,12 +329,34 @@ class ChosenTest(unittest.TestCase):
         )
         chosen = sw.Chosen(page)
         linker = sw.Linker(vl.Vault(), "acia-m1")
-        self.assertEqual(chosen.link(linker, "The first portion of the module introduces the profession."),
+        at = ("A. Introduction", None)
+        self.assertEqual(chosen.link(linker, at, "The first portion of the module introduces the profession."),
                          "The first portion of the module introduces the [[Actuarial Profession|profession]].")
-        self.assertEqual(chosen.link(linker, "Calculate probabilities using addition and multiplication rules."),
+        self.assertEqual(chosen.link(linker, at, "Calculate probabilities using addition and multiplication rules."),
                          "Calculate [[Probability|probabilities]] using [[Addition Rule|addition]] and multiplication rules.")
-        self.assertEqual(chosen.link(linker, "a. expected value"), "a. [[Expected Value|expected value]]")
-        self.assertIn("[[", chosen.link(linker, "Calculate conditional probabilities."))
+        self.assertEqual(chosen.link(linker, at, "a. expected value"), "a. [[Expected Value|expected value]]")
+        self.assertIn("[[", chosen.link(linker, at, "Calculate conditional probabilities."))
+
+    def test_a_line_repeated_under_two_groups_keeps_each_ones_links(self):
+        page = (
+            "## Learning Objectives\n\n"
+            "> [!example]- A4. Loss models\n"
+            "> **A4.7 Severity models**\n"
+            ">\n"
+            "> 6. Apply the [[Severity Distribution|distribution]] to an application.\n"
+            ">\n"
+            "> **A4.8 Frequency models**\n"
+            ">\n"
+            "> 2. Apply the [[Frequency Distribution|distribution]] to an application.\n"
+            ">    - *Key concepts:* [[Poisson Distribution]]\n"
+        )
+        chosen = sw.Chosen(page)
+        linker = sw.Linker(vl.Vault(), "acia-capstone")
+        line = "Apply the distribution to an application."
+        self.assertIn("Severity", chosen.link(linker, ("A4. Loss models", "A4.7 Severity models"), line))
+        self.assertIn("Frequency", chosen.link(linker, ("A4. Loss models", "A4.8 Frequency models"), line))
+        self.assertEqual(chosen.key_concepts, {("A4. Loss models", "A4.8 Frequency models", "Apply the distribution to an application."):
+                                               ["   - *Key concepts:* [[Poisson Distribution]]"]})
 
     def test_every_generated_page_re_renders_unchanged(self):
         """`syllabus_write.py --all --check` is clean: rendering a page over itself

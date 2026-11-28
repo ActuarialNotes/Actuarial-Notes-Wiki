@@ -37,7 +37,7 @@ verification:
 >
 > 1. Recommend an appropriate [[Enterprise Risk Management|enterprise risk management]] framework for an organization
 > 2. Analyze the [[Enterprise Risk Management|ERM]] roles and responsibilities of the people within an organization and how the different groups can collaborate effectively
-> 3. Demonstrate an understanding of [[Corporate Governance|governance]] issues, such as [[Agency Theory|agency]], compliance and [[Operational Risk|legal risks]] and the need for audit and [[Market Conduct Regulation|market conduct compliance activities]]
+> 3. Demonstrate an understanding of [[Corporate Governance|governance]] issues, such as [[Agency Theory|agency]], compliance and [[Legal Risk|legal risks]] and the need for audit and [[Market Conduct Regulation|market conduct compliance activities]]
 > 4. Evaluate the elements and structure of a successful [[Risk Management Function|risk management function]]
 >
 > **3. The External Environment**
@@ -132,7 +132,7 @@ verification:
 >
 > **1. Making Decisions**
 >
-> 1. Describe how an organization can articulate its approach to risk using [[Risk Appetite|risk appetite]] and [[Risk Appetite|risk limits]]
+> 1. Describe how an organization can articulate its approach to risk using [[Risk Appetite|risk appetite]] and [[Risk Limit|risk limits]]
 > 2. Assess the [[Risk-Return Trade-Off|risk and return trade-offs]] for decisions (e.g. those targeting changes in the organization’s [[Risk Profile|risk profiles]])
 >
 > **2. Responding to Risks**

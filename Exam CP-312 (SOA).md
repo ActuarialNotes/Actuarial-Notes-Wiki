@@ -38,7 +38,7 @@ verification:
 >    - [[Indexed Annuity|index-linked credits]]
 > 2. [[Nested Stochastic Model|Nested models]] and their outputs
 > 3. [[Model Validation|Model validation]] techniques
-> 4. [[Model Efficiency Technique|Model efficiency techniques]]
+> 4. [[Model Efficiency|Model efficiency techniques]]
 >
 > **Readings:**
 > - Video: Model Risk, SOA, 2024 (1a)
@@ -67,7 +67,7 @@ verification:
 >    - [[Market Risk]] Models
 >    - Other statistical models
 > 2. Describe, apply, and evaluate [[Model Validation|model validation]] techniques
-> 3. Describe, apply, and evaluate [[Model Efficiency Technique|model efficiency techniques]]
+> 3. Describe, apply, and evaluate [[Model Efficiency|model efficiency techniques]]
 >
 > **Readings:**
 > - Video: Model Risk, SOA, 2024 (2a)

@@ -89,7 +89,7 @@ verification:
 >
 > 1. Identify and assess the sources of [[Market Risk|investment risk]] applicable to retirement fund assets. (C3)
 > 2. Evaluate the interaction of plan investments with [[Plan Design|plan design]], [[Valuation|valuation]], accounting, and [[Funding|funding]]. (C5)
-> 3. Evaluate the interaction and relationship between plan investments and [[Actuarial Assumption|valuation assumptions]]/methods. (C5)
+> 3. Evaluate the interaction and relationship between plan investments and [[Actuarial Assumptions|valuation assumptions]]/methods. (C5)
 > 4. Evaluate how factors including cash-flow requirements, various [[Plan Design|plan designs]], and various economic environments affect setting [[Investment Strategy|investment strategy]]. (B5)
 > 5. Apply and evaluate strategies and techniques for [[Asset-Liability Management|asset/liability management]]. (D5)
 > 6. Provide advice and analysis to [[Plan Sponsor|plan sponsors]] regarding the mitigation of [[Pension Plan Risk|pension plan risks]]. (D6)
@@ -102,7 +102,7 @@ verification:
 > 2. Analyze how the retirement plan’s financial and design risks integrate with the sponsor’s [[Risk Management|risk management strategy]]. (C4)
 > 3. Analyze how the retirement plan integrates with the sponsor’s overall financial position. (C4)
 > 4. Understand and apply the principles of [[Financial Economics|financial economics]] with respect to pension plan investing. (C3)
-> 5. Provide advice and analysis to stakeholders regarding the [[Actuarial Assumption|economic assumptions]] used in the [[Valuation|valuation]] of their retirement plans. (B6)
+> 5. Provide advice and analysis to stakeholders regarding the [[Actuarial Assumptions|economic assumptions]] used in the [[Valuation|valuation]] of their retirement plans. (B6)
 > 6. Provide advice and analysis to various stakeholders regarding the mitigation of [[Pension Plan Risk|pension plan risks]]. (B6)
 
 > [!example]- Mathematics of financial risks {10%}
@@ -110,7 +110,7 @@ verification:
 > 1. Understand how [[Predictive Analytics|predictive analytics]] are used in retirement applications. (C3)
 > 2. Understand and analyze properties of [[Financial Time Series|financial time series]]. (C4)
 > 3. Understand and analyze [[Stochastic Processes|stochastic models]]. (C4)
-> 4. Analyze [[Stochastic Modelling|stochastic modelling]] from a regulatory requirement perspective. (C4)
+> 4. Analyze [[Stochastic Model|stochastic modelling]] from a regulatory requirement perspective. (C4)
 > 5. Calculate and describe the concept of [[Duration|duration]], [[Convexity|convexity]], and [[Immunization|immunization]]. (B4)
 > 6. Understand and apply [[Plausible Adverse Scenario|plausible adverse scenarios]]. (C3)
 

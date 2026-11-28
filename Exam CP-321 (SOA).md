@@ -31,7 +31,7 @@ verification:
 >
 > 1. Describe typical organizations offering these contracts and their motivation for offering each type
 > 2. Describe each type of contract listed above
-> 3. Evaluate the potential [[Moral Hazard|moral hazards]] and financial and [[Operational Risk|legal risks]] associated with each contract
+> 3. Evaluate the potential [[Moral Hazard|moral hazards]] and financial and [[Legal Risk|legal risks]] associated with each contract
 > 4. Describe [[Social Security Disability Insurance|Social Security disability income benefits]] in the United States
 >
 > **Readings:**
@@ -129,9 +129,9 @@ verification:
 >
 > 1. Describe why employers offer [[Retiree Group Benefits|retiree group benefits]]
 > 2. Determine appropriate [[Actuarial Assumptions|demographic, economic, and benefit assumptions]] and apply to a [[Retiree Health Care|retiree health]] valuation
-> 3. Determine employer liabilities, [[Retiree Group Benefits|service cost]], and expense for [[Retiree Group Benefits|post-retirement]] and [[Postemployment Benefit|post-employment benefits]] and prepare disclosure information for [[Financial Reporting|financial reporting]] purposes
-> 4. Describe current issues faced by governments, employers, and employees related to post-retirement and [[Postemployment Benefit|post-employment benefits]]
-> 5. Apply actuarial best practices to [[Retiree Group Benefits|post-retirement]] and [[Postemployment Benefit|post-employment benefit plans]]
+> 3. Determine employer liabilities, [[Retiree Group Benefits|service cost]], and expense for [[Retiree Group Benefits|post-retirement]] and [[Post-Employment Benefit|post-employment benefits]] and prepare disclosure information for [[Financial Reporting|financial reporting]] purposes
+> 4. Describe current issues faced by governments, employers, and employees related to post-retirement and [[Post-Employment Benefit|post-employment benefits]]
+> 5. Apply actuarial best practices to [[Retiree Group Benefits|post-retirement]] and [[Post-Employment Benefit|post-employment benefit plans]]
 > 6. Propose ways to manage the range of risks faced by plan participants and retirees through [[Retiree Health Care|retiree health]] and life plan designs
 > 7. Advise a [[Plan Sponsor|plan sponsor]] regarding the choice of design elements for their [[Retiree Health Care|retiree health]] program given situational context
 >

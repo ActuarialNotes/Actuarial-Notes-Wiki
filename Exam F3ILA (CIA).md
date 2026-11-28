@@ -106,12 +106,12 @@ verification:
 > 7. Demonstrate how [[Model Risk|model]] and [[Parameter Risk|parameter risk]] can be incorporated into an [[Economic Capital|economic capital]] model. (C4)
 > 8. Use [[Economic Capital|economic capital]] models in the overall [[Enterprise Risk Management|ERM]] decision-making process. (C4)
 >    - a. Describe the development and use of models for decision-making purposes in [[Enterprise Risk Management|ERM]]. (B2)
->    - b. Demonstrate how the decision-making process considers the [[Risk Appetite|organization’s risk appetite]] and [[Corporate Governance|corporate governance]] and builds on the results of [[Stochastic Modelling|stochastic modelling]], [[Scenario Testing|scenario analysis]], [[Stress Testing|stress testing]], and analysis of [[Model Risk|model]] and [[Parameter Risk|parameter risk]]. (D4)
+>    - b. Demonstrate how the decision-making process considers the [[Risk Appetite|organization’s risk appetite]] and [[Corporate Governance|corporate governance]] and builds on the results of [[Stochastic Model|stochastic modelling]], [[Scenario Testing|scenario analysis]], [[Stress Testing|stress testing]], and analysis of [[Model Risk|model]] and [[Parameter Risk|parameter risk]]. (D4)
 >    - c. Evaluate different types of models for a given purpose. (D5)
 
 > [!example]- Risk measurement and assessment {20%}
 >
-> 1. Using common [[Risk Measure|risk measures]] (such as [[Risk Measure#Value at Risk|VAR]], [[Risk Measure#Tail Value at Risk|TVAR]], and [[Probability of Ruin|probability of ruin]]), determine risk exposures and tolerances using these measures. (C3)
+> 1. Using common [[Risk Measure|risk measures]] (such as [[Value at Risk|VAR]], [[Tail Value at Risk|TVAR]], and [[Probability of Ruin|probability of ruin]]), determine risk exposures and tolerances using these measures. (C3)
 > 2. Understand the key considerations in deriving and applying [[Economic Capital|economic capital modelling]] techniques using deterministic and stochastic models. (D2)
 > 3. Recommend a specific [[Model Selection|choice of model]] based on the results of both quantitative and qualitative analysis of financial and insurance data. (D5)
 > 4. Describe approaches, including parameterization and [[Model Validation|validation]], for the assessment of [[Economic Capital|capital requirements]] for the following risk types: (C2)

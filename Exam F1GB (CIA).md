@@ -50,7 +50,7 @@ verification:
 > 1. Analyze benefits’ design features and provisions ([[Group Life Insurance|life]], [[Waiver of Premium|premium waiver]], [[Accidental Death and Dismemberment|accidental death, and dismemberment]] [AD&D], [[Disability Income Insurance|disability]], [[Group Health Insurance|medical]], [[Pharmacy Benefit|drug]], [[Dental Benefit|dental]], [[Critical Illness Insurance|critical illness]] [CI], [[Long-Term Care Insurance|long-term care]] [LTC], optional benefits, [[Individual Health Insurance|individual health insurance]]). (D4)
 > 2. Analyze issues associated with benefit design and calculate, compare, and contrast benefit-coverage levels ([[Drug Formulary|drug formularies]], new drugs, [[Drug Substitution|drug substitution]] [generic or other], [[Preferred Provider Network|preferred provider networks]], direct payment, evolution of [[Dental Fee Guide|dental-fee guides]], emerging illnesses, digital/virtual products, [[Health Care Spending Account|health care/wellness spending accounts]], etc.). (C4)
 > 3. Analyze and calculate possible [[Adverse Selection|participant anti-selection]] and its related impacts. (C4)
-> 4. Understand the rationale underlying [[Risk Classification|risk classification]] for individual health products. (B2)
+> 4. Understand the rationale underlying [[Underwriting Risk Classification|risk classification]] for individual health products. (B2)
 > 5. Evaluate the structure of [[Employee Benefit Plan|employee-benefit plans]] and products offered, and the rationale for offering these structures. (B5)
 > 6. Recommend an [[Employee Benefit Plan|employee-benefit strategy]] considering an employer’s objectives. (C5)
 

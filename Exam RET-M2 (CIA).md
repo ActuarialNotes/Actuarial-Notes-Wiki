@@ -44,7 +44,7 @@ verification:
 
 > [!example]- Pension plan projections
 >
-> 1. Understand various [[Actuarial Assumption|assumptions]] needed for a forecast.
+> 1. Understand various [[Actuarial Assumptions|assumptions]] needed for a forecast.
 > 2. Understand the basics of [[Climate Science|climate science]] and its impact on the work of actuaries.
 > 3. Understand the different approaches to [[Liability Forecasting|liability forecasting]].
 > 4. Understand the different approaches to [[Asset Forecasting|asset forecasting]].
@@ -92,7 +92,7 @@ verification:
 >    - b. the terms set out in the legal documentation;
 >    - c. financial aspects, such as the calculation of the [[Commuted Value|transfer values]] and benefits provided; and
 >    - d. related accounting implications.
-> 3. Determine an appropriate method and appropriate [[Actuarial Assumption|financial and demographic assumptions]] for a [[Valuation|valuation]] of a pension arrangement and placing values on benefits and contributions.
+> 3. Determine an appropriate method and appropriate [[Actuarial Assumptions|financial and demographic assumptions]] for a [[Valuation|valuation]] of a pension arrangement and placing values on benefits and contributions.
 > 4. Describe how [[Climate Risk|climate-related risks]] could impact the [[Valuation|valuation]] assumptions for liabilities and [[Normal Cost|normal cost]] of pension plans.
 
 > [!example]- Communication and organizational behaviour

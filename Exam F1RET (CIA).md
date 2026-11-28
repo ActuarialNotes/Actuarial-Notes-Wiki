@@ -154,7 +154,7 @@ verification:
 > 7. Recommend a course of action to repair a violation of standards or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (D6)
 > 8. Outline differences between [[Commuted Value|pension commuted values]] and [[Capitalized Value|capitalized value]] for [[Marriage Breakdown|marriage-breakdown]] purposes. (B2)
 > 9. Consider, assess, and decide on [[Margin for Adverse Deviations|provisions for adverse deviations]] (PfADs) or statutory margins in [[Going-Concern Valuation|going-concern valuations]]. (C5)
-> 10. Describe and apply the techniques used in the development of going-concern [[Actuarial Assumption|economic and demographic assumptions]]. (C5)
+> 10. Describe and apply the techniques used in the development of going-concern [[Actuarial Assumptions|economic and demographic assumptions]]. (C5)
 > 11. Calculate and develop [[Incremental Cost|incremental cost]] on a [[Hypothetical Wind-Up Valuation|hypothetical wind-up]] or [[Solvency Valuation|solvency basis]], [[Sensitivity Analysis|sensitivity analysis]], and [[Plausible Adverse Scenario|plausible adverse scenarios]]. (C3)
 > 12. Outline and apply CIA Guidance on [[Asset Valuation Method|Asset Valuation Methods]]. (C3)
 > 13. Interpret and apply [[Standards of Practice|CIA Consolidated Standards of Practice]], [[Educational Note|educational notes]], and guidance provided by relevant CIA committees. (C3)

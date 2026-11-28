@@ -31,7 +31,7 @@ verification:
 >
 > 1. Describe typical organizations offering these contracts
 > 2. Describe each of the contracts listed above
-> 3. Evaluate the potential [[Moral Hazard|moral hazard]] and financial and [[Operational Risk|legal risks]] associated with each type of contract
+> 3. Evaluate the potential [[Moral Hazard|moral hazard]] and financial and [[Legal Risk|legal risks]] associated with each type of contract
 > 4. Describe the [[Product Development Process|product development process]] including risks and opportunities to be considered during the process
 >
 > **Readings:**

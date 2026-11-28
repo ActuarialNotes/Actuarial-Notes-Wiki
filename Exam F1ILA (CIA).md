@@ -81,7 +81,7 @@ verification:
 > 5. Describe the role of [[Valuation|valuation]] assumptions with a focus on the following: (C4)
 >    - a. Regular assumptions vs. one-time adjustments.
 >    - b. Economic and non-economic assumptions.
->    - c. Understand their mechanics, such as how to construct and use [[Select and Ultimate Table|select and ultimate tables]]. (B2)
+>    - c. Understand their mechanics, such as how to construct and use [[Select and Ultimate Mortality|select and ultimate tables]]. (B2)
 >    - d. Analyze assumption changes, determine their influence on the results, and describe techniques for a controlled implementation process. (B4)
 >    - e. Explain how assumptions are impacted by impacts to the insurance environment such as legislative changes or changes to availability of underwriting data. (B2)
 > 6. Determine whether to adjust for [[Margin for Adverse Deviations|adverse deviation]] and calculate such adjustments to a best estimate of [[Reserve|reserves]]. (D5)

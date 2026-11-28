@@ -4,7 +4,7 @@ import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { recallPageScroll, rememberPageScroll } from '@/lib/pageScrollMemory'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
-import { PastPapersCard } from '@/components/learn/PastPapersCard'
+import { usePastPapers } from '@/hooks/usePastPapers'
 import { extractImages } from '@/lib/wikiMarkdown'
 import { ResourceReferenceCard } from '@/components/wiki/ResourceReferenceCard'
 import { openAncestorDetails } from '@/lib/resourceContents'
@@ -98,6 +98,8 @@ export function ConceptPagePanel({
   const [showPlayMenu, setShowPlayMenu] = useState(false)
   const [images, setImages] = useState<Array<{ src: string; alt: string; caption: string }>>([])
   const [showGallery, setShowGallery] = useState(false)
+  // How often the past papers tested the concept: a row of More (components/learn/PastPapers.tsx).
+  const pastPapers = usePastPapers(entry.kind === 'concept' && content !== null ? entry.name : null)
   const [galleryIndex, setGalleryIndex] = useState(0)
   // A page opened while the last one was being read aloud opens in Listen and
   // reads on — see hooks/useListenCarry.ts.
@@ -260,9 +262,11 @@ export function ConceptPagePanel({
                     {figuresShown ? `Hide ${figuresName}` : `Show ${figuresName}`}
                   </MoreRow>
                 )}
+                {pastPapers.row(close)}
               </>
             )}
           />
+          {pastPapers.sheet}
           {trailing}
           {!focusMode && (
             <button
@@ -440,9 +444,6 @@ export function ConceptPagePanel({
                   return true
                 }}
               />
-              {entry.kind === 'concept' && (
-                <PastPapersCard key={entry.name} concept={entry.name} className="mt-6" />
-              )}
             </>
           )
         )}

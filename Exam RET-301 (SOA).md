@@ -5,11 +5,11 @@ syllabus:
   source_sha256: fecfabdab80723b1993fcaf1c56497cd1e08aec591f6eb83d32ef6da23c241d2
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:81c216ddcf56f8d4234764578839fb243c99127fc55973b1bb6d00bf2e37e4ae
+  content_hash: sha256:ef05d17b30b29eff05dad3c343f62216dae1341b536b4d4df4b2f1deda74b075
   sources:
     - "SOA, Nov 2026/Jul 2027 syllabus PDF for RET-301, all pages, sha256:fecfabdab80723b1993fcaf1c56497cd1e08aec591f6eb83d32ef6da23c241d2 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-301/2026-2027-ret-301-syllabus.pdf"
   open_findings: 0

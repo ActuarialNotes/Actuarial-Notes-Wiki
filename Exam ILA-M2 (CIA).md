@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5b01a821892893c7a0757ff2da19385275c4c1d8fb1fe29997ad511a177a0a60
+  content_hash: sha256:c6feb7c86f911ede38d5dfa70bc2efc93e15ba4696803f931c8bc4c157c9e76a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -104,8 +104,8 @@ verification:
 > 3. Develop clear, [[Fact-Based Message|fact-based messages]] that can be communicated persuasively.
 > 4. Explain the role of [[Cognitive Bias|cognitive biases]] on making suboptimal individual decisions.
 > 5. Evaluate the role of [[Organizational Behavior|organizational behavior]] on [[Organizational Decision-Making Process|organizational decision-making processes]] and efficacy.
-> 6. Explain why communication is strategically important to organizations.
-> 7. Describe how information is communicated within organizations.
+> 6. Explain why [[Organizational Communication|communication]] is strategically important to organizations.
+> 7. Describe how information is [[Organizational Communication|communicated within organizations]].
 > 8. Describe organizational and individual [[Communication Barrier|barriers]] to [[Effective Communication|effective communication]].
 > 9. Identify the risks of [[Ineffective Communication|ineffective communication]].
 > 10. Explain how to overcome [[Communication Barrier|communication barriers]] and minimize risks of [[Ineffective Communication|ineffective communication]].

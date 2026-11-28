@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-10-17
   last_checked_by: agent:validate-v1
-  content_hash: sha256:78b546bc4bd10ac02aafdea9770930f914aeb0108ba7ff6ff5e77c97bb524a05
+  content_hash: sha256:723d271c13a09df3196892d51625934c62a2894ba84fc06c4aa8a9741adfb431
   sources:
     - "CAS, Exam Content Outline — United States Regulation and Financial Reporting – Exam 6U, Fall 2026 (Exam_6U_CO_2026_F v02 2026_4_2, 12 pp.), PDF pp.1-12, sha256:11d626dc3093e467832cce0b86eca970c6add2904bb028d36f4c5b6e80356951 — https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf"
     - "CAS, Exam 6U — Regulation and Financial Reporting (US) exam page, read 2026-10-09: window October 19 - October 27, 2026; register by Sep. 29, 2026; refund deadline October 6, 2026; fee $850 ($680 students); 'October 2026 Content Outline' the only outline linked, sha256:ec11b08b8decba6cb4c7372bbb5b3a6afdf164ae5042fbc1b9017d996008713c — https://www.casact.org/exam/exam-6u-regulation-and-financial-reporting-us"

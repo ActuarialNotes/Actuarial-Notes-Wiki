@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d90d4adea7195ee58ba086659530748a3677b08fb8d02d8a2a7e678abe986aa5
+  content_hash: sha256:83c4b4ced70208efaef5a67556e73afc5a90bbc37603da94fecf5d4ecd2b2614
   sources: []
   open_findings: 0
   open_critical: 0
@@ -116,15 +116,15 @@ verification:
 >    - c. [[Group Health Insurance|Private Group Insurance Plans]].
 >    - d. [[Affordable Care Act]] (ACA or Obamacare).
 >    - e. [[Medicare]] and [[Medicaid]].
-> 2. Differentiate the role of various players in the U.S. system (networks, employers, insurers, actuaries) (B4)
+> 2. Differentiate the role of various players in the U.S. system ([[Preferred Provider Network|networks]], employers, insurers, actuaries) (B4)
 > 3. Critique [[Social Insurance|social programs]] in Canada and the United States, and discuss the value of the different systems. (B5)
 
 > [!example]- Other healthcare models {10%}
 >
-> 1. Understand the various types of (public, private, or both) health-care models: (B2)
+> 1. Understand the various types of (public, private, or both) [[Health Care System|health-care models]]: (B2)
 >    - a. Other countries of interest (such as the United Kingdom and China).
 >    - b. Developing country for health-care models (such as India)
-> 2. Compare and contrast the role of various stakeholders in these systems (networks, employers, insurers, actuaries). (D5)
+> 2. Compare and contrast the role of various stakeholders in these systems ([[Preferred Provider Network|networks]], employers, insurers, actuaries). (D5)
 
 ## Source Material
 > [!answer]- Source Material

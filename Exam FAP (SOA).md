@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9872c799d91d9813b74b4e096c7abb4f5c905454ae05111b51bf6498dba31b56
+  content_hash: sha256:3a791d44a89fb32b3d56d50ad6065c9ec202e1e07e6d3b711a273d09a7bc87c0
   sources: []
   open_findings: 0
   open_critical: 0
@@ -153,6 +153,7 @@ FAP encompasses real-world applications and uses examples to demonstrate actuari
 > 6. Work through the process of defining and building a model.
 > 7. Apply [[Actuarial Control Cycle|Control Cycle]] principles to the process of model design and building.
 > 8. Describe the rationale for selecting a particular model.
+>    - *Key concepts:* [[Model Selection]]
 >
 > **Section 3: Pricing Models**
 >
@@ -247,12 +248,12 @@ FAP encompasses real-world applications and uses examples to demonstrate actuari
 > **Section 3: Analyzing Results**
 >
 > 13. Identify various methods for analyzing data when [[Monitoring Results|monitoring results]].
-> 14. Explain six data analysis methods including when to apply each.
+> 14. Explain six [[Data Analysis Method|data analysis methods]] including when to apply each.
 > 15. Apply concepts related to analyzing results in an actuarial scenario.
 >
 > **Section 4: Providing Feedback**
 >
-> 16. Identify possible sources of error.
+> 16. Identify possible [[Source of Error|sources of error]].
 > 17. Identify possible solutions to problems caused by [[Adverse Experience|adverse experiences]].
 > 18. Explain the critical importance of appropriate [[Actuarial Communication|communication]] and [[Actuarial Documentation|documentation]].
 > 19. Apply concepts related to providing feedback in actuarial scenarios.

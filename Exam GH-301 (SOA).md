@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:79bd80c24dc5016516e651722bc11b3b31aacbe226c76d854b24c8f2484ef66d
+  content_hash: sha256:2d2a630795cbc7ed98ba50837c147ba9b5b985ec5d2436ba4266bdaf65a0aa64
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-301, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
@@ -53,7 +53,7 @@ verification:
 > [!example]- Disease Management {20–30%}
 > The candidate will understand how to evaluate [[Care Management Program|healthcare intervention programs]].
 >
-> 1. Describe, compare, and evaluate programs
+> 1. Describe, compare, and evaluate [[Care Management Program|programs]]
 > 2. Estimate savings, [[Utilization|utilization rate]] changes, and [[Return on Investment|return on investment]]
 > 3. Apply the [[Actuarially Adjusted Historical Control Methodology|actuarially adjusted historical control methodology]]
 > 4. Calculate [[Medical Cost Trend|chronic and non-chronic trends]] in a manner that reflects patient risk
@@ -130,7 +130,7 @@ verification:
 > 1. Describe common applications of [[Predictive Analytics|predictive analytics]] in health care
 > 2. Differentiate between types of [[Health Risk Adjustment|risk score]] models
 > 3. Describe common [[Healthcare Data|healthcare data]] sources for [[Predictive Analytics|predictive modelling]]
-> 4. Identify challenges specific to the use of healthcare claims in model development
+> 4. Identify challenges specific to the use of [[Healthcare Data|healthcare claims]] in model development
 > 5. Describe [[Data Ethics|ethical considerations]] for actuaries in developing predictive models
 >
 > **Readings:**

@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 491e74c9baec0e9f74552e9c589f0738d914c4d340827727b0d78bea4e23d72e
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:96e6af78c4af6a179dae37ab5fe26c49717b11e5a7f3be40d47bdb70b1652d24
+  content_hash: sha256:cf0a7ac64f07cd86b58405a312ced7043d1ebd287057215e9266e7dd86a9ea41
   sources:
     - "SOA, Mar 2027/Jul 2027 syllabus PDF for GI-301, all pages, sha256:491e74c9baec0e9f74552e9c589f0738d914c4d340827727b0d78bea4e23d72e — https://www.soa.org/globalassets/assets/files/edu/2026/gi-301/2027-03-gi-301-syllabus.pdf"
   open_findings: 0
@@ -81,6 +81,7 @@ verification:
 > 1. Describe a [[Risk Margin|risk margin]] analysis framework.
 > 2. Identify the sources of uncertainty underlying an estimate of [[Unpaid Claims|unpaid claims]].
 > 3. Describe methods to assess this uncertainty.
+>    - *Key concepts:* [[Stochastic Reserving]]
 >
 > **Readings:**
 > - A Framework for Assessing Risk Margins, Marshall, K., Collings, S., Hodson, M., and O’Dowd, C., Institute of Actuaries of Australia 16th General Insurance Seminar, Nov 2008 (4a-c)
@@ -88,7 +89,7 @@ verification:
 > [!example]- Monitoring Results {0–10%}
 > The candidate will understand the methods to monitor [[Actual vs Expected Analysis|actual versus expected experience]].
 >
-> 1. Identify and describe approaches for monitoring results.
+> 1. Identify and describe approaches for [[Monitoring Results|monitoring results]].
 > 2. Prepare a [[Actual vs Expected Analysis|comparison of actual to expected claims]].
 >
 > **Readings:**

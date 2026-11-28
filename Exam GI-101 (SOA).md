@@ -5,11 +5,11 @@ syllabus:
   source_sha256: deff8d9676e026ae827058576884bedf8a89f8c05d6edaeff432713d147efd48
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:23f59b5a58ab47ae8a41f180c41fbe296299bc4727a1ad50f31e2f36d5c3f9a8
+  content_hash: sha256:3b0b6df68a0f4482944aa264f020793c35d24a586f3b60512737be540bee4fbd
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GI-101, all pages, sha256:deff8d9676e026ae827058576884bedf8a89f8c05d6edaeff432713d147efd48 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-101/2026-2027-gi-101-syllabus.pdf"
   open_findings: 0
@@ -39,6 +39,7 @@ verification:
 > 8. Explain the responsibilities of the actuary related to data
 >    - *Key concepts:* [[Data Quality]]
 > 9. Describe how and why data are segregated and aggregated
+>    - *Key concepts:* [[Homogeneity]]
 > 10. Describe qualitative information required for actuarial work
 > 11. Understand the sources of data and information for actuarial work
 > 12. Understand [[Credibility|credibility]] as used for actuarial work

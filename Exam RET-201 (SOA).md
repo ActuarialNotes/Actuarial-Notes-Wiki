@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 794f48819c369ead198520af360c23a721ebf0edda1e0fc9d8c1e5542da0cc44
   extracted_at: 2026-10-09
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e79569d768db473c7d45a604fd7445eca9be07aad347c9d0b3c9033adc2cab5d
+  content_hash: sha256:b6a689480a0f2acce977c2b4eb28245edbdab999d2e77f1a1dd933aa9d19bda5
   sources:
     - "SOA, Mar 2027/Jul 2027 syllabus PDF for RET-201, all pages, sha256:794f48819c369ead198520af360c23a721ebf0edda1e0fc9d8c1e5542da0cc44 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-201/2026-2027-ret-201-syllabus.pdf"
   open_findings: 1

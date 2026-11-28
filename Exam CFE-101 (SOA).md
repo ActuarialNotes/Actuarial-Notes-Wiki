@@ -5,11 +5,11 @@ syllabus:
   source_sha256: a0ad67196006f8749a8a104bb785cf7e3fc7a53d781e0325c0de40315d0d5f84
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1cd6a9b2c8a2d5458c2edbde4627d04bd7cf5d1566a77cd0a23afc3bb1a7e464
+  content_hash: sha256:a7d4fc703d0ffeb87d84f302dc5fd62374dbff007575cc7a954c9e7e66b845af
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for CFE-101, all pages, sha256:a0ad67196006f8749a8a104bb785cf7e3fc7a53d781e0325c0de40315d0d5f84 — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-101/2026-11-cfe-101-syllabus.pdf"
   open_findings: 0

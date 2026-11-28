@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:80008db6b005b133464a82db521c91127c077e9edd6adae42c6d6b0afebf5904
+  content_hash: sha256:17e264159a771a2f258e8297a23aa407787c3cbe050a7159a6bbe27e6a9fa275
   sources: []
   open_findings: 0
   open_critical: 0
@@ -48,7 +48,7 @@ verification:
 > 9. Establishment of an [[Investment Policy Statement|investment policy]].
 > 10. [[Risk Diversification|Diversification]] and [[Portfolio Rebalancing|rebalancing]].
 > 11. [[Strategic Asset Allocation|Strategic]] vs. [[Tactical Asset Allocation|tactical allocation]].
-> 12. Geographic and sector allocation.
+> 12. Geographic and sector [[Asset Allocation|allocation]].
 > 13. [[Foreign Exchange Risk|Currency management]].
 > 14. [[Liquidity Risk|Liquidity management]].
 > 15. Credit policy.
@@ -97,7 +97,7 @@ verification:
 > 10. Calculate the [[Hedge Ratio|hedge ratio]] for a call option given the dependency of the [[Implied Volatility|Black-Scholes volatility]] on the underlying asset. (C3)
 > 11. Compare and contrast “floating” and “sticky” [[Volatility Smile|volatility smiles]]. (C4)
 > 12. Calculate the [[Risk-Neutral Density|risk-neutral density]] given call option prices. (C3)
-> 13. Identify several stylized empirical facts about smiles in a variety of options markets. (B2)
+> 13. Identify several stylized empirical facts about [[Volatility Smile|smiles]] in a variety of options markets. (B2)
 > 14. Describe and contrast several approaches for modelling smiles, including [[Stochastic Volatility|stochastic volatility]], [[Local Volatility|local volatility]], [[Jump Diffusion|jump diffusions]], [[Variance Gamma Model|variance gamma]], and [[Mixture Distribution|mixture models]]. (C4)
 > 15. Describe and compare various issues and approaches for fitting a [[Volatility Surface|volatility surface]]. (C4)
 
@@ -115,7 +115,7 @@ verification:
 >    - i. [[Private Equity|Private equity]].
 >    - j. [[Private Debt|Private debt/credit]].
 > 2. Understand and calculate [[Performance Benchmark|benchmarks]] available to evaluate the performance of alternative investment managers. (C3)
-> 3. Describe the limitations of the benchmarks and evaluate how to circumvent these limitations. (B5)
+> 3. Describe the limitations of the [[Performance Benchmark|benchmarks]] and evaluate how to circumvent these limitations. (B5)
 > 4. Understand and evaluate investment strategies and portfolio roles as well as their specific construction/implementation nuances that are characteristic of each [[Alternative Investment|alternative investment]]. (D5)
 > 5. Perform a [[Due Diligence|due diligence]] and oversight processes and the impact of negotiated covenants on the risk-return profile for alternative investments. (C3)
 > 6. Discuss how [[Hedge-Fund Strategy|hedge-fund strategies]] may be classified and evaluate the impact of an allocation to a [[Hedge-Fund Strategy|hedge-fund strategy]] in an investment portfolio. (C5)

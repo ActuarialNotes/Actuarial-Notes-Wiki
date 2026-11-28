@@ -5,11 +5,11 @@ syllabus:
   source_sha256: dacc1adf422384f1af37f21851c9d3187859d822b4db37293adc8b63de9b844e
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a57a8f6234c11071ef1cfe411baf8f66e6875b21054bf1c50fa39360113ad6cc
+  content_hash: sha256:a41c16bc857fbb8fe93b26c0306b863a2a43c789e85974029fc3f66204452119
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-201U, all pages, sha256:dacc1adf422384f1af37f21851c9d3187859d822b4db37293adc8b63de9b844e — https://www.soa.org/globalassets/assets/files/edu/2026/gh-201u/2026-2027-gh-201u-syllabus.pdf"
   open_findings: 0
@@ -33,9 +33,9 @@ verification:
 > 2. Explain the limitations and biases of the [[Completion Factor Method|traditional valuation methods]]
 > 3. Calculate appropriate [[Claim Reserve|claim reserves]] given data
 > 4. Describe, calculate, and evaluate the impact of environmental factors on reserve calculations ([[Trend|trend]], [[Seasonality|seasonality]], [[Claims Processing Changes|claims processing changes]], etc.)
-> 5. Evaluate data resources and appropriateness for calculating reserves
+> 5. Evaluate [[Data Quality|data resources]] and appropriateness for calculating [[Reserve|reserves]]
 > 6. Describe, calculate, and evaluate non-IBNR types of [[Reserve|reserves]] and explain when each is required
-> 7. Apply applicable best practices related to reserving
+> 7. Apply applicable best practices related to [[Reserve|reserving]]
 >
 > **Readings:**
 > - Video: Valuation at the Heart of Health Insurance (Background)

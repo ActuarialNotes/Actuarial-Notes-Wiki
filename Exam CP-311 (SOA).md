@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 7dedee1b904e4a1b0614847f5810a87cd25c7f59181beb010e168cfc827ff701
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:98cb6fafce6afb9d8836e61b0f3836b4fea120898ffef005b2c55a111d1604a5
+  content_hash: sha256:2ef599875b4a97dcdf96369fe4084a783f56e20d2b2187e57f415fff3ac373a3
   sources:
     - "SOA, Nov 2026/Mar 2027 syllabus PDF for CP-311, all pages, sha256:7dedee1b904e4a1b0614847f5810a87cd25c7f59181beb010e168cfc827ff701 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-311/2026-2027-cp-311-syllabus.pdf"
   open_findings: 0

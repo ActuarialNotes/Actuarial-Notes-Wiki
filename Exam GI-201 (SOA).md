@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 4dbbf9122436567ff8e22809f250e5be00e12897cd6b67c6ed52e3f53e05dcc9
   extracted_at: 2026-10-09
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f801a536185cbbf3c8e1a7f7c723752b0de30430a67994b550e5912705e88ebd
+  content_hash: sha256:1db0a316f6317c5ca7e4ea903241291cd6a3c947de4525df4d4cc8a166009d8a
   sources:
     - "SOA, Nov 2026/Mar 2027 syllabus PDF for GI-201, all pages, sha256:4dbbf9122436567ff8e22809f250e5be00e12897cd6b67c6ed52e3f53e05dcc9 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf"
   open_findings: 1

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:57fb4295e179d0294f95b042af0c0c1496c8ce5006e7763888bde9b627ae864e
+  content_hash: sha256:73cd8217212e16d2269da741e3ec093e88aaf7a8bee858211dc2bc4a31487f19
   sources: []
   open_findings: 0
   open_critical: 0
@@ -94,7 +94,7 @@ verification:
 > 2. Describe and evaluate how a company's objectives, needs, and constraints affect [[Investment Strategy|investment strategy]] and [[Portfolio Construction|portfolio construction]].
 > 3. Describe the role of and significant considerations related to the design and function of [[Asset Allocation|asset-allocation strategies]].
 > 4. Describe [[Fixed Income Portfolio|fixed-asset portfolio]] management methods, [[Immunization|immunization]] (including derivatives), [[Cash Flow Matching|cash-matching strategies]], and [[Convexity|convexity]].
-> 5. Describe and assess alternative investment portfolios in the context of an insurance company portfolio.
+> 5. Describe and assess [[Alternative Investment|alternative investment]] portfolios in the context of an insurance company portfolio.
 > 6. Describe and apply methods and processes for evaluating [[Performance Measurement|portfolio performance]], including [[Performance Attribution|performance attribution]], [[Sources of Earnings|sources of earnings]] analysis on investment income, benchmarks, metrics, and [[Risk-Adjusted Performance|risk-adjusted performance]] appraisals.
 > 7. Describe the principles of [[Liquidity Risk|liquidity risk]] management.
 > 8. Describe [[Hedging|hedging]] against the cost of borrowing through [[Forward Rate Agreement|forward rate]], [[Futures Contract|futures]] and perform related calculations.

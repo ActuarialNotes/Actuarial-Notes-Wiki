@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3e6adf08ec2154da7e4183379b095dd00b625bd8ead2d9d0f4986927cbfcc301
+  content_hash: sha256:ca5bbfb482332ad6f9739c5ebd1e5f489ade3b51873303e3f6a77a8adc581035
   sources: []
   open_findings: 0
   open_critical: 0
@@ -70,6 +70,7 @@ Welcome to the Decision Making and Communication (DMAC) module and congratulatio
 > 7. Evaluate the effectiveness of [[Emotional Intelligence|emotional recognition strategies]] in improving workplace communication and teamwork
 > 8. Develop strategies for continuously improving [[Interpersonal Skills|interpersonal skills]] through [[Self-Awareness|self-awareness]], feedback, and ongoing development activities
 > 9. Develop personalized techniques or routines to maintain focus and presence during conversations
+>    - *Key concepts:* [[Active Listening]]
 > 10. Develop a set of [[Probing Question|probing questions]] tailored to different problem-solving scenarios to ensure comprehensive understanding.
 
 > [!example]- Investigate Options
@@ -86,6 +87,7 @@ Welcome to the Decision Making and Communication (DMAC) module and congratulatio
 > 9. Evaluate the effectiveness of [[Conflict Management|conflict management]] strategies in improving [[Team Dynamics|team dynamics]] and resolving differences.
 > 10. Develop a personal strategy to improve awareness of [[Nonverbal Communication|nonverbal communication]] cues, both in yourself and others, to foster deeper understanding and connection in conversations.
 > 11. Evaluate the relative success of different reactions to uncomfortable situations and prioritize non-emotional responses.
+>     - *Key concepts:* [[Emotional Intelligence]]
 
 > [!example]- Make Decision
 > In this section, Make Decision, you will learn about the Make Decision stage of the [[Integrated Decision-Making Process]]. This section will explain a process for making the decision. Completing this stage is a milestone. By reaching and confirming a shared decision that will best meet the needs of all stakeholders, the steps and activities in the Make Decision stage lead to the team’s ultimate goal of implementing an effective decision.
@@ -106,7 +108,7 @@ Welcome to the Decision Making and Communication (DMAC) module and congratulatio
 > 2. Explain how the [[Integrated Decision-Making Process]] fits into the [[Actuarial Control Cycle|actuarial Control Cycle]].
 > 3. Describe additional teams that may be involved when implementing the decision.
 > 4. Explain how to create a [[Project Management|project plan]] and implement the decision.
-> 5. Explain how to monitor the results and celebrate the team’s success.
+> 5. Explain how to [[Monitoring Results|monitor the results]] and celebrate the team’s success.
 > 6. Describe how [[Communication Skills|communication skills]] help you to implement the decision.
 > 7. Develop [[Communication Strategy|communication strategies]] tailored to audiences with diverse backgrounds and experience that promote [[Diversity, Equity and Inclusion|inclusivity]] and clarity.
 > 8. Describe how [[Working Preferences|working preferences]] contribute to [[Team Building|team building]] and communication throughout the Implement Decision stage.

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5f93ac021a7eed0762aa02a350ca6ecab3bd32725612d74f5c18fc3867465a3f
+  content_hash: sha256:a826232147db14b27e5590ade7f41a88f249f01c056759c103cf99dfa03f25d9
   sources: []
   open_findings: 0
   open_critical: 0

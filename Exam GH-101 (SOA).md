@@ -5,11 +5,11 @@ syllabus:
   source_sha256: fb38566593b51f11720abf5149d56c97dd9fe9da3ba1b784894060c5ed065806
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-17
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e3afec353d3f2bb17a225b0d821f9d21a3a9f7512edb448f877da539c300999f
+  content_hash: sha256:a3fbe18e1087c6bc36a68f055b889e1c1f90b5b1f12818b3bed6aad7c877a060
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-101, all pages, sha256:fb38566593b51f11720abf5149d56c97dd9fe9da3ba1b784894060c5ed065806 — https://www.soa.org/globalassets/assets/files/edu/2026/gh-101/2026-2027-gh-101-syllabus.pdf"
   open_findings: 0
@@ -31,6 +31,7 @@ verification:
 >
 > 1. Describe typical organizations offering these contracts
 > 2. Describe each of the contracts listed above
+>    - *Key concepts:* [[Short-Term Insurance Coverage]]
 > 3. Evaluate the potential [[Moral Hazard|moral hazard]] and financial and [[Legal Risk|legal risks]] associated with each type of contract
 > 4. Describe the [[Product Development Process|product development process]] including risks and opportunities to be considered during the process
 >
@@ -48,9 +49,9 @@ verification:
 > [!example]- Manual Rates {25–40%}
 > The candidate will understand how to calculate and recommend a [[Manual Rate|manual rate]] for each of the contracts described in Learning Objective 1.
 >
-> 1. Identify and evaluate sources of data needed for pricing, including the quality, appropriateness, and limitations of each data source
+> 1. Identify and evaluate sources of data needed for pricing, including the [[Data Quality|quality]], appropriateness, and limitations of each data source
 > 2. Develop a [[Medical Cost Trend|medical cost trend]] experience analysis
-> 3. Calculate and recommend assumptions
+> 3. Calculate and recommend [[Actuarial Assumptions|assumptions]]
 > 4. Calculate and recommend a [[Manual Rate|manual rate]] (includes developing a [[Manual Rate|base rate]] and applying a [[Manual Rate|rating manual]])
 > 5. Identify critical metrics to evaluate [[Actual vs Expected Analysis|actual vs. expected results]]
 > 6. Apply actuarial best practices in evaluating and projecting claim data

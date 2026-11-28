@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 36804e53afb3a76a5987d8be2aaa263a3da3b595c7ec0b07960c335ab4cf5048
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:23b028495eec94081f00bf5666ccae2a97ed7c717401dd5d4afc1413c4ed3ffc
+  content_hash: sha256:56f70eeb6539b85eff159c9dd7560fa19abbdde2d29082c114c455d2db3d6ccd
   sources:
     - "SOA, Nov 2026/Jul 2027 syllabus PDF for CP-321, all pages, sha256:36804e53afb3a76a5987d8be2aaa263a3da3b595c7ec0b07960c335ab4cf5048 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-321/2026-2027-cp-321-syllabus.pdf"
   open_findings: 0
@@ -31,6 +31,7 @@ verification:
 >
 > 1. Describe typical organizations offering these contracts and their motivation for offering each type
 > 2. Describe each type of contract listed above
+>    - *Key concepts:* [[Long-Term Insurance Coverage]]
 > 3. Evaluate the potential [[Moral Hazard|moral hazards]] and financial and [[Legal Risk|legal risks]] associated with each contract
 > 4. Describe [[Social Security Disability Insurance|Social Security disability income benefits]] in the United States
 >
@@ -48,8 +49,8 @@ verification:
 > [!example]- Manual Rates {25–35%}
 > The candidate will understand how to calculate rates for each of the contracts described in Learning Objective 1.
 >
-> 1. Identify and evaluate sources of data needed for pricing, including the quality, appropriateness, and limitations of each data source
-> 2. Calculate and recommend assumptions
+> 1. Identify and evaluate sources of data needed for pricing, including the [[Data Quality|quality]], appropriateness, and limitations of each data source
+> 2. Calculate and recommend [[Actuarial Assumptions|assumptions]]
 > 3. Calculate and recommend a [[Manual Rate|manual rate]] (includes [[Manual Rate|base rate]] development and applying a [[Manual Rate|rating manual]]) and describe the role of data [[Credibility|credibility]] used to calculate the rate
 > 4. Identify critical metrics to evaluate [[Actual vs Expected Analysis|actual vs. expected results]]
 > 5. Recommend strategies for properly modelling, pricing, [[Underwriting|underwriting]], and [[Funding|funding]] case-specific risks
@@ -84,8 +85,8 @@ verification:
 > 3. Explain the limitations and biases of [[Completion Factor Method|traditional valuation methods]]
 > 4. Calculate appropriate [[Claim Reserve|claim reserves]] given data
 > 5. Describe, calculate, and evaluate the impact of environmental factors on reserve calculations ([[Trend|trend]], [[Seasonality|seasonality]], [[Claims Processing Changes|claim processing changes]], etc.)
-> 6. Evaluate data resources and appropriateness for calculating reserves
-> 7. Apply appliable best practices related to reserving
+> 6. Evaluate [[Data Quality|data resources]] and appropriateness for calculating [[Reserve|reserves]]
+> 7. Apply appliable best practices related to [[Reserve|reserving]]
 >
 > **Readings:**
 > - Group Insurance, Skwire, Daniel D., 8th Edition, 2021 (3a-3e, 3g)
@@ -115,7 +116,7 @@ verification:
 > The candidate will understand how to evaluate [[Asset-Liability Management|asset matching]] and [[Asset Adequacy Analysis|asset adequacy standards]] for [[Long-Term Insurance Coverage|long duration contracts]].
 >
 > 1. Understand the principles of [[Asset-Liability Management]] ([[Asset-Liability Management|ALM]])
-> 2. Evaluate techniques for addressing mismatched assets and liabilities
+> 2. Evaluate techniques for addressing [[Asset-Liability Mismatch Risk|mismatched assets and liabilities]]
 > 3. Describe [[Asset Adequacy Analysis|asset adequacy]] approaches commonly applied to long-duration health contracts
 > 4. Describe [[Cash Flow Testing|cash flow projections]] and interactions between asset and liability cash flows
 >

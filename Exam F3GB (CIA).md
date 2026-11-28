@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:32e5ed41edf36a8121a2b3d9114306a53c5173d6afe3ad2bf54d9f05b5b3ae98
+  content_hash: sha256:fae0b28d4eb3513a338982fb2b388ab83c6c26eeb187209d2f2bd49a56fadc02
   sources: []
   open_findings: 0
   open_critical: 0
@@ -55,13 +55,13 @@ verification:
 > 4. Apply the applicable [[Standards of Practice|standards of practice]] (SOP). (C3)
 > 5. Identify the applicable [[Educational Note|educational notes]]. (A2)
 > 6. Understand, calculate, and evaluate [[Margin for Adverse Deviations|provisions for adverse deviations]] (PfADs). (C5)
-> 7. Compare and contrast aggregate and seriatim approaches. (B5)
+> 7. Compare and contrast [[Seriatim Valuation|aggregate and seriatim approaches]]. (B5)
 > 8. Describe current tables/studies used in [[Valuation|valuation]] (CIA experience analyses, group long-term disability (GLTD), Krieger, SOA tables, etc.). (B2)
 > 9. Perform calculations for [[Waiver of Premium|waiver of premiums]] (WP). (C3)
 > 10. Perform calculations for [[Disability Income Insurance|LTD]] ([[Disabled Life Reserve|disabled reserves]]). (C3)
-> 11. Perform calculations for non-traditional approaches (WP and LTD reserves based on medical prognosis, etc.). (C3)
+> 11. Perform calculations for non-traditional approaches ([[Waiver of Premium|WP]] and [[Disability Income Insurance|LTD]] reserves based on medical prognosis, etc.). (C3)
 > 12. Perform calculations for incurred but not reported ([[IBNR]]) reserves (including the [[Chain Ladder Method|chain-ladder method]]). (C3)
-> 13. Perform analysis on different reserving methods. (C4)
+> 13. Perform analysis on different [[Reserve|reserving]] methods. (C4)
 > 14. Evaluate [[Stochastic Reserving|stochastic approaches]] to calculation of [[Claim Reserve|group insurance reserves]]. (C5)
 > 15. Evaluate [[Stop-Loss Insurance|stop-loss]] reserves reflecting timing mismatch between premium and claims. (C5)
 > 16. Explain the limitations and biases of the traditional valuation methods. (C2)
@@ -111,7 +111,7 @@ verification:
 
 > [!example]- Financial and capital management {10%}
 >
-> 1. Differentiate surplus management and earnings management (D4).
+> 1. Differentiate [[Capital Management|surplus management]] and [[Earnings Management|earnings management]] (D4).
 > 2. Describe creation of value from a [[Financial Economics|financial economics]] perspective (C4).
 > 3. Relative to [[Economic Capital|economic capital]],
 >    - a. analyze the significant risk components; (C4)

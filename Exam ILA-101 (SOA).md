@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 6494067f4d7faee58407e441df609030bb743fd6678f122159d3287d00217e49
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6a0bbc17d1f198578928302e7b03acb061de061f01cf00a1453ddb1416d0bd8b
+  content_hash: sha256:68b72f7a732297c29d6549a0605940fed4990104f63d0df74bdeeec56a259005
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for ILA-101, all pages, sha256:6494067f4d7faee58407e441df609030bb743fd6678f122159d3287d00217e49 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-101/2026-2027-ila-101-syllabus.pdf"
   open_findings: 0

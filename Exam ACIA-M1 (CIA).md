@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:56987869f11051468cf28b4bf5a9f6c80efa8f7e50a3a2803754eb69cdc76436
+  content_hash: sha256:97e2289c77bc2d1a82e2cc486a311f2edec3c0bb1b0975eed63bb092851689f2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -56,7 +56,7 @@ verification:
 > 3. Develop [[Written Business Communication|written]] and [[Oral Communication|oral communication]] intended for audiences within and outside the actuary’s organization (i.e., match the audience with the purpose and medium of communication).
 > 4. Establish differences between [[Technical Writing|technical]] and [[Non-Technical Writing|non-technical writing]].
 > 5. Identify the appropriate use of different channels of [[Written Business Communication|written communication]] (e.g., email, letter, memorandum, report, summary).
-> 6. Understand the main characteristics and structure of these channels (i.e., the various parts of a letter, memorandum, report, summary).
+> 6. Understand the main characteristics and structure of these channels (i.e., the various parts of a [[Business Letter|letter]], [[Memorandum|memorandum]], [[Business Report|report]], [[Executive Summary|summary]]).
 > 7. Compose [[Business Email|emails]], [[Business Letter|letters]], [[Memorandum|memorandums]], [[Business Report|reports]], and [[Executive Summary|summaries]].
 > 8. Write effective and [[Concise Writing|concise written communication]].
 > 9. Prepare meaningful [[Data Visualization|visual media]] (e.g., charts, tables, infographics, videos) and [[Visual Aid|visual aids]] (e.g., slides).
@@ -84,7 +84,7 @@ verification:
 > **3. External forces**
 >
 > 1. Define [[External Force|external forces]].
-> 2. Categorize the forces (e.g., cultural, demographic, economic, physical) and explain how they fit in the actuarial context.
+> 2. Categorize the [[External Force|forces]] (e.g., cultural, demographic, economic, physical) and explain how they fit in the actuarial context.
 > 3. Explain how changes in [[External Force|external forces]] can lead to risk.
 >
 > **4. Risks and risk management**
@@ -101,8 +101,9 @@ verification:
 >
 > **6. Regulations**
 >
-> 1. Describe the regulatory context and the impact of regulations on actuarial work.
+> 1. Describe the regulatory context and the impact of [[Insurance Regulation|regulations]] on actuarial work.
 > 2. Describe the international environment for actuarial work.
+>    - *Key concepts:* [[International Actuarial Association]]
 
 > [!example]- C. Actuarial work
 > The third portion of the module builds on the actuarial environment and explains how actuaries work to provide sound solutions. An overview of actuarial work is provided, with a particular emphasis on the distinction between actuarial work and that of other financial experts. The [[Actuarial Control Cycle|actuarial control cycle]] is introduced, and each component of actuarial work is described. [[Decision-Making|Decision-making]] and [[Problem Solving|problem solving]], and [[Professional Ethics|ethics]] and [[Professionalism|professionalism]] are also introduced.
@@ -114,6 +115,7 @@ verification:
 > **2. The actuarial control cycle and the different steps of actuarial work**
 >
 > 1. Describe how actuarial solutions are developed to manage risk.
+>    - *Key concepts:* [[Actuarial Control Cycle]]
 > 2. Describe how actuarial solutions are [[Product Design|designed]] and [[Insurance Pricing|priced]].
 > 3. Describe how [[Model Selection|models are selected]] and used in actuarial practice.
 > 4. Describe the processes used to determine [[Actuarial Assumptions|assumptions]].

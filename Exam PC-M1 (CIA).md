@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:06914d96bc4f040a123ab1da4803000b70d24228be813ea5a43a3ee1aae18381
+  content_hash: sha256:fa250a0c235072b75d1284f6b7a081ec50cc4cea8e4b092842dd9dd6e6f2ac20
   sources: []
   open_findings: 0
   open_critical: 0
@@ -186,7 +186,7 @@ verification:
 >    - e. Payment of other expenses.
 >    - f. [[Death and Funeral Benefits|Death and funeral benefits]].
 >    - g. [[Optional Accident Benefit|Optional benefits]].
-> 3. Identify and explain exclusions to accident benefits coverage.
+> 3. Identify and explain exclusions to [[Statutory Accident Benefits|accident benefits]] coverage.
 > 4. Describe the interaction of accident benefits coverage with other systems, including:
 >    - a. Accidents arising out of province.
 >    - b. Social-assistance payments.
@@ -216,13 +216,13 @@ verification:
 >    - d. All perils.
 > 2. Describe exclusions under loss or damage coverages, including consequences of [[Impaired Driving|impaired driving]] and cannabis use.
 > 3. Describe the [[Deductible Clause|deductible clause]] and deductible under loss or damage coverages.
-> 4. Identify and explain additional benefits under loss or damage coverages, including:
+> 4. Identify and explain additional benefits under [[Loss or Damage Coverage|loss or damage coverages]], including:
 >    - a. Payment of charges.
 >    - b. Forgoing right to recover.
 >    - c. Temporary substitute automobiles.
 >    - d. Loss of use due to theft coverage.
-> 5. Describe agreements of insureds under loss or damage coverages.
-> 6. Explain the situation with respect to fraud under loss or damage coverages, including:
+> 5. Describe agreements of insureds under [[Loss or Damage Coverage|loss or damage coverages]].
+> 6. Explain the situation with respect to fraud under [[Loss or Damage Coverage|loss or damage coverages]], including:
 >    - a. Fraudulent automobile insurance sales.
 >    - b. Leased and phantom vehicles.
 >    - c. Theft rings.
@@ -236,10 +236,10 @@ verification:
 
 > [!example]- General provisions, definitions, and exclusions
 >
-> 1. In the context of automobile insurance, define:
+> 1. In the context of [[Canadian Automobile Insurance|automobile insurance]], define:
 >    - a. Occupant.
 >    - b. Automobile.
-> 2. Describe the following general provisions and exclusions of automobile insurance:
+> 2. Describe the following general provisions and exclusions of [[Canadian Automobile Insurance|automobile insurance]]:
 >    - a. Territory.
 >    - b. Two or more automobiles insured.
 >    - c. Trailers and towing.
@@ -250,7 +250,7 @@ verification:
 > [!example]- Endorsements for use with the owner’s policy, the driver’s policy
 >
 > 1. Explain the purpose of [[Automobile Insurance Endorsement|automobile insurance endorsements]].
-> 2. Identify and describe endorsements:
+> 2. Identify and describe [[Automobile Insurance Endorsement|endorsements]]:
 >    - a. Providing permission.
 >    - b. Restricting or excluding coverage.
 >    - c. Extending coverage.

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e1287aab063a38ba9770a417cf3efc8f86526af22f9e771687a8945d77af2c85
+  content_hash: sha256:a70e16f40847a62a6c7124b545997dc393b0b1d001c373171c25a442abed1b1e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -101,7 +101,7 @@ verification:
 >    - c. The marketplace.
 >    - d. [[Underwriting]].
 >    - e. [[Distribution Channel|Distribution channel]] characteristics.
->    - f. [[Business Mix|Business mix]].
+>    - f. [[Mix of Business|Business mix]].
 >    - g. [[Reinsurance]].
 >    - h. [[Expenses]] (fixed, variable, marginal).
 >    - i. [[Life Insurance Company Taxation|Taxes]] (income and [[Premium Tax|premium]]); and
@@ -125,7 +125,7 @@ verification:
 > [!example]- Actuarial requirements of product implementation and monitoring {15%}
 >
 > 1. Describe and evaluate compliance with [[Policy Illustration|illustration regulations]] and other [[Policy Form Regulation|policy-form regulations]] (C5).
-> 2. Evaluate variation in the actual experience from expected in assumptions – including (but not limited to) [[Business Mix|business mix]], [[Mortality|mortality]], [[Investment Return|investment returns]], [[Expenses|expenses]], and [[Dynamic Policyholder Behavior|policyholder behavior]] such as policy and [[Premium Persistency|premium persistency]] – through the use of [[Experience Study|experience studies]]. (C5)
+> 2. Evaluate variation in the actual experience from expected in assumptions – including (but not limited to) [[Mix of Business|business mix]], [[Mortality|mortality]], [[Investment Return|investment returns]], [[Expenses|expenses]], and [[Dynamic Policyholder Behavior|policyholder behavior]] such as policy and [[Premium Persistency|premium persistency]] – through the use of [[Experience Study|experience studies]]. (C5)
 > 3. Evaluate and explain the impact of the variation in the actual experience from expected to other actuaries, insurance professionals, and a [[Actuarial Communication|non-technical audience]]. (D5)
 > 4. Recommend changes to [[Non-Guaranteed Element|non-guaranteed elements]] for deviations from expected. (C6)
 

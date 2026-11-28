@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2ef13c35b3c3f07478b3ab05bd7fcf8b176f41fc07d7e5565907d8bd47fdae9f
+  content_hash: sha256:b7baff432f8ae315653ff566a6c327ba3863d2d70bd2b0462d76ea11673662d9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -70,6 +70,7 @@ verification:
 >    - c. Regulations.
 > 3. Describe the role of [[Privacy Law|privacy laws]] in life insurance, including the [[Personal Information Protection and Electronic Documents Act]].
 > 4. Describe how the United States and Canada monitor the insurance market and regulate it.
+>    - *Key concepts:* [[Insurance Regulation]]
 > 5. Describe why [[Consumer Protection|consumer protections]] are needed.
 > 6. Explain the purposes of regulatory [[Consumer Protection|consumer laws]] and regulations.
 > 7. Recognize the key points of a sample of regulations or laws relating to [[Market Conduct Regulation|market regulation]].
@@ -106,7 +107,7 @@ verification:
 >    - c. [[Statutory Condition|Statutory conditions]].
 >    - d. [[Policy Condition|Policy conditions]].
 >    - e. [[Signature Clause|Signature clause]].
-> 4. Describe the process and requirements for assigning, terminating, and renewing an insurance contract.
+> 4. Describe the process and requirements for assigning, terminating, and renewing an [[Insurance Contract|insurance contract]].
 > 5. Identify the stakeholders in an insurance policy ([[Policyholder|policyholder]], [[Insured Person|insureds]], including employees and dependents, etc.).
 > 6. Describe insurance documentation and processes.
 

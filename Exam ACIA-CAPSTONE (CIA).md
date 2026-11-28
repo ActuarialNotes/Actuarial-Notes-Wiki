@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9b27c6de7c0befa164debd4f37887385950270797a79e0da2cd52667fa98f99b
+  content_hash: sha256:96512ef10287ce383c732a3148fd762a4c2297bf39636b785b94a0d1d91f24d3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -521,7 +521,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 1. Understand the different types of [[Predictive Analytics|predictive modelling]] problems.
 > 2. Write and execute basic commands in R using RStudio or other [[Statistical Software|coding languages]].
 > 3. Translate a vague question into one that can be analyzed with statistics and [[Predictive Analytics|predictive analytics]] to solve a business problem.
-> 4. Consider factors such as available data and technology, significance of business impact, and implementation challenges to define the problem
+> 4. Consider factors such as available data and technology, significance of business impact, and implementation challenges to [[Problem Definition|define the problem]]
 >
 > **A5.11 Data types, exploration, and visualization**
 >
@@ -544,7 +544,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > **A5.13 Communication in predictive analytics**
 >
 > 1. Develop and justify a recommended analytics solution.
-> 2. Communicate in a clear and straightforward manner using common language that is appropriate for the intended audience.
+> 2. Communicate in a clear and straightforward manner using common language that is appropriate for the [[Audience|intended audience]].
 > 3. Structure a [[Actuarial Communication|report]] in an effective manner.
 > 4. Follow [[Standards of Practice|standards of practice]] for [[Actuarial Communication|actuarial communication]].
 

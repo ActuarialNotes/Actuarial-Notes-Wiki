@@ -5,11 +5,11 @@ syllabus:
   source_sha256: d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:80d78b4a34a15303a60c8b357b7c65f6311187a39c628d01708b0726ff4a86b0
+  content_hash: sha256:0bf4d7fd0c3e607dbfd021f1ce3a3cc08699dc3ca052b15b9274111d5874304b
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for RET-101, all pages, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0

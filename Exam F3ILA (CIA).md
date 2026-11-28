@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9970b716c2ead0bec0820245553ff4ddb049ce1ef8edc2d378b8d81d3c671ae7
+  content_hash: sha256:a2807fac1544a03e4171050af164be83f78ce9c9679b9dbc9a1a524105521436
   sources: []
   open_findings: 0
   open_critical: 0
@@ -62,7 +62,7 @@ verification:
 >    - i. [[Risk Profile|Desired risk profile]],
 >    - j. Risk objectives, and
 >    - k. [[Risk Reporting|Risk reporting]].
-> 7. Assess the implications of financial and other risks and opportunities for strategic planning. (C4)
+> 7. Assess the implications of financial and other risks and opportunities for [[Strategic Planning|strategic planning]]. (C4)
 > 8. Describe the [[Risk Management Process|risk management control cycle]], including the relevance of external influences and [[Emerging Risk|emerging risks]]. (C2)
 > 9. Utilize methods to [[Risk Identification|identify risks]] and their causes and implications. (D4)
 

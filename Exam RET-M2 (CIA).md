@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b8070b63d535f5fe7de546d47cf138ef88c6ea0090ee3acaf7f7fcde4d163639
+  content_hash: sha256:a4c3c1b56805fa4e70a8960a25f217e3eeb71590af8996bccd2e20bac1dc0f65
   sources: []
   open_findings: 0
   open_critical: 0
@@ -98,16 +98,16 @@ verification:
 > [!example]- Communication and organizational behaviour
 >
 > 1. Explain differences between effective and poor [[Effective Communication|communication techniques]] and their implications.
-> 2. Apply techniques to structure ideas logically.
-> 3. Develop clear, fact-based messages that can be communicated persuasively.
+> 2. Apply techniques to [[Structuring Ideas|structure ideas]] logically.
+> 3. Develop clear, [[Fact-Based Message|fact-based messages]] that can be communicated persuasively.
 > 4. Explain the role of [[Cognitive Bias|cognitive biases]] on making suboptimal individual decisions.
 > 5. Evaluate the role of [[Organizational Behavior|organizational behavior]] on [[Decision-Making|organizational decision-making processes]] and efficacy.
-> 6. Explain why communication is strategically important to organizations.
-> 7. Describe how information is communicated within organizations.
+> 6. Explain why [[Organizational Communication|communication]] is strategically important to organizations.
+> 7. Describe how information is [[Organizational Communication|communicated within organizations]].
 > 8. Describe organizational and individual barriers to [[Effective Communication|effective communication]].
-> 9. Identify the risks of ineffective communication.
-> 10. Explain how to overcome [[Communication Barrier|communication barriers]] and minimize risks of ineffective communication.
-> 11. Recognize the influence of culture and diversity on communication.
+> 9. Identify the risks of [[Ineffective Communication|ineffective communication]].
+> 10. Explain how to overcome [[Communication Barrier|communication barriers]] and minimize risks of [[Ineffective Communication|ineffective communication]].
+> 11. Recognize the influence of culture and diversity on [[Cross-Cultural Communication|communication]].
 > 12. Apply the [[Standards of Practice|CIA Standards of Practice]] and [[CIA Rules of Professional Conduct|Rules of Professional Conduct]] in [[Business Communication|business communication]].
 
 ## Source Material

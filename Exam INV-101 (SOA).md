@@ -5,11 +5,11 @@ syllabus:
   source_sha256: cd1c4219dd85ad017d63963b38a538c9b7271071f465ad2fd26449a11c940d74
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e5cd5d5f7762fb966b395365b5a008afe7b032ee2171fbe4746fa00a37ffa893
+  content_hash: sha256:1b19fb9a9dc544c7be218907088d98ef335a08e29cdade08eeb917ca9801214d
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for INV-101, all pages, sha256:cd1c4219dd85ad017d63963b38a538c9b7271071f465ad2fd26449a11c940d74 — https://www.soa.org/globalassets/assets/files/edu/2026/inv-101/2026-2027-inv-101-syllabus.pdf"
   open_findings: 0

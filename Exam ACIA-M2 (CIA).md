@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0dcb7513f39a37b4ed0b10b1453de249a22d552046a624a03e7bd40100f28cb3
+  content_hash: sha256:73217ed99edf3afecd3241d91e0ee6cf615d31eac04ebe5cf36060cf1694643b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -69,6 +69,7 @@ verification:
 >
 > 1. Identify the problem to be solved using [[Predictive Analytics|predictive analytics]] techniques.
 > 2. Understand the business objectives, statistical objectives, and constraints of a problem, including implementation limitations and challenges.
+>    - *Key concepts:* [[Problem Definition]]
 > 3. Explain how to create models that fit a business problem and that can be [[Model Validation|validated]], [[Model Monitoring|monitored]], and updated.
 > 4. Identify common issues and pitfalls such as [[Correlation and Causation|correlation and causation]], impact of [[Data Bias|data biases]], and [[Overfitting|overfitting]] models.
 >
@@ -85,6 +86,7 @@ verification:
 > **3. Model selection and validation**
 >
 > 1. Evaluate the appropriateness of a model and its assumptions for addressing the business problem.
+>    - *Key concepts:* [[Model Validation]]
 > 2. Understand the difference between a [[Stochastic Model|stochastic]] and a [[Deterministic Model|deterministic model]] and identify the advantages/disadvantages of each.
 > 3. Explain the purposes of [[Scenario-Based Model|scenario-based]] and [[Proxy Model|proxy models]].
 > 4. Understand the short- and long-run properties of a model, and how this may be relevant in deciding whether a model is suitable for a particular application.

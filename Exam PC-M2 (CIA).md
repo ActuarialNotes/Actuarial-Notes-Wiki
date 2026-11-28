@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:06fd615191c7d222578bd919894da66c7a05bb456c83a6fb318b142680dcef5e
+  content_hash: sha256:cbbc6066bac28545dd36f596613bffac2dacd2ed744652f1d442fe3c88502e72
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,15 +38,16 @@ verification:
 > [!example]- Introduction to property insurance
 >
 > 1. Explain [[Property Insurance|property insurance]] and how it works.
-> 2. Describe the elements of a property insurance policy.
-> 3. Describe the evolution of property insurance.
-> 4. Describe who and what are covered in property insurance.
-> 5. Identify and describe the development of property insurance contracts and key concepts, including claim concepts.
+> 2. Describe the elements of a [[Property Insurance|property insurance]] policy.
+> 3. Describe the evolution of [[Property Insurance|property insurance]].
+> 4. Describe who and what are covered in [[Property Insurance|property insurance]].
+> 5. Identify and describe the development of [[Property Insurance|property insurance]] contracts and key concepts, including claim concepts.
 
 > [!example]- Legislation and general principles in common-law provinces and territories and Québec
 >
 > 1. Explain the legal context for [[Property Insurance|property insurance]].
 > 2. Describe the legislation and its interaction with property policies.
+>    - *Key concepts:* [[Statutory Condition]]
 > 3. Describe the impact of [[Privacy Law|privacy laws]] in property insurance.
 
 > [!example]- Perils and hazards
@@ -77,8 +78,8 @@ verification:
 > [!example]- Anatomy of a property policy: Exclusions
 >
 > 1. Provide an overview of [[Property Insurance Exclusions|exclusions in a property policy]].
-> 2. Describe exclusions for property not insured.
-> 3. Describe exclusions for loss or damage not insured.
+> 2. Describe [[Property Insurance Exclusions|exclusions]] for property not insured.
+> 3. Describe [[Property Insurance Exclusions|exclusions]] for loss or damage not insured.
 > 4. Describe application of the [[Water-Damage Exclusion|water-damage exclusion]].
 
 > [!example]- Endorsements and floaters
@@ -127,13 +128,14 @@ verification:
 > [!example]- Québec: Extra-contractual liability
 >
 > 1. Describe [[Extra-Contractual Liability|extra-contractual liability]] in Québec.
-> 2. Describe causal relationship between the fault and the injury.
+> 2. Describe [[Proximate Cause|causal relationship]] between the fault and the injury.
 > 3. Explain injury or damage suffered.
 
 > [!example]- Québec: Defenses against extra-contractual liability
 >
 > 1. Identify and describe defenses against [[Extra-Contractual Liability|extra-contractual liability]] in Québec.
 > 2. Identify and describe defenses for manufacturers and distributors of products.
+>    - *Key concepts:* [[Products Liability]]
 > 3. Explain [[Limitation Period|limitation periods]].
 
 > [!example]- General legal principles

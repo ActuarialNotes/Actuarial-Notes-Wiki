@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f7248e8cf83b036b548844c134f87fd07250676007cdaba8ccc4bb0e681062f8
+  content_hash: sha256:122161a86d6b3a2fb7e56ca20dc84f6e6a1268f8181ed8a49e33cc62459905b9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -57,7 +57,7 @@ verification:
 > 6. Perform calculations for claims models for various types of coverage: (C3)
 >    - a. Models for health and [[Dental Benefit|dental benefits]].
 >    - b. Models for [[Stop-Loss Insurance|stop-loss]] claims.
-> 7. Outline expense models for various types of coverage. (B2)
+> 7. Outline [[Expenses|expense]] models for various types of coverage. (B2)
 > 8. Describe how [[Predictive Analytics|predictive modelling]] techniques can be used for claims analytics. (C3)
 
 > [!example]- Credibility {10%}
@@ -87,7 +87,7 @@ verification:
 > 5. Identify, compare, and contrast [[Rating Variable|pricing variables]] relevant to group insurance by product (demographic variables, variables that vary from one group to another, variables that vary from one insurer to another, economic variables, etc.). (D5)
 > 6. Apply relevant [[Standards of Practice|standards of practice]]. (C3)
 > 7. Create a [[Medical Cost Trend|medical-cost-trend]] experience analysis. (C6)
-> 8. Develop and recommend assumptions. (C6)
+> 8. Develop and recommend [[Actuarial Assumptions|assumptions]]. (C6)
 > 9. Calculate and recommend a [[Manual Rate|manual rate]]. (D6)
 > 10. Apply critical metrics to evaluate [[Actual vs Expected Analysis|actual vs. expected results]]. (C3)
 
@@ -109,6 +109,7 @@ verification:
 > 1. Compare and contrast the main features and benefits of [[Financial Arrangement|financial arrangements]] ([[Large Amount Pooling|pooling]], retention, [[Hold-Harmless Agreement|hold-harmless]], and [[Self-Insurance|self-insurance]]). (C4)
 > 2. Identify and analyze issues associated with [[Self-Insurance|self-insurance]]. (B4)
 > 3. Perform calculations relative to 1. and 2. above. (C3)
+>    - *Key concepts:* [[Financial Arrangement]]
 
 > [!example]- Insurance company taxation {10%}
 >
@@ -119,6 +120,7 @@ verification:
 >    - d. [[Claims Fluctuation Reserve|Claims fluctuation reserve]] (CFR) allowable; and
 >    - e. [[Premium Tax|Premium taxes]].
 > 2. Perform calculations relative to 1. above. (C3)
+>    - *Key concepts:* [[Life Insurance Company Taxation]]
 
 ## Source Material
 > [!answer]- Source Material

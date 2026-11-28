@@ -28,21 +28,21 @@ verification:
 ## Learning Objectives
 
 > [!example]- Microeconomics
-> 1. Explain the concept of [[Utility|utility]] and how [[Utility Maximization|rational utility]] maximizing agencies make consumption choices.
+> 1. Explain the concept of [[Utility|utility]] and how rational [[Utility Maximization|utility maximizing]] agencies make consumption choices.
 > 2. Explain the [[Elasticity|elasticity]] of supply and demand and the effects on a market of the different levels of elasticity.
 > 3. Explain the interaction between [[Supply and Demand|supply and demand]] and the way in which [[Market Equilibrium|equilibrium market prices]] are achieved.
 > 4. Explain various [[Pricing Strategy|pricing strategies]] that can be used by firms.
-> 5. Explain the core economic concepts involved in choices made by businesses with respect to short-run and [[Long-Run Investment|long-run investment]] and [[Production Choice|production choices]].
-> 6. Explain [[Competitive Market|competitive markets]] and how they operate.
+> 5. Explain the core economic concepts involved in choices made by businesses with respect to [[Short Run and Long Run|short-run and long-run]] investment and [[Production Choice|production choices]].
+> 6. Explain [[Perfect Competition|competitive markets]] and how they operate.
 > 7. Explain profitability in markets with [[Imperfect Competition|imperfect competition]].
 
 > [!example]- Macroeconomics
 > 1. Explain basic macroeconomic measures (e.g., [[Gross Domestic Product|GDP]]) used to compare the economies of countries.
-> 2. Describe the structure of [[Public Finance|public finances]] for an [[Macroeconomics|industrialized country]].
+> 2. Describe the structure of [[Public Finance|public finances]] for an industrialized country.
 > 3. Explain the effect of [[Fiscal Policy|fiscal]] and [[Monetary Policy|monetary policy]] on the economy, including the effect on [[Financial Market|financial markets]].
 > 4. Explain the role of [[International Trade|international trade]], [[Exchange Rate|exchange rates]] and the [[Balance of Payments|balance of payments]] in the economy.
 > 5. Explain the effect of [[Savings and Consumption|savings and consumption rates]] on the economy.
-> 6. Explain the major factors affecting the level of [[Interest Rate|interest rates]], the rate of [[Inflation|inflation]], the [[Exchange Rate|exchange rate]], the level of employment and the rate of growth for an [[Macroeconomics|industrialized country]].
+> 6. Explain the major factors affecting the level of [[Interest Rate|interest rates]], the [[Price Inflation|rate of inflation]], the [[Exchange Rate|exchange rate]], the level of [[Unemployment|employment]] and the rate of [[Economic Growth|growth]] for an industrialized country.
 > 7. Describe the function of [[Money|money]] in the economy.
 > 8. Explain the relationship between [[Money|money]] and [[Interest Rate|interest rates]].
 > 9. Explain how [[Macroeconomic Policy|macroeconomic policies]] affect businesses.

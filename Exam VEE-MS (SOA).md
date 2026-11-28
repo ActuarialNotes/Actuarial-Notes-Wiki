@@ -29,9 +29,9 @@ verification:
 
 > [!example]- Mathematical Statistics
 > 1. Explain the concepts of [[Random Sample|random sampling]], [[Statistical Inference|statistical inference]] and [[Sampling Distribution|sampling distribution]], and state and use basic [[Sampling Distribution|sampling distributions]].
-> 2. Describe the main methods of estimation and the [[Properties of Estimators|main properties]] of [[Estimator|estimators]], and apply them. The only required method is [[Maximum Likelihood Estimation|maximum likelihood]] and properties include [[Bias|bias]], [[Variance|variance]], [[Mean Square Error|mean squared error]], [[Consistency|consistency]], [[Efficiency|efficiency]], and [[Minimum Variance|UMVUE]].
-> 3. Construct [[Confidence Interval|confidence intervals]] for [[Parameter Estimation|unknown parameters]], including the mean, differences of two means, [[Variance|variances]], and proportions.
-> 4. Test [[Hypothesis Testing|hypotheses]]. Concepts to be covered include [[Neyman-Pearson Lemma]], significance and [[Power of a Test|power]], [[Likelihood Ratio Test|likelihood ratio test]], and [[Information Criteria|information criteria]]. Tests should include for mean, [[Variance|variance]], [[Contingency Table|contingency tables]], and [[Chi-Square Goodness-of-Fit Test|goodness-of-fit]].
+> 2. Describe the main [[Parameter Estimation|methods of estimation]] and the main properties of [[Estimator|estimators]], and apply them. The only required method is [[Maximum Likelihood Estimation|maximum likelihood]] and properties include [[Bias|bias]], [[Variance|variance]], [[Mean Square Error|mean squared error]], [[Consistency|consistency]], [[Efficiency|efficiency]], and [[Minimum Variance|UMVUE]].
+> 3. Construct [[Confidence Interval|confidence intervals]] for unknown parameters, including the mean, differences of two means, [[Variance|variances]], and proportions.
+> 4. Test [[Hypothesis Testing|hypotheses]]. Concepts to be covered include [[Neyman-Pearson Lemma]], [[Type I Error|significance]] and [[Power of a Test|power]], [[Likelihood Ratio Test|likelihood ratio test]], and [[Information Criteria|information criteria]]. Tests should include for mean, [[Variance|variance]], [[Contingency Table|contingency tables]], and [[Chi-Square Goodness-of-Fit Test|goodness-of-fit]].
 
 ## Source Material
 > [!answer]- Source Material

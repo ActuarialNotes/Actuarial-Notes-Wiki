@@ -39,8 +39,8 @@ The **Fellowship Admissions Course (FAC)** is the final requirement for the [[Fe
 > 5. [[Communication Skills|Communication skills]], with methods, guidelines and tips for [[Presentation Skills|effective presentations]]
 
 > [!example]- Synchronous Meeting
-> 1. Discussion of [[Professional Ethics|professional ethics]] [[Case Study|case studies]].
-> 2. An [[Oral Presentation|oral presentation]] of 8–12 minutes, on the [[Exam DMAC (SOA)|DMAC project]] or on an actuarial [[Business Case|business case]] with an actuarial and a [[Stakeholder|non-actuarial stakeholder]].
+> 1. Discussion of [[Professional Ethics|professional ethics]] case studies.
+> 2. An [[Presentation Skills|oral presentation]] of 8–12 minutes, on the [[Exam DMAC (SOA)|DMAC project]] or on an actuarial [[Business Case|business case]] with an actuarial and a [[Stakeholder|non-actuarial stakeholder]].
 
 ## Source Material
 > [!answer]- Source Material

@@ -628,6 +628,13 @@ before touching that area**:
   earlier in-browser deploy on the reader's own API key was removed as a security risk. All of
   `lib/workflow*.ts` is pure and tested; the flows are `e2e/workflow.spec.ts`. Read before touching
   anything named `workflow*` or `Workflow`.
+- `docs/workflows-redesign.md` — **the Workflows redesign's build plan** (roadmap A13, decided
+  2026-11-28, nothing built yet): the board is replaced by a numbered list of steps in run
+  order, a value is connected from the input that needs it, a new step fills itself in, the
+  only marks are Default and Missing, concepts and documents sit on a step, and a custom
+  formula is a tool (`general.formula`). It holds the maintainer's decisions (W1 to W7), the
+  words to use, the new `Workflow` shape, and five phases. Until a phase lands,
+  `docs/workflows.md` is still what the code does. Read both before touching Workflows.
 - `docs/quiz-battle.md` — **Quiz Battle** (`/battle`, a row on Games — `/games`, opened from the
   Quiz tab's Games row): two
   players racing through the same questions, on one screen under **buzzer** rules (first to

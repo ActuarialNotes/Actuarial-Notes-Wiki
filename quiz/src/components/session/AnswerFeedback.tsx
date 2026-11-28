@@ -3,6 +3,7 @@ import { BookOpen, Check, ChevronDown, ChevronRight, X } from 'lucide-react'
 import { MarkdownText, QUESTION_MD_CLASS } from '@/components/MarkdownText'
 import { ANSWER_EDGE, ANSWER_SOLID, ANSWER_TEXT, type AnswerState } from '@/lib/answerState'
 import { askLine, conceptName } from '@/lib/sessionResults'
+import { slugForLink } from '@/lib/conceptMatch'
 import { cn } from '@/lib/utils'
 
 // The pieces of the feedback after an answer (docs/redesign-spec.md §5.2): the
@@ -10,11 +11,17 @@ import { cn } from '@/lib/utils'
 // rows, the solution as plain text with its formulas in outlined boxes, and a
 // row per concept that opens it in the reader.
 
-/** The question, folded to its ask; a tap reopens it. */
-export function FoldedQuestion({ question, children, defaultOpen = false }: {
+/**
+ * The question, folded to its ask; a tap reopens it. `folded` is drawn under
+ * it only while it is folded: the answer rows, which the opened question's own
+ * options already mark, so they would say the same thing twice.
+ */
+export function FoldedQuestion({ question, children, folded, defaultOpen = false }: {
   question: { stem: string; parts?: { label: string; stem: string }[] }
   /** The question in full: what the fold opens to. */
   children: ReactNode
+  /** Shown below the fold while it is closed. */
+  folded?: ReactNode
   defaultOpen?: boolean
 }) {
   const [open, setOpen] = useState(defaultOpen)
@@ -33,6 +40,7 @@ export function FoldedQuestion({ question, children, defaultOpen = false }: {
         <ChevronDown aria-hidden="true" strokeWidth={2.5} className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} />
       </button>
       {open && <div className="pb-2 pt-1">{children}</div>}
+      {!open && folded && <div className="mt-3.5">{folded}</div>}
     </div>
   )
 }
@@ -130,13 +138,17 @@ export function ConceptRows({ links, onOpen }: {
   const named = links.map((link, index) => ({ link, index, name: conceptName(link) })).filter(c => c.name)
   if (named.length === 0) return null
   return (
-    <ul className="flex flex-col gap-2.5" aria-label="Concepts">
+    // `data-concept-rows` and each row's `data-wikiref` are what the quiz's
+    // highlight looks for (hooks/useConceptHighlight.ts): a row tapped is the
+    // row ringed while the popup shows its concept.
+    <ul data-concept-rows className="flex flex-col gap-2.5" aria-label="Concepts">
       {named.map(c => (
         <li key={c.link}>
           <button
             type="button"
+            data-wikiref={`concept:${(slugForLink(c.link) ?? c.link).toLowerCase()}`}
             onClick={() => onOpen([...links], c.index)}
-            className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-border px-4 text-left text-[17px] font-semibold transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="concept-row-card flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl border border-border px-4 text-left text-[17px] font-semibold transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <BookOpen aria-hidden="true" className="h-[22px] w-[22px] shrink-0" />
             <span className="min-w-0 flex-1">{c.name}</span>

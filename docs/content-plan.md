@@ -637,6 +637,10 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   below and in Phase 4); Exam 6I has three CAS sample workbooks; each of the 23 FSA courses has
   the SOA's curated set of past questions and up to three released sittings; the CIA posts 27
   papers for its Capstone and F1 to F3 exams. Its decisions D32 to D37 are the maintainer's.
+  Step 0 is built (28 Nov) except the workbook reader: `scripts/question_sources.json` (every
+  appendix address with its page, date and sha256) and the `exam-6u` bank's wiring. Step 1's
+  pilot, Spring 2017, is converted (27 questions, `cas6u-2017s-q1`–`q27`, Q1 `off_syllabus`),
+  unverified and awaiting the maintainer's review; the other thirteen papers wait on it.
 - **Vault-written banks** — every beta exam with a bank now passes G6. Left: a whole bank for
   PCPA (Phase 2) and 6U (Phase 4), and later the SOA development exams, all through the `question-writer` skill, each question checked
   by a different agent from its writer.

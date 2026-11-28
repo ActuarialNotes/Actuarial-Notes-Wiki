@@ -27,32 +27,32 @@ verification:
 ## Learning Objectives
 
 > [!example]- Key Types of Derivatives {5–15%}
-> The candidate will understand key types of derivatives.
+> The candidate will understand key types of [[Derivative Instrument|derivatives]].
 >
 > 1. Understand the [[Payoff|payoffs]] of basic [[Derivative Instrument|derivative instruments]] including:
->    - Forwards
->    - Futures
->    - Swaps
->    - Calls
->    - [[Payoff|Puts]]
->    - [[Payoff|Caps]]
->    - [[Payoff|Floors]]
+>    - [[Forward Contract|Forwards]]
+>    - [[Futures Contract|Futures]]
+>    - [[Swap|Swaps]]
+>    - [[Call Option|Calls]]
+>    - [[Put Option|Puts]]
+>    - [[Interest Rate Cap|Caps]]
+>    - [[Interest Rate Floor|Floors]]
 >    - [[Swaption]]
->    - Currency
->    - [[Credit]]
-> 2. Be able to identify the key differences between forwards and [[Future|futures]]
-> 3. Be able to compare European, American, Bermudan, [[Exotic Option|Asian options]], and various [[Exotic Option|exotic options]]
-> 4. Understand the mechanics of [[Central Clearing|derivatives trading]] including:
->    - Exchange traded vs [[Derivative Instrument|OTC]]
+>    - [[Currency Derivative|Currency]]
+>    - [[Credit Derivative|Credit]]
+> 2. Be able to identify the key differences between [[Forward Contract|forwards]] and [[Futures Contract|futures]]
+> 3. Be able to compare [[European Option|European]], [[American Option|American]], [[Exotic Option|Bermudan]], [[Exotic Option|Asian options]], and various [[Exotic Option|exotic options]]
+> 4. Understand the mechanics of derivatives trading including:
+>    - [[Exchange-Traded Derivative|Exchange traded]] vs [[Over-the-Counter Derivative|OTC]]
 >    - [[Central Clearing]]
->    - [[Daily Settlement|Daily margin variation]] and [[Daily Settlement|daily settle]]
+>    - [[Variation Margin|Daily margin variation]] and [[Daily Settlement|daily settle]]
 > 5. Understand basic [[Option Trading Strategy|derivatives strategies]] including:
->    - [[Option Trading Strategy|Call spreads]]
->    - [[Option Trading Strategy|Put spreads]]
->    - [[Option Trading Strategy|Collars]]
->    - Covered calls
->    - [[Option Trading Strategy|Butterfly spreads]]
->    - Straddles and [[Option Trading Strategy|strangles]]
+>    - [[Call Spread|Call spreads]]
+>    - [[Put Spread|Put spreads]]
+>    - [[Collar|Collars]]
+>    - [[Covered Call|Covered calls]]
+>    - [[Butterfly Spread|Butterfly spreads]]
+>    - [[Straddle|Straddles]] and [[Strangle|strangles]]
 >
 > **Readings:**
 > - Options, Futures, and Other Derivatives, Hull, John C., Pearson, 11th Edition, 2021
@@ -65,27 +65,27 @@ verification:
 >     - Ch. 29: Interest Rate Derivatives: The Standard Market Models (Sections 29.2-29.3) (1a)
 
 > [!example]- Valuation of Derivatives {40–60%}
-> The candidate will understand the principles and techniques for the [[Valuation|valuation]] of derivatives.
+> The candidate will understand the principles and techniques for the valuation of derivatives.
 >
-> 1. Understand the principles of no-arbitrage and replication in [[Risk-Neutral Valuation|asset pricing]].
-> 2. Understand [[Arrow-Debreu Security|Arrow-Debreau security]] and the distinction between complete and [[Arrow-Debreu Security|incomplete markets]]
-> 3. Understand [[Put-Call Parity|put-call parity]] and price bounds
-> 4. Understand [[Itō Calculus|Stochastic Calculus theory]] and technique used in [[Risk-Neutral Valuation|pricing derivatives]] including:
+> 1. Understand the principles of [[No-Arbitrage Condition|no-arbitrage]] and [[Replicating Portfolio|replication]] in asset pricing.
+> 2. Understand [[Arrow-Debreu Security|Arrow-Debreau security]] and the distinction between [[Complete Market|complete and incomplete markets]]
+> 3. Understand [[Put-Call Parity|put-call parity]] and [[Option Price Bounds|price bounds]]
+> 4. Understand [[Itō Calculus|Stochastic Calculus]] theory and technique used in pricing derivatives including:
 >    - [[Stochastic Differential Equation|Stochastic differential equations]]
->    - Itō integral
->    - Itō's [[Itō Calculus|Lemma]]
->    - Itō [[Itō Calculus|Isometry]]
+>    - [[Itō Integral|Itō integral]]
+>    - [[Itō's Lemma|Itō's Lemma]]
+>    - [[Itō Isometry|Itō Isometry]]
 >    - [[Martingale|Martingales]],
 >    - Change of [[Numeraire|numeraire]]
 >    - [[Girsanov's Theorem|Girsanov's theorem]]
-> 5. Understand and apply the concepts of [[Risk-Neutral Valuation|risk-neutral]] measure, forward measure, normalization, and the market price of [[Risk|risk]]
-> 6. Understand [[Risk-Neutral Valuation|option pricing]] techniques including:
->    - Calculating an expectation
->    - By solving an PDE
-> 7. Understand the limitations of the [[Black-Scholes Model|Black-Scholes-Merton]] model
-> 8. Understand and apply [[Euler-Maruyama Discretization|numerical discretization]] methods to price options including [[Euler-Maruyama Discretization|Euler-Maruyama discretization]] and [[Euler-Maruyama Discretization|transition density]] methods
-> 9. Calibrate a model to [[Model Calibration|observed prices]] of [[Model Calibration|traded securities]] including fitting to a given [[Yield Curve|yield curve]]
-> 10. Define and explain the concept of [[Volatility Smile|volatility smiles]] and describe several approaches for [[Volatility Smile|modeling smiles]], including [[Stochastic Volatility|stochastic volatility]], [[Volatility Smile|local- volatility]], jump-diffusions.
+> 5. Understand and apply the concepts of [[Risk-Neutral Valuation|risk-neutral]] measure, [[Forward Measure|forward measure]], normalization, and the [[Market Price of Risk|market price of risk]]
+> 6. Understand option pricing techniques including:
+>    - [[Risk-Neutral Valuation|Calculating an expectation]]
+>    - By solving an [[Black-Scholes-Merton PDE|PDE]]
+> 7. Understand the limitations of the [[Black-Scholes Model|Black-Scholes-Merton model]]
+> 8. Understand and apply numerical discretization methods to price options including [[Euler-Maruyama Discretization|Euler-Maruyama discretization]] and [[Transition Density|transition density]] methods
+> 9. [[Model Calibration|Calibrate a model]] to observed prices of traded securities including fitting to a given [[Yield Curve|yield curve]]
+> 10. Define and explain the concept of [[Volatility Smile|volatility smiles]] and describe several approaches for modeling smiles, including [[Stochastic Volatility|stochastic volatility]], [[Local Volatility|local- volatility]], [[Jump Diffusion|jump-diffusions]].
 >
 > **Readings:**
 > - Options, Futures, and Other Derivatives, Hull, John C., Pearson, 11th Edition, 2021 (2a, 2b)
@@ -125,18 +125,18 @@ verification:
 >     - Pp. 233-242: Questions 12-17
 
 > [!example]- Applications and Risks of Derivatives {30–50%}
-> The candidate will understand various applications and [[Risk|risks]] of derivatives.
+> The candidate will understand various applications and risks of derivatives.
 >
-> 1. Understand the Greeks of [[Derivative|derivatives]]
-> 2. Understand static and [[Hedging|dynamic hedging]]
-> 3. Understand [[Delta Hedging|delta hedging]], and the interplay between [[Hedging|hedging]] assumptions and [[Hedging|hedging]] outcomes
+> 1. Understand the [[Option Greeks|Greeks]] of derivatives
+> 2. Understand [[Static Hedging|static]] and [[Dynamic Hedging|dynamic hedging]]
+> 3. Understand [[Delta Hedging|delta hedging]], and the interplay between hedging assumptions and hedging outcomes
 > 4. Understand the concepts of realized versus [[Volatility|implied volatility]]
 > 5. Understand how [[Hedging|hedge strategies]] may fail
 > 6. Identify and evaluate [[Embedded Option|embedded options]] in liabilities (e.g., [[Indexed Annuity|indexed annuity]], [[Structured Product|structured product]] based [[Equity-Linked Insurance|variable annuity]], and [[Equity-Linked Insurance|variable annuity guarantee riders]] including GMxB, etc.)
 > 7. Demonstrate an understanding of [[Hedging|hedging]] for [[Embedded Option|embedded option]] in liabilities with:
-> 8. [[Risk|Risks]] that can be hedged, including those of equity, [[Interest Rate|interest rate]], [[Volatility|volatility]], and [[Option Greeks|cross Greeks]],
-> 9. [[Risk|Risks]] that can only be partially hedged or cannot be hedged, including those of [[Policyholder|policyholder]] behavior, [[Mortality|mortality]], basis, [[Credit Risk|counterparty]], [[Correlation|correlation]], and [[Operational Risk|operational failures]]
-> 10. Demonstrate an understanding of [[Target Volatility Fund|target volatility funds]] and their effect on [[Target Volatility Fund|fund performance]], [[Equity-Linked Insurance|guarantee cost]], and [[Risk Control|risk control]]
+> 8. Risks that can be hedged, including those of [[Equity Risk|equity]], [[Interest Rate Risk|interest rate]], [[Volatility|volatility]], and [[Option Greeks|cross Greeks]],
+> 9. Risks that can only be partially hedged or cannot be hedged, including those of [[Dynamic Policyholder Behavior|policyholder behavior]], [[Mortality Risk|mortality]], [[Basis Risk|basis]], [[Counterparty Risk|counterparty]], [[Correlation Risk|correlation]], and [[Operational Risk|operational failures]]
+> 10. Demonstrate an understanding of [[Target Volatility Fund|target volatility funds]] and their effect on fund performance, guarantee cost, and risk control
 >
 > **Readings:**
 > - Options, Futures, and Other Derivatives, Hull, John C., Pearson, 11th Edition, 2021

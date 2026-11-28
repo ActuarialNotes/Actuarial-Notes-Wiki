@@ -27,11 +27,11 @@ verification:
 ## Learning Objectives
 
 > [!example]- Individual Life and Annuity Product Design and Pricing {15–25%}
-> The candidate will understand the designs of the [[Life Insurance|common Life]] and [[Annuity Contract|Annuity products]] and their associated features and inherent [[Risk|risks]], and the methods to design and price these products.
+> The candidate will understand the designs of the common [[Life Insurance|Life]] and [[Annuity Contract|Annuity products]] and their associated features and inherent risks, and the methods to design and price these products.
 >
-> 1. Describe and compare various [[Life Insurance|life insurance]] and [[Annuity Contract|annuity product designs]]
+> 1. Describe and compare various [[Life Insurance|life insurance]] and [[Annuity Contract|annuity]] product designs
 > 2. Evaluate and apply [[Profit Testing|pricing practices]] for life and [[Annuity Contract|annuity products]]
-> 3. Describe and apply the [[Profit Testing|common profit metrics]] (IRR, Value of [[Embedded Value|New Business]], Embedded Value, ROE) used in [[Profit Testing|pricing insurance products]]
+> 3. Describe and apply the common [[Profit Testing|profit metrics]] ([[Internal Rate of Return|IRR]], [[Embedded Value|Value of New Business]], [[Embedded Value]], [[Return on Equity|ROE]]) used in pricing insurance products
 > 4. Explain and apply [[Nonforfeiture Benefit|nonforfeiture]] calculation techniques
 >
 > **Readings:**
@@ -47,12 +47,12 @@ verification:
 > - ILA101-105-25: Life Insurance and Annuity Non-forfeiture Practices (1d)
 
 > [!example]- Assumption Development and Experience Studies {15–25%}
-> The candidate will understand different types of actuarial assumptions and how [[Experience Study|experience studies]] are designed and used for evaluating [[Experience Study|past experience]] and for setting assumptions.
+> The candidate will understand different types of [[Actuarial Assumptions|actuarial assumptions]] and how [[Experience Study|experience studies]] are designed and used for evaluating past experience and for setting assumptions.
 >
-> 1. Describe types of actuarial assumptions commonly used for [[Life Insurance|life insurance]] and annuity actuarial functions
-> 2. Describe and evaluate [[Mortality|mortality]], [[Lapse|lapse]], [[Premium Persistency|premium persistency]], [[Term Conversion|term conversions]] and [[Experience Study|utilization]] assumptions used for various purposes, and apply methods and techniques for their development
+> 1. Describe types of [[Actuarial Assumptions|actuarial assumptions]] commonly used for [[Life Insurance|life insurance]] and annuity actuarial functions
+> 2. Describe and evaluate [[Mortality|mortality]], [[Lapse|lapse]], [[Premium Persistency|premium persistency]], [[Term Conversion|term conversions]] and [[Utilization|utilization]] assumptions used for various purposes, and apply methods and techniques for their development
 > 3. Explain and apply actuarial [[Credibility|credibility]] methods
-> 4. Describe and apply the framework, process, and significant considerations for creating [[Mortality Table Construction|modern mortality tables]] used by [[Life Insurance Company|life insurance companies]]
+> 4. Describe and apply the framework, process, and significant considerations for creating modern [[Mortality Table Construction|mortality tables]] used by [[Life Insurance Company|life insurance companies]]
 > 5. Describe the process and apply techniques for [[Experience Study|experience studies]]
 >
 > **Readings:**
@@ -71,10 +71,10 @@ verification:
 > [!example]- Product Management {15–25%}
 > The candidate will understand common issues and practices related to Product Management.
 >
-> 1. Describe and assess insurance and [[Life Insurance Distribution|annuity distribution]] approaches and [[Underwriting|underwriting]] approaches
-> 2. Describe and apply the significant US and [[Policyholder Taxation|Canadian tax regulations]] relating to the taxation of [[Life Insurance|individual life]] and [[Annuity Contract|annuity insurance products]]
-> 3. Recommend and justify changes to [[Non-Guaranteed|non-guaranteed]] elements
-> 4. Describe and evaluate the challenges [[Insurer|insurers]] face in a [[Interest Rate Risk|rising interest rate environment]]
+> 1. Describe and assess insurance and annuity [[Life Insurance Distribution|distribution]] approaches and [[Underwriting|underwriting]] approaches
+> 2. Describe and apply the significant US and Canadian tax regulations relating to the [[Policyholder Taxation|taxation]] of [[Life Insurance|individual life]] and [[Annuity Contract|annuity]] insurance products
+> 3. Recommend and justify changes to [[Non-Guaranteed Element|non-guaranteed elements]]
+> 4. Describe and evaluate the challenges insurers face in a rising [[Interest Rate Risk|interest rate]] environment
 >
 > **Readings:**
 > - Life Insurance for the Digital Age: An End-to-End View, Product Matters, Nov 2017 (3a)
@@ -90,12 +90,12 @@ verification:
 > - Market Trends and Product Designs: Considerations When Interest Rates are Rising, Product Matters, Nov 2021 (3d)
 
 > [!example]- Introduction to Life and Annuity Valuation Concepts {15–25%}
-> The candidate will understand [[Valuation Principle|common valuation]] and [[Capital|capital]] techniques used in US, Canadian, and [[Regulatory Capital|international regulatory frameworks]].
+> The candidate will understand common [[Valuation|valuation]] and capital techniques used in US, Canadian, and international regulatory frameworks.
 >
 > 1. Describe the [[Statutory Accounting Principles|US statutory]] actuarial framework, including the [[Principles-Based Reserving|principles-based reserves]] and calculate basic [[Commissioners Reserve Valuation Method|life insurance reserves]]
 > 2. Describe the [[GAAP|US GAAP]] actuarial framework and calculate [[Liability for Future Policy Benefits|term insurance reserves]] and [[Deferred Acquisition Cost|deferred acquisition cost]]
-> 3. Describe the [[IFRS]] actuarial framework, including the basic calculation of [[Reserve|reserves]]
-> 4. Explain and apply methods in [[Capital|capital]] management across various jurisdictions
+> 3. Describe the [[IFRS 17|IFRS]] actuarial framework, including the basic calculation of [[Reserve|reserves]]
+> 4. Explain and apply methods in [[Capital Management|capital management]] across various jurisdictions
 >
 > **Readings:**
 > - Statutory Valuation of Individual Life and Annuity Contracts, Volume I, Claire, D., Lombardi, L. and Summers, S., 5th Edition, 2018 (4a)
@@ -109,14 +109,14 @@ verification:
 >     - Companion Excel Spreadsheet: Comparison of Jurisdictions Tool
 
 > [!example]- Introduction to Assets and Risk Management {15–25%}
-> The candidate will understand various techniques for addressing the mitigation of [[Risk|risk]] within a [[Life Insurance|life insurance]] and [[Annuity Contract|annuity context]].
+> The candidate will understand various techniques for addressing the mitigation of risk within a [[Life Insurance|life insurance]] and [[Annuity Contract|annuity]] context.
 >
-> 1. Describe and evaluate approaches for [[Asset-Liability Management|integrating ALM]] into an [[Enterprise's Risk|enterprise's risk]] and financial management framework
-> 2. Describe and apply the basic concepts of [[Cash Flow Matching|cash flow matching]], [[Immunization|immunization]], [[Redington Immunization|duration/convexity matching]], segmentation
-> 3. Describe how [[Embedded Option|common insurance guarantees generate embedded options]] and calculate the value of these options
-> 4. Explain the function and attributes of common assets used to support [[Life Insurance|life insurance]] and [[Annuity Contract|annuity liabilities]]
+> 1. Describe and evaluate approaches for integrating [[Asset-Liability Management|ALM]] into an enterprise's risk and financial management framework
+> 2. Describe and apply the basic concepts of [[Cash Flow Matching|cash flow matching]], [[Immunization|immunization]], [[Redington Immunization|duration/convexity matching]], [[Asset Segmentation|segmentation]]
+> 3. Describe how common insurance guarantees generate [[Embedded Option|embedded options]] and calculate the value of these options
+> 4. Explain the function and attributes of common assets used to support [[Life Insurance|life insurance]] and [[Annuity Contract|annuity]] liabilities
 > 5. Describe basic terms, concepts, and types of [[Reinsurance Transaction|life insurance reinsurance arrangements]]
-> 6. Explain various methods and perform [[Financial Statement|financial statement]] calculations of [[Reinsurance Transaction|reinsurance transactions]], including [[Reinsurance Transaction|yearly renewable term]], [[Coinsurance|coinsurance]], [[Reinsurance Transaction|modified coinsurance]], and [[Reinsurance Transaction|funds withheld arrangements]]
+> 6. Explain various methods and perform financial statement calculations of [[Reinsurance Transaction|reinsurance transactions]], including [[Reinsurance Transaction|yearly renewable term]], [[Reinsurance Transaction|coinsurance]], [[Reinsurance Transaction|modified coinsurance]], and [[Reinsurance Transaction|funds withheld arrangements]]
 >
 > **Readings:**
 > - ILA101-112-25: Revisiting the Role of Insurance Company ALM within a Risk Management Framework (5a)

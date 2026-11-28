@@ -27,12 +27,12 @@ verification:
 ## Learning Objectives
 
 > [!example]- Methods {10–20%}
-> The candidate will understand how to apply/synthesize the methods and models used to value [[Pension Plan|pension benefits]] for various purposes.
+> The candidate will understand how to apply/synthesize the methods and models used to value pension benefits for various purposes.
 >
 > 1. Differentiate between the various purposes for valuing [[Pension Plan|pension plans]]
-> 2. Perform [[Going-Concern Valuation|periodic valuations]] of [[Going-Concern Valuation|ongoing plans]], calculating [[Normal Cost|normal cost]] and [[Actuarial Accrued Liability|actuarial accrued liability]], using a variety of cost methods
-> 3. Analyze and communicate the pattern of [[Actuarial Cost Method|cost recognition]] that arises under a variety of cost methods
-> 4. Analyze and communicate the impact on [[Asset Valuation Method|cost stability]] of a variety of [[Asset Valuation Method|asset valuation methods]]
+> 2. Perform [[Going-Concern Valuation|periodic valuations of ongoing plans]], calculating [[Normal Cost|normal cost]] and [[Actuarial Accrued Liability|actuarial accrued liability]], using a variety of [[Actuarial Cost Method|cost methods]]
+> 3. Analyze and communicate the pattern of cost recognition that arises under a variety of [[Actuarial Cost Method|cost methods]]
+> 4. Analyze and communicate the impact on cost stability of a variety of [[Asset Valuation Method|asset valuation methods]]
 >
 > **Readings:**
 > - RET201-100-25: Chapter 15 (Sections 1500 through 1515) of Canadian Pensions and Retirement Income Planning (remaining material is background only; legislative requirements will not be tested) (1a)
@@ -55,14 +55,14 @@ verification:
 > - e-Learning Module: Pension Projection (background only) (1a, 1b)
 
 > [!example]- Actuarial Assumptions {15–25%}
-> The candidate will understand how to analyze/synthesize the factors that go into selection of actuarial assumptions used in [[Pension Plan|pension valuations]]
+> The candidate will understand how to analyze/synthesize the factors that go into selection of [[Actuarial Assumptions|actuarial assumptions]] used in pension valuations
 >
 > **Given a context, including valuations for specific purposes (funding, accounting, termination/windup) and for different types of plans (single employer, multi-employer, open, closed, public), the Candidate will be able to:**
 >
-> 1. Evaluate [[Appropriateness|appropriateness]] of current assumptions
+> 1. Evaluate appropriateness of current [[Actuarial Assumptions|assumptions]]
 > 2. Describe and explain the different perspectives on the selection and development of assumptions, including [[Financial Economics|financial economics]]
-> 3. Recommend appropriate assumptions and defend the [[Selection|selection]]
-> 4. Evaluate [[Actual Experience|actual experience]], including comparisons to assumptions
+> 3. Recommend appropriate [[Actuarial Assumptions|assumptions]] and defend the selection
+> 4. Evaluate [[Experience Study|actual experience]], including comparisons to assumptions
 >
 > **Readings:**
 > - Selecting and Documenting Pension Assumptions Other Than Discount Rate and Investment Return, AAA, Jun 2025 (2a-2d)
@@ -75,15 +75,15 @@ verification:
 > - Credibility Educational Resource for Pension Actuaries, SOA, Aug 2017 (2d)
 
 > [!example]- Accounting Standards {35–45%}
-> The candidate will understand how to perform [[Valuation|valuations]] and prepare disclosure information for [[Retirement Plan|retirement income plans]] under applicable [[Accounting Standards|accounting standards]].
+> The candidate will understand how to perform valuations and prepare disclosure information for [[Retirement Plan|retirement income plans]] under applicable [[Pension Accounting|accounting standards]].
 >
-> 1. Perform calculations in accordance with applicable [[Accounting Standards|accounting standards]], including:
->    - Annual accounting [[Valuation|valuations]]
->    - [[Plan Curtailment|Plan curtailment]] and termination/windup
+> 1. Perform calculations in accordance with applicable [[Pension Accounting|accounting standards]], including:
+>    - Annual accounting valuations
+>    - [[Plan Curtailment|Plan curtailment]] and [[Plan Termination|termination/windup]]
 >    - [[Plan Merger and Spin-Off|Plan mergers]], acquisitions and [[Plan Merger and Spin-Off|spinoffs]]
-> 2. Advise [[Plan Sponsor|plan sponsors]] on common accounting methods, costs and disclosures for [[Retirement Plan|retirement plans]] under various standards and interpretations
+> 2. Advise plan sponsors on common [[Pension Accounting|accounting methods]], costs and disclosures for retirement plans under various standards and interpretations
 > 3. Demonstrate the sensitivity of financial measures to given changes in [[Plan Design|plan design]]
-> 4. Perform and interpret the results of projections for short-term planning including the effect of proposed [[Plan|plan]] changes
+> 4. Perform and interpret the results of projections for short-term planning including the effect of proposed [[Plan Amendment|plan changes]]
 >
 > **Readings:**
 > - ASOP 4: Measuring Pension Obligations and Determining Pension Plan Costs or Contributions (3a-3d)
@@ -105,12 +105,12 @@ verification:
 > - Pension Risk Transfer: Evaluating Impact and Barriers for De-Risking Strategies, SOA, Jun 2021 (excluding Appendices) (3a)
 
 > [!example]- Retirement Plan Investment and Risk Management {10–20%}
-> The candidate will recognize and appropriately reflect the role of [[Investment Policy Statement|retirement plan investments]] in managing [[Plan Sponsor|plan sponsor risk]] and make recommendations.
+> The candidate will recognize and appropriately reflect the role of [[Pension Fund Investment|retirement plan investments]] in managing [[Plan Sponsor Risk|plan sponsor risk]] and make recommendations.
 >
-> 1. Evaluate the interaction of [[Investment Policy Statement|plan investments]] with various [[Valuation|valuation]] methods and assumptions
-> 2. Evaluate how factors including [[Investment Policy Statement|cash flow requirements]], various [[Plan Design|plan designs]] and various [[Economic Environment|economic environments]] affect setting [[Investment Strategy|investment strategy]]
-> 3. Describe strategies and techniques for [[Asset-liability|asset/liability]] management
-> 4. Provide advice and analysis to [[Plan Sponsor|plan sponsors]] regarding the mitigation of [[Market Risk|investment risks]]
+> 1. Evaluate the interaction of [[Pension Fund Investment|plan investments]] with various valuation methods and assumptions
+> 2. Evaluate how factors including cash flow requirements, various [[Plan Design|plan designs]] and various economic environments affect setting [[Investment Strategy|investment strategy]]
+> 3. Describe strategies and techniques for [[Asset-Liability Management|asset/liability management]]
+> 4. Provide advice and analysis to plan sponsors regarding the mitigation of [[Market Risk|investment risks]]
 >
 > **Readings:**
 > - Fundamentals of Private Pensions, McGill, Dan, 9th Edition, 2010, (4a-4d)
@@ -126,9 +126,9 @@ verification:
 > [!example]- Valuations for the Purpose of Funding {5–15%}
 > The candidate will understand the general principles applicable to the [[Funding|funding]] of [[Retirement Plan|retirement income plans]] and recommend a [[Funding Policy|funding policy]].
 >
-> 1. Describe the options available to [[Plan Sponsor|plan sponsors]] for [[Funding|funding]] their [[Retirement Plan|retirement plans]]
-> 2. Given a context, such as [[Insurance Regulation|regulatory environment]], [[Asset Allocation|plan asset composition]], [[Funding Policy|stakeholders’ interests]], sponsor goals, the candidate will be able to analyze and defend an appropriate [[Funding Policy|funding policy]] for various types of [[Retirement Plan|retirement income plans]], including:
->    - [[Multi-Employer Plan|Single-employer plans]]
+> 1. Describe the options available to plan sponsors for [[Funding|funding]] their retirement plans
+> 2. Given a context, such as regulatory environment, [[Asset Allocation|plan asset composition]], stakeholders’ interests, sponsor goals, the candidate will be able to analyze and defend an appropriate [[Funding Policy|funding policy]] for various types of retirement income plans, including:
+>    - [[Single-Employer Plan|Single-employer plans]]
 >    - [[Multi-Employer Plan|Multi-employer plans]]
 >    - [[Public Sector Pension Plan|Government-sponsored plans]]
 >

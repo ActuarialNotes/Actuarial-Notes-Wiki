@@ -27,27 +27,27 @@ verification:
 ## Learning Objectives
 
 > [!example]- Benefit Plan Structure, Features and Investments {30–50%}
-> The candidate will understand how to analyze different types of designs for [[Retirement Plan|retirement plans]] and [[Investment Policy Statement|retirement plan investments]].
+> The candidate will understand how to analyze different types of designs for [[Retirement Plan|retirement plans]] and [[Pension Fund Investment|retirement plan investments]].
 >
 > 1. Describe the structure of the following plans:
->    - [[Defined Benefit Plan|Traditional defined benefit plans]]
->    - [[Defined Contribution Plan|Defined contribution]] and [[Defined Contribution Plan|savings plans]]
+>    - Traditional [[Defined Benefit Plan|defined benefit plans]]
+>    - [[Defined Contribution Plan|Defined contribution]] and [[Savings Plan|savings plans]]
 >    - [[Hybrid Plan|Hybrid plans]]
->    - Other alternative [[Retirement Plan|retirement plans]] such as [[Executive Retirement Plan|executive retirement plans]], [[Target Benefit Plan|shared risk plans]], [[Target Benefit Plan|target benefit plans]], etc.
-> 2. Given a plan type, explain the relevance and range of [[Plan Design|plan features]] including the following:
->    - [[Plan Design|Plan eligibility requirements]]
->    - [[Vesting|Benefit eligibility requirements]], accrual, [[Vesting|vesting]]
->    - Benefit / [[Plan Design|contribution formula]], including methods of integration with benefits provided by [[Social Insurance|social insurance]]
+>    - Other alternative retirement plans such as [[Executive Retirement Plan|executive retirement plans]], [[Shared Risk Pension Plan|shared risk plans]], [[Target Benefit Plan|target benefit plans]], etc.
+> 2. Given a plan type, explain the relevance and range of plan features including the following:
+>    - [[Plan Eligibility|Plan eligibility requirements]]
+>    - Benefit eligibility requirements, [[Accrued Benefit|accrual]], [[Vesting|vesting]]
+>    - [[Retirement Benefit Formula|Benefit / contribution formula]], including methods of [[Integration with Social Insurance|integration]] with benefits provided by [[Social Insurance|social insurance]]
 >    - [[Optional Form of Payment|Payment options]] and associated adjustments to the amount of benefit
 >    - [[Ancillary Benefit|Ancillary benefits]]
->    - [[Early Retirement|Benefit subsidies]] and their value, vested or non-vested
->    - [[Defined Contribution Plan|Participant investment options]]
->    - Required and [[Employee Contribution|optional employee contributions]]
->    - Early and [[Postponed Retirement|late retirement options]]
->    - [[Plan Design|Indexing]]
-> 3. Discuss investment of [[Investment Policy Statement|retirement plan assets]]
->    - Assess the different types and combinations of [[Investment Vehicle|investment vehicles]] typically used for providing [[Pension Plan|retirement benefits]].
->    - Distinguish the various strategies, approaches and techniques used to manage [[Investment Policy Statement|retirement fund assets]]
+>    - [[Subsidized Benefit|Benefit subsidies]] and their value, vested or non-vested
+>    - [[Participant Investment Option|Participant investment options]]
+>    - Required and optional [[Employee Contribution|employee contributions]]
+>    - [[Early Retirement|Early]] and [[Postponed Retirement|late retirement options]]
+>    - [[Pension Indexation|Indexing]]
+> 3. Discuss [[Pension Fund Investment|investment of retirement plan assets]]
+>    - Assess the different types and combinations of [[Investment Vehicle|investment vehicles]] typically used for providing retirement benefits.
+>    - Distinguish the various strategies, approaches and techniques used to manage retirement fund assets
 >
 > **Readings:**
 > - Retirement Plans - 401(k)s, IRAs and Other Deferred Compensation Approaches, Allen et al., 12th Edition, 2018 (details of the U.S. regulatory environment will not be tested) (1a, 1b, 1c)
@@ -87,16 +87,16 @@ verification:
 > - RET101-103-25: Phased Retirement: An Important Part of the Evolving Retirement Scene (1b)
 
 > [!example]- Participant Risks {15–25%}
-> The candidate will understand how to analyze the [[Risk|risks]] faced by [[Retiree|retirees]] and the participants of [[Retirement Plan|retirement plans]].
+> The candidate will understand how to analyze the [[Retirement Risk|risks]] faced by retirees and the participants of [[Retirement Plan|retirement plans]].
 >
-> 1. Identify [[Risk|risks]] faced by [[Retiree|retirees]] and the elderly
-> 2. Describe and contrast the [[Risk|risks]] faced by participants of various [[Retirement Plan|sponsored plans]], such as:
->    - [[Retirement Plan|Retirement plans]] sponsored by [[Public Sector Pension Plan|public sector employers]]
->    - [[Multi-Employer Plan|Single employer sponsored retirement plans]]
->    - [[Retirement Plan|Retirement plans]] involving more than one employer, and
+> 1. Identify [[Retirement Risk|risks]] faced by retirees and the elderly
+> 2. Describe and contrast the risks faced by participants of various sponsored plans, such as:
+>    - [[Public Sector Pension Plan|Retirement plans sponsored by public sector employers]]
+>    - [[Single-Employer Plan|Single employer sponsored retirement plans]]
+>    - [[Multi-Employer Plan|Retirement plans involving more than one employer]], and
 >    - [[Social Insurance|Social insurance plans]]
-> 3. Evaluate [[Replacement Ratio|benefit adequacy]] and measure [[Replacement Ratio|replacement income]] for members of a particular plan given other sources of [[Replacement Ratio|retirement income]]
-> 4. Describe ways in which [[Plan Design|retirement plan design]] can manage the range of [[Risk|risks]] faced by [[Retirement Plan|plan participants]] and [[Retiree|retirees]]
+> 3. Evaluate [[Benefit Adequacy|benefit adequacy]] and measure [[Replacement Ratio|replacement income]] for members of a particular plan given other sources of retirement income
+> 4. Describe ways in which retirement [[Plan Design|plan design]] can manage the range of risks faced by plan participants and retirees
 >
 > **Readings:**
 > - Fundamentals of Private Pensions, McGill et al., 9th Edition, 2010
@@ -121,18 +121,18 @@ verification:
 > - Educational Note: Financial Risks Inherent in Multi-Employer Pension Plans and Target Benefit Pension Plans, CIA, May 2011 (2b)
 
 > [!example]- Sponsor Risks {15–25%}
-> The candidate will understand how to analyze the [[Risk|risks]] faced by sponsors of [[Retirement Plan|retirement plans]].
+> The candidate will understand how to analyze the risks faced by sponsors of [[Retirement Plan|retirement plans]].
 >
-> 1. Identify how [[Plan Design|plan features]], temporary or permanent, can adversely affect the [[Plan Sponsor|plan sponsor]]
-> 2. Assess the [[Plan Sponsor|sponsor risk]] from options offered, including:
+> 1. Identify how plan features, temporary or permanent, can adversely affect the [[Plan Sponsor|plan sponsor]]
+> 2. Assess the [[Plan Sponsor Risk|sponsor risk]] from options offered, including:
 >    - [[Postponed Retirement|Postponed retirement]]
 >    - [[Early Retirement|Early retirement]]
->    - [[Optional Form of Payment|Optional forms]] of [[Payment|payment]] factors
+>    - [[Optional Form of Payment|Optional forms of payment]] factors
 >    - [[Embedded Option|Embedded options]]
 >    - [[Commuted Value|Portability options]]
->    - [[Defined Contribution Plan|Investment options]]
+>    - [[Participant Investment Option|Investment options]]
 >    - [[Decumulation|Decumulation features]]
-> 3. Describe ways to mitigate the [[Risk|risks]] identified with a particular [[Plan Design|plan feature]]
+> 3. Describe ways to mitigate the risks identified with a particular [[Plan Design|plan feature]]
 >
 > **Readings:**
 > - RET101-104-25: The Hybrid Handbook: Not All Hybrids are Created Equal (3a, 3b, 3c)
@@ -149,19 +149,19 @@ verification:
 > The candidate will understand how to evaluate sponsors’ goals for the [[Retirement Plan|retirement plan]], evaluate alternative plan types and features, and recommend a [[Plan Design|plan design]] appropriate to address those goals.
 >
 > 1. Describe ways to identify and prioritize the sponsor’s goals related to the design of the [[Retirement Plan|retirement plan]]
-> 2. Assess the [[Tradeoff|tradeoffs]] between different goals
+> 2. Assess the tradeoffs between different goals
 > 3. Assess the feasibility of achieving the sponsor’s goals for their [[Retirement Plan|retirement plan]]
-> 4. State relationships or recognize contradictions between a [[Plan Design|sponsor’s plan]] design goals and [[Retirement Risk|retirement risks]] faced by [[Retiree|retirees]]
-> 5. State relationship or recognize contradictions between sponsor’s goals and [[Tax Treatment of Retirement Plans|taxpayers’ perspective]] when evaluating [[Defined Benefit Plan|benefit plan]] design
-> 6. Identify the ways that regulation impacts the [[Plan Design|sponsor’s plan]] design goals
-> 7. Design retirement programs that manage [[Retirement Risk|retirement risk]], are consistent with sponsor’s objectives and promote [[Employee Behavior Consistent|employee behavior consistent]] with sponsor’s objectives.
-> 8. Evaluate the pros and cons from both a sponsor and employee perspective of introducing options that impact the [[Labor Force Demographics|labor force demographics]]
-> 9. Recommend a method to integrate benefits provided by [[Social Insurance|social insurance]] with [[Plan Design|retirement plan designs]] in order to meet the [[Plan Sponsor's|plan sponsor’s]] particular goals and defend the recommendation
-> 10. Recommend an appropriate plan type and [[Plan Design|plan design features]] for providing [[Pension Plan|retirement benefits]] and defend the recommendations
+> 4. State relationships or recognize contradictions between a sponsor’s [[Plan Design|plan design]] goals and [[Retirement Risk|retirement risks]] faced by retirees
+> 5. State relationship or recognize contradictions between sponsor’s goals and taxpayers’ perspective when evaluating benefit [[Plan Design|plan design]]
+> 6. Identify the ways that regulation impacts the sponsor’s [[Plan Design|plan design]] goals
+> 7. Design retirement programs that manage [[Retirement Risk|retirement risk]], are consistent with sponsor’s objectives and promote employee behavior consistent with sponsor’s objectives.
+> 8. Evaluate the pros and cons from both a sponsor and employee perspective of introducing options that impact the labor force demographics
+> 9. Recommend a method to integrate benefits provided by [[Social Insurance|social insurance]] with retirement [[Plan Design|plan designs]] in order to meet the plan sponsor’s particular goals and defend the recommendation
+> 10. Recommend an appropriate plan type and [[Plan Design|plan design]] features for providing retirement benefits and defend the recommendations
 > 11. Assess the potential effects, including tax implications, of various investments and [[Investment Policy Statement|investment policies]] on all of the stakeholders
-> 12. Identify and assess the sources of [[Market Risk|investment risk]] applicable to [[Investment Policy Statement|retirement fund assets]]
-> 13. Explain and apply restrictions on [[Plan Design|plan design features]] to a proposed [[Plan Design|plan design]], taking into accounting the use of [[Tax Treatment of Retirement Plans|tax incentives]] and understanding conflicts between regulations and design objectives
-> 14. Identify changes that could reduce [[Plan Sponsor|sponsor risk]].
+> 12. Identify and assess the sources of [[Market Risk|investment risk]] applicable to retirement fund assets
+> 13. Explain and apply restrictions on [[Plan Design|plan design]] features to a proposed plan design, taking into accounting the use of [[Tax Treatment of Retirement Plans|tax incentives]] and understanding conflicts between regulations and design objectives
+> 14. Identify changes that could reduce [[Plan Sponsor Risk|sponsor risk]].
 >
 > **Readings:**
 > - Retirement Plans - 401(k)s, IRAs and Other Deferred Compensation Approaches, Allen et al., 12th Edition, 2018 (4a-4n)

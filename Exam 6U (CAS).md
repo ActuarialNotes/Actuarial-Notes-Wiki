@@ -30,13 +30,13 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 > 3. Describe the current state of [[Insurance Regulation|insurance regulation]] (e.g., [[Sarbanes-Oxley]], [[Dodd-Frank]]) and how current [[Insurance Regulation|regulations]] address [[Specialized Insurance Topics|specialized insurance topics]] (e.g., [[Excess and Surplus Lines]], [[Credit-Based Insurance Scoring]], [[Risk Retention Groups]]).
 > 4. Discuss current [[Solvency Monitoring|programs used to monitor solvency]] ([[Risk-Based Capital|RBC]]).
 > 5. Describe [[Insurance Regulation|regulation]] related to [[Emerging Regulatory Issues|emerging issues]] (e.g., [[Price Optimization]] models, [[Predictive Analytics]]).
-> 6. Discuss [[Tort Litigation|trends]] in [[Tort Litigation]] (e.g., [[Tort Reform]], [[Nuclear Verdicts]], [[Class Action|class action suits]]) and types of [[Litigation Costs|litigation costs]].
+> 6. Discuss trends in [[Tort Litigation]] (e.g., [[Tort Reform]], [[Nuclear Verdicts]], [[Class Action|class action suits]]) and types of [[Litigation Costs|litigation costs]].
 > 7. Describe ways in which [[Latent Liability]] (e.g., [[Mass Tort|mass torts]] like [[Asbestos]]) can affect [[Insurance Industry|P/C insurance companies]].
 >
 > **Readings:** AAA Retained Risk · CASTF Predictive Models · CAS Financial Reporting · Cole and Marzen · Emmanuel · Feldblum (Rating Agencies) · FIO Report · Kucera · McCarty · NAIC APPM Preamble · NAIC IRIS · NAIC Price · NAIC RRG · NAIC Solvency Regulatory Framework · Porter 1 · Porter 2 · Vaughn
 
 > [!example]- B. Government Programs {5–15%}
-> Candidates identify major U.S. [[Government and Industry Insurance Programs|insurance programs]] administered by [[Government and Industry Insurance Programs|government agencies]] and [[Government and Industry Insurance Programs|industry organizations]], understanding objectives, operations, and effectiveness of programs such as [[Automobile Plans]], [[Crop Insurance]], [[Flood Insurance]], [[TRIA]], [[Florida Hurricane Catastrophe Fund|FHCF]], [[Guaranty Funds]], [[Residual Market|Residual Markets]], and [[Workers Compensation Insurance|Workers Compensation]].
+> Candidates identify major U.S. [[Government and Industry Insurance Programs|insurance programs]] administered by government agencies and industry organizations, understanding objectives, operations, and effectiveness of programs such as [[Automobile Plans]], [[Crop Insurance]], [[Flood Insurance]], [[TRIA]], [[Florida Hurricane Catastrophe Fund|FHCF]], [[Guaranty Funds]], [[Residual Market|Residual Markets]], and [[Workers Compensation Insurance|Workers Compensation]].
 >
 > 8. Describe the purpose of [[Government and Industry Insurance Programs|government and industry insurance programs]].
 > 9. Describe the operations and [[Risk Transfer]] process for [[Government and Industry Insurance Programs|government/industry programs]] and their interaction with [[Voluntary Private Insurance Market|voluntary private insurance sector]].
@@ -64,7 +64,7 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 > Candidates use [[Reinsurance Accounting]] terminology and practice, including evaluating [[Risk Transfer|risk transfer]], [[Commutations]], and the [[Financial Statements|financial statement]] impact of [[Reinsurance Strategy|reinsurance strategies]].
 >
 > 21. Describe [[Reinsurance Accounting]] and its impact on [[Financial Statements|financial statements]].
-> 22. Evaluate whether a [[Reinsurance|contract]] qualifies for [[Insurance Accounting]] treatment or [[Deposit Accounting|deposit treatment]].
+> 22. Evaluate whether a contract qualifies for [[Insurance Accounting]] treatment or [[Deposit Accounting|deposit treatment]].
 > 23. Describe the [[Reinsurance Accounting|accounting]] and [[Tax Treatment of Reinsurance|tax treatments]] of [[Commutations]].
 > 24. Evaluate the effectiveness of [[Reinsurance Strategy|reinsurance strategies]] based on the impact to the [[Financial Statements|financial statements]] and [[Key Financial Measures|key financial metrics]].
 > 25. Evaluate the [[Financial Health|health]] of an [[Insurer|insurance entity]] using [[Schedule F]].

@@ -30,7 +30,7 @@ verification:
 ## Learning Objectives
 
 > [!example]- AICT Exam 6GA3 — Actuarial Standard of Practice and Accounting
-> 1. [[Actuarial Standards of Practice|Actuarial standard of practice]]
+> 1. [[Taiwan Actuarial Standards of Practice|Actuarial standard of practice]]
 > 2. [[Insurance Accounting|Accounting]]
 
 > [!example]- AICT Exam 6GB3 — Insurance Regulations and Discipline

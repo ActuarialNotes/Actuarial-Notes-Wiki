@@ -30,13 +30,13 @@ The **International Regulation and Financial Reporting Exam 6I** is the internat
 ## Learning Objectives
 
 > [!example]- A. Regulation of Insurance {15–20%}
-> Candidates will be able to understand the role of the [[Insurance Industry|insurance business]] as a supplier of a [[Vital Service|vital service]].
+> Candidates will be able to understand the role of the [[Insurance Industry|insurance business]] as a supplier of a vital service.
 >
 > 1. Understand [[Market Conduct Regulation|marketplace regulation]] within a [[Risk-Based Capital|risk-based capital]] framework.
-> 2. Describe the necessity, operations, and [[Risk Transfer|risk transfer]] processes of [[Government and Industry Insurance Programs|mainstream government and industry programs]], and how these programs interact with the [[Voluntary Private Insurance Market|voluntary private insurance sector]] in disaster, catastrophe and [[Health Insurance|health insurance]], including programs for catastrophes, [[Terrorism Insurance|terrorism]], and agriculture.
-> 3. Understand [[Market Discipline|market discipline]] in insurance imposed by regulators (e.g., [[Financial Reporting|financial reporting]], product and [[Rate Regulation|rate filing]]).
+> 2. Describe the necessity, operations, and [[Risk Transfer|risk transfer]] processes of [[Government and Industry Insurance Programs|mainstream government and industry programs]], and how these programs interact with the [[Voluntary Private Insurance Market|voluntary private insurance sector]] in disaster, catastrophe and [[Health Insurance|health insurance]], including programs for catastrophes, [[Terrorism Insurance|terrorism]], and [[Agricultural Insurance|agriculture]].
+> 3. Understand [[Market Discipline|market discipline]] in insurance imposed by regulators (e.g., [[Financial Reporting|financial reporting]], [[Policy Form Regulation|product]] and [[Rate Regulation|rate filing]]).
 > 4. Understand conditions of effective [[Insurance Supervision|insurance supervision]].
-> 5. Understand [[Market Conduct Regulation|marketplace conduct]] and related issues (e.g., [[Professional Code|professional codes]] of conduct for marketing and [[Distribution Activity|distribution activities]], [[Consumer Protection|consumer regulation]]).
+> 5. Understand [[Market Conduct Regulation|marketplace conduct]] and related issues (e.g., [[Insurance Industry Code of Conduct|professional codes of conduct]] for marketing and distribution activities, [[Consumer Protection|consumer regulation]]).
 >
 > **Readings:** Avraham · Atreya et al. · Chaplin et al. · Dror and Piesse · Eling Europe · Eling Discipline · Fang and Xu · Feldblum · FDC · Frees · Government Insurers Study Note · IAIS ICP1, ICP2 · Klein · Kousky · Kurniandi · MAPFRE · McAneney et al. · OCED · Swartz · Takaful · Tipping · Webel
 
@@ -45,25 +45,25 @@ The **International Regulation and Financial Reporting Exam 6I** is the internat
 > 2. Understand [[Capital Adequacy|capital adequacy]] components of [[Solvency Regulation|solvency regulation]].
 > 3. Understand [[ORSA|own risk and solvency assessment (ORSA)]] and [[Enterprise Risk Management|enterprise risk management (ERM)]] in general.
 > 4. Understand mainstream global [[Solvency Assessment|solvency assessment]].
-> 5. Calculate and compare [[Capital Measures|capital measures]] (e.g., available [[Capital|capital]], [[Regulatory Capital|required capital]]) under different [[Financial Reporting|financial reporting]] or [[Solvency Standard|solvency standards]]. This task does not apply to the [[October 2026 Administration|October 2026 administration]].
+> 5. Calculate and compare [[Capital Measures|capital measures]] (e.g., [[Capital Available|available capital]], [[Capital Required|required capital]]) under different [[Financial Reporting|financial reporting]] or [[Solvency Standard|solvency standards]]. This task does not apply to the October 2026 administration.
 >
 > **Readings:** Geneva · IAA Solvency · IAA ISAP · IAA ORSA · IAA Risk Book · IAA Stress · MAPFRE · New Zealand
 
 > [!example]- C. Financial Reporting {35–40%}
 > Candidates will be able to understand the key principles underlying [[IFRS 17]] including the [[Financial Statement Presentation|financial statement presentation]].
 >
-> 1. Understand the various [[Risk-Based Capital|risk-based capital]] frameworks, their implementation, and their purpose in [[Aligning Insurer|aligning insurers]] with [[Economic Capital|economic capital-based decision making]].
+> 1. Understand the various [[Risk-Based Capital|risk-based capital]] frameworks, their implementation, and their purpose in aligning insurers with [[Economic Capital|economic capital-based decision making]].
 > 2. Compare and contrast key principles and concepts of major [[Accounting Frameworks|financial reporting practices]] around the world (e.g., [[GAAP|USGAAP]], [[IFRS 17]]).
 > 3. Describe the key components of [[IFRS 17|IFRS 17 reporting]].
-> 4. Evaluate the [[Financial Health|financial health]] of an [[Insurance Entity|insurance entity]] based on various [[Solvency Assessment|solvency frameworks]].
+> 4. Evaluate the [[Financial Health|financial health]] of an [[Insurer|insurance entity]] based on various [[Solvency Assessment|solvency frameworks]].
 >
 > **Readings:** Cai et al. · IFRS Study Note · EY IFRS 17 · EY PAA Eligibility · EY Illustrative Financials · IAA ISAP · IAA Stress
 
 > [!example]- D. International Reinsurance {5–15%}
 > The candidates will be able to understand [[Reinsurance Accounting|reinsurance accounting]] terminologies and practices.
 >
-> 1. Understand the impact of [[Reinsurance|reinsurance]] and [[Risk Transfer|risk transfer]] on the [[Financial Health|financial health]] and [[Capital|capital]] of an [[Insurer|insurer]].
-> 2. Understand the [[Main Cause|main cause]] of [[Reinsurance Credit Risk|reinsurance failure]] and associated impact.
+> 1. Understand the impact of [[Reinsurance|reinsurance]] and [[Risk Transfer|risk transfer]] on the [[Financial Health|financial health]] and [[Capital and Surplus|capital]] of an [[Insurer|insurer]].
+> 2. Understand the main cause of [[Reinsurance Credit Risk|reinsurance failure]] and associated impact.
 > 3. Understand [[Commutations|reinsurance commutation]] basics, including commutation impact evaluation.
 > 4. Understand the basics of [[Reinsurance Accounting|reinsurance accounting]].
 > 5. Understand [[Reinsurance Accounting|reinsurance accounting]] and its impact on [[Financial Statements|financial statements]].
@@ -72,11 +72,11 @@ The **International Regulation and Financial Reporting Exam 6I** is the internat
 > **Readings:** Blanchard & Klann · Cedar & Thompson · EY IFRS 17 · EY Illustrative Financials · IFRS Example · IFRS Study Note · Klann · Ollodart · Pocket Guide · Ruhm et. al.
 
 > [!example]- E. Professional Responsibilities of the Actuary in Financial Reporting {10–20%}
-> The candidates will be able to apply [[Professional Responsibilities of the Actuary|professional responsibilities of an actuary]] as defined by standards of practice, regulators, and [[Insurance Law|insurance laws]] for [[Financial Reporting|financial reporting]] from an [[International Viewpoint|international viewpoint]].
+> The candidates will be able to apply [[Professional Responsibilities of the Actuary|professional responsibilities of an actuary]] as defined by standards of practice, regulators, and [[Insurance Law|insurance laws]] for [[Financial Reporting|financial reporting]] from an international viewpoint.
 >
-> 1. Describe the oversight role of the [[Actuarial Function|actuarial function]] as part of the [[Three Lines of Defense|lines of defense]] of [[Effective Risk|effective risk]] management of an [[Insurer|insurance company]] (e.g., signing [[Statement of Actuarial Opinion|statements of opinion]], [[Financial Statements|financial statements]]).
+> 1. Describe the oversight role of the [[Actuarial Function|actuarial function]] as part of the [[Three Lines of Defense|lines of defense]] of effective [[Risk Management|risk management]] of an [[Insurer|insurance company]] (e.g., signing [[Statement of Actuarial Opinion|statements of opinion]], [[Financial Statements|financial statements]]).
 > 2. Describe the role of [[Actuarial Professional Standards|actuarial professional standards]] and their relationships with regulations.
-> 3. Understand the [[Principles of Professionalism|professional principles]] upon which the profession is founded and describe how these [[Principles Guide|principles guide]] an [[Actuary's Professional Conduct|actuary’s professional conduct]] and the outcomes of their work.
+> 3. Understand the [[Principles of Professionalism|professional principles]] upon which the profession is founded and describe how these principles guide an [[Actuary's Professional Conduct|actuary’s professional conduct]] and the outcomes of their work.
 > 4. Describe common [[International Standards of Actuarial Practice|actuarial standards of practice]] applicable to general actuarial work and to [[Financial Reporting|financial reporting]].
 >
 > **Readings:** IAA Professionalism · IAA ISAP · IAA Risk Book

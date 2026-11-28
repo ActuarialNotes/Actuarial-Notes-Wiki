@@ -32,7 +32,7 @@ export function Popup({
   children: ReactNode
   /** The overlay's stacking layer (style guide §8.2). */
   layer?: string
-  /** Below `sm`, fill the screen instead of rising as a sheet: a screen of its own (Add an exam). */
+  /** Below `sm`, fill the screen instead of rising as a sheet. */
   full?: boolean
   /**
    * Something opened from the popup has the keyboard (the PDF reader over a

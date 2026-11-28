@@ -2,7 +2,8 @@
 // reader's exams, each with its logo, the days left and its syllabus bar, the
 // one in focus checked. Tapping one puts it in focus everywhere and closes the
 // sheet. Edit holds change date, mark as passed and remove (R10). Add an exam
-// and the date question are screens of their own (AddExamFlow.tsx).
+// and the date question are popups of their own (AddExamFlow.tsx), each with
+// a Close button, over the page they were opened on.
 
 import { useId, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -117,11 +118,12 @@ export default function ExamSwitcherSheet() {
 
   if (view.kind === 'add') {
     return (
-      <Popup onClose={close} labelledBy={titleId} full>
+      <Popup onClose={close} labelledBy={titleId}>
         <AddExamFlow
           titleId={titleId}
           initial={view.initial}
           onBack={adding ? close : exams.length > 0 ? () => setView({ kind: 'list' }) : undefined}
+          onClose={close}
           onDone={close}
           // Added from Practice, the reader stays on Practice, on the new exam.
           to={location.pathname === '/' ? '/' : '/dashboard'}
@@ -134,13 +136,14 @@ export default function ExamSwitcherSheet() {
   if (view.kind === 'date') {
     const exam = view.exam
     return (
-      <Popup onClose={close} label={`When is your exam? ${exam.name}`} full>
+      <Popup onClose={close} label={`When is your exam? ${exam.name}`}>
         <ExamDateStep
           exam={exam}
           mode="edit"
           current={targetDates[exam.key] ?? null}
           error={error}
           onBack={() => { setError(null); setView({ kind: 'list' }) }}
+          onClose={close}
           onConfirm={async date => {
             if (await updateTargetDate(exam.key, date)) setView({ kind: 'list' })
             else setError("The date wasn't saved. Check your connection and try again.")

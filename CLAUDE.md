@@ -296,6 +296,12 @@ before touching that area**:
   `ready` exam a structural gate (G2, G3, G6) and warns on the rest. Run
   `publication_readiness.py --check <exam>` before promoting an exam in `examStatus.ts`. Read
   before starting any content campaign.
+- `docs/question-sources.md` — **where questions can come from** for the exams with no bank
+  (content-plan C22, read 2026-11-28): what the CAS, SOA and CIA publish on their own sites, every
+  link transcribed from the publisher's page (Appendices A to D), and the conversion plan: Exam
+  6U's fourteen papers first, then the CAS's sample and practice-item workbooks, the FSA courses'
+  curated sets and released sittings, the CIA's papers. Its decisions D32 to D37 are open. Read
+  before converting a paper for an exam that has no bank.
 - `docs/research-ai-disabled.md` — what the two Research feature flags hide and the exact
   re-enable checklist (read before touching anything under `Research`/`research`).
 - `docs/research-corpus-plan.md` — the plan for the Canadian P&C `Resources/` markdown corpus.

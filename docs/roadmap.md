@@ -422,6 +422,14 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **C22: question sources for the exams with no bank (proposed 2026-11-28).** The CAS, SOA and
+  CIA publish questions for 42 of the 66 exams and requirements that have no bank: fourteen
+  Exam 6U papers, three Exam 6I sample workbooks, a curated set of past questions and up to
+  three released sittings for each of the 23 FSA courses, and 27 CIA papers. The CAS also posts
+  retired questions from its 2023 to 2026 sittings of Exams 5, 6C, 7, 8 and 9.
+  `docs/question-sources.md` has the inventory, the conversion order (6U first) and six
+  decisions (D32 to D37).
+
 - **X11: design review and redesign (proposed 2026-11-15; decisions made and Phase 0 built the same day).** A review of every tab at desktop
   and phone size against the Laws of UX found well-made parts in a frame that lists features
   where a learner needs a path: up to twelve sidebar destinations, the exam chosen again on five

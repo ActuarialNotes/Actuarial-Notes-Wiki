@@ -24,7 +24,7 @@ import { LevelSquare } from '@/components/LevelSquare'
 import { ConceptLevelButton, useConceptLevel } from '@/components/learn/ConceptLevelButton'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
 import { PracticeButton } from '@/components/learn/PracticeButton'
-import { PastPapersCard } from '@/components/learn/PastPapersCard'
+import { usePastPapers } from '@/hooks/usePastPapers'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useStandalonePage } from '@/hooks/useStandalonePage'
 import { useActionBarHeight } from '@/hooks/useActionBarHeight'
@@ -148,6 +148,8 @@ export default function WikiConcept() {
 
   // The foot: a quiz on this concept, when the bank has questions on it.
   const questionCount = useConceptQuestionCount(status === 'ready' ? conceptName : null)
+  // How often the past papers tested it and what the examiners said: a row of More.
+  const pastPapers = usePastPapers(status === 'ready' ? conceptName : null, guide?.syllabus.fileName)
   const footRef = useRef<HTMLDivElement>(null)
   const hasFoot = !!questionCount
   useActionBarHeight(footRef, hasFoot)
@@ -173,11 +175,15 @@ export default function WikiConcept() {
               entry={conceptEntry}
               content={content}
               rows={close => (
-                <MoreRow icon={<Headphones />} pressed={listen} onClick={() => { setListen(v => !v); close() }}>
-                  {listen ? 'Stop listening' : 'Listen'}
-                </MoreRow>
+                <>
+                  <MoreRow icon={<Headphones />} pressed={listen} onClick={() => { setListen(v => !v); close() }}>
+                    {listen ? 'Stop listening' : 'Listen'}
+                  </MoreRow>
+                  {pastPapers.row(close)}
+                </>
               )}
             />
+            {pastPapers.sheet}
           </>
         )}
       </div>
@@ -226,9 +232,6 @@ export default function WikiConcept() {
           )}
         </div>
       )}
-
-      {/* How often the past papers tested it, and what the examiners said (lib/conceptPapers.ts). */}
-      {content !== null && !listen && <PastPapersCard key={conceptName} concept={conceptName} className="mt-7" />}
 
       {content !== null && next && guide && <NextConcept objective={next.objective} next={next.next} from={guide.id} />}
 

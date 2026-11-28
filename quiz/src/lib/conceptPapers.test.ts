@@ -107,7 +107,7 @@ describe('conceptExaminerNotes', () => {
     ],
   })
 
-  it('keeps the lost-credit sentences of the parts about the concept, word for word', () => {
+  it('keeps the lost-credit sentences of the parts that name the concept, word for word', () => {
     expect(conceptExaminerNotes([multi], 'Loss Ratio')).toEqual([{
       questionId: 'cas5-2019s-q7',
       part: 'a',
@@ -119,11 +119,35 @@ describe('conceptExaminerNotes', () => {
     expect(conceptExaminerNotes([multi], 'Trend').map(n => n.part)).toEqual(['b'])
   })
 
+  it('keeps a sentence that names the concept where the prompt does not, and only the list items that do', () => {
+    const other = q({
+      id: 'cas5-2018f-q4',
+      year: 2018,
+      session: 'Fall',
+      wiki_link: ['Concepts/Loss+Ratio', 'Concepts/Trend'],
+      stem: 'Calculate the indicated rate change.',
+      examiner_report: 'Common errors included:\n- Trending the loss ratio twice.\n- Using the wrong expense provision.\n\nMany candidates failed to state an assumption.',
+    })
+    expect(conceptExaminerNotes([other], 'Loss Ratio').map(n => n.passages)).toEqual([
+      ['Common errors included:\n- Trending the loss ratio twice.'],
+    ])
+    const silent = q({ id: 'cas5-2018f-q5', year: 2018, session: 'Fall', stem: 'Calculate the rate.', examiner_report: 'Candidates struggled here.' })
+    expect(conceptExaminerNotes([silent], 'Loss Ratio')).toEqual([])
+  })
+
   it('puts the newest paper first and skips a report with nothing lost', () => {
     const older = q({ id: 'cas5-2014f-q2', year: 2014, session: 'Fall', examiner_report: 'Candidates struggled here.' })
     const clean = q({ id: 'cas5-2016f-q2', year: 2016, session: 'Fall', examiner_report: 'Candidates did well.' })
     expect(conceptExaminerNotes([older, clean, multi], 'Loss Ratio').map(n => n.questionId))
       .toEqual(['cas5-2019s-q7', 'cas5-2014f-q2'])
+  })
+
+  it('counts only the exam being read for', () => {
+    const astam = q({ id: 'astam-2024s-q2', exam: 'Exam ASTAM', year: 2024, session: 'Spring', examiner_report: 'Candidates struggled here.' })
+    const five = q({ id: 'cas5-2014f-q2', year: 2014, session: 'Fall', examiner_report: 'Candidates struggled here.' })
+    expect(conceptExaminerNotes([astam, five], 'Loss Ratio', 'Exam 5').map(n => n.questionId)).toEqual(['cas5-2014f-q2'])
+    expect(conceptPaperSeries([astam, five], 'Loss Ratio', 'Exam 5').map(s => s.exam)).toEqual(['Exam 5'])
+    expect(conceptPaperSeries([astam, five], 'Loss Ratio').map(s => s.exam).sort()).toEqual(['Exam 5', 'Exam ASTAM'])
   })
 })
 
@@ -180,6 +204,6 @@ describe('over the vault', () => {
         }
       }
     }
-    expect(notes).toBeGreaterThan(50)
+    expect(notes).toBeGreaterThan(30)
   })
 })

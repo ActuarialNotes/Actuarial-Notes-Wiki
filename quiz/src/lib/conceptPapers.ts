@@ -15,12 +15,19 @@
 // of the concept's count, though their paper still counts as a paper.
 //
 // L23, the notes. The Tutor's reader (`lossPassages`) picks the lost-credit
-// sentences out of an examiner's report, verbatim. A part's report is about
-// this concept when the part is: `partConcepts`, the Tutor's own rule.
+// sentences out of an examiner's report, verbatim. A question is filed under
+// several concepts and its report covers them all, so a sentence is kept only
+// where the words say it is about this one: the part's own prompt names the
+// concept (then every lost-credit sentence of that part's report is kept), or
+// the sentence itself does.
+//
+// Both take the exam the concept is being read for and count only that exam's
+// questions, so a concept on two syllabi shows one exam at a time.
 
 import type { Question } from './parser'
 import { hasCriticalFinding } from './verification'
-import { partConcepts, questionConcepts } from './tutor/items'
+import { findConceptMentions } from './conceptMentions'
+import { questionConcepts } from './tutor/items'
 import { lossPassages } from './tutor/examinerNotes'
 
 export interface PaperMark {
@@ -80,9 +87,16 @@ function isAbout(q: Pick<Question, 'wiki_link'>, concept: string): boolean {
   return questionConcepts(q).some(name => name.toLowerCase() === needle)
 }
 
-/** A question the concept's figures may rest on: served, and on a current syllabus. */
-function counts(q: Question): boolean {
+/** A question the concept's figures may rest on: served, on a current syllabus, and in the exam's bank. */
+function counts(q: Question, exam?: string | null): boolean {
+  if (exam && q.exam !== exam) return false
   return !q.off_syllabus && !hasCriticalFinding(q.verification)
+}
+
+/** Whether `text` writes the concept out, as a name of its own among the question's concepts. */
+function names(text: string, concept: string, tagged: readonly string[]): boolean {
+  const needle = concept.toLowerCase()
+  return findConceptMentions(text, tagged).some(m => m.name.toLowerCase() === needle)
 }
 
 function paperNumber(id: string): number {
@@ -99,10 +113,11 @@ function median(values: number[]): number {
 /**
  * The past papers a concept was on, one series per exam whose papers tested
  * it, the series it is on most first. Empty when no dated question is filed
- * under the concept.
+ * under the concept. With `exam` (a bank label), only that exam's questions
+ * count; they may still have been sat on another exam's paper.
  */
-export function conceptPaperSeries(questions: readonly Question[], concept: string): PaperSeries[] {
-  const hits = questions.filter(q => q.year && counts(q) && isAbout(q, concept))
+export function conceptPaperSeries(questions: readonly Question[], concept: string, exam?: string | null): PaperSeries[] {
+  const hits = questions.filter(q => q.year && counts(q, exam) && isAbout(q, concept))
   if (hits.length === 0) return []
   const exams = new Set(hits.map(paperExam))
 
@@ -137,15 +152,28 @@ export function conceptPaperSeries(questions: readonly Question[], concept: stri
 }
 
 /**
- * What the examiners' reports say candidates got wrong on a concept: one note
- * per part that is about it and whose report has such a sentence, the newest
- * paper first.
+ * A passage cut to what names the concept: a sentence whole, and a lead-in
+ * with its list ("Common mistakes included:") down to the items that name it.
+ * Nothing when none does.
  */
-export function conceptExaminerNotes(questions: readonly Question[], concept: string): ConceptNote[] {
-  const needle = concept.toLowerCase()
+function namingLines(passage: string, concept: string, tagged: readonly string[]): string[] {
+  const [lead, ...items] = passage.split('\n')
+  if (items.length === 0 || !/:$/.test(lead)) return names(passage, concept, tagged) ? [passage] : []
+  const kept = items.filter(item => names(item, concept, tagged))
+  if (kept.length > 0) return [[lead, ...kept].join('\n')]
+  return names(lead, concept, tagged) ? [passage] : []
+}
+
+/**
+ * What the examiners' reports say candidates got wrong on a concept: one note
+ * per part whose prompt or whose lost-credit sentence names it, the newest
+ * paper first. With `exam` (a bank label), only that exam's questions.
+ */
+export function conceptExaminerNotes(questions: readonly Question[], concept: string, exam?: string | null): ConceptNote[] {
   const notes: (ConceptNote & { rank: number })[] = []
   for (const q of questions) {
-    if (!counts(q) || !isAbout(q, concept)) continue
+    if (!counts(q, exam) || !isAbout(q, concept)) continue
+    const tagged = questionConcepts(q)
     const base = {
       questionId: q.id,
       exam: paperExam(q),
@@ -153,24 +181,19 @@ export function conceptExaminerNotes(questions: readonly Question[], concept: st
       year: q.year ?? 0,
       rank: (q.year ?? 0) * 2 + sessionRank(q.session),
     }
-    const add = (part: string | null, report: string | undefined) => {
-      const passages = report ? lossPassages(report) : []
+    const add = (part: string | null, prompt: string, report: string | undefined) => {
+      if (!report) return
+      const all = lossPassages(report)
+      const passages = names(prompt, concept, tagged) ? all : all.flatMap(p => namingLines(p, concept, tagged))
       if (passages.length > 0) notes.push({ ...base, part, passages })
     }
     if (q.type !== 'multi-part') {
-      add(null, q.examiner_report)
+      add(null, q.stem, q.examiner_report)
       continue
     }
     const parts = q.parts ?? []
     const whole = parts.length === 1 && parts[0].stem === ''
-    const tagged = questionConcepts(q)
-    for (const part of parts) {
-      const about = whole
-        ? tagged
-        : partConcepts(tagged, part.stem, part.answer, part.explanation)
-      if (!about.some(name => name.toLowerCase() === needle)) continue
-      add(whole ? null : part.label, part.examiner_report)
-    }
+    for (const part of parts) add(whole ? null : part.label, whole ? q.stem : part.stem, part.examiner_report)
   }
   return notes
     .sort((a, b) => b.rank - a.rank || paperNumber(a.questionId) - paperNumber(b.questionId))

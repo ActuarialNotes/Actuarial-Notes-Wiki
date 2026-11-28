@@ -27,12 +27,12 @@ verification:
 ## Learning Objectives
 
 > [!example]- Plan and Product Provisions {10–20%}
-> The candidate will understand how to describe [[Group Health Insurance|plan provisions]] typically offered under [[Short-Term Insurance Coverage|short duration contracts]] (medical, dental, vision, [[Pharmacy Benefit|prescription drug]], [[Group Life Insurance|group life]]).
+> The candidate will understand how to describe plan provisions typically offered under [[Short-Term Insurance Coverage|short duration contracts]] ([[Group Health Insurance|medical]], [[Dental Benefit|dental]], [[Vision Benefit|vision]], [[Pharmacy Benefit|prescription drug]], [[Group Life Insurance|group life]]).
 >
-> 1. Describe typical organizations offering these [[Contract|contracts]]
-> 2. Describe each of the [[Contract|contracts]] listed above
+> 1. Describe typical organizations offering these contracts
+> 2. Describe each of the contracts listed above
 > 3. Evaluate the potential [[Moral Hazard|moral hazard]] and financial and [[Operational Risk|legal risks]] associated with each type of contract
-> 4. Describe the [[Product Development Process|product development process]] including [[Risk|risks]] and opportunities to be considered during the process
+> 4. Describe the [[Product Development Process|product development process]] including risks and opportunities to be considered during the process
 >
 > **Readings:**
 > - Video: The Variety of Short-Term Health and Group Benefits (Background)
@@ -48,12 +48,12 @@ verification:
 > [!example]- Manual Rates {25–40%}
 > The candidate will understand how to calculate and recommend a [[Manual Rate|manual rate]] for each of the contracts described in Learning Objective 1.
 >
-> 1. Identify and evaluate sources of data needed for pricing, including the quality, appropriateness, and limitations of each [[Data Quality|data source]]
-> 2. Develop a [[Medical Cost Trend|medical cost trend experience]] analysis
-> 3. Calculate and recommend [[Assumption|assumptions]]
+> 1. Identify and evaluate sources of data needed for pricing, including the quality, appropriateness, and limitations of each data source
+> 2. Develop a [[Medical Cost Trend|medical cost trend]] experience analysis
+> 3. Calculate and recommend assumptions
 > 4. Calculate and recommend a [[Manual Rate|manual rate]] (includes developing a [[Manual Rate|base rate]] and applying a [[Manual Rate|rating manual]])
-> 5. Identify [[Actual vs Expected Analysis|critical metrics]] to evaluate actual vs. expected results
-> 6. Apply actuarial [[Best Practice|best practices]] in evaluating and projecting [[Claim Data|claim data]]
+> 5. Identify critical metrics to evaluate [[Actual vs Expected Analysis|actual vs. expected results]]
+> 6. Apply actuarial best practices in evaluating and projecting claim data
 >
 > **Readings:**
 > - Group Insurance, Skwire, Daniel D., 8th Edition, 2021
@@ -72,13 +72,13 @@ verification:
 > - ASOP 41: Actuarial Communications (excluding Appendices) (2f)
 
 > [!example]- Underwriting and Funding {25–40%}
-> The candidate will understand how to apply principles of pricing, [[Risk Assessment|risk assessment]], and [[Funding|funding]] to an [[Underwriting|underwriting situation]].
+> The candidate will understand how to apply principles of pricing, [[Risk Assessment|risk assessment]], and [[Funding|funding]] to an [[Underwriting|underwriting]] situation.
 >
-> 1. Understand the [[Risk|risks]] and opportunities associated with a given contract, [[Underwriting|eligibility requirement]], or [[Funding|funding mechanism]]
+> 1. Understand the risks and opportunities associated with a given contract, [[Underwriting|eligibility requirement]], or [[Funding|funding mechanism]]
 > 2. Understand, evaluate, and apply [[Health Risk Adjustment|risk assessment mechanisms]]
-> 3. Recommend strategies for appropriately pricing, [[Underwriting|underwriting]], and [[Funding|funding case-specific risks]]
-> 4. Describe and apply approaches to [[Credibility|claim credibility]] and pooling
-> 5. Apply [[Total Risk]] Analysis (TRA) strategies to [[Experience Rating|case-specific pricing]]
+> 3. Recommend strategies for appropriately pricing, [[Underwriting|underwriting]], and [[Funding|funding]] case-specific risks
+> 4. Describe and apply approaches to claim [[Credibility|credibility]] and [[Claim Pooling|pooling]]
+> 5. Apply [[Total Risk Analysis|Total Risk Analysis]] (TRA) strategies to [[Experience Rating|case-specific pricing]]
 >
 > **Readings:**
 > - Group Insurance, Skwire, Daniel D., 8th Edition, 2021 (3d)

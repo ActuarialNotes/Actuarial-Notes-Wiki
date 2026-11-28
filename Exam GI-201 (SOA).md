@@ -27,18 +27,18 @@ verification:
 ## Learning Objectives
 
 > [!example]- General Insurance Company Operations {5–10%}
-> The candidate will understand the structure and functions of a general [[Insurer|insurance company]].
+> The candidate will understand the structure and functions of a general insurance company.
 >
 > 1. Describe the various core and supporting functions of a general [[Insurer|insurance company]].
 > 2. Differentiate among the various classifications of [[Insurer|insurers]].
-> 3. Describe the marketing and [[Insurance Distribution Systems|distribution]] of general [[Insurance Policy|insurance products]].
+> 3. Describe the marketing and [[Insurance Distribution Systems|distribution]] of general insurance products.
 > 4. Understand the processes for [[Underwriting|underwriting]] and [[Ratemaking|pricing general insurance policies]].
 > 5. Describe the activities and challenges in the [[Claims Handling|claim handling process]].
-> 6. Describe the goals of [[Risk Control|insurer risk]] control activities.
+> 6. Describe the goals of insurer [[Risk Control|risk control]] activities.
 > 7. Explain why [[Premium Audit|premium audits]] are conducted.
-> 8. Demonstrate knowledge of general [[Insurance Risk|insurance risks]], perils, product characteristics / issues, and contracts.
+> 8. Demonstrate knowledge of general [[Insurance Risk|insurance risks]], [[Peril|perils]], product characteristics / issues, and contracts.
 > 9. Describe and compare the different [[Types of Reinsurance|types of reinsurance]] and [[Insurance-Linked Securities|risk mitigation instruments]].
-> 10. Demonstrate knowledge of the issues regarding [[International Insurance|international business]] for [[Insurer|insurance companies]].
+> 10. Demonstrate knowledge of the issues regarding [[International Insurance|international business]] for insurance companies.
 >
 > **Readings:**
 > - General Insurance Company Operations, SOA, May 2025 (1a-g)
@@ -53,12 +53,12 @@ verification:
 >
 > 1. Describe the functions and goals of the different forms of [[Insurance Regulation|insurance regulation]].
 > 2. Describe the protections provided by [[Solvency|solvency]] and [[Solvency Regulation|insolvency regulation]].
-> 3. Understand the issue of discrimination and [[Insurance|insurance]].
-> 4. Discuss the issues regarding [[Usage-Based Insurance|usage-based insurance]] and telematics in [[Personal Auto Policy|automobile insurance]].
+> 3. Understand the issue of [[Unfair Discrimination|discrimination]] and insurance.
+> 4. Discuss the issues regarding [[Usage-Based Insurance|usage-based insurance]] and [[Telematics|telematics]] in automobile insurance.
 > 5. Describe the development of general insurance programs controlled by government or [[Government and Industry Insurance Programs|collective insurance industry organizations]] and their mechanisms of operation.
-> 6. Discuss the issues with the use of [[Credit-Based Insurance Scoring|credit scores]] by [[Insurer|insurers]].
+> 6. Discuss the issues with the use of [[Credit-Based Insurance Scoring|credit scores]] by insurers.
 > 7. Understand the function and regulation of [[Price Optimization|price optimization]].
-> 8. Outline the function and regulation of [[Captive|captives]].
+> 8. Outline the function and regulation of [[Captive Insurance Company|captives]].
 > 9. Understand the functions and [[Insurance Regulation|regulatory environment]] for [[Reinsurance|reinsurance]].
 >
 > **Readings:**
@@ -80,14 +80,14 @@ verification:
 > The candidate will understand [[Tort Law|tort law]] and [[Insurance Law|insurance law]] with respect to general insurance.
 >
 > 1. Describe and interpret the key elements of [[Tort Law|tort law]] and the underlying principles of [[Insurance Law|insurance law]].
-> 2. Discuss the issues of [[Social Inflation|tort trends]] and [[Tort Reform|tort reform]] as it applies to the general [[Insurance Industry|insurance industry]].
+> 2. Discuss the issues of [[Social Inflation|tort trends]] and [[Tort Reform|tort reform]] as it applies to the general insurance industry.
 > 3. Understand the effects of [[Transnational Tort Litigation|transnational tort litigation]].
-> 4. Understand [[Mass Tort|mass torts/class action suits]] and discuss their effect on the general [[Insurance Industry|insurance industry]].
+> 4. Understand [[Mass Tort|mass torts]]/[[Class Action|class action suits]] and discuss their effect on the general insurance industry.
 > 5. Understand the use of [[No-Fault Insurance|no-fault insurance]].
 > 6. Understand the [[International Legal Environment|international legal environment]] as it relates to general insurance.
-> 7. Discuss the influence of the U.S. [[Transnational Tort Litigation|tort law environment]] in other countries.
+> 7. Discuss the influence of the U.S. [[Tort Law|tort law]] environment in other countries.
 > 8. Discuss the issue of [[Social Inflation|social inflation]] and its effect on general insurance.
-> 9. Describe and interpret [[Court Case|legal cases/issues]] included in the [[Syllabus Resource|syllabus resources]].
+> 9. Describe and interpret legal cases/issues included in the syllabus resources.
 >
 > **Readings:**
 > - Excerpts from Business Law for Insurance Professionals, Assignments 1 & 2 (3a, 3i)
@@ -102,8 +102,8 @@ verification:
 > The candidate will understand elements of [[Financial Economics|financial economics]] relevant to general insurance.
 >
 > 1. Demonstrate knowledge of [[Behavioral Finance|behavioral finance]].
-> 2. Demonstrate knowledge of [[Asset-Liability Management|asset liability management strategies]] for general [[Insurer|insurance companies]].
-> 3. Calculate an [[Financial Economics|underwriting profit margin]] using different models under a [[Financial Economics|financial economics]] approach.
+> 2. Demonstrate knowledge of [[Asset-Liability Management|asset liability management]] strategies for general insurance companies.
+> 3. Calculate an [[Underwriting Profit|underwriting profit margin]] using different models under a [[Financial Economics|financial economics]] approach.
 >
 > **Readings:**
 > - Behavioral Finance, J. Ritter, Pacific-Basin Finance Journal, Volume 11, Issue 4, Sep 2003, sections 1-3 (pp. 429-434) (4a)
@@ -111,11 +111,11 @@ verification:
 > - Ratemaking: A Financial Economics Approach, D’Arcy, S. and Dyer, M., 1997 Proceedings of the Casualty Actuarial Society, Volume LXXXIV, sections 1, 2, 4 & 6 Note: Sections 3 and 5 are not required reading but may be beneficial as background reading. (4c)
 
 > [!example]- Financial Reporting {10–20%}
-> The candidate will understand elements of [[Financial Reporting|financial reporting]] for general [[Insurer|insurance companies]].
+> The candidate will understand elements of [[Financial Reporting|financial reporting]] for general insurance companies.
 >
 > 1. Demonstrate knowledge of the different types of general [[Insurance Contract Liabilities|insurance liabilities]].
-> 2. Understand and apply the concepts of [[Insurance-reinsurance|insurance/reinsurance]] accounting.
-> 3. Understand the different [[Financial Reporting|financial reporting standards]] for general [[Insurer|insurers]].
+> 2. Understand and apply the concepts of insurance/[[Reinsurance Accounting|reinsurance accounting]].
+> 3. Understand the different [[Financial Reporting|financial reporting standards]] for general insurers.
 > 4. Understand key terms and considerations related to [[Unpaid Claims|claim liabilities]].
 > 5. Understand the reporting of [[Financial Asset Classification|financial instruments]].
 >
@@ -133,12 +133,12 @@ verification:
 > [!example]- Financial Health Measurement {15–20%}
 > The candidate will understand the analysis of a general [[Financial Health|insurer’s financial health]].
 >
-> 1. Understand the various considerations for [[Key Financial Measures|performance measurement]] of a general [[Insurer|insurer]].
+> 1. Understand the various considerations for [[Key Financial Measures|performance measurement]] of a general insurer.
 > 2. Understand and apply [[Financial Health|financial health]] ratios.
-> 3. Demonstrate knowledge of [[Solvency Monitoring|solvency monitoring]] for general [[Insurer|insurance companies]].
+> 3. Demonstrate knowledge of [[Solvency Monitoring|solvency monitoring]] for general insurance companies.
 > 4. Understand and apply the [[Solvency II|EU Solvency II capital requirement]].
 > 5. Demonstrate knowledge of [[ORSA]].
-> 6. Discuss the function of [[Rating Agency|credit rating agencies]] and their influence on general [[Insurer|insurers]].
+> 6. Discuss the function of [[Rating Agency|credit rating agencies]] and their influence on general insurers.
 >
 > **Readings:**
 > - General Insurance Financial Reporting Topics, Society of Actuaries, 5th Edition, 2021:
@@ -153,9 +153,9 @@ verification:
 >     - Ch. 13: General Insurance Financial Ratings (excluding sections 13.4.3-13.4.6.4, 13.5.2 and the first paragraph on page 376 after the Insight box)
 
 > [!example]- Responsibilities of the Actuary {5–10%}
-> The candidate will understand the [[Actuarial Standards of Practice|standards of practice]] and professionalism required of the [[Actuary|actuary]].
+> The candidate will understand the [[Actuarial Standards of Practice|standards of practice]] and professionalism required of the actuary.
 >
-> 1. Describe, interpret and apply [[International Actuarial Association|professionalism principles]] as defined by the [[International Actuarial Association]] ([[International Actuarial Association|IAA]]).
+> 1. Describe, interpret and apply [[Principles of Professionalism|professionalism principles]] as defined by the [[International Actuarial Association]] ([[International Actuarial Association|IAA]]).
 > 2. Describe, interpret and apply [[Actuarial Standards of Practice|Standards of Practice]] as defined by the [[International Actuarial Association|IAA]].
 > 3. Demonstrate knowledge of the general [[Statement of Actuarial Opinion|insurance actuarial opinion]] and the role of the [[Appointed Actuary|appointed actuary]].
 > 4. Describe and apply the concept of [[Materiality|materiality]].

@@ -29,9 +29,9 @@ verification:
 > [!example]- Corporate Finance {15–29%}
 > The candidate will understand how an organization optimizes its [[Corporate Finance|corporate finance]] decisions based on its business objectives.
 >
-> 1. Recommend an [[Capital Structure|optimal capital structure]] for given business objectives and the [[Porter's Five Forces|competitive environment]]
-> 2. Evaluate and apply the methods to determine the value of a business or project, including the impact of financial and non-financial factors on [[Capital Budgeting|capital budgeting]] and allocation decisions
-> 3. Assess the impact on value creation from [[Business Strategy|business strategies]] such as acquisitions, divestitures, or [[Reinsurance|reinsurance]]
+> 1. Recommend an optimal [[Capital Structure|capital structure]] for given business objectives and the competitive environment
+> 2. Evaluate and apply the methods to determine the [[Business Valuation|value of a business]] or project, including the impact of financial and non-financial factors on [[Capital Budgeting|capital budgeting]] and allocation decisions
+> 3. Assess the impact on value creation from [[Business Strategy|business strategies]] such as [[Mergers and Acquisitions|acquisitions]], divestitures, or [[Reinsurance|reinsurance]]
 >
 > **Readings:**
 > - Video: Introduction to CFE 201 (Background)
@@ -48,11 +48,11 @@ verification:
 > - CFE201-113-27: Financial Risks in Mergers and Acquisitions: A Case Study of SolarCity’s Acquisition by Tesla (1c)
 
 > [!example]- Financial Statement Analysis {21–35%}
-> The candidate will understand how to gauge an [[Key Financial Measures|organization’s performance]] through an evaluation of its [[Financial Report|financial reports]].
+> The candidate will understand how to gauge an organization’s performance through an evaluation of its [[Financial Statements|financial reports]].
 >
-> 1. Analyze the [[Financial Statements|reported financial statements]] and the interrelationships among them, in order to measure [[Key Financial Measures|financial performance]]
-> 2. Identify unusual or questionable accounting practices and analyze their impact on the quality of key [[Key Financial Measures|financial metrics]]
-> 3. Analyze the impact of accounting policies related to taxes and [[Foreign Currency Translation|foreign exchange rates]] on [[Financial Statements|financial statements]]
+> 1. Analyze the reported [[Financial Statements|financial statements]] and the interrelationships among them, in order to measure [[Key Financial Measures|financial performance]]
+> 2. Identify unusual or questionable accounting practices and analyze their impact on the [[Earnings Quality|quality of key financial metrics]]
+> 3. Analyze the impact of accounting policies related to [[Income Tax Accounting|taxes]] and [[Foreign Currency Translation|foreign exchange rates]] on [[Financial Statements|financial statements]]
 >
 > **Readings:**
 > - International Financial Statement Analysis, Robinson et al, 4th Edition, 2020
@@ -64,11 +64,11 @@ verification:
 > - CFE201-113-27: Financial Risks in Mergers and Acquisitions: A Case Study of SolarCity’s Acquisition by Tesla (2a)
 
 > [!example]- Managerial Accounting and Operational Excellence {9–20%}
-> The candidate will understand how [[Managerial Accounting|managerial accounting]] and [[Operational Excellence|operational processes]] impact an [[Key Financial Measures|organization’s performance]] evaluation and [[Decision-Making|decision making]].
+> The candidate will understand how [[Managerial Accounting|managerial accounting]] and [[Operational Excellence|operational processes]] impact an organization’s [[Performance Evaluation|performance evaluation]] and decision making.
 >
-> 1. Assess how [[Managerial Accounting|managerial accounting]] can [[Managerial Accounting|drive decision making]] and impact behavior and performance evaluation
-> 2. Assess and recommend methods used to allocate costs and how these methods can [[Managerial Accounting|distort perceived performance]]
-> 3. Recommend [[Best Practice|best practices]] in [[Operational Excellence|business processes]] to achieve [[Operational Excellence|operational excellence]]
+> 1. Assess how [[Managerial Accounting|managerial accounting]] can drive decision making and impact behavior and [[Performance Evaluation|performance evaluation]]
+> 2. Assess and recommend methods used to [[Cost Allocation|allocate costs]] and how these methods can distort perceived performance
+> 3. Recommend best practices in business processes to achieve [[Operational Excellence|operational excellence]]
 >
 > **Readings:**
 > - Accounting for Decision Making and Control, Zimmerman, Jerold, 10th Edition, 2020 (3a, 3b)
@@ -84,7 +84,8 @@ verification:
 > [!example]- Evolving Quantitative Methods and Technologies {25–45%}
 > The candidate will understand the appropriate application of evolving quantitative methods and technologies that help to manage the business.
 >
-> 1. Evaluate the appropriateness of applying evolving methods and technologies to manage specific [[Business|business]] issues
+> 1. Evaluate the appropriateness of applying evolving methods and technologies to manage specific business issues
+>    - *Key concepts:* [[Machine Learning]] · [[Decentralized Finance]]
 > 2. Apply evolving methods and technologies for quantifying and managing [[Business Risk|business risks]] and opportunities
 >
 > **Readings:**

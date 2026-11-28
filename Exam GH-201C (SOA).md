@@ -27,15 +27,15 @@ verification:
 ## Learning Objectives
 
 > [!example]- Reserving {15–30%}
-> The candidate will understand how to apply [[Valuation Principle|valuation principles]] for group and [[Group Health Insurance|health insurance contracts]].
+> The candidate will understand how to apply [[Valuation Principle|valuation principles]] for [[Group Health Insurance|group and health insurance contracts]].
 >
 > 1. Describe the types of [[Claim Reserve|claim reserves]]
-> 2. Explain the limitations and biases of the [[Claim Reserve|traditional valuation]] methods
+> 2. Explain the limitations and biases of the [[Completion Factor Method|traditional valuation methods]]
 > 3. Calculate appropriate [[Claim Reserve|claim reserves]] given data
-> 4. Describe, calculate, and evaluate the impact of environmental factors on [[Reserve|reserve]] calculations ([[Trend|trend]], [[Seasonality|seasonality]], [[Claim Processing|claim processing]] changes, etc.)
-> 5. Evaluate [[Data Quality|data resources]] and appropriateness for calculating [[Reserve|reserves]]
+> 4. Describe, calculate, and evaluate the impact of environmental factors on reserve calculations ([[Trend|trend]], [[Seasonality|seasonality]], [[Claims Processing Changes|claim processing changes]], etc.)
+> 5. Evaluate data resources and appropriateness for calculating reserves
 > 6. Describe, calculate, and evaluate non-IBNR types of [[Reserve|reserves]] and explain when each is required
-> 7. Apply [[Best Practice|applicable best practices]] related to reserving
+> 7. Apply applicable best practices related to reserving
 >
 > **Readings:**
 > - Video: Valuation at the Heart of Health Insurance (Background)
@@ -47,14 +47,14 @@ verification:
 > - Canadian Institute of Actuaries Standards of Practice - Insurance, Jun 2024, sections 1400, 1510, 1700, 2100, 2200 & 2300 (1d, 1g)
 
 > [!example]- Financial Statements {20–35%}
-> The candidate will understand how to prepare and interpret [[Financial Statements|insurance company financial statements]] in accordance with [[IFRS]].
+> The candidate will understand how to prepare and interpret insurance company [[Financial Statements|financial statements]] in accordance with [[IFRS]].
 >
-> 1. Interpret [[Financial Statements|insurer financial statements]] from the viewpoint of various stakeholders
-> 2. Evaluate key [[Key Financial Measures|financial performance]] measures used by life and [[Insurer|health insurers]] for both short and [[Long-Term Insurance Coverage|long-duration contracts]]
-> 3. Project financial outcomes and recommend a strategy to [[Senior|senior]] management to achieve financial goals
-> 4. Describe how to compute the [[Life Insurance Company Taxation|taxable income]] of a life and [[Life Insurance Company|health insurance company]]
-> 5. Explain fair value accounting principles and describe [[IFRS|International Financial Reporting Standards]] ([[IFRS]])
-> 6. Construct basic [[Financial Statements|financial statements]] and associated actuarial entries for a life and [[Life Insurance Company|health insurance company]]
+> 1. Interpret insurer [[Financial Statements|financial statements]] from the viewpoint of various stakeholders
+> 2. Evaluate [[Key Financial Measures|key financial performance measures]] used by life and health insurers for both short and [[Long-Term Insurance Coverage|long-duration contracts]]
+> 3. Project financial outcomes and recommend a strategy to senior management to achieve financial goals
+> 4. Describe how to compute the [[Life Insurance Company Taxation|taxable income]] of a life and health insurance company
+> 5. Explain [[Fair Value|fair value]] accounting principles and describe [[IFRS|International Financial Reporting Standards]] ([[IFRS]])
+> 6. Construct basic [[Financial Statements|financial statements]] and associated actuarial entries for a life and health insurance company
 >
 > **Readings:**
 > - Group Insurance, Skwire, 8th Edition, 2021 (2a, 2d, 2e, 2f)
@@ -75,11 +75,12 @@ verification:
 > - GH201-101-25: Group and Health Reinsurance – A Primer for Actuaries (2c)
 
 > [!example]- Regulation & Taxation {15–25%}
-> The candidate will understand how to evaluate the impact of regulation and taxation on [[Insurer|insurance companies]] and [[Plan Sponsor|plan sponsors]] in Canada.
+> The candidate will understand how to evaluate the impact of regulation and taxation on insurance companies and [[Plan Sponsor|plan sponsors]] in Canada.
 >
-> 1. Describe the regulatory and [[Insurance Regulation|policy making process]] in Canada
-> 2. Describe the major applicable laws and [[Regulation|regulations]] and evaluate their impact
-> 3. Understand the impact of the taxation of both [[Insurer|insurance companies]] and the products they provide
+> 1. Describe the [[Insurance Regulation|regulatory and policy making process]] in Canada
+> 2. Describe the major applicable laws and regulations and evaluate their impact
+>    - *Key concepts:* [[Coordination of Benefits]]
+> 3. Understand the impact of the [[Life Insurance Company Taxation|taxation]] of both insurance companies and the products they provide
 >
 > **Readings:**
 > - Canadian Insurance Taxation, Swales, et. al., 4th Edition, 2015 (3c)
@@ -108,10 +109,11 @@ verification:
 > - GH201-648-25: Canadian Life and Health Insurance Industry Agreement to Protect Canadians’ Drug Coverage (3b)
 
 > [!example]- Government Programs {20–30%}
-> The candidate will understand how to describe and evaluate government programs providing health and [[Social Insurance|disability benefits]] in Canada.
+> The candidate will understand how to describe and evaluate government programs providing health and disability benefits in Canada.
 >
-> 1. Describe [[Underwriting|eligibility requirements]] for social programs in Canada and the benefits provided
-> 2. Describe how [[Group Health Insurance|private group insurance plans]] work within the framework of social programs in Canada
+> 1. Describe eligibility requirements for [[Social Insurance|social programs]] in Canada and the benefits provided
+>    - *Key concepts:* [[Employment Insurance]] · [[Canada Pension Plan]] · [[Provincial Health Plan]]
+> 2. Describe how [[Group Health Insurance|private group insurance plans]] work within the framework of [[Social Insurance|social programs]] in Canada
 >
 > **Readings:**
 > - Morneau Shepell Handbook of Canadian Pension Benefit Plans, 17th Edition, 2020 (4a, 4b)
@@ -151,9 +153,9 @@ verification:
 > [!example]- Flow of Funds {5–15%}
 > The candidate will understand how to describe the flow of funds in the [[Health Care System|health care system]] and the role of providers in the system.
 >
-> 1. Establish a framework of how [[Health Care System|funds flow]] through the [[Health Care System|health care system]]
-> 2. Describe the role physicians play and their influence on the flow of [[Fund|funds]]
-> 3. Describe the [[Health Care System|market power]] of hospitals and how [[Health Care System|provider systems]] compete for patients, physicians, and contracts
+> 1. Establish a framework of how funds flow through the [[Health Care System|health care system]]
+> 2. Describe the role physicians play and their influence on the flow of funds
+> 3. Describe the [[Health Care System|market power]] of hospitals and how provider systems compete for patients, physicians, and contracts
 > 4. Compare the flow of funds in the US and [[Health Care Insurance|Canadian health care systems]] and evaluate the value of different systems
 >
 > **Readings:**

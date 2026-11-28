@@ -31,14 +31,14 @@ verification:
 >
 > **The Candidate will be able to describe, develop, apply, and evaluate:**
 >
-> 1. Models and their outputs for [[Insurance Policy|insurance products]] including those with [[Complex Component|complex components]] such as:
+> 1. Models and their outputs for insurance products including those with complex components such as:
 >    - [[Dynamic Policyholder Behavior|dynamic policyholder]] assumptions
->    - multi-states
+>    - [[Multi-State Model|multi-states]]
 >    - [[Equity-Linked Insurance|equity-linked guarantees]]
 >    - [[Indexed Annuity|index-linked credits]]
-> 2. Nested models and their [[Output|outputs]]
+> 2. [[Nested Stochastic Model|Nested models]] and their outputs
 > 3. [[Model Validation|Model validation]] techniques
-> 4. Model efficiency [[Technique|techniques]]
+> 4. [[Model Efficiency Technique|Model efficiency techniques]]
 >
 > **Readings:**
 > - Video: Model Risk, SOA, 2024 (1a)
@@ -60,14 +60,14 @@ verification:
 >     - Chapters 1-3, 6
 
 > [!example]- Other types of Models for Financial Business {30–45%}
-> The candidate will understand, apply, and evaluate other types of models for various types of [[Financial Business|financial business]]. The candidate will demonstrate an understanding of underlying methodologies: their strengths, limitations, and applications.
+> The candidate will understand, apply, and evaluate other types of models for various types of financial business. The candidate will demonstrate an understanding of underlying methodologies: their strengths, limitations, and applications.
 >
 > 1. Describe, apply, and assess types of models such as the following and evaluate the appropriateness of their usage:
 >    - [[Economic Scenario Generator|Economic Scenario Generators]] (ESGs)
 >    - [[Market Risk]] Models
 >    - Other statistical models
 > 2. Describe, apply, and evaluate [[Model Validation|model validation]] techniques
-> 3. Describe, apply, and evaluate model efficiency [[Technique|techniques]]
+> 3. Describe, apply, and evaluate [[Model Efficiency Technique|model efficiency techniques]]
 >
 > **Readings:**
 > - Video: Model Risk, SOA, 2024 (2a)
@@ -96,14 +96,14 @@ verification:
 > [!example]- Model Governance {15–25%}
 > The candidate will understand and be able to apply appropriate [[Model Governance|model governance]] to assess and address issues common to the development and management of models.
 >
-> 1. Describe and apply model [[Model Governance|governance best practices]] such as:
+> 1. Describe and apply [[Model Governance|model governance]] best practices such as:
 >    - Determining fit for purpose
 >    - Model design and development
->    - Model [[Risk Management|risk management]]
+>    - [[Model Risk|Model risk]] management
 >    - [[Model Validation|Model validation]]
 >    - Model maintenance and change management
->    - Model and model [[Model Governance|governance documentation]] and disclosures
-> 2. Describe, compare and evaluate [[Model Governance|organizational structures]] for [[Model Governance|model governance]], including controls, roles, and responsibilities
+>    - Model and [[Model Governance|model governance]] documentation and disclosures
+> 2. Describe, compare and evaluate organizational structures for [[Model Governance|model governance]], including controls, roles, and responsibilities
 >
 > **Readings:**
 > - ASOP 56: Modeling, Dec 2019, pp. 1-9 (3a)

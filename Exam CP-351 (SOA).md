@@ -32,7 +32,7 @@ verification:
 > 1. Explain the principles of [[Asset-Liability Management|Asset Liability Management]]
 > 2. Understand the lessons learned from [[ALM Failure|ALM failures]]
 > 3. Demonstrate an understanding of various [[ALM Risk|ALM risks]]
-> 4. Describe how different [[Pension|pension]] and [[Embedded Option|insurance contracts generate embedded options]]
+> 4. Describe how different pension and insurance contracts generate [[Embedded Option|embedded options]]
 >
 > **Readings:**
 > - CP351-100-26: IAA Risk Book - Asset Liability Management (1a)
@@ -53,11 +53,11 @@ verification:
 > - CP351-106-25: Liability Driven Investment Explained Chapters 1-2 (1d)
 
 > [!example]- Measuring Risks from Assets and Liabilities {25–45%}
-> The candidate will understand how to measure [[Risk|risks]] from assets and liabilities.
+> The candidate will understand how to measure risks from assets and liabilities.
 >
-> 1. Demonstrate an understanding of various [[Risk Identification|risk identification tools]]
-> 2. Evaluate a company’s or a [[Portfolio's Exposure|portfolio’s exposures]] to various [[Risk|risks]]
-> 3. Understand measures of [[Regulatory Capital|regulatory capital adequacy]] for [[Life Insurance Company|life insurance companies]] in various jurisdictions
+> 1. Demonstrate an understanding of various [[Risk Identification|risk identification]] tools
+> 2. Evaluate a company’s or a portfolio’s exposures to various risks
+> 3. Understand measures of [[Regulatory Capital|regulatory capital]] adequacy for life insurance companies in various jurisdictions
 > 4. Evaluate the difficulties of investing for [[Long-Tail Liability|long-tail liabilities]] (i.e. beyond 30 years) such as [[Inflation|inflation]] and [[Longevity Risk|longevity]]
 >
 > **Readings:**
@@ -81,10 +81,10 @@ verification:
 > [!example]- Tools and Strategies to Manage ALM Risks {40–60%}
 > The candidate will understand tools and strategies to manage [[ALM Risk|ALM risks]].
 >
-> 1. Develop and critique [[Asset Allocation|asset allocation strategies]] appropriate to underlying [[Asset-Liability Management|liability profiles]] such as [[Pension Plan|pension plans]] and [[Long-Tail Liability|long-tail insurance liabilities]]
-> 2. Demonstrate an understanding of and apply tools and techniques for measuring and managing [[Interest Rate Risk|interest rate risk]] in an [[Asset-Liability Management|ALM context]]
-> 3. Apply [[Stress Testing|stress testing]] and scenario analysis to assess [[Stress Testing|extreme ALM events]]
-> 4. Understand and evaluate model and [[Parameter Risk|parameter risks]]
+> 1. Develop and critique [[Asset Allocation|asset allocation strategies]] appropriate to underlying liability profiles such as [[Pension Plan|pension plans]] and [[Long-Tail Liability|long-tail insurance liabilities]]
+> 2. Demonstrate an understanding of and apply tools and techniques for measuring and managing [[Interest Rate Risk|interest rate risk]] in an ALM context
+> 3. Apply [[Stress Testing|stress testing]] and [[Scenario Analysis|scenario analysis]] to assess extreme ALM events
+> 4. Understand and evaluate [[Model Risk|model]] and [[Parameter Risk|parameter risks]]
 > 5. Explain and implement techniques used to mitigate [[Market Risk|market risks]]
 > 6. Understand [[Interest Rate Derivative|interest rate derivatives]] and use them to mitigate [[Interest Rate Risk|interest rate risk]]
 > 7. Explain different methods available for [[Risk Transfer|transferring risk]]

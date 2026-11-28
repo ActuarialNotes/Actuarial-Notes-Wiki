@@ -141,7 +141,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `/search?tab=questions&concept=…` is still what a new tab gets): the reader ticks the ones to
   practise, or steps a count (3 to start, `PRACTICE_DEFAULT`) drawn at random (`practiceCount` / `drawIds` / `pickedIds` in `lib/oneSearch.ts`). **An exam's title is text too and opens no menu**: the exam page
   (`pages/wiki/WikiExam.tsx`) prints the syllabus bar in its header, starts a quiz from an
-  opened objective's **Practice <objective>**, and keeps Fact Check as a row at its foot. A
+  opened objective's **Practice**, and keeps Fact Check as a row at its foot. A
   surface adds only rows about *itself* (a card's Study and Remove) through `leading` /
   `trailing`. The menu always portals to the body and is placed by `lib/menuPlacement.ts`, so
   no host's stacking context or viewport edge can clip it.
@@ -468,7 +468,7 @@ before touching that area**:
   — the page's markdown read into objectives, their lines and each line's concepts as pills, a
   concept once per objective under the first line that names it, the set `parseExamSyllabus`
   counts (`examPage.test.ts` holds every exam page to it) — with `components/learn/ObjectiveCard.tsx`
-  (one open at a time, ending in **Practice <objective>**), the labelled **Official syllabus**
+  (one open at a time, ending in **Practice**), the labelled **Official syllabus**
   and **Dates and fees** buttons (the sitting picker is in that panel), and foot rows for
   Readings (the Source Material shelf), the page's notes and Fact Check. **A pill opens the
   concept in the concept popup**, over the exam page, never by navigating; the open concept's
@@ -634,6 +634,13 @@ before touching that area**:
   earlier in-browser deploy on the reader's own API key was removed as a security risk. All of
   `lib/workflow*.ts` is pure and tested; the flows are `e2e/workflow.spec.ts`. Read before touching
   anything named `workflow*` or `Workflow`.
+- `docs/workflows-redesign.md` — **the Workflows redesign's build plan** (roadmap A13, decided
+  2026-11-28, nothing built yet): the board is replaced by a numbered list of steps in run
+  order, a value is connected from the input that needs it, a new step fills itself in, the
+  only marks are Default and Missing, concepts and documents sit on a step, and a custom
+  formula is a tool (`general.formula`). It holds the maintainer's decisions (W1 to W7), the
+  words to use, the new `Workflow` shape, and five phases. Until a phase lands,
+  `docs/workflows.md` is still what the code does. Read both before touching Workflows.
 - `docs/quiz-battle.md` — **Quiz Battle** (`/battle`, a row on Games — `/games`, opened from the
   Quiz tab's Games row): two
   players racing through the same questions, on one screen under **buzzer** rules (first to

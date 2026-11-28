@@ -1,4 +1,4 @@
-// "Practice" and "Practice <objective>" (docs/redesign-spec.md §7). A
+// "Practice" at a concept and at an opened objective (docs/redesign-spec.md §7). A
 // concept's Practice (a concept page's foot, the reader's foot, a flashcard, a
 // tool) opens the one search on the concept's questions, where the reader
 // picks the questions or how many to draw. An opened objective's starts one

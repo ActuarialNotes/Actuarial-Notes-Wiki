@@ -289,7 +289,7 @@ export default function WikiExam() {
     if (!available) return null
     return (
       <PracticeButton to={objectivePracticeUrl(bankLabel, concepts, available, practiceSettings())}>
-        Practice {openObjective.name}
+        Practice
       </PracticeButton>
     )
   }, [openObjective, bankLabel, questions])

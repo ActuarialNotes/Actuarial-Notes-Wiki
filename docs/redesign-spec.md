@@ -369,7 +369,7 @@ parsers are untouched.
   a concept in today's session has an outline in the text colour. A pill opens the concept.
   This replaces the paragraph of underlined links, and the weight bar under each objective
   row that read as progress.
-- An opened objective ends in the page's filled button, **Practice <objective>**.
+- An opened objective ends in the page's filled button, **Practice** (the objective's name is on the card above it, and too long to fit beside it on a phone).
 - Rows at the foot: Readings (the Source Material shelf), Exam format, What you should know
   first.
 

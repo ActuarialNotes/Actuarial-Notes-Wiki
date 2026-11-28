@@ -63,6 +63,7 @@ import {
 } from '@/lib/workflow'
 import type { Cell } from '@/lib/workflowGrid'
 import { cn } from '@/lib/utils'
+import { isSyllabusPage } from '@/lib/wikiParser'
 
 const HEAD = {
   title: 'Workflows | Actuarial Notes',
@@ -94,7 +95,7 @@ function useNotes(): Notes | null {
     void Promise.all([import('virtual:wiki-content'), import('@/lib/coworkContent')]).then(([{ default: bundle }]) => {
       installWikiBundle(bundle)
       const pages = new Map(bundle.index.filter(i => i.category === 'concept').map(i => [i.name.toLowerCase(), i.name] as const))
-      const examPages = Object.fromEntries(Object.entries(bundle.files).filter(([path]) => /^Exam\b[^/]*\.md$/i.test(path)))
+      const examPages = Object.fromEntries(Object.entries(bundle.files).filter(([path]) => isSyllabusPage(path) && path.endsWith('.md')))
       const shelves: ConceptShelf[] = []
       for (const topic of craftTopics(examPages, name => pages.get(name.toLowerCase()))) {
         const name = examDisplayName(topic.examPage).replace(/-\d+$/, '')

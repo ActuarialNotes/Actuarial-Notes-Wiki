@@ -249,7 +249,7 @@ def stage_of(exam: dict | None) -> float:
 
 
 def guide_pages(only: str | None) -> list[str]:
-    pages = sorted(n for n in os.listdir(ROOT) if n.startswith("Exam ") and n.endswith(".md"))
+    pages = sorted(n for n in os.listdir(ROOT) if n.endswith(".md") and vault_links.is_syllabus_page(n))
     for dirpath, dirnames, files in os.walk(os.path.join(ROOT, "Guides")):
         dirnames.sort()
         pages += sorted(os.path.relpath(os.path.join(dirpath, f), ROOT) for f in files if f.endswith(".md"))

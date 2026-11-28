@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:293efc64708b2cb8cdf9d8b80a48e7407eb86426eb417577e503ce1d703ca88b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Exam Database 2026-03-30.csv
+---
+
 Organization,Certification Track,Exam,Exam Name,Format,Exam Date Start,Exam Date End,Registration Deadline ,Year
 CAS,ACAS,MAS-I,Modern Actuarial Statistics I,CBT,28-Jan-26,03-Feb-26,08-Jan-26,2026
 CAS,ACAS,MAS-II,Modern Actuarial Statistics II,CBT,28-Jan-26,03-Feb-26,08-Jan-26,2026

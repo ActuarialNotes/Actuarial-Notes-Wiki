@@ -7,11 +7,11 @@ date: "2023"
 Type: "Course"
 Available from: "[web.theinstitutes.org](https://web.theinstitutes.org/casualty-actuarial-society)"
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c75005fb6bd09a050c98cb2606e141a6e76fc809002cda6f5b278f76be38811b
+  content_hash: sha256:fa387b097a106eaec8178b1b9162ba770ec49574e0a22f748a0e3eaa677cd9cc
   sources:
     - "The Institutes, CAS DISC IA – Insurance Accounting, Coverage Analysis, Insurance Law, and Insurance Regulation Course Syllabus (© 2023), PDF pp.1-4, sha256:e9ce8e88d95d49d9154b6aac841f04fec43c68392171d59ca1fca10b058dd50b — https://www.casact.org/sites/default/files/2022-12/DISC_IA.pdf"
     - "CAS, CAS Data and Insurance Series Courses page, copy fetched 2026-10-10 (browser user agent; the cache fetcher got HTTP 504): 'Candidates taking the virtual online courses will have 100 minutes to complete 75 application-based multiple-choice questions'; Study Materials: 'Introduction to Data and Analytics (New!)', 'Risk Management and Insurance Operations (Previously Online Course 1)', 'Insurance Accounting, Coverage Analysis, Insurance Law, and Insurance Regulation (Previously Online Course 2)', each linking its 2022-12 syllabus PDF; 'Each course itself contains learning objectives and all the educational material to meet these objectives and successfully complete the exam. The course fee includes one attempt at the exam.'; Textbook 'identical to the online course', Review Notes 'a condensed version of the textbook', Course Guide 'sample questions and answers', Flashcards — 'supplemental ... but are not required'; 'Register for CAS DISCs' links https://web.theinstitutes.org/casualty-actuarial-society, sha256:da8a31d8a4e331bb240d5924a56b3eb1f037469fc043f20151abbe63020ae947 — https://www.casact.org/exams-admissions/exams/acas-exams/cas-data-and-insurance-series-courses"
@@ -22,10 +22,10 @@ verification:
 ---
 ![[Insurance Accounting, Coverage Analysis, Insurance Law, and Insurance Regulation (The Institutes - 2023) - Cover.svg]]
 
-The Institutes' online course for **CAS DISC IA**, and the only source material the [[Exam DISC-IA (CAS)|DISC IA]] syllabus names: the course contains the learning objectives and all the material needed to meet them, and ends in the exam. The printed textbook has the same content; review notes, a course guide of sample questions and answers, and flashcards are optional extras.
+The Institutes' online course for **CAS DISC IA**, and the only source material the [[DISC-IA (CAS)|DISC IA]] syllabus names: the course contains the learning objectives and all the material needed to meet them, and ends in the exam. The printed textbook has the same content; review notes, a course guide of sample questions and answers, and flashcards are optional extras.
 
 > [!info] On the syllabus
-> - [[Exam DISC-IA (CAS)|DISC IA]] — topics 1–16, the whole course, which the CAS says "contains learning objectives and all the educational material to meet these objectives".
+> - [[DISC-IA (CAS)|DISC IA]] — topics 1–16, the whole course, which the CAS says "contains learning objectives and all the educational material to meet these objectives".
 
 ## 1 Introductory Insurance Accounting
 

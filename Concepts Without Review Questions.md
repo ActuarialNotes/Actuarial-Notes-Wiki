@@ -9,21 +9,21 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 | Exam | Bank (questions served) | Concepts covered | % | Objectives with no questions |
 |---|---|---|---|---|
-| [[Exam VEE-MS (SOA)]] | none | 0 / 17 | 0% | 1 / 1 |
-| [[Exam VEE-ECON (SOA)]] | none | 0 / 2 | 0% | 1 / 1 |
-| [[Exam VEE-AF (SOA)]] | none | 0 / 9 | 0% | 2 / 2 |
+| [[VEE-MS (SOA)]] | none | 0 / 17 | 0% | 1 / 1 |
+| [[VEE-ECON (SOA)]] | none | 0 / 2 | 0% | 1 / 1 |
+| [[VEE-AF (SOA)]] | none | 0 / 9 | 0% | 2 / 2 |
 | [[Exam P-1 (SOA)]] | `exam-p` (716) | 71 / 72 | 99% | 0 / 3 |
 | [[Exam FM-2 (SOA)]] | `exam-fm` (459) | 91 / 91 | 100% | 0 / 5 |
-| [[Exam PAF (SOA)]] | none | 0 / 2 | 0% | 2 / 2 |
+| [[PAF (SOA)]] | none | 0 / 2 | 0% | 2 / 2 |
 | [[Exam FAM (SOA)]] | `exam-fam` (274) | 84 / 86 | 98% | 0 / 10 |
 | [[Exam SRM (SOA)]] | `exam-srm` (77) | 41 / 41 | 100% | 0 / 5 |
-| [[Exam ASF (SOA)]] | none | 0 / 3 | 0% | 2 / 2 |
+| [[ASF (SOA)]] | none | 0 / 3 | 0% | 2 / 2 |
 | [[Exam PA (SOA)]] | none | 0 / 27 | 0% | 5 / 5 |
 | [[Exam ALTAM (SOA)]] | `exam-altam` (94) | 62 / 64 | 97% | 0 / 7 |
 | [[Exam ASTAM (SOA)]] | `exam-astam` (62) | 56 / 58 | 97% | 0 / 6 |
-| [[Exam ATPA (SOA)]] | none | 0 / 31 | 0% | 4 / 4 |
-| [[Exam FAP (SOA)]] | none | 0 / 13 | 0% | 4 / 4 |
-| [[Exam APC (SOA)]] | none | 0 / 1 | 0% | 2 / 2 |
+| [[ATPA (SOA)]] | none | 0 / 31 | 0% | 4 / 4 |
+| [[FAP (SOA)]] | none | 0 / 13 | 0% | 4 / 4 |
+| [[APC (SOA)]] | none | 0 / 1 | 0% | 2 / 2 |
 | [[Exam CFE-101 (SOA)]] | none | 0 / 31 | 0% | 3 / 3 |
 | [[Exam CFE-201 (SOA)]] | none | 0 / 14 | 0% | 4 / 4 |
 | [[Exam CP-311 (SOA)]] | none | 0 / 13 | 0% | 4 / 4 |
@@ -47,48 +47,48 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 | [[Exam RET-101 (SOA)]] | none | 0 / 30 | 0% | 4 / 4 |
 | [[Exam RET-201 (SOA)]] | none | 0 / 23 | 0% | 5 / 5 |
 | [[Exam RET-301 (SOA)]] | none | 0 / 15 | 0% | 4 / 4 |
-| [[Exam DMAC (SOA)]] | none | 0 / 2 | 0% | 5 / 5 |
-| [[Exam FAC (SOA)]] | none | 0 / 0 | — | 0 / 0 |
+| [[DMAC (SOA)]] | none | 0 / 2 | 0% | 5 / 5 |
+| [[FAC (SOA)]] | none | 0 / 0 | — | 0 / 0 |
 | [[Exam MAS-I (CAS)]] | `exam-mas-i` (281) | 178 / 178 | 100% | 0 / 3 |
 | [[Exam MAS-II (CAS)]] | `exam-mas-ii` (141) | 100 / 102 | 98% | 0 / 4 |
-| [[Exam DISC-DA (CAS)]] | `exam-disc-da` (70) | 42 / 42 | 100% | 0 / 10 |
-| [[Exam DISC-RM (CAS)]] | `exam-disc-rm` (144) | 65 / 65 | 100% | 0 / 15 |
-| [[Exam DISC-IA (CAS)]] | `exam-disc-ia` (221) | 97 / 97 | 100% | 0 / 16 |
+| [[DISC-DA (CAS)]] | `exam-disc-da` (70) | 42 / 42 | 100% | 0 / 10 |
+| [[DISC-RM (CAS)]] | `exam-disc-rm` (144) | 65 / 65 | 100% | 0 / 15 |
+| [[DISC-IA (CAS)]] | `exam-disc-ia` (221) | 97 / 97 | 100% | 0 / 16 |
 | [[Exam 5 (CAS)]] | `exam-5` (357) | 137 / 139 | 99% | 0 / 2 |
 | [[Exam PCPA (CAS)]] | none | 0 / 30 | 0% | 3 / 3 |
 | [[Exam 6C (CAS)]] | `exam-6c` (343) | 159 / 159 | 100% | 0 / 3 |
 | [[Exam 6U (CAS)]] | none | 0 / 80 | 0% | 4 / 4 |
 | [[Exam 6I (CAS)]] | none | 0 / 32 | 0% | 5 / 5 |
 | [[Exam 6T (CAS)]] | none | 0 / 3 | 0% | 2 / 2 |
-| [[Exam COP (CAS)]] | none | 0 / 2 | 0% | 2 / 2 |
+| [[COP (CAS)]] | none | 0 / 2 | 0% | 2 / 2 |
 | [[Exam 7 (CAS)]] | `exam-7` (126) | 26 / 29 | 90% | 0 / 1 |
 | [[Exam 8 (CAS)]] | `exam-8` (143) | 39 / 39 | 100% | 0 / 2 |
 | [[Exam 9 (CAS)]] | `exam-9` (131) | 66 / 66 | 100% | 0 / 4 |
-| [[Exam ACIA-M1 (CIA)]] | none | 0 / 17 | 0% | 3 / 3 |
-| [[Exam ACIA-M2 (CIA)]] | none | 0 / 16 | 0% | 2 / 2 |
+| [[ACIA-M1 (CIA)]] | none | 0 / 17 | 0% | 3 / 3 |
+| [[ACIA-M2 (CIA)]] | none | 0 / 16 | 0% | 2 / 2 |
 | [[Exam ACIA-CAPSTONE (CIA)]] | none | 0 / 242 | 0% | 5 / 5 |
-| [[Exam PC-M1 (CIA)]] | none | 0 / 37 | 0% | 19 / 19 |
-| [[Exam PC-M2 (CIA)]] | none | 0 / 17 | 0% | 14 / 14 |
+| [[PC-M1 (CIA)]] | none | 0 / 37 | 0% | 19 / 19 |
+| [[PC-M2 (CIA)]] | none | 0 / 17 | 0% | 14 / 14 |
 | [[Exam F1PC (CIA)]] | none | 0 / 38 | 0% | 9 / 9 |
 | [[Exam F2PC (CIA)]] | none | 0 / 53 | 0% | 6 / 6 |
 | [[Exam F3PC (CIA)]] | none | 0 / 37 | 0% | 7 / 7 |
-| [[Exam ILA-M1 (CIA)]] | none | 0 / 40 | 0% | 10 / 10 |
-| [[Exam ILA-M2 (CIA)]] | none | 0 / 29 | 0% | 6 / 6 |
+| [[ILA-M1 (CIA)]] | none | 0 / 40 | 0% | 10 / 10 |
+| [[ILA-M2 (CIA)]] | none | 0 / 29 | 0% | 6 / 6 |
 | [[Exam F1ILA (CIA)]] | none | 0 / 39 | 0% | 7 / 7 |
 | [[Exam F2ILA (CIA)]] | none | 0 / 30 | 0% | 6 / 6 |
 | [[Exam F3ILA (CIA)]] | none | 0 / 49 | 0% | 8 / 8 |
-| [[Exam GB-M1 (CIA)]] | none | 0 / 31 | 0% | 8 / 8 |
-| [[Exam GB-M2 (CIA)]] | none | 0 / 33 | 0% | 7 / 7 |
+| [[GB-M1 (CIA)]] | none | 0 / 31 | 0% | 8 / 8 |
+| [[GB-M2 (CIA)]] | none | 0 / 33 | 0% | 7 / 7 |
 | [[Exam F1GB (CIA)]] | none | 0 / 21 | 0% | 8 / 8 |
 | [[Exam F2GB (CIA)]] | none | 0 / 19 | 0% | 7 / 7 |
 | [[Exam F3GB (CIA)]] | none | 0 / 30 | 0% | 7 / 7 |
-| [[Exam RET-M1 (CIA)]] | none | 0 / 32 | 0% | 9 / 9 |
-| [[Exam RET-M2 (CIA)]] | none | 0 / 15 | 0% | 5 / 5 |
+| [[RET-M1 (CIA)]] | none | 0 / 32 | 0% | 9 / 9 |
+| [[RET-M2 (CIA)]] | none | 0 / 15 | 0% | 5 / 5 |
 | [[Exam F1RET (CIA)]] | none | 0 / 33 | 0% | 5 / 5 |
 | [[Exam F2RET (CIA)]] | none | 0 / 18 | 0% | 6 / 6 |
 | [[Exam F3RET (CIA)]] | none | 0 / 33 | 0% | 7 / 7 |
-| [[Exam FIE-M1 (CIA)]] | none | 0 / 46 | 0% | 11 / 11 |
-| [[Exam FIE-M2 (CIA)]] | none | 0 / 30 | 0% | 6 / 6 |
+| [[FIE-M1 (CIA)]] | none | 0 / 46 | 0% | 11 / 11 |
+| [[FIE-M2 (CIA)]] | none | 0 / 30 | 0% | 6 / 6 |
 | [[Exam F1FIE (CIA)]] | none | 0 / 43 | 0% | 7 / 7 |
 | [[Exam F2FIE (CIA)]] | none | 0 / 33 | 0% | 8 / 8 |
 | [[Exam F3FIE (CIA)]] | none | 0 / 36 | 0% | 7 / 7 |
@@ -99,7 +99,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ---
 
-## Exam VEE-MS (SOA)
+## VEE-MS (SOA)
 
 *No question bank yet — all 17 syllabus concepts are uncovered.*
 
@@ -125,7 +125,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Likelihood Ratio Test]]
 - [[Chi-Square Goodness-of-Fit Test]]
 
-## Exam VEE-ECON (SOA)
+## VEE-ECON (SOA)
 
 *No question bank yet — all 2 syllabus concepts are uncovered.*
 
@@ -136,7 +136,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Interest Rate]]
 - [[Inflation]]
 
-## Exam VEE-AF (SOA)
+## VEE-AF (SOA)
 
 *No question bank yet — all 9 syllabus concepts are uncovered.*
 
@@ -173,7 +173,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *Every syllabus concept has at least one question.*
 
-## Exam PAF (SOA)
+## PAF (SOA)
 
 *No question bank yet — all 2 syllabus concepts are uncovered.*
 
@@ -210,7 +210,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *Every syllabus concept has at least one question.*
 
-## Exam ASF (SOA)
+## ASF (SOA)
 
 *No question bank yet — all 3 syllabus concepts are uncovered.*
 
@@ -312,7 +312,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Reserve]] — tagged in another bank (8)
 - [[Short-Term Insurance Coverage]] — tagged in another bank (2)
 
-## Exam ATPA (SOA)
+## ATPA (SOA)
 
 *No question bank yet — all 31 syllabus concepts are uncovered.*
 
@@ -370,7 +370,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Actuarial Communication]]
 - [[Actuarial Standards of Practice]]
 
-## Exam FAP (SOA)
+## FAP (SOA)
 
 *No question bank yet — all 13 syllabus concepts are uncovered.*
 
@@ -411,7 +411,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk]]
 - [[Regulatory Reporting]]
 
-## Exam APC (SOA)
+## APC (SOA)
 
 *No question bank yet — all 1 syllabus concepts are uncovered.*
 
@@ -1798,7 +1798,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Executive Retirement Plan]]
 - [[Plan Sponsor]]
 
-## Exam DMAC (SOA)
+## DMAC (SOA)
 
 *No question bank yet — all 2 syllabus concepts are uncovered.*
 
@@ -1835,7 +1835,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 - [[Actuary]]
 
-## Exam FAC (SOA)
+## FAC (SOA)
 
 *No question bank yet — all 0 syllabus concepts are uncovered.*
 
@@ -1854,15 +1854,15 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Variance]] — tagged in another bank (86)
 - [[Expected Value]] — tagged in another bank (111)
 
-## Exam DISC-DA (CAS)
+## DISC-DA (CAS)
 
 *Every syllabus concept has at least one question.*
 
-## Exam DISC-RM (CAS)
+## DISC-RM (CAS)
 
 *Every syllabus concept has at least one question.*
 
-## Exam DISC-IA (CAS)
+## DISC-IA (CAS)
 
 *Every syllabus concept has at least one question.*
 
@@ -2129,7 +2129,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 - [[Insurance Regulation]]
 
-## Exam COP (CAS)
+## COP (CAS)
 
 *No question bank yet — all 2 syllabus concepts are uncovered.*
 
@@ -2165,7 +2165,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *Every syllabus concept has at least one question.*
 
-## Exam ACIA-M1 (CIA)
+## ACIA-M1 (CIA)
 
 *No question bank yet — all 17 syllabus concepts are uncovered.*
 
@@ -2203,7 +2203,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Actuarial Standards of Practice]]
 - [[Data Quality]]
 
-## Exam ACIA-M2 (CIA)
+## ACIA-M2 (CIA)
 
 *No question bank yet — all 16 syllabus concepts are uncovered.*
 
@@ -2538,7 +2538,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Data Issues]]
 - [[Actuarial Communication]]
 
-## Exam PC-M1 (CIA)
+## PC-M1 (CIA)
 
 *No question bank yet — all 37 syllabus concepts are uncovered.*
 
@@ -2686,7 +2686,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Actuarial Standards of Practice]]
 - [[Pension]]
 
-## Exam PC-M2 (CIA)
+## PC-M2 (CIA)
 
 *No question bank yet — all 17 syllabus concepts are uncovered.*
 
@@ -3075,7 +3075,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk Measure]]
 - [[Economic Capital]]
 
-## Exam ILA-M1 (CIA)
+## ILA-M1 (CIA)
 
 *No question bank yet — all 40 syllabus concepts are uncovered.*
 
@@ -3189,7 +3189,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Actuarial Standards of Practice]]
 - [[Pension]]
 
-## Exam ILA-M2 (CIA)
+## ILA-M2 (CIA)
 
 *No question bank yet — all 29 syllabus concepts are uncovered.*
 
@@ -3523,7 +3523,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Performance Measurement]]
 - [[Constraint]]
 
-## Exam GB-M1 (CIA)
+## GB-M1 (CIA)
 
 *No question bank yet — all 31 syllabus concepts are uncovered.*
 
@@ -3611,7 +3611,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Actuarial Standards of Practice]]
 - [[Pension]]
 
-## Exam GB-M2 (CIA)
+## GB-M2 (CIA)
 
 *No question bank yet — all 33 syllabus concepts are uncovered.*
 
@@ -3895,7 +3895,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk Margin]]
 - [[Rate of Return]]
 
-## Exam RET-M1 (CIA)
+## RET-M1 (CIA)
 
 *No question bank yet — all 32 syllabus concepts are uncovered.*
 
@@ -3992,7 +3992,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Actuarial Standards of Practice]]
 - [[Pension]]
 
-## Exam RET-M2 (CIA)
+## RET-M2 (CIA)
 
 *No question bank yet — all 15 syllabus concepts are uncovered.*
 
@@ -4245,7 +4245,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Group Health Insurance]]
 - [[Ancillary Benefit]]
 
-## Exam FIE-M1 (CIA)
+## FIE-M1 (CIA)
 
 *No question bank yet — all 46 syllabus concepts are uncovered.*
 
@@ -4368,7 +4368,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Actuarial Standards of Practice]]
 - [[Pension]]
 
-## Exam FIE-M2 (CIA)
+## FIE-M2 (CIA)
 
 *No question bank yet — all 30 syllabus concepts are uncovered.*
 

@@ -24,7 +24,7 @@ import os
 import re
 from dataclasses import dataclass, fields
 
-from vault_links import Vault, canonical_page, iter_links, link_basename, load_aliases
+from vault_links import Vault, canonical_page, is_syllabus_page, iter_links, link_basename, load_aliases
 
 from . import REPO_ROOT
 from .exams import ExamSpec
@@ -243,7 +243,7 @@ class ContentLoader:
         self.aliases = load_aliases()
         self.pages: dict[str, tuple[str, str]] = {}   # title → (rel path, kind)
         for rel in sorted(os.listdir(root)):
-            if rel.startswith("Exam ") and rel.endswith(".md"):
+            if rel.endswith(".md") and is_syllabus_page(rel):
                 self.pages[rel[:-3]] = (rel, "exam")
         for fn in sorted(os.listdir(os.path.join(root, "Concepts"))):
             if fn.endswith(".md"):

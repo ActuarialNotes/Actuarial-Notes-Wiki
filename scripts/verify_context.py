@@ -144,7 +144,7 @@ def exam_page_for(label: str) -> Path | None:
     """`Exam 5` → `Exam 5 (CAS).md`, matching on the `data-current` exam id."""
     wanted = label.strip().lower().removeprefix("exam").strip()
     best: Path | None = None
-    for page in sorted(REPO_ROOT.glob("Exam *.md")):
+    for page in V.syllabus_pages(REPO_ROOT):
         text = page.read_text(encoding="utf-8")
         meta = re.search(r'data-current="([^|"]+)\|', text)
         exam_id = meta.group(1).strip().lower() if meta else page.stem.lower()
@@ -193,7 +193,7 @@ def exams_citing(resource_rel: str) -> list[tuple[Path, str]]:
     """
     name = Path(resource_rel).stem
     hits: list[tuple[Path, str]] = []
-    for page in sorted(REPO_ROOT.glob("Exam *.md")):
+    for page in V.syllabus_pages(REPO_ROOT):
         for reading, assignment in source_material(page):
             if reading.split("/")[-1].strip() == name:
                 hits.append((page, assignment))

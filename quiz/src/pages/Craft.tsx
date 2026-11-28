@@ -57,6 +57,7 @@ import { filterQuestions } from '@/lib/parser'
 import { examDisplayName } from '@/lib/wikiRoutes'
 import { trackCraftCombined, trackCraftMedalWon, trackCraftTopicCompleted } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
+import { isSyllabusPage } from '@/lib/wikiParser'
 
 // The board reads concept pages — the graph is built from them, and the reader
 // it opens shows them — and must not depend on the network to do it: install
@@ -79,7 +80,7 @@ let topicsRead: CraftTopic[] | null = null
 /** Every topic the vault makes a board of, read once from the bundled exam pages. */
 function allTopics(): CraftTopic[] {
   if (!topicsRead) {
-    const examPages = Object.fromEntries(Object.entries(wikiBundle.files).filter(([path]) => /^Exam\b[^/]*\.md$/i.test(path)))
+    const examPages = Object.fromEntries(Object.entries(wikiBundle.files).filter(([path]) => isSyllabusPage(path) && path.endsWith('.md')))
     topicsRead = craftTopics(examPages, conceptPageName)
   }
   return topicsRead

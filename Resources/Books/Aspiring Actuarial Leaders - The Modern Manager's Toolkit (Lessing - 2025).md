@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bd01691ddbce223693c1abe70bf1e58e7e4e28f4a06e730fb1856d6dbb4274eb
+  content_hash: sha256:b3bf2a7de1d875fc9becfef298c7a0aaef3a59aa8d322cf216a4a565ec420d37
   sources: []
   open_findings: 0
   open_critical: 0
@@ -23,7 +23,7 @@ verification:
 A textbook for high-performing actuarial team members who are transitioning from technical roles to managerial positions. Its publisher says it aims to equip them with the skills to manage teams, projects and their professional development, and that it was produced to help readers build the skills they need to become confident and effective actuarial managers. Its author, a qualified actuary (FIAA) and credentialed coach, developed the Guardian Actuarial Leadership Program to help actuaries make that transition.
 
 > [!info] On the syllabus
-> - [[Exam DMAC (SOA)|Exam DMAC]] — on the DMAC module's book list; no chapters are assigned
+> - [[DMAC (SOA)|DMAC]] — on the DMAC module's book list; no chapters are assigned
 
 ## About the Author – Julia Lessing
 

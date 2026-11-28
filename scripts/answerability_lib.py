@@ -180,7 +180,7 @@ class Pages:
         self.paths: dict[str, str] = {}
         self.kind: dict[str, str] = {}
         for fn in sorted(os.listdir(self.root)):
-            if fn.startswith("Exam ") and fn.endswith(".md"):
+            if fn.endswith(".md") and VL.is_syllabus_page(fn):
                 self._add(fn[:-3], fn, "exam")
         for folder, kind in (("Concepts", "concept"), ("Guides", "guide"),
                              (f"Guides/{self.exam_title}", "guide")):

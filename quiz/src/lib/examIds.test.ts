@@ -12,6 +12,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { EXAM_ID_TO_LABEL, EXAM_LABEL_TO_ID, RESETTABLE_EXAMS, bankLabelFor, labelsForExamId, questionExamLabel } from './examIds'
 import { parseExamMetadata, wikiExamIdToProgressKey } from './wikiParser'
+import { isSyllabusPage } from './wikiParser'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const QUESTIONS_DIR = path.join(REPO_ROOT, 'questions')
@@ -75,7 +76,7 @@ describe('EXAM_LABEL_TO_ID', () => {
 // "No quizzes finished yet today". `questionExamLabel` is the one bridge.
 describe('questionExamLabel', () => {
   const examPages = readdirSync(REPO_ROOT)
-    .filter(f => /^Exam .+\.md$/.test(f))
+    .filter(f => isSyllabusPage(f))
     .map(f => ({ file: f, meta: parseExamMetadata(readFileSync(path.join(REPO_ROOT, f), 'utf-8')) }))
     .filter((e): e is { file: string; meta: NonNullable<ReturnType<typeof parseExamMetadata>> } => e.meta !== null)
 

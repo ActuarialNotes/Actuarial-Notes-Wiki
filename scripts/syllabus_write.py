@@ -86,7 +86,7 @@ def exam_identity(data: dict) -> dict:
 
 
 def page_name(data: dict) -> str:
-    return f"Exam {exam_identity(data)['exam_id']} ({data.get('body', 'SOA')}).md"
+    return vl.syllabus_page_file(exam_identity(data)["exam_id"], data.get("body", "SOA"))
 
 
 def clean_name(text: str) -> str:

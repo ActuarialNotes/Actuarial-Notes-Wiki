@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6f8deaeb25259ea794d77d36eefe5c01001503d1d8c9ad18b742c7ec0e7310ea
+  content_hash: sha256:fd82bcd1d8b30f916b02fab088bdac00eea435c879798fbc6f293d4b95677bf5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,8 +27,8 @@ This document outlines the finance, investments and enterprise risk management (
 > - [[Exam F2FIE (CIA)|Exam F2FIE]] — Exam F2FIE: Valuation and Financial Considerations (pp. 8–11)
 > - [[Exam F3BNK (CIA)|Exam F3BNK]] — Exam F3BNK: Banking Applications (pp. 15–18)
 > - [[Exam F3FIE (CIA)|Exam F3FIE]] — Exam F3FIE: Risk Management (pp. 12–14)
-> - [[Exam FIE-M1 (CIA)|FIE Module 1]] — FIE Module 1: Actuarial work, insurance, and investments applications (pp. 20–24)
-> - [[Exam FIE-M2 (CIA)|FIE Module 2]] — FIE Module 2: Professional considerations in the investment environment (pp. 25–27)
+> - [[FIE-M1 (CIA)|FIE Module 1]] — FIE Module 1: Actuarial work, insurance, and investments applications (pp. 20–24)
+> - [[FIE-M2 (CIA)|FIE Module 2]] — FIE Module 2: Professional considerations in the investment environment (pp. 25–27)
 
 ## Fellow exams syllabuses
 - FCIA exams syllabuses overview

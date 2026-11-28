@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ee8c5ac203572c625bdcc28c00a0f8f2af2aef72b55d23ca431fc5b9a447fb99
+  content_hash: sha256:7cd00b3fd4797b9274279594c1dd0dd4114b9efa4a8c7d80d84ede9696728d3a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,8 +26,8 @@ This document outlines the property and casualty (PC)-track exams and modules sy
 > - [[Exam F1PC (CIA)|Exam F1PC]] — Exam F1PC: Pricing (pp. 5–8)
 > - [[Exam F2PC (CIA)|Exam F2PC]] — Exam F2PC: Estimating Unpaid Claims and Financial Reporting under IFRS 17 - Insurance Contracts (pp. 9–12)
 > - [[Exam F3PC (CIA)|Exam F3PC]] — Exam F3PC: ERM, Economic Capital Modelling, and Stress and Scenario Testing (pp. 13–16)
-> - [[Exam PC-M1 (CIA)|PC Module 1]] — PC Module 1: Principles and practice of insurance and Canadian automobile insurance (pp. 18–24)
-> - [[Exam PC-M2 (CIA)|PC Module 2]] — PC Module 2: Insurance on property and insurance against liability (pp. 25–28)
+> - [[PC-M1 (CIA)|PC Module 1]] — PC Module 1: Principles and practice of insurance and Canadian automobile insurance (pp. 18–24)
+> - [[PC-M2 (CIA)|PC Module 2]] — PC Module 2: Insurance on property and insurance against liability (pp. 25–28)
 
 ## Fellow exams syllabuses
 - FCIA exams syllabuses overview

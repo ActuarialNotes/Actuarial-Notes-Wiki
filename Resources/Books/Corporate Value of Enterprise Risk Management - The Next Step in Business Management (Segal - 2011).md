@@ -11,7 +11,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:97c8fbe1cead39a379b1cd0ac551f20aa1539e388b5c093f69ea94e7bc54e0b8
+  content_hash: sha256:a63492cf0bc1a351f121d130cd02d806ea1f9ef1da609806723958a29f199ca6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -22,7 +22,7 @@ verification:
 A book synthesizing enterprise risk management (ERM) and value-based management, presenting ERM as a strategic business management approach. Its publisher calls it the first book to introduce this emerging approach, says it clarifies ERM as an approach that enhances strategic planning and other decision-making processes, and describes it as a practical guide for corporate Chief Risk Officers (CROs) and other business professionals seeking to implement ERM to protect and increase shareholder value.
 
 > [!info] On the syllabus
-> - [[Exam FAP (SOA)|Exam FAP]] — on the FAP course's book list; no chapters are assigned
+> - [[FAP (SOA)|FAP]] — on the FAP course's book list; no chapters are assigned
 
 ## Foreword
 

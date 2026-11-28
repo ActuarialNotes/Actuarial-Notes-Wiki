@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:64cc748c2d22eebb251d5f1e85ef8dd797319cc57a52d262271fa07abfb9effc
+  content_hash: sha256:57921c69ae7b286f12df120a11f61cef136ee9fd42d489a546a9e51db8d53612
   sources: []
   open_findings: 0
   open_critical: 0
@@ -23,7 +23,7 @@ verification:
 A curated collection of readings designed to support and complement the Society of Actuaries' Fundamentals of Actuarial Practice e-learning course modules and help candidates prepare for its assessment. Its opening note says that, unlike a traditional textbook, it does not follow a linear narrative: each article, excerpt or transcript is meant to be read as the modules prompt, reading by reading. The readings are drawn from excerpts of published books, articles, pieces written specifically for the modules and transcripts from conferences or meetings, and are grouped by the course's modules.
 
 > [!info] On the syllabus
-> - [[Exam FAP (SOA)|Exam FAP]] — on the FAP course's book list; no chapters are assigned
+> - [[FAP (SOA)|FAP]] — on the FAP course's book list; no chapters are assigned
 
 ## About e-Learning Module Readings
 - A Note on the Readings

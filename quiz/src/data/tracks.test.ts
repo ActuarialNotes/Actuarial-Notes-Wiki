@@ -17,6 +17,7 @@ import { fileURLToPath } from 'url'
 import { TRACKS, EXAM_ID_TO_TRACK_NAME } from './tracks'
 import { parseExamMetadata, wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { isExamInDevelopment } from '@/lib/examStatus'
+import { isSyllabusPage } from '../lib/wikiParser'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -24,7 +25,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 function syllabusExamKeys(): Set<string> {
   const keys = new Set<string>()
   for (const file of readdirSync(REPO_ROOT)) {
-    if (!/^Exam .+\.md$/.test(file)) continue
+    if (!isSyllabusPage(file)) continue
     const meta = parseExamMetadata(readFileSync(path.join(REPO_ROOT, file), 'utf-8'))
     if (meta) keys.add(wikiExamIdToProgressKey(meta.examId))
   }

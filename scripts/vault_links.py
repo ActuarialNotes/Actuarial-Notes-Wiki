@@ -107,6 +107,31 @@ def href_to_entry_ref(href: str) -> tuple[str, str] | None:
     return path_to_entry_ref(decoded) or ("concept", decoded)
 
 
+#: A root-level syllabus page's file or page name. An exam is filed as
+#: `Exam <code> (<body>).md`; what a body requires but doesn't call an exam (a
+#: VEE, a DISC, a module, a professionalism course) under its code alone, as
+#: `VEE-MS (SOA).md`. Mirrors `SYLLABUS_PAGE_RE` in quiz/src/lib/wikiParser.ts.
+SYLLABUS_PAGE_RE = re.compile(r"^(?:Exam [^/]+|[A-Z0-9][A-Z0-9-]*) \((?:SOA|CAS|CIA)\)(?:\.md)?$")
+
+
+def is_syllabus_page(name: str) -> bool:
+    """True for a root-level syllabus page's file or page name."""
+    return bool(SYLLABUS_PAGE_RE.match(name))
+
+
+#: What a body requires but doesn't call an exam: the VEE credits, the DISCs,
+#: the SOA's e-learning modules, ATPA, the professionalism courses and the CIA's
+#: modules. Their pages are filed under the code alone (`VEE-MS (SOA).md`).
+#: Mirrors `NON_EXAM_REQUIREMENT_RE` in quiz/src/lib/wikiRoutes.ts.
+NON_EXAM_RE = re.compile(r"^(?:VEE-[A-Z]+|DISC-[A-Z]+|PAF|ASF|ATPA|FAP|APC|DMAC|FAC|COP|[A-Z]+-M\d)$")
+
+
+def syllabus_page_file(exam_id: str, body: str) -> str:
+    """The file a requirement's syllabus page is filed as: `Exam P-1 (SOA).md`,
+    or for a non-exam requirement the code alone, `VEE-MS (SOA).md`."""
+    return f"{exam_id} ({body}).md" if NON_EXAM_RE.match(exam_id) else f"Exam {exam_id} ({body}).md"
+
+
 def path_to_entry_ref(path: str) -> tuple[str, str] | None:
     """`pathToEntryRef` in quiz/src/lib/wikiRoutes.ts, reduced to (kind, name)."""
     p = re.sub(r"\.md$", "", path.lstrip("/"), flags=re.I)
@@ -118,7 +143,7 @@ def path_to_entry_ref(path: str) -> tuple[str, str] | None:
             return kind, p[len(prefix):]
     if low.startswith("guides/"):
         return "guide", p.split("/")[-1]
-    if re.match(r"^Exam[ -]", p, re.I):
+    if re.match(r"^Exam[ -]", p, re.I) or is_syllabus_page(p):
         return "exam", p
     return None
 

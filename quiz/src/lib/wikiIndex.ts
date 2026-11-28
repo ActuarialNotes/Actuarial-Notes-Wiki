@@ -9,6 +9,7 @@ import { vaultMediaUrl } from '@/lib/vaultAssets'
 import { buildResourceExamMap, examsForResource } from '@/lib/resourceExams'
 import { examDisplayName } from '@/lib/wikiRoutes'
 import { resourcePdfUrl } from '@/lib/examPdf'
+import { isSyllabusPage } from './wikiParser'
 
 export type WikiIndexCategory = 'exam' | 'concept' | 'document'
 
@@ -139,7 +140,7 @@ export async function buildWikiIndex(): Promise<WikiIndexItem[]> {
   const examItems: WikiIndexItem[] = []
   for (const it of rootItems) {
     if (it.type !== 'file' || !it.name.endsWith('.md')) continue
-    if (!/^Exam\b/i.test(it.name)) continue
+    if (!isSyllabusPage(it.name)) continue
     const bare = stripExt(it.name)
     // `name` stays the file name (it is the route key); `title` is what a
     // surface shows, with the examining-body suffix stripped.

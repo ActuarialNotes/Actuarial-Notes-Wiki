@@ -265,7 +265,10 @@ before touching that area**:
   reader (`--cia`) wrote the Canadian Institute of Actuaries' own pathway: ACIA Modules 1–2 and
   the Capstone Exam, and each FCIA track's two modules and three exams (`Exam F1PC (CIA).md`,
   `Exam PC-M1 (CIA).md`, all `development`), whose one source is the syllabus document itself —
-  the FCIA syllabi list no readings. Read
+  the FCIA syllabi list no readings. The linker's links are then curated by hand: a re-render
+  keeps a line's links while its words are unchanged, and `scripts/syllabus_plain.json`
+  (`syllabus_plain.py list` / `record`) holds, per exam, the phrases read and left plain, which
+  the lint stops asking about (its "Curating the links"). Read
   before touching `scripts/syllabus_*.py` or regenerating a page for a new sitting.
 - `docs/validation-agent.md` — the VALIDATE agent (`.claude/agents/validate.md`, `/validate`):
   how a sweep picks its batch, what context it loads (the *complete* prior log — that is the

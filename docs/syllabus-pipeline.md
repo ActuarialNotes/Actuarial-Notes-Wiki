@@ -160,6 +160,32 @@ until it is.
 Unwritten pages are the point: they are the Pipeline B worklist. On an in-development exam
 `syllabus_lint.py` reports them as `broken-link` / `broken-source` warnings.
 
+### Curating the links
+
+The chunker can't tell a concept from a phrase: on its own it linked "The [[First
+Portion|first portion]] of the [[Module Introduce|module introduces]] the profession", sent
+"principal terms" to *Principal* (a loan's) and missed "expected value" because *expected* is
+a break word. So every generated page is then read by a person (or an agent with the same
+brief), line by line, and its links made the concepts a candidate must learn: re-pointed,
+re-spanned over the term's own words, added where the chunker missed one, taken out where a
+phrase names nothing. Only link markup changes; the fidelity check below holds the words.
+
+Two things keep that work:
+
+- **The page is the record of its links.** A re-render keeps a line's links whenever the
+  line's words are still the syllabus's (`Chosen.linked`, read off the page on disk, as its
+  Source Material links and `*Key concepts:*` lines are); only a line whose words changed is
+  linked afresh by the linker.
+- **`scripts/syllabus_plain.json`** records, per exam, the noun phrases a person read and
+  left plain ("first portion", "module introduces"). The linker never links them and the lint
+  (with `test_syllabus_lib`'s every-noun-phrase rule) stops asking for a note on them.
+  `python3 scripts/syllabus_plain.py list "<page>"` prints the phrases a page leaves unlinked,
+  for the curator to check one by one; `record "<page>"` writes them as the exam's entry
+  (replacing it, so a phrase linked later drops out).
+
+The in-development pages were curated this way on 2026-11-28 (the SOA's FSA exams and
+e-learning modules, the CIA's pathway, the VEEs, Exams 6U, 6I and 6T and the COP).
+
 Weights are transcribed as printed, decimals included (FAM's `12.5–17.5%`). GI 101's Topic 7
 is weighted *inside* Topics 2, 3, 5 and 6; it keeps the SOA's parenthesis in its title and
 carries `{0%}`, so readiness gives it no weight of its own.
@@ -191,5 +217,7 @@ A new SOA exam needed, besides its page and catalogue row (`scripts/exam_catalog
 
 Update the URL in `SOURCES` and in `examPdfLinks.ts`, delete the cached `source.pdf`, run
 the extractor and the writer, then `verify_check.py --sync`. The diff is the syllabus's
-change. Hand-made links and `*Key concepts:*` lines are overwritten by a re-render — re-apply
-them, or fold the term into `scripts/concept_aliases.json` so the linker finds it itself.
+change. A line whose words are unchanged keeps the page's links and its `*Key concepts:*`
+line; a changed line is linked afresh by the linker and wants reading again
+(`syllabus_plain.py list`, then `record`). Fold a recurring term into
+`scripts/concept_aliases.json` so the linker finds it itself.

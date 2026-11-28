@@ -316,6 +316,26 @@ class ChosenTest(unittest.TestCase):
         self.assertEqual(chosen.key_concepts, {"Analyze and interpret gains by source.":
                                                ["   - *Key concepts:* [[Analysis of Surplus]]"]})
 
+    def test_a_curated_line_survives_a_re_render(self):
+        """Links a person re-pointed, added or took out are kept while the line's
+        words are the syllabus's; a line whose words changed is linked afresh."""
+        page = (
+            "## Learning Objectives\n\n"
+            "> [!example]- A. Introduction {0%}\n"
+            "> The first portion of the module introduces the [[Actuarial Profession|profession]].\n"
+            ">\n"
+            "> 1. Calculate [[Probability|probabilities]] using [[Addition Rule|addition]] and multiplication rules.\n"
+            ">    - a. [[Expected Value|expected value]]\n"
+        )
+        chosen = sw.Chosen(page)
+        linker = sw.Linker(vl.Vault(), "acia-m1")
+        self.assertEqual(chosen.link(linker, "The first portion of the module introduces the profession."),
+                         "The first portion of the module introduces the [[Actuarial Profession|profession]].")
+        self.assertEqual(chosen.link(linker, "Calculate probabilities using addition and multiplication rules."),
+                         "Calculate [[Probability|probabilities]] using [[Addition Rule|addition]] and multiplication rules.")
+        self.assertEqual(chosen.link(linker, "a. expected value"), "a. [[Expected Value|expected value]]")
+        self.assertIn("[[", chosen.link(linker, "Calculate conditional probabilities."))
+
     def test_every_generated_page_re_renders_unchanged(self):
         """`syllabus_write.py --all --check` is clean: rendering a page over itself
         changes nothing, so a new sitting's render shows only the sitting's changes."""

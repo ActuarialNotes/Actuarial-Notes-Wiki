@@ -77,13 +77,14 @@ EXAM_LABEL_BY_DIR = {
     "exam-altam": "Exam ALTAM",
     "exam-5": "Exam 5",
     "exam-6c": "Exam 6C",
+    "exam-6u": "Exam 6U",
     "exam-7": "Exam 7",
     "exam-8": "Exam 8",
     "exam-9": "Exam 9",
 }
 # Banks whose concept pages are not fully authored yet: an orphan wiki_link there
 # is a warning, not an error, so their questions can link ahead of page creation.
-ORPHAN_WARN_ONLY = {"exam-5", "exam-6c", "exam-7", "exam-8", "exam-9"}
+ORPHAN_WARN_ONLY = {"exam-5", "exam-6c", "exam-6u", "exam-7", "exam-8", "exam-9"}
 
 OPTION_RE = re.compile(r"^- ([A-E])\)\s+.+", re.MULTILINE)
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n", re.DOTALL)

@@ -67,11 +67,15 @@ describe('a practice exam over the vault', () => {
       if (eligible.some(q => q.type === type)) expect(draw.map(q => q.type), type).toContain(type)
     }
 
-    // The paper's length, or its points within a question's worth.
+    // The paper's length, or its points within a question's worth — or the
+    // whole bank, where the bank holds less than a paper (Exam 6U while only
+    // its Spring 2017 paper is converted).
     if (blueprint.points !== null) {
-      const pts = draw.reduce((n, q) => n + (q.points > 0 ? q.points : 1), 0)
+      const worth = (q: Question) => (q.points > 0 ? q.points : 1)
+      const pts = draw.reduce((n, q) => n + worth(q), 0)
       const biggest = Math.max(...eligible.map(q => q.points))
-      expect(Math.abs(pts - blueprint.points), `${pts} points`).toBeLessThanOrEqual(biggest)
+      const target = Math.min(blueprint.points, eligible.reduce((n, q) => n + worth(q), 0))
+      expect(Math.abs(pts - target), `${pts} points`).toBeLessThanOrEqual(biggest)
     } else {
       expect(draw).toHaveLength(Math.min(blueprint.questions, eligible.length))
     }

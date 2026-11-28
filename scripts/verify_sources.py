@@ -18,6 +18,11 @@ Usage:
   python3 scripts/verify_sources.py render <url> --pages 3-4 [--dpi 150]
   python3 scripts/verify_sources.py cite <url> --locator "Q12, p.4" [--title "…"]
 
+Wherever a command takes a URL it also takes an id from the question-source
+manifest (`scripts/question_sources.json`, e.g. `cas-6u-spring-2017-paper`),
+so a past paper's address is never typed twice; and a fetched file whose
+sha256 differs from the manifest's is reported, since the publisher replaced it.
+
 The cache lives in `$VERIFY_SOURCE_CACHE`, else `<tmp>/verify-sources`. Each
 source is a folder named by `cache_key(url)` holding the original bytes, a
 `meta.json` and one `pages/NNNN.txt` per page (an HTML document is one page).
@@ -327,6 +332,30 @@ def ranges(nums: list[int]) -> str:
     return ",".join(out)
 
 
+def resolve(ref: str) -> str:
+    """A URL as given, or the address of a question-source manifest id."""
+    if re.match(r"https?://", ref):
+        return ref
+    import question_sources  # noqa: E402 — only needed for an id
+    entry = question_sources.find(question_sources.load(), ref)
+    if entry is None:
+        raise SystemExit(f"{ref!r} is neither a URL nor an id in scripts/question_sources.json")
+    return entry["url"]
+
+
+def manifest_check(meta: dict) -> str | None:
+    """A warning when the manifest pins this address to other bytes."""
+    try:
+        import question_sources  # noqa: E402
+        entry = question_sources.by_url(meta["url"])
+    except Exception:  # noqa: BLE001 — the manifest is a check, never a requirement
+        return None
+    if entry and entry.get("sha256") and entry["sha256"] != meta.get("sha256"):
+        return (f"warning: {entry['id']} is pinned to sha256 {entry['sha256'][:12]} in "
+                f"scripts/question_sources.json; this copy is {meta['sha256'][:12]}")
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -358,9 +387,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--title", default="")
 
     args = ap.parse_args(argv)
+    if getattr(args, "url", None):
+        args.url = resolve(args.url)
     if args.command == "fetch":
-        for url in args.urls:
-            print(_summary(fetch(url, ocr=not args.no_ocr, refresh=args.refresh)))
+        for url in map(resolve, args.urls):
+            meta = fetch(url, ocr=not args.no_ocr, refresh=args.refresh)
+            print(_summary(meta))
+            warning = manifest_check(meta)
+            if warning:
+                print(warning)
     elif args.command == "meta":
         print(json.dumps(fetch(args.url), indent=1, ensure_ascii=False))
     elif args.command == "text":

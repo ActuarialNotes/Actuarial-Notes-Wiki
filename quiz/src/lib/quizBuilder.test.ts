@@ -101,7 +101,7 @@ describe('the exams', () => {
 
   it('finds an exam by its bank label', () => {
     expect(quizExamFor('Probability')?.label).toBe('Exam P-1')
-    expect(quizExamFor('Exam 6U')).toBeUndefined()
+    expect(quizExamFor('Exam 6I')).toBeUndefined()
     expect(quizExamFor('')).toBeUndefined()
   })
 
@@ -112,10 +112,13 @@ describe('the exams', () => {
 
   it('reads the exams being studied, on the variant picked', () => {
     const progress = { P: 'in_progress', 'CAS-5': 'passed', 'CAS-6': 'in_progress' }
-    expect(activeQuizExamValues(progress, {})).toEqual(['Probability', 'Exam 6C'])
+    // No variant picked yet: both Exam 6 banks are the reader's.
+    expect(activeQuizExamValues(progress, {})).toEqual(['Probability', 'Exam 6C', 'Exam 6U'])
     expect(activeQuizExamValues(progress, { 'CAS-6': 'CA' })).toEqual(['Probability', 'Exam 6C'])
-    // The U.S. variant is being studied, which this bank isn't.
-    expect(activeQuizExamValues(progress, { 'CAS-6': 'US' })).toEqual(['Probability'])
+    // The U.S. variant is being studied: its own bank, not the Canadian one.
+    expect(activeQuizExamValues(progress, { 'CAS-6': 'US' })).toEqual(['Probability', 'Exam 6U'])
+    // The international one has no bank.
+    expect(activeQuizExamValues(progress, { 'CAS-6': 'INT' })).toEqual(['Probability'])
   })
 
   it('counts each bank', () => {

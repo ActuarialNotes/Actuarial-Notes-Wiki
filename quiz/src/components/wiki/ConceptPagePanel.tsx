@@ -8,13 +8,11 @@ import { usePastPapers } from '@/hooks/usePastPapers'
 import { extractImages } from '@/lib/wikiMarkdown'
 import { ResourceReferenceCard } from '@/components/wiki/ResourceReferenceCard'
 import { openAncestorDetails } from '@/lib/resourceContents'
-import { parseVerification } from '@/lib/verification'
 import { extractSyllabusAssignments, parseResourceMeta, RESOURCE_ARTICLE_CLASS, preprocessResourceMarkdown } from '@/lib/resourceMeta'
 import { ListenView } from '@/components/wiki/ListenView'
 import { listenCarriesOver, setListenReading } from '@/hooks/useListenCarry'
 import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
 import { ConceptImageBanner } from '@/components/wiki/ConceptImageBanner'
-import { ConceptActionMenu } from '@/components/ConceptActionMenu'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
 import { useFiguresCollapsed } from '@/hooks/useFiguresCollapsed'
@@ -37,8 +35,10 @@ const POPUP_HEADING_CLASS = 'prose-h2:text-lg sm:prose-h2:text-xl'
  *
  * A concept's header is its name as plain text, "more" (`ConceptMoreButton`:
  * the reader's level, opening Learning Progress, then Listen, the figure, Add to
- * Flashcards, Fact Check), the focus-mode toggle and the close button. A reading's title is still the trigger of its action menu, with the
- * figures toggle and Listen beside it.
+ * Flashcards, Fact Check), the focus-mode toggle and the close button. A
+ * reading's header is drawn the same way, less the level; its Fact Check is a
+ * row of "more", not a pill on its reference card. A guide page has no actions,
+ * so its header keeps the figures toggle and Listen as buttons.
  *
  * Mounted per page, keyed by the ref, so opening another page of the stack is a
  * remount rather than a reset of a dozen pieces of state. What a reader would
@@ -93,9 +93,6 @@ export function ConceptPagePanel({
 }: ConceptPagePanelProps) {
   const [content, setContent] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
-  // Whether the action menu — the whole of the page's actions, hung off the
-  // title — is open. Everything on it lives in ConceptActionMenu.
-  const [showPlayMenu, setShowPlayMenu] = useState(false)
   const [images, setImages] = useState<Array<{ src: string; alt: string; caption: string }>>([])
   const [showGallery, setShowGallery] = useState(false)
   // How often the past papers tested the concept: a row of More (components/learn/PastPapers.tsx).
@@ -105,7 +102,6 @@ export function ConceptPagePanel({
   // reads on — see hooks/useListenCarry.ts.
   const [listenView, setListenView] = useState(listenCarriesOver)
   const [figuresCollapsed, setFiguresCollapsed] = useFiguresCollapsed()
-  const titleBtnRef = useRef<HTMLButtonElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
 
   // Fetch this page's markdown. The panel is keyed by its ref, so this runs
@@ -194,11 +190,6 @@ export function ConceptPagePanel({
     [content, entry.kind],
   )
 
-  const resourceVerification = useMemo(
-    () => (content && entry.kind === 'resource' ? parseVerification(content) : null),
-    [content, entry.kind],
-  )
-
   const processedContent = useMemo(() => {
     if (!content) return content
     if (entry.kind !== 'resource') return content
@@ -229,17 +220,17 @@ export function ConceptPagePanel({
       {/* Header. Focus mode spans the full viewport, so the header and the body
           below share a max-width reading column to keep line lengths sane on
           desktop and stay aligned with each other. */}
-      {entry.kind === 'concept' ? (
-        // A concept (docs/redesign-spec.md §7.2): its name as plain text, then
-        // "more", the focus toggle and close. Practice is the popup's foot. The
-        // level and the view switches (Listen, the figure) are rows of "more",
-        // so the title keeps the width.
+      {hasActions ? (
+        // A concept or a reading (docs/redesign-spec.md §7.2): its name as plain
+        // text, then "more", the focus toggle and close. Practice is the
+        // popup's foot. The level (a concept's), the view switches (Listen, the
+        // figure) and Fact Check are rows of "more", so the title keeps the width.
         <div className={`flex items-center gap-1.5 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'pl-4 pr-2 sm:pl-6'}`}>
-          <h2 className="min-w-0 flex-1 truncate text-lg font-bold sm:text-xl" title={entry.name}>{headerTitle}</h2>
+          <h2 className="min-w-0 flex-1 truncate text-lg font-bold sm:text-xl" title={headerTitle}>{headerTitle}</h2>
           <ConceptMoreButton
             entry={entry}
             content={content}
-            levelRow
+            levelRow={entry.kind === 'concept'}
             rows={close => (
               <>
                 <MoreRow
@@ -282,48 +273,12 @@ export function ConceptPagePanel({
           )}
         </div>
       ) : (
+      // A guide page: no actions, so no "more". Its view switches (the
+      // figure, Listen) stay in the header.
       <div className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
-        <div className="flex items-center gap-2 flex-1 min-w-0">
-          {/* The title is the page's one control: pressing the concept's own
-              name opens the action menu, so the largest thing in the header is
-              the way into the page's actions rather than decoration — there is
-              no ▶ button beside it. It is underlined to say so, in the text's
-              own colour. The menu survives focus mode — the page filling the
-              screen is when its actions are most wanted. */}
-          {hasActions ? (
-            <button
-              ref={titleBtnRef}
-              type="button"
-              data-play-menu-trigger
-              data-tour="concept-action"
-              onClick={() => setShowPlayMenu(v => !v)}
-              aria-haspopup="menu"
-              aria-expanded={showPlayMenu}
-              title={entry.name}
-              aria-label={`Actions for ${entry.name}`}
-              className="truncate text-left font-semibold text-lg sm:text-xl min-w-0 action-title-underline"
-            >
-              {headerTitle}
-            </button>
-          ) : (
-            <span className="truncate font-semibold text-lg sm:text-xl min-w-0">
-              {headerTitle}
-            </span>
-          )}
-          {hasActions && (
-            <ConceptActionMenu
-              entry={entry}
-              open={showPlayMenu}
-              onClose={() => setShowPlayMenu(false)}
-              anchorRef={titleBtnRef}
-              content={content}
-            />
-          )}
-        </div>
-        {/* Figures toggle — the page's picture, folded away until asked for
-            (hooks/useFiguresCollapsed, shared by every page). A header button
-            like Listen, and for the same reason: it is a view switch, not an
-            action. Glows rainbow while the figures are showing. */}
+        <span className="flex-1 truncate font-semibold text-lg sm:text-xl min-w-0">
+          {headerTitle}
+        </span>
         {figureCount > 0 && !listenView && (
           <button
             type="button"
@@ -337,12 +292,6 @@ export function ConceptPagePanel({
             <ImageIcon className="h-5 w-5" />
           </button>
         )}
-        {/* Listen toggle — a permanent control, sitting left of the expand
-            toggle rather than on the action menu, since it's a view switch like
-            focus mode, not an action. Survives focus mode for the same reason
-            that toggle does: Listen is most useful with the page full-screen,
-            so there has to be a way in and out of it there. Glows rainbow while
-            Listen is on. */}
         <button
           type="button"
           onClick={() => {
@@ -409,7 +358,6 @@ export function ConceptPagePanel({
                 <ResourceReferenceCard
                   meta={resourceMeta}
                   assignments={syllabusAssignments}
-                  verification={resourceVerification}
                   contentPath={sourcePath}
                   contentName={entry.name}
                   onOpen={onOpenLink}

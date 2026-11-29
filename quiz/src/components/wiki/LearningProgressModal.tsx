@@ -6,7 +6,6 @@ import type { MasteryState } from '@/lib/mastery'
 import { summarizeAttemptedQuestions } from '@/lib/learningHistory'
 import { ProgressGraph } from '@/components/ui/LearningProgressGraph'
 import { AttemptedQuestionsList } from '@/components/wiki/AttemptedQuestionsList'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { LevelSquare } from '@/components/LevelSquare'
 import { BannerTile, InfoBanner, InfoSheet, Stat } from '@/components/ui/InfoSheet'
 import { ExamLogo } from '@/components/ExamLogo'
@@ -199,8 +198,6 @@ interface LearningProgressModalProps {
 }
 
 export function LearningProgressModal({ conceptName, onClose, examFile }: LearningProgressModalProps) {
-  // Paper: the panel sliding in.
-  useSoundOnMount('open')
   const history = useConceptLearningHistory(conceptName)
   const [shownLevel, setShownLevel] = useState<MasteryState | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)

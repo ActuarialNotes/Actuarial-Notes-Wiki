@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
-import { msSinceSound, playSound, unlockSound } from '@/lib/soundEngine'
-import { pressActivates, resolveInteractionSound, type InteractionTarget } from '@/lib/soundInteractions'
+import { useLocation, useNavigationType } from 'react-router-dom'
+import { followUpsHeld, holdFollowUps, msSinceSound, playSound, unlockSound } from '@/lib/soundEngine'
+import { pressActivates, resolveInteractionSound, routeCue, type InteractionTarget } from '@/lib/soundInteractions'
+import { effectiveAction, paperMove } from '@/lib/viewTransition'
+import { OVERLAY_SELECTOR } from '@/lib/overlaySound'
 
 /**
  * Mounted once at the app root. Gives *every* interaction a sound without
@@ -35,18 +37,51 @@ const LAUNCH_COVERS_NAVIGATION_MS = 1400
  */
 const CLICK_ECHO_MS = 700
 
+/**
+ * How long a cue that is the whole of a moment (`discard`) keeps the `close`,
+ * `lay` and page-move cues it causes quiet: long enough for the sheet it was
+ * pressed in to go, short enough that a press after it still sounds.
+ */
+const MOMENT_COVERS_MS = 500
+
 // The last route we made a sound for. Module-level rather than a ref so
 // StrictMode's mount → unmount → remount doesn't read as a navigation and fire
 // a cue before the user has touched anything.
 let lastSoundedPath: string | null = null
+
+/**
+ * Roles that describe what something *is* rather than make it a control: a
+ * level square drawn as `role="img"` inside a button is part of the button's
+ * face, and a press on it is a press on the button.
+ */
+const PICTURE_ROLES = new Set(['img', 'presentation', 'none', 'status', 'progressbar', 'meter', 'note', 'tooltip', 'separator'])
 
 /** The nearest element around `node` that is worth a cue. */
 function findTarget(node: EventTarget | null): HTMLElement | null {
   if (!(node instanceof Element)) return null
   // Nearest wins: the selector matches both real controls and `data-sound`
   // wrappers, so a button inside a `data-sound="none"` card still clicks, while
-  // a press on the card itself takes the card's cue.
-  return node.closest<HTMLElement>(INTERACTIVE_SELECTOR)
+  // a press on the card itself takes the card's cue. A picture inside a
+  // control is passed over, unless it names a cue of its own.
+  let el = node.closest<HTMLElement>(INTERACTIVE_SELECTOR)
+  while (el && el.dataset.sound === undefined && PICTURE_ROLES.has(el.getAttribute('role') ?? '')) {
+    el = el.parentElement?.closest<HTMLElement>(INTERACTIVE_SELECTOR) ?? null
+  }
+  return el
+}
+
+/**
+ * Whether the control shows something folded open, read before the press
+ * changes it: `aria-expanded` on a disclosure button, the `open` of the
+ * `<details>` a `<summary>` belongs to. `null` for a control that folds nothing.
+ */
+function expandedState(target: HTMLElement): boolean | null {
+  if (target.tagName === 'SUMMARY') {
+    const details = target.parentElement
+    return details instanceof HTMLDetailsElement ? details.open : null
+  }
+  const expanded = target.getAttribute('aria-expanded')
+  return expanded === null ? null : expanded === 'true'
 }
 
 function describe(target: HTMLElement | null): InteractionTarget | null {
@@ -62,6 +97,9 @@ function describe(target: HTMLElement | null): InteractionTarget | null {
       (target as HTMLButtonElement).disabled === true ||
       target.getAttribute('aria-disabled') === 'true',
     checked: input?.checked ?? (target.getAttribute('aria-checked') === 'true' ? true : null),
+    expanded: expandedState(target),
+    closesOverlay: /^close\b/i.test(target.getAttribute('aria-label') ?? '') && !!target.closest(OVERLAY_SELECTOR),
+    popup: !!target.getAttribute('aria-haspopup') && target.getAttribute('aria-haspopup') !== 'false',
   }
 }
 
@@ -77,6 +115,9 @@ export default function SoundEffects() {
     function sound(target: HTMLElement | null) {
       const event = resolveInteractionSound(describe(target))
       if (event) playSound(event)
+      // Removing something is the moment: the menu or sheet it closes and the
+      // page it leaves don't need a cue of their own.
+      if (event === 'discard') holdFollowUps(MOMENT_COVERS_MS)
       return event !== null
     }
 
@@ -156,15 +197,23 @@ export default function SoundEffects() {
   // itself a rising sweep, so it lands inside `begin`'s run-up and smears the
   // count-in that cue is built around. When something bigger is already sounding
   // the movement it caused doesn't need announcing too.
+  //
+  // Which cue is the page move's own shape (`paperMove`): a sheet laid over is
+  // `navigate`, Back lifting it off is `back`, and a move between the four
+  // places is `slide`. A redirect (`REPLACE`) draws nothing and plays nothing.
   const path = location.pathname
+  const action = useNavigationType()
   useEffect(() => {
     if (lastSoundedPath === path) return
-    const isFirstRoute = lastSoundedPath === null
+    const from = lastSoundedPath
     lastSoundedPath = path
-    if (isFirstRoute) return
+    if (from === null) return
     if (msSinceSound('begin') < LAUNCH_COVERS_NAVIGATION_MS) return
-    playSound('navigate')
-  }, [path])
+    if (followUpsHeld()) return
+    const cue = routeCue(paperMove(from, path, effectiveAction(action, location.state)))
+    if (cue) playSound(cue)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the state is read for the move that changed the path
+  }, [path, action])
 
   return null
 }

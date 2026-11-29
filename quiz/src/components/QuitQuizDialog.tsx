@@ -2,7 +2,6 @@ import { useId } from 'react'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { PRACTICE_EXAM_LABEL } from '@/lib/pastExams'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 
 interface QuitQuizDialogProps {
   mode: 'quiz' | 'mock-exam'
@@ -21,8 +20,6 @@ interface QuitQuizDialogProps {
 
 /** What the session's leave cross opens: stay, come back later, finish now, or quit. */
 export function QuitQuizDialog({ mode, onCancel, onConfirm, onFinish, onLater }: QuitQuizDialogProps) {
-  // Paper: the panel sliding in.
-  useSoundOnMount('open')
   const titleId = useId()
   const label = mode === 'mock-exam' ? PRACTICE_EXAM_LABEL.toLowerCase() : 'quiz'
 

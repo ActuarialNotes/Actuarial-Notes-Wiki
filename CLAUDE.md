@@ -357,7 +357,11 @@ before touching that area**:
   speaker still plays. The loudness order is tested as an ear hears it (A-weighted, over a tenth
   of a second). Also what keeps the synth from sounding synthesized (rounded attacks, pink
   noise, per-play drift, a small room that darkens as it rings), the delegated `data-sound`
-  listener that gives every control a press cue, how to wire a new interaction, and Quiz
+  listener that gives every control a press cue, **windows, menus and folds** (one observer,
+  `components/OverlaySound.tsx` over `lib/overlaySound.ts`, hears every popup, sheet, menu and
+  the reader arrive and leave — `open` / `close` / `dismiss`, `lift` / `lay` — so no surface wires
+  its own; a disclosure's `aria-expanded` folds and unfolds; a page move is `navigate`, `back` or
+  `slide` by its shape), what stays silent by design, how to wire a new interaction, and Quiz
   Battle's own cues and music (unchanged by the desk). Read before adding or changing a
   sound.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
@@ -1784,7 +1788,9 @@ Other important `lib/` modules:
   tested in `soundEngine.test.ts`) and the enabled/volume store; `soundInteractions.ts` is the pure
   press-cue decision table used by `components/SoundEffects.tsx`, the one
   delegated listener (mounted in `App`) that sounds every button in the app.
-  Override per element with `data-sound="<cue>"` / `data-sound="none"`. Nothing
+  Override per element with `data-sound="<cue>"` / `data-sound="none"`. Overlays sound
+  themselves through `components/OverlaySound.tsx` (`data-overlay-sound="sheet" | "menu" |
+  "none"`, `Popup`'s `sound` prop): don't add `useSoundOnMount('open')` to a new popup. Nothing
   plays for a wrong answer — that's deliberate and pinned by a test. See
   `docs/sound-design.md`.
 - `components/FloatingSearchBar.tsx` — the **floating search bar**, as parts: the sticky

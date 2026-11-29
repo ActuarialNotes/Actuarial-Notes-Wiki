@@ -1,6 +1,5 @@
 import { GraduationCap, X } from 'lucide-react'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 
 interface ChooseSyllabusModalProps {
@@ -14,8 +13,6 @@ interface ChooseSyllabusModalProps {
 // rather than silently jumping to the first match, let the user pick which
 // syllabus they meant.
 export function ChooseSyllabusModal({ conceptName, syllabi, onChoose, onClose }: ChooseSyllabusModalProps) {
-  // Paper: the panel sliding in.
-  useSoundOnMount('open')
   return (
     <OverlayPortal>
     <div

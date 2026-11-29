@@ -178,7 +178,7 @@ export function PlotsPanel() {
         <button type="button" aria-label="Download plot" onClick={() => downloadBlob(`plot-${plot.id}.png`, new Blob([plot.bytes.slice().buffer as ArrayBuffer], { type: 'image/png' }))} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
           <Download className="h-3.5 w-3.5" />
         </button>
-        <button type="button" aria-label="Remove plot" onClick={() => removePlot(plot.id)} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
+        <button type="button" aria-label="Remove plot" data-sound="discard" onClick={() => removePlot(plot.id)} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
           <Trash2 className="h-3.5 w-3.5" />
         </button>
       </div>

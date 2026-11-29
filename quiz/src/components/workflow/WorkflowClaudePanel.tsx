@@ -7,6 +7,7 @@ import { describeWorkflow, type SourceLookup } from '@/lib/workflowBrief'
 import { COWORK_ENTITIES, COWORK_RESOURCES } from '@/data/coworkSources'
 import { cn } from '@/lib/utils'
 import type { PanelLayout } from './WorkflowPanels'
+import { playSound } from '@/lib/soundEngine'
 
 /** A source step's document, from the catalogue, with its publisher's name. */
 const lookupSource: SourceLookup = ref => {
@@ -45,6 +46,7 @@ export function WorkflowClaudePanel({
   const copy = async (what: 'brief' | 'url', text: string) => {
     try {
       await navigator.clipboard.writeText(text)
+      playSound('tick') // copied: marked done, in pencil
       setCopied(what)
       window.setTimeout(() => setCopied(c => (c === what ? null : c)), 1600)
     } catch { /* no clipboard: the brief is on screen below to select */ }

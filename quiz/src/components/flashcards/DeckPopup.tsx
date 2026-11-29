@@ -30,6 +30,7 @@ import type { DeckSection } from '@/lib/flashcardScope'
 import type { MasteryState } from '@/lib/mastery'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
+import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
 // The layers of a card's clear animation: the line racing round the border,
@@ -127,6 +128,7 @@ function DeckTile({
             aria-label={`Remove ${card.name}`}
             title="Remove"
             onClick={onRemove}
+            data-sound="discard"
             className="flex w-11 shrink-0 items-center justify-center rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -226,7 +228,10 @@ export function DeckPopup({
     }
   }, [clearingNow])
 
+  // A card picked up off the desk and set down where it lands
+  // (docs/sound-design.md, "Dragging"); nothing sounds while it travels.
   function handleDragEnd(event: DragEndEvent) {
+    playSound('putDown')
     const { active, over } = event
     if (!over || active.id === over.id) return
     const from = nameOf(active.id)
@@ -258,7 +263,13 @@ export function DeckPopup({
 
       <div ref={listRef} className="flex flex-col gap-5" data-testid="deck-count" data-count={total}>
         {total === 0 && <p className="text-base">No cards here yet.</p>}
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragStart={() => playSound('pickUp')}
+          onDragEnd={handleDragEnd}
+          onDragCancel={() => playSound('putDown')}
+        >
           {sections.map(section => (
             <section key={section.id} aria-label={section.title} data-testid="deck-section">
               <h3 className="mb-2 flex items-center gap-2 px-1 text-[15px] font-bold">
@@ -316,6 +327,7 @@ export function DeckPopup({
               <button
                 type="button"
                 onClick={() => { setConfirming(false); setEditing(false); onRemoveAll() }}
+                data-sound="discard"
                 className="min-h-11 rounded-md px-2 text-base font-semibold text-answer-incorrect focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Remove all

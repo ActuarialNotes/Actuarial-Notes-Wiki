@@ -452,6 +452,24 @@ export function msSinceSound(event: SoundEvent): number {
   return last === undefined ? Infinity : Date.now() - last
 }
 
+let followUpsHeldUntil = 0
+
+/**
+ * Hold back the cues a moment causes, for `ms`: the closing of the sheet it
+ * was chosen in and the page move it makes. Choosing an exam in the switcher
+ * is one moment (a different folder opened on the desk), so it plays one cue
+ * and the `close` and `navigate` that follow it stand down. Read by
+ * `followUpsHeld`, in the overlay observer and the route-change cue.
+ */
+export function holdFollowUps(ms: number) {
+  followUpsHeldUntil = Math.max(followUpsHeldUntil, Date.now() + ms)
+}
+
+/** Is a moment's own cue still covering what it caused? */
+export function followUpsHeld(): boolean {
+  return Date.now() < followUpsHeldUntil
+}
+
 function throttled(event: SoundEvent, recipe: SoundRecipe): boolean {
   const gap = recipe.throttleMs ?? 60
   const now = Date.now()

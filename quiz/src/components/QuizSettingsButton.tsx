@@ -6,7 +6,6 @@ import { difficultySummary } from '@/lib/quizSetup'
 import { ExamLogo } from '@/components/ExamLogo'
 import { BannerTile, InfoBanner, InfoSheet } from '@/components/ui/InfoSheet'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { cn } from '@/lib/utils'
 
 /** The settings a quiz was started with — what the setup card's icons showed. */
@@ -79,7 +78,6 @@ export function QuizSettingsDialog({
 }) {
   const { levels, timed, revealDuring, conceptLinks } = settings
   const closeRef = useRef<HTMLButtonElement>(null)
-  useSoundOnMount('open')
   useEffect(() => { closeRef.current?.focus() }, [])
   useEffect(() => {
     function onKey(e: KeyboardEvent) {

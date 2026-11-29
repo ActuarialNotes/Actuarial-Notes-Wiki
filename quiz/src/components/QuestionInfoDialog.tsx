@@ -6,7 +6,6 @@ import { conceptLabel } from '@/lib/questionFilters'
 import { slugForLink } from '@/lib/conceptMatch'
 import { ClosesForConcept, openConceptOverlay } from '@/hooks/useConceptPopup'
 import { questionFigures, questionSource, questionTitle } from '@/lib/questionSource'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { BannerTile, InfoBanner, InfoFinePrint, InfoSheet, Stat } from '@/components/ui/InfoSheet'
 import { GROUP_ACTION_ROW, RowChevron, RowTile } from '@/components/ui/infoRows'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
@@ -57,8 +56,6 @@ export function QuestionInfoDialog({
 }: QuestionInfoDialogProps) {
   const [showFactCheck, setShowFactCheck] = useState(false)
   const closeHost = useContext(ClosesForConcept)
-  // Paper: the panel sliding in, same as the shortcuts sheet next to it.
-  useSoundOnMount('open')
   useEffect(() => {
     // The fact-check sheet opens on top of this one and binds Esc itself, so
     // this panel hands the keys over while it is up — otherwise one Esc closed

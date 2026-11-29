@@ -15,7 +15,7 @@ import { pdfPage, samePage, type StackPageRef } from '@/lib/pageStack'
 import { clearPageScrollMemory } from '@/lib/pageScrollMemory'
 import { setListenReading } from '@/hooks/useListenCarry'
 import { useAuth } from '@/hooks/useAuth'
-import { useSoundEffects, useSoundOnToggle } from '@/hooks/useSoundEffects'
+import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { useSubscription } from '@/hooks/useSubscription'
 import { NavProgressBar } from '@/components/NavProgressBar'
 import { objectiveMarks } from '@/lib/syllabusChapters'
@@ -89,15 +89,13 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
   const { user } = useAuth()
   const { isPro } = useSubscription()
 
-  // The panel's own sound — a sheet of paper sliding out, and back in on close.
-  // It lives here rather than on the buttons because the popup can be opened
-  // from a wiki link, the search panel, the dashboard or a keyboard shortcut.
+  // The pane's own arriving and leaving is heard by `OverlaySound`, whichever
+  // of a wiki link, the search panel, Today or a keyboard shortcut opened it.
   const { play } = useSoundEffects()
-  useSoundOnToggle(open, 'open', 'close')
 
   // Closing a stacked page is a sheet sliding back in. The last page is left to
-  // `useSoundOnToggle` above, which sounds the whole popup closing — otherwise
-  // the two would fire together.
+  // `OverlaySound`, which hears the whole pane closing: otherwise the two
+  // would fire together.
   const closePageAt = useCallback((i: number) => {
     if (useConceptPopup.getState().pages.length > 1) play('close')
     closePage(i)
@@ -326,6 +324,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                   type="button"
                   onClick={() => { setViewingDropdownOpen(v => !v); setShowProInfo(false) }}
                   aria-expanded={viewingDropdownOpen}
+                  aria-haspopup="menu"
                   className={inkTrigger(viewingDropdownOpen, 'text-[15px] max-w-full shrink')}
                 >
                   <span className="truncate">{currentFilter === 'study-plan' ? todayLabel : currentFilter === 'source-material' ? 'Source Material' : 'Entire Syllabus'}</span>
@@ -333,7 +332,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                 </button>
 
                 {viewingDropdownOpen && (
-                  <div className={`absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-50 w-56 ${INK_MENU}`}>
+                  <div data-overlay-sound="menu" className={`absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-50 w-56 ${INK_MENU}`}>
                     {hasStudyPlan ? (
                       <button
                         type="button"

@@ -19,7 +19,6 @@ import {
   type TargetStrengthLevel,
 } from '@/lib/studyPlan'
 import { emitPlanLocked } from '@/lib/planForming'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { upgradePath } from '@/lib/upgradeBenefits'
 
@@ -52,8 +51,6 @@ interface Props {
 }
 
 export function StudyPlanConfigModal({ config, examDate, examLabel, examId, initialStep, isPro = true, onSave, onExamDateChange, onClose }: Props) {
-  // Paper: the panel sliding in.
-  useSoundOnMount('open')
   const today = todayISO()
 
   const variants = examId ? (LOCALIZED_EXAMS[examId] ?? null) : null

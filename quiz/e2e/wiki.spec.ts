@@ -244,8 +244,7 @@ test.describe('learn', () => {
     await expect(general.getByRole('link', { name: 'Sample Space, New' })).toBeVisible()
     // A concept is one pill in its objective, however often it is named.
     await expect(general.locator('[data-pill="Probability"]')).toHaveCount(1)
-    // The rest is behind "N more"; the objective ends in the page's one filled button.
-    await general.getByRole('button', { name: /^\d+ more$/ }).click()
+    // Every line is on screen, with no fold; the objective ends in the page's one filled button.
     await expect(general.getByRole('link', { name: 'Bayes Theorem, New' })).toBeVisible()
     await expect(general.getByRole('link', { name: 'Practice', exact: true }))
       .toHaveAttribute('href', /^\/quiz\?exam=Probability&.*concepts=.*&count=10$/, { timeout: 30_000 })
@@ -275,7 +274,6 @@ test.describe('learn', () => {
     await page.goto(EXAM)
     const general = page.locator('[data-objective="General Probability"]')
     await general.getByRole('button', { name: /General Probability/ }).click()
-    await general.getByRole('button', { name: /^\d+ more$/ }).click()
     const pill = general.getByRole('link', { name: 'Conditional Probability, New' })
     await pill.click()
     // The page stays; the reader opens on the concept and its pill is lit.

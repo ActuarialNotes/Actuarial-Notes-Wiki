@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { examFootNotes, linesShown, nextInObjective, noteLabel, objectiveOf, objectiveWalk, parseExamPage, stopOf } from './examPage'
+import { examFootNotes, nextInObjective, noteLabel, objectiveOf, objectiveWalk, parseExamPage, stopOf } from './examPage'
 import { objectiveMarks } from './syllabusChapters'
 import { parseExamMetadata, parseExamSyllabus } from './wikiParser'
 import { isSyllabusPage } from './wikiParser'
@@ -114,13 +114,6 @@ describe('parseExamPage', () => {
     expect(nextInObjective(page.objectives, 'Conditional Probability')).toBeNull()
   })
 
-  it('folds an objective past three lines, unless the concept opened is past the fold', () => {
-    expect(linesShown(general!, false)).toBe(3)
-    expect(linesShown(general!, true)).toBe(7)
-    expect(linesShown(general!, false, 'Bayes Theorem')).toBe(7)
-    expect(linesShown(general!, false, 'Event')).toBe(3)
-    expect(linesShown(uni!, false)).toBe(1)
-  })
 })
 
 describe('examFootNotes', () => {

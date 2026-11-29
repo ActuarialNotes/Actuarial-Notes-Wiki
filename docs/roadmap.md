@@ -422,6 +422,12 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **X13: images in the redesign's look (proposed 2026-11-29).** The 545 concept figures and 781
+  generated covers in black and white, and one way to show a figure on the concept page and in
+  the reader (shown at a capped size, hidden from more, tap for the viewer on both). Question
+  scans move to the app's own `/Media/` on a paper plate. `docs/image-refresh-plan.md` has the
+  review, the plan in five phases and decisions I1 to I4. Settles spec §10 question 4.
+
 - **C22: question sources for the exams with no bank (proposed 2026-11-28).** The CAS, SOA and
   CIA publish questions for 42 of the 66 exams and requirements that have no bank: fourteen
   Exam 6U papers, three Exam 6I sample workbooks, a curated set of past questions and up to

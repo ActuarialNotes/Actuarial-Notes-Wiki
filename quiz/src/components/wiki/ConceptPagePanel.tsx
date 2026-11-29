@@ -8,7 +8,7 @@ import { usePastPapers } from '@/hooks/usePastPapers'
 import { extractImages } from '@/lib/wikiMarkdown'
 import { ResourceReferenceCard } from '@/components/wiki/ResourceReferenceCard'
 import { openAncestorDetails } from '@/lib/resourceContents'
-import { extractSyllabusAssignments, parseResourceMeta, RESOURCE_ARTICLE_CLASS, preprocessResourceMarkdown } from '@/lib/resourceMeta'
+import { extractSyllabusAssignments, parseResourceMeta, type ResourceMeta, RESOURCE_ARTICLE_CLASS, preprocessResourceMarkdown } from '@/lib/resourceMeta'
 import { ListenView } from '@/components/wiki/ListenView'
 import { listenCarriesOver, setListenReading } from '@/hooks/useListenCarry'
 import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
@@ -75,6 +75,11 @@ export interface ConceptPagePanelProps {
   onGallerySeekResolved?: (hadImages: boolean) => void
   /** Reports the gallery opening and closing, so the footer can hand it over. */
   onGalleryOpenChange?: (open: boolean) => void
+  /**
+   * Reports the open resource's front matter (null for any other page, and on
+   * unmount), so the reader's foot can carry its Read PDF / Get a copy.
+   */
+  onResourceMeta?: (meta: ResourceMeta | null) => void
 }
 
 const HEADER_BUTTON = 'inline-flex items-center justify-center h-10 w-10 rounded-lg shrink-0 transition-colors'
@@ -90,6 +95,7 @@ export function ConceptPagePanel({
   gallerySeek = 0,
   onGallerySeekResolved,
   onGalleryOpenChange,
+  onResourceMeta,
 }: ConceptPagePanelProps) {
   const [content, setContent] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
@@ -182,6 +188,11 @@ export function ConceptPagePanel({
     if (!content || entry.kind !== 'resource') return null
     return parseResourceMeta(content)
   }, [content, entry.kind])
+
+  useEffect(() => {
+    onResourceMeta?.(resourceMeta)
+  }, [resourceMeta, onResourceMeta])
+  useEffect(() => () => onResourceMeta?.(null), [onResourceMeta])
 
   // The resource's "On the syllabus" callout, drawn as a card under its
   // metadata card — `preprocessResourceMarkdown` takes it out of the article.
@@ -360,9 +371,6 @@ export function ConceptPagePanel({
                   assignments={syllabusAssignments}
                   contentName={entry.name}
                   onOpen={onOpenLink}
-                  // Its document opens as the next page of the stack, with
-                  // this one folded into a bar above it — a link, not a lid.
-                  onReadPdf={onOpenPdf}
                   compact
                   className="mb-4"
                 >

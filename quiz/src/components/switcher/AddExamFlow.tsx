@@ -15,6 +15,7 @@ import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { PlanForming } from '@/components/switcher/PlanForming'
+import { VacationSheet } from '@/components/today/VacationSheet'
 import { loadGuideBody, saveBody, type GuideBody } from '@/lib/bodyFilter'
 import {
   addExamBody, addExamSections, daysAwayLabel, isUsableExamDate, offeredSittings, variantForPage,
@@ -23,7 +24,7 @@ import {
 import { readTodayLevelUps } from '@/lib/dailyProgressStore'
 import { defaultReadyPreset, inWindow, isUsableReadyDate, readyOptions, windowWeeks, type ReadyPreset } from '@/lib/planSetup'
 import {
-  generateStudyPlan, loadStudyPlanConfig, saveCachedStudyPlan, saveStudyPlanConfig, todayISO,
+  addDays, generateStudyPlan, loadStudyPlanConfig, saveCachedStudyPlan, saveStudyPlanConfig, todayISO,
   type StudyPlan, type TargetStrengthLevel,
 } from '@/lib/studyPlan'
 import { cn } from '@/lib/utils'
@@ -485,10 +486,15 @@ function PlanFormingStep({
 }) {
   const { syllabi } = useWikiSyllabus()
   const { records, loading } = useConceptMastery()
-  const { updateStudyPlanCache } = useExamProgress()
+  const { updateStudyPlanCache, updateStudyPlanConfig } = useExamProgress()
   const [plan, setPlan] = useState<StudyPlan | null>(null)
   const built = useRef(false)
   const syllabus = syllabi.find(s => s.examId === exam.examId) ?? null
+
+  // Study vacation, offered once the plan is drawn: saving it builds the plan
+  // again and plays it forming once more.
+  const [vacationOpen, setVacationOpen] = useState(false)
+  const [build, setBuild] = useState(0)
 
   useEffect(() => {
     if (built.current || loading || !syllabus) return
@@ -505,7 +511,7 @@ function PlanFormingStep({
     saveCachedStudyPlan(fresh)
     updateStudyPlanCache(exam.key, fresh).catch(() => { /* best-effort */ })
     setPlan(fresh)
-  }, [loading, syllabus, records, exam.key, examDate, updateStudyPlanCache])
+  }, [loading, syllabus, records, exam.key, examDate, updateStudyPlanCache, build])
 
   // With nothing to build from (no syllabus bundled), the flow simply ends.
   useEffect(() => {
@@ -515,7 +521,37 @@ function PlanFormingStep({
   if (!plan) {
     return <div className="flex min-h-[320px] flex-1" data-testid="plan-forming" aria-busy="true" />
   }
-  return <PlanForming plan={plan} examDate={examDate} examKey={exam.key} examName={exam.name} onDone={onDone} doneLabel={doneLabel} />
+  const today = todayISO()
+  return (
+    <>
+      <PlanForming
+        key={build}
+        plan={plan}
+        examDate={examDate}
+        examKey={exam.key}
+        examName={exam.name}
+        onDone={onDone}
+        doneLabel={doneLabel}
+        onVacation={() => setVacationOpen(true)}
+      />
+      {vacationOpen && (
+        <VacationSheet
+          config={loadStudyPlanConfig(exam.key)}
+          today={today}
+          lastDay={examDate ?? addDays(today, 365)}
+          layer="z-[90]"
+          onSave={next => {
+            const config = { ...loadStudyPlanConfig(exam.key), ...next }
+            saveStudyPlanConfig(exam.key, config)
+            updateStudyPlanConfig(exam.key, config).catch(() => { /* best-effort */ })
+            built.current = false
+            setBuild(b => b + 1)
+          }}
+          onClose={() => setVacationOpen(false)}
+        />
+      )}
+    </>
+  )
 }
 
 // ── Add an exam ──────────────────────────────────────────────────────────────

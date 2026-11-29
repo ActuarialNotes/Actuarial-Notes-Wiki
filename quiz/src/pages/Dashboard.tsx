@@ -17,7 +17,7 @@ import { useQuests } from '@/hooks/useQuests'
 import { StudyPlanConfigModal } from '@/components/StudyPlanConfigModal'
 import { DayNoteCard, SessionCard } from '@/components/today/SessionCard'
 import { SessionLengthSheet } from '@/components/today/SessionLengthSheet'
-import { PlanSheet } from '@/components/today/PlanSheet'
+import { PlanRefreshSheet, PlanSheet } from '@/components/today/PlanSheet'
 import { VacationSheet } from '@/components/today/VacationSheet'
 import { VacationTodayCard } from '@/components/today/VacationTodayCard'
 import { SyllabusOverlay, SyllabusPanel, type SyllabusObjective } from '@/components/today/SyllabusPanel'
@@ -65,7 +65,7 @@ import { requestProCelebration } from '@/lib/proCelebration'
 import type { QuestContext } from '@/lib/quests'
 import { computeExamReadiness } from '@/lib/readiness'
 import { localDayKey } from '@/lib/streak'
-import { addDays, daysBetween, todayISO } from '@/lib/studyPlan'
+import { addDays, daysBetween, todayISO, type StudyPlan } from '@/lib/studyPlan'
 import { vacationTester } from '@/lib/studyVacation'
 import { supabase } from '@/lib/supabase'
 import { planShare, syllabusObjectives } from '@/lib/syllabusObjectives'
@@ -121,7 +121,9 @@ export default function Dashboard() {
   )
   const [planConfigStep, setPlanConfigStep] = useState<number | null>(null)
   /** The plan sheet, or the Study vacation sheet opened from it. */
-  const [planPanel, setPlanPanel] = useState<'plan' | 'vacation' | null>(null)
+  const [planPanel, setPlanPanel] = useState<'plan' | 'vacation' | 'refresh' | null>(null)
+  // The plan on screen when Refresh was pressed: the forming plays once a newer one arrives.
+  const [refreshedFrom, setRefreshedFrom] = useState<StudyPlan | null>(null)
   /** Today is a study vacation day and the reader chose to study anyway. */
   const [studyAnyway, setStudyAnyway] = useState(false)
   // The daily email's footer links to /dashboard?reminders=1. The email's
@@ -664,8 +666,17 @@ export default function Dashboard() {
         onReadyDate={() => openPlanStep(examDateStep + 1)}
         onOrder={() => openPlanStep(examDateStep + 2)}
         onVacation={() => setPlanPanel('vacation')}
-        onRefresh={regeneratePlan}
+        onRefresh={() => { setRefreshedFrom(computedPlan); regeneratePlan(); setPlanPanel('refresh') }}
         onClose={() => setPlanPanel(null)}
+      />
+    )}
+    {planPanel === 'refresh' && activeSyllabus && activeKey && (
+      <PlanRefreshSheet
+        plan={!planLoading && computedPlan && computedPlan !== refreshedFrom ? computedPlan : null}
+        examDate={targetDate}
+        examKey={activeKey}
+        examName={activeSyllabus.examLabel}
+        onDone={() => setPlanPanel(null)}
       />
     )}
     {planPanel === 'vacation' && (

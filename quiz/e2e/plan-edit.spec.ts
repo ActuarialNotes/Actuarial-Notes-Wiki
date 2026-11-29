@@ -55,8 +55,12 @@ test('Edit plan opens Your plan, and a weekday off every week shows on the week 
   await expect(back.getByTestId('plan-vacation')).toContainText('Sundays, and 6 days')
   await expect(back.getByTestId('plan-rest-nudge')).toHaveCount(0)
   await back.getByTestId('plan-refresh').click()
-  await expect(back.getByTestId('plan-refresh')).toHaveText('Plan refreshed')
-  await back.getByRole('button', { name: 'Done' }).click()
+  // Refresh plays the rebuilt plan forming, which Skip lands at once.
+  const forming = page.getByRole('dialog', { name: 'Your study plan' })
+  await expect(forming.getByTestId('plan-forming')).toBeVisible()
+  await forming.getByRole('button', { name: 'Skip' }).click()
+  await forming.getByRole('button', { name: 'Done' }).click()
+  await expect(forming).toHaveCount(0)
 
   // Sunday the 8th is a dashed ring now, and picking it says the day is off.
   const sunday = page.getByTestId('today-week').locator('[data-day="2026-11-08"]')

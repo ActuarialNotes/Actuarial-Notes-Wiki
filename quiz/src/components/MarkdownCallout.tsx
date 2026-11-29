@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import type { ExtraProps } from 'react-markdown'
+import { usePresence } from '@/hooks/usePresence'
 import { ExamWeightLabel } from '@/components/ExamWeightLabel'
 import { parseExamWeight, splitWeightTag } from '@/lib/examWeight'
 
@@ -493,15 +494,36 @@ function Callout({ type, fold, title, titleRest = [], children }: CalloutProps) 
   return <FoldingCallout type={type} fold={fold} title={title} titleRest={titleRest} style={style}>{children}</FoldingCallout>
 }
 
+/**
+ * A folding callout's body. It stays in the document while folded (`hidden`),
+ * so a highlighted concept inside can unfold it (hooks/useConceptHighlight.ts).
+ * Toggled by the reader, it folds open and folds shut on the smear cut: the
+ * shared `.reveal`, kept on screen through its close by `usePresence`.
+ */
+function CalloutBody({ open, animate, className, children }: { open: boolean; animate: boolean; className: string; children: ReactNode }) {
+  const { mounted, leaving } = usePresence(open, 200)
+  const shown = animate ? mounted : open
+  return (
+    <div
+      data-callout-body
+      hidden={!shown}
+      className={animate && shown ? 'reveal' : undefined}
+      data-leaving={animate && leaving ? '' : undefined}
+      {...(animate && leaving ? { inert: '' } : {})}
+    >
+      <div className={className}>{children}</div>
+    </div>
+  )
+}
+
 function FoldingCallout({ type, fold, title, titleRest = [], style, pill, children }: CalloutProps & { style: CalloutStyle; pill?: string }) {
   const collapsible = fold !== ''
   const [open, setOpen] = useState(fold !== '-')
-  // Once the reader has toggled it, the body streams in on every open, like
-  // text being written (`.callout-stream` in index.css). A body open on first
-  // render doesn't animate — nobody asked for it.
+  // Once the reader has toggled it, the body folds open and folds shut
+  // (`.reveal`, style guide §9.2). A body open on first render doesn't
+  // animate: nobody asked for it.
   const [toggled, setToggled] = useState(false)
   const toggle = () => { setToggled(true); setOpen(v => !v) }
-  const streamClass = toggled ? ' callout-stream' : ''
   const Icon = style.icon
   const hasBody = Children.count(children) > 0
 
@@ -567,9 +589,9 @@ function FoldingCallout({ type, fold, title, titleRest = [], style, pill, childr
           )}
         </div>
         {hasBody && (
-          <div data-callout-body hidden={!open} className={`${contentClasses}${streamClass}`}>
+          <CalloutBody open={open} animate={toggled} className={contentClasses}>
             {children}
-          </div>
+          </CalloutBody>
         )}
       </div>
     )
@@ -591,9 +613,9 @@ function FoldingCallout({ type, fold, title, titleRest = [], style, pill, childr
         <div className={headerClass}>{headerContent}</div>
       )}
       {hasBody && (
-        <div data-callout-body hidden={!open} className={`${contentClasses}${streamClass}`}>
+        <CalloutBody open={open} animate={toggled} className={contentClasses}>
           {children}
-        </div>
+        </CalloutBody>
       )}
     </div>
   )

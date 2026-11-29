@@ -144,7 +144,7 @@ export default function DesignBase() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Button size="main">Check</Button>
-            <Button variant="edge" size="main" className="font-semibold">Keep going · 10 min</Button>
+            <Button variant="edge" size="main" className="font-semibold">Try a similar one</Button>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="edge">Try a similar one</Button>

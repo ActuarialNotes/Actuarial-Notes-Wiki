@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { BookOpen, CheckCheck, Play, TrendingUp } from 'lucide-react'
+import { BookOpen, CheckCheck, Play, Plus, TrendingUp } from 'lucide-react'
 import { fetchAllQuestions, fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { filterQuestions, parseAllQuestions } from '@/lib/parser'
@@ -12,13 +12,11 @@ import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { showAddedToDeck } from '@/hooks/useToast'
 import { playSound } from '@/lib/soundEngine'
 import { decayIfStale, type MasteryState } from '@/lib/mastery'
-import { MasteryBadge } from '@/components/MasteryBadge'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
-import { INK_MENU, inkMenuItem } from '@/components/ui/ink'
+import { CheckMark } from '@/components/CheckMark'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
-import { FACT_CHECK_TONE_CLASSES } from '@/lib/factCheckTone'
 import { factCheckBadge, parseVerification } from '@/lib/verification'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
@@ -116,7 +114,7 @@ export function ConceptActionMenu({
   const location = useLocation()
   const routerNavigate = useNavigate()
   const { user } = useAuth()
-  const { addCard, hasCard, cards } = useFlashcards()
+  const { addCard, hasCard } = useFlashcards()
   const closePopup = useConceptPopup(s => s.close)
   const { records: masteryRecords } = useConceptMastery()
   const { syllabi } = useWikiSyllabus()
@@ -228,7 +226,7 @@ export function ConceptActionMenu({
   const verification = useMemo(() => (markdown ? parseVerification(markdown) : null), [markdown])
   const factCheck = useMemo(() => factCheckBadge(verification), [verification])
 
-  const menuClass = `fixed z-[70] overflow-y-auto ${MENU_WIDTH_CLASS} ${INK_MENU}`
+  const menuClass = `fixed z-[70] overflow-y-auto ${MENU_WIDTH_CLASS} ${ACTION_MENU_PANEL}`
 
   // The height comes from the room measured, so a long menu scrolls inside the
   // viewport instead of continuing past its edge.
@@ -258,7 +256,7 @@ export function ConceptActionMenu({
           onClick={() => { setShowLearningProgress(true); onClose() }}
           className={ACTION_MENU_ROW_CLASS}
         >
-          <span className="flex w-4 shrink-0 justify-center"><LevelSquare state={masteryState ?? 'new'} size="sm" today={inPlan(entry.name)} decorative /></span>
+          <span className={ACTION_MENU_ICON}><LevelSquare state={masteryState ?? 'new'} size="md" today={inPlan(entry.name)} decorative /></span>
           <span className="flex-1 whitespace-nowrap text-left">{MASTERY_LABEL[masteryState ?? 'new']}</span>
         </button>
       )}
@@ -270,12 +268,10 @@ export function ConceptActionMenu({
             onClick={() => { setShowQuestionsModal(true); onClose() }}
             className={ACTION_MENU_ROW_CLASS}
           >
-            <Play className="h-4 w-4 shrink-0" />
+            <span className={ACTION_MENU_ICON}><Play /></span>
             <span className="flex-1 text-left">Start Quiz</span>
             {questionCount !== null && questionCount > 0 && (
-              <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary tabular-nums">
-                {questionCount}
-              </span>
+              <span className={`${ACTION_MENU_VALUE} tabular-nums`}>{questionCount}</span>
             )}
           </button>
           {entry.kind === 'concept' && (
@@ -285,7 +281,7 @@ export function ConceptActionMenu({
               onClick={() => { routerNavigate(wikiRoute(entry)); onClose() }}
               className={`${ACTION_MENU_ROW_CLASS} disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent`}
             >
-              <BookOpen className="h-4 w-4 shrink-0" />
+              <span className={ACTION_MENU_ICON}><BookOpen /></span>
               Open in Study Guide
             </button>
           )}
@@ -302,12 +298,13 @@ export function ConceptActionMenu({
               }}
               className={`${ACTION_MENU_ROW_CLASS} disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent`}
             >
-              <BookOpen className="h-4 w-4 shrink-0" />
+              <span className={ACTION_MENU_ICON}><BookOpen /></span>
               Open in Study Guide
             </button>
           )}
 </>)}
-          <div className="flex items-center rounded-lg transition-colors hover:bg-muted">
+          {/* One row: adding is the row, and once added its end is a way to the deck. */}
+          <div className="flex items-center transition-colors hover:bg-foreground/[0.06]">
             <button
               type="button"
               data-tour="add-flashcard"
@@ -316,17 +313,12 @@ export function ConceptActionMenu({
                 if (!hasCard(entry.name)) { playSound('addToDeck'); showAddedToDeck(1) }
                 addCard(entry)
               }}
-              className="flex min-h-10 flex-1 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[15px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className={`${ACTION_MENU_ROW_CLASS} hover:bg-transparent`}
             >
-              <span className="flex h-4 w-4 shrink-0 items-center justify-center text-sm">
-                {hasCard(entry.name) ? '✓' : '+'}
+              <span className={ACTION_MENU_ICON}>
+                {hasCard(entry.name) ? <CheckMark className="text-foreground" /> : <Plus />}
               </span>
-              <span className="flex-1">{hasCard(entry.name) ? 'Added to Flashcards' : 'Add to Flashcards'}</span>
-              {hasCard(entry.name) && cards.length > 0 && (
-                <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground tabular-nums">
-                  {cards.length}
-                </span>
-              )}
+              <span className="flex-1 whitespace-nowrap text-left">{hasCard(entry.name) ? 'Added to Flashcards' : 'Add to Flashcards'}</span>
             </button>
             {hasCard(entry.name) && (
               <Link
@@ -335,9 +327,9 @@ export function ConceptActionMenu({
                 // Leaving the wiki takes the popup's stack with it; on a surface
                 // with no popup open this is a no-op.
                 onClick={() => { onClose(); closePopup() }}
-                className="text-xs text-primary hover:underline pr-3 shrink-0"
+                className="flex min-h-12 shrink-0 items-center pr-4 pl-2 text-[15px] font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               >
-                view
+                View
               </Link>
             )}
           </div>
@@ -348,11 +340,11 @@ export function ConceptActionMenu({
             onClick={() => { setShowLearningProgress(true); onClose() }}
             className={ACTION_MENU_ROW_CLASS}
           >
-            <TrendingUp className="h-4 w-4 shrink-0" />
+            <span className={ACTION_MENU_ICON}><TrendingUp /></span>
             <span className="flex-1 text-left whitespace-nowrap">Learning Progress</span>
             {/* The concept's level reads on the row that opens the graph explaining
                 how it got there. No record yet is New. */}
-            {entry.kind === 'concept' && <MasteryBadge state={masteryState ?? 'new'} compact />}
+            {entry.kind === 'concept' && <LevelSquare state={masteryState ?? 'new'} size="sm" today={inPlan(entry.name)} />}
           </button>
 )}
       </>
@@ -364,13 +356,10 @@ export function ConceptActionMenu({
           onClick={() => { setShowFactCheck(true); onClose() }}
           className={ACTION_MENU_ROW_CLASS}
         >
-          <CheckCheck className="h-4 w-4 shrink-0" />
+          <span className={ACTION_MENU_ICON}><CheckCheck /></span>
           <span className="flex-1 text-left whitespace-nowrap">Fact Check</span>
-          <span
-            className={`shrink-0 whitespace-nowrap text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${FACT_CHECK_TONE_CLASSES[factCheck.tone]}`}
-          >
-            {factCheck.short}
-          </span>
+          {/* The verdict in words, in the text colour: hue is for answers alone. */}
+          <span className={ACTION_MENU_VALUE}>{factCheck.short}</span>
         </button>
       )}
       {trailing}
@@ -398,8 +387,8 @@ export function ConceptActionMenu({
 }
 
 /** The menu's width — as a class, and in pixels for the placement maths. */
-const MENU_WIDTH_CLASS = 'w-56'
-const MENU_WIDTH_PX = 224
+const MENU_WIDTH_CLASS = 'w-72'
+const MENU_WIDTH_PX = 288
 
 /** How tall it grows given the room; past this it scrolls. */
 const MENU_MAX_HEIGHT_PX = 448
@@ -413,7 +402,24 @@ function samePlacement(a: MenuPlacement, b: MenuPlacement): boolean {
 }
 
 /**
- * The row every host uses for a menu item it adds through `leading` /
- * `trailing`, so an added row can't drift from the shared ones.
+ * The panel, in the redesign's popup shape (style guide §13.5): the ground, a
+ * 1.5px edge in the text colour, 22px corners, and its rows parted by
+ * hairlines, as an outlined list is (§13.1). One text colour, no fills.
  */
-export const ACTION_MENU_ROW_CLASS = inkMenuItem(false, 'text-foreground')
+const ACTION_MENU_PANEL =
+  'rounded-[22px] border-[1.5px] border-foreground bg-ground text-foreground shadow-lg divide-y divide-border'
+
+/**
+ * The row every host uses for a menu item it adds through `leading` /
+ * `trailing`, so an added row can't drift from the shared ones: 48px, 17px
+ * semibold words after a 20px icon, a light wash under the pointer.
+ */
+export const ACTION_MENU_ROW_CLASS =
+  'flex w-full min-h-12 items-center gap-3 px-4 py-2 text-left text-[17px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
+
+/** The icon's slot at the start of a row. */
+export const ACTION_MENU_ICON =
+  'flex h-5 w-5 shrink-0 items-center justify-center [&>svg]:h-5 [&>svg]:w-5'
+
+/** A setting or verdict at the end of a row, as plain text. */
+const ACTION_MENU_VALUE = 'shrink-0 whitespace-nowrap text-[15px] font-normal'

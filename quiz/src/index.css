@@ -2377,25 +2377,6 @@ summary .katex-display,
   scroll-margin-top: max(var(--sticky-heading-top, 0px), 0px);
 }
 
-/* ── Callout streaming in ────────────────────────────────────────────────
-   A folded callout opened by the reader is revealed top to bottom behind a
-   hard edge, like text being written in. Restarts on every open (a `hidden`
-   body leaves the render tree, so its animation replays). See FoldingCallout. */
-@keyframes callout-stream {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0); }
-}
-
-.callout-stream:not([hidden]) {
-  animation: callout-stream 0.6s cubic-bezier(0.3, 0, 0.4, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .callout-stream:not([hidden]) {
-    animation: none;
-  }
-}
-
 /* ── The in-between loader (components/LoadingMark.tsx) ─────────────────
    Six cells of a development triangle, each diagonal pulsing in turn. Hidden
    for the first 300ms so a quick wait never flashes it. */

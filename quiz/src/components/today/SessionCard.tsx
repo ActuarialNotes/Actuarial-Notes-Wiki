@@ -2,7 +2,7 @@
 // length, a bar cut into the steps, up to three steps that unfold their
 // concepts in place, and Start, the screen's one filled button. Once
 // everything has been tried it is the Done state: the bar full, the steps as
-// Fixed / Learned / Reviewed, and what to do next.
+// Fixed / Learned / Reviewed, and "Fix the N you missed" when something was.
 //
 // The data is `SessionView` (`lib/todaySession.ts`); nothing here decides what
 // is in a session.
@@ -19,7 +19,6 @@ import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import {
-  KEEP_GOING_LENGTH,
   SESSION_STEP_LABEL,
   type SessionStep,
   type SessionStepKind,
@@ -51,7 +50,6 @@ export interface SessionCardProps {
   /** Questions missed today and not yet fixed: the Done state's filled button. */
   missedToday: number
   onFixMissed: () => void
-  onKeepGoing: () => void
   /** List every step's concepts open under it (the desktop layout). */
   expanded?: boolean
   /**
@@ -79,7 +77,7 @@ export interface SessionReading {
 
 export function SessionCard({
   view, onLength, onStart, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, onKeepGoing, expanded = false, otherDay, reading, pace, className,
+  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
@@ -159,21 +157,17 @@ export function SessionCard({
       {otherDay ? (
         <BackToToday onToday={otherDay.onToday} className={cn('transition-opacity', dim && 'opacity-30')} />
       ) : view.finished ? (
-        <div className={cn('flex flex-col gap-3 transition-opacity', dim && 'opacity-30')}>
-          {missedToday > 0 && (
-            <Button size="main" className="w-full" data-sound="begin" onClick={onFixMissed} disabled={launching}>
-              {missedToday === 1 ? 'Fix the 1 you missed' : `Fix the ${missedToday} you missed`}
-            </Button>
-          )}
+        missedToday > 0 ? (
           <Button
-            variant={missedToday > 0 ? 'edge' : 'default'}
-            size={missedToday > 0 ? 'lg' : 'main'}
-            className={cn('w-full', missedToday > 0 && 'h-[52px] text-base')}
-            onClick={onKeepGoing}
+            size="main"
+            className={cn('w-full transition-opacity', dim && 'opacity-30')}
+            data-sound="begin"
+            onClick={onFixMissed}
+            disabled={launching}
           >
-            Keep going · {KEEP_GOING_LENGTH} min
+            {missedToday === 1 ? 'Fix the 1 you missed' : `Fix the ${missedToday} you missed`}
           </Button>
-        </div>
+        ) : null
       ) : (
         <Button
           size="main"

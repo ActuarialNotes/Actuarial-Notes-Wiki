@@ -1177,6 +1177,30 @@ empty `LevelSquare` (ringed, `today`, when today's study plan asks for it), the 
 chevron, opening the concept reader. The open row is ringed inside in the text colour. Start
 Quiz is the one `main` button, held to the foot where Check sits on the next screen.
 
+**After the quiz**, over the results and one at a time (`pages/Review.tsx`): the level-up
+ceremony, the streak, Rewards and, for a visitor's first quiz, the save prompt. Each is a
+`Popup` with one `main` button; anything else is `edge` or the ✕. None carries a hue.
+
+- **The ceremony** (`ConceptLevelUpCeremony`, timed by `lib/levelUpCeremony.ts`), only for a card
+  collected for the first time or a concept reaching Level 3: each concept a card outlined in the
+  line colour, its edge traced in the text colour (`.ceremony-trace`), then its level square fills
+  and "Collected" or its level shows under it. Several cards arrive a beat apart in a grid. Then
+  the title names the run and Continue appears under the cards. No summary list: the results
+  behind list every level-up.
+- **The streak** (`StreakCompleteOverlay`): the day count as the big figure with an outlined
+  flame, counting up from yesterday's, and the week as Today draws it: studied days as the
+  `CheckMark` in the text colour, today filling, tomorrow a dashed ring.
+- **Rewards** (`RewardsOverlay`): one card of rows, the quiz's gems (tagged Added), each quest
+  cleared and Today's Study Plan bonus with the `CheckMark`, what each pays at the right, and the
+  gem balance at the foot, counting up on **Collect**. **Later** is `edge`.
+- **Save your progress** (`GuestSavePrompt`): what this browser holds (the score, concepts
+  levelled up, the streak, XP) as rows, then Create an account and I have an account. The ✕ is
+  Not now.
+
+Every move in them is the smear cut (§9.1): the sheet, the trace (`--paper-ease`), a card arriving
+(`.ceremony-card-in`), a square or day filling (`.ceremony-fill`) and every figure counting
+(`AnimatedNumber`). Nothing overshoots.
+
 ### 13.7 Learn's pieces
 
 Built with Phase D (`docs/redesign-spec.md` §7), in `components/learn/`:

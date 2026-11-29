@@ -1131,156 +1131,35 @@ summary .katex-display,
   animation: concept-success 800ms ease-out both;
 }
 
-/* ─── Flashcard collection ──────────────────────────────────────────────────
-   The "collect" flow: a flat card matching the Flashcards-gallery tile (same
-   .flashcard-collected / .flashcard-sheen-l2/l3 treatment, no 3D perspective
-   or tilt), a rainbow "snake" that chases the border and spins faster and
-   faster on a correct answer, and a full-screen dominant flash that reveals
-   the "Collected!" screen. */
-
-/* A slim, translucent scrollbar on the card back so a long definition reads as
-   scrollable against the card surface without a heavy native bar. */
-.collect-card-back-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: hsl(var(--muted-foreground) / 0.5) transparent;
-  overscroll-behavior: contain;
+/* ─── The level-up ceremony ────────────────────────────────────────────────
+   components/ConceptLevelUpCeremony.tsx, timed by lib/levelUpCeremony.ts. A
+   card is an outline in the line colour; its edge is traced in the text
+   colour on the smear cut, then its level square fills. The durations here
+   are held to the timeline by levelUpCeremony.test.ts. */
+.ceremony-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ceremony-trace 700ms var(--paper-ease) forwards;
 }
-.collect-card-back-scroll::-webkit-scrollbar {
-  width: 6px;
+.ceremony-card--lone .ceremony-trace {
+  animation-duration: 1100ms;
 }
-.collect-card-back-scroll::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.45);
-  border-radius: 3px;
+@keyframes ceremony-trace {
+  to { stroke-dashoffset: 0; }
 }
-.collect-card-back-scroll::-webkit-scrollbar-track {
-  background: transparent;
+/* A card arriving in the grid, and a square or day filling: grown to its size
+   on the smear, never past it. */
+.ceremony-card-in {
+  animation: ceremony-card-in var(--paper-duration) var(--paper-ease) both;
 }
-
-/* Front/back panes cross-fade in place (tap to flip) instead of a 3D flip. */
-.collect-card-pane {
-  transition: opacity 260ms ease;
+@keyframes ceremony-card-in {
+  from { opacity: 0; transform: translateY(10px); }
 }
-/* The face that isn't showing is faded out but still fills the card, so its
-   contents — the back's "Read the concept" button — would stay tabbable behind
-   the face on show. Visibility flips only once the cross-fade has run, so the
-   fade itself is untouched. */
-.collect-card-pane--hidden {
-  visibility: hidden;
-  transition: opacity 260ms ease, visibility 0s linear 260ms;
+.ceremony-fill {
+  animation: ceremony-fill var(--paper-duration) var(--paper-ease) both;
 }
-
-/* The card grows and dissolves into the bloom of light once collection is
-   confirmed. 380ms is SINGLE.absorbMs in lib/levelUpCeremony.ts — the ceremony
-   waits exactly this long before moving on. */
-.collect-card-absorb {
-  animation: collect-card-absorb 380ms cubic-bezier(0.4, 0, 0.7, 1) forwards;
-}
-@keyframes collect-card-absorb {
-  0%   { transform: scale(1);   opacity: 1; filter: brightness(1); }
-  100% { transform: scale(2.4); opacity: 0; filter: brightness(2.6); }
-}
-
-.collect-card-won {
-  animation: collect-card-won 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-@keyframes collect-card-won {
-  0%   { transform: scale(0.6); opacity: 0; }
-  100% { transform: scale(1);   opacity: 1; }
-}
-
-/* Rainbow "snake" that chases around the card border on a correct answer,
-   spinning faster and faster (ease-in) rather than the card itself spinning
-   in 3D. Same padding+mask-exclude ring technique as the gallery's foil
-   border, but the conic-gradient is mostly transparent so only a short arc
-   of colour is ever visible, reading as a comet circling the edge. */
-.collect-card-snake-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
-  pointer-events: none;
-  z-index: 6;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.collect-card-snake-ring::before {
-  content: '';
-  position: absolute;
-  inset: -75%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 290deg,
-    rgb(56 189 248) 306deg,
-    rgb(232 121 249) 325deg,
-    rgb(250 204 21) 344deg,
-    transparent 360deg
-  );
-  /* SPIN_MS in lib/levelUpCeremony.ts: the card lands when this ends. */
-  animation: collect-card-snake-spin 650ms cubic-bezier(0.45, 0, 0.9, 0.45) forwards;
-}
-@keyframes collect-card-snake-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(1800deg); }
-}
-
-/* Whole-screen dominant bloom — radial light grows from the card's centre,
-   fills the screen, then fades to reveal the "Collected!" screen. --foreground
-   is near-white in dark mode and near-black in light mode, giving the
-   high-contrast "light up" in either theme. Timed to match the card's absorb
-   animation so the flash and the reveal don't hard-cut against each other. */
-.collect-bloom {
-  background: radial-gradient(circle at 50% 50%, hsl(var(--foreground)) 0%, hsl(var(--foreground)) 38%, transparent 72%);
-  transform-origin: center;
-  animation: collect-bloom 440ms ease-out forwards;
-  will-change: transform, opacity;
-}
-@keyframes collect-bloom {
-  0%   { opacity: 0;    transform: scale(0.25); }
-  35%  { opacity: 0.97; transform: scale(1.4); }
-  100% { opacity: 0;    transform: scale(2.2); }
-}
-
-/* Several concepts leveling up at once share one grid (the level-up
-   ceremony's `grid` phase): each card pops in a beat after the one before,
-   spins its snake, then lands with a flash of light of its own — the lone
-   card's full-screen bloom, cut down to the card, so a dozen landings read as
-   a ripple across the grid rather than a dozen screens going white. */
-.collect-grid-in {
-  animation: collect-grid-in 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-@keyframes collect-grid-in {
-  0%   { opacity: 0; transform: scale(0.6) translateY(8px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-.collect-card-land {
-  animation: collect-card-land 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
-}
-@keyframes collect-card-land {
-  0%   { transform: scale(1);    filter: brightness(1); }
-  35%  { transform: scale(1.08); filter: brightness(1.9); }
-  100% { transform: scale(1);    filter: brightness(1); }
-}
-
-.collect-shake {
-  animation: collect-shake 0.4s ease-in-out;
-}
-@keyframes collect-shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-5px); }
-  40%, 80% { transform: translateX(5px); }
-}
-
-/* Brief pop-in for the "Collected!" confirmation that replaces the card once
-   it has flown off to the Flashcards tab — a quick confirm, not the card
-   itself reappearing. */
-.collect-done-pop {
-  animation: collect-done-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-@keyframes collect-done-pop {
-  0%   { opacity: 0; transform: scale(0.75) translateY(6px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
+@keyframes ceremony-fill {
+  from { transform: scale(0.4); }
 }
 
 /* "Clear Completed Flashcards" sweep. Each card runs one 1050ms timeline
@@ -1499,9 +1378,8 @@ summary .katex-display,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .collect-card-snake-ring::before, .collect-card-absorb,
-  .collect-bloom, .collect-shake, .collect-grid-in, .collect-card-land,
-  .collect-done-pop { animation: none; }
+  .ceremony-card-in, .ceremony-fill { animation: none; }
+  .ceremony-trace { animation: none; stroke-dashoffset: 0; }
   /* Keep a plain green-flash fade so cards still visibly leave, without motion.
      The card stays visible here (no visibility step) and simply fades, which
      takes the fill and the checkmark with it — so the implode and its puff of

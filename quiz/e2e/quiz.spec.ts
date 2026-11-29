@@ -174,10 +174,10 @@ test.describe('guest save prompt', () => {
     await expect(page).toHaveURL(/\/review/)
   }
 
-  // The level-up ceremony, the streak flame and any quests play first; the
-  // prompt waits for them, so step through each until it is the one open.
+  // The level-up ceremony, the streak and Rewards play first; the prompt
+  // waits for them, so step through each until it is the one open.
   async function pastCelebrations(page: import('@playwright/test').Page, prompt: import('@playwright/test').Locator) {
-    const celebration = page.getByRole('dialog').getByRole('button', { name: /^(Continue|Keep it going|Later|Claim later|Collect later)$/ }).first()
+    const celebration = page.getByRole('dialog').getByRole('button', { name: /^(Continue|Later)$/ }).first()
     await expect(async () => {
       if (await prompt.isVisible()) return
       if (await celebration.isVisible()) await celebration.click()

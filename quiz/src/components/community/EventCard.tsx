@@ -62,7 +62,7 @@ export function EventCard({
       style={eventStyle(event, Math.min(index, 8) * 45)}
       className={cn(
         'community-rise group relative flex gap-3 overflow-hidden rounded-2xl bg-card p-3 text-card-foreground shadow-[var(--shadow-card)]',
-        'ring-1 ring-transparent transition-[box-shadow,transform] duration-200 ease-out',
+        'ring-1 ring-transparent transition-[box-shadow,transform] duration-200 ease-paper',
         'hover:shadow-lg hover:ring-[var(--topic-muted)] motion-safe:hover:-translate-y-0.5',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         className,
@@ -146,14 +146,14 @@ export function FeaturedEvent({
       style={eventStyle(event, 0)}
       className={cn(
         'community-rise group relative block overflow-hidden rounded-3xl p-5 text-white shadow-lg sm:p-6',
-        'bg-[linear-gradient(135deg,var(--topic-vivid),color-mix(in_oklab,var(--topic-vivid)_55%,black))] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-0.5',
+        'bg-[linear-gradient(135deg,var(--topic-vivid),color-mix(in_oklab,var(--topic-vivid)_55%,black))] transition-transform duration-300 ease-paper motion-safe:hover:-translate-y-0.5',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
       )}
       data-testid="community-featured-event"
     >
       {/* Light and shade over the fill, and two rings like a stamp on a poster. */}
       <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-black/25" />
-      <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border-[24px] border-white/10 transition-transform duration-700 ease-out motion-safe:group-hover:scale-110" />
+      <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border-[24px] border-white/10 transition-transform duration-700 ease-paper motion-safe:group-hover:scale-110" />
       <span aria-hidden className="pointer-events-none absolute -bottom-24 right-24 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
 
       <span className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

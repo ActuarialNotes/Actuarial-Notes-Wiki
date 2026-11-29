@@ -96,7 +96,7 @@ function Fill({ percentage, fillClassName }: { percentage: number; fillClassName
   return (
     <div
       className={cn(
-        'h-full bg-foreground transition-[width] duration-300 ease-out',
+        'h-full bg-foreground transition-[width] duration-300 ease-paper',
         fillClassName,
       )}
       style={{ width: `${percentage}%` }}
@@ -345,7 +345,7 @@ export function NavProgressBar({
 
       <div
         className={cn(
-          'w-full transition-[height] duration-150 ease-out',
+          'w-full transition-[height] duration-150 ease-paper',
           scrubbing ? 'h-2' : 'h-1 group-hover:h-1.5 group-focus-visible:h-1.5',
         )}
       >
@@ -365,7 +365,7 @@ export function NavProgressBar({
         aria-hidden
         className={cn(
           'pointer-events-none absolute h-3 w-3 -translate-x-1/2 rounded-full bg-foreground shadow-sm ring-2 ring-background',
-          'transition-transform duration-150 ease-out',
+          'transition-transform duration-150 ease-paper',
           scrubbing
             ? 'scale-110'
             : 'scale-0 group-hover:scale-100 group-focus-visible:scale-100 group-focus-visible:ring-ring',

@@ -38,3 +38,12 @@ describe('tweenValue', () => {
     expect(tweenValue(0, 100, 0.5)).toBeGreaterThan(80)
   })
 })
+
+describe('tweenValue on the smear cut', () => {
+  it('never shows the middle of the count', () => {
+    for (let t = 0; t <= 1; t += 0.01) {
+      const v = tweenValue(0, 100, t)
+      expect(v > 21 && v < 77).toBe(false)
+    }
+  })
+})

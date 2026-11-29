@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { motionAllowed } from '@/lib/viewTransition'
 import { flipPlan, type Box } from '@/lib/flipList'
+import { SMEAR_EASING } from '@/lib/motion'
 
 const MOVE_MS = 320
 const ENTER_MS = 220
-const EASE = 'cubic-bezier(0.25, 0.6, 0.3, 1)'
 /** Past this many items the list is redrawn plainly: measuring them all costs more than it shows. */
 const MAX_ITEMS = 120
 
@@ -44,13 +44,13 @@ export function useFlipList<T extends HTMLElement>(signature: unknown): RefObjec
     for (const { key, dx, dy } of plan.moved) {
       byKey.get(key)?.animate?.(
         [{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }],
-        { duration: MOVE_MS, easing: EASE },
+        { duration: MOVE_MS, easing: SMEAR_EASING },
       )
     }
     for (const key of plan.entered) {
       byKey.get(key)?.animate?.(
         [{ opacity: 0, scale: 0.98 }, { opacity: 1, scale: 1 }],
-        { duration: ENTER_MS, easing: 'ease-out' },
+        { duration: ENTER_MS, easing: SMEAR_EASING },
       )
     }
   })

@@ -41,7 +41,7 @@ T0 = 2023.5                  # the left edge of the grid
 GX0, GX1 = 30, 330           # 2023.5 to 2026.0
 SIDE = 120                   # one year across
 HEIGHT = 170                 # the whole term, up the side
-GB, GT = 300, 300 - HEIGHT   # term expired 0 (bottom) and 1 (top)
+GB, GT = 326, 326 - HEIGHT   # term expired 0 (bottom) and 1 (top)
 POLICIES = [2022.5 + 0.5 * k for k in range(7)]   # effective dates, half-yearly
 
 
@@ -88,6 +88,14 @@ def _grid(f, cid, region=None, inside=None, outside=None, knock=True):
         f.raw('</g>')
     for t, name in ((2023.75, "2023"), (2024.5, "2024"), (2025.5, "2025")):
         label(f, tx(t), GB + 24, name, size=12, bold=False)
+
+
+def _tag(f, x, y, text, anchor="middle"):
+    """A small label over the policy lines, on a plate of the ground."""
+    w = 7.4 * len(text) + 8
+    x0 = {"middle": x - w / 2, "start": x - 4, "end": x - w + 4}[anchor]
+    f.rect(x0, y - 14, w, 19, fill=SURF)
+    label(f, x, y, text, size=11, anchor=anchor)
 
 
 def _year_square(year):
@@ -171,8 +179,8 @@ def report_year():
               (2023.5, 2024.4, 2025.2), (2025.0, 2025.35, 2025.8),
               (2024.5, 2024.6, 2024.9)]
     _claims(f, "e5ry", claims, end, "RY 2024")
-    label(f, tx(2025.35), ty(0.35) - 16, "accident", size=11)
-    label(f, tx(2025.8), ty(0.35) + 28, "report", size=11)
+    _tag(f, tx(2025.35), ty(0.35) - 14, "accident")
+    _tag(f, tx(2025.8) + 6, ty(0.35) + 28, "report", anchor="end")
     return f
 
 
@@ -185,11 +193,11 @@ def close_year():
     def end(x, y, colour):
         f.rect(x - 3.5, y - 11, 7, 22, fill=colour)
     claims = [(2022.5, 2023.3, 2024.3), (2023.5, 2023.9, 2024.7),
-              (2024.0, 2024.6, 2025.5), (2024.0, 2024.15, 2024.85),
-              (2025.0, 2025.2, 2025.8)]
+              (2024.0, 2024.75, 2025.45), (2024.0, 2024.15, 2024.85),
+              (2025.0, 2025.3, 2025.85)]
     _claims(f, "e5cl", claims, end, "Close Year 2024")
-    label(f, tx(2025.2), ty(0.2) - 16, "accident", size=11)
-    label(f, tx(2025.8) + 8, ty(0.2) + 32, "closed", size=11, anchor="end")
+    _tag(f, tx(2025.3) + 2, ty(0.3) - 16, "accident")
+    _tag(f, tx(2025.85) + 6, ty(0.3) + 30, "closed", anchor="end")
     return f
 
 

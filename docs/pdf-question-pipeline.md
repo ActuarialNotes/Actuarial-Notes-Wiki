@@ -335,6 +335,27 @@ what `mdmath` can repair safely.
 Schema checks — required keys, valid difficulty, the answer letter matching an
 option, orphan `wiki_link`s — stay in `scripts/validate_content.py`. Run both.
 
+`question_linebreaks.py` is the check the Exam 6U fact checks asked for. On
+Fall 2019 and Fall 2018 they found no wrong figure in what the converter wrote;
+almost every fault left was the report's text layer broken at its line ends,
+or a hand rebuild adding words of its own. Given the paper's `records.jsonl`,
+it lists, for a person to read against the report page: a word joined across
+a lost hyphen (`direct-toconsumer`, found against the vault's own vocabulary),
+two lines of working on one, two short report lines merged, a blank line
+where the report's text runs on (which ends a list early), and any word in an
+explanation or examiner's report that the report does not print. It changes
+nothing.
+
+Two fixes went into the extractor from the same checks. `SAMPLE_LEAD_RE` no
+longer takes "Sample" off a heading that starts with it (`Sample Responses for
+part i`). A report that leaves its `EXAMINER'S REPORT` heading row blank is
+split where its parts start over from `a` (`_unlabelled_report_start`), not
+filed whole as the last part's sample. And a part whose samples open on
+"Bolded sample answers indicate unique subject responses…" is read again from
+the page's fonts and indents (`emphasise_unique_responses`): the text layer
+keeps the words and loses which are unique responses (bold) and which are
+variations of one (italic), which is what "any two" counts.
+
 ## The token budget
 
 Measured, not asserted. The figures below come from `token_estimate` in

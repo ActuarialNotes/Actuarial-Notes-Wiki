@@ -64,6 +64,15 @@ cat /tmp/exam-5/report.md
   "earned" into "eared". `report.md` names every question whose prompt carries
   an exhibit and renders its pages; check every figure against the image and
   re-transcribe the exhibit into `/tmp/prompts/<id>.md`.
+- **A header that spans several columns is joined into each column's name**
+  (`Premiums Earned, 1 Direct and Assumed`), never set as a loose line above
+  the table: a loose line leaves no way to tell which columns it covers
+  (Exam 6U Fall 2018 Q12 and Q14).
+- A part whose samples open on *"Bolded sample answers indicate unique subject
+  responses…"* is read again from the page's fonts and indents
+  (`emphasise_unique_responses`): each unique response bold, its variations
+  italic and nested under it. Nothing to do by hand; stderr names a part it
+  could not rebuild with the same words.
 
 **Read `report.md`, starting with `Booklet coverage`.** That section is the
 one check worth doing before any other, because it is the one thing the rest
@@ -154,8 +163,13 @@ recovered from the PDF, so they never sit inside it.
   multi-part question), then pass `--explanations`. Every figure in a rewrite
   is the publisher's own — a rewrite reorganises, it never recomputes. If a
   second sample shows a genuinely different valid approach, the writer already
-  appends it as `Alternatively:`; an override replaces it, so carry it over
-  yourself if it is worth keeping.
+  appends it as `Alternatively:`; an override replaces it, so carry the
+  report's other samples over yourself — the writer keeps two at most, and a
+  dropped sample can be the one that is right (Exam 6U Fall 2019 Q12's Sample 1
+  subtracts 132 where the table says 133; its Sample 2 closes). Where samples
+  disagree, follow one whose arithmetic closes. **Add no words**: no lead-in
+  ("Sample answers include…"), no connective ("where", "so") — the line check
+  below lists any word the report does not print.
 - **A descriptive part with no numeric answer** — no `### Answer` section;
   synthesise a model answer from what the commentary says was expected.
 - **An `### Answer` value** — add it to the part in `records.jsonl` if the
@@ -169,10 +183,18 @@ What a paper and its examiner's report print is transcribed as printed and is ou
 ## 5. Check
 
 ```bash
+python3 scripts/question_linebreaks.py questions/exam-5/cas5-2019s-* \
+    --records /tmp/exam-5/records.jsonl                # read each candidate on the page
 python3 scripts/question_lint.py questions/exam-5      # --fix for mechanical ones
 python3 scripts/validate_content.py
 python3 scripts/verify_check.py --sync
 ```
+
+`question_linebreaks.py` finds what the Exam 6U fact checks found left after
+conversion: a hyphen lost at a report line's end (`direct-toconsumer`), two
+lines of working on one, a blank line that splits a list the report runs on,
+and words a hand rebuild added. Each is a candidate, not a verdict; fix the
+ones the report page confirms.
 
 The linter covers the old per-file checklist: point sums, part sequence, LaTeX
 readability, OCR characters. `verification:` is never hand-written

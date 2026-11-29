@@ -661,7 +661,7 @@ input text is `text-base` (prevents iOS zoom-on-focus) — keep it. Disabled sta
 "X of Y / percent" display so progress reads consistently. Tracks use `bg-muted`; fills use
 the semantic colour for what's being measured (green for mastery/readiness).
 
-`NavProgressBar` is the `h-1` green bar that sits directly above **every** Previous / Next
+`NavProgressBar` is the `h-1` black bar (white in dark mode) that sits directly above **every** Previous / Next
 footer (concept popup, flashcard study view, concept detail modal, math-focus overlay,
 recent-mistakes modal, the exam-PDF reader), showing how far through the sequence the
 current item is. Any new surface with that footer shape gets it too — it's the position
@@ -833,8 +833,17 @@ Two consequences worth remembering:
 Motion is defined as named keyframes in `index.css` and triggered by adding a class. Principles:
 
 - **Purposeful & brief.** UI feedback lands in ~120–320ms; celebration moments in ~400–700ms.
-  Use the app's easings: `cubic-bezier(0.34, 1.56, 0.64, 1)` for a satisfying pop/overshoot,
-  `cubic-bezier(0.4, 0, 0.2, 1)` for smooth position transitions.
+  Anything that **travels** (a page, a sheet, a popup, a pill's fill, a list row, a bar's fill, a
+  count, a chevron) runs on the **smear cut**, `var(--paper-ease)`: it eases off its place,
+  skips the middle of the journey in one frame, and eases into its new place. It is generated
+  by `lib/motion.ts` (`SMEAR_EASING` for `element.animate`, `smearAt` for a value a script
+  steps), written into `index.css` as a `linear()` easing (a test holds the two together), and
+  is Tailwind's default transition curve (`ease-paper` where a class names one). A browser
+  without `linear()` falls back to `cubic-bezier(0.25, 0.6, 0.3, 1)`. Three kinds of motion
+  keep their own curves: celebration pops (`cubic-bezier(0.34, 1.56, 0.64, 1)`), loops
+  (pulses, breathing, confetti) and anything continuing a finger's speed (a sheet let go, a
+  card thrown on a board, a gallery pan), along with the press under a finger, which has to
+  answer at once.
 - **Transitions for the mundane** (`transition-colors` on hover/active, position transitions
   on the popup); **keyframe animations for events** (collect, level-up, streak, gem, ceremony).
 - **`prefers-reduced-motion` is mandatory.** Every decorative/looping animation must have an
@@ -885,12 +894,13 @@ The browser's View Transitions API does the drawing. The app supplies two things
 
 Rules to keep — the first three are what make it read as *one* motion rather than several:
 
-- **One curve, one pace, and a curve that keeps moving.** Every move — page, question, dialog
-  — runs on `--paper-ease` (`cubic-bezier(0.25, 0.6, 0.3, 1)`) over `--paper-duration`
-  (400ms). The curve decelerates *evenly*: 88% of the way at the halfway mark, 98% at
-  three-quarters. A steeper curve (the app used `cubic-bezier(0.32, 0.72, 0, 1)`, 95% there
-  at halfway) spends its second half crawling the last few pixels, which reads as the sheet
-  freezing and then snapping into place when the real page takes over. Don't steepen it.
+- **One curve, one pace: the smear cut.** Every move — page, question, dialog — runs on
+  `--paper-ease` over `--paper-duration` (400ms). The curve ramps the sheet off its place to
+  20% of the way at 40% of the time, cuts to 78% in a single frame, and ramps it into place
+  over the remaining 60%, so it is still visibly arriving when the real page takes over. The
+  ramps are `cubic-bezier(0.6, 0, 1, 0.6)` and `cubic-bezier(0, 0.6, 0.35, 1)`; change them,
+  or the cut, in `lib/motion.ts` and paste its `SMEAR_LINEAR` into `index.css` (the test says
+  when the two disagree). Don't add a second curve for a new move.
 - **The last frame is the page.** Every move ends with the arriving sheet exactly where the
   page lies — no leftover transform, scale or opacity — so the hand-off from the picture to
   the live page is invisible. A keyframe that ends anywhere else is a snap.

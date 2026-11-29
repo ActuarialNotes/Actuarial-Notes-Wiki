@@ -4,14 +4,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0a555abfd1b5594e8da040a2c60653abce791e1b5215cc3cb23084e8bcb529ed
+  content_hash: sha256:2c8507686b1001e733ac63954f2e8bf7d71d89bbc75cd5177005ce4760ed9a32
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Associate of the Canadian Institute of Actuaries (ACIA).md
 ---
 
-An **Associate of the Canadian Institute of Actuaries (ACIA)** is an actuary who has met the associate requirements of the [[Canadian Institute of Actuaries (CIA)]]. Since June 2021 the CIA has set its own modules and exam for it, and it also recognises associate-level credentials from other bodies. An Associate who completes an FCIA specialty track becomes a [[Fellow of the Canadian Institute of Actuaries (FCIA)|Fellow]].
+An **Associate of the Canadian Institute of Actuaries (ACIA)** is an actuary who has met the associate requirements of the [[Canadian Institute of Actuaries (CIA)]], the national body of the actuarial profession in Canada, based in Ottawa. Since June 2021 the CIA has set its own modules and exam for it, and it also recognises associate-level credentials from other bodies, including those of the SOA and the CAS. An Associate who completes an FCIA specialty track becomes a [[Fellow of the Canadian Institute of Actuaries (FCIA)|Fellow]].
 
 %%credential-path ACIA%%
 

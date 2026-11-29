@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:336d8672dfa1fbea50172e775fe252b641980164e7df6a5896e430a9bd996954
+  content_hash: sha256:59eea18d6677dc4bf5e96421e6edae2bef4b00b6db0d9c9ff4936fc4f6de241a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -17,7 +17,10 @@ A **Fellow of the Casualty Actuarial Society (FCAS)** is an [[Associate of the C
 
 ## What a Fellow can do
 
-Senior reserving, pricing and capital roles usually ask for the FCAS. Holding an [[Appointed Actuary]] role or issuing a [[Statement of Actuarial Opinion]] also depends on the local regulator's own requirements, such as [[Fellow of the Canadian Institute of Actuaries (FCIA)|CIA Fellowship]] in Canada.
+Senior reserving, pricing and capital roles usually ask for the FCAS. Issuing a [[Statement of Actuarial Opinion]] also depends on each country's own rules:
+
+- In the **United States**, the signer must meet the qualification standards of the [[American Academy of Actuaries]].
+- In **Canada**, the [[Appointed Actuary]] of an insurer must be a [[Fellow of the Canadian Institute of Actuaries (FCIA)|Fellow of the CIA]]. An FCAS can become one through the CIA's Pathway 3.
 
 ## Further Reading
 - [Credential Requirements](https://www.casact.org/credential-requirements) — Casualty Actuarial Society

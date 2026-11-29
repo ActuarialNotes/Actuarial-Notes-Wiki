@@ -21,6 +21,8 @@ import { NavProgressBar } from '@/components/NavProgressBar'
 import { objectiveMarks } from '@/lib/syllabusChapters'
 import { INK_MENU, inkChevron, inkMenuItem, inkTrigger } from '@/components/ui/ink'
 import { PracticeButton } from '@/components/learn/PracticeButton'
+import { ResourceCopyAction } from '@/components/wiki/ResourceMetaCard'
+import type { ResourceMeta } from '@/lib/resourceMeta'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { conceptPracticeUrl } from '@/lib/practiceLaunch'
 import { usePracticeOverlay } from '@/stores/practiceOverlay'
@@ -258,6 +260,10 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
     [occurrences, list, objectives],
   )
 
+  // The open resource's front matter, reported by its panel: the foot carries
+  // its Read PDF / Get a copy where a concept's carries Practice.
+  const [resourceMeta, setResourceMeta] = useState<ResourceMeta | null>(null)
+
   // The concept the foot's Practice is about: the open page, when it is one.
   const practiceConcept = open && activePage?.kind === 'concept' ? activePage.name : null
   const practiceCount = useConceptQuestionCount(practiceConcept)
@@ -412,6 +418,13 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
     </PracticeButton>
   ) : null
 
+  // A resource's one action, Read PDF or Get a copy, in the same place. A PDF
+  // opens as the next page of the stack, over this one — a link, not a lid.
+  const copyAction = !practice && resourceMeta && activePage.kind === 'resource' ? (
+    <ResourceCopyAction meta={resourceMeta} onReadPdf={openPdfFrom(pageIndex)} main />
+  ) : null
+  const footAction = practice ?? copyAction
+
   return (
     <aside
       ref={paneRef}
@@ -465,6 +478,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                   gallerySeek={gallerySeek}
                   onGallerySeekResolved={handleGallerySeek}
                   onGalleryOpenChange={setShowGalleryInPanel}
+                  onResourceMeta={setResourceMeta}
                 />
               )}
             </div>
@@ -508,11 +522,12 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
           {/* The walk's filter, on a syllabus walk. Beside Practice it takes a line of
               its own; with no Practice it sits between the arrows. A guide walk and
               focus mode drop it. */}
-          {showFooterPicker && practice && (
+          {showFooterPicker && footAction && (
             <div className="flex shrink-0 justify-center pt-1">{picker}</div>
           )}
           {/* The foot (docs/redesign-spec.md §4.2): Previous, Practice this, Next. A
-              concept ends the same way here as on its own page. */}
+              concept ends the same way here as on its own page; a resource puts its
+              Read PDF or Get a copy there. */}
           <div className="flex shrink-0 items-center gap-2.5 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
             <button
               type="button"
@@ -526,7 +541,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
               <ChevronLeft className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
             </button>
             <div className="flex min-w-0 flex-1 justify-center">
-              {practice ?? (showFooterPicker ? picker : null)}
+              {footAction ?? (showFooterPicker ? picker : null)}
             </div>
             <button
               type="button"

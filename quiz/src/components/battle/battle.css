@@ -229,7 +229,7 @@
   from { opacity: 0; transform: translateY(-14px) rotate(-3deg) }
   to { opacity: 1; transform: none }
 }
-.deck-deal { animation: deck-deal 360ms cubic-bezier(0.25, 0.6, 0.3, 1) both; }
+.deck-deal { animation: deck-deal 360ms var(--paper-ease) both; }
 
 /* The winner's card, tilting in the light. */
 @keyframes deck-tilt { 0%, 100% { transform: rotate(-3deg) } 50% { transform: rotate(2deg) translateY(-6px) } }
@@ -253,7 +253,7 @@
    done`) just takes the animations away. Both screens draw the deal to one
    clock: `--deal-offset` is how far into it this screen arrived, a negative
    delay that starts every piece where the other screen already has it. */
-.battle-css .deck-strike-card { transform: rotate(var(--tilt, 0deg)); transition: transform 160ms ease-out; }
+.battle-css .deck-strike-card { transform: rotate(var(--tilt, 0deg)); transition: transform 160ms var(--paper-ease); }
 .battle-css .deck-strike-card.deck-strike-raised { transform: translateY(-10px) rotate(-2deg); box-shadow: 0 20px 40px rgba(0,0,0,.6); }
 @keyframes deck-discard-pulse { 0%, 100% { border-color: #4B4258 } 50% { border-color: #fff } }
 .deck-discard-pulse { animation: deck-discard-pulse 1.2s ease-in-out 3; }

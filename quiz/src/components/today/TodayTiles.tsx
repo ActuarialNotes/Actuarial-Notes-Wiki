@@ -130,17 +130,17 @@ export function WeekRow({
                 >
                   <span
                     className={cn(
-                      'flex rounded-full outline-2 outline-offset-2 outline-foreground group-focus-visible:outline',
+                      'flex rounded-full outline-2 outline-offset-2 outline-pick group-focus-visible:outline',
                       on && 'outline',
                     )}
                   >
                     {d.state === 'studied' ? (
-                      <CheckMark className="h-[30px] w-[30px] text-foreground lg:h-8 lg:w-8" strokeWidth={3} />
+                      <CheckMark className="h-[30px] w-[30px] text-pick lg:h-8 lg:w-8" strokeWidth={3} />
                     ) : (
                       <span
                         className={cn(
                           'box-border h-[30px] w-[30px] rounded-full border-2 transition-colors group-hover:border-foreground lg:h-8 lg:w-8',
-                          d.state === 'today' ? 'border-foreground' : 'border-border',
+                          d.state === 'today' ? 'border-pick' : 'border-border',
                         )}
                       />
                     )}
@@ -205,17 +205,17 @@ export function SyllabusBar({
   return (
     <span aria-hidden="true" className={cn('relative block rounded-full bg-border', thick ? 'h-2.5' : 'h-2', className)}>
       <span
-        className={cn('bar-fill absolute inset-y-0 left-0 bg-foreground', raised > 0 ? 'rounded-l-full' : 'rounded-full')}
+        className={cn('bar-fill absolute inset-y-0 left-0 bg-pick', raised > 0 ? 'rounded-l-full' : 'rounded-full')}
         style={{ width: `${base}%` }}
       />
       {raised > 0 && (
         <span
-          className="absolute -inset-y-[3px] rounded-r bg-foreground"
+          className="absolute -inset-y-[3px] rounded-r bg-pick"
           style={{ left: `calc(${base}% + ${base > 0 ? 2 : 0}px)`, width: `${raised}%`, minWidth: 4 }}
         />
       )}
       {tick !== null && (
-        <span className="absolute -inset-y-1 w-0.5 bg-foreground" style={{ left: `min(${tick}%, calc(100% - 2px))` }} />
+        <span className="absolute -inset-y-1 w-0.5 bg-pick" style={{ left: `min(${tick}%, calc(100% - 2px))` }} />
       )}
     </span>
   )
@@ -337,3 +337,48 @@ export function PaceMyPlanRow({ to, dateLabel, className }: { to: string; dateLa
   )
 }
 
+
+/**
+ * Analytics for a reader without Pro, on a wide screen: the panel's two cards
+ * as a Pro reader sees them, their figures greyed and locked, the whole a link
+ * to Upgrade.
+ */
+export function AnalyticsLockedPanel({ to }: { to: string }) {
+  return (
+    <Link
+      to={to}
+      aria-label="Analytics, a Pro feature"
+      data-testid="today-analytics"
+      className="group flex flex-col gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span className="flex items-center gap-2 text-xl font-bold">
+        Analytics
+        <ProBadge />
+        <ChevronRight className="ml-auto h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+      </span>
+      <span className="grid gap-3 xl:grid-cols-2">
+        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex flex-col gap-3 p-5')}>
+          <span className="text-sm font-semibold">Accuracy</span>
+          <span className="flex items-center gap-2.5">
+            <Lock className="h-6 w-6" aria-hidden="true" />
+            <span className="h-7 w-16 rounded-md bg-border" aria-hidden="true" />
+          </span>
+          <span aria-hidden="true" className="flex h-16 items-end gap-[3px]">
+            {[18, 26, 22, 34, 30, 40, 46, 36, 28, 38, 44, 52, 48, 56].map((h, i) => (
+              <span key={i} className="flex-1 rounded-sm bg-border" style={{ height: h }} />
+            ))}
+          </span>
+        </span>
+        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex flex-col gap-3 p-5')}>
+          <span className="text-sm font-semibold">Priority study area</span>
+          <span className="text-[15px] leading-normal">The topic costing you the most marks, and questions to practise on it.</span>
+          <span aria-hidden="true" className="flex flex-col gap-2.5">
+            {[100, 72, 54].map(w => (
+              <span key={w} className="h-2.5 rounded-[5px] bg-border" style={{ width: `${w}%` }} />
+            ))}
+          </span>
+        </span>
+      </span>
+    </Link>
+  )
+}

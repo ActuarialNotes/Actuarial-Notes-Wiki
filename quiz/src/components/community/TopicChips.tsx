@@ -114,7 +114,7 @@ export function TopicPicker({
             style={{ ...topicAccentStyle(t.id), '--rise-delay': `${i * 35}ms` } as CSSProperties}
             className={cn(
               'community-rise group relative flex flex-col items-start gap-2 overflow-hidden rounded-2xl border p-3 text-left',
-              'transition-[background-color,border-color,transform,box-shadow] duration-200 ease-out',
+              'transition-[background-color,border-color,transform,box-shadow] duration-200 ease-paper',
               'motion-safe:hover:-translate-y-0.5 hover:shadow-md motion-safe:active:scale-[0.98]',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               on ? 'border-[var(--topic-muted)] bg-[var(--topic-soft)]' : 'border-border bg-card hover:border-[var(--topic-muted)]',

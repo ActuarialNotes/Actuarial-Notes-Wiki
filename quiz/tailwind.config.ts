@@ -28,6 +28,13 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Every transition runs on the smear cut (lib/motion.ts, `--paper-ease`
+      // in index.css): `transition-*` alone, and `ease-paper` where a class
+      // names its curve.
+      transitionTimingFunction: {
+        DEFAULT: 'var(--paper-ease)',
+        paper: 'var(--paper-ease)',
+      },
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',

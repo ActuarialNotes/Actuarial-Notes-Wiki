@@ -25,6 +25,7 @@ import {
 } from '@/lib/todaySession'
 import { sectionsLine, type ReadRow } from '@/lib/readingRoutes'
 import { cn } from '@/lib/utils'
+import { PaceMyPlanRow } from './TodayTiles'
 
 const STEP_ICON: Record<SessionStepKind, LucideIcon> = {
   fix: RotateCcw,
@@ -58,6 +59,11 @@ export interface SessionCardProps {
   otherDay?: { title: string; onToday: () => void }
   /** The readings for the day's new concepts; no Read step without rows. */
   reading?: SessionReading
+  /**
+   * A free plan's one upsell, "Pace my plan to Jan 14", drawn under the bar
+   * it would pace (R15). Absent with Pro and on another day's plan.
+   */
+  pace?: { to: string; dateLabel: string | null }
   className?: string
 }
 
@@ -71,7 +77,7 @@ export interface SessionReading {
 
 export function SessionCard({
   view, onLength, onStart, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, onKeepGoing, expanded = false, otherDay, reading, className,
+  missedToday, onFixMissed, onKeepGoing, expanded = false, otherDay, reading, pace, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
@@ -108,12 +114,20 @@ export function SessionCard({
         {view.steps.map(step => (
           <span key={step.kind} className="overflow-hidden rounded bg-border" style={{ flex: `${step.count} 1 0` }}>
             <span
-              className="block h-full rounded bg-foreground transition-[width] duration-300"
+              className="block h-full rounded bg-pick transition-[width] duration-300"
               style={{ width: `${(step.attempted / step.count) * 100}%` }}
             />
           </span>
         ))}
       </div>
+
+      {pace && !otherDay && (
+        <PaceMyPlanRow
+          to={pace.to}
+          dateLabel={pace.dateLabel}
+          className={cn('-mt-1 h-11 rounded-xl px-3.5 text-sm transition-opacity lg:-mt-2', dim && 'opacity-30')}
+        />
+      )}
 
       <div className="flex flex-col">
         {reading && reading.rows.length > 0 && (
@@ -165,7 +179,7 @@ export function SessionCard({
           data-testid="today-start"
           onClick={onStart}
           disabled={launching}
-          className={cn('w-full transition-opacity lg:h-[60px]', dim && 'opacity-30')}
+          className={cn('w-full bg-pick text-pick-foreground transition-opacity hover:opacity-90 lg:h-[60px]', dim && 'opacity-30')}
         >
           <Play className="h-[18px] w-[18px] fill-current" aria-hidden="true" />
           Start

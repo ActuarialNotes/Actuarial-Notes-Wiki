@@ -145,7 +145,7 @@ function ExamChoice({
         dimmed && 'opacity-55 hover:opacity-100',
       )}
     >
-      <span className="transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5">{children}</span>
+      <span className="transition-transform duration-200 ease-paper motion-safe:group-hover:-translate-y-0.5">{children}</span>
       {studying && (
         <span className="absolute right-0.5 top-0.5 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-background" aria-hidden />
       )}

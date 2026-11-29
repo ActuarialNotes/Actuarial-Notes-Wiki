@@ -235,7 +235,7 @@
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 .onboarding-roll-in {
-  animation: onboarding-roll-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: onboarding-roll-in 320ms var(--paper-ease) both;
   transform-origin: bottom right;
 }
 
@@ -285,10 +285,10 @@
   box-shadow: 0 0 0 2px hsl(var(--primary));
   animation: onboarding-pulse 1.8s ease-in-out infinite;
   transition:
-    top 280ms cubic-bezier(0.4, 0, 0.2, 1),
-    left 280ms cubic-bezier(0.4, 0, 0.2, 1),
-    width 280ms cubic-bezier(0.4, 0, 0.2, 1),
-    height 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    top 280ms var(--paper-ease),
+    left 280ms var(--paper-ease),
+    width 280ms var(--paper-ease),
+    height 280ms var(--paper-ease);
 }
 @media (prefers-reduced-motion: reduce) {
   .onboarding-spotlight { animation: none; box-shadow: 0 0 0 3px hsl(var(--primary)); }
@@ -446,7 +446,7 @@
    no `will-change` because a lingering transform hint would turn the aside into
    a containing block for any fixed-position descendant. */
 .concept-popup-aside {
-  animation: concept-popup-in 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: concept-popup-in 260ms var(--paper-ease);
 }
 @keyframes concept-popup-in {
   from { transform: translateY(100%); }
@@ -501,7 +501,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   .concept-popup-aside {
     left: var(--sidebar-width) !important;
     transition-property: left;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-timing-function: var(--paper-ease);
     transition-duration: 200ms;
   }
 }
@@ -550,7 +550,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
    stepped back past below it. A new bar unrolls to its full row height rather
    than shoving the page down in one frame. */
 .page-bar {
-  animation: page-bar-in 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: page-bar-in 180ms var(--paper-ease);
 }
 
 @keyframes page-bar-in {
@@ -562,7 +562,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
    appearing. The animation belongs to the element, not to a state class, so it
    plays once when the page opens and never replays underneath it. */
 .page-panel {
-  animation: page-stack-in 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: page-stack-in 200ms var(--paper-ease);
 }
 
 @keyframes page-stack-in {
@@ -850,7 +850,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   border-right: 2px solid hsl(var(--foreground));
   border-bottom: 2px solid hsl(var(--foreground));
   transform: rotate(-45deg);
-  transition: transform 150ms ease;
+  transition: transform 150ms var(--paper-ease);
 }
 .resource-contents-folded .resource-chapter[open] > summary::after {
   transform: translateY(-0.15rem) rotate(45deg);
@@ -1680,7 +1680,7 @@ summary .katex-display,
 }
 .craft-edge-in path {
   stroke-dasharray: 1;
-  animation: craft-edge-in 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: craft-edge-in 520ms var(--paper-ease) both;
 }
 
 /* What a connection made: the dashed link from its line to the new card
@@ -1709,14 +1709,14 @@ summary .katex-display,
   to   { opacity: 1; translate: 0 0; }
 }
 .craft-drawer-in {
-  animation: craft-drawer-in 220ms cubic-bezier(0.25, 0.6, 0.3, 1) backwards;
+  animation: craft-drawer-in 220ms var(--paper-ease) backwards;
 }
 @keyframes craft-sheet-in {
   from { translate: 0 24px; opacity: 0; }
   to   { translate: 0 0; opacity: 1; }
 }
 .craft-sheet-in {
-  animation: craft-sheet-in 240ms cubic-bezier(0.25, 0.6, 0.3, 1) backwards;
+  animation: craft-sheet-in 240ms var(--paper-ease) backwards;
 }
 
 /* A connection's score, off its line: it pops, rises and is gone — bigger for
@@ -1969,7 +1969,7 @@ summary .katex-display,
 }
 
 .schedule-playback-concept {
-  animation: schedule-playback-concept 200ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: schedule-playback-concept 200ms var(--paper-ease) both;
 }
 @keyframes schedule-playback-concept {
   0%   { opacity: 0; transform: translateX(-6px); }
@@ -2002,11 +2002,12 @@ summary .katex-display,
    Three rules keep it one motion rather than several:
 
    - **One curve, one pace.** Every move runs on `--paper-ease` over
-     `--paper-duration`. The curve decelerates *evenly* — 88% of the way at
-     the halfway mark, 98% at three-quarters — so a sheet is still visibly
-     arriving right up to the frame the real page takes over. A steeper
-     curve gets there sooner and then crawls the last few pixels for half
-     the animation, which reads as the sheet freezing and then snapping in.
+     `--paper-duration`. The curve is the **smear cut** (lib/motion.ts): the
+     sheet eases off its place to 20% of the way at 40% of the time, skips to
+     78% in a single frame, and eases into place over the rest, still
+     visibly arriving up to the frame the real page takes over. The skip is
+     the point: the in-betweens of a fast move are left out, as hand-drawn
+     animation does, so a move reads as a snap rather than a glide.
    - **The last frame is the page.** Each move ends with its arriving sheet
      exactly where the page itself lies (no leftover transform, scale or
      opacity), so the hand-off from the picture to the live page is
@@ -2019,12 +2020,23 @@ summary .katex-display,
    during a slide lands on the page that is arriving. */
 :root {
   --paper-duration: 400ms;
+  /* The fallback, for a browser that can't draw linear(); the smear cut is
+     set just below. */
   --paper-ease: cubic-bezier(0.25, 0.6, 0.3, 1);
   /* How far a covered sheet slips, and how much it shades, as the next is
      laid over it — the parallax that says "underneath", kept small enough
      that it reads as depth rather than as a second sheet leaving. */
   --paper-under-shift: -28%;
   --paper-under-opacity: 0.6;
+}
+/* The smear cut (lib/motion.ts, where this is generated and held to by a
+   test): ease out of the old place to 20% of the way at 40% of the time, skip
+   to 78% in one frame, ease into the new place. Two points at 40% are what
+   make linear() jump. */
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --paper-ease: linear(0, 0.002 5%, 0.007 10%, 0.017 15%, 0.031 20%, 0.05 25%, 0.076 30%, 0.113 35%, 0.2 40%, 0.78 40%, 0.9 47.5%, 0.938 55%, 0.962 62.5%, 0.978 70%, 0.988 77.5%, 0.995 85%, 0.999 92.5%, 1);
+  }
 }
 
 /* What is behind the pictures is the page's own colour, never a second one:
@@ -2297,10 +2309,10 @@ summary .katex-display,
 }
 .paper-scrim[data-paper-leaving] > :not([aria-hidden="true"]),
 .paper-drop[data-paper-leaving] {
-  animation: paper-pick-up 180ms ease-in both;
+  animation: paper-pick-up 180ms var(--paper-ease) both;
 }
 .concept-popup-aside[data-paper-leaving] {
-  animation: concept-popup-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: concept-popup-out 220ms var(--paper-ease) both;
 }
 @keyframes paper-scrim-out { to { opacity: 0; } }
 @keyframes paper-pick-up {
@@ -2444,7 +2456,7 @@ summary .katex-display,
   from { opacity: 0; transform: translateY(6px) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
-.tutor-panel { animation: tutor-panel-in 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+.tutor-panel { animation: tutor-panel-in 200ms var(--paper-ease); }
 @keyframes tutor-panel-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -2465,7 +2477,7 @@ summary .katex-display,
   to   { opacity: 1; transform: translateY(0); }
 }
 .community-rise {
-  animation: community-rise 420ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: community-rise 420ms var(--paper-ease) both;
   animation-delay: var(--rise-delay, 0ms);
 }
 @keyframes community-live {

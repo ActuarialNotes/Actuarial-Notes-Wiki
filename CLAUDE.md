@@ -854,10 +854,11 @@ before touching that area**:
   led to it — commentary sections and a page written without reading its (scanned)
   paper. Read before writing or editing a resource page.
 - `docs/resource-page-v2.md` — **how a resource page is drawn**, the Reference Card: the cover,
-  title and authors, *Read PDF* / *Get a copy* as the one filled button (Fact Check is a row of
-  More, on the page as in the reader), the facts as one
-  grouped list with a row per exam on the syllabus (`components/wiki/ResourceReferenceCard.tsx`,
-  `resourceFacts`), then the lead and the document's divisions gathered under **Contents** —
+  title and authors, the facts as one strip of label-over-value pairs, then **On the syllabus**, a
+  row per exam (`components/wiki/ResourceReferenceCard.tsx`, `resourceFacts`); *Read PDF* / *Get a
+  copy* is the one filled button, at the **foot** where a concept has Practice (the reader's foot
+  in `ConceptPopup`, reported up by `ConceptPagePanel`'s `onResourceMeta`; a sticky foot on
+  `/wiki/resource/…`, which has no place bar); Fact Check is a row of More, then the lead and the document's divisions gathered under **Contents** —
   folded into one `<details>` per chapter past 12 rows, with front and back matter named on a
   list (Preface, Index, References…) put on one "Also included" line (`lib/resourceContents.ts`,
   a rehype plugin on the one article, so anchors and highlights still land — they open a folded
@@ -1459,8 +1460,9 @@ Other important `lib/` modules:
   navigation goes through it** without opting in: `components/PaperRouter.tsx` is
   `BrowserRouter` with the history listener wrapped, so links, `navigate()` and the browser's
   Back all animate; a `REPLACE` (a redirect) and a query/hash-only change don't. One curve
-  and one pace for every move (`--paper-ease`, which decelerates *evenly* — a steeper curve
-  crawls its second half and reads as freezing, then snapping in), every move ends with the
+  and one pace for every move (`--paper-ease`, the **smear cut** of `lib/motion.ts`: eased off
+  its place, the middle of the journey skipped in one frame, eased into the new one — the
+  same curve every list, pill, sheet, count and transition in the app runs on), every move ends with the
   arriving sheet exactly where the page lies, and **everything on a page travels with its
   page**: nothing but the chrome (`paper-rail`, `paper-bar`) is given a
   `view-transition-name`, because an object lifted out flies against its sliding sheet —

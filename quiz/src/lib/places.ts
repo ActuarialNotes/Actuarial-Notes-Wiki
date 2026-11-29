@@ -62,7 +62,8 @@ export function isSessionRoute(pathname: string): boolean {
  * that owns the bottom edge or the whole screen, each of which has its own way
  * back: the session, a game's board, You's three screens (a cross or a back
  * arrow), Upgrade (a back arrow, and Get Pro at its foot), a concept or a question being read and a tool being used (their
- * foot is Practice this), the flashcards and the search (sheets over
+ * foot is Practice this), a resource being read (its foot is Read PDF or Get a
+ * copy), the flashcards and the search (sheets over
  * Practice), a project being worked and a workflow's board.
  */
 export function showsPlaceBar(pathname: string): boolean {
@@ -72,6 +73,8 @@ export function showsPlaceBar(pathname: string): boolean {
   if (isUnder(pathname, '/battle') || isUnder(pathname, '/craft')) return false
   if (pathname === '/flashcards' || pathname === '/search') return false
   if (pathname.startsWith('/wiki/concept/') || pathname.startsWith('/wiki/question/')) return false
+  // A resource page ends in its Read PDF / Get a copy, as a concept ends in Practice.
+  if (pathname.startsWith('/wiki/resource/')) return false
   if (pathname.startsWith('/tools/')) return false
   if (pathname.startsWith('/project/')) return false
   if (pathname.startsWith('/workflows/')) return false

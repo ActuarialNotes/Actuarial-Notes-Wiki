@@ -17,6 +17,7 @@ import {
   MATTER_CLASS,
   planContents,
   textOf,
+  trimSourceNotes,
 } from './resourceContents'
 import { preprocessResourceMarkdown } from './resourceMeta'
 import { stripFrontmatter } from './wikiParser'
@@ -209,5 +210,20 @@ describe('foldContents over the vault', () => {
     expect(plan.divisions.map(d => textOf(d.heading).trim()).slice(-2)).toEqual([
       'Common Discrete Distributions', 'Common Continuous Distributions',
     ])
+  })
+})
+
+describe('trimSourceNotes', () => {
+  it('keeps each source as its link and drops the provenance note', () => {
+    const tree = hast([
+      '## 1 Intro', '- a point — with a dash', '',
+      '## Sources',
+      '- [The Manual (2025)](https://example.com/m.pdf) — the document: pp. 5-7 (192 pages, sha256 dba7dd4e194b6eaa332577bab8cf2546545d78ba4d38ec72bff78092cad782db)',
+      '- [Content Outline](https://example.com/co.pdf) — the citation',
+      '- A source with no link',
+    ].join('\n'))
+    trimSourceNotes(tree)
+    const items = find(tree, el => el.tagName === 'li').map(li => textOf(li).trim())
+    expect(items).toEqual(['a point — with a dash', 'The Manual (2025)', 'Content Outline', 'A source with no link'])
   })
 })

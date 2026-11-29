@@ -210,6 +210,19 @@ test.describe('resource page', () => {
     await expect(row).toBeVisible()
   })
 
+  // The way to get the document is the page's foot, where a concept has Practice.
+  test('ends in the document\'s one action: Get a copy for a book, Read PDF for a study note', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/wiki/resource/' + encodeURIComponent('A First Course in Probability (Ross - 2019)'))
+    const copy = page.getByRole('button', { name: /Get a copy of/ })
+    await expect(copy).toBeInViewport()
+    await copy.click()
+    await expect(page.getByRole('menu', { name: 'Get a copy from' })).toBeVisible()
+
+    await page.goto('/wiki/resource/' + encodeURIComponent('ALM Strategies for General Insurers (SOA - 2025)'))
+    await expect(page.getByLabel(/^Read .* \(PDF\)$/)).toBeInViewport()
+  })
+
   test('leaves a short outline open', async ({ page }) => {
     await page.goto('/wiki/resource/' + encodeURIComponent('ALM Strategies for General Insurers (SOA - 2025)'))
     const contents = page.getByRole('region', { name: /Contents/ })
@@ -285,6 +298,21 @@ test.describe('learn', () => {
     await page.getByRole('complementary', { name: /^Concept:/ }).getByRole('button', { name: 'Next' }).click()
     await expect(pill).not.toHaveAttribute('aria-current', 'true')
     await expect(general.locator('[data-pill][aria-current="true"]')).toHaveCount(1)
+  })
+
+  test('an open objective keeps its squares, each opening its concept and lit with the reader', async ({ page }) => {
+    await page.goto(EXAM)
+    const general = page.locator('[data-objective="General Probability"]')
+    await general.getByRole('button', { name: /General Probability/ }).click()
+    await expect(general.getByRole('img', { name: /^\d+ concepts: \d+ new$/ })).toBeVisible()
+    await general.locator('[data-square="Conditional Probability"]').click()
+    await expect(page).toHaveURL(/\/wiki\/exam\//)
+    await expect(page.getByRole('complementary', { name: 'Concept: Conditional Probability' })).toBeVisible()
+    await expect(general.locator('[data-square][data-active]')).toHaveAttribute('data-square', 'Conditional Probability')
+    // Next walks on, and the lit square follows the lit pill.
+    await page.getByRole('complementary', { name: /^Concept:/ }).getByRole('button', { name: 'Next' }).click()
+    const pill = await general.locator('[data-pill][aria-current="true"]').getAttribute('data-pill')
+    await expect(general.locator('[data-square][data-active]')).toHaveAttribute('data-square', pill!)
   })
 
   test('the concept page ends in Practice and leads back to its exam', async ({ page }) => {

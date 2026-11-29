@@ -63,8 +63,8 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 
 | # | Screen | What | Breaks |
 |---|---|---|---|
-| 3.1 | **Study Guides home** (`pages/wiki/WikiHome.tsx`) | Filled `ListPanel` cards, an uppercase "CREDENTIALS" label, grey captions, "Exam: Jan 27" in the exam's blue. It is the way into Learn | Ground, One text colour, Hue, 13px |
-| 3.2 | **Resources** and a resource page (`WikiResources.tsx`, `ResourceReferenceCard`, `ResourceMetaCard`) | Filled cards, metadata pills under 13px, a green "Fact checked" pill, two solid controls at once (the exam and the vintage) | Ground, 13px, Hue, One filled button |
+| ~~3.1~~ | ~~**Study Guides home**~~ | Done 2026-11-29: `ListPanel` itself is an outline on the ground in the text colour, so every list drawn with it changed (the Store's and Games' too). The exam in focus and Your exams share one card, the date is bold rather than blue, the guide and Resources rows carry a 22px icon, Credentials is a 15px heading | |
+| ~~3.2~~ | ~~**Resources** and a resource page~~ | Done 2026-11-29: the shelf is one outlined list, a reading's facts one line of text; the header is Study Guides' scope switch; an edition's Added and Dropped wear the answer green and red (the maintainer's decision: a syllabus change reads like an answer's); a resource page opens on the reader's top row (back, More), *Read PDF* / *Get a copy* is its one filled button and Fact Check is a row of More, the same on the page and in the reader. Left: `ResourceMetaCard` (an exam's Source Material shelf, Fact Check's Checked against), and the edition dropdown's chosen state is solid (§4.3) | |
 | 3.3 | **Store** (`pages/Store.tsx`, `components/store/`) | Filled cards throughout; green "Free option"; three solid controls on the kit (the exam, "Your kit", Register); the exam's colour on the kit's ticks and bars | Ground, Hue, One filled button, 13px |
 | 3.4 | **Gem Shop** | Filled cards, a green "FREE" tag | Ground, Hue |
 | ~~3.5~~ | ~~**Upgrade**~~ | Done 2026-11-25: outlined cards on the ground, `CheckMark` in the text colour, the benefit pictures redrawn in outlines, a back arrow for a top row and one filled button, Get Pro, fixed to the foot with no place bar under it | |
@@ -100,7 +100,7 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 ## 5. Suggested order
 
 1. ~~§2.1~~ and §2.2: the pre-quiz list (done) and the Games row.
-2. §3.1 and §3.2: Study Guides home and Resources.
+2. ~~§3.1 and §3.2: Study Guides home and Resources.~~ Done 2026-11-29.
 3. The decisions: Fact Check's colours (§1), a tool's chosen value (§3.6), the concept
    figures (§2.4), one chosen state (§4.3).
 4. ~~Phase F, with §4.1 and §4.5.~~ Built 2026-11-24. §4.2 and §4.4 are still open.

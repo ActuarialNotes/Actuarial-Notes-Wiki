@@ -547,13 +547,15 @@ if you need multiple headings, you probably need multiple cards.
 ### 7.2a Grouped lists (`ui/ListPanel.tsx`)
 
 When a card's whole job is to take the reader somewhere, draw it as a **row of a grouped
-list** instead: `ListPanel` (one card surface, `rounded-xl`) holding `ListRow`s, each a link
-or a button with a 48px tile, a title, one truncated line under it and a **chevron**. A row
-answers a press with a wash (`active:` as well as `hover:`, since a phone has no hover) and
-the chevron nudges right. Rows are separated by a hairline inset to start under the text.
+list** instead: `ListPanel` (since 2026-11-29 an outline on the ground, 22px corners, as
+§13.1 draws a card) holding `ListRow`s, each a link or a button with a 48px tile (or, with
+`icon`, a 22px icon), a title, one line under it and a **chevron**, every word in the text
+colour. A row answers a press with a wash (`active:` as well as `hover:`, since a phone has no
+hover) and the chevron nudges right. Rows are separated by a hairline inset to start under the
+text.
 
 - **Facts are text, not pills.** A count or a date goes in the row's `meta` line as
-  `text-xs` muted text, joined by dots. A row of filled pills inside a tappable row reads as
+  14px text, joined by dots; a count that is the row's whole value is its `trailing`. A row of filled pills inside a tappable row reads as
   a panel of small controls, and hides that the whole row is the target. The one thing that
   stays a tag is a status (an exam's *Beta*), set beside the title.
 - **No bars in a row.** A progress bar makes a row two objects; print the number instead.
@@ -561,7 +563,8 @@ the chevron nudges right. Rows are separated by a hairline inset to start under 
   from `sm`); a single destination (Quiz Battle, a guide) is a one-row panel.
 
 The exam lists on the Quiz and Study Guides tabs are the main use — `components/ExamRow.tsx`
-is **the** exam row, shared by both, and an exam's accent is its row's press wash.
+is **the** exam row, shared by both. The exam's colour is on its logo and nowhere else on the
+row; its Beta and In Development tags are outlined words, as the exam switcher draws them.
 
 ### 7.2b Note cards — the Examiner's report shape
 

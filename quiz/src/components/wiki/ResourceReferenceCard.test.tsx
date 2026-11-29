@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ResourceReferenceCard } from './ResourceReferenceCard'
 import { extractSyllabusAssignments, parseResourceMeta, resourceFacts } from '@/lib/resourceMeta'
-import { parseVerification } from '@/lib/verification'
 
 vi.mock('@/lib/supabase', () => ({ supabase: {} }))
 
@@ -43,8 +42,6 @@ function render(raw: string, name: string): string {
     <ResourceReferenceCard
       meta={parseResourceMeta(raw)}
       assignments={extractSyllabusAssignments(raw).assignments}
-      verification={null}
-      contentPath={`Resources/Books/${name}.md`}
       contentName={name}
       onOpen={() => {}}
     />,
@@ -95,9 +92,9 @@ describe('ResourceReferenceCard', () => {
     expect(render(ROSS, 'Ross')).toContain('Get a copy')
   })
 
-  // The date would wrap the pill under "Get a copy" on a phone; it stays in the
-  // tooltip and the panel instead.
-  it('leaves the date off the Fact Check pill, keeping it in the tooltip', () => {
+  // Fact Check is a row of the page's More menu (docs/redesign-spec.md §7.2),
+  // as it is in the reader, so the card itself carries no verdict.
+  it('carries no Fact Check pill', () => {
     const checked = ROSS.replace('ISBN: "978-0-13-475311-9"\n', `ISBN: "978-0-13-475311-9"
 verification:
   status: verified
@@ -111,18 +108,6 @@ verification:
   open_critical: 0
   log: .verify/Resources/Books/Ross.md
 `)
-    const html = renderToStaticMarkup(
-      <ResourceReferenceCard
-        meta={parseResourceMeta(checked)}
-        assignments={[]}
-        verification={parseVerification(checked)}
-        contentPath="Resources/Books/Ross.md"
-        contentName="Ross"
-        onOpen={() => {}}
-      />,
-    )
-    expect(html).toContain('>Fact checked</span>')
-    expect(html).not.toContain('>Fact checked · 9 Oct 2026<')
-    expect(html).toContain('title="Fact checked · 9 Oct 2026.')
+    expect(render(checked, 'Ross')).not.toContain('Fact checked')
   })
 })

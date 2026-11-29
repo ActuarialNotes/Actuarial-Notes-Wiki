@@ -26,10 +26,12 @@ const SCOPES: readonly { value: ExamScope; label: string }[] = [
 ]
 
 export function ExamScopeSwitch({
-  value, onChange, className,
+  value, onChange, yoursLabel, className,
 }: {
   value: ExamScope
   onChange: (next: ExamScope) => void
+  /** The first option's name where it is one exam rather than the reader's (Resources: "Exam 5"). */
+  yoursLabel?: string
   className?: string
 }) {
   return (
@@ -50,7 +52,7 @@ export function ExamScopeSwitch({
             s.value === value ? 'bg-foreground font-bold text-background' : 'font-semibold',
           )}
         >
-          {s.label}
+          {s.value === 'yours' && yoursLabel ? yoursLabel : s.label}
         </button>
       ))}
     </div>

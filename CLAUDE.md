@@ -839,7 +839,8 @@ before touching that area**:
   led to it — commentary sections and a page written without reading its (scanned)
   paper. Read before writing or editing a resource page.
 - `docs/resource-page-v2.md` — **how a resource page is drawn**, the Reference Card: the cover,
-  title and authors, *Read PDF* / *Get a copy* beside the Fact Check pill, the facts as one
+  title and authors, *Read PDF* / *Get a copy* as the one filled button (Fact Check is a row of
+  More, on the page as in the reader), the facts as one
   grouped list with a row per exam on the syllabus (`components/wiki/ResourceReferenceCard.tsx`,
   `resourceFacts`), then the lead and the document's divisions gathered under **Contents** —
   folded into one `<details>` per chapter past 12 rows, with front and back matter named on a

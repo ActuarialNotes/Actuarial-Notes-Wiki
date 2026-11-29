@@ -218,7 +218,7 @@ export function SyllabusBar({
       />
       {raised > 0 && (
         <span
-          className="absolute -inset-y-[3px] rounded-r bg-foreground"
+          className="absolute -inset-y-[3px] rounded-r bg-foreground transition-[width] duration-150 ease-out"
           style={{ left: `calc(${base}% + ${base > 0 ? 2 : 0}px)`, width: `${raised}%`, minWidth: 4 }}
         />
       )}

@@ -149,6 +149,17 @@ export function syllabusGain(beforePct: number, afterPct: number): { pct: number
   return { pct, gain: Math.max(0, pct - Math.round(beforePct)) }
 }
 
+/**
+ * How long (ms) each point of a syllabus gain holds on the results screen as
+ * the figure ticks up from where it was to where it ends. A point or two ticks
+ * slowly enough to hear each click; a big gain speeds up so the whole count
+ * stays under about a second and a half.
+ */
+export function syllabusTickMs(gain: number): number {
+  if (!(gain > 0)) return 0
+  return Math.floor(Math.min(260, Math.max(60, 1400 / gain)))
+}
+
 /** "23 min", "45 sec", "1 hr 5 min": the time a quiz took. */
 export function timeTaken(seconds: number | null | undefined): string | null {
   if (seconds == null || !Number.isFinite(seconds) || seconds < 0) return null

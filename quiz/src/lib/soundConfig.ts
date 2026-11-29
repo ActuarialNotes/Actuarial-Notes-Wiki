@@ -94,6 +94,11 @@ export type SoundEvent =
    * `levelUp` fanfare — see `combo`.
    */
   | 'levelUpStep'
+  /**
+   * One point of the syllabus counted up on the results screen: a wooden
+   * counter's wheel clicking over. Climbs a rung per point — see `combo`.
+   */
+  | 'syllabusTick'
   /** Gems / quest rewards paid out. */
   | 'reward'
   /** The daily streak grows. */
@@ -1084,6 +1089,23 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     combo: { steps: [0, 2, 4, 7, 9], resetMs: 2500 },
     noise: [mallet(0, 0.24)],
     tones: [...bar(C5, { at: 0, dur: 0.4, gain: 0.5, hold: 0.02 })],
+  },
+  syllabusTick: {
+    // The syllabus counted up on the results, one point at a time: the wheel
+    // of a wooden tally counter clicking over. A dry knock of the wheel and a
+    // short, small wooden note a rung higher per point, so a gain of five is
+    // heard as five steps up. Quieter and shorter than `levelUpStep`, which
+    // can ring just before it: a run of these is a ratchet, not a melody.
+    gain: 0.42,
+    throttleMs: 45,
+    lowpass: 6000,
+    space: 0.1,
+    combo: { steps: [0, 2, 4, 7, 9], resetMs: 1200, bloom: 1.3 },
+    noise: [
+      { at: 0, dur: 0.006, from: 3200, to: 2600, type: 'bandpass', q: 1.6, gain: 0.22, swell: 0 },
+      mallet(0, 0.2),
+    ],
+    tones: [...bar(C5, { at: 0.004, dur: 0.18, gain: 0.42 })],
   },
   reward: {
     // Gems paid out: glass beads dropped into a dish. Six of them, uneven, in

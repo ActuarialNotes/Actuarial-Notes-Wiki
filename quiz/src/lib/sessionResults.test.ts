@@ -9,6 +9,7 @@ import {
   resultRows,
   rowConcept,
   syllabusGain,
+  syllabusTickMs,
   timeTaken,
   toFix,
 } from './sessionResults'
@@ -123,5 +124,19 @@ describe('words', () => {
     expect(askedPhrase(2)).toBe('any two')
     expect(askedPhrase(12)).toBe('any 12')
     expect(askedPhrase(null)).toBeNull()
+  })
+})
+
+describe('syllabusTickMs', () => {
+  it('ticks a small gain slowly and a big one fast, never past the bounds', () => {
+    expect(syllabusTickMs(0)).toBe(0)
+    expect(syllabusTickMs(1)).toBe(260)
+    expect(syllabusTickMs(3)).toBe(260)
+    expect(syllabusTickMs(10)).toBe(140)
+    expect(syllabusTickMs(60)).toBe(60)
+  })
+
+  it('keeps a whole count under about a second and a half until the floor', () => {
+    for (const gain of [6, 10, 15, 23]) expect(gain * syllabusTickMs(gain)).toBeLessThanOrEqual(1400)
   })
 })

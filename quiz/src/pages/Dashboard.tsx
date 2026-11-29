@@ -444,7 +444,6 @@ export default function Dashboard() {
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
       missedToday={0}
       onFixMissed={() => {}}
-      onKeepGoing={() => {}}
       expanded={wide}
       otherDay={{ title: dayTitle(shownDay), onToday: backToToday }}
       reading={otherDayReading}
@@ -475,7 +474,6 @@ export default function Dashboard() {
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
       missedToday={session.missedToday.length}
       onFixMissed={session.fixMissed}
-      onKeepGoing={session.keepGoing}
       expanded={wide}
       reading={todayReading}
       pace={!isPro && !subscriptionLoading ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}

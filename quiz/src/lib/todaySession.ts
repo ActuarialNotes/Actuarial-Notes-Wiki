@@ -17,7 +17,7 @@
 // A paid plan's Learn and Review come from today's study plan; a free reader's
 // Learn is the next New concepts in syllabus order and Review the concepts
 // closest to stepping down a level. What doesn't fit stays outstanding and is
-// offered again tomorrow, or today by "Keep going".
+// offered again tomorrow.
 //
 // The session is **frozen for the day** once it is built (`StoredSession`):
 // learning a concept makes it no longer New, and a list rebuilt from the
@@ -45,8 +45,6 @@ export const PLAN_LENGTH = 'plan' as const
 export type SessionChoice = SessionLength | typeof PLAN_LENGTH
 /** Every choice, the plan's first. */
 export const SESSION_CHOICES: readonly SessionChoice[] = [PLAN_LENGTH, ...SESSION_LENGTHS]
-/** The length "Keep going" adds once today's session is finished. */
-export const KEEP_GOING_LENGTH: SessionLength = 10
 
 export function isSessionLength(value: unknown): value is SessionLength {
   return typeof value === 'number' && (SESSION_LENGTHS as readonly number[]).includes(value)

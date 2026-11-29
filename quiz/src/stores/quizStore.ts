@@ -21,7 +21,14 @@ import { useFlashcards } from '@/hooks/useFlashcards'
 import { trackConceptCollected, trackConceptRetention } from '@/lib/analytics'
 import type { RetentionAnswer } from '@/lib/learningSignals'
 import type { PendingAnswer } from '@/lib/pendingAnswer'
-import { normalizeSearch, type QuizSessionStatus } from '@/lib/quizResume'
+import {
+  normalizeSearch,
+  restoreSession,
+  savedSession,
+  SAVED_QUESTIONS_KEY,
+  SAVED_SESSION_KEY,
+  type QuizSessionStatus,
+} from '@/lib/quizResume'
 import { scoredQuestions } from '@/lib/quizScore'
 import { finalSegments, type StepKind } from '@/lib/sessionProgress'
 import { writtenGradeDrafts, writtenGradeRows, type WrittenSource } from '@/lib/writtenGrades'
@@ -668,8 +675,8 @@ const initialState = {
   responses: {} as Record<string, Response>,
   flaggedIds: [] as string[],
   mode: 'quiz' as QuizMode,
-  startedAt: null,
-  questionStartedAt: null,
+  startedAt: null as Date | null,
+  questionStartedAt: null as Date | null,
   status: 'idle' as QuizStatus,
   error: null,
   manualGrades: {} as Record<string, SelfGrade>,
@@ -682,8 +689,42 @@ const initialState = {
   steps: null as StepKind[] | null,
 }
 
+// A quiz in progress survives a reload (lib/quizResume.ts, "Surviving a
+// reload"): read back here when the app starts, written below on every change.
+function loadSavedSession(): Partial<typeof initialState> {
+  try {
+    const restored = restoreSession<Question>(
+      localStorage.getItem(SAVED_QUESTIONS_KEY),
+      localStorage.getItem(SAVED_SESSION_KEY),
+    )
+    if (!restored) return {}
+    const s = restored.session
+    return {
+      questions: restored.questions,
+      currentIndex: s.currentIndex,
+      responses: s.responses as Record<string, Response>,
+      flaggedIds: s.flaggedIds,
+      mode: s.mode as QuizMode,
+      startedAt: s.startedAt !== null ? new Date(s.startedAt) : null,
+      questionStartedAt: s.questionStartedAt !== null ? new Date(s.questionStartedAt) : null,
+      status: s.status,
+      manualGrades: s.manualGrades as Record<string, SelfGrade>,
+      search: s.search,
+      timer: s.timer as QuizTimerState | null,
+      pending: s.pending as PendingAnswer | null,
+      conceptListDismissed: s.conceptListDismissed,
+      sheets: s.sheets,
+      sheetOpen: s.sheetOpen,
+      steps: s.steps as StepKind[] | null,
+    }
+  } catch {
+    return {}
+  }
+}
+
 export const useQuizStore = create<QuizStore>((set, get) => ({
   ...initialState,
+  ...loadSavedSession(),
 
   startQuiz(questions, mode, search = '', steps = null) {
     set({
@@ -951,6 +992,25 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     set({ conceptListDismissed: true })
   },
 }))
+
+// Write the session as it changes; clear it once the quiz is over or left.
+// Best-effort: a full or blocked storage must never break the quiz.
+useQuizStore.subscribe((state, prev) => {
+  try {
+    const saved = savedSession(state)
+    if (!saved) {
+      if (savedSession(prev)) {
+        localStorage.removeItem(SAVED_SESSION_KEY)
+        localStorage.removeItem(SAVED_QUESTIONS_KEY)
+      }
+      return
+    }
+    if (state.questions !== prev.questions || !savedSession(prev)) {
+      localStorage.setItem(SAVED_QUESTIONS_KEY, JSON.stringify(state.questions))
+    }
+    localStorage.setItem(SAVED_SESSION_KEY, JSON.stringify(saved))
+  } catch { /* ignore */ }
+})
 
 export function readLastSession(): CompletedSession | null {
   try {

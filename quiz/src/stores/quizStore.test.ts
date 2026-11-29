@@ -127,3 +127,18 @@ describe('completeQuiz collects a card on reaching Level 1 (guest)', () => {
     expect(readLastSession()?.masteryTransitions?.[0]?.collected).toBeUndefined()
   })
 })
+
+describe('a quiz in progress is kept for a reload', () => {
+  it('is written as it is answered and cleared when it is left', () => {
+    const qs = [question('q1', 'Concepts/Annuity'), question('q2', 'Concepts/Annuity')]
+    useQuizStore.getState().startQuiz(qs, 'quiz', '?exam=FM')
+    useQuizStore.getState().answerQuestion('q1', 'A')
+    const saved = JSON.parse(store.get('actuarial_quiz_session_v1')!)
+    expect(saved.responses.q1.chosen).toBe('A')
+    expect(saved.search).toBe('?exam=FM')
+    expect(JSON.parse(store.get('actuarial_quiz_questions_v1')!).map((q: Question) => q.id)).toEqual(['q1', 'q2'])
+    useQuizStore.getState().leaveQuiz()
+    expect(store.has('actuarial_quiz_session_v1')).toBe(false)
+    expect(store.has('actuarial_quiz_questions_v1')).toBe(false)
+  })
+})

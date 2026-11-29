@@ -71,7 +71,7 @@ export function ArtStage({
       )}
     >
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_15%_0%,hsl(var(--background)/0.55),transparent_60%)]" />
-      <div className="flex h-full w-full items-center justify-center transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-[1.04]">
+      <div className="flex h-full w-full items-center justify-center transition-transform duration-300 ease-paper motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-[1.04]">
         {children}
       </div>
       {overlay}
@@ -100,7 +100,7 @@ function BookBinding({ face, spine, style }: { face: ReactNode; spine: string; s
       <span
         className={cn(
           'relative block h-full [transform-style:preserve-3d] [transform:rotateY(30deg)]',
-          'transition-transform duration-500 ease-out motion-safe:group-hover:[transform:rotateY(18deg)]',
+          'transition-transform duration-500 ease-paper motion-safe:group-hover:[transform:rotateY(18deg)]',
         )}
       >
         <span

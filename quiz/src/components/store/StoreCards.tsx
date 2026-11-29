@@ -39,7 +39,7 @@ export const DEADLINE_SOON_DAYS = 14
 
 const CARD =
   'group relative w-full overflow-hidden rounded-xl bg-card text-left text-card-foreground shadow-[var(--shadow-card)] ' +
-  'transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg motion-safe:hover:-translate-y-0.5 ' +
+  'transition-[box-shadow,transform] duration-200 ease-paper hover:shadow-lg motion-safe:hover:-translate-y-0.5 ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
 /** The exams a product is for, as a row of the ladder's own tiles. */

@@ -114,7 +114,7 @@ export function DeckHome({
             <div
               key={mode}
               className={cn(
-                'absolute top-0 transition-[left,transform,width,height] duration-300 ease-[cubic-bezier(0.25,0.6,0.3,1)]',
+                'absolute top-0 transition-[left,transform,width,height] duration-300 ease-[var(--paper-ease)]',
                 up ? 'z-10 h-[270px] w-[190px]' : 'h-[214px] w-[150px]',
               )}
               style={{

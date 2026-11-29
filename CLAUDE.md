@@ -1444,8 +1444,9 @@ Other important `lib/` modules:
   navigation goes through it** without opting in: `components/PaperRouter.tsx` is
   `BrowserRouter` with the history listener wrapped, so links, `navigate()` and the browser's
   Back all animate; a `REPLACE` (a redirect) and a query/hash-only change don't. One curve
-  and one pace for every move (`--paper-ease`, which decelerates *evenly* — a steeper curve
-  crawls its second half and reads as freezing, then snapping in), every move ends with the
+  and one pace for every move (`--paper-ease`, the **smear cut** of `lib/motion.ts`: eased off
+  its place, the middle of the journey skipped in one frame, eased into the new one — the
+  same curve every list, pill, sheet, count and transition in the app runs on), every move ends with the
   arriving sheet exactly where the page lies, and **everything on a page travels with its
   page**: nothing but the chrome (`paper-rail`, `paper-bar`) is given a
   `view-transition-name`, because an object lifted out flies against its sliding sheet —

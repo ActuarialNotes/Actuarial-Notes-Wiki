@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { motionAllowed } from '@/lib/viewTransition'
+import { SMEAR_EASING } from '@/lib/motion'
 import { isClearColor, isOn, movedPicks, PICK_ATTRIBUTES, type PickChange } from '@/lib/pickSlide'
 
 const SLIDE_MS = 240
-const EASE = 'cubic-bezier(0.25, 0.6, 0.3, 1)'
 /** A set that keeps its picks where they are: mark it, or any ancestor, `data-pick-slide="none"`. */
 const OPT_OUT = '[data-pick-slide="none"]'
 
@@ -63,7 +63,7 @@ function slide(from: HTMLElement, to: HTMLElement) {
   const box = (r: DOMRect) => ({
     left: `${r.left + x}px`, top: `${r.top + y}px`, width: `${r.width}px`, height: `${r.height}px`,
   })
-  const animation = ghost.animate([box(a), box(b)], { duration: SLIDE_MS, easing: EASE, fill: 'both' })
+  const animation = ghost.animate([box(a), box(b)], { duration: SLIDE_MS, easing: SMEAR_EASING, fill: 'both' })
   animation.onfinish = finish
   animation.oncancel = finish
 }

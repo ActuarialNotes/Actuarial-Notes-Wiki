@@ -4,16 +4,19 @@ import { ChevronLeft, Plus, Trash2 } from 'lucide-react'
 import { Chevron, StepBar } from '@/components/apply/ApplyParts'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
-import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Group, GroupRow } from '@/components/ui/GroupedList'
+import { BriefTile } from '@/components/project/BriefTile'
 import { NewProjectDialog } from '@/components/project/NewProjectDialog'
 import { ProjectDialog } from '@/components/project/shared'
-import { projectCase as findCase } from '@/data/pcpaProjects'
+import { projectCase as findCase, type ProjectCase } from '@/data/pcpaProjects'
 import { PROJECT_PROGRAMMES, type ProjectProgramme } from '@/data/projects'
 import { useAuth } from '@/hooks/useAuth'
 import { backLabel, useBack } from '@/hooks/useBack'
 import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
-import { briefRoute } from '@/lib/attemptViews'
+import { ATTEMPT_VIEW_LABEL, briefRoute } from '@/lib/attemptViews'
 import { attemptPhase, attemptRoute, timeLeft, visibleTo, type ProjectAttempt } from '@/lib/pcpaAttempt'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
@@ -25,12 +28,15 @@ import { wikiRoute } from '@/lib/wikiRoutes'
  * the exam's colour on its logo alone, one filled button.
  *
  * With Pro (`canStart`) it is the candidate's own work: the attempts still
- * open, each with its four steps, then the submitted ones, and **New project**,
- * which opens the sheet the briefs are chosen from (`NewProjectDialog`).
+ * open, each a card with its four steps and where it carries on, then the
+ * submitted ones, and **New project**, which opens the sheet the briefs are
+ * chosen from (`NewProjectDialog`). With no attempts yet it shows the briefs.
  *
  * Without Pro there are no attempts to come back to, so the page is the
- * catalogue: every brief, each opening on its own page to be read
- * (`BriefPage`), where starting it leads to Upgrade.
+ * catalogue: every brief as a card that reads like its memo (the question it
+ * asks, what it models), each opening on its own page to be read (`BriefPage`),
+ * and **Upgrade to Pro** at the foot. An exam's rules and next window sit
+ * behind one row, "How PCPA works", that opens them in a popup.
  *
  * Signed in, attempts are saved to the account and follow the candidate to
  * any device; signed out they live in this browser alone, and the page says so.
@@ -69,85 +75,175 @@ function formatSpan(from: Date, to: Date) {
   return from.getMonth() === to.getMonth() ? `${day(from)} – ${to.getDate()}` : `${day(from)} – ${day(to)}`
 }
 
-/** One exam's briefs: its logo and published rules, then a row per brief. */
-function ProgrammeBriefs({ programme }: { programme: ProjectProgramme }) {
-  const next = programme.nextWindow?.(new Date())
+const shortDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+
+/** The next window in a line, with the registration deadline while it is still ahead. */
+function windowLine(programme: ProjectProgramme, now: Date): string | null {
+  const next = programme.nextWindow?.(now)
+  if (!next) return null
+  const span = `Next window ${formatSpan(next.opens, next.closes)}`
+  return next.registrationDeadline.getTime() >= now.getTime() ? `${span} · Register by ${shortDate(next.registrationDeadline)}` : span
+}
+
+/** The exam's rules and dates, behind one row: what the popup holds, and the next date on the row. */
+function ProgrammeRow({ programme }: { programme: ProjectProgramme }) {
+  const [open, setOpen] = useState(false)
+  const now = new Date()
+  const line = windowLine(programme, now)
+  const next = programme.nextWindow?.(now)
+  const titleId = `programme-${programme.id}-title`
   return (
-    <section aria-label={`${programme.label} projects`} className="flex flex-col gap-3.5">
-      <div className="flex items-center gap-3">
-        <ExamLogo examKey={programme.examKey} size="md" />
-        <div className="min-w-0 flex-1">
-          <Link to={wikiRoute({ kind: 'exam', name: programme.examPage })} className="block text-[17px] font-semibold underline-offset-4 hover:underline">
-            {programme.label}
-          </Link>
-          <p className="truncate text-sm">{programme.name}</p>
-        </div>
-      </div>
-      <p className="text-[15px] leading-relaxed">
-        {programme.facts.join(' · ')}
-        {next && <><br /><span className="font-semibold">Next CAS window {formatSpan(next.opens, next.closes)}</span></>}
-        {' · '}
-        <a href={programme.source.url} target="_blank" rel="noreferrer" title={programme.source.label} className="underline underline-offset-4">Source</a>
-      </p>
-      <div className={cn(OUTLINE_TILE, 'flex flex-col px-4')}>
-        {programme.briefs.map(brief => {
-          const files = brief.dictionary.length
-          return (
-            <Link key={brief.id} to={briefRoute(brief.id)} className={cn(OUTLINE_ROW_RULE, 'flex items-center gap-3 py-3.5', FOCUS)} data-testid="brief-row">
-              <span className="min-w-0 flex-1">
-                <span className="block text-[17px] font-semibold leading-snug">{brief.title}</span>
-                <span className="mt-0.5 block text-[15px]">{brief.company}</span>
-                <span className="mt-0.5 block text-sm">{brief.line} · {files === 1 ? '1 data set' : `${files} data sets`}</span>
-              </span>
-              <Chevron />
-            </Link>
-          )
-        })}
-      </div>
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex w-full items-center gap-3 px-4 py-3 text-left')}
+        data-testid="programme-row"
+      >
+        <ExamLogo examKey={programme.examKey} size="sm" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-semibold">How {programme.label} works</span>
+          {line && <span className="mt-0.5 block text-[13px]">{line}</span>}
+        </span>
+        <Chevron />
+      </button>
+      {open && (
+        <Popup onClose={() => setOpen(false)} labelledBy={titleId}>
+          <div className="flex items-center gap-3">
+            <ExamLogo examKey={programme.examKey} size="md" />
+            <div className="min-w-0">
+              <PopupTitle id={titleId}>How {programme.label} works</PopupTitle>
+              <p className="text-sm">{programme.name}</p>
+            </div>
+          </div>
+          <Group label="The project">
+            {programme.rules.map(r => <GroupRow key={r.label} label={r.label} value={r.value} />)}
+          </Group>
+          {next && (
+            <Group label="Next window">
+              <GroupRow label="Register by" value={shortDate(next.registrationDeadline)} />
+              <GroupRow label="Window" value={formatSpan(next.opens, next.closes)} />
+            </Group>
+          )}
+          <p className="text-[13px] leading-relaxed">
+            From the{' '}
+            <a href={programme.source.url} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">{programme.source.label}</a>.{' '}
+            <Link to={wikiRoute({ kind: 'exam', name: programme.examPage })} className="font-semibold underline underline-offset-4">Read the {programme.label} study guide</Link>
+          </p>
+        </Popup>
+      )}
+    </>
+  )
+}
+
+/** One brief as a card: its tile, title, the question its memo asks, and what it models. */
+function BriefCard({ brief }: { brief: ProjectCase }) {
+  const files = brief.dictionary.length
+  return (
+    <Link
+      to={briefRoute(brief.id)}
+      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex flex-col gap-2.5 p-4')}
+      data-testid="brief-row"
+    >
+      <span className="flex items-center gap-3">
+        <BriefTile caseId={brief.id} size="md" />
+        <span className="min-w-0 flex-1 text-[17px] font-semibold leading-snug">{brief.title}</span>
+      </span>
+      <span className="text-[15px] leading-snug">{brief.question}</span>
+      <span className="flex flex-wrap gap-1.5">
+        {[brief.target, brief.lineShort, files === 1 ? '1 data set' : `${files} data sets`].map(chip => (
+          <span key={chip} className="rounded-full border border-border px-2.5 py-0.5 text-[13px] font-semibold">{chip}</span>
+        ))}
+      </span>
+    </Link>
+  )
+}
+
+/** One exam's briefs: the row to its rules, then a card per brief. */
+function ProgrammeBriefs({ programme }: { programme: ProjectProgramme }) {
+  return (
+    <section aria-label={`${programme.label} projects`} className="flex flex-col gap-3">
+      <ProgrammeRow programme={programme} />
+      {programme.briefs.map(brief => <BriefCard key={brief.id} brief={brief} />)}
     </section>
   )
 }
 
-/** The page for a reader without Pro: the briefs, each to be read. */
-function BriefsCatalogue() {
+/** The page's foot: its one filled button, above the place bar. */
+function Foot({ children }: { children: ReactNode }) {
   return (
-    <div className={cn(GROUND, 'min-h-dvh')} data-testid="briefs-catalogue">
-      <div className="mx-auto flex max-w-xl flex-col gap-[22px] px-5 pb-24 pt-6 sm:px-6 lg:pt-10">
-        <PageHeader>
-          <span className="shrink-0 rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-[13px] font-bold">Pro</span>
-        </PageHeader>
-        <p className="text-base leading-normal">
-          Read any brief. Working one in R or Python, with its data and a graded report, is part of Pro.
-        </p>
-        {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
-      </div>
+    <div className="sticky bottom-[var(--place-bar-height,0px)] shrink-0 border-t border-border bg-ground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
+      {children}
     </div>
   )
 }
 
-/** How an attempt stands, in a few words: its time left, that it is practice, or when it went in. */
-function attemptStanding(attempt: ProjectAttempt, now: number): string {
-  if (attempt.submittedAt !== null) return `Submitted ${new Date(attempt.submittedAt).toLocaleDateString()}`
-  if (attempt.deadline === null) return 'Practice'
-  return attemptPhase(attempt, now) === 'closed' ? 'Window closed' : timeLeft(attempt.deadline, now).label
+const MAIN = cn('mx-auto flex h-[58px] w-full max-w-xl items-center justify-center gap-2.5 rounded-full bg-primary px-6 text-lg font-bold text-primary-foreground transition-colors hover:bg-primary/90', FOCUS)
+
+/** The page for a reader without Pro: the briefs, each to be read. */
+function BriefsCatalogue() {
+  return (
+    <div className={cn(GROUND, 'flex min-h-dvh flex-col')} data-testid="briefs-catalogue">
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-[22px] px-5 pb-8 pt-6 sm:px-6 lg:pt-10">
+        <PageHeader />
+        <p className="text-base leading-normal">Practice for PCPA on a business problem with real-sized data.</p>
+        {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
+      </div>
+      <Foot>
+        <Link to="/upgrade" className={MAIN} data-testid="projects-upgrade">Upgrade to Pro</Link>
+      </Foot>
+    </div>
+  )
 }
 
-function AttemptRow({ attempt, now, onDelete }: { attempt: ProjectAttempt; now: number; onDelete: () => void }) {
-  const submitted = attempt.submittedAt !== null
+function DeleteButton({ onDelete }: { onDelete: () => void }) {
+  return (
+    <button type="button" aria-label="Delete attempt" onClick={onDelete} className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-md', FOCUS)}>
+      <Trash2 className="h-[18px] w-[18px]" aria-hidden />
+    </button>
+  )
+}
+
+/** An attempt still open, as a card: its brief, time left, the four steps, and where it carries on. */
+function OpenAttemptCard({ attempt, now, onDelete }: { attempt: ProjectAttempt; now: number; onDelete: () => void }) {
+  const c = findCase(attempt.caseId)
+  const overview = c ? attemptOverview(attempt, c.questions, recordTally(attempt)) : null
+  const rehearsal = attempt.deadline !== null
+  const status = !rehearsal ? null : attemptPhase(attempt, now) === 'closed' ? 'Window closed' : timeLeft(attempt.deadline!, now).label
+  return (
+    <div className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')} data-testid="attempt-card">
+      <Link to={attemptRoute(attempt.id)} className={cn('flex flex-col gap-3 rounded-lg', FOCUS)}>
+        <span className="flex items-center gap-3">
+          {c && <BriefTile caseId={c.id} size="md" />}
+          <span className="min-w-0 flex-1 text-[17px] font-semibold leading-snug">{c?.title ?? attempt.caseId}</span>
+          {status && <span className="shrink-0 text-sm font-semibold tabular-nums">{status}</span>}
+        </span>
+        {overview && <StepBar overview={overview} size="sm" />}
+      </Link>
+      <span className="flex items-center gap-3">
+        <span className="min-w-0 flex-1 text-sm">
+          {rehearsal ? 'Rehearsal' : 'Practice'}
+          {overview && <> · <Link to={attemptRoute(attempt.id, overview.current)} className="font-semibold underline-offset-4 hover:underline">Continue in {ATTEMPT_VIEW_LABEL[overview.current]}</Link></>}
+        </span>
+        <DeleteButton onDelete={onDelete} />
+      </span>
+    </div>
+  )
+}
+
+/** A submitted attempt: a row leading to its results. */
+function SubmittedRow({ attempt, onDelete }: { attempt: ProjectAttempt; onDelete: () => void }) {
   const c = findCase(attempt.caseId)
   return (
-    <div className={cn(OUTLINE_ROW_RULE, 'relative py-3.5')}>
-      <Link to={attemptRoute(attempt.id, submitted ? 'results' : undefined)} className={cn('flex flex-col gap-2.5 rounded-lg', FOCUS)}>
-        {/* Room on the right for the delete button, which sits over this line. */}
-        <span className="flex min-h-8 items-center gap-3 pr-10">
-          <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{c?.title ?? attempt.caseId}</span>
-          <span className="shrink-0 text-sm font-semibold tabular-nums">{attemptStanding(attempt, now)}</span>
+    <div className={cn(OUTLINE_ROW_RULE, 'flex items-center gap-2 py-3')}>
+      <Link to={attemptRoute(attempt.id, 'results')} className={cn('flex min-w-0 flex-1 items-center gap-3 rounded-lg', FOCUS)}>
+        {c && <BriefTile caseId={c.id} size="sm" />}
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-semibold">{c?.title ?? attempt.caseId}</span>
+          <span className="block text-[13px]">Submitted {new Date(attempt.submittedAt!).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · See results</span>
         </span>
-        {!submitted && c && <StepBar overview={attemptOverview(attempt, c.questions, recordTally(attempt))} size="sm" />}
       </Link>
-      <button type="button" aria-label="Delete attempt" onClick={onDelete} className={cn('absolute right-0 top-3 flex h-9 w-9 items-center justify-end rounded-md', FOCUS)}>
-        <Trash2 className="h-[18px] w-[18px]" aria-hidden />
-      </button>
+      <DeleteButton onDelete={onDelete} />
     </div>
   )
 }
@@ -182,16 +278,9 @@ function AttemptsHome() {
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-[22px] px-5 pb-8 pt-6 sm:px-6 lg:pt-10">
         <PageHeader />
 
-        {attempts.length === 0 && (
-          <p className="text-base leading-normal">Pick a brief, then build and report on a GLM in R or Python.</p>
-        )}
-
         {open.length > 0 && (
-          <section>
-            <SectionHeading>In progress</SectionHeading>
-            <div className={cn(OUTLINE_TILE, 'flex flex-col px-4')}>
-              {open.map(a => <AttemptRow key={a.id} attempt={a} now={now} onDelete={() => setDeleting(a.id)} />)}
-            </div>
+          <section aria-label="In progress" className="flex flex-col gap-3">
+            {open.map(a => <OpenAttemptCard key={a.id} attempt={a} now={now} onDelete={() => setDeleting(a.id)} />)}
           </section>
         )}
 
@@ -199,9 +288,18 @@ function AttemptsHome() {
           <section>
             <SectionHeading>Submitted</SectionHeading>
             <div className={cn(OUTLINE_TILE, 'flex flex-col px-4')}>
-              {submitted.map(a => <AttemptRow key={a.id} attempt={a} now={now} onDelete={() => setDeleting(a.id)} />)}
+              {submitted.map(a => <SubmittedRow key={a.id} attempt={a} onDelete={() => setDeleting(a.id)} />)}
             </div>
           </section>
+        )}
+
+        {attempts.length === 0 ? (
+          <>
+            <p className="text-base leading-normal">Pick a brief, then build and report on a GLM in R or Python.</p>
+            {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
+          </>
+        ) : (
+          PROJECT_PROGRAMMES.map(p => <ProgrammeRow key={p.id} programme={p} />)
         )}
 
         {/* Where the attempts are kept and, signed out, how to keep them for good. */}
@@ -216,17 +314,12 @@ function AttemptsHome() {
         )}
       </div>
 
-      <div className="sticky bottom-[var(--place-bar-height,0px)] shrink-0 border-t border-border bg-ground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
-        <button
-          type="button"
-          onClick={() => setCreating(true)}
-          data-sound="press"
-          className={cn('mx-auto flex h-[58px] w-full max-w-xl items-center justify-center gap-2.5 rounded-full bg-primary px-6 text-lg font-bold text-primary-foreground transition-colors hover:bg-primary/90', FOCUS)}
-        >
+      <Foot>
+        <button type="button" onClick={() => setCreating(true)} data-sound="press" className={MAIN}>
           <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden />
           New project
         </button>
-      </div>
+      </Foot>
 
       {creating && <NewProjectDialog attempts={attempts} owner={userId ?? undefined} onClose={() => setCreating(false)} />}
 

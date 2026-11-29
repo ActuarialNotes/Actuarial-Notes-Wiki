@@ -11,11 +11,12 @@ import { examPageIdFromFile } from './examMenu'
 import { examStatus } from './examStatus'
 import { examHue } from './examColors'
 import { wikiExamIdToProgressKey } from './wikiParser'
+import { isSyllabusPage } from './wikiParser'
 
 const VAULT = resolve(__dirname, '../../..')
 
 const examPages: Record<string, string> = {}
-for (const f of readdirSync(VAULT)) if (/^Exam .*\.md$/.test(f)) examPages[f] = readFileSync(resolve(VAULT, f), 'utf8')
+for (const f of readdirSync(VAULT)) if (isSyllabusPage(f)) examPages[f] = readFileSync(resolve(VAULT, f), 'utf8')
 
 const pages = new Map<string, { name: string; markdown: string }>()
 for (const f of readdirSync(resolve(VAULT, 'Concepts'))) {

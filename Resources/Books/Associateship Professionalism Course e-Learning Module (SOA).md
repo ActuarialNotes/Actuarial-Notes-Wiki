@@ -10,7 +10,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d65531244355f9420f5c9c323be1d159c23f9de06a426e8128fcddba8a023ef6
+  content_hash: sha256:572e8c638cec3361d1f4329ba3ed826e938dddd8785b8f177b99ec247a5396b4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -21,7 +21,7 @@ verification:
 The online e-Learning module of the Society of Actuaries' Associateship Professionalism Course (APC), the final requirement for the ASA designation and CERA credential. In the Virtual APC, candidates complete the module on their own (estimated 3–4 hours) within approximately 14 days, before a virtual case discussion; the SOA says the module covers the Code of Professional Conduct, Standards of Practice, ethics and legal liability.
 
 > [!info] On the syllabus
-> - [[Exam APC (SOA)|Exam APC]] — the SOA publishes no reading list; the course's material is its e-Learning module and the case studies discussed in the session
+> - [[APC (SOA)|APC]] — the SOA publishes no reading list; the course's material is its e-Learning module and the case studies discussed in the session
 
 > [!note] Contents unavailable
 > The module is available only to candidates scheduled for an APC session, so its content and titles could not be read. This page records the SOA's description of the module from its APC pages.

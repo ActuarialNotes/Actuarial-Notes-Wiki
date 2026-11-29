@@ -86,7 +86,7 @@ def exam_identity(data: dict) -> dict:
 
 
 def page_name(data: dict) -> str:
-    return f"Exam {exam_identity(data)['exam_id']} ({data.get('body', 'SOA')}).md"
+    return vl.syllabus_page_file(exam_identity(data)["exam_id"], data.get("body", "SOA"))
 
 
 def clean_name(text: str) -> str:
@@ -137,6 +137,16 @@ def singular_phrase(phrase: str) -> str:
     return " ".join(words[:-1] + [singular(words[-1])]) if words else phrase
 
 
+_PLAIN: dict[str, frozenset[str]] | None = None
+
+
+def _plain() -> dict[str, frozenset[str]]:
+    global _PLAIN
+    if _PLAIN is None:
+        _PLAIN = sl.load_plain()
+    return _PLAIN
+
+
 class Linker:
     """Resolves a noun phrase to the concept page it names (or should name)."""
 
@@ -144,6 +154,8 @@ class Linker:
         self.vault, self.wiki_id = vault, wiki_id
         self.tables = tables or vl.load_aliases()
         self.cache: dict[str, str] = {}
+        # the phrases a person judged to name no concept on this exam (syllabus_plain.json)
+        self.plain = _plain().get(wiki_id, frozenset())
 
     def target(self, phrase: str) -> str:
         key = phrase.lower()
@@ -222,12 +234,12 @@ class Linker:
         recommend assumptions") — so every objective names at least one
         concept; a sub-item or a preamble needn't."""
         out, last = [], 0
-        found = sl.noun_phrases(text)
+        found = [f for f in sl.noun_phrases(text) if vl.normalize_term(f[2]) not in self.plain]
         grown = []
         for start, end, phrase in found:
             ext = self.extend(text, start, end, [f for f in found if f[0] != start])
             grown.append(ext or (start, end, phrase))
-        phrases = [p for p in grown if sl.needs_note(p[2], lambda w: self.existing(w) is not None)]
+        phrases = [p for p in grown if sl.needs_note(p[2], lambda w: self.existing(w) is not None, self.plain)]
         if not phrases and fallback:
             phrases = grown[-1:]
             if not phrases:
@@ -374,15 +386,34 @@ class Chosen:
     def __init__(self, text: str = ""):
         self.target: dict[str, str] = {}
         self.plain: set[str] = set()
-        self.key_concepts: dict[str, list[str]] = {}   # objective's words → its *Key concepts:* lines
+        # Both keyed by where a line sits — its callout's title, the bold group
+        # label over it, its words — since a syllabus can repeat a line word for
+        # word under two groups ("Apply the distribution to an application…").
+        self.key_concepts: dict[tuple, list[str]] = {}  # (title, group, objective's words) → its *Key concepts:* lines
+        self.linked: dict[tuple, str] = {}              # (title, group, plain text) → the page's linked form of it
+        self.by_text: dict[str, list[str]] = {}         # plain text → every linked form of it, for a moved line
         if not text:
             return
         page = sl.parse_exam_page("", text)
         for section in page.sections:
-            for o in section.objectives:
-                lines = [x for x in o.extra if sl.KEY_CONCEPTS_RE.match(x)]
-                if lines:
-                    self.key_concepts[" ".join(_words(o.text))] = lines
+            group, objective = None, None
+            for line in section.lines:
+                content = re.sub(r"^\s*(?:\d+\.|-)\s+", "", line).rstrip()
+                if sl.KEY_CONCEPTS_RE.match(line):
+                    if objective is not None:
+                        self.key_concepts.setdefault((section.title, group, objective), []).append(line.rstrip())
+                    continue
+                bold = re.match(r"^\*\*(.*)\*\*$", content)
+                if bold:
+                    group = bold.group(1)
+                    continue
+                if not content:
+                    continue
+                plain = sl.strip_links(content)
+                if sl.OBJECTIVE_RE.match(line):
+                    objective = " ".join(_words(plain))
+                self.linked.setdefault((section.title, group, plain), content)
+                self.by_text.setdefault(plain, []).append(content)
         for line in page.source_lines:
             top = re.match(r"^-\s+(.*?)\s*$", line)
             if not top:
@@ -394,6 +425,17 @@ class Chosen:
             link = links[0]
             shown = link.display or link.target
             self.target.setdefault(shown, link.target)
+
+    def link(self, linker: "Linker", where: tuple, text: str, fallback: bool = True) -> str:
+        """The page's own links for a line whose words haven't changed — a person
+        may have re-pointed, added or removed them (and the phrases they left
+        plain are in syllabus_plain.json) — or else the linker's. `where` is the
+        line's (callout title, group label); a line found only elsewhere on the
+        page is taken from there when the page writes it once."""
+        kept = self.linked.get((*where, text))
+        if kept is None and len(self.by_text.get(text, [])) == 1:
+            kept = self.by_text[text][0]
+        return kept if kept is not None else linker.link(text, fallback)
 
 
 def split_note(citation: str) -> tuple[str, list[str]]:
@@ -570,7 +612,7 @@ def render(data: dict, vault: vl.Vault, chosen: Chosen | None = None) -> str:
             L += [f"### {part}", ""]
         L.append(f"> [!example]- {t['title']} {weight_tag(t)}".rstrip())
         if t["objective"]:
-            L.append(f"> {linker.link(t['objective'], fallback=False)}")
+            L.append(f"> {chosen.link(linker, (t['title'], None), t['objective'], fallback=False)}")
         L.append(">")
         group = None
         for o in t["outcomes"]:
@@ -580,11 +622,11 @@ def render(data: dict, vault: vl.Vault, chosen: Chosen | None = None) -> str:
                 L += [f"> **{o['group']}**", ">"]
                 group = o["group"]
             n = outcome_num(o)
-            bullets = [("\t" if b.startswith("\t") else "") + linker.link(b.lstrip("\t"), fallback=False)
+            bullets = [("\t" if b.startswith("\t") else "") + chosen.link(linker, (t['title'], group), b.lstrip("\t"), fallback=False)
                        for b in o["bullets"]]
-            key_concepts = chosen.key_concepts.get(" ".join(_words(o["text"])), [])
+            key_concepts = chosen.key_concepts.get((t["title"], group, " ".join(_words(o["text"]))), [])
             linked = key_concepts or any("[[" in b for b in bullets)
-            L.append(f"> {n}. {linker.link(o['text'], fallback=not linked)}")
+            L.append(f"> {n}. {chosen.link(linker, (t['title'], group), o['text'], fallback=not linked)}")
             pad = " " * len(f"{n}. ")
             for b in bullets:
                 # A CIA sub-item's own sub-items (`i.`, `ii.`) sit a level in.

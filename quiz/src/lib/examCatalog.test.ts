@@ -19,6 +19,7 @@ import { parseExamMetadata, parseExamSyllabus, wikiExamIdToProgressKey } from '@
 import { slugForLink } from '@/lib/conceptMatch'
 import { getSyllabusPdfLink } from '@/data/examPdfLinks'
 import { EXAM_BODIES } from '@/lib/questionPublisher'
+import { isSyllabusPage } from './wikiParser'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const readJson = <T,>(rel: string): T => JSON.parse(readFileSync(path.join(REPO_ROOT, rel), 'utf-8')) as T
@@ -40,7 +41,7 @@ const catalog = readJson<{ exams: CatalogRow[] }>('scripts/exam_catalog.json').e
 
 describe('scripts/exam_catalog.json', () => {
   it('lists every exam page in the vault, once', () => {
-    const pages = readdirSync(REPO_ROOT).filter(f => /^Exam .+\.md$/.test(f)).sort()
+    const pages = readdirSync(REPO_ROOT).filter(f => isSyllabusPage(f)).sort()
     expect(catalog.map(e => e.page).sort()).toEqual(pages)
   })
 

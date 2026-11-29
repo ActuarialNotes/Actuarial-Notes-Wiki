@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 4b007f27cdfa4e554dca8638841ef73fddfcf1d0d1e3a954be6244f334c3a284
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:43801f42d5b58b5ff24e2023a145e8bac2e5265f1dcd51e3581a9c8291563605
+  content_hash: sha256:1abdda4ff4739d46d930d6fbe8fdd6dad95ebf0c9673d0580e5b9525ec51275e
   sources:
     - "SOA, Jul 2027 syllabus PDF for GI-302, all pages, sha256:4b007f27cdfa4e554dca8638841ef73fddfcf1d0d1e3a954be6244f334c3a284 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-302/2027-07-gi-302-syllabus.pdf"
   open_findings: 0
@@ -27,19 +27,19 @@ verification:
 ## Learning Objectives
 
 > [!example]- U.S. General Insurance Products and Coverages {5–10%}
-> The candidate will understand the different types of general [[Insurance Policy|insurance products]] and coverages offered in the [[United State|United States]].
+> The candidate will understand the different types of general insurance products and coverages offered in the United States.
 >
 > 1. Describe the contents of the [[Personal Auto Policy|ISO Personal Auto Policy]] ([[Personal Auto Policy|PAP]]) and the [[Homeowners Policy|ISO Homeowners]] ([[Homeowners Policy|HO]]) policies and the coverages they provide.
-> 2. Explain how [[Insurable Interest|insurable interest]], [[Policy Provisions|policy provisions]] for valuing losses, and [[Insurance to Value|insurance to value]] affect a [[Property Insurance|loss payment]] amount under [[Property Insurance|property insurance]].
+> 2. Explain how [[Insurable Interest|insurable interest]], [[Loss Settlement Provisions|policy provisions for valuing losses]], and [[Insurance to Value|insurance to value]] affect a loss payment amount under [[Property Insurance|property insurance]].
 > 3. Describe [[Commercial Property Insurance|commercial property insurance]] in terms of categories of [[Loss Exposure|loss exposures]].
 > 4. Describe the contents of the [[Commercial Property Insurance|ISO commercial property]] (CP) and general liability ([[Commercial General Liability|CGL]]) policies, and types of coverage they provide.
-> 5. Identify the factors that affect [[Commercial Insurance Premium|commercial insurance premiums]] and how [[Insurance Premium|premium]] is determined.
+> 5. Identify the factors that affect [[Commercial Insurance Premium|commercial insurance premiums]] and how premium is determined.
 > 6. Describe [[Business Auto Coverage|commercial auto insurance]] in terms of the [[Loss Exposure|loss exposures]].
 > 7. Describe the contents of the [[Business Auto Coverage|ISO Commercial Automobile policies]] and the coverages they provide.
-> 8. Describe the [[Workers Compensation|workers compensation]] ([[Workers Compensation Insurance|WC]]) system.
-> 9. Explain why [[Employers Liability Insurance|employers liability insurance]] is needed and how the [[Employers Liability Insurance|ISO WC]] and [[Employers Liability Insurance Policy Address|Employers Liability Insurance Policy address]] this need.
-> 10. Explain how [[Workers Compensation Classification|premium bases]], classifications, and [[Insurance Premium|premium]] adjustments affect [[WC Insurance|WC insurance]].
-> 11. Describe various [[Specialty Insurance Coverage|specialty insurance coverages]] (including [[Umbrella Liability Insurance|excess liability]], [[Umbrella Liability Insurance|umbrella liability]], [[Professional Liability Insurance|professional liability]], [[Cyber Insurance|cyber risk]], surety and [[Terrorism Insurance|terrorism]]).
+> 8. Describe the [[Workers Compensation Insurance|workers compensation]] ([[Workers Compensation Insurance|WC]]) system.
+> 9. Explain why [[Employers Liability Insurance|employers liability insurance]] is needed and how the [[Workers Compensation and Employers Liability Insurance Policy|ISO WC and Employers Liability Insurance Policy]] address this need.
+> 10. Explain how [[Workers Compensation Classification|premium bases]], classifications, and premium adjustments affect [[Workers Compensation Insurance|WC insurance]].
+> 11. Describe various [[Specialty Insurance Coverage|specialty insurance coverages]] (including [[Umbrella Liability Insurance|excess liability]], [[Umbrella Liability Insurance|umbrella liability]], [[Professional Liability Insurance|professional liability]], [[Cyber Insurance|cyber risk]], [[Surety Bond|surety]] and [[Terrorism Insurance|terrorism]]).
 >
 > **Readings:**
 > - General Insurance: U.S. Policies and Coverages, SOA, May 2025 (1a, 1d, 1g, 1i, 1k)
@@ -51,14 +51,14 @@ verification:
 >     - Section 10
 
 > [!example]- U.S. General Insurance Regulation {5–20%}
-> The candidate will understand the development and structure of [[Insurance Regulation|insurance regulations]] in the [[United State|United States]].
+> The candidate will understand the development and structure of [[State and Federal Insurance Regulation|insurance regulations]] in the United States.
 >
-> 1. Describe the functions of key [[State and Federal Insurance Regulation|regulatory bodies]] in the U.S. including the NAIC and SEC.
-> 2. Describe the historical development of general [[Insurance Regulation|insurance regulations]] in the [[United State|United States]].
-> 3. Describe and interpret the current state of general [[Insurance Regulation|insurance regulations]] in the [[United State|United States]].
-> 4. Summarize the [[Regulatory Activity|regulatory activities]] of state [[Insurance Regulator|insurance departments]], including [[Insurance Regulator|insurance commissioners’ duties]].
-> 5. Describe the [[Insurance Regulator|licensing requirements]] for [[Insurer|insurers]] and [[Insurance Producer|insurance personnel]] in the [[United State|United States]].
-> 6. Describe the methods that U.S. regulators use to maintain the [[Solvency|solvency]] of [[Insurer|insurers]].
+> 1. Describe the functions of key [[Insurance Regulator|regulatory bodies]] in the U.S. including the [[National Association of Insurance Commissioners|NAIC]] and [[Securities and Exchange Commission|SEC]].
+> 2. Describe the historical development of general [[State and Federal Insurance Regulation|insurance regulations]] in the United States.
+> 3. Describe and interpret the current state of general [[State and Federal Insurance Regulation|insurance regulations]] in the United States.
+> 4. Summarize the regulatory activities of state [[Insurance Regulator|insurance departments]], including [[Insurance Regulator|insurance commissioners]]’ duties.
+> 5. Describe the [[Insurance Licensing|licensing requirements]] for insurers and [[Insurance Producer|insurance personnel]] in the United States.
+> 6. Describe the methods that U.S. regulators use to maintain the [[Solvency|solvency]] of insurers.
 >
 > **Readings:**
 > - Insurance Regulation, Porter, K., The Institutes, 2008
@@ -74,12 +74,12 @@ verification:
 > - The Dodd-Frank Wall Street Reform and Consumer Protection Act: Insurance Provisions, Congressional Research Service, CRS Report R41372, Aug 2010 (2a-d, 2f)
 
 > [!example]- U.S. GI Financial Reporting and Financial Health Measurement {35–50%}
-> The candidate will understand the different [[Financial Reporting|reporting standards]] for U.S. general [[Insurer|insurance companies]] and use [[NAIC Annual Statement|statutory financial statement]] information to measure [[Financial Health|insurer financial health]].
+> The candidate will understand the different [[Financial Reporting|reporting standards]] for U.S. general insurance companies and use [[NAIC Annual Statement|statutory financial statement]] information to measure [[Financial Health|insurer financial health]].
 >
-> 1. Demonstrate knowledge of U.S. [[GAAP]], U.S. statutory accounting and U.S. tax accounting for general [[Insurer|insurance companies]].
+> 1. Demonstrate knowledge of U.S. [[GAAP]], U.S. [[Statutory Accounting Principles|statutory accounting]] and U.S. [[Insurance Income Tax|tax accounting]] for general insurance companies.
 > 2. Describe the elements of the [[NAIC Annual Statement]].
 > 3. Complete and interpret [[Annual Statement Schedules|NAIC Annual Statement pages/schedules]] (as referenced in the resources).
-> 4. Evaluate the [[Financial Health|financial health]] of a U.S. general [[Insurer|insurer]] using the [[NAIC Annual Statement|Annual Statement]] (e.g., [[Risk-Based Capital|NAIC RBC]] and [[IRIS Ratios]]).
+> 4. Evaluate the [[Financial Health|financial health]] of a U.S. general insurer using the [[NAIC Annual Statement|Annual Statement]] (e.g., [[Risk-Based Capital|NAIC RBC]] and [[IRIS Ratios]]).
 >
 > **Readings:**
 > - FRE-802-19: National Association of Insurance Commissioners (NAIC), Accounting Practices and Procedures Manual, 2018 Preamble (3a)

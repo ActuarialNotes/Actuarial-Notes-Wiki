@@ -542,6 +542,69 @@ def _page(number: int, text: str) -> "px.Page":
     return px.Page(number=number, text=text, blocks=[(0.0, 0.0, text)])
 
 
+class TestExam6USpring2017(unittest.TestCase):
+    """What Exam 6U Spring 2017, the one 6U booklet with a text layer, needed."""
+
+    def test_a_second_level_o_bullet_becomes_a_nested_item(self):
+        text = (
+            "- the amount of premium deficiency reserves\n"
+            "o OR the size of deficiency\n"
+            "o OR the liability carried\n"
+            "- the date of evaluation\n"
+        )
+        self.assertEqual(
+            px.reflow_block(text).splitlines(),
+            [
+                "- the amount of premium deficiency reserves",
+                "  - OR the size of deficiency",
+                "  - OR the liability carried",
+                "- the date of evaluation",
+            ],
+        )
+
+    def test_a_word_starting_with_o_is_not_a_bullet(self):
+        self.assertEqual(px.reflow_block("one of the following\nother items"),
+                         "one of the following other items")
+
+    def test_the_booklet_ends_at_end_of_examination(self):
+        booklet = (
+            "1. (1 point)\nDescribe one action.\n"
+            "2. (1.5 points)\nDescribe two goals.\n"
+            "END OF EXAMINATION\n"
+            "POINT VALUE OF QUESTIONS\n1\n1.00\n2\n1.50\nTOTAL\n2.50\n"
+        )
+        report = (
+            "QUESTION 1\nTOTAL POINT VALUE: 1\nSAMPLE ANSWERS\nAn action.\n"
+            "QUESTION 2\nTOTAL POINT VALUE: 1.5\nSAMPLE ANSWERS\nTwo goals.\n"
+        )
+        records = px.cas_records("6u", 2017, "Spring", [_page(1, booklet)], [_page(2, report)])
+        self.assertEqual([r["id"] for r in records], ["cas6u-2017s-q1", "cas6u-2017s-q2"])
+        self.assertEqual(records[0]["bank"], "exam-6u")
+        self.assertNotIn("POINT VALUE", records[1]["body"])
+        self.assertNotIn("END OF EXAMINATION", records[1]["body"])
+
+    @unittest.skipUnless(importlib.util.find_spec("pymupdf"), "PyMuPDF not installed")
+    def test_a_ruled_table_keeps_its_word_gaps_and_its_commas(self):
+        import pymupdf
+        doc = pymupdf.open()
+        page = doc.new_page()
+        # A ruled two-column table whose figures are set as runs placed by
+        # position: `extract()` reads them `2 450\n,` and `6900\n,`, the shape
+        # Exam 6U Spring 2017's exhibits came out in.
+        for rect in ((72, 100, 272, 130), (272, 100, 372, 130), (72, 130, 272, 160), (272, 130, 372, 160)):
+            page.draw_rect(rect, color=(0, 0, 0), width=0.8)
+        page.insert_text((76, 120), "Net loss reserve", fontsize=10)
+        page.insert_text((300, 120), "2", fontsize=10)
+        page.insert_text((306, 120), ",450", fontsize=10)
+        page.insert_text((76, 150), "Net premium", fontsize=10)
+        page.insert_text((300, 150), "6,900", fontsize=10)
+        tables = px._find_tables(page)
+        self.assertEqual(len(tables), 1)
+        md = tables[0][4]
+        self.assertIn("| Net loss reserve | 2,450 |", md)
+        self.assertIn("| Net premium | 6,900 |", md)
+
+
 class TestExam7Layouts(unittest.TestCase):
     """The two report layouts the Exam 7 papers added.
 

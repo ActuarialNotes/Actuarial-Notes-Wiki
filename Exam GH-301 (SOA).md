@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:79bd80c24dc5016516e651722bc11b3b31aacbe226c76d854b24c8f2484ef66d
+  content_hash: sha256:2d2a630795cbc7ed98ba50837c147ba9b5b985ec5d2436ba4266bdaf65a0aa64
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-301, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
@@ -29,9 +29,9 @@ verification:
 > [!example]- Provider Contracting and Reimbursement {20–30%}
 > The candidate will understand how to evaluate the effectiveness of [[Provider Reimbursement|provider reimbursement]] methods from both a cost and quality viewpoint.
 >
-> 1. Describe contracts between payers and [[Provider|providers]]
-> 2. Calculate [[Provider Reimbursement|provider payments]] under various [[Provider Reimbursement|reimbursement]] methods
-> 3. Evaluate [[Provider Reimbursement|standard contracting]] methods from a cost-effective and quality perspective
+> 1. Describe [[Provider Contracting|contracts between payers and providers]]
+> 2. Calculate provider payments under various [[Provider Reimbursement|reimbursement]] methods
+> 3. Evaluate [[Provider Contracting|standard contracting]] methods from a cost-effective and quality perspective
 > 4. Evaluate [[Accountable Care Organization|accountable care organizations]] (ACO) and their impact on quality, [[Utilization|utilization]], and cost
 >
 > **Readings:**
@@ -51,12 +51,12 @@ verification:
 > - Surprises in the No Surprises Act: An Interview with Greg Fann (Part 2), Health Watch, Nov 2024 (1a, 1b)
 
 > [!example]- Disease Management {20–30%}
-> The candidate will understand how to evaluate [[Care Management Program|healthcare intervention]] programs.
+> The candidate will understand how to evaluate [[Care Management Program|healthcare intervention programs]].
 >
-> 1. Describe, compare, and evaluate [[Program|programs]]
-> 2. Estimate savings, [[Utilization|utilization rate]] changes, and return on investment
-> 3. Apply the actuarially adjusted historical control [[Methodology|methodology]]
-> 4. Calculate chronic and [[Care Management Program|non-chronic trends]] in a manner that [[Health Risk Adjustment|reflects patient risk]]
+> 1. Describe, compare, and evaluate [[Care Management Program|programs]]
+> 2. Estimate savings, [[Utilization|utilization rate]] changes, and [[Return on Investment|return on investment]]
+> 3. Apply the [[Actuarially Adjusted Historical Control Methodology|actuarially adjusted historical control methodology]]
+> 4. Calculate [[Medical Cost Trend|chronic and non-chronic trends]] in a manner that reflects patient risk
 >
 > **Readings:**
 > - Managing and Evaluating Healthcare Intervention Programs, Duncan, Ian G., 2nd Edition, 2014
@@ -71,11 +71,11 @@ verification:
 > - Reimagining Pharmacy Financing, SOA Research Institute, Mar 2024, Sections 2 (background) & 3 (2b)
 
 > [!example]- Healthcare Risk Adjustment1 {15–25%}
-> The candidate will understand how to apply [[Risk|risk]] adjustment in actuarial work.
+> The candidate will understand how to apply [[Health Risk Adjustment|risk adjustment]] in actuarial work.
 >
-> 1. Apply [[Risk|risk]] adjustment to [[Underwriting|underwriting]], pricing, [[Claim|claims]], and [[Care Management Program|care management situations]] (applications include [[Medicare]], [[Medicaid]], and [[Affordable Care Act|ACA products]])
-> 2. Apply [[Risk|risk]] adjustment concepts to [[Health Risk Adjustment|normalize population claims experience]]
-> 3. Apply [[Best Practice|applicable best practices]] in [[Risk|risk]] adjustment
+> 1. Apply [[Health Risk Adjustment|risk adjustment]] to [[Underwriting|underwriting]], pricing, claims, and [[Care Management Program|care management]] situations (applications include [[Medicare]], [[Medicaid]], and [[Affordable Care Act|ACA products]])
+> 2. Apply [[Health Risk Adjustment|risk adjustment]] concepts to normalize population claims experience
+> 3. Apply applicable best practices in [[Health Risk Adjustment|risk adjustment]]
 >
 > **Readings:**
 > - Healthcare Risk Adjustment and Predictive Modeling, Duncan, Ian G., 2nd Edition, 2018 (3a, 3b)
@@ -96,25 +96,25 @@ verification:
 > [!example]- Medical Data {10–20%}
 > The candidate will understand how to describe [[Medical Coding|medical coding]], sources of data, and [[Data Quality|data quality]].
 >
-> 1. Identify various medical terms, diseases, and treatment options relevant to [[Health|health]] actuarial work
-> 2. Identify and explain the use of [[Medical Coding|coding sets]] used in health practice (CPT, ICD-10, DRG, [[Medical Coding|Revenue Codes]])
+> 1. Identify various medical terms, diseases, and treatment options relevant to health actuarial work
+> 2. Identify and explain the use of [[Medical Coding|coding sets]] used in health practice ([[Current Procedural Terminology|CPT]], [[ICD-10]], [[Diagnosis-Related Group|DRG]], [[Medical Coding|Revenue Codes]])
 > 3. Describe how [[Medical Coding|coding sets]] change over time and evaluate the potential impact on actuarial analysis
-> 4. Evaluate impacts of changes in [[Medical Coding|coding structures]] on [[Provider Reimbursement|provider reimbursement]]
+> 4. Evaluate impacts of changes in coding structures on [[Provider Reimbursement|provider reimbursement]]
 > 5. Describe and interpret [[Clinical Policy Bulletin|clinical policy bulletins]]
-> 6. Distinguish between public and [[Healthcare Data|private data]]
-> 7. Evaluate types of study methods and identify the method used for a given [[Study|study]]
-> 8. Research a question using [[Healthcare Data|multiple data]] sources
+> 6. Distinguish between [[Healthcare Data|public and private data]]
+> 7. Evaluate types of [[Study Design|study methods]] and identify the method used for a given study
+> 8. Research a question using multiple data sources
 >
 > **Readings:**
 > - eLearning Module: FSA: Terminology and Analytical Use of Data for Healthcare Actuaries (4a-4h)
 
 > [!example]- Social Determinants of Health {5–15%}
-> The candidate will understand how to explain the [[Social Determinants of Health|social determinants of health]] (SDOH) and their impact on [[Health Care System|health care costs]] and policy.
+> The candidate will understand how to explain the [[Social Determinants of Health|social determinants of health]] (SDOH) and their impact on health care costs and policy.
 >
 > 1. Explain the [[Social Determinants of Health|social determinants of health]] and how they impact the cost of healthcare
-> 2. Describe program design and economic techniques used to measure program [[Performance|performance]]
-> 3. Describe the current use of SDOH in [[Traditional Actuarial Practice|traditional actuarial practices]]
-> 4. Evaluate applications of [[Social Determinants of Health|SDOH derived statistics]] in actuarial models
+> 2. Describe program design and economic techniques used to measure program performance
+> 3. Describe the current use of [[Social Determinants of Health|SDOH]] in traditional actuarial practices
+> 4. Evaluate applications of [[Social Determinants of Health|SDOH]] derived statistics in actuarial models
 >
 > **Readings:**
 > - GH301-108-25: Social Determinants of Health in the Work of Health Actuaries (5a-5d)
@@ -127,11 +127,11 @@ verification:
 > [!example]- Predictive Analytics {0–10%}
 > The candidate will understand how to apply the framework of [[Predictive Analytics|predictive analytics]] to [[Healthcare Data|healthcare data]] and business applications.
 >
-> 1. Describe common applications of [[Predictive Analytics|predictive analytics]] in [[Health Care|health care]]
+> 1. Describe common applications of [[Predictive Analytics|predictive analytics]] in health care
 > 2. Differentiate between types of [[Health Risk Adjustment|risk score]] models
-> 3. Describe [[Healthcare Data|common healthcare data]] sources for [[Predictive Analytics|predictive modelling]]
+> 3. Describe common [[Healthcare Data|healthcare data]] sources for [[Predictive Analytics|predictive modelling]]
 > 4. Identify challenges specific to the use of [[Healthcare Data|healthcare claims]] in model development
-> 5. Describe ethical considerations for [[Actuary|actuaries]] in developing predictive models
+> 5. Describe [[Data Ethics|ethical considerations]] for actuaries in developing predictive models
 >
 > **Readings:**
 > - eLearning Module: FSA: Predictive Modeling for Healthcare Actuaries (6a-6e)

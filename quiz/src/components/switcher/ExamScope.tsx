@@ -67,7 +67,6 @@ export function AddExamPanel({ testId = 'add-exam-row' }: { testId?: string }) {
         data-testid={testId}
         leading={<LogoTile size="lg" className="border border-dashed border-foreground"><Plus className="h-6 w-6" /></LogoTile>}
         title="Add an exam"
-        meta={<span>Every SOA, CAS and CIA exam</span>}
       />
     </ListPanel>
   )

@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b9a61e92ffd756b90b9a3bd6a9b3732cf084db92d31de14fa37e07fd366f446d
+  content_hash: sha256:c6cf0ec7caaf34594746cfc7c4d57208dea8809d66a2f6c538e65b6f7046ef38
   sources: []
   open_findings: 0
   open_critical: 0
@@ -23,8 +23,8 @@ verification:
 A curated collection of readings designed to accompany the Society of Actuaries' Pre-Actuarial Foundations and Actuarial Science Foundations e-learning modules. Its opening note says that, unlike a traditional textbook, it does not follow a linear narrative: each article, excerpt or transcript is meant to be read as the modules prompt, reading by reading. The readings are drawn from excerpts of published books, articles, pieces written specifically for the modules and transcripts from conferences or meetings, and the SOA says their topics cover the role of actuaries, core financial risk concepts and how actuarial work informs business decisions.
 
 > [!info] On the syllabus
-> - [[Exam PAF (SOA)|Exam PAF]] — on the PAF module's book list; no chapters are assigned
-> - [[Exam ASF (SOA)|Exam ASF]] — on the ASF module's book list; no chapters are assigned
+> - [[PAF (SOA)|PAF]] — on the PAF module's book list; no chapters are assigned
+> - [[ASF (SOA)|ASF]] — on the ASF module's book list; no chapters are assigned
 
 ## About e-Learning Module Readings
 - A Note on the Readings

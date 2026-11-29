@@ -15,10 +15,11 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import examPages from 'virtual:exam-pages'
 import { parseExamMetadata, parseExamSyllabus } from '@/lib/wikiParser'
+import { isSyllabusPage } from '../lib/wikiParser'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
-const vaultExamFiles = readdirSync(REPO_ROOT).filter(f => /^Exam .+\.md$/.test(f))
+const vaultExamFiles = readdirSync(REPO_ROOT).filter(f => isSyllabusPage(f))
 
 describe('virtual:exam-pages', () => {
   it('carries every exam page in the vault', () => {

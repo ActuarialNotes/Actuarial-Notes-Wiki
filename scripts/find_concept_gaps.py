@@ -37,10 +37,10 @@ Usage (from the repo root; stdlib only):
 
     python3 scripts/find_concept_gaps.py                    # summary on stdout
     python3 scripts/find_concept_gaps.py --json out.json    # everything, machine-readable
-    python3 scripts/find_concept_gaps.py --update-plan      # refresh CONCEPT_GAPS_PLAN.md
+    python3 scripts/find_concept_gaps.py --update-plan      # refresh docs/concept_gaps_plan.md
     python3 scripts/find_concept_gaps.py --exam "Exam FAM (SOA)"   # one guide only
 
-`--update-plan` rewrites only the generated region of CONCEPT_GAPS_PLAN.md
+`--update-plan` rewrites only the generated region of docs/concept_gaps_plan.md
 (between the `<!-- gaps:begin -->` / `<!-- gaps:end -->` markers), so the
 hand-written parts of the plan — decisions, notes, progress — survive a rerun.
 Batch numbers are pinned in `scripts/concept_gaps_batches.json` once written, so
@@ -64,7 +64,7 @@ import syllabus_lib  # noqa: E402
 import vault_links   # noqa: E402
 
 ROOT = vault_links.REPO_ROOT
-PLAN = os.path.join(ROOT, "CONCEPT_GAPS_PLAN.md")
+PLAN = os.path.join(ROOT, "docs", "concept_gaps_plan.md")
 PINNED = os.path.join(ROOT, "scripts", "concept_gaps_batches.json")
 BEGIN, END = "<!-- gaps:begin -->", "<!-- gaps:end -->"
 
@@ -249,7 +249,7 @@ def stage_of(exam: dict | None) -> float:
 
 
 def guide_pages(only: str | None) -> list[str]:
-    pages = sorted(n for n in os.listdir(ROOT) if n.startswith("Exam ") and n.endswith(".md"))
+    pages = sorted(n for n in os.listdir(ROOT) if n.endswith(".md") and vault_links.is_syllabus_page(n))
     for dirpath, dirnames, files in os.walk(os.path.join(ROOT, "Guides")):
         dirnames.sort()
         pages += sorted(os.path.relpath(os.path.join(dirpath, f), ROOT) for f in files if f.endswith(".md"))
@@ -1078,7 +1078,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--exam", help="one study guide, e.g. 'Exam FAM (SOA)'")
     ap.add_argument("--json", metavar="PATH", help="write the full analysis as JSON")
-    ap.add_argument("--update-plan", action="store_true", help="refresh the generated region of CONCEPT_GAPS_PLAN.md")
+    ap.add_argument("--update-plan", action="store_true", help="refresh the generated region of docs/concept_gaps_plan.md")
     ap.add_argument("--pin", action="store_true", help="pin the current batch list (scripts/concept_gaps_batches.json)")
     ap.add_argument("--check", nargs="*", metavar="CONCEPT",
                     help="exit 1 if any named concept (or, with no names, any pinned-batch concept) is still missing")

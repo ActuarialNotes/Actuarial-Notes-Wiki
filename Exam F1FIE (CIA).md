@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e8690768ed6911816fc94f2ef9ae165502e9da711cf4ee7d05710370e8e59326
+  content_hash: sha256:c4eec24d5ea3eff845d33e86a430efbdb73233ef3cb96b6e7ea28e527ff9bbf7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,52 +43,52 @@ verification:
 
 > [!example]- Principal terms {0%}
 >
-> 1. Define [[Principal|principal]] terms used in [[Financial Product|financial products]] and securities. (A1)
+> 1. Define principal terms used in [[Financial Product|financial products]] and [[Security (Finance)|securities]]. (A1)
 
 > [!example]- Mathematics, statistics and stochastic calculus {15%}
 >
-> 1. Understand and apply concepts of [[Probability|probability]] and [[Statistics Important|statistics important]] in [[Mathematical Finance|mathematical finance]]. (C3)
-> 2. Understand the importance of the [[No-Arbitrage Condition|no-arbitrage condition]] in [[Risk-Neutral Valuation|asset pricing]]. (B2)
-> 3. Apply the concept of [[Martingale|martingale]] in [[Risk-Neutral Valuation|asset pricing]]. (C3)
-> 4. Understand and apply [[Itô's Integral|Itô’s integral]] and [[Stochastic Differential Equation|stochastic differential equations]]. (B3)
-> 5. Understand and apply [[Itô's Lemma|Itô’s lemma]]. (C3)
+> 1. Understand and apply concepts of [[Probability|probability]] and [[Statistics|statistics]] important in [[Mathematical Finance|mathematical finance]]. (C3)
+> 2. Understand the importance of the [[No-Arbitrage Condition|no-arbitrage condition]] in asset pricing. (B2)
+> 3. Apply the concept of [[Martingale|martingale]] in asset pricing. (C3)
+> 4. Understand and apply [[Itō Calculus|Itô’s integral]] and [[Stochastic Differential Equation|stochastic differential equations]]. (B3)
+> 5. Understand and apply [[Itō Calculus|Itô’s lemma]]. (C3)
 > 6. Understand and apply [[Jensen's Inequality|Jensen’s inequality]]. (C3)
 > 7. Assess mathematical considerations for analyzing [[Financial Time Series|financial time series]]. (C5)
 > 8. Understand the importance of the [[Feynman-Kac Theorem|Feynman-Kac theorem]] to [[Diffusion Process|diffusion processes]]. (C3)
 
 > [!example]- Introduction to option pricing theory {20%}
 >
-> 1. Understand and apply various techniques for analyzing [[Conditional Heteroscedastic|conditional heteroscedastic]] models, including ARCH (autoregressive conditionally heteroscedastic) and GARCH ([[Generalized Autoregressive|generalized autoregressive]] conditionally heteroscedastic). (C3)
+> 1. Understand and apply various techniques for analyzing conditional heteroscedastic models, including [[ARCH Model|ARCH]] (autoregressive conditionally heteroscedastic) and [[GARCH Model|GARCH]] (generalized autoregressive conditionally heteroscedastic). (C3)
 > 2. Perform calculations and evaluate results of [[Risk-Neutral Valuation|option-pricing]] techniques and theory for equity and [[Interest Rate Derivative|interest rate derivatives]]. (C6)
-> 3. Apply the basic concepts of [[Currency Market|currency markets]] ([[Purchase-Price Parity|purchase-price parity]], law of one price, etc.). (B3)
-> 4. Identify differences and implications of real-world versus [[Risk-Neutral Probability|risk-neutral probability]] measures. (B4)
+> 3. Apply the basic concepts of [[Foreign Exchange Market|currency markets]] ([[Purchasing Power Parity|purchase-price parity]], [[Law of One Price|law of one price]], etc.). (B3)
+> 4. Identify differences and implications of [[Risk-Neutral Measure|real-world versus risk-neutral probability measures]]. (B4)
 > 5. Understand and apply [[Girsanov's Theorem|Girsanov’s theorem]] in changing measures. (C3)
-> 6. Understand and apply the [[Black-Scholes-Merton PDE]] (partial [[Differential Equation|differential equation]]). (C3)
-> 7. Identify limitations of the [[Black-Scholes Pricing Formula|Black-Scholes pricing formula]].
+> 6. Understand and apply the [[Black-Scholes-Merton PDE]] (partial differential equation). (C3)
+> 7. Identify limitations of the [[Black-Scholes Model|Black-Scholes pricing formula]].
 > 8. Describe and apply approaches for relaxing the assumptions used in the [[Black-Scholes Model|Black-Scholes formula]]. (C3)
-> 9. Apply and assess alternatives to the [[Black-Scholes Model|Black-Scholes-Merton]] model or alternative techniques that can be used to deal with [[Option-Pricing Technique Limitation|option-pricing technique limitations]]. (B6)
-> 10. Demonstrate an understanding of [[Interest Rate|interest rate]] models. (B2)
-> 11. Understand and apply the concept of calibration and describe the issues related to calibration. ([[B6]])
-> 12. Understand and assess the Heath-Jarrow-Morton (HJM) model and the [[HJM No-Arbitrage Condition|HJM no-arbitrage condition]]. (B6)
+> 9. Apply and assess alternatives to the [[Black-Scholes Model|Black-Scholes-Merton model]] or alternative techniques that can be used to deal with option-pricing technique limitations. (B6)
+> 10. Demonstrate an understanding of [[Interest Rate Model|interest rate models]]. (B2)
+> 11. Understand and apply the concept of [[Model Calibration|calibration]] and describe the issues related to calibration. (B6)
+> 12. Understand and assess the [[Heath-Jarrow-Morton Model|Heath-Jarrow-Morton (HJM) model]] and the HJM no-arbitrage condition. (B6)
 
 > [!example]- Introduction to credit and liquidity risk {20%}
 >
-> 1. Understand [[Event|events]] and causes of the 2008 [[Global Credit Crisis|global credit crisis]] relating to [[Mortgage-Backed Security|mortgage-backed securities]] (MBS) and [[Credit-Default Swap|credit-default swaps]] (CDS). (B2)
-> 2. Understand the basic concepts of [[Credit Risk Modelling|credit risk modelling]] such as [[Probability|probability]] of default, loss given default, [[Exposure Base|exposure]] at default, and [[Expected Loss|expected loss]]. (B3)
-> 3. Apply and assess credit-valuation models. ([[B6]])
-> 4. Apply and assess the [[Merton Asset-Value|Merton asset-value]] models in the context of [[Credit Risk|credit risk]]. (B6)
+> 1. Understand events and causes of the [[Global Financial Crisis|2008 global credit crisis]] relating to [[Mortgage-Backed Security|mortgage-backed securities]] (MBS) and [[Credit-Default Swap|credit-default swaps]] (CDS). (B2)
+> 2. Understand the basic concepts of [[Credit Risk Modeling|credit risk modelling]] such as [[Probability of Default|probability of default]], [[Loss Given Default|loss given default]], [[Exposure at Default|exposure at default]], and [[Expected Credit Loss|expected loss]]. (B3)
+> 3. Apply and assess [[Credit Risk Modeling|credit-valuation models]]. (B6)
+> 4. Apply and assess the [[Merton Model|Merton asset-value models]] in the context of [[Credit Risk|credit risk]]. (B6)
 > 5. Understand and apply [[Credit-Default Swap|credit-default swaps]]. (C3)
-> 6. Apply and assess mortgage-default models in the [[Valuation|valuation]] of [[Mortgage-Backed Security|mortgage-backed securities]] (B6)
-> 7. Measure and perform [[Marking-To-Market Counterparty Credit Risk|marking-to-market counterparty credit risk]] in [[Credit Derivative|credit derivatives]]. (C5)
-> 8. Understand the rationale, markets, and [[Risk|risks]] of [[Structured Finance|structured finance]]. (B4)
-> 9. Compare the use of credit-spread measures in [[Portfolio|portfolio]] construction. (C2)
-> 10. Describe [[Risk|risk]] considerations in investment-grade versus [[High-Yield Bond Portfolio|high-yield bond portfolios]]. (C2)
+> 6. Apply and assess mortgage-default models in the valuation of [[Mortgage-Backed Security|mortgage-backed securities]] (B6)
+> 7. Measure and perform marking-to-market [[Counterparty Risk|counterparty credit risk]] in [[Credit Derivative|credit derivatives]]. (C5)
+> 8. Understand the rationale, markets, and risks of [[Structured Finance|structured finance]]. (B4)
+> 9. Compare the use of [[Credit Spread|credit-spread]] measures in [[Portfolio Construction|portfolio construction]]. (C2)
+> 10. Describe risk considerations in [[Investment Grade|investment-grade]] versus [[High-Yield Bond|high-yield bond]] portfolios. (C2)
 > 11. Understand the concept of [[Liquidity Risk|liquidity risk]] and the threat it represents to [[Financial Intermediary|financial intermediaries]] and markets. (B2)
-> 12. Measure and monitor [[Liquidity Risk|liquidity risk]], using various liquidity-measurement tools and ratios. (C5)
-> 13. Understand [[Liability-Termination Provision|liability-termination provisions]] such as [[Book-Value Surrender|book-value surrender]] and the impact on a [[Company's Overall Liquidity Risk|company’s overall liquidity risk]]. (B3)
-> 14. Apply [[Liquidity Risk|liquidity risk]] models, including [[Modelling Cash Flow|modelling cash flow]] of various types of assets under various scenario analysis and time horizons. (D6)
-> 15. Create [[Liquidity Risk Management Plan|liquidity risk management plans]] and procedures, including addressing appropriate product design, [[Investment Guideline|investment guidelines]], and reporting given a [[Desired Liquidity Risk Level|desired liquidity risk level]]. (C6)
-> 16. Be familiar with [[Rating Agency Expectation|rating agency expectations]] for liquidity and the implications for [[Company Rating|company ratings]]. (D4)
+> 12. Measure and monitor [[Liquidity Risk|liquidity risk]], using various [[Liquidity Metric|liquidity-measurement tools and ratios]]. (C5)
+> 13. Understand [[Liability-Termination Provision|liability-termination provisions]] such as [[Book-Value Surrender|book-value surrender]] and the impact on a company’s overall liquidity risk. (B3)
+> 14. Apply [[Liquidity Risk|liquidity risk]] models, including modelling cash flow of various types of assets under various [[Scenario Analysis|scenario analysis]] and time horizons. (D6)
+> 15. Create [[Liquidity Risk Management|liquidity risk management plans]] and procedures, including addressing appropriate product design, investment guidelines, and reporting given a desired liquidity risk level. (C6)
+> 16. Be familiar with [[Rating Agency|rating agency]] expectations for liquidity and the implications for company ratings. (D4)
 
 > [!example]- Derivatives and hedging {10%}
 >
@@ -96,36 +96,36 @@ verification:
 > 2. Compare and contrast various approaches for setting [[Volatility|volatility]] assumptions in [[Hedging|hedging]]. (C4)
 > 3. Compare and contrast different approaches to [[Hedging|hedging]]. (C4)
 > 4. Perform [[Delta Hedging|delta hedging]] and understand the interplay between [[Hedging|hedging]] assumptions and [[Hedging|hedging]] outcomes. (B3)
-> 5. Describe and understand [[Economic Scenario|economic scenarios]] where [[Hedging Strategy|hedging strategies]] may be ineffective for certain [[Portfolio|portfolios]]. (B2)
-> 6. Demonstrate how [[Interest Rate Swap|interest rate swaps]], forwards, and futures can be used to modify a [[Portfolio's Risk|portfolio’s risk]] and return. (C3)
-> 7. Utilize derivatives to achieve [[Targeted Equity|targeted equity]] and [[Interest Rate Risk Exposure|interest rate risk exposures]]. (C3)
-> 8. Discuss methods of [[Forecasting Volatility|forecasting volatility]] and understand the applications of [[Volatility|volatility]] and [[Variance Swap|variance swaps]]. (C5)
+> 5. Describe and understand economic scenarios where [[Hedging|hedging strategies]] may be ineffective for certain portfolios. (B2)
+> 6. Demonstrate how [[Interest Rate Swap|interest rate swaps]], [[Forward Contract|forwards]], and [[Futures Contract|futures]] can be used to modify a portfolio’s risk and return. (C3)
+> 7. Utilize derivatives to achieve targeted [[Equity Risk|equity]] and [[Interest Rate Risk|interest rate risk]] exposures. (C3)
+> 8. Discuss methods of [[Volatility Forecasting|forecasting volatility]] and understand the applications of [[Volatility Swap|volatility]] and [[Variance Swap|variance swaps]]. (C5)
 
 > [!example]- Fixed-income securities {20%}
 >
-> 1. Explain the [[Cash Flow|cash-flow]] characteristics and pricing of [[Government Security|government securities]]. (B2)
-> 2. Analyze [[Par Yield Curve|par yield curves]], [[Spot Curve|spot curves]], and [[Forward Curve|forward curves]] and their relationship to [[Traded Security Price|traded security prices]]. (B4)
-> 3. Analyze the different characteristics of securities issued by [[Government Agency|government agencies]]. (B4)
-> 4. Evaluate features of provincial and [[Municipal Bond|municipal bonds]], and the role of [[Rating Agency|rating agencies]] in pricing them. (C5)
-> 5. Describe the [[Cash Flow|cash flow]] of various [[Corporate Bond|corporate bonds]] considering underlying [[Risk|risks]] such as [[Interest Rate|interest rate]], [[Credit|credit]], and [[Event Risk|event risks]]. (A2)
-> 6. Analyze [[Cash-Flow Pattern|cash-flow patterns]] and underlying drivers and [[Risk|risks]] of [[Mortgage-Backed Security|mortgage-backed securities]] and [[Collateralized Mortgage Obligation|collateralized mortgage obligations]]. (D4)
-> 7. Construct [[Portfolio|portfolios]] of [[Fixed-Income Security|fixed-income securities]] using the following broad categories: (D6)
-> 8. Managing funds against a [[Immunization|target return]]; and
-> 9. Evaluate strategies for managing funds and [[Immunizing Fund|immunizing funds]] against single and [[Multiple Liability|multiple liabilities]].
-> 10. Understand and discuss approaches to setting expectations for [[Fixed-Income Return|fixed-income returns]]. (D5)
-> 11. Evaluate the effects of [[Capital Markets Expectation|capital markets expectations]] on the [[Yield Curve|yield curve]]. (C5)
-> 12. Perform calculations of [[Modified Duration|modified duration]], [[Convexity|convexity]], and [[Duration Times Spread|duration times spread]] (DTS) and its applications towards various [[Fixed-Income Strategy|fixed-income strategies]] (D5)
-> 13. Apply the model to price common [[Interest Sensitive Instrument|interest sensitive instruments]], including [[Callable Bond|callable bonds]], [[Bond Option|bond options]], [[Cap on Non-Pecuniary Damages|caps]], [[Payoff|floors]] and [[Swaption|swaptions]]. (C3)
+> 1. Explain the cash-flow characteristics and pricing of [[Government Bond|government securities]]. (B2)
+> 2. Analyze [[Par Yield Curve|par yield curves]], [[Spot Rate|spot curves]], and [[Forward Rate|forward curves]] and their relationship to traded security prices. (B4)
+> 3. Analyze the different characteristics of [[Agency Security|securities issued by government agencies]]. (B4)
+> 4. Evaluate features of [[Municipal Bond|provincial and municipal bonds]], and the role of [[Rating Agency|rating agencies]] in pricing them. (C5)
+> 5. Describe the cash flow of various [[Corporate Bond|corporate bonds]] considering underlying risks such as [[Interest Rate Risk|interest rate]], [[Credit Risk|credit]], and [[Event Risk|event risks]]. (A2)
+> 6. Analyze cash-flow patterns and underlying drivers and risks of [[Mortgage-Backed Security|mortgage-backed securities]] and [[Collateralized Mortgage Obligation|collateralized mortgage obligations]]. (D4)
+> 7. Construct [[Fixed Income Portfolio|portfolios of fixed-income securities]] using the following broad categories: (D6)
+> 8. Managing funds against a target return; and
+> 9. Evaluate strategies for managing funds and [[Immunization|immunizing funds against single and multiple liabilities]].
+> 10. Understand and discuss approaches to setting [[Capital Market Expectations|expectations for fixed-income returns]]. (D5)
+> 11. Evaluate the effects of [[Capital Market Expectations|capital markets expectations]] on the [[Yield Curve|yield curve]]. (C5)
+> 12. Perform calculations of [[Modified Duration|modified duration]], [[Convexity|convexity]], and [[Duration Times Spread|duration times spread]] (DTS) and its applications towards various fixed-income strategies (D5)
+> 13. Apply the model to price common interest sensitive instruments, including [[Callable Bond|callable bonds]], [[Bond Option|bond options]], [[Interest Rate Cap|caps]], [[Interest Rate Floor|floors]] and [[Swaption|swaptions]]. (C3)
 
 > [!example]- Guaranteed investment products and annuities {15%}
 >
-> 1. Identify and evaluate the impact of [[Embedded Option|embedded options]] in liabilities, specifically [[Variable Annuities Guaranteed Rider|variable annuities guaranteed riders]] ([[Guaranteed Minimum Accumulation Benefit|guaranteed minimum accumulation benefit]] [GMAB], [[Guaranteed Minimum Death Benefit|guaranteed minimum death benefit]] [GMDB], [[Guaranteed Minimum Withdrawal Benefit|guaranteed minimum withdrawal benefit]] [GMWB], and [[Guaranteed Minimum Income Benefit|guaranteed minimum income benefit]] [GMIB]). (C5)
-> 2. Understand [[Risk|risks]] associated with [[Guaranteed Rider|guaranteed riders]], including market, insurance, [[Policyholder|policyholder]] behaviour, basis, [[Credit|credit]], regulatory, and accounting. (B2)
-> 3. Perform [[Risk Management|risk management]] and [[Hedging|dynamic hedging]] for [[Existing GMxB|existing GMxB]] and its [[Embedded Option|embedded options]]. (D6)
-> 4. Analyze [[Hedgeable Component|hedgeable components]] that are equity, [[Interest Rate|interest rate]], [[Volatility|volatility]], and [[Option Greeks|cross Greeks]]. (C4)
-> 5. Analyze partially hedgeable or [[Unhedgeable Component|unhedgeable components]] that are [[Policyholder|policyholder]] behaviour, [[Mortality|mortality]] and [[Lapse|lapse]], [[Basis Risk|basis risk]], [[Counterparty Exposure|counterparty exposure]], [[Foreign Bond|foreign bonds]] and equities, [[Correlation|correlation]], and operation failures. (C2)
-> 6. Compare and contrast static vs. [[Hedging|dynamic hedging]]. (C4)
-> 7. Analyze how differences between modeled and actual outcomes for guarantees affect financial results over time. ([[D4]])
+> 1. Identify and evaluate the impact of [[Embedded Option|embedded options]] in liabilities, specifically [[Variable Annuity Guarantee|variable annuities guaranteed riders]] ([[Guaranteed Minimum Accumulation Benefit|guaranteed minimum accumulation benefit]] [GMAB], [[Guaranteed Minimum Death Benefit|guaranteed minimum death benefit]] [GMDB], [[Guaranteed Minimum Withdrawal Benefit|guaranteed minimum withdrawal benefit]] [GMWB], and [[Guaranteed Minimum Income Benefit|guaranteed minimum income benefit]] [GMIB]). (C5)
+> 2. Understand risks associated with [[Variable Annuity Guarantee|guaranteed riders]], including market, insurance, [[Dynamic Policyholder Behavior|policyholder behaviour]], basis, credit, regulatory, and accounting. (B2)
+> 3. Perform risk management and [[Dynamic Hedging|dynamic hedging]] for existing GMxB and its [[Embedded Option|embedded options]]. (D6)
+> 4. Analyze hedgeable components that are equity, interest rate, volatility, and [[Option Greeks|cross Greeks]]. (C4)
+> 5. Analyze partially hedgeable or unhedgeable components that are [[Dynamic Policyholder Behavior|policyholder behaviour]], [[Mortality|mortality]] and [[Lapse|lapse]], [[Basis Risk|basis risk]], [[Counterparty Risk|counterparty exposure]], foreign bonds and equities, correlation, and operation failures. (C2)
+> 6. Compare and contrast [[Static Hedging|static]] vs. [[Dynamic Hedging|dynamic hedging]]. (C4)
+> 7. Analyze how differences between modeled and actual outcomes for guarantees affect financial results over time. (D4)
 
 ## Source Material
 > [!answer]- Source Material

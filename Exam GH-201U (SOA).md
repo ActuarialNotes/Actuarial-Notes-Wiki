@@ -5,11 +5,11 @@ syllabus:
   source_sha256: dacc1adf422384f1af37f21851c9d3187859d822b4db37293adc8b63de9b844e
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a57a8f6234c11071ef1cfe411baf8f66e6875b21054bf1c50fa39360113ad6cc
+  content_hash: sha256:a41c16bc857fbb8fe93b26c0306b863a2a43c789e85974029fc3f66204452119
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-201U, all pages, sha256:dacc1adf422384f1af37f21851c9d3187859d822b4db37293adc8b63de9b844e — https://www.soa.org/globalassets/assets/files/edu/2026/gh-201u/2026-2027-gh-201u-syllabus.pdf"
   open_findings: 0
@@ -27,15 +27,15 @@ verification:
 ## Learning Objectives
 
 > [!example]- Reserving {30–40%}
-> The candidate will understand how to apply [[Valuation Principle|valuation principles]] for [[Short-Term Insurance Coverage|short duration group]] and [[Group Health Insurance|health insurance contracts]].
+> The candidate will understand how to apply [[Valuation Principle|valuation principles]] for [[Short-Term Insurance Coverage|short duration]] [[Group Health Insurance|group and health insurance contracts]].
 >
 > 1. Describe the types of [[Claim Reserve|claim reserves]]
-> 2. Explain the limitations and biases of the [[Claim Reserve|traditional valuation]] methods
+> 2. Explain the limitations and biases of the [[Completion Factor Method|traditional valuation methods]]
 > 3. Calculate appropriate [[Claim Reserve|claim reserves]] given data
-> 4. Describe, calculate, and evaluate the impact of environmental factors on [[Reserve|reserve]] calculations ([[Trend|trend]], [[Seasonality|seasonality]], [[Claims Processing Changes|claims processing changes]], etc.)
+> 4. Describe, calculate, and evaluate the impact of environmental factors on reserve calculations ([[Trend|trend]], [[Seasonality|seasonality]], [[Claims Processing Changes|claims processing changes]], etc.)
 > 5. Evaluate [[Data Quality|data resources]] and appropriateness for calculating [[Reserve|reserves]]
 > 6. Describe, calculate, and evaluate non-IBNR types of [[Reserve|reserves]] and explain when each is required
-> 7. Apply [[Best Practice|applicable best practices]] related to reserving
+> 7. Apply applicable best practices related to [[Reserve|reserving]]
 >
 > **Readings:**
 > - Video: Valuation at the Heart of Health Insurance (Background)
@@ -52,13 +52,13 @@ verification:
 > - ASOP 42: Health and Disability Actuarial Assets and Liabilities Other than Liabilities for Incurred Claims (excluding Appendices) (1g)
 
 > [!example]- Financial Statements {25–35%}
-> The candidate will understand how to prepare and interpret [[Financial Statements|insurance company financial statements]] in accordance with Statutory [[Accounting Standards]] and [[GAAP]].
+> The candidate will understand how to prepare and interpret insurance company [[Financial Statements|financial statements]] in accordance with [[Statutory Accounting Principles|Statutory Accounting Standards]] and [[GAAP]].
 >
-> 1. Prepare a [[Financial Statement|financial statement]] in accordance with Generally Accepted Accounting Principles ([[GAAP]])
-> 2. Interpret the results of both statutory and [[GAAP|GAAP statements]] from the viewpoint of stakeholders, including regulators, senior management, and investors
-> 3. Project financial outcomes and recommend [[Strategy|strategy]]
-> 4. Evaluate [[Regulatory Capital|capital needs]] using [[Risk-Based Capital|RBC]] and the use of [[Reinsurance|reinsurance]] to mitigate [[Regulatory Capital|capital strain]]
-> 5. Apply [[Best Practice|applicable best practices]] related to [[Financial Statements|financial statements]]
+> 1. Prepare a [[Financial Statements|financial statement]] in accordance with Generally Accepted Accounting Principles ([[GAAP]])
+> 2. Interpret the results of both [[Statutory Accounting Principles|statutory]] and [[GAAP|GAAP statements]] from the viewpoint of stakeholders, including regulators, senior management, and investors
+> 3. Project financial outcomes and recommend strategy
+> 4. Evaluate [[Regulatory Capital|capital needs]] using [[Risk-Based Capital|RBC]] and the use of [[Reinsurance|reinsurance]] to mitigate capital strain
+> 5. Apply applicable best practices related to [[Financial Statements|financial statements]]
 >
 > **Readings:**
 > - Read. Think. Write., Health Section News, Oct 2004 (2e)
@@ -72,10 +72,11 @@ verification:
 > - GH201-401-25: Structured Reinsurance: Impact on Health Product Pricing (2d)
 
 > [!example]- Regulation {15–25%}
-> The candidate will understand how to evaluate the impact of regulation on [[Insurer|insurance companies]] and [[Plan Sponsor|plan sponsors]] in the [[United State|United States]].
+> The candidate will understand how to evaluate the impact of regulation on insurance companies and [[Plan Sponsor|plan sponsors]] in the United States.
 >
-> 1. Describe the regulatory and [[State and Federal Insurance Regulation|policy making process]] in the [[United State|United States]]
-> 2. Describe the major applicable laws and [[Regulation|regulations]] and evaluate their impact
+> 1. Describe the [[State and Federal Insurance Regulation|regulatory and policy making process]] in the United States
+> 2. Describe the major applicable laws and regulations and evaluate their impact
+>    - *Key concepts:* [[ERISA]] · [[HIPAA]]
 >
 > **Readings:**
 > - Group Insurance, Skwire, Daniel D., 8th Edition, 2021
@@ -90,11 +91,11 @@ verification:
 > - GH201-408-26: A Tale of Two Systems: How Regulatory and Market Structures Make US Gene Therapies Pricier than Europe’s (3b)
 
 > [!example]- Government Programs {10–20%}
-> The candidate will understand how to describe government programs providing [[Health Care System|health benefits]] in the [[United State|United States]].
+> The candidate will understand how to describe government programs providing health benefits in the United States.
 >
-> 1. Describe [[Medicare|Medicare benefits]] and evaluate pricing and [[Rate Regulation|filing requirements]]
-> 2. Describe [[Medicaid|Medicaid program structure]] and benefits, and evaluate pricing and [[Rate Regulation|filing requirements]]
-> 3. Describe the [[Affordable Care Act]] and evaluate impacts on pricing and [[Rate Regulation|filing]]
+> 1. Describe [[Medicare|Medicare benefits]] and evaluate pricing and [[Rate Filing|filing requirements]]
+> 2. Describe [[Medicaid]] program structure and benefits, and evaluate pricing and [[Rate Filing|filing requirements]]
+> 3. Describe the [[Affordable Care Act]] and evaluate impacts on pricing and [[Rate Filing|filing]]
 >
 > **Readings:**
 > - Group Insurance, Skwire, Daniel D., 8th Edition, 2021 (4a, 4b)
@@ -113,9 +114,9 @@ verification:
 > [!example]- Flow of Funds {5–15%}
 > The candidate will understand how to describe the flow of funds in the [[Health Care System|health care system]] and the role of providers in the system.
 >
-> 1. Establish a framework of how [[Health Care System|funds flow]] through the [[Health Care System|health care system]]
-> 2. Describe the role physicians play and their influence on the flow of [[Fund|funds]]
-> 3. Describe the [[Health Care System|market power]] of hospitals and how [[Health Care System|provider systems]] compete for patients, physicians, and contracts
+> 1. Establish a framework of how funds flow through the [[Health Care System|health care system]]
+> 2. Describe the role physicians play and their influence on the flow of funds
+> 3. Describe the [[Health Care System|market power]] of hospitals and how provider systems compete for patients, physicians, and contracts
 > 4. Describe the flow of funds in the [[Health Care Insurance|Canadian healthcare system]] and the roles of the provider and government
 >
 > **Readings:**

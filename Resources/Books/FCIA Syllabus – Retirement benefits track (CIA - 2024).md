@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:19ef48d6f86c1f5cbeaf8dd970e51d349713a619d2babffe1dd9458bfe51eb23
+  content_hash: sha256:1f1833723203c29de74ff80a37a1daf42fb4a5e73b8aac39fcd3e7b7649a37c2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,8 +26,8 @@ This document outlines the retirement benefits (RET)-track exams and modules syl
 > - [[Exam F1RET (CIA)|Exam F1RET]] — Exam F1RET: Pension Funding and Regulation (pp. 5–8)
 > - [[Exam F2RET (CIA)|Exam F2RET]] — Exam F2RET: Pension Financial Reporting (pp. 9–11)
 > - [[Exam F3RET (CIA)|Exam F3RET]] — Exam F3RET: Pension Risk Management (pp. 12–14)
-> - [[Exam RET-M1 (CIA)|RET Module 1]] — RET Module 1: Actuarial work and retirement benefits applications (pp. 16–19)
-> - [[Exam RET-M2 (CIA)|RET Module 2]] — RET Module 2: Professional considerations in the retirement benefits environment (pp. 20–21)
+> - [[RET-M1 (CIA)|RET Module 1]] — RET Module 1: Actuarial work and retirement benefits applications (pp. 16–19)
+> - [[RET-M2 (CIA)|RET Module 2]] — RET Module 2: Professional considerations in the retirement benefits environment (pp. 20–21)
 
 ## Fellow exams syllabuses
 - FCIA exams syllabuses overview

@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8e82af60ba1f725748da475732e13b7494fe8fcc47173506958f4ff76a32a85d
+  content_hash: sha256:d42a59793a09e3e78f0f75e78c69c771f622fde9186473191af1fd929e5001bb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,8 +26,8 @@ This document outlines the group benefits (GB)-track exams and modules syllabuse
 > - [[Exam F1GB (CIA)|Exam F1GB]] — Exam F1GB: Product Design and Group Benefits Environment (pp. 5–7)
 > - [[Exam F2GB (CIA)|Exam F2GB]] — Exam F2GB: Group Benefits Product Pricing (pp. 8–10)
 > - [[Exam F3GB (CIA)|Exam F3GB]] — Exam F3GB: Group Benefits Reserving (pp. 11–13)
-> - [[Exam GB-M1 (CIA)|GB Module 1]] — GB Module 1: Actuarial work and group benefits applications (pp. 15–18)
-> - [[Exam GB-M2 (CIA)|GB Module 2]] — GB Module 2: Professional considerations in the group benefits environment (pp. 19–21)
+> - [[GB-M1 (CIA)|GB Module 1]] — GB Module 1: Actuarial work and group benefits applications (pp. 15–18)
+> - [[GB-M2 (CIA)|GB Module 2]] — GB Module 2: Professional considerations in the group benefits environment (pp. 19–21)
 
 ## Fellow exams syllabuses
 - FCIA exams syllabuses overview

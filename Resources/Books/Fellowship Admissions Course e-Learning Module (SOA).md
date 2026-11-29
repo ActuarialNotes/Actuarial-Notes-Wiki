@@ -10,7 +10,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:047119d0650f740db543da44c7cfc56205749cc79c7426ab93fd1decf050938c
+  content_hash: sha256:4f77fbee7acdb16693d50ca93f004ceaaf31e64befc70947259597f8e14186ea
   sources: []
   open_findings: 0
   open_critical: 0
@@ -21,7 +21,7 @@ verification:
 The online e-Learning module of the Society of Actuaries' Fellowship Admissions Course (FAC), the final requirement for the FSA designation. Every FAC candidate completes the module on their own before a virtual or in-person meeting; the SOA says it includes topics such as professionalism, legal duty, code of conduct, ethics and communication skills, with a communication skill-building course embedded in it that offers methods, guidelines and tips for effective presentations.
 
 > [!info] On the syllabus
-> - [[Exam FAC (SOA)|Exam FAC]] — the SOA publishes no reading list; the course's material is its e-Learning module and the case studies discussed at the meeting
+> - [[FAC (SOA)|FAC]] — the SOA publishes no reading list; the course's material is its e-Learning module and the case studies discussed at the meeting
 
 > [!note] Contents unavailable
 > The module is available only to candidates invited to an FAC, so its content and titles could not be read. This page records the SOA's description of the module from its FAC pages.

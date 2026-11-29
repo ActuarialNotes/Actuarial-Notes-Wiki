@@ -5,11 +5,11 @@ syllabus:
   source_sha256: daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c1c648eb65e9bef7137054f9d61057a75df6a29bcd98f35820fa85bc03834cd8
+  content_hash: sha256:79324bf4a384c9422579cad19a75309a1798b5027d3e6460c1ee9da7a5c7b3b5
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for ILA-201U, all pages, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
@@ -30,7 +30,7 @@ verification:
 > The candidate will understand and apply U.S. [[Valuation Principle|valuation principles]] and methods applicable to [[Life Insurance|individual life insurance]] and [[Annuity Contract|annuity products]] issued by U.S. [[Life Insurance Company|life insurance companies]].
 >
 > 1. Describe, apply and evaluate the appropriate [[Valuation|valuation]] methods, requirements, and techniques and related under the [[Statutory Accounting Principles|US statutory]] framework, including the calculation of [[Principles-Based Reserving|principles-based reserves]] and [[Commissioners Reserve Valuation Method|formulaic reserves]]
-> 2. Describe, apply and evaluate the appropriate [[Valuation|valuation]] methods, requirements, and techniques and related under the [[GAAP|US GAAP]] framework, including the calculation of [[Reserve|reserves]] and related items (e.g., DAC)
+> 2. Describe, apply and evaluate the appropriate [[Valuation|valuation]] methods, requirements, and techniques and related under the [[GAAP|US GAAP]] framework, including the calculation of [[Reserve|reserves]] and related items (e.g., [[Deferred Acquisition Cost|DAC]])
 >
 > **Readings:**
 > - Statutory Valuation of Individual Life and Annuity Contracts, Volumes I and II, Claire, D., Lombardi, L. and Summers, S., 5th Edition, 2018 (1a)
@@ -63,12 +63,12 @@ verification:
 > - Targeted Improvements Interactive Model (1b)
 
 > [!example]- Capital Management {5–20%}
-> The candidate will understand how to explain and apply the methods, approaches and tools of [[Regulatory Capital|financial capital]] management for [[Life Insurance Company|life insurance company]] under a [[State and Federal Insurance Regulation|US regulatory]] framework.
+> The candidate will understand how to explain and apply the methods, approaches and tools of financial [[Capital Management|capital management]] for [[Life Insurance Company|life insurance company]] under a [[State and Federal Insurance Regulation|US regulatory]] framework.
 >
 > 1. Explain and calculate [[Regulatory Capital|required capital]] under a [[State and Federal Insurance Regulation|US regulatory]] framework
 > 2. Describe the purpose and application of [[Economic Capital|economic capital]]
-> 3. Explain and evaluate the respective perspectives of regulators, investors, [[Policyholder|policyholders]] and [[Insurer|insurance company]] management regarding the role and determination of [[Capital|capital]]
-> 4. Explain and apply methods in [[Capital|capital]] management
+> 3. Explain and evaluate the respective perspectives of regulators, investors, policyholders and insurance company management regarding the role and determination of [[Capital Adequacy|capital]]
+> 4. Explain and apply methods in [[Capital Management|capital management]]
 >
 > **Readings:**
 > - Statutory Valuation of Individual Life and Annuity Contracts, Volume II, Claire, D., Lombardi, L. and Summers, S., 5th Edition, 2018 (2a)
@@ -78,11 +78,11 @@ verification:
 > - ILA201-800-25: Theory of Risk Capital in Financial Firms (2d)
 
 > [!example]- Management and Evaluation of Life Insurance Risks {5–20%}
-> The candidate will understand types of [[Insurance Risk|life insurance risks]], the impacts of diversification, [[Rating Agency|crediting rating agency frameworks]], and the assessment of [[Risk Management|risk management]].
+> The candidate will understand types of [[Insurance Risk|life insurance risks]], the impacts of [[Risk Diversification|diversification]], crediting [[Rating Agency|rating agency]] frameworks, and the assessment of [[Risk Management|risk management]].
 >
-> 1. Analyze the impact of [[Risk Diversification|risk diversification]], including considerations for modeling and [[Offset Variable|offsets]] between [[Mortality|mortality]] and [[Longevity Risk|longevity risk]]
+> 1. Analyze the impact of [[Risk Diversification|risk diversification]], including considerations for modeling and offsets between [[Mortality Risk|mortality]] and [[Longevity Risk|longevity risk]]
 > 2. Understand the role and framework used by [[Rating Agency|credit rating agencies]] for evaluating [[Life Insurance Company|life insurance companies]]
-> 3. Explain and understand the use and application of the [[ORSA|Own Risk Solvency Assessment]] ([[ORSA]]) report
+> 3. Explain and understand the use and application of the [[ORSA|Own Risk Solvency Assessment (ORSA) report]]
 >
 > **Readings:**
 > - ILA201-801-25: Diversification of Longevity and Mortality Risk (3a)
@@ -91,13 +91,13 @@ verification:
 > - ILA201-802-25: NAIC Own Risk and Solvency Assessment (ORSA) Guidance Manual, National Association of Insurance Commissioners, Dec 2017 (3c)
 
 > [!example]- Advanced Product Management {15–25%}
-> The candidate will understand the fundamentals of value creation and [[In-Force Management|inforce]] management techniques for life and [[Annuity Contract|annuity products]].
+> The candidate will understand the fundamentals of value creation and [[In-Force Management|inforce management]] techniques for life and [[Annuity Contract|annuity products]].
 >
-> 1. Describe and evaluate [[In-Force Management|fundamental strategies]] for enhancing value and profitability through [[In-Force Management|active in-force]] and operational management
-> 2. Recommend and justify changes to non-guaranteed elements and [[Policyholder Dividend|policyholder dividends]]
+> 1. Describe and evaluate fundamental strategies for enhancing value and profitability through active [[In-Force Management|in-force]] and operational management
+> 2. Recommend and justify changes to [[Non-Guaranteed Element|non-guaranteed elements]] and [[Policyholder Dividend|policyholder dividends]]
 > 3. Describe, evaluate, and apply the [[Economic Value|economic value creation]] framework
-> 4. Describe and apply the methods and principles of embedded value for an [[Embedded Value|insurance enterprise]]
-> 5. Describe and calculate [[Reserve|reserves]] under [[Life Insurance Company Taxation|US Company Tax rules]]
+> 4. Describe and apply the methods and principles of [[Embedded Value|embedded value]] for an insurance enterprise
+> 5. Describe and calculate [[Tax Reserve|reserves]] under [[Life Insurance Company Taxation|US Company Tax rules]]
 >
 > **Readings:**
 > - Evolving Strategies to Improve Inforce Post-Level Term Profitability, Product Matters, Feb 2015, pp. 23-28 (4a)

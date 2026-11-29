@@ -45,6 +45,25 @@ test('a visitor\'s Today is Add an exam, and adding one lands on Today', async (
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
 })
 
+test('Add an exam is a popup over the page, closed by its Close button or the page behind', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  const add = page.getByTestId('add-exam')
+  await expect(add.getByRole('heading', { name: 'Add an exam' })).toBeVisible({ timeout: 30_000 })
+  await page.getByTestId('add-exam-close').click()
+  await expect(add).toHaveCount(0)
+  await expect(page).toHaveURL(/\/dashboard/)
+
+  // From the date question too.
+  await page.getByTestId('today-add-exam').click()
+  await add.getByRole('button', { name: /^Exam P\b/ }).click()
+  await expect(page.getByTestId('exam-date')).toBeVisible()
+  await page.getByTestId('add-exam-close').click()
+  await expect(page.getByTestId('exam-date')).toHaveCount(0)
+  await expect(page.getByTestId('today-add-exam')).toBeVisible()
+})
+
 test('an exam with no sitting on file offers only Another date and Not sure yet', async ({ page }) => {
   await page.goto('/dashboard')
   await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
@@ -142,6 +161,9 @@ test('an exam page\'s address puts the reader\'s exam in focus; any other exam i
   await page.goto('/wiki/exam/Exam+MAS-I+(CAS)')
   await expect(control).toHaveAccessibleName('Switch exam, Exam MAS-I', { timeout: 30_000 })
   await expect(page.getByTestId('exam-page')).toBeVisible()
+  // A visit: no Add exam button and no syllabus bar on the page.
+  await expect(page.getByRole('button', { name: 'Add exam' })).toHaveCount(0)
+  await expect(page.getByTestId('exam-syllabus')).toHaveCount(0)
   expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
   await control.click()
   const sheet = page.getByRole('dialog', { name: 'Your exams' })

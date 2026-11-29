@@ -78,6 +78,7 @@ export const PRACTICE_EXAM_TYPES: Readonly<Record<string, readonly QuestionType[
   'Exam MAS-II': CAS_MAS_ITEMS,
   'Exam 5': CAS_UPPER_ITEMS,
   'Exam 6C': CAS_UPPER_ITEMS,
+  'Exam 6U': CAS_UPPER_ITEMS,
   'Exam 7': CAS_UPPER_ITEMS,
   'Exam 8': CAS_UPPER_ITEMS,
   'Exam 9': CAS_UPPER_ITEMS,

@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react'
-import { EXAM_ID_TO_TOPIC } from '@/hooks/useExamProgress'
+import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { useStudyPlan } from '@/hooks/useStudyPlan'
 import { useTodayCompletions } from '@/hooks/useTodayCompletions'
 import { useTodayAnsweredQuestions } from '@/hooks/useTodayAnsweredQuestions'
@@ -42,7 +42,8 @@ export function useTodaysPlanQuiz({
   )
 
   const examIdForPlan = useMemo(
-    () => Object.entries(EXAM_ID_TO_TOPIC).find(([, t]) => t === topic)?.[0] ?? null,
+    // By label, not by scanning id → label: two banks share CAS-6.
+    () => EXAM_LABEL_TO_ID[topic] ?? null,
     [topic],
   )
   const examDateForPlan = examIdForPlan ? (targetDates[examIdForPlan] ?? null) : null

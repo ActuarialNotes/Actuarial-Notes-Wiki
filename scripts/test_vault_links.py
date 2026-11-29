@@ -75,8 +75,17 @@ class ResolveTest(unittest.TestCase):
 
 class CatalogTest(unittest.TestCase):
     def test_every_exam_page_is_catalogued(self):
-        pages = sorted(f for f in os.listdir(vl.REPO_ROOT) if f.startswith("Exam ") and f.endswith(".md"))
+        pages = sorted(f for f in os.listdir(vl.REPO_ROOT) if f.endswith(".md") and vl.is_syllabus_page(f))
         self.assertEqual(sorted(e["page"] for e in vl.load_catalog()), pages)
+
+    def test_only_an_exam_is_filed_as_one(self):
+        # `Exam P-1 (SOA).md`, but `VEE-MS (SOA).md`: a requirement that isn't an
+        # exam doesn't carry "Exam" in its file name.
+        for e in vl.load_catalog():
+            with self.subTest(page=e["page"]):
+                self.assertEqual(e["page"], vl.syllabus_page_file(e["exam_id"], e["body"]))
+                self.assertTrue(vl.is_syllabus_page(e["page"]))
+        self.assertFalse(vl.is_syllabus_page("Canadian Institute of Actuaries (CIA).md"))
 
     def test_lookup_by_any_key(self):
         for key in ("5-1", "5", "exam-5", "Exam 5 (CAS)", "Exam 5 (CAS).md"):

@@ -117,7 +117,7 @@ def concept_weights(root: Path | None = None) -> dict[str, float]:
     """
     root = root or REPO_ROOT
     weights: dict[str, float] = {}
-    for page in sorted(root.glob("Exam *.md")):
+    for page in V.syllabus_pages(root):
         current = 0.0
         in_topic = False
         for line in page.read_text(encoding="utf-8").split("\n"):

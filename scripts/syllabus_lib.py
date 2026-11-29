@@ -33,6 +33,8 @@ Stdlib only.
 
 from __future__ import annotations
 
+import json
+import os
 import re
 from dataclasses import dataclass, field
 
@@ -402,18 +404,42 @@ def noun_phrases(text: str) -> list[tuple[int, int, str]]:
     return out
 
 
-def needs_note(phrase: str, has_page) -> bool:
+# A phrase the chunker finds that a person has read and judged to name no
+# concept — "first portion", "module introduces", "today's areas" — kept per exam
+# in scripts/syllabus_plain.json. The renderer leaves it plain and the lint
+# doesn't ask for a note on it. Per exam, because the same words can be a
+# concept on one syllabus and a passing phrase on another.
+PLAIN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "syllabus_plain.json")
+
+
+def load_plain(path: str | None = None) -> dict[str, frozenset[str]]:
+    """wiki id → the normalized phrases judged to name no concept on that exam."""
+    try:
+        with open(path or PLAIN_PATH, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        return {}
+    return {wid: frozenset(vault_links.normalize_term(p) for p in phrases)
+            for wid, phrases in data.get("exams", {}).items()}
+
+
+def needs_note(phrase: str, has_page, plain: frozenset[str] = frozenset()) -> bool:
     """Whether a noun phrase must be a link. A phrase of two or more words names
     a concept, written or not (an unwritten one is a gap on the worklist). A
     single word — "structure", "business", "traditional" — names one only when
     the vault has a page for it; linking every such word to a page that would
-    never be written buried the objectives' real concepts in links."""
+    never be written buried the objectives' real concepts in links. A phrase in
+    `plain` (the exam's entry in syllabus_plain.json) was read and judged to
+    name nothing."""
+    if vault_links.normalize_term(phrase) in plain:
+        return False
     return len(phrase.split()) > 1 or has_page(phrase)
 
 
-def unlinked_noun_phrases(line: str, has_page=None) -> list[str]:
+def unlinked_noun_phrases(line: str, has_page=None, exempt: frozenset[str] = frozenset()) -> list[str]:
     """Noun phrases of a page line that no `[[link]]` covers. With `has_page`
-    (phrase → bool), a single word with no page is not required to be linked."""
+    (phrase → bool), a single word with no page is not required to be linked;
+    a phrase in `exempt` (the exam's entry in syllabus_plain.json) never is."""
     plain_parts: list[tuple[int, int]] = []   # spans of the plain text that were links
     plain = ""
     last = 0
@@ -428,6 +454,8 @@ def unlinked_noun_phrases(line: str, has_page=None) -> list[str]:
     missing = []
     for start, end, phrase in noun_phrases(plain):
         covered = sum(max(0, min(end, b) - max(start, a)) for a, b in plain_parts)
-        if covered < (end - start) * 0.5 and (has_page is None or needs_note(phrase, has_page)):
+        if covered >= (end - start) * 0.5 or vault_links.normalize_term(phrase) in exempt:
+            continue
+        if has_page is None or needs_note(phrase, has_page, exempt):
             missing.append(phrase)
     return missing

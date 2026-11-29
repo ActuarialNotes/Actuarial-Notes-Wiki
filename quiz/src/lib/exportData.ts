@@ -8,7 +8,7 @@
 // Reset History scope selector.
 
 import { supabase } from '@/lib/supabase'
-import { EXAM_ID_TO_LABEL } from '@/lib/examIds'
+import { EXAM_ID_TO_LABEL, labelsForExamId } from '@/lib/examIds'
 
 const CSV_COLUMNS = [
   'Date',
@@ -107,8 +107,9 @@ export async function fetchExportResponses(userId: string, examId: string | null
     .order('answered_at', { ascending: false })
 
   if (examId !== null) {
-    const examLabel = EXAM_ID_TO_LABEL[examId] ?? examId
-    query = query.eq('quiz_sessions.exam', examLabel)
+    // Every bank filed under the key (CAS-6 is Exam 6C's and Exam 6U's).
+    const labels = labelsForExamId(examId)
+    query = query.in('quiz_sessions.exam', labels.length ? labels : [examId])
   }
 
   const { data, error } = await query

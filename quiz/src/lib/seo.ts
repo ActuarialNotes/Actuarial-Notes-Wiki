@@ -23,7 +23,7 @@
 
 import fm from 'front-matter'
 import { examDisplayName, fromSlug, wikiRoute } from './wikiRoutes'
-import { findSyllabiForConcept, parseExamMetadata, parseExamSyllabus, type WikiExamSyllabus } from './wikiParser'
+import { findSyllabiForConcept, isSyllabusPage, parseExamMetadata, parseExamSyllabus, type WikiExamSyllabus } from './wikiParser'
 import { bankLabelFor } from './examIds'
 import { buildResourceExamMap, compareExamLabels, examsForResource } from './resourceExams'
 import { isResourcePage, splitResourcePath } from './resourceFolders'
@@ -701,7 +701,7 @@ export function countQuestionsByExam(rawQuestions: string[]): Record<string, num
  */
 export function buildSeoPages(files: Record<string, string>, questionCounts: Record<string, number>): SeoPage[] {
   const examFiles = Object.keys(files)
-    .filter(p => !p.includes('/') && /^Exam\b.*\.md$/i.test(p))
+    .filter(p => !p.includes('/') && isSyllabusPage(p) && p.endsWith('.md'))
     .map(p => p.replace(/\.md$/i, ''))
     .sort((a, b) => compareExamLabels(examDisplayName(a), examDisplayName(b)))
 

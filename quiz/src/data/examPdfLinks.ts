@@ -157,6 +157,68 @@ const SITTING_PDF_LINKS: Record<string, ExamPdfLink> = {
     label: "Examiner's Report",
   },
 
+  // ── CAS Exam 6U — Exam 6-United States; exam + Examiner's Report ────────
+  // From scripts/question_sources.json (docs/question-sources.md, Appendix A
+  // §1), which transcribed each from casact.org's Past Exams & Pass Marks page
+  // — Fall 2012 from the Examiners' Reports page, the only one that links it.
+  // Every file's cover was checked against the sitting its link names.
+  'Exam 6U|2012|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-03/f12-6u.pdf?utm_source=ExaminersReports',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2013|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_13-6u.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2014|spring': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_14-6u.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2014|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_f14-6u.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2015|spring': {
+    url: 'https://www.casact.org/sites/default/files/2021-03/sp15-6us_0.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2015|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_f15-6u.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2016|spring': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_sp16-6us.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2016|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_f16-6us.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2017|spring': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_sp17-6us.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2017|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_f17-6u.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2018|spring': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_sp18-6us.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2018|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_f18-6u.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2019|spring': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_sp19-6us.pdf',
+    label: "Examiner's Report",
+  },
+  'Exam 6U|2019|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6u_f19-6u.pdf',
+    label: "Examiner's Report",
+  },
+
   // ── CAS Exam 7 — sat once a year, in the spring; exam + Examiner's Report ──
   // Transcribed from casact.org's Past Exams & Pass Marks page. The filenames
   // are as irregular as Exam 5's: 2017 is upper-case `.PDF` under `2021-01/`,

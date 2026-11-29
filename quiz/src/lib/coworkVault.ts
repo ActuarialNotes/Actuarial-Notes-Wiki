@@ -159,10 +159,10 @@ export function readVaultDocument(path: string, markdown: string, exams: string[
 // P&C; the SOA's and CIA's life, retirement and ERM tracks theirs. Group and
 // health has no area of its own in Cowork, so it maps to none.
 const AREA_BY_EXAM: [RegExp, PracticeArea[]][] = [
-  [/^Exam (?:MAS-|DISC-DA|DISC-IA|5$|PCPA|6[CUIT]$|COP|7$|8$|ASTAM|PC-M|F\dPC|GI-)/, ['pc']],
-  [/^Exam (?:9$|DISC-RM|CP-|FIE-M|F\dFIE|F3BNK|CFE-|ERM)/, ['erm']],
-  [/^Exam (?:ALTAM|ILA-|F\dILA|LFV|LPM)/, ['life']],
-  [/^Exam (?:RET-|F\dRET)/, ['pensions']],
+  [/^(?:Exam )?(?:MAS-|DISC-DA|DISC-IA|5$|PCPA|6[CUIT]$|COP|7$|8$|ASTAM|PC-M|F\dPC|GI-)/, ['pc']],
+  [/^(?:Exam )?(?:9$|DISC-RM|CP-|FIE-M|F\dFIE|F3BNK|CFE-|ERM)/, ['erm']],
+  [/^(?:Exam )?(?:ALTAM|ILA-|F\dILA|LFV|LPM)/, ['life']],
+  [/^(?:Exam )?(?:RET-|F\dRET)/, ['pensions']],
 ]
 
 // What an exam's syllabus is for, where it is one thing. An exam that spans
@@ -173,9 +173,9 @@ const FUNCTIONS_BY_EXAM: [RegExp, ActuarialFunction[]][] = [
   [/^Exam 7$/, ['reserving', 'capital']],
   [/^Exam 8$/, ['pricing', 'underwriting']],
   [/^Exam 9$/, ['capital']],
-  [/^Exam (?:MAS-I|MAS-II|PCPA|DISC-DA)$/, ['pricing']],
-  [/^Exam DISC-IA$/, ['financial-reporting']],
-  [/^Exam DISC-RM$/, ['capital']],
+  [/^(?:Exam )?(?:MAS-I|MAS-II|PCPA|DISC-DA)$/, ['pricing']],
+  [/^(?:Exam )?DISC-IA$/, ['financial-reporting']],
+  [/^(?:Exam )?DISC-RM$/, ['capital']],
 ]
 
 function collect<T>(table: [RegExp, T[]][], exams: string[]): T[] {

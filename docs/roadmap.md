@@ -428,7 +428,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   three released sittings for each of the 23 FSA courses, and 27 CIA papers. The CAS also posts
   retired questions from its 2023 to 2026 sittings of Exams 5, 6C, 7, 8 and 9.
   `docs/question-sources.md` has the inventory, the conversion order (6U first) and six
-  decisions (D32 to D37).
+  decisions (D32 to D37). **Step 0 built and the 6U pilot converted (28 Nov)**: the source
+  manifest (`scripts/question_sources.json`, 354 documents hashed), the `exam-6u` bank wired
+  through, and Spring 2017's 27 questions (1 `off_syllabus`), awaiting review before the other
+  thirteen papers.
 
 - **A14: Workflows is the work product (the maintainer's direction, 2026-11-29).** Study Mode's
   job is to build an audience of actuaries. The product to build a business on is **Workflows**:

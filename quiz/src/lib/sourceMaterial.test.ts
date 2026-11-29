@@ -14,6 +14,7 @@ import {
   SOURCE_MATERIAL_MARKER,
   type SourceMaterialEntry,
 } from './sourceMaterial'
+import { isSyllabusPage } from './wikiParser'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -419,7 +420,7 @@ describe('sourceEntryRef', () => {
       .filter(f => f.endsWith('.md'))
       .map(f => ({ category: 'document', name: f.slice(0, -3), path: `Resources/Books/${f}` }))
     const paths = documentPathsByName(books)
-    const exams = readdirSync(REPO_ROOT).filter(f => /^Exam .*\.md$/.test(f))
+    const exams = readdirSync(REPO_ROOT).filter(f => isSyllabusPage(f))
     for (const exam of exams) {
       const md = readFileSync(path.join(REPO_ROOT, exam), 'utf8')
       for (const e of extractSourceMaterial(md).entries) {

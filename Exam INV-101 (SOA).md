@@ -5,11 +5,11 @@ syllabus:
   source_sha256: cd1c4219dd85ad017d63963b38a538c9b7271071f465ad2fd26449a11c940d74
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e5cd5d5f7762fb966b395365b5a008afe7b032ee2171fbe4746fa00a37ffa893
+  content_hash: sha256:1b19fb9a9dc544c7be218907088d98ef335a08e29cdade08eeb917ca9801214d
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for INV-101, all pages, sha256:cd1c4219dd85ad017d63963b38a538c9b7271071f465ad2fd26449a11c940d74 — https://www.soa.org/globalassets/assets/files/edu/2026/inv-101/2026-2027-inv-101-syllabus.pdf"
   open_findings: 0
@@ -27,16 +27,16 @@ verification:
 ## Learning Objectives
 
 > [!example]- Asset Classes {25–40%}
-> The candidate will understand the nature and the variety of [[Asset Class|asset classes]] that can be used in constructing a [[Portfolio|portfolio]].
+> The candidate will understand the nature and the variety of [[Asset Class|asset classes]] that can be used in [[Portfolio Construction|constructing a portfolio]].
 >
-> 1. Demonstrate an understanding of [[Cash Flow|cash flow]] characteristics, underlying [[Risk|risks]] and roles in [[Portfolio|investment portfolios]] of various [[Fixed Income Portfolio|fixed income investments]], including:
->    - Government and [[Corporate Bond|corporate bonds]]
+> 1. Demonstrate an understanding of cash flow characteristics, underlying risks and roles in investment portfolios of various fixed income investments, including:
+>    - [[Government Bond|Government]] and [[Corporate Bond|corporate bonds]]
 >    - [[Leveraged Loan|Leveraged loans]]
->    - Commercial and [[Mortgage Loan|residential mortgages]]
+>    - [[Mortgage Loan|Commercial and residential mortgages]]
 >    - [[Mortgage-Backed Security|Mortgage-backed securities]]
 >    - [[Structured Finance|Structured credit products]]
 >    - [[Private Debt|Private debt]]
-> 2. Demonstrate an understanding of the distinguishing investment characteristics and potential contributions to [[Portfolio|investment portfolios]] of various types of equity and alternative investments, including:
+> 2. Demonstrate an understanding of the distinguishing investment characteristics and potential contributions to investment portfolios of various types of equity and [[Alternative Investment|alternative investments]], including:
 >    - [[Public Equity]]
 >    - [[Private Equity]]
 >    - [[Real Estate]]
@@ -73,20 +73,20 @@ verification:
 > - INV101-100-25: Chapters 3 and 4 of Alternative Investments: A Primer for Investment Professionals, CFA Institute (1b)
 
 > [!example]- Portfolio Construction, Management, and Assessment {35–50%}
-> The candidate will understand [[Portfolio|portfolio]] construction, management, and assessment.
+> The candidate will understand [[Portfolio Construction|portfolio construction]], management, and assessment.
 >
-> 1. Describe the [[Portfolio Management Process|portfolio management process]] and recommend [[Portfolio Management Process|investment governance structure]]
+> 1. Describe the [[Portfolio Management Process|portfolio management process]] and recommend [[Investment Governance|investment governance]] structure
 > 2. Develop an [[Investment Policy Statement|investment policy statement]] ([[Investment Policy Statement|IPS]]) for an [[Institutional Investor|institutional investor]]
-> 3. Demonstrate an understanding of [[Portfolio|portfolio]] construction approaches and techniques for [[Asset Allocation|asset allocation]], passive/active management and [[Portfolio Rebalancing|rebalancing]]
+> 3. Demonstrate an understanding of [[Portfolio Construction|portfolio construction]] approaches and techniques for [[Asset Allocation|asset allocation]], [[Passive Management|passive]]/[[Active Management|active management]] and [[Portfolio Rebalancing|rebalancing]]
 > 4. Recommend and justify an [[Asset Allocation|optimal portfolio allocation]] in a risk-return framework
-> 5. Demonstrate an understanding of common techniques to [[Fixed Income Portfolio|enhance yield]] and manage liquidity in [[Fixed Income Portfolio|fixed income portfolios]]
-> 6. Construct and manage [[Portfolio|portfolios]] of [[Fixed Income Portfolio|fixed income investments]] under various strategies, including [[Passive Management|indexing]] and [[Immunization|target return]]
-> 7. Construct and manage [[Portfolio|portfolios]] of equity under various [[Passive Management|passive strategies]]
-> 8. Construct and manage [[Portfolio|portfolios]] of equity under various [[Active Management|active strategies]]
-> 9. Apply [[Performance Measurement|performance measurement]] methodologies to various [[Portfolio|asset portfolios]]
-> 10. Describe and assess techniques to select or build an [[Performance Measurement|asset benchmark]] for a given investment objective
-> 11. Assess and interpret [[Performance Measurement|performance attribution metrics]] for a given asset or [[Portfolio|portfolio]]
-> 12. Understand how behavior [[Bias|bias]] can impact [[Portfolio|portfolio]] management
+> 5. Demonstrate an understanding of common techniques to enhance yield and manage liquidity in [[Fixed Income Portfolio|fixed income portfolios]]
+> 6. Construct and manage [[Fixed Income Portfolio|portfolios of fixed income investments]] under various strategies, including [[Passive Management|indexing]] and [[Immunization|target return]]
+> 7. Construct and manage portfolios of equity under various [[Passive Management|passive strategies]]
+> 8. Construct and manage portfolios of equity under various [[Active Management|active strategies]]
+> 9. Apply [[Performance Measurement|performance measurement]] methodologies to various asset portfolios
+> 10. Describe and assess techniques to select or build an [[Investment Benchmark|asset benchmark]] for a given investment objective
+> 11. Assess and interpret [[Performance Attribution|performance attribution]] metrics for a given asset or portfolio
+> 12. Understand how [[Behavioral Finance|behavior bias]] can impact portfolio management
 >
 > **Readings:**
 > - Portfolio Management in Practice Volume 1: Investment Management, CFA Institute, 2021 (2a, 2c)
@@ -107,10 +107,10 @@ verification:
 >     - Ch. 7: Asset Allocation with Real-World Constraints (section 6 only)
 
 > [!example]- Credit Risk Management {20–35%}
-> The candidate will understand the [[Best Practice|best practices]] of [[Credit Risk|credit risk]] management.
+> The candidate will understand the best practices of [[Credit Risk|credit risk]] management.
 >
-> 1. Demonstrate an understanding of [[Credit Risk|credit risk]] analysis including at the [[Portfolio Level|portfolio level]]
-> 2. Demonstrate an understanding of and the ability to apply both the concepts and techniques used in the measurement of [[Credit Risk|default risk]] of [[Individual Security|individual securities]]
+> 1. Demonstrate an understanding of [[Credit Risk|credit risk]] analysis including at the portfolio level
+> 2. Demonstrate an understanding of and the ability to apply both the concepts and techniques used in the measurement of [[Credit Risk|default risk]] of individual securities
 > 3. Understand, evaluate, and apply [[Credit Risk Modeling|credit risk modeling]] techniques.
 >
 > **Readings:**

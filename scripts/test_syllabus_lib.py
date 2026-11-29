@@ -79,6 +79,14 @@ class NeedsNoteTest(unittest.TestCase):
         self.assertEqual(sl.unlinked_noun_phrases("the structure of IBNR", has), ["IBNR"])
         self.assertEqual(sl.unlinked_noun_phrases("the structure of IBNR"), ["structure", "IBNR"])
 
+    def test_a_phrase_read_and_left_plain_needs_no_note(self):
+        exempt = frozenset({"first portion", "module introduces"})
+        has = set().__contains__
+        self.assertFalse(sl.needs_note("first portion", has, exempt))
+        self.assertTrue(sl.needs_note("first portion", has))
+        self.assertEqual(sl.unlinked_noun_phrases(
+            "The first portion of the module introduces the [[Actuarial Profession|profession]]", has, exempt), [])
+
 
 class UnlinkedNounPhraseTest(unittest.TestCase):
     def test_a_link_covers_its_phrase(self):

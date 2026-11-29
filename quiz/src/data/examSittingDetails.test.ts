@@ -6,6 +6,7 @@ import { EXAM_SITTINGS } from './examSittings'
 import { SITTING_DETAILS, examAbout, sittingDetailsFor } from './examSittingDetails'
 import { wikiExamIdToProgressKey } from '../lib/wikiParser'
 import { examIdFromFile } from '../lib/wikiRoutes'
+import { isSyllabusPage } from '../lib/wikiParser'
 
 const VAULT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const ISO = /^\d{4}-\d{2}-\d{2}$/
@@ -14,7 +15,7 @@ const PUBLISHERS = /^https:\/\/www\.(?:(?:casact|soa)\.org|cia-ica\.ca)\//
 /** Every study guide the vault has: its exam key and its wiki exam id. */
 function studyGuides(): { exam: string; guide: string }[] {
   return readdirSync(VAULT)
-    .filter(f => /^Exam .+\.md$/.test(f))
+    .filter(f => isSyllabusPage(f))
     .map(f => ({
       exam: wikiExamIdToProgressKey(f.replace(/^Exam\s+/, '').replace(/\s*\([^)]*\)\.md$/, '').trim()),
       guide: examIdFromFile(f),

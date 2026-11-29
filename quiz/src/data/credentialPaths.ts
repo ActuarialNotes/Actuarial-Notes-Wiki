@@ -463,14 +463,14 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             icon: BookOpen,
             name: 'ACIA Module 1',
             note: 'After the first year of the degree.',
-            ref: exam('Exam ACIA-M1 (CIA)'),
+            ref: exam('ACIA-M1 (CIA)'),
             trackIds: ['CIA-ACIA-M1'],
           },
           {
             icon: BookOpen,
             name: 'ACIA Module 2',
             note: 'In the final year.',
-            ref: exam('Exam ACIA-M2 (CIA)'),
+            ref: exam('ACIA-M2 (CIA)'),
             trackIds: ['CIA-ACIA-M2'],
           },
           {

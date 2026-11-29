@@ -32,12 +32,13 @@ describe('examQuizTopic', () => {
     expect(examQuizTopic('Exam MAS-I (CAS)')).toBe('Exam MAS-I')
     expect(examQuizTopic('Exam 5 (CAS)')).toBe('Exam 5')
     expect(examQuizTopic('Exam 6C (CAS)')).toBe('Exam 6C')
+    expect(examQuizTopic('Exam 6U (CAS)')).toBe('Exam 6U')
     expect(examQuizTopic('Exam 9 (CAS)')).toBe('Exam 9')
-    expect(examQuizTopic('Exam DISC-DA (CAS)')).toBe('Exam DISC-DA')
+    expect(examQuizTopic('DISC-DA (CAS)')).toBe('Exam DISC-DA')
   })
 
   it('has none for an exam with no bank', () => {
-    expect(examQuizTopic('Exam 6U (CAS)')).toBeUndefined()
+    expect(examQuizTopic('Exam 6I (CAS)')).toBeUndefined()
     expect(examQuizTopic('Exam PCPA (CAS)')).toBeUndefined()
   })
 })

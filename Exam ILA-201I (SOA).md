@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 3721debc55d50ac6297f07f9b9d906da5aa31f56b8a37a9ac4ff74bf257fcdf3
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8a6f9e768a99ac2b950bcbfbbc6ceb8c8ab0bdf488a3294872d6940b3c0be3d9
+  content_hash: sha256:b271d80896a6754e330e40bfe0696d1568718b67535b7080dc7c5f09f0120b90
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for ILA-201I, all pages, sha256:3721debc55d50ac6297f07f9b9d906da5aa31f56b8a37a9ac4ff74bf257fcdf3 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201i/2026-2027-ila-201i-syllabus.pdf"
   open_findings: 0
@@ -27,7 +27,7 @@ verification:
 ## Learning Objectives
 
 > [!example]- International Financial Reporting Requirements {40–50%}
-> The candidate will understand and apply [[Valuation Principle|valuation principles]] to [[Life Insurance|individual life insurance]] and [[Annuity Contract|annuity products]] issued by [[Life Insurance Company|international life insurance companies]].
+> The candidate will understand and apply [[Valuation Principle|valuation principles]] to [[Life Insurance|individual life insurance]] and [[Annuity Contract|annuity products]] issued by international [[Life Insurance Company|life insurance companies]].
 >
 > 1. Describe the appropriate [[IFRS 17]] accounting and [[Valuation Principle|valuation standards]] for [[Life Insurance|life insurance]] and [[Annuity Contract|annuity products]]
 > 2. Evaluate the appropriate [[IFRS 17]] accounting and [[Valuation Principle|valuation standards]] for [[Life Insurance|life insurance]] and [[Annuity Contract|annuity products]]
@@ -48,10 +48,10 @@ verification:
 > - ILA201-603-25: OSFI Guideline E15: Appointed Actuary – Legal Requirements, Qualifications and External Review, Aug 2023 (1a, 1b)
 
 > [!example]- Capital Management {20–30%}
-> The candidate will understand [[Regulatory Capital|international capital requirements]], the approaches and tools of [[Regulatory Capital|financial capital]] management for [[Life Insurance Company|international life insurance companies]].
+> The candidate will understand international [[Regulatory Capital|capital requirements]], the approaches and tools of financial [[Capital Management|capital management]] for international [[Life Insurance Company|life insurance companies]].
 >
-> 1. Explain and calculate [[Regulatory Capital|regulatory capital]] using various [[Regulatory Capital|international frameworks]]
-> 2. Explain and evaluate the respective perspectives of regulators, investors, [[Policyholder|policyholders]] and [[Insurer|insurance company]] management regarding the role and determination of [[Capital|capital]]
+> 1. Explain and calculate [[Regulatory Capital|regulatory capital]] using various international frameworks
+> 2. Explain and evaluate the respective perspectives of regulators, investors, policyholders and insurance company management regarding the role and determination of [[Capital Adequacy|capital]]
 > 3. Describe the purpose and application of [[Economic Capital|economic capital]]
 >
 > **Readings:**
@@ -65,9 +65,9 @@ verification:
 > [!example]- Management and Evaluation of Life Insurance Risks {10–15%}
 > The candidate will understand various approaches to manage and evaluate [[Insurance Risk|life insurance risks]].
 >
-> 1. Analyze the impact of [[Risk Diversification|risk diversification]], including considerations for modeling and [[Offset Variable|offsets]] between [[Mortality|mortality]] and [[Longevity Risk|longevity risk]]
+> 1. Analyze the impact of [[Risk Diversification|risk diversification]], including considerations for modeling and offsets between [[Mortality Risk|mortality]] and [[Longevity Risk|longevity risk]]
 > 2. Understand the role and framework used by regulators and [[Rating Agency|credit rating agencies]] for evaluating [[Life Insurance Company|life insurance companies]]
-> 3. Explain and understand the use and application of the [[ORSA|Own Risk Solvency Assessment]] ([[ORSA]]) report
+> 3. Explain and understand the use and application of the [[ORSA|Own Risk Solvency Assessment (ORSA) report]]
 >
 > **Readings:**
 > - ILA201-100-25: Diversification: Consideration on Modelling Aspects & Related Fungibility and Transferability, CRO Forum, Oct 2013 (pp. 1-18) (3a)
@@ -76,13 +76,13 @@ verification:
 > - ILA201-606-25: OSFI: Own Risk and Solvency Assessment (E-19) (3c)
 
 > [!example]- Advanced Product Management {20–30%}
-> The candidate will understand value creation and [[In-Force Management|inforce]] management techniques for life and [[Annuity Contract|annuity products]].
+> The candidate will understand value creation and [[In-Force Management|inforce management]] techniques for life and [[Annuity Contract|annuity products]].
 >
-> 1. Describe and evaluate [[In-Force Management|fundamental strategies]] for enhancing value and profitability through [[In-Force Management|active in-force]] and operational management
+> 1. Describe and evaluate fundamental strategies for enhancing value and profitability through active [[In-Force Management|in-force]] and operational management
 > 2. Describe, evaluate, and apply the [[Economic Value|economic value creation]] framework
 > 3. Recommend and justify changes to [[Policyholder Dividend|policyholder dividends]]
 > 4. Understand [[Life Insurance Company Taxation|corporate taxation]], [[Policyholder Taxation|policyholder taxation]] and calculate [[Investment Income Tax|investment income tax]]
-> 5. Describe and apply the methods and principles of embedded value for an [[Embedded Value|insurance enterprise]]
+> 5. Describe and apply the methods and principles of [[Embedded Value|embedded value]] for an insurance enterprise
 >
 > **Readings:**
 > - ILA201-101-25: Life in-force Management: Improving Consumer Value and Long-Term Profitability (4a)

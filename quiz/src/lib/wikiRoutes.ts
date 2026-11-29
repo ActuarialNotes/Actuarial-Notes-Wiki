@@ -3,6 +3,7 @@
 // wiki.actuarialnotes.com; everything now resolves to /wiki/... routes.
 
 import { SHARED_RESOURCE_FOLDERS, resourceRepoPath, splitResourcePath } from './resourceFolders'
+import { isSyllabusPage } from './wikiParser'
 
 export type WikiEntryKind = 'concept' | 'resource' | 'exam' | 'event' | 'regulation' | 'guide'
 
@@ -121,7 +122,7 @@ export function pathToEntryRef(path: string): WikiEntryRef | null {
     const title = p.split('/').pop() ?? p
     return { kind: 'guide', name: title, path: `${p}.md` }
   }
-  if (/^Exam[ -]/i.test(p)) {
+  if (/^Exam[ -]/i.test(p) || isSyllabusPage(p)) {
     return { kind: 'exam', name: p }
   }
   return null
@@ -228,10 +229,20 @@ export function examIdFromFile(name: string): string {
 
 // What a body requires but doesn't call an exam — the VEE credits, the DISC
 // courses, the SOA's e-learning modules and ATPA assessment, the professionalism
-// courses — is filed as `Exam … (Body).md` like every syllabus page (the
-// collectors read `Exam*.md`), and keeps that label wherever it is a quiz bank's
-// name (`Exam DISC-DA`). Only a list of requirements titles it without "Exam".
+// courses, the CIA's modules — is filed under its code alone (`VEE-MS (SOA).md`,
+// `isSyllabusPage` in lib/wikiParser.ts), while an exam's page is `Exam … (Body).md`.
+// A quiz bank keeps its `Exam DISC-DA` label (the questions' `exam:` field).
 const NON_EXAM_REQUIREMENT_RE = /^(?:VEE-[A-Z]+|DISC-[A-Z]+|PAF|ASF|ATPA|FAP|APC|DMAC|FAC|COP|[A-Z]+-M\d)$/
+
+/**
+ * The page a requirement that isn't an exam was filed as before its file name
+ * dropped "Exam" (2026-11-28): `Exam VEE-MS (SOA)` → `VEE-MS (SOA)`, so an old
+ * link or bookmark still lands. Null for any other name, an exam's included.
+ */
+export function renamedSyllabusPage(name: string): string | null {
+  const m = /^Exam ([A-Z0-9-]+) \((SOA|CAS|CIA)\)(?:\.md)?$/.exec(name.trim())
+  return m && isNonExamRequirement(m[1]!) ? `${m[1]} (${m[2]})` : null
+}
 
 // A CIA module's id (`PC-M1`, `ACIA-M2`) and the name the CIA gives it.
 const CIA_MODULE_RE = /^([A-Z]+)-M(\d)$/
@@ -244,8 +255,8 @@ export function isNonExamRequirement(examId: string): boolean {
 // The title a requirement's row carries on the Study Guides page: the exam's
 // display name, or for a non-exam requirement the requirement on its own.
 //   "Exam MAS-I (CAS).md" → "Exam MAS-I"
-//   "Exam VEE-MS (SOA).md" → "VEE-MS"
-//   "Exam PC-M1 (CIA).md"  → "PC Module 1"
+//   "VEE-MS (SOA).md" → "VEE-MS"
+//   "PC-M1 (CIA).md"  → "PC Module 1"
 //   "Exam ACIA-CAPSTONE (CIA).md" → "ACIA Capstone Exam"
 export function requirementDisplayName(name: string): string {
   const label = examDisplayName(name)

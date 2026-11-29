@@ -30,6 +30,7 @@ import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, questio
 import { parseAllQuestions, type Question } from './src/lib/parser'
 import { contentPathFromVerification } from './src/lib/verification'
 import { buildScriptHashes } from './src/lib/podcastScripts'
+import { isSyllabusPage } from './src/lib/wikiParser'
 
 const REPO_ROOT = path.resolve(__dirname, '..')
 
@@ -79,7 +80,7 @@ async function collectWikiContent(): Promise<WikiBundleData> {
   const examPages: { name: string; markdown: string }[] = []
   const rootEntries = await readdir(REPO_ROOT).catch(() => [] as string[])
   for (const name of rootEntries) {
-    if (!name.endsWith('.md') || !/^Exam\b/i.test(name)) continue
+    if (!name.endsWith('.md') || !isSyllabusPage(name)) continue
     const text = await readFile(path.join(REPO_ROOT, name), 'utf-8').catch(() => null)
     if (text == null) continue
     files[name] = text
@@ -184,7 +185,7 @@ async function collectExamPages(): Promise<Record<string, string>> {
   const files: Record<string, string> = {}
   const rootEntries = await readdir(REPO_ROOT).catch(() => [] as string[])
   for (const name of rootEntries) {
-    if (!name.endsWith('.md') || !/^Exam\b/i.test(name)) continue
+    if (!name.endsWith('.md') || !isSyllabusPage(name)) continue
     const text = await readFile(path.join(REPO_ROOT, name), 'utf-8').catch(() => null)
     if (text != null) files[name] = text
   }
@@ -880,7 +881,7 @@ function pdfjsAssetsPlugin(): Plugin {
 async function vaultLastModified(): Promise<Map<string, string>> {
   const git = (...args: string[]) => promisify(execFile)('git', ['-C', REPO_ROOT, ...args], { maxBuffer: 64 * 1024 * 1024 })
   try {
-    const { stdout: log } = await git('-c', 'core.quotePath=false', 'log', '--format=%x01%H %cs', '--name-only', '--', 'Concepts', 'Resources', 'Exam*.md', 'questions')
+    const { stdout: log } = await git('-c', 'core.quotePath=false', 'log', '--format=%x01%H %cs', '--name-only', '--', 'Concepts', 'Resources', 'Exam*.md', '*(SOA).md', '*(CAS).md', '*(CIA).md', 'questions')
     const { stdout: shallowFile } = await git('rev-parse', '--git-path', 'shallow')
     const shallow = await readFile(path.resolve(REPO_ROOT, shallowFile.trim()), 'utf-8').catch(() => '')
     return lastModifiedFromGitLog(log, new Set(shallow.split('\n').map(l => l.trim()).filter(Boolean)))

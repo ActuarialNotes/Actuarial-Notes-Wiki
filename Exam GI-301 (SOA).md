@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 491e74c9baec0e9f74552e9c589f0738d914c4d340827727b0d78bea4e23d72e
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:96e6af78c4af6a179dae37ab5fe26c49717b11e5a7f3be40d47bdb70b1652d24
+  content_hash: sha256:cf0a7ac64f07cd86b58405a312ced7043d1ebd287057215e9266e7dd86a9ea41
   sources:
     - "SOA, Mar 2027/Jul 2027 syllabus PDF for GI-301, all pages, sha256:491e74c9baec0e9f74552e9c589f0738d914c4d340827727b0d78bea4e23d72e — https://www.soa.org/globalassets/assets/files/edu/2026/gi-301/2027-03-gi-301-syllabus.pdf"
   open_findings: 0
@@ -29,13 +29,14 @@ verification:
 > [!example]- Stochastic Reserving {15–25%}
 > The candidate will understand how to use [[Stochastic Reserving|stochastic loss development]] models to estimate [[Unpaid Claim Distribution|reserve variability]].
 >
-> 1. Identify the assumptions underlying the [[Chain Ladder Assumptions|chain ladder estimation]] method.
-> 2. Test for the validity of these [[Assumption|assumptions]].
-> 3. Identify alternative models that should be considered depending on the results of the [[Test|tests]].
-> 4. Estimate the [[Standard Deviation|standard deviation]] of a [[Mack Chain Ladder Model|chain ladder estimator]] of [[Unpaid Claims|unpaid claims]].
-> 5. Apply a parametric model of [[Loss Development|loss development]].
-> 6. Estimate the [[Standard Deviation|standard deviation]] of a [[Growth Curve|parametric estimator]] of [[Unpaid Claims|unpaid claims]].
-> 7. Assess whether a fitted model is acceptable given the [[Data|data]] being modeled.
+> 1. Identify the [[Chain Ladder Assumptions|assumptions]] underlying the [[Chain Ladder Method|chain ladder estimation method]].
+> 2. Test for the validity of these [[Chain Ladder Assumptions|assumptions]].
+> 3. Identify alternative models that should be considered depending on the results of the tests.
+> 4. Estimate the standard deviation of a [[Mack Chain Ladder Model|chain ladder estimator]] of [[Unpaid Claims|unpaid claims]].
+> 5. Apply a [[Growth Curve|parametric model]] of [[Loss Development|loss development]].
+> 6. Estimate the standard deviation of a [[Growth Curve|parametric estimator]] of [[Unpaid Claims|unpaid claims]].
+> 7. Assess whether a fitted model is acceptable given the data being modeled.
+>    - *Key concepts:* [[Model Diagnostics]]
 >
 > **Readings:**
 > - Outstanding Claims Reserves (Version 1.3a), SOA, 2022, Ch. 3-5 (excluding sections 3.4 & 4.3) (1a-d)
@@ -65,8 +66,8 @@ verification:
 > [!example]- Premium Liabilities {0–5%}
 > The candidate will understand the procedure for estimating [[Premium Liability|premium liabilities]].
 >
-> 1. Understand the purpose of general [[Premium Liability|insurance premium liabilities]].
-> 2. Calculate the [[Premium Liability|premium liabilities]] for a general [[Insurer|insurance company]].
+> 1. Understand the purpose of general insurance [[Premium Liability|premium liabilities]].
+> 2. Calculate the [[Premium Liability|premium liabilities]] for a general insurance company.
 >
 > **Readings:**
 > - Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, SOA, 2022 (3a, 3b)
@@ -79,16 +80,17 @@ verification:
 >
 > 1. Describe a [[Risk Margin|risk margin]] analysis framework.
 > 2. Identify the sources of uncertainty underlying an estimate of [[Unpaid Claims|unpaid claims]].
-> 3. Describe methods to assess this [[Uncertainty|uncertainty]].
+> 3. Describe methods to assess this uncertainty.
+>    - *Key concepts:* [[Stochastic Reserving]]
 >
 > **Readings:**
 > - A Framework for Assessing Risk Margins, Marshall, K., Collings, S., Hodson, M., and O’Dowd, C., Institute of Actuaries of Australia 16th General Insurance Seminar, Nov 2008 (4a-c)
 
 > [!example]- Monitoring Results {0–10%}
-> The candidate will understand the methods to monitor actual versus expected experience.
+> The candidate will understand the methods to monitor [[Actual vs Expected Analysis|actual versus expected experience]].
 >
-> 1. Identify and describe approaches for [[Monitoring|monitoring]] results.
-> 2. Prepare a comparison of actual to expected [[Claim|claims]].
+> 1. Identify and describe approaches for [[Monitoring Results|monitoring results]].
+> 2. Prepare a [[Actual vs Expected Analysis|comparison of actual to expected claims]].
 >
 > **Readings:**
 > - Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, SOA, 2022 (5a, 5b)
@@ -126,14 +128,14 @@ verification:
 > The candidate will understand the fundamentals of [[Reinsurance|reinsurance]] and demonstrate knowledge of [[Reinsurance Reserving|reinsurance reserving]], the fundamental techniques of [[Reinsurance Pricing|reinsurance pricing]] and [[Risk Transfer Testing|risk transfer testing]] of [[Reinsurance|reinsurance contracts]].
 >
 > 1. Understand the [[Types of Reinsurance|types of reinsurance]] and key [[Reinsurance|reinsurance]] terms.
-> 2. Explain the [[Principal|principal]] functions of [[Reinsurance|reinsurance]].
+> 2. Explain the principal functions of [[Reinsurance|reinsurance]].
 > 3. Analyze and describe the various [[Types of Reinsurance|types of reinsurance]].
 > 4. Understand the issues encountered when applying [[Loss Development|loss development]] methods to [[Reinsurance|reinsurance]].
 > 5. Calculate the price of a [[Reinsurance|reinsurance contract]].
 > 6. Apply an [[Aggregate Loss Model|aggregate distribution]] model to a [[Reinsurance Pricing|reinsurance pricing]] scenario.
 > 7. Describe considerations involved in [[Reinsurance Pricing|pricing property catastrophe covers]].
 > 8. Understand the application of a [[Reinstatements|reinstatement premium]].
-> 9. Test for [[Risk Transfer|risk transfer]] in [[Reinsurance|reinsurance contracts]].
+> 9. Test for [[Risk Transfer Testing|risk transfer]] in [[Reinsurance|reinsurance contracts]].
 >
 > **Readings:**
 > - Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, SOA, 2022 (7a-c)
@@ -150,9 +152,9 @@ verification:
 > [!example]- Catastrophe Models and Risk Loads {5–10%}
 > The candidate will understand [[Catastrophe Model Output|catastrophe modeling output]] and the allocation of [[Catastrophe Risk Load|catastrophe risk loads]] among accounts.
 >
-> 1. Understand the purpose and development of [[Catastrophe|catastrophe]] models.
-> 2. Understand the type of output produced by [[Catastrophe|catastrophe]] models.
-> 3. Understand how catastrophe [[Model Output|model output]] can be used in actuarial tasks.
+> 1. Understand the purpose and development of [[Catastrophe Modelling|catastrophe models]].
+> 2. Understand the type of output produced by [[Catastrophe Modelling|catastrophe models]].
+> 3. Understand how [[Catastrophe Model Output|catastrophe model output]] can be used in actuarial tasks.
 > 4. Allocate a [[Catastrophe Risk Load|property catastrophe risk load]] among different accounts.
 >
 > **Readings:**

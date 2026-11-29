@@ -11,7 +11,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:04fdbc0e1b435756c1b8c2210ddd7cfdd93cbc23d63665337d8d735b85cbaa2f
+  content_hash: sha256:a7627c06ff8a29d72384521a15a536321c57881cae041a83b2bd3591a32486a9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -22,7 +22,7 @@ verification:
 A book by Don Maruska setting out ten steps for reaching agreement on even the toughest issues, with a foreword by Margaret J. Wheatley. Its catalogue summary reads: "The secret to getting people to solve difficult problems together? Hope." Library records describe it as xv, 207 pages, with bibliographical references and an index, catalogued under group decision making.
 
 > [!info] On the syllabus
-> - [[Exam DMAC (SOA)|Exam DMAC]] — on the DMAC module's book list; no chapters are assigned
+> - [[DMAC (SOA)|DMAC]] — on the DMAC module's book list; no chapters are assigned
 
 ## Making Great Decisions
 

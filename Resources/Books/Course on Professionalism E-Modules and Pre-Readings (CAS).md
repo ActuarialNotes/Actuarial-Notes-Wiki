@@ -10,7 +10,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3eecfbf459f9343e269bc8f700d8bc215e13812fa96094cafa6f80220130bba9
+  content_hash: sha256:b7c66d114e5722bbf426556053822961fc798c0d356d930d3f7afa65c86f985e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -21,7 +21,7 @@ verification:
 The preliminary requirements of the Casualty Actuarial Society's Course on Professionalism, which every registered candidate completes before the course. The e-modules are presentations on each of the ASOPs, a series of slides with audio, with questions placed throughout that must be answered correctly to proceed; the communication-skills pre-work takes approximately three hours; and several pre-readings help candidates become familiar with and prepare to discuss professionalism topics.
 
 > [!info] On the syllabus
-> - [[Exam COP (CAS)|Exam COP]] — the CAS publishes no reading list; a link to all the preliminary requirements is emailed to a candidate after registration
+> - [[COP (CAS)|COP]] — the CAS publishes no reading list; a link to all the preliminary requirements is emailed to a candidate after registration
 
 > [!note] Contents unavailable
 > The e-modules, the communication-skills pre-work and the pre-readings are sent only to candidates registered for a course, so their titles and content could not be read. This page records the CAS's description of the preliminary requirements from its Course on Professionalism page.

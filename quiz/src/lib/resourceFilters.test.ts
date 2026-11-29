@@ -150,8 +150,8 @@ describe('the exam strip', () => {
   })
 
   it('lists the CIA ladder: the ACIA modules and Capstone, then each FCIA track', () => {
-    const cia = resourceStripExams(['Exam F1PC (CIA)', 'Exam PC-M1 (CIA)', 'Exam ACIA-CAPSTONE (CIA)', ...PAGES], 'CIA')
-    expect(cia.map(e => e.label)).toEqual(['Exam ACIA-CAPSTONE', 'Exam PC-M1', 'Exam F1PC'])
+    const cia = resourceStripExams(['Exam F1PC (CIA)', 'PC-M1 (CIA)', 'Exam ACIA-CAPSTONE (CIA)', ...PAGES], 'CIA')
+    expect(cia.map(e => e.label)).toEqual(['Exam ACIA-CAPSTONE', 'PC-M1', 'Exam F1PC'])
     const three = { ...strips, CIA: cia }
     expect(bodyForExam('Exam F1PC', 'SOA', three)).toBe('CIA')
     expect(bodyForExam('Exam 7', 'CIA', three)).toBe('CAS')

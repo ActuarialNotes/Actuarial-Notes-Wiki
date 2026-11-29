@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e1287aab063a38ba9770a417cf3efc8f86526af22f9e771687a8945d77af2c85
+  content_hash: sha256:a70e16f40847a62a6c7124b545997dc393b0b1d001c373171c25a442abed1b1e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,39 +41,39 @@ verification:
 
 > [!example]- Principal terms {0%}
 >
-> 1. Define the [[Principal|principal]] terms used in [[Pricing Life Insurance Product|pricing life insurance products]]. (A1)
+> 1. Define the principal terms used in [[Pricing|pricing]] [[Life Insurance|life insurance products]]. (A1)
 
 > [!example]- Data {10%}
 >
-> 1. Differentiate the types of data and information required for pricing, their sources, and main uses. ([[A4]])
+> 1. Differentiate the types of data and information required for pricing, their sources, and main uses. (A4)
 > 2. Apply the concepts of [[Homogeneity|homogeneity]] and [[Credibility|credibility]] in selecting data for pricing analyses. (B3)
-> 3. Analyze the implications to data requirements of different characteristics of insurance. ([[B4]])
-> 4. Evaluate the influence of the [[Insurer's Internal Environment|insurer’s internal environment]] (such as changes in operations or IT) on data used for pricing analyses. (B5)
-> 5. Evaluate the influence of [[External Environment|external environments]] on data used for pricing analyses. (B5)
-> 6. Understand the possible causes of [[Data Error|data errors]] and the effects of [[Inadequate Data|inadequate data]] and information. (B2)
-> 7. Create appropriate [[Data-Validation Process|data-validation processes]]. (C6)
+> 3. Analyze the implications to data requirements of different characteristics of insurance. (B4)
+> 4. Evaluate the influence of the insurer’s internal environment (such as changes in operations or IT) on data used for pricing analyses. (B5)
+> 5. Evaluate the influence of external environments on data used for pricing analyses. (B5)
+> 6. Understand the possible causes of data errors and the effects of [[Data Quality|inadequate data]] and information. (B2)
+> 7. Create appropriate [[Data Validation|data-validation processes]]. (C6)
 
 > [!example]- Drivers of product design {25%}
 >
 > 1. Describe and explain the [[Insurance Market Stakeholder|insurance market stakeholders]], how they interact, and their needs: (B2)
 >    - a. Customers;
->    - b. Distributors;
->    - c. [[Internal Stakeholder|Internal stakeholders]] ([[Claim|claims]], [[Underwriting|underwriting]], marketing, admin/operations, etc.)
-> 2. Describe, explain, and evaluate drivers of product design (B5):
+>    - b. [[Distribution Channel|Distributors]];
+>    - c. Internal stakeholders ([[Claims Handling|claims]], [[Underwriting|underwriting]], [[Insurance Marketing|marketing]], admin/operations, etc.)
+> 2. Describe, explain, and evaluate drivers of [[Product Design|product design]] (B5):
 >    - a. Company strengths and weaknesses;
->    - b. [[Economic Condition|Economic conditions]];
->    - c. [[Marketplace Demographics|Marketplace demographics]];
+>    - b. Economic conditions;
+>    - c. Marketplace demographics;
 >    - d. Consumer behaviour;
 >    - e. [[Distribution Channel|Distribution channel]] behaviour;
->    - f. Market evolution, such as availability of [[Market Data|market data]] and advancement of technology;
->    - g. [[Market Shock|Market shocks]] (i.e., COVID-19 and the loss of [[Fluid-Tested Underwriting|fluid-tested underwriting]]);
+>    - f. Market evolution, such as availability of market data and advancement of technology;
+>    - g. Market shocks (i.e., COVID-19 and the loss of [[Fluid-Tested Underwriting|fluid-tested underwriting]]);
 >    - h. Competition;
 >    - i. Regulatory requirements.
 
 > [!example]- Design and purpose of various product types, benefits, and features {25%}
 >
-> 1. Describe, in detail, product types, benefits, and features of life and [[Annuity Contract|annuity products]]. (B2)
-> 2. Construct and recommend [[Designs Consistent|designs consistent]] with the [[Market Need|market needs]] and [[Constraint|constraints]] identified in the [[Idea-Generation Step|idea-generation step]]. (C6)
+> 1. Describe, in detail, product types, benefits, and features of [[Life Insurance|life]] and [[Annuity Contract|annuity products]]. (B2)
+> 2. Construct and recommend designs consistent with the market needs and constraints identified in the [[Idea Generation|idea-generation step]]. (C6)
 > 3. Evaluate feasibility of designs with respect to: (D5)
 >    - a. Profitability;
 >    - b. [[Product Risk Profile|Product risk profile]];
@@ -81,53 +81,53 @@ verification:
 >    - d. Marketing and competition;
 >    - e. Operations.
 > 4. Describe and apply the principles of [[Macro Pricing|macro pricing]] (project-based analysis vs. [[Unit-Based Pricing|unit-based pricing]]) (C3)
-> 5. Describe and evaluate how diversification of [[Insurance Risk|insurance risks]] can reduce [[Volatility|volatility]]. (C5)
+> 5. Describe and evaluate how [[Risk Diversification|diversification]] of [[Insurance Risk|insurance risks]] can reduce volatility. (C5)
 
 > [!example]- Relationship between the product features, risks, assumptions, and modelling {25%}
 >
 > 1. Identify and evaluate the setting of appropriate assumptions for product characteristics, like: (B5)
->    - a. Riders.
+>    - a. [[Rider|Riders]].
 >    - b. [[Policyholder Dividend|Policyholder dividends]].
->    - c. [[Equity-linked Account-fund Value|Equity-linked account/fund values]].
+>    - c. [[Equity-Linked Insurance|Equity-linked]] account/fund values.
 >    - d. [[Embedded Option|Embedded options]].
->    - e. Return of [[Insurance Premium|premium]] (e.g., on death, [[Lapse|lapse]], maturity).
->    - f. [[Secondary Guarantee|Secondary guarantees]].
+>    - e. [[Return of Premium|Return of premium]] (e.g., on death, [[Lapse|lapse]], maturity).
+>    - f. [[No-Lapse Guarantee|Secondary guarantees]].
 >    - g. [[Premium Payment Pattern|Premium payment patterns]].
->    - h. [[Payout Annuity Benefit|Payout annuity benefits]].
+>    - h. [[Payout Annuity|Payout annuity]] benefits.
 >    - i. [[Crediting Methodology|Crediting methodology]].
-> 2. Identify and evaluate the setting of appropriate assumptions for [[Risk|risks]] and other factors, like (B5):
->    - a. [[Mortality]], morbidity, [[Lapse|lapse]].
->    - b. [[Company Experience|Company experience]] and [[Industry Data|industry data]].
+> 2. Identify and evaluate the setting of appropriate assumptions for risks and other factors, like (B5):
+>    - a. [[Mortality]], [[Morbidity|morbidity]], [[Lapse|lapse]].
+>    - b. Company experience and industry data.
 >    - c. The marketplace.
 >    - d. [[Underwriting]].
 >    - e. [[Distribution Channel|Distribution channel]] characteristics.
->    - f. [[Business Mix|Business mix]].
+>    - f. [[Mix of Business|Business mix]].
 >    - g. [[Reinsurance]].
 >    - h. [[Expenses]] (fixed, variable, marginal).
->    - i. Taxes (income and [[Insurance Premium|premium]]); and
+>    - i. [[Life Insurance Company Taxation|Taxes]] (income and [[Premium Tax|premium]]); and
 >    - j. [[Investment Strategy|Investment strategy]].
-> 3. Analyze results and recommend actions with respect to [[Risk|risk]] and profit measures, like: (D5)
+> 3. Analyze results and recommend actions with respect to risk and profit measures, like: (D5)
 >    - a. [[IFRS 17]];
 >    - b. [[Rate of Return|Rate-of-return]] measures:
->       - i. ROE, IRR, ROI, ROA;
->       - ii. [[Risk-adjusted Version|Risk-adjusted versions]] of i. above;
+>       - i. [[Return on Equity|ROE]], [[Internal Rate of Return|IRR]], [[Return on Investment|ROI]], [[Return on Assets|ROA]];
+>       - ii. [[Risk-Adjusted Performance|Risk-adjusted versions]] of i. above;
 >    - c. [[Market-consistent Pricing|Market-consistent pricing]]; and
->    - d. Embedded value.
+>    - d. [[Embedded Value|Embedded value]].
 > 4. Analyze the [[Regulatory Capital|capital requirements]] for a product and solutions such as [[Reinsurance|reinsurance]] and [[Securitization|securitization]]. (C4)
-> 5. Describe the use of [[Generalized Linear|generalized linear]], stochastic, and [[Multi-State Model|multi-state models]], the advantages and disadvantages of each, and the methods for their construction (C2).
-> 6. Interpret and analyze model results described in 5. ([[B4]])
-> 7. Describe and apply methods for [[Modelling Guarantee|modelling guarantees]] linked to [[Investment Performance|investment performance]] and their [[Hedging|hedges]] (GMMB, GMDB, GMAB) (C2)
-> 8. Draw insights from [[Financial Data|financial data]] to validate past decisions and support [[Future Proposal|future proposals]]. (C3)
-> 9. Understand source-of-earnings analysis and its use in [[Decision-Making|decision-making]] with regards to [[Product Development|product development]] and pricing (C5).
-> 10. Understand, explain, and use results for purposes of [[Decision-Making|decision-making]]. (C3)
-> 11. Understand and describe Part 2700 of the [[CIA Standard|CIA Standards]] of Practice – [[Policyholder Dividend Determination]]. (C2)
+> 5. Describe the use of [[Generalized Linear Model|generalized linear]], [[Stochastic Model|stochastic]], and [[Multi-State Model|multi-state models]], the advantages and disadvantages of each, and the methods for their construction (C2).
+> 6. Interpret and analyze model results described in 5. (B4)
+> 7. Describe and apply methods for modelling guarantees linked to investment performance and their [[Hedging|hedges]] ([[Guaranteed Minimum Maturity Benefit|GMMB]], [[Guaranteed Minimum Death Benefit|GMDB]], [[Guaranteed Minimum Accumulation Benefit|GMAB]]) (C2)
+> 8. Draw insights from financial data to validate past decisions and support future proposals. (C3)
+> 9. Understand [[Analysis of Surplus|source-of-earnings analysis]] and its use in decision-making with regards to [[Product Development|product development]] and [[Pricing|pricing]] (C5).
+> 10. Understand, explain, and use results for purposes of decision-making. (C3)
+> 11. Understand and describe Part 2700 of the [[Standards of Practice|CIA Standards of Practice]] – [[Policyholder Dividend|Policyholder Dividend Determination]]. (C2)
 
 > [!example]- Actuarial requirements of product implementation and monitoring {15%}
 >
-> 1. Describe and evaluate compliance with [[Illustration Regulation|illustration regulations]] and other [[Policy Form Regulation|policy-form regulations]] (C5).
-> 2. Evaluate variation in the [[Actual Experience|actual experience]] from expected in assumptions – including (but not limited to) [[Business Mix|business mix]], [[Mortality|mortality]], [[Investment Return|investment returns]], [[Expenses|expenses]], and [[Policyholder|policyholder]] behavior such as policy and [[Premium Persistency|premium persistency]] – through the use of [[Experience Study|experience studies]]. (C5)
-> 3. Evaluate and explain the impact of the variation in the [[Actual Experience|actual experience]] from expected to other [[Actuary|actuaries]], [[Insurance Professional|insurance professionals]], and a [[Non-Technical Audience|non-technical audience]]. (D5)
-> 4. Recommend changes to non-guaranteed elements for deviations from expected. ([[C6]])
+> 1. Describe and evaluate compliance with [[Policy Illustration|illustration regulations]] and other [[Policy Form Regulation|policy-form regulations]] (C5).
+> 2. Evaluate variation in the actual experience from expected in assumptions – including (but not limited to) [[Mix of Business|business mix]], [[Mortality|mortality]], [[Investment Return|investment returns]], [[Expenses|expenses]], and [[Dynamic Policyholder Behavior|policyholder behavior]] such as policy and [[Premium Persistency|premium persistency]] – through the use of [[Experience Study|experience studies]]. (C5)
+> 3. Evaluate and explain the impact of the variation in the actual experience from expected to other actuaries, insurance professionals, and a [[Actuarial Communication|non-technical audience]]. (D5)
+> 4. Recommend changes to [[Non-Guaranteed Element|non-guaranteed elements]] for deviations from expected. (C6)
 
 ## Source Material
 > [!answer]- Source Material

@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:03b9e5052e74ba96f69521487ab9e31f7cf549a3820d17d8080e0cca918f9830
+  content_hash: sha256:f3aef714243867265fd6d1bed9bfdf69d96f6695eebc7995a4303b8197226f84
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,8 +26,8 @@ This document outlines the individual life and annuities (ILA)-track exams and m
 > - [[Exam F1ILA (CIA)|Exam F1ILA]] — Exam F1ILA: Finance and Valuation (pp. 5–9)
 > - [[Exam F2ILA (CIA)|Exam F2ILA]] — Exam F2ILA: Product Design and Pricing (pp. 10–12)
 > - [[Exam F3ILA (CIA)|Exam F3ILA]] — Exam F3ILA: Risk Management (pp. 13–16)
-> - [[Exam ILA-M1 (CIA)|ILA Module 1]] — ILA Module 1: Actuarial work and life insurance applications (pp. 18–21)
-> - [[Exam ILA-M2 (CIA)|ILA Module 2]] — ILA Module 2: Professional considerations in the life insurance environment (pp. 22–24)
+> - [[ILA-M1 (CIA)|ILA Module 1]] — ILA Module 1: Actuarial work and life insurance applications (pp. 18–21)
+> - [[ILA-M2 (CIA)|ILA Module 2]] — ILA Module 2: Professional considerations in the life insurance environment (pp. 22–24)
 
 ## Fellow exams syllabuses
 - FCIA exams syllabuses overview

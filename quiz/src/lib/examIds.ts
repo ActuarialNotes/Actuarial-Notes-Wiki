@@ -45,9 +45,14 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   'Exam DISC-RM': 'CAS-RM',
   'Exam DISC-IA': 'CAS-IA',
   'Exam 5': 'CAS-5',
-  // Exam 6 is sat in regional variants that share the `CAS-6` progress key.
-  // Only the Canadian one has a bank (the 2013–2019 Exam 6-Canada papers), so
-  // its label owns the key — and `bankLabelFor` keeps the 6U syllabus off it.
+  // Exam 6 is sat in regional variants that share the `CAS-6` progress key,
+  // and two of them have banks: the U.S. one (the CAS's 2012–2019 Exam 6-US
+  // papers, `cas6u-*`, converted from Spring 2017 on) and the Canadian one
+  // (the 2013–2019 Exam 6-Canada papers). Either label's answers level the
+  // shared key. `bankLabelFor` binds each syllabus to its own bank. Exam 6C
+  // comes last: `EXAM_ID_TO_LABEL` keeps the last label for a key, and every
+  // reader of it that predates 6U's bank expects `CAS-6` → `Exam 6C`.
+  'Exam 6U': 'CAS-6',
   'Exam 6C': 'CAS-6',
   'Exam 7': 'CAS-7',
   'Exam 8': 'CAS-8',
@@ -61,6 +66,15 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
 export const EXAM_ID_TO_LABEL: Record<string, string> = Object.fromEntries(
   Object.entries(EXAM_LABEL_TO_ID).map(([label, id]) => [id, label])
 )
+
+/**
+ * Every bank label filed under one progress key: `CAS-6` → Exam 6C and Exam
+ * 6U. A store keyed by the label (`quiz_sessions.exam`) has to be read or
+ * cleared under all of them, where `EXAM_ID_TO_LABEL` names only one.
+ */
+export function labelsForExamId(examId: string): string[] {
+  return Object.entries(EXAM_LABEL_TO_ID).filter(([, id]) => id === examId).map(([label]) => label)
+}
 
 // Exams with tracked quiz history / learning progress, for use in exam-scoped
 // data controls (e.g. per-exam history reset).
@@ -83,11 +97,11 @@ export function questionExamLabel(syllabus: { examId: string; examTopic: string 
 }
 
 // A bank belongs to one syllabus, and a progress key can be shared by several:
-// Exam 6's regional variants are all `CAS-6`, but only 6C's syllabus is the one
-// its questions were sat on. Keyed by progress key, then wiki exam id; a
-// variant not listed (6U) has no bank, whatever its key maps to.
+// Exam 6's regional variants are all `CAS-6`, and each bank was sat on one of
+// them. Keyed by progress key, then wiki exam id; a variant not listed (6I,
+// 6T) has no bank, whatever its key maps to.
 const VARIANT_BANK_LABELS: Record<string, Record<string, string>> = {
-  'CAS-6': { '6C': 'Exam 6C' },
+  'CAS-6': { '6C': 'Exam 6C', '6U': 'Exam 6U' },
 }
 
 /** The bank label a syllabus's questions carry, or undefined when it has no bank. */

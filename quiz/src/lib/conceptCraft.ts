@@ -42,7 +42,7 @@ import { buildRecipes, recipesByPair, type Recipe } from './conceptRecipes'
 import { examHue } from './examColors'
 import { examPageIdFromFile } from './examMenu'
 import { examStatus } from './examStatus'
-import { wikiExamIdToProgressKey } from './wikiParser'
+import { isSyllabusPage, wikiExamIdToProgressKey } from './wikiParser'
 
 export { pairKey }
 export type { Recipe }
@@ -129,7 +129,7 @@ export function objectiveTitle(objective: string): string {
  */
 export function craftTopics(examPages: Readonly<Record<string, string>>, pageName: (name: string) => string | undefined): CraftTopic[] {
   const exams = Object.keys(examPages)
-    .filter(file => /^Exam\b/i.test(file))
+    .filter(file => isSyllabusPage(file))
     .map(file => {
       const examId = examPageIdFromFile(file)
       return { file, examId, exam: wikiExamIdToProgressKey(examId) }

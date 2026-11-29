@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d90d4adea7195ee58ba086659530748a3677b08fb8d02d8a2a7e678abe986aa5
+  content_hash: sha256:83c4b4ced70208efaef5a67556e73afc5a90bbc37603da94fecf5d4ecd2b2614
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,88 +43,88 @@ verification:
 
 > [!example]- Principal terms {0%}
 >
-> 1. Define [[Principal|principal]] terms used in [[Group Benefit|group benefits]] and [[Health Insurance|health insurance]] design. (A1)
+> 1. Define principal terms used in [[Group Insurance|group benefits]] and [[Plan Design|health insurance design]]. (A1)
 
 > [!example]- Product design {25%}
 >
-> 1. Analyze [[Benefits' Design Feature|benefits’ design features]] and provisions (life, [[Premium Waiver|premium waiver]], [[Accidental Death|accidental death]], and dismemberment [AD&D], disability, medical, drug, dental, [[Critical Illness Insurance|critical illness]] [CI], [[Long-Term Care Insurance|long-term care]] [LTC], [[Optional Benefit|optional benefits]], [[Individual Health Insurance|individual health insurance]]). (D4)
-> 2. Analyze issues associated with benefit design and calculate, compare, and contrast [[Benefit-Coverage Level|benefit-coverage levels]] ([[Drug Formulary|drug formularies]], [[New Drug|new drugs]], [[Drug Substitution|drug substitution]] [generic or other], [[Preferred Provider Network|preferred provider networks]], [[Direct Payment|direct payment]], evolution of [[Dental-Fee Guide|dental-fee guides]], [[Emerging Illness|emerging illnesses]], [[Digital-virtual Product|digital/virtual products]], [[Health Care-wellness Spending Account|health care/wellness spending accounts]], etc.). (C4)
-> 3. Analyze and calculate possible [[Participant Anti-Selection|participant anti-selection]] and its related impacts. (C4)
-> 4. Understand the rationale underlying [[Risk Classification|risk classification]] for [[Individual Health Product|individual health products]]. (B2)
+> 1. Analyze benefits’ design features and provisions ([[Group Life Insurance|life]], [[Waiver of Premium|premium waiver]], [[Accidental Death and Dismemberment|accidental death, and dismemberment]] [AD&D], [[Disability Income Insurance|disability]], [[Group Health Insurance|medical]], [[Pharmacy Benefit|drug]], [[Dental Benefit|dental]], [[Critical Illness Insurance|critical illness]] [CI], [[Long-Term Care Insurance|long-term care]] [LTC], optional benefits, [[Individual Health Insurance|individual health insurance]]). (D4)
+> 2. Analyze issues associated with benefit design and calculate, compare, and contrast benefit-coverage levels ([[Drug Formulary|drug formularies]], new drugs, [[Drug Substitution|drug substitution]] [generic or other], [[Preferred Provider Network|preferred provider networks]], direct payment, evolution of [[Dental Fee Guide|dental-fee guides]], emerging illnesses, digital/virtual products, [[Health Care Spending Account|health care/wellness spending accounts]], etc.). (C4)
+> 3. Analyze and calculate possible [[Adverse Selection|participant anti-selection]] and its related impacts. (C4)
+> 4. Understand the rationale underlying [[Underwriting Risk Classification|risk classification]] for individual health products. (B2)
 > 5. Evaluate the structure of [[Employee Benefit Plan|employee-benefit plans]] and products offered, and the rationale for offering these structures. (B5)
 > 6. Recommend an [[Employee Benefit Plan|employee-benefit strategy]] considering an employer’s objectives. (C5)
 
 > [!example]- Benefit law and regulation {20%}
 >
-> 1. Understand the effects of applicable legislation and regulation, including (but not limited to) privacy, [[Human Right|human rights]], and non-discrimination on the following: (B2)
->    - a. [[Allowable Benefit|Allowable benefits]] and exclusions.
->    - b. [[Defined Benefit Plan|Benefit plan]] design and pricing.
+> 1. Understand the effects of applicable legislation and regulation, including (but not limited to) [[Privacy Law|privacy]], [[Human Rights Legislation|human rights]], and non-discrimination on the following: (B2)
+>    - a. Allowable benefits and exclusions.
+>    - b. [[Plan Design|Benefit plan design]] and pricing.
 >    - c. [[Plan Administration|Plan administration]].
->    - d. [[Claim|Claims]] management and administration.
->    - e. [[Human Right|Human rights]] and non-discrimination.
-> 2. Outline provisions of the [[Canadian Life]] and [[Health Insurance Association]] (CLHIA) guidelines and calculate impacts where applicable (definitions of groups, [[Takeover Rule|takeover rules]], coordination of benefits, disclosure). (C3)
-> 3. Outline and apply applicable provisions of the [[Civil Code]] of Québec to [[Group Insurance|group insurance]]. (C3)
-> 4. Outline and apply applicable provisions of other relevant laws and regulations to [[Group Insurance|group insurance]]. (C3)
+>    - d. [[Claims Handling|Claims management]] and administration.
+>    - e. [[Human Rights Legislation|Human rights]] and non-discrimination.
+> 2. Outline provisions of the [[CLHIA Guidelines|Canadian Life and Health Insurance Association (CLHIA) guidelines]] and calculate impacts where applicable (definitions of groups, [[Takeover Rule|takeover rules]], [[Coordination of Benefits|coordination of benefits]], disclosure). (C3)
+> 3. Outline and apply applicable provisions of the [[Civil Code of Québec|Civil Code of Québec]] to group insurance. (C3)
+> 4. Outline and apply applicable provisions of other relevant laws and regulations to group insurance. (C3)
 > 5. Apply relevant [[Case Law|case law]] and interpret its implications. (C3)
-> 6. Outline and apply provincially [[Mandated Benefit|mandated benefits]] ([[Prescription Drug Coverage|prescription drug coverage]] in Québec, etc.). (C3)
-> 7. Compare and contrast the [[Main Difference|main differences]] between [[Québec Law|Québec law]] and the rest of Canada (designation of beneficiary, change of [[Insurer|insurers]], [[Civil Union|civil union]], etc.). (D5)
-> 8. Outline and describe the [[Legal Aspect|legal aspects]] of self-insurance. (B2)
+> 6. Outline and apply provincially [[Mandated Benefit|mandated benefits]] ([[Québec Public Prescription Drug Insurance Plan|prescription drug coverage in Québec]], etc.). (C3)
+> 7. Compare and contrast the main differences between [[Civil Code of Québec|Québec law]] and the rest of Canada ([[Beneficiary Designation|designation of beneficiary]], change of insurers, civil union, etc.). (D5)
+> 8. Outline and describe the legal aspects of [[Self-Insurance|self-insurance]]. (B2)
 
 > [!example]- Insurance company law and regulation {15%}
 >
 > 1. Understand and apply the following legislation: (B3)
->    - a. Office of the Superintendent of [[Financial Institution|Financial Institutions]] ([[OSFI]]) guidelines.
+>    - a. [[OSFI|Office of the Superintendent of Financial Institutions (OSFI)]] guidelines.
 >    - b. [[Insurance Companies Act]].
 >    - c. [[Uniform Life Insurance Act]] and major variations.
 >    - d. [[Uniform Health Insurance Act]] and major variations.
->    - e. [[Québec's Civil Code|Québec’s Civil Code]].
->    - f. Other [[Provincial Law|provincial laws]] that have an impact on insurance (regulations on insurance and other acts, laws on the sale and [[Probability Distributions|distribution]] of [[Insurance Policy|insurance products]], etc.).
-> 2. Evaluate special issues ([[Group Creditor Insurance|group creditor insurance]], change of carrier, designation of beneficiary, etc.). (B5)
+>    - e. [[Civil Code of Québec|Québec’s Civil Code]].
+>    - f. Other provincial laws that have an impact on insurance (regulations on insurance and other acts, laws on the sale and [[Insurance Distribution Systems|distribution of insurance products]], etc.).
+> 2. Evaluate special issues ([[Group Creditor Insurance|group creditor insurance]], change of carrier, [[Beneficiary Designation|designation of beneficiary]], etc.). (B5)
 > 3. Identify and understand relevant [[Case Law|case law]] and its implications. (D2)
 
 > [!example]- Workers’ compensation {5%}
 >
 > 1. Outline and evaluate the following: (B5)
->    - a. [[Social Insurance|Social insurance]] programs governed by [[Provincial Legislation|provincial legislation]], with emphasis on prevention of [[Workplace Injury|workplace injuries]], diseases, and fatalities.
->    - b. Association of [[Workers' Compensation Board|Workers’ Compensation Boards]] of Canada (AWCBC).
+>    - a. [[Social Insurance|Social insurance]] programs governed by provincial legislation, with emphasis on prevention of workplace injuries, diseases, and fatalities.
+>    - b. [[Association of Workers' Compensation Boards of Canada|Association of Workers’ Compensation Boards of Canada]] (AWCBC).
 >    - c. Publicly insured programs vs. self-insured programs.
->    - d. Integration of [[Workers' Compensation|workers’ compensation]] programs with [[Private Group Insurance|private group insurance]] programs.
->    - e. Unique aspects of disability management when [[Disability Arise|disability arises]] from a cause covered under [[Workers' Compensation|workers’ compensation]].
+>    - d. Integration of [[Workers Compensation Insurance|workers’ compensation]] programs with private [[Group Insurance|group insurance]] programs.
+>    - e. Unique aspects of [[Disability Management|disability management]] when disability arises from a cause covered under [[Workers Compensation Insurance|workers’ compensation]].
 
 > [!example]- Public and other benefit programs {15%}
 >
-> 1. Analyze the impact of following [[Public Plan|public plans]] on [[Group Insurance|group insurance]]: (C4)
+> 1. Analyze the impact of following [[Social Insurance|public plans]] on [[Group Insurance|group insurance]]: (C4)
 >    - a. [[Canada-Québec Pension Plan|Canada/Québec Pension Plans]].
->    - b. Canada [[Health Act]].
->    - c. [[Provincial Medical|Provincial medical]] and [[Drug Plan|drug plans]].
+>    - b. [[Canada Health Act|Canada Health Act]].
+>    - c. [[Health Care Insurance|Provincial medical]] and [[Provincial Drug Plan|drug plans]].
 >    - d. [[Provincial Automobile Plan|Provincial automobile plans]].
 >    - e. [[Employment Insurance]].
 >    - f. [[Québec Parental Insurance Plan]].
 >    - g. [[Québec Public Prescription Drug Insurance Plan]].
->    - h. [[National Pharmacare Initiative|National pharmacare initiative]].
-> 2. Evaluate how [[Group Health Insurance|private group insurance plans]] work within the framework of public programs in Canada. (D5)
-> 3. Perform calculations under the plans mentioned in 1. above. ([[C3]])
-> 4. Evaluate Government's role in [[Health-Care Policy|health-care policy]] and regulation. (D5)
-> 5. Analyze financing and the flow of funds in the [[Health Care Insurance|Canadian health-care system]] and the role of the provider and government. (D4)
-> 6. Describe variations in consumer behavior under the [[Canadian Health System|Canadian health system]]. (D2)
+>    - h. [[National Pharmacare|National pharmacare]] initiative.
+> 2. Evaluate how private [[Group Insurance|group insurance]] plans work within the framework of public programs in Canada. (D5)
+> 3. Perform calculations under the plans mentioned in 1. above. (C3)
+> 4. Evaluate Government's role in [[Health Care Policy|health-care policy]] and regulation. (D5)
+> 5. Analyze financing and the flow of funds in the Canadian [[Health Care System|health-care system]] and the role of the provider and government. (D4)
+> 6. Describe variations in consumer behavior under the Canadian [[Health Care System|health system]]. (D2)
 
 > [!example]- The U.S. healthcare model {10%}
 >
-> 1. Understand the operations of various types of (public, private, or both) health-care models applicable in the [[United State|United States]] and their financing: (B3)
+> 1. Understand the operations of various types of (public, private, or both) health-care models applicable in the United States and their financing: (B3)
 >    - a. [[Health Maintenance Organization]] (HMO).
 >    - b. [[Preferred Provider Organization]] (PPO).
 >    - c. [[Group Health Insurance|Private Group Insurance Plans]].
 >    - d. [[Affordable Care Act]] (ACA or Obamacare).
 >    - e. [[Medicare]] and [[Medicaid]].
-> 2. Differentiate the role of various players in the U.S. system (networks, employers, [[Insurer|insurers]], [[Actuary|actuaries]]) (B4)
-> 3. Critique social programs in Canada and the [[United State|United States]], and discuss the value of the different systems. (B5)
+> 2. Differentiate the role of various players in the U.S. system ([[Preferred Provider Network|networks]], employers, insurers, actuaries) (B4)
+> 3. Critique [[Social Insurance|social programs]] in Canada and the United States, and discuss the value of the different systems. (B5)
 
 > [!example]- Other healthcare models {10%}
 >
-> 1. Understand the various types of (public, private, or both) health-care models: (B2)
->    - a. Other countries of [[Interest|interest]] (such as the [[United Kingdom]] and China).
+> 1. Understand the various types of (public, private, or both) [[Health Care System|health-care models]]: (B2)
+>    - a. Other countries of interest (such as the United Kingdom and China).
 >    - b. Developing country for health-care models (such as India)
-> 2. Compare and contrast the role of various stakeholders in these systems (networks, employers, [[Insurer|insurers]], [[Actuary|actuaries]]). (D5)
+> 2. Compare and contrast the role of various stakeholders in these systems ([[Preferred Provider Network|networks]], employers, insurers, actuaries). (D5)
 
 ## Source Material
 > [!answer]- Source Material

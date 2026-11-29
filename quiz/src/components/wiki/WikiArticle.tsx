@@ -33,6 +33,7 @@ import { themedFigureSrc } from '@/lib/figureTheme'
 import { useTheme } from '@/hooks/useTheme'
 import { refKey, useConceptHighlight } from '@/hooks/useConceptHighlight'
 import { BREADCRUMB_RE, rewriteWikilinks, stripFrontmatter } from '@/lib/wikiMarkdown'
+import { isSyllabusPage } from '@/lib/wikiParser'
 
 export interface WikiArticleProps {
   markdown: string
@@ -176,7 +177,7 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
   // the shelf's Vintage filter looks the syllabus editions up by.
   const sourceExam = useMemo(() => {
     const file = sourcePath?.split('/').pop()?.replace(/\.md$/i, '')
-    return file && /^Exam\b/i.test(file) && sourceMaterial.length > 0 ? examPillLabel(file) : null
+    return file && isSyllabusPage(file) && sourceMaterial.length > 0 ? examPillLabel(file) : null
   }, [sourcePath, sourceMaterial])
 
   // One place decides what a wiki reference does when clicked: the article's own

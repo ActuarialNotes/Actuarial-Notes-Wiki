@@ -60,9 +60,10 @@ export const QUIZ_EXAMS: readonly QuizExam[] = [
   { value: 'Exam DISC-RM', label: 'DISC-RM', tracks: ['ACAS'], progressKey: 'CAS-RM' },
   { value: 'Exam DISC-IA', label: 'DISC-IA', tracks: ['ACAS'], progressKey: 'CAS-IA' },
   { value: 'Exam 5', label: 'Exam 5', tracks: ['ACAS'], progressKey: 'CAS-5' },
-  // Exam 6 is sat in regional variants sharing `CAS-6`; this card is the
-  // Canadian one's, so `examId` says which syllabus it answers to.
+  // Exam 6 is sat in regional variants sharing `CAS-6`; each card is one
+  // variant's, so `examId` says which syllabus it answers to.
   { value: 'Exam 6C', label: 'Exam 6C', tracks: ['ACAS'], progressKey: 'CAS-6', examId: '6C' },
+  { value: 'Exam 6U', label: 'Exam 6U', tracks: ['ACAS'], progressKey: 'CAS-6', examId: '6U' },
   { value: 'Exam 7', label: 'Exam 7', tracks: ['FCAS'], progressKey: 'CAS-7' },
   { value: 'Exam 8', label: 'Exam 8', tracks: ['FCAS'], progressKey: 'CAS-8' },
   { value: 'Exam 9', label: 'Exam 9', tracks: ['FCAS'], progressKey: 'CAS-9' },

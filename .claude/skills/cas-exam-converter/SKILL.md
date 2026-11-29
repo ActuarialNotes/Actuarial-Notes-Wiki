@@ -33,7 +33,9 @@ cat /tmp/exam-5/report.md
 
 - `--pdf` for a combined booklet + report (the split is found by the
   `SAMPLE ANSWERS AND EXAMINER'S REPORT` header); `--questions` / `--solutions`
-  when they arrive as two files.
+  when they arrive as two files. A paper listed in `scripts/question_sources.json`
+  is given by its id instead, `--source cas-6u-fall-2019-paper`: the file is
+  fetched into the shared cache and held to the sha256 recorded there.
 - `--year` is the **sitting year**, not a data year inside a question: a Spring
   2019 paper about CY 2018 losses is `2019`.
 - `--session` disambiguates the two sittings a year, giving ids
@@ -224,10 +226,12 @@ python3 scripts/pdf_extract.py --exam mas-i --year 2019 --session Spring \
   Exam 5+ entries in `ontology_map.py` — do not run them on these banks.
 - Exams 6C, 7, 8 and 9 have banks (the 2013–2019 Exam 6-Canada papers, the
   2012–2019 Exam 7 and Exam 8 papers and the 2013–2019 Exam 9 papers) and are
-  beta in `examStatus.ts`. Exam 6U
-  has no bank and is still *in development*; converting a 6U paper is fine, but
-  the exam does not become studiable until its status moves
-  (`IN_DEVELOPMENT_VARIANTS`, and its row in `scripts/exam_catalog.json`).
+  beta in `examStatus.ts`. Exam 6U's bank, `exam-6u`, is wired through and holds
+  the Spring 2017 pilot (`--exam 6u`, ids `cas6u-2017s-q1`); the exam stays *in
+  development* until its status moves (`IN_DEVELOPMENT_VARIANTS`, and its row in
+  `scripts/exam_catalog.json`). Its other thirteen booklets are scans: `--ocr
+  --render-all`, and Fall 2012 / Fall 2013 print their reports in an older layout
+  (`docs/question-sources.md`, Step 1).
 - An old paper can test material the syllabus has since moved or dropped. Set
   it per question in `judgments.jsonl`: `"bank": "exam-9"` writes it into the
   exam that now covers it, with `originally_exam:` naming its paper; and

@@ -123,31 +123,42 @@ export function topicQuestionCounts(
   return counts
 }
 
-/** A topic's tick: every concept picked, some, or none. Nothing picked at all means every topic is in. */
+/**
+ * A topic's tick: every concept picked, some, or none. An empty selection
+ * means every topic is in; `null` means the reader unticked them all.
+ */
 export function topicTick(
   subtopics: readonly string[],
-  selected: readonly string[],
+  selected: readonly string[] | null,
 ): 'all' | 'some' | 'none' {
+  if (selected === null) return 'none'
   if (selected.length === 0) return 'all'
   const picked = subtopics.filter(s => selected.includes(s)).length
   if (picked === 0) return 'none'
   return picked === subtopics.length ? 'all' : 'some'
 }
 
+/** Every concept in, or `null` when the reader has unticked them all. */
+function startingSet(everything: readonly string[], selected: readonly string[] | null): Set<string> {
+  if (selected === null) return new Set()
+  return new Set(selected.length === 0 ? everything : selected)
+}
+
 /**
  * Tick or untick a whole topic. With nothing picked every topic is in, so
- * unticking one picks all the others; a selection that comes to every topic,
- * or to none, is stored as nothing picked.
+ * unticking one picks all the others; a selection that comes to every topic
+ * is stored as nothing picked, and one that comes to none as `null`, so the
+ * reader can untick everything and Start has nothing to draw.
  */
 export function toggleTopic(
   groups: readonly { name: string; subtopics: readonly string[] }[],
-  selected: readonly string[],
+  selected: readonly string[] | null,
   name: string,
-): string[] {
+): string[] | null {
   const group = groups.find(g => g.name === name)
-  if (!group) return [...selected]
+  if (!group) return selected === null ? null : [...selected]
   const everything = [...new Set(groups.flatMap(g => g.subtopics))]
-  const current = new Set(selected.length === 0 ? everything : selected)
+  const current = startingSet(everything, selected)
   const on = group.subtopics.every(s => current.has(s))
   // A concept two topics share stays while the other topic is still ticked.
   const kept = new Set(
@@ -158,23 +169,25 @@ export function toggleTopic(
     else if (!kept.has(s)) current.delete(s)
   }
   const next = everything.filter(s => current.has(s))
+  if (next.length === 0) return null
   return next.length === everything.length ? [] : next
 }
 
 /**
  * Tick or untick one concept under a topic, by the same rule: out of nothing
- * picked, unticking one picks all the others.
+ * picked, unticking one picks all the others, and unticking the last is `null`.
  */
 export function toggleTopicConcept(
   groups: readonly { subtopics: readonly string[] }[],
-  selected: readonly string[],
+  selected: readonly string[] | null,
   concept: string,
-): string[] {
+): string[] | null {
   const everything = [...new Set(groups.flatMap(g => g.subtopics))]
-  const current = new Set(selected.length === 0 ? everything : selected)
+  const current = startingSet(everything, selected)
   if (current.has(concept)) current.delete(concept)
   else current.add(concept)
-  const next = [...everything.filter(s => current.has(s)), ...selected.filter(s => !everything.includes(s) && current.has(s))]
+  const next = [...everything.filter(s => current.has(s)), ...(selected ?? []).filter(s => !everything.includes(s) && current.has(s))]
+  if (next.length === 0) return null
   return next.length >= everything.length && everything.every(s => current.has(s)) ? [] : next
 }
 

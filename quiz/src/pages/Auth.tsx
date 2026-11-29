@@ -1,15 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { authErrorMessage } from '@/lib/authMessages'
 import { supabase } from '@/lib/supabase'
 import { identifyUser, trackLogin, trackSignup } from '@/lib/analytics'
 import { useAuth } from '@/hooks/useAuth'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Alert, AlertDescription } from '@/components/ui/alert'
-import { useEffect } from 'react'
+import { GROUND } from '@/components/ui/OutlineCard'
 
 type Mode = 'signin' | 'signup'
 
@@ -97,140 +93,131 @@ export default function Auth() {
   }
 
   if (signupSuccess) {
-    if (isPopup) {
-      return (
-        <div className="container max-w-md mx-auto px-4 py-12">
-          <Card>
-            <CardHeader>
-              <CardTitle>Check your email</CardTitle>
-              <CardDescription>
-                We sent a confirmation link to <strong>{email}</strong>. Click it to activate your
-                account, then return here and sign in.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button variant="outline" className="w-full" onClick={() => window.close()}>
-                Close
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-      )
-    }
     return (
-      <div className="container max-w-md mx-auto px-4 py-12">
-        <Card>
-          <CardHeader>
-            <CardTitle>Check your email</CardTitle>
-            <CardDescription>
-              We sent a confirmation link to <strong>{email}</strong>. Click it to activate your account.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button variant="outline" className="w-full" onClick={() => { setSignupSuccess(false); setMode('signin') }}>
-              Back to sign in
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+      <AuthScreen
+        title="Check your email"
+        lead={
+          <>
+            We sent a confirmation link to <strong className="font-semibold">{email}</strong>. Click it to activate your
+            account{isPopup ? ', then return here and sign in.' : '.'}
+          </>
+        }
+      >
+        {isPopup ? (
+          <Button variant="edge" size="lg" className="w-full" onClick={() => window.close()}>
+            Close
+          </Button>
+        ) : (
+          <Button variant="edge" size="lg" className="w-full" onClick={() => { setSignupSuccess(false); setMode('signin') }}>
+            Back to sign in
+          </Button>
+        )}
+      </AuthScreen>
     )
   }
 
+  const signingIn = mode === 'signin'
+
   return (
-    <div className="container max-w-md mx-auto px-4 py-12">
-      <Card>
-        <CardHeader>
-          <CardTitle>{mode === 'signin' ? 'Sign in' : 'Create account'}</CardTitle>
-          <CardDescription>
-            {mode === 'signin'
-              ? 'Sign in to keep your progress on every device.'
-              : 'Create an account to keep your results on every device.'}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                required
-                autoComplete="email"
-              />
-            </div>
+    <AuthScreen
+      title={signingIn ? 'Sign in' : 'Create account'}
+      lead={signingIn
+        ? 'Sign in to keep your progress on every device.'
+        : 'Create an account to keep your results on every device.'}
+    >
+      <form onSubmit={handleSubmit} className="flex flex-col gap-[18px]">
+        <Field id="email" label="Email">
+          <input
+            id="email"
+            type="email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            required
+            autoComplete="email"
+            inputMode="email"
+            className={FIELD}
+          />
+        </Field>
 
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                required
-                autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                minLength={8}
-              />
-            </div>
+        <Field id="password" label="Password">
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            required
+            autoComplete={signingIn ? 'current-password' : 'new-password'}
+            minLength={8}
+            className={FIELD}
+          />
+        </Field>
 
-            {mode === 'signup' && (
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword">Confirm password</Label>
-                <Input
-                  id="confirmPassword"
-                  type="password"
-                  value={confirmPassword}
-                  onChange={e => setConfirmPassword(e.target.value)}
-                  required
-                  autoComplete="new-password"
-                  minLength={8}
-                />
-              </div>
-            )}
+        {!signingIn && (
+          <Field id="confirmPassword" label="Confirm password">
+            <input
+              id="confirmPassword"
+              type="password"
+              value={confirmPassword}
+              onChange={e => setConfirmPassword(e.target.value)}
+              required
+              autoComplete="new-password"
+              minLength={8}
+              className={FIELD}
+            />
+          </Field>
+        )}
 
-            {error && (
-              <Alert variant="destructive">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
+        {error && (
+          <p role="alert" className="rounded-[14px] border-[1.5px] border-foreground px-3.5 py-3 text-[15px] font-semibold leading-normal">
+            {error}
+          </p>
+        )}
 
-            <Button type="submit" className="w-full" disabled={submitting}>
-              {submitting
-                ? 'Please wait…'
-                : mode === 'signin'
-                  ? 'Sign in'
-                  : 'Create account'}
-            </Button>
-          </form>
+        <Button type="submit" size="main" className="mt-1.5 w-full" disabled={submitting}>
+          {submitting ? 'Please wait…' : signingIn ? 'Sign in' : 'Create account'}
+        </Button>
+      </form>
 
-          <div className="mt-4 text-center text-sm text-muted-foreground">
-            {mode === 'signin' ? (
-              <>
-                Don&apos;t have an account?{' '}
-                <button
-                  type="button"
-                  className="text-primary hover:underline"
-                  onClick={() => { setMode('signup'); setError(null) }}
-                >
-                  Create account
-                </button>
-              </>
-            ) : (
-              <>
-                Already have an account?{' '}
-                <button
-                  type="button"
-                  className="text-primary hover:underline"
-                  onClick={() => { setMode('signin'); setError(null) }}
-                >
-                  Sign in
-                </button>
-              </>
-            )}
-          </div>
-        </CardContent>
-      </Card>
+      <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6">
+        <p className="text-center text-[15px]">
+          {signingIn ? 'Don’t have an account?' : 'Already have an account?'}
+        </p>
+        <Button
+          type="button"
+          variant="edge"
+          size="lg"
+          className="w-full"
+          onClick={() => { setMode(signingIn ? 'signup' : 'signin'); setError(null) }}
+        >
+          {signingIn ? 'Create account' : 'Sign in'}
+        </Button>
+      </div>
+    </AuthScreen>
+  )
+}
+
+/** A text field: the outlined box Settings' popups use (style guide §13). */
+const FIELD =
+  'h-12 w-full rounded-[14px] border-[1.5px] border-border bg-ground px-3.5 text-base text-foreground focus-visible:border-foreground focus-visible:outline-none disabled:opacity-50'
+
+function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[15px] font-semibold">{label}</label>
+      {children}
+    </div>
+  )
+}
+
+/** The page: the one ground, a big title, one line under it, then the form. No card. */
+function AuthScreen({ title, lead, children }: { title: string; lead: ReactNode; children: ReactNode }) {
+  return (
+    <div className={`${GROUND} min-h-full`}>
+      <div className="mx-auto w-full max-w-md px-5 pb-12 pt-8 sm:pt-16">
+        <h1 className="text-[34px] font-bold leading-tight tracking-tight">{title}</h1>
+        <p className="mt-2 text-[17px] leading-normal">{lead}</p>
+        <div className="mt-8">{children}</div>
+      </div>
     </div>
   )
 }

@@ -212,7 +212,22 @@ its whole-year discounting against Sample 1's half-years; Spring 2016 Q14's repo
 disagree on the disputed amount (90K against 50,000); Q24a's held reserves (5% = 20, 10% = 25,
 15% = 60); the Booklet's Q12 Part 3I prints "000" in its Prior row. Same stale premises as Fall
 2017 (RBC, the 2017 tax act, Schedule F) in Fall 2016 Q16–Q17 and Q19, Spring 2016 Q14 and Q18.
-Next: Fall 2015 and Spring 2015.
+
+**Fall 2015, Spring 2015, Fall 2014 and Spring 2014, 29 Nov.** Fall 2015: 26 questions, 77.5
+points; Spring 2015: 26, 81.25; Fall 2014: 25, 81.75; Spring 2014: 27, 87 (each the cover's),
+`cas6u-2015f-*`, `cas6u-2015s-*`, `cas6u-2014f-*`, `cas6u-2014s-*`, unverified, every prompt and
+exhibit transcribed from the page images. None is off the syllabus. The converter's faults on
+these papers, each fixed by hand against the report pages: the report's running header leaking
+into Fall 2015's text; stray `(BY PART, AS APPLICABLE)` header text (Spring 2015); a `Part a` /
+`Part b` eaten at the start of a report line, which filed a report under the wrong part (Spring
+2015 Q4, Q6, Q12; Spring 2014 Q10, Q11; Fall 2014 Q20); `Alternatively:` before every sample where
+the report prints `Sample 1, 2 …` (the printed labels restored); Fall 2014 Q23b's figures under
+the wrong years. Spring 2014 Q18 carries the CAS's addendum (`cas-6u-spring-2014-addendum`): its
+two further samples, under the addendum's own title. Spring 2015 Q14's eight flattened triangles
+are rebuilt. Report slips are kept as printed for the fact check, for example Spring 2015 Q13's
+Sample 2 dividing by Sample 1's 73,225, Fall 2014 Q18's R5 in whole dollars, Spring 2014 Q18's
+6441.35M for 641.35M and Fall 2014 Q18's booklet surplus "\$5,3000,00". Next: Fall 2013 and Fall
+2012, whose reports' older layouts the extractor now reads.
 
 **Question info** now prints a question's own paper's total from `data/casPassMarks.json`
 (`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't

@@ -38,6 +38,11 @@ EXAMS = {
               dir="e5/", title="Exam 5 figures", tab="Exam 5 Figures",
               sections=[(0, "Ratemaking"), (60, "Estimating claim liabilities")],
               move={}),
+    "6c": dict(module="figures_exam_6c", prefix="mass_6c_", out="exam-6c-figures.html",
+               dir="e6c/", title="Exam 6C figures", tab="Exam 6C Figures",
+               sections=[(0, "Regulation and insurance law"), (42, "Government and industry programs"),
+                         (59, "Financial reporting and solvency")],
+               move={}),
 }
 
 

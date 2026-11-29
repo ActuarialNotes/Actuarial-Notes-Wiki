@@ -186,6 +186,8 @@ def benktander_method():
     for r in range(2):
         (xa, ya), (xb, yb) = ends[r], ends[r + 1]
         f.arrow(xa + 6, ya + h - 6, xb + 6, yb + 8, colour=INK, width=2)
+    (xa, ya), (xb, yb) = ends[2], ends[3]
+    f.arrow(xa + 6, ya + h - 6, xb + 6, yb + 8, colour=INK, width=2, dash=True)
     f.line(x0, top - 10, x0, top + 4 * h + 3 * gap + 10, cls="", stroke=INK,
            stroke_width="2")
     label(f, x0, top + 4 * h + 3 * gap + 30, "2,500", size=11, bold=False)
@@ -312,18 +314,8 @@ def claims_processing_changes():
 
     _grid(f, draw)
     (ax, ay), (bx, by) = _c(0, 4), _c(4, 0)
-    L = math.hypot(bx - ax, by - ay)
-    ux, uy = (bx - ax) / L, (by - ay) / L
-    nx, ny = -uy, ux
-    hw, ext = S / math.sqrt(2) + 5, S / math.sqrt(2) + 5
-    pts = []
-    for (px, py), sgn in (((ax, ay), -1), ((bx, by), 1)):
-        ex, ey = px + sgn * ext * ux, py + sgn * ext * uy
-        pts.append((ex + hw * nx, ey + hw * ny))
-        pts.append((ex - hw * nx, ey - hw * ny))
-    f.polygon([pts[0], pts[2], pts[3], pts[1]], fill="none", stroke=INK,
-              stroke_width="2", stroke_linejoin="round")
-    label(f, BX1 - 6, GY0 - 14, "calendar year", anchor="end", size=12)
+    f.line(ax, ay, bx, by, cls="", stroke=INK, stroke_width="7", stroke_linecap="round")
+    label(f, BX1 - 6, GY0 - 12, "calendar year", anchor="end", size=12)
     return f
 
 
@@ -361,7 +353,7 @@ def policy_provision_changes():
         return True
 
     _grid(f, draw)
-    label(f, _c(3, 1)[0] + S / 2 + 10, _c(3, 1)[1] + 5, "deductible", anchor="start",
+    label(f, _c(4, 0)[0] - S / 2, GY0 + 5 * P + 16, "deductible", anchor="start",
           size=12)
     return f
 
@@ -402,7 +394,7 @@ def settlement_rate():
     for i in range(5):
         cx, cy = _c(i, 0)
         y = cy + S / 2 - S * 0.35
-        f.line(cx - S / 2 - 8, y, cx + S / 2 + 8, y, cls="", stroke=INK,
+        f.line(cx - S / 2, y, cx + S / 2 + 10, y, cls="", stroke=INK,
                stroke_width="2", stroke_dasharray="4 3")
     cx, _ = _c(0, 0)
     label(f, cx, GY0 - 10, "closed", size=12)
@@ -470,12 +462,12 @@ def deductible_recovery():
     label(f, cx, (yt + yd) / 2 + 6, "net 450", size=13, on_ink=True)
     label(f, cx, yt - 12, "paid 700", size=13)
     baseline(f, cx - w / 2 - 16, cx + w / 2 + 16, base)
-    px, py = 280, 268
+    px, py = 288, 300
     person(f, px, py, 64)
     label(f, px, py + 54, "insured", size=12)
-    f.arrow(px - 30, py + 6, cx + w / 2 + 8, (yd + base) / 2, colour=INK, width=2)
-    label(f, (px + cx + w / 2) / 2 - 6, (py + (yd + base) / 2) / 2 - 12, "repays 250",
-          size=12)
+    ya = (yd + base) / 2
+    f.arrow(px - 30, ya, cx + w / 2 + 8, ya, colour=INK, width=2)
+    label(f, (px - 30 + cx + w / 2) / 2 + 2, ya - 14, "repays 250", size=12)
     return f
 
 
@@ -504,5 +496,5 @@ def salvage_and_subrogation():
     person(f, 270, 268, 62)
     label(f, 270, 320, "subrogation", size=12)
     f.arrow(236, 262, cx + w / 2 + 8, (ys + yn) / 2, colour=INK, width=2)
-    label(f, 196, 222, "+160", size=12)
+    label(f, 214, 214, "+160", anchor="start", size=12)
     return f

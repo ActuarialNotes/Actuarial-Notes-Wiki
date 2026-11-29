@@ -154,3 +154,29 @@ CDF(12) = 1.900; AY 2024's ultimates are 2,600 (expected loss), 2,732 (BF), 2,79
 solid and the unreported part (IBNR, development still to come) hatched or dashed, the same
 grid in every reserving figure. Policy, accident, calendar and report years are the classic
 square of time with the year's band solid.
+
+## Exam 6C
+
+6C is qualitative, so most figures are structures: who regulates whom, a waterfall, a ladder
+of thresholds, a decision tree. Draw parties with the kit's pictograms (building = a
+regulator, court or government; tower = an insurer or reinsurer; person = a policyholder,
+claimant or actuary; document = a statute, policy, return or opinion) and keep each figure to
+a few objects. Two Mass figures already exist as references: Capital Available and OSFI in
+`scripts/explorations/figure_directions.py` (`a_capital_available`, `a_osfi`: equity as a
+square with deductions cut out, intervention stages as a staircase of blocks).
+
+Keep the three running examples in `scripts/figures_exam_6c.py`'s docstring exactly:
+- *The running insurer*: capital available $248M; risk margins insurance $92M, market $54M,
+  credit $21M, operational $17M, less a $26M diversification credit = $158M required at
+  target; ÷ 1.5 = $105.3M minimum; MCT 235.4%, clearing 100%, the 150% supervisory target
+  and its 185% internal target. Its statements: assets $1,240M, liabilities $980M, equity
+  $260M, intangibles $12M; insurance service result $38M, net financial result $22M, other
+  expenses $6M, net income $39M after 27% tax, OCI −$14M, comprehensive income $25M.
+- *The running PAA book*: annual policies written 1 July, $24M premium, $4.8M acquisition
+  cash flows; at 31 December LRC $9.6M against fulfilment cash flows $11.5M, so an onerous
+  group with a $1.9M loss component.
+- *The running GMM group*: $60M premium, $44M PV outflows, $5M risk adjustment, CSM $11M
+  released over coverage units 40% / 35% / 25%.
+
+Capital and margins are bars and squares whose size is the amount; a deduction or credit is
+hatched; a ratio against a threshold is a bar against a dashed line.

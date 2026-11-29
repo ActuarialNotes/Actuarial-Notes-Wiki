@@ -29,6 +29,10 @@ const ResourceAssumptionsCard = lazy(() =>
 // in the header above), so a page's `##` never reads bigger than its name.
 const POPUP_HEADING_CLASS = 'prose-h2:text-lg sm:prose-h2:text-xl'
 
+// How long a page opened at a heading stays at its top before scrolling down to
+// it: long enough to take in the title and cover, short enough not to wait on.
+const HEADING_GLIMPSE_MS = 450
+
 /**
  * The open page of the concept popup's stack: its header and its body (the
  * article or the Listen view), with the gallery it opens.
@@ -156,19 +160,40 @@ export function ConceptPagePanel({
   // has nothing to scroll through. See lib/pageScrollMemory.ts.
   useEffect(() => {
     if (content === null) return
-    // A link to a heading (`[[Page#Heading]]`) opens the page at that heading.
+    // A link to a heading (`[[Page#Heading]]`) opens the page at its top, holds
+    // there a moment so the reader sees what page this is, then scrolls down to
+    // the heading. A reader who scrolls first keeps their own place.
     if (entry.heading) {
       const heading = entry.heading
+      const body = bodyRef.current
+      let timer: ReturnType<typeof setTimeout> | undefined
+      let stopped = false
+      const stop = () => { stopped = true }
+      body?.addEventListener('wheel', stop, { passive: true })
+      body?.addEventListener('touchstart', stop, { passive: true })
+      body?.addEventListener('keydown', stop)
       const frame = requestAnimationFrame(() => requestAnimationFrame(() => {
-        const body = bodyRef.current
-        const target = body?.querySelector<HTMLElement>(`[id="${CSS.escape(heading)}"]`)
+        const el = bodyRef.current
+        if (!el) return
+        el.scrollTop = 0
+        const target = el.querySelector<HTMLElement>(`[id="${CSS.escape(heading)}"]`)
+        if (!target) return
         // A resource's chapter may be folded (lib/resourceContents.ts): open it first.
-        if (target) openAncestorDetails(target, body)
-        if (body && target) {
-          body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top - 8
-        }
+        openAncestorDetails(target, el)
+        const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+        timer = setTimeout(() => {
+          if (stopped) return
+          const top = el.scrollTop + target.getBoundingClientRect().top - el.getBoundingClientRect().top - 8
+          el.scrollTo({ top, behavior: still ? 'auto' : 'smooth' })
+        }, still ? 0 : HEADING_GLIMPSE_MS)
       }))
-      return () => cancelAnimationFrame(frame)
+      return () => {
+        cancelAnimationFrame(frame)
+        if (timer) clearTimeout(timer)
+        body?.removeEventListener('wheel', stop)
+        body?.removeEventListener('touchstart', stop)
+        body?.removeEventListener('keydown', stop)
+      }
     }
     const saved = recallPageScroll(entry)
     if (saved <= 0) return

@@ -73,6 +73,8 @@ interface QuestionCardProps {
    * asks for numbers gets a **Use spreadsheet** button beside its label.
    */
   spreadsheet?: boolean
+  /** The reader hasn't Pro: the button opens the Pro popup instead of the sheet. */
+  spreadsheetLocked?: boolean
 }
 
 // ── Free-entry input ────────────────────────────────────────────────────────
@@ -238,11 +240,13 @@ interface PartCardProps {
   questionId: string
   /** The part asks for numbers and the exam is sat with a spreadsheet. */
   wantsSheet?: boolean
+  /** Its Use spreadsheet button opens the Pro popup. */
+  sheetLocked?: boolean
   /** The question's own stem: a question with no lettered parts asks its question there, not in the part. */
   questionStem?: string
 }
 
-function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, selfGrade: externalSelfGrade, onSelfGrade, isOnlyPart = false, conceptNames, questionId, wantsSheet = false, questionStem = '' }: PartCardProps) {
+function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, selfGrade: externalSelfGrade, onSelfGrade, isOnlyPart = false, conceptNames, questionId, wantsSheet = false, sheetLocked = false, questionStem = '' }: PartCardProps) {
   // What the answer checks read: the part, asking its question in the
   // question's stem when it has none of its own.
   const asked = useMemo(() => (part.stem ? part : { ...part, stem: questionStem }), [part, questionStem])
@@ -310,7 +314,7 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
         <div className="space-y-2.5">
           <div className="flex min-h-8 items-center justify-between gap-2">
             <PartLabel part={part} />
-            {!isLocked && wantsSheet && <SpreadsheetPartButton />}
+            {!isLocked && wantsSheet && <SpreadsheetPartButton locked={sheetLocked} />}
           </div>
           {part.stem && <MarkdownText className={cn(PART_STEM_CLASS, 'font-semibold')} conceptNames={conceptNames}>{part.stem}</MarkdownText>}
         </div>
@@ -382,7 +386,7 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
     <div className="border-t border-border pt-5 space-y-3">
       <div className="flex min-h-8 items-center justify-between gap-2">
         <PartLabel part={part} />
-        {!isLocked && wantsSheet && <SpreadsheetPartButton />}
+        {!isLocked && wantsSheet && <SpreadsheetPartButton locked={sheetLocked} />}
         {showExplanation && isAnswered && (
           <span className={cn('text-sm font-bold', ANSWER_TEXT[isRight ? 'correct' : effectiveSelfGrade === 'partial' ? 'partial' : 'incorrect'])}>
             {isRight ? 'Correct' : effectiveSelfGrade === 'partial' ? 'Partial' : 'Incorrect'}
@@ -456,6 +460,7 @@ export function QuestionCard({
   onPartManualGrade,
   conceptNames,
   spreadsheet = false,
+  spreadsheetLocked = false,
 }: QuestionCardProps) {
   // Per-part answer state for multi-part questions
   const [partAnswers, setPartAnswers] = useState<Record<string, string>>({})
@@ -696,6 +701,7 @@ export function QuestionCard({
             conceptNames={conceptNames}
             questionId={question.id}
             wantsSheet={spreadsheet && part.type !== 'multiple-choice' && partWantsSheet(part.stem, question.stem)}
+            sheetLocked={spreadsheetLocked}
           />
         ))}
         {feedback && showExplanation && onOpenConcept && (

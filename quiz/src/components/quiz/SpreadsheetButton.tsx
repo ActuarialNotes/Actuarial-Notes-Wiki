@@ -2,21 +2,29 @@ import { Sheet } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PICK } from '@/components/ui/ink'
 import { useQuizStore } from '@/stores/quizStore'
+import { useQuestionSheetStore } from '@/stores/questionSheetStore'
 
 /**
  * **Use spreadsheet**, at a part that asks for numbers (`partWantsSheet` in
  * lib/questionSheet.ts) — "Construct a triangle", "Calculate the reserve" —
  * so the reader is shown where the spreadsheet is meant to be used, at the
  * point they need it.
+ *
+ * `locked` for a reader without Pro: the button is still there, and pressing
+ * it opens the Pro popup over the question (`SpreadsheetProPopup`).
  */
-export function SpreadsheetPartButton() {
-  const open = useQuizStore(s => s.sheetOpen)
+export function SpreadsheetPartButton({ locked = false }: { locked?: boolean }) {
+  const sheetOpen = useQuizStore(s => s.sheetOpen)
   const setSheetOpen = useQuizStore(s => s.setSheetOpen)
+  const setProPrompt = useQuestionSheetStore(s => s.setProPrompt)
+  const open = !locked && sheetOpen
   return (
     <button
       type="button"
-      onClick={() => setSheetOpen(!open)}
-      aria-pressed={open}
+      onClick={() => (locked ? setProPrompt(true) : setSheetOpen(!open))}
+      aria-pressed={locked ? undefined : open}
+      aria-haspopup={locked ? 'dialog' : undefined}
+      data-testid={locked ? 'part-spreadsheet-pro' : undefined}
       title={open ? 'Close the spreadsheet' : 'Open in spreadsheet'}
       className={cn(
         'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-sm font-semibold transition-colors',

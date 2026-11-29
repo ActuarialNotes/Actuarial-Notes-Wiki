@@ -10,13 +10,22 @@ centers", and for Exams 5–9 some answers are typed into it and "the entire spr
 all formulas used, will be sent to the graders" (CAS, *Candidate Know Before You Go*). Practicing
 in that environment is part of preparing for the exam.
 
+The SOA sits its written-answer exams ALTAM and ASTAM at Prometric with Excel: "Candidates will
+also be provided with an Excel Workbook", one of the six questions "will be answered in the Excel
+Workbook", and for the other five "candidates may use Excel for calculations" (the exams'
+syllabi). Those two banks open the same pane under a profile of their own (below).
+
 ## What the reader sees
 
 - **Open in spreadsheet**, a row of the question screen's **More** menu
   (`components/session/SessionMoreMenu.tsx`). It shows only for a question whose exam has a
   spreadsheet profile (below). **The spreadsheet is Pro's (2026-11-28; it was free):** a
-  reader without Pro sees the row with a Pro tag, which leads to Upgrade, and no part carries
-  Use spreadsheet (`sheetAllowed` / `sheetRow` in `pages/Quiz.tsx`). The sheet stays open from question to question until it is closed,
+  reader without Pro sees the row with a Pro tag and every part's **Use spreadsheet** button,
+  and each opens a popup over the question saying the spreadsheet comes with Pro, with
+  **Upgrade to Pro** and **Not now** (`components/quiz/SpreadsheetProPopup.tsx`,
+  `questionSheetStore.proPrompt`; `sheetLocked` / `sheetRow` in `pages/Quiz.tsx`). Pressing
+  either button never leaves the question (2026-11-29; until then the row went to Upgrade and
+  the parts had no button). The sheet stays open from question to question until it is closed,
   and while it is open the row reads **Close the spreadsheet**. (It was a button in the question
   bar, beside Flag and Info, until the session was rebuilt on 2026-11-23.)
 - **Use spreadsheet, at the part.** A part that asks for numbers carries the same toggle beside its
@@ -103,9 +112,20 @@ is *allowed*; they don't emulate how it is *computed*.
 
 `quiz/src/data/examSpreadsheets.ts` lists each test driver's spreadsheet, the exams sat with it (by
 progress key) and the facts its rules rest on, each with its source page and the date it was read.
-An exam not listed gets no button. The design is general on purpose: to add an exam sat with a
-spreadsheet (an SOA exam, say), add its key to the profile matching its test driver, or add a
-profile with its own function list and sources. Nothing in the pane is specific to the CAS.
+An exam not listed gets no button. To add an exam sat with a spreadsheet, add its key to the
+profile matching its test driver, or add a profile with its own sources. There are two:
+
+| Profile | Exams | Function list | Sheet tabs | Keys Enforce disables |
+|---|---|---|---|---|
+| **Pearson VUE** | MAS-I, MAS-II, Exams 5–9 | Pearson VUE's published list: Warn and Enforce check formulas against it | none (one worksheet) | F1–F10 |
+| **Excel** (Prometric) | ALTAM, ASTAM | none: it is Excel 2024, so the rules are **Off** and **Enforce** only, and a stored Warn reads as Off | yes (a workbook) | F1, F3, F11 |
+
+Excel's keys are the function keys on the SOA's list of disabled shortcut keys; F2 and F4 work.
+What the SOA says Excel lacks at Prometric (Analysis-ToolPak, Solver) the grid doesn't have
+either, so nothing is enforced for it. The SOA's other written-answer exams (the FSA exams) are
+sat with Word and Excel too, but have no question bank here yet; add their keys to the Excel
+profile when they do. A profile's `functionList`, `blockedKeys` and `rulesPage` (the rules
+menu's link) are what the pane reads; nothing in the pane names a vendor.
 
 The function list is the vendor's own file: Pearson VUE's *Athena Spreadsheet Function Comparison*
 workbook, linked from its CAS page, whose column "Pearson VUE test driver spreadsheet (2023)" lists
@@ -123,6 +143,14 @@ Sources, read 2026-11-08:
 - Pearson VUE, *New Spreadsheet Functionality for CAS Exams* (PDF, from the CAS page)
 - CAS, *New Item Types FAQ* (March 2024): https://www.casact.org/sites/default/files/2024-03/CAS_Exam_New_Item_Types_FAQ_03_2024.pdf
 
+Sources for the Excel profile, read 2026-11-29:
+
+- SOA, *The Prometric Center Experience for SOA Written-Answer Exams*, "Updated August 17, 2026"
+  (sha256 `898b4dae7af2a0b6cc4875020ba9067a14e5d26ecee9b2ffe2121df8c8a91453`):
+  https://www.soa.org/globalassets/assets/files/edu/prometric-exp-written-exams.pdf
+- SOA, ALTAM syllabus, Spring 2026: https://www.soa.org/globalassets/assets/files/edu/2026/spring/syllabi/2026-spring-exam-altam-syllabus.pdf
+- SOA, ASTAM syllabus, October 2026: https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf
+
 ## Where the code is
 
 | Piece | File |
@@ -139,6 +167,7 @@ Sources, read 2026-11-08:
 | The references outlined on the grid | `quiz/src/components/quiz/FormulaRefBoxes.tsx` |
 | A range `setSelection` can be given safely (tested) | `quiz/src/lib/sheetSelection.ts` |
 | The toggle: More's row, and the part's **Use spreadsheet** button | `quiz/src/components/session/SessionMoreMenu.tsx`, `SpreadsheetPartButton` in `quiz/src/components/quiz/SpreadsheetButton.tsx` |
+| The Pro popup, for a reader without Pro | `quiz/src/components/quiz/SpreadsheetProPopup.tsx` |
 | Insert | `quiz/src/components/quiz/InsertCellButton.tsx`, wired in `QuestionCard.tsx` |
 | Working per question, open/closed | `quizStore.sheets`, `quizStore.sheetOpen` |
 | Where the pane is, the selected cell | `quiz/src/stores/questionSheetStore.ts` |
@@ -168,5 +197,7 @@ Two details hold the feature together:
 - Column widths aren't saved: they are re-fitted to the content each time the sheet opens. Values,
   formulas and formatting are kept.
 - The Review screen doesn't show the working beside the sample answer.
+- ALTAM's own Excel tables workbook, which the SOA puts beside every question on exam day, isn't
+  loaded into the sheet: only the question's own tables are.
 - Pearson VUE's one scratch sheet for the whole exam (beside each question's response sheet) isn't
   modelled. Each question has its own sheet.

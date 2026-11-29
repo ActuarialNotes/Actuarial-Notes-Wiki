@@ -80,7 +80,11 @@ export function saveSheetRules(mode: QuizMode, rules: SheetRules): void {
   }
 }
 
-/** Function keys F1–F10: what Enforce swallows. F11/F12 stay the browser's. */
-export function isBlockedFunctionKey(key: string): boolean {
-  return /^F([1-9]|10)$/.test(key)
+/**
+ * A key the exam-day spreadsheet disables (`SpreadsheetProfile.blockedKeys`):
+ * what Enforce swallows. Only a key with no modifier is a function key's own
+ * press; Shift and Ctrl combinations are left alone.
+ */
+export function isBlockedFunctionKey(key: string, blocked: readonly string[]): boolean {
+  return /^F\d{1,2}$/.test(key) && blocked.includes(key)
 }

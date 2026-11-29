@@ -62,7 +62,7 @@ const BENEFITS: { title: string; body: string; Art: () => React.JSX.Element }[] 
   },
   {
     title: 'Open Questions in a Spreadsheet',
-    body: 'A question from an exam sat at Pearson VUE opens beside a spreadsheet that already holds its tables. Formulas are checked against Pearson VUE’s own function list, so you practice with what you’ll have on the day.',
+    body: 'A question from a CAS exam at Pearson VUE, or from ALTAM or ASTAM, opens beside a spreadsheet that already holds its tables. On a CAS question, formulas are checked against Pearson VUE’s own function list.',
     Art: SpreadsheetArt,
   },
   {

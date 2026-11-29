@@ -221,6 +221,12 @@ in-world word's plain meaning beside it the first time it appears on a screen.
 Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first.
 
+- 2026-11-29 · Projects, the briefs without Pro · Picked the brief cards: each brief leads
+  with the question its memo asks, the exam's rules sit behind one "How PCPA works" row, and
+  the foot's one button reads "Upgrade to Pro" (not "Get Pro"). Cut "Read any brief for free"
+  from the intro. → On Projects the paywall is said once, by the button; the page doesn't
+  explain what is free.
+
 - 2026-11-23 · Redesign, You (`docs/redesign-spec.md` §7b, R3, R20) · Settings is one grouped
   screen with every value on its row and no quiz settings; Delete account is plain red text.
   Volume stays in Settings, so Sound opens a popup with the switch and the slider. A visitor

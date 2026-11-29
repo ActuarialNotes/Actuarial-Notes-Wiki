@@ -12,9 +12,11 @@
 // Done state; a row opens the reading's page and carries a tick of its own.
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BookOpen, ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/buttonVariants'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import {
   KEEP_GOING_LENGTH,
@@ -197,8 +199,14 @@ function BackToToday({ onToday, className }: { onToday: () => void; className?: 
   )
 }
 
-/** A day with no list to show: its date, one sentence about it, and the way back to today. */
-export function DayNoteCard({ title, note, onToday, className }: { title: string; note: string; onToday: () => void; className?: string }) {
+/**
+ * A day with no list to show: its date, one sentence about it, and the way back
+ * to today. A day ahead for a reader without Pro also offers Pro, whose plan is
+ * what fills a day before it comes (`upgradeTo`).
+ */
+export function DayNoteCard({
+  title, note, onToday, upgradeTo, className,
+}: { title: string; note: string; onToday: () => void; upgradeTo?: string; className?: string }) {
   return (
     <section
       aria-label={title}
@@ -207,6 +215,11 @@ export function DayNoteCard({ title, note, onToday, className }: { title: string
     >
       <h1 className="flex min-h-9 items-center text-xl font-bold lg:min-h-10 lg:text-[26px]">{title}</h1>
       <p className="text-[17px] leading-normal">{note}</p>
+      {upgradeTo && (
+        <Link to={upgradeTo} data-testid="today-plan-ahead" className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
+          Get Pro to Plan Ahead
+        </Link>
+      )}
       <BackToToday onToday={onToday} />
     </section>
   )

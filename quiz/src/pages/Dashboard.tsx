@@ -419,6 +419,7 @@ export default function Dashboard() {
         isPro,
       )}
       onToday={backToToday}
+      upgradeTo={!isPro && !subscriptionLoading && shownDay > today ? upgradePath('plan') : undefined}
     />
   ) : session.view ? (
     <SessionCard

@@ -220,7 +220,12 @@ decided as P6 to P10.
 
 **The demo** (`docs/demos/project-desk.html`, built 2026-11-29) plays each environment's loop
 on one page: nine short projects, each a brief, a workspace, Submit and a graded result, with
-invented cases drawn from a seeded model so New data gives a fresh case. It is a prototype of
+invented cases drawn from a seeded model so New data gives a fresh case. Its second pass (the same day) made the loop
+readable while playing: every project states its job in one line, lists its steps above the
+workspace, ticks each as the player does it, shows a tip for the next one and pulses the control
+it needs; each move shows its effect at once (the estimate's change, the sender's reply, the
+answer drawn on the chart); and a result short of three squares offers the same case again.
+That goal strip is a candidate for the real attempt's overview checklist. It is a prototype of
 the feel, outside the app and its code; Phase 0 starts from `docs/pcpa-project.md`'s code, not
 from it. What playing it should settle: which environments earn a place in Phase 2 and 3, and
 whether the results screen's shape (score, three squares, a check per deliverable, examiner's

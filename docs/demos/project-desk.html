@@ -9,7 +9,7 @@
   --l1:hsl(0 0% 58%); --l2:hsl(0 0% 34%);
   --ok:hsl(147 75% 28%); --bad:hsl(4 80% 44%); --part:hsl(32 95% 35%); --un:hsl(0 0% 46%);
   --okw:hsl(147 75% 28% / .10); --badw:hsl(4 80% 44% / .10); --partw:hsl(32 95% 35% / .12);
-  --scrim:rgb(0 0 0 / .45);
+  --scrim:rgb(0 0 0 / .45); --ring:rgb(0 0 0 / .28);
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
@@ -18,13 +18,13 @@
   --l1:hsl(0 0% 36%); --l2:hsl(0 0% 66%);
   --ok:hsl(147 69% 55%); --bad:hsl(4 100% 64%); --part:hsl(39 100% 57%); --un:hsl(0 0% 54%);
   --okw:hsl(147 69% 55% / .14); --badw:hsl(4 100% 64% / .14); --partw:hsl(39 100% 57% / .14);
-  --scrim:rgb(0 0 0 / .7); color-scheme:dark}}
+  --scrim:rgb(0 0 0 / .7); --ring:rgb(255 255 255 / .45); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#000; --fg:#fff; --mute:#9b9b9b; --line:#262626; --soft:#111; --strong:#3a3a3a;
   --l1:hsl(0 0% 36%); --l2:hsl(0 0% 66%);
   --ok:hsl(147 69% 55%); --bad:hsl(4 100% 64%); --part:hsl(39 100% 57%); --un:hsl(0 0% 54%);
   --okw:hsl(147 69% 55% / .14); --badw:hsl(4 100% 64% / .14); --partw:hsl(39 100% 57% / .14);
-  --scrim:rgb(0 0 0 / .7); color-scheme:dark}
+  --scrim:rgb(0 0 0 / .7); --ring:rgb(255 255 255 / .45); color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--bg);color:var(--fg)}
 body{font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:96px}
@@ -214,6 +214,37 @@ pre.sql{font-family:var(--mono);font-size:13px;background:var(--soft);border-rad
 .kv:last-child{border-bottom:0}
 .kv b{font-family:var(--mono)}
 
+/* Goals: the job, its steps, the next move */
+.goalbar{border-bottom:1px solid var(--line)}
+.goalbar .wrap{padding-block:12px;display:grid;gap:8px}
+.job{font-weight:650;font-size:16px}
+.goals{display:flex;gap:6px;flex-wrap:wrap}
+.goal{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 10px 2px 5px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute);font-weight:600}
+.goal i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--strong);display:grid;place-items:center;font-style:normal;font-size:11px;flex:none}
+.goal.done{color:var(--fg)}
+.goal.done i{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.goal.next{border-color:var(--fg);color:var(--fg)}
+.goal.next i{border-color:var(--fg)}
+.goal.pop i{animation:pop .45s}
+@keyframes pop{50%{transform:scale(1.5)}}
+.nexttip{font-size:14px}
+.nexttip b{margin-right:8px}
+.pulse{animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--ring)}50%{box-shadow:0 0 0 6px var(--ring)}}
+.tag.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.delta{font-family:var(--mono);font-size:13px;font-weight:650;min-height:20px}
+.toolchip{display:grid;gap:2px;text-align:left;padding:8px 12px;border:1px solid var(--strong);border-radius:12px}
+.toolchip:hover{border-color:var(--fg)}
+.toolchip[disabled]{opacity:.35;cursor:default}
+.meter{height:10px;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;transition:width .4s,background .3s}
+.meter .mark{position:absolute;left:60%;top:0;bottom:0;width:2px;background:var(--bg);outline:1px solid var(--fg)}
+.audit td.sel{box-shadow:inset 0 0 0 2px var(--fg)}
+.audit td.cok{color:var(--ok)}
+.audit td.coff{color:var(--bad);font-weight:700}
+.regs div.set b{background:var(--fg);color:var(--bg);border-radius:4px}
+.typed{cursor:pointer}
+
 /* Overlays */
 .overlay{position:fixed;inset:0;z-index:50;background:var(--scrim);display:grid;place-items:center;padding:16px;animation:fade .2s ease}
 .panel{background:var(--bg);border:1px solid var(--line);border-radius:20px;width:min(640px,100%);max-height:calc(100% - 32px);overflow:auto;padding:24px;animation:drop .28s cubic-bezier(.2,.8,.2,1)}
@@ -344,7 +375,7 @@ PROJ.push({id:'triangle',icon:'triangle',title:'Reserve Review',exam:'Exam 5',ki
   const lr=c.map(row=>row.slice(1).map((v,k)=>v/row[k]));
   const latest=c.map(row=>row[row.length-1]);
   const truth=latest.reduce((s,v,i)=>s+v*cdfT(n-1-i)-v,0);
-  let method='all',tailSel=1.000,excl=new Set(),highlight=false,shown=0;
+  let method='all',tailSel=1.000,excl=new Set(),highlight=false,shown=0,usedHL=false;
   const ageL=k=>`${12*(k+1)}–${12*(k+2)}`;
   function used(k){let rows=[];for(let i=0;i<=n-2-k;i++)if(!excl.has(i+'-'+k))rows.push(i);
    if(method==='3')rows=rows.slice(-3);
@@ -353,7 +384,7 @@ PROJ.push({id:'triangle',icon:'triangle',title:'Reserve Review',exam:'Exam 5',ki
   function sel(k){const u=used(k);if(!u.length)return 1;if(method==='wtd'){let s1=0,s2=0;for(const i of u){s1+=c[i][k+1];s2+=c[i][k]}return s1/s2}return u.reduce((s,i)=>s+lr[i][k],0)/u.length}
   function compute(){const F=[...Array(n-1)].map((_,k)=>sel(k));const cdf=k=>{let p=tailSel;for(let q=k;q<n-1;q++)p*=F[q];return p};const rows=latest.map((v,i)=>{const C=cdf(n-1-i);return{v,C,ult:v*C,ibnr:v*C-v}});return{F,cdf,rows,ibnr:rows.reduce((s,x)=>s+x.ibnr,0)}}
   const median=k=>{const v=[];for(let i=0;i<=n-2-k;i++)v.push(lr[i][k]);v.sort((x,y)=>x-y);return v[Math.floor(v.length/2)]};
-  let root,bigEl,tblEl,ultEl;
+  let root,bigEl,tblEl,ultEl,deltaEl;
   function render(){const R=compute();
    const head=h('tr',{},h('th',{},'Accident year'),[...Array(n-1)].map((_,k)=>h('th',{},ageL(k))),h('th',{},'Tail'));
    const body=[];for(let i=0;i<n;i++){const tds=[h('td',{},String(Y0+i))];for(let k=0;k<n-1;k++){if(k>n-2-i){tds.push(h('td',{}));continue}const key=i+'-'+k;const isX=excl.has(key);const u=used(k).includes(i);const odd=highlight&&Math.abs(lr[i][k]/median(k)-1)>0.06;
@@ -362,16 +393,20 @@ PROJ.push({id:'triangle',icon:'triangle',title:'Reserve Review',exam:'Exam 5',ki
    const cdfRow=h('tr',{},h('td',{},'To ultimate'),R.F.map((_,k)=>h('td',{class:'num'},R.cdf(k).toFixed(3))),h('td',{class:'num'},tailSel.toFixed(3)));
    tblEl.replaceChildren(h('table',{},h('thead',{},head),h('tbody',{},body),h('tfoot',{},selRow,cdfRow)));
    ultEl.replaceChildren(h('table',{},h('thead',{},h('tr',{},h('th',{},'Year'),h('th',{},'Reported'),h('th',{},'Ultimate'),h('th',{},'Unpaid'))),h('tbody',{},R.rows.map((x,i)=>h('tr',{},h('td',{},String(Y0+i)),h('td',{class:'num'},n0(x.v/1000)),h('td',{class:'num'},n0(x.ult/1000)),h('td',{class:'num'},n0(x.ibnr/1000))))),h('tfoot',{},h('tr',{},h('td',{},'Total'),h('td',{class:'num'},n0(latest.reduce((s,v)=>s+v,0)/1000)),h('td',{class:'num'},n0(R.rows.reduce((s,x)=>s+x.ult,0)/1000)),h('td',{class:'num'},n0(R.ibnr/1000))))));
-   tween(bigEl,shown,R.ibnr/1000,v=>'$'+n0(v)+'k');shown=R.ibnr/1000;
+   const dlt=R.ibnr/1000-shown;if(shown&&Math.abs(dlt)>=.5){deltaEl.textContent=(dlt>0?'▲ +$':'▼ −$')+n0(Math.abs(dlt))+'k from your last move'}tween(bigEl,shown,R.ibnr/1000,v=>'$'+n0(v)+'k');shown=R.ibnr/1000;
    ctx.status(`${excl.size} ratio${excl.size===1?'':'s'} left out · tail ${tailSel.toFixed(3)}`,true)}
-  return{mount(el){root=el;
+  return{job:'Set the unpaid estimate. One large loss is hiding in the ratios: keep it out of your factors.',
+   goals:()=>[{label:'Turn on Highlight',done:usedHL,tip:'Highlight marks any ratio that sits far from the rest of its column.',focus:'#tri-hl'},
+    {label:'Leave out the ratio that doesn\'t belong',done:excl.size>0||method==='xhl',tip:'Tap the marked ratio. Its column\'s average falls, and the unpaid estimate with it.',focus:'.lr.odd:not(.x)'},
+    {label:'Set the tail',done:tailSel>1,tip:'Losses keep developing after 96 months. Slide the tail a little above 1: about as much again as the last factor adds.',focus:'#tri-tail'}],
+   mount(el){root=el;
    const seg=h('div',{class:'seg',role:'group','aria-label':'Average'},[['all','All years'],['wtd','Weighted'],['3','Latest 3'],['xhl','Ex high/low']].map(([v,l])=>h('button',{'aria-pressed':String(method===v),onclick:e=>{method=v;[...seg.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));render()}},l)));
    const tailIn=h('input',{type:'range',min:'1',max:'1.04',step:'0.001',value:'1',id:'tri-tail','aria-label':'Tail factor',oninput:e=>{tailSel=+e.target.value;render()}});
-   const hl=h('button',{class:'btn sm','aria-pressed':'false',onclick:e=>{highlight=!highlight;e.currentTarget.setAttribute('aria-pressed',String(highlight));e.currentTarget.textContent=highlight?'Highlight on':'Highlight';render()}},'Highlight');
-   bigEl=h('div',{class:'big num'},'$0k');tblEl=h('div',{class:'tw'});ultEl=h('div',{class:'tw'});
+   const hl=h('button',{class:'btn sm',id:'tri-hl','aria-pressed':'false',onclick:e=>{highlight=!highlight;usedHL=true;e.currentTarget.setAttribute('aria-pressed',String(highlight));e.currentTarget.textContent=highlight?'Highlight on':'Highlight';render()}},'Highlight');
+   bigEl=h('div',{class:'big num'},'$0k');deltaEl=h('div',{class:'delta mute'});tblEl=h('div',{class:'tw'});ultEl=h('div',{class:'tw'});
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},
     h('div',{class:'stack',style:'min-width:0'},h('div',{class:'row'},h('h2',{class:'grow'},'Reported link ratios'),hl),h('p',{class:'small mute'},'Losses in $000. Each ratio is one year\'s reported losses at the later age over the earlier age.'),tblEl,h('div',{class:'row'},h('span',{class:'label'},'Average'),seg)),
-    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Unpaid estimate'),bigEl,h('div',{},h('div',{class:'row small'},h('span',{class:'grow'},'Tail factor'),h('b',{class:'num',id:'tail-v'},'1.000')),tailIn)),ultEl))));
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Unpaid estimate'),bigEl,deltaEl,h('div',{},h('div',{class:'row small'},h('span',{class:'grow'},'Tail factor'),h('b',{class:'num',id:'tail-v'},'1.000')),tailIn)),ultEl))));
    tailIn.addEventListener('input',()=>{$('#tail-v').textContent=tailSel.toFixed(3)});
    render()},
   grade(){const R=compute();const e=R.ibnr/truth-1;const k=j-1;const outUsed=used(k).includes(a);
@@ -417,12 +452,17 @@ PROJ.push({id:'sheet',icon:'sheet',title:'Rate Indication',exam:'Exam 5',kind:'E
    const s=show(selRef);errEl.textContent=s.err?s.text+': '+s.err:'';
    const done=REQ.filter(ok).length;ctx.status(`${done} of ${REQ.length} answer cells filled`,ok('B8'))}
   function fillDown(){const c=cells[selRef];if(!c||!c.raw.startsWith('='))return toast('Select a cell with a formula first');const m=selRef.match(/([A-Z]+)(\d+)/);let rw=+m[2];if(rw<2||rw>3)return toast('Fill down works from row 2 or 3');for(let k=rw+1;k<=4;k++)cells[m[1]+k]={raw:shift(c.raw,k-rw),fixed:false};strike(NOTE.E4,0,.06);render()}
-  return{mount(el){refEl=h('div',{class:'ref'},'H2');fin=h('input',{type:'text',id:'fx-in','aria-label':'Formula',placeholder:'Type =B2*C2 and press Enter',autocomplete:'off',spellcheck:'false',onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();commit();const m=selRef.match(/([A-Z]+)(\d+)/);if(+m[2]<NR)select(m[1]+(+m[2]+1));fin.focus()}else if(e.key==='Escape'){select(selRef)}},oninput:()=>{}});
+  return{job:'Fill the seven dashed cells. B8 is the answer: the indicated rate change.',
+   goals:()=>[{label:'On-level premium in H2',done:ok('H2'),tip:'Select H2, type =B2*C2 and press Enter. That is earned premium × the on-level factor.',focus:'td[data-ref="H2"]'},
+    {label:'Fill down to H4',done:ok('H3')&&ok('H4'),tip:'Select H2 again and press Fill down.',focus:'#fill-down'},
+    {label:'Losses in I2 to I4',done:ok('I2')&&ok('I3')&&ok('I4'),tip:'In I2: losses × LDF × (1+$B$6)^G2, then Fill down. Read the memo first: which losses stay out?',focus:'td[data-ref="I2"]'},
+    {label:'Indicated change in B8',done:ok('B8'),tip:'Total losses ÷ total premium ÷ the permissible loss ratio − 1. SUM(I2:I4) adds a column.',focus:'td[data-ref="B8"]'}],
+   mount(el){refEl=h('div',{class:'ref'},'H2');fin=h('input',{type:'text',id:'fx-in','aria-label':'Formula',placeholder:'Type =B2*C2 and press Enter',autocomplete:'off',spellcheck:'false',onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();commit();const m=selRef.match(/([A-Z]+)(\d+)/);if(+m[2]<NR)select(m[1]+(+m[2]+1));fin.focus()}else if(e.key==='Escape'){select(selRef)}},oninput:()=>{}});
    tbl=h('div',{class:'tw'});errEl=h('p',{class:'small bad',style:'min-height:20px'});
    document.addEventListener('keydown',this._k=e=>{if(document.activeElement===fin||e.metaKey||e.ctrlKey||!$('.sheet'))return;if(document.querySelector('.overlay'))return;const m=selRef.match(/([A-Z]+)(\d+)/);let ci=COLS.indexOf(m[1]),rw=+m[2];
     if(e.key.startsWith('Arrow')){e.preventDefault();if(e.key==='ArrowUp')rw=Math.max(1,rw-1);if(e.key==='ArrowDown')rw=Math.min(NR,rw+1);if(e.key==='ArrowLeft')ci=Math.max(0,ci-1);if(e.key==='ArrowRight')ci=Math.min(COLS.length-1,ci+1);select(COLS[ci]+rw)}
     else if(e.key.length===1&&!(cells[selRef]&&cells[selRef].fixed)){e.preventDefault();fin.value=e.key;fin.focus()}});
-   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{style:'min-width:0'},h('div',{class:'fbar'},refEl,fin,h('button',{class:'btn sm',onclick:fillDown},'Fill down')),errEl,tbl),
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{style:'min-width:0'},h('div',{class:'fbar'},refEl,fin,h('button',{class:'btn sm',id:'fill-down',onclick:fillDown},'Fill down')),errEl,tbl),
     h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'Exam-day rules'),h('p',{class:'small'},'Only these functions work on this sheet:'),h('p',{class:'mono small'},ALLOWED.join(', ')),h('p',{class:'small mute'},'Anything else shows #NAME?. While a formula is being typed, tap a cell to put its address in.')),
      h('div',{class:'hint'},'The dashed cells are the answer. Write row 2, then use Fill down. Use $B$6 for a cell every row shares.')))));
    select('H2')},
@@ -448,24 +488,31 @@ PROJ.push({id:'notebook',icon:'notebook',title:'Committee Memo',exam:'Exam 5',ki
  make(ctx){const r=ctx.rng;const E=Math.round(10000+5000*r());const C=Math.round(E*(0.055+0.03*r()));const sev=4200+1800*r();const Lo=Math.round(C*sev/100)*100;
   let lines=[`exposures = ${E}`,`claims = ${C}`,`losses = ${Lo}`,'frequency = claims / exposures','severity = ','pure_premium = '];
   let prose='Over the year we had {claims} claims on {exposures} exposures, a frequency of {frequency}. Severity averaged $4,620 per claim, so the pure premium is $312 per exposure.';
-  let calcEl,outEl,wordsEl;
+  let calcEl,outEl,wordsEl,chipsEl,ta;
+  function insertLink(name){const a=ta.selectionStart,b=ta.selectionEnd;const ins=(prose.slice(a,b).startsWith('$')?'$':'')+'{'+name+'}';prose=prose.slice(0,a)+ins+prose.slice(b);ta.value=prose;ta.focus();ta.setSelectionRange(a+ins.length,a+ins.length);strike(NOTE.C5,0,.05);paintProse(run().env)}
   const fmtV=v=>{const a=Math.abs(v);return a>=1000?n0(v):a>=1?nd(v,2):String(+v.toFixed(4))};
   function run(){const env={};const outs=lines.map(l=>{const m=l.match(/^\s*([A-Za-z_]\w*)\s*=\s*(.*)$/);if(!m)return l.trim()?{err:'Write it as name = calculation'}:{};if(!m[2].trim())return{name:m[1],empty:true};try{const v=evalAst(parse(m[2].replace(/(\d),(\d)/g,'$1$2')),{id:x=>{if(x in env)return env[x];throw new XErr('#NAME?',x+' is not defined above')}});env[m[1]]=v;return{name:m[1],v}}catch(e){return{name:m[1],err:e.msg||'Check the calculation'}}});return{env,outs}}
   function analyze(env){const parts=[];const typed=[];let words=0;const re=/\{(\w+)\}|\$?\d[\d,]*(?:\.\d+)?/g;let last=0,m;
-   while((m=re.exec(prose))){parts.push({t:'text',s:prose.slice(last,m.index)});if(m[1]){parts.push(m[1] in env?{t:'link',name:m[1],s:fmtV(env[m[1]])}:{t:'miss',s:'{'+m[1]+'}'})}else{const x=+m[0].replace(/[$,]/g,'');const match=Object.values(env).some(v=>Math.abs(v-x)<=Math.max(0.005*Math.abs(v),0.0001));const p={t:'typed',s:m[0],ok:match};parts.push(p);typed.push(p)}last=re.lastIndex}
+   while((m=re.exec(prose))){parts.push({t:'text',s:prose.slice(last,m.index)});if(m[1]){parts.push(m[1] in env?{t:'link',name:m[1],s:fmtV(env[m[1]])}:{t:'miss',s:'{'+m[1]+'}'})}else{const x=+m[0].replace(/[$,]/g,'');const match=Object.values(env).some(v=>Math.abs(v-x)<=Math.max(0.005*Math.abs(v),0.0001));const p={t:'typed',s:m[0],ok:match,i:m.index};parts.push(p);typed.push(p)}last=re.lastIndex}
    parts.push({t:'text',s:prose.slice(last)});const text=parts.map(p=>p.s).join('');words=(text.trim().match(/\S+/g)||[]).length;return{parts,typed,words}}
   function render(){const{env,outs}=run();
    calcEl.replaceChildren(...lines.map((l,i)=>h('div',{class:'calcline'},h('input',{type:'text',value:l,id:'nb-'+i,'aria-label':'Calculation line '+(i+1),spellcheck:'false',autocomplete:'off',oninput:e=>{lines[i]=e.target.value;refresh()}}),h('div',{class:'out'+(outs[i].v!=null?' v':''),title:outs[i].err||''},outs[i].err?'⚠ '+outs[i].err:outs[i].v!=null?fmtV(outs[i].v):outs[i].empty?'…':''))));
    paintProse(env)}
   function refresh(){const{env,outs}=run();[...calcEl.children].forEach((row,i)=>{const o=row.lastChild;o.className='out'+(outs[i].v!=null?' v':'');o.title=outs[i].err||'';o.textContent=outs[i].err?'⚠ '+outs[i].err:outs[i].v!=null?fmtV(outs[i].v):outs[i].empty?'…':''});paintProse(env)}
-  function paintProse(env){const A=analyze(env);outEl.replaceChildren(...A.parts.map(p=>p.t==='text'?p.s:p.t==='link'?h('span',{class:'linked',title:'{'+p.name+'}'},p.s):p.t==='miss'?h('span',{class:'missing',title:'Not defined in the calculation'},p.s):h('span',{class:'typed'+(p.ok?'':' wrong'),title:p.ok?'Typed by hand. It matches a value today, but won\'t follow the data.':'Typed by hand and matches nothing in the calculation'},p.s)));
+  function paintProse(env){const A=analyze(env);outEl.replaceChildren(...A.parts.map(p=>p.t==='text'?p.s:p.t==='link'?h('span',{class:'linked',title:'{'+p.name+'}'},p.s):p.t==='miss'?h('span',{class:'missing',title:'Not defined in the calculation'},p.s):h('span',{class:'typed'+(p.ok?'':' wrong'),role:'button',tabindex:0,title:p.ok?'Typed by hand. It matches a value today, but won\'t follow the data.':'Typed by hand and matches nothing in the calculation. Tap to select it.',onclick:()=>{ta.focus();ta.setSelectionRange(p.i,p.i+p.s.length)}},p.s)));
+   chipsEl.replaceChildren(h('span',{class:'small mute',style:'align-self:center'},'Replace the selection with'),...Object.keys(env).map(nm=>h('button',{class:'chip',onmousedown:e=>e.preventDefault(),onclick:()=>insertLink(nm)},'{'+nm+'}')));
    wordsEl.textContent=`${A.words} / 60 words`;wordsEl.className='small '+(A.words>60?'bad':'mute');
    const wrong=A.typed.filter(p=>!p.ok).length;ctx.status(wrong?`${wrong} typed number${wrong===1?'':'s'} match nothing`:`${A.words} words`,true)}
-  return{mount(el){calcEl=h('div');outEl=h('div',{class:'prose-out'});wordsEl=h('span',{class:'small mute'});
-   const ta=h('textarea',{rows:'5',id:'nb-prose','aria-label':'Memo text',oninput:e=>{prose=e.target.value;paintProse(run().env)}});ta.value=prose;
+  return{job:'Make every number in the memo come from this year\'s calculation.',
+   goals:()=>{const{env}=run();const A=analyze(env);const links=new Set(A.parts.filter(x=>x.t==='link').map(x=>x.name));return[
+    {label:'Calculate severity',done:typeof env.severity==='number',tip:'On the severity line, type losses / claims.',focus:'#nb-4'},
+    {label:'Calculate pure premium',done:typeof env.pure_premium==='number',tip:'On the last line, type losses / exposures.',focus:'#nb-5'},
+    {label:'Link the red numbers',done:!A.typed.some(x=>!x.ok)&&links.has('severity')&&links.has('pure_premium'),tip:'Under "What the committee reads", tap a red number. Then tap the chip that should replace it.',focus:'.typed.wrong'}]},
+   mount(el){calcEl=h('div');chipsEl=h('div',{class:'tray'});outEl=h('div',{class:'prose-out'});wordsEl=h('span',{class:'small mute'});
+   ta=h('textarea',{rows:'5',id:'nb-prose','aria-label':'Memo text',oninput:e=>{prose=e.target.value;paintProse(run().env)}});ta.value=prose;
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},
     h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'Calculation'),h('span',{class:'small mute'},'name = calculation')),calcEl),
-    h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'Memo'),wordsEl),h('div',{style:'padding:12px'},ta)),
+    h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'Memo'),wordsEl),h('div',{class:'stack',style:'padding:12px;gap:8px'},ta,chipsEl)),
     h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'What the committee reads')),outEl)),
     h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'Linked or typed'),h('p',{class:'small'},h('span',{class:'linked'},'Underlined'),' values come from the calculation and follow the data.'),h('p',{class:'small'},h('span',{class:'typed'},'Amber'),' numbers were typed by hand. ',h('span',{class:'typed wrong'},'Red'),' ones match nothing.')),h('div',{class:'hint'},'Severity is losses per claim. Pure premium is losses per exposure.')))));
    render()},
@@ -497,12 +544,12 @@ PROJ.push({id:'tools',icon:'tools',title:'Chain the Calculators',exam:'Exam 5',k
    {id:'cc',name:'Cape Cod',needs:['Triangle'],gives:'Ultimate losses',decoy:true,calc:()=>0},
    {id:'pv',name:'Present value',needs:['Payment pattern'],gives:'Present value',decoy:true,calc:()=>0},
    {id:'cred',name:'Credibility weight',needs:['Complement'],gives:'Credibility-weighted loss ratio',decoy:true,calc:()=>0}];
-  const tray=shuffle(r,TOOLS);let chain=[];const J={};
+  const tray=shuffle(r,TOOLS);let chain=[];const J={};let trendT=false,plrT=false,sparkEl;
   const fmtK=(k,v)=>k==='Loss ratio'?pc(v):k==='Indicated change'?sgn(v):'$'+n0(v);
   function runChain(){const s={'Losses':L,'Premium':P};const res=chain.map(id=>{const t=TOOLS.find(x=>x.id===id);const lack=t.needs.filter(k=>!(k in s));if(lack.length)return{t,lack};const v=t.calc(s,J);s[t.gives]=v;return{t,lack:[],v}});return{s,res}}
   let chainEl,stateEl,trayEl;
   function render(){const{s,res}=runChain();
-   trayEl.replaceChildren(...tray.map(t=>{const inChain=chain.includes(t.id);return h('button',{class:'chip',disabled:inChain,style:inChain?'opacity:.35':'',onclick:()=>{chain.push(t.id);if(t.judge&&!(t.judge.key in J))J[t.judge.key]=t.judge.init;strike(NOTE.C5,0,.06);render()}},'+ ',t.name)}));
+   trayEl.replaceChildren(...tray.map(t=>{const inChain=chain.includes(t.id);return h('button',{class:'toolchip',disabled:inChain,onclick:()=>{chain.push(t.id);if(t.judge&&!(t.judge.key in J))J[t.judge.key]=t.judge.init;strike(NOTE.C5,0,.06);render()}},h('b',{},'+ '+t.name),h('span',{class:'small mute'},'needs '+t.needs.join(' + ')+' → gives '+t.gives))}));
    chainEl.replaceChildren(...(chain.length?[]:[h('div',{class:'hint'},'Your steps go here. Start with what the data gives you: Losses and Premium.')]),...res.flatMap((x,i)=>{const t=x.t;const card=h('div',{class:'step'+(x.lack.length?' bad':'')},
      h('div',{class:'row'},h('b',{class:'grow'},`${i+1}. ${t.name}`),h('button',{class:'btn sm','aria-label':'Move up',disabled:i===0,onclick:()=>{[chain[i-1],chain[i]]=[chain[i],chain[i-1]];render()}},'↑'),h('button',{class:'btn sm','aria-label':'Move down',disabled:i===chain.length-1,onclick:()=>{[chain[i+1],chain[i]]=[chain[i],chain[i+1]];render()}},'↓'),h('button',{class:'btn sm','aria-label':'Remove',onclick:()=>{chain.splice(i,1);render()}},'✕')),
      h('div',{class:'row',style:'gap:6px'},t.needs.map(k=>h('span',{class:'need '+(x.lack.includes(k)?'lack':'have')},(x.lack.includes(k)?'needs ':'✓ ')+k)),t.info?h('span',{class:'small mute'},t.info):null),
@@ -510,14 +557,22 @@ PROJ.push({id:'tools',icon:'tools',title:'Chain the Calculators',exam:'Exam 5',k
      h('div',{class:'small'},x.lack.length?h('span',{class:'bad'},'Waiting for an earlier step'):[h('span',{class:'mute'},'Gives '+t.gives+': '),h('b',{class:'num'},fmtK(t.gives,x.v))]));
     return i?[h('div',{class:'link'}),card]:[card]}));
    stateEl.replaceChildren(...Object.entries(s).map(([k,v])=>h('div',{class:'kv'},h('span',{},k),h('b',{},fmtK(k,v)))));
-   const done='Indicated change' in s;ctx.status(done?'Indicated change '+sgn(s['Indicated change']):`${chain.length} step${chain.length===1?'':'s'}`,done)}
-  function judgeCtl(j){if(j.type==='slider'){const out=h('b',{class:'num'},j.fmt(J[j.key]));return h('div',{},h('div',{class:'row small'},h('span',{class:'grow'},j.label),out),h('input',{type:'range',min:j.min,max:j.max,step:j.step,value:J[j.key],'aria-label':j.label,oninput:e=>{J[j.key]=+e.target.value;out.textContent=j.fmt(J[j.key]);softRender()}}))}
-   const sel=h('select',{'aria-label':j.label,onchange:e=>{J[j.key]=+e.target.value;render()}},j.opts.map(o=>h('option',{value:o,selected:o===J[j.key]},j.fmt(o))));return h('div',{class:'row small'},h('span',{class:'grow'},j.label),sel)}
-  let raf=0;function softRender(){const{s,res}=runChain();[...chainEl.querySelectorAll('.step')].forEach((card,i)=>{const x=res[i];const out=card.lastChild;if(!x.lack.length)out.replaceChildren(h('span',{class:'mute'},'Gives '+x.t.gives+': '),h('b',{class:'num'},fmtK(x.t.gives,x.v)))});stateEl.replaceChildren(...Object.entries(s).map(([k,v])=>h('div',{class:'kv'},h('span',{},k),h('b',{},fmtK(k,v)))));if('Indicated change' in s)ctx.status('Indicated change '+sgn(s['Indicated change']),true)}
-  function spark(){const W=240,H=70,mn=Math.min(...pts),mxv=Math.max(...pts);const X=i=>10+i*(W-20)/4,Yp=v=>H-10-(v-mn)/(mxv-mn||1)*(H-24);const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.width='100%';s.innerHTML=`<polyline fill="none" stroke="var(--fg)" stroke-width="2" points="${pts.map((v,i)=>X(i)+','+Yp(v)).join(' ')}"/>`+pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Yp(v)}" r="3.5" fill="var(--fg)"/><text x="${X(i)}" y="${H-1}" font-size="10" text-anchor="middle" fill="var(--mute)">${2019+i}</text>`).join('');return s}
-  return{mount(el){chainEl=h('div',{class:'chain'});stateEl=h('div',{class:'statebox'});trayEl=h('div',{class:'tray'});
+   drawSpark();const done='Indicated change' in s;ctx.status(done?'Indicated change '+sgn(s['Indicated change']):`${chain.length} step${chain.length===1?'':'s'}`,done)}
+  function judgeCtl(j){if(j.type==='slider'){const out=h('b',{class:'num'},j.fmt(J[j.key]));return h('div',{},h('div',{class:'row small'},h('span',{class:'grow'},j.label),out),h('input',{type:'range',min:j.min,max:j.max,step:j.step,value:J[j.key],'aria-label':j.label,oninput:e=>{J[j.key]=+e.target.value;trendT=true;out.textContent=j.fmt(J[j.key]);softRender()}}))}
+   const sel=h('select',{'aria-label':j.label,onchange:e=>{J[j.key]=+e.target.value;plrT=true;render()}},j.opts.map(o=>h('option',{value:o,selected:o===J[j.key]},j.fmt(o))));return h('div',{class:'row small'},h('span',{class:'grow'},j.label),sel)}
+  let raf=0;function softRender(){const{s,res}=runChain();[...chainEl.querySelectorAll('.step')].forEach((card,i)=>{const x=res[i];const out=card.lastChild;if(!x.lack.length)out.replaceChildren(h('span',{class:'mute'},'Gives '+x.t.gives+': '),h('b',{class:'num'},fmtK(x.t.gives,x.v)))});stateEl.replaceChildren(...Object.entries(s).map(([k,v])=>h('div',{class:'kv'},h('span',{},k),h('b',{},fmtK(k,v)))));drawSpark();const dn='Indicated change' in s;ctx.status(dn?'Indicated change '+sgn(s['Indicated change']):`${chain.length} steps`,dn)}
+  function drawSpark(){const W=240,H=84;const t=J.trend;const line=t==null?[]:xs.map(x=>Math.exp(my)*(1+t)**(x-2));const all=pts.concat(line);const mn=Math.min(...all),mxv=Math.max(...all);const X=i=>12+i*(W-24)/4,Yp=v=>H-16-(v-mn)/(mxv-mn||1)*(H-28);
+   sparkEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">`+(line.length?`<polyline fill="none" stroke="var(--fg)" stroke-width="2" stroke-dasharray="5 4" points="${line.map((v,i)=>X(i)+','+Yp(v)).join(' ')}"/>`:'')+pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Yp(v)}" r="4" fill="var(--fg)"/><text x="${X(i)}" y="${H-2}" font-size="10" text-anchor="middle" fill="var(--mute)">${2019+i}</text>`).join('')+'</svg><p class="small mute">'+(line.length?'The dashed line is your trend of '+pc(t)+' a year.':'Add Trend losses to fit a line through the dots.')+'</p>'}
+  return{job:'Build a chain of calculators that ends in the indicated change.',
+   goals:()=>{const{s,res}=runChain();return[
+    {label:'Add a first step',done:res.some(x=>!x.lack.length),tip:'You start with Losses and Premium. Tap a calculator whose "needs" you already have.',focus:'.tray'},
+    {label:'Reach the loss ratio',done:'Loss ratio' in s,tip:res.some(x=>x.lack.length)?'A red step is waiting for something no earlier step gives. Move it down, or remove it.':'Loss ratio needs Trended losses and On-level premium. Add the calculators that give each one.'},
+    {label:'Reach the indicated change',done:'Indicated change' in s,tip:'One more calculator turns a loss ratio into an indicated change.'},
+    {label:'Fit the trend',done:trendT,tip:'Move the Annual trend slider until the dashed line runs through the dots on the Data card.',focus:'input[aria-label="Annual trend"]'},
+    {label:'Set the permissible loss ratio',done:plrT,tip:'It is 1 − variable expense − profit provision. Both are on the Data card.',focus:'select[aria-label="Permissible loss ratio"]'}]},
+   mount(el){sparkEl=h('div');chainEl=h('div',{class:'chain'});stateEl=h('div',{class:'statebox'});trayEl=h('div',{class:'tray'});
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('h2',{},'The shelf'),trayEl,h('h2',{style:'margin-top:8px'},'Your steps'),chainEl),
-    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Data'),h('div',{class:'statebox'},h('div',{class:'kv'},h('span',{},'Pure premium, 2019–2023'),h('span',{class:'small mute'},'per exposure')),spark(),h('div',{class:'kv'},h('span',{},'Variable expense'),h('b',{},pc(V,0))),h('div',{class:'kv'},h('span',{},'Profit provision'),h('b',{},pc(Q,0))))),
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Data'),h('div',{class:'statebox'},h('div',{class:'kv'},h('span',{},'Pure premium, 2019–2023'),h('span',{class:'small mute'},'per exposure')),sparkEl,h('div',{class:'kv'},h('span',{},'Variable expense'),h('b',{},pc(V,0))),h('div',{class:'kv'},h('span',{},'Profit provision'),h('b',{},pc(Q,0))))),
      h('div',{class:'card stack'},h('span',{class:'label'},'What the steps have made'),stateEl)))));render()},
   grade(){const{s}=runChain();const ind=s['Indicated change'];const truth=L*LDF*(1+fit)**per/(P*OLF)/PLR-1;const decoys=chain.filter(id=>TOOLS.find(t=>t.id===id).decoy).length;
    return{checks:[
@@ -529,35 +584,42 @@ PROJ.push({id:'tools',icon:'tools',title:'Chain the Calculators',exam:'Exam 5',k
     notes:[`The chain: Develop to ultimate → Trend losses → On-level premium → Loss ratio → Indicated change. On-level premium can come anywhere before Loss ratio.`,`The five pure premiums fit an exponential trend of ${pc(fit)} a year. Cape Cod needs a triangle, present value a payment pattern, and credibility a complement; none was in this job.`,'In the app, each of these is a real calculator, and the Workflows board chains them the same way.']}}}}});
 
 /* 5. Audit — Exam FM */
-PROJ.push({id:'audit',icon:'audit',title:'Loan Schedule Audit',exam:'Exam FM',kind:'Audit',env:'Spreadsheet audit',mins:4,
+PROJ.push({id:'audit',icon:'audit',title:'Loan Schedule Audit',exam:'Exam FM',kind:'Audit',env:'Spreadsheet audit',mins:3,
  pitch:'A colleague\'s amortization schedule has three planted errors. Find where each one starts.',
  make(ctx){const r=ctx.rng;const Lo=150000+5000*Math.floor(r()*30);const i=+(0.04+0.0025*Math.floor(r()*10)).toFixed(4);const n=10;const P=Math.round(Lo*i/(1-(1+i)**-n)*100)/100;
-  this._memo={from:'Jordan Okafor, Treasury',to:'Analyst',subject:'Please check before it goes to the lender',body:[`Here is the schedule for the $${n0(Lo)} loan at ${pc(i,2)} a year, ten annual payments of $${nd(P,2)}. I built it fast and I'm sure something is off.`,'Mark the cell where each mistake starts. Later rows will be wrong because of it, but only flag the first wrong cell.']};
+  this._memo={from:'Jordan Okafor, Treasury',to:'Analyst',subject:'Please check before it goes to the lender',body:[`Here is the schedule for the $${n0(Lo)} loan at ${pc(i,2)} a year, ten annual payments of $${nd(P,2)}. I built it fast and I'm sure something is off.`,'Find the cell where each mistake starts. Later rows will be wrong because of it, but they only carry it.']};
   const types=shuffle(r,['rate','sign','carry','typo']).slice(0,3);const rowsE=shuffle(r,[1,2,3,4,5,6,7,8,9]).slice(0,3);const E={};types.forEach((t,k)=>E[rowsE[k]]=t);
-  const COL={carry:'beg',typo:'pay',rate:'int',sign:'prin'};
-  const typoOf=x=>{const s=Math.floor(x).toString();for(let k=0;k<20;k++){const p=Math.floor(r()*(s.length-1));if(s[p]!==s[p+1]){const t=s.slice(0,p)+s[p+1]+s[p]+s.slice(p+2);return +t+(x-Math.floor(x))}}return x+90};
-  const rows=[];let prevEnd=Lo,prevBeg=Lo,prevInt=0;const right=[];
-  for(let k=0;k<n;k++){let b=k===0?Lo:prevEnd;if(E[k]==='carry')b=prevBeg;let pay=P;if(E[k]==='typo')pay=typoOf(P);let it=b*i;if(E[k]==='rate')it=b*(i+0.01);let pr=pay-it;if(E[k]==='sign')pr=pay-prevInt;const en=b-pr;
-   right[k]={beg:k===0?Lo:prevEnd,pay:P,int:(k===0?Lo:prevEnd)*i,prin:P-(k===0?Lo:prevEnd)*i};
-   rows.push({beg:b,pay,int:it,prin:pr,end:en});prevEnd=en;prevBeg=b;prevInt=it}
-  const flags=new Set();const MAXF=5;let tbl,scr,scrOut;
-  function render(){tbl.replaceChildren(h('table',{class:'audit'},h('thead',{},h('tr',{},h('th',{},'Year'),['Beginning balance','Payment','Interest','Principal','Ending balance'].map(x=>h('th',{},x)))),h('tbody',{},rows.map((rw,k)=>h('tr',{},h('td',{class:'c0'},String(k+1)),['beg','pay','int','prin','end'].map(col=>{const key=k+'-'+col;const on=flags.has(key);return h('td',{class:'num'+(on?' flag':''),tabindex:0,role:'button','aria-pressed':String(on),onclick:()=>{if(on)flags.delete(key);else{if(flags.size>=MAXF)return toast('Five flags at most. Remove one first.');flags.add(key);strike(NOTE.A4,0,.05)}render()},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}}},nd(rw[col],2))}))))));
-   ctx.status(`${flags.size} of ${MAXF} flags used`,flags.size>0)}
-  return{mount(el){tbl=h('div',{class:'tw'});scrOut=h('b',{class:'num'},'');scr=h('input',{type:'text',id:'aud-scr',placeholder:'e.g. 152000*0.05',autocomplete:'off','aria-label':'Scratch calculation',oninput:e=>{scrOut.textContent=scratchEval(e.target.value)},style:'flex:1;font-family:var(--mono)'});
-   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('h2',{},'The schedule'),h('p',{class:'small mute'},'Tap a cell to flag it. Tap again to clear.'),tbl),
-    h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'How each row should work'),h('div',{class:'legend'},h('div',{},h('code',{},'Interest'),' = Beginning × ',pc(i,2)),h('div',{},h('code',{},'Principal'),' = Payment − Interest'),h('div',{},h('code',{},'Ending'),' = Beginning − Principal'),h('div',{},h('code',{},'Next beginning'),' = this Ending'),h('div',{},h('code',{},'Payment'),' = ',nd(P,2),' every year'))),
-     h('div',{class:'card stack'},h('span',{class:'label'},'Scratch'),h('div',{class:'row'},scr,scrOut))))));render()},
-  grade(){const checks=[];let falseF=0;const found=new Set();
+  const COL={carry:'beg',typo:'pay',rate:'int',sign:'prin'};const NAME={beg:'Beginning balance',pay:'Payment',int:'Interest',prin:'Principal',end:'Ending balance'};
+  const typoOf=x=>{const s=Math.floor(x).toString();for(let k=0;k<20;k++){const q=Math.floor(r()*(s.length-1));if(s[q]!==s[q+1])return +(s.slice(0,q)+s[q+1]+s[q]+s.slice(q+2))+(x-Math.floor(x))}return x+90};
+  const rows=[];let prevEnd=Lo,prevBeg=Lo,prevInt=0;
+  for(let k=0;k<n;k++){let b=k===0?Lo:prevEnd;if(E[k]==='carry')b=prevBeg;let pay=P;if(E[k]==='typo')pay=typoOf(P);let it=b*i;if(E[k]==='rate')it=b*(i+0.01);let pr=pay-it;if(E[k]==='sign')pr=pay-prevInt;const en=b-pr;rows.push({beg:b,pay,int:it,prin:pr,end:en});prevEnd=en;prevBeg=b;prevInt=it}
+  function rule(k,col){const rw=rows[k];if(col==='beg')return k===0?{text:'The amount borrowed',exp:Lo}:{text:`Last year's ending balance`,exp:rows[k-1].end};if(col==='pay')return{text:'The level payment, the same every year',exp:P};if(col==='int')return{text:`Beginning × ${pc(i,2)} = ${nd(rw.beg,2)} × ${pc(i,2)}`,exp:rw.beg*i};if(col==='prin')return{text:`Payment − Interest = ${nd(rw.pay,2)} − ${nd(rw.int,2)}`,exp:rw.pay-rw.int};return{text:`Beginning − Principal = ${nd(rw.beg,2)} − ${nd(rw.prin,2)}`,exp:rw.beg-rw.prin}}
+  const flags=new Set(),checks=new Map();const MAXF=5;let sel=null,tbl,panel;
+  function render(){tbl.replaceChildren(h('table',{class:'audit'},h('thead',{},h('tr',{},h('th',{},'Year'),['beg','pay','int','prin','end'].map(c=>h('th',{},NAME[c])))),h('tbody',{},rows.map((rw,k)=>h('tr',{},h('td',{class:'c0'},String(k+1)),['beg','pay','int','prin','end'].map(col=>{const key=k+'-'+col;const c=checks.get(key);return h('td',{class:'num'+(flags.has(key)?' flag':'')+(sel===key?' sel':'')+(c==='ok'?' cok':c==='off'?' coff':''),tabindex:0,role:'button','data-key':key,onclick:()=>{sel=key;render()},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}}},(c==='ok'?'✓ ':c==='off'?'✗ ':'')+nd(rw[col],2))}))))));
+   if(!sel){panel.replaceChildren(h('span',{class:'label'},'Inspector'),h('p',{class:'small mute'},'Tap a number in the schedule to inspect it.'))}
+   else{const[k,col]=sel.split('-');const R=rule(+k,col);const c=checks.get(sel);const on=flags.has(sel);
+    panel.replaceChildren(h('span',{class:'label'},'Year '+(+k+1)+' · '+NAME[col]),h('div',{class:'big num',style:'font-size:24px'},nd(rows[+k][col],2)),h('p',{class:'small'},h('b',{},'Should be: '),R.text),
+     c?h('p',{class:c==='ok'?'ok':'bad',style:'font-weight:650'},c==='ok'?'✓ It works out to '+nd(R.exp,2)+'. This cell is right.':'✗ It works out to '+nd(R.exp,2)+'. The sheet is off by '+nd(Math.abs(rows[+k][col]-R.exp),2)+'.'):h('button',{class:'btn',id:'aud-check',onclick:()=>{const good=Math.abs(rows[+k][col]-R.exp)<0.005;checks.set(sel,good?'ok':'off');strike(good?NOTE.G4:NOTE.D4,0,.06);render()}},'Check it'),
+     h('button',{class:'btn'+(on?' main':''),id:'aud-flag','aria-pressed':String(on),onclick:()=>{if(on)flags.delete(sel);else{if(flags.size>=MAXF)return toast('Five flags at most. Remove one first.');flags.add(sel);strike(NOTE.A4,0,.06)}render()}},on?'Flagged. Tap to clear':'Flag as a mistake'))}
+   ctx.status(`${flags.size} flagged · ${checks.size} checks used`,flags.size>0)}
+  return{job:'Find the first wrong cell of each of the three mistakes, and flag it.',
+   goals:()=>{const offs=[...checks].filter(([k,v])=>v==='off').map(([k])=>k);const unflagged=offs.find(k=>!flags.has(k));return[
+    {label:'Check a cell',done:checks.size>0,tip:sel?'Press Check it. The inspector works the cell out again from the cells it uses.':'Tap any number in the schedule, then press Check it.',focus:sel?'#aud-check':'.audit td.num'},
+    {label:'Find a mismatch',done:offs.length>0,tip:'Keep checking. Start where a column breaks its pattern: payments are level, interest falls each year, principal rises.'},
+    {label:'Flag three mistakes',done:flags.size>=3,tip:unflagged?`A ✗ is where a mistake starts. Select it and flag it. ${flags.size} of 3 flagged.`:`Find the next ✗. Cells after a mistake only carry it, so they check out fine. ${flags.size} of 3 flagged.`,focus:unflagged?(sel===unflagged?'#aud-flag':`td[data-key="${unflagged}"]`):null}]},
+   mount(el){tbl=h('div',{class:'tw'});panel=h('div',{class:'card stack'});
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},tbl),
+    h('div',{class:'stack'},panel,h('div',{class:'card stack'},h('h3',{},'How each row should work'),h('div',{class:'legend'},h('div',{},h('code',{},'Interest'),' = Beginning × ',pc(i,2)),h('div',{},h('code',{},'Principal'),' = Payment − Interest'),h('div',{},h('code',{},'Ending'),' = Beginning − Principal'),h('div',{},h('code',{},'Next beginning'),' = this Ending'),h('div',{},h('code',{},'Payment'),' = ',nd(P,2),' every year')))))));render()},
+  grade(){const out=[];let falseF=0;const found=new Set();
    for(const k of rowsE){const col=COL[E[k]];const key=k+'-'+col;const label={rate:'Interest at the wrong rate',sign:'Principal used last year\'s interest',carry:'Beginning balance copied from the row above',typo:'Payment typed with two digits swapped'}[E[k]];
-    if(flags.has(key)){checks.push({label,detail:`Year ${k+1}: found.`,pts:25,max:25});found.add(key)}
-    else if([...flags].some(f=>f.startsWith(k+'-'))){checks.push({label,detail:`Year ${k+1}: right row, wrong cell. It starts in ${({beg:'Beginning balance',pay:'Payment',int:'Interest',prin:'Principal'})[col]}.`,pts:10,max:25});[...flags].filter(f=>f.startsWith(k+'-')).forEach(f=>found.add(f))}
-    else checks.push({label,detail:`Year ${k+1}: missed.`,pts:0,max:25})}
+    if(flags.has(key)){out.push({label,detail:`Year ${k+1}: found.`,pts:25,max:25});found.add(key)}
+    else if([...flags].some(f=>f.startsWith(k+'-'))){out.push({label,detail:`Year ${k+1}: right row, wrong cell. It starts in ${NAME[col]}.`,pts:10,max:25});[...flags].filter(f=>f.startsWith(k+'-')).forEach(f=>found.add(f))}
+    else out.push({label,detail:`Year ${k+1}: missed.`,pts:0,max:25})}
    for(const f of flags)if(!found.has(f))falseF++;
-   checks.push({label:'No false alarms',detail:falseF?`${falseF} flag${falseF===1?'':'s'} on cells that were only carrying an earlier mistake, or were right.`:'Every flag was on a real error.',pts:Math.max(0,25-10*falseF),max:25});
-   return{checks,notes:rowsE.slice().sort((x,y)=>x-y).map(k=>{const col=COL[E[k]];return `Year ${k+1}, ${({beg:'Beginning balance',pay:'Payment',int:'Interest',prin:'Principal'})[col]}: ${({rate:`interest at ${pc(i+0.01,2)} instead of ${pc(i,2)}`,sign:'principal took last year\'s interest instead of this year\'s',carry:'the beginning balance repeats the row above instead of last year\'s ending',typo:'two digits of the payment are swapped'})[E[k]]}. The sheet shows ${nd(rows[k][col],2)}.`}).concat(['Each mistake carries into every row after it, which is why only the first wrong cell counts as the error.'])}}}}});
+   out.push({label:'No false alarms',detail:falseF?`${falseF} flag${falseF===1?'':'s'} on cells that were right, or only carrying an earlier mistake.`:'Every flag was on a real mistake.',pts:Math.max(0,15-8*falseF),max:15});
+   out.push({label:'Checks used',detail:`${checks.size} checks. Reading each column for a broken pattern first saves most of them.`,pts:checks.size<=15?10:checks.size<=25?5:0,max:10});
+   return{checks:out,notes:rowsE.slice().sort((x,y)=>x-y).map(k=>{const col=COL[E[k]];return `Year ${k+1}, ${NAME[col]}: ${({rate:`interest at ${pc(i+0.01,2)} instead of ${pc(i,2)}`,sign:'principal took last year\'s interest instead of this year\'s',carry:'the beginning balance repeats the row above instead of last year\'s ending',typo:'two digits of the payment are swapped'})[E[k]]}. The sheet shows ${nd(rows[k][col],2)}.`}).concat(['Each mistake carries into every row after it, and those rows still check out against their own inputs. That is why only the first wrong cell is the mistake.'])}}}}});
 Object.defineProperty(PROJ[4],'memo',{get(){return this._memo||{from:'Jordan Okafor, Treasury',to:'Analyst',subject:'Please check before it goes to the lender',body:['Check this loan schedule.']}}});
-PROJ[4].how=['Check each row against the rules on the right. The scratch box does arithmetic.','Flag the first wrong cell of each mistake. Later rows inherit it, so don\'t flag those.','You have five flags. Submit when you\'ve found three.'];
-PROJ[1].how=['Select a dashed cell and type a formula starting with =, then press Enter.','Fill down copies row 2\'s formula to rows 3 and 4. $B$6 stays put.','Write the indicated change in B8 and submit.'];
 
 /* 6. Inbox — Exam 5, engagement under a clock */
 PROJ.push({id:'inbox',icon:'inbox',title:'Rate Review Week',exam:'Exam 5',kind:'Engagement',env:'Inbox',mins:2,
@@ -566,28 +628,33 @@ PROJ.push({id:'inbox',icon:'inbox',title:'Rate Review Week',exam:'Exam 5',kind:'
  how:['The week runs on its own. Messages arrive in the inbox on the left.','Open one and choose a reply. Each reply costs hours and can\'t be changed.','Skip ahead with Next message. Submit when the week is done.'],
  make(ctx){const r=ctx.rng;const DAY=8500,END=7*DAY;
   const POOL=[
-   {id:'scope',crit:true,from:'Dana Whitfield',role:'VP Pricing',subject:'Committee wants territory too',body:'The Pricing Committee asked whether territory relativities should be part of this review. Can you fold that in? Delivery can move one day.',opts:[{l:'Take it on and confirm the new date',c:3,v:'best'},{l:'Say it\'s out of scope',c:0.5,v:'bad'},{l:'Ask to discuss next month',c:0.5,v:'ok'}],why:'The memo\'s owner changed the scope and moved the date. That is the job now.'},
-   {id:'mkt',from:'Lena Ortiz',role:'Marketing',subject:'Which ad channel brings the best drivers?',body:'Since you\'re in the data anyway, could you tell us which advertising channel brings in the lowest-risk customers? Would love it by Friday.',opts:[{l:'Do the analysis',c:4,v:'bad'},{l:'Decline politely and suggest a separate request',c:0.5,v:'best'},{l:'Send a rough guess',c:1,v:'bad'}],why:'Interesting, and someone else\'s project. Four hours here comes out of the analysis.'},
-   {id:'cat',crit:true,from:'Raj Patel',role:'Claims',subject:'Heads up on 2024 hail',body:'FYI: the May 2024 hail event is coded CAT-24 in the claims extract. About $2.1M of it is in your accident year 2024.',opts:[{l:'Thank them and exclude the cat losses',c:1,v:'best'},{l:'Note it for next year',c:0,v:'bad'},{l:'Ask for a full claims re-extract',c:3,v:'ok'}],why:'Catastrophe losses in the base distort the indication. One hour to exclude them is the most valuable hour of the week.'},
-   {id:'it',from:'Ming Zhao',role:'IT Data',subject:'Fresh data tomorrow?',body:'We can refresh your extract with last week\'s transactions tomorrow morning. Want it?',opts:[{l:'Yes, refresh it',c:3,v:'bad'},{l:'No thanks, stay on the as-of date',c:0.5,v:'best'},{l:'Refresh only claims',c:2,v:'bad'}],why:'A refresh mid-week means redoing work on a moving target. The review uses data as of the valuation date.'},
-   {id:'peer',from:'Sam Becker',role:'Actuary',subject:'Second pair of eyes?',body:'Happy to look over your development factors before you send anything up. I have an hour Thursday.',opts:[{l:'Yes, send the draft Thursday',c:1,v:'best'},{l:'No need',c:0,v:'ok'},{l:'Ask them to redo the factors',c:0.5,v:'bad'}],why:'An hour of peer review is cheap insurance, and reviewers expect it.'},
-   {id:'ceo',crit:true,from:'Dana Whitfield',role:'VP Pricing',subject:'One line for the CEO by day 6',body:'The CEO wants a one-line preview of where the indication is heading. Doesn\'t need to be final.',opts:[{l:'Send a headline with a range',c:0.5,v:'best'},{l:'Wait until it\'s final',c:0,v:'bad'},{l:'Write a two-page preview',c:3,v:'ok'}],why:'A range answers the question and doesn\'t commit to a figure before the analysis is done.'},
-   {id:'uw',from:'Alex Kim',role:'Underwriting',subject:'Can we drop the big loss?',body:'Our 2023 numbers look terrible because of one $1.4M liability claim. Can you just take it out of the data?',opts:[{l:'Remove it',c:0,v:'bad'},{l:'Explain it will be capped and spread, not removed',c:1,v:'best'},{l:'Ignore it',c:0,v:'ok'}],why:'Large losses are capped and their excess spread through a load. Removing one understates the indication.'},
-   {id:'comp',from:'Ruth Allen',role:'Compliance',subject:'Filing date moved',body:'The regulator moved our filing deadline to next quarter. Nothing needed from you, just letting you know.',opts:[{l:'Acknowledge',c:0.2,v:'best'},{l:'Slow the review down',c:0,v:'bad'},{l:'Call to discuss',c:1,v:'ok'}],why:'Good to know; nothing changes this week.'}];
+   {id:'scope',crit:true,from:'Dana Whitfield',role:'VP Pricing',subject:'Committee wants territory too',body:'The Pricing Committee asked whether territory relativities should be part of this review. Can you fold that in? Delivery can move one day.',opts:[{l:'Take it on and confirm the new date',c:3,v:'best',re:'Thanks. I\'ll tell the Committee it lands a day later.'},{l:'Say it\'s out of scope',c:0.5,v:'bad',re:'It\'s my review, and I just put it in scope. Please add it.'},{l:'Ask to discuss next month',c:0.5,v:'ok',re:'The Committee meets next week, so that\'s too late. I\'ll note it as missing.'}],why:'The memo\'s owner changed the scope and moved the date. That is the job now.'},
+   {id:'mkt',from:'Lena Ortiz',role:'Marketing',subject:'Which ad channel brings the best drivers?',body:'Since you\'re in the data anyway, could you tell us which advertising channel brings in the lowest-risk customers? Would love it by Friday.',opts:[{l:'Do the analysis',c:4,v:'bad',re:'Amazing! Could you also split it by region and by month?'},{l:'Decline politely and suggest a separate request',c:0.5,v:'best',re:'Fair enough. I\'ll put a request in for next quarter.'},{l:'Send a rough guess',c:1,v:'bad',re:'Great, we\'ll move the budget on that. It\'s solid, right?'}],why:'Interesting, and someone else\'s project. Four hours here comes out of the analysis.'},
+   {id:'cat',crit:true,from:'Raj Patel',role:'Claims',subject:'Heads up on 2024 hail',body:'FYI: the May 2024 hail event is coded CAT-24 in the claims extract. About $2.1M of it is in your accident year 2024.',opts:[{l:'Thank them and exclude the cat losses',c:1,v:'best',re:'Good. The code is on every one of those claims, so it\'s a quick filter.'},{l:'Note it for next year',c:0,v:'bad',re:'OK, but it is in this year\'s numbers right now.'},{l:'Ask for a full claims re-extract',c:3,v:'ok',re:'We can, but it takes three hours of your time to reconcile. The code would have done it.'}],why:'Catastrophe losses in the base distort the indication. One hour to exclude them is the most valuable hour of the week.'},
+   {id:'it',from:'Ming Zhao',role:'IT Data',subject:'Fresh data tomorrow?',body:'We can refresh your extract with last week\'s transactions tomorrow morning. Want it?',opts:[{l:'Yes, refresh it',c:3,v:'bad',re:'Done. Your totals moved a little, so yesterday\'s exhibits no longer tie.'},{l:'No thanks, stay on the as-of date',c:0.5,v:'best',re:'Makes sense. The extract stays frozen at the valuation date.'},{l:'Refresh only claims',c:2,v:'bad',re:'Done. Claims and premium are now on different dates.'}],why:'A refresh mid-week means redoing work on a moving target. The review uses data as of the valuation date.'},
+   {id:'peer',from:'Sam Becker',role:'Actuary',subject:'Second pair of eyes?',body:'Happy to look over your development factors before you send anything up. I have an hour Thursday.',opts:[{l:'Yes, send the draft Thursday',c:1,v:'best',re:'Got it. One of your 24–36 selections looked high; worth a second look.'},{l:'No need',c:0,v:'ok',re:'No problem. Shout if that changes.'},{l:'Ask them to redo the factors',c:0.5,v:'bad',re:'I offered a review, not a rebuild. I can still do the hour.'}],why:'An hour of peer review is cheap insurance, and reviewers expect it.'},
+   {id:'ceo',crit:true,from:'Dana Whitfield',role:'VP Pricing',subject:'One line for the CEO by day 6',body:'The CEO wants a one-line preview of where the indication is heading. Doesn\'t need to be final.',opts:[{l:'Send a headline with a range',c:0.5,v:'best',re:'That\'s what she needed. Forwarded.'},{l:'Wait until it\'s final',c:0,v:'bad',re:'She asked for day 6. I had to tell her we had nothing.'},{l:'Write a two-page preview',c:3,v:'ok',re:'Thorough, but she\'ll read the first line. That was three hours.'}],why:'A range answers the question and doesn\'t commit to a figure before the analysis is done.'},
+   {id:'uw',from:'Alex Kim',role:'Underwriting',subject:'Can we drop the big loss?',body:'Our 2023 numbers look terrible because of one $1.4M liability claim. Can you just take it out of the data?',opts:[{l:'Remove it',c:0,v:'bad',re:'Perfect, the indication looks much better now.'},{l:'Explain it will be capped and spread, not removed',c:1,v:'best',re:'OK, capped I can live with. Thanks for explaining.'},{l:'Don\'t engage',c:0,v:'ok',re:'I\'ll take the silence as a no, then.'}],why:'Large losses are capped and their excess spread through a load. Removing one understates the indication.'},
+   {id:'comp',from:'Ruth Allen',role:'Compliance',subject:'Filing date moved',body:'The regulator moved our filing deadline to next quarter. Nothing needed from you, just letting you know.',opts:[{l:'Acknowledge',c:0.2,v:'best',re:'Thanks.'},{l:'Slow the review down',c:0,v:'bad',re:'The Committee date hasn\'t moved. Only the filing has.'},{l:'Call to discuss',c:1,v:'ok',re:'Happy to talk, though there wasn\'t much to add.'}],why:'Good to know; nothing changes this week.'}];
   const crit=POOL.filter(m=>m.crit),rest=shuffle(r,POOL.filter(m=>!m.crit)).slice(0,3);let msgs=shuffle(r,crit.concat(rest));
   const ci=msgs.findIndex(m=>m.id==='ceo');if(ci>3){const[m]=msgs.splice(ci,1);msgs.splice(3,0,m)}
   const slots=[0.35,1.2,2.1,3.3,4.2,5.2];msgs=msgs.map((m,k)=>({...m,at:slots[k]*DAY,read:false,ans:null}));
   let clock=0,last=0,running=false,timer=0,openId=null,hours=20,ended=false,seen=0;
-  let listEl,viewEl,barEl,hrsEl,dayEl;
+  let listEl,viewEl,barEl,hrsEl,dayEl,meterEl;
   const arrived=()=>msgs.filter(m=>m.at<=clock);
   function tick(){const now=performance.now();if(running)clock=Math.min(END,clock+(now-last));const after=arrived();if(after.length>seen){seen=after.length;const m=after[after.length-1];toast('New message from '+m.from);strike(NOTE.E5,0,.06);strike(NOTE.G5,.09,.05);if(!openId||msgs.find(x=>x.id===openId).ans!=null){openId=m.id;m.read=true;renderView()}renderList()}if(clock>=END&&!ended){ended=true;running=false;toast('The week is over');renderList();renderView()}last=now;paintClock()}
-  function paintClock(){barEl.style.width=(clock/END*100)+'%';const d=Math.min(7,Math.floor(clock/DAY)+1);dayEl.textContent=ended?'Week over':'Day '+d+' of 7';hrsEl.textContent=nd(hours,1)+' h left';ctx.timerEl.textContent=ended?'Done':'Day '+d;const un=arrived().filter(m=>!m.ans).length;ctx.status(ended?`Week over · ${un} unanswered`:`${nd(hours,1)} hours left · ${un} waiting`,true)}
-  function renderList(){const a=arrived().slice().reverse();listEl.replaceChildren(...(a.length?a.map(m=>h('button',{class:'msgrow'+(m.read?'':' unread'),'aria-current':String(m.id===openId),onclick:()=>{openId=m.id;m.read=true;renderList();renderView()}},m.read?h('span',{style:'width:8px;flex:none'}):h('span',{class:'newdot'}),h('div',{class:'grow'},h('b',{},m.from),h('div',{class:'small mute',style:'white-space:nowrap;overflow:hidden;text-overflow:ellipsis'},m.subject)),h('span',{class:'when'},m.ans?'✓ Replied':'Day '+(Math.floor(m.at/DAY)+1)))):[h('div',{class:'msgrow mute small'},'Nothing yet. The week has started.')]))}
+  function paintClock(){barEl.style.width=(clock/END*100)+'%';const d=Math.min(7,Math.floor(clock/DAY)+1);dayEl.textContent=ended?'Week over':'Day '+d+' of 7';hrsEl.textContent=nd(hours,1)+' h left';meterEl.style.width=(hours/20*100)+'%';meterEl.style.background=hours>=12?'var(--fg)':'var(--part)';ctx.timerEl.textContent=ended?'Done':'Day '+d;const un=arrived().filter(m=>m.ans==null).length;ctx.status(ended?`Week over · ${un} unanswered`:`${nd(hours,1)} hours left · ${un} waiting`,true)}
+  function renderList(){const a=arrived().slice().reverse();listEl.replaceChildren(...(a.length?a.map(m=>h('button',{class:'msgrow'+(m.read?'':' unread'),'aria-current':String(m.id===openId),onclick:()=>{openId=m.id;m.read=true;renderList();renderView()}},m.read?h('span',{style:'width:8px;flex:none'}):h('span',{class:'newdot'}),h('div',{class:'grow'},h('b',{},m.from),h('div',{class:'small mute',style:'white-space:nowrap;overflow:hidden;text-overflow:ellipsis'},m.subject)),h('span',{class:'when'},m.ans!=null?'✓ Replied':'Day '+(Math.floor(m.at/DAY)+1)))):[h('div',{class:'msgrow mute small'},'Nothing yet. The week has started.')]))}
   function renderView(){const m=msgs.find(x=>x.id===openId);if(!m){viewEl.replaceChildren(h('div',{class:'hint'},'Open a message to reply.'));return}
-   viewEl.replaceChildren(h('div',{class:'card stack'},h('div',{},h('h2',{},m.subject),h('p',{class:'small mute'},m.from+' · '+m.role)),h('p',{},m.body),h('div',{class:'stack',style:'gap:8px'},m.opts.map((o,k)=>h('button',{class:'reply','aria-pressed':String(m.ans===k),disabled:m.ans!=null||ended,onclick:()=>{m.ans=k;hours=Math.max(0,hours-o.c);strike(NOTE.C5,0,.06);renderList();renderView();paintClock()}},h('span',{},o.l),h('span',{class:'mono small'},o.c?'−'+o.c+' h':'0 h'))))))}
+   viewEl.replaceChildren(h('div',{class:'card stack'},h('div',{},h('h2',{},m.subject),h('p',{class:'small mute'},m.from+' · '+m.role)),h('p',{},m.body),h('div',{class:'stack',style:'gap:8px'},m.opts.map((o,k)=>h('button',{class:'reply','aria-pressed':String(m.ans===k),disabled:m.ans!=null||ended,onclick:()=>{m.ans=k;hours=Math.max(0,hours-o.c);strike(NOTE.C5,0,.06);renderList();renderView();paintClock()}},h('span',{},o.l),h('span',{class:'mono small'},o.c?'−'+o.c+' h':'0 h')))),m.ans!=null?h('div',{class:'memo'},h('span',{class:'label'},m.from+' replied'),h('p',{},m.opts[m.ans].re)):null))}
   function nextMsg(){const nx=msgs.find(m=>m.at>clock);clock=nx?nx.at:END;last=performance.now();tick()}
-  return{ownClock:true,mount(el){listEl=h('div',{class:'card',style:'padding:0;overflow:hidden'});viewEl=h('div');barEl=h('i');hrsEl=h('b',{class:'num'});dayEl=h('b');
-   el.append(h('div',{class:'wrap stack'},h('div',{class:'card stack'},h('div',{class:'row'},dayEl,h('span',{class:'grow'}),hrsEl,h('button',{class:'btn sm',onclick:nextMsg},'Next message ▸▸')),h('div',{class:'clock'},barEl),h('div',{class:'days'},[1,2,3,4,5,6,7].map(d=>h('span',{},'Day '+d)))),h('div',{class:'mail'},listEl,viewEl)));
+  return{ownClock:true,job:'Answer what the review needs, and keep 12 hours for the analysis.',
+   goals:()=>{const wait=arrived().filter(m=>m.ans==null);return[
+    {label:'Reply to a message',done:msgs.some(m=>m.ans!=null),tip:arrived().length?'Pick a reply. Each one costs hours, and the sender answers back.':'The first message is on its way. Next message skips the wait.',focus:arrived().length?'.reply:not([disabled])':'#next-msg'},
+    {label:'Finish the week',done:ended,tip:wait.length?`${wait.length} waiting in the inbox. Open one and reply, or let it go.`:'Nothing is waiting. Next message skips ahead.',focus:wait.length?(wait.some(m=>m.id===openId)?'.reply:not([disabled])':'.msgrow.unread'):'#next-msg'},
+    {label:'Keep 12 hours for the analysis',done:hours>=12,tip:'You are under 12 hours. Submit to see what that cost.'}]},
+   mount(el){listEl=h('div',{class:'card',style:'padding:0;overflow:hidden'});viewEl=h('div');barEl=h('i');meterEl=h('i');hrsEl=h('b',{class:'num'});dayEl=h('b');
+   el.append(h('div',{class:'wrap stack'},h('div',{class:'card stack'},h('div',{class:'row'},dayEl,h('span',{class:'grow'}),hrsEl,h('button',{class:'btn sm',id:'next-msg',onclick:nextMsg},'Next message ▸▸')),h('div',{class:'clock'},barEl),h('div',{class:'days'},[1,2,3,4,5,6,7].map(d=>h('span',{},'Day '+d))),h('div',{class:'row small',style:'margin-top:6px'},h('span',{class:'grow'},'Your hours. The line is the 12 the analysis needs.')),h('div',{class:'meter'},meterEl,h('span',{class:'mark'}))),h('div',{class:'mail'},listEl,viewEl)));
    renderList();renderView();paintClock()},
   start(){running=true;last=performance.now();timer=setInterval(tick,100)},
   destroy(){clearInterval(timer)},stop(){running=false;clearInterval(timer)},
@@ -618,7 +685,7 @@ PROJ.push({id:'sql',icon:'sql',title:'Claims Join',exam:'PCPA',kind:'Model build
    if(q.group){const g={};rows.forEach(x=>{const k=String(x[q.group]);(g[k]=g[k]||[]).push(x)});const sel=q.sel==='*'?'COUNT(*)':q.sel;return{head:[q.group,sel],rows:Object.entries(g).map(([k,rs])=>[k==='null'?null:k,q.sel==='*'?rs.length:agg(rs)])}}
    if(q.sel!=='*')return{head:[q.sel],rows:[[agg(rows)]]};return{head:cols,rows:rows.map(x=>cols.map(c=>x[c]))}}
   function sqlText(){const sel=q.group?(q.group+', '+(q.sel==='*'?'COUNT(*)':q.sel)):q.sel;let s=`SELECT ${sel}\nFROM ${q.from} ${q.from==='claims'?'c':'p'}`;if(q.from==='claims'&&q.join!=='none')s+=`\n${q.join==='left'?'LEFT JOIN':'JOIN'} policies p ON p.policy_id = c.policy_id`;if(q.wc)s+=`\nWHERE ${q.wc} ${q.wo}${q.wo.startsWith('IS')?'':' '+(q.wc==='c.amount'?q.wv||'0':"'"+q.wv+"'")}`;if(q.group)s+=`\nGROUP BY ${q.group}`;return s+';'}
-  let qbEl,sqlEl,resEl;
+  let qbEl,sqlEl,resEl,in1,in2,useEl,q1Seen=false,q2Seen=false;
   const S=(id,opts,val,on)=>h('select',{id,'aria-label':id,onchange:e=>on(e.target.value)},opts.map(([v,l])=>h('option',{value:v,selected:v===val},l)));
   function render(){const cols=colsFor();const vals=q.wc?[...new Set(base().map(x=>x[q.wc]).filter(v=>v!=null))].sort():[];
    qbEl.replaceChildren(
@@ -628,11 +695,20 @@ PROJ.push({id:'sql',icon:'sql',title:'Claims Join',exam:'PCPA',kind:'Model build
     h('div',{class:'line'},h('span',{class:'kw'},'GROUP BY'),h('div',{class:'ctl'},S('group',[['','No grouping']].concat(cols.map(c=>[c,c])),q.group,v=>{q.group=v;render()}))),
     h('div',{class:'line'},h('span',{class:'kw'},'SELECT'),h('div',{class:'ctl'},S('select',[['*','All columns'],['COUNT(*)','COUNT(*)']].concat(q.from==='claims'?[['COUNT(DISTINCT c.claim_id)','COUNT(DISTINCT claim_id)'],['SUM(c.amount)','SUM(amount)']]:[]),q.sel,v=>{q.sel=v;render()}))));
    sqlEl.textContent=sqlText();const R=run();const show=R.rows.slice(0,14);
+   if(q.join==='left'&&q.wc==='p.policy_id'&&q.wo==='IS NULL'&&q.sel==='COUNT(*)'&&!q.group)q1Seen=true;
+   if(q.join!=='none'&&q.wc==='p.industry'&&q.wo==='='&&q.wv==='Restaurant'&&q.sel.startsWith('COUNT')&&!q.group)q2Seen=true;
+   const single=R.rows.length===1&&R.head.length===1?R.rows[0][0]:null;
+   useEl.replaceChildren(...(single!=null?[h('span',{class:'small mute'},'Use '+n0(single)+' as your answer to'),h('button',{class:'btn sm',id:'use1',onclick:()=>{a1=String(single);in1.value=a1;strike(NOTE.C5,0,.05);render()}},'Question 1'),h('button',{class:'btn sm',id:'use2',onclick:()=>{a2=String(single);in2.value=a2;strike(NOTE.C5,0,.05);render()}},'Question 2')]:[]));
    resEl.replaceChildren(h('div',{class:'row small mute',style:'padding:8px 10px'},`${R.rows.length} row${R.rows.length===1?'':'s'}${R.rows.length>14?', first 14 shown':''}`),h('table',{},h('thead',{},h('tr',{},R.head.map(c=>h('th',{},c)))),h('tbody',{},show.map(rw=>h('tr',{},rw.map(v=>h('td',{class:v==null?'null':typeof v==='number'?'num':''},v==null?'NULL':typeof v==='number'?n0(v):v)))))));
    ctx.status(a1&&a2?'Both answers in':'Answer both questions to submit',!!(a1&&a2))}
-  return{mount(el){qbEl=h('div',{class:'qb'});sqlEl=h('pre',{class:'sql'});resEl=h('div',{class:'tw'});
-   const in1=h('input',{type:'number',id:'sql-a1','aria-label':'Answer 1',oninput:e=>{a1=e.target.value;render()}}),in2=h('input',{type:'number',id:'sql-a2','aria-label':'Answer 2',oninput:e=>{a2=e.target.value;render()}});
-   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('div',{class:'card'},qbEl),sqlEl,resEl),
+  return{job:'Get two counts you can trust out of the claims file.',
+   goals:()=>[{label:'Find claims with no policy',done:q1Seen,tip:q.join!=='left'?'Set JOIN to LEFT JOIN policies. It keeps every claim, matched or not.':!(q.wc==='p.policy_id'&&q.wo==='IS NULL')?'Now WHERE p.policy_id IS NULL: those are the claims with no match.':'Set SELECT to COUNT(*) to count them.',focus:q.join!=='left'?'#join':!(q.wc==='p.policy_id'&&q.wo==='IS NULL')?(q.wc==='p.policy_id'?'#op':'#where'):'#select'},
+    {label:'Answer question 1',done:!!a1,tip:'Send that count to Question 1.',focus:'#use1'},
+    {label:'Count Restaurant claims',done:q2Seen,tip:'WHERE p.industry = Restaurant, with a count in SELECT. Try COUNT(*) and COUNT(DISTINCT claim_id). Do they agree?',focus:'#where'},
+    {label:'Answer question 2',done:!!a2,tip:'Send the count you trust to Question 2. A claim that appears twice is still one claim.',focus:'#use2'}],
+   mount(el){useEl=h('div',{class:'row'});qbEl=h('div',{class:'qb'});sqlEl=h('pre',{class:'sql'});resEl=h('div',{class:'tw'});
+   in1=h('input',{type:'number',id:'sql-a1','aria-label':'Answer 1',oninput:e=>{a1=e.target.value;render()}});in2=h('input',{type:'number',id:'sql-a2','aria-label':'Answer 2',oninput:e=>{a2=e.target.value;render()}});
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('div',{class:'card'},qbEl),sqlEl,useEl,resEl),
     h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Questions'),h('label',{class:'stack',style:'gap:6px'},h('span',{},'1. How many claims match no policy?'),in1),h('label',{class:'stack',style:'gap:6px'},h('span',{},'2. How many distinct claims are on Restaurant policies?'),in2)),h('div',{class:'hint'},`claims has ${clm.length} rows. policies has ${pol.length}.`)))));render()},
   grade(){const x1=+a1,x2=+a2;return{checks:[
     {label:'Claims with no policy',detail:`Yours ${a1||'none'}, the true count ${truthOrph}.`,pts:x1===truthOrph?50:0,max:50},
@@ -650,20 +726,29 @@ PROJ.push({id:'sim',icon:'sim',title:'Deductible Simulation',exam:'Exam P',kind:
   function runN(m){if(busy)return;busy=true;const target=n+m;const step=Math.max(10,Math.ceil(m/40));strike(NOTE.D5,0,.05);const go=()=>{draw(Math.min(step,target-n));paint();if(n<target)requestAnimationFrame(go);else{busy=false;strike(NOTE.A5,0,.05)}};go()}
   function setup(cv){const dpr=window.devicePixelRatio||1;const w=cv.clientWidth||600,hh=cv.clientHeight||200;cv.width=w*dpr;cv.height=hh*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return{g,w,h:hh}}
   function paint(){const p=n?k/n:0,half=n?1.96*Math.sqrt(p*(1-p)/n):0;estEl.textContent=n?p.toFixed(4):'—';ciEl.textContent=n?`± ${half.toFixed(4)}`:'';nEl.textContent=n0(n);
-   {const{g,w,h:H}=setup(c1);const fg=css('--fg'),mu=css('--mute'),ln=css('--line');g.clearRect(0,0,w,H);g.font='11px system-ui';g.fillStyle=mu;g.strokeStyle=ln;
-    const L=40,R=10,T=10,B=24;const X=v=>L+(Math.min(4.5,Math.log10(Math.max(10,v)))-1)/(4.5-1)*(w-L-R);const Y=v=>T+(1-v)*(H-T-B);
-    [0,.25,.5,.75,1].forEach(v=>{g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke();g.fillText(v.toFixed(2),4,Y(v)+4)});[10,100,1000,10000].forEach(v=>{g.fillText(v>=1000?(v/1000)+'k':String(v),X(v)-8,H-6)});
-    if(path.length){g.fillStyle=css('--soft');g.beginPath();path.forEach(([m,q],i)=>{const hf=1.96*Math.sqrt(q*(1-q)/m);i?g.lineTo(X(m),Y(Math.min(1,q+hf))):g.moveTo(X(m),Y(Math.min(1,q+hf)))});path.slice().reverse().forEach(([m,q])=>{const hf=1.96*Math.sqrt(q*(1-q)/m);g.lineTo(X(m),Y(Math.max(0,q-hf)))});g.closePath();g.fill();
-     g.strokeStyle=fg;g.lineWidth=2;g.beginPath();path.forEach(([m,q],i)=>i?g.lineTo(X(m),Y(q)):g.moveTo(X(m),Y(q)));g.stroke();g.lineWidth=1;const[lm,lq]=path[path.length-1];g.fillStyle=fg;g.beginPath();g.arc(X(lm),Y(lq),4,0,7);g.fill()}}
+   {const{g,w,h:H}=setup(c1);const fg=css('--fg'),mu=css('--mute'),ln=css('--line');g.clearRect(0,0,w,H);g.font='11px system-ui';
+    const av=ans===''?NaN:+ans;const hasA=av>=0&&av<=1;const ctr=n?p:(hasA?av:.5);let lo=Math.min(ctr,hasA?av:ctr)-.06,hi=Math.max(ctr,hasA?av:ctr)+.06;if(hi-lo<.2){const m=(hi+lo)/2;lo=m-.1;hi=m+.1}
+    const L=40,R=10,T=10,B=24;const X=v=>L+(Math.min(4.5,Math.log10(Math.max(10,v)))-1)/(4.5-1)*(w-L-R);const Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+    g.fillStyle=mu;g.strokeStyle=ln;[0,1,2,3,4].forEach(q=>{const v=lo+q*(hi-lo)/4;g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke();g.fillText(v.toFixed(2),4,Y(v)+4)});[10,100,1000,10000].forEach(v=>{g.fillText(v>=1000?(v/1000)+'k':String(v),X(v)-8,H-6)});
+    g.save();g.beginPath();g.rect(L,T,w-L-R,H-T-B);g.clip();
+    if(path.length){g.fillStyle=css('--strong');g.globalAlpha=.55;g.beginPath();path.forEach(([m,q],i)=>{const hf=1.96*Math.sqrt(q*(1-q)/m);i?g.lineTo(X(m),Y(q+hf)):g.moveTo(X(m),Y(q+hf))});path.slice().reverse().forEach(([m,q])=>{const hf=1.96*Math.sqrt(q*(1-q)/m);g.lineTo(X(m),Y(q-hf))});g.closePath();g.fill();g.globalAlpha=1;
+     g.strokeStyle=fg;g.lineWidth=2;g.beginPath();path.forEach(([m,q],i)=>i?g.lineTo(X(m),Y(q)):g.moveTo(X(m),Y(q)));g.stroke();g.lineWidth=1;const[lm,lq]=path[path.length-1];g.fillStyle=fg;g.beginPath();g.arc(X(lm),Y(lq),4,0,7);g.fill()}
+    g.restore();
+    if(hasA){const inside=n&&Math.abs(av-p)<=half;g.strokeStyle=n?(inside?css('--ok'):css('--bad')):fg;g.lineWidth=2;g.setLineDash([7,5]);g.beginPath();g.moveTo(L,Y(av));g.lineTo(w-R,Y(av));g.stroke();g.setLineDash([]);g.lineWidth=1;g.fillStyle=g.strokeStyle;g.fillText('your answer'+(n?(inside?': inside the band':': outside the band'):''),L+6,Y(av)-6)}}
    {const{g,w,h:H}=setup(c2);const fg=css('--fg'),mu=css('--mute');g.clearRect(0,0,w,H);const L=10,R=10,T=10,B=22;const mx=Math.max(1,...bins);const bw=(w-L-R)/30;
     bins.forEach((c,i)=>{const x0=i*top/30;g.fillStyle=x0>=t?fg:css('--l1');const bh=c/mx*(H-T-B);g.fillRect(L+i*bw+1,H-B-bh,bw-2,bh)});
     const tx=L+t/top*(w-L-R);g.strokeStyle=fg;g.setLineDash([4,3]);g.beginPath();g.moveTo(tx,T);g.lineTo(tx,H-B);g.stroke();g.setLineDash([]);g.fillStyle=mu;g.font='11px system-ui';g.fillText('0',L,H-6);g.fillText(n0(t),tx-10,H-6);g.fillText(n0(top),w-R-28,H-6)}
    ctx.status(n?`${n0(n)} payments simulated`:'Run the simulation, then enter the exact value',n>=100&&ans!=='')}
-  return{mount(el){c1=h('canvas',{style:'height:200px','aria-label':'Running estimate with its 95% interval'});c2=h('canvas',{style:'height:150px','aria-label':'Histogram of payments'});estEl=h('div',{class:'big num'},'—');ciEl=h('div',{class:'small mute num'});nEl=h('b',{class:'num'},'0');
+  return{job:'Find the probability exactly. The simulation is your check.',
+   goals:()=>{const p=n?k/n:0,half=n?1.96*Math.sqrt(p*(1-p)/n):1;return[
+    {label:'Simulate 1,000 payments',done:n>=1000,tip:'Press +1,000 and watch the estimate settle.',focus:'#sim-1000'},
+    {label:'Enter your exact answer',done:ans!=='',tip:'Work it out from the exponential distribution and type it in. It shows on the chart as a dashed line.',focus:'#sim-exact'},
+    {label:'Tighten the band to ±0.01',done:half<=.01,tip:'Press +10,000. If your line turns red, it is outside the band: think again about "given that a payment is made".',focus:'#sim-10000'}]},
+   mount(el){c1=h('canvas',{style:'height:200px','aria-label':'Running estimate with its 95% interval'});c2=h('canvas',{style:'height:150px','aria-label':'Histogram of payments'});estEl=h('div',{class:'big num'},'—');ciEl=h('div',{class:'small mute num'});nEl=h('b',{class:'num'},'0');
    const inp=h('input',{type:'number',step:'0.0001',id:'sim-exact',placeholder:'0.0000','aria-label':'Exact probability',oninput:e=>{ans=e.target.value;paint()}});
-   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('div',{class:'card'},h('p',{},`Exponential losses, mean ${n0(th)}. Deductible ${n0(d)}. Given a payment, P(payment > ${n0(t)})?`)),h('div',{class:'row'},h('button',{class:'btn',onclick:()=>runN(100)},'+100'),h('button',{class:'btn',onclick:()=>runN(1000)},'+1,000'),h('button',{class:'btn',onclick:()=>runN(10000)},'+10,000'),h('span',{class:'small mute'},'payments: ',nEl)),
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('div',{class:'card'},h('p',{},`Exponential losses, mean ${n0(th)}. Deductible ${n0(d)}. Given a payment, P(payment > ${n0(t)})?`)),h('div',{class:'row'},h('button',{class:'btn',onclick:()=>runN(100)},'+100'),h('button',{class:'btn',id:'sim-1000',onclick:()=>runN(1000)},'+1,000'),h('button',{class:'btn',id:'sim-10000',onclick:()=>runN(10000)},'+10,000'),h('span',{class:'small mute'},'payments: ',nEl)),
     h('div',{class:'chart'},h('div',{class:'label',style:'margin-bottom:6px'},'Estimate as payments add up'),c1),h('div',{class:'chart'},h('div',{class:'label',style:'margin-bottom:6px'},'Payments, with the ',n0(t),' line'),c2)),
-    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Simulated'),estEl,ciEl),h('div',{class:'card stack'},h('span',{class:'label'},'Your exact answer'),inp,h('p',{class:'small mute'},'Work it out from the distribution. The simulation is there to check you.'))))));
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Simulated'),estEl,ciEl),h('div',{class:'card stack'},h('span',{class:'label'},'Your exact answer'),inp,h('p',{class:'small mute'},'Your answer is drawn on the chart: green inside the simulated band, red outside it.'))))));
    requestAnimationFrame(paint);window.addEventListener('resize',this._rs=()=>paint())},
   destroy(){window.removeEventListener('resize',this._rs)},
   grade(){const x=+ans,p=n?k/n:0,half=n?1.96*Math.sqrt(p*(1-p)/n):1;
@@ -680,7 +765,7 @@ PROJ.push({id:'calc',icon:'calc',title:'Car Loan Payment',exam:'Exam FM',kind:'E
  pitch:'Find a loan payment on a financial calculator that someone used before you.',
  make(ctx){const r=ctx.rng;const P=15000+500*Math.floor(r()*50);const rate=pick(r,[4.5,4.8,5.4,6,6.6,7.2]);const y=pick(r,[3,4,5,6]);const i=rate/1200,N=12*y;const truth=P*i/(1-(1+i)**-N);
   this._memo={from:'Credit Union desk',to:'Candidate',subject:'What is the monthly payment?',body:[`A member borrows $${n0(P)} at ${rate}% a year, compounded monthly, repaid by level monthly payments over ${y} years.`,'Find the payment on the calculator. Someone used it before you.']};
-  let disp='0',acc=null,op=null,fresh=true,cpt=false,lbl='';const regs={N:36,'I/Y':0.5,PV:0,PMT:0,FV:1000};const log=[];let lastCpt=null;
+  let disp='0',acc=null,op=null,fresh=true,cpt=false,lbl='';const regs={N:36,'I/Y':0.5,PV:0,PMT:0,FV:1000};const log=[];let lastCpt=null;const userSet=new Set();
   const val=()=>+disp||0;const setD=v=>{disp=Number.isFinite(v)?String(+v.toPrecision(10)):'Error';fresh=true};
   function tvm(k){const n=regs.N,ir=regs['I/Y']/100,pv=regs.PV,pmt=regs.PMT,fv=regs.FV;const v=q=>(1+q)**-n;const an=q=>q===0?n:(1-v(q))/q;
    if(k==='PMT')return -(pv+fv*v(ir))/an(ir);if(k==='PV')return -(pmt*an(ir)+fv*v(ir));if(k==='FV')return -(pv+pmt*an(ir))/v(ir);
@@ -695,16 +780,23 @@ PROJ.push({id:'calc',icon:'calc',title:'Car Loan Payment',exam:'Exam FM',kind:'E
    else if(['+','−','×','÷'].includes(k)){if(op&&!fresh)setD(arith(acc,val(),op));acc=val();op=k;fresh=true;lbl=k}
    else if(k==='='){if(op){setD(arith(acc,val(),op));op=null}lbl=''}
    else if(k==='CPT'){cpt=true;lbl='CPT'}
-   else if(k==='CLR TVM'){T.forEach(x=>regs[x]=0);lbl='TVM cleared';cpt=false;disp='0';fresh=true}
-   else if(T.includes(k)){if(cpt){const v=tvm(k);regs[k]=v;setD(v);lbl=k+' =';cpt=false;lastCpt={k,v,regs:{...regs}};strike(NOTE.G5,0,.07)}else{if(op&&!fresh){setD(arith(acc,val(),op));op=null}regs[k]=val();lbl=k+' stored';fresh=true}}
+   else if(k==='CLR TVM'){T.forEach(x=>regs[x]=0);userSet.clear();lbl='TVM cleared';cpt=false;disp='0';fresh=true}
+   else if(T.includes(k)){if(cpt){const v=tvm(k);regs[k]=v;setD(v);lbl=k+' =';cpt=false;lastCpt={k,v,regs:{...regs}};strike(NOTE.G5,0,.07)}else{if(op&&!fresh){setD(arith(acc,val(),op));op=null}regs[k]=val();userSet.add(k);lbl=k+' stored';fresh=true}}
    paint()}
   let scrEl,lblEl,regEl,logEl;
   function paint(){scrEl.textContent=isNaN(+disp)?disp:Number(disp).toLocaleString('en-US',{maximumFractionDigits:8});lblEl.textContent=lbl;
-   regEl.replaceChildren(...['N','I/Y','PV','PMT','FV'].map(k=>h('div',{},k,h('b',{},Math.abs(regs[k])>=1000?n0(regs[k]):String(+(+regs[k]).toFixed(5))))));
+   regEl.replaceChildren(...['N','I/Y','PV','PMT','FV'].map(k=>h('div',{class:userSet.has(k)?'set':''},k,h('b',{},Math.abs(regs[k])>=1000?n0(regs[k]):String(+(+regs[k]).toFixed(5))))));
    logEl.replaceChildren(...(log.length?log.map(k=>h('span',{},k)):[h('span',{class:'mute',style:'border:0'},'No keys pressed yet')]));
    ctx.status(lastCpt&&lastCpt.k==='PMT'?`PMT = ${nd(lastCpt.v,2)} · ${log.length} keys`:`${log.length} keys · compute the payment with CPT, then PMT`,!!(lastCpt&&lastCpt.k==='PMT'))}
   const KEYS=[['N','tvm'],['I/Y','tvm'],['PV','tvm'],['PMT','tvm'],['FV','tvm'],['CPT','fn'],['CLR TVM','fn'],['CE','fn'],['←','fn'],['÷',''],['7',''],['8',''],['9',''],['±','fn'],['×',''],['4',''],['5',''],['6',''],['.',''],['−',''],['1',''],['2',''],['3',''],['0',''],['+',''],['=','eq']];
-  return{mount(el){scrEl=h('div',{class:'val'},'0');lblEl=h('div',{class:'lbl'});regEl=h('div',{class:'regs'});logEl=h('div',{class:'keylog'});
+  return{job:'Compute the monthly payment. Mind what the last user left behind.',
+   goals:()=>{const K=x=>`.key[aria-label="${x}"]`;return[
+    {label:'Clear the leftovers',done:regs.FV===0,tip:'FV still holds 1,000 from the last user. Press CLR TVM.',focus:K('CLR TVM')},
+    {label:'Store N',done:userSet.has('N'),tip:`N is the number of payments: ${y} years × 12. Type it, then press N.`,focus:fresh?null:K('N')},
+    {label:'Store I/Y',done:userSet.has('I/Y'),tip:`I/Y is the rate per month. Type ${rate} ÷ 12 =, then press I/Y.`,focus:fresh&&!op&&lbl===''&&disp!=='0'?K('I/Y'):null},
+    {label:'Store PV',done:userSet.has('PV'),tip:'Type the amount borrowed, then press PV.',focus:fresh?null:K('PV')},
+    {label:'Compute PMT',done:!!(lastCpt&&lastCpt.k==='PMT'),tip:'Press CPT, then PMT.',focus:cpt?K('PMT'):K('CPT')}]},
+   mount(el){scrEl=h('div',{class:'val'},'0');lblEl=h('div',{class:'lbl'});regEl=h('div',{class:'regs'});logEl=h('div',{class:'keylog'});
    const keys=h('div',{class:'keys'},KEYS.map(([k,c])=>h('button',{class:'key '+c,onclick:()=>press(k),'aria-label':k==='−'?'minus':k==='±'?'change sign':k==='←'?'backspace':k},k)));
    document.addEventListener('keydown',this._k=e=>{if(document.querySelector('.overlay')||(document.activeElement&&document.activeElement.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' ')))return;const m={'*':'×','/':'÷','-':'−','+':'+','Enter':'=','=':'=','Backspace':'←','.':'.'};if(/^[0-9]$/.test(e.key))press(e.key);else if(m[e.key]){e.preventDefault();press(m[e.key])}});
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'align-items:center'},h('div',{class:'calc'},h('div',{class:'screen'},lblEl,scrEl),keys,regEl)),
@@ -726,7 +818,8 @@ PROJ[8].how=['Store each value: type it, then press its register key.','Press CP
 /* ───────── Shared frame ───────── */
 function tween(el,from,to,fmt,ms=420){if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=fmt(to);return}const t0=performance.now();const step=now=>{const p=Math.min(1,(now-t0)/ms);const e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
 let cur=null;
-function teardown(){if(!cur)return;clearInterval(cur.tick);cur.inst.destroy&&cur.inst.destroy();cur=null;document.querySelectorAll('.overlay').forEach(o=>o.remove())}
+let frame=null;
+function teardown(){frame=null;if(!cur)return;clearInterval(cur.tick);cur.inst.destroy&&cur.inst.destroy();cur=null;document.querySelectorAll('.overlay').forEach(o=>o.remove())}
 
 function desk(){teardown();document.title='Project Desk';const v=$('#view');v.replaceChildren();window.scrollTo(0,0);
  const lvl=levelOf(save.xp),into=save.xp%300;const squares=Object.values(save.best).reduce((s,b)=>s+starsOf(b),0);
@@ -735,37 +828,50 @@ function desk(){teardown();document.title='Project Desk';const v=$('#view');v.re
  v.append(h('div',{class:'wrap'},
   h('header',{class:'desk-head'},h('div',{class:'stack',style:'gap:8px'},h('span',{class:'label'},'Actuarial Notes · Projects preview'),h('h1',{},'Project Desk'),h('p',{class:'mute',style:'max-width:60ch'},'Nine short projects, one for each way of working: a reserving bench, an exam-day sheet, a notebook, a chain of calculators, an audit, an inbox, SQL, a simulator and a calculator. Each takes a few minutes and ends in a graded result.')),
    h('div',{class:'stats'},h('div',{class:'stat'},h('div',{class:'label'},'Level'),h('div',{class:'v'},String(lvl)),h('div',{class:'xpbar'},bar),h('div',{class:'small mute num'},into+' / 300 XP')),h('div',{class:'stat'},h('div',{class:'label'},'Gems'),h('div',{class:'v num'},String(save.gems))),h('div',{class:'stat'},h('div',{class:'label'},'Squares'),h('div',{class:'v num'},squares+' / 27')),soundBtn)),
-  h('div',{class:'loop',role:'list'},[['1. Brief','A memo from someone who needs an answer'],['2. Work','In the workspace the project is built for'],['3. Submit','When the deliverable is ready'],['4. Results','Graded against the truth the data was drawn from']].map(([b,s])=>h('div',{role:'listitem'},h('b',{},b),h('span',{},s)))),
-  h('div',{class:'grid'},PROJ.map(p=>{const best=save.best[p.id];const st=best!=null?starsOf(best):0;return h('button',{class:'card pcard',onclick:()=>{location.hash=p.id}},
+  h('div',{class:'loop',role:'list'},[['1. Brief','A memo, and the job in one line'],['2. Work','Steps tick off as you go, and the next move pulses'],['3. Submit','When every step is done'],['4. Results','Graded against the truth, with what to fix']].map(([b,s])=>h('div',{role:'listitem'},h('b',{},b),h('span',{},s)))),
+  h('div',{class:'grid'},PROJ.map(p=>{const firstNew=PROJ.find(x=>save.best[x.id]==null);const best=save.best[p.id];const st=best!=null?starsOf(best):0;return h('button',{class:'card pcard',onclick:()=>{location.hash=p.id}},
    h('div',{class:'row',style:'align-items:flex-start'},h('div',{class:'tile'},svg(ICON[p.icon])),h('div',{class:'grow'},h('h3',{},p.title),h('div',{class:'small mute'},p.env))),
    h('p',{class:'small'},p.pitch),
-   h('div',{class:'meta'},h('span',{class:'tag'},p.exam),h('span',{class:'tag'},p.kind),h('span',{class:'tag'},'About '+p.mins+' min')),
+   h('div',{class:'meta'},p===firstNew?h('span',{class:'tag solid'},'Start here'):null,h('span',{class:'tag'},p.exam),h('span',{class:'tag'},p.kind),h('span',{class:'tag'},'About '+p.mins+' min')),
    h('div',{class:'best'},[0,1,2].map(k=>h('span',{class:'sq'+(k<st?' on':'')})),h('span',{},best!=null?'Best '+best:'Not tried yet')))})),
   h('p',{class:'small mute',style:'padding-bottom:32px'},'Every case is invented and its data drawn from a model the grader knows. Nothing here calls an AI model. Progress is kept in this browser only.')));
  requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=(into/300*100)+'%'))}
 
+function paintGoals(){const f=frame;if(!f||!f.inst)return;const gs=f.inst.goals?f.inst.goals():[];const doneN=gs.filter(g=>g.done).length;const nx=gs.find(g=>!g.done);
+ const sig=gs.map(g=>g.label+(g.done?1:0)).join('|')+(nx?nx.tip:'');
+ if(sig!==f.sig){f.sig=sig;const was=f.was||[];
+  f.goalsEl.replaceChildren(...gs.map((g,i)=>h('span',{class:'goal'+(g.done?' done':'')+(g===nx?' next':'')+(g.done&&f.started&&!was[i]?' pop':'')},h('i',{},g.done?'✓':String(i+1)),g.label)));
+  f.tipEl.replaceChildren(...(nx?[h('b',{},'Next'),nx.tip]:[h('b',{},'Ready'),'Every step is done. Submit when you are happy with it.']));
+  if(f.started&&gs.some((g,i)=>g.done&&!was[i]))strike(NOTE.A5,0,.06);f.was=gs.map(g=>g.done)}
+ let target=null;if(f.started&&!document.querySelector('.overlay')){target=nx?(nx.focus?document.querySelector(nx.focus):null):f.submitBtn;if(target&&target.disabled)target=null}
+ document.querySelectorAll('.pulse').forEach(e=>{if(e!==target)e.classList.remove('pulse')});if(target&&!target.classList.contains('pulse'))target.classList.add('pulse');
+ f.statusEl.replaceChildren(h('b',{style:'color:var(--fg)'},nx?`Step ${doneN+1} of ${gs.length}`:'Ready to submit'),' · '+f.t)}
+
 function openProject(id,seed=newSeed(),withBrief=true){teardown();const def=PROJ.find(p=>p.id===id);if(!def)return desk();document.title=def.title+' · Project Desk';const v=$('#view');v.replaceChildren();window.scrollTo(0,0);
  const statusEl=h('span',{class:'status'});const submitBtn=h('button',{class:'btn main',disabled:true,onclick:()=>finish()},'Submit');const timerEl=h('span',{class:'timer mono'},'0:00');
- const ctx={seed,rng:rngOf(seed),timerEl,status(t,ready){statusEl.textContent=t;submitBtn.disabled=!ready}};
- const inst=def.make.call(def,ctx);
+ const goalsEl=h('div',{class:'goals'}),tipEl=h('div',{class:'nexttip'});
+ frame={statusEl,submitBtn,goalsEl,tipEl,t:'',started:false,inst:null};
+ const ctx={seed,rng:rngOf(seed),timerEl,status(t,ready){if(!frame)return;frame.t=t;submitBtn.disabled=!ready;paintGoals()}};
+ const inst=def.make.call(def,ctx);frame.inst=inst;
  const top=h('div',{class:'ptop'},h('div',{class:'wrap'},h('button',{class:'btn sm',onclick:()=>{location.hash='desk'},'aria-label':'Back to the desk'},'← Desk'),h('div',{class:'grow',style:'min-width:0'},h('div',{class:'title'},def.title),h('div',{class:'small mute sub'},def.exam+' · '+def.env+' · Case '+seed)),timerEl,h('button',{class:'btn sm',onclick:()=>brief(def,seed,null)},'Brief')));
+ const goalbar=h('div',{class:'goalbar'},h('div',{class:'wrap'},h('div',{class:'job'},inst.job),goalsEl,tipEl));
  const body=h('div',{class:'work'});const foot=h('div',{class:'foot'},h('div',{class:'wrap'},statusEl,submitBtn));
- v.append(top,body,foot);inst.mount(body);
+ v.append(top,goalbar,body,foot);inst.mount(body);
  cur={def,inst,seed,t0:Date.now(),started:false};
  cur.tick=setInterval(()=>{if(cur&&cur.started&&!inst.ownClock)timerEl.textContent=mmss(Date.now()-cur.t0)},500);
- const go=()=>{if(!cur)return;cur.started=true;cur.t0=Date.now();inst.start&&inst.start()};
+ const go=()=>{if(!cur)return;cur.started=true;frame.started=true;cur.t0=Date.now();inst.start&&inst.start();paintGoals()};
  if(withBrief)brief(def,seed,go);else go()}
 
-function brief(def,seed,onStart){const first=!!onStart;
- const close=()=>{ov.remove();if(onStart)onStart();strike(NOTE.C5,0,.06)};
+function brief(def,seed,onStart){const first=!!onStart;const inst=frame.inst;
+ const close=()=>{ov.remove();if(onStart)onStart();else paintGoals();strike(NOTE.C5,0,.06)};
  const ov=h('div',{class:'overlay',role:'dialog','aria-modal':'true','aria-label':'Brief',onclick:e=>{if(e.target===ov&&!first)close()}},
   h('div',{class:'panel stack',style:'gap:16px'},
    h('div',{class:'row'},h('span',{class:'label grow'},def.exam+' · '+def.kind+' · Case '+seed),!first?h('button',{class:'btn sm',onclick:close},'Close'):null),
    h('h2',{style:'font-size:24px'},def.title),
    h('div',{class:'memo'},h('dl',{},h('dt',{},'From'),h('dd',{},def.memo.from),h('dt',{},'To'),h('dd',{},def.memo.to),h('dt',{},'Subject'),h('dd',{},def.memo.subject)),def.memo.body.map(p=>h('p',{},p))),
-   h('div',{class:'stack',style:'gap:10px'},h('span',{class:'label'},'How to play'),h('ol',{class:'howto'},def.how.map(x=>h('li',{},h('span',{},x))))),
+   h('div',{class:'stack',style:'gap:10px'},h('span',{class:'label'},'Your job'),h('p',{class:'job'},inst.job),h('ol',{class:'howto'},inst.goals().map(g=>h('li',{},h('span',{},g.label)))),h('p',{class:'small mute'},'The steps stay on screen and tick off as you go. The next thing to touch pulses.')),
    h('button',{class:'btn main',style:'height:48px',onclick:close},first?'Start':'Back to work')));
- document.body.append(ov);ov.querySelector('.btn.main').focus()}
+ document.body.append(ov);paintGoals();ov.querySelector('.btn.main').focus()}
 
 function finish(){if(!cur)return;const{def,inst,seed}=cur;inst.stop&&inst.stop();const g=inst.grade();const pts=g.checks.reduce((s,c)=>s+c.pts,0),max=g.checks.reduce((s,c)=>s+c.max,0);const score=Math.round(100*pts/max);const st=starsOf(score);
  const prev=save.best[def.id];const prevSt=prev!=null?starsOf(prev):0;const gems=Math.max(0,st-prevSt)*10;const oldLvl=levelOf(save.xp);save.xp+=score;save.gems+=gems;if(prev==null||score>prev)save.best[def.id]=score;persist();
@@ -775,8 +881,8 @@ function finish(){if(!cur)return;const{def,inst,seed}=cur;inst.stop&&inst.stop()
   h('span',{class:'label'},def.title+' · Case '+seed+' · '+(inst.ownClock?'week done':time)),
   h('div',{class:'row',style:'align-items:flex-end;gap:20px'},h('div',{},scoreEl,h('div',{class:'small mute'},'out of 100')),h('div',{class:'stack',style:'gap:8px'},h('div',{class:'squares'},sqs),h('div',{class:'row',style:'gap:6px'},h('span',{class:'gain'},'+'+score+' XP'),gems?h('span',{class:'gain'},'+'+gems+' gems'):null,levelOf(save.xp)>oldLvl?h('span',{class:'gain'},'Level '+levelOf(save.xp)):null,prev!=null&&score>prev?h('span',{class:'gain'},'New best'):null))),
   h('div',{class:'checks'},g.checks.map((c,i)=>{const s=c.pts===c.max?'ok':c.pts===0?'bad':'part';return h('div',{class:'check',style:`animation-delay:${200+i*110}ms`},h('span',{class:'dot '+s}),h('div',{style:'min-width:0'},h('b',{},c.label),h('div',{class:'small mute'},c.detail)),h('span',{class:'pts'},c.pts+'/'+c.max))})),
-  h('div',{class:'stack',style:'gap:10px'},h('span',{class:'label'},'Examiner\'s notes'),h('div',{class:'notes'},g.notes.map(n=>h('p',{class:'note'},n)))),
-  h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{ov.remove();openProject(def.id,newSeed(),false)}},'New data'),h('button',{class:'btn',onclick:()=>{location.hash='desk'}},'Desk'),h('span',{class:'grow'}),h('button',{class:'btn main',onclick:()=>{ov.remove();location.hash=next.id}},'Next: '+next.title))));
+  h('div',{class:'stack',style:'gap:10px'},h('span',{class:'label'},st<3?'Examiner\'s notes: what to fix for three squares':'Examiner\'s notes'),h('div',{class:'notes'},g.notes.map(n=>h('p',{class:'note'},n)))),
+  h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{location.hash='desk'}},'Desk'),h('button',{class:'btn',onclick:()=>{ov.remove();openProject(def.id,newSeed(),false)}},'New data'),h('span',{class:'grow'}),st<3?h('button',{class:'btn',onclick:()=>{ov.remove();location.hash=next.id}},'Next project'):null,st<3?h('button',{class:'btn main',onclick:()=>{ov.remove();openProject(def.id,seed,false)}},'Same case again'):h('button',{class:'btn main',onclick:()=>{ov.remove();location.hash=next.id}},'Next: '+next.title))));
  document.body.append(ov);
  tween(scoreEl,0,score,v=>String(Math.round(v)),900);
  const notes=[NOTE.C5,NOTE.E5,NOTE.G5];setTimeout(()=>{sqs.forEach((q,k)=>setTimeout(()=>{if(k<st){q.classList.add('on');strike(notes[k],0,.1)}},k*260))},700);

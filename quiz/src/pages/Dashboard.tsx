@@ -14,10 +14,9 @@ import { ChevronRight, Loader2 } from 'lucide-react'
 import { ActiveExamCardEmpty, ActiveExamCardLoading } from '@/components/ActiveExamCard'
 import { PlaceTopRow } from '@/components/nav/Places'
 import { useQuests } from '@/hooks/useQuests'
-import { StudyPlanConfigModal } from '@/components/StudyPlanConfigModal'
 import { DayNoteCard, SessionCard } from '@/components/today/SessionCard'
 import { SessionLengthSheet } from '@/components/today/SessionLengthSheet'
-import { PlanRefreshSheet, PlanSheet } from '@/components/today/PlanSheet'
+import { PlanRefreshSheet, PlanSheet, PlanStepSheet, type PlanStep } from '@/components/today/PlanSheet'
 import { VacationSheet } from '@/components/today/VacationSheet'
 import { VacationTodayCard } from '@/components/today/VacationTodayCard'
 import { SyllabusOverlay, SyllabusPanel, type SyllabusObjective } from '@/components/today/SyllabusPanel'
@@ -32,7 +31,6 @@ import {
 import { GROUND, OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useExamProgress } from '@/contexts/examProgress'
-import { LOCALIZED_EXAMS } from '@/data/examSittings'
 import { EXAM_ID_TO_TRACK_NAME } from '@/data/tracks'
 import { useAccuracyTrend } from '@/hooks/useAccuracyTrend'
 import { winConcept } from '@/lib/analyticsInsights'
@@ -119,7 +117,9 @@ export default function Dashboard() {
   const [analyticsAsked, setAnalyticsAsked] = useState(
     () => new URLSearchParams(location.search).get('show') === 'analytics',
   )
-  const [planConfigStep, setPlanConfigStep] = useState<number | null>(null)
+  // A plan setting being changed, and whether Your plan opened it (Back returns there).
+  const [planStep, setPlanStep] = useState<{ step: PlanStep; fromSheet: boolean } | null>(null)
+  const [planStepError, setPlanStepError] = useState<string | null>(null)
   /** The plan sheet, or the Study vacation sheet opened from it. */
   const [planPanel, setPlanPanel] = useState<'plan' | 'vacation' | 'refresh' | null>(null)
   // The plan on screen when Refresh was pressed: the forming plays once a newer one arrives.
@@ -355,9 +355,22 @@ export default function Dashboard() {
   const examDay = targetDate ? new Date(`${targetDate}T00:00:00`) : null
   const dateLabel = examDay ? examDay.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : null
   const shortDate = examDay ? examDay.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null
-  const examDateStep: 1 | 2 = activeKey && (LOCALIZED_EXAMS[activeKey]?.length ?? 0) > 0 ? 2 : 1
-  // The plan sheet's rows open the plan's setup at their step, the sheet closing behind it.
-  const openPlanStep = (step: number) => { setPlanPanel(null); setPlanConfigStep(step) }
+  // The plan sheet's rows open their step, the sheet closing behind it. Ready by
+  // with no exam date asks the date first.
+  const openPlanStep = (step: PlanStep, fromSheet = true) => {
+    setPlanPanel(null)
+    setPlanStepError(null)
+    setPlanStep({ step: step === 'ready' && !targetDate ? 'date' : step, fromSheet })
+  }
+  // A setting saved: the plan is built again and, for a paid plan, plays forming.
+  const rebuildPlan = () => {
+    setPlanStep(null)
+    regeneratePlan()
+    if (plan) {
+      setRefreshedFrom(computedPlan)
+      setPlanPanel('refresh')
+    }
+  }
 
   // ── Study vacation: the days a paid plan keeps free ───────────────────────
   // Only days before the exam: a day off after it means nothing to the plan.
@@ -536,7 +549,7 @@ export default function Dashboard() {
             <div className="flex items-start gap-10">
               <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{podcast}</div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
-                <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
+                <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
                 <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} />
                 <div className="border-t border-border pt-7">
                   <SyllabusPanel
@@ -587,7 +600,7 @@ export default function Dashboard() {
           ) : (
             // Phone: everything down to Start on the first screen.
             <>
-              <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
+              <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} className={cn('-mx-0.5 pt-4', dim)} />
               <div className="pt-4">{sessionCard}{podcast}</div>
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
@@ -643,17 +656,28 @@ export default function Dashboard() {
         onClose={() => setLengthOpen(false)}
       />
     )}
-    {planConfigStep !== null && activeSyllabus && (
-      <StudyPlanConfigModal
-        config={planConfig}
+    {planStep && activeSyllabus && activeKey && (
+      <PlanStepSheet
+        step={planStep.step}
+        exam={{ examId: activeSyllabus.examId, key: activeKey, name: activeSyllabus.examLabel }}
         examDate={targetDate}
-        examLabel={activeSyllabus.examLabel}
-        examId={activeKey ?? undefined}
-        initialStep={planConfigStep}
-        isPro={isPro}
-        onSave={next => { updatePlanConfig(next); regeneratePlan() }}
-        onExamDateChange={date => { if (activeKey) updateTargetDate(activeKey, date) }}
-        onClose={() => setPlanConfigStep(null)}
+        config={planConfig}
+        error={planStepError}
+        onBack={planStep.fromSheet ? () => { setPlanStep(null); setPlanPanel('plan') } : undefined}
+        onClose={() => setPlanStep(null)}
+        onExamDate={async date => {
+          if (!await updateTargetDate(activeKey, date)) {
+            setPlanStepError("The date wasn't saved. Check your connection and try again.")
+            return
+          }
+          // A ready date on or after the new exam date no longer means anything.
+          if (planConfig.targetReadyDate && (!date || planConfig.targetReadyDate >= date)) {
+            updatePlanConfig({ targetReadyDate: null })
+          }
+          rebuildPlan()
+        }}
+        onReadyDate={date => { updatePlanConfig({ targetReadyDate: date }); rebuildPlan() }}
+        onOrder={order => { updatePlanConfig({ targetStrengthLevel: order }); rebuildPlan() }}
       />
     )}
     {planPanel === 'plan' && activeSyllabus && (
@@ -662,9 +686,9 @@ export default function Dashboard() {
         config={planConfig}
         examDate={targetDate}
         today={today}
-        onExamDate={() => openPlanStep(examDateStep)}
-        onReadyDate={() => openPlanStep(examDateStep + 1)}
-        onOrder={() => openPlanStep(examDateStep + 2)}
+        onExamDate={() => openPlanStep('date')}
+        onReadyDate={() => openPlanStep('ready')}
+        onOrder={() => openPlanStep('order')}
         onVacation={() => setPlanPanel('vacation')}
         onRefresh={() => { setRefreshedFrom(computedPlan); regeneratePlan(); setPlanPanel('refresh') }}
         onClose={() => setPlanPanel(null)}

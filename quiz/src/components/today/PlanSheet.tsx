@@ -1,7 +1,7 @@
 // "Your plan" (docs/study-plan-generation.md, "Changing the plan"): every
 // setting a paid plan is built from, each on its row, opened from Today's
-// Edit plan. The exam date, ready date and order open the plan's own setup at
-// that step; Study vacation opens its sheet; Refresh builds today's plan again
+// Edit plan. The exam date, ready date and order each open the step of Add an
+// exam that asks it (PlanStepSheet below); Study vacation opens its sheet; Refresh builds today's plan again
 // from the reader's levels as they are now, with the same settings, and Today
 // plays the plan forming in the sheet's place (PlanRefreshSheet below).
 
@@ -12,8 +12,9 @@ import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Row } from '@/components/you/rows'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { PlanForming } from '@/components/switcher/PlanForming'
+import { ExamDateStep, ReadyDateStep, StrategyStep, type ExamChoice } from '@/components/switcher/AddExamFlow'
 import { RestAdvice } from '@/components/today/RestAdvice'
-import type { StudyPlan, StudyPlanConfig } from '@/lib/studyPlan'
+import type { StudyPlan, StudyPlanConfig, TargetStrengthLevel } from '@/lib/studyPlan'
 import { nextVacationDay, vacationSummary, vacationTester } from '@/lib/studyVacation'
 import { cn } from '@/lib/utils'
 
@@ -127,6 +128,64 @@ export function PlanRefreshSheet({
       {plan
         ? <PlanForming plan={plan} examDate={examDate} examKey={examKey} examName={examName} onDone={onDone} />
         : <div className="flex min-h-[320px] flex-1" data-testid="plan-forming" aria-busy="true" />}
+    </Popup>
+  )
+}
+
+export type PlanStep = 'date' | 'ready' | 'order'
+
+/**
+ * One setting of the plan, asked the way Add an exam asks it: the exam date,
+ * the ready date or the order. Saving hands the answer up; Back (when the
+ * sheet was opened from Your plan) returns there.
+ */
+export function PlanStepSheet({
+  step, exam, examDate, config, error, onBack, onClose, onExamDate, onReadyDate, onOrder,
+}: {
+  step: PlanStep
+  exam: ExamChoice
+  examDate: string | null
+  config: StudyPlanConfig
+  error?: string | null
+  onBack?: () => void
+  onClose: () => void
+  onExamDate: (date: string | null) => void | Promise<void>
+  onReadyDate: (date: string) => void
+  onOrder: (order: TargetStrengthLevel) => void
+}) {
+  const label = step === 'date' ? 'When is your exam?' : step === 'ready' ? 'When do you want to be ready?' : 'How do you want to study?'
+  return (
+    <Popup onClose={onClose} label={`${label} ${exam.name}`}>
+      {step === 'ready' && examDate ? (
+        <ReadyDateStep
+          exam={exam}
+          examDate={examDate}
+          initial={config.targetReadyDate}
+          confirmLabel="Save"
+          onBack={onBack}
+          onClose={onClose}
+          onConfirm={onReadyDate}
+        />
+      ) : step === 'order' ? (
+        <StrategyStep
+          exam={exam}
+          initial={config.targetStrengthLevel}
+          confirmLabel="Save"
+          onBack={onBack}
+          onClose={onClose}
+          onConfirm={onOrder}
+        />
+      ) : (
+        <ExamDateStep
+          exam={exam}
+          mode="edit"
+          current={examDate}
+          error={error}
+          onBack={onBack}
+          onClose={onClose}
+          onConfirm={onExamDate}
+        />
+      )}
     </Popup>
   )
 }

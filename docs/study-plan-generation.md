@@ -30,13 +30,17 @@ A paid plan is changed from Today's **Edit plan** button, beside the exam date. 
 
 | Row | What it opens |
 |---|---|
-| **Exam date** | The plan's setup (`StudyPlanConfigModal`) at its exam date step |
-| **Ready by** | The setup at its ready date step |
-| **Order** | The setup at its strategy step |
+| **Exam date** | *When is your exam?*, Add an exam's date step (`ExamDateStep`) |
+| **Ready by** | *When do you want to be ready?* (`ReadyDateStep`; the date step first when no date is set) |
+| **Order** | *How do you want to study?* (`StrategyStep`) |
 | **Study vacation** | The Study vacation sheet (below) |
 
-Below the rows, **Refresh plan** builds the plan again with the same settings, from the
-reader's levels as they are now (`regenerate` in `hooks/useStudyPlan.ts`: every cache skipped).
+Each is drawn by `PlanStepSheet` (`components/today/PlanSheet.tsx`), the steps of
+`components/switcher/AddExamFlow.tsx` with a Save button; Back returns to Your plan. Today's
+exam-date button opens the same date step. Below the rows, **Refresh plan** builds the plan
+again with the same settings, from the reader's levels as they are now (`regenerate` in
+`hooks/useStudyPlan.ts`: every cache skipped). Refreshing, or saving any setting, then plays
+the rebuilt plan forming (`PlanRefreshSheet`, the `PlanForming` screen Add an exam ends on).
 Concepts already levelled up today stay at the top of today's list, as on any rebuild.
 
 When the next 14 days hold no day off (`REST_NUDGE_DAYS`), the sheet says so under the rows.
@@ -411,58 +415,3 @@ The plan carries an internal version number. When the generation logic changes i
 
 The study plan reads mastery state but does not write it. Mastery advances only when you answer questions correctly in a quiz session. The plan's job is to decide **when** to schedule each concept; the [concept learning progression](concept-learning-progression.md) decides **how far along** you are.
 
-## Locking In a Plan: the Schedule-Forming Playback
-
-Saving the study-plan configuration ("Lock in plan" in `StudyPlanConfigModal`) doesn't just
-close the modal — the Dashboard's **Study Schedule card** then rewinds through the new
-schedule. A highlight sweeps across the timeline from exam day back to today while the day
-panel underneath shows each day it passes and the concepts that day's plan schedules, landing
-on today with a line reporting what was built ("Schedule locked in — *N* concepts across *M*
-study days"). The animation is the real card doing real work: the same timeline, the same day
-panel, the same "Planned for this day" list a user gets by tapping a future day.
-
-**How the pieces fit**
-
-- `StudyPlanConfigModal` emits `PLAN_LOCKED_EVENT` (`lib/planForming.ts`) on save and closes.
-  The modal is opened from four places and none of them own the Study Schedule card, so the
-  two are joined by an event rather than by threading a callback through every caller.
-- `ReadinessCard` (which owns the card) listens for it, scrolls the card into view, waits a
-  beat for the plan to regenerate, and starts the sweep. It renders the day the sweep is on
-  rather than mirroring it into `selectedDay`, so the timeline and the panel can never
-  disagree by a frame and the sweep doesn't fire a level-up query for every day it passes.
-- `hooks/useSchedulePlayback.ts` owns only the day cursor: which day the card is showing,
-  whether the sweep has landed, and the summary to report. Under `prefers-reduced-motion` it
-  skips the rewind and lands on today immediately.
-- `ExamHeatmap` takes `playbackDay` and lights that day's cell in place. Every day between
-  today and the exam is already on screen — the timeline is the card's only view — so nothing
-  has to scroll for the sweep to be visible: the lit cell is ringed, glowing and slightly
-  enlarged, and the day the sweep just left fades out behind it, which is what makes the
-  highlight read as moving along the schedule. `playbackStepMs` is published to the cells as
-  the `--playback-step` CSS variable so the flare finishes inside the day it belongs to.
-
-**The view-model** is `lib/planForming.ts` (pure, tested):
-
-- `buildPlanFormingDays` inverts `plan.assignments` into one entry per calendar day — including
-  the empty days and the tail of buffer days between the ready date and exam day, because the
-  gaps are part of what the schedule looks like. Today's row comes from `plan.todaysConcepts`
-  rather than the raw assignments, so it matches what the Dashboard shows. The sweep is capped
-  at `MAX_FORMING_DAYS` so an exam years out can't sweep forever.
-- `buildFormingTimeline` decides when the sweep reaches each day. The whole rewind is held
-  inside a fixed budget (`TOTAL_REVEAL_MS`) so a 3-week plan and a 6-month plan finish in
-  roughly the same time, and days with nothing scheduled get a slightly shorter beat — plans
-  usually *end* in a run of empty buffer days, which is where the sweep starts. The
-  discount is deliberately mild: each day still has to register as its own beat, so a sharp
-  speed-up over the buffer turns the run into a flicker. The beat is floored at
-  `MIN_STEP_MS` (~2 frames) and capped at `MAX_STEP_MS`; on a long plan the floor wins over
-  the budget, so a 200-day plan takes somewhat longer than the budget rather than blurring.
-- `formingIndexAt` maps elapsed time back to a day index — the day the sweep is *due* on.
-  **Every day in the strip is shown.** The hook samples the due day each frame but only ever
-  steps its cursor one day toward it, so no day is skipped even when the beat is shorter than
-  a frame; a plan whose beats outrun the display just plays at the display's pace. The beat
-  itself is published as `SchedulePlayback.stepMs` → `ExamHeatmap`'s `playbackStepMs` →
-  `--playback-step`, floored again there so the lit cell's swell can't strobe: at speed a cell
-  is released mid-swell and the release transition carries it out, which is the trail that ties
-  the days into one travelling highlight.
-- Because a day passes in well under the time an entry animation takes, the day panel's
-  concept rows just swap while the sweep runs (it reads as scrubbing through the schedule) and
-  only flash in on the day it lands on.

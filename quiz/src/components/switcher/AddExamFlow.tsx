@@ -319,12 +319,14 @@ type ReadyChoice = { kind: 'preset'; preset: ReadyPreset } | { kind: 'other' }
 // ── When do you want to be ready? ────────────────────────────────────────────
 
 export function ReadyDateStep({
-  exam, examDate, initial, onBack, onClose, onConfirm,
+  exam, examDate, initial, onBack, onClose, onConfirm, confirmLabel = 'Next',
 }: {
   exam: ExamChoice
   examDate: string
   initial: string | null
-  onBack: () => void
+  /** The button's words, when the step saves rather than goes on. */
+  confirmLabel?: string
+  onBack?: () => void
   onClose?: () => void
   onConfirm: (readyDate: string) => void
 }) {
@@ -394,7 +396,7 @@ export function ReadyDateStep({
         )}
       </div>
       <Button size="main" className="mt-auto w-full shrink-0" disabled={!ok} onClick={() => onConfirm(readyDate)}>
-        Next
+        {confirmLabel}
       </Button>
     </div>
   )
@@ -414,11 +416,13 @@ const STRATEGIES = [
 ] as const
 
 export function StrategyStep({
-  exam, initial, onBack, onClose, onConfirm, error,
+  exam, initial, onBack, onClose, onConfirm, error, confirmLabel,
 }: {
   exam: ExamChoice
   initial: TargetStrengthLevel
-  onBack: () => void
+  /** The button's words, when the step saves rather than adds the exam. */
+  confirmLabel?: string
+  onBack?: () => void
   onClose?: () => void
   onConfirm: (strategy: TargetStrengthLevel) => void | Promise<void>
   error?: string | null
@@ -462,7 +466,7 @@ export function StrategyStep({
       </div>
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
       <Button size="main" className="mt-auto w-full shrink-0" disabled={saving} onClick={confirm}>
-        {`Add ${exam.name}`}
+        {confirmLabel ?? `Add ${exam.name}`}
       </Button>
     </div>
   )

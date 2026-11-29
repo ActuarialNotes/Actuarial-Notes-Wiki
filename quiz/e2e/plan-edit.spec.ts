@@ -35,6 +35,21 @@ test('Edit plan opens Your plan, and a weekday off every week shows on the week 
   await expect(sheet.getByTestId('plan-rest-nudge')).toBeVisible()
   await page.screenshot({ path: 'test-results/plan-sheet.png' })
 
+  // Order opens Add an exam's own step, Back returns to the sheet, and Save
+  // plays the rebuilt plan forming.
+  await sheet.getByTestId('plan-order').click()
+  const order = page.getByTestId('plan-strategy')
+  await expect(order).toBeVisible()
+  await order.getByRole('button', { name: 'Back' }).click()
+  await page.getByRole('dialog', { name: 'Your plan' }).getByTestId('plan-order').click()
+  await order.getByRole('radio', { name: /Heaviest topics first/ }).click()
+  await order.getByRole('button', { name: 'Save' }).click()
+  const formed = page.getByRole('dialog', { name: 'Your study plan' })
+  await formed.getByRole('button', { name: 'Skip' }).click()
+  await formed.getByRole('button', { name: 'Done' }).click()
+  await edit.click()
+  await expect(sheet.getByTestId('plan-order')).toContainText('Heaviest topics first')
+
   await sheet.getByTestId('plan-vacation').click()
   const vacation = page.getByRole('dialog', { name: 'Study vacation' })
   await vacation.getByTestId('vacation-weekday-0').click()

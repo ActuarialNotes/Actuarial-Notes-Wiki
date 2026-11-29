@@ -55,6 +55,7 @@ __all__ = [
     "BX0", "BY0", "BX1", "BY1", "BCX", "BCY", "BW", "BH",
     "mass", "MASS", "label", "hatch", "baseline", "density", "disc", "square",
     "knockout_lines", "time_axis", "payment", "carry",
+    "person", "building", "tower", "document", "house", "car", "shield",
 ]
 
 
@@ -304,3 +305,87 @@ def carry(f: Fig, x_from, x_to, y, text=None, size=13):
     f.arrow(x_from, y, x_to, y, colour=INK, width=2)
     if text:
         label(f, (x_from + x_to) / 2, y - 10, text, size=size)
+
+
+# ── pictograms (Exam 5, 6C) ──────────────────────────────────────────────────
+# Who does what to whom, drawn as solid ink objects built from simple shapes,
+# so the same insurer, regulator or policyholder appears in every figure. Each
+# is centred on (cx, cy) and `s` tall; `solid=False` draws it as an outline
+# (context), and details are cut out in the ground's colour.
+def _pk(solid, w="2"):
+    return {"fill": INK} if solid else {"fill": "none", "stroke": INK, "stroke_width": w}
+
+
+def _cut(solid):
+    return SURF if solid else INK
+
+
+def person(f: Fig, cx, cy, s=40, solid=True):
+    """A policyholder, a claimant, an actuary: a head over shoulders."""
+    f.circle(cx, cy - 0.28 * s, 0.17 * s, **_pk(solid))
+    w = 0.32 * s
+    f.path(f"M{cx - w:.1f},{cy + 0.5 * s:.1f} V{cy + 0.1 * s:.1f} "
+           f"A{w:.1f},{w * 0.75:.1f} 0 0 1 {cx + w:.1f},{cy + 0.1 * s:.1f} V{cy + 0.5 * s:.1f} Z",
+           cls="", **_pk(solid))
+
+
+def building(f: Fig, cx, cy, s=40, solid=True):
+    """A regulator, a court, a government: a pediment over a block with columns cut out."""
+    hw = 0.5 * s
+    f.polygon([(cx - hw, cy - 0.18 * s), (cx, cy - 0.5 * s), (cx + hw, cy - 0.18 * s)], **_pk(solid))
+    f.rect(cx - hw, cy - 0.12 * s, s, 0.62 * s, **_pk(solid))
+    for k in range(3):
+        x = cx - 0.3 * s + k * 0.3 * s
+        f.rect(x - 0.06 * s, cy - 0.02 * s, 0.12 * s, 0.42 * s,
+               fill=_cut(solid) if solid else "none", stroke="none" if solid else INK,
+               stroke_width="2")
+
+
+def tower(f: Fig, cx, cy, s=40, solid=True):
+    """An insurer, a company, a reinsurer: a block with its windows cut out."""
+    w = 0.6 * s
+    f.rect(cx - w / 2, cy - 0.5 * s, w, s, rx=2, **_pk(solid))
+    for r in range(3):
+        for c in range(2):
+            f.rect(cx - 0.18 * s + c * 0.24 * s, cy - 0.36 * s + r * 0.24 * s,
+                   0.12 * s, 0.12 * s, fill=_cut(solid))
+
+
+def document(f: Fig, cx, cy, s=40, solid=True):
+    """A policy, a return, a statute: a page with its corner folded and lines cut out."""
+    w, h, fold = 0.72 * s, s, 0.22 * s
+    x0, y0 = cx - w / 2, cy - h / 2
+    f.polygon([(x0, y0), (x0 + w - fold, y0), (x0 + w, y0 + fold), (x0 + w, y0 + h), (x0, y0 + h)],
+              **_pk(solid))
+    for k in range(3):
+        y = y0 + 0.42 * h + k * 0.17 * h
+        f.line(x0 + 0.16 * s, y, x0 + w - 0.16 * s - (0.14 * s if k == 2 else 0), y,
+               cls="", stroke=_cut(solid), stroke_width="2.4", stroke_linecap="round")
+
+
+def house(f: Fig, cx, cy, s=40, solid=True):
+    """A dwelling, property: a roof over walls with the door cut out."""
+    hw = 0.38 * s
+    f.polygon([(cx - hw, cy - 0.04 * s), (cx - hw, cy + 0.5 * s), (cx + hw, cy + 0.5 * s),
+               (cx + hw, cy - 0.04 * s), (cx, cy - 0.46 * s)], **_pk(solid))
+    f.rect(cx - 0.09 * s, cy + 0.2 * s, 0.18 * s, 0.3 * s, fill=_cut(solid))
+
+
+def car(f: Fig, cx, cy, s=40, solid=True):
+    """A vehicle, an auto risk: a body on two wheels. `s` is its length."""
+    L = s
+    f.path(f"M{cx - 0.5 * L:.1f},{cy + 0.08 * L:.1f} V{cy - 0.04 * L:.1f} "
+           f"L{cx - 0.3 * L:.1f},{cy - 0.08 * L:.1f} L{cx - 0.16 * L:.1f},{cy - 0.24 * L:.1f} "
+           f"H{cx + 0.18 * L:.1f} L{cx + 0.32 * L:.1f},{cy - 0.08 * L:.1f} "
+           f"L{cx + 0.5 * L:.1f},{cy - 0.02 * L:.1f} V{cy + 0.08 * L:.1f} Z", cls="", **_pk(solid))
+    for x in (cx - 0.28 * L, cx + 0.28 * L):
+        f.circle(x, cy + 0.1 * L, 0.1 * L, fill=INK, stroke=SURF, stroke_width="2.5")
+
+
+def shield(f: Fig, cx, cy, s=40, solid=True):
+    """Protection, a guarantee, cover."""
+    hw = 0.4 * s
+    f.path(f"M{cx:.1f},{cy - 0.5 * s:.1f} L{cx + hw:.1f},{cy - 0.36 * s:.1f} V{cy - 0.02 * s:.1f} "
+           f"Q{cx + hw:.1f},{cy + 0.34 * s:.1f} {cx:.1f},{cy + 0.5 * s:.1f} "
+           f"Q{cx - hw:.1f},{cy + 0.34 * s:.1f} {cx - hw:.1f},{cy - 0.02 * s:.1f} "
+           f"V{cy - 0.36 * s:.1f} Z", cls="", **_pk(solid))

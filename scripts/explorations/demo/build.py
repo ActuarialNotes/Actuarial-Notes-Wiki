@@ -29,6 +29,15 @@ EXAMS = {
                  sections=[(0, "Probability models"), (17, "Statistics"),
                            (41, "Extended linear models")],
                  move={}),
+    "mas2": dict(module="figures_exam_mas_ii", prefix="mass_mas2_", out="exam-mas-ii-figures.html",
+                 dir="mas2/", title="Exam MAS-II figures", tab="Exam MAS-II Figures",
+                 sections=[(0, "Credibility"), (13, "Linear mixed models"),
+                           (23, "Statistical learning"), (56, "Time series")],
+                 move={}),
+    "5": dict(module="figures_exam_5", prefix="mass_e5_", out="exam-5-figures.html",
+              dir="e5/", title="Exam 5 figures", tab="Exam 5 Figures",
+              sections=[(0, "Ratemaking"), (60, "Estimating claim liabilities")],
+              move={}),
 }
 
 

@@ -123,3 +123,34 @@ families need a shared picture across batches:
   line (zero, the 45° line, a fitted line) is ink; what the plot is used to spot (a curve
   in the residuals, a heavy tail, an outlier) is the one thing drawn solid or ringed.
   Axes stay minimal: one baseline and the few ticks needed.
+
+## Pictograms (Exam 5, 6C)
+
+When a concept is about who does what to whom, use the kit's solid pictograms so the same
+objects appear in every figure: `person`, `building` (a regulator, court, government),
+`tower` (an insurer, company, reinsurer), `document` (a policy, return, statute), `house`,
+`car`, `shield` — each `(f, cx, cy, s, solid=True)`, `solid=False` for an outline. Never use
+`figure_kit`'s own pictograms: they are drawn in tints, which are grey. Arrows between
+parties are `f.arrow(..., colour=INK, width=2)`.
+
+## Exam MAS-II
+
+Keep the running examples in `scripts/figures_exam_mas_ii.py`'s docstring: the credibility
+figures price the same 300-claim class against a 1,082-claim standard (Z = √(300/1,082)),
+the mixed-model figures use the same five grouped territories, the time-series figures the
+same quarterly loss index. Credibility is a blend: Z of the class's own experience and 1 − Z
+of the complement, best drawn as one bar split in two. A tree is boxes and branches, with
+the path or split the concept is about solid.
+
+## Exam 5
+
+Keep the two running examples in `scripts/figures_exam_5.py`'s docstring exactly. Ratemaking
+is one personal-auto book: pure premium $360, fixed expense $25, variable expense 26%,
+profit 5%, permissible loss ratio 0.69, indicated rate $557.97 against $520, +7.3%: draw a
+rate as one bar cut into its pieces (losses, fixed, variable, profit). Reserving is one 5×5
+cumulative reported triangle with factors 1.500, 1.160, 1.060, 1.020, tail 1.010,
+CDF(12) = 1.900; AY 2024's ultimates are 2,600 (expected loss), 2,732 (BF), 2,794
+(Benktander), 2,850 (chain ladder). Draw the triangle as a grid of cells, the reported part
+solid and the unreported part (IBNR, development still to come) hatched or dashed, the same
+grid in every reserving figure. Policy, accident, calendar and report years are the classic
+square of time with the year's band solid.

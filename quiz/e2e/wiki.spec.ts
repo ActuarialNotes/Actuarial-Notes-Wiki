@@ -128,42 +128,43 @@ test.describe('wiki', () => {
     await expect(page).toHaveURL(/\/wiki\/resources$/)
     await expect(page.getByRole('heading', { name: 'Resources' })).toBeVisible()
     await expect(learn).toHaveAttribute('aria-current', 'page')
-    // A visitor with no exams sees every exam's readings.
-    const cards = page.locator('main').getByRole('button').filter({ has: page.locator('p.font-semibold') })
-    await expect.poll(() => cards.count()).toBeGreaterThan(10)
-    await expect(page.getByRole('radiogroup', { name: 'Exams shown' })).toHaveCount(0)
+    // A visitor with no exams sees every exam's readings, each row naming its exams.
+    const rows = page.getByTestId('resource-shelf').getByRole('button')
+    await expect.poll(() => rows.count()).toBeGreaterThan(10)
+    await expect(page.getByTestId('exam-scope')).toHaveCount(0)
 
     // An address that names an exam shows its readings, with All exams one tap away.
     await page.goto('/wiki/resources?exam=Exam+7')
-    const shown = page.getByRole('radiogroup', { name: 'Exams shown' })
-    await expect(shown.getByRole('radio', { name: 'Exam 7' })).toBeChecked()
-    await expect.poll(() => cards.count()).toBeGreaterThan(0)
-    for (const card of await cards.all()) await expect(card.getByText('Exam 7', { exact: true })).toBeVisible()
-    const some = await cards.count()
-    await shown.getByRole('radio', { name: 'All exams' }).click()
+    const shown = page.getByTestId('exam-scope')
+    await expect(shown.getByRole('button', { name: 'Exam 7' })).toHaveAttribute('aria-pressed', 'true')
+    await expect.poll(() => rows.count()).toBeGreaterThan(0)
+    const some = await rows.count()
+    await shown.getByRole('button', { name: 'All exams' }).click()
     await expect(page).toHaveURL(/\/wiki\/resources\?exam=all$/)
-    await expect.poll(() => cards.count()).toBeGreaterThan(some)
+    await expect.poll(() => rows.count()).toBeGreaterThan(some)
+    await expect(rows.filter({ hasText: 'Exam 7' }).first()).toBeVisible()
   })
 
   test('Resources opens on the exam in focus', async ({ page }) => {
     await studying(page)
     await page.goto('/wiki/resources')
-    const shown = page.getByRole('radiogroup', { name: 'Exams shown' })
-    await expect(shown.getByRole('radio', { name: 'Exam P-1' })).toBeChecked()
-    const cards = page.locator('main').getByRole('button').filter({ has: page.locator('p.font-semibold') })
-    await expect.poll(() => cards.count()).toBeGreaterThan(0)
-    for (const card of await cards.all()) await expect(card.getByText('Exam P-1', { exact: true })).toBeVisible()
+    const shown = page.getByTestId('exam-scope')
+    await expect(shown.getByRole('button', { name: 'Exam P-1' })).toHaveAttribute('aria-pressed', 'true')
+    const rows = page.getByTestId('resource-shelf').getByRole('button')
+    await expect.poll(() => rows.count()).toBeGreaterThan(0)
+    // One exam's shelf: a row doesn't repeat the exam's name.
+    await expect(rows.filter({ hasText: 'Exam P-1' })).toHaveCount(0)
     // Every exam, and back to this one.
-    await shown.getByRole('radio', { name: 'All exams' }).click()
+    await shown.getByRole('button', { name: 'All exams' }).click()
     await expect(page).toHaveURL(/exam=all/)
-    await shown.getByRole('radio', { name: 'Exam P-1' }).click()
+    await shown.getByRole('button', { name: 'Exam P-1' }).click()
     await expect(page).toHaveURL(/\/wiki\/resources$/)
   })
 
   // An address naming an exam's regions together still shows them as one exam.
   test('shows the regions of Exam 6 an address names', async ({ page }) => {
     await page.goto('/wiki/resources?exam=Exam+6C&exam=Exam+6U')
-    await expect(page.getByRole('radiogroup', { name: 'Exams shown' }).getByRole('radio', { name: 'Exam 6', exact: true })).toBeChecked()
+    await expect(page.getByTestId('exam-scope').getByRole('button', { name: 'Exam 6', exact: true })).toHaveAttribute('aria-pressed', 'true')
   })
 })
 

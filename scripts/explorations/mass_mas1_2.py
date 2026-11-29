@@ -44,6 +44,40 @@ def _tick(f, x, y, s, size=12):
     label(f, x, y + 22, s, size=size, bold=False)
 
 
+# ── a hat over a letter ──────────────────────────────────────────────────────
+# A combining circumflex (θ̂) is set beside its letter, not over it, in the
+# figure's sans face at these sizes, so a hatted symbol is drawn as its letter
+# with a small chevron over it, and the text either side set around it.
+# Advance widths (em) of the label face's semibold, for placing the pieces.
+_W = {"E": .605, "[": .373, "]": .373, "θ": .625, "λ": .669, "=": .673, ".": .319,
+      ",": .319, "/": .379, " ": .252, "X": .72, "(": .35, ")": .35}
+_SUBS = "₀₁₂₃₄₅₆₇₈₉"
+
+
+def _width(s, fs):
+    return sum((0.45 * 0.72 if c in _SUBS else _W.get(c, 0.64)) for c in s) * fs
+
+
+def hatted(f, x, y, sym, before="", after="", size=15, anchor="middle", on_ink=False):
+    """`before` + sym with a hat + `after`, as one label placed by `anchor`."""
+    fs = size * 1.2
+    gap = 0.24 * fs if after.startswith("=") else 0.0
+    gap_b = 0.24 * fs if before.endswith("=") else 0.0
+    wb, ws, wa = _width(before, fs) + gap_b, _width(sym, fs), gap + _width(after, fs)
+    total = wb + ws + wa
+    left = {"middle": x - total / 2, "start": x, "end": x - total}[anchor]
+    cx = left + wb + ws / 2
+    if before:
+        label(f, left + wb - gap_b, y, before, size=size, anchor="end", on_ink=on_ink)
+    label(f, cx, y, sym, size=size, on_ink=on_ink)
+    if after:
+        label(f, cx + ws / 2 + gap, y, after, size=size, anchor="start", on_ink=on_ink)
+    hw, top = 0.21 * fs, y - 0.99 * fs
+    f.poly([(cx - hw, top + 0.15 * fs), (cx, top), (cx + hw, top + 0.15 * fs)],
+           cls="", fill="none", stroke=SURF if on_ink else INK, stroke_width="2",
+           stroke_linejoin="round", stroke_linecap="round")
+
+
 # ── the estimators' line ─────────────────────────────────────────────────────
 LX0, LX1 = 36, 324      # every estimator line runs this far
 TX = BCX                # the target θ, the same place in every figure

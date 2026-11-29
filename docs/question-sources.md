@@ -226,8 +226,24 @@ the wrong years. Spring 2014 Q18 carries the CAS's addendum (`cas-6u-spring-2014
 two further samples, under the addendum's own title. Spring 2015 Q14's eight flattened triangles
 are rebuilt. Report slips are kept as printed for the fact check, for example Spring 2015 Q13's
 Sample 2 dividing by Sample 1's 73,225, Fall 2014 Q18's R5 in whole dollars, Spring 2014 Q18's
-6441.35M for 641.35M and Fall 2014 Q18's booklet surplus "\$5,3000,00". Next: Fall 2013 and Fall
-2012, whose reports' older layouts the extractor now reads.
+6441.35M for 641.35M and Fall 2014 Q18's booklet surplus "\$5,3000,00". 
+**Fall 2013 and Fall 2012, 29 Nov: all fourteen papers are converted.** Fall 2013: 29 questions;
+Fall 2012: 31; 87 points each, the cover's (`cas6u-2013f-*`, `cas6u-2012f-*`), unverified, every
+prompt and exhibit transcribed from the page images. Their reports print no point values, so
+every part's points are the booklet's. The extractor reads both layouts now (`1. Sample Answers`
+/ `1. Examiner's Report`; `1) Sample Answer` with `Part a.` heads), but on them it still
+misfiles, and each of these was put right by hand against the report pages: a part whose label
+line carries text (`d. Any two of the following:`) was appended to the part before it (Fall 2013
+Q16d, Q17b; most of Fall 2012's parts b to d), and a report whose lettered paragraphs open on a
+bare `a.` line was filed whole under one part (Fall 2013 Q5, Q21, Q27). Fall 2013 Q11's report
+prints its sample by program, each with its own a–d, and is regrouped by part; Fall 2012 Q24
+and Q27 are single prompts the report answered by component and by company. Slips kept for
+the fact check include Fall 2012 Q16's two totals (2459 against 2359, the 100 of policyholder
+dividends) and Q20 Answer 2's 1.0815 for 1.0855.
+
+The bank: **376 questions over the fourteen papers**, all unverified except the 131 of the
+first five; four `off_syllabus` (the telematics questions). Next: the nine new papers' fact
+checks, as packets by paper, and the stale premises the Fall 2017 entry lists.
 
 **Question info** now prints a question's own paper's total from `data/casPassMarks.json`
 (`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't

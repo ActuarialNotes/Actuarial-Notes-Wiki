@@ -245,8 +245,8 @@ export default function Upgrade() {
             </h1>
             <p className="text-[17px] leading-normal" data-testid="upgrade-lead">
               {exam?.daysLeft
-                ? `Pro plans your daily study session from the ${exam.daysLeft} ${exam.daysLeft === 1 ? 'day' : 'days'} left until ${exam.label}.`
-                : 'Pro plans your daily study session from the number of days remaining until your exam date.'}
+                ? `Pro spreads the syllabus across the ${exam.daysLeft} ${exam.daysLeft === 1 ? 'day' : 'days'} you have left and sets what each day’s session covers.`
+                : 'Pro spreads the syllabus across the days you have left and sets what each day’s session covers.'}
             </p>
           </div>
 

@@ -215,6 +215,13 @@ By screen: **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-
 - 2026-11-29 · Upgrade page, fourth review · Headline is now "Pace your Exam 5 study
   plan to your exam date." (was "Pace your Exam 5 study to your exam date."). → What Pro
   paces is the plan; name the thing, not the activity.
+  Subtitle is now "Pro spreads the syllabus across the 42 days you have left and sets what
+  each day's session covers." (was "Pro plans your daily study session from the 42 days
+  left until Exam 5."), so it no longer repeats "plan" and the exam's name from the
+  headline. The plan card keeps "exam date" though the plan works back from the ready
+  date: explaining the ready date would cost more than the difference. → On a selling
+  page, the subtitle doesn't echo the headline's words, and a simpler near-truth (exam
+  date) beats a term that needs its own explanation.
 - 2026-11-29 · Upgrade page, after merging main · *Not yet reviewed.* The spreadsheet
   now opens for ALTAM and ASTAM in Excel, so "Practice in the Pearson VUE Spreadsheet"
   stopped being true of every exam it covers. Now "Practice in the Pearson VUE

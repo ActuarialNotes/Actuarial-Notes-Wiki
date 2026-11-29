@@ -123,8 +123,8 @@ deck shows that as its green wash and tick rather than a second ring (see
 
 When a quiz-mode session starts, `Quiz.tsx` collects the concepts its questions
 link to that are currently **New** and, if there are any, shows
-`components/PreQuizConcepts.tsx` *before* the first question — "New concepts in
-this quiz", with a note that getting one right collects its card. Nothing on it
+`components/PreQuizConcepts.tsx` *before* the first question — "New concepts",
+with a note that getting one right collects its card. Nothing on it
 is locked and nothing needs doing: each row opens the concept in the **concept
 popup** (`useConceptPopup.openAt`, over the list of the quiz's New concepts, so
 Previous/Next walks them), the same split pane the study guide reads concepts

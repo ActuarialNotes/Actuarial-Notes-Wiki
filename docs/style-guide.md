@@ -1156,6 +1156,12 @@ verdict, so it takes no answer colour.
 colour with a chevron at the right. On the results, a question under To fix is a row parted
 from the next by a hairline, led by its answer dot, that opens its solution in place.
 
+**Before the first question** (`components/PreQuizConcepts.tsx`): the quiz's New concepts on the
+ground under the question screen's ✕, as one `OutlineCard` of rows parted by hairlines, each an
+empty `LevelSquare` (ringed, `today`, when today's study plan asks for it), the name and a
+chevron, opening the concept reader. The open row is ringed inside in the text colour. Start
+Quiz is the one `main` button, held to the foot where Check sits on the next screen.
+
 ### 13.7 Learn's pieces
 
 Built with Phase D (`docs/redesign-spec.md` §7), in `components/learn/`:

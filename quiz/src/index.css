@@ -156,8 +156,8 @@
 }
 
 /* A source-material card is a whole card, not a run of text: the active
-   marker becomes a ring around it rather than a filled chip. So does a row of
-   the pre-quiz concept list (components/PreQuizConcepts.tsx). */
+   marker becomes a ring around it rather than a filled chip. So does a
+   `.concept-row` tile (Quiz Battle's deck). */
 .wiki-link--active.source-card,
 .dark .wiki-link--active.source-card,
 .wiki-link--active.concept-row,
@@ -166,6 +166,17 @@
   color: inherit !important;
   box-shadow: 0 0 0 2px hsl(var(--primary));
   border-radius: var(--radius);
+}
+
+/* A row of the pre-quiz concept list (components/PreQuizConcepts.tsx): the
+   rows sit inside one outlined card that clips them, so the ring is drawn
+   inside the row, in the text colour (style guide §13.6). */
+.wiki-link--active.concept-list-row,
+.dark .wiki-link--active.concept-list-row {
+  background: transparent;
+  color: inherit !important;
+  box-shadow: inset 0 0 0 2px hsl(var(--foreground));
+  border-radius: 0;
 }
 
 /* A concept row under a quiz answer (components/session/AnswerFeedback.tsx):
@@ -688,28 +699,12 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
    padding+mask-exclude ring trick, so the border sits exactly on the element
    edge without covering the content underneath — which means the host should
    carry no border of its own, or the two edges double up.
-   `--foil-ring-width` tunes the edge weight per host.
-
-   Also worn by the pre-quiz concept list's rows for the concepts in today's
-   study plan (`.plan-foil-ring`): same "this one is live" reading — getting
-   it right is what moves today's plan forward — on a row that otherwise has
-   no border of its own. */
-.simulator-foil-ring,
-.plan-foil-ring {
-  position: relative;
-  --foil-ring-width: 1.5px;
-}
-/* The card is a large surface, so its edge needs a little more weight than a
-   list row to read as the same material. */
+   `--foil-ring-width` tunes the edge weight. */
 .simulator-foil-ring {
+  position: relative;
   --foil-ring-width: 2px;
 }
-/* A list row is wide but short; a hairline keeps a stack of them calm. */
-.plan-foil-ring {
-  --foil-ring-width: 1px;
-}
-.simulator-foil-ring::before,
-.plan-foil-ring::before {
+.simulator-foil-ring::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -724,8 +719,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .simulator-foil-ring::before,
-  .plan-foil-ring::before { animation: none; }
+  .simulator-foil-ring::before { animation: none; }
 }
 
 /* Designation-credential rainbow foil — ACAS/ASA/FCAS/FSA share one "earned

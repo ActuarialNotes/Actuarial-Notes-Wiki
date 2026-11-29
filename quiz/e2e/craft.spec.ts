@@ -76,7 +76,7 @@ function strength(page: Page, x: string, y: string) {
 
 test.describe('concept craft', () => {
   test('opens from the Quiz tab onto an empty board, and adds a starter pack from the + menu', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/practice/quiz')
     await page.getByTestId('quiz-games-entry').click()
     await page.getByTestId('concept-craft-entry').click()
     await expect(page).toHaveURL(/\/craft$/)

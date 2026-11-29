@@ -52,6 +52,7 @@ import {
 import type { Question } from '@/lib/parser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
+import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
 // Shared "quiz these exact questions" seam (same key RecentMistakesCard and
 // MasteryAnalyticsCard write) — keeps the retry URL small for a long miss list.
@@ -99,7 +100,7 @@ function PostQuizCelebrations({ streakEligible, onDone }: { streakEligible: bool
 // syllabus gain, the right answers folded, and the way back to Today.
 export default function Review() {
   const navigate = useNavigate()
-  const back = useBack({ to: '/', label: 'Quiz' }, { skip: path => path.split(/[?#]/)[0] === '/quiz' })
+  const back = useBack({ to: QUIZ_SCREEN, label: 'Quiz' }, { skip: path => path.split(/[?#]/)[0] === '/quiz' })
   const [searchParams] = useSearchParams()
   const { user, loading: authLoading } = useAuth()
   const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
@@ -127,7 +128,7 @@ export default function Review() {
       setSession(last)
     } else {
       console.warn('Review: no completed session in localStorage; redirecting to /')
-      navigate('/', { replace: true })
+      navigate(QUIZ_SCREEN, { replace: true })
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

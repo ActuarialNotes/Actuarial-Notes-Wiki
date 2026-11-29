@@ -1,11 +1,13 @@
 // The deck, as a popup over the card being studied (docs/redesign-spec.md
-// §7a.3; deck management decided with the maintainer, 2026-11-23): every card
-// as a tile, the one on screen outlined. A tile goes to its card, is dragged to
-// another place, and is taken out by its cross; the foot clears the completed
-// cards and empties the deck.
+// §7a.3): the cards of the exam in focus under its learning objectives, or
+// every card under the reader's exams and then **Not on your exams**
+// (lib/flashcardScope.ts). A tile goes to its card; its level square sits
+// after the name, so a New card's empty square never reads as a checkbox.
+// **Edit** turns the tiles into handles and crosses: a tile is dragged to
+// another place or taken out, and the foot empties the deck in view.
 
-import { useEffect, useId, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { GripVertical, Plus, X } from 'lucide-react'
 import {
   DndContext,
   closestCenter,
@@ -18,14 +20,16 @@ import {
 import { SortableContext, rectSortingStrategy, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { CheckMark } from '@/components/CheckMark'
+import { ExamLogo } from '@/components/ExamLogo'
 import { LevelSquare } from '@/components/LevelSquare'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import type { FlashCard } from '@/hooks/useFlashcards'
-import { deckCountLabel } from '@/lib/flashcardDeck'
+import type { DeckSection } from '@/lib/flashcardScope'
 import type { MasteryState } from '@/lib/mastery'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
+import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { cn } from '@/lib/utils'
 
 // The layers of a card's clear animation: the line racing round the border,
@@ -56,22 +60,38 @@ const CLEAR_OVERLAY = (
   </>
 )
 
+const SEP = '::'
+const sortId = (sectionId: string, name: string) => `${sectionId}${SEP}${name}`
+const nameOf = (id: string | number) => String(id).split(SEP).slice(1).join(SEP)
+
 function DeckTile({
+  id,
   card,
   level,
+  note,
   current,
   clearing,
+  editing,
   onSelect,
   onRemove,
 }: {
+  id: string
   card: FlashCard
   level: MasteryState
+  note?: string
   current: boolean
   clearing: boolean
+  editing: boolean
   onSelect: () => void
   onRemove: () => void
 }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: card.name })
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id, disabled: !editing })
+  const name = (
+    <span className="min-w-0 flex-1 break-words">
+      {card.name}
+      {note && <span className="mt-0.5 block text-[13px] font-medium">{note}</span>}
+    </span>
+  )
   return (
     <li
       ref={setNodeRef}
@@ -85,53 +105,76 @@ function DeckTile({
       className={cn(
         OUTLINE_TILE,
         'relative flex min-h-[60px] items-stretch',
-        current && 'border-2 border-foreground',
+        current && !editing && 'border-2 border-foreground',
         clearing && 'flashcard-clearing',
       )}
     >
       {clearing && CLEAR_OVERLAY}
-      <button
-        type="button"
-        {...attributes}
-        {...listeners}
-        data-testid="deck-card"
-        data-sound="study"
-        aria-current={current || undefined}
-        onClick={onSelect}
-        className="flex min-w-0 flex-1 cursor-pointer select-none items-center gap-2.5 rounded-[18px] py-2 pl-3.5 text-left text-[15px] font-semibold leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <LevelSquare state={level} size="sm" decorative />
-        <span className="min-w-0 flex-1 break-words">{card.name}</span>
-        <span className="sr-only">{MASTERY_LABEL[level]}</span>
-        {card.completedAt && <CheckMark className="h-5 w-5 shrink-0 text-foreground" label="Completed" />}
-      </button>
-      <button
-        type="button"
-        aria-label={`Remove ${card.name}`}
-        title="Remove"
-        onClick={onRemove}
-        className="flex w-11 shrink-0 items-center justify-center rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <X className="h-[18px] w-[18px]" aria-hidden="true" />
-      </button>
+      {editing ? (
+        <>
+          <span
+            {...attributes}
+            {...listeners}
+            data-testid="deck-card"
+            aria-label={`Move ${card.name}`}
+            className="flex min-w-0 flex-1 cursor-grab touch-none select-none items-center gap-2 py-2 pl-2.5 text-[15px] font-semibold leading-snug"
+          >
+            <GripVertical className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {name}
+          </span>
+          <button
+            type="button"
+            aria-label={`Remove ${card.name}`}
+            title="Remove"
+            onClick={onRemove}
+            className="flex w-11 shrink-0 items-center justify-center rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <X className="h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          data-testid="deck-card"
+          data-sound="study"
+          aria-current={current || undefined}
+          onClick={onSelect}
+          className="flex min-w-0 flex-1 cursor-pointer select-none items-center gap-2.5 rounded-[18px] py-2 pl-3.5 pr-3.5 text-left text-[15px] font-semibold leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {name}
+          {card.completedAt && <CheckMark className="h-5 w-5 shrink-0 text-foreground" label="Completed" />}
+          <LevelSquare state={level} size="sm" decorative />
+          <span className="sr-only">{MASTERY_LABEL[level]}</span>
+        </button>
+      )}
     </li>
   )
 }
 
 export function DeckPopup({
-  cards,
+  sections,
+  total,
+  scopeSwitch,
+  noteFor,
   activeName,
   levels,
   clearingNames,
   onSelect,
   onRemove,
-  onDragEnd,
+  onReorder,
   onClearCompleted,
   onRemoveAll,
+  onAdd,
   onClose,
 }: {
-  /** The deck, in the order it is studied. */
-  cards: readonly FlashCard[]
+  /** The deck in view, under its headings, in the order it is studied. */
+  sections: readonly DeckSection<FlashCard>[]
+  /** How many cards are in view (a card under two headings counts once). */
+  total: number
+  /** The exam in focus or all exams, above the cards. */
+  scopeSwitch?: ReactNode
+  /** The line under a card's name: the exam it is from, under Not on your exams. */
+  noteFor?: (card: FlashCard) => string | undefined
   /** The card on screen behind the popup. */
   activeName: string | undefined
   /** Each concept's level, by lower-cased name. */
@@ -140,19 +183,25 @@ export function DeckPopup({
   clearingNames: ReadonlySet<string>
   onSelect: (name: string) => void
   onRemove: (name: string) => void
-  onDragEnd: (event: DragEndEvent) => void
+  /** A card dragged onto another's place. */
+  onReorder: (name: string, ontoName: string) => void
   onClearCompleted: () => void
+  /** Take out every card in view. */
   onRemoveAll: () => void
+  onAdd: () => void
   onClose: () => void
 }) {
   const titleId = useId()
+  const [editing, setEditing] = useState(false)
   const [confirming, setConfirming] = useState(false)
-  const listRef = useRef<HTMLUListElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 5 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 150, tolerance: 5 } }),
   )
-  const completed = cards.filter(c => c.completedAt).length
+  const inView = new Map<string, FlashCard>()
+  for (const s of sections) for (const c of s.cards) inView.set(c.name.toLowerCase(), c)
+  const completed = [...inView.values()].filter(c => c.completedAt).length
 
   // Open on the card being studied.
   useEffect(() => {
@@ -177,40 +226,85 @@ export function DeckPopup({
     }
   }, [clearingNow])
 
+  function handleDragEnd(event: DragEndEvent) {
+    const { active, over } = event
+    if (!over || active.id === over.id) return
+    const from = nameOf(active.id)
+    const to = nameOf(over.id)
+    if (from && to && from !== to) onReorder(from, to)
+  }
+
   return (
     <Popup onClose={onClose} labelledBy={titleId} className="sm:max-w-2xl">
       <div className="flex items-baseline justify-between gap-3">
         <PopupTitle id={titleId}>Deck</PopupTitle>
-        <span className="text-base font-semibold tabular-nums" data-testid="deck-count">{deckCountLabel(cards.length)}</span>
+        {total > 0 && (
+          <button
+            type="button"
+            onClick={() => { setEditing(v => !v); setConfirming(false) }}
+            aria-pressed={editing}
+            data-testid="deck-edit"
+            className={cn(
+              'min-h-11 rounded-md text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              !editing && 'underline underline-offset-4',
+            )}
+          >
+            {editing ? 'Done' : 'Edit'}
+          </button>
+        )}
       </div>
 
-      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-        <SortableContext items={cards.map(c => c.name)} strategy={rectSortingStrategy}>
-          <ul ref={listRef} className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:grid-cols-3">
-            {cards.map(card => (
-              <DeckTile
-                key={card.name}
-                card={card}
-                level={levels.get(card.name.toLowerCase()) ?? 'new'}
-                current={card.name === activeName}
-                clearing={clearingNames.has(card.name.toLowerCase())}
-                onSelect={() => { onSelect(card.name); onClose() }}
-                onRemove={() => onRemove(card.name)}
-              />
-            ))}
-          </ul>
-        </SortableContext>
-      </DndContext>
+      {scopeSwitch}
+
+      <div ref={listRef} className="flex flex-col gap-5" data-testid="deck-count" data-count={total}>
+        {total === 0 && <p className="text-base">No cards here yet.</p>}
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+          {sections.map(section => (
+            <section key={section.id} aria-label={section.title} data-testid="deck-section">
+              <h3 className="mb-2 flex items-center gap-2 px-1 text-[15px] font-bold">
+                {section.examId && <ExamLogo examKey={wikiExamIdToProgressKey(section.examId)} size="xs" />}
+                <span className="min-w-0 flex-1">{section.title}</span>
+                <span className="shrink-0 text-sm font-semibold tabular-nums">{section.cards.length}</span>
+              </h3>
+              <SortableContext items={section.cards.map(c => sortId(section.id, c.name))} strategy={rectSortingStrategy}>
+                <ul className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:grid-cols-3">
+                  {section.cards.map(card => (
+                    <DeckTile
+                      key={card.name}
+                      id={sortId(section.id, card.name)}
+                      card={card}
+                      level={levels.get(card.name.toLowerCase()) ?? 'new'}
+                      note={section.elsewhere ? noteFor?.(card) : undefined}
+                      current={card.name === activeName}
+                      clearing={clearingNames.has(card.name.toLowerCase())}
+                      editing={editing}
+                      onSelect={() => { onSelect(card.name); onClose() }}
+                      onRemove={() => onRemove(card.name)}
+                    />
+                  ))}
+                </ul>
+              </SortableContext>
+            </section>
+          ))}
+        </DndContext>
+      </div>
 
       <div className="flex flex-col gap-3">
-        {completed > 0 && (
-          <Button variant="edge" className="h-12 rounded-full text-base" onClick={onClearCompleted}>
-            Clear {completed} completed
-          </Button>
-        )}
-        {confirming ? (
+        {!editing ? (
+          <>
+            <Button size="main" onClick={onAdd} data-testid="deck-add">
+              <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+              Add cards
+            </Button>
+            {completed > 0 && (
+              <Button variant="edge" className="h-12 rounded-full text-base" onClick={onClearCompleted}>
+                Clear {completed} completed
+              </Button>
+            )}
+          </>
+        ) : confirming ? (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1" role="group" aria-label="Remove all cards">
-            <span className="text-base font-semibold">Remove all {cards.length}?</span>
+            <span className="text-base font-semibold">Remove all {total}?</span>
             <span className="flex items-center gap-2">
               <button
                 type="button"
@@ -221,20 +315,20 @@ export function DeckPopup({
               </button>
               <button
                 type="button"
-                onClick={onRemoveAll}
+                onClick={() => { setConfirming(false); setEditing(false); onRemoveAll() }}
                 className="min-h-11 rounded-md px-2 text-base font-semibold text-answer-incorrect focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Remove all
               </button>
             </span>
           </div>
-        ) : (
+        ) : total > 0 && (
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="min-h-11 self-start rounded-md text-base font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="min-h-11 self-start rounded-md text-base font-semibold text-answer-incorrect focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Remove all
+            Remove all {total}
           </button>
         )}
       </div>

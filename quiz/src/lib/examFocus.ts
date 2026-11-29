@@ -163,7 +163,7 @@ export function switchDestination(
     if (!examPath || examPath === pathname) return null
     return { to: examPath, replace: false }
   }
-  if (pathname === '/' || pathname === '/papers') {
+  if (pathname === '/practice/quiz' || pathname === '/papers') {
     const params = new URLSearchParams(search)
     if (!params.has('topic')) return null
     params.delete('topic')

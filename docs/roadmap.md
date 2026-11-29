@@ -477,23 +477,29 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   It needs a migration, so it is the maintainer's to approve (§0.1). `docs/cowork.md`, "Who sees
   what", changes in the PR that builds it.
 
-- **X12: Practice and Apply regrouped (decided with the maintainer 2026-11-29; not built).**
-  Projects is practice for an exam (the PCPA project), and Apply becomes the place for work.
-  - **Practice opens on three options: Quiz, Flashcards, Projects.** Quiz holds what Practice's
-    home holds today: the quiz card, Practice Exam and Past papers. The search row stays at the
-    top. Games stay hidden (`GAMES_ENABLED`).
-  - **Apply holds three cards, in this order: Workflows, Tools, Data Sources.** Data Sources
-    moves up from the row at the foot of Tools and needs a line of its own (default: how many
-    values, tables and documents the catalogue holds). The place keeps the name Apply.
-  - **Addresses don't change** (`/project`, `/flashcards`, `/papers`, `/tools`,
-    `/data-sources`, `/workflows`). What changes is which place each is in (`deskPlace` in
-    `lib/viewTransition.ts`, `placeOf` in `lib/places.ts`), the two home screens
-    (`pages/Landing.tsx`, `pages/Apply.tsx`, `lib/apply.ts`, `lib/practiceHome.ts`), each
-    screen's way back, and their e2e specs.
+- **X12: Practice and Apply regrouped (decided with the maintainer 2026-11-29; Practice's half
+  built 2026-11-29).** Projects is practice for an exam (the PCPA project), and Apply becomes the
+  place for work.
+  - **Built: Practice opens on Quiz, Flashcards and Projects** (`pages/PracticeHome.tsx`), cards
+    in Apply's shape under the search row. Projects is drawn only when the exam in focus is sat
+    as a project (decided with the maintainer). Quiz opens the **Quiz screen**, which holds what
+    Practice's home held: the quiz card, Practice Exam and Past papers. It needed an address of
+    its own, `/practice/quiz`; an old `/?topic=…` link opens it with the same query. Games stay
+    hidden (`GAMES_ENABLED`), their row on the Quiz screen. Projects left Apply's home, and
+    `/project` is in Practice (`deskPlace`, `placeOf`).
+  - **Built with it: Flashcards follows the exam in focus** (decided with the maintainer): a
+    switch between that exam's cards and all of them; the Deck popup grouped by learning
+    objective (or by the reader's exams, then *Not on your exams*), each card's level square
+    after its name, and an Edit mode for removing and reordering; and **Add cards** rebuilt as
+    one search drawn like the deck, naming only the exams the reader has added
+    (`lib/flashcardScope.ts`, `components/flashcards/AddCardsSheet.tsx`).
+  - **Not built: Apply holds three cards, in this order: Workflows, Tools, Data Sources.** Data
+    Sources moves up from the row at the foot of Tools and needs a line of its own (default: how
+    many values, tables and documents the catalogue holds). The place keeps the name Apply.
+    Apply's home is Tools and Workflows until then. Build it with A15, since both redraw it.
 
   It reworks part of the redesign's Phases G and I (built 2026-11-23 and 24);
-  `docs/redesign-spec.md` §7a.1 and §7c.1 carry the decision. Build it with A15, since both
-  redraw Apply's home.
+  `docs/redesign-spec.md` §7a.1, §7a.3 and §7c.1 carry the decision.
 
 - **A13: Workflows redesign (proposed 2026-11-28; design decided the same day, nothing built).**
   A review of the board against the Laws of UX found five kinds of step and four kinds of line

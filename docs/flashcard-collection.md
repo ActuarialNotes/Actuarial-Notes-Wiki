@@ -106,13 +106,12 @@ The border can't be spoken, so the deck card names its level twice invisibly: as
 the flip button's `title` and as an `sr-only` span. Nothing is printed on the
 card itself.
 
-All three surfaces that draw a card use that same ladder, so one concept looks
+Both surfaces that draw a card use that same ladder, so one concept looks
 like the same card wherever it appears:
 
 | Surface | Where |
 | --- | --- |
-| Deck card | the Deck popup's tile, `components/flashcards/DeckPopup.tsx` |
-| Picker tile in the add-flashcards sheet | `ConceptCardGrid` → `tileFoilClass`, plus `.flashcard-tile` for the smaller surface: a lighter edge, and the ring lifted over the tile's own content |
+| Deck card | the Deck popup's tile, `components/flashcards/DeckPopup.tsx`, and the Add cards sheet's (`AddCardsSheet.tsx`), which draw the level as a level square after the name |
 | The card in the level-up ceremony | `components/collect/CollectCard3D.tsx` — a card being collected shows the Level 3 edge until it lands, so the sealed pack looks like the prize |
 
 The edge belongs to foil, so nothing else may claim it: a tile already in the

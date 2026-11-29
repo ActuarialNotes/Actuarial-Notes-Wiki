@@ -179,7 +179,7 @@ test.describe('tab-switch view transitions', () => {
       }) as typeof document.startViewTransition
     })
     const moves = () => page.evaluate(() => (window as unknown as { __moves: string[] }).__moves)
-    await page.goto('/')
+    await page.goto('/practice/quiz')
 
     // Games is a page of its own; Quiz Battle's way in and its setups are all `/battle`.
     await page.getByTestId('quiz-games-entry').click()

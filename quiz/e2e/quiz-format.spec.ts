@@ -1,4 +1,5 @@
 import { test, expect } from './test'
+import { signIn } from './fixtures/signedIn'
 
 // Practice's home (pages/Landing.tsx, docs/redesign-spec.md §7a): the quiz
 // card, whose pills open the setup popup, and rows for a Practice Exam, the
@@ -110,12 +111,31 @@ test.describe('practice home', () => {
     await expect(page.getByRole('button', { name: 'Leave the exam' })).toBeVisible()
   })
 
-  test("today's plan is not on the page, a row leads to Flashcards, and the search finds questions over the page", async ({ page }) => {
-    await page.goto('/?topic=Exam%205')
+  test('Practice opens on its cards, and an old address of the quiz builder opens the Quiz screen', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: 'Practice', level: 1 })).toBeVisible()
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Quiz', 'Flashcards'])
+    await expect(page.getByTestId('practice-quiz-count')).toHaveText(/^[\d,]+ questions$/, { timeout: 30_000 })
+    await expect(page.getByTestId('practice-flashcards-count')).toHaveText('0 cards')
+    await page.getByTestId('practice-quiz-open').click()
+    await expect(page).toHaveURL(/\/practice\/quiz$/)
+    await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
+    await page.getByTestId('practice-back').click()
+    await expect(page).toHaveURL(/\/$/)
+    await page.getByTestId('practice-flashcards-open').click()
+    await expect(page).toHaveURL(/\/flashcards$/)
+
+    await page.goto('/?topic=Exam%205&mode=quiz')
+    await expect(page).toHaveURL(/\/practice\/quiz\?topic=Exam(%20|\+)5&mode=quiz$/)
+  })
+
+  test("today's plan is not on the Quiz screen, and the search finds questions over the page", async ({ page }) => {
+    await page.goto('/practice/quiz?topic=Exam%205')
     await expect(page.getByTestId('practice')).toBeVisible()
     await expect(page.getByTestId('todays-plan-tile')).toHaveCount(0)
     await expect(page.getByText("Today's Study Plan")).toHaveCount(0)
-    await expect(page.getByTestId('practice').getByRole('link', { name: /Flashcards/ })).toHaveAttribute('href', '/flashcards')
+    await expect(page.getByTestId('practice').getByRole('link', { name: /Flashcards/ })).toHaveCount(0)
     // The search stays on Practice: its results are laid over the page,
     // questions only, the Exam filter on the exam showing.
     // A tap on the field is enough: the exam's questions and their filters open
@@ -163,7 +183,7 @@ test.describe('practice home', () => {
   })
 
   test('All exams lists every exam with questions, and opens one without adding it', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/practice/quiz')
     const scope = page.getByTestId('exam-scope')
     await expect(scope.getByRole('button', { name: 'Your exams' })).toHaveAttribute('aria-pressed', 'true')
     await scope.getByRole('button', { name: 'All exams' }).click()

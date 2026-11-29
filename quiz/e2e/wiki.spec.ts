@@ -93,7 +93,7 @@ test.describe('wiki', () => {
     // names Study Guides and returns there, and the browser's Back walks on
     // the same way, into the builder.
     await studying(page)
-    await page.goto('/')
+    await page.goto('/practice/quiz')
     await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam P-1')
     const learn = page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' })
     // Learn opens on the exam in focus's study guide; from there it leads up to Study Guides.
@@ -110,7 +110,7 @@ test.describe('wiki', () => {
     await page.goBack()
     await expect(page).toHaveURL(/\/wiki\/exam\//)
     await page.goBack()
-    await expect(page).toHaveURL(url => url.pathname === '/')
+    await expect(page).toHaveURL(url => url.pathname === '/practice/quiz')
     await expect(page.getByTestId('practice-exam')).toBeVisible()
     await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
   })

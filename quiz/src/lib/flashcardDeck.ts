@@ -31,3 +31,14 @@ export function toggleBackPart(parts: ReadonlySet<CardBackPart>, part: CardBackP
   else next.add(part)
   return next
 }
+
+/** Where the card last studied is kept, for Practice's "Continue at". */
+export const FLASHCARDS_LAST_KEY = 'actuarial_flashcards_last'
+
+export function readLastCard(): string | null {
+  try { return localStorage.getItem(FLASHCARDS_LAST_KEY) } catch { return null }
+}
+
+export function saveLastCard(name: string): void {
+  try { localStorage.setItem(FLASHCARDS_LAST_KEY, name) } catch { /* private window */ }
+}

@@ -18,6 +18,7 @@ import { addExamBody, addExamSections, type AddExamRow } from '@/lib/examFocus'
 import { quizExamFor } from '@/lib/quizBuilder'
 import { cn } from '@/lib/utils'
 import { wikiRoute } from '@/lib/wikiRoutes'
+import { quizScreenPath } from '@/lib/practiceHome'
 
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 const BODIES: readonly GuideBody[] = ['SOA', 'CAS', 'CIA']
@@ -26,7 +27,7 @@ const BODIES: readonly GuideBody[] = ['SOA', 'CAS', 'CIA']
 export function allExamsLink(row: AddExamRow, target: 'guide' | 'practice'): string | null {
   if (target === 'guide') return row.fileName ? wikiRoute({ kind: 'exam', name: row.fileName }) : null
   const label = bankLabelFor({ examId: row.examId })
-  return label && quizExamFor(label) ? `/?topic=${encodeURIComponent(label)}` : null
+  return label && quizExamFor(label) ? quizScreenPath(label) : null
 }
 
 function ExamLink({ row, to, muted = false }: { row: AddExamRow; to: string; muted?: boolean }) {

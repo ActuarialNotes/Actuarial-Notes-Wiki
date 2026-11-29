@@ -24,7 +24,6 @@ import { localDayKey } from '@/lib/streak'
 import { todayISO, type StudyPlan } from '@/lib/studyPlan'
 import {
   DEFAULT_SESSION_LENGTH,
-  KEEP_GOING_LENGTH,
   PLAN_LENGTH,
   SESSION_CHOICES,
   buildSession,
@@ -144,8 +143,6 @@ export interface TodaySession {
   /** Questions missed today and not yet answered right. */
   missedToday: string[]
   fixMissed: () => void
-  /** Build a further ten minutes from what is still waiting. */
-  keepGoing: () => void
   /** Open a concept of the session in the reader, walking the session's concepts. */
   openConcept: (name: string) => void
   /** Every concept on the syllabus, once each, in syllabus order: the reader's full walk. */
@@ -390,10 +387,5 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     if (missedToday.length > 0 && !launching) launch(missedToday, [])
   }, [missedToday, launching, launch])
 
-  const keepGoing = useCallback(() => {
-    saveLength(withLength(length, KEEP_GOING_LENGTH, today, false), false)
-    build(KEEP_GOING_LENGTH)
-  }, [length, today, saveLength, build])
-
-  return { choice, setMinutes, view, empty, options: shownOptions, launching, start, missedToday, fixMissed, keepGoing, openConcept, conceptRefs: allConceptRefs }
+  return { choice, setMinutes, view, empty, options: shownOptions, launching, start, missedToday, fixMissed, openConcept, conceptRefs: allConceptRefs }
 }

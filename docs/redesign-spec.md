@@ -186,7 +186,8 @@ concept's row stays lit (canvas: `Open`). The reader's footer is Previous, **Pra
   since there are only three. Syllabus reads 0%; Analytics reads a dash. No empty wheel.
 - **Finished** (`Done`): the bar is full, the title carries a check, the steps become Fixed,
   Learned, Reviewed with their counts. The filled button is "Fix the 1 you missed" when
-  something was missed; under it an outlined "Keep going · 10 min". The Syllabus tile shows
+  something was missed, and nothing when nothing was (the outlined "Keep going · 10 min" under it
+  was removed on 2026-11-29: more practice is Practice's). The Syllabus tile shows
   today's gain as a raised end on the bar and a small "▲ 2".
 - **Free plan** (`Free`): the same card and the same session (R1). Under it one outlined row,
   a lock, "Pace my plan to Jan 14" and a Pro tag, leading to Upgrade. The Analytics tile shows
@@ -208,8 +209,7 @@ This is the part with new logic. Put it in `lib/todaySession.ts`, pure and teste
 - **Free:** Learn is the next New concepts in syllabus order (`lib/studyPlanOrder.ts`);
   Review is the concepts closest to stepping down a level (`decayIfStale` in
   `lib/mastery.ts`). No pacing to the exam date.
-- **Carry-over:** what doesn't fit stays outstanding and is offered again tomorrow, or by
-  "Keep going" today.
+- **Carry-over:** what doesn't fit stays outstanding and is offered again tomorrow.
 
 **The session length sheet** (`Length`): four options, 10, 25, 45 and 120 minutes. Each
 shows what fits as dots, one per question, grouped Fix, Learn, Review. A key under the list
@@ -619,8 +619,7 @@ building it:
   on its ready date; absent once the target has passed or the plan is in review mode.
 - **The session is frozen for the day** in the browser once built (`StoredSession`), because a
   list rebuilt from the record would never finish. It is finished when everything has been
-  tried; "Fix the N you missed" is the questions missed today; "Keep going" builds ten more
-  minutes from what is still waiting.
+  tried; "Fix the N you missed" is the questions missed today.
 - **The session length** is kept in the browser and on the account
   (`user_metadata.session_minutes`).
 - **Until later phases:** the date opens the study plan's settings on the date

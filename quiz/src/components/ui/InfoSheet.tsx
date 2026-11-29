@@ -127,7 +127,9 @@ export function InfoBanner({
       {shown.length > 0 && (
         <div
           className="grid overflow-hidden rounded-[18px] border border-border"
-          style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(0, 1fr))` }}
+          // A column is never narrower than its figure: on a phone four equal
+          // columns cut "Written" to "Writ…".
+          style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(min-content, 1fr))` }}
         >
           {shown}
         </div>

@@ -86,10 +86,10 @@ export function writeLocalQuests(state: QuestsState): void {
   }
 }
 
-// ── "Just completed" marker (post-quiz collect prompt) ────────────────────────
+// ── "Just completed" marker (Rewards, after the quiz) ─────────────────────────
 // recordQuestProgress runs fire-and-forget while the app navigates to the
-// review screen, so newly completed quests are parked here (day-keyed) for the
-// QuestCompleteOverlay to pick up whenever it mounts — plus the
+// review screen, so newly completed quests are parked here (day-keyed) for
+// RewardsOverlay to pick up whenever it mounts — plus the
 // QUEST_COMPLETED_EVENT covers the already-mounted case.
 
 interface JustCompleted {

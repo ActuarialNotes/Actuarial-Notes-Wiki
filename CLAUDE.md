@@ -116,7 +116,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   flag-gated)
 - `components/` — shared UI; `components/wiki/` (wiki UI), `components/ui/` (shadcn-style primitives),
   `components/workflow/` (Workflows' board, + menu and panels),
-  `components/collect/` (the 3D card the level-up ceremony spins), `components/battle/` (Quiz
+  `components/battle/` (Quiz
   Battle's screens — `deck/` the Deck, its one look, and the few shared pieces beside it
   (`OnlineBattle.tsx` the online sessions, `BattleActionBar.tsx`'s round result and reactions,
   `BattleResults.tsx`'s review row); their styles and Tailwind utilities are `battle.css`, in the
@@ -235,8 +235,8 @@ before touching that area**:
   time it reaches **Level 1** (its first correct answer) — no check, no modal, no lock.
   `collectLevelledConcepts` in `stores/quizStore.ts` collects and decks it and marks the
   transition `collected`, which is what makes `ConceptLevelUpCeremony` play the collect
-  animation on /review — one card on its own, or several popping into one grid before a
-  summary of them all; the pace is `lib/levelUpCeremony.ts`. The ceremony plays only for a
+  animation on /review — each concept an outlined card whose edge is traced, one on its own
+  or several in one grid, then Continue; the pace is `lib/levelUpCeremony.ts`. The ceremony plays only for a
   card collected for the first time or a concept reaching Level 3 (`ceremonyMoves` in
   `lib/sessionResults.ts`); every move up is a row under the results' **Levelled up**. Before a quiz, `components/PreQuizConcepts.tsx` lists the quiz's New
   concepts, each opening in the concept popup.
@@ -1676,8 +1676,8 @@ Other important `lib/` modules:
   had **at least one correct answer** (an all-wrong quiz no longer banks the day). Each
   record `settleStreak`s a day-keyed celebration marker (grown or not) and fires
   `STREAK_CELEBRATION_EVENT`; `components/StreakCompleteOverlay.tsx` reads that on /review
-  to play a flame animation when today's streak grew, then resolves so the
-  `QuestCompleteOverlay` follows (sequenced by `PostQuizCelebrations` in `pages/Review.tsx`).
+  to show the new count and the week when today's streak grew, then resolves so
+  `RewardsOverlay` follows (sequenced by `AfterQuizPopups` in `pages/Review.tsx`; style guide §13.6).
   Also surfaced via `hooks/useStreak.ts` + `components/StreakBadge.tsx` on the
   Dashboard. Gated by `STREAK_ENABLED`.
 - `xp.ts` / `xpStore.ts` — daily goal + XP engine (roadmap P1.2). `xp.ts` is the
@@ -1700,7 +1700,9 @@ Other important `lib/` modules:
   `recordXp`) — rewards are claimed by the user, never auto-paid. Surfaced via
   `hooks/useQuests.ts`, the profile's Today card (`pages/You.tsx`: a row per quest with its
   progress, Collect on a finished one, and `QuestSheet` for what it counts and pays) and
-  `components/QuestCompleteOverlay.tsx` (post-quiz collect prompt on /review).
+  `components/RewardsOverlay.tsx` (on /review: the quests a quiz cleared, Today's Study Plan
+  bonus — `lib/planBonus.ts`, shared with `hooks/useDailyPlanBonus.ts` — and the quiz's gems,
+  collected with one button).
   Gated by `QUESTS_ENABLED`.
 - `leagues.ts` / `leagueStore.ts` — weekly XP leagues (roadmap P4.1), the opt-in social
   layer. Leagues are **per-exam** (keyed by the exam_progress key: `P`/`FM`/`MAS-I`).

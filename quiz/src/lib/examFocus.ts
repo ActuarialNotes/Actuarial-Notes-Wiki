@@ -85,6 +85,18 @@ export function readerExams<T extends ExamPage>(
   })
 }
 
+/** The exams the reader has marked as passed, which the switcher's Edit lists so a mistake can be undone. */
+export function passedExams<T extends ExamPage>(
+  pages: readonly T[],
+  progress: Record<string, string>,
+  variants: Record<string, string | null>,
+): T[] {
+  return pages.filter(p => {
+    const key = wikiExamIdToProgressKey(p.examId)
+    return progress[key] === 'completed' && matchesSelectedVariant(key, p.examId, variants[key])
+  })
+}
+
 /** The reader's exam with the nearest date still to come, or null when none has one. */
 export function nearestSittingExam<T extends ExamPage>(
   exams: readonly T[],

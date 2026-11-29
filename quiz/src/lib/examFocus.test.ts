@@ -4,7 +4,7 @@ import { TRACKS } from '../data/tracks'
 import {
   addExamBody, addExamSections, addressFocus, browserExamsToMerge, daysAwayLabel, daysLeftLabel, daysUntil,
   focusOnLoad, isUsableExamDate, nearestSittingExam, offeredSittings, parseBrowserExams, parseStoredFocus,
-  readerExams, resolveFocus, switchDestination, switcherRows, variantForPage, type ExamPage,
+  passedExams, readerExams, resolveFocus, switchDestination, switcherRows, variantForPage, type ExamPage,
 } from './examFocus'
 
 const page = (examId: string, examLabel = `Exam ${examId}`, examTopic = 'Topic'): ExamPage =>
@@ -42,6 +42,11 @@ describe('the reader\'s exams', () => {
     const progress = { P: 'in_progress', FM: 'completed', 'CAS-6': 'in_progress' }
     expect(readerExams(PAGES, progress, { 'CAS-6': 'CA' }).map(e => e.examId)).toEqual(['P-1', '6C'])
     expect(readerExams(PAGES, progress, { 'CAS-6': 'US' }).map(e => e.examId)).toEqual(['P-1', '6U'])
+  })
+
+  it('lists the passed ones apart, so a pass marked by mistake can be undone', () => {
+    const progress = { P: 'in_progress', FM: 'completed', 'MAS-I': 'not_started', 'CAS-6': 'completed' }
+    expect(passedExams(PAGES, progress, { 'CAS-6': 'CA' }).map(e => e.examId)).toEqual(['FM-2', '6C'])
   })
 
   it('names the region a page stands for', () => {

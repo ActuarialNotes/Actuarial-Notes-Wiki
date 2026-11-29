@@ -1,7 +1,8 @@
 // The exam switcher (docs/redesign-spec.md §6; canvas `Switcher`): the
 // reader's exams, each with its logo, the days left and its syllabus bar, the
 // one in focus checked. Tapping one puts it in focus everywhere and closes the
-// sheet. Edit holds change date, mark as passed and remove (R10). Add an exam
+// sheet. Edit holds change date, mark as passed and remove (R10), and lists
+// the exams marked as passed, each with Not passed to put it back. Add an exam
 // and the date question are popups of their own (AddExamFlow.tsx), each with
 // a Close button, over the page they were opened on.
 
@@ -16,7 +17,7 @@ import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
-import { daysLeftLabel, switchDestination, switcherRows, type SwitcherRow } from '@/lib/examFocus'
+import { daysLeftLabel, passedExams, switchDestination, switcherRows, type SwitcherRow } from '@/lib/examFocus'
 import { isExamInDevelopment } from '@/lib/examStatus'
 import { computeExamReadiness } from '@/lib/readiness'
 import { cn } from '@/lib/utils'
@@ -58,7 +59,7 @@ export default function ExamSwitcherSheet() {
   const adding = useExamSwitcher(s => s.adding)
   const close = useExamSwitcher(s => s.close)
   const { exams, active, select, syllabi } = useExamInFocus()
-  const { targetDates, saveExamRows, updateTargetDate } = useExamProgress()
+  const { targetDates, saveExamRows, updateTargetDate, progress, examVariants } = useExamProgress()
   const { records } = useConceptMastery()
   const navigate = useNavigate()
   const location = useLocation()
@@ -104,6 +105,16 @@ export default function ExamSwitcherSheet() {
     if (!page || isExamInDevelopment(wikiExamIdToProgressKey(page.examId), page.examId)) return null
     return examChoiceFor(page)
   }, [visiting, exams, syllabi])
+
+  // Marked as passed: listed under Edit, so a mistake can be put back.
+  const passed = useMemo(() => passedExams(syllabi, progress, examVariants), [syllabi, progress, examVariants])
+
+  async function unpass(page: (typeof passed)[number]) {
+    setError(null)
+    const key = wikiExamIdToProgressKey(page.examId)
+    const ok = await saveExamRows([{ exam_id: key, status: 'in_progress', target_date: targetDates[key] ?? null }])
+    if (!ok) setError(`${examRowName(page)} wasn't changed. Check your connection and try again.`)
+  }
 
   const nameOf = (row: SwitcherRow) => {
     const page = exams.find(e => e.examId === row.examId)
@@ -192,6 +203,31 @@ export default function ExamSwitcherSheet() {
               </div>
             </li>
           ))}
+          {passed.length > 0 && (
+            <li className="mt-3 flex flex-col gap-2.5">
+              <h3 className="text-[15px] font-semibold">Passed</h3>
+              <ul className="flex flex-col gap-2.5" data-testid="exam-switcher-passed">
+                {passed.map(page => {
+                  const key = wikiExamIdToProgressKey(page.examId)
+                  const name = examRowName(page)
+                  return (
+                    <li
+                      key={page.examId}
+                      role="group"
+                      aria-label={`${name}, passed`}
+                      className="grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-3.5 rounded-[18px] border-[1.5px] border-border p-4"
+                    >
+                      <ExamLogo examKey={key} size="md" />
+                      <span className="truncate text-[17px] font-bold">{name}</span>
+                      <button type="button" className={EDIT_ACTION} onClick={() => unpass(page)}>
+                        Not passed
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </li>
+          )}
         </ul>
       ) : (
         <div role="radiogroup" aria-label="Exam in focus" className="flex flex-col gap-2.5">

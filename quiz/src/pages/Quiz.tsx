@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useBack } from '@/hooks/useBack'
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { Loader2, X, AlertCircle } from 'lucide-react'
@@ -591,6 +591,13 @@ export default function Quiz() {
   // go. That is a choice, not a property of the mode: a practice exam run for
   // feedback reveals too, and a quiz run as a dry run holds everything back.
   const showExplanation = isLocked && reveal === 'during'
+
+  // Checked, the question folds to one line and the verdict leads the page, so
+  // the reader is taken back to the top: left where they pressed Check, they
+  // would land halfway down the solution. Before paint, so nothing jumps.
+  useLayoutEffect(() => {
+    if (showExplanation) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [showExplanation])
 
   // The progress bar: one segment per question, in its answer's colour while
   // answers show as the quiz goes (lib/sessionProgress.ts).

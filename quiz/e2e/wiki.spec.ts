@@ -271,6 +271,23 @@ test.describe('learn', () => {
     await expect(general.getByRole('button', { name: /General Probability/ })).toHaveAttribute('aria-expanded', 'false')
   })
 
+  test('opening an objective below an open one keeps it under the finger', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 })
+    await page.goto(EXAM)
+    const general = page.locator('[data-objective="General Probability"]')
+    await general.getByRole('button', { name: /General Probability/ }).click()
+    await expect(general.getByRole('link', { name: 'Bayes Theorem, New' })).toBeVisible()
+    // Scrolled down past General Probability's lines to the next card…
+    const uni = page.locator('[data-objective="Univariate Random Variables"]')
+    await uni.scrollIntoViewIfNeeded()
+    const before = (await uni.boundingBox())!.y
+    await uni.getByRole('button', { name: /Univariate Random Variables/ }).click()
+    await expect(general.getByRole('button', { name: /General Probability/ })).toHaveAttribute('aria-expanded', 'false')
+    // …the card tapped stays where it was, though the one above has folded shut.
+    await page.waitForTimeout(500)
+    expect(Math.abs((await uni.boundingBox())!.y - before)).toBeLessThan(4)
+  })
+
   test('the foot rows hold the readings, the format, the prerequisites and the fact check', async ({ page }) => {
     await page.goto(EXAM)
     const exam = page.getByTestId('exam-page')

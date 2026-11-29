@@ -205,7 +205,7 @@ export function ObjectiveCard({
   /** The reader's standing on it; null while the syllabus is loading. */
   figures: SyllabusObjective | null
   open: boolean
-  onToggle: () => void
+  onToggle: (e: React.MouseEvent<HTMLButtonElement>) => void
   pillState: (name: string) => PillState
   from: string
   onOpenPill: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void

@@ -3,21 +3,29 @@
 // a reader with no exams opens it from the Add an exam row (ExamScope.tsx).
 // What each lists is lib/examFocus.ts.
 
-import { useId, useMemo, useState } from 'react'
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Calendar, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
 import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
+import { useConceptMastery } from '@/hooks/useConceptMastery'
+import { useSubscription } from '@/hooks/useSubscription'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import { PlanForming } from '@/components/switcher/PlanForming'
 import { loadGuideBody, saveBody, type GuideBody } from '@/lib/bodyFilter'
 import {
   addExamBody, addExamSections, daysAwayLabel, isUsableExamDate, offeredSittings, variantForPage,
   type AddExamRow, type AddExamSection, type ExamPage,
 } from '@/lib/examFocus'
-import { loadStudyPlanConfig, saveStudyPlanConfig } from '@/lib/studyPlan'
+import { readTodayLevelUps } from '@/lib/dailyProgressStore'
+import { defaultReadyPreset, inWindow, isUsableReadyDate, readyOptions, windowWeeks, type ReadyPreset } from '@/lib/planSetup'
+import {
+  generateStudyPlan, loadStudyPlanConfig, saveCachedStudyPlan, saveStudyPlanConfig, todayISO,
+  type StudyPlan, type TargetStrengthLevel,
+} from '@/lib/studyPlan'
 import { cn } from '@/lib/utils'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { requirementDisplayName, wikiRoute } from '@/lib/wikiRoutes'
@@ -40,15 +48,29 @@ export interface ExamChoice {
   name: string
 }
 
-/** Adds an exam to the reader's, with its date, and puts it in focus. */
+/** What the reader chose for their study plan (Pro): the ready date and the order. */
+export interface PlanChoice {
+  readyDate: string | null
+  strategy: TargetStrengthLevel
+}
+
+/** Adds an exam to the reader's, with its date (and its plan's settings), and puts it in focus. */
 export function useAddExam() {
   const { saveExamRows, updateStudyPlanConfig, setFocusId } = useExamProgress()
-  return async (exam: ExamChoice, date: string | null): Promise<boolean> => {
+  return async (exam: ExamChoice, date: string | null, planChoice: PlanChoice | null = null): Promise<boolean> => {
     if (!await saveExamRows([{ exam_id: exam.key, status: 'in_progress', target_date: date }])) return false
     // An exam sat under a syllabus per region: the page picked says which.
     const variant = variantForPage(exam.key, exam.examId)
-    if (variant) {
-      const config = { ...loadStudyPlanConfig(exam.key), examVariant: variant }
+    if (variant || planChoice) {
+      const config = {
+        ...loadStudyPlanConfig(exam.key),
+        ...(variant ? { examVariant: variant } : {}),
+        ...(planChoice ? {
+          targetReadyDate: planChoice.readyDate,
+          targetStrengthLevel: planChoice.strategy,
+          planStartDate: todayISO(),
+        } : {}),
+      }
       saveStudyPlanConfig(exam.key, config)
       await updateStudyPlanConfig(exam.key, config)
     }
@@ -82,7 +104,7 @@ const OPTION = cn(
 )
 
 export function ExamDateStep({
-  exam, current, mode, onBack, onClose, onConfirm, error,
+  exam, current, mode, onBack, onClose, onConfirm, error, confirmLabel,
 }: {
   exam: ExamChoice
   /** Closes the popup the step is drawn in. */
@@ -93,23 +115,29 @@ export function ExamDateStep({
   onBack?: () => void
   onConfirm: (date: string | null) => void | Promise<void>
   error?: string | null
+  /** The button's words, when the flow goes on past this screen. */
+  confirmLabel?: string
 }) {
   const titleId = useId()
   const today = useMemo(() => new Date(), [])
   const sittings = useMemo(() => offeredSittings(exam.key, today), [exam.key, today])
   const [choice, setChoice] = useState<DateChoice>(() => {
-    if (mode === 'edit') {
+    if (mode === 'edit' || current) {
       if (!current) return { kind: 'unsure' }
-      const match = sittings.find(s => s.date === current)
+      const match = sittings.find(s => s.date === current || inWindow(current, s.id, s.endDate))
       return match ? { kind: 'sitting', id: match.id } : { kind: 'other' }
     }
     return sittings[0] ? { kind: 'sitting', id: sittings[0].id } : { kind: 'unsure' }
   })
-  const [other, setOther] = useState(() => (mode === 'edit' && current && !sittings.some(s => s.date === current) ? current : ''))
+  // The day inside a window: the one the reader booked, or the window's first day to come.
+  const [day, setDay] = useState<string | null>(() => current ?? null)
+  const [other, setOther] = useState(() => (current && !sittings.some(s => s.date === current || inWindow(current, s.id, s.endDate)) ? current : ''))
   const [saving, setSaving] = useState(false)
 
+  const picked = choice.kind === 'sitting' ? sittings.find(s => s.id === choice.id) ?? null : null
+  const pickedDay = picked && day && inWindow(day, picked.date, picked.endDate) ? day : null
   const date = choice.kind === 'sitting'
-    ? sittings.find(s => s.id === choice.id)?.date ?? null
+    ? pickedDay ?? picked?.date ?? null
     : choice.kind === 'other' ? other : null
   const ready = choice.kind !== 'other' || isUsableExamDate(other, today)
 
@@ -119,6 +147,7 @@ export function ExamDateStep({
     try { await onConfirm(date || null) } finally { setSaving(false) }
   }
 
+  const todayKey = todayISO()
   const row = (on: boolean) => (on ? 'border-2 border-foreground' : 'border-[1.5px] border-border hover:border-foreground')
 
   return (
@@ -145,8 +174,8 @@ export function ExamDateStep({
         {sittings.map(s => {
           const on = choice.kind === 'sitting' && choice.id === s.id
           return (
+            <Fragment key={s.id}>
             <button
-              key={s.id}
               type="button"
               role="radio"
               aria-checked={on}
@@ -159,8 +188,13 @@ export function ExamDateStep({
               </span>
               {on && <CheckMark className="h-7 w-7 text-foreground" />}
             </button>
+            {on && s.endDate && (
+              <WindowDayPicker start={s.id} end={s.endDate} today={todayKey} value={date} onPick={setDay} />
+            )}
+            </Fragment>
           )
         })}
+
         <button
           type="button"
           role="radio"
@@ -200,10 +234,283 @@ export function ExamDateStep({
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
 
       <Button size="main" className="mt-auto w-full shrink-0" disabled={!ready || saving} onClick={confirm}>
-        {mode === 'add' ? `Add ${exam.name}` : 'Save date'}
+        {confirmLabel ?? (mode === 'add' ? `Add ${exam.name}` : 'Save date')}
       </Button>
     </div>
   )
+}
+
+const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+
+/** The days of a sitting's window, for the reader to say which one they booked. */
+function WindowDayPicker({
+  start, end, today, value, onPick,
+}: {
+  start: string
+  end: string
+  today: string
+  value: string | null
+  onPick: (date: string) => void
+}) {
+  const labelId = useId()
+  const weeks = useMemo(() => windowWeeks(start, end, today), [start, end, today])
+  return (
+    <div className="flex flex-col gap-2 px-1 pb-1" data-testid="exam-day">
+      <span id={labelId} className="text-[15px] font-semibold">Which day?</span>
+      <div role="group" aria-labelledby={labelId} className="grid grid-cols-7 gap-1.5">
+        {WEEKDAYS.map((d, i) => (
+          <span key={i} aria-hidden="true" className="text-center text-xs font-semibold">{d}</span>
+        ))}
+        {weeks.flat().map(cell => {
+          if (!cell.inWindow) return <span key={cell.date} aria-hidden="true" />
+          const on = cell.date === value
+          return (
+            <button
+              key={cell.date}
+              type="button"
+              aria-pressed={on}
+              aria-label={new Date(`${cell.date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
+              disabled={!cell.open}
+              onClick={() => onPick(cell.date)}
+              className={cn(
+                'flex h-10 items-center justify-center rounded-xl text-[15px] font-semibold tabular-nums disabled:opacity-35',
+                on ? 'bg-foreground text-background' : 'border-[1.5px] border-border hover:border-foreground',
+                FOCUS_RING,
+              )}
+            >
+              {cell.day}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+function StepHeader({ exam, onBack, onClose }: { exam: ExamChoice; onBack?: () => void; onClose?: () => void }) {
+  return (
+    <div className="flex items-center gap-3">
+      {onBack && (
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label="Back"
+          className={cn('-ml-3 flex h-11 w-11 items-center justify-center rounded-full', FOCUS_RING)}
+        >
+          <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
+        </button>
+      )}
+      <ExamLogo examKey={exam.key} size="md" />
+      <span className="truncate text-[17px] font-semibold">{exam.name}</span>
+      {onClose && <CloseButton onClose={onClose} />}
+    </div>
+  )
+}
+
+const pickRow = (on: boolean) => (on ? 'border-2 border-foreground' : 'border-[1.5px] border-border hover:border-foreground')
+
+function shortDay(iso: string): string {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
+}
+
+type ReadyChoice = { kind: 'preset'; preset: ReadyPreset } | { kind: 'other' }
+
+// ── When do you want to be ready? ────────────────────────────────────────────
+
+export function ReadyDateStep({
+  exam, examDate, initial, onBack, onClose, onConfirm,
+}: {
+  exam: ExamChoice
+  examDate: string
+  initial: string | null
+  onBack: () => void
+  onClose?: () => void
+  onConfirm: (readyDate: string) => void
+}) {
+  const titleId = useId()
+  const today = todayISO()
+  const options = useMemo(() => readyOptions(examDate, today), [examDate, today])
+  const [choice, setChoice] = useState<ReadyChoice>(() => {
+    const match = initial ? options.find(o => o.usable && o.date === initial) : null
+    if (match) return { kind: 'preset', preset: match.preset }
+    if (initial) return { kind: 'other' }
+    const preset = defaultReadyPreset(examDate, today)
+    return preset ? { kind: 'preset', preset } : { kind: 'other' }
+  })
+  const [other, setOther] = useState(() => (initial && !options.some(o => o.date === initial) ? initial : ''))
+
+  const readyDate = choice.kind === 'preset' ? options.find(o => o.preset === choice.preset)!.date : other
+  const ok = choice.kind === 'preset' || isUsableReadyDate(other, examDate, today)
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="ready-date">
+      <StepHeader exam={exam} onBack={onBack} onClose={onClose} />
+      <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">When do you want to be ready?</h2>
+      <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-2.5">
+        {options.filter(o => o.usable).map(o => {
+          const on = choice.kind === 'preset' && choice.preset === o.preset
+          return (
+            <button
+              key={o.preset}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => setChoice({ kind: 'preset', preset: o.preset })}
+              className={cn(OPTION, 'min-h-[68px] py-2.5', pickRow(on))}
+            >
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-lg font-bold">{o.label}</span>
+                <span className="text-sm">{shortDay(o.date)}</span>
+              </span>
+              {on && <CheckMark className="h-7 w-7 text-foreground" />}
+            </button>
+          )
+        })}
+        <button
+          type="button"
+          role="radio"
+          aria-checked={choice.kind === 'other'}
+          onClick={() => setChoice({ kind: 'other' })}
+          className={cn(OPTION, 'min-h-[60px] text-[17px] font-semibold', pickRow(choice.kind === 'other'))}
+        >
+          <Calendar className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span className="flex-1">Another date</span>
+          {choice.kind === 'other' && <CheckMark className="h-7 w-7 text-foreground" />}
+        </button>
+        {choice.kind === 'other' && (
+          <label className="flex min-h-[52px] items-center gap-3 px-[18px] text-base">
+            <span className="shrink-0">Ready date</span>
+            <input
+              type="date"
+              value={other}
+              min={addDayISO(today, 1)}
+              max={examDate}
+              onChange={e => setOther(e.target.value)}
+              autoFocus
+              className={cn('h-11 min-w-0 flex-1 rounded-xl border-[1.5px] border-border bg-ground px-3 text-base text-foreground [color-scheme:light] dark:[color-scheme:dark]', FOCUS_RING)}
+            />
+          </label>
+        )}
+      </div>
+      <Button size="main" className="mt-auto w-full shrink-0" disabled={!ok} onClick={() => onConfirm(readyDate)}>
+        Next
+      </Button>
+    </div>
+  )
+}
+
+function addDayISO(iso: string, n: number): string {
+  const d = new Date(`${iso}T12:00:00`)
+  d.setDate(d.getDate() + n)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+// ── How do you want to study? ────────────────────────────────────────────────
+
+const STRATEGIES = [
+  { value: 'strong_all', label: 'Syllabus order', desc: 'The concepts in the order the syllabus lists them.', icon: BookOpen },
+  { value: 'strong_key', label: 'Heaviest topics first', desc: 'The topics worth the most on the exam first.', icon: Sparkles },
+] as const
+
+export function StrategyStep({
+  exam, initial, onBack, onClose, onConfirm, error,
+}: {
+  exam: ExamChoice
+  initial: TargetStrengthLevel
+  onBack: () => void
+  onClose?: () => void
+  onConfirm: (strategy: TargetStrengthLevel) => void | Promise<void>
+  error?: string | null
+}) {
+  const titleId = useId()
+  const [strategy, setStrategy] = useState<TargetStrengthLevel>(initial)
+  const [saving, setSaving] = useState(false)
+
+  async function confirm() {
+    if (saving) return
+    setSaving(true)
+    try { await onConfirm(strategy) } finally { setSaving(false) }
+  }
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="plan-strategy">
+      <StepHeader exam={exam} onBack={onBack} onClose={onClose} />
+      <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">How do you want to study?</h2>
+      <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-2.5">
+        {STRATEGIES.map(o => {
+          const on = strategy === o.value
+          const Icon = o.icon
+          return (
+            <button
+              key={o.value}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => setStrategy(o.value)}
+              className={cn(OPTION, 'min-h-[76px] py-3', pickRow(on))}
+            >
+              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-lg font-bold">{o.label}</span>
+                <span className="text-sm">{o.desc}</span>
+              </span>
+              {on && <CheckMark className="h-7 w-7 text-foreground" />}
+            </button>
+          )
+        })}
+      </div>
+      {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
+      <Button size="main" className="mt-auto w-full shrink-0" disabled={saving} onClick={confirm}>
+        {`Add ${exam.name}`}
+      </Button>
+    </div>
+  )
+}
+
+// ── The plan forming ─────────────────────────────────────────────────────────
+
+/** Builds the new exam's plan the way Today will, keeps it as today's, and plays it forming. */
+function PlanFormingStep({
+  exam, examDate, onDone, doneLabel,
+}: {
+  exam: ExamChoice
+  examDate: string | null
+  onDone: () => void
+  doneLabel: string
+}) {
+  const { syllabi } = useWikiSyllabus()
+  const { records, loading } = useConceptMastery()
+  const { updateStudyPlanCache } = useExamProgress()
+  const [plan, setPlan] = useState<StudyPlan | null>(null)
+  const built = useRef(false)
+  const syllabus = syllabi.find(s => s.examId === exam.examId) ?? null
+
+  useEffect(() => {
+    if (built.current || loading || !syllabus) return
+    built.current = true
+    const fresh = generateStudyPlan({
+      examId: exam.key,
+      syllabus,
+      masteryRecords: records,
+      config: { ...loadStudyPlanConfig(exam.key) },
+      examDate,
+      todaysLevelUps: readTodayLevelUps().map(lu => lu.conceptSlug),
+    })
+    // Today reads this plan as today's, so what the reader watched forming is what it shows.
+    saveCachedStudyPlan(fresh)
+    updateStudyPlanCache(exam.key, fresh).catch(() => { /* best-effort */ })
+    setPlan(fresh)
+  }, [loading, syllabus, records, exam.key, examDate, updateStudyPlanCache])
+
+  // With nothing to build from (no syllabus bundled), the flow simply ends.
+  useEffect(() => {
+    if (!syllabus && syllabi.length > 0) onDone()
+  }, [syllabus, syllabi.length, onDone])
+
+  if (!plan) {
+    return <div className="flex min-h-[320px] flex-1" data-testid="plan-forming" aria-busy="true" />
+  }
+  return <PlanForming plan={plan} examDate={examDate} examKey={exam.key} examName={exam.name} onDone={onDone} doneLabel={doneLabel} />
 }
 
 // ── Add an exam ──────────────────────────────────────────────────────────────
@@ -387,26 +694,94 @@ export function AddExamFlow({
 }) {
   const navigate = useNavigate()
   const addExam = useAddExam()
+  // The study plan's questions are Pro's: a free reader's session has no plan to pace.
+  const { isPro } = useSubscription()
   const [picked, setPicked] = useState<ExamChoice | null>(initial)
+  const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming'>('date')
+  const [date, setDate] = useState<string | null>(null)
+  const [readyDate, setReadyDate] = useState<string | null>(null)
+  const [planChoice, setPlanChoice] = useState<PlanChoice | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   if (!picked) {
-    return <AddExamList onPick={exam => { setError(null); setPicked(exam) }} onBack={onBack} onClose={onClose} onLeave={onLeave} titleId={titleId} />
+    return <AddExamList onPick={exam => { setError(null); setStep('date'); setPicked(exam) }} onBack={onBack} onClose={onClose} onLeave={onLeave} titleId={titleId} />
   }
+
+  const finish = () => {
+    onDone?.()
+    navigate(to, { replace: to === '/' })
+  }
+
+  async function add(exam: ExamChoice, examDate: string | null, choice: PlanChoice | null) {
+    if (!await addExam(exam, examDate, choice)) {
+      setError(`${exam.name} wasn't added. Check your connection and try again.`)
+      return
+    }
+    if (choice) {
+      setPlanChoice(choice)
+      setStep('forming')
+    } else {
+      finish()
+    }
+  }
+
+  const today = todayISO()
+  const hasReadyStep = (d: string | null) => !!d && defaultReadyPreset(d, today) !== null
+
+  if (step === 'forming' && planChoice) {
+    return (
+      <PlanFormingStep
+        exam={picked}
+        examDate={date}
+        onDone={finish}
+        doneLabel={to === '/' ? 'Go to Practice' : 'Go to Today'}
+      />
+    )
+  }
+
+  if (step === 'ready' && date) {
+    return (
+      <ReadyDateStep
+        exam={picked}
+        examDate={date}
+        initial={readyDate}
+        onBack={() => setStep('date')}
+        onClose={onClose}
+        onConfirm={r => { setReadyDate(r); setStep('strategy') }}
+      />
+    )
+  }
+
+  if (step === 'strategy') {
+    return (
+      <StrategyStep
+        exam={picked}
+        initial={loadStudyPlanConfig(picked.key).targetStrengthLevel}
+        error={error}
+        onBack={() => setStep(hasReadyStep(date) ? 'ready' : 'date')}
+        onClose={onClose}
+        onConfirm={strategy => add(picked, date, { readyDate: hasReadyStep(date) ? readyDate : null, strategy })}
+      />
+    )
+  }
+
   return (
     <ExamDateStep
       exam={picked}
       mode="add"
+      current={date ?? undefined}
       error={error}
+      confirmLabel={isPro ? 'Next' : undefined}
       onBack={initial ? onBack : () => setPicked(null)}
       onClose={onClose}
-      onConfirm={async date => {
-        if (!await addExam(picked, date)) {
-          setError(`${picked.name} wasn't added. Check your connection and try again.`)
+      onConfirm={async d => {
+        setError(null)
+        if (!isPro) {
+          await add(picked, d, null)
           return
         }
-        onDone?.()
-        navigate(to, { replace: to === '/' })
+        setDate(d)
+        setStep(hasReadyStep(d) ? 'ready' : 'strategy')
       }}
     />
   )

@@ -1605,7 +1605,13 @@ Other important `lib/` modules:
   module is also what the sheet lists (`switcherRows`), what Add an exam lists
   (`addExamSections`: ready and beta exams by credential, in-development ones folded; it is the
   full ladder) and which sittings "When is your exam?" offers (`offeredSittings`: rows of
-  `data/examSittings.ts`, never made up). A **visitor's exams live in the browser**
+  `data/examSittings.ts`, never made up; a sitting held over a window then asks which day,
+  `windowWeeks` in `lib/planSetup.ts`). With Pro the flow goes on to the plan's own questions —
+  **When do you want to be ready?** (the day before, 1 week or 2 weeks before, or another date)
+  and **How do you want to study?** (syllabus order or heaviest topics first) — saves them as the
+  exam's study-plan config, builds the plan Today will show and plays it forming, from the ready
+  date back to today (`components/switcher/PlanForming.tsx`, paced by `lib/planForming.ts`). A free
+  reader's flow ends at the date: there is no plan to pace. A **visitor's exams live in the browser**
   (`quiz.browserExams`, read and written by the same context, joined to the account once on
   sign-in), so `useExamProgress` works signed out and Today is open to a visitor. The screens are
   `components/switcher/`: `ExamSwitcherButton` (the control: logo, name, chevron),

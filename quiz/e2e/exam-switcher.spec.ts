@@ -240,3 +240,40 @@ test('the Quiz tab with no exams is Add an exam, and an exam with no questions s
   await none.getByRole('link', { name: 'Open its study guide' }).click()
   await expect(page).toHaveURL(/\/wiki\/exam\//)
 })
+
+test('with Pro, adding an exam asks for its day, the ready date and the order, then plays the plan forming', async ({ page }) => {
+  await signIn(page, { pro: true })
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
+
+  // The window's days, the first to come picked; the reader picks the one booked.
+  const date = page.getByTestId('exam-date')
+  const day = date.getByTestId('exam-day')
+  await expect(day.getByRole('button', { name: /January 14/ })).toHaveAttribute('aria-pressed', 'true')
+  await day.getByRole('button', { name: /January 20/ }).click()
+  await expect(day.getByRole('button', { name: /January 20/ })).toHaveAttribute('aria-pressed', 'true')
+  await date.getByRole('button', { name: 'Next' }).click()
+
+  const ready = page.getByTestId('ready-date')
+  await expect(ready.getByRole('heading', { name: 'When do you want to be ready?' })).toBeVisible()
+  await expect(ready.getByRole('radio', { name: /^2 weeks before/ })).toBeChecked()
+  await expect(ready.getByRole('radio', { name: /^The day before/ })).toContainText('Jan 19')
+  await ready.getByRole('radio', { name: /^1 week before/ }).click()
+  await ready.getByRole('button', { name: 'Next' }).click()
+
+  const strategy = page.getByTestId('plan-strategy')
+  await expect(strategy.getByRole('radio', { name: /^Syllabus order/ })).toBeChecked()
+  await strategy.getByRole('radio', { name: /^Heaviest topics first/ }).click()
+  await strategy.getByRole('button', { name: 'Add Exam P' }).click()
+
+  const forming = page.getByTestId('plan-forming')
+  await expect(forming.getByRole('heading', { name: 'Your study plan' })).toBeVisible({ timeout: 30_000 })
+  const skip = forming.getByRole('button', { name: 'Skip' })
+  if (await skip.isVisible()) await skip.click()
+  await expect(forming).toContainText('Ready by Wed, Jan 13')
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('actuarial_study_plan_config_v1_P') ?? 'null')))
+    .toMatchObject({ targetReadyDate: '2027-01-13', targetStrengthLevel: 'strong_key' })
+  await forming.getByRole('button', { name: 'Go to Today' }).click()
+  await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
+})

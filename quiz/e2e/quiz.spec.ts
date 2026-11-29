@@ -38,6 +38,28 @@ test.describe('quiz', () => {
   })
 })
 
+// Checked, the question folds to one line and the verdict leads the page, so
+// the page goes back to its top: left where Check was pressed, a reader on a
+// phone landed halfway down the solution.
+test.describe('the reveal', () => {
+  test('opens at the top of the page', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 480 })
+    await page.goto('/quiz?ids=p-004')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const optionD = page.getByRole('button', { name: 'Option D' })
+    await expect(startQuiz.or(optionD).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+    await optionD.scrollIntoViewIfNeeded()
+    await optionD.click()
+    const check = page.getByRole('button', { name: 'Check' })
+    await check.scrollIntoViewIfNeeded()
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+    await check.click()
+    await expect(page.getByRole('button', { name: /Finish Quiz/i })).toBeVisible()
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  })
+})
+
 // Each question starts clean: a free-entry answer typed on one question, and the
 // self-grade given to it, must not still be showing on the next one. Both used
 // to leak — the pending answer was cleared a frame too late for the card to see,

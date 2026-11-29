@@ -802,8 +802,15 @@ function FlashcardsDeck() {
   // wherever the last one was left — start each one at its top.
   const focusScrollRef = useRef<HTMLDivElement>(null)
   const activeCardName = activeCard?.name
+  // Out of focus mode the page itself scrolls, and the same holds: a long back
+  // left the next card opening halfway down. The first card is left to the
+  // router, which opens a visit at the top and Back where it was left.
+  const shownCardRef = useRef<string | undefined>(undefined)
   useEffect(() => {
     focusScrollRef.current?.scrollTo({ top: 0 })
+    const previous = shownCardRef.current
+    shownCardRef.current = activeCardName
+    if (previous !== undefined && activeCardName !== previous) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [activeCardName])
 
   // Practice's Flashcards card offers to continue where the reader left off.

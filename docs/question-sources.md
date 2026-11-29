@@ -134,7 +134,26 @@ layer: Q11a (eleven samples, each reason once), Q12a (the accepted variants list
 RBC square root and its exponents), Q15 (the R5 working as a table), Q18 and Q24a; Q24a's report
 gets back its exponents. Open for the fact check: Q8b's NFIP subsidies (pre-FIRM, grandfathering)
 predate FEMA's Risk Rating 2.0, and the vault has no page to cite for the change yet, so no
-warning is written. Next: Fall 2018.
+warning is written.
+
+**Fall 2019's fact check, 29 Nov** (`.verify/_runs/2026-11-29T09-38Z-3b0f.md`): 25 verified,
+2 left open and both since resolved by the maintainer. No exhibit figure, prompt word or keyed
+figure was wrong; the faults were text broken at the report's line ends (a lost hyphen, merged
+lines) and one rebuilt explanation that dropped a definition. Q12a now uses the report's
+Sample 2, since Sample 1 subtracts 132 where the table says 133; Q8c carries a warning that
+FEMA dropped the non-compete clause from FY2019 (Horn & Webel 2023, pp.15-17). Two changes for
+the papers after it: a line-break check (lost hyphens, two lines of working on one) runs before
+a paper is written, and a rebuilt explanation keeps the report's alternative samples and
+follows one whose arithmetic closes.
+
+**Fall 2018, 29 Nov.** 26 questions, 69.5 points (the cover's), `cas6u-2018f-q1`–`q26`,
+unverified, every prompt and exhibit transcribed from the page images. None is off the
+syllabus; Q20 (Solvency II technical provisions and ORSA) stays on it as Spring 2017's
+Solvency II question did, for the fact check to confirm. Rebuilt: Q13a (all ten sample
+measures, each triangle restored), Q16 (the IRIS 7 working as a table, both samples) and Q18a
+(the RBC square root). The line-break check restored three hyphens the report's text layer
+lost (slow-paying, non-slow, going-concern). Open for the fact check: Q6b's NFIP subsidies, the
+same Risk Rating 2.0 question as Spring 2019's Q8b. Next: Spring 2018.
 
 **Question info** now prints a question's own paper's total from `data/casPassMarks.json`
 (`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't

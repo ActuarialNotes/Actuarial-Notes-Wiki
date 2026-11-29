@@ -61,7 +61,7 @@ const BENEFITS: Benefit[] = [
   {
     id: 'listen',
     title: 'Listen to Your Study Plan as a Podcast',
-    body: 'Hear the day’s concepts read aloud as one short episode, with your phone in your pocket. Each one gets its definition, its key formulas and the trap to watch for.',
+    body: 'Hear the day’s concepts read aloud as one short episode, with your phone in your pocket. Each concept gets its definition, its key formulas and the trap to watch for.',
     Art: ({ exam }) => <PodcastArt concept={exam?.concepts[1] ?? exam?.concepts[0]} />,
   },
   {
@@ -100,7 +100,7 @@ function forExam(benefit: Benefit, exam: UpgradeExam | null): Benefit {
       title: pearson ? 'Practice in the Pearson VUE Spreadsheet' : 'Practice in Excel',
       body: pearson
         ? `A question opens beside the spreadsheet ${exam.label} is sat with, its tables already in, and your formulas are checked against Pearson VUE’s own list of functions.`
-        : `A question opens beside a spreadsheet, as ${exam.label} is sat with Excel, its tables already in.`,
+        : `${exam.label} is sat with Excel, so a question opens beside a spreadsheet with its tables already in.`,
     }
   }
   if (benefit.id === 'analytics' && !exam.writtenFeedback) {
@@ -120,7 +120,7 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 
 // What a reader sees when checkout or a code fails: never the server's own
 // words (R5 in the app-copy skill), which can be a config error or "Unauthorized".
-const CHECKOUT_FAILED = 'Checkout didn’t open. Try again in a minute, or contact us from Settings if it keeps happening.'
+const CHECKOUT_FAILED = 'Checkout didn’t open. Try again in a minute, or contact us from Help if it keeps happening.'
 
 /** The redeem-beta-code function's errors, said the way a reader needs them. */
 function betaCodeMessage(raw: string): string {
@@ -241,7 +241,7 @@ export default function Upgrade() {
         <div className="flex flex-1 flex-col gap-9 px-5 pb-8 pt-5">
           <div className="flex flex-col gap-3">
             <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-balance">
-              {exam ? <>Pace your <span className={ACCENT_TEXT}>{exam.label}</span> study to your exam date.</> : 'Pace your study to your exam date.'}
+              {exam ? <>Pace your <span className={ACCENT_TEXT}>{exam.label}</span> study plan to your exam date.</> : 'Pace your study plan to your exam date.'}
             </h1>
             <p className="text-[17px] leading-normal" data-testid="upgrade-lead">
               {exam?.daysLeft

@@ -496,5 +496,5 @@ def salvage_and_subrogation():
     person(f, 270, 268, 62)
     label(f, 270, 320, "subrogation", size=12)
     f.arrow(236, 262, cx + w / 2 + 8, (ys + yn) / 2, colour=INK, width=2)
-    label(f, 214, 214, "+160", anchor="start", size=12)
+    label(f, 208, 238, "+160", anchor="end", size=12)
     return f

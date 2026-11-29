@@ -5,7 +5,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { MoreHorizontal } from 'lucide-react'
-import { ACTION_MENU_ROW_CLASS, ConceptActionMenu } from '@/components/ConceptActionMenu'
+import { ACTION_MENU_ICON, ACTION_MENU_ROW_CLASS, ConceptActionMenu } from '@/components/ConceptActionMenu'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
 
@@ -85,7 +85,7 @@ export function MoreRow({
 }) {
   return (
     <button type="button" role="menuitem" aria-pressed={pressed} onClick={onClick} className={ACTION_MENU_ROW_CLASS}>
-      <span className="flex h-4 w-4 shrink-0 items-center justify-center [&>svg]:h-4 [&>svg]:w-4">{icon}</span>
+      <span className={ACTION_MENU_ICON}>{icon}</span>
       <span className="flex-1 whitespace-nowrap text-left">{children}</span>
     </button>
   )

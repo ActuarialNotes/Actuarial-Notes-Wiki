@@ -114,7 +114,7 @@ export function SessionCard({
         {view.steps.map(step => (
           <span key={step.kind} className="overflow-hidden rounded bg-border" style={{ flex: `${step.count} 1 0` }}>
             <span
-              className="block h-full rounded bg-pick transition-[width] duration-300"
+              className="block h-full rounded bg-tint transition-[width] duration-300"
               style={{ width: `${(step.attempted / step.count) * 100}%` }}
             />
           </span>

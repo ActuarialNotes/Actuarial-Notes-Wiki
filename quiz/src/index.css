@@ -39,12 +39,19 @@
     --radius: 0.5rem;
     --shadow-sheet: rgba(0,0,0,0.30);
     /* The pick — the fill of whatever is *chosen* (a selected chip, an open
-       dropdown, the picked menu row, an active tool). Black and white outside
-       an exam; `examAccentStyle` sets it to the exam's own vivid hue inside
-       one. A full colour, not an HSL triple, so the exam can replace it.
-       Style guide §7.0 (Ink). */
+       dropdown, the picked menu row, an active tool). Black and white, inside
+       an exam too: no control wears the exam's colour. Style guide §7.0 (Ink). */
     --pick: hsl(var(--foreground));
     --pick-foreground: hsl(var(--background));
+    /* The tint — the fill of a *mark* (a progress bar, a Level 3 square, the
+       day studied). The text colour outside an exam; `examAccentStyle` sets it
+       to the exam's own vivid hue inside one. A full colour, so the exam can
+       replace it. Never a button's fill. */
+    --tint: hsl(var(--foreground));
+    /* How much of the tint a Level 1 / Level 2 square takes over the ground
+       (the neutral greys below, made of the tint). */
+    --level-1-mix: 42%;
+    --level-2-mix: 66%;
     /* The redesign's base (docs/redesign-spec.md §2, style guide §13).
        `--ground` is the one background a redesigned screen and its popups are
        drawn on: white here, black in the dark theme, with no card surface a
@@ -86,6 +93,9 @@
     --shadow-sheet: rgba(0,0,0,0.75);
     --pick: hsl(var(--foreground));
     --pick-foreground: hsl(var(--background));
+    --tint: hsl(var(--foreground));
+    --level-1-mix: 36%;
+    --level-2-mix: 66%;
     --ground: 0 0% 0%;
     --level-1: 0 0% 36%;
     --level-2: 0 0% 66%;

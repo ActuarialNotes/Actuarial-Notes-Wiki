@@ -345,7 +345,7 @@ export default function Upgrade() {
               onClick={handleUpgrade}
               disabled={waiting}
               size="main"
-              className={cn('w-full', exam && 'bg-[var(--exam-accent-vivid)] text-white hover:bg-[var(--exam-accent-vivid)] hover:opacity-90')}
+              className="w-full"
               data-testid="upgrade-get-pro"
             >
               {submitting ? (

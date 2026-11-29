@@ -1,6 +1,7 @@
 /**
- * The level square: a concept's level as a small rounded square in neutral
- * shades (docs/redesign-spec.md §2.2, style guide §13.2).
+ * The level square: a concept's level as a small rounded square in shades of
+ * the tint (docs/redesign-spec.md §2.2, style guide §13.2): neutral greys
+ * outside an exam, the exam's own colour inside one (`examAccentStyle`).
  *
  *   New        empty, outlined in the line colour
  *   Level 1    the lighter grey
@@ -19,12 +20,15 @@
 import type { MasteryState } from './mastery'
 import { MASTERY_LABEL } from './masteryBadge'
 
-/** Fill and edge per state. Every class is a token, so both themes follow. */
+/**
+ * Fill and edge per state. Level 1 and 2 are the tint mixed into the ground, so
+ * they are the old greys outside an exam and lighter shades of its hue inside.
+ */
 export const LEVEL_SQUARE_LOOK: Record<MasteryState, string> = {
   new: 'border-[1.5px] border-border',
-  level1: 'bg-level-1',
-  level2: 'bg-level-2',
-  level3: 'bg-foreground',
+  level1: 'bg-[color-mix(in_srgb,var(--tint)_var(--level-1-mix),hsl(var(--ground)))]',
+  level2: 'bg-[color-mix(in_srgb,var(--tint)_var(--level-2-mix),hsl(var(--ground)))]',
+  level3: 'bg-tint',
   forgotten: 'border-[1.5px] border-dashed border-foreground',
 }
 

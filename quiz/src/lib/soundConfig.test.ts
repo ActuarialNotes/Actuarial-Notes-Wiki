@@ -38,8 +38,9 @@ const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 'r
 const LAUNCHES = ['begin', 'launch', 'study'] as const
 
 /** Everything a user hears dozens of times an hour. */
-const INTERFACE = ['click', 'press', 'select', 'tick', 'toggleOn', 'toggleOff', 'navigate', 'actions',
-  'open', 'close', 'page', 'ruffle', 'shuffle', 'fileAway'] as const
+const INTERFACE = ['click', 'press', 'select', 'tick', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
+  'lift', 'lay', 'unfold', 'fold', 'discard', 'pickUp', 'putDown', 'connect',
+  'open', 'close', 'dismiss', 'page', 'ruffle', 'shuffle', 'fileAway'] as const
 
 /**
  * A thud: the low body of a stamp, a knock or a closing book. A falling sine
@@ -458,6 +459,16 @@ describe('sound catalogue', () => {
       expect(ticks.length, 'the second press has a count-in of its own').toBeLessThan(3)
     })
 
+    it('lands the plan on an open fifth, after strokes as quiet as a ruffle', () => {
+      const notes = principals(SOUND_RECIPES.planForm).map(t => t.freq)
+      expect(notes).toHaveLength(2)
+      const [low, high] = [Math.min(...notes), Math.max(...notes)]
+      expect(12 * Math.log2(high / low)).toBeCloseTo(7, 1)
+      expect(SOUND_RECIPES.planStroke.tones ?? []).toHaveLength(0)
+      expect(loudness(SOUND_RECIPES.planStroke)).toBeLessThan(loudness(SOUND_RECIPES.click))
+      expect(loudness(SOUND_RECIPES.planForm)).toBeLessThan(loudness(SOUND_RECIPES.complete))
+    })
+
     it('keeps the study cue an open fifth — no third, so it congratulates nobody', () => {
       // Opening your deck is not an achievement. A third would make this a
       // reward cue, and a reward for pressing Study is how a cue wears out.
@@ -841,7 +852,7 @@ describe('sound catalogue', () => {
         .filter(isThump).map(t => (t.gain ?? 1) * SOUND_RECIPES[event].gain))
       const press = weight('press')
       expect(press, 'press lost its body').toBeGreaterThan(0)
-      for (const event of ['click', 'select', 'tick', 'toggleOn', 'toggleOff', 'actions'] as const) {
+      for (const event of ['click', 'select', 'tick', 'toggleOn', 'toggleOff', 'lift', 'lay', 'unfold', 'fold', 'pickUp', 'putDown', 'connect'] as const) {
         expect(weight(event), `${event} has a body thumping under it`).toBeLessThan(press / 3)
       }
     })
@@ -886,6 +897,45 @@ describe('sound catalogue', () => {
       // Short enough that consecutive stops overlap into a riffle rather than
       // queueing up as separate events.
       expect(recipeDuration(SOUND_RECIPES.ruffle)).toBeLessThan(0.1)
+    })
+
+    it('flicks a dragged sheet off without landing it, under the close it replaces', () => {
+      const { dismiss, close } = SOUND_RECIPES
+      expect(dismiss.tones ?? [], 'dismiss lands with a knock').toHaveLength(0)
+      const slide = dismiss.noise!.find(n => n.to !== undefined)!
+      expect(slide.to!).toBeLessThan(slide.from)
+      expect(loudness(dismiss)).toBeLessThan(loudness(close))
+    })
+
+    it('opens a menu smaller than a popup', () => {
+      // A menu opens far more often than a popup: no slide, no thud.
+      for (const event of ['lift', 'lay'] as const) {
+        expect(SOUND_RECIPES[event].tones ?? [], `${event} has a thud`).toHaveLength(0)
+        expect(loudness(SOUND_RECIPES[event]), `${event} is as big as open`).toBeLessThan(loudness(SOUND_RECIPES.open))
+        expect(recipeDuration(SOUND_RECIPES[event])).toBeLessThan(recipeDuration(SOUND_RECIPES.open))
+      }
+    })
+
+    it('folds and unfolds under the sheets', () => {
+      for (const event of ['unfold', 'fold'] as const) {
+        expect(loudness(SOUND_RECIPES[event]), `${event} is as loud as open`).toBeLessThan(loudness(SOUND_RECIPES.open))
+      }
+    })
+
+    it('hears Back as the push falling, and a move between places as neither', () => {
+      const push = SOUND_RECIPES.navigate.noise![0]
+      const pop = SOUND_RECIPES.back.noise![0]
+      const slide = SOUND_RECIPES.slide.noise![0]
+      expect(push.to!).toBeGreaterThan(push.from)
+      expect(pop.to!).toBeLessThan(pop.from)
+      expect(slide.to).toBeUndefined()
+    })
+
+    it('removes, drags and connects with no note and no climb', () => {
+      for (const event of ['discard', 'pickUp', 'putDown', 'connect'] as const) {
+        expect(principals(SOUND_RECIPES[event]), `${event} has a melody`).toHaveLength(0)
+        expect(SOUND_RECIPES[event].combo, `${event} climbs`).toBeUndefined()
+      }
     })
 
     it('sweeps `open` upward and `close` back down', () => {

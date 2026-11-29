@@ -66,7 +66,7 @@ export function SessionMoreMenu({
   const icon = 'h-[22px] w-[22px]'
   const then = (act: () => void) => () => { onClose(); act() }
   return (
-    <Popup onClose={onClose} labelledBy="session-more-title">
+    <Popup onClose={onClose} labelledBy="session-more-title" sound="menu">
       <PopupTitle id="session-more-title" className="sr-only">More</PopupTitle>
       <ul className="-my-2 flex flex-col">
         <Row

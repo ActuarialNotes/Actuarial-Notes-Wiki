@@ -37,6 +37,7 @@ import {
 import { flashcardFoilClass } from '@/lib/flashcardFoil'
 import { hashString } from '@/lib/quests'
 import type { ConceptLevels } from '@/hooks/useConceptLevels'
+import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
 /**
@@ -615,6 +616,8 @@ export const CraftBoard = forwardRef<BoardCommands, CraftBoardProps>(function Cr
     const dx = e.clientX - g.startClient.x
     const dy = e.clientY - g.startClient.y
     if (!g.moved && Math.hypot(dx, dy) < DRAG_SLOP) return
+    // A card picked up: heard once, as the drag starts (docs/sound-design.md, "Dragging").
+    if (!g.moved && g.kind === 'node') playSound('pickUp')
     g.moved = true
     if (g.kind === 'pan') {
       view.current = { ...g.startView, x: g.startView.x + dx, y: g.startView.y + dy }
@@ -657,6 +660,9 @@ export const CraftBoard = forwardRef<BoardCommands, CraftBoardProps>(function Cr
       return
     }
     if (!body) return
+    // Dropped on a card, the connection is the cue (`onCombine`); dropped on
+    // the board, the card is set down.
+    if (cancelled || !target) playSound('putDown')
     const verdict = !cancelled && target ? latest.current.onCombine(g.name, target) : 'stay'
     if (verdict === 'bounce') {
       if (prefersReducedMotion()) {

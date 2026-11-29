@@ -18,6 +18,7 @@ import { PlaceBar, PlaceHeader, PlaceRail } from '@/components/nav/Places'
 import SoundEffects from '@/components/SoundEffects'
 import MathFocus from '@/components/MathFocus'
 import OverlayExit from '@/components/OverlayExit'
+import OverlaySound from '@/components/OverlaySound'
 import PickSlide from '@/components/PickSlide'
 import SwipeNav from '@/components/SwipeNav'
 import PaperRouter from '@/components/PaperRouter'
@@ -432,6 +433,7 @@ export default function App({ initialSession }: { initialSession: Session | null
       <WarmStudyGuides />
       <GlobalKeyHandler />
       <SoundEffects />
+      <OverlaySound />
       <OverlayExit />
       <PickSlide />
       <AuthProvider initialSession={initialSession}>

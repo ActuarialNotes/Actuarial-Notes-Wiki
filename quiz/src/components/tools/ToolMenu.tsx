@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, Bot, Braces, Check, Download, Link2, MoreHorizont
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 export interface ToolMenuItem {
   key: string
@@ -22,6 +23,7 @@ const MENU_WIDTH = 232
 async function copy(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text)
+    playSound('tick') // copied: marked done, in pencil
     return true
   } catch {
     return false

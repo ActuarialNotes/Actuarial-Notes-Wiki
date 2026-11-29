@@ -205,16 +205,20 @@ export default function Quiz() {
   // place (see "Paper on a desk" in index.css). Past the last question Next
   // finishes the quiz, which isn't a sheet to turn. A jump from the progress
   // bar stays a jump: it can be dragged through a dozen questions a second.
+  // A turn sounds like one too, `page`, however it was asked for: Next, the
+  // arrow keys or a swipe (docs/sound-design.md, "Moving between pages").
   function nextQuestion() {
     if (currentIndex + 1 >= storeQuestions.length) {
       advanceQuestion()
       return
     }
+    playSound('page')
     moveScreen('turn', advanceQuestion)
   }
 
   function goToPreviousQuestion() {
     if (currentIndex <= 0) return
+    playSound('page')
     moveScreen('return', stepBackQuestion)
   }
 
@@ -801,7 +805,7 @@ export default function Quiz() {
           onJump={goToQuestion}
         />
         {timer !== null && (
-          <QuizTimer startedAt={timer.startedAt} allowanceSeconds={timer.allowanceSeconds} plain />
+          <QuizTimer startedAt={timer.startedAt} allowanceSeconds={timer.allowanceSeconds} plain warn={mode === 'mock-exam'} />
         )}
         <button
           type="button"
@@ -974,6 +978,9 @@ export default function Quiz() {
           <Button
             onClick={handleNextFromAnswer}
             size="main"
+            // Next turns the question (`page`, played by the turn itself);
+            // only Finish, which commits, keeps the stamp.
+            {...(isLastQuestion ? {} : { 'data-sound': 'none' })}
             disabled={isLastQuestion && isSubmitting}
             className={cn(FOOT_BUTTON, 'rise-in')}
           >

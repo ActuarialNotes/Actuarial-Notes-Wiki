@@ -6,7 +6,6 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { INFO_CLOSE, InfoSheet } from '@/components/ui/InfoSheet'
 import { GROUP_ACTION_ROW, PublisherChip } from '@/components/ui/infoRows'
 import { useExamVersion } from '@/hooks/useExamVersion'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { examAbout, sittingDetailsFor } from '@/data/examSittingDetails'
 import { sittingVersionLabel, type ExamSitting } from '@/data/examSittings'
 import { sittingTimeline } from '@/lib/sittingTimeline'
@@ -110,7 +109,6 @@ function ExamSittingInfoDialog({
   sitting: ExamSitting | null
   onClose: () => void
 }) {
-  useSoundOnMount('open')
   const closeRef = useRef<HTMLButtonElement>(null)
   useEffect(() => { closeRef.current?.focus() }, [])
   useEffect(() => {

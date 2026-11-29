@@ -38,11 +38,10 @@ export function useConceptHighlight(
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
-    const clear = () => {
-      root.querySelectorAll('.wiki-link--active').forEach(el => el.classList.remove('wiki-link--active'))
-      root.classList.remove('concept-focus-mode')
-    }
-    clear()
+    // Each call undoes only what it drew, in its cleanup. Two calls can share a
+    // root (the quiz highlights its question's mentions and, separately, the
+    // concept rows under the answer): clearing the whole root up front let the
+    // second call wipe the first one's highlight on every render.
     if (!popupOpen || !popupCurrent) return
     // Focus mode only applies when the popup was opened from a specific page
     // (popupSource is set). If null (e.g. opened from Dashboard or
@@ -77,6 +76,12 @@ export function useConceptHighlight(
     if (!target) return
     target.classList.add('wiki-link--active')
     root.classList.add('concept-focus-mode')
+    let frame = 0
+    const cleanup = () => {
+      cancelAnimationFrame(frame)
+      target.classList.remove('wiki-link--active')
+      root.classList.remove('concept-focus-mode')
+    }
 
     // Expand any collapsed callout ancestors so the target becomes visible.
     let node: HTMLElement | null = target.parentElement
@@ -117,6 +122,9 @@ export function useConceptHighlight(
     // Always defer via double rAF so that:
     // 1. ConceptPopup.useEffect has run and set --concept-split-height.
     // 2. Any callout re-renders have been committed and laid out.
-    requestAnimationFrame(() => requestAnimationFrame(doScroll))
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(doScroll)
+    })
+    return cleanup
   }, [rootRef, popupOpen, popupIndex, popupOccurrences, popupOccurrenceIndex, popupSource, popupCurrent, sourcePath, scope])
 }

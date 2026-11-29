@@ -22,6 +22,7 @@ import { formatValue } from '@/lib/tools'
 import { flashcardFoilClass } from '@/lib/flashcardFoil'
 import type { ConceptLevels } from '@/hooks/useConceptLevels'
 import { KIND_TINT } from './kindTint'
+import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
 /**
@@ -324,6 +325,8 @@ export const WorkflowBoard = forwardRef<WorkflowBoardCommands, WorkflowBoardProp
     const dx = e.clientX - g.start.x
     const dy = e.clientY - g.start.y
     if (!g.moved && Math.hypot(dx, dy) < DRAG_SLOP) return
+    // A card picked up: heard once, as the drag starts (docs/sound-design.md, "Dragging").
+    if (!g.moved && g.kind === 'node') playSound('pickUp')
     g.moved = true
     if (g.kind === 'pan') view.current = { ...g.startView, x: g.startView.x + dx, y: g.startView.y + dy }
     else g.at = { x: e.clientX, y: e.clientY }
@@ -339,6 +342,7 @@ export const WorkflowBoard = forwardRef<WorkflowBoardCommands, WorkflowBoardProp
       return
     }
     gesture.current = null
+    if (g.kind === 'node' && g.moved) playSound('putDown')
     if (cancelled) {
       redraw()
       return

@@ -6,7 +6,6 @@ import { INFO_CLOSE, InfoSheet } from '@/components/ui/InfoSheet'
 import { GROUP_ACTION_ROW, PublisherChip, RowChevron, RowTile } from '@/components/ui/infoRows'
 import { useNavigate } from 'react-router-dom'
 import { ExamLogo } from '@/components/ExamLogo'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { examAbout } from '@/data/examSittingDetails'
 import { getPassRateLookup } from '@/data/pastExams'
 import type { Question } from '@/lib/parser'
@@ -110,7 +109,6 @@ function QuizExamInfoDialog({
   /** Closes the sheet and opens the question search panel. */
   onBrowse?: () => void
 }) {
-  useSoundOnMount('open')
   const closeRef = useRef<HTMLButtonElement>(null)
   useEffect(() => { closeRef.current?.focus() }, [])
   useEffect(() => {

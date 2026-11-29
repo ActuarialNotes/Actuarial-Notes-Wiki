@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Keyboard } from 'lucide-react'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
 import { BannerTile, InfoBanner, InfoSheet } from '@/components/ui/InfoSheet'
 
@@ -92,8 +91,6 @@ interface KeyboardShortcutsHelpProps {
 }
 
 export function KeyboardShortcutsHelp({ context, onClose }: KeyboardShortcutsHelpProps) {
-  // Paper: the panel sliding in.
-  useSoundOnMount('open')
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape' || e.key === '?') {

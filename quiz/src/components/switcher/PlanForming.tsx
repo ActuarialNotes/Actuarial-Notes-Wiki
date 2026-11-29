@@ -11,6 +11,7 @@ import {
   buildFormingTimeline, buildPlanFormingDays, formingIndexAt, peakDailyLoad, summarizeFormingDays,
   type PlanFormingDay,
 } from '@/lib/planForming'
+import { playSound } from '@/lib/soundEngine'
 import type { StudyPlan } from '@/lib/studyPlan'
 import { cn } from '@/lib/utils'
 
@@ -76,6 +77,19 @@ export function PlanForming({
     frame.current = requestAnimationFrame(step)
     return () => cancelAnimationFrame(frame.current)
   }, [done, timeline])
+
+  // The pencil: a stroke for each day the sweep fills with concepts, and the
+  // fifth when the plan is drawn (docs/sound-design.md, "The plan forming").
+  // Skipping lands it at once.
+  const stroked = useRef(index)
+  useEffect(() => {
+    if (done || index === stroked.current) return
+    stroked.current = index
+    if ((days[index]?.concepts.length ?? 0) > 0) playSound('planStroke')
+  }, [index, done, days])
+  useEffect(() => {
+    if (done) playSound('planForm')
+  }, [done])
 
   function skip() {
     cancelAnimationFrame(frame.current)

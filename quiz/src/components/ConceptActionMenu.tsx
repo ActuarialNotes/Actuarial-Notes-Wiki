@@ -241,6 +241,7 @@ export function ConceptActionMenu({
   const menu = (
     <div
       data-play-menu
+      data-overlay-sound="menu"
       className={menuClass}
       style={menuStyle}
       onPointerDown={stopPropagation ? e => e.stopPropagation() : undefined}

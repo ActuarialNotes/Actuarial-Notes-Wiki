@@ -25,6 +25,10 @@ import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
+import { holdFollowUps } from '@/lib/soundEngine'
+
+/** How long choosing an exam keeps the cues it causes quiet: the sheet closing, the page moving. */
+const SWITCH_COVERS_MS = 700
 
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 const DASHED_ROW = cn(
@@ -66,7 +70,10 @@ export default function ExamSwitcherSheet() {
   const location = useLocation()
 
   // A page whose address names an exam moves with the choice (lib/examFocus.ts).
+  // The row's own cue is the whole of it, a different folder opened on the
+  // desk (`page`): the sheet closing and the page moving stay quiet.
   function choose(examId: string) {
+    holdFollowUps(SWITCH_COVERS_MS)
     select(examId)
     close()
     const page = exams.find(e => e.examId === examId)
@@ -198,7 +205,7 @@ export default function ExamSwitcherSheet() {
                 <button type="button" className={EDIT_ACTION} onClick={() => setStatus(row, 'completed')}>
                   Mark as passed
                 </button>
-                <button type="button" className={EDIT_ACTION} onClick={() => setStatus(row, 'not_started')}>
+                <button type="button" className={EDIT_ACTION} data-sound="discard" onClick={() => setStatus(row, 'not_started')}>
                   Remove
                 </button>
               </div>
@@ -239,6 +246,7 @@ export default function ExamSwitcherSheet() {
               role="radio"
               aria-checked={row.current}
               aria-label={rowLabel(row)}
+              data-sound="page"
               onClick={() => choose(row.examId)}
               className={cn(
                 'grid min-h-[84px] grid-cols-[44px_minmax(0,1fr)_28px] items-center gap-x-3.5 rounded-[18px] px-4 py-3 text-left',

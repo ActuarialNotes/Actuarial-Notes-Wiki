@@ -46,3 +46,48 @@ export function syllabusObjectives(
     }
   })
 }
+
+/**
+ * Today's study plan's share of the syllabus bar, in points of the syllabus
+ * percentage: what the plan's concepts already moved today (`done`) and what
+ * the rest would add by stepping up one level each (`left`). One step of one
+ * concept is a third of its share of its objective, at the objective's weight,
+ * exactly as `computeReadiness` counts it, so the bar's plan segment adds up to
+ * the figure the percentage moves by.
+ */
+export interface PlanShare {
+  done: number
+  left: number
+}
+
+export function planShare(
+  syllabus: WikiExamSyllabus,
+  readiness: Pick<ExamReadinessAssessment, 'sections'>,
+  examRecords: readonly ConceptMasteryRecord[],
+  items: readonly { key: string; achieved: boolean }[],
+  now: Date,
+): PlanShare | null {
+  if (items.length === 0) return null
+  const achieved = new Map(items.map(i => [i.key.toLowerCase(), i.achieved]))
+  const totalWeight = readiness.sections.reduce((sum, s) => sum + s.weight, 0)
+  if (!(totalWeight > 0)) return null
+  const lookup = buildMasteryLookup(examRecords as ConceptMasteryRecord[])
+  let done = 0
+  let left = 0
+  for (const topic of syllabus.topics) {
+    const section = readiness.sections.find(s => s.name === topic.name)
+    if (!section || section.total === 0) continue
+    const step = (100 * section.weight) / (totalWeight * section.total * 3)
+    for (const c of topic.concepts) {
+      const got = achieved.get(c.name.toLowerCase())
+      if (got === undefined) continue
+      const state = resolveConceptState(lookup, c, now)
+      if (got) {
+        if (state !== 'new' && state !== 'forgotten') done += step
+      } else if (state !== 'level3') {
+        left += step
+      }
+    }
+  }
+  return done + left > 0 ? { done, left } : null
+}

@@ -10,6 +10,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 import { dayTitle, weekSummary, type WeekDay } from '@/lib/todaySession'
+import type { PlanShare } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
 
 // ── Days left ────────────────────────────────────────────────────────────────
@@ -183,36 +184,54 @@ function WeekStep({ label, disabled, onClick, children }: { label: string; disab
 // ── The syllabus bar ─────────────────────────────────────────────────────────
 
 /**
- * The one bar the syllabus percentage is drawn as. `gain` (today's movement,
- * in points) is drawn as a raised end; `tick` is where a paced plan expects
- * the reader to be today.
+ * The one bar the syllabus percentage is drawn as, in the text colour. `plan`
+ * is today's study plan's share of it, the one part in the exam's colour (the
+ * tint): outlined for what is still to do, filled as it is done. Without a
+ * plan, `gain` (today's movement, in points) is drawn as a raised end. `tick`
+ * is where a paced plan expects the reader to be today.
  */
 export function SyllabusBar({
   pct,
   gain = 0,
+  plan = null,
   tick = null,
   thick = false,
   className,
 }: {
   pct: number
   gain?: number
+  plan?: PlanShare | null
   tick?: number | null
   thick?: boolean
   className?: string
 }) {
-  const raised = Math.max(0, Math.min(gain, pct))
-  const base = pct - raised
+  const done = plan ? Math.max(0, Math.min(plan.done, pct)) : 0
+  const left = plan ? Math.max(0, Math.min(plan.left, 100 - pct)) : 0
+  const raised = plan ? 0 : Math.max(0, Math.min(gain, pct))
+  const base = pct - raised - done
+  const planWidth = done + left
   return (
     <span aria-hidden="true" className={cn('relative block rounded-full bg-border', thick ? 'h-2.5' : 'h-2', className)}>
       <span
-        className={cn('bar-fill absolute inset-y-0 left-0 bg-tint', raised > 0 ? 'rounded-l-full' : 'rounded-full')}
+        className={cn('bar-fill absolute inset-y-0 left-0 bg-foreground', raised > 0 || planWidth > 0 ? 'rounded-l-full' : 'rounded-full')}
         style={{ width: `${base}%` }}
       />
       {raised > 0 && (
         <span
-          className="absolute -inset-y-[3px] rounded-r bg-tint"
+          className="absolute -inset-y-[3px] rounded-r bg-foreground"
           style={{ left: `calc(${base}% + ${base > 0 ? 2 : 0}px)`, width: `${raised}%`, minWidth: 4 }}
         />
+      )}
+      {planWidth > 0 && (
+        <span
+          data-testid="syllabus-bar-plan"
+          className="absolute -inset-y-[3px] overflow-hidden rounded border-[1.5px] border-tint"
+          style={{ left: `calc(${base}% + ${base > 0 ? 2 : 0}px)`, width: `${planWidth}%`, minWidth: 8 }}
+        >
+          {done > 0 && (
+            <span className="absolute inset-y-0 left-0 bg-tint" style={{ width: `${(done / planWidth) * 100}%` }} />
+          )}
+        </span>
       )}
       {tick !== null && (
         <span className="absolute -inset-y-1 w-0.5 bg-tint" style={{ left: `min(${tick}%, calc(100% - 2px))` }} />
@@ -246,13 +265,14 @@ function TileHead({ children, aside }: { children: ReactNode; aside?: ReactNode 
 }
 
 export function SyllabusTile({
-  onOpen, pct, gain, tick,
+  onOpen, pct, gain, tick, plan,
 }: {
   /** Opens the syllabus overlay. */
   onOpen: () => void
   pct: number
   gain: number
   tick: number | null
+  plan?: PlanShare | null
 }) {
   const label = [
     `Syllabus: ${pct > 0 ? `${pct}% covered` : 'nothing covered yet'}`,
@@ -267,7 +287,7 @@ export function SyllabusTile({
         <GainMark gain={gain} className="text-sm" />
       </span>
       <span className="flex h-4 items-center">
-        <SyllabusBar pct={pct} gain={gain} tick={tick} className="flex-1" />
+        <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} className="flex-1" />
       </span>
     </button>
   )

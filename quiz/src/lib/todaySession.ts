@@ -561,6 +561,12 @@ export function sessionConceptKeys(view: SessionView | null): Set<string> {
   return keys
 }
 
+/** The concepts of today's session (its Learn and Review rows), with whether each is done. */
+export function sessionPlanItems(view: SessionView | null): SessionItem[] {
+  if (!view) return []
+  return view.steps.filter(step => step.kind !== 'fix').flatMap(step => step.items)
+}
+
 // ── Words ────────────────────────────────────────────────────────────────────
 
 /** A step's name before it is done, and once the session is finished. */

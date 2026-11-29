@@ -14,7 +14,7 @@ import { LevelSquareKey } from '@/components/LevelSquare'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup } from '@/components/ui/Popup'
 import type { LevelSquareSize } from '@/lib/levelSquare'
-import type { SyllabusObjective } from '@/lib/syllabusObjectives'
+import type { PlanShare, SyllabusObjective } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
 import { ConceptSquares } from './ConceptSquares'
 import { GainMark, SyllabusBar } from './TodayTiles'
@@ -25,6 +25,8 @@ interface SyllabusProps {
   pct: number
   gain: number
   tick: number | null
+  /** Today's study plan's share of the bar. */
+  plan?: PlanShare | null
   objectives: readonly SyllabusObjective[]
   /** Opens a concept in the reader. */
   onConcept: (name: string) => void
@@ -57,7 +59,7 @@ function barLabel(pct: number, tick: number | null): string {
 }
 
 export function SyllabusPanel({
-  pct, gain, tick, objectives, onConcept, current, onOpen, className,
+  pct, gain, tick, plan, objectives, onConcept, current, onOpen, className,
 }: SyllabusProps & {
   /** Opens the syllabus overlay. */
   onOpen: () => void
@@ -74,7 +76,7 @@ export function SyllabusPanel({
         className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <h2 className="text-xl font-bold">Syllabus</h2>
-        <SyllabusBar pct={pct} gain={gain} tick={tick} thick />
+        <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} thick />
         <span className="flex items-baseline gap-2 text-xl font-bold tabular-nums">
           <span><AnimatedNumber value={pct} />%</span>
           <GainMark gain={gain} className="text-sm" />
@@ -91,7 +93,7 @@ export function SyllabusPanel({
  * study guide.
  */
 export function SyllabusOverlay({
-  pct, gain, tick, objectives, onConcept, current, examLabel, guideTo, onClose, accent,
+  pct, gain, tick, plan, objectives, onConcept, current, examLabel, guideTo, onClose, accent,
 }: SyllabusProps & {
   examLabel: string
   /** The exam's `examAccentStyle`: the popup portals out of Today's scope. */
@@ -129,7 +131,7 @@ export function SyllabusOverlay({
           <CloseButton onClose={onClose} />
         </div>
         <span role="img" aria-label={barLabel(pct, tick)} className="flex h-4 items-center">
-          <SyllabusBar pct={pct} gain={gain} tick={tick} thick className="flex-1" />
+          <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} thick className="flex-1" />
         </span>
         <Objectives objectives={objectives} onConcept={onConcept} current={current} size="lg" />
         <Link to={guideTo} className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'h-[52px] w-full gap-1.5 text-base')}>

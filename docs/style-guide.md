@@ -509,10 +509,12 @@ Every pill, button, chip and dropdown follows one style, **Ink**. Its class stri
 2. **What is chosen goes solid, in the pick.** A selected chip or segment, an open dropdown
    trigger, the picked menu row, an active tool, a filter that narrows the list: all
    `bg-pick text-pick-foreground`. The pick is black on white / white on black, **inside an
-   exam's scope too: no button or control wears the exam's colour**. What does is a *mark*
-   (a progress bar, a level square, the day studied), drawn in the **tint** (`bg-tint`,
-   `--tint`): the text colour outside an exam, the exam's vivid hue inside one, which
-   `examAccentStyle` sets. A popup or menu that portals out of the scope spreads
+   exam's scope too: no button or control wears the exam's colour**. What does is **today's
+   study plan**, and nothing else: the outline of a level square whose concept is in the plan,
+   the plan's share of the syllabus bar (outlined, filled as it is done; the rest of the bar
+   is the text colour), the session's bar and the days studied, drawn in the **tint**
+   (`tint`, `--tint`): the text colour outside an exam, the exam's vivid hue inside one, which
+   `examAccentStyle` sets. The level squares' fills stay neutral. A popup or menu that portals out of the scope spreads
    `examAccentStyle` onto itself (Today's Syllabus and Analytics popups). The picked menu row ends in the
    `CheckMark`, in the row's text colour.
 3. **A dropdown is a bold label and a chevron** (`inkTrigger`, 40px, `text-base font-semibold`),
@@ -1070,7 +1072,7 @@ over `lib/levelSquare.ts`:
 | Level 2 | `bg-level-2`, the grey nearer the text |
 | Level 3 | the text colour, solid |
 | Forgotten | empty, dashed outline in the text colour |
-| In today's session | the same square with a 2px outline in the text colour, 2px off it (`today`) |
+| In today's study plan | the same square with a 2px outline in the tint (the exam's colour inside an exam), 2px off it (`today`) |
 
 `LevelSquares` draws a row of them as one image with one sentence for a screen reader
 (`levelSquaresSummary`); `LevelSquareKey` is the key. Sizes are `xs` (10px, inside a pill),

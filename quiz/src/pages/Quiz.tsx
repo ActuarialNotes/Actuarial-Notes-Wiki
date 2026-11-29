@@ -716,13 +716,17 @@ export default function Quiz() {
 
   // ── Pre-quiz concept list ────────────────────────────────────────────────
   if (showConceptList) {
+    // In the exam's scope, so today's plan's outlines wear its colour.
+    const examKey = EXAM_LABEL_TO_ID[currentQuestion.exam]
     return (
-      <PreQuizConcepts
-        concepts={newQuizConcepts}
-        planConcepts={planConcepts}
-        onStart={dismissConceptList}
-        onQuit={handleQuit}
-      />
+      <div className="contents" style={examKey ? examAccentStyle(examKey) : undefined}>
+        <PreQuizConcepts
+          concepts={newQuizConcepts}
+          planConcepts={planConcepts}
+          onStart={dismissConceptList}
+          onQuit={handleQuit}
+        />
+      </div>
     )
   }
 

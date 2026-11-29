@@ -4,7 +4,9 @@ import {
   leaveConsequence,
   normalizeSearch,
   quizResumePath,
+  restoreSession,
   resumesQuiz,
+  savedSession,
   sessionNoun,
   showsQuizResume,
   type QuizSessionSnapshot,
@@ -99,5 +101,60 @@ describe('leaveConsequence', () => {
 
   it('says nothing before the first answer', () => {
     expect(leaveConsequence(0)).toBeNull()
+  })
+})
+
+describe('surviving a reload', () => {
+  const live = {
+    questions: [{ id: 'q1' }, { id: 'q2' }, { id: 'q3' }],
+    currentIndex: 1,
+    responses: { q1: { chosen: 'B', timeSpent: 40 } },
+    flaggedIds: ['q2'],
+    mode: 'quiz',
+    startedAt: new Date(1_000_000),
+    questionStartedAt: new Date(1_040_000),
+    status: 'active' as const,
+    manualGrades: { 'q1__a': 'full' },
+    search: '?exam=FM&count=3',
+    timer: { startedAt: 1_000_000, allowanceSeconds: 540 },
+    pending: { questionId: 'q2', value: '142.80' },
+    conceptListDismissed: true,
+    sheets: {},
+    sheetOpen: false,
+    steps: null,
+  }
+
+  it('writes nothing for a quiz that is not underway', () => {
+    expect(savedSession({ ...live, status: 'idle' })).toBeNull()
+    expect(savedSession({ ...live, status: 'complete' })).toBeNull()
+    expect(savedSession({ ...live, questions: [] })).toBeNull()
+  })
+
+  it('reads back what it wrote: the question, answers, unconfirmed answer and clock', () => {
+    const back = restoreSession(JSON.stringify(live.questions), JSON.stringify(savedSession(live)))
+    expect(back?.questions.map(q => q.id)).toEqual(['q1', 'q2', 'q3'])
+    expect(back?.session).toMatchObject({
+      currentIndex: 1,
+      responses: live.responses,
+      flaggedIds: ['q2'],
+      manualGrades: live.manualGrades,
+      search: live.search,
+      timer: live.timer,
+      pending: live.pending,
+      startedAt: 1_000_000,
+      questionStartedAt: 1_040_000,
+      conceptListDismissed: true,
+    })
+    expect(resumesQuiz({ status: back!.session.status, questions: back!.questions, search: back!.session.search }, live.search)).toBe(true)
+  })
+
+  it('drops a record that is missing, unreadable or belongs to another draw', () => {
+    const saved = JSON.stringify(savedSession(live))
+    const qs = JSON.stringify(live.questions)
+    expect(restoreSession(null, saved)).toBeNull()
+    expect(restoreSession(qs, null)).toBeNull()
+    expect(restoreSession(qs, '{not json')).toBeNull()
+    expect(restoreSession(JSON.stringify([{ id: 'q1' }, { id: 'x' }, { id: 'q3' }]), saved)).toBeNull()
+    expect(restoreSession(qs, JSON.stringify({ ...savedSession(live), currentIndex: 7 }))).toBeNull()
   })
 })

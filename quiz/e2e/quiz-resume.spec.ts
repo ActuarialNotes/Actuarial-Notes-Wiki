@@ -64,6 +64,25 @@ test.describe('quiz in progress', () => {
     await expect(pill(page)).toHaveCount(0)
   })
 
+  test('a reload keeps the quiz where it was', async ({ page }) => {
+    await openQuiz(page)
+    await page.getByRole('button', { name: 'Option A' }).click()
+    await page.getByRole('button', { name: 'Check' }).click()
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    // Question 2, an answer picked but not yet checked.
+    await page.getByRole('button', { name: 'Option B' }).click()
+
+    await page.reload()
+
+    // Still on question 2, no concept list, the picked answer still picked,
+    // and the timed quiz's clock still running.
+    await expect(page.getByRole('button', { name: 'Start Quiz' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Check' })).toBeEnabled()
+    await expect(page.getByRole('timer')).toBeVisible()
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('button', { name: /Finish|Next/ }).first()).toBeVisible()
+  })
+
   test('Leave discards the quiz', async ({ page }) => {
     await openQuiz(page)
     await page.getByRole('button', { name: 'Option A' }).click()

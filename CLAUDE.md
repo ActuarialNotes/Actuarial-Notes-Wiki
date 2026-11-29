@@ -1064,7 +1064,10 @@ Other important `lib/` modules:
   browser's Back) while any other URL starts a new quiz. `components/QuizResumeButton.tsx`,
   mounted once in `App`, is the **Return to quiz** pill on every other page — position,
   timer when timed — which opens a choice of **Return** or **Leave** (`leaveQuiz`, the same
-  discard the quiz page's Quit does). The quiz screen has no navigation of its own, so its
+  discard the quiz page's Quit does). **A reload keeps it too**: the session is written to
+  localStorage as it changes (`savedSession` / `restoreSession`, the questions under their own key
+  so an answer rewrites only the small record) and read back when the store is created, so a
+  refresh lands on the same question with its answers, unconfirmed answer and clock. The quiz screen has no navigation of its own, so its
   leave dialog's **Come back later** is the way out that keeps the quiz open for the pill. It is still chrome in a page move (`paper-resume`) and
   rides above `--action-bar-height` / `--concept-split-height`, in the **resume dock**
   (`components/ResumeDock.tsx`) it shares with Quiz Battle's **Return to lobby** pill — a

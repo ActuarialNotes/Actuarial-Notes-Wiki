@@ -232,6 +232,19 @@
   padding: 0 2px;
 }
 
+/* "How do you want to study?": the strategy picture's bars hop when they
+   change place and fill in the order they will be studied (StrategyPicture).
+   Two copies of each keyframe so swapping the name replays it. */
+@keyframes strategy-hop-a { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-16px) rotate(-4deg); } 75% { transform: translateY(2px); } }
+@keyframes strategy-hop-b { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-16px) rotate(4deg); } 75% { transform: translateY(2px); } }
+@keyframes strategy-fill-a { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes strategy-fill-b { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.strategy-bar { animation-timing-function: var(--paper-ease); transform-origin: bottom center; }
+.strategy-fill { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); animation-fill-mode: both; transform-origin: bottom; }
+@media (prefers-reduced-motion: reduce) {
+  .strategy-bar, .strategy-fill { animation: none !important; }
+}
+
 /* Onboarding tour: the step card grows out of the corner launcher it replaces,
    so expanding reads as the same object opening rather than a new popup. */
 @keyframes onboarding-roll-in {

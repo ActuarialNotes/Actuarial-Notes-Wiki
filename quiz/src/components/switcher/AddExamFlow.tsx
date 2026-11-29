@@ -15,6 +15,7 @@ import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { PlanForming } from '@/components/switcher/PlanForming'
+import { StrategyPicture } from '@/components/switcher/StrategyPicture'
 import { VacationSheet } from '@/components/today/VacationSheet'
 import { loadGuideBody, saveBody, type GuideBody } from '@/lib/bodyFilter'
 import {
@@ -442,6 +443,7 @@ export function StrategyStep({
     <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="plan-strategy">
       <StepHeader exam={exam} onBack={onBack} onClose={onClose} />
       <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">How do you want to study?</h2>
+      <StrategyPicture strategy={strategy} />
       <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-2.5">
         {STRATEGIES.map(o => {
           const on = strategy === o.value

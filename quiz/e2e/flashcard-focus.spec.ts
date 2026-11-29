@@ -5,7 +5,7 @@ import { test, expect } from './test'
 // Focus mode locks the page behind the ground. The study card used to sit in
 // normal flow under that lock, so a revealed card taller than a phone (Lift,
 // with its definition and formula boxes) could never be scrolled: the rest of
-// the card and the Again / Got it buttons stayed out of reach under the foot.
+// the card stayed out of reach under the foot.
 // The study area now brings its own scroller.
 const VAULT_ROOT = new URL('../../', import.meta.url)
 // A short phone, so the revealed card is sure to run past the bottom of the
@@ -50,9 +50,9 @@ test.describe('flashcard focus mode on a phone', () => {
     // Drag up on the card with a finger — a vertical drag is a scroll, not a
     // swipe to the next card.
     const cdp = await context.newCDPSession(page)
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: 450 }] })
-    for (let i = 1; i <= 20; i++) {
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y: 450 - i * 15 }] })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: 330 }] })
+    for (let i = 1; i <= 15; i++) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y: 330 - i * 15 }] })
     }
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
 
@@ -62,7 +62,8 @@ test.describe('flashcard focus mode on a phone', () => {
     const exit = page.getByTitle('Exit focus mode (Esc)')
     await expect(exit).toBeVisible()
 
-    // At the end of the scroll, Got it is above the foot rather than under it.
+    // Got it rides in the foot, and at the end of the scroll the card ends
+    // above the foot rather than under it.
     // (The drag above proves a finger scrolls; how far one drag goes depends on
     // how tall the card's content is, so finish the scroll directly.)
     await page.evaluate(() => {
@@ -70,11 +71,13 @@ test.describe('flashcard focus mode on a phone', () => {
       if (scroller) scroller.scrollTop = scroller.scrollHeight
     })
     const footTop = (await page.getByTestId('flashcards-foot').boundingBox())!.y
-    await expect.poll(async () => { const b = (await gotIt.boundingBox())!; return b.y + b.height }).toBeLessThan(footTop)
-    const got = (await gotIt.boundingBox())!
+    const foot = page.getByTestId('flashcards-foot')
+    await expect(foot.getByRole('button', { name: /Got it/ })).toBeVisible()
+    await expect.poll(async () => { const b = (await card.boundingBox())!; return b.y + b.height }).toBeLessThan(footTop)
+    const end = (await card.boundingBox())!
 
     // The empty space below the card, above the foot, is still the backdrop.
-    await page.mouse.click(195, (got.y + got.height + footTop) / 2)
+    await page.mouse.click(195, (end.y + end.height + footTop) / 2)
     await expect(exit).toHaveCount(0)
   })
 })

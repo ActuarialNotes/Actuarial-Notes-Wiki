@@ -225,7 +225,7 @@ const BACK_ARTICLE =
  * One card (docs/redesign-spec.md §7a.3): an outline on the ground holding the
  * concept's name and its level square, and, once flipped, the definition, the
  * formulas and the figures the More menu has switched on. A tap anywhere on it
- * flips it; under a flipped card sit Again and Got it.
+ * flips it; once flipped, the page's foot carries Again and Got it.
  */
 const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   cards: FlashCard[]
@@ -238,9 +238,8 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   onPrev: () => void
   hasNext: boolean
   hasPrev: boolean
-  // Again / Got it self-assessment loop. `onRate` advances to the next
-  // unfinished card (Got it also marks the current one complete).
-  onRate: (rating: StudyRating) => void
+  // Tells the page which face is up, so the foot can offer Again / Got it.
+  onFlippedChange?: (flipped: boolean) => void
   isCompleted: boolean
 }>(function FlashcardStudyArea({
   cards,
@@ -253,7 +252,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   onPrev,
   hasNext,
   hasPrev,
-  onRate,
+  onFlippedChange,
   isCompleted,
 }, ref) {
   const inPlan = useInTodaysPlan()
@@ -296,6 +295,8 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   }, [index])
 
   useImperativeHandle(ref, () => ({ flip: handleFlip, isFlipped: () => flipped }))
+
+  useEffect(() => { onFlippedChange?.(flipped) }, [flipped, onFlippedChange])
 
   function handleFlip() {
     // Turning a card over is the paper flick, not a button press — the card
@@ -470,7 +471,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
               <figure key={i} className="flex flex-col items-center gap-1.5">
                 {/* Figures are the point of the card, not a thumbnail: fill the
                     card's width and only clamp on height so a tall one still fits
-                    above the Again / Got it buttons. */}
+                    above the foot. */}
                 <img src={themedFigureSrc(img.src, theme)} alt={img.alt} className="max-h-[60vh] w-full rounded object-contain" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }} />
                 {img.caption && <figcaption className="text-center text-[13px]">{img.caption}</figcaption>}
               </figure>
@@ -481,31 +482,6 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
         <Repeat className="mt-auto h-[26px] w-[26px] shrink-0 self-center" aria-hidden="true" />
       </div>
 
-      {/* Again / Got it — the self-assessment loop, revealed once the card is
-          flipped. "Got it" marks the card complete and jumps to the next
-          unfinished card; "Again" keeps it cycling until it sticks. Both are
-          outlined: the screen's filled button is Focus. */}
-      {flipped && (
-        <div className="flex items-stretch gap-2.5">
-          <Button
-            variant="edge"
-            className="h-[52px] flex-1 gap-2 text-base"
-            onClick={() => onRate('again')}
-            title="Keep this card in rotation (1)"
-          >
-            <RotateCcw className="h-[18px] w-[18px]" aria-hidden="true" /> Again
-          </Button>
-          <Button
-            variant="edge"
-            className="h-[52px] flex-1 gap-2 text-base"
-            data-sound="none"
-            onClick={() => onRate('got')}
-            title="Mark complete and continue (2)"
-          >
-            <CheckMark className="h-[18px] w-[18px] text-foreground" /> Got it
-          </Button>
-        </div>
-      )}
     </div>
   )
 })
@@ -949,6 +925,8 @@ function FlashcardsDeck() {
   // The foot, measured for whatever else is parked on the bottom edge — the
   // "Return to quiz" pill rides above it (style guide §5.1).
   const footerRef = useRef<HTMLDivElement>(null)
+  // Which face the card shows: a flipped card puts Again / Got it in the foot.
+  const [cardFlipped, setCardFlipped] = useState(false)
   useActionBarHeight(footerRef, cards.length > 0)
 
   // The exam in focus or every card, under the top row and in the Deck popup.
@@ -1132,7 +1110,7 @@ function FlashcardsDeck() {
         onClick={focusMode ? closeFocusFromBackdrop : undefined}
       >
         <div
-          className={cn('mx-auto w-full max-w-xl px-5 pb-40', focusMode ? 'pt-[68px]' : 'pt-[18px]')}
+          className={cn('mx-auto w-full max-w-xl px-5', cardFlipped ? 'pb-60' : 'pb-40', focusMode ? 'pt-[68px]' : 'pt-[18px]')}
           style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
           onClick={focusMode ? closeFocusFromBackdrop : undefined}
         >
@@ -1149,7 +1127,7 @@ function FlashcardsDeck() {
             onPrev={() => setActiveIndex(i => Math.max(i - 1, 0))}
             hasNext={activeIndex < orderedCards.length - 1}
             hasPrev={activeIndex > 0}
-            onRate={handleRate}
+            onFlippedChange={setCardFlipped}
             isCompleted={!!activeCard.completedAt}
           />
         </div>
@@ -1174,18 +1152,46 @@ function FlashcardsDeck() {
         />
       )}
 
-      {/* The foot: Previous, Focus, Next. Focus turns focus mode on and off;
-          Practice is a row of More. Focus mode dims the foot until it is
-          reached for. */}
+      {/* The foot: once the card is flipped, Again and Got it — the
+          self-assessment loop ("Got it" marks the card complete and jumps to
+          the next unfinished card; "Again" keeps it cycling until it sticks),
+          both outlined since the screen's filled button is Focus. Under them,
+          Previous, Focus, Next. Focus turns focus mode on and off; Practice is
+          a row of More. Focus mode dims the navigation row until it is
+          reached for, never the rating row. */}
       <div
         ref={footerRef}
         data-testid="flashcards-foot"
         className={cn(
           'fixed bottom-0 left-0 right-0 bg-ground lg:left-[var(--sidebar-width)]',
-          focusMode ? 'z-[57] opacity-30 transition-opacity duration-300 focus-within:opacity-100 hover:opacity-100' : 'z-[46]',
+          focusMode ? 'z-[57]' : 'z-[46]',
         )}
       >
-        <div className="mx-auto flex w-full max-w-xl items-center gap-2.5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3">
+        {cardFlipped && (
+          <div className="mx-auto flex w-full max-w-xl items-stretch gap-2.5 px-5 pt-3">
+            <Button
+              variant="edge"
+              className="h-[52px] flex-1 gap-2 text-base"
+              onClick={() => handleRate('again')}
+              title="Keep this card in rotation (1)"
+            >
+              <RotateCcw className="h-[18px] w-[18px]" aria-hidden="true" /> Again
+            </Button>
+            <Button
+              variant="edge"
+              className="h-[52px] flex-1 gap-2 text-base"
+              data-sound="none"
+              onClick={() => handleRate('got')}
+              title="Mark complete and continue (2)"
+            >
+              <CheckMark className="h-[18px] w-[18px] text-foreground" /> Got it
+            </Button>
+          </div>
+        )}
+        <div className={cn(
+          'mx-auto flex w-full max-w-xl items-center gap-2.5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3',
+          focusMode && 'opacity-30 transition-opacity duration-300 focus-within:opacity-100 hover:opacity-100',
+        )}>
           <button
             type="button"
             disabled={activeIndex === 0}

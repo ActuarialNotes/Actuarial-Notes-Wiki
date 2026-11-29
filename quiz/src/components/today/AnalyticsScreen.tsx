@@ -60,7 +60,7 @@ const SECTION = 'flex flex-col gap-3.5 border-t border-border pt-6'
 const DASH = '–'
 
 /** Stacked columns, red missed over green correct: the chart's bars at any size. */
-function Columns({ columns, gap, segmentGap }: { columns: readonly ChartColumn[]; gap: number; segmentGap: number }) {
+export function Columns({ columns, gap, segmentGap }: { columns: readonly ChartColumn[]; gap: number; segmentGap: number }) {
   return (
     <>
       {columns.map((c, i) => (

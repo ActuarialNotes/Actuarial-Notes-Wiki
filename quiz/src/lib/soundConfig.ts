@@ -6,34 +6,24 @@
  * each cue is a handful of oscillators and filtered noise bursts, so the whole
  * system costs zero bytes of assets and stays tweakable in one file.
  *
- * Design rules — keep new cues in line with these:
- *   • Interface feedback is quiet and short. A click is a mouse button's
- *     click — ~15 ms of noise with no tone in it — and sits an order of
- *     magnitude below the celebratory cues.
- *   • Only weighty presses are thumpy. The low thud under a press belongs to
- *     `press` — the app's solid, primary-action buttons. Ordinary controls get
- *     the click and nothing underneath it.
- *   • Panels and cards move on filtered noise, not tones — the "paper" family
- *     (`open` / `close` / `page`).
- *   • Success is *struck*, not beeped. Every reward cue is a soft mallet on a
- *     wooden bar (`strike`): a low knock, a sine fundamental, and two faint
- *     partials that are gone within the strike. It ascends, it lands on its
- *     loudest note, it has a low root under it for weight, and it sits in a
- *     small room (`space`).
- *   • Chimes are round and short. Middle register, nothing sustained above
- *     1 kHz, rolled off above ~3 kHz, and dead inside a second. Sine and
- *     triangle only, no sawtooth edges anywhere.
- *   • Mistakes make no sound. There is deliberately no `wrong` cue: getting a
- *     question wrong is already visible on screen, and buzzing at someone who
- *     is studying is punishment, not feedback. A missed question is heard as
- *     the `correct` streak dropping back to its root, not as a buzzer.
- *   • One key. Every note is from the pentatonic of C major (`KEY`), so
- *     whatever overlaps — a press in a chime's tail, a level-up over the
- *     session fanfare — there is no pair of cues that can clash.
- *   • Nothing plays the same twice. Each play drifts a hair in level, pitch
- *     and grain (`playVariation`), and every burst of noise reads a fresh
- *     stretch of the buffer. A sound that never changes is the surest tell of
- *     a synthesizer.
+ * The sound is **the desk** (docs/sound-design.md): every cue is an object on
+ * the desk the app already draws. Keep new cues in line with these:
+ *   • Name the object first. A wooden key (`click`), a rubber stamp (`press`),
+ *     a pencil (`tick`, and before a right answer), a brass latch (the
+ *     toggles), paper (anything that moves), a wooden bar (every note), glass
+ *     beads (gems), a desk bell (a finished session).
+ *   • Interface feedback is quiet, short and dry. Only `press` lands with a
+ *     body; no everyday cue carries a third of its weight.
+ *   • Wood for what is frequent, metal for what is rare. Every note is a soft
+ *     mallet on a wooden bar (`bar`): round, nothing sustained above 1 kHz,
+ *     in a small room. Only `reward` and `complete` are metal and bright.
+ *   • Weight survives a small speaker: every thud has a felt, an edge or a
+ *     knock on top of it that a phone still plays.
+ *   • Mistakes make no sound. There is deliberately no `wrong` cue; a miss is
+ *     heard as the `correct` climb starting over.
+ *   • One key. Every note and every thud is from the pentatonic of C major
+ *     (`KEY`), so no two cues can clash however they overlap.
+ *   • Nothing plays the same twice (`playVariation`).
  */
 
 export type SoundEvent =
@@ -370,17 +360,19 @@ export const KEY = {
 
 // Equal-tempered reference pitches (Hz), so the recipes below read musically.
 // All of them are in the key's pentatonic — see `KEY`.
+const A1 = 55.0
 const C2 = 65.41
 const D2 = 73.42
+const E2 = 82.41
 const G2 = 98.0
 const A2 = 110.0
 const C3 = 130.81
 const D3 = 146.83
+const E3 = 164.81
 const G3 = 196.0
 const A3 = 220
 const C4 = 261.63
 const D4 = 293.66
-const E4 = 329.63
 const G4 = 392.0
 const A4 = 440.0
 const C5 = 523.25
@@ -388,6 +380,11 @@ const D5 = 587.33
 const E5 = 659.25
 const G5 = 783.99
 const A5 = 880.0
+const D6 = 1174.66
+const E6 = 1318.51
+const G6 = 1567.98
+const A6 = 1760.0
+const C7 = 2093.0
 
 /**
  * One struck note — the voice every chime is built from: a soft mallet on a
@@ -432,26 +429,49 @@ function mallet(at = 0, gain = 0.16): NoiseSpec {
 }
 
 /**
- * The press — a mouse button's click, not a note.
- *
- * A switch makes two sounds at once: the snap of the contact, a few
- * milliseconds of bright broadband noise, and the knock of the housing around
- * it, a short hollow resonance lower down. `CLICK` is that pair, all noise and
- * no oscillator, so there is no pitch in it to hear as a tone. (It used to
- * carry a falling sine edge, which is what made every press in the app sound
- * faintly like a toy.) Each click reads a fresh stretch of the noise, so no two
- * are the same, the way no two presses of a real button are.
- *
- * `PRESS_THUD` is the weight underneath: a low sine that drops away inside
- * three hundredths of a second, far too short to carry a pitch. It's reserved
- * for presses that moved something — the `press` cue on solid, primary-action
- * buttons. Stacked under every control instead, an afternoon of studying
- * sounds like someone knocking on a desk.
+ * The desk's wooden bar: `strike` with a quicker mallet. Every note of the
+ * everyday rewards (a right answer, a card collected, a level-up) is one of
+ * these, struck with `mallet` at the same moment.
+ */
+function bar(
+  freq: number,
+  opts: { at: number; dur: number; gain?: number; hold?: number },
+): ToneSpec[] {
+  return strike(freq, { ...opts, attack: 0.004 })
+}
+
+/**
+ * A brass bell's partials, as multiples of its note. Not harmonics: 2.76 and
+ * 5.4 are what make a bell a bell rather than a bar. The two rare cues that
+ * use metal (the gems' glass beads and the session's desk bell) are built on
+ * them, and `soundConfig.test.ts` treats them as a note's own partials.
+ */
+export const BELL_PARTIALS = [2, 2.76, 5.4] as const
+
+/** The brass desk bell `complete` rings once: a note and its three partials, the higher ones dying first. */
+function bell(freq: number, opts: { at: number; dur: number; gain: number }): ToneSpec[] {
+  const { at, dur, gain } = opts
+  return [
+    { at, dur, freq, type: 'sine', gain, attack: 0.003 },
+    { at, dur: dur * 0.6, freq: freq * BELL_PARTIALS[0], type: 'sine', gain: gain * 0.35, attack: 0.003 },
+    { at, dur: dur * 0.35, freq: freq * BELL_PARTIALS[1], type: 'sine', gain: gain * 0.25, attack: 0.003 },
+    { at, dur: dur * 0.15, freq: freq * BELL_PARTIALS[2], type: 'sine', gain: gain * 0.1, attack: 0.003 },
+  ]
+}
+
+/** The glass beads `reward` drops: when each lands and its note, unevenly, like a handful let go. */
+const BEADS: ReadonlyArray<readonly [number, number]> = [
+  [0, E6], [0.06, C7], [0.13, G6], [0.18, A6], [0.26, D6], [0.31, G6],
+]
+
+/**
+ * A mouse button's click, kept for Quiz Battle's latch and coin: the snap of
+ * the contact and the knock of the housing, all noise. The study app's own
+ * press is the desk's wooden key (`click` below).
  */
 const CLICK_SNAP: NoiseSpec = { at: 0, dur: 0.005, from: 3600, to: 2400, type: 'bandpass', q: 0.9, gain: 0.38, swell: 0 }
 const CLICK_SHELL: NoiseSpec = { at: 0, dur: 0.018, from: 1300, to: 900, type: 'bandpass', q: 2, gain: 0.52, swell: 0 }
 const CLICK: NoiseSpec[] = [CLICK_SNAP, CLICK_SHELL]
-const PRESS_THUD: ToneSpec = { at: 0, dur: 0.035, freq: G3, glide: C3, type: 'sine', gain: 0.3, attack: 0.002 }
 
 /**
  * Quiz Battle's cues (docs/quiz-battle.md). A battle is a game, not a study
@@ -652,451 +672,384 @@ const BATTLE_RECIPES: Record<
 
 export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
   // ---- interface ----------------------------------------------------------
+  //
+  // The desk's small objects. Nothing here rings: every press is over in a few
+  // hundredths of a second, dry, and made of noise with at most a knock of
+  // wood under it too short to carry a pitch.
   click: {
-    // The default for every button, link and menu item: the switch click and
-    // nothing else.
-    gain: 0.38,
+    // The default for every button, link and menu item: a wooden key. The
+    // snap of its edge, the hollow knock of the key (a narrow band at 750 Hz,
+    // where a laptop speaker still plays it) and the faintest low body.
+    gain: 0.6,
     throttleMs: 35,
     lowpass: 9000,
-    noise: CLICK,
+    noise: [
+      { at: 0, dur: 0.005, from: 4500, type: 'highpass', gain: 0.22, swell: 0 },
+      { at: 0, dur: 0.03, from: 750, type: 'bandpass', q: 6, gain: 0.53, swell: 0 },
+    ],
+    tones: [{ at: 0, dur: 0.025, freq: E3, glide: A2, type: 'sine', gain: 0.13, attack: 0.002 }],
   },
   press: {
-    // The weighty one: the same click with the thud underneath. Used for solid
-    // primary actions (see `components/ui/button.tsx`) and anywhere a press
-    // should feel like it moved something — `data-sound="press"`.
-    gain: 0.26,
+    // A committing action (start, finish, save, delete, Check): a rubber
+    // stamp brought down on the desk. A low thud that drops away inside a
+    // tenth of a second, the felt of the stamp over it, and the small bright
+    // contact of its edge. The weightiest press in the app, and the only one
+    // with a body you feel.
+    gain: 0.46,
     throttleMs: 40,
     lowpass: 9000,
-    noise: CLICK,
-    tones: [PRESS_THUD],
+    noise: [
+      { at: 0, dur: 0.05, from: 900, type: 'lowpass', gain: 0.66, swell: 0 },
+      { at: 0, dur: 0.012, from: 2500, type: 'bandpass', q: 1, gain: 0.22, swell: 0 },
+    ],
+    tones: [{ at: 0, dur: 0.09, freq: A2, glide: A1, type: 'sine', gain: 0.92, attack: 0.003 }],
   },
   select: {
-    // The click, and a soft wooden tock a hair behind it — picked, not just
-    // pressed. Short and low enough to read as the knock of a key settling
-    // rather than a beep.
-    gain: 0.32,
+    // Picking an answer, a tab, a row: a fingertip on a card. A soft tap and a
+    // short brush across the card's face as the finger settles on it.
+    gain: 0.6,
     throttleMs: 35,
-    lowpass: 4000,
-    noise: CLICK,
-    tones: [{ at: 0.004, dur: 0.07, freq: D5, type: 'sine', gain: 0.1, attack: 0.005 }],
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.012, from: 900, type: 'bandpass', q: 4, gain: 0.26, swell: 0 },
+      { at: 0.008, dur: 0.07, from: 2600, to: 3400, type: 'bandpass', q: 1.2, gain: 0.33, swell: 0.3 },
+    ],
   },
   tick: {
-    // Ticking a box in a list — a topic, a concept, a question. A pen mark:
-    // a smaller, higher snap than a click, with a tighter knock under it and
-    // nothing else, so running down a list of topics reads as a row of ticks
-    // rather than a row of presses. The throttle is short enough that a fast
-    // run down the list still marks every row.
-    gain: 0.36,
+    // Ticking a row in a list — a topic, a concept, a question: a tick drawn
+    // in pencil. Two strokes, the short one down and the long one up, the
+    // second rising as the lead lifts off the paper. No tone in it.
+    gain: 0.6,
     throttleMs: 30,
-    lowpass: 8000,
+    lowpass: 9000,
     noise: [
-      { at: 0, dur: 0.005, from: 4400, to: 3400, type: 'bandpass', q: 1.1, gain: 0.36, swell: 0 },
-      { at: 0, dur: 0.012, from: 2200, to: 1700, type: 'bandpass', q: 2.4, gain: 0.36, swell: 0 },
+      { at: 0, dur: 0.04, from: 3000, to: 2200, type: 'bandpass', q: 1.4, gain: 0.26, swell: 0.2 },
+      { at: 0.045, dur: 0.09, from: 2200, to: 4200, type: 'bandpass', q: 1.4, gain: 0.31, swell: 0.2 },
     ],
   },
   toggleOn: {
-    // The click, with a soft glide up underneath it — the only press that
-    // keeps a direction, because on and off have to sound different.
-    gain: 0.32,
+    // A brass latch, closed: the snap, then the tongue clicking home a note
+    // higher. Off is the same latch opened, so its second click falls.
+    gain: 0.6,
     throttleMs: 40,
-    lowpass: 4000,
-    noise: CLICK,
-    tones: [{ at: 0.008, dur: 0.1, freq: A4, glide: E5, type: 'sine', gain: 0.14, attack: 0.008 }],
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.004, from: 3000, type: 'highpass', gain: 0.4, swell: 0 },
+      { at: 0, dur: 0.025, from: 1300, type: 'bandpass', q: 8, gain: 0.44, swell: 0 },
+      { at: 0.035, dur: 0.02, from: 2100, type: 'bandpass', q: 8, gain: 0.31, swell: 0 },
+    ],
   },
   toggleOff: {
-    gain: 0.3,
+    gain: 0.6,
     throttleMs: 40,
-    lowpass: 4000,
-    noise: CLICK,
-    tones: [{ at: 0.008, dur: 0.1, freq: E5, glide: A4, type: 'sine', gain: 0.12, attack: 0.008 }],
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.004, from: 3000, type: 'highpass', gain: 0.4, swell: 0 },
+      { at: 0, dur: 0.025, from: 1500, type: 'bandpass', q: 8, gain: 0.44, swell: 0 },
+      { at: 0.035, dur: 0.025, from: 950, type: 'bandpass', q: 8, gain: 0.35, swell: 0 },
+    ],
   },
   navigate: {
-    // A short low whoosh — movement, without announcing itself. No note: a
-    // chime on every change of page is a chime you stop hearing by lunch.
-    gain: 0.26,
+    // Moving to another page: a sheet drawn across the desk, low and soft.
+    // No note: a chime on every change of page is a chime you stop hearing.
+    gain: 0.5,
     throttleMs: 80,
-    noise: [{ at: 0, dur: 0.16, from: 900, to: 2200, type: 'bandpass', q: 0.7, gain: 0.2, swell: 0.4 }],
-    lowpass: 4200,
+    lowpass: 6000,
+    noise: [{ at: 0, dur: 0.14, from: 400, to: 1200, type: 'lowpass', gain: 0.4, swell: 0.4 }],
   },
   actions: {
-    // Opening a flashcard's own actions menu: the click plus a quick soft
-    // chirp upward — a little more "something unfolded" than a plain click,
-    // without the weight of a full `open` panel slide.
-    gain: 0.3,
+    // A flashcard's own actions menu: the wooden key, and the card lifted
+    // off the pile a moment after it.
+    gain: 0.6,
     throttleMs: 45,
-    lowpass: 4400,
-    noise: CLICK,
-    tones: [{ at: 0.006, dur: 0.07, freq: C5, glide: E5, type: 'sine', gain: 0.1, attack: 0.006 }],
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.005, from: 4500, type: 'highpass', gain: 0.22, swell: 0 },
+      { at: 0, dur: 0.03, from: 750, type: 'bandpass', q: 6, gain: 0.5, swell: 0 },
+      { at: 0.012, dur: 0.07, from: 1600, to: 2600, type: 'bandpass', q: 1, gain: 0.22, swell: 0.3 },
+    ],
   },
 
   // ---- paper --------------------------------------------------------------
   open: {
-    // A sheet sliding out from under another: a broad noise swell whose
-    // bandpass rises as the panel travels, with a little low-end weight so it
-    // feels like an object moved rather than a hiss.
-    gain: 0.34,
+    // A sheet slid out and set down: a low slide rising as it travels, and
+    // the soft knock of it landing. The knock is a falling sine too short to
+    // be a note, at a pitch a phone can still play the top of.
+    gain: 0.6,
     throttleMs: 120,
+    lowpass: 9000,
     noise: [
-      { at: 0, dur: 0.3, from: 480, to: 3000, type: 'bandpass', q: 0.75, gain: 0.27, swell: 0.45 },
-      { at: 0.02, dur: 0.26, from: 1400, to: 2400, type: 'highpass', q: 0.4, gain: 0.12, swell: 0.55 },
+      { at: 0, dur: 0.22, from: 300, to: 1000, type: 'lowpass', gain: 0.57, swell: 0.6 },
+      { at: 0.2, dur: 0.03, from: 600, type: 'bandpass', q: 3, gain: 0.33, swell: 0 },
     ],
-    tones: [{ at: 0, dur: 0.16, freq: D3, glide: A2, type: 'sine', gain: 0.16, attack: 0.03 }],
-    lowpass: 6500,
+    tones: [{ at: 0.2, dur: 0.06, freq: A2, glide: D2, type: 'sine', gain: 0.44, attack: 0.004 }],
   },
   close: {
-    // The same gesture reversed and a touch shorter — sheet sliding back in.
-    gain: 0.3,
+    // The same sheet slid back and pressed flat: the slide falls, and lands
+    // harder than it opened.
+    gain: 0.6,
     throttleMs: 120,
+    lowpass: 9000,
     noise: [
-      { at: 0, dur: 0.24, from: 2800, to: 650, type: 'bandpass', q: 0.75, gain: 0.27, swell: 0.3 },
+      { at: 0, dur: 0.17, from: 1000, to: 300, type: 'lowpass', gain: 0.53, swell: 0.2 },
+      { at: 0.15, dur: 0.04, from: 500, type: 'bandpass', q: 3, gain: 0.44, swell: 0 },
     ],
-    tones: [{ at: 0.06, dur: 0.14, freq: C3, glide: G2, type: 'sine', gain: 0.14, attack: 0.03 }],
-    lowpass: 6000,
+    tones: [{ at: 0.15, dur: 0.08, freq: A2, glide: C2, type: 'sine', gain: 0.66, attack: 0.004 }],
   },
   page: {
-    // A quick flick past one sheet to the next — one card turning over, or a
-    // page already open being returned to. Stepping *through* a sequence is
-    // `ruffle`, which is the same gesture done small enough to repeat.
-    gain: 0.28,
+    // A page turned: the sheet sweeping over, the flick of its edge as it
+    // goes past, and the soft fall onto the page under it.
+    gain: 0.5,
     throttleMs: 70,
-    noise: [{ at: 0, dur: 0.13, from: 1100, to: 3200, type: 'bandpass', q: 0.9, gain: 0.26, swell: 0.35 }],
-    lowpass: 7000,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.16, from: 1500, to: 4000, type: 'bandpass', q: 0.8, gain: 0.31, swell: 0.5 },
+      { at: 0.13, dur: 0.03, from: 5000, type: 'highpass', gain: 0.13, swell: 0 },
+      { at: 0.17, dur: 0.05, from: 500, type: 'lowpass', gain: 0.22, swell: 0 },
+    ],
   },
   ruffle: {
     // Stepping through a sequence — the Previous / Next footers and the
-    // position bar above them, in the concept popup, the PDF reader, flashcard
-    // study, mistakes review and math focus.
-    //
-    // This is the most-repeated cue in the app after the press transient, and
-    // the only one that fires *while a finger is still moving*: a drag along
-    // the bar sounds it once per stop it crosses, a dozen-plus times a second
-    // until the throttle catches it. So it is written to survive repetition
-    // rather than to be noticed — the quietest thing in the catalogue, a
-    // half-octave darker than `page`, and over in 70 ms.
-    //
-    // Three short brushes rather than one sweep. A single burst repeated
-    // quickly reads as a stutter of the same sound; three of them fanning past
-    // under one small swell reads as sheets moving against each other, which
-    // is what makes a drag sound like thumbing a stack instead of like a
-    // machine gun. The brushes fall in pitch and fade as they go, so the cue
-    // settles rather than arriving — nothing here should feel like an event.
-    gain: 0.18,
+    // position bar above them. It fires on every stop a drag crosses, so it
+    // is the quietest cue in the app: the corner of a stack thumbed past, three
+    // card edges flicking under one small swell, falling and over in 70 ms.
+    gain: 0.3,
     throttleMs: 40,
-    lowpass: 4800,
+    lowpass: 7000,
     noise: [
-      { at: 0,     dur: 0.07,  from: 1500, to: 700,  type: 'bandpass', q: 0.8, gain: 0.14, swell: 0.3 },
-      { at: 0,     dur: 0.012, from: 2200, to: 1500, type: 'bandpass', q: 1.3, gain: 0.13, swell: 0 },
-      { at: 0.022, dur: 0.012, from: 2000, to: 1400, type: 'bandpass', q: 1.3, gain: 0.1,  swell: 0 },
-      { at: 0.042, dur: 0.011, from: 1800, to: 1300, type: 'bandpass', q: 1.3, gain: 0.07, swell: 0 },
+      { at: 0, dur: 0.06, from: 700, to: 1400, type: 'lowpass', gain: 0.16, swell: 0.3 },
+      { at: 0, dur: 0.012, from: 2600, to: 1800, type: 'bandpass', q: 1.4, gain: 0.16, swell: 0 },
+      { at: 0.022, dur: 0.012, from: 2400, to: 1700, type: 'bandpass', q: 1.4, gain: 0.12, swell: 0 },
+      { at: 0.042, dur: 0.011, from: 2200, to: 1600, type: 'bandpass', q: 1.4, gain: 0.08, swell: 0 },
     ],
   },
   shuffle: {
-    // A quick riffle: short noise ticks fanning past like a thumbed stack of
-    // cards, under one soft paper swell for body — the deck family's take on
-    // "several sheets moving at once" rather than one.
-    gain: 0.32,
+    // Riffling the deck: card edges flicking past under a paper swell, then
+    // the deck squared off with one knock on the desk.
+    gain: 0.55,
     throttleMs: 150,
-    lowpass: 6500,
+    lowpass: 9000,
     noise: [
-      { at: 0,     dur: 0.16,  from: 500,  to: 2200, type: 'bandpass', q: 0.7, gain: 0.2,  swell: 0.4 },
-      { at: 0.01,  dur: 0.02,  from: 2800, to: 2000, type: 'bandpass', q: 1.1, gain: 0.24, swell: 0 },
-      { at: 0.04,  dur: 0.02,  from: 3000, to: 2100, type: 'bandpass', q: 1.1, gain: 0.22, swell: 0 },
-      { at: 0.07,  dur: 0.018, from: 3100, to: 2200, type: 'bandpass', q: 1.1, gain: 0.2,  swell: 0 },
-      { at: 0.095, dur: 0.018, from: 3000, to: 2200, type: 'bandpass', q: 1.1, gain: 0.17, swell: 0 },
-      { at: 0.118, dur: 0.016, from: 2800, to: 2100, type: 'bandpass', q: 1.1, gain: 0.13, swell: 0 },
+      { at: 0, dur: 0.16, from: 500, to: 2200, type: 'bandpass', q: 0.7, gain: 0.2, swell: 0.4 },
+      { at: 0.01, dur: 0.02, from: 3000, to: 2100, type: 'bandpass', q: 1.2, gain: 0.24, swell: 0 },
+      { at: 0.04, dur: 0.02, from: 3200, to: 2200, type: 'bandpass', q: 1.2, gain: 0.22, swell: 0 },
+      { at: 0.07, dur: 0.018, from: 3300, to: 2300, type: 'bandpass', q: 1.2, gain: 0.2, swell: 0 },
+      { at: 0.095, dur: 0.018, from: 3200, to: 2300, type: 'bandpass', q: 1.2, gain: 0.17, swell: 0 },
+      { at: 0.118, dur: 0.016, from: 3000, to: 2200, type: 'bandpass', q: 1.2, gain: 0.13, swell: 0 },
+      { at: 0.16, dur: 0.04, from: 700, type: 'lowpass', gain: 0.3, swell: 0 },
     ],
   },
-
   fileAway: {
-    // One finished card sliding off the deck: paper leaving, and a small
-    // struck note on top of it so the card lands somewhere rather than just
-    // stopping. It fires once per card in a run that can be twenty long, which
-    // is why it's the quietest thing in the paper family and why it climbs —
-    // the pitch rising card after card is the sound of the deck emptying.
-    //
-    // Same pentatonic rungs as `correct`, and for the same reason: the wrap
-    // from the last rung back to the root has to be a step like any other, so
-    // a nineteen-card sweep keeps rising the whole way down the deck. Rooted
-    // on C like `correct` too, so every rung is a note of the key. No
-    // `bloom` — the cue is dry, and twenty reverb tails overlapping is not a
-    // sweep, it's a wash.
-    gain: 0.22,
+    // One finished card slid into the tray, during "Clear Completed
+    // Flashcards": a slide and a small wooden note, a rung higher per card so
+    // the sweep rises all the way down the deck. Dry, and quiet, because it
+    // fires once per card in a run that can be twenty long.
+    gain: 0.4,
     throttleMs: 55,
-    lowpass: 3600,
+    lowpass: 6000,
     combo: { steps: [0, 2, 4, 7, 9], resetMs: 1500 },
-    noise: [{ at: 0, dur: 0.12, from: 2400, to: 700, type: 'bandpass', q: 0.8, gain: 0.24, swell: 0.25 }],
-    tones: [...strike(C5, { at: 0.02, dur: 0.18, gain: 0.36 })],
+    noise: [
+      { at: 0, dur: 0.1, from: 1400, to: 500, type: 'lowpass', gain: 0.3, swell: 0.25 },
+      mallet(0.02, 0.12),
+    ],
+    tones: [...bar(C5, { at: 0.02, dur: 0.18, gain: 0.3 })],
   },
 
   // ---- reward -------------------------------------------------------------
   //
-  // Every chime below is built the same way: struck notes (`strike`) in the
-  // middle register, short, rounded off hard above ~3 kHz, and in a small room.
-  // Nothing sustains above 1 kHz and nothing takes more than a second to die
-  // away — a chime you hear forty times a session should land and get out of
-  // the way, not ring out over the next question.
+  // Wood for what happens often, metal for the two moments that are rare.
+  // Every right answer, collected card and level-up is a soft mallet on a
+  // wooden bar (`bar`): round, short, in a small room. The gems are glass
+  // beads dropped in a dish and a finished session rings a brass desk bell,
+  // and those two are allowed to be bright because they come once a session.
   correct: {
-    // The headline cue, and the one that fires most: an ascending perfect
-    // fifth struck on wooden bars — root and fifth, no third, so a whole quiz's
-    // worth of these stays a chime rather than forty tiny fanfares. Each note
-    // rings a few times longer than the 85 ms between them, so both are
-    // sounding together at the end — a chord, not a call-and-response — and the
-    // second note is louder, so it lands instead of trailing off. A low C3 sits
-    // underneath for weight, and a small room behind it.
+    // The cue that fires most: a tick drawn in pencil, then one wooden note.
+    // The pencil is the mark on the paper and the note is the reward, so the
+    // answer is marked before it is praised. One note, not two: forty a
+    // session is a lot of melody.
     //
-    // The combo is the other half: a right answer after a right answer comes
-    // back higher, and it never stops doing that. The rungs are the major
-    // pentatonic — the scale with no wrong notes in it — so every step of a run
-    // is consonant with the one before, and the climb wraps at the octave under
-    // a Shepard cross-fade (see `comboVoicing`) so it can rise for a
-    // thirty-answer streak without ever climbing out of its register. What
-    // grows instead of the register is the room: `bloom` opens the reverb up
-    // across the first five, which is what a long run sounds like. Miss one and
-    // the quiz calls `resetSoundCombo` — the pitch drops back to C and the room
-    // closes with it.
-    // Quietest of the celebration cues on purpose: it fires forty times to
-    // `complete`'s one, and the hierarchy has to hold.
-    gain: 0.42,
+    // The note climbs. A right answer after a right answer comes back a rung
+    // higher up the pentatonic, without end (the Shepard wrap in
+    // `comboVoicing`), and the room opens a little as a run goes. A miss
+    // calls `resetSoundCombo` and the next one starts again from G.
+    gain: 0.6,
     throttleMs: 90,
-    lowpass: 3200,
-    space: 0.16,
+    lowpass: 6000,
+    space: 0.2,
     combo: { steps: [0, 2, 4, 7, 9], resetMs: 90_000, bloom: 1.5 },
-    noise: [mallet()],
-    tones: [
-      ...strike(C5, { at: 0, dur: 0.3, gain: 0.6 }),
-      ...strike(G5, { at: 0.085, dur: 0.42, gain: 0.74, hold: 0.02 }),
-      { at: 0, dur: 0.45, freq: C3, type: 'sine', gain: 0.16, attack: 0.02 },
+    noise: [
+      { at: 0, dur: 0.04, from: 3000, to: 2200, type: 'bandpass', q: 1.4, gain: 0.26, swell: 0.2 },
+      { at: 0.045, dur: 0.09, from: 2200, to: 4200, type: 'bandpass', q: 1.4, gain: 0.31, swell: 0.2 },
+      mallet(0.1, 0.22),
     ],
+    tones: [...bar(G4, { at: 0.1, dur: 0.4, gain: 0.5 })],
   },
   addToDeck: {
-    // A card filed into the study deck: a soft thud plus one struck note —
-    // lighter than `collect`, since this is just adding a card to a list, not
-    // the ceremony. Barely any room on it.
-    gain: 0.33,
+    // A card filed into the study deck: the card set down on the pile and one
+    // small wooden note. Lighter than `collect`, which is the ceremony.
+    gain: 0.5,
     throttleMs: 90,
-    lowpass: 3200,
+    lowpass: 6000,
     space: 0.1,
-    noise: [{ at: 0, dur: 0.05, from: 900, to: 400, type: 'bandpass', q: 0.9, gain: 0.3, swell: 0.15 }],
-    tones: [...strike(D5, { at: 0.01, dur: 0.22, gain: 0.44 })],
+    noise: [
+      { at: 0, dur: 0.05, from: 900, to: 400, type: 'lowpass', gain: 0.4, swell: 0.15 },
+      mallet(0.01, 0.16),
+    ],
+    tones: [...bar(D5, { at: 0.01, dur: 0.22, gain: 0.44 })],
   },
   collect: {
-    // The card landing in the deck: paper first, then a sixth higher, struck,
-    // over a low G. The ceremony earns a touch more room than anything else at
-    // this size, and still stops well inside a second.
-    gain: 0.5,
+    // A card landing in the deck: it slides in, snaps into the stack with a
+    // bright edge and a knock, and one wooden note rings over it.
+    gain: 0.6,
     throttleMs: 150,
-    lowpass: 3400,
-    space: 0.22,
+    lowpass: 6000,
+    space: 0.2,
     noise: [
-      { at: 0, dur: 0.2, from: 900, to: 2600, type: 'bandpass', q: 0.8, gain: 0.3, swell: 0.4 },
-      mallet(0.05),
+      { at: 0, dur: 0.14, from: 800, to: 2400, type: 'bandpass', q: 1, gain: 0.31, swell: 0.6 },
+      { at: 0.14, dur: 0.008, from: 3500, type: 'highpass', gain: 0.44, swell: 0 },
+      { at: 0.14, dur: 0.03, from: 1100, type: 'bandpass', q: 5, gain: 0.55, swell: 0 },
+      mallet(0.15, 0.2),
     ],
-    tones: [
-      ...strike(G4, { at: 0.05, dur: 0.3, gain: 0.55 }),
-      ...strike(E5, { at: 0.14, dur: 0.5, gain: 0.68, hold: 0.03 }),
-      { at: 0.02, dur: 0.55, freq: G3, type: 'sine', gain: 0.16, attack: 0.03 },
-    ],
+    tones: [...bar(A4, { at: 0.15, dur: 0.4, gain: 0.4 })],
   },
   levelUp: {
-    // A proper fanfare, in two strokes: a struck pickup, then the octave above
-    // it, struck again and held. The rhythm is the point — an even run is a
-    // scale exercise, a pickup into a held arrival is an announcement.
-    //
-    // Pitched an octave under `correct`'s landing: a level-up is the weightier
-    // moment, and weight is register, not brightness. The fifth enters
-    // underneath the landing as harmony rather than as a third event.
-    gain: 0.54,
+    // A concept climbing the ladder: a stamp on the page, then the pickup and
+    // the octave above it struck on wood, the fifth sounding under the
+    // landing. Weight is register and the stamp, not brightness.
+    gain: 0.6,
     throttleMs: 200,
-    lowpass: 3000,
-    space: 0.24,
-    noise: [mallet(), mallet(0.16, 0.14)],
+    lowpass: 6000,
+    space: 0.3,
+    noise: [
+      { at: 0, dur: 0.04, from: 1800, type: 'lowpass', gain: 0.66, swell: 0 },
+      mallet(0.07, 0.16),
+      mallet(0.19, 0.26),
+    ],
     tones: [
-      ...strike(C4, { at: 0, dur: 0.3, gain: 0.5 }),
-      ...strike(C5, { at: 0.16, dur: 0.6, gain: 0.68, hold: 0.06 }),
-      { at: 0.16, dur: 0.55, freq: G4, type: 'sine', gain: 0.12, attack: 0.05 },
-      { at: 0, dur: 0.7, freq: C3, type: 'sine', gain: 0.18, attack: 0.03 },
+      { at: 0, dur: 0.07, freq: D3, glide: E2, type: 'sine', gain: 0.66, attack: 0.003 },
+      ...bar(C4, { at: 0.07, dur: 0.3, gain: 0.32 }),
+      ...bar(C5, { at: 0.19, dur: 0.6, gain: 0.5, hold: 0.06 }),
+      { at: 0.19, dur: 0.5, freq: G4, type: 'sine', gain: 0.18, attack: 0.004 },
     ],
   },
   levelUpStep: {
-    // Several concepts leveling up in one sitting, on the quiz-completion
-    // ceremony: playing the full `levelUp` fanfare for every card in a row
-    // stops sounding like several separate wins the moment it repeats, so only
-    // a lone level-up gets the fanfare. A run of them gets this instead — one
-    // struck note per card, a rung higher each time, the same climbing sweep
-    // `fileAway` uses for a deck of cards clearing. No pickup, no re-struck
-    // landing: the climb itself is the ceremony. It climbs from C, so every
-    // rung stays in the key.
-    gain: 0.44,
+    // A run of concepts levelling up on one ceremony: one wooden note per
+    // card, a rung higher each time. The climb is the ceremony.
+    gain: 0.55,
     throttleMs: 150,
-    lowpass: 3200,
+    lowpass: 6000,
     space: 0.18,
     combo: { steps: [0, 2, 4, 7, 9], resetMs: 2500 },
-    noise: [mallet(0, 0.2)],
-    tones: [
-      ...strike(C5, { at: 0, dur: 0.4, gain: 0.62, hold: 0.02 }),
-      { at: 0, dur: 0.45, freq: C3, type: 'sine', gain: 0.16, attack: 0.02 },
-    ],
+    noise: [mallet(0, 0.24)],
+    tones: [...bar(C5, { at: 0, dur: 0.4, gain: 0.5, hold: 0.02 })],
   },
   reward: {
-    // Gems: a coin dropping into the purse. A small soft clink, then two
-    // struck notes a fourth apart — the platformer pickup interval, on A and D
-    // so it sits in the key — with the second one held. Quick; it fires once
-    // per quest, several in a row.
-    gain: 0.38,
+    // Gems paid out: glass beads dropped into a dish. Six of them, uneven, in
+    // the octave above the chimes, each a tick of glass and a short bright
+    // ring with the clink of a bell's partial on it. Bright on purpose: it
+    // is the rare sound and it should glint.
+    gain: 0.6,
     throttleMs: 60,
-    lowpass: 3400,
-    space: 0.16,
-    noise: [{ at: 0, dur: 0.01, from: 3000, to: 2200, type: 'bandpass', q: 1.4, gain: 0.16, swell: 0 }],
-    tones: [
-      ...strike(A4, { at: 0, dur: 0.14, gain: 0.5, attack: 0.005 }),
-      ...strike(D5, { at: 0.055, dur: 0.32, gain: 0.56, attack: 0.005, hold: 0.02 }),
-    ],
+    lowpass: 9000,
+    space: 0.25,
+    noise: BEADS.map(([at]) => ({ at, dur: 0.004, from: 6000, type: 'highpass' as const, gain: 0.11, swell: 0 })),
+    tones: BEADS.flatMap(([at, freq]) => [
+      { at, dur: 0.14, freq, type: 'sine' as const, gain: 0.14, attack: 0.002 },
+      { at, dur: 0.04, freq: freq * BELL_PARTIALS[1], type: 'sine' as const, gain: 0.045, attack: 0.002 },
+    ]),
   },
   streak: {
-    // The flame catching: a warm swell that rises into two struck notes a
-    // fourth apart, the second held. The glide underneath does the catching;
-    // the struck notes are the flame taking.
-    gain: 0.44,
+    // The daily streak growing: a match struck. The scrape across the box,
+    // the flare catching as a band of noise opens from low to high, a warm
+    // breath of tone under it, and a few crackles as it settles.
+    gain: 0.6,
     throttleMs: 200,
-    lowpass: 3000,
-    space: 0.24,
-    noise: [{ at: 0, dur: 0.36, from: 300, to: 1400, type: 'bandpass', q: 0.6, gain: 0.26, swell: 0.6 }],
-    tones: [
-      { at: 0, dur: 0.5, freq: A3, glide: A4, type: 'sine', gain: 0.3, attack: 0.06 },
-      ...strike(E4, { at: 0.16, dur: 0.32, gain: 0.5 }),
-      ...strike(A4, { at: 0.28, dur: 0.55, gain: 0.6, hold: 0.04 }),
-      { at: 0.28, dur: 0.5, freq: E5, type: 'sine', gain: 0.1, attack: 0.06 },
+    lowpass: 9000,
+    space: 0.1,
+    noise: [
+      { at: 0, dur: 0.12, from: 3000, to: 5000, type: 'bandpass', q: 0.7, gain: 0.44, swell: 0.1 },
+      { at: 0.1, dur: 0.4, from: 400, to: 2600, type: 'lowpass', gain: 0.48, swell: 0.15 },
+      { at: 0.22, dur: 0.006, from: 4000, type: 'highpass', gain: 0.11, swell: 0 },
+      { at: 0.31, dur: 0.006, from: 4000, type: 'highpass', gain: 0.09, swell: 0 },
+      { at: 0.38, dur: 0.006, from: 4000, type: 'highpass', gain: 0.1, swell: 0 },
+      { at: 0.45, dur: 0.006, from: 4000, type: 'highpass', gain: 0.07, swell: 0 },
     ],
+    tones: [{ at: 0.1, dur: 0.3, freq: G2, glide: D3, type: 'sine', gain: 0.18, attack: 0.05 }],
   },
   complete: {
-    // Session over — the biggest cue in the app, and the only one allowed a
-    // full second. Same two-stroke shape as `levelUp` and, since they are
-    // deliberately the same phrase, the same two notes: pickup, then the octave
-    // struck again and held. Wider in every other dimension — the pickup is
-    // slower, the arrival holds longer, and a soft root-third-fifth settles in
-    // underneath so the whole thing comes to rest on a chord instead of just
-    // stopping. Length and weight are what make this the finale; it doesn't
-    // need an extra note to outrank a level-up.
-    // The loudest thing the app ever plays, and the only cue allowed to be.
-    gain: 0.56,
+    // A session finished: the book closed, and the desk bell rung once. The
+    // close is a low thud with the pages' breath in front of it; the bell
+    // rings out over a second and a half, the one cue in the app allowed to.
+    gain: 0.6,
     throttleMs: 250,
-    lowpass: 2800,
+    lowpass: 9000,
     space: 0.3,
-    noise: [mallet(), mallet(0.2, 0.14)],
+    noise: [
+      { at: 0, dur: 0.09, from: 1200, type: 'lowpass', gain: 0.66, swell: 0.3 },
+      { at: 0.24, dur: 0.004, from: 5000, type: 'highpass', gain: 0.14, swell: 0 },
+    ],
     tones: [
-      ...strike(C4, { at: 0, dur: 0.4, gain: 0.5 }),
-      ...strike(C5, { at: 0.2, dur: 0.8, gain: 0.68, hold: 0.1 }),
-      { at: 0.2, dur: 0.8, freq: G4, type: 'sine', gain: 0.12, attack: 0.1 },
-      { at: 0.2, dur: 0.8, freq: E4, type: 'sine', gain: 0.1, attack: 0.12 },
-      { at: 0, dur: 1.0, freq: C3, type: 'sine', gain: 0.18, attack: 0.06 },
+      { at: 0.05, dur: 0.14, freq: G2, glide: A1, type: 'sine', gain: 0.88, attack: 0.004 },
+      ...bell(G5, { at: 0.24, dur: 1.5, gain: 0.35 }),
     ],
   },
   begin: {
-    // Pressing Start Quiz — the one cue in the app that *starts* something.
-    // Everything else marks a thing that just happened, so everything else can
-    // be a chime. This one has to make you want to go, which means it needs a
-    // run-up: nothing in a catalogue of 200 ms acknowledgements feels like
-    // momentum, because momentum is a thing you can only hear over time.
-    //
-    // So the first quarter-second is all anticipation and no melody. A sub
-    // spins up from D2 to D3 under a noise sweep opening from a rumble to a
-    // hiss, and over the top of it three soft ticks count in — spaced 90, 65
-    // and 45 ms apart, closing up as they go. The acceleration is the trick: an
-    // even count-in tells you exactly when the launch lands, a tightening one
-    // arrives a beat before you expect it, and the surprise is what reads as
-    // being fired out of something.
-    //
-    // Then a single struck note, and it stops there. Opening a quiz is *two*
-    // presses — this one, then the concept list's Start Quiz — so the bugle is
-    // split across them: this half is the count-in and the D it lands on,
-    // `launch` is the rest of the phrase. Ending on one note is what leaves it
-    // hanging, and a cue that hangs is a cue you want to answer.
-    gain: 0.5,
+    // Start: two taps on the desk, the latch of the book opening, and one
+    // wooden note. It leaves that note hanging: `launch` finishes the phrase
+    // when the quiz's own Start puts a question on screen.
+    gain: 0.6,
     throttleMs: 260,
-    lowpass: 3200,
-    space: 0.2,
+    lowpass: 6000,
+    space: 0.25,
     noise: [
-      // The runway: a slow swell from rumble to air, gone by the launch.
-      { at: 0, dur: 0.26, from: 420, to: 2200, type: 'bandpass', q: 0.6, gain: 0.3, swell: 0.75 },
-      // The count-in, accelerating into the strike.
-      { at: 0.02, dur: 0.012, from: 1800, to: 1300, type: 'bandpass', q: 1.2, gain: 0.18, swell: 0 },
-      { at: 0.11, dur: 0.012, from: 2000, to: 1400, type: 'bandpass', q: 1.2, gain: 0.22, swell: 0 },
-      { at: 0.175, dur: 0.012, from: 2200, to: 1500, type: 'bandpass', q: 1.2, gain: 0.26, swell: 0 },
-      mallet(0.22, 0.22),
+      { at: 0, dur: 0.03, from: 2500, type: 'lowpass', gain: 0.44, swell: 0 },
+      { at: 0.16, dur: 0.03, from: 2500, type: 'lowpass', gain: 0.44, swell: 0 },
+      { at: 0.36, dur: 0.004, from: 4000, type: 'highpass', gain: 0.44, swell: 0 },
+      { at: 0.36, dur: 0.03, from: 1800, type: 'bandpass', q: 10, gain: 0.48, swell: 0 },
+      mallet(0.4, 0.2),
     ],
     tones: [
-      // The spin-up: an octave of sub underneath the count-in. Felt, not heard.
-      { at: 0, dur: 0.3, freq: D2, glide: D3, type: 'sine', gain: 0.22, attack: 0.08 },
-      // The note the count-in was counting into.
-      ...strike(D4, { at: 0.22, dur: 0.55, gain: 0.66, hold: 0.04 }),
-      { at: 0.22, dur: 0.6, freq: D3, type: 'sine', gain: 0.18, attack: 0.04 },
+      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.57, attack: 0.003 },
+      { at: 0.16, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.57, attack: 0.003 },
+      ...bar(D4, { at: 0.4, dur: 0.6, gain: 0.4, hold: 0.03 }),
     ],
   },
   launch: {
-    // The second Start Quiz — the one on the pre-quiz concept list, the press
-    // that actually puts a question on screen.
-    //
-    // It is the back half of `begin`'s bugle: up a fourth to G, up a whole tone
-    // to A, struck on the way and held on arrival. Two presses, one phrase —
-    // whatever happened in between (collecting three cards, reading a
-    // definition), the launch picks up exactly where it stopped.
-    //
-    // What it deliberately does *not* have is a second run-up. You were counted
-    // in once already; doing it again would make the gate feel like a second
-    // beginning rather than the end of the first. So there's no count-in and no
-    // spin-up — one short sweep under an immediate strike, and it's away.
-    //
-    // It still stops on the *fifth* above where `begin` started, not the
-    // octave. A quiz is being opened, not concluded: resolving home is
-    // `complete`'s job, and the unresolved fifth is the whole reason this leans
-    // forward instead of sitting down.
-    gain: 0.5,
+    // The second Start, on the pre-quiz concept list: one tap, and the
+    // phrase `begin` left open picked up a fourth higher and landed a tone
+    // above that, on the fifth. Opening a quiz, not finishing one, so it
+    // doesn't resolve home.
+    gain: 0.6,
     throttleMs: 260,
-    lowpass: 3200,
+    lowpass: 6000,
     space: 0.22,
     noise: [
-      // The door, not a runway: a short sweep that's gone by the arrival.
-      { at: 0, dur: 0.12, from: 900, to: 2400, type: 'bandpass', q: 0.7, gain: 0.24, swell: 0.5 },
-      mallet(0, 0.22),
-      mallet(0.1, 0.2),
+      { at: 0, dur: 0.03, from: 2500, type: 'lowpass', gain: 0.4, swell: 0 },
+      mallet(0.02, 0.16),
+      mallet(0.12, 0.2),
     ],
     tones: [
-      ...strike(G4, { at: 0, dur: 0.28, gain: 0.5 }),
-      ...strike(A4, { at: 0.1, dur: 0.55, gain: 0.68, hold: 0.05 }),
-      // The same low D as `begin`'s landing, so the two halves sound like one
-      // instrument picked back up.
-      { at: 0.1, dur: 0.6, freq: D3, type: 'sine', gain: 0.18, attack: 0.04 },
+      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.5, attack: 0.003 },
+      ...bar(G4, { at: 0.02, dur: 0.28, gain: 0.34 }),
+      ...bar(A4, { at: 0.12, dur: 0.55, gain: 0.46, hold: 0.05 }),
     ],
   },
   study: {
-    // Settling in to study — the flashcard deck coming up in front of you.
-    //
-    // The temptation is to reuse a reward cue here, and it's the wrong instinct:
-    // opening your deck is not an achievement, and congratulating someone for
-    // pressing Study is how a cue wears out. So this one deliberately has no
-    // triad and no third in it — just an open fifth, which is the interval with
-    // no mood attached. The darkest lowpass in the catalogue, and it *opens*
-    // instead of arriving: a soft A5 fades in over the held fifth across a
-    // fifth of a second, like a lamp coming up over a desk.
-    //
-    // It starts on paper, not on a note — the deck squared off on the desk, a
-    // short downward sweep with the mallet landing in it — so it stays in the
-    // same physical world as the rest of the flashcard family (`shuffle`,
-    // `fileAway`, `page`) rather than sounding like a prize.
+    // Opening the flashcard deck: the deck squared off on the desk, and an
+    // open fifth struck on wood with no third in it, so it congratulates
+    // nobody. The darkest cue in the catalogue.
     gain: 0.54,
     throttleMs: 220,
     lowpass: 2400,
     space: 0.14,
     noise: [
       { at: 0, dur: 0.11, from: 1200, to: 380, type: 'bandpass', q: 0.8, gain: 0.3, swell: 0.18 },
+      { at: 0.03, dur: 0.04, from: 700, type: 'lowpass', gain: 0.3, swell: 0 },
       mallet(0.05, 0.14),
     ],
     tones: [
-      ...strike(A4, { at: 0.05, dur: 0.28, gain: 0.44 }),
-      ...strike(E5, { at: 0.15, dur: 0.5, gain: 0.56, hold: 0.04 }),
-      // The lamp: a slow swell over the fifth, the only voice here that isn't
-      // struck.
-      { at: 0.15, dur: 0.5, freq: A5, type: 'sine', gain: 0.08, attack: 0.18 },
+      ...bar(A4, { at: 0.05, dur: 0.28, gain: 0.44 }),
+      ...bar(E5, { at: 0.15, dur: 0.5, gain: 0.56, hold: 0.04 }),
       { at: 0, dur: 0.6, freq: A2, type: 'sine', gain: 0.18, attack: 0.05 },
     ],
   },

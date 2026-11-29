@@ -22,12 +22,19 @@ describe('sheet rules', () => {
     expect(parseSheetRules('Enforce')).toBeNull()
   })
 
-  it('swallows F1–F10 and leaves the browser’s F11 and F12', () => {
-    expect(isBlockedFunctionKey('F2')).toBe(true)
-    expect(isBlockedFunctionKey('F4')).toBe(true)
-    expect(isBlockedFunctionKey('F10')).toBe(true)
-    expect(isBlockedFunctionKey('F11')).toBe(false)
-    expect(isBlockedFunctionKey('F')).toBe(false)
+  it('swallows the keys each exam-day spreadsheet disables', () => {
+    const pearson = spreadsheetProfileFor('CAS-5')!.blockedKeys
+    expect(isBlockedFunctionKey('F2', pearson)).toBe(true)
+    expect(isBlockedFunctionKey('F4', pearson)).toBe(true)
+    expect(isBlockedFunctionKey('F10', pearson)).toBe(true)
+    expect(isBlockedFunctionKey('F11', pearson)).toBe(false)
+    expect(isBlockedFunctionKey('F', pearson)).toBe(false)
+    // Excel at Prometric: F2 (edit) and F4 (anchor) work; F1, F3 and F11 don't.
+    const excel = spreadsheetProfileFor('ALTAM')!.blockedKeys
+    expect(isBlockedFunctionKey('F2', excel)).toBe(false)
+    expect(isBlockedFunctionKey('F4', excel)).toBe(false)
+    expect(isBlockedFunctionKey('F3', excel)).toBe(true)
+    expect(isBlockedFunctionKey('F11', excel)).toBe(true)
   })
 })
 
@@ -44,10 +51,13 @@ describe('spreadsheet profiles', () => {
     }
   })
 
-  it('gives the CAS exams sat at Pearson VUE its spreadsheet, and no one else', () => {
+  it('gives the CAS exams at Pearson VUE and ALTAM and ASTAM at Prometric their spreadsheets, and no one else', () => {
     expect(spreadsheetProfileFor('CAS-5')?.id).toBe('pearson-vue')
     expect(spreadsheetProfileFor('MAS-I')?.id).toBe('pearson-vue')
+    expect(spreadsheetProfileFor('ALTAM')?.id).toBe('prometric-excel')
+    expect(spreadsheetProfileFor('ASTAM')?.id).toBe('prometric-excel')
     expect(spreadsheetProfileFor('P')).toBeNull()
+    expect(spreadsheetProfileFor('FM')).toBeNull()
     expect(spreadsheetProfileFor('CAS-DA')).toBeNull()
     expect(spreadsheetProfileFor(undefined)).toBeNull()
   })

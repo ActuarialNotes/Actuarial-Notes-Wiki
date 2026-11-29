@@ -23,14 +23,22 @@ export interface SelectedCell {
 interface QuestionSheetState {
   view: SheetView
   selected: SelectedCell | null
+  /**
+   * The Pro popup is up: a reader without Pro pressed Open in spreadsheet (More,
+   * or a part's Use spreadsheet). It opens over the question, which stays put.
+   */
+  proPrompt: boolean
   setView: (view: SheetView) => void
+  setProPrompt: (open: boolean) => void
   setSelected: (selected: SelectedCell | null) => void
 }
 
 export const useQuestionSheetStore = create<QuestionSheetState>(set => ({
   view: 'docked',
   selected: null,
+  proPrompt: false,
   setView: view => set({ view }),
+  setProPrompt: proPrompt => set({ proPrompt }),
   setSelected: selected => set(state => (
     state.selected?.questionId === selected?.questionId
       && state.selected?.address === selected?.address

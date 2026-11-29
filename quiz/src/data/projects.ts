@@ -34,6 +34,8 @@ export interface ProjectProgramme {
   examPage: string
   /** The published rules a candidate works to, one short phrase each. */
   facts: string[]
+  /** The same rules as label and value, for the programme's popup. */
+  rules: { label: string; value: string }[]
   /** Where the facts come from. */
   source: { label: string; url: string }
   /** The next real window, when the examining body publishes a calendar. */
@@ -54,6 +56,12 @@ export const PROJECT_PROGRAMMES: ProjectProgramme[] = [
       `≤ ${WORD_LIMIT.toLocaleString('en-US')} words`,
       `≤ ${APPENDIX_LIMIT} appendices`,
       `About ${ESTIMATED_HOURS} hours`,
+    ],
+    rules: [
+      { label: 'Window', value: `${WINDOW_DAYS} days` },
+      { label: 'Time', value: `About ${ESTIMATED_HOURS} hours` },
+      { label: 'Report', value: `${WORD_LIMIT.toLocaleString('en-US')} words at most` },
+      { label: 'Appendices', value: `${APPENDIX_LIMIT} at most` },
     ],
     source: { label: 'CAS PCPA Content Outline (v.8)', url: CONTENT_OUTLINE_URL },
     nextWindow: nextRealWindow,

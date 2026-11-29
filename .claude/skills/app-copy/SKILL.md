@@ -212,6 +212,11 @@ By screen: **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-11-29 · Upgrade page, after merging main · *Not yet reviewed.* The spreadsheet
+  now opens for ALTAM and ASTAM in Excel, so "Practice in the Pearson VUE Spreadsheet"
+  stopped being true of every exam it covers. Now "Practice in the Pearson VUE
+  Spreadsheet or Excel". → A specific title must still be true of everything the card
+  covers; widen it by naming both, not by going generic.
 - 2026-11-29 · Upgrade page, third review · "Analyze" keeps its *z*. "Exam day" was
   tried and taken back: the page says "exam date" throughout, the subtitle included
   ("…until your exam date."). → One name for it everywhere: exam date. Analyze joins
@@ -247,6 +252,21 @@ By screen: **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-
   feedback on Exams 5 to 9, and the plan card says the plan is rebuilt every morning.
   The tells table and shapes were taken out of this skill; `docs/writing-style.md` is
   their one home. → See "Selling Pro".
+
+- 2026-11-29 · Plans, Apply and Practice (roadmap A14, A15, X12) · Decided, not built. The plans
+  will be named **Study** (today's Pro), **Workflows** and **Workflows for Teams**. The work
+  product is **Workflows**; the record of a run is a **workpaper**. Apply's cards will be
+  Workflows, Tools and Data Sources; Practice will open on Quiz, Flashcards and Projects. A
+  reader who can't use Workflows yet sees it under the *In Development* tag, and the sign-up
+  button says what it does: "Tell me when it's ready". → Keep writing **Pro** until the PR that
+  sells the Workflows plan; that PR changes the glossary. The names considered and dropped were
+  "Work" and "Workbench"; the tag is *In Development*, the one the exam rows use.
+
+- 2026-11-29 · Projects, the briefs without Pro · Picked the brief cards: each brief leads
+  with the question its memo asks, the exam's rules sit behind one "How PCPA works" row, and
+  the foot's one button reads "Upgrade to Pro" (not "Get Pro"). Cut "Read any brief for free"
+  from the intro. → On Projects the paywall is said once, by the button; the page doesn't
+  explain what is free.
 
 - 2026-11-23 · Redesign, You (`docs/redesign-spec.md` §7b, R3, R20) · Settings is one grouped
   screen with every value on its row and no quiz settings; Delete account is plain red text.

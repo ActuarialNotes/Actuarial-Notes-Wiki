@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { Bookmark, BookmarkCheck, ChevronLeft, Info, Keyboard, Sheet, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { cn } from '@/lib/utils'
-import { upgradePath } from '@/lib/upgradeBenefits'
 
 // "More" on the question screen (docs/redesign-spec.md §5.1): everything that
 // used to be an icon above the question. Flag, question info (with its Fact
@@ -54,9 +52,10 @@ export function SessionMoreMenu({
   onInfo: () => void
   /**
    * The exam is sat with a spreadsheet: whether its pane is open, and the
-   * toggle. `locked` for a reader without Pro, whose row leads to Upgrade.
+   * toggle. `locked` for a reader without Pro, whose row opens the Pro popup
+   * over the question.
    */
-  spreadsheet?: { open: boolean; onToggle: () => void } | { locked: true }
+  spreadsheet?: { open: boolean; onToggle: () => void } | { locked: true; onOpen: () => void }
   soundOn: boolean
   onSound: () => void
   onSettings: () => void
@@ -64,7 +63,6 @@ export function SessionMoreMenu({
   /** Go back a question; absent on the first. */
   onPrevious?: () => void
 }) {
-  const navigate = useNavigate()
   const icon = 'h-[22px] w-[22px]'
   const then = (act: () => void) => () => { onClose(); act() }
   return (
@@ -84,7 +82,7 @@ export function SessionMoreMenu({
             label="Open in spreadsheet"
             value={<span className="rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-[13px] font-bold">Pro</span>}
             data-testid="more-spreadsheet-pro"
-            onClick={then(() => navigate(upgradePath('spreadsheet')))}
+            onClick={then(spreadsheet.onOpen)}
           />
         )}
         {spreadsheet && !('locked' in spreadsheet) && (

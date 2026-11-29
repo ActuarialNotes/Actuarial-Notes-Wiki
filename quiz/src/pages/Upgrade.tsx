@@ -56,8 +56,8 @@ const BENEFITS: { id: UpgradeBenefit; title: string; body: string; Art: () => Re
   },
   {
     id: 'spreadsheet',
-    title: 'Practice in the Pearson VUE Spreadsheet',
-    body: 'On the CAS exams sat at Pearson VUE, a question opens beside a spreadsheet that already holds its tables. Your formulas are checked against Pearson VUE’s own list of functions.',
+    title: 'Practice in the Pearson VUE Spreadsheet or Excel',
+    body: 'A question opens beside the spreadsheet its exam is sat with, its tables already in: Pearson VUE’s on the CAS exams, Excel on ALTAM and ASTAM. On a CAS question, your formulas are checked against Pearson VUE’s own list of functions.',
     Art: SpreadsheetArt,
   },
   {

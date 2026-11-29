@@ -418,6 +418,12 @@ The page opens on the exam in focus; there is no exam list.
 Today's Study Plan is not on this page; the day's session is on Today. Games stay hidden
 (`GAMES_ENABLED`).
 
+> **Decided 2026-11-29, not built (roadmap X12).** Practice will open on three options,
+> **Quiz**, **Flashcards** and **Projects**, under the search row. Quiz holds what this home
+> holds today (the quiz card, Practice Exam, Past papers). Projects moves here from Apply
+> (§7c.1): a project is practice for an exam. Until it is built, the list above is what the
+> code does.
+
 ### 7a.2 The setup sheet
 
 `Setup`, a black popup. Topics as checkboxes with their question counts; difficulty as three
@@ -512,6 +518,13 @@ Three entries, in this order, each a card that is tapped into (R19):
    `ToolSpec.concepts`).
 3. **Workflows**: how many are saved, and the most recent. Shown only to accounts that can
    use Workflows (`lib/workflowsAccess.ts`).
+
+> **Decided 2026-11-29, not built (roadmap X12, A15).** Apply becomes the place for work, with
+> three cards in this order: **Workflows**, **Tools**, **Data Sources**. Projects moves to
+> Practice (§7a.1), and Data Sources moves up from the row at the foot of Tools (§7c.2). The
+> Workflows card is drawn for every reader: for one who can't use Workflows yet it carries the
+> dashed *In Development* tag and opens a page that says what is coming, with **Tell me when
+> it's ready**. Until it is built, the list above is what the code does.
 
 ### 7c.2 Tools
 

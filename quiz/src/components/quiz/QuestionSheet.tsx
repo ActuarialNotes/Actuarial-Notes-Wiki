@@ -39,7 +39,9 @@ import { formulaRefs } from '@/lib/formulaRefs'
  *
  * The sheet starts with the question's own tables (`questionWorkbook`) and is
  * kept per question with the quiz session. The exam day's rules — Off, Warn,
- * Enforce — check formulas against the test driver's published function list.
+ * Enforce — check formulas against the test driver's published function list;
+ * where the exam's spreadsheet is Excel itself (ALTAM, ASTAM) there is no list,
+ * and the rules are Off and Enforce, the keys the exam disables.
  * The cell selected here is what the answer boxes' **Insert** button drops in
  * (`stores/questionSheetStore.ts`).
  *
@@ -47,14 +49,29 @@ import { formulaRefs } from '@/lib/formulaRefs'
  * never open it.
  */
 
-const FUNCTION_LISTS: Record<SpreadsheetProfile['id'], ReadonlySet<string>> = {
+// A profile's published function list, or null where the exam's spreadsheet
+// is Excel itself and there is no list to check a formula against.
+const FUNCTION_LISTS: Record<SpreadsheetProfile['id'], ReadonlySet<string> | null> = {
   'pearson-vue': new Set(pearsonVue.functions),
+  'prometric-excel': null,
 }
 
 const DESCRIPTIONS: Record<SheetRules, string> = {
   off: 'The full spreadsheet. Nothing is checked.',
   warn: 'Everything works. A function you won’t have on exam day is pointed out.',
   enforce: 'Only what the exam-day spreadsheet allows. Other functions are refused, and function keys do nothing.',
+}
+
+// With no function list there is nothing to warn about: the rules are the keys alone.
+const KEY_ONLY_RULES: readonly SheetRules[] = ['off', 'enforce']
+
+function keyDescriptions(blocked: readonly string[]): Record<SheetRules, string> {
+  const keys = blocked.length > 1 ? `${blocked.slice(0, -1).join(', ')} and ${blocked[blocked.length - 1]}` : blocked.join('')
+  return {
+    off: 'Every key works.',
+    warn: 'Every key works.',
+    enforce: `${keys} do nothing, as on exam day. Every Excel function is allowed, so formulas aren’t checked.`,
+  }
 }
 
 const DOCK_WIDTH_KEY = 'question-sheet-width'
@@ -123,7 +140,11 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   // A window over the question needs room around it; a phone only docks.
   const view = narrow ? 'docked' : storeView
 
-  const [rules, setRules] = useState<SheetRules>(() => loadSheetRules(mode))
+  const choices = profile.functionList ? SHEET_RULES : KEY_ONLY_RULES
+  const [storedRules, setRules] = useState<SheetRules>(() => loadSheetRules(mode))
+  // A stored Warn means nothing where there is no list: it reads as Off.
+  const rules: SheetRules = choices.includes(storedRules) ? storedRules : 'off'
+  const descriptions = profile.functionList ? DESCRIPTIONS : keyDescriptions(profile.blockedKeys)
   const [menuOpen, setMenuOpen] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const [resetCount, setResetCount] = useState(0)
@@ -150,7 +171,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   const [current, setCurrent] = useState<SheetFile>(opening)
   useEffect(() => { setCurrent(opening) }, [opening])
 
-  const flagged = useMemo(() => (rules === 'off' ? [] : offListCells(current, allowed)), [current, rules, allowed])
+  const flagged = useMemo(() => (rules === 'off' || !allowed ? [] : offListCells(current, allowed)), [current, rules, allowed])
   const [flagIndex, setFlagIndex] = useState(0)
 
   // ── Geometry ──────────────────────────────────────────────────────────────
@@ -226,7 +247,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
 
   const hooks = useMemo(() => ({
     beforeUpdateCell: (_r: number, _c: number, value: unknown) => {
-      if (rulesRef.current !== 'enforce' || typeof value !== 'string') return true
+      if (rulesRef.current !== 'enforce' || !allowed || typeof value !== 'string') return true
       const off = offListFunctions(value, allowed)
       if (!off.length) return true
       say(`${off.join(', ')} ${off.length === 1 ? 'isn’t' : 'aren’t'} in the ${profile.name} spreadsheet, so the formula wasn’t entered.`)
@@ -407,7 +428,9 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     pending.current = sheets as FortuneSheet[]
     // Keep the selected cell's value current as formulas recalculate.
     const f = focus.current
-    const data = (sheets as FortuneSheet[])[0]?.data
+    // The sheet on screen: a workbook (Excel at Prometric) can have more than one.
+    const list = sheets as FortuneSheet[]
+    const data = (list.find(s => s.status === 1) ?? list[0])?.data
     if (f && data) publishSelection(f.row, f.column, data[f.row]?.[f.column] ?? null)
     if (saveTimer.current) clearTimeout(saveTimer.current)
     saveTimer.current = setTimeout(() => {
@@ -423,17 +446,18 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   const paneRef = useRef<HTMLDivElement>(null)
   useContainTouches(paneRef)
   useEffect(() => {
-    if (rules !== 'enforce' || profile.functionKeys) return
+    if (rules !== 'enforce' || !profile.blockedKeys.length) return
     function onKey(e: KeyboardEvent) {
-      if (!isBlockedFunctionKey(e.key)) return
+      if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return
+      if (!isBlockedFunctionKey(e.key, profile.blockedKeys)) return
       if (!paneRef.current?.contains(document.activeElement)) return
       e.preventDefault()
       e.stopPropagation()
-      say('Function keys don’t work in the exam-day spreadsheet.')
+      say(`${e.key} doesn’t work in the exam-day spreadsheet.`)
     }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
-  }, [rules, profile.functionKeys, say])
+  }, [rules, profile.blockedKeys, say])
 
   function chooseRules(next: SheetRules) {
     setRules(next)
@@ -581,7 +605,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
           {menuOpen && (
             <div role="menu" className={cn(INK_MENU, 'absolute left-0 top-10 z-20 w-80')}>
               <p className={INK_MENU_HEADING}>Exam-day rules · {profile.name}</p>
-              {SHEET_RULES.map(r => (
+              {choices.map(r => (
                 <button
                   key={r}
                   type="button"
@@ -592,17 +616,17 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
                 >
                   <span className="flex flex-col gap-0.5">
                     <span>{SHEET_RULES_LABEL[r]}</span>
-                    <span className={cn('text-xs font-normal leading-snug', r === rules ? 'opacity-80' : 'text-muted-foreground')}>{DESCRIPTIONS[r]}</span>
+                    <span className={cn('text-xs font-normal leading-snug', r === rules ? 'opacity-80' : 'text-muted-foreground')}>{descriptions[r]}</span>
                   </span>
                 </button>
               ))}
               <a
-                href={pearsonVue.source.page}
+                href={profile.rulesPage}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-1 flex items-center justify-between gap-2 border-t border-border px-3 pb-1.5 pt-2.5 text-xs text-muted-foreground hover:text-foreground"
               >
-                <span>{allowed.size} functions on {profile.name}’s list</span>
+                <span>{allowed ? `${allowed.size} functions on ${profile.name}’s list` : 'What the exam’s Excel allows'}</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -662,7 +686,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
         <SheetKeypad
           address={editCell.current ? cellAddress(editCell.current.row, editCell.current.column) : mine?.address ?? null}
           entry={entry}
-          functions={KEYPAD_FUNCTIONS.filter(name => rules === 'off' || allowed.has(name))}
+          functions={KEYPAD_FUNCTIONS.filter(name => rules === 'off' || !allowed || allowed.has(name))}
           typing={typing}
           onType={keypadType}
           onFunction={keypadFunction}

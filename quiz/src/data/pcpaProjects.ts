@@ -147,6 +147,12 @@ export interface ProjectCase {
   title: string
   line: string
   company: string
+  /** What the memo asks, as one question: the line a brief's card reads. */
+  question: string
+  /** What the model predicts, in a word or two: a chip on the brief's card. */
+  target: string
+  /** The line of business, short, for the card's chip. */
+  lineShort: string
   /** The business problem, as the stakeholder's memo puts it. Markdown. */
   memo: { from: string; to: string; subject: string; body: string }
   stakeholders: StakeholderNote[]
@@ -164,6 +170,9 @@ export const PROJECT_CASES: ProjectCase[] = [
     id: 'bop-frequency',
     title: 'Small Business Claim Frequency',
     line: 'Businessowners (BOP)',
+    question: 'Which characteristics of a small business drive how often it has a claim, and by how much?',
+    target: 'Frequency',
+    lineShort: 'Businessowners',
     company: 'Lakeshore Mutual Insurance Company',
     memo: {
       from: 'Dana Whitfield, VP, Commercial Lines Pricing',
@@ -253,6 +262,9 @@ export const PROJECT_CASES: ProjectCase[] = [
     id: 'auto-severity',
     title: 'Collision Claim Severity',
     line: 'Personal Auto — Collision',
+    question: 'Which characteristics drive the cost of a collision claim, and do the vehicle rating factors still line up with repair costs?',
+    target: 'Severity',
+    lineShort: 'Personal auto',
     company: 'Prairie Shield Insurance',
     memo: {
       from: 'Luis Ferreira, Director, Personal Auto Product',
@@ -328,6 +340,9 @@ export const PROJECT_CASES: ProjectCase[] = [
     id: 'ho-water',
     title: 'Homeowners Water Damage Loss Cost',
     line: 'Homeowners — Non-weather water',
+    question: 'What drives non-weather water loss cost, and does the data support a discount for shut-off devices?',
+    target: 'Pure premium',
+    lineShort: 'Homeowners',
     company: 'Cascade Home & Auto',
     memo: {
       from: 'Aisha Rahman, Homeowners Product Manager',

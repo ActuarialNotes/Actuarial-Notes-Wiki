@@ -933,6 +933,19 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
 
 ---
 
+- **L30: readings in the daily study plan (asked for and built 2026-11-29).** Today's card
+  gains a **Read** step: for the day's new concepts, the fewest of the exam's readings that
+  cover them, each row naming the reading's own divisions and opening its page in the reader.
+  Derived, not scheduled: the plan engine is unchanged. A concept is tied to a division by the
+  resource page's links or by the chapter its fact check cites (`lib/readingRoutes.ts`,
+  `virtual:reading-routes`); a tick per row is kept in the browser and covers that division's
+  concepts from then on. Reading pays no XP and gates nothing. **Open, in order:** resource
+  pages marking where a concept is *taught* as opposed to mentioned, with a test that every
+  current reading teaches a syllabus concept (a content pass, Exam 6C first, where most
+  concepts are linked from several readings); a textbook choice for exams that offer
+  alternatives (P, FM); "N of M read" over the whole shelf; the ticks on the account; a line in
+  the daily email (its duplication contract).
+
 ## 4. Tracks
 
 Each track lists every open item, with its status, its tier and a link to the subplan that
@@ -1003,6 +1016,7 @@ Shipped:
 | L27 | A formula sheet per exam | ⬜ | Proposed | §3.4. The concept pages' formula boxes, in syllabus order. |
 | L28 | Syllabus change notice | ⬜ | Proposed | §3.4. From `data/syllabusVintages.ts`. |
 | L29 | Anki export | ⬜ | Proposed | §3.4. The reader's deck. |
+| L30 | Readings in the daily study plan | 🟡 built 2026-11-29 | Built | §3.4; `study-plan-generation.md`, "Readings". A **Read** step on Today's card: the fewest readings covering the day's new concepts, a tick per row kept in the browser (`lib/readingRoutes.ts`). Open: "taught here" links on resource pages (Exam 6C first), a textbook choice, ticks on the account, the email. |
 | — | Comprehension checks | 🗑 | — | Retired 2026-09-25. Collection happens at Level 1. Was P1.5; see R2. |
 | — | "Fading concepts" card | 🗑 | — | Removed. `lib/masteryAnalytics.ts` stays for the heatmap. Was P2.5. |
 | — | In-app "report this question" | ✅ | — | Built as part of VERIFY. What's left is operating it (V2). Was P2.3. |

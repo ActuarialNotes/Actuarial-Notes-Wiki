@@ -1576,6 +1576,19 @@ Other important `lib/` modules:
   `lib/todayAnalytics.ts`; Pro only; `/dashboard/analytics` redirects to Today and opens it). A
   square (`components/today/ConceptSquares.tsx`) names its concept when pointed at and opens it in
   the concept popup.
+- `readingRoutes.ts` — **readings in the daily study plan** (`docs/study-plan-generation.md`,
+  "Readings"): Today's card lists a **Read** step above the session's steps, the fewest readings
+  that cover the day's Learn concepts. Derived, never scheduled: the plan engine, its cache, the
+  email and the podcast don't know about it. `buildReadingRoutes` runs at build time
+  (`virtual:reading-routes`, relative imports): a syllabus concept is tied to one of a reading's
+  own `##` divisions when the resource page links it there, or when its fact check cites that
+  reading's chapter; a reading the newest syllabus dropped is left out; a concept neither names
+  has no reading. `dayReadings` is the greedy cover and `hooks/useDayReadings.ts` the lazy load,
+  the ticks (localStorage, a division's key to the day ticked; a division ticked on an earlier
+  day covers its concepts from then on) and `openReading`. Reading pays no XP, adds no minutes
+  and is no part of Done. A resource page's link is a mention, not always where a concept is
+  taught, which is the open content item (roadmap L30). Pure and tested;
+  `e2e/today-readings.spec.ts`.
 - `examFocus.ts` — the **exam in focus** and the **exam switcher** (`docs/redesign-spec.md` §6
   and §8, Phase E, built). One exam every place opens on: always one of the reader's exams, the
   one last used (`resolveFocus`; the nearest date the first time), kept on the account
@@ -2246,6 +2259,8 @@ modules that read directly from the repo root:
   config runs the Listen pipeline to make it, which is why `listenTokens.ts` and what it imports
   use relative imports and read no Vite env (`stripFrontmatter` / `BREADCRUMB_RE` live in
   `wikiParser.ts`, re-exported from `wikiMarkdown.ts`)
+- `virtual:reading-routes` — each exam page's current readings and the syllabus concepts tied to
+  each reading's own divisions (`lib/readingRoutes.ts`), for Today's Read step; fetched lazily
 - `virtual:store-books` — the Store's textbook aisle: the `Resources/Books` textbooks with
   an ISBN that an exam assigns, with each exam's chapters (`lib/storeBooks.ts`, ~20 KB)
 - `virtual:seo-pages` — every exam, concept and resource page, described (`lib/seo.ts`).

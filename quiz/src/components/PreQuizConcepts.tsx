@@ -6,14 +6,15 @@
 // the questions start.
 
 import { useEffect, useRef } from 'react'
-import { Play, X } from 'lucide-react'
-import { ConceptPageIcon } from '@/components/ConceptPageIcon'
+import { ChevronRight, X } from 'lucide-react'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { refKey, useConceptHighlight } from '@/hooks/useConceptHighlight'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
-import { Card, CardContent } from '@/components/ui/card'
+import { LevelSquare } from '@/components/LevelSquare'
+import { GROUND, OUTLINE_CARD, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 /** The popup's source for a walk opened from this list — what the highlight matches on. */
 const PRE_QUIZ_SOURCE = 'quiz:pre-quiz-concepts'
@@ -23,19 +24,17 @@ interface Props {
   concepts: string[]
   /**
    * Lower-cased keys of the concepts today's study plan is asking for
-   * (`planConceptKeys`). Those get the rainbow foil border: getting them right
-   * is what moves today's plan forward.
+   * (`planConceptKeys`). Their level square is ringed, as in today's session:
+   * getting them right is what moves today's plan forward.
    */
   planConcepts?: Set<string>
-  /** The quiz's exam (progress key), so each concept's icon is that exam's colour. */
-  exam?: string
   /** Proceed into the questions. */
   onStart: () => void
   /** Leave the quiz entirely. */
   onQuit: () => void
 }
 
-export function PreQuizConcepts({ concepts, planConcepts, exam, onStart, onQuit }: Props) {
+export function PreQuizConcepts({ concepts, planConcepts, onStart, onQuit }: Props) {
   const openAt = useConceptPopup(s => s.openAt)
   const popupOpen = useConceptPopup(s => s.open)
   const listRef = useRef<HTMLUListElement>(null)
@@ -55,71 +54,76 @@ export function PreQuizConcepts({ concepts, planConcepts, exam, onStart, onQuit 
 
   return (
     <>
-      <div
-        className="container max-w-lg mx-auto px-4 sm:px-6 py-8"
-        // Below lg the popup docks as a bottom sheet; keep the list and the
-        // Start button scrollable out from under it, as the Dashboard does.
-        style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
-      >
-        <div className="flex items-center justify-between gap-3 mb-4">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onQuit}
-            className="text-muted-foreground hover:text-foreground"
-          >
-            <X className="h-4 w-4 mr-1" />
-            Quit quiz
-          </Button>
+      <div className={cn(GROUND, 'min-h-dvh')}>
+        <div
+          className="mx-auto flex min-h-dvh w-full max-w-[680px] flex-col px-5 pt-3"
+          // Below lg the popup docks as a bottom sheet; keep the list and the
+          // Start button scrollable out from under it, as the question screen does.
+          style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
+        >
+          {/* The question screen's leave button, in the same place
+              (docs/redesign-spec.md §5.1), so the chrome doesn't move when the
+              questions start. */}
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={onQuit}
+              aria-label="Leave the quiz"
+              className="-ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <X aria-hidden="true" strokeWidth={2.5} className="h-[22px] w-[22px]" />
+            </button>
+          </div>
+
+          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight">New concepts</h1>
+          <p className="mt-1 text-[17px] leading-snug">Get one right to collect its card.</p>
+
+          <ul ref={listRef} className={cn(OUTLINE_CARD, 'mt-5 overflow-hidden')}>
+            {concepts.map((name, i) => {
+              const inPlan = isInPlan(name)
+              return (
+                <li key={name} className={OUTLINE_ROW_RULE}>
+                  <button
+                    type="button"
+                    onClick={() => openAt(refs, i, PRE_QUIZ_SOURCE)}
+                    data-wikiref={refKey(refs[i])}
+                    className="concept-list-row flex min-h-[56px] w-full items-center gap-3.5 px-4 text-left text-[17px] font-semibold transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  >
+                    <LevelSquare state="new" today={inPlan} decorative />
+                    <span className="min-w-0 flex-1 truncate">{name}</span>
+                    {inPlan && <span className="sr-only">, in today's study plan</span>}
+                    <ChevronRight aria-hidden="true" strokeWidth={2.5} className="h-4 w-4 shrink-0" />
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+
+          {highlightedCount > 0 && (
+            <p className="mt-4 flex items-center gap-3 text-[15px]" aria-hidden="true">
+              <LevelSquare state="new" today size="sm" decorative className="ml-1" />
+              In today's study plan
+            </p>
+          )}
+
+          {/* The foot: the screen's one filled button, where Check sits on the
+              next screen. Held to the bottom edge while a long list scrolls,
+              except under the docked popup, which would cover it. */}
+          <div className={cn('mt-auto bg-ground pb-6 pt-8', !popupOpen && 'sticky bottom-0')}>
+            <Button
+              onClick={onStart}
+              size="main"
+              data-tour="gate-start-quiz"
+              // The *second* Start Quiz, so the second half of the launch cue:
+              // `begin` counted in and stopped on one note when the quiz was
+              // opened, and this is the press that finishes the phrase.
+              data-sound="launch"
+              className="w-full"
+            >
+              Start Quiz
+            </Button>
+          </div>
         </div>
-
-        <Card className="ring-1 ring-primary/10 shadow-sm">
-          <CardContent className="p-5 space-y-4">
-            <div className="space-y-1">
-              <h2 className="text-lg font-semibold leading-tight">New concepts in this quiz</h2>
-              <p className="text-xs text-muted-foreground">
-                Get one right to collect its card.
-                {highlightedCount > 0 && " Outlined concepts are in today's study plan."}
-              </p>
-            </div>
-
-            <ul ref={listRef} className="space-y-1.5">
-              {concepts.map((name, i) => {
-                const highlight = isInPlan(name)
-                return (
-                  <li key={name}>
-                    <button
-                      type="button"
-                      onClick={() => openAt(refs, i, PRE_QUIZ_SOURCE)}
-                      data-wikiref={refKey(refs[i])}
-                      className={`concept-row w-full flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-left hover:bg-accent/60 transition-colors${highlight ? ' plan-foil-ring' : ''}`}
-                      title={highlight ? "In today's study plan" : undefined}
-                    >
-                      <ConceptPageIcon concept={name} exam={exam} />
-                      <span className="text-sm font-medium flex-1 min-w-0 truncate">{name}</span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-
-            <div className="pt-1">
-              <Button
-                onClick={onStart}
-                size="lg"
-                data-tour="gate-start-quiz"
-                // The *second* Start Quiz, so the second half of the launch cue:
-                // `begin` counted in and stopped on one note when the quiz was
-                // opened, and this is the press that finishes the phrase.
-                data-sound="launch"
-                className="w-full bg-foreground text-background hover:bg-foreground/90"
-              >
-                <Play className="h-4 w-4 mr-1.5" />
-                Start Quiz
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
       </div>
       <ConceptPopup />
     </>

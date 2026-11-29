@@ -16,7 +16,7 @@ test.describe('flashcard collection', () => {
     await page.goto('/quiz?ids=p-004')
 
     // Every concept is New on a fresh session, so the list comes first.
-    await expect(page.getByRole('heading', { name: 'New concepts in this quiz' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'New concepts' })).toBeVisible()
 
     // A row opens the concept in the popup, to read before the questions start.
     await page.getByRole('button', { name: 'Independent Events' }).click()

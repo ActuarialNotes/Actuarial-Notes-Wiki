@@ -52,7 +52,7 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 
 | # | Opened from | What | Breaks |
 |---|---|---|---|
-| 2.1 | Starting a quiz | **New concepts in this quiz** (`components/PreQuizConcepts.tsx`): a filled grey card, blue document icons, a small grey caption, and its own filled Start on a screen reached from a filled Start | Ground, Hue, One text colour |
+| ~~2.1~~ | ~~Starting a quiz~~ | Done 2026-11-29: **New concepts** (`components/PreQuizConcepts.tsx`) is on the ground, the concepts one outlined list with an empty level square and a chevron a row (ringed for today's study plan), the question screen's ✕ to leave, and Start Quiz the one filled button at the foot | |
 | 2.2 | Practice | The **Games** row (`components/landing/`): a filled grey card with a gradient icon tile and a grey caption, under three hairline rows | Ground, Hue. Two systems on one screen |
 | 2.3 | Concept page → more | `ConceptActionMenu` with `rows="more"`: a small grey dropdown, text under 13px, an orange "Re-check" pill | Ground, 13px, Hue |
 | 2.4 | Concept page | The figure sits in a filled card, and the generated figures use blue and red, close to the answer colours | Ground, Hue. Spec §10 question 4, undecided |
@@ -99,7 +99,7 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 
 ## 5. Suggested order
 
-1. §2.1 and §2.2: the pre-quiz list and the Games row.
+1. ~~§2.1~~ and §2.2: the pre-quiz list (done) and the Games row.
 2. §3.1 and §3.2: Study Guides home and Resources.
 3. The decisions: Fact Check's colours (§1), a tool's chosen value (§3.6), the concept
    figures (§2.4), one chosen state (§4.3).

@@ -112,9 +112,8 @@ describe('the values on the Settings rows', () => {
     expect([0, 7, 12, 19].map(hourValue)).toEqual(['12:00 am', '7:00 am', '12:00 pm', '7:00 pm'])
   })
   it('says Off, the hour, or Pro for the daily email', () => {
-    expect(dailyEmailValue({ dailyPlanEmail: true, sendHourLocal: 7 }, true)).toBe('7:00 am')
-    expect(dailyEmailValue({ dailyPlanEmail: false, sendHourLocal: 7 }, true)).toBe('Off')
-    expect(dailyEmailValue({ dailyPlanEmail: true, sendHourLocal: 7 }, false)).toBe('Pro')
+    expect(dailyEmailValue({ dailyPlanEmail: true, sendHourLocal: 7 })).toBe('7:00 am')
+    expect(dailyEmailValue({ dailyPlanEmail: false, sendHourLocal: 7 })).toBe('Off')
   })
   it('says the volume, or Off', () => {
     expect(soundValue({ enabled: true, volume: 0.6 })).toBe('60%')

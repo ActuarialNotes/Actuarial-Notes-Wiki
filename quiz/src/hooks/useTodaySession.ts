@@ -9,7 +9,7 @@
 // day", on the account (`user_metadata.session_minutes`), so another device
 // opens at the same length.
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '@/lib/supabase'
 import { useRecentMistakes } from '@/hooks/useRecentMistakes'
@@ -21,7 +21,8 @@ import { planConceptsToday } from '@/lib/planCompletion'
 import { linkedConcept, storeSessionMistakes } from '@/lib/quizBuilder'
 import { paceForExam, pointsForPace } from '@/lib/quizTiming'
 import { localDayKey } from '@/lib/streak'
-import { todayISO, type StudyPlan } from '@/lib/studyPlan'
+import { addDays, todayISO, type StudyPlan } from '@/lib/studyPlan'
+import { MAX_FIX_CONCEPTS, type EmailSessionDay, type EmailSessionSnapshot } from '@/lib/dailyEmail'
 import {
   DEFAULT_SESSION_LENGTH,
   KEEP_GOING_LENGTH,
@@ -324,6 +325,92 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       conceptOfMistake: id => mistakeById.get(id)?.problemConcepts[0]?.name ?? null,
     })
   }, [stored, today, choice, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday])
+
+  // ── The daily email's copy ────────────────────────────────────────────────
+  // The email can't build a session on the server (docs/daily-plan-email.md),
+  // so the session is saved on the exam's row: today's as it stands, and
+  // tomorrow's as it would be built now, with what is due by then. Learning
+  // something today moves tomorrow's on, and the copy is saved again.
+  const tomorrow = addDays(today, 1)
+  const tomorrowSupply = useMemo<SessionSupply>(() => {
+    const later = new Date(now.getTime() + 86_400_000)
+    const pool = quizzable.size > 0 ? standings.filter(c => quizzable.has(c.name.toLowerCase())) : standings
+    const freeLearn = learnCandidates(pool)
+    const freeReview = reviewCandidates(pool, later, tomorrow, iso => localDayKey(new Date(iso)))
+    if (!plan) return { mistakes: supply.mistakes, learn: freeLearn, review: freeReview }
+    const newNow = new Set(freeLearn.map(n => n.toLowerCase()))
+    const due = plan.assignments.filter(a => a.scheduledDate === tomorrow)
+    // What today's plan leaves unlearned comes first, then tomorrow's own.
+    const learn = plan.status === 'review_mode' ? [] : [
+      ...supply.learn.filter(n => newNow.has(n.toLowerCase())),
+      ...due.filter(a => a.initialState === 'new' && newNow.has(a.conceptName.toLowerCase())).map(a => a.conceptName),
+    ]
+    const learnKeys = new Set(learn.map(n => n.toLowerCase()))
+    return {
+      mistakes: supply.mistakes,
+      learn,
+      review: due.map(a => a.conceptName).filter(n => !learnKeys.has(n.toLowerCase())),
+      more: { learn: freeLearn, review: freeReview },
+    }
+  }, [now, quizzable, standings, plan, supply, tomorrow])
+
+  const emailCopy = useMemo<EmailSessionSnapshot | null>(() => {
+    if (!ready || !userId) return null
+    const fixConcepts = (ids: readonly string[]) => {
+      const out: string[] = []
+      for (const id of ids) {
+        const name = mistakeById.get(id)?.problemConcepts[0]?.name
+        if (name && !out.some(n => n.toLowerCase() === name.toLowerCase())) out.push(name)
+        if (out.length >= MAX_FIX_CONCEPTS) break
+      }
+      return out
+    }
+    const pacing = (ahead: number) => (plan && plan.status !== 'review_mode'
+      ? { dayNumber: Math.min(plan.totalDays, plan.dayNumber + ahead), totalDays: plan.totalDays, status: plan.status }
+      : null)
+    const days: Record<string, EmailSessionDay> = {}
+    if (sessionIsCurrent(stored, today, choice)) {
+      days[today] = {
+        minutes: stored.minutes, fix: stored.fix.length, fixConcepts: fixConcepts(stored.fix),
+        learn: stored.learn, review: stored.review, finished: !!view?.finished, pacing: pacing(0),
+      }
+    }
+    // Tomorrow is built at the length kept for every day, not a choice made for today alone.
+    const everyDay = length.everyDay
+    const planN = everyDay === PLAN_LENGTH ? planBudget(tomorrowSupply) : null
+    const { minutes, n } = everyDay === PLAN_LENGTH
+      ? (planN !== null
+        ? { minutes: sessionMinutes(planN, secondsEach), n: planN }
+        : { minutes: DEFAULT_SESSION_LENGTH, n: sessionBudget(DEFAULT_SESSION_LENGTH, secondsEach) })
+      : { minutes: everyDay, n: sessionBudget(everyDay, secondsEach) }
+    const next = buildSession(tomorrow, everyDay, minutes, n, tomorrowSupply)
+    if (!sessionIsEmpty(next)) {
+      days[tomorrow] = {
+        minutes, fix: next.fix.length, fixConcepts: fixConcepts(next.fix),
+        learn: next.learn, review: next.review, pacing: pacing(1),
+      }
+    }
+    return { v: 1, writtenAt: '', days }
+  }, [ready, userId, mistakeById, plan, stored, today, choice, view, length.everyDay, tomorrowSupply, secondsEach, tomorrow])
+
+  const savedCopy = useRef<string | null>(null)
+  useEffect(() => {
+    if (!emailCopy || !userId || !examKey) return
+    const body = JSON.stringify(emailCopy.days)
+    const mark = `${userId}:${examKey}:${body}`
+    if (savedCopy.current === mark) return
+    // Wait for the session to settle (a level-up re-reads mastery) before saving.
+    const id = window.setTimeout(() => {
+      savedCopy.current = mark
+      void supabase
+        .from('exam_progress')
+        .update({ next_session: { ...emailCopy, writtenAt: new Date().toISOString() } })
+        .eq('user_id', userId)
+        .eq('exam_id', examKey)
+        .then(({ error }: { error: unknown }) => { if (error) savedCopy.current = null })
+    }, 1500)
+    return () => window.clearTimeout(id)
+  }, [emailCopy, userId, examKey])
 
   // ── Launching ─────────────────────────────────────────────────────────────
   const [launching, setLaunching] = useState(false)

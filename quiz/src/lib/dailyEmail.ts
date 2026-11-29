@@ -77,66 +77,6 @@ export function describePacing(status: string | undefined): string {
 /** Cap for concepts listed in full in the email body; the rest collapse to "+N more". */
 export const MAX_EMAIL_CONCEPTS = 12
 
-// ── The quiz link ─────────────────────────────────────────────────────────────
-
-/**
- * The question bank's `exam:` label for each exam_progress key — the inverse of
- * EXAM_LABEL_TO_ID in lib/examIds.ts (duplicationContracts.test.ts holds the
- * two equal). An exam with no bank (PCPA) has no quiz to link to.
- */
-export const EMAIL_BANK_LABELS: Record<string, string> = {
-  'P': 'Probability',
-  'FM': 'Financial Mathematics',
-  'SRM': 'Exam SRM',
-  'PA': 'Exam PA',
-  'ATPA': 'Exam ATPA',
-  'FAM': 'Exam FAM',
-  'ASTAM': 'Exam ASTAM',
-  'ALTAM': 'Exam ALTAM',
-  'MAS-I': 'Exam MAS-I',
-  'MAS-II': 'Exam MAS-II',
-  'CAS-DA': 'Exam DISC-DA',
-  'CAS-RM': 'Exam DISC-RM',
-  'CAS-IA': 'Exam DISC-IA',
-  'CAS-5': 'Exam 5',
-  'CAS-6': 'Exam 6C',
-  'CAS-7': 'Exam 7',
-  'CAS-8': 'Exam 8',
-  'CAS-9': 'Exam 9',
-}
-
-/** Most concepts a quiz link carries, so the address stays a sensible length. */
-export const MAX_QUIZ_LINK_CONCEPTS = 40
-
-/**
- * The `/quiz` path (with its query) of today's quiz for one exam: the bank,
- * the day's concepts and `plan=1`, which has the quiz page draw the fewest
- * questions that cover them (as the app's own Today's Plan quiz does) rather
- * than every question on them. The concepts ride the URL, so the link works
- * for a reader who isn't signed in; `from=email` is what has the quiz offer
- * them a sign-in first. Null when there is no bank or nothing to quiz.
- * A name with a comma can't ride the comma-separated list and is left out.
- */
-export function planQuizPath(examId: string, concepts: string[]): string | null {
-  const exam = EMAIL_BANK_LABELS[examId]
-  if (!exam) return null
-  const seen = new Set<string>()
-  const names: string[] = []
-  for (const c of concepts) {
-    if (typeof c !== 'string' || !c.trim() || c.includes(',')) continue
-    const key = c.toLowerCase()
-    if (seen.has(key)) continue
-    seen.add(key)
-    names.push(c.trim())
-    if (names.length >= MAX_QUIZ_LINK_CONCEPTS) break
-  }
-  if (names.length === 0) return null
-  const params = new URLSearchParams({
-    exam, concepts: names.join(','), plan: '1', mode: 'quiz', from: 'email',
-  })
-  return `/quiz?${params.toString()}`
-}
-
 // ── Send-time helpers ─────────────────────────────────────────────────────────
 
 /** Default local hour (24h) at which the daily email is sent. */
@@ -178,4 +118,136 @@ export function localDateHour(timeZone: string, now: Date = new Date()): { date:
 export function formatHourLabel(hour: number): string {
   const h12 = hour % 12 === 0 ? 12 : hour % 12
   return `${h12}:00 ${hour < 12 ? 'AM' : 'PM'}`
+}
+
+// ── The session the email sends ───────────────────────────────────────────────
+//
+// Today's session is built in the browser (lib/todaySession.ts), from the
+// syllabus order, the reader's mastery and their missed questions, none of
+// which the server can rebuild alone. So whenever Today shows an exam, the app
+// saves that exam's session for today and for tomorrow on
+// `exam_progress.next_session`, and the email reads it as it is: what the email
+// lists is what Start on Today opens. The same snapshot serves free and Pro
+// readers; a Pro reader's is today's study plan, with its pacing.
+
+/** A Pro reader's pacing line: the plan's day and status on that day. */
+export interface EmailPacing {
+  dayNumber: number
+  totalDays: number
+  status: string
+}
+
+/** One day's session for one exam, as the email shows it. */
+export interface EmailSessionDay {
+  /** How long the session is, in minutes. */
+  minutes: number
+  /** Missed questions to fix. */
+  fix: number
+  /** The concepts behind those questions, at most a few. */
+  fixConcepts: string[]
+  learn: string[]
+  review: string[]
+  /** Everything in it has been tried (only ever true of today's). */
+  finished?: boolean
+  /** A paid plan's pacing; absent for a free reader. */
+  pacing?: EmailPacing | null
+}
+
+export interface EmailSessionSnapshot {
+  v: 1
+  /** When it was written (ISO): the exam last shown on Today leads the email. */
+  writtenAt: string
+  /** By local day (YYYY-MM-DD): today's session and tomorrow's. */
+  days: Record<string, EmailSessionDay>
+}
+
+/** Most concepts behind the Fix row the email names. */
+export const MAX_FIX_CONCEPTS = 3
+
+/** A stored snapshot, read field by field; null when it isn't one. */
+export function parseEmailSession(raw: unknown): EmailSessionSnapshot | null {
+  if (!raw || typeof raw !== 'object') return null
+  const v = raw as Record<string, unknown>
+  if (v.v !== 1 || typeof v.writtenAt !== 'string' || !v.days || typeof v.days !== 'object') return null
+  const names = (x: unknown): string[] => (Array.isArray(x) ? x.filter((s): s is string => typeof s === 'string' && s.trim() !== '') : [])
+  const days: Record<string, EmailSessionDay> = {}
+  for (const [day, entry] of Object.entries(v.days as Record<string, unknown>)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !entry || typeof entry !== 'object') continue
+    const e = entry as Record<string, unknown>
+    if (typeof e.minutes !== 'number' || !(e.minutes > 0)) continue
+    const p = e.pacing as Record<string, unknown> | null | undefined
+    const pacing = p && typeof p.dayNumber === 'number' && typeof p.totalDays === 'number' && typeof p.status === 'string'
+      ? { dayNumber: p.dayNumber, totalDays: p.totalDays, status: p.status }
+      : null
+    days[day] = {
+      minutes: Math.round(e.minutes),
+      fix: typeof e.fix === 'number' && e.fix > 0 ? Math.floor(e.fix) : 0,
+      fixConcepts: names(e.fixConcepts).slice(0, MAX_FIX_CONCEPTS),
+      learn: names(e.learn),
+      review: names(e.review),
+      finished: e.finished === true,
+      pacing,
+    }
+  }
+  return Object.keys(days).length > 0 ? { v: 1, writtenAt: v.writtenAt, days } : null
+}
+
+/** The session picked for a day, and whether it was saved on an earlier one. */
+export interface PickedSession {
+  day: EmailSessionDay
+  carried: boolean
+}
+
+/**
+ * The session to send on `today`: the one saved for today, or else the latest
+ * saved for a day before it (a reader away for a few days still has their next
+ * concepts waiting; `carried` says so). Null when there is none, when today's is
+ * already finished, or when it holds nothing.
+ */
+export function emailSessionFor(snapshot: EmailSessionSnapshot, today: string): PickedSession | null {
+  const own = snapshot.days[today]
+  let pick: EmailSessionDay | null = null
+  let carried = false
+  if (own) {
+    if (own.finished) return null
+    pick = own
+  } else {
+    const earlier = Object.keys(snapshot.days).filter(d => d < today).sort()
+    const last = earlier[earlier.length - 1]
+    if (last) {
+      pick = snapshot.days[last]
+      carried = true
+    }
+  }
+  if (!pick || pick.fix + pick.learn.length + pick.review.length === 0) return null
+  return { day: pick, carried }
+}
+
+/** One exam's line of the subject, as `emailSubject` reads it. */
+export interface EmailSubjectPart {
+  label: string
+  minutes: number | null
+  learn: number
+  review: number
+  fix: number
+}
+
+/**
+ * The email's subject: what the first exam's session holds, so each day's
+ * email reads differently in the inbox. "Exam P today: 25 minutes, 4 new
+ * concepts"; with more exams, "… and Exam 5".
+ */
+export function emailSubject(parts: EmailSubjectPart[]): string {
+  const first = parts[0]
+  if (!first) return 'Your session today'
+  const what: string[] = []
+  if (first.minutes) what.push(`${first.minutes} minutes`)
+  if (first.learn > 0) what.push(`${first.learn} new ${first.learn === 1 ? 'concept' : 'concepts'}`)
+  else if (first.review > 0) what.push(`${first.review} to review`)
+  else if (first.fix > 0) what.push(`${first.fix} ${first.fix === 1 ? 'mistake' : 'mistakes'} to fix`)
+  const head = what.length > 0 ? `${first.label} today: ${what.join(', ')}` : `${first.label} today`
+  const rest = parts.slice(1).map(p => p.label)
+  if (rest.length === 0) return head
+  if (rest.length === 1) return `${head}, and ${rest[0]}`
+  return `${head}, and ${rest.length} more exams`
 }

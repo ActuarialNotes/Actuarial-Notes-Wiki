@@ -22,16 +22,16 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import ts from 'typescript'
 import {
-  EMAIL_BANK_LABELS,
   MAX_EMAIL_CONCEPTS,
-  MAX_QUIZ_LINK_CONCEPTS,
+  MAX_FIX_CONCEPTS,
   deriveTodaysConcepts,
-  planQuizPath,
   describePacing,
+  emailSessionFor,
+  emailSubject,
   localDateHour,
+  parseEmailSession,
   type EmailPlanSnapshot,
 } from './dailyEmail'
-import { EXAM_ID_TO_LABEL } from './examIds'
 import { episodeMinutesLabel, planEpisode, podcastClipKey, podcastSlug } from './podcast'
 import { EPISODE_CLIPS } from './podcast.fixtures'
 import { COHORT_CAP, LEAGUE_TIERS, TOP_TIER_INDEX, demoteCount, promoteCount, zoneForRank } from './leagues'
@@ -137,35 +137,41 @@ describe('daily email: the edge function mirrors lib/dailyEmail.ts', () => {
     expect(mirror.MAX_EMAIL_CONCEPTS).toBe(MAX_EMAIL_CONCEPTS)
   })
 
-  it('planQuizPath: the same quiz link for both, over every bank', () => {
-    const consts = ['EMAIL_BANK_LABELS', 'MAX_QUIZ_LINK_CONCEPTS'].map(name => {
-      const start = EDGE.indexOf(`const ${name}`)
-      if (start < 0) throw new Error(`${name} not found in the edge function`)
-      const end = EDGE.indexOf(name === 'EMAIL_BANK_LABELS' ? '\n}\n' : '\n', start)
-      return EDGE.slice(start, end + (name === 'EMAIL_BANK_LABELS' ? 2 : 0))
-    })
-    const body = [...consts, functionSource(EDGE, 'planQuizPath')].join('\n\n')
+  it('parseEmailSession, emailSessionFor and emailSubject: the same for both', () => {
+    const max = EDGE.match(/const MAX_FIX_CONCEPTS = (\d+)/)
+    expect(Number(max?.[1])).toBe(MAX_FIX_CONCEPTS)
+    const names = ['parseEmailSession', 'emailSessionFor', 'emailSubject'] as const
+    const body = [`const MAX_FIX_CONCEPTS = ${MAX_FIX_CONCEPTS}`, ...names.map(n => functionSource(EDGE, n))].join('\n\n')
     const js = ts.transpileModule(body, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
-    const mirror = new Function(`${js}\nreturn { planQuizPath, EMAIL_BANK_LABELS, MAX_QUIZ_LINK_CONCEPTS }`)() as {
-      planQuizPath: typeof planQuizPath
-      EMAIL_BANK_LABELS: Record<string, string>
-      MAX_QUIZ_LINK_CONCEPTS: number
+    const m = new Function(`${js}\nreturn { ${names.join(', ')} }`)() as {
+      parseEmailSession: typeof parseEmailSession
+      emailSessionFor: typeof emailSessionFor
+      emailSubject: typeof emailSubject
     }
-    expect(mirror.EMAIL_BANK_LABELS).toEqual(EMAIL_BANK_LABELS)
-    expect(mirror.MAX_QUIZ_LINK_CONCEPTS).toBe(MAX_QUIZ_LINK_CONCEPTS)
-    const lists = [['Bayes Theorem', 'bayes theorem', 'A, B', ''], [], ['Price']]
-    for (const key of [...Object.keys(EMAIL_BANK_LABELS), 'CAS-PCPA']) {
-      for (const list of lists) expect(mirror.planQuizPath(key, list)).toBe(planQuizPath(key, list))
+    const raws: unknown[] = [
+      null,
+      { v: 1, writtenAt: 'w', days: { '2026-11-29': { minutes: 25, fix: 2, fixConcepts: ['A', 'B', 'C', 'D'], learn: ['X'], review: [] } } },
+      { v: 1, writtenAt: 'w', days: { '2026-11-27': { minutes: 10, learn: ['Old'] }, '2026-11-29': { minutes: 10, learn: ['Y'], finished: true } } },
+      { v: 1, writtenAt: 'w', days: { '2026-11-27': { minutes: 10, review: ['R'], pacing: { dayNumber: 3, totalDays: 9, status: 'behind' } } } },
+      { v: 1, writtenAt: 'w', days: { bad: { minutes: 10 } } },
+    ]
+    for (const raw of raws) {
+      const a = parseEmailSession(raw)
+      expect(m.parseEmailSession(raw)).toEqual(a)
+      if (a) for (const day of ['2026-11-26', '2026-11-28', '2026-11-29']) expect(m.emailSessionFor(a, day)).toEqual(emailSessionFor(a, day))
     }
-  })
-
-  it("names each exam's bank as the question bank does", () => {
-    expect(EMAIL_BANK_LABELS).toEqual(EXAM_ID_TO_LABEL)
+    const parts = [
+      [{ label: 'Exam P', minutes: 25, learn: 4, review: 3, fix: 2 }],
+      [{ label: 'Exam P', minutes: null, learn: 0, review: 0, fix: 1 }, { label: 'Exam 5', minutes: 45, learn: 1, review: 0, fix: 0 }],
+      [],
+    ]
+    for (const p of parts) expect(m.emailSubject(p)).toBe(emailSubject(p))
   })
 
   it('mails only the exams being studied, as the Dashboard shows them', () => {
     // A removed or passed exam keeps its cached plan; the status keeps it out.
-    const query = EDGE.slice(EDGE.indexOf(".from('exam_progress')"), EDGE.indexOf('.not(\'study_plan_cache\''))
+    const start = EDGE.indexOf(".from('exam_progress')")
+    const query = EDGE.slice(start, EDGE.indexOf('if (examErr)', start))
     expect(query).toContain(".eq('status', 'in_progress')")
   })
 })

@@ -1,36 +1,20 @@
 // The daily email's settings (docs/daily-plan-email.md): on or off, and the
 // hour it is sent, kept in user_email_prefs. Opened from Settings' Daily email
-// row and from the email's own footer link (/dashboard?reminders=1).
-//
-// The email is Today's Study Plan, and the plan paced to the exam date is
-// Pro's, so the email is too: a free account is told so and shown the way to
-// Upgrade, and the sender skips any account that isn't Pro (a choice kept
-// from a lapsed subscription stays stored).
+// row and from the email's own footer link (/dashboard?reminders=1). The email
+// is free: it sends Today's session for each exam.
 
 import { useId } from 'react'
-import { Link } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { useEmailPrefs } from '@/hooks/useEmailPrefs'
 import { detectTimezone } from '@/lib/dailyEmail'
 import { hourValue } from '@/lib/you'
 import { Button } from '@/components/ui/button'
-import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { SwitchRow } from '@/components/you/rows'
-import { cn } from '@/lib/utils'
-import { upgradePath } from '@/lib/upgradeBenefits'
 
 const HOURS = Array.from({ length: 24 }, (_, h) => h)
 
-export function DailyEmailSheet({
-  email, isPro, subscriptionLoading, onClose,
-}: {
-  email: string
-  isPro: boolean
-  /** The subscription is still resolving: don't tell a Pro reader the email is Pro's. */
-  subscriptionLoading: boolean
-  onClose: () => void
-}) {
+export function DailyEmailSheet({ email, onClose }: { email: string; onClose: () => void }) {
   const titleId = useId()
   const hourId = useId()
   const { prefs, loading, saving, error, save } = useEmailPrefs()
@@ -39,26 +23,21 @@ export function DailyEmailSheet({
     <Popup onClose={onClose} labelledBy={titleId}>
       <PopupTitle id={titleId}>Daily email</PopupTitle>
       <p className="text-[17px] leading-normal">
-        The concepts in Today’s Study Plan, sent to <strong className="break-all">{email}</strong>. A day with
-        nothing planned sends nothing.
+        Today’s session for each of your exams, sent to <strong className="break-all">{email}</strong>. A day with
+        nothing waiting sends nothing.
       </p>
 
-      {loading || subscriptionLoading ? (
+      {loading ? (
         <div className="flex justify-center py-4" aria-busy="true">
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
         </div>
-      ) : !isPro ? (
-        <>
-          <p className="text-[17px] leading-normal">The study plan comes with Pro, so the email does too.</p>
-          <Link to={upgradePath('listen')} onClick={onClose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>See Pro</Link>
-        </>
       ) : (
         <>
           <div className="flex flex-col divide-y divide-border">
             <SwitchRow
               label="Send it every day"
               on={prefs.dailyPlanEmail}
-              onChange={next => { if (!saving) void save({ dailyPlanEmail: next }) }}
+              onChange={next => { if (!saving) void save({ dailyPlanEmail: next, offered: true }) }}
               testId="daily-email-switch"
             />
             {prefs.dailyPlanEmail && (

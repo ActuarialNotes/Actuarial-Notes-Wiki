@@ -75,6 +75,8 @@ const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').
 const AnalyticsSummaryPeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsSummaryPeek })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
+const EmailOffer = lazy(() => import('@/components/today/EmailOffer').then(m => ({ default: m.EmailOffer })))
+const EmailOffNotice = lazy(() => import('@/components/today/EmailOffer').then(m => ({ default: m.EmailOffNotice })))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
 
 /** The span the Analytics tile's figure covers, in days. */
@@ -117,10 +119,19 @@ export default function Dashboard() {
     () => new URLSearchParams(location.search).get('reminders') === '1',
   )
 
+  // The daily email's Turn it off link: /dashboard?email-off=1&u=<account>&t=<token>.
+  const [emailOff] = useState(() => {
+    const params = new URLSearchParams(location.search)
+    const u = params.get('u')
+    const t = params.get('t')
+    return params.get('email-off') === '1' && u && t ? { u, t } : null
+  })
+  const [emailOffOpen, setEmailOffOpen] = useState(!!emailOff)
+
   useEffect(() => {
     sessionStorage.removeItem('show_welcome')
     const params = new URLSearchParams(location.search)
-    if (params.get('reminders') === '1' || params.get('show')) navigate('/dashboard', { replace: true })
+    if (params.get('reminders') === '1' || params.get('show') || params.get('email-off')) navigate('/dashboard', { replace: true })
     if (params.get('upgraded') === '1') {
       const sessionId = params.get('session_id')
       navigate('/dashboard', { replace: true })
@@ -232,6 +243,33 @@ export default function Dashboard() {
     todayAnsweredIds,
     loading: masteryLoading || questionsLoading || subscriptionLoading || (isPro && planLoading),
   })
+
+  // The daily email's Start links to /dashboard?start=<exam key>: show that
+  // exam and press Start once its session is built, as the reader would. A
+  // reader signed out on this device signs in first and comes back here.
+  const startParamRef = useRef(new URLSearchParams(location.search).get('start'))
+  useEffect(() => {
+    const key = startParamRef.current
+    if (!key || authLoading) return
+    if (!user) {
+      startParamRef.current = null
+      navigate('/auth', { replace: true, state: { from: `/dashboard?start=${encodeURIComponent(key)}` } })
+      return
+    }
+    if (exams.length === 0) return
+    if (activeKey !== key) {
+      // Not one of the reader's exams: Today stays on the exam in focus.
+      if (!selectByKey(key)) {
+        startParamRef.current = null
+        navigate('/dashboard', { replace: true })
+      }
+      return
+    }
+    if (!session.view && !session.empty) return
+    startParamRef.current = null
+    if (session.view && !session.view.finished) session.start()
+    else navigate('/dashboard', { replace: true })
+  }, [authLoading, user, exams, activeKey, session, selectByKey, navigate])
 
   // A link that asks the Dashboard for an exam's plan ("Today's Study Plan" on
   // an exam's menu) shows that exam; the session card is the plan now.
@@ -433,6 +471,11 @@ export default function Dashboard() {
     </Suspense>
   ) : null
 
+  // The daily email, offered once, under a session the reader has just finished.
+  const emailOffer = DAILY_PLAN_EMAIL_ENABLED && !isGuest && !otherDay && session.view?.finished ? (
+    <Suspense fallback={null}><EmailOffer className="mt-2.5" /></Suspense>
+  ) : null
+
   return (
     <>
     <div className={cn(GROUND, 'relative min-h-dvh')}>
@@ -471,7 +514,7 @@ export default function Dashboard() {
             // Desktop: the session on the left with its concepts listed, where
             // the reader stands on the right.
             <div className="flex items-start gap-10">
-              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{podcast}</div>
+              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{podcast}{emailOffer}</div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} />
                 <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} />
@@ -525,7 +568,7 @@ export default function Dashboard() {
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} className={cn('px-2 pt-5', dim)} />
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} className={cn('-mx-0.5 pt-4', dim)} />
-              <div className="pt-4">{sessionCard}{podcast}</div>
+              <div className="pt-4">{sessionCard}{podcast}{emailOffer}</div>
               {!isPro && !subscriptionLoading && (
                 <PaceMyPlanRow to={upgradePath('plan')} dateLabel={shortDate} className={cn('mt-2.5', dim)} />
               )}
@@ -590,14 +633,14 @@ export default function Dashboard() {
         onClose={() => setPlanConfigStep(null)}
       />
     )}
+    {emailOff && emailOffOpen && (
+      <Suspense fallback={null}>
+        <EmailOffNotice userId={emailOff.u} token={emailOff.t} onClose={() => setEmailOffOpen(false)} />
+      </Suspense>
+    )}
     {!isGuest && DAILY_PLAN_EMAIL_ENABLED && remindersOpen && (
       <Suspense fallback={null}>
-        <DailyEmailSheet
-          email={user?.email ?? ''}
-          isPro={isPro}
-          subscriptionLoading={subscriptionLoading}
-          onClose={() => setRemindersOpen(false)}
-        />
+        <DailyEmailSheet email={user?.email ?? ''} onClose={() => setRemindersOpen(false)} />
       </Suspense>
     )}
     </>

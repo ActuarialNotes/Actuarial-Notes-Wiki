@@ -167,7 +167,7 @@ export default function Settings() {
           {user && DAILY_PLAN_EMAIL_ENABLED && (
             <Row
               label="Daily email"
-              value={emailPrefs.loading || subLoading ? null : dailyEmailValue(emailPrefs.prefs, isPro)}
+              value={emailPrefs.loading ? null : dailyEmailValue(emailPrefs.prefs)}
               onClick={() => setSheet('email-daily')}
               testId="settings-daily-email"
             />
@@ -252,7 +252,7 @@ export default function Settings() {
       )}
       {sheet === 'goal' && <GoalSheet onClose={close} />}
       {sheet === 'email-daily' && user && (
-        <DailyEmailSheet email={user.email ?? ''} isPro={isPro} subscriptionLoading={subLoading} onClose={close} />
+        <DailyEmailSheet email={user.email ?? ''} onClose={close} />
       )}
       {sheet === 'track' && <TrackSheet selected={track.key} onPick={setSelectedTrack} onClose={close} />}
       {sheet === 'sound' && <SoundSheet onClose={close} />}

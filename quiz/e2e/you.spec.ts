@@ -182,7 +182,8 @@ test.describe('You, on a phone', () => {
     await account(page, { pro: false })
     await page.goto('/settings')
     await expect(page.getByTestId('settings-pro')).toContainText('Get Pro', { timeout: 30_000 })
-    await expect(page.getByTestId('settings-daily-email')).toContainText('Pro')
+    // The daily email is free: a free account's row says Off, not Pro.
+    await expect(page.getByTestId('settings-daily-email')).toContainText('Off')
     await page.getByTestId('settings-pro').click()
     await expect(page).toHaveURL(/\/upgrade$/)
 

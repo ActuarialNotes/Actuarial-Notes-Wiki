@@ -109,13 +109,13 @@ def effective_rate():
 def real_rate_of_interest():
     f = vcard()
     i, r, years, H = 0.07, 0.04, 20, 56
-    xs = time_axis(f, 52, 252, 330, 2, labels=["0", "10", "20"])
+    xs = time_axis(f, 52, 230, 330, 2, labels=["0", "10", "20"])
     y = 330
     money, prices = (1 + i) ** years, (1 + r) ** years
     real = money / prices
     payment(f, xs[0], y, H, width=26)
     label(f, xs[0], y - H - 10, "1", size=14)
-    bw, gap = 22, 32
+    bw, gap = 22, 50
     cols = ((xs[2] - gap, real, "real", "2.88%"), (xs[2], prices, "prices", "4%"),
             (xs[2] + gap, money, "money", "7%"))
     for x, v, name, rate in cols:
@@ -152,7 +152,7 @@ def force_of_interest():
     f.line(px(t0 + 1), py(v0), px(t0 + 1), py(v0 + slope), cls="", stroke=INK,
            stroke_width="3")
     f.circle(px(t0), py(v0), 5, fill=INK)
-    label(f, px(t0 + 0.5), py(v0) + 20, "1", size=13)
+    label(f, px(t0) + 34, py(v0) + 20, "1", size=13)
     label(f, px(t0 + 1) + 8, py(v0 + slope / 2) + 6, "δ·a(t)", anchor="start", size=13)
     baseline(f, x0, x1, yb)
     for t, s in ((0, "0"), (t0, "t"), (6, "6")):

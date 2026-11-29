@@ -153,11 +153,11 @@ PY_Y = 348                      # the yield axis
 PJ0, PJ1 = 0.02, 0.08
 
 
-def _py_panel(f, lo, hi, plo, phi, n=BOND_N, top=96):
-    px = lambda j: 46 + (j - PJ0) / (PJ1 - PJ0) * 268
+def _py_panel(f, lo, hi, plo, phi, n=BOND_N, top=96, ja=PJ0, jb=PJ1):
+    px = lambda j: 46 + (j - ja) / (jb - ja) * 268
     py = lambda p: PY_Y - 22 - (p - plo) / (phi - plo) * (PY_Y - 22 - top)
     baseline(f, 30, 330, PY_Y)
-    for j in (0.02, 0.05, 0.08):
+    for j in (ja, (ja + jb) / 2, jb):
         _tick(f, px(j), PY_Y, f"{j * 100:.0f}%")
     pts = [(px(lo + (hi - lo) * k / 80), py(_bond_price(lo + (hi - lo) * k / 80, n)))
            for k in range(81)]
@@ -188,27 +188,27 @@ def modified_duration():
 
 
 @mass("1st-Order Linear Approximation", "The 1,000 par bond's price–yield curve with its "
-      "tangent at 5%: at 2% and 8% the tangent's estimate, a solid dot, falls short of the "
+      "tangent at 5%: at 1% and 9% the tangent's estimate, a solid dot, falls short of the "
       "true price, a ring, by a hatched gap")
 def first_order_approximation():
     f = vcard()
     j0 = 0.05
     p0 = _bond_price(j0)
     dmod = _macaulay(j0)[0] / (1 + j0)
-    px, py, pts = _py_panel(f, PJ0, PJ1, 760, 1280, top=84)
+    px, py, pts = _py_panel(f, 0.01, 0.09, 680, 1380, top=80, ja=0.01, jb=0.09)
     tan = lambda j: p0 - dmod * p0 * (j - j0)
     f.poly(pts, cls="", fill="none", stroke=INK, stroke_width="2.5")
-    f.line(px(0.02), py(tan(0.02)), px(0.08), py(tan(0.08)), cls="", stroke=INK,
+    f.line(px(0.01), py(tan(0.01)), px(0.09), py(tan(0.09)), cls="", stroke=INK,
            stroke_width="4", stroke_linecap="round")
     f.circle(px(j0), py(p0), 6, fill=INK)
-    for j in (0.02, 0.08):
+    for j in (0.01, 0.09):
         yt, ye = py(_bond_price(j)), py(tan(j))
         f.rect(px(j) - 8, yt, 16, ye - yt, fill=hatch(f, gap=4), stroke=INK,
                stroke_width="2")
         f.circle(px(j), yt - 6, 5, fill=SURF, stroke=INK, stroke_width="2.5")
         f.circle(px(j), ye + 6, 5, fill=INK)
-    label(f, px(0.02) + 16, py(_bond_price(0.02)) - 4, "true price", anchor="start")
-    label(f, px(0.08) - 16, py(tan(0.08)) + 22, "estimate", anchor="end")
+    label(f, px(0.01) + 16, py(_bond_price(0.01)) - 4, "true price", anchor="start")
+    label(f, px(0.09) - 14, py(tan(0.09)) + 16, "estimate", anchor="end")
     return f
 
 
@@ -229,7 +229,7 @@ def convexity():
     f.poly(pts, cls="", fill="none", stroke=INK, stroke_width="2.5")
     f.line(tpts[0][0], tpts[0][1], tpts[-1][0], tpts[-1][1], cls="", stroke=INK,
            stroke_width="2.5")
-    label(f, px(0.05) + 14, py(p0) - 16, "tangent", anchor="start")
+    label(f, px(0.0575), py(tan(0.0575)) + 30, "tangent", anchor="end")
     label(f, px(0.075), py(tan(0.075)) + 30, "convexity", anchor="end")
     return f
 
@@ -258,7 +258,6 @@ def spot_rate():
     y_axis, h, gap = 354, 30, 12
     time_axis(f, px(0), px(6), y_axis, 6)
     for n, s in SPOTS.items():
-        yc = y_axis - 26 - (n - 1) * (h + gap) - h / 2
         yc = y_axis - 20 - (6 - n) * (h + gap) - h / 2
         _span(f, px(0), px(n), yc, h, f"{s * 100:.1f}%")
         label(f, px(0) - 12, yc + 6, f"s_{n}", anchor="end")

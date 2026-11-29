@@ -172,6 +172,17 @@ without the colon), which the extractor now reads. Rebuilt: Q10a, Q15a and Q16 a
 Kept as printed for the fact check: the booklet's "Graham-Leach-Bliley" (Q5) and Q27's total
 liabilities of 2,160, which its lines do not sum to. Next: Fall 2017.
 
+**The three spring papers' fact checks and the clean-up, 29 Nov.** Spring 2017, 2018 and 2019
+were checked as packets (`.verify/_runs/2026-11-29T11-1*`), their open items resolved by the
+maintainer, and every edited question checked again: all 131 Exam 6U questions are verified.
+Spring 2017 Q11 had lost a booklet line, which the packet's one-way stem diff missed; a reverse
+check of the other four papers found nothing more. The converter had kept two samples a part,
+so 155 of the report's samples were missing from 36 questions; they are restored, read off the
+report. What the checks taught the tooling is built: the two-way stem diff, every sample kept,
+the line-break, equation and split-table checks (`docs/pdf-question-pipeline.md`). Those checks
+then swept the Exam 5, 6C, 7, 8, 9 and MAS banks: 37 questions were fixed for formatting and
+rechecked on the changed lines. Next: Fall 2017, with the new converter.
+
 **Question info** now prints a question's own paper's total from `data/casPassMarks.json`
 (`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't
 list; it used to print the pace table's points for today's paper.

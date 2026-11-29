@@ -11,6 +11,7 @@ A builder module registers figures with `@mass("Concept", "alt")`; the renderer
 from __future__ import annotations
 
 import math
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -51,23 +52,26 @@ def mass(concept: str, alt: str):
     return wrap
 
 
-# ── math ─────────────────────────────────────────────────────────────────────
-# A label that is mathematics is typeset the way the concept page's equations
-# are (KaTeX): a serif face, a variable in italic, a function name upright,
-# room around an operator, and sub- and superscripts set small at their own
-# height. Everything else stays in the label face. `is_math` decides which.
-MATH_FONT = ("'STIX Two Math', 'STIX Two Text', 'Cambria Math', 'Latin Modern Math', "
-             "'Times New Roman', Times, serif")   # single quotes: it sits in a style="…"
+# ── labels and math ──────────────────────────────────────────────────────────
+# Every label is set in the figure's one sans face, at LABEL_SCALE of the size a
+# builder asks for (the figures are read at phone width). A label that is
+# mathematics keeps that face but gets the typesetting a formula needs: set
+# symbols drawn larger and centred on the letters, room around an operator,
+# and sub- and superscripts set small at their own height. `is_math` decides
+# which a label is.
+LABEL_SCALE = 1.2
 FUNCS = {"Var", "Cov", "Corr", "Beta", "Gamma", "ln", "log", "exp", "Pr", "CV", "SD"}
 OPS = "=+−×÷∩∪\\≤≥<>·|"
-RELATIONS = "=≤≥<>"
+# symbols whose glyph in a sans face is small or sits low: drawn larger and
+# lifted so their middle meets the letters' middle
+BIG = {"∩": (1.2, -0.04), "∪": (1.2, -0.04), "\\": (1.15, 0.0), "×": (1.15, 0.0),
+       "≤": (1.1, 0.0), "≥": (1.1, 0.0)}
 _SUB = dict(zip("₀₁₂₃₄₅₆₇₈₉₍₎ᵢⱼₙₓ", "0123456789()ijnx"))
 _SUP = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹ᶜⁿ⁻", "0123456789cn−"))
 _GREEK = "αβγδεζηθικλμνξπρστυφχψωΓΔΘΛΞΠΣΦΨΩ"
 
 
 def _words(s: str) -> list[str]:
-    import re
     return re.findall(r"[A-Za-z" + _GREEK + r"]+", s)
 
 
@@ -84,11 +88,10 @@ def _esc(t: str) -> str:
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def _math_tspans(s: str, size: float) -> str:
-    """The label as tspans: runs of upright, italic, sub and sup."""
-    # Normalise: unicode sub/superscripts and `_x`, `^x`, `_{..}`, `^{..}` to
-    # one form, then lay out the operators' spacing ourselves.
-    runs: list[tuple[str, str]] = []      # (kind, text): kind in base/sub/sup
+def _runs(s: str) -> list[tuple[str, str]]:
+    """Split a label into (kind, text) runs, kind base / sub / sup, reading the
+    Unicode sub- and superscript characters and `_x`, `^x`, `_{..}`, `^{..}`."""
+    runs: list[tuple[str, str]] = []
     i = 0
     while i < len(s):
         c = s[i]
@@ -97,8 +100,7 @@ def _math_tspans(s: str, size: float) -> str:
             j = i
             while j < len(s) and s[j] in table:
                 j += 1
-            runs.append((kind, "".join(table[ch] for ch in s[i:j])))
-            i = j
+            runs.append((kind, "".join(table[ch] for ch in s[i:j]))); i = j
         elif c in "_^" and i + 1 < len(s):
             kind = "sub" if c == "_" else "sup"
             if s[i + 1] == "{":
@@ -112,50 +114,53 @@ def _math_tspans(s: str, size: float) -> str:
             else:
                 runs.append(("base", c))
             i += 1
+    return runs
 
-    import re
-    out, shift = [], 0.0
-    small = size * 0.7
-    for kind, text in runs:
-        if kind == "base":
-            # operator spacing: a quarter em either side of a binary operator or
-            # relation, none from the source's own spaces around it
-            text = re.sub(r"\s*([" + re.escape(OPS) + r"])\s*", lambda m: "\u2005" + m.group(1) + "\u2005", text)
-            text = text.strip("\u2005") if text.strip("\u2005") in OPS else text
-        want = {"base": 0.0, "sub": size * 0.24, "sup": -size * 0.38}[kind]
-        dy = want - shift
-        shift = want
-        fs = size if kind == "base" else small
-        for tok in re.findall(r"[A-Za-z" + _GREEK + r"]+|[^A-Za-z" + _GREEK + r"]+", text):
-            italic = tok[0].isalpha() and tok not in FUNCS
-            if italic and len(tok) > 1 and not all(c in _GREEK for c in tok):
-                italic = True
-            attrs = f'font-size="{fs:.1f}"'
-            if italic:
-                attrs += ' font-style="italic"'
-            if dy:
-                attrs += f' dy="{dy:.2f}"'
-                dy = 0.0
-            out.append(f"<tspan {attrs}>{_esc(tok)}</tspan>")
-    if shift:
-        out.append(f'<tspan dy="{-shift:.2f}"></tspan>')
+
+def _math_tspans(s: str, size: float) -> str:
+    out, level = [], 0.0          # level: the baseline offset in force
+    def put(text, fs, want, weight=None):
+        nonlocal level
+        attrs = f'font-size="{fs:.1f}"'
+        if weight:
+            attrs += f' font-weight="{weight}"'
+        if abs(want - level) > 0.01:
+            attrs += f' dy="{want - level:.2f}"'
+            level = want
+        out.append(f"<tspan {attrs}>{_esc(text)}</tspan>")
+    for kind, text in _runs(s):
+        if kind == "sub":
+            put(text, size * 0.72, size * 0.26); continue
+        if kind == "sup":
+            put(text, size * 0.72, -size * 0.42); continue
+        # a quarter em either side of an operator, whatever spacing was typed
+        # A minus with nothing before it (or after another operator or an
+        # opening bracket) is a sign, not an operator: −2 keeps its digits.
+        text = re.sub(r"(?<=[^\s(" + re.escape(OPS) + r"])\s*([" + re.escape(OPS) + r"])\s*",
+                      lambda m: "\u2005" + m.group(1) + "\u2005", text)
+        if text.strip("\u2005") in OPS:
+            text = text.strip("\u2005")
+        for tok in re.findall("[" + re.escape("".join(BIG)) + "]|[^" + re.escape("".join(BIG)) + "]+", text):
+            if tok in BIG:
+                k, lift = BIG[tok]
+                # regular weight: in a bold sans a large ∪ reads as the letter U
+                put(tok, size * k, lift * size, weight=400)
+            else:
+                put(tok, size, 0.0)
+    if abs(level) > 0.01:
+        out.append(f'<tspan dy="{-level:.2f}"></tspan>')
     return "".join(out)
 
 
 def label(f: Fig, x, y, s, anchor="middle", size=13, bold=True, on_ink=False):
     """A label: one to three words, or a piece of mathematics. `on_ink` sets it
     in the ground's colour, for text standing on a solid ink shape."""
-    if is_math(str(s)):
-        msize = round(size * 1.22, 1)
-        fill = ";fill:var(--surf)" if on_ink else ""
-        f.raw(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" '
-              f'style="font-family:{MATH_FONT};font-weight:400;font-size:{msize}px{fill}">'
-              f"{_math_tspans(str(s), msize)}</text>")
-        return
-    style = [f"font-size:{size}px"]
-    if on_ink:
-        style.append("fill:var(--surf)")
-    f.text(x, y, s, cls="bold" if bold else "", anchor=anchor, style=";".join(style))
+    size = round(size * LABEL_SCALE, 1)
+    style = f"font-size:{size}px" + (";fill:var(--surf)" if on_ink else "")
+    cls = ' class="bold"' if bold else ""
+    s = str(s)
+    body = _math_tspans(s, size) if is_math(s) else _esc(s)
+    f.raw(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}"{cls} style="{style}">{body}</text>')
 
 
 def hatch(f: Fig, gap=5, width=1.2) -> str:

@@ -180,7 +180,7 @@ def set_theory():
     f.path(_lens(), cls="", fill=INK)
     f.path(_f_only(pull), cls="", fill=INK)
     label(f, EX - 28 - pull, VCY + 5, "E \\ F", on_ink=True)
-    label(f, BCX, VCY + 5, "E ∩ F", size=12, on_ink=True)
+    label(f, BCX, VCY + 5, "E ∩ F", on_ink=True)
     label(f, FX + 28 + pull, VCY + 5, "F \\ E", on_ink=True)
     label(f, SX + SW - 14, SY + SH - 16, "(E ∪ F)ᶜ", anchor="end")
     return f

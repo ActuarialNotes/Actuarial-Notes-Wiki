@@ -191,20 +191,26 @@ def confidence_interval():
     return f
 
 
+def _hat(f, x, y):
+    """A circumflex drawn over a letter whose top is at y."""
+    f.path(f"M{x - 5:.1f},{y:.1f} L{x:.1f},{y - 6:.1f} L{x + 5:.1f},{y:.1f}", cls="",
+           fill="none", stroke=INK, stroke_width="2", stroke_linejoin="round")
+
+
 @mass("Likelihood Ratio Test", "A log-likelihood hill with a bar at the restricted "
       "estimate up to its height and a bar at the peak; the part of the peak's bar above "
       "the restricted height is solid, the gap of 5.5 the test is built on")
 def likelihood_ratio_test():
     f = vcard()
     full, reduced, hat, nul, floor = -407.1, -412.6, 0.6, -1.2, -420.0
-    ll = lambda t: full - (full - reduced) / (hat - nul) ** 2 * (t - hat) ** 2
+    ll = lambda t: max(floor, full - (full - reduced) / (hat - nul) ** 2 * (t - hat) ** 2)
     yb = 336
-    px = lambda t: 40 + (t + 2.6) * 52
+    t_lo, t_hi = -2.157, 3.357
+    px = lambda t: 42 + (t - t_lo) * 50.8
     py = lambda v: yb - (v - floor) * 17
-    t_lo, t_hi = -2.6, 3.2
     density(f, ll, t_lo, t_hi, px, py, yb, fill="none", stroke=INK)
-    baseline(f, px(t_lo) - 6, px(t_hi) + 6, yb)
-    w = 26
+    baseline(f, px(t_lo) - 8, px(t_hi) + 8, yb)
+    w = 28
     # the restricted model, an outline up to its height
     f.rect(px(nul) - w / 2, py(reduced), w, yb - py(reduced), **OUT)
     # the full model: the same height outlined, the gap above it solid
@@ -212,10 +218,12 @@ def likelihood_ratio_test():
     f.rect(px(hat) - w / 2, py(full), w, py(reduced) - py(full), fill=INK)
     f.line(px(nul) + w / 2, py(reduced), px(hat) - w / 2, py(reduced), cls="",
            stroke=INK, stroke_width="2", stroke_dasharray="5 4")
-    label(f, px(hat) + w / 2 + 8, (py(full) + py(reduced)) / 2 + 6, "5.5",
-          anchor="start", size=14)
-    label(f, px(nul), yb + 24, "θ̂₀", size=14)
-    label(f, px(hat), yb + 24, "θ̂", size=14)
+    label(f, px(hat) + w / 2 + 10, (py(full) + py(reduced)) / 2 + 6, "5.5",
+          anchor="start", size=15)
+    label(f, px(nul), yb + 26, "θ₀", size=14)
+    _hat(f, px(nul) - 3.5, yb + 7)
+    label(f, px(hat), yb + 26, "θ", size=14)
+    _hat(f, px(hat), yb + 7)
     return f
 
 
@@ -223,13 +231,22 @@ def likelihood_ratio_test():
 # Incomplete data: one row of losses
 # ═══════════════════════════════════════════════════════════════════════════
 
-LOSSES = [3.4, 1.2, 8.3, 5.1, 2.6, 0.6, 7.2, 4.4]   # 000s
-L_YB, L_U = 344, 30          # baseline; pixels per 1,000
+LOSSES = [3.4, 8.3, 5.1, 1.2, 0.6, 7.2, 2.6, 4.4]   # 000s
+L_YB, L_U = 340, 30          # baseline; pixels per 1,000
 LIMIT, DEDUCT = 6.0, 2.0
+L_W = 22
 
 
 def _loss_x(i):
-    return 56 + i * 36
+    return 128 + i * 28.5
+
+
+def _loss_line(f, level, name, sym):
+    """The limit or the deductible: a line across the row, named at its left."""
+    y = L_YB - level * L_U
+    f.line(110, y, 334, y, cls="", stroke=INK, stroke_width="2.4")
+    label(f, 102, y - 8, name, anchor="end", size=13)
+    label(f, 102, y + 20, sym, anchor="end", size=14)
 
 
 @mass("Censoring", "A row of eight losses as bars on a baseline with the policy limit "
@@ -237,18 +254,15 @@ def _loss_x(i):
       "part beyond dashed because their true size is unknown")
 def censoring():
     f = vcard()
-    w = 24
     for i, v in enumerate(LOSSES):
-        x = _loss_x(i) - w / 2
+        x = _loss_x(i) - L_W / 2
         h = min(v, LIMIT) * L_U
-        f.rect(x, L_YB - h, w, h, fill=INK)
+        f.rect(x, L_YB - h, L_W, h, fill=INK)
         if v > LIMIT:
-            f.rect(x + 1, L_YB - v * L_U, w - 2, (v - LIMIT) * L_U, **DASH)
+            f.rect(x + 1, L_YB - v * L_U, L_W - 2, (v - LIMIT) * L_U, **DASH)
             label(f, _loss_x(i), L_YB - v * L_U - 10, "?", size=14)
-    baseline(f, 34, 326, L_YB)
-    y = L_YB - LIMIT * L_U
-    f.line(34, y, 326, y, cls="", stroke=INK, stroke_width="2.4")
-    label(f, 34, y - 10, "limit u", anchor="start", size=13)
+    baseline(f, 110, 334, L_YB)
+    _loss_line(f, LIMIT, "limit", "u")
     return f
 
 
@@ -257,19 +271,16 @@ def censoring():
       "and the six above it are solid")
 def truncation():
     f = vcard()
-    w = 24
     for i, v in enumerate(LOSSES):
-        x = _loss_x(i) - w / 2
+        x = _loss_x(i) - L_W / 2
         h = v * L_U
         if v <= DEDUCT:
-            f.rect(x + 1, L_YB - h, w - 2, h, **DASH)
+            f.rect(x + 1, L_YB - h, L_W - 2, h, **DASH)
         else:
-            f.rect(x, L_YB - h, w, h, fill=INK)
-    baseline(f, 34, 326, L_YB)
-    y = L_YB - DEDUCT * L_U
-    f.line(34, y, 326, y, cls="", stroke=INK, stroke_width="2.4")
-    label(f, 326, y - 34, "deductible d", anchor="end", size=13)
-    label(f, _loss_x(1) + 18, L_YB + 24, "not recorded", size=12)
+            f.rect(x, L_YB - h, L_W, h, fill=INK)
+    baseline(f, 110, 334, L_YB)
+    _loss_line(f, DEDUCT, "deductible", "d")
+    label(f, (_loss_x(3) + _loss_x(4)) / 2, L_YB + 24, "not recorded", size=12)
     return f
 
 
@@ -283,17 +294,17 @@ def truncation():
 def extended_linear_model():
     f = vcard()
     base = BY1 - 8
-    rings = [(150, 296, "1.5", "extended"), (108, 196, "2", "GLM")]
+    rings = [(150, 300, "1.5", "extended"), (110, 206, "2", "GLM")]
     for half, h, sw, name in rings:
         f.rect(BCX - half, base - h, 2 * half, h, rx=26, fill="none", stroke=INK,
                stroke_width=sw)
-        label(f, BCX, base - h + 30, name, size=14)
-    half, h = 64, 96
-    f.rect(BCX - half, base - h - 14, 2 * half, h, rx=20, fill=INK)
-    label(f, BCX, base - h + 14, "linear", on_ink=True, size=14)
+        label(f, BCX, base - h + 32, name, size=14)
+    half, h, bot = 70, 108, base - 18
+    f.rect(BCX - half, bot - h, 2 * half, h, rx=20, fill=INK)
+    label(f, BCX, bot - h + 30, "linear", on_ink=True, size=14)
     # a fitted line knocked out of the solid shape
-    f.line(BCX - 40, base - 40, BCX + 40, base - 74, cls="", stroke=SURF,
-           stroke_width="3", stroke_linecap="round")
+    f.line(BCX - 42, bot - 18, BCX + 42, bot - 56, cls="", stroke=SURF,
+           stroke_width="3.4", stroke_linecap="round")
     return f
 
 
@@ -311,7 +322,7 @@ def linear_regression():
     fit = lambda x: b0 + b1 * x
     yb = 352
     px = lambda x: 40 + x * 28
-    py = lambda y: yb - (y - 15) * 6.4
+    py = lambda y: yb - (y - 21) * 8.2
     for x, y in pts:
         f.line(px(x), py(y), px(x), py(fit(x)), cls="", stroke=INK, stroke_width="2.4")
     f.line(px(0), py(fit(0)), px(10.2), py(fit(10.2)), cls="", stroke=INK,
@@ -323,28 +334,29 @@ def linear_regression():
     return f
 
 
-@mass("Generalized Linear Model", "A rising mean curve e^eta starting at 0.10 claims, "
-      "and at three points along it the Poisson distribution of the claim count drawn "
-      "sideways as solid bars, spreading out as the mean grows")
+@mass("Generalized Linear Model", "A rising mean curve e^eta starting at the base rate "
+      "0.10, and at three points along it the Poisson distribution of the claim count "
+      "drawn sideways as solid bars, spreading upward as the mean grows")
 def generalized_linear_model():
     f = vcard()
-    yb = 338
-    px = lambda x: 44 + x * 26
-    py = lambda c: yb - c * 54
-    mean = lambda x: math.exp(-2.3 + 0.3 * x)        # 0.10 at x = 0, 2.0 at x = 10
-    for x0 in (0, 5, 9.6):
+    px = lambda x: 44 + x * 23.6
+    py = lambda c: 330 - c * 58
+    mean = lambda x: math.exp(-2.3 + 0.35 * x)      # 0.10 at x = 0
+    for x0 in (0, 4, 8):
         m = mean(x0)
+        f.line(px(x0), py(0) + 12, px(x0), py(4) - 8, cls="", stroke=INK,
+               stroke_width="2")
         for k in range(5):
             p = math.exp(-m) * m ** k / math.factorial(k)
-            if p * 90 < 2:
+            if p * 92 < 3:
                 continue
-            f.rect(px(x0), py(k) - 7, p * 90, 14, fill=INK)
-    _curve(f, mean, 0, 10.6, px, py, width=3.4)
-    baseline(f, 30, 330, yb)
+            f.rect(px(x0), py(k) - 8, p * 92, 16, fill=INK)
+    _curve(f, mean, 0, 9.7, px, py, width=3.4, halo=True)
     for k in (0, 1, 2, 3, 4):
-        label(f, 28, py(k) + 5, str(k), anchor="end", size=12)
-    label(f, px(0) + 2, py(mean(0)) - 14, "0.10", anchor="start", size=13)
-    label(f, px(10.4), py(mean(10.4)) - 14, "e^η", anchor="end", size=14)
+        label(f, 30, py(k) + 5, str(k), anchor="end", size=12)
+    label(f, px(0) + 92, py(0) + 34, "0.10", size=13)
+    f.arrow(px(0) + 76, py(0) + 22, px(0) + 22, py(mean(0)) + 4, colour=INK, width=2)
+    label(f, px(9.7) - 4, py(mean(9.7)) + 6, "e^η", anchor="end", size=15)
     return f
 
 
@@ -353,27 +365,25 @@ def generalized_linear_model():
       "intercept an arrow from the population line")
 def linear_mixed_model():
     f = vcard()
-    yb = 360
-    px = lambda x: 50 + x * 26
-    py = lambda y: yb - y * 4.6
+    px = lambda x: 64 + x * 25
+    py = lambda y: 380 - y * 4.6
     pop = lambda x: 20 + 2.6 * x
     u = _rng(88)
-    offs = [11.0, 3.5, -10.0]
-    for g, b in enumerate(offs):
+    groups = [(13.0, 0.0), (-6.0, 0.0), (-19.0, 1.5)]     # (random intercept, arrow x)
+    for g, (b, ax) in enumerate(groups):
         line = lambda x, b=b: pop(x) + b
         f.line(px(0), py(line(0)), px(10.2), py(line(10.2)), cls="", stroke=INK,
                stroke_width="2", stroke_dasharray="6 4")
         for k in range(4):
-            x = 2.2 + k * 2.4 + (u() - 0.5)
+            x = 2.8 + k * 2.2 + (u() - 0.5)
             f.circle(px(x), py(line(x) + (u() - 0.5) * 5), 5.5, fill=INK)
         # the group's random intercept: its departure from the population line
-        f.arrow(px(0.2), py(pop(0.2)), px(0.2), py(line(0.2)) + (4 if b > 0 else -4),
+        f.arrow(px(ax), py(pop(ax)), px(ax), py(line(ax)) + (3 if b > 0 else -3),
                 colour=INK, width=2)
-        label(f, px(0.2) - 10, py(pop(0.2) + b / 2) + 5, f"u_{g + 1}", anchor="end",
+        label(f, px(ax) - 8, py(pop(ax) + b / 2) + 6, f"u_{g + 1}", anchor="end",
               size=13)
     f.line(px(0), py(pop(0)), px(10.2), py(pop(10.2)), cls="", stroke=INK,
            stroke_width="4.5", stroke_linecap="round")
-    baseline(f, 30, 330, yb)
     return f
 
 
@@ -382,34 +392,32 @@ def linear_mixed_model():
       "distribution of the response as bars")
 def model_structure():
     f = vcard()
-    yb, cy = 300, 230
+    yb, cy = 300, 246
     # 1. the terms of the linear predictor, stacked
-    terms = [("β₀", 58), ("x₁", 34), ("x₂", 26), ("x₁x₂", 18)]
-    x0, w = 30, 62
+    terms = [("β₀", 60), ("x₁", 34), ("x₂", 30), ("x₁x₂", 26)]
+    x0, w = 26, 66
     y = yb
     for name, h in terms:
         f.rect(x0, y - h, w, h, fill=INK)
         label(f, x0 + w / 2, y - h / 2 + 5, name, on_ink=True, size=11)
         y -= h
-    knockout_lines(f, ys=[yb - 58, yb - 92, yb - 118], box=(x0, 0, x0 + w, 0))
-    label(f, x0 + w / 2, yb - 136 - 12, "η", size=15)
+    knockout_lines(f, ys=[yb - 60, yb - 94, yb - 124], box=(x0, 0, x0 + w, 0))
     # 2. the link: the log link's inverse, a curve in a frame
-    lx, lw = 128, 78
-    f.rect(lx, cy - lw / 2 - 10, lw, lw, rx=6, **OUT)
-    _curve(f, math.exp, -2.3, 1.2, lambda e: lx + 8 + (e + 2.3) * (lw - 16) / 3.5,
-           lambda m: cy + lw / 2 - 18 - m * (lw - 26) / 3.32, width=3)
-    label(f, lx + lw / 2, cy - lw / 2 - 22, "link", size=13)
+    lx, lw = 130, 76
+    f.rect(lx, yb - lw, lw, lw, rx=6, **OUT)
+    _curve(f, math.exp, -2.3, 1.2, lambda e: lx + 9 + (e + 2.3) * (lw - 18) / 3.5,
+           lambda m: yb - 10 - m * (lw - 22) / 3.32, width=3)
     # 3. the distribution of the response: Poisson bars
-    dx = 248
-    ps = [0.37, 0.37, 0.18, 0.06]
-    for k, p in enumerate(ps):
-        f.rect(dx + k * 20, yb - p * 300, 14, p * 300, fill=INK)
-    label(f, dx + 37, yb - 0.37 * 300 - 12, "Y", size=15)
-    baseline(f, dx - 6, dx + 80, yb)
-    for xa, xb in ((x0 + w + 6, lx - 6), (lx + lw + 6, dx - 12)):
-        f.arrow(xa, cy - 10, xb, cy - 10, colour=INK, width=2.4)
-    for x, s in ((x0 + w / 2, "terms"), (lx + lw / 2, "g"), (dx + 37, "family")):
-        label(f, x, yb + 30, s, size=12)
+    dx = 246
+    for k, p in enumerate([0.37, 0.37, 0.18, 0.06]):
+        f.rect(dx + k * 22, yb - p * 300, 15, p * 300, fill=INK)
+    baseline(f, dx - 6, dx + 86, yb)
+    for xa, xb in ((x0 + w + 6, lx - 6), (lx + lw + 6, dx - 10)):
+        f.arrow(xa, yb - lw / 2, xb, yb - lw / 2, colour=INK, width=2.4)
+    for x, sym, word in ((x0 + w / 2, "η", "terms"), (lx + lw / 2, "g", "link"),
+                         (dx + 40, "Y", "family")):
+        label(f, x, BY0 + 50, sym, size=16)
+        label(f, x, yb + 30, word, size=12)
     return f
 
 
@@ -430,11 +438,10 @@ def link_function():
     baseline(f, px(lo), px(hi), zero)
     f.circle(px(-2.3), py(0.10), 7, fill=INK, stroke=SURF, stroke_width="2")
     label(f, px(-2.3), py(0.10) - 16, "0.10", size=13)
-    label(f, px(0.92), py(math.exp(0.92)) + 4, "e^η", anchor="end", size=15)
-    label(f, px(-0.05), py(-0.05) + 34, "η", anchor="start", size=15)
-    label(f, BCX, py(-1.3) + 26, "μ < 0", size=13)
+    label(f, px(0.92) - 8, py(math.exp(0.92)) + 4, "e^η", anchor="end", size=15)
+    label(f, px(0.62) + 12, py(0.62) + 14, "η", anchor="start", size=15)
+    label(f, px(-1.9), py(-1.3) + 26, "μ < 0", size=13)
     return f
-
 
 @mass("Exponential Family", "Four variance functions against the mean: the normal's "
       "flat line, the Poisson's straight line, the gamma's parabola and the inverse "

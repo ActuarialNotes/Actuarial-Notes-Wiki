@@ -220,56 +220,35 @@ def sample_variance():
     return f
 
 
-@mass("Sampling Distribution", "Three samples as rows of outlined dots, each sending its "
-      "mean down to a pile of sample means; the pile, one solid dot per sample, stands "
-      "as a bell around μ")
+@mass("Sampling Distribution", "One sample as a row of outlined dots, its mean marked under "
+      "it and sent down to a pile of sample means, one solid dot per sample, which stands "
+      "as a bell around μ; the dot this sample adds is ringed")
 def sampling_distribution():
     f = vcard()
-    yb = 340
+    yb = 342
     r, pitch = 7, 16
     counts = {-5: 1, -4: 1, -3: 2, -2: 4, -1: 5, 0: 6, 1: 5, 2: 4, 3: 2, 4: 1, 5: 1}
     for kk, c in counts.items():
         for j in range(c):
             f.circle(BCX + kk * pitch, yb - r - 1 - j * pitch, r, fill=INK)
     baseline(f, LX0, LX1, yb)
-    label(f, BCX, yb + 24, "μ", size=15)
     f.line(BCX, yb, BCX, yb + 6, cls="", stroke=INK, stroke_width="2")
-    samples = [
-        (98, [-62, -38, -20, 4, 18, 40, 66], -2),
-        (150, [-70, -44, -12, 10, 30, 52, 74], 1),
-        (202, [-66, -40, -26, -6, 20, 36, 58], -1),
-    ]
-    for i, (y, offs, col) in enumerate(samples):
-        for o in offs:
-            f.circle(BCX + o, y, 6, fill="none", stroke=INK, stroke_width="2")
-        top = yb - r - 1 - counts[col] * pitch + 2
-        x_to = BCX + col * pitch
-        f.arrow(BCX + sum(offs) / len(offs), y + 10, x_to, top - 6 + 0 * i, colour=INK,
-                width=2)
-    label(f, BCX + 92, 102, "samples", size=12, anchor="start")
-    label(f, LX1, yb - 60, "means", size=12, anchor="end")
+    label(f, BCX, yb + 26, "μ", size=15)
+    # one sample, and where its mean lands
+    y = 136
+    offs = [-140, -95, -70, -45, -20, 5, 35, 74]
+    for o in offs:
+        f.circle(BCX + o, y, 7, fill="none", stroke=INK, stroke_width="2")
+    baseline(f, LX0, LX1, y + 9)
+    mx = BCX + sum(offs) / len(offs)
+    f.polygon([(mx, y + 12), (mx - 11, y + 32), (mx + 11, y + 32)], fill=INK)
+    label(f, mx - 16, y + 30, "x̄", size=14, anchor="end")
+    top = yb - r - 1 - (counts[-2] - 1) * pitch
+    f.circle(mx, top, r + 5, fill="none", stroke=INK, stroke_width="2")
+    f.arrow(mx, y + 38, mx, top - r - 9, colour=INK, width=2)
+    label(f, LX1, y - 18, "one sample", size=12, anchor="end")
+    label(f, LX1, yb - 74, "many x̄", size=12, anchor="end")
     return f
-
-
-# ── a sufficient statistic: counts as unit squares ───────────────────────────
-def _counts_row(f, x0, yb, counts, s, gap):
-    """Claim counts as columns of unit squares standing on yb."""
-    pitch = s + gap
-    for i, c in enumerate(counts):
-        x = x0 + i * pitch
-        for j in range(c):
-            f.rect(x, yb - (j + 1) * (s + 2) + 2, s, s, fill=INK)
-        label(f, x + s / 2, yb + 18, str(c), size=12, bold=False)
-    baseline(f, x0 - 6, x0 + len(counts) * pitch - gap + 6, yb)
-
-
-def _total_bar(f, cx, y, n, s):
-    """A total as one row of n unit squares."""
-    w = n * (s + 2) - 2
-    x0 = cx - w / 2
-    for j in range(n):
-        f.rect(x0 + j * (s + 2), y, s, s, fill=INK)
-    return x0, w
 
 
 @mass("Sufficient Statistic", "Six claim counts, 2, 0, 1, 3, 0 and 1, as columns of "
@@ -311,7 +290,7 @@ def sufficiency():
     f.arrow(xb + w / 2, yb + 30, bx + bw - 22, ty - 8, colour=INK, width=2)
     label(f, bx - 12, ty + S / 2 + 6, "T = 7", size=13, anchor="end")
     f.arrow(BCX, ty + S + 8, BCX, ty + S + 48, colour=INK, width=2)
-    label(f, BCX, ty + S + 80, "λ̂ = 7/6", size=16)
+    hatted(f, BCX, ty + S + 80, "λ", after="= 7/6", size=16)
     return f
 
 
@@ -328,31 +307,31 @@ def maximum_likelihood_estimation():
     px = lambda lam: 40 + (lam - lo) / (hi - lo) * 280
     peak = 20 * math.log(0.25) - 80 * 0.25
     L = lambda lam: math.exp(20 * math.log(lam) - 80 * lam - peak)
-    py = lambda v: yb - v * 210
+    py = lambda v: yb - v * 200
     density(f, L, lo, hi, px, py, yb)
     f.line(px(0.25), yb, px(0.25), py(1) - 1, cls="", stroke=SURF, stroke_width="3")
-    f.circle(px(0.25), py(1) - 12, 6, fill=INK)
-    label(f, px(0.25), py(1) - 28, "λ̂", size=16)
+    f.circle(px(0.25), py(1) - 14, 6, fill=INK)
+    hatted(f, px(0.25), py(1) - 32, "λ", size=16)
     baseline(f, px(lo) - 4, px(hi) + 4, yb)
     for t in (0.1, 0.25, 0.4):
         _tick(f, px(t), yb, f"{t:g}")
-    label(f, px(0.44), yb - 60, "L(λ)", size=14, anchor="start")
+    label(f, px(0.43), yb - 62, "L(λ)", size=14, anchor="start")
     return f
 
 
 @mass("Method of Moments", "Seven claims as solid dots on a line balanced at their mean "
       "500, and below them the fitted Pareto density as a solid shape balanced at the "
-      "same point: its mean θ/2 set equal to 500")
+      "same point: its mean θ/2 set equal to 500, so θ is 1,000")
 def method_of_moments():
     f = vcard()
     px = lambda x: 44 + x * 0.175
-    ya, yb = 176, 330
+    ya, yb = 170, 326
     sample = [60, 150, 250, 380, 520, 800, 1340]
     baseline(f, px(0) - 6, px(1600), ya)
     for v in sample:
         f.circle(px(v), ya - 9, 8, fill=INK)
     m = px(500)
-    f.polygon([(m, ya + 3), (m - TRI, ya + 28), (m + TRI, ya + 28)], **OUT)
+    f.polygon([(m, ya + 3), (m - TRI, ya + 28), (m + TRI, ya + 28)], fill=INK)
     label(f, m + 20, ya + 24, "x̄ = 500", size=13, anchor="start")
     pdf = lambda x: 3 * 1000 ** 3 / (x + 1000) ** 4
     py = lambda v: yb - v / pdf(0) * 92
@@ -360,46 +339,49 @@ def method_of_moments():
     baseline(f, px(0) - 6, px(1600), yb)
     f.polygon([(m, yb + 3), (m - TRI, yb + 28), (m + TRI, yb + 28)], fill=INK)
     label(f, m + 20, yb + 24, "E[X] = 500", size=13, anchor="start")
-    f.line(m, ya + 34, m, yb - 2, **DASH)
-    label(f, px(900), yb - 52, "θ̂ = 1,000", size=14, anchor="start")
+    f.line(m, ya + 34, m, yb - 2, cls="", stroke=SURF, stroke_width="2")
+    f.line(m, ya + 34, m, py(pdf(500)) - 2, **DASH)
+    hatted(f, px(820), yb - 58, "θ", after="= 1,000", size=14, anchor="start")
     return f
 
 
-@mass("Fisher Information", "Two likelihoods of a Poisson rate peaking at the same "
-      "estimate 0.25: from 80 exposure-years a narrow solid shape, from 20 an outlined "
-      "wide one; the sharper peak is the larger information")
+@mass("Fisher Information", "Two likelihoods of a Poisson rate, each scaled to area one, "
+      "peaking at the same estimate 0.25: from 80 exposure-years a narrow tall solid "
+      "shape, from 20 an outlined low wide one; the sharper peak is the larger information")
 def fisher_information():
     f = vcard()
-    yb = 320
+    yb = 322
     lo, hi = 0.0, 0.6
     px = lambda lam: 40 + (lam - lo) / (hi - lo) * 280
-    py = lambda v: yb - v * 210
+    py = lambda v: yb - v * 224
 
-    def lik(n_claims, years):
+    def lik(n_claims, years, height):
         pk = n_claims * math.log(0.25) - years * 0.25
-        return lambda lam: math.exp(n_claims * math.log(max(lam, 1e-9)) - years * lam - pk)
-    density(f, lik(5, 20), 0.001, hi, px, py, yb, fill="none", stroke=INK)
-    density(f, lik(20, 80), 0.05, 0.55, px, py, yb)
+        return lambda lam: height * math.exp(n_claims * math.log(max(lam, 1e-9))
+                                             - years * lam - pk)
+    # scaled to equal area: half the width, twice the height
+    wide, narrow = lik(5, 20, 0.5), lik(20, 80, 1.0)
+    density(f, wide, 0.001, hi, px, py, yb, fill="none", stroke=INK)
+    density(f, narrow, 0.05, 0.55, px, py, yb)
     f.line(px(0.25), yb, px(0.25), py(1) - 1, cls="", stroke=SURF, stroke_width="3")
     baseline(f, px(lo) - 4, px(hi) + 4, yb)
-    _tick(f, px(0.25), yb, "λ̂ = 0.25", size=13)
-    label(f, px(0.37), py(0.5) - 4, "80 years", size=12, anchor="start")
-    label(f, px(0.47), py(lik(5, 20)(0.47)) - 12, "20 years", size=12, anchor="start")
+    f.line(px(0.25), yb, px(0.25), yb + 6, cls="", stroke=INK, stroke_width="2")
+    hatted(f, px(0.25), yb + 26, "λ", after="= 0.25", size=13)
+    label(f, px(0.25) + 18, py(1) + 8, "80 years", size=12, anchor="start")
+    label(f, px(0.44), py(wide(0.44)) - 12, "20 years", size=12, anchor="start")
     return f
 
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Properties of estimators: one line, one target
 
 @mass("Unbiasedness", "Estimates from repeated samples as solid dots piled on a line, "
       "spread either side of the target θ, a solid triangle, and balanced exactly on it")
 def unbiasedness():
     f = vcard()
-    y = 270
+    y = 276
     _line(f, y)
-    _pile(f, TX, y, _counts(21, 2.0, 5), r=9)
-    _target(f, y, text="E[θ̂] = θ")
-    label(f, TX, y - 118, "estimates θ̂", size=13)
+    _pile(f, TX, y, _counts(25, 2.0, 5), r=10)
+    _target(f, y, text=None)
+    hatted(f, TX, y + 54, "θ", before="E[", after="] = θ", size=15)
+    hatted(f, TX, y - 134, "θ", size=15)
     return f
 
 
@@ -408,29 +390,19 @@ def unbiasedness():
       "them, a solid bar, is the bias")
 def bias():
     f = vcard()
-    y = 240
-    shift = 72
+    y = 256
+    shift = 76
     cx = TX - shift
     _line(f, y)
     _pile(f, cx, y, _counts(21, 2.0, 5), r=9)
     _target(f, y)
-    _centre(f, cx, y)
-    f.rect(cx, y + 66, shift, 9, fill=INK)
-    f.line(cx, y + 60, cx, y + 81, cls="", stroke=INK, stroke_width="2")
-    f.line(TX, y + 60, TX, y + 81, cls="", stroke=INK, stroke_width="2")
-    label(f, cx + shift / 2, y + 104, "bias", size=14)
+    _centre(f, cx, y, text=None)
+    hatted(f, cx, y + 50, "θ", before="E[", after="]", size=15)
+    f.rect(cx, y + 68, shift, 9, fill=INK)
+    f.line(cx, y + 62, cx, y + 83, cls="", stroke=INK, stroke_width="2")
+    f.line(TX, y + 62, TX, y + 83, cls="", stroke=INK, stroke_width="2")
+    label(f, cx + shift / 2, y + 106, "bias", size=14)
     return f
-
-
-def _rows(f, ys, specs, r=7):
-    """Estimators compared: one copy of the line per estimator, the target
-    triangle under the lowest and carried up through the others as a dashed
-    line."""
-    f.line(TX, ys[-1], TX, ys[0] - 46, **DASH)
-    for y, (offs, solid) in zip(ys, specs):
-        _line(f, y)
-        _row(f, TX, y, offs, r=r, solid=solid)
-    _target(f, ys[-1])
 
 
 @mass("Consistency", "The estimates for samples of 10, 100 and 1,000 as rows of solid "
@@ -453,8 +425,8 @@ def efficiency():
     ys = [190, 290]
     specs = [([z * 24 for z in Z9], True), ([z * 52 for z in Z9], False)]
     _rows(f, ys, specs, r=8)
-    label(f, LX0, ys[0] - 26, "θ̂₁", size=14, anchor="start")
-    label(f, LX0, ys[1] - 26, "θ̂₂", size=14, anchor="start")
+    hatted(f, LX0, ys[0] - 24, "θ", after="₁", size=14, anchor="start")
+    hatted(f, LX0, ys[1] - 24, "θ", after="₂", size=14, anchor="start")
     label(f, LX1, ys[0] - 26, "efficient", size=12, anchor="end")
     return f
 
@@ -485,7 +457,7 @@ def minimum_variance():
     med, mid = _normal_median_midrange_var(n)
     ests = [("X₁", 1.0), ("median", med), ("midrange", mid), ("X̄", 1 / n)]
     ys = [128, 190, 252, 314]
-    k = 40
+    k = 58
     specs = [([z * k * math.sqrt(v) for z in Z9], name == "X̄") for name, v in ests]
     _rows(f, ys, specs, r=6)
     for y, (name, v) in zip(ys, ests):
@@ -508,7 +480,7 @@ def mean_square_error():
     _pile(f, cx, y, _counts(15, 1.9, 4), r=8)
     _target(f, y, text=None)
     _centre(f, cx, y, text=None)
-    label(f, TX + 4, y + 48, "θ", size=14, anchor="start")
+    label(f, TX, y + 50, "θ", size=14)
     # bias² on the gap, Var beside it, on one shelf above the pile
     shelf = 196
     f.rect(cx, shelf - b * k, b * k, b * k, fill=INK)

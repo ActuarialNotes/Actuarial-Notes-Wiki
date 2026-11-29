@@ -10,12 +10,12 @@ import type { MasteryState } from '@/lib/mastery'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-export const VB_W = 500
-export const VB_H = 240
-export const PAD_LEFT = 42
+export const VB_W = 400
+export const VB_H = 230
+export const PAD_LEFT = 76
 export const PAD_RIGHT = 16
 export const PAD_TOP = 16
-export const PAD_BOTTOM = 36
+export const PAD_BOTTOM = 38
 export const CHART_W = VB_W - PAD_LEFT - PAD_RIGHT
 export const CHART_H = VB_H - PAD_TOP - PAD_BOTTOM
 

@@ -158,13 +158,13 @@ export function LearningProgressPanelView({
             <>
               {/* Graph, with its legend */}
               <div className="rounded-[18px] border border-border px-2 pb-2 pt-3">
-                <div className="flex items-center gap-4 px-2 text-[13px]">
+                <div className="flex items-center gap-4 px-2 text-[15px]">
                   <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-answer-correct" />
+                    <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-correct" />
                     Right
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-answer-incorrect" />
+                    <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-incorrect" />
                     Wrong
                   </span>
                 </div>

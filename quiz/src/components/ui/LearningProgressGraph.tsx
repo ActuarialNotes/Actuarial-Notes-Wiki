@@ -85,7 +85,7 @@ export function ProgressGraph({
   // as perfectly overlapping circles — looking like a single attempt. Spread
   // dots that land on (nearly) the same pixel position out horizontally so
   // each attempt stays visible.
-  const DOT_R = 5.5
+  const DOT_R = 6.5
   const positionedDots = attemptDots.map(dot => ({
     dot,
     cx: xScale(dot.at),
@@ -128,9 +128,9 @@ export function ProgressGraph({
               stroke="currentColor" strokeOpacity={0.1} strokeDasharray="3 3"
             />
             <text
-              x={PAD_LEFT - 5} y={cy + 4}
-              textAnchor="end" fontSize={11}
-              fill="currentColor" opacity={0.5}
+              x={PAD_LEFT - 8} y={cy + 5}
+              textAnchor="end" fontSize={14}
+              fill="currentColor" opacity={0.7}
             >
               {yLabels[i]}
             </text>
@@ -140,7 +140,7 @@ export function ProgressGraph({
 
       {/* X-axis date labels */}
       {xLabels.map(({ label, x }) => (
-        <text key={label} x={x} y={VB_H - 8} textAnchor="middle" fontSize={12} fill="currentColor" opacity={0.4}>
+        <text key={label} x={x} y={VB_H - 10} textAnchor="middle" fontSize={14} fill="currentColor" opacity={0.7}>
           {label}
         </text>
       ))}

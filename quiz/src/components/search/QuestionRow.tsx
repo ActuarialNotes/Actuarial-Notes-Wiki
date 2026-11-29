@@ -71,7 +71,7 @@ export const ROW_SCROLL = 'scroll-mt-36 scroll-mb-28'
  * The whole question, opened under its row: the stem with its tables and
  * figures, the options, each part's prompt. Never an answer.
  */
-function FullQuestion({ question }: { question: Question }) {
+export function FullQuestion({ question }: { question: Question }) {
   const options = (list: Question['options']) => list.length > 0 && (
     <ul className="mt-2 flex flex-col gap-1.5">
       {list.map(o => (

@@ -1,13 +1,21 @@
 // The list of questions behind the exam-history graph: every question the
-// learner has actually attempted for this concept, newest attempt first, each
-// row carrying its own attempt tally. Clicking a dot on the graph filters this
-// list down to the single question that attempt answered.
+// learner has actually attempted for this concept, newest attempt first. Each
+// row is a search result's shape (components/search/QuestionRow.tsx): the
+// answer dot, two lines of the question, and a line saying how it went; the
+// chevron opens the whole question under it. Clicking a dot on the graph
+// filters the list down to the single question that attempt answered.
 
-import { useMemo } from 'react'
-import { X } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import type { Question } from '@/lib/parser'
 import type { AttemptedQuestionSummary } from '@/lib/learningHistory'
-import { QuestionSearchRow } from '@/components/QuestionSearchRow'
+import { AnswerDot } from '@/components/AnswerDot'
+import { MarkdownText } from '@/components/MarkdownText'
+import { QuestionInfoButton } from '@/components/QuestionInfoButton'
+import { FullQuestion, ROW_FOCUS, ROW_RULE } from '@/components/search/QuestionRow'
+import { ATTEMPT_DOT_LABEL, attemptDot } from '@/lib/oneSearch'
+import { questionPreview } from '@/lib/questionPreview'
+import { cn } from '@/lib/utils'
 
 interface AttemptedQuestionsListProps {
   /** Every question linked to the concept — the pool the attempts resolve against. */
@@ -17,6 +25,61 @@ interface AttemptedQuestionsListProps {
   /** Question the graph selection has narrowed the list to, if any. */
   selectedQuestionId: string | null
   onClearSelection: () => void
+}
+
+const PREVIEW_CHARS = 72
+
+/** "2 attempts · 1 right · Nov 1" */
+function attemptLine(summary: AttemptedQuestionSummary): string {
+  const n = summary.attempt_count
+  const attempts = n === 1 ? '1 attempt' : `${n} attempts`
+  const right = n === 1 ? (summary.correct_count === 1 ? 'Right' : 'Wrong') : `${summary.correct_count} right`
+  const day = summary.lastAttemptAt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+  return [attempts, right, day].join(' · ')
+}
+
+function AttemptedRow({ question, summary }: { question: Question; summary: AttemptedQuestionSummary }) {
+  const [expanded, setExpanded] = useState(false)
+  const [infoOpen, setInfoOpen] = useState(false)
+  const dot = attemptDot(summary)
+  const Chevron = expanded ? ChevronUp : ChevronDown
+  const preview = questionPreview(question, '', PREVIEW_CHARS) || question.id
+  return (
+    <li className={ROW_RULE} data-testid="attempted-question">
+      <div className="flex items-start gap-0.5">
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(v => !v)}
+          className={cn('flex min-w-0 flex-1 items-start gap-3 rounded-lg py-3 text-left', ROW_FOCUS)}
+        >
+          {dot !== 'untried' && (
+            <span role="img" aria-label={ATTEMPT_DOT_LABEL[dot]} className="mt-[7px] flex shrink-0">
+              <AnswerDot state={dot} decorative />
+            </span>
+          )}
+          <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+            {!expanded && (
+              <span className="line-clamp-2 text-[16px] leading-[1.45]">
+                <MarkdownText inline>{preview}</MarkdownText>
+              </span>
+            )}
+            <span className="truncate text-[14px] tabular-nums">{attemptLine(summary)}</span>
+          </span>
+          <span className="mt-1 flex h-9 w-8 shrink-0 items-center justify-center" aria-hidden="true">
+            <Chevron className="h-5 w-5" strokeWidth={2.2} />
+          </span>
+        </button>
+        <QuestionInfoButton
+          question={question}
+          open={infoOpen}
+          onOpenChange={setInfoOpen}
+          className="mt-1 shrink-0 px-2 text-foreground sm:px-2"
+        />
+      </div>
+      {expanded && <FullQuestion question={question} />}
+    </li>
+  )
 }
 
 export function AttemptedQuestionsList({
@@ -47,46 +110,35 @@ export function AttemptedQuestionsList({
     : rows
 
   return (
-    <div className="space-y-2">
-      {/* No heading: under the graph, the list is plainly the questions its
-          dots answered. A dot's filter is the one thing to say about it. */}
-      {selectedQuestionId && (
-        <div className="flex items-center gap-2 px-1.5 text-xs text-muted-foreground">
-          <span className="tabular-nums">{visibleRows.length} of {rows.length}</span>
+    <section className="space-y-1">
+      <div className="flex min-h-11 items-center gap-2">
+        <h3 className="text-[17px] font-bold">
+          {selectedQuestionId
+            ? `${visibleRows.length} of ${rows.length} questions`
+            : rows.length === 1 ? '1 question' : `${rows.length} questions`}
+        </h3>
+        {selectedQuestionId && (
           <button
             type="button"
             onClick={onClearSelection}
-            className="ml-auto inline-flex items-center gap-1 rounded-md px-2 py-1 transition-colors hover:bg-muted hover:text-foreground"
+            className={cn('ml-auto inline-flex h-10 items-center rounded-full border-[1.5px] border-foreground px-4 text-[14px] font-bold transition-colors hover:bg-foreground/10', ROW_FOCUS)}
           >
-            <X className="h-3 w-3" />
-            Clear filter
+            Show all
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {visibleRows.length === 0 ? (
-        <p className="text-xs text-muted-foreground py-2">
+        <p className="py-2 text-[15px]">
           That attempt's question is no longer in the question bank.
         </p>
       ) : (
-        <div className="rounded-lg bg-muted/30 divide-y divide-border/60">
+        <ul>
           {visibleRows.map(({ question, summary }) => (
-            <QuestionSearchRow
-              key={question.id}
-              question={question}
-              query=""
-              attemptSummary={summary}
-              attemptsTracked
-            />
+            <AttemptedRow key={question.id} question={question} summary={summary} />
           ))}
-        </div>
+        </ul>
       )}
-
-      {!selectedQuestionId && (
-        <p className="text-xs text-muted-foreground text-center">
-          Choose a dot on the graph to see just that question.
-        </p>
-      )}
-    </div>
+    </section>
   )
 }

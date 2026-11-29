@@ -33,7 +33,7 @@ const BENEFITS: { id: UpgradeBenefit; title: string; body: string; Art: () => Re
   {
     id: 'plan',
     title: 'Know What to Study Each Day',
-    body: 'Set your exam date and the plan works back from it, choosing what each day’s session learns and reviews. It is rebuilt every morning from where you are, so a missed day moves into the days left.',
+    body: 'Set your exam day and the plan works back from it, choosing what each day’s session learns and reviews. It is rebuilt every morning from where you are, so a missed day moves into the days left.',
     Art: StudyPlanArt,
   },
   {
@@ -193,7 +193,7 @@ export default function Upgrade() {
         <div className="flex flex-1 flex-col gap-9 px-5 pb-8 pt-5">
           <div className="flex flex-col gap-3">
             <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-balance">
-              Pace your study to your exam date.
+              Pace your study to your exam day.
             </h1>
             <p className="text-[17px] leading-normal">
               Pro plans your daily study session from the number of days remaining

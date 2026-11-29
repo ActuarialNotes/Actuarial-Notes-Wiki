@@ -62,9 +62,10 @@ and Material's guides set it ([Sources](#sources)):
     look for how candidates themselves say it (r/actuary posts, reviews, a reader's report)
     and use their words where they are true of the app. Their question is the heading; our
     feature name is the answer.
-13. **British spelling**, as the app is written: levelled, personalised. The one exception is
-    **practice**, spelled with a *c* as noun and verb (practice, practiced, practicing), as it
-    is most often written in Canada (decided 2026-11-15).
+13. **British spelling**, as the app is written: levelled, personalised. Two exceptions, both
+    as most often written in Canada: **practice**, with a *c* as noun and verb (practice,
+    practiced, practicing; decided 2026-11-15), and **analyze** (analyze, analyzed,
+    analyzing; decided 2026-11-29).
 
 ## Tells to cut
 

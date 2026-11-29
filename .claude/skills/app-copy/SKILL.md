@@ -104,6 +104,7 @@ One thing, one name. Use these exactly.
 | Adding an exam from its page | **Add exam** | Track, Start, Enrol |
 | The daily plan | **Today's Study Plan** as a title, tile or button; "today's study plan" mid-sentence. It is Pro's: it chooses what each day's session learns and reviews | Today's plan, Custom Study Plan, Study Plan |
 | The daily podcast, when selling it | **Podcast** ("Listen to Your Study Plan as a Podcast"); in the app, the button reads **Listen to today's plan** | audio summary, episode feed |
+| The exam, when selling against it | **exam day** on the Upgrade page ("Pace your study to your exam day") | exam date, sitting |
 | Pro's offer on Today | **Pace my plan to Jan 14** (the reader's own exam date) | Unlock your plan, Go Pro |
 | The whole-paper mode | **Practice Exam** (`PRACTICE_EXAM_LABEL`); its button is **Start Practice Exam** | Practice exam, Exam, mock exam |
 | An exam's released sittings | **Past papers** (`examSourceLabel`); **Sample questions** for an exam with none released | Past Papers, By Source, Mix |
@@ -138,7 +139,7 @@ One thing, one name. Use these exactly.
 | The assistants | **Claude or ChatGPT** where the connector serves both; **Claude** only where only Claude | AI |
 | An empty filter | "No resources match these filters." | No sources / the current filters |
 | A syllabus change | **Added** | New in |
-| Spelling | British: levelled, personalised. But **practice** with a *c*, noun and verb (decided 2026-11-15) | practise, leveled |
+| Spelling | British: levelled, personalised. But **practice** with a *c*, noun and verb (decided 2026-11-15), and **analyze** with a *z* (decided 2026-11-29) | practise, analyse, leveled |
 
 Inside a game (Quiz Battle, Concept Craft), keep the game's own nouns (card,
 hand, steal) and the figures as the screen shows them (3, 2:00), and put an
@@ -211,6 +212,10 @@ By screen: **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-11-29 · Upgrade page, third review · "Exam day", not "exam date", on the
+  Upgrade page, headline and plan card included. "Analyze" keeps its *z*. → On the
+  Upgrade page the exam is "your exam day". Analyze joins practice as a spelling
+  exception to the British rule.
 - 2026-11-29 · Upgrade page, second review · Took the titles proposed from the
   first review's rule: "Know What to Study Each Day" (was "Get Today's Study Plan"),
   "Study the Heaviest Topics First" (was "Choose a Study Strategy"), "See Your Grade on

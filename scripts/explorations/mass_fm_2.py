@@ -115,7 +115,7 @@ def real_rate_of_interest():
     real = money / prices
     payment(f, xs[0], y, H, width=26)
     label(f, xs[0], y - H - 10, "1", size=14)
-    bw, gap = 24, 56
+    bw, gap = 22, 32
     cols = ((xs[2] - gap, real, "real", "2.88%"), (xs[2], prices, "prices", "4%"),
             (xs[2] + gap, money, "money", "7%"))
     for x, v, name, rate in cols:
@@ -130,12 +130,12 @@ def real_rate_of_interest():
     return f
 
 
-@mass("Force of Interest", "The accumulation a(t) = e to the 0.1t as an outlined shape over "
-      "time, one solid bar of height a(t) at time t, and the tangent to the curve at its "
-      "top: the slope a′(t) per unit of the bar's height is the force δ")
+@mass("Force of Interest", "The accumulation a(t) as an outlined shape growing over time, "
+      "one solid bar of height a(t) at time t, and the tangent at its top with a step of one "
+      "unit of time under it: the rise, δ times a(t), is the bar's height times the force δ")
 def force_of_interest():
     f = vcard()
-    delta, x0, x1, yb, H = 0.10, 48, 312, 336, 128
+    delta, x0, x1, yb, H = 0.30, 44, 316, 340, 40      # δ drawn large so the curve bends
     px = lambda t: x0 + (x1 - x0) * t / 6
     py = lambda v: yb - H * v
     fn = lambda t: math.exp(delta * t)
@@ -143,19 +143,21 @@ def force_of_interest():
     t0, bw = 3.0, 40
     v0 = fn(t0)
     f.rect(px(t0) - bw / 2, py(v0), bw, yb - py(v0), fill=INK)
-    label(f, px(t0), yb - 30, "a(t)", size=13, on_ink=True)
-    # the tangent: slope δ·a(t) per unit of time
-    dt = 1.9
-    slope = delta * v0
-    f.line(px(t0 - dt), py(v0 - slope * dt), px(t0 + dt), py(v0 + slope * dt), cls="",
-           stroke=INK, stroke_width="3")
+    label(f, px(t0), yb - 24, "a(t)", size=13, on_ink=True)
+    slope = delta * v0                                  # a′(t), per unit of time
+    f.line(px(t0 - 1.6), py(v0 - slope * 1.6), px(t0 + 2.2), py(v0 + slope * 2.2), cls="",
+           stroke=INK, stroke_width="2.5", stroke_dasharray="6 4")
+    # one unit of time along, and the rise it brings
+    f.line(px(t0), py(v0), px(t0 + 1), py(v0), cls="", stroke=INK, stroke_width="3")
+    f.line(px(t0 + 1), py(v0), px(t0 + 1), py(v0 + slope), cls="", stroke=INK,
+           stroke_width="3")
     f.circle(px(t0), py(v0), 5, fill=INK)
-    label(f, px(t0 + dt) - 4, py(v0 + slope * dt) - 14, "a′(t)", size=13)
+    label(f, px(t0 + 0.5), py(v0) + 20, "1", size=13)
+    label(f, px(t0 + 1) + 8, py(v0 + slope / 2) + 6, "δ·a(t)", anchor="start", size=13)
     baseline(f, x0, x1, yb)
     for t, s in ((0, "0"), (t0, "t"), (6, "6")):
         f.line(px(t), yb, px(t), yb + 6, cls="", stroke=INK, stroke_width="2")
         label(f, px(t), yb + 22, s, size=12, bold=False)
-    label(f, px(0.2), 120, "δ = 0.10", anchor="start", size=14)
     return f
 
 

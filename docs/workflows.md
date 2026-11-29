@@ -15,6 +15,11 @@ approves (`hooks/useWorkflowsAccess.ts`, which also needs `COWORK_ENABLED` and `
 since it runs the tools engine) and sends anyone else to the dashboard. The e2e build opens it
 to every viewer with `VITE_COWORK_PREVIEW=on`.
 
+Since 2026-11-29 Workflows is the product the roadmap builds for practising actuaries (A14).
+Two things are decided and not built: every reader will see it as *In Development* with a
+sign-up for updates (A15), and its redesign as a list of steps (`docs/workflows-redesign.md`,
+A13).
+
 It is Concept Craft's board (docs/concept-craft.md) with the physics taken out. Concept
 Craft is a map to be discovered, so its cards float on a force simulation; a workflow is a
 procedure to be read, so every step **stays where it was put** — snapped to a fine grid,

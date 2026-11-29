@@ -6,6 +6,13 @@ screens are on the design page, *Workflows Redrawn*
 maintainer). `docs/workflows.md` describes what is built today and stays true until each phase
 here lands; the phase that changes a behaviour updates that doc in the same PR.
 
+**Where this sits (2026-11-29, roadmap A14).** Workflows is the product for practising
+actuaries, and this build is its first step. Two later pieces are named there and are not in
+the five phases here: workflows saved on the account, and the **workpaper**, the record of a
+run (each input and where it came from, each tool and its version, each judgment). Before
+this build lands, every reader is shown Workflows as *In Development* with a sign-up for
+updates (A15).
+
 ## 1. What changes, in one page
 
 Today a workflow is a free board of cards joined by lines. A board has five kinds of step and

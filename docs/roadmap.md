@@ -107,7 +107,7 @@ An item is ✅ only when all of the following are true:
 | **Fact Check / VERIFY** | Every reader | 🟢 operating by hand. 76.9% of files verified, every served question among them (2026-10-25); sweeps run by hand (D19) | `FACT_CHECK_UI_ENABLED` | §4.4; `verification.md`, `verification-plan.md` |
 | **AI connector** (MCP server + Agent Skill) | Claude and ChatGPT users | ✅ live, read-only, no sign-in | — | §4.5; `ai-connector.md` |
 | **Actuarial Tools**: 32 calculators + 3 data sources | People and agents | ✅ live at `/tools` (calculators) and `/data-sources` (one catalogue of values, tables and documents since 2026-11-15), and over MCP | `TOOLS_ENABLED` | §4.5; `actuarial-tools.md` |
-| **Workflows** (was Cowork, its own mode until 2026-11-14; Data Sources' sources and documents opened to everyone on 2026-11-14) | Practitioners | 🟡 Preview, one approved account | `COWORK_ENABLED` + `PREVIEW_APPROVED_EMAILS` (`workflowsAccess.ts`) | §4.5; `cowork.md`, `workflows.md`, `cowork-source-inventory.md` |
+| **Workflows** (was Cowork, its own mode until 2026-11-14; Data Sources' sources and documents opened to everyone on 2026-11-14). The work product since 2026-11-29 (A14) | Practitioners | 🟡 Preview, one approved account; to be shown to everyone as *In Development* (A15) | `COWORK_ENABLED` + `PREVIEW_APPROVED_EMAILS` (`workflowsAccess.ts`) | §4.5; `cowork.md`, `workflows.md`, `cowork-source-inventory.md` |
 | **Projects**: the PCPA simulator | PCPA candidates (Pro) | ✅ live, 3 briefs, Pro only | — | `pcpa-project.md` |
 | **Quiz Battle** | Candidates | ✅ live | — | `quiz-battle.md` |
 | **Concept Craft** | Candidates | ✅ live. Its relation labels are AI-written and not yet reviewed | — | `concept-craft.md` |
@@ -432,6 +432,68 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   manifest (`scripts/question_sources.json`, 354 documents hashed), the `exam-6u` bank wired
   through, and Spring 2017's 27 questions (1 `off_syllabus`), awaiting review before the other
   thirteen papers.
+
+- **A14: Workflows is the work product (the maintainer's direction, 2026-11-29).** Study Mode's
+  job is to build an audience of actuaries. The product to build a business on is **Workflows**:
+  a piece of actuarial work as a list of steps, run on the Tools and the Data Sources, by the
+  reader's own assistant through the connector. Decided with the maintainer:
+  - **The first customer** is a Canadian P&C actuary at a small insurer, branch or consultancy.
+    The vault, the Assumptions Bank and the OSFI filings already cover that work.
+  - **The plans are named for what they hold:** **Study** (today's Pro), **Workflows**, and
+    **Workflows for Teams**. No price is set. Nothing on screen says these names yet; Pro stays
+    Pro in the app until the plan is sold (the `app-copy` glossary changes in that PR).
+  - **The paid line is one card.** Tools and Data Sources stay free and open to everyone.
+    Workflows sells keeping the work: saved workflows on the account, the signed-in connector,
+    and a **workpaper**, the record of a run that lists each input and where it came from, each
+    tool and its version, and each judgment.
+  - **No model in the app, for now** (D2). The agent is the reader's own Claude or ChatGPT.
+  - **One maintainer, no outside money.** So nothing in the plan needs a person on call or a
+    sales conversation.
+
+  The order proposed, each already on this roadmap: A13 (the list of steps), A7 (sources and
+  workflows over MCP), A9 Phase 2 (the bank over MCP), then A1 (sign-in for the connector) with
+  saved workflows on the account, then the Workflows plan in Stripe (G4, D13, D4). Before any
+  of it: A15 below, and interviews with practitioners about one real piece of their work. The
+  business plan (market, prices, costs) is a private document and is not in this repository.
+  For the maintainer to rank: whether these open a practitioner lane in Now, and which Study
+  Mode surfaces pause to make room (§10, *Breadth outruns depth*).
+
+- **A15: show Workflows as in development, with a sign-up for updates (the maintainer's
+  direction, 2026-11-29; not built).** Today a reader who isn't on the approved list has no
+  Workflows card and `/workflows` sends them to Today, so nobody knows it is coming. Proposed:
+  - **Apply's Workflows card is drawn for every reader**, under the dashed *In Development* tag
+    the exam rows use, with one line saying what a workflow is.
+  - **The card opens a page at `/workflows`** for a reader who can't use Workflows yet: what it
+    will do, shown with one of the three templates as a picture (read-only), and one button,
+    **Tell me when it's ready**. An approved account still gets the working preview.
+  - **Signing up.** Signed in: one tap, and the button becomes "We'll email you at <address>".
+    Signed out: an email field. Defaults until the maintainer decides: a `workflow_updates`
+    table (email, user id when there is one, created at; insert-only under RLS, read by the
+    service role alone, deleted with the account), no email sent until there is something to
+    announce, and a way to take the address off the list on the same page and in every email.
+  - **Events:** the card seen, the page opened, signed up (no address in any parameter).
+    Sign-ups by week are the first measure of demand for A14.
+
+  It needs a migration, so it is the maintainer's to approve (§0.1). `docs/cowork.md`, "Who sees
+  what", changes in the PR that builds it.
+
+- **X12: Practice and Apply regrouped (decided with the maintainer 2026-11-29; not built).**
+  Projects is practice for an exam (the PCPA project), and Apply becomes the place for work.
+  - **Practice opens on three options: Quiz, Flashcards, Projects.** Quiz holds what Practice's
+    home holds today: the quiz card, Practice Exam and Past papers. The search row stays at the
+    top. Games stay hidden (`GAMES_ENABLED`).
+  - **Apply holds three cards, in this order: Workflows, Tools, Data Sources.** Data Sources
+    moves up from the row at the foot of Tools and needs a line of its own (default: how many
+    values, tables and documents the catalogue holds). The place keeps the name Apply.
+  - **Addresses don't change** (`/project`, `/flashcards`, `/papers`, `/tools`,
+    `/data-sources`, `/workflows`). What changes is which place each is in (`deskPlace` in
+    `lib/viewTransition.ts`, `placeOf` in `lib/places.ts`), the two home screens
+    (`pages/Landing.tsx`, `pages/Apply.tsx`, `lib/apply.ts`, `lib/practiceHome.ts`), each
+    screen's way back, and their e2e specs.
+
+  It reworks part of the redesign's Phases G and I (built 2026-11-23 and 24);
+  `docs/redesign-spec.md` §7a.1 and §7c.1 carry the decision. Build it with A15, since both
+  redraw Apply's home.
 
 - **A13: Workflows redesign (proposed 2026-11-28; design decided the same day, nothing built).**
   A review of the board against the Laws of UX found five kinds of step and four kinds of line
@@ -1093,8 +1155,8 @@ Where a default is given, sessions build with it until the decision is made.
 
 | ID | Decision | Source | Blocks | Default meanwhile |
 |---|---|---|---|---|
-| D1 | Who beyond the one approved account sees **Workflows and the publishers** (was Cowork) | `workflowsAccess.ts` | A4 | Approved accounts only |
-| D2 | Is an **in-app agent** still wanted, given that the app calls no model? If yes: student or practitioner first, in-app or separate, and how it's priced | agent plan §12 | A5 | No in-app agent; the connector is the agent surface |
+| D1 | Who beyond the one approved account sees **Workflows and the publishers** (was Cowork) | `workflowsAccess.ts` | A4 | Approved accounts only. Decided 2026-11-29: every reader will see Workflows as *In Development* with a sign-up for updates (A15, not built); using it stays with the approved accounts |
+| D2 | Is an **in-app agent** still wanted, given that the app calls no model? If yes: student or practitioner first, in-app or separate, and how it's priced | agent plan §12 | A5 | No in-app agent; the connector is the agent surface. Confirmed "for now" by the maintainer, 2026-11-29 (A14): practitioner first when it comes |
 | D3 | **Dataset licence terms** for the SOA tables, the CAS triangles, and the Bank of Canada data | tools §14 #6 | A2 datasets | Leave them out |
 | D4 | Tools access and pricing; HTTP API keys; open-sourcing the engine | tools §14 #2–8 | A2 HTTP | Free; no HTTP endpoint |
 | D5 | Does a bank written entirely by the vault count as **ready**? The DISCs were promoted on that assumption | content plan §6 (was CAS D1) | the C track | Yes, but record it |
@@ -1105,7 +1167,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D10 | Exam 7 leftovers: questions on dropped readings (Patrik, Brehm/Goldfarb, England & Verrall); 2012 q20 filed under Exam 9 | content plan Appendix A.3 | — | ✅ settled 2026-10-25: `off_syllabus` where most of a question's points rest on a dropped reading (2012 Q9 only); the rest served; 2012 q20 stays. Re-applied 2026-10-31 by the maintainer: 2017 Q15 off-syllabus, the other ten served, the Patrik facts they use taught from Patrik and labelled as the earlier reading |
 | D11 | **Delete** the retired comprehension checks (the folder, the parser, the skill), or keep them parked | `flashcard-collection.md` | R2 | Keep them parked |
 | D12 | Listen: the voice; whether it is Pro-only | `listen-recordings.md` | X4 | The test voice; free |
-| D13 | **The free / Pro boundary** (Cowork after Preview, Tools saved runs, practice packs) | old P4.3, `cowork.md` | G4, A4 | No change. Decided 2026-11-28 for one feature: Open in Spreadsheet is Pro |
+| D13 | **The free / Pro boundary** (Cowork after Preview, Tools saved runs, practice packs) | old P4.3, `cowork.md` | G4, A4 | No change. Decided 2026-11-28 for one feature: Open in Spreadsheet is Pro. Decided 2026-11-29 (A14): the plans will be Study, Workflows and Workflows for Teams; Tools and Data Sources stay free; no price set |
 | D14 | **Make CI a required check on `main`** | the 2026-08-31 assessment | E2 | — (a repo setting) |
 | D15 | The 9 ambiguous concept-gap targets, and the 21 stubs | CONCEPT_GAPS §13 | C11 | Link the existing pages, as proposed |
 | D16 | Actuaria Phase 4: ranked play and seasons | — | — | 🗑 moot: Actuaria was removed 2026-11-11 |
@@ -1186,7 +1248,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | Document | Role | Covers | State | Last touched |
 |---|---|---|---|---|
 | `docs/roadmap.md` | **This file**: governance, priorities, status | Everything | Active | 2026-11-01 |
-| `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13 | Active, nothing built | 2026-11-28 |
+| `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Active, nothing built | 2026-11-29 |
 | `docs/design-review.md` | Review: the whole app against the Laws of UX, and a redesign proposal (mock-ups in `design-review-mockups.html`) | X11 (§3.4) | Active. Phase 0 built | 2026-11-15 |
 | `docs/redesign-spec.md` | Build spec for the redesign: visual rules, decisions, each designed screen mapped to its code, phases A–I (screens on a linked design canvas) | X11 (§3.4) | Active. Every place designed on a phone; every phase, A to I, built (F, the navigation, last, 2026-11-24); see the spec | 2026-11-23 |
 | `docs/redesign-consistency-review.md` | Backlog: where the app still disagrees with the redesign's rules, screen by screen | X11 (§3.4) | Active. §1 (the info popups) done | 2026-11-24 |
@@ -1308,6 +1370,13 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-11-29, Workflows as the work product (A14, A15, X12).** The maintainer's direction:
+  Study Mode builds the audience and Workflows is the product to build a business on. Proposed
+  in §3.4: the direction and its build order (A14), Workflows shown to every reader as *In
+  Development* with a sign-up for updates (A15), and Practice and Apply regrouped (X12:
+  Projects moves to Practice; Apply holds Workflows, Tools and Data Sources). D1, D2 and D13
+  carry what was decided. Nothing is built.
 
 - **2026-11-28, eight learner ideas (L22–L29).** From a brainstorm with the maintainer: how
   often a concept is tested, the examiners' words on the concept page, why a question was

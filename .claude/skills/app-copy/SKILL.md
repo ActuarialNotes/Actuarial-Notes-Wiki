@@ -221,6 +221,15 @@ in-world word's plain meaning beside it the first time it appears on a screen.
 Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first.
 
+- 2026-11-29 · Plans, Apply and Practice (roadmap A14, A15, X12) · Decided, not built. The plans
+  will be named **Study** (today's Pro), **Workflows** and **Workflows for Teams**. The work
+  product is **Workflows**; the record of a run is a **workpaper**. Apply's cards will be
+  Workflows, Tools and Data Sources; Practice will open on Quiz, Flashcards and Projects. A
+  reader who can't use Workflows yet sees it under the *In Development* tag, and the sign-up
+  button says what it does: "Tell me when it's ready". → Keep writing **Pro** until the PR that
+  sells the Workflows plan; that PR changes the glossary. The names considered and dropped were
+  "Work" and "Workbench"; the tag is *In Development*, the one the exam rows use.
+
 - 2026-11-29 · Projects, the briefs without Pro · Picked the brief cards: each brief leads
   with the question its memo asks, the exam's rules sit behind one "How PCPA works" row, and
   the foot's one button reads "Upgrade to Pro" (not "Get Pro"). Cut "Read any brief for free"

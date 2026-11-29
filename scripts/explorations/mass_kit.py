@@ -92,7 +92,7 @@ OPS = "=+−×÷∩∪\\≤≥<>·|"
 # ∪ as tall as the letters is a U; the outline brings their stroke up to the
 # bold letters' weight
 BIG = {"∩": (1.08, -0.02, 0.05), "∪": (1.08, -0.02, 0.05), "\\": (1.0, 0.0, 0.03),
-       "×": (1.15, 0.0, 0.04), "≤": (1.1, 0.0, 0.04), "≥": (1.1, 0.0, 0.04)}
+       "×": (1.0, 0.0, 0.0), "≤": (1.1, 0.0, 0.04), "≥": (1.1, 0.0, 0.04)}
 _SUB = dict(zip("₀₁₂₃₄₅₆₇₈₉₍₎ᵢⱼₙₓ", "0123456789()ijnx"))
 _SUP = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹ᶜⁿ⁻", "0123456789cn−"))
 _GREEK = "αβγδεζηθικλμνξπρστυφχψωΓΔΘΛΞΠΣΦΨΩ"
@@ -104,6 +104,8 @@ def _words(s: str) -> list[str]:
 
 def is_math(s: str) -> bool:
     """True when a label is mathematics rather than words."""
+    if "_" in s or "^" in s:
+        return True                        # written as mathematics on purpose
     if any(len(w) > 1 and w not in FUNCS and not all(c in _GREEK for c in w)
            for w in _words(s)):
         return False                       # prose, even with a letter in it

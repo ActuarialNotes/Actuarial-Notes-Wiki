@@ -226,6 +226,8 @@ export interface SittingOption {
   /** The date recorded for the reader: the window's first day still to come. */
   date: string
   daysAway: number
+  /** The window's last day, for a sitting held over several days; null for one day. */
+  endDate: string | null
 }
 
 function windowDays(s: ExamSitting): number {
@@ -261,7 +263,8 @@ export function offeredSittings(
     .slice(0, limit)
     .map(s => {
       const date = s.startDate >= todayISO ? s.startDate : todayISO
-      return { id: s.startDate, label: formatSittingDate(s), date, daysAway: daysUntil(date, today) }
+      const endDate = s.endDate && s.endDate !== s.startDate ? s.endDate : null
+      return { id: s.startDate, label: formatSittingDate(s), date, daysAway: daysUntil(date, today), endDate }
     })
 }
 

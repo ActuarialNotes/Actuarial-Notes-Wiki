@@ -138,9 +138,9 @@ describe('the sittings offered', () => {
 
   it('are the next three, one per start date, past ones left out', () => {
     expect(offeredSittings('X', TODAY, rows)).toEqual([
-      { id: '2027-01-14', label: 'Jan 14–25, 2027', date: '2027-01-14', daysAway: 52 },
-      { id: '2027-03-01', label: 'Mar 1–12, 2027', date: '2027-03-01', daysAway: 98 },
-      { id: '2027-05-07', label: 'May 7–18, 2027', date: '2027-05-07', daysAway: 165 },
+      { id: '2027-01-14', label: 'Jan 14–25, 2027', date: '2027-01-14', daysAway: 52, endDate: '2027-01-25' },
+      { id: '2027-03-01', label: 'Mar 1–12, 2027', date: '2027-03-01', daysAway: 98, endDate: '2027-03-12' },
+      { id: '2027-05-07', label: 'May 7–18, 2027', date: '2027-05-07', daysAway: 165, endDate: '2027-05-18' },
     ])
   })
 
@@ -151,7 +151,7 @@ describe('the sittings offered', () => {
 
   it('record today for a window that is already open', () => {
     expect(offeredSittings('OPEN', TODAY, rows)).toEqual([
-      { id: '2026-11-18', label: 'Nov 18–27, 2026', date: '2026-11-23', daysAway: 0 },
+      { id: '2026-11-18', label: 'Nov 18–27, 2026', date: '2026-11-23', daysAway: 0, endDate: '2026-11-27' },
     ])
   })
 

@@ -437,7 +437,7 @@ def catastrophe_loss():
             f.rect(x - w / 2, YB - v * k, w, v * k, fill=INK)
     f.rect(x0, YB - 7 * k, x1 - x0, 7 * k, fill="none", stroke=INK, stroke_width="2.5")
     baseline(f, x0 - 4, x1 + 4, YB)
-    label(f, x0 + 2, YB - 7 * k - 10, "load 7%", anchor="start", size=13)
+    label(f, x0 + step * 5.2, YB - 7 * k - 10, "load 7%", anchor="start", size=13)
     label(f, x0 + step * 4.5, YB - 58 * k - 10, "58%", size=12)
     label(f, x0 + step * 11.5, YB - 41 * k - 10, "41%", size=12)
     for yr in (1, 10, 20):

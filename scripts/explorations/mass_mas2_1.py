@@ -98,8 +98,8 @@ def credibility_theory():
     y, h2 = rows[2], 48
     label(f, x0, y - 12, "estimate", anchor="start", size=13)
     xz = _split_bar(f, x0, y, used_own + used_comp + 3, h2, used_own / (used_own + used_comp + 3))
-    label(f, (x0 + xz) / 2, y + 31, "Z × 420", size=13, on_ink=True)
-    label(f, xz + used_comp / 2 + 2, y + 31, "× 380", size=13)
+    label(f, (x0 + xz) / 2, y + 31, f"{Z * OWN:.0f}", size=14, on_ink=True)
+    label(f, xz + used_comp / 2 + 2, y + 31, f"{(1 - Z) * COMP:.0f}", size=14)
     label(f, x0 + used_own + used_comp + 12, y + 31, "401", anchor="start", size=17)
     return f
 
@@ -185,14 +185,14 @@ def buhlmann_credibility():
     return f
 
 
-ROWS = (138, 218, 298)                     # the three risks
+ROWS = (128, 218, 308)                     # the three risks
 MEANS = (0.6, 2.0, 3.6)                    # their hypothetical means
 SD = 0.62                                  # each risk's own spread: v = 0.38
-DRAWS = (-1.25, -0.55, 0.1, 0.6, 1.3)      # each risk's years, in SDs from its mean
+DRAWS = (-1.3, -0.45, 0.45, 1.3)           # each risk's years, in SDs from its mean
 
 
 def _vx(v):
-    return 66 + (v + 1.2) / 6.4 * 262
+    return 66 + (v + 0.3) / 4.8 * 256
 
 
 def _risks(f, solid_dots=False):
@@ -201,9 +201,9 @@ def _risks(f, solid_dots=False):
         for d in DRAWS:
             x = _vx(m + d * SD)
             if solid_dots:
-                f.circle(x, y, 7, fill=INK)
+                f.circle(x, y, 7.5, fill=INK)
             else:
-                f.circle(x, y, 6.5, fill=SURF, stroke=INK, stroke_width="2.4")
+                f.circle(x, y, 7, fill=SURF, stroke=INK, stroke_width="2.4")
 
 
 @mass("Expected Value of Process Variance", "Three risks as rows of their yearly results, "
@@ -213,9 +213,9 @@ def expected_value_of_process_variance():
     f = vcard()
     for y, m in zip(ROWS, MEANS):
         a, b = _vx(m + DRAWS[0] * SD), _vx(m + DRAWS[-1] * SD)
-        f.rect(a, y + 14, b - a, 14, fill=INK)
+        f.rect(a - 7, y + 16, b - a + 14, 14, fill=INK)
     _risks(f)
-    label(f, BCX, BY1 - 34, "v = 0.38", size=16)
+    label(f, BCX, ROWS[-1] + 64, "v = 0.38", size=16)
     label(f, BX0 + 4, BY0 + 18, "risk", anchor="start", size=12)
     return f
 
@@ -258,7 +258,6 @@ def buhlmann_straub_credibility():
     _span(f, x0, xz, y - 26, "m = 1,320", size=14)
     _span(f, xz + 3, x0 + w, y - 26, "k = 480", size=14)
     label(f, (x0 + xz) / 2, y + h + 40, "Z = 0.73", size=15)
-    label(f, (x0 + xz) / 2, y + h + 66, "exposure", size=12, bold=False)
     return f
 
 
@@ -356,22 +355,21 @@ def predictive_distribution():
       "is measured as v̂ and the spread of the means as â, both read off the data")
 def empirical_bayes_credibility():
     f = vcard()
-    obs = ((-1.1, -0.3, 0.15, 0.9, 0.35), (-0.9, 0.5, -0.2, 1.2, -0.6),
-           (0.8, -1.3, 0.2, -0.4, 0.7))
+    obs = ((-1.2, -0.2, 0.3, 0.9), (-0.9, -0.3, 0.6, 1.2), (-1.4, -0.5, 0.2, 0.8))
     means = [m + SD * sum(d) / len(d) for m, d in zip(MEANS, obs)]
     grand = sum(means) / 3
-    yb = ROWS[-1] + 44
+    yb = ROWS[-1] + 52
     f.line(_vx(grand), BY0 + 26, _vx(grand), yb + 14, cls="", stroke=INK,
            stroke_width="2", stroke_dasharray="6 4")
     label(f, _vx(grand) + 8, BY0 + 30, "X̄", anchor="start", size=15)
     for y, m, d, xm in zip(ROWS, MEANS, obs, means):
         label(f, BX0 + 4, y + 6, f"{ROWS.index(y) + 1}", anchor="start", size=14)
         for v in d:
-            f.circle(_vx(m + v * SD), y, 6.5, fill=INK)
+            f.circle(_vx(m + v * SD), y, 7, fill=INK)
         f.rect(_vx(xm) - 2, y - 20, 4, 40, fill=INK)
     # one risk's spread, and the means' spread
-    d = [MEANS[1] + v * SD for v in obs[1]]
-    _span(f, _vx(min(d)), _vx(max(d)), ROWS[1] + 34, "v̂", below=True, size=15, tick=6)
+    d = [MEANS[2] + v * SD for v in obs[2]]
+    _span(f, _vx(min(d)), _vx(max(d)), ROWS[2] + 32, "v̂", below=True, size=15, tick=6)
     f.rect(_vx(min(means)), yb + 6, _vx(max(means)) - _vx(min(means)), 3, fill=INK)
     _span(f, _vx(min(means)), _vx(max(means)), yb + 8, "â", below=True, size=15, tick=6)
     label(f, BX0 + 4, BY0 + 18, "risk", anchor="start", size=12)

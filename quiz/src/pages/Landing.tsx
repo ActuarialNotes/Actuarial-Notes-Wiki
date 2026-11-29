@@ -3,7 +3,6 @@ import { usePageLabel } from '@/hooks/useBack'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
 import { ExamStatusBanner } from '@/components/FloatingSearchBar'
-import { useAuth } from '@/hooks/useAuth'
 import { useExamProgress } from '@/contexts/examProgress'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -117,10 +116,9 @@ function RowBody({ title, detail }: { title: string; detail?: string }) {
 export default function Landing() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  const { user } = useAuth()
   const { progress: examProgress, targetDates } = useExamProgress()
   const { byExam: conceptsByExam, loading: conceptsLoading } = useConcepts()
-  const { questions: allQuestions } = useAllQuestions()
+  const { questions: allQuestions, loading: questionsLoading } = useAllQuestions()
   const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
   const { syllabi } = useWikiSyllabus()
   const { isPro, loading: subLoading } = useSubscription()
@@ -317,10 +315,9 @@ export default function Landing() {
     return launchIds(mistakeIds, true)
   }, [allQuestions, topic, sessionMistakes, planReady, buildTodaysPlanSelection, launchTodaysPlan, launchIds, todayAnsweredIds])
   const isAutostarting = useDashboardAutostart({
-    signedIn: !!user,
     isQuiz: initialMode !== 'mock-exam',
     topic,
-    loading: masteryLoading || conceptsLoading || planLoading || subLoading,
+    loading: masteryLoading || conceptsLoading || planLoading || subLoading || questionsLoading,
     eligible: allQuestions.length > 0 && (planReady || !!sessionMistakes),
     launch: autostartLaunch,
   })

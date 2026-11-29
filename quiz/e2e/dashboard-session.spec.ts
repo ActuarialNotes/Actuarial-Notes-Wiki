@@ -1,5 +1,6 @@
 import { expect, test } from './test'
 import { PLACEHOLDER, USER_ID, signIn } from './fixtures/signedIn'
+import { studying } from './fixtures/visitor'
 
 // Today (docs/redesign-spec.md §4): the session sized by time, its steps, the
 // one Start, the session length sheet, the week row's days, and the Syllabus
@@ -67,6 +68,18 @@ test('Today fits one phone screen down to Start, and Start runs the session as o
   await expect(startQuiz.or(bar).first()).toBeVisible({ timeout: 30_000 })
   if (await startQuiz.isVisible()) await startQuiz.click()
   await expect(bar).toHaveAttribute('aria-valuetext', new RegExp(`^Question 1 of ${ids.length}\\. Fix mistakes: 1 of \\d$`))
+})
+
+test("a visitor's Start runs the session too, not the quiz setup", async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-07T10:00:00'))
+  await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }])
+  await page.goto('/dashboard')
+  const start = page.getByTestId('today-start')
+  await expect(start).toBeVisible({ timeout: 30_000 })
+  await start.click()
+  await expect(page).toHaveURL(/\/quiz\?selection=stored/, { timeout: 30_000 })
+  const ids = await page.evaluate(() => JSON.parse(sessionStorage.getItem('actuarial_selected_ids') ?? '[]') as string[])
+  expect(ids.length).toBeGreaterThan(0)
 })
 
 test('the session length sheet resizes the session, for today or every day', async ({ page }) => {

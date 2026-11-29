@@ -29,6 +29,11 @@ Projects card only for an exam sat as a project (`PracticeHome.tsx`, `hasProject
 | P3 | The pilot exam is **Exam 5**. | 2026-11-29 |
 | P4 | New environments wanted: the **Tools canvas**, the **Notebook**, the **Triangle workbench**, and the **Inbox**, **SQL** and **Calculator** (§5). Order in §8. | 2026-11-29 |
 | P5 | The plan lives in this file, with X13 in roadmap §3.4. | 2026-11-29 |
+| P6 | An app-format engagement's window is **7 days**, about 6 to 8 hours, labelled as ours. | 2026-11-29 |
+| P7 | Every engagement asks for a **short report**: 500 words, 3 exhibits. | 2026-11-29 |
+| P8 | **Everything inside a project is Pro**, every environment included. | 2026-11-29 |
+| P9 | Project grades feed **no mastery and no Analytics** for now; revisited after the pilot. | 2026-11-29 |
+| P10 | The exam page gets a **foot row**, "Projects for this exam", beside Readings. | 2026-11-29 |
 
 Rules kept from the vault and the PCPA simulator, which no phase may break:
 
@@ -210,13 +215,13 @@ code that reproduces Friedland's and Werner & Modlin's exhibits in CI.
 
 ## 9. Open questions (for the next round)
 
-1. **Time budgets.** An app-format project needs a window and an effort estimate. Default: 7
-   days and 6–8 hours for an engagement, labelled as ours.
-2. **Reports for engagements.** Is a short report (say 500 words, 3 exhibits) part of every
-   engagement, or optional? Default: required, because the CAS's written answers reward the
-   explanation.
-3. **Pro boundary within a project.** All environments Pro, or the sheet free and the code
-   runtimes Pro? Default: everything in a project is Pro (P1).
-4. **Results across attempts.** Do project grades feed mastery or the Analytics overlay?
-   Default: no, as Quiz Battle and Concept Craft feed nothing; revisit after the pilot.
-5. **Exam-page placement.** A foot row (default) or a card under the objectives?
+The first round's five (time budgets, reports, the Pro boundary, mastery, the exam page) were
+decided as P6 to P10.
+
+**The demo** (`docs/demos/project-desk.html`, built 2026-11-29) plays each environment's loop
+on one page: nine short projects, each a brief, a workspace, Submit and a graded result, with
+invented cases drawn from a seeded model so New data gives a fresh case. It is a prototype of
+the feel, outside the app and its code; Phase 0 starts from `docs/pcpa-project.md`'s code, not
+from it. What playing it should settle: which environments earn a place in Phase 2 and 3, and
+whether the results screen's shape (score, three squares, a check per deliverable, examiner's
+notes) is the one every kind should share.

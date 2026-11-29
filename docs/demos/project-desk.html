@@ -1,0 +1,787 @@
+<title>Project Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one desk of project cards; a project is a work surface with a top row,
+   the environment, and a fixed foot holding Submit. Ink style: nothing filled at
+   rest, the chosen thing solid, green/red/amber only for results. */
+:root{
+  --bg:#ffffff; --fg:#0a0a0a; --mute:#6a6a6a; --line:#e2e2e2; --soft:#f4f4f4; --strong:#c9c9c9;
+  --l1:hsl(0 0% 58%); --l2:hsl(0 0% 34%);
+  --ok:hsl(147 75% 28%); --bad:hsl(4 80% 44%); --part:hsl(32 95% 35%); --un:hsl(0 0% 46%);
+  --okw:hsl(147 75% 28% / .10); --badw:hsl(4 80% 44% / .10); --partw:hsl(32 95% 35% / .12);
+  --scrim:rgb(0 0 0 / .45);
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000; --fg:#fff; --mute:#9b9b9b; --line:#262626; --soft:#111; --strong:#3a3a3a;
+  --l1:hsl(0 0% 36%); --l2:hsl(0 0% 66%);
+  --ok:hsl(147 69% 55%); --bad:hsl(4 100% 64%); --part:hsl(39 100% 57%); --un:hsl(0 0% 54%);
+  --okw:hsl(147 69% 55% / .14); --badw:hsl(4 100% 64% / .14); --partw:hsl(39 100% 57% / .14);
+  --scrim:rgb(0 0 0 / .7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000; --fg:#fff; --mute:#9b9b9b; --line:#262626; --soft:#111; --strong:#3a3a3a;
+  --l1:hsl(0 0% 36%); --l2:hsl(0 0% 66%);
+  --ok:hsl(147 69% 55%); --bad:hsl(4 100% 64%); --part:hsl(39 100% 57%); --un:hsl(0 0% 54%);
+  --okw:hsl(147 69% 55% / .14); --badw:hsl(4 100% 64% / .14); --partw:hsl(39 100% 57% / .14);
+  --scrim:rgb(0 0 0 / .7); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:30px;line-height:1.15;font-weight:750}
+h2{font-size:20px;font-weight:700}
+h3{font-size:15px;font-weight:650}
+p{margin:0}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--strong);border-radius:999px;font-weight:600;white-space:nowrap;transition:transform .12s,background .15s,border-color .15s}
+.btn:hover{border-color:var(--fg)}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--strong);border-radius:20px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:12px}
+.grow{flex:1;min-width:0}
+.sq{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--strong)}
+.sq.on{background:var(--fg);border-color:var(--fg)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.part{color:var(--part)}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.part{background:var(--part)}
+input[type=text],input[type=number],select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--strong);border-radius:10px;padding:8px 10px;min-width:0}
+input[type=range]{accent-color:var(--fg);width:100%}
+textarea{width:100%;resize:vertical;line-height:1.55}
+
+/* Desk */
+.desk-head{padding-block:28px 8px;display:grid;gap:20px;grid-template-columns:1fr auto;align-items:end}
+@media (max-width:720px){.desk-head{grid-template-columns:1fr}}
+.stats{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.stat .v{font-size:20px;font-weight:700}
+.xpbar{width:140px;height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}
+.xpbar i{display:block;height:100%;background:var(--fg);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.loop{display:flex;gap:0;margin-block:20px 24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.loop div{flex:1;padding:12px 14px;border-right:1px solid var(--line);min-width:0}
+.loop div:last-child{border-right:0}
+.loop b{display:block;font-size:14px}
+.loop span{font-size:12.5px;color:var(--mute)}
+@media (max-width:640px){.loop{flex-direction:column}.loop div{border-right:0;border-bottom:1px solid var(--line)}.loop div:last-child{border-bottom:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding-bottom:40px}
+.pcard{text-align:left;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+.pcard:hover{border-color:var(--fg);transform:translateY(-2px)}
+.tile{width:44px;height:44px;border-radius:12px;border:1px solid var(--strong);display:grid;place-items:center}
+.tile svg{width:24px;height:24px}
+.pcard .meta{display:flex;gap:6px;flex-wrap:wrap}
+.pcard .best{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:13px;color:var(--mute)}
+
+/* Project frame */
+.ptop{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.ptop .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.ptop .title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptop .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font-size:13px;color:var(--mute)}
+.work{padding-block:20px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.foot .wrap{display:flex;align-items:center;gap:12px;height:68px}
+.status{font-size:14px;color:var(--mute);flex:1;min-width:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;font-size:13.5px}
+th{font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+th:first-child,td:first-child{text-align:left}
+tbody tr+tr td{border-top:1px solid var(--line)}
+tfoot td{border-top:1px solid var(--strong);font-weight:650}
+.big{font-size:34px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.hint{border:1px dashed var(--strong);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}
+
+/* Triangle */
+.lr{cursor:pointer;border-radius:6px;transition:background .12s}
+.lr:hover{background:var(--soft)}
+.lr.x{color:var(--mute);text-decoration:line-through}
+.lr.odd{font-weight:800;box-shadow:inset 0 -2px 0 var(--fg)}
+.lr.drop{color:var(--mute);font-style:italic}
+
+/* Sheet */
+.fbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.fbar .ref{width:52px;text-align:center;font-family:var(--mono);font-weight:700;border:1px solid var(--strong);border-radius:10px;padding:8px 0}
+.fbar input{flex:1;font-family:var(--mono)}
+.sheet td,.sheet th{border:1px solid var(--line);padding:0;height:32px}
+.sheet th{background:var(--soft);width:34px;text-align:center;padding:0 6px}
+.sheet td{min-width:96px;padding:0 8px;cursor:cell;font-family:var(--mono);font-size:13px;text-align:right}
+.sheet td.txt{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;white-space:normal;line-height:1.2;min-width:110px}
+.sheet td.fixed{color:var(--fg)}
+.sheet td.req{outline:1.5px dashed var(--strong);outline-offset:-4px}
+.sheet td.req.done{outline-color:transparent}
+.sheet td.err{color:var(--bad)}
+.sheet td.sel{box-shadow:inset 0 0 0 2px var(--fg)}
+.sheet td.fx{font-weight:650}
+
+/* Audit */
+.audit td{cursor:pointer}
+.audit td.flag{background:var(--partw);box-shadow:inset 0 0 0 1.5px var(--part)}
+.audit td.c0{cursor:default}
+.legend{display:grid;gap:4px;font-size:13px}
+.legend code,.chipcode{font-family:var(--mono);font-size:12.5px;background:var(--soft);padding:1px 6px;border-radius:6px}
+
+/* Inbox */
+.clock{height:10px;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}
+.clock i{position:absolute;inset:0 auto 0 0;background:var(--fg)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);font-size:11px;color:var(--mute);margin-top:4px}
+.mail{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.mail{grid-template-columns:1fr}}
+.msgrow{display:flex;gap:10px;width:100%;text-align:left;padding:12px;border-bottom:1px solid var(--line);align-items:flex-start}
+.msgrow:last-child{border-bottom:0}
+.msgrow.unread b{font-weight:800}
+.msgrow[aria-current="true"]{background:var(--soft)}
+.msgrow .when{font-size:12px;color:var(--mute);white-space:nowrap}
+.newdot{width:8px;height:8px;border-radius:50%;background:var(--fg);margin-top:7px;flex:none}
+.reply{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--strong);border-radius:12px;transition:border-color .15s}
+.reply:hover{border-color:var(--fg)}
+.reply[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.reply[disabled]{cursor:default}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:all .3s;z-index:40;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Simulation */
+canvas{width:100%;display:block}
+.chart{border:1px solid var(--line);border-radius:14px;padding:10px}
+
+/* Calculator */
+.calc{width:100%;max-width:340px;border:1px solid var(--strong);border-radius:22px;padding:14px;background:var(--soft)}
+.screen{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:right;margin-bottom:12px;min-height:76px}
+.screen .lbl{font-size:12px;color:var(--mute);min-height:18px;font-family:var(--mono)}
+.screen .val{font-family:var(--mono);font-size:30px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.key{height:44px;border-radius:12px;border:1px solid var(--strong);background:var(--bg);font-weight:650;font-size:15px;transition:transform .08s}
+.key:active{transform:scale(.94)}
+.key.tvm{background:var(--fg);color:var(--bg);border-color:var(--fg);font-size:13px}
+.key.fn{font-size:12.5px}
+.key.eq{grid-column:1/-1}
+.regs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.regs div{font-size:11px;text-align:center;color:var(--mute)}
+.regs b{display:block;font-family:var(--mono);color:var(--fg);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.keylog{display:flex;flex-wrap:wrap;gap:4px}
+.keylog span{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+
+/* SQL */
+.qb{display:grid;gap:10px}
+.qb .line{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center}
+.qb .kw{font-family:var(--mono);font-weight:700;font-size:13px}
+.qb .ctl{display:flex;gap:8px;flex-wrap:wrap}
+pre.sql{font-family:var(--mono);font-size:13px;background:var(--soft);border-radius:12px;padding:12px;margin:0;white-space:pre-wrap}
+.null{color:var(--mute);font-style:italic}
+
+/* Notebook */
+.cell{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cell .ch{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.calcline{display:grid;grid-template-columns:minmax(0,1fr) 150px;border-bottom:1px solid var(--line)}
+.calcline:last-child{border-bottom:0}
+.calcline input{border:0;border-radius:0;font-family:var(--mono);padding:10px 12px;background:transparent}
+.calcline .out{font-family:var(--mono);padding:10px 12px;text-align:right;border-left:1px solid var(--line);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calcline .out.v{color:var(--fg);font-weight:650}
+.prose-out{padding:14px 16px;line-height:1.7}
+.linked{font-weight:700;border-bottom:2px solid var(--fg)}
+.typed{background:var(--partw);border-radius:4px;padding:0 3px}
+.typed.wrong{background:var(--badw);color:var(--bad);text-decoration:underline wavy}
+.missing{color:var(--bad);font-weight:700}
+
+/* Tools canvas */
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:34px;padding:0 12px;border:1px solid var(--strong);border-radius:999px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--fg)}
+.chain{display:flex;flex-direction:column;gap:0}
+.step{border:1px solid var(--strong);border-radius:14px;padding:12px 14px;display:grid;gap:8px;background:var(--bg)}
+.step.bad{border-color:var(--bad)}
+.link{width:2px;height:18px;background:var(--strong);margin-left:28px}
+.need{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.need.have{color:var(--ok);border-color:var(--ok)}
+.need.lack{color:var(--bad);border-color:var(--bad)}
+.statebox{display:grid;gap:6px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-bottom:1px solid var(--line);padding-block:6px}
+.kv:last-child{border-bottom:0}
+.kv b{font-family:var(--mono)}
+
+/* Overlays */
+.overlay{position:fixed;inset:0;z-index:50;background:var(--scrim);display:grid;place-items:center;padding:16px;animation:fade .2s ease}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:20px;width:min(640px,100%);max-height:calc(100% - 32px);overflow:auto;padding:24px;animation:drop .28s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:560px){.overlay{place-items:end center;padding:0}.panel{border-radius:20px 20px 0 0;max-height:92%;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}}
+@keyframes fade{from{opacity:0}}
+@keyframes drop{from{transform:translateY(24px);opacity:0}}
+.memo{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;background:var(--soft)}
+.memo dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:13.5px}
+.memo dt{color:var(--mute)}
+.memo dd{margin:0;font-weight:600}
+.howto{display:grid;gap:8px;counter-reset:s;margin:0;padding:0;list-style:none}
+.howto li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.howto li::before{counter-increment:s;content:counter(s);width:24px;height:24px;border-radius:50%;border:1.5px solid var(--fg);display:grid;place-items:center;font-size:12px;font-weight:700}
+.score{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.squares{display:flex;gap:8px}
+.squares .sq{width:22px;height:22px;border-radius:6px;transition:background .3s,border-color .3s,transform .3s}
+.squares .sq.on{transform:scale(1.08)}
+.checks{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.check{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);animation:drop .35s backwards}
+.check:last-child{border-bottom:0}
+.check .pts{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.notes{display:grid;gap:10px}
+.note{border-left:3px solid var(--fg);padding:2px 0 2px 12px;font-size:14px}
+.gain{display:inline-flex;gap:6px;align-items:center;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--strong);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="view"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ───────── Utilities ───────── */
+const $=(s,r=document)=>r.querySelector(s);
+function h(tag,props,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props||{})){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat(9)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function rngOf(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const normal=r=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const shuffle=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const n0=x=>Math.round(x).toLocaleString('en-US');
+const nd=(x,d)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(x,d=1)=>(x*100).toFixed(d)+'%';
+const sgn=x=>(x>=0?'+':'')+pc(x);
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const newSeed=()=>1000+Math.floor(Math.random()*8999);
+const svg=(d)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.innerHTML=d;return s};
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+function css(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()}
+
+/* Saved progress, this browser only */
+const LS='project-desk-v1';
+let save={best:{},xp:0,gems:0,sound:true};
+try{const s=JSON.parse(localStorage.getItem(LS));if(s)save={...save,...s}}catch(e){}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(save))}catch(e){}}
+const starsOf=s=>s>=85?3:s>=60?2:s>=30?1:0;
+const levelOf=xp=>Math.floor(xp/300)+1;
+
+/* Sound: short marimba-like strikes on C major's pentatonic, after a press only */
+let actx=null;
+function strike(freq,when=0,gain=.12){if(!save.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime+when;const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.65)}catch(e){}}
+const NOTE={C4:261.63,D4:293.66,E4:329.63,G4:392,A4:440,C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880};
+
+/* ───────── Expression engine (sheet, notebook, scratch) ───────── */
+class XErr{constructor(code,msg){this.code=code;this.msg=msg}}
+function tokenize(src){const t=[];let i=0;while(i<src.length){const c=src[i];if(/\s/.test(c)){i++;continue}
+ if(/[0-9.]/.test(c)){let j=i;while(j<src.length&&/[0-9.]/.test(src[j]))j++;if(/[eE]/.test(src[j]||'')&&/[-+0-9]/.test(src[j+1]||'')){j+=2;while(j<src.length&&/[0-9]/.test(src[j]))j++}const s=src.slice(i,j);if(isNaN(+s))throw new XErr('#SYNTAX','Check the number '+s);t.push({k:'num',v:+s});i=j;continue}
+ if(/[A-Za-z_$]/.test(c)){let j=i;while(j<src.length&&/[A-Za-z0-9_$]/.test(src[j]))j++;t.push({k:'id',v:src.slice(i,j)});i=j;continue}
+ if('+-*/^(),:%'.includes(c)){t.push({k:'op',v:c});i++;continue}
+ throw new XErr('#SYNTAX','Unexpected "'+c+'"')}return t}
+function parse(src){const t=tokenize(src);let p=0;const peek=()=>t[p];const eat=v=>{if(t[p]&&t[p].k==='op'&&t[p].v===v){p++;return true}return false};
+ const isop=v=>peek()&&peek().k==='op'&&peek().v===v;
+ function expr(){let l=term();while(isop('+')||isop('-')){const o=t[p++].v;l={o,a:l,b:term()}}return l}
+ function term(){let l=unary();while(isop('*')||isop('/')){const o=t[p++].v;l={o,a:l,b:unary()}}return l}
+ function unary(){if(eat('-'))return{o:'neg',a:unary()};if(eat('+'))return unary();return pow()}
+ function pow(){const b=post();if(eat('^'))return{o:'^',a:b,b:unary()};return b}
+ function post(){let x=prim();while(eat('%'))x={o:'%',a:x};return x}
+ function prim(){const k=t[p++];if(!k)throw new XErr('#SYNTAX','The formula ends too soon');if(k.k==='num')return{o:'num',v:k.v};
+  if(k.k==='id'){if(eat('(')){const args=[];if(!eat(')')){do args.push(expr());while(eat(','));if(!eat(')'))throw new XErr('#SYNTAX','A bracket is not closed')}return{o:'fn',name:k.v.toUpperCase(),args}}
+   if(eat(':')){const k2=t[p++];if(!k2||k2.k!=='id')throw new XErr('#SYNTAX','A range needs two cells, like H2:H4');return{o:'range',a:k.v,b:k2.v}}
+   return{o:'id',v:k.v}}
+  if(k.v==='('){const e=expr();if(!eat(')'))throw new XErr('#SYNTAX','A bracket is not closed');return e}
+  throw new XErr('#SYNTAX','Unexpected "'+k.v+'"')}
+ const e=expr();if(p<t.length)throw new XErr('#SYNTAX','Unexpected "'+t[p].v+'"');return e}
+const num=v=>{if(Array.isArray(v))throw new XErr('#VALUE!','A range can only go inside a function');if(typeof v!=='number')throw new XErr('#VALUE!','Text can\'t be used in a calculation');return v};
+const FN={
+ SUM:f=>f.reduce((s,x)=>s+x,0),
+ AVERAGE:f=>{if(!f.length)throw new XErr('#DIV/0!','Nothing to average');return f.reduce((s,x)=>s+x,0)/f.length},
+ PRODUCT:f=>f.reduce((s,x)=>s*x,1),
+ MIN:f=>Math.min(...f),MAX:f=>Math.max(...f),
+ ROUND:(f,a)=>{const d=a[1]==null?0:num(a[1]);const k=10**d;return Math.round(num(a[0])*k)/k},
+ ABS:(f,a)=>Math.abs(num(a[0])),SQRT:(f,a)=>Math.sqrt(num(a[0])),EXP:(f,a)=>Math.exp(num(a[0])),LN:(f,a)=>Math.log(num(a[0]))};
+function evalAst(n,env){switch(n.o){
+ case'num':return n.v;
+ case'id':return env.id(n.v);
+ case'range':if(!env.range)throw new XErr('#NAME?','Ranges only work in the sheet');return env.range(n.a,n.b);
+ case'neg':return -num(evalAst(n.a,env));
+ case'%':return num(evalAst(n.a,env))/100;
+ case'fn':{const fn=FN[n.name];if(!fn||(env.allowed&&!env.allowed.includes(n.name)))throw new XErr('#NAME?',n.name+' is not on this sheet\'s function list');const args=n.args.map(a=>evalAst(a,env));const flat=args.flat().filter(x=>typeof x==='number');return fn(flat,args)}
+ default:{const a=num(evalAst(n.a,env)),b=num(evalAst(n.b,env));switch(n.o){case'+':return a+b;case'-':return a-b;case'*':return a*b;case'/':if(b===0)throw new XErr('#DIV/0!','Division by zero');return a/b;case'^':return a**b}}}}
+function scratchEval(src){try{if(!src.trim())return'';const v=evalAst(parse(src.replace(/^=/,'').replace(/,/g,'')),{id:x=>{throw new XErr('#NAME?','Only numbers here')}});return Number.isFinite(v)?String(+v.toPrecision(10)):'#NUM!'}catch(e){return e.code||'#ERR'}}
+
+/* ───────── Icons ───────── */
+const ICON={
+ triangle:'<path d="M4 4h4v4H4zM4 10h4v4H4zM10 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/>',
+ sheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/>',
+ notebook:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ tools:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11 16.7 7M7.3 13l9.4 4"/>',
+ audit:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M8 10.5h5"/>',
+ inbox:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ sql:'<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+ sim:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+ calc:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/>'};
+
+/* ───────── The projects ───────── */
+const PROJ=[];
+
+/* 1. Triangle workbench — Exam 5, engagement */
+PROJ.push({id:'triangle',icon:'triangle',title:'Reserve Review',exam:'Exam 5',kind:'Engagement',env:'Triangle workbench',mins:4,
+ pitch:'Select development factors on a live triangle and set the unpaid estimate.',
+ memo:{from:'Dana Whitfield, Chief Actuary',to:'Reserving Analyst',subject:'Year-end unpaid estimate, commercial auto',body:['Please set our year-end unpaid claims estimate for commercial auto from the reported triangle. Use the chain ladder method and pick a tail factor.','One thing: Claims mentioned that a large loss was reported early on one of the older years. I don\'t know which one. Don\'t let it drive our factors.']},
+ how:['Tap a link ratio to leave it out of its column\'s average. Turn on Highlight to see ratios far from the rest.','Pick how each column is averaged, and set the tail.','Watch the unpaid estimate move, then submit it.'],
+ make(ctx){const r=ctx.rng;const n=8,Y0=2016;
+  const f=[1.75,1.28,1.12,1.06,1.03,1.015,1.008].map(x=>1+(x-1)*(0.9+0.2*r()));
+  const tail=+(1.004+0.014*r()).toFixed(3);
+  const cdfT=k=>{let p=tail;for(let j=k;j<n-1;j++)p*=f[j];return p};
+  const c=[];for(let i=0;i<n;i++){const prem=10e6*(1+0.05*i)*(0.92+0.16*r());const ult=prem*0.66*Math.exp(0.07*normal(r));let v=ult/cdfT(0)*(1+0.04*normal(r));const row=[v];for(let k=0;k<n-1-i;k++){v=v*f[k]*(1+0.012*normal(r));row.push(v)}c.push(row)}
+  const a=1+Math.floor(r()*3),j=1+Math.floor(r()*3),boost=1.3+0.15*r();
+  for(let k=j;k<c[a].length;k++)c[a][k]*=boost;
+  const lr=c.map(row=>row.slice(1).map((v,k)=>v/row[k]));
+  const latest=c.map(row=>row[row.length-1]);
+  const truth=latest.reduce((s,v,i)=>s+v*cdfT(n-1-i)-v,0);
+  let method='all',tailSel=1.000,excl=new Set(),highlight=false,shown=0;
+  const ageL=k=>`${12*(k+1)}–${12*(k+2)}`;
+  function used(k){let rows=[];for(let i=0;i<=n-2-k;i++)if(!excl.has(i+'-'+k))rows.push(i);
+   if(method==='3')rows=rows.slice(-3);
+   if(method==='xhl'&&rows.length>=3){rows=rows.slice().sort((x,y)=>lr[x][k]-lr[y][k]).slice(1,-1)}
+   return rows}
+  function sel(k){const u=used(k);if(!u.length)return 1;if(method==='wtd'){let s1=0,s2=0;for(const i of u){s1+=c[i][k+1];s2+=c[i][k]}return s1/s2}return u.reduce((s,i)=>s+lr[i][k],0)/u.length}
+  function compute(){const F=[...Array(n-1)].map((_,k)=>sel(k));const cdf=k=>{let p=tailSel;for(let q=k;q<n-1;q++)p*=F[q];return p};const rows=latest.map((v,i)=>{const C=cdf(n-1-i);return{v,C,ult:v*C,ibnr:v*C-v}});return{F,cdf,rows,ibnr:rows.reduce((s,x)=>s+x.ibnr,0)}}
+  const median=k=>{const v=[];for(let i=0;i<=n-2-k;i++)v.push(lr[i][k]);v.sort((x,y)=>x-y);return v[Math.floor(v.length/2)]};
+  let root,bigEl,tblEl,ultEl;
+  function render(){const R=compute();
+   const head=h('tr',{},h('th',{},'Accident year'),[...Array(n-1)].map((_,k)=>h('th',{},ageL(k))),h('th',{},'Tail'));
+   const body=[];for(let i=0;i<n;i++){const tds=[h('td',{},String(Y0+i))];for(let k=0;k<n-1;k++){if(k>n-2-i){tds.push(h('td',{}));continue}const key=i+'-'+k;const isX=excl.has(key);const u=used(k).includes(i);const odd=highlight&&Math.abs(lr[i][k]/median(k)-1)>0.06;
+     tds.push(h('td',{class:'num lr'+(isX?' x':(!u?' drop':''))+(odd?' odd':''),tabindex:0,role:'button','aria-pressed':String(isX),title:isX?'Left out. Tap to use it again':'Tap to leave it out',onclick:()=>{isX?excl.delete(key):excl.add(key);strike(isX?NOTE.G4:NOTE.D4,0,.05);render()},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}}},lr[i][k].toFixed(3)))}tds.push(h('td',{}));body.push(h('tr',{},tds))}
+   const selRow=h('tr',{},h('td',{},'Selected'),R.F.map(x=>h('td',{class:'num'},x.toFixed(3))),h('td',{class:'num'},tailSel.toFixed(3)));
+   const cdfRow=h('tr',{},h('td',{},'To ultimate'),R.F.map((_,k)=>h('td',{class:'num'},R.cdf(k).toFixed(3))),h('td',{class:'num'},tailSel.toFixed(3)));
+   tblEl.replaceChildren(h('table',{},h('thead',{},head),h('tbody',{},body),h('tfoot',{},selRow,cdfRow)));
+   ultEl.replaceChildren(h('table',{},h('thead',{},h('tr',{},h('th',{},'Year'),h('th',{},'Reported'),h('th',{},'Ultimate'),h('th',{},'Unpaid'))),h('tbody',{},R.rows.map((x,i)=>h('tr',{},h('td',{},String(Y0+i)),h('td',{class:'num'},n0(x.v/1000)),h('td',{class:'num'},n0(x.ult/1000)),h('td',{class:'num'},n0(x.ibnr/1000))))),h('tfoot',{},h('tr',{},h('td',{},'Total'),h('td',{class:'num'},n0(latest.reduce((s,v)=>s+v,0)/1000)),h('td',{class:'num'},n0(R.rows.reduce((s,x)=>s+x.ult,0)/1000)),h('td',{class:'num'},n0(R.ibnr/1000))))));
+   tween(bigEl,shown,R.ibnr/1000,v=>'$'+n0(v)+'k');shown=R.ibnr/1000;
+   ctx.status(`${excl.size} ratio${excl.size===1?'':'s'} left out · tail ${tailSel.toFixed(3)}`,true)}
+  return{mount(el){root=el;
+   const seg=h('div',{class:'seg',role:'group','aria-label':'Average'},[['all','All years'],['wtd','Weighted'],['3','Latest 3'],['xhl','Ex high/low']].map(([v,l])=>h('button',{'aria-pressed':String(method===v),onclick:e=>{method=v;[...seg.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));render()}},l)));
+   const tailIn=h('input',{type:'range',min:'1',max:'1.04',step:'0.001',value:'1',id:'tri-tail','aria-label':'Tail factor',oninput:e=>{tailSel=+e.target.value;render()}});
+   const hl=h('button',{class:'btn sm','aria-pressed':'false',onclick:e=>{highlight=!highlight;e.currentTarget.setAttribute('aria-pressed',String(highlight));e.currentTarget.textContent=highlight?'Highlight on':'Highlight';render()}},'Highlight');
+   bigEl=h('div',{class:'big num'},'$0k');tblEl=h('div',{class:'tw'});ultEl=h('div',{class:'tw'});
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},
+    h('div',{class:'stack',style:'min-width:0'},h('div',{class:'row'},h('h2',{class:'grow'},'Reported link ratios'),hl),h('p',{class:'small mute'},'Losses in $000. Each ratio is one year\'s reported losses at the later age over the earlier age.'),tblEl,h('div',{class:'row'},h('span',{class:'label'},'Average'),seg)),
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Unpaid estimate'),bigEl,h('div',{},h('div',{class:'row small'},h('span',{class:'grow'},'Tail factor'),h('b',{class:'num',id:'tail-v'},'1.000')),tailIn)),ultEl))));
+   tailIn.addEventListener('input',()=>{$('#tail-v').textContent=tailSel.toFixed(3)});
+   render()},
+  grade(){const R=compute();const e=R.ibnr/truth-1;const k=j-1;const outUsed=used(k).includes(a);
+   return{checks:[
+    {label:'Unpaid estimate',detail:`Yours $${n0(R.ibnr/1000)}k, the true figure $${n0(truth/1000)}k (${sgn(e)}).`,pts:Math.abs(e)<=.05?40:Math.abs(e)<=.12?20:0,max:40},
+    {label:'Large loss kept out of the factors',detail:outUsed?`${Y0+a}'s ${ageL(k)} ratio of ${lr[a][k].toFixed(3)} went into the ${ageL(k)} average.`:`${Y0+a}'s ${ageL(k)} ratio of ${lr[a][k].toFixed(3)} was not used.`,pts:outUsed?0:30,max:30},
+    {label:'Tail factor',detail:`Yours ${tailSel.toFixed(3)}, the true tail ${tail.toFixed(3)}.`,pts:Math.abs(tailSel-tail)<=.005?15:Math.abs(tailSel-tail)<=.012?8:0,max:15},
+    {label:'Data kept',detail:excl.size<=3?`You left out ${excl.size} ratio${excl.size===1?'':'s'}.`:`You left out ${excl.size} ratios. Each one left out is information thrown away.`,pts:excl.size<=3?15:8,max:15}],
+    notes:[`The large loss: ${Y0+a} had one reported between ${12*j} and ${12*(j+1)} months, lifting its ${ageL(k)} ratio to ${lr[a][k].toFixed(3)} against a true factor of ${f[k].toFixed(3)}.`,`True factors: ${f.map(x=>x.toFixed(3)).join(', ')}, tail ${tail.toFixed(3)}. Your selections: ${R.F.map(x=>x.toFixed(3)).join(', ')}.`,'The true unpaid figure is the latest diagonal developed with the true factors. Each period carries about 1% of random noise, so even perfect selections land a little off.']}}}}});
+
+/* 2. Exam-day sheet — Exam 5, engagement */
+PROJ.push({id:'sheet',icon:'sheet',title:'Rate Indication',exam:'Exam 5',kind:'Engagement',env:'Exam-day sheet',mins:5,
+ pitch:'Write the formulas that turn three years of data into an indicated rate change.',
+ make(ctx){const r=ctx.rng;const Y=[2021,2022,2023];
+  const EP=[8.6e6,9.1e6,9.7e6].map(x=>Math.round(x*(0.95+0.1*r())/1000)*1000);
+  const OLF=[1.082,1.041,1].map((x,i)=>i===2?1:+(x+0.01*(r()-.5)).toFixed(3));
+  const LDF=[1.021,1.074,1.212].map(x=>+(x+0.01*(r()-.5)).toFixed(3));
+  const yrs=[3.5,2.5,1.5];const t=+(0.03+0.005*Math.floor(r()*5)).toFixed(3);const plr=pick(r,[0.68,0.70,0.72]);
+  const L=EP.map((e,i)=>Math.round(e*OLF[i]*(0.52+0.12*r())/LDF[i]/(1+t)**yrs[i]/1000)*1000);
+  const catI=Math.floor(r()*3);const CAT=[0,0,0];CAT[catI]=Math.round(L[catI]*(0.09+0.06*r())/1000)*1000;L[catI]+=CAT[catI];
+  this._memo={from:'Priya Raman, Pricing Manager',to:'Pricing Analyst',subject:'Homeowners indication for the January filing',body:['Please build the indicated rate change from the three accident years on the sheet. Bring premium to current rate level, develop and trend the losses, and compare to the permissible loss ratio.',`Column E holds the ${Y[catI]} hail event. Our catastrophe load is priced separately, so leave those losses out.`]};
+  const COLS='ABCDEFGHI'.split('');const NR=9;
+  const cells={};const set=(ref,raw,fixed=true)=>cells[ref]={raw:String(raw),fixed};
+  ['Accident year','Earned premium','On-level factor','Reported losses','Cat losses','LDF to ultimate','Trend years','On-level premium','Ultimate trended losses'].forEach((x,i)=>set(COLS[i]+1,x));
+  for(let i=0;i<3;i++){const rw=i+2;set('A'+rw,Y[i]);set('B'+rw,EP[i]);set('C'+rw,OLF[i]);set('D'+rw,L[i]);set('E'+rw,CAT[i]);set('F'+rw,LDF[i]);set('G'+rw,yrs[i])}
+  set('A6','Annual loss trend');set('B6',t);set('A7','Permissible loss ratio');set('B7',plr);set('A8','Indicated rate change');
+  const REQ=['H2','H3','H4','I2','I3','I4','B8'];
+  const ALLOWED=['SUM','AVERAGE','PRODUCT','MIN','MAX','ROUND','ABS','SQRT','EXP','LN'];
+  const refRe=/^\$?([A-Za-z]+)\$?(\d+)$/;
+  function value(ref,seen=new Set()){ref=ref.toUpperCase();const c=cells[ref];if(!c||c.raw==='')return 0;const raw=c.raw.trim();
+   if(raw.startsWith('=')){if(seen.has(ref))throw new XErr('#CIRC','The formula refers to itself');seen.add(ref);const v=evalAst(parse(raw.slice(1)),{allowed:ALLOWED,id:x=>{const m=x.match(refRe);if(!m)throw new XErr('#NAME?','"'+x+'" is not a cell or function');const rr=(m[1]+m[2]).toUpperCase();if(!COLS.includes(m[1].toUpperCase())||+m[2]<1||+m[2]>NR)throw new XErr('#REF!',rr+' is off the sheet');return value(rr,new Set(seen))},range:(p,q)=>{const m1=p.match(refRe),m2=q.match(refRe);if(!m1||!m2)throw new XErr('#REF!','Check the range');const c1=COLS.indexOf(m1[1].toUpperCase()),c2=COLS.indexOf(m2[1].toUpperCase());const out=[];for(let cc=Math.min(c1,c2);cc<=Math.max(c1,c2);cc++)for(let rr=Math.min(+m1[2],+m2[2]);rr<=Math.max(+m1[2],+m2[2]);rr++){const v=value(COLS[cc]+rr,new Set(seen));if(typeof v==='number')out.push(v)}return out}});if(!Number.isFinite(v))throw new XErr('#NUM!','The result is not a number');return v}
+   const nv=+raw.replace(/,/g,'');return raw!==''&&!isNaN(nv)?nv:raw}
+  function show(ref){const c0=cells[ref];if(!c0||c0.raw.trim()==='')return{text:''};if(ref[0]==='A'&&!c0.raw.startsWith('='))return{text:c0.raw,txt:isNaN(+c0.raw)};try{const v=value(ref);if(typeof v==='string')return{text:v,txt:true};const a=Math.abs(v);return{text:a>=1000?n0(v):String(+v.toFixed(4))}}catch(e){return{text:e.code||'#ERR',err:e.msg||''}}}
+  const ok=ref=>{try{return typeof value(ref)==='number'&&cells[ref]&&cells[ref].raw.trim()!==''}catch(e){return false}};
+  let selRef='H2',tbl,fin,refEl,errEl,inserting=false;
+  function shift(f,dr){return f.replace(/(\$?)([A-Z]+)(\$?)(\d+)/gi,(m,a1,col,a2,row)=>a2?m:a1+col+(+row+dr))}
+  function commit(){const c=cells[selRef];if(c&&c.fixed)return;cells[selRef]={raw:fin.value,fixed:false};render()}
+  function select(ref){selRef=ref;const c=cells[ref];fin.value=c?c.raw:'';fin.readOnly=!!(c&&c.fixed);refEl.textContent=ref;render()}
+  function render(){const rows=[h('tr',{},h('th',{}),COLS.map(c=>h('th',{},c)))];
+   for(let rw=1;rw<=NR;rw++){rows.push(h('tr',{},h('th',{},String(rw)),COLS.map(c=>{const ref=c+rw;const s=show(ref);const cell=cells[ref];const req=REQ.includes(ref);
+     return h('td',{class:[s.txt?'txt':'',cell&&cell.fixed?'fixed':'',req?'req':'',req&&ok(ref)?'done':'',s.err?'err':'',cell&&cell.raw.startsWith('=')?'fx':'',ref===selRef?'sel':''].join(' '),title:s.err||'','data-ref':ref,onmousedown:e=>{if(inserting)e.preventDefault()},onpointerdown:e=>{inserting=false;if(document.activeElement===fin&&fin.value.startsWith('=')&&/[=+\-*/^(,:]$/.test(fin.value.slice(0,fin.selectionStart))&&ref!==selRef){e.preventDefault();inserting=true;const p=fin.selectionStart;fin.value=fin.value.slice(0,p)+ref+fin.value.slice(p);fin.setSelectionRange(p+ref.length,p+ref.length)}},onclick:()=>{if(inserting){inserting=false;fin.focus();return}if(document.activeElement===fin)commit();select(ref)}},s.text)}))) }
+   tbl.replaceChildren(h('table',{class:'sheet'},h('tbody',{},rows)));
+   const s=show(selRef);errEl.textContent=s.err?s.text+': '+s.err:'';
+   const done=REQ.filter(ok).length;ctx.status(`${done} of ${REQ.length} answer cells filled`,ok('B8'))}
+  function fillDown(){const c=cells[selRef];if(!c||!c.raw.startsWith('='))return toast('Select a cell with a formula first');const m=selRef.match(/([A-Z]+)(\d+)/);let rw=+m[2];if(rw<2||rw>3)return toast('Fill down works from row 2 or 3');for(let k=rw+1;k<=4;k++)cells[m[1]+k]={raw:shift(c.raw,k-rw),fixed:false};strike(NOTE.E4,0,.06);render()}
+  return{mount(el){refEl=h('div',{class:'ref'},'H2');fin=h('input',{type:'text',id:'fx-in','aria-label':'Formula',placeholder:'Type =B2*C2 and press Enter',autocomplete:'off',spellcheck:'false',onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();commit();const m=selRef.match(/([A-Z]+)(\d+)/);if(+m[2]<NR)select(m[1]+(+m[2]+1));fin.focus()}else if(e.key==='Escape'){select(selRef)}},oninput:()=>{}});
+   tbl=h('div',{class:'tw'});errEl=h('p',{class:'small bad',style:'min-height:20px'});
+   document.addEventListener('keydown',this._k=e=>{if(document.activeElement===fin||e.metaKey||e.ctrlKey||!$('.sheet'))return;if(document.querySelector('.overlay'))return;const m=selRef.match(/([A-Z]+)(\d+)/);let ci=COLS.indexOf(m[1]),rw=+m[2];
+    if(e.key.startsWith('Arrow')){e.preventDefault();if(e.key==='ArrowUp')rw=Math.max(1,rw-1);if(e.key==='ArrowDown')rw=Math.min(NR,rw+1);if(e.key==='ArrowLeft')ci=Math.max(0,ci-1);if(e.key==='ArrowRight')ci=Math.min(COLS.length-1,ci+1);select(COLS[ci]+rw)}
+    else if(e.key.length===1&&!(cells[selRef]&&cells[selRef].fixed)){e.preventDefault();fin.value=e.key;fin.focus()}});
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{style:'min-width:0'},h('div',{class:'fbar'},refEl,fin,h('button',{class:'btn sm',onclick:fillDown},'Fill down')),errEl,tbl),
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'Exam-day rules'),h('p',{class:'small'},'Only these functions work on this sheet:'),h('p',{class:'mono small'},ALLOWED.join(', ')),h('p',{class:'small mute'},'Anything else shows #NAME?. While a formula is being typed, tap a cell to put its address in.')),
+     h('div',{class:'hint'},'The dashed cells are the answer. Write row 2, then use Fill down. Use $B$6 for a cell every row shares.')))));
+   select('H2')},
+  destroy(){document.removeEventListener('keydown',this._k)},
+  grade(){const get=ref=>{try{const v=value(ref);return typeof v==='number'?v:NaN}catch(e){return NaN}};const close=(x,y,tol=1e-6)=>Math.abs(x-y)<=tol*Math.max(1,Math.abs(y));
+   const O=EP.map((e,i)=>e*OLF[i]);const U=L.map((l,i)=>(l-CAT[i])*LDF[i]*(1+t)**yrs[i]);const Uc=L.map((l,i)=>l*LDF[i]*(1+t)**yrs[i]);
+   const ind=U.reduce((s,x)=>s+x,0)/O.reduce((s,x)=>s+x,0)/plr-1;const indC=Uc.reduce((s,x)=>s+x,0)/O.reduce((s,x)=>s+x,0)/plr-1;
+   const hOk=[0,1,2].filter(i=>close(get('H'+(i+2)),O[i])).length;const iOk=[0,1,2].filter(i=>close(get('I'+(i+2)),U[i])).length;
+   const catIn=close(get('I'+(catI+2)),Uc[catI]);const catOut=close(get('I'+(catI+2)),U[catI]);const b8=get('B8');
+   return{checks:[
+    {label:'On-level premium',detail:`${hOk} of 3 rows right.`,pts:hOk*5,max:15},
+    {label:'Ultimate trended losses',detail:`${iOk} of 3 rows right.`,pts:iOk*5,max:15},
+    {label:'Hail event left out',detail:catOut?`${Y[catI]}'s cat losses were taken out before developing.`:catIn?`${Y[catI]} still includes $${n0(CAT[catI])} of cat losses.`:`${Y[catI]}'s losses don't match either way.`,pts:catOut?20:0,max:20},
+    {label:'Indicated rate change',detail:isNaN(b8)?'No number in B8.':`Yours ${sgn(b8)}, the true figure ${sgn(ind)}.`,pts:Math.abs(b8-ind)<5e-5?50:Math.abs(b8-ind)<0.01?25:0,max:50}],
+    notes:[`On-level premium is earned premium × the on-level factor. Ultimate trended losses are (reported − cat) × LDF × (1 + ${t})^years.`,`Indicated change = Σ ultimate trended losses ÷ Σ on-level premium ÷ ${plr} − 1 = ${sgn(ind)}. With the hail event left in it would be ${sgn(indC)}.`,'One formula in row 2 with $B$6 for the trend, then Fill down, is the fast way. On the real exam the same habit saves minutes.']}}}}});
+Object.defineProperty(PROJ[1],'memo',{get(){return this._memo||{from:'Priya Raman, Pricing Manager',to:'Pricing Analyst',subject:'Homeowners indication',body:['Build the indicated rate change from the sheet.']}}});
+
+/* 3. Notebook — Exam 5, memo */
+PROJ.push({id:'notebook',icon:'notebook',title:'Committee Memo',exam:'Exam 5',kind:'Memo',env:'Notebook',mins:3,
+ pitch:'Fix a colleague\'s memo so every number in it comes from the calculation.',
+ memo:{from:'Marcus Lee, Pricing Committee',to:'Pricing Analyst',subject:'Pure premium memo for Thursday',body:['Sam started the memo before going on leave. The numbers in it are from last year\'s data. Please finish the calculations on this year\'s data and correct the memo before Thursday.','Keep it to 60 words. The committee reads the first paragraph and nothing else.']},
+ how:['Finish the calculation lines: severity and pure premium.','In the memo, write {name} to put a calculated value in. Typed numbers show in amber, or red if they match nothing.','Keep it under 60 words, then submit.'],
+ make(ctx){const r=ctx.rng;const E=Math.round(10000+5000*r());const C=Math.round(E*(0.055+0.03*r()));const sev=4200+1800*r();const Lo=Math.round(C*sev/100)*100;
+  let lines=[`exposures = ${E}`,`claims = ${C}`,`losses = ${Lo}`,'frequency = claims / exposures','severity = ','pure_premium = '];
+  let prose='Over the year we had {claims} claims on {exposures} exposures, a frequency of {frequency}. Severity averaged $4,620 per claim, so the pure premium is $312 per exposure.';
+  let calcEl,outEl,wordsEl;
+  const fmtV=v=>{const a=Math.abs(v);return a>=1000?n0(v):a>=1?nd(v,2):String(+v.toFixed(4))};
+  function run(){const env={};const outs=lines.map(l=>{const m=l.match(/^\s*([A-Za-z_]\w*)\s*=\s*(.*)$/);if(!m)return l.trim()?{err:'Write it as name = calculation'}:{};if(!m[2].trim())return{name:m[1],empty:true};try{const v=evalAst(parse(m[2].replace(/(\d),(\d)/g,'$1$2')),{id:x=>{if(x in env)return env[x];throw new XErr('#NAME?',x+' is not defined above')}});env[m[1]]=v;return{name:m[1],v}}catch(e){return{name:m[1],err:e.msg||'Check the calculation'}}});return{env,outs}}
+  function analyze(env){const parts=[];const typed=[];let words=0;const re=/\{(\w+)\}|\$?\d[\d,]*(?:\.\d+)?/g;let last=0,m;
+   while((m=re.exec(prose))){parts.push({t:'text',s:prose.slice(last,m.index)});if(m[1]){parts.push(m[1] in env?{t:'link',name:m[1],s:fmtV(env[m[1]])}:{t:'miss',s:'{'+m[1]+'}'})}else{const x=+m[0].replace(/[$,]/g,'');const match=Object.values(env).some(v=>Math.abs(v-x)<=Math.max(0.005*Math.abs(v),0.0001));const p={t:'typed',s:m[0],ok:match};parts.push(p);typed.push(p)}last=re.lastIndex}
+   parts.push({t:'text',s:prose.slice(last)});const text=parts.map(p=>p.s).join('');words=(text.trim().match(/\S+/g)||[]).length;return{parts,typed,words}}
+  function render(){const{env,outs}=run();
+   calcEl.replaceChildren(...lines.map((l,i)=>h('div',{class:'calcline'},h('input',{type:'text',value:l,id:'nb-'+i,'aria-label':'Calculation line '+(i+1),spellcheck:'false',autocomplete:'off',oninput:e=>{lines[i]=e.target.value;refresh()}}),h('div',{class:'out'+(outs[i].v!=null?' v':''),title:outs[i].err||''},outs[i].err?'⚠ '+outs[i].err:outs[i].v!=null?fmtV(outs[i].v):outs[i].empty?'…':''))));
+   paintProse(env)}
+  function refresh(){const{env,outs}=run();[...calcEl.children].forEach((row,i)=>{const o=row.lastChild;o.className='out'+(outs[i].v!=null?' v':'');o.title=outs[i].err||'';o.textContent=outs[i].err?'⚠ '+outs[i].err:outs[i].v!=null?fmtV(outs[i].v):outs[i].empty?'…':''});paintProse(env)}
+  function paintProse(env){const A=analyze(env);outEl.replaceChildren(...A.parts.map(p=>p.t==='text'?p.s:p.t==='link'?h('span',{class:'linked',title:'{'+p.name+'}'},p.s):p.t==='miss'?h('span',{class:'missing',title:'Not defined in the calculation'},p.s):h('span',{class:'typed'+(p.ok?'':' wrong'),title:p.ok?'Typed by hand. It matches a value today, but won\'t follow the data.':'Typed by hand and matches nothing in the calculation'},p.s)));
+   wordsEl.textContent=`${A.words} / 60 words`;wordsEl.className='small '+(A.words>60?'bad':'mute');
+   const wrong=A.typed.filter(p=>!p.ok).length;ctx.status(wrong?`${wrong} typed number${wrong===1?'':'s'} match nothing`:`${A.words} words`,true)}
+  return{mount(el){calcEl=h('div');outEl=h('div',{class:'prose-out'});wordsEl=h('span',{class:'small mute'});
+   const ta=h('textarea',{rows:'5',id:'nb-prose','aria-label':'Memo text',oninput:e=>{prose=e.target.value;paintProse(run().env)}});ta.value=prose;
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},
+    h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'Calculation'),h('span',{class:'small mute'},'name = calculation')),calcEl),
+    h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'Memo'),wordsEl),h('div',{style:'padding:12px'},ta)),
+    h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'What the committee reads')),outEl)),
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'Linked or typed'),h('p',{class:'small'},h('span',{class:'linked'},'Underlined'),' values come from the calculation and follow the data.'),h('p',{class:'small'},h('span',{class:'typed'},'Amber'),' numbers were typed by hand. ',h('span',{class:'typed wrong'},'Red'),' ones match nothing.')),h('div',{class:'hint'},'Severity is losses per claim. Pure premium is losses per exposure.')))));
+   render()},
+  grade(){const{env}=run();const A=analyze(env);const sv=Lo/C,pp=Lo/E;const close=(x,y)=>x!=null&&Math.abs(x-y)<=1e-6*Math.abs(y);
+   const links=new Set(A.parts.filter(p=>p.t==='link').map(p=>p.name));const wrong=A.typed.filter(p=>!p.ok);
+   const sevLinked=[...links].some(nm=>close(env[nm],sv)),ppLinked=[...links].some(nm=>close(env[nm],pp));
+   return{checks:[
+    {label:'Severity calculated',detail:close(env.severity,sv)?`$${nd(sv,2)} per claim.`:`Should be losses ÷ claims = $${nd(sv,2)}.`,pts:close(env.severity,sv)?20:0,max:20},
+    {label:'Pure premium calculated',detail:close(env.pure_premium,pp)?`$${nd(pp,2)} per exposure.`:`Should be losses ÷ exposures = $${nd(pp,2)}.`,pts:close(env.pure_premium,pp)?20:0,max:20},
+    {label:'Memo linked to the calculation',detail:`Severity ${sevLinked?'linked':'not linked'}, pure premium ${ppLinked?'linked':'not linked'}.`,pts:(sevLinked?15:0)+(ppLinked?15:0),max:30},
+    {label:'No stale numbers',detail:wrong.length?`Still in the memo: ${wrong.map(p=>p.s).join(', ')}.`:'Every typed number matches the calculation.',pts:wrong.length?0:20,max:20},
+    {label:'Under 60 words',detail:`${A.words} words.`,pts:A.words<=60?10:0,max:10}],
+    notes:['Sam\'s draft had $4,620 and $312 typed in from last year. Both were wrong for this year\'s data.',`This year: frequency ${(C/E).toFixed(4)}, severity $${nd(sv,2)}, pure premium $${nd(pp,2)}. Pure premium is frequency × severity, which is a quick way to check the memo.`,'In a notebook the report and the calculation are one document, so a number in the text can\'t drift away from the number the code made.']}}}}});
+
+/* 4. Tools canvas — Exam 5, engagement */
+PROJ.push({id:'tools',icon:'tools',title:'Chain the Calculators',exam:'Exam 5',kind:'Engagement',env:'Tools canvas',mins:3,
+ pitch:'Put the right calculators in order, set their judgments, and reach an indication.',
+ memo:{from:'Priya Raman, Pricing Manager',to:'Pricing Analyst',subject:'Quick indication for the renters program',body:['I need a quick indication for renters. We have the latest year\'s losses and premium, a selected development factor, and five years of pure premium for the trend.','Build it from the calculators. Some of the ones on the shelf don\'t belong in this job.']},
+ how:['Tap a calculator on the shelf to add it as the next step.','Each step needs what an earlier step gives. Reorder steps with the arrows.','Set the trend and the permissible loss ratio from the data, then submit.'],
+ make(ctx){const r=ctx.rng;const L=Math.round((5.6+1.2*r())*1e6/1000)*1000;const P=Math.round((8.6+1.2*r())*1e6/1000)*1000;const LDF=+(1.08+0.08*r()).toFixed(3);const OLF=+(1.03+0.05*r()).toFixed(3);
+  const tr=0.025+0.03*r();const pts=[0,1,2,3,4].map(i=>310*(1+tr)**i*(1+0.015*normal(r)));const xs=[0,1,2,3,4];const ys=pts.map(Math.log);const mx=2,my=ys.reduce((s,y)=>s+y,0)/5;const slope=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0)/xs.reduce((s,x)=>s+(x-mx)**2,0);const fit=Math.exp(slope)-1;
+  const V=0.25,Q=pick(r,[0.04,0.05,0.06]);const PLR=+(1-V-Q).toFixed(2);const per=2.5;
+  const TOOLS=[
+   {id:'dev',name:'Develop to ultimate',needs:['Losses'],gives:'Ultimate losses',calc:s=>s['Losses']*LDF,info:`× ${LDF} (selected)`},
+   {id:'trend',name:'Trend losses',needs:['Ultimate losses'],gives:'Trended losses',judge:{type:'slider',key:'trend',label:'Annual trend',min:0,max:0.08,step:0.001,init:0.05,fmt:v=>pc(v)},calc:(s,j)=>s['Ultimate losses']*(1+j.trend)**per,info:`over ${per} years`},
+   {id:'olf',name:'On-level premium',needs:['Premium'],gives:'On-level premium',calc:s=>s['Premium']*OLF,info:`× ${OLF}`},
+   {id:'lr',name:'Loss ratio',needs:['Trended losses','On-level premium'],gives:'Loss ratio',calc:s=>s['Trended losses']/s['On-level premium']},
+   {id:'ind',name:'Indicated change',needs:['Loss ratio'],gives:'Indicated change',judge:{type:'choice',key:'plr',label:'Permissible loss ratio',opts:[0.65,0.68,0.69,0.70,0.71,0.72,0.75],init:0.75,fmt:v=>v.toFixed(2)},calc:(s,j)=>s['Loss ratio']/j.plr-1},
+   {id:'cc',name:'Cape Cod',needs:['Triangle'],gives:'Ultimate losses',decoy:true,calc:()=>0},
+   {id:'pv',name:'Present value',needs:['Payment pattern'],gives:'Present value',decoy:true,calc:()=>0},
+   {id:'cred',name:'Credibility weight',needs:['Complement'],gives:'Credibility-weighted loss ratio',decoy:true,calc:()=>0}];
+  const tray=shuffle(r,TOOLS);let chain=[];const J={};
+  const fmtK=(k,v)=>k==='Loss ratio'?pc(v):k==='Indicated change'?sgn(v):'$'+n0(v);
+  function runChain(){const s={'Losses':L,'Premium':P};const res=chain.map(id=>{const t=TOOLS.find(x=>x.id===id);const lack=t.needs.filter(k=>!(k in s));if(lack.length)return{t,lack};const v=t.calc(s,J);s[t.gives]=v;return{t,lack:[],v}});return{s,res}}
+  let chainEl,stateEl,trayEl;
+  function render(){const{s,res}=runChain();
+   trayEl.replaceChildren(...tray.map(t=>{const inChain=chain.includes(t.id);return h('button',{class:'chip',disabled:inChain,style:inChain?'opacity:.35':'',onclick:()=>{chain.push(t.id);if(t.judge&&!(t.judge.key in J))J[t.judge.key]=t.judge.init;strike(NOTE.C5,0,.06);render()}},'+ ',t.name)}));
+   chainEl.replaceChildren(...(chain.length?[]:[h('div',{class:'hint'},'Your steps go here. Start with what the data gives you: Losses and Premium.')]),...res.flatMap((x,i)=>{const t=x.t;const card=h('div',{class:'step'+(x.lack.length?' bad':'')},
+     h('div',{class:'row'},h('b',{class:'grow'},`${i+1}. ${t.name}`),h('button',{class:'btn sm','aria-label':'Move up',disabled:i===0,onclick:()=>{[chain[i-1],chain[i]]=[chain[i],chain[i-1]];render()}},'↑'),h('button',{class:'btn sm','aria-label':'Move down',disabled:i===chain.length-1,onclick:()=>{[chain[i+1],chain[i]]=[chain[i],chain[i+1]];render()}},'↓'),h('button',{class:'btn sm','aria-label':'Remove',onclick:()=>{chain.splice(i,1);render()}},'✕')),
+     h('div',{class:'row',style:'gap:6px'},t.needs.map(k=>h('span',{class:'need '+(x.lack.includes(k)?'lack':'have')},(x.lack.includes(k)?'needs ':'✓ ')+k)),t.info?h('span',{class:'small mute'},t.info):null),
+     t.judge?judgeCtl(t.judge):null,
+     h('div',{class:'small'},x.lack.length?h('span',{class:'bad'},'Waiting for an earlier step'):[h('span',{class:'mute'},'Gives '+t.gives+': '),h('b',{class:'num'},fmtK(t.gives,x.v))]));
+    return i?[h('div',{class:'link'}),card]:[card]}));
+   stateEl.replaceChildren(...Object.entries(s).map(([k,v])=>h('div',{class:'kv'},h('span',{},k),h('b',{},fmtK(k,v)))));
+   const done='Indicated change' in s;ctx.status(done?'Indicated change '+sgn(s['Indicated change']):`${chain.length} step${chain.length===1?'':'s'}`,done)}
+  function judgeCtl(j){if(j.type==='slider'){const out=h('b',{class:'num'},j.fmt(J[j.key]));return h('div',{},h('div',{class:'row small'},h('span',{class:'grow'},j.label),out),h('input',{type:'range',min:j.min,max:j.max,step:j.step,value:J[j.key],'aria-label':j.label,oninput:e=>{J[j.key]=+e.target.value;out.textContent=j.fmt(J[j.key]);softRender()}}))}
+   const sel=h('select',{'aria-label':j.label,onchange:e=>{J[j.key]=+e.target.value;render()}},j.opts.map(o=>h('option',{value:o,selected:o===J[j.key]},j.fmt(o))));return h('div',{class:'row small'},h('span',{class:'grow'},j.label),sel)}
+  let raf=0;function softRender(){const{s,res}=runChain();[...chainEl.querySelectorAll('.step')].forEach((card,i)=>{const x=res[i];const out=card.lastChild;if(!x.lack.length)out.replaceChildren(h('span',{class:'mute'},'Gives '+x.t.gives+': '),h('b',{class:'num'},fmtK(x.t.gives,x.v)))});stateEl.replaceChildren(...Object.entries(s).map(([k,v])=>h('div',{class:'kv'},h('span',{},k),h('b',{},fmtK(k,v)))));if('Indicated change' in s)ctx.status('Indicated change '+sgn(s['Indicated change']),true)}
+  function spark(){const W=240,H=70,mn=Math.min(...pts),mxv=Math.max(...pts);const X=i=>10+i*(W-20)/4,Yp=v=>H-10-(v-mn)/(mxv-mn||1)*(H-24);const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.width='100%';s.innerHTML=`<polyline fill="none" stroke="var(--fg)" stroke-width="2" points="${pts.map((v,i)=>X(i)+','+Yp(v)).join(' ')}"/>`+pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Yp(v)}" r="3.5" fill="var(--fg)"/><text x="${X(i)}" y="${H-1}" font-size="10" text-anchor="middle" fill="var(--mute)">${2019+i}</text>`).join('');return s}
+  return{mount(el){chainEl=h('div',{class:'chain'});stateEl=h('div',{class:'statebox'});trayEl=h('div',{class:'tray'});
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('h2',{},'The shelf'),trayEl,h('h2',{style:'margin-top:8px'},'Your steps'),chainEl),
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Data'),h('div',{class:'statebox'},h('div',{class:'kv'},h('span',{},'Pure premium, 2019–2023'),h('span',{class:'small mute'},'per exposure')),spark(),h('div',{class:'kv'},h('span',{},'Variable expense'),h('b',{},pc(V,0))),h('div',{class:'kv'},h('span',{},'Profit provision'),h('b',{},pc(Q,0))))),
+     h('div',{class:'card stack'},h('span',{class:'label'},'What the steps have made'),stateEl)))));render()},
+  grade(){const{s}=runChain();const ind=s['Indicated change'];const truth=L*LDF*(1+fit)**per/(P*OLF)/PLR-1;const decoys=chain.filter(id=>TOOLS.find(t=>t.id===id).decoy).length;
+   return{checks:[
+    {label:'Indicated change',detail:ind==null?'The chain never reached it.':`Yours ${sgn(ind)}, the true figure ${sgn(truth)}.`,pts:ind==null?0:Math.abs(ind-truth)<=.005?40:Math.abs(ind-truth)<=.02?20:0,max:40},
+    {label:'Trend from the data',detail:`Yours ${pc(J.trend??0)}, the fitted exponential trend ${pc(fit)}.`,pts:Math.abs((J.trend??-1)-fit)<=.0025?15:Math.abs((J.trend??-1)-fit)<=.007?8:0,max:15},
+    {label:'Permissible loss ratio',detail:`Yours ${(J.plr??0).toFixed(2)}. 1 − ${pc(V,0)} expense − ${pc(Q,0)} profit = ${PLR.toFixed(2)}.`,pts:Math.abs((J.plr??0)-PLR)<1e-9?15:0,max:15},
+    {label:'Only the calculators the job needs',detail:decoys?`${decoys} step${decoys===1?'':'s'} that don't belong: ${chain.filter(id=>TOOLS.find(t=>t.id===id).decoy).map(id=>TOOLS.find(t=>t.id===id).name).join(', ')}.`:'No extra steps.',pts:decoys?0:15,max:15},
+    {label:'Every step had what it needed',detail:chain.every((id,i)=>runChain().res[i].lack.length===0)?'Each step\'s inputs came from earlier steps.':'At least one step was waiting for an input.',pts:chain.length&&runChain().res.every(x=>!x.lack.length)?15:0,max:15}],
+    notes:[`The chain: Develop to ultimate → Trend losses → On-level premium → Loss ratio → Indicated change. On-level premium can come anywhere before Loss ratio.`,`The five pure premiums fit an exponential trend of ${pc(fit)} a year. Cape Cod needs a triangle, present value a payment pattern, and credibility a complement; none was in this job.`,'In the app, each of these is a real calculator, and the Workflows board chains them the same way.']}}}}});
+
+/* 5. Audit — Exam FM */
+PROJ.push({id:'audit',icon:'audit',title:'Loan Schedule Audit',exam:'Exam FM',kind:'Audit',env:'Spreadsheet audit',mins:4,
+ pitch:'A colleague\'s amortization schedule has three planted errors. Find where each one starts.',
+ make(ctx){const r=ctx.rng;const Lo=150000+5000*Math.floor(r()*30);const i=+(0.04+0.0025*Math.floor(r()*10)).toFixed(4);const n=10;const P=Math.round(Lo*i/(1-(1+i)**-n)*100)/100;
+  this._memo={from:'Jordan Okafor, Treasury',to:'Analyst',subject:'Please check before it goes to the lender',body:[`Here is the schedule for the $${n0(Lo)} loan at ${pc(i,2)} a year, ten annual payments of $${nd(P,2)}. I built it fast and I'm sure something is off.`,'Mark the cell where each mistake starts. Later rows will be wrong because of it, but only flag the first wrong cell.']};
+  const types=shuffle(r,['rate','sign','carry','typo']).slice(0,3);const rowsE=shuffle(r,[1,2,3,4,5,6,7,8,9]).slice(0,3);const E={};types.forEach((t,k)=>E[rowsE[k]]=t);
+  const COL={carry:'beg',typo:'pay',rate:'int',sign:'prin'};
+  const typoOf=x=>{const s=Math.floor(x).toString();for(let k=0;k<20;k++){const p=Math.floor(r()*(s.length-1));if(s[p]!==s[p+1]){const t=s.slice(0,p)+s[p+1]+s[p]+s.slice(p+2);return +t+(x-Math.floor(x))}}return x+90};
+  const rows=[];let prevEnd=Lo,prevBeg=Lo,prevInt=0;const right=[];
+  for(let k=0;k<n;k++){let b=k===0?Lo:prevEnd;if(E[k]==='carry')b=prevBeg;let pay=P;if(E[k]==='typo')pay=typoOf(P);let it=b*i;if(E[k]==='rate')it=b*(i+0.01);let pr=pay-it;if(E[k]==='sign')pr=pay-prevInt;const en=b-pr;
+   right[k]={beg:k===0?Lo:prevEnd,pay:P,int:(k===0?Lo:prevEnd)*i,prin:P-(k===0?Lo:prevEnd)*i};
+   rows.push({beg:b,pay,int:it,prin:pr,end:en});prevEnd=en;prevBeg=b;prevInt=it}
+  const flags=new Set();const MAXF=5;let tbl,scr,scrOut;
+  function render(){tbl.replaceChildren(h('table',{class:'audit'},h('thead',{},h('tr',{},h('th',{},'Year'),['Beginning balance','Payment','Interest','Principal','Ending balance'].map(x=>h('th',{},x)))),h('tbody',{},rows.map((rw,k)=>h('tr',{},h('td',{class:'c0'},String(k+1)),['beg','pay','int','prin','end'].map(col=>{const key=k+'-'+col;const on=flags.has(key);return h('td',{class:'num'+(on?' flag':''),tabindex:0,role:'button','aria-pressed':String(on),onclick:()=>{if(on)flags.delete(key);else{if(flags.size>=MAXF)return toast('Five flags at most. Remove one first.');flags.add(key);strike(NOTE.A4,0,.05)}render()},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}}},nd(rw[col],2))}))))));
+   ctx.status(`${flags.size} of ${MAXF} flags used`,flags.size>0)}
+  return{mount(el){tbl=h('div',{class:'tw'});scrOut=h('b',{class:'num'},'');scr=h('input',{type:'text',id:'aud-scr',placeholder:'e.g. 152000*0.05',autocomplete:'off','aria-label':'Scratch calculation',oninput:e=>{scrOut.textContent=scratchEval(e.target.value)},style:'flex:1;font-family:var(--mono)'});
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('h2',{},'The schedule'),h('p',{class:'small mute'},'Tap a cell to flag it. Tap again to clear.'),tbl),
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'How each row should work'),h('div',{class:'legend'},h('div',{},h('code',{},'Interest'),' = Beginning × ',pc(i,2)),h('div',{},h('code',{},'Principal'),' = Payment − Interest'),h('div',{},h('code',{},'Ending'),' = Beginning − Principal'),h('div',{},h('code',{},'Next beginning'),' = this Ending'),h('div',{},h('code',{},'Payment'),' = ',nd(P,2),' every year'))),
+     h('div',{class:'card stack'},h('span',{class:'label'},'Scratch'),h('div',{class:'row'},scr,scrOut))))));render()},
+  grade(){const checks=[];let falseF=0;const found=new Set();
+   for(const k of rowsE){const col=COL[E[k]];const key=k+'-'+col;const label={rate:'Interest at the wrong rate',sign:'Principal used last year\'s interest',carry:'Beginning balance copied from the row above',typo:'Payment typed with two digits swapped'}[E[k]];
+    if(flags.has(key)){checks.push({label,detail:`Year ${k+1}: found.`,pts:25,max:25});found.add(key)}
+    else if([...flags].some(f=>f.startsWith(k+'-'))){checks.push({label,detail:`Year ${k+1}: right row, wrong cell. It starts in ${({beg:'Beginning balance',pay:'Payment',int:'Interest',prin:'Principal'})[col]}.`,pts:10,max:25});[...flags].filter(f=>f.startsWith(k+'-')).forEach(f=>found.add(f))}
+    else checks.push({label,detail:`Year ${k+1}: missed.`,pts:0,max:25})}
+   for(const f of flags)if(!found.has(f))falseF++;
+   checks.push({label:'No false alarms',detail:falseF?`${falseF} flag${falseF===1?'':'s'} on cells that were only carrying an earlier mistake, or were right.`:'Every flag was on a real error.',pts:Math.max(0,25-10*falseF),max:25});
+   return{checks,notes:rowsE.slice().sort((x,y)=>x-y).map(k=>{const col=COL[E[k]];return `Year ${k+1}, ${({beg:'Beginning balance',pay:'Payment',int:'Interest',prin:'Principal'})[col]}: ${({rate:`interest at ${pc(i+0.01,2)} instead of ${pc(i,2)}`,sign:'principal took last year\'s interest instead of this year\'s',carry:'the beginning balance repeats the row above instead of last year\'s ending',typo:'two digits of the payment are swapped'})[E[k]]}. The sheet shows ${nd(rows[k][col],2)}.`}).concat(['Each mistake carries into every row after it, which is why only the first wrong cell counts as the error.'])}}}}});
+Object.defineProperty(PROJ[4],'memo',{get(){return this._memo||{from:'Jordan Okafor, Treasury',to:'Analyst',subject:'Please check before it goes to the lender',body:['Check this loan schedule.']}}});
+PROJ[4].how=['Check each row against the rules on the right. The scratch box does arithmetic.','Flag the first wrong cell of each mistake. Later rows inherit it, so don\'t flag those.','You have five flags. Submit when you\'ve found three.'];
+PROJ[1].how=['Select a dashed cell and type a formula starting with =, then press Enter.','Fill down copies row 2\'s formula to rows 3 and 4. $B$6 stays put.','Write the indicated change in B8 and submit.'];
+
+/* 6. Inbox — Exam 5, engagement under a clock */
+PROJ.push({id:'inbox',icon:'inbox',title:'Rate Review Week',exam:'Exam 5',kind:'Engagement',env:'Inbox',mins:2,
+ pitch:'Seven days compressed into about a minute. Messages arrive; decide what each deserves.',
+ memo:{from:'Dana Whitfield, VP Pricing',to:'Pricing Analyst',subject:'Personal auto rate review: you have a week',body:['The rate review is yours this week. You have 20 working hours, and the analysis itself needs at least 12 of them.','People will write to you. Some of it matters; some of it is somebody else\'s project. Spend your hours on what the review needs.']},
+ how:['The week runs on its own. Messages arrive in the inbox on the left.','Open one and choose a reply. Each reply costs hours and can\'t be changed.','Skip ahead with Next message. Submit when the week is done.'],
+ make(ctx){const r=ctx.rng;const DAY=8500,END=7*DAY;
+  const POOL=[
+   {id:'scope',crit:true,from:'Dana Whitfield',role:'VP Pricing',subject:'Committee wants territory too',body:'The Pricing Committee asked whether territory relativities should be part of this review. Can you fold that in? Delivery can move one day.',opts:[{l:'Take it on and confirm the new date',c:3,v:'best'},{l:'Say it\'s out of scope',c:0.5,v:'bad'},{l:'Ask to discuss next month',c:0.5,v:'ok'}],why:'The memo\'s owner changed the scope and moved the date. That is the job now.'},
+   {id:'mkt',from:'Lena Ortiz',role:'Marketing',subject:'Which ad channel brings the best drivers?',body:'Since you\'re in the data anyway, could you tell us which advertising channel brings in the lowest-risk customers? Would love it by Friday.',opts:[{l:'Do the analysis',c:4,v:'bad'},{l:'Decline politely and suggest a separate request',c:0.5,v:'best'},{l:'Send a rough guess',c:1,v:'bad'}],why:'Interesting, and someone else\'s project. Four hours here comes out of the analysis.'},
+   {id:'cat',crit:true,from:'Raj Patel',role:'Claims',subject:'Heads up on 2024 hail',body:'FYI: the May 2024 hail event is coded CAT-24 in the claims extract. About $2.1M of it is in your accident year 2024.',opts:[{l:'Thank them and exclude the cat losses',c:1,v:'best'},{l:'Note it for next year',c:0,v:'bad'},{l:'Ask for a full claims re-extract',c:3,v:'ok'}],why:'Catastrophe losses in the base distort the indication. One hour to exclude them is the most valuable hour of the week.'},
+   {id:'it',from:'Ming Zhao',role:'IT Data',subject:'Fresh data tomorrow?',body:'We can refresh your extract with last week\'s transactions tomorrow morning. Want it?',opts:[{l:'Yes, refresh it',c:3,v:'bad'},{l:'No thanks, stay on the as-of date',c:0.5,v:'best'},{l:'Refresh only claims',c:2,v:'bad'}],why:'A refresh mid-week means redoing work on a moving target. The review uses data as of the valuation date.'},
+   {id:'peer',from:'Sam Becker',role:'Actuary',subject:'Second pair of eyes?',body:'Happy to look over your development factors before you send anything up. I have an hour Thursday.',opts:[{l:'Yes, send the draft Thursday',c:1,v:'best'},{l:'No need',c:0,v:'ok'},{l:'Ask them to redo the factors',c:0.5,v:'bad'}],why:'An hour of peer review is cheap insurance, and reviewers expect it.'},
+   {id:'ceo',crit:true,from:'Dana Whitfield',role:'VP Pricing',subject:'One line for the CEO by day 6',body:'The CEO wants a one-line preview of where the indication is heading. Doesn\'t need to be final.',opts:[{l:'Send a headline with a range',c:0.5,v:'best'},{l:'Wait until it\'s final',c:0,v:'bad'},{l:'Write a two-page preview',c:3,v:'ok'}],why:'A range answers the question and doesn\'t commit to a figure before the analysis is done.'},
+   {id:'uw',from:'Alex Kim',role:'Underwriting',subject:'Can we drop the big loss?',body:'Our 2023 numbers look terrible because of one $1.4M liability claim. Can you just take it out of the data?',opts:[{l:'Remove it',c:0,v:'bad'},{l:'Explain it will be capped and spread, not removed',c:1,v:'best'},{l:'Ignore it',c:0,v:'ok'}],why:'Large losses are capped and their excess spread through a load. Removing one understates the indication.'},
+   {id:'comp',from:'Ruth Allen',role:'Compliance',subject:'Filing date moved',body:'The regulator moved our filing deadline to next quarter. Nothing needed from you, just letting you know.',opts:[{l:'Acknowledge',c:0.2,v:'best'},{l:'Slow the review down',c:0,v:'bad'},{l:'Call to discuss',c:1,v:'ok'}],why:'Good to know; nothing changes this week.'}];
+  const crit=POOL.filter(m=>m.crit),rest=shuffle(r,POOL.filter(m=>!m.crit)).slice(0,3);let msgs=shuffle(r,crit.concat(rest));
+  const ci=msgs.findIndex(m=>m.id==='ceo');if(ci>3){const[m]=msgs.splice(ci,1);msgs.splice(3,0,m)}
+  const slots=[0.35,1.2,2.1,3.3,4.2,5.2];msgs=msgs.map((m,k)=>({...m,at:slots[k]*DAY,read:false,ans:null}));
+  let clock=0,last=0,running=false,timer=0,openId=null,hours=20,ended=false,seen=0;
+  let listEl,viewEl,barEl,hrsEl,dayEl;
+  const arrived=()=>msgs.filter(m=>m.at<=clock);
+  function tick(){const now=performance.now();if(running)clock=Math.min(END,clock+(now-last));const after=arrived();if(after.length>seen){seen=after.length;const m=after[after.length-1];toast('New message from '+m.from);strike(NOTE.E5,0,.06);strike(NOTE.G5,.09,.05);if(!openId||msgs.find(x=>x.id===openId).ans!=null){openId=m.id;m.read=true;renderView()}renderList()}if(clock>=END&&!ended){ended=true;running=false;toast('The week is over');renderList();renderView()}last=now;paintClock()}
+  function paintClock(){barEl.style.width=(clock/END*100)+'%';const d=Math.min(7,Math.floor(clock/DAY)+1);dayEl.textContent=ended?'Week over':'Day '+d+' of 7';hrsEl.textContent=nd(hours,1)+' h left';ctx.timerEl.textContent=ended?'Done':'Day '+d;const un=arrived().filter(m=>!m.ans).length;ctx.status(ended?`Week over · ${un} unanswered`:`${nd(hours,1)} hours left · ${un} waiting`,true)}
+  function renderList(){const a=arrived().slice().reverse();listEl.replaceChildren(...(a.length?a.map(m=>h('button',{class:'msgrow'+(m.read?'':' unread'),'aria-current':String(m.id===openId),onclick:()=>{openId=m.id;m.read=true;renderList();renderView()}},m.read?h('span',{style:'width:8px;flex:none'}):h('span',{class:'newdot'}),h('div',{class:'grow'},h('b',{},m.from),h('div',{class:'small mute',style:'white-space:nowrap;overflow:hidden;text-overflow:ellipsis'},m.subject)),h('span',{class:'when'},m.ans?'✓ Replied':'Day '+(Math.floor(m.at/DAY)+1)))):[h('div',{class:'msgrow mute small'},'Nothing yet. The week has started.')]))}
+  function renderView(){const m=msgs.find(x=>x.id===openId);if(!m){viewEl.replaceChildren(h('div',{class:'hint'},'Open a message to reply.'));return}
+   viewEl.replaceChildren(h('div',{class:'card stack'},h('div',{},h('h2',{},m.subject),h('p',{class:'small mute'},m.from+' · '+m.role)),h('p',{},m.body),h('div',{class:'stack',style:'gap:8px'},m.opts.map((o,k)=>h('button',{class:'reply','aria-pressed':String(m.ans===k),disabled:m.ans!=null||ended,onclick:()=>{m.ans=k;hours=Math.max(0,hours-o.c);strike(NOTE.C5,0,.06);renderList();renderView();paintClock()}},h('span',{},o.l),h('span',{class:'mono small'},o.c?'−'+o.c+' h':'0 h'))))))}
+  function nextMsg(){const nx=msgs.find(m=>m.at>clock);clock=nx?nx.at:END;last=performance.now();tick()}
+  return{ownClock:true,mount(el){listEl=h('div',{class:'card',style:'padding:0;overflow:hidden'});viewEl=h('div');barEl=h('i');hrsEl=h('b',{class:'num'});dayEl=h('b');
+   el.append(h('div',{class:'wrap stack'},h('div',{class:'card stack'},h('div',{class:'row'},dayEl,h('span',{class:'grow'}),hrsEl,h('button',{class:'btn sm',onclick:nextMsg},'Next message ▸▸')),h('div',{class:'clock'},barEl),h('div',{class:'days'},[1,2,3,4,5,6,7].map(d=>h('span',{},'Day '+d)))),h('div',{class:'mail'},listEl,viewEl)));
+   renderList();renderView();paintClock()},
+  start(){running=true;last=performance.now();timer=setInterval(tick,100)},
+  destroy(){clearInterval(timer)},stop(){running=false;clearInterval(timer)},
+  grade(){const checks=msgs.map(m=>{if(m.ans==null)return{label:m.subject,detail:m.crit?'No reply. This one needed one.':'No reply.',pts:m.crit?0:5,max:15};const o=m.opts[m.ans];return{label:m.subject,detail:`You chose: ${o.l}.`,pts:o.v==='best'?15:o.v==='ok'?7:0,max:15}});
+   checks.push({label:'Hours left for the analysis',detail:`${nd(hours,1)} of 20 hours. The analysis needs 12.`,pts:hours>=12?10:hours>=8?5:0,max:10});
+   return{checks,notes:msgs.map(m=>`${m.subject}: ${m.opts.find(o=>o.v==='best').l}. ${m.why}`)}}}}});
+
+/* 7. SQL — PCPA, data step */
+PROJ.push({id:'sql',icon:'sql',title:'Claims Join',exam:'PCPA',kind:'Model build',env:'SQL',mins:4,
+ pitch:'Join claims to policies and find what the data hides before any model is fit.',
+ memo:{from:'Tomás Rivera, Commercial Lines',to:'Analyst',subject:'Before you model BOP frequency',body:['Before anyone fits a model, I need two counts I can trust: how many claims don\'t match a policy at all, and how many distinct claims are on Restaurant policies.','Watch out. The claims extract came from two systems and was stitched together.']},
+ how:['Build a query with the dropdowns. The SQL and its result update as you go.','LEFT JOIN keeps claims with no policy; IS NULL finds them. COUNT DISTINCT counts each claim once.','Type your two answers on the right and submit.'],
+ make(ctx){const r=ctx.rng;const IND=['Restaurant','Retail','Office','Contractor'],ST=['MI','OH','WI','IL'];
+  const pol=[];for(let k=0;k<36;k++)pol.push({policy_id:'P'+(101+k),industry:pick(r,IND),state:pick(r,ST)});
+  const clm=[];let cid=5001;for(let k=0;k<46;k++)clm.push({claim_id:'C'+(cid++),policy_id:pick(r,pol).policy_id,amount:Math.round(Math.exp(8.6+0.8*normal(r)))});
+  const orphans=3+Math.floor(r()*4);for(let k=0;k<orphans;k++)clm.push({claim_id:'C'+(cid++),policy_id:'P'+(140+Math.floor(r()*30)),amount:Math.round(Math.exp(8.6+0.8*normal(r)))});
+  const restPol=pol.filter(p=>p.industry==='Restaurant');const restClaims=clm.filter(c=>restPol.some(p=>p.policy_id===c.policy_id));
+  const dupR=restClaims.length?pick(r,restClaims):null;const dups=[];if(dupR)dups.push({...dupR});const extra=1+Math.floor(r()*3);for(let k=0;k<extra;k++)dups.push({...pick(r,clm.slice(0,46))});
+  dups.forEach(d=>clm.splice(Math.floor(r()*clm.length),0,d));
+  const polMap=Object.fromEntries(pol.map(p=>[p.policy_id,p]));
+  const truthOrph=clm.filter(c=>!polMap[c.policy_id]).length;const truthRest=new Set(clm.filter(c=>polMap[c.policy_id]&&polMap[c.policy_id].industry==='Restaurant').map(c=>c.claim_id)).size;const restStar=clm.filter(c=>polMap[c.policy_id]&&polMap[c.policy_id].industry==='Restaurant').length;
+  const q={from:'claims',join:'none',wc:'',wo:'=',wv:'',group:'',sel:'*'};let a1='',a2='';
+  const colsFor=()=>q.from==='policies'?['p.policy_id','p.industry','p.state']:['c.claim_id','c.policy_id','c.amount'].concat(q.join==='none'?[]:['p.policy_id','p.industry','p.state']);
+  function base(){if(q.from==='policies')return pol.map(p=>({'p.policy_id':p.policy_id,'p.industry':p.industry,'p.state':p.state}));return clm.flatMap(c=>{const row={'c.claim_id':c.claim_id,'c.policy_id':c.policy_id,'c.amount':c.amount};if(q.join==='none')return[row];const p=polMap[c.policy_id];if(!p)return q.join==='left'?[{...row,'p.policy_id':null,'p.industry':null,'p.state':null}]:[];return[{...row,'p.policy_id':p.policy_id,'p.industry':p.industry,'p.state':p.state}]})}
+  function run(){let rows=base();const cols=colsFor();if(!cols.includes(q.wc))q.wc='';if(!cols.includes(q.group))q.group='';
+   if(q.wc){rows=rows.filter(x=>{const v=x[q.wc];if(q.wo==='IS NULL')return v==null;if(q.wo==='IS NOT NULL')return v!=null;if(v==null)return false;const w=q.wc==='c.amount'?+q.wv:q.wv;if(q.wo==='=')return v==w;if(q.wo==='!=')return v!=w;if(q.wo==='>')return v>+q.wv;if(q.wo==='<')return v<+q.wv;return true})}
+   const agg=rs=>q.sel==='COUNT(*)'?rs.length:q.sel==='COUNT(DISTINCT c.claim_id)'?new Set(rs.map(x=>x['c.claim_id'])).size:rs.reduce((s,x)=>s+(x['c.amount']||0),0);
+   if(q.group){const g={};rows.forEach(x=>{const k=String(x[q.group]);(g[k]=g[k]||[]).push(x)});const sel=q.sel==='*'?'COUNT(*)':q.sel;return{head:[q.group,sel],rows:Object.entries(g).map(([k,rs])=>[k==='null'?null:k,q.sel==='*'?rs.length:agg(rs)])}}
+   if(q.sel!=='*')return{head:[q.sel],rows:[[agg(rows)]]};return{head:cols,rows:rows.map(x=>cols.map(c=>x[c]))}}
+  function sqlText(){const sel=q.group?(q.group+', '+(q.sel==='*'?'COUNT(*)':q.sel)):q.sel;let s=`SELECT ${sel}\nFROM ${q.from} ${q.from==='claims'?'c':'p'}`;if(q.from==='claims'&&q.join!=='none')s+=`\n${q.join==='left'?'LEFT JOIN':'JOIN'} policies p ON p.policy_id = c.policy_id`;if(q.wc)s+=`\nWHERE ${q.wc} ${q.wo}${q.wo.startsWith('IS')?'':' '+(q.wc==='c.amount'?q.wv||'0':"'"+q.wv+"'")}`;if(q.group)s+=`\nGROUP BY ${q.group}`;return s+';'}
+  let qbEl,sqlEl,resEl;
+  const S=(id,opts,val,on)=>h('select',{id,'aria-label':id,onchange:e=>on(e.target.value)},opts.map(([v,l])=>h('option',{value:v,selected:v===val},l)));
+  function render(){const cols=colsFor();const vals=q.wc?[...new Set(base().map(x=>x[q.wc]).filter(v=>v!=null))].sort():[];
+   qbEl.replaceChildren(
+    h('div',{class:'line'},h('span',{class:'kw'},'FROM'),h('div',{class:'ctl'},S('from',[['claims','claims'],['policies','policies']],q.from,v=>{q.from=v;if(v==='policies'){q.join='none';if(q.sel!=='COUNT(*)')q.sel='*'}render()}))),
+    q.from==='claims'?h('div',{class:'line'},h('span',{class:'kw'},'JOIN'),h('div',{class:'ctl'},S('join',[['none','No join'],['inner','JOIN policies'],['left','LEFT JOIN policies']],q.join,v=>{q.join=v;render()}),q.join!=='none'?h('span',{class:'small mute',style:'align-self:center'},'on policy_id'):null)):null,
+    h('div',{class:'line'},h('span',{class:'kw'},'WHERE'),h('div',{class:'ctl'},S('where',[['','No filter']].concat(cols.map(c=>[c,c])),q.wc,v=>{q.wc=v;q.wv='';render()}),q.wc?S('op',['=','!=','>','<','IS NULL','IS NOT NULL'].map(o=>[o,o]),q.wo,v=>{q.wo=v;render()}):null,q.wc&&!q.wo.startsWith('IS')?(vals.length<=12&&q.wc!=='c.amount'?S('value',[['','Pick a value']].concat(vals.map(v=>[v,v])),q.wv,v=>{q.wv=v;render()}):h('input',{type:'text',id:'sqlv','aria-label':'Value',value:q.wv,style:'width:110px',onchange:e=>{q.wv=e.target.value;render()}})):null)),
+    h('div',{class:'line'},h('span',{class:'kw'},'GROUP BY'),h('div',{class:'ctl'},S('group',[['','No grouping']].concat(cols.map(c=>[c,c])),q.group,v=>{q.group=v;render()}))),
+    h('div',{class:'line'},h('span',{class:'kw'},'SELECT'),h('div',{class:'ctl'},S('select',[['*','All columns'],['COUNT(*)','COUNT(*)']].concat(q.from==='claims'?[['COUNT(DISTINCT c.claim_id)','COUNT(DISTINCT claim_id)'],['SUM(c.amount)','SUM(amount)']]:[]),q.sel,v=>{q.sel=v;render()}))));
+   sqlEl.textContent=sqlText();const R=run();const show=R.rows.slice(0,14);
+   resEl.replaceChildren(h('div',{class:'row small mute',style:'padding:8px 10px'},`${R.rows.length} row${R.rows.length===1?'':'s'}${R.rows.length>14?', first 14 shown':''}`),h('table',{},h('thead',{},h('tr',{},R.head.map(c=>h('th',{},c)))),h('tbody',{},show.map(rw=>h('tr',{},rw.map(v=>h('td',{class:v==null?'null':typeof v==='number'?'num':''},v==null?'NULL':typeof v==='number'?n0(v):v)))))));
+   ctx.status(a1&&a2?'Both answers in':'Answer both questions to submit',!!(a1&&a2))}
+  return{mount(el){qbEl=h('div',{class:'qb'});sqlEl=h('pre',{class:'sql'});resEl=h('div',{class:'tw'});
+   const in1=h('input',{type:'number',id:'sql-a1','aria-label':'Answer 1',oninput:e=>{a1=e.target.value;render()}}),in2=h('input',{type:'number',id:'sql-a2','aria-label':'Answer 2',oninput:e=>{a2=e.target.value;render()}});
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('div',{class:'card'},qbEl),sqlEl,resEl),
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Questions'),h('label',{class:'stack',style:'gap:6px'},h('span',{},'1. How many claims match no policy?'),in1),h('label',{class:'stack',style:'gap:6px'},h('span',{},'2. How many distinct claims are on Restaurant policies?'),in2)),h('div',{class:'hint'},`claims has ${clm.length} rows. policies has ${pol.length}.`)))));render()},
+  grade(){const x1=+a1,x2=+a2;return{checks:[
+    {label:'Claims with no policy',detail:`Yours ${a1||'none'}, the true count ${truthOrph}.`,pts:x1===truthOrph?50:0,max:50},
+    {label:'Distinct claims on Restaurant policies',detail:x2===truthRest?`${truthRest}, each claim counted once.`:x2===restStar&&restStar!==truthRest?`${x2} counts the duplicated rows. Distinct claims: ${truthRest}.`:`Yours ${a2||'none'}, the true count ${truthRest}.`,pts:x2===truthRest?50:(x2===restStar?20:0),max:50}],
+    notes:[`${orphans} claims point at policy numbers above P136, which the policy file doesn't have. A plain JOIN drops them without saying so.`,`${dups.length} claim rows appear twice: the stitching of the two systems. COUNT(*) on Restaurant gives ${restStar}; COUNT(DISTINCT claim_id) gives ${truthRest}.`,'On the PCPA project, both of these belong in the report under how the data was cleaned.']}}}}});
+
+/* 8. Simulation — Exam P */
+PROJ.push({id:'sim',icon:'sim',title:'Deductible Simulation',exam:'Exam P',kind:'Simulation',env:'Simulator',mins:3,
+ pitch:'Estimate a probability by simulation, then find it exactly.',
+ make(ctx){const r=ctx.rng;const th=pick(r,[500,800,1000,1200,1500,2000]),d=pick(r,[250,500,1000]),t=pick(r,[500,750,1000,1500]);const exact=Math.exp(-t/th),wrong=Math.exp(-(d+t)/th);
+  this._memo={from:'Exam P practice',to:'Candidate',subject:'Losses above a deductible',body:[`Losses follow an exponential distribution with mean ${n0(th)}. A policy has a deductible of ${n0(d)} and pays the loss minus the deductible.`,`Given that a payment is made, what is the probability that the payment is more than ${n0(t)}?`]};
+  const sr=rngOf(ctx.seed*7+1);let n=0,k=0;const path=[];const bins=new Array(30).fill(0);const top=3*th;let busy=false,ans='';
+  let c1,c2,estEl,ciEl,nEl;
+  function draw(m){for(let q=0;q<m;){const x=-th*Math.log(1-sr());if(x<=d)continue;q++;n++;const p=x-d;if(p>t)k++;const b=Math.floor(p/top*30);if(b<30)bins[b]++}path.push([n,k/n])}
+  function runN(m){if(busy)return;busy=true;const target=n+m;const step=Math.max(10,Math.ceil(m/40));strike(NOTE.D5,0,.05);const go=()=>{draw(Math.min(step,target-n));paint();if(n<target)requestAnimationFrame(go);else{busy=false;strike(NOTE.A5,0,.05)}};go()}
+  function setup(cv){const dpr=window.devicePixelRatio||1;const w=cv.clientWidth||600,hh=cv.clientHeight||200;cv.width=w*dpr;cv.height=hh*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return{g,w,h:hh}}
+  function paint(){const p=n?k/n:0,half=n?1.96*Math.sqrt(p*(1-p)/n):0;estEl.textContent=n?p.toFixed(4):'—';ciEl.textContent=n?`± ${half.toFixed(4)}`:'';nEl.textContent=n0(n);
+   {const{g,w,h:H}=setup(c1);const fg=css('--fg'),mu=css('--mute'),ln=css('--line');g.clearRect(0,0,w,H);g.font='11px system-ui';g.fillStyle=mu;g.strokeStyle=ln;
+    const L=40,R=10,T=10,B=24;const X=v=>L+(Math.min(4.5,Math.log10(Math.max(10,v)))-1)/(4.5-1)*(w-L-R);const Y=v=>T+(1-v)*(H-T-B);
+    [0,.25,.5,.75,1].forEach(v=>{g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke();g.fillText(v.toFixed(2),4,Y(v)+4)});[10,100,1000,10000].forEach(v=>{g.fillText(v>=1000?(v/1000)+'k':String(v),X(v)-8,H-6)});
+    if(path.length){g.fillStyle=css('--soft');g.beginPath();path.forEach(([m,q],i)=>{const hf=1.96*Math.sqrt(q*(1-q)/m);i?g.lineTo(X(m),Y(Math.min(1,q+hf))):g.moveTo(X(m),Y(Math.min(1,q+hf)))});path.slice().reverse().forEach(([m,q])=>{const hf=1.96*Math.sqrt(q*(1-q)/m);g.lineTo(X(m),Y(Math.max(0,q-hf)))});g.closePath();g.fill();
+     g.strokeStyle=fg;g.lineWidth=2;g.beginPath();path.forEach(([m,q],i)=>i?g.lineTo(X(m),Y(q)):g.moveTo(X(m),Y(q)));g.stroke();g.lineWidth=1;const[lm,lq]=path[path.length-1];g.fillStyle=fg;g.beginPath();g.arc(X(lm),Y(lq),4,0,7);g.fill()}}
+   {const{g,w,h:H}=setup(c2);const fg=css('--fg'),mu=css('--mute');g.clearRect(0,0,w,H);const L=10,R=10,T=10,B=22;const mx=Math.max(1,...bins);const bw=(w-L-R)/30;
+    bins.forEach((c,i)=>{const x0=i*top/30;g.fillStyle=x0>=t?fg:css('--l1');const bh=c/mx*(H-T-B);g.fillRect(L+i*bw+1,H-B-bh,bw-2,bh)});
+    const tx=L+t/top*(w-L-R);g.strokeStyle=fg;g.setLineDash([4,3]);g.beginPath();g.moveTo(tx,T);g.lineTo(tx,H-B);g.stroke();g.setLineDash([]);g.fillStyle=mu;g.font='11px system-ui';g.fillText('0',L,H-6);g.fillText(n0(t),tx-10,H-6);g.fillText(n0(top),w-R-28,H-6)}
+   ctx.status(n?`${n0(n)} payments simulated`:'Run the simulation, then enter the exact value',n>=100&&ans!=='')}
+  return{mount(el){c1=h('canvas',{style:'height:200px','aria-label':'Running estimate with its 95% interval'});c2=h('canvas',{style:'height:150px','aria-label':'Histogram of payments'});estEl=h('div',{class:'big num'},'—');ciEl=h('div',{class:'small mute num'});nEl=h('b',{class:'num'},'0');
+   const inp=h('input',{type:'number',step:'0.0001',id:'sim-exact',placeholder:'0.0000','aria-label':'Exact probability',oninput:e=>{ans=e.target.value;paint()}});
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('div',{class:'card'},h('p',{},`Exponential losses, mean ${n0(th)}. Deductible ${n0(d)}. Given a payment, P(payment > ${n0(t)})?`)),h('div',{class:'row'},h('button',{class:'btn',onclick:()=>runN(100)},'+100'),h('button',{class:'btn',onclick:()=>runN(1000)},'+1,000'),h('button',{class:'btn',onclick:()=>runN(10000)},'+10,000'),h('span',{class:'small mute'},'payments: ',nEl)),
+    h('div',{class:'chart'},h('div',{class:'label',style:'margin-bottom:6px'},'Estimate as payments add up'),c1),h('div',{class:'chart'},h('div',{class:'label',style:'margin-bottom:6px'},'Payments, with the ',n0(t),' line'),c2)),
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Simulated'),estEl,ciEl),h('div',{class:'card stack'},h('span',{class:'label'},'Your exact answer'),inp,h('p',{class:'small mute'},'Work it out from the distribution. The simulation is there to check you.'))))));
+   requestAnimationFrame(paint);window.addEventListener('resize',this._rs=()=>paint())},
+  destroy(){window.removeEventListener('resize',this._rs)},
+  grade(){const x=+ans,p=n?k/n:0,half=n?1.96*Math.sqrt(p*(1-p)/n):1;
+   return{checks:[
+    {label:'Exact probability',detail:Math.abs(x-exact)<5e-4?`${exact.toFixed(4)}.`:Math.abs(x-wrong)<5e-4?`${x.toFixed(4)} is P(X > ${n0(d+t)}) without the condition. The answer is ${exact.toFixed(4)}.`:`Yours ${isNaN(x)?'none':x.toFixed(4)}, the exact value ${exact.toFixed(4)}.`,pts:Math.abs(x-exact)<5e-4?50:Math.abs(x-exact)<0.01?25:0,max:50},
+    {label:'Enough simulations',detail:`The 95% interval is ± ${half.toFixed(4)} after ${n0(n)} payments.`,pts:half<=0.01?25:half<=0.02?12:0,max:25},
+    {label:'Simulation agrees with the exact value',detail:Math.abs(p-exact)<=half?`${p.toFixed(4)} ± ${half.toFixed(4)} covers ${exact.toFixed(4)}.`:`${p.toFixed(4)} ± ${half.toFixed(4)} misses ${exact.toFixed(4)}. About 1 run in 20 does.`,pts:Math.abs(p-exact)<=half?25:5,max:25}],
+    notes:[`The exponential has no memory: given X > ${n0(d)}, the excess X − ${n0(d)} is again exponential with mean ${n0(th)}. So P(payment > ${n0(t)}) = e^(−${n0(t)}/${n0(th)}) = ${exact.toFixed(4)}, whatever the deductible.`,`The common slip is e^(−${n0(d+t)}/${n0(th)}) = ${wrong.toFixed(4)}, which leaves out the condition.`]}}}}});
+Object.defineProperty(PROJ[7],'memo',{get(){return this._memo||{from:'Exam P practice',to:'Candidate',subject:'Losses above a deductible',body:['Estimate a conditional probability.']}}});
+PROJ[7].how=['Run the simulation in batches and watch the estimate settle.','Work out the exact value and type it in.','Submit when the interval is tight. The simulation checks your algebra.'];
+
+/* 9. Calculator — Exam FM */
+PROJ.push({id:'calc',icon:'calc',title:'Car Loan Payment',exam:'Exam FM',kind:'Engagement',env:'Calculator',mins:3,
+ pitch:'Find a loan payment on a financial calculator that someone used before you.',
+ make(ctx){const r=ctx.rng;const P=15000+500*Math.floor(r()*50);const rate=pick(r,[4.5,4.8,5.4,6,6.6,7.2]);const y=pick(r,[3,4,5,6]);const i=rate/1200,N=12*y;const truth=P*i/(1-(1+i)**-N);
+  this._memo={from:'Credit Union desk',to:'Candidate',subject:'What is the monthly payment?',body:[`A member borrows $${n0(P)} at ${rate}% a year, compounded monthly, repaid by level monthly payments over ${y} years.`,'Find the payment on the calculator. Someone used it before you.']};
+  let disp='0',acc=null,op=null,fresh=true,cpt=false,lbl='';const regs={N:36,'I/Y':0.5,PV:0,PMT:0,FV:1000};const log=[];let lastCpt=null;
+  const val=()=>+disp||0;const setD=v=>{disp=Number.isFinite(v)?String(+v.toPrecision(10)):'Error';fresh=true};
+  function tvm(k){const n=regs.N,ir=regs['I/Y']/100,pv=regs.PV,pmt=regs.PMT,fv=regs.FV;const v=q=>(1+q)**-n;const an=q=>q===0?n:(1-v(q))/q;
+   if(k==='PMT')return -(pv+fv*v(ir))/an(ir);if(k==='PV')return -(pmt*an(ir)+fv*v(ir));if(k==='FV')return -(pv+pmt*an(ir))/v(ir);
+   if(k==='N'){if(ir===0)return -(pv+fv)/pmt;return Math.log((pmt-fv*ir)/(pmt+pv*ir))/Math.log(1+ir)}
+   if(k==='I/Y'){let lo=1e-9,hi=1;const f=q=>pv+pmt*(1-(1+q)**-n)/q+fv*(1+q)**-n;for(let s=0;s<200;s++){const m=(lo+hi)/2;(f(lo)*f(m)<=0)?hi=m:lo=m}return(lo+hi)/2*100}}
+  const arith=(a,b,o)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?NaN:a/b;
+  function press(k){log.push(k);const T=['N','I/Y','PV','PMT','FV'];
+   if(/^[0-9]$/.test(k)||k==='.'){if(fresh){disp=k==='.'?'0.':k;fresh=false}else if(disp.length<12&&!(k==='.'&&disp.includes('.')))disp=disp==='0'&&k!=='.'?k:disp+k;lbl=cpt?'CPT':'';}
+   else if(k==='±'){disp=disp.startsWith('-')?disp.slice(1):(disp==='0'?'0':'-'+disp)}
+   else if(k==='←'){if(!fresh)disp=disp.length>1?disp.slice(0,-1):'0'}
+   else if(k==='CE'){disp='0';acc=null;op=null;fresh=true;cpt=false;lbl=''}
+   else if(['+','−','×','÷'].includes(k)){if(op&&!fresh)setD(arith(acc,val(),op));acc=val();op=k;fresh=true;lbl=k}
+   else if(k==='='){if(op){setD(arith(acc,val(),op));op=null}lbl=''}
+   else if(k==='CPT'){cpt=true;lbl='CPT'}
+   else if(k==='CLR TVM'){T.forEach(x=>regs[x]=0);lbl='TVM cleared';cpt=false;disp='0';fresh=true}
+   else if(T.includes(k)){if(cpt){const v=tvm(k);regs[k]=v;setD(v);lbl=k+' =';cpt=false;lastCpt={k,v,regs:{...regs}};strike(NOTE.G5,0,.07)}else{if(op&&!fresh){setD(arith(acc,val(),op));op=null}regs[k]=val();lbl=k+' stored';fresh=true}}
+   paint()}
+  let scrEl,lblEl,regEl,logEl;
+  function paint(){scrEl.textContent=isNaN(+disp)?disp:Number(disp).toLocaleString('en-US',{maximumFractionDigits:8});lblEl.textContent=lbl;
+   regEl.replaceChildren(...['N','I/Y','PV','PMT','FV'].map(k=>h('div',{},k,h('b',{},Math.abs(regs[k])>=1000?n0(regs[k]):String(+(+regs[k]).toFixed(5))))));
+   logEl.replaceChildren(...(log.length?log.map(k=>h('span',{},k)):[h('span',{class:'mute',style:'border:0'},'No keys pressed yet')]));
+   ctx.status(lastCpt&&lastCpt.k==='PMT'?`PMT = ${nd(lastCpt.v,2)} · ${log.length} keys`:`${log.length} keys · compute the payment with CPT, then PMT`,!!(lastCpt&&lastCpt.k==='PMT'))}
+  const KEYS=[['N','tvm'],['I/Y','tvm'],['PV','tvm'],['PMT','tvm'],['FV','tvm'],['CPT','fn'],['CLR TVM','fn'],['CE','fn'],['←','fn'],['÷',''],['7',''],['8',''],['9',''],['±','fn'],['×',''],['4',''],['5',''],['6',''],['.',''],['−',''],['1',''],['2',''],['3',''],['0',''],['+',''],['=','eq']];
+  return{mount(el){scrEl=h('div',{class:'val'},'0');lblEl=h('div',{class:'lbl'});regEl=h('div',{class:'regs'});logEl=h('div',{class:'keylog'});
+   const keys=h('div',{class:'keys'},KEYS.map(([k,c])=>h('button',{class:'key '+c,onclick:()=>press(k),'aria-label':k==='−'?'minus':k==='±'?'change sign':k==='←'?'backspace':k},k)));
+   document.addEventListener('keydown',this._k=e=>{if(document.querySelector('.overlay')||(document.activeElement&&document.activeElement.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' ')))return;const m={'*':'×','/':'÷','-':'−','+':'+','Enter':'=','=':'=','Backspace':'←','.':'.'};if(/^[0-9]$/.test(e.key))press(e.key);else if(m[e.key]){e.preventDefault();press(m[e.key])}});
+   el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'align-items:center'},h('div',{class:'calc'},h('div',{class:'screen'},lblEl,scrEl),keys,regEl)),
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'How this calculator works'),h('p',{class:'small'},'Type a number, then a register key (N, I/Y, PV, PMT, FV) to store it. CPT then a register computes it.'),h('p',{class:'small'},h('b',{},'I/Y is the rate per period'),', in percent. The arithmetic keys work before storing, so 6 ÷ 12 = then I/Y stores 0.5.')),h('div',{class:'card stack'},h('span',{class:'label'},'Your keystrokes'),logEl)))));paint()},
+  destroy(){document.removeEventListener('keydown',this._k)},
+  grade(){const got=lastCpt&&lastCpt.k==='PMT'?Math.abs(lastCpt.v):NaN;const R=lastCpt?lastCpt.regs:regs;const ok=Math.abs(got-truth)<0.006;const notes=[];
+   if(R.FV!==0)notes.push(`FV still held ${n0(R.FV)} from the last user when you computed. The payment was for a loan that also pays ${n0(R.FV)} at the end.`);
+   if(Math.abs(R['I/Y']-rate)<1e-9)notes.push(`I/Y was ${rate}, the annual rate. It needs the monthly rate, ${rate}/12 = ${+(rate/12).toFixed(5)}.`);
+   if(R.N===y)notes.push(`N was ${y}, the years. It needs the number of payments, ${N}.`);
+   const par=String(N).length+1+5+String(P).length+1+2+2;
+   return{checks:[
+    {label:'Monthly payment',detail:isNaN(got)?'No payment computed.':`Yours ${nd(got,2)}, the true payment ${nd(truth,2)}.`,pts:ok?60:0,max:60},
+    {label:'Old registers cleared',detail:R.FV===0?'FV was 0 when you computed.':`FV was ${n0(R.FV)}.`,pts:R.FV===0?20:0,max:20},
+    {label:'Keystrokes',detail:`${log.length} keys. About ${par} is the shortest way.`,pts:log.length<=par*1.6?20:10,max:20}],
+    notes:notes.concat([`The payment: N = ${N}, I/Y = ${+(rate/12).toFixed(5)}, PV = ${n0(P)}, FV = 0, then CPT PMT = −${nd(truth,2)}. The sign says the money goes out.`,'On exam day, clear the time value registers before every question. The last question\'s numbers are still there.'])}}}}});
+Object.defineProperty(PROJ[8],'memo',{get(){return this._memo||{from:'Credit Union desk',to:'Candidate',subject:'What is the monthly payment?',body:['Find the payment.']}}});
+PROJ[8].how=['Store each value: type it, then press its register key.','Press CPT, then PMT, to compute the payment.','Your keystrokes are logged. Submit when you have the payment.'];
+
+/* ───────── Shared frame ───────── */
+function tween(el,from,to,fmt,ms=420){if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=fmt(to);return}const t0=performance.now();const step=now=>{const p=Math.min(1,(now-t0)/ms);const e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
+let cur=null;
+function teardown(){if(!cur)return;clearInterval(cur.tick);cur.inst.destroy&&cur.inst.destroy();cur=null;document.querySelectorAll('.overlay').forEach(o=>o.remove())}
+
+function desk(){teardown();document.title='Project Desk';const v=$('#view');v.replaceChildren();window.scrollTo(0,0);
+ const lvl=levelOf(save.xp),into=save.xp%300;const squares=Object.values(save.best).reduce((s,b)=>s+starsOf(b),0);
+ const soundBtn=h('button',{class:'btn sm','aria-pressed':String(save.sound),onclick:e=>{save.sound=!save.sound;persist();e.currentTarget.textContent=save.sound?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',String(save.sound))}},save.sound?'Sound on':'Sound off');
+ const bar=h('i',{style:'width:0%'});
+ v.append(h('div',{class:'wrap'},
+  h('header',{class:'desk-head'},h('div',{class:'stack',style:'gap:8px'},h('span',{class:'label'},'Actuarial Notes · Projects preview'),h('h1',{},'Project Desk'),h('p',{class:'mute',style:'max-width:60ch'},'Nine short projects, one for each way of working: a reserving bench, an exam-day sheet, a notebook, a chain of calculators, an audit, an inbox, SQL, a simulator and a calculator. Each takes a few minutes and ends in a graded result.')),
+   h('div',{class:'stats'},h('div',{class:'stat'},h('div',{class:'label'},'Level'),h('div',{class:'v'},String(lvl)),h('div',{class:'xpbar'},bar),h('div',{class:'small mute num'},into+' / 300 XP')),h('div',{class:'stat'},h('div',{class:'label'},'Gems'),h('div',{class:'v num'},String(save.gems))),h('div',{class:'stat'},h('div',{class:'label'},'Squares'),h('div',{class:'v num'},squares+' / 27')),soundBtn)),
+  h('div',{class:'loop',role:'list'},[['1. Brief','A memo from someone who needs an answer'],['2. Work','In the workspace the project is built for'],['3. Submit','When the deliverable is ready'],['4. Results','Graded against the truth the data was drawn from']].map(([b,s])=>h('div',{role:'listitem'},h('b',{},b),h('span',{},s)))),
+  h('div',{class:'grid'},PROJ.map(p=>{const best=save.best[p.id];const st=best!=null?starsOf(best):0;return h('button',{class:'card pcard',onclick:()=>{location.hash=p.id}},
+   h('div',{class:'row',style:'align-items:flex-start'},h('div',{class:'tile'},svg(ICON[p.icon])),h('div',{class:'grow'},h('h3',{},p.title),h('div',{class:'small mute'},p.env))),
+   h('p',{class:'small'},p.pitch),
+   h('div',{class:'meta'},h('span',{class:'tag'},p.exam),h('span',{class:'tag'},p.kind),h('span',{class:'tag'},'About '+p.mins+' min')),
+   h('div',{class:'best'},[0,1,2].map(k=>h('span',{class:'sq'+(k<st?' on':'')})),h('span',{},best!=null?'Best '+best:'Not tried yet')))})),
+  h('p',{class:'small mute',style:'padding-bottom:32px'},'Every case is invented and its data drawn from a model the grader knows. Nothing here calls an AI model. Progress is kept in this browser only.')));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=(into/300*100)+'%'))}
+
+function openProject(id,seed=newSeed(),withBrief=true){teardown();const def=PROJ.find(p=>p.id===id);if(!def)return desk();document.title=def.title+' · Project Desk';const v=$('#view');v.replaceChildren();window.scrollTo(0,0);
+ const statusEl=h('span',{class:'status'});const submitBtn=h('button',{class:'btn main',disabled:true,onclick:()=>finish()},'Submit');const timerEl=h('span',{class:'timer mono'},'0:00');
+ const ctx={seed,rng:rngOf(seed),timerEl,status(t,ready){statusEl.textContent=t;submitBtn.disabled=!ready}};
+ const inst=def.make.call(def,ctx);
+ const top=h('div',{class:'ptop'},h('div',{class:'wrap'},h('button',{class:'btn sm',onclick:()=>{location.hash='desk'},'aria-label':'Back to the desk'},'← Desk'),h('div',{class:'grow',style:'min-width:0'},h('div',{class:'title'},def.title),h('div',{class:'small mute sub'},def.exam+' · '+def.env+' · Case '+seed)),timerEl,h('button',{class:'btn sm',onclick:()=>brief(def,seed,null)},'Brief')));
+ const body=h('div',{class:'work'});const foot=h('div',{class:'foot'},h('div',{class:'wrap'},statusEl,submitBtn));
+ v.append(top,body,foot);inst.mount(body);
+ cur={def,inst,seed,t0:Date.now(),started:false};
+ cur.tick=setInterval(()=>{if(cur&&cur.started&&!inst.ownClock)timerEl.textContent=mmss(Date.now()-cur.t0)},500);
+ const go=()=>{if(!cur)return;cur.started=true;cur.t0=Date.now();inst.start&&inst.start()};
+ if(withBrief)brief(def,seed,go);else go()}
+
+function brief(def,seed,onStart){const first=!!onStart;
+ const close=()=>{ov.remove();if(onStart)onStart();strike(NOTE.C5,0,.06)};
+ const ov=h('div',{class:'overlay',role:'dialog','aria-modal':'true','aria-label':'Brief',onclick:e=>{if(e.target===ov&&!first)close()}},
+  h('div',{class:'panel stack',style:'gap:16px'},
+   h('div',{class:'row'},h('span',{class:'label grow'},def.exam+' · '+def.kind+' · Case '+seed),!first?h('button',{class:'btn sm',onclick:close},'Close'):null),
+   h('h2',{style:'font-size:24px'},def.title),
+   h('div',{class:'memo'},h('dl',{},h('dt',{},'From'),h('dd',{},def.memo.from),h('dt',{},'To'),h('dd',{},def.memo.to),h('dt',{},'Subject'),h('dd',{},def.memo.subject)),def.memo.body.map(p=>h('p',{},p))),
+   h('div',{class:'stack',style:'gap:10px'},h('span',{class:'label'},'How to play'),h('ol',{class:'howto'},def.how.map(x=>h('li',{},h('span',{},x))))),
+   h('button',{class:'btn main',style:'height:48px',onclick:close},first?'Start':'Back to work')));
+ document.body.append(ov);ov.querySelector('.btn.main').focus()}
+
+function finish(){if(!cur)return;const{def,inst,seed}=cur;inst.stop&&inst.stop();const g=inst.grade();const pts=g.checks.reduce((s,c)=>s+c.pts,0),max=g.checks.reduce((s,c)=>s+c.max,0);const score=Math.round(100*pts/max);const st=starsOf(score);
+ const prev=save.best[def.id];const prevSt=prev!=null?starsOf(prev):0;const gems=Math.max(0,st-prevSt)*10;const oldLvl=levelOf(save.xp);save.xp+=score;save.gems+=gems;if(prev==null||score>prev)save.best[def.id]=score;persist();
+ const time=mmss(Date.now()-cur.t0);const idx=PROJ.indexOf(def),next=PROJ[(idx+1)%PROJ.length];
+ const scoreEl=h('div',{class:'score num'},'0');const sqs=[0,1,2].map(()=>h('span',{class:'sq'}));
+ const ov=h('div',{class:'overlay',role:'dialog','aria-modal':'true','aria-label':'Results'},h('div',{class:'panel stack',style:'gap:18px'},
+  h('span',{class:'label'},def.title+' · Case '+seed+' · '+(inst.ownClock?'week done':time)),
+  h('div',{class:'row',style:'align-items:flex-end;gap:20px'},h('div',{},scoreEl,h('div',{class:'small mute'},'out of 100')),h('div',{class:'stack',style:'gap:8px'},h('div',{class:'squares'},sqs),h('div',{class:'row',style:'gap:6px'},h('span',{class:'gain'},'+'+score+' XP'),gems?h('span',{class:'gain'},'+'+gems+' gems'):null,levelOf(save.xp)>oldLvl?h('span',{class:'gain'},'Level '+levelOf(save.xp)):null,prev!=null&&score>prev?h('span',{class:'gain'},'New best'):null))),
+  h('div',{class:'checks'},g.checks.map((c,i)=>{const s=c.pts===c.max?'ok':c.pts===0?'bad':'part';return h('div',{class:'check',style:`animation-delay:${200+i*110}ms`},h('span',{class:'dot '+s}),h('div',{style:'min-width:0'},h('b',{},c.label),h('div',{class:'small mute'},c.detail)),h('span',{class:'pts'},c.pts+'/'+c.max))})),
+  h('div',{class:'stack',style:'gap:10px'},h('span',{class:'label'},'Examiner\'s notes'),h('div',{class:'notes'},g.notes.map(n=>h('p',{class:'note'},n)))),
+  h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{ov.remove();openProject(def.id,newSeed(),false)}},'New data'),h('button',{class:'btn',onclick:()=>{location.hash='desk'}},'Desk'),h('span',{class:'grow'}),h('button',{class:'btn main',onclick:()=>{ov.remove();location.hash=next.id}},'Next: '+next.title))));
+ document.body.append(ov);
+ tween(scoreEl,0,score,v=>String(Math.round(v)),900);
+ const notes=[NOTE.C5,NOTE.E5,NOTE.G5];setTimeout(()=>{sqs.forEach((q,k)=>setTimeout(()=>{if(k<st){q.classList.add('on');strike(notes[k],0,.1)}},k*260))},700);
+ if(st===0)strike(NOTE.D4,.7,.06)}
+
+function route(){const id=location.hash.slice(1);if(id&&PROJ.some(p=>p.id===id)){if(!cur||cur.def.id!==id)openProject(id)}else desk()}
+window.addEventListener('hashchange',route);route();
+</script>

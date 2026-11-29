@@ -136,7 +136,8 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   nothing filled at rest, what is chosen goes solid in the *pick* (`bg-pick`, black/white
   everywhere: no button wears the exam's colour; only today's study plan does — the outline
   of a level square in the plan, the plan's share of the syllabus bar, the session's bar, the
-  days studied — through `tint`, set by `examAccentStyle`), dropdowns a bold label and a chevron, the
+  days studied, a plan concept's pill — through `tint`, the exam in focus's colour on every screen: `components/PlanTint.tsx`
+  sets it on the root, `examAccentStyle` a page's own exam, and `useInTodaysPlan()` says what is in the plan), dropdowns a bold label and a chevron, the
   committing action the inverted solid. Reach for its helpers before styling a trigger, menu
   row, chip or header tool by hand. See `docs/style-guide.md` §7.0.
   `components/ConceptActionMenu.tsx` is **the** concept action menu — quiz, study guide, deck,

@@ -13,6 +13,7 @@ import { useMemo, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { Copy, ListChecks } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { PlaceTopRow } from '@/components/nav/Places'
 import { PracticeSearch } from '@/components/practice/PracticeSearch'
@@ -71,13 +72,15 @@ function FlashcardsCard({ examId }: { examId: string | null }) {
     return examId ? bySyllabus(scoped, examId, index) : scoped
   }, [cards, examId, index])
   const [lastName] = useState(readLastCard)
+  const inPlan = useInTodaysPlan()
+  const planned = useMemo(() => new Set(deck.flatMap((c, i) => (inPlan(c.name) ? [i] : []))), [deck, inPlan])
   const last = lastName ? deck.find(c => c.name.toLowerCase() === lastName.toLowerCase()) : undefined
 
   return (
     <PlaceCard to="/flashcards" icon={Copy} title="Flashcards" count={deckCountLabel(deck.length)} testId="practice-flashcards">
       {deck.length > 0 && (
         <div className="flex flex-col gap-2.5">
-          <LevelSquares states={deck.map(c => levelOf(c.name))} size="sm" className="gap-1" />
+          <LevelSquares states={deck.map(c => levelOf(c.name))} today={planned} size="sm" className="gap-1" />
           {last && (
             <Link
               to={`/flashcards?highlight=${encodeURIComponent(last.name)}`}

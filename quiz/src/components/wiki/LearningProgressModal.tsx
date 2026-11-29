@@ -6,6 +6,7 @@ import type { MasteryState } from '@/lib/mastery'
 import { summarizeAttemptedQuestions } from '@/lib/learningHistory'
 import { ProgressGraph } from '@/components/ui/LearningProgressGraph'
 import { AttemptedQuestionsList } from '@/components/wiki/AttemptedQuestionsList'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { BannerTile, InfoBanner, InfoSheet, Stat } from '@/components/ui/InfoSheet'
 import { ExamLogo } from '@/components/ExamLogo'
@@ -24,10 +25,10 @@ import { dialogOpenOver } from '@/lib/layeredDialog'
 
 // `sm` sits inline with a small modal title;
 // `md` is the standalone-modal header / level-row pill.
-export function LevelPill({ level, size = 'md' }: { level: MasteryState; size?: 'sm' | 'md' }) {
+export function LevelPill({ level, size = 'md', today = false }: { level: MasteryState; size?: 'sm' | 'md'; today?: boolean }) {
   return (
     <span className={`inline-flex items-center gap-2 font-semibold ${size === 'sm' ? 'text-[13px]' : 'text-[15px]'}`}>
-      <LevelSquare state={level} size="sm" decorative />
+      <LevelSquare state={level} size="sm" today={today} decorative />
       {MASTERY_LABEL[level]}
     </span>
   )
@@ -50,11 +51,14 @@ interface PanelProps {
   collapsible?: boolean
   /** Bubbles up the level currently on display (current or hovered), or null while unavailable. */
   onLevelChange?: (level: MasteryState | null) => void
+  /** The concept is in today's study plan: its current level square wears the plan's outline. */
+  inPlan?: boolean
 }
 
 export function LearningProgressPanel({ conceptName, ...props }: PanelProps & { conceptName: string }) {
   const history = useConceptLearningHistory(conceptName)
-  return <LearningProgressPanelView history={history} {...props} />
+  const inPlan = useInTodaysPlan()
+  return <LearningProgressPanelView history={history} inPlan={inPlan(conceptName)} {...props} />
 }
 
 // Same panel, driven by an already-loaded history. Callers that need the
@@ -66,6 +70,7 @@ export function LearningProgressPanelView({
   showLevelRow = true,
   collapsible = false,
   onLevelChange,
+  inPlan = false,
 }: PanelProps & { history: ConceptLearningHistory }) {
   const { levelEvents, attemptDots, questions, currentLevel, loading, error } = history
   const [hoveredLevel, setHoveredLevel] = useState<MasteryState | null>(null)
@@ -123,7 +128,7 @@ export function LearningProgressPanelView({
               <span className="text-[13px]">
                 {hoveredLevel ? 'Level at selected time' : 'Current level'}
               </span>
-              <LevelPill level={displayLevel} />
+              <LevelPill level={displayLevel} today={!hoveredLevel && inPlan} />
             </div>
           )}
 
@@ -198,6 +203,7 @@ interface LearningProgressModalProps {
 }
 
 export function LearningProgressModal({ conceptName, onClose, examFile }: LearningProgressModalProps) {
+  const inPlan = useInTodaysPlan()
   const history = useConceptLearningHistory(conceptName)
   const [shownLevel, setShownLevel] = useState<MasteryState | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -250,6 +256,7 @@ export function LearningProgressModal({ conceptName, onClose, examFile }: Learni
         ] : undefined}
       />
       <LearningProgressPanelView
+        inPlan={inPlan(conceptName)}
         history={history}
         showLevelRow={false}
         onLevelChange={setShownLevel}

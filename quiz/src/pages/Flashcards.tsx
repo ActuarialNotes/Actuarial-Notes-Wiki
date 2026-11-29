@@ -56,6 +56,7 @@ import { DeckPopup } from '@/components/flashcards/DeckPopup'
 import { FlashcardsMoreMenu } from '@/components/flashcards/FlashcardsMoreMenu'
 import { usePracticeOverlay } from '@/stores/practiceOverlay'
 import { PRACTICE_HEADER_BUTTON, PracticeHeader } from '@/components/practice/PracticeHeader'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { trackFlashcardReviewed } from '@/lib/analytics'
@@ -255,6 +256,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   onRate,
   isCompleted,
 }, ref) {
+  const inPlan = useInTodaysPlan()
   const [flipped, setFlipped] = useState(defaultFlipped)
   const { theme } = useTheme()
   const [markdown, setMarkdown] = useState<string | null>(null)
@@ -442,7 +444,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
         <div className="flex items-center gap-2.5">
           <span className="min-w-0 flex-1 break-words text-2xl font-bold leading-tight">{current.name}</span>
           {isCompleted && <CheckMark className="h-6 w-6 shrink-0 text-foreground" label="Completed" />}
-          <LevelSquare state={level} size="md" />
+          <LevelSquare state={level} size="md" today={inPlan(current.name)} />
         </div>
 
         {flipped && (

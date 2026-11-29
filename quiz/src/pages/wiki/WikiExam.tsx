@@ -22,6 +22,7 @@ import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useSubscription } from '@/hooks/useSubscription'
 import { storedSessionConcepts } from '@/hooks/useTodaySession'
+import { examAccentVivid } from '@/lib/examColors'
 import { countQuestions, practiceSettings, useQuestionBank } from '@/hooks/usePractice'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
 import { SourceMaterialGallery } from '@/components/wiki/SourceMaterialGallery'
@@ -504,9 +505,13 @@ function WikiExamPage() {
   useConceptHighlight(shelfRef, `${examFileName}.md`)
 
   const partOf = (i: number) => page?.objectives[i]?.part ?? null
+  // Today's plan in this exam's colour, even for an exam visited out of focus
+  // (the root's tint is the exam in focus's — components/PlanTint.tsx).
+  const planColour = progressKey ? examAccentVivid(progressKey) : undefined
+  const planTint = planColour ? ({ '--tint': planColour } as React.CSSProperties) : undefined
 
   return (
-    <div className="flex w-full max-w-2xl flex-col text-foreground" data-testid="exam-page">
+    <div className="flex w-full max-w-2xl flex-col text-foreground" data-testid="exam-page" style={planTint}>
       {status === 'loading' && (
         <div className="flex items-center gap-2 text-sm">
           <Loader2 className="h-4 w-4 animate-spin" /> Loading {examDisplayName(examFileName)}…

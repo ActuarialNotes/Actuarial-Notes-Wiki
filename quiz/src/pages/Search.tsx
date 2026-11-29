@@ -13,6 +13,7 @@ import { PRACTICE_EXAM_KEY } from '@/lib/practiceHome'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, GraduationCap, History, Play, Search as SearchIcon, X } from 'lucide-react'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeBack } from '@/components/practice/PracticeHeader'
 import { QuestionFilterBar } from '@/components/QuestionFilterBar'
@@ -585,6 +586,7 @@ function Section({
  */
 function ConceptRow({ result, query, level }: { result: ConceptResult; query: string; level: MasteryState }) {
   const place = conceptPlaceLine(result)
+  const inPlan = useInTodaysPlan()
   const ref = pathToEntryRef(result.item.path) ?? { kind: 'concept' as const, name: result.item.name }
   const href = result.place
     ? `${wikiRoute({ kind: 'exam', name: result.place.examFile })}?concept=${encodeURIComponent(result.item.name)}`
@@ -597,7 +599,7 @@ function ConceptRow({ result, query, level }: { result: ConceptResult; query: st
         data-result
         className={cn('flex min-h-14 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}
       >
-        <LevelSquare state={level} size="sm" />
+        <LevelSquare state={level} size="sm" today={inPlan(result.item.name)} />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[16px] font-semibold leading-snug">
             {highlightMatch(result.item.title ?? result.item.name, query, INK_MARK)}

@@ -12,6 +12,7 @@ import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { showAddedToDeck } from '@/hooks/useToast'
 import { playSound } from '@/lib/soundEngine'
 import { decayIfStale, type MasteryState } from '@/lib/mastery'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { CheckMark } from '@/components/CheckMark'
@@ -101,6 +102,7 @@ export function ConceptActionMenu({
   rows = 'all',
   levelRow = false,
 }: ConceptActionMenuProps) {
+  const inPlan = useInTodaysPlan()
   const more = rows === 'more'
   const [showQuestionsModal, setShowQuestionsModal] = useState(false)
   const [showLearningProgress, setShowLearningProgress] = useState(false)
@@ -254,7 +256,7 @@ export function ConceptActionMenu({
           onClick={() => { setShowLearningProgress(true); onClose() }}
           className={ACTION_MENU_ROW_CLASS}
         >
-          <span className={ACTION_MENU_ICON}><LevelSquare state={masteryState ?? 'new'} size="md" decorative /></span>
+          <span className={ACTION_MENU_ICON}><LevelSquare state={masteryState ?? 'new'} size="md" today={inPlan(entry.name)} decorative /></span>
           <span className="flex-1 whitespace-nowrap text-left">{MASTERY_LABEL[masteryState ?? 'new']}</span>
         </button>
       )}
@@ -342,7 +344,7 @@ export function ConceptActionMenu({
             <span className="flex-1 text-left whitespace-nowrap">Learning Progress</span>
             {/* The concept's level reads on the row that opens the graph explaining
                 how it got there. No record yet is New. */}
-            {entry.kind === 'concept' && <LevelSquare state={masteryState ?? 'new'} size="sm" />}
+            {entry.kind === 'concept' && <LevelSquare state={masteryState ?? 'new'} size="sm" today={inPlan(entry.name)} />}
           </button>
 )}
       </>

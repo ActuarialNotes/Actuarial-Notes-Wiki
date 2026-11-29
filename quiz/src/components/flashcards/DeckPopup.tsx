@@ -21,6 +21,7 @@ import { SortableContext, rectSortingStrategy, useSortable } from '@dnd-kit/sort
 import { CSS } from '@dnd-kit/utilities'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
@@ -86,6 +87,7 @@ function DeckTile({
   onSelect: () => void
   onRemove: () => void
 }) {
+  const inPlan = useInTodaysPlan()
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id, disabled: !editing })
   const name = (
     <span className="min-w-0 flex-1 break-words">
@@ -145,7 +147,7 @@ function DeckTile({
         >
           {name}
           {card.completedAt && <CheckMark className="h-5 w-5 shrink-0 text-foreground" label="Completed" />}
-          <LevelSquare state={level} size="sm" decorative />
+          <LevelSquare state={level} size="sm" today={inPlan(card.name)} decorative />
           <span className="sr-only">{MASTERY_LABEL[level]}</span>
         </button>
       )}

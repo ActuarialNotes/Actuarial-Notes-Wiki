@@ -45,8 +45,9 @@
     --pick-foreground: hsl(var(--background));
     /* The tint — today's study plan, and nothing else: the outline of a level
        square in today's plan, the plan's share of the syllabus bar, the
-       session's bar, the days studied. The text colour outside an exam;
-       `examAccentStyle` sets it to the exam's own vivid hue inside one. A full
+       session's bar, the days studied. `components/PlanTint.tsx` sets it on
+       the root to the exam in focus's vivid hue, and `examAccentStyle` to a
+       page's own exam; this text colour is left only for a reader with no exam. A full
        colour, so the exam can replace it. Never a button's fill. */
     --tint: hsl(var(--foreground));
     /* The redesign's base (docs/redesign-spec.md §2, style guide §13).

@@ -3,6 +3,7 @@ import { useIsMobile } from '@/hooks/useIsMobile'
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { BookMarked, GraduationCap, Play } from 'lucide-react'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { ROW_FOCUS, ROW_RULE } from '@/components/search/QuestionRow'
 import { handleResultKeys } from '@/components/search/resultKeys'
@@ -334,6 +335,7 @@ function ConceptResultRow({
 }) {
   const ref = pathToEntryRef(item.path) ?? { kind: 'concept' as const, name: item.name }
   const route = wikiRoute(ref)
+  const inPlan = useInTodaysPlan()
   const isConcept = item.category === 'concept'
   const Icon = item.category === 'exam' ? GraduationCap : BookMarked
   const display = item.title ?? item.name
@@ -357,7 +359,7 @@ function ConceptResultRow({
         className={cn('flex min-h-12 min-w-0 flex-1 scroll-my-2 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS)}
       >
         {level !== null
-          ? <LevelSquare state={level} size="sm" />
+          ? <LevelSquare state={level} size="sm" today={inPlan(item.name)} />
           : <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden />}
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[16px] font-semibold leading-snug">{highlightMatch(display, query, INK_MARK)}</span>

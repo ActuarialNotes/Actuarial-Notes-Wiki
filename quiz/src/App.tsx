@@ -34,6 +34,7 @@ import { ResumeDock } from '@/components/ResumeDock'
 import { TutorHost } from '@/components/tutor/TutorHost'
 import { AuthProvider } from '@/contexts/AuthContext'
 import { ExamProgressProvider } from '@/contexts/ExamProgressContext'
+import { PlanTint } from '@/components/PlanTint'
 import { useAuth } from '@/hooks/useAuth'
 import { ProCelebration } from '@/components/ProCelebration'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
@@ -572,6 +573,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             {/* The concept reader, for a page that mounts none of its own. */}
             <ConceptPopupHost />
             <ExamSwitcherHost />
+            {/* Today's plan in the exam in focus's colour, on every screen. */}
+            <PlanTint />
             <PracticeOverlayHost />
             {/* A quiz in progress, or a place in the battle queue, from anywhere else in the app. */}
             <ResumeDock />

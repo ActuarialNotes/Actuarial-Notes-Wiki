@@ -15,6 +15,7 @@ import { Link } from 'react-router-dom'
 import { Calculator, FlaskConical, Workflow as WorkflowIcon } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard, StepBar } from '@/components/apply/ApplyParts'
 import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { PROJECT_PROGRAMMES } from '@/data/projects'
@@ -82,6 +83,7 @@ function ProjectsComingSoon({ examKey, examLabel }: { examKey: string; examLabel
 }
 
 function ToolsCard() {
+  const inPlan = useInTodaysPlan()
   const { active } = useExamInFocus()
   const { levelOf } = useConceptLevels()
   const forExam = useMemo(() => (active ? toolsForExam(CATALOGUE_TOOLS, active).length : 0), [active])
@@ -103,7 +105,7 @@ function ToolsCard() {
                   className={cn('flex h-10 min-w-0 items-center gap-2 rounded-full border border-border px-3.5 text-sm font-medium transition-colors hover:border-foreground', FOCUS)}
                   data-testid="apply-recent-tool"
                 >
-                  {concept && <LevelSquare state={levelOf(concept)} size="xs" />}
+                  {concept && <LevelSquare state={levelOf(concept)} size="xs" today={inPlan(concept)} />}
                   <span className="truncate">{spec.name}</span>
                 </Link>
               </li>

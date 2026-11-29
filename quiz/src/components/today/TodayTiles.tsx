@@ -135,12 +135,12 @@ export function WeekRow({
                     )}
                   >
                     {d.state === 'studied' ? (
-                      <CheckMark className="h-[30px] w-[30px] text-pick lg:h-8 lg:w-8" strokeWidth={3} />
+                      <CheckMark className="h-[30px] w-[30px] text-tint lg:h-8 lg:w-8" strokeWidth={3} />
                     ) : (
                       <span
                         className={cn(
                           'box-border h-[30px] w-[30px] rounded-full border-2 transition-colors group-hover:border-foreground lg:h-8 lg:w-8',
-                          d.state === 'today' ? 'border-pick' : 'border-border',
+                          d.state === 'today' ? 'border-tint' : 'border-border',
                         )}
                       />
                     )}
@@ -205,17 +205,17 @@ export function SyllabusBar({
   return (
     <span aria-hidden="true" className={cn('relative block rounded-full bg-border', thick ? 'h-2.5' : 'h-2', className)}>
       <span
-        className={cn('bar-fill absolute inset-y-0 left-0 bg-pick', raised > 0 ? 'rounded-l-full' : 'rounded-full')}
+        className={cn('bar-fill absolute inset-y-0 left-0 bg-tint', raised > 0 ? 'rounded-l-full' : 'rounded-full')}
         style={{ width: `${base}%` }}
       />
       {raised > 0 && (
         <span
-          className="absolute -inset-y-[3px] rounded-r bg-pick"
+          className="absolute -inset-y-[3px] rounded-r bg-tint"
           style={{ left: `calc(${base}% + ${base > 0 ? 2 : 0}px)`, width: `${raised}%`, minWidth: 4 }}
         />
       )}
       {tick !== null && (
-        <span className="absolute -inset-y-1 w-0.5 bg-pick" style={{ left: `min(${tick}%, calc(100% - 2px))` }} />
+        <span className="absolute -inset-y-1 w-0.5 bg-tint" style={{ left: `min(${tick}%, calc(100% - 2px))` }} />
       )}
     </span>
   )

@@ -508,10 +508,12 @@ Every pill, button, chip and dropdown follows one style, **Ink**. Its class stri
    light wash under it (`hover:bg-muted`). No borders on controls.
 2. **What is chosen goes solid, in the pick.** A selected chip or segment, an open dropdown
    trigger, the picked menu row, an active tool, a filter that narrows the list: all
-   `bg-pick text-pick-foreground`. The pick is black on white / white on black — **or the
-   exam's own colour inside an exam's scope**: `examAccentStyle` sets `--pick` to the exam's
-   vivid hue (white text on it). A menu that portals out of the scope spreads
-   `examAccentStyle` onto itself (`ExamVersionMenu`). The picked menu row ends in the
+   `bg-pick text-pick-foreground`. The pick is black on white / white on black, **inside an
+   exam's scope too: no button or control wears the exam's colour**. What does is a *mark*
+   (a progress bar, a level square, the day studied), drawn in the **tint** (`bg-tint`,
+   `--tint`): the text colour outside an exam, the exam's vivid hue inside one, which
+   `examAccentStyle` sets. A popup or menu that portals out of the scope spreads
+   `examAccentStyle` onto itself (Today's Syllabus and Analytics popups). The picked menu row ends in the
    `CheckMark`, in the row's text colour.
 3. **A dropdown is a bold label and a chevron** (`inkTrigger`, 40px, `text-base font-semibold`),
    the same on the exam strip, the filter rows and the concept popup's footer; its menu is

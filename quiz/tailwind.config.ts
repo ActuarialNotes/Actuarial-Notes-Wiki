@@ -69,12 +69,15 @@ const config: Config = {
           DEFAULT: 'hsl(var(--popover))',
           foreground: 'hsl(var(--popover-foreground))',
         },
-        // The pick (Ink, style guide §7.0): what is chosen goes solid in it —
-        // black/white, or the exam's own hue inside an exam's scope.
+        // The pick (Ink, style guide §7.0): what is chosen goes solid in it,
+        // black/white everywhere.
         pick: {
           DEFAULT: 'var(--pick)',
           foreground: 'var(--pick-foreground)',
         },
+        // The tint: a mark's fill (a bar, a Level 3 square), the text colour,
+        // or the exam's own hue inside an exam's scope. Never a button's.
+        tint: 'var(--tint)',
         // The redesign's base (style guide §13): the one ground, the level
         // shades and the answer states.
         ground: 'hsl(var(--ground))',

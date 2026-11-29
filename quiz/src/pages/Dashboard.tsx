@@ -572,6 +572,7 @@ export default function Dashboard() {
 
     {overlay === 'syllabus' && activeSyllabus && (
       <SyllabusOverlay
+        accent={activeKey ? examAccentStyle(activeKey) : undefined}
         pct={syllabusPct}
         gain={gain}
         tick={tick}
@@ -586,6 +587,7 @@ export default function Dashboard() {
     {overlay === 'analytics' && isPro && activeSyllabus && activeKey && examLabel && (
       <Suspense fallback={null}>
         <AnalyticsOverlay
+          accent={examAccentStyle(activeKey)}
           trends={trends}
           rows={answerRows}
           examLabel={examLabel}

@@ -11,7 +11,7 @@
 // `performanceAnalytics.ts`, `analyticsInsights.ts`); the heights and
 // positions are `lib/todayAnalytics.ts`.
 
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState, type CSSProperties } from 'react'
 import { ChevronRight } from 'lucide-react'
 import examPages from 'virtual:exam-pages'
 import {
@@ -116,10 +116,14 @@ export interface AnalyticsScreenProps {
 }
 
 /** The overlay Today's Analytics tile opens. */
-export function AnalyticsOverlay({ trends, rows, onClose, ...rest }: AnalyticsScreenProps) {
+export function AnalyticsOverlay({ trends, rows, onClose, accent, ...rest }: AnalyticsScreenProps & {
+  /** The exam's `examAccentStyle`: the popup portals out of Today's scope. */
+  accent?: CSSProperties
+}) {
   const titleId = useId()
   return (
     <Popup onClose={onClose} labelledBy={titleId} className="sm:max-w-[640px]">
+      <div className="contents" style={accent}>
       {trends && rows ? (
         <AnalyticsBody trends={trends} rows={rows} onClose={onClose} titleId={titleId} {...rest} />
       ) : (
@@ -128,6 +132,7 @@ export function AnalyticsOverlay({ trends, rows, onClose, ...rest }: AnalyticsSc
           <LoadingMark />
         </div>
       )}
+      </div>
     </Popup>
   )
 }

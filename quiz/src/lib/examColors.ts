@@ -169,10 +169,9 @@ export function examAccentStyle(examKey: string): CSSProperties | undefined {
     '--exam-accent-muted': examAccent(examKey, 0.45),
     '--exam-accent-soft': examAccent(examKey, 0.14),
     '--exam-accent-vivid': examAccentVivid(examKey),
-    // Inside an exam, what is chosen goes solid in the exam's hue rather than
-    // black/white (the Ink pick, style guide §7.0).
-    '--pick': examAccentVivid(examKey),
-    '--pick-foreground': 'hsl(0 0% 100%)',
+    // Inside an exam, its marks (bars, level squares) take the exam's hue.
+    // Controls don't: the pick stays black/white (style guide §7.0).
+    '--tint': examAccentVivid(examKey),
   } as CSSProperties
 }
 

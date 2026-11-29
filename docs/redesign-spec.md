@@ -691,8 +691,8 @@ What was decided while building it:
   a pill in each. The opening sentence is shown, unnumbered, with its pills. A `*Key concepts:*`
   line is never drawn; its concepts are pills under the sentence above it. A concept with no
   page yet is a pill that doesn't press.
-- **One objective is open at a time**, so the page has one filled button. It shows three lines,
-  then "N more". Which one is open is kept for the browser session, and that history entry is
+- **One objective is open at a time**, so the page has one filled button. It shows every line,
+  with nothing folded. Which one is open is kept for the browser session, and that history entry is
   named for it.
 - **A pill opens the concept in the reader**, over the exam page, on the walk of the syllabus
   (the maintainer's call, 2026-11-23; the first build sent a pill to the concept's page). The

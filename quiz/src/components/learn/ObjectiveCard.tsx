@@ -125,8 +125,6 @@ export function ObjectiveCard({
   figures,
   open,
   onToggle,
-  shown,
-  onShowAll,
   pillState,
   from,
   onOpenPill,
@@ -137,9 +135,6 @@ export function ObjectiveCard({
   figures: SyllabusObjective | null
   open: boolean
   onToggle: () => void
-  /** How many of its lines are on screen (`linesShown`). */
-  shown: number
-  onShowAll: () => void
   pillState: (name: string) => PillState
   from: string
   onOpenPill: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void
@@ -147,7 +142,6 @@ export function ObjectiveCard({
   practice: ReactNode
 }) {
   const Chevron = open ? ChevronUp : ChevronDown
-  const hidden = objective.lines.length - shown
   // The lines stay for a moment after the card is closed, so it folds shut rather than snapping.
   const { mounted, leaving } = usePresence(open, 200)
   return (
@@ -176,21 +170,10 @@ export function ObjectiveCard({
         <div className="reveal min-w-0" data-leaving={leaving || undefined} {...(leaving ? { inert: '' } : {})}>
         <div className="flex flex-col gap-[18px] pt-[18px]">
           <div className="flex flex-col gap-4 border-t border-border">
-            {objective.lines.slice(0, shown).map((line, i) => (
+            {objective.lines.map((line, i) => (
               <Line key={i} line={line} first={i === 0} pillState={pillState} from={from} onOpen={onOpenPill} />
             ))}
           </div>
-          {hidden > 0 && (
-            <button
-              type="button"
-              onClick={onShowAll}
-              aria-expanded={false}
-              className="-mb-1 flex h-12 items-center gap-2.5 border-t border-border text-left text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span className="flex-1">{hidden} more</span>
-              <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-            </button>
-          )}
           {practice}
         </div>
         </div>

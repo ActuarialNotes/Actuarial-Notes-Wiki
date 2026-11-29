@@ -1165,9 +1165,13 @@ def strip_solution_header(text: str) -> tuple[str, str | None]:
 # `Total Point Value` right behind it, since the pre-2014 reports open every
 # question `Question 1:` and must still read as the legacy layout. The sitting
 # prefix is not typed to one case either: Exam 9 Spring 2017 heads Q20 alone
-# `Spring 2017 EXAM 9, QUESTION 20`, and the question went missing.
+# `Spring 2017 EXAM 9, QUESTION 20`, and the question went missing. Exam 6U
+# Spring 2018 puts a label in front of that again — `QUESTION: SPRING 2018
+# EXAM 6U, QUESTION 1` — and its whole report segmented to nothing; its Q22
+# drops the colon (`QUESTION SPRING 2018 EXAM 6US, QUESTION 22`).
 CAS_QUESTION_RE = re.compile(
-    r"(?m)^[ \t]*(?:(?i:SPRING|FALL)[ \t]+\d{4}[ \t]+EXAM[ \t]+[\w-]+[ \t]*,?[ \t]*)?"
+    r"(?m)^[ \t]*(?:QUESTION[ \t]*:?[ \t]*(?=(?i:SPRING|FALL)))?"
+    r"(?:(?i:SPRING|FALL)[ \t]+\d{4}[ \t]+EXAM[ \t]+[\w-]+[ \t]*,?[ \t]*)?"
     r"(?:QUESTION|Question(?=[ \t]*[:#]?[ \t]*\d{1,3}[ \t]*:?\s*(?i:t?otal\s+point\s+value)))"
     r"[ \t]*[:#]?[ \t]*(\d{1,3})\b"
 )

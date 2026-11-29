@@ -153,7 +153,24 @@ Solvency II question did, for the fact check to confirm. Rebuilt: Q13a (all ten 
 measures, each triangle restored), Q16 (the IRIS 7 working as a table, both samples) and Q18a
 (the RBC square root). The line-break check restored three hyphens the report's text layer
 lost (slow-paying, non-slow, going-concern). Open for the fact check: Q6b's NFIP subsidies, the
-same Risk Rating 2.0 question as Spring 2019's Q8b. Next: Spring 2018.
+same Risk Rating 2.0 question as Spring 2019's Q8b.
+
+**Fall 2018's fact check, 29 Nov** (`.verify/_runs/2026-11-29T10-16Z-1ef8.md`): 22 verified, 4
+in review and since resolved by the maintainer (notes on the report's slips in Q13, Q16 and
+Q17, a warning on Q18's RBC formula, which has since gained Rcat and a 3% operational risk
+charge). No figure was wrong; Q6b's subsidies stand (Horn & Webel 2023, p.14: Risk Rating 2.0
+"will not eliminate the three categories"), and Q20's Solvency II is on the Fall 2026 outline
+(Odomirok ch. 25). Its faults came from the converter, which was then fixed: "Sample" dropped
+from "Sample Responses …", a report with a blank heading row filed under the last part, bold
+unique responses and italic variations flattened, a spanning header set loose above its table.
+`question_linebreaks.py` now runs before a paper is written.
+
+**Spring 2018, 29 Nov.** 27 questions, 71 points (the cover's), `cas6u-2018s-q1`–`q27`,
+unverified. Its report heads questions `QUESTION: SPRING 2018 EXAM 6U, QUESTION 1` (and once
+without the colon), which the extractor now reads. Rebuilt: Q10a, Q15a and Q16 a–b; Q15a's
+"– 17.3" (for .173) and Q16b's "(1-1948%)" (for 19.48%) are the report's own and carry a note.
+Kept as printed for the fact check: the booklet's "Graham-Leach-Bliley" (Q5) and Q27's total
+liabilities of 2,160, which its lines do not sum to. Next: Fall 2017.
 
 **Question info** now prints a question's own paper's total from `data/casPassMarks.json`
 (`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't

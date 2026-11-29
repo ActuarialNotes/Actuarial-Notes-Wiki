@@ -563,6 +563,17 @@ class TestPublisherTextDefects(unittest.TestCase):
             self.assertEqual(px.SAMPLE_LEAD_RE.sub("", heading, count=1), heading)
 
 
+class TestQuestionHeadingLabel(unittest.TestCase):
+    def test_a_labelled_sitting_heading_is_a_question(self):
+        # Exam 6U Spring 2018 heads every question this way.
+        m = px.CAS_QUESTION_RE.search("QUESTION: SPRING 2018 EXAM 6U, QUESTION 1 \nTOTAL POINT VALUE: 3.25")
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(1), "1")
+        self.assertEqual(m.start(), 0)
+        m = px.CAS_QUESTION_RE.search("QUESTION SPRING 2018 EXAM 6US, QUESTION 22 \nTOTAL POINT VALUE: 1.75")
+        self.assertEqual((m.group(1), m.start()), ("22", 0))
+
+
 class TestStyledResponses(unittest.TestCase):
     """Bold unique responses and italic variations, read off the page's fonts
     (Exam 6U Fall 2018 Q1: the text layer kept the words and lost the list)."""

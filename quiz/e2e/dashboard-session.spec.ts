@@ -69,7 +69,7 @@ test('Today fits one phone screen down to Start, and Start runs the session as o
   await expect(bar).toHaveAttribute('aria-valuetext', new RegExp(`^Question 1 of ${ids.length}\\. Fix mistakes: 1 of \\d$`))
 })
 
-test('the session length sheet resizes the session, for today or every day', async ({ page }) => {
+test('the session length sheet resizes the session and keeps the choice when closed', async ({ page }) => {
   await setUp(page, true)
   await page.goto('/dashboard')
   const card = page.getByRole('region', { name: "Today's session" })
@@ -80,13 +80,12 @@ test('the session length sheet resizes the session, for today or every day', asy
   await expect(sheet.getByRole('radio').first()).toHaveAccessibleName(/^Today's plan, \d+ minutes/)
   await expect(sheet.getByRole('radio', { name: /^25 minutes/ })).toBeChecked()
   await sheet.getByRole('radio', { name: /^45 minutes/ }).click()
-  await sheet.getByRole('checkbox', { name: 'Use this every day' }).uncheck()
-  await sheet.getByRole('button', { name: 'Done' }).click()
+  // Closed without Done, the new length is still kept, for every day.
+  await page.keyboard.press('Escape')
   await expect(sheet).toHaveCount(0)
   await expect(card.getByRole('button', { name: 'Session length, 45 minutes. Change' })).toBeVisible()
-  // For today only: the every-day length is still 25.
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('actuarial_session_length_v1') ?? '{}'))
-  expect(stored).toEqual({ everyDay: 25, today: { day: '2026-11-07', minutes: 45 } })
+  expect(stored).toEqual({ everyDay: 45 })
 })
 
 test('a plan opens at the length today\'s plan takes, and a longer length goes past it', async ({ page }) => {

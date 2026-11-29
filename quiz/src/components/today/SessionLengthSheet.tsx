@@ -2,9 +2,9 @@
 // plan first, at the minutes it takes; then the four fixed lengths, a shorter
 // one taking part of the plan and a longer one going past it. Each row says
 // how many questions fit and what they are: mistakes to fix, concepts to
-// learn, concepts to review. "Use this
-// every day" keeps the choice as the reader's length (R9); without it the
-// choice is for today.
+// learn, concepts to review. The choice is the reader's length for every day
+// (R9), and it is kept however the sheet is closed: Done, the scrim, Escape
+// or a drag on its handle.
 
 import { useId, useState } from 'react'
 import { CheckMark } from '@/components/CheckMark'
@@ -33,7 +33,7 @@ export function SessionLengthSheet({
   choice: SessionChoice
   /** The rows, with what fits in each for the exam Today shows; without counts a row is its minutes alone. */
   options?: SessionOption[]
-  /** Opened from Settings: the choice is the reader's length for every day, and nothing asks. */
+  /** Opened from Settings: titled as the setting rather than as today's question. */
   standing?: boolean
   onPick: (minutes: SessionChoice, everyDay: boolean) => void
   onClose: () => void
@@ -43,10 +43,15 @@ export function SessionLengthSheet({
   const [picked, setPicked] = useState<SessionChoice>(
     options.some(o => o.choice === choice) ? choice : DEFAULT_SESSION_LENGTH,
   )
-  const [everyDay, setEveryDay] = useState(true)
+  const [changed, setChanged] = useState(false)
+  // Any way out keeps a new choice, not only Done.
+  const close = () => {
+    if (changed) onPick(picked, true)
+    onClose()
+  }
 
   return (
-    <Popup onClose={onClose} labelledBy={titleId}>
+    <Popup onClose={close} labelledBy={titleId}>
       <PopupTitle id={titleId}>{standing ? 'Session length' : 'How long today?'}</PopupTitle>
 
       <div role="radiogroup" aria-label="Session length" className="flex flex-col gap-2.5">
@@ -64,7 +69,7 @@ export function SessionLengthSheet({
               role="radio"
               aria-checked={on}
               aria-label={counts ? `${name}: ${questionsLine(counts)}. ${countsSummary(counts)}` : name}
-              onClick={() => setPicked(option.choice)}
+              onClick={() => { setPicked(option.choice); setChanged(true) }}
               className={cn(
                 'grid min-h-[72px] grid-cols-[88px_minmax(0,1fr)_28px] items-center gap-x-3.5 rounded-[18px] px-[18px] py-3 text-left',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
@@ -98,17 +103,7 @@ export function SessionLengthSheet({
         })}
       </div>
 
-      {!standing && <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-base">
-        <input
-          type="checkbox"
-          checked={everyDay}
-          onChange={e => setEveryDay(e.target.checked)}
-          className="h-5 w-5 shrink-0 accent-[hsl(var(--foreground))]"
-        />
-        Use this every day
-      </label>}
-
-      <Button size="main" className="w-full" onClick={() => { onPick(picked, standing || everyDay); onClose() }}>
+      <Button size="main" className="w-full" onClick={close}>
         Done
       </Button>
     </Popup>

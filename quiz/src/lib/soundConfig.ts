@@ -38,15 +38,35 @@ export type SoundEvent =
   | 'tick'
   | 'toggleOn'
   | 'toggleOff'
-  /** Moving between pages / tabs. */
+  /** Moving to a page deeper in: a sheet laid over the one being read. */
   | 'navigate'
-  /** Opening a card's own actions menu (the header Play button). */
-  | 'actions'
+  /** Going back: the top sheet lifted off. `navigate` falling. */
+  | 'back'
+  /** Moving between the four places: the whole desk pushed sideways. */
+  | 'slide'
+  /** A menu or a dropdown opening: an index card lifted off the pile. */
+  | 'lift'
+  /** …and closing: the card laid back. */
+  | 'lay'
+  /** Something folded open: an objective, a chapter, a `<details>`. */
+  | 'unfold'
+  /** …and folded shut. */
+  | 'fold'
+  /** Something removed: a card from the deck, an exam, a workflow. Slid into the tray. */
+  | 'discard'
+  /** A drag starting: a card picked up off the desk. */
+  | 'pickUp'
+  /** …and the card set down where the drag ended. */
+  | 'putDown'
+  /** Two workflow steps connected: a wooden peg tapped home. */
+  | 'connect'
   // — paper —
   /** A panel or modal slides in. */
   | 'open'
   /** …and slides back out. */
   | 'close'
+  /** A sheet pulled shut by its handle: flicked off the desk, so it never lands. */
+  | 'dismiss'
   /** A flick between pages of the same surface (a flashcard turning over). */
   | 'page'
   /**
@@ -93,6 +113,10 @@ export type SoundEvent =
   | 'launch'
   /** Settling in to study: entering the flashcard study view. */
   | 'study'
+  /** One day of a new study plan filled in on the calendar: a pencil stroke. */
+  | 'planStroke'
+  /** The new plan finished, at the end of Add an exam: the fifth `study` strikes. */
+  | 'planForm'
   // — Quiz Battle —
   /** Buzzing in: a player claims the question (docs/quiz-battle.md). */
   | 'buzz'
@@ -757,16 +781,122 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     lowpass: 6000,
     noise: [{ at: 0, dur: 0.14, from: 400, to: 1200, type: 'lowpass', gain: 0.4, swell: 0.4 }],
   },
-  actions: {
-    // A flashcard's own actions menu: the wooden key, and the card lifted
-    // off the pile a moment after it.
-    gain: 0.6,
-    throttleMs: 45,
+  back: {
+    // Going back: the top sheet lifted off the one under it. The same sheet
+    // as `navigate`, the sweep falling instead of rising, so going in and
+    // coming out are heard as a pair.
+    gain: 0.5,
+    throttleMs: 80,
+    lowpass: 6000,
+    noise: [{ at: 0, dur: 0.13, from: 1200, to: 400, type: 'lowpass', gain: 0.38, swell: 0.15 }],
+  },
+  slide: {
+    // A move between the four places: the whole desk pushed sideways. A flat
+    // band with no rise or fall, since nothing is laid on or lifted off.
+    gain: 0.5,
+    throttleMs: 80,
+    lowpass: 6000,
+    noise: [{ at: 0, dur: 0.16, from: 800, type: 'bandpass', q: 0.6, gain: 0.3, swell: 0.45 }],
+  },
+  lift: {
+    // A menu opening: an index card lifted off the pile. The trigger has
+    // already clicked, so this is only the card coming up, with no slide
+    // and no thud: a menu opens far more often than a popup.
+    gain: 0.55,
+    throttleMs: 60,
     lowpass: 9000,
     noise: [
-      { at: 0, dur: 0.005, from: 4500, type: 'highpass', gain: 0.22, swell: 0 },
-      { at: 0, dur: 0.03, from: 750, type: 'bandpass', q: 6, gain: 0.5, swell: 0 },
-      { at: 0.012, dur: 0.07, from: 1600, to: 2600, type: 'bandpass', q: 1, gain: 0.22, swell: 0.3 },
+      { at: 0, dur: 0.004, from: 4200, type: 'highpass', gain: 0.1, swell: 0 },
+      { at: 0, dur: 0.07, from: 1600, to: 2600, type: 'bandpass', q: 1, gain: 0.24, swell: 0.3 },
+    ],
+  },
+  lay: {
+    // …and the card laid back on the pile: a short brush falling, and the
+    // tap of it settling.
+    gain: 0.55,
+    throttleMs: 60,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.06, from: 2400, to: 1400, type: 'bandpass', q: 1, gain: 0.2, swell: 0.2 },
+      { at: 0.05, dur: 0.012, from: 900, type: 'bandpass', q: 4, gain: 0.26, swell: 0 },
+    ],
+  },
+  unfold: {
+    // A folded sheet opened along its crease: the crease crackling, then
+    // the sheet spreading flat.
+    gain: 0.55,
+    throttleMs: 60,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.006, from: 3200, type: 'bandpass', q: 3, gain: 0.16, swell: 0 },
+      { at: 0.015, dur: 0.006, from: 2800, type: 'bandpass', q: 3, gain: 0.13, swell: 0 },
+      { at: 0.035, dur: 0.006, from: 3500, type: 'bandpass', q: 3, gain: 0.11, swell: 0 },
+      { at: 0.02, dur: 0.12, from: 500, to: 1400, type: 'lowpass', gain: 0.3, swell: 0.5 },
+    ],
+  },
+  fold: {
+    // …and folded back: the sheet coming over, and the crease pressed down
+    // with a fingertip.
+    gain: 0.55,
+    throttleMs: 60,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.1, from: 1400, to: 500, type: 'lowpass', gain: 0.28, swell: 0.2 },
+      { at: 0.09, dur: 0.006, from: 3000, type: 'bandpass', q: 3, gain: 0.14, swell: 0 },
+      { at: 0.105, dur: 0.006, from: 3400, type: 'bandpass', q: 3, gain: 0.1, swell: 0 },
+    ],
+    tones: [{ at: 0.1, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.22, attack: 0.003 }],
+  },
+  discard: {
+    // Something removed: a card slid off the edge of the desk into the tray
+    // below. A falling slide, the flick of its edge, and a muffled knock
+    // from underneath. No note, since removing is no reward, and nothing
+    // sour, since it is no mistake either.
+    gain: 0.55,
+    throttleMs: 90,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.2, from: 1600, to: 300, type: 'lowpass', gain: 0.36, swell: 0.2 },
+      { at: 0.03, dur: 0.008, from: 3800, type: 'highpass', gain: 0.09, swell: 0 },
+      { at: 0.2, dur: 0.03, from: 300, type: 'lowpass', gain: 0.18, swell: 0 },
+    ],
+  },
+  pickUp: {
+    // A drag starting: a card picked up off the desk, its edge leaving the
+    // paper under it.
+    gain: 0.55,
+    throttleMs: 80,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.004, from: 4200, type: 'highpass', gain: 0.12, swell: 0 },
+      { at: 0, dur: 0.06, from: 1200, to: 2600, type: 'bandpass', q: 1, gain: 0.22, swell: 0.3 },
+    ],
+  },
+  putDown: {
+    // …and set down where the drag ended: a soft knock on the desk.
+    gain: 0.55,
+    throttleMs: 80,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.03, from: 700, type: 'lowpass', gain: 0.36, swell: 0 },
+      { at: 0, dur: 0.02, from: 900, type: 'bandpass', q: 3, gain: 0.2, swell: 0 },
+    ],
+    tones: [{ at: 0, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.24, attack: 0.003 }],
+  },
+  connect: {
+    // Two workflow steps joined: a wooden peg tapped into a board, two
+    // knocks, the second higher as it goes home. No note and no climb: a
+    // connection is building, not a right answer.
+    gain: 0.55,
+    throttleMs: 90,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.02, from: 700, type: 'bandpass', q: 5, gain: 0.4, swell: 0 },
+      { at: 0.07, dur: 0.022, from: 1050, type: 'bandpass', q: 6, gain: 0.44, swell: 0 },
+    ],
+    tones: [
+      { at: 0, dur: 0.022, freq: E3, glide: A2, type: 'sine', gain: 0.12, attack: 0.002 },
+      { at: 0.07, dur: 0.03, freq: A3, glide: E3, type: 'sine', gain: 0.14, attack: 0.002 },
     ],
   },
 
@@ -795,6 +925,18 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.15, dur: 0.04, from: 500, type: 'bandpass', q: 3, gain: 0.44, swell: 0 },
     ],
     tones: [{ at: 0.15, dur: 0.08, freq: A2, glide: C2, type: 'sine', gain: 0.66, attack: 0.004 }],
+  },
+  dismiss: {
+    // A sheet pulled shut by its handle: flicked off the edge of the desk.
+    // The slide falls with it and nothing lands, because it didn't land
+    // anywhere. Quieter than `close`: the reader's own hand did the moving.
+    gain: 0.5,
+    throttleMs: 120,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.01, from: 4000, type: 'highpass', gain: 0.07, swell: 0 },
+      { at: 0, dur: 0.14, from: 1200, to: 250, type: 'lowpass', gain: 0.45, swell: 0.1 },
+    ],
   },
   page: {
     // A page turned: the sheet sweeping over, the flick of its edge as it
@@ -1051,6 +1193,34 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       ...bar(A4, { at: 0.05, dur: 0.28, gain: 0.44 }),
       ...bar(E5, { at: 0.15, dur: 0.5, gain: 0.56, hold: 0.04 }),
       { at: 0, dur: 0.6, freq: A2, type: 'sine', gain: 0.18, attack: 0.05 },
+    ],
+  },
+
+  planStroke: {
+    // One day of a new study plan drawn onto the calendar: a short stroke of
+    // the pencil. The forming plays one per day as the sweep fills it, so it
+    // is as quiet as `ruffle` and thinned by its throttle when days go by
+    // faster than strokes can.
+    gain: 0.45,
+    throttleMs: 45,
+    lowpass: 7000,
+    noise: [{ at: 0, dur: 0.028, from: 2400, to: 3400, type: 'bandpass', q: 1.4, gain: 0.14, swell: 0.2 }],
+  },
+  planForm: {
+    // …and the plan finished: the pencil set down and an open fifth struck on
+    // wood. The plan is a beginning, so it doesn't resolve, and the fifth,
+    // like `study`'s, carries no mood.
+    gain: 0.55,
+    throttleMs: 1500,
+    lowpass: 3200,
+    space: 0.15,
+    noise: [
+      { at: 0, dur: 0.03, from: 700, type: 'lowpass', gain: 0.28, swell: 0 },
+      mallet(0.02, 0.16),
+    ],
+    tones: [
+      ...bar(D4, { at: 0.02, dur: 0.8, gain: 0.38, hold: 0.06 }),
+      ...bar(A4, { at: 0.02, dur: 0.8, gain: 0.32, hold: 0.06 }),
     ],
   },
 

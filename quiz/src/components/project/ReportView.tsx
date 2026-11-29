@@ -248,7 +248,7 @@ export function ReportView({
                     <>
                       <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent disabled:opacity-30"><ArrowUp className="h-3.5 w-3.5" /></button>
                       <button type="button" aria-label="Move down" disabled={i === appendices.length - 1} onClick={() => move(i, 1)} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent disabled:opacity-30"><ArrowDown className="h-3.5 w-3.5" /></button>
-                      <button type="button" aria-label="Remove appendix" onClick={() => setAppendices(appendices.filter(x => x.id !== a.id))} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-destructive"><Trash2 className="h-3.5 w-3.5" /></button>
+                      <button type="button" aria-label="Remove appendix" data-sound="discard" onClick={() => setAppendices(appendices.filter(x => x.id !== a.id))} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-destructive"><Trash2 className="h-3.5 w-3.5" /></button>
                     </>
                   )}
                 </div>

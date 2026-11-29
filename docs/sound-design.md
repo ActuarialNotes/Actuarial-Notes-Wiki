@@ -34,7 +34,9 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    (off).
 5. **Paper moves on filtered noise, and lands.** `open`, `close`, `page`,
    `navigate`, `ruffle` and `shuffle` are noise sweeps with no note in them;
-   `open` and `close` end on the soft knock of the sheet landing.
+   `open` and `close` end on the soft knock of the sheet landing. What ends,
+   folds or leaves has a sound as much as what arrives: see "Windows, menus
+   and folds".
 6. **Wood for what is frequent, metal for what is rare.** A right answer, a
    collected card, a level-up and a launch are a soft mallet on a wooden bar
    (`bar`): round, short, nothing sustained above 1 kHz, in a small room. The
@@ -86,8 +88,9 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
 | `quiz/src/lib/soundConfig.ts` | The catalogue: every cue as plain data (tones, noise sweeps, envelopes, levels). Edit sounds here. |
 | `quiz/src/lib/soundEngine.ts` | One AudioContext for the app, the synth that renders a recipe, the pink noise, the shared room, the soft-clipping output stage, the combo counters, and the enabled/volume store (localStorage-backed). The buffers and the output curve are pure functions (`pinkNoise`, `roomImpulse`, `softClipCurve`), tested in `soundEngine.test.ts`. |
 | `quiz/src/lib/soundInteractions.ts` | Pure decision table: given a description of the pressed element, which cue plays. |
-| `quiz/src/components/SoundEffects.tsx` | Mounted once in `App`. One delegated listener gives every control its press cue (see "When a press counts as a press"); also unlocks the AudioContext on the first gesture. |
-| `quiz/src/hooks/useSoundEffects.ts` | `useSoundEffects()` (settings + `play`), plus `useSoundOnMount` / `useSoundOnToggle` for surfaces whose sound belongs to the surface. |
+| `quiz/src/components/SoundEffects.tsx` | Mounted once in `App`. One delegated listener gives every control its press cue (see "When a press counts as a press"), and a change of page its cue (`navigate`, `back`, `slide`); also unlocks the AudioContext on the first gesture. |
+| `quiz/src/lib/overlaySound.ts` · `quiz/src/components/OverlaySound.tsx` | Every dialog, sheet, menu and the reader heard arriving and leaving: the pure decision (`overlayCue`), and the one observer that asks it. See "Windows, menus and folds". |
+| `quiz/src/hooks/useSoundEffects.ts` | `useSoundEffects()` (settings + `play`), plus `useSoundOnMount` / `useSoundOnToggle` for surfaces whose sound belongs to the surface (a celebration, never a popup's open or close). |
 | `SoundSheet` in `quiz/src/components/you/SettingsSheets.tsx` | Settings → Sound: the popup with the on/off switch and the volume. The row shows the volume, or Off. The sidebar's own sound button went with the redesign's You (`docs/redesign-spec.md` §7b); a quiz's More menu still mutes. |
 
 ## Why it doesn't sound synthesized
@@ -289,9 +292,17 @@ rather than bunching notes together.
 | `select` | Picking one of several — an answer option, a tab, a radio |
 | `tick` | Ticking an item in a list of choices — a topic, a concept, a question. A pencil tick, the same either way |
 | `toggleOn` / `toggleOff` | Switches, pitched up or down to match |
-| `navigate` | A route change |
-| `actions` | Opening a flashcard's own actions menu (the header Play button) |
-| `open` / `close` | A panel or modal sliding in or out |
+| `navigate` | A change of page that lays a sheet over the one being read (`push`) |
+| `back` | Back, or a link up a place: the top sheet lifted off (`pop`). `navigate` falling |
+| `slide` | A move between the four places: the desk pushed sideways (`next` / `prev`) |
+| `open` / `close` | A popup, sheet or the reader sliding in or out, however it was closed. Played by `OverlaySound` |
+| `dismiss` | A sheet pulled off the screen by its handle: flicked off the desk, so it never lands |
+| `lift` / `lay` | A menu or dropdown opening and closing: an index card lifted off the pile and laid back |
+| `unfold` / `fold` | A disclosure folded open or shut (`aria-expanded`, a `<summary>`, a pressed Show more): a paper crease |
+| `discard` | Removing something: a card from the deck, an exam, a workflow or a step, Leave on the Return to quiz pill. Slid into the tray |
+| `pickUp` / `putDown` | A drag starting and ending: the Deck's reorder, a workflow card, a Concept Craft card dropped on the board |
+| `connect` | Two workflow steps joined: a wooden peg tapped home |
+| `planStroke` / `planForm` | The study plan forming at the end of Add an exam: a pencil stroke per day filled, then an open fifth |
 | `page` | A flick within one surface — a flashcard turning over, a page already open being returned to |
 | `ruffle` | Stepping through a sequence: a Previous / Next footer, or a drag along the position bar above it. The quietest cue in the app — see "Stepping through a sequence" |
 | `shuffle` | Riffling the flashcard deck into a new order |
@@ -307,7 +318,72 @@ rather than bunching notes together.
 | `begin` | Pressing Start Quiz — every button in the app that opens one. The count-in and one struck note |
 | `launch` | The *second* Start Quiz, on the pre-quiz collect gate: the press that puts a question on screen. Finishes `begin`'s phrase |
 | `study` | Opening the flashcard study view: the Study toggle, a card's "Study" action, "Study again" |
-| `buzz` · `countIn` · `go` · `lockIn` · `opponentIn` · `steal` · `clockTick` · `reaction` · `matchFound` | Quiz Battle's own cues — see "Quiz Battle" below |
+| `buzz` · `countIn` · `go` · `lockIn` · `opponentIn` · `steal` · `clockTick` · `reaction` · `matchFound` | Quiz Battle's own cues — see "Quiz Battle" below. `clockTick` also sounds once as a Practice Exam's timer turns amber |
+
+Some cues are reused for moments outside their family: `page` turns a quiz's
+question (Next, the arrow keys and a swipe alike) and chooses an exam in the
+switcher; `tick` marks a successful copy to the clipboard.
+
+## Windows, menus and folds
+
+Opening used to be wired surface by surface and closing almost never was, so
+Escape, a tap on the backdrop and a sheet pulled down by its handle closed in
+silence. Now one observer, `components/OverlaySound.tsx`, hears every overlay
+come and go, the way `OverlayExit` draws their leaving: anything with
+`paper-scrim`, `paper-fade`, `paper-drop` or `concept-popup-aside`, a
+`role="menu"` or `role="listbox"`, or a `data-overlay-sound`. A surface wires
+none of it.
+
+| What | Arriving | Leaving |
+| --- | --- | --- |
+| A sheet: `Popup`, `InfoSheet`, a dialog, the reader, the PDF reader | `open` | `close`, or `dismiss` when its handle pulled it away |
+| A menu: a dropdown, a `paper-drop` panel, a More menu (`<Popup sound="menu">`) | `lift` | `lay` |
+
+`lib/overlaySound.ts` is the decision, pure and tested:
+
+- **One batch, one cue.** An arrival outranks a leaving (a menu row that opens
+  a popup is heard as the popup opening), and a sheet outranks a menu.
+- **Content changing in place is silent.** The same kind arriving where it
+  left (the exam switcher stepping to its next question, a menu to its next
+  level) plays nothing.
+- **A page move takes its overlays with it**, and has its own cue, so the
+  observer is quiet for `PAGE_MOVE_QUIET_MS` after the address changes.
+- **Nothing before the first gesture**, so a popup restored from the address
+  at load doesn't try to play before the page may.
+
+It runs under reduced motion and during a page move, unlike `OverlayExit`:
+less motion is not less sound. A Close button inside an overlay (an
+`aria-label` starting "Close") plays no press, since the leaving is its cue.
+
+**Folds** are the press listener's: a control with `aria-expanded` (and no
+`aria-haspopup`, which marks a menu's or a dialog's trigger, heard by what it
+opens) or a `<summary>` plays `unfold` or `fold` by the state it is leaving.
+When one objective shuts as another opens, only the press sounds, so only
+`unfold`. Show more unfolds when pressed and is silent when it loads by
+itself.
+
+**A moment's cue can cover what it causes.** Removing something (`discard`)
+and choosing an exam in the switcher (`page`) each close a sheet or a menu and
+may move the page; `holdFollowUps` in `soundEngine.ts` keeps that `close`,
+`lay` and page-move cue quiet for a moment, the way `begin` already covers
+`navigate`.
+
+**Dragging** plays `pickUp` once the drag is past the touch slop and
+`putDown` when the card settles; nothing while it travels. Where a drop does
+something bigger (a connection in Concept Craft) that cue plays instead.
+
+### Silent by design
+
+| Moment | Why |
+| --- | --- |
+| A toast arriving | The action that caused it already sounded (Add to Flashcards is `addToDeck`) |
+| An error, a failed load, no results | Mistakes are silent, and an error is not something the reader did |
+| The Tutor's bubble appearing unasked | Its quiet rules are the feature; tapping the Tutor sounds its panel |
+| The daily goal met | It is met at the end of a quiz, where `complete` already rings |
+| A sheet resized by its handle | A drag, like scrolling: only letting it go off the edge sounds |
+| Podcast play and pause | The voice starting or stopping is the feedback |
+| A timed quiz running out of time | The clock counts on; a sound there would be the buzzer rule 8 forbids |
+| Show more loading as the list nears its foot | Nothing the reader pressed |
 
 ## The cues that start something
 
@@ -470,7 +546,8 @@ happened with the catalogue's. A connection that makes new concepts is
 adds a line alone `correct`, climbing the combo like a run of right answers; a
 pair nothing connects calls `resetCombo` and plays nothing (rule 7), the card
 going back being the whole of the feedback. A topic's last connection is
-`complete`; picking a deck card up to play it by tapping is `select`. The board's own cards, its strengths and the deck's tiles carry
+`complete`; picking a deck card up to play it by tapping is `select`, and a card dragged
+and dropped on the board, not on another card, is `pickUp` then `putDown`. The board's own cards, its strengths and the deck's tiles carry
 `data-sound="none"`: a tap and the start of a drag are the same press, and the
 cue belongs to what the press turns out to have done.
 
@@ -488,9 +565,15 @@ delegated listener, and a `role="checkbox"` gets `tick`. Beyond that,
   running a committing action need it.
 - **Silence one control** — `data-sound="none"`. Use it when something else
   already plays a better cue for that action, so the two don't stack.
-- **A cue that belongs to a surface, not a button** — `useSoundOnMount('open')`
-  for a conditionally-rendered modal, `useSoundOnToggle(open, 'open', 'close')`
-  for one held mounted behind an `open` prop. This is right whenever the
+- **A popup, sheet or menu** — nothing to wire: `OverlaySound` hears it by
+  its class (`paper-scrim`, `paper-drop`, …) or role. Draw a new overlay with
+  one of those classes, or give it `data-overlay-sound="sheet"` / `"menu"`
+  (`"none"` opts it out); `Popup` and `InfoSheet` take `sound="menu"` for a
+  More menu drawn as a popup. Give a menu's trigger `aria-haspopup` so its
+  `aria-expanded` isn't heard as a fold.
+- **A cue that belongs to a surface, not a button** — a celebration rather
+  than a window: `useSoundOnMount('streak')` for a conditionally-rendered
+  overlay, `useSoundOnToggle(active, …)` for one held mounted behind a prop. This is right whenever the
   surface can be opened from several places (the concept popup is reachable
   from wiki links, search, the dashboard and a keyboard shortcut).
 - **A cue for a keyboard path** — the delegated listener sees pointer presses
@@ -507,10 +590,13 @@ itself, so a button inside a `data-sound="none"` card still clicks.
   release, so a scroll that begins on a button is silent. See "When a press
   counts as a press".
 - Each cue has a `throttleMs` so rapid clicking can't machine-gun it.
-- A route change normally plays `navigate`, but not in the ~1.4 s after a
-  `begin` — starting a quiz navigates, and a second rising sweep landing inside
-  the launch's run-up smears the count-in. `msSinceSound` in `soundEngine.ts` is
-  what `SoundEffects` asks.
+- A route change plays the cue of the move the page draws (`routeCue` in
+  `soundInteractions.ts`, over `paperMove`): `navigate` for a push, `back` for
+  a pop, `slide` between places, nothing for a redirect. Not in the ~1.4 s
+  after a `begin` (starting a quiz navigates, and a second sweep landing inside
+  the launch's run-up smears the count-in; `msSinceSound` in `soundEngine.ts`
+  is what `SoundEffects` asks), and not while a moment's cue covers it
+  (`followUpsHeld`).
 - A cue with a `space` keeps its nodes alive for the length of the reverb tail
   so the decay isn't cut off mid-ring.
 - Everything degrades to silence: no Web Audio support, a blocked autoplay

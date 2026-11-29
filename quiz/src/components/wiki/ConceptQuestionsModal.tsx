@@ -16,7 +16,6 @@ import {
   type FacetSelection,
 } from '@/lib/questionFilters'
 import { useQuestionAttempts } from '@/hooks/useQuestionAttempts'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { tallyAttempts } from '@/lib/questionAttempts'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { dialogOpenOver } from '@/lib/layeredDialog'
@@ -42,8 +41,6 @@ interface ConceptQuestionsModalProps {
 }
 
 export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: ConceptQuestionsModalProps) {
-  // Paper: the panel sliding in.
-  useSoundOnMount('open')
   const { byQuestionId: attemptsByQuestionId, tracked: attemptsTracked } = useQuestionAttempts()
   const [questions, setQuestions] = useState<Question[]>([])
   const [loading, setLoading] = useState(true)

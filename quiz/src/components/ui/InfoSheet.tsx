@@ -34,6 +34,7 @@ export function InfoSheet({
   style,
   className,
   dialogRef,
+  sound,
 }: {
   onClose: () => void
   label?: string
@@ -45,6 +46,11 @@ export function InfoSheet({
   style?: CSSProperties
   className?: string
   dialogRef?: Ref<HTMLDivElement>
+  /**
+   * How it is heard arriving and leaving (`lib/overlaySound.ts`): a popup is a
+   * sheet (`open`, `close`), a More menu drawn as one is a `menu` (`lift`, `lay`).
+   */
+  sound?: 'sheet' | 'menu' | 'none'
 }) {
   const panelRef = useRef<HTMLDivElement>(null)
   const backdropRef = useRef<HTMLDivElement>(null)
@@ -55,6 +61,7 @@ export function InfoSheet({
       <div
         ref={dialogRef}
         className={cn('fixed inset-0 flex items-end justify-center sm:items-center sm:p-4 paper-scrim', layer)}
+        data-overlay-sound={sound}
         role="dialog"
         aria-modal="true"
         aria-label={label}

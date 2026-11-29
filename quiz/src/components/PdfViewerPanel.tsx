@@ -14,7 +14,7 @@ import {
 import { SPLIT_MIN_PX, useSplitHeight } from '@/hooks/useSplitHeight'
 import { useDragToClose } from '@/hooks/useDragToClose'
 import { PANE_SHELL, SheetHandle } from '@/components/ui/SheetHandle'
-import { useSoundEffects, useSoundOnMount } from '@/hooks/useSoundEffects'
+import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { usePdfDocument } from '@/hooks/usePdfDocument'
 import { usePdfChapters } from '@/hooks/usePdfChapters'
 import { NavProgressBar } from '@/components/NavProgressBar'
@@ -809,16 +809,11 @@ interface Props {
  * (`components/wiki/PdfPagePanel.tsx`).
  */
 export function PdfViewerPanel({ url, title, subtitle, initialPage, onClose }: Props) {
-  const { play } = useSoundEffects()
-  // A sheet of paper sliding out, same as the concept popup opening.
-  useSoundOnMount('open')
   const { height, resize } = useSplitHeight()
   const [focusMode, setFocusMode] = useState(false)
 
-  const close = useCallback(() => {
-    play('close')
-    onClose()
-  }, [play, onClose])
+  // Its closing is heard by `OverlaySound`, however it closes.
+  const close = onClose
 
   // The handle resizes the pane, and pulled down past its smallest closes it.
   const paneRef = useRef<HTMLElement>(null)

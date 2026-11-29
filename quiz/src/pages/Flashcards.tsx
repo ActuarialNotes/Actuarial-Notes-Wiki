@@ -1054,7 +1054,6 @@ function FlashcardsDeck() {
               <button
                 type="button"
                 data-testid="flashcards-deck"
-                data-sound="open"
                 aria-haspopup="dialog"
                 aria-label={`Deck, ${deckCountLabel(orderedCards.length)}`}
                 onClick={() => setDeckOpen(true)}

@@ -260,7 +260,9 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
       return
     }
     update((wf, now) => link(wf, from, to, now))
-    play('correct')
+    // A peg tapped home, not a right answer: building a workflow doesn't climb
+    // the quiz's combo.
+    play('connect')
     say(`${nameOf(from)} → ${nameOf(to)}`)
   }
 

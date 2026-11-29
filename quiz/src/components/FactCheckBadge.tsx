@@ -3,7 +3,6 @@ import { cn } from '@/lib/utils'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { factCheckBadge, factCheckOverview, formatCheckedDate, type Verification } from '@/lib/verification'
 import { FACT_CHECK_TONE_CLASSES, FACT_CHECK_ICONS } from '@/lib/factCheckTone'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { useIsReadingPdf } from '@/hooks/usePdfReader'
 import { BannerTile, InfoBanner, InfoSheet, Stat } from '@/components/ui/InfoSheet'
 import { FactCheckPanel } from '@/components/FactCheckPanel'
@@ -112,8 +111,6 @@ function FactCheckSheet({
   contentPath,
   contentName,
 }: FactCheckDialogProps) {
-  // Paper: the panel sliding in, the same cue as the question-info sheet.
-  useSoundOnMount('open')
   // A source from the "Checked against" shelf is read over this sheet, and the
   // reader binds Esc itself — so the sheet hands the key over while a document
   // is up, or one press closed the document *and* the record behind it.

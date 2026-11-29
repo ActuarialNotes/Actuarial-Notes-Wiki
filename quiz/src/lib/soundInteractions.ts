@@ -20,6 +20,7 @@
  */
 
 import { SOUND_RECIPES, type SoundEvent } from '@/lib/soundConfig'
+import type { PaperMove } from '@/lib/viewTransition'
 
 /** What the delegated listener managed to learn about the pressed element. */
 export interface InteractionTarget {
@@ -33,6 +34,19 @@ export interface InteractionTarget {
   disabled?: boolean
   /** Checked state *before* the interaction, for checkboxes/switches. */
   checked?: boolean | null
+  /**
+   * Folded open *before* the interaction, for a control that folds something
+   * (`aria-expanded`, or a `<summary>`'s `<details>`); `null` for one that
+   * doesn't.
+   */
+  expanded?: boolean | null
+  /** Opens a menu or a dialog (`aria-haspopup`): the overlay sounds itself. */
+  popup?: boolean
+  /**
+   * A Close button inside an overlay: the overlay is heard leaving
+   * (`components/OverlaySound.tsx`), so the press would be a second cue.
+   */
+  closesOverlay?: boolean
 }
 
 const EVENT_NAMES = new Set<string>(Object.keys(SOUND_RECIPES))
@@ -80,6 +94,8 @@ export function resolveInteractionSound(target: InteractionTarget | null): Sound
     return isSoundEvent(explicit) ? explicit : null
   }
 
+  if (target.closesOverlay) return null
+
   const tag = target.tag.toLowerCase()
   const role = target.role?.toLowerCase() ?? null
   const inputType = target.type?.toLowerCase() ?? ''
@@ -94,6 +110,12 @@ export function resolveInteractionSound(target: InteractionTarget | null): Sound
   }
 
   if (SILENT_TAGS.has(tag)) return null
+
+  // A control that folds something open or shut, the paper crease either
+  // way. A menu's or a dialog's trigger reports `aria-expanded` too, but what
+  // it opens is heard by the overlay observer (`lift`, `open`), so it keeps
+  // the plain press.
+  if (target.expanded != null && !target.popup) return target.expanded ? 'fold' : 'unfold'
 
   if (role && SELECT_ROLES.has(role)) return 'select'
   if (tag === 'a' || tag === 'button' || tag === 'summary') return 'click'
@@ -134,4 +156,20 @@ export interface PressRelease {
  */
 export function pressActivates({ movedPx, onTarget }: PressRelease): boolean {
   return onTarget && movedPx <= PRESS_SLOP_PX
+}
+
+/**
+ * The cue for a change of page, from the move the page draws (`paperMove` in
+ * `lib/viewTransition.ts`): a sheet laid over the one being read is
+ * `navigate`, Back lifting it off is `back`, and a move between the four
+ * places is `slide`. No move (a redirect, a change of query) plays nothing.
+ */
+export function routeCue(move: PaperMove | null): SoundEvent | null {
+  switch (move) {
+    case 'push': return 'navigate'
+    case 'pop': return 'back'
+    case 'next':
+    case 'prev': return 'slide'
+    default: return null
+  }
 }

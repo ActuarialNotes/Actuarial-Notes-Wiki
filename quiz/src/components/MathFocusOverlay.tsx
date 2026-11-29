@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useSoundEffects, useSoundOnMount } from '@/hooks/useSoundEffects'
+import { useSoundEffects } from '@/hooks/useSoundEffects'
 import {
   MATH_FOCUS_BASE_PX,
   fitScale,
@@ -33,8 +33,6 @@ function clampZoom(z: number) {
  * a flashcard, a quiz question — without the caller knowing what it drew.
  */
 export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
-  // Paper: the same sheet-sliding cue every overlay in the app opens with.
-  useSoundOnMount('open')
   const { play } = useSoundEffects()
   const [index, setIndex] = useState(initialIndex)
   const [zoom, setZoom] = useState(1)
@@ -118,6 +116,7 @@ export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
       // Excludes the magnified copy from the delegated tap-to-magnify listener,
       // which would otherwise treat a tap on the equation as a fresh request.
       data-math-magnify="none"
+      data-overlay-sound="sheet"
       className="fixed inset-0 z-[85] flex flex-col bg-background/95 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
@@ -132,7 +131,7 @@ export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
         <button
           type="button"
           onClick={onClose}
-          data-sound="close"
+          data-sound="none"
           className="text-muted-foreground hover:text-foreground p-1"
           title="Close (Esc)"
           aria-label="Close equation focus"

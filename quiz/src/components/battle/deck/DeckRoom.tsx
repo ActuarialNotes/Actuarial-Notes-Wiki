@@ -11,6 +11,7 @@ import { roomConfig, type BattleSetup } from '@/lib/battleSetup'
 import type { HostSession, SessionSnapshot } from '@/lib/battleSession'
 import { formatClock } from '@/lib/quizTiming'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 // **The friend room** (docs/quiz-battle-redesign.md §3.4): *Host | Join*. The
 // host sees the room code as four playing cards, *Send the code*, the two
@@ -84,6 +85,7 @@ function SendCode({ code }: { code: string }) {
     }
     try {
       await navigator.clipboard.writeText(link)
+      playSound('tick') // copied: marked done, in pencil
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch { /* the code is on screen to read out */ }

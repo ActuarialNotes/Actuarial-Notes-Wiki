@@ -127,7 +127,6 @@ export function ProductCard({ item, onOpen, reviewCount = 0 }: { item: StoreItem
     <button
       type="button"
       onClick={onOpen}
-      data-sound="open"
       data-testid={`store-item-${item.id}`}
       data-flip={`store:${item.id}`}
       className={cn(CARD, 'flex flex-row sm:flex-col')}
@@ -191,7 +190,6 @@ export function BookCard({ item, onOpen }: { item: Extract<StoreItem, { type: 'b
     <button
       type="button"
       onClick={onOpen}
-      data-sound="open"
       data-testid={`store-item-${item.id}`}
       data-flip={`store:${item.id}`}
       className={cn(CARD, 'flex flex-row sm:flex-col')}
@@ -303,7 +301,6 @@ export function RegistrationTicket({ item, today, onOpen }: { item: StoreItem; t
     <button
       type="button"
       onClick={onOpen}
-      data-sound="open"
       data-testid={`store-item-${item.id}`}
       data-flip={`store:${item.id}`}
       style={artAccentStyle(examKey)}

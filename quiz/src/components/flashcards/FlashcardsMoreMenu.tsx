@@ -87,7 +87,7 @@ export function FlashcardsMoreMenu({
   const icon = 'h-[22px] w-[22px]'
   const then = (act: () => void) => () => { onClose(); act() }
   return (
-    <Popup onClose={onClose} labelledBy="flashcards-more-title">
+    <Popup onClose={onClose} labelledBy="flashcards-more-title" sound="menu">
       <PopupTitle id="flashcards-more-title" className="sr-only">More</PopupTitle>
       <ul className="-my-2 flex flex-col">
         <Row icon={<BookOpen className={icon} />} label={`Read ${conceptName}`} onClick={then(onRead)} />
@@ -129,7 +129,7 @@ export function FlashcardsMoreMenu({
             <Row icon={<RotateCcw className={icon} />} label="Study them all again" sound="study" onClick={then(onStudyAgain)} />
           </>
         )}
-        <Row icon={<Trash2 className={icon} />} label="Remove this card" onClick={then(onRemove)} />
+        <Row icon={<Trash2 className={icon} />} label="Remove this card" onClick={then(onRemove)} sound="discard" />
         <Row icon={<Keyboard className={icon} />} label="Keyboard shortcuts" onClick={then(onShortcuts)} className="hidden sm:block" />
       </ul>
     </Popup>

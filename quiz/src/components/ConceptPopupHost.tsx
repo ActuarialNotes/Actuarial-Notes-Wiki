@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react'
 import { useConceptPopup, useConceptPopupMounts } from '@/hooks/useConceptPopup'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 
 // The reader (and the wiki's article renderer behind it) is fetched the first
 // time a concept is opened on a page with no reader of its own.
@@ -8,11 +7,6 @@ const ConceptPopup = lazy(() =>
   import('@/components/wiki/ConceptPopup').then(m => ({ default: m.ConceptPopup })),
 )
 
-/** The pane arriving: the reader's own open cue never fires for one mounted open. */
-function Opened() {
-  useSoundOnMount('open')
-  return <ConceptPopup fallback />
-}
 
 /**
  * **A concept opens over the page it was tapped on, wherever that is.** Most
@@ -27,7 +21,7 @@ export function ConceptPopupHost() {
   if (!open || pageHasReader) return null
   return (
     <Suspense fallback={null}>
-      <Opened />
+      <ConceptPopup fallback />
     </Suspense>
   )
 }

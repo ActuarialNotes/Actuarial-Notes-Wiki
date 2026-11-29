@@ -546,7 +546,7 @@ before touching that area**:
   Past papers. An old address of the home that asked the builder for something (`/?topic=…`,
   an autostart, `?concept=`) opens the Quiz screen with the same query (`quizScreenRedirect`).
   See `quizBuilder.ts`, `pastExams.ts` and `oneSearch.ts` below. Flashcards
-  (`pages/Flashcards.tsx`) is one card at a time with Previous, **Practice** and Next at the
+  (`pages/Flashcards.tsx`) is one card at a time with Previous, **Focus** (focus mode) and Next at the
   foot, and **the deck follows the exam in focus** (`lib/flashcardScope.ts`): a card belongs to
   every exam whose syllabus names its concept, a switch shows that exam's cards or all of them,
   and the reader sees only the exams they have added — a card on none of them is under **Not on
@@ -554,7 +554,7 @@ before touching that area**:
   objectives (or the reader's exams), its level square after the name, and **Edit** for removing
   and reordering; adding is **+**, the **Add cards** sheet (`components/flashcards/AddCardsSheet.tsx`):
   one search drawn like the deck, with today's session, the levelled-up concepts not in the deck
-  and the exam's objectives before anything is typed. Shuffle, the back's content and focus mode
+  and the exam's objectives before anything is typed. Practice, shuffle and the back's content
   are in **More**. `/practice/quiz`, `/papers`, `/flashcards`, `/search` and `/project` are sheets over Practice (`deskPlace`), each
   with a back arrow to it (`components/practice/PracticeHeader.tsx`) and no phone navigation
   button of its own. **Phase E, the exam switcher, is built** (§6 and §8): one

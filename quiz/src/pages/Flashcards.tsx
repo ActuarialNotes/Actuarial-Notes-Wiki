@@ -4,6 +4,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Loader2,
+  Maximize2,
+  Minimize2,
   MoreHorizontal,
   Plus,
   Repeat,
@@ -52,11 +54,10 @@ import { extractMathBlockquotes, extractImages, splitDefinition } from '@/lib/wi
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { DeckPopup } from '@/components/flashcards/DeckPopup'
 import { FlashcardsMoreMenu } from '@/components/flashcards/FlashcardsMoreMenu'
-import { PracticeButton } from '@/components/learn/PracticeButton'
+import { usePracticeOverlay } from '@/stores/practiceOverlay'
 import { PRACTICE_HEADER_BUTTON, PracticeHeader } from '@/components/practice/PracticeHeader'
 import { LevelSquare } from '@/components/LevelSquare'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
-import { conceptPracticeUrl } from '@/lib/practiceLaunch'
 import { trackFlashcardReviewed } from '@/lib/analytics'
 import { playSound, resetSoundCombo } from '@/lib/soundEngine'
 import { usePageKeyboard } from '@/hooks/useKeyboard'
@@ -481,7 +482,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
       {/* Again / Got it — the self-assessment loop, revealed once the card is
           flipped. "Got it" marks the card complete and jumps to the next
           unfinished card; "Again" keeps it cycling until it sticks. Both are
-          outlined: the screen's filled button is Practice this. */}
+          outlined: the screen's filled button is Focus. */}
       {flipped && (
         <div className="flex items-stretch gap-2.5">
           <Button
@@ -511,7 +512,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
 
 // Flashcards, a screen under Practice (docs/redesign-spec.md §7a.3, R17): one
 // card at a time between a top row (back, Deck, +, More) and a foot of
-// Previous, Practice this and Next.
+// Previous, Focus and Next.
 //
 // The page proper is `FlashcardsDeck` below; this shell exists only so the
 // add-cards sheet outlives it. `FlashcardsDeck` returns two different trees
@@ -820,10 +821,11 @@ function FlashcardsDeck() {
 
   const completedCount = useMemo(() => cards.filter(c => c.completedAt).length, [cards])
 
-  // "Practice this": a quiz on the card's concept, when the bank has questions
-  // on it — the concept reader's own button and count.
+  // Practice, a row of More: a quiz on the card's concept, when the bank has
+  // questions on it, opened over the page.
   const practiceConcept = activeCard?.kind === 'concept' ? activeCard.name : null
   const practiceCount = useConceptQuestionCount(practiceConcept)
+  const openPractice = usePracticeOverlay(st => st.open)
 
   // Shuffle is a switch: on draws a fresh order, off goes back to the order
   // the deck was in.
@@ -1171,9 +1173,9 @@ function FlashcardsDeck() {
         />
       )}
 
-      {/* The foot is the concept reader's: Previous, Practice this, Next. A
-          card whose concept has no questions shows its place in the deck where
-          the button would be. Focus mode dims it until it is reached for. */}
+      {/* The foot: Previous, Focus, Next. Focus turns focus mode on and off;
+          Practice is a row of More. Focus mode dims the foot until it is
+          reached for. */}
       <div
         ref={footerRef}
         data-testid="flashcards-foot"
@@ -1194,19 +1196,19 @@ function FlashcardsDeck() {
           >
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
           </button>
-          {practiceConcept && practiceCount ? (
-            <PracticeButton
-              to={conceptPracticeUrl(practiceConcept)}
-              concept={practiceConcept}
-              className="flex-1"
-            >
-              Practice
-            </PracticeButton>
-          ) : (
-            <span className="flex-1 text-center text-base font-semibold tabular-nums" data-testid="flashcards-position">
-              {position}
-            </span>
-          )}
+          <button
+            type="button"
+            data-testid="flashcards-focus"
+            aria-pressed={focusMode}
+            title={focusMode ? 'Exit focus (Esc)' : 'Focus mode (F)'}
+            onClick={() => setFocusMode(v => !v)}
+            className="flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+          >
+            {focusMode
+              ? <Minimize2 className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              : <Maximize2 className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
+            <span className="truncate">{focusMode ? 'Exit focus' : 'Focus'}</span>
+          </button>
           <button
             type="button"
             disabled={activeIndex === orderedCards.length - 1}
@@ -1251,7 +1253,7 @@ function FlashcardsDeck() {
           onBackFirst={() => setGlobalFlip(v => !v)}
           backParts={reverseCardModes}
           onBackPart={part => setReverseCardModes(prev => toggleBackPart(prev, part))}
-          onFocus={() => setFocusMode(true)}
+          onPractice={practiceConcept && practiceCount ? () => openPractice(practiceConcept) : undefined}
           completedCount={completedCount}
           onClearCompleted={handleClearCompleted}
           onStudyAgain={handleStudyAgain}

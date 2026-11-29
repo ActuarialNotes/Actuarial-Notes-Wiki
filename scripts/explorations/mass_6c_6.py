@@ -424,7 +424,7 @@ def transition_to_ifrs_17():
            fill="none", stroke=INK, stroke_width="2")
     f.arrow(xc, ym + h / 2, xt + 10, ym + h / 2, colour=INK, width=2)
     f.arrow(xc, yv + h / 2, xt + 10, yv + h / 2, colour=INK, width=2)
-    label(f, xt - 8, 178, "if impracticable", anchor="end", size=11)
+    label(f, xt - 8, 164, "if impracticable", anchor="end", size=11)
     return f
 
 

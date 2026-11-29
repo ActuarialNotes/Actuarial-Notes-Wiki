@@ -206,26 +206,6 @@ export function examFootNotes(page: Pick<ExamPage, 'lead' | 'notes'>): ExamNote[
   return [{ title: 'About', markdown: page.lead }, ...rows]
 }
 
-// ── Folding ──────────────────────────────────────────────────────────────────
-
-/** How many lines an opened objective shows before "N more". */
-export const OBJECTIVE_LINES_SHOWN = 3
-
-/**
- * How many of an objective's lines are shown before the fold. Everything, when
- * the fold would hide a single line or the concept being opened sits past it.
- */
-export function linesShown(objective: ExamObjective, expanded: boolean, focus?: string | null): number {
-  const total = objective.lines.length
-  if (expanded || total <= OBJECTIVE_LINES_SHOWN + 1) return total
-  if (focus) {
-    const key = focus.toLowerCase()
-    const at = objective.lines.findIndex(l => l.pills.some(p => p.name.toLowerCase() === key))
-    if (at >= OBJECTIVE_LINES_SHOWN) return total
-  }
-  return OBJECTIVE_LINES_SHOWN
-}
-
 /** The first objective that names a concept, or -1. */
 export function objectiveOf(objectives: readonly ExamObjective[], concept: string): number {
   const key = concept.toLowerCase()

@@ -121,7 +121,7 @@ results' "Levelled up" rows and (later) `ConceptTile`. Green now means "correct"
 | R6 | **Syllabus and Analytics are overlays on Today**, each opened by its own tile (changed 2026-11-23; the canvas draws them as separate screens) | |
 | R7 | **The exam in focus is the one last used**, on every device; the nearest sitting only the first time | |
 | R8 | **Per exam:** countdown, session, syllabus, Analytics. **Per account:** the week's check marks, streak, level, quests | Studying either exam keeps the streak |
-| R9 | **Session length is one setting**, shared by all exams, with "Use this every day" | |
+| R9 | **Session length is one setting**, shared by all exams; a choice is kept for every day | |
 | R10 | **"Edit" on the exam switcher** holds change date, mark as passed and remove. A passed exam leaves the switcher | Not drawn |
 | R11 | **A visitor's first screen is Add an exam**, with progress kept in the browser | Confirms D-DR2 |
 | R12 | **Answer colours:** green correct, red incorrect, amber partial, grey unanswered | §2.1 |
@@ -213,7 +213,7 @@ This is the part with new logic. Put it in `lib/todaySession.ts`, pure and teste
 
 **The session length sheet** (`Length`): four options, 10, 25, 45 and 120 minutes. Each
 shows what fits as dots, one per question, grouped Fix, Learn, Review. A key under the list
-names the three groups. "Use this every day" keeps the choice (R9). The setting is stored
+names the three groups. A choice is kept for every day, however the sheet is closed (R9). The setting is stored
 with the account, and with the browser for a visitor.
 
 ### 4.4 Syllabus
@@ -599,7 +599,7 @@ building it:
   list rebuilt from the record would never finish. It is finished when everything has been
   tried; "Fix the N you missed" is the questions missed today; "Keep going" builds ten more
   minutes from what is still waiting.
-- **The session length** is kept in the browser and, for "Use this every day", on the account
+- **The session length** is kept in the browser and on the account
   (`user_metadata.session_minutes`).
 - **Until later phases:** the date opens the study plan's settings on the date
   step; the Syllabus overlay links to the exam page; the level badge
@@ -691,8 +691,8 @@ What was decided while building it:
   a pill in each. The opening sentence is shown, unnumbered, with its pills. A `*Key concepts:*`
   line is never drawn; its concepts are pills under the sentence above it. A concept with no
   page yet is a pill that doesn't press.
-- **One objective is open at a time**, so the page has one filled button. It shows three lines,
-  then "N more". Which one is open is kept for the browser session, and that history entry is
+- **One objective is open at a time**, so the page has one filled button. It shows every line,
+  with nothing folded. Which one is open is kept for the browser session, and that history entry is
   named for it.
 - **A pill opens the concept in the reader**, over the exam page, on the walk of the syllabus
   (the maintainer's call, 2026-11-23; the first build sent a pill to the concept's page). The

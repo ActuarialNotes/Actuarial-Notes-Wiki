@@ -35,7 +35,7 @@ import { useExamProgress } from '@/contexts/examProgress'
 import { useAuth } from '@/hooks/useAuth'
 import { daysBetween, todayISO } from '@/lib/studyPlan'
 import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic, todaysPlanConcepts } from '@/lib/examMenu'
-import { examFootNotes, linesShown, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
+import { examFootNotes, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
 import { examStatus } from '@/lib/examStatus'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
@@ -214,15 +214,13 @@ function WikiExamPage() {
 
   // ── The objectives ────────────────────────────────────────────────────────
   const [openIndex, setOpenIndex] = useState<number | null>(() => readOpenObjective(examFileName))
-  const [showAll, setShowAll] = useState<number | null>(null)
-  useEffect(() => { setOpenIndex(readOpenObjective(examFileName)); setShowAll(null) }, [examFileName])
+  useEffect(() => { setOpenIndex(readOpenObjective(examFileName)) }, [examFileName])
   const toggleObjective = useCallback((i: number) => {
     setOpenIndex(prev => {
       const next = prev === i ? null : i
       saveOpenObjective(examFileName, next)
       return next
     })
-    setShowAll(null)
   }, [examFileName])
 
   const openObjective = page && openIndex !== null ? page.objectives[openIndex] ?? null : null
@@ -500,7 +498,6 @@ function WikiExamPage() {
   const shelfRef = useRef<HTMLDivElement>(null)
   useConceptHighlight(shelfRef, `${examFileName}.md`)
 
-  const focus = reading ?? conceptParam
   const partOf = (i: number) => page?.objectives[i]?.part ?? null
 
   return (
@@ -559,8 +556,6 @@ function WikiExamPage() {
                   figures={figures?.[i] ?? null}
                   open={openIndex === i}
                   onToggle={() => toggleObjective(i)}
-                  shown={linesShown(objective, showAll === i, openIndex === i ? focus : null)}
-                  onShowAll={() => setShowAll(i)}
                   pillState={pillState}
                   from={wikiExamId}
                   onOpenPill={onOpenPill}

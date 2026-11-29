@@ -1282,9 +1282,22 @@ Other important `lib/` modules:
   has been read, and one that's no longer published is absent. `syllabusVintages.test.ts`
   holds the table to the vault. Rides the URL as `?vintage=…&changes=dropped`.
   Pure and tested.
-- `amazonPrice.ts` — the **Amazon price** on a resource card's *Get a copy* menu
-  (`components/wiki/GetCopyMenu.tsx`, whose rows — WorldCat, The Actuarial Bookstore (only for a book it stocks), Amazon — each
-  lead with the place's own logo from `quiz/public/copy-sources/`). The price comes from
+- `copyPlaces.ts` / `bookOffers.ts` / `amazonPrice.ts` — the *Get a copy* menu
+  (`components/wiki/GetCopyMenu.tsx`, also the Store's "Where to get it"). `copyPlaces.ts` is the
+  places, grouped Borrow free (WorldCat), Buy new (The Actuarial Bookstore, only for a book it stocks,
+  with its prices and availability transcribed with the day read; Amazon), Ebook and preview (Google
+  Books) and Used and compare prices (AbeBooks, BookFinder), every one a search on the ISBN, each led by
+  the place's own logo from `quiz/public/copy-sources/`. It opens the redesign's `Popup` (outlined
+  `ListPanel`s, no fills). Its country row (`COUNTRY_CODES`: every ISO 3166-1 country and territory
+  plus Kosovo, named by `Intl.DisplayNames` in English and the reader's language; `NATIONAL_STORES` the
+  ones with their own Amazon or AbeBooks site, the rest sent to the .com sites in USD;
+  `hooks/useCopyCountry.ts`: guessed from the time zone, never a location request, changed from a
+  searchable list, kept in localStorage and on the account as `user_metadata.copy_country`, which wins
+  on sign-in) swaps in the national sites and
+  prints a foreign currency as such (US$ / CA$). `bookOffers.ts` reads `quiz/api/book-offers.js`
+  (Google Books, server-side: the ebook's price in that country and how much can be previewed, only for
+  the volume carrying the ISBN). A row with no known price shows none. `amazonPrice.ts` is the **Amazon
+  price** on the amazon.com row. The price comes from
   `quiz/api/amazon-price.js`, which asks Amazon's **Creators API** with an Associates account's
   credentials (Vercel env: `AMAZON_CREATORS_CREDENTIAL_ID` / `_SECRET` / `_VERSION`,
   `AMAZON_PARTNER_TAG`); with none set it answers `price: null` and the row is the plain ISBN

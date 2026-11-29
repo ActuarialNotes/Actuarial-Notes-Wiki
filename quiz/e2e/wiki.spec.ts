@@ -217,7 +217,7 @@ test.describe('resource page', () => {
     const copy = page.getByRole('button', { name: /Get a copy of/ })
     await expect(copy).toBeInViewport()
     await copy.click()
-    await expect(page.getByRole('menu', { name: 'Get a copy from' })).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'Get a copy' })).toBeVisible()
 
     await page.goto('/wiki/resource/' + encodeURIComponent('ALM Strategies for General Insurers (SOA - 2025)'))
     await expect(page.getByLabel(/^Read .* \(PDF\)$/)).toBeInViewport()

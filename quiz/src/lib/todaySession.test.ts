@@ -19,6 +19,7 @@ import {
   sessionConceptKeys,
   sessionCounts,
   sessionFromStored,
+  optionsWithKept,
   sessionIsCurrent,
   sessionRemaining,
   sessionWalk,
@@ -197,6 +198,33 @@ describe('building a session', () => {
     expect(sessionIsCurrent(s, '2026-11-23', 45)).toBe(false)
     expect(sessionIsCurrent(null, '2026-11-23', 25)).toBe(false)
     expect(sessionIsCurrent(s, '2026-11-23', PLAN_LENGTH)).toBe(false)
+  })
+
+  it("rebuilds today's plan kept at the default length once the plan can size it", () => {
+    const s = { ...buildSession('2026-11-23', PLAN_LENGTH, 25, 5, supply), unsized: true }
+    expect(sessionFromStored(JSON.parse(JSON.stringify(s)))).toEqual(s)
+    expect(sessionIsCurrent(s, '2026-11-23', PLAN_LENGTH)).toBe(true)
+    expect(sessionIsCurrent(s, '2026-11-23', PLAN_LENGTH, true)).toBe(false)
+    const sized = buildSession('2026-11-23', PLAN_LENGTH, 35, 7, supply)
+    expect(sessionIsCurrent(sized, '2026-11-23', PLAN_LENGTH, true)).toBe(true)
+  })
+
+  it("gives the kept session's row the card's minutes and counts", () => {
+    const kept = buildSession('2026-11-23', PLAN_LENGTH, 35, 6, supply)
+    const options = [
+      { choice: PLAN_LENGTH, minutes: 20, counts: { fix: 1, learn: 1, review: 1 } },
+      { choice: 10 as const, minutes: 10, counts: { fix: 1, learn: 0, review: 1 } },
+    ]
+    const shown = optionsWithKept(options, kept)
+    expect(shown[0]).toEqual({
+      choice: PLAN_LENGTH,
+      minutes: 35,
+      counts: { fix: kept.fix.length, learn: kept.learn.length, review: kept.review.length },
+    })
+    expect(shown[1]).toBe(options[1])
+    // The plan's row is gone once its concepts are done; the kept session still has one.
+    expect(optionsWithKept(options.slice(1), kept).map(o => o.choice)).toEqual([PLAN_LENGTH, 10])
+    expect(optionsWithKept(options, null)).toBe(options)
   })
 })
 

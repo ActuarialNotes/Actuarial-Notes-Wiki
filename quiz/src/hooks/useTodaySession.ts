@@ -40,6 +40,7 @@ import {
   sessionCounts,
   sessionMinutes,
   sessionFromStored,
+  optionsWithKept,
   sessionIsCurrent,
   sessionIsEmpty,
   sessionRemaining,
@@ -302,6 +303,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     if (!key) return
     const { minutes, n } = sized(forChoice)
     const next = buildSession(today, forChoice, minutes, n, supply)
+    if (forChoice === PLAN_LENGTH && planQuestions === null) next.unsized = true
     if (sessionIsEmpty(next)) {
       setStored(null)
       setEmpty(true)
@@ -311,12 +313,12 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     setEmpty(false)
     setStored(next)
     try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* private window */ }
-  }, [key, today, sized, supply])
+  }, [key, today, sized, supply, planQuestions])
 
   useEffect(() => {
     if (!ready || empty) return
-    if (!sessionIsCurrent(stored, today, choice)) build(choice)
-  }, [ready, empty, stored, today, choice, build])
+    if (!sessionIsCurrent(stored, today, choice, planQuestions !== null)) build(choice)
+  }, [ready, empty, stored, today, choice, build, planQuestions])
 
   const setMinutes = useCallback((next: SessionChoice, everyDay: boolean) => {
     setEmpty(false)
@@ -325,7 +327,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
 
   const mistakeById = useMemo(() => new Map(mistakes.map(m => [m.question.id, m])), [mistakes])
   const view = useMemo(() => {
-    if (!sessionIsCurrent(stored, today, choice)) return null
+    if (!sessionIsCurrent(stored, today, choice, planQuestions !== null)) return null
     return readSession(stored, {
       // Until the misses have loaded nothing reads as fixed.
       isOutstanding: id => mistakesLoading || mistakeById.has(id),
@@ -334,7 +336,12 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       conceptAchieved: name => achievedToday.has(name.toLowerCase()),
       conceptOfMistake: id => mistakeById.get(id)?.problemConcepts[0]?.name ?? null,
     })
-  }, [stored, today, choice, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday])
+  }, [stored, today, choice, planQuestions, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday])
+
+  const shownOptions = useMemo(
+    () => optionsWithKept(options, sessionIsCurrent(stored, today, choice, planQuestions !== null) ? stored : null),
+    [options, stored, today, choice, planQuestions],
+  )
 
   // ── Launching ─────────────────────────────────────────────────────────────
   const [launching, setLaunching] = useState(false)
@@ -387,5 +394,5 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     build(KEEP_GOING_LENGTH)
   }, [length, today, saveLength, build])
 
-  return { choice, setMinutes, view, empty, options, launching, start, missedToday, fixMissed, keepGoing, openConcept, conceptRefs: allConceptRefs }
+  return { choice, setMinutes, view, empty, options: shownOptions, launching, start, missedToday, fixMissed, keepGoing, openConcept, conceptRefs: allConceptRefs }
 }

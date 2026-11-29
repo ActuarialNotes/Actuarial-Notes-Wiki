@@ -754,7 +754,10 @@ export function dayNote(
   practice: { answered: number; correct: number },
   examName: string,
   paced: boolean,
+  /** The day is one the plan keeps free (lib/studyVacation.ts). */
+  vacation = false,
 ): string {
+  if (day >= today && paced && vacation) return 'A study vacation day. Nothing is planned for it.'
   if (day < today) {
     if (practice.answered === 0) return `No practice on ${examName} this day.`
     const q = practice.answered === 1 ? '1 question' : `${practice.answered} questions`

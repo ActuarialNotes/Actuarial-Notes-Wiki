@@ -867,6 +867,71 @@ describe('generateStudyPlan — last_correct_at is read as a local day', () => {
 
 // ── Review concepts: oldest-first sorting ─────────────────────────────────────
 
+describe('generateStudyPlan — study vacation', () => {
+  const today = todayISO()
+  const weekdayOf = (iso: string) => new Date(`${iso}T12:00:00`).getDay()
+
+  it('books nothing on a vacation date, and keeps the whole plan before the ready date', () => {
+    const vacationDays = [addDays(today, 3), addDays(today, 4), addDays(today, 5)]
+    const plan = generateStudyPlan({
+      examId: 'FM', syllabus: largeSyllabus(20), masteryRecords: [], examDate: null,
+      config: { ...config, targetReadyDate: addDays(today, 30), vacationDays },
+    })
+    expect(plan.assignments.length).toBe(60)
+    for (const a of plan.assignments) expect(vacationDays).not.toContain(a.scheduledDate)
+    for (const a of plan.assignments) expect(a.scheduledDate < plan.effectiveReadyDate).toBe(true)
+    expect(plan.status).toBe('on_track')
+  })
+
+  it('keeps a weekday free every week', () => {
+    const plan = generateStudyPlan({
+      examId: 'FM', syllabus: largeSyllabus(30), masteryRecords: [], examDate: null,
+      config: { ...config, targetReadyDate: addDays(today, 45), restWeekdays: [0] },
+    })
+    expect(plan.assignments.length).toBe(90)
+    for (const a of plan.assignments) expect(weekdayOf(a.scheduledDate)).not.toBe(0)
+  })
+
+  it('asks for nothing today when today is a vacation day', () => {
+    const plan = generateStudyPlan({
+      examId: 'FM', syllabus: largeSyllabus(10), masteryRecords: [], examDate: null,
+      config: { ...config, vacationDays: [today] },
+    })
+    expect(plan.todaysConcepts).toEqual([])
+    expect(plan.assignments.some(a => a.scheduledDate === today)).toBe(false)
+  })
+
+  it('asks for nothing today in review mode either', () => {
+    const records = [
+      rec('Bond Price', { state: 'level3', last_correct_at: NOW_ISO }),
+      rec('Coupon Rate', { state: 'level3', last_correct_at: NOW_ISO }),
+    ]
+    const plan = generateStudyPlan({
+      examId: 'FM', syllabus, masteryRecords: records, examDate: addDays(today, 60),
+      config: { ...config, vacationDays: [today] },
+    })
+    expect(plan.status).toBe('review_mode')
+    expect(plan.todaysConcepts).toEqual([])
+  })
+
+  it('sets the vacation aside when it leaves no day to study', () => {
+    const plan = generateStudyPlan({
+      examId: 'FM', syllabus, masteryRecords: [], examDate: null,
+      config: { ...config, targetReadyDate: addDays(today, 3), vacationDays: [today, addDays(today, 1), addDays(today, 2)] },
+    })
+    expect(plan.assignments.length).toBe(6)
+  })
+
+  it('ignores all seven weekdays kept free', () => {
+    const plan = generateStudyPlan({
+      examId: 'FM', syllabus, masteryRecords: [], examDate: null,
+      config: { ...config, restWeekdays: [0, 1, 2, 3, 4, 5, 6] },
+    })
+    expect(plan.assignments.length).toBe(6)
+    expect(plan.todaysConcepts.length).toBeGreaterThan(0)
+  })
+})
+
 describe('generateStudyPlan — reviewConcepts order', () => {
   it('sorts review concepts oldest last_correct_at first in review_mode', () => {
     const oldDate = addDays(todayISO(), -20) + 'T12:00:00Z'

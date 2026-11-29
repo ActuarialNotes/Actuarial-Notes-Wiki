@@ -17,6 +17,9 @@ import { useQuests } from '@/hooks/useQuests'
 import { StudyPlanConfigModal } from '@/components/StudyPlanConfigModal'
 import { DayNoteCard, SessionCard } from '@/components/today/SessionCard'
 import { SessionLengthSheet } from '@/components/today/SessionLengthSheet'
+import { PlanSheet } from '@/components/today/PlanSheet'
+import { VacationSheet } from '@/components/today/VacationSheet'
+import { VacationTodayCard } from '@/components/today/VacationTodayCard'
 import { SyllabusOverlay, SyllabusPanel, type SyllabusObjective } from '@/components/today/SyllabusPanel'
 import {
   AnalyticsLockedPanel,
@@ -62,7 +65,8 @@ import { requestProCelebration } from '@/lib/proCelebration'
 import type { QuestContext } from '@/lib/quests'
 import { computeExamReadiness } from '@/lib/readiness'
 import { localDayKey } from '@/lib/streak'
-import { daysBetween, todayISO } from '@/lib/studyPlan'
+import { addDays, daysBetween, todayISO } from '@/lib/studyPlan'
+import { vacationTester } from '@/lib/studyVacation'
 import { supabase } from '@/lib/supabase'
 import { planShare, syllabusObjectives } from '@/lib/syllabusObjectives'
 import { dayNote, dayPractice, dayTitle, planDayView, planTickPct, sessionConceptKeys, sessionPlanItems, sessionWalk, weeksAround } from '@/lib/todaySession'
@@ -115,7 +119,11 @@ export default function Dashboard() {
   const [analyticsAsked, setAnalyticsAsked] = useState(
     () => new URLSearchParams(location.search).get('show') === 'analytics',
   )
-  const [planConfigStep, setPlanConfigStep] = useState<1 | 2 | 3 | null>(null)
+  const [planConfigStep, setPlanConfigStep] = useState<number | null>(null)
+  /** The plan sheet, or the Study vacation sheet opened from it. */
+  const [planPanel, setPlanPanel] = useState<'plan' | 'vacation' | null>(null)
+  /** Today is a study vacation day and the reader chose to study anyway. */
+  const [studyAnyway, setStudyAnyway] = useState(false)
   // The daily email's footer links to /dashboard?reminders=1. The email's
   // settings live in Settings now; the link still opens them here.
   const [remindersOpen, setRemindersOpen] = useState(
@@ -346,6 +354,17 @@ export default function Dashboard() {
   const dateLabel = examDay ? examDay.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : null
   const shortDate = examDay ? examDay.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null
   const examDateStep: 1 | 2 = activeKey && (LOCALIZED_EXAMS[activeKey]?.length ?? 0) > 0 ? 2 : 1
+  // The plan sheet's rows open the plan's setup at their step, the sheet closing behind it.
+  const openPlanStep = (step: number) => { setPlanPanel(null); setPlanConfigStep(step) }
+
+  // ── Study vacation: the days a paid plan keeps free ───────────────────────
+  // Only days before the exam: a day off after it means nothing to the plan.
+  const isVacation = useMemo(() => {
+    if (!isPro) return () => false
+    const test = vacationTester(planConfig)
+    return (day: string) => (!targetDate || day < targetDate) && test(day)
+  }, [isPro, planConfig, targetDate])
+  const vacationToday = isPro && !!plan && isVacation(today) && !studyAnyway
 
   // ── Analytics (Pro): read above, with the session ─────────────────────────
   const accuracyPct = trends ? accuracyPercent(trends[TILE_SPAN].total) : null
@@ -424,10 +443,13 @@ export default function Dashboard() {
         dayPractice(sessions, examLabel, shownDay, iso => localDayKey(new Date(iso))),
         activeSyllabus?.examLabel ?? 'this exam',
         isPro,
+        isVacation(shownDay),
       )}
       onToday={backToToday}
       upgradeTo={!isPro && !subscriptionLoading && shownDay > today ? upgradePath('plan') : undefined}
     />
+  ) : vacationToday ? (
+    <VacationTodayCard onStudyAnyway={() => setStudyAnyway(true)} onEditPlan={() => setPlanPanel('plan')} />
   ) : session.view ? (
     <SessionCard
       view={session.view}
@@ -512,8 +534,8 @@ export default function Dashboard() {
             <div className="flex items-start gap-10">
               <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{podcast}</div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
-                <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} />
-                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} />
+                <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
+                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} />
                 <div className="border-t border-border pt-7">
                   <SyllabusPanel
                     pct={syllabusPct}
@@ -563,8 +585,8 @@ export default function Dashboard() {
           ) : (
             // Phone: everything down to Start on the first screen.
             <>
-              <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} className={cn('px-2 pt-5', dim)} />
-              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} className={cn('-mx-0.5 pt-4', dim)} />
+              <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
+              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} className={cn('-mx-0.5 pt-4', dim)} />
               <div className="pt-4">{sessionCard}{podcast}</div>
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} plan={planPart} />
@@ -630,6 +652,29 @@ export default function Dashboard() {
         onSave={next => { updatePlanConfig(next); regeneratePlan() }}
         onExamDateChange={date => { if (activeKey) updateTargetDate(activeKey, date) }}
         onClose={() => setPlanConfigStep(null)}
+      />
+    )}
+    {planPanel === 'plan' && activeSyllabus && (
+      <PlanSheet
+        examLabel={activeSyllabus.examLabel}
+        config={planConfig}
+        examDate={targetDate}
+        today={today}
+        onExamDate={() => openPlanStep(examDateStep)}
+        onReadyDate={() => openPlanStep(examDateStep + 1)}
+        onOrder={() => openPlanStep(examDateStep + 2)}
+        onVacation={() => setPlanPanel('vacation')}
+        onRefresh={regeneratePlan}
+        onClose={() => setPlanPanel(null)}
+      />
+    )}
+    {planPanel === 'vacation' && (
+      <VacationSheet
+        config={planConfig}
+        today={today}
+        lastDay={targetDate ?? addDays(today, 365)}
+        onSave={next => { updatePlanConfig(next); regeneratePlan() }}
+        onClose={() => setPlanPanel('plan')}
       />
     )}
     {!isGuest && DAILY_PLAN_EMAIL_ENABLED && remindersOpen && (

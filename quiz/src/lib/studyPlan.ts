@@ -10,6 +10,7 @@ import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3, decayIfStale }
 import { buildMasteryLookup, lookupConceptRecord, resolveConceptState } from '@/lib/conceptMatch'
 import { orderConceptsForPlan } from '@/lib/studyPlanOrder'
 import { localDayKey } from '@/lib/streak'
+import { vacationTester } from '@/lib/studyVacation'
 
 // Bump when the generation logic changes in a way that should invalidate
 // already-cached plans (local + server), forcing one clean regeneration even
@@ -27,7 +28,8 @@ import { localDayKey } from '@/lib/streak'
 // v8: new concepts are paced evenly over the runway; no session is booked past
 // the last study day or after its concept would decay; last_correct_at is read
 // as a local day.
-export const PLAN_CACHE_VERSION = 8
+// v9: study vacation days (lib/studyVacation.ts) are kept free of every session.
+export const PLAN_CACHE_VERSION = 9
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -53,6 +55,10 @@ export interface StudyPlanConfig {
   targetStrengthLevel: TargetStrengthLevel
   planStartDate: string | null     // YYYY-MM-DD; set on first save, used for day numbering
   examVariant?: string | null      // regional variant ID for localized exams (e.g. 'US', 'CA', 'INT')
+  /** Study vacation: dates (YYYY-MM-DD, local) the plan books nothing on. */
+  vacationDays?: string[]
+  /** Study vacation every week: weekdays (0 = Sunday) the plan books nothing on. */
+  restWeekdays?: number[]
 }
 
 export interface ConceptAssignment {
@@ -258,6 +264,15 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
 
   const getState = (c: ConceptEntry) => resolveConceptState(masteryBySlug, c, now)
 
+  // Study vacation: no session is booked on a day the reader keeps free.
+  const isVacation = vacationTester(config)
+  /** The first day on or after `day` that isn't a vacation day. */
+  const nextStudyDate = (day: string) => {
+    let d = day
+    for (let i = 0; i < 400 && isVacation(d); i++) d = addDays(d, 1)
+    return d
+  }
+
   const mastered   = allConcepts.filter(c => getState(c) === 'level3')
   const unmastered = allConcepts.filter(c => getState(c) !== 'level3')
 
@@ -283,8 +298,9 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
       conceptName: c.name,
       topicName: c.topicName,
       topicWeight: c.topicWeight,
-      // Open the review window 7 days before decay; show it immediately if urgent.
-      scheduledDate: addDays(today, Math.max(0, daysUntilDecay - 7)),
+      // Open the review window 7 days before decay; show it immediately if
+      // urgent. A window opening on a vacation day opens on the next study day.
+      scheduledDate: nextStudyDate(addDays(today, Math.max(0, daysUntilDecay - 7))),
       initialState: 'level3' as MasteryState,
     }))
 
@@ -303,7 +319,8 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
     const urgentToday = rmMaintenance
       .filter(({ daysUntilDecay }) => daysUntilDecay <= 7)
       .map(({ c }) => c.name)
-    const todaysConcepts = [...new Set([...urgentToday, ...reviewConcepts])]
+    // A vacation day asks for nothing.
+    const todaysConcepts = isVacation(today) ? [] : [...new Set([...urgentToday, ...reviewConcepts])]
 
     return {
       examId,
@@ -381,21 +398,32 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
 
   const MAX_NEW_PER_DAY = 5
 
-  const lastStudyDay = daysRemaining - 1
-  // Reserve 3 days at the end for the last introduced concept to complete its
-  // full path (intro→level1 on D, level1→level2 on D+1, level2→level3 on D+3).
-  const introDays = Math.max(1, daysRemaining - 3)
+  const dateCache: string[] = []
+  const dayAt = (offset: number) => (dateCache[offset] ??= addDays(today, offset))
+  /** A study vacation day: nothing is booked on it. */
+  const off = (offset: number) => isVacation(dayAt(offset))
+
+  // The days before the ready date that can take a session. Every day kept free
+  // (a ready date the day after a run of vacation days) would leave nothing, so
+  // then the vacation is set aside rather than the plan left empty.
+  let studyDays: number[] = []
+  for (let d = 0; d < daysRemaining; d++) if (!off(d)) studyDays.push(d)
+  const vacationIgnored = studyDays.length === 0
+  if (vacationIgnored) studyDays = Array.from({ length: daysRemaining }, (_, d) => d)
+  const isOff = (offset: number) => !vacationIgnored && off(offset)
+
+  const lastStudyDay = studyDays[studyDays.length - 1]
+  // Reserve 3 study days at the end for the last introduced concept to complete
+  // its full path (intro→level1 on D, level1→level2 on D+1, level2→level3 on D+3).
+  const introSlots = Math.max(1, studyDays.length - 3)
 
   const newAndForgottenCount = sortedUnmastered.filter(
     c => { const s = getState(c); return s === 'new' || s === 'forgotten' },
   ).length
   const dailyNewLimit = Math.min(
     MAX_NEW_PER_DAY,
-    Math.max(1, Math.ceil(newAndForgottenCount / introDays)),
+    Math.max(1, Math.ceil(newAndForgottenCount / introSlots)),
   )
-
-  const dateCache: string[] = []
-  const dayAt = (offset: number) => (dateCache[offset] ??= addDays(today, offset))
 
   /** Local day offset of a stored timestamp (negative for the past). */
   const offsetOfTimestamp = (iso: string) => daysBetween(today, localDayKey(new Date(iso)))
@@ -447,7 +475,7 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
     if (s === 'level2') return sum + 1
     return sum
   }, maintenanceCandidates.length)
-  const targetDailyLoad = Math.ceil(totalSessions / Math.max(1, daysRemaining))
+  const targetDailyLoad = Math.ceil(totalSessions / Math.max(1, studyDays.length))
   const sessionsByDay: number[] = []   // offset → sessions booked that day
   const introsByDay: number[] = []     // offset → new introductions booked that day
   const loadOn = (d: number) => sessionsByDay[d] ?? 0
@@ -460,12 +488,13 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
   function book(earliest: number, latest: number): number {
     let fallback = -1
     for (let d = earliest; d <= latest; d++) {
+      if (isOff(d)) continue
       if (loadOn(d) < targetDailyLoad) return take(d)
       if (fallback === -1 || loadOn(d) < loadOn(fallback)) fallback = d
     }
     if (fallback !== -1) return take(fallback)
     let d = Math.max(earliest, latest + 1)
-    while (loadOn(d) >= targetDailyLoad) d++
+    while (isOff(d) || loadOn(d) >= targetDailyLoad) d++
     return take(d)
   }
   function take(d: number): number {
@@ -519,7 +548,7 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
   }
 
   // Second: introduce new/forgotten concepts at an even pace across the intro
-  // days — concept i is due no earlier than day ⌊i · introDays / N⌋ — so a short
+  // days — concept i is due no earlier than study day ⌊i · introSlots / N⌋ — so a short
   // list on a long runway is spread out rather than finished weeks early, then
   // pre-schedule all three pipeline stages so the true workload is visible from
   // day one.
@@ -530,8 +559,10 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
     // The pace itself sets the day, not the load target: the target is the
     // average of what the pace produces, so holding intros to it would push each
     // one into the next one's day and the whole run past the deadline.
-    let introDay = Math.floor((introIndex++ * introDays) / newAndForgottenCount)
-    while ((introsByDay[introDay] ?? 0) >= dailyNewLimit) introDay++
+    // The pace runs over study days, so a week with a day off introduces the
+    // week's concepts on the other six.
+    let introDay = studyDays[Math.floor((introIndex++ * introSlots) / newAndForgottenCount)]
+    while (isOff(introDay) || (introsByDay[introDay] ?? 0) >= dailyNewLimit) introDay++
     introsByDay[introDay] = (introsByDay[introDay] ?? 0) + 1
     take(introDay)
     // Stage 1: introduce (new/forgotten → level1)
@@ -578,7 +609,7 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
   // conceptsPerDay = average daily new-concept introductions needed to stay on pace.
   // Using neededNewPerDay (uncapped) so the displayed number reflects the true required
   // rate, not the peak pipeline count which inflates due to staged assignments converging.
-  const neededNewPerDay = Math.ceil(newAndForgottenCount / introDays)
+  const neededNewPerDay = Math.ceil(newAndForgottenCount / introSlots)
   const conceptsPerDay = Math.max(1, neededNewPerDay)
 
   // ── Pacing status ─────────────────────────────────────────────────────────

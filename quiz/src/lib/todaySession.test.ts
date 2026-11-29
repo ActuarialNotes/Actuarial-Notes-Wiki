@@ -431,6 +431,9 @@ describe('another day in the card', () => {
     expect(dayNote('2026-11-24', '2026-11-26', none, 'Exam FM', false)).toBe('No practice on Exam FM this day.')
     expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', true)).toBe('Nothing is planned for this day.')
     expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', false)).toBe("This day's session is built when the day comes.")
+    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', true, true)).toMatch(/^A study vacation day\./)
+    // A free reader has no plan to keep the day free in.
+    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', false, true)).toBe("This day's session is built when the day comes.")
   })
 })
 

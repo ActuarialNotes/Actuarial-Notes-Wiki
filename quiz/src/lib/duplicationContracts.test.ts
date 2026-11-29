@@ -26,12 +26,14 @@ import {
   MAX_EMAIL_CONCEPTS,
   MAX_QUIZ_LINK_CONCEPTS,
   deriveTodaysConcepts,
+  isVacationDay,
   planQuizPath,
   describePacing,
   localDateHour,
   type EmailPlanSnapshot,
 } from './dailyEmail'
 import { EXAM_ID_TO_LABEL } from './examIds'
+import { vacationTester } from './studyVacation'
 import { episodeMinutesLabel, planEpisode, podcastClipKey, podcastSlug } from './podcast'
 import { EPISODE_CLIPS } from './podcast.fixtures'
 import { COHORT_CAP, LEAGUE_TIERS, TOP_TIER_INDEX, demoteCount, promoteCount, zoneForRank } from './leagues'
@@ -66,13 +68,14 @@ const EDGE = readFileSync(resolve(REPO, 'supabase/functions/daily-plan-email/ind
 
 interface EmailMirror {
   deriveTodaysConcepts: typeof deriveTodaysConcepts
+  isVacationDay: typeof isVacationDay
   describePacing: typeof describePacing
   localDateHour: typeof localDateHour
   MAX_EMAIL_CONCEPTS: number
 }
 
 function loadEmailMirror(): EmailMirror {
-  const names = ['deriveTodaysConcepts', 'describePacing', 'localDateHour'] as const
+  const names = ['deriveTodaysConcepts', 'isVacationDay', 'describePacing', 'localDateHour'] as const
   const max = EDGE.match(/const MAX_EMAIL_CONCEPTS = (\d+)/)
   if (!max) throw new Error('MAX_EMAIL_CONCEPTS not found in the edge function')
   const body = names.map(n => functionSource(EDGE, n)).join('\n\n')
@@ -110,6 +113,24 @@ describe('daily email: the edge function mirrors lib/dailyEmail.ts', () => {
     for (const [p, today, expected] of derivations) {
       expect(deriveTodaysConcepts(p, today)).toEqual(expected)
       expect(mirror.deriveTodaysConcepts(p, today)).toEqual(expected)
+    }
+  })
+
+  it('isVacationDay: the golden vectors hold for both, and agree with the app', () => {
+    // 2026-11-29 is a Sunday.
+    const vectors: Array<[EmailPlanSnapshot, string, boolean]> = [
+      [{}, '2026-11-29', false],
+      [{ config: { vacationDays: ['2026-12-24'] } }, '2026-12-24', true],
+      [{ config: { vacationDays: ['2026-12-24'] } }, '2026-12-23', false],
+      [{ config: { restWeekdays: [0] } }, '2026-11-29', true],
+      [{ config: { restWeekdays: [0] } }, '2026-11-30', false],
+      [{ config: { restWeekdays: [0, 1, 2, 3, 4, 5, 6] } }, '2026-11-29', false],
+      [{ config: { restWeekdays: [0, 1, 2, 3, 4, 5, 6], vacationDays: ['2026-11-29'] } }, '2026-11-29', true],
+    ]
+    for (const [p, today, expected] of vectors) {
+      expect(isVacationDay(p, today)).toBe(expected)
+      expect(mirror.isVacationDay(p, today)).toBe(expected)
+      expect(vacationTester(p.config)(today)).toBe(expected)
     }
   })
 

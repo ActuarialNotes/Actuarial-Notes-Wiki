@@ -580,6 +580,7 @@ export default function Dashboard() {
         current={readingConcept}
         examLabel={activeSyllabus.examLabel}
         guideTo={syllabusRoute}
+        accentStyle={activeKey ? examAccentStyle(activeKey) : undefined}
         onClose={() => setOverlay(null)}
       />
     )}

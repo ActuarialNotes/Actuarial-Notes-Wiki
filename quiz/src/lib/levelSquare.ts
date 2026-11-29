@@ -11,8 +11,10 @@
  * A concept in today's session wears a second outline in the text colour, set
  * 2px off the square.
  *
- * The shades carry no hue on purpose: on a redesigned screen green means a
- * correct answer and nothing else (`lib/answerState.ts`). `MasteryBadge` and
+ * Outside an exam the shades are neutral. Inside one (`examAccentStyle`) they
+ * take the exam's hue: Level 1 and 2 its accent at two strengths, Level 3 and
+ * the outlines its vivid fill. Never green: on a redesigned screen green means
+ * a correct answer and nothing else (`lib/answerState.ts`). `MasteryBadge` and
  * its green ladder stay for the screens not yet redesigned.
  */
 
@@ -22,10 +24,10 @@ import { MASTERY_LABEL } from './masteryBadge'
 /** Fill and edge per state. Every class is a token, so both themes follow. */
 export const LEVEL_SQUARE_LOOK: Record<MasteryState, string> = {
   new: 'border-[1.5px] border-border',
-  level1: 'bg-level-1',
-  level2: 'bg-level-2',
-  level3: 'bg-foreground',
-  forgotten: 'border-[1.5px] border-dashed border-foreground',
+  level1: 'bg-[var(--level-accent-1,hsl(var(--level-1)))]',
+  level2: 'bg-[var(--level-accent-2,hsl(var(--level-2)))]',
+  level3: 'bg-pick',
+  forgotten: 'border-[1.5px] border-dashed border-pick',
 }
 
 export type LevelSquareSize = 'xs' | 'sm' | 'md' | 'lg'
@@ -44,7 +46,7 @@ export const LEVEL_SQUARE_SIZE: Record<LevelSquareSize, string> = {
 }
 
 /** The outline a square takes while its concept is in today's session. */
-export const LEVEL_SQUARE_TODAY = 'outline outline-2 outline-offset-2 outline-foreground'
+export const LEVEL_SQUARE_TODAY = 'outline outline-2 outline-offset-2 outline-pick'
 
 /** What a square says to a screen reader: its level, and "in today's session". */
 export function levelSquareLabel(state: MasteryState, today = false): string {

@@ -173,6 +173,10 @@ export function examAccentStyle(examKey: string): CSSProperties | undefined {
     // black/white (the Ink pick, style guide §7.0).
     '--pick': examAccentVivid(examKey),
     '--pick-foreground': 'hsl(0 0% 100%)',
+    // A concept's level squares (lib/levelSquare.ts): Level 1 and 2 as the
+    // accent at two strengths, Level 3 as the pick.
+    '--level-accent-1': examAccent(examKey, 0.4),
+    '--level-accent-2': examAccent(examKey, 0.7),
   } as CSSProperties
 }
 

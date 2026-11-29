@@ -121,13 +121,24 @@ describe('questionFigures', () => {
   const figure = (question: Question, key: string) =>
     questionFigures(question).find(f => f.key === key)
 
-  it('reads a point-paced paper\'s question: its points, the paper\'s, and its time', () => {
-    const question = { ...q({ exam: 'Exam ALTAM', year: 2024, type: 'multi-part' }), points: 10 } as Question
+  it('reads a CAS paper\'s question: its points, its own paper\'s total, and its time', () => {
+    const question = { ...q({ exam: 'Exam 6U', year: 2017, session: 'Spring', type: 'multi-part' }), points: 3 } as Question
     expect(questionFigures(question).map(f => f.key)).toEqual(['points', 'paper', 'time', 'format'])
-    expect(figure(question, 'paper')).toMatchObject({ value: '60', label: 'points on the paper' })
+    // The sitting's own total, not the pace table's 77 for today's paper.
+    expect(figure(question, 'paper')).toMatchObject({ value: '73.5', label: 'points on the paper' })
+    expect(figure(question, 'format')).toMatchObject({ value: 'Written', label: 'answer' })
+  })
+
+  it('reads the paper a moved question was sat on', () => {
+    const question = { ...q({ exam: 'Exam 9', originally_exam: 'Exam 7', year: 2019, session: 'Spring' }), points: 2 } as Question
+    expect(figure(question, 'paper')).toMatchObject({ value: '54.75' })
+  })
+
+  it('prints no paper total the pass-mark tables don\'t list', () => {
+    const question = { ...q({ exam: 'Exam ALTAM', year: 2024, type: 'multi-part' }), points: 10 } as Question
+    expect(questionFigures(question).map(f => f.key)).toEqual(['points', 'time', 'format'])
     expect(figure(question, 'time')).toMatchObject({ value: '30 min' })
     expect(figure(question, 'time')?.label).toBeUndefined()
-    expect(figure(question, 'format')).toMatchObject({ value: 'Written', label: 'answer' })
   })
 
   it('shows no paper total for an undated question, and no time without points on a point-paced exam', () => {

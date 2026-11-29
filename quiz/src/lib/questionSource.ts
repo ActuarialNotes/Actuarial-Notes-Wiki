@@ -1,4 +1,5 @@
 import { getSittingPdfLink, type ExamPdfLink } from '@/data/examPdfLinks'
+import passMarkData from '@/data/casPassMarks.json'
 import { EXAM_LABEL_TO_ID } from './examIds'
 import { normalizeSession, paperQuestionNumber, sittingLabel } from './pastExams'
 import { isVaultQuestionId, questionPublisher } from './questionPublisher'
@@ -165,23 +166,42 @@ const FORMAT_FIGURE: Record<Question['type'], { value: string; label: string }> 
   'multi-part': { value: 'Written', label: 'answer' },
 }
 
+interface PassMarkSitting { session: string; year: number; totalPoints: number }
+
+/**
+ * The total points of the paper a question was sat on, as the CAS's pass-mark
+ * tables print it (`data/casPassMarks.json`) — Exam 6U Spring 2017 is 73.5,
+ * Fall 2019 69.25. Null for a paper the tables don't list (an SOA paper, a
+ * sitting after 2019): the pace table's points are today's paper, not this one.
+ */
+export function paperTotalPoints(examLabel: string, year: number | undefined, session: string | undefined): number | null {
+  if (!year) return null
+  const exams = passMarkData.exams as Record<string, { sittings: PassMarkSitting[] }>
+  const sittings = exams[examLabel]?.sittings ?? []
+  const wanted = normalizeSession(session)
+  const matches = sittings.filter(s => s.year === year && (!wanted || normalizeSession(s.session) === wanted))
+  // An exam sat once a year names no session; two matches would be a guess.
+  return matches.length === 1 ? matches[0].totalPoints : null
+}
+
 /**
  * The figures the Info popup's banner carries, each only where it is known:
- * the question's points (none printed, none shown); the paper's points, for a
- * question sat on a paper paced by the point; the time the question gets at its
+ * the question's points (none printed, none shown); the total points of the
+ * paper it was sat on, where the CAS's tables print it (`paperTotalPoints`);
+ * the time the question gets at its
  * exam's pace (`quizTiming.ts` — nothing for an exam with no pace, or a
  * point-paced question with no points); and its format.
  */
 export function questionFigures(
-  question: Pick<Question, 'exam' | 'originally_exam' | 'year' | 'points' | 'type'>,
+  question: Pick<Question, 'exam' | 'originally_exam' | 'year' | 'session' | 'points' | 'type'>,
 ): QuestionFigure[] {
   const figures: QuestionFigure[] = []
   if (question.points > 0) {
     figures.push({ key: 'points', value: String(question.points), label: question.points === 1 ? 'point' : 'points' })
   }
-  const paperPace = paceForExam(question.originally_exam?.trim() || question.exam)
-  if (question.year && paperPace?.per === 'point') {
-    figures.push({ key: 'paper', value: String(paperPace.units), label: 'points on the paper' })
+  const paperTotal = paperTotalPoints(question.originally_exam?.trim() || question.exam, question.year, question.session)
+  if (paperTotal !== null) {
+    figures.push({ key: 'paper', value: String(paperTotal), label: 'points on the paper' })
   }
   const pace = paceForExam(question.exam)
   if (pace && (pace.per === 'question' || question.points > 0)) {

@@ -112,6 +112,70 @@ word gaps and thousands commas survive; the booklet ends at `END OF EXAMINATION`
 second-level `o` bullet becomes a nested item. What was still left was fixed by hand, 19 edits
 and 5 rewritten explanations, each listed in the pilot's report to the maintainer.
 
+The maintainer accepted the defaults for D32 to D37 on 29 Nov, and with them the pilot. Q14 and
+Q21 now carry a warning above the explanation, as a `[!trap]` card like a concept page's (the
+paper predates the NAIC's 2019 revisions and the 2017 tax act); question explanations draw
+callouts since then.
+
+**Fall 2019, 29 Nov.** 27 questions, 69.25 points (the cover's total),
+`questions/exam-6u/cas6u-2019f-q1`–`q27`, unverified. Every prompt and exhibit was transcribed
+from the page images, not shipped from OCR. One is `off_syllabus`: Q1, on telematics UBI, for
+the same reason as Spring 2017's Q1. Seven explanations were reorganised from a garbled text
+layer (Q12, Q15, Q17, Q19, Q20, Q22, the publisher's figures throughout), and Q2's and Q25's
+sample answers get back the bold and italics their "Bolded sample answers indicate…" note
+refers to.
+
+**Spring 2019, 29 Nov.** 24 questions, 67 points (the cover's total; the research's regex had
+summed 66.5), `cas6u-2019s-q1`–`q24`, unverified, every prompt and exhibit transcribed from the
+page images. Q1 (telematics UBI) is `off_syllabus`. The paper's Q24 says "all three accident
+years" over data for two; the prompt keeps the paper's words and the answer opens on a note
+quoting the examiner's report, which treats it as two. Explanations rebuilt from a garbled text
+layer: Q11a (eleven samples, each reason once), Q12a (the accepted variants listed), Q13c (the
+RBC square root and its exponents), Q15 (the R5 working as a table), Q18 and Q24a; Q24a's report
+gets back its exponents. Open for the fact check: Q8b's NFIP subsidies (pre-FIRM, grandfathering)
+predate FEMA's Risk Rating 2.0, and the vault has no page to cite for the change yet, so no
+warning is written.
+
+**Fall 2019's fact check, 29 Nov** (`.verify/_runs/2026-11-29T09-38Z-3b0f.md`): 25 verified,
+2 left open and both since resolved by the maintainer. No exhibit figure, prompt word or keyed
+figure was wrong; the faults were text broken at the report's line ends (a lost hyphen, merged
+lines) and one rebuilt explanation that dropped a definition. Q12a now uses the report's
+Sample 2, since Sample 1 subtracts 132 where the table says 133; Q8c carries a warning that
+FEMA dropped the non-compete clause from FY2019 (Horn & Webel 2023, pp.15-17). Two changes for
+the papers after it: a line-break check (lost hyphens, two lines of working on one) runs before
+a paper is written, and a rebuilt explanation keeps the report's alternative samples and
+follows one whose arithmetic closes.
+
+**Fall 2018, 29 Nov.** 26 questions, 69.5 points (the cover's), `cas6u-2018f-q1`–`q26`,
+unverified, every prompt and exhibit transcribed from the page images. None is off the
+syllabus; Q20 (Solvency II technical provisions and ORSA) stays on it as Spring 2017's
+Solvency II question did, for the fact check to confirm. Rebuilt: Q13a (all ten sample
+measures, each triangle restored), Q16 (the IRIS 7 working as a table, both samples) and Q18a
+(the RBC square root). The line-break check restored three hyphens the report's text layer
+lost (slow-paying, non-slow, going-concern). Open for the fact check: Q6b's NFIP subsidies, the
+same Risk Rating 2.0 question as Spring 2019's Q8b.
+
+**Fall 2018's fact check, 29 Nov** (`.verify/_runs/2026-11-29T10-16Z-1ef8.md`): 22 verified, 4
+in review and since resolved by the maintainer (notes on the report's slips in Q13, Q16 and
+Q17, a warning on Q18's RBC formula, which has since gained Rcat and a 3% operational risk
+charge). No figure was wrong; Q6b's subsidies stand (Horn & Webel 2023, p.14: Risk Rating 2.0
+"will not eliminate the three categories"), and Q20's Solvency II is on the Fall 2026 outline
+(Odomirok ch. 25). Its faults came from the converter, which was then fixed: "Sample" dropped
+from "Sample Responses …", a report with a blank heading row filed under the last part, bold
+unique responses and italic variations flattened, a spanning header set loose above its table.
+`question_linebreaks.py` now runs before a paper is written.
+
+**Spring 2018, 29 Nov.** 27 questions, 71 points (the cover's), `cas6u-2018s-q1`–`q27`,
+unverified. Its report heads questions `QUESTION: SPRING 2018 EXAM 6U, QUESTION 1` (and once
+without the colon), which the extractor now reads. Rebuilt: Q10a, Q15a and Q16 a–b; Q15a's
+"– 17.3" (for .173) and Q16b's "(1-1948%)" (for 19.48%) are the report's own and carry a note.
+Kept as printed for the fact check: the booklet's "Graham-Leach-Bliley" (Q5) and Q27's total
+liabilities of 2,160, which its lines do not sum to. Next: Fall 2017.
+
+**Question info** now prints a question's own paper's total from `data/casPassMarks.json`
+(`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't
+list; it used to print the pace table's points for today's paper.
+
 Size: 14 papers. Exam 5's and 6C's papers ran at about 300k tokens each to verify; conversion
 is on top of that and is mostly OCR residue.
 
@@ -158,7 +222,7 @@ any in-development exam's would be.
 
 ### Step 4. The CIA's exams
 
-After D34 below is settled. Twenty-seven papers, English first: the two Capstone sittings, then
+D34 is settled (its default, 29 Nov). Twenty-seven papers, English first: the two Capstone sittings, then
 each track's F1, F2 and F3, property and casualty first. Ids `cia-<exam>-<year><s|f>-q<n>`. The
 zips' contents were not read (only F3PC's file list was), so the first task is opening all of
 them and recording which questions have a sample solution.
@@ -171,7 +235,7 @@ exists (D35).
 
 ## 4. Decisions for the maintainer
 
-Numbered on from the content plan's §6. Each has a default the plan above is written to.
+Numbered on from the content plan's §6. Each has a default the plan above is written to. **All six were settled on 29 Nov 2026 as their defaults.**
 
 | # | Question | Default |
 |---|---|---|

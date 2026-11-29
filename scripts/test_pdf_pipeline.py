@@ -2199,3 +2199,202 @@ class TestEquationDebris(unittest.TestCase):
         self.assertFalse(px.equation_debris("Statement I is correct – PCA finds a low dimension representation."))
         self.assertFalse(px.equation_debris("| t | 1 | 2 | 3 |\n|---|---|---|---|\n| y | 31 | 35 | 37 |"))
         self.assertFalse(px.equation_debris("I.\nWhen m = p, random forest and bagging are the same procedure."))
+
+
+# ─── What the Exam 6U Spring 2017–2019 fact checks found ──────────────────────
+#
+# Each case is a real before/after from `git log -p questions/exam-6u/`: the
+# fact-check commits 40180137 (Spring 2017), 30d57724 (Spring 2018) and
+# 5c3e2f65 (Spring 2019).
+
+
+class TestExam6USpringChecks(unittest.TestCase):
+    def test_a_spaced_decimal_total_is_read_whole(self):
+        # Spring 2019 prints Q10's total as `4. 5`; it was read as 4.
+        parsed = px.parse_cas_question(
+            "QUESTION: SPRING 2019 EXAM 6U, QUESTION 10\nTOTAL POINT VALUE: 4. 5 \n"
+            "LEARNING OBJECTIVE(S): C3\nSAMPLE ANSWERS\nPart a: 2. 75 points\nSample 1\nx = 1\n"
+            "Part b: 0.75 point\nSample 1\ny = 2\nPart c: 1 point\nSample 1\nz = 3\n"
+            "EXAMINER'S REPORT\nPart a\nFine.\n")
+        self.assertEqual(parsed["points"], 4.5)
+        self.assertEqual([p["points"] for p in parsed["parts"]], [2.75, 0.75, 1.0])
+        self.assertEqual(px.point_value("2."), 2.0)
+        self.assertEqual(px.point_value(".5"), 0.5)
+
+    def test_every_heading_variant_of_spring_2018_is_a_question(self):
+        for heading, num in [("QUESTION: SPRING 2018 EXAM 6U, QUESTION 1", 1),
+                             ("QUESTION SPRING 2018 EXAM 6U, QUESTION 9", 9),
+                             ("QUESTION: SPRING 2018 EXAM 6US, QUESTION 14", 14),
+                             ("QUESTION SPRING 2018 EXAM 6US, QUESTION 22", 22)]:
+            m = px.CAS_QUESTION_RE.search(heading + " \nTOTAL POINT VALUE: 2")
+            self.assertIsNotNone(m, heading)
+            self.assertEqual(int(m.group(1)), num)
+
+    def test_a_label_over_its_working_stays_on_its_own_line(self):
+        # Spring 2017 Q14: `Reinsurer A` / `Provision = …` reflowed into one line.
+        block = ("Reinsurer A\n"
+                 "Provision = [Total Recoverable] – [Total Collateral] + [20% of recoverable on paid over 90 days not\n"
+                 "in dispute] + [20% of total amounts in dispute]\n"
+                 "Ratio less than 20%, so not slow-paying\n"
+                 "Provision = 20% of recoverable on paid over 90 days (all amounts) = 20% * (150 + 50) = 40, less\n"
+                 "than total recoverable of 2,500 + 500 = 3,000")
+        width = px.text_width(block.splitlines() * 2)
+        out = px.reflow_block(block, width).splitlines()
+        self.assertEqual(out[0], "Reinsurer A")
+        self.assertTrue(out[1].startswith("Provision = ") and out[1].endswith("in dispute]"), out[1])
+        self.assertIn("Ratio less than 20%, so not slow-paying", out)
+        # Without a width (a short block) nothing changes from before.
+        self.assertTrue(px.reflow_block(block).startswith("Reinsurer A Provision"))
+
+    def test_a_step_with_no_punctuation_ends_where_the_report_ends_it(self):
+        # Spring 2018 Q14: "No more EP" / "Inv. Inc. = …" ran into one line.
+        lines = ["The policy is written on January 1, 2016 and the premium of $6,500 is paid that day",
+                 "and invested at an annual interest rate of 5% until the losses on it are paid out.",
+                 "Interest on the premium for the policy is earned over the year at 5% on the balance",
+                 "held, with the unearned premium released evenly across the twelve months of the",
+                 "policy term, and the investment income credited to the line at the end of the year.",
+                 "No more EP",
+                 "Inv. Inc. = (6500 + 325) * 5% = 341.25"]
+        out = px.reflow_block("\n".join(lines), px.text_width(lines)).splitlines()
+        self.assertEqual(out[-2:], lines[-2:])
+        # Full lines still wrap on to the next: the next word would not have fitted.
+        self.assertEqual(len(out), 4, out)
+        self.assertTrue(out[1].startswith("Interest on") and out[1].endswith("end of the year."), out)
+
+    def test_a_compound_broken_at_its_own_hyphen_keeps_no_space(self):
+        # Spring 2018 Q5: "Gramm-" / "Leach-Bliley" became "Gramm- Leach-Bliley".
+        out = px.reflow_block("the major results and consequences of the Gramm-\nLeach-Bliley Act, and why")
+        self.assertIn("Gramm-Leach-Bliley Act", out)
+        self.assertIn("exposure", px.reflow_block("the earned expo-\nsure for the year"))
+
+    def test_a_table_cut_at_a_page_break_is_rejoined(self):
+        # Spring 2019 Q21 Part c: the header of the second half was the first
+        # half's last row finishing.
+        before = ("| Difference in: | 0% retainer of intercompany pooling | 100% Quota Share reinsurance |\n"
+                  "|---|---|---|\n"
+                  "| SAO | Reads like the lead company's. | A normal opinion. |\n"
+                  "| SCOPE | Intercompany pooling | No disclosure of agreement |\n"
+                  "\n"
+                  "|  | disclosure needed | needed in SCOPE |\n"
+                  "|---|---|---|\n"
+                  "| Collectability | No disclosure required | Disclose it |")
+        self.assertTrue(mdmath.split_tables(before))
+        after = mdmath.join_split_tables(before)
+        self.assertIn("| SCOPE | Intercompany pooling disclosure needed | "
+                      "No disclosure of agreement needed in SCOPE |", after)
+        self.assertEqual(sum(1 for l in after.splitlines() if l.startswith("|---")), 1)
+        self.assertIn("| Collectability |", after)
+        self.assertEqual(mdmath.split_tables(after), [])
+        # Two tables that only sit together are left alone.
+        two = "| A | B |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n\n| C | D |\n|---|---|\n| 5 | 6 |"
+        self.assertEqual(mdmath.join_split_tables(two), two)
+        self.assertEqual(mdmath.split_tables(two), [])
+
+    def test_a_loose_cell_between_two_tables_is_flagged(self):
+        text = ("| Year | Paid |\n|---|---|\n| 2016 | 10 |\n| 2017 | 12 |\n\n2017\n\n"
+                "| Year | Paid |\n|---|---|\n| 2018 | 14 |")
+        self.assertTrue(any("loose line" in i for i in mdmath.split_tables(text)))
+
+    def test_garbled_equations_are_routed_to_the_page_image(self):
+        cases = {
+            # Spring 2019 Q7, a sample answer.
+            "because ∑VVVVVV(XXii) ≥VVVVVV(∑XXii)": "doubled",
+            # Spring 2019 Q13, the examiner's report.
+            "Errors in the RBC = R0 + (R12 + R22 + R32 + R42 + R52)1/2 formula": "exponents",
+            # Spring 2018 Q18.
+            "RBC = 1 + √22 + 52 + 1.52 + 102 + 62 = 12.85": "exponents",
+            "Credibility = √(109/683) = 39.95%": "square root",
+        }
+        for text, kind in cases.items():
+            found = mdmath.garbled_equations(text)
+            self.assertEqual(len(found), 1, text)
+            self.assertIn(kind, found[0])
+            self.assertTrue(any(kind in i for i in mdmath.lint_markdown(text)))
+        for fine in ["$R_0 + (R_1^2 + R_2^2)^{1/2}$", "- C) 1/2", "bookkeeping committee",
+                     "the insured was active for 12 + 12 + 12 + 6 + 12 = 54 months",
+                     "the effective date as YYYYMMDD", "$\\sqrt{109/683}$"]:
+            self.assertEqual(mdmath.garbled_equations(fine), [], fine)
+        flags = px.rewrite_flags({"solution": "", "parts": [{"label": "c", "samples": [
+            "RBC ratio = 181.19%", "RBC = R0 + (R12 + R22 + R32)1/2 = 9.2"],
+            "report": "Common errors: squaring R0."}]})
+        self.assertEqual(len(flags), 1)
+        self.assertTrue(flags[0].startswith("part c, sample 2:"), flags)
+        self.assertIn("rebuild from the page image", flags[0])
+
+
+class TestWriterKeepsTheReport(unittest.TestCase):
+    JUDGMENT = {"topic": "Reinsurance", "learning_objective": "C", "difficulty": "medium",
+                "wiki_link": ["Concepts/Reinsurance"]}
+
+    def _record(self, samples, **extra):
+        return {"num": 19, "id": "cas6u-2017s-q19", "bank": "exam-6u", "type": "multi-part",
+                "body": "Given the following:", "points": 2,
+                "parts": [{"label": "a", "points": 2, "prompt": "Calculate it.",
+                           "samples": samples, "report": "Candidates were expected to compute it."}],
+                **extra}
+
+    def test_every_sample_the_report_prints_is_written(self):
+        # Spring 2017 Q19a: the pilot kept two of ten samples.
+        samples = [f"Sample {i} RBC ratio = {300 + i}%" for i in range(1, 11)]
+        text = qw.render(self._record(samples), self.JUDGMENT)
+        for sample in samples:
+            self.assertIn(sample, text)
+        self.assertEqual(text.count("Alternatively:"), 9)
+
+    def test_a_rebuilt_part_keeps_the_samples_it_does_not_stand_for(self):
+        # Spring 2019 Q13c: a rebuild of Sample 1 dropped Sample 2, the only
+        # one with a different result (180.5%).
+        record = self._record(["R3 stays: 181.1%", "R3 moved into R4: 180.5%", "Third: 181.1%"])
+        text = qw.render(record, self.JUDGMENT, "## Part a\n$RBC = R_0 + \\sqrt{R_1^2}$ gives 181.1%")
+        self.assertIn("R3 moved into R4: 180.5%", text)
+        self.assertIn("Third: 181.1%", text)
+        self.assertNotIn("R3 stays", text)
+        # An override that rewrote two samples itself carries only the third.
+        text = qw.render(record, self.JUDGMENT, "## Part a\nOne.\n\nAlternatively:\n\nTwo.")
+        self.assertNotIn("R3 moved into R4", text)
+        self.assertIn("Third: 181.1%", text)
+
+    def test_a_single_part_question_keeps_every_alternative(self):
+        record = {"num": 3, "id": "cas6u-2017s-q3", "bank": "exam-6u", "type": "multi-part",
+                  "body": "Calculate the ratio.", "points": 1, "parts": [],
+                  "solution": "Ratio = 1/2 = 50%", "alternatives": ["Ratio = 0.5", "Ratio = 2/4"]}
+        text = qw.render(record, self.JUDGMENT)
+        self.assertIn("Ratio = 0.5", text)
+        self.assertIn("Ratio = 2/4", text)
+
+    def test_each_line_of_working_is_its_own_paragraph(self):
+        # Spring 2017 Q14a, as the fact check rebuilt it.
+        before = ("Reinsurer A\n"
+                  "Provision = [Total Recoverable] – [Total Collateral]\n"
+                  "Total Recoverable = 3,500 + 600 = 4,100\n"
+                  "Ratio less than 20%, so not slow-paying\n"
+                  "Provision = 20% * (150 + 50) = 40")
+        self.assertEqual(qw.tidy_working(before), (
+            "Reinsurer A\n\n"
+            "Provision = [Total Recoverable] – [Total Collateral]\n\n"
+            "Total Recoverable = 3,500 + 600 = 4,100\n\n"
+            "Ratio less than 20%, so not slow-paying\n\n"
+            "Provision = 20% * (150 + 50) = 40"))
+        # Prose, a list and a table keep their lines.
+        for kept in ["Candidates did well.\nMost earned full credit.",
+                     "- Using paid amounts\n- Omitting the 600",
+                     "| A | 1 = 1 |\n|---|---|\n| B | 2 |"]:
+            self.assertEqual(qw.tidy_working(kept), kept)
+
+    def test_a_wrapped_expression_is_never_a_list_item(self):
+        # Spring 2017 Q15a: the report wrapped both lines in front of a `+`.
+        before = ("PHS = (Stocks + Cash) – (Losses unpaid + Ceded reinsurance premiums payable (net of ceding commissions)\n"
+                  "+ Provision for reinsurance)\n"
+                  "PHS = (281,000 + 113,000) – (135,000 + 60,000\n"
+                  "+ 830 + 600 + 170) = 503,000 – 271,600 = 231,400")
+        self.assertEqual(qw.tidy_working(before), (
+            "PHS = (Stocks + Cash) – (Losses unpaid + Ceded reinsurance premiums payable (net of ceding commissions)"
+            " + Provision for reinsurance)\n\n"
+            "PHS = (281,000 + 113,000) – (135,000 + 60,000 + 830 + 600 + 170) = 503,000 – 271,600 = 231,400"))
+        # A step the report wrapped mid-bracket is not cut into two paragraphs.
+        wrapped = ("Provision = [Total Recoverable] – max(0, [Total Collateral] – [20% of paid over 90\n"
+                   "days not in dispute])")
+        self.assertEqual(qw.tidy_working(wrapped), wrapped)
+        # A real bullet under a finished line stays a bullet.
+        self.assertEqual(qw.tidy_working("Common errors include:\n- Using paid amounts"),
+                         "Common errors include:\n- Using paid amounts")

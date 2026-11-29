@@ -356,6 +356,53 @@ the page's fonts and indents (`emphasise_unique_responses`): the text layer
 keeps the words and loses which are unique responses (bold) and which are
 variations of one (italic), which is what "any two" counts.
 
+The Spring 2017, 2018 and 2019 checks found the next layer, and each fault is
+now either fixed in the converter or listed by a check (the tests in
+`TestExam6USpringChecks`, `TestWriterKeepsTheReport` and
+`test_question_linebreaks.py` are the real before/after pairs):
+
+- **Every sample ships.** The writer kept two samples a part; it now writes
+  every one the report prints, each under `Alternatively:`. A part rebuilt in
+  `--explanations` keeps the samples it does not stand for (one, plus one per
+  `Alternatively:` in the override), so a rebuild of Sample 1 no longer drops
+  the only sample with another result (Spring 2019 Q13c).
+- **Lines of working.** The app renders markdown without remark-breaks, so the
+  writer gives each finished line of working (one with an `=`, its brackets
+  closed) a paragraph of its own (`tidy_working`), and puts a line that opens
+  on `+ `, `= ` or `– 100` back on the line it continues rather than letting
+  markdown read it as a list item. Lines move; nothing in them changes.
+- **Deliberate line breaks.** Reflow no longer joins a short line to a next
+  line that opens on a capital, a digit or `$` when that line's first word
+  would have fitted (`hard_break`, measured against the page's text width):
+  `Reinsurer A` over `Provision = …`, `No more EP` over `Inv. Inc. = …`. The
+  test is conservative; `question_linebreaks.py --pages` lists the rest.
+  A compound broken at its own hyphen before a capital joins with no space
+  (`Gramm-Leach-Bliley`).
+- **Point values** are read with a spaced decimal: `TOTAL POINT VALUE: 4. 5`
+  (Spring 2019 Q10) is 4.5, not 4. The three Spring 2018 headings
+  (`QUESTION: SPRING 2018 EXAM 6U, QUESTION n`, the same without the colon,
+  and `…EXAM 6US…`) were already read.
+- **A table cut at a page break** whose second half's header row is the first
+  half's last row finishing (cells opening lower-case: `|  | disclosure needed
+  | needed in SCOPE |`, Spring 2019 Q21) is joined back mechanically
+  (`mdmath.join_split_tables`); `question_lint.py` reports it, and a loose
+  line between two tables that repeats one of their cells, in any file.
+- **Garbled equations** are reported by `question_lint.py` and listed under
+  *Explanations worth rewriting* in `report.md`, for every sample and the
+  examiner's report: doubled italic glyphs (`∑VVVVVV(XXii)`), exponents set
+  level with their base (`R12 + R22`, `(…)1/2`, `22 + 52 + 102` in a sum of
+  squares) and any `√` in prose. Each is rebuilt from the page image, never
+  from the text.
+
+`question_linebreaks.py` gained four checks: a blank line in the middle of an
+item or sentence (`page break`: the line above stops on a word, the line below
+opens lower-case, on a digit or on `(`), a hyphen left with a space after it
+(`hyphen gap`), a short label run into the line it heads (`run-in label`), and,
+with `--pages <cache>/<key>/pages`, a report line that ends short of the text
+width with room for the next word but runs on in the file (`run-on line`). The
+last reads the report's own page text, since `records.jsonl` is already
+reflowed.
+
 ## The token budget
 
 Measured, not asserted. The figures below come from `token_estimate` in
@@ -522,6 +569,11 @@ PDF-reading cases when PyMuPDF is absent).
 | a ruled exhibit reads `Netlossreserve \| 2450 ,` for `Net loss reserve \| 2,450` | the text layer sets word gaps and digit groups by position, and `table.extract()` reads a cell glyph by glyph (Exam 6U Spring 2017, every exhibit) | already handled: `_cells_from_words` rebuilds each cell from the page's words inside it. On Exam 5 Fall 2019 the same change also put back part reports and samples that a boxed report had run into the part before |
 | the last question carries the paper's point-value chart (OCR'd) | the booklet's own `END OF EXAMINATION` line was not an end (Exam 6U Spring 2017) | already handled: `cas_records` cuts the booklet there |
 | a list's sub-items run onto one line as `… o OR the size … o OR …` | Word sets its second-level bullet as a plain `o` (Exam 6U Spring 2017 reports) | already handled: `SUB_BULLET_RE` makes each a nested `  - ` item |
+| a part's total reads `4` and its parts sum to 4.5 | the report prints `TOTAL POINT VALUE: 4. 5` (Exam 6U Spring 2019 Q10) | already handled: `POINT_VALUE` takes a spaced decimal |
+| a part ships two samples where the report prints ten | the writer kept the first two | already handled: every sample is written |
+| `Reinsurer A Provision = …` on one line | reflow joined a label to the working under it | already handled where the next word would have fitted the short line (`hard_break`); `question_linebreaks.py --pages` lists what the conservative test leaves |
+| a table's second half opens on a header row of fragments | a page break cut the table in two | already handled: `join_split_tables` joins it when every header cell opens lower-case; `question_lint.py` reports it in the bank |
+| `∑VVVVVV(XXii)`, `R12 + R22`, `(…)1/2`, `√22 + 52` | the text layer of a Word equation | flagged in `report.md` and by `question_lint.py`: rebuild the expression from the page image |
 | a question's last part swallows the point chart and the normal table | the final booklet pages (a point-value chart, a normal table) follow the last question with no question marker between them | transcribe the last question into `--prompts`; the chart and table are not part of it |
 
 ## The rules this pipeline does not bend

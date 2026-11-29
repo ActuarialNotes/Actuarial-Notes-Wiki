@@ -28,7 +28,9 @@ Usage:
   python3 scripts/verify_paper.py build --exam "Exam 5" --year 2019 --session Fall
   python3 scripts/verify_paper.py build --soa fm --questions <url> --solutions <url> --ids 351-462
 
-`build` writes, under `--out` (default: the paper's folder in the source cache):
+`build` writes into a folder named for the paper (`exam-6u-2018s`, `soa-fm-351-462`),
+under `--out` (default: `packets/` in the source cache), so parallel builds of two
+papers never share one:
   packet.md         read first — the paper, its citation, one row per question
   blind/<n>.md      the stem only: recompute from this before reading anything else
   source/<n>.md     the stem diff, the mechanical checks, the paper's own prompt and
@@ -188,12 +190,39 @@ def words(text: str) -> list[str]:
 # best run overall to be preferred. Below this the number is more likely a
 # stray line (a table row starting "12.") than the question's own heading.
 MARKED_RUN_SHARE = 0.8
+# A CAS booklet starts every question on a page of its own, its number in the
+# page's first lines under the running header. A number placed there is the
+# question's heading, not a stray table row, so it is trusted further: OCR'd
+# exhibits score badly on their own page, and the old share let Exam 6U Spring
+# 2018 Q11–Q19 drift onto their neighbours' pages.
+HEADED_RUN_SHARE = 0.4
+PAGE_HEAD_LINES = 4
+# A question heading as the booklet prints it: `13.` or `13)` opening a line.
+ANY_MARKER_RE = re.compile(r"^\s*(\d{1,3})\s*[.)](?=\s|$)")
 
 
 def question_marker(num: int) -> re.Pattern:
     """The question's own heading in a booklet: its number alone at the start
     of a line, as `432.` or `432)` — never `432.50` or a number mid-sentence."""
     return re.compile(rf"(?m)^\s*{num}\s*[.)](?=\s|$)")
+
+
+def page_heading(text: str) -> int | None:
+    """The question number a booklet page opens on, when it opens on one.
+
+    Only the first few non-empty lines are read, past a running header and the
+    previous question's `CONTINUED ON NEXT PAGE` and page number."""
+    seen = 0
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        m = ANY_MARKER_RE.match(line)
+        if m and re.search(r"\S", line[m.end():]):
+            return int(m.group(1))
+        seen += 1
+        if seen >= PAGE_HEAD_LINES:
+            return None
+    return None
 
 
 def locate(stem: str, pages: dict[int, str], max_span: int = 3, num: int | None = None) -> dict:
@@ -216,12 +245,17 @@ def locate(stem: str, pages: dict[int, str], max_span: int = 3, num: int | None 
     total_n, total_w = sum(s_nums.values()), sum(s_words.values())
     order = sorted(pages)
     marker = question_marker(num) if num is not None else None
+    heads = {p: page_heading(pages[p]) for p in order}
     best: tuple[float, list[int], Counter, Counter] | None = None
     best_marked: tuple[float, list[int], Counter, Counter] | None = None
+    best_headed: tuple[float, list[int], Counter, Counter] | None = None
     for i in range(len(order)):
         for span in range(1, max_span + 1):
             run = order[i:i + span]
             if len(run) < span or run[-1] - run[0] != span - 1:
+                break
+            # A page that opens on another question's heading ends this one.
+            if any(heads[p] is not None and heads[p] != num for p in run[1:]):
                 break
             joined = "\n".join(pages[p] for p in run)
             p_nums, p_words = Counter(numbers(joined)), Counter(words(joined))
@@ -234,7 +268,12 @@ def locate(stem: str, pages: dict[int, str], max_span: int = 3, num: int | None 
                 best = (score, run, p_nums, p_words)
             if marker and marker.search(joined) and (best_marked is None or score > best_marked[0]):
                 best_marked = (score, run, p_nums, p_words)
-    if best is not None and best_marked is not None and best_marked[0] >= MARKED_RUN_SHARE * best[0]:
+            if num is not None and heads[run[0]] == num and (
+                    best_headed is None or score > best_headed[0]):
+                best_headed = (score, run, p_nums, p_words)
+    if best is not None and best_headed is not None and best_headed[0] >= HEADED_RUN_SHARE * best[0]:
+        best = best_headed
+    elif best is not None and best_marked is not None and best_marked[0] >= MARKED_RUN_SHARE * best[0]:
         best = best_marked
     if best is None:
         return {"pages": [], "missing_numbers": sorted(s_nums.elements()), "word_recall": 0.0,
@@ -251,6 +290,155 @@ def locate(stem: str, pages: dict[int, str], max_span: int = 3, num: int | None 
         verdict = "diverges"
     return {"pages": run, "missing_numbers": missing_n, "word_recall": round(recall, 3),
             "missing_words": missing_w[:25], "verdict": verdict, "stem_numbers": total_n}
+
+
+# ─── The reverse diff: every booklet line in some stem ────────────────────────
+#
+# `locate` asks whether the file's words are on the page. That misses a line
+# the file *dropped*: Exam 6U Spring 2017 Q11 lost "The net investment gain
+# ratio for all lines in 2015 is 3.5%." and was graded clean, since every word
+# it kept was still on its page. So the booklet is also read line by line
+# against the stems. A line is checked against the union of the paper's stems
+# rather than its own question's, because a page locator can be a page off and
+# a page can hold the end of one question and the start of the next.
+
+# How much of a booklet line has to be found, in order, in some stem.
+LINE_PRESENT_SHARE = 0.85
+# A line with fewer normalised tokens than this says too little to check.
+MIN_LINE_TOKENS = 3
+# Page furniture and question scaffolding: a running header, the page number,
+# `CONTINUED ON NEXT PAGE`, a question's or a part's points line, a lone list
+# label, the closing line.
+BOOKLET_FURNITURE_RE = re.compile(
+    r"(?i)^(?:EXAM\b.*\b(?:SPRING|FALL|MAY|NOVEMBER|OCTOBER)\b.*\d{4}"
+    r"|.*CONTINUED.{0,8}NEXT\s*PAGE.*"
+    r"|\d+"
+    r"|\d{1,3}\s*[.)]?\s*\(?\s*[\d.G]+\s*points?\s*\)?"
+    r"|[a-h]\s*[.)]?\s*\(?\s*[\d.]+\s*points?\s*\)?"
+    r"|\(?[ivx]+[.)]"
+    r"|[\u2022o\-*]"
+    r"|END\s+OF\s+EXAMINATION)\s*$"
+)
+POINTS_TAIL_RE = re.compile(r"(?i)points?\W*\)?\s*\S{0,6}$")
+LINE_TOKEN_RE = re.compile(r"[A-Za-z0-9%$.,'()=+/-]+")
+
+
+def line_tokens(text: str) -> list[str]:
+    r"""A line's words and numbers, lower-cased, as both sides can be compared:
+    LaTeX commands and markdown dropped, `\$` and `{,}` read as printed,
+    typographic quotes and dashes folded, edge punctuation stripped."""
+    text = text.replace("\\$", "$").replace("{,}", ",")
+    text = re.sub(r"\\(?:begin|end)\{[^}]*\}", " ", text)
+    text = re.sub(r"\\[A-Za-z]+", " ", text)
+    text = re.sub(r"[*_`>#|{}\\\[\]^&~]", " ", text)
+    for a, b in (("\u2013", "-"), ("\u2014", "-"), ("\u2019", "'"), ("\u2018", "'"),
+                 ("\u201c", '"'), ("\u201d", '"'), ("\u2022", " ")):
+        text = text.replace(a, b)
+    out = []
+    for tok in LINE_TOKEN_RE.findall(text):
+        tok = tok.lower().replace("$", "").strip(".,;:()\"'-")
+        if tok and not set(tok) <= set("-=+/"):
+            out.append(tok)
+    return out
+
+
+def _in_order(a: list[str], b: list[str]) -> int:
+    """Length of the longest common subsequence of `a` and `b`."""
+    prev = [0] * (len(b) + 1)
+    for x in a:
+        cur = [0]
+        for j, y in enumerate(b):
+            cur.append(prev[j] + 1 if x == y else max(prev[j + 1], cur[j]))
+        prev = cur
+    return prev[-1]
+
+
+class StemIndex:
+    """The paper's stems as one token sequence, indexed for line lookups."""
+
+    def __init__(self, stems: list[str]):
+        self.seq: list[str] = []
+        for stem in stems:
+            self.seq += line_tokens(stem) + ["\x00"]  # no match runs across two stems
+        self.positions: dict[str, list[int]] = defaultdict(list)
+        for i, tok in enumerate(self.seq):
+            self.positions[tok].append(i)
+        self.joined = " " + " ".join(self.seq) + " "
+        # The same text with every gap closed: OCR runs words together
+        # ("whya financially strong insurer participating ina").
+        self.compact = "".join(re.findall(r"[a-z0-9%]", " ".join(self.seq)))
+
+    def share(self, toks: list[str]) -> float:
+        """The share of `toks` found in order inside one window of some stem."""
+        n = len(toks)
+        if not n:
+            return 1.0
+        if f" {' '.join(toks)} " in self.joined:
+            return 1.0
+        compact = "".join(re.findall(r"[a-z0-9%]", " ".join(toks)))
+        if len(compact) >= 12 and compact in self.compact:
+            return 1.0
+        slack = max(2, n // 4)
+        best = 0
+        # Anchor on the line's rarest tokens that the stems hold at all.
+        anchors = sorted({t for t in toks if t in self.positions},
+                         key=lambda t: len(self.positions[t]))[:3]
+        for tok in anchors:
+            offsets = [i for i, t in enumerate(toks) if t == tok]
+            for pos in self.positions[tok][:200]:
+                for off in offsets:
+                    start = max(0, pos - off - slack)
+                    best = max(best, _in_order(toks, self.seq[start:start + n + 2 * slack]))
+                    if best == n:
+                        return 1.0
+        return best / n
+
+
+def furniture_skeletons(pages: dict[int, str], share: float = 0.5) -> set[str]:
+    """Lines whose letters repeat on at least `share` of the pages: running
+    headers the patterns above don't name."""
+    counts: Counter = Counter()
+    for text in pages.values():
+        counts.update({re.sub(r"[^a-z]", "", l.lower()) for l in text.splitlines()})
+    floor = max(3, share * len(pages))
+    return {k for k, c in counts.items() if len(k) >= 5 and c >= floor}
+
+
+def missing_booklet_lines(pages: dict[int, str], stems: list[str], check: list[int] | None = None,
+                          threshold: float = LINE_PRESENT_SHARE) -> list[dict]:
+    """Every booklet line on the `check` pages that no stem holds.
+
+    Each comes back as `{page, line, share}`: the page it is on, the line as
+    the booklet prints it, and the best in-order share any stem reached. OCR
+    noise in a table is the usual false lead; a line of prose or a data line
+    is a dropped sentence until the page says otherwise.
+    """
+    index = StemIndex(stems)
+    repeated = furniture_skeletons(pages)
+    out = []
+    for page in sorted(check if check is not None else pages):
+        for raw in (pages.get(page) or "").splitlines():
+            line = raw.strip()
+            if not line or BOOKLET_FURNITURE_RE.match(line) or POINTS_TAIL_RE.search(line):
+                continue
+            if re.sub(r"[^a-z]", "", line.lower()) in repeated:
+                continue
+            toks = line_tokens(re.sub(r"^\s*[o\u2022]\s+", "", line))
+            if len(toks) < MIN_LINE_TOKENS:
+                continue
+            share = index.share(toks)
+            if share < threshold:
+                out.append({"page": page, "line": line, "share": round(share, 2)})
+    return out
+
+
+def owner_of(page: int, located: dict[int, list[int]]) -> list[int]:
+    """The questions located on `page`, or failing that the nearest one before it."""
+    here = sorted(n for n, pages in located.items() if page in pages)
+    if here:
+        return here
+    before = [(max(pages), n) for n, pages in located.items() if pages and max(pages) < page]
+    return [max(before)[1]] if before else []
 
 
 # ─── Mechanical checks against the extracted record ───────────────────────────
@@ -388,9 +576,35 @@ def _source_text(record: dict | None) -> str:
     return "\n".join(out).strip() + "\n"
 
 
+def _stem_of(meta: dict) -> tuple[str, str]:
+    text = (REPO_ROOT / meta["path"]).read_text(encoding="utf-8")
+    _fm, body = V.split_frontmatter(text)
+    return body, blind_stem(body)
+
+
+def reverse_diff(members: list[dict], paper: list[dict], booklet: dict[int, str],
+                 located: dict[int, list[int]], stems: dict[str, str]) -> dict[int, list[dict]]:
+    """The booklet lines no stem on the paper holds, by the question they fall to.
+
+    Read over the members' located pages and one page either side (a locator
+    can be a page off), against every question on the paper, verified or not.
+    """
+    wanted = {p for m in members for page in located.get(m["num"], []) for p in (page - 1, page, page + 1)}
+    # …but never past the paper's own questions: not the instructions page
+    # before the first, nor the point-value chart after the last.
+    held = [p for pages in located.values() for p in pages]
+    wanted = {p for p in wanted & set(booklet) if held and min(held) <= p <= max(held)}
+    lines = missing_booklet_lines(booklet, [stems[q["path"]] for q in paper], sorted(wanted))
+    out: dict[int, list[dict]] = defaultdict(list)
+    for item in lines:
+        for n in owner_of(item["page"], located) or [0]:
+            out[n].append(item)
+    return out
+
+
 def build_packet(members: list[dict], records: list[dict], urls: list[str], label: str,
                  booklet_url: str, booklet_pages: list[int], out: Path,
-                 titles: list[str] | None = None) -> dict:
+                 titles: list[str] | None = None, paper: list[dict] | None = None) -> dict:
     by_num = {r["num"]: r for r in records}
     meta = S.fetch(booklet_url)
     texts = dict(S.read_pages(booklet_url))
@@ -398,13 +612,24 @@ def build_packet(members: list[dict], records: list[dict], urls: list[str], labe
     (out / "blind").mkdir(parents=True, exist_ok=True)
     (out / "source").mkdir(parents=True, exist_ok=True)
 
+    # Every question on the paper is located, verified or not, so a booklet
+    # line can be matched to whichever stem holds it.
+    paper = list({q["path"]: q for q in [*(paper or []), *members]}.values())
+    bodies = {q["path"]: _stem_of(q) for q in paper}
+    stems = {k: diffable(v[1]) for k, v in bodies.items()}
+    located = {q["num"]: locate(stems[q["path"]], booklet, num=q["num"])
+               for q in paper if q["num"] is not None}
+    dropped = reverse_diff(members, paper, booklet,
+                           {n: loc["pages"] for n, loc in located.items()}, stems)
+
     rows = []
     for m in sorted(members, key=lambda m: (m["num"] or 0, m["path"])):
-        text = (REPO_ROOT / m["path"]).read_text(encoding="utf-8")
-        _fm, body = V.split_frontmatter(text)
-        stem = blind_stem(body)
+        body, stem = bodies[m["path"]]
         record = by_num.get(m["num"])
-        loc = locate(diffable(stem), booklet, num=m["num"])
+        loc = dict(located.get(m["num"]) or locate(stems[m["path"]], booklet, num=m["num"]))
+        missing_lines = dropped.get(m["num"], [])
+        if missing_lines and loc["verdict"] == "clean":
+            loc["verdict"] = "check"
         checks = mechanical_checks(m, body, record)
         ocr_hit = sorted(set(loc["pages"]) & set(meta.get("ocr_pages") or []))
         n = m["num"]
@@ -422,6 +647,9 @@ def build_packet(members: list[dict], records: list[dict], urls: list[str], labe
             diff_lines.append("- stem numbers not on those pages: " + ", ".join(loc["missing_numbers"]))
         if loc["missing_words"]:
             diff_lines.append("- stem words not on those pages: " + ", ".join(loc["missing_words"]))
+        for item in missing_lines:
+            diff_lines.append(f"- booklet line not in any stem (p.{item['page']}, "
+                              f"{item['share']:.0%} found): {_clip(item['line'], 120)}")
         if loc["verdict"] != "clean" and loc["pages"]:
             diff_lines.append(f"- read it: `python3 scripts/verify_sources.py render "
                               f"\"{booklet_url}\" --pages {pages}`")
@@ -434,6 +662,7 @@ def build_packet(members: list[dict], records: list[dict], urls: list[str], labe
         (out / "source" / f"{n}.md").write_text("\n".join(body_lines), encoding="utf-8")
         rows.append({**m, "booklet_pages": loc["pages"], "verdict": loc["verdict"],
                      "missing_numbers": loc["missing_numbers"], "word_recall": loc["word_recall"],
+                     "missing_lines": missing_lines,
                      "report_pages": report_pages, "checks": checks})
 
     titles = titles or [""] * len(urls)
@@ -443,7 +672,8 @@ def build_packet(members: list[dict], records: list[dict], urls: list[str], labe
         f"# Packet: {label}\n",
         f"{len(rows)} question(s) · stems {verdicts['clean']} clean, {verdicts['check']} to check, "
         f"{verdicts['diverges']} diverging · "
-        f"{sum(1 for r in rows if r['checks'])} with mechanical leads\n",
+        f"{sum(1 for r in rows if r['checks'])} with mechanical leads · "
+        f"{sum(len(r['missing_lines']) for r in rows)} booklet line(s) in no stem\n",
         "## Source\n",
         *[f"- {c}" for c in citations],
         f"- booklet pages {S.ranges(booklet_pages)}"
@@ -458,13 +688,16 @@ def build_packet(members: list[dict], records: list[dict], urls: list[str], labe
         "3. `clean` needs no image. `check` and `diverges` do: render the pages it names and read them.",
         "4. Record the pass (or the finding) in this packet's batch file for `verify_record.py batch`.\n",
         "## Questions\n",
-        "| # | File | Status | Stem | Booklet | Report | Leads |",
-        "|---:|---|---|---|---|---|---:|",
+        "| # | File | Status | Stem | Booklet | Report | Leads | Lines |",
+        "|---:|---|---|---|---|---|---:|---:|",
     ]
     for r in rows:
         lines.append(f"| {r['num']} | `{r['path']}` | {r['status']} | {r['verdict']} | "
                      f"{S.ranges(r['booklet_pages']) or '?'} | {S.ranges(r['report_pages']) or '?'} | "
-                     f"{len(r['checks'])} |")
+                     f"{len(r['checks'])} | {len(r['missing_lines'])} |")
+    if dropped.get(0):
+        lines += ["", "## Booklet lines on no located question's page", "",
+                  *[f"- p.{i['page']}: {_clip(i['line'], 120)}" for i in dropped[0]]]
     (out / "packet.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     packet = {"label": label, "sources": citations, "booklet_pages": booklet_pages, "questions": rows}
     (out / "packet.json").write_text(json.dumps(packet, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -498,15 +731,35 @@ def _select(qs: list[dict], include_verified: bool) -> list[dict]:
     return [q for q in qs if include_verified or q["status"] != "verified"]
 
 
+def packet_slug(exam: str = "", year: str = "", session: str = "", soa: str = "",
+                ids: str | None = None) -> str:
+    """The packet's own folder name: `exam-6u-2018s`, or `soa-fm-351-462`."""
+    if soa:
+        return re.sub(r"[^a-z0-9]+", "-", f"soa-{soa}-{ids or 'all'}".lower()).strip("-")
+    code = re.sub(r"[^a-z0-9]+", "-", exam.lower()).strip("-")
+    return f"{code}-{year}{session.strip().lower()[:1]}"
+
+
+def packet_dir(out: str | None, slug: str) -> Path:
+    """Where a packet is written: always a folder named for its paper.
+
+    `--out` is the folder that holds packets, not the packet itself, so two
+    agents building two papers in parallel with the same `--out` never write
+    into one folder (two Exam 6U builds into `packet/` overwrote each other).
+    An `--out` already named for this paper is used as it is."""
+    base = Path(out) if out else S.cache_root() / "packets"
+    return base if base.name == slug else base / slug
+
+
 def cmd_build(args: argparse.Namespace) -> int:
     if args.soa:
         if not (args.questions and args.solutions):
             raise SystemExit("--soa needs --questions and --solutions URLs")
         bank = f"exam-{args.soa}"
         wanted = set(S.page_spec(args.ids, 10_000)) if args.ids else None
-        members = [q for q in all_questions() if q["path"].split("/")[1] == bank
-                   and q["num"] is not None and (wanted is None or q["num"] in wanted)]
-        members = _select(members, args.all)
+        paper = [q for q in all_questions() if q["path"].split("/")[1] == bank
+                 and q["num"] is not None]
+        members = _select([q for q in paper if wanted is None or q["num"] in wanted], args.all)
         records = soa_records(args.soa, args.questions, args.solutions)
         meta = S.fetch(args.questions)
         booklet_pages = list(range(1, meta["pages"] + 1))
@@ -514,6 +767,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         label = f"SOA {args.soa.upper()} sample questions" + (f" {args.ids}" if args.ids else "")
         titles = [f"SOA Exam {args.soa.upper()} Sample Questions",
                   f"SOA Exam {args.soa.upper()} Sample Solutions"]
+        slug = packet_slug(soa=args.soa, ids=args.ids)
     else:
         if not (args.exam and args.year and args.session):
             raise SystemExit("give --exam, --year and --session (or --soa)")
@@ -521,7 +775,8 @@ def cmd_build(args: argparse.Namespace) -> int:
         url = args.url or paper_links().get(key)
         if not url:
             raise SystemExit(f"no paper for {key} in {V.rel_path(PDF_LINKS)}; pass --url")
-        members = _select([q for q in all_questions() if paper_key(q) == key], args.all)
+        paper = [q for q in all_questions() if paper_key(q) == key]
+        members = _select(paper, args.all)
         records = cas_records(args.exam, str(args.year), args.session, url)
         report_start = min((p for r in records for p in r.get("pages", {}).get("solution") or []),
                            default=S.fetch(url)["pages"] + 1)
@@ -529,12 +784,13 @@ def cmd_build(args: argparse.Namespace) -> int:
         urls, booklet_url = [url], url
         label = f"{args.exam} {args.session.title()} {args.year}"
         titles = [f"CAS {label} — exam and examiner's report"]
+        slug = packet_slug(exam=args.exam, year=str(args.year), session=args.session)
     if not members:
         print("nothing to check: every question on this paper is verified (pass --all to include them)")
         return 0
-    slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
-    out = Path(args.out) if args.out else S.cache_root() / "packets" / slug
-    packet = build_packet(members, records, urls, label, booklet_url, booklet_pages, out, titles)
+    out = packet_dir(args.out, slug)
+    packet = build_packet(members, records, urls, label, booklet_url, booklet_pages, out, titles,
+                          paper=paper)
     print(f"{out / 'packet.md'} — {len(packet['questions'])} question(s)")
     return 0
 
@@ -554,7 +810,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--solutions", help="SOA solutions PDF URL")
     p.add_argument("--ids", help="SOA question numbers, e.g. 351-462")
     p.add_argument("--all", action="store_true", help="include already verified questions")
-    p.add_argument("--out", help="output folder")
+    p.add_argument("--out", help="the folder to write the packet's own folder into "
+                                 "(default: packets/ in the source cache); the packet lands "
+                                 "in <out>/<exam>-<year><s|f>/")
     args = ap.parse_args(argv)
     return cmd_list(args) if args.command == "list" else cmd_build(args)
 

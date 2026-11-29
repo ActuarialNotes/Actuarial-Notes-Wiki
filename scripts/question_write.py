@@ -174,6 +174,94 @@ def with_overall_report(parts: list[dict], overall: str | None) -> list[dict]:
     return [*parts[:first], seated, *parts[first + 1 :]]
 
 
+# ─── Lines of working ─────────────────────────────────────────────────────────
+#
+# A sample answer is a column of steps, one to a report line, and the app
+# renders markdown without remark-breaks: consecutive lines with no blank line
+# between them run together into one paragraph. So a line of working is given
+# a paragraph of its own. And a step the report wrapped in front of an
+# operator (`… (net of ceding commissions)` / `+ Provision for reinsurance)`)
+# reaches the file as a line opening `+ `, which markdown reads as a list item;
+# such a line is put back on the line it continues. Lines are moved, never
+# changed: every word and figure is still the report's.
+
+LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)]|\(?[a-z]\)|\(?[ivx]+\))\s")
+OPERATOR_WRAP_RE = re.compile(r"^\s*(?:[+=\u00d7*/](?:\s|$)|[\u2013\u2212]\s+[\d($])")
+DASH_WRAP_RE = re.compile(r"^\s*-\s")
+OPEN_OPERATOR_RE = re.compile(r"[-+=\u2013\u00d7*/(]$")
+
+
+def _plain_line(line: str) -> bool:
+    """A line of running text: not a list item, table row, heading, quote,
+    indented sub-item, fence or display-math line."""
+    stripped = line.strip()
+    return bool(stripped) and not (
+        LIST_ITEM_RE.match(line) or line.startswith(("  ", "\t"))
+        or stripped.startswith(("|", "#", ">", "```", "~~~", "$$"))
+    )
+
+
+def _working(line: str) -> bool:
+    return "=" in line and _plain_line(line)
+
+
+def _closed(line: str) -> bool:
+    """A line whose brackets all close and which leaves no operator hanging:
+    a finished step, not one the report wrapped mid-expression."""
+    return all(line.count(a) <= line.count(b) for a, b in ("()", "[]", "{}")) \
+        and not OPEN_OPERATOR_RE.search(line.rstrip())
+
+
+def _continues_expression(prev: str, line: str) -> bool:
+    """Whether `line`, opening on an operator, is the wrapped rest of `prev`."""
+    if not prev.strip() or prev.lstrip().startswith(("|", "#", "$$")):
+        return False
+    if OPERATOR_WRAP_RE.match(line):
+        return True
+    if DASH_WRAP_RE.match(line):
+        # `- ` is a bullet unless the line above is visibly unfinished: an
+        # open bracket, or an operator left hanging at its end.
+        return prev.count("(") > prev.count(")") or bool(OPEN_OPERATOR_RE.search(prev.rstrip()))
+    return False
+
+
+def tidy_working(text: str) -> str:
+    """Give each line of working its own paragraph, and rejoin a step the
+    report wrapped in front of an operator."""
+    lines: list[str] = []
+    in_math = False
+    for line in (text or "").split("\n"):
+        if line.strip().startswith("$$") and line.strip().count("$$") == 1:
+            in_math = not in_math
+        if not in_math and lines and _continues_expression(lines[-1], line):
+            lines[-1] = f"{lines[-1].rstrip()} {line.strip()}"
+            continue
+        lines.append(line)
+    out: list[str] = []
+    in_math = False
+    for line in lines:
+        prev = out[-1] if out else ""
+        if (not in_math and prev.strip() and line.strip()
+                and _plain_line(prev) and _plain_line(line) and (_working(prev) or _working(line))
+                and _closed(prev) and not line.lstrip()[:1].islower()):
+            out.append("")
+        if line.strip().startswith("$$") and line.strip().count("$$") == 1:
+            in_math = not in_math
+        out.append(line)
+    return "\n".join(out)
+
+
+def _samples_beyond(override: str, samples: list[str]) -> list[str]:
+    """The publisher's samples an override for a part leaves unwritten.
+
+    An override rewrites the part's first sample, and each `Alternatively:` it
+    carries stands for one more; the samples past those are still the
+    report's and ship after it. Spring 2019 Q13c lost the only sample with a
+    different result when a rebuild of Sample 1 dropped Sample 2."""
+    covered = 1 + len(re.findall(r"(?mi)^\s*Alternatively:?\s*$", override))
+    return [s for s in samples[covered:] if s.strip()]
+
+
 def part_sections(record: dict, explanation: str | None) -> str:
     """`## Part a (…)` sections for a CAS multi-part question."""
     overrides = split_explanation_override(explanation) if explanation else {}
@@ -197,15 +285,19 @@ def part_sections(record: dict, explanation: str | None) -> str:
         override = overrides.get(label) or (
             whole if len(record.get("parts") or []) == 1 else ""
         )
-        body = override or (samples[0].strip() if samples else "")
+        body = override or (tidy_working(samples[0].strip()) if samples else "")
         if body:
             out.append("### Explanation\n" + body)
-            # An alternative sample is the publisher's second approach; a
-            # rewritten part speaks for itself and does not carry it along.
-            if not override and len(samples) > 1 and samples[1].strip():
-                out.append("Alternatively:\n\n" + samples[1].strip())
+            # Every sample the report prints ships, each under its own
+            # `Alternatively:` — the Spring 2017 pilot kept two a part and
+            # lost the rest, among them the samples a later part's table used.
+            # A rewritten part keeps whatever samples it does not stand for.
+            rest = _samples_beyond(override, samples) if override else \
+                [s for s in samples[1:] if s.strip()]
+            for sample in rest:
+                out.append("Alternatively:\n\n" + tidy_working(sample.strip()))
         if part.get("report"):
-            out.append("### Examiner Report\n" + part["report"].strip())
+            out.append("### Examiner Report\n" + tidy_working(part["report"].strip()))
     return "\n\n".join(out)
 
 
@@ -229,15 +321,16 @@ def render(record: dict, judgment: dict, explanation: str | None = None) -> str:
         # one explanation heading like a multiple-choice question's.
         if record.get("options"):
             chunks.append(options_block(record["options"]))
-        text = (explanation if explanation is not None else record.get("solution") or "").strip()
-        if explanation is None:
-            # Same rule the parts take: the publisher's second approach rides
-            # along under the first, and a rewrite speaks for itself.
-            alternative = next(
-                (a.strip() for a in (record.get("alternatives") or []) if a.strip()), ""
-            )
-            if text and alternative:
-                text = f"{text}\n\nAlternatively:\n\n{alternative}"
+        text = (explanation if explanation is not None
+                else tidy_working(record.get("solution") or "")).strip()
+        # Same rule the parts take: every approach the publisher printed rides
+        # along under the first, and a rewrite keeps those it does not cover.
+        samples = [record.get("solution") or "", *(record.get("alternatives") or [])]
+        rest = _samples_beyond(explanation, samples) if explanation is not None else \
+            [a for a in samples[1:] if a.strip()]
+        if text:
+            for alternative in rest:
+                text = f"{text}\n\nAlternatively:\n\n{tidy_working(alternative.strip())}"
         if record["type"] == "multi-part":
             # A CAS question with no lettered parts. The app reads a
             # `multi-part` file with no `## Part` heading as one implicit part
@@ -246,7 +339,7 @@ def render(record: dict, judgment: dict, explanation: str | None = None) -> str:
             # question. Its commentary has a slot here too, unlike a lettered
             # question's overall report, so it is written.
             chunks.append("### Explanation\n" + text if text else "### Explanation")
-            report = (record.get("examiner_report") or "").strip()
+            report = tidy_working((record.get("examiner_report") or "").strip())
             if report:
                 chunks.append("### Examiner Report\n" + report)
         else:

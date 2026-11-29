@@ -31,6 +31,7 @@ import { useActionBarHeight } from '@/hooks/useActionBarHeight'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { useFlipList } from '@/hooks/useFlipList'
 import { ToolTemplate, type PinnedAnswer } from '@/components/tools/ToolTemplate'
 import { FROM_PARAM } from '@/lib/toolTemplate'
 import { examForConcepts, toolConcept, toolsForExam } from '@/lib/toolExam'
@@ -108,6 +109,8 @@ function Catalogue() {
   // An area on its own (a breadcrumb's "Ratemaking") is that area of every tool.
   const listed = area ? CATALOGUE_TOOLS.filter(t => t.area === area) : tab === 'exam' ? examTools : CATALOGUE_TOOLS
   const { levelOf } = useConceptLevels()
+  // The tools that stay through a search, a tab or an area slide to their new places.
+  const listRef = useFlipList<HTMLDivElement>(`${query}|${area ?? ''}|${tab}`)
   const row = (t: ToolSpec, q = '') => <ToolRow key={t.id} spec={t} query={q} level={levelOf(toolConcept(t) ?? '')} />
 
   return (
@@ -120,7 +123,7 @@ function Catalogue() {
         onArea={a => setParam('area', a)}
         placeholder={`Search ${CATALOGUE_TOOLS.length} tools`}
       />
-      <div className="mx-auto max-w-xl px-5 pb-24 pt-2 sm:px-6">
+      <div ref={listRef} className="mx-auto max-w-xl px-5 pb-24 pt-2 sm:px-6">
         <header className="-ml-3 flex items-center gap-1">
           <Link
             to={back.to}
@@ -157,7 +160,7 @@ function Catalogue() {
               if (!tools.length) return null
               return (
                 <section key={a.id} aria-labelledby={`area-${a.id}`} data-testid="tool-area">
-                  <h2 id={`area-${a.id}`} className="pb-1.5 text-[15px] font-bold">{a.label}</h2>
+                  <h2 id={`area-${a.id}`} data-flip={`area:${a.id}`} className="pb-1.5 text-[15px] font-bold">{a.label}</h2>
                   <ToolList>{tools.map(t => row(t))}</ToolList>
                 </section>
               )
@@ -205,6 +208,7 @@ function ToolRow({ spec, query = '', level }: { spec: ToolSpec; query?: string; 
       to={toolPath(spec)}
       className={cn(OUTLINE_ROW_RULE, 'flex min-h-[54px] items-center gap-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}
       data-testid="tool-row"
+      data-flip={`tool:${spec.id}`}
     >
       <LevelSquare state={level} size="sm" className="h-4 w-4 rounded-[4px]" />
       <span className="min-w-0 flex-1">

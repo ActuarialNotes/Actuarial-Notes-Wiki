@@ -4,6 +4,7 @@ import bank from 'virtual:assumption-bank'
 import { Check, ChevronLeft, ChevronRight, ExternalLink, Plus, X } from 'lucide-react'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
+import { useFlipList } from '@/hooks/useFlipList'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
 import { useCoworkLibrary } from '@/hooks/useCoworkLibrary'
@@ -137,6 +138,8 @@ export default function DataSources() {
 function Catalogue({ entityId }: { entityId: string | null }) {
   usePageHead(DATA_SOURCES_HEAD)
   const [params, setParams] = useSearchParams()
+  // The rows that stay through a change of filter slide to their new places. Opening a row filters nothing.
+  const listRef = useFlipList<HTMLDivElement>(withoutItem(params))
   const navigate = useNavigate()
   const wide = useWide()
   const openPopup = useConceptPopup(s => s.openAt)
@@ -359,7 +362,7 @@ function Catalogue({ entityId }: { entityId: string | null }) {
         </div>
 
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-6">
-          <div className="space-y-5">
+          <div ref={listRef} className="space-y-5">
             {groups.length === 0 && (
               <p className="rounded-lg border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">
                 Nothing matches these filters.
@@ -367,7 +370,7 @@ function Catalogue({ entityId }: { entityId: string | null }) {
             )}
             {groups.map(group => (
               <section key={group.label} aria-label={group.label} className="space-y-1.5" data-testid="catalogue-group">
-                <h2 className="px-1 text-xs font-medium text-muted-foreground">{group.label}</h2>
+                <h2 data-flip={`group:${group.label}`} className="px-1 text-xs font-medium text-muted-foreground">{group.label}</h2>
                 <ul className="divide-y divide-border/60 overflow-hidden rounded-2xl bg-card">
                   {(folded(group) ? group.items.slice(0, FOLD_AT) : group.items).map(item => (
                     <CatalogueRow
@@ -431,11 +434,18 @@ function Catalogue({ entityId }: { entityId: string | null }) {
   )
 }
 
+/** The filters a query holds, less the row open beside the list. */
+function withoutItem(params: URLSearchParams): string {
+  const rest = new URLSearchParams(params)
+  rest.delete('item')
+  return rest.toString()
+}
+
 /** One item: its type, its name over who published it, where and when, and its value. */
 function CatalogueRow({ item, selected, onOpen }: { item: CatalogueItem; selected: boolean; onOpen: () => void }) {
   const subtitle = itemSubtitle(item)
   return (
-    <li>
+    <li data-flip={item.id}>
       <button
         type="button"
         onClick={onOpen}

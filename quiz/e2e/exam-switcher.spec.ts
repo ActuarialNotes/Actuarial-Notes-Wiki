@@ -161,6 +161,9 @@ test('an exam page\'s address puts the reader\'s exam in focus; any other exam i
   await page.goto('/wiki/exam/Exam+MAS-I+(CAS)')
   await expect(control).toHaveAccessibleName('Switch exam, Exam MAS-I', { timeout: 30_000 })
   await expect(page.getByTestId('exam-page')).toBeVisible()
+  // A visit: no Add exam button and no syllabus bar on the page.
+  await expect(page.getByRole('button', { name: 'Add exam' })).toHaveCount(0)
+  await expect(page.getByTestId('exam-syllabus')).toHaveCount(0)
   expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
   await control.click()
   const sheet = page.getByRole('dialog', { name: 'Your exams' })

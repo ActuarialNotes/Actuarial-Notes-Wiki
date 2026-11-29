@@ -228,9 +228,10 @@ test.describe('learn', () => {
     // The title is text, not a menu.
     await expect(exam.getByRole('heading', { level: 1, name: 'Exam P-1' })).toBeVisible()
     await expect(exam.getByRole('heading', { level: 1 }).getByRole('button')).toHaveCount(0)
-    await expect(exam).toContainText('Probability · 30 questions · 3 hours')
-    // No record: nothing covered, and every square is New.
-    await expect(page.getByTestId('exam-syllabus')).toHaveAccessibleName('0% of the syllabus covered')
+    await expect(exam).toContainText('Probability')
+    await expect(exam).toContainText('30 questions · 3 hours')
+    // Not one of the reader's exams: no syllabus bar, and every square is New.
+    await expect(page.getByTestId('exam-syllabus')).toHaveCount(0)
     await expect(exam.getByRole('link', { name: /Official syllabus/ })).toBeVisible()
 
     const general = page.locator('[data-objective="General Probability"]')

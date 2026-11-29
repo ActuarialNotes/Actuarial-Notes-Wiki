@@ -68,8 +68,8 @@ U_EL = ELR * EP[4]                          # 2,600
 IBNR_BF = (1 - PCT_RPT) * U_EL              # 1,232
 U_BF = TRI[4][0] + IBNR_BF                  # 2,732
 
-LONG_P = [0.526, 0.789, 0.916, 0.971, 0.990, 0.998, 1.0, 1.0]
-SHORT_P = [0.94, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+LONG_P = [0.526, 0.789, 0.916, 0.971, 0.990]
+SHORT_P = [0.94, 0.99, 1.0, 1.0, 1.0]
 
 
 def _m(v: float) -> str:
@@ -124,35 +124,32 @@ def _rpt(solid_if):
 @mass("Types of Insurance", "Three lines on one time line of years to settle: auto "
       "physical damage as many small discs all settled in the first year, general "
       "liability as fewer, larger discs spread over three years, and medical "
-      "malpractice as two large discs out at five and six years")
+      "malpractice as two large discs out at four and five years")
 def types_of_insurance():
     f = vcard()
-    x0, x1 = 112, 324
-    yr = (x1 - x0) / 6
+    x0, x1 = 100, 330
+    yr = (x1 - x0) / 5
 
     def px(t):
         return x0 + yr * t
 
-    rows = [
-        ("Auto PD", 132, [(0.15, 6), (0.35, 6), (0.5, 7), (0.7, 6), (0.3, 5),
-                          (0.85, 6), (0.6, 5), (0.95, 5)]),
-        ("CGL", 222, [(0.8, 12), (1.6, 15), (2.4, 13), (3.1, 16)]),
-        ("Med mal", 312, [(4.6, 25), (5.7, 29)]),
-    ]
-    for name, cy, discs in rows:
+    yb = 360
+    rows = [("Auto PD", 128), ("CGL", 214), ("Med mal", 300)]
+    for name, cy in rows:
         f.line(x0, cy, x1, cy, cls="", stroke=INK, stroke_width="2",
                stroke_dasharray="2 5")
         label(f, x0 - 12, cy + 5, name, anchor="end", size=12)
-        if name == "Auto PD":
-            # many small claims, jittered so they do not sit in one line
-            for k, (t, r) in enumerate(discs):
-                f.circle(px(t), cy + (-9 if k % 2 else 9), r, fill=INK)
-        else:
-            for t, r in discs:
-                f.circle(px(t), cy, r, fill=INK)
-    yb = 362
+    # many small claims, all settled within the year
+    for r in range(2):
+        for k in range(4):
+            f.circle(px(0.14 + 0.24 * k), 128 + (r - 0.5) * 15, 5.5, fill=INK,
+                     stroke=SURF, stroke_width="2")
+    for t, rad in ((0.55, 10), (1.35, 13), (2.15, 11), (2.95, 14)):
+        f.circle(px(t), 214, rad, fill=INK)
+    for t, rad in ((3.55, 21), (4.5, 26)):
+        f.circle(px(t), 300, rad, fill=INK)
     baseline(f, x0, x1, yb)
-    for t in (0, 2, 4, 6):
+    for t in range(6):
         f.line(px(t), yb, px(t), yb + 6, cls="", stroke=INK, stroke_width="2")
         label(f, px(t), yb + 22, str(t), size=11, bold=False)
     label(f, x0 - 12, yb + 22, "years", anchor="end", size=11, bold=False)

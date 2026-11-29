@@ -159,11 +159,6 @@ def _claims(f, cid, claims, end_mark, name):
     label(f, tx(2024.5), GT - 16, name)
 
 
-def _dot_end(x, y, colour):
-    f_ = _dot_end.fig
-    f_.circle(x, y, 7, fill=colour)
-
-
 @mass("Report Year", "The square of time with each claim carried from its accident to "
       "its report date: 2024 is solid and holds the three claims reported in it, one "
       "of them from a 2023 accident")
@@ -478,5 +473,5 @@ def net_of_reinsurance():
     tower(f, cx, 320, 70, solid=False)
     label(f, (x0 + xs) / 2, 380, "insurer", size=12)
     label(f, cx, 380, "reinsurer", size=12)
-    label(f, cx + 8, 256, "ceded", size=12, anchor="start")
+    label(f, cx - 8, 256, "ceded", size=12, anchor="end")
     return f

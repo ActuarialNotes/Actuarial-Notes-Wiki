@@ -4,16 +4,13 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:dbbc8c9b29c21bd50a6941292e2b50d505432330b229b5bd96384f27af4e5aea
+  content_hash: sha256:785e5a37dfb961905cf2ff9f22cd4fb8a00827542e7ef58ad61478e8eb2d5857
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Risk as a Commodity.md
 ---
 
-> "Since all capital can be viewed as a commodity of some scarcity, the ability to acquire capital is not guaranteed."
-> - David R. Koenig - [[The Board Member's Guide to Risk (Koenig - 2020)|The Board Member's Guide to Risk, 2020]]
+**Risk as a Commodity** is the view that capital is a commodity of some scarcity. David R. Koenig puts it this way in *The Board Member's Guide to Risk* (2020). Because capital is scarce, an organization's ability to acquire it is not guaranteed.
 
-In his 2020 guide book, Koenig likens [[Risk Capital|risk capital]] to a commodity of some scarcity. It is an economic good that is fungible and can be traded.
-
-Risk capital is a scarce commodity, because there's only so much risk any organization can take to invest in new projects or collaborate with others. 
+The capital an organization holds to absorb unexpected losses is its [[Risk Capital|risk capital]].

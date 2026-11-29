@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ResourceReferenceCard } from './ResourceReferenceCard'
+import { ResourceCopyAction } from './ResourceMetaCard'
 import { extractSyllabusAssignments, parseResourceMeta, resourceFacts } from '@/lib/resourceMeta'
 
 vi.mock('@/lib/supabase', () => ({ supabase: {} }))
@@ -78,7 +79,7 @@ describe('ResourceReferenceCard', () => {
     expect(html).toContain('Textbook')
   })
 
-  it('lists the facts as rows and each exam on the syllabus', () => {
+  it('lists the facts and each exam on the syllabus', () => {
     const html = render(ROSS, 'A First Course in Probability (Ross - 2019)')
     expect(html).toContain('10th, 2019')
     expect(html).toContain('978-0-13-475311-9')
@@ -87,9 +88,24 @@ describe('ResourceReferenceCard', () => {
     expect(html).not.toContain('10th ed.')
   })
 
-  it('puts the way to get the document first: a PDF is read, a book has a menu', () => {
-    expect(render(ASOP, 'ASOP No. 43')).toContain('Read PDF')
-    expect(render(ROSS, 'Ross')).toContain('Get a copy')
+  // The way to get the document is the page's foot, where a concept has
+  // Practice: the card itself draws no button for it.
+  it('leaves the way to get the document to the foot', () => {
+    expect(render(ASOP, 'ASOP No. 43')).not.toContain('Read PDF')
+    expect(render(ROSS, 'Ross')).not.toContain('Get a copy')
+  })
+
+  it('draws the foot’s action: a PDF is read, a book has a menu', () => {
+    const foot = (raw: string) => renderToStaticMarkup(<ResourceCopyAction meta={parseResourceMeta(raw)} main />)
+    expect(foot(ASOP)).toContain('Read PDF')
+    expect(foot(ROSS)).toContain('Get a copy')
+  })
+
+  it('groups the exams under On the syllabus and the facts in one strip', () => {
+    const html = render(ROSS, 'Ross')
+    expect(html).toContain('On the syllabus')
+    expect(html).toContain('data-testid="resource-facts"')
+    expect(render(ASOP, 'ASOP No. 43')).not.toContain('On the syllabus')
   })
 
   // Fact Check is a row of the page's More menu (docs/redesign-spec.md §7.2),

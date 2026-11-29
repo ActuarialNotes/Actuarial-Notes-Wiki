@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { ChevronLeft, Loader2 } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
@@ -15,6 +15,8 @@ import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { backLabel, useBack } from '@/hooks/useBack'
 import { extractSyllabusAssignments, parseResourceMeta, RESOURCE_ARTICLE_CLASS, preprocessResourceMarkdown } from '@/lib/resourceMeta'
 import { ResourceAssumptionsCard } from '@/components/wiki/ResourceAssumptionsCard'
+import { ResourceCopyAction } from '@/components/wiki/ResourceMetaCard'
+import { useActionBarHeight } from '@/hooks/useActionBarHeight'
 
 export default function WikiResource() {
   const { slug = '' } = useParams()
@@ -72,6 +74,11 @@ export default function WikiResource() {
     setPageRefs(pageRefs)
   }, [pageRefs, setExamId, setPageRefs])
 
+  // The foot, as a concept page's Practice: the one way to get the document.
+  const footRef = useRef<HTMLDivElement>(null)
+  const hasFoot = !!meta?.getCopyUrl
+  useActionBarHeight(footRef, hasFoot)
+
   return (
     <div className="space-y-4">
       {/* Back to the page this reading was opened from — an exam's Source
@@ -123,6 +130,15 @@ export default function WikiResource() {
           sourcePath={resourceRepoPath(resourceName)}
           onWikiLink={standalonePage.onWikiLink}
         />
+      )}
+
+      {hasFoot && meta && (
+        <div
+          ref={footRef}
+          className="sticky bottom-0 z-30 -mx-4 -mb-8 !mt-6 border-t border-border bg-ground px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:mx-0 sm:px-0"
+        >
+          <ResourceCopyAction meta={meta} main />
+        </div>
       )}
     </div>
   )

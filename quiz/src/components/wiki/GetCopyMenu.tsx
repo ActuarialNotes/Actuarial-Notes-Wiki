@@ -1,10 +1,23 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { ChevronDown, ExternalLink } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { LogoTile } from '@/components/LogoTile'
-import type { CopySource } from '@/lib/resourceMeta'
+import { INK_MENU, INK_MENU_HEADING, inkChip } from '@/components/ui/ink'
+import {
+  COPY_REGIONS,
+  checkedOn,
+  copySources,
+  formatCopyPrice,
+  groupByWay,
+  offerFrom,
+  offerLine,
+  type CopyRegion,
+  type CopySource,
+} from '@/lib/copyPlaces'
+import { fetchBookOffers, type BookOffers } from '@/lib/bookOffers'
+import { useCopyRegion } from '@/hooks/useCopyRegion'
 import {
   AMAZON_ASSOCIATE_DISCLOSURE,
   AMAZON_CONTENT_DISCLAIMER,
@@ -16,15 +29,19 @@ import {
 
 /**
  * The resource card's "Get a copy" button for a book the vault has no link
- * for: one control that opens the places to look for it (a library, a shop),
- * each led by the place's own logo.
+ * for: one control that opens the places to get it (`lib/copyPlaces.ts`),
+ * grouped by what each offers — borrow free, buy new, ebook and preview, used
+ * and compare — so the reader can weigh cost against waiting.
  *
- * The Amazon row also carries Amazon's price, read when the menu opens
- * (`lib/amazonPrice.ts`). When there is one the row links to the detail page
- * Amazon vended, and the menu ends with the time it was read and the
- * statements Amazon's licence requires beside its prices. When there is none —
- * no Associates credentials on the deployment, or a book Amazon has no new
- * offer for — the row is the plain ISBN search it always was.
+ * At the top, which country's stores are listed: a guess from the reader's
+ * time zone (`hooks/useCopyRegion.ts`), changed with one tap. It swaps the
+ * national sites (Amazon.ca, AbeBooks.ca) and prints a foreign dollar as such.
+ *
+ * Each row says what kind of copy the place has, and a price where one is
+ * known: free at a library; The Actuarial Bookstore's own prices, read off its
+ * page with the day; Amazon's, from its Creators API (with the statements its
+ * licence requires); the ebook's, from Google Books. A price is never guessed:
+ * a row with none shows none.
  *
  * The menu portals to the body and is placed by `placeMenu`, for the same
  * reason the concept action menu is — the card sits inside the concept popup,
@@ -32,25 +49,37 @@ import {
  */
 
 interface GetCopyMenuProps {
+  /** Ignored for the rows (they follow the reader's region); still says the menu has places. */
   sources: CopySource[]
-  /** The book's ISBN, which the Amazon price is looked up on. */
+  /** The book's ISBN, which every place is searched on. */
   isbn?: string
   /** The resource's title, for the button's accessible name. */
   title?: string
   className?: string
 }
 
-const MENU_WIDTH_PX = 240
-const MENU_MAX_HEIGHT_PX = 400
+const MENU_WIDTH_PX = 344
+const MENU_MAX_HEIGHT_PX = 560
+/** Room kept between the menu and a phone's edges. */
+const EDGE_PX = 12
+
+function menuWidth(): number {
+  return Math.min(MENU_WIDTH_PX, window.innerWidth - 2 * EDGE_PX)
+}
 
 export function GetCopyMenu({ sources, isbn, title, className }: GetCopyMenuProps) {
   const [open, setOpen] = useState(false)
   const [box, setBox] = useState<MenuPlacement | null>(null)
   const [amazon, setAmazon] = useState<AmazonPrice | null>(null)
+  const [google, setGoogle] = useState<BookOffers | null>(null)
   const [showDisclaimer, setShowDisclaimer] = useState(false)
+  const [region, setRegion] = useCopyRegion()
   const triggerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
-  const offersAmazon = sources.some(s => s.id === 'amazon')
+  const places = useMemo(() => (isbn ? copySources(isbn, region) : sources), [isbn, region, sources])
+  const groups = useMemo(() => groupByWay(places), [places])
+  // Amazon's API prices amazon.com, so only that row is priced.
+  const offersAmazon = places.some(s => s.id === 'amazon')
 
   // Asked again on every open rather than kept: Amazon's licence forbids a
   // client from caching its prices, and the endpoint's CDN answers a repeat.
@@ -66,6 +95,20 @@ export function GetCopyMenu({ sources, isbn, title, className }: GetCopyMenuProp
     }
   }, [open, isbn, offersAmazon])
 
+  // The ebook's price and preview, in the region's store. Cleared on a change
+  // of region so one country's price never sits on another's row.
+  useEffect(() => {
+    setGoogle(null)
+    if (!open || !isbn) return
+    let live = true
+    fetchBookOffers(isbn, region).then(offers => {
+      if (live) setGoogle(offers)
+    })
+    return () => {
+      live = false
+    }
+  }, [open, isbn, region])
+
   const close = useCallback((refocus = false) => {
     setOpen(false)
     if (refocus) triggerRef.current?.focus()
@@ -77,7 +120,7 @@ export function GetCopyMenu({ sources, isbn, title, className }: GetCopyMenuProp
     setBox(placeMenu(
       el.getBoundingClientRect(),
       { width: window.innerWidth, height: window.innerHeight },
-      { width: MENU_WIDTH_PX, maxHeight: MENU_MAX_HEIGHT_PX },
+      { width: menuWidth(), maxHeight: MENU_MAX_HEIGHT_PX },
     ))
   }, [])
 
@@ -152,47 +195,55 @@ export function GetCopyMenu({ sources, isbn, title, className }: GetCopyMenuProp
         <OverlayPortal>
           <div
             ref={menuRef}
-            className="fixed z-[70] w-60 overflow-y-auto rounded-md border border-border bg-popover text-popover-foreground shadow-md"
+            className={cn('fixed z-[70] flex flex-col overflow-hidden', INK_MENU, 'p-0')}
             style={{
               left: box.left,
+              width: menuWidth(),
               ...(box.top !== null ? { top: box.top } : { bottom: box.bottom ?? 0 }),
               maxHeight: box.maxHeight,
             }}
           >
-            <div role="menu" aria-label="Get a copy from" onKeyDown={onMenuKeyDown} className="py-1">
-              {sources.map(source => {
-                const price = source.id === 'amazon' ? amazon : null
-                return (
-                  <a
-                    key={source.id}
-                    role="menuitem"
-                    href={price?.url ?? source.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => close()}
-                    className="flex w-full items-center gap-2 px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:outline-none"
+            <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+              <p className="text-[15px] font-semibold">Where to get it</p>
+              <div role="radiogroup" aria-label="Stores in" className="flex shrink-0 gap-0.5">
+                {COPY_REGIONS.map(r => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={region === r.id}
+                    onClick={() => setRegion(r.id)}
+                    className={inkChip(region === r.id, 'h-7 px-2.5 text-xs')}
                   >
-                    {/* A white plate under the mark in both themes, as a Cowork
-                        publisher's logo gets: each is drawn for a light page,
-                        and the plate is what makes three different icons read
-                        as one row of tiles. The name beside it says who it is,
-                        so the tile is branding — `LogoTile` hides it from AT. */}
-                    <LogoTile size="xs" className="overflow-hidden bg-white ring-1 ring-black/5">
-                      <img src={source.logo} alt="" className="h-full w-full object-contain" />
-                    </LogoTile>
-                    <span className="flex-1">{source.label}</span>
-                    {price && <span className="font-medium tabular-nums">{price.display}</span>}
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
-                  </a>
-                )
-              })}
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div role="menu" aria-label="Get a copy from" onKeyDown={onMenuKeyDown} className="min-h-0 flex-1 overflow-y-auto p-1">
+              {groups.map(group => (
+                <div key={group.way} role="group" aria-label={group.label}>
+                  <p className={INK_MENU_HEADING}>{group.label}</p>
+                  {group.sources.map(source => (
+                    <CopyRow
+                      key={source.id}
+                      source={source}
+                      region={region}
+                      amazon={source.id === 'amazon' ? amazon : null}
+                      google={source.id === 'google-books' ? google : null}
+                      onPick={() => close()}
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
 
             {/* What Amazon's licence asks for beside one of its prices: when it
                 was read, the price disclaimer (here behind "Details", which the
                 licence allows), and — in plain view — the content notice and
                 the associate disclosure. Only while a price is on screen. */}
-            {amazon && (
+            {amazon && offersAmazon && (
               <div className="space-y-1.5 border-t border-border px-3 py-2 text-[11px] leading-4 text-muted-foreground">
                 <p>
                   Amazon price as of {priceStamp(amazon.asOf)}.{' '}
@@ -214,5 +265,91 @@ export function GetCopyMenu({ sources, isbn, title, className }: GetCopyMenuProp
         </OverlayPortal>
       )}
     </>
+  )
+}
+
+/**
+ * One place: its logo, its name and what kind of copy it has, and on the right
+ * the price, when one is known. A library is "Free"; a seller's own prices are
+ * "from" their lowest; Amazon's and the ebook's are fetched live.
+ */
+function CopyRow({
+  source,
+  region,
+  amazon,
+  google,
+  onPick,
+}: {
+  source: CopySource
+  region: CopyRegion
+  amazon: AmazonPrice | null
+  google: BookOffers | null
+  onPick: () => void
+}) {
+  let price: string | null = null
+  let priceNote: string | null = null
+  let detail = source.note
+  let when: string | null = null
+  let href = source.url
+
+  if (source.way === 'borrow') {
+    price = 'Free'
+  } else if (source.offer) {
+    price = formatCopyPrice(offerFrom(source.offer), source.offer.currency, region)
+    priceNote = 'from'
+    detail = offerLine(source.offer, region)
+    when = `Prices as of ${checkedOn(source.offer.checked)}`
+  } else if (amazon) {
+    price = amazon.display
+    priceNote = 'new'
+    href = amazon.url
+  } else if (google) {
+    if (google.ebook) {
+      price = formatCopyPrice(google.ebook.amount, google.ebook.currency, region)
+      priceNote = 'ebook'
+    }
+    detail =
+      google.preview === 'full'
+        ? 'The whole book can be read online.'
+        : google.preview === 'partial'
+          ? `Preview some pages${google.ebook ? '; ebook on Google Play.' : ' before you buy.'}`
+          : google.ebook
+            ? 'Ebook on Google Play. No preview.'
+            : 'Listed, with no preview or ebook.'
+    href = google.url ?? source.url
+  }
+
+  const spoken = !price ? null : priceNote === 'from' ? `from ${price}` : priceNote ? `${price} ${priceNote}` : price
+
+  return (
+    <a
+      role="menuitem"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onPick}
+      aria-label={`${source.label}${spoken ? `, ${spoken}` : ''} (opens in a new tab)`}
+      className="flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+    >
+      {/* A white plate under the mark in both themes: each is drawn for a light
+          page, and the plate makes different icons read as one row of tiles. */}
+      <LogoTile size="sm" className="mt-0.5 overflow-hidden bg-white ring-1 ring-black/5">
+        <img src={source.logo} alt="" className="h-full w-full object-contain" />
+      </LogoTile>
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-1.5 text-[15px] font-semibold leading-5">
+          <span className="truncate">{source.label}</span>
+          <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden />
+        </span>
+        <span className="mt-0.5 block text-xs leading-4 text-muted-foreground">{detail}</span>
+        {when && <span className="mt-0.5 block text-[11px] leading-4 text-muted-foreground/80">{when}</span>}
+      </span>
+      {price && (
+        <span className="shrink-0 text-right leading-5">
+          {priceNote && <span className="block text-[11px] leading-4 text-muted-foreground">{priceNote}</span>}
+          <span className="block text-[15px] font-semibold tabular-nums">{price}</span>
+        </span>
+      )}
+    </a>
   )
 }

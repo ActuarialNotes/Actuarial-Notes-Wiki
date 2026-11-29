@@ -37,6 +37,9 @@ import {
   type AmazonPrice,
 } from '@/lib/amazonPrice'
 import { copySources, isbnDigits } from '@/lib/resourceMeta'
+import { LogoTile } from '@/components/LogoTile'
+import { checkedOn, formatCopyPrice, offerFrom, offerLine } from '@/lib/copyPlaces'
+import { useCopyRegion } from '@/hooks/useCopyRegion'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { trackStoreOutbound } from '@/lib/analytics'
 import { PUBLISHER_RATINGS, REVIEW_SOURCES, REVIEWS_CHECKED, STORE_REVIEWS } from '@/data/storeReviews'
@@ -690,8 +693,9 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
     { label: 'ISBN', value: book.isbn },
   ].filter((f): f is { label: string; value: string } => !!f)
 
-  // Places that sell or lend the book.
-  const places = copySources(book.isbn)
+  // Places that sell or lend the book, in the reader's country (`lib/copyPlaces.ts`).
+  const [region] = useCopyRegion()
+  const places = copySources(book.isbn, region)
 
   return (
     <>
@@ -739,8 +743,14 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
         <Section title="Where to get it">
           <ul className="divide-y divide-border overflow-hidden rounded-lg bg-muted/40">
             {places.map(place => {
-              const seller = STORE_SELLERS[place.id]
               const priced = place.id === 'amazon' ? amazon : null
+              const price = priced
+                ? priced.display
+                : place.way === 'borrow'
+                  ? 'Free'
+                  : place.offer
+                    ? `from ${formatCopyPrice(offerFrom(place.offer), place.offer.currency, region)}`
+                    : null
               return (
                 <li key={place.id}>
                   <a
@@ -749,12 +759,16 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-accent/60"
                   >
-                    {seller && <SellerLogo seller={seller} size="sm" />}
+                    <LogoTile size="sm" className="overflow-hidden bg-white ring-1 ring-black/5">
+                      <img src={place.logo} alt="" className="h-full w-full object-contain" />
+                    </LogoTile>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-medium">{place.id === 'worldcat' ? 'Borrow from a library' : `Buy at ${place.label}`}</span>
-                      <span className="block text-[11px] text-muted-foreground">{place.id === 'worldcat' ? 'WorldCat, by ISBN' : place.id === 'actuarial-bookstore' ? 'Its page at the bookstore' : 'A search on the ISBN'}</span>
+                      <span className="block font-medium">{place.label}</span>
+                      <span className="block text-[11px] text-muted-foreground">
+                        {place.offer ? `${offerLine(place.offer, region)} · as of ${checkedOn(place.offer.checked)}` : place.note}
+                      </span>
                     </span>
-                    {priced && <span className="font-semibold tabular-nums">{priced.display}</span>}
+                    {price && <span className="font-semibold tabular-nums">{price}</span>}
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
                   </a>
                 </li>

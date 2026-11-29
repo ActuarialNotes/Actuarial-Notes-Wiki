@@ -35,10 +35,11 @@ def _normals(seed: int, n: int) -> list[tuple[float, float]]:
     return out
 
 
-def _dot(f, x, y, r=5.0):
-    """A point: solid, with a rim in the ground's colour so it still shows
-    where it lands on a solid shape."""
-    f.circle(x, y, r, fill=INK, stroke=SURF, stroke_width="2")
+def _dot(f, x, y, r=5.0, rim=False):
+    """A point, solid; with `rim`, edged in the ground's colour so it still
+    shows where it lands on a solid shape."""
+    kw = {"stroke": SURF, "stroke_width": "2"} if rim else {}
+    f.circle(x, y, r, fill=INK, **kw)
 
 
 def _ring(f, x, y, r=12.0):
@@ -71,7 +72,7 @@ def variable_selection():
     for i, (name, before, after) in enumerate(STEPS):
         y = top + i * row
         drop = before - after
-        label(f, x0 + 2, y - 10, name, anchor="start", size=13)
+        label(f, x0 + 8, y - 10, name, anchor="start", size=13)
         if drop > 0:
             f.rect(x0, y, drop * k, bh, fill=INK)
             label(f, x0 + drop * k - 8, y + bh / 2 + 6, f"−{drop}", anchor="end",
@@ -251,9 +252,14 @@ def added_variable_plot():
     for _ in range(22):
         x = (u() - 0.5) * 6
         y = max(-3.2, min(3.2, 0.62 * x + (u() - 0.5) * 2.4))
-        _dot(f, cx + x * s, cy - y * s, 4.6)
-    label(f, cx + 1.85 * s, cy - 7, "β̂₄", size=14, on_ink=True)
-    label(f, BX1 - 8, cy + 40, "x₄ residual", anchor="end", size=12)
+        _dot(f, cx + x * s, cy - y * s, 4.6, rim=True)
+    # β₄ with its hat drawn: a combining circumflex lands off the letter
+    hx, hy = cx + 1.45 * s, cy - 8
+    label(f, hx, hy, "β₄", size=14, on_ink=True)
+    f.poly([(hx - 9, hy - 17), (hx - 5.5, hy - 21), (hx - 2, hy - 17)], fill="none",
+           stroke=SURF, stroke_width="1.8", stroke_linejoin="round",
+           stroke_linecap="round")
+    label(f, BX1 - 8, cy + 50, "x₄ residual", anchor="end", size=12)
     label(f, cx + 10, BY0 + 20, "y residual", anchor="start", size=12)
     return f
 
@@ -373,7 +379,7 @@ def univariate_plot():
     f = vcard()
     xa, xb = BX0 + 20, BX1 - 20
     px = lambda v: xa + (xb - xa) * v / 24
-    base, d, r = BY1 - 70, 19.0, 7.5      # baseline; dot spacing; dot radius
+    base, d, r = BY1 - 84, 19.0, 7.5      # baseline; dot spacing; dot radius
     piles: dict[int, int] = {}
     for v in UNI + [UNI_OUT]:
         b = v // 2
@@ -420,7 +426,7 @@ def scatter_plot():
     for t in (20, 40, 60, 80):
         f.line(px(t), yb + 12, px(t), yb + 18, cls="", stroke=INK, stroke_width="2")
         label(f, px(t), yb + 34, str(t), size=11, bold=False)
-    label(f, px(60), py(lin(60)) - 14, "linear fit", size=12)
+    label(f, px(54), py(lin(54)) - 10, "linear fit", size=12)
     label(f, px(46), yb + 52, "driver age", size=12)
     return f
 

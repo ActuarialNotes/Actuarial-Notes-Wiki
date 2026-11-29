@@ -121,8 +121,9 @@ def poisson_process():
       "four claims arrive later")
 def nonhomogeneous_poisson_process():
     f = vcard()
-    yb, u = 320, 40                       # the time line; one claim a month of rate
+    yb, u = 326, 40                       # the time line; one claim a month of rate
     rate = lambda t: 3 + 2 * t
+    yl, yb = yb, yb - 2 * R - 4           # the rate stands just above the claims
     f.polygon([(_mx(0), yb), (_mx(0), yb - rate(0) * u), (_mx(1), yb - rate(1) * u),
                (_mx(1), yb)], fill=INK)
     knockout_lines(f, xs=[_mx(0.5)], box=(0, yb - 5 * u, 0, yb - 1), width=3)
@@ -133,6 +134,7 @@ def nonhomogeneous_poisson_process():
     label(f, _mx(0.75), yb - 70, "2.25", size=16, on_ink=True)
     label(f, _mx(0) + 4, yb - 4 * u - 12, "λ = 4", anchor="start", size=14)
     label(f, _mx(1), yb - 5 * u - 14, "λ(t)", anchor="end", size=14)
+    yb = yl
     _month(f, yb)
     # the same claims, moved through the time change m(t) = 3t + t² = 4s
     for s in ARRIVALS:
@@ -146,18 +148,15 @@ def nonhomogeneous_poisson_process():
       "the four bars are stacked into one column, the aggregate S(1)")
 def compound_poisson_process():
     f = vcard()
-    x0, x1, yb, u = 40, 236, 330, 27      # 1,000 of loss = u px
+    x0, x1, yb, u = 44, 292, 330, 28      # 1,000 of loss = u px
     sizes = (1.4, 3.1, 0.8, 2.2)
     w = 20
     for i, (a, s) in enumerate(zip(ARRIVALS, sizes)):
         x = _mx(a, x0, x1)
         payment(f, x, yb - R, s * u - R, width=w)
         label(f, x, yb - s * u - 12, f"X_{i + 1}", size=14)
-    _month(f, yb, x0, x1)
-    for a in ARRIVALS:
-        _claim(f, _mx(a, x0, x1), yb)
-    # the aggregate: the claims piled up
-    cx, cw = 296, 34
+    # the aggregate at the end of the month: the claims piled up
+    cx, cw = x1, 30
     top = yb - sum(sizes) * u
     f.rect(cx - cw / 2, top, cw, sum(sizes) * u, fill=INK)
     y, cuts = yb, []
@@ -165,9 +164,10 @@ def compound_poisson_process():
         y -= s * u
         cuts.append(y)
     knockout_lines(f, ys=cuts, box=(cx - cw / 2, 0, cx + cw / 2, 0), width=3)
-    baseline(f, cx - cw / 2 - 8, cx + cw / 2 + 8, yb)
     label(f, cx, top - 12, "S(1)", size=14)
-    f.arrow(_mx(1, x0, x1) + 10, yb - 120, cx - cw / 2 - 8, yb - 120, colour=INK, width=2)
+    _month(f, yb, x0, x1)
+    for a in ARRIVALS:
+        _claim(f, _mx(a, x0, x1), yb)
     return f
 
 
@@ -204,9 +204,9 @@ def interarrival_time():
         label(f, (xa + xb) / 2, yb - R - h - 18, f"T_{i + 1}", size=15)
         prev = a
     # the mean gap, a quarter of the month
-    f.rect(_mx(0), BY0 + 40, _mx(0.25) - _mx(0), h, fill="none", stroke=INK,
+    f.rect(_mx(0), BY0 + 70, _mx(0.25) - _mx(0), h, fill="none", stroke=INK,
            stroke_width="2", stroke_dasharray="6 4")
-    label(f, _mx(0.25) + 12, BY0 + 40 + h / 2 + 6, "1/λ", anchor="start", size=15)
+    label(f, _mx(0.25) + 12, BY0 + 70 + h / 2 + 6, "1/λ", anchor="start", size=15)
     _month(f, yb)
     for a in ARRIVALS:
         _claim(f, _mx(a), yb)
@@ -270,8 +270,8 @@ def hazard_rate():
       "hatched on top of the column that lost them")
 def life_table():
     f = vcard()
-    yb, H, w = 330, 236, 40
-    xs = [64 + 58 * k for k in range(5)]
+    yb, H, w = 330, 236, 48
+    xs = [62 + 59 * k for k in range(5)]
     sc = lambda v: v / 1000 * H
     for k, x in enumerate(xs):
         if k:
@@ -284,7 +284,6 @@ def life_table():
     baseline(f, xs[0] - w / 2 - 10, xs[-1] + w / 2 + 10, yb)
     for k, x in enumerate(xs):
         _tick(f, x, yb, str(60 + k))
-    label(f, BX0 + 6, BY0 + 24, "deaths dₓ", anchor="start", size=13)
     return f
 
 
@@ -309,44 +308,47 @@ def joint_life():
     return f
 
 
+def _pile(f, x, yb, pieces, U, cw=34):
+    """Present values piled into one solid column at x, cut into its pieces."""
+    total = sum(pieces)
+    f.rect(x - cw / 2, yb - total * U, cw, total * U, fill=INK)
+    y, cuts = yb, []
+    for p in pieces[:-1]:
+        y -= p * U
+        cuts.append(y)
+    knockout_lines(f, ys=cuts, box=(x - cw / 2, 0, x + cw / 2, 0), width=2.5)
+    return yb - total * U
+
+
 @mass("Whole Life Insurance", "A benefit of 1 promised at the end of each year 1 to 4 as a "
       "dashed bar, solid only as far as the chance of death that year, 0.05, 0.08, 0.13 and "
-      "0.74; each carried back by v^k and stacked at time 0 into A60 = 0.84")
+      "0.74; each carried back by v^k and piled at time 0 into A60 = 0.84")
 def whole_life_insurance():
     f = vcard()
-    yb, U, x0, x1 = 322, 170, 64, 300
+    yb, U, x0, x1 = 326, 196, 64, 292
     xs = time_axis(f, x0, x1, yb, 4)
     q = [(ELL[k] - ELL[k + 1]) / ELL[0] for k in range(4)]
     w = 30
     for k in range(4):
-        x = xs[k + 1]
-        payment(f, x, yb, U, width=w, dashed=True)
-        payment(f, x, yb, q[k] * U, width=w)
-    label(f, xs[4], yb - q[3] * U + 22, "0.74", size=12, on_ink=True)
-    # the value at issue: each year's expected benefit, discounted, piled up
-    pv = [q[k] * V ** (k + 1) for k in range(4)]
-    total = sum(pv)
-    cw = 34
-    f.rect(xs[0] - cw / 2, yb - total * U, cw, total * U, fill=INK)
-    y, cuts = yb, []
-    for p in pv[:-1]:
-        y -= p * U
-        cuts.append(y)
-    knockout_lines(f, ys=cuts, box=(xs[0] - cw / 2, 0, xs[0] + cw / 2, 0), width=2)
-    label(f, xs[0], yb - total * U + 26, "0.84", size=13, on_ink=True)
-    label(f, xs[0], yb - total * U - 12, "A_{60}", size=15)
-    f.arrow(xs[1] - w / 2 - 4, yb - U - 22, xs[0] + 4, yb - U - 22, colour=INK, width=2)
-    label(f, (xs[0] + xs[1]) / 2 + 2, yb - U - 34, "× v^k", size=13)
-    label(f, xs[1], yb - U - 12, "1", size=14)
+        payment(f, xs[k + 1], yb, U, width=w, dashed=True)
+        payment(f, xs[k + 1], yb, q[k] * U, width=w)
+    label(f, xs[4], yb - q[3] * U + 24, "0.74", size=12, on_ink=True)
+    label(f, xs[4] + w / 2 + 6, yb - U + 6, "1", anchor="start", size=14)
+    top = _pile(f, xs[0], yb, [q[k] * V ** (k + 1) for k in range(4)], U)
+    label(f, xs[0], top + 26, "0.84", size=13, on_ink=True)
+    label(f, xs[0], top - 12, "A_{60}", size=15)
+    ya = yb - U - 18
+    f.arrow(xs[4], ya, xs[0] + 6, ya, colour=INK, width=2)
+    label(f, (xs[1] + xs[2]) / 2, ya - 10, "× v^k", size=13)
     return f
 
 
 @mass("Life Annuity", "A payment of 1 promised at the start of each year 0 to 4 as a dashed "
       "bar, solid only as far as the chance the life is alive to collect it, 1, 0.95, 0.87, "
-      "0.74 and 0; the later ones carried back by v^k and stacked on the first into 3.33")
+      "0.74 and 0; the later ones carried back by v^k and piled on the first into 3.33")
 def life_annuity():
     f = vcard()
-    yb, U, x0, x1 = 330, 66, 64, 300
+    yb, U, x0, x1 = 334, 72, 64, 292
     xs = time_axis(f, x0, x1, yb, 4)
     p = [e / ELL[0] for e in ELL]
     w = 30
@@ -354,22 +356,12 @@ def life_annuity():
         payment(f, xs[k], yb, U, width=w, dashed=True)
         if p[k]:
             payment(f, xs[k], yb, p[k] * U, width=w)
-    # time 0: the first payment, with the later ones' present values piled on it
-    pv = [p[k] * V ** k for k in range(4)]
-    total = sum(pv)
-    cw = 34
-    f.rect(xs[0] - cw / 2, yb - total * U, cw, total * U, fill=INK)
-    y, cuts = yb, []
-    for v in pv[:-1]:
-        y -= v * U
-        cuts.append(y)
-    knockout_lines(f, ys=cuts, box=(xs[0] - cw / 2, 0, xs[0] + cw / 2, 0), width=2)
-    label(f, xs[0], yb - total * U - 12, "3.33", size=15)
-    f.arrow(xs[1] - w / 2 - 4, yb - U - 22, xs[0] + cw / 2 + 4, yb - U - 22,
-            colour=INK, width=2)
-    label(f, (xs[0] + xs[1]) / 2 + 12, yb - U - 34, "× v^k", size=13)
-    label(f, xs[1], yb - U - 56, "1", size=14)
-    label(f, xs[2], yb - p[2] * U + 20, "0.87", size=11, on_ink=True)
+    label(f, xs[4] + w / 2 + 6, yb - U + 6, "1", anchor="start", size=14)
+    top = _pile(f, xs[0], yb, [p[k] * V ** k for k in range(4)], U)
+    label(f, xs[0], top - 12, "3.33", size=15)
+    ya = yb - U - 18
+    f.arrow(xs[4], ya, xs[0] + 6 + 17, ya, colour=INK, width=2)
+    label(f, (xs[1] + xs[2]) / 2, ya - 10, "× v^k", size=13)
     return f
 
 
@@ -385,9 +377,9 @@ LX0, LX1 = 36, 286
 def limited_expected_value():
     f = vcard()
     lx = lambda v: LX0 + (LX1 - LX0) * v / 1000
-    u, h, gap = 600, 30, 14
+    u, h, gap = 600, 27, 11
     losses = (100, 300, 500, 700, 900)
-    y = BY0 + 44
+    y = BY0 + 40
     top = y
     for loss in losses:
         cut = min(loss, u)
@@ -432,8 +424,9 @@ def probability_distributions():
     baseline(f, x0 - 14, xk(12) + 14, yb)
     for k in (0, 4, 8, 12):
         _tick(f, xk(k), yb, str(k))
-    label(f, xk(4), yb - 0.195 * H - 30, "P(X = k)", size=13)
-    label(f, xk(7.2), yb - g(7.2) * H - 14, "f(x)", anchor="start", size=14)
+    label(f, xk(6.4) + 6, yb - g(6.4) * H - 12, "f(x)", anchor="start", size=14)
+    label(f, xk(8.6), yb - 168, "P(X = k)", anchor="start", size=13)
+    f.arrow(xk(8.6) + 4, yb - 160, xk(5) + 10, yb - 0.1563 * H - 4, colour=INK, width=2)
     return f
 
 

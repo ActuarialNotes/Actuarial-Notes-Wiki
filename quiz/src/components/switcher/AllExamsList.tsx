@@ -11,6 +11,7 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { examRowName } from '@/components/switcher/AddExamFlow'
 import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
+import { useFlipList } from '@/hooks/useFlipList'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { loadGuideBody, saveBody, type GuideBody } from '@/lib/bodyFilter'
 import { bankLabelFor } from '@/lib/examIds'
@@ -30,9 +31,9 @@ export function allExamsLink(row: AddExamRow, target: 'guide' | 'practice'): str
   return label && quizExamFor(label) ? quizScreenPath(label) : null
 }
 
-function ExamLink({ row, to, muted = false }: { row: AddExamRow; to: string; muted?: boolean }) {
+function ExamLink({ row, to, muted = false, flip }: { row: AddExamRow; to: string; muted?: boolean; flip?: string }) {
   return (
-    <li className="border-b border-border">
+    <li className="border-b border-border" data-flip={flip}>
       <Link to={to} className={cn('flex min-h-[64px] items-center gap-3.5 py-2', FOCUS_RING)}>
         <ExamLogo examKey={row.key} size="md" muted={muted} />
         <span className="flex min-w-0 flex-1 flex-col">
@@ -92,6 +93,15 @@ export default function AllExamsList({ target }: { target: 'guide' | 'practice' 
       .map(s => ({ track: s.track, rows: linked(s.rows), development: linked(s.development) }))
       .filter(s => s.rows.length + s.development.length > 0)
   }, [body, syllabi, progress, examVariants, target])
+  // Switching society slides the exams both list (P and FM) to their new places.
+  const listRef = useFlipList<HTMLDivElement>(body)
+  // An exam on two tracks is two rows: the first keeps the exam's own key, so it is the one that slides.
+  const seen = new Set<string>()
+  const flipKey = (track: string, examId: string) => {
+    if (seen.has(examId)) return `${track}:${examId}`
+    seen.add(examId)
+    return examId
+  }
 
   return (
     <div className="flex flex-col gap-[18px]" data-testid="all-exams">
@@ -109,16 +119,16 @@ export default function AllExamsList({ target }: { target: 'guide' | 'practice' 
         ))}
       </div>
 
-      <div className="flex flex-col">
+      <div ref={listRef} className="flex flex-col">
         {sections.length === 0 && <p className="text-[15px]">No {body} exam has practice questions yet.</p>}
         {sections.map(section => {
           const alone = section.rows.length === 0
           return (
             <section key={section.track} aria-label={section.track} className="flex flex-col">
-              {!alone && <h3 className="mb-1 mt-2 text-[15px] font-semibold first:mt-0">{section.track}</h3>}
+              {!alone && <h3 data-flip={`track:${section.track}`} className="mb-1 mt-2 text-[15px] font-semibold first:mt-0">{section.track}</h3>}
               {!alone && (
                 <ul className="flex flex-col">
-                  {section.rows.map(({ row, to }) => <ExamLink key={row.examId} row={row} to={to} />)}
+                  {section.rows.map(({ row, to }) => <ExamLink key={row.examId} row={row} to={to} flip={flipKey(section.track, row.examId)} />)}
                 </ul>
               )}
               {section.development.length > 0 && <DevelopmentFold track={section.track} rows={section.development} alone={alone} />}

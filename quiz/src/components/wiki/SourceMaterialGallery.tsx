@@ -19,6 +19,7 @@ import {
 import { VINTAGE_CHANGE_RING } from '@/lib/resourceVintages'
 import { syllabusEditions } from '@/data/syllabusVintages'
 import { cn } from '@/lib/utils'
+import { useFlipList } from '@/hooks/useFlipList'
 import {
   filterSourcesByObjectives,
   objectiveFilterOptions,
@@ -85,6 +86,8 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
   )
   const choice = made.entries === entries ? made.choice : NO_CHOICE
   const update = (next: Partial<ShelfChoice>) => setMade({ entries, choice: { ...choice, ...next } })
+  // The readings that stay through a change of filter slide to their new places.
+  const galleryRef = useFlipList<HTMLDivElement>(choice)
 
   useEffect(() => {
     let cancelled = false
@@ -212,7 +215,7 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
           stretches every card to the tallest one in its row, and a source with two
           pills and a one-line reading ends up as a tall box of empty space next to
           a source with five pills and three. */}
-      <div className="source-material-gallery grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-3">
+      <div ref={galleryRef} className="source-material-gallery grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-3">
         {shown.map(({ item, change, source }) => {
           const meta = item.path ? item : undefined
           const dropped = change === 'dropped'
@@ -286,10 +289,11 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
             </Card>
           )
           const key = `${item.path || 'stub'}:${item.name}`
-          if (!ref) return <div key={key}>{card}</div>
+          if (!ref) return <div key={key} data-flip={key}>{card}</div>
           return (
             <a
               key={key}
+              data-flip={key}
               href={wikiRoute(ref)}
               data-wikiref={`${ref.kind}:${ref.name.toLowerCase()}`}
               className="source-card block no-underline text-inherit rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"

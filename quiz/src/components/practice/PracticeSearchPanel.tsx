@@ -26,6 +26,7 @@ import type { Question } from '@/lib/parser'
 import { QUESTION_FACETS, emptyFacets, toggleFacet, type FacetSelection, type QuestionFacet } from '@/lib/questionFilters'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
 import { cn } from '@/lib/utils'
+import { useFlipList } from '@/hooks/useFlipList'
 
 const FACETS_SHOWN: readonly QuestionFacet[] = ['exam', 'difficulty', 'type', 'source', 'sitting']
 
@@ -68,6 +69,8 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
   }, [facetKey, onFacets])
 
   const pool = useMemo(() => matchQuestions(questions, query), [questions, query])
+  // The questions that stay through a change of query or filter slide to their new places.
+  const flipRef = useFlipList<HTMLUListElement>(`${query}|${facetKey}`)
   const results = useMemo(
     () => runSearch({
       query,
@@ -133,7 +136,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
           </p>
         ) : (
           <>
-            <ul className="flex flex-col">
+            <ul ref={flipRef} className="flex flex-col">
               {paged.shown.map(r => (
                 <QuestionRow
                   key={r.question.id}

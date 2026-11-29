@@ -129,6 +129,7 @@ export function ProductCard({ item, onOpen, reviewCount = 0 }: { item: StoreItem
       onClick={onOpen}
       data-sound="open"
       data-testid={`store-item-${item.id}`}
+      data-flip={`store:${item.id}`}
       className={cn(CARD, 'flex flex-row sm:flex-col')}
     >
       <ArtStage
@@ -192,6 +193,7 @@ export function BookCard({ item, onOpen }: { item: Extract<StoreItem, { type: 'b
       onClick={onOpen}
       data-sound="open"
       data-testid={`store-item-${item.id}`}
+      data-flip={`store:${item.id}`}
       className={cn(CARD, 'flex flex-row sm:flex-col')}
     >
       <ArtStage
@@ -303,6 +305,7 @@ export function RegistrationTicket({ item, today, onOpen }: { item: StoreItem; t
       onClick={onOpen}
       data-sound="open"
       data-testid={`store-item-${item.id}`}
+      data-flip={`store:${item.id}`}
       style={artAccentStyle(examKey)}
       className={cn(CARD, 'flex flex-col')}
     >

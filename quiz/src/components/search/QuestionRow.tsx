@@ -131,7 +131,7 @@ export const QuestionRow = memo(function QuestionRow({
   const { question } = result
   const Chevron = expanded ? ChevronUp : ChevronDown
   return (
-    <li className={ROW_RULE} data-testid="search-question">
+    <li className={ROW_RULE} data-testid="search-question" data-flip={`question:${question.id}`}>
       <div className="flex items-start gap-0.5">
         <button
           type="button"

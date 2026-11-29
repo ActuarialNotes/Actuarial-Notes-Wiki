@@ -31,6 +31,7 @@ import { useQuestionAttempts } from '@/hooks/useQuestionAttempts'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
 import { useSearchTracking } from '@/hooks/useSearchTracking'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { useFlipList } from '@/hooks/useFlipList'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { bankLabelFor } from '@/lib/examIds'
 import {
@@ -115,6 +116,8 @@ export default function Search() {
   }, [state.query])
   const query = useDeferredValue(text)
   useSearchTracking(query)
+  // The rows that stay through a change of query, tab or filter slide to their new places.
+  const resultsRef = useFlipList<HTMLDivElement>(searchParamsFromState({ query, tab, facets }).toString())
 
   const write = useCallback((next: SearchState) => {
     written.current = next.query
@@ -356,6 +359,7 @@ export default function Search() {
         </div>
 
         <div
+          ref={resultsRef}
           id="search-results"
           role="tabpanel"
           aria-labelledby={`search-tab-${tab}`}
@@ -557,7 +561,7 @@ function Section({
 }) {
   return (
     <section aria-label={title} className="flex flex-col">
-      <h2 className="mb-0.5 text-[15px] font-bold">{title}</h2>
+      <h2 data-flip={`section:${title}`} className="mb-0.5 text-[15px] font-bold">{title}</h2>
       <ul className="flex flex-col">{children}</ul>
       {more > 0 && (
         <button
@@ -586,7 +590,7 @@ function ConceptRow({ result, query, level }: { result: ConceptResult; query: st
     ? `${wikiRoute({ kind: 'exam', name: result.place.examFile })}?concept=${encodeURIComponent(result.item.name)}`
     : wikiRoute(ref)
   return (
-    <li className={ROW_RULE}>
+    <li className={ROW_RULE} data-flip={`concept:${result.item.path}`}>
       <Link
         to={href}
         state={FROM_SEARCH}
@@ -610,7 +614,7 @@ function ConceptRow({ result, query, level }: { result: ConceptResult; query: st
 function ExamRow({ result, query }: { result: ExamResult; query: string }) {
   const { item } = result
   return (
-    <li className={ROW_RULE}>
+    <li className={ROW_RULE} data-flip={`exam:${item.path}`}>
       <Link
         to={wikiRoute({ kind: 'exam', name: item.name })}
         state={FROM_SEARCH}
@@ -632,7 +636,7 @@ function ResourceRow({ result, query }: { result: ResourceResult; query: string 
   const ref = pathToEntryRef(item.path) ?? { kind: 'resource' as const, name: item.name }
   const meta = resourceMetaLine(result)
   return (
-    <li className={ROW_RULE}>
+    <li className={ROW_RULE} data-flip={`resource:${item.path}`}>
       <Link to={wikiRoute(ref)} state={FROM_SEARCH} data-result className={cn('flex min-h-16 items-center gap-3 rounded-lg py-2', ROW_FOCUS, ROW_SCROLL)}>
         {item.coverImage ? (
           <img

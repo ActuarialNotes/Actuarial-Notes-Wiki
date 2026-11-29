@@ -52,7 +52,11 @@ export function ResourceReferenceCard({
 
   return (
     <div className={cn('not-prose flex flex-col text-foreground', compact ? 'gap-5' : 'gap-6', className)}>
-      <div className={cn('flex gap-4', hasCover ? 'items-end' : 'items-start')}>
+      {/* Top-aligned, cover and text both: the cover and the document's kind
+          sit at the same place on every page, so stepping Previous / Next
+          through resources doesn't move them. Bottom- or centre-aligned, they
+          shifted with each title's length and each jacket's aspect. */}
+      <div className="flex items-start gap-4">
         {hasCover && (
           // Natural aspect, never cropped: the jackets range from 2:3 to 4:5.
           <img

@@ -10,87 +10,74 @@ sound synthesized" below.
 
 ## The rules
 
-1. **Interface feedback is quiet and short.** A press is ~15 ms and sits an
-   order of magnitude below the celebratory cues.
-2. **A click is a mouse button, not a note.** `click` is the two sounds a
-   switch makes — the snap of the contact (a few milliseconds of bright noise)
-   and the knock of the housing (a short hollow resonance around 1 kHz) — and
-   nothing else: no oscillator, so no pitch to hear as a tone. It used to carry
-   a falling sine "edge", and forty presses an hour of that sounded like a toy.
-   `tick` is the same thing smaller and higher, a pen mark. Only weighty
-   presses get a thud: a low sine that drops away inside 35 ms, too short to
-   carry a pitch, which belongs to `press` — the solid `Button` variants (the
-   committing actions: start, finish, save, delete). Stacked under every
-   control instead, an afternoon of studying sounds like knocking on a desk.
-3. **Panels and cards move on filtered noise, not tones.** The `open` /
-   `close` / `page` / `ruffle` / `shuffle` family is a bandpass sweep over
-   pink noise with a slow swell — it reads as a sheet of paper sliding, not as
-   a beep. The louder a cue in this family is, the fewer times it fires: see
-   "Stepping through a sequence".
-4. **Success is struck, not beeped.** Every reward cue is a soft mallet on a
-   wooden bar (see "Anatomy of a reward cue" below). It ascends, the notes ring
-   a few times longer than the gap between them so they pile into a chord
-   rather than a countdown, it *lands* on its loudest note, it has a low root
-   under it for weight, and it sits in a small room.
-5. **Two notes, not three.** Every chime in the catalogue is a pickup and an
-   arrival. Nothing here is a melody — a cue is heard a few hundred times a
-   week, and the third note is where one stops being a sound and starts being a
-   jingle you can hum, which is the point at which it wears out. `levelUp` and
-   `complete` used to walk up through the fifth (C–G–C); they now leap the
-   octave and let the fifth enter underneath the landing as harmony instead.
-   What separates a level-up from finishing a session is width and weight, not
-   note count.
-6. **Chimes are round, and short.** Between 1 and 3 kHz is where the ear is
-   most sensitive, and a tone that *rings* there is what turns a chime from
-   sweet to sharp. So nothing in a chime sustains above 1 kHz: the melody sits
-   in the middle register (the ceremonies an octave under `correct` — weight is
-   register, not brightness), the struck partials last a fifth of their note
-   at a tenth of its level, there is no sparkle over the landings, and every
-   chime is rolled off at 2.4–3.6 kHz. And they land and get out of the way:
-   no chime takes more than a second to die (`correct` is gone in about a
-   quarter of one), in a room small enough to be gone before the next
-   question. The previous generation used bells — an octave and a twelfth held
-   for a third of the note, sine sparkle an octave above, 1.5 s tails — and it
-   read as metal. All of it is pinned by tests. Warm and a little subdued
-   beats bright: bright is what a notification sounds like.
-7. **Mistakes are silent.** There is deliberately no `wrong` cue. A wrong
+The sound is **the desk**. The app already moves like paper on a desk
+(`docs/style-guide.md` §9.1), so every cue is an object on that desk you could
+pick up: a wooden key, a pencil, a sheet of card, a rubber stamp, a brass
+latch, a wooden bar, a match, a dish of glass beads, a desk bell. Chosen with
+the maintainer on 2026-11-29 from three playable directions (Desk, Score,
+Arcade) and then two variations on Desk (Crisp, Heavy).
+
+1. **Every sound is an object.** Before writing a cue, name the thing on the
+   desk that makes it. A cue with no object behind it is a synthesizer.
+2. **Interface feedback is quiet and short.** A press is a few hundredths of
+   a second, dry, and sits under every reward.
+3. **A click is a wooden key; a committing press is a stamp.** `click` is the
+   snap of a key's edge and the hollow knock of the key, a narrow band at
+   750 Hz, with the faintest knock of wood under it (25 ms, too short to be a
+   note). `press` (the solid `Button` variants: Start, Check, Finish, Save,
+   Delete) is a rubber stamp brought down: a low thud gone inside a tenth of a
+   second, the felt of the stamp and the contact of its edge. Only `press`
+   lands with a body; no everyday cue carries a third of its weight.
+4. **Ticks are pencil, switches are a latch.** `tick` is a tick drawn in
+   pencil, two strokes, the second rising as the lead lifts. The toggles are a
+   brass latch: the snap, then the tongue clicking home higher (on) or lower
+   (off).
+5. **Paper moves on filtered noise, and lands.** `open`, `close`, `page`,
+   `navigate`, `ruffle` and `shuffle` are noise sweeps with no note in them;
+   `open` and `close` end on the soft knock of the sheet landing.
+6. **Wood for what is frequent, metal for what is rare.** A right answer, a
+   collected card, a level-up and a launch are a soft mallet on a wooden bar
+   (`bar`): round, short, nothing sustained above 1 kHz, in a small room. The
+   gems (`reward`, glass beads in a dish) and a finished session
+   (`complete`, the brass desk bell) are the only metal, and the only cues
+   allowed to be bright, because they come once a session. Bell partials
+   (`BELL_PARTIALS`: 2, 2.76, 5.4) appear nowhere else.
+7. **A right answer is marked, then praised.** `correct` is the pencil tick,
+   then one wooden note. One note, not two: it fires forty times a session.
+   The ceremonies get a pickup and a landing.
+8. **Mistakes are silent.** There is deliberately no `wrong` cue. A wrong
    answer is already obvious on screen, and buzzing at someone who is studying
-   is punishment, not feedback. `soundConfig.test.ts` pins this so it can't
-   drift back in by accident. What a miss does instead is end the `correct`
-   combo — the next right answer comes back at the pitch the run started from.
-   The corollary: a quiz run with the answers held back for /review (reveal
-   `'end'`, the builder's "Show answers after each question" unticked) plays no
-   `correct` either — a chime on the right answers would give the verdict away
-   as surely as the reveal it replaces. `pages/Quiz.tsx` gates it on the reveal.
-8. **Loudness is the hierarchy.** `correct` fires forty times to `complete`'s
-   one, so it sits below the ceremonies; the ceremonies sit below the
-   session fanfare; the interface sits below all of it, and `ruffle` — the most
-   repeated cue of all — sits under the interface. Pinned by a test, along with
-   a headroom check: a fanfare is a dozen-plus oscillators in one bus, and it
-   still has to clear the ceiling at full volume.
-9. **Beginnings are shaped differently from endings.** `begin`, `launch` and
-   `study` are the only cues that open something instead of closing it, so none
-   of them resolves: see "The cues that start something" below.
-10. **One moment, one sound.** Two cues for the same event don't read as richer,
-   they read as a glitch — and the second chime is what turns a small win into
-   something that sounds like it fired twice. A flow gets a cue per *thing that
-   happened*, not per function call on the way there: see "Collecting a card".
-11. **One key.** Cues overlap all the time — a press lands in a chime's tail, a
-   level-up rings out over the session fanfare, a combo climbs over its own
-   reverb — and two sounds that are each lovely alone can still be sour
-   together. So every note in the catalogue is written from the pentatonic of C
-   major (`KEY` in `soundConfig.ts`): C D E G A, the five notes with no
-   semitone between any two of them. However the cues stack, no pair can
-   clash. That goes for the interface too — a click's 30 ms edge falls D → A,
-   the press body E → G — because a tick nobody hears as a *note* is still
-   heard as a colour. A climb transposes its cue, so the upper rungs reach the
-   rest of C major (`correct`'s fifth, walked up the pentatonic, touches B) but
-   never leave it; every climbing cue is rooted on C for that reason. A
-   struck note's own partials are exempt — they are its harmonics, consonant
-   with it by definition. Pinned by a test, per recipe and per rung.
-12. **Nothing plays the same twice.** The surest tell of a synthesizer is that
-   it is perfect: the fortieth click of an afternoon used to be bit-for-bit the
-   first. See "Why it doesn't sound synthesized".
+   is punishment, not feedback. `soundConfig.test.ts` pins this. What a miss
+   does instead is end the `correct` climb: the next right answer comes back
+   at the pitch the run started from. A quiz run with the answers held back
+   for /review (reveal `'end'`) plays no `correct` either; `pages/Quiz.tsx`
+   gates it on the reveal.
+9. **Loudness is the hierarchy, measured as it is heard.** `correct` fires
+   forty times to `complete`'s one, so it sits under the ceremonies; the
+   interface sits under `correct`; `ruffle` sits under everything it repeats
+   against. The tests measure this the way an ear does (`loudness` in
+   `soundConfig.test.ts`): every voice A-weighted, then the loudest tenth of a
+   second's average power, so a 5 ms click counts for what it sounds like and
+   a 55 Hz thud for less than its voltage. Headroom is still checked on the
+   unweighted peak, since clipping is about voltage.
+10. **Weight has to survive a small speaker.** A thud alone is lost on a
+   phone, which plays nothing much under 300 Hz. So every thud has something
+   a phone does play on top of it: the stamp's felt and edge, the knock of a
+   landing sheet, the snap of the latch. Headphones add the body; the speaker
+   still gets the object.
+11. **Beginnings are shaped differently from endings.** `begin`, `launch`
+   and `study` open something, so none of them resolves: see "The cues that
+   start something" below.
+12. **One moment, one sound.** Two cues for the same event read as a
+   glitch. A flow gets a cue per thing that happened: see "Collecting a card".
+13. **One key.** Every note is from the pentatonic of C major (`KEY`), the
+   thuds included (`click` falls E3 → A2, the stamp A2 → A1, the closing
+   book G2 → A1). However cues stack, no pair can clash. A climb transposes
+   its cue but never leaves C major. A note's own partials are exempt.
+14. **Nothing plays the same twice.** See "Why it doesn't sound synthesized".
+15. **No ambience.** Nothing plays under the app while it is idle. If a room
+   tone is ever added, it is for a timed Practice Exam only, off by default,
+   and well under the quietest cue.
 
 ## The pieces
 
@@ -186,10 +173,10 @@ keyboard path is recognised by.
 ## Anatomy of a reward cue
 
 The difference between a chime that feels like a reward and one that feels like
-a notification is almost never the notes. It's five things underneath them, and
-the reward family in `soundConfig.ts` is built from all five:
+a notification is almost never the notes. It's the things underneath them, and
+the wooden rewards in `soundConfig.ts` are built from these:
 
-- **Struck, not faded in.** `strike(freq, …)` renders one note the way a soft
+- **Struck, not faded in.** `bar(freq, …)` (a quick-mallet `strike`) renders one note the way a soft
   mallet sounds on a marimba bar: a sine fundamental that carries almost
   everything, the octave at a tenth of its level for the first fifth of the
   note, and the double octave — a marimba bar's own overtone, the part the
@@ -205,12 +192,12 @@ the reward family in `soundConfig.ts` is built from all five:
 - **A landing.** Cues accent *toward* the last note and give it a `hold` — the
   arrival stays at full level before it decays. An even run at even volume is a
   scale exercise; a pickup into a held arrival is an announcement. `levelUp`
-  and `complete` are the clearest case: one struck pickup, then the octave
-  above it struck again and held, with the fifth entering underneath the
-  landing as harmony rather than as a third event.
-- **A low root.** A quiet sine an octave or two under the chord. Mostly felt
-  rather than heard, and inaudible on a laptop speaker, but it's the difference
-  between weight and a beep on headphones.
+  is the clearest case: a stamp, one struck pickup, then the octave above it
+  struck again and held, with the fifth sounding underneath the landing.
+- **An object first.** The bigger rewards begin with the thing on the desk
+  doing something — the pencil marking the answer, the card snapping into the
+  deck, the stamp on the page — and the note rings over it. The object is what
+  a phone speaker carries; the note's low end is what headphones add.
 - **A room.** `space` sends the cue to a shared convolution reverb (a
   synthesized impulse response — a small room, pre-delayed, exponentially
   decaying, per-channel noise that darkens as it rings, built once). Dry
@@ -297,10 +284,10 @@ rather than bunching notes together.
 
 | Cue | When |
 | --- | --- |
-| `click` | Any button, link or menu item — the light press, no thump |
-| `press` | A committing action: the solid `Button` variants, or `data-sound="press"` |
+| `click` | Any button, link or menu item — a wooden key |
+| `press` | A committing action: the solid `Button` variants, or `data-sound="press"`. A rubber stamp |
 | `select` | Picking one of several — an answer option, a tab, a radio |
-| `tick` | Ticking an item in a list of choices — a topic, a concept, a question. Same either way: a box is ticked, not flipped |
+| `tick` | Ticking an item in a list of choices — a topic, a concept, a question. A pencil tick, the same either way |
 | `toggleOn` / `toggleOff` | Switches, pitched up or down to match |
 | `navigate` | A route change |
 | `actions` | Opening a flashcard's own actions menu (the header Play button) |
@@ -314,9 +301,9 @@ rather than bunching notes together.
 | `collect` | A flashcard landing in the deck via the collect ceremony — a lone card; in a grid of several, each landing is a `levelUpStep` rung |
 | `levelUp` | A concept climbing the mastery ladder — a lone one, on the quiz-completion ceremony |
 | `levelUpStep` | One card landing in the grid when a *run* of concepts levels up on the same ceremony — a rung higher per card instead of repeating `levelUp`. Climbs — see "The combo" |
-| `reward` | Gems paid out — quest collect, study-plan bonus, a store purchase |
-| `streak` | The daily streak growing |
-| `complete` | A quiz or study session finishing |
+| `reward` | Gems paid out — quest collect, study-plan bonus, a store purchase. Glass beads in a dish |
+| `streak` | The daily streak growing. A match struck |
+| `complete` | A quiz or study session finishing. The book closed, the desk bell rung once |
 | `begin` | Pressing Start Quiz — every button in the app that opens one. The count-in and one struck note |
 | `launch` | The *second* Start Quiz, on the pre-quiz collect gate: the press that puts a question on screen. Finishes `begin`'s phrase |
 | `study` | Opening the flashcard study view: the Study toggle, a card's "Study" action, "Study again" |
@@ -329,14 +316,9 @@ why everything else can be a chime. `begin`, `launch` and `study` mark a thing
 about to happen, and that needs a different shape.
 
 **`begin` needs a run-up.** Momentum can only be heard over time, so nothing
-built like a 200 ms acknowledgement will ever feel like a launch. The cue spends
-its first quarter-second on anticipation and no melody at all: a sub spinning up
-an octave from D2 to D3 under a noise sweep opening from rumble to air, with
-three ticks counting in over the top — 90 ms apart, then 65, then 45. The
-tightening is the trick. An even count-in tells you exactly when the launch will
-land; an accelerating one arrives a beat before you expect it, and that surprise
-is what reads as being fired out of something. Then one struck D, held — and it
-stops there.
+built like a 200 ms acknowledgement will ever feel like a launch. The cue
+spends its first four tenths of a second on the desk: two taps, then the latch
+of the book opening, and only then one wooden note, a D, held. It stops there.
 
 **`launch` is the other half of it.** Starting a quiz is two presses, not one:
 Start Quiz opens the quiz, and when it covers concepts that are still New the
@@ -350,11 +332,9 @@ resolving home is `complete`'s shape. The unresolved fifth is the entire reason
 it leans forward.
 
 What `launch` deliberately doesn't have is a second run-up. You were counted in
-once already; counting in again would make the gate read as a second beginning
-rather than the end of the first, so there's no count-in and no spin-up — one
-short sweep under an immediate strike. It carries the same low D as `begin`'s
-landing, so the two halves sound like one instrument picked back up rather than
-two cues.
+once already; doing it again would make the gate read as a second beginning
+rather than the end of the first, so it is one tap on the desk under an
+immediate strike, on the same wooden bar.
 
 A quiz without the gate is one press, and hears only the first half: a count-in
 into a single note that doesn't resolve — which is the right shape for a cue
@@ -364,12 +344,11 @@ whose answer is the quiz itself.
 celebration cue for the Study button, and it's wrong twice over: opening your own
 deck is not an achievement, and a cue that congratulates you for a press you make
 twenty times a session wears out fast. So `study` has no triad and no third in
-it — just an open fifth, the interval with no mood attached — pulled warm (the
-lowpass is the darkest in the catalogue). It begins on paper, like the rest of the
-flashcard family, and it *opens* rather than arriving: a slow A5 fades in over
-the held fifth across a fifth of a second, a lamp coming up over a desk.
+it — just an open fifth on wood, the interval with no mood attached — pulled warm
+(the lowpass is the darkest in the catalogue). It begins with the deck squared off
+on the desk, like the rest of the flashcard family.
 
-All three are pinned by tests — the run-up and its accelerating count-in, the
+All three are pinned by tests — the run-up before the note, the
 split phrase and the fourth that resumes it, the unresolved fifth across both
 halves, the missing third, and the loudness window that keeps them above the
 interface and under `complete`.

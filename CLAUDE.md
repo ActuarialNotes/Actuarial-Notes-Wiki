@@ -346,17 +346,18 @@ before touching that area**:
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
   (snapshot-on-join / delete-on-leave, RPC-only board reads).
-- `docs/sound-design.md` — the **sound-effects system**: the rules the cue
-  catalogue follows (quiet interface feedback, paper-as-noise, melodic success,
-  silent mistakes, one key — every note from C major's pentatonic — and nothing
-  playing the same twice, a click is a mouse button with no tone in it, chimes
-  are round and short — marimba-like `strike()` notes, nothing sustained above
-  1 kHz, dead inside a second), what keeps the synth from sounding synthesized
-  (rounded attacks, pink noise, per-play drift, a small room that darkens as it
-  rings), the delegated `data-sound` listener that
-  gives every control a press cue, how to wire a new interaction, and Quiz
-  Battle's own cues and music (the soundtrack keeps the same key and the same
-  1 kHz ceiling, so a cue can't clash with it). Read before adding or changing a
+- `docs/sound-design.md` — the **sound-effects system**, **the desk** (chosen 2026-11-29): every
+  cue is an object on the desk the app already draws — a wooden key for a click, a rubber stamp
+  for a committing press, a pencil tick for a ticked row and before a right answer's one wooden
+  note, a brass latch for a switch, paper for anything that moves, glass beads for gems and a
+  brass desk bell when a session ends (the only metal, and the only bright cues). The rules:
+  quiet dry interface, silent mistakes, one key (every note and thud from C major's pentatonic),
+  nothing playing the same twice, no ambience, and every thud paired with something a phone
+  speaker still plays. The loudness order is tested as an ear hears it (A-weighted, over a tenth
+  of a second). Also what keeps the synth from sounding synthesized (rounded attacks, pink
+  noise, per-play drift, a small room that darkens as it rings), the delegated `data-sound`
+  listener that gives every control a press cue, how to wire a new interaction, and Quiz
+  Battle's own cues and music (unchanged by the desk). Read before adding or changing a
   sound.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
   spreadsheet (the CAS exams at Pearson VUE, and the SOA's ALTAM and ASTAM with Excel at

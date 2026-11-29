@@ -641,7 +641,8 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   appendix address with its page, date and sha256) and the `exam-6u` bank's wiring. Step 1's
   pilot, Spring 2017, is converted (27 questions, `cas6u-2017s-q1`–`q27`, Q1 `off_syllabus`),
   accepted on 29 Nov with D32 to D37's defaults. Fall 2019 is converted (27 questions,
-  `cas6u-2019f-q1`–`q27`, Q1 `off_syllabus`, unverified); Spring 2019 is next.
+  `cas6u-2019f-q1`–`q27`, Q1 `off_syllabus`, unverified), and Spring 2019 (24 questions,
+  `cas6u-2019s-q1`–`q24`, Q1 `off_syllabus`, unverified); Fall 2018 is next.
 - **Vault-written banks** — every beta exam with a bank now passes G6. Left: a whole bank for
   PCPA (Phase 2) and 6U (Phase 4), and later the SOA development exams, all through the `question-writer` skill, each question checked
   by a different agent from its writer.

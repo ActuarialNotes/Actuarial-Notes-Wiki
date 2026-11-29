@@ -123,7 +123,22 @@ from the page images, not shipped from OCR. One is `off_syllabus`: Q1, on telema
 the same reason as Spring 2017's Q1. Seven explanations were reorganised from a garbled text
 layer (Q12, Q15, Q17, Q19, Q20, Q22, the publisher's figures throughout), and Q2's and Q25's
 sample answers get back the bold and italics their "Bolded sample answers indicate…" note
-refers to. Next: Spring 2019.
+refers to.
+
+**Spring 2019, 29 Nov.** 24 questions, 67 points (the cover's total; the research's regex had
+summed 66.5), `cas6u-2019s-q1`–`q24`, unverified, every prompt and exhibit transcribed from the
+page images. Q1 (telematics UBI) is `off_syllabus`. The paper's Q24 says "all three accident
+years" over data for two; the prompt keeps the paper's words and the answer opens on a note
+quoting the examiner's report, which treats it as two. Explanations rebuilt from a garbled text
+layer: Q11a (eleven samples, each reason once), Q12a (the accepted variants listed), Q13c (the
+RBC square root and its exponents), Q15 (the R5 working as a table), Q18 and Q24a; Q24a's report
+gets back its exponents. Open for the fact check: Q8b's NFIP subsidies (pre-FIRM, grandfathering)
+predate FEMA's Risk Rating 2.0, and the vault has no page to cite for the change yet, so no
+warning is written. Next: Fall 2018.
+
+**Question info** now prints a question's own paper's total from `data/casPassMarks.json`
+(`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't
+list; it used to print the pace table's points for today's paper.
 
 Size: 14 papers. Exam 5's and 6C's papers ran at about 300k tokens each to verify; conversion
 is on top of that and is mostly OCR residue.

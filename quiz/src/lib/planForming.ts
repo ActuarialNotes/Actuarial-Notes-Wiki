@@ -130,7 +130,10 @@ export function buildPlanFormingDays(input: {
   // generation can substitute concepts already worked on today.
   if (plan.todaysConcepts.length > 0) conceptsByDate.set(today, [...plan.todaysConcepts])
 
-  const readyDate = plan.config?.targetReadyDate ?? plan.effectiveReadyDate
+  // The date the plan was actually built to: a configured ready date that has
+  // passed is replaced by the exam date or a month out (generateStudyPlan), and
+  // the config still holds the old one.
+  const readyDate = plan.effectiveReadyDate
 
   // ISO dates compare correctly as strings.
   let endDate = lastScheduled

@@ -683,6 +683,7 @@ export default function Dashboard() {
         examLabel={activeSyllabus.examLabel}
         config={planConfig}
         examDate={targetDate}
+        readyDate={computedPlan?.effectiveReadyDate ?? null}
         today={today}
         onExamDate={() => openPlanStep('date')}
         onReadyDate={() => openPlanStep('ready')}

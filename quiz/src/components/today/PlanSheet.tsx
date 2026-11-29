@@ -25,10 +25,24 @@ function shortDate(iso: string): string {
   return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
 }
 
+/**
+ * What the Ready by row says: the date the plan is built to. A ready date that
+ * has passed no longer counts (generateStudyPlan plans to the exam date, or a
+ * month out with no exam date), so the row shows what the plan uses instead.
+ */
+function readyByValue(
+  target: string | null, examDate: string | null, effective: string | null, today: string,
+): string {
+  if (target && target > today) return shortDate(target)
+  if (examDate && examDate > today) return 'Exam date'
+  return effective && effective > today ? shortDate(effective) : 'Not set'
+}
+
 export function PlanSheet({
   examLabel,
   config,
   examDate,
+  readyDate,
   today,
   onExamDate,
   onReadyDate,
@@ -40,6 +54,8 @@ export function PlanSheet({
   examLabel: string
   config: StudyPlanConfig
   examDate: string | null
+  /** The date the plan is built to (StudyPlan.effectiveReadyDate), when there is a plan. */
+  readyDate: string | null
   today: string
   onExamDate: () => void
   onReadyDate: () => void
@@ -66,7 +82,7 @@ export function PlanSheet({
         <Row label="Exam date" value={examDate ? shortDate(examDate) : 'Not set'} onClick={onExamDate} testId="plan-exam-date" />
         <Row
           label="Ready by"
-          value={config.targetReadyDate ? shortDate(config.targetReadyDate) : 'Exam date'}
+          value={readyByValue(config.targetReadyDate, examDate, readyDate, today)}
           onClick={onReadyDate}
           testId="plan-ready-date"
         />

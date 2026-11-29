@@ -54,6 +54,21 @@ describe('buildPlanFormingDays', () => {
     expect(days.filter(d => d.isReadyDay).map(d => d.date)).toEqual([addDays(TODAY, 10)])
   })
 
+  it('marks the date the plan was built to when the configured ready date has passed', () => {
+    // A ready date in the past, no exam date: the plan is built a month out.
+    const days = buildPlanFormingDays({
+      plan: plan({
+        config: { targetReadyDate: addDays(TODAY, -40), targetStrengthLevel: 'strong_all', planStartDate: TODAY },
+        effectiveReadyDate: addDays(TODAY, 30),
+      }),
+      examDate: null,
+      today: TODAY,
+    })
+
+    expect(days).toHaveLength(31)
+    expect(days.filter(d => d.isReadyDay).map(d => d.date)).toEqual([addDays(TODAY, 30)])
+  })
+
   it('groups each day\'s concepts and deduplicates repeats on the same day', () => {
     const days = buildPlanFormingDays({
       plan: plan({

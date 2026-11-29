@@ -366,27 +366,28 @@ UNI = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 1
 UNI_OUT = 23
 
 
-@mass("Univariate Plot", "One variable alone: thirty claim sizes stacked as dots over "
-      "their values, piled high at the left and trailing off to the right, with the one "
-      "value far past the rest ringed")
+@mass("Univariate Plot", "One variable alone: thirty claim sizes stacked as dots in bins "
+      "of 2, piled high at the left and trailing off to the right, with the one value far "
+      "past the rest ringed")
 def univariate_plot():
     f = vcard()
     xa, xb = BX0 + 20, BX1 - 20
     px = lambda v: xa + (xb - xa) * v / 24
-    base, d = BY1 - 54, 13.0          # baseline; dot spacing
+    base, d, r = BY1 - 70, 19.0, 7.5      # baseline; dot spacing; dot radius
     piles: dict[int, int] = {}
-    for v in UNI:
-        h = piles.get(v, 0)
-        piles[v] = h + 1
-        _dot(f, px(v), base - 10 - h * d, 5.4)
-    _dot(f, px(UNI_OUT), base - 10, 5.4)
-    _ring(f, px(UNI_OUT), base - 10, 13)
+    for v in UNI + [UNI_OUT]:
+        b = v // 2
+        h = piles.get(b, 0)
+        piles[b] = h + 1
+        _dot(f, px(2 * b + 1), base - 12 - h * d, r)
+    xo, yo = px(2 * (UNI_OUT // 2) + 1), base - 12
+    _ring(f, xo, yo, 16)
     baseline(f, xa - 8, xb + 8, base)
     for t in (0, 10, 20):
         f.line(px(t), base, px(t), base + 6, cls="", stroke=INK, stroke_width="2")
         label(f, px(t), base + 24, str(t), size=11, bold=False)
-    label(f, px(UNI_OUT), base - 34, "outlier", size=12)
-    label(f, BCX, base + 46, "claim size", size=12)
+    label(f, xo, yo - 28, "outlier", size=12)
+    label(f, BCX, base + 50, "claim size", size=12)
     return f
 
 

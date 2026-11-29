@@ -477,6 +477,15 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   It needs a migration, so it is the maintainer's to approve (§0.1). `docs/cowork.md`, "Who sees
   what", changes in the PR that builds it.
 
+- **X13: Projects for every exam (proposed 2026-11-29, nothing built).** A Pro reader gets a
+  project for whichever exam they study, not only PCPA. The PCPA simulator's framework is
+  generalized into kinds of project (model build, engagement, audit, simulation, memo), each a
+  generator and a grader, and its workspace gains environments beyond R, Python and the sheet:
+  the exam-day sheet, a Triangle workbench, a Notebook, SQL, an Inbox of scripted stakeholder
+  messages, a Calculator, an offline round trip and, after A13, a Tools canvas. First new kind:
+  the engagement, piloted on Exam 5. `docs/exam-projects.md` has the decisions (P1 to P5), the
+  phases and the open questions. Extends X6.
+
 - **X12: Practice and Apply regrouped (decided with the maintainer 2026-11-29; Practice's half
   built 2026-11-29).** Projects is practice for an exam (the PCPA project), and Apply becomes the
   place for work.
@@ -1280,6 +1289,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 |---|---|---|---|---|
 | `docs/roadmap.md` | **This file**: governance, priorities, status | Everything | Active | 2026-11-01 |
 | `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Active, nothing built | 2026-11-29 |
+| `docs/exam-projects.md` | Plan: a project for every exam, five kinds of project, new workspace environments, the Exam 5 pilot | X13, X6 | Active, nothing built | 2026-11-29 |
 | `docs/design-review.md` | Review: the whole app against the Laws of UX, and a redesign proposal (mock-ups in `design-review-mockups.html`) | X11 (§3.4) | Active. Phase 0 built | 2026-11-15 |
 | `docs/redesign-spec.md` | Build spec for the redesign: visual rules, decisions, each designed screen mapped to its code, phases A–I (screens on a linked design canvas) | X11 (§3.4) | Active. Every place designed on a phone; every phase, A to I, built (F, the navigation, last, 2026-11-24); see the spec | 2026-11-23 |
 | `docs/redesign-consistency-review.md` | Backlog: where the app still disagrees with the redesign's rules, screen by screen | X11 (§3.4) | Active. §1 (the info popups) done | 2026-11-24 |

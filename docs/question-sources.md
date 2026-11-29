@@ -181,7 +181,22 @@ so 155 of the report's samples were missing from 36 questions; they are restored
 report. What the checks taught the tooling is built: the two-way stem diff, every sample kept,
 the line-break, equation and split-table checks (`docs/pdf-question-pipeline.md`). Those checks
 then swept the Exam 5, 6C, 7, 8, 9 and MAS banks: 37 questions were fixed for formatting and
-rechecked on the changed lines. Next: Fall 2017, with the new converter.
+rechecked on the changed lines.
+
+**Fall 2017, 29 Nov.** 28 questions, 70 points (the cover's), `cas6u-2017f-q1`–`q28`, unverified,
+every prompt and exhibit transcribed from the page images. Q2 (telematics UBI) is `off_syllabus`,
+as on the other papers. The new converter's checks ran before the paper was written; what they
+named was read against the report pages: Q11's case-reserve triangle, Q14's and Q22's tables and
+Q27's triangles rebuilt, run-on working split (Q9, Q21, Q27), lost hyphens restored
+(credit-based, low-income, going-concern, long-tailed), every sample kept. Slips kept as printed
+for the fact check: Q15b Sample 1 calls an IRIS 2 of 347% "less than 300%", Sample 2 writes
+1.65% for 165%; Q16a's Company B IRIS 2 omits the /2,400; Q16's report says each company "is in a
+better financial condition" in the part asking why it is the greater concern; Q21's Sample 3
+uses 72-47 and 233 for the exhibit's 57 and 223 (Samples 1 and 2 close at 104.99); Q22c's samples
+disagree on the sign of the differences. Open for the fact check, with the earlier papers'
+warnings as precedent: Q17's RBC (before Rcat and the operational risk charge), Q21's income tax
+(35% rate, AMT and the dividends-received deduction, all changed by the 2017 tax act) and Q14's
+Schedule F (before the 2019 revisions). Next: Fall 2016.
 
 **Question info** now prints a question's own paper's total from `data/casPassMarks.json`
 (`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't

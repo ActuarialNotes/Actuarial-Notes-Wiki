@@ -563,6 +563,59 @@ class TestPublisherTextDefects(unittest.TestCase):
             self.assertEqual(px.SAMPLE_LEAD_RE.sub("", heading, count=1), heading)
 
 
+class TestStyledResponses(unittest.TestCase):
+    """Bold unique responses and italic variations, read off the page's fonts
+    (Exam 6U Fall 2018 Q1: the text layer kept the words and lost the list)."""
+
+    L = staticmethod(lambda text, x, bold=False, italic=False: px.StyledLine(text, x, bold, italic))
+
+    def test_bold_bullets_take_their_italic_variations_beneath_them(self):
+        L = self.L
+        md = px.styled_markdown([
+            L("Bolded sample answers indicate unique subject responses, any two of which", 78),
+            L("Italicized sample answers are common variations on the unique response.", 78),
+            L("ANY TWO THE FOLLOWING:", 78, bold=True),
+            L("\u2022", 96), L("Actuarial judgment is subjective while price", 114, bold=True),
+            L("optimization is data driven", 114, bold=True),
+            L("\uf0a7", 114), L("Price Optimization is objective, based on model results, where", 132, italic=True),
+            L("actuarial judgment is subjective", 132, italic=True),
+            L("\u2022", 96), L("Actuarial judgment uses internal data while price optimization may use non-", 114, bold=True),
+            L("ins data", 114, bold=True),
+        ])
+        self.assertEqual(md, "\n".join([
+            "Bolded sample answers indicate unique subject responses, any two of which",
+            "Italicized sample answers are common variations on the unique response.",
+            "",
+            "**ANY TWO THE FOLLOWING:**",
+            "",
+            "- **Actuarial judgment is subjective while price optimization is data driven**",
+            "  - *Price Optimization is objective, based on model results, where actuarial judgment is subjective*",
+            "- **Actuarial judgment uses internal data while price optimization may use non-ins data**",
+        ]))
+
+    def test_a_bullet_never_nests_more_than_one_level_deeper(self):
+        L = self.L
+        md = px.styled_markdown([
+            L("\u2022", 96), L("Preserve state regulation", 114, bold=True),
+            L("o", 132), L("Maintain state regulation", 150, italic=True),
+        ])
+        self.assertEqual(md, "- **Preserve state regulation**\n  - *Maintain state regulation*")
+
+    def test_a_wrapped_bold_heading_is_one_heading(self):
+        L = self.L
+        md = px.styled_markdown([
+            L("Needs to state whether the reserves are discounted and the basis of the", 78, bold=True),
+            L("interest rate", 78, bold=True),
+            L("\uf0a7", 96), L("Discounted or not", 114, italic=True),
+        ])
+        self.assertEqual(md, "**Needs to state whether the reserves are discounted and the basis of the interest rate**"
+                             "\n\n- *Discounted or not*")
+
+    def test_words_ignore_bullets_and_a_hyphen_lost_at_a_line_end(self):
+        self.assertEqual(px._words("- **non-ins data**\n  - *o x*"), px._words("nonins data o x"))
+        self.assertNotEqual(px._words("ins data"), px._words("nonins data"))
+
+
 def _page(number: int, text: str) -> "px.Page":
     """A Page carrying one text block, the way `read_pages` builds one."""
     return px.Page(number=number, text=text, blocks=[(0.0, 0.0, text)])

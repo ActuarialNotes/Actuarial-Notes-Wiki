@@ -1957,6 +1957,186 @@ def cas_records(
     return records
 
 
+# ─── Bold unique responses, italic variations ────────────────────────────────
+#
+# Many 6U reports set a part's samples as a two-level list: each *unique*
+# response in bold under a round bullet, the common variations on it in italic
+# under a square one, behind the note "Bolded sample answers indicate unique
+# subject responses, any two of which were required." The text layer keeps the
+# words and loses the fonts, so the note pointed at nothing and "any two" could
+# not tell two unique responses from two variations of one (Exam 6U Fall 2018
+# Q1 and Q8). The fonts and the indents are still on the page, so those parts
+# are read again from it.
+
+STYLE_NOTE_RE = re.compile(r"Bolded sample answers indicate", re.I)
+ITALIC_NOTE_RE = re.compile(r"Italicized sample answers are", re.I)
+BULLET_GLYPHS = {"\u2022", "\uf0a7", "\u25aa", "\uf0b7", "o", "-", "\u25cf", "\uf0d8"}
+
+
+@dataclass
+class StyledLine:
+    text: str
+    x: float
+    bold: bool = False
+    italic: bool = False
+
+    @property
+    def glyph(self) -> bool:
+        return self.text.strip() in BULLET_GLYPHS
+
+
+def styled_lines(doc, page_numbers: list[int], furniture: set[str] | None = None) -> list[StyledLine]:
+    """Every line of the given (1-indexed) pages, with its indent and font."""
+    out: list[StyledLine] = []
+    drop = {_skeleton(f) for f in (furniture or set())}
+    for number in page_numbers:
+        for block in doc[number - 1].get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                spans = [sp for sp in line["spans"] if sp["text"].strip()]
+                text = "".join(sp["text"] for sp in line["spans"]).strip()
+                if not text or _skeleton(text) in drop:
+                    continue
+                if REPORT_HEADER_RE.match(text):
+                    continue
+                x = line["bbox"][0]
+                # A bullet printed on the same line as its text (`o Federal
+                # government shares…`) is split off, so it still sets the level.
+                lead = re.match(r"^(\S)\s+(?=\S)", text)
+                if lead and lead.group(1) in BULLET_GLYPHS:
+                    out.append(StyledLine(lead.group(1), x))
+                    text, x = text[lead.end():], x + 18
+                    spans = [sp for sp in spans if sp["text"].strip() not in BULLET_GLYPHS] or spans
+                chars = sum(len(sp["text"].strip()) for sp in spans) or 1
+                bold = sum(len(sp["text"].strip()) for sp in spans if sp["flags"] & 16) / chars
+                italic = sum(len(sp["text"].strip()) for sp in spans if sp["flags"] & 2) / chars
+                out.append(StyledLine(text, x, bold > 0.5, italic > 0.5))
+    return out
+
+
+def _region(lines: list[StyledLine], label: str) -> list[StyledLine] | None:
+    """The lines of part `label`'s samples, from the style note to the next
+    part, question or report heading; None if that part has no style note."""
+    start = None
+    for i, line in enumerate(lines):
+        m = CAS_PART_RE.match(line.text)
+        if m and m.group(1).lower() == label and m.group(2):
+            start = i + 1
+            break
+    if start is None:
+        return None
+    for j in range(start, len(lines)):
+        if STYLE_NOTE_RE.search(lines[j].text):
+            start = j
+            break
+        if CAS_PART_RE.match(lines[j].text) or CAS_REPORT_RE.match(lines[j].text):
+            return None
+    else:
+        return None
+    end = len(lines)
+    for k in range(start + 1, len(lines)):
+        t = lines[k].text
+        if CAS_PART_RE.match(t) or CAS_REPORT_RE.match(t) or CAS_QUESTION_RE.match(t) \
+                or REPORT_OPENING_RE.match(t) or re.match(r"(?i)sample\s+\d+\b", t):
+            end = k
+            break
+    return lines[start:end]
+
+
+def _join_text(a: str, b: str) -> str:
+    return a + b if a.endswith("-") else f"{a} {b}"
+
+
+def styled_markdown(lines: list[StyledLine]) -> str:
+    """A region's lines as markdown: the note as printed, a bold line alone as
+    a bold paragraph, a bullet as a list item (bold or italic as set), a
+    wrapped line joined to the line it continues. A bullet's level comes from
+    its indent against the bullets above it, one level deeper at most."""
+    items: list[dict] = []
+    stack: list[float] = []  # the glyph indent of each open level
+    pending = None  # (level, glyph x) of a bullet waiting for its text
+    for line in lines:
+        if line.glyph:
+            while stack and line.x < stack[-1] - 8:
+                stack.pop()
+            if not stack or line.x > stack[-1] + 8:
+                stack.append(line.x)
+            pending = (len(stack) - 1, line.x)
+            continue
+        style = "bold" if line.bold else "italic" if line.italic else ""
+        note = bool(STYLE_NOTE_RE.search(line.text) or ITALIC_NOTE_RE.search(line.text))
+        last = items[-1] if items else None
+        if pending is not None:
+            items.append({"level": pending[0], "gx": pending[1], "style": style, "text": line.text})
+            pending = None
+        elif last and last["level"] is not None and last["style"] == style and line.x > last["gx"] + 4:
+            last["text"] = _join_text(last["text"], line.text)
+        elif last and last["level"] is None and last["style"] == style \
+                and not note and not last["note"] and not last["text"].rstrip().endswith(":"):
+            last["text"] = _join_text(last["text"], line.text)
+        else:
+            stack.clear()
+            items.append({"level": None, "style": style, "text": line.text, "note": note})
+    out: list[str] = []
+    for i, item in enumerate(items):
+        text = item["text"].strip()
+        mark = {"bold": "**", "italic": "*"}.get(item["style"], "")
+        body = f"{mark}{text}{mark}"
+        if item["level"] is None:
+            prev = items[i - 1] if i else None
+            if prev is not None and not (prev.get("note") and item.get("note")):
+                out.append("")
+            out.append(body)
+            if i + 1 < len(items) and items[i + 1]["level"] is not None:
+                out.append("")
+        else:
+            out.append("  " * item["level"] + "- " + body)
+    return "\n".join(out).strip()
+
+
+# The page header every report page repeats.
+REPORT_HEADER_RE = re.compile(r"(?i)^\s*SAMPLE ANSWERS AND EXAMINER.S REPORT\s*$")
+
+
+def _words(text: str) -> str:
+    """The letters and digits in order, bullets aside: a hyphen the text layer
+    lost at a line end ("nonins" for "non-ins") is not a different word."""
+    text = re.sub(r"(?m)^\s*(?:[-*]|\u2022)\s+", " ", text.lower())
+    # A second-level `o` bullet the text layer ran into the line before.
+    text = re.sub(r"(?<![a-z0-9'])o(?![a-z0-9'])", " ", text)
+    return "".join(re.findall(r"[a-z0-9]+", text))
+
+
+def emphasise_unique_responses(records: list[dict], doc, furniture: set[str] | None = None) -> list[str]:
+    """Rebuild, from the page, every part whose samples open on the style note.
+
+    The rebuilt sample replaces the extracted one only when it holds the same
+    words in the same order (the fonts and nesting are all it adds); anything
+    else is left as extracted and named in the returned notes.
+    """
+    notes: list[str] = []
+    for record in records:
+        pages = (record.get("pages") or {}).get("solution") or []
+        if not pages:
+            continue
+        lines = None
+        for part in record.get("parts") or []:
+            samples = part.get("samples") or []
+            if not samples or not STYLE_NOTE_RE.search(samples[0]):
+                continue
+            if lines is None:
+                lines = styled_lines(doc, pages, furniture)
+            region = _region(lines, part["label"])
+            if not region:
+                notes.append(f"{record['id']} part {part['label']}: style note found, region not")
+                continue
+            rebuilt = styled_markdown(region)
+            if _words(rebuilt) != _words(samples[0]):
+                notes.append(f"{record['id']} part {part['label']}: rebuilt words differ, kept as extracted")
+                continue
+            part["samples"] = [rebuilt, *samples[1:]]
+    return notes
+
+
 def fold_unprinted_parts(parts: list[dict], printed: set[str]) -> list[dict]:
     """Fold a report "part" the booklet never printed back into the part before it.
 
@@ -2783,6 +2963,10 @@ def main(argv: list[str] | None = None) -> int:
             ap.error("--year is required for CAS exams (the sitting year)")
         records = cas_records(args.exam, args.year, args.session, booklet, report, furniture,
                               single_sitting=args.single_sitting)
+        if args.pdf or args.solutions:
+            doc = _pymupdf().open(sources["solution"])
+            for note in emphasise_unique_responses(records, doc, furniture):
+                print(f"styled responses: {note}", file=sys.stderr)
     else:
         records = soa_records(
             args.exam.lower(), booklet, report, furniture,

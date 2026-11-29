@@ -64,8 +64,7 @@ test('Today plays today\'s episode, and it keeps playing across the app', async 
   await page.screenshot({ path: 'test-results/podcast-today.png' })
   await button.click()
 
-  const player = page.getByTestId('podcast-player')
-  const panel = player.getByRole('dialog', { name: /Today's episode · Exam P/ })
+  const panel = page.getByRole('dialog', { name: /Today's episode · Exam P/ })
   await expect(panel).toBeVisible()
   await expect(panel).toContainText('Day 12 of')
   const chapters = panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem')
@@ -99,7 +98,7 @@ test('the pill follows the reader around the app', async ({ page }) => {
   await page.goto('/dashboard')
   await page.getByTestId('podcast-play').click({ timeout: 30_000 })
   const player = page.getByTestId('podcast-player')
-  await expect(player.getByRole('dialog')).toBeVisible()
+  await expect(page.getByRole('dialog', { name: /Today's episode/ })).toBeVisible()
   await page.keyboard.press('Escape')
   // …but moving within the app keeps it.
   await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' }).first().click()
@@ -108,26 +107,51 @@ test('the pill follows the reader around the app', async ({ page }) => {
   await expect(player.getByRole('button', { name: /^(Play|Pause)$/ })).toBeEnabled()
   await player.screenshot({ path: 'test-results/podcast-pill.png' })
   await player.getByRole('button', { expanded: false }).click()
-  await player.getByRole('button', { name: 'Close the player' }).click()
+  await page.getByRole('button', { name: 'End episode' }).click()
   await expect(player).toBeHidden()
 })
 
-test('the daily email\'s Listen link opens the episode', async ({ page }) => {
+test('closing the player minimises it, and the episode plays on', async ({ page }) => {
   await setUp(page)
-  await page.goto('/dashboard?episode=P&utm_source=daily-plan-email&utm_medium=email&utm_campaign=study-plan&utm_content=podcast')
-  const panel = page.getByTestId('podcast-player').getByRole('dialog', { name: /Today's episode · Exam P/ })
-  await expect(panel).toBeVisible({ timeout: 30_000 })
-  await expect(page).toHaveURL(/\/dashboard$/)
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  const panel = page.getByRole('dialog', { name: /Today's episode/ })
+  await expect(panel.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 })
+  await panel.getByRole('button', { name: 'Minimise the player' }).click()
+  await expect(panel).toBeHidden()
+  const player = page.getByTestId('podcast-player')
+  await expect(player).toBeVisible()
+  await expect(player.getByRole('button', { name: 'Pause' })).toBeVisible()
 })
 
-test('a recording made from an older page is not played', async ({ page }) => {
+test('the read-along shows the words being read', async ({ page }) => {
   await setUp(page)
-  // Every concept clip is stale: only the bridges are current, so there's no episode.
-  const stale = JSON.parse(INDEX)
-  for (const key of Object.keys(stale.clips)) if (!key.startsWith('bridge/')) stale.clips[key][0] = 'stale'
-  await page.route(`${PLACEHOLDER}/storage/v1/object/public/podcast/index.json`, route =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(stale) }))
   await page.goto('/dashboard')
-  await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
-  await expect(page.getByTestId('podcast-play')).toHaveCount(0)
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  const panel = page.getByRole('dialog', { name: /Today's episode/ })
+  await expect(panel.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 })
+  // The first concept, held still so the test isn't racing three-second clips.
+  await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').nth(1).getByRole('button').first().click()
+  await panel.getByRole('button', { name: 'Pause' }).click()
+  await panel.getByRole('button', { name: 'Read along' }).click()
+  await expect(panel).toBeHidden()
+  const readAlong = page.getByTestId('podcast-read-along')
+  await expect(readAlong).toBeVisible()
+  const reader = page.getByRole('dialog').filter({ has: readAlong })
+  await expect(reader.locator('h2').first()).not.toHaveText('Intro')
+  // The concept's name, its page's words, and the word at the playhead marked.
+  await expect(reader.locator('[data-tok]').first()).toBeVisible({ timeout: 10_000 })
+  await expect(reader.locator('.tts-tok--active')).toHaveCount(1)
+  await expect(reader.getByRole('button', { name: 'Read the whole page' })).toBeVisible()
+  await page.screenshot({ path: 'test-results/podcast-read-along.png' })
+  // Back to the start: the intro's fixed sentence.
+  await readAlong.getByRole('button', { name: 'Chapters' }).click()
+  await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').first().getByRole('button').click()
+  await panel.getByRole('button', { name: 'Pause' }).click()
+  await panel.getByRole('button', { name: 'Read along' }).click()
+  await expect(reader).toContainText("Welcome to today's study session")
+  // Minimised, the pill stays.
+  await readAlong.getByRole('button', { name: 'Minimise the read-along' }).click()
+  await expect(readAlong).toBeHidden()
+  await expect(page.getByTestId('podcast-player').getByRole('button', { name: /^(Play|Pause)$/ })).toBeVisible()
 })

@@ -12,10 +12,26 @@ playing as the reader moves around the app, with controls on a phone's lock scre
 - **The button**: *Listen to today's plan · 5 concepts · 9 min*. It appears only when there is an
   episode — none of today's concepts recorded yet is no button, not a disabled one.
 - **The player** is a pill in the resume dock (beside the quiz's and Quiz Battle's pills) and,
-  opened, a panel above it: the exam and the facts the audio can't say (*Day 12 of 56 · 45 days to
-  go · On track*), a scrubber, ±15 s, speed, and one row per chapter — tap to jump, **Read** to open
-  the concept's page. Concepts on today's plan the episode doesn't read (not recorded yet, or past
-  the caps) are listed under *Also on today's plan*, each a link.
+  opened, a popup (a sheet on a phone): the exam and the facts the audio can't say (*Day 12 of 56 ·
+  45 days to go · On track*), a scrubber, ±15 s, speed, **Read along**, and one row per chapter —
+  tap to jump, **Read** to open the concept's page. Concepts on today's plan the episode doesn't
+  read (not recorded yet, or past the caps) are listed under *Not in this episode*, each a link.
+  **Closing it minimises it**: the X (a chevron), Escape, a tap outside or the sheet pulled down
+  fold it back to the pill and the episode plays on. Only **End episode**, at the popup's foot,
+  stops it and takes the pill away.
+- **Read along** (`components/podcast/ReadAlong.tsx`, lazy) shows the words of the clip playing —
+  the concept's name, then the lines of its page the voice reads (`briefPieces` /
+  `refresherPieces` in `lib/podcastScripts.ts`, the same pieces `briefScript` joins, so the text
+  and the audio can't disagree; a bridge's fixed sentence) — drawn as the Listen view draws a
+  page (`components/wiki/ListenText.tsx`), with the spoken word marked and kept in view. It moves
+  on with the episode, a paragraph tapped plays from there, and **Read the whole page** opens the
+  concept in the reader. **The word timing is an estimate** (`lib/podcastReadAlong.ts`): the clips
+  carry no timestamps, so the clip's length, less the recorder's pauses (0.45 s after each line,
+  0.12 s between the pieces of a line over 380 characters), is shared among the lines and their
+  words by length in characters. A line starts close to where the recorder starts it; within a
+  long line a word can be off by a second or so. Recording each piece's start in the recorder
+  (it knows each piece's sample count) and keeping it beside the clip would make line starts
+  exact; ElevenLabs' `/with-timestamps` would make every word exact.
 - **The email**: each exam's section gets *🎧 Listen to today's plan · 9 min*, linking to
   `/dashboard?episode=<exam key>` — the Dashboard switches to that exam and opens its episode.
 
@@ -67,6 +83,7 @@ Concepts/*.md ──► podcastScripts.ts ──► scripts/podcast-segments.mjs
 | Today's plan → an episode | `quiz/src/hooks/usePodcastEpisode.ts` |
 | The one `<audio>`, Media Session, analytics | `quiz/src/stores/podcastStore.ts` |
 | Button / player | `quiz/src/components/podcast/PodcastButton.tsx` (in `ReadinessCard`), `PodcastPlayer.tsx` (in `ResumeDock`), both lazy |
+| Read along | `quiz/src/components/podcast/ReadAlong.tsx` (lazy), `quiz/src/lib/podcastReadAlong.ts` (the timing estimate) |
 | Recorder | `quiz/scripts/podcast-segments.mjs` + `podcast_tts_kokoro.py` |
 | Nightly job | `.github/workflows/podcast-segments.yml` |
 | Bucket | `supabase/migrations/20261102_podcast_bucket.sql` |
@@ -189,7 +206,8 @@ its content.
   frozen when first built (a `podcast_episodes` row), since a podcast app may fetch yesterday's
   episode tomorrow. Podcasting 2.0 chapters come almost free from `episodeChapters`.
 - **A personal intro**, once the voice is ElevenLabs.
-- **A transcript with the word highlighted**, as Listen does: Kokoro gives no timestamps through
-  kokoro-onnx; ElevenLabs' `/with-timestamps` would.
+- **Exact read-along timing.** The read-along's word times are estimated (above). The recorder
+  could write each line's start beside the clip; ElevenLabs' `/with-timestamps` would give every
+  word's.
 - **Long-tail pages**: 19 concept pages have no opening paragraph (they start with a callout or a
   heading) and so no clip; they are listed under *Also on today's plan*.

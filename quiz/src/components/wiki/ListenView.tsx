@@ -1,7 +1,8 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import katex from 'katex'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Loader2, Pause, Play, SkipBack, SkipForward, Sparkles, Volume2 } from 'lucide-react'
-import { buildListenContent, toSegments, type InlineToken, type ListenBlock } from '@/lib/listenTokens'
+import { buildListenContent, toSegments } from '@/lib/listenTokens'
+import { Block } from '@/components/wiki/ListenText'
+import { useMathHtml } from '@/hooks/useMathHtml'
 import { useListenSpeech } from '@/hooks/useListenSpeech'
 import { useListenRecording } from '@/hooks/useListenRecording'
 import { listenSlug } from '@/lib/listenNarration'
@@ -34,16 +35,7 @@ export function ListenView({ markdown, recordingFor }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const didMountRef = useRef(false)
 
-  // Pre-render KaTeX HTML for every math token once.
-  const mathHtml = useMemo(() => {
-    const map = new Map<number, string>()
-    for (const t of tokens) {
-      if (t.type === 'math') {
-        map.set(t.index, katex.renderToString(t.latex, { displayMode: t.display, throwOnError: false }))
-      }
-    }
-    return map
-  }, [tokens])
+  const mathHtml = useMathHtml(tokens)
 
   // Auto-play from the top whenever the concept (its segments) changes — once
   // we know whether it has a recorded voice-over, so the live voice never
@@ -168,63 +160,5 @@ export function ListenView({ markdown, recordingFor }: Props) {
         ))}
       </div>
     </div>
-  )
-}
-
-function Block({
-  block,
-  activeIndex,
-  mathHtml,
-}: {
-  block: ListenBlock
-  activeIndex: number | null
-  mathHtml: Map<number, string>
-}) {
-  const inner = block.tokens.map(token => (
-    <Token key={token.index} token={token} active={token.index === activeIndex} mathHtml={mathHtml} />
-  ))
-
-  switch (block.kind) {
-    case 'h1': return <h1>{inner}</h1>
-    case 'h2': return <h2>{inner}</h2>
-    case 'h3': return <h3>{inner}</h3>
-    case 'math': return <div className="my-4 text-center overflow-x-auto">{inner}</div>
-    case 'li':
-      return (
-        <div className="flex gap-2 my-1" style={{ paddingLeft: `${(block.depth ?? 0) * 1.25 + 0.25}rem` }}>
-          <span className="text-muted-foreground select-none shrink-0">•</span>
-          <div className="flex-1">{inner}</div>
-        </div>
-      )
-    default: return <p>{inner}</p>
-  }
-}
-
-function Token({
-  token,
-  active,
-  mathHtml,
-}: {
-  token: InlineToken
-  active: boolean
-  mathHtml: Map<number, string>
-}) {
-  const cls = `tts-tok${active ? ' tts-tok--active' : ''}`
-  if (token.type === 'math') {
-    return (
-      <Fragment>
-        <span
-          data-tok={token.index}
-          className={cls}
-          dangerouslySetInnerHTML={{ __html: mathHtml.get(token.index) ?? '' }}
-        />
-        {!token.display && ' '}
-      </Fragment>
-    )
-  }
-  return (
-    <Fragment>
-      <span data-tok={token.index} className={cls}>{token.text}</span>{' '}
-    </Fragment>
   )
 }

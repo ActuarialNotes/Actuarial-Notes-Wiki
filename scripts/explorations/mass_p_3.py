@@ -297,7 +297,8 @@ def calculus():
     baseline(f, x0 - 4, x1, yb)
     for v in (0, 200, 500, 1000):
         _tick(f, px(v), yb, f"{v:,}")
-    label(f, px(350), yb - 26, "0.302", size=14, on_ink=True)
+    label(f, px(700), 222, "0.302", size=14, anchor="start")
+    f.line(px(690), 222, px(470), 262, cls="", stroke=INK, stroke_width="1.4")
     return f
 
 

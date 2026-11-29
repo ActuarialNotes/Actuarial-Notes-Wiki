@@ -33,6 +33,7 @@ export function VacationSheet({
   lastDay,
   onSave,
   onClose,
+  layer,
 }: {
   config: VacationConfig
   today: string
@@ -40,6 +41,8 @@ export function VacationSheet({
   lastDay: string | null
   onSave: (next: { vacationDays: string[]; restWeekdays: number[] }) => void
   onClose: () => void
+  /** The overlay's stacking layer, for a sheet opened over another popup. */
+  layer?: string
 }) {
   const titleId = useId()
   const [weekdays, setWeekdays] = useState<number[]>(() => [...(config.restWeekdays ?? [])])
@@ -61,7 +64,7 @@ export function VacationSheet({
   }
 
   return (
-    <Popup onClose={save} labelledBy={titleId}>
+    <Popup onClose={save} labelledBy={titleId} layer={layer}>
       <div className="flex flex-col gap-1">
         <PopupTitle id={titleId}>Study vacation</PopupTitle>
         <p className="text-[15px] leading-snug">Days off from your plan. Nothing is scheduled on them, and the plan fits its reviews around them.</p>

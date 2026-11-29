@@ -39,7 +39,7 @@ function loadLook(count: number, peak: number): string {
 }
 
 export function PlanForming({
-  plan, examDate, examKey, examName, onDone, doneLabel = 'Done',
+  plan, examDate, examKey, examName, onDone, doneLabel = 'Done', onVacation,
 }: {
   plan: StudyPlan
   examDate: string | null
@@ -47,6 +47,8 @@ export function PlanForming({
   examName: string
   onDone: () => void
   doneLabel?: string
+  /** Once the plan is drawn, a second way on: the days off it should keep free. */
+  onVacation?: () => void
 }) {
   const days = useMemo(() => buildPlanFormingDays({ plan, examDate }), [plan, examDate])
   const readyIdx = useMemo(() => {
@@ -167,6 +169,11 @@ export function PlanForming({
       </div>
 
       <div className="mt-auto flex shrink-0 flex-col gap-2">
+        {done && onVacation && (
+          <Button size="main" variant="edge" className="w-full" onClick={onVacation} data-testid="plan-forming-vacation">
+            Add study vacation
+          </Button>
+        )}
         {done
           ? <Button size="main" className="w-full" onClick={onDone}>{doneLabel}</Button>
           : <Button size="main" variant="edge" className="w-full" onClick={skip}>Skip</Button>}

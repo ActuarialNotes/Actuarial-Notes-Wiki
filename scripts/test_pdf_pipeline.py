@@ -2312,7 +2312,9 @@ class TestExam6USpringChecks(unittest.TestCase):
             self.assertTrue(any(kind in i for i in mdmath.lint_markdown(text)))
         for fine in ["$R_0 + (R_1^2 + R_2^2)^{1/2}$", "- C) 1/2", "bookkeeping committee",
                      "the insured was active for 12 + 12 + 12 + 6 + 12 = 54 months",
-                     "the effective date as YYYYMMDD", "$\\sqrt{109/683}$"]:
+                     "the effective date as YYYYMMDD", "$\\sqrt{109/683}$",
+                     # Exam 7 2013 Q2: the paper's own root, checked and marked.
+                     "Process SD = √(P Variance) = 142,582.56 (as printed)"]:
             self.assertEqual(mdmath.garbled_equations(fine), [], fine)
         flags = px.rewrite_flags({"solution": "", "parts": [{"label": "c", "samples": [
             "RBC ratio = 181.19%", "RBC = R0 + (R12 + R22 + R32)1/2 = 9.2"],

@@ -422,7 +422,11 @@ SUM_OF_SQUARES_RE = re.compile(r"(?:(?<![\d.])\d+(?:\.\d+)?2\s*\+\s*){3,}\d+(?:\
 
 
 def garbled_equations(text: str) -> list[str]:
-    """Where an equation in prose lost its structure on the way out of a PDF."""
+    """Where an equation in prose lost its structure on the way out of a PDF.
+
+    A root on a line the vault marks "(as printed)" is the paper's own and has
+    been checked against the page, so it is not asked about again.
+    """
     found: list[str] = []
     for kind, chunk in split_math_spans(text or ""):
         if kind != "prose":
@@ -435,7 +439,7 @@ def garbled_equations(text: str) -> list[str]:
                     len(set(re.split(r"\s*\+\s*", m.group(0)))) >= 3
                     for m in SUM_OF_SQUARES_RE.finditer(line)):
                 found.append(f"exponents set level with their base (rebuild from the page image): {snippet}")
-            elif "\u221a" in line:
+            elif "\u221a" in line and "(as printed)" not in line:
                 found.append(f"a square root in prose (rebuild from the page image): {snippet}")
     return found
 

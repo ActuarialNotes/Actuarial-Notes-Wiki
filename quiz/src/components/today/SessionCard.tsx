@@ -179,7 +179,7 @@ export function SessionCard({
           data-testid="today-start"
           onClick={onStart}
           disabled={launching}
-          className={cn('w-full bg-pick text-pick-foreground transition-opacity hover:opacity-90 lg:h-[60px]', dim && 'opacity-30')}
+          className={cn('w-full transition-opacity lg:h-[60px]', dim && 'opacity-30')}
         >
           <Play className="h-[18px] w-[18px] fill-current" aria-hidden="true" />
           Start

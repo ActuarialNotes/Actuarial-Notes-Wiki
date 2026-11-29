@@ -55,7 +55,6 @@ def arithmetic_increasing():
         _units(f, xs[j], AXY, j, u, w=26)
     label(f, xs[1], AXY - u - 10, "1", size=13)
     label(f, xs[6], AXY - 6 * u - 10, "6", size=13)
-    label(f, xs[2] - 22, AXY - 1.5 * u + 5, "+1", anchor="end", size=12)
     return f
 
 
@@ -97,8 +96,8 @@ def arithmetic_progression():
             f.rect(x - 13, y0, 26, Q * s - 4, fill=INK)
         label(f, x, AXY - (P + (j - 1) * Q) * s - 12 - (4 if j > 1 else 0),
               f"{P + (j - 1) * Q}", size=11)
-    label(f, xs[1] - 20, AXY - P * s / 2 + 5, "P", anchor="end", size=14)
-    label(f, xs[2] - 20, AXY - P * s - Q * s / 2 + 3, "Q", anchor="end", size=14)
+    label(f, xs[1], AXY - P * s / 2 + 6, "P", on_ink=True, size=14)
+    label(f, xs[2], AXY - P * s - Q * s / 2 + 4, "Q", on_ink=True, size=14)
     return f
 
 
@@ -283,7 +282,7 @@ def loans():
         f.rect(xs[k] - 10, AXY - after * S - LOAN_P * S, 20, LOAN_P * S, fill=INK)
         if after > 0:
             knockout_lines(f, ys=[AXY - after * S], box=(xs[k] - 10, 0, xs[k] + 10, 0))
-    label(f, xs[0], AXY - LOAN_L * S - 12, "10,000", size=11)
+    label(f, xs[0] + 10, AXY - LOAN_L * S - 12, "10,000", anchor="end", size=11)
     label(f, xs[8], AXY - LOAN_P * S - 12, "1,740", size=11)
     return f
 
@@ -296,9 +295,10 @@ def amortization():
     xs = _loan_axis(f)
     rows = _schedule()
     tops = _loan(f, rows, xs)
-    label(f, xs[0], tops[0] - 12, "10,000", size=11)
-    label(f, xs[1], tops[1] - 12, "interest", size=12)
-    label(f, xs[8], tops[8] - 12, "principal", anchor="end", size=12)
+    label(f, xs[0] + 10, tops[0] - 12, "10,000", anchor="end", size=11)
+    label(f, xs[1] + 4, tops[1] - 12, "interest", size=12)
+    label(f, xs[8] - 8, tops[7] - 14, "principal", size=12)
+    f.line(xs[8], tops[7] - 6, xs[8], tops[8] - 6, cls="", stroke=INK, stroke_width="2")
     return f
 
 
@@ -313,7 +313,6 @@ def principal():
     for k, (_, intr, prin, after) in enumerate(rows, start=1):
         _column(f, xs[k], 20, after, prin, intr)
     label(f, xs[0], AXY - LOAN_L * S - 12, "L", size=14)
-    label(f, xs[1] + 14, AXY - rows[0][3] * S - 6, "940", anchor="start", size=11)
     label(f, xs[8], AXY - rows[7][2] * S - 16, "1,611", size=11)
     return f
 
@@ -432,7 +431,7 @@ def drop_payment():
       "clears it")
 def balloon_payment():
     f = vcard()
-    xs = time_axis(f, 44, 318, AXY, 10, labels=["0", "1", "", "", "", "5", "", "", "", "9", "10"])
+    xs = time_axis(f, 40, 296, AXY, 10, labels=["0", "1", "", "", "", "5", "", "", "", "9", "10"])
     rows = _schedule(pays=[1200.0] * 9)
     b9 = rows[-1][3]
     rows.append((b9, b9 * LOAN_I, b9, 0.0))
@@ -441,7 +440,7 @@ def balloon_payment():
     for k, (_, intr, prin, after) in enumerate(rows, start=1):
         tops.append(_column(f, xs[k], 18, after, prin, intr))
     label(f, xs[1] + 4, tops[1] - 12, "1,200", size=11)
-    label(f, xs[10] - 4, tops[10] - 12, "5,405", size=11)
+    label(f, xs[10] + 13, (tops[10] + AXY) / 2 + 5, "5,405", anchor="start", size=11)
     return f
 
 
@@ -453,16 +452,20 @@ def loan_repayment_comparison():
     xs = time_axis(f, 50, 314, AXY, LOAN_N)
     rows = _schedule()
     s = 0.118                         # 2,050 → 242 px
-    w = 13
+    w = 11
     for t in range(1, LOAN_N + 1):
         _, intr, prin, _ = rows[t - 1]
         cp = LOAN_L / LOAN_N
         ci = LOAN_I * LOAN_L * (LOAN_N - t + 1) / LOAN_N
-        for dx, (p, it) in ((-w / 2 - 1, (prin, intr)), (w / 2 + 1, (cp, ci))):
-            x = xs[t] + dx
-            f.rect(x - w / 2, AXY - p * s, w, p * s, fill=INK)
-            f.rect(x - w / 2 + 1, AXY - (p + it) * s + 1, w - 2, it * s - 2, fill="none",
-                   stroke=INK, stroke_width="2")
+        # level: the family's bar; constant principal: the same shape dashed
+        x = xs[t] - w / 2 - 1
+        f.rect(x - w / 2, AXY - prin * s, w, prin * s, fill=INK)
+        f.rect(x - w / 2 + 1, AXY - (prin + intr) * s + 1, w - 2, intr * s - 2,
+               fill="none", stroke=INK, stroke_width="2")
+        x = xs[t] + w / 2 + 1
+        for lo, amt in ((0, cp), (cp, ci)):
+            f.rect(x - w / 2 + 1, AXY - (lo + amt) * s + 1, w - 2, amt * s - 2,
+                   fill="none", stroke=INK, stroke_width="2", stroke_dasharray="4 3")
     label(f, xs[1] + w / 2 + 1, AXY - 2050 * s - 12, "constant", size=12)
     label(f, xs[8] - w / 2 - 1, AXY - LOAN_P * s - 12, "level", size=12)
     return f

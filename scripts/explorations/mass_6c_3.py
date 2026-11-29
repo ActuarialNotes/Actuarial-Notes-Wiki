@@ -348,33 +348,28 @@ def employment_insurance():
     return f
 
 
-@mass("Flood Insurance", "A riverbank in cross-section with the river solid and two "
-      "flood levels dashed: homes high on the bank above both are insurable, one "
-      "between the levels is priced high, and one at the water's edge, crossed out, "
-      "is not")
+@mass("Flood Insurance", "A riverbank in cross-section stepping down to the solid "
+      "river, two flood levels dashed: homes high on the bank above both are "
+      "insurable, one between the levels is priced high, and one at the water's "
+      "edge, crossed out, is not")
 def flood_insurance():
     f = vcard()
-    top, x_brow = 168, 120
-
-    def bank_x(yy):                       # the bank falls at 45 degrees
-        return x_brow + (yy - top)
-
+    bank = [(20, 168), (120, 168), (170, 268), (216, 268), (250, 322), (280, 322),
+            (320, 388)]
     river, lv1, lv2 = 328, 222, 276
-    f.polygon([(bank_x(river), river), (340, river), (340, 388),
-               (bank_x(388), 388)], fill=INK)
-    for lv in (lv1, lv2):
-        f.line(bank_x(lv), lv, 338, lv, cls="", stroke=INK, stroke_width="2.5",
+    xr = 280 + (river - 322) * 40 / 66
+    f.polygon([(xr, river), (340, river), (340, 388), (320, 388)], fill=INK)
+    for lv, xa in ((lv1, 120 + (lv1 - 168) * 0.5), (lv2, 216 + (lv2 - 268) * 34 / 54)):
+        f.line(xa, lv, 338, lv, cls="", stroke=INK, stroke_width="2.5",
                stroke_dasharray="7 5")
-    f.poly([(20, top), (x_brow, top), (bank_x(388), 388)], cls="", fill="none",
-           stroke=INK, stroke_width="2.5")
+    f.poly(bank, cls="", fill="none", stroke=INK, stroke_width="2.5")
     s = 36
     for x in (44, 88):
-        house(f, x, top - s / 2 - 1, s)
+        house(f, x, 168 - s / 2 - 1, s)
     label(f, 66, 128, "insurable", size=12)
-    for base_y, name, crossed in ((268, "priced high", False),
-                                  (322, "uninsurable", True)):
-        xh = bank_x(base_y) + 6
-        house(f, xh, base_y - s / 2, s, solid=False)
+    for xh, base_y, name, crossed in ((193, 268, "priced high", False),
+                                      (265, 322, "uninsurable", True)):
+        house(f, xh, base_y - s / 2 - 1, s, solid=False)
         if crossed:
             _cross(f, xh, base_y - s / 2, 16)
         label(f, xh - 30, base_y - 6, name, anchor="end", size=12)

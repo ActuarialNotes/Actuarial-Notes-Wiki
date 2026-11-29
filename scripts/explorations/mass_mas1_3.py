@@ -67,7 +67,7 @@ def _tpx(z):
 
 
 def _tpy(d):
-    return T_YB - d * 500
+    return T_YB - d * 520
 
 
 def _h0(z):
@@ -78,7 +78,7 @@ def _h1(z):
     return _npdf(z, MU1)
 
 
-def _test_frame(f, regions=(), crit_top=True):
+def _test_frame(f, regions=()):
     """The shared picture: regions first (each (fn, lo, hi, kind) with kind
     'solid' or 'hatch'), then both densities as outlines, the baseline, the
     critical value and the three ticks."""
@@ -92,13 +92,13 @@ def _test_frame(f, regions=(), crit_top=True):
     for fn in (_h0, _h1):
         _curve(f, fn, Z_LO, Z_HI, _tpx, _tpy, halo=solid_lo is not None)
     baseline(f, _tpx(Z_LO), _tpx(Z_HI), T_YB)
-    top = _tpy(_h0(0)) - 16 if crit_top else _tpy(0.3)
-    f.line(_tpx(CRIT), T_YB, _tpx(CRIT), top, cls="", stroke=INK, stroke_width="2.4")
+    f.line(_tpx(CRIT), T_YB, _tpx(CRIT), _tpy(_h0(0)) - 4, cls="", stroke=INK,
+           stroke_width="2.4")
     for z, s in ((0, "μ₀"), (CRIT, "c"), (MU1, "μ₁")):
         f.line(_tpx(z), T_YB, _tpx(z), T_YB + 6, cls="", stroke=INK, stroke_width="2")
         label(f, _tpx(z), T_YB + 24, s, size=13)
-    label(f, _tpx(-1.55), _tpy(_h0(-1.55)) - 14, "H₀", size=14)
-    label(f, _tpx(4.05), _tpy(_h1(4.05)) - 14, "H₁", size=14)
+    label(f, _tpx(0), _tpy(_h0(0)) - 12, "H₀", size=14)
+    label(f, _tpx(MU1), _tpy(_h1(MU1)) - 12, "H₁", size=14)
 
 
 def _region_label(f, x, y, text, tx, ty):
@@ -115,8 +115,8 @@ def hypothesis_testing():
     _test_frame(f)
     # the critical region: every value of the statistic beyond c
     f.rect(_tpx(CRIT), T_YB - 9, _tpx(Z_HI) - _tpx(CRIT), 9, fill=INK)
-    label(f, _tpx(CRIT) - 10, BY0 + 30, "keep H₀", anchor="end", size=13)
-    label(f, _tpx(CRIT) + 10, BY0 + 30, "reject H₀", anchor="start", size=13)
+    label(f, _tpx(CRIT) - 10, BY0 + 22, "keep H₀", anchor="end", size=13)
+    label(f, _tpx(CRIT) + 10, BY0 + 22, "reject H₀", anchor="start", size=13)
     return f
 
 
@@ -125,7 +125,8 @@ def hypothesis_testing():
 def type_i_error():
     f = vcard()
     _test_frame(f, [(_h0, CRIT, Z_HI, "solid")])
-    _region_label(f, 292, 150, "α = 0.05", _tpx(1.95), _tpy(0.035))
+    label(f, _tpx(1.86), T_YB - 7, "α", on_ink=True, size=13)
+    label(f, BX1 - 4, BY0 + 26, "α = 0.05", anchor="end", size=13)
     return f
 
 
@@ -135,7 +136,8 @@ def type_i_error():
 def type_ii_error():
     f = vcard()
     _test_frame(f, [(_h1, Z_LO, CRIT, "solid")])
-    _region_label(f, 66, 150, "β = 0.196", _tpx(1.25), _tpy(0.07))
+    label(f, _tpx(1.25), T_YB - 22, "β", on_ink=True, size=14)
+    label(f, BX0 + 4, BY0 + 26, "β = 0.196", anchor="start", size=13)
     return f
 
 
@@ -144,8 +146,9 @@ def type_ii_error():
 def power_of_a_test():
     f = vcard()
     _test_frame(f, [(_h1, Z_LO, CRIT, "hatch"), (_h1, CRIT, Z_HI, "solid")])
-    label(f, _tpx(2.75), T_YB - 92, "power", on_ink=True, size=13)
-    label(f, _tpx(2.75), T_YB - 70, "0.804", on_ink=True, size=13)
+    label(f, _tpx(2.7), T_YB - 96, "power", on_ink=True, size=13)
+    label(f, _tpx(2.7), T_YB - 74, "0.804", on_ink=True, size=13)
+    label(f, _tpx(1.25), T_YB - 22, "β", size=14)
     return f
 
 
@@ -156,10 +159,10 @@ def p_value():
     f = vcard()
     _test_frame(f, [(_h0, MU1, Z_HI, "solid")])
     # the observed statistic, a heavy line at 2.50
-    f.line(_tpx(MU1), T_YB, _tpx(MU1), _tpy(_h0(0)) - 16, cls="", stroke=INK,
+    f.line(_tpx(MU1), T_YB, _tpx(MU1), _tpy(_h1(MU1)) - 30, cls="", stroke=INK,
            stroke_width="4")
-    label(f, _tpx(MU1) + 6, BY0 + 30, "observed", anchor="start", size=13)
-    _region_label(f, 296, 168, "p = 0.0062", _tpx(2.85), T_YB - 8)
+    label(f, _tpx(MU1) + 8, _tpy(_h1(MU1)) - 26, "observed", anchor="start", size=12)
+    _region_label(f, 298, 262, "p = 0.0062", _tpx(2.8), T_YB - 6)
     return f
 
 

@@ -328,11 +328,11 @@ def whole_life_insurance():
     yb, U, x0, x1 = 326, 196, 64, 292
     xs = time_axis(f, x0, x1, yb, 4)
     q = [(ELL[k] - ELL[k + 1]) / ELL[0] for k in range(4)]
-    w = 30
+    w = 38
     for k in range(4):
         payment(f, xs[k + 1], yb, U, width=w, dashed=True)
         payment(f, xs[k + 1], yb, q[k] * U, width=w)
-    label(f, xs[4], yb - q[3] * U + 24, "0.74", size=12, on_ink=True)
+    label(f, xs[4], yb - q[3] * U + 24, "0.74", size=11, on_ink=True)
     label(f, xs[4] + w / 2 + 6, yb - U + 6, "1", anchor="start", size=14)
     top = _pile(f, xs[0], yb, [q[k] * V ** (k + 1) for k in range(4)], U)
     label(f, xs[0], top + 26, "0.84", size=13, on_ink=True)

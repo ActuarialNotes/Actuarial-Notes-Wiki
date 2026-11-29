@@ -88,6 +88,17 @@ export function accuracyColumns(
   return scaleColumns(bucketTallies(dailyColumns(trend, today), max), height, gap)
 }
 
+/** A 7-day chart's label under a column: "Today", else the weekday ("Tue"). */
+export function chartDayLabel(day: string, today: string): string {
+  if (day === today) return 'Today'
+  return new Date(`${day}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short' })
+}
+
+/** A day opened from the chart, as its heading: "Tuesday, Nov 24". */
+export function dayHeading(day: string): string {
+  return new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })
+}
+
 /** The Today page's Analytics tile: the last `n` days of the trend, scaled to 16 pixels. */
 export function tileColumns(
   trend: Pick<AccuracyTrend, 'span' | 'days'>,
@@ -146,6 +157,13 @@ export function marksBars(leaks: readonly SectionLeak[]): MarksBar[] {
       : Math.min(100, Math.max(0, Math.round((100 * l.marksLost) / l.share))),
     marksLost: l.marksLost,
   }))
+}
+
+/** The Biggest win's headline: "Loss Trend is costing you about 6 marks out of 100." */
+export function winHeadline(name: string, marks: number): string {
+  if (marks < 1) return `${name} is costing you less than a mark out of 100.`
+  const n = Math.round(marks)
+  return `${name} is costing you about ${n} ${n === 1 ? 'mark' : 'marks'} out of 100.`
 }
 
 /** Marks in a hundred lost over every judged section; null when none is judged yet. */

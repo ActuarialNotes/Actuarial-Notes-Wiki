@@ -69,6 +69,42 @@ test('Analytics opens over Today and reads the span: accuracy, pace, marks lost,
   await expect(page.getByTestId('today-session')).toBeVisible()
 })
 
+test('every figure opens what is behind it: the biggest win, a day, a section, repeat misses', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/dashboard/analytics')
+  const overlay = page.getByRole('dialog', { name: 'Analytics' })
+  const days = overlay.getByRole('group', { name: 'Days' })
+  await expect(days).toBeVisible({ timeout: 30_000 })
+  await days.getByRole('button', { name: '30', exact: true }).click()
+
+  // Over 30 days the spot-rate question was missed four times: that concept leads.
+  const win = overlay.getByTestId('analytics-biggest-win')
+  await expect(win.getByText(/is costing you about \d+ marks? out of 100/)).toBeVisible({ timeout: 30_000 })
+  await expect(win.getByRole('button', { name: /^Practice \d+$/ })).toBeVisible()
+  await expect(overlay.getByText('New questions')).toBeVisible()
+  await expect(overlay.getByText('Retries')).toBeVisible()
+  await expect(overlay.getByRole('heading', { name: 'Missed more than once' })).toBeVisible()
+  await page.screenshot({ path: 'test-results/analytics-insights.png', fullPage: true })
+
+  // A day's column opens that day's questions.
+  await overlay.getByRole('button', { name: /Oct 30: 4 of 5 right/ }).click()
+  const day = overlay.getByTestId('analytics-day')
+  await expect(day.getByText('4 of 5')).toBeVisible()
+  await expect(day.getByRole('button', { name: 'Retry the miss' })).toBeVisible()
+  await day.getByRole('button', { name: 'Missed 1' }).click()
+  await expect(day.getByRole('listitem')).toHaveCount(1)
+  await day.getByRole('button', { name: 'Back to Analytics' }).click()
+
+  // A section opens its learning objectives.
+  await overlay.getByRole('button', { name: /^Bonds/ }).click()
+  const section = overlay.getByTestId('analytics-section')
+  await expect(section.getByRole('heading', { name: 'Learning Objectives' })).toBeVisible()
+  await expect(section.getByRole('button', { name: /^Bonds: \d+ of \d+ right/ }).first()).toBeVisible()
+  await page.screenshot({ path: 'test-results/analytics-section.png', fullPage: true })
+  await section.getByRole('button', { name: 'Back to Analytics' }).click()
+  await expect(overlay.getByTestId('analytics-biggest-win')).toBeVisible()
+})
+
 test('Today\'s Analytics tile carries the accuracy and opens the overlay', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard')

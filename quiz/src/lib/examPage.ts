@@ -36,6 +36,8 @@ export interface ObjectiveLine {
   text: string
   /** The concepts this line is the first in its objective to name. */
   pills: ObjectivePill[]
+  /** Every concept the line names, each once, the ones an earlier line named too (Analytics' objectives). */
+  names?: string[]
 }
 
 export interface ExamObjective {
@@ -87,6 +89,17 @@ function lineLinks(line: string): ObjectivePill[] {
   return out
 }
 
+/** Names once each, case aside, first spelling kept. */
+function unique(names: readonly string[]): string[] {
+  const seen = new Set<string>()
+  return names.filter(n => {
+    const key = n.toLowerCase()
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
 function readObjective(title: string, part: string | null, body: string[]): ExamObjective {
   const { title: name, weight } = splitWeightTag(title)
   const lines: ObjectiveLine[] = []
@@ -111,8 +124,10 @@ function readObjective(title: string, part: string | null, body: string[]): Exam
     if (KEY_CONCEPTS_RE.test(raw)) {
       const pills = take(raw)
       const last = lines[lines.length - 1]
-      if (last) last.pills.push(...pills)
-      else if (pills.length > 0) lines.push({ kind: 'prose', marker: null, depth: 0, text: '', pills })
+      if (last) {
+        last.pills.push(...pills)
+        last.names = unique([...(last.names ?? []), ...lineLinks(raw).map(p => p.name)])
+      } else if (pills.length > 0) lines.push({ kind: 'prose', marker: null, depth: 0, text: '', pills })
       continue
     }
     const item = raw.match(ITEM_RE)
@@ -124,6 +139,7 @@ function readObjective(title: string, part: string | null, body: string[]): Exam
       depth: item ? Math.min(2, Math.floor(item[1]!.length / 2)) : 0,
       text: cleanWikiLinks(words).trim(),
       pills: take(raw),
+      names: unique(lineLinks(raw).map(p => p.name)),
     })
   }
 

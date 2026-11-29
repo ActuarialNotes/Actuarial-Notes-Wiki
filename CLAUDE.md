@@ -1696,6 +1696,12 @@ Other important `lib/` modules:
   (`pacing`); a quiz's score **by difficulty** (`scoreByDifficulty`, `difficultyHeadline`), which
   no screen draws since the results were rebuilt (its one caller, `ConceptCoverageSection`, is
   unused; Today's Analytics screen reads only the module's `DIFFICULTY_LABEL`); and the
+  **what to do about it**, `lib/analyticsInsights.ts` (pure and tested): the **Biggest win**
+  (`biggestWin`: a section's marks lost shared among the concepts its misses were on; its misses
+  also go first in Today's Fix mistakes, `winConcept` → `focusFirst` in `useTodaySession`), the
+  questions *Missed more than once*, the slowest answers, and a section's **Learning Objectives**
+  (`objectiveGroups`: the exam page's numbered lines, read through `ObjectiveLine.names`) — each
+  opened in place of the main view by `components/today/AnalyticsViews.tsx`; and the
   **registration deadline nudge** (`components/RegistrationNudge.tsx`, lazy, on the quiz builder): within 14 days of the deadline `registrationStatus` reads off the transcribed
   sittings tables, dismissed per sitting in localStorage. Pure and tested; flows in
   `e2e/accuracy.spec.ts`.

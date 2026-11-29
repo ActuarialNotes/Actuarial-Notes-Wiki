@@ -55,6 +55,7 @@ import {
 } from '@/lib/todaySession'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
+import { focusFirst } from '@/lib/analyticsInsights'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
 const SESSION_KEY = 'actuarial_today_session_v1'
@@ -117,6 +118,11 @@ export interface TodaySessionInput {
   todayAnsweredIds: ReadonlySet<string>
   /** Mastery, the plan or the bank is still loading: don't build yet. */
   loading: boolean
+  /**
+   * Analytics' Biggest win (`winConcept`, Pro): its misses go first in Fix
+   * mistakes. Read when the day's session is built.
+   */
+  focusConcept?: string | null
 }
 
 export interface TodaySession {
@@ -145,7 +151,7 @@ export interface TodaySession {
 }
 
 export function useTodaySession(input: TodaySessionInput): TodaySession {
-  const { userId, accountMinutes, syllabus, examKey, examLabel, examRecords, plan, planDone, questions, todayAnsweredIds, loading } = input
+  const { userId, accountMinutes, syllabus, examKey, examLabel, examRecords, plan, planDone, questions, todayAnsweredIds, loading, focusConcept = null } = input
   const navigate = useNavigate()
   const openDashboard = useConceptPopup(s => s.openDashboard)
   const today = todayISO()
@@ -219,8 +225,13 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   }, [examQuestions, todayAnsweredIds])
 
   const supply = useMemo<SessionSupply>(() => {
-    // Oldest first: the hook hands the misses newest first.
-    const outstanding = [...mistakes].reverse().map(m => m.question.id)
+    // Oldest first (the hook hands the misses newest first), with the Biggest
+    // win's misses ahead of the rest.
+    const outstanding = focusFirst(
+      [...mistakes].reverse().map(m => m.question.id),
+      new Map(mistakes.map(m => [m.question.id, m.question])),
+      focusConcept,
+    )
     // The next New concepts in syllabus order, and the concepts closest to
     // stepping down a level. Where the exam has a bank, only concepts it can
     // ask a question on, since the session is a quiz.
@@ -255,7 +266,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       }
     }
     return { mistakes: outstanding, learn: freeLearn, review: freeReview }
-  }, [mistakes, plan, planDone, today, standings, quizzable, now])
+  }, [mistakes, focusConcept, plan, planDone, today, standings, quizzable, now])
 
   /** Questions and minutes today's plan takes; null with no plan, or nothing left in it today. */
   const planQuestions = useMemo(() => planBudget(supply), [supply])

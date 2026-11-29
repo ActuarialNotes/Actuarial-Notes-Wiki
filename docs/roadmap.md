@@ -610,9 +610,20 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   before the window). The rest of the section's ideas are L19. The section is **Pro**: a free
   account sees it locked (the study plan's locked card), and none of its answers are read.
 
+- **Interactive Analytics (built 2026-11-29).** Every figure on Today's Analytics overlay opens
+  what is behind it (`components/today/AnalyticsViews.tsx` over `lib/analyticsInsights.ts`): a
+  **Biggest win** card leads (the concept costing the most marks, its section's marks lost shared
+  among the concepts its misses were on, with Practice and Read it), and the same concept's misses
+  go first in Today's Fix mistakes; accuracy is split into new questions and retries; a day's
+  column opens that day's questions with Retry the misses; a section opens its **Learning
+  Objectives** (the exam page's numbered lines, each with its concepts' level squares and scores,
+  and Practice the weakest); *Missed more than once* lists questions still missed after two
+  misses; the pace opens the slowest questions; a section not practised offers Start, and a thin
+  row says how many more answers it needs instead of a dash. Flows in `e2e/accuracy.spec.ts`.
 - **L19: the Analytics section, what comes next (proposed 2026-11-03).** Ideas from the Analytics
   review not yet built, roughly in value order; the first six need no new storage.
-  1. **Stubborn questions** — questions missed two or more times, listed with one retry quiz (S).
+  1. ~~**Stubborn questions**~~ — built 2026-11-29 as *Missed more than once*, with the rest of
+     the interactive Analytics below (S).
   2. **Practice exam history** — each practice-exam and past-paper session (`quiz_sessions`,
      `mode = 'mock-exam'`) as a score over time with its time taken (S).
   3. **Wrong-answer patterns** — questions where the reader keeps choosing the same wrong option

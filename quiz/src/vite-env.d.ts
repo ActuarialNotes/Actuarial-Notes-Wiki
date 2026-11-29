@@ -76,6 +76,13 @@ declare module 'virtual:podcast-scripts' {
   export default hashes
 }
 
+declare module 'virtual:reading-routes' {
+  import type { ReadingRoutes } from '@/lib/readingRoutes'
+  /** Each exam page's readings and the concepts tied to their divisions — see lib/readingRoutes.ts. */
+  const routes: ReadingRoutes
+  export default routes
+}
+
 declare module 'virtual:store-books' {
   import type { StoreBook } from '@/lib/storeBooks'
   /** The textbooks a candidate buys, with the exams that assign them — see lib/storeBooks.ts. */

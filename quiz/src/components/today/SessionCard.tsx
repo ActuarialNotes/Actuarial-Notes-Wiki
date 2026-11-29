@@ -6,9 +6,13 @@
 //
 // The data is `SessionView` (`lib/todaySession.ts`); nothing here decides what
 // is in a session.
+//
+// Above the steps, **Read**: the readings for the day's new concepts
+// (`lib/readingRoutes.ts`). Reading is no part of the session's count or its
+// Done state; a row opens the reading's page and carries a tick of its own.
 
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, type LucideIcon } from 'lucide-react'
+import { BookOpen, ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
@@ -19,6 +23,7 @@ import {
   type SessionStepKind,
   type SessionView,
 } from '@/lib/todaySession'
+import { sectionsLine, type ReadRow } from '@/lib/readingRoutes'
 import { cn } from '@/lib/utils'
 
 const STEP_ICON: Record<SessionStepKind, LucideIcon> = {
@@ -51,15 +56,25 @@ export interface SessionCardProps {
    * title, and where Start would be is the way back to today.
    */
   otherDay?: { title: string; onToday: () => void }
+  /** The readings for the day's new concepts; no Read step without rows. */
+  reading?: SessionReading
   className?: string
+}
+
+export interface SessionReading {
+  rows: readonly ReadRow[]
+  /** Opens a reading's page in the reader. */
+  onOpen: (row: ReadRow) => void
+  /** Ticks a row as read or takes the tick back. Absent on another day's plan. */
+  onRead?: (row: ReadRow, read: boolean) => void
 }
 
 export function SessionCard({
   view, onLength, onStart, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, onKeepGoing, expanded = false, otherDay, className,
+  missedToday, onFixMissed, onKeepGoing, expanded = false, otherDay, reading, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
-  const [open, setOpen] = useState<SessionStepKind | null>(null)
+  const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
   const dim = currentConcept !== null
 
   return (
@@ -101,6 +116,15 @@ export function SessionCard({
       </div>
 
       <div className="flex flex-col">
+        {reading && reading.rows.length > 0 && (
+          <ReadStep
+            reading={reading}
+            open={expanded || open === 'read'}
+            fixed={expanded}
+            onToggle={() => setOpen(o => (o === 'read' ? null : 'read'))}
+            dim={dim}
+          />
+        )}
         {view.steps.map((step, i) => (
           <Step
             key={step.kind}
@@ -253,6 +277,83 @@ function Step({
               </li>
             )
           })}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+/** The readings for the day's new concepts: a row a reading, its divisions to read and what they are for. */
+function ReadStep({
+  reading, open, fixed, onToggle, dim,
+}: {
+  reading: SessionReading
+  open: boolean
+  fixed: boolean
+  onToggle: () => void
+  dim: boolean
+}) {
+  const { rows, onOpen, onRead } = reading
+  const head = (
+    <>
+      <BookOpen className="h-[22px] w-[22px] shrink-0" aria-hidden="true" />
+      <span className="flex-1 text-[17px] font-medium">Read</span>
+      <span className="text-[17px] font-bold tabular-nums">{rows.length}</span>
+      {!fixed && (
+        <ChevronDown
+          className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')}
+          strokeWidth={2.5}
+          aria-hidden="true"
+        />
+      )}
+    </>
+  )
+  const headClass = cn(
+    'flex min-h-[52px] w-full items-center gap-3.5 text-left transition-opacity',
+    dim && 'opacity-30',
+  )
+
+  return (
+    <div className="border-b border-border" data-step="read">
+      {fixed ? (
+        <div className={headClass}>{head}</div>
+      ) : (
+        <button type="button" className={headClass} aria-expanded={open} onClick={onToggle}>
+          {head}
+        </button>
+      )}
+      {open && (
+        <ul className="pb-2">
+          {rows.map(row => (
+            <li key={row.reading} className={cn('flex items-start gap-1 transition-opacity', dim && 'opacity-30')} data-reading={row.reading}>
+              <button
+                type="button"
+                onClick={() => onOpen(row)}
+                className="-ml-2 flex min-h-[46px] min-w-0 flex-1 flex-col gap-0.5 rounded-xl py-2 pl-11 pr-3 text-left transition-colors hover:bg-foreground/10"
+              >
+                <span className={cn('text-base font-medium', row.read && 'line-through')}>{row.title}</span>
+                <span className="text-sm">{sectionsLine(row)}</span>
+                <span className="line-clamp-2 text-sm">For {row.concepts.join(', ')}</span>
+              </button>
+              {onRead ? (
+                <button
+                  type="button"
+                  aria-pressed={row.read}
+                  aria-label={`${row.title}: read`}
+                  onClick={() => onRead(row, !row.read)}
+                  className="-mr-2 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl transition-colors hover:bg-foreground/10"
+                >
+                  {row.read
+                    ? <CheckMark className="h-5 w-5 text-foreground" />
+                    : <span className="h-5 w-5 rounded-full border-2 border-foreground" aria-hidden="true" />}
+                </button>
+              ) : (
+                <span className="flex h-[46px] w-8 shrink-0 items-center justify-end pr-3" aria-hidden="true">
+                  <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
+                </span>
+              )}
+            </li>
+          ))}
         </ul>
       )}
     </div>

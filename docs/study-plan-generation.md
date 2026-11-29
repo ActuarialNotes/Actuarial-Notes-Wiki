@@ -246,6 +246,51 @@ Because holding questions back can make the cover slightly larger (a seen questi
 three concepts may be replaced by two fresh ones), the badge passes the same seen set to
 `todayPlanCountForExam` — the count and the quiz it launches are computed the same way.
 
+## Readings
+
+Today's card lists what to read for the day's new concepts, as a **Read** step above Fix
+mistakes, Learn and Review. The plan still schedules concepts only: the readings are derived
+from the day's Learn concepts, so the scheduler, the plan cache, the daily email and the podcast
+are unchanged. It is shown to every reader, for a paced plan and for the free session alike, and
+for a day ahead picked in the week row.
+
+**Where a concept's reading comes from** (`buildReadingRoutes` in `lib/readingRoutes.ts`, run at
+build time as `virtual:reading-routes` and fetched lazily by Today). For each exam page, each
+reading on its Source Material that has a resource page, less any reading the newest syllabus
+edition dropped (`data/syllabusVintages.ts`), is cut at its own `##` divisions. A syllabus concept
+is tied to a division when:
+
+1. the resource page links the concept under that heading, or
+2. the concept page was fact checked against that reading and the citation names a chapter
+   ("Werner & Modlin, Basic Ratemaking, Ch. 6 p. 94") whose heading the resource page carries.
+
+A concept neither names has no reading. Task codes are not used: they tie a concept to a whole
+book.
+
+**Which readings a day shows** (`dayReadings`). The fewest readings that cover the day's Learn
+concepts, by a greedy cover. Ties go to a reading the reader has ticked part of before (the
+textbook they are using, where a syllabus offers several), then to the one covering more of the
+syllabus, then to Source Material order. A row names the divisions to read and the concepts they
+are for, and opens the reading's page in the reader at the first division.
+
+**Ticks.** A row's tick marks its divisions read, in the browser only
+(`actuarial_readings_read_v1:<account>:<exam>`, a division's key to the day it was ticked). A
+division ticked on an earlier day covers its concepts from then on, so a chapter is asked for
+once. A tick made today leaves the row in place. Reading adds no minutes to the session, pays no
+XP and is no part of the card's Done state.
+
+**What it gets wrong, and what is open.**
+
+- A link on a resource page is a mention, not always where the concept is taught, so the cover
+  can pick a reading that only names a concept. Exam 6C shows it most: 117 of its concepts are
+  routed, most of them linked from two or more readings.
+- Coverage is thin where resource pages link few concepts under their chapters (FAM, Exam 8,
+  the FSA exams). `READING_ROUTES_MEASURE=1 npx vitest run src/lib/readingRoutes.test.ts` prints
+  each exam's count; the test holds floors for Exams P, FM, 5 and 6C.
+- Not built: a marked "taught here" link on resource pages (content plan), a count of readings
+  read out of the syllabus's, a choice of textbook for an exam that offers alternatives, the
+  ticks on the account, and a line in the daily email.
+
 ## Pacing Status
 
 The plan tells you how your pace compares to what's needed:

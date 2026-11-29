@@ -9,6 +9,9 @@ import { mkdir, readdir, readFile, writeFile } from 'fs/promises'
 import fm from 'front-matter'
 import { buildResourceExamMap, examsForResource } from './src/lib/resourceExams'
 import { buildStoreBooks, type BookPageSource } from './src/lib/storeBooks'
+import { buildReadingRoutes, type ConceptPageInput, type ResourcePageInput } from './src/lib/readingRoutes'
+import { examPillLabel } from './src/lib/resourceExams'
+import { syllabusEditions } from './src/data/syllabusVintages'
 import { isResourcePage, RESOURCE_FOLDERS, SHARED_RESOURCE_FOLDERS } from './src/lib/resourceFolders'
 import { readVaultDocument, type VaultDocument } from './src/lib/coworkVault'
 import { parseAssumptionSet, type AssumptionSet } from './src/lib/assumptionBank'
@@ -242,6 +245,60 @@ async function collectStoreBooks() {
     books.push({ name: name.replace(/\.md$/i, ''), attrs, coverImage: extractCoverImageUrl(text) })
   }
   return buildStoreBooks(examPages, books)
+}
+
+// ── Readings in the daily study plan ─────────────────────────────────────────
+// For every exam page, the readings on its current syllabus and the syllabus
+// concepts tied to each of a reading's own divisions (`lib/readingRoutes.ts`).
+// Today's card reads it to say what to read for the day's new concepts. Loaded
+// lazily, so it stays out of first paint.
+async function collectReadingRoutes() {
+  const examFiles = await collectExamPages()
+  const exams = Object.entries(examFiles).map(([file, markdown]) => {
+    const name = file.replace(/\.md$/i, '')
+    return { name, markdown, dropped: syllabusEditions(examPillLabel(name))[0]?.dropped ?? [] }
+  })
+  const resources: ResourcePageInput[] = []
+  const resourceFiles = await readdir(path.join(REPO_ROOT, 'Resources'), { recursive: true }).catch(() => [] as string[])
+  for (const entry of resourceFiles.map(f => f.split(path.sep).join('/')).sort()) {
+    if (!entry.endsWith('.md')) continue
+    const rel = `Resources/${entry}`
+    const text = await readFile(path.join(REPO_ROOT, rel), 'utf-8').catch(() => null)
+    if (text == null || !isResourcePage(rel, text)) continue
+    let title: string | undefined
+    try {
+      const attrs = (fm<Record<string, unknown>>(text).attributes ?? {}) as Record<string, unknown>
+      if (attrs['Title']) title = String(attrs['Title'])
+    } catch { /* an unreadable front matter: the page's name is its title */ }
+    resources.push({ name: rel.slice(rel.lastIndexOf('/') + 1).replace(/\.md$/i, ''), path: rel, title, markdown: text })
+  }
+  const concepts: ConceptPageInput[] = []
+  const conceptEntries = await readdir(path.join(REPO_ROOT, 'Concepts')).catch(() => [] as string[])
+  for (const file of conceptEntries) {
+    if (!file.endsWith('.md')) continue
+    const text = await readFile(path.join(REPO_ROOT, 'Concepts', file), 'utf-8').catch(() => null)
+    if (text == null) continue
+    let sources: string[] = []
+    try {
+      const block = (fm<Record<string, unknown>>(text).attributes?.verification ?? {}) as Record<string, unknown>
+      if (Array.isArray(block.sources)) sources = block.sources.map(s => String(s))
+    } catch { /* no readable front matter: no citations */ }
+    concepts.push({ name: file.replace(/\.md$/i, ''), sources })
+  }
+  return buildReadingRoutes(exams, resources, concepts)
+}
+
+function readingRoutesPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:reading-routes'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'reading-routes',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default ${JSON.stringify(await collectReadingRoutes())}`
+    },
+  }
 }
 
 // ── The daily podcast's script hashes ───────────────────────────────────────
@@ -1016,7 +1073,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), wikiContentPlugin(), storeBooksPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

@@ -50,6 +50,8 @@ import { useTodayAnsweredQuestions } from '@/hooks/useTodayAnsweredQuestions'
 import { useTodayCompletions } from '@/hooks/useTodayCompletions'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useTodaySession } from '@/hooks/useTodaySession'
+import { openReading, useDayReadings } from '@/hooks/useDayReadings'
+import { learnConcepts } from '@/lib/readingRoutes'
 import { accuracyPercent } from '@/lib/accuracyTrend'
 import { LEVELUP_EVENT } from '@/lib/dailyProgressStore'
 import { questionExamLabel } from '@/lib/examIds'
@@ -318,6 +320,18 @@ export default function Dashboard() {
     openDashboard(session.conceptRefs, walk, 'study-plan', Math.max(0, idx), { studyPlanLabel: dayTitle(shownDay) })
   }, [dayView, shownDay, session.conceptRefs, openDashboard])
 
+  // ── Read: the readings for the shown day's new concepts ───────────────────
+  const dayReadings = useDayReadings(user?.id ?? null, activeKey, activeSyllabus?.fileName ?? null)
+  const todayReading = useMemo(() => ({
+    rows: dayReadings.rowsFor(learnConcepts(session.view), today),
+    onOpen: openReading,
+    onRead: (row: Parameters<typeof dayReadings.setRead>[0], read: boolean) => dayReadings.setRead(row, today, read),
+  }), [dayReadings, session.view, today])
+  const otherDayReading = useMemo(() => ({
+    rows: dayReadings.rowsFor(learnConcepts(dayView), shownDay),
+    onOpen: openReading,
+  }), [dayReadings, dayView, shownDay])
+
   // ── Days left ─────────────────────────────────────────────────────────────
   const daysLeft = targetDate ? daysBetween(today, targetDate) : null
   const examDay = targetDate ? new Date(`${targetDate}T00:00:00`) : null
@@ -391,6 +405,7 @@ export default function Dashboard() {
       onKeepGoing={() => {}}
       expanded={wide}
       otherDay={{ title: dayTitle(shownDay), onToday: backToToday }}
+      reading={otherDayReading}
     />
   ) : otherDay ? (
     <DayNoteCard
@@ -416,6 +431,7 @@ export default function Dashboard() {
       onFixMissed={session.fixMissed}
       onKeepGoing={session.keepGoing}
       expanded={wide}
+      reading={todayReading}
     />
   ) : session.empty ? (
     <section aria-label="Today's session" className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5 lg:rounded-3xl lg:p-7')}>

@@ -1,6 +1,6 @@
 # Image refresh: the images in the redesign's look
 
-_Plan, 2026-11-29. Nothing here is built yet. It settles `docs/redesign-spec.md` §10 question 4
+_Plan, 2026-11-29. The figure kit is black and white (six builders redrawn); nothing is regenerated yet. It settles `docs/redesign-spec.md` §10 question 4
 (whether the concept figures go monochrome) and `docs/redesign-consistency-review.md` item 2.4,
 and reviews how every image is shown._
 
@@ -126,14 +126,28 @@ Border only, no shadow (the spec has no elevation on the ground). Sizes stay.
   ground, but it changes the examiners' exhibit (some scans have colour or grey shading) and
   would need a per-image judgment. Not worth the risk.
 
-## 5. Decisions for the maintainer
+## 5. Decisions
 
-| # | Decision | Recommended default |
+Settled by the maintainer on 2026-11-29, except I4, which was left to the build.
+
+| # | Decision | Settled |
 |---|---|---|
-| I1 | Concept figures: black and white, or keep the colours | Black and white (§4.1) |
-| I2 | Generated covers: black and white, or keep the publisher colours | Black band, paper below (§4.2) |
-| I3 | Figures shown or hidden by default in the reader | Shown, capped at about 200 px (§4.3) |
-| I4 | Question images: paper plate, inverted, or as they are | Paper plate, served from the app (§4.5) |
+| I1 | Concept figures | Black and white. A figure may be redrawn rather than recoloured where colour carried the meaning. Hatching marks what is negative or taken off |
+| I2 | Generated covers | Black and white, cover B: all paper, the subject drawn in ink, as little grey as possible |
+| I3 | Showing a figure | Shown by default, with **Hide** on the figure's corner. Hidden, it is one row with a thumbnail and **Show** |
+| I4 | Question images | Left to the build: in dark mode a greyscale scan on white is inverted (198 of 251); a scan with colour, or a background that isn't white, goes on a white plate. Light mode shows them as they are |
+
+**Open: the figures' direction.** Two directions were drawn on the same six concepts
+(Covariance, Law of Total Probability, Present Value, Pure Premium, Capital Available, OSFI) in
+`scripts/explorations/figure_directions.py`, both built from simple objects whose relationships
+carry the idea:
+
+- **A, Mass.** Solid forms, cut-outs and areas: a value is how much of a shape there is.
+  Covariance as signed rectangles, E as slices pulled apart, a payment as a disc that shrinks.
+- **B, Line.** A drafting sheet: thin even lines, dimension marks, dotted construction lines,
+  and one solid element, the thing the concept is about.
+
+`scripts/explorations/cover_variants.py` draws the cover variants.
 
 ## 6. Phases
 

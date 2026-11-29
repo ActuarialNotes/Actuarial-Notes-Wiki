@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Six claim predictors ranked by the impurity they remove, prior claims longest and gender barely there</title>
+  <title>Six claim predictors as solid bars ranked by the impurity they remove, scaled so the largest is 100: prior claims longest, gender barely there</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,31 +42,30 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <text x="118" y="110" text-anchor="end" class="sm">prior claims</text>
-    <rect x="128" y="94" width="184" height="24" rx="3" fill="#3b82f6" fill-opacity="0.75"/>
-    <text x="118" y="150" text-anchor="end" class="sm">claim amount</text>
-    <rect x="128" y="134" width="130.64" height="24" rx="3" fill="#3b82f6" fill-opacity="0.60"/>
-    <text x="118" y="190" text-anchor="end" class="sm">days to report</text>
-    <rect x="128" y="174" width="117.76" height="24" rx="3" fill="#3b82f6" fill-opacity="0.57"/>
-    <text x="118" y="230" text-anchor="end" class="sm">territory</text>
-    <rect x="128" y="214" width="22.08" height="24" rx="3" fill="#3b82f6" fill-opacity="0.31"/>
-    <text x="118" y="270" text-anchor="end" class="sm">policy age</text>
-    <rect x="128" y="254" width="16.56" height="24" rx="3" fill="#3b82f6" fill-opacity="0.29"/>
-    <text x="118" y="310" text-anchor="end" class="sm">gender</text>
-    <rect x="128" y="294" width="3.68" height="24" rx="3" fill="#3b82f6" fill-opacity="0.26"/>
-    <line x1="128" y1="86" x2="128" y2="336" class="axis"/>
-    <line x1="128" y1="336" x2="318" y2="336" class="axis"/>
-    <line x1="128" y1="336" x2="128" y2="340" class="tick"/>
-    <text x="128" y="353" text-anchor="middle" class="sm dim">0</text>
-    <line x1="220" y1="336" x2="220" y2="340" class="tick"/>
-    <text x="220" y="353" text-anchor="middle" class="sm dim">50</text>
-    <line x1="312" y1="336" x2="312" y2="340" class="tick"/>
-    <text x="312" y="353" text-anchor="middle" class="sm dim">100</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <text x="128.00" y="111.00" text-anchor="end" class="bold" style="font-size:13.2px">prior claims</text>
+    <rect x="138" y="92" width="168" height="28" fill="var(--s1)"/>
+    <text x="300.00" y="111.00" text-anchor="end" class="bold" style="font-size:14.4px;fill:var(--surf)">100</text>
+    <text x="128.00" y="157.00" text-anchor="end" class="bold" style="font-size:13.2px">claim amount</text>
+    <rect x="138" y="138" width="119.28" height="28" fill="var(--s1)"/>
+    <text x="251.28" y="157.00" text-anchor="end" class="bold" style="font-size:14.4px;fill:var(--surf)">71</text>
+    <text x="128.00" y="203.00" text-anchor="end" class="bold" style="font-size:13.2px">days to report</text>
+    <rect x="138" y="184" width="107.52" height="28" fill="var(--s1)"/>
+    <text x="239.52" y="203.00" text-anchor="end" class="bold" style="font-size:14.4px;fill:var(--surf)">64</text>
+    <text x="128.00" y="249.00" text-anchor="end" class="bold" style="font-size:13.2px">territory</text>
+    <rect x="138" y="230" width="20.16" height="28" fill="var(--s1)"/>
+    <text x="164.16" y="249.00" text-anchor="start" class="bold" style="font-size:14.4px">12</text>
+    <text x="128.00" y="295.00" text-anchor="end" class="bold" style="font-size:13.2px">policy age</text>
+    <rect x="138" y="276" width="15.12" height="28" fill="var(--s1)"/>
+    <text x="159.12" y="295.00" text-anchor="start" class="bold" style="font-size:14.4px">9</text>
+    <text x="128.00" y="341.00" text-anchor="end" class="bold" style="font-size:13.2px">gender</text>
+    <rect x="138" y="322" width="3.36" height="28" fill="var(--s1)"/>
+    <text x="147.36" y="341.00" text-anchor="start" class="bold" style="font-size:14.4px">2</text>
+    <line x1="138" y1="82" x2="138" y2="360" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

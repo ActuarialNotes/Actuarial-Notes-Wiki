@@ -2230,10 +2230,19 @@ compile — don't "clean up" the flagged code as dead.
   `verify_record.py` is the only supported way to write a finding, resolution or status —
   it dedupes findings by fingerprint and refuses to mark anything `verified` without a
   cited source. Stdlib only, no PyYAML. Tests: `python3 -m unittest discover -s scripts`.
-- `generate_concept_figures.py` (+ `figure_kit.py`, `figure_registry.py`,
-  `figures_exam_{p,fm,mas_i,mas_ii,5,6c}.py`) draws the per-concept SVGs in `Media/Figures/`
-  and inserts their embeds. The figures are **generated** — edit the builder, not the SVG.
-  See `docs/concept-figures.md`.
+- `generate_concept_figures.py` (+ `figure_kit.py`, `figure_registry.py` and the builders in
+  `scripts/figures/`: `mass_kit.py` and one `mass_<exam>_<n>.py` per batch of an exam's
+  concepts) draws the per-concept SVGs in `Media/Figures/` and inserts their embeds. Every
+  figure is black and white in the **Mass** style (ink and ground only, no grey — the test
+  fails one that draws grey); read `scripts/figures/BRIEF.md` before drawing one. The figures
+  are **generated** — edit the builder, not the SVG. See `docs/concept-figures.md`. In the app
+  a figure is shown by default with **Hide** on its corner, folding to a row with Show, one
+  choice for the concept page and the reader (`components/wiki/FigureFold.tsx`,
+  `hooks/useFiguresCollapsed.ts`; `docs/image-refresh-plan.md`).
+- `question_image_tones.py` — which question scans invert in dark mode (greyscale on white
+  paper) and which go on a white plate, read off the pixels into
+  `quiz/src/data/questionImageTones.json` (`lib/questionImageTone.ts`). Re-run after adding a
+  scan; `--check` reports a stale file. Needs Pillow.
 - `dataset_extract.py` — published tables → the **Actuarial Tools** Data Sources
   (`quiz/src/lib/tools/data/datasets/*.json`): NCHS's and Statistics Canada's life tables, BLS's
   and Statistics Canada's price indexes, the Treasury's par yield curves, each file's URL, sha256

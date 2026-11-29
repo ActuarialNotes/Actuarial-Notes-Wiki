@@ -55,7 +55,7 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 | ~~2.1~~ | ~~Starting a quiz~~ | Done 2026-11-29: **New concepts** (`components/PreQuizConcepts.tsx`) is on the ground, the concepts one outlined list with an empty level square and a chevron a row (ringed for today's study plan), the question screen's ✕ to leave, and Start Quiz the one filled button at the foot | |
 | 2.2 | Practice | The **Games** row (`components/landing/`): a filled grey card with a gradient icon tile and a grey caption, under three hairline rows | Ground, Hue. Two systems on one screen |
 | 2.3 | Concept page → more | `ConceptActionMenu` with `rows="more"`: a small grey dropdown, text under 13px, an orange "Re-check" pill | Ground, 13px, Hue |
-| 2.4 | Concept page | The figure sits in a filled card, and the generated figures use blue and red, close to the answer colours | Ground, Hue. Spec §10 question 4, undecided |
+| ~~2.4~~ | ~~Concept page~~ | Done 2026-11-29: every generated figure redrawn in black and white on the ground, an outlined card, no hue (`docs/image-refresh-plan.md`) | |
 | 2.5 | Quiz setup popup | Three solid difficulty buttons and solid checkboxes beside the solid Start | One filled button; a chosen option is a 2px outline (style guide §13.4) |
 | ~~2.6~~ | ~~Results~~ | Done 2026-11-29: the popups after a quiz are the redesign's `Popup` with no hue: the level-up ceremony's traced cards, the streak's figure and week, one **Rewards** popup for quests and the plan bonus (`RewardsOverlay`, replacing `QuestCompleteOverlay` and `StudyPlanCompleteOverlay`) and the save prompt (style guide §13.6) | |
 

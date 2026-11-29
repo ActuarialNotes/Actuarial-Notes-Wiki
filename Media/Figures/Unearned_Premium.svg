@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A $600 annual policy's unearned premium falling in a straight line to zero, with $200 still unearned at month eight</title>
+  <title>A $600 annual policy written on 1 May 2024 as one bar split at the year end: the $400 earned in 2024 solid, and the $200 for the four months still owed in 2025 hatched</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,46 +42,28 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <polygon points="68,350 68,130.87 70.1,132.7 72.2,134.52 74.3,136.35 76.4,138.17 78.5,140 80.6,141.83 82.7,143.65 84.8,145.48 86.9,147.3 89,149.13 91.1,150.96 93.2,152.78 95.3,154.61 97.4,156.43 99.5,158.26 101.6,160.09 103.7,161.91 105.8,163.74 107.9,165.57 110,167.39 112.1,169.22 114.2,171.04 116.3,172.87 118.4,174.7 120.5,176.52 122.6,178.35 124.7,180.17 126.8,182 128.9,183.83 131,185.65 133.1,187.48 135.2,189.3 137.3,191.13 139.4,192.96 141.5,194.78 143.6,196.61 145.7,198.43 147.8,200.26 149.9,202.09 152,203.91 154.1,205.74 156.2,207.57 158.3,209.39 160.4,211.22 162.5,213.04 164.6,214.87 166.7,216.7 168.8,218.52 170.9,220.35 173,222.17 175.1,224 177.2,225.83 179.3,227.65 181.4,229.48 183.5,231.3 185.6,233.13 187.7,234.96 189.8,236.78 191.9,238.61 194,240.43 196.1,242.26 198.2,244.09 200.3,245.91 202.4,247.74 204.5,249.57 206.6,251.39 208.7,253.22 210.8,255.04 212.9,256.87 215,258.7 217.1,260.52 219.2,262.35 221.3,264.17 223.4,266 225.5,267.83 227.6,269.65 229.7,271.48 231.8,273.3 233.9,275.13 236,276.96 238.1,278.78 240.2,280.61 242.3,282.43 244.4,284.26 246.5,286.09 248.6,287.91 250.7,289.74 252.8,291.57 254.9,293.39 257,295.22 259.1,297.04 261.2,298.87 263.3,300.7 265.4,302.52 267.5,304.35 269.6,306.17 271.7,308 273.8,309.83 275.9,311.65 278,313.48 280.1,315.3 282.2,317.13 284.3,318.96 286.4,320.78 288.5,322.61 290.6,324.43 292.7,326.26 294.8,328.09 296.9,329.91 299,331.74 301.1,333.57 303.2,335.39 305.3,337.22 307.4,339.04 309.5,340.87 311.6,342.7 313.7,344.52 315.8,346.35 317.9,348.17 320,350 320,350" fill="#d97706" fill-opacity="0.20" stroke="none"/>
-    <line x1="68" y1="98" x2="68" y2="350" class="grid"/>
-    <line x1="152" y1="98" x2="152" y2="350" class="grid"/>
-    <line x1="236" y1="98" x2="236" y2="350" class="grid"/>
-    <line x1="320" y1="98" x2="320" y2="350" class="grid"/>
-    <line x1="68" y1="350" x2="320" y2="350" class="grid"/>
-    <line x1="68" y1="276.96" x2="320" y2="276.96" class="grid"/>
-    <line x1="68" y1="203.91" x2="320" y2="203.91" class="grid"/>
-    <line x1="68" y1="130.87" x2="320" y2="130.87" class="grid"/>
-    <line x1="68" y1="350" x2="330" y2="350" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="68" y1="350" x2="68" y2="88" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="68" y1="350" x2="68" y2="354" class="tick"/>
-    <text x="68" y="366" text-anchor="middle" class="sm dim">0</text>
-    <line x1="152" y1="350" x2="152" y2="354" class="tick"/>
-    <text x="152" y="366" text-anchor="middle" class="sm dim">4</text>
-    <line x1="236" y1="350" x2="236" y2="354" class="tick"/>
-    <text x="236" y="366" text-anchor="middle" class="sm dim">8</text>
-    <line x1="320" y1="350" x2="320" y2="354" class="tick"/>
-    <text x="320" y="366" text-anchor="middle" class="sm dim">12</text>
-    <line x1="64" y1="350" x2="68" y2="350" class="tick"/>
-    <text x="60" y="353.6" text-anchor="end" class="sm dim">0</text>
-    <line x1="64" y1="276.96" x2="68" y2="276.96" class="tick"/>
-    <text x="60" y="280.56" text-anchor="end" class="sm dim">200</text>
-    <line x1="64" y1="203.91" x2="68" y2="203.91" class="tick"/>
-    <text x="60" y="207.51" text-anchor="end" class="sm dim">400</text>
-    <line x1="64" y1="130.87" x2="68" y2="130.87" class="tick"/>
-    <text x="60" y="134.47" text-anchor="end" class="sm dim">600</text>
-    <text x="320" y="382" text-anchor="end" class="sm dim">months</text>
-    <text x="64" y="84" text-anchor="start" class="sm dim">premium</text>
-    <polyline points="68,130.87 320,350" class="curve" stroke="#d97706" stroke-width="2.4"/>
-    <circle cx="236" cy="276.96" r="3.6" fill="#e11d48"/>
-    <text x="244" y="270.96" text-anchor="start" class="sm bold">$200 unearned</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="36" y1="318" x2="324" y2="318" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="36" y1="318" x2="36" y2="325" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="180" y1="318" x2="180" y2="325" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="324" y1="318" x2="324" y2="325" stroke="var(--s1)" stroke-width="2"/>
+    <text x="108.00" y="342.00" text-anchor="middle" style="font-size:14.4px">2024</text>
+    <text x="252.00" y="342.00" text-anchor="middle" style="font-size:14.4px">2025</text>
+    <line x1="180" y1="180" x2="180" y2="318" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="184.00" y="174.00" text-anchor="start" class="bold" style="font-size:13.2px">Dec 31</text>
+    <text x="84.00" y="174.00" text-anchor="middle" class="bold" style="font-size:13.2px">May 1</text>
+    <rect x="84" y="190" width="96" height="128" fill="var(--s1)"/>
+    <rect x="180" y="190" width="48" height="128" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2.5"/>
+    <text x="132.00" y="260.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">400</text>
+    <text x="238.00" y="254.00" text-anchor="start" class="bold" style="font-size:19.2px">200</text>
+    <text x="238.00" y="276.00" text-anchor="start" class="bold" style="font-size:14.4px">unearned</text>
   </g>
 </svg>

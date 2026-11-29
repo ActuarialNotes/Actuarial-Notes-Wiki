@@ -3,9 +3,9 @@ import { useSyncExternalStore } from 'react'
 /**
  * Whether concept figures are collapsed in the concept popup.
  *
- * Figures start **collapsed**: a concept popup opens on a definition, and a
- * figure at the top of it pushes that definition below the fold. The corner
- * control unfolds it, and that choice is what gets remembered.
+ * Figures are **shown** by default (`docs/image-refresh-plan.md`, I3). Hide on
+ * the figure's corner folds it to a row with Show (`components/wiki/FigureFold`),
+ * and that choice is what gets remembered.
  *
  * The preference is deliberately *global*, not per-concept: someone who folds
  * the figure away to get at the definition wants it to stay folded as they page
@@ -16,11 +16,11 @@ import { useSyncExternalStore } from 'react'
  *
  * A module-level store (rather than component state) keeps every banner in
  * agreement and survives the banner unmounting, which it does whenever the
- * popup switches to Math View or Listen.
+ * popup switches to Listen. The concept page and the reader share it.
  */
 const STORAGE_KEY = 'concept-figures-collapsed'
 
-const DEFAULT_COLLAPSED = true
+const DEFAULT_COLLAPSED = false
 
 function readStored(): boolean {
   try {

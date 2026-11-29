@@ -10,6 +10,8 @@ import { calloutComponents } from '@/components/calloutComponents'
 import { ProseLink } from '@/components/PdfLinkButton'
 import { normalizeVaultMath } from '@/lib/vaultMath'
 import { themedFigureSrc } from '@/lib/figureTheme'
+import { ownMediaUrl } from '@/lib/vaultAssets'
+import { IMAGE_TONE_CLASS, questionImageTone } from '@/lib/questionImageTone'
 import { useTheme } from '@/hooks/useTheme'
 import { rehypeConceptMentions } from '@/lib/conceptMentions'
 
@@ -72,15 +74,21 @@ const scrollableTable: Components['table'] = ({ children, ...props }) => (
 // A generated concept figure is told which theme it is being shown in
 // (`lib/figureTheme.ts`) — it cannot see the app's `.dark` class from inside an
 // `<img>`, so the theme rides along in the URL.
+//
+// A vault image hotlinked from GitHub is served from the app instead
+// (`ownMediaUrl`), and an exam scan takes its dark-mode tone: inverted, or on a
+// white plate (`lib/questionImageTone.ts`).
 const ZoomableImage: Components['img'] = ({ src, alt, title }) => {
   const { theme } = useTheme()
+  const own = src ? ownMediaUrl(src) : src
+  const tone = questionImageTone(own)
   return (
     <img
-      src={themedFigureSrc(src, theme)}
+      src={themedFigureSrc(own, theme)}
       alt={alt ?? ''}
       title={title}
       data-zoomable=""
-      className="max-w-full cursor-zoom-in"
+      className={`max-w-full cursor-zoom-in${tone ? ` ${IMAGE_TONE_CLASS[tone]}` : ''}`}
       onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
     />
   )

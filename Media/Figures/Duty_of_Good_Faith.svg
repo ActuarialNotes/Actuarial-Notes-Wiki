@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Scales with the insurer weighing down one pan and the insured lifted on the other, and arrows of duty running both ways above them</title>
+  <title>An insurer and an insured facing each other, an arrow of fair dealing running from insurer to insured above them and an arrow of disclosure running back below: the duty runs both ways</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,42 +42,29 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
-    <marker id="ah3b82f6" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#3b82f6"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="180" y1="192.2" x2="180" y2="348" stroke="#7c3aed" stroke-width="1.8"/>
-    <rect x="138.2" y="348" width="83.6" height="19" rx="2" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <line x1="92.6" y1="233.24" x2="267.4" y2="196.76" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>
-    <circle cx="180" cy="188.4" r="9.5" fill="#7c3aed"/>
-    <line x1="92.6" y1="233.24" x2="62.2" y2="290.24" stroke="#7c3aed" stroke-width="1"/>
-    <line x1="92.6" y1="233.24" x2="123" y2="290.24" stroke="#7c3aed" stroke-width="1"/>
-    <path d="M54.6,290.24 Q92.6,316.84 130.6,290.24 Z" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <line x1="267.4" y1="196.76" x2="237" y2="253.76" stroke="#7c3aed" stroke-width="1"/>
-    <line x1="267.4" y1="196.76" x2="297.8" y2="253.76" stroke="#7c3aed" stroke-width="1"/>
-    <path d="M229.4,253.76 Q267.4,280.36 305.4,253.76 Z" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="75.24" y="225" width="34.72" height="62" rx="2" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="82.06" y="232.44" width="7.44" height="6.2" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="95.7" y="232.44" width="7.44" height="6.2" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="82.06" y="244.84" width="7.44" height="6.2" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="95.7" y="244.84" width="7.44" height="6.2" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="82.06" y="257.24" width="7.44" height="6.2" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="95.7" y="257.24" width="7.44" height="6.2" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="82.06" y="269.64" width="7.44" height="6.2" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="95.7" y="269.64" width="7.44" height="6.2" fill="#d97706" fill-opacity="0.55"/>
-    <text x="92.6" y="334" text-anchor="middle" class="bold">insurer</text>
-    <circle cx="267.4" cy="213" r="9" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M251.4,253 V234 Q251.4,226 260.4,226 H274.4 Q283.4,226 283.4,234 V253 Z" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="267.4" y="300" text-anchor="middle" class="bold">insured</text>
-    <line x1="80" y1="118" x2="280" y2="118" class="thin" stroke="#d97706" stroke-width="1.8" marker-end="url(#ahd97706)"/>
-    <text x="180" y="110" text-anchor="middle" class="sm">fair dealing</text>
-    <line x1="280" y1="150" x2="80" y2="150" class="thin" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#ah3b82f6)"/>
-    <text x="180" y="168" text-anchor="middle" class="sm">disclosure</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="76.00" y1="140.00" x2="284.00" y2="140.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="180.00" y="126.00" text-anchor="middle" class="bold" style="font-size:15.6px">fair dealing</text>
+    <rect x="48.4" y="190" width="55.2" height="92" rx="2" fill="var(--s1)"/>
+    <rect x="59.44" y="202.88" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="81.52" y="202.88" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="59.44" y="224.96" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="81.52" y="224.96" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="59.44" y="247.04" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="81.52" y="247.04" width="11.04" height="11.04" fill="var(--surf)"/>
+    <text x="76.00" y="304.00" text-anchor="middle" class="bold" style="font-size:15.6px">insurer</text>
+    <circle cx="284" cy="212.48" r="14.28" fill="var(--s1)"/>
+    <path d="M257.1,278.0 V244.4 A26.9,20.2 0 0 1 310.9,244.4 V278.0 Z" fill="var(--s1)"/>
+    <text x="284.00" y="304.00" text-anchor="middle" class="bold" style="font-size:15.6px">insured</text>
+    <line x1="284.00" y1="334.00" x2="76.00" y2="334.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="180.00" y="360.00" text-anchor="middle" class="bold" style="font-size:15.6px">disclosure</text>
   </g>
 </svg>

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The a priori 2,600 split into its expected reported and unreported shares, the unreported 47.4% carried down beside AY 2024's actual 1,500 reported to make a 2,732 ultimate</title>
+  <title>The a priori 2,600 as a bar whose first 52.6% is dashed and set aside and whose last 47.4% is carried down; below, AY 2024's 1,500 reported (solid) and that 1,232 expected unreported (outline) make one 2,732 bar</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,23 +42,23 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <text x="40" y="120" text-anchor="start" class="sm bold">a priori 2,600</text>
-    <rect x="40" y="130" width="140.26" height="44" rx="4" fill="var(--dim)" fill-opacity="0.14" stroke="var(--dim)" stroke-width="1.2" stroke-dasharray="4 3"/>
-    <text x="110.13" y="156" text-anchor="middle" class="sm">52.6%</text>
-    <rect x="180.26" y="130" width="126.25" height="44" rx="4" fill="#7c3aed" fill-opacity="0.34" stroke="#7c3aed" stroke-width="1.2"/>
-    <text x="243.38" y="156" text-anchor="middle" class="sm bold">47.4%</text>
-    <polygon points="180.26,174 306.51,174 320,280 193.75,280" fill="#7c3aed" fill-opacity="0.1" stroke="none"/>
-    <rect x="40" y="280" width="153.75" height="44" rx="4" fill="#3b82f6" fill-opacity="0.4" stroke="#3b82f6" stroke-width="1.2"/>
-    <text x="116.88" y="306" text-anchor="middle" class="sm bold">reported 1,500</text>
-    <rect x="193.75" y="280" width="126.25" height="44" rx="4" fill="#7c3aed" fill-opacity="0.34" stroke="#7c3aed" stroke-width="1.2"/>
-    <text x="256.88" y="306" text-anchor="middle" class="sm bold">IBNR 1,232</text>
-    <path d="M40,330 v4.8 H175 q5,0 5,4.4 q0,-4.4 5,-4.4 H320 v-4.8" class="thin" stroke="var(--dim)" stroke-width="1.2"/>
-    <text x="180" y="349" text-anchor="middle" class="sm bold">BF 2,732</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="40" y="128" width="140.26" height="48" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="180.26" y="128" width="126.25" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="40.00" y="114.00" text-anchor="start" class="bold" style="font-size:14.4px">expected 2,600</text>
+    <text x="110.13" y="158.00" text-anchor="middle" class="bold" style="font-size:13.2px">52.6%</text>
+    <text x="243.38" y="158.00" text-anchor="middle" class="bold" style="font-size:14.4px">47.4%</text>
+    <line x1="180.26" y1="176" x2="193.75" y2="268" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="306.51" y1="176" x2="320" y2="268" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="40" y="268" width="153.75" height="48" fill="var(--s1)"/>
+    <rect x="193.75" y="268" width="126.25" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="116.88" y="298.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">reported 1,500</text>
+    <text x="256.88" y="298.00" text-anchor="middle" class="bold" style="font-size:14.4px">1,232</text>
+    <text x="320.00" y="344.00" text-anchor="end" class="bold" style="font-size:15.6px">BF 2,732</text>
   </g>
 </svg>

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A bodily injury award built as a waterfall — income, care and pain up to $1.85M, then 20% contributory negligence and the accident benefits taken off — to $1.38M paid</title>
+  <title>A bodily injury award as a waterfall: $1.85M of damages for income, care and pain outlined, 20% contributory negligence and $95k of accident benefits hatched off, and the $1.38M paid solid</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,30 +42,32 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="45.18" y="175.35" width="29.97" height="174.65" rx="3" fill="#3b82f6" fill-opacity="0.72"/>
-    <text x="60.17" y="167.35" text-anchor="middle" class="sm">1.37M</text>
-    <text x="60.17" y="365" text-anchor="middle" class="sm dim">income</text>
-    <rect x="93.52" y="137" width="29.97" height="38.34" rx="3" fill="#0d9488" fill-opacity="0.72"/>
-    <text x="108.5" y="129" text-anchor="middle" class="sm">300k</text>
-    <text x="108.5" y="365" text-anchor="middle" class="sm dim">care</text>
-    <rect x="141.85" y="114" width="29.97" height="23" rx="3" fill="#d97706" fill-opacity="0.72"/>
-    <text x="156.83" y="106" text-anchor="middle" class="sm">180k</text>
-    <text x="156.83" y="365" text-anchor="middle" class="sm dim">pain</text>
-    <rect x="190.18" y="114" width="29.97" height="47.2" rx="3" fill="#e11d48" fill-opacity="0.72"/>
-    <text x="205.17" y="106" text-anchor="middle" class="sm">369k</text>
-    <text x="205.17" y="365" text-anchor="middle" class="sm dim">−20%</text>
-    <rect x="238.52" y="161.2" width="29.97" height="12.14" rx="3" fill="#e11d48" fill-opacity="0.72"/>
-    <text x="253.5" y="153.2" text-anchor="middle" class="sm">95k</text>
-    <text x="253.5" y="365" text-anchor="middle" class="sm dim">−AB</text>
-    <rect x="286.85" y="173.34" width="29.97" height="176.66" rx="3" fill="#059669" fill-opacity="0.72"/>
-    <text x="301.83" y="165.34" text-anchor="middle" class="sm">1.38M</text>
-    <text x="301.83" y="365" text-anchor="middle" class="sm dim">paid</text>
-    <line x1="30" y1="350" x2="332" y2="350" class="axis"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="46" y="100" width="52" height="250" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="98" y1="100" x2="118" y2="100" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="72.00" y="374.00" text-anchor="middle" class="bold" style="font-size:13.2px">damages</text>
+    <rect x="118" y="100" width="52" height="50.08" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="170" y1="150.08" x2="190" y2="150.08" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="144.00" y="374.00" text-anchor="middle" class="bold" style="font-size:13.2px">fault</text>
+    <rect x="190" y="150.08" width="52" height="12.86" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="242" y1="162.94" x2="262" y2="162.94" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="216.00" y="374.00" text-anchor="middle" class="bold" style="font-size:13.2px">benefits</text>
+    <rect x="262" y="162.94" width="52" height="187.06" fill="var(--s1)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="288.00" y="374.00" text-anchor="middle" class="bold" style="font-size:13.2px">paid</text>
+    <line x1="46" y1="164.97" x2="98" y2="164.97" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="46" y1="124.36" x2="98" y2="124.36" stroke="var(--s1)" stroke-width="2"/>
+    <text x="72.00" y="90.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">$1.85M</tspan></text>
+    <text x="144.00" y="90.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−20%</tspan></text>
+    <text x="216.00" y="140.08" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−95k</tspan></text>
+    <text x="288.00" y="262.47" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)"><tspan font-size="13.2">$1.38M</tspan></text>
+    <line x1="30" y1="350" x2="330" y2="350" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

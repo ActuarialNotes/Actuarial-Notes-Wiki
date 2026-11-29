@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The same $25 fixed expense shaded on three premiums of $200, $520 and $2,000, where it is 12.5%, 4.8% and 1.25% of the bar</title>
+  <title>The $557.97 rate as one column cut into losses, fixed expense, variable expense and profit, with only the $25 fixed expense piece solid</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,23 +42,24 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <text x="30" y="94" text-anchor="start" class="sm bold">$200 policy</text>
-    <rect x="30" y="104" width="300" height="46" rx="4" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.2"/>
-    <rect x="30" y="104" width="37.5" height="46" rx="4" fill="#d97706" fill-opacity="0.75"/>
-    <text x="75.5" y="131" text-anchor="start" class="sm">12.5%</text>
-    <text x="30" y="204" text-anchor="start" class="sm bold">$520 policy</text>
-    <rect x="30" y="214" width="300" height="46" rx="4" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.2"/>
-    <rect x="30" y="214" width="14.42" height="46" rx="4" fill="#d97706" fill-opacity="0.75"/>
-    <text x="52.42" y="241" text-anchor="start" class="sm">4.81%</text>
-    <text x="30" y="314" text-anchor="start" class="sm bold">$2,000 policy</text>
-    <rect x="30" y="324" width="300" height="46" rx="4" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.2"/>
-    <rect x="30" y="324" width="3.75" height="46" rx="4" fill="#d97706" fill-opacity="0.75"/>
-    <text x="41.75" y="351" text-anchor="start" class="sm">1.25%</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="92" y="196.96" width="92" height="169.04" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="92" y="186.72" width="92" height="8.74" fill="var(--s1)"/>
+    <rect x="92" y="117.1" width="92" height="68.12" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="92" y="104" width="92" height="13.1" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="138.00" y="90.00" text-anchor="middle" class="bold" style="font-size:18.0px">$557.97</text>
+    <line x1="190" y1="281.48" x2="204" y2="281.48" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="286.48" text-anchor="start" style="font-size:14.4px">losses $360</text>
+    <line x1="190" y1="191.09" x2="204" y2="191.09" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="196.09" text-anchor="start" class="bold" style="font-size:15.6px">fixed $25</text>
+    <line x1="190" y1="151.16" x2="204" y2="151.16" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="156.16" text-anchor="start" style="font-size:14.4px">variable 26%</text>
+    <line x1="190" y1="110.55" x2="204" y2="110.55" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="115.55" text-anchor="start" style="font-size:14.4px">profit 5%</text>
   </g>
 </svg>

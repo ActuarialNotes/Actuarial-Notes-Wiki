@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Four MCT-ratio bars from the FCT: the base scenario at 168%, above the 150% supervisory target, and the adverse scenarios at 124% and 112% above the 100% minimum — but the solvency scenario at 86%, below it</title>
+  <title>The MCT ratio projected over a three-year forecast on a time axis: the base scenario as solid bars (178%, 172%, 169%) staying above the dashed 150% line, the worst adverse scenario as outline bars falling to 96%, under the dashed 100% line</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,28 +42,38 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="74" y1="264" x2="330" y2="264" class="thin dash" stroke="#e11d48" stroke-width="1.6"/>
-    <text x="66" y="268" text-anchor="end" class="sm bold">100%</text>
-    <line x1="74" y1="159" x2="330" y2="159" class="thin dash" stroke="#d97706" stroke-width="1.6"/>
-    <text x="66" y="163" text-anchor="end" class="sm bold">150%</text>
-    <rect x="90" y="121.2" width="44" height="226.8" rx="3" fill="#059669" fill-opacity="0.6"/>
-    <text x="112" y="113.2" text-anchor="middle" class="sm">168%</text>
-    <text x="112" y="366" text-anchor="middle" class="sm dim">base</text>
-    <rect x="154" y="213.6" width="44" height="134.4" rx="3" fill="#0d9488" fill-opacity="0.6"/>
-    <text x="176" y="205.6" text-anchor="middle" class="sm">124%</text>
-    <text x="176" y="366" text-anchor="middle" class="sm dim">cat</text>
-    <rect x="218" y="238.8" width="44" height="109.2" rx="3" fill="#d97706" fill-opacity="0.6"/>
-    <text x="240" y="230.8" text-anchor="middle" class="sm">112%</text>
-    <text x="240" y="366" text-anchor="middle" class="sm dim">reserves</text>
-    <rect x="282" y="293.4" width="44" height="54.6" rx="3" fill="#e11d48" fill-opacity="0.6"/>
-    <text x="304" y="285.4" text-anchor="middle" class="sm">86%</text>
-    <text x="304" y="366" text-anchor="middle" class="sm dim">solvency</text>
-    <line x1="74" y1="348" x2="330" y2="348" class="axis"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="70" y1="220" x2="330" y2="220" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="62.00" y="225.00" text-anchor="end" class="bold" style="font-size:14.4px">100%</text>
+    <line x1="70" y1="160" x2="330" y2="160" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="62.00" y="165.00" text-anchor="end" class="bold" style="font-size:14.4px">150%</text>
+    <rect x="100" y="126.4" width="28" height="213.6" fill="var(--s1)"/>
+    <text x="114.00" y="116.40" text-anchor="middle" class="bold" style="font-size:13.2px">178%</text>
+    <rect x="168" y="133.6" width="28" height="206.4" fill="var(--s1)"/>
+    <rect x="208" y="170.8" width="28" height="169.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="256" y="137.2" width="28" height="202.8" fill="var(--s1)"/>
+    <rect x="296" y="224.8" width="28" height="115.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="100" y1="220" x2="128" y2="220" stroke="var(--surf)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <line x1="100" y1="160" x2="128" y2="160" stroke="var(--surf)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <line x1="168" y1="220" x2="196" y2="220" stroke="var(--surf)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <line x1="168" y1="160" x2="196" y2="160" stroke="var(--surf)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <line x1="256" y1="220" x2="284" y2="220" stroke="var(--surf)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <line x1="256" y1="160" x2="284" y2="160" stroke="var(--surf)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="270.00" y="109.20" text-anchor="middle" class="bold" style="font-size:13.2px">base</text>
+    <text x="270.00" y="127.20" text-anchor="middle" class="bold" style="font-size:13.2px">169%</text>
+    <text x="316.00" y="184.00" text-anchor="middle" class="bold" style="font-size:13.2px">adverse</text>
+    <text x="316.00" y="204.00" text-anchor="middle" class="bold" style="font-size:13.2px">96%</text>
+    <line x1="70" y1="340" x2="330" y2="340" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="114" y1="340" x2="114" y2="346" stroke="var(--s1)" stroke-width="2"/>
+    <text x="114.00" y="364.00" text-anchor="middle" style="font-size:13.2px">year 1</text>
+    <line x1="202" y1="340" x2="202" y2="346" stroke="var(--s1)" stroke-width="2"/>
+    <text x="202.00" y="364.00" text-anchor="middle" style="font-size:13.2px">year 2</text>
+    <line x1="290" y1="340" x2="290" y2="346" stroke="var(--s1)" stroke-width="2"/>
+    <text x="290.00" y="364.00" text-anchor="middle" style="font-size:13.2px">year 3</text>
   </g>
 </svg>

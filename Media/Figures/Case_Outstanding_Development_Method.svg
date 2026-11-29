@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>AY 2024's 900 of case reserves fanned out by a 2.500 factor into 2,250 of future payments, which with the 600 already paid make the 2,850 ultimate</title>
+  <title>AY 2024's 600 paid (solid) and 900 of case reserves (outline) above; the case fanned out by × 2.500 into 2,250 of future payments below, which with the 600 paid make the 2,850 ultimate</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,22 +42,23 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="40" y="110" width="58.95" height="44" rx="4" fill="#059669" fill-opacity="0.4" stroke="#059669" stroke-width="1.2"/>
-    <text x="69.47" y="136" text-anchor="middle" class="sm bold">paid 600</text>
-    <rect x="98.95" y="110" width="88.42" height="44" rx="4" fill="#d97706" fill-opacity="0.4" stroke="#d97706" stroke-width="1.2"/>
-    <text x="143.16" y="136" text-anchor="middle" class="sm bold">case 900</text>
-    <polygon points="98.95,154 187.37,154 320,256 98.95,256" fill="#e11d48" fill-opacity="0.1" stroke="none"/>
-    <text x="189.47" y="209" text-anchor="middle" class="sm bold">× 2.500</text>
-    <rect x="40" y="256" width="58.95" height="44" rx="4" fill="#059669" fill-opacity="0.4" stroke="#059669" stroke-width="1.2"/>
-    <rect x="98.95" y="256" width="221.05" height="44" rx="4" fill="#e11d48" fill-opacity="0.34" stroke="#e11d48" stroke-width="1.2"/>
-    <text x="209.47" y="282" text-anchor="middle" class="sm bold">future 2,250</text>
-    <path d="M40,306 v4.8 H175 q5,0 5,4.4 q0,-4.4 5,-4.4 H320 v-4.8" class="thin" stroke="var(--dim)" stroke-width="1.2"/>
-    <text x="180" y="325" text-anchor="middle" class="sm bold">ultimate 2,850</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="40" y="124" width="58.94" height="48" fill="var(--s1)"/>
+    <rect x="98.94" y="124" width="88.42" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="69.47" y="112.00" text-anchor="middle" class="bold" style="font-size:14.4px">paid</text>
+    <text x="143.15" y="154.00" text-anchor="middle" class="bold" style="font-size:13.2px">case 900</text>
+    <line x1="98.94" y1="172" x2="98.94" y2="262" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="187.36" y1="172" x2="320" y2="262" stroke="var(--s1)" stroke-width="2"/>
+    <text x="303.68" y="223.00" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6" font-weight="400">×</tspan><tspan font-size="15.6"> 2.500</tspan></text>
+    <rect x="40" y="262" width="280" height="48" fill="var(--s1)"/>
+    <line x1="98.94" y1="262" x2="98.94" y2="310" stroke="var(--surf)" stroke-width="3"/>
+    <text x="69.47" y="292.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">600</text>
+    <text x="209.47" y="292.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">future 2,250</text>
+    <text x="320.00" y="338.00" text-anchor="end" class="bold" style="font-size:14.4px">ultimate 2,850</text>
   </g>
 </svg>

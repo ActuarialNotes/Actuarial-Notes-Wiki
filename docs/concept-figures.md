@@ -61,18 +61,39 @@ plots are the one exception to the skip: a page whose *only* embed is a simulato
 still gets its figure, inserted below the plot (`SIMULATOR_EMBEDS` /
 `has_figure_embed()` in the generator).
 
+## The style: Mass
+
+Since 2026-11-29 every figure is drawn in black and white in the **Mass** style
+(`docs/image-refresh-plan.md`): a few simple objects (disc, square, bar, slice, line) whose
+relationships carry the idea. How much of a shape there is, what is cut out of it, what is
+pulled apart from it and what sits inside what say the concept, not a chart of it. The full
+brief, with each exam's running examples and shared pictures, is `scripts/figures/BRIEF.md`;
+the short version:
+
+- **Two colours.** Ink and the ground. The subject is solid ink, context an outline, what is
+  negative, taken off or owed is hatched (`hatch`), what is removed or hypothetical a dashed
+  outline. No grey, no hue, no opacity tint: `test_figure_kit.py` fails a figure that draws one.
+- **Nothing thin.** Every line is at least 1.8 px (`MIN_STROKE`), arrows take the width asked.
+- **Labels through `label()`.** The sans face at 1.2× the size asked; a label that is
+  mathematics gets sub- and superscripts, set symbols drawn larger and at the letters' weight,
+  space around operators (not around a sign), and hats over their letters. Write it plainly:
+  `"σ_X σ_Y"`, `"X_{(1)}"`, `"(E ∪ F)^c"`, `"θ̂"`.
+- **Shared objects.** `time_axis` / `payment` / `carry` for money through time (FM), solid
+  pictograms (`person`, `building`, `tower`, `document`, `house`, `car`, `shield`) for who does
+  what to whom (Exam 5, 6C).
+- **One family per idea.** The Venn pages share one pair of circles, the loan pages one loan,
+  the reserving pages one 5×5 triangle, the solvency pages one insurer, and each page changes
+  only what its concept is about.
+
 ## Modules
 
 | File | Role |
 |---|---|
-| `scripts/figure_kit.py` | The SVG toolkit: the `vcard()` card, cartesian `Axes` (`vaxes()` insets one into the card's box), timelines, cash-flow arrows, Venn helpers, the pictograms (`person`, `building`, `tower`, `document`, `house`, `car`, `coins`, `scales`, `shield`, `cross`), palette and stylesheet. No dependencies — pure Python. |
-| `scripts/figure_registry.py` | The `@figure(concept, alt, width)` decorator and the registry it fills. |
-| `scripts/figures_exam_p.py` | The 66 Exam P builders, in syllabus order. |
-| `scripts/figures_exam_fm.py` | The 82 Exam FM builders, in syllabus order. |
-| `scripts/figures_exam_mas_i.py` | The 77 Exam MAS-I builders, in syllabus order. |
-| `scripts/figures_exam_mas_ii.py` | The 71 Exam MAS-II builders, in syllabus order (credibility, mixed models, statistical learning, time series). |
-| `scripts/figures_exam_5.py` | The 109 Exam 5 builders, in syllabus order (ratemaking, then estimating claim liabilities). |
-| `scripts/figures_exam_6c.py` | The 135 Exam 6C builders, in syllabus order (Canadian regulation and law, government and industry programs, financial reporting and solvency). |
+| `scripts/figure_kit.py` | The SVG toolkit underneath: the `vcard()` card, `Fig` and its primitives, the theme palettes and the stylesheet. Pure Python. |
+| `scripts/figures/mass_kit.py` | The Mass layer: `@mass(concept, alt)` registration, `label()` with its math typesetting, `hatch`, `density`, `disc`, the time-axis helpers, the pictograms, and the `MassFig` card with its line-weight floor. |
+| `scripts/figures/mass_<exam>_<n>.py` | The builders, one module per batch of an exam's concepts in syllabus order: `mass_p_*`, `mass_fm_*`, `mass_mas1_*`, `mass_mas2_*`, `mass_e5_*`, `mass_6c_*`. |
+| `scripts/figures/mass_render.py`, `mass_sheet.js` | Draw a set of modules into a folder and check its labels and bounds; lay the result out as a contact sheet to look at (dark or light). |
+| `scripts/figure_registry.py` | `load_registry()`: every builder as a spec with its slug and the `|340` width. |
 | `scripts/generate_concept_figures.py` | Walks the registry, writes the SVGs, optionally embeds them. |
 
 ## Why hand-written SVG and not matplotlib
@@ -91,10 +112,9 @@ reasons:
    functions and stacked bars, which matplotlib is a poor fit for.
 3. **Size.** A hand-written figure is ~6 KB; the equivalent matplotlib output is ~40 KB.
 
-Only the neutrals (`--surf`, `--ink`, `--dim`, `--edge`, `--grid`, `--soft`, `--axis`)
-swap by theme. The series colours are fixed hexes and stay put, so a blue curve is the
-same blue in either mode; each clears 3:1 — the WCAG bar for a graphical object — against
-both surfaces.
+Every variable swaps by theme, the inks included. A Mass figure names only `INK` and
+`SURF` (the ground, for knock-outs and holes); `GREY` and `DIM` remain in the kit for
+compatibility and are held out of the drawings by the test.
 
 ### The neutrals are the app's tokens
 
@@ -106,13 +126,15 @@ test until `figure_kit.py` moves with it and the figures are regenerated.
 
 | Figure variable | App token | |
 |---|---|---|
-| `--surf` | `--card` | the figure's own rounded card |
+| `--surf` | `--ground` | the ground the figure sits on; also the colour of a knock-out |
 | `--edge` | `--border` | its hairline |
 | `--ink` | `--foreground` | labels |
 | `--dim` | `--muted-foreground` | tick values and secondary labels |
 | `--grid` | `--accent` | plot gridlines |
 | `--soft` | `--muted` | shaded regions |
 | `--axis` | `--input` | axes, ticks, arrowheads |
+| `--s1` | `--foreground` | `INK`: everything a Mass figure draws |
+| `--s2`, `--s3` | `--level-2`, `--level-1` | `GREY`, `DIM`: not used by Mass figures |
 
 Because `--surf` *is* `--card`, a figure sits on a concept page as one surface with the
 card behind it, and its `--edge` is the same hairline the app draws elsewhere. That is
@@ -152,20 +174,17 @@ media query's colour while the rest of the figure switched.
 
 ## Adding or changing a figure
 
-1. Write a builder in `figures_exam_p.py`, `figures_exam_fm.py`,
-   `figures_exam_mas_i.py`, `figures_exam_mas_ii.py`, `figures_exam_5.py` or
-   `figures_exam_6c.py` that opens with `vcard()` and draws into the box. Decorate it
-   with `@figure("Concept Name", "alt text", width=WID)`, where the alt text describes
-   the picture in one sentence. The concept name must match `Concepts/<name>.md`
-   exactly; the slug is derived from it.
-2. Run the generator and look at the result — the fastest check is to open the SVG
-   directly, in both light and dark, before committing. Opening the file plain follows
-   your OS setting; append `#dark` or `#light` to the URL to see what the app will show.
-   `python3 -m unittest scripts.test_figure_kit` re-checks the palette and its contrast,
-   and fails any figure with a text run of four words or more — a caption, not a label.
-3. `--check` exits non-zero while any exam concept still lacks a figure.
-   `--embed` inserts a missing embed and rewrites the width of an existing one, so a
-   change of canvas size reaches the pages too.
+1. Write the builder in the module for its exam and area under `scripts/figures/` (or a new
+   `mass_<exam>_<n>.py`): start with `f = vcard()` from `mass_kit`, draw inside the box
+   `BX0..BX1` × `BY0..BY1`, and register it with `@mass("Concept Name", "alt text")`. The
+   concept name must match `Concepts/<name>.md` exactly; the slug is derived from it. Read
+   `scripts/figures/BRIEF.md` first.
+2. Render and look: `python3 scripts/figures/mass_render.py /tmp/out mass_<module>` (0 problems
+   required), then `node scripts/figures/mass_sheet.js /tmp/out /tmp/sheet.png dark` and
+   `light`, and look at both.
+3. `python3 scripts/generate_concept_figures.py` writes `Media/Figures/`;
+   `python3 -m unittest scripts.test_figure_kit` checks the palette, the labels and that no
+   figure draws grey. `--check` lists exam concepts that still lack a figure.
 
 Conventions worth keeping:
 

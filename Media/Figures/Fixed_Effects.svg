@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Five territory bars above and below zero, each its own separately estimated coefficient β̂, with nothing pulling them toward the mean</title>
+  <title>Five territory bars standing on or hanging from one zero line, each its own estimated constant beta-hat, with nothing tying them together</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,39 +42,27 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="64" y1="314.57" x2="324" y2="314.57" class="grid"/>
-    <line x1="64" y1="221" x2="324" y2="221" class="grid"/>
-    <line x1="64" y1="127.43" x2="324" y2="127.43" class="grid"/>
-    <line x1="64" y1="221" x2="324" y2="221" class="axis"/>
-    <line x1="64" y1="90" x2="64" y2="352" class="axis"/>
-    <line x1="60" y1="314.57" x2="64" y2="314.57" class="tick"/>
-    <text x="56" y="318.17" text-anchor="end" class="sm dim">-0.3</text>
-    <line x1="60" y1="221" x2="64" y2="221" class="tick"/>
-    <text x="56" y="224.6" text-anchor="end" class="sm dim">0</text>
-    <line x1="60" y1="127.43" x2="64" y2="127.43" class="tick"/>
-    <text x="56" y="131.03" text-anchor="end" class="sm dim">0.3</text>
-    <text x="97.7" y="369" text-anchor="middle" class="sm dim">T1</text>
-    <rect x="87.11" y="221" width="21.19" height="81.1" rx="2" fill="#3b82f6" fill-opacity="0.7"/>
-    <text x="97.7" y="317.1" text-anchor="middle" class="sm bold">β̂₁</text>
-    <text x="145.85" y="369" text-anchor="middle" class="sm dim">T2</text>
-    <rect x="135.26" y="221" width="21.19" height="34.31" rx="2" fill="#3b82f6" fill-opacity="0.7"/>
-    <text x="145.85" y="270.31" text-anchor="middle" class="sm bold">β̂₂</text>
-    <text x="194" y="369" text-anchor="middle" class="sm dim">T3</text>
-    <rect x="183.41" y="214.76" width="21.19" height="6.24" rx="2" fill="#3b82f6" fill-opacity="0.7"/>
-    <text x="194" y="207.76" text-anchor="middle" class="sm bold">β̂₃</text>
-    <text x="242.15" y="369" text-anchor="middle" class="sm dim">T4</text>
-    <rect x="231.56" y="177.33" width="21.19" height="43.67" rx="2" fill="#3b82f6" fill-opacity="0.7"/>
-    <text x="242.15" y="170.33" text-anchor="middle" class="sm bold">β̂₄</text>
-    <text x="290.3" y="369" text-anchor="middle" class="sm dim">T5</text>
-    <rect x="279.7" y="127.43" width="21.19" height="93.57" rx="2" fill="#3b82f6" fill-opacity="0.7"/>
-    <text x="290.3" y="120.43" text-anchor="middle" class="sm bold">β̂₅</text>
-    <line x1="64" y1="221" x2="324" y2="221" class="thin" stroke="var(--axis)" stroke-width="1.3"/>
-    <line x1="64" y1="352" x2="324" y2="352" class="rule"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="55" y="226" width="34" height="78" fill="var(--s1)"/>
+    <rect x="109" y="226" width="34" height="33" fill="var(--s1)"/>
+    <rect x="163" y="220" width="34" height="6" fill="var(--s1)"/>
+    <rect x="217" y="184" width="34" height="42" fill="var(--s1)"/>
+    <rect x="271" y="136" width="34" height="90" fill="var(--s1)"/>
+    <line x1="34" y1="226" x2="326" y2="226" stroke="var(--s1)" stroke-width="2.4"/>
+    <text x="72.00" y="328.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">β</tspan><tspan font-size="16.8" dx="-0.47em" dy="-2.35">ˆ</tspan><tspan dx="0.13em"></tspan><tspan font-size="12.1" dy="6.72">1</tspan><tspan dy="-4.37"></tspan></text>
+    <text x="126.00" y="283.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">β</tspan><tspan font-size="16.8" dx="-0.47em" dy="-2.35">ˆ</tspan><tspan dx="0.13em"></tspan><tspan font-size="12.1" dy="6.72">2</tspan><tspan dy="-4.37"></tspan></text>
+    <text x="180.00" y="210.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">β</tspan><tspan font-size="16.8" dx="-0.47em" dy="-2.35">ˆ</tspan><tspan dx="0.13em"></tspan><tspan font-size="12.1" dy="6.72">3</tspan><tspan dy="-4.37"></tspan></text>
+    <text x="234.00" y="174.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">β</tspan><tspan font-size="16.8" dx="-0.47em" dy="-2.35">ˆ</tspan><tspan dx="0.13em"></tspan><tspan font-size="12.1" dy="6.72">4</tspan><tspan dy="-4.37"></tspan></text>
+    <text x="288.00" y="126.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">β</tspan><tspan font-size="16.8" dx="-0.47em" dy="-2.35">ˆ</tspan><tspan dx="0.13em"></tspan><tspan font-size="12.1" dy="6.72">5</tspan><tspan dy="-4.37"></tspan></text>
+    <text x="72.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T1</tspan></text>
+    <text x="126.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T2</tspan></text>
+    <text x="180.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T3</tspan></text>
+    <text x="234.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T4</tspan></text>
+    <text x="288.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T5</tspan></text>
   </g>
 </svg>

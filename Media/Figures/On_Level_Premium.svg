@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Three years of earned premium drawn as bars, the two older years lengthened by their on-level factors to today's rate level</title>
+  <title>Three years of earned premium as outline bars, the two older years raised to today's rate level by their on-level factors, the added premium solid on top</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,24 +42,26 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <text x="68" y="138" text-anchor="end" class="sm dim">2023</text>
-    <rect x="76" y="112" width="220.4" height="40" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#3b82f6" stroke-width="1.1"/>
-    <rect x="296.4" y="112" width="22.79" height="40" rx="3" fill="#059669" fill-opacity="0.6"/>
-    <text x="319.19" y="170" text-anchor="end" class="sm">× 1.1034</text>
-    <text x="86" y="137" text-anchor="start" class="sm">3,800</text>
-    <text x="68" y="230" text-anchor="end" class="sm dim">2024</text>
-    <rect x="76" y="204" width="226.2" height="40" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#3b82f6" stroke-width="1.1"/>
-    <rect x="302.2" y="204" width="3.08" height="40" rx="3" fill="#059669" fill-opacity="0.6"/>
-    <text x="305.28" y="262" text-anchor="end" class="sm">× 1.0136</text>
-    <text x="86" y="229" text-anchor="start" class="sm">3,900</text>
-    <text x="68" y="322" text-anchor="end" class="sm dim">2025</text>
-    <rect x="76" y="296" width="232" height="40" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#3b82f6" stroke-width="1.1"/>
-    <text x="86" y="321" text-anchor="start" class="sm">4,000</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="48" y1="338" x2="312" y2="338" stroke="var(--s1)" stroke-width="2"/>
+    <text x="90.00" y="360.00" text-anchor="middle" style="font-size:14.4px">2023</text>
+    <rect x="60" y="140.4" width="60" height="197.6" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="60" y="119.97" width="60" height="20.43" fill="var(--s1)"/>
+    <text x="90.00" y="245.20" text-anchor="middle" style="font-size:14.4px">3,800</text>
+    <text x="90.00" y="107.97" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.1034</tspan></text>
+    <text x="180.00" y="360.00" text-anchor="middle" style="font-size:14.4px">2024</text>
+    <rect x="150" y="135.2" width="60" height="202.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="150" y="132.44" width="60" height="2.76" fill="var(--s1)"/>
+    <text x="180.00" y="242.60" text-anchor="middle" style="font-size:14.4px">3,900</text>
+    <text x="180.00" y="120.44" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.0136</tspan></text>
+    <text x="270.00" y="360.00" text-anchor="middle" style="font-size:14.4px">2025</text>
+    <rect x="240" y="130" width="60" height="208" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="270.00" y="240.00" text-anchor="middle" style="font-size:14.4px">4,000</text>
+    <text x="270.00" y="118.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1</tspan></text>
   </g>
 </svg>

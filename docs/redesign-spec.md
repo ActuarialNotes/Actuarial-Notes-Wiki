@@ -390,8 +390,8 @@ Study Plan to Today, Fact Check to a "more" button if the page keeps one.
   questions shows none.
 
 The same foot is in the concept reader (§4.2), so a concept ends the same way wherever it is
-read. The concept figures are generated in colour (`docs/concept-figures.md`); whether they
-get a monochrome pass is undecided, so leave them as they are.
+read. The concept figures are black and white (`docs/concept-figures.md`), shown by default
+with Hide on the figure's corner (`docs/image-refresh-plan.md`).
 
 ---
 
@@ -1096,7 +1096,8 @@ popups (`InfoSheet`, Dates and fees), is done.
 2. ~~How the plan's tick on the syllabus bar is derived (§4.4).~~ Decided 2026-11-23.
 3. ~~The pace to use for an exam paced by the point, or with none on file (§4.3).~~ Decided
    2026-11-23: the exam's pace.
-4. Whether the concept figures go monochrome (§7.2).
+4. ~~Whether the concept figures go monochrome (§7.2).~~ Decided 2026-11-29: black and white
+   (`docs/image-refresh-plan.md`).
 5. Whether `Syllabus` stays a separate, lighter screen or is the exam page (§4.4 assumes the
    exam page).
 6. ~~Whether search defaults to the exam in focus or to every exam.~~ Decided 2026-11-23: every

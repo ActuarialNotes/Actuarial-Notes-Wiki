@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A waterfall from $558 of premium down through $300 of losses, $60 of LAE and $170 of expenses to $28 of underwriting profit</title>
+  <title>Premium of $558 as an outline bar beside the costs taken out of it, hatched: $300 of losses, $60 of LAE and $170 of expenses; what is left on top, solid, is $28 of underwriting profit</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,30 +42,31 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="23" y="108" width="42" height="240" rx="2" fill="#7c3aed" fill-opacity="0.34" stroke="#7c3aed" stroke-width="1.2"/>
-    <text x="44" y="100" text-anchor="middle" class="sm">558</text>
-    <text x="44" y="366" text-anchor="middle" class="sm dim">premium</text>
-    <rect x="85" y="108" width="42" height="129.04" rx="2" fill="#3b82f6" fill-opacity="0.34" stroke="#3b82f6" stroke-width="1.2"/>
-    <text x="106" y="100" text-anchor="middle" class="sm">300</text>
-    <text x="106" y="366" text-anchor="middle" class="sm dim">losses</text>
-    <line x1="65" y1="108" x2="85" y2="108" class="thin dash" stroke="var(--dim)" stroke-width="1"/>
-    <rect x="147" y="237.04" width="42" height="25.81" rx="2" fill="#0d9488" fill-opacity="0.34" stroke="#0d9488" stroke-width="1.2"/>
-    <text x="168" y="229.04" text-anchor="middle" class="sm">60</text>
-    <text x="168" y="366" text-anchor="middle" class="sm dim">LAE</text>
-    <line x1="127" y1="237.04" x2="147" y2="237.04" class="thin dash" stroke="var(--dim)" stroke-width="1"/>
-    <rect x="209" y="262.85" width="42" height="73.15" rx="2" fill="#d97706" fill-opacity="0.34" stroke="#d97706" stroke-width="1.2"/>
-    <text x="230" y="254.85" text-anchor="middle" class="sm">170</text>
-    <text x="230" y="366" text-anchor="middle" class="sm dim">expenses</text>
-    <line x1="189" y1="262.85" x2="209" y2="262.85" class="thin dash" stroke="var(--dim)" stroke-width="1"/>
-    <line x1="251" y1="336" x2="271" y2="336" class="thin dash" stroke="var(--dim)" stroke-width="1"/>
-    <rect x="271" y="336" width="42" height="12" rx="2" fill="#059669" fill-opacity="0.6" stroke="#059669" stroke-width="1.2"/>
-    <text x="292" y="328" text-anchor="middle" class="sm bold">28</text>
-    <text x="292" y="366" text-anchor="middle" class="sm bold">profit</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="50" y="89.75" width="92" height="262.25" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="96.00" y="226.88" text-anchor="middle" class="bold" style="font-size:15.6px">premium</text>
+    <text x="96.00" y="77.75" text-anchor="middle" class="bold" style="font-size:15.6px">$558</text>
+    <rect x="174" y="211" width="92" height="141" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="186" y="270.5" width="68" height="20" fill="var(--surf)"/>
+    <text x="220.00" y="286.50" text-anchor="middle" class="bold" style="font-size:13.2px">losses</text>
+    <rect x="174" y="182.8" width="92" height="28.2" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="186" y="185.9" width="68" height="20" fill="var(--surf)"/>
+    <text x="220.00" y="201.90" text-anchor="middle" class="bold" style="font-size:13.2px">LAE</text>
+    <rect x="174" y="102.87" width="92" height="79.93" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="186" y="131.83" width="68" height="20" fill="var(--surf)"/>
+    <text x="220.00" y="147.83" text-anchor="middle" class="bold" style="font-size:13.2px">expenses</text>
+    <rect x="174" y="89.75" width="92" height="13.11" fill="var(--s1)"/>
+    <line x1="142" y1="89.75" x2="174" y2="89.75" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="276.00" y="102.31" text-anchor="start" class="bold" style="font-size:15.6px">profit</text>
+    <text x="220.00" y="77.75" text-anchor="middle" class="bold" style="font-size:15.6px">$28</text>
+    <line x1="36" y1="352" x2="324" y2="352" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Average claim severity by accident year rising from 2,380 to 2,850, with a 4.6% annual trend fitted through it</title>
+  <title>Average claim severity for accident years 2020 to 2024 as five solid columns rising from 2,380 to 2,850, their tops on a dashed 4.6% a year trend</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,49 +42,26 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="96.33" y1="94" x2="96.33" y2="344" class="grid"/>
-    <line x1="147.17" y1="94" x2="147.17" y2="344" class="grid"/>
-    <line x1="198" y1="94" x2="198" y2="344" class="grid"/>
-    <line x1="248.83" y1="94" x2="248.83" y2="344" class="grid"/>
-    <line x1="299.67" y1="94" x2="299.67" y2="344" class="grid"/>
-    <line x1="76" y1="344" x2="320" y2="344" class="grid"/>
-    <line x1="76" y1="219" x2="320" y2="219" class="grid"/>
-    <line x1="76" y1="94" x2="320" y2="94" class="grid"/>
-    <line x1="76" y1="344" x2="330" y2="344" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="76" y1="344" x2="76" y2="84" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="96.33" y1="344" x2="96.33" y2="348" class="tick"/>
-    <text x="96.33" y="360" text-anchor="middle" class="sm dim">2020</text>
-    <line x1="147.17" y1="344" x2="147.17" y2="348" class="tick"/>
-    <text x="147.17" y="360" text-anchor="middle" class="sm dim">2021</text>
-    <line x1="198" y1="344" x2="198" y2="348" class="tick"/>
-    <text x="198" y="360" text-anchor="middle" class="sm dim">2022</text>
-    <line x1="248.83" y1="344" x2="248.83" y2="348" class="tick"/>
-    <text x="248.83" y="360" text-anchor="middle" class="sm dim">2023</text>
-    <line x1="299.67" y1="344" x2="299.67" y2="348" class="tick"/>
-    <text x="299.67" y="360" text-anchor="middle" class="sm dim">2024</text>
-    <line x1="72" y1="344" x2="76" y2="344" class="tick"/>
-    <text x="68" y="347.6" text-anchor="end" class="sm dim">2,200</text>
-    <line x1="72" y1="219" x2="76" y2="219" class="tick"/>
-    <text x="68" y="222.6" text-anchor="end" class="sm dim">2,600</text>
-    <line x1="72" y1="94" x2="76" y2="94" class="tick"/>
-    <text x="68" y="97.6" text-anchor="end" class="sm dim">3,000</text>
-    <text x="320" y="376" text-anchor="end" class="sm dim">accident year</text>
-    <text x="72" y="80" text-anchor="start" class="sm dim">severity</text>
-    <rect x="79.56" y="287.75" width="33.55" height="56.25" rx="1.5" fill="#3b82f6" fill-opacity="0.6"/>
-    <rect x="130.39" y="259.62" width="33.55" height="84.38" rx="1.5" fill="#3b82f6" fill-opacity="0.6"/>
-    <rect x="181.22" y="219" width="33.55" height="125" rx="1.5" fill="#3b82f6" fill-opacity="0.6"/>
-    <rect x="232.06" y="186.19" width="33.55" height="157.81" rx="1.5" fill="#3b82f6" fill-opacity="0.6"/>
-    <rect x="282.89" y="140.88" width="33.55" height="203.12" rx="1.5" fill="#3b82f6" fill-opacity="0.6"/>
-    <polyline points="76,300.87 77.36,300 78.71,299.13 80.07,298.26 81.42,297.39 82.78,296.52 84.13,295.65 85.49,294.78 86.84,293.9 88.2,293.03 89.56,292.15 90.91,291.27 92.27,290.39 93.62,289.51 94.98,288.63 96.33,287.75 97.69,286.87 99.04,285.98 100.4,285.1 101.76,284.21 103.11,283.32 104.47,282.44 105.82,281.55 107.18,280.66 108.53,279.77 109.89,278.87 111.24,277.98 112.6,277.08 113.96,276.19 115.31,275.29 116.67,274.39 118.02,273.5 119.38,272.6 120.73,271.69 122.09,270.79 123.44,269.89 124.8,268.98 126.16,268.08 127.51,267.17 128.87,266.27 130.22,265.36 131.58,264.45 132.93,263.54 134.29,262.63 135.64,261.71 137,260.8 138.36,259.88 139.71,258.97 141.07,258.05 142.42,257.13 143.78,256.21 145.13,255.29 146.49,254.37 147.84,253.45 149.2,252.52 150.56,251.6 151.91,250.67 153.27,249.75 154.62,248.82 155.98,247.89 157.33,246.96 158.69,246.03 160.04,245.09 161.4,244.16 162.76,243.23 164.11,242.29 165.47,241.35 166.82,240.42 168.18,239.48 169.53,238.54 170.89,237.59 172.24,236.65 173.6,235.71 174.96,234.76 176.31,233.82 177.67,232.87 179.02,231.92 180.38,230.97 181.73,230.02 183.09,229.07 184.44,228.12 185.8,227.16 187.16,226.21 188.51,225.25 189.87,224.3 191.22,223.34 192.58,222.38 193.93,221.42 195.29,220.46 196.64,219.49 198,218.53 199.36,217.56 200.71,216.6 202.07,215.63 203.42,214.66 204.78,213.69 206.13,212.72 207.49,211.75 208.84,210.78 210.2,209.8 211.56,208.83 212.91,207.85 214.27,206.87 215.62,205.89 216.98,204.91 218.33,203.93 219.69,202.95 221.04,201.96 222.4,200.98 223.76,199.99 225.11,199.01 226.47,198.02 227.82,197.03 229.18,196.04 230.53,195.05 231.89,194.05 233.24,193.06 234.6,192.06 235.96,191.07 237.31,190.07 238.67,189.07 240.02,188.07 241.38,187.07 242.73,186.07 244.09,185.06 245.44,184.06 246.8,183.05 248.16,182.04 249.51,181.03 250.87,180.02 252.22,179.01 253.58,178 254.93,176.99 256.29,175.97 257.64,174.96 259,173.94 260.36,172.92 261.71,171.9 263.07,170.88 264.42,169.86 265.78,168.84 267.13,167.81 268.49,166.79 269.84,165.76 271.2,164.73 272.56,163.71 273.91,162.68 275.27,161.64 276.62,160.61 277.98,159.58 279.33,158.54 280.69,157.51 282.04,156.47 283.4,155.43 284.76,154.39 286.11,153.35 287.47,152.3 288.82,151.26 290.18,150.22 291.53,149.17 292.89,148.12 294.24,147.07 295.6,146.02 296.96,144.97 298.31,143.92 299.67,142.87 301.02,141.81 302.38,140.75 303.73,139.7 305.09,138.64 306.44,137.58 307.8,136.52 309.16,135.45 310.51,134.39 311.87,133.33 313.22,132.26 314.58,131.19 315.93,130.12 317.29,129.05 318.64,127.98 320,126.91" class="curve" stroke="#e11d48" stroke-width="2.2"/>
-    <text x="177.67" y="137.75" text-anchor="middle" class="sm bold" fill="#e11d48">4.6% a year</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="55" y="143.23" width="38" height="208.77" fill="var(--s1)"/>
+    <text x="74.00" y="372.00" text-anchor="middle" style="font-size:13.2px">2020</text>
+    <rect x="109" y="135.33" width="38" height="216.67" fill="var(--s1)"/>
+    <text x="128.00" y="372.00" text-anchor="middle" style="font-size:13.2px">2021</text>
+    <rect x="163" y="123.93" width="38" height="228.07" fill="var(--s1)"/>
+    <text x="182.00" y="372.00" text-anchor="middle" style="font-size:13.2px">2022</text>
+    <rect x="217" y="114.72" width="38" height="237.28" fill="var(--s1)"/>
+    <text x="236.00" y="372.00" text-anchor="middle" style="font-size:13.2px">2023</text>
+    <rect x="271" y="102" width="38" height="250" fill="var(--s1)"/>
+    <text x="290.00" y="372.00" text-anchor="middle" style="font-size:13.2px">2024</text>
+    <polyline points="52.4,138.91 58.88,137.81 65.36,136.71 71.84,135.6 78.32,134.48 84.8,133.36 91.28,132.23 97.76,131.1 104.24,129.96 110.72,128.81 117.2,127.66 123.68,126.5 130.16,125.34 136.64,124.17 143.12,122.99 149.6,121.81 156.08,120.62 162.56,119.42 169.04,118.22 175.52,117.01 182,115.8 188.48,114.58 194.96,113.35 201.44,112.11 207.92,110.87 214.4,109.62 220.88,108.37 227.36,107.11 233.84,105.84 240.32,104.56 246.8,103.28 253.28,101.99 259.76,100.7 266.24,99.39 272.72,98.09 279.2,96.77 285.68,95.45 292.16,94.11 298.64,92.78 305.12,91.43 311.6,90.08" class="curve" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="74.00" y="121.23" text-anchor="middle" class="bold" style="font-size:13.2px">2,380</text>
+    <text x="290.00" y="80.00" text-anchor="middle" class="bold" style="font-size:13.2px">2,850</text>
+    <text x="182.00" y="79.93" text-anchor="middle" class="bold" style="font-size:14.4px">+4.6% a year</text>
+    <line x1="44" y1="352" x2="320" y2="352" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

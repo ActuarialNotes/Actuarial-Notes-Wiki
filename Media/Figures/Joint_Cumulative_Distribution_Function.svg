@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Contours of a joint density with the quadrant below and to the left of the point (x, y) shaded</title>
+  <title>A square plane with the rectangle below and to the left of the point (x, y) solid: that corner's probability is F(x, y)</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,27 +42,19 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="78" y="92" width="240" height="240" rx="4" fill="var(--soft)" stroke="var(--edge)" stroke-width="1"/>
-    <ellipse cx="198.0" cy="212.0" rx="34" ry="22" transform="rotate(-30 198.0 212.0)" fill="none" stroke="var(--axis)" stroke-width="1"/>
-    <ellipse cx="198.0" cy="212.0" rx="61" ry="40" transform="rotate(-30 198.0 212.0)" fill="none" stroke="var(--axis)" stroke-width="1"/>
-    <ellipse cx="198.0" cy="212.0" rx="88" ry="57" transform="rotate(-30 198.0 212.0)" fill="none" stroke="var(--axis)" stroke-width="1"/>
-    <rect x="78" y="188" width="148.8" height="144" fill="#3b82f6" fill-opacity="0.3"/>
-    <line x1="226.8" y1="92" x2="226.8" y2="332" class="thin dash" stroke="#3b82f6" stroke-width="1.4"/>
-    <line x1="78" y1="188" x2="318" y2="188" class="thin dash" stroke="#3b82f6" stroke-width="1.4"/>
-    <circle cx="226.8" cy="188" r="4.5" fill="#3b82f6"/>
-    <line x1="78" y1="332" x2="334" y2="332" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="78" y1="332" x2="78" y2="80" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <text x="226.8" y="350" text-anchor="middle" class="sm dim">x</text>
-    <text x="68" y="192" text-anchor="end" class="sm dim">y</text>
-    <text x="122" y="316" text-anchor="middle" class="bold">F(x, y)</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="60" y="96" width="250" height="250" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="60" y="191" width="155" height="155" fill="var(--s1)"/>
+    <circle cx="215" cy="191" r="7" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <text x="137.50" y="274.50" text-anchor="middle" class="bold" style="font-size:19.2px;fill:var(--surf)"><tspan font-size="19.2">F(x, y)</tspan></text>
+    <line x1="215" y1="346" x2="215" y2="352" stroke="var(--s1)" stroke-width="2"/>
+    <text x="215.00" y="368.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">x</tspan></text>
+    <line x1="54" y1="191" x2="60" y2="191" stroke="var(--s1)" stroke-width="2"/>
+    <text x="48.00" y="196.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">y</tspan></text>
   </g>
 </svg>

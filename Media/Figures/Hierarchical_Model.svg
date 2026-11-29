@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A tree from one population node through five territory nodes to three observations each, its levels marked β₀, bᵢ and εᵢⱼ</title>
+  <title>A tree in three levels: one solid population box, five territory boxes beneath it, and three observations under each, one path from the top to an observation drawn heavy</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,55 +42,55 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="196" y1="125" x2="76" y2="210" class="thin" stroke="var(--axis)" stroke-width="1.3"/>
-    <line x1="76" y1="234" x2="59" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="76" y1="234" x2="76" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="76" y1="234" x2="93" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="196" y1="125" x2="136" y2="210" class="thin" stroke="var(--axis)" stroke-width="1.3"/>
-    <line x1="136" y1="234" x2="119" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="136" y1="234" x2="136" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="136" y1="234" x2="153" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="196" y1="125" x2="196" y2="210" class="thin" stroke="var(--axis)" stroke-width="1.3"/>
-    <line x1="196" y1="234" x2="179" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="196" y1="234" x2="196" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="196" y1="234" x2="213" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="196" y1="125" x2="256" y2="210" class="thin" stroke="var(--axis)" stroke-width="1.3"/>
-    <line x1="256" y1="234" x2="239" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="256" y1="234" x2="256" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="256" y1="234" x2="273" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="196" y1="125" x2="316" y2="210" class="thin" stroke="var(--axis)" stroke-width="1.3"/>
-    <line x1="316" y1="234" x2="299" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="316" y1="234" x2="316" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <line x1="316" y1="234" x2="333" y2="327" class="thin" stroke="var(--axis)" stroke-width="1.1"/>
-    <circle cx="196" cy="110" r="15" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.6"/>
-    <circle cx="76" cy="222" r="12" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6" stroke-width="1.5"/>
-    <circle cx="59" cy="334" r="6.5" fill="#3b82f6" fill-opacity="0.55"/>
-    <circle cx="76" cy="334" r="6.5" fill="#3b82f6" fill-opacity="0.55"/>
-    <circle cx="93" cy="334" r="6.5" fill="#3b82f6" fill-opacity="0.55"/>
-    <circle cx="136" cy="222" r="12" fill="#d97706" fill-opacity="0.25" stroke="#d97706" stroke-width="1.5"/>
-    <circle cx="119" cy="334" r="6.5" fill="#d97706" fill-opacity="0.55"/>
-    <circle cx="136" cy="334" r="6.5" fill="#d97706" fill-opacity="0.55"/>
-    <circle cx="153" cy="334" r="6.5" fill="#d97706" fill-opacity="0.55"/>
-    <circle cx="196" cy="222" r="12" fill="#059669" fill-opacity="0.25" stroke="#059669" stroke-width="1.5"/>
-    <circle cx="179" cy="334" r="6.5" fill="#059669" fill-opacity="0.55"/>
-    <circle cx="196" cy="334" r="6.5" fill="#059669" fill-opacity="0.55"/>
-    <circle cx="213" cy="334" r="6.5" fill="#059669" fill-opacity="0.55"/>
-    <circle cx="256" cy="222" r="12" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
-    <circle cx="239" cy="334" r="6.5" fill="#7c3aed" fill-opacity="0.55"/>
-    <circle cx="256" cy="334" r="6.5" fill="#7c3aed" fill-opacity="0.55"/>
-    <circle cx="273" cy="334" r="6.5" fill="#7c3aed" fill-opacity="0.55"/>
-    <circle cx="316" cy="222" r="12" fill="#e11d48" fill-opacity="0.25" stroke="#e11d48" stroke-width="1.5"/>
-    <circle cx="299" cy="334" r="6.5" fill="#e11d48" fill-opacity="0.55"/>
-    <circle cx="316" cy="334" r="6.5" fill="#e11d48" fill-opacity="0.55"/>
-    <circle cx="333" cy="334" r="6.5" fill="#e11d48" fill-opacity="0.55"/>
-    <text x="24" y="115" text-anchor="start" class="bold">β₀</text>
-    <text x="24" y="227" text-anchor="start" class="bold">bᵢ</text>
-    <text x="24" y="339" text-anchor="start" class="bold">εᵢⱼ</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="202" y1="126" x2="104" y2="215" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="104" y1="241" x2="88" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="104" y1="241" x2="104" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="104" y1="241" x2="120" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="202" y1="126" x2="156" y2="215" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="156" y1="241" x2="140" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="156" y1="241" x2="156" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="156" y1="241" x2="172" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="202" y1="126" x2="208" y2="215" stroke="var(--s1)" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="208" y1="241" x2="192" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="208" y1="241" x2="208" y2="328" stroke="var(--s1)" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="208" y1="241" x2="224" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="202" y1="126" x2="260" y2="215" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="260" y1="241" x2="244" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="260" y1="241" x2="260" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="260" y1="241" x2="276" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="202" y1="126" x2="312" y2="215" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="312" y1="241" x2="296" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="312" y1="241" x2="312" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="312" y1="241" x2="328" y2="328" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <rect x="186" y="98" width="32" height="28" rx="3" fill="var(--s1)"/>
+    <rect x="91" y="215" width="26" height="26" rx="3" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="88" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="104" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="120" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="143" y="215" width="26" height="26" rx="3" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="140" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="156" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="172" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="195" y="215" width="26" height="26" rx="3" fill="var(--s1)"/>
+    <circle cx="192" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="208" cy="336" r="6.5" fill="var(--s1)"/>
+    <circle cx="224" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="247" y="215" width="26" height="26" rx="3" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="244" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="260" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="276" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="299" y="215" width="26" height="26" rx="3" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="296" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="312" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="328" cy="336" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="34.00" y="118.00" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">β</tspan><tspan font-size="13.0" dy="4.68">0</tspan><tspan dy="-4.68"></tspan></text>
+    <text x="34.00" y="234.00" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">u</tspan><tspan font-size="13.0" dy="4.68">i</tspan><tspan dy="-4.68"></tspan></text>
+    <text x="34.00" y="342.00" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">ε</tspan><tspan font-size="13.0" dy="4.68">ti</tspan><tspan dy="-4.68"></tspan></text>
   </g>
 </svg>

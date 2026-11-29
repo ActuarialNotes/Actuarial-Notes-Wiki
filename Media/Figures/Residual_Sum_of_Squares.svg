@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Each residual drawn as a literal square hung off the fitted line, so the total shaded area is the residual sum of squares</title>
+  <title>Three residuals of 20, −10 and 10 off the fitted line, each drawn as a solid square on its residual, of areas 400, 100 and 100; together they are the RSS, 600</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,29 +42,29 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="50" y1="348" x2="336" y2="348" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="50" y1="348" x2="50" y2="86" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <text x="326" y="380" text-anchor="end" class="sm dim">x</text>
-    <text x="46" y="82" text-anchor="start" class="sm dim">y</text>
-    <polyline points="50,282.97 51.53,282.2 53.07,281.43 54.6,280.66 56.13,279.9 57.67,279.13 59.2,278.36 60.73,277.59 62.27,276.83 63.8,276.06 65.33,275.29 66.87,274.52 68.4,273.75 69.93,272.99 71.47,272.22 73,271.45 74.53,270.68 76.07,269.92 77.6,269.15 79.13,268.38 80.67,267.61 82.2,266.85 83.73,266.08 85.27,265.31 86.8,264.54 88.33,263.77 89.87,263.01 91.4,262.24 92.93,261.47 94.47,260.7 96,259.94 97.53,259.17 99.07,258.4 100.6,257.63 102.13,256.86 103.67,256.1 105.2,255.33 106.73,254.56 108.27,253.79 109.8,253.03 111.33,252.26 112.87,251.49 114.4,250.72 115.93,249.95 117.47,249.19 119,248.42 120.53,247.65 122.07,246.88 123.6,246.12 125.13,245.35 126.67,244.58 128.2,243.81 129.73,243.05 131.27,242.28 132.8,241.51 134.33,240.74 135.87,239.97 137.4,239.21 138.93,238.44 140.47,237.67 142,236.9 143.53,236.14 145.07,235.37 146.6,234.6 148.13,233.83 149.67,233.06 151.2,232.3 152.73,231.53 154.27,230.76 155.8,229.99 157.33,229.23 158.87,228.46 160.4,227.69 161.93,226.92 163.47,226.15 165,225.39 166.53,224.62 168.07,223.85 169.6,223.08 171.13,222.32 172.67,221.55 174.2,220.78 175.73,220.01 177.27,219.25 178.8,218.48 180.33,217.71 181.87,216.94 183.4,216.17 184.93,215.41 186.47,214.64 188,213.87 189.53,213.1 191.07,212.34 192.6,211.57 194.13,210.8 195.67,210.03 197.2,209.26 198.73,208.5 200.27,207.73 201.8,206.96 203.33,206.19 204.87,205.43 206.4,204.66 207.93,203.89 209.47,203.12 211,202.35 212.53,201.59 214.07,200.82 215.6,200.05 217.13,199.28 218.67,198.52 220.2,197.75 221.73,196.98 223.27,196.21 224.8,195.45 226.33,194.68 227.87,193.91 229.4,193.14 230.93,192.37 232.47,191.61 234,190.84 235.53,190.07 237.07,189.3 238.6,188.54 240.13,187.77 241.67,187 243.2,186.23 244.73,185.46 246.27,184.7 247.8,183.93 249.33,183.16 250.87,182.39 252.4,181.63 253.93,180.86 255.47,180.09 257,179.32 258.53,178.55 260.07,177.79 261.6,177.02 263.13,176.25 264.67,175.48 266.2,174.72 267.73,173.95 269.27,173.18 270.8,172.41 272.33,171.65 273.87,170.88 275.4,170.11 276.93,169.34 278.47,168.57 280,167.81 281.53,167.04 283.07,166.27 284.6,165.5 286.13,164.74 287.67,163.97 289.2,163.2 290.73,162.43 292.27,161.66 293.8,160.9 295.33,160.13 296.87,159.36 298.4,158.59 299.93,157.83 301.47,157.06 303,156.29 304.53,155.52 306.07,154.75 307.6,153.99 309.13,153.22 310.67,152.45 312.2,151.68 313.73,150.92 315.27,150.15 316.8,149.38 318.33,148.61 319.87,147.85 321.4,147.08 322.93,146.31 324.47,145.54 326,144.77" class="curve" stroke="#3b82f6" stroke-width="2.2"/>
-    <rect x="88.64" y="226.06" width="37.56" height="37.56" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.1"/>
-    <circle cx="88.64" cy="226.06" r="3.4" fill="#3b82f6"/>
-    <rect x="114.42" y="238.75" width="23.9" height="23.9" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.1"/>
-    <circle cx="138.32" cy="262.65" r="3.4" fill="#3b82f6"/>
-    <rect x="188" y="185.42" width="28.45" height="28.45" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.1"/>
-    <circle cx="188" cy="185.42" r="3.4" fill="#3b82f6"/>
-    <rect x="200.61" y="189" width="37.07" height="37.07" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.1"/>
-    <circle cx="237.68" cy="226.06" r="3.4" fill="#3b82f6"/>
-    <rect x="281.84" y="136.65" width="30.24" height="30.24" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.1"/>
-    <circle cx="281.84" cy="136.65" r="3.4" fill="#3b82f6"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="32" y1="252" x2="328" y2="252" stroke="var(--s1)" stroke-width="2.5"/>
+    <text x="328.00" y="278.00" text-anchor="end" class="bold" style="font-size:15.6px">ŷ</text>
+    <rect x="78" y="168" width="84" height="84" fill="var(--s1)"/>
+    <line x1="78" y1="252" x2="78" y2="168" stroke="var(--s1)" stroke-width="2.5"/>
+    <circle cx="78" cy="168" r="5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="120.00" y="156.00" text-anchor="middle" class="bold" style="font-size:14.4px">400</text>
+    <text x="70.00" y="215.00" text-anchor="end" style="font-size:13.2px"><tspan font-size="13.2">+20</tspan></text>
+    <rect x="178" y="252" width="42" height="42" fill="var(--s1)"/>
+    <line x1="178" y1="252" x2="178" y2="294" stroke="var(--s1)" stroke-width="2.5"/>
+    <circle cx="178" cy="294" r="5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="199.00" y="318.00" text-anchor="middle" class="bold" style="font-size:14.4px">100</text>
+    <text x="170.00" y="278.00" text-anchor="end" style="font-size:13.2px"><tspan font-size="13.2">−10</tspan></text>
+    <rect x="266" y="210" width="42" height="42" fill="var(--s1)"/>
+    <line x1="266" y1="252" x2="266" y2="210" stroke="var(--s1)" stroke-width="2.5"/>
+    <circle cx="266" cy="210" r="5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="287.00" y="198.00" text-anchor="middle" class="bold" style="font-size:14.4px">100</text>
+    <text x="258.00" y="236.00" text-anchor="end" style="font-size:13.2px"><tspan font-size="13.2">+10</tspan></text>
+    <text x="180.00" y="112.00" text-anchor="middle" class="bold" style="font-size:18.0px">RSS = 600</text>
   </g>
 </svg>

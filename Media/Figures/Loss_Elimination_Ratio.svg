@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The loss elimination ratio rising and flattening as the deductible grows: 34% at a $500 deductible, only 57% at $1,000</title>
+  <title>Eight losses from an exponential of mean 1,200 as bars, smallest at the top, each cut at a 500 deductible: the first 500 of each hatched, three small ones hatched whole; the hatched share of all the loss is 34%</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,55 +42,47 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
+    <pattern id="hvars1454512" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="68" y1="98" x2="68" y2="350" class="grid"/>
-    <line x1="110" y1="98" x2="110" y2="350" class="grid"/>
-    <line x1="152" y1="98" x2="152" y2="350" class="grid"/>
-    <line x1="194" y1="98" x2="194" y2="350" class="grid"/>
-    <line x1="236" y1="98" x2="236" y2="350" class="grid"/>
-    <line x1="278" y1="98" x2="278" y2="350" class="grid"/>
-    <line x1="320" y1="98" x2="320" y2="350" class="grid"/>
-    <line x1="68" y1="350" x2="320" y2="350" class="grid"/>
-    <line x1="68" y1="230" x2="320" y2="230" class="grid"/>
-    <line x1="68" y1="110" x2="320" y2="110" class="grid"/>
-    <line x1="68" y1="350" x2="330" y2="350" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="68" y1="350" x2="68" y2="88" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="68" y1="350" x2="68" y2="354" class="tick"/>
-    <text x="68" y="366" text-anchor="middle" class="sm dim">0</text>
-    <line x1="110" y1="350" x2="110" y2="354" class="tick"/>
-    <text x="110" y="366" text-anchor="middle" class="sm dim">500</text>
-    <line x1="152" y1="350" x2="152" y2="354" class="tick"/>
-    <text x="152" y="366" text-anchor="middle" class="sm dim">1,000</text>
-    <line x1="194" y1="350" x2="194" y2="354" class="tick"/>
-    <text x="194" y="366" text-anchor="middle" class="sm dim">1,500</text>
-    <line x1="236" y1="350" x2="236" y2="354" class="tick"/>
-    <text x="236" y="366" text-anchor="middle" class="sm dim">2,000</text>
-    <line x1="278" y1="350" x2="278" y2="354" class="tick"/>
-    <text x="278" y="366" text-anchor="middle" class="sm dim">2,500</text>
-    <line x1="320" y1="350" x2="320" y2="354" class="tick"/>
-    <text x="320" y="366" text-anchor="middle" class="sm dim">3,000</text>
-    <line x1="64" y1="350" x2="68" y2="350" class="tick"/>
-    <text x="60" y="353.6" text-anchor="end" class="sm dim">0%</text>
-    <line x1="64" y1="230" x2="68" y2="230" class="tick"/>
-    <text x="60" y="233.6" text-anchor="end" class="sm dim">50%</text>
-    <line x1="64" y1="110" x2="68" y2="110" class="tick"/>
-    <text x="60" y="113.6" text-anchor="end" class="sm dim">100%</text>
-    <text x="320" y="382" text-anchor="end" class="sm dim">deductible</text>
-    <text x="64" y="84" text-anchor="start" class="sm dim">LER</text>
-    <polyline points="68,350 69.4,346.69 70.8,343.43 72.2,340.21 73.6,337.03 75,333.9 76.4,330.81 77.8,327.77 79.2,324.76 80.6,321.8 82,318.88 83.4,316 84.8,313.16 86.2,310.35 87.6,307.59 89,304.86 90.4,302.18 91.8,299.53 93.2,296.91 94.6,294.33 96,291.79 97.4,289.28 98.8,286.81 100.2,284.37 101.6,281.97 103,279.6 104.4,277.26 105.8,274.95 107.2,272.67 108.6,270.43 110,268.22 111.4,266.04 112.8,263.88 114.2,261.76 115.6,259.67 117,257.6 118.4,255.57 119.8,253.56 121.2,251.58 122.6,249.63 124,247.7 125.4,245.8 126.8,243.93 128.2,242.08 129.6,240.26 131,238.46 132.4,236.69 133.8,234.94 135.2,233.22 136.6,231.52 138,229.84 139.4,228.19 140.8,226.56 142.2,224.95 143.6,223.37 145,221.8 146.4,220.26 147.8,218.74 149.2,217.24 150.6,215.76 152,214.3 153.4,212.86 154.8,211.45 156.2,210.05 157.6,208.67 159,207.31 160.4,205.96 161.8,204.64 163.2,203.33 164.6,202.05 166,200.78 167.4,199.53 168.8,198.29 170.2,197.07 171.6,195.87 173,194.69 174.4,193.52 175.8,192.37 177.2,191.23 178.6,190.11 180,189.01 181.4,187.92 182.8,186.84 184.2,185.78 185.6,184.74 187,183.71 188.4,182.69 189.8,181.69 191.2,180.7 192.6,179.72 194,178.76 195.4,177.81 196.8,176.88 198.2,175.95 199.6,175.05 201,174.15 202.4,173.26 203.8,172.39 205.2,171.53 206.6,170.68 208,169.84 209.4,169.02 210.8,168.21 212.2,167.4 213.6,166.61 215,165.83 216.4,165.06 217.8,164.3 219.2,163.55 220.6,162.81 222,162.08 223.4,161.37 224.8,160.66 226.2,159.96 227.6,159.27 229,158.59 230.4,157.92 231.8,157.26 233.2,156.61 234.6,155.96 236,155.33 237.4,154.7 238.8,154.09 240.2,153.48 241.6,152.88 243,152.29 244.4,151.71 245.8,151.13 247.2,150.56 248.6,150 250,149.45 251.4,148.91 252.8,148.37 254.2,147.84 255.6,147.32 257,146.81 258.4,146.3 259.8,145.8 261.2,145.3 262.6,144.82 264,144.34 265.4,143.86 266.8,143.4 268.2,142.93 269.6,142.48 271,142.03 272.4,141.59 273.8,141.15 275.2,140.73 276.6,140.3 278,139.88 279.4,139.47 280.8,139.06 282.2,138.66 283.6,138.27 285,137.88 286.4,137.49 287.8,137.11 289.2,136.74 290.6,136.37 292,136.01 293.4,135.65 294.8,135.3 296.2,134.95 297.6,134.6 299,134.26 300.4,133.93 301.8,133.6 303.2,133.27 304.6,132.95 306,132.64 307.4,132.32 308.8,132.02 310.2,131.71 311.6,131.41 313,131.12 314.4,130.83 315.8,130.54 317.2,130.26 318.6,129.98 320,129.7" class="curve" stroke="#3b82f6" stroke-width="2.4"/>
-    <line x1="110" y1="350" x2="110" y2="268.22" class="thin dash" stroke="#e11d48" stroke-width="1.3"/>
-    <circle cx="110" cy="268.22" r="4" fill="#e11d48"/>
-    <text x="102" y="262.22" text-anchor="end" class="sm bold">34%</text>
-    <line x1="152" y1="350" x2="152" y2="214.3" class="thin dash" stroke="#d97706" stroke-width="1.3"/>
-    <circle cx="152" cy="214.3" r="4" fill="#d97706"/>
-    <text x="144" y="208.3" text-anchor="end" class="sm bold">57%</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="34" y="112" width="6.01" height="22" fill="url(#hvars1454512)"/>
+    <rect x="34" y="112" width="6.01" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="34" y="143" width="19.52" height="22" fill="url(#hvars1454512)"/>
+    <rect x="34" y="143" width="19.52" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="34" y="174" width="35.13" height="22" fill="url(#hvars1454512)"/>
+    <rect x="34" y="174" width="35.13" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="34" y="205" width="39.04" height="22" fill="url(#hvars1454512)"/>
+    <rect x="34" y="205" width="39.04" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="73.04" y="205" width="14.83" height="22" fill="var(--s1)"/>
+    <rect x="34" y="236" width="39.04" height="22" fill="url(#hvars1454512)"/>
+    <rect x="34" y="236" width="39.04" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="73.04" y="236" width="38.65" height="22" fill="var(--s1)"/>
+    <rect x="34" y="267" width="39.04" height="22" fill="url(#hvars1454512)"/>
+    <rect x="34" y="267" width="39.04" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="73.04" y="267" width="69.88" height="22" fill="var(--s1)"/>
+    <rect x="34" y="298" width="39.04" height="22" fill="url(#hvars1454512)"/>
+    <rect x="34" y="298" width="39.04" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="73.04" y="298" width="117.89" height="22" fill="var(--s1)"/>
+    <rect x="34" y="329" width="39.04" height="22" fill="url(#hvars1454512)"/>
+    <rect x="34" y="329" width="39.04" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="73.04" y="329" width="252.96" height="22" fill="var(--s1)"/>
+    <line x1="73.04" y1="100" x2="73.04" y2="357" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="73.04" y="93.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">d</tspan></text>
+    <text x="91.04" y="93.00" text-anchor="start" class="bold" style="font-size:15.6px">34% eliminated</text>
+    <line x1="34" y1="369" x2="326" y2="369" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="34" y1="369" x2="34" y2="375" stroke="var(--s1)" stroke-width="2"/>
+    <text x="34.00" y="390.00" text-anchor="middle" style="font-size:14.4px">0</text>
+    <line x1="73.04" y1="369" x2="73.04" y2="375" stroke="var(--s1)" stroke-width="2"/>
+    <text x="73.04" y="390.00" text-anchor="middle" style="font-size:14.4px">500</text>
+    <line x1="190.15" y1="369" x2="190.15" y2="375" stroke="var(--s1)" stroke-width="2"/>
+    <text x="190.15" y="390.00" text-anchor="middle" style="font-size:14.4px">2,000</text>
+    <line x1="326" y1="369" x2="326" y2="375" stroke="var(--s1)" stroke-width="2"/>
+    <text x="326.00" y="390.00" text-anchor="middle" style="font-size:14.4px">3,740</text>
   </g>
 </svg>

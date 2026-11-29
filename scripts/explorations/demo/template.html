@@ -1,0 +1,156 @@
+<title>Exam P Figures</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: a contact sheet of figures in syllabus order, one outlined card each, a pinned bar of controls. */
+:root {
+  --ground: #ffffff; --ink: #000000; --line: #c7c7c7; --quiet: #424242; --scrim: rgba(255,255,255,.92);
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #000000; --ink: #ffffff; --line: #424242; --quiet: #c7c7c7; --scrim: rgba(0,0,0,.92); color-scheme: dark } }
+:root[data-theme="dark"] { --ground: #000000; --ink: #ffffff; --line: #424242; --quiet: #c7c7c7; --scrim: rgba(0,0,0,.92); color-scheme: dark }
+
+body { background: var(--ground); color: var(--ink); font: 15px/1.5 var(--text); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 700 clamp(30px, 5vw, 44px)/1.05 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.lead { max-width: 62ch; margin: 10px 0 0; font-size: 16px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--ground);
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 14px 0; margin-top: 20px; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+.seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { font: 600 14px var(--text); color: var(--ink); background: none; border: 0; border-radius: 999px; height: 34px; padding: 0 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.jump a { font: 600 13px var(--text); color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.jump a:hover { border-color: var(--ink); }
+button:focus-visible, a:focus-visible, .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+section { margin-top: 36px; scroll-margin-top: 90px; }
+h2 { font: 700 22px/1.2 var(--display); margin: 0 0 14px; display: flex; gap: 10px; align-items: baseline; }
+h2 small { font: 500 14px var(--text); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 8px; text-align: left; background: none; color: var(--ink);
+  border: 0; border-radius: 18px; padding: 0 0 6px; cursor: pointer; font: inherit; min-width: 0; }
+.card:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+.pics { display: grid; gap: 6px; grid-template-columns: 1fr; }
+.both .pics { grid-template-columns: 1fr 1fr; }
+.pics img { width: 100%; height: auto; display: block; aspect-ratio: 360 / 366; }
+.name { font: 600 15px/1.3 var(--text); padding: 0 4px; }
+.alt { font-size: 13px; line-height: 1.45; padding: 0 4px; }
+.todo { font: 600 12px var(--text); border: 1px dashed var(--ink); border-radius: 999px; padding: 2px 8px; align-self: flex-start; margin-left: 4px; }
+.both .grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.tag { font: 600 11px var(--text); letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+dialog { border: 1.5px solid var(--ink); border-radius: 22px; background: var(--ground); color: var(--ink); padding: 0;
+  width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 24px); }
+dialog::backdrop { background: var(--scrim); }
+.dhead { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.dhead h3 { flex: 1; margin: 0; font: 700 20px/1.2 var(--display); min-width: 0; }
+.round { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--ink); background: none; color: var(--ink); font: 600 20px var(--text); cursor: pointer; }
+.dbody { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 16px; overflow: auto; }
+.dbody figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dbody img { width: 100%; height: auto; }
+.dbody figcaption { font-size: 14px; }
+@media (max-width: 640px) { .dbody { grid-template-columns: 1fr; } .both .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } }
+</style>
+
+<div class="wrap">
+  <h1>Exam P figures</h1>
+  <p class="lead">Every Exam P concept figure, redrawn in black and white with a few simple shapes. Solid is the thing the concept is about, an outline is context, and hatching is what is negative or taken away. Select a figure to compare it with the one it replaces.</p>
+
+  <div class="bar" role="toolbar" aria-label="View">
+    <div class="seg" aria-label="Which figures">
+      <button type="button" data-view="new" aria-pressed="true">New</button>
+      <button type="button" data-view="both" aria-pressed="false">Side by side</button>
+      <button type="button" data-view="old" aria-pressed="false">Current</button>
+    </div>
+    <div class="seg" aria-label="Figure theme">
+      <button type="button" data-fig="page" aria-pressed="true">Page theme</button>
+      <button type="button" data-fig="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-fig="light" aria-pressed="false">Light</button>
+    </div>
+    <nav class="jump" id="jump" aria-label="Sections"></nav>
+  </div>
+
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+  <div class="dhead">
+    <button type="button" class="round" id="prev" aria-label="Previous figure">‹</button>
+    <h3 id="dtitle"></h3>
+    <button type="button" class="round" id="next" aria-label="Next figure">›</button>
+    <button type="button" class="round" id="close" aria-label="Close">✕</button>
+  </div>
+  <div class="dbody">
+    <figure><img id="dnew" alt=""><figcaption><strong>New.</strong> <span id="dnewalt"></span></figcaption></figure>
+    <figure><img id="dold" alt=""><figcaption><strong>Current.</strong> <span id="doldalt"></span></figcaption></figure>
+  </div>
+</dialog>
+
+<script>
+const ITEMS = /*DATA*/[];
+let view = 'new', figTheme = 'page', open = -1;
+try { view = localStorage.getItem('pfig-view') || 'new'; figTheme = localStorage.getItem('pfig-theme') || 'page'; } catch (e) {}
+
+function resolved() {
+  if (figTheme !== 'page') return figTheme;
+  const t = document.documentElement.getAttribute('data-theme');
+  if (t === 'dark' || t === 'light') return t;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+const src = (dir, it) => `${dir}/${it.file}.svg#${resolved()}`;
+
+function render() {
+  const main = document.getElementById('main'), jump = document.getElementById('jump');
+  main.innerHTML = ''; jump.innerHTML = '';
+  document.body.classList.toggle('both', view === 'both');
+  const sections = [...new Set(ITEMS.map(i => i.section))];
+  sections.forEach((name, si) => {
+    const id = 's' + si, list = ITEMS.filter(i => i.section === name);
+    const a = document.createElement('a'); a.href = '#' + id; a.textContent = name; jump.append(a);
+    const sec = document.createElement('section'); sec.id = id;
+    sec.innerHTML = `<h2>${name} <small>${list.length}</small></h2><div class="grid"></div>`;
+    const grid = sec.querySelector('.grid');
+    list.forEach(it => {
+      const idx = ITEMS.indexOf(it);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'card';
+      const showNew = view !== 'old' && it.ready, showOld = view === 'old' || view === 'both' || !it.ready;
+      let pics = '';
+      if (view === 'both') pics = `<div><img loading="lazy" src="${it.ready ? src('new', it) : ''}" alt="${it.ready ? it.alt : ''}"${it.ready ? '' : ' hidden'}><p class="tag">New</p></div><div><img loading="lazy" src="${src('old', it)}" alt="${it.oldAlt}"><p class="tag">Current</p></div>`;
+      else pics = `<img loading="lazy" src="${showNew ? src('new', it) : src('old', it)}" alt="${showNew ? it.alt : it.oldAlt}">`;
+      b.innerHTML = `<div class="pics">${pics}</div><div class="name">${it.name}</div>${it.ready ? '' : '<span class="todo">Not redrawn yet</span>'}<div class="alt">${view === 'old' ? it.oldAlt : it.alt}</div>`;
+      b.addEventListener('click', () => show(idx));
+      grid.append(b);
+    });
+    main.append(sec);
+  });
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+  document.querySelectorAll('[data-fig]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fig === figTheme));
+}
+
+const dlg = document.getElementById('dlg');
+function show(i) {
+  open = (i + ITEMS.length) % ITEMS.length; const it = ITEMS[open];
+  document.getElementById('dtitle').textContent = it.name;
+  const n = document.getElementById('dnew');
+  n.hidden = !it.ready; if (it.ready) { n.src = src('new', it); n.alt = it.alt; }
+  document.getElementById('dnewalt').textContent = it.ready ? it.alt : 'Not redrawn yet.';
+  const o = document.getElementById('dold'); o.src = src('old', it); o.alt = it.oldAlt;
+  document.getElementById('doldalt').textContent = it.oldAlt;
+  if (!dlg.open) dlg.showModal();
+}
+document.getElementById('prev').onclick = () => show(open - 1);
+document.getElementById('next').onclick = () => show(open + 1);
+document.getElementById('close').onclick = () => dlg.close();
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(open - 1); if (e.key === 'ArrowRight') show(open + 1); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { view = b.dataset.view; try { localStorage.setItem('pfig-view', view) } catch (e) {} render(); });
+document.querySelectorAll('[data-fig]').forEach(b => b.onclick = () => { figTheme = b.dataset.fig; try { localStorage.setItem('pfig-theme', figTheme) } catch (e) {} render(); if (dlg.open) show(open); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+render();
+</script>

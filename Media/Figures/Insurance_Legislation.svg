@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Four documents stacked by force: a statute and a regulation above a dashed line under the scales of law, a guideline and a bulletin below it under the regulator's expectation</title>
+  <title>Four documents stacked from hardest to easiest to change: a statute and a regulation solid above a dashed line marking law, a guideline and a bulletin in outline below it, expectations but not law</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,62 +42,34 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvardim" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--dim)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="30" y="80" width="300" height="142" rx="10" fill="#3b82f6" fill-opacity="0.07"/>
-    <rect x="30" y="234" width="300" height="146" rx="10" fill="#d97706" fill-opacity="0.07"/>
-    <line x1="30" y1="228" x2="330" y2="228" class="thin dash" stroke="#e11d48" stroke-width="1.6"/>
-    <polygon points="73.28,94 100.32,94 110.72,104.4 110.72,146 73.28,146" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M100.32,94 V104.4 H110.72" fill="none" stroke="#3b82f6" stroke-width="1.2"/>
-    <line x1="80.56" y1="114.8" x2="102.4" y2="114.8" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="80.56" y1="123.64" x2="102.4" y2="123.64" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="80.56" y1="132.48" x2="95.12" y2="132.48" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/>
-    <text x="126" y="124" text-anchor="start" class="sm bold">statute</text>
-    <polygon points="76.16,170 99.04,170 107.84,178.8 107.84,214 76.16,214" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M99.04,170 V178.8 H107.84" fill="none" stroke="#0d9488" stroke-width="1.2"/>
-    <line x1="82.32" y1="187.6" x2="100.8" y2="187.6" stroke="#0d9488" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="82.32" y1="195.08" x2="100.8" y2="195.08" stroke="#0d9488" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="82.32" y1="202.56" x2="94.64" y2="202.56" stroke="#0d9488" stroke-width="1.4" stroke-linecap="round"/>
-    <text x="126" y="196" text-anchor="start" class="sm bold">regulation</text>
-    <line x1="92" y1="150" x2="92" y2="165" class="thin" stroke="var(--dim)" stroke-width="1.3" marker-end="url(#ahvardim)"/>
-    <polygon points="77.6,252 98.4,252 106.4,260 106.4,292 77.6,292" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M98.4,252 V260 H106.4" fill="none" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="83.2" y1="268" x2="100" y2="268" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="83.2" y1="274.8" x2="100" y2="274.8" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="83.2" y1="281.6" x2="94.4" y2="281.6" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
-    <text x="126" y="276" text-anchor="start" class="sm bold">guideline</text>
-    <line x1="92" y1="218" x2="92" y2="247" class="thin" stroke="var(--dim)" stroke-width="1.3" marker-end="url(#ahvardim)"/>
-    <polygon points="79.04,322 97.76,322 104.96,329.2 104.96,358 79.04,358" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M97.76,322 V329.2 H104.96" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
-    <line x1="84.08" y1="336.4" x2="99.2" y2="336.4" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="84.08" y1="342.52" x2="99.2" y2="342.52" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="84.08" y1="348.64" x2="94.16" y2="348.64" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
-    <text x="126" y="344" text-anchor="start" class="sm bold">bulletin</text>
-    <line x1="92" y1="296" x2="92" y2="317" class="thin" stroke="var(--dim)" stroke-width="1.3" marker-end="url(#ahvardim)"/>
-    <line x1="272" y1="124.28" x2="272" y2="178.4" stroke="#3b82f6" stroke-width="1.8"/>
-    <rect x="257.48" y="178.4" width="29.04" height="6.6" rx="2" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <line x1="241.64" y1="132.2" x2="302.36" y2="132.2" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"/>
-    <circle cx="272" cy="122.96" r="3.3" fill="#3b82f6"/>
-    <line x1="241.64" y1="132.2" x2="231.08" y2="152" stroke="#3b82f6" stroke-width="1"/>
-    <line x1="241.64" y1="132.2" x2="252.2" y2="152" stroke="#3b82f6" stroke-width="1"/>
-    <path d="M228.44,152 Q241.64,161.24 254.84,152 Z" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <line x1="302.36" y1="132.2" x2="291.8" y2="152" stroke="#3b82f6" stroke-width="1"/>
-    <line x1="302.36" y1="132.2" x2="312.92" y2="152" stroke="#3b82f6" stroke-width="1"/>
-    <path d="M289.16,152 Q302.36,161.24 315.56,152 Z" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="272" y="206" text-anchor="middle" class="bold">law</text>
-    <polygon points="243,286.4 272,269 301,286.4" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="248.22" y="289.88" width="5.8" height="26.68" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="262.14" y="289.88" width="5.8" height="26.68" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="276.06" y="289.88" width="5.8" height="26.68" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="289.98" y="289.88" width="5.8" height="26.68" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="243" y="318.88" width="58" height="8.12" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="272" y="350" text-anchor="middle" class="bold">expectation</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polygon points="91.84,82 119.84,82 132.16,94.32 132.16,138 91.84,138" fill="var(--s1)"/>
+    <line x1="100.8" y1="105.52" x2="123.2" y2="105.52" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="100.8" y1="115.04" x2="123.2" y2="115.04" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="100.8" y1="124.56" x2="115.36" y2="124.56" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="152.00" y="116.00" text-anchor="start" class="bold" style="font-size:15.6px">statute</text>
+    <polygon points="94.72,160 118.72,160 129.28,170.56 129.28,208 94.72,208" fill="var(--s1)"/>
+    <line x1="102.4" y1="180.16" x2="121.6" y2="180.16" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="102.4" y1="188.32" x2="121.6" y2="188.32" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="102.4" y1="196.48" x2="114.88" y2="196.48" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="152.00" y="190.00" text-anchor="start" class="bold" style="font-size:15.6px">regulation</text>
+    <polygon points="96.16,248 118.16,248 127.84,257.68 127.84,292 96.16,292" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="103.2" y1="266.48" x2="120.8" y2="266.48" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="103.2" y1="273.96" x2="120.8" y2="273.96" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="103.2" y1="281.44" x2="114.64" y2="281.44" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="152.00" y="276.00" text-anchor="start" class="bold" style="font-size:15.6px">guideline</text>
+    <polygon points="97.6,318 117.6,318 126.4,326.8 126.4,358 97.6,358" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="104" y1="334.8" x2="120" y2="334.8" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="104" y1="341.6" x2="120" y2="341.6" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="104" y1="348.4" x2="114.4" y2="348.4" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="152.00" y="344.00" text-anchor="start" class="bold" style="font-size:15.6px">bulletin</text>
+    <line x1="30" y1="228" x2="330" y2="228" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="326.00" y="218.00" text-anchor="end" class="bold" style="font-size:15.6px">law</text>
+    <text x="326.00" y="252.00" text-anchor="end" class="bold" style="font-size:15.6px">not law</text>
   </g>
 </svg>

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A log-likelihood curve with the full model at its peak and the reduced model held lower down, the gap between them marked</title>
+  <title>A log-likelihood hill with a bar at the restricted estimate up to its height and a bar at the peak; the part of the peak's bar above the restricted height is solid, the gap of 5.5 the test is built on</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,33 +42,22 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-    <marker id="ahe11d48" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#e11d48"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="44" y1="348" x2="336" y2="348" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="44" y1="348" x2="44" y2="86" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="89.12" y1="348" x2="89.12" y2="352" class="tick"/>
-    <text x="89.12" y="364" text-anchor="middle" class="sm dim">θ₀</text>
-    <line x1="190.64" y1="348" x2="190.64" y2="352" class="tick"/>
-    <text x="190.64" y="364" text-anchor="middle" class="sm dim">θ̂</text>
-    <text x="40" y="82" text-anchor="start" class="sm dim">log-likelihood</text>
-    <polyline points="44,325.56 45.57,321.72 47.13,317.92 48.7,314.16 50.27,310.44 51.83,306.77 53.4,303.13 54.97,299.54 56.53,295.99 58.1,292.48 59.67,289.01 61.23,285.58 62.8,282.19 64.37,278.84 65.93,275.54 67.5,272.27 69.07,269.05 70.63,265.87 72.2,262.73 73.77,259.63 75.33,256.58 76.9,253.56 78.47,250.58 80.03,247.65 81.6,244.76 83.17,241.91 84.73,239.1 86.3,236.33 87.87,233.6 89.43,230.92 91,228.27 92.57,225.67 94.13,223.11 95.7,220.58 97.27,218.11 98.83,215.67 100.4,213.27 101.97,210.91 103.53,208.6 105.1,206.33 106.67,204.09 108.23,201.9 109.8,199.75 111.37,197.64 112.93,195.58 114.5,193.55 116.07,191.57 117.63,189.62 119.2,187.72 120.77,185.86 122.33,184.04 123.9,182.26 125.47,180.53 127.03,178.83 128.6,177.18 130.17,175.56 131.73,173.99 133.3,172.46 134.87,170.97 136.43,169.52 138,168.12 139.57,166.75 141.13,165.43 142.7,164.14 144.27,162.9 145.83,161.7 147.4,160.54 148.97,159.42 150.53,158.34 152.1,157.31 153.67,156.31 155.23,155.36 156.8,154.45 158.37,153.58 159.93,152.75 161.5,151.96 163.07,151.22 164.63,150.51 166.2,149.85 167.77,149.22 169.33,148.64 170.9,148.1 172.47,147.6 174.03,147.14 175.6,146.73 177.17,146.35 178.73,146.02 180.3,145.72 181.87,145.47 183.43,145.26 185,145.09 186.57,144.96 188.13,144.88 189.7,144.83 191.27,144.83 192.83,144.87 194.4,144.94 195.97,145.06 197.53,145.22 199.1,145.43 200.67,145.67 202.23,145.95 203.8,146.28 205.37,146.65 206.93,147.06 208.5,147.51 210.07,148 211.63,148.53 213.2,149.1 214.77,149.72 216.33,150.37 217.9,151.07 219.47,151.81 221.03,152.59 222.6,153.41 224.17,154.27 225.73,155.18 227.3,156.12 228.87,157.11 230.43,158.13 232,159.2 233.57,160.31 235.13,161.46 236.7,162.66 238.27,163.89 239.83,165.17 241.4,166.48 242.97,167.84 244.53,169.24 246.1,170.68 247.67,172.16 249.23,173.68 250.8,175.24 252.37,176.85 253.93,178.5 255.5,180.18 257.07,181.91 258.63,183.68 260.2,185.49 261.77,187.35 263.33,189.24 264.9,191.18 266.47,193.15 268.03,195.17 269.6,197.23 271.17,199.33 272.73,201.47 274.3,203.65 275.87,205.88 277.43,208.14 279,210.45 280.57,212.79 282.13,215.18 283.7,217.61 285.27,220.09 286.83,222.6 288.4,225.15 289.97,227.75 291.53,230.38 293.1,233.06 294.67,235.78 296.23,238.54 297.8,241.34 299.37,244.19 300.93,247.07 302.5,249.99 304.07,252.96 305.63,255.97 307.2,259.02 308.77,262.11 310.33,265.24 311.9,268.41 313.47,271.63 315.03,274.88 316.6,278.18 318.17,281.52 319.73,284.9 321.3,288.32 322.87,291.78 324.43,295.28 326,298.83" class="curve" stroke="#3b82f6" stroke-width="2.4"/>
-    <line x1="190.64" y1="348" x2="190.64" y2="144.83" class="thin dash" stroke="#3b82f6" stroke-width="1.3"/>
-    <line x1="190.64" y1="144.83" x2="280.88" y2="144.83" class="thin dash" stroke="#3b82f6" stroke-width="1.3"/>
-    <circle cx="190.64" cy="144.83" r="4.4" fill="#3b82f6"/>
-    <line x1="89.12" y1="348" x2="89.12" y2="231.45" class="thin dash" stroke="#d97706" stroke-width="1.3"/>
-    <line x1="89.12" y1="231.45" x2="280.88" y2="231.45" class="thin dash" stroke="#d97706" stroke-width="1.3"/>
-    <circle cx="89.12" cy="231.45" r="4.4" fill="#d97706"/>
-    <text x="190.64" y="134.83" text-anchor="middle" class="sm bold">full</text>
-    <text x="81.12" y="223.45" text-anchor="end" class="sm bold">reduced</text>
-    <line x1="280.88" y1="231.45" x2="280.88" y2="146.83" class="thin" stroke="#e11d48" stroke-width="1.8" marker-end="url(#ahe11d48)"/>
-    <text x="288.88" y="192.14" text-anchor="start" class="sm bold">5.5</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polygon points="42,336 42,336 44.33,328.8 46.67,321.67 49,314.66 51.34,307.78 53.67,301.02 56.01,294.37 58.34,287.85 60.67,281.46 63.01,275.18 65.34,269.03 67.68,263 70.01,257.08 72.35,251.3 74.68,245.63 77.01,240.09 79.35,234.66 81.68,229.36 84.02,224.18 86.35,219.12 88.69,214.19 91.02,209.38 93.35,204.68 95.69,200.11 98.02,195.67 100.36,191.34 102.69,187.14 105.03,183.05 107.36,179.09 109.69,175.25 112.03,171.54 114.36,167.94 116.7,164.47 119.03,161.12 121.36,157.89 123.7,154.78 126.03,151.8 128.37,148.93 130.7,146.19 133.04,143.57 135.37,141.07 137.7,138.7 140.04,136.44 142.37,134.31 144.71,132.3 147.04,130.41 149.38,128.64 151.71,127 154.04,125.47 156.38,124.07 158.71,122.79 161.05,121.64 163.38,120.6 165.72,119.69 168.05,118.89 170.38,118.22 172.72,117.67 175.05,117.25 177.39,116.94 179.72,116.76 182.06,116.7 184.39,116.76 186.72,116.94 189.06,117.25 191.39,117.67 193.73,118.22 196.06,118.89 198.4,119.69 200.73,120.6 203.06,121.64 205.4,122.79 207.73,124.07 210.07,125.47 212.4,127 214.74,128.64 217.07,130.41 219.4,132.3 221.74,134.31 224.07,136.44 226.41,138.7 228.74,141.07 231.08,143.57 233.41,146.19 235.74,148.93 238.08,151.8 240.41,154.78 242.75,157.89 245.08,161.12 247.41,164.47 249.75,167.94 252.08,171.54 254.42,175.25 256.75,179.09 259.09,183.05 261.42,187.14 263.75,191.34 266.09,195.67 268.42,200.11 270.76,204.68 273.09,209.38 275.43,214.19 277.76,219.12 280.09,224.18 282.43,229.36 284.76,234.66 287.1,240.09 289.43,245.63 291.77,251.3 294.1,257.08 296.43,263 298.77,269.03 301.1,275.18 303.44,281.46 305.77,287.85 308.11,294.37 310.44,301.02 312.77,307.78 315.11,314.66 317.44,321.67 319.78,328.8 322.11,336 322.11,336" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="34" y1="336" x2="330.11" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="76.62" y="210.2" width="28" height="125.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="168.06" y="210.2" width="28" height="125.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="168.06" y="116.7" width="28" height="93.5" fill="var(--s1)"/>
+    <line x1="104.62" y1="210.2" x2="168.06" y2="210.2" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="206.06" y="169.45" text-anchor="start" class="bold" style="font-size:18.0px">5.5</text>
+    <text x="90.62" y="370.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">θ</tspan><tspan font-size="12.1" dy="4.37">0</tspan><tspan dy="-4.37"></tspan></text>
+    <path d="M82.1,352.0 L87.1,346.0 L92.1,352.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <text x="182.06" y="370.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">θ</tspan></text>
+    <path d="M177.1,352.0 L182.1,346.0 L187.1,352.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
   </g>
 </svg>

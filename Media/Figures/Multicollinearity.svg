@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Vehicle value against vehicle age: the points fall along a tight downward band, so the two predictors carry the same information</title>
+  <title>Vehicle value against vehicle age: the points lie in a tight falling band, ringed, so the two predictors carry nearly the same information</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,45 +42,40 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="50" y1="348" x2="336" y2="348" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="50" y1="348" x2="50" y2="86" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <text x="326" y="380" text-anchor="end" class="sm dim">vehicle age</text>
-    <text x="46" y="82" text-anchor="start" class="sm dim">vehicle value</text>
-    <ellipse cx="188" cy="225.78" rx="165.6" ry="24" fill="#e11d48" fill-opacity="0.08" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="4 3" transform="rotate(40.9 188.0 225.8)"/>
-    <circle cx="224.36" cy="247.58" r="3.2" fill="#3b82f6"/>
-    <circle cx="131.17" cy="181.96" r="3.2" fill="#3b82f6"/>
-    <circle cx="97.04" cy="130.82" r="3.2" fill="#3b82f6"/>
-    <circle cx="307.49" cy="312.75" r="3.2" fill="#3b82f6"/>
-    <circle cx="227.33" cy="267.3" r="3.2" fill="#3b82f6"/>
-    <circle cx="286.13" cy="317.79" r="3.2" fill="#3b82f6"/>
-    <circle cx="315.97" cy="337.49" r="3.2" fill="#3b82f6"/>
-    <circle cx="238.69" cy="256.62" r="3.2" fill="#3b82f6"/>
-    <circle cx="211.66" cy="248.56" r="3.2" fill="#3b82f6"/>
-    <circle cx="174.6" cy="203.69" r="3.2" fill="#3b82f6"/>
-    <circle cx="140.42" cy="175.08" r="3.2" fill="#3b82f6"/>
-    <circle cx="141.84" cy="170.89" r="3.2" fill="#3b82f6"/>
-    <circle cx="105.51" cy="163.93" r="3.2" fill="#3b82f6"/>
-    <circle cx="242.79" cy="274.21" r="3.2" fill="#3b82f6"/>
-    <circle cx="103.61" cy="146" r="3.2" fill="#3b82f6"/>
-    <circle cx="229.95" cy="252.17" r="3.2" fill="#3b82f6"/>
-    <circle cx="79.09" cy="138.96" r="3.2" fill="#3b82f6"/>
-    <circle cx="132.85" cy="172.12" r="3.2" fill="#3b82f6"/>
-    <circle cx="224.3" cy="243.57" r="3.2" fill="#3b82f6"/>
-    <circle cx="124.33" cy="157.5" r="3.2" fill="#3b82f6"/>
-    <circle cx="288.27" cy="294.86" r="3.2" fill="#3b82f6"/>
-    <circle cx="299.28" cy="334.96" r="3.2" fill="#3b82f6"/>
-    <circle cx="58.44" cy="121.06" r="3.2" fill="#3b82f6"/>
-    <circle cx="130.42" cy="184.43" r="3.2" fill="#3b82f6"/>
-    <circle cx="196.59" cy="230.28" r="3.2" fill="#3b82f6"/>
-    <circle cx="90.51" cy="142.12" r="3.2" fill="#3b82f6"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <ellipse cx="182" cy="223.72" rx="166.16" ry="30" fill="none" stroke="var(--s1)" stroke-width="2.5" transform="rotate(41.3 182.0 223.7)"/>
+    <circle cx="215.05" cy="245.11" r="4.2" fill="var(--s1)"/>
+    <circle cx="130.34" cy="182.62" r="4.2" fill="var(--s1)"/>
+    <circle cx="99.31" cy="138.38" r="4.2" fill="var(--s1)"/>
+    <circle cx="290.62" cy="306.08" r="4.2" fill="var(--s1)"/>
+    <circle cx="217.75" cy="260.98" r="4.2" fill="var(--s1)"/>
+    <circle cx="271.2" cy="307.57" r="4.2" fill="var(--s1)"/>
+    <circle cx="298.33" cy="326.55" r="4.2" fill="var(--s1)"/>
+    <circle cx="228.08" cy="253.89" r="4.2" fill="var(--s1)"/>
+    <circle cx="203.5" cy="244.4" r="4.2" fill="var(--s1)"/>
+    <circle cx="169.82" cy="204.77" r="4.2" fill="var(--s1)"/>
+    <circle cx="138.75" cy="178.28" r="4.2" fill="var(--s1)"/>
+    <circle cx="140.04" cy="175.14" r="4.2" fill="var(--s1)"/>
+    <circle cx="107.01" cy="165.44" r="4.2" fill="var(--s1)"/>
+    <circle cx="231.81" cy="268.22" r="4.2" fill="var(--s1)"/>
+    <circle cx="105.29" cy="151.1" r="4.2" fill="var(--s1)"/>
+    <circle cx="220.14" cy="249.37" r="4.2" fill="var(--s1)"/>
+    <circle cx="83" cy="142.71" r="4.2" fill="var(--s1)"/>
+    <circle cx="131.86" cy="175.06" r="4.2" fill="var(--s1)"/>
+    <circle cx="215" cy="241.94" r="4.2" fill="var(--s1)"/>
+    <circle cx="124.12" cy="162.56" r="4.2" fill="var(--s1)"/>
+    <circle cx="273.15" cy="289.76" r="4.2" fill="var(--s1)"/>
+    <circle cx="283.15" cy="322.61" r="4.2" fill="var(--s1)"/>
+    <circle cx="64.23" cy="126.21" r="4.2" fill="var(--s1)"/>
+    <circle cx="129.66" cy="184.47" r="4.2" fill="var(--s1)"/>
+    <line x1="42" y1="344" x2="322" y2="344" stroke="var(--s1)" stroke-width="2"/>
+    <text x="180.00" y="370.00" text-anchor="middle" style="font-size:13.2px">vehicle age</text>
+    <text x="52.00" y="82.00" text-anchor="start" style="font-size:13.2px">vehicle value</text>
+    <text x="246.32" y="140.64" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">R</tspan><tspan font-size="11.2" dy="-6.55">2</tspan><tspan font-size="15.6" dy="6.55"> = 0.92</tspan></text>
   </g>
 </svg>

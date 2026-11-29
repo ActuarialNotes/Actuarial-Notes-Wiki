@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>One insurer between two regulators: OSFI's arrow reaches it for solvency, the provinces' arrow for conduct</title>
+  <title>One insurer between its two regulators: OSFI's arrow reaches it for solvency, the provinces' arrow for conduct and rates</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,55 +42,48 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ah3b82f6" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#3b82f6"/></marker>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <polygon points="52,119.2 84,100 116,119.2" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="57.76" y="123.04" width="6.4" height="29.44" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="73.12" y="123.04" width="6.4" height="29.44" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="88.48" y="123.04" width="6.4" height="29.44" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="103.84" y="123.04" width="6.4" height="29.44" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="52" y="155.04" width="64" height="8.96" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="84" y="184" text-anchor="middle" class="bold">OSFI</text>
-    <polygon points="220,130.8 238,120 256,130.8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="223.24" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="231.88" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="240.52" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="249.16" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="220" y="150.96" width="36" height="5.04" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <polygon points="258,130.8 276,120 294,130.8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="261.24" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="269.88" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="278.52" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="287.16" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="258" y="150.96" width="36" height="5.04" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <polygon points="296,130.8 314,120 332,130.8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="299.24" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="307.88" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="316.52" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="325.16" y="132.96" width="3.6" height="16.56" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="296" y="150.96" width="36" height="5.04" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="276" y="184" text-anchor="middle" class="bold">provinces</text>
-    <rect x="155.36" y="252" width="49.28" height="88" rx="2" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="165.04" y="262.56" width="10.56" height="8.8" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="184.4" y="262.56" width="10.56" height="8.8" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="165.04" y="280.16" width="10.56" height="8.8" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="184.4" y="280.16" width="10.56" height="8.8" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="165.04" y="297.76" width="10.56" height="8.8" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="184.4" y="297.76" width="10.56" height="8.8" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="165.04" y="315.36" width="10.56" height="8.8" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="184.4" y="315.36" width="10.56" height="8.8" fill="#7c3aed" fill-opacity="0.55"/>
-    <text x="180" y="360" text-anchor="middle" class="bold">insurer</text>
-    <line x1="96" y1="198" x2="150" y2="266" class="thin" stroke="#3b82f6" stroke-width="2" marker-end="url(#ah3b82f6)"/>
-    <text x="112" y="244" text-anchor="end" class="sm">solvency</text>
-    <line x1="264" y1="198" x2="210" y2="266" class="thin" stroke="#d97706" stroke-width="2" marker-end="url(#ahd97706)"/>
-    <text x="248" y="244" text-anchor="start" class="sm">conduct</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polygon points="50,116.48 82,96 114,116.48" fill="var(--s1)"/>
+    <rect x="50" y="120.32" width="64" height="39.68" fill="var(--s1)"/>
+    <rect x="58.96" y="126.72" width="7.68" height="26.88" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="78.16" y="126.72" width="7.68" height="26.88" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="97.36" y="126.72" width="7.68" height="26.88" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <text x="82.00" y="184.00" text-anchor="middle" class="bold" style="font-size:15.6px">OSFI</text>
+    <polygon points="215,136.88 232,126 249,136.88" fill="var(--s1)"/>
+    <rect x="215" y="138.92" width="34" height="21.08" fill="var(--s1)"/>
+    <rect x="219.76" y="142.32" width="4.08" height="14.28" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="229.96" y="142.32" width="4.08" height="14.28" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="240.16" y="142.32" width="4.08" height="14.28" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <polygon points="259,136.88 276,126 293,136.88" fill="var(--s1)"/>
+    <rect x="259" y="138.92" width="34" height="21.08" fill="var(--s1)"/>
+    <rect x="263.76" y="142.32" width="4.08" height="14.28" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="273.96" y="142.32" width="4.08" height="14.28" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="284.16" y="142.32" width="4.08" height="14.28" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <polygon points="303,136.88 320,126 337,136.88" fill="var(--s1)"/>
+    <rect x="303" y="138.92" width="34" height="21.08" fill="var(--s1)"/>
+    <rect x="307.76" y="142.32" width="4.08" height="14.28" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="317.96" y="142.32" width="4.08" height="14.28" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="328.16" y="142.32" width="4.08" height="14.28" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <text x="276.00" y="184.00" text-anchor="middle" class="bold" style="font-size:15.6px">provinces</text>
+    <rect x="152.4" y="254" width="55.2" height="92" rx="2" fill="var(--s1)"/>
+    <rect x="163.44" y="266.88" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="185.52" y="266.88" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="163.44" y="288.96" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="185.52" y="288.96" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="163.44" y="311.04" width="11.04" height="11.04" fill="var(--surf)"/>
+    <rect x="185.52" y="311.04" width="11.04" height="11.04" fill="var(--surf)"/>
+    <text x="180.00" y="372.00" text-anchor="middle" class="bold" style="font-size:15.6px">insurer</text>
+    <line x1="92.00" y1="198.00" x2="140.00" y2="262.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="82.00" y="252.00" text-anchor="middle" class="bold" style="font-size:14.4px">solvency</text>
+    <line x1="266.00" y1="198.00" x2="220.00" y2="262.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="278.00" y="252.00" text-anchor="middle" class="bold" style="font-size:14.4px">conduct</text>
   </g>
 </svg>

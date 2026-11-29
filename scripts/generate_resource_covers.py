@@ -32,8 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from cover_kit import (H, W, Cover, balance, darken, fit, jacket_for, mix,
-                       text_width)
+from cover_kit import H, W, Cover, balance, fit, text_width
 from cover_motifs import MOTIFS
 import resource_folders  # noqa: E402
 
@@ -54,8 +53,8 @@ PAD = 30                 # left and right margin for everything
 MEASURE = W - PAD * 2
 BAND = 236               # where the colour band ends and the paper starts
 FOOT_RULE = H - 58       # the hairline the citation sits under
-PAPER = "#f6f5f1"
-GRAPHITE = "#14161a"
+PAPER = "#ffffff"
+INK = "#111111"
 
 
 # ── front matter ─────────────────────────────────────────────────────────────
@@ -227,42 +226,32 @@ def read_meta(attrs: dict[str, str]) -> Meta:
 
 # ── drawing ──────────────────────────────────────────────────────────────────
 def draw(attrs: dict[str, str]) -> str:
-    """One jacket: a band of house colour over paper.
+    """One jacket: ink on white paper, the subject drawn in a band at the top.
 
-    The two-tone split is the point. The band carries the publisher's livery and
-    the subject drawing, so a shelf reads as a series and a single cover says
-    what the book is about before its title is legible; the paper carries the
-    title in black, which is the most readable thing the format allows at 88 px.
-    Together they make the jacket the brightest object on the Resources page
-    rather than another dark rectangle on a dark canvas.
+    Black and white (docs/image-refresh-plan.md, decision I2). The band carries
+    the subject drawing, so a single cover says what the book is about before
+    its title is legible; the paper below carries the title, which is the most
+    readable thing the format allows at 88 px. The publisher is named in the
+    kicker's row and on the foot rule rather than told by a colour. No grey: the
+    subtitle, byline and foot are ink too, set smaller rather than lighter.
     """
     m = read_meta(attrs)
-    lv = jacket_for(attrs.get("Publisher", ""), m.byline)
     alt = " — ".join(x for x in (m.title, m.byline or m.imprint,
                                  attrs.get("Year", "")) if x)
     c = Cover(f"Cover of {alt}" if alt else "Cover")
 
-    c.define(f'<linearGradient id="{c.gid("band")}" x1="0" y1="0" x2="0.8" y2="1">'
-             f'<stop offset="0" stop-color="{mix(lv.base, "#ffffff", 0.14)}"/>'
-             f'<stop offset="1" stop-color="{darken(lv.base, 0.22)}"/>'
-             '</linearGradient>')
-    c.define(f'<linearGradient id="{c.gid("paper")}" x1="0" y1="0" x2="0" y2="1">'
-             '<stop offset="0" stop-color="#fbfaf7"/>'
-             f'<stop offset="1" stop-color="{PAPER}"/></linearGradient>')
     c.define(f'<clipPath id="{c.gid("crop")}">'
              f'<rect x="0" y="0" width="{W}" height="{BAND}"/></clipPath>')
 
-    c.rect(0, 0, W, H, c.url("paper"))
+    c.rect(0, 0, W, H, PAPER)
     # The drawing is cropped by the band, not fitted inside it — a shape running
     # off the edge is what stops the block reading as a pasted-in icon.
     c.raw(f'<g clip-path="{c.url("crop")}">')
-    c.rect(0, 0, W, BAND, c.url("band"))
-    MOTIFS[m.subject](c, W, BAND, lv.accent)
+    MOTIFS[m.subject](c, W, BAND, INK)
     c.raw("</g>")
-    c.rect(0, BAND - 6, W, 6, lv.accent)
+    c.rect(0, BAND - 2, W, 2, INK)
 
-    c.text(PAD, 52, m.kind.upper(), 10.5, weight="700", tracking=1.9,
-           fill="#ffffff", opacity=0.92)
+    c.text(PAD, 52, m.kind.upper(), 10.5, weight="700", tracking=1.9, fill=INK)
 
     # The words are centred in the paper rather than hung from the band: a
     # two-word title otherwise leaves 200 px of blank paper at the foot, which
@@ -281,23 +270,25 @@ def draw(attrs: dict[str, str]) -> str:
         block += 34 + (len(by_rows) - 1) * by_size * 1.3 + by_size
     y = BAND + (FOOT_RULE - BAND - block) / 2 + size
 
-    y = c.lines(PAD, y, rows, size, leading, weight="700", fill=GRAPHITE)
+    y = c.lines(PAD, y, rows, size, leading, weight="700", fill=INK)
     if sub_rows:
-        y = c.lines(PAD, y + sub_size + 12, sub_rows, sub_size, sub_size * 1.3,
-                    fill=mix(GRAPHITE, PAPER, 0.42))
+        y = c.lines(PAD, y + sub_size + 12, sub_rows, sub_size, sub_size * 1.3, fill=INK)
     if by_rows:
-        c.lines(PAD, y + 34, by_rows, by_size, by_size * 1.3, weight="600",
-                fill=darken(lv.base, 0.10))
+        c.lines(PAD, y + 34, by_rows, by_size, by_size * 1.3, weight="600", fill=INK)
 
-    c.line(PAD, FOOT_RULE, W - PAD, FOOT_RULE, GRAPHITE, 1, 0.14)
-    foot_ink = mix(GRAPHITE, PAPER, 0.45)
+    c.line(PAD, FOOT_RULE, W - PAD, FOOT_RULE, INK, 1)
+    # The imprint on the left and the facts on the right share the foot line;
+    # when the two would run into each other, the facts move up a line.
+    facts_y = H - 36
     if m.imprint:
         size_ = 9.5 if text_width(m.imprint.upper(), 9.5, True, 1.5) <= MEASURE * 0.6 else 8
-        c.text(PAD, H - 36, m.imprint.upper(), size_, weight="700", tracking=1.5,
-               fill=foot_ink)
+        c.text(PAD, H - 36, m.imprint.upper(), size_, weight="700", tracking=1.5, fill=INK)
+        if m.facts and (text_width(m.imprint.upper(), size_, True, 1.5)
+                        + text_width(m.facts, 9.5, True, 1.1) + 16 > W - 2 * PAD):
+            facts_y = H - 52
     if m.facts:
-        c.text(W - PAD, H - 36, m.facts, 9.5, weight="600", tracking=1.1,
-               fill=foot_ink, anchor="end")
+        c.text(W - PAD, facts_y, m.facts, 9.5, weight="600", tracking=1.1, fill=INK,
+               anchor="end")
 
     return c.render()
 

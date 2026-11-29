@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Three scatter clouds drawn as outlines on one set of axes: a narrow one rising at +0.9, a narrow one falling at −0.9, and a round one at 0</title>
+  <title>Five pairs measured in standard deviations from their means, each making a rectangle with the means; the rectangles are solid where both deviations share a sign, and their average area set against the dashed unit square is r = 0.77</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,19 +42,28 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="40" y1="368" x2="320" y2="368" class="axis"/>
-    <line x1="40" y1="90" x2="40" y2="368" class="axis"/>
-    <ellipse cx="180" cy="229" rx="89.09" ry="89.09" fill="var(--dim)" fill-opacity="0.16" stroke="var(--dim)" stroke-width="1.8" transform="rotate(0 180.0 229.0)"/>
-    <ellipse cx="180" cy="229" rx="122.8" ry="28.17" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.8" transform="rotate(-45 180.0 229.0)"/>
-    <ellipse cx="180" cy="229" rx="122.8" ry="28.17" fill="#e11d48" fill-opacity="0.16" stroke="#e11d48" stroke-width="1.8" transform="rotate(45 180.0 229.0)"/>
-    <text x="285.7" y="130.02" text-anchor="start" class="sm bold">+0.9</text>
-    <text x="74.3" y="130.02" text-anchor="end" class="sm bold">−0.9</text>
-    <text x="180" y="333.45" text-anchor="middle" class="sm bold">0</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="118" y="181" width="62" height="62" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="92.32" y="243" width="87.68" height="113.2" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <rect x="180" y="186.4" width="87.68" height="56.6" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="30" y1="243" x2="330" y2="243" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="180" y1="74" x2="180" y2="384" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="92.32" cy="356.2" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="136.16" cy="243" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="180" cy="186.4" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="223.84" cy="243" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="267.68" cy="186.4" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <text x="149.00" y="169.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">σ</tspan><tspan font-size="10.4" dy="3.74">X</tspan><tspan font-size="14.4" dy="-3.74"> σ</tspan><tspan font-size="10.4" dy="3.74">Y</tspan><tspan dy="-3.74"></tspan></text>
+    <text x="263.70" y="317.40" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">r = 0.77</tspan></text>
+    <text x="332.00" y="233.00" text-anchor="end" class="bold" style="font-size:15.6px"><tspan font-size="15.6">X</tspan></text>
+    <text x="190.00" y="84.00" text-anchor="start" class="bold" style="font-size:15.6px"><tspan font-size="15.6">Y</tspan></text>
   </g>
 </svg>

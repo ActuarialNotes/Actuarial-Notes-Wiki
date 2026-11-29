@@ -698,35 +698,6 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   --foil-border-width: 1.5px;
 }
 
-/* Travelling rainbow foil border, borrowed from the L3 flashcard and applied to
-   the surfaces that are "a live thing, not a picture": the
-   distribution-simulator card that leads a concept page's body. Same
-   padding+mask-exclude ring trick, so the border sits exactly on the element
-   edge without covering the content underneath — which means the host should
-   carry no border of its own, or the two edges double up.
-   `--foil-ring-width` tunes the edge weight. */
-.simulator-foil-ring {
-  position: relative;
-  --foil-ring-width: 2px;
-}
-.simulator-foil-ring::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: var(--foil-ring-width);
-  background: linear-gradient(115deg, rgb(56 189 248), rgb(232 121 249), rgb(250 204 21), rgb(56 189 248));
-  background-size: 300% 100%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: flashcard-foil-shift 3s linear infinite;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .simulator-foil-ring::before { animation: none; }
-}
-
 /* Designation-credential rainbow foil — ACAS/ASA/FCAS/FSA share one "earned
    achievement" material (Sidebar profile chip + Store banner preview) instead
    of a flat colour per designation: the same sky→fuchsia→gold foil ring as

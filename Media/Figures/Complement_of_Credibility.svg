@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Three stacked bars for a thin class, the 300-claim class and a large class: experience fills Z of each and the complement carries the rest, shrinking as Z grows</title>
+  <title>Three classes' estimates as bars split into their own experience, solid, and the complement, outlined: at Z = 0.15 the complement is almost the whole answer, at the 300-claim class's 0.53 about half, at 0.90 a sliver</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,24 +42,22 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="32" y="298.9" width="76" height="35.1" rx="3" fill="#3b82f6" fill-opacity="0.45" stroke="#3b82f6" stroke-width="1.2"/>
-    <rect x="32" y="100" width="76" height="198.9" rx="3" fill="#d97706" fill-opacity="0.3" stroke="#d97706" stroke-width="1.2"/>
-    <text x="70" y="354" text-anchor="middle" class="sm">Z = 0.15</text>
-    <rect x="142" y="209.98" width="76" height="124.02" rx="3" fill="#3b82f6" fill-opacity="0.45" stroke="#3b82f6" stroke-width="1.2"/>
-    <rect x="142" y="100" width="76" height="109.98" rx="3" fill="#d97706" fill-opacity="0.3" stroke="#d97706" stroke-width="1.2"/>
-    <text x="180" y="354" text-anchor="middle" class="sm bold">Z = 0.53</text>
-    <rect x="252" y="123.4" width="76" height="210.6" rx="3" fill="#3b82f6" fill-opacity="0.45" stroke="#3b82f6" stroke-width="1.2"/>
-    <rect x="252" y="100" width="76" height="23.4" rx="3" fill="#d97706" fill-opacity="0.3" stroke="#d97706" stroke-width="1.2"/>
-    <text x="290" y="354" text-anchor="middle" class="sm">Z = 0.90</text>
-    <line x1="108" y1="298.9" x2="142" y2="209.98" class="thin dash" stroke="var(--axis)" stroke-width="1.2"/>
-    <line x1="218" y1="209.98" x2="252" y2="123.4" class="thin dash" stroke="var(--axis)" stroke-width="1.2"/>
-    <text x="70" y="203.45" text-anchor="middle" class="sm">complement</text>
-    <text x="290" y="232.7" text-anchor="middle" class="sm">experience</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="40" y="120" width="42" height="50" fill="var(--s1)"/>
+    <rect x="85" y="121" width="234" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="40.00" y="108.00" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">Z = 0.15</tspan></text>
+    <text x="203.00" y="152.00" text-anchor="middle" class="bold" style="font-size:16.8px">complement</text>
+    <rect x="40" y="214" width="147.44" height="50" fill="var(--s1)"/>
+    <rect x="190.44" y="215" width="128.56" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="40.00" y="202.00" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">Z = 0.53</tspan></text>
+    <rect x="40" y="308" width="252" height="50" fill="var(--s1)"/>
+    <rect x="295" y="309" width="24" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="40.00" y="296.00" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">Z = 0.90</tspan></text>
+    <text x="166.00" y="340.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">experience</text>
   </g>
 </svg>

@@ -37,13 +37,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from figure_registry import REGISTRY  # noqa: E402
-import figures_exam_p  # noqa: F401,E402
-import figures_exam_fm  # noqa: F401,E402
-import figures_exam_mas_i  # noqa: F401,E402
-import figures_exam_mas_ii  # noqa: F401,E402
-import figures_exam_5  # noqa: F401,E402
-import figures_exam_6c  # noqa: F401,E402
+from figure_registry import load_registry  # noqa: E402
+
+# Every figure is drawn in the Mass style (docs/concept-figures.md): one module
+# per batch of concepts under scripts/figures/, registered with `@mass(...)`.
+REGISTRY = load_registry()
 
 OUT_DIR = ROOT / "Media" / "Figures"
 CONCEPTS = ROOT / "Concepts"
@@ -138,7 +136,10 @@ def main() -> int:
                     help="insert the embed into each Concepts/*.md page")
     ap.add_argument("--check", action="store_true",
                     help="report which exam concepts still lack a figure")
-    ap.add_argument("--only", help="regenerate a single concept by name")
+    ap.add_argument("--only", action="append",
+                    help="regenerate only this concept (repeatable)")
+    ap.add_argument("--out", type=Path, default=OUT_DIR,
+                    help="write the SVGs here instead of Media/Figures (to compare a change)")
     args = ap.parse_args()
 
     by_concept = {spec.concept: spec for spec in REGISTRY}
@@ -158,10 +159,11 @@ def main() -> int:
             print("  ", name)
         return 1 if missing else 0
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir = args.out.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
     written = embedded = 0
     for spec in REGISTRY:
-        if args.only and spec.concept != args.only:
+        if args.only and spec.concept not in args.only:
             continue
         page_path = CONCEPTS / f"{spec.concept}.md"
         if not page_path.exists():
@@ -169,7 +171,7 @@ def main() -> int:
             continue
         fig = spec.build()
         fig.alt = spec.alt
-        fig.save(OUT_DIR, spec.slug)
+        fig.save(out_dir, spec.slug)
         written += 1
         if args.embed:
             text = page_path.read_text(encoding="utf-8")
@@ -178,7 +180,7 @@ def main() -> int:
                 page_path.write_text(updated, encoding="utf-8")
                 embedded += 1
 
-    print(f"wrote {written} figure(s) to {OUT_DIR.relative_to(ROOT)}")
+    print(f"wrote {written} figure(s) to {out_dir}")
     if args.embed:
         print(f"embedded {embedded} figure(s) into Concepts/")
     return 0

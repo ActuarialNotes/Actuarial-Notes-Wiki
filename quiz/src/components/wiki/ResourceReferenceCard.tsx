@@ -59,7 +59,7 @@ export function ResourceReferenceCard({
             src={meta.coverImageUrl}
             alt={`Cover of ${title}`}
             className={cn(
-              'shrink-0 rounded-md border border-border shadow-sm',
+              'shrink-0 rounded-md border border-border',
               compact ? 'w-[88px]' : 'w-28 sm:w-32',
             )}
             onError={() => setCoverFailed(true)}

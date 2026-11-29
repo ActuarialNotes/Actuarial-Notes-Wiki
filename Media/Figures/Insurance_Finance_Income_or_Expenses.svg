@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The liability period by period: a steady rise from the unwind of discount, then a sudden jump when interest rates fall</title>
+  <title>The liability as a row of outline bars, period by period, each period's growth stacked on it solid: a small step each period from the unwind of discount, and one large step when interest rates fall</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,23 +42,28 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="60" y1="352" x2="332" y2="352" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="60" y1="352" x2="60" y2="80" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <polyline points="60,288.48 103.67,271.02 147.33,251.96 191,232.91 234.67,212.27 278.33,191.62 322,169.39" class="curve" stroke="#0d9488" stroke-width="2.4"/>
-    <polyline points="191,232.91 193.62,161.45" class="curve" stroke="#e11d48" stroke-width="2.4"/>
-    <polyline points="193.62,161.45 234.67,142.4 278.33,121.76 322,101.12" class="curve dash" stroke="#e11d48" stroke-width="2.4"/>
-    <text x="125.5" y="293.78" text-anchor="middle" class="bold">unwind</text>
-    <text x="183" y="165.45" text-anchor="end" class="bold">rates fall</text>
-    <text x="322" y="372" text-anchor="end" class="sm dim">period</text>
-    <text x="66" y="84" text-anchor="start" class="sm dim">liability</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="46" y="278" width="34" height="62" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="96" y="278" width="34" height="62" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="96" y="260.95" width="34" height="17.05" fill="var(--s1)"/>
+    <rect x="146" y="260.95" width="34" height="79.05" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="146" y="242.35" width="34" height="18.6" fill="var(--s1)"/>
+    <rect x="196" y="242.35" width="34" height="97.65" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="196" y="154" width="34" height="88.35" fill="var(--s1)"/>
+    <rect x="246" y="154" width="34" height="186" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="246" y="135.4" width="34" height="18.6" fill="var(--s1)"/>
+    <rect x="296" y="135.4" width="34" height="204.6" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="296" y="115.25" width="34" height="20.15" fill="var(--s1)"/>
+    <line x1="196" y1="223.75" x2="230" y2="223.75" stroke="var(--surf)" stroke-width="3"/>
+    <line x1="34" y1="340" x2="342" y2="340" stroke="var(--s1)" stroke-width="2"/>
+    <text x="113.00" y="230.95" text-anchor="middle" class="bold" style="font-size:14.4px">unwind</text>
+    <line x1="113" y1="238.95" x2="113" y2="254.95" stroke="var(--s1)" stroke-width="2"/>
+    <text x="213.00" y="140.00" text-anchor="middle" class="bold" style="font-size:14.4px">rates fall</text>
+    <text x="180.00" y="364.00" text-anchor="middle" style="font-size:13.2px">liability by period</text>
   </g>
 </svg>

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A tilted scatter with the first principal component drawn along its longest spread and the second at right angles to it</title>
+  <title>A point cloud stretched along one direction: the first principal component is the long heavy line along its longest spread, the second a short line at right angles to it</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,70 +42,61 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-    <marker id="ahe11d48" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#e11d48"/></marker>
-    <marker id="ah7c3aed" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#7c3aed"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="40" y1="227" x2="334" y2="227" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="40" y1="370" x2="40" y2="74" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <circle cx="323.26" cy="174.96" r="3" fill="#3b82f6"/>
-    <circle cx="152.94" cy="267.43" r="3" fill="#3b82f6"/>
-    <circle cx="237.21" cy="230.51" r="3" fill="#3b82f6"/>
-    <circle cx="200.26" cy="193.77" r="3" fill="#3b82f6"/>
-    <circle cx="147.96" cy="233.41" r="3" fill="#3b82f6"/>
-    <circle cx="187.47" cy="223.48" r="3" fill="#3b82f6"/>
-    <circle cx="69.55" cy="324.92" r="3" fill="#3b82f6"/>
-    <circle cx="149.51" cy="224.53" r="3" fill="#3b82f6"/>
-    <circle cx="162.54" cy="196.78" r="3" fill="#3b82f6"/>
-    <circle cx="156.72" cy="255.54" r="3" fill="#3b82f6"/>
-    <circle cx="215.77" cy="222.7" r="3" fill="#3b82f6"/>
-    <circle cx="244.9" cy="134.28" r="3" fill="#3b82f6"/>
-    <circle cx="306.73" cy="138.27" r="3" fill="#3b82f6"/>
-    <circle cx="182.44" cy="249.53" r="3" fill="#3b82f6"/>
-    <circle cx="175.31" cy="183.7" r="3" fill="#3b82f6"/>
-    <circle cx="213.87" cy="290.72" r="3" fill="#3b82f6"/>
-    <circle cx="128.8" cy="246.89" r="3" fill="#3b82f6"/>
-    <circle cx="106.75" cy="237.68" r="3" fill="#3b82f6"/>
-    <circle cx="211.49" cy="225.2" r="3" fill="#3b82f6"/>
-    <circle cx="190.33" cy="254" r="3" fill="#3b82f6"/>
-    <circle cx="232.09" cy="228.38" r="3" fill="#3b82f6"/>
-    <circle cx="172.48" cy="263.61" r="3" fill="#3b82f6"/>
-    <circle cx="245.61" cy="198.32" r="3" fill="#3b82f6"/>
-    <circle cx="199.01" cy="205.53" r="3" fill="#3b82f6"/>
-    <circle cx="219.24" cy="203.99" r="3" fill="#3b82f6"/>
-    <circle cx="163.35" cy="199.12" r="3" fill="#3b82f6"/>
-    <circle cx="151.98" cy="325.43" r="3" fill="#3b82f6"/>
-    <circle cx="154.41" cy="276.82" r="3" fill="#3b82f6"/>
-    <circle cx="142" cy="202.87" r="3" fill="#3b82f6"/>
-    <circle cx="235.6" cy="157.27" r="3" fill="#3b82f6"/>
-    <circle cx="162.38" cy="227.38" r="3" fill="#3b82f6"/>
-    <circle cx="146.02" cy="259.62" r="3" fill="#3b82f6"/>
-    <circle cx="224.1" cy="216.83" r="3" fill="#3b82f6"/>
-    <circle cx="125.05" cy="276.49" r="3" fill="#3b82f6"/>
-    <circle cx="120.99" cy="274.66" r="3" fill="#3b82f6"/>
-    <circle cx="31.9" cy="301.86" r="3" fill="#3b82f6"/>
-    <circle cx="220.86" cy="255.77" r="3" fill="#3b82f6"/>
-    <circle cx="166.62" cy="214.24" r="3" fill="#3b82f6"/>
-    <circle cx="188.82" cy="201.95" r="3" fill="#3b82f6"/>
-    <circle cx="240.12" cy="206.55" r="3" fill="#3b82f6"/>
-    <circle cx="206.41" cy="229.96" r="3" fill="#3b82f6"/>
-    <circle cx="191.83" cy="213.64" r="3" fill="#3b82f6"/>
-    <circle cx="174.77" cy="249.06" r="3" fill="#3b82f6"/>
-    <circle cx="265.63" cy="271.07" r="3" fill="#3b82f6"/>
-    <circle cx="208.12" cy="218.1" r="3" fill="#3b82f6"/>
-    <circle cx="156.27" cy="240.11" r="3" fill="#3b82f6"/>
-    <circle cx="217.36" cy="193.1" r="3" fill="#3b82f6"/>
-    <circle cx="116.83" cy="237.59" r="3" fill="#3b82f6"/>
-    <line x1="182" y1="227" x2="311.64" y2="145.6" class="thin" stroke="#e11d48" stroke-width="2.4" marker-end="url(#ahe11d48)"/>
-    <text x="321.64" y="137.6" text-anchor="middle" class="sm bold" fill="#e11d48">PC1</text>
-    <line x1="182" y1="227" x2="140.19" y2="159.47" class="thin" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ah7c3aed)"/>
-    <text x="134.19" y="171.47" text-anchor="middle" class="sm bold" fill="#7c3aed">PC2</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <circle cx="267.54" cy="137.65" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="160.5" cy="269.28" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="223.98" cy="198.45" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="191.58" cy="185.83" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="153.63" cy="243.59" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="184.02" cy="216.47" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="121.13" cy="327.85" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="154.09" cy="235.53" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="162" cy="206.39" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="162.46" cy="257.67" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="206.34" cy="202.27" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="221.76" cy="115.35" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="246.41" cy="121.81" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="182.29" cy="240.38" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="170.97" cy="189.47" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="210.71" cy="259.32" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="139.63" cy="263.9" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="121.4" cy="266.86" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="203.17" cy="206.38" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="188.92" cy="240.3" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="219.74" cy="199.14" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="175.63" cy="256.78" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="227.84" cy="167.86" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="191.6" cy="196.13" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="207.47" cy="185.17" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="162.84" cy="207.93" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="164.75" cy="317.62" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="162.48" cy="276.33" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="146.27" cy="221.25" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="216.38" cy="138.77" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="164.51" cy="231.71" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="154.36" cy="266.16" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="212.43" cy="193.43" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="139.22" cy="290.13" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="135.86" cy="290.56" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="100.32" cy="312.24" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="213.22" cy="227.13" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="166.73" cy="218.84" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="183.23" cy="198.06" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="224.21" cy="177.27" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="199.56" cy="212.75" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="186.62" cy="206.27" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="176.18" cy="243.67" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="249.96" cy="218.3" r="4.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="127.2" y1="182.4" x2="232.8" y2="261.6" stroke="var(--surf)" stroke-width="8" stroke-linecap="round"/>
+    <line x1="127.2" y1="182.4" x2="232.8" y2="261.6" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="90" y1="342" x2="270" y2="102" stroke="var(--surf)" stroke-width="11" stroke-linecap="round"/>
+    <line x1="90" y1="342" x2="270" y2="102" stroke="var(--s1)" stroke-width="6" stroke-linecap="round"/>
+    <text x="284.00" y="110.00" text-anchor="start" class="bold" style="font-size:16.8px">PC1</text>
+    <text x="240.80" y="277.60" text-anchor="start" class="bold" style="font-size:15.6px">PC2</text>
   </g>
 </svg>

@@ -96,7 +96,7 @@ export function ResourceMetaCard({
           <img
             src={meta.coverImageUrl}
             alt={meta.title ? `Cover of ${meta.title}` : 'Cover'}
-            className="w-full rounded-md border border-border shadow-sm"
+            className="w-full rounded-md border border-border"
             onError={() => setCoverFailed(true)}
           />
         </div>

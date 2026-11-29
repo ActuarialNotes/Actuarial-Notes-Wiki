@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Bars rising one payment at a time, each the present value of that many payments; the term n is the count that reaches the loan's present value</title>
+  <title>The five payments of 1 numbered 1 to 5 on the bars themselves, and a bracket under the axis from 0 to 5: the term n is the count of payment periods</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,45 +42,39 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="68.04" y="309.59" width="9.5" height="18.41" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="80.83" y="292.22" width="9.5" height="35.78" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="93.62" y="275.83" width="9.5" height="52.17" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="106.4" y="260.37" width="9.5" height="67.63" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="119.19" y="245.79" width="9.5" height="82.21" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="131.98" y="232.03" width="9.5" height="95.97" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="144.77" y="219.05" width="9.5" height="108.95" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="157.56" y="206.81" width="9.5" height="121.19" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="170.35" y="195.26" width="9.5" height="132.74" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="183.13" y="184.36" width="9.5" height="143.64" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="195.92" y="174.08" width="9.5" height="153.92" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="208.71" y="164.38" width="9.5" height="163.62" rx="1.5" fill="#3b82f6" fill-opacity="0.8"/>
-    <rect x="221.5" y="155.23" width="9.5" height="172.77" rx="1.5" fill="var(--axis)" fill-opacity="0.45"/>
-    <rect x="234.29" y="146.6" width="9.5" height="181.4" rx="1.5" fill="var(--axis)" fill-opacity="0.45"/>
-    <rect x="247.08" y="138.45" width="9.5" height="189.55" rx="1.5" fill="var(--axis)" fill-opacity="0.45"/>
-    <rect x="259.87" y="130.77" width="9.5" height="197.23" rx="1.5" fill="var(--axis)" fill-opacity="0.45"/>
-    <rect x="272.65" y="123.52" width="9.5" height="204.48" rx="1.5" fill="var(--axis)" fill-opacity="0.45"/>
-    <rect x="285.44" y="116.69" width="9.5" height="211.31" rx="1.5" fill="var(--axis)" fill-opacity="0.45"/>
-    <rect x="298.23" y="110.24" width="9.5" height="217.76" rx="1.5" fill="var(--axis)" fill-opacity="0.45"/>
-    <rect x="311.02" y="104.15" width="9.5" height="223.85" rx="1.5" fill="var(--axis)" fill-opacity="0.45"/>
-    <line x1="60" y1="164.38" x2="326" y2="164.38" class="thin dash" stroke="#d97706" stroke-width="1.3"/>
-    <text x="52" y="168.38" text-anchor="end" class="sm bold" fill="#d97706">PV</text>
-    <line x1="60" y1="328" x2="336" y2="328" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="60" y1="328" x2="60" y2="76" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="72.79" y1="328" x2="72.79" y2="332" class="tick"/>
-    <text x="72.79" y="344" text-anchor="middle" class="sm dim">1</text>
-    <line x1="213.46" y1="328" x2="213.46" y2="332" class="tick"/>
-    <text x="213.46" y="344" text-anchor="middle" class="sm dim">n</text>
-    <line x1="315.77" y1="328" x2="315.77" y2="332" class="tick"/>
-    <path d="M67.79,354 v5.4 H138.12 q5,0 5,4.95 q0,-4.95 5,-4.95 H218.46 v-5.4" class="thin" stroke="#7c3aed" stroke-width="1.2"/>
-    <text x="143.12" y="374" text-anchor="middle" class="sm bold">n payments</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="64" y1="318" x2="300" y2="318" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="72" y1="318" x2="72" y2="324" stroke="var(--s1)" stroke-width="2"/>
+    <text x="72.00" y="340.00" text-anchor="middle" style="font-size:14.4px">0</text>
+    <line x1="116" y1="318" x2="116" y2="324" stroke="var(--s1)" stroke-width="2"/>
+    <text x="116.00" y="340.00" text-anchor="middle" style="font-size:14.4px">1</text>
+    <line x1="160" y1="318" x2="160" y2="324" stroke="var(--s1)" stroke-width="2"/>
+    <text x="160.00" y="340.00" text-anchor="middle" style="font-size:14.4px">2</text>
+    <line x1="204" y1="318" x2="204" y2="324" stroke="var(--s1)" stroke-width="2"/>
+    <text x="204.00" y="340.00" text-anchor="middle" style="font-size:14.4px">3</text>
+    <line x1="248" y1="318" x2="248" y2="324" stroke="var(--s1)" stroke-width="2"/>
+    <text x="248.00" y="340.00" text-anchor="middle" style="font-size:14.4px">4</text>
+    <line x1="292" y1="318" x2="292" y2="324" stroke="var(--s1)" stroke-width="2"/>
+    <text x="292.00" y="340.00" text-anchor="middle" style="font-size:14.4px">5</text>
+    <rect x="103" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
+    <text x="116.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">1</text>
+    <rect x="147" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
+    <text x="160.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">2</text>
+    <rect x="191" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
+    <text x="204.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">3</text>
+    <rect x="235" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
+    <text x="248.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">4</text>
+    <rect x="279" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
+    <text x="292.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">5</text>
+    <line x1="72" y1="366" x2="292" y2="366" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="72" y1="358" x2="72" y2="374" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="292" y1="358" x2="292" y2="374" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="150" y="354" width="60" height="24" fill="var(--surf)"/>
+    <text x="180.00" y="372.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">n = 5</tspan></text>
   </g>
 </svg>

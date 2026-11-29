@@ -79,7 +79,7 @@ def hatted(f, x, y, sym, before="", after="", size=15, anchor="middle", on_ink=F
 
 
 # ── the estimators' line ─────────────────────────────────────────────────────
-LX0, LX1 = 36, 324      # every estimator line runs this far
+LX0, LX1 = 24, 336      # every estimator line runs this far
 TX = BCX                # the target θ, the same place in every figure
 TRI = 13                # half the base of a triangle under the line
 
@@ -251,6 +251,27 @@ def sampling_distribution():
     return f
 
 
+# ── a sufficient statistic: counts as unit squares ───────────────────────────
+def _counts_row(f, x0, yb, counts, s, gap):
+    """Claim counts as columns of unit squares standing on yb."""
+    pitch = s + gap
+    for i, c in enumerate(counts):
+        x = x0 + i * pitch
+        for j in range(c):
+            f.rect(x, yb - (j + 1) * (s + 2) + 2, s, s, fill=INK)
+        label(f, x + s / 2, yb + 18, str(c), size=12, bold=False)
+    baseline(f, x0 - 6, x0 + len(counts) * pitch - gap + 6, yb)
+
+
+def _total_bar(f, cx, y, n, s):
+    """A total as one row of n unit squares."""
+    w = n * (s + 2) - 2
+    x0 = cx - w / 2
+    for j in range(n):
+        f.rect(x0 + j * (s + 2), y, s, s, fill=INK)
+    return x0, w
+
+
 @mass("Sufficient Statistic", "Six claim counts, 2, 0, 1, 3, 0 and 1, as columns of "
       "solid unit squares, poured into one row of seven squares, the total T = 7: which "
       "policy had which claim is gone, and nothing about λ goes with it")
@@ -378,10 +399,10 @@ def unbiasedness():
     f = vcard()
     y = 276
     _line(f, y)
-    _pile(f, TX, y, _counts(25, 2.0, 5), r=10)
+    _pile(f, TX, y, _counts(21, 1.8, 4), r=9)
     _target(f, y, text=None)
     hatted(f, TX, y + 54, "θ", before="E[", after="] = θ", size=15)
-    hatted(f, TX, y - 134, "θ", size=15)
+    hatted(f, TX, y - 126, "θ", size=15)
     return f
 
 
@@ -390,11 +411,11 @@ def unbiasedness():
       "them, a solid bar, is the bias")
 def bias():
     f = vcard()
-    y = 256
-    shift = 76
+    y = 262
+    shift = 64
     cx = TX - shift
     _line(f, y)
-    _pile(f, cx, y, _counts(21, 2.0, 5), r=9)
+    _pile(f, cx, y, _counts(21, 1.8, 4), r=9)
     _target(f, y)
     _centre(f, cx, y, text=None)
     hatted(f, cx, y + 50, "θ", before="E[", after="]", size=15)
@@ -403,6 +424,17 @@ def bias():
     f.line(TX, y + 62, TX, y + 83, cls="", stroke=INK, stroke_width="2")
     label(f, cx + shift / 2, y + 106, "bias", size=14)
     return f
+
+
+def _rows(f, ys, specs, r=7):
+    """Estimators compared: one copy of the line per estimator, the target
+    triangle under the lowest and carried up through the others as a dashed
+    line."""
+    f.line(TX, ys[-1], TX, ys[0] - 46, **DASH)
+    for y, (offs, solid) in zip(ys, specs):
+        _line(f, y)
+        _row(f, TX, y, offs, r=r, solid=solid)
+    _target(f, ys[-1])
 
 
 @mass("Consistency", "The estimates for samples of 10, 100 and 1,000 as rows of solid "

@@ -78,7 +78,7 @@ def _h1(z):
     return _npdf(z, MU1)
 
 
-def _test_frame(f, regions=()):
+def _test_frame(f, regions=(), h1_dx=0):
     """The shared picture: regions first (each (fn, lo, hi, kind) with kind
     'solid' or 'hatch'), then both densities as outlines, the baseline, the
     critical value and the three ticks."""
@@ -98,7 +98,7 @@ def _test_frame(f, regions=()):
         f.line(_tpx(z), T_YB, _tpx(z), T_YB + 6, cls="", stroke=INK, stroke_width="2")
         label(f, _tpx(z), T_YB + 24, s, size=13)
     label(f, _tpx(0), _tpy(_h0(0)) - 12, "H₀", size=14)
-    label(f, _tpx(MU1), _tpy(_h1(MU1)) - 12, "H₁", size=14)
+    label(f, _tpx(MU1) + h1_dx, _tpy(_h1(MU1)) - 12, "H₁", size=14)
 
 
 def _region_label(f, x, y, text, tx, ty):
@@ -115,8 +115,8 @@ def hypothesis_testing():
     _test_frame(f)
     # the critical region: every value of the statistic beyond c
     f.rect(_tpx(CRIT), T_YB - 9, _tpx(Z_HI) - _tpx(CRIT), 9, fill=INK)
-    label(f, _tpx(CRIT) - 10, BY0 + 22, "keep H₀", anchor="end", size=13)
-    label(f, _tpx(CRIT) + 10, BY0 + 22, "reject H₀", anchor="start", size=13)
+    label(f, _tpx(CRIT) - 12, T_YB + 52, "keep H₀", anchor="end", size=13)
+    label(f, _tpx(CRIT) + 12, T_YB + 52, "reject H₀", anchor="start", size=13)
     return f
 
 
@@ -148,7 +148,6 @@ def power_of_a_test():
     _test_frame(f, [(_h1, Z_LO, CRIT, "hatch"), (_h1, CRIT, Z_HI, "solid")])
     label(f, _tpx(2.7), T_YB - 96, "power", on_ink=True, size=13)
     label(f, _tpx(2.7), T_YB - 74, "0.804", on_ink=True, size=13)
-    label(f, _tpx(1.25), T_YB - 22, "β", size=14)
     return f
 
 
@@ -157,12 +156,12 @@ def power_of_a_test():
       "0.0062")
 def p_value():
     f = vcard()
-    _test_frame(f, [(_h0, MU1, Z_HI, "solid")])
+    _test_frame(f, [(_h0, MU1, Z_HI, "solid")], h1_dx=-18)
     # the observed statistic, a heavy line at 2.50
     f.line(_tpx(MU1), T_YB, _tpx(MU1), _tpy(_h1(MU1)) - 30, cls="", stroke=INK,
            stroke_width="4")
-    label(f, _tpx(MU1) + 8, _tpy(_h1(MU1)) - 26, "observed", anchor="start", size=12)
-    _region_label(f, 298, 262, "p = 0.0062", _tpx(2.8), T_YB - 6)
+    label(f, _tpx(MU1) + 8, _tpy(_h1(MU1)) - 18, "observed", anchor="start", size=12)
+    _region_label(f, 294, 176, "p = 0.0062", _tpx(2.9), T_YB - 4)
     return f
 
 
@@ -220,10 +219,10 @@ def likelihood_ratio_test():
            stroke=INK, stroke_width="2", stroke_dasharray="5 4")
     label(f, px(hat) + w / 2 + 10, (py(full) + py(reduced)) / 2 + 6, "5.5",
           anchor="start", size=15)
-    label(f, px(nul), yb + 26, "θ₀", size=14)
-    _hat(f, px(nul) - 3.5, yb + 7)
-    label(f, px(hat), yb + 26, "θ", size=14)
-    _hat(f, px(hat), yb + 7)
+    label(f, px(nul), yb + 34, "θ₀", size=14)
+    _hat(f, px(nul) - 3.5, yb + 16)
+    label(f, px(hat), yb + 34, "θ", size=14)
+    _hat(f, px(hat), yb + 16)
     return f
 
 
@@ -320,9 +319,9 @@ def linear_regression():
           / sum((x - xbar) ** 2 for x, _ in pts))
     b0 = ybar - b1 * xbar
     fit = lambda x: b0 + b1 * x
-    yb = 352
+    yb = 340
     px = lambda x: 40 + x * 28
-    py = lambda y: yb - (y - 21) * 8.2
+    py = lambda y: yb - (y - 23) * 8.2
     for x, y in pts:
         f.line(px(x), py(y), px(x), py(fit(x)), cls="", stroke=INK, stroke_width="2.4")
     f.line(px(0), py(fit(0)), px(10.2), py(fit(10.2)), cls="", stroke=INK,
@@ -342,21 +341,19 @@ def generalized_linear_model():
     px = lambda x: 44 + x * 23.6
     py = lambda c: 330 - c * 58
     mean = lambda x: math.exp(-2.3 + 0.35 * x)      # 0.10 at x = 0
-    for x0 in (0, 4, 8):
+    for x0 in (0, 4, 9):
         m = mean(x0)
-        f.line(px(x0), py(0) + 12, px(x0), py(4) - 8, cls="", stroke=INK,
-               stroke_width="2")
-        for k in range(5):
-            p = math.exp(-m) * m ** k / math.factorial(k)
-            if p * 92 < 3:
-                continue
-            f.rect(px(x0), py(k) - 8, p * 92, 16, fill=INK)
-    _curve(f, mean, 0, 9.7, px, py, width=3.4, halo=True)
+        ps = [math.exp(-m) * m ** k / math.factorial(k) for k in range(5)]
+        top = max(ps)
+        for k, p in enumerate(ps):     # each distribution's shape, its mode 60 px
+            if p / top * 60 >= 3:
+                f.rect(px(x0), py(k) - 9, p / top * 60, 18, fill=INK)
+    _curve(f, mean, 0, 8.6, px, py, width=3.4, halo=True)
     for k in (0, 1, 2, 3, 4):
         label(f, 30, py(k) + 5, str(k), anchor="end", size=12)
-    label(f, px(0) + 92, py(0) + 34, "0.10", size=13)
-    f.arrow(px(0) + 76, py(0) + 22, px(0) + 22, py(mean(0)) + 4, colour=INK, width=2)
-    label(f, px(9.7) - 4, py(mean(9.7)) + 6, "e^η", anchor="end", size=15)
+    baseline(f, 30, 330, py(0) + 14)
+    label(f, px(1.6), py(0) - 26, "0.10", size=13)
+    label(f, px(7.4), py(mean(8.6)) - 4, "e^η", anchor="end", size=15)
     return f
 
 
@@ -380,8 +377,9 @@ def linear_mixed_model():
         # the group's random intercept: its departure from the population line
         f.arrow(px(ax), py(pop(ax)), px(ax), py(line(ax)) + (3 if b > 0 else -3),
                 colour=INK, width=2)
-        label(f, px(ax) - 8, py(pop(ax) + b / 2) + 6, f"u_{g + 1}", anchor="end",
-              size=13)
+        side = -8 if ax == 0 else 8
+        label(f, px(ax) + side, py(pop(ax) + b / 2) + 6, f"u_{g + 1}",
+              anchor="end" if side < 0 else "start", size=13)
     f.line(px(0), py(pop(0)), px(10.2), py(pop(10.2)), cls="", stroke=INK,
            stroke_width="4.5", stroke_linecap="round")
     return f

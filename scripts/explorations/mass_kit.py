@@ -146,11 +146,35 @@ def _runs(s: str) -> list[tuple[str, str]]:
     return runs
 
 
+HAT = "\u0302"   # combining circumflex: θ̂, λ̂, β̂
+
+
+def _put_hatted(text, size, put, out):
+    """Put `text`, drawing each combining hat over the letter before it. A
+    combining hat lands beside its letter in many sans faces, so the hat is set
+    as its own glyph (ˆ), stepped back over the letter and a little up, and the
+    text after it steps forward again (in em: a letter about 0.6 wide, the hat
+    0.33)."""
+    parts = text.split(HAT)
+    after_hat = False
+    for k, part in enumerate(parts):
+        if part:
+            put(part, size, 0.0, dx="0.13em" if after_hat else None)
+            after_hat = False
+        if k < len(parts) - 1:
+            put("ˆ", size, -0.14 * size, dx="-0.47em")
+            after_hat = True
+    if after_hat:
+        out.append('<tspan dx="0.13em"></tspan>')
+
+
 def _math_tspans(s: str, size: float, ink: str = INK) -> str:
     out, level = [], 0.0          # level: the baseline offset in force
-    def put(text, fs, want, weight=None, thicken=0.0):
+    def put(text, fs, want, weight=None, thicken=0.0, dx=None):
         nonlocal level
         attrs = f'font-size="{fs:.1f}"'
+        if dx:
+            attrs += f' dx="{dx}"'
         if weight:
             attrs += f' font-weight="{weight}"'
         if thicken:
@@ -180,7 +204,7 @@ def _math_tspans(s: str, size: float, ink: str = INK) -> str:
                 # regular weight: in a bold sans a large ∪ reads as the letter U
                 put(tok, size * k, lift * size, weight=400, thicken=size * heavy)
             else:
-                put(tok, size, 0.0)
+                _put_hatted(tok, size, put, out)
     if abs(level) > 0.01:
         out.append(f'<tspan dy="{-level:.2f}"></tspan>')
     return "".join(out)

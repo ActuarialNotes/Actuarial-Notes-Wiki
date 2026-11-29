@@ -58,9 +58,9 @@ import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 import { focusFirst } from '@/lib/analyticsInsights'
 import { quizScreenPath } from '@/lib/practiceHome'
+import { readTodayConcepts, todaySessionKey } from '@/lib/todayConcepts'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
-const SESSION_KEY = 'actuarial_today_session_v1'
 /** Outstanding misses read for Fix: everything waiting, bounded. */
 const MISTAKE_LIMIT = 500
 
@@ -80,9 +80,7 @@ export function saveSessionLength(userId: string | null, next: StoredLength, toA
   }
 }
 
-function sessionKey(userId: string | null, examKey: string): string {
-  return `${SESSION_KEY}:${userId ?? 'visitor'}:${examKey}`
-}
+const sessionKey = todaySessionKey
 
 function readStoredSession(key: string): StoredSession | null {
   try {
@@ -96,10 +94,8 @@ function readStoredSession(key: string): StoredSession | null {
  * holds it: what the exam page outlines. Empty until Today has built the day's
  * session.
  */
-export function storedSessionConcepts(userId: string | null, examKey: string, today: string): Set<string> {
-  const session = readStoredSession(sessionKey(userId, examKey))
-  if (!session || session.day !== today) return new Set()
-  return new Set([...session.learn, ...session.review].map(name => name.toLowerCase()))
+export function storedSessionConcepts(userId: string | null, examKey: string, today: string): ReadonlySet<string> {
+  return readTodayConcepts(userId, examKey, today)
 }
 
 export interface TodaySessionInput {

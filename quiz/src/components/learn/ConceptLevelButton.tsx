@@ -3,6 +3,7 @@
 // row of the menu a concept's title used to open.
 
 import { useMemo, useState } from 'react'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { LearningProgressModal } from '@/components/wiki/LearningProgressModal'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
@@ -22,6 +23,7 @@ export function useConceptLevel(conceptName: string): MasteryState {
 
 export function ConceptLevelButton({ conceptName, examFile, className }: { conceptName: string; examFile?: string | null; className?: string }) {
   const level = useConceptLevel(conceptName)
+  const inPlan = useInTodaysPlan()
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -36,7 +38,7 @@ export function ConceptLevelButton({ conceptName, examFile, className }: { conce
           className,
         )}
       >
-        <LevelSquare state={level} size="sm" decorative />
+        <LevelSquare state={level} size="sm" today={inPlan(conceptName)} decorative />
         {MASTERY_LABEL[level]}
       </button>
       {open && <LearningProgressModal conceptName={conceptName} examFile={examFile} onClose={() => setOpen(false)} />}

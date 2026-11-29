@@ -13,6 +13,7 @@ import { useId, useMemo, useState, type ReactNode } from 'react'
 import { ChevronDown, Plus, Search, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { ExamScopeSwitch } from '@/components/switcher/ExamScope'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
@@ -59,6 +60,7 @@ function AddTile({
   tags?: ReactNode
   onToggle: () => void
 }) {
+  const inPlan = useInTodaysPlan()
   return (
     <li className={cn(OUTLINE_TILE, 'flex min-h-[60px]')}>
       <button
@@ -75,7 +77,7 @@ function AddTile({
           <span className="break-words">{name}</span>
           {tags && <span className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium">{tags}</span>}
         </span>
-        <LevelSquare state={level} size="sm" decorative />
+        <LevelSquare state={level} size="sm" today={inPlan(name)} decorative />
         <span className="sr-only">{MASTERY_LABEL[level]}</span>
         {inDeck ? (
           <CheckMark className="h-7 w-7 shrink-0 text-foreground" />

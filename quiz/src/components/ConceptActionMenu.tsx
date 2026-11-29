@@ -13,6 +13,7 @@ import { showAddedToDeck } from '@/hooks/useToast'
 import { playSound } from '@/lib/soundEngine'
 import { decayIfStale, type MasteryState } from '@/lib/mastery'
 import { MasteryBadge } from '@/components/MasteryBadge'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { INK_MENU, inkMenuItem } from '@/components/ui/ink'
@@ -103,6 +104,7 @@ export function ConceptActionMenu({
   rows = 'all',
   levelRow = false,
 }: ConceptActionMenuProps) {
+  const inPlan = useInTodaysPlan()
   const more = rows === 'more'
   const [showQuestionsModal, setShowQuestionsModal] = useState(false)
   const [showLearningProgress, setShowLearningProgress] = useState(false)
@@ -256,7 +258,7 @@ export function ConceptActionMenu({
           onClick={() => { setShowLearningProgress(true); onClose() }}
           className={ACTION_MENU_ROW_CLASS}
         >
-          <span className="flex w-4 shrink-0 justify-center"><LevelSquare state={masteryState ?? 'new'} size="sm" decorative /></span>
+          <span className="flex w-4 shrink-0 justify-center"><LevelSquare state={masteryState ?? 'new'} size="sm" today={inPlan(entry.name)} decorative /></span>
           <span className="flex-1 whitespace-nowrap text-left">{MASTERY_LABEL[masteryState ?? 'new']}</span>
         </button>
       )}

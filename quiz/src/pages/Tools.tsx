@@ -23,6 +23,7 @@ import { resolveToolsTab } from '@/lib/apply'
 import { highlightMatch } from '@/components/SearchHighlight'
 import { ToolsSearchBar, type Crumb } from '@/components/tools/ToolsSearchBar'
 import { ApplyRow, Chevron } from '@/components/apply/ApplyParts'
+import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
@@ -203,6 +204,7 @@ function ToolList({ children }: { children: ReactNode }) {
  * search result also says the question the tool answers, where the match may be.
  */
 function ToolRow({ spec, query = '', level }: { spec: ToolSpec; query?: string; level: MasteryState }) {
+  const inPlan = useInTodaysPlan()
   return (
     <Link
       to={toolPath(spec)}
@@ -210,7 +212,7 @@ function ToolRow({ spec, query = '', level }: { spec: ToolSpec; query?: string; 
       data-testid="tool-row"
       data-flip={`tool:${spec.id}`}
     >
-      <LevelSquare state={level} size="sm" className="h-4 w-4 rounded-[4px]" />
+      <LevelSquare state={level} size="sm" today={inPlan(toolConcept(spec))} className="h-4 w-4 rounded-[4px]" />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[17px] font-medium">{highlightMatch(spec.name, query)}</span>
         {query && <span className="line-clamp-2 text-sm">{highlightMatch(spec.answers, query)}</span>}
@@ -253,6 +255,7 @@ export function ToolPage({ slug }: { slug: string }) {
   // The tool's concept: the reader's level on it, and the questions "Practice this" starts.
   const concept = spec ? toolConcept(spec) : null
   const { levelOf } = useConceptLevels()
+  const inPlan = useInTodaysPlan()
   const questionCount = useConceptQuestionCount(concept)
   const footRef = useRef<HTMLDivElement>(null)
   const hasFoot = !!concept && !!questionCount
@@ -289,6 +292,7 @@ export function ToolPage({ slug }: { slug: string }) {
             persist
             examKey={examKey}
             methodLevel={concept ? levelOf(concept) : undefined}
+            methodToday={inPlan(concept)}
             onPinAnswer={setPinned}
           />
       </div>

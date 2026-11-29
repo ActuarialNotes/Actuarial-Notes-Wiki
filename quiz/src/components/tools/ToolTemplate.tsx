@@ -123,6 +123,7 @@ export function ToolTemplate({
   persist = false,
   examKey,
   methodLevel,
+  methodToday = false,
   onPinAnswer,
 }: {
   spec: ToolSpec
@@ -135,6 +136,8 @@ export function ToolTemplate({
   examKey: string | null
   /** The reader's level on the tool's concept, drawn on the "Learn the method" row. */
   methodLevel?: MasteryState
+  /** The tool's concept is in today's study plan: its square wears the plan's outline. */
+  methodToday?: boolean
   /** Told the answer while its card is scrolled out of view, and null once it is back. */
   onPinAnswer?: (answer: PinnedAnswer | null) => void
 }) {
@@ -418,7 +421,7 @@ export function ToolTemplate({
       {onOpenMethod && (
         <ApplyRow
           onClick={onOpenMethod}
-          leading={<LevelSquare state={methodLevel ?? 'new'} size="sm" className="h-4 w-4 rounded-[4px]" />}
+          leading={<LevelSquare state={methodLevel ?? 'new'} size="sm" today={methodToday} className="h-4 w-4 rounded-[4px]" />}
           label="Learn the method"
           className="border-y border-border px-1"
           testId="tool-learn-method"

@@ -26,7 +26,7 @@ const PILL =
 
 export interface PillState {
   state: MasteryState
-  /** In today's session: the pill is outlined in the text colour. */
+  /** In today's session: the pill is outlined in the plan's colour (the tint). */
   today: boolean
   /** The vault has no page for it yet: drawn, not pressable. */
   missing: boolean
@@ -49,7 +49,7 @@ function ConceptPill({
 }) {
   const edge = look.active
     ? 'border-2 border-foreground bg-foreground text-background [&_[data-level]]:outline [&_[data-level]]:outline-1 [&_[data-level]]:outline-background'
-    : look.today ? 'border-2 border-foreground' : 'border border-border'
+    : look.today ? 'border-2 border-tint' : 'border border-border'
   const body = (
     <>
       <LevelSquare state={look.state} size="sm" decorative />

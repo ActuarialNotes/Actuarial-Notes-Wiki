@@ -100,29 +100,27 @@ dependency-free, hand-written-SVG approach `generate_concept_figures.py` takes, 
 the same reasons (no matplotlib, ~3 KB a file, and `raw.githubusercontent.com`
 serves `.svg` as `image/svg+xml`, so an `<img src>` renders it).
 
-### The shape: a band of colour over paper
+### The shape: ink on paper
 
-The jacket is two-tone. The top 236 px is a band of the publisher's colour carrying
-a drawing of the subject; everything below is paper with the title set large in
-black, the byline under it, and the citation on a hairline at the foot.
+The jacket is black and white (decided 2026-11-29, `docs/image-refresh-plan.md` I2). The
+top 236 px carries a drawing of the subject in ink, cut off by a 2 px rule; below it is
+white paper with the title set large in black, the byline under it, and the citation on
+a hairline at the foot. There is no grey and no publisher colour.
 
-Three things follow from that split, and they are the design:
+Three things follow from that, and they are the design:
 
-- **The band says whose it is, before anything is legible.** Colour is keyed off
-  `Publisher`, so a shelf of CAS study notes is one navy-and-gold series and the
-  ASOPs another. See the `JACKETS` table.
 - **The drawing says what it is about.** At the 64–112 px the metadata card renders
-  a cover at, a title is a grey smudge and a picture is not — so the band carries
-  one, cropped by its own edge rather than fitted inside it.
-- **The paper says what it is.** Black on off-white is the most readable thing the
-  format allows, and it makes the jacket the brightest object on the Resources page.
-  That is deliberate: on the app's dark canvas, a shelf of pale objects reads as a
-  shelf, where a shelf of dark ones reads as more chrome.
+  a cover at, a title is a grey smudge and a picture is not, so the top of the jacket
+  carries one, cropped by its own edge rather than fitted inside it.
+- **The words say whose it is.** With no colour per publisher, the publisher is named
+  in the imprint at the foot, as the Store and the reference card already do. When the
+  imprint and the citation would run into each other, the citation moves up a line.
+- **The paper says what it is.** Black on white is the most readable thing the format
+  allows, and on the app's black ground a shelf of pale objects reads as a shelf. The
+  29 real jackets keep their colour and are the only colour on the shelf.
 
-Unlike a concept figure, a cover **does not follow the theme**. A figure ships a
-`prefers-color-scheme` override because it has to stay legible on the app's dark
-canvas and the light published site alike; a cover is a picture of an object, and a
-real jacket does not invert when the room lights go off. The palette is fixed.
+Unlike a concept figure, a cover **does not follow the theme**. A cover is a picture of
+an object, and a real jacket does not invert when the room lights go off.
 
 ### The subject drawings
 
@@ -142,8 +140,9 @@ a triangle before it is a shield):
 | `shield` | a shield with its tick cut out | ASOPs and other standards |
 | `lattice` | a grid of points and one disc | the fallback, when nothing else fits |
 
-Two marks run through all nine — an outline ring at the left and a stripe near the
-band's foot — so nine drawings still read as one series. Add a motif by writing a
+Two marks run through all nine (an outline ring at the left and a hairline near the
+rule) so nine drawings still read as one series. A drawing is solid ink or an outline,
+never a tint. Add a motif by writing a
 function in `cover_motifs.py` and a pattern in `SUBJECTS`; a source that matches
 nothing gets `lattice` rather than a blank band.
 
@@ -152,9 +151,9 @@ nothing gets `lattice` rather than a blank band.
 | Front matter | On the cover |
 | --- | --- |
 | `Title` | the title, set large in black; the part after `: ` drops to a smaller line beneath |
-| `Type` (or a `Study Note` / `Monograph` prefix on `Edition`) | the small caps in the band; defaults to `Textbook` |
+| `Type` (or a `Study Note` / `Monograph` prefix on `Edition`) | the small caps over the drawing; defaults to `Textbook` |
 | `Authors` / `Author` | the byline, shortened to surnames |
-| `Publisher` | the imprint at the foot, **the band colour**, and the accent |
+| `Publisher` | the imprint at the foot |
 | `Code`, `Edition`, `Year` | the citation at the foot right — `ASOP No. 43 · 2007`, `5th ed. · 2016` |
 
 Three of those rows are worth spelling out:
@@ -171,9 +170,8 @@ Three of those rows are worth spelling out:
   is never reduced to a surname, and is dropped entirely when the imprint line is
   about to name it anyway (the same rule `ResourceMetaCard` applies to its publisher
   chip).
-- **The colour is the publisher's, not the page's.** An unrecognised publisher gets
-  the neutral slate default — add a row to `JACKETS` rather than letting a house
-  drift.
+- **The imprint is the publisher as the front matter spells it.** Set in small caps,
+  it drops to a smaller size when it would take more than 60% of the line.
 
 ### The type is measured, not estimated
 

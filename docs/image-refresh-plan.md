@@ -1,6 +1,6 @@
 # Image refresh: the images in the redesign's look
 
-_Plan, 2026-11-29. The figure kit is black and white (six builders redrawn); nothing is regenerated yet. It settles `docs/redesign-spec.md` §10 question 4
+_Plan, 2026-11-29. Built: all 545 figures redrawn in the Mass style and all generated covers regenerated in black and white; the display changes are in progress. It settles `docs/redesign-spec.md` §10 question 4
 (whether the concept figures go monochrome) and `docs/redesign-consistency-review.md` item 2.4,
 and reviews how every image is shown._
 
@@ -147,7 +147,7 @@ carry the idea:
 - **B, Line.** A drafting sheet: thin even lines, dimension marks, dotted construction lines,
   and one solid element, the thing the concept is about.
 
-`scripts/explorations/cover_variants.py` draws the cover variants.
+Direction A was chosen. Its kit is `scripts/figures/mass_kit.py` and its brief `scripts/figures/BRIEF.md`.
 
 ## 6. Phases
 

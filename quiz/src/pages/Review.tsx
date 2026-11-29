@@ -13,7 +13,7 @@ import { QuestionCard } from '@/components/QuestionCard'
 import { AnswerDot } from '@/components/AnswerDot'
 import { LevelSquare } from '@/components/LevelSquare'
 import { ResultsBar } from '@/components/session/SessionProgress'
-import { GainMark, SyllabusBar } from '@/components/today/TodayTiles'
+import { SyllabusGain } from '@/components/session/SyllabusGain'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { formatScore, quizPoints, scoredQuestions } from '@/lib/quizScore'
 import { Button } from '@/components/ui/button'
@@ -457,19 +457,12 @@ export default function Review() {
             ))}
           </ul>
           {syllabusFigures && progressKey && (
-            <button
-              type="button"
-              onClick={() => navigate(syllabus?.fileName ? wikiRoute({ kind: 'exam', name: syllabus.fileName }) : '/wiki')}
-              aria-label={`Syllabus: ${syllabusFigures.pct}% covered${syllabusFigures.gain > 0 ? `, up ${syllabusFigures.gain}` : ''}`}
-              className="mt-2 grid min-h-[44px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span className="text-[15px]">Syllabus</span>
-              <SyllabusBar pct={syllabusFigures.pct} gain={syllabusFigures.gain} />
-              <span className="flex items-baseline gap-2 text-base font-bold tabular-nums">
-                {syllabusFigures.pct}%
-                <GainMark gain={syllabusFigures.gain} className="text-sm" />
-              </span>
-            </button>
+            <SyllabusGain
+              pct={syllabusFigures.pct}
+              gain={syllabusFigures.gain}
+              ready={celebrationsReady && celebrationsDone}
+              onOpen={() => navigate(syllabus?.fileName ? wikiRoute({ kind: 'exam', name: syllabus.fileName }) : '/wiki')}
+            />
           )}
         </section>
       )}

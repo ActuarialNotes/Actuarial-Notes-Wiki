@@ -26,7 +26,7 @@ function climbing(): Array<[SoundEvent, SoundRecipe]> {
 }
 
 /** The cues that celebrate something, as opposed to acknowledging a press. */
-const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 'reward', 'streak',
+const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 'syllabusTick', 'reward', 'streak',
   'complete', 'begin', 'launch'] as const
 
 /**
@@ -683,8 +683,9 @@ describe('sound catalogue', () => {
       // Most cues mark a distinct event and have nothing to count. The ones
       // that climb all fire repeatedly on the same action: a run of right
       // answers, a deck of finished cards clearing one after another, and a
-      // run of concepts leveling up on the same completion ceremony.
-      expect(climbing().map(([event]) => event).sort()).toEqual(['correct', 'fileAway', 'levelUpStep'])
+      // run of concepts leveling up on the same completion ceremony, and the
+      // syllabus counting up a point at a time on the results.
+      expect(climbing().map(([event]) => event).sort()).toEqual(['correct', 'fileAway', 'levelUpStep', 'syllabusTick'])
     })
   })
 

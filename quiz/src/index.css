@@ -2508,6 +2508,20 @@ summary .katex-display,
   transition: width 500ms var(--paper-ease);
 }
 
+/* A figure counted up a step at a time (the results' syllabus): each new
+   value lands with a small bump. Restarted by remounting on the value. */
+.count-bump {
+  display: inline-block;
+  animation: count-bump 180ms var(--paper-ease);
+}
+@keyframes count-bump {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .count-bump { animation: none; }
+}
+
 .rise-in {
   animation: rise-in 220ms var(--paper-ease) backwards;
 }

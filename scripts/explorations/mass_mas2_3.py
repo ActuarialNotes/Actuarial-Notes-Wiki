@@ -162,7 +162,7 @@ def _purity_tree(f, shares, nums, values):
         f.line(root[0], root[1] + 17, x, y - 17, cls="", stroke=INK, stroke_width="2")
     for (x, y), s, n, v in zip((root, left, right), shares, nums, values):
         _split_bar(f, x, y, s, nums=n)
-        label(f, x, y + 46, v, size=13)
+        label(f, x, y - 30 if y == root[1] else y + 46, v, size=13)
 
 
 @mass("Gini Index", "A node split in two, each node a bar of its two classes with class "
@@ -200,7 +200,7 @@ def tree_ensemble():
     f = vcard()
     s = 0.38
     for x in (72, 180, 288):
-        _tree(f, x + 10 * s, 106, s)
+        _tree(f, x + 23 * s, 106, s)
         _arrow(f, x, 202, BCX + (x - BCX) * 0.22, 278)
     _yhat(f, BCX, 306, 24)
     label(f, BCX, 358, "combined", size=13)
@@ -224,10 +224,10 @@ def bagging():
     for d, y in zip(draws, ys):
         cells(y - 9, d)
         _arrow(f, x0 + 6 * c + 4, y, 186, y)
-        _tree(f, 226 + 10 * 0.26, y - 29, 0.26)
+        _tree(f, 224 + 23 * 0.28, y - 31, 0.28)
         _arrow(f, 266, y, 292, 230 + (y - 230) * 0.4)
-    _yhat(f, 314, 230, 20)
-    label(f, 314, 272, "average", size=12)
+    _yhat(f, 316, 230, 20)
+    label(f, 316, 300, "average", size=12)
     return f
 
 
@@ -359,8 +359,8 @@ V = (0.8, 0.6)           # PC2, at right angles
 def _cloud(f, cx=PC_C[0], cy=PC_C[1], k=1.0):
     u = _rng(41)
     n = _normal(u)
-    for _ in range(40):
-        a, b = n() * 58 * k, n() * 17 * k
+    for _ in range(44):
+        a, b = n() * 66 * k, n() * 18 * k
         a = max(min(a, 120 * k), -120 * k)
         x, y = cx + a * U[0] + b * V[0], cy + a * U[1] + b * V[1]
         f.circle(x, y, 4.2, fill="none", stroke=INK, stroke_width="2")
@@ -383,10 +383,10 @@ def _axis_line(f, length, vec, width, halo=True, cx=PC_C[0], cy=PC_C[1]):
 def pca():
     f = vcard()
     _cloud(f)
-    _axis_line(f, 50, V, 3)
+    _axis_line(f, 66, V, 3)
     _, end1 = _axis_line(f, 150, U, 6)
     label(f, end1[0] + 14, end1[1] + 8, "PC1", anchor="start", size=14)
-    p2 = (PC_C[0] + V[0] * 50, PC_C[1] + V[1] * 50)
+    p2 = (PC_C[0] + V[0] * 66, PC_C[1] + V[1] * 66)
     label(f, p2[0] + 8, p2[1] + 16, "PC2", anchor="start", size=13)
     return f
 
@@ -484,8 +484,8 @@ def knn():
     pts = []
     for _ in range(28):
         x, y = 36 + 288 * u(), 86 + 290 * u()
-        nz = (u() - 0.5) * 70
-        pts.append((x, y, (y + nz) < 0.9 * (x - BCX) + 260 - 40))
+        nz = (u() - 0.5) * 60
+        pts.append((x, y, (y - x + nz) > -60))
     pts = [p for p in pts if math.dist(q, p[:2]) > 26]
     # the five nearest, placed so four are solid and one ringed
     near = [(q[0] - 30, q[1] - 22, True), (q[0] + 26, q[1] - 30, True),

@@ -156,44 +156,45 @@ def types_of_insurance():
     return f
 
 
-def _emergence(f, pattern, first_label, tail_label=None, tail_at=None):
+def _emergence(f, pattern, first_label):
     """A row of columns, one per age: the whole ultimate as an outline, solid up
     to the share reported, hatched above it for what is still to come."""
-    x0, x1, yb, h = 46, 330, 352, 236
+    x0, x1, yb, h = 40, 330, 350, 232
     n = len(pattern)
     step = (x1 - x0) / n
-    w = step - 10
+    w = step - 12
+    cols = []
     for k, p in enumerate(pattern):
-        x = x0 + step * k + 5
+        x = x0 + step * k + 6
+        cols.append(x)
         f.rect(x, yb - h, w, h, fill="none", stroke=INK, stroke_width="2")
         if p < 1:
             f.rect(x, yb - h, w, h * (1 - p), fill=hatch(f), stroke=INK,
                    stroke_width="2")
         f.rect(x, yb - h * p, w, h * p, fill=INK)
-        if k % 2 == 0:
-            label(f, x + w / 2, yb + 20, str(12 * (k + 1)), size=11, bold=False)
+        label(f, x + w / 2, yb + 20, AGES[k], size=11, bold=False)
     baseline(f, x0, x1, yb)
-    label(f, x0 + 5 + w / 2, yb - h * pattern[0] / 2 + 6, first_label, size=10,
+    label(f, cols[0] + w / 2, yb - h * pattern[0] + 22, first_label, size=11,
           on_ink=True)
-    if tail_label:
-        k = tail_at
-        label(f, x0 + step * k + 5 + w / 2, yb - h - 12, tail_label, size=12)
-    label(f, x0 + 5, yb - h - 12, "ultimate", anchor="start", size=12)
-    return f
+    label(f, x0 + 6, yb - h - 12, "ultimate", anchor="start", size=12)
+    label(f, x1, yb + 40, "age in months", anchor="end", size=11, bold=False)
+    return cols, w, yb, h
 
 
-@mass("Long Tail Lines", "Eight columns for ages 12 to 96 months, each the ultimate as "
+@mass("Long Tail Lines", "Five columns for ages 12 to 60 months, each the ultimate as "
       "an outline filled solid to the share reported: 52.6% at 12 months, the hatched "
-      "unreported part still showing out to 72 months")
+      "unreported part still showing at every age out to 60 months")
 def long_tail_lines():
     f = vcard()
-    _emergence(f, LONG_P, "52.6%")
-    x = 46 + (330 - 46) / 8 * 1 + 5 + ((330 - 46) / 8 - 10) / 2
-    label(f, x + 52, 352 - 236 + 34, "IBNR", size=13)
+    cols, w, yb, h = _emergence(f, LONG_P, "52.6%")
+    # the unreported part named on a patch of ground cut into the hatch
+    cx, cy = cols[0] + w / 2, yb - h + h * (1 - LONG_P[0]) / 2
+    f.rect(cx - 25, cy - 12, 50, 22, fill=SURF, stroke=INK, stroke_width="2")
+    label(f, cx, cy + 5, "IBNR", size=11)
     return f
 
 
-@mass("Short Tail Insurance", "Eight columns for ages 12 to 96 months, each the ultimate "
+@mass("Short Tail Insurance", "Five columns for ages 12 to 60 months, each the ultimate "
       "as an outline filled solid to the share reported: 94% at 12 months and complete "
       "by 36, so the hatched unreported part is a sliver at the left")
 def short_tail_insurance():
@@ -255,9 +256,9 @@ def age_to_age_factor():
             label(f, cx, cy + 5, _m(row[j]), size=10, on_ink=True)
     cx, cy = at[(4, 1)]
     label(f, cx, cy + 5, "2,250", size=10)
-    ya = GY - 22
-    f.arrow(at[(0, 0)][0] + 4, ya, at[(0, 1)][0] - 4, ya, colour=INK, width=2)
-    label(f, at[(0, 1)][0] + 8, ya - 10, "× 1.500", anchor="start", size=13)
+    ya = GY - 18
+    f.arrow(at[(0, 0)][0] - 6, ya, at[(0, 1)][0] + 6, ya, colour=INK, width=2)
+    label(f, (at[(0, 0)][0] + at[(0, 1)][0]) / 2, ya - 12, "× 1.500", size=13)
     return f
 
 
@@ -277,7 +278,7 @@ def cumulative_development_factor():
     facs = LDF + [TAIL]
     for k, fac in enumerate(facs):
         x = at[(4, k + 1)][0] if k < 4 else tx + cw / 2
-        label(f, x, cy + 5, f"{fac:.2f}" if k else "1.5", size=10)
+        label(f, x, cy + 5, f"{fac:.3f}", size=10)
     yb = y0 + ch * 5 + 10
     xl, xr = x0 + 2, tx + cw - 2
     f.line(xl, yb, xr, yb, cls="", stroke=INK, stroke_width="2")
@@ -318,7 +319,7 @@ def _px(v, x0=40, x1=320, top=U_CL):
       "last two marking the 2,250 still unpaid")
 def paid_losses():
     f = vcard()
-    y, h = 196, 64
+    y, h = 212, 64
     p, r = PAID[4][0], TRI[4][0]
     f.rect(_px(0), y, _px(p) - _px(0), h, fill=INK)
     f.rect(_px(p), y, _px(r) - _px(p), h, fill="none", stroke=INK, stroke_width="2")
@@ -444,7 +445,7 @@ def case_outstanding_development_method():
     # the fan from the case reserve to the payments it becomes
     for xa, xb in ((_px(p), _px(p)), (_px(r), _px(U_CL))):
         f.line(xa, top + h, xb, bot, cls="", stroke=INK, stroke_width="2")
-    label(f, (_px(r) + _px(U_CL)) / 2 + 26, (top + h + bot) / 2 + 6, "× 2.500", size=13)
+    label(f, (_px(r) + _px(U_CL)) / 2 + 50, (top + h + bot) / 2 + 6, "× 2.500", size=13)
     f.rect(_px(0), bot, _px(U_CL) - _px(0), h, fill=INK)
     knockout_lines(f, xs=[_px(p)], box=(0, bot, 0, bot + h), width=3)
     label(f, (_px(0) + _px(p)) / 2, bot + h / 2 + 6, "600", size=11, on_ink=True)

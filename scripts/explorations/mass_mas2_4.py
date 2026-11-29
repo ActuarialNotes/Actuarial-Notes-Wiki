@@ -50,6 +50,18 @@ def _line(f, x1, y1, x2, y2, width=2.0, dash=None, colour=INK, cap="round"):
            stroke_linecap=cap, **kw)
 
 
+def _arrow(f, x1, y1, x2, y2, width=2.4, head=11.0):
+    """A heavy arrow: a line and a solid head ending at (x2, y2). The kit's
+    `f.arrow` sets its line with the `.thin` class, which holds it at the
+    floor whatever width is asked for."""
+    d = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / d, (y2 - y1) / d
+    bx, by = x2 - head * ux, y2 - head * uy
+    _line(f, x1, y1, bx + 1 * ux, by + 1 * uy, width=width, cap="butt")
+    w = head * 0.55
+    f.polygon([(x2, y2), (bx - uy * w, by + ux * w), (bx + uy * w, by - ux * w)], fill=INK)
+
+
 def _dot(f, x, y, r=5.5):
     f.circle(x, y, r, fill=INK)
 
@@ -124,8 +136,8 @@ def kmeans_clustering():
                  stroke_dasharray="4 3")
         d = math.hypot(_px(cx) - _px(sx), _py(cy) - _py(sy))
         ux, uy = (_px(cx) - _px(sx)) / d, (_py(cy) - _py(sy)) / d
-        f.arrow(_px(sx) + 15 * ux, _py(sy) + 15 * uy, _px(cx) - 18 * ux,
-                _py(cy) - 18 * uy, colour=INK, width=2)
+        _arrow(f, _px(sx) + 15 * ux, _py(sy) + 15 * uy, _px(cx) - 17 * ux,
+               _py(cy) - 17 * uy, width=2.4, head=10)
     for g in groups:
         for x, y in g:
             _dot(f, _px(x), _py(y))
@@ -168,8 +180,8 @@ def hierarchical_clustering():
         _leaf(f, x, base)
     for i, x in enumerate(xs):
         label(f, x, base + 32, str(i + 1), size=13)
-    for (cx, y), h in ((a, 2), (b, 4)):
-        label(f, cx, y - 10, str(h), size=13)
+    for (cx, y), h, xl in ((a, 2, xs[0]), (b, 4, xs[2])):
+        label(f, xl - 10, y + 6, str(h), anchor="end", size=13)
     label(f, BCX, hy(10) - 10, "10", size=13)
     yc = hy(7)
     _line(f, BX0 + 8, yc, BX1 - 8, yc, width=2.4, dash="7 5", cap="butt")
@@ -281,10 +293,9 @@ def activation_function():
     label(f, zx(z) - 12, gy(z) - 2, "1.1", anchor="end", size=13)
     label(f, zx(z) + 14, gy(s) + 22, "0.75", anchor="start", size=13)
     label(f, zx(2.0) - 4, gy(2.0) - 14, "ReLU", anchor="middle", size=13)
-    label(f, zx(-3.0), gy(1.0) - 34, "sigmoid", anchor="start", size=13)
+    label(f, zx(2.62), gy(0.93) + 26, "sigmoid", anchor="middle", size=13)
     _line(f, zx(z), yb, zx(z), yb + 6, width=2, cap="butt")
     label(f, zx(z), yb + 26, "z = 1.1", size=12, bold=False)
-    label(f, zx(-2.4), yb + 26, "z", size=13)
     return f
 
 
@@ -306,11 +317,11 @@ def backpropagation():
             f.circle(x, y, r, fill=SURF, stroke=INK, stroke_width="2.4")
             label(f, x, y + 8, n, size=17)
     yt, ybk = y - 78, y + 78
-    f.arrow(xs[0] - 8, yt, xs[-1] + 8, yt, colour=INK, width=2)
+    _arrow(f, xs[0] - 8, yt, xs[-1] + 8, yt, width=2.4)
     label(f, BCX, yt - 14, "forward", size=13)
     # the backward pass: one heavy arrow back from the loss, a step to each unit
     for a, b in zip(xs[::-1], xs[::-1][1:]):
-        f.arrow(a - 6, ybk, b + 10, ybk, colour=INK, width=4)
+        _arrow(f, a, ybk, b + 4, ybk, width=4.4, head=15)
     for x in xs[:-1]:
         _line(f, x, ybk - 6, x, y + r + 6, width=2, dash="3 4", cap="butt")
     label(f, BCX, ybk + 32, "∂L/∂w", size=14)
@@ -379,10 +390,10 @@ def auroc():
     _line(f, *P(0, 0), *P(1, 1), width=2.4, dash="7 5", cap="butt")
     f.line(*P(0, 0), *P(1, 1), cls="", stroke=SURF, stroke_width="2.4",
            stroke_dasharray="7 5", clip_path="url(#aurocA)")
-    lx, ly = P(0.72, 0.36)
+    lx, ly = P(0.74, 0.14)
     label(f, lx, ly, "0.667", size=17, on_ink=True)
-    cx, cy = P(0.2, 0.8)
-    label(f, cx, cy, "chance", size=13)
+    cx, cy = P(0.6, 0.36)
+    label(f, cx, cy, "chance", size=12, on_ink=True)
     for v, t in ((0, "0"), (1, "1")):
         label(f, P(v, 0)[0], yb + 24, t, size=12, bold=False)
     label(f, P(0.5, 0)[0], yb + 26, "FPR", size=12)
@@ -417,13 +428,14 @@ def lift():
         else:
             f.rect(x - bw / 2 + 1, yb - h + 1, bw - 2, h - 1, fill="none", stroke=INK,
                    stroke_width="2")
-        label(f, x, yb - h - 10, f"{v:.2f}", size=11)
+        if i in (0, 4):
+            label(f, x, yb - h - 10, f"{v:.2f}", size=12)
     y1 = yb - ACTUAL[0] * k
     _line(f, xs[0] + bw / 2, y1, xs[4] - bw / 2 - 2, y1, width=2.4, dash="7 5",
           cap="butt")
     xa = xs[4] - bw / 2 - 16
-    f.arrow(xa, y1, xa, yb - ACTUAL[4] * k + 2, colour=INK, width=2.4)
-    label(f, xa - 8, (y1 + yb - ACTUAL[4] * k) / 2 + 10, "× 2.1", anchor="end", size=15)
+    _arrow(f, xa, y1, xa, yb - ACTUAL[4] * k + 1, width=2.6, head=12)
+    label(f, xa - 10, yb - 1.30 * k, "× 2.1", anchor="end", size=15)
     _quantile_axis(f, xs, yb, x0, x1)
     return f
 
@@ -447,10 +459,8 @@ def quantile_plot():
     _line(f, xs[4] + 2, yb - ACTUAL[4] * k, xg + 4, yb - ACTUAL[4] * k, width=2,
           dash="3 3", cap="butt")
     label(f, xs[4] - bw / 2 - 1, yb - ACTUAL[4] * k - 10, "1.42", size=12)
-    label(f, xs[4] + bw / 2 + 1, yb - PRED[4] * k + 22, "1.33", size=11)
-    label(f, xs[0] - bw / 2 - 1, yb - ACTUAL[0] * k - 32, "actual", size=12)
-    label(f, xs[0] + bw / 2 + 6, yb - PRED[0] * k - 10, "predicted", anchor="start",
-          size=12)
+    label(f, xs[0] - 1, yb - ACTUAL[0] * k - 12, "actual", anchor="end", size=12)
+    label(f, xs[0] + 2, yb - PRED[0] * k - 34, "predicted", anchor="start", size=12)
     _quantile_axis(f, xs, yb, x0, x1)
     return f
 
@@ -482,10 +492,10 @@ def double_lift_chart():
                stroke=INK, stroke_width="2")
     label(f, xs[0] - bw - gap, yb - DL_CUR[0] * k - 10, "current", size=12,
           anchor="middle")
-    label(f, xs[4] + 4, yb - DL_ACTUAL[4] * k - 30, "actual", size=12, anchor="end")
-    label(f, xs[4] + bw + gap, yb - DL_NEW[4] * k - 10, "new", size=12)
+    label(f, xs[4], yb - DL_ACTUAL[4] * k - 12, "actual", size=12)
+    label(f, xs[3] + bw + gap, yb - DL_NEW[3] * k - 12, "new", size=12)
     baseline(f, x0, x1, yb)
     for i, x in enumerate(xs):
         label(f, x, yb + 22, str(i + 1), size=12, bold=False)
-    label(f, BCX, yb + 46, "ŷ_new / ŷ_current", size=12)
+    label(f, BCX, yb + 46, "ŷ_{new} / ŷ_{current}", size=12)
     return f

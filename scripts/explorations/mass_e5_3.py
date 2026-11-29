@@ -88,8 +88,8 @@ def expense_ratio():
     xr = cx + w / 2 + 12
     label(f, xr, (tops[0] + tops[1]) / 2 + 6, "fixed 4.8%", anchor="start", size=12)
     label(f, xr, (tops[1] + tops[2]) / 2 + 6, "variable 26%", anchor="start", size=12)
-    label(f, cx, (tops[1] + tops[2]) / 2 + 7, "30.8%", size=15, on_ink=True)
-    label(f, cx, tops[2] - 12, "premium $520", size=12)
+    label(f, cx, tops[2] - 12, "expenses 30.8%", size=13)
+    label(f, cx, YB + 24, "premium $520", size=12)
     return f
 
 
@@ -267,9 +267,10 @@ def ratemaking_constraints():
     f.rect(xb - w / 2, YB - 5 * k, w, 5 * k, fill=INK)
     ylid = YB - 5 * k
     f.rect(54, ylid - 6, 252, 6, fill=INK)
-    label(f, xa, YB - 100 * IND_CHG * k - 12, "indicated +7.3%", size=12)
+    label(f, xa, YB - 100 * IND_CHG * k - 12, "+7.3%", size=13)
     label(f, xb, YB - 2.5 * k + 6, "+5%", size=14, on_ink=True)
-    label(f, xa, YB - 2.5 * k + 6, "filed", size=12)
+    label(f, xa, YB + 24, "indicated", size=12)
+    label(f, xb, YB + 24, "filed", size=12)
     for cx, icon, name in ((64, building, "regulator"), (196, document, "law"),
                            (290, person, "market")):
         icon(f, cx, 122, 42, solid=True)
@@ -316,7 +317,8 @@ def minimum_premium():
     ym = YB - mp * k
     f.line(40, ym, 322, ym, cls="", stroke=INK, stroke_width="2.5",
            stroke_dasharray="7 4")
-    label(f, 40, ym - 12, "minimum $150", anchor="start", size=12)
+    label(f, (xs[0] + xs[1]) / 2, ym - 34, "minimum", size=12)
+    label(f, (xs[0] + xs[1]) / 2, ym - 14, "$150", size=12)
     baseline(f, 36, 324, YB)
     for x, e in zip(xs, exps):
         label(f, x, YB + 22, f"{e:g}", size=11, bold=False)
@@ -336,7 +338,8 @@ def rating_algorithm():
     xs = [48 + 52.8 * j for j in range(6)]
     level = IND_RATE
     f.rect(xs[0] - w / 2, YB - level * k, w, level * k, fill=INK)
-    label(f, xs[0], YB - level * k - 12, "base", size=11)
+    label(f, xs[0], YB - level * k - 12, "$558", size=11)
+    label(f, xs[0], YB + 22, "base", size=11, bold=False)
     for j, (name, op) in enumerate(steps, start=1):
         new = op(level)
         x = xs[j]
@@ -349,8 +352,7 @@ def rating_algorithm():
         top = max(level, new)
         label(f, x, YB - top * k - 12, name, size=11)
         level = new
-    label(f, xs[5], YB - level * k - 34, f"${level:,.0f}", size=13)
-    label(f, xs[0], YB - IND_RATE * k / 2 + 6, "$558", size=11, on_ink=True)
+    label(f, xs[5], YB + 24, f"${level:,.0f}", size=13)
     baseline(f, 24, 336, YB)
     return f
 
@@ -435,7 +437,7 @@ def catastrophe_loss():
             f.rect(x - w / 2, YB - v * k, w, v * k, fill=INK)
     f.rect(x0, YB - 7 * k, x1 - x0, 7 * k, fill="none", stroke=INK, stroke_width="2.5")
     baseline(f, x0 - 4, x1 + 4, YB)
-    label(f, x1, YB - 7 * k - 10, "load 7%", anchor="end", size=13)
+    label(f, x0 + 2, YB - 7 * k - 10, "load 7%", anchor="start", size=13)
     label(f, x0 + step * 4.5, YB - 58 * k - 10, "58%", size=12)
     label(f, x0 + step * 11.5, YB - 41 * k - 10, "41%", size=12)
     for yr in (1, 10, 20):
@@ -460,7 +462,8 @@ def classification_ratemaking():
             f.rect(x0, y - hh / 2, pp * scale, hh, fill=INK)
         else:
             _piece(f, x0, y - hh / 2, pp * scale, hh, "outline")
-        label(f, x0 + pp * scale + 8, y + 6, f"{rel:.2f}", anchor="start", size=12)
+        xl = max(x0 + pp * scale, x0 + PP * scale) + 8
+        label(f, xl, y + 6, f"{rel:.2f}", anchor="start", size=12)
     xb = x0 + PP * scale
     f.line(xb, 82, xb, 372, cls="", stroke=INK, stroke_width="2", stroke_dasharray="4 3")
     f.line(x0, 82, x0, 372, cls="", stroke=INK, stroke_width="2")

@@ -17,6 +17,12 @@ export interface EpisodeChapter {
   end: number
 }
 
+/** A chapter's name in the player: a concept's name, or what a bridge is. */
+export function chapterLabel(c: EpisodeChapter): string {
+  if (c.kind !== 'bridge') return c.name
+  return c.name === 'intro' ? 'Intro' : c.name === 'outro' ? 'Wrap-up' : 'Worth a refresher'
+}
+
 /** The chapter playing at `time` (seconds); the last one past the end. */
 export function chapterIndexAt(chapters: EpisodeChapter[], time: number): number {
   if (chapters.length === 0) return -1

@@ -153,54 +153,83 @@ function isPointer(bullet: string): boolean {
 }
 
 /**
+ * One piece of a clip's script: the markdown it was read from (what the
+ * player's read-along draws) and the line(s) the voice was given for it.
+ * `role` says how it is drawn: the concept's name as a title, a fixed lead-in
+ * ("The idea.") as a label, the page's own words as body.
+ */
+export interface ScriptPiece {
+  role: 'title' | 'label' | 'body'
+  markdown: string
+  text: string
+}
+
+function joinPieces(pieces: ScriptPiece[] | null): string | null {
+  return pieces ? pieces.map(p => p.text).filter(Boolean).join('\n') : null
+}
+
+/**
  * A concept on today's plan, as a minute or so of audio: its name, its
  * definition, its first two formulas, a few of the opening's bullets (about
  * 110 words of them), *The idea* if the page has one, and its first exam
  * trap. Null for a page with no opening.
  */
-export function briefScript(name: string, markdown: string): string | null {
+export function briefPieces(name: string, markdown: string): ScriptPiece[] | null {
   const units = openingUnits(markdown)
-  const parts: string[] = []
+  const parts: ScriptPiece[] = []
+  const body = (md: string, text = spokenText(md)): ScriptPiece => ({ role: 'body', markdown: md, text })
   let definition = false
   let formulas = 0
   let extraWords = 0
   let extras = 0
   for (const unit of units) {
     if (unit.kind === 'paragraph' && !definition) {
-      parts.push(spokenText(unit.markdown))
+      parts.push(body(unit.markdown))
       definition = true
       continue
     }
     if (unit.kind === 'formula') {
       // Past the cap, stop: what follows a formula left out may refer to it.
       if (formulas++ >= BRIEF_MAX_FORMULAS) break
-      parts.push(spokenText(unit.markdown))
+      parts.push(body(unit.markdown))
       continue
     }
     if (isPointer(unit.markdown) || extras >= BRIEF_MAX_EXTRAS) continue
     const spoken = spokenText(unit.markdown)
     const words = wordCount(spoken)
     if (extras > 0 && extraWords + words > BRIEF_EXTRA_WORDS) continue
-    parts.push(spoken)
+    parts.push(body(unit.markdown, spoken))
     extraWords += words
     extras++
   }
-  const opening = parts.filter(Boolean)
+  const opening = parts.filter(p => p.text)
   if (opening.length === 0) return null
-  const lines = [`${spokenText(name)}.`, ...opening]
+  const pieces: ScriptPiece[] = [{ role: 'title', markdown: name, text: `${spokenText(name)}.` }, ...opening]
   const idea = ideaMarkdown(markdown)
-  if (idea) lines.push('The idea.', spokenText(idea))
+  if (idea) pieces.push({ role: 'label', markdown: 'The idea.', text: 'The idea.' }, body(idea))
   const trap = firstTrapMarkdown(markdown)
-  if (trap) lines.push('One exam trap.', spokenText(trap))
-  return lines.filter(Boolean).join('\n')
+  if (trap) pieces.push({ role: 'label', markdown: 'One exam trap.', text: 'One exam trap.' }, body(trap))
+  return pieces.filter(p => p.text)
+}
+
+export function briefScript(name: string, markdown: string): string | null {
+  return joinPieces(briefPieces(name, markdown))
 }
 
 /** A concept worth a refresher: its name and its definition paragraph, nothing more. */
-export function refresherScript(name: string, markdown: string): string | null {
+export function refresherPieces(name: string, markdown: string): ScriptPiece[] | null {
   const definition = openingUnits(markdown).find(u => u.kind === 'paragraph')
   if (!definition) return null
   const spoken = spokenText(definition.markdown)
-  return spoken ? `${spokenText(name)}.\n${spoken}` : null
+  if (!spoken) return null
+  return [
+    { role: 'title', markdown: name, text: `${spokenText(name)}.` },
+    { role: 'body', markdown: definition.markdown, text: spoken },
+  ]
+}
+
+export function refresherScript(name: string, markdown: string): string | null {
+  return joinPieces(refresherPieces(name, markdown))
 }
 
 export function buildScriptHashes(pages: Array<{ name: string; markdown: string }>): PodcastScriptHashes {

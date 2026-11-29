@@ -346,7 +346,10 @@ before touching that area**:
   joins the clips byte for byte into one track — every clip is CBR MP3 with no tags and no Xing
   header, which is what makes that work. The one `<audio>` and its lock-screen controls are
   `stores/podcastStore.ts`; the player is a pill in the resume dock
-  (`components/podcast/PodcastPlayer.tsx`, lazy). Read before touching anything named
+  (`components/podcast/PodcastPlayer.tsx`, lazy) that opens a popup — closing it minimises, only
+  *End episode* stops — and **Read along** (`components/podcast/ReadAlong.tsx`) shows the clip's
+  words with the spoken one marked, its timing estimated from the clip's length
+  (`lib/podcastReadAlong.ts`). Read before touching anything named
   `podcast*`.
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model

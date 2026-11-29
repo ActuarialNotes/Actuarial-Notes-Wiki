@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Three coefficient estimates drawn as dots with two-standard-error whiskers against zero, each tagged with its relativity; prior claim's whisker crosses zero</title>
+  <title>Three coefficient estimates as bars from zero, each with its two-standard-error interval drawn under it and its relativity at the end; prior claim's interval crosses zero, so its bar is hatched</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,41 +42,34 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="94" y1="348" x2="320" y2="348" class="axis"/>
-    <line x1="94" y1="90" x2="94" y2="348" class="axis"/>
-    <line x1="141.58" y1="348" x2="141.58" y2="352" class="tick"/>
-    <text x="141.58" y="364" text-anchor="middle" class="sm dim">0</text>
-    <line x1="189.16" y1="348" x2="189.16" y2="352" class="tick"/>
-    <text x="189.16" y="364" text-anchor="middle" class="sm dim">0.2</text>
-    <line x1="236.74" y1="348" x2="236.74" y2="352" class="tick"/>
-    <text x="236.74" y="364" text-anchor="middle" class="sm dim">0.4</text>
-    <line x1="284.32" y1="348" x2="284.32" y2="352" class="tick"/>
-    <text x="284.32" y="364" text-anchor="middle" class="sm dim">0.6</text>
-    <text x="320" y="380" text-anchor="end" class="sm dim">β̂</text>
-    <line x1="141.58" y1="348" x2="141.58" y2="90" class="thin dash" stroke="var(--dim)" stroke-width="1.3"/>
-    <polyline points="165.37,133 241.49,133" class="curve" stroke="#059669" stroke-width="2.4"/>
-    <line x1="165.37" y1="127" x2="165.37" y2="139" stroke="#059669" stroke-width="1.6"/>
-    <line x1="241.49" y1="127" x2="241.49" y2="139" stroke="#059669" stroke-width="1.6"/>
-    <circle cx="203.43" cy="133" r="5" fill="#059669"/>
-    <text x="86" y="137" text-anchor="end" class="sm">urban</text>
-    <text x="203.43" y="121" text-anchor="middle" class="sm bold">× 1.30</text>
-    <polyline points="196.29,204.67 281.94,204.67" class="curve" stroke="#059669" stroke-width="2.4"/>
-    <line x1="196.29" y1="198.67" x2="196.29" y2="210.67" stroke="#059669" stroke-width="1.6"/>
-    <line x1="281.94" y1="198.67" x2="281.94" y2="210.67" stroke="#059669" stroke-width="1.6"/>
-    <circle cx="239.12" cy="204.67" r="5" fill="#059669"/>
-    <text x="86" y="208.67" text-anchor="end" class="sm">young driver</text>
-    <text x="239.12" y="192.67" text-anchor="middle" class="sm bold">× 1.51</text>
-    <polyline points="136.82,276.33 231.98,276.33" class="curve" stroke="#d97706" stroke-width="2.4"/>
-    <line x1="136.82" y1="270.33" x2="136.82" y2="282.33" stroke="#d97706" stroke-width="1.6"/>
-    <line x1="231.98" y1="270.33" x2="231.98" y2="282.33" stroke="#d97706" stroke-width="1.6"/>
-    <circle cx="184.4" cy="276.33" r="5" fill="#d97706"/>
-    <text x="86" y="280.33" text-anchor="end" class="sm">prior claim</text>
-    <text x="184.4" y="264.33" text-anchor="middle" class="sm bold">× 1.20</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="128" y="103" width="68.12" height="30" fill="var(--s1)"/>
+    <line x1="154.2" y1="147" x2="238.04" y2="147" stroke="var(--s1)" stroke-width="3"/>
+    <line x1="154.2" y1="140" x2="154.2" y2="154" stroke="var(--s1)" stroke-width="3"/>
+    <line x1="238.04" y1="140" x2="238.04" y2="154" stroke="var(--s1)" stroke-width="3"/>
+    <text x="114.00" y="124.00" text-anchor="end" class="bold" style="font-size:14.4px">urban</text>
+    <text x="248.04" y="124.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.30</tspan></text>
+    <rect x="128" y="189" width="107.42" height="30" fill="var(--s1)"/>
+    <line x1="188.26" y1="233" x2="282.58" y2="233" stroke="var(--s1)" stroke-width="3"/>
+    <line x1="188.26" y1="226" x2="188.26" y2="240" stroke="var(--s1)" stroke-width="3"/>
+    <line x1="282.58" y1="226" x2="282.58" y2="240" stroke="var(--s1)" stroke-width="3"/>
+    <text x="114.00" y="210.00" text-anchor="end" class="bold" style="font-size:14.4px">young</text>
+    <text x="292.58" y="210.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.51</tspan></text>
+    <rect x="128" y="275" width="47.16" height="30" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="122.76" y1="319" x2="227.56" y2="319" stroke="var(--s1)" stroke-width="3"/>
+    <line x1="122.76" y1="312" x2="122.76" y2="326" stroke="var(--s1)" stroke-width="3"/>
+    <line x1="227.56" y1="312" x2="227.56" y2="326" stroke="var(--s1)" stroke-width="3"/>
+    <text x="114.00" y="296.00" text-anchor="end" class="bold" style="font-size:14.4px">prior claim</text>
+    <text x="237.56" y="296.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.20</tspan></text>
+    <line x1="128" y1="88" x2="128" y2="334" stroke="var(--s1)" stroke-width="2"/>
+    <text x="128.00" y="356.00" text-anchor="middle" style="font-size:14.4px">0</text>
   </g>
 </svg>

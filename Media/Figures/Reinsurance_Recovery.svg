@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The cedant's balance sheet carrying the full 2,250 of gross unpaid claims as a liability and the 640 due from the reinsurer as a separate asset</title>
+  <title>The insurer's 2,250 bar of gross unpaid claims, its top 640 hatched, with an arrow from the reinsurer's tower back to that piece: the 640 recoverable that leaves 1,610 net</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,33 +42,31 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="180" y1="90" x2="180" y2="370" class="rule"/>
-    <line x1="30" y1="370" x2="330" y2="370" class="axis"/>
-    <text x="100" y="100" text-anchor="middle" class="sm dim">assets</text>
-    <text x="260" y="100" text-anchor="middle" class="sm dim">liabilities</text>
-    <rect x="200" y="130" width="120" height="240" rx="4" fill="#7c3aed" fill-opacity="0.3" stroke="#7c3aed" stroke-width="1.2"/>
-    <text x="260" y="254" text-anchor="middle" class="sm bold">gross 2,250</text>
-    <rect x="40" y="301.73" width="120" height="68.27" rx="4" fill="#d97706" fill-opacity="0.4" stroke="#d97706" stroke-width="1.2"/>
-    <text x="100" y="339.87" text-anchor="middle" class="sm bold">recoverable 640</text>
-    <rect x="84.32" y="184" width="31.36" height="56" rx="2" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="90.48" y="190.72" width="6.72" height="5.6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="102.8" y="190.72" width="6.72" height="5.6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="90.48" y="201.92" width="6.72" height="5.6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="102.8" y="201.92" width="6.72" height="5.6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="90.48" y="213.12" width="6.72" height="5.6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="102.8" y="213.12" width="6.72" height="5.6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="90.48" y="224.32" width="6.72" height="5.6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="102.8" y="224.32" width="6.72" height="5.6" fill="#d97706" fill-opacity="0.55"/>
-    <text x="100" y="172" text-anchor="middle" class="sm bold">reinsurer</text>
-    <line x1="100" y1="244" x2="100" y2="297.73" class="thin" stroke="#d97706" stroke-width="1.8" marker-end="url(#ahd97706)"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="74" y="166.8" width="80" height="193.2" fill="var(--s1)"/>
+    <text x="114.00" y="259.40" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">net</text>
+    <text x="114.00" y="279.40" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">1,610</text>
+    <rect x="74" y="90" width="80" height="76.8" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="240.00" y1="128.00" x2="162.00" y2="128.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="201.00" y="116.00" text-anchor="middle" class="bold" style="font-size:15.6px">640</text>
+    <text x="201.00" y="154.00" text-anchor="middle" class="bold" style="font-size:13.2px">recoverable</text>
+    <rect x="250.4" y="92" width="43.2" height="72" rx="2" fill="var(--s1)"/>
+    <rect x="259.04" y="102.08" width="8.64" height="8.64" fill="var(--surf)"/>
+    <rect x="276.32" y="102.08" width="8.64" height="8.64" fill="var(--surf)"/>
+    <rect x="259.04" y="119.36" width="8.64" height="8.64" fill="var(--surf)"/>
+    <rect x="276.32" y="119.36" width="8.64" height="8.64" fill="var(--surf)"/>
+    <rect x="259.04" y="136.64" width="8.64" height="8.64" fill="var(--surf)"/>
+    <rect x="276.32" y="136.64" width="8.64" height="8.64" fill="var(--surf)"/>
+    <text x="272.00" y="186.00" text-anchor="middle" class="bold" style="font-size:14.4px">reinsurer</text>
+    <text x="114.00" y="80.00" text-anchor="middle" class="bold" style="font-size:14.4px">gross 2,250</text>
   </g>
 </svg>

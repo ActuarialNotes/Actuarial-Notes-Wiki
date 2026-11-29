@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Labelled claim and no-claim points on either side of a fitted boundary f̂</title>
+  <title>Points in two labelled kinds, claim as solid dots and no claim as rings, on either side of a fitted boundary f-hat</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,42 +42,42 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="40" y="72" width="294" height="310" rx="6" fill="var(--soft)" stroke="var(--edge)"/>
-    <circle cx="222.87" cy="256.36" r="3.8" fill="#3b82f6"/>
-    <circle cx="151.02" cy="318.69" r="3.8" fill="#3b82f6"/>
-    <circle cx="153.18" cy="171.61" r="3.8" fill="#e11d48"/>
-    <circle cx="264.12" cy="235.43" r="3.8" fill="#3b82f6"/>
-    <circle cx="244.14" cy="151.3" r="3.8" fill="#e11d48"/>
-    <circle cx="111.99" cy="343.49" r="3.8" fill="#3b82f6"/>
-    <circle cx="145.2" cy="333.48" r="3.8" fill="#3b82f6"/>
-    <circle cx="159.36" cy="104.78" r="3.8" fill="#e11d48"/>
-    <circle cx="197.44" cy="324.84" r="3.8" fill="#3b82f6"/>
-    <circle cx="256.61" cy="303.23" r="3.8" fill="#3b82f6"/>
-    <circle cx="256.98" cy="308.51" r="3.8" fill="#3b82f6"/>
-    <circle cx="267.29" cy="276.92" r="3.8" fill="#3b82f6"/>
-    <circle cx="74.28" cy="152.84" r="3.8" fill="#e11d48"/>
-    <circle cx="131.21" cy="269.49" r="3.8" fill="#3b82f6"/>
-    <circle cx="134.17" cy="124.91" r="3.8" fill="#e11d48"/>
-    <circle cx="90.5" cy="166.65" r="3.8" fill="#e11d48"/>
-    <circle cx="97.56" cy="240.54" r="3.8" fill="#e11d48"/>
-    <circle cx="277.65" cy="143.62" r="3.8" fill="#3b82f6"/>
-    <circle cx="99.87" cy="118.51" r="3.8" fill="#e11d48"/>
-    <circle cx="157.93" cy="193.12" r="3.8" fill="#e11d48"/>
-    <circle cx="165.71" cy="338.77" r="3.8" fill="#3b82f6"/>
-    <circle cx="82.57" cy="339.72" r="3.8" fill="#3b82f6"/>
-    <circle cx="172.44" cy="228.43" r="3.8" fill="#e11d48"/>
-    <circle cx="270.95" cy="246.35" r="3.8" fill="#3b82f6"/>
-    <circle cx="90.68" cy="267.16" r="3.8" fill="#e11d48"/>
-    <circle cx="183.56" cy="266.6" r="3.8" fill="#3b82f6"/>
-    <polyline points="51.76,337.36 322.24,94.94" class="curve" stroke="var(--ink)" stroke-width="2"/>
-    <text x="300.84" y="121.6" text-anchor="start" class="bold">f̂</text>
-    <text x="87.04" y="96.8" text-anchor="start" class="sm bold">claim</text>
-    <text x="286.96" y="363.4" text-anchor="end" class="sm bold">no claim</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="26" y="72" width="308" height="314" rx="8" fill="none" stroke="var(--s1)" stroke-width="1.8"/>
+    <line x1="45.6" y1="336.44" x2="314.4" y2="107.96" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="217.58" cy="261.17" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="142.31" cy="323.1" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="144.57" cy="176.97" r="6.5" fill="var(--s1)"/>
+    <circle cx="260.79" cy="240.37" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="101.41" cy="347.74" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="151.05" cy="110.57" r="6.5" fill="var(--s1)"/>
+    <circle cx="190.94" cy="329.21" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="252.92" cy="307.74" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="264.11" cy="281.6" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="61.91" cy="158.32" r="6.5" fill="var(--s1)"/>
+    <circle cx="78.9" cy="172.04" r="6.5" fill="var(--s1)"/>
+    <circle cx="86.3" cy="245.45" r="6.5" fill="var(--s1)"/>
+    <circle cx="149.54" cy="198.34" r="6.5" fill="var(--s1)"/>
+    <circle cx="157.7" cy="343.05" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="70.6" cy="343.99" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="79.09" cy="271.9" r="6.5" fill="var(--s1)"/>
+    <circle cx="176.4" cy="271.35" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="101.86" cy="320.3" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="182.81" cy="174.06" r="6.5" fill="var(--s1)"/>
+    <circle cx="150.92" cy="130.05" r="6.5" fill="var(--s1)"/>
+    <circle cx="126.76" cy="286.02" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="196.12" cy="147.83" r="6.5" fill="var(--s1)"/>
+    <circle cx="184.5" cy="127.1" r="6.5" fill="var(--s1)"/>
+    <circle cx="193.71" cy="250.84" r="6" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="171.48" cy="154.8" r="6.5" fill="var(--s1)"/>
+    <circle cx="61.13" cy="304.36" r="6.5" fill="var(--s1)"/>
+    <text x="304.40" y="137.96" text-anchor="start" class="bold" style="font-size:19.2px"><tspan font-size="19.2">f</tspan><tspan font-size="19.2" dx="-0.47em" dy="-2.69">ˆ</tspan><tspan dx="0.13em"></tspan><tspan dy="2.69"></tspan></text>
+    <text x="56.80" y="117.20" text-anchor="start" class="bold" style="font-size:15.6px">claim</text>
+    <text x="308.80" y="359.40" text-anchor="end" class="bold" style="font-size:15.6px">no claim</text>
   </g>
 </svg>

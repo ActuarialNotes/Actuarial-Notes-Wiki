@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Asset cash flows rising above the timeline set against the liability outflows they fund falling below it</title>
+  <title>One timeline: asset cash flows as solid bars standing above it in every year, and the liability outflows they fund as hatched bars hanging below it in years 2, 4, 6 and 8</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,41 +42,31 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-    <marker id="ah3b82f6" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#3b82f6"/></marker>
-    <marker id="ahe11d48" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#e11d48"/></marker>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="44" y1="226" x2="320" y2="226" class="thin" stroke="var(--axis)" stroke-width="1.2" marker-end="url(#ahvaraxis)"/>
-    <line x1="52" y1="222" x2="52" y2="230" class="tick"/>
-    <text x="52" y="243" text-anchor="middle" class="sm dim">0</text>
-    <line x1="83.25" y1="222" x2="83.25" y2="230" class="tick"/>
-    <line x1="114.5" y1="222" x2="114.5" y2="230" class="tick"/>
-    <line x1="145.75" y1="222" x2="145.75" y2="230" class="tick"/>
-    <line x1="177" y1="222" x2="177" y2="230" class="tick"/>
-    <line x1="208.25" y1="222" x2="208.25" y2="230" class="tick"/>
-    <line x1="239.5" y1="222" x2="239.5" y2="230" class="tick"/>
-    <line x1="270.75" y1="222" x2="270.75" y2="230" class="tick"/>
-    <line x1="302" y1="222" x2="302" y2="230" class="tick"/>
-    <line x1="78.25" y1="226" x2="78.25" y2="164.4" class="thin" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#ah3b82f6)"/>
-    <line x1="109.5" y1="226" x2="109.5" y2="146.8" class="thin" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#ah3b82f6)"/>
-    <line x1="140.75" y1="226" x2="140.75" y2="155.6" class="thin" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#ah3b82f6)"/>
-    <line x1="172" y1="226" x2="172" y2="129.2" class="thin" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#ah3b82f6)"/>
-    <line x1="203.25" y1="226" x2="203.25" y2="155.6" class="thin" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#ah3b82f6)"/>
-    <line x1="234.5" y1="226" x2="234.5" y2="146.8" class="thin" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#ah3b82f6)"/>
-    <line x1="265.75" y1="226" x2="265.75" y2="164.4" class="thin" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#ah3b82f6)"/>
-    <line x1="297" y1="226" x2="297" y2="80.8" class="thin" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#ah3b82f6)"/>
-    <line x1="119.5" y1="226" x2="119.5" y2="296.4" class="thin" stroke="#e11d48" stroke-width="2.2" marker-end="url(#ahe11d48)"/>
-    <line x1="182" y1="226" x2="182" y2="314" class="thin" stroke="#e11d48" stroke-width="2.2" marker-end="url(#ahe11d48)"/>
-    <line x1="244.5" y1="226" x2="244.5" y2="296.4" class="thin" stroke="#e11d48" stroke-width="2.2" marker-end="url(#ahe11d48)"/>
-    <line x1="307" y1="226" x2="307" y2="344.8" class="thin" stroke="#e11d48" stroke-width="2.2" marker-end="url(#ahe11d48)"/>
-    <text x="78.25" y="154.4" text-anchor="middle" class="sm bold">assets</text>
-    <text x="119.5" y="314.4" text-anchor="middle" class="sm bold">liabilities</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="100" y="227" width="24" height="62.4" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="164" y="227" width="24" height="78" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="228" y="227" width="24" height="62.4" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="292" y="227" width="24" height="105.3" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="68" y="171.4" width="24" height="54.6" fill="var(--s1)"/>
+    <rect x="100" y="155.8" width="24" height="70.2" fill="var(--s1)"/>
+    <rect x="132" y="163.6" width="24" height="62.4" fill="var(--s1)"/>
+    <rect x="164" y="140.2" width="24" height="85.8" fill="var(--s1)"/>
+    <rect x="196" y="163.6" width="24" height="62.4" fill="var(--s1)"/>
+    <rect x="228" y="155.8" width="24" height="70.2" fill="var(--s1)"/>
+    <rect x="260" y="171.4" width="24" height="54.6" fill="var(--s1)"/>
+    <rect x="292" y="97.3" width="24" height="128.7" fill="var(--s1)"/>
+    <line x1="40" y1="226" x2="322" y2="226" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="48" y1="219" x2="48" y2="233" stroke="var(--s1)" stroke-width="2"/>
+    <text x="36.00" y="232.00" text-anchor="end" style="font-size:14.4px">0</text>
+    <text x="176.00" y="128.20" text-anchor="middle" class="bold" style="font-size:15.6px">assets</text>
+    <text x="176.00" y="328.00" text-anchor="middle" class="bold" style="font-size:15.6px">liabilities</text>
   </g>
 </svg>

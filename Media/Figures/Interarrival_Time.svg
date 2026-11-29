@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The exponential waiting-time density, with twelve observed gaps between arrivals marked along its axis and the mean 1/λ</title>
+  <title>The same month's four claims as discs on the time line, the gaps between them laid along it as blocks T1 to T4, alternately solid and outlined, against a dashed block of the mean gap 1/λ, a quarter of the month</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,43 +42,30 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="60" y1="348" x2="336" y2="348" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="60" y1="348" x2="60" y2="82" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="60" y1="348" x2="60" y2="352" class="tick"/>
-    <text x="60" y="364" text-anchor="middle" class="sm dim">0</text>
-    <line x1="115.42" y1="348" x2="115.42" y2="352" class="tick"/>
-    <text x="115.42" y="364" text-anchor="middle" class="sm dim">0.25</text>
-    <line x1="170.83" y1="348" x2="170.83" y2="352" class="tick"/>
-    <text x="170.83" y="364" text-anchor="middle" class="sm dim">0.5</text>
-    <line x1="226.25" y1="348" x2="226.25" y2="352" class="tick"/>
-    <text x="226.25" y="364" text-anchor="middle" class="sm dim">0.75</text>
-    <line x1="281.67" y1="348" x2="281.67" y2="352" class="tick"/>
-    <text x="281.67" y="364" text-anchor="middle" class="sm dim">1</text>
-    <text x="326" y="380" text-anchor="end" class="sm dim">gap T (months)</text>
-    <polygon points="60,348 60,115.27 62.22,124.4 64.43,133.17 66.65,141.59 68.87,149.68 71.08,157.46 73.3,164.93 75.52,172.11 77.73,179.01 79.95,185.63 82.17,192 84.38,198.12 86.6,203.99 88.82,209.64 91.03,215.06 93.25,220.28 95.47,225.28 97.68,230.1 99.9,234.72 102.12,239.16 104.33,243.43 106.55,247.53 108.77,251.47 110.98,255.25 113.2,258.89 115.42,262.38 117.63,265.74 119.85,268.97 122.07,272.07 124.28,275.04 126.5,277.9 128.72,280.65 130.93,283.29 133.15,285.83 135.37,288.27 137.58,290.61 139.8,292.86 142.02,295.02 144.23,297.1 146.45,299.1 148.67,301.01 150.88,302.86 153.1,304.63 155.32,306.33 157.53,307.96 159.75,309.53 161.97,311.04 164.18,312.49 166.4,313.88 168.62,315.22 170.83,316.5 173.05,317.74 175.27,318.93 177.48,320.07 179.7,321.16 181.92,322.21 184.13,323.22 186.35,324.2 188.57,325.13 190.78,326.03 193,326.89 195.22,327.72 197.43,328.51 199.65,329.27 201.87,330.01 204.08,330.71 206.3,331.39 208.52,332.04 210.73,332.67 212.95,333.27 215.17,333.85 217.38,334.4 219.6,334.94 221.82,335.45 224.03,335.94 226.25,336.41 228.47,336.87 230.68,337.3 232.9,337.72 235.12,338.13 237.33,338.51 239.55,338.89 241.77,339.24 243.98,339.59 246.2,339.92 248.42,340.23 250.63,340.54 252.85,340.83 255.07,341.11 257.28,341.38 259.5,341.64 261.72,341.89 263.93,342.13 266.15,342.36 268.37,342.58 270.58,342.79 272.8,343 275.02,343.19 277.23,343.38 279.45,343.56 281.67,343.74 283.88,343.9 286.1,344.07 288.32,344.22 290.53,344.37 292.75,344.51 294.97,344.65 297.18,344.78 299.4,344.9 301.62,345.03 303.83,345.14 306.05,345.25 308.27,345.36 310.48,345.47 312.7,345.57 314.92,345.66 317.13,345.75 319.35,345.84 321.57,345.93 323.78,346.01 326,346.08 326,348" fill="#d97706" fill-opacity="0.16" stroke="none"/>
-    <polyline points="60,115.27 61.48,121.4 62.96,127.36 64.43,133.17 65.91,138.82 67.39,144.32 68.87,149.68 70.34,154.9 71.82,159.98 73.3,164.93 74.78,169.75 76.26,174.44 77.73,179.01 79.21,183.45 80.69,187.78 82.17,192 83.64,196.1 85.12,200.1 86.6,203.99 88.08,207.78 89.56,211.47 91.03,215.06 92.51,218.56 93.99,221.97 95.47,225.28 96.94,228.51 98.42,231.66 99.9,234.72 101.38,237.7 102.86,240.6 104.33,243.43 105.81,246.18 107.29,248.86 108.77,251.47 110.24,254.01 111.72,256.48 113.2,258.89 114.68,261.24 116.16,263.52 117.63,265.74 119.11,267.91 120.59,270.01 122.07,272.07 123.54,274.06 125.02,276.01 126.5,277.9 127.98,279.75 129.46,281.54 130.93,283.29 132.41,285 133.89,286.65 135.37,288.27 136.84,289.84 138.32,291.37 139.8,292.86 141.28,294.31 142.76,295.72 144.23,297.1 145.71,298.44 147.19,299.74 148.67,301.01 150.14,302.25 151.62,303.45 153.1,304.63 154.58,305.77 156.06,306.88 157.53,307.96 159.01,309.01 160.49,310.04 161.97,311.04 163.44,312.01 164.92,312.96 166.4,313.88 167.88,314.78 169.36,315.65 170.83,316.5 172.31,317.33 173.79,318.14 175.27,318.93 176.74,319.69 178.22,320.44 179.7,321.16 181.18,321.87 182.66,322.55 184.13,323.22 185.61,323.88 187.09,324.51 188.57,325.13 190.04,325.73 191.52,326.32 193,326.89 194.48,327.44 195.96,327.98 197.43,328.51 198.91,329.02 200.39,329.52 201.87,330.01 203.34,330.48 204.82,330.94 206.3,331.39 207.78,331.83 209.26,332.25 210.73,332.67 212.21,333.07 213.69,333.47 215.17,333.85 216.64,334.22 218.12,334.58 219.6,334.94 221.08,335.28 222.56,335.61 224.03,335.94 225.51,336.26 226.99,336.57 228.47,336.87 229.94,337.16 231.42,337.45 232.9,337.72 234.38,337.99 235.86,338.26 237.33,338.51 238.81,338.76 240.29,339.01 241.77,339.24 243.24,339.47 244.72,339.7 246.2,339.92 247.68,340.13 249.16,340.34 250.63,340.54 252.11,340.73 253.59,340.93 255.07,341.11 256.54,341.29 258.02,341.47 259.5,341.64 260.98,341.81 262.46,341.97 263.93,342.13 265.41,342.28 266.89,342.43 268.37,342.58 269.84,342.72 271.32,342.86 272.8,343 274.28,343.13 275.76,343.26 277.23,343.38 278.71,343.5 280.19,343.62 281.67,343.74 283.14,343.85 284.62,343.96 286.1,344.07 287.58,344.17 289.06,344.27 290.53,344.37 292.01,344.46 293.49,344.56 294.97,344.65 296.44,344.74 297.92,344.82 299.4,344.9 300.88,344.99 302.36,345.07 303.83,345.14 305.31,345.22 306.79,345.29 308.27,345.36 309.74,345.43 311.22,345.5 312.7,345.57 314.18,345.63 315.66,345.69 317.13,345.75 318.61,345.81 320.09,345.87 321.57,345.93 323.04,345.98 324.52,346.03 326,346.08" class="curve" stroke="#d97706" stroke-width="2.2"/>
-    <line x1="115.42" y1="348" x2="115.42" y2="262.38" class="thin dash" stroke="#d97706" stroke-width="1.3"/>
-    <text x="121.42" y="307.27" text-anchor="start" class="sm bold">1/λ</text>
-    <circle cx="64.43" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="71.08" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="77.73" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="84.38" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="93.25" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="102.12" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="110.98" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="124.28" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="139.8" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="164.18" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="199.65" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
-    <circle cx="268.37" cy="341" r="3.2" fill="#3b82f6" fill-opacity="0.85"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="44" y="242" width="38.08" height="44" fill="var(--s1)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="63.04" y="230.00" text-anchor="middle" class="bold" style="font-size:18.0px"><tspan font-size="18.0">T</tspan><tspan font-size="13.0" dy="4.68">1</tspan><tspan dy="-4.68"></tspan></text>
+    <rect x="82.08" y="242" width="46.24" height="44" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="105.20" y="230.00" text-anchor="middle" class="bold" style="font-size:18.0px"><tspan font-size="18.0">T</tspan><tspan font-size="13.0" dy="4.68">2</tspan><tspan dy="-4.68"></tspan></text>
+    <rect x="128.32" y="242" width="84.32" height="44" fill="var(--s1)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="170.48" y="230.00" text-anchor="middle" class="bold" style="font-size:18.0px"><tspan font-size="18.0">T</tspan><tspan font-size="13.0" dy="4.68">3</tspan><tspan dy="-4.68"></tspan></text>
+    <rect x="212.64" y="242" width="65.28" height="44" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="245.28" y="230.00" text-anchor="middle" class="bold" style="font-size:18.0px"><tspan font-size="18.0">T</tspan><tspan font-size="13.0" dy="4.68">4</tspan><tspan dy="-4.68"></tspan></text>
+    <rect x="44" y="136" width="68" height="44" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="124.00" y="164.00" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">1/λ</tspan></text>
+    <line x1="36" y1="300" x2="324" y2="300" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="44" y1="300" x2="44" y2="307" stroke="var(--s1)" stroke-width="2"/>
+    <text x="44.00" y="324.00" text-anchor="middle" style="font-size:14.4px">0</text>
+    <line x1="316" y1="300" x2="316" y2="307" stroke="var(--s1)" stroke-width="2"/>
+    <text x="316.00" y="324.00" text-anchor="middle" style="font-size:14.4px">1 month</text>
+    <circle cx="82.08" cy="300" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
+    <circle cx="128.32" cy="300" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
+    <circle cx="212.64" cy="300" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
+    <circle cx="277.92" cy="300" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
   </g>
 </svg>

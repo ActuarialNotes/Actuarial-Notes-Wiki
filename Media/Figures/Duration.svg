@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The present values of the 1,000 par bond's cash flows standing as weights on the time axis, which balances on a fulcrum at 8.11</title>
+  <title>The present values of the 1,000 par bond's ten cash flows standing as solid bars on a time beam, nine small coupons and one tall redemption, balanced on a solid fulcrum at 8.11 years</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,39 +42,30 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="89.63" y="315.27" width="15.4" height="16.73" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="112.97" y="316.06" width="15.4" height="15.94" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="136.3" y="316.82" width="15.4" height="15.18" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="159.63" y="317.54" width="15.4" height="14.46" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="182.97" y="318.23" width="15.4" height="13.77" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="206.3" y="318.89" width="15.4" height="13.11" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="229.63" y="319.51" width="15.4" height="12.49" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="252.97" y="320.11" width="15.4" height="11.89" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="276.3" y="320.67" width="15.4" height="11.33" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="299.63" y="105.47" width="15.4" height="226.53" rx="1.5" fill="#3b82f6" fill-opacity="0.7"/>
-    <line x1="74" y1="332" x2="326" y2="332" class="axis"/>
-    <line x1="74" y1="86" x2="74" y2="332" class="axis"/>
-    <line x1="97.33" y1="332" x2="97.33" y2="336" class="tick"/>
-    <text x="97.33" y="348" text-anchor="middle" class="sm dim">1</text>
-    <line x1="190.67" y1="332" x2="190.67" y2="336" class="tick"/>
-    <text x="190.67" y="348" text-anchor="middle" class="sm dim">5</text>
-    <line x1="307.33" y1="332" x2="307.33" y2="336" class="tick"/>
-    <text x="307.33" y="348" text-anchor="middle" class="sm dim">10</text>
-    <line x1="70" y1="332" x2="74" y2="332" class="tick"/>
-    <text x="66" y="335.6" text-anchor="end" class="sm dim">0</text>
-    <line x1="70" y1="226.57" x2="74" y2="226.57" class="tick"/>
-    <text x="66" y="230.17" text-anchor="end" class="sm dim">300</text>
-    <line x1="70" y1="121.14" x2="74" y2="121.14" class="tick"/>
-    <text x="66" y="124.74" text-anchor="end" class="sm dim">600</text>
-    <text x="70" y="72" text-anchor="start" class="sm dim">PV</text>
-    <line x1="74" y1="332" x2="326" y2="332" stroke="#d97706" stroke-width="2.4"/>
-    <polygon points="263.18,334 250.18,356 276.18,356" fill="#d97706"/>
-    <text x="263.18" y="372" text-anchor="middle" class="sm bold">8.11</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="42" y1="290" x2="326" y2="290" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="66" y="273.23" width="16" height="14.77" fill="var(--s1)"/>
+    <rect x="92" y="273.94" width="16" height="14.06" fill="var(--s1)"/>
+    <rect x="118" y="274.61" width="16" height="13.39" fill="var(--s1)"/>
+    <rect x="144" y="275.24" width="16" height="12.76" fill="var(--s1)"/>
+    <rect x="170" y="275.85" width="16" height="12.15" fill="var(--s1)"/>
+    <rect x="196" y="276.43" width="16" height="11.57" fill="var(--s1)"/>
+    <rect x="222" y="276.98" width="16" height="11.02" fill="var(--s1)"/>
+    <rect x="248" y="277.51" width="16" height="10.49" fill="var(--s1)"/>
+    <rect x="274" y="278.01" width="16" height="9.99" fill="var(--s1)"/>
+    <rect x="300" y="88.12" width="16" height="199.88" fill="var(--s1)"/>
+    <text x="308.00" y="78.12" text-anchor="middle" class="bold" style="font-size:15.6px">645</text>
+    <text x="126.00" y="264.61" text-anchor="middle" class="bold" style="font-size:15.6px">43</text>
+    <line x1="48" y1="290" x2="48" y2="297" stroke="var(--s1)" stroke-width="2"/>
+    <text x="48.00" y="314.00" text-anchor="middle" style="font-size:14.4px">0</text>
+    <line x1="178" y1="290" x2="178" y2="297" stroke="var(--s1)" stroke-width="2"/>
+    <text x="178.00" y="314.00" text-anchor="middle" style="font-size:14.4px">5</text>
+    <polygon points="258.8,293 240.8,328 276.8,328" fill="var(--s1)"/>
+    <text x="258.80" y="350.00" text-anchor="middle" class="bold" style="font-size:18.0px">8.11</text>
   </g>
 </svg>

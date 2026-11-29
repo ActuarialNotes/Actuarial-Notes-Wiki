@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Six lines of insurance placed by claim frequency and claim severity, with the tail lengthening toward low frequency and high severity</title>
+  <title>Three lines on one time line of years to settle: auto physical damage as many small discs all settled in the first year, general liability as fewer, larger discs spread over three years, and medical malpractice as two large discs out at four and five years</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,33 +42,45 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-    <marker id="ahvardim" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--dim)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="56" y1="352" x2="330" y2="352" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="56" y1="352" x2="56" y2="82" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <text x="320" y="384" text-anchor="end" class="sm dim">frequency</text>
-    <text x="52" y="78" text-anchor="start" class="sm dim">severity</text>
-    <circle cx="277.76" cy="315.6" r="4.6" fill="#059669"/>
-    <text x="277.76" y="305.6" text-anchor="middle" class="sm bold" fill="#059669">Auto PD</text>
-    <circle cx="230.24" cy="268.8" r="4.6" fill="#059669"/>
-    <text x="230.24" y="258.8" text-anchor="middle" class="sm bold" fill="#059669">Homeowners</text>
-    <circle cx="172.16" cy="206.4" r="4.6" fill="#3b82f6"/>
-    <text x="172.16" y="196.4" text-anchor="middle" class="sm bold" fill="#3b82f6">CGL</text>
-    <circle cx="124.64" cy="175.2" r="4.6" fill="#3b82f6"/>
-    <text x="124.64" y="165.2" text-anchor="middle" class="sm bold" fill="#3b82f6">Auto BI</text>
-    <circle cx="140.48" cy="123.2" r="4.6" fill="#e11d48"/>
-    <text x="140.48" y="113.2" text-anchor="middle" class="sm bold" fill="#e11d48">Workers comp</text>
-    <circle cx="79.76" cy="107.6" r="4.6" fill="#e11d48"/>
-    <text x="79.76" y="97.6" text-anchor="middle" class="sm bold" fill="#e11d48">Med mal</text>
-    <line x1="298.88" y1="222" x2="230.24" y2="133.6" class="thin" stroke="var(--dim)" stroke-width="1.6" marker-end="url(#ahvardim)"/>
-    <text x="269.84" y="162.2" text-anchor="start" class="sm dim">longer tail</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="100" y1="128" x2="330" y2="128" stroke="var(--s1)" stroke-width="2" stroke-dasharray="2 5"/>
+    <text x="88.00" y="133.00" text-anchor="end" class="bold" style="font-size:14.4px">Auto PD</text>
+    <line x1="100" y1="214" x2="330" y2="214" stroke="var(--s1)" stroke-width="2" stroke-dasharray="2 5"/>
+    <text x="88.00" y="219.00" text-anchor="end" class="bold" style="font-size:14.4px">CGL</text>
+    <line x1="100" y1="300" x2="330" y2="300" stroke="var(--s1)" stroke-width="2" stroke-dasharray="2 5"/>
+    <text x="88.00" y="305.00" text-anchor="end" class="bold" style="font-size:14.4px">Med mal</text>
+    <circle cx="106.44" cy="120.5" r="5.5" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="117.48" cy="120.5" r="5.5" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="128.52" cy="120.5" r="5.5" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="139.56" cy="120.5" r="5.5" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="106.44" cy="135.5" r="5.5" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="117.48" cy="135.5" r="5.5" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="128.52" cy="135.5" r="5.5" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="139.56" cy="135.5" r="5.5" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="125.3" cy="214" r="10" fill="var(--s1)"/>
+    <circle cx="162.1" cy="214" r="13" fill="var(--s1)"/>
+    <circle cx="198.9" cy="214" r="11" fill="var(--s1)"/>
+    <circle cx="235.7" cy="214" r="14" fill="var(--s1)"/>
+    <circle cx="256.4" cy="300" r="20" fill="var(--s1)"/>
+    <circle cx="307" cy="300" r="25" fill="var(--s1)"/>
+    <line x1="100" y1="360" x2="330" y2="360" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="100" y1="360" x2="100" y2="366" stroke="var(--s1)" stroke-width="2"/>
+    <text x="100.00" y="382.00" text-anchor="middle" style="font-size:13.2px">0</text>
+    <line x1="146" y1="360" x2="146" y2="366" stroke="var(--s1)" stroke-width="2"/>
+    <text x="146.00" y="382.00" text-anchor="middle" style="font-size:13.2px">1</text>
+    <line x1="192" y1="360" x2="192" y2="366" stroke="var(--s1)" stroke-width="2"/>
+    <text x="192.00" y="382.00" text-anchor="middle" style="font-size:13.2px">2</text>
+    <line x1="238" y1="360" x2="238" y2="366" stroke="var(--s1)" stroke-width="2"/>
+    <text x="238.00" y="382.00" text-anchor="middle" style="font-size:13.2px">3</text>
+    <line x1="284" y1="360" x2="284" y2="366" stroke="var(--s1)" stroke-width="2"/>
+    <text x="284.00" y="382.00" text-anchor="middle" style="font-size:13.2px">4</text>
+    <line x1="330" y1="360" x2="330" y2="366" stroke="var(--s1)" stroke-width="2"/>
+    <text x="330.00" y="382.00" text-anchor="middle" style="font-size:13.2px">5</text>
+    <text x="88.00" y="382.00" text-anchor="end" style="font-size:13.2px">years</text>
   </g>
 </svg>

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A 2,850 gross loss bar split into the 2,050 the insurer keeps and the 800 it cedes to the reinsurer</title>
+  <title>A 2,850 gross loss as one bar: the 2,050 net the insurer keeps solid, the 800 ceded to the reinsurer hatched and passed to it</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,44 +42,40 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ah3b82f6" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#3b82f6"/></marker>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <text x="180" y="98" text-anchor="middle" class="bold">gross 2,850</text>
-    <rect x="36" y="112" width="207.16" height="44" rx="4" fill="#3b82f6" fill-opacity="0.34" stroke="#3b82f6" stroke-width="1.2"/>
-    <text x="139.58" y="138" text-anchor="middle" class="sm">2,050</text>
-    <line x1="139.58" y1="164" x2="139.58" y2="240" class="thin" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#ah3b82f6)"/>
-    <text x="147.58" y="208" text-anchor="start" class="sm">net</text>
-    <rect x="119.98" y="257" width="39.2" height="70" rx="2" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="127.68" y="265.4" width="8.4" height="7" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="143.08" y="265.4" width="8.4" height="7" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="127.68" y="279.4" width="8.4" height="7" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="143.08" y="279.4" width="8.4" height="7" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="127.68" y="293.4" width="8.4" height="7" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="143.08" y="293.4" width="8.4" height="7" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="127.68" y="307.4" width="8.4" height="7" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="143.08" y="307.4" width="8.4" height="7" fill="#3b82f6" fill-opacity="0.55"/>
-    <text x="139.58" y="350" text-anchor="middle" class="sm bold">insurer</text>
-    <rect x="243.16" y="112" width="80.84" height="44" rx="4" fill="#d97706" fill-opacity="0.34" stroke="#d97706" stroke-width="1.2"/>
-    <text x="283.58" y="138" text-anchor="middle" class="sm">800</text>
-    <line x1="283.58" y1="164" x2="283.58" y2="240" class="thin" stroke="#d97706" stroke-width="1.8" marker-end="url(#ahd97706)"/>
-    <text x="291.58" y="208" text-anchor="start" class="sm">ceded</text>
-    <rect x="263.98" y="257" width="39.2" height="70" rx="2" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="271.68" y="265.4" width="8.4" height="7" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="287.08" y="265.4" width="8.4" height="7" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="271.68" y="279.4" width="8.4" height="7" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="287.08" y="279.4" width="8.4" height="7" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="271.68" y="293.4" width="8.4" height="7" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="287.08" y="293.4" width="8.4" height="7" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="271.68" y="307.4" width="8.4" height="7" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="287.08" y="307.4" width="8.4" height="7" fill="#d97706" fill-opacity="0.55"/>
-    <text x="283.58" y="350" text-anchor="middle" class="sm bold">reinsurer</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="34" y="150" width="210.04" height="64" fill="var(--s1)"/>
+    <rect x="244.04" y="150" width="81.96" height="64" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2.5"/>
+    <text x="139.02" y="189.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">net 2,050</text>
+    <line x1="34" y1="134" x2="326" y2="134" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="34" y1="134" x2="34" y2="143" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="326" y1="134" x2="326" y2="143" stroke="var(--s1)" stroke-width="2"/>
+    <text x="180.00" y="122.00" text-anchor="middle" class="bold" style="font-size:15.6px">gross 2,850</text>
+    <line x1="285.02" y1="248.00" x2="285.02" y2="282.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <rect x="118.02" y="285" width="42" height="70" rx="2" fill="var(--s1)"/>
+    <rect x="126.42" y="294.8" width="8.4" height="8.4" fill="var(--surf)"/>
+    <rect x="143.22" y="294.8" width="8.4" height="8.4" fill="var(--surf)"/>
+    <rect x="126.42" y="311.6" width="8.4" height="8.4" fill="var(--surf)"/>
+    <rect x="143.22" y="311.6" width="8.4" height="8.4" fill="var(--surf)"/>
+    <rect x="126.42" y="328.4" width="8.4" height="8.4" fill="var(--surf)"/>
+    <rect x="143.22" y="328.4" width="8.4" height="8.4" fill="var(--surf)"/>
+    <rect x="264.02" y="285" width="42" height="70" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="272.42" y="294.8" width="8.4" height="8.4" fill="var(--s1)"/>
+    <rect x="289.22" y="294.8" width="8.4" height="8.4" fill="var(--s1)"/>
+    <rect x="272.42" y="311.6" width="8.4" height="8.4" fill="var(--s1)"/>
+    <rect x="289.22" y="311.6" width="8.4" height="8.4" fill="var(--s1)"/>
+    <rect x="272.42" y="328.4" width="8.4" height="8.4" fill="var(--s1)"/>
+    <rect x="289.22" y="328.4" width="8.4" height="8.4" fill="var(--s1)"/>
+    <text x="139.02" y="380.00" text-anchor="middle" class="bold" style="font-size:14.4px">insurer</text>
+    <text x="285.02" y="380.00" text-anchor="middle" class="bold" style="font-size:14.4px">reinsurer</text>
+    <text x="275.02" y="252.00" text-anchor="end" class="bold" style="font-size:14.4px">ceded 800</text>
   </g>
 </svg>

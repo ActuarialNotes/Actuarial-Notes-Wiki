@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A timeline on which the reinsurer's future recoveries, spread over decades, are gathered into one lump sum paid now — while the cedant's claim payments below the line run on to the end of the tail</title>
+  <title>A time axis from now to year 12: the reinsurer's future recoveries of 60 as dashed bars given up, carried back to now as one solid lump sum of 41, their present value</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,38 +42,41 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-    <marker id="ah0d9488" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#0d9488"/></marker>
-    <marker id="ahe11d48" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#e11d48"/></marker>
-    <marker id="ah059669" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#059669"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="46" y1="222" x2="334" y2="222" class="thin" stroke="var(--axis)" stroke-width="1.2" marker-end="url(#ahvaraxis)"/>
-    <line x1="62" y1="218" x2="62" y2="226" class="tick"/>
-    <text x="62" y="240" text-anchor="middle" class="sm dim">now</text>
-    <line x1="112" y1="222" x2="112" y2="150" class="thin dash" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ah0d9488)"/>
-    <line x1="112" y1="222" x2="112" y2="340" class="thin" stroke="#e11d48" stroke-width="1.6" marker-end="url(#ahe11d48)"/>
-    <line x1="150" y1="222" x2="150" y2="157" class="thin dash" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ah0d9488)"/>
-    <line x1="150" y1="222" x2="150" y2="326" class="thin" stroke="#e11d48" stroke-width="1.6" marker-end="url(#ahe11d48)"/>
-    <line x1="188" y1="222" x2="188" y2="164" class="thin dash" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ah0d9488)"/>
-    <line x1="188" y1="222" x2="188" y2="312" class="thin" stroke="#e11d48" stroke-width="1.6" marker-end="url(#ahe11d48)"/>
-    <line x1="226" y1="222" x2="226" y2="171" class="thin dash" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ah0d9488)"/>
-    <line x1="226" y1="222" x2="226" y2="298" class="thin" stroke="#e11d48" stroke-width="1.6" marker-end="url(#ahe11d48)"/>
-    <line x1="264" y1="222" x2="264" y2="178" class="thin dash" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ah0d9488)"/>
-    <line x1="264" y1="222" x2="264" y2="284" class="thin" stroke="#e11d48" stroke-width="1.6" marker-end="url(#ahe11d48)"/>
-    <line x1="302" y1="222" x2="302" y2="185" class="thin dash" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ah0d9488)"/>
-    <line x1="302" y1="222" x2="302" y2="270" class="thin" stroke="#e11d48" stroke-width="1.6" marker-end="url(#ahe11d48)"/>
-    <text x="226" y="132" text-anchor="middle" class="sm">recoveries</text>
-    <text x="112" y="358" text-anchor="middle" class="sm">the tail</text>
-    <line x1="62" y1="222" x2="62" y2="90" class="thin" stroke="#059669" stroke-width="3.2" marker-end="url(#ah059669)"/>
-    <text x="72" y="96" text-anchor="start" class="sm bold">lump sum</text>
-    <path d="M188,142 Q146,106 72,126" class="thin" stroke="#059669" stroke-width="1.4"/>
-    <line x1="80.88" y1="123.6" x2="72" y2="126" class="thin" stroke="#059669" stroke-width="1.4" marker-end="url(#ah059669)"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="58" y1="330" x2="314" y2="330" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="66" y1="330" x2="66" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <text x="66.00" y="352.00" text-anchor="middle" style="font-size:14.4px">now</text>
+    <line x1="106" y1="330" x2="106" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <text x="106.00" y="352.00" text-anchor="middle" style="font-size:14.4px">2</text>
+    <line x1="146" y1="330" x2="146" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <text x="146.00" y="352.00" text-anchor="middle" style="font-size:14.4px">4</text>
+    <line x1="186" y1="330" x2="186" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <text x="186.00" y="352.00" text-anchor="middle" style="font-size:14.4px">6</text>
+    <line x1="226" y1="330" x2="226" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <text x="226.00" y="352.00" text-anchor="middle" style="font-size:14.4px">8</text>
+    <line x1="266" y1="330" x2="266" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <text x="266.00" y="352.00" text-anchor="middle" style="font-size:14.4px">10</text>
+    <line x1="306" y1="330" x2="306" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <text x="306.00" y="352.00" text-anchor="middle" style="font-size:14.4px">12</text>
+    <rect x="95" y="256.4" width="22" height="73.6" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="135" y="270.2" width="22" height="59.8" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="175" y="279.4" width="22" height="50.6" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="215" y="288.6" width="22" height="41.4" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="255" y="302.4" width="22" height="27.6" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="295" y="307" width="22" height="23" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="49" y="141.4" width="34" height="188.6" fill="var(--s1)"/>
+    <text x="66.00" y="129.40" text-anchor="middle" class="bold" style="font-size:18.0px">41</text>
+    <line x1="312.00" y1="196.00" x2="90.00" y2="196.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="201.00" y="186.00" text-anchor="middle" class="bold" style="font-size:15.6px">PV</text>
+    <text x="206.00" y="238.00" text-anchor="middle" class="bold" style="font-size:14.4px">recoveries 60</text>
+    <text x="92.00" y="161.40" text-anchor="start" class="bold" style="font-size:13.2px">lump sum</text>
   </g>
 </svg>

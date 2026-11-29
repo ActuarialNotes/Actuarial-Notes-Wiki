@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Bars of authority falling from the Rules of Professional Conduct and the Standards of Practice, which cross the binding line, to educational notes and draft notes, which stop short of it</title>
+  <title>Four bars of authority against a dashed binding line: the Rules of Professional Conduct and the Standards of Practice reach past it in outline, the educational note stops short of it in solid, research and discussion papers shorter still</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,21 +42,21 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <text x="40" y="111" text-anchor="start" class="sm bold">conduct rules</text>
-    <rect x="40" y="120" width="276" height="30" rx="4" fill="#7c3aed" fill-opacity="0.6" stroke="none" stroke-width="1.6"/>
-    <text x="40" y="177" text-anchor="start" class="sm bold">standards</text>
-    <rect x="40" y="186" width="248.4" height="30" rx="4" fill="#3b82f6" fill-opacity="0.6" stroke="none" stroke-width="1.6"/>
-    <text x="40" y="243" text-anchor="start" class="sm bold">educational notes</text>
-    <rect x="40" y="252" width="154.56" height="30" rx="4" fill="#0d9488" fill-opacity="0.8" stroke="#0d9488" stroke-width="1.6"/>
-    <text x="40" y="309" text-anchor="start" class="sm bold">draft notes</text>
-    <rect x="40" y="318" width="99.36" height="30" rx="4" fill="#059669" fill-opacity="0.6" stroke="none" stroke-width="1.6"/>
-    <line x1="238.72" y1="96" x2="238.72" y2="372" class="thin dash" stroke="#e11d48" stroke-width="1.6"/>
-    <text x="238.72" y="388" text-anchor="middle" class="sm bold">binding</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <text x="36.00" y="102.00" text-anchor="start" class="bold" style="font-size:14.4px">conduct rules</text>
+    <rect x="36" y="112" width="284" height="32" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="36.00" y="168.00" text-anchor="start" class="bold" style="font-size:14.4px">standards</text>
+    <rect x="36" y="178" width="255.6" height="32" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="36.00" y="234.00" text-anchor="start" class="bold" style="font-size:14.4px">educational note</text>
+    <rect x="36" y="244" width="164.72" height="32" fill="var(--s1)"/>
+    <text x="36.00" y="300.00" text-anchor="start" class="bold" style="font-size:14.4px">research</text>
+    <rect x="36" y="310" width="96.56" height="32" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="240.48" y1="86" x2="240.48" y2="368" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <text x="240.48" y="388.00" text-anchor="middle" class="bold" style="font-size:14.4px">binding</text>
   </g>
 </svg>

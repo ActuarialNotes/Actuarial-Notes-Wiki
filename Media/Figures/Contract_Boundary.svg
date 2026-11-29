@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>One timeline with two boundaries: an ordinary annual policy's ends at the first renewal, where the insurer can reprice, while a guaranteed-renewable policy's runs through every capped renewal</title>
+  <title>Two policies on one timeline of renewals: the annual policy's boundary falls at the first renewal, where the insurer can reprice, so its expected renewals are dashed outside it; the guaranteed-renewable policy's solid bar runs through every renewal</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,30 +42,32 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="36" y1="318" x2="336" y2="318" class="thin" stroke="var(--axis)" stroke-width="1.2" marker-end="url(#ahvaraxis)"/>
-    <line x1="56" y1="313" x2="56" y2="323" class="tick"/>
-    <text x="56" y="337" text-anchor="middle" class="sm dim">issue</text>
-    <line x1="146" y1="313" x2="146" y2="323" class="tick"/>
-    <text x="146" y="337" text-anchor="middle" class="sm dim">renew</text>
-    <line x1="236" y1="313" x2="236" y2="323" class="tick"/>
-    <text x="236" y="337" text-anchor="middle" class="sm dim">renew</text>
-    <line x1="326" y1="313" x2="326" y2="323" class="tick"/>
-    <text x="326" y="337" text-anchor="middle" class="sm dim">renew</text>
-    <rect x="56" y="136" width="270" height="52" rx="5" fill="#e11d48" fill-opacity="0.26" stroke="#e11d48" stroke-width="1.3"/>
-    <text x="191" y="167" text-anchor="middle" class="bold">guaranteed</text>
-    <rect x="56" y="222" width="90" height="52" rx="5" fill="#3b82f6" fill-opacity="0.30" stroke="#3b82f6" stroke-width="1.3"/>
-    <text x="101" y="253" text-anchor="middle" class="bold">annual</text>
-    <line x1="146" y1="208" x2="146" y2="318" class="thin dash" stroke="#3b82f6" stroke-width="1.6"/>
-    <line x1="326" y1="122" x2="326" y2="318" class="thin dash" stroke="#e11d48" stroke-width="1.6"/>
-    <text x="154" y="252" text-anchor="start" class="sm">reprice</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="44" y1="336" x2="332" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="52" y1="336" x2="52" y2="343" stroke="var(--s1)" stroke-width="2"/>
+    <text x="52.00" y="362.00" text-anchor="middle" style="font-size:13.2px">issue</text>
+    <line x1="144" y1="336" x2="144" y2="343" stroke="var(--s1)" stroke-width="2"/>
+    <text x="144.00" y="362.00" text-anchor="middle" style="font-size:13.2px">renew</text>
+    <line x1="236" y1="336" x2="236" y2="343" stroke="var(--s1)" stroke-width="2"/>
+    <text x="236.00" y="362.00" text-anchor="middle" style="font-size:13.2px">renew</text>
+    <line x1="328" y1="336" x2="328" y2="343" stroke="var(--s1)" stroke-width="2"/>
+    <text x="328.00" y="362.00" text-anchor="middle" style="font-size:13.2px">renew</text>
+    <rect x="52" y="132" width="276" height="50" fill="var(--s1)"/>
+    <line x1="144" y1="132" x2="144" y2="182" stroke="var(--surf)" stroke-width="3"/>
+    <line x1="236" y1="132" x2="236" y2="182" stroke="var(--surf)" stroke-width="3"/>
+    <text x="52.00" y="120.00" text-anchor="start" class="bold" style="font-size:14.4px">guaranteed renewable</text>
+    <rect x="52" y="240" width="92" height="50" fill="var(--s1)"/>
+    <rect x="148" y="240" width="88" height="50" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="240" y="240" width="88" height="50" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="52.00" y="228.00" text-anchor="start" class="bold" style="font-size:14.4px">annual</text>
+    <line x1="144" y1="210" x2="144" y2="300" stroke="var(--s1)" stroke-width="4"/>
+    <line x1="328" y1="102" x2="328" y2="192" stroke="var(--s1)" stroke-width="4"/>
+    <text x="154.00" y="228.00" text-anchor="start" class="bold" style="font-size:14.4px">reprice</text>
+    <text x="238.00" y="318.00" text-anchor="middle" class="bold" style="font-size:13.2px">expected renewals</text>
   </g>
 </svg>

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Five risks' yearly results scattered about their own means, with one risk's scatter bracketed as v̂ and the spread of the means bracketed as â</title>
+  <title>The three risks' observed years as solid dots, each risk's sample mean a tall mark and the overall mean X̄ dashed; one risk's own spread is measured as v̂ and the spread of the means as â, both read off the data</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,71 +42,40 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="89.8" y1="90" x2="89.8" y2="348" class="grid"/>
-    <line x1="135.22" y1="90" x2="135.22" y2="348" class="grid"/>
-    <line x1="180.64" y1="90" x2="180.64" y2="348" class="grid"/>
-    <line x1="226.07" y1="90" x2="226.07" y2="348" class="grid"/>
-    <line x1="271.49" y1="90" x2="271.49" y2="348" class="grid"/>
-    <line x1="58" y1="305" x2="326" y2="305" class="grid"/>
-    <line x1="58" y1="219" x2="326" y2="219" class="grid"/>
-    <line x1="58" y1="133" x2="326" y2="133" class="grid"/>
-    <line x1="58" y1="348" x2="336" y2="348" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="58" y1="348" x2="58" y2="80" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="89.8" y1="348" x2="89.8" y2="352" class="tick"/>
-    <text x="89.8" y="364" text-anchor="middle" class="sm dim">R1</text>
-    <line x1="135.22" y1="348" x2="135.22" y2="352" class="tick"/>
-    <text x="135.22" y="364" text-anchor="middle" class="sm dim">R2</text>
-    <line x1="180.64" y1="348" x2="180.64" y2="352" class="tick"/>
-    <text x="180.64" y="364" text-anchor="middle" class="sm dim">R3</text>
-    <line x1="226.07" y1="348" x2="226.07" y2="352" class="tick"/>
-    <text x="226.07" y="364" text-anchor="middle" class="sm dim">R4</text>
-    <line x1="271.49" y1="348" x2="271.49" y2="352" class="tick"/>
-    <text x="271.49" y="364" text-anchor="middle" class="sm dim">R5</text>
-    <line x1="54" y1="305" x2="58" y2="305" class="tick"/>
-    <text x="50" y="308.6" text-anchor="end" class="sm dim">4</text>
-    <line x1="54" y1="219" x2="58" y2="219" class="tick"/>
-    <text x="50" y="222.6" text-anchor="end" class="sm dim">8</text>
-    <line x1="54" y1="133" x2="58" y2="133" class="tick"/>
-    <text x="50" y="136.6" text-anchor="end" class="sm dim">12</text>
-    <circle cx="82.3" cy="280.4" r="2.8" fill="#3b82f6"/>
-    <circle cx="87.3" cy="285.85" r="2.8" fill="#3b82f6"/>
-    <circle cx="92.29" cy="270.37" r="2.8" fill="#3b82f6"/>
-    <circle cx="97.29" cy="267.58" r="2.8" fill="#3b82f6"/>
-    <line x1="79.8" y1="272.75" x2="99.79" y2="272.75" class="thin" stroke="#3b82f6" stroke-width="2.2"/>
-    <circle cx="127.73" cy="213.91" r="2.8" fill="#d97706"/>
-    <circle cx="132.72" cy="187.76" r="2.8" fill="#d97706"/>
-    <circle cx="137.72" cy="190.47" r="2.8" fill="#d97706"/>
-    <circle cx="142.72" cy="125.37" r="2.8" fill="#d97706"/>
-    <line x1="125.23" y1="193.2" x2="145.21" y2="193.2" class="thin" stroke="#d97706" stroke-width="2.2"/>
-    <circle cx="173.15" cy="246.12" r="2.8" fill="#059669"/>
-    <circle cx="178.15" cy="236.92" r="2.8" fill="#059669"/>
-    <circle cx="183.14" cy="311.56" r="2.8" fill="#059669"/>
-    <circle cx="188.14" cy="201" r="2.8" fill="#059669"/>
-    <line x1="170.65" y1="240.5" x2="190.64" y2="240.5" class="thin" stroke="#059669" stroke-width="2.2"/>
-    <circle cx="218.57" cy="167.07" r="2.8" fill="#7c3aed"/>
-    <circle cx="223.57" cy="147.72" r="2.8" fill="#7c3aed"/>
-    <circle cx="228.57" cy="157.27" r="2.8" fill="#7c3aed"/>
-    <circle cx="233.56" cy="166.98" r="2.8" fill="#7c3aed"/>
-    <line x1="216.07" y1="141.6" x2="236.06" y2="141.6" class="thin" stroke="#7c3aed" stroke-width="2.2"/>
-    <circle cx="264" cy="243.2" r="2.8" fill="#e11d48"/>
-    <circle cx="268.99" cy="254.85" r="2.8" fill="#e11d48"/>
-    <circle cx="273.99" cy="234.71" r="2.8" fill="#e11d48"/>
-    <circle cx="278.99" cy="220.92" r="2.8" fill="#e11d48"/>
-    <line x1="261.5" y1="253.4" x2="281.48" y2="253.4" class="thin" stroke="#e11d48" stroke-width="2.2"/>
-    <line x1="58" y1="220.29" x2="326" y2="220.29" class="thin dash" stroke="var(--dim)" stroke-width="1.3"/>
-    <text x="63.45" y="215.29" text-anchor="start" class="sm dim">X̄</text>
-    <path d="M144.8,125.4 H148.8 V213.9 H144.8" class="thin" stroke="var(--ink)" stroke-width="1.6"/>
-    <text x="154.85" y="173.64" text-anchor="start" class="bold">v̂</text>
-    <path d="M290.2,141.6 H294.2 V272.8 H290.2" class="thin" stroke="#7c3aed" stroke-width="1.6"/>
-    <text x="300.2" y="211.18" text-anchor="start" class="bold">â</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="193.02" y1="92" x2="193.02" y2="374" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="201.02" y="96.00" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">X̄</tspan></text>
+    <text x="24.00" y="134.00" text-anchor="start" class="bold" style="font-size:16.8px">1</text>
+    <circle cx="82.9" cy="128" r="7" fill="var(--s1)"/>
+    <circle cx="114.15" cy="128" r="7" fill="var(--s1)"/>
+    <circle cx="129.77" cy="128" r="7" fill="var(--s1)"/>
+    <circle cx="148.52" cy="128" r="7" fill="var(--s1)"/>
+    <rect x="116.84" y="108" width="4" height="40" fill="var(--s1)"/>
+    <text x="24.00" y="224.00" text-anchor="start" class="bold" style="font-size:16.8px">2</text>
+    <circle cx="162.84" cy="218" r="7" fill="var(--s1)"/>
+    <circle cx="181.59" cy="218" r="7" fill="var(--s1)"/>
+    <circle cx="209.71" cy="218" r="7" fill="var(--s1)"/>
+    <circle cx="228.46" cy="218" r="7" fill="var(--s1)"/>
+    <rect x="193.65" y="198" width="4" height="40" fill="var(--s1)"/>
+    <text x="24.00" y="314.00" text-anchor="start" class="bold" style="font-size:16.8px">3</text>
+    <circle cx="227.85" cy="308" r="7" fill="var(--s1)"/>
+    <circle cx="255.98" cy="308" r="7" fill="var(--s1)"/>
+    <circle cx="277.85" cy="308" r="7" fill="var(--s1)"/>
+    <circle cx="296.6" cy="308" r="7" fill="var(--s1)"/>
+    <rect x="262.57" y="288" width="4" height="40" fill="var(--s1)"/>
+    <line x1="227.85" y1="338" x2="296.6" y2="338" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="227.85" y1="332" x2="227.85" y2="344" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="296.6" y1="332" x2="296.6" y2="344" stroke="var(--s1)" stroke-width="2"/>
+    <text x="306.60" y="345.00" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">v</tspan><tspan font-size="18.0" dx="-0.47em" dy="-2.52">ˆ</tspan><tspan dx="0.13em"></tspan><tspan dy="2.52"></tspan></text>
+    <line x1="118.84" y1="368" x2="264.57" y2="368" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="118.84" y1="362" x2="118.84" y2="374" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="264.57" y1="362" x2="264.57" y2="374" stroke="var(--s1)" stroke-width="2"/>
+    <text x="191.70" y="394.00" text-anchor="middle" class="bold" style="font-size:18.0px">â</text>
+    <text x="24.00" y="84.00" text-anchor="start" class="bold" style="font-size:14.4px">risk</text>
   </g>
 </svg>

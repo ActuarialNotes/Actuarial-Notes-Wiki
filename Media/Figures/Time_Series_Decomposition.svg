@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Twelve quarterly observations, each built up from a trend line, a seasonal bar off that line, and a small irregular step to the observed dot</title>
+  <title>Sixteen quarters of the loss index stacked over its three pieces: the trend as a line, the seasonal effect as solid bars repeating every year, and the small remainder as outline bars</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,52 +42,67 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="40" y1="362" x2="328" y2="362" class="axis"/>
-    <polyline points="44.72,320.88 323.28,130.75" class="curve" stroke="#d97706" stroke-width="2.4"/>
-    <rect x="48.16" y="314.44" width="12" height="28.49" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="54.16" y1="342.92" x2="54.16" y2="344.74" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="71.77" y="285.67" width="12" height="12.66" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="77.77" y1="285.67" x2="77.77" y2="293.32" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="95.38" y="234.74" width="12" height="47.48" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="101.38" y1="234.74" x2="101.38" y2="260.92" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="118.98" y="266.1" width="12" height="31.65" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="124.98" y1="297.75" x2="124.98" y2="315.71" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="142.59" y="249.99" width="12" height="28.49" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="148.59" y1="278.47" x2="148.59" y2="270.29" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="166.2" y="221.21" width="12" height="12.66" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="172.2" y1="221.21" x2="172.2" y2="210.99" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="189.8" y="170.28" width="12" height="47.48" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="195.8" y1="170.28" x2="195.8" y2="161.17" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="213.41" y="201.65" width="12" height="31.65" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="219.41" y1="233.3" x2="219.41" y2="273.38" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="237.02" y="185.53" width="12" height="28.49" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="243.02" y1="214.02" x2="243.02" y2="224.5" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="260.62" y="156.76" width="12" height="12.66" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="266.62" y1="156.76" x2="266.62" y2="161.68" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="284.23" y="105.83" width="12" height="47.48" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="290.23" y1="105.83" x2="290.23" y2="105.26" class="thin" stroke="#059669" stroke-width="3"/>
-    <rect x="307.84" y="137.2" width="12" height="31.65" rx="2" fill="#7c3aed" fill-opacity="0.6"/>
-    <line x1="313.84" y1="168.85" x2="313.84" y2="169.57" class="thin" stroke="#059669" stroke-width="3"/>
-    <circle cx="54.16" cy="344.74" r="4.2" fill="#3b82f6"/>
-    <circle cx="77.77" cy="293.32" r="4.2" fill="#3b82f6"/>
-    <circle cx="101.38" cy="260.92" r="4.2" fill="#3b82f6"/>
-    <circle cx="124.98" cy="315.71" r="4.2" fill="#3b82f6"/>
-    <circle cx="148.59" cy="270.29" r="4.2" fill="#3b82f6"/>
-    <circle cx="172.2" cy="210.99" r="4.2" fill="#3b82f6"/>
-    <circle cx="195.8" cy="161.17" r="4.2" fill="#3b82f6"/>
-    <circle cx="219.41" cy="273.38" r="4.2" fill="#3b82f6"/>
-    <circle cx="243.02" cy="224.5" r="4.2" fill="#3b82f6"/>
-    <circle cx="266.62" cy="161.68" r="4.2" fill="#3b82f6"/>
-    <circle cx="290.23" cy="105.26" r="4.2" fill="#3b82f6"/>
-    <circle cx="313.84" cy="169.57" r="4.2" fill="#3b82f6"/>
-    <text x="228.41" y="257.34" text-anchor="start" class="sm bold">irregular</text>
-    <text x="91.38" y="238.74" text-anchor="end" class="sm bold">seasonal</text>
-    <text x="87.77" y="314.33" text-anchor="start" class="sm bold">trend</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polyline points="38,170 57.2,155.97 76.4,143.32 95.6,152.24 114.8,152.76 134,147.07 153.2,133.28 172.4,144.8 191.6,138.89 210.8,125.83 230,116.04 249.2,129.34 268.4,128.39 287.6,114.58 306.8,106.29 326,120.15" class="curve" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="38" cy="170" r="4" fill="var(--s1)"/>
+    <circle cx="57.2" cy="155.97" r="4" fill="var(--s1)"/>
+    <circle cx="76.4" cy="143.32" r="4" fill="var(--s1)"/>
+    <circle cx="95.6" cy="152.24" r="4" fill="var(--s1)"/>
+    <circle cx="114.8" cy="152.76" r="4" fill="var(--s1)"/>
+    <circle cx="134" cy="147.07" r="4" fill="var(--s1)"/>
+    <circle cx="153.2" cy="133.28" r="4" fill="var(--s1)"/>
+    <circle cx="172.4" cy="144.8" r="4" fill="var(--s1)"/>
+    <circle cx="191.6" cy="138.89" r="4" fill="var(--s1)"/>
+    <circle cx="210.8" cy="125.83" r="4" fill="var(--s1)"/>
+    <circle cx="230" cy="116.04" r="4" fill="var(--s1)"/>
+    <circle cx="249.2" cy="129.34" r="4" fill="var(--s1)"/>
+    <circle cx="268.4" cy="128.39" r="4" fill="var(--s1)"/>
+    <circle cx="287.6" cy="114.58" r="4" fill="var(--s1)"/>
+    <circle cx="306.8" cy="106.29" r="4" fill="var(--s1)"/>
+    <circle cx="326" cy="120.15" r="4" fill="var(--s1)"/>
+    <text x="22.00" y="74.00" text-anchor="start" class="bold" style="font-size:13.2px">series</text>
+    <line x1="38" y1="260" x2="326" y2="210.36" stroke="var(--s1)" stroke-width="3.4" stroke-linecap="round"/>
+    <text x="22.00" y="198.00" text-anchor="start" class="bold" style="font-size:13.2px">trend</text>
+    <text x="22.00" y="282.00" text-anchor="start" class="bold" style="font-size:13.2px">seasonal</text>
+    <line x1="30" y1="314" x2="334" y2="314" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <rect x="33.2" y="314" width="9.6" height="9.5" fill="var(--s1)"/>
+    <rect x="52.4" y="309.78" width="9.6" height="4.22" fill="var(--s1)"/>
+    <rect x="71.6" y="298.16" width="9.6" height="15.84" fill="var(--s1)"/>
+    <rect x="90.8" y="314" width="9.6" height="10.56" fill="var(--s1)"/>
+    <rect x="110" y="314" width="9.6" height="9.5" fill="var(--s1)"/>
+    <rect x="129.2" y="309.78" width="9.6" height="4.22" fill="var(--s1)"/>
+    <rect x="148.4" y="298.16" width="9.6" height="15.84" fill="var(--s1)"/>
+    <rect x="167.6" y="314" width="9.6" height="10.56" fill="var(--s1)"/>
+    <rect x="186.8" y="314" width="9.6" height="9.5" fill="var(--s1)"/>
+    <rect x="206" y="309.78" width="9.6" height="4.22" fill="var(--s1)"/>
+    <rect x="225.2" y="298.16" width="9.6" height="15.84" fill="var(--s1)"/>
+    <rect x="244.4" y="314" width="9.6" height="10.56" fill="var(--s1)"/>
+    <rect x="263.6" y="314" width="9.6" height="9.5" fill="var(--s1)"/>
+    <rect x="282.8" y="309.78" width="9.6" height="4.22" fill="var(--s1)"/>
+    <rect x="302" y="298.16" width="9.6" height="15.84" fill="var(--s1)"/>
+    <rect x="321.2" y="314" width="9.6" height="10.56" fill="var(--s1)"/>
+    <text x="22.00" y="356.00" text-anchor="start" class="bold" style="font-size:13.2px">remainder</text>
+    <line x1="30" y1="372" x2="334" y2="372" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <rect x="33.2" y="372" width="9.6" height="4.89" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="52.4" y="372" width="9.6" height="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="71.6" y="370.13" width="9.6" height="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="90.8" y="363.31" width="9.6" height="8.69" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="110" y="370.48" width="9.6" height="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="129.2" y="372" width="9.6" height="8.4" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="148.4" y="372" width="9.6" height="3.25" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="167.6" y="372" width="9.6" height="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="186.8" y="369.48" width="9.6" height="2.52" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="206" y="367.6" width="9.6" height="4.4" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="225.2" y="368.85" width="9.6" height="3.15" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="244.4" y="369.02" width="9.6" height="2.98" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="263.6" y="372" width="9.6" height="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="282.8" y="370.78" width="9.6" height="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="302" y="372" width="9.6" height="2.44" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="321.2" y="372" width="9.6" height="3.5" fill="none" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

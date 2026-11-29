@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Workers' compensation as a temple of 1913 held up by five columns: no-fault compensation, collective liability, security of payment, exclusive jurisdiction and an independent board</title>
+  <title>Workers' compensation as a temple of 1913 on five solid columns: no-fault, collective liability, security of payment, exclusive jurisdiction and an independent board</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,26 +42,36 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <polygon points="34,142 180,92 326,142" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="180" y="130" text-anchor="middle" class="bold">1913</text>
-    <rect x="34" y="144" width="292" height="14" rx="2" fill="#0d9488" fill-opacity="0.30" stroke="#0d9488" stroke-width="1.2"/>
-    <rect x="47" y="162" width="34" height="172" rx="3" fill="#059669" fill-opacity="0.20" stroke="#059669" stroke-width="1.3"/>
-    <text x="64" y="252" text-anchor="middle" class="sm" transform="rotate(-90 64 248)">no-fault</text>
-    <rect x="105" y="162" width="34" height="172" rx="3" fill="#0d9488" fill-opacity="0.20" stroke="#0d9488" stroke-width="1.3"/>
-    <text x="122" y="252" text-anchor="middle" class="sm" transform="rotate(-90 122 248)">collective</text>
-    <rect x="163" y="162" width="34" height="172" rx="3" fill="#3b82f6" fill-opacity="0.20" stroke="#3b82f6" stroke-width="1.3"/>
-    <text x="180" y="252" text-anchor="middle" class="sm" transform="rotate(-90 180 248)">security</text>
-    <rect x="221" y="162" width="34" height="172" rx="3" fill="#7c3aed" fill-opacity="0.20" stroke="#7c3aed" stroke-width="1.3"/>
-    <text x="238" y="252" text-anchor="middle" class="sm" transform="rotate(-90 238 248)">exclusive</text>
-    <rect x="279" y="162" width="34" height="172" rx="3" fill="#d97706" fill-opacity="0.20" stroke="#d97706" stroke-width="1.3"/>
-    <text x="296" y="252" text-anchor="middle" class="sm" transform="rotate(-90 296 248)">independent</text>
-    <rect x="30" y="338" width="300" height="14" rx="2" fill="#0d9488" fill-opacity="0.30" stroke="#0d9488" stroke-width="1.2"/>
-    <rect x="22" y="354" width="316" height="14" rx="2" fill="#0d9488" fill-opacity="0.30" stroke="#0d9488" stroke-width="1.2"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polygon points="34,136 180,84 326,136" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <text x="180.00" y="128.00" text-anchor="middle" class="bold" style="font-size:15.6px">1913</text>
+    <rect x="34" y="142" width="292" height="12" fill="var(--s1)"/>
+    <rect x="43" y="160" width="42" height="180" fill="var(--s1)"/>
+    <g transform="rotate(-90 64.0 250.0)">
+    <text x="64.00" y="255.18" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">no-fault</text>
+    </g>
+    <rect x="101" y="160" width="42" height="180" fill="var(--s1)"/>
+    <g transform="rotate(-90 122.0 250.0)">
+    <text x="122.00" y="255.18" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">collective</text>
+    </g>
+    <rect x="159" y="160" width="42" height="180" fill="var(--s1)"/>
+    <g transform="rotate(-90 180.0 250.0)">
+    <text x="180.00" y="255.18" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">security</text>
+    </g>
+    <rect x="217" y="160" width="42" height="180" fill="var(--s1)"/>
+    <g transform="rotate(-90 238.0 250.0)">
+    <text x="238.00" y="255.18" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">exclusive</text>
+    </g>
+    <rect x="275" y="160" width="42" height="180" fill="var(--s1)"/>
+    <g transform="rotate(-90 296.0 250.0)">
+    <text x="296.00" y="255.18" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">independent</text>
+    </g>
+    <rect x="30" y="346" width="300" height="12" fill="var(--s1)"/>
+    <rect x="22" y="364" width="316" height="12" fill="var(--s1)"/>
   </g>
 </svg>

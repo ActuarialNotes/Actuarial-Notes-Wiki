@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The historic bargain: the worker's right to sue the employer is struck out, and a board funded by employer assessments pays the worker a no-fault benefit instead</title>
+  <title>The historic bargain: the worker's right to sue the employer is a dashed arrow crossed out, and the board, funded by the employer's assessment, pays the worker a no-fault benefit instead</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,57 +42,39 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahe11d48" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#e11d48"/></marker>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
-    <marker id="ah0d9488" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#0d9488"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <circle cx="70" cy="116.8" r="11.52" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M49.52,168 V143.68 Q49.52,133.44 61.04,133.44 H78.96 Q90.48,133.44 90.48,143.68 V168 Z" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="70" y="188" text-anchor="middle" class="sm bold">worker</text>
-    <rect x="272.08" y="104" width="35.84" height="64" rx="2" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="279.12" y="111.68" width="7.68" height="6.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="293.2" y="111.68" width="7.68" height="6.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="279.12" y="124.48" width="7.68" height="6.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="293.2" y="124.48" width="7.68" height="6.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="279.12" y="137.28" width="7.68" height="6.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="293.2" y="137.28" width="7.68" height="6.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="279.12" y="150.08" width="7.68" height="6.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="293.2" y="150.08" width="7.68" height="6.4" fill="#d97706" fill-opacity="0.55"/>
-    <text x="290" y="188" text-anchor="middle" class="sm bold">employer</text>
-    <line x1="108" y1="136" x2="252" y2="136" class="thin dash" stroke="#e11d48" stroke-width="1.6" marker-end="url(#ahe11d48)"/>
-    <line x1="170" y1="124" x2="190" y2="148" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="190" y1="124" x2="170" y2="148" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="180" y="114" text-anchor="middle" class="sm">sue</text>
-    <polygon points="142,288.8 180,266 218,288.8" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="148.84" y="293.36" width="7.6" height="34.96" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="167.08" y="293.36" width="7.6" height="34.96" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="185.32" y="293.36" width="7.6" height="34.96" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="203.56" y="293.36" width="7.6" height="34.96" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="142" y="331.36" width="76" height="10.64" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="180" y="362" text-anchor="middle" class="sm bold">board</text>
-    <line x1="282" y1="202" x2="262" y2="228" class="thin" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahd97706)"/>
-    <rect x="240" y="254" width="24" height="6" fill="#d97706" fill-opacity="0.25" stroke="none"/>
-    <ellipse cx="252" cy="260" rx="12" ry="3.4" fill="#d97706" fill-opacity="0.25" stroke="#d97706" stroke-width="1.2"/>
-    <ellipse cx="252" cy="254" rx="12" ry="3.4" fill="var(--surf)" stroke="#d97706" stroke-width="1.2"/>
-    <ellipse cx="252" cy="254" rx="12" ry="3.4" fill="#d97706" fill-opacity="0.3" stroke="none"/>
-    <rect x="240" y="248" width="24" height="6" fill="#d97706" fill-opacity="0.25" stroke="none"/>
-    <ellipse cx="252" cy="254" rx="12" ry="3.4" fill="#d97706" fill-opacity="0.25" stroke="#d97706" stroke-width="1.2"/>
-    <ellipse cx="252" cy="248" rx="12" ry="3.4" fill="var(--surf)" stroke="#d97706" stroke-width="1.2"/>
-    <ellipse cx="252" cy="248" rx="12" ry="3.4" fill="#d97706" fill-opacity="0.3" stroke="none"/>
-    <rect x="240" y="242" width="24" height="6" fill="#d97706" fill-opacity="0.25" stroke="none"/>
-    <ellipse cx="252" cy="248" rx="12" ry="3.4" fill="#d97706" fill-opacity="0.25" stroke="#d97706" stroke-width="1.2"/>
-    <ellipse cx="252" cy="242" rx="12" ry="3.4" fill="var(--surf)" stroke="#d97706" stroke-width="1.2"/>
-    <ellipse cx="252" cy="242" rx="12" ry="3.4" fill="#d97706" fill-opacity="0.3" stroke="none"/>
-    <line x1="238" y1="258" x2="222" y2="276" class="thin" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahd97706)"/>
-    <text x="270" y="250" text-anchor="start" class="sm">assessment</text>
-    <line x1="136" y1="270" x2="84" y2="204" class="thin" stroke="#0d9488" stroke-width="1.6" marker-end="url(#ah0d9488)"/>
-    <text x="104" y="252" text-anchor="end" class="sm">benefit</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <circle cx="72" cy="110.08" r="10.88" fill="var(--s1)"/>
+    <path d="M51.5,160.0 V134.4 A20.5,15.4 0 0 1 92.5,134.4 V160.0 Z" fill="var(--s1)"/>
+    <text x="72.00" y="180.00" text-anchor="middle" class="bold" style="font-size:14.4px">worker</text>
+    <rect x="268.8" y="96" width="38.4" height="64" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="276.48" y="104.96" width="7.68" height="7.68" fill="var(--s1)"/>
+    <rect x="291.84" y="104.96" width="7.68" height="7.68" fill="var(--s1)"/>
+    <rect x="276.48" y="120.32" width="7.68" height="7.68" fill="var(--s1)"/>
+    <rect x="291.84" y="120.32" width="7.68" height="7.68" fill="var(--s1)"/>
+    <rect x="276.48" y="135.68" width="7.68" height="7.68" fill="var(--s1)"/>
+    <rect x="291.84" y="135.68" width="7.68" height="7.68" fill="var(--s1)"/>
+    <text x="288.00" y="180.00" text-anchor="middle" class="bold" style="font-size:14.4px">employer</text>
+    <line x1="106.00" y1="128.00" x2="258.00" y2="128.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
+    <line x1="168" y1="116" x2="192" y2="140" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="168" y1="140" x2="192" y2="116" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/>
+    <text x="180.00" y="106.00" text-anchor="middle" class="bold" style="font-size:14.4px">sue</text>
+    <polygon points="142,292.32 180,268 218,292.32" fill="var(--s1)"/>
+    <rect x="142" y="296.88" width="76" height="47.12" fill="var(--s1)"/>
+    <rect x="152.64" y="304.48" width="9.12" height="31.92" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="175.44" y="304.48" width="9.12" height="31.92" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="198.24" y="304.48" width="9.12" height="31.92" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <text x="180.00" y="368.00" text-anchor="middle" class="bold" style="font-size:14.4px">board</text>
+    <line x1="278.00" y1="202.00" x2="224.00" y2="276.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="256.00" y="254.00" text-anchor="start" class="bold" style="font-size:13.2px">assessment</text>
+    <line x1="136.00" y1="276.00" x2="82.00" y2="202.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="104.00" y="254.00" text-anchor="end" class="bold" style="font-size:13.2px">benefit</text>
   </g>
 </svg>

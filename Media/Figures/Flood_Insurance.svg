@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A riverbank in cross-section: homes high on the bank sit above both flood levels and are insurable, one lower home is priced high, and the home at the water's edge is uninsurable</title>
+  <title>A riverbank in cross-section stepping down to the solid river, two flood levels dashed: homes high on the bank above both are insurable, one between the levels is priced high, and one at the water's edge, crossed out, is not</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,33 +42,28 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <polygon points="20,176 110,176 270,340 296,370 336,370 336,392 20,392" fill="var(--soft)"/>
-    <polygon points="193.9,262 336,262 336,330 260.24,330" fill="#d97706" fill-opacity="0.20"/>
-    <line x1="193.9" y1="262" x2="336" y2="262" class="thin dash" stroke="#d97706" stroke-width="1.5"/>
-    <polygon points="227.07,296 336,296 336,330 260.24,330" fill="#e11d48" fill-opacity="0.20"/>
-    <line x1="227.07" y1="296" x2="336" y2="296" class="thin dash" stroke="#e11d48" stroke-width="1.5"/>
-    <polygon points="260.24,330 336,330 336,370 296,370 270,340" fill="#3b82f6" fill-opacity="0.40"/>
-    <polyline points="20,176 110,176 270,340 296,370 336,370" class="thin" stroke="var(--axis)" stroke-width="1.6"/>
-    <polygon points="23.76,156.96 23.76,176 48.24,176 48.24,156.96 36,143.36" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="32.94" y="165.12" width="6.12" height="10.88" fill="#059669" fill-opacity="0.55"/>
-    <polygon points="57.76,156.96 57.76,176 82.24,176 82.24,156.96 70,143.36" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="66.94" y="165.12" width="6.12" height="10.88" fill="#059669" fill-opacity="0.55"/>
-    <polygon points="91.76,156.96 91.76,176 116.24,176 116.24,156.96 104,143.36" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="100.94" y="165.12" width="6.12" height="10.88" fill="#059669" fill-opacity="0.55"/>
-    <polygon points="127.76,187.71 127.76,206.75 152.24,206.75 152.24,187.71 140,174.11" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="136.94" y="195.87" width="6.12" height="10.88" fill="#059669" fill-opacity="0.55"/>
-    <polygon points="193.76,255.36 193.76,274.4 218.24,274.4 218.24,255.36 206,241.76" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="202.94" y="263.52" width="6.12" height="10.88" fill="#d97706" fill-opacity="0.55"/>
-    <polygon points="230.76,293.28 230.76,312.32 255.24,312.32 255.24,293.28 243,279.69" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="239.94" y="301.44" width="6.12" height="10.88" fill="#e11d48" fill-opacity="0.55"/>
-    <text x="88" y="132" text-anchor="middle" class="sm bold">insurable</text>
-    <text x="226" y="254" text-anchor="start" class="sm bold">priced high</text>
-    <text x="264" y="316" text-anchor="start" class="sm bold">uninsurable</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polygon points="283.64,328 340,328 340,388 320,388" fill="var(--s1)"/>
+    <line x1="147" y1="222" x2="338" y2="222" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <line x1="221.04" y1="276" x2="338" y2="276" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <polyline points="20,168 120,168 170,268 216,268 250,322 280,322 320,388" fill="none" stroke="var(--s1)" stroke-width="2.5"/>
+    <polygon points="30.32,147.56 30.32,167 57.68,167 57.68,147.56 44,132.44" fill="var(--s1)"/>
+    <rect x="40.76" y="156.2" width="6.48" height="10.8" fill="var(--surf)"/>
+    <polygon points="74.32,147.56 74.32,167 101.68,167 101.68,147.56 88,132.44" fill="var(--s1)"/>
+    <rect x="84.76" y="156.2" width="6.48" height="10.8" fill="var(--surf)"/>
+    <text x="66.00" y="128.00" text-anchor="middle" class="bold" style="font-size:14.4px">insurable</text>
+    <polygon points="179.32,247.56 179.32,267 206.68,267 206.68,247.56 193,232.44" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="189.76" y="256.2" width="6.48" height="10.8" fill="var(--s1)"/>
+    <text x="163.00" y="262.00" text-anchor="end" class="bold" style="font-size:14.4px">priced high</text>
+    <polygon points="251.32,301.56 251.32,321 278.68,321 278.68,301.56 265,286.44" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="261.76" y="310.2" width="6.48" height="10.8" fill="var(--s1)"/>
+    <line x1="249" y1="288" x2="281" y2="320" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="249" y1="320" x2="281" y2="288" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="235.00" y="316.00" text-anchor="end" class="bold" style="font-size:14.4px">uninsurable</text>
   </g>
 </svg>

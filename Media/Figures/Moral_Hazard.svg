@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>An insurer paying out along a timeline of one loss: before it, less care of the house; after it, a claimant who spends more and a provider who bills more, because the insurer pays</title>
+  <title>The same loss with and without insurance: the uninsured cost an outline, and the insured cost the same outline with three solid pieces stacked on it, less care before, more spending after and more billing by providers</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,40 +42,24 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="163.2" y="82" width="33.6" height="60" rx="2" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="169.8" y="89.2" width="7.2" height="6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="183" y="89.2" width="7.2" height="6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="169.8" y="101.2" width="7.2" height="6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="183" y="101.2" width="7.2" height="6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="169.8" y="113.2" width="7.2" height="6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="183" y="113.2" width="7.2" height="6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="169.8" y="125.2" width="7.2" height="6" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="183" y="125.2" width="7.2" height="6" fill="#d97706" fill-opacity="0.55"/>
-    <text x="206" y="116" text-anchor="start" class="sm bold">insurer</text>
-    <line x1="30" y1="316" x2="334" y2="316" class="thin" stroke="var(--axis)" stroke-width="1.2" marker-end="url(#ahvaraxis)"/>
-    <polygon points="145,316 135.07,318.93 140.02,328.02 130.93,323.07 128,333 125.07,323.07 115.98,328.02 120.93,318.93 111,316 120.93,313.07 115.98,303.98 125.07,308.93 128,299 130.93,308.93 140.02,303.98 135.07,313.07" fill="#e11d48" fill-opacity="0.30" stroke="#e11d48" stroke-width="1.3" stroke-linejoin="round"/>
-    <text x="128" y="348" text-anchor="middle" class="sm bold">loss</text>
-    <polygon points="46.56,262.76 46.56,293 85.44,293 85.44,262.76 66,241.16" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="61.14" y="275.72" width="9.72" height="17.28" fill="#3b82f6" fill-opacity="0.55"/>
-    <text x="66" y="348" text-anchor="middle" class="sm">ex ante</text>
-    <circle cx="200" cy="250.4" r="9.36" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M183.36,292 V272.24 Q183.36,263.92 192.72,263.92 H207.28 Q216.64,263.92 216.64,272.24 V292 Z" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="200" y="348" text-anchor="middle" class="sm">ex post</text>
-    <polygon points="282.86,247 297.14,247 297.14,260.86 311,260.86 311,275.14 297.14,275.14 297.14,289 282.86,289 282.86,275.14 269,275.14 269,260.86 282.86,260.86" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="290" y="348" text-anchor="middle" class="sm">provider</text>
-    <line x1="168" y1="146" x2="80" y2="232" class="thin" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahd97706)"/>
-    <line x1="182.16" y1="146" x2="198" y2="230" class="thin" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahd97706)"/>
-    <line x1="192.24" y1="146" x2="282" y2="240" class="thin" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahd97706)"/>
-    <text x="236" y="196" text-anchor="start" class="sm">pays</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="48" y="248" width="72" height="96" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="176" y="248" width="72" height="96" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="120" y1="248" x2="176" y2="248" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="176" y="122" width="72" height="126" fill="var(--s1)"/>
+    <text x="258.00" y="239.00" text-anchor="start" class="bold" style="font-size:14.4px">ex ante</text>
+    <text x="258.00" y="204.00" text-anchor="start" class="bold" style="font-size:14.4px">ex post</text>
+    <text x="258.00" y="155.00" text-anchor="start" class="bold" style="font-size:14.4px">provider</text>
+    <line x1="176" y1="220" x2="248" y2="220" stroke="var(--surf)" stroke-width="3"/>
+    <line x1="176" y1="178" x2="248" y2="178" stroke="var(--surf)" stroke-width="3"/>
+    <line x1="34" y1="344" x2="330" y2="344" stroke="var(--s1)" stroke-width="2"/>
+    <text x="84.00" y="368.00" text-anchor="middle" class="bold" style="font-size:14.4px">uninsured</text>
+    <text x="212.00" y="368.00" text-anchor="middle" class="bold" style="font-size:14.4px">insured</text>
+    <path d="M212.0,72.0 L228.0,77.6 V91.2 Q228.0,105.6 212.0,112.0 Q196.0,105.6 196.0,91.2 V77.6 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

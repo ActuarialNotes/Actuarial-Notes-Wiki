@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>AIC and BIC curves over model size: BIC's heavier penalty per parameter puts its minimum at a smaller model than AIC's</title>
+  <title>The same seven models with BIC's penalty of ln n per parameter (n = 500) stacked on the fit: the solid blocks are three times AIC's, and the lowest total moves down to three parameters</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,45 +42,56 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="50" y1="348" x2="336" y2="348" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="50" y1="348" x2="50" y2="86" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="73" y1="348" x2="73" y2="352" class="tick"/>
-    <text x="73" y="364" text-anchor="middle" class="sm dim">1</text>
-    <line x1="149.67" y1="348" x2="149.67" y2="352" class="tick"/>
-    <text x="149.67" y="364" text-anchor="middle" class="sm dim">3</text>
-    <line x1="226.33" y1="348" x2="226.33" y2="352" class="tick"/>
-    <text x="226.33" y="364" text-anchor="middle" class="sm dim">5</text>
-    <line x1="303" y1="348" x2="303" y2="352" class="tick"/>
-    <text x="303" y="364" text-anchor="middle" class="sm dim">7</text>
-    <text x="326" y="380" text-anchor="end" class="sm dim">parameters p</text>
-    <polyline points="73,137.24 111.33,231.16 149.67,315.93 188,320.51 226.33,318.22 264.67,314.78 303,311.35" class="curve" stroke="#3b82f6" stroke-width="2.4"/>
-    <circle cx="73" cy="137.24" r="2.8" fill="#3b82f6"/>
-    <circle cx="111.33" cy="231.16" r="2.8" fill="#3b82f6"/>
-    <circle cx="149.67" cy="315.93" r="2.8" fill="#3b82f6"/>
-    <circle cx="188" cy="320.51" r="5" fill="#3b82f6"/>
-    <circle cx="226.33" cy="318.22" r="2.8" fill="#3b82f6"/>
-    <circle cx="264.67" cy="314.78" r="2.8" fill="#3b82f6"/>
-    <circle cx="303" cy="311.35" r="2.8" fill="#3b82f6"/>
-    <text x="313" y="315.35" text-anchor="start" class="sm bold">AIC</text>
-    <line x1="188" y1="327.51" x2="188" y2="348" class="thin dash" stroke="#3b82f6" stroke-width="1.2"/>
-    <polyline points="73,127.58 111.33,211.85 149.67,286.96 188,281.89 226.33,269.94 264.67,256.85 303,243.76" class="curve" stroke="#e11d48" stroke-width="2.4"/>
-    <circle cx="73" cy="127.58" r="2.8" fill="#e11d48"/>
-    <circle cx="111.33" cy="211.85" r="2.8" fill="#e11d48"/>
-    <circle cx="149.67" cy="286.96" r="5" fill="#e11d48"/>
-    <circle cx="188" cy="281.89" r="2.8" fill="#e11d48"/>
-    <circle cx="226.33" cy="269.94" r="2.8" fill="#e11d48"/>
-    <circle cx="264.67" cy="256.85" r="2.8" fill="#e11d48"/>
-    <circle cx="303" cy="243.76" r="2.8" fill="#e11d48"/>
-    <text x="313" y="247.76" text-anchor="start" class="sm bold">BIC</text>
-    <line x1="149.67" y1="293.96" x2="149.67" y2="348" class="thin dash" stroke="#e11d48" stroke-width="1.2"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="38" y="129.5" width="28" height="214.5" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="37" y="116.38" width="30" height="11.12" fill="var(--s1)"/>
+    <line x1="34" y1="332" x2="70" y2="326" stroke="var(--surf)" stroke-width="4"/>
+    <rect x="80" y="213.35" width="28" height="130.65" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="79" y="188.11" width="30" height="23.24" fill="var(--s1)"/>
+    <line x1="76" y1="332" x2="112" y2="326" stroke="var(--surf)" stroke-width="4"/>
+    <rect x="122" y="289.4" width="28" height="54.6" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="121" y="252.04" width="30" height="35.36" fill="var(--s1)"/>
+    <line x1="118" y1="332" x2="154" y2="326" stroke="var(--surf)" stroke-width="4"/>
+    <rect x="164" y="297.2" width="28" height="46.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="163" y="247.73" width="30" height="47.47" fill="var(--s1)"/>
+    <line x1="160" y1="332" x2="196" y2="326" stroke="var(--surf)" stroke-width="4"/>
+    <rect x="206" y="299.15" width="28" height="44.85" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="205" y="237.56" width="30" height="59.59" fill="var(--s1)"/>
+    <line x1="202" y1="332" x2="238" y2="326" stroke="var(--surf)" stroke-width="4"/>
+    <rect x="248" y="300.12" width="28" height="43.88" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="247" y="226.41" width="30" height="71.71" fill="var(--s1)"/>
+    <line x1="244" y1="332" x2="280" y2="326" stroke="var(--surf)" stroke-width="4"/>
+    <rect x="290" y="301.1" width="28" height="42.9" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="289" y="215.27" width="30" height="83.83" fill="var(--s1)"/>
+    <line x1="286" y1="332" x2="322" y2="326" stroke="var(--surf)" stroke-width="4"/>
+    <line x1="24" y1="344" x2="336" y2="344" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="52" y1="344" x2="52" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <text x="52.00" y="366.00" text-anchor="middle" style="font-size:14.4px">1</text>
+    <line x1="94" y1="344" x2="94" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <text x="94.00" y="366.00" text-anchor="middle" style="font-size:14.4px">2</text>
+    <line x1="136" y1="344" x2="136" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <text x="136.00" y="366.00" text-anchor="middle" style="font-size:14.4px">3</text>
+    <line x1="178" y1="344" x2="178" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <text x="178.00" y="366.00" text-anchor="middle" style="font-size:14.4px">4</text>
+    <line x1="220" y1="344" x2="220" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <text x="220.00" y="366.00" text-anchor="middle" style="font-size:14.4px">5</text>
+    <line x1="262" y1="344" x2="262" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <text x="262.00" y="366.00" text-anchor="middle" style="font-size:14.4px">6</text>
+    <line x1="304" y1="344" x2="304" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <text x="304.00" y="366.00" text-anchor="middle" style="font-size:14.4px">7</text>
+    <text x="136.00" y="241.04" text-anchor="middle" class="bold" style="font-size:15.6px">4,107</text>
+    <line x1="136.00" y1="92.00" x2="136.00" y2="223.04" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="136.00" y="84.00" text-anchor="middle" class="bold" style="font-size:14.4px">best BIC</text>
+    <text x="52.00" y="241.75" text-anchor="middle" class="bold" style="font-size:13.2px">fit</text>
+    <text x="304.00" y="204.27" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">k ln n</tspan></text>
+    <text x="180.00" y="388.00" text-anchor="middle" style="font-size:13.2px">parameters k</text>
   </g>
 </svg>

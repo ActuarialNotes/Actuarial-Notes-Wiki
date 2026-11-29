@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The current value of a differenced series drawn as a node fed by arrows from its own past values (AR) and from past shocks (MA), with the series row tinted for differencing (I)</title>
+  <title>The current value of the differenced series as a solid disc fed by arrows from its own past values (AR) and from past shocks (MA), the row of values framed as the d-th difference (I)</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,36 +42,34 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ah3b82f6" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#3b82f6"/></marker>
-    <marker id="ah059669" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#059669"/></marker>
-    <marker id="ahvarink" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--ink)"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="86" y="148" width="236" height="60" rx="30" fill="#d97706" fill-opacity="0.1" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3"/>
-    <line x1="224" y1="178" x2="271" y2="178" class="thin" stroke="#3b82f6" stroke-width="2" marker-end="url(#ah3b82f6)"/>
-    <polyline points="116,160 120.4,156.29 124.8,152.78 129.2,149.46 133.6,146.32 138,143.38 142.4,140.62 146.8,138.05 151.2,135.68 155.6,133.5 160,131.5 164.4,129.69 168.8,128.08 173.2,126.66 177.6,125.42 182,124.38 186.4,123.52 190.8,122.85 195.2,122.38 199.6,122.09 204,122 208.4,122.09 212.8,122.38 217.2,122.86 221.6,123.52 226,124.38 230.4,125.42 234.8,126.66 239.2,128.08 243.6,129.69 248,131.5 252.4,133.5 256.8,135.68 261.2,138.06 265.6,140.62 270,143.38 274.4,146.32" class="curve" stroke="#3b82f6" stroke-width="2"/>
-    <line x1="274.4" y1="146.32" x2="289.36" y2="157.75" class="thin" stroke="#3b82f6" stroke-width="2" marker-end="url(#ah3b82f6)"/>
-    <line x1="215" y1="303" x2="278" y2="192" class="thin" stroke="#059669" stroke-width="2" marker-end="url(#ah059669)"/>
-    <line x1="292" y1="297" x2="292" y2="199" class="thin" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ahvarink)"/>
-    <circle cx="116" cy="178" r="18" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1.6"/>
-    <circle cx="116" cy="314" r="15" fill="#059669" fill-opacity="0.2" stroke="#059669" stroke-width="1.5"/>
-    <circle cx="204" cy="178" r="18" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1.6"/>
-    <circle cx="204" cy="314" r="15" fill="#059669" fill-opacity="0.2" stroke="#059669" stroke-width="1.5"/>
-    <circle cx="292" cy="178" r="18" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="2.4"/>
-    <circle cx="292" cy="314" r="15" fill="#059669" fill-opacity="0.2" stroke="#059669" stroke-width="1.5"/>
-    <text x="116" y="348" text-anchor="middle" class="sm dim">t−2</text>
-    <text x="204" y="348" text-anchor="middle" class="sm dim">t−1</text>
-    <text x="292" y="348" text-anchor="middle" class="sm dim">t</text>
-    <text x="24" y="183" text-anchor="start" class="bold">∇ᵈY</text>
-    <text x="24" y="319" text-anchor="start" class="bold">ε</text>
-    <text x="204" y="116" text-anchor="middle" class="sm bold">AR(p)</text>
-    <text x="262" y="250" text-anchor="end" class="sm bold">MA(q)</text>
-    <text x="160" y="230" text-anchor="middle" class="sm bold">I(d)</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="64" y="152" width="264" height="68" rx="34" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/>
+    <line x1="220.00" y1="186.00" x2="267.00" y2="186.00" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <polyline points="100,165 104.8,160.95 109.6,157.11 114.4,153.48 119.2,150.06 124,146.84 128.8,143.84 133.6,141.03 138.4,138.44 143.2,136.05 148,133.88 152.8,131.9 157.6,130.14 162.4,128.58 167.2,127.24 172,126.09 176.8,125.16 181.6,124.43 186.4,123.92 191.2,123.6 196,123.5 200.8,123.6 205.6,123.92 210.4,124.43 215.2,125.16 220,126.09 224.8,127.23 229.6,128.58 234.4,130.14 239.2,131.9 244,133.88 248.8,136.05 253.6,138.44 258.4,141.03 263.2,143.83 268,146.84" class="curve" fill="none" stroke="var(--s1)" stroke-width="2.4"/>
+    <line x1="265.12" y1="145.01" x2="287.20" y2="160.95" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <line x1="208.00" y1="306.00" x2="276.00" y2="202.00" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <line x1="292.00" y1="299.00" x2="292.00" y2="211.00" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <circle cx="100" cy="186" r="21" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="100" cy="318" r="16" fill="var(--surf)" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="196" cy="186" r="21" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="196" cy="318" r="16" fill="var(--surf)" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="292" cy="186" r="21" fill="var(--s1)"/>
+    <circle cx="292" cy="318" r="16" fill="var(--surf)" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="100.00" y="358.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">t − 2</tspan></text>
+    <text x="196.00" y="358.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">t − 1</tspan></text>
+    <text x="292.00" y="358.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">t</tspan></text>
+    <text x="22.00" y="144.00" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">∇ᵈx</tspan></text>
+    <text x="24.00" y="324.00" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">w</tspan></text>
+    <text x="196.00" y="102.00" text-anchor="middle" class="bold" style="font-size:16.8px">AR(p)</text>
+    <text x="258.00" y="278.00" text-anchor="end" class="bold" style="font-size:16.8px">MA(q)</text>
+    <text x="148.00" y="248.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">I(d)</tspan></text>
   </g>
 </svg>

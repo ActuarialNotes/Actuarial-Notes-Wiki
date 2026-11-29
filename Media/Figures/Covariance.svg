@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A rising scatter cloud centred on the two means, the quadrants where the deviations share a sign marked plus and the other two minus</title>
+  <title>Seven points, each making a rectangle with the two means: the rectangles where both deviations share a sign are solid, the others hatched, so the covariance is their net area</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,84 +42,32 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="70" y="90" width="256" height="256" rx="4" fill="var(--soft)" stroke="var(--edge)" stroke-width="1"/>
-    <rect x="70" y="90" width="128" height="128" fill="#e11d48" fill-opacity="0.12"/>
-    <text x="134" y="159" text-anchor="middle" class="bold">−</text>
-    <rect x="198" y="90" width="128" height="128" fill="#059669" fill-opacity="0.12"/>
-    <text x="262" y="159" text-anchor="middle" class="bold">+</text>
-    <rect x="70" y="218" width="128" height="128" fill="#059669" fill-opacity="0.12"/>
-    <text x="134" y="287" text-anchor="middle" class="bold">+</text>
-    <rect x="198" y="218" width="128" height="128" fill="#e11d48" fill-opacity="0.12"/>
-    <text x="262" y="287" text-anchor="middle" class="bold">−</text>
-    <line x1="198" y1="90" x2="198" y2="346" class="thin" stroke="var(--dim)" stroke-width="1.2"/>
-    <line x1="70" y1="218" x2="326" y2="218" class="thin" stroke="var(--dim)" stroke-width="1.2"/>
-    <circle cx="185.62" cy="199.82" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="176.81" cy="272.12" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="201.85" cy="213.2" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="206.36" cy="213.09" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="164.5" cy="201.33" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="206.81" cy="252.2" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="202.42" cy="226.99" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="307.74" cy="134.23" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="188.9" cy="260.22" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="203.8" cy="185.09" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="83.04" cy="334.75" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="261.91" cy="202.35" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="156.8" cy="237.55" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="188.1" cy="227.76" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="172.65" cy="231.83" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="156.94" cy="224.97" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="214.5" cy="192.68" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="195.66" cy="236.44" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="228.24" cy="179.86" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="250.54" cy="202.63" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="163.88" cy="228.44" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="276.08" cy="214.51" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="120.42" cy="266.97" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="209.07" cy="173.4" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="257.57" cy="142.34" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="223.72" cy="240.78" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="140.2" cy="284.5" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="226.74" cy="216.95" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="179.87" cy="208.19" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="80.55" cy="311.01" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="261.66" cy="180.05" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="170.01" cy="265.18" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="158.21" cy="241.2" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="162" cy="225.53" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="220.38" cy="186.77" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="188.23" cy="270.47" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="226.81" cy="197.05" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="154.6" cy="252.77" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="197.81" cy="263.84" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="207.58" cy="220.54" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="208.67" cy="168.71" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="131.35" cy="308.46" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="204.07" cy="215.29" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="191.21" cy="210.74" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="224.34" cy="233.63" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="224.51" cy="190.45" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="221.89" cy="162.57" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="244.07" cy="250.16" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="195.25" cy="218.34" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="178.12" cy="259.85" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="185.92" cy="170.87" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="196.04" cy="208.44" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="176.8" cy="263.11" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="174.67" cy="215.86" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="264.08" cy="143.25" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="182.78" cy="205.65" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="262.48" cy="206.58" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="188.91" cy="278.66" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="198.2" cy="216.95" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <circle cx="212.74" cy="212.98" r="3" fill="#3b82f6" fill-opacity="0.8"/>
-    <text x="198" y="364" text-anchor="middle" class="sm dim">μ<tspan baseline-shift="sub" font-size="72%">X</tspan></text>
-    <text x="62" y="222" text-anchor="end" class="sm dim">μ<tspan baseline-shift="sub" font-size="72%">Y</tspan></text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="180" y="129.6" width="124" height="105.4" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <rect x="80.8" y="235" width="99.2" height="86.8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <rect x="180" y="197.8" width="80.6" height="37.2" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <rect x="124.2" y="191.6" width="55.8" height="43.4" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="1.8"/>
+    <rect x="180" y="160.6" width="31" height="74.4" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <rect x="180" y="235" width="68.2" height="27.9" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="1.8"/>
+    <rect x="136.6" y="235" width="43.4" height="31" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="30" y1="235" x2="330" y2="235" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="180" y1="74" x2="180" y2="384" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="304" cy="129.6" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="260.6" cy="197.8" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="211" cy="160.6" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="80.8" cy="321.8" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="136.6" cy="266" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="124.2" cy="191.6" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="248.2" cy="262.9" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
+    <text x="332.00" y="225.00" text-anchor="end" class="bold" style="font-size:15.6px"><tspan font-size="15.6">X</tspan></text>
+    <text x="190.00" y="84.00" text-anchor="start" class="bold" style="font-size:15.6px"><tspan font-size="15.6">Y</tspan></text>
   </g>
 </svg>

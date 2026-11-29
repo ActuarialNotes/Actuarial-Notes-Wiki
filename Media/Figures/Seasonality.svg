@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Two quarterly series on one axis, each repeating every four quarters: an additive one whose swing stays constant between parallel envelopes and a multiplicative one whose swing widens with its level</title>
+  <title>Sixteen quarters of the loss index with the third quarter of every year a large solid dot at the top of each rise, the same pattern repeating every s = 4 quarters</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,22 +42,61 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="40" y1="368" x2="328" y2="368" class="axis"/>
-    <polyline points="40,317.67 328,203.59" class="curve dash" stroke="#3b82f6" stroke-width="1.1"/>
-    <polyline points="40,345.22 328,231.14" class="curve dash" stroke="#3b82f6" stroke-width="1.1"/>
-    <polyline points="40,224.78 328,88.46" class="curve dash" stroke="#7c3aed" stroke-width="1.1"/>
-    <polyline points="40,277.02 328,177.78" class="curve dash" stroke="#7c3aed" stroke-width="1.1"/>
-    <polyline points="40,344.12 50.67,325.57 61.33,309.22 72,332.55 82.67,327.22 93.33,308.67 104,292.32 114.67,315.65 125.33,310.32 136,291.77 146.67,275.42 157.33,298.75 168,293.42 178.67,274.86 189.33,258.52 200,281.85 210.67,276.52 221.33,257.96 232,241.62 242.67,264.95 253.33,259.62 264,241.06 274.67,224.72 285.33,248.04 296,242.72 306.67,224.16 317.33,207.81 328,231.14" class="curve" stroke="#3b82f6" stroke-width="1.9"/>
-    <polyline points="40,274.93 50.67,243.32 61.33,214.69 72,266 82.67,260.01 93.33,225.55 104,194.49 114.67,251.29 125.33,245.09 136,207.77 146.67,174.29 157.33,236.59 168,230.16 178.67,189.99 189.33,154.1 200,221.89 210.67,215.24 221.33,172.21 232,133.9 242.67,207.18 253.33,200.32 264,154.43 274.67,113.71 285.33,192.48 296,185.4 306.67,136.65 317.33,93.51 328,177.78" class="curve" stroke="#7c3aed" stroke-width="1.9"/>
-    <text x="40" y="155.14" text-anchor="start" class="sm bold">multiplicative</text>
-    <text x="328" y="249.14" text-anchor="end" class="sm bold">additive</text>
-    <path d="M61.33,340.32 v4.2 H77.67 q5,0 5,3.85 q0,-3.85 5,-3.85 H104 v-4.2" class="thin" stroke="var(--dim)" stroke-width="1.2"/>
-    <text x="82.67" y="358.32" text-anchor="middle" class="sm bold">s = 4</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polyline points="38,324.51 57.2,282.81 76.4,245.2 95.6,271.73 114.8,273.26 134,256.35 153.2,215.36 172.4,249.61 191.6,232.05 210.8,193.22 230,164.13 249.2,203.66 268.4,200.83 287.6,159.79 306.8,135.16 326,176.35" class="curve" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="38" cy="324.51" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="57.2" cy="282.81" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="76.4" cy="245.2" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="95.6" cy="271.73" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="114.8" cy="273.26" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="134" cy="256.35" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="153.2" cy="215.36" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="172.4" cy="249.61" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="191.6" cy="232.05" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="210.8" cy="193.22" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="230" cy="164.13" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="249.2" cy="203.66" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="268.4" cy="200.83" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="287.6" cy="159.79" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="306.8" cy="135.16" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="326" cy="176.35" r="4.2" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="76.4" cy="245.2" r="7.5" fill="var(--s1)"/>
+    <text x="76.40" y="229.20" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">Q3</tspan></text>
+    <circle cx="153.2" cy="215.36" r="7.5" fill="var(--s1)"/>
+    <text x="153.20" y="199.36" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">Q3</tspan></text>
+    <circle cx="230" cy="164.13" r="7.5" fill="var(--s1)"/>
+    <text x="230.00" y="148.13" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">Q3</tspan></text>
+    <circle cx="306.8" cy="135.16" r="7.5" fill="var(--s1)"/>
+    <text x="306.80" y="119.16" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">Q3</tspan></text>
+    <line x1="30" y1="356" x2="334" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="38" y1="356" x2="38" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="57.2" y1="356" x2="57.2" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="76.4" y1="356" x2="76.4" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="95.6" y1="356" x2="95.6" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="114.8" y1="356" x2="114.8" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="134" y1="356" x2="134" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="153.2" y1="356" x2="153.2" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="172.4" y1="356" x2="172.4" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="191.6" y1="356" x2="191.6" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="210.8" y1="356" x2="210.8" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="230" y1="356" x2="230" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="249.2" y1="356" x2="249.2" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="268.4" y1="356" x2="268.4" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="287.6" y1="356" x2="287.6" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="306.8" y1="356" x2="306.8" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="326" y1="356" x2="326" y2="362" stroke="var(--s1)" stroke-width="2"/>
+    <text x="66.80" y="378.00" text-anchor="middle" style="font-size:13.2px">year 1</text>
+    <text x="143.60" y="378.00" text-anchor="middle" style="font-size:13.2px">year 2</text>
+    <text x="220.40" y="378.00" text-anchor="middle" style="font-size:13.2px">year 3</text>
+    <text x="297.20" y="378.00" text-anchor="middle" style="font-size:13.2px">year 4</text>
+    <line x1="76.4" y1="86" x2="153.2" y2="86" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="76.4" y1="80" x2="76.4" y2="92" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="153.2" y1="80" x2="153.2" y2="92" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <text x="114.80" y="78.00" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">s = 4</tspan></text>
   </g>
 </svg>

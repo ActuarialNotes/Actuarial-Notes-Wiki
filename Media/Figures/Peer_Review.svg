@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>An independent reviewer outside the insurer examining the Appointed Actuary's opinion through a magnifying glass and sending a challenge back — while the opinion itself stays with the Appointed Actuary</title>
+  <title>An independent reviewer outside the insurer, drawn in outline, examining the Appointed Actuary's opinion and sending a challenge back to the actuary, who keeps the opinion</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,33 +42,31 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ah0d9488" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#0d9488"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="26" y="188" width="180" height="196" rx="12" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.2"/>
-    <text x="40" y="208" text-anchor="start" class="sm dim">insurer</text>
-    <circle cx="76" cy="271.4" r="11.16" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M56.16,321 V297.44 Q56.16,287.52 67.32,287.52 H84.68 Q95.84,287.52 95.84,297.44 V321 Z" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="76" y="346" text-anchor="middle" class="bold">AA</text>
-    <polygon points="136.4,260 167.6,260 179.6,272 179.6,320 136.4,320" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M167.6,260 V272 H179.6" fill="none" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="144.8" y1="284" x2="170" y2="284" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="144.8" y1="294.2" x2="170" y2="294.2" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="144.8" y1="304.4" x2="161.6" y2="304.4" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
-    <text x="158" y="346" text-anchor="middle" class="sm bold">opinion</text>
-    <circle cx="294" cy="271.4" r="11.16" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M274.16,321 V297.44 Q274.16,287.52 285.32,287.52 H302.68 Q313.84,287.52 313.84,297.44 V321 Z" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="294" y="346" text-anchor="middle" class="sm bold">reviewer</text>
-    <circle cx="196" cy="266" r="20" fill="#0d9488" fill-opacity="0.12" stroke="#0d9488" stroke-width="2.4"/>
-    <line x1="211.62" y1="278.49" x2="228.8" y2="292.24" stroke="#0d9488" stroke-width="4.4" stroke-linecap="round"/>
-    <path d="M290,244 Q190,84 88,244" class="thin" stroke="#0d9488" stroke-width="2"/>
-    <line x1="100.24" y1="224.8" x2="88" y2="244" class="thin" stroke="#0d9488" stroke-width="2" marker-end="url(#ah0d9488)"/>
-    <text x="190" y="152" text-anchor="middle" class="sm bold">challenge</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="26" y="186" width="180" height="186" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="38.00" y="208.00" text-anchor="start" class="bold" style="font-size:13.2px">insurer</text>
+    <circle cx="74" cy="248.64" r="10.54" fill="var(--s1)"/>
+    <path d="M54.2,297.0 V272.2 A19.8,14.9 0 0 1 93.8,272.2 V297.0 Z" fill="var(--s1)"/>
+    <text x="74.00" y="317.00" text-anchor="middle" class="bold" style="font-size:14.4px">AA</text>
+    <polygon points="143.68,235 174.68,235 188.32,248.64 188.32,297 143.68,297" fill="var(--s1)"/>
+    <line x1="153.6" y1="261.04" x2="178.4" y2="261.04" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="153.6" y1="271.58" x2="178.4" y2="271.58" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="153.6" y1="282.12" x2="169.72" y2="282.12" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="166.00" y="318.00" text-anchor="middle" class="bold" style="font-size:14.4px">opinion</text>
+    <circle cx="296" cy="248.64" r="10.54" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <path d="M276.2,297.0 V272.2 A19.8,14.9 0 0 1 315.8,272.2 V297.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="296.00" y="318.00" text-anchor="middle" class="bold" style="font-size:14.4px">reviewer</text>
+    <line x1="264.00" y1="266.00" x2="202.00" y2="266.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="238.00" y="252.00" text-anchor="middle" class="bold" style="font-size:13.2px">review</text>
+    <path d="M292.0,222.0 Q190.0,66.0 84.0,222.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="188.00" y="134.00" text-anchor="middle" class="bold" style="font-size:14.4px">challenge</text>
   </g>
 </svg>

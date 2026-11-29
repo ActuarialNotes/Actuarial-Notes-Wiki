@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Four bars from the running insurer's $158M of capital required at the target level: divided by 1.5, the $105M minimum capital required the MCT ratio is measured against, then $158M at the 150% supervisory target and $195M at 185%, with its $248M of capital available cutting across them</title>
+  <title>The running insurer's 158 of capital required at the target level as one bar in three equal blocks; the bottom two solid are the 105.3 minimum capital required, the denominator, since it is the target divided by 1.5</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,25 +42,22 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <text x="36" y="96" text-anchor="start" class="sm bold">required</text>
-    <rect x="36" y="104" width="158" height="32" rx="3" fill="#3b82f6" fill-opacity="0.6"/>
-    <text x="188" y="124" text-anchor="end" class="sm">158</text>
-    <text x="36" y="166" text-anchor="start" class="sm bold">minimum ÷1.5</text>
-    <rect x="36" y="174" width="105.33" height="32" rx="3" fill="#0d9488" fill-opacity="0.6"/>
-    <text x="135.33" y="194" text-anchor="end" class="sm">105</text>
-    <text x="36" y="236" text-anchor="start" class="sm bold">150% target</text>
-    <rect x="36" y="244" width="158" height="32" rx="3" fill="#d97706" fill-opacity="0.6"/>
-    <text x="188" y="264" text-anchor="end" class="sm">158</text>
-    <text x="36" y="306" text-anchor="start" class="sm bold">185% internal</text>
-    <rect x="36" y="314" width="194.87" height="32" rx="3" fill="#7c3aed" fill-opacity="0.6"/>
-    <text x="224.87" y="334" text-anchor="end" class="sm">195</text>
-    <line x1="284" y1="84" x2="284" y2="364" class="thin dash" stroke="#059669" stroke-width="1.6"/>
-    <text x="284" y="380" text-anchor="middle" class="sm bold">available 248</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="130" y="191.47" width="96" height="168.53" fill="var(--s1)"/>
+    <line x1="130" y1="275.73" x2="226" y2="275.73" stroke="var(--surf)" stroke-width="2.5"/>
+    <rect x="130" y="107.2" width="96" height="84.27" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M232.0,107.2 H240.0 V360.0 H232.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="252.00" y="229.60" text-anchor="start" class="bold" style="font-size:18.0px">158</text>
+    <text x="252.00" y="249.60" text-anchor="start" class="bold" style="font-size:13.2px">required</text>
+    <path d="M124.0,191.5 H116.0 V360.0 H124.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="104.00" y="271.73" text-anchor="end" class="bold" style="font-size:18.0px">105.3</text>
+    <text x="104.00" y="291.73" text-anchor="end" class="bold" style="font-size:13.2px">minimum</text>
+    <text x="104.00" y="311.73" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">158 ÷ 1.5</tspan></text>
+    <line x1="34" y1="360" x2="326" y2="360" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

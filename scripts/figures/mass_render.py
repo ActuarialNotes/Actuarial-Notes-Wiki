@@ -1,6 +1,6 @@
 """Draw every Direction A figure and check it.
 
-    python3 scripts/explorations/mass_render.py OUT_DIR [module ...]
+    python3 scripts/figures/mass_render.py OUT_DIR [module ...]
 
 With no modules, imports every `mass_*.py` beside this file except the kit and
 this renderer. Writes `<slug>.svg` per figure into OUT_DIR, then checks each:

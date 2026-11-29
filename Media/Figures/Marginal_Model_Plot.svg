@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Observed average frequency by vehicle age rising and falling, against the model's straight fitted line that misses both ends</title>
+  <title>Observed average frequency by vehicle age as dots on the data smooth, rising then falling, and the model's straight smooth beside it; the gaps where the two separate are hatched</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,30 +42,29 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="50" y1="348" x2="336" y2="348" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="50" y1="348" x2="50" y2="86" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <text x="326" y="380" text-anchor="end" class="sm dim">vehicle age</text>
-    <text x="46" y="82" text-anchor="start" class="sm dim">frequency</text>
-    <polyline points="72.08,264 105.2,247.2 138.32,217.8 171.44,180 204.56,154.8 237.68,150.6 270.8,163.2 303.92,188.4" class="curve" stroke="#3b82f6" stroke-width="2.4"/>
-    <circle cx="72.08" cy="264" r="3.2" fill="#3b82f6"/>
-    <circle cx="105.2" cy="247.2" r="3.2" fill="#3b82f6"/>
-    <circle cx="138.32" cy="217.8" r="3.2" fill="#3b82f6"/>
-    <circle cx="171.44" cy="180" r="3.2" fill="#3b82f6"/>
-    <circle cx="204.56" cy="154.8" r="3.2" fill="#3b82f6"/>
-    <circle cx="237.68" cy="150.6" r="3.2" fill="#3b82f6"/>
-    <circle cx="270.8" cy="163.2" r="3.2" fill="#3b82f6"/>
-    <circle cx="303.92" cy="188.4" r="3.2" fill="#3b82f6"/>
-    <polyline points="50,268.2 51.53,267.5 53.07,266.8 54.6,266.1 56.13,265.4 57.67,264.7 59.2,264 60.73,263.3 62.27,262.6 63.8,261.9 65.33,261.2 66.87,260.5 68.4,259.8 69.93,259.1 71.47,258.4 73,257.7 74.53,257 76.07,256.3 77.6,255.6 79.13,254.9 80.67,254.2 82.2,253.5 83.73,252.8 85.27,252.1 86.8,251.4 88.33,250.7 89.87,250 91.4,249.3 92.93,248.6 94.47,247.9 96,247.2 97.53,246.5 99.07,245.8 100.6,245.1 102.13,244.4 103.67,243.7 105.2,243 106.73,242.3 108.27,241.6 109.8,240.9 111.33,240.2 112.87,239.5 114.4,238.8 115.93,238.1 117.47,237.4 119,236.7 120.53,236 122.07,235.3 123.6,234.6 125.13,233.9 126.67,233.2 128.2,232.5 129.73,231.8 131.27,231.1 132.8,230.4 134.33,229.7 135.87,229 137.4,228.3 138.93,227.6 140.47,226.9 142,226.2 143.53,225.5 145.07,224.8 146.6,224.1 148.13,223.4 149.67,222.7 151.2,222 152.73,221.3 154.27,220.6 155.8,219.9 157.33,219.2 158.87,218.5 160.4,217.8 161.93,217.1 163.47,216.4 165,215.7 166.53,215 168.07,214.3 169.6,213.6 171.13,212.9 172.67,212.2 174.2,211.5 175.73,210.8 177.27,210.1 178.8,209.4 180.33,208.7 181.87,208 183.4,207.3 184.93,206.6 186.47,205.9 188,205.2 189.53,204.5 191.07,203.8 192.6,203.1 194.13,202.4 195.67,201.7 197.2,201 198.73,200.3 200.27,199.6 201.8,198.9 203.33,198.2 204.87,197.5 206.4,196.8 207.93,196.1 209.47,195.4 211,194.7 212.53,194 214.07,193.3 215.6,192.6 217.13,191.9 218.67,191.2 220.2,190.5 221.73,189.8 223.27,189.1 224.8,188.4 226.33,187.7 227.87,187 229.4,186.3 230.93,185.6 232.47,184.9 234,184.2 235.53,183.5 237.07,182.8 238.6,182.1 240.13,181.4 241.67,180.7 243.2,180 244.73,179.3 246.27,178.6 247.8,177.9 249.33,177.2 250.87,176.5 252.4,175.8 253.93,175.1 255.47,174.4 257,173.7 258.53,173 260.07,172.3 261.6,171.6 263.13,170.9 264.67,170.2 266.2,169.5 267.73,168.8 269.27,168.1 270.8,167.4 272.33,166.7 273.87,166 275.4,165.3 276.93,164.6 278.47,163.9 280,163.2 281.53,162.5 283.07,161.8 284.6,161.1 286.13,160.4 287.67,159.7 289.2,159 290.73,158.3 292.27,157.6 293.8,156.9 295.33,156.2 296.87,155.5 298.4,154.8 299.93,154.1 301.47,153.4 303,152.7 304.53,152 306.07,151.3 307.6,150.6 309.13,149.9 310.67,149.2 312.2,148.5 313.73,147.8 315.27,147.1 316.8,146.4 318.33,145.7 319.87,145 321.4,144.3 322.93,143.6 324.47,142.9 326,142.2" class="curve dash" stroke="#e11d48" stroke-width="2.2"/>
-    <text x="132.8" y="159" text-anchor="start" class="sm" fill="#3b82f6">observed</text>
-    <text x="215.6" y="210.6" text-anchor="start" class="sm" fill="#e11d48">fitted</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polygon points="62.88,326 97.2,294 131.52,238 165.84,166 200.16,118 234.48,110 268.8,134 303.12,182 303.12,113.2 268.8,142 234.48,170.8 200.16,199.6 165.84,228.4 131.52,257.2 97.2,286 62.88,314.8" fill="url(#hvars154512)" stroke="none"/>
+    <line x1="62.88" y1="314.8" x2="303.12" y2="113.2" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <polyline points="62.88,326 97.2,294 131.52,238 165.84,166 200.16,118 234.48,110 268.8,134 303.12,182" class="curve" fill="none" stroke="var(--s1)" stroke-width="3.2" stroke-linejoin="round"/>
+    <circle cx="62.88" cy="326" r="6" fill="var(--s1)"/>
+    <circle cx="97.2" cy="294" r="6" fill="var(--s1)"/>
+    <circle cx="131.52" cy="238" r="6" fill="var(--s1)"/>
+    <circle cx="165.84" cy="166" r="6" fill="var(--s1)"/>
+    <circle cx="200.16" cy="118" r="6" fill="var(--s1)"/>
+    <circle cx="234.48" cy="110" r="6" fill="var(--s1)"/>
+    <circle cx="268.8" cy="134" r="6" fill="var(--s1)"/>
+    <circle cx="303.12" cy="182" r="6" fill="var(--s1)"/>
+    <line x1="40" y1="372" x2="326" y2="372" stroke="var(--s1)" stroke-width="2"/>
+    <text x="180.00" y="398.00" text-anchor="middle" class="bold" style="font-size:14.4px">vehicle age</text>
+    <text x="208.74" y="94.00" text-anchor="middle" class="bold" style="font-size:15.6px">data</text>
+    <text x="307.12" y="99.20" text-anchor="end" class="bold" style="font-size:15.6px">model</text>
   </g>
 </svg>

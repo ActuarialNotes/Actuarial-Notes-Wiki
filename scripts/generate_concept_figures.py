@@ -37,13 +37,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from figure_registry import REGISTRY  # noqa: E402
-import figures_exam_p  # noqa: F401,E402
-import figures_exam_fm  # noqa: F401,E402
-import figures_exam_mas_i  # noqa: F401,E402
-import figures_exam_mas_ii  # noqa: F401,E402
-import figures_exam_5  # noqa: F401,E402
-import figures_exam_6c  # noqa: F401,E402
+from figure_registry import load_registry  # noqa: E402
+
+# Every figure is drawn in the Mass style (docs/concept-figures.md): one module
+# per batch of concepts under scripts/figures/, registered with `@mass(...)`.
+REGISTRY = load_registry()
 
 OUT_DIR = ROOT / "Media" / "Figures"
 CONCEPTS = ROOT / "Concepts"

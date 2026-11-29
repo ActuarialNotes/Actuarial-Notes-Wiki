@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A $9,000 deposit premium beside the $12,400 audited premium, the $3,400 difference billed once the actual exposure is known</title>
+  <title>A $9,000 deposit premium in outline beside the $12,400 audited premium: the same $9,000 with the $3,400 found at audit solid on top, billed once the actual exposure is known</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,20 +42,22 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="60" y="180.71" width="80" height="171.29" rx="3" fill="#3b82f6" fill-opacity="0.34" stroke="#3b82f6" stroke-width="1.2"/>
-    <text x="100" y="172.71" text-anchor="middle" class="sm bold">9,000</text>
-    <text x="100" y="370" text-anchor="middle" class="sm dim">deposit</text>
-    <rect x="200" y="116" width="80" height="236" rx="3" fill="#059669" fill-opacity="0.34" stroke="#059669" stroke-width="1.2"/>
-    <text x="240" y="108" text-anchor="middle" class="sm bold">12,400</text>
-    <text x="240" y="370" text-anchor="middle" class="sm dim">audited</text>
-    <rect x="200" y="116" width="80" height="64.71" rx="3" fill="#d97706" fill-opacity="0.6" stroke="#d97706" stroke-width="1.2"/>
-    <text x="240" y="152.35" text-anchor="middle" class="sm bold">+3,400</text>
-    <line x1="140" y1="180.71" x2="200" y2="180.71" class="thin dash" stroke="var(--dim)" stroke-width="1.2"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="50" y1="338" x2="310" y2="338" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="70" y="163.81" width="84" height="174.19" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="206" y="163.81" width="84" height="174.19" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="206" y="98" width="84" height="65.81" fill="var(--s1)"/>
+    <line x1="158" y1="163.81" x2="202" y2="163.81" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="112.00" y="256.90" text-anchor="middle" style="font-size:15.6px">9,000</text>
+    <text x="248.00" y="256.90" text-anchor="middle" style="font-size:15.6px">9,000</text>
+    <text x="248.00" y="136.90" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)"><tspan font-size="15.6">+3,400</tspan></text>
+    <text x="248.00" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px">12,400</text>
+    <text x="112.00" y="362.00" text-anchor="middle" class="bold" style="font-size:15.6px">deposit</text>
+    <text x="248.00" y="362.00" text-anchor="middle" class="bold" style="font-size:15.6px">audited</text>
   </g>
 </svg>

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A banned credit score crossed out, its signal flowing down dashed arrows into the territory, the vehicle and the tenure that correlate with it</title>
+  <title>A credit score banned by a ring and bar, its signal leaking down dashed arrows into the territory, the vehicle and the occupation that stand in for it</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,48 +42,34 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <polygon points="156.96,94 190.24,94 203.04,106.8 203.04,158 156.96,158" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M190.24,94 V106.8 H203.04" fill="none" stroke="#3b82f6" stroke-width="1.2"/>
-    <line x1="165.92" y1="119.6" x2="192.8" y2="119.6" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="165.92" y1="130.48" x2="192.8" y2="130.48" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="165.92" y1="141.36" x2="183.84" y2="141.36" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/>
-    <circle cx="180" cy="126" r="40" fill="none" stroke="#e11d48" stroke-width="3"/>
-    <line x1="151.72" y1="97.72" x2="208.28" y2="154.28" stroke="#e11d48" stroke-width="3"/>
-    <text x="180" y="188" text-anchor="middle" class="bold">credit score</text>
-    <line x1="158" y1="200" x2="70" y2="262" class="thin dash" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahd97706)"/>
-    <text x="70" y="352" text-anchor="middle" class="sm bold">territory</text>
-    <line x1="180" y1="200" x2="180" y2="262" class="thin dash" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahd97706)"/>
-    <text x="180" y="352" text-anchor="middle" class="sm bold">vehicle</text>
-    <line x1="202" y1="200" x2="290" y2="262" class="thin dash" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahd97706)"/>
-    <text x="290" y="352" text-anchor="middle" class="sm bold">tenure</text>
-    <polygon points="48.4,296.4 48.4,330 91.6,330 91.6,296.4 70,272.4" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="64.6" y="310.8" width="10.8" height="19.2" fill="#d97706" fill-opacity="0.55"/>
-    <path d="M142,315.6 V304.96 L157.2,301.92 L167.84,289.76 H193.68 L204.32,301.92 L218,306.48 V315.6 Z" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <circle cx="158.72" cy="317.12" r="6.84" fill="var(--surf)" stroke="#d97706" stroke-width="1.6"/>
-    <circle cx="201.28" cy="317.12" r="6.84" fill="var(--surf)" stroke="#d97706" stroke-width="1.6"/>
-    <circle cx="290" cy="304" r="28" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4"/>
-    <line x1="311.84" y1="304" x2="315.2" y2="304" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="308.91" y1="314.92" x2="311.82" y2="316.6" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="300.92" y1="322.91" x2="302.6" y2="325.82" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="290" y1="325.84" x2="290" y2="329.2" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="279.08" y1="322.91" x2="277.4" y2="325.82" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="271.09" y1="314.92" x2="268.18" y2="316.6" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="268.16" y1="304" x2="264.8" y2="304" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="271.09" y1="293.08" x2="268.18" y2="291.4" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="279.08" y1="285.09" x2="277.4" y2="282.18" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="290" y1="282.16" x2="290" y2="278.8" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="300.92" y1="285.09" x2="302.6" y2="282.18" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="308.91" y1="293.08" x2="311.82" y2="291.4" stroke="#d97706" stroke-width="1.2"/>
-    <line x1="290" y1="304" x2="290" y2="286.64" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
-    <line x1="290" y1="304" x2="302.32" y2="307.36" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polygon points="157.68,95 188.68,95 202.32,108.64 202.32,157 157.68,157" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="167.6" y1="121.04" x2="192.4" y2="121.04" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="167.6" y1="131.58" x2="192.4" y2="131.58" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="167.6" y1="142.12" x2="183.72" y2="142.12" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="180" cy="126" r="44" fill="none" stroke="var(--s1)" stroke-width="5"/>
+    <line x1="148.89" y1="94.89" x2="211.11" y2="157.11" stroke="var(--s1)" stroke-width="5"/>
+    <text x="180.00" y="196.00" text-anchor="middle" class="bold" style="font-size:15.6px">credit score</text>
+    <line x1="151.00" y1="210.00" x2="64.00" y2="262.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
+    <text x="64.00" y="366.00" text-anchor="middle" class="bold" style="font-size:14.4px">territory</text>
+    <line x1="180.00" y1="210.00" x2="180.00" y2="262.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
+    <text x="180.00" y="366.00" text-anchor="middle" class="bold" style="font-size:14.4px">vehicle</text>
+    <line x1="209.00" y1="210.00" x2="296.00" y2="262.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
+    <text x="296.00" y="366.00" text-anchor="middle" class="bold" style="font-size:14.4px">occupation</text>
+    <polygon points="39.68,303.44 39.68,338 88.32,338 88.32,303.44 64,276.56" fill="var(--s1)"/>
+    <rect x="58.24" y="318.8" width="11.52" height="19.2" fill="var(--surf)"/>
+    <path d="M140.0,320.4 V310.8 L156.0,307.6 L167.2,294.8 H194.4 L205.6,307.6 L220.0,312.4 V320.4 Z" fill="var(--s1)"/>
+    <circle cx="157.6" cy="322" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
+    <circle cx="202.4" cy="322" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
+    <circle cx="296" cy="288.08" r="10.88" fill="var(--s1)"/>
+    <path d="M275.5,338.0 V312.4 A20.5,15.4 0 0 1 316.5,312.4 V338.0 Z" fill="var(--s1)"/>
   </g>
 </svg>

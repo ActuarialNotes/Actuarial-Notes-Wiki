@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Underwriter credits and debits stepping the manual 1.00 down, row by row, to a 0.95 schedule modifier</title>
+  <title>Five underwriter debits and credits as steps from the manual 1.00: credits hatched, stepping left, debits solid, stepping right, netting to a hatched 5% credit and a 0.95 schedule modifier</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,31 +42,39 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars1454512" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="300" y1="94" x2="300" y2="370" class="thin dash" stroke="var(--dim)" stroke-width="1.2"/>
-    <text x="300" y="86" text-anchor="middle" class="sm dim">1.00</text>
-    <rect x="200" y="103" width="100" height="22" rx="3" fill="#059669" fill-opacity="0.6" stroke="#059669" stroke-width="1.2"/>
-    <text x="108" y="118" text-anchor="end" class="sm">premises</text>
-    <line x1="200" y1="125" x2="200" y2="149" class="thin dot" stroke="var(--dim)" stroke-width="1.2"/>
-    <rect x="150" y="149" width="50" height="22" rx="3" fill="#059669" fill-opacity="0.6" stroke="#059669" stroke-width="1.2"/>
-    <text x="108" y="164" text-anchor="end" class="sm">class</text>
-    <line x1="150" y1="171" x2="150" y2="195" class="thin dot" stroke="var(--dim)" stroke-width="1.2"/>
-    <rect x="150" y="195" width="80" height="22" rx="3" fill="#e11d48" fill-opacity="0.6" stroke="#e11d48" stroke-width="1.2"/>
-    <text x="108" y="210" text-anchor="end" class="sm">staff</text>
-    <line x1="230" y1="217" x2="230" y2="241" class="thin dot" stroke="var(--dim)" stroke-width="1.2"/>
-    <rect x="200" y="241" width="30" height="22" rx="3" fill="#059669" fill-opacity="0.6" stroke="#059669" stroke-width="1.2"/>
-    <text x="108" y="256" text-anchor="end" class="sm">management</text>
-    <line x1="200" y1="263" x2="200" y2="287" class="thin dot" stroke="var(--dim)" stroke-width="1.2"/>
-    <rect x="200" y="287" width="50" height="22" rx="3" fill="#e11d48" fill-opacity="0.6" stroke="#e11d48" stroke-width="1.2"/>
-    <text x="108" y="302" text-anchor="end" class="sm">equipment</text>
-    <line x1="250" y1="309" x2="250" y2="345" class="thin dot" stroke="var(--dim)" stroke-width="1.2"/>
-    <rect x="250" y="344" width="50" height="24" rx="3" fill="#3b82f6" fill-opacity="0.6" stroke="#3b82f6" stroke-width="1.2"/>
-    <text x="108" y="360" text-anchor="end" class="sm bold">modifier</text>
-    <text x="244" y="360" text-anchor="end" class="sm bold">0.95</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="317" y1="92" x2="317" y2="364" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="317.00" y="84.00" text-anchor="middle" class="bold" style="font-size:15.6px">1.00</text>
+    <rect x="212" y="110" width="105" height="26" fill="url(#hvars1454512)"/>
+    <rect x="212" y="110" width="105" height="26" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="116.00" y="128.00" text-anchor="end" style="font-size:14.4px">premises</text>
+    <line x1="212" y1="136" x2="212" y2="154" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="159.5" y="154" width="52.5" height="26" fill="url(#hvars1454512)"/>
+    <rect x="159.5" y="154" width="52.5" height="26" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="116.00" y="172.00" text-anchor="end" style="font-size:14.4px">class</text>
+    <line x1="159.5" y1="180" x2="159.5" y2="198" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="159.5" y="198" width="84" height="26" fill="var(--s1)"/>
+    <text x="116.00" y="216.00" text-anchor="end" style="font-size:14.4px">staff</text>
+    <line x1="243.5" y1="224" x2="243.5" y2="242" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="212" y="242" width="31.5" height="26" fill="url(#hvars1454512)"/>
+    <rect x="212" y="242" width="31.5" height="26" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="116.00" y="260.00" text-anchor="end" style="font-size:14.4px">mgmt</text>
+    <line x1="212" y1="268" x2="212" y2="286" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="212" y="286" width="52.5" height="26" fill="var(--s1)"/>
+    <text x="116.00" y="304.00" text-anchor="end" style="font-size:14.4px">equipment</text>
+    <line x1="264.5" y1="312" x2="264.5" y2="330" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="264.5" y="330" width="52.5" height="26" fill="url(#hvars1454512)"/>
+    <rect x="264.5" y="330" width="52.5" height="26" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="138.5" y="330" width="126" height="26" fill="var(--s1)"/>
+    <text x="116.00" y="348.00" text-anchor="end" class="bold" style="font-size:14.4px">modifier</text>
+    <text x="201.50" y="348.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">0.95</text>
   </g>
 </svg>

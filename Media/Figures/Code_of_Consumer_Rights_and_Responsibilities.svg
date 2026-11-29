@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>An insurer and a consumer under a voluntary code, rights running one way and duties the other, above scales of law crossed out for want of a statutory remedy</title>
+  <title>A voluntary code as a solid document over an insurer and a consumer, rights running to the consumer and duties back to the insurer, the way to a court struck out: no statutory remedy</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,51 +42,45 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ah059669" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#059669"/></marker>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <polygon points="162,83 188,83 198,93 198,133 162,133" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M188,83 V93 H198" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
-    <line x1="169" y1="103" x2="190" y2="103" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="169" y1="111.5" x2="190" y2="111.5" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="169" y1="120" x2="183" y2="120" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
-    <text x="210" y="112" text-anchor="start" class="bold">code</text>
-    <rect x="37.84" y="154" width="40.32" height="72" rx="2" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="45.76" y="162.64" width="8.64" height="7.2" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="61.6" y="162.64" width="8.64" height="7.2" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="45.76" y="177.04" width="8.64" height="7.2" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="61.6" y="177.04" width="8.64" height="7.2" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="45.76" y="191.44" width="8.64" height="7.2" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="61.6" y="191.44" width="8.64" height="7.2" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="45.76" y="205.84" width="8.64" height="7.2" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="61.6" y="205.84" width="8.64" height="7.2" fill="#3b82f6" fill-opacity="0.55"/>
-    <text x="58" y="246" text-anchor="middle" class="bold">insurer</text>
-    <circle cx="302" cy="172.8" r="11.52" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M281.52,224 V199.68 Q281.52,189.44 293.04,189.44 H310.96 Q322.48,189.44 322.48,199.68 V224 Z" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="302" y="246" text-anchor="middle" class="bold">consumer</text>
-    <line x1="92" y1="172" x2="266" y2="172" class="thin" stroke="#059669" stroke-width="1.8" marker-end="url(#ah059669)"/>
-    <text x="180" y="164" text-anchor="middle" class="sm">rights</text>
-    <line x1="266" y1="210" x2="92" y2="210" class="thin" stroke="#d97706" stroke-width="1.8" marker-end="url(#ahd97706)"/>
-    <text x="180" y="228" text-anchor="middle" class="sm">duties</text>
-    <line x1="180" y1="286.92" x2="180" y2="347.6" stroke="#7c3aed" stroke-width="1.8"/>
-    <rect x="163.72" y="347.6" width="32.56" height="7.4" rx="2" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <line x1="145.96" y1="295.8" x2="214.04" y2="295.8" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>
-    <circle cx="180" cy="285.44" r="3.7" fill="#7c3aed"/>
-    <line x1="145.96" y1="295.8" x2="134.12" y2="318" stroke="#7c3aed" stroke-width="1"/>
-    <line x1="145.96" y1="295.8" x2="157.8" y2="318" stroke="#7c3aed" stroke-width="1"/>
-    <path d="M131.16,318 Q145.96,328.36 160.76,318 Z" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <line x1="214.04" y1="295.8" x2="202.2" y2="318" stroke="#7c3aed" stroke-width="1"/>
-    <line x1="214.04" y1="295.8" x2="225.88" y2="318" stroke="#7c3aed" stroke-width="1"/>
-    <path d="M199.24,318 Q214.04,328.36 228.84,318 Z" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <circle cx="180" cy="314" r="42" fill="none" stroke="#e11d48" stroke-width="3"/>
-    <line x1="150.31" y1="284.31" x2="209.69" y2="343.69" stroke="#e11d48" stroke-width="3"/>
-    <text x="180" y="380" text-anchor="middle" class="sm bold">no remedy</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polygon points="161.28,84 187.28,84 198.72,95.44 198.72,136 161.28,136" fill="var(--s1)"/>
+    <line x1="169.6" y1="105.84" x2="190.4" y2="105.84" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="169.6" y1="114.68" x2="190.4" y2="114.68" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="169.6" y1="123.52" x2="183.12" y2="123.52" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="212.00" y="114.00" text-anchor="start" class="bold" style="font-size:15.6px">code</text>
+    <rect x="36.4" y="174" width="43.2" height="72" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="45.04" y="184.08" width="8.64" height="8.64" fill="var(--s1)"/>
+    <rect x="62.32" y="184.08" width="8.64" height="8.64" fill="var(--s1)"/>
+    <rect x="45.04" y="201.36" width="8.64" height="8.64" fill="var(--s1)"/>
+    <rect x="62.32" y="201.36" width="8.64" height="8.64" fill="var(--s1)"/>
+    <rect x="45.04" y="218.64" width="8.64" height="8.64" fill="var(--s1)"/>
+    <rect x="62.32" y="218.64" width="8.64" height="8.64" fill="var(--s1)"/>
+    <text x="58.00" y="268.00" text-anchor="middle" class="bold" style="font-size:14.4px">insurer</text>
+    <circle cx="302" cy="194.08" r="10.88" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <path d="M281.5,244.0 V218.4 A20.5,15.4 0 0 1 322.5,218.4 V244.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="302.00" y="268.00" text-anchor="middle" class="bold" style="font-size:14.4px">consumer</text>
+    <line x1="96.00" y1="190.00" x2="262.00" y2="190.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="180.00" y="180.00" text-anchor="middle" class="bold" style="font-size:14.4px">rights</text>
+    <line x1="262.00" y1="230.00" x2="96.00" y2="230.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="180.00" y="252.00" text-anchor="middle" class="bold" style="font-size:14.4px">duties</text>
+    <line x1="180.00" y1="272.00" x2="180.00" y2="314.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
+    <line x1="190" y1="282" x2="170" y2="302" stroke="var(--surf)" stroke-width="7" stroke-linecap="round"/>
+    <line x1="190" y1="282" x2="170" y2="302" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="170" y1="282" x2="190" y2="302" stroke="var(--surf)" stroke-width="7" stroke-linecap="round"/>
+    <line x1="170" y1="282" x2="190" y2="302" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="155,339 180,323 205,339" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="155" y="342" width="50" height="31" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="162" y="347" width="6" height="21" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="177" y="347" width="6" height="21" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="192" y="347" width="6" height="21" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="216.00" y="350.00" text-anchor="start" class="bold" style="font-size:13.2px">no court remedy</text>
   </g>
 </svg>

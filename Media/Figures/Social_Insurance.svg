@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Contribution against each person's own expected cost: private insurance charges along the diagonal, social insurance along a flatter line, so low-cost members pay more than their cost and high-cost members less</title>
+  <title>Three people from low to high expected cost: each one's own cost a dashed outline, the social contribution a solid bar that hardly changes, so the low-cost person pays more than their cost and the high-cost person less</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,24 +42,28 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <polygon points="73.2,338.9 192,221 73.2,262.92" fill="#d97706" fill-opacity="0.22" stroke="none"/>
-    <polygon points="192,221 310.8,103.1 310.8,179.08" fill="#059669" fill-opacity="0.22" stroke="none"/>
-    <line x1="60" y1="352" x2="334" y2="352" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="60" y1="352" x2="60" y2="80" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <polyline points="73.2,338.9 310.8,103.1" class="curve dash" stroke="#3b82f6" stroke-width="2"/>
-    <polyline points="73.2,262.92 310.8,179.08" class="curve" stroke="#e11d48" stroke-width="2.4"/>
-    <text x="250.08" y="126.68" text-anchor="middle" class="sm bold">private</text>
-    <text x="265.92" y="215.76" text-anchor="middle" class="sm bold">social</text>
-    <text x="324" y="372" text-anchor="end" class="sm dim">own expected cost</text>
-    <text x="66" y="84" text-anchor="start" class="sm dim">contribution</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="50" y="212" width="34" height="88" fill="var(--s1)"/>
+    <rect x="84" y="260" width="28" height="40" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="80" cy="328.8" r="6.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <path d="M67.2,360.0 V344.0 A12.8,9.6 0 0 1 92.8,344.0 V360.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="150" y="200" width="34" height="100" fill="var(--s1)"/>
+    <rect x="184" y="200" width="28" height="100" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="180" cy="328.8" r="6.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <path d="M167.2,360.0 V344.0 A12.8,9.6 0 0 1 192.8,344.0 V360.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="250" y="188" width="34" height="112" fill="var(--s1)"/>
+    <rect x="284" y="140" width="28" height="160" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="280" cy="328.8" r="6.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <path d="M267.2,360.0 V344.0 A12.8,9.6 0 0 1 292.8,344.0 V360.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="34" y1="300" x2="330" y2="300" stroke="var(--s1)" stroke-width="2"/>
+    <text x="63.00" y="200.00" text-anchor="middle" class="bold" style="font-size:14.4px">pays</text>
+    <text x="98.00" y="246.00" text-anchor="middle" class="bold" style="font-size:14.4px">cost</text>
+    <text x="80.00" y="386.00" text-anchor="middle" class="bold" style="font-size:14.4px">low</text>
+    <text x="280.00" y="386.00" text-anchor="middle" class="bold" style="font-size:14.4px">high</text>
   </g>
 </svg>

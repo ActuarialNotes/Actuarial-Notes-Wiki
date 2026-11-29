@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A capital-ratio thermometer filled to the running insurer's 235.4%, above the 100% minimum line and the 150% supervisory and 185% internal targets</title>
+  <title>Capital available of 248 as a solid bar beside the 105.3 minimum capital required as an outline bar, with dashed lines at 100%, 150% and 185% of the minimum: the solid bar reaches 235%</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,29 +42,24 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="90" y="90" width="60" height="282" rx="4" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.1"/>
-    <rect x="90" y="128.47" width="60" height="243.53" rx="4" fill="#3b82f6" fill-opacity="0.42"/>
-    <line x1="82" y1="340.67" x2="156" y2="340.67" class="thin dash" stroke="#e11d48" stroke-width="1.4"/>
-    <text x="166" y="344.67" text-anchor="start" class="sm" fill="#e11d48">100% minimum</text>
-    <line x1="82" y1="262.33" x2="156" y2="262.33" class="thin dash" stroke="#d97706" stroke-width="1.4"/>
-    <text x="166" y="266.33" text-anchor="start" class="sm" fill="#d97706">150% supervisory</text>
-    <line x1="82" y1="207.5" x2="156" y2="207.5" class="thin dash" stroke="#7c3aed" stroke-width="1.4"/>
-    <text x="166" y="211.5" text-anchor="start" class="sm" fill="#7c3aed">185% internal</text>
-    <text x="82" y="125.47" text-anchor="end" class="bold">235.4%</text>
-    <rect x="47.92" y="144.47" width="20.16" height="36" rx="2" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="51.88" y="148.79" width="4.32" height="3.6" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="59.8" y="148.79" width="4.32" height="3.6" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="51.88" y="155.99" width="4.32" height="3.6" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="59.8" y="155.99" width="4.32" height="3.6" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="51.88" y="163.19" width="4.32" height="3.6" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="59.8" y="163.19" width="4.32" height="3.6" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="51.88" y="170.39" width="4.32" height="3.6" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="59.8" y="170.39" width="4.32" height="3.6" fill="#3b82f6" fill-opacity="0.55"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="70" y="109.04" width="80" height="252.96" fill="var(--s1)"/>
+    <rect x="176" y="254.56" width="80" height="107.44" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="276.00" y="259.56" text-anchor="start" class="bold" style="font-size:14.4px">100%</text>
+    <line x1="150" y1="200.84" x2="270" y2="200.84" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="276.00" y="205.84" text-anchor="start" class="bold" style="font-size:14.4px">150%</text>
+    <line x1="150" y1="163.24" x2="270" y2="163.24" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="276.00" y="168.24" text-anchor="start" class="bold" style="font-size:14.4px">185%</text>
+    <text x="110.00" y="97.04" text-anchor="middle" class="bold" style="font-size:21.6px">235%</text>
+    <text x="110.00" y="231.52" text-anchor="middle" class="bold" style="font-size:18.0px;fill:var(--surf)">248</text>
+    <text x="110.00" y="251.52" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">available</text>
+    <text x="216.00" y="304.28" text-anchor="middle" class="bold" style="font-size:18.0px">105.3</text>
+    <text x="216.00" y="324.28" text-anchor="middle" class="bold" style="font-size:13.2px">minimum</text>
+    <line x1="34" y1="362" x2="326" y2="362" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

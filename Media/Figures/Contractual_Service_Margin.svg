@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The running GMM group's $60M premium split into $44M of outflows, a $5M risk adjustment and an $11M CSM, and the CSM released as profit over three years of coverage: $4.4M, $3.85M and $2.75M</title>
+  <title>The running GMM group's $60M premium as one bar of $44M outflows and a $5M risk adjustment, outlined, under an $11M CSM, solid, which is released as profit over three years of coverage: $4.4M, $3.85M and $2.75M</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,33 +42,34 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ah059669" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#059669"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <path d="M40,112 v-6 H175 q5,0 5,-5.5 q0,5.5 5,5.5 H320 v6" class="thin" stroke="var(--dim)" stroke-width="1.2"/>
-    <text x="180" y="89" text-anchor="middle" class="sm bold">premium 60</text>
-    <rect x="40" y="118" width="205.33" height="44" rx="4" fill="#d97706" fill-opacity="0.30" stroke="#d97706" stroke-width="1.3"/>
-    <text x="142.67" y="144" text-anchor="middle" class="sm bold">outflows 44</text>
-    <rect x="245.33" y="118" width="23.33" height="44" rx="4" fill="#7c3aed" fill-opacity="0.30" stroke="#7c3aed" stroke-width="1.3"/>
-    <text x="257" y="144" text-anchor="middle" class="sm bold">RA</text>
-    <rect x="268.67" y="118" width="51.33" height="44" rx="4" fill="#059669" fill-opacity="0.30" stroke="#059669" stroke-width="1.3"/>
-    <text x="294.33" y="144" text-anchor="middle" class="sm bold">CSM 11</text>
-    <line x1="294.33" y1="168" x2="258" y2="226" class="thin" stroke="#059669" stroke-width="1.6" marker-end="url(#ah059669)"/>
-    <rect x="76" y="220" width="48" height="132" rx="3" fill="#059669" fill-opacity="0.55"/>
-    <text x="100" y="213" text-anchor="middle" class="sm">4.4</text>
-    <text x="100" y="369" text-anchor="middle" class="sm dim">yr 1</text>
-    <rect x="156" y="236.5" width="48" height="115.5" rx="3" fill="#059669" fill-opacity="0.55"/>
-    <text x="180" y="229.5" text-anchor="middle" class="sm">3.85</text>
-    <text x="180" y="369" text-anchor="middle" class="sm dim">yr 2</text>
-    <rect x="236" y="269.5" width="48" height="82.5" rx="3" fill="#059669" fill-opacity="0.55"/>
-    <text x="260" y="262.5" text-anchor="middle" class="sm">2.75</text>
-    <text x="260" y="369" text-anchor="middle" class="sm dim">yr 3</text>
-    <line x1="52" y1="352" x2="308" y2="352" class="axis"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="44" y="174" width="84" height="176" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="44" y="154" width="84" height="20" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="44" y="110" width="84" height="44" fill="var(--s1)"/>
+    <text x="86.00" y="258.00" text-anchor="middle" class="bold" style="font-size:14.4px">outflows</text>
+    <text x="86.00" y="278.00" text-anchor="middle" class="bold" style="font-size:14.4px">44</text>
+    <text x="86.00" y="169.00" text-anchor="middle" class="bold" style="font-size:13.2px">RA 5</text>
+    <text x="86.00" y="138.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">CSM 11</text>
+    <text x="86.00" y="98.00" text-anchor="middle" class="bold" style="font-size:14.4px">premium 60</text>
+    <rect x="170" y="262" width="40" height="88" fill="var(--s1)"/>
+    <text x="190.00" y="252.00" text-anchor="middle" class="bold" style="font-size:14.4px">4.4</text>
+    <text x="190.00" y="372.00" text-anchor="middle" style="font-size:13.2px">yr 1</text>
+    <rect x="226" y="273" width="40" height="77" fill="var(--s1)"/>
+    <text x="246.00" y="263.00" text-anchor="middle" class="bold" style="font-size:14.4px">3.85</text>
+    <text x="246.00" y="372.00" text-anchor="middle" style="font-size:13.2px">yr 2</text>
+    <rect x="282" y="295" width="40" height="55" fill="var(--s1)"/>
+    <text x="302.00" y="285.00" text-anchor="middle" class="bold" style="font-size:14.4px">2.75</text>
+    <text x="302.00" y="372.00" text-anchor="middle" style="font-size:13.2px">yr 3</text>
+    <line x1="166" y1="350" x2="326" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="134.00" y1="132.00" x2="172.00" y2="226.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="168.00" y="150.00" text-anchor="start" class="bold" style="font-size:14.4px">released</text>
   </g>
 </svg>

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Paid losses climbing to the same ultimate as reported losses, from further below</title>
+  <title>AY 2024's 2,850 ultimate as one bar: the 600 paid solid, the 900 of case reserves an outline and the 1,350 of IBNR dashed, a bracket over the last two marking the 2,250 still unpaid</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,44 +42,25 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="109.14" y1="94" x2="109.14" y2="344" class="grid"/>
-    <line x1="179.43" y1="94" x2="179.43" y2="344" class="grid"/>
-    <line x1="249.71" y1="94" x2="249.71" y2="344" class="grid"/>
-    <line x1="320" y1="94" x2="320" y2="344" class="grid"/>
-    <line x1="74" y1="344" x2="320" y2="344" class="grid"/>
-    <line x1="74" y1="226.81" x2="320" y2="226.81" class="grid"/>
-    <line x1="74" y1="109.62" x2="320" y2="109.62" class="grid"/>
-    <line x1="74" y1="344" x2="330" y2="344" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="74" y1="344" x2="74" y2="84" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="109.14" y1="344" x2="109.14" y2="348" class="tick"/>
-    <text x="109.14" y="360" text-anchor="middle" class="sm dim">12</text>
-    <line x1="179.43" y1="344" x2="179.43" y2="348" class="tick"/>
-    <text x="179.43" y="360" text-anchor="middle" class="sm dim">36</text>
-    <line x1="249.71" y1="344" x2="249.71" y2="348" class="tick"/>
-    <text x="249.71" y="360" text-anchor="middle" class="sm dim">60</text>
-    <line x1="320" y1="344" x2="320" y2="348" class="tick"/>
-    <text x="320" y="360" text-anchor="middle" class="sm dim">84</text>
-    <line x1="70" y1="344" x2="74" y2="344" class="tick"/>
-    <text x="66" y="347.6" text-anchor="end" class="sm dim">0</text>
-    <line x1="70" y1="226.81" x2="74" y2="226.81" class="tick"/>
-    <text x="66" y="230.41" text-anchor="end" class="sm dim">1,500</text>
-    <line x1="70" y1="109.62" x2="74" y2="109.62" class="tick"/>
-    <text x="66" y="113.22" text-anchor="end" class="sm dim">3,000</text>
-    <text x="320" y="376" text-anchor="end" class="sm dim">age in months</text>
-    <polyline points="109.14,226.81 144.29,168.22 179.43,140.09 214.57,127.83 249.71,123.53 284.86,121.73 320,121.34" class="curve" stroke="#3b82f6" stroke-width="2.2"/>
-    <polyline points="109.14,297.12 144.29,226.81 179.43,176.03 214.57,144 249.71,129.94 284.86,123.69 320,121.34" class="curve" stroke="#059669" stroke-width="2.4"/>
-    <line x1="74" y1="121.34" x2="320" y2="121.34" class="thin dash" stroke="var(--dim)" stroke-width="1.3"/>
-    <text x="128.57" y="168.22" text-anchor="end" class="sm bold" fill="#3b82f6">reported</text>
-    <text x="191.14" y="201.75" text-anchor="middle" class="sm bold" fill="#059669">paid</text>
-    <text x="302.43" y="113.34" text-anchor="end" class="sm dim">ultimate</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="40" y="212" width="58.94" height="64" fill="var(--s1)"/>
+    <rect x="98.94" y="212" width="88.42" height="64" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="187.36" y="212" width="132.64" height="64" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="69.47" y="250.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">paid</text>
+    <text x="69.47" y="302.00" text-anchor="middle" class="bold" style="font-size:15.6px">600</text>
+    <text x="143.15" y="250.00" text-anchor="middle" class="bold" style="font-size:14.4px">case</text>
+    <text x="143.15" y="302.00" text-anchor="middle" class="bold" style="font-size:15.6px">900</text>
+    <text x="253.68" y="250.00" text-anchor="middle" class="bold" style="font-size:14.4px">IBNR</text>
+    <text x="253.68" y="302.00" text-anchor="middle" class="bold" style="font-size:15.6px">1,350</text>
+    <line x1="100.94" y1="196" x2="320" y2="196" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="100.94" y1="196" x2="100.94" y2="204" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="320" y1="196" x2="320" y2="204" stroke="var(--s1)" stroke-width="2"/>
+    <text x="209.47" y="184.00" text-anchor="middle" class="bold" style="font-size:15.6px">unpaid 2,250</text>
+    <text x="320.00" y="338.00" text-anchor="end" class="bold" style="font-size:14.4px">ultimate 2,850</text>
   </g>
 </svg>

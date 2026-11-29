@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Three columns building the rate: the $360 pure premium, $25 of fixed expense added to make $385, then divided by 0.69 to make room for variable expense and profit, reaching $558</title>
+  <title>The $557.97 rate as one column cut into losses $360, fixed expense $25, variable expense 26% and profit 5%, with the two expense pieces solid</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,30 +42,24 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvardim" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--dim)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="32" y="194.7" width="56" height="161.3" rx="2" fill="#3b82f6" fill-opacity="0.32" stroke="#3b82f6" stroke-width="1.1"/>
-    <text x="60" y="186.7" text-anchor="middle" class="sm bold">360</text>
-    <rect x="146" y="194.7" width="56" height="161.3" rx="2" fill="#3b82f6" fill-opacity="0.32" stroke="#3b82f6" stroke-width="1.1"/>
-    <rect x="146" y="183.5" width="56" height="11.2" rx="2" fill="#0d9488" fill-opacity="0.32" stroke="#0d9488" stroke-width="1.1"/>
-    <text x="174" y="175.5" text-anchor="middle" class="sm bold">385</text>
-    <rect x="260" y="194.7" width="56" height="161.3" rx="2" fill="#3b82f6" fill-opacity="0.32" stroke="#3b82f6" stroke-width="1.1"/>
-    <rect x="260" y="183.5" width="56" height="11.2" rx="2" fill="#0d9488" fill-opacity="0.32" stroke="#0d9488" stroke-width="1.1"/>
-    <rect x="260" y="118.5" width="56" height="65" rx="2" fill="#d97706" fill-opacity="0.32" stroke="#d97706" stroke-width="1.1"/>
-    <rect x="260" y="106" width="56" height="12.5" rx="2" fill="#059669" fill-opacity="0.32" stroke="#059669" stroke-width="1.1"/>
-    <text x="288" y="98" text-anchor="middle" class="sm bold">558</text>
-    <line x1="94" y1="316" x2="140" y2="316" class="thin" stroke="var(--dim)" stroke-width="1.4" marker-end="url(#ahvardim)"/>
-    <text x="117" y="308" text-anchor="middle" class="sm bold">+ 25</text>
-    <line x1="208" y1="316" x2="254" y2="316" class="thin" stroke="var(--dim)" stroke-width="1.4" marker-end="url(#ahvardim)"/>
-    <text x="231" y="308" text-anchor="middle" class="sm bold">÷ 0.69</text>
-    <text x="288" y="155" text-anchor="middle" class="sm bold">V</text>
-    <text x="322" y="116.25" text-anchor="start" class="sm bold">Q</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="92" y="196.96" width="92" height="169.04" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="92" y="186.72" width="92" height="8.74" fill="var(--s1)"/>
+    <rect x="92" y="118.6" width="92" height="65.12" fill="var(--s1)"/>
+    <rect x="92" y="104" width="92" height="13.1" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="138.00" y="90.00" text-anchor="middle" class="bold" style="font-size:18.0px">$557.97</text>
+    <line x1="190" y1="281.48" x2="204" y2="281.48" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="286.48" text-anchor="start" style="font-size:14.4px">losses $360</text>
+    <line x1="190" y1="191.09" x2="204" y2="191.09" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="196.09" text-anchor="start" class="bold" style="font-size:15.6px">fixed $25</text>
+    <line x1="190" y1="151.16" x2="204" y2="151.16" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="156.16" text-anchor="start" class="bold" style="font-size:15.6px">variable 26%</text>
+    <line x1="190" y1="110.55" x2="204" y2="110.55" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="115.55" text-anchor="start" style="font-size:14.4px">profit 5%</text>
   </g>
 </svg>

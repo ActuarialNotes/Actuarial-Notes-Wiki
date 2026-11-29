@@ -8,7 +8,7 @@ from pathlib import Path
 
 REPO = Path("/home/user/Actuarial-Notes-Wiki")
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(REPO / "scripts")); sys.path.insert(0, str(REPO / "scripts/explorations"))
+sys.path.insert(0, str(REPO / "scripts")); sys.path.insert(0, str(REPO / "scripts/figures"))
 
 from figure_registry import REGISTRY  # noqa: E402
 from mass_kit import MASS  # noqa: E402
@@ -53,7 +53,7 @@ def slug(c):
 def main(key):
     ex = EXAMS[key]
     importlib.import_module(ex["module"])
-    for m in sorted(p.stem for p in (REPO / "scripts/explorations").glob(ex["prefix"] + "*.py")):
+    for m in sorted(p.stem for p in (REPO / "scripts/figures").glob(ex["prefix"] + "*.py")):
         importlib.import_module(m)
     if key == "p":
         importlib.import_module("mass_p_examples")

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Sample quantiles against theoretical ones, straight in the middle and bending away from the line in both heavy tails</title>
+  <title>Sample quantiles against normal quantiles as dots on the 45° line: straight in the middle, and the dots at both ends, ringed, bending away from it, heavy tails</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,54 +42,40 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="50" y1="222" x2="336" y2="222" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="50" y1="348" x2="50" y2="86" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="81.85" y1="222" x2="81.85" y2="226" class="tick"/>
-    <text x="81.85" y="238" text-anchor="middle" class="sm dim">-2</text>
-    <line x1="188" y1="222" x2="188" y2="226" class="tick"/>
-    <text x="188" y="238" text-anchor="middle" class="sm dim">0</text>
-    <line x1="294.15" y1="222" x2="294.15" y2="226" class="tick"/>
-    <text x="294.15" y="238" text-anchor="middle" class="sm dim">2</text>
-    <line x1="46" y1="296.12" x2="50" y2="296.12" class="tick"/>
-    <text x="42" y="299.72" text-anchor="end" class="sm dim">-2</text>
-    <line x1="46" y1="222" x2="50" y2="222" class="tick"/>
-    <text x="42" y="225.6" text-anchor="end" class="sm dim">0</text>
-    <line x1="46" y1="147.88" x2="50" y2="147.88" class="tick"/>
-    <text x="42" y="151.48" text-anchor="end" class="sm dim">2</text>
-    <text x="326" y="254" text-anchor="end" class="sm dim">theoretical quantile</text>
-    <text x="46" y="82" text-anchor="start" class="sm dim">sample quantile</text>
-    <polyline points="50,318.35 51.53,317.28 53.07,316.21 54.6,315.14 56.13,314.07 57.67,313 59.2,311.93 60.73,310.86 62.27,309.79 63.8,308.72 65.33,307.65 66.87,306.58 68.4,305.51 69.93,304.44 71.47,303.36 73,302.29 74.53,301.22 76.07,300.15 77.6,299.08 79.13,298.01 80.67,296.94 82.2,295.87 83.73,294.8 85.27,293.73 86.8,292.66 88.33,291.59 89.87,290.52 91.4,289.45 92.93,288.38 94.47,287.31 96,286.24 97.53,285.16 99.07,284.09 100.6,283.02 102.13,281.95 103.67,280.88 105.2,279.81 106.73,278.74 108.27,277.67 109.8,276.6 111.33,275.53 112.87,274.46 114.4,273.39 115.93,272.32 117.47,271.25 119,270.18 120.53,269.11 122.07,268.04 123.6,266.96 125.13,265.89 126.67,264.82 128.2,263.75 129.73,262.68 131.27,261.61 132.8,260.54 134.33,259.47 135.87,258.4 137.4,257.33 138.93,256.26 140.47,255.19 142,254.12 143.53,253.05 145.07,251.98 146.6,250.91 148.13,249.84 149.67,248.76 151.2,247.69 152.73,246.62 154.27,245.55 155.8,244.48 157.33,243.41 158.87,242.34 160.4,241.27 161.93,240.2 163.47,239.13 165,238.06 166.53,236.99 168.07,235.92 169.6,234.85 171.13,233.78 172.67,232.71 174.2,231.64 175.73,230.56 177.27,229.49 178.8,228.42 180.33,227.35 181.87,226.28 183.4,225.21 184.93,224.14 186.47,223.07 188,222 189.53,220.93 191.07,219.86 192.6,218.79 194.13,217.72 195.67,216.65 197.2,215.58 198.73,214.51 200.27,213.44 201.8,212.36 203.33,211.29 204.87,210.22 206.4,209.15 207.93,208.08 209.47,207.01 211,205.94 212.53,204.87 214.07,203.8 215.6,202.73 217.13,201.66 218.67,200.59 220.2,199.52 221.73,198.45 223.27,197.38 224.8,196.31 226.33,195.24 227.87,194.16 229.4,193.09 230.93,192.02 232.47,190.95 234,189.88 235.53,188.81 237.07,187.74 238.6,186.67 240.13,185.6 241.67,184.53 243.2,183.46 244.73,182.39 246.27,181.32 247.8,180.25 249.33,179.18 250.87,178.11 252.4,177.04 253.93,175.96 255.47,174.89 257,173.82 258.53,172.75 260.07,171.68 261.6,170.61 263.13,169.54 264.67,168.47 266.2,167.4 267.73,166.33 269.27,165.26 270.8,164.19 272.33,163.12 273.87,162.05 275.4,160.98 276.93,159.91 278.47,158.84 280,157.76 281.53,156.69 283.07,155.62 284.6,154.55 286.13,153.48 287.67,152.41 289.2,151.34 290.73,150.27 292.27,149.2 293.8,148.13 295.33,147.06 296.87,145.99 298.4,144.92 299.93,143.85 301.47,142.78 303,141.71 304.53,140.64 306.07,139.56 307.6,138.49 309.13,137.42 310.67,136.35 312.2,135.28 313.73,134.21 315.27,133.14 316.8,132.07 318.33,131 319.87,129.93 321.4,128.86 322.93,127.79 324.47,126.72 326,125.65" class="curve dash" stroke="var(--dim)" stroke-width="1.6"/>
-    <circle cx="66.68" cy="342.91" r="3" fill="#3b82f6"/>
-    <circle cx="78.81" cy="324.63" r="3" fill="#3b82f6"/>
-    <circle cx="90.95" cy="308.3" r="3" fill="#3b82f6"/>
-    <circle cx="103.08" cy="293.71" r="3" fill="#3b82f6"/>
-    <circle cx="115.21" cy="280.64" r="3" fill="#3b82f6"/>
-    <circle cx="127.34" cy="268.88" r="3" fill="#3b82f6"/>
-    <circle cx="139.47" cy="258.2" r="3" fill="#3b82f6"/>
-    <circle cx="151.6" cy="248.39" r="3" fill="#3b82f6"/>
-    <circle cx="163.74" cy="239.23" r="3" fill="#3b82f6"/>
-    <circle cx="175.87" cy="230.51" r="3" fill="#3b82f6"/>
-    <circle cx="188" cy="222" r="3" fill="#3b82f6"/>
-    <circle cx="200.13" cy="213.49" r="3" fill="#3b82f6"/>
-    <circle cx="212.26" cy="204.77" r="3" fill="#3b82f6"/>
-    <circle cx="224.4" cy="195.61" r="3" fill="#3b82f6"/>
-    <circle cx="236.53" cy="185.8" r="3" fill="#3b82f6"/>
-    <circle cx="248.66" cy="175.12" r="3" fill="#3b82f6"/>
-    <circle cx="260.79" cy="163.36" r="3" fill="#3b82f6"/>
-    <circle cx="272.92" cy="150.29" r="3" fill="#3b82f6"/>
-    <circle cx="285.05" cy="135.7" r="3" fill="#3b82f6"/>
-    <circle cx="297.19" cy="119.37" r="3" fill="#3b82f6"/>
-    <circle cx="309.32" cy="101.09" r="3" fill="#3b82f6"/>
-    <text x="262.31" y="107.12" text-anchor="end" class="sm" fill="#3b82f6">heavy right tail</text>
-    <text x="105.73" y="336.88" text-anchor="start" class="sm" fill="#3b82f6">heavy left tail</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="78" y1="323" x2="294" y2="107" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="96.4" cy="341.38" r="5" fill="var(--s1)"/>
+    <circle cx="96.4" cy="341.38" r="11" fill="none" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="109.2" cy="314.96" r="5" fill="var(--s1)"/>
+    <circle cx="109.2" cy="314.96" r="11" fill="none" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="122" cy="292.41" r="5" fill="var(--s1)"/>
+    <circle cx="134.8" cy="273.06" r="5" fill="var(--s1)"/>
+    <circle cx="147.6" cy="256.3" r="5" fill="var(--s1)"/>
+    <circle cx="160.4" cy="241.46" r="5" fill="var(--s1)"/>
+    <circle cx="173.2" cy="227.91" r="5" fill="var(--s1)"/>
+    <circle cx="186" cy="215" r="5" fill="var(--s1)"/>
+    <circle cx="198.8" cy="202.09" r="5" fill="var(--s1)"/>
+    <circle cx="211.6" cy="188.54" r="5" fill="var(--s1)"/>
+    <circle cx="224.4" cy="173.7" r="5" fill="var(--s1)"/>
+    <circle cx="237.2" cy="156.94" r="5" fill="var(--s1)"/>
+    <circle cx="250" cy="137.59" r="5" fill="var(--s1)"/>
+    <circle cx="262.8" cy="115.04" r="5" fill="var(--s1)"/>
+    <circle cx="262.8" cy="115.04" r="11" fill="none" stroke="var(--s1)" stroke-width="2.4"/>
+    <circle cx="275.6" cy="88.62" r="5" fill="var(--s1)"/>
+    <circle cx="275.6" cy="88.62" r="11" fill="none" stroke="var(--s1)" stroke-width="2.4"/>
+    <line x1="78" y1="374" x2="294" y2="374" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="106" y1="374" x2="106" y2="380" stroke="var(--s1)" stroke-width="2"/>
+    <text x="106.00" y="396.00" text-anchor="middle" style="font-size:13.2px"><tspan font-size="13.2">−2</tspan></text>
+    <line x1="186" y1="374" x2="186" y2="380" stroke="var(--s1)" stroke-width="2"/>
+    <text x="186.00" y="396.00" text-anchor="middle" style="font-size:13.2px">0</text>
+    <line x1="266" y1="374" x2="266" y2="380" stroke="var(--s1)" stroke-width="2"/>
+    <text x="266.00" y="396.00" text-anchor="middle" style="font-size:13.2px">2</text>
+    <text x="116.00" y="339.00" text-anchor="start" class="bold" style="font-size:14.4px">heavy tail</text>
+    <text x="256.00" y="97.00" text-anchor="end" class="bold" style="font-size:14.4px">heavy tail</text>
   </g>
 </svg>

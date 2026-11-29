@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Poisson(1) claim-count bars beside the wider negative binomial bars that mixing λ over a Gamma produces</title>
+  <title>Next year's claim count: Poisson(1) bars outlined beside the solid negative binomial bars of the predictive distribution, which mixing over the unknown λ makes wider, with more at 0 and in the tail</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,52 +42,36 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="60" y1="348" x2="326" y2="348" class="axis"/>
-    <line x1="60" y1="90" x2="60" y2="348" class="axis"/>
-    <line x1="85.16" y1="348" x2="85.16" y2="352" class="tick"/>
-    <text x="85.16" y="364" text-anchor="middle" class="sm dim">0</text>
-    <line x1="121.11" y1="348" x2="121.11" y2="352" class="tick"/>
-    <text x="121.11" y="364" text-anchor="middle" class="sm dim">1</text>
-    <line x1="157.05" y1="348" x2="157.05" y2="352" class="tick"/>
-    <text x="157.05" y="364" text-anchor="middle" class="sm dim">2</text>
-    <line x1="193" y1="348" x2="193" y2="352" class="tick"/>
-    <text x="193" y="364" text-anchor="middle" class="sm dim">3</text>
-    <line x1="228.95" y1="348" x2="228.95" y2="352" class="tick"/>
-    <text x="228.95" y="364" text-anchor="middle" class="sm dim">4</text>
-    <line x1="264.89" y1="348" x2="264.89" y2="352" class="tick"/>
-    <text x="264.89" y="364" text-anchor="middle" class="sm dim">5</text>
-    <line x1="300.84" y1="348" x2="300.84" y2="352" class="tick"/>
-    <text x="300.84" y="364" text-anchor="middle" class="sm dim">6</text>
-    <line x1="56" y1="348" x2="60" y2="348" class="tick"/>
-    <text x="52" y="351.6" text-anchor="end" class="sm dim">0</text>
-    <line x1="56" y1="244.8" x2="60" y2="244.8" class="tick"/>
-    <text x="52" y="248.4" text-anchor="end" class="sm dim">0.2</text>
-    <line x1="56" y1="141.6" x2="60" y2="141.6" class="tick"/>
-    <text x="52" y="145.2" text-anchor="end" class="sm dim">0.4</text>
-    <text x="326" y="380" text-anchor="end" class="sm dim">claims</text>
-    <rect x="75.16" y="158.17" width="9" height="189.83" rx="1.5" fill="var(--dim)" fill-opacity="0.55"/>
-    <rect x="86.16" y="118.67" width="9" height="229.33" rx="1.5" fill="#3b82f6" fill-opacity="0.75"/>
-    <rect x="111.11" y="158.17" width="9" height="189.83" rx="1.5" fill="var(--dim)" fill-opacity="0.55"/>
-    <rect x="122.11" y="195.11" width="9" height="152.89" rx="1.5" fill="#3b82f6" fill-opacity="0.75"/>
-    <rect x="147.05" y="253.09" width="9" height="94.91" rx="1.5" fill="var(--dim)" fill-opacity="0.55"/>
-    <rect x="158.05" y="271.56" width="9" height="76.44" rx="1.5" fill="#3b82f6" fill-opacity="0.75"/>
-    <rect x="183" y="316.36" width="9" height="31.64" rx="1.5" fill="var(--dim)" fill-opacity="0.55"/>
-    <rect x="194" y="314.02" width="9" height="33.98" rx="1.5" fill="#3b82f6" fill-opacity="0.75"/>
-    <rect x="218.95" y="340.09" width="9" height="7.91" rx="1.5" fill="var(--dim)" fill-opacity="0.55"/>
-    <rect x="229.95" y="333.84" width="9" height="14.16" rx="1.5" fill="#3b82f6" fill-opacity="0.75"/>
-    <rect x="254.89" y="346.42" width="9" height="1.58" rx="1.5" fill="var(--dim)" fill-opacity="0.55"/>
-    <rect x="265.89" y="342.34" width="9" height="5.66" rx="1.5" fill="#3b82f6" fill-opacity="0.75"/>
-    <rect x="290.84" y="347.74" width="9" height="0.26" rx="1.5" fill="var(--dim)" fill-opacity="0.55"/>
-    <rect x="301.84" y="345.8" width="9" height="2.2" rx="1.5" fill="#3b82f6" fill-opacity="0.75"/>
-    <line x1="203.78" y1="141.6" x2="216.78" y2="141.6" stroke="var(--dim)" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="222.78" y="145.2" text-anchor="start" class="sm">Poisson</text>
-    <line x1="203.78" y1="157.6" x2="216.78" y2="157.6" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="222.78" y="161.2" text-anchor="start" class="sm">predictive</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="28" y1="318" x2="332" y2="318" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="35" y="143.06" width="16" height="174.94" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="53" y="105.44" width="16" height="212.56" fill="var(--s1)"/>
+    <text x="52.00" y="342.00" text-anchor="middle" style="font-size:15.6px">0</text>
+    <rect x="77" y="143.06" width="16" height="174.94" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="95" y="176.29" width="16" height="141.71" fill="var(--s1)"/>
+    <text x="94.00" y="342.00" text-anchor="middle" style="font-size:15.6px">1</text>
+    <rect x="119" y="231.03" width="16" height="86.97" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="137" y="247.15" width="16" height="70.85" fill="var(--s1)"/>
+    <text x="136.00" y="342.00" text-anchor="middle" style="font-size:15.6px">2</text>
+    <rect x="161" y="289.68" width="16" height="28.32" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="179" y="286.51" width="16" height="31.49" fill="var(--s1)"/>
+    <text x="178.00" y="342.00" text-anchor="middle" style="font-size:15.6px">3</text>
+    <rect x="203" y="311.67" width="16" height="6.33" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="221" y="304.88" width="16" height="13.12" fill="var(--s1)"/>
+    <text x="220.00" y="342.00" text-anchor="middle" style="font-size:15.6px">4</text>
+    <rect x="245" y="317.53" width="16" height="0.47" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="263" y="312.75" width="16" height="5.25" fill="var(--s1)"/>
+    <text x="262.00" y="342.00" text-anchor="middle" style="font-size:15.6px">5</text>
+    <rect x="287" y="318.76" width="16" height="-0.76" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="305" y="315.96" width="16" height="2.04" fill="var(--s1)"/>
+    <text x="304.00" y="342.00" text-anchor="middle" style="font-size:15.6px">6</text>
+    <text x="61.00" y="93.44" text-anchor="start" class="bold" style="font-size:15.6px">predictive</text>
+    <text x="85.00" y="130.06" text-anchor="start" class="bold" style="font-size:15.6px">Poisson</text>
+    <text x="180.00" y="368.00" text-anchor="middle" style="font-size:14.4px">claims</text>
   </g>
 </svg>

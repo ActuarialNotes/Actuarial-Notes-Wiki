@@ -1,46 +1,66 @@
-// daily-plan-email: sends each opted-in user a daily email listing what
-// their study plan has scheduled for today.
+// daily-plan-email: sends each opted-in reader, every morning, Today's session
+// for each exam they are studying. Free for every account; a Pro reader's
+// session is their study plan, with its pacing line and the Listen button.
 //
 // Invoked hourly by pg_cron (supabase/migrations/20260721_daily_plan_email.sql)
-// with an x-cron-secret header. Each run picks the users whose local clock —
-// per the timezone stored on their user_email_prefs row — currently reads
-// their chosen send_hour_local, derives today's concepts from the cached study
-// plan in exam_progress.study_plan_cache, and sends via Resend. last_sent_date
-// (the user's local calendar date) makes retried or duplicate runs idempotent.
+// with an x-cron-secret header. Each run picks the readers whose local clock —
+// per the timezone stored on their user_email_prefs row — reads their chosen
+// send_hour_local, reads each exam's session as the app saved it on
+// exam_progress.next_session (docs/daily-plan-email.md), and sends via Resend.
+// last_sent_date (the reader's local calendar date) makes retried or duplicate
+// runs idempotent.
+//
+// The same function answers the email's unsubscribe link: a POST carrying
+// `u` and `t` (the account and its signed token), from the mail client's
+// one-click unsubscribe (RFC 8058) or the app's Turn it off page.
 //
 // Required secrets (supabase secrets set):
 //   DAILY_PLAN_EMAIL_CRON_SECRET — must match the vault secret used by the cron job
 //   RESEND_API_KEY               — Resend API key
 //   DAILY_PLAN_EMAIL_FROM        — optional From header override
+//   DAILY_PLAN_EMAIL_UNSUBSCRIBE_SECRET — optional key for unsubscribe tokens
+//                                  (the cron secret when unset)
 //
-// The plan-derivation helpers below (deriveTodaysConcepts, describePacing,
-// localDateHour) are mirrored verbatim from the tested source of truth in
-// quiz/src/lib/dailyEmail.ts — this function cannot import from quiz/src.
-// If you change them there, update them here (same contract as the league
-// math mirrored into SQL — docs/leagues.md).
+// The helpers marked "Mirrored" below are verbatim copies of the tested source
+// of truth in quiz/src/lib/dailyEmail.ts and quiz/src/lib/podcast.ts — this
+// function cannot import from quiz/src. quiz/src/lib/duplicationContracts.test.ts
+// runs each copy against the originals' vectors.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const APP_URL = 'https://quiz.actuarialnotes.com'
-// Where the preference lives: the Dashboard's bell. `?reminders=1` opens it.
-const PREFS_URL = `${APP_URL}/dashboard?reminders=1`
-// The session link opens the Dashboard, where Today's session and its Start
-// button are. It carries UTM parameters: GA4 credits the visit to this email,
-// and the app reads `utm_source` on boot to fire `reminder_opened` (roadmap L1).
-// The source must be a key of REMINDER_SOURCES in quiz/src/lib/learningSignals.ts
-// — learningSignals.test.ts reads this file to hold the two together.
+// Every link into the app carries UTM parameters: GA4 credits the visit to this
+// email, and the app reads `utm_source` on boot to fire `reminder_opened`
+// (roadmap L1). The source must be a key of REMINDER_SOURCES in
+// quiz/src/lib/learningSignals.ts — learningSignals.test.ts reads this file to
+// hold the two together. utm_content tells the links apart.
 const UTM = 'utm_source=daily-plan-email&utm_medium=email&utm_campaign=study-plan'
-// With no exam to quiz on (no bank behind it), the one button opens the
-// Dashboard, where Start runs today's session.
-const SESSION_URL = `${APP_URL}/dashboard?${UTM}`
-
-// Each exam's Start button opens that exam's quiz on today's concepts
-// (planQuizPath, mirrored below). utm_content tells it from the Listen button.
-function quizUrl(examId: string, concepts: string[]): string | null {
-  const path = planQuizPath(examId, concepts)
-  return path ? `${APP_URL}${path}&${UTM}&utm_content=quiz` : null
-}
+// The email's settings: `?reminders=1` opens the Daily email popup over Today.
+// No UTM: a visit to change the time isn't a study session.
+const PREFS_URL = `${APP_URL}/dashboard?reminders=1`
 const DEFAULT_FROM = 'Actuarial Notes <notifications@actuarialnotes.com>'
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+
+/** Start: Today on this exam, pressing Start once its session is built. */
+function startUrl(examId: string): string {
+  return `${APP_URL}/dashboard?start=${encodeURIComponent(examId)}&${UTM}&utm_content=start`
+}
+
+/** A concept's own page. */
+function conceptUrl(name: string): string {
+  const slug = encodeURIComponent(name.trim()).replace(/%20/g, '+')
+  return `${APP_URL}/wiki/concept/${slug}?${UTM}&utm_content=concept`
+}
+
+/** The Listen button opens Today on this exam with its episode up (`?episode=`). */
+function episodeUrl(examId: string): string {
+  return `${APP_URL}/dashboard?episode=${encodeURIComponent(examId)}&${UTM}&utm_content=podcast`
+}
 
 // An exam_progress key → the exam's name. Derived from the key rather than
 // listed, so an exam added to the app never reaches the email as a bare key:
@@ -62,6 +82,10 @@ function examLabel(key: string): string {
 }
 
 // ── Mirrored from quiz/src/lib/dailyEmail.ts (tested there) ──────────────────
+//
+// deriveTodaysConcepts and describePacing: a Pro reader whose exam has no
+// saved session yet (an exam not opened on Today since the email changed) is
+// sent the cached study plan's concepts instead.
 
 interface EmailPlanSnapshot {
   generatedDate?: string
@@ -109,64 +133,128 @@ function describePacing(status: string | undefined): string {
 
 const MAX_EMAIL_CONCEPTS = 12
 
-// ── The quiz link ─────────────────────────────────────────────────────────────
+// ── The session (mirrored from quiz/src/lib/dailyEmail.ts) ───────────────────
 
-/**
- * The question bank's `exam:` label for each exam_progress key — the inverse of
- * EXAM_LABEL_TO_ID in lib/examIds.ts (duplicationContracts.test.ts holds the
- * two equal). An exam with no bank (PCPA) has no quiz to link to.
- */
-const EMAIL_BANK_LABELS: Record<string, string> = {
-  'P': 'Probability',
-  'FM': 'Financial Mathematics',
-  'SRM': 'Exam SRM',
-  'PA': 'Exam PA',
-  'ATPA': 'Exam ATPA',
-  'FAM': 'Exam FAM',
-  'ASTAM': 'Exam ASTAM',
-  'ALTAM': 'Exam ALTAM',
-  'MAS-I': 'Exam MAS-I',
-  'MAS-II': 'Exam MAS-II',
-  'CAS-DA': 'Exam DISC-DA',
-  'CAS-RM': 'Exam DISC-RM',
-  'CAS-IA': 'Exam DISC-IA',
-  'CAS-5': 'Exam 5',
-  'CAS-6': 'Exam 6C',
-  'CAS-7': 'Exam 7',
-  'CAS-8': 'Exam 8',
-  'CAS-9': 'Exam 9',
+/** A Pro reader's pacing line: the plan's day and status on that day. */
+interface EmailPacing {
+  dayNumber: number
+  totalDays: number
+  status: string
 }
 
-/** Most concepts a quiz link carries, so the address stays a sensible length. */
-const MAX_QUIZ_LINK_CONCEPTS = 40
+/** One day's session for one exam, as the email shows it. */
+interface EmailSessionDay {
+  /** How long the session is, in minutes. */
+  minutes: number
+  /** Missed questions to fix. */
+  fix: number
+  /** The concepts behind those questions, at most a few. */
+  fixConcepts: string[]
+  learn: string[]
+  review: string[]
+  /** Everything in it has been tried (only ever true of today's). */
+  finished?: boolean
+  /** A paid plan's pacing; absent for a free reader. */
+  pacing?: EmailPacing | null
+}
+
+interface EmailSessionSnapshot {
+  v: 1
+  /** When it was written (ISO): the exam last shown on Today leads the email. */
+  writtenAt: string
+  /** By local day (YYYY-MM-DD): today's session and tomorrow's. */
+  days: Record<string, EmailSessionDay>
+}
+
+/** Most concepts behind the Fix row the email names. */
+const MAX_FIX_CONCEPTS = 3
+
+/** A stored snapshot, read field by field; null when it isn't one. */
+function parseEmailSession(raw: unknown): EmailSessionSnapshot | null {
+  if (!raw || typeof raw !== 'object') return null
+  const v = raw as Record<string, unknown>
+  if (v.v !== 1 || typeof v.writtenAt !== 'string' || !v.days || typeof v.days !== 'object') return null
+  const names = (x: unknown): string[] => (Array.isArray(x) ? x.filter((s): s is string => typeof s === 'string' && s.trim() !== '') : [])
+  const days: Record<string, EmailSessionDay> = {}
+  for (const [day, entry] of Object.entries(v.days as Record<string, unknown>)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !entry || typeof entry !== 'object') continue
+    const e = entry as Record<string, unknown>
+    if (typeof e.minutes !== 'number' || !(e.minutes > 0)) continue
+    const p = e.pacing as Record<string, unknown> | null | undefined
+    const pacing = p && typeof p.dayNumber === 'number' && typeof p.totalDays === 'number' && typeof p.status === 'string'
+      ? { dayNumber: p.dayNumber, totalDays: p.totalDays, status: p.status }
+      : null
+    days[day] = {
+      minutes: Math.round(e.minutes),
+      fix: typeof e.fix === 'number' && e.fix > 0 ? Math.floor(e.fix) : 0,
+      fixConcepts: names(e.fixConcepts).slice(0, MAX_FIX_CONCEPTS),
+      learn: names(e.learn),
+      review: names(e.review),
+      finished: e.finished === true,
+      pacing,
+    }
+  }
+  return Object.keys(days).length > 0 ? { v: 1, writtenAt: v.writtenAt, days } : null
+}
+
+/** The session picked for a day, and whether it was saved on an earlier one. */
+interface PickedSession {
+  day: EmailSessionDay
+  carried: boolean
+}
 
 /**
- * The `/quiz` path (with its query) of today's quiz for one exam: the bank,
- * the day's concepts and `plan=1`, which has the quiz page draw the fewest
- * questions that cover them (as the app's own Today's Plan quiz does) rather
- * than every question on them. The concepts ride the URL, so the link works
- * for a reader who isn't signed in; `from=email` is what has the quiz offer
- * them a sign-in first. Null when there is no bank or nothing to quiz.
- * A name with a comma can't ride the comma-separated list and is left out.
+ * The session to send on `today`: the one saved for today, or else the latest
+ * saved for a day before it (a reader away for a few days still has their next
+ * concepts waiting; `carried` says so). Null when there is none, when today's is
+ * already finished, or when it holds nothing.
  */
-function planQuizPath(examId: string, concepts: string[]): string | null {
-  const exam = EMAIL_BANK_LABELS[examId]
-  if (!exam) return null
-  const seen = new Set<string>()
-  const names: string[] = []
-  for (const c of concepts) {
-    if (typeof c !== 'string' || !c.trim() || c.includes(',')) continue
-    const key = c.toLowerCase()
-    if (seen.has(key)) continue
-    seen.add(key)
-    names.push(c.trim())
-    if (names.length >= MAX_QUIZ_LINK_CONCEPTS) break
+function emailSessionFor(snapshot: EmailSessionSnapshot, today: string): PickedSession | null {
+  const own = snapshot.days[today]
+  let pick: EmailSessionDay | null = null
+  let carried = false
+  if (own) {
+    if (own.finished) return null
+    pick = own
+  } else {
+    const earlier = Object.keys(snapshot.days).filter(d => d < today).sort()
+    const last = earlier[earlier.length - 1]
+    if (last) {
+      pick = snapshot.days[last]
+      carried = true
+    }
   }
-  if (names.length === 0) return null
-  const params = new URLSearchParams({
-    exam, concepts: names.join(','), plan: '1', mode: 'quiz', from: 'email',
-  })
-  return `/quiz?${params.toString()}`
+  if (!pick || pick.fix + pick.learn.length + pick.review.length === 0) return null
+  return { day: pick, carried }
+}
+
+/** One exam's line of the subject, as `emailSubject` reads it. */
+interface EmailSubjectPart {
+  label: string
+  minutes: number | null
+  learn: number
+  review: number
+  fix: number
+}
+
+/**
+ * The email's subject: what the first exam's session holds, so each day's
+ * email reads differently in the inbox. "Exam P today: 25 minutes, 4 new
+ * concepts"; with more exams, "… and Exam 5".
+ */
+function emailSubject(parts: EmailSubjectPart[]): string {
+  const first = parts[0]
+  if (!first) return 'Your session today'
+  const what: string[] = []
+  if (first.minutes) what.push(`${first.minutes} minutes`)
+  if (first.learn > 0) what.push(`${first.learn} new ${first.learn === 1 ? 'concept' : 'concepts'}`)
+  else if (first.review > 0) what.push(`${first.review} to review`)
+  else if (first.fix > 0) what.push(`${first.fix} ${first.fix === 1 ? 'mistake' : 'mistakes'} to fix`)
+  const head = what.length > 0 ? `${first.label} today: ${what.join(', ')}` : `${first.label} today`
+  const rest = parts.slice(1).map(p => p.label)
+  if (rest.length === 0) return head
+  if (rest.length === 1) return `${head}, and ${rest[0]}`
+  return `${head}, and ${rest.length} more exams`
 }
 
 function localDateHour(timeZone: string, now: Date = new Date()): { date: string; hour: number } {
@@ -322,14 +410,22 @@ async function loadPodcastClips(supabaseUrl: string): Promise<PodcastClips> {
 interface ExamSection {
   examId: string
   label: string
-  concepts: string[]
-  reviewConcepts: string[]
+  /** The session's length; null for a plan sent without a saved session. */
+  minutes: number | null
+  fix: number
+  fixConcepts: string[]
+  learn: string[]
+  review: string[]
+  /** "51 days to your exam", or empty. */
+  examLine: string
+  /** A Pro reader's pacing, or empty. */
   pacingLine: string
-  catchUp: boolean
-  /** Today's episode, when any of today's concepts is recorded. */
-  episode: { minutes: string; concepts: number } | null
-  /** Today's quiz on this exam's concepts, when it has a question bank. */
-  quizUrl: string | null
+  /** Saved on an earlier day than today: the reader hasn't opened Today since. */
+  carried: boolean
+  /** Today's episode, for a Pro reader when any of the concepts is recorded. */
+  episode: { minutes: string } | null
+  /** When the session was saved: the exam last shown on Today leads. */
+  writtenAt: string
 }
 
 function daysBetweenISO(fromISO: string, toISO: string): number {
@@ -339,132 +435,230 @@ function daysBetweenISO(fromISO: string, toISO: string): number {
   return Math.round((to - from) / 86_400_000)
 }
 
-function buildSection(examId: string, plan: EmailPlanSnapshot, today: string, clips: PodcastClips): ExamSection | null {
-  const concepts = deriveTodaysConcepts(plan, today)
-  // In review mode today's concepts already include the refreshers; list
-  // each concept once.
-  const listed = new Set(concepts.map(c => c.toLowerCase()))
-  const reviewConcepts = (plan.reviewConcepts ?? [])
-    .filter(c => typeof c === 'string' && !listed.has(c.toLowerCase()))
-  if (concepts.length === 0 && reviewConcepts.length === 0) return null
-
-  const pieces: string[] = []
-  // The plan's own day count, as the app shows it. Review mode has no
-  // schedule (its totalDays is 1), so it has no day line.
-  if (plan.status !== 'review_mode' && plan.dayNumber && plan.totalDays) {
-    pieces.push(`Day ${plan.dayNumber} of ${plan.totalDays}`)
-  }
-  const pacing = describePacing(plan.status)
-  if (pacing) pieces.push(pacing)
-  const readyDate = plan.effectiveReadyDate
-  if (readyDate && readyDate >= today && plan.status !== 'review_mode' && plan.status !== 'target_passed') {
-    const days = daysBetweenISO(today, readyDate)
-    pieces.push(days === 0 ? 'Ready date today' : days === 1 ? 'Ready date tomorrow' : `Ready date in ${days} days`)
-  }
-
-  const episode = planEpisode(concepts, reviewConcepts, plan.status, clips)
-
-  return {
-    examId,
-    label: examLabel(examId),
-    concepts,
-    reviewConcepts,
-    pacingLine: pieces.join(' · '),
-    catchUp: !!plan.generatedDate && plan.generatedDate < today,
-    episode: episode.concepts > 0 ? { minutes: episodeMinutesLabel(episode.seconds), concepts: episode.concepts } : null,
-    // The app's own Today's Plan quiz: the review list in review mode, else the
-    // day's concepts (planConceptsToday in quiz/src/lib/planCompletion.ts).
-    quizUrl: quizUrl(examId, plan.status === 'review_mode' || concepts.length === 0 ? reviewConcepts : concepts),
-  }
+function examLine(targetDate: string | null, today: string): string {
+  if (!targetDate || targetDate < today) return ''
+  const days = daysBetweenISO(today, targetDate)
+  return days === 0 ? 'Your exam is today' : days === 1 ? 'Your exam is tomorrow' : `${days} days to your exam`
 }
 
-// The Listen button opens the Dashboard on this exam with its episode up
-// (`?episode=`). Same utm_source as the session link, so reminder_opened counts
-// it; utm_content tells the two buttons apart.
-function episodeUrl(examId: string): string {
-  return `${APP_URL}/dashboard?episode=${encodeURIComponent(examId)}&${UTM}&utm_content=podcast`
+function pacingLine(p: EmailPacing | null | undefined): string {
+  if (!p) return ''
+  const pieces: string[] = []
+  if (p.status !== 'review_mode' && p.dayNumber > 0 && p.totalDays > 0) pieces.push(`Day ${p.dayNumber} of ${p.totalDays}`)
+  const pacing = describePacing(p.status)
+  if (pacing) pieces.push(pacing)
+  return pieces.join(' · ')
+}
+
+interface ExamRow {
+  exam_id: string
+  target_date: string | null
+  next_session: unknown
+  study_plan_cache: EmailPlanSnapshot | null
+}
+
+function buildSection(row: ExamRow, today: string, isPro: boolean, clips: PodcastClips): ExamSection | null {
+  const examId = row.exam_id
+  const snapshot = parseEmailSession(row.next_session)
+  let section: Omit<ExamSection, 'episode' | 'examLine' | 'examId' | 'label'> | null = null
+  let status: string | undefined
+  if (snapshot) {
+    // The session as Today built it. A session already finished today, or
+    // holding nothing, sends nothing for this exam.
+    const picked = emailSessionFor(snapshot, today)
+    if (!picked) return null
+    const { day, carried } = picked
+    status = day.pacing?.status
+    section = {
+      minutes: day.minutes,
+      fix: day.fix,
+      fixConcepts: day.fixConcepts,
+      learn: day.learn,
+      review: day.review,
+      pacingLine: isPro ? pacingLine(day.pacing) : '',
+      carried,
+      writtenAt: snapshot.writtenAt,
+    }
+  } else if (isPro && row.study_plan_cache) {
+    // No saved session yet: a Pro reader's cached plan, as the email sent before.
+    const plan = row.study_plan_cache
+    const concepts = deriveTodaysConcepts(plan, today)
+    const listed = new Set(concepts.map(c => c.toLowerCase()))
+    const review = (plan.reviewConcepts ?? []).filter(c => typeof c === 'string' && !listed.has(c.toLowerCase()))
+    if (concepts.length + review.length === 0) return null
+    status = plan.status
+    section = {
+      minutes: null,
+      fix: 0,
+      fixConcepts: [],
+      learn: plan.status === 'review_mode' ? [] : concepts,
+      review: plan.status === 'review_mode' ? [...concepts, ...review] : review,
+      pacingLine: plan.status && plan.dayNumber && plan.totalDays
+        ? pacingLine({ status: plan.status, dayNumber: plan.dayNumber, totalDays: plan.totalDays })
+        : '',
+      carried: false,
+      writtenAt: '',
+    }
+  }
+  if (!section) return null
+  const episode = isPro ? planEpisode([...section.learn, ...section.review], [], status, clips) : null
+  return {
+    ...section,
+    examId,
+    label: examLabel(examId),
+    examLine: examLine(row.target_date, today),
+    episode: episode && episode.concepts > 0 ? { minutes: episodeMinutesLabel(episode.seconds) } : null,
+  }
 }
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
-function renderConceptList(concepts: string[]): string {
-  const shown = concepts.slice(0, MAX_EMAIL_CONCEPTS)
-  const extra = concepts.length - shown.length
-  const items = shown
-    .map(c => `<li style="margin:4px 0;color:#1f2937;">${escapeHtml(c)}</li>`)
-    .join('')
-  const more = extra > 0
-    ? `<li style="margin:4px 0;color:#6b7280;list-style:none;">…and ${extra} more in the app</li>`
-    : ''
-  return `<ul style="margin:8px 0 0;padding-left:20px;">${items}${more}</ul>`
+/** "A", "A and B", "A, B and C". */
+function andList(items: string[]): string {
+  if (items.length <= 1) return items.join('')
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
 }
 
-function renderHtml(sections: ExamSection[], friendlyDate: string): string {
-  const body = sections.map(s => `
-    <div style="margin:24px 0;padding:16px 20px;border:1px solid #e5e7eb;border-radius:12px;">
-      <h2 style="margin:0;font-size:16px;color:#111827;">${escapeHtml(s.label)}</h2>
-      ${s.pacingLine ? `<p style="margin:6px 0 0;font-size:13px;color:#6b7280;">${escapeHtml(s.pacingLine)}</p>` : ''}
-      ${s.concepts.length > 0 ? `
-        <p style="margin:14px 0 0;font-size:14px;font-weight:600;color:#111827;">Today's concepts</p>
-        ${renderConceptList(s.concepts)}
-        ${s.catchUp ? '<p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Includes anything scheduled since your last visit.</p>' : ''}
-      ` : ''}
-      ${s.reviewConcepts.length > 0 ? `
-        <p style="margin:14px 0 0;font-size:14px;font-weight:600;color:#111827;">Worth a refresher</p>
-        ${renderConceptList(s.reviewConcepts)}
-      ` : ''}
-      ${s.quizUrl ? `
-        <a href="${escapeHtml(s.quizUrl)}" style="display:inline-block;margin-top:16px;margin-right:8px;padding:8px 16px;background:#4f46e5;color:#ffffff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">Start today's quiz</a>
-      ` : ''}
-      ${s.episode ? `
-        <a href="${escapeHtml(episodeUrl(s.examId))}" style="display:inline-block;margin-top:16px;padding:8px 16px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">&#127911; Listen to today's plan &middot; ${escapeHtml(s.episode.minutes)}</a>
-      ` : ''}
-    </div>`).join('')
+function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`
+}
 
+/** The preview line under the subject: what the first exam's session asks. */
+function preheader(s: ExamSection): string {
+  const parts: string[] = []
+  if (s.fix > 0) parts.push(`fix ${plural(s.fix, 'mistake', 'mistakes')}`)
+  if (s.learn.length > 0) parts.push(`learn ${s.learn[0]}${s.learn.length > 1 ? ` and ${s.learn.length - 1} more` : ''}`)
+  if (s.review.length > 0) parts.push(`review ${s.review.length}`)
+  const line = andList(parts)
+  return line ? `${line.charAt(0).toUpperCase()}${line.slice(1)}.` : ''
+}
+
+function fixText(s: ExamSection): string {
+  return s.fixConcepts.length > 0
+    ? `Questions you missed, on ${andList(s.fixConcepts)}.`
+    : "Questions you missed and haven't answered right since."
+}
+
+// Black and white (docs/redesign-spec.md): one filled button an exam, the rest
+// outlined or text. Colours are inline, as email clients need; the meta tags
+// tell a client in dark mode the email has no dark scheme of its own, so it
+// inverts it whole rather than piece by piece.
+const INK = '#111111'
+const MUTED = '#6b6b6b'
+const LINE = '#d9d9d9'
+const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
+
+function conceptLinks(names: string[]): string {
+  const shown = names.slice(0, MAX_EMAIL_CONCEPTS)
+  const extra = names.length - shown.length
+  const links = shown.map(n =>
+    `<a href="${escapeHtml(conceptUrl(n))}" style="color:${INK};text-decoration:underline;text-decoration-color:${LINE};">${escapeHtml(n)}</a>`)
+  return links.join(', ') + (extra > 0 ? `<span style="color:${MUTED};">, and ${extra} more</span>` : '')
+}
+
+function renderRow(label: string, count: string, body: string): string {
   return `
-  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px 16px;">
-    <h1 style="font-size:20px;color:#111827;margin:0;">Your study plan for ${escapeHtml(friendlyDate)}</h1>
-    ${body}
-    ${sections.some(s => s.quizUrl) ? '' : `<a href="${escapeHtml(SESSION_URL)}" style="display:inline-block;margin-top:4px;padding:10px 22px;background:#4f46e5;color:#ffffff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">Open today's session</a>`}
-    <p style="margin-top:28px;font-size:12px;color:#9ca3af;">
-      You're receiving this because you turned on the daily study plan email.
-      You can change the time or turn it off from the bell on your
-      <a href="${PREFS_URL}" style="color:#6b7280;">Dashboard</a>.
-    </p>
-  </div>`
+      <tr><td style="padding:14px 0;border-top:1px solid ${LINE};">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td style="font-size:15px;font-weight:700;color:${INK};">${label}</td>
+          <td align="right" style="font-size:15px;font-weight:600;color:${MUTED};">${count}</td>
+        </tr></table>
+        <div style="margin-top:4px;font-size:16px;line-height:1.5;color:${INK};">${body}</div>
+      </td></tr>`
 }
 
-function renderText(sections: ExamSection[], friendlyDate: string): string {
-  const lines: string[] = [`Your study plan for ${friendlyDate}`, '']
+function renderSection(s: ExamSection, first: boolean): string {
+  const heading = s.minutes ? `${escapeHtml(s.label)} &middot; ${s.minutes} minutes` : escapeHtml(s.label)
+  const facts = [s.examLine, s.carried ? 'Saved on your last visit' : ''].filter(Boolean).join(' · ')
+  const rows = [
+    s.fix > 0 ? renderRow('Fix mistakes', plural(s.fix, 'question', 'questions'), escapeHtml(fixText(s))) : '',
+    s.learn.length > 0 ? renderRow('Learn', `${s.learn.length} new`, conceptLinks(s.learn)) : '',
+    s.review.length > 0 ? renderRow('Review', plural(s.review.length, 'concept', 'concepts'), conceptLinks(s.review)) : '',
+  ].join('')
+  return `
+    <div style="margin-top:${first ? 6 : 40}px;">
+      <div style="font-size:${first ? 28 : 24}px;font-weight:800;line-height:1.15;color:${INK};">${heading}</div>
+      ${facts ? `<div style="margin-top:6px;font-size:15px;color:${MUTED};">${escapeHtml(facts)}</div>` : ''}
+      ${s.pacingLine ? `<div style="margin-top:4px;font-size:15px;color:${MUTED};">${escapeHtml(s.pacingLine)}</div>` : ''}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;border-bottom:1px solid ${LINE};">${rows}
+      </table>
+      <a href="${escapeHtml(startUrl(s.examId))}" style="display:block;margin-top:18px;padding:15px;background:${INK};color:#ffffff;border-radius:14px;text-align:center;font-weight:700;font-size:17px;text-decoration:none;">Start ${escapeHtml(s.label)}</a>
+      ${s.episode ? `<a href="${escapeHtml(episodeUrl(s.examId))}" style="display:block;margin-top:10px;padding:13px;border:1.5px solid ${INK};border-radius:14px;text-align:center;font-weight:700;font-size:16px;color:${INK};text-decoration:none;">Listen to today&rsquo;s plan &middot; ${escapeHtml(s.episode.minutes)}</a>` : ''}
+    </div>`
+}
+
+function renderHtml(sections: ExamSection[], friendlyDate: string, hour: string, offUrl: string): string {
+  return `<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head>
+<body style="margin:0;background:#ffffff;">
+  <div style="display:none;max-height:0;overflow:hidden;">${escapeHtml(preheader(sections[0]))}</div>
+  <div style="font-family:${FONT};max-width:520px;margin:0 auto;padding:28px 20px 32px;background:#ffffff;color:${INK};">
+    <div style="font-size:13px;font-weight:700;">Actuarial Notes</div>
+    <div style="margin-top:22px;font-size:14px;color:${MUTED};">${escapeHtml(friendlyDate)}</div>
+    ${sections.map((s, i) => renderSection(s, i === 0)).join('')}
+    <p style="margin-top:36px;font-size:13px;line-height:1.5;color:${MUTED};">
+      You get this at ${escapeHtml(hour)} because you turned on the daily email.<br>
+      <a href="${PREFS_URL}" style="color:${MUTED};">Change the time</a> &middot;
+      <a href="${escapeHtml(offUrl)}" style="color:${MUTED};">Turn it off</a>
+    </p>
+  </div>
+</body></html>`
+}
+
+function renderText(sections: ExamSection[], friendlyDate: string, hour: string, offUrl: string): string {
+  const lines: string[] = [friendlyDate, '']
   for (const s of sections) {
-    lines.push(s.label)
+    lines.push(s.minutes ? `${s.label} · ${s.minutes} minutes` : s.label)
+    const facts = [s.examLine, s.carried ? 'Saved on your last visit' : ''].filter(Boolean).join(' · ')
+    if (facts) lines.push(facts)
     if (s.pacingLine) lines.push(s.pacingLine)
-    if (s.concepts.length > 0) {
-      lines.push("Today's concepts:")
-      for (const c of s.concepts.slice(0, MAX_EMAIL_CONCEPTS)) lines.push(`  - ${c}`)
-      const extra = s.concepts.length - MAX_EMAIL_CONCEPTS
-      if (extra > 0) lines.push(`  ...and ${extra} more in the app`)
+    if (s.fix > 0) lines.push(`Fix mistakes (${plural(s.fix, 'question', 'questions')}): ${fixText(s)}`)
+    const list = (names: string[]) => {
+      const shown = names.slice(0, MAX_EMAIL_CONCEPTS).join(', ')
+      return names.length > MAX_EMAIL_CONCEPTS ? `${shown}, and ${names.length - MAX_EMAIL_CONCEPTS} more` : shown
     }
-    if (s.reviewConcepts.length > 0) {
-      lines.push('Worth a refresher:')
-      for (const c of s.reviewConcepts.slice(0, MAX_EMAIL_CONCEPTS)) lines.push(`  - ${c}`)
-    }
-    if (s.quizUrl) lines.push(`Start today's quiz: ${s.quizUrl}`)
+    if (s.learn.length > 0) lines.push(`Learn (${s.learn.length} new): ${list(s.learn)}`)
+    if (s.review.length > 0) lines.push(`Review (${plural(s.review.length, 'concept', 'concepts')}): ${list(s.review)}`)
+    lines.push(`Start ${s.label}: ${startUrl(s.examId)}`)
     if (s.episode) lines.push(`Listen to today's plan (${s.episode.minutes}): ${episodeUrl(s.examId)}`)
     lines.push('')
   }
-  if (!sections.some(s => s.quizUrl)) lines.push(`Open today's session: ${SESSION_URL}`)
-  lines.push(`Change the time or turn this email off: ${PREFS_URL}`)
+  lines.push(`You get this at ${hour} because you turned on the daily email.`)
+  lines.push(`Change the time: ${PREFS_URL}`)
+  lines.push(`Turn it off: ${offUrl}`)
   return lines.join('\n')
 }
 
-// The email is today's study plan, and the study plan is a Pro feature, so the
-// email is Pro too. Mirror of the client-side isActivePro check
-// (useSubscription.ts); the stored tier value is still `premium` — see the note
-// on SubscriptionTier there. An opt-in kept from a lapsed subscription stays in
-// user_email_prefs and simply isn't sent until the account is Pro again.
+/** "8:00 am", as Settings shows the hour (hourValue in quiz/src/lib/you.ts). */
+function hourLabel(hour: number): string {
+  const h = ((Math.floor(hour) % 24) + 24) % 24
+  return `${h % 12 === 0 ? 12 : h % 12}:00 ${h < 12 ? 'am' : 'pm'}`
+}
+
+// ── Unsubscribe ───────────────────────────────────────────────────────────────
+
+async function unsubscribeToken(userId: string, secret: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
+  )
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`daily-plan-email:${userId}`))
+  return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('')
+}
+
+/** Constant-time comparison of two hex tokens. */
+function sameToken(a: string, b: string): boolean {
+  if (a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return diff === 0
+}
+
+// Pro readers get their study plan's pacing and the Listen button. Mirror of
+// the client-side isActivePro check (useSubscription.ts); the stored tier value
+// is still `premium` — see the note on SubscriptionTier there.
 function isActivePro(tier: string, status: string, periodEnd: string | null): boolean {
   if (tier !== 'premium') return false
   if (status !== 'active') return false
@@ -483,9 +677,35 @@ interface PrefsRow {
 }
 
 Deno.serve(async (req: Request) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 })
 
   const cronSecret = Deno.env.get('DAILY_PLAN_EMAIL_CRON_SECRET')
+  const unsubscribeSecret = Deno.env.get('DAILY_PLAN_EMAIL_UNSUBSCRIBE_SECRET') || cronSecret
+  const supabaseUrl = Deno.env.get('SUPABASE_URL')!
+  const admin = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+
+  // ── Unsubscribe: `u` and `t` in the query (the mail client's one-click POST)
+  // or in a JSON body (the app's Turn it off page). Needs no cron secret: the
+  // token is the proof, and all it can do is turn the email off.
+  const url = new URL(req.url)
+  let body: Record<string, unknown> = {}
+  try { body = await req.json() } catch { /* a form body, or the cron's empty one */ }
+  const unsubUser = url.searchParams.get('u') ?? (typeof body.u === 'string' ? body.u : null)
+  const unsubToken = url.searchParams.get('t') ?? (typeof body.t === 'string' ? body.t : null)
+  if (unsubUser || unsubToken) {
+    if (!unsubscribeSecret || !unsubUser || !unsubToken ||
+        !sameToken(unsubToken, await unsubscribeToken(unsubUser, unsubscribeSecret))) {
+      return Response.json({ error: 'This link is not valid.' }, { status: 400, headers: CORS })
+    }
+    const { error } = await admin
+      .from('user_email_prefs')
+      .update({ daily_plan_email: false, offered: true, updated_at: new Date().toISOString() })
+      .eq('user_id', unsubUser)
+    if (error) return Response.json({ error: 'The email could not be turned off. Try again in a minute.' }, { status: 500, headers: CORS })
+    return Response.json({ off: true }, { headers: CORS })
+  }
+
   if (!cronSecret || req.headers.get('x-cron-secret') !== cronSecret) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 })
   }
@@ -495,21 +715,11 @@ Deno.serve(async (req: Request) => {
   const from = Deno.env.get('DAILY_PLAN_EMAIL_FROM') ?? DEFAULT_FROM
 
   // Manual-test escape hatch (still behind the cron secret): { "force": true }
-  // sends to matching users regardless of the current hour / last_sent_date.
+  // sends to matching readers regardless of the current hour / last_sent_date.
   // Add "user_id" to limit the run to one account, so a smoke test doesn't
-  // email every opted-in user.
-  let force = false
-  let onlyUserId: string | null = null
-  try {
-    const body = await req.json()
-    force = body?.force === true
-    if (typeof body?.user_id === 'string' && body.user_id) onlyUserId = body.user_id
-  } catch { /* empty body from cron */ }
-
-  const admin = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
-  )
+  // email every opted-in reader.
+  const force = body.force === true
+  const onlyUserId = typeof body.user_id === 'string' && body.user_id ? body.user_id : null
 
   let prefsQuery = admin
     .from('user_email_prefs')
@@ -520,7 +730,7 @@ Deno.serve(async (req: Request) => {
   if (prefsErr) return Response.json({ error: prefsErr.message }, { status: 500 })
 
   // The podcast's recordings, read once per run (empty → no Listen buttons).
-  const podcastClips = await loadPodcastClips(Deno.env.get('SUPABASE_URL')!)
+  const podcastClips = await loadPodcastClips(supabaseUrl)
 
   const now = new Date()
   let sent = 0
@@ -539,22 +749,23 @@ Deno.serve(async (req: Request) => {
         .eq('user_id', row.user_id)
         .maybeSingle()
       if (subErr) throw new Error(subErr.message)
-      if (!sub || !isActivePro(sub.tier, sub.status, sub.current_period_end)) { skipped++; continue }
+      const isPro = !!sub && isActivePro(sub.tier, sub.status, sub.current_period_end)
 
-      // Only the exams the reader is studying — the ones the Dashboard shows.
-      // A plan stays cached on the row after an exam is removed or passed, so
-      // a cached plan alone would mail every exam the account ever had.
+      // Only the exams the reader is studying — the ones the exam switcher
+      // lists. A removed or passed exam keeps its saved session, so the status
+      // is what keeps it out.
       const { data: examRows, error: examErr } = await admin
         .from('exam_progress')
-        .select('exam_id, study_plan_cache')
+        .select('exam_id, target_date, next_session, study_plan_cache')
         .eq('user_id', row.user_id)
         .eq('status', 'in_progress')
-        .not('study_plan_cache', 'is', null)
       if (examErr) throw new Error(examErr.message)
 
-      const sections = (examRows ?? [])
-        .map(r => buildSection(r.exam_id as string, r.study_plan_cache as EmailPlanSnapshot, localDate, podcastClips))
+      const sections = ((examRows ?? []) as ExamRow[])
+        .map(r => buildSection(r, localDate, isPro, podcastClips))
         .filter((s): s is ExamSection => s !== null)
+        // The exam last shown on Today first: the exam in focus, as a rule.
+        .sort((a, b) => b.writtenAt.localeCompare(a.writtenAt))
       if (sections.length === 0) { skipped++; continue }
 
       const { data: userData, error: userErr } = await admin.auth.admin.getUserById(row.user_id)
@@ -564,6 +775,19 @@ Deno.serve(async (req: Request) => {
       const friendlyDate = new Intl.DateTimeFormat('en-US', {
         timeZone: row.timezone || 'UTC', weekday: 'long', month: 'long', day: 'numeric',
       }).format(now)
+      const hour = hourLabel(row.send_hour_local)
+
+      // One-click unsubscribe (RFC 8058), which Gmail and Yahoo ask of bulk
+      // senders: the mail client POSTs to this function with the token.
+      const token = unsubscribeSecret ? await unsubscribeToken(row.user_id, unsubscribeSecret) : null
+      const qs = token ? `u=${encodeURIComponent(row.user_id)}&t=${token}` : ''
+      const offUrl = token ? `${APP_URL}/dashboard?email-off=1&${qs}` : PREFS_URL
+      const headers: Record<string, string> = token
+        ? {
+            'List-Unsubscribe': `<${supabaseUrl.replace(/\/+$/, '')}/functions/v1/daily-plan-email?${qs}>`,
+            'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+          }
+        : {}
 
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -571,9 +795,12 @@ Deno.serve(async (req: Request) => {
         body: JSON.stringify({
           from,
           to: [email],
-          subject: `Your study plan for ${friendlyDate}`,
-          html: renderHtml(sections, friendlyDate),
-          text: renderText(sections, friendlyDate),
+          subject: emailSubject(sections.map(s => ({
+            label: s.label, minutes: s.minutes, learn: s.learn.length, review: s.review.length, fix: s.fix,
+          }))),
+          html: renderHtml(sections, friendlyDate, hour, offUrl),
+          text: renderText(sections, friendlyDate, hour, offUrl),
+          headers,
         }),
       })
       if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`)

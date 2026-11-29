@@ -1,29 +1,32 @@
-# Daily Study-Plan Email
+# Daily Email
 
-An opt-in daily email that lists the concepts the [study plan](study-plan-generation.md) has scheduled for the day, so students start each day knowing exactly what to practice — before they open the app.
+An opt-in email, every morning, with Today's session for each exam the reader is studying, so they start the day knowing what is waiting, before they open the app. **Free** for every account since 2026-11-29; a Pro reader's session is their study plan, so it adds the plan's pacing line and the Listen button.
 
 ## User experience
 
-- **Pro only**: the email is today's study plan, and the study plan is a Pro feature, so the email is too. A free account's **Daily email** row opens the same popup, which says the email comes with Pro and links to Upgrade in place of the switch, and the sender checks `user_subscriptions` (the same active-Pro rule as `useSubscription.ts`) and skips any account that isn't Pro — an opt-in left over from a lapsed subscription stays stored and resumes if the account subscribes again.
-- **Opt in**: the **Daily email** row in Settings, under Studying (signed-in only — the email goes to the account address); the row shows the hour it is sent, or Off. A switch turns the email on, and a picker chooses the local send hour (default 8:00 AM). The browser's IANA timezone is stored alongside the hour and refreshed on every save, so the send time follows whichever device last touched the setting.
-- **The email**: one section per exam the reader is studying (`status = 'in_progress'`, the exams the Dashboard shows) that has a cached study plan, each with a pacing line (day number, pacing status, days to the ready date), today's concept list (capped at 12, "+N more" beyond that), and the plan's "worth a refresher" concepts. Each section with a question bank ends in a *Start today's quiz* button: `/quiz?exam=<bank label>&concepts=<today's concepts>&plan=1&from=email` (`planQuizPath` in `quiz/src/lib/dailyEmail.ts`, mirrored and held to it by `duplicationContracts.test.ts`). The concepts ride the URL, so the link works signed out; `plan=1` has the quiz draw the fewest questions that cover them, as the app's own Today's Plan quiz does (`selectQuestionsForCoverage`, with each syllabus name resolved to its page by `planConceptTargets`), not every question on them; and `from=email` has a signed-out reader offered a sign-in (`components/QuizSignInPrompt.tsx`) once they start the quiz, returning to the same quiz, or the choice to carry on as a guest. An email with no bank behind any section falls back to one *Open today's session* button to the Dashboard, where Start runs today's session. Every link carries UTM parameters — see *Measuring it*; the footer links to `/dashboard?reminders=1`, which opens the same popup over Today, to change the time or turn it off.
-- **Quiet days**: if no exam has anything scheduled or worth reviewing, no email is sent.
-- **Listen**: a section whose concepts are recorded for the [daily podcast](daily-podcast.md) gets a *Listen to today's plan · N min* button, linking to `/dashboard?episode=<exam key>` (the Dashboard opens that exam's episode). The function reads the podcast bucket's `index.json` once per run and times the episode with `planEpisode`, mirrored from `quiz/src/lib/podcast.ts` and held to it by `duplicationContracts.test.ts`; no recordings, no button.
+- **Offered once**: under Today's session, once it is finished, a signed-in reader who hasn't turned the email on sees *Get tomorrow's session by email* with **Turn it on** and **No thanks** (`components/today/EmailOffer.tsx`). Either answer sets `user_email_prefs.offered`, so it is never offered again. It is never turned on without the reader's say.
+- **Settings**: the **Daily email** row in Settings, under Studying (signed-in only — the email goes to the account address) shows the hour it is sent, or Off. A switch turns the email on, and a picker chooses the local send hour (default 8:00 am). The browser's IANA timezone is stored alongside the hour and refreshed on every save, so the send time follows whichever device last touched the setting.
+- **The subject** says what the first exam's session holds ("Exam P today: 25 minutes, 4 new concepts, and Exam 5" — `emailSubject`), and the preview line what it asks ("Fix 2 mistakes, learn Sample Space and 3 more and review 3").
+- **The email**: black and white, one section per exam the reader is studying (`status = 'in_progress'`), the exam last shown on Today first. Each section: the exam and the session's length, the days to the exam date, a Pro reader's pacing (Day 16 of 66 · On track), then the session's rows as Today draws them: **Fix mistakes** (how many, and the concepts behind them), **Learn** and **Review** (every concept a link to its page, 12 at most, "and N more"). Then one filled **Start <exam>** button, `/dashboard?start=<exam key>`: Today puts that exam in focus and presses Start once its session is built, so the email's Start is Today's Start (a reader signed out on that device signs in first and comes back). A Pro section whose concepts are recorded for the [daily podcast](daily-podcast.md) adds *Listen to today's plan · N min*, `/dashboard?episode=<exam key>`.
+- **Footer**: *Change the time* (`/dashboard?reminders=1`, the Daily email popup over Today) and *Turn it off* (`/dashboard?email-off=1&u=<account>&t=<token>`, which turns it off with the link's signed token, signed in or not — `EmailOffNotice`). The email also carries `List-Unsubscribe` and `List-Unsubscribe-Post` headers (RFC 8058), so the mail client's own unsubscribe button works in one tap.
+- **Quiet days**: an exam whose session is finished today, or empty, is left out; with nothing in any exam, no email is sent.
 
 ## Architecture
 
-The study plan is generated **client-side** and cached to `exam_progress.study_plan_cache` when the user opens the app (see [study-plan-generation.md](study-plan-generation.md) — "Caching and Cross-Device Sync"). The email goes out *before* the user opens the app, so the cache is usually a day (or more) old. The server never re-runs plan generation — it reconstructs today's list from the cached plan's forward schedule:
+Today's session is built **in the browser** (`lib/todaySession.ts`, `hooks/useTodaySession.ts`) from the syllabus order, the reader's mastery, their missed questions and the bank, none of which the server can rebuild alone. So whenever Today shows an exam, the hook saves a copy on `exam_progress.next_session` (`EmailSessionSnapshot` in `quiz/src/lib/dailyEmail.ts`): today's session as it stands (and whether it is finished), and **tomorrow's** as it would be built then — at the length kept for every day, with the review list due by tomorrow and, on a paid plan, tomorrow's assignments after whatever today's plan leaves unlearned. It is saved again whenever the session changes, so learning something today moves tomorrow's on. The email reads the copy as it is (`emailSessionFor`): the day's own entry, or the latest earlier one for a reader who has been away ("Saved on your last visit").
 
-- Cache generated **today** (another device already rebuilt it): use its `todaysConcepts` verbatim.
-- Cache from an **earlier day**: every `assignment` scheduled after the generation day up to and including today (catch-up for skipped days), deduped, in schedule order. Assignments *on* the generation day are excluded — they were that day's list.
+The limit: a copy exists only for an exam the reader has had on Today since 2026-11-29. A Pro reader's exam with no copy falls back to the cached study plan (`deriveTodaysConcepts` over `study_plan_cache`, as the email worked before); a free reader's is left out until they open it on Today.
 
-This derivation (`deriveTodaysConcepts`), the pacing phrasing, and the timezone math live in `quiz/src/lib/dailyEmail.ts` as the pure, **tested** source of truth, and are **mirrored verbatim** in the edge function (which cannot import from `quiz/src`) — the same duplication contract as the league math mirrored into SQL ([leagues.md](leagues.md)). Change one, update the other: `quiz/src/lib/duplicationContracts.test.ts` cuts the mirror's functions out of the edge function, runs them against the same golden vectors as the originals, and fails when they disagree.
+The snapshot's reader (`parseEmailSession`, `emailSessionFor`, `emailSubject`), `deriveTodaysConcepts`, the pacing phrasing and the timezone maths live in `quiz/src/lib/dailyEmail.ts` as the pure, **tested** source of truth, and are **mirrored verbatim** in the edge function (which cannot import from `quiz/src`) — the same duplication contract as the league math mirrored into SQL ([leagues.md](leagues.md)). `quiz/src/lib/duplicationContracts.test.ts` cuts the mirror's functions out of the edge function, runs them against the same vectors as the originals, and fails when they disagree.
 
 ### Pieces
 
 | Piece | Where |
 |---|---|
 | Prefs table `user_email_prefs` + hourly pg_cron job | `supabase/migrations/20260721_daily_plan_email.sql` |
+| `exam_progress.next_session`, `user_email_prefs.offered` | `supabase/migrations/20261129_daily_email_session.sql` |
+| Saving the session for the email | `quiz/src/hooks/useTodaySession.ts` |
+| The offer, and the Turn it off page | `quiz/src/components/today/EmailOffer.tsx` |
 | Sender edge function | `supabase/functions/daily-plan-email/index.ts` |
 | Pure derivation core + tests | `quiz/src/lib/dailyEmail.ts` / `.test.ts` |
 | The Daily email popup + hook | `quiz/src/components/you/DailyEmailSheet.tsx`, `quiz/src/hooks/useEmailPrefs.ts` |
@@ -37,16 +40,19 @@ pg_cron fires the edge function **hourly** (on the hour) with an `x-cron-secret`
 1. Loads all `user_email_prefs` rows with `daily_plan_email = true`.
 2. For each row, computes the user's current local date and hour from the stored timezone (invalid timezones fall back to UTC rather than failing the run). Skips unless the local hour equals `send_hour_local`.
 3. Skips if `last_sent_date` already equals the local date — this makes retried or double-fired runs idempotent.
-4. Loads the user's `exam_progress` rows that are `in_progress` and have a non-null `study_plan_cache` (a removed or passed exam keeps its cached plan, so the status is what keeps it out), derives each exam's section, and skips the user if every section is empty.
-5. Fetches the account email via the admin auth API, sends through Resend, then stamps `last_sent_date`.
+4. Reads whether the account is Pro (`user_subscriptions`): Pro adds the pacing line and Listen, nothing else depends on it.
+5. Loads the user's `exam_progress` rows that are `in_progress` (a removed or passed exam keeps its saved session, so the status is what keeps it out), builds each exam's section from `next_session` (or, for Pro, `study_plan_cache`), and skips the user if every section is empty.
+6. Fetches the account email via the admin auth API, sends through Resend with the unsubscribe headers, then stamps `last_sent_date`.
 
 Per-user failures are collected and reported in the response JSON (`{ checked, sent, skipped, errors }`) without aborting the run. A `{ "force": true }` body (still behind the cron secret) bypasses the hour match and the `last_sent_date` dedupe for manual testing; add `"user_id": "<uuid>"` to limit the run to one account, or a smoke test emails every opted-in user.
+
+**Unsubscribe**: a POST carrying `u` (the account) and `t` — HMAC-SHA256 of `daily-plan-email:<account>` keyed by `DAILY_PLAN_EMAIL_UNSUBSCRIBE_SECRET`, or the cron secret when that is unset — in the query (the mail client's one-click POST) or a JSON body (the app's Turn it off page) turns the email off. It needs no cron secret: the token is the proof, and all it can do is turn the email off. Changing the key invalidates every link already sent.
 
 The function is deployed with **`--no-verify-jwt`** (`.github/workflows/deploy-functions.yml`). pg_cron sends no user JWT, and with the gateway's JWT check on, every hourly call is refused with `401 UNAUTHORIZED_NO_AUTH_HEADER` before the function runs. The `x-cron-secret` check inside the function is the auth.
 
 ### Measuring it
 
-The CTA's link carries `utm_source=daily-plan-email&utm_medium=email&utm_campaign=study-plan`.
+Every link into the app carries `utm_source=daily-plan-email&utm_medium=email&utm_campaign=study-plan`.
 GA4 reads those for session attribution, and the app reads `utm_source` on boot
 (`trackReminderOpenedOnBoot` in `main.tsx`) to fire **`reminder_opened`**, then
 **`reminder_session`** for the first quiz finished within six hours of the open — the
@@ -101,7 +107,7 @@ What the smoke test (or `net._http_response` after an hourly run) returns says w
 | `500 RESEND_API_KEY not configured` | Step 2. |
 | `errors: ["…: Resend 403: …"]` | The From address isn't on a verified Resend domain — step 1. |
 | `checked: 0` | No opted-in row for that account (or the `user_id` doesn't match). |
-| `sent: 0, skipped: 1` | Nothing scheduled or worth a refresher in any cached plan — open the Dashboard to cache today's plan. |
+| `sent: 0, skipped: 1` | No exam has a saved session with anything in it, or today's is finished — open Today once so the session is saved. |
 | No row in `net._http_response` | The job isn't running, or the vault URL secret is missing (the post goes to a NULL url) — check the queries below. |
 
 ```sql

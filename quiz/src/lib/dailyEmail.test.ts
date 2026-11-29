@@ -4,8 +4,10 @@ import {
   describePacing,
   localDateHour,
   formatHourLabel,
-  planQuizPath,
-  MAX_QUIZ_LINK_CONCEPTS,
+  emailSessionFor,
+  emailSubject,
+  parseEmailSession,
+  MAX_FIX_CONCEPTS,
   type EmailPlanSnapshot,
 } from './dailyEmail'
 
@@ -109,33 +111,73 @@ describe('formatHourLabel', () => {
   })
 })
 
-describe('planQuizPath', () => {
-  it("links the exam's bank, today's concepts and the plan draw", () => {
-    const path = planQuizPath('P', ['Bayes Theorem', 'Independence'])!
-    const params = new URLSearchParams(path.split('?')[1])
-    expect(path.startsWith('/quiz?')).toBe(true)
-    expect(params.get('exam')).toBe('Probability')
-    expect(params.get('concepts')).toBe('Bayes Theorem,Independence')
-    expect(params.get('plan')).toBe('1')
-    expect(params.get('mode')).toBe('quiz')
-    expect(params.get('from')).toBe('email')
+
+describe('parseEmailSession', () => {
+  it('keeps the days it can read and drops the rest', () => {
+    const s = parseEmailSession({
+      v: 1,
+      writtenAt: '2026-11-28T20:00:00Z',
+      days: {
+        '2026-11-29': {
+          minutes: 25, fix: 2, fixConcepts: ['A', 'B', 'C', 'D', 7], learn: ['X', '', 'Y'], review: ['Z'],
+          pacing: { dayNumber: 16, totalDays: 66, status: 'on_track' },
+        },
+        '2026-11-30': { minutes: 0, learn: ['dropped'] },
+        'tomorrow': { minutes: 10 },
+      },
+    })!
+    expect(Object.keys(s.days)).toEqual(['2026-11-29'])
+    const day = s.days['2026-11-29']
+    expect(day.fixConcepts).toHaveLength(MAX_FIX_CONCEPTS)
+    expect(day.learn).toEqual(['X', 'Y'])
+    expect(day.pacing).toEqual({ dayNumber: 16, totalDays: 66, status: 'on_track' })
+    expect(day.finished).toBe(false)
   })
 
-  it('uses the bank label, not the progress key, for the CAS exams', () => {
-    const params = new URLSearchParams(planQuizPath('CAS-6', ['Solvency'])!.split('?')[1])
-    expect(params.get('exam')).toBe('Exam 6C')
+  it('reads nothing that is not a snapshot', () => {
+    expect(parseEmailSession(null)).toBeNull()
+    expect(parseEmailSession({ v: 2, writtenAt: '', days: {} })).toBeNull()
+    expect(parseEmailSession({ v: 1, writtenAt: 'x', days: { '2026-11-29': { minutes: -1 } } })).toBeNull()
+  })
+})
+
+describe('emailSessionFor', () => {
+  const day = (over: Record<string, unknown> = {}) => ({ minutes: 25, fix: 0, fixConcepts: [], learn: ['A'], review: [], ...over })
+  const snap = (days: Record<string, ReturnType<typeof day>>) => parseEmailSession({ v: 1, writtenAt: 'w', days })!
+
+  it("sends today's session when one was saved for today", () => {
+    const s = snap({ '2026-11-29': day({ learn: ['Today'] }), '2026-11-30': day({ learn: ['Tomorrow'] }) })
+    expect(emailSessionFor(s, '2026-11-29')).toEqual({ day: s.days['2026-11-29'], carried: false })
   })
 
-  it('drops repeats, blanks and names a comma would split, and caps the list', () => {
-    const params = new URLSearchParams(planQuizPath('FM', ['A', 'a', ' ', 'B, C', 'D'])!.split('?')[1])
-    expect(params.get('concepts')).toBe('A,D')
-    const many = Array.from({ length: MAX_QUIZ_LINK_CONCEPTS + 5 }, (_, i) => `C${i}`)
-    const capped = new URLSearchParams(planQuizPath('FM', many)!.split('?')[1])
-    expect(capped.get('concepts')!.split(',')).toHaveLength(MAX_QUIZ_LINK_CONCEPTS)
+  it('carries the latest earlier day for a reader who has been away', () => {
+    const s = snap({ '2026-11-25': day({ learn: ['Old'] }), '2026-11-26': day({ learn: ['Newer'] }) })
+    const picked = emailSessionFor(s, '2026-11-29')!
+    expect(picked.carried).toBe(true)
+    expect(picked.day.learn).toEqual(['Newer'])
   })
 
-  it('is null with no bank or nothing to quiz', () => {
-    expect(planQuizPath('CAS-PCPA', ['Anything'])).toBeNull()
-    expect(planQuizPath('P', [])).toBeNull()
+  it("sends nothing for a session finished today, an empty one, or only tomorrow's", () => {
+    expect(emailSessionFor(snap({ '2026-11-29': day({ finished: true }), '2026-11-28': day() }), '2026-11-29')).toBeNull()
+    expect(emailSessionFor(snap({ '2026-11-29': day({ learn: [] }) }), '2026-11-29')).toBeNull()
+    expect(emailSessionFor(snap({ '2026-11-30': day() }), '2026-11-29')).toBeNull()
+  })
+})
+
+describe('emailSubject', () => {
+  const part = (label: string, over: Partial<Parameters<typeof emailSubject>[0][number]> = {}) =>
+    ({ label, minutes: 25, learn: 4, review: 3, fix: 2, ...over })
+
+  it('says what the first exam holds, and names the others', () => {
+    expect(emailSubject([part('Exam P')])).toBe('Exam P today: 25 minutes, 4 new concepts')
+    expect(emailSubject([part('Exam P'), part('Exam 5')])).toBe('Exam P today: 25 minutes, 4 new concepts, and Exam 5')
+    expect(emailSubject([part('Exam P'), part('Exam 5'), part('Exam FM')])).toBe('Exam P today: 25 minutes, 4 new concepts, and 2 more exams')
+  })
+
+  it('falls back to review, then mistakes, when nothing is new', () => {
+    expect(emailSubject([part('Exam P', { learn: 0 })])).toBe('Exam P today: 25 minutes, 3 to review')
+    expect(emailSubject([part('Exam P', { learn: 0, review: 0, fix: 1, minutes: null })])).toBe('Exam P today: 1 mistake to fix')
+    expect(emailSubject([part('Exam P', { learn: 1 })])).toBe('Exam P today: 25 minutes, 1 new concept')
+    expect(emailSubject([])).toBe('Your session today')
   })
 })

@@ -105,9 +105,8 @@ export function hourValue(hour: number): string {
   return `${h12}:00 ${h < 12 ? 'am' : 'pm'}`
 }
 
-/** The daily email's row: the hour it is sent, Off, or that it comes with Pro. */
-export function dailyEmailValue(prefs: { dailyPlanEmail: boolean; sendHourLocal: number }, isPro: boolean): string {
-  if (!isPro) return 'Pro'
+/** The daily email's row: the hour it is sent, or Off. */
+export function dailyEmailValue(prefs: { dailyPlanEmail: boolean; sendHourLocal: number }): string {
   return prefs.dailyPlanEmail ? hourValue(prefs.sendHourLocal) : 'Off'
 }
 

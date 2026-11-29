@@ -6,6 +6,7 @@ import remarkMath from 'remark-math'
 import { remarkDisplayFormulaBoxes } from '@/lib/displayMath'
 import rehypeKatex from 'rehype-katex'
 import { codeComponents, inlineCodeComponents } from '@/components/codeComponents'
+import { calloutComponents } from '@/components/calloutComponents'
 import { ProseLink } from '@/components/PdfLinkButton'
 import { normalizeVaultMath } from '@/lib/vaultMath'
 import { themedFigureSrc } from '@/lib/figureTheme'
@@ -98,8 +99,12 @@ const inlineComponents: Components = {
 const INLINE_REMARK_PLUGINS = [remarkGfm, remarkMath]
 const BLOCK_REMARK_PLUGINS = [remarkGfm, remarkMath, remarkDisplayFormulaBoxes]
 
+// A question's explanation can carry an Obsidian callout (an editor's note, a
+// warning that the paper predates a change in the rules), drawn as the wiki
+// draws it.
 const blockComponents: Components = {
   ...codeComponents,
+  ...calloutComponents,
   table: scrollableTable,
   img: ZoomableImage,
   a: ({ node: _node, ...props }) => <ProseLink {...props} />,

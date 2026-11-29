@@ -108,7 +108,13 @@ export function QuestionInfoDialog({
         ))}
       />
 
-      <Group footer={source.movedTo ? <p>Now on the {source.movedTo} syllabus.</p> : undefined}>
+      <Group
+        footer={source.movedTo
+          ? <p>Now on the {source.movedTo} syllabus.</p>
+          : question.off_syllabus
+            ? <p>No current syllabus covers this question. It's kept for the record.</p>
+            : undefined}
+      >
         {/* Where the question came from: the paper it was sat on, the
             publisher's sample set, or the vault's own. */}
         <GroupRow label="Source" detail={source.origin} />

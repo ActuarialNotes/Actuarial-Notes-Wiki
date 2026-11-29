@@ -406,6 +406,8 @@ def supervised_learning():
         d = y - (0.85 * x + 1.1)
         if abs(d) < 0.55 or (x < 3.2 and y > 8.0) or (x > 6.3 and y < 1.6):
             continue
+        if any(math.dist((x, y), (q[0], q[1])) < 0.6 for q in pts):
+            continue
         pts.append((x, y, d > 0))
     _line(f, px(0.2), py(1.27), px(9.8), py(9.43), width=3.5)
     for x, y, pos in pts:

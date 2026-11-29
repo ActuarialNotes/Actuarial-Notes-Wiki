@@ -35,6 +35,17 @@ class MassFig(Fig):
             return f'stroke-width="{max(float(m.group(1)), MIN_STROKE):g}"'
         super().raw(re.sub(r'stroke-width="([\d.]+)"', floor, s))
 
+    def arrow(self, x1, y1, x2, y2, colour=INK, width=2, dash=False) -> None:
+        """figure_kit's arrow without its `.thin` class, which fixed every
+        arrow's line at one weight whatever width was asked for."""
+        mid = self._marker(colour)
+        w = max(float(width), MIN_STROKE)
+        self.raw(
+            f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" fill="none" '
+            f'stroke="{colour}" stroke-width="{w:g}" stroke-linecap="round"'
+            f'{" stroke-dasharray=\"4 3\"" if dash else ""} marker-end="url(#{mid})"/>'
+        )
+
     def svg(self) -> str:
         # figure_kit's `.thin` class fixes a line at 1.4 px whatever width the
         # builder asked for; here it is the floor instead

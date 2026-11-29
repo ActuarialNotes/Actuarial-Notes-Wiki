@@ -39,9 +39,10 @@ PROFIT = PROF * IND_RATE                             # 27.90
 # ═══════════════════════════════════════════════════════════════════════════
 T0 = 2023.5                  # the left edge of the grid
 GX0, GX1 = 30, 330           # 2023.5 to 2026.0
-SIDE = 120                   # one year, both ways
-GB, GT = 292, 292 - SIDE     # term expired 0 (bottom) and 1 (top)
-POLICIES = [2022.5 + 0.25 * k for k in range(14)]   # effective dates, quarterly
+SIDE = 120                   # one year across
+HEIGHT = 170                 # the whole term, up the side
+GB, GT = 300, 300 - HEIGHT   # term expired 0 (bottom) and 1 (top)
+POLICIES = [2022.5 + 0.5 * k for k in range(7)]   # effective dates, half-yearly
 
 
 def tx(t):
@@ -49,7 +50,7 @@ def tx(t):
 
 
 def ty(frac):
-    return GB - frac * SIDE
+    return GB - frac * HEIGHT
 
 
 def _diagonals(f, colour, width=2):
@@ -63,7 +64,7 @@ def _grid(f, cid, region=None, inside=None, outside=None, knock=True):
     `outside(colour)` draws marks in ink under it and `inside(colour)` the same
     marks again in the ground's colour clipped to it, so they read on both."""
     f.defs.append(f'<clipPath id="{cid}g"><rect x="{GX0}" y="{GT}" '
-                  f'width="{GX1 - GX0}" height="{SIDE}"/></clipPath>')
+                  f'width="{GX1 - GX0}" height="{HEIGHT}"/></clipPath>')
     f.raw(f'<g clip-path="url(#{cid}g)">')
     _diagonals(f, INK)
     f.raw('</g>')
@@ -114,13 +115,12 @@ def policy_year():
     band = [(tx(2024), GB), (tx(2025), GB), (tx(2026), GT), (tx(2025), GT)]
     _grid(f, "e5py", region=band)
     label(f, tx(2025.5), GT - 16, "PY 2024")
-    label(f, tx(2024.12), GB - 20, "written", size=11, anchor="start", on_ink=True)
     return f
 
 
 # accidents: (policy effective date, accident date)
-ACCIDENTS = [(2023.0, 2023.75), (2023.25, 2024.1), (2023.75, 2024.35),
-             (2024.0, 2024.7), (2024.5, 2024.9), (2024.25, 2025.2),
+ACCIDENTS = [(2023.0, 2023.65), (2023.5, 2024.1), (2023.5, 2024.35),
+             (2024.0, 2024.5), (2024.5, 2024.75), (2024.5, 2025.3),
              (2025.0, 2025.6)]
 
 
@@ -167,12 +167,12 @@ def report_year():
 
     def end(x, y, colour):
         f.circle(x, y, 7, fill=colour)
-    claims = [(2023.0, 2023.62, 2024.2), (2023.75, 2024.25, 2024.55),
-              (2024.0, 2024.55, 2024.85), (2024.25, 2024.85, 2025.35),
-              (2025.0, 2025.3, 2025.7)]
+    claims = [(2023.0, 2023.7, 2024.25), (2024.0, 2024.2, 2024.6),
+              (2023.5, 2024.4, 2025.2), (2025.0, 2025.35, 2025.8),
+              (2024.5, 2024.6, 2024.9)]
     _claims(f, "e5ry", claims, end, "RY 2024")
-    label(f, tx(2023.62), ty(0.62) - 14, "accident", size=11)
-    label(f, tx(2025.35) + 2, ty(0.6) - 14, "report", size=11)
+    label(f, tx(2025.35), ty(0.35) - 16, "accident", size=11)
+    label(f, tx(2025.8), ty(0.35) + 28, "report", size=11)
     return f
 
 
@@ -184,12 +184,12 @@ def close_year():
 
     def end(x, y, colour):
         f.rect(x - 3.5, y - 11, 7, 22, fill=colour)
-    claims = [(2022.75, 2023.55, 2024.25), (2023.25, 2023.9, 2024.6),
-              (2024.0, 2024.3, 2024.85), (2024.25, 2024.7, 2025.55),
-              (2025.0, 2025.25, 2025.8)]
+    claims = [(2022.5, 2023.3, 2024.3), (2023.5, 2023.9, 2024.7),
+              (2024.0, 2024.6, 2025.5), (2024.0, 2024.15, 2024.85),
+              (2025.0, 2025.2, 2025.8)]
     _claims(f, "e5cl", claims, end, "Close Year 2024")
-    label(f, tx(2024.7), ty(0.45) + 26, "accident", size=11, on_ink=True)
-    label(f, tx(2025.55), ty(0.45) - 18, "closed", size=11)
+    label(f, tx(2025.2), ty(0.2) - 16, "accident", size=11)
+    label(f, tx(2025.8) + 8, ty(0.2) + 32, "closed", size=11, anchor="end")
     return f
 
 
@@ -222,7 +222,7 @@ def in_force():
     t = 2025.1
     cid = "e5if"
     f.defs.append(f'<clipPath id="{cid}g"><rect x="{GX0}" y="{GT}" '
-                  f'width="{GX1 - GX0}" height="{SIDE}"/></clipPath>')
+                  f'width="{GX1 - GX0}" height="{HEIGHT}"/></clipPath>')
     f.raw(f'<g clip-path="url(#{cid}g)">')
     for a in POLICIES:
         live = a <= t < a + 1
@@ -242,7 +242,8 @@ def in_force():
     label(f, x, GT - 36, "valuation date")
     for tt, name in ((2023.75, "2023"), (2024.5, "2024"), (2025.5, "2025")):
         label(f, tx(tt), GB + 24, name, size=12, bold=False)
-    label(f, x + 8, GB + 46, "4 in force", size=12, anchor="middle")
+    n = sum(1 for a in POLICIES if a <= t < a + 1)
+    label(f, x, GB + 46, f"{n} in force", size=12)
     return f
 
 

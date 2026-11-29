@@ -11,7 +11,6 @@ import { useAllQuestions } from '@/hooks/useAllQuestions'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useDashboardAutostart } from '@/hooks/useDashboardAutostart'
-import { useFlashcards } from '@/hooks/useFlashcards'
 import { selectQuestionsForCoverage, minQuestionsToCoverConcepts } from '@/lib/studyPlan'
 import { useSubscription } from '@/hooks/useSubscription'
 import { filterQuestions } from '@/lib/parser'
@@ -45,6 +44,7 @@ import {
 import {
   papersCountDetail,
   practiceExamDetail,
+  QUIZ_SCREEN,
   settingPills,
   toggleTopic,
   toggleTopicConcept,
@@ -61,6 +61,7 @@ import { QuizGamesPanel } from '@/components/landing/QuizGamesPanel'
 import { GAMES_ENABLED } from '@/lib/featureFlags'
 import { PlaceTopRow } from '@/components/nav/Places'
 import { PracticeSearch } from '@/components/practice/PracticeSearch'
+import { PracticeHeader } from '@/components/practice/PracticeHeader'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { QuizCard } from '@/components/practice/QuizCard'
@@ -75,9 +76,10 @@ import {
 import { questionsWord } from '@/lib/quizSetup'
 import type { Question } from '@/lib/parser'
 
-// Practice's home (docs/redesign-spec.md §7a.1, canvas `Practice`): the exam
-// in focus, a search row, the reader's own quiz as an outlined card, then rows
-// for a Practice Exam, the exam's past papers and the flashcards. What the
+// The Quiz screen (`/practice/quiz`, docs/redesign-spec.md §7a.1; roadmap X12),
+// the Quiz card of Practice's home (pages/PracticeHome.tsx): the exam in focus,
+// a search row, the reader's own quiz as an outlined card, then rows for a
+// Practice Exam and the exam's past papers. What the
 // builder decides (the pools, the draw's size, each launch's address) is
 // lib/quizBuilder.ts; what the card and rows say is lib/practiceHome.ts and
 // lib/quizSetup.ts; this page holds the state that joins them.
@@ -137,7 +139,7 @@ export default function Landing() {
   const scope: ExamScope = examScopeFrom(searchParams) === 'all' || visiting ? 'all' : 'yours'
   const changeScope = (next: ExamScope) => {
     if (next === scope && !(next === 'all' && visiting)) return
-    navigate(next === 'all' ? '/?exams=all' : '/')
+    navigate(next === 'all' ? `${QUIZ_SCREEN}?exams=all` : QUIZ_SCREEN)
   }
   const scopeSwitch = <ExamScopeSwitch value={scope} onChange={changeScope} className="mt-4" />
 
@@ -359,7 +361,7 @@ export default function Landing() {
   const currentExam = quizExamFor(topic)
   const examLabel = currentExam?.label ?? topic
   // The entry's name, for the way back from what it opens.
-  usePageLabel(topic ? 'Practice' : undefined)
+  usePageLabel(topic ? 'Quiz' : undefined)
 
   // The real paper's pace, said beside the Timed switch.
   const topicPace = paceForExam(topic)
@@ -468,7 +470,6 @@ export default function Landing() {
     () => (topic ? filterQuestions(allQuestions, { exam: topic, includeOffSyllabus: true }) : []),
     [allQuestions, topic],
   )
-  const flashcardCount = useFlashcards(state => state.cards.length)
   const status = examStatus(currentExam?.progressKey, currentExam?.examId)
 
   if (hasTopic && initialMode === 'mock-exam' && !searchParams.get('autostart') && pastExamRows.length > 0) {
@@ -491,7 +492,8 @@ export default function Landing() {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-all-exams">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          <PlaceTopRow examKey={null} testId="practice-exam" />
+          <PracticeHeader title="Quiz" />
+          <PlaceTopRow examKey={null} testId="practice-exam" profile={false} className="mt-3" />
           {scopeSwitch}
           <div className="mt-6">
             <Suspense fallback={null}>
@@ -515,7 +517,10 @@ export default function Landing() {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-empty">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
+          <PracticeHeader title="Quiz" />
           <PlaceTopRow
+            profile={false}
+            className="mt-3"
             examKey={focusWithoutBank ? wikiExamIdToProgressKey(focusWithoutBank.examId) : null}
             label={focusWithoutBank?.examLabel}
             testId="practice-exam"
@@ -553,16 +558,10 @@ export default function Landing() {
     <>
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          {/* The exam showing, the bank's info and, on a phone, the profile
-              button. The exam stays on a wide screen too: it is this page's
-              title, and on a visit it isn't the exam the rail names. */}
-          <PlaceTopRow
-            examKey={currentExam?.progressKey ?? ''}
-            label={examLabel}
-            visiting={visitingPageId}
-            testId="practice-exam"
-            desk
-          >
+          {/* The way back to Practice and the bank's info, then the exam
+              showing. The exam stays on a wide screen too: on a visit it isn't
+              the exam the rail names. */}
+          <PracticeHeader title="Quiz">
             {currentExam && (
               <QuizExamInfoButton
                 exam={currentExam.value}
@@ -572,7 +571,16 @@ export default function Landing() {
                 questions={examBank}
               />
             )}
-          </PlaceTopRow>
+          </PracticeHeader>
+          <PlaceTopRow
+            examKey={currentExam?.progressKey ?? ''}
+            label={examLabel}
+            visiting={visitingPageId}
+            testId="practice-exam"
+            profile={false}
+            className="mt-3"
+            desk
+          />
           {scopeSwitch}
 
           {status !== 'ready' && (
@@ -613,9 +621,6 @@ export default function Landing() {
                 <RowBody title={examSourceName} detail={sourceRowDetail} />
               </button>
             )}
-            <Link to="/flashcards" className={ROW}>
-              <RowBody title="Flashcards" detail={String(flashcardCount)} />
-            </Link>
           </div>
           {GAMES_ENABLED && <div className="-mx-2 mt-6"><QuizGamesPanel /></div>}
         </div>

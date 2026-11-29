@@ -2,9 +2,10 @@ import { test, expect, type Page } from './test'
 import { signIn } from './fixtures/signedIn'
 
 /**
- * Apply's home (docs/redesign-spec.md §7c.1): Projects, Tools and Workflows as
- * three cards, in that order, each tapped into, each with one count and what
- * the reader last touched. It is the fourth of the places.
+ * Apply's home (docs/redesign-spec.md §7c.1): Tools and Workflows as cards, in
+ * that order, each tapped into, each with one count and what the reader last
+ * touched. It is the fourth of the places. Projects is a card of Practice's
+ * home (roadmap X12), tested here too since a brief is where it started.
  */
 
 const BRIEF = 'Collision Claim Severity'
@@ -20,25 +21,20 @@ async function startAttempt(page: Page) {
 }
 
 test.describe('apply', () => {
-  test('opens from the places on three cards, in order, each tapped into', async ({ page }) => {
+  test('opens from the places on its cards, in order, each tapped into', async ({ page }) => {
     await page.goto('/dashboard')
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Apply' }).click()
     await expect(page).toHaveURL(/\/apply$/)
     await expect(page.getByRole('heading', { name: 'Apply', level: 1 })).toBeVisible()
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Tools', 'Workflows'])
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Tools', 'Workflows'])
 
-    // With no exam in focus and nothing started: the briefs, every tool, and no count of workflows.
-    await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')
+    // With no exam in focus and nothing started: every tool, and no count of workflows.
     await expect(page.getByTestId('apply-tools-count')).toHaveText(/^\d+ tools$/)
     await expect(page.getByTestId('apply-workflows-count')).toHaveCount(0)
-    await expect(page.getByTestId('apply-attempt')).toHaveCount(0)
     await expect(page.getByTestId('apply-recent-tool')).toHaveCount(0)
 
     await page.getByTestId('apply-tools-open').click()
     await expect(page).toHaveURL(/\/tools$/)
-    await page.goBack()
-    await page.getByTestId('apply-projects-open').click()
-    await expect(page).toHaveURL(/\/project$/)
     await page.goBack()
     await page.getByTestId('apply-workflows-open').click()
     await expect(page).toHaveURL(/\/workflows$/)
@@ -59,12 +55,24 @@ test.describe('apply', () => {
     await expect(page).toHaveURL(/\/tools\/bond-price$/)
   })
 
+})
+
+const PCPA = [{ exam_id: 'CAS-PCPA', status: 'in_progress', target_date: '2027-06-01' }]
+
+test.describe('projects, on Practice', () => {
+  test('is a card only when the exam in focus is sat as a project', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'P', status: 'in_progress', target_date: '2026-12-03' }] })
+    await page.goto('/')
+    await expect(page.getByTestId('practice-quiz')).toBeVisible()
+    await expect(page.getByTestId('practice-projects')).toHaveCount(0)
+  })
+
   test('shows the attempt in progress with its four steps, and opens its overview', async ({ page }) => {
-    await signIn(page, { pro: true })
+    await signIn(page, { pro: true, examProgress: PCPA })
     await startAttempt(page)
-    await page.goto('/apply')
-    await expect(page.getByTestId('apply-projects-count')).toHaveText('1 in progress')
-    const attempt = page.getByTestId('apply-attempt')
+    await page.goto('/')
+    await expect(page.getByTestId('practice-projects-count')).toHaveText('1 in progress')
+    const attempt = page.getByTestId('practice-attempt')
     await expect(attempt).toContainText(BRIEF)
     await expect(attempt.getByTestId('step-bar')).toHaveAttribute('aria-label', 'Step 1 of 4: Brief')
     await attempt.click()
@@ -72,10 +80,10 @@ test.describe('apply', () => {
   })
 
   test('keeps a reader without Pro to the briefs', async ({ page }) => {
-    await signIn(page)
-    await page.goto('/apply')
-    await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')
-    await page.getByTestId('apply-projects-open').click()
+    await signIn(page, { examProgress: PCPA })
+    await page.goto('/')
+    await expect(page.getByTestId('practice-projects-count')).toHaveText('3 briefs')
+    await page.getByTestId('practice-projects-open').click()
     await expect(page.getByTestId('briefs-catalogue')).toBeVisible()
   })
 })

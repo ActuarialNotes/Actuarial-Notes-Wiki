@@ -57,6 +57,7 @@ import {
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 import { focusFirst } from '@/lib/analyticsInsights'
+import { quizScreenPath } from '@/lib/practiceHome'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
 const SESSION_KEY = 'actuarial_today_session_v1'
@@ -360,7 +361,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     if (!examLabel) return
     storeSessionMistakes({ ids, plan: false, concepts, learn, count })
     setLaunching(true)
-    navigate(`/?topic=${encodeURIComponent(examLabel)}&mode=quiz&autostart=1`)
+    navigate(`${quizScreenPath(examLabel)}&mode=quiz&autostart=1`)
   }, [examLabel, navigate])
 
   const start = useCallback(() => {

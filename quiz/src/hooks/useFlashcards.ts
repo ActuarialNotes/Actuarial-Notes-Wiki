@@ -14,11 +14,10 @@ export interface FlashCard extends WikiEntryRef {
   // Completed cards stay in the deck (with a checkmark) until "Clear Completed"
   // sweeps them out of it.
   completedAt?: number
-  // The exam shelf the card was added from (its syllabus `examId`, e.g.
-  // "FM-2"), so the deck files it under that exam rather than under whichever
-  // other exam's syllabus also names the concept. Absent for a card added from
-  // a search, the Collected shelf or a quiz level-up — see deckExamLabels in
-  // lib/flashcardShelf.ts.
+  // The exam the card was added for (its syllabus `examId`, e.g. "FM-2"), when
+  // it was added for one. A card belongs to every exam whose syllabus names its
+  // concept, and to this one too, so a card the syllabus doesn't name still
+  // shows under the exam it was added for (lib/flashcardScope.ts).
   exam?: string
 }
 

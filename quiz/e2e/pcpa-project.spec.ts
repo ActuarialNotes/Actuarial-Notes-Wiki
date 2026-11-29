@@ -69,11 +69,11 @@ test.describe('pcpa project, without Pro', () => {
     await expect(page.getByTestId('brief-upgrade')).toHaveAttribute('href', '/upgrade?for=project')
   })
 
-  test('sends an attempt link back to the briefs, in Apply', async ({ page }) => {
+  test('sends an attempt link back to the briefs, in Practice', async ({ page }) => {
     await page.goto('/project/pcpa/p-unknown')
     await expect(page).toHaveURL(/\/project$/)
     const places = page.getByRole('navigation', { name: 'Places' })
-    await expect(places.getByRole('link', { name: 'Apply' })).toHaveAttribute('aria-current', 'page')
+    await expect(places.getByRole('link', { name: 'Practice' })).toHaveAttribute('aria-current', 'page')
   })
 
   test('is the same for a signed-in reader without Pro', async ({ page }) => {

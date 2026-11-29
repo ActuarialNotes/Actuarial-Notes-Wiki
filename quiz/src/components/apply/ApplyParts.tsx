@@ -1,8 +1,11 @@
-// The pieces Apply's screens share (docs/redesign-spec.md §7c): the four-step
-// bar of a project, and the labelled row that leads somewhere.
+// The pieces Apply's screens share (docs/redesign-spec.md §7c): the card a
+// place's home is made of, the four-step bar of a project, and the labelled
+// row that leads somewhere. Practice's home is drawn from the same cards.
 
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import type { LucideIcon } from 'lucide-react'
+import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { ATTEMPT_VIEW_LABEL } from '@/lib/attemptViews'
 import { stepSummary, type AttemptOverview, type OverviewStep } from '@/lib/attemptOverview'
 import { cn } from '@/lib/utils'
@@ -14,6 +17,43 @@ export function Chevron({ className }: { className?: string }) {
     </svg>
   )
 }
+
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
+
+/**
+ * One entry of a place's home (Apply, Practice): a heading that is tapped
+ * into, with a count, and under it what the reader last touched there.
+ */
+export function PlaceCard({
+  to,
+  icon: Icon,
+  title,
+  count,
+  testId,
+  children,
+}: {
+  to: string
+  icon: LucideIcon
+  title: string
+  count: string
+  testId: string
+  children?: ReactNode
+}) {
+  return (
+    <section className={cn(OUTLINE_CARD, 'transition-colors hover:border-foreground')} data-testid={testId}>
+      <Link to={to} className={cn('flex items-center gap-3.5 rounded-[22px] p-5', FOCUS)} data-testid={`${testId}-open`}>
+        <Icon className="h-[26px] w-[26px] shrink-0" strokeWidth={2} aria-hidden />
+        <h2 className="min-w-0 flex-1 truncate text-[22px] font-bold">{title}</h2>
+        {count && <span className="shrink-0 text-[15px]" data-testid={`${testId}-count`}>{count}</span>}
+        <Chevron />
+      </Link>
+      {children && <div className="mx-5 border-t border-border py-3.5">{children}</div>}
+    </section>
+  )
+}
+
+/** The focus ring a link inside a card wears. */
+export const CARD_LINK_FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
 const stepLabel = (step: OverviewStep) => ATTEMPT_VIEW_LABEL[step]
 

@@ -1,6 +1,5 @@
 import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { useSubscription } from '@/hooks/useSubscription'
+import { useSearchParams } from 'react-router-dom'
 import {
   ChevronLeft,
   ChevronRight,
@@ -9,26 +8,16 @@ import {
   Plus,
   Repeat,
   RotateCcw,
-  Search,
   X,
 } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
-import { CONCEPT_TILE_GRID, ConceptTile } from '@/components/ConceptTile'
-import type { DragEndEvent } from '@dnd-kit/core'
-import { arrayMove } from '@dnd-kit/sortable'
 import { useFlashcards, type FlashCard } from '@/hooks/useFlashcards'
-import { useCollectedCards } from '@/hooks/useCollectedCards'
-import { showAddedToDeck } from '@/hooks/useToast'
-import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
-import { useStudyPlan } from '@/hooks/useStudyPlan'
-import { useTodayCompletions } from '@/hooks/useTodayCompletions'
-import { useExamProgress } from '@/contexts/examProgress'
 import { fetchWikiFile } from '@/lib/github'
-import { entryRefToRepoPath, examDisplayName } from '@/lib/wikiRoutes'
+import { entryRefToRepoPath } from '@/lib/wikiRoutes'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
-import { latestMasteryStates, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
+import { latestMasteryStates, type MasteryState } from '@/lib/mastery'
 import {
   nextIncompleteIndex,
   resolveActiveIndex,
@@ -37,14 +26,24 @@ import {
   summarizeSession,
   type StudyRating,
 } from '@/lib/flashcardStudy'
-import { deckCountLabel, opensDeck, toggleBackPart, type CardBackPart } from '@/lib/flashcardDeck'
-import { buildCollectedList } from '@/lib/collectedList'
+import { deckCountLabel, opensDeck, saveLastCard, toggleBackPart, type CardBackPart } from '@/lib/flashcardDeck'
+import {
+  bySyllabus,
+  conceptExamIndex,
+  deckSections,
+  otherExamsLabel,
+  reorderDeck,
+  scopeCards,
+  yourExamsFor,
+  type ConceptExamIndex,
+  type DeckScope,
+  type DeckSection,
+} from '@/lib/flashcardScope'
+import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { ExamScopeSwitch } from '@/components/switcher/ExamScope'
+import { ExamLogo } from '@/components/ExamLogo'
+import { AddCardsSheet } from '@/components/flashcards/AddCardsSheet'
 import { wikiExamIdToProgressKey, type WikiExamSyllabus } from '@/lib/wikiParser'
-import { completedTodayConcepts, deckExamLabels, flashcardShelfExams } from '@/lib/flashcardShelf'
-import { resourceStripExams } from '@/lib/resourceFilters'
-import { defaultBody, loadBody, saveBody, type ExamBody } from '@/lib/bodyFilter'
-import { ExamStrip } from '@/components/ExamStrip'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Button } from '@/components/ui/button'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -68,7 +67,6 @@ import { useTheme } from '@/hooks/useTheme'
 import { themedFigureSrc } from '@/lib/figureTheme'
 import { useActionBarHeight } from '@/hooks/useActionBarHeight'
 import { cn } from '@/lib/utils'
-import { upgradePath } from '@/lib/upgradeBenefits'
 
 // How the deck is ordered: by exam and syllabus, as the reader dragged it, or shuffled.
 type GroupBy = 'exam' | 'custom' | 'shuffle'
@@ -101,548 +99,7 @@ function extractFirstParagraph(markdown: string): string {
   return splitDefinition(markdown).paragraph
 }
 
-// ─── The add-flashcards shelves ──────────────────────────────────────────────
-
-// The pack shelf's "Collected" pill, selected alongside the exam ids in the
-// same strip.
-const COLLECTED_FILTER_ID = '__collected__'
-
-// The card shelf, rendered inside the add-flashcards sheet (it used to be its
-// own gallery tab). The exams are pill filters at the top (same strip as the
-// Dashboard's exam header) rather than stacked headings: picking one lays the
-// exam's concepts out as individual tiles under their learning objectives (see
-// ExamCardShelf), and the trailing "Collected" pill swaps in the same tiles for
-// what the learner has already unlocked — the fastest route from "I've
-// collected these" to "put them in my deck". Today's study plan and what was
-// completed today are the first sections of the selected exam's shelf (see
-// ExamCardShelf).
-function PacksContent({ onCardsAdded }: { onCardsAdded?: () => void } = {}) {
-  const { syllabi, loading: syllabiLoading } = useWikiSyllabus()
-  const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
-  const { progress: examProgress, examVariants, selectedTrack } = useExamProgress()
-  const collectedCards = useCollectedCards(s => s.cards)
-
-  const collectedSet = useMemo(
-    () => new Set(collectedCards.map(c => c.name.toLowerCase())),
-    [collectedCards],
-  )
-  const isCollected = useCallback(
-    (name: string) => collectedSet.has(name.toLowerCase()),
-    [collectedSet],
-  )
-
-  // concept name → mastery state (same best-record + decay logic as the main
-  // deck view) so every tile can carry its mastery stripe.
-  const packMasteryMap = useMemo(() => latestMasteryStates(masteryRecords, new Date()), [masteryRecords])
-  const masteryOf = useCallback(
-    (name: string) => packMasteryMap.get(name.toLowerCase()) ?? 'new',
-    [packMasteryMap],
-  )
-
-  // Every exam with material to study, the ones in progress first — see
-  // lib/flashcardShelf.ts. Each carries the whole-exam concept list plus its
-  // learning-objective packs.
-  const examGroups = useMemo(() => {
-    const source = flashcardShelfExams(syllabi, examProgress, examVariants)
-    return source.map(syllabus => ({
-      examId: syllabus.examId,
-      examLabel: syllabus.examLabel,
-      syllabus,
-      studying: examProgress[wikiExamIdToProgressKey(syllabus.examId)] === 'in_progress',
-      allConcepts: syllabus.topics.flatMap(t => t.concepts.map(c => c.name)),
-      learningObjectives: syllabus.topics
-        .filter(t => t.concepts.length > 0)
-        .map(t => ({ name: t.name, concepts: t.concepts.map(c => c.name) })),
-    }))
-  }, [syllabi, examProgress, examVariants])
-
-  // The "Collected" filter's shelf: only what the learner has unlocked, newest
-  // first, as individual cards rather than packs.
-  const collectedConcepts = useMemo(
-    () => buildCollectedList(syllabi, collectedCards),
-    [syllabi, collectedCards],
-  )
-  const hasCollected = collectedConcepts.length > 0
-
-  // The exams as the Study Guides tab shows them: the SOA/CAS picker (the same
-  // stored choice, lib/bodyFilter.ts) over that body's ladder of exam logos.
-  const strips = useMemo(() => {
-    // A strip exam is labelled by its page's display name; key it back to the shelf's id.
-    const idByLabel = new Map<string, string>()
-    const names = examGroups.map(g => {
-      const name = g.syllabus.fileName ?? g.examLabel
-      idByLabel.set(examDisplayName(name), g.examId)
-      return name
-    })
-    const strip = (body: ExamBody) => resourceStripExams(names, body).flatMap(e => {
-      const examId = idByLabel.get(e.label)
-      return examId ? [{ examId, label: e.label, key: e.key }] : []
-    })
-    return { SOA: strip('SOA'), CAS: strip('CAS') }
-  }, [examGroups])
-  const studyingIds = useMemo(
-    () => new Set(examGroups.filter(g => g.studying).map(g => g.examId)),
-    [examGroups],
-  )
-
-  // Which filter's packs are on screen. Kept as an id (not an index) so it
-  // survives the groups being rebuilt. With no choice (or one that has gone),
-  // the shelf opens on the first exam being studied in the picked body's
-  // ladder, else that ladder's first exam.
-  const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [bodyOverride, setBodyOverride] = useState<ExamBody | null>(loadBody)
-  const pickedBody = bodyOverride ?? defaultBody(selectedTrack)
-  const selectedBody = (['SOA', 'CAS'] as const).find(b => strips[b].some(e => e.examId === selectedId))
-  const body: ExamBody = selectedBody && !strips[pickedBody].some(e => e.examId === selectedId) ? selectedBody : pickedBody
-  const strip = strips[body]
-  const activeId =
-    (selectedId === COLLECTED_FILTER_ID && hasCollected ? COLLECTED_FILTER_ID : null)
-    ?? strip.find(e => e.examId === selectedId)?.examId
-    ?? strip.find(e => studyingIds.has(e.examId))?.examId
-    ?? strip[0]?.examId
-    ?? (hasCollected ? COLLECTED_FILTER_ID : null)
-  const showCollected = activeId === COLLECTED_FILTER_ID
-  const activeGroup = showCollected ? null : examGroups.find(g => g.examId === activeId) ?? null
-
-  function chooseBody(next: ExamBody) {
-    saveBody(next)
-    setBodyOverride(next)
-    if (selectedId !== COLLECTED_FILTER_ID) setSelectedId(null)
-  }
-
-  const isLoading = masteryLoading || syllabiLoading
-  const hasContent = examGroups.length > 0 || hasCollected
-
-  return (
-    <div className="space-y-4">
-      {/* Exam filter — the Study Guides tab's: the SOA/CAS picker and the
-          body's ladder of exam logos, so an exam is picked the same way here.
-          "Collected" is cross-exam, so it sits beside the picker rather than in
-          the ladder. Sticky to the top of the sheet's scroll area; the negative
-          margins let the background span the container's padding. */}
-      {(examGroups.length > 0 || hasCollected) && (
-        <div className="sticky top-0 z-10 -mx-4 sm:-mx-6 -mt-4 space-y-3 px-4 sm:px-6 pt-4 pb-1.5 bg-background/95 backdrop-blur-sm">
-          <div className="flex items-center gap-2">
-            <div className="min-w-0 flex-1">
-              {hasCollected && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(showCollected ? null : COLLECTED_FILTER_ID)}
-                  aria-pressed={showCollected}
-                  className={`h-10 px-4 rounded-full text-base font-semibold transition-colors inline-flex items-center gap-1.5 ${
-                    showCollected
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  Collected
-                  <span className={`text-xs tabular-nums ${showCollected ? 'opacity-80' : 'opacity-70'}`}>
-                    {collectedConcepts.length}
-                  </span>
-                </button>
-              )}
-            </div>
-            <SegmentedControl
-              label="Examining body"
-              size="lg"
-              pill
-              value={body}
-              onChange={chooseBody}
-              options={[
-                { value: 'SOA', label: 'SOA' },
-                { value: 'CAS', label: 'CAS' },
-              ]}
-              className="shrink-0"
-            />
-          </div>
-          {strip.length > 0 && (
-            <ExamStrip
-              exams={strip.map(e => ({ value: e.examId, name: e.label, logoKey: e.key }))}
-              value={showCollected ? null : activeId}
-              studying={studyingIds}
-              showAll={false}
-              onChange={id => { if (id) setSelectedId(id) }}
-              className="sm:-mx-6 sm:px-6"
-            />
-          )}
-        </div>
-      )}
-
-      {/* The selected exam — its concepts as cards, under their learning
-          objectives. */}
-      {activeGroup && (
-        <ExamCardShelf
-          group={activeGroup}
-          masteryOf={masteryOf}
-          isCollected={isCollected}
-          masteryRecords={masteryRecords}
-          masteryLoading={masteryLoading}
-          onCardsAdded={onCardsAdded}
-        />
-      )}
-
-      {/* The Collected filter — the same tiles, filtered to what the learner
-          has already unlocked. */}
-      {showCollected && (
-        <div className="space-y-3">
-          <ShelfSummary
-            concepts={collectedConcepts}
-            isCollected={isCollected}
-            onCardsAdded={onCardsAdded}
-          />
-          <ConceptCardGrid
-            concepts={collectedConcepts}
-            masteryOf={masteryOf}
-            isCollected={isCollected}
-            onCardsAdded={onCardsAdded}
-          />
-        </div>
-      )}
-
-      {isLoading && !hasContent && (
-        <div className="flex items-center gap-2 text-xs text-muted-foreground py-2">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading cards…
-        </div>
-      )}
-      {!isLoading && !hasContent && (
-        <p className="text-sm text-muted-foreground py-6 text-center">
-          No cards available yet.
-        </p>
-      )}
-    </div>
-  )
-}
-
-// ─── Card shelves ────────────────────────────────────────────────────────────
-
-// The unit both shelves below are built from: one concept as a small static
-// tile (`components/ConceptTile.tsx`, which Quiz Battle's topic picker draws
-// too). Tapping one puts the card in the deck, tapping it again takes it back
-// out — the tile's green wash and tick say it's in. Its foil edge is its level
-// (`lib/flashcardFoil.ts`), the same ladder the deck gallery's cards wear.
-function ConceptCardGrid({
-  concepts,
-  masteryOf,
-  isCollected,
-  onCardsAdded,
-  exam,
-}: {
-  concepts: string[]
-  masteryOf: (name: string) => MasteryState
-  isCollected: (name: string) => boolean
-  onCardsAdded?: () => void
-  /** The exam shelf these tiles are on — the deck files the cards under it. */
-  exam?: string
-}) {
-  const { addCard, removeCard, hasCard } = useFlashcards()
-
-  function toggle(name: string) {
-    if (hasCard(name)) { removeCard(name); return }
-    playSound('addToDeck')
-    addCard({ kind: 'concept', name }, exam)
-    showAddedToDeck(1)
-    onCardsAdded?.()
-  }
-
-  return (
-    <div className={CONCEPT_TILE_GRID}>
-      {concepts.map(name => {
-        const added = hasCard(name)
-        const collected = isCollected(name)
-        return (
-          <ConceptTile
-            key={name}
-            name={name}
-            state={masteryOf(name)}
-            collected={collected}
-            selected={added}
-            data-sound="none"
-            onClick={() => toggle(name)}
-            aria-pressed={added}
-            title={`${name}${collected ? '' : ' (not collected yet)'}${added ? ', in your deck' : ''}`}
-            aria-label={added ? `Remove ${name} from your deck` : `Add ${name} to your deck`}
-          />
-        )
-      })}
-    </div>
-  )
-}
-
-// The line above a shelf: how much of it is collected and how much is already
-// in the deck, plus the bulk action the pack cards used to carry.
-function ShelfSummary({
-  concepts,
-  isCollected,
-  onCardsAdded,
-  exam,
-}: {
-  concepts: string[]
-  isCollected: (name: string) => boolean
-  onCardsAdded?: () => void
-  exam?: string
-}) {
-  const { addCard, hasCard } = useFlashcards()
-
-  const total = concepts.length
-  const collected = concepts.filter(n => isCollected(n)).length
-  const notAdded = concepts.filter(n => !hasCard(n))
-  const inDeck = total - notAdded.length
-
-  function addAll() {
-    for (const name of notAdded) addCard({ kind: 'concept', name }, exam)
-    if (notAdded.length > 0) { playSound('addToDeck'); showAddedToDeck(notAdded.length); onCardsAdded?.() }
-  }
-
-  return (
-    <div className="flex items-center justify-between gap-2">
-      <span className="text-xs text-muted-foreground tabular-nums">
-        <span className="font-medium text-foreground">{collected}</span>
-        {collected === total ? ' collected' : <> / {total} collected</>}
-        {inDeck > 0 && <> · <span className="font-medium text-foreground">{inDeck}</span> in deck</>}
-      </span>
-      {notAdded.length > 0 && (
-        <Button size="sm" data-sound="none" onClick={addAll}>
-          Add all {notAdded.length} to deck
-        </Button>
-      )}
-    </div>
-  )
-}
-
-// One labelled block of a shelf: the heading with its collected count, the "add
-// what's missing" action, and the grid of tiles under it. Both the syllabus'
-// learning objectives and today's study plan render through this, so the plan
-// reads as the exam's first section rather than a different kind of thing.
-function ShelfSection({
-  title,
-  concepts,
-  masteryOf,
-  isCollected,
-  onCardsAdded,
-  loading = false,
-  emptyHint,
-  className = '',
-  exam,
-}: {
-  title: string
-  concepts: string[]
-  masteryOf: (name: string) => MasteryState
-  isCollected: (name: string) => boolean
-  onCardsAdded?: () => void
-  /** Shows a spinner in place of the tiles (the study plan is still building). */
-  loading?: boolean
-  /** Stands in for the grid when the section has no concepts. */
-  emptyHint?: ReactNode
-  className?: string
-  /** The exam shelf this section is on — the deck files its cards under it. */
-  exam?: string
-}) {
-  const { addCard, hasCard } = useFlashcards()
-
-  const missing = concepts.filter(n => !hasCard(n))
-  const collected = concepts.filter(n => isCollected(n)).length
-  const showCounts = !loading && concepts.length > 0
-
-  function addMissing() {
-    for (const name of missing) addCard({ kind: 'concept', name }, exam)
-    if (missing.length > 0) { playSound('addToDeck'); showAddedToDeck(missing.length); onCardsAdded?.() }
-  }
-
-  return (
-    <section className={`space-y-2 ${className}`}>
-      <div className="flex items-end justify-between gap-2">
-        <div className="min-w-0">
-          <h3 className="text-sm font-semibold leading-tight">{title}</h3>
-          {showCounts && (
-            <span className="text-xs text-muted-foreground tabular-nums">
-              {collected} / {concepts.length} collected
-            </span>
-          )}
-        </div>
-        {showCounts && (missing.length > 0 ? (
-          <Button
-            variant="secondary"
-            size="sm"
-            data-sound="none"
-            onClick={addMissing}
-            className="shrink-0"
-          >
-            Add {missing.length}
-          </Button>
-        ) : (
-          <span className="shrink-0 text-xs text-muted-foreground">All in deck</span>
-        ))}
-      </div>
-      {loading ? (
-        <div className="flex items-center gap-2 text-xs text-muted-foreground py-1">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading…
-        </div>
-      ) : concepts.length === 0 ? (
-        emptyHint
-      ) : (
-        <ConceptCardGrid
-          concepts={concepts}
-          masteryOf={masteryOf}
-          isCollected={isCollected}
-          onCardsAdded={onCardsAdded}
-          exam={exam}
-        />
-      )}
-    </section>
-  )
-}
-
-// Today's study plan, as the first section of the selected exam's shelf: the
-// concepts the plan schedules for today, sitting above the syllabus' own
-// objectives so the deck the plan is asking for is the one that's easiest to
-// build. It used to be a card pinned to the top of the deck; it belongs here,
-// where cards are added. Follows the exam pill rather than the primary exam, so
-// it always describes the shelf below it.
-function TodayStudyPlanSection({
-  syllabus,
-  masteryRecords,
-  masteryLoading,
-  masteryOf,
-  isCollected,
-  onCardsAdded,
-}: {
-  syllabus: WikiExamSyllabus
-  masteryRecords: ConceptMasteryRecord[]
-  masteryLoading: boolean
-  masteryOf: (name: string) => MasteryState
-  isCollected: (name: string) => boolean
-  onCardsAdded?: () => void
-}) {
-  const { targetDates } = useExamProgress()
-  const targetDate = targetDates[wikiExamIdToProgressKey(syllabus.examId)] ?? null
-  const { plan, loading: planLoading } = useStudyPlan(syllabus, masteryRecords, targetDate, masteryLoading)
-  const { isPro } = useSubscription()
-
-  const concepts = useMemo(() => {
-    if (!plan) return []
-    return plan.status === 'review_mode' ? plan.reviewConcepts : plan.todaysConcepts
-  }, [plan])
-
-  return (
-    <ShelfSection
-      title="Today's Study Plan"
-      exam={syllabus.examId}
-      concepts={concepts}
-      loading={planLoading || masteryLoading}
-      masteryOf={masteryOf}
-      isCollected={isCollected}
-      onCardsAdded={onCardsAdded}
-      emptyHint={
-        <p className="text-xs text-muted-foreground py-1">
-          {!isPro ? (
-            <>
-              Today&apos;s Study Plan is part of{' '}
-              <Link to={upgradePath('plan')} className="text-primary hover:underline">Pro</Link>.
-            </>
-          ) : plan?.config?.targetReadyDate ? (
-            'Nothing scheduled for today.'
-          ) : (
-            <>
-              Set up your study plan on the{' '}
-              <Link to="/dashboard" className="text-primary hover:underline">Dashboard</Link>{' '}
-              to see today's concepts.
-            </>
-          )}
-        </p>
-      }
-    />
-  )
-}
-
-interface ExamShelfGroup {
-  examId: string
-  examLabel: string
-  syllabus: WikiExamSyllabus
-  /** In progress — the only exams a study plan is scheduling today. */
-  studying: boolean
-  allConcepts: string[]
-  learningObjectives: { name: string; concepts: string[] }[]
-}
-
-// An exam's shelf. The same tiles as the Collected shelf, grouped under today's
-// study plan (for an exam in progress — one being browsed has no plan to show),
-// then the exam's concepts completed today (its level-ups, the same ones the
-// Dashboard's Today card lists — shown whenever there are any, plan or no plan,
-// since a quiz can level up an exam that isn't being studied), and then the
-// exam's learning objectives — the syllabus structure the pack cards carried
-// survives the switch from packs to cards, and each section keeps its own "add
-// what's missing" action. A hairline closes off the day's sections from the
-// syllabus proper.
-function ExamCardShelf({
-  group,
-  masteryOf,
-  isCollected,
-  masteryRecords,
-  masteryLoading,
-  onCardsAdded,
-}: {
-  group: ExamShelfGroup
-  masteryOf: (name: string) => MasteryState
-  isCollected: (name: string) => boolean
-  masteryRecords: ConceptMasteryRecord[]
-  masteryLoading: boolean
-  onCardsAdded?: () => void
-}) {
-  const levelUps = useTodayCompletions(wikiExamIdToProgressKey(group.examId))
-  const completedToday = useMemo(
-    () => completedTodayConcepts(levelUps, group.allConcepts),
-    [levelUps, group.allConcepts],
-  )
-  const showToday = group.studying || completedToday.length > 0
-
-  return (
-    <div className="space-y-5">
-      <ShelfSummary concepts={group.allConcepts} isCollected={isCollected} onCardsAdded={onCardsAdded} exam={group.examId} />
-      {showToday && (
-        <div className="space-y-5 pb-5 border-b border-border">
-          {group.studying && (
-            <TodayStudyPlanSection
-              syllabus={group.syllabus}
-              masteryRecords={masteryRecords}
-              masteryLoading={masteryLoading}
-              masteryOf={masteryOf}
-              isCollected={isCollected}
-              onCardsAdded={onCardsAdded}
-            />
-          )}
-          {completedToday.length > 0 && (
-            <ShelfSection
-              title="Completed Today"
-              exam={group.examId}
-              concepts={completedToday}
-              masteryOf={masteryOf}
-              isCollected={isCollected}
-              onCardsAdded={onCardsAdded}
-            />
-          )}
-        </div>
-      )}
-      {group.learningObjectives.map(lo => (
-        <ShelfSection
-          key={lo.name}
-          title={lo.name}
-          exam={group.examId}
-          concepts={lo.concepts}
-          masteryOf={masteryOf}
-          isCollected={isCollected}
-          onCardsAdded={onCardsAdded}
-        />
-      ))}
-    </div>
-  )
-}
-
-// How long the add-flashcards sheet's slide-out runs before it unmounts —
-// keep in step with the `.add-flashcards-sheet[data-closing]` animation in
-// index.css.
-const SHEET_EXIT_MS = 200
-
-// How the "+" reaches the sheet. The sheet is owned by the page
+// How the "+" reaches the Add cards sheet (components/flashcards/AddCardsSheet.tsx). The sheet is owned by the page
 // (`AddFlashcardsSheetHost`, mounted by `Flashcards` at the bottom of this
 // file), not by the button that opens it: the button is in the deck's top row
 // (or the empty deck's middle), and that tree is torn down and rebuilt the
@@ -650,189 +107,19 @@ const SHEET_EXIT_MS = 200
 // adding your *first* card slammed the sheet shut mid-browse; hoisting it
 // above that switch keeps the sheet — and its search text, exam pill and
 // scroll position — exactly where it was.
-const AddFlashcardsSheetContext = createContext<{
-  openSheet: () => void
-  onCardsAdded: () => void
-}>({ openSheet: () => {}, onCardsAdded: () => {} })
+const AddFlashcardsSheetContext = createContext<{ openSheet: () => void }>({ openSheet: () => {} })
 
-// The "add flashcards" sheet — one full-screen view that covers both ways into
-// the deck: a free-form concept search pinned to the top, and, whenever the
-// search box is empty, every available pack below it (Packs used to be its own
-// gallery tab). Matches against every concept in the syllabi plus anything
-// collected.
-function AddFlashcardsSheet({
-  onClose,
-  onCardsAdded,
-  closing = false,
-}: {
-  onClose: () => void
-  onCardsAdded?: () => void
-  /** True while the slide-out is playing, just before the sheet unmounts. */
-  closing?: boolean
-}) {
-  const { syllabi } = useWikiSyllabus()
-  const collectedCards = useCollectedCards(s => s.cards)
-  const { addCard, hasCard } = useFlashcards()
-  const [query, setQuery] = useState('')
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  const allConcepts = useMemo(() => {
-    const set = new Set<string>()
-    for (const s of syllabi) for (const t of s.topics) for (const c of t.concepts) set.add(c.name)
-    for (const c of collectedCards) set.add(c.name)
-    return [...set].sort((a, b) => a.localeCompare(b))
-  }, [syllabi, collectedCards])
-
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return []
-    return allConcepts.filter(n => n.toLowerCase().includes(q)).slice(0, 24)
-  }, [query, allConcepts])
-
-  // Deliberately no autofocus: opening the sheet should show the packs, not
-  // shove a keyboard over them on mobile. The search box only takes focus when
-  // the user taps it.
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [onClose])
-
-  return (
-    <div
-      className="add-flashcards-sheet fixed inset-0 z-[64] flex flex-col bg-background"
-      data-closing={closing || undefined}
-    >
-      {/* Search header */}
-      <div className="shrink-0 border-b bg-background/95 backdrop-blur-md">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center gap-2 h-14">
-            {/* Tapping anywhere in the search area (icon included) is what opens
-                the keyboard — the sheet itself never steals focus. */}
-            <div
-              className="flex-1 min-w-0 flex items-center gap-2 self-stretch cursor-text"
-              onClick={() => inputRef.current?.focus()}
-            >
-              <Search className="h-4 w-4 text-muted-foreground shrink-0" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-                placeholder="Add a flashcard…"
-                className="flex-1 min-w-0 bg-transparent border-0 focus:outline-none text-[16px] sm:text-sm text-foreground placeholder:text-muted-foreground"
-                aria-label="Add a flashcard"
-                autoComplete="off"
-                spellCheck={false}
-              />
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close"
-              className="text-muted-foreground hover:text-foreground transition-colors shrink-0"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Search results while typing, the pack shelf otherwise */}
-      <div className="flex-1 overflow-y-auto overscroll-contain">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4">
-          {query.trim() ? (
-            <ul className="space-y-0.5">
-              {results.length === 0 ? (
-                <li className="text-xs text-muted-foreground px-2 py-2">No matches</li>
-              ) : results.map(name => {
-                const added = hasCard(name)
-                return (
-                  <li key={name}>
-                    <button
-                      type="button"
-                      data-sound="none"
-                      disabled={added}
-                      onClick={() => { playSound('addToDeck'); addCard({ kind: 'concept', name }); showAddedToDeck(1); onCardsAdded?.() }}
-                      className={`w-full flex items-center gap-2 rounded-md px-2 py-2 text-sm text-left transition-colors ${
-                        added ? 'text-muted-foreground cursor-default' : 'hover:bg-accent'
-                      }`}
-                    >
-                      {added
-                        ? <CheckMark className="h-3.5 w-3.5" />
-                        : <Plus className="h-3.5 w-3.5 shrink-0 text-primary" />}
-                      <span className="flex-1 min-w-0 truncate">{name}</span>
-                      {added && <span className="text-[10px] shrink-0">In deck</span>}
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-          ) : (
-            <PacksContent onCardsAdded={onCardsAdded} />
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// Holds the add-flashcards sheet for the whole page: the "+" opens it through
-// the context, and it stays mounted — with its search, exam pill and scroll
-// intact — until it is closed, however the deck below it changes shape.
-function AddFlashcardsSheetHost({
-  onCardsAdded,
-  children,
-}: {
-  onCardsAdded?: () => void
-  children: ReactNode
-}) {
+// Holds the Add cards sheet for the whole page: the "+" opens it through the
+// context, and it stays open — with its search and scroll intact — however
+// the deck below it changes shape.
+function AddFlashcardsSheetHost({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
-  // The sheet stays mounted for the length of its slide-out so closing it
-  // animates too; SHEET_EXIT_MS matches the `.add-flashcards-sheet` exit
-  // animation in index.css.
-  const [closing, setClosing] = useState(false)
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>()
-  const closingRef = useRef(false)
-
-  useEffect(() => () => clearTimeout(closeTimer.current), [])
-
-  const requestClose = useCallback(() => {
-    if (closingRef.current) return
-    closingRef.current = true
-    setClosing(true)
-    closeTimer.current = setTimeout(() => {
-      closingRef.current = false
-      setOpen(false)
-      setClosing(false)
-    }, SHEET_EXIT_MS)
-  }, [])
-
-  const openSheet = useCallback(() => {
-    clearTimeout(closeTimer.current)
-    closingRef.current = false
-    setClosing(false)
-    setOpen(true)
-  }, [])
-
-  const notifyCardsAdded = useCallback(() => { onCardsAdded?.() }, [onCardsAdded])
-  const ctx = useMemo(
-    () => ({ openSheet, onCardsAdded: notifyCardsAdded }),
-    [openSheet, notifyCardsAdded],
-  )
-
+  const openSheet = useCallback(() => setOpen(true), [])
+  const ctx = useMemo(() => ({ openSheet }), [openSheet])
   return (
     <AddFlashcardsSheetContext.Provider value={ctx}>
       {children}
-      {open && (
-        <AddFlashcardsSheet
-          onClose={requestClose}
-          onCardsAdded={onCardsAdded}
-          closing={closing}
-        />
-      )}
+      {open && <AddCardsSheet onClose={() => setOpen(false)} />}
     </AddFlashcardsSheetContext.Provider>
   )
 }
@@ -1240,6 +527,46 @@ export default function Flashcards() {
   )
 }
 
+/**
+ * Which exam the card on screen is from, above it: the exam in focus's logo
+ * and the learning objective it sits under, or with all exams, the reader's
+ * exams it is on (or, on none of them, the exam it is from in plain text).
+ */
+function CardContext({
+  card, viewScope, focusExamId, yourExams, index,
+}: {
+  card: FlashCard
+  viewScope: DeckScope
+  focusExamId: string | null
+  yourExams: readonly WikiExamSyllabus[]
+  index: ConceptExamIndex
+}) {
+  const places = index.get(card.name.toLowerCase()) ?? []
+  const focusPlace = focusExamId ? places.find(p => p.examId === focusExamId) : undefined
+  let body: ReactNode = null
+  if (viewScope === 'exam' && focusExamId) {
+    body = (
+      <>
+        <ExamLogo examKey={wikiExamIdToProgressKey(focusExamId)} size="xs" />
+        {focusPlace && <span className="min-w-0 truncate">{focusPlace.objective}</span>}
+      </>
+    )
+  } else {
+    const mine = yourExamsFor(card, yourExams, index)
+    body = mine.length > 0 ? (
+      <>
+        {mine.map(e => <ExamLogo key={e.examId} examKey={wikiExamIdToProgressKey(e.examId)} size="xs" />)}
+        <span className="min-w-0 truncate">{mine.map(e => e.examLabel).join(', ')}</span>
+      </>
+    ) : <span className="min-w-0 truncate">{otherExamsLabel(card, index)}</span>
+  }
+  return (
+    <div className="mb-3 flex min-h-5 items-center gap-2 text-[13px] font-semibold" data-testid="flashcard-exam">
+      {body}
+    </div>
+  )
+}
+
 // The most cards the bar draws as a segment each; past it, one plain bar.
 const MAX_CARD_SEGMENTS = 24
 
@@ -1254,9 +581,10 @@ function FlashcardsDeck() {
     toggleCompleted, clearCompleted, resetCompleted,
   } = useFlashcards()
   const { openSheet } = useContext(AddFlashcardsSheetContext)
-  const { syllabi } = useWikiSyllabus()
-  const { progress: examProgress, examVariants } = useExamProgress()
+  const { syllabi, exams: yourExams, active: focusExam } = useExamInFocus()
   const { records: masteryRecords } = useConceptMastery()
+  // The exam in focus, or every card (docs/redesign-spec.md §7a.3).
+  const [scope, setScope] = useState<DeckScope>('exam')
   const popupOpen = useConceptPopup(s => s.open)
   const popupCurrentName = useConceptPopup(s => s.open ? (s.list[s.index]?.name ?? null) : null)
   const [searchParams, setSearchParams] = useSearchParams()
@@ -1398,33 +726,6 @@ function FlashcardsDeck() {
     return () => clearTimeout(clearId)
   }, [popupCurrentName, setActiveIndex])
 
-  // concept name → exam label: the exam a card was added from, else the first
-  // syllabus listing it — the exams on the add-sheet's shelf (being studied
-  // first, then up the ladder) ahead of the rest. See deckExamLabels.
-  const conceptToExam = useMemo(() => {
-    const shelf = flashcardShelfExams(syllabi, examProgress, examVariants)
-    const onShelf = new Set(shelf)
-    return deckExamLabels(cards, [...shelf, ...syllabi.filter(s => !onShelf.has(s))])
-  }, [cards, syllabi, examProgress, examVariants])
-
-  // exam label → concept name → syllabus position { topicIndex, conceptIndex },
-  // for ordering a card within the exam it is filed under.
-  const conceptSyllabusPosition = useMemo(() => {
-    const byExam = new Map<string, Map<string, { topicIndex: number; conceptIndex: number }>>()
-    for (const s of syllabi) {
-      if (byExam.has(s.examLabel)) continue
-      const map = new Map<string, { topicIndex: number; conceptIndex: number }>()
-      s.topics.forEach((topic, topicIndex) => {
-        topic.concepts.forEach((c, conceptIndex) => {
-          const key = c.name.toLowerCase()
-          if (!map.has(key)) map.set(key, { topicIndex, conceptIndex })
-        })
-      })
-      byExam.set(s.examLabel, map)
-    }
-    return byExam
-  }, [syllabi])
-
   // concept name → best mastery state
   const conceptMasteryMap = useMemo(() => latestMasteryStates(masteryRecords, new Date()), [masteryRecords])
 
@@ -1435,8 +736,9 @@ function FlashcardsDeck() {
     if (missing.length > 0) setCustomOrder([...customOrder, ...missing])
   }, [cards, customOrder, setCustomOrder])
 
-  // Ordered flat list
-  const orderedCards = useMemo((): FlashCard[] => {
+  // The whole deck, in the order chosen: the reader's, a shuffle, or as
+  // added (the syllabus order is laid over it below, per heading).
+  const deckOrder = useMemo((): FlashCard[] => {
     if (groupBy === 'shuffle' || groupBy === 'custom') {
       const order = groupBy === 'shuffle' ? shuffleOrder : customOrder
       const nameToCard = new Map(cards.map(c => [c.name.toLowerCase(), c]))
@@ -1450,23 +752,39 @@ function FlashcardsDeck() {
       }
       return ordered
     }
-    // 'exam': sort by exam label (Other last), then by syllabus order within group
-    return [...cards].sort((a, b) => {
-      const ea = conceptToExam.get(a.name.toLowerCase()) ?? 'Other'
-      const eb = conceptToExam.get(b.name.toLowerCase()) ?? 'Other'
-      if (ea === 'Other' && eb !== 'Other') return 1
-      if (ea !== 'Other' && eb === 'Other') return -1
-      if (ea !== eb) return ea.localeCompare(eb)
-      const positions = conceptSyllabusPosition.get(ea)
-      const pa = positions?.get(a.name.toLowerCase())
-      const pb = positions?.get(b.name.toLowerCase())
-      if (pa && pb) {
-        if (pa.topicIndex !== pb.topicIndex) return pa.topicIndex - pb.topicIndex
-        return pa.conceptIndex - pb.conceptIndex
+    return [...cards]
+  }, [cards, customOrder, groupBy, shuffleOrder])
+
+  // The deck in view (lib/flashcardScope.ts): the exam in focus's cards under
+  // its learning objectives, or every card under the reader's exams and then
+  // Not on your exams. A reader with no exam in focus sees the whole deck.
+  const focusExamId = focusExam?.examId ?? null
+  const viewScope: DeckScope = focusExamId ? scope : 'all'
+  const examIndex = useMemo(() => conceptExamIndex(syllabi), [syllabi])
+  const sections = useMemo((): DeckSection<FlashCard>[] => {
+    const inView = scopeCards(deckOrder, viewScope, focusExamId, examIndex)
+    if (groupBy !== 'exam') {
+      return inView.length > 0 ? [{ id: 'order', title: groupBy === 'shuffle' ? 'Shuffled' : 'Your order', cards: inView }] : []
+    }
+    const ordered = viewScope === 'exam' && focusExamId ? bySyllabus(inView, focusExamId, examIndex) : inView
+    return deckSections(ordered, { scope: viewScope, examId: focusExamId, yourExams, index: examIndex })
+      .map(section => (section.examId ? { ...section, cards: bySyllabus(section.cards, section.examId, examIndex) } : section))
+  }, [deckOrder, viewScope, focusExamId, examIndex, groupBy, yourExams])
+
+  // The order the cards are studied in: down the headings, each card once.
+  const orderedCards = useMemo((): FlashCard[] => {
+    const seen = new Set<string>()
+    const out: FlashCard[] = []
+    for (const section of sections) {
+      for (const card of section.cards) {
+        const key = card.name.toLowerCase()
+        if (seen.has(key)) continue
+        seen.add(key)
+        out.push(card)
       }
-      return a.name.localeCompare(b.name)
-    })
-  }, [cards, customOrder, groupBy, conceptToExam, conceptSyllabusPosition, shuffleOrder])
+    }
+    return out
+  }, [sections])
 
   orderedCardsRef.current = orderedCards
 
@@ -1486,6 +804,11 @@ function FlashcardsDeck() {
   const activeCardName = activeCard?.name
   useEffect(() => {
     focusScrollRef.current?.scrollTo({ top: 0 })
+  }, [activeCardName])
+
+  // Practice's Flashcards card offers to continue where the reader left off.
+  useEffect(() => {
+    if (activeCardName) saveLastCard(activeCardName)
   }, [activeCardName])
 
   const completedCount = useMemo(() => cards.filter(c => c.completedAt).length, [cards])
@@ -1584,17 +907,20 @@ function FlashcardsDeck() {
     }, { replace: true })
   }, [viewParam, cards.length, setSearchParams])
 
-  function handleDragEnd(event: DragEndEvent) {
-    const { active, over } = event
-    if (!over || active.id === over.id) return
-    const oldIdx = orderedCards.findIndex(c => c.name === active.id)
-    const newIdx = orderedCards.findIndex(c => c.name === over.id)
-    if (oldIdx === -1 || newIdx === -1) return
-    const reordered = arrayMove(orderedCards, oldIdx, newIdx)
-    setCustomOrder(reordered.map(c => c.name))
+  // A card dragged onto another's place in the Deck popup: the cards in view
+  // take the new order, the rest keep theirs, and the deck is in the
+  // reader's order from then on. The active card is tracked by name, so it
+  // follows itself into its new slot.
+  function handleReorder(name: string, onto: string) {
+    setCustomOrder(reorderDeck(deckOrder.map(c => c.name), orderedCards.map(c => c.name), name, onto))
     setGroupBy('custom')
-    // No index fix-up needed: the active card is tracked by name, so it follows
-    // itself into its new slot.
+  }
+
+  // Take out every card in view: the exam's, or the whole deck.
+  function removeInView() {
+    if (viewScope === 'all') clearCards()
+    else for (const card of orderedCards) removeCard(card.name)
+    setDeckOpen(false)
   }
 
   // Go to a card by name — how the Deck popup reaches one. The deck is
@@ -1614,15 +940,35 @@ function FlashcardsDeck() {
   const footerRef = useRef<HTMLDivElement>(null)
   useActionBarHeight(footerRef, cards.length > 0)
 
-  // No cards yet: the same top row, one sentence and the way to add some.
+  // The exam in focus or every card, under the top row and in the Deck popup.
+  const scopeSwitch = focusExam && cards.length > 0 ? (
+    <ExamScopeSwitch
+      value={viewScope === 'exam' ? 'yours' : 'all'}
+      onChange={next => { setScope(next === 'yours' ? 'exam' : 'all'); resetActiveIndex() }}
+      yoursLabel={(
+        <>
+          <ExamLogo examKey={wikiExamIdToProgressKey(focusExam.examId)} size="xs" />
+          <span className="truncate">{focusExam.examLabel} · {scopeCards(cards, 'exam', focusExam.examId, examIndex).length}</span>
+        </>
+      )}
+      allLabel={`All exams · ${cards.length}`}
+      className="mt-4"
+    />
+  ) : null
+
+  // No cards yet (or none for the exam in focus): the same top row, one
+  // sentence and the way to add some.
   if (cards.length === 0 || !activeCard) {
     return (
       <>
         <div className={cn(GROUND, 'min-h-dvh')}>
           <div className="mx-auto w-full max-w-xl px-5 pb-16 pt-3">
             <PracticeHeader title="Flashcards" />
+            {scopeSwitch}
             <div className="flex flex-col items-center gap-6 pt-24 text-center">
-              <p className="text-[17px]">Your deck is empty.</p>
+              <p className="text-[17px]">
+                {cards.length === 0 || !focusExam ? 'Your deck is empty.' : `No ${focusExam.examLabel} cards in your deck yet.`}
+              </p>
               <Button size="main" data-tour="add-flashcards-btn" onClick={openSheet}>
                 <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
                 Add cards
@@ -1729,6 +1075,7 @@ function FlashcardsDeck() {
               </button>
             </div>
           </PracticeHeader>
+          {scopeSwitch}
           <NavProgressBar
             className="mt-[18px]"
             current={activeIndex + 1}
@@ -1779,6 +1126,7 @@ function FlashcardsDeck() {
           style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
           onClick={focusMode ? closeFocusFromBackdrop : undefined}
         >
+          <CardContext card={activeCard} viewScope={viewScope} focusExamId={focusExamId} yourExams={yourExams} index={examIndex} />
           <FlashcardStudyArea
             ref={studyAreaRef}
             cards={orderedCards}
@@ -1868,15 +1216,19 @@ function FlashcardsDeck() {
 
       {deckOpen && (
         <DeckPopup
-          cards={orderedCards}
+          sections={sections}
+          total={orderedCards.length}
+          scopeSwitch={scopeSwitch}
+          noteFor={card => otherExamsLabel(card, examIndex) || undefined}
           activeName={activeCard.name}
           levels={conceptMasteryMap}
           clearingNames={clearingNames}
           onSelect={goToCardByName}
           onRemove={removeCard}
-          onDragEnd={handleDragEnd}
+          onReorder={handleReorder}
           onClearCompleted={handleClearCompleted}
-          onRemoveAll={() => { clearCards(); setDeckOpen(false) }}
+          onRemoveAll={removeInView}
+          onAdd={() => { setDeckOpen(false); openSheet() }}
           onClose={() => setDeckOpen(false)}
         />
       )}

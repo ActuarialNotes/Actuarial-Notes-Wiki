@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  foldPapers, papersCountDetail, practiceExamDetail, practiceTopic, rowDuration, settingPills,
+  dayWord, foldPapers, papersCountDetail, quizCardCount, practiceExamDetail, practiceTopic, QUIZ_SCREEN, quizScreenPath, quizScreenRedirect, rowDuration, settingPills,
   toggleTopic, toggleTopicConcept, topicQuestionCounts, topicTick,
 } from './practiceHome'
 import type { PastExamRow } from './pastExams'
@@ -122,5 +122,36 @@ describe('foldPapers', () => {
   it('counts the papers added, or all of them when none is', () => {
     expect(papersCountDetail([row(2019, 'Fall'), row(2019, 'Spring', false)])).toBe('1 paper')
     expect(papersCountDetail([row(2019, 'Fall', false), row(2019, 'Spring', false)])).toBe('2 papers')
+  })
+})
+
+describe('the Quiz screen', () => {
+  it('opens on one exam or the exam in focus', () => {
+    expect(quizScreenPath('Exam MAS-I')).toBe('/practice/quiz?topic=Exam%20MAS-I')
+    expect(quizScreenPath(null)).toBe(QUIZ_SCREEN)
+  })
+
+  it('takes over the old addresses of Practice’s home', () => {
+    expect(quizScreenRedirect('?topic=Exam+P&mode=quiz&autostart=1')).toBe('/practice/quiz?topic=Exam+P&mode=quiz&autostart=1')
+    expect(quizScreenRedirect('?exams=all')).toBe('/practice/quiz?exams=all')
+    expect(quizScreenRedirect('?concept=Bayes+Theorem')).toBe('/practice/quiz?concept=Bayes+Theorem')
+    expect(quizScreenRedirect('')).toBeNull()
+    expect(quizScreenRedirect('?utm_source=daily-plan-email')).toBeNull()
+  })
+})
+
+describe('the home’s cards', () => {
+  const now = new Date(2026, 10, 29, 9)
+  it('says when the last quiz was', () => {
+    expect(dayWord(new Date(2026, 10, 29, 8).toISOString(), now)).toBe('Today')
+    expect(dayWord(new Date(2026, 10, 28, 23).toISOString(), now)).toBe('Yesterday')
+    expect(dayWord(new Date(2026, 10, 20, 12).toISOString(), now)).toBe('Nov 20')
+    expect(dayWord('nonsense', now)).toBe('')
+  })
+
+  it('counts the bank', () => {
+    expect(quizCardCount(274)).toBe('274 questions')
+    expect(quizCardCount(1)).toBe('1 question')
+    expect(quizCardCount(0)).toBe('No questions yet')
   })
 })

@@ -418,11 +418,13 @@ The page opens on the exam in focus; there is no exam list.
 Today's Study Plan is not on this page; the day's session is on Today. Games stay hidden
 (`GAMES_ENABLED`).
 
-> **Decided 2026-11-29, not built (roadmap X12).** Practice will open on three options,
-> **Quiz**, **Flashcards** and **Projects**, under the search row. Quiz holds what this home
-> holds today (the quiz card, Practice Exam, Past papers). Projects moves here from Apply
-> (§7c.1): a project is practice for an exam. Until it is built, the list above is what the
-> code does.
+> **Built 2026-11-29 (roadmap X12).** Practice opens on three cards in Apply's shape,
+> **Quiz**, **Flashcards** and **Projects**, under the search row (`pages/PracticeHome.tsx`).
+> Quiz says the bank's size and the last quiz on it, and opens the **Quiz screen**
+> (`/practice/quiz`), which holds the list above (the quiz card, Practice Exam, Past papers),
+> with a back arrow to Practice. Flashcards says how many cards the exam in focus has, as level
+> squares, and where the reader left off. Projects moved here from Apply (§7c.1): a project is
+> practice for an exam. It is drawn only when the exam in focus is sat as a project.
 
 ### 7a.2 The setup sheet
 
@@ -439,7 +441,21 @@ Show answers after each question, Tap concepts to read them); and its own filled
   the PDF buttons belong on the screen a paper opens to, which is not drawn.
 - **Flashcards** (`Flashcards`): one card at a time, with the concept's name, its level
   square, the definition and formula, and a flip mark. The foot is the concept reader's:
-  Previous, **Practice this** (filled), Next. Managing the deck is not drawn.
+  Previous, **Practice this** (filled), Next.
+- **The deck follows the exam in focus** (built 2026-11-29 with roadmap X12, on a design canvas
+  revised with the maintainer). A card belongs to every exam whose syllabus names its concept;
+  what the reader is shown is cut down to the exams they have added. Under the top row a switch
+  shows the exam in focus's cards ("Exam FAM · 23") or all of them ("All exams · 77"), and the
+  card says which exam and objective it is from. The **Deck** popup groups the cards under the
+  exam's learning objectives, or under each of the reader's exams and then **Not on your
+  exams** (each card naming its exam in plain text); a card on two of the reader's exams is
+  under both. The level square sits after the name, since an empty square before it read as a
+  checkbox. **Edit** turns the tiles into handles and crosses; the foot is **Add cards**.
+- **Add cards** is one search drawn like the deck: the same tiles (+ to add, a tick to take
+  out), the same switch. Before anything is typed, the exam in focus offers *In today's
+  session*, *Levelled up, not in your deck* and its learning objectives, each folding open to
+  its concepts with *Add all*. Typed, each result names the reader's exams it is on, the exam in
+  focus first, then *Not on your exams*.
 
 ### 7a.4 Search
 
@@ -519,12 +535,13 @@ Three entries, in this order, each a card that is tapped into (R19):
 3. **Workflows**: how many are saved, and the most recent. Shown only to accounts that can
    use Workflows (`lib/workflowsAccess.ts`).
 
-> **Decided 2026-11-29, not built (roadmap X12, A15).** Apply becomes the place for work, with
-> three cards in this order: **Workflows**, **Tools**, **Data Sources**. Projects moves to
-> Practice (§7a.1), and Data Sources moves up from the row at the foot of Tools (§7c.2). The
-> Workflows card is drawn for every reader: for one who can't use Workflows yet it carries the
-> dashed *In Development* tag and opens a page that says what is coming, with **Tell me when
-> it's ready**. Until it is built, the list above is what the code does.
+> **Decided 2026-11-29 (roadmap X12, A15); Projects moved to Practice the same day, the rest
+> not built.** Apply becomes the place for work, with three cards in this order:
+> **Workflows**, **Tools**, **Data Sources**. Projects is now a card of Practice's home
+> (§7a.1), and Data Sources moves up from the row at the foot of Tools (§7c.2). The Workflows
+> card is drawn for every reader: for one who can't use Workflows yet it carries the dashed *In
+> Development* tag and opens a page that says what is coming, with **Tell me when it's ready**.
+> Until that is built, Apply's home is Tools and Workflows.
 
 ### 7c.2 Tools
 

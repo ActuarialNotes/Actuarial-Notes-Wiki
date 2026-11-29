@@ -30,8 +30,8 @@ function isUnder(pathname: string, route: string): boolean {
   return pathname === route || pathname.startsWith(`${route}/`)
 }
 
-const PRACTICE_ROUTES = ['/papers', '/flashcards', '/search', '/quiz', '/review', '/games', '/battle', '/craft']
-const APPLY_ROUTES = ['/apply', '/project', '/tools', '/workflows', '/data-sources']
+const PRACTICE_ROUTES = ['/practice', '/project', '/papers', '/flashcards', '/search', '/quiz', '/review', '/games', '/battle', '/craft']
+const APPLY_ROUTES = ['/apply', '/tools', '/workflows', '/data-sources']
 
 /**
  * The place a path is in, or null for a page that belongs to none: You and
@@ -97,6 +97,7 @@ export function drawsOwnTopRow(pathname: string): boolean {
   if (pathname === '/' || pathname === '/dashboard') return true
   // Practice's own screens: a back arrow to Practice and a title.
   if (pathname === '/flashcards' || pathname === '/papers' || pathname === '/search') return true
+  if (isUnder(pathname, '/practice')) return true
   // A project attempt and a brief (their top bars). The list of projects is a plain page.
   if (pathname.startsWith('/project/')) return true
   // The Concept Craft board, and the topic links that open it.

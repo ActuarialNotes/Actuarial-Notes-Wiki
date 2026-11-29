@@ -8,6 +8,33 @@ import { difficultySummary, questionsWord } from './quizSetup'
 import { linkedConcept } from './quizBuilder'
 import type { PastExamRow } from './pastExams'
 
+// ── Where things are ─────────────────────────────────────────────────────────
+
+/**
+ * The Quiz screen: what Practice's home held until it opened on its three
+ * cards (roadmap X12) — the quiz card, Practice Exam and Past papers.
+ */
+export const QUIZ_SCREEN = '/practice/quiz'
+
+/** The Quiz screen on one exam's bank (`?topic=`), or on the exam in focus. */
+export function quizScreenPath(topic?: string | null): string {
+  return topic ? `${QUIZ_SCREEN}?topic=${encodeURIComponent(topic)}` : QUIZ_SCREEN
+}
+
+/** What an address on Practice's home asked of the quiz builder before the Quiz screen had its own. */
+const QUIZ_PARAMS = ['topic', 'autostart', 'concept', 'mode', 'exams']
+
+/**
+ * Where an old address of Practice's home goes now: `/?topic=…`, a
+ * dashboard autostart, a `?concept=` link and the exam list all open the Quiz
+ * screen with the same query. Null for the home itself.
+ */
+export function quizScreenRedirect(search: string): string | null {
+  const params = new URLSearchParams(search)
+  if (!QUIZ_PARAMS.some(name => params.has(name))) return null
+  return `${QUIZ_SCREEN}?${params.toString()}`
+}
+
 // ── The exam the page opens on ───────────────────────────────────────────────
 
 /** Where the exam a visitor last practised is kept (a reader's is Today's). */
@@ -227,4 +254,22 @@ export function papersCountDetail(rows: readonly PastExamRow[]): string {
   const added = rows.filter(r => r.available).length
   const n = added > 0 ? added : rows.length
   return `${n} ${n === 1 ? 'paper' : 'papers'}`
+}
+
+// ── The home's cards ─────────────────────────────────────────────────────────
+
+/** "Today", "Yesterday", or the date ("Nov 20"), for when something on a card last happened. */
+export function dayWord(iso: string, now: Date): string {
+  const then = new Date(iso)
+  if (Number.isNaN(then.getTime())) return ''
+  const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+  const days = Math.round((day(now) - day(then)) / 86_400_000)
+  if (days === 0) return 'Today'
+  if (days === 1) return 'Yesterday'
+  return then.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
+/** The Quiz card's count: "274 questions", or none to draw from. */
+export function quizCardCount(n: number): string {
+  return n > 0 ? `${n.toLocaleString('en-US')} ${questionsWord(n)}` : 'No questions yet'
 }

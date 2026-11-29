@@ -3,6 +3,7 @@ import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { BattleLogo } from '@/components/battle/BattleLogo'
 import { CraftLogo } from '@/components/craft/CraftLogo'
 import { backLabel, useBack } from '@/hooks/useBack'
+import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
 /**
  * Games (`/games`), the Quiz tab's games section: Quiz Battle and Concept
@@ -10,7 +11,7 @@ import { backLabel, useBack } from '@/hooks/useBack'
  * the exams are drawn in, one row per game.
  */
 export default function Games() {
-  const back = useBack({ to: '/', label: 'Quiz' })
+  const back = useBack({ to: QUIZ_SCREEN, label: 'Quiz' })
   const label = backLabel(back)
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-8 sm:px-6">

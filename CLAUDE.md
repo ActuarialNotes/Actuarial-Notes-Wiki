@@ -102,12 +102,14 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
 
 
 ### Inside `quiz/src/`
-- `pages/` — route-level views (Quiz, Review, Dashboard, `Landing.tsx` — Practice's home, `/` —
-  `PastPapers.tsx` — `/papers` — `Flashcards.tsx` — one card at a time under Practice, its deck
-  in `components/flashcards/DeckPopup.tsx` — `Search.tsx` — the one search — `You.tsx`, `League.tsx` and Settings — the profile, the league and Settings, `/you`, `/you/league`, `/settings`, lazy —
+- `pages/` — route-level views (Quiz, Review, Dashboard, `PracticeHome.tsx` — Practice's home, `/`:
+  Quiz, Flashcards and Projects as cards — `Landing.tsx` — the Quiz screen, `/practice/quiz` —
+  `PastPapers.tsx` — `/papers` — `Flashcards.tsx` — one card at a time under Practice, the exam
+  in focus's deck or all of it, its deck in `components/flashcards/DeckPopup.tsx` and adding in
+  `components/flashcards/AddCardsSheet.tsx` — `Search.tsx` — the one search — `You.tsx`, `League.tsx` and Settings — the profile, the league and Settings, `/you`, `/you/league`, `/settings`, lazy —
   `Store.tsx` — the Store, `/store`, lazy — `WorkflowBuilder.tsx` — Workflows: the library
   at `/workflows` and a board at `/workflows/:id`, lazy — `GemShop.tsx` — the gem cosmetics, `/store/gems` —
-  Upgrade, `Apply.tsx` — Apply's home, `/apply`, lazy: Projects, Tools and Workflows as three
+  Upgrade, `Apply.tsx` — Apply's home, `/apply`, lazy: Tools and Workflows as
   cards — wiki/*, `Battle.tsx` — Quiz Battle, `/battle`, lazy — `Craft.tsx` — Concept Craft,
   `/craft` (one board; `/craft/:topicId` adds that pack and redirects), lazy — `Project/` — the Projects tab and the PCPA project simulator, `DataSources/` — Data Sources, `/data-sources`: the catalogue of values, tables and documents, a publisher's page (the catalogue narrowed to it) and a table's page —
   and `Research/`, which is
@@ -163,8 +165,8 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   See `docs/style-guide.md` §7.2a.
   `components/ConceptTile.tsx` is **the** concept tile — a concept as a small static card, its
   foil edge its level (`lib/flashcardFoil.ts`), a padlock while uncollected, the green wash and
-  tick when picked. The add-flashcards picker, Quiz Battle's draw and Concept Craft's deck
-  all draw it (levels read through `latestMasteryStates` in `lib/mastery.ts` — for the latter
+  tick when picked. Quiz Battle's draw and Concept Craft's deck
+  draw it (levels read through `latestMasteryStates` in `lib/mastery.ts` — for the latter
   two via `hooks/useConceptLevels.ts`), so one concept is the same card in each. The craft deck
   passes `showLock={false}`: every card in hand can be played.
 - `lib/` — core logic, mostly pure/testable modules (this is where the interesting algorithms live)
@@ -495,9 +497,8 @@ before touching that area**:
   new tab, a search result, a shared link) no longer redirects into the exam page and ends the
   same way: back to where the reader came from, the level button, more, the article, **Next in
   <objective>** and the fixed **Practice**. **Phase I, Apply, is built** (§7c and §8): **Apply's home** is
-  `pages/Apply.tsx` at `/apply` (lazy), three outlined cards in this order, each heading tapped
-  into: **Projects** (the attempts in progress, or how many briefs there are, and the attempt
-  worked on last with its four-step bar), **Tools** (how many the exam in focus covers, or the
+  `pages/Apply.tsx` at `/apply` (lazy), outlined cards in this order, each heading tapped
+  into (Projects, its first card, moved to Practice's home with roadmap X12): **Tools** (how many the exam in focus covers, or the
   whole catalogue's count when it covers none, and the reader's recent tools as pills with the
   level square of each tool's concept) and **Workflows** (how many are saved and the latest;
   only for accounts that can use Workflows). What each card says is `lib/apply.ts`; a card never
@@ -533,12 +534,26 @@ before touching that area**:
   asked to sign in for the rest. It replaced the level badge's popup, the old sidebar's theme and
   sound buttons and its account menu; the ways in are the profile button on a phone and the foot
   of the rail on a wide screen. Below `lg` the three screens have no place bar and no top row but
-  their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again): Practice's home,
-  the setup popup, Past papers, Flashcards as a row and the one search; see `quizBuilder.ts`,
-  `pastExams.ts` and `oneSearch.ts` below. Flashcards (`pages/Flashcards.tsx`) is one card at a
-  time with Previous, **Practice** and Next at the foot; the deck (the grid, reorder, remove)
-  is the **Deck** popup, adding is **+**, and shuffle, the back's content and focus mode are in
-  **More**. `/papers`, `/flashcards` and `/search` are sheets over Practice (`deskPlace`), each
+  their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again), and reworked by roadmap X12 (2026-11-29):
+  **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus, the question search
+  and three cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
+  (the bank's count and the last quiz on it), **Flashcards** (the exam in focus's cards as level
+  squares and *Continue at*) and **Projects**, drawn only when the exam in focus is sat as a
+  project (PCPA). The Quiz card opens the **Quiz screen** (`pages/Landing.tsx`,
+  `/practice/quiz`, `QUIZ_SCREEN` in `lib/practiceHome.ts`): the setup popup, Practice Exam and
+  Past papers. An old address of the home that asked the builder for something (`/?topic=…`,
+  an autostart, `?concept=`) opens the Quiz screen with the same query (`quizScreenRedirect`).
+  See `quizBuilder.ts`, `pastExams.ts` and `oneSearch.ts` below. Flashcards
+  (`pages/Flashcards.tsx`) is one card at a time with Previous, **Practice** and Next at the
+  foot, and **the deck follows the exam in focus** (`lib/flashcardScope.ts`): a card belongs to
+  every exam whose syllabus names its concept, a switch shows that exam's cards or all of them,
+  and the reader sees only the exams they have added — a card on none of them is under **Not on
+  your exams**, naming its exam. The **Deck** popup groups the cards under the exam's learning
+  objectives (or the reader's exams), its level square after the name, and **Edit** for removing
+  and reordering; adding is **+**, the **Add cards** sheet (`components/flashcards/AddCardsSheet.tsx`):
+  one search drawn like the deck, with today's session, the levelled-up concepts not in the deck
+  and the exam's objectives before anything is typed. Shuffle, the back's content and focus mode
+  are in **More**. `/practice/quiz`, `/papers`, `/flashcards`, `/search` and `/project` are sheets over Practice (`deskPlace`), each
   with a back arrow to it (`components/practice/PracticeHeader.tsx`) and no phone navigation
   button of its own. **Phase E, the exam switcher, is built** (§6 and §8): one
   exam in focus, the sheet, Add an exam and the date question, read by Today, the exam page,
@@ -1072,20 +1087,20 @@ Other important `lib/` modules:
   on screen are marked. On by default for a quiz, off for a practice exam — the setup sheet's
   *Tap concepts to read them*, per mode, riding the URL as `links=1`/`links=0`. The quiz's **Question info**
   panel's concept rows open the same popup. Pure and tested.
-- `quizBuilder.ts` — the **quiz builder** (Practice's home, `pages/Landing.tsx`) as data: the
+- `quizBuilder.ts` — the **quiz builder** (the Quiz screen, `pages/Landing.tsx`) as data: the
   exams it offers and their track headings (`QUIZ_EXAMS`, `quizTrackGroups`), an exam's
   concepts in syllabus order and grouped by objective, today's plan's pool
   (`todaysPlanSelection`), the pool each source covers (`builderPool`), the draw's size and
   signature, and the `/quiz` address every launch writes (`quizLaunchUrl` — each kind keeps
   its key order, since a quiz resumes by its address). The page holds only the state that
   joins it to what it draws: `components/practice/` (and the Games row, `components/landing/`).
-  **Practice's home** (`docs/redesign-spec.md` §7a, built as Phase G) opens on the exam in focus
+  **The Quiz screen** (`docs/redesign-spec.md` §7a, built as Phase G; its own screen since X12) opens on the exam in focus
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in
   focus; the exam at the top is the exam switcher, and the old exam list is gone): a search row that finds questions over the page (`PracticeSearch`); `QuizCard`, the reader's quiz as an
   outline (the count between a minus and a plus, typed when pressed, the time it should take, four
   pills that each say a setting's current value — `settingPills` — and Start, the page's one filled
-  button); then rows for **Practice Exam**, **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
-  **Sample questions**, a popup, for an exam with no released sittings) and **Flashcards**. A pill
+  button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
+  **Sample questions**, a popup, for an exam with no released sittings). A pill
   opens `StartPopup` (`SetupSheet.tsx`, a black popup) at its section: topics as checkboxes with
   their question counts (`topicQuestionCounts`, `toggleTopic`; a chevron unfolds a topic's
   concepts), difficulty as three buttons with counts, three switches, and its own Start. Today's
@@ -1274,7 +1289,7 @@ Other important `lib/` modules:
   comparison), and the reader's ticks (`hooks/useStoreKit.ts`, localStorage). Drawn by
   `components/store/ExamKit.tsx`; pure and tested.
 - `apply.ts` / `attemptOverview.ts` / `toolCatalogue.ts` — **Apply** (`docs/redesign-spec.md`
-  §7c). `apply.ts` is what the home's three cards say: the attempts still open
+  §7c). `apply.ts` is what the home's cards say (and Practice's Projects card): the attempts still open
   (`openAttempts`), each card's count (`projectsCount`, `toolsCount`, `workflowsCount`), the
   recent tools still in the catalogue (`recentTools`) and which of the Tools screen's tabs a
   `?tab=` opens (`resolveToolsTab`). `attemptOverview.ts` is an attempt's overview: the four

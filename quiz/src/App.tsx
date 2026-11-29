@@ -6,7 +6,7 @@ import { usePageHead } from '@/hooks/usePageHead'
 import { NOT_FOUND_HEAD } from '@/lib/seo'
 import { PageLoading } from '@/components/LoadingMark'
 import type { Session } from '@supabase/supabase-js'
-import Landing from '@/pages/Landing'
+import PracticeHome from '@/pages/PracticeHome'
 import Auth from '@/pages/Auth'
 import AuthCallback from '@/pages/AuthCallback'
 import Quiz from '@/pages/Quiz'
@@ -60,6 +60,8 @@ const { Component: Project, preload: loadProject } = lazyRoute(() => import('@/p
 // Apply's home (docs/redesign-spec.md §7c): the way into Projects, Tools and
 // Workflows. Lazy: it reads the tools' registry and the briefs.
 const { Component: Apply, preload: loadApply } = lazyRoute(() => import('@/pages/Apply'))
+// The Quiz screen, opened from Practice's Quiz card: out of first paint since Practice's home is `/`.
+const { Component: Landing, preload: loadQuizScreen } = lazyRoute(() => import('@/pages/Landing'))
 // Quiz Battle (docs/quiz-battle.md) — a game two players open on purpose, so
 // its engine, its sessions and its screens wait for the click.
 const { Component: Battle, preload: loadBattle } = lazyRoute(() => import('@/pages/Battle'))
@@ -121,6 +123,7 @@ function preloadRoute(path: string): Promise<unknown> | null {
   if (TOOLS_ENABLED && (route === '/workflows' || route.startsWith('/workflows/'))) return loadWorkflowBuilder()
   if (TOOLS_ENABLED && (route === '/data-sources' || route.startsWith('/data-sources/'))) return loadDataSources()
   if (route === '/apply') return loadApply()
+  if (route === '/practice/quiz') return loadQuizScreen()
   if (route === '/project' || route.startsWith('/project/')) return loadProject()
   if (route === '/battle') return loadBattle()
   if (route === '/craft' || route.startsWith('/craft/')) return loadCraft()
@@ -451,7 +454,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             <PlaceRail />
             <Main>
               <Routes>
-                <Route path="/" element={<Landing />} />
+                <Route path="/" element={<PracticeHome />} />
+                <Route path="/practice/quiz" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Landing /></Suspense></ErrorBoundary>} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/auth/callback" element={<AuthCallback />} />
                 <Route path="/quiz" element={<Quiz />} />

@@ -58,6 +58,7 @@ import { progressLabel, segmentGroups, sessionSegments } from '@/lib/sessionProg
 import { orderBySteps, readQuizSteps } from '@/lib/sessionSteps'
 import { useSimilarQuestion } from '@/hooks/useSimilarQuestion'
 import { cn } from '@/lib/utils'
+import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
 // Open in Spreadsheet (docs/question-spreadsheet.md): Fortune-sheet is the
 // heaviest thing the quiz can show, so the pane is its own chunk.
@@ -81,7 +82,7 @@ export default function Quiz() {
   // `from` only says where to go for a quiz opened straight from its address.
   const quizFrom = searchParams.get('from')
   const back = useBack({
-    to: quizFrom === 'search' ? '/search' : quizFrom === 'dashboard' ? '/dashboard' : '/',
+    to: quizFrom === 'search' ? '/search' : quizFrom === 'dashboard' ? '/dashboard' : QUIZ_SCREEN,
     label: quizFrom === 'search' ? 'Search' : quizFrom === 'dashboard' ? 'Dashboard' : 'Quiz',
   })
   const { user } = useAuth()

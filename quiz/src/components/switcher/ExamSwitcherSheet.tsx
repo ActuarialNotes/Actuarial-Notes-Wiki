@@ -24,6 +24,7 @@ import { cn } from '@/lib/utils'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { useExamSwitcher } from '@/stores/examSwitcher'
+import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 const DASHED_ROW = cn(
@@ -137,7 +138,7 @@ export default function ExamSwitcherSheet() {
           onClose={close}
           onDone={close}
           // Added from Practice, the reader stays on Practice, on the new exam.
-          to={location.pathname === '/' ? '/' : '/dashboard'}
+          to={location.pathname === '/' || location.pathname === QUIZ_SCREEN ? QUIZ_SCREEN : '/dashboard'}
           onLeave={close}
         />
       </Popup>

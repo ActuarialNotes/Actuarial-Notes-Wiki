@@ -29,6 +29,7 @@ import {
 import { cn } from '@/lib/utils'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { requirementDisplayName, wikiRoute } from '@/lib/wikiRoutes'
+import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 const BODIES: readonly GuideBody[] = ['SOA', 'CAS', 'CIA']
@@ -709,7 +710,7 @@ export function AddExamFlow({
 
   const finish = () => {
     onDone?.()
-    navigate(to, { replace: to === '/' })
+    navigate(to, { replace: to === QUIZ_SCREEN })
   }
 
   async function add(exam: ExamChoice, examDate: string | null, choice: PlanChoice | null) {
@@ -734,7 +735,7 @@ export function AddExamFlow({
         exam={picked}
         examDate={date}
         onDone={finish}
-        doneLabel={to === '/' ? 'Go to Practice' : 'Go to Today'}
+        doneLabel={to === QUIZ_SCREEN ? 'Go to Practice' : 'Go to Today'}
       />
     )
   }

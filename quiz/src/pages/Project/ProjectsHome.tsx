@@ -47,7 +47,7 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 
 /** The page's top row: the way back (to the page left, or up to Apply), its name, and a tag or a button. */
 function PageHeader({ children }: { children?: ReactNode }) {
-  const back = useBack({ to: '/apply', label: 'Apply' })
+  const back = useBack({ to: '/', label: 'Practice' })
   return (
     <header className="-ml-3 flex items-center gap-1">
       <Link

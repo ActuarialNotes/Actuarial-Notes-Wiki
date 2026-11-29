@@ -220,8 +220,8 @@ describe('deskPlace', () => {
     expect(new Set(order).size).toBe(order.length)
   })
 
-  it("lays Practice's own screens over it: past papers, flashcards and the search", () => {
-    for (const path of ['/papers', '/flashcards', '/search']) {
+  it("lays Practice's own screens over it: the Quiz screen, past papers, flashcards and the search", () => {
+    for (const path of ['/practice/quiz', '/papers', '/flashcards', '/search']) {
       expect(deskPlace(path)).toEqual({ tab: deskPlace('/').tab, depth: 1 })
       expect(paperMove('/', path, 'PUSH')).toBe('push')
       expect(paperMove(path, '/', 'POP')).toBe('pop')
@@ -255,11 +255,11 @@ describe('deskPlace', () => {
     expect(paperMove('/wiki/resources', '/wiki/resources?exam=Exam+7', 'PUSH')).toBeNull()
   })
 
-  it('lays Projects over Apply, with an attempt a sheet over the list', () => {
-    expect(deskPlace('/project')).toEqual({ tab: deskPlace('/apply').tab, depth: 1 })
-    expect(deskPlace('/project/pcpa/p-123')).toEqual({ tab: deskPlace('/apply').tab, depth: 2 })
-    expect(paperMove('/apply', '/project', 'PUSH')).toBe('push')
-    expect(paperMove('/project', '/apply', 'PUSH')).toBe('pop')
+  it('lays Projects over Practice, with an attempt a sheet over the list', () => {
+    expect(deskPlace('/project')).toEqual({ tab: deskPlace('/').tab, depth: 1 })
+    expect(deskPlace('/project/pcpa/p-123')).toEqual({ tab: deskPlace('/').tab, depth: 2 })
+    expect(paperMove('/', '/project', 'PUSH')).toBe('push')
+    expect(paperMove('/project', '/', 'PUSH')).toBe('pop')
     expect(paperMove('/project', '/project/pcpa/p-123', 'PUSH')).toBe('push')
     expect(paperMove('/project/pcpa/p-123', '/project/pcpa/p-123?view=report', 'PUSH')).toBeNull()
   })

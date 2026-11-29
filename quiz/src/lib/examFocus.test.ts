@@ -270,8 +270,8 @@ describe('switchDestination', () => {
   })
 
   it('drops the topic from Practice\'s address, keeping the rest', () => {
-    expect(switchDestination(at('/', '?topic=Probability'), null)).toEqual({ to: '/', replace: true })
-    expect(switchDestination(at('/', '?topic=Exam+5&mode=quiz'), null)).toEqual({ to: '/?mode=quiz', replace: true })
+    expect(switchDestination(at('/practice/quiz', '?topic=Probability'), null)).toEqual({ to: '/practice/quiz', replace: true })
+    expect(switchDestination(at('/practice/quiz', '?topic=Exam+5&mode=quiz'), null)).toEqual({ to: '/practice/quiz?mode=quiz', replace: true })
     expect(switchDestination(at('/papers', '?topic=Exam+5'), null)).toEqual({ to: '/papers', replace: true })
   })
 

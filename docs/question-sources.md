@@ -112,6 +112,19 @@ word gaps and thousands commas survive; the booklet ends at `END OF EXAMINATION`
 second-level `o` bullet becomes a nested item. What was still left was fixed by hand, 19 edits
 and 5 rewritten explanations, each listed in the pilot's report to the maintainer.
 
+The maintainer accepted the defaults for D32 to D37 on 29 Nov, and with them the pilot. Q14 and
+Q21 now carry a warning above the explanation, as a `[!trap]` card like a concept page's (the
+paper predates the NAIC's 2019 revisions and the 2017 tax act); question explanations draw
+callouts since then.
+
+**Fall 2019, 29 Nov.** 27 questions, 69.25 points (the cover's total),
+`questions/exam-6u/cas6u-2019f-q1`–`q27`, unverified. Every prompt and exhibit was transcribed
+from the page images, not shipped from OCR. One is `off_syllabus`: Q1, on telematics UBI, for
+the same reason as Spring 2017's Q1. Seven explanations were reorganised from a garbled text
+layer (Q12, Q15, Q17, Q19, Q20, Q22, the publisher's figures throughout), and Q2's and Q25's
+sample answers get back the bold and italics their "Bolded sample answers indicate…" note
+refers to. Next: Spring 2019.
+
 Size: 14 papers. Exam 5's and 6C's papers ran at about 300k tokens each to verify; conversion
 is on top of that and is mostly OCR residue.
 
@@ -158,7 +171,7 @@ any in-development exam's would be.
 
 ### Step 4. The CIA's exams
 
-After D34 below is settled. Twenty-seven papers, English first: the two Capstone sittings, then
+D34 is settled (its default, 29 Nov). Twenty-seven papers, English first: the two Capstone sittings, then
 each track's F1, F2 and F3, property and casualty first. Ids `cia-<exam>-<year><s|f>-q<n>`. The
 zips' contents were not read (only F3PC's file list was), so the first task is opening all of
 them and recording which questions have a sample solution.
@@ -171,7 +184,7 @@ exists (D35).
 
 ## 4. Decisions for the maintainer
 
-Numbered on from the content plan's §6. Each has a default the plan above is written to.
+Numbered on from the content plan's §6. Each has a default the plan above is written to. **All six were settled on 29 Nov 2026 as their defaults.**
 
 | # | Question | Default |
 |---|---|---|

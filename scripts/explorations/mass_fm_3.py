@@ -370,8 +370,6 @@ def term_of_loan():
         knockout_lines(f, xs=[x0 + unit * k for k in range(1, n)], box=(0, yb - h, 0, yb),
                        width=2)
         label(f, x0, yb - h - 10, f"{p:,.0f}", anchor="start", size=11)
-        f.line(xe, yb - h - 4, xe, yb + 4, cls="", stroke=INK, stroke_width="2",
-               stroke_dasharray="3 3") if False else None
         yb += 84 if n < 20 else 0
     baseline(f, x0 - 6, x1 + 6, yax)
     for n in (0, 5, 8, 20):

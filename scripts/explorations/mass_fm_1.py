@@ -3,9 +3,9 @@
 Every figure is the same picture of time: one ink baseline (`time_axis`), a
 payment a solid bar standing on its date, a value carried to another date an
 outline bar there with the arrow that moved it (`carry`). Interest is always
-**hatched and stacked on top** of the value it grew from, so a discount (d,
-interest paid at the front) is the same hatched block, taken off instead of
-added. The rate figures share one exaggerated rate so every slice can be seen:
+**solid, stacked on top** of the outline of the value it grew from, each slice
+cut from the next by a thin gap of ground; hatched is only what is taken off
+or owed (the discount d taken off the front, the NPV's outlay). The rate figures share one exaggerated rate so every slice can be seen:
 i = 25%, so d = 20% and v = 0.8 (Interest Rate, Discount Factor, Discount Rate,
 Effective Discount Rate); the growth figures share 20% a year (Simple, Compound
 Interest, Accumulation Function); the m-thly figures a quoted 40% credited
@@ -24,7 +24,7 @@ TL0, TL1 = 64, 296           # its usual ends
 
 def _block(f, x, top, h, kind, w):
     """One piece of a value standing at x: 'solid' a payment, 'out' a value
-    carried here, 'int' interest (hatched), 'dash' a hypothetical value."""
+    carried here, 'int' interest (solid), 'dash' a hypothetical value."""
     if h <= 0:
         return
     if kind == "solid":
@@ -32,7 +32,8 @@ def _block(f, x, top, h, kind, w):
     elif kind == "out":
         f.rect(x - w / 2, top, w, h, fill="none", stroke=INK, stroke_width="2")
     elif kind == "int":
-        f.rect(x - w / 2, top, w, h, fill=hatch(f), stroke=INK, stroke_width="2")
+        # solid, with a 2.5 px cut of ground below it so stacked slices count
+        f.rect(x - w / 2 - 1, top - 1, w + 2, h - 1.5, fill=INK)
     elif kind == "dash":
         f.rect(x - w / 2, top, w, h, fill="none", stroke=INK, stroke_width="2",
                stroke_dasharray="5 4")
@@ -71,7 +72,7 @@ def present_value():
 
 
 @mass("Future Value", "Payments of 100 at times 0, 1 and 2 piled up at time 4, each "
-      "carried forward as an outline bar with the interest it earned hatched on top, the "
+      "carried forward as an outline bar with the interest it earned solid on top, the "
       "largest on the payment made first")
 def future_value():
     f = vcard()
@@ -89,7 +90,7 @@ def future_value():
 
 
 @mass("Accumulated Value", "Deposits of 500 at time 0 and 800 at time 2 carried to time 4 "
-      "at 5%, stacked there as outline bars each topped by its hatched interest: 1,489.75")
+      "at 5%, stacked there as outline bars each topped by its solid interest: 1,489.75")
 def accumulated_value():
     f = vcard()
     xs = time_axis(f, TL0, TL1, AY, 4)
@@ -106,7 +107,7 @@ def accumulated_value():
 
 
 @mass("Current Value", "Payments of 1,000 at times 0 and 4 moved to time 2 at 5%: the first "
-      "grown, with its interest hatched on top, the second discounted to 907.03, stacked "
+      "grown, with its interest solid on top, the second discounted to 907.03, stacked "
       "into 2,009.53")
 def current_value():
     f = vcard()
@@ -127,7 +128,7 @@ def current_value():
 
 
 @mass("Interest Rate", "One unit at time 0 carried to time 1, where it stands as an outline "
-      "bar of 1 with the interest i hatched on top")
+      "bar of 1 with the interest i solid on top")
 def interest_rate():
     f = vcard()
     xs = time_axis(f, 104, 256, AY, 1)
@@ -142,7 +143,7 @@ def interest_rate():
 
 
 def _growth(f, compound):
-    """Years 0 to 5 at 20%: an outline principal with one hatched block of
+    """Years 0 to 5 at 20%: an outline principal with one solid block of
     interest per year stacked on it."""
     xs = time_axis(f, 60, 300, AY, 5)
     p, i, w = 96, 0.20, 28
@@ -162,7 +163,7 @@ def _growth(f, compound):
     return xs, p, i, tops
 
 
-@mass("Simple Interest", "A principal at each year from 0 to 5 with one equal hatched block "
+@mass("Simple Interest", "A principal at each year from 0 to 5 with one equal solid block "
       "of interest stacked on it per year, so the tops rise in a straight line")
 def simple_interest():
     f = vcard()
@@ -172,7 +173,7 @@ def simple_interest():
     return f
 
 
-@mass("Compound Interest", "A principal at each year from 0 to 5 with a hatched block of "
+@mass("Compound Interest", "A principal at each year from 0 to 5 with a solid block of "
       "interest stacked per year, each block a fifth of the bar below it, so the blocks "
       "grow and the bars climb above the dashed straight line of simple interest")
 def compound_interest():
@@ -187,7 +188,7 @@ def compound_interest():
 
 
 @mass("Accumulation Function", "One unit at time 0 and its value at each later date as an "
-      "outline bar with the growth hatched on top; the tops trace a(t), which starts at 1 "
+      "outline bar with the growth solid on top; the tops trace a(t), which starts at 1 "
       "and never falls")
 def accumulation_function():
     f = vcard()
@@ -203,7 +204,7 @@ def accumulation_function():
 
 
 @mass("Fund Accumulation", "A fund of 1,000 at 8% a year: each year's bar is last year's "
-      "balance in outline, its interest hatched on top and the year's deposit solid above "
+      "balance in outline, its interest solid on top and the year's deposit solid above "
       "that, or a withdrawal of 200 as a dashed block taken away")
 def fund_accumulation():
     f = vcard()
@@ -294,7 +295,7 @@ def discount_rate():
 
 
 @mass("Effective Discount Rate", "The 1 − d advanced at time 0 grows to 1 at time 1: an "
-      "outline bar of 1 − d with the interest d hatched on top, d a slice of the end value")
+      "outline bar of 1 − d with the interest d solid on top, d a slice of the end value")
 def effective_discount_rate():
     f = vcard()
     xs = time_axis(f, 104, 256, AY, 1)
@@ -313,7 +314,7 @@ QUARTERS = ["0", "¼", "½", "¾", "1"]
 
 
 @mass("Convertible m-thly", "A year cut into four quarters; one unit at time 0 and its "
-      "balance at the end of each quarter, every quarter adding a hatched block of 10% of "
+      "balance at the end of each quarter, every quarter adding a solid block of 10% of "
       "what is there, to 1.4641")
 def convertible_m_thly():
     f = vcard()
@@ -356,7 +357,7 @@ def nominal_interest_rate():
 
 @mass("Nominal Interest Rate Convertible m-thly", "One unit at time 0 and, at time 1, the "
       "quoted 1 + i⁽⁴⁾ as a dashed bar beside what it earns: 1 with four quarterly blocks of "
-      "interest stacked, each 10% of the balance, ending above the quote")
+      "interest stacked solid, each 10% of the balance, ending above the quote")
 def nominal_convertible():
     f = vcard()
     xs = time_axis(f, 70, 250, AY, 4, labels=QUARTERS)
@@ -365,7 +366,7 @@ def nominal_convertible():
     label(f, xs[0], AY - p / 2 + 6, "1", size=15, on_ink=True)
     # the quote: four equal quarters of 10% of the original 1, as if credited once
     xq, xe = xs[4] - 20, xs[4] + 20
-    _stack(f, xq, AY, [(p, "dash")] + [(p * j, "dashint")] * 4, w=w)
+    _stack(f, xq, AY, [(p, "dash")] + [(p * j, "dash")] * 4, w=w)
     blocks, bal = [(p, "out")], p
     for _ in range(4):
         blocks.append((bal * j, "int"))

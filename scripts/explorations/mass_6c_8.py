@@ -309,7 +309,10 @@ def rating_agency():
     f = vcard()
     cx, cy, r = BCX, 236, 112
     f.circle(cx, cy, 50, fill=INK)
-    label(f, cx, cy + 12, "A−", size=28, on_ink=True)
+    # A−: the letter through label(), the minus drawn, since label() would set
+    # a trailing − as an operator with space around it
+    label(f, cx - 9, cy + 12, "A", size=28, on_ink=True)
+    f.rect(cx + 8, cy - 1.5, 14, 4, fill=SURF)
     for a in (-90, 0, 90, 180):
         _arc_arrow(f, cx, cy, r, a + 30, a + 62)
     label(f, cx, cy - r + 6, "downgrade", size=13)

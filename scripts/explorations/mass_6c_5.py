@@ -169,13 +169,12 @@ def quarterly_return():
                    stroke_width="2")
         else:
             f.rect(x - bw / 2, base - h, bw, h, fill=INK)
-        label(f, x, base - h - 10, f"{v}%", size=11)
+        if i in (0, 4):
+            label(f, x, base - h - 10, f"{v}%", size=11)
         label(f, x, base + 22, months[i], size=11, bold=False)
     yt = base - 150 * k
     f.line(x0 - 8, yt, x1 + 8, yt, cls="", stroke=INK, stroke_width="2.5",
            stroke_dasharray="7 5")
-    knockout_lines(f, ys=[yt], box=(xs[1] - bw / 2, 0, xs[1] + bw / 2, 0),
-                   width=0)  # keep the line visible across the solid bars
     for x in xs[1:4]:
         f.line(x - bw / 2, yt, x + bw / 2, yt, cls="", stroke=SURF,
                stroke_width="2.5", stroke_dasharray="7 5")
@@ -206,9 +205,8 @@ def notes_to_financial_statements():
         f.line(x + bw + 2, (ra + pv) / 2, dx - 16, (ra + pv) / 2, cls="",
                stroke=INK, stroke_width="2")
         label(f, dx, (ra + pv) / 2 - 30, "note", size=11)
-    f.line(46, pv, 280, pv, cls="", stroke=INK, stroke_width="2",
+    f.line(46, pv, 276, pv, cls="", stroke=INK, stroke_width="2",
            stroke_dasharray="5 4")
-    label(f, 286, pv + 5, "same", anchor="start", size=11)
     baseline(f, 44, 316, base)
     return f
 
@@ -412,15 +410,15 @@ def fulfilment_cash_flows():
         label(f, x, base + 22, str(t), size=11, bold=False)
     label(f, xs[2], base - flows[0] * k - 14, "expected", size=12)
     ra = 30
-    x0, w = 50, 52
+    x0, w = 36, 52
     f.rect(x0, base - (pv + ra) * k, w, (pv + ra) * k, fill=INK)
     knockout_lines(f, ys=[base - pv * k], box=(x0, 0, x0 + w, 0), width=3)
     label(f, x0 + w / 2, base - pv * k / 2 + 5, "PV", size=13, on_ink=True)
     label(f, x0 + w / 2, base - pv * k - ra * k / 2 + 5, "RA", size=12, on_ink=True)
     label(f, x0 + w / 2, base - (pv + ra) * k - 12, "FCF", size=13)
     label(f, x0 + w / 2, base + 22, "0", size=11, bold=False)
-    f.arrow(132, 250, x0 + w + 10, 250, colour=INK, width=2.5)
-    label(f, 118, 238, "× vᵗ", size=13)
+    f.arrow(132, 290, x0 + w + 8, 290, colour=INK, width=2.5)
+    label(f, 112, 276, "× vᵗ", size=13)
     baseline(f, 40, 312, base)
     return f
 
@@ -494,30 +492,6 @@ def ifrs_17_discount_rates():
 GK = 4.0          # px per $M
 
 
-def _gmm_bar(f, x, base, w, solid=("PV", "RA", "CSM")):
-    """The running GMM group's 60 as one bar: PV 44, RA 5, CSM 11 from the
-    foot up, the pieces in `solid` filled and the rest outlined. Returns the
-    y of each piece's (top, bottom)."""
-    out = {}
-    y = base
-    for name, v in (("PV", GMM_OUT), ("RA", GMM_RA), ("CSM", CSM0)):
-        h = v * GK
-        if name in solid:
-            f.rect(x, y - h, w, h, fill=INK)
-        else:
-            f.rect(x, y - h, w, h, fill="none", stroke=INK, stroke_width="2")
-        out[name] = (y - h, y)
-        y -= h
-    cuts = [out["PV"][0], out["RA"][0]]
-    for c in cuts:
-        a, b = (c - 1, c + 1)
-        if any(n in solid for n in ("PV", "RA", "CSM")):
-            knockout_lines(f, ys=[c], box=(x + 1, 0, x + w - 1, 0), width=3)
-            f.line(x, c, x + w, c, cls="", stroke=INK, stroke_width="2") \
-                if not all(n in solid for n in ("PV", "RA", "CSM")) else None
-    return out
-
-
 @mass("Contractual Service Margin", "The running GMM group's $60M premium as one bar "
       "of $44M outflows and a $5M risk adjustment, outlined, under an $11M CSM, "
       "solid, which is released as profit over three years of coverage: $4.4M, "
@@ -550,8 +524,8 @@ def contractual_service_margin():
         label(f, cx, base - v * rk - 10, f"{v:.2f}".rstrip("0").rstrip("."), size=12)
         label(f, cx, base + 22, f"yr {k + 1}", size=11, bold=False)
     baseline(f, 166, 326, base)
-    f.arrow(x + w + 6, sum(pieces["CSM"]) / 2, 170, 214, colour=INK, width=2.5)
-    label(f, 246, 160, "released", size=12)
+    f.arrow(x + w + 6, sum(pieces["CSM"]) / 2, 172, 226, colour=INK, width=2.5)
+    label(f, 168, 150, "released", anchor="start", size=12)
     return f
 
 

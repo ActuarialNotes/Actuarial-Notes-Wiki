@@ -62,7 +62,7 @@ def cap_on_non_pecuniary_damages():
     f.rect(xb, base - assessed * s, w, (assessed - cap) * s, fill=hatch(f),
            stroke=INK, stroke_width="2")
     label(f, xb + w / 2, base - assessed * s - 10, "assessed $1.5M", size=12)
-    _dash(f, xb - 8, xb + w + 8, base - cap * s, width=3)
+    _dash(f, xb - 22, xb + w + 8, base - cap * s, width=3)
     label(f, xb + w + 14, base - cap * s + 5, "cap $374k", anchor="start", size=11)
     baseline(f, 30, 330, base)
     label(f, xa + w / 2, base + 24, "pecuniary", size=12)
@@ -76,8 +76,8 @@ def cap_on_non_pecuniary_damages():
 def prejudgment_interest():
     f = vcard()
     y = 336
-    xs = time_axis(f, 92, 268, y, 1, ["2020", "2025"])
-    s, w = 0.8, 66
+    xs = time_axis(f, 86, 274, y, 1, ["2020", "2025"])
+    s, w = 0.8, 84
     owed, pji = 250, 68.75
     payment(f, xs[0], y, owed * s, width=w, solid=False)
     payment(f, xs[1], y, owed * s, width=w, solid=False)
@@ -85,9 +85,9 @@ def prejudgment_interest():
     for x in xs:
         label(f, x, y - owed * s / 2 + 6, "$250,000", size=11)
     label(f, xs[1], y - (owed + pji) * s - 10, "+$68,750", size=13)
-    f.arrow(xs[0] + w / 2 + 6, 204, xs[1] - w / 2 - 6, 204, colour=INK, width=2)
-    label(f, (xs[0] + xs[1]) / 2, 192, "5.5 yrs", size=12)
-    label(f, (xs[0] + xs[1]) / 2, 228, "at 5%", size=12)
+    f.arrow(xs[0] + w / 2 + 4, 236, xs[1] - w / 2 - 4, 236, colour=INK, width=2)
+    label(f, (xs[0] + xs[1]) / 2, 222, "5.5 yrs", size=12)
+    label(f, (xs[0] + xs[1]) / 2, 260, "at 5%", size=12)
     return f
 
 
@@ -121,7 +121,7 @@ def collateral_benefits():
 def tort_litigation():
     f = vcard()
     base, s = 350, 250 / 1847
-    cols = [("damages", 0, 1847, "line"), ("fault −20%", 1477, 1847, "hatch"),
+    cols = [("damages", 0, 1847, "line"), ("fault", 1477, 1847, "hatch"),
             ("benefits", 1382, 1477, "hatch"), ("paid", 0, 1382, "solid")]
     slot, w, x0 = 72, 52, 36
     for i, (name, lo, hi, kind) in enumerate(cols):
@@ -130,16 +130,17 @@ def tort_litigation():
                fill={"line": "none", "hatch": hatch(f), "solid": INK}[kind],
                stroke=INK, stroke_width="2")
         if i < 3:
-            f.line(x + w, base - (lo if i else hi) * s, x + slot, base - (lo if i else hi) * s,
-                   cls="", stroke=INK, stroke_width="2", stroke_dasharray="4 3")
+            yv = base - (lo if i else hi) * s
+            f.line(x + w, yv, x + slot, yv, cls="", stroke=INK, stroke_width="2",
+                   stroke_dasharray="4 3")
         label(f, x + w / 2, base + 24, name, size=11)
-    # the damages' three heads, cut where they stack
+    # the damages' three heads (income, care, pain), cut where they stack
     xd = x0 + (slot - w) / 2
     for v in (1367, 1667):
         f.line(xd, base - v * s, xd + w, base - v * s, cls="", stroke=INK,
                stroke_width="2")
     label(f, xd + w / 2, base - 1847 * s - 10, "$1.85M", size=12)
-    label(f, x0 + slot + slot / 2, base - 1847 * s - 10, "−369k", size=12)
+    label(f, x0 + slot + slot / 2, base - 1847 * s - 10, "−20%", size=12)
     label(f, x0 + 2 * slot + slot / 2, base - 1477 * s - 10, "−95k", size=12)
     label(f, x0 + 3 * slot + slot / 2, base - 1382 * s / 2 + 6, "$1.38M",
           on_ink=True, size=11)
@@ -153,7 +154,7 @@ def tort_litigation():
       "after the dashed reform line")
 def tort_reform():
     f = vcard()
-    base, s, w = 340, 2.6, 40
+    base, s, w = 340, 2.3, 40
     years = [("2020", 88, True), ("2021", 92, True), ("2022", 70, False),
              ("2023", 72, False), ("2024", 74, False)]
     x0, slot = 40, 58
@@ -168,10 +169,10 @@ def tort_reform():
             label(f, x + w / 2, base - cr * s - 10, f"{cr}", size=12)
         label(f, x + w / 2, base + 24, yr, size=11, bold=False)
     xr = x0 + 2 * slot
-    f.line(xr, 96, xr, base, cls="", stroke=INK, stroke_width="2.5",
+    f.line(xr, 84, xr, base, cls="", stroke=INK, stroke_width="2.5",
            stroke_dasharray="7 5")
-    label(f, xr + 8, 104, "reform", anchor="start", size=13)
-    label(f, x0 + slot, 104, "× 0.75", size=13)
+    label(f, xr + 10, 96, "reform", anchor="start", size=13)
+    label(f, x0 + slot, 96, "× 0.75", size=13)
     baseline(f, 30, 330, base)
     return f
 
@@ -218,7 +219,7 @@ def vicarious_liability():
       "dashed and barred")
 def limitation_period():
     f = vcard()
-    y = 318
+    y = 330
     x0, px = 44, 18                      # 18 px a year, act at year 0
     disc_yr = 5
 
@@ -230,12 +231,12 @@ def limitation_period():
         f.line(X(t), y, X(t), y + 6, cls="", stroke=INK, stroke_width="2")
         label(f, X(t), y + 24, name, size=11)
     # the ultimate period, then the basic one inside it
-    f.rect(X(0), 136, X(15) - X(0), 34, fill="none", stroke=INK, stroke_width="2")
-    label(f, X(15) - 8, 159, "ultimate", anchor="end", size=12)
-    f.rect(X(disc_yr), 186, 2 * px, 34, fill=INK)
-    label(f, X(disc_yr + 2) + 8, 209, "basic 2 yrs", anchor="start", size=12)
-    for t in (0, disc_yr, disc_yr + 2):
-        f.line(X(t), 228, X(t), y - 2, cls="", stroke=INK, stroke_width="2",
+    f.rect(X(0), 150, X(15) - X(0), 36, fill="none", stroke=INK, stroke_width="2")
+    label(f, X(15) - 10, 174, "ultimate", anchor="end", size=12)
+    f.rect(X(disc_yr), 206, 2 * px, 36, fill=INK)
+    label(f, X(disc_yr + 2) + 10, 230, "basic 2 yrs", anchor="start", size=12)
+    for t, top in ((0, 186), (15, 186), (disc_yr, 242), (disc_yr + 2, 242)):
+        f.line(X(t), top + 4, X(t), y - 2, cls="", stroke=INK, stroke_width="2",
                stroke_dasharray="3 4")
     # two claims standing on the line: one in time, one barred
     c = 26
@@ -270,27 +271,27 @@ def class_action():
       "payments standing on a time line for 30 years")
 def structured_settlement():
     f = vcard()
-    y, s = 330, 230 / 1_000_000
-    w = 36
-    _bar(f, 34, y, w, 1_000_000 * s, kind="line", dashed=True)
-    label(f, 34 + w / 2, y - 1_000_000 * s - 10, "$1M", size=12)
-    _bar(f, 78, y, w, 900_000 * s, kind="line")
-    label(f, 78 + w / 2, y - 900_000 * s - 10, "$900k", size=12)
-    label(f, 60, y + 24, "lump sum", size=11)
-    x0, x1 = 136, 322
-    baseline(f, 26, x1 + 6, y)
+    y, s = 330, 240 / 1_000_000
+    w = 34
+    _bar(f, 30, y, w, 1_000_000 * s, kind="line", dashed=True)
+    label(f, 30 + w / 2, y - 1_000_000 * s - 10, "$1M", size=12)
+    _bar(f, 74, y, w, 900_000 * s, kind="line")
+    label(f, 74 + w / 2, y - 900_000 * s - 10, "$900k", size=12)
+    label(f, 69, y + 24, "lump sum", size=11)
+    label(f, 91, y - 900_000 * s / 2 + 6, "buys", size=11)
+    x0, x1 = 150, 326
+    baseline(f, 22, x1 + 6, y)
+    h = 52_000 * s
     for k in range(1, 31):
-        payment(f, x0 + (x1 - x0) * (k - 0.5) / 30, y, 52_000 * s * 2.2, width=3.6)
+        payment(f, x0 + (x1 - x0) * (k - 0.5) / 30, y, h, width=3.6)
+    f.arrow(114, y - 60, x0 + 4, y - 60, colour=INK, width=2.5)
+    f.line(x0 + 4, y - 60, x0 + 4, y - h - 6, cls="", stroke=INK, stroke_width="2")
     for k, t in ((1, "1"), (30, "30")):
         xk = x0 + (x1 - x0) * (k - 0.5) / 30
         f.line(xk, y, xk, y + 6, cls="", stroke=INK, stroke_width="2")
         label(f, xk, y + 24, t, size=11, bold=False)
     label(f, (x0 + x1) / 2, y + 24, "years", size=11, bold=False)
-    label(f, (x0 + x1) / 2, y - 52_000 * s * 2.2 - 12, "$52k a year", size=12)
-    f.path(f"M{96 + 6:.1f},{y - 900_000 * s - 2:.1f} Q{170:.1f},{150:.1f} "
-           f"{210:.1f},{y - 40:.1f}", cls="", fill="none", stroke=INK,
-           stroke_width="2")
-    f.arrow(206, y - 48, 212, y - 36, colour=INK, width=2)
+    label(f, (x0 + x1) / 2 + 12, y - h - 14, "$52k a year", size=12)
     return f
 
 
@@ -349,38 +350,34 @@ def employment_insurance():
 
 @mass("Flood Insurance", "A riverbank in cross-section with the river solid and two "
       "flood levels dashed: homes high on the bank above both are insurable, one "
-      "between the levels is priced high, and one at the water's edge is not")
+      "between the levels is priced high, and one at the water's edge, crossed out, "
+      "is not")
 def flood_insurance():
     f = vcard()
-    top, x_brow, slope, x_toe = 176, 104, 1.0, 286
+    top, x_brow = 168, 120
 
-    def ground(x):
-        return top if x <= x_brow else top + (x - x_brow) * slope
+    def bank_x(yy):                       # the bank falls at 45 degrees
+        return x_brow + (yy - top)
 
-    river = 330
-    lv1, lv2 = 252, 298
-
-    def bank_x(yy):
-        return x_brow + (yy - top) / slope
-
-    f.polygon([(bank_x(river), river), (340, river), (340, 380),
-               (bank_x(380), 380)], fill=INK)
+    river, lv1, lv2 = 328, 222, 276
+    f.polygon([(bank_x(river), river), (340, river), (340, 388),
+               (bank_x(388), 388)], fill=INK)
     for lv in (lv1, lv2):
-        f.line(bank_x(lv) - 4, lv, 338, lv, cls="", stroke=INK, stroke_width="2.5",
+        f.line(bank_x(lv), lv, 338, lv, cls="", stroke=INK, stroke_width="2.5",
                stroke_dasharray="7 5")
-    f.poly([(20, top), (x_brow, top), (bank_x(380), 380)], cls="", fill="none",
+    f.poly([(20, top), (x_brow, top), (bank_x(388), 388)], cls="", fill="none",
            stroke=INK, stroke_width="2.5")
-    s = 34
-    for x in (36, 76):
-        house(f, x, top - s / 2, s)
-    xm = bank_x(lv1) + 22
-    house(f, xm, ground(xm) - s / 2, s, solid=False)
-    xl = bank_x(lv2) + 24
-    house(f, xl, ground(xl) - s / 2, s, solid=False)
-    _cross(f, xl, ground(xl) - s / 2, 14)
-    label(f, 56, 136, "insurable", size=12)
-    label(f, xm - 20, ground(xm) - s - 12, "priced high", anchor="start", size=12)
-    label(f, xl + 24, ground(xl) - s / 2 + 34, "uninsurable", anchor="start", size=12)
+    s = 36
+    for x in (44, 88):
+        house(f, x, top - s / 2 - 1, s)
+    label(f, 66, 128, "insurable", size=12)
+    for base_y, name, crossed in ((268, "priced high", False),
+                                  (322, "uninsurable", True)):
+        xh = bank_x(base_y) + 6
+        house(f, xh, base_y - s / 2, s, solid=False)
+        if crossed:
+            _cross(f, xh, base_y - s / 2, 16)
+        label(f, xh - 30, base_y - 6, name, anchor="end", size=12)
     return f
 
 
@@ -417,19 +414,19 @@ def guaranty_funds():
       "sized by market share")
 def pacicc():
     f = vcard()
-    tower(f, 64, 116, 60, solid=False)
-    _cross(f, 64, 116, 24)
-    label(f, 64, 170, "failed", size=12)
+    tower(f, 64, 122, 60, solid=False)
+    _cross(f, 64, 122, 24)
+    label(f, 64, 176, "failed", size=12)
     for x in (246, 280, 314):
-        person(f, x, 120, 36, solid=False)
-    label(f, 280, 170, "policyholders", size=12)
-    shield(f, BCX, 206, 64)
-    label(f, BCX + 40, 212, "PACICC", anchor="start", size=13)
-    f.arrow(BCX + 28, 186, 250, 150, colour=INK, width=2.5)
+        person(f, x, 126, 36, solid=False)
+    label(f, 280, 92, "policyholders", size=12)
+    shield(f, BCX, 210, 64)
+    label(f, BCX + 40, 216, "PACICC", anchor="start", size=13)
+    f.arrow(BCX + 28, 190, 250, 158, colour=INK, width=2.5)
     for i, share in enumerate((0.40, 0.30, 0.20, 0.10)):
         x, s = 64 + 77 * i, 40 + 90 * share
         tower(f, x, 356 - s / 2, s)
-        f.arrow(x + (BCX - x) * 0.1, 352 - s - 4, BCX + (x - BCX) * 0.2, 250,
+        f.arrow(x + (BCX - x) * 0.1, 352 - s - 4, BCX + (x - BCX) * 0.2, 254,
                 colour=INK, width=1.8 + share * 6)
     return f
 
@@ -442,19 +439,22 @@ def health_care_insurance():
     f = vcard()
     x0, x1 = 36, 324
     split = x0 + (x1 - x0) * 0.68
-    building(f, (x0 + split) / 2, 118, 64)
-    label(f, (x0 + split) / 2, 172, "province", size=12)
-    tower(f, (split + x1) / 2, 118, 64, solid=False)
-    label(f, (split + x1) / 2, 172, "insurer", size=12)
-    y0, h = 216, 50
-    f.arrow((x0 + split) / 2, 180, (x0 + split) / 2, y0 - 6, colour=INK, width=2.5)
-    f.arrow((split + x1) / 2, 180, (split + x1) / 2, y0 - 6, colour=INK, width=2.5)
+    building(f, (x0 + split) / 2, 116, 64)
+    label(f, (x0 + split) / 2, 170, "province", size=12)
+    tower(f, (split + x1) / 2, 116, 64, solid=False)
+    label(f, (split + x1) / 2, 170, "insurer", size=12)
+    y0, h = 212, 60
+    f.arrow((x0 + split) / 2, 178, (x0 + split) / 2, y0 - 6, colour=INK, width=2.5)
+    f.arrow((split + x1) / 2, 178, (split + x1) / 2, y0 - 6, colour=INK, width=2.5)
     f.rect(x0, y0, split - x0, h, fill=INK)
     f.rect(split, y0, x1 - split, h, fill="none", stroke=INK, stroke_width="2")
     label(f, (x0 + split) / 2, y0 + h / 2 + 6, "hospital, doctor", on_ink=True, size=12)
-    label(f, (split + x1) / 2, y0 + h / 2 + 6, "drugs, dental", size=11)
-    person(f, BCX, 324, 60)
-    label(f, BCX, 378, "household", size=12)
-    f.line(BCX, y0 + h + 4, BCX, 284, cls="", stroke=INK, stroke_width="2",
-           stroke_dasharray="4 3")
+    label(f, (split + x1) / 2, y0 + h / 2 - 3, "drugs,", size=11)
+    label(f, (split + x1) / 2, y0 + h / 2 + 15, "dental", size=11)
+    yb = y0 + h + 10
+    f.path(f"M{x0:.1f},{yb:.1f} V{yb + 10:.1f} H{x1:.1f} V{yb:.1f}", cls="",
+           fill="none", stroke=INK, stroke_width="2")
+    f.line(BCX, yb + 10, BCX, yb + 24, cls="", stroke=INK, stroke_width="2")
+    person(f, BCX, 338, 52)
+    label(f, BCX, 386, "household", size=12)
     return f

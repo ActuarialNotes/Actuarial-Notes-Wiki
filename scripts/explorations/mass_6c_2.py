@@ -37,13 +37,6 @@ def _car_left(f, cx, cy, s, solid=True):
     f.raw("</g>")
 
 
-def _dashed(f, fn, *args, **kw):
-    """Draw a pictogram's outline dashed: removed, unknown or hypothetical."""
-    f.raw('<g stroke-dasharray="5 4">')
-    fn(f, *args, **kw)
-    f.raw("</g>")
-
-
 def _collision(f, cx, cy, L=110):
     """The shared collision: your car (solid) nose to nose with the other
     driver's (outline)."""
@@ -308,6 +301,8 @@ def uninsured_automobile_coverage():
     f.raw('<g stroke-dasharray="5 4">')
     _car_left(f, 284, 118, 82, solid=False)
     f.raw("</g>")
+    for x in (284 - 0.28 * 82, 284 + 0.28 * 82):     # its wheels, undashed
+        f.circle(x, 118 + 0.1 * 82, 0.1 * 82, fill=INK, stroke=SURF, stroke_width="2.5")
     label(f, 284, 162, "hit-and-run", size=12)
     car(f, BCX, 228, 92)
     label(f, BCX, 270, "insured", size=12)
@@ -344,7 +339,8 @@ def insurance_bureau_of_canada():
 
 @mass("Code of Consumer Rights and Responsibilities", "A voluntary code as a solid "
       "document over an insurer and a consumer, rights running to the consumer and "
-      "duties back to the insurer, above a dashed court: no statutory remedy")
+      "duties back to the insurer, the way to a court struck out: no statutory "
+      "remedy")
 def code_of_consumer_rights():
     f = vcard()
     document(f, BCX, 110, 52)
@@ -357,8 +353,10 @@ def code_of_consumer_rights():
     label(f, BCX, 180, "rights", size=12)
     f.arrow(262, 230, 96, 230, colour=INK, width=2)
     label(f, BCX, 252, "duties", size=12)
-    _dashed(f, building, BCX, 330, 56, solid=False)
-    label(f, BCX, 382, "no court remedy", size=11)
+    _dash_arrow(f, BCX, 272, BCX, 314)
+    _strike(f, BCX, 292)
+    building(f, BCX, 348, 50, solid=False)
+    label(f, BCX + 36, 350, "no court remedy", anchor="start", size=11)
     return f
 
 

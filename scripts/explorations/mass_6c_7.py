@@ -94,7 +94,7 @@ def _family(f, solid=(), hatch_bold=False, names=True, insurance_parts=False):
     hx, hw = 48, 60
     f.rect(hx, top, hw, DIVERS * FS, fill=hatch(f), stroke=INK,
            stroke_width="3" if hatch_bold else "2")
-    f.line(hx - 6, y_req, FX + FW, y_req, cls="", stroke=INK, stroke_width="2",
+    f.line(hx, y_req, FX - 6, y_req, cls="", stroke=INK, stroke_width="2",
            stroke_dasharray="5 4")
     label(f, hx + hw / 2, top - 10, "−26", size=14 if hatch_bold else 13)
     _bracket(f, FX - 14, y_req, FB, side=-1)
@@ -214,7 +214,7 @@ def base_solvency_buffer():
     _bracket(f, x - 14, base - 2 * third, base, side=-1)
     label(f, x - 26, base - third - 4, "105.3", anchor="end", size=15)
     label(f, x - 26, base - third + 16, "minimum", anchor="end", size=11)
-    label(f, x + w / 2, top + third / 2 + 6, "÷ 1.5", size=14)
+    label(f, x - 26, base - third + 36, "158 ÷ 1.5", anchor="end", size=11)
     baseline(f, BX0 + 14, BX1 - 14, base)
     return f
 
@@ -241,8 +241,8 @@ def capital_available():
     ix, iy = x0 + S - g - i - 4, y0 - i - 30
     f.rect(ix, iy, i, i, fill=hatch(f), stroke=INK, stroke_width="2")
     f.arrow(x0 + S - g / 2 + 8, y0 - 4, gx + 4, gy + g + 2, colour=INK, width=2)
-    label(f, gx + g / 2, gy - 10, "goodwill 8", size=12)
-    label(f, ix - 8, iy + i / 2 + 5, "−4", anchor="end", size=13)
+    label(f, gx + g / 2, gy - 10, "goodwill −8", size=12)
+    label(f, ix - 8, iy + i / 2 + 5, "intangibles −4", anchor="end", size=12)
     label(f, x0 + S / 2, y0 + S / 2 + 6, "248", size=30, on_ink=True)
     label(f, x0 + S / 2, y0 + S / 2 + 28, "available", size=12, on_ink=True)
     label(f, x0, y0 + S + 24, "260 equity", anchor="start", size=12)
@@ -297,8 +297,8 @@ def registered_reinsurance():
     label(f, 286, 368, "unregistered", size=12)
     f.arrow(200, 150, 258, 150, colour=INK, width=2)
     label(f, 229, 136, "credit", size=11)
-    f.arrow(196, 196, 260, 296, colour=INK, width=2, dash=True)
-    label(f, 218, 290, "no credit", anchor="end", size=11)
+    f.arrow(208, 186, 262, 292, colour=INK, width=2, dash=True)
+    label(f, 230, 276, "no credit", anchor="end", size=11)
     return f
 
 
@@ -311,8 +311,8 @@ def unregistered_reinsurance():
     border = 214
     f.line(border, BY0 + 10, border, BY1 - 6, cls="", stroke=INK, stroke_width="2",
            stroke_dasharray="6 5")
-    label(f, border - 10, BY0 + 20, "Canada", anchor="end", size=12)
-    label(f, border + 10, BY0 + 20, "offshore", anchor="start", size=12)
+    label(f, border - 10, BY1 - 6, "Canada", anchor="end", size=12)
+    label(f, border + 10, BY1 - 6, "offshore", anchor="start", size=12)
     tower(f, 72, 130, 60, solid=False)
     label(f, 72, 182, "cedant", size=12)
     tower(f, 284, 130, 60, solid=False)
@@ -320,14 +320,14 @@ def unregistered_reinsurance():
     f.arrow(96, 120, 258, 120, colour=INK, width=2)
     label(f, 150, 108, "ceded 100", size=12)
     # the recoverable, held against collateral
-    base, s, x, w = 372, 1.6, 112, 76
+    base, s, x, w = 356, 1.45, 112, 76
     f.rect(x, base - 70 * s, w, 70 * s, fill=INK)
     f.rect(x, base - 100 * s, w, 30 * s, fill=hatch(f), stroke=INK, stroke_width="2")
     label(f, x + w / 2, base - 35 * s - 4, "70", size=15, on_ink=True)
     label(f, x + w / 2, base - 35 * s + 16, "credit", size=11, on_ink=True)
     label(f, x - 10, base - 85 * s + 5, "−30", anchor="end", size=13)
-    f.arrow(268, 300, x + w + 10, 300, colour=INK, width=2)
-    label(f, 252, 288, "collateral", size=11)
+    f.arrow(276, 196, x + w + 10, base - 50 * s, colour=INK, width=2)
+    label(f, 244, 278, "collateral", anchor="start", size=11)
     return f
 
 

@@ -206,7 +206,8 @@ def _math_tspans(s: str, size: float, ink: str = INK) -> str:
         # a quarter em either side of an operator, whatever spacing was typed
         # A minus with nothing before it (or after another operator or an
         # opening bracket) is a sign, not an operator: −2 keeps its digits.
-        text = re.sub(r"(?<=[^\s(" + re.escape(OPS) + r"])\s*([" + re.escape(OPS) + r"])\s*",
+        # A sign with nothing after it (a rating's A−) is not an operator either.
+        text = re.sub(r"(?<=[^\s(" + re.escape(OPS) + r"])\s*([" + re.escape(OPS) + r"])\s*(?=[^\s)\]])",
                       lambda m: "\u2005" + m.group(1) + "\u2005", text)
         if text.strip("\u2005") in OPS:
             text = text.strip("\u2005")

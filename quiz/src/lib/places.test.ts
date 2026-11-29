@@ -20,13 +20,13 @@ describe('placeOf', () => {
   })
 
   it('puts the quiz, the past papers, the flashcards, the search and the games in Practice', () => {
-    for (const path of ['/', '/practice/quiz', '/project', '/project/pcpa/p-1', '/quiz', '/review', '/papers', '/flashcards', '/search', '/games', '/battle', '/craft/exam-p']) {
+    for (const path of ['/', '/practice/quiz', '/quiz', '/review', '/papers', '/flashcards', '/search', '/games', '/battle', '/craft/exam-p']) {
       expect(placeOf(path)).toBe('practice')
     }
   })
 
-  it('puts Tools, Workflows and Data Sources in Apply', () => {
-    for (const path of ['/apply', '/tools', '/tools/chain-ladder', '/workflows/w-1', '/data-sources/osfi']) {
+  it('puts Projects, Tools, Workflows and Data Sources in Apply', () => {
+    for (const path of ['/apply', '/project', '/project/pcpa/p-1', '/tools', '/tools/chain-ladder', '/workflows/w-1', '/data-sources/osfi']) {
       expect(placeOf(path)).toBe('apply')
     }
   })

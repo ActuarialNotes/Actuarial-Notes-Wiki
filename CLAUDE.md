@@ -103,7 +103,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
 
 ### Inside `quiz/src/`
 - `pages/` — route-level views (Quiz, Review, Dashboard, `PracticeHome.tsx` — Practice's home, `/`:
-  Quiz, Flashcards and Projects as cards — `Landing.tsx` — the Quiz screen, `/practice/quiz` —
+  Quiz and Flashcards as cards — `Landing.tsx` — the Quiz screen, `/practice/quiz` —
   `PastPapers.tsx` — `/papers` — `Flashcards.tsx` — one card at a time under Practice, the exam
   in focus's deck or all of it, its deck in `components/flashcards/DeckPopup.tsx` and adding in
   `components/flashcards/AddCardsSheet.tsx` — `Search.tsx` — the one search — `You.tsx`, `League.tsx` and Settings — the profile, the league and Settings, `/you`, `/you/league`, `/settings`, lazy —
@@ -504,7 +504,10 @@ before touching that area**:
   same way: back to where the reader came from, the level button, more, the article, **Next in
   <objective>** and the fixed **Practice**. **Phase I, Apply, is built** (§7c and §8): **Apply's home** is
   `pages/Apply.tsx` at `/apply` (lazy), outlined cards in this order, each heading tapped
-  into (Projects, its first card, moved to Practice's home with roadmap X12): **Tools** (how many the exam in focus covers, or the
+  into: **Projects** (the exam in focus's briefs and the attempt in progress; for an exam with no
+  project yet, a card marked *Coming soon* whose popup previews the projects being built, with
+  Upgrade to Pro — `components/practice/ProjectPreview.tsx`, `lib/projectPreview.ts`, roadmap
+  X13; Projects moved to Practice with X12 and back the same day), **Tools** (how many the exam in focus covers, or the
   whole catalogue's count when it covers none, and the reader's recent tools as pills with the
   level square of each tool's concept) and **Workflows** (how many are saved and the latest;
   only for accounts that can use Workflows). What each card says is `lib/apply.ts`; a card never
@@ -542,10 +545,9 @@ before touching that area**:
   of the rail on a wide screen. Below `lg` the three screens have no place bar and no top row but
   their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again), and reworked by roadmap X12 (2026-11-29):
   **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus, the question search
-  and three cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
-  (the bank's count and the last quiz on it), **Flashcards** (the exam in focus's cards as level
-  squares and *Continue at*) and **Projects**, drawn only when the exam in focus is sat as a
-  project (PCPA). The Quiz card opens the **Quiz screen** (`pages/Landing.tsx`,
+  and two cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
+  (the bank's count and the last quiz on it) and **Flashcards** (the exam in focus's cards as level
+  squares and *Continue at*). The Quiz card opens the **Quiz screen** (`pages/Landing.tsx`,
   `/practice/quiz`, `QUIZ_SCREEN` in `lib/practiceHome.ts`): the setup popup, Practice Exam and
   Past papers. An old address of the home that asked the builder for something (`/?topic=…`,
   an autostart, `?concept=`) opens the Quiz screen with the same query (`quizScreenRedirect`).
@@ -559,7 +561,7 @@ before touching that area**:
   and reordering; adding is **+**, the **Add cards** sheet (`components/flashcards/AddCardsSheet.tsx`):
   one search drawn like the deck, with today's session, the levelled-up concepts not in the deck
   and the exam's objectives before anything is typed. Practice, shuffle and the back's content
-  are in **More**. `/practice/quiz`, `/papers`, `/flashcards`, `/search` and `/project` are sheets over Practice (`deskPlace`), each
+  are in **More**. `/practice/quiz`, `/papers`, `/flashcards` and `/search` are sheets over Practice (`/project` is a sheet over Apply) (`deskPlace`), each
   with a back arrow to it (`components/practice/PracticeHeader.tsx`) and no phone navigation
   button of its own. **Phase E, the exam switcher, is built** (§6 and §8): one
   exam in focus, the sheet, Add an exam and the date question, read by Today, the exam page,
@@ -1295,7 +1297,7 @@ Other important `lib/` modules:
   comparison), and the reader's ticks (`hooks/useStoreKit.ts`, localStorage). Drawn by
   `components/store/ExamKit.tsx`; pure and tested.
 - `apply.ts` / `attemptOverview.ts` / `toolCatalogue.ts` — **Apply** (`docs/redesign-spec.md`
-  §7c). `apply.ts` is what the home's cards say (and Practice's Projects card): the attempts still open
+  §7c). `apply.ts` is what the home's cards say: the attempts still open
   (`openAttempts`), each card's count (`projectsCount`, `toolsCount`, `workflowsCount`), the
   recent tools still in the catalogue (`recentTools`) and which of the Tools screen's tabs a
   `?tab=` opens (`resolveToolsTab`). `attemptOverview.ts` is an attempt's overview: the four
@@ -2366,7 +2368,8 @@ the code keeps its `cowork*` names.
 **Decided 2026-11-29, not built** (roadmap §3.4: A14, A15, X12): Workflows is the product for
 practising actuaries, and Study Mode's job is to build the audience. Every reader will see
 Workflows as *In Development* with a sign-up for updates; Apply's cards become Workflows, Tools
-and Data Sources; Projects moves to Practice, which opens on Quiz, Flashcards and Projects. The
+and Data Sources, with Projects kept on Apply (revised the same day; Practice opens on Quiz and
+Flashcards, which is built). The
 plans will be named Study, Workflows and Workflows for Teams. Until each is built, what is
 written here and in `docs/cowork.md` is what the code does.
 

@@ -2,10 +2,10 @@ import { test, expect, type Page } from './test'
 import { signIn } from './fixtures/signedIn'
 
 /**
- * Apply's home (docs/redesign-spec.md §7c.1): Tools and Workflows as cards, in
- * that order, each tapped into, each with one count and what the reader last
- * touched. It is the fourth of the places. Projects is a card of Practice's
- * home (roadmap X12), tested here too since a brief is where it started.
+ * Apply's home (docs/redesign-spec.md §7c.1): Projects, Tools and Workflows as
+ * cards, in that order, each tapped into, each with one count and what the
+ * reader last touched. It is the fourth of the places. An exam with no project
+ * yet has a Projects card marked Coming soon, which opens a preview.
  */
 
 const BRIEF = 'Collision Claim Severity'
@@ -59,14 +59,16 @@ test.describe('apply', () => {
 
 const PCPA = [{ exam_id: 'CAS-PCPA', status: 'in_progress', target_date: '2027-06-01' }]
 
-test.describe('projects, on Practice', () => {
+test.describe('projects, on Apply', () => {
   test('is Coming soon on an exam with no project, previewing it with the way to Pro', async ({ page }) => {
     await signIn(page, { examProgress: [{ exam_id: 'P', status: 'in_progress', target_date: '2026-12-03' }] })
     await page.goto('/')
     await expect(page.getByTestId('practice-quiz')).toBeVisible()
-    await expect(page.getByTestId('practice-projects')).toHaveCount(0)
-    await expect(page.getByTestId('practice-projects-soon')).toContainText('Coming soon')
-    await page.getByTestId('practice-projects-soon-open').click()
+    await expect(page.getByText('Projects', { exact: true })).toHaveCount(0)
+    await page.goto('/apply')
+    await expect(page.getByTestId('apply-projects')).toHaveCount(0)
+    await expect(page.getByTestId('apply-projects-soon')).toContainText('Coming soon')
+    await page.getByTestId('apply-projects-soon-open').click()
     await expect(page.getByTestId('project-preview-exam')).toContainText('Simulator')
     await page.getByTestId('project-preview-upgrade').click()
     await expect(page).toHaveURL(/\/upgrade\?for=project$/)
@@ -74,8 +76,8 @@ test.describe('projects, on Practice', () => {
 
   test('tells a Pro reader the preview is theirs when it opens', async ({ page }) => {
     await signIn(page, { pro: true, examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
-    await page.goto('/')
-    await page.getByTestId('practice-projects-soon-open').click()
+    await page.goto('/apply')
+    await page.getByTestId('apply-projects-soon-open').click()
     await expect(page.getByTestId('project-preview-pro')).toBeVisible()
     await expect(page.getByTestId('project-preview-upgrade')).toHaveCount(0)
     await expect(page.getByTestId('project-preview-exam')).toContainText('Triangle workbench')
@@ -84,9 +86,9 @@ test.describe('projects, on Practice', () => {
   test('shows the attempt in progress with its four steps, and opens its overview', async ({ page }) => {
     await signIn(page, { pro: true, examProgress: PCPA })
     await startAttempt(page)
-    await page.goto('/')
-    await expect(page.getByTestId('practice-projects-count')).toHaveText('1 in progress')
-    const attempt = page.getByTestId('practice-attempt')
+    await page.goto('/apply')
+    await expect(page.getByTestId('apply-projects-count')).toHaveText('1 in progress')
+    const attempt = page.getByTestId('apply-attempt')
     await expect(attempt).toContainText(BRIEF)
     await expect(attempt.getByTestId('step-bar')).toHaveAttribute('aria-label', 'Step 1 of 4: Brief')
     await attempt.click()
@@ -95,9 +97,9 @@ test.describe('projects, on Practice', () => {
 
   test('keeps a reader without Pro to the briefs', async ({ page }) => {
     await signIn(page, { examProgress: PCPA })
-    await page.goto('/')
-    await expect(page.getByTestId('practice-projects-count')).toHaveText('3 briefs')
-    await page.getByTestId('practice-projects-open').click()
+    await page.goto('/apply')
+    await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')
+    await page.getByTestId('apply-projects-open').click()
     await expect(page.getByTestId('briefs-catalogue')).toBeVisible()
   })
 })

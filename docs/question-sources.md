@@ -181,7 +181,69 @@ so 155 of the report's samples were missing from 36 questions; they are restored
 report. What the checks taught the tooling is built: the two-way stem diff, every sample kept,
 the line-break, equation and split-table checks (`docs/pdf-question-pipeline.md`). Those checks
 then swept the Exam 5, 6C, 7, 8, 9 and MAS banks: 37 questions were fixed for formatting and
-rechecked on the changed lines. Next: Fall 2017, with the new converter.
+rechecked on the changed lines.
+
+**Fall 2017, 29 Nov.** 28 questions, 70 points (the cover's), `cas6u-2017f-q1`–`q28`, unverified,
+every prompt and exhibit transcribed from the page images. Q2 (telematics UBI) is `off_syllabus`,
+as on the other papers. The new converter's checks ran before the paper was written; what they
+named was read against the report pages: Q11's case-reserve triangle, Q14's and Q22's tables and
+Q27's triangles rebuilt, run-on working split (Q9, Q21, Q27), lost hyphens restored
+(credit-based, low-income, going-concern, long-tailed), every sample kept. Slips kept as printed
+for the fact check: Q15b Sample 1 calls an IRIS 2 of 347% "less than 300%", Sample 2 writes
+1.65% for 165%; Q16a's Company B IRIS 2 omits the /2,400; Q16's report says each company "is in a
+better financial condition" in the part asking why it is the greater concern; Q21's Sample 3
+uses 72-47 and 233 for the exhibit's 57 and 223 (Samples 1 and 2 close at 104.99); Q22c's samples
+disagree on the sign of the differences. Open for the fact check, with the earlier papers'
+warnings as precedent: Q17's RBC (before Rcat and the operational risk charge), Q21's income tax
+(35% rate, AMT and the dividends-received deduction, all changed by the 2017 tax act) and Q14's
+Schedule F (before the 2019 revisions).
+
+**Fall 2016 and Spring 2016, 29 Nov.** Fall 2016: 26 questions, 73.5 points; Spring 2016: 27
+questions, 81.25 points (both the cover's), `cas6u-2016f-q1`–`q26` and `cas6u-2016s-q1`–`q27`,
+unverified, every prompt and exhibit transcribed from the page images. None is off the syllabus.
+The extractor lost two sets of samples, both restored from the report: Fall 2016 Q24 (its whole
+answer, filed as a phantom part e) and Q18b (filed under part a). Also from the pages: Fall 2016
+Q7's report filed under part b, Q12's six samples (the report refers to them by number, so they
+keep their labels), Q11's triangle and Spring 2016 Q26's Contract #1 table. Spring 2016 Q18's
+report blacks out columns (5) to (7) for AY 2001–2009 while its text layer still carries the
+figures; the cells are blank, as printed. Slips kept for the fact check: Fall 2016 Q13a Sample 1
+concludes "Reinsurer B" in Reinsurer A's working; Q18 Sample 2's 75 × (0.09 − 0.03) = 4.6 and
+its whole-year discounting against Sample 1's half-years; Spring 2016 Q14's report and sample
+disagree on the disputed amount (90K against 50,000); Q24a's held reserves (5% = 20, 10% = 25,
+15% = 60); the Booklet's Q12 Part 3I prints "000" in its Prior row. Same stale premises as Fall
+2017 (RBC, the 2017 tax act, Schedule F) in Fall 2016 Q16–Q17 and Q19, Spring 2016 Q14 and Q18.
+
+**Fall 2015, Spring 2015, Fall 2014 and Spring 2014, 29 Nov.** Fall 2015: 26 questions, 77.5
+points; Spring 2015: 26, 81.25; Fall 2014: 25, 81.75; Spring 2014: 27, 87 (each the cover's),
+`cas6u-2015f-*`, `cas6u-2015s-*`, `cas6u-2014f-*`, `cas6u-2014s-*`, unverified, every prompt and
+exhibit transcribed from the page images. None is off the syllabus. The converter's faults on
+these papers, each fixed by hand against the report pages: the report's running header leaking
+into Fall 2015's text; stray `(BY PART, AS APPLICABLE)` header text (Spring 2015); a `Part a` /
+`Part b` eaten at the start of a report line, which filed a report under the wrong part (Spring
+2015 Q4, Q6, Q12; Spring 2014 Q10, Q11; Fall 2014 Q20); `Alternatively:` before every sample where
+the report prints `Sample 1, 2 …` (the printed labels restored); Fall 2014 Q23b's figures under
+the wrong years. Spring 2014 Q18 carries the CAS's addendum (`cas-6u-spring-2014-addendum`): its
+two further samples, under the addendum's own title. Spring 2015 Q14's eight flattened triangles
+are rebuilt. Report slips are kept as printed for the fact check, for example Spring 2015 Q13's
+Sample 2 dividing by Sample 1's 73,225, Fall 2014 Q18's R5 in whole dollars, Spring 2014 Q18's
+6441.35M for 641.35M and Fall 2014 Q18's booklet surplus "\$5,3000,00". 
+**Fall 2013 and Fall 2012, 29 Nov: all fourteen papers are converted.** Fall 2013: 29 questions;
+Fall 2012: 31; 87 points each, the cover's (`cas6u-2013f-*`, `cas6u-2012f-*`), unverified, every
+prompt and exhibit transcribed from the page images. Their reports print no point values, so
+every part's points are the booklet's. The extractor reads both layouts now (`1. Sample Answers`
+/ `1. Examiner's Report`; `1) Sample Answer` with `Part a.` heads), but on them it still
+misfiles, and each of these was put right by hand against the report pages: a part whose label
+line carries text (`d. Any two of the following:`) was appended to the part before it (Fall 2013
+Q16d, Q17b; most of Fall 2012's parts b to d), and a report whose lettered paragraphs open on a
+bare `a.` line was filed whole under one part (Fall 2013 Q5, Q21, Q27). Fall 2013 Q11's report
+prints its sample by program, each with its own a–d, and is regrouped by part; Fall 2012 Q24
+and Q27 are single prompts the report answered by component and by company. Slips kept for
+the fact check include Fall 2012 Q16's two totals (2459 against 2359, the 100 of policyholder
+dividends) and Q20 Answer 2's 1.0815 for 1.0855.
+
+The bank: **376 questions over the fourteen papers**, all unverified except the 131 of the
+first five; four `off_syllabus` (the telematics questions). Next: the nine new papers' fact
+checks, as packets by paper, and the stale premises the Fall 2017 entry lists.
 
 **Question info** now prints a question's own paper's total from `data/casPassMarks.json`
 (`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't

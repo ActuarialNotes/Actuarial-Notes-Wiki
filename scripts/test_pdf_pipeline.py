@@ -695,6 +695,52 @@ class TestExam6USpring2017(unittest.TestCase):
         self.assertIn("| Net premium | 6,900 |", md)
 
 
+class TestExam6UOldLayouts(unittest.TestCase):
+    """Exam 6U's two oldest reports: Fall 2013 numbers `1. Sample Answers` /
+    `1. Examiner's Report`, Fall 2012 `1) Sample Answer` with `Part a.` heads."""
+
+    FALL_2013 = (
+        "Fall 2013 Exam 6US \u2013 Sample Answers and Examiner\u2019s Report\n"
+        "General comments:\n--Some text.\n\n"
+        "1. Sample Answers\n\na. Any two of the following:\n\nRaw data was exposure.\n\n"
+        "b. Any two of the following:\n\nInsurers had a competitive market.\n\n"
+        "1. Examiner\u2019s Report\n\nAll parts are fairly straightforward.\n\n"
+        "a. Most common errors were related to expertise.\n\n"
+        "b. Most common errors were related to perspective.\n\n"
+        "2. Sample Answers\n\nThe whole answer.\n\n2. Examiner\u2019s Report\n\nCandidates did well.\n"
+    )
+    FALL_2012 = (
+        "1) Sample Answer\nPart a.\n\nPrior approval limits increases.\n\nCompulsory coverage.\n\n"
+        "Part b.\n\nimpose fines\n\n"
+        "Examiner\u2019s Report\nPart a.  Candidates in general responded well.\n"
+        "Part b. Candidates also responded well.\n\n"
+        "2)  Sample Answer\nPart a.\n\nAn answer.\n\nExaminer\u2019s Report\nPart a. Fine.\n"
+    )
+
+    def test_fall_2013(self):
+        bounds = px.segment(self.FALL_2013, px.LEGACY_QUESTION_RE)
+        self.assertEqual([b.num for b in bounds], [1, 2])
+        q1 = px.parse_legacy_question(self.FALL_2013[bounds[0].start : bounds[0].end])
+        self.assertEqual([p["label"] for p in q1["parts"]], ["a", "b"])
+        self.assertIn("Raw data was exposure.", q1["parts"][0]["samples"][0])
+        self.assertTrue(q1["parts"][0]["report"].startswith("Most common errors"))
+        self.assertIn("perspective", q1["parts"][1]["report"])
+        self.assertIn("fairly straightforward", q1["examiner_report"])
+        q2 = px.parse_legacy_question(self.FALL_2013[bounds[1].start : bounds[1].end])
+        self.assertEqual(q2["solution"], "The whole answer.")
+        self.assertEqual(q2["examiner_report"], "Candidates did well.")
+
+    def test_fall_2012(self):
+        bounds = px.segment(self.FALL_2012, px.LEGACY_QUESTION_RE)
+        self.assertEqual([b.num for b in bounds], [1, 2])
+        q1 = px.parse_legacy_question(self.FALL_2012[bounds[0].start : bounds[0].end])
+        self.assertEqual([p["label"] for p in q1["parts"]], ["a", "b"])
+        self.assertIn("Compulsory coverage.", q1["parts"][0]["samples"][0])
+        self.assertEqual(q1["parts"][1]["samples"], ["impose fines"])
+        self.assertTrue(q1["parts"][0]["report"].startswith("Candidates in general"))
+        self.assertTrue(q1["parts"][1]["report"].startswith("Candidates also"))
+
+
 class TestExam7Layouts(unittest.TestCase):
     """The two report layouts the Exam 7 papers added.
 

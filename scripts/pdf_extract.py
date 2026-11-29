@@ -1463,9 +1463,16 @@ def _split_samples(chunk: str) -> list[str]:
 # are lettered `a)` or `a.` inside them. Or — the other shape those reports use
 # — each part is its own block: a `Part a` line, that part's model solutions,
 # and that part's own `Examiner's Comments`, then `Part b` over again.
+#
+# Exam 6U's two oldest reports number their questions without the word:
+# Fall 2013 heads each `1. Sample Answers` (then `1. Examiner's Report`), and
+# Fall 2012 `1) Sample Answer`, its parts `Part a.` lines with no sample
+# markers under them, and its commentary under a bare `Examiner's Report`.
 LEGACY_QUESTION_RE = re.compile(
-    r"(?m)^[ \t]*Question[ \t]+(\d{1,3})"
-    r"(?:[ \t]+Sample[ \t]+(?:Answers?|Solutions?)\b|[ \t]*:?[ \t]*$)"
+    r"(?m)^[ \t]*(?:Question[ \t]+(?=\d)|(?=\d{1,3}[.)][ \t]+Sample[ \t]+Answers?[ \t]*$))"
+    r"(\d{1,3})"
+    r"(?:[.)][ \t]+Sample[ \t]+Answers?[ \t]*$"
+    r"|[ \t]+Sample[ \t]+(?:Answers?|Solutions?)\b|[ \t]*:?[ \t]*$)"
 )
 # Exam 6C Fall 2013 is a third variant: each `Question N` gives an `Answer key:`
 # (the points the graders credited), then `Actual candidate answer for full
@@ -1477,7 +1484,8 @@ LEGACY_SAMPLE_RE = re.compile(
     r"[ \t]*:?[ \t]*$"
 )
 LEGACY_COMMENT_RE = re.compile(
-    "(?mi)^[ \t]*Examiners?['’]?s?[ \t]+(?:Comments?\\b|report[ \t]*:)[ \t]*:?[ \t]*"
+    "(?mi)^[ \t]*(?:\\d{1,3}[.)][ \t]+)?Examiners?['’]?s?[ \t]+"
+    "(?:Comments?\\b|report[ \t]*(?::|(?=[ \t]*$)))[ \t]*:?[ \t]*"
 )
 # `a)` or `a.` opening a line. The full stop has to be followed by a space or
 # the line's end, so `e.g.` never reads as part e.
@@ -1492,14 +1500,20 @@ def _legacy_label(m: re.Match[str]) -> str:
     return (m.group(1) or m.group(2)).lower()
 # `Part a` alone on its line: a part's own block when model solutions follow
 # it, and merely a heading inside the commentary when they do not.
-LEGACY_PART_HEAD_RE = re.compile(r"(?mi)^[ \t]*Part[ \t]+\(?([a-h])\)?[ \t]*:?[ \t]*$")
+LEGACY_PART_HEAD_RE = re.compile(r"(?mi)^[ \t]*Part[ \t]+\(?([a-h])\)?[ \t]*[:.]?[ \t]*$")
 # The commentary names its parts in prose as often as with a label:
 # `Part a) of the problem required …`, `The b. part requires …`,
 # `For the a. part, candidates would …`, or `a)` alone on a line.
+# Exam 6U Fall 2013 labels its commentary `a. Most common errors …`; Fall
+# 2012 `Part a.  Candidates …`, whose full stop goes with the label.
 LEGACY_COMMENT_PART_RE = re.compile(
-    r"(?mi)^[ \t]*(?:Part[ \t]+\(?([a-h])\)?(?=[\s),:.]|$)|\(?([a-h])\)"
-    r"|(?:The|For[ \t]+the)[ \t]+([a-h])\.?[ \t]+part\b)"
+    r"(?mi)^[ \t]*(?:Part[ \t]+\(?([a-h])\)?(?=[\s),:.]|$)(?:[.:](?=[ \t]))?|\(?([a-h])\)"
+    r"|(?:The|For[ \t]+the)[ \t]+([a-h])\.?[ \t]+part\b|([a-h])\.(?=[ \t]+[A-Z]))"
 )
+
+
+def _comment_label(m: re.Match[str]) -> str:
+    return (m.group(1) or m.group(2) or m.group(3) or m.group(4)).lower()
 
 
 def _legacy_part_blocks(text: str) -> list[re.Match[str]]:
@@ -1546,7 +1560,7 @@ def _parse_legacy_part_blocks(text: str, heads: list[re.Match[str]]) -> dict:
     for label, comment in comments:
         named = []
         for m in LEGACY_COMMENT_PART_RE.finditer(comment):
-            other = (m.group(1) or m.group(2) or m.group(3)).lower()
+            other = _comment_label(m)
             if other in parts and (not named or other > named[-1][0]):
                 named.append((other, m))
         if len({other for other, _ in named}) < 2:
@@ -1586,7 +1600,22 @@ def parse_legacy_question(text: str) -> dict:
     parts: dict[str, CasPart] = {}
     loose: list[str] = []
     current: str | None = None
-    for sample in (s for s in LEGACY_SAMPLE_RE.split(samples_block) if s.strip()):
+    # `Part a.` heads with no sample markers anywhere (Exam 6U Fall 2012): each
+    # head's text, to the next head, is that part's one sample.
+    heads: list[re.Match[str]] = []
+    if not LEGACY_SAMPLE_RE.search(samples_block):
+        for m in LEGACY_PART_HEAD_RE.finditer(samples_block):
+            if not heads or m.group(1).lower() > heads[-1].group(1).lower():
+                heads.append(m)
+    for i, head in enumerate(heads):
+        stop = heads[i + 1].start() if i + 1 < len(heads) else len(samples_block)
+        chunk = samples_block[head.end() : stop].strip()
+        part = parts.setdefault(head.group(1).lower(), CasPart(label=head.group(1).lower()))
+        if len(chunk) > 2:
+            part.samples.append(chunk)
+    if heads and samples_block[: heads[0].start()].strip():
+        loose.append(samples_block[: heads[0].start()].strip())
+    for sample in (s for s in LEGACY_SAMPLE_RE.split(samples_block) if s.strip() and not heads):
         marks: list[re.Match[str]] = []
         for m in LEGACY_PART_RE.finditer(sample):
             # Letters only climb inside one sample: an `a)` below a `c)` is a
@@ -1613,7 +1642,7 @@ def parse_legacy_question(text: str) -> dict:
     overall = report_block.strip()
     marks = []
     for m in LEGACY_COMMENT_PART_RE.finditer(report_block):
-        label = (m.group(1) or m.group(2) or m.group(3)).lower()
+        label = _comment_label(m)
         if label in parts and (not marks or label > marks[-1][0]):
             marks.append((label, m))
     if marks:

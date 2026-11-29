@@ -36,6 +36,9 @@ Probability); look at them rendered before you start.
   and centred on the letters, space around a binary operator (not around a sign: −2), and real
   sub- and superscripts. Write it plainly with `_` and `^` (`"σ_X σ_Y"`, `"X_{(1)}"`,
   `"(E ∪ F)^c"`) or the Unicode forms (`"E₁"`, `"X²"`), with spaces around `=`.
+- **Weight.** Nothing is drawn thin: the kit floors every line at 1.8 px (`MIN_STROKE`) and
+  thickens the set symbols to match the bold letters. Don't try to get under it; if a line
+  wants to recede, make it dashed or shorter, not lighter.
 - **Labels.** `label(f, x, y, "text", size=13, on_ink=False)`: bold, one to three words, under
   28 characters, never a sentence or an equation. Text on a solid ink shape needs
   `on_ink=True`. Name things where they are; no legend. Real numbers where a worked value

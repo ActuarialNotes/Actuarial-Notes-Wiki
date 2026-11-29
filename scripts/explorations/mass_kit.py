@@ -19,8 +19,32 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from figure_kit import (  # noqa: E402
-    INK, GREY, DIM, Fig, vcard, BX0, BY0, BX1, BY1, BCX, BCY, BW, BH,
+    INK, GREY, DIM, Fig, BX0, BY0, BX1, BY1, BCX, BCY, BW, BH,
 )
+import figure_kit as _fk  # noqa: E402
+
+# No line in a Mass figure is lighter than this: a hairline beside 2 px shapes
+# and bold labels reads as a mistake at phone size. The hatch patterns (in
+# <defs>) and the card's own edge are not drawing and keep their weight.
+MIN_STROKE = 1.8
+
+
+class MassFig(Fig):
+    def raw(self, s: str) -> None:
+        def floor(m):
+            return f'stroke-width="{max(float(m.group(1)), MIN_STROKE):g}"'
+        super().raw(re.sub(r'stroke-width="([\d.]+)"', floor, s))
+
+    def svg(self) -> str:
+        # figure_kit's `.thin` class fixes a line at 1.4 px whatever width the
+        # builder asked for; here it is the floor instead
+        return super().svg().replace(".thin  { fill: none; stroke-width: 1.4;",
+                                     f".thin  {{ fill: none; stroke-width: {MIN_STROKE};")
+
+
+def vcard(alt: str = "") -> MassFig:
+    """The figure card (figure_kit.vcard), with the Mass line-weight floor."""
+    return MassFig(_fk.VW, _fk.VH, alt=alt, oy=_fk.OY)
 
 SURF = "var(--surf)"   # the ground: knock-outs, cut lines, a hole in a shape
 SOFT = "var(--soft)"   # the one faint fill, for a frame such as S; use sparingly
@@ -64,8 +88,11 @@ FUNCS = {"Var", "Cov", "Corr", "Beta", "Gamma", "ln", "log", "exp", "Pr", "CV", 
 OPS = "=+−×÷∩∪\\≤≥<>·|"
 # symbols whose glyph in a sans face is small or sits low: drawn larger and
 # lifted so their middle meets the letters' middle
-BIG = {"∩": (1.2, -0.04), "∪": (1.2, -0.04), "\\": (1.15, 0.0), "×": (1.15, 0.0),
-       "≤": (1.1, 0.0), "≥": (1.1, 0.0)}
+# (scale, lift, outline): ∩ and ∪ stay shorter than a capital, since a heavy
+# ∪ as tall as the letters is a U; the outline brings their stroke up to the
+# bold letters' weight
+BIG = {"∩": (1.08, -0.02, 0.05), "∪": (1.08, -0.02, 0.05), "\\": (1.0, 0.0, 0.03),
+       "×": (1.15, 0.0, 0.04), "≤": (1.1, 0.0, 0.04), "≥": (1.1, 0.0, 0.04)}
 _SUB = dict(zip("₀₁₂₃₄₅₆₇₈₉₍₎ᵢⱼₙₓ", "0123456789()ijnx"))
 _SUP = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹ᶜⁿ⁻", "0123456789cn−"))
 _GREEK = "αβγδεζηθικλμνξπρστυφχψωΓΔΘΛΞΠΣΦΨΩ"
@@ -117,13 +144,18 @@ def _runs(s: str) -> list[tuple[str, str]]:
     return runs
 
 
-def _math_tspans(s: str, size: float) -> str:
+def _math_tspans(s: str, size: float, ink: str = INK) -> str:
     out, level = [], 0.0          # level: the baseline offset in force
-    def put(text, fs, want, weight=None):
+    def put(text, fs, want, weight=None, thicken=0.0):
         nonlocal level
         attrs = f'font-size="{fs:.1f}"'
         if weight:
             attrs += f' font-weight="{weight}"'
+        if thicken:
+            # outlined in its own colour: as heavy as the bold letters beside
+            # it, without the bold face's ∪ turning into a U
+            attrs += (f' stroke="{ink}" stroke-width="{thicken:.2f}"'
+                      ' stroke-linejoin="round" paint-order="stroke"')
         if abs(want - level) > 0.01:
             attrs += f' dy="{want - level:.2f}"'
             level = want
@@ -142,9 +174,9 @@ def _math_tspans(s: str, size: float) -> str:
             text = text.strip("\u2005")
         for tok in re.findall("[" + re.escape("".join(BIG)) + "]|[^" + re.escape("".join(BIG)) + "]+", text):
             if tok in BIG:
-                k, lift = BIG[tok]
+                k, lift, heavy = BIG[tok]
                 # regular weight: in a bold sans a large ∪ reads as the letter U
-                put(tok, size * k, lift * size, weight=400)
+                put(tok, size * k, lift * size, weight=400, thicken=size * heavy)
             else:
                 put(tok, size, 0.0)
     if abs(level) > 0.01:
@@ -159,7 +191,7 @@ def label(f: Fig, x, y, s, anchor="middle", size=13, bold=True, on_ink=False):
     style = f"font-size:{size}px" + (";fill:var(--surf)" if on_ink else "")
     cls = ' class="bold"' if bold else ""
     s = str(s)
-    body = _math_tspans(s, size) if is_math(s) else _esc(s)
+    body = _math_tspans(s, size, SURF if on_ink else INK) if is_math(s) else _esc(s)
     f.raw(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}"{cls} style="{style}">{body}</text>')
 
 

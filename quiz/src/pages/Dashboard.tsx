@@ -19,10 +19,10 @@ import { DayNoteCard, SessionCard } from '@/components/today/SessionCard'
 import { SessionLengthSheet } from '@/components/today/SessionLengthSheet'
 import { SyllabusOverlay, SyllabusPanel, type SyllabusObjective } from '@/components/today/SyllabusPanel'
 import {
+  AnalyticsLockedPanel,
   AnalyticsLockedTile,
   AnalyticsTile,
   DaysLeft,
-  PaceMyPlanRow,
   SyllabusTile,
   WeekRow,
 } from '@/components/today/TodayTiles'
@@ -67,6 +67,7 @@ import { supabase } from '@/lib/supabase'
 import { syllabusObjectives } from '@/lib/syllabusObjectives'
 import { dayNote, dayPractice, dayTitle, planDayView, planTickPct, sessionConceptKeys, sessionWalk, weeksAround } from '@/lib/todaySession'
 import { cn } from '@/lib/utils'
+import { examAccentStyle } from '@/lib/examColors'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
@@ -76,7 +77,7 @@ import { upgradePath } from '@/lib/upgradeBenefits'
 
 // Lazy: none of these is on Today's first paint.
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
-const AnalyticsSummaryPeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsSummaryPeek })))
+const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
@@ -432,6 +433,7 @@ export default function Dashboard() {
       onKeepGoing={session.keepGoing}
       expanded={wide}
       reading={todayReading}
+      pace={!isPro && !subscriptionLoading ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
   ) : session.empty ? (
     <section aria-label="Today's session" className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5 lg:rounded-3xl lg:p-7')}>
@@ -464,7 +466,7 @@ export default function Dashboard() {
 
   return (
     <>
-    <div className={cn(GROUND, 'relative min-h-dvh')}>
+    <div className={cn(GROUND, 'relative min-h-dvh')} style={activeKey ? examAccentStyle(activeKey) : undefined}>
       <div>
         <div
           className="mx-auto w-full max-w-[460px] px-3 pb-6 pt-3 lg:max-w-[1104px] lg:px-8 lg:pb-14 lg:pt-10"
@@ -515,36 +517,36 @@ export default function Dashboard() {
                     onOpen={() => setOverlay('syllabus')}
                   />
                 </div>
-                {!isPro && !subscriptionLoading && (
-                  <PaceMyPlanRow to={upgradePath('plan')} dateLabel={shortDate} />
-                )}
                 <div className="border-t border-border pt-7">
-                  {isPro && trends && answerRows && accuracyPct !== null && examLabel ? (
-                    <button
-                      type="button"
-                      onClick={() => setOverlay('analytics')}
-                      aria-haspopup="dialog"
-                      aria-label={`Analytics, last ${TILE_SPAN} days`}
-                      data-testid="today-analytics"
-                      className="flex w-full flex-wrap items-end gap-x-10 gap-y-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <h2 className="flex basis-full items-center gap-2 text-xl font-bold">
+                  {subscriptionLoading ? null : !isPro ? (
+                    <AnalyticsLockedPanel to={upgradePath('analytics')} />
+                  ) : trends && answerRows && accuracyPct !== null && examLabel ? (
+                    <div className="flex flex-col gap-4" data-testid="today-analytics-panel">
+                      <button
+                        type="button"
+                        onClick={() => setOverlay('analytics')}
+                        aria-haspopup="dialog"
+                        aria-label={`Analytics: ${accuracyPct}% accuracy over ${TILE_SPAN} days`}
+                        data-testid="today-analytics"
+                        className="flex items-center gap-2 self-start rounded-lg text-xl font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
                         Analytics
                         <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                      </h2>
-                      <Suspense fallback={null}>
-                        <AnalyticsSummaryPeek
+                      </button>
+                      <Suspense fallback={<div className="h-[220px]" />}>
+                        <AnalyticsPanel
                           trends={trends}
                           rows={answerRows}
                           examLabel={examLabel}
                           syllabus={activeSyllabus}
                           questions={allQuestions}
-                          accuracyPct={accuracyPct}
+                          onOpen={() => setOverlay('analytics')}
+                          onConcept={openSyllabusConcept}
                         />
                       </Suspense>
-                    </button>
+                    </div>
                   ) : (
-                    <div className="max-w-[240px]">{subscriptionLoading ? null : analyticsTile}</div>
+                    <div className="max-w-[240px]">{analyticsTile}</div>
                   )}
                 </div>
               </section>
@@ -555,9 +557,6 @@ export default function Dashboard() {
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} className={cn('px-2 pt-5', dim)} />
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} className={cn('-mx-0.5 pt-4', dim)} />
               <div className="pt-4">{sessionCard}{podcast}</div>
-              {!isPro && !subscriptionLoading && (
-                <PaceMyPlanRow to={upgradePath('plan')} dateLabel={shortDate} className={cn('mt-2.5', dim)} />
-              )}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} />
                 {subscriptionLoading ? <span /> : analyticsTile}

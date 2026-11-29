@@ -1,18 +1,20 @@
 // "Your plan" (docs/study-plan-generation.md, "Changing the plan"): every
 // setting a paid plan is built from, each on its row, opened from Today's
-// Edit plan. The exam date, ready date and order open the plan's own setup at
-// that step; Study vacation opens its sheet; Refresh builds today's plan again
-// from the reader's levels as they are now, with the same settings.
+// Edit plan. The exam date, ready date and order each open the step of Add an
+// exam that asks it (PlanStepSheet below); Study vacation opens its sheet; Refresh builds today's plan again
+// from the reader's levels as they are now, with the same settings, and Today
+// plays the plan forming in the sheet's place (PlanRefreshSheet below).
 
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Row } from '@/components/you/rows'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
-import { CheckMark } from '@/components/CheckMark'
+import { PlanForming } from '@/components/switcher/PlanForming'
+import { ExamDateStep, ReadyDateStep, StrategyStep, type ExamChoice } from '@/components/switcher/AddExamFlow'
 import { RestAdvice } from '@/components/today/RestAdvice'
-import type { StudyPlanConfig } from '@/lib/studyPlan'
+import type { StudyPlan, StudyPlanConfig, TargetStrengthLevel } from '@/lib/studyPlan'
 import { nextVacationDay, vacationSummary, vacationTester } from '@/lib/studyVacation'
 import { cn } from '@/lib/utils'
 
@@ -48,7 +50,6 @@ export function PlanSheet({
   onClose: () => void
 }) {
   const titleId = useId()
-  const [refreshed, setRefreshed] = useState(false)
   const vacation = vacationSummary(config, today)
   // Two weeks of study with no day off: the sheet says so, under the row.
   const restless = examDate !== null && examDate > today &&
@@ -89,17 +90,13 @@ export function PlanSheet({
           variant="edge"
           className="w-full gap-2"
           data-testid="plan-refresh"
-          onClick={() => { onRefresh(); setRefreshed(true) }}
+          onClick={onRefresh}
         >
-          {refreshed
-            ? <CheckMark className="h-5 w-5 text-foreground" />
-            : <RefreshCw className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />}
-          {refreshed ? 'Plan refreshed' : 'Refresh plan'}
+          <RefreshCw className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+          Refresh plan
         </Button>
-        <p className="text-[13px] leading-snug" aria-live="polite">
-          {refreshed
-            ? "Today's plan is built again from your levels as they are now."
-            : 'Builds the plan again from your levels now, with the same settings.'}
+        <p className="text-[13px] leading-snug">
+          Builds the plan again from your levels now, with the same settings.
         </p>
       </div>
 
@@ -108,6 +105,87 @@ export function PlanSheet({
       <Button size="main" className="w-full" onClick={onClose}>
         Done
       </Button>
+    </Popup>
+  )
+}
+
+/**
+ * Refresh plan's answer: the rebuilt plan forming, from the ready date back to
+ * today, the way Add an exam shows a new plan. Empty (and busy) until the
+ * rebuilt plan arrives.
+ */
+export function PlanRefreshSheet({
+  plan, examDate, examKey, examName, onDone,
+}: {
+  plan: StudyPlan | null
+  examDate: string | null
+  examKey: string
+  examName: string
+  onDone: () => void
+}) {
+  return (
+    <Popup onClose={onDone} label="Your study plan" full>
+      {plan
+        ? <PlanForming plan={plan} examDate={examDate} examKey={examKey} examName={examName} onDone={onDone} />
+        : <div className="flex min-h-[320px] flex-1" data-testid="plan-forming" aria-busy="true" />}
+    </Popup>
+  )
+}
+
+export type PlanStep = 'date' | 'ready' | 'order'
+
+/**
+ * One setting of the plan, asked the way Add an exam asks it: the exam date,
+ * the ready date or the order. Saving hands the answer up; Back (when the
+ * sheet was opened from Your plan) returns there.
+ */
+export function PlanStepSheet({
+  step, exam, examDate, config, error, onBack, onClose, onExamDate, onReadyDate, onOrder,
+}: {
+  step: PlanStep
+  exam: ExamChoice
+  examDate: string | null
+  config: StudyPlanConfig
+  error?: string | null
+  onBack?: () => void
+  onClose: () => void
+  onExamDate: (date: string | null) => void | Promise<void>
+  onReadyDate: (date: string) => void
+  onOrder: (order: TargetStrengthLevel) => void
+}) {
+  const label = step === 'date' ? 'When is your exam?' : step === 'ready' ? 'When do you want to be ready?' : 'How do you want to study?'
+  return (
+    <Popup onClose={onClose} label={`${label} ${exam.name}`}>
+      {step === 'ready' && examDate ? (
+        <ReadyDateStep
+          exam={exam}
+          examDate={examDate}
+          initial={config.targetReadyDate}
+          confirmLabel="Save"
+          onBack={onBack}
+          onClose={onClose}
+          onConfirm={onReadyDate}
+        />
+      ) : step === 'order' ? (
+        <StrategyStep
+          exam={exam}
+          initial={config.targetStrengthLevel}
+          confirmLabel="Save"
+          onBack={onBack}
+          onClose={onClose}
+          onConfirm={onOrder}
+        />
+      ) : (
+        <ExamDateStep
+          exam={exam}
+          mode="edit"
+          current={examDate}
+          error={error}
+          onBack={onBack}
+          onClose={onClose}
+          onConfirm={onExamDate}
+        />
+      )}
     </Popup>
   )
 }

@@ -774,7 +774,9 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   selected cell into the answer. Exam-day rules (Off / Warn / Enforce, per mode) check formulas
   against Pearson VUE's published function list, read off its file by
   `scripts/spreadsheet_functions.py`. See `docs/question-spreadsheet.md`. Its "Not yet" list is
-  what's open. *(Built 2026-11-08.)*
+  what's open. *(Built 2026-11-08.)* **Extended 2026-11-29** to the SOA's ALTAM and ASTAM, sat with
+  Excel at Prometric (a second profile, no function list, the keys the SOA disables), and a reader
+  without Pro keeps the buttons, each opening a Pro popup over the question.
 - **L21: a suggested grade for a written part's final figure (built 2026-11-08).** The numeric
   check (`lib/numericCheck.ts`) reads the reader's final figure and the part's accepted figures —
   its `### Answer` line, or where each sample answer ends — and suggests Full credit, Partial or

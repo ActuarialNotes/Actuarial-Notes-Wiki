@@ -48,6 +48,8 @@ import { usePageKeyboard } from '@/hooks/useKeyboard'
 import { trackQuizStarted, trackQuestionAnswered, trackQuizCompleted, trackFirstQuiz, trackFirstCorrect, trackReminderSession } from '@/lib/analytics'
 import { LoadingMark } from '@/components/LoadingMark'
 import { spreadsheetProfileFor } from '@/data/examSpreadsheets'
+import SpreadsheetProPopup from '@/components/quiz/SpreadsheetProPopup'
+import { useQuestionSheetStore } from '@/stores/questionSheetStore'
 import { useSubscription } from '@/hooks/useSubscription'
 import { examAccentStyle } from '@/lib/examColors'
 import { lazyRoute } from '@/lib/lazyRoute'
@@ -179,6 +181,8 @@ export default function Quiz() {
     setSheetOpen,
   } = useQuizStore()
   const { isPro, loading: subscriptionLoading } = useSubscription()
+  const sheetProPrompt = useQuestionSheetStore(s => s.proPrompt)
+  const setSheetProPrompt = useQuestionSheetStore(s => s.setProPrompt)
 
   // A quiz outlives this page: the reader can go anywhere in the app mid-quiz
   // and the "Return to quiz" pill (components/QuizResumeButton.tsx) brings them
@@ -436,7 +440,7 @@ export default function Quiz() {
   // for a pending selection) — incomplete submissions are caught with a confirm dialog
   const showConfirmButton = !isLocked && (pendingAnswer !== null || currentQuestion?.type === 'multi-part')
 
-  const anyDialogOpen = showMore || showSignInPrompt || showQuitDialog || showIncompletePartsDialog || showSelfGradeScreen || showShortcutsHelp || showSettings || showQuestionInfo || gradePrompt !== null
+  const anyDialogOpen = showMore || showSignInPrompt || showQuitDialog || showIncompletePartsDialog || showSelfGradeScreen || showShortcutsHelp || showSettings || showQuestionInfo || gradePrompt !== null || sheetProPrompt
 
   // Per-part grades for a multi-part question, read back from the store keyed
   // by part label (the store keys them as `${id}__${label}`).
@@ -746,15 +750,17 @@ export default function Quiz() {
   // The exam this question is from, as its logo in the header's right corner.
   const examLogoKey = EXAM_LABEL_TO_ID[currentQuestion.exam]
   // The spreadsheet the exam is sat with, if any — what Open in Spreadsheet
-  // offers. Using it is Pro's: a free reader's More row leads to Upgrade, and
-  // the parts carry no Use spreadsheet button.
+  // offers. Using it is Pro's: a free reader still has the More row and the
+  // parts' Use spreadsheet buttons, and each opens the Pro popup over the
+  // question rather than leaving it.
   const sheetProfile = spreadsheetProfileFor(examLogoKey)
   const sheetAllowed = !!sheetProfile && isPro
+  const sheetLocked = !!sheetProfile && !subscriptionLoading && !isPro
   const sheetRow = !sheetProfile || subscriptionLoading
     ? undefined
     : isPro
       ? { open: sheetOpen, onToggle: () => setSheetOpen(!sheetOpen) }
-      : { locked: true as const }
+      : { locked: true as const, onOpen: () => setSheetProPrompt(true) }
 
   const examWord = mode === 'mock-exam' ? 'exam' : 'quiz'
 
@@ -920,7 +926,8 @@ export default function Quiz() {
           essaySelfGrades={currentQuestion.type === 'multi-part' ? partGradeMap : undefined}
           onEssaySelfGrade={currentQuestion.type === 'multi-part' ? setPartGrade : undefined}
           conceptNames={conceptNames}
-          spreadsheet={sheetAllowed}
+          spreadsheet={sheetAllowed || sheetLocked}
+          spreadsheetLocked={sheetLocked}
         />
       </div>
 
@@ -983,6 +990,9 @@ export default function Quiz() {
           />
         </Suspense>
       </div>
+    )}
+    {sheetProPrompt && sheetProfile && sheetLocked && (
+      <SpreadsheetProPopup profile={sheetProfile} onClose={() => setSheetProPrompt(false)} />
     )}
     <ConceptPopup />
     </>

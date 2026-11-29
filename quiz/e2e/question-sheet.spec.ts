@@ -5,7 +5,9 @@ import { signIn } from './fixtures/signedIn'
 // spreadsheet holding its own tables, docked beside it; a selected cell drops
 // into the answer with Insert; the exam-day rules refuse or flag a function the
 // Pearson VUE spreadsheet doesn't have; and the sheet pops out into a window.
-// The spreadsheet is Pro's: a reader without Pro gets a row that leads to Upgrade.
+// ALTAM and ASTAM open Excel, as the SOA sits them at Prometric. The
+// spreadsheet is Pro's: a reader without Pro keeps the buttons, and each opens
+// a Pro popup over the question.
 
 async function openQuestion(page: Page, ids: string) {
   await signIn(page, { pro: true })
@@ -93,19 +95,45 @@ test.describe('question spreadsheet', () => {
     await expect(sheet).toHaveCount(0)
   })
 
-  test('without Pro, the row leads to Upgrade and no part offers the spreadsheet', async ({ page }) => {
+  test('without Pro, the buttons stay and open the Pro popup over the question', async ({ page }) => {
     await signIn(page, { pro: false })
     await page.goto('/quiz?ids=cas5-2013f-q21')
     const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
     const more = page.getByRole('button', { name: 'More', exact: true })
     await expect(startQuiz.or(more).first()).toBeVisible()
     if (await startQuiz.isVisible()) await startQuiz.click()
-    await expect(page.getByRole('button', { name: 'Use spreadsheet' })).toHaveCount(0)
+
+    // A part's Use spreadsheet opens the popup, and the question stays put.
+    const part = page.getByTestId('part-spreadsheet-pro').first()
+    await expect(part).toBeVisible()
+    await part.click()
+    const popup = page.getByRole('dialog', { name: 'The spreadsheet comes with Pro' })
+    await expect(popup).toBeVisible()
+    await expect(page).toHaveURL(/\/quiz\?/)
+    await expect(page.locator('.question-sheet-grid')).toHaveCount(0)
+    await popup.getByRole('button', { name: 'Not now' }).click()
+    await expect(popup).toHaveCount(0)
+
+    // More's row does the same, and the popup's button is the way to Upgrade.
     await more.click()
     const row = page.getByTestId('more-spreadsheet-pro')
     await expect(row).toContainText('Pro')
     await row.click()
+    await expect(popup).toBeVisible()
+    await expect(page).toHaveURL(/\/quiz\?/)
+    await popup.getByRole('link', { name: 'Upgrade to Pro' }).click()
     await expect(page).toHaveURL(/\/upgrade$/)
+  })
+
+  test('opens Excel for an SOA exam sat with it', async ({ page }) => {
+    await openQuestion(page, 'altam-001')
+    const sheet = page.getByRole('dialog', { name: 'Spreadsheet for this question' })
+    // Excel has no published function list, so the rules are Off and Enforce.
+    await sheet.getByRole('button', { name: /Excel/ }).click()
+    const menu = sheet.getByRole('menu')
+    await expect(menu.getByRole('menuitemradio')).toHaveCount(2)
+    await expect(menu.getByRole('menuitemradio', { name: /Warn/ })).toHaveCount(0)
+    await expect(menu).toContainText('What the exam’s Excel allows')
   })
 
   test('offers no spreadsheet for an exam sat without one', async ({ page }) => {

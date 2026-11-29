@@ -133,7 +133,6 @@ def deductible_rating():
     f.rect(px(ler), y2, px(1) - px(ler), h, fill=INK)
     label(f, (px(ler) + px(1)) / 2, y2 + h / 2 + 6, "0.865", size=15, on_ink=True)
     label(f, px(0), y2 - 12, "250 deductible", anchor="start", size=13)
-    f.line(px(ler), y1 + h + 8, px(ler), y2 + h + 8, **DASH)
     label(f, px(ler / 2), y2 + h + 28, "LER 0.135", anchor="start", size=13)
     return f
 
@@ -281,9 +280,9 @@ def schedule_rating():
                stroke_width="2")
     y = y0 + 5 * step
     _hrect(f, px(level), y, px(100) - px(level), row_h)
-    f.rect(px(80), y, px(level) - px(80), row_h, fill=INK)
+    f.rect(px(83), y, px(level) - px(83), row_h, fill=INK)
     label(f, 116, y + row_h / 2 + 5, "modifier", anchor="end", size=12)
-    label(f, (px(80) + px(level)) / 2, y + row_h / 2 + 5, "0.95", size=13, on_ink=True)
+    label(f, (px(83) + px(level)) / 2, y + row_h / 2 + 5, "0.95", size=13, on_ink=True)
     return f
 
 
@@ -294,7 +293,7 @@ def retrospective_rating():
     f = vcard()
     bp, lcf, tm, lo, hi = 100, 1.10, 1.03, 300, 800
     base, k, w = 340, 0.235, 58
-    xs = [74, 166, 258]
+    xs = [62, 146, 230]
     for x, loss in zip(xs, (100, 350, 800)):
         r = (bp + loss * lcf) * tm
         charged = min(max(r, lo), hi)
@@ -336,7 +335,7 @@ def self_insured_retention():
     yr = base - k * R
     f.line(BX0 + 6, yr, BX1 - 6, yr, **DASH)
     baseline(f, BX0 + 6, BX1 - 6, base)
-    label(f, 266, yr - 10, "SIR 250", anchor="end", size=12)
+    label(f, BX1 - 4, yr - 10, "SIR 250", anchor="end", size=12)
     building(f, 304, (yr + base) / 2 + 2, 40, solid=True)
     tower(f, 304, yr - 100, 52, solid=False)
     return f
@@ -379,7 +378,7 @@ def reinsurance():
 def lifetime_value():
     f = vcard()
     profit = [-34, 22, 30, 26, 21, 16]
-    base, k = 314, 1.55
+    base, k = 300, 1.7
     w, step, x0 = 20, 30, 46
     for i, v in enumerate(profit):
         cx = x0 + i * step
@@ -388,8 +387,8 @@ def lifetime_value():
         else:
             f.rect(cx - w / 2, base - v * k, w, v * k, fill=INK)
             label(f, cx, base + 20, str(i + 1), size=12, bold=False)
-    label(f, x0 + w / 2 + 8, base + 36, "year 1", anchor="start", size=12)
-    label(f, x0 + w / 2 + 8, base + 56, "−34", anchor="start", size=12)
+    label(f, x0, base - 9, "1", size=12, bold=False)
+    label(f, x0, base - profit[0] * k + 20, "−34", size=12)
     # the lifetime column: the later profits stacked, the first year's loss taken off
     cx, cw = 278, 56
     pos = [v for v in profit if v > 0]
@@ -447,14 +446,6 @@ def loss_reserving():
     c = 52
     x0, y0 = BCX - 2.5 * c + 22, BY0 + 34
     _grid(f, x0, y0, c)
-    # the valuation date runs along the latest diagonal
-    pts = []
-    for i in range(5):
-        pts += [(x0 + (5 - i) * c, y0 + i * c), (x0 + (5 - i) * c, y0 + (i + 1) * c)]
-        if i < 4:
-            pts.append((x0 + (4 - i) * c, y0 + (i + 1) * c))
-    f.poly(pts, cls="", fill="none", stroke=INK, stroke_width="3",
-           stroke_linejoin="round")
     label(f, x0 + 5 * c, y0 + 5 * c + 22, "to estimate", anchor="end", size=13)
     return f
 

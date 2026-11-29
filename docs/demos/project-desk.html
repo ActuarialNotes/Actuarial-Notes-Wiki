@@ -1,5 +1,6 @@
 <title>Project Desk</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one desk of project cards; a project is a work surface with a top row,
    the environment, and a fixed foot holding Submit. Ink style: nothing filled at
@@ -269,6 +270,103 @@ pre.sql{font-family:var(--mono);font-size:13px;background:var(--soft);border-rad
 .notes{display:grid;gap:10px}
 .note{border-left:3px solid var(--fg);padding:2px 0 2px 12px;font-size:14px}
 .gain{display:inline-flex;gap:6px;align-items:center;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--strong);font-size:13px}
+
+/* ── Bauhaus pass: geometry and three primaries carry meaning; rules are square and black;
+   words are on demand. Circle blue = engagement / full credit, square red = audit / none,
+   triangle yellow = model / partial, diamond = memo. */
+:root{--blue:#1740c9;--red:#d42a20;--yellow:#f2b600;--on-blue:#fff;--on-red:#fff;--on-yellow:#0a0a0a;
+  --ok:#1740c9;--bad:#d42a20;--part:#f2b600;--okw:rgb(23 64 201 / .10);--badw:rgb(212 42 32 / .10);--partw:rgb(242 182 0 / .22);
+  --line:#d4d4d4;--strong:#0a0a0a;--ring:rgb(23 64 201 / .45);--sans:'Jost',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#7892ff;--red:#ff5d50;--yellow:#ffc933;--on-blue:#000;--on-red:#000;--on-yellow:#000;
+  --ok:#7892ff;--bad:#ff5d50;--part:#ffc933;--okw:rgb(120 146 255 / .16);--badw:rgb(255 93 80 / .16);--partw:rgb(255 201 51 / .2);--line:#333;--strong:#fff;--ring:rgb(120 146 255 / .6)}}
+:root[data-theme="dark"]{--blue:#7892ff;--red:#ff5d50;--yellow:#ffc933;--on-blue:#000;--on-red:#000;--on-yellow:#000;
+  --ok:#7892ff;--bad:#ff5d50;--part:#ffc933;--okw:rgb(120 146 255 / .16);--badw:rgb(255 93 80 / .16);--partw:rgb(255 201 51 / .2);--line:#333;--strong:#fff;--ring:rgb(120 146 255 / .6)}
+body{font-family:var(--sans);font-size:16px}
+h1{font-size:clamp(44px,8vw,76px);line-height:.92;font-weight:700;letter-spacing:-.03em}
+h2{font-size:22px}h3{font-size:18px;font-weight:600}
+.card,.cell,.tw,.memo,.panel,.chart,.checks,.step,.hint,.reply,.toolchip,.calc,.screen,.key,pre.sql,.tag,.sq,.squares .sq,.seg,.seg button,.chip,.clock,.meter,.xpbar,.btn,input[type=text],input[type=number],select,textarea,.fbar .ref,.typed,.legend code,.gain,.need{border-radius:0}
+.card,.tw,.cell,.chart,.checks,.step,.reply,.toolchip,.panel,.calc,.seg,.btn,.chip,input[type=text],input[type=number],select,textarea,.fbar .ref,.gain{border:1.5px solid var(--fg)}
+.btn{font-weight:600;letter-spacing:.01em}
+.btn.round{border-radius:50%;width:40px;height:40px;padding:0;flex:none;font:700 16px var(--mono)}
+.btn.round svg{width:20px;height:20px}
+.btn.sm.round{width:34px;height:34px}
+.ibtn[aria-pressed="true"]{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
+.seg{padding:0;gap:0}.seg button{height:34px}
+.sq{border-color:var(--fg)}
+.ptop{border-bottom:2px solid var(--fg)}
+.foot{border-top:2px solid var(--fg)}
+.goalbar{border-bottom:1.5px solid var(--fg)}
+.overlay .panel{box-shadow:10px 10px 0 var(--fg)}
+@media (max-width:560px){.panel{border-radius:0;box-shadow:none}}
+.memo{border:0;border-left:6px solid var(--fg)}
+.note{border-left:6px solid var(--yellow)}
+.key.tvm{background:var(--fg)}
+.lr.odd{box-shadow:inset 0 -3px 0 var(--red)}
+.audit td.flag{background:var(--partw);box-shadow:inset 0 0 0 2px var(--fg)}
+.clock i,.xpbar i{background:var(--blue)}
+/* shapes */
+.shape{width:64px;height:64px;display:grid;place-items:center;flex:none;font:700 19px var(--mono)}
+.shape.circle{border-radius:50%}
+.shape.tri{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.shape.tri>*{margin-top:38%;font-size:15px}
+.shape.diamond{transform:rotate(45deg) scale(.72)}
+.shape.diamond>*{transform:rotate(-45deg) scale(1.2)}
+.shape.blue{background:var(--blue);color:var(--on-blue)}
+.shape.red{background:var(--red);color:var(--on-red)}
+.shape.yellow{background:var(--yellow);color:var(--on-yellow)}
+.shape.ink{background:var(--fg);color:var(--bg)}
+.shape.sm{width:18px;height:18px}
+.shape.lg{width:92px;height:92px}
+.shape.lg svg{width:38px;height:38px}
+/* desk */
+.desk-head{padding-block:36px 20px;align-items:end}
+.stats{gap:18px;align-items:flex-end}
+.stat{display:grid;justify-items:center;gap:6px}
+.xpline{height:8px;background:var(--soft);border:1.5px solid var(--fg)}
+.xpline i{display:block;height:100%;background:var(--blue);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-block:22px 10px}
+.flow .loopi{display:flex;align-items:center;gap:8px;font-weight:600}
+.flow .arrow{width:26px;height:2px;background:var(--fg)}
+.kinds{display:flex;gap:8px;flex-wrap:wrap;margin-block:10px 20px}
+.kindbtn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1.5px solid var(--fg);font-weight:600}
+.kindbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0;border-left:1.5px solid var(--fg);border-top:1.5px solid var(--fg);margin-bottom:28px;padding-bottom:0}
+.pcard{border:0;border-right:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);padding:18px;min-height:230px;gap:14px;background:var(--bg);transition:background .15s}
+.pcard:hover{transform:none;background:var(--soft)}
+.pcard .code{font-weight:700;font-size:15px}
+.pcard h3{font-size:22px;line-height:1.1;margin-top:auto;font-weight:600}
+.pcard .best{margin-top:0;gap:5px;color:var(--fg)}
+.pcard .sq{width:14px;height:14px}
+.startmark{margin-left:auto;width:0;height:0;border-left:14px solid var(--blue);border-top:9px solid transparent;border-bottom:9px solid transparent}
+/* steps */
+.trackrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.track{display:flex;align-items:center}
+.stepdot{width:32px;height:32px;border-radius:50%;border:2px solid var(--fg);display:grid;place-items:center;font:700 13px var(--mono);background:var(--bg);color:var(--fg);flex:none}
+.stepdot.done{background:var(--fg);color:var(--bg)}
+.stepdot.next{border-color:var(--blue);background:var(--blue);color:var(--on-blue)}
+.stepdot.popin{animation:pop .45s}
+.stepline{width:22px;height:2px;background:var(--line);flex:none}
+.stepline.done{background:var(--fg)}
+.nextlabel{font-weight:600;font-size:17px}
+/* results */
+.mk{width:14px;height:14px;flex:none;margin-top:5px}
+.mk.ok{border-radius:50%;background:var(--blue)}
+.mk.part{background:var(--yellow);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.mk.bad{background:var(--red)}
+.squares .sq.on{background:var(--fg)}
+/* information on demand */
+.pop{position:fixed;z-index:80;background:var(--bg);color:var(--fg);border:2px solid var(--fg);box-shadow:6px 6px 0 var(--blue);padding:14px 16px;display:grid;gap:6px;font-size:15px;line-height:1.45}
+.pop b{font-size:16px}
+.pop[hidden],.foldb[hidden]{display:none}
+body.explain{cursor:help}
+body.explain *{cursor:help!important}
+.xray{outline:2px dashed var(--blue)!important;outline-offset:2px}
+/* folded reference cards */
+.fold{padding:0;gap:0}
+.foldh{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 16px;font-weight:600;text-align:left}
+.foldh::after{content:"+";font:700 20px var(--mono)}
+.fold.open .foldh::after{content:"−"}
+.foldb{padding:0 16px 16px;display:grid;gap:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -405,7 +503,7 @@ PROJ.push({id:'triangle',icon:'triangle',title:'Reserve Review',exam:'Exam 5',ki
    const hl=h('button',{class:'btn sm',id:'tri-hl','aria-pressed':'false',onclick:e=>{highlight=!highlight;usedHL=true;e.currentTarget.setAttribute('aria-pressed',String(highlight));e.currentTarget.textContent=highlight?'Highlight on':'Highlight';render()}},'Highlight');
    bigEl=h('div',{class:'big num'},'$0k');deltaEl=h('div',{class:'delta mute'});tblEl=h('div',{class:'tw'});ultEl=h('div',{class:'tw'});
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},
-    h('div',{class:'stack',style:'min-width:0'},h('div',{class:'row'},h('h2',{class:'grow'},'Reported link ratios'),hl),h('p',{class:'small mute'},'Losses in $000. Each ratio is one year\'s reported losses at the later age over the earlier age.'),tblEl,h('div',{class:'row'},h('span',{class:'label'},'Average'),seg)),
+    h('div',{class:'stack',style:'min-width:0'},h('div',{class:'row'},h('h2',{class:'grow'},'Link ratios'),hl),tblEl,h('div',{class:'row'},h('span',{class:'label'},'Average'),seg)),
     h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Unpaid estimate'),bigEl,deltaEl,h('div',{},h('div',{class:'row small'},h('span',{class:'grow'},'Tail factor'),h('b',{class:'num',id:'tail-v'},'1.000')),tailIn)),ultEl))));
    tailIn.addEventListener('input',()=>{$('#tail-v').textContent=tailSel.toFixed(3)});
    render()},
@@ -463,8 +561,7 @@ PROJ.push({id:'sheet',icon:'sheet',title:'Rate Indication',exam:'Exam 5',kind:'E
     if(e.key.startsWith('Arrow')){e.preventDefault();if(e.key==='ArrowUp')rw=Math.max(1,rw-1);if(e.key==='ArrowDown')rw=Math.min(NR,rw+1);if(e.key==='ArrowLeft')ci=Math.max(0,ci-1);if(e.key==='ArrowRight')ci=Math.min(COLS.length-1,ci+1);select(COLS[ci]+rw)}
     else if(e.key.length===1&&!(cells[selRef]&&cells[selRef].fixed)){e.preventDefault();fin.value=e.key;fin.focus()}});
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{style:'min-width:0'},h('div',{class:'fbar'},refEl,fin,h('button',{class:'btn sm',id:'fill-down',onclick:fillDown},'Fill down')),errEl,tbl),
-    h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'Exam-day rules'),h('p',{class:'small'},'Only these functions work on this sheet:'),h('p',{class:'mono small'},ALLOWED.join(', ')),h('p',{class:'small mute'},'Anything else shows #NAME?. While a formula is being typed, tap a cell to put its address in.')),
-     h('div',{class:'hint'},'The dashed cells are the answer. Write row 2, then use Fill down. Use $B$6 for a cell every row shares.')))));
+    h('div',{class:'stack'},h('div',{class:'card stack fold'},h('h3',{},'Exam-day rules'),h('p',{class:'small'},'Only these functions work on this sheet:'),h('p',{class:'mono small'},ALLOWED.join(', ')),h('p',{class:'small mute'},'Anything else shows #NAME?. While a formula is being typed, tap a cell to put its address in.'))))));
    select('H2')},
   destroy(){document.removeEventListener('keydown',this._k)},
   grade(){const get=ref=>{try{const v=value(ref);return typeof v==='number'?v:NaN}catch(e){return NaN}};const close=(x,y,tol=1e-6)=>Math.abs(x-y)<=tol*Math.max(1,Math.abs(y));
@@ -514,7 +611,7 @@ PROJ.push({id:'notebook',icon:'notebook',title:'Committee Memo',exam:'Exam 5',ki
     h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'Calculation'),h('span',{class:'small mute'},'name = calculation')),calcEl),
     h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'Memo'),wordsEl),h('div',{class:'stack',style:'padding:12px;gap:8px'},ta,chipsEl)),
     h('div',{class:'cell'},h('div',{class:'ch'},h('span',{class:'label'},'What the committee reads')),outEl)),
-    h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'Linked or typed'),h('p',{class:'small'},h('span',{class:'linked'},'Underlined'),' values come from the calculation and follow the data.'),h('p',{class:'small'},h('span',{class:'typed'},'Amber'),' numbers were typed by hand. ',h('span',{class:'typed wrong'},'Red'),' ones match nothing.')),h('div',{class:'hint'},'Severity is losses per claim. Pure premium is losses per exposure.')))));
+    h('div',{class:'stack'},h('div',{class:'card stack fold'},h('h3',{},'Linked or typed'),h('p',{class:'small'},h('span',{class:'linked'},'Underlined'),' values come from the calculation and follow the data.'),h('p',{class:'small'},h('span',{class:'typed'},'Amber'),' numbers were typed by hand. ',h('span',{class:'typed wrong'},'Red'),' ones match nothing.'))))));
    render()},
   grade(){const{env}=run();const A=analyze(env);const sv=Lo/C,pp=Lo/E;const close=(x,y)=>x!=null&&Math.abs(x-y)<=1e-6*Math.abs(y);
    const links=new Set(A.parts.filter(p=>p.t==='link').map(p=>p.name));const wrong=A.typed.filter(p=>!p.ok);
@@ -596,7 +693,7 @@ PROJ.push({id:'audit',icon:'audit',title:'Loan Schedule Audit',exam:'Exam FM',ki
   function rule(k,col){const rw=rows[k];if(col==='beg')return k===0?{text:'The amount borrowed',exp:Lo}:{text:`Last year's ending balance`,exp:rows[k-1].end};if(col==='pay')return{text:'The level payment, the same every year',exp:P};if(col==='int')return{text:`Beginning × ${pc(i,2)} = ${nd(rw.beg,2)} × ${pc(i,2)}`,exp:rw.beg*i};if(col==='prin')return{text:`Payment − Interest = ${nd(rw.pay,2)} − ${nd(rw.int,2)}`,exp:rw.pay-rw.int};return{text:`Beginning − Principal = ${nd(rw.beg,2)} − ${nd(rw.prin,2)}`,exp:rw.beg-rw.prin}}
   const flags=new Set(),checks=new Map();const MAXF=5;let sel=null,tbl,panel;
   function render(){tbl.replaceChildren(h('table',{class:'audit'},h('thead',{},h('tr',{},h('th',{},'Year'),['beg','pay','int','prin','end'].map(c=>h('th',{},NAME[c])))),h('tbody',{},rows.map((rw,k)=>h('tr',{},h('td',{class:'c0'},String(k+1)),['beg','pay','int','prin','end'].map(col=>{const key=k+'-'+col;const c=checks.get(key);return h('td',{class:'num'+(flags.has(key)?' flag':'')+(sel===key?' sel':'')+(c==='ok'?' cok':c==='off'?' coff':''),tabindex:0,role:'button','data-key':key,onclick:()=>{sel=key;render()},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}}},(c==='ok'?'✓ ':c==='off'?'✗ ':'')+nd(rw[col],2))}))))));
-   if(!sel){panel.replaceChildren(h('span',{class:'label'},'Inspector'),h('p',{class:'small mute'},'Tap a number in the schedule to inspect it.'))}
+   if(!sel){panel.replaceChildren(h('span',{class:'label'},'Inspector'),h('div',{class:'shape circle ink',style:'opacity:.15'}))}
    else{const[k,col]=sel.split('-');const R=rule(+k,col);const c=checks.get(sel);const on=flags.has(sel);
     panel.replaceChildren(h('span',{class:'label'},'Year '+(+k+1)+' · '+NAME[col]),h('div',{class:'big num',style:'font-size:24px'},nd(rows[+k][col],2)),h('p',{class:'small'},h('b',{},'Should be: '),R.text),
      c?h('p',{class:c==='ok'?'ok':'bad',style:'font-weight:650'},c==='ok'?'✓ It works out to '+nd(R.exp,2)+'. This cell is right.':'✗ It works out to '+nd(R.exp,2)+'. The sheet is off by '+nd(Math.abs(rows[+k][col]-R.exp),2)+'.'):h('button',{class:'btn',id:'aud-check',onclick:()=>{const good=Math.abs(rows[+k][col]-R.exp)<0.005;checks.set(sel,good?'ok':'off');strike(good?NOTE.G4:NOTE.D4,0,.06);render()}},'Check it'),
@@ -609,7 +706,7 @@ PROJ.push({id:'audit',icon:'audit',title:'Loan Schedule Audit',exam:'Exam FM',ki
     {label:'Flag three mistakes',done:flags.size>=3,tip:unflagged?`A ✗ is where a mistake starts. Select it and flag it. ${flags.size} of 3 flagged.`:`Find the next ✗. Cells after a mistake only carry it, so they check out fine. ${flags.size} of 3 flagged.`,focus:unflagged?(sel===unflagged?'#aud-flag':`td[data-key="${unflagged}"]`):null}]},
    mount(el){tbl=h('div',{class:'tw'});panel=h('div',{class:'card stack'});
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},tbl),
-    h('div',{class:'stack'},panel,h('div',{class:'card stack'},h('h3',{},'How each row should work'),h('div',{class:'legend'},h('div',{},h('code',{},'Interest'),' = Beginning × ',pc(i,2)),h('div',{},h('code',{},'Principal'),' = Payment − Interest'),h('div',{},h('code',{},'Ending'),' = Beginning − Principal'),h('div',{},h('code',{},'Next beginning'),' = this Ending'),h('div',{},h('code',{},'Payment'),' = ',nd(P,2),' every year')))))));render()},
+    h('div',{class:'stack'},panel,h('div',{class:'card stack fold'},h('h3',{},'How each row should work'),h('div',{class:'legend'},h('div',{},h('code',{},'Interest'),' = Beginning × ',pc(i,2)),h('div',{},h('code',{},'Principal'),' = Payment − Interest'),h('div',{},h('code',{},'Ending'),' = Beginning − Principal'),h('div',{},h('code',{},'Next beginning'),' = this Ending'),h('div',{},h('code',{},'Payment'),' = ',nd(P,2),' every year')))))));render()},
   grade(){const out=[];let falseF=0;const found=new Set();
    for(const k of rowsE){const col=COL[E[k]];const key=k+'-'+col;const label={rate:'Interest at the wrong rate',sign:'Principal used last year\'s interest',carry:'Beginning balance copied from the row above',typo:'Payment typed with two digits swapped'}[E[k]];
     if(flags.has(key)){out.push({label,detail:`Year ${k+1}: found.`,pts:25,max:25});found.add(key)}
@@ -654,7 +751,7 @@ PROJ.push({id:'inbox',icon:'inbox',title:'Rate Review Week',exam:'Exam 5',kind:'
     {label:'Finish the week',done:ended,tip:wait.length?`${wait.length} waiting in the inbox. Open one and reply, or let it go.`:'Nothing is waiting. Next message skips ahead.',focus:wait.length?(wait.some(m=>m.id===openId)?'.reply:not([disabled])':'.msgrow.unread'):'#next-msg'},
     {label:'Keep 12 hours for the analysis',done:hours>=12,tip:'You are under 12 hours. Submit to see what that cost.'}]},
    mount(el){listEl=h('div',{class:'card',style:'padding:0;overflow:hidden'});viewEl=h('div');barEl=h('i');meterEl=h('i');hrsEl=h('b',{class:'num'});dayEl=h('b');
-   el.append(h('div',{class:'wrap stack'},h('div',{class:'card stack'},h('div',{class:'row'},dayEl,h('span',{class:'grow'}),hrsEl,h('button',{class:'btn sm',id:'next-msg',onclick:nextMsg},'Next message ▸▸')),h('div',{class:'clock'},barEl),h('div',{class:'days'},[1,2,3,4,5,6,7].map(d=>h('span',{},'Day '+d))),h('div',{class:'row small',style:'margin-top:6px'},h('span',{class:'grow'},'Your hours. The line is the 12 the analysis needs.')),h('div',{class:'meter'},meterEl,h('span',{class:'mark'}))),h('div',{class:'mail'},listEl,viewEl)));
+   el.append(h('div',{class:'wrap stack'},h('div',{class:'card stack'},h('div',{class:'row'},dayEl,h('span',{class:'grow'}),hrsEl,h('button',{class:'btn sm',id:'next-msg',onclick:nextMsg},'Next message ▸▸')),h('div',{class:'clock'},barEl),h('div',{class:'days'},[1,2,3,4,5,6,7].map(d=>h('span',{},'Day '+d))),h('div',{style:'height:6px'}),h('div',{class:'meter'},meterEl,h('span',{class:'mark'}))),h('div',{class:'mail'},listEl,viewEl)));
    renderList();renderView();paintClock()},
   start(){running=true;last=performance.now();timer=setInterval(tick,100)},
   destroy(){clearInterval(timer)},stop(){running=false;clearInterval(timer)},
@@ -709,7 +806,7 @@ PROJ.push({id:'sql',icon:'sql',title:'Claims Join',exam:'PCPA',kind:'Model build
    mount(el){useEl=h('div',{class:'row'});qbEl=h('div',{class:'qb'});sqlEl=h('pre',{class:'sql'});resEl=h('div',{class:'tw'});
    in1=h('input',{type:'number',id:'sql-a1','aria-label':'Answer 1',oninput:e=>{a1=e.target.value;render()}});in2=h('input',{type:'number',id:'sql-a2','aria-label':'Answer 2',oninput:e=>{a2=e.target.value;render()}});
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('div',{class:'card'},qbEl),sqlEl,useEl,resEl),
-    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Questions'),h('label',{class:'stack',style:'gap:6px'},h('span',{},'1. How many claims match no policy?'),in1),h('label',{class:'stack',style:'gap:6px'},h('span',{},'2. How many distinct claims are on Restaurant policies?'),in2)),h('div',{class:'hint'},`claims has ${clm.length} rows. policies has ${pol.length}.`)))));render()},
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Questions'),h('label',{class:'stack',style:'gap:6px'},h('span',{},'1. How many claims match no policy?'),in1),h('label',{class:'stack',style:'gap:6px'},h('span',{},'2. How many distinct claims are on Restaurant policies?'),in2))))));render()},
   grade(){const x1=+a1,x2=+a2;return{checks:[
     {label:'Claims with no policy',detail:`Yours ${a1||'none'}, the true count ${truthOrph}.`,pts:x1===truthOrph?50:0,max:50},
     {label:'Distinct claims on Restaurant policies',detail:x2===truthRest?`${truthRest}, each claim counted once.`:x2===restStar&&restStar!==truthRest?`${x2} counts the duplicated rows. Distinct claims: ${truthRest}.`:`Yours ${a2||'none'}, the true count ${truthRest}.`,pts:x2===truthRest?50:(x2===restStar?20:0),max:50}],
@@ -748,7 +845,7 @@ PROJ.push({id:'sim',icon:'sim',title:'Deductible Simulation',exam:'Exam P',kind:
    const inp=h('input',{type:'number',step:'0.0001',id:'sim-exact',placeholder:'0.0000','aria-label':'Exact probability',oninput:e=>{ans=e.target.value;paint()}});
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'min-width:0'},h('div',{class:'card'},h('p',{},`Exponential losses, mean ${n0(th)}. Deductible ${n0(d)}. Given a payment, P(payment > ${n0(t)})?`)),h('div',{class:'row'},h('button',{class:'btn',onclick:()=>runN(100)},'+100'),h('button',{class:'btn',id:'sim-1000',onclick:()=>runN(1000)},'+1,000'),h('button',{class:'btn',id:'sim-10000',onclick:()=>runN(10000)},'+10,000'),h('span',{class:'small mute'},'payments: ',nEl)),
     h('div',{class:'chart'},h('div',{class:'label',style:'margin-bottom:6px'},'Estimate as payments add up'),c1),h('div',{class:'chart'},h('div',{class:'label',style:'margin-bottom:6px'},'Payments, with the ',n0(t),' line'),c2)),
-    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Simulated'),estEl,ciEl),h('div',{class:'card stack'},h('span',{class:'label'},'Your exact answer'),inp,h('p',{class:'small mute'},'Your answer is drawn on the chart: green inside the simulated band, red outside it.'))))));
+    h('div',{class:'stack'},h('div',{class:'card stack'},h('span',{class:'label'},'Simulated'),estEl,ciEl),h('div',{class:'card stack'},h('span',{class:'label'},'Your exact answer'),inp)))));
    requestAnimationFrame(paint);window.addEventListener('resize',this._rs=()=>paint())},
   destroy(){window.removeEventListener('resize',this._rs)},
   grade(){const x=+ans,p=n?k/n:0,half=n?1.96*Math.sqrt(p*(1-p)/n):1;
@@ -800,7 +897,7 @@ PROJ.push({id:'calc',icon:'calc',title:'Car Loan Payment',exam:'Exam FM',kind:'E
    const keys=h('div',{class:'keys'},KEYS.map(([k,c])=>h('button',{class:'key '+c,onclick:()=>press(k),'aria-label':k==='−'?'minus':k==='±'?'change sign':k==='←'?'backspace':k},k)));
    document.addEventListener('keydown',this._k=e=>{if(document.querySelector('.overlay')||(document.activeElement&&document.activeElement.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' ')))return;const m={'*':'×','/':'÷','-':'−','+':'+','Enter':'=','=':'=','Backspace':'←','.':'.'};if(/^[0-9]$/.test(e.key))press(e.key);else if(m[e.key]){e.preventDefault();press(m[e.key])}});
    el.append(h('div',{class:'wrap'},h('div',{class:'cols'},h('div',{class:'stack',style:'align-items:center'},h('div',{class:'calc'},h('div',{class:'screen'},lblEl,scrEl),keys,regEl)),
-    h('div',{class:'stack'},h('div',{class:'card stack'},h('h3',{},'How this calculator works'),h('p',{class:'small'},'Type a number, then a register key (N, I/Y, PV, PMT, FV) to store it. CPT then a register computes it.'),h('p',{class:'small'},h('b',{},'I/Y is the rate per period'),', in percent. The arithmetic keys work before storing, so 6 ÷ 12 = then I/Y stores 0.5.')),h('div',{class:'card stack'},h('span',{class:'label'},'Your keystrokes'),logEl)))));paint()},
+    h('div',{class:'stack'},h('div',{class:'card stack fold'},h('h3',{},'How this calculator works'),h('p',{class:'small'},'Type a number, then a register key (N, I/Y, PV, PMT, FV) to store it. CPT then a register computes it.'),h('p',{class:'small'},h('b',{},'I/Y is the rate per period'),', in percent. The arithmetic keys work before storing, so 6 ÷ 12 = then I/Y stores 0.5.')),h('div',{class:'card stack'},h('span',{class:'label'},'Your keystrokes'),logEl)))));paint()},
   destroy(){document.removeEventListener('keydown',this._k)},
   grade(){const got=lastCpt&&lastCpt.k==='PMT'?Math.abs(lastCpt.v):NaN;const R=lastCpt?lastCpt.regs:regs;const ok=Math.abs(got-truth)<0.006;const notes=[];
    if(R.FV!==0)notes.push(`FV still held ${n0(R.FV)} from the last user when you computed. The payment was for a loan that also pays ${n0(R.FV)} at the end.`);
@@ -821,42 +918,87 @@ let cur=null;
 let frame=null;
 function teardown(){frame=null;if(!cur)return;clearInterval(cur.tick);cur.inst.destroy&&cur.inst.destroy();cur=null;document.querySelectorAll('.overlay').forEach(o=>o.remove())}
 
-function desk(){teardown();document.title='Project Desk';const v=$('#view');v.replaceChildren();window.scrollTo(0,0);
- const lvl=levelOf(save.xp),into=save.xp%300;const squares=Object.values(save.best).reduce((s,b)=>s+starsOf(b),0);
- const soundBtn=h('button',{class:'btn sm','aria-pressed':String(save.sound),onclick:e=>{save.sound=!save.sound;persist();e.currentTarget.textContent=save.sound?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',String(save.sound))}},save.sound?'Sound on':'Sound off');
- const bar=h('i',{style:'width:0%'});
- v.append(h('div',{class:'wrap'},
-  h('header',{class:'desk-head'},h('div',{class:'stack',style:'gap:8px'},h('span',{class:'label'},'Actuarial Notes · Projects preview'),h('h1',{},'Project Desk'),h('p',{class:'mute',style:'max-width:60ch'},'Nine short projects, one for each way of working: a reserving bench, an exam-day sheet, a notebook, a chain of calculators, an audit, an inbox, SQL, a simulator and a calculator. Each takes a few minutes and ends in a graded result.')),
-   h('div',{class:'stats'},h('div',{class:'stat'},h('div',{class:'label'},'Level'),h('div',{class:'v'},String(lvl)),h('div',{class:'xpbar'},bar),h('div',{class:'small mute num'},into+' / 300 XP')),h('div',{class:'stat'},h('div',{class:'label'},'Gems'),h('div',{class:'v num'},String(save.gems))),h('div',{class:'stat'},h('div',{class:'label'},'Squares'),h('div',{class:'v num'},squares+' / 27')),soundBtn)),
-  h('div',{class:'loop',role:'list'},[['1. Brief','A memo, and the job in one line'],['2. Work','Steps tick off as you go, and the next move pulses'],['3. Submit','When every step is done'],['4. Results','Graded against the truth, with what to fix']].map(([b,s])=>h('div',{role:'listitem'},h('b',{},b),h('span',{},s)))),
-  h('div',{class:'grid'},PROJ.map(p=>{const firstNew=PROJ.find(x=>save.best[x.id]==null);const best=save.best[p.id];const st=best!=null?starsOf(best):0;return h('button',{class:'card pcard',onclick:()=>{location.hash=p.id}},
-   h('div',{class:'row',style:'align-items:flex-start'},h('div',{class:'tile'},svg(ICON[p.icon])),h('div',{class:'grow'},h('h3',{},p.title),h('div',{class:'small mute'},p.env))),
-   h('p',{class:'small'},p.pitch),
-   h('div',{class:'meta'},p===firstNew?h('span',{class:'tag solid'},'Start here'):null,h('span',{class:'tag'},p.exam),h('span',{class:'tag'},p.kind),h('span',{class:'tag'},'About '+p.mins+' min')),
-   h('div',{class:'best'},[0,1,2].map(k=>h('span',{class:'sq'+(k<st?' on':'')})),h('span',{},best!=null?'Best '+best:'Not tried yet')))})),
-  h('p',{class:'small mute',style:'padding-bottom:32px'},'Every case is invented and its data drawn from a model the grader knows. Nothing here calls an AI model. Progress is kept in this browser only.')));
- requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=(into/300*100)+'%'))}
+/* ───────── Information on demand: press i and touch anything, or right-click / long-press ───────── */
+const popEl=h('div',{class:'pop',hidden:true,role:'note'});document.body.append(popEl);
+let explain=false,xray=null;
+const I=(el,t,b)=>{el.dataset.it=t;el.dataset.ib=b;return el};
+const TOOLD={'Develop to ultimate':'Multiplies reported losses by the selected development factor, giving what the year should finally cost.','Trend losses':'Moves ultimate losses forward to the cost level of the period the new rates will cover, at the annual trend you set, over 2.5 years.','On-level premium':'Restates earned premium at today\'s rates, so past premium is comparable with what would be charged now.','Loss ratio':'Trended ultimate losses divided by on-level premium: the share of each premium dollar that goes to losses.','Indicated change':'Compares the loss ratio with the permissible loss ratio. Above it, rates need to rise by the difference; below it, they can fall.','Cape Cod':'A reserving method that reads its expected loss ratio from a triangle. This job has no triangle.','Present value':'Discounts future payments to today. It needs a payment pattern, which this job does not have.','Credibility weight':'Blends your experience with a complement when the data is thin. It needs a complement, which this job does not have.'};
+const KEYD={'N':'Number of payments. Type a number and press N to store it.','I/Y':'Interest rate per payment period, in percent. For monthly payments, store the annual rate divided by 12.','PV':'Present value: the amount borrowed today.','PMT':'The level payment each period. Press CPT, then PMT, to compute it from the other four.','FV':'Future value: any amount still owed after the last payment. For a loan paid off in full, it must be 0.','CPT':'Compute. Press it, then the register you want solved from the other four.','CLR TVM':'Clears all five registers to zero. Do this before a new problem: the last one\'s numbers are still stored.','CE':'Clears the display and any pending arithmetic. The registers are untouched.','backspace':'Removes the last digit typed.','change sign':'Flips the sign of the number on the display.','=':'Finishes a pending calculation, such as 6 ÷ 12.'};
+const SHEETD={A:'The accident year: losses are grouped by the year the accident happened.',B:'Premium earned in that year, at the rates charged at the time.',C:'What that year\'s premium is multiplied by to restate it at today\'s rates.',D:'Losses reported so far for that accident year, cat losses included.',E:'The part of reported losses that came from a catastrophe. The memo says how to treat it.',F:'Loss development factor: what reported losses are multiplied by to reach their final cost.',G:'Years from the middle of the accident year to the middle of the period the new rates will cover.',H:'Answer column: earned premium restated at today\'s rates.',I:'Answer column: losses developed to ultimate and trended to the new rate period.'};
+const AUDD={beg:'What is owed at the start of the year. It should equal last year\'s ending balance.',pay:'The level annual payment. It should be the same in every row.',int:'Interest for the year: the beginning balance times the annual rate.',prin:'The part of the payment that reduces the loan: payment minus interest.',end:'What is owed after the payment: beginning balance minus principal.'};
+const INFOS={
+ all:[['.mk.ok','Full credit','A blue circle: this check earned all its points.'],['.mk.part','Partial credit','A yellow triangle: this check earned some of its points. The line beside it says what was short.'],['.mk.bad','No credit','A red square: this check earned nothing. The line beside it says what the grader found.'],
+  ['.check','A check',e=>'One thing the grader looked at. The figures on the right are the points you earned out of what it was worth.'],['.note','Examiner\'s note','What the case was hiding and how a full-credit answer handles it, written from the truth the data was drawn from.'],['.gain','Reward','XP raises your level, 300 to a level. Gems come only with a new best: 10 for each square you had not earned before.'],
+  ['.status','Readout','A live count of where your work stands. It is not a score.'],['.memo','The memo','The request as its sender wrote it. The details that decide the right answer are in here.'],['.foldh','Reference card','Rules for this workspace, folded away. Open it when you need them.']],
+ triangle:[['td.lr',e=>'Link ratio '+e.textContent,'One year\'s reported losses at the later age divided by the same year\'s at the earlier age. 1.280 means they grew 28% over the period.\nTap it to leave it out of its column\'s average. Tap again to bring it back. Italic means the averaging method is not using it.'],['.seg','How each column is averaged','All years: a simple average of every ratio in the column.\nWeighted: total later-age losses over total earlier-age losses, so large years count for more.\nLatest 3: the three most recent years only.\nEx high/low: drops the largest and the smallest ratio first.'],['#tri-tail','Tail factor','Growth still to come after 96 months, the last age in the triangle. A tail of 1.010 adds 1% to every year\'s ultimate.'],['#tri-hl','Highlight','Marks in red any ratio more than 6% away from the middle value of its column. It shows where to look; it leaves nothing out.'],['tfoot','Selected and To ultimate','Selected is the average you chose for each column. To ultimate multiplies the selected factors from that age to the end, tail included: reported losses at that age times this factor give the ultimate.'],['.big','Unpaid estimate','Ultimate losses minus losses reported so far, added over all eight years, in thousands of dollars. This is the figure you submit.'],['.delta','Your last move','How far the unpaid estimate moved the last time you changed a ratio, the average or the tail.'],['.cols>.stack:last-child .tw','By accident year','Reported is the latest figure for each year. Ultimate is reported × that year\'s to-ultimate factor. Unpaid is the difference. All in thousands of dollars.']],
+ sheet:[['td[data-ref="B8"]','B8: the answer','The indicated rate change: total ultimate trended losses ÷ total on-level premium ÷ the permissible loss ratio, minus 1. A result of 0.05 means rates should rise 5%.'],['td[data-ref="B6"]','Annual loss trend','How fast loss costs grow each year. Losses are raised by (1 + this) to the power of the trend years.'],['td[data-ref="B7"]','Permissible loss ratio','The share of premium that can go to losses once expenses and profit are paid for.'],['td[data-ref]',e=>'Column '+e.dataset.ref[0]+', cell '+e.dataset.ref,e=>(SHEETD[e.dataset.ref[0]]||'')+(e.classList.contains('req')?'\nDashed cells are the ones the grader reads.':'')],['.fbar','Formula bar','Shows what is in the selected cell. Type a formula starting with = and press Enter. While you are typing a formula, tapping another cell writes its address in.'],['#fill-down','Fill down','Copies the selected formula into the rows below it, moving each cell address down a row. An address written with dollar signs, like $B$6, stays where it is.']],
+ notebook:[['.calcline','A calculation line','Written as name = calculation. The value appears on the right, and any line below can use the name.'],['#nb-prose','The memo\'s text','Write {name} to put a calculated value into the sentence. It will follow the data if the data changes.'],['.linked','A linked value','This number comes from the calculation above. It cannot go stale.'],['.typed.wrong','A stale number','Typed by hand, and it matches nothing in the calculation. Tap it to select it, then tap a chip to replace it with the linked value.'],['.typed','A typed number','Typed by hand. It matches a value today, but it will not follow the data.'],['.chip','Insert a link','Replaces what is selected in the memo with a link to this calculated value.'],['.prose-out','What the committee reads','The memo with every link filled in. Underlined values are linked; amber and red ones were typed.']],
+ tools:[['.toolchip',e=>e.querySelector('b').textContent.replace('+ ',''),e=>(TOOLD[e.querySelector('b').textContent.replace('+ ','')]||'')+'\nTap to add it as the next step.'],['.step',e=>e.querySelector('b').textContent.replace(/^\d+\. /,''),e=>(TOOLD[e.querySelector('b').textContent.replace(/^\d+\. /,'')]||'')+'\nA red border means it is waiting for something no earlier step gives. Move it with the arrows.'],['.need.lack','Missing input','No earlier step produces this. Add the calculator that gives it, above this step.'],['.need.have','Input ready','An earlier step, or the starting data, provides this.'],['input[aria-label="Annual trend"]','Annual trend','Your judgment of how fast loss costs grow each year. The dashed line on the chart shows the trend you have set against the five observed points.'],['select[aria-label="Permissible loss ratio"]','Permissible loss ratio','The share of premium available for losses: 1 minus variable expense minus the profit provision.'],['.statebox','What the steps have made','Every value available so far. You start with Losses and Premium, and each working step adds one.']],
+ audit:[['td.num',e=>{const[k,c]=e.dataset.key.split('-');return 'Year '+(+k+1)+': '+({beg:'beginning balance',pay:'payment',int:'interest',prin:'principal',end:'ending balance'})[c]},e=>AUDD[e.dataset.key.split('-')[1]]+'\nTap it to inspect it. ✓ means you checked it and it is right; ✗ means it does not match its rule.'],['#aud-check','Check it','Works this cell out again from the cells it depends on, and tells you whether the sheet agrees. A cell that only carries an earlier mistake still checks out.'],['#aud-flag','Flag as a mistake','Marks this cell as where a mistake starts. You have five flags and there are three mistakes; a flag on a correct cell costs points.']],
+ inbox:[['.clock','The week','Seven days pass in about a minute. Messages arrive on their own days.'],['.meter','Your hours','You start with 20 working hours. Each reply spends some. The line marks the 12 hours the analysis itself needs; below it the bar turns yellow.'],['.reply','A reply','What you would do about this message, and the hours it costs. Once chosen it cannot be changed, and the sender answers back.'],['.msgrow','A message','Tap to open it. A dot means unread. Messages you never answer count as ignored.'],['#next-msg','Next message','Skips the wait until the next message arrives, or to the end of the week.']],
+ sql:[['#from','FROM','The table the query starts from. claims has one row per claim; policies has one row per policy.'],['#join','JOIN','JOIN keeps only claims whose policy_id is found in policies. LEFT JOIN keeps every claim, and leaves the policy columns empty (NULL) where there is no match.'],['#where','WHERE: the column','Keeps only the rows where this column passes the test.'],['#op','WHERE: the test','IS NULL finds rows where the column is empty, which after a LEFT JOIN means no matching policy.'],['#group','GROUP BY','Gives one result row per value of this column, with the count or sum for each.'],['#select','SELECT','What to return. COUNT(*) counts rows. COUNT(DISTINCT claim_id) counts each claim once, even if its row appears twice.'],['pre.sql','The query','The SQL your choices make. It is what you would type in a real console.'],['.cols>.stack:first-child .tw','The result','What the query returns, first 14 rows. NULL means the value is missing.']],
+ sim:[['canvas[aria-label^="Running"]','The estimate settling','The black line is the simulated probability as payments add up. The grey band is its 95% interval, which narrows as the sample grows. Your answer is the dashed line: blue inside the band, red outside.'],['canvas[aria-label^="Histogram"]','The simulated payments','How large the payments were. Black bars are payments above the threshold; their share of the total is the probability.'],['.big','Simulated probability','The share of simulated payments above the threshold. The figure under it is the 95% margin either way.'],['#sim-exact','Your exact answer','A probability between 0 and 1, to four decimals, worked out from the distribution.'],['.btn[id^="sim-"]','Run more','Simulates this many more payments. Losses under the deductible produce no payment and are not counted.']],
+ calc:[['.key',e=>e.getAttribute('aria-label'),e=>KEYD[e.getAttribute('aria-label')]||(/^[0-9.]$/.test(e.textContent)?'Types a digit.':'Arithmetic. It works before storing, so 6 ÷ 12 = then I/Y stores 0.5.')],['.regs','The five registers','What the calculator currently holds for N, I/Y, PV, PMT and FV. A highlighted value is one you stored. The rest were left by the last user.'],['.keylog','Your keystrokes','Every key you pressed, in order. The result shows them, so you can see where a slip happened.'],['.screen','Display','The number being typed or the last result. The small line above says what just happened.']]};
+function findInfo(t){const list=(cur?INFOS[cur.def.id]||[]:[]).concat(INFOS.all);for(let e=t;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.dataset.it)return[e,e.dataset.it,e.dataset.ib];for(const[sel,title,body]of list){if(e.matches(sel)){const tt=typeof title==='function'?title(e):title,bb=typeof body==='function'?body(e):body;if(tt&&bb)return[e,tt,bb]}}}return null}
+function showInfo(el,title,body){popEl.replaceChildren(h('b',{},title),...String(body).split('\n').filter(Boolean).map(x=>h('p',{},x)));popEl.hidden=false;const r=el.getBoundingClientRect();const pw=Math.min(360,innerWidth-24);popEl.style.width=pw+'px';popEl.style.left=Math.min(Math.max(12,r.left),innerWidth-pw-12)+'px';const ph=popEl.offsetHeight;let y=r.bottom+10;if(y+ph>innerHeight-12)y=r.top-ph-10;if(y<12)y=12;popEl.style.top=y+'px'}
+function hideInfo(){popEl.hidden=true}
+function setExplain(on){explain=on;document.body.classList.toggle('explain',on);document.querySelectorAll('.ibtn').forEach(b=>b.setAttribute('aria-pressed',String(on)));if(on)toast('Touch anything to learn what it is');else{hideInfo();if(xray){xray.classList.remove('xray');xray=null}}}
+document.addEventListener('click',e=>{if(e.target.closest('.ibtn'))return;if(explain){e.preventDefault();e.stopPropagation();const f=findInfo(e.target);f?showInfo(...f):hideInfo();return}if(!e.target.closest('.pop'))hideInfo()},true);
+document.addEventListener('contextmenu',e=>{const f=findInfo(e.target);if(f){e.preventDefault();showInfo(...f)}});
+document.addEventListener('mousemove',e=>{if(!explain)return;const f=findInfo(e.target);const el=f?f[0]:null;if(el!==xray){xray&&xray.classList.remove('xray');xray=el;el&&el.classList.add('xray')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!popEl.hidden)hideInfo();else if(explain)setExplain(false)}else if(e.key==='?'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))setExplain(!explain)});
+window.addEventListener('scroll',hideInfo,{passive:true});
+const ibtn=()=>h('button',{class:'btn round ibtn','aria-pressed':String(explain),'aria-label':'Explain: touch anything to learn what it is',title:'Explain (?)',onclick:()=>setExplain(!explain)},'i');
+function foldify(root){root.querySelectorAll('.fold').forEach(c=>{const t=c.querySelector('h3');const title=t?t.textContent:'More';t&&t.remove();const b=h('div',{class:'foldb',hidden:true},...c.childNodes);const hd=h('button',{class:'foldh','aria-expanded':'false',onclick:()=>{const o=c.classList.toggle('open');b.hidden=!o;hd.setAttribute('aria-expanded',String(o))}},title);c.replaceChildren(hd,b)})}
 
-function paintGoals(){const f=frame;if(!f||!f.inst)return;const gs=f.inst.goals?f.inst.goals():[];const doneN=gs.filter(g=>g.done).length;const nx=gs.find(g=>!g.done);
+const KINDS=[['Engagement','circle','blue','Produce a figure someone asked for, such as a reserve, a rate change or a payment. Graded against the true figure.'],['Audit','square','red','Someone else\'s work has mistakes planted in it. Find where each one starts.'],['Model','tri','yellow','Work with data and chance: clean and join it, or simulate and check the result exactly.'],['Memo','diamond','ink','Tell a decision-maker what the numbers say, with every number traceable to its calculation.']];
+const kindOf=p=>KINDS.find(k=>k[0]===(p.kind==='Simulation'||p.kind==='Model build'?'Model':p.kind));
+let deskKind=null;
+function desk(){teardown();hideInfo();document.title='Project Desk';const v=$('#view');v.replaceChildren();window.scrollTo(0,0);
+ const lvl=levelOf(save.xp),into=save.xp%300;const squares=Object.values(save.best).reduce((s,b)=>s+starsOf(b),0);
+ const soundBtn=I(h('button',{class:'btn round','aria-pressed':String(save.sound),'aria-label':'Sound',onclick:e=>{save.sound=!save.sound;persist();e.currentTarget.style.textDecoration=save.sound?'none':'line-through';e.currentTarget.setAttribute('aria-pressed',String(save.sound))},style:save.sound?'':'text-decoration:line-through'},'♪'),'Sound','Short chimes when a step ticks, a message arrives or a result comes in. Tap to turn them off or on.');
+ const bar=h('i',{style:'width:0%'});
+ const stat=(shape,color,val,lab,t,b)=>I(h('div',{class:'stat'},h('div',{class:`shape ${shape} ${color}`},h('span',{},String(val))),h('span',{class:'label'},lab)),t,b);
+ const firstNew=PROJ.find(x=>save.best[x.id]==null);
+ const grid=h('div',{class:'grid'});
+ const paintGrid=()=>grid.replaceChildren(...PROJ.filter(p=>!deskKind||kindOf(p)[0]===deskKind).map(p=>{const best=save.best[p.id];const st=best!=null?starsOf(best):0;const k=kindOf(p);
+  return I(h('button',{class:'pcard','data-pid':p.id,'aria-label':p.title,onclick:()=>{location.hash=p.id}},
+   h('div',{class:'row',style:'align-items:flex-start;width:100%'},h('div',{class:`shape lg ${k[1]} ${k[2]}`},svg(ICON[p.icon])),h('span',{class:'grow'}),h('span',{class:'code'},p.exam)),
+   h('h3',{},p.title),
+   h('div',{class:'best',style:'width:100%'},[0,1,2].map(q=>h('span',{class:'sq'+(q<st?' on':'')})),best!=null?h('span',{class:'mono small',style:'margin-left:6px'},String(best)):null,p===firstNew?h('span',{class:'startmark','aria-label':'Start here'}):null)),
+  p.title,`${p.pitch}\n${p.exam} · ${k[0]} · ${p.env} · about ${p.mins} minutes.\n${best!=null?'Your best score is '+best+' out of 100.':'You have not tried it yet.'}${p===firstNew?' The blue arrow marks the next one to try.':''}`)}));
+ const kinds=h('div',{class:'kinds',role:'group','aria-label':'Kind of project'},KINDS.map(k=>I(h('button',{class:'kindbtn','aria-pressed':String(deskKind===k[0]),onclick:e=>{deskKind=deskKind===k[0]?null:k[0];[...kinds.children].forEach(b=>b.setAttribute('aria-pressed','false'));if(deskKind)e.currentTarget.setAttribute('aria-pressed','true');paintGrid()}},h('span',{class:`shape sm ${k[1]} ${k[2]}`}),k[0]),k[0],k[3]+'\nTap to show only these. Tap again to show all nine.')));
+ const flow=[['square','Brief','A memo from someone who needs an answer, and the job in one line.'],['circle','Work','You do the job in the workspace it was built for. Steps tick off as you go, and the next thing to touch pulses.'],['tri','Submit','Hand it in when the steps are done. You can submit earlier; undone work scores nothing.'],['diamond','Result','Each check graded against the truth the data was drawn from, with what was hidden in the case and what to fix.']];
+ v.append(h('div',{class:'wrap'},
+  h('header',{class:'desk-head'},h('div',{class:'stack',style:'gap:10px'},I(h('span',{class:'label'},'Actuarial Notes · Projects preview'),'About this page','A preview of projects for every exam. Each project is a brief, a workspace and a graded result, taking a few minutes.\nEvery case is invented, and its data is drawn from a model the grader knows. Nothing here calls an AI model. Progress is kept in this browser only.'),h('h1',{},'Project',h('br'),'Desk')),
+   h('div',{class:'stats'},stat('circle','blue',lvl,'Level','Level '+lvl,`Every point you score is XP, and 300 XP is a level. You have ${into} of the 300 for the next one.`),stat('square','red',squares,'Squares','Squares earned',`Each project gives up to three squares: one at a score of 30, two at 60, three at 85. You have ${squares} of 27.`),stat('tri','yellow',save.gems,'Gems','Gems','Earned with a new best: 10 for each square you had not earned before on that project.'),soundBtn,ibtn())),
+  I(h('div',{class:'xpline'},bar),'Progress to the next level',`${into} of 300 XP.`),
+  h('div',{class:'flow'},flow.flatMap(([sh,name,b],i)=>[i?h('span',{class:'arrow'}):null,I(h('div',{class:'loopi'},h('span',{class:`shape sm ${sh} ink`}),name),name,b)])),
+  kinds,grid,
+  h('p',{class:'small mute',style:'padding-bottom:32px'},'Invented cases. No AI model. Progress stays in this browser.')));
+ paintGrid();requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=(into/300*100)+'%'))}
+
+function paintGoals(){const f=frame;if(!f||!f.inst)return;const gs=f.inst.goals?f.inst.goals():[];const nx=gs.find(g=>!g.done);
  const sig=gs.map(g=>g.label+(g.done?1:0)).join('|')+(nx?nx.tip:'');
  if(sig!==f.sig){f.sig=sig;const was=f.was||[];
-  f.goalsEl.replaceChildren(...gs.map((g,i)=>h('span',{class:'goal'+(g.done?' done':'')+(g===nx?' next':'')+(g.done&&f.started&&!was[i]?' pop':'')},h('i',{},g.done?'✓':String(i+1)),g.label)));
-  f.tipEl.replaceChildren(...(nx?[h('b',{},'Next'),nx.tip]:[h('b',{},'Ready'),'Every step is done. Submit when you are happy with it.']));
+  f.goalsEl.replaceChildren(...gs.flatMap((g,i)=>{const dot=I(h('button',{class:'stepdot'+(g.done?' done':'')+(g===nx?' next':'')+(g.done&&f.started&&!was[i]?' popin':''),'aria-label':`Step ${i+1}: ${g.label}${g.done?', done':''}`,onclick:e=>showInfo(e.currentTarget,`Step ${i+1}: ${g.label}`,(g.done?'Done.\n':'')+g.tip)},g.done?'✓':String(i+1)),`Step ${i+1}: ${g.label}`,(g.done?'Done.\n':'')+g.tip);return i?[h('span',{class:'stepline'+(gs[i-1].done?' done':'')}),dot]:[dot]}));
+  const lt=nx?nx.label:'Ready to submit',lb=nx?nx.tip:'Every step is done. Submit when you are happy with your work. You can still change it first.';
+  f.labelEl.textContent=lt;I(f.labelEl,lt,lb);I(f.tipBtn,lt,lb);f.tipBtn.onclick=e=>showInfo(e.currentTarget,lt,lb);
   if(f.started&&gs.some((g,i)=>g.done&&!was[i]))strike(NOTE.A5,0,.06);f.was=gs.map(g=>g.done)}
  let target=null;if(f.started&&!document.querySelector('.overlay')){target=nx?(nx.focus?document.querySelector(nx.focus):null):f.submitBtn;if(target&&target.disabled)target=null}
  document.querySelectorAll('.pulse').forEach(e=>{if(e!==target)e.classList.remove('pulse')});if(target&&!target.classList.contains('pulse'))target.classList.add('pulse');
- f.statusEl.replaceChildren(h('b',{style:'color:var(--fg)'},nx?`Step ${doneN+1} of ${gs.length}`:'Ready to submit'),' · '+f.t)}
+ f.statusEl.textContent=f.t}
 
-function openProject(id,seed=newSeed(),withBrief=true){teardown();const def=PROJ.find(p=>p.id===id);if(!def)return desk();document.title=def.title+' · Project Desk';const v=$('#view');v.replaceChildren();window.scrollTo(0,0);
- const statusEl=h('span',{class:'status'});const submitBtn=h('button',{class:'btn main',disabled:true,onclick:()=>finish()},'Submit');const timerEl=h('span',{class:'timer mono'},'0:00');
- const goalsEl=h('div',{class:'goals'}),tipEl=h('div',{class:'nexttip'});
- frame={statusEl,submitBtn,goalsEl,tipEl,t:'',started:false,inst:null};
+function openProject(id,seed=newSeed(),withBrief=true){teardown();hideInfo();const def=PROJ.find(p=>p.id===id);if(!def)return desk();document.title=def.title+' · Project Desk';const v=$('#view');v.replaceChildren();window.scrollTo(0,0);
+ const statusEl=h('span',{class:'status mono'});const submitBtn=I(h('button',{class:'btn main',id:'submit',disabled:true,onclick:()=>finish()},'Submit'),'Submit','Hands your work to the grader. It lights up once there is something to grade, and pulses when every step is done. Steps left undone score nothing.');const timerEl=I(h('span',{class:'timer mono'},'0:00'),'Time on this case','Counts from when you pressed Start. It is not scored.');
+ const goalsEl=h('div',{class:'track'}),labelEl=h('span',{class:'nextlabel'}),tipBtn=h('button',{class:'btn sm round','aria-label':'How to do this step'},'?');
+ frame={statusEl,submitBtn,goalsEl,labelEl,tipBtn,t:'',started:false,inst:null};
  const ctx={seed,rng:rngOf(seed),timerEl,status(t,ready){if(!frame)return;frame.t=t;submitBtn.disabled=!ready;paintGoals()}};
- const inst=def.make.call(def,ctx);frame.inst=inst;
- const top=h('div',{class:'ptop'},h('div',{class:'wrap'},h('button',{class:'btn sm',onclick:()=>{location.hash='desk'},'aria-label':'Back to the desk'},'← Desk'),h('div',{class:'grow',style:'min-width:0'},h('div',{class:'title'},def.title),h('div',{class:'small mute sub'},def.exam+' · '+def.env+' · Case '+seed)),timerEl,h('button',{class:'btn sm',onclick:()=>brief(def,seed,null)},'Brief')));
- const goalbar=h('div',{class:'goalbar'},h('div',{class:'wrap'},h('div',{class:'job'},inst.job),goalsEl,tipEl));
+ const inst=def.make.call(def,ctx);frame.inst=inst;const k=kindOf(def);
+ const top=h('div',{class:'ptop'},h('div',{class:'wrap'},I(h('button',{class:'btn round',onclick:()=>{location.hash='desk'},'aria-label':'Back to the desk'},'←'),'Back to the desk','Leaves this project. Work on this case is not kept. Your best score is.'),h('span',{class:`shape sm ${k[1]} ${k[2]}`}),I(h('div',{class:'grow',style:'min-width:0'},h('div',{class:'title'},def.title),h('div',{class:'small mute sub'},def.exam+' · '+def.env)),def.title,`${inst.job}\n${def.exam} · ${k[0]} · ${def.env} · case ${seed}. Every case number draws different data.`),timerEl,I(h('button',{class:'btn round',onclick:()=>brief(def,seed,null),'aria-label':'Open the brief'},svg(ICON.notebook)),'The brief','The memo that set this job, the job in one line, and its steps. Open it any time.'),ibtn()));
+ const goalbar=h('div',{class:'goalbar'},h('div',{class:'wrap'},h('div',{class:'trackrow'},goalsEl,labelEl,tipBtn)));
  const body=h('div',{class:'work'});const foot=h('div',{class:'foot'},h('div',{class:'wrap'},statusEl,submitBtn));
- v.append(top,goalbar,body,foot);inst.mount(body);
+ v.append(top,goalbar,body,foot);inst.mount(body);foldify(body);
  cur={def,inst,seed,t0:Date.now(),started:false};
  cur.tick=setInterval(()=>{if(cur&&cur.started&&!inst.ownClock)timerEl.textContent=mmss(Date.now()-cur.t0)},500);
  const go=()=>{if(!cur)return;cur.started=true;frame.started=true;cur.t0=Date.now();inst.start&&inst.start();paintGoals()};
@@ -869,18 +1011,18 @@ function brief(def,seed,onStart){const first=!!onStart;const inst=frame.inst;
    h('div',{class:'row'},h('span',{class:'label grow'},def.exam+' · '+def.kind+' · Case '+seed),!first?h('button',{class:'btn sm',onclick:close},'Close'):null),
    h('h2',{style:'font-size:24px'},def.title),
    h('div',{class:'memo'},h('dl',{},h('dt',{},'From'),h('dd',{},def.memo.from),h('dt',{},'To'),h('dd',{},def.memo.to),h('dt',{},'Subject'),h('dd',{},def.memo.subject)),def.memo.body.map(p=>h('p',{},p))),
-   h('div',{class:'stack',style:'gap:10px'},h('span',{class:'label'},'Your job'),h('p',{class:'job'},inst.job),h('ol',{class:'howto'},inst.goals().map(g=>h('li',{},h('span',{},g.label)))),h('p',{class:'small mute'},'The steps stay on screen and tick off as you go. The next thing to touch pulses.')),
+   h('div',{class:'stack',style:'gap:10px'},h('span',{class:'label'},'Your job'),h('p',{class:'job'},inst.job),h('ol',{class:'howto'},inst.goals().map(g=>h('li',{},h('span',{},g.label)))),h('p',{class:'small mute'},'Steps tick off as you go, and the next thing to touch pulses. Press i, then touch anything, to learn what it is.')),
    h('button',{class:'btn main',style:'height:48px',onclick:close},first?'Start':'Back to work')));
  document.body.append(ov);paintGoals();ov.querySelector('.btn.main').focus()}
 
 function finish(){if(!cur)return;const{def,inst,seed}=cur;inst.stop&&inst.stop();const g=inst.grade();const pts=g.checks.reduce((s,c)=>s+c.pts,0),max=g.checks.reduce((s,c)=>s+c.max,0);const score=Math.round(100*pts/max);const st=starsOf(score);
  const prev=save.best[def.id];const prevSt=prev!=null?starsOf(prev):0;const gems=Math.max(0,st-prevSt)*10;const oldLvl=levelOf(save.xp);save.xp+=score;save.gems+=gems;if(prev==null||score>prev)save.best[def.id]=score;persist();
  const time=mmss(Date.now()-cur.t0);const idx=PROJ.indexOf(def),next=PROJ[(idx+1)%PROJ.length];
- const scoreEl=h('div',{class:'score num'},'0');const sqs=[0,1,2].map(()=>h('span',{class:'sq'}));
+ const scoreEl=I(h('div',{class:'score num'},'0'),'Your score','Points earned across every check, out of 100. A check earns full, partial or no credit; the rows below show each one.');const sqs=[0,1,2].map(()=>h('span',{class:'sq'}));
  const ov=h('div',{class:'overlay',role:'dialog','aria-modal':'true','aria-label':'Results'},h('div',{class:'panel stack',style:'gap:18px'},
   h('span',{class:'label'},def.title+' · Case '+seed+' · '+(inst.ownClock?'week done':time)),
-  h('div',{class:'row',style:'align-items:flex-end;gap:20px'},h('div',{},scoreEl,h('div',{class:'small mute'},'out of 100')),h('div',{class:'stack',style:'gap:8px'},h('div',{class:'squares'},sqs),h('div',{class:'row',style:'gap:6px'},h('span',{class:'gain'},'+'+score+' XP'),gems?h('span',{class:'gain'},'+'+gems+' gems'):null,levelOf(save.xp)>oldLvl?h('span',{class:'gain'},'Level '+levelOf(save.xp)):null,prev!=null&&score>prev?h('span',{class:'gain'},'New best'):null))),
-  h('div',{class:'checks'},g.checks.map((c,i)=>{const s=c.pts===c.max?'ok':c.pts===0?'bad':'part';return h('div',{class:'check',style:`animation-delay:${200+i*110}ms`},h('span',{class:'dot '+s}),h('div',{style:'min-width:0'},h('b',{},c.label),h('div',{class:'small mute'},c.detail)),h('span',{class:'pts'},c.pts+'/'+c.max))})),
+  h('div',{class:'row',style:'align-items:flex-end;gap:20px'},h('div',{},scoreEl,h('div',{class:'small mute'},'out of 100')),h('div',{class:'stack',style:'gap:8px'},I(h('div',{class:'squares'},sqs),'Squares','Three squares at 85 or more, two at 60, one at 30. The desk keeps your best for each project.'),h('div',{class:'row',style:'gap:6px'},h('span',{class:'gain'},'+'+score+' XP'),gems?h('span',{class:'gain'},'+'+gems+' gems'):null,levelOf(save.xp)>oldLvl?h('span',{class:'gain'},'Level '+levelOf(save.xp)):null,prev!=null&&score>prev?h('span',{class:'gain'},'New best'):null))),
+  h('div',{class:'checks'},g.checks.map((c,i)=>{const s=c.pts===c.max?'ok':c.pts===0?'bad':'part';return h('div',{class:'check',style:`animation-delay:${200+i*110}ms`},h('span',{class:'mk '+s}),h('div',{style:'min-width:0'},h('b',{},c.label),h('div',{class:'small mute'},c.detail)),h('span',{class:'pts'},c.pts+'/'+c.max))})),
   h('div',{class:'stack',style:'gap:10px'},h('span',{class:'label'},st<3?'Examiner\'s notes: what to fix for three squares':'Examiner\'s notes'),h('div',{class:'notes'},g.notes.map(n=>h('p',{class:'note'},n)))),
   h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{location.hash='desk'}},'Desk'),h('button',{class:'btn',onclick:()=>{ov.remove();openProject(def.id,newSeed(),false)}},'New data'),h('span',{class:'grow'}),st<3?h('button',{class:'btn',onclick:()=>{ov.remove();location.hash=next.id}},'Next project'):null,st<3?h('button',{class:'btn main',onclick:()=>{ov.remove();openProject(def.id,seed,false)}},'Same case again'):h('button',{class:'btn main',onclick:()=>{ov.remove();location.hash=next.id}},'Next: '+next.title))));
  document.body.append(ov);

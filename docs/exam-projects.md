@@ -225,7 +225,12 @@ readable while playing: every project states its job in one line, lists its step
 workspace, ticks each as the player does it, shows a tip for the next one and pulses the control
 it needs; each move shows its effect at once (the estimate's change, the sender's reply, the
 answer drawn on the chart); and a result short of three squares offers the same case again.
-That goal strip is a candidate for the real attempt's overview checklist. It is a prototype of
+That goal strip is a candidate for the real attempt's overview checklist. Its third pass
+is a Bauhaus one: shape and three primaries carry meaning (a blue circle is an engagement and
+full credit, a red square an audit and no credit, a yellow triangle a model and partial credit),
+standing captions and how-to cards came off the screen, and an **i** control explains whatever
+is touched in full sentences (right-click or long-press does the same). The demo's colours are
+its own; the app keeps its black-and-white rules (`docs/redesign-spec.md`). It is a prototype of
 the feel, outside the app and its code; Phase 0 starts from `docs/pcpa-project.md`'s code, not
 from it. What playing it should settle: which environments earn a place in Phase 2 and 3, and
 whether the results screen's shape (score, three squares, a check per deliverable, examiner's

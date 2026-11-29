@@ -108,3 +108,18 @@ objects doing different things:
 
 Keep the existing running examples (read the builder in `scripts/figures_exam_fm.py` and the
 concept page): the loan pages share one loan, the bond pages one bond, and so on.
+
+## Exam MAS-I
+
+The existing builders (`scripts/figures_exam_mas_i.py`) run three examples through the
+section; keep them: claims arriving at λ = 4 per month; a 3-level territory rating
+variable; a frequency GLM with base rate e^(−2.3) = 0.10 claims per exposure-year. Two
+families need a shared picture across batches:
+
+- **Estimators** (bias, variance, consistency, efficiency, MSE): a target value as a solid
+  ink mark on a line, the estimates as dots around it; bias is the gap from their centre to
+  the target, variance their spread. Same target and line in every one.
+- **Plots** (residual, QQ, histogram, box, scatter): points are solid dots, the reference
+  line (zero, the 45° line, a fitted line) is ink; what the plot is used to spot (a curve
+  in the residuals, a heavy tail, an outlier) is the one thing drawn solid or ringed.
+  Axes stay minimal: one baseline and the few ticks needed.

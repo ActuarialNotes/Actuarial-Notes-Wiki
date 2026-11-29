@@ -24,6 +24,11 @@ EXAMS = {
                sections=[(0, "Interest theory"), (23, "Annuities"), (41, "Loans"), (51, "Bonds"),
                          (68, "Duration and immunization")],
                move={"Annuity Immediate": "Annuities"}),   # registered last, belongs after it
+    "mas1": dict(module="figures_exam_mas_i", prefix="mass_mas1_", out="exam-mas-i-figures.html",
+                 dir="mas1/", title="Exam MAS-I figures", tab="Exam MAS-I Figures",
+                 sections=[(0, "Probability models"), (17, "Statistics"),
+                           (41, "Extended linear models")],
+                 move={}),
 }
 
 

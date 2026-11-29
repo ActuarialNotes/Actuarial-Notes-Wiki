@@ -32,13 +32,13 @@ import { cn } from '@/lib/utils'
 const BENEFITS: { id: UpgradeBenefit; title: string; body: string; Art: () => React.JSX.Element }[] = [
   {
     id: 'plan',
-    title: 'Get Today’s Study Plan',
+    title: 'Know What to Study Each Day',
     body: 'Set your exam date and the plan works back from it, choosing what each day’s session learns and reviews. It is rebuilt every morning from where you are, so a missed day moves into the days left.',
     Art: StudyPlanArt,
   },
   {
     id: 'strategy',
-    title: 'Choose a Study Strategy',
+    title: 'Study the Heaviest Topics First',
     body: 'Work through the syllabus in order, or start with the topics worth the most marks. Switch whenever you like and the plan is rebuilt to match.',
     Art: StrategyArt,
   },
@@ -62,7 +62,7 @@ const BENEFITS: { id: UpgradeBenefit; title: string; body: string; Art: () => Re
   },
   {
     id: 'grade',
-    title: 'See Your Estimated Grade',
+    title: 'See Your Grade on the CAS’s 0 to 10 Scale',
     body: 'Finish a CAS Practice Exam and see where your score falls on the CAS’s 0 to 10 scale, against the pass marks published by the CAS. Each syllabus section shows the points you lost and the time you spent.',
     Art: DebriefArt,
   },

@@ -174,8 +174,8 @@ still hold; these are added because persuading is a different job from explainin
    day").
 2a. **Each card's title is its own small headline**: the payoff or the real-world thing,
    not the feature's menu label (see Shapes).
-3. **Say once what is free**, in one sentence near the top, so the reader can tell the
-   free thing from the paid one. Never list a free feature as a benefit.
+3. **Never list a free feature as a benefit.** Saying what is free is optional; the
+   Upgrade page leaves it out (2026-11-29).
 4. **A benefit is a fact the reader could check in the app**: a figure (7, 30 or 90 days;
    1,250 words; 0 to 10), a name, a thing on screen. If the sentence would be true of any
    study app, it isn't one.
@@ -211,6 +211,15 @@ By screen: **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-11-29 · Upgrade page, second review · Took the titles proposed from the
+  first review's rule: "Know What to Study Each Day" (was "Get Today's Study Plan"),
+  "Study the Heaviest Topics First" (was "Choose a Study Strategy"), "See Your Grade on
+  the CAS's 0 to 10 Scale" (was "See Your Estimated Grade"). Declined a line saying the
+  daily session is free and the daily email's mention on the page. → The payoff title
+  ("Know What to Study Each Day") is now allowed, reversing 2026-10-23's objection to
+  "Know what to study today": what was vague there was a title standing in for an
+  unnamed feature, and here the card's body names it. Selling Pro's rule 3 (say what
+  is free) is not required on the Upgrade page.
 - 2026-11-29 · Upgrade page, review · Accepted the rewrite below, with five changes.
   Subtitle: "Pro plans your daily study session from the number of days remaining until
   your exam day." "Read Your Analytics" and "Open Questions in a Spreadsheet" are too

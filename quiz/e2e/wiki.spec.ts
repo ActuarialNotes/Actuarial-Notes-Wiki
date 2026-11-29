@@ -93,7 +93,7 @@ test.describe('wiki', () => {
     // names Study Guides and returns there, and the browser's Back walks on
     // the same way, into the builder.
     await studying(page)
-    await page.goto('/')
+    await page.goto('/practice/quiz')
     await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam P-1')
     const learn = page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' })
     // Learn opens on the exam in focus's study guide; from there it leads up to Study Guides.
@@ -110,7 +110,7 @@ test.describe('wiki', () => {
     await page.goBack()
     await expect(page).toHaveURL(/\/wiki\/exam\//)
     await page.goBack()
-    await expect(page).toHaveURL(url => url.pathname === '/')
+    await expect(page).toHaveURL(url => url.pathname === '/practice/quiz')
     await expect(page.getByTestId('practice-exam')).toBeVisible()
     await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
   })
@@ -210,6 +210,19 @@ test.describe('resource page', () => {
     await expect(row).toBeVisible()
   })
 
+  // The way to get the document is the page's foot, where a concept has Practice.
+  test('ends in the document\'s one action: Get a copy for a book, Read PDF for a study note', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/wiki/resource/' + encodeURIComponent('A First Course in Probability (Ross - 2019)'))
+    const copy = page.getByRole('button', { name: /Get a copy of/ })
+    await expect(copy).toBeInViewport()
+    await copy.click()
+    await expect(page.getByRole('dialog', { name: 'Get a copy' })).toBeVisible()
+
+    await page.goto('/wiki/resource/' + encodeURIComponent('ALM Strategies for General Insurers (SOA - 2025)'))
+    await expect(page.getByLabel(/^Read .* \(PDF\)$/)).toBeInViewport()
+  })
+
   test('leaves a short outline open', async ({ page }) => {
     await page.goto('/wiki/resource/' + encodeURIComponent('ALM Strategies for General Insurers (SOA - 2025)'))
     const contents = page.getByRole('region', { name: /Contents/ })
@@ -258,6 +271,23 @@ test.describe('learn', () => {
     await expect(general.getByRole('button', { name: /General Probability/ })).toHaveAttribute('aria-expanded', 'false')
   })
 
+  test('opening an objective below an open one keeps it under the finger', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 })
+    await page.goto(EXAM)
+    const general = page.locator('[data-objective="General Probability"]')
+    await general.getByRole('button', { name: /General Probability/ }).click()
+    await expect(general.getByRole('link', { name: 'Bayes Theorem, New' })).toBeVisible()
+    // Scrolled down past General Probability's lines to the next card…
+    const uni = page.locator('[data-objective="Univariate Random Variables"]')
+    await uni.scrollIntoViewIfNeeded()
+    const before = (await uni.boundingBox())!.y
+    await uni.getByRole('button', { name: /Univariate Random Variables/ }).click()
+    await expect(general.getByRole('button', { name: /General Probability/ })).toHaveAttribute('aria-expanded', 'false')
+    // …the card tapped stays where it was, though the one above has folded shut.
+    await page.waitForTimeout(500)
+    expect(Math.abs((await uni.boundingBox())!.y - before)).toBeLessThan(4)
+  })
+
   test('the foot rows hold the readings, the format, the prerequisites and the fact check', async ({ page }) => {
     await page.goto(EXAM)
     const exam = page.getByTestId('exam-page')
@@ -285,6 +315,21 @@ test.describe('learn', () => {
     await page.getByRole('complementary', { name: /^Concept:/ }).getByRole('button', { name: 'Next' }).click()
     await expect(pill).not.toHaveAttribute('aria-current', 'true')
     await expect(general.locator('[data-pill][aria-current="true"]')).toHaveCount(1)
+  })
+
+  test('an open objective keeps its squares, each opening its concept and lit with the reader', async ({ page }) => {
+    await page.goto(EXAM)
+    const general = page.locator('[data-objective="General Probability"]')
+    await general.getByRole('button', { name: /General Probability/ }).click()
+    await expect(general.getByRole('img', { name: /^\d+ concepts: \d+ new$/ })).toBeVisible()
+    await general.locator('[data-square="Conditional Probability"]').click()
+    await expect(page).toHaveURL(/\/wiki\/exam\//)
+    await expect(page.getByRole('complementary', { name: 'Concept: Conditional Probability' })).toBeVisible()
+    await expect(general.locator('[data-square][data-active]')).toHaveAttribute('data-square', 'Conditional Probability')
+    // Next walks on, and the lit square follows the lit pill.
+    await page.getByRole('complementary', { name: /^Concept:/ }).getByRole('button', { name: 'Next' }).click()
+    const pill = await general.locator('[data-pill][aria-current="true"]').getAttribute('data-pill')
+    await expect(general.locator('[data-square][data-active]')).toHaveAttribute('data-square', pill!)
   })
 
   test('the concept page ends in Practice and leads back to its exam', async ({ page }) => {

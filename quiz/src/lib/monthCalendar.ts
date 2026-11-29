@@ -1,5 +1,5 @@
-// A month as a Monday-first grid of days, for the date picker an exam with no
-// published sittings is given (StudyPlanConfigModal). Dates are ISO day keys,
+// A month as a Monday-first grid of days, for the Study vacation sheet's
+// calendar (components/today/VacationSheet.tsx). Dates are ISO day keys,
 // compared as strings, so no time zone ever enters the arithmetic.
 
 export interface MonthKey {

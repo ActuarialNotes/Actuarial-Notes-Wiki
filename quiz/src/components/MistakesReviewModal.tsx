@@ -15,7 +15,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { SPLIT_MIN_PX, useSplitHeight } from '@/hooks/useSplitHeight'
 import { useDragToClose } from '@/hooks/useDragToClose'
 import { PANE_SHELL, SheetHandle } from '@/components/ui/SheetHandle'
-import { useSoundEffects, useSoundOnMount } from '@/hooks/useSoundEffects'
+import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { trackMistakeReviewed } from '@/lib/analytics'
 import { daysSince } from '@/lib/learningSignals'
 
@@ -81,7 +81,6 @@ export function MistakesReviewModal({ mistakes, masteryRecords, onFixedChange, o
   const { play, resetCombo } = useSoundEffects()
   // The panel's own sound — a sheet of paper sliding out. Mounted only while
   // open, so mount is the open edge; close is played from the close paths.
-  useSoundOnMount('open')
   // Same drag-to-resize handle, and the same persisted height, as the concept
   // popup: one preferred panel size for both.
   const { height, resize } = useSplitHeight()
@@ -125,10 +124,8 @@ export function MistakesReviewModal({ mistakes, masteryRecords, onFixedChange, o
     setIndex(next)
   }, [play, index, items.length])
 
-  const close = useCallback(() => {
-    play('close')
-    onClose()
-  }, [play, onClose])
+  // Its closing is heard by `OverlaySound`, however it closes.
+  const close = onClose
   // The handle resizes the pane, and pulled down past its smallest closes it.
   const paneRef = useRef<HTMLElement>(null)
   useDragToClose(paneRef, close, { handleOnly: true, anyWidth: true, minHeight: SPLIT_MIN_PX, onResize: resize })

@@ -3,6 +3,7 @@ import { Navigate, useSearchParams } from 'react-router-dom'
 import { BookMarked, Calculator, ChevronRight, Columns3, Layers, ShoppingBag, Ticket, X, type LucideIcon } from 'lucide-react'
 import booksBundle from 'virtual:store-books'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { useFlipList } from '@/hooks/useFlipList'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { StoreSearchBar } from '@/components/store/StoreSearchBar'
@@ -85,6 +86,8 @@ const SHELF_PREVIEW = 6
 export default function Store() {
   usePageHead(STORE_HEAD)
   const [params, setParams] = useSearchParams()
+  // What stays on the shelf through a change of exam, aisle or filter slides to its new place.
+  const shelfRef = useFlipList<HTMLDivElement>(params.toString())
   const urlExam = parseStoreExam(params.get('exam'))
   // `?exam=all` is the reader choosing every exam over the one the kit would
   // open on; with no `exam` at all, the Shop opens on their next exam.
@@ -334,7 +337,7 @@ export default function Store() {
                 onReset={() => (refined ? refine({ free: false, prices: [], makers: [], query: '' }) : choose({ aisle: null }))}
               />
             ) : (
-              <div className="space-y-10">
+              <div ref={shelfRef} className="space-y-10">
                 {shelf.map(group => {
                   const preview = !aisle && !refined && group.items.length > SHELF_PREVIEW + 1
                   // The front shelf, for every exam, shows the range up the ladder;
@@ -502,7 +505,7 @@ function Aisle({ aisle, count, heading = true, action, lead, children }: { aisle
   const Icon = AISLE_ICON[aisle]
   return (
     <section aria-labelledby={`aisle-${aisle}`} aria-label={heading ? undefined : AISLE_LABEL[aisle]} className="space-y-3" data-testid={`aisle-${aisle}`}>
-      <div className={cn('flex items-center gap-2.5', !heading && 'sr-only')}>
+      <div data-flip={`aisle:${aisle}`} className={cn('flex items-center gap-2.5', !heading && 'sr-only')}>
         <LogoTile size="sm" className="bg-muted text-foreground">
           <Icon className="h-4 w-4" />
         </LogoTile>

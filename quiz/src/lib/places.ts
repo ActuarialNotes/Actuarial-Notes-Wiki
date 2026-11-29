@@ -30,7 +30,7 @@ function isUnder(pathname: string, route: string): boolean {
   return pathname === route || pathname.startsWith(`${route}/`)
 }
 
-const PRACTICE_ROUTES = ['/papers', '/flashcards', '/search', '/quiz', '/review', '/games', '/battle', '/craft']
+const PRACTICE_ROUTES = ['/practice', '/papers', '/flashcards', '/search', '/quiz', '/review', '/games', '/battle', '/craft']
 const APPLY_ROUTES = ['/apply', '/project', '/tools', '/workflows', '/data-sources']
 
 /**
@@ -62,7 +62,8 @@ export function isSessionRoute(pathname: string): boolean {
  * that owns the bottom edge or the whole screen, each of which has its own way
  * back: the session, a game's board, You's three screens (a cross or a back
  * arrow), Upgrade (a back arrow, and Get Pro at its foot), a concept or a question being read and a tool being used (their
- * foot is Practice this), the flashcards and the search (sheets over
+ * foot is Practice this), a resource being read (its foot is Read PDF or Get a
+ * copy), the flashcards and the search (sheets over
  * Practice), a project being worked and a workflow's board.
  */
 export function showsPlaceBar(pathname: string): boolean {
@@ -72,6 +73,8 @@ export function showsPlaceBar(pathname: string): boolean {
   if (isUnder(pathname, '/battle') || isUnder(pathname, '/craft')) return false
   if (pathname === '/flashcards' || pathname === '/search') return false
   if (pathname.startsWith('/wiki/concept/') || pathname.startsWith('/wiki/question/')) return false
+  // A resource page ends in its Read PDF / Get a copy, as a concept ends in Practice.
+  if (pathname.startsWith('/wiki/resource/')) return false
   if (pathname.startsWith('/tools/')) return false
   if (pathname.startsWith('/project/')) return false
   if (pathname.startsWith('/workflows/')) return false
@@ -94,6 +97,7 @@ export function drawsOwnTopRow(pathname: string): boolean {
   if (pathname === '/' || pathname === '/dashboard') return true
   // Practice's own screens: a back arrow to Practice and a title.
   if (pathname === '/flashcards' || pathname === '/papers' || pathname === '/search') return true
+  if (isUnder(pathname, '/practice')) return true
   // A project attempt and a brief (their top bars). The list of projects is a plain page.
   if (pathname.startsWith('/project/')) return true
   // The Concept Craft board, and the topic links that open it.

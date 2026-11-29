@@ -16,7 +16,7 @@ import { loadPaperResults, paperKey } from '@/lib/paperResults'
 import { filterQuestions } from '@/lib/parser'
 import { applyPassRates } from '@/lib/passRates'
 import { buildPastExamRows, examSourceLabel, formatPassRate, type PastExamRow } from '@/lib/pastExams'
-import { foldPapers, rowDuration } from '@/lib/practiceHome'
+import { foldPapers, QUIZ_SCREEN, quizScreenPath, rowDuration } from '@/lib/practiceHome'
 import { papersFilter, quizExamFor, quizLaunchUrl, shelfPdfLinks } from '@/lib/quizBuilder'
 import { estimateSeconds } from '@/lib/quizSetup'
 import { formatPace, paceForExam } from '@/lib/quizTiming'
@@ -62,10 +62,10 @@ export default function PastPapers() {
     [open, questions, topic],
   )
 
-  if (!topic) return <Navigate to="/" replace />
+  if (!topic) return <Navigate to={QUIZ_SCREEN} replace />
   // An exam with no released sittings has no shelf: its sample set is a row on Practice.
   if (!loading && questions.length > 0 && rows.length === 0) {
-    return <Navigate to={`/?topic=${encodeURIComponent(topic)}`} replace />
+    return <Navigate to={quizScreenPath(topic)} replace />
   }
 
   const pace = paceForExam(topic)

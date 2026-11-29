@@ -201,9 +201,42 @@ export function foldContents(tree: Root, foldAt = CONTENTS_FOLD_AT): void {
   tree.children.splice(plan.start, plan.end - plan.start, contentsSection(plan))
 }
 
+/**
+ * A `## Sources` entry is a link, then ` — ` and what was taken from it
+ * (docs/resource-pages.md §2.3). That note is the auditor's record: pages
+ * read, the file's sha256, remarks on how it was read. The vault keeps it; a
+ * reader gets the link alone, which is also what keeps a 64-character hash
+ * from pushing the page wider than a phone.
+ */
+export function trimSourceNotes(tree: Root): void {
+  const kids = tree.children
+  const at = kids.findIndex(k => isH2(k) && textOf(k).trim().toLowerCase() === 'sources')
+  if (at < 0) return
+  for (let i = at + 1; i < kids.length; i++) {
+    const node = kids[i]
+    if (node.type !== 'element') continue
+    if (node.tagName === 'h2') break
+    if ( node.tagName !== 'ul' && node.tagName !== 'ol') continue
+    for (const li of node.children) {
+      if (li.type !== 'element' || li.tagName !== 'li') continue
+      // A loose list wraps the entry in a <p>.
+      const holder = li.children.find(c => c.type === 'element' && c.tagName === 'p') as Element | undefined
+      const target = holder ?? li
+      const cut = target.children.findIndex(c => c.type === 'text' && c.value.includes(' — '))
+      if (cut < 0) continue
+      const text = target.children[cut] as { type: 'text'; value: string }
+      const head = text.value.slice(0, text.value.indexOf(' — ')).trimEnd()
+      target.children = [...target.children.slice(0, cut), ...(head ? [{ type: 'text' as const, value: head }] : [])]
+    }
+  }
+}
+
 /** The rehype plugin `WikiArticle` runs on resource pages. */
 export function rehypeResourceContents() {
-  return (tree: Root) => foldContents(tree)
+  return (tree: Root) => {
+    trimSourceNotes(tree)
+    foldContents(tree)
+  }
 }
 
 /**

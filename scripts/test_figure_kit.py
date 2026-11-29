@@ -32,9 +32,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import figure_kit as fk  # noqa: E402
-from figure_registry import REGISTRY  # noqa: E402
-import figures_exam_p, figures_exam_fm, figures_exam_mas_i  # noqa: E401,F401,E402
-import figures_exam_mas_ii, figures_exam_5, figures_exam_6c  # noqa: E401,F401,E402
+from figure_registry import load_registry  # noqa: E402
+
+REGISTRY = load_registry()
 
 INDEX_CSS = Path(__file__).resolve().parents[1] / "quiz" / "src" / "index.css"
 
@@ -88,13 +88,16 @@ def token_hexes() -> dict[str, tuple[str, str]]:
 # Which app token each figure variable is a transcription of. This map *is* the
 # contract in `figure_kit`'s palette comment, written where a test can hold it.
 MIRRORS = {
-    "--surf": "--card",
+    "--surf": "--ground",
     "--edge": "--border",
     "--ink": "--foreground",
     "--dim": "--muted-foreground",
     "--grid": "--accent",
     "--soft": "--muted",
     "--axis": "--input",
+    "--s1": "--foreground",
+    "--s2": "--level-2",
+    "--s3": "--level-1",
 }
 
 
@@ -122,10 +125,10 @@ class ContrastHolds(unittest.TestCase):
     def test_series_colours_clear_3_to_1_on_both_surfaces(self):
         # 3:1 is the WCAG bar for a graphical object; these are strokes, fills
         # and chips, never body text.
-        for colour in fk.SERIES:
-            for surface in (LIGHT["--surf"], DARK["--surf"]):
-                with self.subTest(colour=colour, surface=surface):
-                    self.assertGreaterEqual(round(contrast(colour, surface), 2), 3.0)
+        for scheme in (LIGHT, DARK):
+            for ink in ("--s1", "--s2", "--s3"):
+                with self.subTest(scheme=scheme["--surf"], ink=ink):
+                    self.assertGreaterEqual(round(contrast(scheme[ink], scheme["--surf"]), 2), 3.0)
 
     def test_text_greys_clear_4_5_to_1(self):
         for scheme in (LIGHT, DARK):
@@ -182,14 +185,26 @@ class AFigureIsOnlyAPicture(unittest.TestCase):
     def test_no_figure_carries_a_line_of_prose(self):
         # A label is one to three words. Four or more, or a run long enough to
         # wrap on a phone, is a caption, a subtitle or a formula written out —
-        # which belongs on the concept page, not in the picture.
+        # which belongs on the concept page, not in the picture. Mathematics is
+        # held to length only: its symbols are not words.
         for spec in REGISTRY:
-            texts = re.findall(r"<text[^>]*>([^<]*)</text>", spec.build().svg())
-            for t in texts:
+            for t in re.findall(r"<text[^>]*>(.*?)</text>", spec.build().svg(), re.S):
+                t = re.sub(r"<[^>]+>", "", t).replace("\u2005", " ")
                 with self.subTest(figure=spec.concept, text=t):
-                    self.assertLess(len(t.split()), 4)
+                    self.assertLess(len(re.findall(r"[A-Za-z]{2,}", t)), 4)
                     self.assertLess(len(t), 28)
 
+    def test_no_figure_is_drawn_in_grey(self):
+        # The figures are ink and ground only (docs/concept-figures.md): what a
+        # grey or a tint used to separate is told by outline, hatching or a
+        # dash. The card's own hairline is the one grey, and it is in the
+        # stylesheet, not the drawing.
+        grey = re.compile(r'var\(--(s2|s3|soft|dim|grid|axis)\)|opacity="|class="[^"]*\b(dim|grid|soft)\b')
+        for spec in REGISTRY:
+            svg = spec.build().svg()
+            drawing = svg[svg.index('<g class="art">'):]
+            with self.subTest(figure=spec.concept):
+                self.assertIsNone(grey.search(drawing), grey.search(drawing) and grey.search(drawing).group(0))
 
 if __name__ == "__main__":
     unittest.main()

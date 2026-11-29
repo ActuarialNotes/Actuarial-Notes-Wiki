@@ -28,6 +28,13 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Every transition runs on the smear cut (lib/motion.ts, `--paper-ease`
+      // in index.css): `transition-*` alone, and `ease-paper` where a class
+      // names its curve.
+      transitionTimingFunction: {
+        DEFAULT: 'var(--paper-ease)',
+        paper: 'var(--paper-ease)',
+      },
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
@@ -62,12 +69,16 @@ const config: Config = {
           DEFAULT: 'hsl(var(--popover))',
           foreground: 'hsl(var(--popover-foreground))',
         },
-        // The pick (Ink, style guide §7.0): what is chosen goes solid in it —
-        // black/white, or the exam's own hue inside an exam's scope.
+        // The pick (Ink, style guide §7.0): what is chosen goes solid in it,
+        // black/white everywhere.
         pick: {
           DEFAULT: 'var(--pick)',
           foreground: 'var(--pick-foreground)',
         },
+        // The tint: today's study plan's colour (a square's outline, the plan's
+        // share of a bar), the text colour, or the exam's own hue inside an
+        // exam's scope. Never a button's.
+        tint: 'var(--tint)',
         // The redesign's base (style guide §13): the one ground, the level
         // shades and the answer states.
         ground: 'hsl(var(--ground))',

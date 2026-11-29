@@ -25,6 +25,7 @@ export function Popup({
   suspended = false,
   aboveReader = false,
   className,
+  sound,
 }: {
   onClose: () => void
   label?: string
@@ -46,6 +47,11 @@ export function Popup({
    */
   aboveReader?: boolean
   className?: string
+  /**
+   * How it is heard arriving and leaving (`lib/overlaySound.ts`): a popup is a
+   * sheet (`open`, `close`), a More menu drawn as one is a `menu` (`lift`, `lay`).
+   */
+  sound?: 'sheet' | 'menu' | 'none'
 }) {
   const panelRef = useRef<HTMLDivElement>(null)
   const backdropRef = useRef<HTMLDivElement>(null)
@@ -102,6 +108,7 @@ export function Popup({
     <OverlayPortal>
       <div
         className={cn('fixed inset-0 flex items-end justify-center sm:items-center sm:p-4 paper-scrim', layer)}
+        data-overlay-sound={sound}
         data-above-reader={aboveReader || undefined}
         style={aboveReader ? { bottom: 'var(--concept-split-height, 0px)' } : undefined}
       >

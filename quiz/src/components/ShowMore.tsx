@@ -41,6 +41,8 @@ export function ShowMore({ nextSize, remaining, noun, onShowMore, auto = false }
       <button
         type="button"
         onClick={onShowMore}
+        // Pressed, more of the list folds open. Loading by itself, it is silent.
+        data-sound="unfold"
         className="inline-flex h-11 items-center gap-2 rounded-full bg-card px-5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         Show {nextSize} more

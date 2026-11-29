@@ -508,10 +508,14 @@ Every pill, button, chip and dropdown follows one style, **Ink**. Its class stri
    light wash under it (`hover:bg-muted`). No borders on controls.
 2. **What is chosen goes solid, in the pick.** A selected chip or segment, an open dropdown
    trigger, the picked menu row, an active tool, a filter that narrows the list: all
-   `bg-pick text-pick-foreground`. The pick is black on white / white on black — **or the
-   exam's own colour inside an exam's scope**: `examAccentStyle` sets `--pick` to the exam's
-   vivid hue (white text on it). A menu that portals out of the scope spreads
-   `examAccentStyle` onto itself (`ExamVersionMenu`). The picked menu row ends in the
+   `bg-pick text-pick-foreground`. The pick is black on white / white on black, **inside an
+   exam's scope too: no button or control wears the exam's colour**. What does is **today's
+   study plan**, and nothing else: the outline of a level square whose concept is in the plan,
+   the plan's share of the syllabus bar (outlined, filled as it is done; the rest of the bar
+   is the text colour), the session's bar and the days studied, drawn in the **tint**
+   (`tint`, `--tint`): the text colour outside an exam, the exam's vivid hue inside one, which
+   `examAccentStyle` sets. The level squares' fills stay neutral. A popup or menu that portals out of the scope spreads
+   `examAccentStyle` onto itself (Today's Syllabus and Analytics popups). The picked menu row ends in the
    `CheckMark`, in the row's text colour.
 3. **A dropdown is a bold label and a chevron** (`inkTrigger`, 40px, `text-base font-semibold`),
    the same on the exam strip, the filter rows and the concept popup's footer; its menu is
@@ -661,7 +665,7 @@ input text is `text-base` (prevents iOS zoom-on-focus) — keep it. Disabled sta
 "X of Y / percent" display so progress reads consistently. Tracks use `bg-muted`; fills use
 the semantic colour for what's being measured (green for mastery/readiness).
 
-`NavProgressBar` is the `h-1` green bar that sits directly above **every** Previous / Next
+`NavProgressBar` is the `h-1` black bar (white in dark mode) that sits directly above **every** Previous / Next
 footer (concept popup, flashcard study view, concept detail modal, math-focus overlay,
 recent-mistakes modal, the exam-PDF reader), showing how far through the sequence the
 current item is. Any new surface with that footer shape gets it too — it's the position
@@ -833,8 +837,17 @@ Two consequences worth remembering:
 Motion is defined as named keyframes in `index.css` and triggered by adding a class. Principles:
 
 - **Purposeful & brief.** UI feedback lands in ~120–320ms; celebration moments in ~400–700ms.
-  Use the app's easings: `cubic-bezier(0.34, 1.56, 0.64, 1)` for a satisfying pop/overshoot,
-  `cubic-bezier(0.4, 0, 0.2, 1)` for smooth position transitions.
+  Anything that **travels** (a page, a sheet, a popup, a pill's fill, a list row, a bar's fill, a
+  count, a chevron) runs on the **smear cut**, `var(--paper-ease)`: it eases off its place,
+  skips the middle of the journey in one frame, and eases into its new place. It is generated
+  by `lib/motion.ts` (`SMEAR_EASING` for `element.animate`, `smearAt` for a value a script
+  steps), written into `index.css` as a `linear()` easing (a test holds the two together), and
+  is Tailwind's default transition curve (`ease-paper` where a class names one). A browser
+  without `linear()` falls back to `cubic-bezier(0.25, 0.6, 0.3, 1)`. Three kinds of motion
+  keep their own curves: celebration pops (`cubic-bezier(0.34, 1.56, 0.64, 1)`), loops
+  (pulses, breathing, confetti) and anything continuing a finger's speed (a sheet let go, a
+  card thrown on a board, a gallery pan), along with the press under a finger, which has to
+  answer at once.
 - **Transitions for the mundane** (`transition-colors` on hover/active, position transitions
   on the popup); **keyframe animations for events** (collect, level-up, streak, gem, ceremony).
 - **`prefers-reduced-motion` is mandatory.** Every decorative/looping animation must have an
@@ -885,12 +898,13 @@ The browser's View Transitions API does the drawing. The app supplies two things
 
 Rules to keep — the first three are what make it read as *one* motion rather than several:
 
-- **One curve, one pace, and a curve that keeps moving.** Every move — page, question, dialog
-  — runs on `--paper-ease` (`cubic-bezier(0.25, 0.6, 0.3, 1)`) over `--paper-duration`
-  (400ms). The curve decelerates *evenly*: 88% of the way at the halfway mark, 98% at
-  three-quarters. A steeper curve (the app used `cubic-bezier(0.32, 0.72, 0, 1)`, 95% there
-  at halfway) spends its second half crawling the last few pixels, which reads as the sheet
-  freezing and then snapping into place when the real page takes over. Don't steepen it.
+- **One curve, one pace: the smear cut.** Every move — page, question, dialog — runs on
+  `--paper-ease` over `--paper-duration` (400ms). The curve ramps the sheet off its place to
+  20% of the way at 40% of the time, cuts to 78% in a single frame, and ramps it into place
+  over the remaining 60%, so it is still visibly arriving when the real page takes over. The
+  ramps are `cubic-bezier(0.6, 0, 1, 0.6)` and `cubic-bezier(0, 0.6, 0.35, 1)`; change them,
+  or the cut, in `lib/motion.ts` and paste its `SMEAR_LINEAR` into `index.css` (the test says
+  when the two disagree). Don't add a second curve for a new move.
 - **The last frame is the page.** Every move ends with the arriving sheet exactly where the
   page lies — no leftover transform, scale or opacity — so the hand-off from the picture to
   the live page is invisible. A keyframe that ends anywhere else is a snap.
@@ -934,7 +948,7 @@ motion.
 | **A press answers at once** | A control gives a little under the finger (`scale: 0.975`). | Nothing: a global rule in `index.css` for buttons, links, tabs and radios. Mark a subtree `data-press="none"` where a control is dragged (the boards). |
 | **Fold open, fold shut** | Content unfolds as it appears and folds before it goes. | Wrap it in `.reveal` with one child; for the closing half use `hooks/usePresence.ts` and `data-leaving` (the objective cards). |
 | **Numbers count** | A figure counts to its new value. | `components/AnimatedNumber.tsx` (`lib/countTween.ts`), inside `tabular-nums`. A bar's fill takes `.bar-fill`. |
-| **A list rearranges** | After a filter, the items that stay slide to their new places and new ones fade in. | `hooks/useFlipList.ts` on the list, `data-flip="<key>"` on each item (`lib/flipList.ts`; the Resources shelf). |
+| **A list rearranges** | After a filter, a search or a tab, the items that stay slide to their new places on the smear cut and new ones fade in. Every list a reader narrows does it: the one search and Practice's, the Resources shelf, an exam's readings, the Store, the Tools screen, Data Sources and All exams. | `hooks/useFlipList.ts` on the list, given a signature that changes with the filter (not with a row being opened), and `data-flip="<key>"` on each item, unique within the list (`lib/flipList.ts`). A section's heading can carry one too, so it moves with its rows; never put one on an item's ancestor, or it moves twice. |
 | **A sheet has weight** | A sheet let go keeps the speed it was thrown at, a resize carries a little further, and a pull past its tallest gives and springs back. | Nothing: `hooks/useDragToClose.ts` over `lib/sheetDrag.ts` (`settleMs`, `coastHeight`, `rubberBand`). |
 | **A swipe moves the desk** | On a phone, a sideways swipe on a page with the place bar goes to the place beside it; in a quiz it turns the question (forward only once answered, never to finish). | `components/SwipeNav.tsx` over `lib/swipeNav.ts`. It reads the swipe when the finger lifts and then draws the ordinary move; the page does not follow the finger. Anything that uses a sideways drag itself is left alone, and `data-no-swipe` opts a subtree out. |
 | **Something new at the foot** | The button that follows Check settles in from just below. | `.rise-in`. |
@@ -1058,7 +1072,7 @@ over `lib/levelSquare.ts`:
 | Level 2 | `bg-level-2`, the grey nearer the text |
 | Level 3 | the text colour, solid |
 | Forgotten | empty, dashed outline in the text colour |
-| In today's session | the same square with a 2px outline in the text colour, 2px off it (`today`) |
+| In today's study plan | the same square with a 2px outline in the tint (the exam's colour inside an exam), 2px off it (`today`) |
 
 `LevelSquares` draws a row of them as one image with one sentence for a screen reader
 (`levelSquaresSummary`); `LevelSquareKey` is the key. Sizes are `xs` (10px, inside a pill),
@@ -1164,6 +1178,30 @@ ground under the question screen's ✕, as one `OutlineCard` of rows parted by h
 empty `LevelSquare` (ringed, `today`, when today's study plan asks for it), the name and a
 chevron, opening the concept reader. The open row is ringed inside in the text colour. Start
 Quiz is the one `main` button, held to the foot where Check sits on the next screen.
+
+**After the quiz**, over the results and one at a time (`pages/Review.tsx`): the level-up
+ceremony, the streak, Rewards and, for a visitor's first quiz, the save prompt. Each is a
+`Popup` with one `main` button; anything else is `edge` or the ✕. None carries a hue.
+
+- **The ceremony** (`ConceptLevelUpCeremony`, timed by `lib/levelUpCeremony.ts`), only for a card
+  collected for the first time or a concept reaching Level 3: each concept a card outlined in the
+  line colour, its edge traced in the text colour (`.ceremony-trace`), then its level square fills
+  and "Collected" or its level shows under it. Several cards arrive a beat apart in a grid. Then
+  the title names the run and Continue appears under the cards. No summary list: the results
+  behind list every level-up.
+- **The streak** (`StreakCompleteOverlay`): the day count as the big figure with an outlined
+  flame, counting up from yesterday's, and the week as Today draws it: studied days as the
+  `CheckMark` in the text colour, today filling, tomorrow a dashed ring.
+- **Rewards** (`RewardsOverlay`): one card of rows, the quiz's gems (tagged Added), each quest
+  cleared and Today's Study Plan bonus with the `CheckMark`, what each pays at the right, and the
+  gem balance at the foot, counting up on **Collect**. **Later** is `edge`.
+- **Save your progress** (`GuestSavePrompt`): what this browser holds (the score, concepts
+  levelled up, the streak, XP) as rows, then Create an account and I have an account. The ✕ is
+  Not now.
+
+Every move in them is the smear cut (§9.1): the sheet, the trace (`--paper-ease`), a card arriving
+(`.ceremony-card-in`), a square or day filling (`.ceremony-fill`) and every figure counting
+(`AnimatedNumber`). Nothing overshoots.
 
 ### 13.7 Learn's pieces
 

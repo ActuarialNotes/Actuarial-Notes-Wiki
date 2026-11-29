@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Two capital columns: the MCT's standard-formula requirement, and the insurer's own view — the same requirement plus the risks the formula does not capture — with the internal target drawn at the top of the second</title>
+  <title>Two capital columns of the same $158M: the MCT's standard-formula requirement as an outline, and the insurer's own view, the same outline with the risks the formula does not capture stacked on top in solid, the internal target a dashed line at its top</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,21 +42,23 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="62" y="176.2" width="92" height="173.8" rx="3" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="206" y="176.2" width="92" height="173.8" rx="3" fill="#3b82f6" fill-opacity="0.55"/>
-    <rect x="206" y="124.2" width="92" height="52" rx="3" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3"/>
-    <text x="252" y="154.2" text-anchor="middle" class="sm bold">not captured</text>
-    <line x1="154" y1="176.2" x2="206" y2="176.2" class="thin dot" stroke="var(--dim)"/>
-    <line x1="40" y1="106.2" x2="320" y2="106.2" class="thin" stroke="#7c3aed" stroke-width="2"/>
-    <text x="40" y="98.2" text-anchor="start" class="sm bold">internal target</text>
-    <line x1="40" y1="350" x2="320" y2="350" class="axis"/>
-    <text x="108" y="368" text-anchor="middle" class="sm dim">MCT</text>
-    <text x="252" y="368" text-anchor="middle" class="sm dim">ORSA</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="58" y="166.72" width="92" height="183.28" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="104.00" y="263.36" text-anchor="middle" class="bold" style="font-size:16.8px">158</text>
+    <rect x="206" y="166.72" width="92" height="183.28" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="252.00" y="263.36" text-anchor="middle" class="bold" style="font-size:16.8px">158</text>
+    <rect x="206" y="110.72" width="92" height="56" fill="var(--s1)"/>
+    <text x="252.00" y="135.72" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">not</text>
+    <text x="252.00" y="152.72" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">captured</text>
+    <line x1="40" y1="92.72" x2="320" y2="92.72" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="40.00" y="82.72" text-anchor="start" class="bold" style="font-size:14.4px">internal target</text>
+    <line x1="34" y1="350" x2="326" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <text x="104.00" y="372.00" text-anchor="middle" class="bold" style="font-size:14.4px">MCT</text>
+    <text x="252.00" y="372.00" text-anchor="middle" class="bold" style="font-size:14.4px">ORSA</text>
   </g>
 </svg>

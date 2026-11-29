@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>On a plane of accident date against report date, the covered region is a column: accidents inside the policy period, reported at any later date</title>
+  <title>On a square of accident date against report date, the covered region is a solid column: accidents inside the policy period, reported at any later date</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,21 +42,24 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="104" y="100" width="216" height="216" rx="6" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.2"/>
-    <polygon points="104,316 320,100 320,316" fill="var(--edge)" fill-opacity="0.5"/>
-    <line x1="104" y1="316" x2="320" y2="100" class="thin dash" stroke="var(--axis)" stroke-width="1.1"/>
-    <text x="263.84" y="290.08" text-anchor="middle" class="sm dim">impossible</text>
-    <text x="320" y="364" text-anchor="end" class="sm dim">accident date</text>
-    <text x="96" y="112" text-anchor="end" class="sm dim">report date</text>
-    <polygon points="177.44,242.56 246.56,173.44 246.56,100 177.44,100" fill="#3b82f6" fill-opacity="0.24" stroke="#3b82f6" stroke-width="1.4"/>
-    <text x="212" y="130.24" text-anchor="middle" class="sm bold">covered</text>
-    <path d="M177.44,322 v4.2 H207 q5,0 5,3.85 q0,-3.85 5,-3.85 H246.56 v-4.2" class="thin" stroke="var(--dim)" stroke-width="1.2"/>
-    <text x="212" y="340" text-anchor="middle" class="sm dim">policy period</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <polygon points="112,296 316,92 316,296" fill="url(#hvars154512)" stroke="none"/>
+    <rect x="112" y="92" width="204" height="204" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="112" y1="296" x2="316" y2="92" stroke="var(--s1)" stroke-width="2"/>
+    <text x="316.00" y="346.00" text-anchor="end" style="font-size:14.4px">accident date</text>
+    <text x="102.00" y="104.00" text-anchor="end" style="font-size:14.4px">report</text>
+    <text x="102.00" y="122.00" text-anchor="end" style="font-size:14.4px">date</text>
+    <polygon points="185.44,222.56 242.56,165.44 242.56,92 185.44,92" fill="var(--s1)"/>
+    <text x="214.00" y="145.04" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">covered</text>
+    <line x1="185.44" y1="306" x2="242.56" y2="306" stroke="var(--s1)" stroke-width="6"/>
+    <text x="214.00" y="326.00" text-anchor="middle" class="bold" style="font-size:14.4px">policy period</text>
   </g>
 </svg>

@@ -6,18 +6,12 @@ hand-written SVG, no third-party dependency, a couple of KB per file.
 
 Three things separate a cover from a concept figure:
 
-1. **It does not follow the theme.** A figure has to stay legible on the app's
-   dark canvas *and* on the light published site, so `figure_kit` ships a
-   `prefers-color-scheme` override. A cover is a picture of an object — a real
-   book's jacket does not invert when the room lights go off — so the palette
-   here is fixed. The jacket is deliberately the brightest thing on the
-   Resources page: a shelf of pale objects on the app's dark canvas reads as a
-   shelf, where a shelf of dark ones reads as more chrome.
-2. **The livery is the publisher's, not the page's.** Covers are looked at as a
-   shelf (the Resources list, the search results, the concept popup), so the
-   colour is keyed off the publisher: every CAS study note shares one jacket,
-   every ASOP another. That reads as a series, which is what the source material
-   actually is.
+1. **It does not follow the theme.** A figure follows the app's theme; a cover
+   is a picture of an object, and a real book's jacket does not invert when the
+   room lights go off. It is black ink on white paper, with no grey and no
+   publisher colour (`docs/resource-covers.md`).
+2. **It is read as a shelf.** The publisher is named in the imprint at the foot
+   rather than told by colour.
 3. **The type has to be measured, not estimated.** A figure that mis-guesses a
    label's width loses a little air; a cover that mis-guesses a title's width
    sets it two steps too large and runs it off the edge of the jacket. The
@@ -175,51 +169,6 @@ def fit(s: str, sizes: list[float], limit: float, max_lines: int,
 
 
 # ── colour ───────────────────────────────────────────────────────────────────
-@dataclass(frozen=True)
-class Livery:
-    """A publisher's jacket: the field colour and the one bright accent."""
-    base: str
-    accent: str
-
-
-# Matched against the publisher (first hit wins), so every source from one house
-# shares a jacket. `base` carries white type in the band, so each is dark enough
-# to clear 4.5:1; `accent` is the shape cut out of it and the rule under it.
-JACKETS: list[tuple[str, Livery]] = [
-    ("casualty actuarial society", Livery("#1b4f8a", "#fbbf24")),
-    ("actuarial standards board", Livery("#374151", "#f87171")),
-    ("society of actuaries", Livery("#1d4ed8", "#38bdf8")),
-    ("american academy", Livery("#1d4ed8", "#38bdf8")),
-    ("american mathematical society", Livery("#1e40af", "#93c5fd")),
-    ("springer", Livery("#0f766e", "#fde047")),
-    ("world scientific", Livery("#0e7490", "#5eead4")),
-    ("chapman", Livery("#6d28d9", "#f472b6")),
-    ("routledge", Livery("#6d28d9", "#f472b6")),
-    ("taylor", Livery("#6d28d9", "#f472b6")),
-    ("pearson", Livery("#be123c", "#fbbf24")),
-    ("prentice hall", Livery("#be123c", "#fbbf24")),
-    ("academic press", Livery("#c2410c", "#fdba74")),
-    ("elsevier", Livery("#c2410c", "#fdba74")),
-    ("cambridge", Livery("#15803d", "#a3e635")),
-    ("oxford", Livery("#1e40af", "#93c5fd")),
-    ("wiley", Livery("#1d4ed8", "#22d3ee")),
-    ("brooks/cole", Livery("#9a3412", "#fdba74")),
-    ("actex", Livery("#9f1239", "#fcd34d")),
-    ("actuarialbrew", Livery("#0f766e", "#facc15")),
-    ("lightning source", Livery("#0e7490", "#f4d35e")),
-    ("actuarial notes", Livery("#6d28d9", "#2dd4bf")),
-]
-DEFAULT_JACKET = Livery("#334155", "#94a3b8")
-
-
-def jacket_for(publisher: str, author: str = "") -> Livery:
-    hay = f"{publisher} {author}".lower()
-    for needle, livery in JACKETS:
-        if needle in hay:
-            return livery
-    return DEFAULT_JACKET
-
-
 def _rgb(hex_: str) -> tuple[int, int, int]:
     h = hex_.lstrip("#")
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]

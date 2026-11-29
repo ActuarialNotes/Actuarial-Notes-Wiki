@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Seven claims cut by a 1,500 xs 500 excess-of-loss treaty into the cedant's retention, the reinsured layer and the excess above it</title>
+  <title>Seven claims cut by a 1,500 xs 500 excess-of-loss treaty: the cedant's 500 retention outlined beside an outline tower, the reinsured layer solid beside a solid tower, and what tops the 2,000 limit hatched</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,46 +42,45 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
+    <pattern id="hvars1454512" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="74" y1="344" x2="326" y2="344" class="grid"/>
-    <line x1="74" y1="299.36" x2="326" y2="299.36" class="grid"/>
-    <line x1="74" y1="165.43" x2="326" y2="165.43" class="grid"/>
-    <line x1="74" y1="94" x2="326" y2="94" class="grid"/>
-    <line x1="74" y1="344" x2="336" y2="344" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="74" y1="344" x2="74" y2="84" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="70" y1="344" x2="74" y2="344" class="tick"/>
-    <text x="66" y="347.6" text-anchor="end" class="sm dim">0</text>
-    <line x1="70" y1="299.36" x2="74" y2="299.36" class="tick"/>
-    <text x="66" y="302.96" text-anchor="end" class="sm dim">500</text>
-    <line x1="70" y1="165.43" x2="74" y2="165.43" class="tick"/>
-    <text x="66" y="169.03" text-anchor="end" class="sm dim">2,000</text>
-    <line x1="70" y1="94" x2="74" y2="94" class="tick"/>
-    <text x="66" y="97.6" text-anchor="end" class="sm dim">2,800</text>
-    <text x="326" y="376" text-anchor="end" class="sm dim">claims</text>
-    <rect x="83.93" y="327.93" width="15.78" height="16.07" rx="2" fill="#3b82f6" fill-opacity="0.72"/>
-    <rect x="109.38" y="299.36" width="15.78" height="44.64" rx="2" fill="#3b82f6" fill-opacity="0.72"/>
-    <rect x="109.38" y="288.64" width="15.78" height="10.71" rx="2" fill="#d97706" fill-opacity="0.72"/>
-    <rect x="134.84" y="317.21" width="15.78" height="26.79" rx="2" fill="#3b82f6" fill-opacity="0.72"/>
-    <rect x="160.29" y="299.36" width="15.78" height="44.64" rx="2" fill="#3b82f6" fill-opacity="0.72"/>
-    <rect x="160.29" y="219" width="15.78" height="80.36" rx="2" fill="#d97706" fill-opacity="0.72"/>
-    <rect x="185.75" y="299.36" width="15.78" height="44.64" rx="2" fill="#3b82f6" fill-opacity="0.72"/>
-    <rect x="185.75" y="165.43" width="15.78" height="133.93" rx="2" fill="#d97706" fill-opacity="0.72"/>
-    <rect x="185.75" y="111.86" width="15.78" height="53.57" rx="2" fill="#e11d48" fill-opacity="0.72"/>
-    <rect x="211.2" y="322.57" width="15.78" height="21.43" rx="2" fill="#3b82f6" fill-opacity="0.72"/>
-    <rect x="236.65" y="299.36" width="15.78" height="44.64" rx="2" fill="#3b82f6" fill-opacity="0.72"/>
-    <rect x="236.65" y="263.64" width="15.78" height="35.71" rx="2" fill="#d97706" fill-opacity="0.72"/>
-    <line x1="74" y1="299.36" x2="326" y2="299.36" class="thin" stroke="#3b82f6" stroke-width="1.3"/>
-    <line x1="74" y1="165.43" x2="326" y2="165.43" class="thin" stroke="#d97706" stroke-width="1.3"/>
-    <text x="292.91" y="325.68" text-anchor="middle" class="sm">retained</text>
-    <text x="292.91" y="236.39" text-anchor="middle" class="sm bold">1,500 xs 500</text>
-    <text x="292.91" y="133.71" text-anchor="middle" class="sm">above limit</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="31" y="333.17" width="22" height="18.83" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="64" y="299.69" width="22" height="52.31" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="64" y="287.14" width="22" height="12.55" fill="var(--s1)"/>
+    <rect x="97" y="320.62" width="22" height="31.38" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="130" y="299.69" width="22" height="52.31" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="130" y="205.54" width="22" height="94.15" fill="var(--s1)"/>
+    <rect x="163" y="299.69" width="22" height="52.31" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="163" y="142.77" width="22" height="156.92" fill="var(--s1)"/>
+    <rect x="163" y="80" width="22" height="62.77" fill="url(#hvars1454512)"/>
+    <rect x="163" y="80" width="22" height="62.77" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="196" y="326.89" width="22" height="25.11" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="229" y="299.69" width="22" height="52.31" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="229" y="257.85" width="22" height="41.85" fill="var(--s1)"/>
+    <line x1="26" y1="299.69" x2="334" y2="299.69" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="26" y1="142.77" x2="334" y2="142.77" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="26" y1="352" x2="334" y2="352" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="288" y="305.85" width="24" height="40" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="292.8" y="311.45" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="302.4" y="311.45" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="292.8" y="321.05" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="302.4" y="321.05" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="292.8" y="330.65" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="302.4" y="330.65" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="283.2" y="193.23" width="33.6" height="56" rx="2" fill="var(--s1)"/>
+    <rect x="289.92" y="201.07" width="6.72" height="6.72" fill="var(--surf)"/>
+    <rect x="303.36" y="201.07" width="6.72" height="6.72" fill="var(--surf)"/>
+    <rect x="289.92" y="214.51" width="6.72" height="6.72" fill="var(--surf)"/>
+    <rect x="303.36" y="214.51" width="6.72" height="6.72" fill="var(--surf)"/>
+    <rect x="289.92" y="227.95" width="6.72" height="6.72" fill="var(--surf)"/>
+    <rect x="303.36" y="227.95" width="6.72" height="6.72" fill="var(--surf)"/>
+    <text x="300.00" y="130.77" text-anchor="middle" class="bold" style="font-size:14.4px">1,500 xs 500</text>
   </g>
 </svg>

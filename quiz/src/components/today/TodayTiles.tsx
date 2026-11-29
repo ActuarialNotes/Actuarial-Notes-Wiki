@@ -5,11 +5,12 @@
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Lock } from 'lucide-react'
+import { CalendarRange, ChevronLeft, ChevronRight, Lock } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 import { dayTitle, weekSummary, type WeekDay } from '@/lib/todaySession'
+import type { PlanShare } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
 
 // ── Days left ────────────────────────────────────────────────────────────────
@@ -19,6 +20,7 @@ export function DaysLeft({
   days,
   dateLabel,
   onChangeDate,
+  onPlan,
   className,
 }: {
   /** Days to the exam; null with no date set. */
@@ -26,6 +28,8 @@ export function DaysLeft({
   /** "Thu, Jan 14"; null with no date set. */
   dateLabel: string | null
   onChangeDate: () => void
+  /** A paid plan: the plan sheet, opened by Edit plan beside the date. */
+  onPlan?: () => void
   className?: string
 }) {
   return (
@@ -36,6 +40,7 @@ export function DaysLeft({
           <span className="text-[17px] font-medium lg:text-xl">{days === 1 ? 'day' : 'days'}</span>
         </p>
       ) : <span />}
+      <div className="flex items-baseline gap-3">
       <button
         type="button"
         onClick={onChangeDate}
@@ -44,6 +49,19 @@ export function DaysLeft({
       >
         {dateLabel ?? 'Set your exam date'}
       </button>
+      {onPlan && (
+        <button
+          type="button"
+          onClick={onPlan}
+          aria-haspopup="dialog"
+          data-testid="today-edit-plan"
+          className="-my-2 flex h-9 shrink-0 items-center gap-1.5 self-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <CalendarRange className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
+          Edit plan
+        </button>
+      )}
+      </div>
     </div>
   )
 }
@@ -62,7 +80,7 @@ function dateOf(day: string): Date {
  * that day in the Today card.
  */
 export function WeekRow({
-  weeks, current, selected, onSelect, className,
+  weeks, current, selected, onSelect, isVacation, className,
 }: {
   weeks: readonly (readonly WeekDay[])[]
   /** Index of this week in `weeks`. */
@@ -70,6 +88,8 @@ export function WeekRow({
   /** The day the card is showing. */
   selected: string
   onSelect: (day: string) => void
+  /** A day the plan keeps free: drawn as a dashed ring. */
+  isVacation?: (day: string) => boolean
   className?: string
 }) {
   const scroller = useRef<HTMLDivElement>(null)
@@ -108,6 +128,7 @@ export function WeekRow({
           <div key={week[0].day} className="flex w-full shrink-0 snap-start justify-between overflow-hidden px-2.5 py-1.5" data-week={week[0].day}>
             {week.map((d, i) => {
               const on = d.day === selected && !d.isToday
+              const off = d.state !== 'studied' && !!isVacation?.(d.day)
               const date = dateOf(d.day)
               // Off this week the letters give way to dates, the month named
               // where it starts.
@@ -122,7 +143,8 @@ export function WeekRow({
                   type="button"
                   onClick={() => onSelect(d.day)}
                   aria-pressed={d.day === selected}
-                  aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}`}
+                  aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}${off ? ', study vacation' : ''}`}
+                  data-vacation={off ? '' : undefined}
                   data-day={d.day}
                   // Out of the tab order while its week is scrolled away.
                   tabIndex={w === shown ? 0 : -1}
@@ -130,17 +152,18 @@ export function WeekRow({
                 >
                   <span
                     className={cn(
-                      'flex rounded-full outline-2 outline-offset-2 outline-foreground group-focus-visible:outline',
+                      'flex rounded-full outline-2 outline-offset-2 outline-pick group-focus-visible:outline',
                       on && 'outline',
                     )}
                   >
                     {d.state === 'studied' ? (
-                      <CheckMark className="h-[30px] w-[30px] text-foreground lg:h-8 lg:w-8" strokeWidth={3} />
+                      <CheckMark className="h-[30px] w-[30px] text-tint lg:h-8 lg:w-8" strokeWidth={3} />
                     ) : (
                       <span
                         className={cn(
                           'box-border h-[30px] w-[30px] rounded-full border-2 transition-colors group-hover:border-foreground lg:h-8 lg:w-8',
-                          d.state === 'today' ? 'border-foreground' : 'border-border',
+                          off && 'border-dashed',
+                          d.state === 'today' ? 'border-tint' : off ? 'border-foreground/60' : 'border-border',
                         )}
                       />
                     )}
@@ -183,39 +206,57 @@ function WeekStep({ label, disabled, onClick, children }: { label: string; disab
 // ── The syllabus bar ─────────────────────────────────────────────────────────
 
 /**
- * The one bar the syllabus percentage is drawn as. `gain` (today's movement,
- * in points) is drawn as a raised end; `tick` is where a paced plan expects
- * the reader to be today.
+ * The one bar the syllabus percentage is drawn as, in the text colour. `plan`
+ * is today's study plan's share of it, the one part in the exam's colour (the
+ * tint): outlined for what is still to do, filled as it is done. Without a
+ * plan, `gain` (today's movement, in points) is drawn as a raised end. `tick`
+ * is where a paced plan expects the reader to be today.
  */
 export function SyllabusBar({
   pct,
   gain = 0,
+  plan = null,
   tick = null,
   thick = false,
   className,
 }: {
   pct: number
   gain?: number
+  plan?: PlanShare | null
   tick?: number | null
   thick?: boolean
   className?: string
 }) {
-  const raised = Math.max(0, Math.min(gain, pct))
-  const base = pct - raised
+  const done = plan ? Math.max(0, Math.min(plan.done, pct)) : 0
+  const left = plan ? Math.max(0, Math.min(plan.left, 100 - pct)) : 0
+  const raised = plan ? 0 : Math.max(0, Math.min(gain, pct))
+  const base = pct - raised - done
+  const planWidth = done + left
   return (
     <span aria-hidden="true" className={cn('relative block rounded-full bg-border', thick ? 'h-2.5' : 'h-2', className)}>
       <span
-        className={cn('bar-fill absolute inset-y-0 left-0 bg-foreground', raised > 0 ? 'rounded-l-full' : 'rounded-full')}
+        className={cn('bar-fill absolute inset-y-0 left-0 bg-foreground', raised > 0 || planWidth > 0 ? 'rounded-l-full' : 'rounded-full')}
         style={{ width: `${base}%` }}
       />
       {raised > 0 && (
         <span
-          className="absolute -inset-y-[3px] rounded-r bg-foreground"
+          className="absolute -inset-y-[3px] rounded-r bg-foreground transition-[width] duration-150 ease-out"
           style={{ left: `calc(${base}% + ${base > 0 ? 2 : 0}px)`, width: `${raised}%`, minWidth: 4 }}
         />
       )}
+      {planWidth > 0 && (
+        <span
+          data-testid="syllabus-bar-plan"
+          className="absolute -inset-y-[3px] overflow-hidden rounded border-[1.5px] border-tint"
+          style={{ left: `calc(${base}% + ${base > 0 ? 2 : 0}px)`, width: `${planWidth}%`, minWidth: 8 }}
+        >
+          {done > 0 && (
+            <span className="absolute inset-y-0 left-0 bg-tint" style={{ width: `${(done / planWidth) * 100}%` }} />
+          )}
+        </span>
+      )}
       {tick !== null && (
-        <span className="absolute -inset-y-1 w-0.5 bg-foreground" style={{ left: `min(${tick}%, calc(100% - 2px))` }} />
+        <span className="absolute -inset-y-1 w-0.5 bg-tint" style={{ left: `min(${tick}%, calc(100% - 2px))` }} />
       )}
     </span>
   )
@@ -246,13 +287,14 @@ function TileHead({ children, aside }: { children: ReactNode; aside?: ReactNode 
 }
 
 export function SyllabusTile({
-  onOpen, pct, gain, tick,
+  onOpen, pct, gain, tick, plan,
 }: {
   /** Opens the syllabus overlay. */
   onOpen: () => void
   pct: number
   gain: number
   tick: number | null
+  plan?: PlanShare | null
 }) {
   const label = [
     `Syllabus: ${pct > 0 ? `${pct}% covered` : 'nothing covered yet'}`,
@@ -267,7 +309,7 @@ export function SyllabusTile({
         <GainMark gain={gain} className="text-sm" />
       </span>
       <span className="flex h-4 items-center">
-        <SyllabusBar pct={pct} gain={gain} tick={tick} className="flex-1" />
+        <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} className="flex-1" />
       </span>
     </button>
   )
@@ -337,3 +379,48 @@ export function PaceMyPlanRow({ to, dateLabel, className }: { to: string; dateLa
   )
 }
 
+
+/**
+ * Analytics for a reader without Pro, on a wide screen: the panel's two cards
+ * as a Pro reader sees them, their figures greyed and locked, the whole a link
+ * to Upgrade.
+ */
+export function AnalyticsLockedPanel({ to }: { to: string }) {
+  return (
+    <Link
+      to={to}
+      aria-label="Analytics, a Pro feature"
+      data-testid="today-analytics"
+      className="group flex flex-col gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span className="flex items-center gap-2 text-xl font-bold">
+        Analytics
+        <ProBadge />
+        <ChevronRight className="ml-auto h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+      </span>
+      <span className="grid gap-3 xl:grid-cols-2">
+        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex flex-col gap-3 p-5')}>
+          <span className="text-sm font-semibold">Accuracy</span>
+          <span className="flex items-center gap-2.5">
+            <Lock className="h-6 w-6" aria-hidden="true" />
+            <span className="h-7 w-16 rounded-md bg-border" aria-hidden="true" />
+          </span>
+          <span aria-hidden="true" className="flex h-16 items-end gap-[3px]">
+            {[18, 26, 22, 34, 30, 40, 46, 36, 28, 38, 44, 52, 48, 56].map((h, i) => (
+              <span key={i} className="flex-1 rounded-sm bg-border" style={{ height: h }} />
+            ))}
+          </span>
+        </span>
+        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex flex-col gap-3 p-5')}>
+          <span className="text-sm font-semibold">Priority study area</span>
+          <span className="text-[15px] leading-normal">The topic costing you the most marks, and questions to practise on it.</span>
+          <span aria-hidden="true" className="flex flex-col gap-2.5">
+            {[100, 72, 54].map(w => (
+              <span key={w} className="h-2.5 rounded-[5px] bg-border" style={{ width: `${w}%` }} />
+            ))}
+          </span>
+        </span>
+      </span>
+    </Link>
+  )
+}

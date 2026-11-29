@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A dendrogram fusing T1 with T2 at height 2 and T3 with T4 at 4, then both pairs at 10, cut at 7 into two clusters</title>
+  <title>Four territories fused bottom-up under complete linkage: 1 and 2 at height 2, 3 and 4 at height 4, the two pairs at 10; a dashed cut at 7 leaves the two heavy subtrees as two clusters</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,30 +42,27 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <text x="70" y="352" text-anchor="middle" class="sm dim">T1</text>
-    <text x="130" y="352" text-anchor="middle" class="sm dim">T2</text>
-    <text x="230" y="352" text-anchor="middle" class="sm dim">T3</text>
-    <text x="290" y="352" text-anchor="middle" class="sm dim">T4</text>
-    <line x1="70" y1="334" x2="70" y2="292" class="thin" stroke="#3b82f6" stroke-width="1.8"/>
-    <line x1="130" y1="334" x2="130" y2="292" class="thin" stroke="#3b82f6" stroke-width="1.8"/>
-    <line x1="70" y1="292" x2="130" y2="292" class="thin" stroke="#3b82f6" stroke-width="1.8"/>
-    <text x="64" y="296" text-anchor="end" class="sm" fill="#3b82f6">h = 2</text>
-    <line x1="230" y1="334" x2="230" y2="250" class="thin" stroke="#d97706" stroke-width="1.8"/>
-    <line x1="290" y1="334" x2="290" y2="250" class="thin" stroke="#d97706" stroke-width="1.8"/>
-    <line x1="230" y1="250" x2="290" y2="250" class="thin" stroke="#d97706" stroke-width="1.8"/>
-    <text x="224" y="254" text-anchor="end" class="sm" fill="#d97706">h = 4</text>
-    <line x1="100" y1="292" x2="100" y2="124" class="thin" stroke="#7c3aed" stroke-width="1.8"/>
-    <line x1="260" y1="250" x2="260" y2="124" class="thin" stroke="#7c3aed" stroke-width="1.8"/>
-    <line x1="100" y1="124" x2="260" y2="124" class="thin" stroke="#7c3aed" stroke-width="1.8"/>
-    <text x="180" y="116" text-anchor="middle" class="sm" fill="#7c3aed">h = 10</text>
-    <line x1="46" y1="334" x2="320" y2="334" class="axis"/>
-    <line x1="46" y1="187" x2="320" y2="187" class="thin dash" stroke="#059669" stroke-width="1.4"/>
-    <text x="322" y="191" text-anchor="end" class="sm bold" fill="#059669">cut</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <path d="M62.0,340.0 V294.0 H122.0 V340.0" fill="none" stroke="var(--s1)" stroke-width="4.4" stroke-linejoin="miter"/>
+    <path d="M222.0,340.0 V248.0 H282.0 V340.0" fill="none" stroke="var(--s1)" stroke-width="4.4" stroke-linejoin="miter"/>
+    <path d="M92.0,294.0 V110.0 H252.0 V248.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="miter"/>
+    <circle cx="62" cy="340" r="9" fill="var(--s1)"/>
+    <circle cx="122" cy="340" r="9" fill="var(--s1)"/>
+    <circle cx="222" cy="340" r="9" fill="var(--s1)"/>
+    <circle cx="282" cy="340" r="9" fill="var(--s1)"/>
+    <text x="62.00" y="372.00" text-anchor="middle" class="bold" style="font-size:15.6px">1</text>
+    <text x="122.00" y="372.00" text-anchor="middle" class="bold" style="font-size:15.6px">2</text>
+    <text x="222.00" y="372.00" text-anchor="middle" class="bold" style="font-size:15.6px">3</text>
+    <text x="282.00" y="372.00" text-anchor="middle" class="bold" style="font-size:15.6px">4</text>
+    <text x="52.00" y="300.00" text-anchor="end" class="bold" style="font-size:15.6px">2</text>
+    <text x="212.00" y="254.00" text-anchor="end" class="bold" style="font-size:15.6px">4</text>
+    <text x="180.00" y="100.00" text-anchor="middle" class="bold" style="font-size:15.6px">10</text>
+    <line x1="28" y1="179" x2="332" y2="179" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="7 5"/>
+    <text x="332.00" y="169.00" text-anchor="end" class="bold" style="font-size:15.6px">cut</text>
   </g>
 </svg>

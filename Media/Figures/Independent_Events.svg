@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A unit square split 0.6 across for E and 0.5 down for F, so the corner where they cross has area 0.30</title>
+  <title>A unit square cut 0.6 across for E and 0.5 down for F, the corner where they cross solid, its area 0.30 the product of the two</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,24 +42,26 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="82" y="92" width="236" height="236" rx="4" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.2"/>
-    <rect x="82" y="92" width="141.6" height="236" fill="#3b82f6" fill-opacity="0.16"/>
-    <rect x="82" y="92" width="236" height="118" fill="#d97706" fill-opacity="0.16"/>
-    <rect x="82" y="92" width="141.6" height="118" fill="#059669" fill-opacity="0.34"/>
-    <line x1="223.6" y1="92" x2="223.6" y2="328" class="thin" stroke="#3b82f6" stroke-width="1.6"/>
-    <line x1="82" y1="210" x2="318" y2="210" class="thin" stroke="#d97706" stroke-width="1.6"/>
-    <text x="152.8" y="271.36" text-anchor="middle" class="bold">E</text>
-    <text x="270.8" y="156" text-anchor="middle" class="bold">F</text>
-    <text x="152.8" y="156" text-anchor="middle" class="bold">0.30</text>
-    <path d="M82,336 v5.4 H147.8 q5,0 5,4.95 q0,-4.95 5,-4.95 H223.6 v-5.4" class="thin" stroke="#3b82f6" stroke-width="1.2"/>
-    <text x="152.8" y="356" text-anchor="middle" class="sm bold">0.6</text>
-    <text x="70" y="155" text-anchor="end" class="sm bold">0.5</text>
-    <line x1="76" y1="94" x2="76" y2="208" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="86" y="92" width="232" height="232" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="86" y="92" width="139.2" height="116" fill="var(--s1)"/>
+    <line x1="225.2" y1="92" x2="225.2" y2="324" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="86" y1="208" x2="318" y2="208" stroke="var(--s1)" stroke-width="2"/>
+    <text x="155.60" y="156.00" text-anchor="middle" class="bold" style="font-size:18.0px;fill:var(--surf)">0.30</text>
+    <text x="155.60" y="272.96" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">E</tspan></text>
+    <text x="271.60" y="155.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">F</tspan></text>
+    <line x1="86" y1="346" x2="225.2" y2="346" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="86" y1="341" x2="86" y2="351" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="225.2" y1="341" x2="225.2" y2="351" stroke="var(--s1)" stroke-width="2"/>
+    <text x="155.60" y="368.00" text-anchor="middle" class="bold" style="font-size:15.6px">0.6</text>
+    <line x1="68" y1="92" x2="68" y2="208" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="63" y1="92" x2="73" y2="92" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="63" y1="208" x2="73" y2="208" stroke="var(--s1)" stroke-width="2"/>
+    <text x="58.00" y="155.00" text-anchor="end" class="bold" style="font-size:15.6px">0.5</text>
   </g>
 </svg>

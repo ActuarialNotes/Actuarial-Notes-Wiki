@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { MarkdownText } from '@/components/MarkdownText'
 import { SelfGradeButtons } from '@/components/SelfGradeButtons'
 import { GradeSuggestion } from '@/components/GradeSuggestion'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { stemPreview } from '@/lib/questionPreview'
 import { useAnswerChecks } from '@/hooks/useAnswerChecks'
 import { checklistKey, useChecklistStore } from '@/stores/checklistStore'
@@ -54,8 +53,6 @@ export function GradePartsDialog({
   onContinue,
   onCancel,
 }: GradePartsDialogProps) {
-  // Paper: the panel sliding in.
-  useSoundOnMount('open')
   const allTicks = useChecklistStore(state => state.ticks)
   const checks = useAnswerChecks(true)
   const panelRef = useRef<HTMLDivElement>(null)

@@ -39,12 +39,16 @@
     --radius: 0.5rem;
     --shadow-sheet: rgba(0,0,0,0.30);
     /* The pick — the fill of whatever is *chosen* (a selected chip, an open
-       dropdown, the picked menu row, an active tool). Black and white outside
-       an exam; `examAccentStyle` sets it to the exam's own vivid hue inside
-       one. A full colour, not an HSL triple, so the exam can replace it.
-       Style guide §7.0 (Ink). */
+       dropdown, the picked menu row, an active tool). Black and white, inside
+       an exam too: no control wears the exam's colour. Style guide §7.0 (Ink). */
     --pick: hsl(var(--foreground));
     --pick-foreground: hsl(var(--background));
+    /* The tint — today's study plan, and nothing else: the outline of a level
+       square in today's plan, the plan's share of the syllabus bar, the
+       session's bar, the days studied. The text colour outside an exam;
+       `examAccentStyle` sets it to the exam's own vivid hue inside one. A full
+       colour, so the exam can replace it. Never a button's fill. */
+    --tint: hsl(var(--foreground));
     /* The redesign's base (docs/redesign-spec.md §2, style guide §13).
        `--ground` is the one background a redesigned screen and its popups are
        drawn on: white here, black in the dark theme, with no card surface a
@@ -86,6 +90,7 @@
     --shadow-sheet: rgba(0,0,0,0.75);
     --pick: hsl(var(--foreground));
     --pick-foreground: hsl(var(--background));
+    --tint: hsl(var(--foreground));
     --ground: 0 0% 0%;
     --level-1: 0 0% 36%;
     --level-2: 0 0% 66%;
@@ -235,7 +240,7 @@
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 .onboarding-roll-in {
-  animation: onboarding-roll-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: onboarding-roll-in 320ms var(--paper-ease) both;
   transform-origin: bottom right;
 }
 
@@ -285,10 +290,10 @@
   box-shadow: 0 0 0 2px hsl(var(--primary));
   animation: onboarding-pulse 1.8s ease-in-out infinite;
   transition:
-    top 280ms cubic-bezier(0.4, 0, 0.2, 1),
-    left 280ms cubic-bezier(0.4, 0, 0.2, 1),
-    width 280ms cubic-bezier(0.4, 0, 0.2, 1),
-    height 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    top 280ms var(--paper-ease),
+    left 280ms var(--paper-ease),
+    width 280ms var(--paper-ease),
+    height 280ms var(--paper-ease);
 }
 @media (prefers-reduced-motion: reduce) {
   .onboarding-spotlight { animation: none; box-shadow: 0 0 0 3px hsl(var(--primary)); }
@@ -446,7 +451,7 @@
    no `will-change` because a lingering transform hint would turn the aside into
    a containing block for any fixed-position descendant. */
 .concept-popup-aside {
-  animation: concept-popup-in 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: concept-popup-in 260ms var(--paper-ease);
 }
 @keyframes concept-popup-in {
   from { transform: translateY(100%); }
@@ -501,7 +506,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   .concept-popup-aside {
     left: var(--sidebar-width) !important;
     transition-property: left;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-timing-function: var(--paper-ease);
     transition-duration: 200ms;
   }
 }
@@ -550,7 +555,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
    stepped back past below it. A new bar unrolls to its full row height rather
    than shoving the page down in one frame. */
 .page-bar {
-  animation: page-bar-in 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: page-bar-in 180ms var(--paper-ease);
 }
 
 @keyframes page-bar-in {
@@ -562,7 +567,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
    appearing. The animation belongs to the element, not to a state class, so it
    plays once when the page opens and never replays underneath it. */
 .page-panel {
-  animation: page-stack-in 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: page-stack-in 200ms var(--paper-ease);
 }
 
 @keyframes page-stack-in {
@@ -693,35 +698,6 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   --foil-border-width: 1.5px;
 }
 
-/* Travelling rainbow foil border, borrowed from the L3 flashcard and applied to
-   the surfaces that are "a live thing, not a picture": the
-   distribution-simulator card that leads a concept page's body. Same
-   padding+mask-exclude ring trick, so the border sits exactly on the element
-   edge without covering the content underneath — which means the host should
-   carry no border of its own, or the two edges double up.
-   `--foil-ring-width` tunes the edge weight. */
-.simulator-foil-ring {
-  position: relative;
-  --foil-ring-width: 2px;
-}
-.simulator-foil-ring::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: var(--foil-ring-width);
-  background: linear-gradient(115deg, rgb(56 189 248), rgb(232 121 249), rgb(250 204 21), rgb(56 189 248));
-  background-size: 300% 100%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: flashcard-foil-shift 3s linear infinite;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .simulator-foil-ring::before { animation: none; }
-}
-
 /* Designation-credential rainbow foil — ACAS/ASA/FCAS/FSA share one "earned
    achievement" material (Sidebar profile chip + Store banner preview) instead
    of a flat colour per designation: the same sky→fuchsia→gold foil ring as
@@ -850,7 +826,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   border-right: 2px solid hsl(var(--foreground));
   border-bottom: 2px solid hsl(var(--foreground));
   transform: rotate(-45deg);
-  transition: transform 150ms ease;
+  transition: transform 150ms var(--paper-ease);
 }
 .resource-contents-folded .resource-chapter[open] > summary::after {
   transform: translateY(-0.15rem) rotate(45deg);
@@ -1121,191 +1097,35 @@ summary .katex-display,
   animation: concept-success 800ms ease-out both;
 }
 
-/* ─── Flashcard collection ──────────────────────────────────────────────────
-   The "collect" flow: a flat card matching the Flashcards-gallery tile (same
-   .flashcard-collected / .flashcard-sheen-l2/l3 treatment, no 3D perspective
-   or tilt), a rainbow "snake" that chases the border and spins faster and
-   faster on a correct answer, and a full-screen dominant flash that reveals
-   the "Collected!" screen. */
-
-/* A slim, translucent scrollbar on the card back so a long definition reads as
-   scrollable against the card surface without a heavy native bar. */
-.collect-card-back-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: hsl(var(--muted-foreground) / 0.5) transparent;
-  overscroll-behavior: contain;
+/* ─── The level-up ceremony ────────────────────────────────────────────────
+   components/ConceptLevelUpCeremony.tsx, timed by lib/levelUpCeremony.ts. A
+   card is an outline in the line colour; its edge is traced in the text
+   colour on the smear cut, then its level square fills. The durations here
+   are held to the timeline by levelUpCeremony.test.ts. */
+.ceremony-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ceremony-trace 700ms var(--paper-ease) forwards;
 }
-.collect-card-back-scroll::-webkit-scrollbar {
-  width: 6px;
+.ceremony-card--lone .ceremony-trace {
+  animation-duration: 1100ms;
 }
-.collect-card-back-scroll::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.45);
-  border-radius: 3px;
+@keyframes ceremony-trace {
+  to { stroke-dashoffset: 0; }
 }
-.collect-card-back-scroll::-webkit-scrollbar-track {
-  background: transparent;
+/* A card arriving in the grid, and a square or day filling: grown to its size
+   on the smear, never past it. */
+.ceremony-card-in {
+  animation: ceremony-card-in var(--paper-duration) var(--paper-ease) both;
 }
-
-/* Front/back panes cross-fade in place (tap to flip) instead of a 3D flip. */
-.collect-card-pane {
-  transition: opacity 260ms ease;
+@keyframes ceremony-card-in {
+  from { opacity: 0; transform: translateY(10px); }
 }
-/* The face that isn't showing is faded out but still fills the card, so its
-   contents — the back's "Read the concept" button — would stay tabbable behind
-   the face on show. Visibility flips only once the cross-fade has run, so the
-   fade itself is untouched. */
-.collect-card-pane--hidden {
-  visibility: hidden;
-  transition: opacity 260ms ease, visibility 0s linear 260ms;
+.ceremony-fill {
+  animation: ceremony-fill var(--paper-duration) var(--paper-ease) both;
 }
-
-/* The card grows and dissolves into the bloom of light once collection is
-   confirmed. 380ms is SINGLE.absorbMs in lib/levelUpCeremony.ts — the ceremony
-   waits exactly this long before moving on. */
-.collect-card-absorb {
-  animation: collect-card-absorb 380ms cubic-bezier(0.4, 0, 0.7, 1) forwards;
-}
-@keyframes collect-card-absorb {
-  0%   { transform: scale(1);   opacity: 1; filter: brightness(1); }
-  100% { transform: scale(2.4); opacity: 0; filter: brightness(2.6); }
-}
-
-.collect-card-won {
-  animation: collect-card-won 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-@keyframes collect-card-won {
-  0%   { transform: scale(0.6); opacity: 0; }
-  100% { transform: scale(1);   opacity: 1; }
-}
-
-/* Rainbow "snake" that chases around the card border on a correct answer,
-   spinning faster and faster (ease-in) rather than the card itself spinning
-   in 3D. Same padding+mask-exclude ring technique as the gallery's foil
-   border, but the conic-gradient is mostly transparent so only a short arc
-   of colour is ever visible, reading as a comet circling the edge. */
-.collect-card-snake-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
-  pointer-events: none;
-  z-index: 6;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.collect-card-snake-ring::before {
-  content: '';
-  position: absolute;
-  inset: -75%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 290deg,
-    rgb(56 189 248) 306deg,
-    rgb(232 121 249) 325deg,
-    rgb(250 204 21) 344deg,
-    transparent 360deg
-  );
-  /* SPIN_MS in lib/levelUpCeremony.ts: the card lands when this ends. */
-  animation: collect-card-snake-spin 650ms cubic-bezier(0.45, 0, 0.9, 0.45) forwards;
-}
-@keyframes collect-card-snake-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(1800deg); }
-}
-
-/* Whole-screen dominant bloom — radial light grows from the card's centre,
-   fills the screen, then fades to reveal the "Collected!" screen. --foreground
-   is near-white in dark mode and near-black in light mode, giving the
-   high-contrast "light up" in either theme. Timed to match the card's absorb
-   animation so the flash and the reveal don't hard-cut against each other. */
-.collect-bloom {
-  background: radial-gradient(circle at 50% 50%, hsl(var(--foreground)) 0%, hsl(var(--foreground)) 38%, transparent 72%);
-  transform-origin: center;
-  animation: collect-bloom 440ms ease-out forwards;
-  will-change: transform, opacity;
-}
-@keyframes collect-bloom {
-  0%   { opacity: 0;    transform: scale(0.25); }
-  35%  { opacity: 0.97; transform: scale(1.4); }
-  100% { opacity: 0;    transform: scale(2.2); }
-}
-
-/* Several concepts leveling up at once share one grid (the level-up
-   ceremony's `grid` phase): each card pops in a beat after the one before,
-   spins its snake, then lands with a flash of light of its own — the lone
-   card's full-screen bloom, cut down to the card, so a dozen landings read as
-   a ripple across the grid rather than a dozen screens going white. */
-.collect-grid-in {
-  animation: collect-grid-in 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-@keyframes collect-grid-in {
-  0%   { opacity: 0; transform: scale(0.6) translateY(8px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-.collect-card-land {
-  animation: collect-card-land 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
-}
-@keyframes collect-card-land {
-  0%   { transform: scale(1);    filter: brightness(1); }
-  35%  { transform: scale(1.08); filter: brightness(1.9); }
-  100% { transform: scale(1);    filter: brightness(1); }
-}
-
-.collect-shake {
-  animation: collect-shake 0.4s ease-in-out;
-}
-@keyframes collect-shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-5px); }
-  40%, 80% { transform: translateX(5px); }
-}
-
-/* The add-flashcards sheet slides up from the bottom instead of appearing
-   instantly, so it reads as a sheet rising out of the footer "+" that opened
-   it — and slides back down on close rather than blinking away. */
-.add-flashcards-sheet {
-  animation: add-flashcards-sheet-in 0.26s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-.add-flashcards-sheet[data-closing='true'] {
-  animation: add-flashcards-sheet-out 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-@keyframes add-flashcards-sheet-in {
-  from { transform: translateY(100%); }
-  to   { transform: translateY(0); }
-}
-@keyframes add-flashcards-sheet-out {
-  from { transform: translateY(0); }
-  to   { transform: translateY(100%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .add-flashcards-sheet {
-    animation: add-flashcards-sheet-fade-in 0.12s ease-out;
-  }
-  .add-flashcards-sheet[data-closing='true'] {
-    animation: add-flashcards-sheet-fade-out 0.12s ease-out forwards;
-  }
-}
-@keyframes add-flashcards-sheet-fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes add-flashcards-sheet-fade-out {
-  from { opacity: 1; }
-  to   { opacity: 0; }
-}
-
-/* Brief pop-in for the "Collected!" confirmation that replaces the card once
-   it has flown off to the Flashcards tab — a quick confirm, not the card
-   itself reappearing. */
-.collect-done-pop {
-  animation: collect-done-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-@keyframes collect-done-pop {
-  0%   { opacity: 0; transform: scale(0.75) translateY(6px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
+@keyframes ceremony-fill {
+  from { transform: scale(0.4); }
 }
 
 /* "Clear Completed Flashcards" sweep. Each card runs one 1050ms timeline
@@ -1524,9 +1344,8 @@ summary .katex-display,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .collect-card-snake-ring::before, .collect-card-absorb,
-  .collect-bloom, .collect-shake, .collect-grid-in, .collect-card-land,
-  .collect-done-pop { animation: none; }
+  .ceremony-card-in, .ceremony-fill { animation: none; }
+  .ceremony-trace { animation: none; stroke-dashoffset: 0; }
   /* Keep a plain green-flash fade so cards still visibly leave, without motion.
      The card stays visible here (no visibility step) and simply fades, which
      takes the fill and the checkmark with it — so the implode and its puff of
@@ -1715,7 +1534,7 @@ summary .katex-display,
 }
 .craft-edge-in path {
   stroke-dasharray: 1;
-  animation: craft-edge-in 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: craft-edge-in 520ms var(--paper-ease) both;
 }
 
 /* What a connection made: the dashed link from its line to the new card
@@ -1744,14 +1563,14 @@ summary .katex-display,
   to   { opacity: 1; translate: 0 0; }
 }
 .craft-drawer-in {
-  animation: craft-drawer-in 220ms cubic-bezier(0.25, 0.6, 0.3, 1) backwards;
+  animation: craft-drawer-in 220ms var(--paper-ease) backwards;
 }
 @keyframes craft-sheet-in {
   from { translate: 0 24px; opacity: 0; }
   to   { translate: 0 0; opacity: 1; }
 }
 .craft-sheet-in {
-  animation: craft-sheet-in 240ms cubic-bezier(0.25, 0.6, 0.3, 1) backwards;
+  animation: craft-sheet-in 240ms var(--paper-ease) backwards;
 }
 
 /* A connection's score, off its line: it pops, rises and is gone — bigger for
@@ -2004,7 +1823,7 @@ summary .katex-display,
 }
 
 .schedule-playback-concept {
-  animation: schedule-playback-concept 200ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: schedule-playback-concept 200ms var(--paper-ease) both;
 }
 @keyframes schedule-playback-concept {
   0%   { opacity: 0; transform: translateX(-6px); }
@@ -2037,11 +1856,12 @@ summary .katex-display,
    Three rules keep it one motion rather than several:
 
    - **One curve, one pace.** Every move runs on `--paper-ease` over
-     `--paper-duration`. The curve decelerates *evenly* — 88% of the way at
-     the halfway mark, 98% at three-quarters — so a sheet is still visibly
-     arriving right up to the frame the real page takes over. A steeper
-     curve gets there sooner and then crawls the last few pixels for half
-     the animation, which reads as the sheet freezing and then snapping in.
+     `--paper-duration`. The curve is the **smear cut** (lib/motion.ts): the
+     sheet eases off its place to 20% of the way at 40% of the time, skips to
+     78% in a single frame, and eases into place over the rest, still
+     visibly arriving up to the frame the real page takes over. The skip is
+     the point: the in-betweens of a fast move are left out, as hand-drawn
+     animation does, so a move reads as a snap rather than a glide.
    - **The last frame is the page.** Each move ends with its arriving sheet
      exactly where the page itself lies (no leftover transform, scale or
      opacity), so the hand-off from the picture to the live page is
@@ -2054,12 +1874,23 @@ summary .katex-display,
    during a slide lands on the page that is arriving. */
 :root {
   --paper-duration: 400ms;
+  /* The fallback, for a browser that can't draw linear(); the smear cut is
+     set just below. */
   --paper-ease: cubic-bezier(0.25, 0.6, 0.3, 1);
   /* How far a covered sheet slips, and how much it shades, as the next is
      laid over it — the parallax that says "underneath", kept small enough
      that it reads as depth rather than as a second sheet leaving. */
   --paper-under-shift: -28%;
   --paper-under-opacity: 0.6;
+}
+/* The smear cut (lib/motion.ts, where this is generated and held to by a
+   test): ease out of the old place to 20% of the way at 40% of the time, skip
+   to 78% in one frame, ease into the new place. Two points at 40% are what
+   make linear() jump. */
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --paper-ease: linear(0, 0.002 5%, 0.007 10%, 0.017 15%, 0.031 20%, 0.05 25%, 0.076 30%, 0.113 35%, 0.2 40%, 0.78 40%, 0.9 47.5%, 0.938 55%, 0.962 62.5%, 0.978 70%, 0.988 77.5%, 0.995 85%, 0.999 92.5%, 1);
+  }
 }
 
 /* What is behind the pictures is the page's own colour, never a second one:
@@ -2332,10 +2163,10 @@ summary .katex-display,
 }
 .paper-scrim[data-paper-leaving] > :not([aria-hidden="true"]),
 .paper-drop[data-paper-leaving] {
-  animation: paper-pick-up 180ms ease-in both;
+  animation: paper-pick-up 180ms var(--paper-ease) both;
 }
 .concept-popup-aside[data-paper-leaving] {
-  animation: concept-popup-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: concept-popup-out 220ms var(--paper-ease) both;
 }
 @keyframes paper-scrim-out { to { opacity: 0; } }
 @keyframes paper-pick-up {
@@ -2479,7 +2310,7 @@ summary .katex-display,
   from { opacity: 0; transform: translateY(6px) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
-.tutor-panel { animation: tutor-panel-in 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+.tutor-panel { animation: tutor-panel-in 200ms var(--paper-ease); }
 @keyframes tutor-panel-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -2500,7 +2331,7 @@ summary .katex-display,
   to   { opacity: 1; transform: translateY(0); }
 }
 .community-rise {
-  animation: community-rise 420ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: community-rise 420ms var(--paper-ease) both;
   animation-delay: var(--rise-delay, 0ms);
 }
 @keyframes community-live {
@@ -2646,6 +2477,20 @@ summary .katex-display,
 
 .bar-fill {
   transition: width 500ms var(--paper-ease);
+}
+
+/* A figure counted up a step at a time (the results' syllabus): each new
+   value lands with a small bump. Restarted by remounting on the value. */
+.count-bump {
+  display: inline-block;
+  animation: count-bump 180ms var(--paper-ease);
+}
+@keyframes count-bump {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .count-bump { animation: none; }
 }
 
 .rise-in {

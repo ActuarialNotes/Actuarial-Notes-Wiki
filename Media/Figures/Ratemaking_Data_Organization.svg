@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The four data aggregations placed along a falling line of accuracy against availability, policy year at the accurate end and calendar year at the available end</title>
+  <title>The square of time cut two ways: calendar or accident year 2024 a solid square closed at year end, policy year 2024 a hatched band that runs on to the end of 2025</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,27 +42,49 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
+    <clipPath id="e5rdog"><rect x="30" y="156" width="300" height="170"/></clipPath>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+    <clipPath id="e5rdor"><polygon points="90.0,326.0 210.0,326.0 210.0,156.0 90.0,156.0"/></clipPath>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="64" y1="356" x2="330" y2="356" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="64" y1="356" x2="64" y2="90" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <polyline points="79.36,104.35 80.61,105.54 81.86,106.73 83.11,107.92 84.37,109.11 85.62,110.3 86.87,111.49 88.12,112.67 89.37,113.86 90.62,115.05 91.88,116.24 93.13,117.43 94.38,118.62 95.63,119.81 96.88,121 98.13,122.19 99.38,123.38 100.64,124.56 101.89,125.75 103.14,126.94 104.39,128.13 105.64,129.32 106.89,130.51 108.15,131.7 109.4,132.89 110.65,134.08 111.9,135.27 113.15,136.45 114.4,137.64 115.66,138.83 116.91,140.02 118.16,141.21 119.41,142.4 120.66,143.59 121.91,144.78 123.16,145.97 124.42,147.16 125.67,148.34 126.92,149.53 128.17,150.72 129.42,151.91 130.67,153.1 131.93,154.29 133.18,155.48 134.43,156.67 135.68,157.86 136.93,159.04 138.18,160.23 139.43,161.42 140.69,162.61 141.94,163.8 143.19,164.99 144.44,166.18 145.69,167.37 146.94,168.56 148.2,169.75 149.45,170.93 150.7,172.12 151.95,173.31 153.2,174.5 154.45,175.69 155.7,176.88 156.96,178.07 158.21,179.26 159.46,180.45 160.71,181.64 161.96,182.82 163.21,184.01 164.47,185.2 165.72,186.39 166.97,187.58 168.22,188.77 169.47,189.96 170.72,191.15 171.98,192.34 173.23,193.53 174.48,194.71 175.73,195.9 176.98,197.09 178.23,198.28 179.48,199.47 180.74,200.66 181.99,201.85 183.24,203.04 184.49,204.23 185.74,205.42 186.99,206.6 188.25,207.79 189.5,208.98 190.75,210.17 192,211.36 193.25,212.55 194.5,213.74 195.75,214.93 197.01,216.12 198.26,217.3 199.51,218.49 200.76,219.68 202.01,220.87 203.26,222.06 204.52,223.25 205.77,224.44 207.02,225.63 208.27,226.82 209.52,228.01 210.77,229.19 212.02,230.38 213.28,231.57 214.53,232.76 215.78,233.95 217.03,235.14 218.28,236.33 219.53,237.52 220.79,238.71 222.04,239.9 223.29,241.08 224.54,242.27 225.79,243.46 227.04,244.65 228.3,245.84 229.55,247.03 230.8,248.22 232.05,249.41 233.3,250.6 234.55,251.79 235.8,252.97 237.06,254.16 238.31,255.35 239.56,256.54 240.81,257.73 242.06,258.92 243.31,260.11 244.57,261.3 245.82,262.49 247.07,263.68 248.32,264.86 249.57,266.05 250.82,267.24 252.07,268.43 253.33,269.62 254.58,270.81 255.83,272 257.08,273.19 258.33,274.38 259.58,275.56 260.84,276.75 262.09,277.94 263.34,279.13 264.59,280.32 265.84,281.51 267.09,282.7 268.34,283.89 269.6,285.08 270.85,286.27 272.1,287.45 273.35,288.64 274.6,289.83 275.85,291.02 277.11,292.21 278.36,293.4 279.61,294.59 280.86,295.78 282.11,296.97 283.36,298.16 284.62,299.34 285.87,300.53 287.12,301.72 288.37,302.91 289.62,304.1 290.87,305.29 292.12,306.48 293.38,307.67 294.63,308.86 295.88,310.05 297.13,311.23 298.38,312.42 299.63,313.61 300.89,314.8 302.14,315.99 303.39,317.18 304.64,318.37" class="curve dash" stroke="var(--dim)" stroke-width="1.3"/>
-    <circle cx="284.16" cy="299.68" r="5" fill="#059669"/>
-    <text x="284.16" y="288.68" text-anchor="middle" class="sm bold" fill="#059669">Calendar</text>
-    <circle cx="202.24" cy="202.4" r="5" fill="#3b82f6"/>
-    <text x="202.24" y="191.4" text-anchor="middle" class="sm bold" fill="#3b82f6">Accident</text>
-    <circle cx="192" cy="248.48" r="5" fill="#0d9488"/>
-    <text x="192" y="237.48" text-anchor="middle" class="sm bold" fill="#0d9488">Report</text>
-    <circle cx="110.08" cy="130.72" r="5" fill="#d97706"/>
-    <text x="110.08" y="119.72" text-anchor="middle" class="sm bold" fill="#d97706">Policy</text>
-    <text x="58" y="86" text-anchor="start" class="sm dim">accuracy</text>
-    <text x="320" y="376" text-anchor="end" class="sm dim">availability</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <g clip-path="url(#e5rdog)">
+    <line x1="-90" y1="326" x2="30" y2="156" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="-30" y1="326" x2="90" y2="156" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="30" y1="326" x2="150" y2="156" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="90" y1="326" x2="210" y2="156" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="150" y1="326" x2="270" y2="156" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="210" y1="326" x2="330" y2="156" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="270" y1="326" x2="390" y2="156" stroke="var(--s1)" stroke-width="2"/>
+    </g>
+    <line x1="30" y1="326" x2="330" y2="326" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="30" y1="156" x2="330" y2="156" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="90" y1="156" x2="90" y2="326" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="210" y1="156" x2="210" y2="326" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="330" y1="156" x2="330" y2="326" stroke="var(--s1)" stroke-width="2"/>
+    <polygon points="90,326 210,326 330,156 210,156" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="90,326 210,326 210,156 90,156" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <g clip-path="url(#e5rdor)">
+    <line x1="-90" y1="326" x2="30" y2="156" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="-30" y1="326" x2="90" y2="156" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="30" y1="326" x2="150" y2="156" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="90" y1="326" x2="210" y2="156" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="150" y1="326" x2="270" y2="156" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="210" y1="326" x2="330" y2="156" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="270" y1="326" x2="390" y2="156" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="90" y1="326" x2="210" y2="156" stroke="var(--surf)" stroke-width="3"/>
+    </g>
+    <text x="60.00" y="350.00" text-anchor="middle" style="font-size:14.4px">2023</text>
+    <text x="150.00" y="350.00" text-anchor="middle" style="font-size:14.4px">2024</text>
+    <text x="270.00" y="350.00" text-anchor="middle" style="font-size:14.4px">2025</text>
+    <text x="150.00" y="140.00" text-anchor="middle" class="bold" style="font-size:15.6px">CY · AY 2024</text>
+    <text x="284.40" y="140.00" text-anchor="middle" class="bold" style="font-size:15.6px">PY 2024</text>
+    <text x="210.00" y="376.00" text-anchor="middle" class="bold" style="font-size:13.2px">Dec 31, 2024</text>
+    <line x1="210" y1="330" x2="210" y2="360" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
   </g>
 </svg>

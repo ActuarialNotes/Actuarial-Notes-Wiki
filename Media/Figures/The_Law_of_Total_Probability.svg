@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A sample space cut into four columns F1 to F4, with an event E spanning them and each piece of B shaded in its column's colour and marked with its probability</title>
+  <title>A disc E cut along four columns F1 to F4 and its slices pulled apart, each slice marked with its probability</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,34 +42,31 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <clipPath id="ltpB"><ellipse cx="180" cy="262" rx="136" ry="74"/></clipPath>
+    <clipPath id="ltpA"><circle cx="180.0" cy="247.0" r="112"/></clipPath>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="26" y="92" width="308" height="280" rx="8" fill="var(--soft)" stroke="var(--edge)" stroke-width="1"/>
-    <rect x="26" y="92" width="92.4" height="280" fill="#3b82f6" fill-opacity="0.1"/>
-    <line x1="26" y1="92" x2="26" y2="372" stroke="var(--edge)" stroke-width="1"/>
-    <text x="72.2" y="116" text-anchor="middle" class="bold">F₁</text>
-    <rect x="118.4" y="92" width="77" height="280" fill="#d97706" fill-opacity="0.1"/>
-    <line x1="118.4" y1="92" x2="118.4" y2="372" stroke="var(--edge)" stroke-width="1"/>
-    <text x="156.9" y="116" text-anchor="middle" class="bold">F₂</text>
-    <rect x="195.4" y="92" width="77" height="280" fill="#059669" fill-opacity="0.1"/>
-    <line x1="195.4" y1="92" x2="195.4" y2="372" stroke="var(--edge)" stroke-width="1"/>
-    <text x="233.9" y="116" text-anchor="middle" class="bold">F₃</text>
-    <rect x="272.4" y="92" width="61.6" height="280" fill="#7c3aed" fill-opacity="0.1"/>
-    <line x1="272.4" y1="92" x2="272.4" y2="372" stroke="var(--edge)" stroke-width="1"/>
-    <text x="303.2" y="116" text-anchor="middle" class="bold">F₄</text>
-    <g clip-path="url(#ltpB)"><rect x="26.00" y="188" width="92.40" height="148" fill="#3b82f6" fill-opacity="0.55"/><rect x="118.40" y="188" width="77.00" height="148" fill="#d97706" fill-opacity="0.55"/><rect x="195.40" y="188" width="77.00" height="148" fill="#059669" fill-opacity="0.55"/><rect x="272.40" y="188" width="61.60" height="148" fill="#7c3aed" fill-opacity="0.55"/></g>
-    <text x="81.2" y="267" text-anchor="middle" class="sm bold">0.03</text>
-    <text x="156.9" y="267" text-anchor="middle" class="sm bold">0.10</text>
-    <text x="233.9" y="267" text-anchor="middle" class="sm bold">0.05</text>
-    <text x="294.2" y="267" text-anchor="middle" class="sm bold">0.01</text>
-    <ellipse cx="180" cy="262" rx="136" ry="74" fill="none" stroke="#e11d48" stroke-width="2"/>
-    <text x="180" y="178" text-anchor="middle" class="bold">E</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="50" y="96" width="67.2" height="286" fill="none" stroke="var(--s1)" stroke-width="1.8"/>
+    <g transform="translate(-18.0,0)"><g clip-path="url(#ltpA)"><rect x="68.0" y="135.0" width="67.2" height="224" fill="var(--s1)"/></g></g>
+    <text x="83.60" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">F</tspan><tspan font-size="11.2" dy="4.06">1</tspan><tspan dy="-4.06"></tspan></text>
+    <text x="83.60" y="252.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">0.03</text>
+    <rect x="129.2" y="96" width="56" height="286" fill="none" stroke="var(--s1)" stroke-width="1.8"/>
+    <g transform="translate(-6.0,0)"><g clip-path="url(#ltpA)"><rect x="135.2" y="135.0" width="56.0" height="224" fill="var(--s1)"/></g></g>
+    <text x="157.20" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">F</tspan><tspan font-size="11.2" dy="4.06">2</tspan><tspan dy="-4.06"></tspan></text>
+    <text x="157.20" y="252.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">0.10</text>
+    <rect x="197.2" y="96" width="56" height="286" fill="none" stroke="var(--s1)" stroke-width="1.8"/>
+    <g transform="translate(6.0,0)"><g clip-path="url(#ltpA)"><rect x="191.2" y="135.0" width="56.0" height="224" fill="var(--s1)"/></g></g>
+    <text x="225.20" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">F</tspan><tspan font-size="11.2" dy="4.06">3</tspan><tspan dy="-4.06"></tspan></text>
+    <text x="225.20" y="252.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">0.05</text>
+    <rect x="265.2" y="96" width="44.8" height="286" fill="none" stroke="var(--s1)" stroke-width="1.8"/>
+    <g transform="translate(18.0,0)"><g clip-path="url(#ltpA)"><rect x="247.2" y="135.0" width="44.8" height="224" fill="var(--s1)"/></g></g>
+    <text x="287.60" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">F</tspan><tspan font-size="11.2" dy="4.06">4</tspan><tspan dy="-4.06"></tspan></text>
+    <text x="287.60" y="252.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">0.01</text>
+    <text x="36.00" y="252.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">E</tspan></text>
   </g>
 </svg>

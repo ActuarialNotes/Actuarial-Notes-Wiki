@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A group's fitted value rising with its size from the overall mean 200 toward its raw mean 260, with a group of six shrunk to 236</title>
+  <title>Five territories over an overall line at 200: each raw mean a ring, its prediction a solid dot pulled from the ring toward the line, T5 from 260 to 236</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,47 +42,37 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-    <marker id="ahe11d48" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#e11d48"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="64" y1="90" x2="64" y2="348" class="grid"/>
-    <line x1="122.64" y1="90" x2="122.64" y2="348" class="grid"/>
-    <line x1="181.27" y1="90" x2="181.27" y2="348" class="grid"/>
-    <line x1="239.91" y1="90" x2="239.91" y2="348" class="grid"/>
-    <line x1="298.55" y1="90" x2="298.55" y2="348" class="grid"/>
-    <line x1="64" y1="306" x2="322" y2="306" class="grid"/>
-    <line x1="64" y1="126" x2="322" y2="126" class="grid"/>
-    <line x1="64" y1="348" x2="332" y2="348" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="64" y1="348" x2="64" y2="80" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="64" y1="348" x2="64" y2="352" class="tick"/>
-    <text x="64" y="364" text-anchor="middle" class="sm dim">0</text>
-    <line x1="122.64" y1="348" x2="122.64" y2="352" class="tick"/>
-    <text x="122.64" y="364" text-anchor="middle" class="sm dim">5</text>
-    <line x1="181.27" y1="348" x2="181.27" y2="352" class="tick"/>
-    <text x="181.27" y="364" text-anchor="middle" class="sm dim">10</text>
-    <line x1="239.91" y1="348" x2="239.91" y2="352" class="tick"/>
-    <text x="239.91" y="364" text-anchor="middle" class="sm dim">15</text>
-    <line x1="298.55" y1="348" x2="298.55" y2="352" class="tick"/>
-    <text x="298.55" y="364" text-anchor="middle" class="sm dim">20</text>
-    <line x1="60" y1="306" x2="64" y2="306" class="tick"/>
-    <text x="56" y="309.6" text-anchor="end" class="sm dim">200</text>
-    <line x1="60" y1="126" x2="64" y2="126" class="tick"/>
-    <text x="56" y="129.6" text-anchor="end" class="sm dim">260</text>
-    <line x1="64" y1="126" x2="322" y2="126" class="thin dash" stroke="#e11d48" stroke-width="1.3"/>
-    <line x1="64" y1="306" x2="322" y2="306" class="thin dash" stroke="var(--dim)" stroke-width="1.3"/>
-    <text x="319.65" y="120" text-anchor="end" class="sm bold">raw</text>
-    <text x="319.65" y="300" text-anchor="end" class="sm dim">mean</text>
-    <polyline points="64,306 65.43,300.66 66.87,295.63 68.3,290.89 69.73,286.4 71.17,282.14 72.6,278.11 74.03,274.28 75.47,270.64 76.9,267.18 78.33,263.87 79.77,260.72 81.2,257.71 82.63,254.83 84.07,252.07 85.5,249.43 86.93,246.9 88.37,244.46 89.8,242.13 91.23,239.88 92.67,237.72 94.1,235.64 95.53,233.64 96.97,231.71 98.4,229.85 99.83,228.05 101.27,226.31 102.7,224.63 104.13,223.01 105.57,221.43 107,219.91 108.43,218.44 109.87,217.01 111.3,215.63 112.73,214.28 114.17,212.98 115.6,211.71 117.03,210.49 118.47,209.29 119.9,208.13 121.33,207 122.77,205.9 124.2,204.83 125.63,203.79 127.07,202.78 128.5,201.79 129.93,200.83 131.37,199.89 132.8,198.97 134.23,198.08 135.67,197.21 137.1,196.36 138.53,195.53 139.97,194.72 141.4,193.92 142.83,193.15 144.27,192.39 145.7,191.65 147.13,190.93 148.57,190.22 150,189.53 151.43,188.85 152.87,188.19 154.3,187.54 155.73,186.9 157.17,186.28 158.6,185.67 160.03,185.07 161.47,184.48 162.9,183.91 164.33,183.35 165.77,182.79 167.2,182.25 168.63,181.72 170.07,181.2 171.5,180.68 172.93,180.18 174.37,179.69 175.8,179.2 177.23,178.73 178.67,178.26 180.1,177.8 181.53,177.35 182.97,176.9 184.4,176.47 185.83,176.04 187.27,175.62 188.7,175.2 190.13,174.8 191.57,174.39 193,174 194.43,173.61 195.87,173.23 197.3,172.85 198.73,172.48 200.17,172.12 201.6,171.76 203.03,171.41 204.47,171.06 205.9,170.72 207.33,170.38 208.77,170.05 210.2,169.72 211.63,169.4 213.07,169.09 214.5,168.77 215.93,168.46 217.37,168.16 218.8,167.86 220.23,167.57 221.67,167.27 223.1,166.99 224.53,166.7 225.97,166.42 227.4,166.15 228.83,165.88 230.27,165.61 231.7,165.34 233.13,165.08 234.57,164.83 236,164.57 237.43,164.32 238.87,164.07 240.3,163.83 241.73,163.59 243.17,163.35 244.6,163.11 246.03,162.88 247.47,162.65 248.9,162.42 250.33,162.2 251.77,161.98 253.2,161.76 254.63,161.55 256.07,161.33 257.5,161.12 258.93,160.91 260.37,160.71 261.8,160.5 263.23,160.3 264.67,160.11 266.1,159.91 267.53,159.71 268.97,159.52 270.4,159.33 271.83,159.15 273.27,158.96 274.7,158.78 276.13,158.6 277.57,158.42 279,158.24 280.43,158.06 281.87,157.89 283.3,157.72 284.73,157.55 286.17,157.38 287.6,157.21 289.03,157.05 290.47,156.89 291.9,156.73 293.33,156.57 294.77,156.41 296.2,156.25 297.63,156.1 299.07,155.94 300.5,155.79 301.93,155.64 303.37,155.49 304.8,155.35 306.23,155.2 307.67,155.06 309.1,154.92 310.53,154.77 311.97,154.63 313.4,154.5 314.83,154.36 316.27,154.22 317.7,154.09 319.13,153.96 320.57,153.82 322,153.69" class="curve" stroke="#3b82f6" stroke-width="2.4"/>
-    <line x1="134.36" y1="126" x2="134.36" y2="193.5" class="thin" stroke="#e11d48" stroke-width="1.8" marker-end="url(#ahe11d48)"/>
-    <circle cx="134.36" cy="198" r="4.4" fill="#059669"/>
-    <text x="143.36" y="210" text-anchor="start" class="sm bold">236</text>
-    <text x="180" y="380" text-anchor="middle" class="sm dim">group size nᵢ</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="30" y1="220" x2="330" y2="220" stroke="var(--s1)" stroke-width="4.5"/>
+    <circle cx="62" cy="339.6" r="8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="62.00" y1="329.60" x2="62.00" y2="270.87" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <circle cx="62" cy="259.87" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="116" cy="270.6" r="8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="116.00" y1="260.60" x2="116.00" y2="252.69" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <circle cx="116" cy="241.69" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="170" cy="215.4" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="224" cy="155.6" r="8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="224.00" y1="165.60" x2="224.00" y2="181.40" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <circle cx="224" cy="192.4" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <circle cx="278" cy="82" r="8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="278.00" y1="92.00" x2="278.00" y2="126.20" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <circle cx="278" cy="137.2" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
+    <text x="264.00" y="87.00" text-anchor="end" class="bold" style="font-size:15.6px">260</text>
+    <text x="264.00" y="142.20" text-anchor="end" class="bold" style="font-size:15.6px">236</text>
+    <text x="330.00" y="208.00" text-anchor="end" class="bold" style="font-size:15.6px">200</text>
+    <text x="76.00" y="344.60" text-anchor="start" class="bold" style="font-size:14.4px">raw</text>
+    <text x="62.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T1</tspan></text>
+    <text x="116.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T2</tspan></text>
+    <text x="170.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T3</tspan></text>
+    <text x="224.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T4</tspan></text>
+    <text x="278.00" y="374.00" text-anchor="middle" style="font-size:14.4px"><tspan font-size="14.4">T5</tspan></text>
   </g>
 </svg>

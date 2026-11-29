@@ -1,6 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Flame } from 'lucide-react'
+import { AnimatedNumber } from '@/components/AnimatedNumber'
+import { CheckMark } from '@/components/CheckMark'
+import { Button } from '@/components/ui/button'
+import { Popup } from '@/components/ui/Popup'
+import { useProgress } from '@/hooks/useProgress'
 import { useSoundOnMount } from '@/hooks/useSoundEffects'
+import { localDayKey } from '@/lib/streak'
+import { dayTitle, weekOf } from '@/lib/todaySession'
+import { cn } from '@/lib/utils'
 import {
   consumeStreakCelebration,
   readStreakCelebration,
@@ -13,17 +21,19 @@ import {
 const SETTLE_TIMEOUT_MS = 4000
 
 /**
- * Celebration interstitial shown right after a quiz whose correct answer(s)
- * extended today's daily streak: a bursting flame and the new day count, before
- * the quest overlay and the review screen. recordStreakActivity runs
+ * The popup shown right after a quiz whose correct answer(s) extended today's
+ * daily streak (style guide §13.6): the day count as the big figure, counting up
+ * from yesterday's, and the week as Today draws it, today's day filling and
+ * tomorrow a dashed ring. It plays after the level-up ceremony and before
+ * Rewards. recordStreakActivity runs
  * fire-and-forget while the app navigates here, so this reads the day-keyed
  * celebration marker streakStore parks in localStorage (guests write it before
  * navigation, so an increase is visible on first render) and listens for
  * STREAK_CELEBRATION_EVENT (signed-in users settle it just after mount).
  *
  * `onResolved` fires exactly once — when the flame is dismissed, or as soon as
- * we know the streak didn't grow — so the parent can sequence the quest overlay
- * to appear next.
+ * we know the streak didn't grow — so the parent can sequence Rewards to appear
+ * next.
  */
 export function StreakCompleteOverlay({ onResolved }: { onResolved: () => void }) {
   const initial = readStreakCelebration()
@@ -72,46 +82,85 @@ export function StreakCompleteOverlay({ onResolved }: { onResolved: () => void }
   }
 
   return (
-    <div
-      className="streak-celebrate-overlay fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${streak} day streak`}
-    >
-      <div className="streak-celebrate-card w-full max-w-sm space-y-5 rounded-2xl bg-card p-6 text-center shadow-2xl">
-        <div className="flex flex-col items-center gap-3">
-          <div className="relative flex h-28 w-28 items-center justify-center">
-            <span className="streak-celebrate-halo absolute inset-0 rounded-full bg-orange-500/15" />
-            <Flame
-              className="streak-celebrate-flame relative h-20 w-20 text-orange-500"
-              fill="currentColor"
-              strokeWidth={1.5}
-            />
-          </div>
-          <div className="space-y-0.5">
-            <p className="streak-celebrate-count text-5xl font-extrabold tabular-nums text-orange-500">
-              {streak}
-            </p>
-            <p className="text-lg font-bold tracking-tight">
-              day streak
-            </p>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            {streak === 1
-              ? 'Answer a question correctly tomorrow to make it 2 days.'
-              : `Answer a question correctly tomorrow to make it ${streak + 1} days.`}
-          </p>
-        </div>
+    <Popup onClose={dismiss} label={`${streak} day streak`} layer="z-[110]">
+      <p className="flex items-center gap-3">
+        <Flame className="h-10 w-10 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+        <span className="text-[64px] font-bold leading-none tracking-[-0.03em] tabular-nums">
+          <StreakCount streak={streak} />
+        </span>
+        <span className="text-[22px] font-medium">day streak</span>
+      </p>
+      <StreakWeek />
+      <Button size="main" className="w-full" onClick={dismiss} autoFocus>
+        Continue
+      </Button>
+    </Popup>
+  )
+}
 
-        <button
-          type="button"
-          onClick={dismiss}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-600"
-        >
-          <Flame className="h-4 w-4" />
-          Keep it going
-        </button>
-      </div>
-    </div>
+/** The count, stepping up from yesterday's a beat after the popup opens. */
+function StreakCount({ streak }: { streak: number }) {
+  const [value, setValue] = useState(Math.max(0, streak - 1))
+  useEffect(() => {
+    const id = window.setTimeout(() => setValue(streak), 300)
+    return () => window.clearTimeout(id)
+  }, [streak])
+  return <AnimatedNumber value={value} />
+}
+
+/**
+ * This week, Monday to Sunday, as Today's week row draws it: a day with a quiz
+ * that had a right answer is a filled disc with the tick, today fills a beat
+ * after the popup opens, tomorrow is a dashed ring and the rest are empty.
+ * Days studied come from the account's quizzes; signed out, only today.
+ */
+function StreakWeek() {
+  const { sessions } = useProgress()
+  const today = localDayKey(new Date())
+  const [filled, setFilled] = useState(false)
+  useEffect(() => {
+    const id = window.setTimeout(() => setFilled(true), 300)
+    return () => window.clearTimeout(id)
+  }, [])
+  const week = useMemo(() => {
+    const studied = new Set<string>()
+    for (const s of sessions) {
+      if (s.correct_count > 0) studied.add(localDayKey(new Date(s.completed_at)))
+    }
+    studied.add(today)
+    return weekOf(today, studied)
+  }, [sessions, today])
+  const todayAt = week.findIndex(d => d.isToday)
+
+  return (
+    <ol className="grid grid-cols-7 gap-1.5" aria-label={`This week: ${week.filter(d => d.state === 'studied').length} days studied`}>
+      {week.map((d, i) => {
+        const done = d.state === 'studied' && (!d.isToday || filled)
+        const tomorrow = todayAt >= 0 && i === todayAt + 1
+        return (
+          <li
+            key={d.day}
+            className="flex flex-col items-center gap-1.5"
+            aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}`}
+          >
+            <span aria-hidden="true" className={cn('text-[13px]', d.isToday && 'font-bold')}>{d.letter}</span>
+            {done ? (
+              <CheckMark
+                className={cn('h-8 w-8 text-foreground', d.isToday && 'ceremony-fill')}
+                strokeWidth={3}
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'box-border h-8 w-8 rounded-full border-2',
+                  tomorrow ? 'border-dashed border-foreground' : 'border-border',
+                )}
+              />
+            )}
+          </li>
+        )
+      })}
+    </ol>
   )
 }

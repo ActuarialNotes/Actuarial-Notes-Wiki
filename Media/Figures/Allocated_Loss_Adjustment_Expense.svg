@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The ratio of ALAE to loss rising with age to 17% at ultimate, because defence costs develop more slowly than indemnity</title>
+  <title>Four columns at 12, 36, 60 and 84 months, each the same solid block of loss with its ALAE stacked on top as an outline, growing from 8.5% to 17% of loss as defence costs catch up</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,48 +42,31 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="107.14" y1="94" x2="107.14" y2="344" class="grid"/>
-    <line x1="177.43" y1="94" x2="177.43" y2="344" class="grid"/>
-    <line x1="247.71" y1="94" x2="247.71" y2="344" class="grid"/>
-    <line x1="318" y1="94" x2="318" y2="344" class="grid"/>
-    <line x1="72" y1="344" x2="318" y2="344" class="grid"/>
-    <line x1="72" y1="239.83" x2="318" y2="239.83" class="grid"/>
-    <line x1="72" y1="135.67" x2="318" y2="135.67" class="grid"/>
-    <line x1="72" y1="344" x2="328" y2="344" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="72" y1="344" x2="72" y2="84" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="107.14" y1="344" x2="107.14" y2="348" class="tick"/>
-    <text x="107.14" y="360" text-anchor="middle" class="sm dim">12</text>
-    <line x1="177.43" y1="344" x2="177.43" y2="348" class="tick"/>
-    <text x="177.43" y="360" text-anchor="middle" class="sm dim">36</text>
-    <line x1="247.71" y1="344" x2="247.71" y2="348" class="tick"/>
-    <text x="247.71" y="360" text-anchor="middle" class="sm dim">60</text>
-    <line x1="318" y1="344" x2="318" y2="348" class="tick"/>
-    <text x="318" y="360" text-anchor="middle" class="sm dim">84</text>
-    <line x1="68" y1="344" x2="72" y2="344" class="tick"/>
-    <text x="64" y="347.6" text-anchor="end" class="sm dim">0%</text>
-    <line x1="68" y1="239.83" x2="72" y2="239.83" class="tick"/>
-    <text x="64" y="243.43" text-anchor="end" class="sm dim">10%</text>
-    <line x1="68" y1="135.67" x2="72" y2="135.67" class="tick"/>
-    <text x="64" y="139.27" text-anchor="end" class="sm dim">20%</text>
-    <text x="318" y="376" text-anchor="end" class="sm dim">age in months</text>
-    <text x="68" y="80" text-anchor="start" class="sm dim">ALAE / loss</text>
-    <polyline points="107.14,255.46 142.29,227.33 177.43,203.37 212.57,185.67 247.71,174.21 282.86,169 318,166.92" class="curve" stroke="#7c3aed" stroke-width="2.4"/>
-    <circle cx="107.14" cy="255.46" r="3" fill="#7c3aed"/>
-    <circle cx="142.29" cy="227.33" r="3" fill="#7c3aed"/>
-    <circle cx="177.43" cy="203.37" r="3" fill="#7c3aed"/>
-    <circle cx="212.57" cy="185.67" r="3" fill="#7c3aed"/>
-    <circle cx="247.71" cy="174.21" r="3" fill="#7c3aed"/>
-    <circle cx="282.86" cy="169" r="3" fill="#7c3aed"/>
-    <circle cx="318" cy="166.92" r="3" fill="#7c3aed"/>
-    <text x="236" y="164.21" text-anchor="middle" class="sm bold" fill="#7c3aed">17% at ultimate</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="53" y="152" width="46" height="200" fill="var(--s1)"/>
+    <rect x="53" y="135" width="46" height="17" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="76.00" y="125.00" text-anchor="middle" class="bold" style="font-size:14.4px">8.5%</text>
+    <text x="76.00" y="372.00" text-anchor="middle" style="font-size:13.2px">12</text>
+    <rect x="123" y="152" width="46" height="200" fill="var(--s1)"/>
+    <rect x="123" y="125" width="46" height="27" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="146.00" y="115.00" text-anchor="middle" class="bold" style="font-size:14.4px">13.5%</text>
+    <text x="146.00" y="372.00" text-anchor="middle" style="font-size:13.2px">36</text>
+    <rect x="193" y="152" width="46" height="200" fill="var(--s1)"/>
+    <rect x="193" y="119.4" width="46" height="32.6" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="216.00" y="109.40" text-anchor="middle" class="bold" style="font-size:14.4px">16.3%</text>
+    <text x="216.00" y="372.00" text-anchor="middle" style="font-size:13.2px">60</text>
+    <rect x="263" y="152" width="46" height="200" fill="var(--s1)"/>
+    <rect x="263" y="118" width="46" height="34" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="286.00" y="108.00" text-anchor="middle" class="bold" style="font-size:14.4px">17%</text>
+    <text x="286.00" y="372.00" text-anchor="middle" style="font-size:13.2px">84</text>
+    <line x1="42" y1="352" x2="320" y2="352" stroke="var(--s1)" stroke-width="2"/>
+    <text x="76.00" y="258.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">loss</text>
+    <text x="47.00" y="148.50" text-anchor="end" class="bold" style="font-size:13.2px">ALAE</text>
+    <text x="180.00" y="392.00" text-anchor="middle" style="font-size:13.2px">age in months</text>
   </g>
 </svg>

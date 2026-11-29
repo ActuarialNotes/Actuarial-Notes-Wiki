@@ -7,6 +7,9 @@
 // outline with the CheckMark, and the answer colours only where answers are
 // counted (Analytics). They are pictures, not controls: every one is
 // `aria-hidden` and carries no handlers; the card beside it says it in words.
+// Inside the exam in focus (the Upgrade page spreads `examAccentStyle`) the
+// fills and marks take the exam's colour, and each vignette can be handed the
+// exam's own concepts and sections; without them it draws the defaults below.
 // ListenArt and CoworkArt, at the foot, are for benefits not on the page yet
 // and keep the older look until they are.
 
@@ -17,6 +20,10 @@ import { LogoTile } from '@/components/LogoTile'
 import { ANSWER_FILL } from '@/lib/answerState'
 import { examAccentStyle } from '@/lib/examColors'
 import { cn } from '@/lib/utils'
+
+/** The exam's colour where one is in scope, else the text colour. */
+const ACCENT_FILL = { background: 'var(--exam-accent-vivid, hsl(var(--foreground)))' }
+const ACCENT_TEXT = 'text-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]'
 
 /** The frame every vignette sits in, so they read as one set. */
 function ArtFrame({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -37,7 +44,7 @@ function ArtFrame({ children, className }: { children: React.ReactNode; classNam
 function Track({ pct, tick }: { pct: number; tick?: number }) {
   return (
     <div className="relative h-2 rounded-full bg-border">
-      <div className="h-full rounded-full bg-foreground" style={{ width: `${pct}%` }} />
+      <div className="h-full rounded-full" style={{ ...ACCENT_FILL, width: `${pct}%` }} />
       {tick !== undefined && (
         <span className="absolute -top-1 h-4 w-0.5 bg-foreground" style={{ left: `${tick}%` }} />
       )}
@@ -45,27 +52,25 @@ function Track({ pct, tick }: { pct: number; tick?: number }) {
   )
 }
 
-const PLAN_ROWS: { name: string; done: boolean; level: 'new' | 'level1' }[] = [
-  { name: 'Bayes Theorem', done: true, level: 'level1' },
-  { name: 'Poisson Distribution', done: true, level: 'level1' },
-  { name: 'Annuity Immediate', done: false, level: 'new' },
-  { name: 'Loss Development', done: false, level: 'new' },
-]
+const PLAN_CONCEPTS = ['Bayes Theorem', 'Poisson Distribution', 'Annuity Immediate', 'Loss Development']
 
 /** The plan: a day's concepts, two done, and the syllabus bar with the plan's tick on it. */
-export function StudyPlanArt() {
+export function StudyPlanArt({ concepts, daysLeft }: { concepts?: string[]; daysLeft?: number | null }) {
+  const names = concepts && concepts.length >= 2 ? concepts.slice(0, 4) : PLAN_CONCEPTS
+  const rows = names.map((name, i) => ({ name, done: i < 2, level: i < 2 ? 'level1' as const : 'new' as const }))
+  const days = daysLeft ?? 42
   return (
     <ArtFrame className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
         <span className="font-bold">Today</span>
-        <span>Exam in 42 days</span>
+        <span>Exam in {days} {days === 1 ? 'day' : 'days'}</span>
       </div>
       <ul className="flex flex-col gap-2">
-        {PLAN_ROWS.map(row => (
+        {rows.map(row => (
           <li key={row.name} className="flex items-center gap-2.5">
             <LevelSquare state={row.level} size="sm" decorative />
             <span className="min-w-0 flex-1 truncate">{row.name}</span>
-            {row.done && <CheckMark className="h-4 w-4 text-foreground" />}
+            {row.done && <CheckMark className={cn('h-4 w-4', ACCENT_TEXT)} />}
           </li>
         ))}
       </ul>
@@ -87,22 +92,23 @@ export function StrategyArt() {
       <div className="rounded-[12px] border border-border px-3 py-2.5 font-semibold">Syllabus order</div>
       <div className="flex items-center gap-2 rounded-[12px] border-2 border-foreground px-3 py-2.5">
         <span className="min-w-0 flex-1 font-semibold">Heaviest topics first</span>
-        <CheckMark className="h-4 w-4 text-foreground" />
+        <CheckMark className={cn('h-4 w-4', ACCENT_TEXT)} />
       </div>
     </ArtFrame>
   )
 }
 
 /**
- * A PCPA attempt under way: the brief's tile (drawn here from its parts so
+ * A project attempt under way: the brief's tile (drawn here from its parts so
  * this chunk doesn't carry the brief catalogue), a line of the model in R, and
- * the report against the CAS's word limit.
+ * the report against the word limit. The tile is PCPA's colour unless an exam
+ * is in scope.
  */
-export function ProjectArt() {
+export function ProjectArt({ inExam = false }: { inExam?: boolean }) {
   return (
     <ArtFrame className="flex flex-col gap-3">
       <div className="flex items-center gap-2.5">
-        <LogoTile size="sm" style={examAccentStyle('CAS-PCPA')} className="bg-[var(--exam-accent-vivid)] text-white">
+        <LogoTile size="sm" style={inExam ? undefined : examAccentStyle('CAS-PCPA')} className="bg-[var(--exam-accent-vivid)] text-white">
           <Car className="h-3.5 w-3.5" />
         </LogoTile>
         <span className="min-w-0 flex-1 truncate font-bold">Collision Claim Severity</span>
@@ -130,11 +136,14 @@ const SHEET_ROWS: string[][] = [
 ]
 
 /** Open in spreadsheet: a question's triangle laid out, a formula in the bar. */
-export function SpreadsheetArt() {
+export function SpreadsheetArt({ name }: { name?: string | null }) {
   return (
     <ArtFrame className="flex flex-col gap-2.5">
-      <div className="truncate rounded-[8px] border border-border px-2.5 py-2 font-mono text-[12px]">
-        <span className="font-bold">D3</span> =C3*D2/C2
+      <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1 truncate rounded-[8px] border border-border px-2.5 py-2 font-mono text-[12px]">
+          <span className="font-bold">D3</span> =C3*D2/C2
+        </div>
+        {name && <span className="shrink-0 rounded-full border border-foreground px-2 py-0.5 text-[12px] font-semibold">{name}</span>}
       </div>
       <div className="grid grid-cols-4 overflow-hidden rounded-[8px] border border-border tabular-nums">
         {SHEET_ROWS.flatMap((row, r) => row.map((cell, c) => (
@@ -143,7 +152,7 @@ export function SpreadsheetArt() {
             className={cn(
               'border-b border-r border-border px-2 py-1.5 text-right [&:nth-child(4n)]:border-r-0 [&:nth-last-child(-n+4)]:border-b-0',
               (r === 0 || c === 0) && 'font-bold',
-              r === 2 && c === 3 && 'outline outline-2 -outline-offset-2 outline-foreground',
+              r === 2 && c === 3 && 'outline outline-2 -outline-offset-2 outline-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]',
             )}
           >
             {cell || '\u00a0'}
@@ -155,17 +164,20 @@ export function SpreadsheetArt() {
 }
 
 // A Practice Exam's debrief: the estimated grade, then its sections.
-export function DebriefArt() {
+const DEBRIEF_LINES = ['Lost 6 of 24 points, 1 hr 52 min of 1 hr 45 min', 'Lost 3 of 29 points, 1 hr 30 min of 2 hr 7 min']
+
+export function DebriefArt({ sitting, sections }: { sitting?: string | null; sections?: string[] }) {
+  const names = sections && sections.length > 0 ? sections.slice(0, 2) : ['Ratemaking', 'Reserving']
   return (
     <ArtFrame className="flex flex-col gap-2.5">
       <div className="flex items-baseline gap-2.5">
-        <span className="text-[32px] font-bold leading-none tabular-nums">5</span>
-        <span className="text-[13px]">93% of the Fall 2019 pass mark</span>
+        <span className={cn('text-[32px] font-bold leading-none tabular-nums', ACCENT_TEXT)}>5</span>
+        <span className="text-[13px]">93% of the {sitting ?? 'Fall 2019'} pass mark</span>
       </div>
       <ul className="flex flex-col text-[12px]">
-        {[['Ratemaking', 'Lost 6 of 24 points, 1 hr 52 min of 1 hr 45 min'], ['Reserving', 'Lost 3 of 29 points, 1 hr 30 min of 2 hr 7 min']].map(([name, line]) => (
+        {names.map((name, i) => [name, DEBRIEF_LINES[i]]).map(([name, line]) => (
           <li key={name} className="border-b border-border py-1 last:border-b-0">
-            <span className="block font-bold">{name}</span>
+            <span className="block truncate font-bold">{name}</span>
             <span className="block truncate">{line}</span>
           </li>
         ))}
@@ -183,7 +195,7 @@ const ANSWER_DAYS: { right: number; missed: number }[] = [
 ]
 
 /** Analytics: accuracy over a span, each day's answers, and the marks a section cost. */
-export function AnalyticsArt() {
+export function AnalyticsArt({ section }: { section?: string | null }) {
   const max = Math.max(...ANSWER_DAYS.map(d => d.right + d.missed))
   return (
     <ArtFrame className="flex flex-col gap-3">
@@ -205,19 +217,19 @@ export function AnalyticsArt() {
         ))}
       </div>
       <div className="flex items-baseline justify-between border-t border-border pt-3">
-        <span className="font-semibold">Marks lost</span>
-        <span className="truncate pl-3">Loss Development 4.5</span>
+        <span className="shrink-0 font-semibold">Marks lost</span>
+        <span className="min-w-0 truncate pl-3">{section ?? 'Loss Development'} 4.5</span>
       </div>
     </ArtFrame>
   )
 }
 
 /** The daily podcast, playing, over the concept it is on. */
-export function PodcastArt() {
+export function PodcastArt({ concept }: { concept?: string | null }) {
   return (
     <ArtFrame className="flex flex-col gap-3">
       <div className="flex items-center gap-2.5">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground">
+        <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-current', ACCENT_TEXT)}>
           <Headphones className="h-4 w-4" />
         </span>
         <span className="min-w-0 flex-1 truncate font-bold">Listen to today’s plan</span>
@@ -226,7 +238,7 @@ export function PodcastArt() {
       <div className="flex flex-col gap-2">
         <Track pct={38} />
         <div className="flex justify-between">
-          <span className="truncate">Poisson Distribution</span>
+          <span className="truncate">{concept ?? 'Poisson Distribution'}</span>
           <span className="shrink-0 tabular-nums">4:12 / 11:03</span>
         </div>
       </div>

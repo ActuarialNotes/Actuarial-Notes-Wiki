@@ -29,16 +29,16 @@ There is no separate step: no comprehension check, no collect modal, no lock.
    animation**. Since 2026-11-23 the ceremony plays only for a card collected for
    the first time or a concept reaching Level 3, and shows only those concepts
    (`ceremonyMoves` in `lib/sessionResults.ts`); every move up is also a row
-   under **Levelled up** on the results. A lone concept gets the card to itself: if its transition is
-   marked `collected`, the sealed card spins under "Collecting…", blooms into
-   light on the `collect` chime and settles back in on a "Collected!" beat;
-   a concept reaching Level 3 keeps the ordinary level-up spin. **Several** concepts
-   pop into one grid instead of queueing — each card a beat after the last,
-   spinning and then landing in place with "Collected!" (or its new level)
-   under it — so ten concepts take about as long as two. Either way the
-   ceremony ends on a summary of every concept it showed, a collected one
-   tagged **Collected**. The pace is `lib/levelUpCeremony.ts` (pure and tested,
-   including that its numbers agree with the keyframes in `index.css`).
+   under **Levelled up** on the results. Each concept is a card outlined in the
+   line colour whose edge is traced in the text colour on the smear cut; when the
+   trace closes its level square fills and **Collected** (or its new level) shows
+   under it, a lone collection landing on the `collect` chime. **Several**
+   concepts arrive in one grid a beat apart, each landing on a rung of
+   `levelUpStep`, so ten concepts take about as long as two. Then the title names
+   the run and Continue appears under the cards; there is no summary, since the
+   results behind list every level-up. The pace is `lib/levelUpCeremony.ts` (pure
+   and tested, including that its numbers agree with `.ceremony-trace` in
+   `index.css`).
 
 Nothing in the app withholds a feature from an uncollected concept — it can be
 read, studied as a flashcard, listened to and quizzed like any other. Collecting
@@ -106,14 +106,12 @@ The border can't be spoken, so the deck card names its level twice invisibly: as
 the flip button's `title` and as an `sr-only` span. Nothing is printed on the
 card itself.
 
-All three surfaces that draw a card use that same ladder, so one concept looks
+Both surfaces that draw a card use that same ladder, so one concept looks
 like the same card wherever it appears:
 
 | Surface | Where |
 | --- | --- |
-| Deck card | the Deck popup's tile, `components/flashcards/DeckPopup.tsx` |
-| Picker tile in the add-flashcards sheet | `ConceptCardGrid` → `tileFoilClass`, plus `.flashcard-tile` for the smaller surface: a lighter edge, and the ring lifted over the tile's own content |
-| The card in the level-up ceremony | `components/collect/CollectCard3D.tsx` — a card being collected shows the Level 3 edge until it lands, so the sealed pack looks like the prize |
+| Deck card | the Deck popup's tile, `components/flashcards/DeckPopup.tsx`, and the Add cards sheet's (`AddCardsSheet.tsx`), which draw the level as a level square after the name |
 
 The edge belongs to foil, so nothing else may claim it: a tile already in the
 deck shows that as its green wash and tick rather than a second ring (see

@@ -8,27 +8,25 @@ import { useAuth } from '@/hooks/useAuth'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
-import { loadCachedStudyPlan, todayISO } from '@/lib/studyPlan'
+import { loadCachedStudyPlan } from '@/lib/studyPlan'
 import { QuestionCard } from '@/components/QuestionCard'
 import { AnswerDot } from '@/components/AnswerDot'
 import { LevelSquare } from '@/components/LevelSquare'
 import { ResultsBar } from '@/components/session/SessionProgress'
-import { GainMark, SyllabusBar } from '@/components/today/TodayTiles'
+import { SyllabusGain } from '@/components/session/SyllabusGain'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { formatScore, quizPoints, scoredQuestions } from '@/lib/quizScore'
 import { Button } from '@/components/ui/button'
 import type { MasteryState } from '@/lib/mastery'
 import { buildMasteryLookup, resolveConceptState, slugForLink } from '@/lib/conceptMatch'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
-import { QuestCompleteOverlay } from '@/components/QuestCompleteOverlay'
+import { RewardsOverlay, type PlanBonus } from '@/components/RewardsOverlay'
 import { StreakCompleteOverlay } from '@/components/StreakCompleteOverlay'
-import { StudyPlanCompleteOverlay } from '@/components/StudyPlanCompleteOverlay'
 import { ConceptLevelUpCeremony } from '@/components/ConceptLevelUpCeremony'
-import { QUESTS_ENABLED, STREAK_ENABLED } from '@/lib/featureFlags'
-import { readJustCompletedQuests } from '@/lib/questStore'
+import { STREAK_ENABLED } from '@/lib/featureFlags'
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { getDailyGems } from '@/lib/dailyProgressStore'
-import { useGems } from '@/hooks/useGems'
+import { planBonusClaimed } from '@/lib/planBonus'
 import { useSubscription } from '@/hooks/useSubscription'
 import { PracticeExamDebrief } from '@/components/session/PracticeExamDebrief'
 import { GuestSavePrompt } from '@/components/GuestSavePrompt'
@@ -52,6 +50,7 @@ import {
 import type { Question } from '@/lib/parser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
+import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
 // Shared "quiz these exact questions" seam (same key RecentMistakesCard and
 // MasteryAnalyticsCard write) — keeps the retry URL small for a long miss list.
@@ -66,27 +65,38 @@ const STATE_ORDER: Record<MasteryState, number> = {
   new: 0, forgotten: 0, level1: 1, level2: 2, level3: 3,
 }
 
-// ─── Post-quiz celebrations ───────────────────────────────────────────────────
+// ─── After the quiz ───────────────────────────────────────────────────────────
 
-// Sequences the two post-quiz celebrations so the streak flame plays first and
-// the quest collect prompt follows. The streak overlay resolves as soon as it's
-// dismissed — or immediately when the streak didn't grow — flipping to the quest
-// overlay. When a streak can't run (feature off, or no correct answer today), we
-// start already resolved so quests appear right away.
-// `onDone` fires once both have had their turn, for what plays after them.
-function PostQuizCelebrations({ streakEligible, onDone }: { streakEligible: boolean; onDone: () => void }) {
+// The popups after the level-up ceremony, one at a time: the streak (when
+// today's first right answer grew it), then Rewards (quests the quiz cleared,
+// today's Study Plan bonus, the quiz's gems). Each resolves as soon as it is
+// closed, or at once when it has nothing to show, handing on to the next.
+// `onDone` fires once both have had their turn, for the save prompt.
+function AfterQuizPopups({
+  streakEligible, quizGems, correctCount, planBonus, onDone,
+}: {
+  streakEligible: boolean
+  quizGems: number
+  correctCount: number
+  planBonus: PlanBonus | null
+  onDone: () => void
+}) {
   const [streakDone, setStreakDone] = useState(!streakEligible)
   const onDoneRef = useRef(onDone)
   onDoneRef.current = onDone
-  useEffect(() => {
-    if (streakDone && !QUESTS_ENABLED) onDoneRef.current()
-  }, [streakDone])
   return (
     <>
       {streakEligible && !streakDone && (
         <StreakCompleteOverlay onResolved={() => setStreakDone(true)} />
       )}
-      {QUESTS_ENABLED && streakDone && <QuestCompleteOverlay onResolved={() => onDoneRef.current()} />}
+      {streakDone && (
+        <RewardsOverlay
+          quizGems={quizGems}
+          correctCount={correctCount}
+          planBonus={planBonus}
+          onResolved={() => onDoneRef.current()}
+        />
+      )}
     </>
   )
 }
@@ -99,18 +109,17 @@ function PostQuizCelebrations({ streakEligible, onDone }: { streakEligible: bool
 // syllabus gain, the right answers folded, and the way back to Today.
 export default function Review() {
   const navigate = useNavigate()
-  const back = useBack({ to: '/', label: 'Quiz' }, { skip: path => path.split(/[?#]/)[0] === '/quiz' })
+  const back = useBack({ to: QUIZ_SCREEN, label: 'Quiz' }, { skip: path => path.split(/[?#]/)[0] === '/quiz' })
   const [searchParams] = useSearchParams()
   const { user, loading: authLoading } = useAuth()
   const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
-  const { balance: gemBalance, loading: gemsLoading } = useGems()
   const { resetQuiz } = useQuizStore()
   const { isPro, loading: subscriptionLoading } = useSubscription()
   const { syllabi } = useWikiSyllabus()
   const openConceptAt = useConceptPopup(s => s.openAt)
   const [session, setSession] = useState<CompletedSession | null>(null)
-  // Gates the streak/quest/plan celebrations until the level-up ceremony (if any)
-  // has been dismissed, so they play one after another rather than stacking.
+  // Holds the streak and Rewards until the level-up ceremony (if any) has been
+  // closed, so they play one after another rather than stacking.
   const [levelUpsDone, setLevelUpsDone] = useState(false)
   // The row whose solution is open, by question id.
   const [openRow, setOpenRow] = useState<string | null>(null)
@@ -127,7 +136,7 @@ export default function Review() {
       setSession(last)
     } else {
       console.warn('Review: no completed session in localStorage; redirecting to /')
-      navigate('/', { replace: true })
+      navigate(QUIZ_SCREEN, { replace: true })
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -185,21 +194,17 @@ export default function Review() {
     })
   }, [progressKey, studyPlan, masteryLoading, masteryRecords, newlyCompletedSlugs])
 
-  const [showPlanBonus, setShowPlanBonus] = useState(false)
+  // Today's Study Plan bonus, a row of Rewards: the day's gems so far, paid
+  // again. Fixed when first seen, so it doesn't move as gems are collected.
+  const [planBonus, setPlanBonus] = useState<PlanBonus | null>(null)
   const planBonusHandledRef = useRef(false)
 
   useEffect(() => {
-    if (planBonusHandledRef.current || !planJustCompleted || !progressKey) return
+    if (planBonusHandledRef.current || !planJustCompleted || !progressKey || !user) return
     planBonusHandledRef.current = true
-    // Let a quest celebration take priority if both landed on this quiz —
-    // the Dashboard's own bonus indicator still claims it silently later.
-    if (QUESTS_ENABLED && readJustCompletedQuests().length > 0) return
-    try {
-      const raw = localStorage.getItem(`actuarial_daily_bonus_${progressKey}_${todayISO()}`)
-      const alreadyClaimed = raw ? !!(JSON.parse(raw) as { amount?: number }).amount : false
-      if (!alreadyClaimed) setShowPlanBonus(true)
-    } catch { /* ignore */ }
-  }, [planJustCompleted, progressKey])
+    const amount = getDailyGems()
+    if (amount > 0 && !planBonusClaimed(progressKey)) setPlanBonus({ examKey: progressKey, amount })
+  }, [planJustCompleted, progressKey, user])
 
   // ── The syllabus, and how far this quiz moved it ──────────────────────────
   const syllabus = useMemo(() => {
@@ -287,15 +292,12 @@ export default function Review() {
     navigate(`/quiz?${params.toString()}`)
   }
 
-  // The ceremony plays first, then hands off to the streak, quest and plan
-  // celebrations. For signed-in users we wait for the gem balance to load so
-  // the running tally lands on the right total; guests earn no gems so there's
-  // nothing to wait on. With no ceremony the others start at once.
+  // The ceremony plays first, then hands off to the streak and Rewards, and
+  // the save prompt comes last. With no ceremony the others start at once.
   const hasCeremony = ceremony.length > 0
-  const levelUpCeremonyReady = !user || !gemsLoading
-  const showLevelUpCeremony = hasCeremony && !levelUpsDone && levelUpCeremonyReady
+  const showLevelUpCeremony = hasCeremony && !levelUpsDone
   const celebrationsReady = !hasCeremony || levelUpsDone
-  const showGuestSavePrompt = celebrationsReady && celebrationsDone && !showPlanBonus
+  const showGuestSavePrompt = celebrationsReady && celebrationsDone
     && shouldAskGuestToSave({
       authLoading,
       signedIn: !!user,
@@ -346,35 +348,27 @@ export default function Review() {
     <>
     {/* The ceremony: a card collected for the first time, or a Level 3. */}
     {showLevelUpCeremony && (
-      <ConceptLevelUpCeremony
-        transitions={ceremony}
-        gemsEarned={user ? correctCount : 0}
-        totalGems={gemBalance}
-        onResolved={() => setLevelUpsDone(true)}
-      />
+      <ConceptLevelUpCeremony transitions={ceremony} onResolved={() => setLevelUpsDone(true)} />
     )}
-    {/* Streak flame (if today's streak grew) then quests cleared by this quiz,
-        in that order, after the ceremony and over the results below. */}
+    {/* The streak (if today's grew), then Rewards, after the ceremony and
+        over the results below. */}
     {celebrationsReady && (
-      <PostQuizCelebrations
+      <AfterQuizPopups
         streakEligible={STREAK_ENABLED && correctCount > 0}
+        quizGems={user ? correctCount : 0}
+        correctCount={correctCount}
+        planBonus={planBonus}
         onDone={() => setCelebrationsDone(true)}
       />
     )}
     {/* A guest's first finished quiz: ask them to save it, once, last. */}
     {showGuestSavePrompt && (
       <GuestSavePrompt
+        score={{ earned: formatScore(points.earned), possible: formatScore(points.possible), unit: scoreUnit }}
+        levelledUp={moves.length}
         onCreateAccount={() => { closeGuestSavePrompt(); navigate('/auth', { state: { from: '/review', mode: 'signup' } }) }}
         onSignIn={() => { closeGuestSavePrompt(); navigate('/auth', { state: { from: '/review' } }) }}
         onClose={closeGuestSavePrompt}
-      />
-    )}
-    {/* Today's Study Plan finished by this quiz — unlock the 2× gem bonus. */}
-    {celebrationsReady && showPlanBonus && progressKey && (
-      <StudyPlanCompleteOverlay
-        progressKey={progressKey}
-        gemsEarned={getDailyGems()}
-        onClose={() => setShowPlanBonus(false)}
       />
     )}
     <ConceptPopup />
@@ -463,19 +457,12 @@ export default function Review() {
             ))}
           </ul>
           {syllabusFigures && progressKey && (
-            <button
-              type="button"
-              onClick={() => navigate(syllabus?.fileName ? wikiRoute({ kind: 'exam', name: syllabus.fileName }) : '/wiki')}
-              aria-label={`Syllabus: ${syllabusFigures.pct}% covered${syllabusFigures.gain > 0 ? `, up ${syllabusFigures.gain}` : ''}`}
-              className="mt-2 grid min-h-[44px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span className="text-[15px]">Syllabus</span>
-              <SyllabusBar pct={syllabusFigures.pct} gain={syllabusFigures.gain} />
-              <span className="flex items-baseline gap-2 text-base font-bold tabular-nums">
-                {syllabusFigures.pct}%
-                <GainMark gain={syllabusFigures.gain} className="text-sm" />
-              </span>
-            </button>
+            <SyllabusGain
+              pct={syllabusFigures.pct}
+              gain={syllabusFigures.gain}
+              ready={celebrationsReady && celebrationsDone}
+              onOpen={() => navigate(syllabus?.fileName ? wikiRoute({ kind: 'exam', name: syllabus.fileName }) : '/wiki')}
+            />
           )}
         </section>
       )}

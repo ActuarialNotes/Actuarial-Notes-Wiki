@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, ChevronRight, Lock, Maximize2, Minimize2 } from 'lucide-react'
-import { type WikiEntryRef } from '@/lib/wikiRoutes'
+import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { useConceptPopup, useConceptPopupMounts } from '@/hooks/useConceptPopup'
 import { SPLIT_MIN_PX, useSplitHeight } from '@/hooks/useSplitHeight'
 import { useDragToClose } from '@/hooks/useDragToClose'
@@ -15,12 +15,14 @@ import { pdfPage, samePage, type StackPageRef } from '@/lib/pageStack'
 import { clearPageScrollMemory } from '@/lib/pageScrollMemory'
 import { setListenReading } from '@/hooks/useListenCarry'
 import { useAuth } from '@/hooks/useAuth'
-import { useSoundEffects, useSoundOnToggle } from '@/hooks/useSoundEffects'
+import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { useSubscription } from '@/hooks/useSubscription'
 import { NavProgressBar } from '@/components/NavProgressBar'
 import { objectiveMarks } from '@/lib/syllabusChapters'
 import { INK_MENU, inkChevron, inkMenuItem, inkTrigger } from '@/components/ui/ink'
 import { PracticeButton } from '@/components/learn/PracticeButton'
+import { ResourceCopyAction } from '@/components/wiki/ResourceMetaCard'
+import type { ResourceMeta } from '@/lib/resourceMeta'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { conceptPracticeUrl } from '@/lib/practiceLaunch'
 import { usePracticeOverlay } from '@/stores/practiceOverlay'
@@ -87,15 +89,13 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
   const { user } = useAuth()
   const { isPro } = useSubscription()
 
-  // The panel's own sound — a sheet of paper sliding out, and back in on close.
-  // It lives here rather than on the buttons because the popup can be opened
-  // from a wiki link, the search panel, the dashboard or a keyboard shortcut.
+  // The pane's own arriving and leaving is heard by `OverlaySound`, whichever
+  // of a wiki link, the search panel, Today or a keyboard shortcut opened it.
   const { play } = useSoundEffects()
-  useSoundOnToggle(open, 'open', 'close')
 
   // Closing a stacked page is a sheet sliding back in. The last page is left to
-  // `useSoundOnToggle` above, which sounds the whole popup closing — otherwise
-  // the two would fire together.
+  // `OverlaySound`, which hears the whole pane closing: otherwise the two
+  // would fire together.
   const closePageAt = useCallback((i: number) => {
     if (useConceptPopup.getState().pages.length > 1) play('close')
     closePage(i)
@@ -143,11 +143,20 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
   // Following a link from a page stacks the target on top of it. A link back to
   // a page already open just returns to it, so the two get different cues: a
   // sheet sliding out, or a flick back through the ones already there.
+  const routerNavigate = useNavigate()
   const openLinkFrom = useCallback((from: number) => (ref: StackPageRef) => {
+    // An exam's study guide is a page of its own (`WikiExam`: objectives as
+    // cards, the syllabus bar), not an article: stacked here it would draw the
+    // exam's raw markdown, the old study guide. Leave the reader and go there.
+    if (ref.kind === 'exam') {
+      close()
+      routerNavigate(wikiRoute(ref))
+      return
+    }
     const reopened = useConceptPopup.getState().pages.slice(0, from + 1).some(p => samePage(p, ref))
     play(reopened ? 'page' : 'open')
     pushPage(from, ref)
-  }, [play, pushPage])
+  }, [close, play, pushPage, routerNavigate])
 
   // A document a page offers is opened the same way: on top of that page, with
   // the page folded into a bar above it, instead of the app's reader sliding up
@@ -258,6 +267,10 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
     [occurrences, list, objectives],
   )
 
+  // The open resource's front matter, reported by its panel: the foot carries
+  // its Read PDF / Get a copy where a concept's carries Practice.
+  const [resourceMeta, setResourceMeta] = useState<ResourceMeta | null>(null)
+
   // The concept the foot's Practice is about: the open page, when it is one.
   const practiceConcept = open && activePage?.kind === 'concept' ? activePage.name : null
   const practiceCount = useConceptQuestionCount(practiceConcept)
@@ -320,6 +333,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                   type="button"
                   onClick={() => { setViewingDropdownOpen(v => !v); setShowProInfo(false) }}
                   aria-expanded={viewingDropdownOpen}
+                  aria-haspopup="menu"
                   className={inkTrigger(viewingDropdownOpen, 'text-[15px] max-w-full shrink')}
                 >
                   <span className="truncate">{currentFilter === 'study-plan' ? todayLabel : currentFilter === 'source-material' ? 'Source Material' : 'Entire Syllabus'}</span>
@@ -327,7 +341,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                 </button>
 
                 {viewingDropdownOpen && (
-                  <div className={`absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-50 w-56 ${INK_MENU}`}>
+                  <div data-overlay-sound="menu" className={`absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-50 w-56 ${INK_MENU}`}>
                     {hasStudyPlan ? (
                       <button
                         type="button"
@@ -412,6 +426,13 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
     </PracticeButton>
   ) : null
 
+  // A resource's one action, Read PDF or Get a copy, in the same place. A PDF
+  // opens as the next page of the stack, over this one — a link, not a lid.
+  const copyAction = !practice && resourceMeta && activePage.kind === 'resource' ? (
+    <ResourceCopyAction meta={resourceMeta} onReadPdf={openPdfFrom(pageIndex)} main />
+  ) : null
+  const footAction = practice ?? copyAction
+
   return (
     <aside
       ref={paneRef}
@@ -465,6 +486,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                   gallerySeek={gallerySeek}
                   onGallerySeekResolved={handleGallerySeek}
                   onGalleryOpenChange={setShowGalleryInPanel}
+                  onResourceMeta={setResourceMeta}
                 />
               )}
             </div>
@@ -508,11 +530,12 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
           {/* The walk's filter, on a syllabus walk. Beside Practice it takes a line of
               its own; with no Practice it sits between the arrows. A guide walk and
               focus mode drop it. */}
-          {showFooterPicker && practice && (
+          {showFooterPicker && footAction && (
             <div className="flex shrink-0 justify-center pt-1">{picker}</div>
           )}
           {/* The foot (docs/redesign-spec.md §4.2): Previous, Practice this, Next. A
-              concept ends the same way here as on its own page. */}
+              concept ends the same way here as on its own page; a resource puts its
+              Read PDF or Get a copy there. */}
           <div className="flex shrink-0 items-center gap-2.5 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
             <button
               type="button"
@@ -526,7 +549,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
               <ChevronLeft className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
             </button>
             <div className="flex min-w-0 flex-1 justify-center">
-              {practice ?? (showFooterPicker ? picker : null)}
+              {footAction ?? (showFooterPicker ? picker : null)}
             </div>
             <button
               type="button"

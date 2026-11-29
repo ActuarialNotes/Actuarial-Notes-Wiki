@@ -20,7 +20,7 @@ describe('placeOf', () => {
   })
 
   it('puts the quiz, the past papers, the flashcards, the search and the games in Practice', () => {
-    for (const path of ['/', '/quiz', '/review', '/papers', '/flashcards', '/search', '/games', '/battle', '/craft/exam-p']) {
+    for (const path of ['/', '/practice/quiz', '/quiz', '/review', '/papers', '/flashcards', '/search', '/games', '/battle', '/craft/exam-p']) {
       expect(placeOf(path)).toBe('practice')
     }
   })
@@ -65,8 +65,8 @@ describe('showsPlaceBar', () => {
     expect(showsPlaceBar('/upgrade')).toBe(false)
   })
 
-  it('is off a screen whose foot is its own: a concept, a question, a tool, the flashcards, the search', () => {
-    for (const path of ['/wiki/concept/Bayes+Theorem', '/wiki/question/p-006', '/tools/chain-ladder', '/flashcards', '/search']) {
+  it('is off a screen whose foot is its own: a concept, a resource, a question, a tool, the flashcards, the search', () => {
+    for (const path of ['/wiki/concept/Bayes+Theorem', '/wiki/resource/Basic+Ratemaking', '/wiki/question/p-006', '/tools/chain-ladder', '/flashcards', '/search']) {
       expect(showsPlaceBar(path)).toBe(false)
     }
   })

@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
-import { Headphones, ImageIcon, Loader2, X } from 'lucide-react'
+import { Headphones, Loader2, X } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { recallPageScroll, rememberPageScroll } from '@/lib/pageScrollMemory'
@@ -8,15 +8,13 @@ import { usePastPapers } from '@/hooks/usePastPapers'
 import { extractImages } from '@/lib/wikiMarkdown'
 import { ResourceReferenceCard } from '@/components/wiki/ResourceReferenceCard'
 import { openAncestorDetails } from '@/lib/resourceContents'
-import { extractSyllabusAssignments, parseResourceMeta, RESOURCE_ARTICLE_CLASS, preprocessResourceMarkdown } from '@/lib/resourceMeta'
+import { extractSyllabusAssignments, parseResourceMeta, type ResourceMeta, RESOURCE_ARTICLE_CLASS, preprocessResourceMarkdown } from '@/lib/resourceMeta'
 import { ListenView } from '@/components/wiki/ListenView'
 import { listenCarriesOver, setListenReading } from '@/hooks/useListenCarry'
 import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
 import { ConceptImageBanner } from '@/components/wiki/ConceptImageBanner'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
-import { useFiguresCollapsed } from '@/hooks/useFiguresCollapsed'
-import { figureLabel, pictureImages } from '@/lib/conceptFigures'
 
 // The Assumptions Bank's card for a resource page (docs/assumptions-bank.md),
 // fetched with the bank only when a resource page is opened: the popup is in
@@ -29,16 +27,20 @@ const ResourceAssumptionsCard = lazy(() =>
 // in the header above), so a page's `##` never reads bigger than its name.
 const POPUP_HEADING_CLASS = 'prose-h2:text-lg sm:prose-h2:text-xl'
 
+// How long a page opened at a heading stays at its top before scrolling down to
+// it: long enough to take in the title and cover, short enough not to wait on.
+const HEADING_GLIMPSE_MS = 450
+
 /**
  * The open page of the concept popup's stack: its header and its body (the
  * article or the Listen view), with the gallery it opens.
  *
  * A concept's header is its name as plain text, "more" (`ConceptMoreButton`:
- * the reader's level, opening Learning Progress, then Listen, the figure, Add to
+ * the reader's level, opening Learning Progress, then Listen, Add to
  * Flashcards, Fact Check), the focus-mode toggle and the close button. A
  * reading's header is drawn the same way, less the level; its Fact Check is a
  * row of "more", not a pill on its reference card. A guide page has no actions,
- * so its header keeps the figures toggle and Listen as buttons.
+ * so its header keeps Listen as a button. A figure's Hide is on the figure.
  *
  * Mounted per page, keyed by the ref, so opening another page of the stack is a
  * remount rather than a reset of a dozen pieces of state. What a reader would
@@ -75,6 +77,11 @@ export interface ConceptPagePanelProps {
   onGallerySeekResolved?: (hadImages: boolean) => void
   /** Reports the gallery opening and closing, so the footer can hand it over. */
   onGalleryOpenChange?: (open: boolean) => void
+  /**
+   * Reports the open resource's front matter (null for any other page, and on
+   * unmount), so the reader's foot can carry its Read PDF / Get a copy.
+   */
+  onResourceMeta?: (meta: ResourceMeta | null) => void
 }
 
 const HEADER_BUTTON = 'inline-flex items-center justify-center h-10 w-10 rounded-lg shrink-0 transition-colors'
@@ -90,6 +97,7 @@ export function ConceptPagePanel({
   gallerySeek = 0,
   onGallerySeekResolved,
   onGalleryOpenChange,
+  onResourceMeta,
 }: ConceptPagePanelProps) {
   const [content, setContent] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
@@ -101,7 +109,6 @@ export function ConceptPagePanel({
   // A page opened while the last one was being read aloud opens in Listen and
   // reads on — see hooks/useListenCarry.ts.
   const [listenView, setListenView] = useState(listenCarriesOver)
-  const [figuresCollapsed, setFiguresCollapsed] = useFiguresCollapsed()
   const bodyRef = useRef<HTMLDivElement>(null)
 
   // Fetch this page's markdown. The panel is keyed by its ref, so this runs
@@ -150,19 +157,40 @@ export function ConceptPagePanel({
   // has nothing to scroll through. See lib/pageScrollMemory.ts.
   useEffect(() => {
     if (content === null) return
-    // A link to a heading (`[[Page#Heading]]`) opens the page at that heading.
+    // A link to a heading (`[[Page#Heading]]`) opens the page at its top, holds
+    // there a moment so the reader sees what page this is, then scrolls down to
+    // the heading. A reader who scrolls first keeps their own place.
     if (entry.heading) {
       const heading = entry.heading
+      const body = bodyRef.current
+      let timer: ReturnType<typeof setTimeout> | undefined
+      let stopped = false
+      const stop = () => { stopped = true }
+      body?.addEventListener('wheel', stop, { passive: true })
+      body?.addEventListener('touchstart', stop, { passive: true })
+      body?.addEventListener('keydown', stop)
       const frame = requestAnimationFrame(() => requestAnimationFrame(() => {
-        const body = bodyRef.current
-        const target = body?.querySelector<HTMLElement>(`[id="${CSS.escape(heading)}"]`)
+        const el = bodyRef.current
+        if (!el) return
+        el.scrollTop = 0
+        const target = el.querySelector<HTMLElement>(`[id="${CSS.escape(heading)}"]`)
+        if (!target) return
         // A resource's chapter may be folded (lib/resourceContents.ts): open it first.
-        if (target) openAncestorDetails(target, body)
-        if (body && target) {
-          body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top - 8
-        }
+        openAncestorDetails(target, el)
+        const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+        timer = setTimeout(() => {
+          if (stopped) return
+          const top = el.scrollTop + target.getBoundingClientRect().top - el.getBoundingClientRect().top - 8
+          el.scrollTo({ top, behavior: still ? 'auto' : 'smooth' })
+        }, still ? 0 : HEADING_GLIMPSE_MS)
       }))
-      return () => cancelAnimationFrame(frame)
+      return () => {
+        cancelAnimationFrame(frame)
+        if (timer) clearTimeout(timer)
+        body?.removeEventListener('wheel', stop)
+        body?.removeEventListener('touchstart', stop)
+        body?.removeEventListener('keydown', stop)
+      }
     }
     const saved = recallPageScroll(entry)
     if (saved <= 0) return
@@ -182,6 +210,11 @@ export function ConceptPagePanel({
     if (!content || entry.kind !== 'resource') return null
     return parseResourceMeta(content)
   }, [content, entry.kind])
+
+  useEffect(() => {
+    onResourceMeta?.(resourceMeta)
+  }, [resourceMeta, onResourceMeta])
+  useEffect(() => () => onResourceMeta?.(null), [onResourceMeta])
 
   // The resource's "On the syllabus" callout, drawn as a card under its
   // metadata card — `preprocessResourceMarkdown` takes it out of the article.
@@ -208,13 +241,6 @@ export function ConceptPagePanel({
   // reading the page.
   const hasActions = entry.kind !== 'guide'
 
-  // The figures toggle only means something on a page that has a picture to
-  // fold (a distribution illustration is the simulator card, always shown), and
-  // not in Listen, where the article — and its figure — isn't on screen.
-  const figureCount = pictureImages(images).length
-  const figuresShown = !figuresCollapsed
-  const figuresName = figureLabel(figureCount)
-
   return (
     <>
       {/* Header. Focus mode spans the full viewport, so the header and the body
@@ -223,8 +249,8 @@ export function ConceptPagePanel({
       {hasActions ? (
         // A concept or a reading (docs/redesign-spec.md §7.2): its name as plain
         // text, then "more", the focus toggle and close. Practice is the
-        // popup's foot. The level (a concept's), the view switches (Listen, the
-        // figure) and Fact Check are rows of "more", so the title keeps the width.
+        // popup's foot. The level (a concept's), Listen, On past papers and
+        // Fact Check are rows of "more", so the title keeps the width.
         <div className={`flex items-center gap-1.5 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'pl-4 pr-2 sm:pl-6'}`}>
           <h2 className="min-w-0 flex-1 truncate text-lg font-bold sm:text-xl" title={headerTitle}>{headerTitle}</h2>
           <ConceptMoreButton
@@ -244,15 +270,6 @@ export function ConceptPagePanel({
                 >
                   {listenView ? 'Stop listening' : 'Listen'}
                 </MoreRow>
-                {figureCount > 0 && !listenView && (
-                  <MoreRow
-                    icon={<ImageIcon />}
-                    pressed={figuresShown}
-                    onClick={() => { setFiguresCollapsed(!figuresCollapsed); close() }}
-                  >
-                    {figuresShown ? `Hide ${figuresName}` : `Show ${figuresName}`}
-                  </MoreRow>
-                )}
                 {pastPapers.row(close)}
               </>
             )}
@@ -273,25 +290,11 @@ export function ConceptPagePanel({
           )}
         </div>
       ) : (
-      // A guide page: no actions, so no "more". Its view switches (the
-      // figure, Listen) stay in the header.
+      // A guide page: no actions, so no "more". Listen stays in the header.
       <div className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
         <span className="flex-1 truncate font-semibold text-lg sm:text-xl min-w-0">
           {headerTitle}
         </span>
-        {figureCount > 0 && !listenView && (
-          <button
-            type="button"
-            data-sound={figuresShown ? 'toggleOff' : 'toggleOn'}
-            onClick={() => setFiguresCollapsed(!figuresCollapsed)}
-            aria-pressed={figuresShown}
-            className={`${HEADER_BUTTON} ${figuresShown ? 'rainbow-glow text-foreground' : HEADER_BUTTON_IDLE}`}
-            title={figuresShown ? `Hide ${figuresName}` : `Show ${figuresName}`}
-            aria-label={figuresShown ? `Hide ${figuresName}` : `Show ${figuresName}`}
-          >
-            <ImageIcon className="h-5 w-5" />
-          </button>
-        )}
         <button
           type="button"
           onClick={() => {
@@ -360,9 +363,6 @@ export function ConceptPagePanel({
                   assignments={syllabusAssignments}
                   contentName={entry.name}
                   onOpen={onOpenLink}
-                  // Its document opens as the next page of the stack, with
-                  // this one folded into a bar above it — a link, not a lid.
-                  onReadPdf={onOpenPdf}
                   compact
                   className="mb-4"
                 >

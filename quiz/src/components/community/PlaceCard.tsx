@@ -52,7 +52,7 @@ export function PlaceCard({
       style={{ ...placeStyle(place), '--rise-delay': `${Math.min(index, 8) * 45}ms` } as CSSProperties}
       className={cn(
         'community-rise group relative flex flex-col gap-3 overflow-hidden rounded-2xl bg-card p-4 text-card-foreground shadow-[var(--shadow-card)]',
-        'ring-1 ring-transparent transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg hover:ring-[var(--topic-muted)] motion-safe:hover:-translate-y-0.5',
+        'ring-1 ring-transparent transition-[box-shadow,transform] duration-200 ease-paper hover:shadow-lg hover:ring-[var(--topic-muted)] motion-safe:hover:-translate-y-0.5',
         following && 'ring-[var(--topic-muted)]',
       )}
       data-testid="community-place"

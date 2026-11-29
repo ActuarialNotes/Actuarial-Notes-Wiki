@@ -230,7 +230,7 @@ test.describe('quiz battle', () => {
 
   test('is reached from the Quiz tab, through the intro', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await page.goto('/')
+    await page.goto('/practice/quiz')
     await page.getByTestId('quiz-games-entry').click()
     await expect(page).toHaveURL(/\/games$/)
     await page.getByTestId('quiz-battle-entry').click()

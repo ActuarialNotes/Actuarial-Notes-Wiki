@@ -4,6 +4,7 @@ import {
   isSoundEvent,
   pressActivates,
   resolveInteractionSound,
+  routeCue,
   type InteractionTarget,
 } from './soundInteractions'
 
@@ -12,6 +13,30 @@ function target(partial: Partial<InteractionTarget> & { tag: string }): Interact
 }
 
 describe('resolveInteractionSound', () => {
+  it('folds a disclosure open and shut by the state it is leaving', () => {
+    expect(resolveInteractionSound(target({ tag: 'button', expanded: false }))).toBe('unfold')
+    expect(resolveInteractionSound(target({ tag: 'button', expanded: true }))).toBe('fold')
+    expect(resolveInteractionSound(target({ tag: 'summary', expanded: false }))).toBe('unfold')
+    expect(resolveInteractionSound(target({ tag: 'summary', expanded: true }))).toBe('fold')
+  })
+
+  it("leaves a menu's or a dialog's trigger to the overlay it opens", () => {
+    // `aria-expanded` on a menu trigger is not a fold: the menu is heard
+    // lifting (components/OverlaySound.tsx), and the trigger keeps its press.
+    expect(resolveInteractionSound(target({ tag: 'button', expanded: false, popup: true }))).toBe('click')
+    expect(resolveInteractionSound(target({ tag: 'button', expanded: true, popup: true }))).toBe('click')
+  })
+
+  it("is silent for an overlay's Close button, which the overlay's leaving sounds", () => {
+    expect(resolveInteractionSound(target({ tag: 'button', closesOverlay: true }))).toBeNull()
+    // …unless the button names a cue of its own.
+    expect(resolveInteractionSound(target({ tag: 'button', closesOverlay: true, explicit: 'discard' }))).toBe('discard')
+  })
+
+  it('lets an explicit cue beat a fold', () => {
+    expect(resolveInteractionSound(target({ tag: 'button', expanded: false, explicit: 'open' }))).toBe('open')
+  })
+
   it('clicks for the ordinary controls', () => {
     expect(resolveInteractionSound(target({ tag: 'BUTTON' }))).toBe('click')
     expect(resolveInteractionSound(target({ tag: 'a' }))).toBe('click')
@@ -111,5 +136,21 @@ describe('pressActivates', () => {
     // under it moved away.
     expect(pressActivates({ movedPx: 0, onTarget: false })).toBe(false)
     expect(pressActivates({ movedPx: 60, onTarget: false })).toBe(false)
+  })
+})
+
+describe('routeCue', () => {
+  it('follows the shape of the page move', () => {
+    expect(routeCue('push')).toBe('navigate')
+    expect(routeCue('pop')).toBe('back')
+    expect(routeCue('next')).toBe('slide')
+    expect(routeCue('prev')).toBe('slide')
+  })
+
+  it('plays nothing for a redirect or a turn within a page', () => {
+    expect(routeCue(null)).toBeNull()
+    // A question turning is the quiz's own `page`, not a change of page.
+    expect(routeCue('turn')).toBeNull()
+    expect(routeCue('return')).toBeNull()
   })
 })

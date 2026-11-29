@@ -1,71 +1,75 @@
 // The level-up ceremony's clock (components/ConceptLevelUpCeremony.tsx). Pure
-// and tested, so the pace is decided in one place and the CSS keyframes it has
-// to agree with are named beside each number.
+// and tested, so the pace is decided in one place and the CSS it has to agree
+// with is named beside each number.
 //
-// Two shapes, by how many concepts moved:
-//
-// - **One concept** gets the card to itself: it spins, blooms into light and —
-//   if this was the level-up that collected it — settles back in on a
-//   "Collected!" beat. `SINGLE` is that timeline.
-// - **Several** pop into a grid together, each spinning and landing a beat after
-//   the one before, so a ten-concept quiz takes about as long to celebrate as a
-//   two-concept one instead of ten times as long. `gridTimeline` is that one.
-//
-// Either way the ceremony ends on the summary, which recaps every concept.
+// Each card is an outline in the line colour whose edge is traced in the text
+// colour (`.ceremony-trace` in index.css, on the smear cut), and when the trace
+// closes the card lands: its level square fills and its label shows. One card
+// has the popup to itself and traces slowly; several arrive a beat apart in a
+// grid, so a ten-concept quiz takes about as long as a two-concept one. When
+// the last card has landed and held a moment, the title takes its final words
+// and Continue appears under the cards. There is no summary after it: the
+// results page behind lists every level-up under Levelled up.
 
-/** How long a card's rainbow snake chases its border before the card lands —
- *  the `.collect-card-snake-ring::before` animation in index.css. */
-export const SPIN_MS = 650
+/** How long a card in a grid takes to trace its edge — `.ceremony-trace` in index.css. */
+export const TRACE_MS = 700
 
-/** The lone card's timeline, after its spin. */
-export const SINGLE = {
-  /** The card growing and dissolving into the bloom — `.collect-card-absorb`. */
-  absorbMs: 380,
-  /** How long the "Collected!" beat holds before the summary. */
-  collectedHoldMs: 750,
-} as const
+/** How long a lone card takes — `.ceremony-card--lone .ceremony-trace` in index.css. */
+export const LONE_TRACE_MS = 1100
 
 /** The grid's pacing. */
 export const GRID = {
-  /** The longest the cascade of cards popping in may take, whatever the count. */
+  /** The longest the cascade of cards arriving may take, whatever the count. */
   cascadeMs: 1200,
-  /** The widest gap between two cards — a short run still reads as a ripple,
-   *  not as cards arriving one at a time. */
-  maxStaggerMs: 160,
-  /** How long the finished grid holds before the summary. */
-  holdMs: 700,
+  /** The widest gap between two cards, so a short run still reads as one ripple. */
+  maxStaggerMs: 240,
 } as const
 
-/** Most cards the grid draws at `md` — past this they shrink to `sm`, so a big
- *  run still fits a phone screen without scrolling far. */
+/** How long the last card holds after landing before Continue appears. */
+export const HOLD_MS = 400
+
+/** Most cards the grid draws at `md`; past this they shrink to `sm`. */
 export const GRID_MD_MAX = 4
 
-export interface GridTimeline {
-  /** Gap between one card popping in and the next. */
+export type CeremonyCardSize = 'lg' | 'md' | 'sm'
+
+export interface CeremonyTimeline {
+  /** Gap between one card arriving and the next. */
   staggerMs: number
-  /** When each card pops into the grid, from the ceremony's start. */
+  /** How long each card's trace runs. */
+  traceMs: number
+  /** When each card arrives, from the ceremony's start. */
   appearAt: number[]
-  /** When each card lands — its spin over, its new level showing. */
+  /** When each card lands: its trace closed, its new level showing. */
   landAt: number[]
-  /** When the grid hands over to the summary. */
+  /** When the title changes and Continue appears. */
   doneAt: number
 }
 
 /**
- * When each of `count` cards pops in and lands. The cascade is spread across
- * `GRID.cascadeMs` but never slower than `GRID.maxStaggerMs` a card, so the
- * whole grid is up in the same second and a bit however long the list is.
+ * When each of `count` cards arrives and lands. One card traces for
+ * `LONE_TRACE_MS`; several are spread across `GRID.cascadeMs`, never slower
+ * than `GRID.maxStaggerMs` a card, each tracing for `TRACE_MS`.
  */
-export function gridTimeline(count: number): GridTimeline {
+export function ceremonyTimeline(count: number): CeremonyTimeline {
   const n = Math.max(0, Math.floor(count))
-  if (n === 0) return { staggerMs: 0, appearAt: [], landAt: [], doneAt: 0 }
+  if (n === 0) return { staggerMs: 0, traceMs: 0, appearAt: [], landAt: [], doneAt: 0 }
+  const traceMs = n === 1 ? LONE_TRACE_MS : TRACE_MS
   const staggerMs = n === 1 ? 0 : Math.min(GRID.maxStaggerMs, GRID.cascadeMs / (n - 1))
   const appearAt = Array.from({ length: n }, (_, i) => Math.round(i * staggerMs))
-  const landAt = appearAt.map(t => t + SPIN_MS)
-  return { staggerMs, appearAt, landAt, doneAt: landAt[n - 1] + GRID.holdMs }
+  const landAt = appearAt.map(t => t + traceMs)
+  return { staggerMs, traceMs, appearAt, landAt, doneAt: landAt[n - 1] + HOLD_MS }
 }
 
-/** The card size the grid draws `count` cards at. */
-export function gridCardSize(count: number): 'md' | 'sm' {
+/** The size `count` cards are drawn at: one large, a short run `md`, a long one `sm`. */
+export function ceremonyCardSize(count: number): CeremonyCardSize {
+  if (count <= 1) return 'lg'
   return count <= GRID_MD_MAX ? 'md' : 'sm'
+}
+
+/** A card's box in px at each size; the traced outline's viewBox is the same. */
+export const CARD_BOX: Record<CeremonyCardSize, { width: number; height: number; radius: number }> = {
+  lg: { width: 200, height: 270, radius: 22 },
+  md: { width: 112, height: 150, radius: 18 },
+  sm: { width: 92, height: 124, radius: 14 },
 }

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A flat density on the interval from a to b, the rectangle under it shaded</title>
+  <title>A flat rectangle over 0 to 500, outlined, with the slice from 100 to 250 solid: its share of the length, 0.3, is its probability</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,26 +42,23 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <polygon points="127.75,350 127.75,150 129.02,150 130.29,150 131.56,150 132.83,150 134.1,150 135.38,150 136.65,150 137.92,150 139.19,150 140.46,150 141.73,150 143,150 144.27,150 145.54,150 146.81,150 148.08,150 149.35,150 150.62,150 151.9,150 153.17,150 154.44,150 155.71,150 156.98,150 158.25,150 159.52,150 160.79,150 162.06,150 163.33,150 164.6,150 165.88,150 167.15,150 168.42,150 169.69,150 170.96,150 172.23,150 173.5,150 174.77,150 176.04,150 177.31,150 178.58,150 179.85,150 181.12,150 182.4,150 183.67,150 184.94,150 186.21,150 187.48,150 188.75,150 190.02,150 191.29,150 192.56,150 193.83,150 195.1,150 196.38,150 197.65,150 198.92,150 200.19,150 201.46,150 202.73,150 204,150 205.27,150 206.54,150 207.81,150 209.08,150 210.35,150 211.62,150 212.9,150 214.17,150 215.44,150 216.71,150 217.98,150 219.25,150 220.52,150 221.79,150 223.06,150 224.33,150 225.6,150 226.88,150 228.15,150 229.42,150 230.69,150 231.96,150 233.23,150 234.5,150 235.77,150 237.04,150 238.31,150 239.58,150 240.85,150 242.12,150 243.4,150 244.67,150 245.94,150 247.21,150 248.48,150 249.75,150 251.02,150 252.29,150 253.56,150 254.83,150 256.1,150 257.38,150 258.65,150 259.92,150 261.19,150 262.46,150 263.73,150 265,150 266.27,150 267.54,150 268.81,150 270.08,150 271.35,150 272.62,150 273.9,150 275.17,150 276.44,150 277.71,150 278.98,150 280.25,150 280.25,350" fill="#3b82f6" fill-opacity="0.24" stroke="none"/>
-    <polyline points="82,350 127.75,350 127.75,150 280.25,150 280.25,350 326,350" class="curve" stroke="#3b82f6" stroke-width="2.4"/>
-    <line x1="82" y1="350" x2="336" y2="350" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="82" y1="350" x2="82" y2="80" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="127.75" y1="350" x2="127.75" y2="354" class="tick"/>
-    <text x="127.75" y="366" text-anchor="middle" class="sm dim">a</text>
-    <line x1="280.25" y1="350" x2="280.25" y2="354" class="tick"/>
-    <text x="280.25" y="366" text-anchor="middle" class="sm dim">b</text>
-    <line x1="78" y1="150" x2="82" y2="150" class="tick"/>
-    <text x="74" y="153.6" text-anchor="end" class="sm dim">1/(b−a)</text>
-    <text x="326" y="382" text-anchor="end" class="sm dim">x</text>
-    <text x="78" y="76" text-anchor="start" class="sm dim">f(x)</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="44" y="140" width="272" height="150" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="98.4" y="140" width="81.6" height="150" fill="var(--s1)"/>
+    <text x="139.20" y="221.00" text-anchor="middle" class="bold" style="font-size:19.2px;fill:var(--surf)">0.3</text>
+    <line x1="38" y1="290" x2="322" y2="290" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="44" y1="290" x2="44" y2="296" stroke="var(--s1)" stroke-width="2"/>
+    <text x="44.00" y="311.00" text-anchor="middle" class="bold" style="font-size:14.4px">0</text>
+    <line x1="98.4" y1="290" x2="98.4" y2="296" stroke="var(--s1)" stroke-width="2"/>
+    <text x="98.40" y="311.00" text-anchor="middle" class="bold" style="font-size:14.4px">100</text>
+    <line x1="180" y1="290" x2="180" y2="296" stroke="var(--s1)" stroke-width="2"/>
+    <text x="180.00" y="311.00" text-anchor="middle" class="bold" style="font-size:14.4px">250</text>
+    <line x1="316" y1="290" x2="316" y2="296" stroke="var(--s1)" stroke-width="2"/>
+    <text x="316.00" y="311.00" text-anchor="middle" class="bold" style="font-size:14.4px">500</text>
   </g>
 </svg>

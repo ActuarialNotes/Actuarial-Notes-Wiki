@@ -17,7 +17,7 @@
 // A paid plan's Learn and Review come from today's study plan; a free reader's
 // Learn is the next New concepts in syllabus order and Review the concepts
 // closest to stepping down a level. What doesn't fit stays outstanding and is
-// offered again tomorrow, or today by "Keep going".
+// offered again tomorrow.
 //
 // The session is **frozen for the day** once it is built (`StoredSession`):
 // learning a concept makes it no longer New, and a list rebuilt from the
@@ -45,8 +45,6 @@ export const PLAN_LENGTH = 'plan' as const
 export type SessionChoice = SessionLength | typeof PLAN_LENGTH
 /** Every choice, the plan's first. */
 export const SESSION_CHOICES: readonly SessionChoice[] = [PLAN_LENGTH, ...SESSION_LENGTHS]
-/** The length "Keep going" adds once today's session is finished. */
-export const KEEP_GOING_LENGTH: SessionLength = 10
 
 export function isSessionLength(value: unknown): value is SessionLength {
   return typeof value === 'number' && (SESSION_LENGTHS as readonly number[]).includes(value)
@@ -561,6 +559,12 @@ export function sessionConceptKeys(view: SessionView | null): Set<string> {
   return keys
 }
 
+/** The concepts of today's session (its Learn and Review rows), with whether each is done. */
+export function sessionPlanItems(view: SessionView | null): SessionItem[] {
+  if (!view) return []
+  return view.steps.filter(step => step.kind !== 'fix').flatMap(step => step.items)
+}
+
 // ── Words ────────────────────────────────────────────────────────────────────
 
 /** A step's name before it is done, and once the session is finished. */
@@ -748,7 +752,10 @@ export function dayNote(
   practice: { answered: number; correct: number },
   examName: string,
   paced: boolean,
+  /** The day is one the plan keeps free (lib/studyVacation.ts). */
+  vacation = false,
 ): string {
+  if (day >= today && paced && vacation) return 'A study vacation day. Nothing is planned for it.'
   if (day < today) {
     if (practice.answered === 0) return `No practice on ${examName} this day.`
     const q = practice.answered === 1 ? '1 question' : `${practice.answered} questions`

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>One period's insurance finance expense split in two: the systematic amount at the locked-in rate in profit or loss, and the effect of the rate change in OCI, adding up to the same total</title>
+  <title>One period's insurance finance expense as a bar cut in two: the systematic amount at the locked-in rate stays in profit or loss, solid, while the effect of the rate change is lifted out, at the same height, into OCI, leaving a dashed gap</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,22 +42,28 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="46" y="118" width="72" height="232" rx="4" fill="#7c3aed" fill-opacity="0.30" stroke="#7c3aed" stroke-width="1.3"/>
-    <rect x="160" y="218" width="72" height="132" rx="4" fill="#3b82f6" fill-opacity="0.30" stroke="#3b82f6" stroke-width="1.3"/>
-    <text x="196" y="288" text-anchor="middle" class="sm">locked-in</text>
-    <rect x="256" y="118" width="72" height="100" rx="4" fill="#0d9488" fill-opacity="0.34" stroke="#0d9488" stroke-width="1.3"/>
-    <text x="292" y="172" text-anchor="middle" class="sm">rate change</text>
-    <line x1="118" y1="118" x2="256" y2="118" class="thin dash" stroke="var(--dim)" stroke-width="1.2"/>
-    <line x1="232" y1="218" x2="256" y2="218" class="thin dash" stroke="var(--dim)" stroke-width="1.2"/>
-    <line x1="34" y1="350" x2="334" y2="350" class="axis"/>
-    <text x="82" y="368" text-anchor="middle" class="sm bold">IFIE</text>
-    <text x="196" y="368" text-anchor="middle" class="sm bold">P&amp;L</text>
-    <text x="292" y="368" text-anchor="middle" class="sm bold">OCI</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="96" y="216" width="84" height="124" fill="var(--s1)"/>
+    <rect x="96" y="110" width="84" height="106" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="226" y="110" width="84" height="106" fill="var(--s1)"/>
+    <line x1="268" y1="216" x2="268" y2="340" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="186.00" y1="163.00" x2="218.00" y2="163.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <line x1="82" y1="340" x2="324" y2="340" stroke="var(--s1)" stroke-width="2"/>
+    <text x="138.00" y="274.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">locked-in</text>
+    <text x="138.00" y="292.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">rate</text>
+    <text x="268.00" y="159.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">rate</text>
+    <text x="268.00" y="177.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">change</text>
+    <path d="M94.0,110.0 H86.0 V340.0 H94.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="78.00" y="231.00" text-anchor="end" class="bold" style="font-size:14.4px">IFIE</text>
+    <text x="138.00" y="364.00" text-anchor="middle" class="bold" style="font-size:14.4px">profit</text>
+    <text x="268.00" y="364.00" text-anchor="middle" class="bold" style="font-size:14.4px">OCI</text>
   </g>
 </svg>

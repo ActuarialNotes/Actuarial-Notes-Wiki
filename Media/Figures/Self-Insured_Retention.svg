@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Eight claims cut at a 250 retention: the entity keeps each claim up to the line and the insurer pays what rises above it</title>
+  <title>Eight claims cut at a 250 retention: the part of each up to the line solid, kept by the entity (a building), and what rises above it outlined, paid by the excess insurer (an outline tower)</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,44 +42,37 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="72" y1="344" x2="326" y2="344" class="grid"/>
-    <line x1="72" y1="294" x2="326" y2="294" class="grid"/>
-    <line x1="72" y1="194" x2="326" y2="194" class="grid"/>
-    <line x1="72" y1="94" x2="326" y2="94" class="grid"/>
-    <line x1="72" y1="344" x2="336" y2="344" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="72" y1="344" x2="72" y2="84" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="68" y1="344" x2="72" y2="344" class="tick"/>
-    <text x="64" y="347.6" text-anchor="end" class="sm dim">0</text>
-    <line x1="68" y1="294" x2="72" y2="294" class="tick"/>
-    <text x="64" y="297.6" text-anchor="end" class="sm dim">250</text>
-    <line x1="68" y1="194" x2="72" y2="194" class="tick"/>
-    <text x="64" y="197.6" text-anchor="end" class="sm dim">750</text>
-    <line x1="68" y1="94" x2="72" y2="94" class="tick"/>
-    <text x="64" y="97.6" text-anchor="end" class="sm dim">1,250</text>
-    <text x="326" y="376" text-anchor="end" class="sm dim">claims</text>
-    <rect x="81.62" y="320" width="15.29" height="24" rx="2" fill="#d97706" fill-opacity="0.75"/>
-    <rect x="106.28" y="294" width="15.29" height="50" rx="2" fill="#d97706" fill-opacity="0.75"/>
-    <rect x="106.28" y="276" width="15.29" height="18" rx="2" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="130.94" y="326" width="15.29" height="18" rx="2" fill="#d97706" fill-opacity="0.75"/>
-    <rect x="155.6" y="294" width="15.29" height="50" rx="2" fill="#d97706" fill-opacity="0.75"/>
-    <rect x="155.6" y="188" width="15.29" height="106" rx="2" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="180.26" y="294" width="15.29" height="50" rx="2" fill="#d97706" fill-opacity="0.75"/>
-    <rect x="204.92" y="332" width="15.29" height="12" rx="2" fill="#d97706" fill-opacity="0.75"/>
-    <rect x="229.58" y="294" width="15.29" height="50" rx="2" fill="#d97706" fill-opacity="0.75"/>
-    <rect x="229.58" y="114" width="15.29" height="180" rx="2" fill="#3b82f6" fill-opacity="0.7"/>
-    <rect x="254.24" y="304" width="15.29" height="40" rx="2" fill="#d97706" fill-opacity="0.75"/>
-    <line x1="72" y1="294" x2="326" y2="294" class="thin" stroke="#e11d48" stroke-width="1.3"/>
-    <text x="301.34" y="287" text-anchor="middle" class="sm bold">SIR</text>
-    <text x="301.34" y="204" text-anchor="middle" class="sm">insured</text>
-    <text x="301.34" y="323" text-anchor="middle" class="sm">retained</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="34" y="324.03" width="20" height="27.97" fill="var(--s1)"/>
+    <rect x="63" y="293.74" width="20" height="58.26" fill="var(--s1)"/>
+    <rect x="63" y="272.77" width="20" height="20.97" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="92" y="331.03" width="20" height="20.97" fill="var(--s1)"/>
+    <rect x="121" y="293.74" width="20" height="58.26" fill="var(--s1)"/>
+    <rect x="121" y="170.23" width="20" height="123.51" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="150" y="293.74" width="20" height="58.26" fill="var(--s1)"/>
+    <rect x="179" y="338.02" width="20" height="13.98" fill="var(--s1)"/>
+    <rect x="208" y="293.74" width="20" height="58.26" fill="var(--s1)"/>
+    <rect x="208" y="84" width="20" height="209.74" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="237" y="305.39" width="20" height="46.61" fill="var(--s1)"/>
+    <line x1="26" y1="293.74" x2="334" y2="293.74" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="26" y1="352" x2="334" y2="352" stroke="var(--s1)" stroke-width="2"/>
+    <text x="336.00" y="283.74" text-anchor="end" class="bold" style="font-size:14.4px">SIR 250</text>
+    <polygon points="284,317.67 304,304.87 324,317.67" fill="var(--s1)"/>
+    <rect x="284" y="320.07" width="40" height="24.8" fill="var(--s1)"/>
+    <rect x="289.6" y="324.07" width="4.8" height="16.8" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="301.6" y="324.07" width="4.8" height="16.8" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="313.6" y="324.07" width="4.8" height="16.8" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="288.4" y="167.74" width="31.2" height="52" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="294.64" y="175.02" width="6.24" height="6.24" fill="var(--s1)"/>
+    <rect x="307.12" y="175.02" width="6.24" height="6.24" fill="var(--s1)"/>
+    <rect x="294.64" y="187.5" width="6.24" height="6.24" fill="var(--s1)"/>
+    <rect x="307.12" y="187.5" width="6.24" height="6.24" fill="var(--s1)"/>
+    <rect x="294.64" y="199.98" width="6.24" height="6.24" fill="var(--s1)"/>
+    <rect x="307.12" y="199.98" width="6.24" height="6.24" fill="var(--s1)"/>
   </g>
 </svg>

@@ -11,6 +11,7 @@ import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronRight, ChevronUp, Loader2 } from 'lucide-react'
+import { holdInPlace } from '@/lib/scrollAnchor'
 import { fetchWikiFile } from '@/lib/github'
 import { extractWikiLinksFromText } from '@/lib/wikiExtract'
 import { fromSlug, examIdFromFile, examDisplayName, renamedSyllabusPage, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
@@ -97,7 +98,11 @@ function FootRow({
     <div className="border-t border-border" data-foot-row={label}>
       <button
         type="button"
-        onClick={onToggle}
+        onClick={e => {
+          // Opening it closes the row open above: this one stays under the finger.
+          holdInPlace(e.currentTarget)
+          onToggle()
+        }}
         aria-expanded={open}
         className="flex min-h-14 w-full items-center gap-3.5 text-left text-[17px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
@@ -555,7 +560,13 @@ function WikiExamPage() {
                   objective={objective}
                   figures={figures?.[i] ?? null}
                   open={openIndex === i}
-                  onToggle={() => toggleObjective(i)}
+                  onToggle={e => {
+                    // Opening a card closes the one open above it; the card
+                    // tapped stays where it was rather than sliding up past
+                    // the top of the screen.
+                    holdInPlace(e.currentTarget.closest('[data-objective]'))
+                    toggleObjective(i)
+                  }}
                   pillState={pillState}
                   from={wikiExamId}
                   onOpenPill={onOpenPill}

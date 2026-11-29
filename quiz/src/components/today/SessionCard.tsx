@@ -2,7 +2,7 @@
 // length, a bar cut into the steps, up to three steps that unfold their
 // concepts in place, and Start, the screen's one filled button. Once
 // everything has been tried it is the Done state: the bar full, the steps as
-// Fixed / Learned / Reviewed, and what to do next.
+// Fixed / Learned / Reviewed, and "Fix the N you missed" when something was.
 //
 // The data is `SessionView` (`lib/todaySession.ts`); nothing here decides what
 // is in a session.
@@ -12,12 +12,13 @@
 // Done state; a row opens the reading's page and carries a tick of its own.
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BookOpen, ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/buttonVariants'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import {
-  KEEP_GOING_LENGTH,
   SESSION_STEP_LABEL,
   type SessionStep,
   type SessionStepKind,
@@ -25,6 +26,7 @@ import {
 } from '@/lib/todaySession'
 import { sectionsLine, type ReadRow } from '@/lib/readingRoutes'
 import { cn } from '@/lib/utils'
+import { PaceMyPlanRow } from './TodayTiles'
 
 const STEP_ICON: Record<SessionStepKind, LucideIcon> = {
   fix: RotateCcw,
@@ -48,7 +50,6 @@ export interface SessionCardProps {
   /** Questions missed today and not yet fixed: the Done state's filled button. */
   missedToday: number
   onFixMissed: () => void
-  onKeepGoing: () => void
   /** List every step's concepts open under it (the desktop layout). */
   expanded?: boolean
   /**
@@ -58,6 +59,11 @@ export interface SessionCardProps {
   otherDay?: { title: string; onToday: () => void }
   /** The readings for the day's new concepts; no Read step without rows. */
   reading?: SessionReading
+  /**
+   * A free plan's one upsell, "Pace my plan to Jan 14", drawn under the bar
+   * it would pace (R15). Absent with Pro and on another day's plan.
+   */
+  pace?: { to: string; dateLabel: string | null }
   className?: string
 }
 
@@ -71,7 +77,7 @@ export interface SessionReading {
 
 export function SessionCard({
   view, onLength, onStart, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, onKeepGoing, expanded = false, otherDay, reading, className,
+  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
@@ -108,12 +114,20 @@ export function SessionCard({
         {view.steps.map(step => (
           <span key={step.kind} className="overflow-hidden rounded bg-border" style={{ flex: `${step.count} 1 0` }}>
             <span
-              className="block h-full rounded bg-foreground transition-[width] duration-300"
+              className="block h-full rounded bg-tint transition-[width] duration-300"
               style={{ width: `${(step.attempted / step.count) * 100}%` }}
             />
           </span>
         ))}
       </div>
+
+      {pace && !otherDay && (
+        <PaceMyPlanRow
+          to={pace.to}
+          dateLabel={pace.dateLabel}
+          className={cn('-mt-1 h-11 rounded-xl px-3.5 text-sm transition-opacity lg:-mt-2', dim && 'opacity-30')}
+        />
+      )}
 
       <div className="flex flex-col">
         {reading && reading.rows.length > 0 && (
@@ -143,21 +157,17 @@ export function SessionCard({
       {otherDay ? (
         <BackToToday onToday={otherDay.onToday} className={cn('transition-opacity', dim && 'opacity-30')} />
       ) : view.finished ? (
-        <div className={cn('flex flex-col gap-3 transition-opacity', dim && 'opacity-30')}>
-          {missedToday > 0 && (
-            <Button size="main" className="w-full" data-sound="begin" onClick={onFixMissed} disabled={launching}>
-              {missedToday === 1 ? 'Fix the 1 you missed' : `Fix the ${missedToday} you missed`}
-            </Button>
-          )}
+        missedToday > 0 ? (
           <Button
-            variant={missedToday > 0 ? 'edge' : 'default'}
-            size={missedToday > 0 ? 'lg' : 'main'}
-            className={cn('w-full', missedToday > 0 && 'h-[52px] text-base')}
-            onClick={onKeepGoing}
+            size="main"
+            className={cn('w-full transition-opacity', dim && 'opacity-30')}
+            data-sound="begin"
+            onClick={onFixMissed}
+            disabled={launching}
           >
-            Keep going · {KEEP_GOING_LENGTH} min
+            {missedToday === 1 ? 'Fix the 1 you missed' : `Fix the ${missedToday} you missed`}
           </Button>
-        </div>
+        ) : null
       ) : (
         <Button
           size="main"
@@ -183,8 +193,14 @@ function BackToToday({ onToday, className }: { onToday: () => void; className?: 
   )
 }
 
-/** A day with no list to show: its date, one sentence about it, and the way back to today. */
-export function DayNoteCard({ title, note, onToday, className }: { title: string; note: string; onToday: () => void; className?: string }) {
+/**
+ * A day with no list to show: its date, one sentence about it, and the way back
+ * to today. A day ahead for a reader without Pro also offers Pro, whose plan is
+ * what fills a day before it comes (`upgradeTo`).
+ */
+export function DayNoteCard({
+  title, note, onToday, upgradeTo, className,
+}: { title: string; note: string; onToday: () => void; upgradeTo?: string; className?: string }) {
   return (
     <section
       aria-label={title}
@@ -193,6 +209,11 @@ export function DayNoteCard({ title, note, onToday, className }: { title: string
     >
       <h1 className="flex min-h-9 items-center text-xl font-bold lg:min-h-10 lg:text-[26px]">{title}</h1>
       <p className="text-[17px] leading-normal">{note}</p>
+      {upgradeTo && (
+        <Link to={upgradeTo} data-testid="today-plan-ahead" className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
+          Get Pro to Plan Ahead
+        </Link>
+      )}
       <BackToToday onToday={onToday} />
     </section>
   )

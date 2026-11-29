@@ -5,7 +5,7 @@ import { test, expect } from './test'
 // that path signed out: the pre-quiz list names the quiz's New concepts and
 // opens one in the concept popup, a right answer levels them up, and the
 // results screen's ceremony plays the collect animation for them — two
-// concepts, so both cards pop into one grid — then recaps the collection.
+// concepts, so both cards trace in one grid — and Continue closes it.
 //
 // p-004 links Independent Events and Probability Addition Rule; its answer is A.
 test.describe('flashcard collection', () => {
@@ -36,10 +36,13 @@ test.describe('flashcard collection', () => {
     await page.getByRole('button', { name: /Finish Quiz/i }).click()
 
     await expect(page).toHaveURL(/\/review/)
-    // Both cards land in the grid collected, then the summary recaps them.
+    // Both cards trace in and land collected; the title then names the run and
+    // Continue appears under the cards (there is no second list: the results
+    // page behind lists every level-up).
     const ceremony = page.getByRole('dialog', { name: 'Concepts levelled up' })
-    await expect(ceremony.getByText('Card collected')).toHaveCount(2)
-    await expect(ceremony.getByText('2 Concepts Levelled Up')).toBeVisible()
-    await expect(ceremony.getByTitle('Flashcard collected')).toHaveCount(2)
+    await expect(ceremony.getByRole('img', { name: /: Collected$/ })).toHaveCount(2)
+    await expect(ceremony.getByRole('heading', { name: '2 concepts levelled up' })).toBeVisible()
+    await ceremony.getByRole('button', { name: 'Continue' }).click()
+    await expect(ceremony).toHaveCount(0)
   })
 })

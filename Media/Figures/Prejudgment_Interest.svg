@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>$250,000 of damages owed from the accident as a block, with a red wedge of interest growing on top of it to $68,750 by judgment five and a half years later</title>
+  <title>The $250,000 of damages PJI runs on as an outline bar at the 2020 accident, carried 5.5 years to the 2025 judgment, where $68,750 of interest at 5% stands on it solid</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,33 +42,28 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="42" y1="350" x2="334" y2="350" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="42" y1="350" x2="42" y2="80" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="42" y1="350" x2="42" y2="354" class="tick"/>
-    <text x="42" y="366" text-anchor="middle" class="sm dim">0</text>
-    <line x1="87.48" y1="350" x2="87.48" y2="354" class="tick"/>
-    <text x="87.48" y="366" text-anchor="middle" class="sm dim">1</text>
-    <line x1="132.97" y1="350" x2="132.97" y2="354" class="tick"/>
-    <text x="132.97" y="366" text-anchor="middle" class="sm dim">2</text>
-    <line x1="178.45" y1="350" x2="178.45" y2="354" class="tick"/>
-    <text x="178.45" y="366" text-anchor="middle" class="sm dim">3</text>
-    <line x1="223.94" y1="350" x2="223.94" y2="354" class="tick"/>
-    <text x="223.94" y="366" text-anchor="middle" class="sm dim">4</text>
-    <line x1="292.16" y1="350" x2="292.16" y2="354" class="tick"/>
-    <text x="292.16" y="366" text-anchor="middle" class="sm dim">5.5</text>
-    <text x="324" y="382" text-anchor="end" class="sm dim">years</text>
-    <polygon points="42,350 42,169.44 292.16,169.44 292.16,350" fill="#3b82f6" fill-opacity="0.30" stroke="#3b82f6" stroke-width="1.3"/>
-    <polygon points="42,169.44 292.16,119.79 292.16,169.44" fill="#e11d48" fill-opacity="0.55" stroke="#e11d48" stroke-width="1.3"/>
-    <text x="167.08" y="259.72" text-anchor="middle" class="bold">$250,000</text>
-    <text x="242.13" y="153.58" text-anchor="middle" class="bold">$68,750</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="78" y1="336" x2="282" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="86" y1="336" x2="86" y2="342" stroke="var(--s1)" stroke-width="2"/>
+    <text x="86.00" y="358.00" text-anchor="middle" style="font-size:14.4px">2020</text>
+    <line x1="274" y1="336" x2="274" y2="342" stroke="var(--s1)" stroke-width="2"/>
+    <text x="274.00" y="358.00" text-anchor="middle" style="font-size:14.4px">2025</text>
+    <rect x="44" y="136" width="84" height="200" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="232" y="136" width="84" height="200" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="232" y="81" width="84" height="55" fill="var(--s1)"/>
+    <text x="86.00" y="242.00" text-anchor="middle" class="bold" style="font-size:13.2px">$250,000</text>
+    <text x="274.00" y="242.00" text-anchor="middle" class="bold" style="font-size:13.2px">$250,000</text>
+    <text x="274.00" y="71.00" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">+$68,750</tspan></text>
+    <line x1="132.00" y1="236.00" x2="228.00" y2="236.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="180.00" y="222.00" text-anchor="middle" class="bold" style="font-size:14.4px">5.5 yrs</text>
+    <text x="180.00" y="260.00" text-anchor="middle" class="bold" style="font-size:14.4px">at 5%</text>
   </g>
 </svg>

@@ -15,6 +15,7 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { ChoiceRow, SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 const FIELD = 'h-12 w-full rounded-[14px] border-[1.5px] border-border bg-ground px-3.5 text-base text-foreground focus-visible:border-foreground focus-visible:outline-none disabled:opacity-50'
 const PICK_ROW = 'flex min-h-[56px] w-full items-center gap-3.5 rounded-[18px] px-[18px] py-2.5 text-left text-[17px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
@@ -187,6 +188,7 @@ export function AiAssistantsSheet({ onClose }: { onClose: () => void }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url)
+      playSound('tick') // copied: marked done, in pencil
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch {

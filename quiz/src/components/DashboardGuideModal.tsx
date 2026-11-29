@@ -19,7 +19,6 @@ import { ReadinessProjectionSlide } from '@/components/HeatmapInfoPanel'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import type { StudyPlan } from '@/lib/studyPlan'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
-import { useSoundOnToggle } from '@/hooks/useSoundEffects'
 
 // The single place the Dashboard explains itself. The per-card info buttons
 // that used to open their own panels are gone — everything instructional now
@@ -45,8 +44,6 @@ interface GuideSlide {
 }
 
 export function DashboardGuideModal({ open, onClose, syllabus, masteryRecords, examDate, plan }: Props) {
-  // Paper: the panel sliding in.
-  useSoundOnToggle(open, 'open', 'close')
   const [slide, setSlide] = useState(0)
   const [touchStart, setTouchStart] = useState(0)
 

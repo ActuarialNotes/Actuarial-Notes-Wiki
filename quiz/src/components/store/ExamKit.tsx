@@ -387,7 +387,6 @@ function StepBody({
           <button
             type="button"
             onClick={() => onOpen(registration)}
-            data-sound="open"
             data-testid={`store-item-${registration.id}`}
             className="inline-flex h-11 items-center gap-1 rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
@@ -515,7 +514,6 @@ function KitOption({
       <button
         type="button"
         onClick={onOpen}
-        data-sound="open"
         data-testid={`store-item-${item.id}`}
         className="flex min-w-0 flex-1 items-center gap-3 rounded-lg py-2.5 pr-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >

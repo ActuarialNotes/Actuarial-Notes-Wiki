@@ -102,19 +102,21 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
 
 
 ### Inside `quiz/src/`
-- `pages/` — route-level views (Quiz, Review, Dashboard, `Landing.tsx` — Practice's home, `/` —
-  `PastPapers.tsx` — `/papers` — `Flashcards.tsx` — one card at a time under Practice, its deck
-  in `components/flashcards/DeckPopup.tsx` — `Search.tsx` — the one search — `You.tsx`, `League.tsx` and Settings — the profile, the league and Settings, `/you`, `/you/league`, `/settings`, lazy —
+- `pages/` — route-level views (Quiz, Review, Dashboard, `PracticeHome.tsx` — Practice's home, `/`:
+  Quiz and Flashcards as cards — `Landing.tsx` — the Quiz screen, `/practice/quiz` —
+  `PastPapers.tsx` — `/papers` — `Flashcards.tsx` — one card at a time under Practice, the exam
+  in focus's deck or all of it, its deck in `components/flashcards/DeckPopup.tsx` and adding in
+  `components/flashcards/AddCardsSheet.tsx` — `Search.tsx` — the one search — `You.tsx`, `League.tsx` and Settings — the profile, the league and Settings, `/you`, `/you/league`, `/settings`, lazy —
   `Store.tsx` — the Store, `/store`, lazy — `WorkflowBuilder.tsx` — Workflows: the library
   at `/workflows` and a board at `/workflows/:id`, lazy — `GemShop.tsx` — the gem cosmetics, `/store/gems` —
-  Upgrade, `Apply.tsx` — Apply's home, `/apply`, lazy: Projects, Tools and Workflows as three
+  Upgrade, `Apply.tsx` — Apply's home, `/apply`, lazy: Tools and Workflows as
   cards — wiki/*, `Battle.tsx` — Quiz Battle, `/battle`, lazy — `Craft.tsx` — Concept Craft,
   `/craft` (one board; `/craft/:topicId` adds that pack and redirects), lazy — `Project/` — the Projects tab and the PCPA project simulator, `DataSources/` — Data Sources, `/data-sources`: the catalogue of values, tables and documents, a publisher's page (the catalogue narrowed to it) and a table's page —
   and `Research/`, which is
   flag-gated)
 - `components/` — shared UI; `components/wiki/` (wiki UI), `components/ui/` (shadcn-style primitives),
   `components/workflow/` (Workflows' board, + menu and panels),
-  `components/collect/` (the 3D card the level-up ceremony spins), `components/battle/` (Quiz
+  `components/battle/` (Quiz
   Battle's screens — `deck/` the Deck, its one look, and the few shared pieces beside it
   (`OnlineBattle.tsx` the online sessions, `BattleActionBar.tsx`'s round result and reactions,
   `BattleResults.tsx`'s review row); their styles and Tailwind utilities are `battle.css`, in the
@@ -131,8 +133,10 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   a drawn stroke, and the white-tick-on-green-disc it replaces is only invisible against one
   surface. See `docs/style-guide.md` §10.1.
   `components/ui/ink.ts` (with `ui/buttonVariants.ts`) is **Ink**, the one control style:
-  nothing filled at rest, what is chosen goes solid in the *pick* (`bg-pick` — black/white,
-  or the exam's colour inside `examAccentStyle`), dropdowns a bold label and a chevron, the
+  nothing filled at rest, what is chosen goes solid in the *pick* (`bg-pick`, black/white
+  everywhere: no button wears the exam's colour; only today's study plan does — the outline
+  of a level square in the plan, the plan's share of the syllabus bar, the session's bar, the
+  days studied — through `tint`, set by `examAccentStyle`), dropdowns a bold label and a chevron, the
   committing action the inverted solid. Reach for its helpers before styling a trigger, menu
   row, chip or header tool by hand. See `docs/style-guide.md` §7.0.
   `components/ConceptActionMenu.tsx` is **the** concept action menu — quiz, study guide, deck,
@@ -163,8 +167,8 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   See `docs/style-guide.md` §7.2a.
   `components/ConceptTile.tsx` is **the** concept tile — a concept as a small static card, its
   foil edge its level (`lib/flashcardFoil.ts`), a padlock while uncollected, the green wash and
-  tick when picked. The add-flashcards picker, Quiz Battle's draw and Concept Craft's deck
-  all draw it (levels read through `latestMasteryStates` in `lib/mastery.ts` — for the latter
+  tick when picked. Quiz Battle's draw and Concept Craft's deck
+  draw it (levels read through `latestMasteryStates` in `lib/mastery.ts` — for the latter
   two via `hooks/useConceptLevels.ts`), so one concept is the same card in each. The craft deck
   passes `showLock={false}`: every card in hand can be played.
 - `lib/` — core logic, mostly pure/testable modules (this is where the interesting algorithms live)
@@ -227,13 +231,16 @@ before touching that area**:
   implemented in `quiz/src/lib/studyPlan.ts`. The *order* concepts are introduced in lives
   next door in `lib/studyPlanOrder.ts` — syllabus order, or heaviest topic first when the
   strategy is *Heaviest topics first*. Never alphabetical: on a fresh account every concept is
-  New, so that tiebreak *is* the plan.
+  New, so that tiebreak *is* the plan. Today's **Edit plan** opens *Your plan*
+  (`components/today/PlanSheet.tsx`): the setup's steps as rows, **Refresh plan**, and **Study
+  vacation**: weekdays and dates the plan books nothing on (`lib/studyVacation.ts`, read by
+  `generateStudyPlan`), with *Why plan days off* (`RestAdvice.tsx`) on rest and recall.
 - `docs/flashcard-collection.md` — collecting a card: a concept's card is collected the first
   time it reaches **Level 1** (its first correct answer) — no check, no modal, no lock.
   `collectLevelledConcepts` in `stores/quizStore.ts` collects and decks it and marks the
   transition `collected`, which is what makes `ConceptLevelUpCeremony` play the collect
-  animation on /review — one card on its own, or several popping into one grid before a
-  summary of them all; the pace is `lib/levelUpCeremony.ts`. The ceremony plays only for a
+  animation on /review — each concept an outlined card whose edge is traced, one on its own
+  or several in one grid, then Continue; the pace is `lib/levelUpCeremony.ts`. The ceremony plays only for a
   card collected for the first time or a concept reaching Level 3 (`ceremonyMoves` in
   `lib/sessionResults.ts`); every move up is a row under the results' **Levelled up**. Before a quiz, `components/PreQuizConcepts.tsx` lists the quiz's New
   concepts, each opening in the concept popup.
@@ -344,17 +351,22 @@ before touching that area**:
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
   (snapshot-on-join / delete-on-leave, RPC-only board reads).
-- `docs/sound-design.md` — the **sound-effects system**: the rules the cue
-  catalogue follows (quiet interface feedback, paper-as-noise, melodic success,
-  silent mistakes, one key — every note from C major's pentatonic — and nothing
-  playing the same twice, a click is a mouse button with no tone in it, chimes
-  are round and short — marimba-like `strike()` notes, nothing sustained above
-  1 kHz, dead inside a second), what keeps the synth from sounding synthesized
-  (rounded attacks, pink noise, per-play drift, a small room that darkens as it
-  rings), the delegated `data-sound` listener that
-  gives every control a press cue, how to wire a new interaction, and Quiz
-  Battle's own cues and music (the soundtrack keeps the same key and the same
-  1 kHz ceiling, so a cue can't clash with it). Read before adding or changing a
+- `docs/sound-design.md` — the **sound-effects system**, **the desk** (chosen 2026-11-29): every
+  cue is an object on the desk the app already draws — a wooden key for a click, a rubber stamp
+  for a committing press, a pencil tick for a ticked row and before a right answer's one wooden
+  note, a brass latch for a switch, paper for anything that moves, glass beads for gems and a
+  brass desk bell when a session ends (the only metal, and the only bright cues). The rules:
+  quiet dry interface, silent mistakes, one key (every note and thud from C major's pentatonic),
+  nothing playing the same twice, no ambience, and every thud paired with something a phone
+  speaker still plays. The loudness order is tested as an ear hears it (A-weighted, over a tenth
+  of a second). Also what keeps the synth from sounding synthesized (rounded attacks, pink
+  noise, per-play drift, a small room that darkens as it rings), the delegated `data-sound`
+  listener that gives every control a press cue, **windows, menus and folds** (one observer,
+  `components/OverlaySound.tsx` over `lib/overlaySound.ts`, hears every popup, sheet, menu and
+  the reader arrive and leave — `open` / `close` / `dismiss`, `lift` / `lay` — so no surface wires
+  its own; a disclosure's `aria-expanded` folds and unfolds; a page move is `navigate`, `back` or
+  `slide` by its shape), what stays silent by design, how to wire a new interaction, and Quiz
+  Battle's own cues and music (unchanged by the desk). Read before adding or changing a
   sound.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
   spreadsheet (the CAS exams at Pearson VUE, and the SOA's ALTAM and ASTAM with Excel at
@@ -495,9 +507,11 @@ before touching that area**:
   new tab, a search result, a shared link) no longer redirects into the exam page and ends the
   same way: back to where the reader came from, the level button, more, the article, **Next in
   <objective>** and the fixed **Practice**. **Phase I, Apply, is built** (§7c and §8): **Apply's home** is
-  `pages/Apply.tsx` at `/apply` (lazy), three outlined cards in this order, each heading tapped
-  into: **Projects** (the attempts in progress, or how many briefs there are, and the attempt
-  worked on last with its four-step bar), **Tools** (how many the exam in focus covers, or the
+  `pages/Apply.tsx` at `/apply` (lazy), outlined cards in this order, each heading tapped
+  into: **Projects** (the exam in focus's briefs and the attempt in progress; for an exam with no
+  project yet, a card marked *Coming soon* whose popup previews the projects being built, with
+  Upgrade to Pro — `components/practice/ProjectPreview.tsx`, `lib/projectPreview.ts`, roadmap
+  X13; Projects moved to Practice with X12 and back the same day), **Tools** (how many the exam in focus covers, or the
   whole catalogue's count when it covers none, and the reader's recent tools as pills with the
   level square of each tool's concept) and **Workflows** (how many are saved and the latest;
   only for accounts that can use Workflows). What each card says is `lib/apply.ts`; a card never
@@ -533,12 +547,25 @@ before touching that area**:
   asked to sign in for the rest. It replaced the level badge's popup, the old sidebar's theme and
   sound buttons and its account menu; the ways in are the profile button on a phone and the foot
   of the rail on a wide screen. Below `lg` the three screens have no place bar and no top row but
-  their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again): Practice's home,
-  the setup popup, Past papers, Flashcards as a row and the one search; see `quizBuilder.ts`,
-  `pastExams.ts` and `oneSearch.ts` below. Flashcards (`pages/Flashcards.tsx`) is one card at a
-  time with Previous, **Practice** and Next at the foot; the deck (the grid, reorder, remove)
-  is the **Deck** popup, adding is **+**, and shuffle, the back's content and focus mode are in
-  **More**. `/papers`, `/flashcards` and `/search` are sheets over Practice (`deskPlace`), each
+  their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again), and reworked by roadmap X12 (2026-11-29):
+  **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus, the question search
+  and two cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
+  (the bank's count and the last quiz on it) and **Flashcards** (the exam in focus's cards as level
+  squares and *Continue at*). The Quiz card opens the **Quiz screen** (`pages/Landing.tsx`,
+  `/practice/quiz`, `QUIZ_SCREEN` in `lib/practiceHome.ts`): the setup popup, Practice Exam and
+  Past papers. An old address of the home that asked the builder for something (`/?topic=…`,
+  an autostart, `?concept=`) opens the Quiz screen with the same query (`quizScreenRedirect`).
+  See `quizBuilder.ts`, `pastExams.ts` and `oneSearch.ts` below. Flashcards
+  (`pages/Flashcards.tsx`) is one card at a time with Previous, **Focus** (focus mode) and Next at the
+  foot, and **the deck follows the exam in focus** (`lib/flashcardScope.ts`): a card belongs to
+  every exam whose syllabus names its concept, a switch shows that exam's cards or all of them,
+  and the reader sees only the exams they have added — a card on none of them is under **Not on
+  your exams**, naming its exam. The **Deck** popup groups the cards under the exam's learning
+  objectives (or the reader's exams), its level square after the name, and **Edit** for removing
+  and reordering; adding is **+**, the **Add cards** sheet (`components/flashcards/AddCardsSheet.tsx`):
+  one search drawn like the deck, with today's session, the levelled-up concepts not in the deck
+  and the exam's objectives before anything is typed. Practice, shuffle and the back's content
+  are in **More**. `/practice/quiz`, `/papers`, `/flashcards` and `/search` are sheets over Practice (`/project` is a sheet over Apply) (`deskPlace`), each
   with a back arrow to it (`components/practice/PracticeHeader.tsx`) and no phone navigation
   button of its own. **Phase E, the exam switcher, is built** (§6 and §8): one
   exam in focus, the sheet, Add an exam and the date question, read by Today, the exam page,
@@ -839,10 +866,11 @@ before touching that area**:
   led to it — commentary sections and a page written without reading its (scanned)
   paper. Read before writing or editing a resource page.
 - `docs/resource-page-v2.md` — **how a resource page is drawn**, the Reference Card: the cover,
-  title and authors, *Read PDF* / *Get a copy* as the one filled button (Fact Check is a row of
-  More, on the page as in the reader), the facts as one
-  grouped list with a row per exam on the syllabus (`components/wiki/ResourceReferenceCard.tsx`,
-  `resourceFacts`), then the lead and the document's divisions gathered under **Contents** —
+  title and authors, the facts as one strip of label-over-value pairs, then **On the syllabus**, a
+  row per exam (`components/wiki/ResourceReferenceCard.tsx`, `resourceFacts`); *Read PDF* / *Get a
+  copy* is the one filled button, at the **foot** where a concept has Practice (the reader's foot
+  in `ConceptPopup`, reported up by `ConceptPagePanel`'s `onResourceMeta`; a sticky foot on
+  `/wiki/resource/…`, which has no place bar); Fact Check is a row of More, then the lead and the document's divisions gathered under **Contents** —
   folded into one `<details>` per chapter past 12 rows, with front and back matter named on a
   list (Preface, Index, References…) put on one "Also included" line (`lib/resourceContents.ts`,
   a rehype plugin on the one article, so anchors and highlights still land — they open a folded
@@ -1039,7 +1067,10 @@ Other important `lib/` modules:
   browser's Back) while any other URL starts a new quiz. `components/QuizResumeButton.tsx`,
   mounted once in `App`, is the **Return to quiz** pill on every other page — position,
   timer when timed — which opens a choice of **Return** or **Leave** (`leaveQuiz`, the same
-  discard the quiz page's Quit does). The quiz screen has no navigation of its own, so its
+  discard the quiz page's Quit does). **A reload keeps it too**: the session is written to
+  localStorage as it changes (`savedSession` / `restoreSession`, the questions under their own key
+  so an answer rewrites only the small record) and read back when the store is created, so a
+  refresh lands on the same question with its answers, unconfirmed answer and clock. The quiz screen has no navigation of its own, so its
   leave dialog's **Come back later** is the way out that keeps the quiz open for the pill. It is still chrome in a page move (`paper-resume`) and
   rides above `--action-bar-height` / `--concept-split-height`, in the **resume dock**
   (`components/ResumeDock.tsx`) it shares with Quiz Battle's **Return to lobby** pill — a
@@ -1071,20 +1102,20 @@ Other important `lib/` modules:
   on screen are marked. On by default for a quiz, off for a practice exam — the setup sheet's
   *Tap concepts to read them*, per mode, riding the URL as `links=1`/`links=0`. The quiz's **Question info**
   panel's concept rows open the same popup. Pure and tested.
-- `quizBuilder.ts` — the **quiz builder** (Practice's home, `pages/Landing.tsx`) as data: the
+- `quizBuilder.ts` — the **quiz builder** (the Quiz screen, `pages/Landing.tsx`) as data: the
   exams it offers and their track headings (`QUIZ_EXAMS`, `quizTrackGroups`), an exam's
   concepts in syllabus order and grouped by objective, today's plan's pool
   (`todaysPlanSelection`), the pool each source covers (`builderPool`), the draw's size and
   signature, and the `/quiz` address every launch writes (`quizLaunchUrl` — each kind keeps
   its key order, since a quiz resumes by its address). The page holds only the state that
   joins it to what it draws: `components/practice/` (and the Games row, `components/landing/`).
-  **Practice's home** (`docs/redesign-spec.md` §7a, built as Phase G) opens on the exam in focus
+  **The Quiz screen** (`docs/redesign-spec.md` §7a, built as Phase G; its own screen since X12) opens on the exam in focus
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in
   focus; the exam at the top is the exam switcher, and the old exam list is gone): a search row that finds questions over the page (`PracticeSearch`); `QuizCard`, the reader's quiz as an
   outline (the count between a minus and a plus, typed when pressed, the time it should take, four
   pills that each say a setting's current value — `settingPills` — and Start, the page's one filled
-  button); then rows for **Practice Exam**, **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
-  **Sample questions**, a popup, for an exam with no released sittings) and **Flashcards**. A pill
+  button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
+  **Sample questions**, a popup, for an exam with no released sittings). A pill
   opens `StartPopup` (`SetupSheet.tsx`, a black popup) at its section: topics as checkboxes with
   their question counts (`topicQuestionCounts`, `toggleTopic`; a chevron unfolds a topic's
   concepts), difficulty as three buttons with counts, three switches, and its own Start. Today's
@@ -1257,9 +1288,22 @@ Other important `lib/` modules:
   has been read, and one that's no longer published is absent. `syllabusVintages.test.ts`
   holds the table to the vault. Rides the URL as `?vintage=…&changes=dropped`.
   Pure and tested.
-- `amazonPrice.ts` — the **Amazon price** on a resource card's *Get a copy* menu
-  (`components/wiki/GetCopyMenu.tsx`, whose rows — WorldCat, The Actuarial Bookstore (only for a book it stocks), Amazon — each
-  lead with the place's own logo from `quiz/public/copy-sources/`). The price comes from
+- `copyPlaces.ts` / `bookOffers.ts` / `amazonPrice.ts` — the *Get a copy* menu
+  (`components/wiki/GetCopyMenu.tsx`, also the Store's "Where to get it"). `copyPlaces.ts` is the
+  places, grouped Borrow free (WorldCat), Buy new (The Actuarial Bookstore, only for a book it stocks,
+  with its prices and availability transcribed with the day read; Amazon), Ebook and preview (Google
+  Books) and Used and compare prices (AbeBooks, BookFinder), every one a search on the ISBN, each led by
+  the place's own logo from `quiz/public/copy-sources/`. It opens the redesign's `Popup` (outlined
+  `ListPanel`s, no fills). Its country row (`COUNTRY_CODES`: every ISO 3166-1 country and territory
+  plus Kosovo, named by `Intl.DisplayNames` in English and the reader's language; `NATIONAL_STORES` the
+  ones with their own Amazon or AbeBooks site, the rest sent to the .com sites in USD;
+  `hooks/useCopyCountry.ts`: guessed from the time zone, never a location request, changed from a
+  searchable list, kept in localStorage and on the account as `user_metadata.copy_country`, which wins
+  on sign-in) swaps in the national sites and
+  prints a foreign currency as such (US$ / CA$). `bookOffers.ts` reads `quiz/api/book-offers.js`
+  (Google Books, server-side: the ebook's price in that country and how much can be previewed, only for
+  the volume carrying the ISBN). A row with no known price shows none. `amazonPrice.ts` is the **Amazon
+  price** on the amazon.com row. The price comes from
   `quiz/api/amazon-price.js`, which asks Amazon's **Creators API** with an Associates account's
   credentials (Vercel env: `AMAZON_CREATORS_CREDENTIAL_ID` / `_SECRET` / `_VERSION`,
   `AMAZON_PARTNER_TAG`); with none set it answers `price: null` and the row is the plain ISBN
@@ -1273,7 +1317,7 @@ Other important `lib/` modules:
   comparison), and the reader's ticks (`hooks/useStoreKit.ts`, localStorage). Drawn by
   `components/store/ExamKit.tsx`; pure and tested.
 - `apply.ts` / `attemptOverview.ts` / `toolCatalogue.ts` — **Apply** (`docs/redesign-spec.md`
-  §7c). `apply.ts` is what the home's three cards say: the attempts still open
+  §7c). `apply.ts` is what the home's cards say: the attempts still open
   (`openAttempts`), each card's count (`projectsCount`, `toolsCount`, `workflowsCount`), the
   recent tools still in the catalogue (`recentTools`) and which of the Tools screen's tabs a
   `?tab=` opens (`resolveToolsTab`). `attemptOverview.ts` is an attempt's overview: the four
@@ -1444,8 +1488,9 @@ Other important `lib/` modules:
   navigation goes through it** without opting in: `components/PaperRouter.tsx` is
   `BrowserRouter` with the history listener wrapped, so links, `navigate()` and the browser's
   Back all animate; a `REPLACE` (a redirect) and a query/hash-only change don't. One curve
-  and one pace for every move (`--paper-ease`, which decelerates *evenly* — a steeper curve
-  crawls its second half and reads as freezing, then snapping in), every move ends with the
+  and one pace for every move (`--paper-ease`, the **smear cut** of `lib/motion.ts`: eased off
+  its place, the middle of the journey skipped in one frame, eased into the new one — the
+  same curve every list, pill, sheet, count and transition in the app runs on), every move ends with the
   arriving sheet exactly where the page lies, and **everything on a page travels with its
   page**: nothing but the chrome (`paper-rail`, `paper-bar`) is given a
   `view-transition-name`, because an object lifted out flies against its sliding sheet —
@@ -1657,8 +1702,8 @@ Other important `lib/` modules:
   had **at least one correct answer** (an all-wrong quiz no longer banks the day). Each
   record `settleStreak`s a day-keyed celebration marker (grown or not) and fires
   `STREAK_CELEBRATION_EVENT`; `components/StreakCompleteOverlay.tsx` reads that on /review
-  to play a flame animation when today's streak grew, then resolves so the
-  `QuestCompleteOverlay` follows (sequenced by `PostQuizCelebrations` in `pages/Review.tsx`).
+  to show the new count and the week when today's streak grew, then resolves so
+  `RewardsOverlay` follows (sequenced by `AfterQuizPopups` in `pages/Review.tsx`; style guide §13.6).
   Also surfaced via `hooks/useStreak.ts` + `components/StreakBadge.tsx` on the
   Dashboard. Gated by `STREAK_ENABLED`.
 - `xp.ts` / `xpStore.ts` — daily goal + XP engine (roadmap P1.2). `xp.ts` is the
@@ -1681,7 +1726,9 @@ Other important `lib/` modules:
   `recordXp`) — rewards are claimed by the user, never auto-paid. Surfaced via
   `hooks/useQuests.ts`, the profile's Today card (`pages/You.tsx`: a row per quest with its
   progress, Collect on a finished one, and `QuestSheet` for what it counts and pays) and
-  `components/QuestCompleteOverlay.tsx` (post-quiz collect prompt on /review).
+  `components/RewardsOverlay.tsx` (on /review: the quests a quiz cleared, Today's Study Plan
+  bonus — `lib/planBonus.ts`, shared with `hooks/useDailyPlanBonus.ts` — and the quiz's gems,
+  collected with one button).
   Gated by `QUESTS_ENABLED`.
 - `leagues.ts` / `leagueStore.ts` — weekly XP leagues (roadmap P4.1), the opt-in social
   layer. Leagues are **per-exam** (keyed by the exam_progress key: `P`/`FM`/`MAS-I`).
@@ -1765,7 +1812,9 @@ Other important `lib/` modules:
   tested in `soundEngine.test.ts`) and the enabled/volume store; `soundInteractions.ts` is the pure
   press-cue decision table used by `components/SoundEffects.tsx`, the one
   delegated listener (mounted in `App`) that sounds every button in the app.
-  Override per element with `data-sound="<cue>"` / `data-sound="none"`. Nothing
+  Override per element with `data-sound="<cue>"` / `data-sound="none"`. Overlays sound
+  themselves through `components/OverlaySound.tsx` (`data-overlay-sound="sheet" | "menu" |
+  "none"`, `Popup`'s `sound` prop): don't add `useSoundOnMount('open')` to a new popup. Nothing
   plays for a wrong answer — that's deliberate and pinned by a test. See
   `docs/sound-design.md`.
 - `components/FloatingSearchBar.tsx` — the **floating search bar**, as parts: the sticky
@@ -2181,10 +2230,19 @@ compile — don't "clean up" the flagged code as dead.
   `verify_record.py` is the only supported way to write a finding, resolution or status —
   it dedupes findings by fingerprint and refuses to mark anything `verified` without a
   cited source. Stdlib only, no PyYAML. Tests: `python3 -m unittest discover -s scripts`.
-- `generate_concept_figures.py` (+ `figure_kit.py`, `figure_registry.py`,
-  `figures_exam_{p,fm,mas_i,mas_ii,5,6c}.py`) draws the per-concept SVGs in `Media/Figures/`
-  and inserts their embeds. The figures are **generated** — edit the builder, not the SVG.
-  See `docs/concept-figures.md`.
+- `generate_concept_figures.py` (+ `figure_kit.py`, `figure_registry.py` and the builders in
+  `scripts/figures/`: `mass_kit.py` and one `mass_<exam>_<n>.py` per batch of an exam's
+  concepts) draws the per-concept SVGs in `Media/Figures/` and inserts their embeds. Every
+  figure is black and white in the **Mass** style (ink and ground only, no grey — the test
+  fails one that draws grey); read `scripts/figures/BRIEF.md` before drawing one. The figures
+  are **generated** — edit the builder, not the SVG. See `docs/concept-figures.md`. In the app
+  a figure is shown by default with **Hide** on its corner, folding to a row with Show, one
+  choice for the concept page and the reader (`components/wiki/FigureFold.tsx`,
+  `hooks/useFiguresCollapsed.ts`; `docs/image-refresh-plan.md`).
+- `question_image_tones.py` — which question scans invert in dark mode (greyscale on white
+  paper) and which go on a white plate, read off the pixels into
+  `quiz/src/data/questionImageTones.json` (`lib/questionImageTone.ts`). Re-run after adding a
+  scan; `--check` reports a stale file. Needs Pillow.
 - `dataset_extract.py` — published tables → the **Actuarial Tools** Data Sources
   (`quiz/src/lib/tools/data/datasets/*.json`): NCHS's and Statistics Canada's life tables, BLS's
   and Statistics Canada's price indexes, the Treasury's par yield curves, each file's URL, sha256
@@ -2339,7 +2397,8 @@ the code keeps its `cowork*` names.
 **Decided 2026-11-29, not built** (roadmap §3.4: A14, A15, X12): Workflows is the product for
 practising actuaries, and Study Mode's job is to build the audience. Every reader will see
 Workflows as *In Development* with a sign-up for updates; Apply's cards become Workflows, Tools
-and Data Sources; Projects moves to Practice, which opens on Quiz, Flashcards and Projects. The
+and Data Sources, with Projects kept on Apply (revised the same day; Practice opens on Quiz and
+Flashcards, which is built). The
 plans will be named Study, Workflows and Workflows for Teams. Until each is built, what is
 written here and in `docs/cowork.md` is what the code does.
 

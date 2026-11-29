@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A staircase of the premium through the filed steps in order: $558 base rate, × 1.25 class, × 0.90 territory, + $40 endorsements, − 5% discount and + $25 policy fee, ending at $659</title>
+  <title>A chain of bars: the $558 base rate, solid, then the premium after each step in order, × 1.25 class, × 0.90 territory, + $40, − 5% discount and + $25 fee; what a step adds is solid, what it takes off hatched, ending at $659</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,49 +42,34 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ah3b82f6" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#3b82f6"/></marker>
-    <marker id="ah0d9488" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#0d9488"/></marker>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="68" y1="335.89" x2="326" y2="335.89" class="grid"/>
-    <line x1="68" y1="265.33" x2="326" y2="265.33" class="grid"/>
-    <line x1="68" y1="194.78" x2="326" y2="194.78" class="grid"/>
-    <line x1="68" y1="124.22" x2="326" y2="124.22" class="grid"/>
-    <line x1="68" y1="350" x2="326" y2="350" class="axis"/>
-    <line x1="68" y1="96" x2="68" y2="350" class="axis"/>
-    <line x1="64" y1="335.89" x2="68" y2="335.89" class="tick"/>
-    <text x="60" y="339.49" text-anchor="end" class="sm dim">550</text>
-    <line x1="64" y1="265.33" x2="68" y2="265.33" class="tick"/>
-    <text x="60" y="268.93" text-anchor="end" class="sm dim">600</text>
-    <line x1="64" y1="194.78" x2="68" y2="194.78" class="tick"/>
-    <text x="60" y="198.38" text-anchor="end" class="sm dim">650</text>
-    <line x1="64" y1="124.22" x2="68" y2="124.22" class="tick"/>
-    <text x="60" y="127.82" text-anchor="end" class="sm dim">700</text>
-    <text x="64" y="82" text-anchor="start" class="sm dim">premium</text>
-    <polyline points="68,324.64 111,324.64" class="curve" stroke="#7c3aed" stroke-width="2.6"/>
-    <text x="89.5" y="316.64" text-anchor="middle" class="sm bold">558</text>
-    <line x1="111" y1="324.64" x2="111" y2="130.8" class="thin" stroke="#3b82f6" stroke-width="2" marker-end="url(#ah3b82f6)"/>
-    <text x="105" y="230.22" text-anchor="end" class="sm bold">× 1.25</text>
-    <polyline points="111,127.8 154,127.8" class="curve" stroke="#7c3aed" stroke-width="2.6"/>
-    <line x1="154" y1="127.8" x2="154" y2="223.22" class="thin" stroke="#3b82f6" stroke-width="2" marker-end="url(#ah3b82f6)"/>
-    <text x="148" y="181.01" text-anchor="end" class="sm bold">× 0.90</text>
-    <polyline points="154,226.22 197,226.22" class="curve" stroke="#7c3aed" stroke-width="2.6"/>
-    <line x1="197" y1="226.22" x2="197" y2="172.78" class="thin" stroke="#0d9488" stroke-width="2" marker-end="url(#ah0d9488)"/>
-    <text x="191" y="202" text-anchor="end" class="sm bold">+ 40</text>
-    <polyline points="197,169.78 240,169.78" class="curve" stroke="#7c3aed" stroke-width="2.6"/>
-    <line x1="240" y1="169.78" x2="240" y2="213.89" class="thin" stroke="#d97706" stroke-width="2" marker-end="url(#ahd97706)"/>
-    <text x="234" y="197.33" text-anchor="end" class="sm bold">− 5%</text>
-    <polyline points="240,216.89 283,216.89" class="curve" stroke="#7c3aed" stroke-width="2.6"/>
-    <line x1="283" y1="216.89" x2="283" y2="184.61" class="thin" stroke="#0d9488" stroke-width="2" marker-end="url(#ah0d9488)"/>
-    <text x="277" y="203.25" text-anchor="end" class="sm bold">+ 25</text>
-    <polyline points="283,181.61 326,181.61" class="curve" stroke="#7c3aed" stroke-width="2.6"/>
-    <text x="304.5" y="172.61" text-anchor="middle" class="bold">$659</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="33" y="151.13" width="30" height="200.87" fill="var(--s1)"/>
+    <text x="48.00" y="139.13" text-anchor="middle" class="bold" style="font-size:13.2px">$558</text>
+    <text x="48.00" y="374.00" text-anchor="middle" style="font-size:13.2px">base</text>
+    <rect x="85.8" y="151.13" width="30" height="200.87" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="85.8" y="100.91" width="30" height="50.22" fill="var(--s1)"/>
+    <text x="100.80" y="88.91" text-anchor="middle" class="bold" style="font-size:13.2px"><tspan font-size="13.2" font-weight="400">×</tspan><tspan font-size="13.2"> 1.25</tspan></text>
+    <rect x="138.6" y="126.02" width="30" height="225.98" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="138.6" y="100.91" width="30" height="25.11" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="153.60" y="88.91" text-anchor="middle" class="bold" style="font-size:13.2px"><tspan font-size="13.2" font-weight="400">×</tspan><tspan font-size="13.2"> 0.9</tspan></text>
+    <rect x="191.4" y="126.02" width="30" height="225.98" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="191.4" y="111.62" width="30" height="14.4" fill="var(--s1)"/>
+    <text x="206.40" y="99.62" text-anchor="middle" class="bold" style="font-size:13.2px"><tspan font-size="13.2">+ 40</tspan></text>
+    <rect x="244.2" y="123.64" width="30" height="228.36" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="244.2" y="111.62" width="30" height="12.02" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="259.20" y="99.62" text-anchor="middle" class="bold" style="font-size:13.2px"><tspan font-size="13.2">− 5%</tspan></text>
+    <rect x="297" y="123.64" width="30" height="228.36" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="297" y="114.64" width="30" height="9" fill="var(--s1)"/>
+    <text x="312.00" y="102.64" text-anchor="middle" class="bold" style="font-size:13.2px"><tspan font-size="13.2">+ 25</tspan></text>
+    <text x="312.00" y="376.00" text-anchor="middle" class="bold" style="font-size:15.6px">$659</text>
+    <line x1="24" y1="352" x2="336" y2="352" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

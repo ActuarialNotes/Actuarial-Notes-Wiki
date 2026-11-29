@@ -73,8 +73,9 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/wiki/resource', tab: 1, depth: 2 },
   { prefix: '/research', tab: 1, depth: 1, below: 2 },
   { prefix: '/', tab: 2, depth: 0 },
-  // Practice's own screens are sheets laid over it: the past papers, the
-  // flashcards and the one search (docs/redesign-spec.md §7a).
+  // Practice's own screens are sheets laid over it: the Quiz screen, the past
+  // papers, the flashcards and the one search (docs/redesign-spec.md §7a).
+  { prefix: '/practice', tab: 2, depth: 1 },
   { prefix: '/papers', tab: 2, depth: 1 },
   { prefix: '/flashcards', tab: 2, depth: 1 },
   { prefix: '/search', tab: 2, depth: 1 },
@@ -85,9 +86,9 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/battle', tab: 2, depth: 2 },
   { prefix: '/craft', tab: 2, depth: 2 },
   { prefix: '/review', tab: 2, depth: 2 },
-  // Apply's home, and its three cards as sheets over it: Projects (an attempt
-  // over the list), Tools (a tool over the catalogue) and Workflows (a board
-  // over the library). Data Sources is a row of Tools, one sheet further down.
+  // Apply's home, and its cards as sheets over it: Projects (an attempt over
+  // the list), Tools (a tool over the catalogue) and Workflows (a board over the library). Data Sources is a row
+  // of Tools, one sheet further down.
   { prefix: '/apply', tab: 3, depth: 0 },
   { prefix: '/project', tab: 3, depth: 1, below: 2 },
   { prefix: '/tools', tab: 3, depth: 1, below: 2 },

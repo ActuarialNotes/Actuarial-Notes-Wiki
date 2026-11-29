@@ -326,6 +326,7 @@ export function StepPanel({
         <button
           type="button"
           onClick={onRemove}
+          data-sound="discard"
           className={cn(secondaryButton, 'text-destructive hover:bg-destructive/10')}
           data-testid="workflow-remove-step"
         >
@@ -891,6 +892,7 @@ export function EdgePanel({
       <button
         type="button"
         onClick={onRemove}
+        data-sound="discard"
         className={cn(secondaryButton, 'text-destructive hover:bg-destructive/10')}
         data-testid="workflow-remove-edge"
       >

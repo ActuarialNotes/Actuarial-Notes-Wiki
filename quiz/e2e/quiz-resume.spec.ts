@@ -32,7 +32,7 @@ test.describe('quiz in progress', () => {
     // "Come back later" is the way out that keeps the quiz open.
     await page.getByRole('button', { name: 'Leave the quiz' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Come back later' }).click()
-    await page.waitForURL(url => url.pathname === '/')
+    await page.waitForURL(url => url.pathname === '/practice/quiz')
     await expect(pill(page)).toBeVisible()
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' }).first().click()
     await page.waitForURL('**/wiki')
@@ -64,6 +64,25 @@ test.describe('quiz in progress', () => {
     await expect(pill(page)).toHaveCount(0)
   })
 
+  test('a reload keeps the quiz where it was', async ({ page }) => {
+    await openQuiz(page)
+    await page.getByRole('button', { name: 'Option A' }).click()
+    await page.getByRole('button', { name: 'Check' }).click()
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    // Question 2, an answer picked but not yet checked.
+    await page.getByRole('button', { name: 'Option B' }).click()
+
+    await page.reload()
+
+    // Still on question 2, no concept list, the picked answer still picked,
+    // and the timed quiz's clock still running.
+    await expect(page.getByRole('button', { name: 'Start Quiz' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Check' })).toBeEnabled()
+    await expect(page.getByRole('timer')).toBeVisible()
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('button', { name: /Finish|Next/ }).first()).toBeVisible()
+  })
+
   test('Leave discards the quiz', async ({ page }) => {
     await openQuiz(page)
     await page.getByRole('button', { name: 'Option A' }).click()
@@ -73,7 +92,7 @@ test.describe('quiz in progress', () => {
     // "Come back later" is the way out that keeps the quiz open.
     await page.getByRole('button', { name: 'Leave the quiz' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Come back later' }).click()
-    await page.waitForURL(url => url.pathname === '/')
+    await page.waitForURL(url => url.pathname === '/practice/quiz')
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' }).first().click()
     await page.waitForURL('**/wiki')
     await pill(page).click()
@@ -91,7 +110,7 @@ test.describe('quiz in progress', () => {
     const switcher = page.getByTestId('practice-exam')
     const start = page.locator('[data-tour="start-quiz"]')
 
-    await page.goto('/?topic=Probability')
+    await page.goto('/practice/quiz?topic=Probability')
     await expect(switcher).toBeVisible()
     await start.click()
     await page.waitForURL('**/quiz?**')
@@ -102,7 +121,7 @@ test.describe('quiz in progress', () => {
     await expect(optionA).toBeVisible()
     await page.getByRole('button', { name: 'Leave the quiz' }).click()
     await page.getByRole('dialog').getByRole('button', { name: /Quit quiz/ }).click()
-    await page.waitForURL(url => url.pathname === '/' && url.searchParams.has('topic'))
+    await page.waitForURL(url => url.pathname === '/practice/quiz' && url.searchParams.has('topic'))
     await expect(switcher).toHaveAccessibleName('Switch exam, Exam P-1')
     await expect(pill(page)).toHaveCount(0)
   })
@@ -117,7 +136,7 @@ test.describe('quiz in progress', () => {
       await openQuiz(page)
       await page.getByRole('button', { name: 'Leave the quiz' }).click()
       await page.getByRole('dialog').getByRole('button', { name: /Quit quiz/ }).click()
-      await page.waitForURL(url => url.pathname === '/')
+      await page.waitForURL(url => url.pathname === '/practice/quiz')
       // A visitor with no exams lands on Add an exam.
       await expect(page.getByTestId('practice-add-exam')).toBeVisible()
       await expect(pill(page)).toHaveCount(0)

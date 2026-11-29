@@ -27,23 +27,6 @@ export interface PlanFormingSummary {
   concepts: number
 }
 
-/**
- * Fired when a study plan is locked in, so the Dashboard's readiness card can
- * play the schedule forming on its strip. The config modal is opened from four
- * places and none of them own that card, so the two are joined by an event
- * rather than by threading a callback through every caller.
- */
-export const PLAN_LOCKED_EVENT = 'actuarial_study_plan_locked'
-
-export interface PlanLockedDetail {
-  /** exam_progress key (e.g. "P", "FM", "5") the plan was saved for. */
-  examId: string
-}
-
-export function emitPlanLocked(examId: string): void {
-  window.dispatchEvent(new CustomEvent<PlanLockedDetail>(PLAN_LOCKED_EVENT, { detail: { examId } }))
-}
-
 /** Hard ceiling on the strip so an exam years out can't build an enormous grid. */
 export const MAX_FORMING_DAYS = 400
 

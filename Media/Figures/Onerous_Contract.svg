@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Two groups' inflows against their fulfilment cash flows: where inflows exceed them the margin is deferred as CSM, and where the fulfilment cash flows exceed the inflows the excess is a loss recognised at once</title>
+  <title>The running PAA book's $9.6M LRC as an outline bar beside its $11.5M of fulfilment cash flows drawn solid; the $1.9M by which the cash flows exceed it is hatched on top of the LRC, the loss recognised at once</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,26 +42,25 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="62" y="130" width="44" height="200" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#3b82f6" stroke-width="1.2"/>
-    <rect x="112" y="158" width="44" height="172" rx="3" fill="#d97706" fill-opacity="0.30" stroke="#d97706" stroke-width="1.2"/>
-    <rect x="112" y="130" width="44" height="28" rx="3" fill="#059669" fill-opacity="0.40" stroke="#059669" stroke-width="1.3" stroke-dasharray="4 3"/>
-    <text x="134" y="122" text-anchor="middle" class="sm bold">CSM</text>
-    <text x="84" y="346" text-anchor="middle" class="sm dim">in</text>
-    <text x="134" y="346" text-anchor="middle" class="sm dim">FCF</text>
-    <text x="109" y="368" text-anchor="middle" class="sm bold">profitable</text>
-    <rect x="206" y="130" width="44" height="200" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#3b82f6" stroke-width="1.2"/>
-    <rect x="256" y="94" width="44" height="236" rx="3" fill="#d97706" fill-opacity="0.30" stroke="#d97706" stroke-width="1.2"/>
-    <rect x="206" y="94" width="44" height="36" rx="3" fill="#e11d48" fill-opacity="0.40" stroke="#e11d48" stroke-width="1.3"/>
-    <text x="228" y="86" text-anchor="middle" class="sm bold">loss</text>
-    <text x="228" y="346" text-anchor="middle" class="sm dim">in</text>
-    <text x="278" y="346" text-anchor="middle" class="sm dim">FCF</text>
-    <text x="253" y="368" text-anchor="middle" class="sm bold">onerous</text>
-    <line x1="40" y1="330" x2="320" y2="330" class="axis"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="104" y="148" width="76" height="192" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="104" y="110" width="76" height="38" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="214" y="110" width="76" height="230" fill="var(--s1)"/>
+    <line x1="104" y1="110" x2="214" y2="110" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="84" y1="340" x2="310" y2="340" stroke="var(--s1)" stroke-width="2"/>
+    <text x="142.00" y="250.00" text-anchor="middle" class="bold" style="font-size:19.2px">9.6</text>
+    <text x="252.00" y="231.00" text-anchor="middle" class="bold" style="font-size:19.2px;fill:var(--surf)">11.5</text>
+    <text x="94.00" y="127.00" text-anchor="end" class="bold" style="font-size:14.4px">loss</text>
+    <text x="94.00" y="145.00" text-anchor="end" class="bold" style="font-size:14.4px">1.9</text>
+    <text x="142.00" y="364.00" text-anchor="middle" class="bold" style="font-size:14.4px">LRC</text>
+    <text x="252.00" y="364.00" text-anchor="middle" class="bold" style="font-size:14.4px">FCF</text>
   </g>
 </svg>

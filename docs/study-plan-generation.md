@@ -3,7 +3,7 @@
 > **2026-11-23, the redesign's Phase B (`docs/redesign-spec.md` §4.3).** The plan is generated as
 > described here. What changed is what it feeds: Today's session is sized by the time the reader
 > picks, so on a given day it takes as many of the plan's concepts as fit (`lib/todaySession.ts`)
-> and the rest are offered again by "Keep going" or tomorrow. The plan is Pro's; a free reader
+> and the rest are offered again tomorrow. The plan is Pro's; a free reader
 > has a daily session with no plan behind it. The schedule strip, the day panel and the
 > schedule-forming sweep described below were on the old Dashboard's `ReadinessCard` and are no
 > longer drawn.
@@ -22,6 +22,59 @@ Open the study plan configuration panel and set two things:
 Quick-set presets (1 day, 1 week, 1 month, … 8 months before the exam) let you pick a target relative to the exam date without calculating it yourself.
 
 Once you save a target date, the plan records today as the **plan start date**. Day numbering and pacing calculations use this start date for the lifetime of the plan.
+
+## Changing the plan
+
+A paid plan is changed from Today's **Edit plan** button, beside the exam date. It opens
+**Your plan** (`components/today/PlanSheet.tsx`), one row per setting the plan is built from:
+
+| Row | What it opens |
+|---|---|
+| **Exam date** | *When is your exam?*, Add an exam's date step (`ExamDateStep`) |
+| **Ready by** | *When do you want to be ready?* (`ReadyDateStep`; the date step first when no date is set) |
+| **Order** | *How do you want to study?* (`StrategyStep`) |
+| **Study vacation** | The Study vacation sheet (below) |
+
+Each is drawn by `PlanStepSheet` (`components/today/PlanSheet.tsx`), the steps of
+`components/switcher/AddExamFlow.tsx` with a Save button; Back returns to Your plan. Today's
+exam-date button opens the same date step. Below the rows, **Refresh plan** builds the plan
+again with the same settings, from the reader's levels as they are now (`regenerate` in
+`hooks/useStudyPlan.ts`: every cache skipped). Refreshing, or saving any setting, then plays
+the rebuilt plan forming (`PlanRefreshSheet`, the `PlanForming` screen Add an exam ends on).
+Concepts already levelled up today stay at the top of today's list, as on any rebuild.
+
+When the next 14 days hold no day off (`REST_NUDGE_DAYS`), the sheet says so under the rows.
+
+### Study vacation
+
+Days the plan keeps free. Two kinds, both on the plan's config (`StudyPlanConfig.restWeekdays`,
+0 = Sunday, and `StudyPlanConfig.vacationDays`, local day keys), so they sync with it through
+`exam_progress.study_plan_config` with no migration:
+
+- **Every week**: a weekday off, every week (at most six; all seven would leave no plan).
+- **Dates**: any days between today and the exam, tapped on a calendar. A past date is dropped
+  when the sheet is saved.
+
+The rules are `lib/studyVacation.ts` (pure, tested). In the generator, nothing is booked on a
+vacation day: not an introduction, a review or a Level 3 refresher. The intro pace and the daily
+load target are worked out over **study days** rather than calendar days, the last study day is
+the last one before the ready date that isn't a vacation day, and the three-day reserve at the
+end is three study days. A review whose window falls entirely on vacation days goes on the first
+study day after it, which may make the plan **Behind**. If the vacation leaves no day to study
+before the ready date at all, it is set aside for that plan rather than leaving the plan empty.
+
+Levels still decay over a break. When the longest run of days off (weekly ones included) is
+at least Level 1's decay window, the sheet says so (`longestBreak`, `breakOutlastsLevel1`).
+
+On Today, a vacation day is a dashed ring in the week row, a vacation day picked there reads
+"A study vacation day", and today, if it is one, shows **Study vacation** in place of the
+session (`components/today/VacationTodayCard.tsx`) with **Study anyway**, which opens the
+session as on any day. The daily email sends nothing for an exam on one of its vacation days
+(`isVacationDay`, mirrored in the edge function and held to it by
+`duplicationContracts.test.ts`).
+
+Both sheets end in **Why plan days off** (`components/today/RestAdvice.tsx`): what the research
+on spacing, retrieval practice and sleep says about rest, and what a break does to levels here.
 
 ## How the Plan Is Generated
 
@@ -341,7 +394,8 @@ The plan is automatically rebuilt when:
 - A new calendar day begins.
 - You change the target ready date or study strategy.
 - You change the exam date (a plan records the date it was built against, `StudyPlan.examDate`, and a cached plan for another date is not reused).
-- You tap **Regenerate** to force a fresh rebuild.
+- You change your study vacation days.
+- You tap **Refresh plan** on Your plan to force a fresh rebuild.
 
 A change made on this device is applied to the local exam rows at once, before
 its write reaches Supabase (`ExamProgressContext`'s `writeColumn`), so the study
@@ -361,58 +415,3 @@ The plan carries an internal version number. When the generation logic changes i
 
 The study plan reads mastery state but does not write it. Mastery advances only when you answer questions correctly in a quiz session. The plan's job is to decide **when** to schedule each concept; the [concept learning progression](concept-learning-progression.md) decides **how far along** you are.
 
-## Locking In a Plan: the Schedule-Forming Playback
-
-Saving the study-plan configuration ("Lock in plan" in `StudyPlanConfigModal`) doesn't just
-close the modal — the Dashboard's **Study Schedule card** then rewinds through the new
-schedule. A highlight sweeps across the timeline from exam day back to today while the day
-panel underneath shows each day it passes and the concepts that day's plan schedules, landing
-on today with a line reporting what was built ("Schedule locked in — *N* concepts across *M*
-study days"). The animation is the real card doing real work: the same timeline, the same day
-panel, the same "Planned for this day" list a user gets by tapping a future day.
-
-**How the pieces fit**
-
-- `StudyPlanConfigModal` emits `PLAN_LOCKED_EVENT` (`lib/planForming.ts`) on save and closes.
-  The modal is opened from four places and none of them own the Study Schedule card, so the
-  two are joined by an event rather than by threading a callback through every caller.
-- `ReadinessCard` (which owns the card) listens for it, scrolls the card into view, waits a
-  beat for the plan to regenerate, and starts the sweep. It renders the day the sweep is on
-  rather than mirroring it into `selectedDay`, so the timeline and the panel can never
-  disagree by a frame and the sweep doesn't fire a level-up query for every day it passes.
-- `hooks/useSchedulePlayback.ts` owns only the day cursor: which day the card is showing,
-  whether the sweep has landed, and the summary to report. Under `prefers-reduced-motion` it
-  skips the rewind and lands on today immediately.
-- `ExamHeatmap` takes `playbackDay` and lights that day's cell in place. Every day between
-  today and the exam is already on screen — the timeline is the card's only view — so nothing
-  has to scroll for the sweep to be visible: the lit cell is ringed, glowing and slightly
-  enlarged, and the day the sweep just left fades out behind it, which is what makes the
-  highlight read as moving along the schedule. `playbackStepMs` is published to the cells as
-  the `--playback-step` CSS variable so the flare finishes inside the day it belongs to.
-
-**The view-model** is `lib/planForming.ts` (pure, tested):
-
-- `buildPlanFormingDays` inverts `plan.assignments` into one entry per calendar day — including
-  the empty days and the tail of buffer days between the ready date and exam day, because the
-  gaps are part of what the schedule looks like. Today's row comes from `plan.todaysConcepts`
-  rather than the raw assignments, so it matches what the Dashboard shows. The sweep is capped
-  at `MAX_FORMING_DAYS` so an exam years out can't sweep forever.
-- `buildFormingTimeline` decides when the sweep reaches each day. The whole rewind is held
-  inside a fixed budget (`TOTAL_REVEAL_MS`) so a 3-week plan and a 6-month plan finish in
-  roughly the same time, and days with nothing scheduled get a slightly shorter beat — plans
-  usually *end* in a run of empty buffer days, which is where the sweep starts. The
-  discount is deliberately mild: each day still has to register as its own beat, so a sharp
-  speed-up over the buffer turns the run into a flicker. The beat is floored at
-  `MIN_STEP_MS` (~2 frames) and capped at `MAX_STEP_MS`; on a long plan the floor wins over
-  the budget, so a 200-day plan takes somewhat longer than the budget rather than blurring.
-- `formingIndexAt` maps elapsed time back to a day index — the day the sweep is *due* on.
-  **Every day in the strip is shown.** The hook samples the due day each frame but only ever
-  steps its cursor one day toward it, so no day is skipped even when the beat is shorter than
-  a frame; a plan whose beats outrun the display just plays at the display's pace. The beat
-  itself is published as `SchedulePlayback.stepMs` → `ExamHeatmap`'s `playbackStepMs` →
-  `--playback-step`, floored again there so the lit cell's swell can't strobe: at speed a cell
-  is released mid-swell and the release transition carries it out, which is the trail that ties
-  the days into one travelling highlight.
-- Because a day passes in well under the time an entry animation takes, the day panel's
-  concept rows just swap while the sweep runs (it reads as scrubbing through the schedule) and
-  only flash in on the day it lands on.

@@ -1,0 +1,408 @@
+"""Direction A, "Mass": Exam 6C figures, set 1 (regulators and rate regulation).
+
+Conventions in this set:
+- regulators are the kit's `building`, insurers `tower`, consumers `person`,
+  statutes, policies and filings `document`;
+- the federal/provincial split is one recurring picture, the top row of the
+  card: OSFI as one large building on the left, the provinces as three small
+  buildings on the right, both standing on the same line. The side a figure is
+  about is solid, the other an outline; OSFI's arrow carries solvency, the
+  provinces' arrows carry conduct and rates;
+- what has no legal force, or is waiting, is dashed; what is unfair or excess is
+  hatched; what is banned is crossed out by a ring and a bar.
+
+Numbers kept from `scripts/figures_exam_6c.py`: the running insurer's assets
+$1,240M, liabilities $980M and minimum capital required $105.3M; territory
+relativities 1.42 / 1.15 / 0.94 / 0.78; loss ratios 63% / 72% / 66%; UBI premiums
+1.00 / 0.86 / 0.72.
+"""
+from __future__ import annotations
+
+from mass_kit import (mass, label, hatch, baseline, vcard, knockout_lines,
+                      person, building, tower, document, house, car,
+                      INK, SURF, BX0, BY0, BX1, BY1, BCX, BCY)
+
+# ── the federal/provincial split ─────────────────────────────────────────────
+FED_X, PROV_XS = 82, (232, 276, 320)
+TOP_GROUND = 160          # the line both sides stand on
+FED_S, PROV_S = 64, 34
+
+
+def _osfi(f, solid=True, name="OSFI"):
+    building(f, FED_X, TOP_GROUND - FED_S / 2, FED_S, solid=solid)
+    label(f, FED_X, TOP_GROUND + 24, name, size=13)
+
+
+def _provinces(f, solid=True, name="provinces"):
+    for x in PROV_XS:
+        building(f, x, TOP_GROUND - PROV_S / 2, PROV_S, solid=solid)
+    label(f, PROV_XS[1], TOP_GROUND + 24, name, size=13)
+
+
+def _ban(f, cx, cy, r):
+    """A ring and a bar: banned."""
+    f.circle(cx, cy, r, fill="none", stroke=INK, stroke_width="5")
+    d = r * 0.707
+    f.line(cx - d, cy - d, cx + d, cy + d, cls="", stroke=INK, stroke_width="5")
+
+
+def _vdash(f, x, y0, y1):
+    f.line(x, y0, x, y1, cls="", stroke=INK, stroke_width="2", stroke_dasharray="6 5")
+
+
+def _hdash(f, x0, x1, y):
+    f.line(x0, y, x1, y, cls="", stroke=INK, stroke_width="2", stroke_dasharray="6 5")
+
+
+# ── law and jurisdiction ─────────────────────────────────────────────────────
+
+@mass("Insurance Legislation", "Four documents stacked from hardest to easiest to "
+      "change: a statute and a regulation solid above a dashed line marking law, a "
+      "guideline and a bulletin in outline below it, expectations but not law")
+def insurance_legislation():
+    f = vcard()
+    x = 112
+    layers = [(110, 56, "statute", True), (184, 48, "regulation", True),
+              (270, 44, "guideline", False), (338, 40, "bulletin", False)]
+    for y, s, name, solid in layers:
+        document(f, x, y, s, solid=solid)
+        label(f, x + 40, y + 6, name, anchor="start", size=13)
+    _hdash(f, BX0 + 10, BX1 - 10, 228)
+    label(f, BX1 - 14, 218, "law", anchor="end", size=13)
+    label(f, BX1 - 14, 252, "not law", anchor="end", size=13)
+    return f
+
+
+@mass("Insurance Regulation", "One insurer between its two regulators: OSFI's arrow "
+      "reaches it for solvency, the provinces' arrow for conduct and rates")
+def insurance_regulation():
+    f = vcard()
+    _osfi(f)
+    _provinces(f)
+    tower(f, BCX, 300, 92)
+    label(f, BCX, 372, "insurer", size=13)
+    f.arrow(FED_X + 10, 198, BCX - 40, 262, colour=INK, width=2.5)
+    label(f, 82, 252, "solvency", size=12)
+    f.arrow(PROV_XS[1] - 10, 198, BCX + 40, 262, colour=INK, width=2.5)
+    label(f, 278, 252, "conduct", size=12)
+    return f
+
+
+@mass("Federal-Provincial Jurisdiction", "A dashed line splits the card: Parliament "
+      "governs the insurer under s. 91, the provinces govern the policy it writes "
+      "under s. 92(13)")
+def federal_provincial_jurisdiction():
+    f = vcard()
+    _vdash(f, 168, BY0 + 6, BY1 - 6)
+    _osfi(f, name="Parliament")
+    _provinces(f)
+    f.arrow(FED_X, 198, FED_X, 250, colour=INK, width=2.5)
+    label(f, FED_X + 10, 230, "s. 91", anchor="start", size=12)
+    tower(f, FED_X, 300, 80)
+    label(f, FED_X, 366, "insurer", size=13)
+    f.arrow(PROV_XS[1], 198, PROV_XS[1], 250, colour=INK, width=2.5)
+    label(f, PROV_XS[1] - 10, 230, "s. 92(13)", anchor="end", size=12)
+    document(f, PROV_XS[1], 300, 68)
+    label(f, PROV_XS[1], 366, "policy", size=13)
+    return f
+
+
+# ── the regulators ───────────────────────────────────────────────────────────
+
+@mass("OSFI", "OSFI's building beside a staircase of intervention stages: stage 0, "
+      "normal supervision, an empty block, and each stage after it one solid block "
+      "higher up to stage 4, non-viability")
+def osfi():
+    f = vcard()
+    c, gap = 44, 6
+    x0, base = BX0 + 46, BY1 - 34
+    for stage in range(5):
+        x = x0 + stage * (c + gap)
+        for k in range(stage + 1):
+            y = base - (k + 1) * (c + gap) + gap
+            if stage:
+                f.rect(x, y, c, c, fill=INK)
+            else:
+                f.rect(x, y, c, c, fill="none", stroke=INK, stroke_width="2")
+        label(f, x + c / 2, base + 22, str(stage), size=13)
+    top4 = base - 5 * (c + gap) + gap
+    label(f, x0 + 4 * (c + gap) + c / 2, top4 - 10, "non-viable", size=12)
+    label(f, x0 + c / 2, base - c - 14, "normal", size=12)
+    building(f, x0 + 40, 140, 70)
+    label(f, x0 + 40, 196, "OSFI", size=14)
+    return f
+
+
+@mass("Superintendent of Insurance", "The provinces' superintendent, solid, licensing "
+      "the insurer and the agent and approving the rates; across a dashed line OSFI, "
+      "in outline, holds only the capital")
+def superintendent_of_insurance():
+    f = vcard()
+    _vdash(f, 226, BY0 + 6, BY1 - 6)
+    sx = 112
+    building(f, sx, 128, 64)
+    label(f, sx, 186, "superintendent", size=13)
+    targets = [(48, "insurer"), (112, "agent"), (176, "rates")]
+    for x, name in targets:
+        f.arrow(sx + (x - sx) * 0.3, 200, x, 258, colour=INK, width=2)
+        label(f, x, 362, name, size=12)
+    tower(f, 48, 304, 60)
+    person(f, 112, 304, 60)
+    document(f, 176, 304, 50)
+    building(f, 284, 128, 52, solid=False)
+    label(f, 284, 186, "OSFI", size=13)
+    f.arrow(284, 200, 284, 262, colour=INK, width=2)
+    f.rect(260, 278, 48, 48, fill="none", stroke=INK, stroke_width="2")
+    label(f, 284, 362, "capital", size=12)
+    return f
+
+
+@mass("Financial Services Regulatory Authority of Ontario", "An Ontario auto rate "
+      "filed, held for months of review at FSRA, approved, and only then used on the "
+      "car")
+def fsra():
+    f = vcard()
+    y = 318
+    baseline(f, BX0 + 14, BX1 - 14, y)
+    stops = [(66, "file"), (226, "approve"), (296, "use")]
+    for x, name in stops:
+        f.line(x, y, x, y + 7, cls="", stroke=INK, stroke_width="2")
+        label(f, x, y + 26, name, size=12)
+    document(f, 66, 276, 52, solid=False)
+    document(f, 226, 276, 52)
+    car(f, 296, 292, 70)
+    building(f, 146, 132, 78)
+    label(f, 146, 194, "FSRA", size=14)
+    f.arrow(80, 240, 112, 206, colour=INK, width=2)
+    f.arrow(180, 206, 212, 240, colour=INK, width=2)
+    # the wait: a dashed span under the axis from filing to approval
+    f.path(f"M66,{y + 40} V{y + 48} H226 V{y + 40}", cls="", fill="none", stroke=INK,
+           stroke_width="2", stroke_dasharray="5 4")
+    label(f, 146, y + 68, "months", size=12)
+    return f
+
+
+@mass("Autorité des marchés financiers", "One regulator for all of Quebec: the AMF's "
+      "building over one solid square cut into its four parts, insurance, securities, "
+      "deposits and distribution")
+def amf():
+    f = vcard()
+    building(f, BCX, 112, 64)
+    label(f, BCX + 44, 124, "AMF", anchor="start", size=14)
+    side = 216
+    x0, y0 = BCX - side / 2, 164
+    f.rect(x0, y0, side, side, fill=INK)
+    knockout_lines(f, xs=[BCX], ys=[y0 + side / 2], box=(x0, y0, x0 + side, y0 + side),
+                   width=6)
+    h = side / 2
+    for (cx, cy), name in zip(((x0 + h / 2, y0 + h / 2), (x0 + 1.5 * h, y0 + h / 2),
+                               (x0 + h / 2, y0 + 1.5 * h), (x0 + 1.5 * h, y0 + 1.5 * h)),
+                              ("insurance", "securities", "deposits", "distribution")):
+        label(f, cx, cy + 5, name, size=11, on_ink=True)
+    return f
+
+
+@mass("Canadian Council of Insurance Regulators", "The council's joint position, in "
+      "outline, reaching FSRA, the AMF, BCFSA and Alberta by dashed arrows it cannot "
+      "enforce; each regulator binds its own insurers with a solid arrow")
+def ccir():
+    f = vcard()
+    document(f, BCX, 108, 50, solid=False)
+    label(f, BCX + 34, 116, "CCIR", anchor="start", size=13)
+    regs = [(62, "FSRA"), (141, "AMF"), (220, "BCFSA"), (299, "Alberta")]
+    for x, name in regs:
+        f.arrow(BCX + (x - BCX) * 0.22, 140, x, 182, colour=INK, width=2, dash=True)
+        building(f, x, 210, 46)
+        label(f, x, 254, name, size=11)
+        f.arrow(x, 264, x, 296, colour=INK, width=2)
+        tower(f, x, 332, 46)
+    return f
+
+
+# ── what is regulated ────────────────────────────────────────────────────────
+
+@mass("Solvency Regulation", "The running insurer's balance sheet as two columns: "
+      "assets of 1,240 in outline standing taller than liabilities of 980 with the "
+      "105 of required capital solid on top, a dashed line level with the assets")
+def solvency_regulation():
+    f = vcard()
+    base = 360
+    s = 250 / 1240
+    w = 92
+    xa, xl = 62, 206
+    ta = base - 1240 * s
+    f.rect(xa, ta, w, 1240 * s, fill="none", stroke=INK, stroke_width="2")
+    label(f, xa + w / 2, base - 1240 * s / 2 - 4, "assets", size=13)
+    label(f, xa + w / 2, base - 1240 * s / 2 + 16, "1,240", size=13)
+    tl = base - 980 * s
+    f.rect(xl, tl, w, 980 * s, fill="none", stroke=INK, stroke_width="2")
+    label(f, xl + w / 2, tl + 980 * s / 2 - 4, "liabilities", size=12)
+    label(f, xl + w / 2, tl + 980 * s / 2 + 16, "980", size=13)
+    rh = 105.3 * s
+    f.rect(xl, tl - rh, w, rh, fill=INK)
+    label(f, xl + w / 2, tl - rh - 12, "required 105", size=12)
+    _hdash(f, xa, xl + w, ta)
+    baseline(f, BX0 + 16, BX1 - 16, base)
+    # ≥, drawn: the face's glyph is too small and light at this size
+    cx, cy = (xa + w + xl) / 2, base - 130
+    f.path(f"M{cx - 11},{cy - 14} L{cx + 11},{cy - 4} L{cx - 11},{cy + 6}", cls="",
+           fill="none", stroke=INK, stroke_width="4", stroke_linejoin="round",
+           stroke_linecap="round")
+    f.line(cx - 11, cy + 15, cx + 11, cy + 15, cls="", stroke=INK, stroke_width="4",
+           stroke_linecap="round")
+    return f
+
+
+@mass("Market Conduct Regulation", "The provinces, solid, watching how the insurer "
+      "treats its customer: the sale going out along the top, the claim and the "
+      "complaint coming back along the bottom; OSFI in outline")
+def market_conduct_regulation():
+    f = vcard()
+    _osfi(f, solid=False)
+    _provinces(f)
+    f.arrow(PROV_XS[1], 198, BCX + 20, 236, colour=INK, width=2)
+    tower(f, 58, 296, 72)
+    label(f, 58, 362, "insurer", size=12)
+    person(f, 302, 296, 64)
+    label(f, 302, 362, "customer", size=12)
+    f.arrow(96, 268, 264, 268, colour=INK, width=2.5)
+    label(f, BCX, 256, "sale", size=12)
+    f.arrow(264, 324, 96, 324, colour=INK, width=2.5)
+    label(f, BCX, 350, "claim", size=12)
+    return f
+
+
+@mass("Rate Regulation", "Three rates against the dashed line of expected cost: one "
+      "short of it, its missing part dashed, is inadequate; one level with it is "
+      "fair; one running past it, the excess hatched, is excessive")
+def rate_regulation():
+    f = vcard()
+    base, unit = 330, 170          # px for a rate equal to expected cost
+    w = 60
+    xs = (58, 150, 242)
+    cost_y = base - unit
+    # inadequate: 0.70 of cost, the rest dashed
+    f.rect(xs[0], base - 0.7 * unit, w, 0.7 * unit, fill=INK)
+    f.rect(xs[0], cost_y, w, 0.3 * unit, fill="none", stroke=INK, stroke_width="2",
+           stroke_dasharray="5 4")
+    # fair
+    f.rect(xs[1], cost_y, w, unit, fill=INK)
+    # excessive: cost plus 0.35 hatched
+    f.rect(xs[2], cost_y, w, unit, fill=INK)
+    f.rect(xs[2], cost_y - 0.35 * unit, w, 0.35 * unit, fill=hatch(f), stroke=INK,
+           stroke_width="2")
+    _hdash(f, BX0 + 10, xs[0], cost_y)
+    _hdash(f, xs[0] + w, xs[1], cost_y)
+    _hdash(f, xs[1] + w, xs[2], cost_y)
+    _hdash(f, xs[2] + w, BX1 - 6, cost_y)
+    label(f, BX0 + 12, cost_y - 12, "expected cost", anchor="start", size=12)
+    baseline(f, BX0 + 16, BX1 - 16, base)
+    for x, name in zip(xs, ("inadequate", "fair", "excessive")):
+        label(f, x + w / 2, base + 24, name, size=12)
+    return f
+
+
+@mass("Risk Classification Restrictions", "A credit score banned by a ring and bar, its "
+      "signal leaking down dashed arrows into the territory, the vehicle and the "
+      "occupation that stand in for it")
+def risk_classification_restrictions():
+    f = vcard()
+    document(f, BCX, 126, 62, solid=False)
+    _ban(f, BCX, 126, 44)
+    label(f, BCX, 196, "credit score", size=13)
+    proxies = [(64, "territory"), (BCX, "vehicle"), (296, "occupation")]
+    for x, name in proxies:
+        f.arrow(BCX + (x - BCX) * 0.25, 210, x, 262, colour=INK, width=2, dash=True)
+        label(f, x, 366, name, size=12)
+    house(f, 64, 306, 64)
+    car(f, BCX, 314, 80)
+    person(f, 296, 306, 64)
+    return f
+
+
+@mass("Territorial Rating", "Territory relativities of 1.42 urban, 1.15 suburb, 0.94 "
+      "town and 0.78 rural as solid columns, a dashed 1.00 line cutting across them")
+def territorial_rating():
+    f = vcard()
+    base, unit = 340, 160           # px for a relativity of 1.00
+    w, gap = 52, 16
+    vals = [(1.42, "urban"), (1.15, "suburb"), (0.94, "town"), (0.78, "rural")]
+    x0 = BCX - (4 * w + 3 * gap) / 2 + 14
+    one = base - unit
+    xs = []
+    for k, (v, name) in enumerate(vals):
+        x = x0 + k * (w + gap)
+        xs.append(x)
+        f.rect(x, base - v * unit, w, v * unit, fill=INK)
+        if v > 1:
+            label(f, x + w / 2, base - v * unit - 10, f"{v:.2f}", size=13)
+        else:
+            label(f, x + w / 2, base - v * unit + 24, f"{v:.2f}", size=13, on_ink=True)
+        label(f, x + w / 2, base + 24, name, size=12)
+    knockout_lines(f, ys=[one], box=(x0, 0, x0 + 4 * w + 3 * gap, 0), width=3)
+    for a, b in ((BX0 + 6, xs[0]),) + tuple((xs[k] + w, xs[k + 1]) for k in range(3)) \
+            + ((xs[3] + w, BX1 - 6),):
+        _hdash(f, a, b, one)
+    label(f, BX0 + 4, one - 10, "1.00", anchor="start", size=12)
+    baseline(f, BX0 + 16, BX1 - 16, base)
+    return f
+
+
+@mass("Unfair Discrimination", "Two identical risks with the same expected cost: one's "
+      "premium stops at the dashed cost line, the other's runs past it into a hatched "
+      "unfair excess")
+def unfair_discrimination():
+    f = vcard()
+    x0, cost_x = 104, 232
+    _vdash(f, cost_x, 112, 382)
+    label(f, cost_x, 98, "same cost", size=12)
+    for y, extra in ((190, 0), (318, 76)):
+        person(f, 56, y, 60)
+        f.rect(x0, y - 20, cost_x - x0, 40, fill=INK)
+        if extra:
+            f.rect(cost_x, y - 20, extra, 40, fill=hatch(f), stroke=INK, stroke_width="2")
+            label(f, cost_x + extra / 2, y - 30, "unfair", size=12)
+    label(f, (x0 + cost_x) / 2, 156, "premium", size=12)
+    return f
+
+
+@mass("Bias in Actuarial Practice", "One model's loss ratio by group, 63%, 72% and 66%: "
+      "groups A and C in outline, group B's column solid and standing out above them")
+def bias_in_actuarial_practice():
+    f = vcard()
+    base, unit = 300, 260           # px for a loss ratio of 100%
+    w = 66
+    groups = [(80, 0.63, "A", False), (BCX, 0.72, "B", True), (280, 0.66, "C", False)]
+    for x, lr, name, solid in groups:
+        h = lr * unit
+        kw = {"fill": INK} if solid else {"fill": "none", "stroke": INK, "stroke_width": "2"}
+        f.rect(x - w / 2, base - h, w, h, **kw)
+        label(f, x, base - h - 10, f"{lr:.0%}", size=13)
+        person(f, x - 10, 344, 40, solid=solid)
+        label(f, x + 16, 358, name, anchor="start", size=13)
+    baseline(f, BX0 + 16, BX1 - 16, base)
+    label(f, BX0 + 4, 94, "loss ratio", anchor="start", size=12)
+    return f
+
+
+@mass("Usage-Based Insurance", "A car sending its driving data to the insurer, over "
+      "three premiums falling from risky to average to safe: 1.00, 0.86 and 0.72 of "
+      "the full rate, the discount left as an empty outline")
+def usage_based_insurance():
+    f = vcard()
+    car(f, 80, 128, 96)
+    for r in (16, 30, 44):
+        f.path(f"M{136 - r * 0.2:.1f},{106 - r * 0.9:.1f} "
+               f"A{r},{r} 0 0 1 {136 + r * 0.9:.1f},{106 - r * 0.2:.1f}",
+               cls="", stroke=INK, stroke_width="3", fill="none", stroke_linecap="round")
+    tower(f, 290, 118, 66)
+    label(f, 290, 172, "insurer", size=12)
+    base, unit, w = 358, 150, 66
+    xs = (62, 147, 232)
+    for x, v, name in zip(xs, (1.00, 0.86, 0.72), ("risky", "average", "safe")):
+        f.rect(x, base - unit, w, unit, fill="none", stroke=INK, stroke_width="2")
+        f.rect(x, base - v * unit, w, v * unit, fill=INK)
+        label(f, x + w / 2, base - v * unit + 22, f"{v:.2f}", size=13, on_ink=True)
+        label(f, x + w / 2, base + 24, name, size=12)
+    baseline(f, BX0 + 16, BX1 - 16, base)
+    return f

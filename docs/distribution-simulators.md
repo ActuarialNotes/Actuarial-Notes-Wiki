@@ -39,10 +39,8 @@ Wired in at two places:
   (`Media/Figures/`, see `docs/concept-figures.md`), and that renders as a picture beneath
   the card, so these concepts read like all the others. The two are counted separately:
   Previous/Next and the collapse control belong to the pictures, never to the card. The name is the card's whole label — the sparkline
-  and the sliders icon already say "live simulator". The card wears `.simulator-foil-ring`
-  (`quiz/src/index.css`), the same travelling rainbow foil edge as a collected L3 flashcard, so
-  it must carry no `border` of its own — the ring *is* the edge, and a hairline under it reads
-  as a second, static border. The sparkline is drawn straight from `buildContinuousCurve` /
+  and the sliders icon already say "live simulator". The card is an outlined row, like every
+  other row on the ground. The sparkline is drawn straight from `buildContinuousCurve` /
   `buildMassPoints` rather than `DistributionPlot` — it is a hint at the shape inside a button,
   so it carries no axes and no pointer handling.
 

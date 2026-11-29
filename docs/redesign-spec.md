@@ -186,7 +186,8 @@ concept's row stays lit (canvas: `Open`). The reader's footer is Previous, **Pra
   since there are only three. Syllabus reads 0%; Analytics reads a dash. No empty wheel.
 - **Finished** (`Done`): the bar is full, the title carries a check, the steps become Fixed,
   Learned, Reviewed with their counts. The filled button is "Fix the 1 you missed" when
-  something was missed; under it an outlined "Keep going · 10 min". The Syllabus tile shows
+  something was missed, and nothing when nothing was (the outlined "Keep going · 10 min" under it
+  was removed on 2026-11-29: more practice is Practice's). The Syllabus tile shows
   today's gain as a raised end on the bar and a small "▲ 2".
 - **Free plan** (`Free`): the same card and the same session (R1). Under it one outlined row,
   a lock, "Pace my plan to Jan 14" and a Pro tag, leading to Upgrade. The Analytics tile shows
@@ -208,8 +209,7 @@ This is the part with new logic. Put it in `lib/todaySession.ts`, pure and teste
 - **Free:** Learn is the next New concepts in syllabus order (`lib/studyPlanOrder.ts`);
   Review is the concepts closest to stepping down a level (`decayIfStale` in
   `lib/mastery.ts`). No pacing to the exam date.
-- **Carry-over:** what doesn't fit stays outstanding and is offered again tomorrow, or by
-  "Keep going" today.
+- **Carry-over:** what doesn't fit stays outstanding and is offered again tomorrow.
 
 **The session length sheet** (`Length`): four options, 10, 25, 45 and 120 minutes. Each
 shows what fits as dots, one per question, grouped Fix, Learn, Review. A key under the list
@@ -390,8 +390,8 @@ Study Plan to Today, Fact Check to a "more" button if the page keeps one.
   questions shows none.
 
 The same foot is in the concept reader (§4.2), so a concept ends the same way wherever it is
-read. The concept figures are generated in colour (`docs/concept-figures.md`); whether they
-get a monochrome pass is undecided, so leave them as they are.
+read. The concept figures are black and white (`docs/concept-figures.md`), shown by default
+with Hide on the figure's corner (`docs/image-refresh-plan.md`).
 
 ---
 
@@ -418,11 +418,13 @@ The page opens on the exam in focus; there is no exam list.
 Today's Study Plan is not on this page; the day's session is on Today. Games stay hidden
 (`GAMES_ENABLED`).
 
-> **Decided 2026-11-29, not built (roadmap X12).** Practice will open on three options,
-> **Quiz**, **Flashcards** and **Projects**, under the search row. Quiz holds what this home
-> holds today (the quiz card, Practice Exam, Past papers). Projects moves here from Apply
-> (§7c.1): a project is practice for an exam. Until it is built, the list above is what the
-> code does.
+> **Built 2026-11-29 (roadmap X12).** Practice opens on two cards in Apply's shape,
+> **Quiz** and **Flashcards**, under the search row (`pages/PracticeHome.tsx`).
+> Quiz says the bank's size and the last quiz on it, and opens the **Quiz screen**
+> (`/practice/quiz`), which holds the list above (the quiz card, Practice Exam, Past papers),
+> with a back arrow to Practice. Flashcards says how many cards the exam in focus has, as level
+> squares, and where the reader left off. Projects was a third card here for part of the day,
+> and went back to Apply (§7c.1) by the maintainer's decision.
 
 ### 7a.2 The setup sheet
 
@@ -438,8 +440,23 @@ Show answers after each question, Tap concepts to read them); and its own filled
   row. Unconverted papers stay listed and dimmed, as now (`lib/pastExams.ts`). Pass rates and
   the PDF buttons belong on the screen a paper opens to, which is not drawn.
 - **Flashcards** (`Flashcards`): one card at a time, with the concept's name, its level
-  square, the definition and formula, and a flip mark. The foot is the concept reader's:
-  Previous, **Practice this** (filled), Next. Managing the deck is not drawn.
+  square, the definition and formula, and a flip mark. The foot is Previous, **Focus**
+  (filled; it turns focus mode on and off) and Next; practising the card's concept is a row
+  of More (changed 2026-11-29).
+- **The deck follows the exam in focus** (built 2026-11-29 with roadmap X12, on a design canvas
+  revised with the maintainer). A card belongs to every exam whose syllabus names its concept;
+  what the reader is shown is cut down to the exams they have added. Under the top row a switch
+  shows the exam in focus's cards ("Exam FAM · 23") or all of them ("All exams · 77"), and the
+  card says which exam and objective it is from. The **Deck** popup groups the cards under the
+  exam's learning objectives, or under each of the reader's exams and then **Not on your
+  exams** (each card naming its exam in plain text); a card on two of the reader's exams is
+  under both. The level square sits after the name, since an empty square before it read as a
+  checkbox. **Edit** turns the tiles into handles and crosses; the foot is **Add cards**.
+- **Add cards** is one search drawn like the deck: the same tiles (+ to add, a tick to take
+  out), the same switch. Before anything is typed, the exam in focus offers *In today's
+  session*, *Levelled up, not in your deck* and its learning objectives, each folding open to
+  its concepts with *Add all*. Typed, each result names the reader's exams it is on, the exam in
+  focus first, then *Not on your exams*.
 
 ### 7a.4 Search
 
@@ -519,12 +536,17 @@ Three entries, in this order, each a card that is tapped into (R19):
 3. **Workflows**: how many are saved, and the most recent. Shown only to accounts that can
    use Workflows (`lib/workflowsAccess.ts`).
 
-> **Decided 2026-11-29, not built (roadmap X12, A15).** Apply becomes the place for work, with
-> three cards in this order: **Workflows**, **Tools**, **Data Sources**. Projects moves to
-> Practice (§7a.1), and Data Sources moves up from the row at the foot of Tools (§7c.2). The
-> Workflows card is drawn for every reader: for one who can't use Workflows yet it carries the
-> dashed *In Development* tag and opens a page that says what is coming, with **Tell me when
-> it's ready**. Until it is built, the list above is what the code does.
+> **Decided 2026-11-29 (roadmap X12, A15); revised the same day, the rest not built.** Apply
+> becomes the place for work. **Projects stays on Apply** (it moved to Practice and was moved
+> back by the maintainer: a project is work) and is drawn for every exam in focus: the exam's
+> briefs when it has a project, and otherwise a card marked *Coming soon* whose popup previews
+> the projects being built (roadmap X13; `components/practice/ProjectPreview.tsx`,
+> `lib/projectPreview.ts`), with Upgrade to Pro for a reader without it. Built: Apply's home is
+> Projects, Tools and Workflows. Still to build: Data Sources moves up from the row at the foot
+> of Tools (§7c.2). The Workflows
+> card is drawn for every reader: for one who can't use Workflows yet it carries the dashed *In
+> Development* tag and opens a page that says what is coming, with **Tell me when it's ready**.
+> Until that is built, Apply's home is Tools and Workflows.
 
 ### 7c.2 Tools
 
@@ -597,8 +619,7 @@ building it:
   on its ready date; absent once the target has passed or the plan is in review mode.
 - **The session is frozen for the day** in the browser once built (`StoredSession`), because a
   list rebuilt from the record would never finish. It is finished when everything has been
-  tried; "Fix the N you missed" is the questions missed today; "Keep going" builds ten more
-  minutes from what is still waiting.
+  tried; "Fix the N you missed" is the questions missed today.
 - **The session length** is kept in the browser and on the account
   (`user_metadata.session_minutes`).
 - **Until later phases:** the date opens the study plan's settings on the date
@@ -1074,7 +1095,8 @@ popups (`InfoSheet`, Dates and fees), is done.
 2. ~~How the plan's tick on the syllabus bar is derived (§4.4).~~ Decided 2026-11-23.
 3. ~~The pace to use for an exam paced by the point, or with none on file (§4.3).~~ Decided
    2026-11-23: the exam's pace.
-4. Whether the concept figures go monochrome (§7.2).
+4. ~~Whether the concept figures go monochrome (§7.2).~~ Decided 2026-11-29: black and white
+   (`docs/image-refresh-plan.md`).
 5. Whether `Syllabus` stays a separate, lighter screen or is the exam page (§4.4 assumes the
    exam page).
 6. ~~Whether search defaults to the exam in focus or to every exam.~~ Decided 2026-11-23: every

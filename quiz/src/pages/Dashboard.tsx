@@ -14,22 +14,23 @@ import { ChevronRight, Loader2 } from 'lucide-react'
 import { ActiveExamCardEmpty, ActiveExamCardLoading } from '@/components/ActiveExamCard'
 import { PlaceTopRow } from '@/components/nav/Places'
 import { useQuests } from '@/hooks/useQuests'
-import { StudyPlanConfigModal } from '@/components/StudyPlanConfigModal'
 import { DayNoteCard, SessionCard } from '@/components/today/SessionCard'
 import { SessionLengthSheet } from '@/components/today/SessionLengthSheet'
+import { PlanRefreshSheet, PlanSheet, PlanStepSheet, type PlanStep } from '@/components/today/PlanSheet'
+import { VacationSheet } from '@/components/today/VacationSheet'
+import { VacationTodayCard } from '@/components/today/VacationTodayCard'
 import { SyllabusOverlay, SyllabusPanel, type SyllabusObjective } from '@/components/today/SyllabusPanel'
 import {
+  AnalyticsLockedPanel,
   AnalyticsLockedTile,
   AnalyticsTile,
   DaysLeft,
-  PaceMyPlanRow,
   SyllabusTile,
   WeekRow,
 } from '@/components/today/TodayTiles'
 import { GROUND, OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useExamProgress } from '@/contexts/examProgress'
-import { LOCALIZED_EXAMS } from '@/data/examSittings'
 import { EXAM_ID_TO_TRACK_NAME } from '@/data/tracks'
 import { useAccuracyTrend } from '@/hooks/useAccuracyTrend'
 import { winConcept } from '@/lib/analyticsInsights'
@@ -62,11 +63,13 @@ import { requestProCelebration } from '@/lib/proCelebration'
 import type { QuestContext } from '@/lib/quests'
 import { computeExamReadiness } from '@/lib/readiness'
 import { localDayKey } from '@/lib/streak'
-import { daysBetween, todayISO } from '@/lib/studyPlan'
+import { addDays, daysBetween, todayISO, type StudyPlan } from '@/lib/studyPlan'
+import { vacationTester } from '@/lib/studyVacation'
 import { supabase } from '@/lib/supabase'
-import { syllabusObjectives } from '@/lib/syllabusObjectives'
-import { dayNote, dayPractice, dayTitle, planDayView, planTickPct, sessionConceptKeys, sessionWalk, weeksAround } from '@/lib/todaySession'
+import { planShare, syllabusObjectives } from '@/lib/syllabusObjectives'
+import { dayNote, dayPractice, dayTitle, planDayView, planTickPct, sessionConceptKeys, sessionPlanItems, sessionWalk, weeksAround } from '@/lib/todaySession'
 import { cn } from '@/lib/utils'
+import { examAccentStyle } from '@/lib/examColors'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
@@ -76,7 +79,7 @@ import { upgradePath } from '@/lib/upgradeBenefits'
 
 // Lazy: none of these is on Today's first paint.
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
-const AnalyticsSummaryPeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsSummaryPeek })))
+const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
@@ -114,7 +117,15 @@ export default function Dashboard() {
   const [analyticsAsked, setAnalyticsAsked] = useState(
     () => new URLSearchParams(location.search).get('show') === 'analytics',
   )
-  const [planConfigStep, setPlanConfigStep] = useState<1 | 2 | 3 | null>(null)
+  // A plan setting being changed, and whether Your plan opened it (Back returns there).
+  const [planStep, setPlanStep] = useState<{ step: PlanStep; fromSheet: boolean } | null>(null)
+  const [planStepError, setPlanStepError] = useState<string | null>(null)
+  /** The plan sheet, or the Study vacation sheet opened from it. */
+  const [planPanel, setPlanPanel] = useState<'plan' | 'vacation' | 'refresh' | null>(null)
+  // The plan on screen when Refresh was pressed: the forming plays once a newer one arrives.
+  const [refreshedFrom, setRefreshedFrom] = useState<StudyPlan | null>(null)
+  /** Today is a study vacation day and the reader chose to study anyway. */
+  const [studyAnyway, setStudyAnyway] = useState(false)
   // The daily email's footer links to /dashboard?reminders=1. The email's
   // settings live in Settings now; the link still opens them here.
   const [remindersOpen, setRemindersOpen] = useState(
@@ -279,6 +290,13 @@ export default function Dashboard() {
       : []),
     [activeSyllabus, readiness, examRecords, todayKeys, now],
   )
+  // Today's study plan's share of the syllabus bar: its one part in the exam's colour.
+  const planPart = useMemo(
+    () => (activeSyllabus && readiness
+      ? planShare(activeSyllabus, readiness, examRecords, sessionPlanItems(session.view), now)
+      : null),
+    [activeSyllabus, readiness, examRecords, session.view, now],
+  )
   const syllabusRoute = activeSyllabus?.fileName ? wikiRoute({ kind: 'exam', name: activeSyllabus.fileName }) : '/wiki'
 
   // A square opens its concept in the reader, walking the whole syllabus (the
@@ -337,7 +355,31 @@ export default function Dashboard() {
   const examDay = targetDate ? new Date(`${targetDate}T00:00:00`) : null
   const dateLabel = examDay ? examDay.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : null
   const shortDate = examDay ? examDay.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null
-  const examDateStep: 1 | 2 = activeKey && (LOCALIZED_EXAMS[activeKey]?.length ?? 0) > 0 ? 2 : 1
+  // The plan sheet's rows open their step, the sheet closing behind it. Ready by
+  // with no exam date asks the date first.
+  const openPlanStep = (step: PlanStep, fromSheet = true) => {
+    setPlanPanel(null)
+    setPlanStepError(null)
+    setPlanStep({ step: step === 'ready' && !targetDate ? 'date' : step, fromSheet })
+  }
+  // A setting saved: the plan is built again and, for a paid plan, plays forming.
+  const rebuildPlan = () => {
+    setPlanStep(null)
+    regeneratePlan()
+    if (plan) {
+      setRefreshedFrom(computedPlan)
+      setPlanPanel('refresh')
+    }
+  }
+
+  // ── Study vacation: the days a paid plan keeps free ───────────────────────
+  // Only days before the exam: a day off after it means nothing to the plan.
+  const isVacation = useMemo(() => {
+    if (!isPro) return () => false
+    const test = vacationTester(planConfig)
+    return (day: string) => (!targetDate || day < targetDate) && test(day)
+  }, [isPro, planConfig, targetDate])
+  const vacationToday = isPro && !!plan && isVacation(today) && !studyAnyway
 
   // ── Analytics (Pro): read above, with the session ─────────────────────────
   const accuracyPct = trends ? accuracyPercent(trends[TILE_SPAN].total) : null
@@ -402,7 +444,6 @@ export default function Dashboard() {
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
       missedToday={0}
       onFixMissed={() => {}}
-      onKeepGoing={() => {}}
       expanded={wide}
       otherDay={{ title: dayTitle(shownDay), onToday: backToToday }}
       reading={otherDayReading}
@@ -416,9 +457,13 @@ export default function Dashboard() {
         dayPractice(sessions, examLabel, shownDay, iso => localDayKey(new Date(iso))),
         activeSyllabus?.examLabel ?? 'this exam',
         isPro,
+        isVacation(shownDay),
       )}
       onToday={backToToday}
+      upgradeTo={!isPro && !subscriptionLoading && shownDay > today ? upgradePath('plan') : undefined}
     />
+  ) : vacationToday ? (
+    <VacationTodayCard onStudyAnyway={() => setStudyAnyway(true)} onEditPlan={() => setPlanPanel('plan')} />
   ) : session.view ? (
     <SessionCard
       view={session.view}
@@ -429,9 +474,9 @@ export default function Dashboard() {
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
       missedToday={session.missedToday.length}
       onFixMissed={session.fixMissed}
-      onKeepGoing={session.keepGoing}
       expanded={wide}
       reading={todayReading}
+      pace={!isPro && !subscriptionLoading ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
   ) : session.empty ? (
     <section aria-label="Today's session" className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5 lg:rounded-3xl lg:p-7')}>
@@ -464,7 +509,7 @@ export default function Dashboard() {
 
   return (
     <>
-    <div className={cn(GROUND, 'relative min-h-dvh')}>
+    <div className={cn(GROUND, 'relative min-h-dvh')} style={activeKey ? examAccentStyle(activeKey) : undefined}>
       <div>
         <div
           className="mx-auto w-full max-w-[460px] px-3 pb-6 pt-3 lg:max-w-[1104px] lg:px-8 lg:pb-14 lg:pt-10"
@@ -502,49 +547,50 @@ export default function Dashboard() {
             <div className="flex items-start gap-10">
               <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{podcast}</div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
-                <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} />
-                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} />
+                <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
+                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} />
                 <div className="border-t border-border pt-7">
                   <SyllabusPanel
                     pct={syllabusPct}
                     gain={gain}
                     tick={tick}
+                    plan={planPart}
                     objectives={objectives}
                     onConcept={openSyllabusConcept}
                     current={readingConcept}
                     onOpen={() => setOverlay('syllabus')}
                   />
                 </div>
-                {!isPro && !subscriptionLoading && (
-                  <PaceMyPlanRow to={upgradePath('plan')} dateLabel={shortDate} />
-                )}
                 <div className="border-t border-border pt-7">
-                  {isPro && trends && answerRows && accuracyPct !== null && examLabel ? (
-                    <button
-                      type="button"
-                      onClick={() => setOverlay('analytics')}
-                      aria-haspopup="dialog"
-                      aria-label={`Analytics, last ${TILE_SPAN} days`}
-                      data-testid="today-analytics"
-                      className="flex w-full flex-wrap items-end gap-x-10 gap-y-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <h2 className="flex basis-full items-center gap-2 text-xl font-bold">
+                  {subscriptionLoading ? null : !isPro ? (
+                    <AnalyticsLockedPanel to={upgradePath('analytics')} />
+                  ) : trends && answerRows && accuracyPct !== null && examLabel ? (
+                    <div className="flex flex-col gap-4" data-testid="today-analytics-panel">
+                      <button
+                        type="button"
+                        onClick={() => setOverlay('analytics')}
+                        aria-haspopup="dialog"
+                        aria-label={`Analytics: ${accuracyPct}% accuracy over ${TILE_SPAN} days`}
+                        data-testid="today-analytics"
+                        className="flex items-center gap-2 self-start rounded-lg text-xl font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
                         Analytics
                         <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                      </h2>
-                      <Suspense fallback={null}>
-                        <AnalyticsSummaryPeek
+                      </button>
+                      <Suspense fallback={<div className="h-[220px]" />}>
+                        <AnalyticsPanel
                           trends={trends}
                           rows={answerRows}
                           examLabel={examLabel}
                           syllabus={activeSyllabus}
                           questions={allQuestions}
-                          accuracyPct={accuracyPct}
+                          onOpen={() => setOverlay('analytics')}
+                          onConcept={openSyllabusConcept}
                         />
                       </Suspense>
-                    </button>
+                    </div>
                   ) : (
-                    <div className="max-w-[240px]">{subscriptionLoading ? null : analyticsTile}</div>
+                    <div className="max-w-[240px]">{analyticsTile}</div>
                   )}
                 </div>
               </section>
@@ -552,14 +598,11 @@ export default function Dashboard() {
           ) : (
             // Phone: everything down to Start on the first screen.
             <>
-              <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => setPlanConfigStep(examDateStep)} className={cn('px-2 pt-5', dim)} />
-              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} className={cn('-mx-0.5 pt-4', dim)} />
+              <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
+              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} className={cn('-mx-0.5 pt-4', dim)} />
               <div className="pt-4">{sessionCard}{podcast}</div>
-              {!isPro && !subscriptionLoading && (
-                <PaceMyPlanRow to={upgradePath('plan')} dateLabel={shortDate} className={cn('mt-2.5', dim)} />
-              )}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
-                <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} />
+                <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}
               </div>
             </>
@@ -573,9 +616,11 @@ export default function Dashboard() {
 
     {overlay === 'syllabus' && activeSyllabus && (
       <SyllabusOverlay
+        accent={activeKey ? examAccentStyle(activeKey) : undefined}
         pct={syllabusPct}
         gain={gain}
         tick={tick}
+        plan={planPart}
         objectives={objectives}
         onConcept={openSyllabusConcept}
         current={readingConcept}
@@ -587,6 +632,7 @@ export default function Dashboard() {
     {overlay === 'analytics' && isPro && activeSyllabus && activeKey && examLabel && (
       <Suspense fallback={null}>
         <AnalyticsOverlay
+          accent={examAccentStyle(activeKey)}
           trends={trends}
           rows={answerRows}
           examLabel={examLabel}
@@ -608,17 +654,60 @@ export default function Dashboard() {
         onClose={() => setLengthOpen(false)}
       />
     )}
-    {planConfigStep !== null && activeSyllabus && (
-      <StudyPlanConfigModal
+    {planStep && activeSyllabus && activeKey && (
+      <PlanStepSheet
+        step={planStep.step}
+        exam={{ examId: activeSyllabus.examId, key: activeKey, name: activeSyllabus.examLabel }}
+        examDate={targetDate}
+        config={planConfig}
+        error={planStepError}
+        onBack={planStep.fromSheet ? () => { setPlanStep(null); setPlanPanel('plan') } : undefined}
+        onClose={() => setPlanStep(null)}
+        onExamDate={async date => {
+          if (!await updateTargetDate(activeKey, date)) {
+            setPlanStepError("The date wasn't saved. Check your connection and try again.")
+            return
+          }
+          // A ready date on or after the new exam date no longer means anything.
+          if (planConfig.targetReadyDate && (!date || planConfig.targetReadyDate >= date)) {
+            updatePlanConfig({ targetReadyDate: null })
+          }
+          rebuildPlan()
+        }}
+        onReadyDate={date => { updatePlanConfig({ targetReadyDate: date }); rebuildPlan() }}
+        onOrder={order => { updatePlanConfig({ targetStrengthLevel: order }); rebuildPlan() }}
+      />
+    )}
+    {planPanel === 'plan' && activeSyllabus && (
+      <PlanSheet
+        examLabel={activeSyllabus.examLabel}
         config={planConfig}
         examDate={targetDate}
-        examLabel={activeSyllabus.examLabel}
-        examId={activeKey ?? undefined}
-        initialStep={planConfigStep}
-        isPro={isPro}
+        today={today}
+        onExamDate={() => openPlanStep('date')}
+        onReadyDate={() => openPlanStep('ready')}
+        onOrder={() => openPlanStep('order')}
+        onVacation={() => setPlanPanel('vacation')}
+        onRefresh={() => { setRefreshedFrom(computedPlan); regeneratePlan(); setPlanPanel('refresh') }}
+        onClose={() => setPlanPanel(null)}
+      />
+    )}
+    {planPanel === 'refresh' && activeSyllabus && activeKey && (
+      <PlanRefreshSheet
+        plan={!planLoading && computedPlan && computedPlan !== refreshedFrom ? computedPlan : null}
+        examDate={targetDate}
+        examKey={activeKey}
+        examName={activeSyllabus.examLabel}
+        onDone={() => setPlanPanel(null)}
+      />
+    )}
+    {planPanel === 'vacation' && (
+      <VacationSheet
+        config={planConfig}
+        today={today}
+        lastDay={targetDate ?? addDays(today, 365)}
         onSave={next => { updatePlanConfig(next); regeneratePlan() }}
-        onExamDateChange={date => { if (activeKey) updateTargetDate(activeKey, date) }}
-        onClose={() => setPlanConfigStep(null)}
+        onClose={() => setPlanPanel('plan')}
       />
     )}
     {!isGuest && DAILY_PLAN_EMAIL_ENABLED && remindersOpen && (

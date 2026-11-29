@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The bathtub-shaped hazard curve: high in infancy, low and flat through the useful life, rising again with wear-out</title>
+  <title>Five frames, one for those alive at each age 1 to 5, each filled from the bottom by the share of them dying now, h(x) = 0.1x: 0.1, 0.2, 0.3, 0.4 and 0.5 of those still alive</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,33 +42,38 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="60" y1="346" x2="336" y2="346" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="60" y1="346" x2="60" y2="86" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="60" y1="346" x2="60" y2="350" class="tick"/>
-    <text x="60" y="362" text-anchor="middle" class="sm dim">0</text>
-    <line x1="126.5" y1="346" x2="126.5" y2="350" class="tick"/>
-    <text x="126.5" y="362" text-anchor="middle" class="sm dim">25</text>
-    <line x1="193" y1="346" x2="193" y2="350" class="tick"/>
-    <text x="193" y="362" text-anchor="middle" class="sm dim">50</text>
-    <line x1="259.5" y1="346" x2="259.5" y2="350" class="tick"/>
-    <text x="259.5" y="362" text-anchor="middle" class="sm dim">75</text>
-    <line x1="326" y1="346" x2="326" y2="350" class="tick"/>
-    <text x="326" y="362" text-anchor="middle" class="sm dim">100</text>
-    <text x="326" y="378" text-anchor="end" class="sm dim">age t</text>
-    <text x="56" y="82" text-anchor="start" class="sm dim">h(t)</text>
-    <polygon points="60,346 60,176 62.22,195.45 64.43,212.38 66.65,227.11 68.87,239.93 71.08,251.08 73.3,260.79 75.52,269.22 77.73,276.56 79.95,282.94 82.17,288.48 84.38,293.29 86.6,297.47 88.82,301.09 91.03,304.22 93.25,306.93 95.47,309.27 97.68,311.28 99.9,313.01 102.12,314.49 104.33,315.75 106.55,316.81 108.77,317.7 110.98,318.44 113.2,319.05 115.42,319.53 117.63,319.91 119.85,320.19 122.07,320.39 124.28,320.51 126.5,320.55 128.72,320.53 130.93,320.45 133.15,320.31 135.37,320.12 137.58,319.88 139.8,319.59 142.02,319.26 144.23,318.88 146.45,318.47 148.67,318.01 150.88,317.52 153.1,316.99 155.32,316.42 157.53,315.81 159.75,315.16 161.97,314.48 164.18,313.76 166.4,313.01 168.62,312.22 170.83,311.39 173.05,310.52 175.27,309.62 177.48,308.67 179.7,307.69 181.92,306.67 184.13,305.61 186.35,304.51 188.57,303.37 190.78,302.19 193,300.96 195.22,299.7 197.43,298.39 199.65,297.04 201.87,295.64 204.08,294.2 206.3,292.71 208.52,291.18 210.73,289.6 212.95,287.97 215.17,286.29 217.38,284.57 219.6,282.79 221.82,280.97 224.03,279.09 226.25,277.17 228.47,275.19 230.68,273.16 232.9,271.07 235.12,268.93 237.33,266.74 239.55,264.49 241.77,262.18 243.98,259.82 246.2,257.4 248.42,254.92 250.63,252.38 252.85,249.78 255.07,247.13 257.28,244.41 259.5,241.62 261.72,238.78 263.93,235.87 266.15,232.9 268.37,229.87 270.58,226.77 272.8,223.6 275.02,220.37 277.23,217.07 279.45,213.7 281.67,210.26 283.88,206.75 286.1,203.17 288.32,199.53 290.53,195.81 292.75,192.02 294.97,188.15 297.18,184.21 299.4,180.2 301.62,176.11 303.83,171.95 306.05,167.71 308.27,163.39 310.48,159 312.7,154.52 314.92,149.97 317.13,145.34 319.35,140.63 321.57,135.83 323.78,130.96 326,126 326,346" fill="#e11d48" fill-opacity="0.12" stroke="none"/>
-    <polyline points="60,176 61.48,189.27 62.96,201.36 64.43,212.38 65.91,222.43 67.39,231.58 68.87,239.93 70.34,247.54 71.82,254.47 73.3,260.79 74.78,266.54 76.26,271.78 77.73,276.56 79.21,280.91 80.69,284.87 82.17,288.48 83.64,291.76 85.12,294.75 86.6,297.47 88.08,299.94 89.56,302.18 91.03,304.22 92.51,306.07 93.99,307.75 95.47,309.27 96.94,310.65 98.42,311.89 99.9,313.01 101.38,314.02 102.86,314.93 104.33,315.75 105.81,316.48 107.29,317.13 108.77,317.7 110.24,318.21 111.72,318.66 113.2,319.05 114.68,319.39 116.16,319.67 117.63,319.91 119.11,320.11 120.59,320.27 122.07,320.39 123.54,320.47 125.02,320.53 126.5,320.55 127.98,320.54 129.46,320.51 130.93,320.45 132.41,320.36 133.89,320.25 135.37,320.12 136.84,319.96 138.32,319.79 139.8,319.59 141.28,319.37 142.76,319.14 144.23,318.88 145.71,318.61 147.19,318.32 148.67,318.01 150.14,317.69 151.62,317.35 153.1,316.99 154.58,316.61 156.06,316.22 157.53,315.81 159.01,315.38 160.49,314.94 161.97,314.48 163.44,314.01 164.92,313.52 166.4,313.01 167.88,312.49 169.36,311.94 170.83,311.39 172.31,310.81 173.79,310.22 175.27,309.62 176.74,308.99 178.22,308.35 179.7,307.69 181.18,307.02 182.66,306.32 184.13,305.61 185.61,304.88 187.09,304.14 188.57,303.37 190.04,302.59 191.52,301.78 193,300.96 194.48,300.12 195.96,299.27 197.43,298.39 198.91,297.49 200.39,296.57 201.87,295.64 203.34,294.68 204.82,293.71 206.3,292.71 207.78,291.69 209.26,290.65 210.73,289.6 212.21,288.52 213.69,287.41 215.17,286.29 216.64,285.15 218.12,283.98 219.6,282.79 221.08,281.58 222.56,280.35 224.03,279.09 225.51,277.82 226.99,276.51 228.47,275.19 229.94,273.84 231.42,272.47 232.9,271.07 234.38,269.65 235.86,268.21 237.33,266.74 238.81,265.24 240.29,263.73 241.77,262.18 243.24,260.61 244.72,259.02 246.2,257.4 247.68,255.75 249.16,254.08 250.63,252.38 252.11,250.66 253.59,248.9 255.07,247.13 256.54,245.32 258.02,243.49 259.5,241.62 260.98,239.74 262.46,237.82 263.93,235.87 265.41,233.9 266.89,231.9 268.37,229.87 269.84,227.81 271.32,225.72 272.8,223.6 274.28,221.45 275.76,219.27 277.23,217.07 278.71,214.83 280.19,212.56 281.67,210.26 283.14,207.93 284.62,205.57 286.1,203.17 287.58,200.75 289.06,198.3 290.53,195.81 292.01,193.29 293.49,190.74 294.97,188.15 296.44,185.53 297.92,182.88 299.4,180.2 300.88,177.48 302.36,174.73 303.83,171.95 305.31,169.13 306.79,166.28 308.27,163.39 309.74,160.47 311.22,157.52 312.7,154.52 314.18,151.5 315.66,148.44 317.13,145.34 318.61,142.21 320.09,139.04 321.57,135.83 323.04,132.59 324.52,129.31 326,126" class="curve" stroke="#e11d48" stroke-width="2.4"/>
-    <text x="81.28" y="191" text-anchor="start" class="sm bold">infant</text>
-    <text x="182.36" y="266" text-anchor="middle" class="sm bold">useful life</text>
-    <text x="272.8" y="141" text-anchor="end" class="sm bold">wear-out</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="43" y="106" width="38" height="220" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="43" y="304" width="38" height="22" fill="var(--s1)"/>
+    <text x="62.00" y="294.00" text-anchor="middle" class="bold" style="font-size:16.8px">0.1</text>
+    <rect x="102" y="106" width="38" height="220" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="102" y="282" width="38" height="44" fill="var(--s1)"/>
+    <text x="121.00" y="272.00" text-anchor="middle" class="bold" style="font-size:16.8px">0.2</text>
+    <rect x="161" y="106" width="38" height="220" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="161" y="260" width="38" height="66" fill="var(--s1)"/>
+    <text x="180.00" y="250.00" text-anchor="middle" class="bold" style="font-size:16.8px">0.3</text>
+    <rect x="220" y="106" width="38" height="220" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="220" y="238" width="38" height="88" fill="var(--s1)"/>
+    <text x="239.00" y="228.00" text-anchor="middle" class="bold" style="font-size:16.8px">0.4</text>
+    <rect x="279" y="106" width="38" height="220" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="279" y="216" width="38" height="110" fill="var(--s1)"/>
+    <text x="298.00" y="206.00" text-anchor="middle" class="bold" style="font-size:16.8px">0.5</text>
+    <line x1="33" y1="326" x2="327" y2="326" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="62" y1="326" x2="62" y2="332" stroke="var(--s1)" stroke-width="2"/>
+    <text x="62.00" y="347.00" text-anchor="middle" style="font-size:14.4px">1</text>
+    <line x1="121" y1="326" x2="121" y2="332" stroke="var(--s1)" stroke-width="2"/>
+    <text x="121.00" y="347.00" text-anchor="middle" style="font-size:14.4px">2</text>
+    <line x1="180" y1="326" x2="180" y2="332" stroke="var(--s1)" stroke-width="2"/>
+    <text x="180.00" y="347.00" text-anchor="middle" style="font-size:14.4px">3</text>
+    <line x1="239" y1="326" x2="239" y2="332" stroke="var(--s1)" stroke-width="2"/>
+    <text x="239.00" y="347.00" text-anchor="middle" style="font-size:14.4px">4</text>
+    <line x1="298" y1="326" x2="298" y2="332" stroke="var(--s1)" stroke-width="2"/>
+    <text x="298.00" y="347.00" text-anchor="middle" style="font-size:14.4px">5</text>
+    <text x="180.00" y="90.00" text-anchor="middle" class="bold" style="font-size:15.6px">alive at age x</text>
   </g>
 </svg>

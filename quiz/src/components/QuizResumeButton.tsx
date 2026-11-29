@@ -109,6 +109,7 @@ export function QuizResumeButton() {
               variant="outline"
               size="sm"
               onClick={handleLeave}
+              data-sound="discard"
               className="text-destructive hover:text-destructive"
             >
               Leave

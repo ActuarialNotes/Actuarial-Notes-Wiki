@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Three bodily injury awards of $40,000, $120,000 and $350,000 cut by a dashed $45,000 deductible line to $0, $75,000 and $305,000 paid</title>
+  <title>Four assessed awards as bars: $350,000, $120,000 and $40,000 above the threshold line, each with the $45,000 deductible hatched off its start so $305,000, $75,000 and $0 are paid, and the $18,000 claim below the line dashed, failing the threshold</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,28 +42,32 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars144512" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <text x="40" y="128" text-anchor="start" class="sm dim">$40,000</text>
-    <line x1="67.9" y1="132" x2="67.9" y2="174" class="thin dash" stroke="#7c3aed" stroke-width="1.6"/>
-    <rect x="40" y="138" width="24.8" height="30" rx="3" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.1"/>
-    <rect x="67.9" y="138" width="0" height="30" rx="3" fill="#e11d48" fill-opacity="0.65"/>
-    <text x="72.8" y="158" text-anchor="start" class="sm bold">$0</text>
-    <text x="40" y="220" text-anchor="start" class="sm dim">$120,000</text>
-    <line x1="67.9" y1="224" x2="67.9" y2="266" class="thin dash" stroke="#7c3aed" stroke-width="1.6"/>
-    <rect x="40" y="230" width="74.4" height="30" rx="3" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.1"/>
-    <rect x="67.9" y="230" width="46.5" height="30" rx="3" fill="#d97706" fill-opacity="0.65"/>
-    <text x="122.4" y="250" text-anchor="start" class="sm bold">$75,000</text>
-    <text x="40" y="312" text-anchor="start" class="sm dim">$350,000</text>
-    <line x1="67.9" y1="316" x2="67.9" y2="358" class="thin dash" stroke="#7c3aed" stroke-width="1.6"/>
-    <rect x="40" y="322" width="217" height="30" rx="3" fill="var(--soft)" stroke="var(--edge)" stroke-width="1.1"/>
-    <rect x="67.9" y="322" width="189.1" height="30" rx="3" fill="#059669" fill-opacity="0.65"/>
-    <text x="265" y="342" text-anchor="start" class="sm bold">$305,000</text>
-    <line x1="67.9" y1="358" x2="67.9" y2="368" class="thin dash" stroke="#7c3aed" stroke-width="1.6"/>
-    <text x="67.9" y="382" text-anchor="middle" class="sm bold">deductible</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <text x="38.00" y="116.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">D</tspan></text>
+    <rect x="52" y="96" width="34.2" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="86.2" y="96" width="231.8" height="28" fill="var(--s1)"/>
+    <text x="202.10" y="116.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">$305,000</text>
+    <text x="38.00" y="192.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">C</tspan></text>
+    <rect x="52" y="172" width="34.2" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="86.2" y="172" width="57" height="28" fill="var(--s1)"/>
+    <text x="153.20" y="192.00" text-anchor="start" class="bold" style="font-size:14.4px">$75,000</text>
+    <text x="38.00" y="268.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">B</tspan></text>
+    <rect x="52" y="248" width="30.4" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="92.40" y="268.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text>
+    <line x1="28" y1="304" x2="332" y2="304" stroke="var(--s1)" stroke-width="3"/>
+    <text x="332.00" y="294.00" text-anchor="end" class="bold" style="font-size:14.4px">threshold</text>
+    <text x="38.00" y="346.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">A</tspan></text>
+    <rect x="52" y="326" width="13.68" height="28" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="75.68" y="346.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text>
+    <line x1="86.2" y1="84" x2="86.2" y2="300" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="92.20" y="80.00" text-anchor="start" class="bold" style="font-size:14.4px">deductible</text>
   </g>
 </svg>

@@ -50,7 +50,6 @@ const SHARED_OVERLAYS = [
   'components/wiki/LearningProgressModal.tsx',
   'components/wiki/ChooseSyllabusModal.tsx',
   'components/ConceptDetailModal.tsx',
-  'components/StudyPlanConfigModal.tsx',
   'components/KeyboardShortcutsHelp.tsx',
 ]
 

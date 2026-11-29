@@ -7,6 +7,7 @@
 // Kept apart from the list itself (AllExamsList.tsx), which reads the sitting
 // tables and stays out of the pages' first chunk.
 
+import type { ReactNode } from 'react'
 import { Plus } from 'lucide-react'
 import { LogoTile } from '@/components/LogoTile'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
@@ -26,12 +27,14 @@ const SCOPES: readonly { value: ExamScope; label: string }[] = [
 ]
 
 export function ExamScopeSwitch({
-  value, onChange, yoursLabel, className,
+  value, onChange, yoursLabel, allLabel, className,
 }: {
   value: ExamScope
   onChange: (next: ExamScope) => void
   /** The first option's name where it is one exam rather than the reader's (Resources: "Exam 5"). */
-  yoursLabel?: string
+  yoursLabel?: ReactNode
+  /** The second option's name, where it carries a count (Flashcards: "All exams · 77"). */
+  allLabel?: ReactNode
   className?: string
 }) {
   return (
@@ -48,11 +51,11 @@ export function ExamScopeSwitch({
           aria-pressed={s.value === value}
           onClick={() => onChange(s.value)}
           className={cn(
-            'h-10 rounded-[20px] text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'flex h-10 items-center justify-center gap-1.5 rounded-[20px] text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             s.value === value ? 'bg-foreground font-bold text-background' : 'font-semibold',
           )}
         >
-          {s.value === 'yours' && yoursLabel ? yoursLabel : s.label}
+          {s.value === 'yours' && yoursLabel ? yoursLabel : s.value === 'all' && allLabel ? allLabel : s.label}
         </button>
       ))}
     </div>

@@ -39,7 +39,7 @@ export const DEADLINE_SOON_DAYS = 14
 
 const CARD =
   'group relative w-full overflow-hidden rounded-xl bg-card text-left text-card-foreground shadow-[var(--shadow-card)] ' +
-  'transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg motion-safe:hover:-translate-y-0.5 ' +
+  'transition-[box-shadow,transform] duration-200 ease-paper hover:shadow-lg motion-safe:hover:-translate-y-0.5 ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
 /** The exams a product is for, as a row of the ladder's own tiles. */
@@ -127,8 +127,8 @@ export function ProductCard({ item, onOpen, reviewCount = 0 }: { item: StoreItem
     <button
       type="button"
       onClick={onOpen}
-      data-sound="open"
       data-testid={`store-item-${item.id}`}
+      data-flip={`store:${item.id}`}
       className={cn(CARD, 'flex flex-row sm:flex-col')}
     >
       <ArtStage
@@ -190,8 +190,8 @@ export function BookCard({ item, onOpen }: { item: Extract<StoreItem, { type: 'b
     <button
       type="button"
       onClick={onOpen}
-      data-sound="open"
       data-testid={`store-item-${item.id}`}
+      data-flip={`store:${item.id}`}
       className={cn(CARD, 'flex flex-row sm:flex-col')}
     >
       <ArtStage
@@ -301,8 +301,8 @@ export function RegistrationTicket({ item, today, onOpen }: { item: StoreItem; t
     <button
       type="button"
       onClick={onOpen}
-      data-sound="open"
       data-testid={`store-item-${item.id}`}
+      data-flip={`store:${item.id}`}
       style={artAccentStyle(examKey)}
       className={cn(CARD, 'flex flex-col')}
     >

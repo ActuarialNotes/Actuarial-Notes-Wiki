@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A dashed $1M lump sum beside the solid $900k that buys the annuity instead, and the annuity's comb of $52k payments running for 30 years</title>
+  <title>A dashed $1M lump sum beside the outlined $900k that buys an annuity instead, the annuity turned into a row of solid $52k payments standing on a time line for 30 years</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,55 +42,59 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ah059669" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#059669"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="24" y="110" width="42" height="224" rx="3" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <text x="45" y="102" text-anchor="middle" class="bold">$1M</text>
-    <rect x="84" y="132.4" width="42" height="201.6" rx="3" fill="#059669" fill-opacity="0.6"/>
-    <text x="105" y="124.4" text-anchor="middle" class="bold">$900k</text>
-    <text x="45" y="354" text-anchor="middle" class="sm bold">lump sum</text>
-    <text x="105" y="354" text-anchor="middle" class="sm bold">annuity</text>
-    <rect x="143" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="149.27" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="155.54" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="161.8" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="168.07" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="174.34" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="180.6" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="186.87" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="193.14" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="199.4" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="205.67" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="211.94" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="218.2" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="224.47" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="230.74" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="237" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="243.27" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="249.54" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="255.8" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="262.07" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="268.34" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="274.6" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="280.87" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="287.14" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="293.4" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="299.67" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="305.94" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="312.2" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="318.47" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <rect x="324.74" y="322.35" width="4.26" height="11.65" rx="1" fill="#059669" fill-opacity="0.8"/>
-    <line x1="138" y1="334" x2="332" y2="334" class="axis"/>
-    <line x1="130" y1="200" x2="170" y2="300" class="thin" stroke="#059669" stroke-width="1.6" marker-end="url(#ah059669)"/>
-    <text x="236" y="310.35" text-anchor="middle" class="sm bold">$52k a year</text>
-    <path d="M142,340 v4.8 H231 q5,0 5,4.4 q0,-4.4 5,-4.4 H330 v-4.8" class="thin" stroke="var(--dim)" stroke-width="1.2"/>
-    <text x="236" y="359" text-anchor="middle" class="sm bold">30 years</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="30" y="90" width="34" height="240" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="47.00" y="80.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">$1M</tspan></text>
+    <rect x="74" y="114" width="34" height="216" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="91.00" y="104.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">$900k</tspan></text>
+    <text x="69.00" y="354.00" text-anchor="middle" class="bold" style="font-size:13.2px">lump sum</text>
+    <text x="91.00" y="228.00" text-anchor="middle" class="bold" style="font-size:13.2px">buys</text>
+    <line x1="22" y1="330" x2="332" y2="330" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="151.13" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="157" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="162.87" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="168.73" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="174.6" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="180.47" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="186.33" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="192.2" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="198.07" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="203.93" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="209.8" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="215.67" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="221.53" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="227.4" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="233.27" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="239.13" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="245" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="250.87" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="256.73" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="262.6" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="268.47" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="274.33" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="280.2" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="286.07" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="291.93" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="297.8" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="303.67" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="309.53" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="315.4" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <rect x="321.27" y="317.52" width="3.6" height="12.48" fill="var(--s1)"/>
+    <line x1="114.00" y1="270.00" x2="154.00" y2="270.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <line x1="154" y1="270" x2="154" y2="311.52" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="152.93" y1="330" x2="152.93" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <text x="152.93" y="354.00" text-anchor="middle" style="font-size:13.2px">1</text>
+    <line x1="323.07" y1="330" x2="323.07" y2="336" stroke="var(--s1)" stroke-width="2"/>
+    <text x="323.07" y="354.00" text-anchor="middle" style="font-size:13.2px">30</text>
+    <text x="238.00" y="354.00" text-anchor="middle" style="font-size:13.2px">years</text>
+    <text x="250.00" y="303.52" text-anchor="middle" class="bold" style="font-size:14.4px">$52k a year</text>
   </g>
 </svg>

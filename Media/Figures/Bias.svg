@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>An estimator's sampling distribution centred at E[θ̂], off the true θ by the bias, with its spread marked</title>
+  <title>The same pile of estimates moved left of the target θ: its balance point E[θ̂], an outline triangle, sits off the solid triangle at θ, and the gap between them, a solid bar, is the bias</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,27 +42,44 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
-  <defs>
-    <marker id="ahvaraxis" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--axis)"/></marker>
-  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="40" y1="344" x2="330" y2="344" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="40" y1="344" x2="40" y2="86" class="thin" stroke="var(--axis)" stroke-width="1.1" marker-end="url(#ahvaraxis)"/>
-    <line x1="159" y1="344" x2="159" y2="348" class="tick"/>
-    <text x="159" y="360" text-anchor="middle" class="sm dim">θ</text>
-    <polyline points="40,344 41.56,344 43.11,344 44.67,344 46.22,344 47.78,344 49.33,344 50.89,344 52.44,344 54,344 55.56,344 57.11,344 58.67,344 60.22,344 61.78,344 63.33,344 64.89,344 66.44,344 68,344 69.56,344 71.11,344 72.67,344 74.22,344 75.78,344 77.33,344 78.89,344 80.44,344 82,344 83.56,344 85.11,344 86.67,344 88.22,344 89.78,344 91.33,343.99 92.89,343.99 94.44,343.99 96,343.99 97.56,343.98 99.11,343.98 100.67,343.97 102.22,343.96 103.78,343.95 105.33,343.94 106.89,343.92 108.44,343.9 110,343.88 111.56,343.85 113.11,343.81 114.67,343.76 116.22,343.71 117.78,343.64 119.33,343.55 120.89,343.45 122.44,343.33 124,343.18 125.56,343 127.11,342.79 128.67,342.54 130.22,342.24 131.78,341.89 133.33,341.47 134.89,340.99 136.44,340.43 138,339.78 139.56,339.03 141.11,338.16 142.67,337.16 144.22,336.03 145.78,334.74 147.33,333.28 148.89,331.63 150.44,329.77 152,327.7 153.56,325.39 155.11,322.82 156.67,319.99 158.22,316.87 159.78,313.46 161.33,309.74 162.89,305.7 164.44,301.33 166,296.63 167.56,291.6 169.11,286.23 170.67,280.54 172.22,274.54 173.78,268.23 175.33,261.64 176.89,254.79 178.44,247.71 180,240.43 181.56,233 183.11,225.44 184.67,217.82 186.22,210.17 187.78,202.56 189.33,195.04 190.89,187.67 192.44,180.51 194,173.63 195.56,167.07 197.11,160.91 198.67,155.2 200.22,149.99 201.78,145.33 203.33,141.28 204.89,137.87 206.44,135.14 208,133.11 209.56,131.81 211.11,131.25 212.67,131.44 214.22,132.37 215.78,134.04 217.33,136.42 218.89,139.5 220.44,143.23 222,147.59 223.56,152.53 225.11,157.99 226.67,163.94 228.22,170.31 229.78,177.03 231.33,184.06 232.89,191.33 234.44,198.79 236,206.36 237.56,213.99 239.11,221.63 240.67,229.23 242.22,236.73 243.78,244.1 245.33,251.28 246.89,258.25 248.44,264.97 250,271.42 251.56,277.58 253.11,283.43 254.67,288.96 256.22,294.16 257.78,299.02 259.33,303.55 260.89,307.76 262.44,311.64 264,315.2 265.56,318.47 267.11,321.44 268.67,324.14 270.22,326.57 271.78,328.76 273.33,330.72 274.89,332.47 276.44,334.03 278,335.4 279.56,336.62 281.11,337.68 282.67,338.61 284.22,339.42 285.78,340.12 287.33,340.72 288.89,341.24 290.44,341.69 292,342.07 293.56,342.39 295.11,342.67 296.67,342.9 298.22,343.09 299.78,343.26 301.33,343.39 302.89,343.5 304.44,343.6 306,343.67 307.56,343.74 309.11,343.79 310.67,343.83 312.22,343.86 313.78,343.89 315.33,343.91 316.89,343.93 318.44,343.95 320,343.96" class="curve" stroke="#e11d48" stroke-width="2.4"/>
-    <polygon points="40,344 40,344 42.33,344 44.67,344 47,344 49.33,344 51.67,344 54,344 56.33,344 58.67,344 61,344 63.33,344 65.67,344 68,344 70.33,344 72.67,344 75,344 77.33,344 79.67,344 82,344 84.33,344 86.67,344 89,344 91.33,343.99 93.67,343.99 96,343.99 98.33,343.98 100.67,343.97 103,343.96 105.33,343.94 107.67,343.91 110,343.88 112.33,343.83 114.67,343.76 117,343.67 119.33,343.55 121.67,343.39 124,343.18 126.33,342.9 128.67,342.54 131,342.07 133.33,341.47 135.67,340.72 138,339.78 140.33,338.61 142.67,337.16 145,335.4 147.33,333.28 149.67,330.72 152,327.7 154.33,324.14 156.67,319.99 159,315.2 161.33,309.74 163.67,303.55 166,296.63 168.33,288.96 170.67,280.54 173,271.42 175.33,261.64 177.67,251.28 180,240.43 182.33,229.23 184.67,217.82 187,206.36 189.33,195.04 191.67,184.06 194,173.63 196.33,163.94 198.67,155.2 201,147.59 203.33,141.28 205.67,136.42 208,133.11 210.33,131.44 212.67,131.44 215,133.11 217.33,136.42 219.67,141.28 222,147.59 224.33,155.2 226.67,163.94 229,173.63 231.33,184.06 233.67,195.04 236,206.36 238.33,217.82 240.67,229.23 243,240.43 245.33,251.28 247.67,261.64 250,271.42 252.33,280.54 254.67,288.96 257,296.63 259.33,303.55 261.67,309.74 264,315.2 266.33,319.99 268.67,324.14 271,327.7 273.33,330.72 275.67,333.28 278,335.4 280.33,337.16 282.67,338.61 285,339.78 287.33,340.72 289.67,341.47 292,342.07 294.33,342.54 296.67,342.9 299,343.18 301.33,343.39 303.67,343.55 306,343.67 308.33,343.76 310.67,343.83 313,343.88 315.33,343.91 317.67,343.94 320,343.96 320,344" fill="#e11d48" fill-opacity="0.12" stroke="none"/>
-    <line x1="159" y1="344" x2="159" y2="112" class="thin dash" stroke="var(--dim)" stroke-width="1.3"/>
-    <line x1="211.5" y1="344" x2="211.5" y2="112" class="thin dash" stroke="#e11d48" stroke-width="1.3"/>
-    <text x="211.5" y="104" text-anchor="middle" class="sm" fill="#e11d48">E[θ̂]</text>
-    <path d="M159,332 v4.8 H180.25 q5,0 5,4.4 q0,-4.4 5,-4.4 H211.5 v-4.8" class="thin" stroke="#e11d48" stroke-width="1.2"/>
-    <text x="185.25" y="351" text-anchor="middle" class="sm">bias</text>
-    <path d="M185.25,224 v-4.8 H206.5 q5,0 5,-4.4 q0,4.4 5,4.4 H237.75 v4.8" class="thin" stroke="#d97706" stroke-width="1.2"/>
-    <text x="211.5" y="203" text-anchor="middle" class="sm">spread</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="24" y1="262" x2="336" y2="262" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="56" cy="252" r="9" fill="var(--s1)"/>
+    <circle cx="76" cy="252" r="9" fill="var(--s1)"/>
+    <circle cx="76" cy="232" r="9" fill="var(--s1)"/>
+    <circle cx="76" cy="212" r="9" fill="var(--s1)"/>
+    <circle cx="96" cy="252" r="9" fill="var(--s1)"/>
+    <circle cx="96" cy="232" r="9" fill="var(--s1)"/>
+    <circle cx="96" cy="212" r="9" fill="var(--s1)"/>
+    <circle cx="96" cy="192" r="9" fill="var(--s1)"/>
+    <circle cx="116" cy="252" r="9" fill="var(--s1)"/>
+    <circle cx="116" cy="232" r="9" fill="var(--s1)"/>
+    <circle cx="116" cy="212" r="9" fill="var(--s1)"/>
+    <circle cx="116" cy="192" r="9" fill="var(--s1)"/>
+    <circle cx="116" cy="172" r="9" fill="var(--s1)"/>
+    <circle cx="136" cy="252" r="9" fill="var(--s1)"/>
+    <circle cx="136" cy="232" r="9" fill="var(--s1)"/>
+    <circle cx="136" cy="212" r="9" fill="var(--s1)"/>
+    <circle cx="136" cy="192" r="9" fill="var(--s1)"/>
+    <circle cx="156" cy="252" r="9" fill="var(--s1)"/>
+    <circle cx="156" cy="232" r="9" fill="var(--s1)"/>
+    <circle cx="156" cy="212" r="9" fill="var(--s1)"/>
+    <circle cx="176" cy="252" r="9" fill="var(--s1)"/>
+    <polygon points="180,265 167,290 193,290" fill="var(--s1)"/>
+    <text x="180.00" y="312.00" text-anchor="middle" class="bold" style="font-size:18.0px"><tspan font-size="18.0">θ</tspan></text>
+    <polygon points="116,267 105,289 127,289" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="115.82" y="312.00" text-anchor="end" class="bold" style="font-size:18.0px"><tspan font-size="18.0">E[</tspan></text>
+    <text x="121.45" y="312.00" text-anchor="middle" class="bold" style="font-size:18.0px"><tspan font-size="18.0">θ</tspan></text>
+    <text x="127.07" y="312.00" text-anchor="start" class="bold" style="font-size:18.0px">]</text>
+    <polyline points="117.67,296.88 121.45,294.18 125.23,296.88" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="116" y="330" width="64" height="9" fill="var(--s1)"/>
+    <line x1="116" y1="324" x2="116" y2="345" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="180" y1="324" x2="180" y2="345" stroke="var(--s1)" stroke-width="2"/>
+    <text x="148.00" y="368.00" text-anchor="middle" class="bold" style="font-size:16.8px">bias</text>
   </g>
 </svg>

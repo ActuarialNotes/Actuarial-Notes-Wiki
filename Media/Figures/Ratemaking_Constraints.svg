@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A regulator, the market and the insurer's own systems pressing down on a narrow band of allowed rate changes, while the +7.3% indication sits outside it</title>
+  <title>The +7.3% indication as a dashed bar held under a lid at +5%: a regulator, the law and the market press the lid down, and the filed change beside it, solid, stops at the lid</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,54 +42,39 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <defs>
-    <marker id="ahe11d48" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#e11d48"/></marker>
-    <marker id="ahd97706" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#d97706"/></marker>
-    <marker id="ah7c3aed" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#7c3aed"/></marker>
-    <marker id="ah3b82f6" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="#3b82f6"/></marker>
+    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <polygon points="48,109.2 70,96 92,109.2" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="51.96" y="111.84" width="4.4" height="20.24" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="62.52" y="111.84" width="4.4" height="20.24" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="73.08" y="111.84" width="4.4" height="20.24" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="83.64" y="111.84" width="4.4" height="20.24" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="48" y="133.84" width="44" height="6.16" fill="#e11d48" fill-opacity="0.18" stroke="#e11d48" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="70" y="162" text-anchor="middle" class="sm">regulator</text>
-    <line x1="70" y1="172" x2="136" y2="252" class="thin" stroke="#e11d48" stroke-width="1.5" marker-end="url(#ahe11d48)"/>
-    <rect x="167.68" y="96" width="24.64" height="44" rx="2" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="172.52" y="101.28" width="5.28" height="4.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="182.2" y="101.28" width="5.28" height="4.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="172.52" y="110.08" width="5.28" height="4.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="182.2" y="110.08" width="5.28" height="4.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="172.52" y="118.88" width="5.28" height="4.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="182.2" y="118.88" width="5.28" height="4.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="172.52" y="127.68" width="5.28" height="4.4" fill="#d97706" fill-opacity="0.55"/>
-    <rect x="182.2" y="127.68" width="5.28" height="4.4" fill="#d97706" fill-opacity="0.55"/>
-    <text x="180" y="162" text-anchor="middle" class="sm">market</text>
-    <line x1="180" y1="172" x2="180" y2="252" class="thin" stroke="#d97706" stroke-width="1.5" marker-end="url(#ahd97706)"/>
-    <polygon points="274.16,96 297.04,96 305.84,104.8 305.84,140 274.16,140" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M297.04,96 V104.8 H305.84" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
-    <line x1="280.32" y1="113.6" x2="298.8" y2="113.6" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="280.32" y1="121.08" x2="298.8" y2="121.08" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="280.32" y1="128.56" x2="292.64" y2="128.56" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
-    <text x="290" y="162" text-anchor="middle" class="sm">systems</text>
-    <line x1="290" y1="172" x2="210" y2="252" class="thin" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#ah7c3aed)"/>
-    <rect x="124" y="256" width="98" height="30" rx="3" fill="#059669" fill-opacity="0.26" stroke="#059669" stroke-width="1.2"/>
-    <text x="173" y="275" text-anchor="middle" class="sm">allowed</text>
-    <line x1="34" y1="286" x2="326" y2="286" class="axis"/>
-    <line x1="40" y1="286" x2="40" y2="291" class="tick"/>
-    <text x="40" y="305" text-anchor="middle" class="sm dim">0%</text>
-    <line x1="180" y1="286" x2="180" y2="291" class="tick"/>
-    <text x="180" y="305" text-anchor="middle" class="sm dim">+5%</text>
-    <line x1="320" y1="286" x2="320" y2="291" class="tick"/>
-    <text x="320" y="305" text-anchor="middle" class="sm dim">+10%</text>
-    <line x1="244.46" y1="350" x2="244.46" y2="290" class="thin" stroke="#3b82f6" stroke-width="2" marker-end="url(#ah3b82f6)"/>
-    <text x="244.46" y="366" text-anchor="middle" class="sm bold">indicated +7.3%</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="93" y="205.96" width="66" height="146.04" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="203" y="252" width="66" height="100" fill="var(--s1)"/>
+    <rect x="54" y="246" width="252" height="6" fill="var(--s1)"/>
+    <text x="126.00" y="193.96" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">+7.3%</tspan></text>
+    <text x="236.00" y="308.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)"><tspan font-size="16.8">+5%</tspan></text>
+    <text x="126.00" y="376.00" text-anchor="middle" class="bold" style="font-size:14.4px">indicated</text>
+    <text x="236.00" y="376.00" text-anchor="middle" class="bold" style="font-size:14.4px">filed</text>
+    <polygon points="43,114.44 64,101 85,114.44" fill="var(--s1)"/>
+    <rect x="43" y="116.96" width="42" height="26.04" fill="var(--s1)"/>
+    <rect x="48.88" y="121.16" width="5.04" height="17.64" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="61.48" y="121.16" width="5.04" height="17.64" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="74.08" y="121.16" width="5.04" height="17.64" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <text x="64.00" y="166.00" text-anchor="middle" class="bold" style="font-size:13.2px">regulator</text>
+    <line x1="64.00" y1="176.00" x2="64.00" y2="240.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <polygon points="180.88,101 201.88,101 211.12,110.24 211.12,143 180.88,143" fill="var(--s1)"/>
+    <line x1="187.6" y1="118.64" x2="204.4" y2="118.64" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="187.6" y1="125.78" x2="204.4" y2="125.78" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="187.6" y1="132.92" x2="198.52" y2="132.92" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="196.00" y="166.00" text-anchor="middle" class="bold" style="font-size:13.2px">law</text>
+    <line x1="196.00" y1="176.00" x2="196.00" y2="240.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <circle cx="290" cy="110.24" r="7.14" fill="var(--s1)"/>
+    <path d="M276.6,143.0 V126.2 A13.4,10.1 0 0 1 303.4,126.2 V143.0 Z" fill="var(--s1)"/>
+    <text x="290.00" y="166.00" text-anchor="middle" class="bold" style="font-size:13.2px">market</text>
+    <line x1="290.00" y1="176.00" x2="290.00" y2="240.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <line x1="36" y1="352" x2="324" y2="352" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

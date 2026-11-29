@@ -11,6 +11,7 @@ import {
   buildFormingTimeline, buildPlanFormingDays, formingIndexAt, peakDailyLoad, summarizeFormingDays,
   type PlanFormingDay,
 } from '@/lib/planForming'
+import { playSound } from '@/lib/soundEngine'
 import type { StudyPlan } from '@/lib/studyPlan'
 import { cn } from '@/lib/utils'
 
@@ -38,7 +39,7 @@ function loadLook(count: number, peak: number): string {
 }
 
 export function PlanForming({
-  plan, examDate, examKey, examName, onDone, doneLabel = 'Done',
+  plan, examDate, examKey, examName, onDone, doneLabel = 'Done', onVacation,
 }: {
   plan: StudyPlan
   examDate: string | null
@@ -46,6 +47,8 @@ export function PlanForming({
   examName: string
   onDone: () => void
   doneLabel?: string
+  /** Once the plan is drawn, a second way on: the days off it should keep free. */
+  onVacation?: () => void
 }) {
   const days = useMemo(() => buildPlanFormingDays({ plan, examDate }), [plan, examDate])
   const readyIdx = useMemo(() => {
@@ -76,6 +79,19 @@ export function PlanForming({
     frame.current = requestAnimationFrame(step)
     return () => cancelAnimationFrame(frame.current)
   }, [done, timeline])
+
+  // The pencil: a stroke for each day the sweep fills with concepts, and the
+  // fifth when the plan is drawn (docs/sound-design.md, "The plan forming").
+  // Skipping lands it at once.
+  const stroked = useRef(index)
+  useEffect(() => {
+    if (done || index === stroked.current) return
+    stroked.current = index
+    if ((days[index]?.concepts.length ?? 0) > 0) playSound('planStroke')
+  }, [index, done, days])
+  useEffect(() => {
+    if (done) playSound('planForm')
+  }, [done])
 
   function skip() {
     cancelAnimationFrame(frame.current)
@@ -153,6 +169,11 @@ export function PlanForming({
       </div>
 
       <div className="mt-auto flex shrink-0 flex-col gap-2">
+        {done && onVacation && (
+          <Button size="main" variant="edge" className="w-full" onClick={onVacation} data-testid="plan-forming-vacation">
+            Add study vacation
+          </Button>
+        )}
         {done
           ? <Button size="main" className="w-full" onClick={onDone}>{doneLabel}</Button>
           : <Button size="main" variant="edge" className="w-full" onClick={skip}>Skip</Button>}

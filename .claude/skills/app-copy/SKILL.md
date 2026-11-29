@@ -104,7 +104,7 @@ One thing, one name. Use these exactly.
 | Adding an exam from its page | **Add exam** | Track, Start, Enrol |
 | The daily plan | **Today's Study Plan** as a title, tile or button; "today's study plan" mid-sentence. It is Pro's: it chooses what each day's session learns and reviews | Today's plan, Custom Study Plan, Study Plan |
 | The daily podcast, when selling it | **Podcast** ("Listen to Your Study Plan as a Podcast"); in the app, the button reads **Listen to today's plan** | audio summary, episode feed |
-| The day of the exam | **exam date** everywhere, the Upgrade page included ("Pace your study to your exam date") | exam day, sitting |
+| The day of the exam | **exam date** everywhere, the Upgrade page included ("Pace your study plan to your exam date") | exam day, sitting |
 | Pro's offer on Today | **Pace my plan to Jan 14** (the reader's own exam date) | Unlock your plan, Go Pro |
 | The whole-paper mode | **Practice Exam** (`PRACTICE_EXAM_LABEL`); its button is **Start Practice Exam** | Practice exam, Exam, mock exam |
 | An exam's released sittings | **Past papers** (`examSourceLabel`); **Sample questions** for an exam with none released | Past Papers, By Source, Mix |
@@ -169,7 +169,7 @@ still hold; these are added because persuading is a different job from explainin
    `lib/upgradeBenefits.ts`), and that benefit is drawn first. A new Pro feature gets an
    id there and its link passes it.
 2. **The headline is the offer, said specifically** (Ogilvy). It names what Pro does
-   ("Pace your study to your exam date"), never how the reader will feel ("Know you're
+   ("Pace your study plan to your exam date"), never how the reader will feel ("Know you're
    ready") and never "Upgrade" or "Pricing" alone. The subtitle says how, with the
    mechanism the reader can picture ("from the number of days remaining until your exam
    day").
@@ -212,6 +212,16 @@ By screen: **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-11-29 · Upgrade page, fourth review · Headline is now "Pace your Exam 5 study
+  plan to your exam date." (was "Pace your Exam 5 study to your exam date."). → What Pro
+  paces is the plan; name the thing, not the activity.
+  Subtitle is now "Pro spreads the syllabus across the 42 days you have left and sets what
+  each day's session covers." (was "Pro plans your daily study session from the 42 days
+  left until Exam 5."), so it no longer repeats "plan" and the exam's name from the
+  headline. The plan card keeps "exam date" though the plan works back from the ready
+  date: explaining the ready date would cost more than the difference. → On a selling
+  page, the subtitle doesn't echo the headline's words, and a simpler near-truth (exam
+  date) beats a term that needs its own explanation.
 - 2026-11-29 · Upgrade page, after merging main · *Not yet reviewed.* The spreadsheet
   now opens for ALTAM and ASTAM in Excel, so "Practice in the Pearson VUE Spreadsheet"
   stopped being true of every exam it covers. Now "Practice in the Pearson VUE

@@ -35,9 +35,8 @@ test.describe('flashcard focus mode on a phone', () => {
     })
 
     await page.goto('/flashcards')
-    // Focus mode is a row of the screen's More menu.
-    await page.getByRole('button', { name: 'More', exact: true }).click()
-    await page.getByRole('dialog', { name: 'More' }).getByRole('button', { name: 'Focus mode' }).click()
+    // Focus mode is the foot's filled button.
+    await page.getByTestId('flashcards-focus').click()
     const card = page.locator('[data-tour="flip-card"]')
     await card.click()
     const gotIt = page.getByRole('button', { name: /Got it/ })
@@ -83,7 +82,7 @@ test.describe('flashcard focus mode on a phone', () => {
 test.describe('flashcards under Practice', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  test('the Deck popup lists the cards and a tap goes to one; the foot is Previous, Practice, Next', async ({ page }) => {
+  test('the Deck popup lists the cards and a tap goes to one; the foot is Previous, Focus, Next', async ({ page }) => {
     await serveVault(page)
     await page.addInitScript(() => {
       localStorage.setItem('actuarial_flashcards', JSON.stringify([
@@ -104,21 +103,75 @@ test.describe('flashcards under Practice', () => {
     const deck = page.getByRole('dialog', { name: 'Deck' })
     await expect(deck).toBeVisible()
     await expect(deck.getByTestId('deck-card')).toHaveCount(3)
-    await expect(deck.getByTestId('deck-count')).toHaveText('3 cards')
+    await expect(deck.getByTestId('deck-count')).toHaveAttribute('data-count', '3')
 
     await deck.locator('[data-card-name="Permutation"]').getByTestId('deck-card').click()
     await expect(deck).toBeHidden()
     await expect(card).toContainText('Permutation')
 
-    // Permutation has questions in the bank, so its card can be practised.
-    const practice = page.getByTestId('flashcards-foot').getByRole('link', { name: 'Practice', exact: true })
-    await expect(practice).toBeVisible({ timeout: 20_000 })
-    await expect(practice).toHaveAttribute('href', /^\/search\?tab=questions&concept=Permutation$/)
+    await expect(page.getByTestId('flashcards-foot').getByRole('button', { name: 'Focus', exact: true })).toBeVisible()
+    // Permutation has questions in the bank, so More offers to practise it.
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    const more = page.getByRole('dialog', { name: 'More' })
+    await expect(more.getByTestId('flashcards-practice')).toBeVisible({ timeout: 20_000 })
+    await page.keyboard.press('Escape')
+    await expect(more).toBeHidden()
 
-    // Removing a card in the deck takes it out.
+    // Edit turns the tiles into handles and crosses; a cross takes its card out.
     await page.getByRole('button', { name: /^Deck, 3 cards/ }).click()
+    await expect(deck.getByRole('button', { name: 'Remove Lift' })).toHaveCount(0)
+    await deck.getByTestId('deck-edit').click()
     await deck.getByRole('button', { name: 'Remove Lift' }).click()
     await expect(deck.getByTestId('deck-card')).toHaveCount(2)
   })
 })
 
+
+test.describe('the deck follows the exam in focus', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('the deck is the exam’s, under its objectives; All exams adds the rest, and Add cards says what each is on', async ({ page }) => {
+    await serveVault(page)
+    await page.addInitScript(() => {
+      localStorage.setItem('quiz.browserExams', JSON.stringify([
+        { exam_id: 'P', status: 'in_progress', target_date: '2027-01-14' },
+      ]))
+      localStorage.setItem('actuarial_flashcards', JSON.stringify([
+        { kind: 'concept', name: 'Combination', addedAt: 1 },
+        { kind: 'concept', name: 'Permutation', addedAt: 2 },
+        { kind: 'concept', name: 'Lift', addedAt: 3 },
+      ]))
+    })
+    await page.goto('/flashcards')
+
+    // Exam P's two cards, the card saying where it sits.
+    const scope = page.getByTestId('exam-scope').first()
+    await expect(scope.getByRole('button', { name: /Exam P.* · 2/ })).toHaveAttribute('aria-pressed', 'true', { timeout: 30_000 })
+    await expect(page.getByTestId('flashcard-exam')).toBeVisible()
+    await page.getByRole('button', { name: /^Deck, 2 cards/ }).click()
+    const deck = page.getByRole('dialog', { name: 'Deck' })
+    await expect(deck.getByTestId('deck-card')).toHaveCount(2)
+    await expect(deck.getByTestId('deck-section').first()).not.toHaveAccessibleName('Not on your exams')
+
+    // All exams: Lift is on none of the reader's exams, and says which it is on.
+    await deck.getByTestId('exam-scope').getByRole('button', { name: 'All exams · 3' }).click()
+    await expect(deck.getByTestId('deck-card')).toHaveCount(3)
+    const elsewhere = deck.getByRole('region', { name: 'Not on your exams' })
+    await expect(elsewhere.locator('[data-card-name="Lift"]')).toContainText('Exam MAS-II')
+
+    // Add cards: one search, the exam's concepts first; another exam's under its own heading.
+    await deck.getByTestId('deck-add').click()
+    const add = page.getByRole('dialog', { name: 'Add cards' })
+    await expect(add.getByRole('region', { name: 'By learning objective' })).toBeVisible()
+    await add.getByTestId('add-cards-search').fill('permutation')
+    await expect(add.getByRole('button', { name: 'Permutation, in your deck. Take it out' })).toBeVisible()
+    await add.getByTestId('add-cards-search').fill('double lift')
+    await expect(add.getByText(/No concepts match/)).toBeVisible()
+    await add.getByTestId('exam-scope').getByRole('button', { name: /^All exams/ }).click()
+    const other = add.getByRole('region', { name: 'Not on your exams' })
+    await other.getByRole('button', { name: 'Add Double Lift Chart' }).click()
+    await expect(other.getByRole('button', { name: 'Double Lift Chart, in your deck. Take it out' })).toBeVisible()
+    await add.getByTestId('add-cards-done').click()
+    await expect(add).toBeHidden()
+  })
+})

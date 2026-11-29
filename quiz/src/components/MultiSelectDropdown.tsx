@@ -112,6 +112,7 @@ export function MultiSelectDropdown({
         title={empty ? emptyTitle : undefined}
         aria-label={single !== null ? `${label}: ${displayLabel}` : undefined}
         aria-expanded={open}
+        aria-haspopup="listbox"
         className={inkTrigger(open || highlighted, shape === 'pill' ? 'h-9 rounded-full px-3 text-sm' : undefined)}
       >
         <span className="max-w-[14rem] truncate">{displayLabel}</span>
@@ -120,6 +121,7 @@ export function MultiSelectDropdown({
       {open && !empty && (
         <div
           ref={menuRef}
+          data-overlay-sound="menu"
           style={{ left: menuShift }}
           className={`absolute top-full mt-1.5 z-20 w-max min-w-[200px] max-w-[18rem] max-h-72 overflow-y-auto ${INK_MENU}`}>
           {options.map((opt, i) => {

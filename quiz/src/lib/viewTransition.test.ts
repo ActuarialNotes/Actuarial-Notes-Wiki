@@ -220,8 +220,8 @@ describe('deskPlace', () => {
     expect(new Set(order).size).toBe(order.length)
   })
 
-  it("lays Practice's own screens over it: past papers, flashcards and the search", () => {
-    for (const path of ['/papers', '/flashcards', '/search']) {
+  it("lays Practice's own screens over it: the Quiz screen, past papers, flashcards and the search", () => {
+    for (const path of ['/practice/quiz', '/papers', '/flashcards', '/search']) {
       expect(deskPlace(path)).toEqual({ tab: deskPlace('/').tab, depth: 1 })
       expect(paperMove('/', path, 'PUSH')).toBe('push')
       expect(paperMove(path, '/', 'POP')).toBe('pop')

@@ -422,6 +422,14 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **X13: images in the redesign's look (built 2026-11-29).** The 545 concept figures redrawn in
+  the black-and-white Mass style (`scripts/figures/`), the 779 generated covers in ink on paper,
+  and one way to show a figure on the concept page and in the reader: shown by default, Hide on
+  its corner, folded to a row with Show, tap for the viewer on both. Question scans are served
+  from the app's own `/Media/` and, in dark mode, inverted or put on a white plate.
+  `docs/image-refresh-plan.md` has the review and decisions I1 to I4. Settles spec §10 question
+  4. Left: a handful of figures flagged for a second look (the plan's §7).
+
 - **C22: question sources for the exams with no bank (proposed 2026-11-28).** The CAS, SOA and
   CIA publish questions for 42 of the 66 exams and requirements that have no bank: fourteen
   Exam 6U papers, three Exam 6I sample workbooks, a curated set of past questions and up to
@@ -477,23 +485,34 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   It needs a migration, so it is the maintainer's to approve (§0.1). `docs/cowork.md`, "Who sees
   what", changes in the PR that builds it.
 
-- **X12: Practice and Apply regrouped (decided with the maintainer 2026-11-29; not built).**
-  Projects is practice for an exam (the PCPA project), and Apply becomes the place for work.
-  - **Practice opens on three options: Quiz, Flashcards, Projects.** Quiz holds what Practice's
-    home holds today: the quiz card, Practice Exam and Past papers. The search row stays at the
-    top. Games stay hidden (`GAMES_ENABLED`).
-  - **Apply holds three cards, in this order: Workflows, Tools, Data Sources.** Data Sources
-    moves up from the row at the foot of Tools and needs a line of its own (default: how many
-    values, tables and documents the catalogue holds). The place keeps the name Apply.
-  - **Addresses don't change** (`/project`, `/flashcards`, `/papers`, `/tools`,
-    `/data-sources`, `/workflows`). What changes is which place each is in (`deskPlace` in
-    `lib/viewTransition.ts`, `placeOf` in `lib/places.ts`), the two home screens
-    (`pages/Landing.tsx`, `pages/Apply.tsx`, `lib/apply.ts`, `lib/practiceHome.ts`), each
-    screen's way back, and their e2e specs.
+- **X12: Practice and Apply regrouped (decided with the maintainer 2026-11-29; Practice's half
+  built 2026-11-29; Projects' move revised the same day).** Apply is the place for work, and
+  **Projects stays there** (the maintainer reversed the move to Practice: a project is work).
+  - **Built: Practice opens on Quiz and Flashcards** (`pages/PracticeHome.tsx`), cards in
+    Apply's shape under the search row. Quiz opens the **Quiz screen**, which holds what
+    Practice's home held: the quiz card, Practice Exam and Past papers. It needed an address of
+    its own, `/practice/quiz`; an old `/?topic=…` link opens it with the same query. Games stay
+    hidden (`GAMES_ENABLED`), their row on the Quiz screen.
+  - **Built: Projects is Apply's first card again, for every exam** (`pages/Apply.tsx`), and
+    `/project` is in Apply (`deskPlace`, `placeOf`; the Projects page's back arrow leads to
+    Apply). An exam with a project shows its briefs and the attempt in progress; any other
+    exam shows the card marked *Coming soon*, whose popup previews the projects being built
+    (X13): the four steps, the kind planned for that exam and its workspaces, and Upgrade to
+    Pro for a reader without it (`components/practice/ProjectPreview.tsx`,
+    `lib/projectPreview.ts`).
+  - **Built with it: Flashcards follows the exam in focus** (decided with the maintainer): a
+    switch between that exam's cards and all of them; the Deck popup grouped by learning
+    objective (or by the reader's exams, then *Not on your exams*), each card's level square
+    after its name, and an Edit mode for removing and reordering; and **Add cards** rebuilt as
+    one search drawn like the deck, naming only the exams the reader has added
+    (`lib/flashcardScope.ts`, `components/flashcards/AddCardsSheet.tsx`).
+  - **Not built: Apply holds three cards, in this order: Workflows, Tools, Data Sources.** Data
+    Sources moves up from the row at the foot of Tools and needs a line of its own (default: how
+    many values, tables and documents the catalogue holds). The place keeps the name Apply.
+    Apply's home is Tools and Workflows until then. Build it with A15, since both redraw it.
 
   It reworks part of the redesign's Phases G and I (built 2026-11-23 and 24);
-  `docs/redesign-spec.md` §7a.1 and §7c.1 carry the decision. Build it with A15, since both
-  redraw Apply's home.
+  `docs/redesign-spec.md` §7a.1, §7a.3 and §7c.1 carry the decision.
 
 - **A13: Workflows redesign (proposed 2026-11-28; design decided the same day, nothing built).**
   A review of the board against the Laws of UX found five kinds of step and four kinds of line
@@ -1395,6 +1414,10 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-11-29, Projects back on Apply (X12 revised).** The maintainer moved Projects back from
+  Practice to Apply, where it is drawn for every exam: a Coming soon card with a preview of the
+  projects being built (X13) for an exam with none yet. Practice opens on Quiz and Flashcards.
 
 - **2026-11-29, Workflows as the work product (A14, A15, X12).** The maintainer's direction:
   Study Mode builds the audience and Workflows is the product to build a business on. Proposed

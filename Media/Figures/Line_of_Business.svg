@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Four lines of business — auto, home, workers comp and liability — each with its own indicated rate change</title>
+  <title>Four lines of business, auto, home, workers comp and liability, each with its own indicated rate change as a bar from zero, the cut for workers comp hatched</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,40 +42,41 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="176" y1="78" x2="176" y2="380" class="rule"/>
-    <path d="M41,103 V96 L51,94 L58,86 H75 L82,94 L91,97 V103 Z" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.4" stroke-linejoin="round"/>
-    <circle cx="52" cy="104" r="4.5" fill="var(--surf)" stroke="#3b82f6" stroke-width="1.6"/>
-    <circle cx="80" cy="104" r="4.5" fill="var(--surf)" stroke="#3b82f6" stroke-width="1.6"/>
-    <text x="66" y="134" text-anchor="middle" class="sm">Personal auto</text>
-    <rect x="176" y="87" width="65.7" height="22" rx="3" fill="#3b82f6" fill-opacity="0.65"/>
-    <text x="249.7" y="102" text-anchor="start" class="sm">+7.3%</text>
-    <polygon points="52.32,175.72 52.32,197 79.68,197 79.68,175.72 66,160.52" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="62.58" y="184.84" width="6.84" height="12.16" fill="#d97706" fill-opacity="0.55"/>
-    <text x="66" y="214" text-anchor="middle" class="sm">Homeowners</text>
-    <rect x="176" y="167" width="112.5" height="22" rx="3" fill="#d97706" fill-opacity="0.65"/>
-    <text x="296.5" y="182" text-anchor="start" class="sm">+12.5%</text>
-    <circle cx="66" cy="246.6" r="6.84" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M53.84,277 V262.56 Q53.84,256.48 60.68,256.48 H71.32 Q78.16,256.48 78.16,262.56 V277 Z" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="66" y="294" text-anchor="middle" class="sm">Workers comp</text>
-    <rect x="154.4" y="247" width="21.6" height="22" rx="3" fill="#059669" fill-opacity="0.65"/>
-    <text x="146.4" y="262" text-anchor="end" class="sm">−2.4%</text>
-    <rect x="55.92" y="320" width="20.16" height="36" rx="2" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round"/>
-    <rect x="59.88" y="324.32" width="4.32" height="3.6" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="67.8" y="324.32" width="4.32" height="3.6" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="59.88" y="331.52" width="4.32" height="3.6" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="67.8" y="331.52" width="4.32" height="3.6" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="59.88" y="338.72" width="4.32" height="3.6" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="67.8" y="338.72" width="4.32" height="3.6" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="59.88" y="345.92" width="4.32" height="3.6" fill="#7c3aed" fill-opacity="0.55"/>
-    <rect x="67.8" y="345.92" width="4.32" height="3.6" fill="#7c3aed" fill-opacity="0.55"/>
-    <text x="66" y="374" text-anchor="middle" class="sm">General liability</text>
-    <rect x="176" y="327" width="36.9" height="22" rx="3" fill="#7c3aed" fill-opacity="0.65"/>
-    <text x="220.9" y="342" text-anchor="start" class="sm">+4.1%</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="160" y1="76" x2="160" y2="384" stroke="var(--s1)" stroke-width="2"/>
+    <path d="M36.0,102.2 V95.9 L46.4,93.8 L53.7,85.5 H71.4 L78.6,93.8 L88.0,97.0 V102.2 Z" fill="var(--s1)"/>
+    <circle cx="47.44" cy="103.2" r="5.2" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
+    <circle cx="76.56" cy="103.2" r="5.2" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
+    <text x="62.00" y="138.00" text-anchor="middle" class="bold" style="font-size:12.0px">Personal auto</text>
+    <rect x="160" y="90" width="62.05" height="28" fill="var(--s1)"/>
+    <text x="230.05" y="110.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+7.3%</tspan></text>
+    <polygon points="46.8,174.4 46.8,196 77.2,196 77.2,174.4 62,157.6" fill="var(--s1)"/>
+    <rect x="58.4" y="184" width="7.2" height="12" fill="var(--surf)"/>
+    <text x="62.00" y="216.00" text-anchor="middle" class="bold" style="font-size:12.0px">Homeowners</text>
+    <rect x="160" y="168" width="106.25" height="28" fill="var(--s1)"/>
+    <text x="274.25" y="188.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+12.5%</tspan></text>
+    <circle cx="62" cy="242.8" r="6.8" fill="var(--s1)"/>
+    <path d="M49.2,274.0 V258.0 A12.8,9.6 0 0 1 74.8,258.0 V274.0 Z" fill="var(--s1)"/>
+    <text x="62.00" y="294.00" text-anchor="middle" class="bold" style="font-size:12.0px">Workers comp</text>
+    <rect x="139.6" y="246" width="20.4" height="28" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="168.00" y="266.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−2.4%</tspan></text>
+    <rect x="50.6" y="313" width="22.8" height="38" rx="2" fill="var(--s1)"/>
+    <rect x="55.16" y="318.32" width="4.56" height="4.56" fill="var(--surf)"/>
+    <rect x="64.28" y="318.32" width="4.56" height="4.56" fill="var(--surf)"/>
+    <rect x="55.16" y="327.44" width="4.56" height="4.56" fill="var(--surf)"/>
+    <rect x="64.28" y="327.44" width="4.56" height="4.56" fill="var(--surf)"/>
+    <rect x="55.16" y="336.56" width="4.56" height="4.56" fill="var(--surf)"/>
+    <rect x="64.28" y="336.56" width="4.56" height="4.56" fill="var(--surf)"/>
+    <text x="62.00" y="372.00" text-anchor="middle" class="bold" style="font-size:12.0px">Liability</text>
+    <rect x="160" y="324" width="34.85" height="28" fill="var(--s1)"/>
+    <text x="202.85" y="344.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+4.1%</tspan></text>
   </g>
 </svg>

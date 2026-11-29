@@ -8,8 +8,10 @@
  *   Level 3    the text colour, solid
  *   Forgotten  empty, dashed outline in the text colour
  *
- * A concept in today's session wears a second outline in the text colour, set
- * 2px off the square.
+ * A concept in today's study plan wears a second outline in the tint, set 2px
+ * off the square: the exam's own colour inside an exam (`examAccentStyle`), the
+ * text colour outside one. That outline is the only place the exam's colour
+ * touches a square, so it reads as "today's plan" wherever it appears.
  *
  * The shades carry no hue on purpose: on a redesigned screen green means a
  * correct answer and nothing else (`lib/answerState.ts`). `MasteryBadge` and
@@ -43,8 +45,8 @@ export const LEVEL_SQUARE_SIZE: Record<LevelSquareSize, string> = {
   lg: 'h-7 w-7 rounded-[7px]',
 }
 
-/** The outline a square takes while its concept is in today's session. */
-export const LEVEL_SQUARE_TODAY = 'outline outline-2 outline-offset-2 outline-foreground'
+/** The outline a square takes while its concept is in today's study plan. */
+export const LEVEL_SQUARE_TODAY = 'outline outline-2 outline-offset-2 outline-tint'
 
 /** What a square says to a screen reader: its level, and "in today's session". */
 export function levelSquareLabel(state: MasteryState, today = false): string {

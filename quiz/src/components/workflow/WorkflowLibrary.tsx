@@ -288,6 +288,7 @@ function CardMenu({ workflow, onRename, onClose }: { workflow: Workflow; onRenam
           onClose()
         }}
         data-testid="workflow-card-delete"
+        data-sound={confirming ? 'discard' : undefined}
       >
         <Trash2 className="h-4 w-4 shrink-0" aria-hidden />
         {confirming ? 'Tap again to delete' : 'Delete'}

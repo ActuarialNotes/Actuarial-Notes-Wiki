@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
-import { useSoundOnMount } from '@/hooks/useSoundEffects'
 
 interface QuizSignInPromptProps {
   onSignIn: () => void
@@ -13,7 +12,6 @@ interface QuizSignInPromptProps {
  * on as a guest — the quiz works either way.
  */
 export function QuizSignInPrompt({ onSignIn, onContinue }: QuizSignInPromptProps) {
-  useSoundOnMount('open')
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {

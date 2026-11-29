@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Timer } from 'lucide-react'
 import { formatClock, timerTone } from '@/lib/quizTiming'
+import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
 /**
@@ -14,12 +15,18 @@ import { cn } from '@/lib/utils'
  *
  * Measured from a wall-clock start rather than counted tick by tick, so a tab
  * left in the background (where timers are throttled) still reads true.
+ *
+ * With `warn`, turning amber also ticks once (`clockTick`), for a reader not
+ * watching the corner. Nothing sounds when the time runs out: the clock counts
+ * on, and a sound there would be the buzzer docs/sound-design.md rules out.
  */
-export function QuizTimer({ startedAt, allowanceSeconds, plain = false }: {
+export function QuizTimer({ startedAt, allowanceSeconds, plain = false, warn = false }: {
   startedAt: number
   allowanceSeconds: number
   /** The session's top row: the clock as plain figures, no pill (docs/redesign-spec.md §5.1). */
   plain?: boolean
+  /** Tick once as the last tenth begins: a Practice Exam's clock. */
+  warn?: boolean
 }) {
   const [now, setNow] = useState(() => Date.now())
 
@@ -32,6 +39,14 @@ export function QuizTimer({ startedAt, allowanceSeconds, plain = false }: {
   const remaining = allowanceSeconds - elapsed
   const tone = timerTone(remaining, allowanceSeconds)
   const clock = tone === 'over' ? `+${formatClock(remaining)}` : formatClock(remaining)
+
+  // Only the step into amber ticks: a clock already amber when it is drawn (a
+  // quiz picked back up) or already over has nothing to announce.
+  const lastTone = useRef(tone)
+  useEffect(() => {
+    if (warn && lastTone.current === 'normal' && tone === 'low') playSound('clockTick')
+    lastTone.current = tone
+  }, [tone, warn])
 
   return (
     <span

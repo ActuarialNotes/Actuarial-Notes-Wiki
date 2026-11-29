@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useBack } from '@/hooks/useBack'
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { Loader2, X, AlertCircle } from 'lucide-react'
@@ -58,6 +58,7 @@ import { progressLabel, segmentGroups, sessionSegments } from '@/lib/sessionProg
 import { orderBySteps, readQuizSteps } from '@/lib/sessionSteps'
 import { useSimilarQuestion } from '@/hooks/useSimilarQuestion'
 import { cn } from '@/lib/utils'
+import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
 // Open in Spreadsheet (docs/question-spreadsheet.md): Fortune-sheet is the
 // heaviest thing the quiz can show, so the pane is its own chunk.
@@ -81,7 +82,7 @@ export default function Quiz() {
   // `from` only says where to go for a quiz opened straight from its address.
   const quizFrom = searchParams.get('from')
   const back = useBack({
-    to: quizFrom === 'search' ? '/search' : quizFrom === 'dashboard' ? '/dashboard' : '/',
+    to: quizFrom === 'search' ? '/search' : quizFrom === 'dashboard' ? '/dashboard' : QUIZ_SCREEN,
     label: quizFrom === 'search' ? 'Search' : quizFrom === 'dashboard' ? 'Dashboard' : 'Quiz',
   })
   const { user } = useAuth()
@@ -204,16 +205,20 @@ export default function Quiz() {
   // place (see "Paper on a desk" in index.css). Past the last question Next
   // finishes the quiz, which isn't a sheet to turn. A jump from the progress
   // bar stays a jump: it can be dragged through a dozen questions a second.
+  // A turn sounds like one too, `page`, however it was asked for: Next, the
+  // arrow keys or a swipe (docs/sound-design.md, "Moving between pages").
   function nextQuestion() {
     if (currentIndex + 1 >= storeQuestions.length) {
       advanceQuestion()
       return
     }
+    playSound('page')
     moveScreen('turn', advanceQuestion)
   }
 
   function goToPreviousQuestion() {
     if (currentIndex <= 0) return
+    playSound('page')
     moveScreen('return', stepBackQuestion)
   }
 
@@ -592,6 +597,13 @@ export default function Quiz() {
   // feedback reveals too, and a quiz run as a dry run holds everything back.
   const showExplanation = isLocked && reveal === 'during'
 
+  // Checked, the question folds to one line and the verdict leads the page, so
+  // the reader is taken back to the top: left where they pressed Check, they
+  // would land halfway down the solution. Before paint, so nothing jumps.
+  useLayoutEffect(() => {
+    if (showExplanation) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [showExplanation])
+
   // The progress bar: one segment per question, in its answer's colour while
   // answers show as the quiz goes (lib/sessionProgress.ts).
   const segments = useMemo(
@@ -708,13 +720,17 @@ export default function Quiz() {
 
   // ── Pre-quiz concept list ────────────────────────────────────────────────
   if (showConceptList) {
+    // In the exam's scope, so today's plan's outlines wear its colour.
+    const examKey = EXAM_LABEL_TO_ID[currentQuestion.exam]
     return (
-      <PreQuizConcepts
-        concepts={newQuizConcepts}
-        planConcepts={planConcepts}
-        onStart={dismissConceptList}
-        onQuit={handleQuit}
-      />
+      <div className="contents" style={examKey ? examAccentStyle(examKey) : undefined}>
+        <PreQuizConcepts
+          concepts={newQuizConcepts}
+          planConcepts={planConcepts}
+          onStart={dismissConceptList}
+          onQuit={handleQuit}
+        />
+      </div>
     )
   }
 
@@ -793,7 +809,7 @@ export default function Quiz() {
           onJump={goToQuestion}
         />
         {timer !== null && (
-          <QuizTimer startedAt={timer.startedAt} allowanceSeconds={timer.allowanceSeconds} plain />
+          <QuizTimer startedAt={timer.startedAt} allowanceSeconds={timer.allowanceSeconds} plain warn={mode === 'mock-exam'} />
         )}
         <button
           type="button"
@@ -966,6 +982,9 @@ export default function Quiz() {
           <Button
             onClick={handleNextFromAnswer}
             size="main"
+            // Next turns the question (`page`, played by the turn itself);
+            // only Finish, which commits, keeps the stamp.
+            {...(isLastQuestion ? {} : { 'data-sound': 'none' })}
             disabled={isLastQuestion && isSubmitting}
             className={cn(FOOT_BUTTON, 'rise-in')}
           >

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The same $6M error laid against three of the running insurer's yardsticks, each drawn full width: under 1% of its $640M insurance contract liabilities, 2.4% of its $248M capital and 11% of its $54M pre-tax income</title>
+  <title>A dashed materiality line at about $6M: a $3M data difference stays under it as an outline bar, a $9M understatement crosses it solid, and eleven $0.8M approximations stacked together cross it too</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,25 +42,36 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="40" y="92" width="14" height="14" rx="2" fill="#e11d48" fill-opacity="0.85"/>
-    <text x="62" y="104" text-anchor="start" class="sm bold">$6M error</text>
-    <text x="40" y="141" text-anchor="start" class="sm bold">liabilities 640</text>
-    <rect x="40" y="150" width="242" height="34" rx="4" fill="#3b82f6" fill-opacity="0.45"/>
-    <rect x="279.73" y="150" width="2.27" height="34" rx="1" fill="#e11d48" fill-opacity="0.85"/>
-    <text x="290" y="171" text-anchor="start" class="sm bold">0.9%</text>
-    <text x="40" y="221" text-anchor="start" class="sm bold">capital 248</text>
-    <rect x="40" y="230" width="242" height="34" rx="4" fill="#0d9488" fill-opacity="0.45"/>
-    <rect x="276.15" y="230" width="5.85" height="34" rx="1" fill="#e11d48" fill-opacity="0.85"/>
-    <text x="290" y="251" text-anchor="start" class="sm bold">2.4%</text>
-    <text x="40" y="301" text-anchor="start" class="sm bold">pre-tax income 54</text>
-    <rect x="40" y="310" width="242" height="34" rx="4" fill="#d97706" fill-opacity="0.45"/>
-    <rect x="255.11" y="310" width="26.89" height="34" rx="1" fill="#e11d48" fill-opacity="0.85"/>
-    <text x="290" y="331" text-anchor="start" class="sm bold">11%</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="48" y="277.6" width="64" height="74.4" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="80.00" y="267.60" text-anchor="middle" class="bold" style="font-size:16.8px">3</text>
+    <rect x="148" y="128.8" width="64" height="223.2" fill="var(--s1)"/>
+    <text x="180.00" y="118.80" text-anchor="middle" class="bold" style="font-size:16.8px">9</text>
+    <rect x="248" y="133.76" width="64" height="218.24" fill="var(--s1)"/>
+    <line x1="248" y1="332.16" x2="312" y2="332.16" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="248" y1="312.32" x2="312" y2="312.32" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="248" y1="292.48" x2="312" y2="292.48" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="248" y1="272.64" x2="312" y2="272.64" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="248" y1="252.8" x2="312" y2="252.8" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="248" y1="232.96" x2="312" y2="232.96" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="248" y1="213.12" x2="312" y2="213.12" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="248" y1="193.28" x2="312" y2="193.28" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="248" y1="173.44" x2="312" y2="173.44" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="248" y1="153.6" x2="312" y2="153.6" stroke="var(--surf)" stroke-width="2"/>
+    <text x="280.00" y="123.76" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">11 </tspan><tspan font-size="15.6" font-weight="400">×</tspan><tspan font-size="15.6"> 0.8</tspan></text>
+    <line x1="30" y1="203.2" x2="330" y2="203.2" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <line x1="148" y1="203.2" x2="212" y2="203.2" stroke="var(--surf)" stroke-width="3"/>
+    <line x1="248" y1="203.2" x2="312" y2="203.2" stroke="var(--surf)" stroke-width="3"/>
+    <text x="80.00" y="173.20" text-anchor="middle" class="bold" style="font-size:14.4px">materiality</text>
+    <text x="80.00" y="191.20" text-anchor="middle" class="bold" style="font-size:14.4px">≈ 6</text>
+    <line x1="30" y1="352" x2="330" y2="352" stroke="var(--s1)" stroke-width="2"/>
+    <text x="80.00" y="374.00" text-anchor="middle" style="font-size:13.2px">data</text>
+    <text x="180.00" y="374.00" text-anchor="middle" style="font-size:13.2px">tail</text>
+    <text x="280.00" y="374.00" text-anchor="middle" style="font-size:13.2px">approx.</text>
   </g>
 </svg>

@@ -1,9 +1,13 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { backLabel, useBack } from '@/hooks/useBack'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, Loader2 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useSubscription } from '@/hooks/useSubscription'
+import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { useExamProgress } from '@/contexts/examProgress'
+import { examAccentStyle } from '@/lib/examColors'
+import { benefitApplies, defaultFocus, upgradeExam, type UpgradeExam } from '@/lib/upgradeExam'
 import { requestProCelebration } from '@/lib/proCelebration'
 import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
@@ -29,56 +33,94 @@ import { cn } from '@/lib/utils'
 // card. The benefit the reader came from is drawn first (`?for=`,
 // lib/upgradeBenefits.ts). The copy follows the app-copy skill
 // (.claude/skills/app-copy/, "Selling Pro").
-const BENEFITS: { id: UpgradeBenefit; title: string; body: string; Art: () => React.JSX.Element }[] = [
+//
+// The page is told for the exam in focus (lib/upgradeExam.ts): the pictures
+// draw its own concepts and sections, the colour is its colour, and a benefit
+// that does nothing for it (the CAS grade on an SOA exam) moves under "On
+// other exams". Off PCPA, the project benefit is named for research projects.
+interface Benefit {
+  id: UpgradeBenefit
+  title: string
+  body: string
+  Art: (props: { exam: UpgradeExam | null }) => React.JSX.Element
+}
+
+const BENEFITS: Benefit[] = [
   {
     id: 'plan',
     title: 'Know What to Study Each Day',
     body: 'Set your exam date and the plan works back from it, choosing what each day’s session learns and reviews. It is rebuilt every morning from where you are, so a missed day moves into the days left.',
-    Art: StudyPlanArt,
+    Art: ({ exam }) => <StudyPlanArt concepts={exam?.concepts} daysLeft={exam?.daysLeft} />,
   },
   {
     id: 'strategy',
     title: 'Study the Heaviest Topics First',
     body: 'Work through the syllabus in order, or start with the topics worth the most marks. Switch whenever you like and the plan is rebuilt to match.',
-    Art: StrategyArt,
+    Art: () => <StrategyArt />,
   },
   {
     id: 'listen',
     title: 'Listen to Your Study Plan as a Podcast',
-    body: 'Hear the day’s concepts read aloud as one short episode, with your phone in your pocket. Each one gets its definition, its key formulas and the trap to watch for.',
-    Art: PodcastArt,
+    body: 'Hear the day’s concepts read aloud as one short episode, with your phone in your pocket. Each concept gets its definition, its key formulas and the trap to watch for.',
+    Art: ({ exam }) => <PodcastArt concept={exam?.concepts[1] ?? exam?.concepts[0]} />,
   },
   {
     id: 'analytics',
     title: 'Analyze Where You’re Losing Marks',
     body: 'See how often you’re right over 7, 30 or 90 days, and your time per question against the exam’s pace. Each syllabus section is listed with the marks it cost you, and on Exams 5 to 9, the points your written answers kept.',
-    Art: AnalyticsArt,
+    Art: ({ exam }) => <AnalyticsArt section={exam?.sections[0]} />,
   },
   {
     id: 'spreadsheet',
     title: 'Practice in the Pearson VUE Spreadsheet or Excel',
     body: 'A question opens beside the spreadsheet its exam is sat with, its tables already in: Pearson VUE’s on the CAS exams, Excel on ALTAM and ASTAM. On a CAS question, your formulas are checked against Pearson VUE’s own list of functions.',
-    Art: SpreadsheetArt,
+    Art: ({ exam }) => <SpreadsheetArt name={exam?.spreadsheet} />,
   },
   {
     id: 'grade',
     title: 'See Your Grade on the CAS’s 0 to 10 Scale',
     body: 'Finish a CAS Practice Exam and see where your score falls on the CAS’s 0 to 10 scale, against the pass marks published by the CAS. Each syllabus section shows the points you lost and the time you spent.',
-    Art: DebriefArt,
+    Art: ({ exam }) => <DebriefArt sitting={exam?.gradeSitting} sections={exam?.sections} />,
   },
   {
     id: 'project',
     title: 'Rehearse the PCPA Project',
     body: 'Pick a case, get a data set and build your model in R or Python in the browser. Write the report under the real 1,250-word limit, then see how your model does on data it hasn’t seen.',
-    Art: ProjectArt,
+    Art: ({ exam }) => <ProjectArt inExam={!!exam} />,
   },
 ]
+
+/** A benefit as told for this exam: off PCPA the project is a research project. */
+function forExam(benefit: Benefit, exam: UpgradeExam | null): Benefit {
+  if (!exam) return benefit
+  if (benefit.id === 'spreadsheet' && exam.spreadsheet) {
+    const pearson = exam.spreadsheet === 'Pearson VUE'
+    return {
+      ...benefit,
+      title: pearson ? 'Practice in the Pearson VUE Spreadsheet' : 'Practice in Excel',
+      body: pearson
+        ? `A question opens beside the spreadsheet ${exam.label} is sat with, its tables already in, and your formulas are checked against Pearson VUE’s own list of functions.`
+        : `${exam.label} is sat with Excel, so a question opens beside a spreadsheet with its tables already in.`,
+    }
+  }
+  if (benefit.id === 'analytics' && !exam.writtenFeedback) {
+    return { ...benefit, body: 'See how often you’re right over 7, 30 or 90 days, and your time per question against the exam’s pace. Each syllabus section is listed with the marks it cost you.' }
+  }
+  if (benefit.id !== 'project' || exam.isPcpa) return benefit
+  return {
+    ...benefit,
+    title: 'Rehearse Research Projects',
+    body: 'Pick a case, get a data set and build your model in R or Python in the browser. Write the report under a word limit, then see how your model does on data it hasn’t seen.',
+  }
+}
+
+const ACCENT_TEXT = 'text-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]'
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
 // What a reader sees when checkout or a code fails: never the server's own
 // words (R5 in the app-copy skill), which can be a config error or "Unauthorized".
-const CHECKOUT_FAILED = 'Checkout didn’t open. Try again in a minute, or contact us from Settings if it keeps happening.'
+const CHECKOUT_FAILED = 'Checkout didn’t open. Try again in a minute, or contact us from Help if it keeps happening.'
 
 /** The redeem-beta-code function's errors, said the way a reader needs them. */
 function betaCodeMessage(raw: string): string {
@@ -96,7 +138,13 @@ export default function Upgrade() {
   const { user } = useAuth()
   const { isPro, loading: subLoading } = useSubscription()
   const [params] = useSearchParams()
-  const benefits = orderBenefits(BENEFITS, params.get('for'))
+  const { active, activeKey } = useExamInFocus()
+  const { targetDates } = useExamProgress()
+  const targetDate = activeKey ? targetDates[activeKey] : null
+  const exam = useMemo(() => upgradeExam(active, targetDate, new Date()), [active, targetDate])
+  const ordered = orderBenefits(BENEFITS.map(b => forExam(b, exam)), params.get('for') ?? defaultFocus(exam))
+  const benefits = ordered.filter(b => benefitApplies(b.id, exam))
+  const elsewhere = ordered.filter(b => !benefitApplies(b.id, exam))
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [betaCode, setBetaCode] = useState('')
@@ -172,7 +220,7 @@ export default function Upgrade() {
   const waiting = subLoading || submitting
 
   return (
-    <div className={cn(GROUND, 'min-h-dvh')} data-testid="upgrade">
+    <div className={cn(GROUND, 'min-h-dvh')} style={exam ? examAccentStyle(exam.key) : undefined} data-testid="upgrade">
       <div className="mx-auto flex min-h-dvh w-full max-w-[460px] flex-col lg:max-w-[760px] lg:pt-6">
         <div className="flex items-center gap-2 pl-2 pr-5 pt-3">
           <Link
@@ -187,17 +235,18 @@ export default function Upgrade() {
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
           </Link>
           <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">Actuarial Notes</span>
-          <span className="shrink-0 rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-[13px] font-bold">Pro</span>
+          <span className={cn('shrink-0 rounded-full border-[1.5px] border-current px-2.5 py-0.5 text-[13px] font-bold', ACCENT_TEXT)}>Pro</span>
         </div>
 
         <div className="flex flex-1 flex-col gap-9 px-5 pb-8 pt-5">
           <div className="flex flex-col gap-3">
             <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-balance">
-              Pace your study to your exam date.
+              {exam ? <>Pace your <span className={ACCENT_TEXT}>{exam.label}</span> study plan to your exam date.</> : 'Pace your study plan to your exam date.'}
             </h1>
-            <p className="text-[17px] leading-normal">
-              Pro plans your daily study session from the number of days remaining
-              until your exam date.
+            <p className="text-[17px] leading-normal" data-testid="upgrade-lead">
+              {exam?.daysLeft
+                ? `Pro spreads the syllabus across the ${exam.daysLeft} ${exam.daysLeft === 1 ? 'day' : 'days'} you have left and sets what each day’s session covers.`
+                : 'Pro spreads the syllabus across the days you have left and sets what each day’s session covers.'}
             </p>
           </div>
 
@@ -209,7 +258,7 @@ export default function Upgrade() {
             <ul className="flex flex-col gap-3 text-[15px] leading-snug">
               {benefits.map(({ id, title }) => (
                 <li key={id} className="flex items-start gap-3">
-                  <CheckMark className="mt-px h-[18px] w-[18px] text-foreground" />
+                  <CheckMark className={cn('mt-px h-[18px] w-[18px]', ACCENT_TEXT)} />
                   <span>{title}</span>
                 </li>
               ))}
@@ -226,7 +275,7 @@ export default function Upgrade() {
             <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">
               {benefits.map(({ id, title, body, Art }) => (
                 <OutlineCard key={id} className="flex min-w-0 flex-col gap-4 p-4">
-                  <Art />
+                  <Art exam={exam} />
                   <div className="flex flex-col gap-1.5 px-1 pb-1">
                     <h3 className="text-[17px] font-bold">{title}</h3>
                     <p className="text-[15px] leading-normal">{body}</p>
@@ -234,6 +283,19 @@ export default function Upgrade() {
                 </OutlineCard>
               ))}
             </div>
+            {elsewhere.length > 0 && (
+              <div className="flex flex-col gap-2 pt-3" data-testid="upgrade-elsewhere">
+                <h3 className="text-[15px] font-bold">On other exams</h3>
+                <ul className="flex flex-col gap-2 text-[15px] leading-snug">
+                  {elsewhere.map(({ id, title }) => (
+                    <li key={id} className="flex items-start gap-3">
+                      <CheckMark className="mt-px h-[18px] w-[18px] text-foreground" />
+                      <span>{title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
 
           {!isPro && !subLoading && (
@@ -279,7 +341,13 @@ export default function Upgrade() {
         {!isPro && (
           <div className="sticky bottom-0 z-30 flex flex-col gap-2 border-t border-border bg-ground px-5 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3">
             {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
-            <Button onClick={handleUpgrade} disabled={waiting} size="main" className="w-full" data-testid="upgrade-get-pro">
+            <Button
+              onClick={handleUpgrade}
+              disabled={waiting}
+              size="main"
+              className="w-full"
+              data-testid="upgrade-get-pro"
+            >
               {submitting ? (
                 <>
                   <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />

@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A stationary AR(1) series oscillating inside a fixed band about its mean, and a random walk from the same start wandering off</title>
+  <title>A stationary series as solid dots moving about its mean inside two fixed dashed lines, and a random walk from the same start as outline dots wandering out through them</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,18 +42,68 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="44" y="291.03" width="280" height="62.19" fill="#059669" fill-opacity="0.12"/>
-    <line x1="44" y1="322.12" x2="324" y2="322.12" class="thin dash" stroke="var(--dim)" stroke-width="1.3"/>
-    <line x1="44" y1="368" x2="324" y2="368" class="axis"/>
-    <polyline points="44,343.78 48.75,322.3 53.49,331.21 58.24,326.42 62.98,334.08 67.73,346.9 72.47,345.59 77.22,316.64 81.97,318.07 86.71,319.92 91.46,336.62 96.2,340.98 100.95,335.64 105.69,305.07 110.44,316.24 115.19,329.22 119.93,345.14 124.68,324.72 129.42,339.62 134.17,323.13 138.92,333.17 143.66,318.94 148.41,337.25 153.15,334.23 157.9,312.05 162.64,313.41 167.39,306.04 172.14,319.92 176.88,310.23 181.63,306.33 186.37,293.64 191.12,303.07 195.86,304.76 200.61,301.05 205.36,298.95 210.1,291.4 214.85,303.94 219.59,306.62 224.34,309.13 229.08,300.53 233.83,321.91 238.58,327.86 243.32,324.4 248.07,303.1 252.81,316.71 257.56,323.82 262.31,328.59 267.05,311.92 271.8,312.14 276.54,321.78 281.29,325.52 286.03,318.56 290.78,310.92 295.53,339.64 300.27,333.8 305.02,339.79 309.76,331.86 314.51,348.83 319.25,342.07 324,328.51" class="curve" stroke="#059669" stroke-width="1.8"/>
-    <polyline points="44,320.41 48.75,315.98 53.49,308.61 58.24,318.77 62.98,318.86 67.73,312.34 72.47,295.57 77.22,305.46 81.97,269.18 86.71,280.11 91.46,263.31 96.2,260.1 100.95,256.56 105.69,249.82 110.44,244.56 115.19,246.76 119.93,260.31 124.68,282.62 129.42,291.04 134.17,291.89 138.92,273.81 143.66,236.59 148.41,238.73 153.15,226.69 157.9,215.37 162.64,201.56 167.39,192.27 172.14,213.1 176.88,211.32 181.63,201.86 186.37,215.05 191.12,212.49 195.86,210.57 200.61,218.88 205.36,209.42 210.1,199.07 214.85,165.55 219.59,151.01 224.34,150.12 229.08,129.38 233.83,126.1 238.58,137.05 243.32,137.68 248.07,155.22 252.81,169.08 257.56,171.6 262.31,140.79 267.05,145.31 271.8,142.69 276.54,127.93 281.29,124.4 286.03,109.17 290.78,109.86 295.53,118.39 300.27,132.11 305.02,141.94 309.76,144.07 314.51,138.72 319.25,146.31 324,136.18" class="curve" stroke="#e11d48" stroke-width="1.8"/>
-    <text x="324" y="369.21" text-anchor="end" class="sm bold">stationary</text>
-    <text x="324" y="105.17" text-anchor="end" class="sm bold">random walk</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="30" y1="249.66" x2="332" y2="249.66" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+    <line x1="30" y1="326.18" x2="332" y2="326.18" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+    <polyline points="36,267.33 48.61,263.44 61.22,249.54 73.83,257.73 86.43,244.59 99.04,233.2 111.65,208.84 124.26,204.68 136.87,196.22 149.48,182.04 162.09,167.79 174.7,145.67 187.3,144.09 199.91,137.32 212.52,131.83 225.13,114.05 237.74,128.4 250.35,135.62 262.96,134.53 275.57,109.59 288.17,115.8 300.78,121.56 313.39,128.37 326,111.44" class="curve" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="36" cy="267.33" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="48.61" cy="263.44" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="61.22" cy="249.54" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="73.83" cy="257.73" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="86.43" cy="244.59" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="99.04" cy="233.2" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="111.65" cy="208.84" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="124.26" cy="204.68" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="136.87" cy="196.22" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="149.48" cy="182.04" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="162.09" cy="167.79" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="174.7" cy="145.67" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="187.3" cy="144.09" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="199.91" cy="137.32" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="212.52" cy="131.83" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="225.13" cy="114.05" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="237.74" cy="128.4" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="250.35" cy="135.62" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="262.96" cy="134.53" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="275.57" cy="109.59" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="288.17" cy="115.8" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="300.78" cy="121.56" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="313.39" cy="128.37" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <circle cx="326" cy="111.44" r="4" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
+    <polyline points="36,314.58 48.61,288.15 61.22,299.11 73.83,293.22 86.43,302.64 99.04,318.41 111.65,316.8 124.26,281.18 136.87,282.94 149.48,285.22 162.09,305.77 174.7,311.13 187.3,304.56 199.91,266.94 212.52,280.69 225.13,296.66 237.74,316.26 250.35,291.13 262.96,309.46 275.57,289.16 288.17,301.52 300.78,284.01 313.39,306.54 326,302.82" class="curve" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="36" cy="314.58" r="4.4" fill="var(--s1)"/>
+    <circle cx="48.61" cy="288.15" r="4.4" fill="var(--s1)"/>
+    <circle cx="61.22" cy="299.11" r="4.4" fill="var(--s1)"/>
+    <circle cx="73.83" cy="293.22" r="4.4" fill="var(--s1)"/>
+    <circle cx="86.43" cy="302.64" r="4.4" fill="var(--s1)"/>
+    <circle cx="99.04" cy="318.41" r="4.4" fill="var(--s1)"/>
+    <circle cx="111.65" cy="316.8" r="4.4" fill="var(--s1)"/>
+    <circle cx="124.26" cy="281.18" r="4.4" fill="var(--s1)"/>
+    <circle cx="136.87" cy="282.94" r="4.4" fill="var(--s1)"/>
+    <circle cx="149.48" cy="285.22" r="4.4" fill="var(--s1)"/>
+    <circle cx="162.09" cy="305.77" r="4.4" fill="var(--s1)"/>
+    <circle cx="174.7" cy="311.13" r="4.4" fill="var(--s1)"/>
+    <circle cx="187.3" cy="304.56" r="4.4" fill="var(--s1)"/>
+    <circle cx="199.91" cy="266.94" r="4.4" fill="var(--s1)"/>
+    <circle cx="212.52" cy="280.69" r="4.4" fill="var(--s1)"/>
+    <circle cx="225.13" cy="296.66" r="4.4" fill="var(--s1)"/>
+    <circle cx="237.74" cy="316.26" r="4.4" fill="var(--s1)"/>
+    <circle cx="250.35" cy="291.13" r="4.4" fill="var(--s1)"/>
+    <circle cx="262.96" cy="309.46" r="4.4" fill="var(--s1)"/>
+    <circle cx="275.57" cy="289.16" r="4.4" fill="var(--s1)"/>
+    <circle cx="288.17" cy="301.52" r="4.4" fill="var(--s1)"/>
+    <circle cx="300.78" cy="284.01" r="4.4" fill="var(--s1)"/>
+    <circle cx="313.39" cy="306.54" r="4.4" fill="var(--s1)"/>
+    <circle cx="326" cy="302.82" r="4.4" fill="var(--s1)"/>
+    <line x1="28" y1="378" x2="334" y2="378" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="36" y1="378" x2="36" y2="384" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="326" y1="378" x2="326" y2="384" stroke="var(--s1)" stroke-width="2"/>
+    <text x="326.00" y="95.44" text-anchor="end" class="bold" style="font-size:14.4px">random walk</text>
+    <text x="326.00" y="350.18" text-anchor="end" class="bold" style="font-size:14.4px">stationary</text>
   </g>
 </svg>

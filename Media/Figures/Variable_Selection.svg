@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A forward stepwise path: AIC falls as territory, vehicle age and driver age are added, then rises when prior claim is tried, so the path stops at driver age</title>
+  <title>Four candidate predictors in the order forward stepwise tries them, each a bar as long as the fall in AIC it brings: territory, vehicle age and driver age solid and kept, prior claim hatched, raising AIC, left out</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,31 +42,29 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="112" y1="318.23" x2="320" y2="318.23" class="axis"/>
-    <line x1="112" y1="90" x2="112" y2="348" class="axis"/>
-    <line x1="156.86" y1="318.23" x2="156.86" y2="322.23" class="tick"/>
-    <text x="156.86" y="334.23" text-anchor="middle" class="sm dim">4,100</text>
-    <line x1="258.82" y1="318.23" x2="258.82" y2="322.23" class="tick"/>
-    <text x="258.82" y="334.23" text-anchor="middle" class="sm dim">4,150</text>
-    <text x="320" y="350.23" text-anchor="end" class="sm dim">AIC</text>
-    <polyline points="303.69,119.77 220.08,169.38 160.94,219 126.27,268.62" class="curve" stroke="#3b82f6" stroke-width="2"/>
-    <polyline points="126.27,268.62 134.43,318.23" class="curve dash" stroke="var(--dim)" stroke-width="1.6"/>
-    <circle cx="303.69" cy="119.77" r="4" fill="#3b82f6"/>
-    <text x="104" y="123.77" text-anchor="end" class="sm">intercept</text>
-    <circle cx="220.08" cy="169.38" r="4" fill="#3b82f6"/>
-    <text x="104" y="173.38" text-anchor="end" class="sm">+ territory</text>
-    <circle cx="160.94" cy="219" r="4" fill="#3b82f6"/>
-    <text x="104" y="223" text-anchor="end" class="sm">+ vehicle age</text>
-    <circle cx="126.27" cy="268.62" r="6" fill="#059669"/>
-    <text x="104" y="272.62" text-anchor="end" class="sm">+ driver age</text>
-    <circle cx="134.43" cy="318.23" r="4" fill="var(--dim)"/>
-    <text x="104" y="322.23" text-anchor="end" class="sm">+ prior claim</text>
-    <line x1="126.27" y1="348" x2="126.27" y2="268.62" class="thin dash" stroke="#059669" stroke-width="1.3"/>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <text x="112.00" y="112.00" text-anchor="start" class="bold" style="font-size:15.6px">territory</text>
+    <rect x="104" y="122" width="205" height="30" fill="var(--s1)"/>
+    <text x="301.00" y="143.00" text-anchor="end" class="bold" style="font-size:15.6px;fill:var(--surf)"><tspan font-size="15.6">−41</tspan></text>
+    <text x="112.00" y="186.00" text-anchor="start" class="bold" style="font-size:15.6px">vehicle age</text>
+    <rect x="104" y="196" width="145" height="30" fill="var(--s1)"/>
+    <text x="241.00" y="217.00" text-anchor="end" class="bold" style="font-size:15.6px;fill:var(--surf)"><tspan font-size="15.6">−29</tspan></text>
+    <text x="112.00" y="260.00" text-anchor="start" class="bold" style="font-size:15.6px">driver age</text>
+    <rect x="104" y="270" width="85" height="30" fill="var(--s1)"/>
+    <text x="181.00" y="291.00" text-anchor="end" class="bold" style="font-size:15.6px;fill:var(--surf)"><tspan font-size="15.6">−17</tspan></text>
+    <text x="112.00" y="334.00" text-anchor="start" class="bold" style="font-size:15.6px">prior claim</text>
+    <rect x="84" y="344" width="20" height="30" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="76.00" y="365.00" text-anchor="end" class="bold" style="font-size:15.6px"><tspan font-size="15.6">+4</tspan></text>
+    <line x1="104" y1="92" x2="104" y2="382" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+    <text x="104.00" y="84.00" text-anchor="middle" class="bold" style="font-size:15.6px">AIC 4,172</text>
+    <text x="104.00" y="406.00" text-anchor="middle" class="bold" style="font-size:15.6px">AIC 4,085</text>
   </g>
 </svg>

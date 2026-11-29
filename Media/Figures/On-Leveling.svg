@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The parallelogram method: calendar year 2023 as a unit square, cut by the diagonal of a 7/1 rate change into 0.875 earned at the old rates and a 0.125 triangle at the new</title>
+  <title>The parallelogram method: calendar year 2023 as a square of earned premium, cut by the diagonal of a rate change on 7/1; the solid triangle, 0.125 of the year, is earned at the new rates and the outlined 0.875 at the old</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,25 +42,25 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <rect x="76" y="100" width="236" height="236" rx="4" fill="#3b82f6" fill-opacity="0.14" stroke="var(--edge)" stroke-width="1.2"/>
-    <polygon points="194,336 312,336 312,218" fill="#059669" fill-opacity="0.34" stroke="#059669" stroke-width="1.4"/>
-    <text x="165.68" y="208.56" text-anchor="middle" class="sm bold">old 0.875</text>
-    <text x="271.88" y="302.96" text-anchor="middle" class="sm bold">new 0.125</text>
-    <line x1="76" y1="336" x2="76" y2="342" class="tick"/>
-    <text x="76" y="356" text-anchor="middle" class="sm dim">1/1</text>
-    <line x1="194" y1="336" x2="194" y2="342" class="tick"/>
-    <text x="194" y="356" text-anchor="middle" class="sm dim">7/1</text>
-    <line x1="312" y1="336" x2="312" y2="342" class="tick"/>
-    <text x="312" y="356" text-anchor="middle" class="sm dim">12/31</text>
-    <text x="68" y="340" text-anchor="end" class="sm dim">0</text>
-    <text x="68" y="104" text-anchor="end" class="sm dim">1</text>
-    <text x="76" y="90" text-anchor="start" class="sm dim">earned</text>
-    <text x="312" y="378" text-anchor="end" class="sm dim">CY 2023</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <rect x="76" y="100" width="220" height="220" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <polygon points="190,320 296,320 296,214" fill="var(--s1)"/>
+    <line x1="186" y1="320" x2="296" y2="210" stroke="var(--s1)" stroke-width="2"/>
+    <text x="164.00" y="192.40" text-anchor="middle" class="bold" style="font-size:15.6px">old rates</text>
+    <text x="164.00" y="212.40" text-anchor="middle" style="font-size:15.6px">0.875</text>
+    <text x="260.80" y="298.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">0.125</text>
+    <text x="291.60" y="184.00" text-anchor="end" class="bold" style="font-size:14.4px">new +12%</text>
+    <line x1="76" y1="320" x2="76" y2="326" stroke="var(--s1)" stroke-width="2"/>
+    <text x="76.00" y="342.00" text-anchor="middle" style="font-size:14.4px">1/1</text>
+    <line x1="186" y1="320" x2="186" y2="326" stroke="var(--s1)" stroke-width="2"/>
+    <text x="186.00" y="342.00" text-anchor="middle" style="font-size:14.4px">7/1</text>
+    <line x1="296" y1="320" x2="296" y2="326" stroke="var(--s1)" stroke-width="2"/>
+    <text x="296.00" y="342.00" text-anchor="middle" style="font-size:14.4px">12/31</text>
+    <text x="186.00" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px">CY 2023</text>
   </g>
 </svg>

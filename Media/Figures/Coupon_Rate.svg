@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Three price bars against the dashed redemption level: above it when the coupon rate exceeds the yield, level with it at par, below it when the yield is higher</title>
+  <title>The face of 1,000 as an outline bar at maturity with its top twentieth solid: r = 5% of the face, the size of every coupon in the row</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+    --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
     --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+    --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;
   }
 }
 /* Named by the host in the embed URL (`…svg#dark`), and beats the media query
    above because a value set here lands on the drawing rather than on the root
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c; }
-#dark:target ~ * { --surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b; }
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494; }
+#dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }
 text {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
@@ -38,22 +42,40 @@ text {
 .soft { fill: var(--soft); }
 .curve { fill: none; stroke-width: 2; stroke-linecap: round;
          stroke-linejoin: round; }
-.thin  { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
-    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="10"/>
-    <line x1="40" y1="140" x2="322" y2="140" class="thin dash" stroke="var(--dim)" stroke-width="1.2"/>
-    <text x="34" y="144" text-anchor="end" class="sm bold">C</text>
-    <rect x="56" y="105.8" width="64" height="224.2" rx="4" fill="#d97706" fill-opacity="0.35" stroke="#d97706" stroke-width="1.3"/>
-    <text x="88" y="97.8" text-anchor="middle" class="sm bold">premium</text>
-    <text x="88" y="350" text-anchor="middle" class="bold">r &gt; j</text>
-    <rect x="150" y="140" width="64" height="190" rx="4" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.3"/>
-    <text x="182" y="132" text-anchor="middle" class="sm bold">par</text>
-    <text x="182" y="350" text-anchor="middle" class="bold">r = j</text>
-    <rect x="244" y="170.4" width="64" height="159.6" rx="4" fill="#3b82f6" fill-opacity="0.35" stroke="#3b82f6" stroke-width="1.3"/>
-    <text x="276" y="162.4" text-anchor="middle" class="sm bold">discount</text>
-    <text x="276" y="350" text-anchor="middle" class="bold">r &lt; j</text>
+    <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
+    <line x1="76" y1="350" x2="324" y2="350" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="84" y1="350" x2="84" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <text x="84.00" y="372.00" text-anchor="middle" style="font-size:14.4px">0</text>
+    <line x1="107.2" y1="350" x2="107.2" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="130.4" y1="350" x2="130.4" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="153.6" y1="350" x2="153.6" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="176.8" y1="350" x2="176.8" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="200" y1="350" x2="200" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <text x="200.00" y="372.00" text-anchor="middle" style="font-size:14.4px">5</text>
+    <line x1="223.2" y1="350" x2="223.2" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="246.4" y1="350" x2="246.4" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="269.6" y1="350" x2="269.6" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="292.8" y1="350" x2="292.8" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="316" y1="350" x2="316" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <text x="316.00" y="372.00" text-anchor="middle" style="font-size:14.4px">10</text>
+    <rect x="102.2" y="339" width="10" height="11" fill="var(--s1)"/>
+    <rect x="125.4" y="339" width="10" height="11" fill="var(--s1)"/>
+    <rect x="148.6" y="339" width="10" height="11" fill="var(--s1)"/>
+    <rect x="171.8" y="339" width="10" height="11" fill="var(--s1)"/>
+    <rect x="195" y="339" width="10" height="11" fill="var(--s1)"/>
+    <rect x="218.2" y="339" width="10" height="11" fill="var(--s1)"/>
+    <rect x="241.4" y="339" width="10" height="11" fill="var(--s1)"/>
+    <rect x="264.6" y="339" width="10" height="11" fill="var(--s1)"/>
+    <rect x="287.8" y="339" width="10" height="11" fill="var(--s1)"/>
+    <rect x="305" y="130" width="22" height="220" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="305" y="130" width="22" height="11" fill="var(--s1)"/>
+    <text x="297.00" y="139.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">r = 5%</tspan></text>
+    <text x="297.00" y="245.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">F</tspan></text>
+    <text x="107.20" y="329.00" text-anchor="start" class="bold" style="font-size:14.4px">Fr = 50</text>
   </g>
 </svg>

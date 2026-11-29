@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Card } from '@/components/ui/card'
+import { ChevronRight } from 'lucide-react'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { StudyGuidesPageRow } from '@/components/wiki/StudyGuidesPageRow'
 import { variantExamName } from '@/lib/examVariants'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { ExamScopeSwitch } from '@/components/switcher/ExamScope'
 import { useExamProgress } from '@/contexts/examProgress'
-import { ExamPill, MetaPill, PdfPill } from '@/components/wiki/ResourcePills'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useFlipList } from '@/hooks/useFlipList'
 import { buildWikiIndex, bundledWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
@@ -33,7 +32,6 @@ import {
   vintageToParams,
   vintageView,
   withCurrentExams,
-  VINTAGE_CHANGE_RING,
   type VintageChange,
   type VintageShelfEntry,
 } from '@/lib/resourceVintages'
@@ -53,81 +51,80 @@ const EMPTY_TITLE: Record<ResourceFacet, string> = {
 }
 
 /**
- * One syllabus reading on the shelf: its cover, its title, and the pills —
- * the exams it is a reading for first, since that is what the shelf is
- * scanned for, then whether it can be read here, then its bibliographic facts.
- * On a vintage's shelf, a reading the edition added leads its pills with that,
- * and — while dropped readings are shown — a dropped one is struck through and
- * dimmed: it is on the shelf to be seen, not because the edition assigns it.
+ * One syllabus reading on the shelf, as a row of the shelf's outlined list:
+ * its cover, its title, and its facts as one plain line — the exams it is a
+ * reading for first (left out where the shelf is one exam's), its authors,
+ * year, edition and publisher, and whether it can be read here. On a vintage's
+ * shelf, a reading the edition added leads with that mark, and — while dropped
+ * readings are shown — a dropped one is struck through and its cover dimmed:
+ * it is on the shelf to be seen, not because the edition assigns it.
  */
-function ResourceShelfCard({
+function ResourceShelfRow({
   book,
   change,
   edition,
+  showExams,
+  flipKey,
   onOpen,
 }: {
   book: WikiIndexItem
   change: VintageChange | null
   edition: string | null
+  showExams: boolean
+  flipKey: string
   /** Absent for a reading the vault has no page for. */
   onOpen?: () => void
 }) {
   const dropped = change === 'dropped'
-  const card = (
-    <Card
-      className={cn(
-        'h-full overflow-hidden flex flex-row items-stretch transition-all duration-150',
-        onOpen && 'hover:bg-accent/40',
-        change && VINTAGE_CHANGE_RING[change],
-      )}
-    >
+  const authors = splitAuthors(book.author)
+  const facts = [
+    ...(showExams ? book.exams ?? [] : []),
+    authors.length > 0 ? authors.join(', ') : null,
+    book.publisher && book.publisher !== book.author ? book.publisher : null,
+    book.year,
+    book.edition ? `${book.edition} ed.` : null,
+    book.pdf ? 'PDF' : null,
+  ].filter((f): f is string => !!f)
+  const body = (
+    <>
       {book.coverImage && (
-        <div className={cn('flex-shrink-0 p-2 pt-4 flex items-start', dropped && 'opacity-50')}>
-          <img
-            src={book.coverImage}
-            alt={book.title ?? book.name}
-            className="w-16 sm:w-20 rounded-md object-contain max-h-28 bg-muted/20"
-            loading="lazy"
-            onError={(e) => {
-              const p = e.currentTarget.parentElement
-              if (p) p.style.display = 'none'
-            }}
-          />
-        </div>
+        <img
+          src={book.coverImage}
+          alt=""
+          className={cn('w-12 shrink-0 rounded-[5px] border border-border object-contain', dropped && 'opacity-40')}
+          loading="lazy"
+          onError={e => { e.currentTarget.style.display = 'none' }}
+        />
       )}
-      <div className="p-4 flex flex-col gap-2 flex-1">
-        <p
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        {change && edition && <ChangePill change={change} edition={edition} />}
+        <span
           className={cn(
-            'text-sm font-semibold leading-snug',
-            dropped && 'text-muted-foreground line-through decoration-red-500/60',
+            'text-base font-semibold leading-snug',
+            dropped && 'line-through decoration-answer-incorrect decoration-[1.5px]',
           )}
         >
           {book.title ?? book.name}
-        </p>
-        {(change || book.exams?.length || book.pdf || book.author || book.year || book.edition || book.publisher) && (
-          <div className="flex flex-wrap gap-1">
-            {change && edition && <ChangePill change={change} edition={edition} />}
-            {book.exams?.map(exam => (
-              <ExamPill key={`exam-${exam}`}>{exam}</ExamPill>
-            ))}
-            {book.pdf && <PdfPill />}
-            {splitAuthors(book.author).map((author, i) => (
-              <MetaPill key={`author-${i}`}>{author}</MetaPill>
-            ))}
-            {book.year && <MetaPill>{book.year}</MetaPill>}
-            {book.edition && <MetaPill>{book.edition} ed.</MetaPill>}
-            {book.publisher && book.publisher !== book.author && (
-              <MetaPill>{book.publisher}</MetaPill>
-            )}
-          </div>
-        )}
-      </div>
-    </Card>
+        </span>
+        {facts.length > 0 && <span className="text-sm leading-snug tabular-nums">{facts.join(' · ')}</span>}
+      </span>
+      {onOpen && <ChevronRight className="mt-1 h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />}
+    </>
   )
-  if (!onOpen) return <div className="h-full">{card}</div>
+  const classes = cn(
+    'relative flex w-full items-start gap-3.5 px-4 py-3.5 text-left',
+    // The hairline between two rows, as `ListPanel` draws its own.
+    "before:pointer-events-none before:absolute before:left-4 before:right-0 before:top-0 before:h-px before:bg-border before:content-['']",
+  )
+  if (!onOpen) return <div data-flip={flipKey} className={classes}>{body}</div>
   return (
-    <button type="button" onClick={onOpen} className="w-full text-left appearance-none bg-transparent p-0">
-      {card}
+    <button
+      type="button"
+      data-flip={flipKey}
+      onClick={onOpen}
+      className={cn(classes, 'transition-colors hover:bg-foreground/5 active:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring')}
+    >
+      {body}
     </button>
   )
 }
@@ -280,22 +277,16 @@ export default function WikiResources() {
 
   return (
     <div className="space-y-6">
-      <header className="flex items-center gap-2">
-        <h1 className="min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">Resources</h1>
-        {/* The exam in focus, or the one the address names, against every exam. */}
+      <header>
+        <h1 className="truncate text-2xl font-bold tracking-tight">Resources</h1>
+        {/* The exam in focus, or the one the address names, against every exam:
+            the switch Study Guides' home carries. */}
         {(chosenName || lastExam) && (
-          <SegmentedControl
-            label="Exams shown"
-            size="lg"
-            pill
-            fit
-            value={shelf.all ? 'all' : 'exam'}
+          <ExamScopeSwitch
+            value={shelf.all ? 'all' : 'yours'}
             onChange={value => showAll(value === 'all')}
-            options={[
-              { value: 'exam', label: chosenName ?? lastExam ?? '' },
-              { value: 'all', label: 'All exams' },
-            ]}
-            className="shrink-0"
+            yoursLabel={chosenName ?? lastExam ?? undefined}
+            className="mt-4 max-w-md"
           />
         )}
       </header>
@@ -333,7 +324,7 @@ export default function WikiResources() {
 
       {vintage?.previous && (
         <div className="-mt-3 flex flex-wrap items-center gap-2" data-testid="vintage-changes">
-          <span className="text-sm text-muted-foreground">
+          <span className="text-[15px]">
             Since {vintage.previous.label}
           </span>
           <AddedCount count={vintage.added.length} />
@@ -350,39 +341,45 @@ export default function WikiResources() {
           width from sm up, as it is in the ladder's guide row. Gone once an
           exam is chosen: the shelf is then that exam's, not the tab's. */}
       {!chosenExam && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="sm:max-w-md">
           <StudyGuidesPageRow page="exams" />
         </div>
       )}
 
       {books.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Loading resources…</p>
+        <p className="text-[15px]">Loading resources…</p>
       ) : filtered.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed px-4 py-10 text-center">
-          <p className="text-sm text-muted-foreground">No resources match these filters.</p>
+        <div className="flex flex-col items-center gap-3 rounded-[22px] border border-dashed border-border px-4 py-10 text-center">
+          <p className="text-[15px]">No resources match these filters.</p>
           <button
             type="button"
             onClick={clearFilters}
-            className="rounded-md border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent"
+            className="h-10 rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Clear filters
           </button>
         </div>
       ) : (
         <>
-        <div ref={shelfRef} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {/* One outlined list, the first row's hairline hidden; two columns from lg. */}
+        <div
+          ref={shelfRef}
+          data-testid="resource-shelf"
+          className="grid grid-cols-1 overflow-hidden rounded-[22px] border border-border [&>*:first-child]:before:hidden lg:grid-cols-2 lg:[&>*:nth-child(2)]:before:hidden"
+        >
           {paged.shown.map(entry => {
             const at = opened.indexOf(entry)
             const key = entry.stub ? `stub:${entry.item.name}` : entry.item.path
             return (
-              <div key={key} data-flip={key} className="grid">
-              <ResourceShelfCard
+              <ResourceShelfRow
+                key={key}
+                flipKey={key}
                 book={entry.item}
                 change={entry.change}
                 edition={vintage?.edition.label ?? null}
+                showExams={shelf.all || shelf.exams.size !== 1}
                 onOpen={entry.stub ? undefined : () => openAt(refs, at, RESOURCES_ROUTE)}
               />
-              </div>
             )
           })}
         </div>

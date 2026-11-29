@@ -32,7 +32,7 @@ folded. The syllabus row opens the contents with that exam's assignment marked o
 | # | Block | Source | Today |
 |---|---|---|---|
 | 1 | **Header**: cover, `Type` kicker, `Title`, `Authors` | frontmatter | `ResourceMetaCard` (cover + pills) |
-| 2 | **Actions**: *Get a copy*, or *Read PDF* when `Available from` is a PDF the proxy serves; the Fact Check pill | frontmatter, `verification:` | inside `ResourceMetaCard` / the article's badge |
+| 2 | **Action**: *Get a copy*, or *Read PDF* when `Available from` is a PDF the proxy serves, as the page's one filled button. Fact Check is a row of the page's More menu (D-RP3) | frontmatter | inside `ResourceMetaCard` / the article's badge |
 | 3 | **Facts**: a grouped list with Edition and Year, Publisher, `Code`, ISBN, then one **Syllabus** row per exam | frontmatter, the syllabus callout | pills; `ResourceSyllabusCard` |
 | 4 | **Lead**: the page's opening paragraph | body | the same |
 | 5 | **New in this edition** (only when the page has the callout, §5) | `> [!info] New in this edition` | not present |
@@ -185,5 +185,5 @@ open the same page in `ConceptPopup` and so inherit the change without their own
 |---|---|---|
 | D-RP1 | How long an outline is before Contents starts folded | More than 12 items. **Settled 2026-11-11: default.** |
 | D-RP2 | For an official document with a PDF, is *Read PDF* the primary action and *Get a copy* hidden? | Yes: *Read PDF* primary; *Get a copy* only with an ISBN. **Settled: default.** |
-| D-RP3 | Does the Fact Check pill sit in the actions row (as in the mock-up) or stay at the article's foot? | Actions row. **Settled: default.** |
+| D-RP3 | Does the Fact Check pill sit in the actions row (as in the mock-up) or stay at the article's foot? | Actions row. **Settled: default.** Revised 2026-11-29 by the maintainer: neither. Fact Check is a row of More, on the page as in the reader, and the page opens on the reader's top row (back, More) |
 | D-RP4 | Does an exam page's Source Material card link open the resource already marked (`?exam=`)? | Yes. **Settled: default.** |

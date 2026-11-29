@@ -358,7 +358,6 @@ export function ConceptPagePanel({
                 <ResourceReferenceCard
                   meta={resourceMeta}
                   assignments={syllabusAssignments}
-                  contentPath={sourcePath}
                   contentName={entry.name}
                   onOpen={onOpenLink}
                   // Its document opens as the next page of the stack, with

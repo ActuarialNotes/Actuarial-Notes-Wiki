@@ -7,7 +7,7 @@
 
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Award, Compass, Microscope, Plus } from 'lucide-react'
+import { Compass, Microscope } from 'lucide-react'
 import { RESEARCH_TAB_ENABLED } from '@/lib/featureFlags'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { buildWikiIndex, bundledWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
@@ -16,9 +16,8 @@ import { TRACKS } from '@/data/tracks'
 import { GENERAL_GUIDES } from '@/data/examGuides'
 import { ExamDateMeta, ExamRow, ExamRowMeta } from '@/components/ExamRow'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
-import { LogoTile } from '@/components/LogoTile'
 import { useWikiPage } from '@/hooks/useWikiPage'
-import { StudyGuidesPageRow } from '@/components/wiki/StudyGuidesPageRow'
+import { StudyGuidesPageListRow } from '@/components/wiki/StudyGuidesPageRow'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -40,7 +39,7 @@ function formatTargetDate(dateStr: string): string {
 }
 
 function SectionHeading({ children }: { children: string }) {
-  return <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{children}</h2>
+  return <h2 className="mb-2 text-[15px] font-bold">{children}</h2>
 }
 
 export default function WikiHome() {
@@ -104,80 +103,72 @@ export default function WikiHome() {
       {/* The exam in focus, and the way to the others; or every exam. */}
       {scope === 'all' ? (
         <section aria-label="All exams">
-          <Suspense fallback={<p className="text-sm text-muted-foreground">Loading exams…</p>}>
+          <Suspense fallback={<p className="text-[15px]">Loading exams…</p>}>
             <AllExamsList target="guide" />
           </Suspense>
         </section>
       ) : (
       <section aria-label="Your exam" data-testid="study-guides-exam">
         {loading || examsLoading ? (
-          <p className="text-sm text-muted-foreground">Loading exams…</p>
+          <p className="text-[15px]">Loading exams…</p>
         ) : exams.length === 0 ? (
           <AddExamPanel testId="study-guides-add-exam" />
         ) : (
-          <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2">
+          // The exam in focus and the way to the others, as one card.
+          <ListPanel className="sm:max-w-md">
             {focus && active && activeKey && (
-              <ListPanel>
-                <ExamRow
-                  examKey={activeKey}
-                  title={focus.name}
-                  topic={active.examTopic}
-                  status={focus.status}
-                  to={focus.to}
-                  tourId={activeKey === 'P' ? 'exam-p' : undefined}
-                  meta={(
-                    <ExamRowMeta
-                      items={[
-                        focus.targetDate && <ExamDateMeta>Exam: {formatTargetDate(focus.targetDate)}</ExamDateMeta>,
-                        focus.pct !== null && `${focus.pct}% of the syllabus`,
-                      ]}
-                    />
-                  )}
-                />
-              </ListPanel>
-            )}
-            <ListPanel>
-              <ListRow
-                onClick={() => openSwitcher()}
-                data-testid="study-guides-your-exams"
-                leading={<LogoTile size="lg" className="border border-dashed border-foreground"><Plus className="h-6 w-6" /></LogoTile>}
-                title="Your exams"
-                meta={<span>{exams.length === 1 ? 'Switch, or add an exam' : `${exams.length} exams. Switch, or add one`}</span>}
+              <ExamRow
+                examKey={activeKey}
+                title={focus.name}
+                topic={active.examTopic}
+                status={focus.status}
+                to={focus.to}
+                tourId={activeKey === 'P' ? 'exam-p' : undefined}
+                meta={(
+                  <ExamRowMeta
+                    items={[
+                      focus.targetDate && <ExamDateMeta>Exam: {formatTargetDate(focus.targetDate)}</ExamDateMeta>,
+                      focus.pct !== null && `${focus.pct}% of the syllabus`,
+                    ]}
+                  />
+                )}
               />
-            </ListPanel>
-          </div>
+            )}
+            <ListRow
+              onClick={() => openSwitcher()}
+              data-testid="study-guides-your-exams"
+              icon
+              title="Your exams"
+              trailing={<span className="text-[15px] tabular-nums">{exams.length}</span>}
+            />
+          </ListPanel>
         )}
       </section>
       )}
 
       {/* The guides that belong to no single exam, and the tab's other page. */}
       <section>
-        <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2">
+        <ListPanel className="sm:max-w-md">
           {GENERAL_GUIDES.map(guide => (
-            <ListPanel key={guide.ref.path ?? guide.title}>
-              <ListRow
-                onClick={() => openAt([guide.ref], 0, '/wiki')}
-                leading={
-                  <LogoTile size="lg" className="bg-foreground text-background shadow-sm">
-                    <Compass className="h-6 w-6" />
-                  </LogoTile>
-                }
-                title={guide.title}
-              />
-            </ListPanel>
+            <ListRow
+              key={guide.ref.path ?? guide.title}
+              onClick={() => openAt([guide.ref], 0, '/wiki')}
+              icon
+              leading={<Compass className="h-[22px] w-[22px] shrink-0" aria-hidden />}
+              title={guide.title}
+            />
           ))}
-          <StudyGuidesPageRow page="resources" count={resourceCount} />
+          <StudyGuidesPageListRow page="resources" count={resourceCount} />
           {/* The flag-gated Research tab (docs/research-ai-disabled.md): its way in, when it is on. */}
           {RESEARCH_TAB_ENABLED && (
-            <ListPanel>
-              <ListRow
-                to="/research"
-                leading={<LogoTile size="lg" className="bg-foreground text-background shadow-sm"><Microscope className="h-6 w-6" /></LogoTile>}
-                title="Research"
-              />
-            </ListPanel>
+            <ListRow
+              to="/research"
+              icon
+              leading={<Microscope className="h-[22px] w-[22px] shrink-0" aria-hidden />}
+              title="Research"
+            />
           )}
-        </div>
+        </ListPanel>
       </section>
 
       {/* The credentials: each opens its page, whose route lists what it requires. */}
@@ -189,7 +180,7 @@ export default function WikiHome() {
               key={track.key}
               onClick={() => openAt([{ kind: 'concept', name: track.conceptPage! }], 0, '/wiki')}
               data-testid={`credential-${track.key}`}
-              leading={<LogoTile size="lg" className="bg-foreground text-background shadow-sm"><Award className="h-6 w-6" /></LogoTile>}
+              icon
               title={track.label}
               subtitle={track.fullName ?? undefined}
             />

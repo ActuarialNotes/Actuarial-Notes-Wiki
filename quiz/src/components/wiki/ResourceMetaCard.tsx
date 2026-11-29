@@ -153,6 +153,9 @@ export function ResourceMetaCard({
   )
 }
 
+/** The filled button (style guide §13.7's Practice button): the text colour, 52px, the full width. */
+const MAIN_ACTION = 'inline-flex h-[52px] min-h-0 w-full items-center justify-center gap-2 rounded-full border-0 bg-foreground px-5 text-[17px] font-bold text-background shadow-none hover:bg-foreground/90 hover:text-background [&_svg]:text-background'
+
 /**
  * The one way to get hold of the source: *Read PDF* when its link is a PDF,
  * the *Get a copy* menu for a book found by its ISBN, else a plain out-link.
@@ -168,13 +171,17 @@ export function ResourceMetaCard({
 export function ResourceCopyAction({
   meta,
   onReadPdf,
-  className,
+  main = false,
+  className: given,
 }: {
   meta: ResourceMeta
   onReadPdf?: (doc: PdfReaderDoc) => void
+  /** The screen's one filled button, the width of the page: a resource page's. */
+  main?: boolean
   className?: string
 }) {
   if (!meta.getCopyUrl) return null
+  const className = main ? cn(MAIN_ACTION, given) : given
   const isPdf = isPdfSource(meta)
   const copyLabel = isPdf ? 'Read PDF' : 'Get a copy'
   return (
@@ -198,7 +205,7 @@ export function ResourceCopyAction({
         // The label already says PDF — a chip saying it again reads "Read PDF PDF".
         chip={false}
         ariaLabel={`Read ${meta.title ?? 'this resource'} (PDF)`}
-        className={cn('bg-muted', className)}
+        className={main ? className : cn('bg-muted', className)}
       />
     ) : meta.copySources && meta.copySources.length > 0 ? (
       <GetCopyMenu

@@ -10,10 +10,13 @@
 // row has a chevron, presses as a whole (the row fills with a wash), and carries
 // its facts as plain text so nothing on it looks like a second button.
 //
+// Since 2026-11-29 it is drawn in the redesign's base (style guide §13.1): an
+// outline on the ground, no fill and no shadow, every word in the text colour.
+//
 // A hairline separates two rows, inset to start under the text rather than the
 // tile — it is drawn by each row's `::before` and the panel hides it on the
 // first row (the first two, in two columns), so a row needs no idea of where it
-// sits.
+// sits. A row with no tile (an icon, or nothing) draws it from the row's edge.
 
 import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -33,7 +36,7 @@ export function ListPanel({
   return (
     <div
       className={cn(
-        'grid grid-cols-1 overflow-hidden rounded-xl bg-card text-card-foreground shadow-[var(--shadow-card)]',
+        'grid grid-cols-1 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground',
         '[&>*:first-child]:before:hidden',
         columns === 2 && 'sm:grid-cols-2 sm:[&>*:nth-child(2)]:before:hidden',
         className,
@@ -46,7 +49,9 @@ export function ListPanel({
 
 export interface ListRowProps {
   /** The row's tile — a 48px `LogoTile` (`ExamLogo`, `BattleLogo`, …). */
-  leading: ReactNode
+  leading?: ReactNode
+  /** The leading is a 22px icon rather than a tile, so the hairline starts at the row's edge. */
+  icon?: boolean
   title: ReactNode
   /** A small status tag set beside the title (an exam's *Beta*). */
   tag?: ReactNode
@@ -54,7 +59,7 @@ export interface ListRowProps {
   subtitle?: ReactNode
   /** How many lines the subtitle may take before it is cut — 2 for a sentence, such as a tool's question. */
   subtitleLines?: 1 | 2
-  /** A line of facts under that, as plain `text-xs` text — never pills. */
+  /** A line of facts under that, as plain text — never pills. */
   meta?: ReactNode
   /** Before the chevron: a count, a checkmark. */
   trailing?: ReactNode
@@ -79,6 +84,7 @@ export function ListRow({
   subtitleLines = 1,
   meta,
   trailing,
+  icon = false,
   dimmed = false,
   to,
   onClick,
@@ -93,14 +99,14 @@ export function ListRow({
         {/* Wraps rather than squeezing: a long tag drops under the title
             instead of cutting the title short. */}
         <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
-          <span className={cn('min-w-0 max-w-full truncate text-base font-semibold leading-snug', dimmed && 'text-muted-foreground')}>
+          <span className={cn('min-w-0 max-w-full truncate text-[17px] font-semibold leading-snug', dimmed && 'opacity-50')}>
             {title}
           </span>
           {tag}
         </span>
-        {subtitle && <span className={cn('block text-sm text-muted-foreground', subtitleLines === 2 ? 'line-clamp-2' : 'truncate')}>{subtitle}</span>}
+        {subtitle && <span className={cn('block text-[15px] leading-snug', subtitleLines === 2 ? 'line-clamp-2' : 'truncate')}>{subtitle}</span>}
         {meta && (
-          <span className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs tabular-nums text-muted-foreground">
+          <span className="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm font-medium tabular-nums">
             {meta}
           </span>
         )}
@@ -108,7 +114,8 @@ export function ListRow({
       <span className="flex shrink-0 items-center gap-2">
         {trailing}
         <ChevronRight
-          className="h-4 w-4 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-foreground group-active:translate-x-0.5 group-active:text-foreground"
+          className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-active:translate-x-0.5"
+          strokeWidth={2.5}
           aria-hidden
         />
       </span>
@@ -116,13 +123,16 @@ export function ListRow({
   )
 
   const classes = cn(
-    'group relative flex w-full items-center gap-3 py-3 pl-4 pr-3 text-left transition-colors duration-150',
-    'hover:bg-accent/40 active:bg-accent/60',
+    'group relative flex w-full items-center text-left transition-colors duration-150',
+    icon ? 'min-h-[56px] gap-3.5 py-2 pl-4 pr-3' : 'gap-3 py-3 pl-4 pr-3',
+    'hover:bg-foreground/5 active:bg-foreground/10',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
     // The hairline above every row but the first: inset by the row's left
     // padding, the 48px tile and the gap (16 + 48 + 12), so it runs under
-    // the text the way a phone's grouped lists draw it.
-    "before:pointer-events-none before:absolute before:left-[76px] before:right-0 before:top-0 before:h-px before:bg-border/60 before:content-['']",
+    // the text the way a phone's grouped lists draw it. With no tile, from
+    // the row's padding.
+    "before:pointer-events-none before:absolute before:right-0 before:top-0 before:h-px before:bg-border before:content-['']",
+    leading && !icon ? 'before:left-[76px]' : 'before:left-4',
     className,
   )
 

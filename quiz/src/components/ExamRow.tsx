@@ -8,15 +8,13 @@
 // props; everything about how an exam *looks* lives here. They used to be two
 // card components, kept in step by hand and by comment — and they drifted.
 //
-// The exam's accent (`lib/examColors.ts`) is the row's press and hover wash, so
-// a tap answers in the exam's own colour. A requirement with no rung on the
-// ladder (the DISCs) keeps the neutral wash `ListRow` starts with.
+// The exam's colour (`lib/examColors.ts`) is on its logo and nowhere else on
+// the row (style guide §13.1); the press and hover wash is `ListRow`'s own.
 
 import type { ReactNode } from 'react'
 import { Hammer } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ListRow } from '@/components/ui/ListPanel'
-import { examAccentStyle } from '@/lib/examColors'
 import { EXAM_STATUS_LABEL, type ExamStatus } from '@/lib/examStatus'
 
 export function ExamRow({
@@ -44,7 +42,6 @@ export function ExamRow({
   onClick?: () => void
   tourId?: string
 }) {
-  const accent = examAccentStyle(examKey)
   const inDevelopment = status === 'development'
 
   return (
@@ -52,12 +49,6 @@ export function ExamRow({
       to={to}
       onClick={onClick}
       data-tour={tourId}
-      style={accent}
-      className={
-        accent
-          ? 'hover:bg-[color:var(--exam-accent-soft)] active:bg-[color:var(--exam-accent-soft)]'
-          : undefined
-      }
       // Decorative: the title beside it names the exam. An unbuilt exam keeps
       // its hue as a tint rather than a fill, so it never reads as material
       // to study from.
@@ -73,21 +64,20 @@ export function ExamRow({
 }
 
 /**
- * The material's status, as a tag beside the exam's name. Style guide §4.1:
- * Beta is a caution and takes amber; In Development is the same caution said
- * more strongly, in the dashed "nothing here yet" material. A finished exam
- * (P, FM) carries none.
+ * The material's status, as a tag beside the exam's name: an outlined word, as
+ * the exam switcher draws it, and dashed for In Development, the "nothing here
+ * yet" material. A finished exam (P, FM) carries none.
  */
 function ExamStatusTag({ status }: { status: ExamStatus }) {
   const label = EXAM_STATUS_LABEL[status]
   if (!label) return null
   return status === 'development' ? (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-dashed border-muted-foreground/40 px-1.5 text-[11px] font-semibold leading-[18px] text-muted-foreground">
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border-[1.5px] border-dashed border-foreground px-[7px] py-px text-[13px] font-bold">
       <Hammer className="h-3 w-3" aria-hidden />
       {label}
     </span>
   ) : (
-    <span className="inline-flex shrink-0 items-center rounded-full bg-amber-500/15 px-1.5 text-[11px] font-semibold leading-[18px] text-amber-600 dark:text-amber-400">
+    <span className="inline-flex shrink-0 items-center rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-[13px] font-bold">
       {label}
     </span>
   )
@@ -113,7 +103,7 @@ export function ExamRowMeta({ items }: { items: ReactNode[] }) {
   )
 }
 
-/** A scheduled exam date in the meta line: information, so the blue info hue. */
+/** A scheduled exam date in the meta line, set a weight heavier than the facts beside it. */
 export function ExamDateMeta({ children }: { children: ReactNode }) {
-  return <span className="text-blue-600 dark:text-blue-400">{children}</span>
+  return <span className="font-bold">{children}</span>
 }

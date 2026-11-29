@@ -802,31 +802,28 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   align-items: baseline;
   gap: 0.5rem;
   margin: 0 0 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: hsl(var(--muted-foreground));
+  font-size: 15px;
+  font-weight: 700;
+  color: hsl(var(--foreground));
   scroll-margin-top: 1rem;
 }
 .resource-contents-count {
   margin-left: auto;
-  letter-spacing: normal;
-  text-transform: none;
-  font-weight: 500;
+  font-weight: 400;
 }
+/* An outline on the ground (style guide §13.1), as Learn's other lists. */
 .resource-contents-folded {
   overflow: hidden;
   border: 1px solid hsl(var(--border));
-  border-radius: 0.75rem;
-  background: hsl(var(--card));
+  border-radius: 22px;
+  background: transparent;
 }
 .resource-contents-folded > .resource-contents-title {
   margin: 0;
   padding: 0.75rem 1rem 0.5rem;
 }
 .resource-contents-folded .resource-chapter {
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--border));
 }
 .resource-contents-folded .resource-chapter > summary,
 .resource-contents-folded .resource-chapter-empty {
@@ -850,8 +847,8 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   width: 0.5rem;
   height: 0.5rem;
   margin-right: 0.25rem;
-  border-right: 2px solid hsl(var(--muted-foreground));
-  border-bottom: 2px solid hsl(var(--muted-foreground));
+  border-right: 2px solid hsl(var(--foreground));
+  border-bottom: 2px solid hsl(var(--foreground));
   transform: rotate(-45deg);
   transition: transform 150ms ease;
 }
@@ -859,7 +856,7 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   transform: translateY(-0.15rem) rotate(45deg);
 }
 .resource-contents-folded .resource-chapter > summary:hover {
-  background: hsl(var(--accent) / 0.4);
+  background: hsl(var(--foreground) / 0.05);
 }
 .resource-contents-folded .resource-chapter > summary:focus-visible {
   outline: 2px solid hsl(var(--ring));
@@ -880,13 +877,12 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   margin-top: 0;
 }
 .resource-matter {
-  color: hsl(var(--muted-foreground));
   font-size: 0.875rem;
 }
 .resource-contents-folded > .resource-matter {
   margin: 0;
   padding: 0.75rem 1rem;
-  border-top: 1px solid hsl(var(--border) / 0.6);
+  border-top: 1px solid hsl(var(--border));
 }
 
 /* Study-plan row highlight: rings a checklist row when the popup navigates to it. */

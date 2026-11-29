@@ -9,7 +9,7 @@ import { useWikiPage } from '@/hooks/useWikiPage'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useStandalonePage } from '@/hooks/useStandalonePage'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
-import { parseVerification } from '@/lib/verification'
+import { ConceptMoreButton } from '@/components/learn/ConceptMoreButton'
 import { ResourceReferenceCard } from '@/components/wiki/ResourceReferenceCard'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { backLabel, useBack } from '@/hooks/useBack'
@@ -62,8 +62,8 @@ export default function WikiResource() {
     [content],
   )
 
-  // Read on its own, the page behaves as it does in the popup: the title opens
-  // its action menu, and a link opens in the popup over the page.
+  // Read on its own, the page behaves as it does in the popup: a link opens in
+  // the popup over the page.
   const resourceEntry = useMemo<WikiEntryRef>(() => ({ kind: 'resource', name: resourceName }), [resourceName])
   const standalonePage = useStandalonePage(resourceEntry, content, pageRefs, resourceRepoPath(resourceName))
 
@@ -76,36 +76,43 @@ export default function WikiResource() {
     <div className="space-y-4">
       {/* Back to the page this reading was opened from — an exam's Source
           Material, a search — or up to the shelf for a reader who landed here. */}
-      <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabel(back)} className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
-        <ChevronLeft className="h-4 w-4" /> {back.label}
-      </Link>
+      {/* The concept page's top row, which the reader's header matches: the way
+          back, then More — Add to Flashcards and Fact Check. */}
+      <div className="-mx-2 -mt-3 flex items-center gap-1">
+        <Link
+          to={back.to}
+          state={RESTORE_SCROLL}
+          onClick={back.onLinkClick}
+          aria-label={backLabel(back)}
+          className="inline-flex h-11 min-w-0 items-center gap-1 rounded-full pl-1 pr-2 text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <ChevronLeft className="h-[22px] w-[22px] shrink-0" strokeWidth={2.5} aria-hidden="true" />
+          <span className="truncate">{back.label}</span>
+        </Link>
+        <span className="flex-1" />
+        {content !== null && <ConceptMoreButton entry={resourceEntry} content={content} />}
+      </div>
 
       {status === 'loading' && (
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="flex items-center gap-2 text-[15px]">
           <Loader2 className="h-4 w-4 animate-spin" /> Loading…
         </div>
       )}
       {status === 'error' && (
-        <p className="text-sm text-muted-foreground">Couldn't load {resourceName}.</p>
+        <p className="text-[15px]">Couldn't load {resourceName}.</p>
       )}
 
-      {/* The reference card: what the document is, how to get it, its Fact
-          Check verdict, and the exams it is a reading for. */}
+      {/* The reference card: what the document is, how to get it, and the
+          exams it is a reading for. */}
       {meta && (
-        <>
-          <ResourceReferenceCard
-            meta={meta}
-            assignments={syllabusAssignments}
-            verification={content ? parseVerification(content) : null}
-            contentPath={resourceRepoPath(resourceName)}
-            contentName={resourceName}
-            onOpen={ref => navigate(wikiRoute(ref))}
-            titleAction={standalonePage.titleAction}
-          >
-            <ResourceAssumptionsCard resource={resourceName} />
-          </ResourceReferenceCard>
-          {standalonePage.menu}
-        </>
+        <ResourceReferenceCard
+          meta={meta}
+          assignments={syllabusAssignments}
+          contentName={resourceName}
+          onOpen={ref => navigate(wikiRoute(ref))}
+        >
+          <ResourceAssumptionsCard resource={resourceName} />
+        </ResourceReferenceCard>
       )}
 
       {processedContent !== null && (

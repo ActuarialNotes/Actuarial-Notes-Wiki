@@ -250,9 +250,10 @@ def in_force():
 # ═══════════════════════════════════════════════════════════════════════════
 # One policy's premium: $600 annual, written 1 May 2024
 # ═══════════════════════════════════════════════════════════════════════════
-PX0, PX1 = 40, 320           # 1 Jan 2024 to 1 Jan 2026, 24 months
-AXY = 300                    # the calendar's baseline
-BAR_TOP, BAR_H = 176, 96     # the policy's bar
+PX0, PX1 = 36, 324           # 1 Jan 2024 to 1 Jan 2026, 24 months
+AXY = 318                    # the calendar's baseline
+BAR_H = 128                  # the policy's bar stands on it
+BAR_TOP = AXY - BAR_H
 
 
 def mx(month):
@@ -261,18 +262,21 @@ def mx(month):
 
 
 START, YE, END = mx(4), mx(12), mx(16)
+MID_E, MID_U = (START + YE) / 2, (YE + END) / 2
+MID_Y = BAR_TOP + BAR_H / 2
 
 
-def _calendar(f):
+def _calendar(f, date_row=BAR_TOP - 16):
     baseline(f, PX0, PX1, AXY)
     for m in (0, 12, 24):
         f.line(mx(m), AXY, mx(m), AXY + 7, cls="", stroke=INK, stroke_width="2")
     label(f, mx(6), AXY + 24, "2024", size=12, bold=False)
     label(f, mx(18), AXY + 24, "2025", size=12, bold=False)
-    # the year end, through the policy
-    f.line(YE, BAR_TOP - 26, YE, AXY, cls="", stroke=INK, stroke_width="2",
+    # the year end, through the policy, and the day it was written
+    f.line(YE, date_row + 6, YE, AXY, cls="", stroke=INK, stroke_width="2",
            stroke_dasharray="5 4")
-    label(f, YE, BAR_TOP - 34, "Dec 31", size=12)
+    label(f, YE + 4, date_row, "Dec 31", size=11, anchor="start")
+    label(f, START, date_row, "May 1", size=11)
 
 
 def _policy(f, earned="solid", unearned="out"):
@@ -286,10 +290,6 @@ def _policy(f, earned="solid", unearned="out"):
             f.rect(x0, y, x1 - x0, h, fill="none", stroke=INK, stroke_width="2.5")
     if earned == "solid" and unearned == "solid":
         knockout_lines(f, xs=[YE], box=(START, y, END, y + h), width=3)
-    # the policy's term on the calendar: written and expiring
-    for x in (START, END):
-        f.line(x, y + h, x, AXY, cls="", stroke=INK, stroke_width="2")
-    label(f, START, AXY + 24, "May 1", size=11)
 
 
 @mass("Written Premium", "A $600 annual policy written on 1 May 2024 as one solid bar: "
@@ -298,10 +298,14 @@ def written_premium():
     f = vcard()
     _calendar(f)
     _policy(f, earned="solid", unearned="solid")
-    label(f, (START + YE) / 2, BAR_TOP + BAR_H / 2 + 6, "400", on_ink=True)
-    label(f, (YE + END) / 2, BAR_TOP + BAR_H / 2 + 6, "200", on_ink=True)
-    label(f, START, BAR_TOP - 60, "written 600", anchor="start", size=14)
-    f.arrow(START + 2, BAR_TOP - 52, START + 2, BAR_TOP - 6, colour=INK, width=2)
+    label(f, MID_E, MID_Y + 6, "400", on_ink=True)
+    label(f, MID_U, MID_Y + 6, "200", on_ink=True)
+    # the whole bar, written on its first day
+    yb = BAR_TOP - 48
+    f.line(START, yb, END, yb, cls="", stroke=INK, stroke_width="2")
+    for x in (START, END):
+        f.line(x, yb, x, yb + 10, cls="", stroke=INK, stroke_width="2")
+    label(f, (START + END) / 2, yb - 12, "written 600", size=14)
     return f
 
 
@@ -312,9 +316,9 @@ def earned_premium():
     f = vcard()
     _calendar(f)
     _policy(f)
-    label(f, (START + YE) / 2, BAR_TOP + BAR_H / 2 + 6, "400", on_ink=True, size=15)
-    label(f, (YE + END) / 2, BAR_TOP + BAR_H / 2 + 6, "200")
-    label(f, (START + YE) / 2, BAR_TOP - 12, "earned", size=13)
+    label(f, MID_E, MID_Y, "400", on_ink=True, size=16)
+    label(f, MID_E, MID_Y + 22, "earned", on_ink=True, size=12)
+    label(f, MID_U, MID_Y + 6, "200", size=12)
     return f
 
 
@@ -325,10 +329,9 @@ def unearned_premium():
     f = vcard()
     _calendar(f)
     _policy(f, unearned="hatch")
-    label(f, (START + YE) / 2, BAR_TOP + BAR_H / 2 + 6, "400", on_ink=True)
-    # the unearned amount, named beside its hatched piece
-    label(f, END + 8, BAR_TOP + BAR_H / 2 + 6, "200", anchor="start", size=15)
-    label(f, (YE + END) / 2 + 6, BAR_TOP - 12, "unearned", size=13)
+    label(f, MID_E, MID_Y + 6, "400", on_ink=True)
+    label(f, END + 10, MID_Y, "200", anchor="start", size=16)
+    label(f, END + 10, MID_Y + 22, "unearned", anchor="start", size=12)
     return f
 
 
@@ -338,10 +341,10 @@ def earned_exposure():
     f = vcard()
     _calendar(f)
     _policy(f)
-    label(f, (START + YE) / 2, BAR_TOP + BAR_H / 2 + 6, "0.67", on_ink=True, size=15)
-    label(f, (YE + END) / 2, BAR_TOP + BAR_H / 2 + 6, "0.33", size=12)
-    car(f, (START + END) / 2, BAR_TOP - 72, 64)
-    label(f, (START + YE) / 2, BAR_TOP - 12, "car-years", size=12)
+    label(f, MID_E, MID_Y, "0.67", on_ink=True, size=16)
+    label(f, MID_E, MID_Y + 22, "car-years", on_ink=True, size=11)
+    label(f, MID_U, MID_Y + 6, "0.33", size=11)
+    car(f, (START + END) / 2, BAR_TOP - 62, 70)
     return f
 
 
@@ -404,7 +407,7 @@ def line_of_business():
     f = vcard()
     rows = [("Personal auto", car, 52, 7.3), ("Homeowners", house, 40, 12.5),
             ("Workers comp", person, 40, -2.4), ("Liability", tower, 38, 4.1)]
-    xz, scale = 176, 11.0
+    xz, scale = 160, 8.5
     f.line(xz, 76, xz, 384, cls="", stroke=INK, stroke_width="2")
     for i, (name, icon, size, chg) in enumerate(rows):
         y = 104 + i * 78
@@ -422,7 +425,7 @@ def line_of_business():
 
 @mass("Homogeneity", "One $360 rate line across two groups of risks: the homogeneous "
       "group's expected costs as solid bars all close to it, the mixed group's outline "
-      "bars far above and below, the misfit hatched")
+      "bars far above and below it")
 def homogeneity():
     f = vcard()
     base = 352
@@ -439,13 +442,10 @@ def homogeneity():
                 f.rect(x, base - h, w, h, fill=INK)
             else:
                 f.rect(x, base - h, w, h, fill="none", stroke=INK, stroke_width="2.5")
-                lo, hi = sorted((base - h, rate_y))
-                if hi - lo > 2:
-                    f.rect(x, lo, w, hi - lo, fill=hatch(f), stroke=INK, stroke_width="2.5")
     baseline(f, 26, 334, base)
     f.line(26, rate_y, 334, rate_y, cls="", stroke=INK, stroke_width="2.5",
            stroke_dasharray="7 4")
-    label(f, 30, rate_y - 46, "rate 360", anchor="start", size=12)
+    label(f, 30, rate_y - 22, "rate 360", anchor="start", size=12)
     label(f, 34 + 2 * (w + gap) + w / 2, base + 24, "homogeneous", size=12)
     label(f, 196 + 2 * (w + gap) + w / 2, base + 24, "mixed", size=12)
     return f
@@ -468,11 +468,10 @@ def net_of_reinsurance():
         f.line(x, yb, x, yb + 9, cls="", stroke=INK, stroke_width="2")
     label(f, BCX, yb - 12, "gross 2,850", size=13)
     cx = (xs + x1) / 2
-    label(f, cx, y0 + h + 24, "800", size=13)
     f.arrow(cx, y0 + h + 34, cx, 282, colour=INK, width=2)
     tower(f, (x0 + xs) / 2, 320, 70)
     tower(f, cx, 320, 70, solid=False)
     label(f, (x0 + xs) / 2, 380, "insurer", size=12)
     label(f, cx, 380, "reinsurer", size=12)
-    label(f, cx - 8, 256, "ceded", size=12, anchor="end")
+    label(f, cx - 10, 252, "ceded 800", size=12, anchor="end")
     return f

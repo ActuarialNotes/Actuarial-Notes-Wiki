@@ -289,7 +289,7 @@ describe('copySources', () => {
   // no file there would put a broken image in every row of the menu.
   it('leads each place with a logo the app itself serves', () => {
     const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public')
-    const sources = [...copySources('978-1-64756-316-5'), ...copySources('978-1-64756-316-5', 'CA')]
+    const sources = [...copySources('978-1-64756-316-5'), ...copySources('978-1-64756-316-5', 'CA'), ...copySources('978-1-64756-316-5', 'JP')]
     for (const { label, logo } of sources) {
       expect(logo, label).toMatch(/^\/copy-sources\/[a-z-]+\.png$/)
       expect(existsSync(path.join(publicDir, logo)), `${label}: ${logo}`).toBe(true)

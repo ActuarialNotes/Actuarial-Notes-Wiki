@@ -71,9 +71,10 @@ describe('the endpoint', () => {
 })
 
 describe('the client', () => {
-  it('asks about the bare ISBN, in the US store unless the reader is in Canada', () => {
+  it('asks about the bare ISBN, in the reader’s country’s store', () => {
     expect(bookOffersEndpoint('978-0-13-475311-9', 'CA')).toBe('/api/book-offers?isbn=9780134753119&country=CA')
-    expect(bookOffersEndpoint('978-0-13-475311-9', 'elsewhere')).toBe('/api/book-offers?isbn=9780134753119&country=US')
+    expect(bookOffersEndpoint('978-0-13-475311-9', 'GB')).toBe('/api/book-offers?isbn=9780134753119&country=GB')
+    expect(bookOffersEndpoint('978-0-13-475311-9', 'ZZ')).toBe('/api/book-offers?isbn=9780134753119&country=US')
     expect(bookOffersEndpoint('nope', 'US')).toBeNull()
   })
 

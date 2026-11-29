@@ -1280,9 +1280,11 @@ Other important `lib/` modules:
   places, grouped Borrow free (WorldCat), Buy new (The Actuarial Bookstore, only for a book it stocks,
   with its prices and availability transcribed with the day read; Amazon), Ebook and preview (Google
   Books) and Used and compare prices (AbeBooks, BookFinder), every one a search on the ISBN, each led by
-  the place's own logo from `quiz/public/copy-sources/`. The menu's US / Canada / Elsewhere switch
-  (`hooks/useCopyRegion.ts`: guessed from the time zone, never a location request) swaps in Amazon.ca and
-  AbeBooks.ca and prints a foreign dollar as US$ / CA$. `bookOffers.ts` reads `quiz/api/book-offers.js`
+  the place's own logo from `quiz/public/copy-sources/`. It opens the redesign's `Popup` (outlined
+  `ListPanel`s, no fills). Its country row (`COPY_COUNTRIES`, ~30 countries with their Amazon and
+  AbeBooks sites and currency; `hooks/useCopyCountry.ts`: guessed from the time zone, never a location
+  request, changed from a searchable list and kept in localStorage) swaps in the national sites and
+  prints a foreign currency as such (US$ / CA$). `bookOffers.ts` reads `quiz/api/book-offers.js`
   (Google Books, server-side: the ebook's price in that country and how much can be previewed, only for
   the volume carrying the ISBN). A row with no known price shows none. `amazonPrice.ts` is the **Amazon
   price** on the amazon.com row. The price comes from

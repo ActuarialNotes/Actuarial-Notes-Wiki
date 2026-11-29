@@ -94,10 +94,10 @@ describe('ResourceMetaCard', () => {
   // A textbook names no place to fetch it from, so the card offers the places
   // to look — a menu of ISBN searches (lib/resourceMeta.test.ts pins the URLs),
   // closed until the reader opens it.
-  it('offers a textbook as a menu of places to get a copy', () => {
+  it('offers a textbook as a popup of places to get a copy', () => {
     const html = render(HOGG)
     expect(html).toContain('Get a copy')
-    expect(html).toContain('aria-haspopup="menu"')
+    expect(html).toContain('aria-haspopup="dialog"')
     expect(html).not.toContain('worldcat.org')
   })
 

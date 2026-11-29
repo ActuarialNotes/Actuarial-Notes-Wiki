@@ -3,7 +3,7 @@
 // reader's country and how much can be previewed; this module reads what it
 // returns and refuses anything malformed. Nothing is stored.
 
-import { isbnDigits, type CopyRegion } from './copyPlaces'
+import { isbnDigits, parseCountry } from './copyPlaces'
 
 export interface BookOffers {
   /** The ebook's price on Google Play, in the country asked about. */
@@ -13,10 +13,10 @@ export interface BookOffers {
   url: string | null
 }
 
-/** Where the endpoint lives. Elsewhere asks about the US store, which is the one Google prices without a country. */
-export function bookOffersEndpoint(isbn: string, region: CopyRegion): string | null {
+/** Where the endpoint lives, asked about the reader's country's Google Play store. */
+export function bookOffersEndpoint(isbn: string, country: string): string | null {
   const digits = isbnDigits(isbn)
-  return digits ? `/api/book-offers?isbn=${digits}&country=${region === 'CA' ? 'CA' : 'US'}` : null
+  return digits ? `/api/book-offers?isbn=${digits}&country=${parseCountry(country) ?? 'US'}` : null
 }
 
 function isGoogleBooksUrl(raw: unknown): raw is string {
@@ -45,8 +45,8 @@ export function sanitizeBookOffers(payload: unknown): BookOffers | null {
 }
 
 /** Google's answer about a book, or null — never throws. */
-export async function fetchBookOffers(isbn: string, region: CopyRegion): Promise<BookOffers | null> {
-  const endpoint = bookOffersEndpoint(isbn, region)
+export async function fetchBookOffers(isbn: string, country: string): Promise<BookOffers | null> {
+  const endpoint = bookOffersEndpoint(isbn, country)
   if (!endpoint) return null
   try {
     const res = await fetch(endpoint)

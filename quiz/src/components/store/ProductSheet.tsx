@@ -39,7 +39,7 @@ import {
 import { copySources, isbnDigits } from '@/lib/resourceMeta'
 import { LogoTile } from '@/components/LogoTile'
 import { checkedOn, formatCopyPrice, offerFrom, offerLine } from '@/lib/copyPlaces'
-import { useCopyRegion } from '@/hooks/useCopyRegion'
+import { useCopyCountry } from '@/hooks/useCopyCountry'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { trackStoreOutbound } from '@/lib/analytics'
 import { PUBLISHER_RATINGS, REVIEW_SOURCES, REVIEWS_CHECKED, STORE_REVIEWS } from '@/data/storeReviews'
@@ -694,7 +694,7 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
   ].filter((f): f is { label: string; value: string } => !!f)
 
   // Places that sell or lend the book, in the reader's country (`lib/copyPlaces.ts`).
-  const [region] = useCopyRegion()
+  const [region] = useCopyCountry()
   const places = copySources(book.isbn, region)
 
   return (
@@ -743,7 +743,7 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
         <Section title="Where to get it">
           <ul className="divide-y divide-border overflow-hidden rounded-lg bg-muted/40">
             {places.map(place => {
-              const priced = place.id === 'amazon' ? amazon : null
+              const priced = place.id === 'amazon' && place.site === 'amazon.com' ? amazon : null
               const price = priced
                 ? priced.display
                 : place.way === 'borrow'

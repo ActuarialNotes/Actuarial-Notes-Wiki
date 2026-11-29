@@ -24,8 +24,8 @@ import { isbnDigits, toIsbn10, toIsbn13 } from './amazon-price.js'
 
 const API = 'https://www.googleapis.com/books/v1/volumes'
 const FETCH_TIMEOUT_MS = 8000
-/** The countries the menu offers stores for (`lib/copyPlaces.ts`). */
-export const COUNTRIES = ['US', 'CA']
+/** A country code as `lib/copyPlaces.ts` lists them: ISO 3166-1 alpha-2. */
+const COUNTRY_RE = /^[A-Z]{2}$/
 
 // A day at the edge: an ebook's price changes rarely, and a miss is as stable.
 // A failure only briefly, so a throttle doesn't blank the row for the day.
@@ -91,7 +91,7 @@ export default async function handler(req, res) {
 
   const isbn = isbnDigits(req.query?.isbn)
   if (!isbn) return res.status(400).json({ error: 'Missing or invalid ?isbn' })
-  const country = COUNTRIES.includes(req.query?.country) ? req.query.country : 'US'
+  const country = typeof req.query?.country === 'string' && COUNTRY_RE.test(req.query.country) ? req.query.country : 'US'
 
   try {
     const found = await lookUp(isbn, country, process.env.GOOGLE_BOOKS_API_KEY)

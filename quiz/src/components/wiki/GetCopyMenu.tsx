@@ -15,6 +15,9 @@ import {
   offerFrom,
   offerLine,
   searchCountries,
+  allCountries,
+  readerCountry,
+  type CopyCountry,
   type CopySource,
 } from '@/lib/copyPlaces'
 import { fetchBookOffers, type BookOffers } from '@/lib/bookOffers'
@@ -146,7 +149,7 @@ function GetCopyPopup({
     )
   }
 
-  const here = copyCountry(country)
+  const here = copyCountry(country, readerLocale())
 
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
@@ -248,7 +251,7 @@ function PlaceRow({
     href = amazon.url
   } else if (google) {
     if (google.ebook) {
-      price = formatCopyPrice(google.ebook.amount, google.ebook.currency, country)
+      price = formatCopyPrice(google.ebook.amount, google.ebook.currency, country, true)
       priceNote = 'ebook'
     }
     detail =
@@ -300,7 +303,20 @@ function PlaceRow({
   )
 }
 
-/** The country list: a search field over every country, the current one ticked. */
+/** The reader's language, for naming countries in it as well as in English. */
+function readerLocale(): string | undefined {
+  try {
+    return navigator.language
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * The country list: every country and territory, a search over their names
+ * in English and in the reader's language, the current choice and the browser's
+ * guess first, the current one ticked.
+ */
 function CountryPicker({
   titleId,
   current,
@@ -313,7 +329,33 @@ function CountryPicker({
   onPick: (code: string) => void
 }) {
   const [query, setQuery] = useState('')
-  const found = searchCountries(query)
+  const locale = readerLocale()
+  const countries = useMemo(() => allCountries(locale), [locale])
+  const guess = useMemo(() => {
+    try {
+      return readerCountry(Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.languages ?? [])
+    } catch {
+      return null
+    }
+  }, [])
+  const found = searchCountries(query, countries)
+  // Before anything is typed: the current choice (and the guess, if it
+  // differs) above the whole list, so the likely rows need no scrolling.
+  const firstCodes = query.trim() ? [] : [...new Set([current, guess].filter((c): c is string => !!c))]
+  const first = firstCodes.map(code => countries.find(c => c.code === code)).filter((c): c is CopyCountry => !!c)
+
+  const row = (c: CopyCountry) => (
+    <ListRow
+      key={c.code}
+      icon
+      leading={<span className="w-[26px] text-center text-[24px] leading-none" aria-hidden>{countryFlag(c.code)}</span>}
+      title={c.name}
+      subtitle={c.localName}
+      trailing={c.code === current ? <CheckMark className="h-5 w-5" label="Chosen" /> : undefined}
+      onClick={() => onPick(c.code)}
+    />
+  )
+
   return (
     <>
       <div className="flex items-center gap-2">
@@ -327,34 +369,25 @@ function CountryPicker({
         </button>
         <PopupTitle id={titleId}>Your country</PopupTitle>
       </div>
-      <label className="flex h-12 items-center gap-2.5 rounded-full border-[1.5px] border-foreground px-4">
+      <label className="flex h-12 shrink-0 items-center gap-2.5 rounded-full border-[1.5px] border-foreground px-4">
         <Search className="h-5 w-5 shrink-0" aria-hidden />
         <input
           type="search"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="Search countries"
-          aria-label="Search countries"
+          placeholder="Search countries and territories"
+          aria-label="Search countries and territories"
           className="min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-muted-foreground"
         />
       </label>
+      {first.length > 0 && <ListPanel className="shrink-0">{first.map(row)}</ListPanel>}
       {found.length > 0 ? (
-        <ListPanel className="shrink-0">
-          {found.map(c => (
-            <ListRow
-              key={c.code}
-              icon
-              leading={<span className="w-[26px] text-center text-[24px] leading-none" aria-hidden>{countryFlag(c.code)}</span>}
-              title={c.name}
-              trailing={c.code === current ? <CheckMark className="h-5 w-5" label="Chosen" /> : undefined}
-              onClick={() => onPick(c.code)}
-            />
-          ))}
-        </ListPanel>
+        <section aria-label="Every country and territory" className="flex shrink-0 flex-col gap-2">
+          {first.length > 0 && <h3 className="text-[15px] font-bold">All countries and territories</h3>}
+          <ListPanel className="shrink-0">{found.map(row)}</ListPanel>
+        </section>
       ) : (
-        <p className="text-[15px]">
-          No country by that name. Pick United States for the .com stores.
-        </p>
+        <p className="text-[15px]">No country or territory by that name.</p>
       )}
     </>
   )

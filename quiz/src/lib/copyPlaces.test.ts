@@ -8,7 +8,9 @@ import {
   offerLine,
   parseCountry,
   readerCountry,
-  COPY_COUNTRIES,
+  COUNTRY_CODES,
+  allCountries,
+  copyCountry,
   countryFlag,
   searchCountries,
 } from './copyPlaces'
@@ -74,6 +76,9 @@ describe('prices', () => {
     expect(formatCopyPrice(42.5, 'CAD', 'US')).toBe('CA$42.50')
     expect(formatCopyPrice(10, 'GBP', 'GB')).toBe('£10')
     expect(formatCopyPrice(139, 'USD', 'GB')).toBe('US$139')
+    expect(formatCopyPrice(139, 'USD', 'EC')).toBe('$139')
+    expect(formatCopyPrice(4999, 'INR', 'NG')).toBe('₹4,999')
+    expect(formatCopyPrice(2500, 'NGN', 'NG', true)).toBe('₦2,500')
   })
 
   it('sums an offer up by format at its lowest price', () => {
@@ -100,7 +105,8 @@ describe('readerCountry', () => {
   it('falls back to the language’s country, then the United States', () => {
     expect(readerCountry('UTC', ['fr-CA'])).toBe('CA')
     expect(readerCountry('Europe/Warsaw', ['en-ZA'])).toBe('ZA')
-    expect(readerCountry('Europe/Warsaw', ['pl-PL'])).toBe('US')
+    expect(readerCountry('Europe/Warsaw', ['pl-PL'])).toBe('PL')
+    expect(readerCountry('Europe/Warsaw', ['pl'])).toBe('US')
   })
 
   it('accepts only a country it lists when reading a stored choice', () => {
@@ -111,19 +117,38 @@ describe('readerCountry', () => {
 })
 
 describe('the country list', () => {
-  it('lists each country once, with a currency and a flag', () => {
-    expect(new Set(COPY_COUNTRIES.map(c => c.code)).size).toBe(COPY_COUNTRIES.length)
-    for (const c of COPY_COUNTRIES) {
-      expect(c.currency, c.code).toMatch(/^[A-Z]{3}$/)
+  it('holds every country and territory once, each with a name and a flag', () => {
+    expect(COUNTRY_CODES.length).toBeGreaterThanOrEqual(249)
+    expect(new Set(COUNTRY_CODES).size).toBe(COUNTRY_CODES.length)
+    for (const code of ['US', 'NG', 'BD', 'PK', 'KE', 'FJ', 'PS', 'TW', 'XK', 'GL', 'VA']) {
+      expect(COUNTRY_CODES, code).toContain(code)
+    }
+    for (const c of allCountries()) {
+      expect(c.name, c.code).not.toBe(c.code)
       expect([...countryFlag(c.code)]).toHaveLength(2)
     }
   })
 
-  it('finds a country by the start of a word, or its code', () => {
-    expect(searchCountries('king').map(c => c.code)).toEqual(['GB'])
-    expect(searchCountries('south').map(c => c.code)).toEqual(['KR', 'ZA'])
-    expect(searchCountries('uk').map(c => c.code)).toEqual([])
-    expect(searchCountries('gb').map(c => c.code)).toEqual(['GB'])
-    expect(searchCountries('')).toHaveLength(COPY_COUNTRIES.length)
+  it('lists them by English name', () => {
+    const names = allCountries().map(c => c.name)
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)))
+  })
+
+  it('names them in the reader’s language too', () => {
+    expect(copyCountry('DE', 'fr-FR').localName).toBe('Allemagne')
+    expect(copyCountry('DE', 'en-GB').localName).toBeUndefined()
+  })
+
+  it('finds a country by any word of its name, its code, its local name or a common other name', () => {
+    const all = allCountries('fr-FR')
+    const codes = (q: string) => searchCountries(q, all).map(c => c.code)
+    expect(codes('king')).toContain('GB')
+    expect(codes('uk')).toContain('GB')
+    expect(codes('usa')).toEqual(['US'])
+    expect(codes('gb')).toContain('GB')
+    expect(codes('allem')).toEqual(['DE'])
+    expect(codes('cote')).toContain('CI')
+    expect(codes('nigeria')).toEqual(['NG'])
+    expect(searchCountries('', all)).toHaveLength(all.length)
   })
 })

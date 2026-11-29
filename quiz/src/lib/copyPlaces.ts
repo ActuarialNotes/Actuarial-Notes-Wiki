@@ -10,64 +10,102 @@
 // Pure: no React, no storage, no fetch. Relative imports only.
 
 /**
- * The countries a reader can pick, each with the national sites the menu sends
- * them to where one exists (Amazon's and AbeBooks' own country sites, as each
- * company lists them) and the currency prices are compared in. A country with
- * no Amazon or AbeBooks of its own gets the .com sites, priced in USD — said
- * plainly on the row. Actuarial exams are sat worldwide (the SOA's and CAS's
- * Pearson VUE and Prometric centres), so the list is the countries candidates
- * come from, not only North America.
+ * Every country and territory a reader can pick: ISO 3166-1's officially
+ * assigned codes, plus Kosovo (XK), which the EU and most browsers use. Names
+ * are the browser's own (`Intl.DisplayNames`), in English and in the reader's
+ * language, so nothing here is a translation of ours.
  */
+export const COUNTRY_CODES: readonly string[] = `
+  AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR
+  BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ
+  EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW
+  GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY
+  KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV
+  MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY
+  QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG
+  TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA
+  ZM ZW
+`.trim().split(/\s+/)
+
+/**
+ * The national stores the menu sends a reader to, where a country has its own
+ * (Amazon's and AbeBooks' country sites, as each company lists them), and the
+ * currency they price in. Every other country gets the .com sites, priced in
+ * USD, and the row says so.
+ */
+const NATIONAL_STORES: Readonly<Record<string, { currency: string; amazon?: string; abebooks?: string }>> = {
+  US: { currency: 'USD', amazon: 'amazon.com', abebooks: 'abebooks.com' },
+  CA: { currency: 'CAD', amazon: 'amazon.ca', abebooks: 'abebooks.ca' },
+  GB: { currency: 'GBP', amazon: 'amazon.co.uk', abebooks: 'abebooks.co.uk' },
+  IE: { currency: 'EUR', abebooks: 'abebooks.co.uk' },
+  AU: { currency: 'AUD', amazon: 'amazon.com.au' },
+  IN: { currency: 'INR', amazon: 'amazon.in' },
+  SG: { currency: 'SGD', amazon: 'amazon.sg' },
+  JP: { currency: 'JPY', amazon: 'amazon.co.jp' },
+  AE: { currency: 'AED', amazon: 'amazon.ae' },
+  SA: { currency: 'SAR', amazon: 'amazon.sa' },
+  EG: { currency: 'EGP', amazon: 'amazon.eg' },
+  TR: { currency: 'TRY', amazon: 'amazon.com.tr' },
+  ZA: { currency: 'ZAR', amazon: 'amazon.co.za' },
+  DE: { currency: 'EUR', amazon: 'amazon.de', abebooks: 'abebooks.de' },
+  AT: { currency: 'EUR', amazon: 'amazon.de', abebooks: 'abebooks.de' },
+  CH: { currency: 'CHF', abebooks: 'abebooks.de' },
+  FR: { currency: 'EUR', amazon: 'amazon.fr', abebooks: 'abebooks.fr' },
+  IT: { currency: 'EUR', amazon: 'amazon.it', abebooks: 'abebooks.it' },
+  ES: { currency: 'EUR', amazon: 'amazon.es' },
+  NL: { currency: 'EUR', amazon: 'amazon.nl' },
+  BE: { currency: 'EUR', amazon: 'amazon.com.be' },
+  SE: { currency: 'SEK', amazon: 'amazon.se' },
+  PL: { currency: 'PLN', amazon: 'amazon.pl' },
+  MX: { currency: 'MXN', amazon: 'amazon.com.mx' },
+  BR: { currency: 'BRL', amazon: 'amazon.com.br' },
+}
+
+/** Countries whose own currency is the US dollar, where "$" is home. */
+const USD_COUNTRIES = new Set(['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'UM', 'EC', 'SV', 'PA', 'TL', 'FM', 'MH', 'PW', 'VG', 'TC', 'BQ', 'IO', 'ZW'])
+
 export interface CopyCountry {
   /** ISO 3166-1 alpha-2. */
   code: string
+  /** In English. */
   name: string
-  currency: string
+  /** In the reader's language, when that differs: "Allemagne". */
+  localName?: string
   /** Amazon's site for the country, when it has one. */
   amazon?: string
   /** AbeBooks' site for the country, when it has one. */
   abebooks?: string
+  /** What those national sites price in. */
+  currency?: string
 }
 
-export const COPY_COUNTRIES: readonly CopyCountry[] = [
-  { code: 'US', name: 'United States', currency: 'USD', amazon: 'amazon.com', abebooks: 'abebooks.com' },
-  { code: 'CA', name: 'Canada', currency: 'CAD', amazon: 'amazon.ca', abebooks: 'abebooks.ca' },
-  { code: 'GB', name: 'United Kingdom', currency: 'GBP', amazon: 'amazon.co.uk', abebooks: 'abebooks.co.uk' },
-  { code: 'IE', name: 'Ireland', currency: 'EUR', abebooks: 'abebooks.co.uk' },
-  { code: 'AU', name: 'Australia', currency: 'AUD', amazon: 'amazon.com.au' },
-  { code: 'NZ', name: 'New Zealand', currency: 'NZD' },
-  { code: 'IN', name: 'India', currency: 'INR', amazon: 'amazon.in' },
-  { code: 'CN', name: 'China', currency: 'CNY' },
-  { code: 'HK', name: 'Hong Kong', currency: 'HKD' },
-  { code: 'TW', name: 'Taiwan', currency: 'TWD' },
-  { code: 'SG', name: 'Singapore', currency: 'SGD', amazon: 'amazon.sg' },
-  { code: 'MY', name: 'Malaysia', currency: 'MYR' },
-  { code: 'PH', name: 'Philippines', currency: 'PHP' },
-  { code: 'JP', name: 'Japan', currency: 'JPY', amazon: 'amazon.co.jp' },
-  { code: 'KR', name: 'South Korea', currency: 'KRW' },
-  { code: 'AE', name: 'United Arab Emirates', currency: 'AED', amazon: 'amazon.ae' },
-  { code: 'ZA', name: 'South Africa', currency: 'ZAR', amazon: 'amazon.co.za' },
-  { code: 'NG', name: 'Nigeria', currency: 'NGN' },
-  { code: 'KE', name: 'Kenya', currency: 'KES' },
-  { code: 'GH', name: 'Ghana', currency: 'GHS' },
-  { code: 'DE', name: 'Germany', currency: 'EUR', amazon: 'amazon.de', abebooks: 'abebooks.de' },
-  { code: 'FR', name: 'France', currency: 'EUR', amazon: 'amazon.fr', abebooks: 'abebooks.fr' },
-  { code: 'IT', name: 'Italy', currency: 'EUR', amazon: 'amazon.it', abebooks: 'abebooks.it' },
-  { code: 'ES', name: 'Spain', currency: 'EUR', amazon: 'amazon.es' },
-  { code: 'NL', name: 'Netherlands', currency: 'EUR', amazon: 'amazon.nl' },
-  { code: 'CH', name: 'Switzerland', currency: 'CHF', abebooks: 'abebooks.de' },
-  { code: 'MX', name: 'Mexico', currency: 'MXN', amazon: 'amazon.com.mx' },
-  { code: 'BR', name: 'Brazil', currency: 'BRL', amazon: 'amazon.com.br' },
-  { code: 'BM', name: 'Bermuda', currency: 'BMD' },
-  { code: 'JM', name: 'Jamaica', currency: 'JMD' },
-  { code: 'TT', name: 'Trinidad and Tobago', currency: 'TTD' },
-]
+const CODE_SET = new Set(COUNTRY_CODES)
 
-const BY_CODE = new Map(COPY_COUNTRIES.map(c => [c.code, c]))
+function displayNames(locale: string): Intl.DisplayNames | null {
+  try {
+    return new Intl.DisplayNames([locale], { type: 'region' })
+  } catch {
+    return null
+  }
+}
+const ENGLISH = displayNames('en')
 
-/** A country by its code; an unknown code reads as the United States' sites. */
-export function copyCountry(code: string): CopyCountry {
-  return BY_CODE.get(code) ?? BY_CODE.get('US')!
+/** A country by its code, named in English and in `locale`; an unknown code reads as the United States. */
+export function copyCountry(code: string, locale?: string): CopyCountry {
+  const c = CODE_SET.has(code) ? code : 'US'
+  const name = ENGLISH?.of(c) ?? c
+  const local = locale && !/^en\b/i.test(locale) ? displayNames(locale)?.of(c) : undefined
+  return {
+    code: c,
+    name,
+    ...(local && local !== name && local !== c ? { localName: local } : {}),
+    ...NATIONAL_STORES[c],
+  }
+}
+
+/** Every country, by English name. */
+export function allCountries(locale?: string): CopyCountry[] {
+  return COUNTRY_CODES.map(code => copyCountry(code, locale)).sort((a, b) => a.name.localeCompare(b.name))
 }
 
 /** A country's flag, from its code (the two regional-indicator letters). */
@@ -75,13 +113,34 @@ export function countryFlag(code: string): string {
   return String.fromCodePoint(...[...code.toUpperCase()].map(ch => 0x1f1e6 + ch.charCodeAt(0) - 65))
 }
 
-/** The countries whose name or code starts a word with the query. */
-export function searchCountries(query: string): CopyCountry[] {
-  const q = query.trim().toLowerCase()
-  if (!q) return [...COPY_COUNTRIES]
-  return COPY_COUNTRIES.filter(c =>
-    c.code.toLowerCase() === q || c.name.toLowerCase().split(/\s+/).some(w => w.startsWith(q)) || c.name.toLowerCase().startsWith(q),
-  )
+/** Names readers type that aren't the country's English name. */
+const ALIASES: Readonly<Record<string, string>> = {
+  uk: 'GB', britain: 'GB', 'great britain': 'GB', england: 'GB', scotland: 'GB', wales: 'GB',
+  usa: 'US', america: 'US', 'united states of america': 'US', uae: 'AE', emirates: 'AE',
+  korea: 'KR', holland: 'NL', czechia: 'CZ', 'ivory coast': 'CI', burma: 'MM', swaziland: 'SZ',
+  macedonia: 'MK', turkey: 'TR', 'cape verde': 'CV', 'east timor': 'TL', vatican: 'VA', drc: 'CD',
+}
+
+function fold(text: string): string {
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+}
+
+/**
+ * The countries matching a query: a word of the English or local name that
+ * starts with it, its code, or a common other name ("UK", "USA"). Accents and
+ * case never decide a match.
+ */
+export function searchCountries(query: string, countries: readonly CopyCountry[]): CopyCountry[] {
+  const q = fold(query.trim())
+  if (!q) return [...countries]
+  const alias = Object.entries(ALIASES).filter(([name]) => name.startsWith(q)).map(([, code]) => code)
+  return countries.filter(c => {
+    if (c.code.toLowerCase() === q || alias.includes(c.code)) return true
+    return [c.name, c.localName ?? ''].some(n => {
+      const f = fold(n)
+      return f.startsWith(q) || f.split(/[\s,()&.-]+/).some(w => w.startsWith(q))
+    })
+  })
 }
 
 /** What a place offers, which is how the menu groups its rows. */
@@ -285,21 +344,28 @@ export function groupByWay(sources: readonly CopySource[]): { way: CopyWay; labe
 // ── Prices ──────────────────────────────────────────────────────────────────
 
 /**
- * A price for a reader in `countryCode`: "$139" in its home currency, "US$139"
- * where a dollar sign alone would read as the local one. Whole amounts drop
- * their cents.
+ * A price for a reader in `countryCode`: "$139" where the dollar is theirs,
+ * "US$139" or "CA$139" where a dollar sign alone would read as the local one,
+ * and the currency's own sign elsewhere ("£61.99", "₹4,999"). Whole amounts
+ * drop their cents. A price from the reader's own country's store (Google's
+ * ebook price) passes `local`.
  */
-export function formatCopyPrice(amount: number, currency: string, countryCode: string): string {
+export function formatCopyPrice(amount: number, currency: string, countryCode: string, local = false): string {
   const whole = Number.isInteger(amount)
-  const home = copyCountry(countryCode).currency === currency
+  const digits = { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }
+  const home =
+    local ||
+    (currency === 'USD' ? USD_COUNTRIES.has(countryCode) : NATIONAL_STORES[countryCode]?.currency === currency)
   try {
-    return new Intl.NumberFormat(`en-${countryCode}`, {
-      style: 'currency',
-      currency,
-      currencyDisplay: home ? 'narrowSymbol' : 'symbol',
-      minimumFractionDigits: whole ? 0 : 2,
-      maximumFractionDigits: whole ? 0 : 2,
-    }).format(amount)
+    if (home) {
+      return new Intl.NumberFormat(`en-${CODE_SET.has(countryCode) ? countryCode : 'US'}`, {
+        style: 'currency', currency, currencyDisplay: 'narrowSymbol', ...digits,
+      }).format(amount)
+    }
+    const number = amount.toLocaleString('en-US', digits)
+    if (currency === 'USD') return `US$${number}`
+    if (currency === 'CAD') return `CA$${number}`
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency, currencyDisplay: 'symbol', ...digits }).format(amount)
   } catch {
     return `${currency} ${amount.toFixed(whole ? 0 : 2)}`
   }
@@ -390,12 +456,12 @@ export function readerCountry(timeZone?: string, languages: readonly string[] = 
   }
   for (const lang of languages) {
     const code = lang.split('-')[1]?.toUpperCase()
-    if (code && BY_CODE.has(code)) return code
+    if (code && CODE_SET.has(code)) return code
   }
   return 'US'
 }
 
 /** A stored choice, if it is a country the list has. */
 export function parseCountry(raw: unknown): string | null {
-  return typeof raw === 'string' && BY_CODE.has(raw) ? raw : null
+  return typeof raw === 'string' && CODE_SET.has(raw) ? raw : null
 }

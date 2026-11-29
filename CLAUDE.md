@@ -1281,9 +1281,12 @@ Other important `lib/` modules:
   with its prices and availability transcribed with the day read; Amazon), Ebook and preview (Google
   Books) and Used and compare prices (AbeBooks, BookFinder), every one a search on the ISBN, each led by
   the place's own logo from `quiz/public/copy-sources/`. It opens the redesign's `Popup` (outlined
-  `ListPanel`s, no fills). Its country row (`COPY_COUNTRIES`, ~30 countries with their Amazon and
-  AbeBooks sites and currency; `hooks/useCopyCountry.ts`: guessed from the time zone, never a location
-  request, changed from a searchable list and kept in localStorage) swaps in the national sites and
+  `ListPanel`s, no fills). Its country row (`COUNTRY_CODES`: every ISO 3166-1 country and territory
+  plus Kosovo, named by `Intl.DisplayNames` in English and the reader's language; `NATIONAL_STORES` the
+  ones with their own Amazon or AbeBooks site, the rest sent to the .com sites in USD;
+  `hooks/useCopyCountry.ts`: guessed from the time zone, never a location request, changed from a
+  searchable list, kept in localStorage and on the account as `user_metadata.copy_country`, which wins
+  on sign-in) swaps in the national sites and
   prints a foreign currency as such (US$ / CA$). `bookOffers.ts` reads `quiz/api/book-offers.js`
   (Google Books, server-side: the ebook's price in that country and how much can be previewed, only for
   the volume carrying the ISBN). A row with no known price shows none. `amazonPrice.ts` is the **Amazon

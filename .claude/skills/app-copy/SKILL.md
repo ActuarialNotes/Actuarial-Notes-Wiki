@@ -103,6 +103,7 @@ One thing, one name. Use these exactly.
 | An objective's weight | "23–30% of the exam", as the syllabus prints it | weight, weighting |
 | Adding an exam from its page | **Add exam** | Track, Start, Enrol |
 | The daily plan | **Today's Study Plan** as a title, tile or button; "today's study plan" mid-sentence. It is Pro's: it chooses what each day's session learns and reviews | Today's plan, Custom Study Plan, Study Plan |
+| The daily podcast, when selling it | **Podcast** ("Listen to Your Study Plan as a Podcast"); in the app, the button reads **Listen to today's plan** | audio summary, episode feed |
 | Pro's offer on Today | **Pace my plan to Jan 14** (the reader's own exam date) | Unlock your plan, Go Pro |
 | The whole-paper mode | **Practice Exam** (`PRACTICE_EXAM_LABEL`); its button is **Start Practice Exam** | Practice exam, Exam, mock exam |
 | An exam's released sittings | **Past papers** (`examSourceLabel`); **Sample questions** for an exam with none released | Past Papers, By Source, Mix |
@@ -148,9 +149,11 @@ in-world word's plain meaning beside it the first time it appears on a screen.
 The shapes of a title, a body, a button, a tooltip, an error and the rest are in
 `docs/writing-style.md`. Two more belong to the app:
 
-- **Card title:** the examples to copy are "Choose a Study Strategy", "Read Your
-  Analytics", "Rehearse the PCPA Project": a verb and the feature's name as the glossary
-  spells it.
+- **Card title:** a verb and the most specific thing the reader gets: the payoff
+  ("Analyze Where You're Losing Marks"), the real-world name ("Practice in the Pearson VUE
+  Spreadsheet") or the format ("Listen to Your Study Plan as a Podcast"). A generic verb and
+  a generic noun ("Read Your Analytics", "Open Questions in a Spreadsheet") is accurate but
+  boring. Specific is not clever: "Make it yours" and "See what's sticking" are still out.
 - **List items next to a price:** the titles of the cards below, word for word, so a
   feature has one name on the page and its facts are said once, on its card.
 
@@ -166,7 +169,11 @@ still hold; these are added because persuading is a different job from explainin
    id there and its link passes it.
 2. **The headline is the offer, said specifically** (Ogilvy). It names what Pro does
    ("Pace your study to your exam date"), never how the reader will feel ("Know you're
-   ready") and never "Upgrade" or "Pricing" alone.
+   ready") and never "Upgrade" or "Pricing" alone. The subtitle says how, with the
+   mechanism the reader can picture ("from the number of days remaining until your exam
+   day").
+2a. **Each card's title is its own small headline**: the payoff or the real-world thing,
+   not the feature's menu label (see Shapes).
 3. **Say once what is free**, in one sentence near the top, so the reader can tell the
    free thing from the paid one. Never list a free feature as a benefit.
 4. **A benefit is a fact the reader could check in the app**: a figure (7, 30 or 90 days;
@@ -204,7 +211,16 @@ By screen: **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
-- 2026-11-29 · Upgrade page, and the rules themselves · *Not yet reviewed.* Rewritten
+- 2026-11-29 · Upgrade page, review · Accepted the rewrite below, with five changes.
+  Subtitle: "Pro plans your daily study session from the number of days remaining until
+  your exam day." "Read Your Analytics" and "Open Questions in a Spreadsheet" are too
+  boring: "Analyze Where You're Losing Marks", "Practice in the Pearson VUE Spreadsheet".
+  "Listen to Your Study Plan as a Podcast" is better, and its body was rewritten to say
+  what the reader hears. "…against the pass marks published by the CAS." → A card title
+  names the payoff or the real-world thing (Pearson VUE, Podcast, losing marks), not the
+  feature's menu label. The subtitle gives the mechanism, in a picture the reader can
+  hold (days remaining until the exam).
+- 2026-11-29 · Upgrade page, and the rules themselves · Reviewed in the entry above. Rewritten
   from published guidance (`docs/writing-style.md`, Sources) and candidates' own words on
   r/actuary ("a daily plan counting down to the exam"; when they fell behind, a plan that
   "rebuilt the remaining days"; practice-exam scores posted with "what … the pass mark"

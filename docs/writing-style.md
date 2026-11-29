@@ -84,7 +84,7 @@ These patterns make text read as model-written. Check every draft against them.
 | Rhetorical questions | "Ready to pass?" / "Find someone else?" | A statement, or a button |
 | Exclamation marks and praise | "Quest complete!", "Great work!" | "Quest complete". (Inside a game, a game moment such as "Steal!" may keep one.) |
 | "Whether you're X or Y" | "Whether you're just starting or nearly done…" | Talk to one reader |
-| A title that describes, not names | "See where your marks go", "Make it yours" | The feature's name: "Analytics", "Follow Topics" |
+| A title that is vague, not specific | "Make it yours", "See what's sticking" | The specific payoff or name: "Analyze Where You're Losing Marks", "Follow Topics" |
 | A clever word for a plain fact | "Its twin on the lists", "Vintage", "sorted" | "Also allowed", "Syllabus edition", "done" |
 | Packed fragments | "of 40 · retry 60% of 12" | One fact, with its unit visible |
 | Personification | "This quiz only lives in this browser", "it comes with you" | What is stored, where, and what to do |
@@ -96,7 +96,8 @@ it has, as Wikipedia's editors judge suspected AI text.
 
 ## Shapes in the app
 
-- **Title:** a verb and the feature's in-app name, or the name alone, 2–6 words. Title Case for
+- **Title:** a verb and the most specific thing it names: the payoff, the real-world name or
+  the in-app name (`app-copy`, Shapes, has the examples), usually under eight words. Title Case for
   card titles; page headings and body text stay in sentence case. No full stop.
 - **Most important first:** the fact the reader came for leads the screen, the sentence and the
   list. Detail goes lower down, where a reader who wants it will scroll.

@@ -44,26 +44,26 @@ const BENEFITS: { id: UpgradeBenefit; title: string; body: string; Art: () => Re
   },
   {
     id: 'listen',
-    title: 'Listen to Today’s Study Plan',
-    body: 'Each day’s concepts read aloud as one short episode: the definition, the key formulas and the trap to watch for. Play it from Today, or from the daily email, which arrives at the time you choose.',
+    title: 'Listen to Your Study Plan as a Podcast',
+    body: 'Hear the day’s concepts read aloud as one short episode, with your phone in your pocket. Each one gets its definition, its key formulas and the trap to watch for.',
     Art: PodcastArt,
   },
   {
     id: 'analytics',
-    title: 'Read Your Analytics',
+    title: 'Analyze Where You’re Losing Marks',
     body: 'See how often you’re right over 7, 30 or 90 days, and your time per question against the exam’s pace. Each syllabus section is listed with the marks it cost you, and on Exams 5 to 9, the points your written answers kept.',
     Art: AnalyticsArt,
   },
   {
     id: 'spreadsheet',
-    title: 'Open Questions in a Spreadsheet',
+    title: 'Practice in the Pearson VUE Spreadsheet',
     body: 'On the CAS exams sat at Pearson VUE, a question opens beside a spreadsheet that already holds its tables. Your formulas are checked against Pearson VUE’s own list of functions.',
     Art: SpreadsheetArt,
   },
   {
     id: 'grade',
     title: 'See Your Estimated Grade',
-    body: 'Finish a CAS Practice Exam and see where your score falls on the CAS’s 0 to 10 scale, against the pass marks the CAS published. Each syllabus section shows the points you lost and the time you spent.',
+    body: 'Finish a CAS Practice Exam and see where your score falls on the CAS’s 0 to 10 scale, against the pass marks published by the CAS. Each syllabus section shows the points you lost and the time you spent.',
     Art: DebriefArt,
   },
   {
@@ -196,8 +196,8 @@ export default function Upgrade() {
               Pace your study to your exam date.
             </h1>
             <p className="text-[17px] leading-normal">
-              Today’s session is free. Pro plans what each session learns and reviews,
-              working back from your exam date.
+              Pro plans your daily study session from the number of days remaining
+              until your exam day.
             </p>
           </div>
 

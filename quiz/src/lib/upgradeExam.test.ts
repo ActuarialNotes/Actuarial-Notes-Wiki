@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest'
+import { benefitApplies, defaultFocus, sectionName, upgradeExam, upgradeExamLabel } from './upgradeExam'
+import type { WikiExamSyllabus } from './wikiParser'
+
+const TODAY = new Date('2026-11-29T12:00:00')
+
+function syllabus(examId: string, fileName: string, topics: WikiExamSyllabus['topics']): WikiExamSyllabus {
+  return { examId, examLabel: `Exam ${examId}`, examTopic: '', topics, resources: [], fileName }
+}
+
+const EXAM_5 = syllabus('5', 'Exam 5 (CAS)', [
+  { name: 'A. Ratemaking', weight: '45–55%', concepts: [{ name: 'Exposure Base', target: '' }, { name: 'Loss Ratio', target: '' }] },
+  { name: 'B. Estimating Claim Liabilities (Reserving)', weight: '46–56%', concepts: [{ name: 'Loss Ratio', target: '' }, { name: 'Chain Ladder', target: '' }] },
+])
+
+describe('upgradeExam', () => {
+  it('is null with no exam in focus', () => {
+    expect(upgradeExam(null, null, TODAY)).toBeNull()
+  })
+
+  it('reads a CAS exam: concepts once in syllabus order, sections heaviest first, its spreadsheet and pass mark', () => {
+    const exam = upgradeExam(EXAM_5, '2027-01-10', TODAY)!
+    expect(exam.key).toBe('CAS-5')
+    expect(exam.label).toBe('Exam 5')
+    expect(exam.concepts).toEqual(['Exposure Base', 'Loss Ratio', 'Chain Ladder'])
+    expect(exam.sections).toEqual(['Estimating Claim Liabilities (Reserving)', 'Ratemaking'])
+    expect(exam.daysLeft).toBe(42)
+    expect(exam.spreadsheet).toBe('Pearson VUE')
+    expect(exam.gradeSitting).toMatch(/^(Spring|Fall) \d{4}$/)
+    expect(exam.writtenFeedback).toBe(true)
+    expect(exam.isPcpa).toBe(false)
+  })
+
+  it('has no days left for a date that has passed', () => {
+    expect(upgradeExam(EXAM_5, '2026-11-01', TODAY)!.daysLeft).toBeNull()
+  })
+
+  it('keeps the CAS-only benefits off an SOA exam', () => {
+    const fam = upgradeExam(syllabus('FAM', 'Exam FAM (SOA)', []), null, TODAY)
+    expect(benefitApplies('grade', fam)).toBe(false)
+    expect(benefitApplies('spreadsheet', fam)).toBe(false)
+    expect(benefitApplies('project', fam)).toBe(true)
+    expect(benefitApplies('grade', null)).toBe(true)
+  })
+
+  it('leads PCPA with its project', () => {
+    expect(defaultFocus(upgradeExam(syllabus('PCPA', 'Exam PCPA (CAS)', []), null, TODAY))).toBe('project')
+    expect(defaultFocus(upgradeExam(EXAM_5, null, TODAY))).toBeNull()
+  })
+})
+
+describe('names', () => {
+  it('drops a section letter', () => {
+    expect(sectionName('A. Ratemaking')).toBe('Ratemaking')
+    expect(sectionName('Mortality Models')).toBe('Mortality Models')
+  })
+
+  it('names an exam, and a requirement by its code', () => {
+    expect(upgradeExamLabel({ examId: 'P-1', fileName: 'Exam P-1 (SOA)' })).toBe('Exam P')
+    expect(upgradeExamLabel({ examId: 'CP-351', fileName: 'Exam CP-351 (SOA)' })).toBe('Exam CP-351')
+    expect(upgradeExamLabel({ examId: 'DISC-DA', fileName: 'DISC-DA (CAS)' })).toBe('DISC-DA')
+  })
+})

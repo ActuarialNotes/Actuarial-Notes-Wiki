@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, ChevronRight, Lock, Maximize2, Minimize2 } from 'lucide-react'
-import { type WikiEntryRef } from '@/lib/wikiRoutes'
+import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { useConceptPopup, useConceptPopupMounts } from '@/hooks/useConceptPopup'
 import { SPLIT_MIN_PX, useSplitHeight } from '@/hooks/useSplitHeight'
 import { useDragToClose } from '@/hooks/useDragToClose'
@@ -143,11 +143,20 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
   // Following a link from a page stacks the target on top of it. A link back to
   // a page already open just returns to it, so the two get different cues: a
   // sheet sliding out, or a flick back through the ones already there.
+  const routerNavigate = useNavigate()
   const openLinkFrom = useCallback((from: number) => (ref: StackPageRef) => {
+    // An exam's study guide is a page of its own (`WikiExam`: objectives as
+    // cards, the syllabus bar), not an article: stacked here it would draw the
+    // exam's raw markdown, the old study guide. Leave the reader and go there.
+    if (ref.kind === 'exam') {
+      close()
+      routerNavigate(wikiRoute(ref))
+      return
+    }
     const reopened = useConceptPopup.getState().pages.slice(0, from + 1).some(p => samePage(p, ref))
     play(reopened ? 'page' : 'open')
     pushPage(from, ref)
-  }, [play, pushPage])
+  }, [close, play, pushPage, routerNavigate])
 
   // A document a page offers is opened the same way: on top of that page, with
   // the page folded into a bar above it, instead of the app's reader sliding up

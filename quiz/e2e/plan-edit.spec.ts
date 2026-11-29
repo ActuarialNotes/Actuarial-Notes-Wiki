@@ -1,0 +1,82 @@
+import { expect, test } from './test'
+import { PLACEHOLDER, signIn } from './fixtures/signedIn'
+
+// Changing a paid plan from Today (docs/study-plan-generation.md, "Changing the
+// plan"): Edit plan opens Your plan, Study vacation keeps days free, Refresh
+// builds the plan again, and a vacation day says so in the session card.
+
+test.use({ viewport: { width: 390, height: 844 } })
+
+/** 2026-11-07 is a Saturday. */
+async function setUp(page: import('@playwright/test').Page, config: Record<string, unknown> = {}) {
+  await page.clock.setFixedTime(new Date('2026-11-07T10:00:00'))
+  await signIn(page, { pro: true, examProgress: [{ exam_id: 'P', status: 'in_progress', target_date: '2027-01-14' }] })
+  await page.addInitScript(extra => {
+    localStorage.setItem('actuarial_study_plan_config_v1_P', JSON.stringify({
+      targetReadyDate: '2026-12-15', targetStrengthLevel: 'strong_all', planStartDate: '2026-10-20', ...extra,
+    }))
+  }, config)
+  await page.route(`${PLACEHOLDER}/rest/v1/question_responses*`, route =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }))
+}
+
+test('Edit plan opens Your plan, and a weekday off every week shows on the week row', async ({ page }) => {
+  await setUp(page)
+  await page.goto('/dashboard')
+  const edit = page.getByTestId('today-edit-plan')
+  await expect(edit).toBeVisible({ timeout: 30_000 })
+  await edit.click()
+
+  const sheet = page.getByRole('dialog', { name: 'Your plan' })
+  await expect(sheet.getByTestId('plan-ready-date')).toContainText('Dec 15')
+  await expect(sheet.getByTestId('plan-order')).toContainText('Syllabus order')
+  await expect(sheet.getByTestId('plan-vacation')).toContainText('None')
+  // Two weeks with no day off: the sheet says so.
+  await expect(sheet.getByTestId('plan-rest-nudge')).toBeVisible()
+  await page.screenshot({ path: 'test-results/plan-sheet.png' })
+
+  await sheet.getByTestId('plan-vacation').click()
+  const vacation = page.getByRole('dialog', { name: 'Study vacation' })
+  await vacation.getByTestId('vacation-weekday-0').click()
+  await expect(vacation.getByTestId('vacation-weekday-0')).toHaveAttribute('aria-pressed', 'true')
+  // Dec 21 to 27, with the Sundays either side: a break long enough to say so.
+  await vacation.getByRole('button', { name: 'Next month' }).click()
+  for (const day of ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26']) {
+    await vacation.locator(`[data-day="${day}"]`).click()
+  }
+  await expect(vacation.getByRole('button', { name: /^Remove Dec 21 to Dec 26$/ })).toBeVisible()
+  await expect(vacation.getByTestId('vacation-long-break')).toContainText('8 days off in a row')
+  await vacation.getByTestId('rest-advice').locator('summary').click()
+  await expect(vacation.getByText('Gaps make recall last')).toBeVisible()
+  await page.screenshot({ path: 'test-results/vacation-sheet.png' })
+  await vacation.getByTestId('vacation-done').click()
+
+  const back = page.getByRole('dialog', { name: 'Your plan' })
+  await expect(back.getByTestId('plan-vacation')).toContainText('Sundays, and 6 days')
+  await expect(back.getByTestId('plan-rest-nudge')).toHaveCount(0)
+  await back.getByTestId('plan-refresh').click()
+  await expect(back.getByTestId('plan-refresh')).toHaveText('Plan refreshed')
+  await back.getByRole('button', { name: 'Done' }).click()
+
+  // Sunday the 8th is a dashed ring now, and picking it says the day is off.
+  const sunday = page.getByTestId('today-week').locator('[data-day="2026-11-08"]')
+  await expect(sunday).toHaveAttribute('data-vacation', '')
+  await sunday.click()
+  await expect(page.getByRole('region', { name: 'Sun, Nov 8' })).toContainText('A study vacation day.')
+
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('actuarial_study_plan_config_v1_P') ?? '{}'))
+  expect(saved.restWeekdays).toEqual([0])
+  expect(saved.vacationDays).toHaveLength(6)
+})
+
+test('a study vacation day says so, and Study anyway opens the session', async ({ page }) => {
+  await setUp(page, { vacationDays: ['2026-11-07'] })
+  await page.goto('/dashboard')
+  const card = page.getByTestId('today-vacation')
+  await expect(card).toBeVisible({ timeout: 30_000 })
+  await expect(card).toContainText('Today is a day off in your plan.')
+  await page.screenshot({ path: 'test-results/today-vacation.png' })
+  await card.getByTestId('today-study-anyway').click()
+  await expect(page.getByTestId('today-vacation')).toHaveCount(0)
+  await expect(page.getByRole('region', { name: "Today's session" })).toBeVisible()
+})

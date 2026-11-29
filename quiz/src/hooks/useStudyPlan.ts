@@ -25,6 +25,7 @@ import type { ConceptMasteryRecord } from '@/lib/mastery'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { useExamProgress } from '@/contexts/examProgress'
 import { readTodayLevelUps } from '@/lib/dailyProgressStore'
+import { sameVacation, vacationSignature } from '@/lib/studyVacation'
 
 export interface UseStudyPlanResult {
   plan: StudyPlan | null
@@ -45,7 +46,8 @@ function sameConfig(a: StudyPlanConfig, b: StudyPlanConfig): boolean {
   return a.targetReadyDate === b.targetReadyDate &&
     a.targetStrengthLevel === b.targetStrengthLevel &&
     a.planStartDate === b.planStartDate &&
-    (a.examVariant ?? null) === (b.examVariant ?? null)
+    (a.examVariant ?? null) === (b.examVariant ?? null) &&
+    sameVacation(a, b)
 }
 
 export function useStudyPlan(
@@ -66,7 +68,7 @@ export function useStudyPlan(
   // Use optional chaining in case a plan cached before the `config` field existed
   // has config: undefined at runtime — accessing it directly would crash on render.
   const serverPlanKey = serverPlan
-    ? `${serverPlan.generatedDate}|${serverPlan.config?.targetReadyDate ?? ''}|${serverPlan.config?.targetStrengthLevel ?? ''}|${serverPlan.examDate ?? ''}`
+    ? `${serverPlan.generatedDate}|${serverPlan.config?.targetReadyDate ?? ''}|${serverPlan.config?.targetStrengthLevel ?? ''}|${serverPlan.examDate ?? ''}|${vacationSignature(serverPlan.config)}`
     : ''
 
   const [config, setConfig] = useState<StudyPlanConfig>(() =>
@@ -147,6 +149,7 @@ export function useStudyPlan(
       !!p.config &&
       p.config.targetReadyDate === config.targetReadyDate &&
       p.config.targetStrengthLevel === config.targetStrengthLevel &&
+      sameVacation(p.config, config) &&
       (p.examDate === undefined || p.examDate === examDate)
 
     // Explicit regenerate() bypasses every cache and rebuilds from scratch.

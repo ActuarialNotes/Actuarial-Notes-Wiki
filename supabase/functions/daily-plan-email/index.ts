@@ -73,7 +73,7 @@ interface EmailPlanSnapshot {
   totalDays?: number
   daysRemaining?: number
   effectiveReadyDate?: string
-  config?: { targetReadyDate?: string | null; planStartDate?: string | null } | null
+  config?: { targetReadyDate?: string | null; planStartDate?: string | null; vacationDays?: string[]; restWeekdays?: number[] } | null
 }
 
 function deriveTodaysConcepts(plan: EmailPlanSnapshot, today: string): string[] {
@@ -94,6 +94,25 @@ function deriveTodaysConcepts(plan: EmailPlanSnapshot, today: string): string[] 
     out.push(name)
   }
   return out
+}
+
+/**
+ * Whether `today` is a study vacation day on the plan (lib/studyVacation.ts):
+ * one of its dates, or a weekday it keeps free every week. The email sends
+ * nothing for an exam on such a day. All seven weekdays kept free counts as
+ * none, as in the app. A date key's weekday is read at UTC noon, so no time
+ * zone moves it.
+ */
+function isVacationDay(plan: EmailPlanSnapshot, today: string): boolean {
+  const days = plan.config?.vacationDays
+  if (Array.isArray(days) && days.includes(today)) return true
+  const weekdays = plan.config?.restWeekdays
+  if (!Array.isArray(weekdays)) return false
+  const kept = new Set(weekdays.filter(n => Number.isInteger(n) && n >= 0 && n <= 6))
+  if (kept.size === 0 || kept.size >= 7) return false
+  const d = new Date(`${today}T12:00:00Z`)
+  if (Number.isNaN(d.getTime())) return false
+  return kept.has(d.getUTCDay())
 }
 
 function describePacing(status: string | undefined): string {
@@ -340,6 +359,8 @@ function daysBetweenISO(fromISO: string, toISO: string): number {
 }
 
 function buildSection(examId: string, plan: EmailPlanSnapshot, today: string, clips: PodcastClips): ExamSection | null {
+  // A study vacation day: the plan asks for nothing, so neither does the email.
+  if (isVacationDay(plan, today)) return null
   const concepts = deriveTodaysConcepts(plan, today)
   // In review mode today's concepts already include the refreshers; list
   // each concept once.

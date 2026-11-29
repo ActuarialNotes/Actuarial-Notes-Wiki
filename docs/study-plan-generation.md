@@ -23,6 +23,55 @@ Quick-set presets (1 day, 1 week, 1 month, … 8 months before the exam) let you
 
 Once you save a target date, the plan records today as the **plan start date**. Day numbering and pacing calculations use this start date for the lifetime of the plan.
 
+## Changing the plan
+
+A paid plan is changed from Today's **Edit plan** button, beside the exam date. It opens
+**Your plan** (`components/today/PlanSheet.tsx`), one row per setting the plan is built from:
+
+| Row | What it opens |
+|---|---|
+| **Exam date** | The plan's setup (`StudyPlanConfigModal`) at its exam date step |
+| **Ready by** | The setup at its ready date step |
+| **Order** | The setup at its strategy step |
+| **Study vacation** | The Study vacation sheet (below) |
+
+Below the rows, **Refresh plan** builds the plan again with the same settings, from the
+reader's levels as they are now (`regenerate` in `hooks/useStudyPlan.ts`: every cache skipped).
+Concepts already levelled up today stay at the top of today's list, as on any rebuild.
+
+When the next 14 days hold no day off (`REST_NUDGE_DAYS`), the sheet says so under the rows.
+
+### Study vacation
+
+Days the plan keeps free. Two kinds, both on the plan's config (`StudyPlanConfig.restWeekdays`,
+0 = Sunday, and `StudyPlanConfig.vacationDays`, local day keys), so they sync with it through
+`exam_progress.study_plan_config` with no migration:
+
+- **Every week**: a weekday off, every week (at most six; all seven would leave no plan).
+- **Dates**: any days between today and the exam, tapped on a calendar. A past date is dropped
+  when the sheet is saved.
+
+The rules are `lib/studyVacation.ts` (pure, tested). In the generator, nothing is booked on a
+vacation day: not an introduction, a review or a Level 3 refresher. The intro pace and the daily
+load target are worked out over **study days** rather than calendar days, the last study day is
+the last one before the ready date that isn't a vacation day, and the three-day reserve at the
+end is three study days. A review whose window falls entirely on vacation days goes on the first
+study day after it, which may make the plan **Behind**. If the vacation leaves no day to study
+before the ready date at all, it is set aside for that plan rather than leaving the plan empty.
+
+Levels still decay over a break. When the longest run of days off (weekly ones included) is
+at least Level 1's decay window, the sheet says so (`longestBreak`, `breakOutlastsLevel1`).
+
+On Today, a vacation day is a dashed ring in the week row, a vacation day picked there reads
+"A study vacation day", and today, if it is one, shows **Study vacation** in place of the
+session (`components/today/VacationTodayCard.tsx`) with **Study anyway**, which opens the
+session as on any day. The daily email sends nothing for an exam on one of its vacation days
+(`isVacationDay`, mirrored in the edge function and held to it by
+`duplicationContracts.test.ts`).
+
+Both sheets end in **Why plan days off** (`components/today/RestAdvice.tsx`): what the research
+on spacing, retrieval practice and sleep says about rest, and what a break does to levels here.
+
 ## How the Plan Is Generated
 
 ### Step 1 — Classify every concept
@@ -341,7 +390,8 @@ The plan is automatically rebuilt when:
 - A new calendar day begins.
 - You change the target ready date or study strategy.
 - You change the exam date (a plan records the date it was built against, `StudyPlan.examDate`, and a cached plan for another date is not reused).
-- You tap **Regenerate** to force a fresh rebuild.
+- You change your study vacation days.
+- You tap **Refresh plan** on Your plan to force a fresh rebuild.
 
 A change made on this device is applied to the local exam rows at once, before
 its write reaches Supabase (`ExamProgressContext`'s `writeColumn`), so the study

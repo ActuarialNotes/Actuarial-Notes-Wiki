@@ -5,7 +5,7 @@
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Lock } from 'lucide-react'
+import { CalendarRange, ChevronLeft, ChevronRight, Lock } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
@@ -19,6 +19,7 @@ export function DaysLeft({
   days,
   dateLabel,
   onChangeDate,
+  onPlan,
   className,
 }: {
   /** Days to the exam; null with no date set. */
@@ -26,6 +27,8 @@ export function DaysLeft({
   /** "Thu, Jan 14"; null with no date set. */
   dateLabel: string | null
   onChangeDate: () => void
+  /** A paid plan: the plan sheet, opened by Edit plan beside the date. */
+  onPlan?: () => void
   className?: string
 }) {
   return (
@@ -36,6 +39,7 @@ export function DaysLeft({
           <span className="text-[17px] font-medium lg:text-xl">{days === 1 ? 'day' : 'days'}</span>
         </p>
       ) : <span />}
+      <div className="flex items-baseline gap-3">
       <button
         type="button"
         onClick={onChangeDate}
@@ -44,6 +48,19 @@ export function DaysLeft({
       >
         {dateLabel ?? 'Set your exam date'}
       </button>
+      {onPlan && (
+        <button
+          type="button"
+          onClick={onPlan}
+          aria-haspopup="dialog"
+          data-testid="today-edit-plan"
+          className="-my-2 flex h-9 shrink-0 items-center gap-1.5 self-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <CalendarRange className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
+          Edit plan
+        </button>
+      )}
+      </div>
     </div>
   )
 }
@@ -62,7 +79,7 @@ function dateOf(day: string): Date {
  * that day in the Today card.
  */
 export function WeekRow({
-  weeks, current, selected, onSelect, className,
+  weeks, current, selected, onSelect, isVacation, className,
 }: {
   weeks: readonly (readonly WeekDay[])[]
   /** Index of this week in `weeks`. */
@@ -70,6 +87,8 @@ export function WeekRow({
   /** The day the card is showing. */
   selected: string
   onSelect: (day: string) => void
+  /** A day the plan keeps free: drawn as a dashed ring. */
+  isVacation?: (day: string) => boolean
   className?: string
 }) {
   const scroller = useRef<HTMLDivElement>(null)
@@ -108,6 +127,7 @@ export function WeekRow({
           <div key={week[0].day} className="flex w-full shrink-0 snap-start justify-between overflow-hidden px-2.5 py-1.5" data-week={week[0].day}>
             {week.map((d, i) => {
               const on = d.day === selected && !d.isToday
+              const off = d.state !== 'studied' && !!isVacation?.(d.day)
               const date = dateOf(d.day)
               // Off this week the letters give way to dates, the month named
               // where it starts.
@@ -122,7 +142,8 @@ export function WeekRow({
                   type="button"
                   onClick={() => onSelect(d.day)}
                   aria-pressed={d.day === selected}
-                  aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}`}
+                  aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}${off ? ', study vacation' : ''}`}
+                  data-vacation={off ? '' : undefined}
                   data-day={d.day}
                   // Out of the tab order while its week is scrolled away.
                   tabIndex={w === shown ? 0 : -1}
@@ -140,7 +161,8 @@ export function WeekRow({
                       <span
                         className={cn(
                           'box-border h-[30px] w-[30px] rounded-full border-2 transition-colors group-hover:border-foreground lg:h-8 lg:w-8',
-                          d.state === 'today' ? 'border-tint' : 'border-border',
+                          off && 'border-dashed',
+                          d.state === 'today' ? 'border-tint' : off ? 'border-foreground/60' : 'border-border',
                         )}
                       />
                     )}

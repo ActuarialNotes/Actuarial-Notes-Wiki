@@ -230,7 +230,10 @@ before touching that area**:
   implemented in `quiz/src/lib/studyPlan.ts`. The *order* concepts are introduced in lives
   next door in `lib/studyPlanOrder.ts` — syllabus order, or heaviest topic first when the
   strategy is *Heaviest topics first*. Never alphabetical: on a fresh account every concept is
-  New, so that tiebreak *is* the plan.
+  New, so that tiebreak *is* the plan. Today's **Edit plan** opens *Your plan*
+  (`components/today/PlanSheet.tsx`): the setup's steps as rows, **Refresh plan**, and **Study
+  vacation**: weekdays and dates the plan books nothing on (`lib/studyVacation.ts`, read by
+  `generateStudyPlan`), with *Why plan days off* (`RestAdvice.tsx`) on rest and recall.
 - `docs/flashcard-collection.md` — collecting a card: a concept's card is collected the first
   time it reaches **Level 1** (its first correct answer) — no check, no modal, no lock.
   `collectLevelledConcepts` in `stores/quizStore.ts` collects and decks it and marks the

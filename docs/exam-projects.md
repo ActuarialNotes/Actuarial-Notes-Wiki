@@ -238,6 +238,14 @@ pass was tried and mostly taken back the same day; what the maintainer kept from
   is scored (the demo's `GUIDE` table). Panels carry a caption saying what they hold.
 - **An i control explains whatever is touched** in full sentences; right-click or long-press does
   the same.
+- **Information is a layer**: an explanation, the brief and the result open over a blurred page
+  (the app's popup has no blur, style guide §13.5; the maintainer chose blur for these), and on a
+  phone an explanation is a sheet from the foot with a Close button.
+- **Each project has a diagram of how it works** (the demo's `DIAGRAMS`): in the brief, and behind
+  a How it works button in the workspace.
+- **No sideways scrolling on a phone**: the triangle shows one column at a time as a dot plot, each
+  year's growth a dot against a dashed line at the selected average, so the odd ratio is seen
+  rather than read; the audit is one card per year under a pinned inspector.
 
 It is a prototype of
 the feel, outside the app and its code; Phase 0 starts from `docs/pcpa-project.md`'s code, not

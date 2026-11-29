@@ -87,7 +87,13 @@ export function PracticeSearch({ exam, questions, className }: {
   const [open, setOpen] = useState(memory !== null)
   const facetsRef = useRef<Record<string, string[]>>(memory?.facets ?? {})
   const inputRef = useRef<HTMLInputElement>(null)
-  const fieldRef = useRef<HTMLLabelElement>(null)
+  const fieldRef = useRef<HTMLDivElement & HTMLLabelElement>(null)
+  // Closed, the field is a plain box holding a button; open, it is the
+  // input's label, so a tap anywhere on it focuses the input. Closed it must
+  // not be a label: the tap that opens it replaces the button with the input,
+  // and a label whose tapped control is gone by the end of the click focuses
+  // its new control instead (WebKit does), bringing the keyboard straight up.
+  const Field = open ? 'label' : 'div'
   // Below `md` the open search is the whole screen.
   const phone = useIsMobile(767)
   const sheet = open && phone
@@ -170,7 +176,7 @@ export function PracticeSearch({ exam, questions, className }: {
               <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
             </button>
           )}
-          <label
+          <Field
             ref={fieldRef}
             className={cn(
               'flex h-12 min-w-0 flex-1 items-center gap-3 rounded-full border bg-ground pl-4 pr-1.5 text-base transition-colors focus-within:border-foreground hover:border-foreground',
@@ -225,7 +231,7 @@ export function PracticeSearch({ exam, questions, className }: {
                 <X className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
               </button>
             )}
-          </label>
+          </Field>
         </div>
 
         {open && (

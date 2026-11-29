@@ -187,3 +187,9 @@ last column applies.
 
 Money, account access and who sees a product are the maintainer's calls (`roadmap.md` §0.1).
 This page does not change any of them.
+
+**2026-11-29 (roadmap A14).** This page is about the study offer. The maintainer has decided
+that the plans will be named **Study** (the offer on this page, today's Pro), **Workflows** and
+**Workflows for Teams**, and that the business is built on Workflows. Pro keeps its name in the
+app until the Workflows plan is sold. The proposals above stand; none of them moves ahead of
+A14's build order.

@@ -221,6 +221,15 @@ in-world word's plain meaning beside it the first time it appears on a screen.
 Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first.
 
+- 2026-11-29 · Plans, Apply and Practice (roadmap A14, A15, X12) · Decided, not built. The plans
+  will be named **Study** (today's Pro), **Workflows** and **Workflows for Teams**. The work
+  product is **Workflows**; the record of a run is a **workpaper**. Apply's cards will be
+  Workflows, Tools and Data Sources; Practice will open on Quiz, Flashcards and Projects. A
+  reader who can't use Workflows yet sees it under the *In Development* tag, and the sign-up
+  button says what it does: "Tell me when it's ready". → Keep writing **Pro** until the PR that
+  sells the Workflows plan; that PR changes the glossary. The names considered and dropped were
+  "Work" and "Workbench"; the tag is *In Development*, the one the exam rows use.
+
 - 2026-11-23 · Redesign, You (`docs/redesign-spec.md` §7b, R3, R20) · Settings is one grouped
   screen with every value on its row and no quiz settings; Delete account is plain red text.
   Volume stays in Settings, so Sound opens a popup with the switch and the slider. A visitor

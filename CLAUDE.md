@@ -2286,6 +2286,13 @@ anyone else has no Workflows card on Apply, and `/workflows` redirects them to
 Today. Data Sources is open to everyone. The word *Cowork* is on no screen;
 the code keeps its `cowork*` names.
 
+**Decided 2026-11-29, not built** (roadmap §3.4: A14, A15, X12): Workflows is the product for
+practising actuaries, and Study Mode's job is to build the audience. Every reader will see
+Workflows as *In Development* with a sign-up for updates; Apply's cards become Workflows, Tools
+and Data Sources; Projects moves to Practice, which opens on Quiz, Flashcards and Projects. The
+plans will be named Study, Workflows and Workflows for Teams. Until each is built, what is
+written here and in `docs/cowork.md` is what the code does.
+
 ```
 Publishers ──► Library ──► Workflow ──► Connect ──► Run ──► Run in Claude
 ```

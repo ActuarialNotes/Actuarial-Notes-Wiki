@@ -18,6 +18,7 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
+import { upgradePath } from '@/lib/upgradeBenefits'
 
 const HOURS = Array.from({ length: 24 }, (_, h) => h)
 
@@ -49,7 +50,7 @@ export function DailyEmailSheet({
       ) : !isPro ? (
         <>
           <p className="text-[17px] leading-normal">The study plan comes with Pro, so the email does too.</p>
-          <Link to="/upgrade" onClick={onClose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>See Pro</Link>
+          <Link to={upgradePath('listen')} onClick={onClose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>See Pro</Link>
         </>
       ) : (
         <>

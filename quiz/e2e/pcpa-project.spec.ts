@@ -49,7 +49,7 @@ test.describe('pcpa project, without Pro', () => {
       await expect(briefs.getByRole('link', { name: new RegExp(title) })).toBeVisible()
     }
     await expect(page.getByTestId('projects-upgrade')).toHaveText('Upgrade to Pro')
-    await expect(page.getByTestId('projects-upgrade')).toHaveAttribute('href', '/upgrade')
+    await expect(page.getByTestId('projects-upgrade')).toHaveAttribute('href', '/upgrade?for=project')
 
     // The exam's rules sit behind one row, in a popup.
     await page.getByTestId('programme-row').click()
@@ -66,7 +66,7 @@ test.describe('pcpa project, without Pro', () => {
     // Nothing of an attempt: no deadline, and no files to open.
     await expect(page.getByText(/Submissions close|no deadline/)).toHaveCount(0)
     await expect(page.getByTestId('brief-upgrade')).toHaveText('Upgrade to start')
-    await expect(page.getByTestId('brief-upgrade')).toHaveAttribute('href', '/upgrade')
+    await expect(page.getByTestId('brief-upgrade')).toHaveAttribute('href', '/upgrade?for=project')
   })
 
   test('sends an attempt link back to the briefs, in Apply', async ({ page }) => {

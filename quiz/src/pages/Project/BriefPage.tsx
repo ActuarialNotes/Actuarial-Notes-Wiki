@@ -14,6 +14,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
 import { useSubscription } from '@/hooks/useSubscription'
 import { visibleTo } from '@/lib/pcpaAttempt'
+import { upgradePath } from '@/lib/upgradeBenefits'
 
 /**
  * A brief on its own (`/project/brief/<case id>`): the business problem, the
@@ -64,7 +65,7 @@ export default function BriefPage() {
             Start this project
           </button>
         ) : (
-          <Link to="/upgrade" className={MAIN} data-testid="brief-upgrade">
+          <Link to={upgradePath('project')} className={MAIN} data-testid="brief-upgrade">
             Upgrade to start
           </Link>
         )}

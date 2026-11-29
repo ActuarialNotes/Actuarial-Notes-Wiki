@@ -21,6 +21,7 @@ import {
 import { emitPlanLocked } from '@/lib/planForming'
 import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { upgradePath } from '@/lib/upgradeBenefits'
 
 const HEADLINE_PRESETS = ['1d', '1w', '2w'] as const
 
@@ -398,7 +399,7 @@ export function StudyPlanConfigModal({ config, examDate, examLabel, examId, init
                   <Lock className="h-3.5 w-3.5 shrink-0 mt-0.5 text-primary/60" />
                   <span>
                     Choosing a study strategy is a{' '}
-                    <Link to="/upgrade" className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"><ProBadge /></Link>{' '}
+                    <Link to={upgradePath('strategy')} className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"><ProBadge /></Link>{' '}
                     feature.
                   </span>
                 </div>

@@ -5,6 +5,7 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { SpreadsheetArt } from '@/components/ProBenefitArt'
 import type { SpreadsheetProfile } from '@/data/examSpreadsheets'
 import { cn } from '@/lib/utils'
+import { upgradePath } from '@/lib/upgradeBenefits'
 
 /**
  * **Open in spreadsheet** for a reader without Pro (docs/question-spreadsheet.md):
@@ -30,7 +31,7 @@ export default function SpreadsheetProPopup({ profile, onClose }: {
       </p>
       <div className="flex flex-col gap-2.5">
         <Link
-          to="/upgrade"
+          to={upgradePath('spreadsheet')}
           onClick={onClose}
           className={cn(buttonVariants({ size: 'main' }), 'w-full')}
           data-testid="spreadsheet-pro-upgrade"

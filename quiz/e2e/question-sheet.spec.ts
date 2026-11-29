@@ -122,7 +122,7 @@ test.describe('question spreadsheet', () => {
     await expect(popup).toBeVisible()
     await expect(page).toHaveURL(/\/quiz\?/)
     await popup.getByRole('link', { name: 'Upgrade to Pro' }).click()
-    await expect(page).toHaveURL(/\/upgrade$/)
+    await expect(page).toHaveURL(/\/upgrade\?for=spreadsheet$/)
   })
 
   test('opens Excel for an SOA exam sat with it', async ({ page }) => {

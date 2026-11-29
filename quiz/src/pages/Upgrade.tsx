@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { backLabel, useBack } from '@/hooks/useBack'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, Loader2 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -12,6 +12,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { AnalyticsArt, DebriefArt, PodcastArt, ProjectArt, SpreadsheetArt, StrategyArt, StudyPlanArt } from '@/components/ProBenefitArt'
 import { trackUpgradeClicked } from '@/lib/analytics'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
+import { orderBenefits, type UpgradeBenefit } from '@/lib/upgradeBenefits'
 import { cn } from '@/lib/utils'
 
 // The screen is drawn in the redesign's system (docs/style-guide.md §13): the
@@ -19,60 +20,56 @@ import { cn } from '@/lib/utils'
 // fixed to the foot. It is a sheet over You, so it opens on a back arrow and
 // has no place bar (lib/places.ts).
 
-// What Pro unlocks — each one a thing the app actually gates on `isPro`
-// today, told as what it does for the reader. Keep this list honest: a
-// benefit belongs here only once a surface checks for it (natural-voice
-// Listen and Cowork are off it until they ship), and a reader's own mastery
-// levels are free, so they are not on it (docs/pro-proposal.md §3). The daily
-// session is free too (docs/redesign-spec.md, R1), and so is starting it: what
-// Pro sells of it is the plan that chooses what it learns and reviews, paced to
-// the exam date. The copy follows the app-copy skill (.claude/skills/app-copy/).
-const HEADLINE_BENEFITS = [
-  'A study plan paced to your exam date',
-  'Study in syllabus order, or the heaviest topics first',
-  'Each day’s list in your inbox, at the time you choose',
-  'Listen to each day’s plan as a short episode',
-  'Analytics on your accuracy, your pace and the marks you’re losing',
-  'Work past-paper questions in the exam’s own spreadsheet',
-  'An estimated grade at the end of a CAS Practice Exam',
-  'Rehearse the PCPA project from start to finish',
-]
-
-// Every card is the same shape: a picture of the surface, a title, a line or two.
-const BENEFITS: { title: string; body: string; Art: () => React.JSX.Element }[] = [
+// What Pro unlocks: each one a thing the app actually gates on `isPro` today,
+// told as what it does for the reader. Keep this list honest: a benefit belongs
+// here only once a surface checks for it, and a free feature never appears
+// (levels and the daily session are free: docs/pro-proposal.md §3,
+// docs/redesign-spec.md R1). The list beside the price is these cards' titles,
+// so each feature has one name on the page and its facts are said once, on its
+// card. The benefit the reader came from is drawn first (`?for=`,
+// lib/upgradeBenefits.ts). The copy follows the app-copy skill
+// (.claude/skills/app-copy/, "Selling Pro").
+const BENEFITS: { id: UpgradeBenefit; title: string; body: string; Art: () => React.JSX.Element }[] = [
   {
-    title: 'Pace Your Plan to Your Exam Date',
-    body: 'Set your exam date and the plan works back from it, choosing what each day’s session learns and reviews. Fall behind or start forgetting something, and the plan changes to match. Turn on the daily email and each day’s list is in your inbox before you open the app.',
+    id: 'plan',
+    title: 'Know What to Study Each Day',
+    body: 'Set your exam date and the plan works back from it, choosing what each day’s session learns and reviews. It is rebuilt every morning from where you are, so a missed day moves into the days left.',
     Art: StudyPlanArt,
   },
   {
-    title: 'Choose a Study Strategy',
-    body: 'Work through the syllabus from the first reading, or start with the topics worth the most marks. You can change your mind later in your plan settings.',
+    id: 'strategy',
+    title: 'Study the Heaviest Topics First',
+    body: 'Work through the syllabus in order, or start with the topics worth the most marks. Switch whenever you like and the plan is rebuilt to match.',
     Art: StrategyArt,
   },
   {
-    title: 'Listen to Today’s Plan',
-    body: 'Each day’s concepts read aloud as one short episode: the definition, the key formulas and the trap to watch for. Play it from Today, or from the Listen button in the daily email, and keep going with your phone locked.',
+    id: 'listen',
+    title: 'Listen to Your Study Plan as a Podcast',
+    body: 'Hear the day’s concepts read aloud as one short episode, with your phone in your pocket. Each one gets its definition, its key formulas and the trap to watch for.',
     Art: PodcastArt,
   },
   {
-    title: 'Read Your Analytics',
-    body: 'See how often you get questions right over the last week, month or three months, and how your time per question compares with the exam’s. The syllabus sections costing you the most marks are listed with what each one cost.',
+    id: 'analytics',
+    title: 'Analyze Where You’re Losing Marks',
+    body: 'See how often you’re right over 7, 30 or 90 days, and your time per question against the exam’s pace. Each syllabus section is listed with the marks it cost you, and on Exams 5 to 9, the points your written answers kept.',
     Art: AnalyticsArt,
   },
   {
-    title: 'Open Questions in a Spreadsheet',
-    body: 'A question from a CAS exam at Pearson VUE, or from ALTAM or ASTAM, opens beside a spreadsheet that already holds its tables. On a CAS question, formulas are checked against Pearson VUE’s own function list.',
+    id: 'spreadsheet',
+    title: 'Practice in the Pearson VUE Spreadsheet or Excel',
+    body: 'A question opens beside the spreadsheet its exam is sat with, its tables already in: Pearson VUE’s on the CAS exams, Excel on ALTAM and ASTAM. On a CAS question, your formulas are checked against Pearson VUE’s own list of functions.',
     Art: SpreadsheetArt,
   },
   {
-    title: 'See Your Estimated Grade',
-    body: 'At the end of a CAS Practice Exam, see an estimate of your grade on the CAS’s 0 to 10 scale, against the pass marks the CAS published up to 2019. Each syllabus section shows the points you lost and the time you spent on it.',
+    id: 'grade',
+    title: 'See Your Grade on the CAS’s 0 to 10 Scale',
+    body: 'Finish a CAS Practice Exam and see where your score falls on the CAS’s 0 to 10 scale, against the pass marks published by the CAS. Each syllabus section shows the points you lost and the time you spent.',
     Art: DebriefArt,
   },
   {
+    id: 'project',
     title: 'Rehearse the PCPA Project',
-    body: 'Pick a case, get a data set and build your model in R or Python in the browser. Write the report under the real 1,250-word limit, then see how your model does on data it hasn\'t seen.',
+    body: 'Pick a case, get a data set and build your model in R or Python in the browser. Write the report under the real 1,250-word limit, then see how your model does on data it hasn’t seen.',
     Art: ProjectArt,
   },
 ]
@@ -98,6 +95,8 @@ export default function Upgrade() {
   const back = useBack({ to: '/you', label: 'You' })
   const { user } = useAuth()
   const { isPro, loading: subLoading } = useSubscription()
+  const [params] = useSearchParams()
+  const benefits = orderBenefits(BENEFITS, params.get('for'))
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [betaCode, setBetaCode] = useState('')
@@ -194,11 +193,11 @@ export default function Upgrade() {
         <div className="flex flex-1 flex-col gap-9 px-5 pb-8 pt-5">
           <div className="flex flex-col gap-3">
             <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-balance">
-              Know you’re ready before you sit.
+              Pace your study to your exam date.
             </h1>
             <p className="text-[17px] leading-normal">
-              A daily session sized to the time you have is free. Pro paces it to your
-              exam date, and changes the plan when you fall behind or start to forget.
+              Pro plans your daily study session from the number of days remaining
+              until your exam date.
             </p>
           </div>
 
@@ -208,10 +207,10 @@ export default function Upgrade() {
               <span className="text-[20px] font-medium">a month</span>
             </div>
             <ul className="flex flex-col gap-3 text-[15px] leading-snug">
-              {HEADLINE_BENEFITS.map(b => (
-                <li key={b} className="flex items-start gap-3">
+              {benefits.map(({ id, title }) => (
+                <li key={id} className="flex items-start gap-3">
                   <CheckMark className="mt-px h-[18px] w-[18px] text-foreground" />
-                  <span>{b}</span>
+                  <span>{title}</span>
                 </li>
               ))}
             </ul>
@@ -225,8 +224,8 @@ export default function Upgrade() {
           <section className="flex flex-col gap-3" aria-labelledby="upgrade-what">
             <h2 id="upgrade-what" className="text-[22px] font-bold">What you get</h2>
             <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">
-              {BENEFITS.map(({ title, body, Art }) => (
-                <OutlineCard key={title} className="flex min-w-0 flex-col gap-4 p-4">
+              {benefits.map(({ id, title, body, Art }) => (
+                <OutlineCard key={id} className="flex min-w-0 flex-col gap-4 p-4">
                   <Art />
                   <div className="flex flex-col gap-1.5 px-1 pb-1">
                     <h3 className="text-[17px] font-bold">{title}</h3>

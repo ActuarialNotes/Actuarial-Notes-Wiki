@@ -21,6 +21,7 @@ import { attemptPhase, attemptRoute, timeLeft, visibleTo, type ProjectAttempt } 
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
 import { wikiRoute } from '@/lib/wikiRoutes'
+import { upgradePath } from '@/lib/upgradeBenefits'
 
 /**
  * The **Projects** page (`docs/pcpa-project.md`, `docs/redesign-spec.md` §7c),
@@ -190,7 +191,7 @@ function BriefsCatalogue() {
         {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
       </div>
       <Foot>
-        <Link to="/upgrade" className={MAIN} data-testid="projects-upgrade">Upgrade to Pro</Link>
+        <Link to={upgradePath('project')} className={MAIN} data-testid="projects-upgrade">Upgrade to Pro</Link>
       </Foot>
     </div>
   )

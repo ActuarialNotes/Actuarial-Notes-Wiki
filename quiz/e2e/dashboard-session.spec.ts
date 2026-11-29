@@ -145,7 +145,7 @@ test('a free account gets the same session, with one row to Upgrade', async ({ p
   const card = page.getByRole('region', { name: "Today's session" })
   await expect(card.locator('[data-step="fix"]')).toBeVisible()
   await expect(card.locator('[data-step="learn"]')).toBeVisible()
-  await expect(page.getByRole('link', { name: /Pace my plan to Jan 14/ })).toHaveAttribute('href', '/upgrade')
+  await expect(page.getByRole('link', { name: /Pace my plan to Jan 14/ })).toHaveAttribute('href', '/upgrade?for=plan')
   // No plan behind it: the syllabus bar has no tick.
   await expect(page.getByTestId('today-syllabus')).toHaveAccessibleName(/^Syllabus: [^,]+$/)
   await start.click()

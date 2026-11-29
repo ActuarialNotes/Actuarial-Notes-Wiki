@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bd4470d5974967f026fb4b084ccf438fbd33907bc63ff8b6c820f7fff9bacadf
+  content_hash: sha256:09c50e3fda165d40907b659cdabb3eff66878dea71afcd551a316a36556fb28d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -15,11 +15,8 @@ verification:
 
 Decision-making is studied in two ways:
 
-| | Normative | Descriptive |
-| :--- | :--- | :--- |
-| Question | How should people decide? | How do people actually decide? |
-| Field | Economics and statistics | Behavioural economics |
-| Assumes | The decision maker is perfectly rational | The decision maker is influenced by social, cognitive and emotional factors |
+1. **Normative.** How people should decide. This is the study of economics and statistics, which assume the decision maker is perfectly rational.
+2. **Descriptive.** How people actually decide. This is the study of behavioural economics, which explains decisions by social, cognitive and emotional factors.
 
 [[Decision Analysis]] is the normative method. It makes the alternatives, probabilities and payoffs explicit and chooses the best expected value.
 
@@ -32,11 +29,8 @@ Decision-making is studied in two ways:
 
 The dual process model divides thinking into two systems:
 
-| | System 1 | System 2 |
-| :--- | :--- | :--- |
-| Mode | Automatic, fast, intuitive | Conscious, slow, deliberate |
-| Influenced by | Context, past experience and biology | Reason, focused on a demanding task |
-| Examples | A routine conversation, answering $2 + 2$ | A complicated maths problem, filling out a tax form |
+1. **System 1** is automatic, fast and intuitive. It is heavily influenced by context, past experience and biology. A routine conversation and answering $2 + 2$ are System 1.
+2. **System 2** is conscious, slow and deliberate. Reason dominates, focused on a demanding task. A complicated maths problem and filling out a tax form are System 2.
 
 Neither system is always right. System 1 can be practical and logical in a familiar domain, and System 2 can still reach a poor result. The difficulty is that System 2 often fails to correct System 1, because the decision maker is unaware of how System 1 influenced the decision.
 

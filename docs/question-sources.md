@@ -196,7 +196,23 @@ uses 72-47 and 233 for the exhibit's 57 and 223 (Samples 1 and 2 close at 104.99
 disagree on the sign of the differences. Open for the fact check, with the earlier papers'
 warnings as precedent: Q17's RBC (before Rcat and the operational risk charge), Q21's income tax
 (35% rate, AMT and the dividends-received deduction, all changed by the 2017 tax act) and Q14's
-Schedule F (before the 2019 revisions). Next: Fall 2016.
+Schedule F (before the 2019 revisions).
+
+**Fall 2016 and Spring 2016, 29 Nov.** Fall 2016: 26 questions, 73.5 points; Spring 2016: 27
+questions, 81.25 points (both the cover's), `cas6u-2016f-q1`–`q26` and `cas6u-2016s-q1`–`q27`,
+unverified, every prompt and exhibit transcribed from the page images. None is off the syllabus.
+The extractor lost two sets of samples, both restored from the report: Fall 2016 Q24 (its whole
+answer, filed as a phantom part e) and Q18b (filed under part a). Also from the pages: Fall 2016
+Q7's report filed under part b, Q12's six samples (the report refers to them by number, so they
+keep their labels), Q11's triangle and Spring 2016 Q26's Contract #1 table. Spring 2016 Q18's
+report blacks out columns (5) to (7) for AY 2001–2009 while its text layer still carries the
+figures; the cells are blank, as printed. Slips kept for the fact check: Fall 2016 Q13a Sample 1
+concludes "Reinsurer B" in Reinsurer A's working; Q18 Sample 2's 75 × (0.09 − 0.03) = 4.6 and
+its whole-year discounting against Sample 1's half-years; Spring 2016 Q14's report and sample
+disagree on the disputed amount (90K against 50,000); Q24a's held reserves (5% = 20, 10% = 25,
+15% = 60); the Booklet's Q12 Part 3I prints "000" in its Prior row. Same stale premises as Fall
+2017 (RBC, the 2017 tax act, Schedule F) in Fall 2016 Q16–Q17 and Q19, Spring 2016 Q14 and Q18.
+Next: Fall 2015 and Spring 2015.
 
 **Question info** now prints a question's own paper's total from `data/casPassMarks.json`
 (`paperTotalPoints` in `lib/questionSource.ts`), and nothing for a paper the CAS's tables don't

@@ -646,7 +646,7 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   `cas6u-2018f-q1`–`q26`) and Spring 2018 (27 questions, `cas6u-2018s-q1`–`q27`, unverified).
   Fall 2019 and Fall 2018 are fact checked (47 verified; the rest resolved and stale until
   re-read). Fall 2017 is converted (28 questions, `cas6u-2017f-q1`–`q28`, Q2 `off_syllabus`,
-  unverified); Fall 2016 is next.
+  unverified), and Fall 2016 (26) and Spring 2016 (27), unverified; Fall 2015 and Spring 2015 are next.
 - **Vault-written banks** — every beta exam with a bank now passes G6. Left: a whole bank for
   PCPA (Phase 2) and 6U (Phase 4), and later the SOA development exams, all through the `question-writer` skill, each question checked
   by a different agent from its writer.

@@ -13,7 +13,7 @@ import {
 } from '@/lib/navScrub'
 
 /**
- * The thin green bar that sits directly above a Previous / Next footer, showing
+ * The thin black bar (white in dark mode) that sits directly above a Previous / Next footer, showing
  * how far through the sequence the current item is. Used by every surface that
  * has that footer shape (concept popup, flashcard study view, concept detail
  * modal, math-focus overlay, mistakes review, the exam-PDF reader) so the
@@ -53,9 +53,8 @@ export interface NavProgressBarProps {
    */
   trackClassName?: string
   /**
-   * Extra classes for the filled part, for a bar that isn't the green one. Give
-   * the `dark:` variant as well when overriding the colour — the default sets
-   * one, and a bare `bg-*` doesn't displace it.
+   * Extra classes for the filled part, for a bar that isn't the default
+   * black (white in dark mode) one.
    */
   fillClassName?: string
   /**
@@ -97,7 +96,7 @@ function Fill({ percentage, fillClassName }: { percentage: number; fillClassName
   return (
     <div
       className={cn(
-        'h-full bg-green-500 dark:bg-green-400 transition-[width] duration-300 ease-paper',
+        'h-full bg-foreground transition-[width] duration-300 ease-paper',
         fillClassName,
       )}
       style={{ width: `${percentage}%` }}
@@ -365,7 +364,7 @@ export function NavProgressBar({
       <span
         aria-hidden
         className={cn(
-          'pointer-events-none absolute h-3 w-3 -translate-x-1/2 rounded-full bg-green-500 shadow-sm ring-2 ring-background dark:bg-green-400',
+          'pointer-events-none absolute h-3 w-3 -translate-x-1/2 rounded-full bg-foreground shadow-sm ring-2 ring-background',
           'transition-transform duration-150 ease-paper',
           scrubbing
             ? 'scale-110'

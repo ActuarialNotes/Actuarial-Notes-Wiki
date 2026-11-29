@@ -1,8 +1,9 @@
 // A learning objective on the exam page (docs/redesign-spec.md §7.1): a card
 // with its name, the reader's percentage and its share of the exam. Folded, it
-// shows its concepts as level squares; opened, the syllabus's own sentences,
-// each with the concepts it names as pills, ending in the page's one filled
-// button, Practice.
+// shows its concepts as level squares; opened, the squares stay (each one now
+// opens its concept, the one the reader is showing ringed), then the
+// syllabus's own sentences, each with the concepts it names as pills, ending in
+// the page's one filled button, Practice.
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { ChevronDown, ChevronUp } from 'lucide-react'
@@ -14,7 +15,7 @@ import { MarkdownText } from '@/components/MarkdownText'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import type { ExamObjective, ObjectiveLine, ObjectivePill } from '@/lib/examPage'
 import type { MasteryState } from '@/lib/mastery'
-import { levelSquareLabel } from '@/lib/levelSquare'
+import { levelSquareLabel, levelSquaresSummary } from '@/lib/levelSquare'
 import type { SyllabusObjective } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -64,7 +65,7 @@ function ConceptPill({
   }
   return (
     <Link
-      to={pill.ref.kind === 'concept' ? `${wikiRoute(pill.ref)}?from=${encodeURIComponent(from)}` : wikiRoute(pill.ref)}
+      to={conceptHref(pill, from)}
       onClick={e => onOpen(pill, e)}
       aria-label={`${pill.name}, ${levelSquareLabel(look.state, look.today)}`}
       data-pill={pill.name}
@@ -77,6 +78,76 @@ function ConceptPill({
     >
       {body}
     </Link>
+  )
+}
+
+function conceptHref(pill: ObjectivePill, from: string): string {
+  return pill.ref.kind === 'concept' ? `${wikiRoute(pill.ref)}?from=${encodeURIComponent(from)}` : wikiRoute(pill.ref)
+}
+
+/**
+ * The open card's squares: the same row the folded card shows, each square a
+ * way to its concept, the one in the reader ringed so the row follows the walk.
+ * A shortcut for the pointer: the pills below are the same links, so the row
+ * is read out as one summary and kept out of the tab order.
+ */
+function OpenSquares({
+  objective,
+  figures,
+  pillState,
+  from,
+  onOpen,
+}: {
+  objective: ExamObjective
+  figures: SyllabusObjective
+  pillState: (name: string) => PillState
+  from: string
+  onOpen: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void
+}) {
+  const pills = new Map(objective.concepts.map(p => [p.name.toLowerCase(), p]))
+  return (
+    <div
+      role="img"
+      aria-label={levelSquaresSummary(figures.states, figures.today.size)}
+      className="-mx-0.5 mt-3 flex flex-wrap"
+    >
+      {figures.names.map((name, i) => {
+        const state = figures.states[i]!
+        const today = figures.today.has(i)
+        const pill = pills.get(name.toLowerCase())
+        const look = pill ? pillState(pill.name) : null
+        const square = (
+          <LevelSquare
+            state={state}
+            size="sm"
+            today={today}
+            decorative
+            className={cn(
+              'transition-transform',
+              look?.active && 'scale-125 ring-2 ring-foreground ring-offset-1 ring-offset-background',
+            )}
+          />
+        )
+        if (!pill || !look || look.missing) {
+          return <span key={i} className="flex p-0.5">{square}</span>
+        }
+        return (
+          <Link
+            key={i}
+            to={conceptHref(pill, from)}
+            onClick={e => onOpen(pill, e)}
+            title={pill.name}
+            tabIndex={-1}
+            aria-hidden="true"
+            data-active={look.active || undefined}
+            data-square={pill.name}
+            className="flex rounded-[4px] p-0.5 transition-transform hover:scale-125"
+          >
+            {square}
+          </Link>
+        )
+      })}
+    </div>
   )
 }
 
@@ -163,8 +234,17 @@ export function ObjectiveCard({
         {!open && figures && figures.states.length > 0 && (
           <LevelSquares states={figures.states} today={figures.today} size="sm" className="gap-1" />
         )}
-        {objective.weight && <span className="text-sm">{objective.weight} of the exam</span>}
+        {!open && objective.weight && <span className="text-sm">{objective.weight} of the exam</span>}
       </button>
+      {/* Opened, the squares stay, outside the toggle so each can be pressed. */}
+      {open && figures && figures.states.length > 0 && (
+        <OpenSquares objective={objective} figures={figures} pillState={pillState} from={from} onOpen={onOpenPill} />
+      )}
+      {open && objective.weight && (
+        <button type="button" onClick={onToggle} tabIndex={-1} className="mt-3 self-start text-left text-sm">
+          {objective.weight} of the exam
+        </button>
+      )}
 
       {mounted && (
         <div className="reveal min-w-0" data-leaving={leaving || undefined} {...(leaving ? { inert: '' } : {})}>

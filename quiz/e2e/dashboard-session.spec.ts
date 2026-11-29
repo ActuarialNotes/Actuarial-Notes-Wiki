@@ -43,8 +43,8 @@ test('Today fits one phone screen down to Start, and Start runs the session as o
   await expect(page.getByRole('group', { name: /^This week: \d+ days? studied, today not yet$/ })).toBeVisible()
   await expect(page.getByText('68', { exact: true })).toBeVisible()
 
-  // 25 minutes of Exam P at 6:00 a question is four questions: the oldest
-  // miss, then the plan's concepts. More misses wait than fit.
+  // 25 minutes of Exam P at 6:00 a question is four questions: a miss, then
+  // the plan's concepts. More misses wait than fit.
   await expect(card.getByRole('button', { name: 'Session length, 25 minutes. Change' })).toBeVisible()
   await expect(card.locator('[data-step="fix"]')).toContainText(/Fix mistakes\s*[1-3]\s*of 5/)
   const counts = await card.locator('[data-step]').evaluateAll(els => els.map(e => Number(e.querySelector('.font-bold')?.textContent)))
@@ -56,7 +56,9 @@ test('Today fits one phone screen down to Start, and Start runs the session as o
   await start.click()
   await expect(page).toHaveURL(/\/quiz\?selection=stored/, { timeout: 30_000 })
   const ids = await page.evaluate(() => JSON.parse(sessionStorage.getItem('actuarial_selected_ids') ?? '[]') as string[])
-  expect(ids[0]).toBe('p-008')
+  // Analytics' Biggest win (the concept two of the misses share) goes first in
+  // Fix mistakes, ahead of the oldest miss, p-008.
+  expect(ids[0]).toBe('p-012')
   expect(ids.length).toBeGreaterThan(1)
   expect(ids.length).toBeLessThanOrEqual(4)
 

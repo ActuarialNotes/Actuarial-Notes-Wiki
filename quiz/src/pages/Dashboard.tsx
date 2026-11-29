@@ -32,6 +32,8 @@ import { useExamProgress } from '@/contexts/examProgress'
 import { LOCALIZED_EXAMS } from '@/data/examSittings'
 import { EXAM_ID_TO_TRACK_NAME } from '@/data/tracks'
 import { useAccuracyTrend } from '@/hooks/useAccuracyTrend'
+import { winConcept } from '@/lib/analyticsInsights'
+import { ANALYTICS_SPAN_KEY, spanFromStored } from '@/lib/todayAnalytics'
 import { useWrittenGrades } from '@/hooks/useWrittenGrades'
 import { hasWrittenFeedback } from '@/lib/writtenGrades'
 import { useAllQuestions } from '@/hooks/useAllQuestions'
@@ -219,6 +221,17 @@ export default function Dashboard() {
   )
   const todayAnsweredIds = useTodayAnsweredQuestions()
 
+  // Analytics (Pro): no one else's answers are read for it. Its Biggest win
+  // goes first in the session's Fix mistakes, over the span last chosen there.
+  const { trends, rows: answerRows, loading: answersLoading } = useAccuracyTrend(isPro ? examLabel : null, allQuestions)
+  const focusConcept = useMemo(() => {
+    if (!answerRows || !activeSyllabus || !examLabel) return null
+    let stored: string | null = null
+    try { stored = localStorage.getItem(ANALYTICS_SPAN_KEY) } catch { /* ignore */ }
+    const bank = allQuestions.filter(q => q.exam === examLabel)
+    return winConcept(answerRows, bank, activeSyllabus, todayISO(), spanFromStored(stored))
+  }, [answerRows, activeSyllabus, examLabel, allQuestions])
+
   const session = useTodaySession({
     userId: user?.id ?? null,
     accountMinutes: user?.user_metadata?.session_minutes,
@@ -230,7 +243,8 @@ export default function Dashboard() {
     planDone,
     questions: allQuestions,
     todayAnsweredIds,
-    loading: masteryLoading || questionsLoading || subscriptionLoading || (isPro && planLoading),
+    loading: masteryLoading || questionsLoading || subscriptionLoading || (isPro && (planLoading || answersLoading)),
+    focusConcept,
   })
 
   // A link that asks the Dashboard for an exam's plan ("Today's Study Plan" on
@@ -311,8 +325,7 @@ export default function Dashboard() {
   const shortDate = examDay ? examDay.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null
   const examDateStep: 1 | 2 = activeKey && (LOCALIZED_EXAMS[activeKey]?.length ?? 0) > 0 ? 2 : 1
 
-  // ── Analytics (Pro): no one else's answers are read for it ────────────────
-  const { trends, rows: answerRows } = useAccuracyTrend(isPro ? examLabel : null, allQuestions)
+  // ── Analytics (Pro): read above, with the session ─────────────────────────
   const accuracyPct = trends ? accuracyPercent(trends[TILE_SPAN].total) : null
   // Written answers (Pro, the CAS's written papers): read once Analytics is open.
   const writtenRows = useWrittenGrades(
@@ -564,7 +577,9 @@ export default function Dashboard() {
           examKey={activeKey}
           syllabus={activeSyllabus}
           questions={allQuestions}
+          examRecords={examRecords}
           writtenRows={writtenRows}
+          onConcept={openSyllabusConcept}
           onClose={() => setOverlay(null)}
         />
       </Suspense>

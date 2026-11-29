@@ -105,7 +105,7 @@ test.describe('question spreadsheet', () => {
     const row = page.getByTestId('more-spreadsheet-pro')
     await expect(row).toContainText('Pro')
     await row.click()
-    await expect(page).toHaveURL(/\/upgrade$/)
+    await expect(page).toHaveURL(/\/upgrade\?for=spreadsheet$/)
   })
 
   test('offers no spreadsheet for an exam sat without one', async ({ page }) => {

@@ -68,6 +68,7 @@ import { useTheme } from '@/hooks/useTheme'
 import { themedFigureSrc } from '@/lib/figureTheme'
 import { useActionBarHeight } from '@/hooks/useActionBarHeight'
 import { cn } from '@/lib/utils'
+import { upgradePath } from '@/lib/upgradeBenefits'
 
 // How the deck is ordered: by exam and syllabus, as the reader dragged it, or shuffled.
 type GroupBy = 'exam' | 'custom' | 'shuffle'
@@ -536,7 +537,7 @@ function TodayStudyPlanSection({
           {!isPro ? (
             <>
               Today&apos;s Study Plan is part of{' '}
-              <Link to="/upgrade" className="text-primary hover:underline">Pro</Link>.
+              <Link to={upgradePath('plan')} className="text-primary hover:underline">Pro</Link>.
             </>
           ) : plan?.config?.targetReadyDate ? (
             'Nothing scheduled for today.'

@@ -42,59 +42,22 @@ em-dash hinges in UI strings to a ceiling. When you remove hinges, lower its
 4. **Use the app's own nouns, from the glossary below.** A reader learns these words
    from the app; copy that swaps in synonyms ("learning journey", "Custom Study
    Plan", "Shop" for the Store) makes them guess whether it is a second thing.
-5. **Ask whether the line applies to this reader.** A line a reader can't act on
+5. **Read how candidates say it.** For anything that explains or sells a feature,
+   look for candidates' own words first: r/actuary through the Arctic Shift archive
+   (`https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=actuary&title=…`,
+   a plain client User-Agent, a few seconds between calls), the reviews quoted in
+   `data/storeReviews.ts`, readers' reports. Use their words where they are true of
+   the app, and never quote a person on screen without their post's link.
+6. **Ask whether the line applies to this reader.** A line a reader can't act on
    (a bonus a signed-out reader can't get, a study plan a free reader can't open) is
    removed for them, not reworded.
 
 ## How it should sound
 
-- **Short, ordinary words.** "Use", not "leverage". "Change", not "adapt".
-  "Help", not "empower".
-- **Concrete over abstract.** A number, a name, a thing on screen. "Under the real
-  1,250-word limit" beats "under realistic exam conditions".
-- **Say it once.** One sentence that states the fact usually does the job. Don't
-  follow it with a second sentence that says the same thing with more feeling, and
-  don't repeat a notice elsewhere on the same screen.
-- **Things don't act like people.** A quiz doesn't "live" in a browser and results
-  don't "come with you". Say what is stored, where, and what the reader can do:
-  "Your results are only saved in this browser."
-- **The reader's things are theirs.** "Your results", not "This quiz".
-- **No code words.** "Reach", "tagged", "cycle", "the engine", `run_tool`, a field
-  key or an environment variable never reaches the screen.
-- **Vary the rhythm.** Mix a short sentence with a longer one. Three sentences of
-  the same length and shape read as generated.
-- **Contractions are fine.** "You're", "it's", "don't".
-- **It's allowed to be modest.** "Your subscription pays for the hours that go
-  into adding exams" is more persuasive than "Fuel the future of actuarial
-  education".
-
-## Tells to cut
-
-These are the patterns that make copy read as model-written. Check every draft
-against the list before showing it. (`docs/writing-style.md` has the same table for
-all reader-facing text.)
-
-| Tell | Example | Instead |
-|---|---|---|
-| Em dashes as the main joint of a sentence | "each day's concepts are waiting — sized to your pace" | A comma, a full stop, or "and" |
-| The "No more X" opener | "No more staring at a syllabus wondering where to start." | Say what happens now |
-| Rule of three, especially with a repeated word | "every level gained, every slip caught, and every question" | Pick the one that matters, or list plainly |
-| Neat closing aphorism | "Either way, every day moves you closer." / "Keep it that way." | Stop after the fact |
-| "Not X, it's Y" / "It's not just X" | "It's not a quiz, it's a coach." | Say what it is |
-| Colon reveal | "The result: confidence." | Plain sentence |
-| Inflated verbs and nouns | unlock, elevate, empower, supercharge, seamless, journey, effortless, game-changer, mastered | The ordinary word, or nothing |
-| Feelings on the reader's behalf | "Feel your progress", "walk in confident" | Show what they'll see; let them feel it |
-| Rhetorical questions | "Ready to pass?", "Find someone else?" | A statement or a button |
-| Exclamation marks and praise | "Code redeemed! Welcome aboard.", "Great work!" | "That worked. You have Pro now." |
-| "Whether you're X or Y" | "Whether you're just starting or nearly done…" | Talk to one reader |
-| A title describing who can have it, not what it is | "A badge only Pro members can buy" | The feature's name: "Associate and Fellowship Badges" |
-| Personification | "This quiz only lives in this browser", "it comes with you", "the boss is using" | What is stored, where, and what to do |
-| A clever word for a plain fact | "Its twin on the lists", "Vintage", "sorted" | "Also allowed", "Syllabus edition", "done" |
-| Packed fragments | "of 40 · retry 60% of 12" | One fact, with its unit visible |
-| A status word on its own | "Beta" | "Beta · Questions and pages are still being added and checked." |
-
-One em dash in a page is not a crime. A page where every second sentence hinges
-on one is.
+The voice, its tone on each kind of screen, the rules and the table of tells are all in
+`docs/writing-style.md`, and nowhere else: read them there. This skill doesn't repeat
+them, so the two can't drift apart. Check every draft against that table before
+showing it.
 
 ## Glossary
 
@@ -139,7 +102,8 @@ One thing, one name. Use these exactly.
 | The exam page's foot rows | **Readings**; the page's own titles (**Exam format**); **What you should know first**; **Fact Check** | Source Material, Prerequisite knowledge, Prerequisites |
 | An objective's weight | "23–30% of the exam", as the syllabus prints it | weight, weighting |
 | Adding an exam from its page | **Add exam** | Track, Start, Enrol |
-| The daily plan | **Today's Study Plan** as a title, tile or button; "today's study plan" mid-sentence | Today's plan, Custom Study Plan, Study Plan |
+| The daily plan | **Today's Study Plan** as a title, tile or button; "today's study plan" mid-sentence. It is Pro's: it chooses what each day's session learns and reviews | Today's plan, Custom Study Plan, Study Plan |
+| Pro's offer on Today | **Pace my plan to Jan 14** (the reader's own exam date) | Unlock your plan, Go Pro |
 | The whole-paper mode | **Practice Exam** (`PRACTICE_EXAM_LABEL`); its button is **Start Practice Exam** | Practice exam, Exam, mock exam |
 | An exam's released sittings | **Past papers** (`examSourceLabel`); **Sample questions** for an exam with none released | Past Papers, By Source, Mix |
 | The quiz tab's page | **Practice** (the third of the four places) | Quiz, Quiz builder, Quiz setup |
@@ -157,8 +121,8 @@ One thing, one name. Use these exactly.
 | Fact Check verdicts | **Fact checked** / **Not fact checked**; a problem is an **issue** | Verified, finding |
 | Exam status | **Not started**, **In progress**, **Passed**; **In Development** ("Syllabus outline only. No practice questions yet."); **Beta** ("Questions and pages are still being added and checked.") | Completed, In Progress, Not Started |
 | Concept levels | **New**, **Level 1**, **Level 2**, **Level 3**, **Forgotten**; "levelled up" | L1, mastered, Decayed, Cleared |
-| The readiness forecast | **Projected readiness** | Predicted |
-| The pop-up behind the readiness ring | **Exam Readiness** | Study Guide |
+| The readiness forecast (older screens only: the heatmap's info panel) | **Projected readiness** | Predicted |
+| The readiness slide of the Dashboard guide (older screens only; redesigned screens say **Syllabus**) | **Exam Readiness** | Study Guide |
 | A credential's requirements | **track** | path |
 | The profile screen | **You** (its rows: **League**, **Settings**, **Store**, **Help**) | Profile, Account, Me |
 | The settings screen | **Settings**, in four groups: **Studying**, **App**, **Account**, **Your data** | Preferences, Options, Privacy (the group is Your data) |
@@ -181,27 +145,40 @@ in-world word's plain meaning beside it the first time it appears on a screen.
 
 ## Shapes
 
-- **Card title:** 2–6 words in Title Case, a verb and the feature's name as the
-  app spells it: "Track Learning Progress", "Choose a Study Strategy",
-  "Rehearse the PCPA Project". No full stop. (Page headings and body text stay
-  in sentence case.)
-- **Card body:** one or two sentences, under ~40 words. Lead with the concrete
-  action; end on the fact, not a flourish.
-- **Subtitle:** one short sentence. The screen below explains the rest.
-- **Button:** a verb and its object ("Get Pro", "Redeem", "Start the review"). No
-  "Click here", and no in-world verb without its plain form.
-- **Tooltip and aria-label:** a noun phrase. No em dash, no list of three, no
-  "click", "hover" or "tap".
-- **Success message:** what happened, in the past tense. No exclamation mark.
-- **Completion screen:** what happened and what it earned. No "!", no praise. (A
-  game moment inside a Quiz Battle, "Steal!", may keep one.)
-- **Error message:** what went wrong and what to do, if there's anything to do.
-  Never show `err.message` raw; map it to a sentence. An edge function's `error:`
-  string is reader copy, and an environment variable's name never goes in it.
-- **Tile or caption:** one fact, with its unit visible. If the screen reader is told
-  the unit, the screen shows it too.
-- **List items next to a price:** parallel enough to scan, but each one a real
-  thing the reader can point to in the app.
+The shapes of a title, a body, a button, a tooltip, an error and the rest are in
+`docs/writing-style.md`. Two more belong to the app:
+
+- **Card title:** the examples to copy are "Choose a Study Strategy", "Read Your
+  Analytics", "Rehearse the PCPA Project": a verb and the feature's name as the glossary
+  spells it.
+- **List items next to a price:** the titles of the cards below, word for word, so a
+  feature has one name on the page and its facts are said once, on its card.
+
+## Selling Pro
+
+The Upgrade page, the Pro rows and tags, and the daily email's Pro lines. The rules above
+still hold; these are added because persuading is a different job from explaining.
+
+1. **Know where the reader came from** (Schwartz's stages of awareness). Nearly everyone
+   on the Upgrade page tapped a Pro tag on one feature, so they know what they want: lead
+   with it. A link to Upgrade from a feature says which (`upgradePath('analytics')`,
+   `lib/upgradeBenefits.ts`), and that benefit is drawn first. A new Pro feature gets an
+   id there and its link passes it.
+2. **The headline is the offer, said specifically** (Ogilvy). It names what Pro does
+   ("Pace your study to your exam date"), never how the reader will feel ("Know you're
+   ready") and never "Upgrade" or "Pricing" alone.
+3. **Say once what is free**, in one sentence near the top, so the reader can tell the
+   free thing from the paid one. Never list a free feature as a benefit.
+4. **A benefit is a fact the reader could check in the app**: a figure (7, 30 or 90 days;
+   1,250 words; 0 to 10), a name, a thing on screen. If the sentence would be true of any
+   study app, it isn't one.
+5. **The price and its terms are stated plainly** beside the button: what it costs, how
+   it's paid for, how to cancel. No discount language, no countdowns, no trial that
+   doesn't exist.
+6. **Short by the price, detail below.** The list beside the price is the cards' titles;
+   each card says what the feature does in its own two sentences.
+7. **Gratitude once, to someone who has paid.** "You're on Pro. Thank you." Never an
+   appeal to support the maker.
 
 ## Workflow when the maintainer is reviewing
 
@@ -219,7 +196,27 @@ in-world word's plain meaning beside it the first time it appears on a screen.
 ## Decisions log
 
 Each entry: the date, the screen, what the maintainer said, and the rule it
-implies. Newest first.
+implies. Newest first. An entry not yet reviewed by the maintainer says so; it
+stands until they decide.
+
+By screen: **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
+**Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
+**Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
+
+- 2026-11-29 · Upgrade page, and the rules themselves · *Not yet reviewed.* Rewritten
+  from published guidance (`docs/writing-style.md`, Sources) and candidates' own words on
+  r/actuary ("a daily plan counting down to the exam"; when they fell behind, a plan that
+  "rebuilt the remaining days"; practice-exam scores posted with "what … the pass mark"
+  might be). Headline "Pace your study to your exam date." replaced "Know you're ready
+  before you sit." ("ready" was retired on 2026-11-23, and it was a feeling on the
+  reader's behalf). The eight bullets beside the price, which restated the cards in other
+  words, are now the cards' titles. The benefit the reader came from is drawn first
+  (`?for=`). The spreadsheet card says "the CAS exams sat at Pearson VUE" (the SOA's are
+  sat there too but have no spreadsheet), the Analytics card names the written-answer
+  feedback on Exams 5 to 9, and the plan card says the plan is rebuilt every morning.
+  The tells table and shapes were taken out of this skill; `docs/writing-style.md` is
+  their one home. → See "Selling Pro".
 
 - 2026-11-23 · Redesign, You (`docs/redesign-spec.md` §7b, R3, R20) · Settings is one grouped
   screen with every value on its row and no quiz settings; Delete account is plain red text.

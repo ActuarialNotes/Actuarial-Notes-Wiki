@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Bookmark, BookmarkCheck, ChevronLeft, Info, Keyboard, Sheet, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { cn } from '@/lib/utils'
+import { upgradePath } from '@/lib/upgradeBenefits'
 
 // "More" on the question screen (docs/redesign-spec.md §5.1): everything that
 // used to be an icon above the question. Flag, question info (with its Fact
@@ -83,7 +84,7 @@ export function SessionMoreMenu({
             label="Open in spreadsheet"
             value={<span className="rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-[13px] font-bold">Pro</span>}
             data-testid="more-spreadsheet-pro"
-            onClick={then(() => navigate('/upgrade'))}
+            onClick={then(() => navigate(upgradePath('spreadsheet')))}
           />
         )}
         {spreadsheet && !('locked' in spreadsheet) && (

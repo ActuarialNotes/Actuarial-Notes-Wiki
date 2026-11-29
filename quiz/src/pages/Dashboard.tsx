@@ -68,6 +68,7 @@ import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
+import { upgradePath } from '@/lib/upgradeBenefits'
 
 // Lazy: none of these is on Today's first paint.
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
@@ -144,7 +145,7 @@ export default function Dashboard() {
     setAnalyticsAsked(false)
     if (!user) return
     if (isPro) setOverlay('analytics')
-    else navigate('/upgrade', { replace: true })
+    else navigate(upgradePath('analytics'), { replace: true })
   }, [analyticsAsked, authLoading, subscriptionLoading, user, isPro, navigate])
 
   // A level-up re-reads mastery, so the session and the syllabus move at once.
@@ -415,7 +416,7 @@ export default function Dashboard() {
   )
 
   const analyticsTile = !isPro ? (
-    <AnalyticsLockedTile to="/upgrade" />
+    <AnalyticsLockedTile to={upgradePath('analytics')} />
   ) : (
     <AnalyticsTile
       onOpen={() => setOverlay('analytics')}
@@ -486,7 +487,7 @@ export default function Dashboard() {
                   />
                 </div>
                 {!isPro && !subscriptionLoading && (
-                  <PaceMyPlanRow to="/upgrade" dateLabel={shortDate} />
+                  <PaceMyPlanRow to={upgradePath('plan')} dateLabel={shortDate} />
                 )}
                 <div className="border-t border-border pt-7">
                   {isPro && trends && answerRows && accuracyPct !== null && examLabel ? (
@@ -526,7 +527,7 @@ export default function Dashboard() {
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} className={cn('-mx-0.5 pt-4', dim)} />
               <div className="pt-4">{sessionCard}{podcast}</div>
               {!isPro && !subscriptionLoading && (
-                <PaceMyPlanRow to="/upgrade" dateLabel={shortDate} className={cn('mt-2.5', dim)} />
+                <PaceMyPlanRow to={upgradePath('plan')} dateLabel={shortDate} className={cn('mt-2.5', dim)} />
               )}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} />

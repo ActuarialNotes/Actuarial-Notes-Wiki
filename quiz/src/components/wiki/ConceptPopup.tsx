@@ -24,6 +24,7 @@ import { PracticeButton } from '@/components/learn/PracticeButton'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { conceptPracticeUrl } from '@/lib/practiceLaunch'
 import { usePracticeOverlay } from '@/stores/practiceOverlay'
+import { upgradePath } from '@/lib/upgradeBenefits'
 
 /** Previous and Next in the reader's foot: 52px circles, outlined. */
 const FOOT_ARROW =
@@ -386,7 +387,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                       }
                     </p>
                     <Link
-                      to={user ? '/upgrade' : '/auth'}
+                      to={user ? upgradePath('plan') : '/auth'}
                       onClick={() => setShowProInfo(false)}
                       className="text-xs text-primary hover:underline"
                     >

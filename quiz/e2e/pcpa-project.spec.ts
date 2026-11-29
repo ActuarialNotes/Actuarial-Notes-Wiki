@@ -57,7 +57,7 @@ test.describe('pcpa project, without Pro', () => {
     // Nothing of an attempt: no deadline, and no files to open.
     await expect(page.getByText(/Submissions close|no deadline/)).toHaveCount(0)
     await expect(page.getByTestId('brief-upgrade')).toHaveText('Upgrade to start')
-    await expect(page.getByTestId('brief-upgrade')).toHaveAttribute('href', '/upgrade')
+    await expect(page.getByTestId('brief-upgrade')).toHaveAttribute('href', '/upgrade?for=project')
   })
 
   test('sends an attempt link back to the briefs, in Apply', async ({ page }) => {

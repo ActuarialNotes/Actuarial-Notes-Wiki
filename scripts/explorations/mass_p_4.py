@@ -274,7 +274,7 @@ def correlation_coefficient():
     f.line(cx, BY0 + 8, cx, BY1 - 8, cls="", stroke=INK, stroke_width="2")
     for x, y in pts:
         f.circle(cx + x * s, cy - y * s, 6.5, fill=SURF, stroke=INK, stroke_width="2.4")
-    label(f, cx + s / 2, cy + s + 18, "σX σY", size=12)
+    label(f, cx + s / 2, cy + s + 18, "σ_X σ_Y", size=12)
     label(f, BX1 - 8, cy - 10, "X", anchor="end")
     label(f, cx + 10, BY0 + 18, "Y", anchor="start")
     return f
@@ -441,7 +441,7 @@ def probabilities_for_linear_combinations():
         label(f, x0 - 10, cy(k) + 4, str(k), anchor="end", size=12)
     label(f, x0 + 2 * cell + 8, y1 + 5, "X", anchor="start")
     label(f, x0, y1 - 3 * cell - 10, "Y")
-    label(f, cx(1.6) + 4, cy(0.4) + 20, "X+Y = 2", anchor="start", size=12)
+    label(f, cx(1.6) + 4, cy(0.4) + 20, "X + Y = 2", anchor="start", size=12)
     return f
 
 

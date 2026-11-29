@@ -263,7 +263,7 @@ def standard_deviation():
     f.rect(x0, yb - 5, side, 10, fill=INK)
     _tick(f, x0, yb + 4, "μ 200")
     _tick(f, x1, yb + 4, "300")
-    label(f, (x0 + x1) / 2, yb + 26, "σ 100", size=14)
+    label(f, (x0 + x1) / 2, yb + 26, "σ = 100", size=14)
     return f
 
 
@@ -279,9 +279,10 @@ def coefficient_of_variation():
         f.rect(x0, y, w, bh, **OUT)
         f.rect(x0, y, w * cv, bh, fill=INK)
         label(f, x0, y - 10, name, anchor="start", size=14)
-        label(f, x0 + w, y - 10, f"μ {mu:,}", anchor="end", size=13)
-        label(f, x0 + w * cv / 2, y + bh / 2 + 5, f"σ {sd}", on_ink=True, size=12)
-        label(f, x0 + w * cv + 10, y + bh / 2 + 5, f"CV {cv:.2f}", anchor="start", size=13)
+        label(f, x0 + w, y - 10, f"μ = {mu:,}", anchor="end", size=13)
+        # σ under the solid part it measures: inside, σ = 300 would not fit
+        label(f, x0, y + bh + 20, f"σ = {sd}", anchor="start", size=12)
+        label(f, x0 + w * cv + 10, y + bh / 2 + 5, f"CV = {cv:.2f}", anchor="start", size=13)
     return f
 
 

@@ -30,6 +30,11 @@ Probability); look at them rendered before you start.
   is at most one 2 px ink baseline (`baseline`) with a few short ticks and their numbers. A
   density is a solid shape standing on its baseline (`density`), the part in question solid
   and the rest outlined or hatched.
+- **Mathematics is typeset.** `label()` sets a label that is mathematics (a lone variable,
+  an operator, a Greek letter, a sub- or superscript) the way the concept pages' equations
+  are: serif, variables italic, `Var` and `Cov` upright, space around operators. Write it
+  plainly with `_` and `^` for sub- and superscripts (`"σ_X σ_Y"`, `"X_{(1)}"`, `"(E ∪ F)^c"`)
+  or the Unicode forms (`"E₁"`, `"X²"`), with spaces around `=`.
 - **Labels.** `label(f, x, y, "text", size=13, on_ink=False)`: bold, one to three words, under
   28 characters, never a sentence or an equation. Text on a solid ink shape needs
   `on_ink=True`. Name things where they are; no legend. Real numbers where a worked value

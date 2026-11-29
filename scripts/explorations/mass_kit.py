@@ -51,9 +51,107 @@ def mass(concept: str, alt: str):
     return wrap
 
 
+# ── math ─────────────────────────────────────────────────────────────────────
+# A label that is mathematics is typeset the way the concept page's equations
+# are (KaTeX): a serif face, a variable in italic, a function name upright,
+# room around an operator, and sub- and superscripts set small at their own
+# height. Everything else stays in the label face. `is_math` decides which.
+MATH_FONT = ("'STIX Two Math', 'STIX Two Text', 'Cambria Math', 'Latin Modern Math', "
+             "'Times New Roman', Times, serif")   # single quotes: it sits in a style="…"
+FUNCS = {"Var", "Cov", "Corr", "Beta", "Gamma", "ln", "log", "exp", "Pr", "CV", "SD"}
+OPS = "=+−×÷∩∪\\≤≥<>·|"
+RELATIONS = "=≤≥<>"
+_SUB = dict(zip("₀₁₂₃₄₅₆₇₈₉₍₎ᵢⱼₙₓ", "0123456789()ijnx"))
+_SUP = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹ᶜⁿ⁻", "0123456789cn−"))
+_GREEK = "αβγδεζηθικλμνξπρστυφχψωΓΔΘΛΞΠΣΦΨΩ"
+
+
+def _words(s: str) -> list[str]:
+    import re
+    return re.findall(r"[A-Za-z" + _GREEK + r"]+", s)
+
+
+def is_math(s: str) -> bool:
+    """True when a label is mathematics rather than words."""
+    if any(len(w) > 1 and w not in FUNCS and not all(c in _GREEK for c in w)
+           for w in _words(s)):
+        return False                       # prose, even with a letter in it
+    return any(c in OPS or c in _SUB or c in _SUP or c in _GREEK or c in "^_"
+               for c in s) or any(len(w) == 1 or w in FUNCS for w in _words(s))
+
+
+def _esc(t: str) -> str:
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _math_tspans(s: str, size: float) -> str:
+    """The label as tspans: runs of upright, italic, sub and sup."""
+    # Normalise: unicode sub/superscripts and `_x`, `^x`, `_{..}`, `^{..}` to
+    # one form, then lay out the operators' spacing ourselves.
+    runs: list[tuple[str, str]] = []      # (kind, text): kind in base/sub/sup
+    i = 0
+    while i < len(s):
+        c = s[i]
+        if c in _SUB or c in _SUP:
+            kind, table = ("sub", _SUB) if c in _SUB else ("sup", _SUP)
+            j = i
+            while j < len(s) and s[j] in table:
+                j += 1
+            runs.append((kind, "".join(table[ch] for ch in s[i:j])))
+            i = j
+        elif c in "_^" and i + 1 < len(s):
+            kind = "sub" if c == "_" else "sup"
+            if s[i + 1] == "{":
+                j = s.index("}", i)
+                runs.append((kind, s[i + 2:j])); i = j + 1
+            else:
+                runs.append((kind, s[i + 1])); i += 2
+        else:
+            if runs and runs[-1][0] == "base":
+                runs[-1] = ("base", runs[-1][1] + c)
+            else:
+                runs.append(("base", c))
+            i += 1
+
+    import re
+    out, shift = [], 0.0
+    small = size * 0.7
+    for kind, text in runs:
+        if kind == "base":
+            # operator spacing: a quarter em either side of a binary operator or
+            # relation, none from the source's own spaces around it
+            text = re.sub(r"\s*([" + re.escape(OPS) + r"])\s*", lambda m: "\u2005" + m.group(1) + "\u2005", text)
+            text = text.strip("\u2005") if text.strip("\u2005") in OPS else text
+        want = {"base": 0.0, "sub": size * 0.24, "sup": -size * 0.38}[kind]
+        dy = want - shift
+        shift = want
+        fs = size if kind == "base" else small
+        for tok in re.findall(r"[A-Za-z" + _GREEK + r"]+|[^A-Za-z" + _GREEK + r"]+", text):
+            italic = tok[0].isalpha() and tok not in FUNCS
+            if italic and len(tok) > 1 and not all(c in _GREEK for c in tok):
+                italic = True
+            attrs = f'font-size="{fs:.1f}"'
+            if italic:
+                attrs += ' font-style="italic"'
+            if dy:
+                attrs += f' dy="{dy:.2f}"'
+                dy = 0.0
+            out.append(f"<tspan {attrs}>{_esc(tok)}</tspan>")
+    if shift:
+        out.append(f'<tspan dy="{-shift:.2f}"></tspan>')
+    return "".join(out)
+
+
 def label(f: Fig, x, y, s, anchor="middle", size=13, bold=True, on_ink=False):
-    """A label: one to three words. `on_ink` sets it in the ground's colour, for
-    text standing on a solid ink shape."""
+    """A label: one to three words, or a piece of mathematics. `on_ink` sets it
+    in the ground's colour, for text standing on a solid ink shape."""
+    if is_math(str(s)):
+        msize = round(size * 1.22, 1)
+        fill = ";fill:var(--surf)" if on_ink else ""
+        f.raw(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" '
+              f'style="font-family:{MATH_FONT};font-weight:400;font-size:{msize}px{fill}">'
+              f"{_math_tspans(str(s), msize)}</text>")
+        return
     style = [f"font-size:{size}px"]
     if on_ink:
         style.append("fill:var(--surf)")

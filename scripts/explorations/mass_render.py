@@ -49,8 +49,11 @@ def main() -> int:
         svg = fig.svg()
         (out / f"{slug(spec.concept)}.svg").write_text(svg, encoding="utf-8")
         for t in re.findall(r"<text[^>]*>(.*?)</text>", svg, re.S):
-            t = re.sub(r"<[^>]+>", "", t)
-            if len(t.split()) >= 4 or len(t) >= 28:
+            t = re.sub(r"<[^>]+>", "", t).replace("\u2005", " ")
+            # a label is at most three words; a piece of mathematics is checked
+            # for length only (its symbols are not words)
+            words = [w for w in re.findall(r"[A-Za-z]{2,}", t)]
+            if len(words) >= 4 or len(t) >= 28:
                 print(f"{spec.concept}: label too long: {t!r}"); problems += 1
         for x, y in re.findall(r'<text x="([-\d.]+)" y="([-\d.]+)"', svg):
             x, y = float(x), float(y)

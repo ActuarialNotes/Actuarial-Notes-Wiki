@@ -2,8 +2,10 @@
 // focus, the question search, and the ways to practise as cards in Apply's
 // shape (`PlaceCard`): **Quiz** (the Quiz screen, `/practice/quiz`: the quiz
 // card, Practice Exam and Past papers), **Flashcards** (the deck for the exam
-// in focus) and **Projects**, drawn only when the exam in focus is sat as a
-// project. Each card says what the reader last did there.
+// in focus) and **Projects**: the exam's briefs when it has a project, and
+// otherwise a card marked Coming soon whose popup previews the projects being
+// built for every exam (`ProjectPreview`, roadmap X13). Each card says what
+// the reader last did there.
 //
 // An old address of this page that asked the quiz builder for something
 // (`/?topic=…`, a dashboard autostart, `?concept=`) opens the Quiz screen with
@@ -17,6 +19,7 @@ import { LevelSquares } from '@/components/LevelSquare'
 import { PlaceTopRow } from '@/components/nav/Places'
 import { PracticeSearch } from '@/components/practice/PracticeSearch'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
+import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { PROJECT_PROGRAMMES } from '@/data/projects'
 import { projectCase } from '@/data/pcpaProjects'
@@ -127,6 +130,24 @@ function ProjectsCard({ examKey }: { examKey: string }) {
   )
 }
 
+function ProjectsComingSoon({ examKey, examLabel }: { examKey: string; examLabel: string }) {
+  const { isPro } = useSubscription()
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <PlaceCard
+        onOpen={() => setOpen(true)}
+        icon={FlaskConical}
+        title="Projects"
+        tag={<ComingSoonTag />}
+        count=""
+        testId="practice-projects-soon"
+      />
+      {open && <ProjectPreview examKey={examKey} examLabel={examLabel} isPro={isPro} onClose={() => setOpen(false)} />}
+    </>
+  )
+}
+
 function Home() {
   const { active, activeKey, exams, loading } = useExamInFocus()
   const { topic } = useQuizExamScreen()
@@ -154,7 +175,9 @@ function Home() {
             <div className="-mx-2 mt-5 flex flex-col gap-2.5">
               <QuizCard topic={exam ? topic : ''} count={bankCount} />
               <FlashcardsCard examId={active?.examId ?? null} />
-              {hasProject && activeKey && <ProjectsCard examKey={activeKey} />}
+              {activeKey && (hasProject
+                ? <ProjectsCard examKey={activeKey} />
+                : <ProjectsComingSoon examKey={activeKey} examLabel={active?.examLabel ?? 'this exam'} />)}
             </div>
           </>
         )}

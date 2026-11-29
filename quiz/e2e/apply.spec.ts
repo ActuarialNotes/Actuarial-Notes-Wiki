@@ -60,11 +60,25 @@ test.describe('apply', () => {
 const PCPA = [{ exam_id: 'CAS-PCPA', status: 'in_progress', target_date: '2027-06-01' }]
 
 test.describe('projects, on Practice', () => {
-  test('is a card only when the exam in focus is sat as a project', async ({ page }) => {
+  test('is Coming soon on an exam with no project, previewing it with the way to Pro', async ({ page }) => {
     await signIn(page, { examProgress: [{ exam_id: 'P', status: 'in_progress', target_date: '2026-12-03' }] })
     await page.goto('/')
     await expect(page.getByTestId('practice-quiz')).toBeVisible()
     await expect(page.getByTestId('practice-projects')).toHaveCount(0)
+    await expect(page.getByTestId('practice-projects-soon')).toContainText('Coming soon')
+    await page.getByTestId('practice-projects-soon-open').click()
+    await expect(page.getByTestId('project-preview-exam')).toContainText('Simulator')
+    await page.getByTestId('project-preview-upgrade').click()
+    await expect(page).toHaveURL(/\/upgrade\?for=project$/)
+  })
+
+  test('tells a Pro reader the preview is theirs when it opens', async ({ page }) => {
+    await signIn(page, { pro: true, examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/')
+    await page.getByTestId('practice-projects-soon-open').click()
+    await expect(page.getByTestId('project-preview-pro')).toBeVisible()
+    await expect(page.getByTestId('project-preview-upgrade')).toHaveCount(0)
+    await expect(page.getByTestId('project-preview-exam')).toContainText('Triangle workbench')
   })
 
   test('shows the attempt in progress with its four steps, and opens its overview', async ({ page }) => {

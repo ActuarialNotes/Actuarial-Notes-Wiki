@@ -26,27 +26,48 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
  */
 export function PlaceCard({
   to,
+  onOpen,
   icon: Icon,
   title,
+  tag,
   count,
   testId,
   children,
 }: {
-  to: string
+  /** Where the heading goes; or `onOpen`, for a card that opens a popup. */
+  to?: string
+  onOpen?: () => void
   icon: LucideIcon
   title: string
+  /** A tag beside the title (Coming soon). */
+  tag?: ReactNode
   count: string
   testId: string
   children?: ReactNode
 }) {
+  const heading = (
+    <>
+      <Icon className="h-[26px] w-[26px] shrink-0" strokeWidth={2} aria-hidden />
+      <span className="flex min-w-0 flex-1 items-center gap-2">
+        <h2 className="min-w-0 truncate text-[22px] font-bold">{title}</h2>
+        {tag}
+      </span>
+      {count && <span className="shrink-0 text-[15px]" data-testid={`${testId}-count`}>{count}</span>}
+      <Chevron />
+    </>
+  )
+  const headingClass = cn('flex w-full items-center gap-3.5 rounded-[22px] p-5 text-left', FOCUS)
   return (
     <section className={cn(OUTLINE_CARD, 'transition-colors hover:border-foreground')} data-testid={testId}>
-      <Link to={to} className={cn('flex items-center gap-3.5 rounded-[22px] p-5', FOCUS)} data-testid={`${testId}-open`}>
-        <Icon className="h-[26px] w-[26px] shrink-0" strokeWidth={2} aria-hidden />
-        <h2 className="min-w-0 flex-1 truncate text-[22px] font-bold">{title}</h2>
-        {count && <span className="shrink-0 text-[15px]" data-testid={`${testId}-count`}>{count}</span>}
-        <Chevron />
-      </Link>
+      {onOpen ? (
+        <button type="button" onClick={onOpen} aria-haspopup="dialog" className={headingClass} data-testid={`${testId}-open`}>
+          {heading}
+        </button>
+      ) : (
+        <Link to={to ?? '/'} className={headingClass} data-testid={`${testId}-open`}>
+          {heading}
+        </Link>
+      )}
       {children && <div className="mx-5 border-t border-border py-3.5">{children}</div>}
     </section>
   )

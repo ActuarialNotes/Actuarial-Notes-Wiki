@@ -83,7 +83,7 @@ export function AnalyticsPanel({
   const costs = useMemo(() => conceptCosts(spanRows, examQuestions, syllabus, leaks), [spanRows, examQuestions, syllabus, leaks])
   const win = useMemo(() => biggestWin(spanRows, bank, syllabus, costs), [spanRows, bank, syllabus, costs])
   const bars = useMemo(() => marksBars(leaks).slice(0, SECTIONS_SHOWN), [leaks])
-  const columns = useMemo(() => accuracyColumns(trend, today, { height: 72 }), [trend, today])
+  const columns = useMemo(() => accuracyColumns(trend, today, { height: 96 }), [trend, today])
   // With no concept to name yet, the section losing the most marks leads.
   const topSection = leaks.find(l => l.marksLost !== null && l.marksLost > 0) ?? null
   const sectionPractice = useMemo(
@@ -116,7 +116,7 @@ export function AnalyticsPanel({
     <div className="grid gap-3 xl:grid-cols-2">
       <section aria-label="Accuracy" className={CARD}>
         {head(`Accuracy, past ${PEEK_SPAN} days`)}
-        <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
+        <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
           <span className="flex items-baseline gap-2">
             <span className="text-[40px] font-bold leading-none tracking-tight tabular-nums">{percent === null ? '–' : `${percent}%`}</span>
             {change !== null && change !== 0 && (
@@ -126,13 +126,15 @@ export function AnalyticsPanel({
               </span>
             )}
           </span>
-          {pace && <Figure label={pace.per === 'point' ? 'Pace per point' : 'Pace'} value={clock(pace.median)} />}
-          {lost !== null && <Figure label="Marks lost" value={formatMarks(lost)} />}
+          <span className="flex gap-5">
+            {pace && <Figure label={pace.per === 'point' ? 'Pace per point' : 'Pace'} value={clock(pace.median)} />}
+            {lost !== null && <Figure label="Marks lost" value={formatMarks(lost)} />}
+          </span>
         </div>
         <span
           role="img"
           aria-label={`Answers each day over ${PEEK_SPAN} days, right in green and missed in red. ${trend.total.correct} of ${trend.total.answered} right.`}
-          className="flex h-[72px] items-end"
+          className="mt-auto flex h-[96px] items-end"
         >
           <Columns columns={columns} gap={3} segmentGap={2} />
         </span>

@@ -54,7 +54,7 @@ __all__ = [
     "INK", "GREY", "DIM", "SURF", "SOFT", "EDGE", "Fig", "vcard",
     "BX0", "BY0", "BX1", "BY1", "BCX", "BCY", "BW", "BH",
     "mass", "MASS", "label", "hatch", "baseline", "density", "disc", "square",
-    "knockout_lines",
+    "knockout_lines", "time_axis", "payment", "carry",
 ]
 
 
@@ -245,3 +245,36 @@ def knockout_lines(f: Fig, xs=(), ys=(), box=None, width=2):
         f.line(x, y0, x, y1, cls="", stroke=SURF, stroke_width=str(width))
     for y in ys:
         f.line(x0, y, x1, y, cls="", stroke=SURF, stroke_width=str(width))
+
+
+# ── money through time (Exam FM) ─────────────────────────────────────────────
+# One picture of time for every FM figure: time runs left to right on one ink
+# baseline; a payment is a solid bar standing on its date, its height the
+# amount; a value carried to another date is an outline bar there (dashed if
+# it is hypothetical), with an arrow from the payment labelled by the factor.
+def time_axis(f: Fig, x0, x1, y, n, labels=None, size=12):
+    """A baseline from x0 to x1 with n+1 ticks; returns their x positions."""
+    baseline(f, x0 - 8, x1 + 8, y)
+    xs = [x0 + (x1 - x0) * k / n for k in range(n + 1)]
+    for k, x in enumerate(xs):
+        f.line(x, y, x, y + 6, cls="", stroke=INK, stroke_width="2")
+        lab = labels[k] if labels is not None else str(k)
+        if lab != "":
+            label(f, x, y + 22, lab, size=size, bold=False)
+    return xs
+
+
+def payment(f: Fig, x, y_base, height, width=18, solid=True, dashed=False):
+    """A payment (solid) or a value carried to this date (outline), standing
+    on the time axis at x."""
+    kw = {"fill": INK} if solid else {"fill": "none", "stroke": INK, "stroke_width": "2"}
+    if dashed:
+        kw.update(fill="none", stroke=INK, stroke_width="2", stroke_dasharray="4 3")
+    f.rect(x - width / 2, y_base - height, width, height, **kw)
+
+
+def carry(f: Fig, x_from, x_to, y, text=None, size=13):
+    """The arrow that moves a value from one date to another, with its factor."""
+    f.arrow(x_from, y, x_to, y, colour=INK, width=2)
+    if text:
+        label(f, (x_from + x_to) / 2, y - 10, text, size=size)

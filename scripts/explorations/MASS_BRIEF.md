@@ -89,3 +89,22 @@ Probability); look at them rendered before you start.
    the idea at least as well, more simply.
 3. Report back: the module path, one line per figure saying what the picture shows, and any
    figure you are unsure about.
+
+## Exam FM: money through time
+
+Every FM figure shares one picture of time, so a student paging through sees the same
+objects doing different things:
+
+- **Time** runs left to right on one ink baseline: `time_axis(f, x0, x1, y, n, labels)`.
+- **A payment** is a solid bar standing on its date, its height the amount:
+  `payment(f, x, y_base, height)`.
+- **A value carried to another date** (a present or accumulated value) is an outline bar at
+  that date (`payment(..., solid=False)`; `dashed=True` if hypothetical), with the arrow
+  that moves it: `carry(f, x_from, x_to, y, "× v⁵")`.
+- **Interest** is what is added on top of a value: the growth stacked on the bar it grew
+  from, solid or hatched consistently within your batch (say which in your report).
+- **What is owed or taken off** (an outstanding balance repaid, a premium written down) is
+  hatched.
+
+Keep the existing running examples (read the builder in `scripts/figures_exam_fm.py` and the
+concept page): the loan pages share one loan, the bond pages one bond, and so on.

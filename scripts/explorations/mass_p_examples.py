@@ -42,7 +42,7 @@ def law_of_total_probability():
         w = 2 * r * frac
         shift = (i - 1.5) * gap
         # the column of the partition, as an outline, carries the slice
-        f.rect(x + shift, BY0 + 30, w, BY1 - BY0 - 40, fill="none", stroke=GREY,
+        f.rect(x + shift, BY0 + 30, w, BY1 - BY0 - 40, fill="none", stroke=INK,
                stroke_width="1")
         f.raw(f'<g transform="translate({shift:.1f},0)"><g clip-path="url(#ltpA)">'
               f'<rect x="{x:.1f}" y="{cy - r}" width="{w:.1f}" height="{2 * r}" fill="{INK}"/>'

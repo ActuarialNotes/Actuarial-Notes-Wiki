@@ -115,7 +115,7 @@ def continuous_univariate():
       "to its number of heads on a line, where a disc's area is that number's probability")
 def random_variable():
     f = vcard()
-    f.rect(30, 84, 300, 100, rx=10, fill=SOFT)
+    f.rect(30, 84, 300, 100, rx=10, fill="none", stroke=INK, stroke_width="1.5")
     label(f, 42, 104, "S", anchor="start")
     outs = [("TT", 0, 74), ("HT", 1, 142), ("TH", 1, 210), ("HH", 2, 278)]
     for lab, _, cx in outs:
@@ -343,7 +343,7 @@ def hypergeometric_distribution():
     errors, drawn = {1, 3, 5, 9}, [5, 7, 9]
     xs = [72 + 54 * (i % 5) for i in range(10)]
     ys = [128 + 60 * (i // 5) for i in range(10)]
-    f.rect(36, 90, 288, 136, rx=14, fill=SOFT)
+    f.rect(36, 90, 288, 136, rx=14, fill="none", stroke=INK, stroke_width="1.5")
     for i in range(10):
         if i in drawn:
             f.circle(xs[i], ys[i], 19, **DASH)
@@ -352,7 +352,7 @@ def hypergeometric_distribution():
         else:
             f.circle(xs[i], ys[i], 18, fill="none", stroke=INK, stroke_width="2")
     sx = [124, 180, 236]
-    f.rect(92, 296, 176, 76, rx=14, fill=SOFT)
+    f.rect(92, 296, 176, 76, rx=14, fill="none", stroke=INK, stroke_width="1.5")
     for i, x in zip(drawn, sx):
         f.arrow(xs[i], ys[i] + 24, x, 302, colour=INK, width=1.6)
         if i in errors:

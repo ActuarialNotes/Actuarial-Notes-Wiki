@@ -18,13 +18,14 @@ Probability); look at them rendered before you start.
   "what does a student need to *see* to get this?" and draw that, not a chart of it. A
   conditional probability is a shape that becomes the whole; independence is a square whose
   corner is the product; a geometric distribution is a row of failures ending in a success.
-- **Solid ink is the subject.** The thing the concept is about is solid `INK`. Context is an
-  outline (`stroke=INK`, 2 px, `fill="none"`). What is negative, excluded or taken off is
-  `hatch(f)` with an ink outline. Something removed or hypothetical is a dashed outline.
-  `SURF` (the ground's colour) cuts solid shapes into pieces (`knockout_lines`) and makes
-  holes. `GREY` and `DIM` are for the rare second or third series that can't be an outline;
-  prefer outline and hatch. `SOFT` only for a faint frame such as the sample space S.
-  Never a hue, never an opacity tint.
+- **Solid ink is the subject. No grey.** The figure has two colours, ink and the ground.
+  The thing the concept is about is solid `INK`. Context is an outline (`stroke=INK`,
+  `fill="none"`; 2 px, or 1.5 px for a frame such as the sample space S). What is negative,
+  excluded or taken off is `hatch(f)` with an ink outline. Something removed or hypothetical is
+  a dashed outline. `SURF` (the ground's colour) cuts solid shapes into pieces
+  (`knockout_lines`) and makes holes. Never `GREY`, `DIM` or `SOFT`, never a hue, never an
+  opacity tint: a container is drawn as an outline, not a tinted panel, and a second series is
+  an outline or a hatch.
 - **No chart furniture.** No gridlines, no axis arrows, no legends, no tick forests. An axis
   is at most one 2 px ink baseline (`baseline`) with a few short ticks and their numbers. A
   density is a solid shape standing on its baseline (`density`), the part in question solid

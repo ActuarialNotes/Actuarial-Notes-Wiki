@@ -21,8 +21,9 @@ EX, FX = BCX - VSEP / 2, BCX + VSEP / 2    # centres of E and F
 HH = math.sqrt(VR * VR - (VSEP / 2) ** 2)  # half-height of the lens
 
 
-def _s_frame(f, fill=SOFT, name=True):
-    f.rect(SX, SY, SW, SH, rx=8, fill=fill, stroke="none")
+def _s_frame(f, fill="none", name=True):
+    # S is an outline: the figure has no grey, so the space is drawn, not tinted.
+    f.rect(SX, SY, SW, SH, rx=8, fill=fill, stroke=INK, stroke_width="1.5")
     if name:
         label(f, SX + 14, SY + 22, "S", anchor="start")
 
@@ -90,7 +91,7 @@ def probability():
       "bar whose length is the number the set function gives it: 0.80, 0.48 and 0.18")
 def set_function():
     f = vcard()
-    f.rect(24, 96, 128, 280, rx=8, fill=SOFT, stroke="none")
+    f.rect(24, 96, 128, 280, rx=8, fill="none", stroke=INK, stroke_width="1.5")
     label(f, 36, 118, "S", anchor="start")
     x0, scale = 192, 118
     baseline_top, baseline_bot = 110, 362

@@ -225,12 +225,21 @@ readable while playing: every project states its job in one line, lists its step
 workspace, ticks each as the player does it, shows a tip for the next one and pulses the control
 it needs; each move shows its effect at once (the estimate's change, the sender's reply, the
 answer drawn on the chart); and a result short of three squares offers the same case again.
-That goal strip is a candidate for the real attempt's overview checklist. Its third pass
-is a Bauhaus one: shape and three primaries carry meaning (a blue circle is an engagement and
-full credit, a red square an audit and no credit, a yellow triangle a model and partial credit),
-standing captions and how-to cards came off the screen, and an **i** control explains whatever
-is touched in full sentences (right-click or long-press does the same). The demo's colours are
-its own; the app keeps its black-and-white rules (`docs/redesign-spec.md`). It is a prototype of
+That goal strip is a candidate for the real attempt's overview checklist. A Bauhaus
+pass was tried and mostly taken back the same day; what the maintainer kept from it, and decided
+(2026-11-29):
+
+- **The app's own look**: black and white, rounded, outlined cards, the system typeface.
+- **One colour for Projects, a teal (hue 174, off the exam ladder's 221 to 360), and it only ever
+  marks the next action**: the next step, the control to touch, the button that moves on. Results
+  are ink (a filled, half-filled or empty circle), never green, amber and red.
+- **Every project says what it is for in plain words**, in the brief and on screen: what you are
+  trying to figure out, the idea behind it, what each thing on screen is, the steps, and how it
+  is scored (the demo's `GUIDE` table). Panels carry a caption saying what they hold.
+- **An i control explains whatever is touched** in full sentences; right-click or long-press does
+  the same.
+
+It is a prototype of
 the feel, outside the app and its code; Phase 0 starts from `docs/pcpa-project.md`'s code, not
 from it. What playing it should settle: which environments earn a place in Phase 2 and 3, and
 whether the results screen's shape (score, three squares, a check per deliverable, examiner's

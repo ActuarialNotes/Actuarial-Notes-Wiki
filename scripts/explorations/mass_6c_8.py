@@ -397,8 +397,8 @@ def fct():
     x3 = xs[2]
     label(f, x3 - off, py(169) - 28, "base", size=11)
     label(f, x3 - off, py(169) - 10, "169%", size=11)
-    label(f, x3 + off, py(150) + 24, "adverse", size=11)
-    label(f, x3 + off, py(150) + 44, "96%", size=11)
+    label(f, x3 + off + 6, py(150) + 24, "adverse", size=11)
+    label(f, x3 + off + 6, py(150) + 44, "96%", size=11)
     baseline(f, 70, 330, base)
     for x, t in zip(xs, ("year 1", "year 2", "year 3")):
         f.line(x, base, x, base + 6, cls="", stroke=INK, stroke_width="2")

@@ -44,7 +44,7 @@ def _dashed(f, fn, *args, **kw):
     f.raw("</g>")
 
 
-def _collision(f, cx, cy, L=84):
+def _collision(f, cx, cy, L=110):
     """The shared collision: your car (solid) nose to nose with the other
     driver's (outline)."""
     car(f, cx - L / 2 - 2, cy, L, solid=True)
@@ -203,15 +203,14 @@ def minor_injury_guideline():
 def catastrophic_impairment():
     f = vcard()
     side = 236
-    x0, y1 = 62, 372
+    x0, y1 = 62, 344
     f.rect(x0, y1 - side, side, side, fill=INK)
     small = side * (65_000 / 1_000_000) ** 0.5     # 60 px
     f.rect(x0, y1 - small, small, small, fill=SURF, stroke=INK, stroke_width="2")
-    label(f, x0 + small / 2, y1 - small / 2 + 5, "$65,000", size=10)
-    label(f, x0 + side / 2 + 20, y1 - side / 2 - 6, "$1,000,000", size=16, on_ink=True)
-    label(f, x0 + side / 2 + 20, y1 - side / 2 + 18, "catastrophic", size=12,
-          on_ink=True)
-    label(f, x0 + small / 2, y1 - small - 10, "non-cat.", size=11, on_ink=True)
+    label(f, x0 + small / 2 + 4, y1 - small - 12, "$65,000", size=12, on_ink=True)
+    label(f, x0 + side / 2 + 20, y1 - side / 2, "$1,000,000", size=17, on_ink=True)
+    label(f, x0 + small / 2, y1 + 26, "non-cat.", size=12)
+    label(f, x0 + side, y1 + 26, "catastrophic", anchor="end", size=12)
     return f
 
 
@@ -314,10 +313,10 @@ def uninsured_automobile_coverage():
     label(f, BCX, 270, "insured", size=12)
     f.arrow(100, 176, 138, 206, colour=INK, width=2)
     f.arrow(260, 176, 222, 206, colour=INK, width=2)
-    tower(f, BCX - 64, 336, 56, solid=False)
-    label(f, BCX + 6, 352, "own insurer", anchor="start", size=12)
-    f.arrow(BCX - 34, 316, BCX - 12, 286, colour=INK, width=2)
-    label(f, BCX + 6, 326, "pays", anchor="start", size=12)
+    tower(f, 96, 326, 60, solid=False)
+    label(f, 96, 382, "own insurer", size=12)
+    f.arrow(128, 318, 162, 278, colour=INK, width=2)
+    label(f, 154, 316, "pays", anchor="start", size=12)
     return f
 
 
@@ -425,7 +424,7 @@ def bad_faith_damages():
             cuts.append(top)
         y = top
     knockout_lines(f, ys=cuts[:-1], box=(x0, 0, x0 + w, 0), width=2.5)
-    f.line(28, y_lim, 332, y_lim, cls="", stroke=INK, stroke_width="2",
+    f.line(28, y_lim, x0 + w + 4, y_lim, cls="", stroke=INK, stroke_width="2",
            stroke_dasharray="6 4")
     label(f, 100, y_lim - 10, "policy limit", anchor="end", size=11)
     label(f, x0 + w / 2, y - 10, "$1.6M", size=14)

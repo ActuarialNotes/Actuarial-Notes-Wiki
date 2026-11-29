@@ -24,7 +24,7 @@ describe('the level square', () => {
     expect(LEVEL_SQUARE_LOOK.forgotten).not.toMatch(/\bbg-/)
     expect(LEVEL_SQUARE_LOOK.new).toContain('border-border')
     expect(LEVEL_SQUARE_LOOK.forgotten).toContain('border-dashed')
-    expect(LEVEL_SQUARE_LOOK.forgotten).toContain('border-foreground')
+    expect(LEVEL_SQUARE_LOOK.forgotten).toContain('border-pick')
   })
 
   it('names its level, and that it is in today\'s session', () => {

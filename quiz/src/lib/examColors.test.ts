@@ -93,7 +93,7 @@ describe('examAccentStyle', () => {
     const style = examAccentStyle('CAS-5') as Record<string, string>
     expect(Object.keys(style).sort()).toEqual([
       '--exam-accent', '--exam-accent-muted', '--exam-accent-soft', '--exam-accent-vivid',
-      '--pick', '--pick-foreground',
+      '--level-accent-1', '--level-accent-2', '--pick', '--pick-foreground',
     ])
     expect(style['--exam-accent']).toBe('hsl(290.5 75% 55%)')
     expect(style['--exam-accent-soft']).toContain('/ 0.14')

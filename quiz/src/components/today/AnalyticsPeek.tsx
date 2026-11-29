@@ -185,7 +185,7 @@ export function AnalyticsPanel({
         {(win || sectionPractice.length > 0) && (
           <div className="mt-auto flex items-center gap-2.5 pt-1">
             <Button
-              className="flex-1 bg-pick text-pick-foreground hover:opacity-90"
+              className="flex-1"
               onClick={() => practice(win ? win.practice : sectionPractice)}
             >
               Practice {win ? win.practice.length : sectionPractice.length}

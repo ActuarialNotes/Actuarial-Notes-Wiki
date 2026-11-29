@@ -7,7 +7,7 @@
 // opens on desktop.
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, X } from 'lucide-react'
 import { LevelSquareKey } from '@/components/LevelSquare'
@@ -91,11 +91,13 @@ export function SyllabusPanel({
  * study guide.
  */
 export function SyllabusOverlay({
-  pct, gain, tick, objectives, onConcept, current, examLabel, guideTo, onClose,
+  pct, gain, tick, objectives, onConcept, current, examLabel, guideTo, accentStyle, onClose,
 }: SyllabusProps & {
   examLabel: string
   /** The exam's study guide. */
   guideTo: string
+  /** The exam's accent (`examAccentStyle`): the overlay is portaled out of Today's scope. */
+  accentStyle?: CSSProperties
   onClose: () => void
 }) {
   const titleId = useId()
@@ -117,7 +119,7 @@ export function SyllabusOverlay({
 
   return (
     <Popup onClose={onClose} labelledBy={titleId} aboveReader className="sm:max-w-[560px]">
-      <div ref={bodyRef} data-testid="syllabus-overlay" className="flex flex-col gap-[22px]">
+      <div ref={bodyRef} data-testid="syllabus-overlay" className="flex flex-col gap-[22px]" style={accentStyle}>
         <div className="flex items-center gap-3">
           <h2 id={titleId} className="min-w-0 flex-1 text-[22px] font-bold leading-tight">Syllabus</h2>
           <span className="flex items-baseline gap-2 text-[22px] font-bold tabular-nums">

@@ -478,15 +478,20 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   what", changes in the PR that builds it.
 
 - **X12: Practice and Apply regrouped (decided with the maintainer 2026-11-29; Practice's half
-  built 2026-11-29).** Projects is practice for an exam (the PCPA project), and Apply becomes the
-  place for work.
-  - **Built: Practice opens on Quiz, Flashcards and Projects** (`pages/PracticeHome.tsx`), cards
-    in Apply's shape under the search row. Projects is drawn only when the exam in focus is sat
-    as a project (decided with the maintainer). Quiz opens the **Quiz screen**, which holds what
+  built 2026-11-29; Projects' move revised the same day).** Apply is the place for work, and
+  **Projects stays there** (the maintainer reversed the move to Practice: a project is work).
+  - **Built: Practice opens on Quiz and Flashcards** (`pages/PracticeHome.tsx`), cards in
+    Apply's shape under the search row. Quiz opens the **Quiz screen**, which holds what
     Practice's home held: the quiz card, Practice Exam and Past papers. It needed an address of
     its own, `/practice/quiz`; an old `/?topic=…` link opens it with the same query. Games stay
-    hidden (`GAMES_ENABLED`), their row on the Quiz screen. Projects left Apply's home, and
-    `/project` is in Practice (`deskPlace`, `placeOf`).
+    hidden (`GAMES_ENABLED`), their row on the Quiz screen.
+  - **Built: Projects is Apply's first card again, for every exam** (`pages/Apply.tsx`), and
+    `/project` is in Apply (`deskPlace`, `placeOf`; the Projects page's back arrow leads to
+    Apply). An exam with a project shows its briefs and the attempt in progress; any other
+    exam shows the card marked *Coming soon*, whose popup previews the projects being built
+    (X13): the four steps, the kind planned for that exam and its workspaces, and Upgrade to
+    Pro for a reader without it (`components/practice/ProjectPreview.tsx`,
+    `lib/projectPreview.ts`).
   - **Built with it: Flashcards follows the exam in focus** (decided with the maintainer): a
     switch between that exam's cards and all of them; the Deck popup grouped by learning
     objective (or by the reader's exams, then *Not on your exams*), each card's level square
@@ -1401,6 +1406,10 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-11-29, Projects back on Apply (X12 revised).** The maintainer moved Projects back from
+  Practice to Apply, where it is drawn for every exam: a Coming soon card with a preview of the
+  projects being built (X13) for an exam with none yet. Practice opens on Quiz and Flashcards.
 
 - **2026-11-29, Workflows as the work product (A14, A15, X12).** The maintainer's direction:
   Study Mode builds the audience and Workflows is the product to build a business on. Proposed

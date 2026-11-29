@@ -33,7 +33,8 @@ open to everyone (since 2026-11-14; the publishers and documents were Preview be
 **Decided 2026-11-29, not built (roadmap A15, X12).** Workflows will be shown to every reader
 as *In Development*: a card on Apply and a page at `/workflows` that says what is coming and
 takes a sign-up for updates. Using Workflows stays with the approved accounts. Apply's cards
-become Workflows, Tools and Data Sources, and Projects moves to Practice. The table above is
+become Workflows, Tools and Data Sources, with Projects kept on Apply (revised the same day,
+and built: Projects is Apply's first card). The table above is
 what the code does until then.
 
 The e2e suite's build sets `VITE_COWORK_PREVIEW=on` (playwright.config.ts) →

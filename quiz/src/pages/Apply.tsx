@@ -2,28 +2,84 @@
 // are put to work, each a card whose heading is tapped into; under it, what
 // the reader last touched there, a tap from being picked up again.
 //
-// Projects moved to Practice's home (roadmap X12): a project is practice for
-// an exam. What each card says is `lib/apply.ts`. Apply is the fourth of the
-// places (lib/places.ts).
+// The cards, in order (R19): **Projects** (the exam in focus's briefs and the
+// attempt in progress; for an exam with no project yet, a card marked Coming
+// soon whose popup previews the projects being built, roadmap X13), **Tools**
+// and **Workflows**. Projects came back here from Practice (roadmap X12,
+// revised 2026-11-29): a project is work, which is what Apply is for. What
+// each card says is `lib/apply.ts`. Apply is the fourth of the places
+// (lib/places.ts).
 
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Calculator, Workflow as WorkflowIcon } from 'lucide-react'
-import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
+import { Calculator, FlaskConical, Workflow as WorkflowIcon } from 'lucide-react'
+import { CARD_LINK_FOCUS as FOCUS, PlaceCard, StepBar } from '@/components/apply/ApplyParts'
+import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
 import { LevelSquare } from '@/components/LevelSquare'
 import { GROUND } from '@/components/ui/OutlineCard'
+import { PROJECT_PROGRAMMES } from '@/data/projects'
+import { projectCase } from '@/data/pcpaProjects'
+import { useAuth } from '@/hooks/useAuth'
+import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
+import { useProjectSync } from '@/hooks/useProjectSync'
+import { useSubscription } from '@/hooks/useSubscription'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useWorkflows } from '@/hooks/useWorkflows'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
-import { recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
+import { openAttempts, projectsCount, recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
+import { attemptOverview, recordTally } from '@/lib/attemptOverview'
 import { TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
+import { attemptRoute, visibleTo } from '@/lib/pcpaAttempt'
 import { CATALOGUE_TOOLS } from '@/lib/toolCatalogue'
 import { toolConcept, toolsForExam } from '@/lib/toolExam'
 import { readRecent } from '@/lib/toolRecent'
 import { toolBySlug, toolPath } from '@/lib/tools'
 import { libraryWorkflows } from '@/lib/workflowLibrary'
 import { cn } from '@/lib/utils'
+
+function ProjectsCard({ examKey }: { examKey: string }) {
+  const { user } = useAuth()
+  const userId = user?.id ?? null
+  const { isPro } = useSubscription()
+  // An attempt started on another device shows here once the account has answered.
+  useProjectSync(isPro ? userId : null)
+  const attempts = usePcpaAttempts(s => s.attempts)
+  // Attempts are Pro's: a reader without it has briefs to read, and nothing in progress.
+  const open = useMemo(() => (isPro ? openAttempts(attempts.filter(a => visibleTo(a, userId))) : []), [attempts, userId, isPro])
+  const briefs = PROJECT_PROGRAMMES.filter(p => p.examKey === examKey).reduce((n, p) => n + p.briefs.length, 0)
+  const latest = open[0]
+  const brief = latest ? projectCase(latest.caseId) : undefined
+
+  return (
+    <PlaceCard to="/project" icon={FlaskConical} title="Projects" count={projectsCount(open.length, briefs)} testId="apply-projects">
+      {latest && brief && (
+        <Link to={attemptRoute(latest.id)} className={cn('flex flex-col gap-2.5 rounded-lg', FOCUS)} data-testid="apply-attempt">
+          <span className="truncate text-base font-semibold">{brief.title}</span>
+          <StepBar overview={attemptOverview(latest, brief.questions, recordTally(latest))} size="sm" />
+        </Link>
+      )}
+    </PlaceCard>
+  )
+}
+
+function ProjectsComingSoon({ examKey, examLabel }: { examKey: string; examLabel: string }) {
+  const { isPro } = useSubscription()
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <PlaceCard
+        onOpen={() => setOpen(true)}
+        icon={FlaskConical}
+        title="Projects"
+        tag={<ComingSoonTag />}
+        count=""
+        testId="apply-projects-soon"
+      />
+      {open && <ProjectPreview examKey={examKey} examLabel={examLabel} isPro={isPro} onClose={() => setOpen(false)} />}
+    </>
+  )
+}
 
 function ToolsCard() {
   const { active } = useExamInFocus()
@@ -77,10 +133,15 @@ function WorkflowsCard() {
 
 export default function Apply() {
   const workflows = useWorkflowsAccess()
+  const { active, activeKey } = useExamInFocus()
+  const hasProject = !!activeKey && PROJECT_PROGRAMMES.some(p => p.examKey === activeKey)
   return (
     <div className={cn(GROUND, 'min-h-dvh')}>
       <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10">
         <h1 className="px-2 pb-3 text-[28px] font-bold tracking-tight">Apply</h1>
+        {activeKey && (hasProject
+          ? <ProjectsCard examKey={activeKey} />
+          : <ProjectsComingSoon examKey={activeKey} examLabel={active?.examLabel ?? 'this exam'} />)}
         {TOOLS_ENABLED && TOOLS_LISTED && <ToolsCard />}
         {workflows && <WorkflowsCard />}
       </div>

@@ -418,13 +418,13 @@ The page opens on the exam in focus; there is no exam list.
 Today's Study Plan is not on this page; the day's session is on Today. Games stay hidden
 (`GAMES_ENABLED`).
 
-> **Built 2026-11-29 (roadmap X12).** Practice opens on three cards in Apply's shape,
-> **Quiz**, **Flashcards** and **Projects**, under the search row (`pages/PracticeHome.tsx`).
+> **Built 2026-11-29 (roadmap X12).** Practice opens on two cards in Apply's shape,
+> **Quiz** and **Flashcards**, under the search row (`pages/PracticeHome.tsx`).
 > Quiz says the bank's size and the last quiz on it, and opens the **Quiz screen**
 > (`/practice/quiz`), which holds the list above (the quiz card, Practice Exam, Past papers),
 > with a back arrow to Practice. Flashcards says how many cards the exam in focus has, as level
-> squares, and where the reader left off. Projects moved here from Apply (§7c.1): a project is
-> practice for an exam. It is drawn only when the exam in focus is sat as a project.
+> squares, and where the reader left off. Projects was a third card here for part of the day,
+> and went back to Apply (§7c.1) by the maintainer's decision.
 
 ### 7a.2 The setup sheet
 
@@ -536,10 +536,14 @@ Three entries, in this order, each a card that is tapped into (R19):
 3. **Workflows**: how many are saved, and the most recent. Shown only to accounts that can
    use Workflows (`lib/workflowsAccess.ts`).
 
-> **Decided 2026-11-29 (roadmap X12, A15); Projects moved to Practice the same day, the rest
-> not built.** Apply becomes the place for work, with three cards in this order:
-> **Workflows**, **Tools**, **Data Sources**. Projects is now a card of Practice's home
-> (§7a.1), and Data Sources moves up from the row at the foot of Tools (§7c.2). The Workflows
+> **Decided 2026-11-29 (roadmap X12, A15); revised the same day, the rest not built.** Apply
+> becomes the place for work. **Projects stays on Apply** (it moved to Practice and was moved
+> back by the maintainer: a project is work) and is drawn for every exam in focus: the exam's
+> briefs when it has a project, and otherwise a card marked *Coming soon* whose popup previews
+> the projects being built (roadmap X13; `components/practice/ProjectPreview.tsx`,
+> `lib/projectPreview.ts`), with Upgrade to Pro for a reader without it. Built: Apply's home is
+> Projects, Tools and Workflows. Still to build: Data Sources moves up from the row at the foot
+> of Tools (§7c.2). The Workflows
 > card is drawn for every reader: for one who can't use Workflows yet it carries the dashed *In
 > Development* tag and opens a page that says what is coming, with **Tell me when it's ready**.
 > Until that is built, Apply's home is Tools and Workflows.

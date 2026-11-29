@@ -30,8 +30,8 @@ function isUnder(pathname: string, route: string): boolean {
   return pathname === route || pathname.startsWith(`${route}/`)
 }
 
-const PRACTICE_ROUTES = ['/practice', '/project', '/papers', '/flashcards', '/search', '/quiz', '/review', '/games', '/battle', '/craft']
-const APPLY_ROUTES = ['/apply', '/tools', '/workflows', '/data-sources']
+const PRACTICE_ROUTES = ['/practice', '/papers', '/flashcards', '/search', '/quiz', '/review', '/games', '/battle', '/craft']
+const APPLY_ROUTES = ['/apply', '/project', '/tools', '/workflows', '/data-sources']
 
 /**
  * The place a path is in, or null for a page that belongs to none: You and

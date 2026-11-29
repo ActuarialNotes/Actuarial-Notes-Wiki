@@ -1,9 +1,9 @@
 // Practice's home (`/`, docs/redesign-spec.md §7a.1; roadmap X12): the exam in
 // focus, the question search, and the ways to practise as cards in Apply's
 // shape (`PlaceCard`): **Quiz** (the Quiz screen, `/practice/quiz`: the quiz
-// card, Practice Exam and Past papers), **Flashcards** (the deck for the exam
-// in focus) and **Projects**, drawn only when the exam in focus is sat as a
-// project. Each card says what the reader last did there.
+// card, Practice Exam and Past papers) and **Flashcards** (the deck for the
+// exam in focus). Each card says what the reader last did there. Projects is
+// Apply's (pages/Apply.tsx).
 //
 // An old address of this page that asked the quiz builder for something
 // (`/?topic=…`, a dashboard autostart, `?concept=`) opens the Quiz screen with
@@ -11,32 +11,23 @@
 
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { Copy, FlaskConical, ListChecks } from 'lucide-react'
-import { CARD_LINK_FOCUS as FOCUS, PlaceCard, StepBar } from '@/components/apply/ApplyParts'
+import { Copy, ListChecks } from 'lucide-react'
+import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { PlaceTopRow } from '@/components/nav/Places'
 import { PracticeSearch } from '@/components/practice/PracticeSearch'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { GROUND } from '@/components/ui/OutlineCard'
-import { PROJECT_PROGRAMMES } from '@/data/projects'
-import { projectCase } from '@/data/pcpaProjects'
 import { useAllQuestions } from '@/hooks/useAllQuestions'
-import { useAuth } from '@/hooks/useAuth'
 import { usePageLabel } from '@/hooks/useBack'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlashcards } from '@/hooks/useFlashcards'
-import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
-import { useProjectSync } from '@/hooks/useProjectSync'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
-import { useSubscription } from '@/hooks/useSubscription'
 import { ANSWER_SOLID } from '@/lib/answerState'
-import { openAttempts, projectsCount } from '@/lib/apply'
-import { attemptOverview, recordTally } from '@/lib/attemptOverview'
 import { deckCountLabel, readLastCard } from '@/lib/flashcardDeck'
 import { bySyllabus, conceptExamIndex, scopeCards } from '@/lib/flashcardScope'
 import { filterQuestions } from '@/lib/parser'
-import { attemptRoute, visibleTo } from '@/lib/pcpaAttempt'
 import { dayWord, QUIZ_SCREEN, quizCardCount, quizScreenRedirect } from '@/lib/practiceHome'
 import { quizExamFor } from '@/lib/quizBuilder'
 import { finalSegments } from '@/lib/sessionProgress'
@@ -102,31 +93,6 @@ function FlashcardsCard({ examId }: { examId: string | null }) {
   )
 }
 
-function ProjectsCard({ examKey }: { examKey: string }) {
-  const { user } = useAuth()
-  const userId = user?.id ?? null
-  const { isPro } = useSubscription()
-  // An attempt started on another device shows here once the account has answered.
-  useProjectSync(isPro ? userId : null)
-  const attempts = usePcpaAttempts(s => s.attempts)
-  // Attempts are Pro's: a reader without it has briefs to read, and nothing in progress.
-  const open = useMemo(() => (isPro ? openAttempts(attempts.filter(a => visibleTo(a, userId))) : []), [attempts, userId, isPro])
-  const briefs = PROJECT_PROGRAMMES.filter(p => p.examKey === examKey).reduce((n, p) => n + p.briefs.length, 0)
-  const latest = open[0]
-  const brief = latest ? projectCase(latest.caseId) : undefined
-
-  return (
-    <PlaceCard to="/project" icon={FlaskConical} title="Projects" count={projectsCount(open.length, briefs)} testId="practice-projects">
-      {latest && brief && (
-        <Link to={attemptRoute(latest.id)} className={cn('flex flex-col gap-2.5 rounded-lg', FOCUS)} data-testid="practice-attempt">
-          <span className="truncate text-base font-semibold">{brief.title}</span>
-          <StepBar overview={attemptOverview(latest, brief.questions, recordTally(latest))} size="sm" />
-        </Link>
-      )}
-    </PlaceCard>
-  )
-}
-
 function Home() {
   const { active, activeKey, exams, loading } = useExamInFocus()
   const { topic } = useQuizExamScreen()
@@ -138,7 +104,6 @@ function Home() {
     [questions, topic],
   )
   const exam = topic ? quizExamFor(topic) : undefined
-  const hasProject = !!activeKey && PROJECT_PROGRAMMES.some(p => p.examKey === activeKey)
 
   return (
     <div className={cn(GROUND, 'min-h-full')} data-testid="practice">
@@ -154,7 +119,6 @@ function Home() {
             <div className="-mx-2 mt-5 flex flex-col gap-2.5">
               <QuizCard topic={exam ? topic : ''} count={bankCount} />
               <FlashcardsCard examId={active?.examId ?? null} />
-              {hasProject && activeKey && <ProjectsCard examKey={activeKey} />}
             </div>
           </>
         )}

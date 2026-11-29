@@ -64,8 +64,8 @@ import { computeExamReadiness } from '@/lib/readiness'
 import { localDayKey } from '@/lib/streak'
 import { daysBetween, todayISO } from '@/lib/studyPlan'
 import { supabase } from '@/lib/supabase'
-import { syllabusObjectives } from '@/lib/syllabusObjectives'
-import { dayNote, dayPractice, dayTitle, planDayView, planTickPct, sessionConceptKeys, sessionWalk, weeksAround } from '@/lib/todaySession'
+import { planShare, syllabusObjectives } from '@/lib/syllabusObjectives'
+import { dayNote, dayPractice, dayTitle, planDayView, planTickPct, sessionConceptKeys, sessionPlanItems, sessionWalk, weeksAround } from '@/lib/todaySession'
 import { cn } from '@/lib/utils'
 import { examAccentStyle } from '@/lib/examColors'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
@@ -279,6 +279,13 @@ export default function Dashboard() {
       ? syllabusObjectives(activeSyllabus, readiness, examRecords, todayKeys, now).filter(o => o.states.length > 0)
       : []),
     [activeSyllabus, readiness, examRecords, todayKeys, now],
+  )
+  // Today's study plan's share of the syllabus bar: its one part in the exam's colour.
+  const planPart = useMemo(
+    () => (activeSyllabus && readiness
+      ? planShare(activeSyllabus, readiness, examRecords, sessionPlanItems(session.view), now)
+      : null),
+    [activeSyllabus, readiness, examRecords, session.view, now],
   )
   const syllabusRoute = activeSyllabus?.fileName ? wikiRoute({ kind: 'exam', name: activeSyllabus.fileName }) : '/wiki'
 
@@ -512,6 +519,7 @@ export default function Dashboard() {
                     pct={syllabusPct}
                     gain={gain}
                     tick={tick}
+                    plan={planPart}
                     objectives={objectives}
                     onConcept={openSyllabusConcept}
                     current={readingConcept}
@@ -559,7 +567,7 @@ export default function Dashboard() {
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} className={cn('-mx-0.5 pt-4', dim)} />
               <div className="pt-4">{sessionCard}{podcast}</div>
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
-                <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} />
+                <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}
               </div>
             </>
@@ -577,6 +585,7 @@ export default function Dashboard() {
         pct={syllabusPct}
         gain={gain}
         tick={tick}
+        plan={planPart}
         objectives={objectives}
         onConcept={openSyllabusConcept}
         current={readingConcept}

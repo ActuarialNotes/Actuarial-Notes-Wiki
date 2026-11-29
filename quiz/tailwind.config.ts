@@ -75,8 +75,9 @@ const config: Config = {
           DEFAULT: 'var(--pick)',
           foreground: 'var(--pick-foreground)',
         },
-        // The tint: a mark's fill (a bar, a Level 3 square), the text colour,
-        // or the exam's own hue inside an exam's scope. Never a button's.
+        // The tint: today's study plan's colour (a square's outline, the plan's
+        // share of a bar), the text colour, or the exam's own hue inside an
+        // exam's scope. Never a button's.
         tint: 'var(--tint)',
         // The redesign's base (style guide §13): the one ground, the level
         // shades and the answer states.

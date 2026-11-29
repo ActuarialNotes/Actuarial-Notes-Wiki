@@ -141,7 +141,7 @@ export function AnalyticsPanel({
         <span className="text-sm tabular-nums">{trend.total.correct} of {trend.total.answered} right</span>
       </section>
 
-      <section aria-label="Priority study area" data-testid="today-priority" className={cn(CARD, 'border-[1.5px] border-tint')}>
+      <section aria-label="Priority study area" data-testid="today-priority" className={cn(CARD, 'border-[1.5px] border-foreground')}>
         {head('Priority study area')}
         {win ? (
           <>
@@ -168,7 +168,7 @@ export function AnalyticsPanel({
                   <span aria-hidden="true" className="flex h-2 overflow-hidden rounded bg-border" style={{ width: `${b.width}%` }}>
                     {b.lost !== null && (
                       <>
-                        <span className="bg-tint" style={{ width: `${100 - b.lost}%` }} />
+                        <span className="bg-foreground" style={{ width: `${100 - b.lost}%` }} />
                         <span className={ANSWER_FILL.incorrect} style={{ width: `${b.lost}%` }} />
                       </>
                     )}

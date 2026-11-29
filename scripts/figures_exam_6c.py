@@ -50,6 +50,7 @@ from __future__ import annotations
 import math
 
 from figure_kit import (
+    INK, GREY, DIM,
     AMBER, BLUE, GREEN, ROSE, TEAL, VIOLET,
     Fig, brace, vaxes, vcard,
     BCX,
@@ -135,20 +136,26 @@ def _waterfall(f: Fig, y_base, items, x0=40, x1=322, scale=None, top=132,
     n = len(items)
     slot = (x1 - x0) / n
     bw = slot * bar_frac
+    # Black and white: what is added in its series grey, what is taken off
+    # hatched in an outline, and the running total the waterfall lands on in ink.
+    off = f.hatch(GREY)
     running = 0.0
     for i, (label, delta, colour) in enumerate(items):
         cx = x0 + slot * (i + 0.5)
         if delta is None:
             h = running * scale
-            f.rect(cx - bw / 2, y_base - h, bw, h, rx=3, fill=colour,
-                   fill_opacity="0.72")
+            f.rect(cx - bw / 2, y_base - h, bw, h, rx=3, fill=INK)
             value = running
         else:
             y_from = y_base - running * scale
             running += delta
             y_to = y_base - running * scale
-            f.rect(cx - bw / 2, min(y_from, y_to), bw, abs(y_to - y_from), rx=3,
-                   fill=colour, fill_opacity="0.72")
+            if delta < 0:
+                f.rect(cx - bw / 2, min(y_from, y_to), bw, abs(y_to - y_from), rx=3,
+                       fill=off, stroke=GREY, stroke_width="1.2")
+            else:
+                f.rect(cx - bw / 2, min(y_from, y_to), bw, abs(y_to - y_from), rx=3,
+                       fill=colour)
             value = delta
         f.text(cx, y_base - max(running, running - (delta or 0)) * scale - 8,
                (fmt(value) if fmt else f"{value:,.0f}"), cls="sm")
@@ -277,17 +284,21 @@ def osfi() -> Fig:
     f = vcard()
 
     base, step_w = 374, 56
-    colours = [GREEN, TEAL, AMBER, ROSE, VIOLET]
+    # The stages darken as they climb: an empty step for normal supervision,
+    # solid ink for non-viability. The numbers turn to the ground's colour on
+    # the two darkest, where ink on ink would vanish.
+    fills = ["none", "var(--soft)", DIM, GREY, INK]
     tops = []
-    for i, colour in enumerate(colours):
+    for i, fill in enumerate(fills):
         x, top = 40 + i * step_w, 334 - i * 46
-        f.rect(x, top, step_w, base - top, rx=4, fill=colour, fill_opacity="0.22",
-               stroke=colour, stroke_width="1.3")
-        f.text(x + step_w / 2, top + 24, str(i), cls="bold")
+        f.rect(x, top, step_w, base - top, rx=4, fill=fill,
+               stroke=GREY if i < 2 else fill, stroke_width="1.3")
+        f.text(x + step_w / 2, top + 24, str(i), cls="bold",
+               style="fill:var(--surf)" if i >= 3 else None)
         tops.append((x + step_w / 2, top))
     f.text(tops[0][0], tops[0][1] - 10, "normal", cls="sm")
     f.text(tops[4][0], tops[4][1] - 10, "non-viable", cls="sm")
-    building(f, 92, 132, 64, BLUE)
+    building(f, 92, 132, 64, INK)
     f.text(92, 184, "OSFI", cls="bold")
     return f
 
@@ -2802,16 +2813,18 @@ def capital_available() -> Fig:
     def py(v):
         return base - (v - floor) * s
 
-    items = [("equity", EQUITY, EQUITY, GREEN),
-             ("goodwill", EQUITY, EQUITY - 8, ROSE),
-             ("intangibles", EQUITY - 8, CAP_AVAIL, ROSE),
-             ("available", CAP_AVAIL, floor, BLUE)]
+    # What it starts from in grey, what is taken off hatched, what is left in ink.
+    off = f.hatch(GREY)
+    items = [("equity", EQUITY, EQUITY, GREY),
+             ("goodwill", EQUITY, EQUITY - 8, off),
+             ("intangibles", EQUITY - 8, CAP_AVAIL, off),
+             ("available", CAP_AVAIL, floor, INK)]
     x0, slot, bw = 36, 72, 48
     for i, (label, top, bottom, colour) in enumerate(items):
         cx = x0 + slot * (i + 0.5)
         lo = base if i in (0, 3) else py(bottom)
         f.rect(cx - bw / 2, py(top), bw, lo - py(top), rx=3, fill=colour,
-               fill_opacity="0.7")
+               stroke=GREY if colour == off else "none", stroke_width="1.2")
         value = top if i in (0, 3) else top - bottom
         f.text(cx, py(top) - 8, f"{value:,.0f}", cls="sm bold")
         f.text(cx, base + 18, label, cls="sm dim")
@@ -2837,9 +2850,9 @@ def capital_required() -> Fig:
     f = vcard()
 
     _waterfall(f, 352,
-               [("insurance", M_INS, BLUE), ("market", M_MKT, TEAL),
-                ("credit", M_CRD, AMBER), ("ops", M_OPS, VIOLET),
-                ("divers.", -DIVERS, GREEN), ("required", None, ROSE)],
+               [("insurance", M_INS, GREY), ("market", M_MKT, GREY),
+                ("credit", M_CRD, GREY), ("ops", M_OPS, GREY),
+                ("divers.", -DIVERS, GREY), ("required", None, INK)],
                x0=28, x1=334, top=236, bar_frac=0.66,
                fmt=lambda v: f"{v:,.0f}" if v >= 0 else f"−{-v:,.0f}")
     return f

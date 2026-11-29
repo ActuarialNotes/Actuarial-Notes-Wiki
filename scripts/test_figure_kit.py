@@ -88,13 +88,16 @@ def token_hexes() -> dict[str, tuple[str, str]]:
 # Which app token each figure variable is a transcription of. This map *is* the
 # contract in `figure_kit`'s palette comment, written where a test can hold it.
 MIRRORS = {
-    "--surf": "--card",
+    "--surf": "--ground",
     "--edge": "--border",
     "--ink": "--foreground",
     "--dim": "--muted-foreground",
     "--grid": "--accent",
     "--soft": "--muted",
     "--axis": "--input",
+    "--s1": "--foreground",
+    "--s2": "--level-2",
+    "--s3": "--level-1",
 }
 
 
@@ -122,10 +125,10 @@ class ContrastHolds(unittest.TestCase):
     def test_series_colours_clear_3_to_1_on_both_surfaces(self):
         # 3:1 is the WCAG bar for a graphical object; these are strokes, fills
         # and chips, never body text.
-        for colour in fk.SERIES:
-            for surface in (LIGHT["--surf"], DARK["--surf"]):
-                with self.subTest(colour=colour, surface=surface):
-                    self.assertGreaterEqual(round(contrast(colour, surface), 2), 3.0)
+        for scheme in (LIGHT, DARK):
+            for ink in ("--s1", "--s2", "--s3"):
+                with self.subTest(scheme=scheme["--surf"], ink=ink):
+                    self.assertGreaterEqual(round(contrast(scheme[ink], scheme["--surf"]), 2), 3.0)
 
     def test_text_greys_clear_4_5_to_1(self):
         for scheme in (LIGHT, DARK):

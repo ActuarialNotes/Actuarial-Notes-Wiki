@@ -28,6 +28,7 @@ from __future__ import annotations
 import math
 
 from figure_kit import (
+    INK, GREY, DIM,
     AMBER, BLUE, GREEN, ROSE, SERIES, VIOLET,
     Axes, Fig, brace, vaxes, vcard,
     BX0, BY0, BX1, BY1, BCX, BCY,
@@ -497,10 +498,12 @@ def random_intercept_slope() -> Fig:
     for i, (b0, b1) in enumerate(_TERR):
         a, s = 0.98 + b0, 0.06 + (b1 - 0.037) * 4.0
         lines.append((a, s))
-        ax.polyline([(0, a), (4.3, a + s * 4.3)], colour=SERIES[i % len(SERIES)],
-                    width=1.8)
-        ax.point(0, a, colour=SERIES[i % len(SERIES)], r=3)
-    ax.polyline([(0, 0.98), (4.3, 0.98 + 0.06 * 4.3)], colour="var(--ink)", width=2.2,
+        # One territory is the one being read (its slope is marked below); the
+        # others are context, in grey.
+        colour, width = (INK, 2) if i == 0 else (DIM, 1.5)
+        ax.polyline([(0, a), (4.3, a + s * 4.3)], colour=colour, width=width)
+        ax.point(0, a, colour=colour, r=3)
+    ax.polyline([(0, 0.98), (4.3, 0.98 + 0.06 * 4.3)], colour=GREY, width=2.4,
                 dash=True)
     # the intercepts' spread, bracketed on the y axis
     lo, hi = min(a for a, _ in lines), max(a for a, _ in lines)
@@ -519,7 +522,7 @@ def random_intercept_slope() -> Fig:
     p1 = (x0 + r * math.cos(t_mean), y0 + r * math.sin(t_mean))
     p2 = (x0 + r * math.cos(t_own), y0 + r * math.sin(t_own))
     f.path(f"M{p1[0]:.1f},{p1[1]:.1f} A{r},{r} 0 0 0 {p2[0]:.1f},{p2[1]:.1f}",
-           cls="thin", stroke=BLUE, stroke_width="1.6")
+           cls="thin", stroke=INK, stroke_width="1.6")
     tm = (t_mean + t_own) / 2
     f.text(x0 + (r + 16) * math.cos(tm), y0 + (r + 16) * math.sin(tm) + 4, "b₁ᵢ",
            cls="bold")

@@ -44,37 +44,54 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 # ── palette ──────────────────────────────────────────────────────────────────
-# Series colours are fixed hexes and do not swap by theme: they are the *data*
-# layer, and a curve that changed hue between modes would stop being the same
-# series. Each clears 3:1 — the WCAG bar for a graphical object — against both
-# surfaces (#ffffff and #171717). They are strokes, fills and chips, never body
-# text, so 3:1 rather than 4.5:1 is the bar that applies; run
-# `python3 -m unittest scripts.test_figure_kit` to re-check after an edit.
-BLUE = "#3b82f6"
-AMBER = "#d97706"
-GREEN = "#059669"
-ROSE = "#e11d48"
-VIOLET = "#7c3aed"
-TEAL = "#0d9488"
-SERIES = [BLUE, AMBER, GREEN, VIOLET, ROSE, TEAL]
+# Black and white (docs/image-refresh-plan.md, decision I1). A figure has no hue
+# of its own: green, red and amber mean answer states in the app, and the exam's
+# colour belongs to its logo alone (docs/redesign-spec.md §2.1). What a hue used
+# to tell apart is told by three inks, by pattern (`Fig.hatch`) and by labels
+# written where the thing is.
+#
+#     INK   ← --foreground   the one thing the figure is about
+#     GREY  ← --level-2      the second series, the rest of the picture
+#     DIM   ← --level-1      the third series, context
+#
+# Each clears 3:1 (the WCAG bar for a graphical object) against the ground in
+# both themes; `--level-1` only just. The line colour does not, so it is kept
+# for gridlines and hairlines. They swap by theme like the neutrals, so the
+# constants are CSS variables, not hexes.
+INK = "var(--s1)"
+GREY = "var(--s2)"
+DIM = "var(--s3)"
+
+# The six hue names every builder was written with, mapped onto the three inks
+# so an untouched builder still draws. A builder whose meaning rode on telling
+# two of these apart is redrawn rather than left to the mapping.
+BLUE = INK
+ROSE = INK
+AMBER = GREY
+VIOLET = GREY
+GREEN = DIM
+TEAL = DIM
+SERIES = [BLUE, AMBER, GREEN, VIOLET, ROSE, TEAL]   # six long, as builders index it
 
 # The neutrals are not a palette of this module's own: they are the quiz app's
 # tokens, read out of `quiz/src/index.css` as hex. Those tokens are achromatic
-# (`0 0% L%`), so this is an exact transcription rather than a match by eye —
-# which is the point. A figure drawn in zinc and slate sat on a concept page as
-# a faintly blue panel on a neutral ground; drawn in these, its surface *is* the
-# card behind it. Keep the two in step: move a token in index.css and you move
-# it here, then regenerate.
+# (`0 0% L%`), so this is an exact transcription rather than a match by eye.
+# Keep the two in step: move a token in index.css and you move it here, then
+# regenerate. `--surf` is the ground, not a card: the redesign draws no filled
+# surfaces, so a figure sits on the page and its `--edge` hairline is its frame.
 #
-#     --surf  ← --card              --grid  ← --accent
+#     --surf  ← --ground            --grid  ← --accent
 #     --edge  ← --border            --soft  ← --muted
 #     --ink   ← --foreground        --axis  ← --input
-#     --dim   ← --muted-foreground
+#     --dim   ← --muted-foreground  --s1    ← --foreground
+#     --s2    ← --level-2           --s3    ← --level-1
 LIGHT = """--surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
-  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;"""
+  --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
+  --s1: #000000; --s2: #575757; --s3: #949494;"""
 
-DARK = """--surf: #171717; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
-  --grid: #333333; --soft: #242424; --axis: #6b6b6b;"""
+DARK = """--surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
+  --grid: #333333; --soft: #242424; --axis: #6b6b6b;
+  --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c;"""
 
 def _indent(block: str) -> str:
     """Re-indent a palette block's continuation lines by one more level."""
@@ -238,6 +255,22 @@ class Fig:
             )
         return mid
 
+    def hatch(self, colour: str = GREY, gap: float = 6, angle: float = 45,
+              width: float = 1.3) -> str:
+        """A fill of parallel lines, for what a hue used to set apart: a
+        negative, a deduction, a region that is *not* the one in question.
+        Returns the `url(#…)` to pass as a `fill`."""
+        pid = "h" + "".join(c for c in f"{colour}{gap}{angle}{width}" if c.isalnum())
+        if pid not in self._marker_ids:
+            self._marker_ids.add(pid)
+            self.defs.append(
+                f'<pattern id="{pid}" patternUnits="userSpaceOnUse" width="{_fmt(gap)}" '
+                f'height="{_fmt(gap)}" patternTransform="rotate({_fmt(angle)})">'
+                f'<line x1="0" y1="0" x2="0" y2="{_fmt(gap)}" stroke="{colour}" '
+                f'stroke-width="{_fmt(width)}"/></pattern>'
+            )
+        return f"url(#{pid})"
+
     def legend(self, x, y, items, gap=16, swatch=13) -> None:
         """items: list of (colour, label). Stacked vertically, left-aligned."""
         for i, (colour, label) in enumerate(items):
@@ -299,7 +332,7 @@ class Fig:
             f"  {THEME_ANCHORS}{defs}\n"
             f'  <g class="art">\n'
             f'    <rect class="card" x="0.6" y="{_fmt(self.oy + 0.6)}" width="{_fmt(self.w - 1.2)}" '
-            f'height="{_fmt(self.h - 1.2)}" rx="10"/>\n'
+            f'height="{_fmt(self.h - 1.2)}" rx="18"/>\n'
             f"    {body}\n  </g>\n</svg>\n"
         )
 
@@ -705,7 +738,7 @@ def fmt_money(v: float) -> str:
 
 __all__ = [
     "Fig", "Axes", "axes", "timeline", "cash_arrow", "brace", "venn2", "universe",
-    "stacked_bars", "fmt_money", "BLUE", "AMBER", "GREEN", "ROSE", "VIOLET", "TEAL",
+    "stacked_bars", "fmt_money", "INK", "GREY", "DIM", "BLUE", "AMBER", "GREEN", "ROSE", "VIOLET", "TEAL",
     "SERIES", "vcard", "vaxes", "VW", "VH", "BX0", "BY0", "BX1", "BY1",
     "BW", "BH", "BCX", "BCY", "OY", "MARGIN",
     "person", "building", "tower", "document", "house", "car", "coins", "scales",

@@ -16,6 +16,7 @@ from __future__ import annotations
 import math
 
 from figure_kit import (
+    INK, GREY, DIM,
     AMBER, BLUE, GREEN, ROSE, SERIES, VIOLET,
     Axes, Fig, brace, universe, vaxes, vcard, venn2,
     BCX,
@@ -483,7 +484,7 @@ def law_of_total_probability() -> Fig:
     f = vcard()
 
     x0, y0, w, h = 26, 92, 308, 280
-    f.rect(x0, y0, w, h, rx=8, fill="var(--soft)", stroke="var(--edge)", stroke_width="1")
+    f.rect(x0, y0, w, h, rx=8, fill="none", stroke="var(--edge)", stroke_width="1")
     parts = [("F₁", 0.30, 0.10, BLUE), ("F₂", 0.25, 0.40, AMBER),
              ("F₃", 0.25, 0.20, GREEN), ("F₄", 0.20, 0.05, VIOLET)]
     ecx, ecy, erx, ery = 180, 262, 136, 74
@@ -492,18 +493,24 @@ def law_of_total_probability() -> Fig:
     x, pieces, values = x0, [], []
     for lab, frac, q, colour in parts:
         pw = w * frac
-        f.rect(x, y0, pw, h, fill=colour, fill_opacity="0.1")
-        f.line(x, y0, x, y0 + h, cls="", stroke="var(--edge)", stroke_width="1")
+        if x > x0:
+            f.line(x, y0, x, y0 + h, cls="", stroke="var(--axis)", stroke_width="1.2")
         f.text(x + pw / 2, y0 + 24, lab, cls="bold")
+        # E ∩ Fᵢ: one shade for the whole of E, cut by the column lines that
+        # run on through it, so each piece reads as E inside its own column.
         pieces.append(f'<rect x="{x:.2f}" y="{ecy - ery}" width="{pw:.2f}" '
-                      f'height="{2 * ery}" fill="{colour}" fill-opacity="0.55"/>')
+                      f'height="{2 * ery}" fill="var(--soft)"/>')
         lo, hi = max(x, ecx - erx), min(x + pw, ecx + erx)
         values.append(((lo + hi) / 2, f"{frac * q:.2f}"))
         x += pw
     f.raw(f'<g clip-path="url(#ltpB)">{"".join(pieces)}</g>')
+    x = x0
+    for _, frac, _, _ in parts[:-1]:
+        x += w * frac
+        f.line(x, ecy - ery, x, ecy + ery, cls="", stroke="var(--axis)", stroke_width="1.2")
     for vx, v in values:
         f.text(vx, ecy + 5, v, cls="sm bold")
-    f.ellipse(ecx, ecy, erx, ery, fill="none", stroke=ROSE, stroke_width="2")
+    f.ellipse(ecx, ecy, erx, ery, fill="none", stroke=INK, stroke_width="2.4")
     f.text(ecx, ecy - ery - 10, "E", cls="bold")
     return f
 
@@ -1425,21 +1432,27 @@ def covariance() -> Fig:
     f = vcard()
 
     px0, py0, side = 70, 90, 256
-    f.rect(px0, py0, side, side, rx=4, fill="var(--soft)", stroke="var(--edge)",
-           stroke_width="1")
     mx, my = px0 + side / 2, py0 + side / 2
-    for qx, qy, sign, colour in ((0, 0, "−", ROSE), (1, 0, "+", GREEN),
-                                 (0, 1, "+", GREEN), (1, 1, "−", ROSE)):
+    # The sign of the product of deviations, by pattern: the two quadrants that
+    # add to the covariance are shaded, the two that take from it hatched.
+    minus = f.hatch(DIM, gap=7)
+    for qx, qy, sign in ((0, 0, "−"), (1, 0, "+"), (0, 1, "+"), (1, 1, "−")):
         rx_, ry_ = px0 + qx * side / 2, py0 + qy * side / 2
-        f.rect(rx_, ry_, side / 2, side / 2, fill=colour, fill_opacity="0.12")
-        f.text(rx_ + side / 4, ry_ + side / 4 + 5, sign, cls="bold")
-    f.line(mx, py0, mx, py0 + side, cls="thin", stroke="var(--dim)", stroke_width="1.2")
-    f.line(px0, my, px0 + side, my, cls="thin", stroke="var(--dim)", stroke_width="1.2")
+        f.rect(rx_, ry_, side / 2, side / 2,
+               fill=minus if sign == "−" else "var(--soft)")
+    f.rect(px0, py0, side, side, rx=4, fill="none", stroke="var(--edge)",
+           stroke_width="1")
+    f.line(mx, py0, mx, py0 + side, cls="thin", stroke="var(--axis)", stroke_width="1.2")
+    f.line(px0, my, px0 + side, my, cls="thin", stroke="var(--axis)", stroke_width="1.2")
     for z1, z2 in _std_normals(7, 60):
         x = mx + z1 * side / 6.4
         y = my - (0.72 * z1 + 0.7 * z2) * side / 6.4
         if px0 + 3 < x < px0 + side - 3 and py0 + 3 < y < py0 + side - 3:
-            f.circle(x, y, 3, fill=BLUE, fill_opacity="0.8")
+            f.circle(x, y, 3.2, fill=INK, stroke="var(--surf)", stroke_width="1")
+    for qx, qy, sign in ((0, 0, "−"), (1, 0, "+"), (0, 1, "+"), (1, 1, "−")):
+        cx_, cy_ = px0 + (qx + 0.5) * side / 2, py0 + (qy + 0.5) * side / 2
+        f.circle(cx_, cy_, 15, fill="var(--surf)", stroke="var(--edge)", stroke_width="1")
+        f.text(cx_, cy_ + 7, sign, cls="bold", style="font-size:20px")
     f.subtext(mx, py0 + side + 18, "μ", "X", cls="sm dim")
     f.subtext(px0 - 8, my + 4, "μ", "Y", cls="sm dim", anchor="end")
     return f

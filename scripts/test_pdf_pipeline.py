@@ -536,6 +536,32 @@ class TestPublisherTextDefects(unittest.TestCase):
         self.assertEqual(b["samples"], ["Duty of care is owed by both."])
         self.assertEqual(px.SAMPLE_LEAD_RE.sub("", "Sample size was small."), "Sample size was small.")
 
+    def test_a_blank_report_heading_still_files_each_part_s_commentary(self):
+        # Exam 6U Fall 2018 Q1: the report's header row is blank, and every
+        # part's commentary was read as part b's last sample.
+        parsed = px.parse_cas_question(
+            "TOTAL POINT VALUE: 2\nSAMPLE ANSWERS\nPart a: 1 point\n- One\n"
+            "Part b: 1 point\n- Two\n\n"
+            "Candidates were expected to understand the whole question.\n"
+            "Part a\nCandidates were expected to compare them.\n"
+            "Part b\nCandidates were expected to relate it.\n"
+        )
+        a, b = parsed["parts"]
+        self.assertEqual((a["samples"], b["samples"]), (["- One"], ["- Two"]))
+        self.assertEqual(a["report"], "Candidates were expected to compare them.")
+        self.assertEqual(b["report"], "Candidates were expected to relate it.")
+        self.assertEqual(parsed["examiner_report"], "Candidates were expected to understand the whole question.")
+
+    def test_a_heading_that_starts_with_sample_keeps_the_word(self):
+        # Exam 6U Fall 2018 Q2: `Sample Responses for part i` lost "Sample".
+        parsed = px.parse_cas_question(
+            "TOTAL POINT VALUE: 1\nSAMPLE ANSWERS\nPart a: 1 point\n"
+            "Sample Responses for part i\n- Licensing\n"
+        )
+        self.assertEqual(parsed["parts"][0]["samples"], ["Sample Responses for part i\n- Licensing"])
+        for heading in ("Sample Responses for part (ii)", "Sample answers include:"):
+            self.assertEqual(px.SAMPLE_LEAD_RE.sub("", heading, count=1), heading)
+
 
 def _page(number: int, text: str) -> "px.Page":
     """A Page carrying one text block, the way `read_pages` builds one."""

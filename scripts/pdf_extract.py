@@ -1256,6 +1256,10 @@ def parse_cas_question(text: str) -> dict:
     report_at = CAS_REPORT_RE.search(text)
     samples_block = text[sample_at.end() : report_at.start() if report_at else len(text)] if sample_at else ""
     report_block = text[report_at.end() :] if report_at else ""
+    if sample_at and not report_at:
+        cut = _unlabelled_report_start(samples_block)
+        if cut is not None:
+            samples_block, report_block = samples_block[:cut], samples_block[cut:]
 
     parts: dict[str, CasPart] = {}
     for label, points_text, chunk in _split_parts(samples_block):
@@ -1286,6 +1290,35 @@ def parse_cas_question(text: str) -> dict:
         "alternatives": samples[1:],
         "parts": [asdict(parts[k]) for k in sorted(parts)],
     }
+
+
+# The commentary's own opening line, where a report leaves its
+# `EXAMINER'S REPORT` heading row blank.
+REPORT_OPENING_RE = re.compile(r"(?m)^[ \t]*Candidates (?:were|are) expected\b")
+
+
+def _unlabelled_report_start(block: str) -> int | None:
+    """Where the commentary starts in a question whose report heading is blank.
+
+    Exam 6U Fall 2018 Q1 prints its `EXAMINER'S REPORT` header row empty, so
+    with no heading to split on, every part's commentary was read as part d's
+    last sample answer. The commentary still letters its parts again from `a`,
+    with no points, after the samples' last part: the report starts there, or
+    at the `Candidates were expected…` paragraph just before it that speaks to
+    the whole question. None when the parts never start over.
+    """
+    seen = ""
+    last_start = 0
+    for m in CAS_PART_RE.finditer(block):
+        label = m.group(1).lower()
+        if label > seen:
+            seen, last_start = label, m.start()
+        elif label == "a" and seen > "a" and not m.group(2):
+            opening = None
+            for o in REPORT_OPENING_RE.finditer(block, last_start, m.start()):
+                opening = o
+            return opening.start() if opening else m.start()
+    return None
 
 
 def _split_parts(block: str) -> list[tuple[str, str | None, str]]:
@@ -1321,8 +1354,13 @@ SAMPLE_LABEL_RE = re.compile(
 # `Sample (two of the following)`, `Samples (any 2 of the following 3)`, or
 # `Sample Duty of care is owed…` where reflow joined the label to the answer.
 # The label goes; a qualifier in brackets is the publisher's and stays.
+# A heading that starts with the word — `Sample Responses for part (i)`,
+# `Sample answers include:` — is the publisher's and stays: once the optional
+# `Responses` is given back, `Sample` alone would otherwise match before the
+# capital R (Exam 6U Fall 2018 lost the word from five parts' first heading).
 SAMPLE_LEAD_RE = re.compile(
-    r"^(?i:samples?(?:[ \t]+(?:answers?|responses?))?)[ \t]*:?[ \t]*(?=\(|\n|[A-Z]|$)"
+    r"^(?i:samples?(?:[ \t]+(?:answers?|responses?))?)[ \t]*:?[ \t]*"
+    r"(?!(?i:answers?|responses?)\b)(?=\(|\n|[A-Z]|$)"
 )
 
 

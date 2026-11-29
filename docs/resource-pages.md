@@ -280,6 +280,8 @@ In order:
    `Available from` link must be here); then the content outline or syllabus that gave
    the scope; then anything else (a publisher's contents page for a book with no free
    copy, a library record, errata).
+   The note is for the vault and its auditors: the app shows each entry as its link alone
+   (`trimSourceNotes` in `quiz/src/lib/resourceContents.ts`).
 
 ### 2.4 What may appear, and where it comes from
 

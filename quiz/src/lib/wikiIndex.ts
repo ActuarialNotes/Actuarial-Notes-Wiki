@@ -99,7 +99,14 @@ function parseFrontmatter(raw: string): Record<string, string> {
 }
 
 let bundledIndex: WikiIndexItem[] | null = null
-export function setWikiIndexBundle(items: WikiIndexItem[]): void { bundledIndex = items }
+// `category` + NUL + lower-cased name, for every item of the bundled index:
+// built on the first lookup, so a page asking about each of its links costs a
+// set lookup per link rather than a pass over thousands of items.
+let indexKeys: Set<string> | null = null
+export function setWikiIndexBundle(items: WikiIndexItem[]): void {
+  bundledIndex = items
+  indexKeys = null
+}
 
 /**
  * The bundled index if it has been set, synchronously — for a surface that has
@@ -123,9 +130,9 @@ export function isInWikiIndex(kind: string, name: string): boolean {
     kind === 'resource' ? ['document'] :
     kind === 'concept' ? ['concept', 'document'] :
     [kind]
-  return bundledIndex.some(
-    item => categories.includes(item.category) && item.name.toLowerCase() === nameLower
-  )
+  if (!indexKeys) indexKeys = new Set(bundledIndex.map(item => `${item.category}\0${item.name.toLowerCase()}`))
+  const keys = indexKeys
+  return categories.some(category => keys.has(`${category}\0${nameLower}`))
 }
 
 export async function buildWikiIndex(): Promise<WikiIndexItem[]> {

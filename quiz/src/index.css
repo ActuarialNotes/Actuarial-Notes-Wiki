@@ -2013,11 +2013,13 @@ summary .katex-display,
 
    - **One curve, one pace.** Every move runs on `--paper-ease` over
      `--paper-duration`. The curve is the **smear cut** (lib/motion.ts): the
-     sheet eases off its place to 20% of the way at 40% of the time, skips to
-     78% in a single frame, and eases into place over the rest, still
-     visibly arriving up to the frame the real page takes over. The skip is
-     the point: the in-betweens of a fast move are left out, as hand-drawn
-     animation does, so a move reads as a snap rather than a glide.
+     sheet leaves its place on the first frame, reaches 25% of the way at 25%
+     of the time, skips to 80% in a single frame, and eases into place over
+     the rest, still visibly arriving up to the frame the real page takes
+     over. The skip is the point: the in-betweens of a fast move are left
+     out, as hand-drawn animation does, so a move reads as a snap rather than
+     a glide. Nothing may start at rest: a sheet that holds still for the
+     first frames after a tap reads as the app lagging.
    - **The last frame is the page.** Each move ends with its arriving sheet
      exactly where the page itself lies (no leftover transform, scale or
      opacity), so the hand-off from the picture to the live page is
@@ -2029,7 +2031,7 @@ summary .katex-display,
    The page stays live under the pictures (pointer-events: none), so a click
    during a slide lands on the page that is arriving. */
 :root {
-  --paper-duration: 400ms;
+  --paper-duration: 300ms;
   /* The fallback, for a browser that can't draw linear(); the smear cut is
      set just below. */
   --paper-ease: cubic-bezier(0.25, 0.6, 0.3, 1);
@@ -2040,12 +2042,12 @@ summary .katex-display,
   --paper-under-opacity: 0.6;
 }
 /* The smear cut (lib/motion.ts, where this is generated and held to by a
-   test): ease out of the old place to 20% of the way at 40% of the time, skip
-   to 78% in one frame, ease into the new place. Two points at 40% are what
+   test): leave the old place at once, 25% of the way at 25% of the time, skip
+   to 80% in one frame, ease into the new place. Two points at 25% are what
    make linear() jump. */
 @supports (animation-timing-function: linear(0, 1)) {
   :root {
-    --paper-ease: linear(0, 0.002 5%, 0.007 10%, 0.017 15%, 0.031 20%, 0.05 25%, 0.076 30%, 0.113 35%, 0.2 40%, 0.78 40%, 0.9 47.5%, 0.938 55%, 0.962 62.5%, 0.978 70%, 0.988 77.5%, 0.995 85%, 0.999 92.5%, 1);
+    --paper-ease: linear(0, 0.024 3.13%, 0.052 6.25%, 0.083 9.38%, 0.116 12.5%, 0.15 15.63%, 0.184 18.75%, 0.218 21.88%, 0.25 25%, 0.8 25%, 0.909 34.38%, 0.944 43.75%, 0.965 53.13%, 0.98 62.5%, 0.989 71.88%, 0.996 81.25%, 0.999 90.63%, 1);
   }
 }
 
@@ -2282,11 +2284,11 @@ summary .katex-display,
    `position: fixed` menu opened inside it (style guide §8.3). */
 .paper-scrim,
 .paper-fade {
-  animation: paper-scrim-in 200ms ease-out backwards;
+  animation: paper-scrim-in 160ms ease-out backwards;
 }
 .paper-scrim > :not([aria-hidden="true"]),
 .paper-drop {
-  animation: paper-set-on 320ms var(--paper-ease) backwards;
+  animation: paper-set-on 240ms var(--paper-ease) backwards;
 }
 @keyframes paper-scrim-in { from { opacity: 0; } }
 @keyframes paper-set-on {

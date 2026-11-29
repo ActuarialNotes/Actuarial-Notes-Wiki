@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
-import { fetchAllQuestions } from '@/lib/github'
-import { isAnswerCorrect, isMultiPartAnswerComplete, parseAllQuestions, type Question, type SelfGrade } from '@/lib/parser'
+import { isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
 import { pendingAnswerFor, tagPendingAnswer, type PendingAnswer } from '@/lib/pendingAnswer'
 import { examDisplayName, wikiRoute } from '@/lib/wikiRoutes'
 import { bankLabelFor } from '@/lib/examIds'
@@ -50,8 +50,8 @@ export default function WikiQuestion() {
 
   useEffect(() => {
     let cancelled = false
-    fetchAllQuestions()
-      .then(raw => { if (!cancelled) setQuestions(parseAllQuestions(raw)) })
+    loadParsedQuestions()
+      .then(all => { if (!cancelled) setQuestions(all) })
       .catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true }
   }, [])

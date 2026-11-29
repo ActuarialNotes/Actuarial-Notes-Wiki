@@ -108,8 +108,8 @@ test.describe('tab-switch view transitions', () => {
     await expect(page.getByRole('heading', { name: 'Exam P-1', level: 1 })).toBeVisible()
     const runs = () => page.evaluate(() => (window as unknown as { __runs: number[] }).__runs)
     await expect.poll(async () => (await runs()).length).toBe(1)
-    // `--paper-duration` is 400ms; a move cut short ends within a frame or two.
-    expect((await runs())[0]).toBeGreaterThan(300)
+    // `--paper-duration` is 300ms; a move cut short ends within a frame or two.
+    expect((await runs())[0]).toBeGreaterThan(220)
   })
 
   test('a popup is drawn leaving, and is gone', async ({ page }) => {

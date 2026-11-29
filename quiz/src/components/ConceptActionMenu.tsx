@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { BookOpen, CheckCheck, Play, TrendingUp } from 'lucide-react'
-import { fetchAllQuestions, fetchWikiFile } from '@/lib/github'
+import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
-import { filterQuestions, parseAllQuestions } from '@/lib/parser'
+import { filterQuestions } from '@/lib/parser'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
 import { useFlashcards } from '@/hooks/useFlashcards'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -201,15 +202,14 @@ export function ConceptActionMenu({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, content, fetchedContent, entry.kind, entry.name])
 
-  // How many questions are tagged to this concept (the Start Quiz count). fetchAllQuestions is cached, so this costs one
-  // parse per entry.
+  // How many questions are tagged to this concept (the Start Quiz count), over
+  // the bank parsed once for the whole app.
   useEffect(() => {
     if (!open || more || entry.kind !== 'concept') return
     let cancelled = false
-    fetchAllQuestions()
-      .then(rawFiles => {
+    loadParsedQuestions()
+      .then(all => {
         if (cancelled) return
-        const all = parseAllQuestions(rawFiles)
         setQuestionCount(filterQuestions(all, { concept: entry.name }).length)
       })
       .catch(() => {})

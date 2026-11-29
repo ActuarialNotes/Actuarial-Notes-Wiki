@@ -2,8 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ClosesForConcept } from '@/hooks/useConceptPopup'
 import { useNavigate } from 'react-router-dom'
 import { Loader2, Play, X } from 'lucide-react'
-import { fetchAllQuestions } from '@/lib/github'
-import { parseAllQuestions } from '@/lib/parser'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
 import type { Question } from '@/lib/parser'
 import { hrefToEntryRef } from '@/lib/wikiRoutes'
 import { QuestionSearchRow } from '@/components/QuestionSearchRow'
@@ -55,10 +54,9 @@ export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: Con
     let cancelled = false
     setLoading(true)
     setError(null)
-    fetchAllQuestions()
-      .then(raw => {
+    loadParsedQuestions()
+      .then(all => {
         if (cancelled) return
-        const all = parseAllQuestions(raw)
         const filtered = all.filter(q =>
           q.wiki_link.some(link => linkMatchesConcept(link, conceptName))
         )

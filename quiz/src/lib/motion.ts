@@ -1,20 +1,25 @@
 // **The smear cut**, the app's one curve for anything that moves. A thing
-// eases out of its place, the middle of the journey is skipped in a single
+// leaves its place at once, the middle of the journey is skipped in a single
 // frame, and it eases into its new place: the "snap" of hand-drawn
 // animation, where the in-betweens of a fast move are left out. It is
 // `--paper-ease` in index.css, `SMEAR_EASING` for `element.animate`, and
 // `smearAt` for a value a script steps itself (a number counting).
 // docs/style-guide.md §9.
 
-/** Where in the move (0 to 1) the cut falls. */
-export const SMEAR_CUT = 0.4
+/** Where in the move (0 to 1) the cut falls: early, so the move is mostly made at once. */
+export const SMEAR_CUT = 0.25
 /** How far along the thing has come when the cut is made. */
-export const SMEAR_FROM = 0.2
+export const SMEAR_FROM = 0.25
 /** How far along it is the frame after the cut. */
-export const SMEAR_TO = 0.78
+export const SMEAR_TO = 0.8
 
-/** The two ramps, as cubic Béziers: speeding up into the cut, slowing after it. */
-const RAMP_IN: Bezier = [0.6, 0, 1, 0.6]
+/**
+ * The two ramps, as cubic Béziers: into the cut, and slowing after it. The
+ * first leaves its place already moving: a ramp that starts at rest (it was
+ * `cubic-bezier(0.6, 0, 1, 0.6)`) holds the old picture still for the first
+ * tenth of a second after a tap, which reads as the app lagging, not as a snap.
+ */
+const RAMP_IN: Bezier = [0.3, 0.2, 0.7, 0.7]
 const RAMP_OUT: Bezier = [0, 0.6, 0.35, 1]
 
 /** The curve the app used before the smear, for a browser without `linear()`. */

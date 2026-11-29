@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
-import { fetchAllQuestions } from '@/lib/github'
-import { parseAllQuestions } from '@/lib/parser'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
 import type { Question } from '@/lib/parser'
 import { hrefToEntryRef } from '@/lib/wikiRoutes'
 import { slugForLink } from '@/lib/conceptMatch'
@@ -110,9 +109,8 @@ export function useConceptLearningHistory(conceptName: string): ConceptLearningH
       // from the linked questions keeps the read self-consistent with the write
       // path; querying by the display name alone misses aliased concepts and
       // returns a blank graph.
-      const allQuestionsRaw = await fetchAllQuestions()
+      const allQuestions = await loadParsedQuestions()
       if (cancelled) return
-      const allQuestions = parseAllQuestions(allQuestionsRaw)
 
       const matchingQuestions = allQuestions.filter(q =>
         q.wiki_link.some(link => linkMatchesConcept(link, conceptName)),

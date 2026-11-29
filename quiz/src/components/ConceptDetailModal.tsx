@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BookOpen, ChevronDown, ChevronLeft, ChevronRight, Loader2, Play, X } from 'lucide-react'
-import { fetchWikiFile, fetchAllQuestions } from '@/lib/github'
-import { parseAllQuestions } from '@/lib/parser'
+import { fetchWikiFile } from '@/lib/github'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
 import type { Question, Difficulty } from '@/lib/parser'
 import { hrefToEntryRef, wikiRoute } from '@/lib/wikiRoutes'
 import { LatexText } from '@/components/LatexText'
@@ -231,10 +231,9 @@ export function ConceptDetailModal({
     let cancelled = false
     setQuestionsLoading(true)
     setQuestionsError(null)
-    fetchAllQuestions()
-      .then(raw => {
+    loadParsedQuestions()
+      .then(all => {
         if (cancelled) return
-        const all = parseAllQuestions(raw)
         setQuestions(all.filter(q => q.wiki_link.some(link => linkMatchesConcept(link, currentConceptName))))
       })
       .catch(() => {

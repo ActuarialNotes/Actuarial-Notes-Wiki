@@ -897,10 +897,13 @@ The browser's View Transitions API does the drawing. The app supplies two things
 Rules to keep — the first three are what make it read as *one* motion rather than several:
 
 - **One curve, one pace: the smear cut.** Every move — page, question, dialog — runs on
-  `--paper-ease` over `--paper-duration` (400ms). The curve ramps the sheet off its place to
-  20% of the way at 40% of the time, cuts to 78% in a single frame, and ramps it into place
-  over the remaining 60%, so it is still visibly arriving when the real page takes over. The
-  ramps are `cubic-bezier(0.6, 0, 1, 0.6)` and `cubic-bezier(0, 0.6, 0.35, 1)`; change them,
+  `--paper-ease` over `--paper-duration` (300ms). The curve moves the sheet off its place
+  from the first frame, to 25% of the way at 25% of the time, cuts to 80% in a single frame,
+  and eases it into place over the remaining 75%, so it is still visibly arriving when the
+  real page takes over. Never start a move at rest: until 2026-11-29 the first ramp was an
+  ease-in that held the old picture still for the first tenth of a second after a tap, and
+  the app read as laggy. The ramps are `cubic-bezier(0.3, 0.2, 0.7, 0.7)` and
+  `cubic-bezier(0, 0.6, 0.35, 1)`; change them,
   or the cut, in `lib/motion.ts` and paste its `SMEAR_LINEAR` into `index.css` (the test says
   when the two disagree). Don't add a second curve for a new move.
 - **The last frame is the page.** Every move ends with the arriving sheet exactly where the

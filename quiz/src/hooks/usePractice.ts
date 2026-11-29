@@ -5,22 +5,12 @@
 // the page that shows a count, and parsed once for every button after it.
 
 import { useEffect, useMemo, useState } from 'react'
-import { fetchAllQuestions } from '@/lib/github'
-import { filterQuestions, parseAllQuestions, type Question, type QuestionFilter } from '@/lib/parser'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { filterQuestions, type Question, type QuestionFilter } from '@/lib/parser'
 import type { LaunchSettings } from '@/lib/quizBuilder'
 import { loadConceptLinks } from '@/lib/quizConceptLinks'
 import { loadTimed } from '@/lib/quizTiming'
 import { loadRevealMode } from '@/lib/revealMode'
-
-let bank: Promise<Question[]> | null = null
-
-function loadBank(): Promise<Question[]> {
-  bank ??= fetchAllQuestions().then(parseAllQuestions).catch(err => {
-    bank = null
-    throw err
-  })
-  return bank
-}
 
 /** The parsed bank, or null until it has loaded. Pass false to leave it unfetched. */
 export function useQuestionBank(enabled = true): Question[] | null {
@@ -28,7 +18,7 @@ export function useQuestionBank(enabled = true): Question[] | null {
   useEffect(() => {
     if (!enabled) return
     let cancelled = false
-    loadBank().then(q => { if (!cancelled) setQuestions(q) }).catch(() => {})
+    loadParsedQuestions().then(q => { if (!cancelled) setQuestions(q) }).catch(() => {})
     return () => { cancelled = true }
   }, [enabled])
   return questions

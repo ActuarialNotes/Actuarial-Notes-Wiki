@@ -11,8 +11,8 @@ import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import { supabase } from '@/lib/supabase'
 import type { QuizSession, QuestionResponse } from '@/lib/supabase'
 import { useAuth } from '@/hooks/useAuth'
-import { fetchAllQuestions } from '@/lib/github'
-import { parseAllQuestions } from '@/lib/parser'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import type { Question } from '@/lib/parser'
 import { ExamHeatmap } from '@/components/ExamHeatmap'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import { SessionRow, type SessionDetail } from '@/components/SessionRow'
@@ -85,17 +85,17 @@ export function ActiveExamCard({
 
     setSessionDetails(prev => new Map(prev).set(sessionId, { loading: true, error: null, items: [] }))
     try {
-      const [responsesResult, rawFiles] = await Promise.all([
+      const [responsesResult, allQuestions] = await Promise.all([
         supabase
           .from('question_responses')
           .select('*')
           .eq('session_id', sessionId)
           .eq('user_id', user.id)
           .order('answered_at', { ascending: true }),
-        fetchAllQuestions(),
+        loadParsedQuestions(),
       ])
       if (responsesResult.error) throw new Error(responsesResult.error.message)
-      const questionMap = new Map(parseAllQuestions(rawFiles).map(q => [q.id, q]))
+      const questionMap = new Map(allQuestions.map((q: Question) => [q.id, q]))
       const items = (responsesResult.data ?? []).map((r: QuestionResponse) => ({
         response: r,
         question: questionMap.get(r.question_id) ?? null,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { tweenMs, tweenValue } from './countTween'
+import { SMEAR_FROM, SMEAR_TO } from './motion'
 
 describe('tweenMs', () => {
   it('is nothing for no change', () => {
@@ -43,7 +44,7 @@ describe('tweenValue on the smear cut', () => {
   it('never shows the middle of the count', () => {
     for (let t = 0; t <= 1; t += 0.01) {
       const v = tweenValue(0, 100, t)
-      expect(v > 21 && v < 77).toBe(false)
+      expect(v > SMEAR_FROM * 100 + 1 && v < SMEAR_TO * 100 - 1).toBe(false)
     }
   })
 })

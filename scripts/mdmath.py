@@ -506,7 +506,9 @@ def split_tables(text: str) -> list[str]:
             found.append(f"table cut at a page break, its header row the rows above it "
                          f"finishing: {b[0].strip()[:60]}")
         elif len(between) == 1 and len(between[0]) <= 60:
-            cells = {c for row in a + b for c in table_cells(row) if c}
+            # A page break leaves a cell of the table it cut; a line naming a
+            # row of the table below is that table's caption (6C 2014s Q18).
+            cells = {c for row in a for c in table_cells(row) if c}
             if between[0] in cells:
                 found.append(f"a loose line between two tables repeats one of their cells: "
                              f"{between[0][:60]}")

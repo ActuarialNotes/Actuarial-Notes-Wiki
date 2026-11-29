@@ -2294,6 +2294,10 @@ class TestExam6USpringChecks(unittest.TestCase):
         text = ("| Year | Paid |\n|---|---|\n| 2016 | 10 |\n| 2017 | 12 |\n\n2017\n\n"
                 "| Year | Paid |\n|---|---|\n| 2018 | 14 |")
         self.assertTrue(any("loose line" in i for i in mdmath.split_tables(text)))
+        # A caption that names the row of the table under it is not a fragment.
+        caption = ("| Year | Paid |\n|---|---|\n| 2016 | 10 |\n\nAnnual Yield\n\n"
+                   "| | CY 2010 |\n|---|---|\n| Annual Yield | 2.75% |")
+        self.assertEqual(mdmath.split_tables(caption), [])
 
     def test_garbled_equations_are_routed_to_the_page_image(self):
         cases = {

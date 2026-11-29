@@ -188,11 +188,11 @@ def buhlmann_credibility():
 ROWS = (128, 218, 308)                     # the three risks
 MEANS = (0.6, 2.0, 3.6)                    # their hypothetical means
 SD = 0.62                                  # each risk's own spread: v = 0.38
-DRAWS = (-1.3, -0.45, 0.45, 1.3)           # each risk's years, in SDs from its mean
+DRAWS = (-1.6, -0.75, 0.75, 1.6)          # each risk's years, in SDs from its mean
 
 
 def _vx(v):
-    return 66 + (v + 0.3) / 4.8 * 256
+    return 70 + (v + 0.4) / 5.0 * 252
 
 
 def _risks(f, solid_dots=False):
@@ -231,7 +231,7 @@ def variance_of_hypothetical_means():
                stroke_dasharray="4 4")
     _risks(f)
     for y, m in zip(ROWS, MEANS):
-        f.circle(_vx(m), y, 11, fill=INK, stroke=SURF, stroke_width="2.5")
+        f.circle(_vx(m), y, 10, fill=INK)
     f.rect(_vx(MEANS[0]), yb, _vx(MEANS[-1]) - _vx(MEANS[0]), 14, fill=INK)
     label(f, BCX, yb + 40, "a = 1.50", size=16)
     label(f, BX0 + 4, BY0 + 18, "risk", anchor="start", size=12)
@@ -369,8 +369,11 @@ def empirical_bayes_credibility():
         f.rect(_vx(xm) - 2, y - 20, 4, 40, fill=INK)
     # one risk's spread, and the means' spread
     d = [MEANS[2] + v * SD for v in obs[2]]
-    _span(f, _vx(min(d)), _vx(max(d)), ROWS[2] + 32, "v̂", below=True, size=15, tick=6)
-    f.rect(_vx(min(means)), yb + 6, _vx(max(means)) - _vx(min(means)), 3, fill=INK)
+    xa, xb, yv = _vx(min(d)), _vx(max(d)), ROWS[2] + 30
+    f.line(xa, yv, xb, yv, cls="", stroke=INK, stroke_width="2")
+    for x in (xa, xb):
+        f.line(x, yv - 6, x, yv + 6, cls="", stroke=INK, stroke_width="2")
+    label(f, xb + 10, yv + 7, "v̂", anchor="start", size=15)
     _span(f, _vx(min(means)), _vx(max(means)), yb + 8, "â", below=True, size=15, tick=6)
     label(f, BX0 + 4, BY0 + 18, "risk", anchor="start", size=12)
     return f

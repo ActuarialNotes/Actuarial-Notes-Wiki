@@ -482,10 +482,11 @@ def knn():
     u = _rng(31)
     q = (BCX, 222)
     pts = []
-    for _ in range(28):
+    for _ in range(60):
         x, y = 36 + 288 * u(), 86 + 290 * u()
-        nz = (u() - 0.5) * 60
-        pts.append((x, y, (y - x + nz) > -60))
+        nz = (u() - 0.5) * 30
+        if all(math.dist((x, y), p[:2]) > 22 for p in pts):
+            pts.append((x, y, (y - x + nz) > -60))
     pts = [p for p in pts if math.dist(q, p[:2]) > 26]
     # the five nearest, placed so four are solid and one ringed
     near = [(q[0] - 30, q[1] - 22, True), (q[0] + 26, q[1] - 30, True),

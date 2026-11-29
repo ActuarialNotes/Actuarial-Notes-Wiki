@@ -146,7 +146,7 @@ def types_of_insurance():
                      stroke=SURF, stroke_width="2")
     for t, rad in ((0.55, 10), (1.35, 13), (2.15, 11), (2.95, 14)):
         f.circle(px(t), 214, rad, fill=INK)
-    for t, rad in ((3.55, 21), (4.5, 26)):
+    for t, rad in ((3.4, 20), (4.5, 25)):
         f.circle(px(t), 300, rad, fill=INK)
     baseline(f, x0, x1, yb)
     for t in range(6):
@@ -249,7 +249,7 @@ def claim_count_triangle():
       "column to the next, and AY 2024's 24-month cell dashed at the 2,250 it steps to")
 def age_to_age_factor():
     f = vcard()
-    at = _grid(f, GX, GY + 10, GW, GH, _rpt(lambda i, j: j < 2))
+    at = _grid(f, GX, GY + 18, GW, GH, _rpt(lambda i, j: j < 2))
     for i, row in enumerate(TRI):
         for j in range(min(2, len(row))):
             cx, cy = at[(i, j)]

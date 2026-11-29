@@ -77,6 +77,11 @@ def _vbrace(f, x, y0, y1, text, size=13):
 TERR = [(-0.26, 0.052), (-0.11, 0.030), (0.02, 0.041), (0.14, 0.024),
         (0.30, 0.038)]   # (intercept offset, slope offset) per territory
 T_Y = 374                # the territory names' line
+T_ZERO = 226             # the zero line of the effect bars
+
+
+def _tpy(v):
+    return T_ZERO - v * 300
 
 
 def _names(f, xs):
@@ -95,8 +100,7 @@ def _effect_bars(f, xs, py, zero, values, w=30):
 def fixed_effects():
     f = vcard()
     xs = [72 + 54 * i for i in range(5)]
-    zero = 214
-    py = lambda v: zero - v * 360
+    zero, py = T_ZERO, _tpy
     _effect_bars(f, xs, py, zero, [b for b, _ in TERR], w=34)
     baseline(f, 34, 326, zero, width=2.4)
     for i, (x, (b, _)) in enumerate(zip(xs, TERR)):
@@ -111,8 +115,7 @@ def fixed_effects():
 def random_effects():
     f = vcard()
     xs = [52 + 46 * i for i in range(5)]
-    zero = 214
-    py = lambda v: zero - v * 360
+    zero, py = T_ZERO, _tpy
     _effect_bars(f, xs, py, zero, [b for b, _ in TERR], w=28)
     baseline(f, 28, 330, zero, width=2.4)
     for i, (x, (b, _)) in enumerate(zip(xs, TERR)):
@@ -120,12 +123,12 @@ def random_effects():
         label(f, x, y - 10 if b > 0 else y + 24, f"u{'₁₂₃₄₅'[i]}", size=14)
     # the distribution every territory's effect is a draw from, on its side
     x0, sd, reach = 266, 0.17, 62
-    vs = [-0.46 + 0.92 * j / 90 for j in range(91)]
+    vs = [-0.42 + 0.84 * j / 90 for j in range(91)]
     pts = [(x0 + reach * math.exp(-(v / sd) ** 2 / 2), py(v)) for v in vs]
     f.polygon([(x0, py(vs[0]))] + pts + [(x0, py(vs[-1]))], fill="none", stroke=INK,
               stroke_width="2.4", stroke_linejoin="round")
-    _line(f, x0, py(0.48), x0, py(-0.48), width=2)
-    label(f, x0 + 30, py(0.47) - 10, "N(0, σ²_u)", size=13)
+    _line(f, x0, py(0.42), x0, py(-0.42), width=2)
+    label(f, x0 + 18, py(0.42) - 12, "N(0, σ²_u)", size=13)
     _names(f, xs)
     return f
 
@@ -136,23 +139,24 @@ def random_effects():
 def blup():
     f = vcard()
     xs = [62 + 54 * i for i in range(5)]
-    mean = 230
-    py = lambda v: mean - (v - 200) * 1.65
-    ns = [2, 8, 4, 12, 6]                  # policy-years; weight n / (n + 4)
+    mean = 220
+    py = lambda v: mean - (v - 200) * 2.3
+    ns = [2, 3, 4, 3, 6]                   # policy-years; weight n / (n + 4)
     baseline(f, 30, 330, mean, width=4.5)
     for x, (b, _), n in zip(xs, TERR, ns):
         raw = 200 + 200 * b
         pred = 200 + 200 * b * n / (n + 4)
         yr, yp = py(raw), py(pred)
-        f.circle(x, yr, 8, **OUT)
-        if abs(yr - yp) > 22:
+        if abs(yr - yp) > 8:           # else the prediction covers its raw mean
+            f.circle(x, yr, 8, **OUT)
+        if abs(yr - yp) > 26:
             sgn = 1 if yp > yr else -1
             f.arrow(x, yr + sgn * 10, x, yp - sgn * 11, colour=INK, width=2)
         f.circle(x, yp, 8, fill=INK, stroke=SURF, stroke_width="2")
     x5 = xs[4]
     label(f, x5 - 14, py(260) + 5, "260", anchor="end", size=13)
     label(f, x5 - 14, py(236) + 5, "236", anchor="end", size=13)
-    label(f, 30, mean + 24, "200", anchor="start", size=13)
+    label(f, 330, mean - 12, "200", anchor="end", size=13)
     label(f, xs[0] + 14, py(200 + 200 * TERR[0][0]) + 5, "raw", anchor="start", size=12)
     _names(f, xs)
     return f
@@ -207,16 +211,14 @@ def random_intercept_slope():
     _line(f, px(0), py(a), px(2.9), py(a + 0.06 * 2.9), width=2,
           stroke_dasharray="5 4")
     x0, y0 = px(0), py(a)
-    r = 150
+    r = 168
     t1 = math.atan2(py(a + 0.06) - y0, px(1) - x0)
     t2 = math.atan2(py(a + s) - y0, px(1) - x0)
     p1 = (x0 + r * math.cos(t1), y0 + r * math.sin(t1))
     p2 = (x0 + r * math.cos(t2), y0 + r * math.sin(t2))
     f.path(f"M{p1[0]:.1f},{p1[1]:.1f} A{r},{r} 0 0 0 {p2[0]:.1f},{p2[1]:.1f}", cls="",
            fill="none", stroke=INK, stroke_width="2")
-    tm = (t1 + t2) / 2
-    label(f, x0 + (r + 18) * math.cos(tm), y0 + (r + 18) * math.sin(tm) + 6,
-          "u_{1i}", anchor="start", size=14)
+    label(f, px(2.9) + 8, py(a + 0.06 * 2.9) + 10, "u_{1i}", anchor="start", size=14)
     # the starts' spread, bracketed on the left
     lo, hi = min(a for a, _ in lines), max(a for a, _ in lines)
     xb = px(0) - 14
@@ -271,7 +273,7 @@ def intraclass_correlation():
     label(f, lx, ly + 6, "0.20", on_ink=True, size=14)
     label(f, cx - 0.12 * r, cy + 0.42 * r, "within", size=13)
     label(f, cx - 0.12 * r, cy + 0.42 * r + 20, "0.80", size=13, bold=False)
-    label(f, BX1 - 6, BY0 + 20, "between", anchor="end", size=13)
+    label(f, ox + 0.5 * r, oy - r - 12, "between", size=13)
     return f
 
 
@@ -280,9 +282,9 @@ def intraclass_correlation():
       "off-diagonal square equal, AR(1) with the squares shrinking away from the diagonal")
 def covariance_structure():
     f = vcard()
-    cell, top = 34, 156
-    for x0, name, corr in ((24, "compound", lambda k: 0.6),
-                           (196, "AR(1)", lambda k: 0.6 ** k)):
+    cell, top = 36, 170
+    for x0, name, corr in ((24, "symmetry", lambda k: 0.6),
+                           (192, "AR(1)", lambda k: 0.6 ** k)):
         f.rect(x0, top, 4 * cell, 4 * cell, rx=3, fill="none", stroke=INK,
                stroke_width="2")
         for i in range(4):
@@ -293,10 +295,7 @@ def covariance_structure():
                 cx, cy = x0 + j * cell + cell / 2, top + i * cell + cell / 2
                 f.rect(cx - s / 2, cy - s / 2, s, s, fill=INK)
         label(f, x0 + 2 * cell, top - 16, name, size=13)
-        if name == "compound":
-            label(f, x0 + 2 * cell, top + 4 * cell + 26, "symmetry", size=13)
-            label(f, x0 + 2 * cell, top - 34, "", size=13)
-    label(f, 24 + 2 * cell, top - 34, "", size=13)
+    label(f, 24 + 2 * cell, top - 38, "compound", size=13)
     return f
 
 
@@ -355,9 +354,8 @@ def linear_algebra():
     for i, v in enumerate(yhat):
         cell(x3, top + i * ch, v, i == pick)
     label(f, x3 + cw / 2, top - 20, "ŷ", size=16)
-    for xa, cols in ((x, 2), (x2, 1), (x3, 1)):
-        pass
-    label(f, BCX, top + 3 * ch + 44, "3 × 2  2 × 1  3 × 1", size=12, bold=False)
+    for xm, dims in ((x + cw, "3 × 2"), (x2 + cw / 2, "2 × 1"), (x3 + cw / 2, "3 × 1")):
+        label(f, xm, top + 3 * ch + 30, dims, size=12, bold=False)
     return f
 
 
@@ -374,17 +372,17 @@ def statistical_learning():
     fit = lambda x: 2.35 + 0.53 * x + 1.35 * math.sin(0.85 * x - 0.05)
     px = lambda x: 36 + x * 29
     py = lambda y: 372 - (y - 1.0) * 30
-    for _ in range(14):
-        x = 0.4 + 9.2 * r.u()
+    for i in range(14):
+        x = 0.5 + i * 0.68 + (r.u() - 0.5) * 0.4
         f.circle(px(x), py(true_f(x) + r.n(0, 0.6)), 5, fill=INK)
     _curve(f, fit, 0.2, 9.8, px, py, width=4.5, halo=True)
-    for x, e in ((1.4, 1.3), (3.4, -1.4), (5.4, 1.5), (7.6, -1.3), (9.1, 1.2)):
+    for x, e in ((1.0, 1.4), (2.9, -1.4), (5.0, 1.5), (6.9, -1.4), (8.7, -1.4)):
         y = fit(x) + e
         sgn = 1 if e > 0 else -1
         _line(f, px(x), py(fit(x)) - sgn * 4, px(x), py(y) + sgn * 8, width=2)
         f.circle(px(x), py(y), 7, fill=SURF, stroke=INK, stroke_width="2.4")
-    label(f, px(9.8) - 2, py(fit(9.8)) - 16, "f̂", anchor="end", size=16)
-    label(f, px(5.4), py(fit(5.4) + 1.5) - 16, "test", size=13)
+    label(f, px(9.7) + 2, py(fit(9.7)) + 30, "f̂", anchor="start", size=16)
+    label(f, px(5.0), py(fit(5.0) + 1.5) - 16, "test", size=13)
     label(f, px(2.0), py(1.6), "training", size=13)
     return f
 
@@ -406,7 +404,7 @@ def supervised_learning():
     while len(pts) < 26:
         x, y = 0.6 + 8.8 * r.u(), 0.6 + 8.8 * r.u()
         d = y - (0.85 * x + 1.1)
-        if abs(d) < 0.55:
+        if abs(d) < 0.55 or (x < 3.2 and y > 8.0) or (x > 6.3 and y < 1.6):
             continue
         pts.append((x, y, d > 0))
     _line(f, px(0.2), py(1.27), px(9.8), py(9.43), width=3.5)
@@ -415,7 +413,7 @@ def supervised_learning():
             f.circle(px(x), py(y), 6.5, fill=INK)
         else:
             f.circle(px(x), py(y), 6, fill=SURF, stroke=INK, stroke_width="2.4")
-    label(f, px(9.4), py(9.43) + 10, "f̂", anchor="end", size=16)
+    label(f, px(9.8) - 10, py(9.43) + 30, "f̂", anchor="start", size=16)
     label(f, px(0.6), py(9.1), "claim", anchor="start", size=13)
     label(f, px(9.6), py(0.45), "no claim", anchor="end", size=13)
     return f

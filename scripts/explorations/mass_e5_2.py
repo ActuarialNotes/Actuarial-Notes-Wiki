@@ -247,7 +247,7 @@ def premium_trend():
     vals = [496, 505, 512, 520, 529]
     base_h, u, w = 120, 4.0, 38
     payment(f, xs[0], AY, base_h, width=w)
-    label(f, xs[0], AY - base_h / 2 + 22, "496", size=13, on_ink=True)
+    label(f, xs[0], AY - base_h + 30, "496", size=13, on_ink=True)
     for j in range(1, 5):
         blocks = [(base_h, "out")]
         for a, b in zip(vals[:j], vals[1:j + 1]):
@@ -256,7 +256,7 @@ def premium_trend():
         if j in (3, 4):
             label(f, xs[j], top - 12, str(vals[j]), size=13)
     # every bar is cut short: a break across its lower part, in the ground's colour
-    yb = AY - 44
+    yb = AY - 30
     for j, x in enumerate(xs):
         x0, x1 = x - w / 2 - 3, x + w / 2 + 3
         f.polygon([(x0, yb + 4), (x1, yb - 6), (x1, yb + 2), (x0, yb + 12)], fill=SURF)
@@ -276,7 +276,7 @@ def exposure_trend():
     wp, hp = w * 1.035 ** 4, h * (1.06 / 1.035) ** 4
     # today's losses, the net growth in height dashed, payroll's widening solid
     f.rect(x0, yb - h, w, h, fill="none", stroke=INK, stroke_width="2")
-    f.rect(x0, yb - hp, w, hp - h, fill="none", stroke=INK, stroke_width="2",
+    f.rect(x0, yb - hp, w, hp - h - 4, fill="none", stroke=INK, stroke_width="2",
            stroke_dasharray="5 4")
     f.rect(x0 + w + 3, yb - hp, wp - w - 3, hp, fill=INK)
     label(f, x0 + w / 2, yb - h / 2 - 2, "losses", size=14)
@@ -318,7 +318,7 @@ def on_leveling():
     label(f, x0 + s * 0.4, y0 + s * 0.42, "old rates", size=13)
     label(f, x0 + s * 0.4, y0 + s * 0.42 + 20, "0.875", size=13, bold=False)
     label(f, x0 + s * 0.84, y0 + s * 0.9, "0.125", size=12, on_ink=True)
-    label(f, x0 + s * 0.98, y0 + s * 0.5 - 14, "new +12%", anchor="end", size=12)
+    label(f, x0 + s * 0.98, y0 + s * 0.5 - 26, "new +12%", anchor="end", size=12)
     for frac, lab in ((0.0, "1/1"), (0.5, "7/1"), (1.0, "12/31")):
         f.line(x0 + s * frac, y0 + s, x0 + s * frac, y0 + s + 6, cls="", stroke=INK,
                stroke_width="2")
@@ -380,7 +380,7 @@ def occurrence_coverage():
     px, py = _trigger_plane(f)
     f.polygon([(px(0.36), py(0.36)), (px(0.64), py(0.64)), (px(0.64), py(1.0)),
                (px(0.36), py(1.0))], fill=INK)
-    label(f, (px(0.36) + px(0.64)) / 2, py(0.86), "covered", size=12, on_ink=True)
+    label(f, (px(0.36) + px(0.64)) / 2, py(0.74), "covered", size=12, on_ink=True)
     _period(f, px(0.36), px(0.64), py(0) + 10)
     label(f, (px(0.36) + px(0.64)) / 2, py(0) + 30, "policy period", size=12)
     return f

@@ -293,7 +293,7 @@ def activation_function():
     label(f, zx(z) - 12, gy(z) - 2, "1.1", anchor="end", size=13)
     label(f, zx(z) + 14, gy(s) + 22, "0.75", anchor="start", size=13)
     label(f, zx(2.0) - 4, gy(2.0) - 14, "ReLU", anchor="middle", size=13)
-    label(f, zx(2.62), gy(0.93) + 26, "sigmoid", anchor="middle", size=13)
+    label(f, zx(-2.0), gy(0.12) - 16, "sigmoid", anchor="middle", size=13)
     _line(f, zx(z), yb, zx(z), yb + 6, width=2, cap="butt")
     label(f, zx(z), yb + 26, "z = 1.1", size=12, bold=False)
     return f
@@ -392,7 +392,7 @@ def auroc():
            stroke_dasharray="7 5", clip_path="url(#aurocA)")
     lx, ly = P(0.74, 0.14)
     label(f, lx, ly, "0.667", size=17, on_ink=True)
-    cx, cy = P(0.6, 0.36)
+    cx, cy = P(0.66, 0.31)
     label(f, cx, cy, "chance", size=12, on_ink=True)
     for v, t in ((0, "0"), (1, "1")):
         label(f, P(v, 0)[0], yb + 24, t, size=12, bold=False)

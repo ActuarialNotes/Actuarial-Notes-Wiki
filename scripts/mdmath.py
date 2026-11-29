@@ -400,6 +400,147 @@ def unnormalised_chars(text: str) -> list[str]:
     return found
 
 
+# ─── Equations the text layer garbled ─────────────────────────────────────────
+#
+# A Word equation reaches a PDF's text layer in ways no normalisation can undo,
+# and the Exam 6U Spring 2018 and 2019 fact checks found each of them shipped:
+#
+#   doubled glyphs   an italic run drawn twice — `∑VVVVVV(XXii)` for
+#                    $\sum Var(X_i)$;
+#   lost exponents   a superscript set level with its base — `R12 + R22` for
+#                    $R_1^2 + R_2^2$, `(…)1/2` for $(…)^{1/2}$, `102` for $10^2$
+#                    in a sum of squares;
+#   a square root    `√` in prose: the radical's extent is gone, and with it
+#                    whatever was under it.
+#
+# Each is a reason to rebuild the expression from the page image, never a fix
+# this module can make.
+DOUBLED_GLYPHS_RE = re.compile(r"([A-Za-z])\1{5,}|(?<![A-Za-z])([A-Z])\2([a-z])\3(?![A-Za-z])")
+LOST_SQUARE_RE = re.compile(r"\b([A-Za-z])\d2\s*\+\s*\1\d2\b")
+LOST_ROOT_POWER_RE = re.compile(r"(?<![(\s])\)1/2\b")
+SUM_OF_SQUARES_RE = re.compile(r"(?:(?<![\d.])\d+(?:\.\d+)?2\s*\+\s*){3,}\d+(?:\.\d+)?2(?![\d.])")
+
+
+def garbled_equations(text: str) -> list[str]:
+    """Where an equation in prose lost its structure on the way out of a PDF.
+
+    A root on a line the vault marks "(as printed)" is the paper's own and has
+    been checked against the page, so it is not asked about again.
+    """
+    found: list[str] = []
+    for kind, chunk in split_math_spans(text or ""):
+        if kind != "prose":
+            continue
+        for line in chunk.splitlines():
+            snippet = line.strip()[:70]
+            if DOUBLED_GLYPHS_RE.search(line):
+                found.append(f"doubled equation glyphs (rebuild from the page image): {snippet}")
+            elif LOST_SQUARE_RE.search(line) or LOST_ROOT_POWER_RE.search(line) or any(
+                    len(set(re.split(r"\s*\+\s*", m.group(0)))) >= 3
+                    for m in SUM_OF_SQUARES_RE.finditer(line)):
+                found.append(f"exponents set level with their base (rebuild from the page image): {snippet}")
+            elif "\u221a" in line and "(as printed)" not in line:
+                found.append(f"a square root in prose (rebuild from the page image): {snippet}")
+    return found
+
+
+# ─── Tables cut at a page break ───────────────────────────────────────────────
+#
+# A report table that runs over a page break reaches the text layer as two
+# tables, and the second one's header row is the first table's last row
+# finishing — cells that open lower-case mid-phrase (`|  | disclosure needed |
+# needed in SCOPE |`, Exam 6U Spring 2019 Q21). Or a cell of the row the break
+# fell in is left between the two as a loose line of its own.
+
+_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
+
+
+def _is_row(line: str) -> bool:
+    return line.strip().startswith("|")
+
+
+def table_cells(line: str) -> list[str]:
+    inner = line.strip()
+    inner = inner[1:] if inner.startswith("|") else inner
+    inner = inner[:-1] if inner.endswith("|") else inner
+    return [c.strip() for c in re.split(r"(?<!\\)\|", inner)]
+
+
+def _blocks(lines: list[str]) -> list[tuple[int, int]]:
+    """(first, last + 1) of each run of table rows."""
+    out, i = [], 0
+    while i < len(lines):
+        if _is_row(lines[i]):
+            j = i
+            while j < len(lines) and _is_row(lines[j]):
+                j += 1
+            out.append((i, j))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def _continuation_header(a: list[str], b: list[str]) -> bool:
+    """Whether table `b` is `a` carried over a page break: as many columns, a
+    separator under `b`'s first row, and that row only fragments — every cell
+    it fills opening lower-case."""
+    if len(b) < 2 or not _SEPARATOR_RE.match(b[1]) or len(a) < 3:
+        return False
+    head = table_cells(b[0])
+    if len(head) != len(table_cells(a[0])):
+        return False
+    filled = [c for c in head if c]
+    return bool(filled) and all(c[:1].islower() for c in filled)
+
+
+def split_tables(text: str) -> list[str]:
+    """Tables a page break cut in two, as lint lines."""
+    lines = (text or "").split("\n")
+    found = []
+    blocks = _blocks(lines)
+    for (a0, a1), (b0, b1) in zip(blocks, blocks[1:]):
+        between = [l.strip() for l in lines[a1:b0] if l.strip()]
+        a, b = lines[a0:a1], lines[b0:b1]
+        if not between and _continuation_header(a, b):
+            found.append(f"table cut at a page break, its header row the rows above it "
+                         f"finishing: {b[0].strip()[:60]}")
+        elif len(between) == 1 and len(between[0]) <= 60:
+            # A page break leaves a cell of the table it cut; a line naming a
+            # row of the table below is that table's caption (6C 2014s Q18).
+            cells = {c for row in a for c in table_cells(row) if c}
+            if between[0] in cells:
+                found.append(f"a loose line between two tables repeats one of their cells: "
+                             f"{between[0][:60]}")
+    return found
+
+
+def join_split_tables(text: str) -> str:
+    """Put a table cut at a page break back together.
+
+    Mechanical only: the fragments of the continuation's header row are
+    appended, cell by cell, to the last row above the break, and its other
+    rows follow. Nothing is joined unless `_continuation_header` holds."""
+    lines = (text or "").split("\n")
+    while True:
+        blocks = _blocks(lines)
+        for (a0, a1), (b0, b1) in zip(blocks, blocks[1:]):
+            if any(l.strip() for l in lines[a1:b0]):
+                continue
+            a, b = lines[a0:a1], lines[b0:b1]
+            if not _continuation_header(a, b):
+                continue
+            last = table_cells(a[-1])
+            for i, frag in enumerate(table_cells(b[0])):
+                if frag and i < len(last):
+                    last[i] = f"{last[i]} {frag}".strip()
+            merged = a[:-1] + ["| " + " | ".join(last) + " |"] + b[2:]
+            lines = lines[:a0] + merged + lines[b1:]
+            break
+        else:
+            return "\n".join(lines)
+
+
 def lint_markdown(text: str) -> list[str]:
     """Mechanical issues in an authored question body, as human-readable lines."""
     issues: list[str] = []
@@ -414,6 +555,9 @@ def lint_markdown(text: str) -> list[str]:
 
     for line in align_chain_lines(text):
         issues.append(f"align* line packs formula and result: {line[:70]}")
+
+    issues += garbled_equations(text)
+    issues += split_tables(text)
 
     for env in ALIGN_ENV_RE.finditer(text):
         opener = text.rfind("\n", 0, env.start())

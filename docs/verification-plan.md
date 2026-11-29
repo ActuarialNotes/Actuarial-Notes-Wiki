@@ -214,9 +214,27 @@ three). Point the cache somewhere for the session first: the hook sets
    - Each stem is **located** in the OCR'd booklet by its own tokens. It is not taken from
      the converter's alignment, which misplaces prompts on a scan. Then it is diffed
      against the page it lands on and given a verdict: `clean`, `check` or `diverges`.
+   - The diff runs **both ways**. The forward diff asks whether the file's words are on
+     the page; it graded Exam 6U Spring 2017 Q11 clean after the file lost the whole
+     line "The net investment gain ratio for all lines in 2015 is 3.5%." So every booklet
+     line on the members' pages (and one page either side) is also looked for in the
+     union of the paper's stems, verified ones included, since a page can hold two
+     questions and a locator can be a page off. A line counts as present when 85% of
+     its normalised tokens are found in order in one window of a stem (or its text,
+     gaps closed, is in one: OCR runs words together). Headers, `CONTINUED ON NEXT
+     PAGE`, page numbers and point lines are skipped. A line found nowhere is listed
+     under its question in `source/<n>.md` and turns a `clean` verdict to `check`. On
+     the five Exam 6U papers it lists only OCR table noise, and finds Q11's line in
+     the file as it was converted.
+   - The locator trusts a page that **opens on the question's own number** (the CAS
+     booklets start each question on a page), and no run of pages crosses another
+     question's heading. Spring 2018's Q11–Q19 had been placed one or two pages off.
    - The output is `blind/<n>.md`, the stem alone for the recompute-first rule, and
      `source/<n>.md`, holding the diff, the mechanical leads (points, parts, key,
      options), the paper's prompt and the report. `packet.md` is one row per question.
+   - The packet goes in a folder named for its paper (`exam-6u-2018s`,
+     `soa-fm-351-462`) under `--out` (default `packets/` in the source cache), so two
+     agents building two papers with the same `--out` never overwrite each other.
    - `--soa fm --questions … --solutions … --ids 351-462` does the same for an SOA
      sample set.
 4. **`verify_route.py`: concept → reading → pages.**

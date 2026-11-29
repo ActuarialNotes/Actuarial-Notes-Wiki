@@ -289,6 +289,142 @@ title: Exam 7
 """
 
 
+# Exam 6U Spring 2017 Q11 as converted (git 40180137^) and booklet p.15 as its
+# text layer reads: the file kept every word it had and lost a whole data line.
+Q11_BEFORE = """Given the following information from an insurance company's 2014 and 2015 Insurance Expense Exhibits and Annual Statements:
+
+|  | 2014 |  | 2015 |  |
+|---|---|---|---|---|
+|  | Homeowners | All Lines | Homeowners | All Lines |
+| Policyholders' surplus |  | 18,000 |  | 19,000 |
+| Net loss reserve | 2,450 | 9,550 | 2,550 | 10,000 |
+| Net earned premium | 6,900 | 15,850 | 7,350 | 16,350 |
+
+## Part a (2.5 points)
+
+Calculate the 2015 total investment gain for the Homeowners line of business.
+
+### Explanation
+Surplus ratio = 52.1%
+"""
+Q11_AFTER = Q11_BEFORE.replace(
+    "| Net earned premium | 6,900 | 15,850 | 7,350 | 16,350 |\n",
+    "| Net earned premium | 6,900 | 15,850 | 7,350 | 16,350 |\n\n"
+    "- The net investment gain ratio for all lines in 2015 is 3.5%.\n")
+BOOKLET_P15 = """EXAM 6 \u2013 UNITED STATES, SPRING 2017
+CONTINUED ON NEXT PAGE
+11
+11. (3.5 points)
+Given the following information from an insurance company\u2019s 2014 and 2015 Insurance
+Expense Exhibits and Annual Statements:
+2014
+2015
+Homeowners
+All Lines
+Homeowners
+All Lines
+Policyholders\u2019 surplus
+18,000
+19,000
+Net loss reserve
+2,450
+9,550
+2,550
+10,000
+Net earned premium
+6,900
+15,850
+7,350
+16,350
+\u2022
+The net investment gain ratio for all lines in 2015 is 3.5%.
+a. (2.5 points)
+Calculate the 2015 total investment gain for the Homeowners line of business.
+"""
+
+
+class ReverseDiffTests(unittest.TestCase):
+    def test_a_booklet_line_the_file_dropped_is_found(self) -> None:
+        stem = P.diffable(P.blind_stem(Q11_BEFORE))
+        # The one-way diff calls it clean: every word the file kept is on the page.
+        self.assertEqual(P.locate(stem, {15: BOOKLET_P15}, num=11)["verdict"], "clean")
+        missing = P.missing_booklet_lines({15: BOOKLET_P15}, [stem])
+        self.assertEqual([m["line"] for m in missing],
+                         ["The net investment gain ratio for all lines in 2015 is 3.5%."])
+        self.assertEqual(missing[0]["page"], 15)
+
+    def test_the_fixed_file_holds_every_line(self) -> None:
+        stem = P.diffable(P.blind_stem(Q11_AFTER))
+        self.assertEqual(P.missing_booklet_lines({15: BOOKLET_P15}, [stem]), [])
+
+    def test_a_line_on_a_neighbours_stem_counts_as_present(self) -> None:
+        # The page holds the end of Q10 and the start of Q11: Q10's own line is
+        # checked against every stem on the paper, not Q11's alone.
+        page = BOOKLET_P15 + "Briefly describe two reasons a regulator monitors leverage ratios.\n"
+        q10 = "Briefly describe two reasons a regulator monitors leverage ratios."
+        stems = [P.diffable(P.blind_stem(Q11_AFTER)), q10]
+        self.assertEqual(P.missing_booklet_lines({15: page}, stems), [])
+
+    def test_ocr_noise_and_merged_words_are_tolerated(self) -> None:
+        stem = "Briefly explain two reasons why a financially strong insurer participating in a pool would leave it."
+        index = P.StemIndex([stem])
+        # OCR closes word gaps ("whya", "ina"): the compact text still matches.
+        self.assertEqual(index.share(P.line_tokens(
+            "Briefly explain two reasons whya financially strong insurer participating ina")), 1.0)
+        # One misread word in eight is still the line.
+        self.assertGreaterEqual(index.share(P.line_tokens(
+            "two reasons why a financially strang insurer participating")), P.LINE_PRESENT_SHARE)
+        self.assertLess(index.share(P.line_tokens("The net investment gain ratio is 3.5%")), 0.85)
+
+    def test_page_furniture_is_not_a_line_to_find(self) -> None:
+        page = ("EXAM 6 - UNITED STATES, SPRING 2018\nCONTINUED i NEXT PAGE\n17\n"
+                "13. (4 points)\nb. (0.75 point)\nii.\n\u2022\nEND OF EXAMINATION\n")
+        self.assertEqual(P.missing_booklet_lines({17: page}, ["anything"]), [])
+
+    def test_an_unplaced_line_falls_to_the_question_before_it(self) -> None:
+        located = {10: [14], 11: [15, 16], 12: [18]}
+        self.assertEqual(P.owner_of(16, located), [11])
+        self.assertEqual(P.owner_of(17, located), [11])
+        self.assertEqual(P.owner_of(3, located), [])
+
+
+class LocatorTests(unittest.TestCase):
+    # Exam 6U Spring 2018: Q13's exhibit OCR'd badly, so a run over Q14's and
+    # Q15's pages scored higher on common words and the locator took pp.17-19.
+    PAGES = {
+        17: "EXAM 6- UNITED STATES, SPRING 2018\n13. (4 points)\nBelow is an excerpt from an "
+            "insurance company's Five-Year Historical Data Exhibit as\nof December 31, 2016.\n"
+            "fo\n20 | 2015 | 2014 |\n/Gross Premiums Written",
+        18: "EXAM 6- UNITED STATES, SPRING 2018\n14. (2 points)\nGiven the following information: "
+            "an annual policy is written for a premium of $6,500 and the company's surplus and "
+            "premiums written and the exhibit and the insurance company data",
+        19: "EXAM 6- UNITED STATES, SPRING 2018\n15. (2.75 points)\nGiven the following information "
+            "from an insurance company's 2015 and 2016 Annual Statements, premiums written, "
+            "surplus, the exhibit and the insurance company data",
+    }
+    STEM = ("Below is an excerpt from an insurance company's Five-Year Historical Data Exhibit as of "
+            "December 31, 2016. Gross premiums written 43,000 47,000 38,000. The company's surplus "
+            "and premiums written, the exhibit and the insurance company data for 2015 and 2016.")
+
+    def test_a_page_opening_on_the_question_s_heading_wins(self) -> None:
+        self.assertEqual(P.page_heading(self.PAGES[18]), 14)
+        self.assertEqual(P.locate(self.STEM, self.PAGES, num=13)["pages"], [17])
+
+    def test_a_run_never_crosses_another_question_s_heading(self) -> None:
+        found = P.locate(self.STEM, self.PAGES)
+        self.assertEqual(len(found["pages"]), 1)
+
+    def test_a_packet_folder_is_named_for_its_paper(self) -> None:
+        self.assertEqual(P.packet_slug(exam="Exam 6U", year="2018", session="Spring"), "exam-6u-2018s")
+        self.assertEqual(P.packet_slug(soa="fm", ids="351-462"), "soa-fm-351-462")
+        base = Path("/tmp/packets")
+        # Two agents sharing one --out write two folders, never one.
+        self.assertNotEqual(P.packet_dir(str(base), "exam-6u-2018s"),
+                            P.packet_dir(str(base), "exam-6u-2019s"))
+        self.assertEqual(P.packet_dir(str(base / "exam-6u-2018s"), "exam-6u-2018s"),
+                         base / "exam-6u-2018s")
+
+
 class RouteTests(unittest.TestCase):
     def test_task_codes_expand_ranges_and_lists(self) -> None:
         self.assertEqual(R.task_codes("A1-A3, A6, C1-2"), {"A1", "A2", "A3", "A6", "C1", "C2"})

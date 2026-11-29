@@ -658,7 +658,32 @@ def merge_lone_bullets(lines: list[str]) -> list[str]:
     return out
 
 
-def reflow_block(text: str) -> str:
+# How full a line has to be, as a share of the page's text width, before the
+# break after it can be a soft wrap. Characters stand in for a proportional
+# font's widths, so the margin is generous.
+WRAP_SHARE = 0.85
+HARD_BREAK_NEXT_RE = re.compile(r"[A-Z0-9$(]")
+
+
+def hard_break(prev: str, line: str, width: int) -> bool:
+    """Whether the report broke the line on purpose, though it ends mid-sentence.
+
+    A soft wrap happens only when the next word would not fit, so a short line
+    followed by one whose first word would have fitted on it is a break the
+    author made: a label over its working (`Reinsurer A` / `Provision = …`), the
+    last line of an item (`… attract more business` / `Regulators might …`), a
+    step with no punctuation (`No more EP` / `Inv. Inc. = …`). Joined, they read
+    as one run-on line (Exam 6U Spring 2017 and 2018). Only a line that opens on
+    a capital, a digit, `$` or a bracket is held apart: a lower-case word after
+    a short line is still read as the sentence going on.
+    """
+    if width <= 0 or not HARD_BREAK_NEXT_RE.match(line):
+        return False
+    first = line.split()[0] if line.split() else ""
+    return len(prev) + 1 + len(first) <= WRAP_SHARE * width
+
+
+def reflow_block(text: str, width: int = 0) -> str:
     """Join a PDF block's visual lines into paragraph text.
 
     A block is one paragraph as the PDF laid it out, so its internal newlines
@@ -690,9 +715,13 @@ def reflow_block(text: str) -> str:
             and not is_structural(out[-1])
             and not TERMINAL_RE.search(out[-1])
             and not STEP_END_RE.search(out[-1])
+            and not hard_break(out[-1], line, width)
         )
         if runs_on and out[-1]:
-            out[-1] = f"{out[-1]} {line}"
+            # A capitalised word below a line-end hyphen is a compound broken
+            # at its own hyphen (`Gramm-` / `Leach-Bliley`): no space goes in.
+            gap = "" if re.search(r"[A-Za-z]-$", out[-1]) and line[:1].isupper() else " "
+            out[-1] = f"{out[-1]}{gap}{line}"
         else:
             out.append(line)
     return "\n".join(out).strip("\n")
@@ -818,16 +847,28 @@ def page_number_offset(pages: list[Page]) -> int | None:
     return offset if count >= max(2, len(pages) * FURNITURE_SHARE) else None
 
 
+def text_width(lines: list[str]) -> int:
+    """The page's full line length, in characters: the 90th percentile of its
+    prose lines, so one overlong line does not stretch it. 0 when the page has
+    too few lines to say."""
+    lengths = sorted(len(ln.strip()) for ln in lines if len(ln.strip()) >= 20)
+    if len(lengths) < 5:
+        return 0
+    return lengths[int(0.9 * (len(lengths) - 1))]
+
+
 def page_markdown(page: Page, drop: set[str]) -> str:
     """A page's prose and exhibits as markdown, furniture removed."""
     chunks: list[str] = []
+    width = text_width([ln for _y, _x, raw in page.blocks if not raw.startswith("\x00TABLE\x00")
+                        for ln in raw.splitlines()])
     for _y, _x, raw in page.blocks:
         if raw.startswith("\x00TABLE\x00"):
             chunks.append(raw[len("\x00TABLE\x00") :])
             continue
         kept = [ln for ln in raw.splitlines() if ln.strip() not in drop]
         for kind, piece in split_columnar(kept):
-            body = piece if kind == "table" else reflow_block(piece)
+            body = piece if kind == "table" else reflow_block(piece, width)
             if not body.strip():
                 continue
             if kind != "table" and chunks and continues(chunks[-1], body):
@@ -1180,12 +1221,25 @@ CAS_QUESTION_RE = re.compile(
 # the `T` simply absent. The label is being *recognised*, not transcribed, and
 # the value after it is intact, so the first letter is optional. Each phrase is
 # long enough that this cannot match anything else.
-CAS_POINTS_RE = re.compile(r"(?i)T?OTAL POINT VALUE[ \t]*[:=]?[ \t]*([\d.]+)")
+#
+# The value itself may be set with a space after its decimal point: Exam 6U
+# Spring 2019 prints Q10's total as `4. 5`, which `[\d.]+` read as 4 and the
+# parts (summing to 4.5) were then priced against. `POINT_VALUE` takes the
+# spaced decimal and `point_value` reads it.
+POINT_VALUE = r"(\d+(?:\.[ \t]?\d+)?\.?|\.\d+)"
+CAS_POINTS_RE = re.compile(r"(?i)T?OTAL POINT VALUE[ \t]*[:=]?[ \t]*" + POINT_VALUE)
+
+
+def point_value(text: str) -> float:
+    """A printed point value as a number: `4. 5` → 4.5, `2.` → 2."""
+    return float(re.sub(r"\s+", "", text).rstrip(".") or "0")
+
+
 CAS_LO_RE = re.compile(r"(?i)L?EARNING OBJECTIVE\(?S?\)?[ \t]*[:=]?[ \t]*(.+)")
 # Exam 6C Spring 2014 prices every part `Part a: 1 point(s)`; left behind, the
 # `(s)` opened each part's first sample.
 CAS_PART_RE = re.compile(r"(?mi)^[ \t]*Part[ \t]+([a-h])[ \t]*[:.]?[ \t]*"
-                         r"(?:([\d.]+)[ \t]*points?(?:\(s\))?)?[ \t]*")
+                         r"(?:" + POINT_VALUE + r"[ \t]*points?(?:\(s\))?)?[ \t]*")
 # `SAMPLE ANSWERS`, and Spring 2015's `SAMPLE/ACCEPTED ANSWERS:` — the
 # qualifier is the publisher's, not a different section. Missing it costs the
 # whole paper: with no sample heading there is no block to split, so every
@@ -1269,7 +1323,7 @@ def parse_cas_question(text: str) -> dict:
     for label, points_text, chunk in _split_parts(samples_block):
         part = parts.setdefault(label, CasPart(label=label))
         if points_text:
-            part.points = float(points_text)
+            part.points = point_value(points_text)
         part.samples = _split_samples(chunk)
     for label, _points_text, chunk in _split_parts(report_block):
         part = parts.setdefault(label, CasPart(label=label))
@@ -1287,7 +1341,7 @@ def parse_cas_question(text: str) -> dict:
     samples = _split_samples(samples_block) if not parts else []
 
     return {
-        "points": float(points.group(1)) if points else None,
+        "points": point_value(points.group(1)) if points else None,
         "learning_objective_codes": lo.group(1).strip() if lo else "",
         "examiner_report": overall.strip(),
         "solution": samples[0] if samples else "",
@@ -2418,19 +2472,37 @@ def unreadable_sample(text: str) -> str | None:
         return "characters from a font the PDF could not map"
     if equation_debris(text):
         return "equations the text layer scrambled"
+    garbled = mdmath.garbled_equations(text)
+    if garbled:
+        return garbled[0].split(": ", 1)[0]
     return None
 
 
 def rewrite_flags(record: dict) -> list[str]:
     """The parts of one question whose sample answer needs rewriting."""
     flags = []
-    for label, text in [("the solution", record.get("solution") or "")] + [
-        (f"part {part['label']}", (part.get("samples") or [""])[0])
-        for part in record.get("parts") or []
-    ]:
+    # Every sample the writer ships is read, not just the first: the writer
+    # keeps them all, and a garbled formula in Sample 3 reaches the app too.
+    passages = [("the solution", record.get("solution") or "")] + [
+        (f"the solution, alternative {i}", alt)
+        for i, alt in enumerate(record.get("alternatives") or [], 2)
+    ]
+    for part in record.get("parts") or []:
+        samples = part.get("samples") or [""]
+        passages += [(f"part {part['label']}" + (f", sample {i}" if i > 1 else ""), text)
+                     for i, text in enumerate(samples, 1)]
+    for label, text in passages:
         reason = unreadable_sample(text)
         if reason:
             flags.append(f"{label}: {reason}")
+    # The examiner's commentary ships verbatim too; only a garbled equation
+    # in it is worth a flag (its prose is never rewritten).
+    for label, text in [("the examiner's report", record.get("examiner_report") or "")] + [
+            (f"part {part['label']} examiner's report", part.get("report") or "")
+            for part in record.get("parts") or []]:
+        garbled = mdmath.garbled_equations(text)
+        if garbled:
+            flags.append(f"{label}: {garbled[0].split(': ', 1)[0]}")
     return flags
 
 
@@ -2641,6 +2713,21 @@ def _joined(pages: list[Page], furniture: set[str] | None = None) -> tuple[str, 
             chunks[-1] = chunks[-1].rstrip("\n") + " "
             del index[len("".join(chunks)):]
             md = md.lstrip()
+        if chunks and md.strip():
+            # A table the page break cut in two (`mdmath.join_split_tables`):
+            # put it back together, the joined text kept on the earlier page.
+            prev = chunks[-1].rstrip("\n")
+            combined = mdmath.join_split_tables(prev + "\n\n" + md.lstrip("\n"))
+            if combined != prev + "\n\n" + md.lstrip("\n"):
+                start = len("".join(chunks[:-1]))
+                prev_page = index[start] if start < len(index) else page.number
+                del index[start:]
+                cut = len(prev)
+                piece = combined + "\n\n"
+                chunks[-1] = piece
+                index.extend([prev_page] * min(cut, len(piece))
+                             + [page.number] * max(0, len(piece) - cut))
+                continue
         piece = md + "\n\n"
         chunks.append(piece)
         index.extend([page.number] * len(piece))
@@ -2853,7 +2940,11 @@ def write_report(
             "calculation steps run together. Rewrite each into "
             "`<build>/../expl/<id>.md` (a `## Part a` heading per part) and pass "
             "`--explanations`. Everything not listed here reads as the "
-            "publisher wrote it and should be shipped unchanged.",
+            "publisher wrote it and should be shipped unchanged. A flag that "
+            "says *rebuild from the page image* is an equation whose exponents, "
+            "radical or glyphs the text layer lost: transcribe that expression "
+            "from the rendered report page (`--explanations` for a sample, "
+            "`--reports` for the commentary), never from the garbled text.",
             "",
         ]
         for rec in rewrites:

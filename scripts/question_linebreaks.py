@@ -16,9 +16,25 @@ page. It changes nothing, and a candidate is not always a fault.
                  that the report never prints: a rebuild's own lead-in or
                  connective ("Sample answers include…", "where", "so").
 
+The Spring 2017–2019 checks added four more:
+
+  page break     a blank line, then a line opening lower-case, on a digit or on
+                 "(", where the paragraph above stops mid-sentence: an item or a
+                 sentence the report's page break cut in two ("…reinsurer" /
+                 "(per Government Insurers Study Note)").
+  hyphen gap     a hyphen left with a space after it ("Gramm- Leach").
+  run-in label   a label run into the line it heads ("Reinsurer A Provision =").
+  run-on line    (with --pages) a report line shorter than the text width, its
+                 next word would have fitted, that ends mid-line in the file:
+                 the author's own line break lost ("…attract more business
+                 Regulators might…", "No more EP Inv. Inc. =", "…40k Contract 1").
+
 Usage:
   python3 scripts/question_linebreaks.py questions/exam-6u/cas6u-2018f-*.md \
-      [--records <build>/records.jsonl]
+      [--records <build>/records.jsonl] [--pages <source cache>/<key>/pages]
+
+`--pages` is a folder of the paper's page text, one `NNNN.txt` per page, as
+`verify_sources.py` caches it.
 
 Stdlib only. Tests: scripts/test_question_linebreaks.py.
 """
@@ -62,6 +78,16 @@ def merged_word(token: str, vocab: collections.Counter) -> str | None:
     return None
 
 
+HYPHEN_GAP = re.compile(r"\b([A-Za-z]{2,})- ([A-Za-z]{2,})\b")
+# `pre- and post-tax`, `short- or long-term`: a hyphen left open on purpose.
+SUSPENDED = {"and", "or", "nor", "to", "versus", "vs"}
+# A short label — a word and a letter or number — run into the capitalised
+# line it heads: `Reinsurer A Provision = …`, `Contract 1 Net loss = …`.
+RUN_IN_LABEL = re.compile(r"^\W*((?:[A-Z][a-z]{2,}) (?:[A-Z]|\d{1,2}))\s+([A-Z][a-z]+\b[^=\n]{0,60}=)")
+TERMINAL = re.compile(r"[.:;!?)\]]['\"]?$")
+LIST_MARK = re.compile(r"^\s*(?:[-*+]|\d+[.)]|\(?[a-h]\)|[a-h]\.|\(?[ivx]+[.)])\s")
+
+
 def body_of(text: str) -> str:
     return text.split("\n---\n", 1)[-1]
 
@@ -77,6 +103,103 @@ def line_checks(text: str, vocab: collections.Counter) -> list[str]:
                 out.append(f"merged word '{tok}' ({guess}): {line.strip()[:100]}")
         if RUNON.search(line):
             out.append(f"run-on: {line.strip()[:100]}")
+        for m in HYPHEN_GAP.finditer(line):
+            if m.group(2).lower() not in SUSPENDED:
+                out.append(f"hyphen gap '{m.group(0)}': {line.strip()[:100]}")
+        m = RUN_IN_LABEL.match(line)
+        if m:
+            out.append(f"run-in label '{m.group(1)}': {line.strip()[:100]}")
+    out += page_break_checks(text)
+    return out
+
+
+def _structural(line: str) -> bool:
+    s = line.strip()
+    return not s or s.startswith(("|", "#", "$$", ">", "```")) or s.endswith("$$")
+
+
+def page_break_checks(text: str) -> list[str]:
+    """A paragraph that stops mid-sentence, then one that carries on.
+
+    The report's page break leaves a blank line in the middle of an item or a
+    sentence, and markdown ends the list there. Read without the report: the
+    line above stops with no punctuation on a word, after at least three words
+    of prose and no `=`; the line below opens lower-case, on a digit or on a
+    bracket, and is not a list item or a line of working."""
+    out = []
+    paras = [p for p in re.split(r"\n\s*\n", body_of(text)) if p.strip()]
+    for a, b in zip(paras, paras[1:]):
+        last, first = a.rstrip().splitlines()[-1], b.lstrip().splitlines()[0]
+        if _structural(last) or _structural(first) or LIST_MARK.match(first):
+            continue
+        plain_last = _plain(last)
+        if not re.search(r"[A-Za-z,-]$", plain_last) or "=" in plain_last or "=" in first \
+                or len(WORD.findall(plain_last)) < 3 or plain_last.lower().endswith("alternatively"):
+            continue
+        words = WORD.findall(plain_last)
+        if len(words) <= 8 and all(w[0].isupper() or len(w) <= 3 for w in words):
+            continue  # a heading or a label, not a sentence cut off
+        if re.match(r"(?:[a-z]|\d(?![\d,.]*[.)]\s)|\((?=[a-z]))", first.strip()):
+            out.append(f"page break: '{plain_last[-40:]}' | '{first.strip()[:40]}'")
+    return out
+
+
+def page_lines(folder: Path) -> list[list[str]]:
+    """The paper's pages as lists of lines, from a cache's `pages/` folder."""
+    return [p.read_text(encoding="utf-8", errors="ignore").splitlines()
+            for p in sorted(folder.glob("*.txt"))]
+
+
+def _fold(text: str) -> str:
+    for a, b in (("\u2019", "'"), ("\u2018", "'"), ("\u201c", '"'), ("\u201d", '"'),
+                 ("\u2013", "-"), ("\u2014", "-"), ("\\$", "$"), ("\\*", "*")):
+        text = text.replace(a, b)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def hard_breaks(pages: list[list[str]]) -> list[tuple[str, str]]:
+    """Every (end of line, start of next) where the report broke a line on
+    purpose mid-sentence: the line stops short of the page's text width with
+    room for the next word, and runs on with no punctuation."""
+    out = []
+    for lines in pages:
+        lengths = sorted(len(l.strip()) for l in lines if len(l.strip()) >= 20)
+        if len(lengths) < 5:
+            continue
+        # Looser than the extractor's own test (`pdf_extract.hard_break`):
+        # this only lists a candidate, so a near-full line still counts.
+        width = lengths[int(0.95 * (len(lengths) - 1))]
+        for a, b in zip(lines, lines[1:]):
+            a, b = _fold(a), _fold(b)
+            if not a or not b or TERMINAL.search(a) or not re.match(r"[A-Z0-9$(]", b):
+                continue
+            if len(a) + 1 + len(b.split()[0]) > 0.95 * width:
+                continue
+            a = re.sub(r"^(?:[-*\u2022o]|\d+[.)]|\(?[a-h]\))\s+", "", a)
+            head = " ".join(b.split()[:2])
+            if len(a) >= 6:
+                out.append((a, head))
+    return out
+
+
+def run_on_checks(text: str, breaks: list[tuple[str, str]]) -> list[str]:
+    """File lines that run across one of the report's deliberate line breaks.
+
+    The whole short report line has to open the file's line (or follow a
+    sentence's end on it), with the next report line's first words after it:
+    a phrase that merely recurs inside a longer line, as a wrapped table
+    header does, is not a lost break."""
+    out = []
+    for line in body_of(text).splitlines():
+        if line.lstrip().startswith("|"):
+            continue
+        plain = _fold(_plain(line))
+        for short, head in breaks:
+            joined = f"{short} {head}"
+            if plain.startswith(joined) or f". {joined}" in plain:
+                at = plain.find(joined)
+                out.append(f"run-on line '{short[-40:]} | {head}': {plain[max(0, at - 20):at + 80]}")
+                break
     return out
 
 
@@ -151,7 +274,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("files", nargs="+")
     ap.add_argument("--records", help="the paper's records.jsonl from pdf_extract.py")
+    ap.add_argument("--pages", help="the paper's page text, one NNNN.txt per page "
+                                    "(a verify_sources.py cache's pages/ folder)")
     args = ap.parse_args(argv)
+    breaks = hard_breaks(page_lines(Path(args.pages))) if args.pages else []
     vocab = vocabulary()
     records = {}
     if args.records:
@@ -160,6 +286,8 @@ def main(argv: list[str] | None = None) -> int:
     for name in args.files:
         text = Path(name).read_text(encoding="utf-8")
         notes = line_checks(text, vocab)
+        if breaks:
+            notes += run_on_checks(text, breaks)
         qid = re.search(r'(?m)^id: "?([^"\n]+)"?', text)
         if qid and qid.group(1) in records:
             notes += record_checks(text, records[qid.group(1)])

@@ -287,6 +287,21 @@ test.describe('learn', () => {
     await expect(general.locator('[data-pill][aria-current="true"]')).toHaveCount(1)
   })
 
+  test('an open objective keeps its squares, each opening its concept and lit with the reader', async ({ page }) => {
+    await page.goto(EXAM)
+    const general = page.locator('[data-objective="General Probability"]')
+    await general.getByRole('button', { name: /General Probability/ }).click()
+    await expect(general.getByRole('img', { name: /^\d+ concepts: \d+ new$/ })).toBeVisible()
+    await general.locator('[data-square="Conditional Probability"]').click()
+    await expect(page).toHaveURL(/\/wiki\/exam\//)
+    await expect(page.getByRole('complementary', { name: 'Concept: Conditional Probability' })).toBeVisible()
+    await expect(general.locator('[data-square][data-active]')).toHaveAttribute('data-square', 'Conditional Probability')
+    // Next walks on, and the lit square follows the lit pill.
+    await page.getByRole('complementary', { name: /^Concept:/ }).getByRole('button', { name: 'Next' }).click()
+    const pill = await general.locator('[data-pill][aria-current="true"]').getAttribute('data-pill')
+    await expect(general.locator('[data-square][data-active]')).toHaveAttribute('data-square', pill!)
+  })
+
   test('the concept page ends in Practice and leads back to its exam', async ({ page }) => {
     await page.goto('/wiki/concept/Conditional+Probability?from=p-1')
 

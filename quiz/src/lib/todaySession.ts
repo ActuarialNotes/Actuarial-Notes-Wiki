@@ -262,6 +262,12 @@ export interface StoredSession {
   fixOf: number
   learn: string[]
   review: string[]
+  /**
+   * Today's plan built before there was a plan to size it by (it took the
+   * default length). Rebuilt once the plan can size it, so the card and the
+   * length sheet's plan row say the same minutes.
+   */
+  unsized?: boolean
 }
 
 function unique(names: readonly string[]): string[] {
@@ -384,12 +390,42 @@ export function sessionFromStored(raw: unknown): StoredSession | null {
   if (choice === null) return null
   if (!strings(v.fix) || !strings(v.learn) || !strings(v.review)) return null
   const fixOf = typeof v.fixOf === 'number' && v.fixOf >= v.fix.length ? v.fixOf : v.fix.length
-  return { day: v.day, choice, minutes: v.minutes, fix: v.fix, fixOf, learn: v.learn, review: v.review }
+  const out: StoredSession = { day: v.day, choice, minutes: v.minutes, fix: v.fix, fixOf, learn: v.learn, review: v.review }
+  if (v.unsized === true) out.unsized = true
+  return out
 }
 
-/** Whether a kept session is still the one to show: today's, at the chosen length. */
-export function sessionIsCurrent(session: StoredSession | null, day: string, choice: SessionChoice): session is StoredSession {
-  return !!session && session.day === day && session.choice === choice
+/**
+ * Whether a kept session is still the one to show: today's, at the chosen
+ * length. Today's plan kept at the default length, built before the plan could
+ * size it, is not, once the plan can (`planSizes`).
+ */
+export function sessionIsCurrent(
+  session: StoredSession | null,
+  day: string,
+  choice: SessionChoice,
+  planSizes = false,
+): session is StoredSession {
+  if (!session || session.day !== day || session.choice !== choice) return false
+  return !(session.unsized && planSizes)
+}
+
+/**
+ * The length sheet's rows, with the row of the session kept today saying what
+ * that session holds: its minutes and its counts, as the card does. The other
+ * rows say what a session built now would hold.
+ */
+export function optionsWithKept(options: SessionOption[], kept: StoredSession | null): SessionOption[] {
+  if (!kept) return options
+  const row: SessionOption = {
+    choice: kept.choice,
+    minutes: kept.minutes,
+    counts: { fix: kept.fix.length, learn: kept.learn.length, review: kept.review.length },
+  }
+  // Today's plan whose concepts are all done no longer sizes a row of its own,
+  // but the session kept from it is still the one the card shows.
+  if (!options.some(o => o.choice === kept.choice)) return [row, ...options]
+  return options.map(o => (o.choice === kept.choice ? row : o))
 }
 
 // ── Reading a session against the day ────────────────────────────────────────

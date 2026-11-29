@@ -92,7 +92,6 @@ def discrete_univariate():
         y -= p * hp
     knockout_lines(f, ys=[yb - hp * s for s in (0.1, 0.3, 0.6)],
                    box=(cx, yb - hp, cx + cw, yb))
-    f.line(cx + cw + 6, yb, cx + cw + 6, yb - hp, cls="", stroke=INK, stroke_width="1.4")
     label(f, cx + cw / 2, yb + 18, "total 1", size=12)
     return f
 
@@ -109,7 +108,6 @@ def continuous_univariate():
     _tick(f, px(0), yb, "0")
     _tick(f, px(4), yb, "4")
     label(f, px(3.05), yb - 50, "area 1", on_ink=True, size=15)
-    label(f, px(4) + 10, py(0.5) + 5, "½", anchor="start", size=14)
     return f
 
 
@@ -175,7 +173,7 @@ def cdf():
     f.rect(gx, yb - gh * F, gw, gh * F, fill=INK)
     label(f, gx + gw / 2, yb - gh * F / 2 + 5, "0.63", on_ink=True, size=12)
     label(f, gx + gw / 2, yb - gh - 8, "1", size=12)
-    label(f, gx + gw / 2, yb + 20, "F", size=13)
+    label(f, gx + gw / 2 - 4, yb + 20, "F(1,000)", size=12)
     return f
 
 
@@ -232,6 +230,9 @@ def variance():
     for v, p in sorted(zip(vals, ps), key=lambda t: -abs(t[0] - mu)):
         side = abs(v - mu) * s
         x = min(px(v), m)
+        if v == 100:   # 900, inside the solid share of 130²: carved out of it
+            f.rect(x, yb - side, side, side, fill="none", stroke=SURF, stroke_width="2")
+            continue
         f.rect(x, yb - side, side, side, **OUT)
         f.rect(x, yb - side * p, side, side * p, fill=INK)
     baseline(f, 26, 334, yb)
@@ -241,7 +242,8 @@ def variance():
     label(f, m + 2, yb + 22, "μ", size=15, anchor="start")
     label(f, px(315), yb - 222 * 0.2 / 2 + 5, "68,450", on_ink=True, size=12)
     label(f, px(65), yb - 78 * 0.5 / 2 + 5, "8,450", on_ink=True, size=11)
-    label(f, px(315), yb - 130, "0.2 of 370²", size=12)
+    label(f, px(315), yb - 130, "370²", size=13)
+    label(f, px(55), yb - 52, "130²", size=12)
     return f
 
 
@@ -251,19 +253,17 @@ def variance():
 def standard_deviation():
     f = vcard()
     yb = 330
-    px = lambda v: 50 + (v - 150) * 1.8
+    px = lambda v: BCX - 90 + (v - 200) * 1.8
     x0, x1 = px(200), px(300)
     side = x1 - x0
     f.rect(x0, yb - side, side, side, **OUT)
     label(f, (x0 + x1) / 2, yb - side / 2 - 4, "Var", size=14)
     label(f, (x0 + x1) / 2, yb - side / 2 + 16, "10,000", size=14)
-    baseline(f, 30, 330, yb)
+    baseline(f, x0 - 50, x1 + 10, yb)
     f.rect(x0, yb - 5, side, 10, fill=INK)
-    _tick(f, x0, yb + 4, "200")
+    _tick(f, x0, yb + 4, "μ 200")
     _tick(f, x1, yb + 4, "300")
     label(f, (x0 + x1) / 2, yb + 26, "σ 100", size=14)
-    f.line(x0, yb, x0, yb + 9, cls="", stroke=INK, stroke_width="2")
-    label(f, px(165), yb + 26, "μ", size=14)
     return f
 
 

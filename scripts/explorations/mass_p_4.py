@@ -82,7 +82,6 @@ def inflation():
         wd, wa = d * scale, amt * scale
         f.rect(x0, y, wd, h, fill=hatch(f), stroke=INK, stroke_width="2")
         f.rect(x0 + wd, y, wa - wd, h, fill=INK)
-        label(f, x0 + wd / 2, y + h / 2 + 5, "500", size=13)
         label(f, x0 + wd + (wa - wd) / 2, y + h / 2 + 5, f"{amt - d:,.0f}",
               on_ink=True, size=15)
         label(f, x0, y - 12, name, anchor="start", size=14)
@@ -91,7 +90,7 @@ def inflation():
     xd = x0 + d * scale
     f.line(xd, 104, xd, 128 + 130 + h + 14, cls="", stroke=INK, stroke_width="2",
            stroke_dasharray="5 4")
-    label(f, xd, 360, "d", size=14)
+    label(f, xd, 360, "d = 500", size=13)
     return f
 
 
@@ -223,8 +222,8 @@ def joint_pdf():
 
 
 @mass("Moments for Joint Distributions", "The joint probabilities as solid discs on a "
-      "three-by-three lattice, balanced on two fulcrums at E[X] = 1.2 and E[Y] = 1.2, "
-      "the balance point ringed")
+      "three-by-three lattice, with their balance point, E[X] = 1.2 and "
+      "E[Y] = 1.2, marked and read off on each axis")
 def moments_for_joint():
     f = vcard()
     _lattice_axes(f)
@@ -234,16 +233,15 @@ def moments_for_joint():
     ex = sum(i * sum(JOINT[i]) for i in range(3))
     ey = sum(j * JOINT[i][j] for i in range(3) for j in range(3))
     px, py = LX0 + (ex + 0.5) * CELL, LY1 - (ey + 0.5) * CELL
-    # fulcrums standing on the axes
-    f.polygon([(px, LY1 + 2), (px - 11, LY1 + 18), (px + 11, LY1 + 18)], fill=INK)
-    f.polygon([(LX0 - 2, py), (LX0 - 18, py - 11), (LX0 - 18, py + 11)], fill=INK)
-    for dash_from, dash_to in (((px, LY1), (px, py)), ((LX0, py), (px, py))):
-        f.line(*dash_from, *dash_to, cls="", stroke=SURF, stroke_width="5")
-        f.line(*dash_from, *dash_to, cls="", stroke=INK, stroke_width="2",
-               stroke_dasharray="5 4")
-    f.circle(px, py, 9, fill=SURF, stroke=INK, stroke_width="2.6")
-    label(f, px + 16, LY1 + 22, "1.2", anchor="start", size=12)
-    label(f, LX0 - 20, py - 16, "1.2", anchor="end", size=12)
+    # the balance point, read off on each axis
+    for a, b in (((px, LY1 + 24), (px, py)), ((LX0 - 6, py), (px, py))):
+        f.line(*a, *b, cls="", stroke=SURF, stroke_width="6")
+        f.line(*a, *b, cls="", stroke=INK, stroke_width="2", stroke_dasharray="5 4")
+    f.circle(px, py, 16, fill=SURF)
+    f.circle(px, py, 11.5, fill=INK)
+    f.circle(px, py, 5, fill=SURF)
+    label(f, px, LY1 + 38, "1.2", size=12)
+    label(f, LX0 - 10, py - 7, "1.2", anchor="end", size=12)
     return f
 
 
@@ -263,6 +261,9 @@ def correlation_coefficient():
     pts = [(x / sx, y / sy) for x, y in COV_PTS]
     cx, cy, s = BCX, BCY + 6, 62
     off = hatch(f)
+    # the unit, one standard deviation each way, behind the rectangles
+    f.rect(cx, cy, s, s, fill="none", stroke=INK, stroke_width="2",
+           stroke_dasharray="6 4")
     for x, y in sorted(pts, key=lambda p: -abs(p[0] * p[1])):
         px, py = cx + x * s, cy - y * s
         pos = x * y > 0
@@ -271,13 +272,9 @@ def correlation_coefficient():
                stroke_width="1.4" if not pos else "2")
     f.line(BX0 + 10, cy, BX1 - 10, cy, cls="", stroke=INK, stroke_width="2")
     f.line(cx, BY0 + 8, cx, BY1 - 8, cls="", stroke=INK, stroke_width="2")
-    # the unit: one standard deviation each way
-    for col, w in ((SURF, "5"), (INK, "2")):
-        f.rect(cx - s, cy, s, s, fill="none", stroke=col, stroke_width=w,
-               **({"stroke_dasharray": "6 4"} if col == INK else {}))
     for x, y in pts:
         f.circle(cx + x * s, cy - y * s, 6.5, fill=SURF, stroke=INK, stroke_width="2.4")
-    label(f, cx - s / 2, cy + s + 18, "σX σY", size=12)
+    label(f, cx + s / 2, cy + s + 18, "σX σY", size=12)
     label(f, BX1 - 8, cy - 10, "X", anchor="end")
     label(f, cx + 10, BY0 + 18, "Y", anchor="start")
     return f
@@ -424,7 +421,7 @@ def probabilities_for_linear_combinations():
     cx = lambda i: x0 + (i + 0.5) * cell
     cy = lambda j: y1 - (j + 0.5) * cell
     # the diagonal X + Y = 2 behind the discs
-    f.line(cx(-0.6), cy(2.6), cx(1.6), cy(0.4), cls="", stroke=INK, stroke_width="2",
+    f.line(cx(-0.35), cy(2.35), cx(1.6), cy(0.4), cls="", stroke=INK, stroke_width="2",
            stroke_dasharray="6 5")
     for i in range(2):
         for j in range(3):

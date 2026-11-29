@@ -3,7 +3,7 @@
 // close the menu; rows that switch a setting stay open and say how it stands.
 
 import type { ReactNode } from 'react'
-import { BookOpen, Image, Keyboard, Layers, Maximize2, RotateCcw, Shuffle, Sigma, Sparkles, Trash2, Type } from 'lucide-react'
+import { BookOpen, Image, Keyboard, Layers, Play, RotateCcw, Shuffle, Sigma, Sparkles, Trash2, Type } from 'lucide-react'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { CARD_BACK_PARTS, type CardBackPart } from '@/lib/flashcardDeck'
 import { cn } from '@/lib/utils'
@@ -55,7 +55,7 @@ export function FlashcardsMoreMenu({
   onBackFirst,
   backParts,
   onBackPart,
-  onFocus,
+  onPractice,
   completedCount,
   onClearCompleted,
   onStudyAgain,
@@ -74,7 +74,8 @@ export function FlashcardsMoreMenu({
   onBackFirst: () => void
   backParts: ReadonlySet<CardBackPart>
   onBackPart: (part: CardBackPart) => void
-  onFocus: () => void
+  /** A quiz on the card's concept; absent when the bank has no questions on it. */
+  onPractice?: () => void
   completedCount: number
   onClearCompleted: () => void
   /** Un-complete every card and start over. */
@@ -90,6 +91,9 @@ export function FlashcardsMoreMenu({
       <PopupTitle id="flashcards-more-title" className="sr-only">More</PopupTitle>
       <ul className="-my-2 flex flex-col">
         <Row icon={<BookOpen className={icon} />} label={`Read ${conceptName}`} onClick={then(onRead)} />
+        {onPractice && (
+          <Row icon={<Play className={icon} />} label={`Practice ${conceptName}`} testId="flashcards-practice" onClick={then(onPractice)} />
+        )}
         <Row
           icon={<Shuffle className={icon} />}
           label="Shuffle"
@@ -115,7 +119,6 @@ export function FlashcardsMoreMenu({
             onClick={() => onBackPart(part)}
           />
         ))}
-        <Row icon={<Maximize2 className={icon} />} label="Focus mode" testId="flashcards-focus" onClick={then(onFocus)} />
         {completedCount > 0 && (
           <>
             <Row

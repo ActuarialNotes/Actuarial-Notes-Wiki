@@ -35,9 +35,8 @@ test.describe('flashcard focus mode on a phone', () => {
     })
 
     await page.goto('/flashcards')
-    // Focus mode is a row of the screen's More menu.
-    await page.getByRole('button', { name: 'More', exact: true }).click()
-    await page.getByRole('dialog', { name: 'More' }).getByRole('button', { name: 'Focus mode' }).click()
+    // Focus mode is the foot's filled button.
+    await page.getByTestId('flashcards-focus').click()
     const card = page.locator('[data-tour="flip-card"]')
     await card.click()
     const gotIt = page.getByRole('button', { name: /Got it/ })
@@ -83,7 +82,7 @@ test.describe('flashcard focus mode on a phone', () => {
 test.describe('flashcards under Practice', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  test('the Deck popup lists the cards and a tap goes to one; the foot is Previous, Practice, Next', async ({ page }) => {
+  test('the Deck popup lists the cards and a tap goes to one; the foot is Previous, Focus, Next', async ({ page }) => {
     await serveVault(page)
     await page.addInitScript(() => {
       localStorage.setItem('actuarial_flashcards', JSON.stringify([
@@ -110,10 +109,13 @@ test.describe('flashcards under Practice', () => {
     await expect(deck).toBeHidden()
     await expect(card).toContainText('Permutation')
 
-    // Permutation has questions in the bank, so its card can be practised.
-    const practice = page.getByTestId('flashcards-foot').getByRole('link', { name: 'Practice', exact: true })
-    await expect(practice).toBeVisible({ timeout: 20_000 })
-    await expect(practice).toHaveAttribute('href', /^\/search\?tab=questions&concept=Permutation$/)
+    await expect(page.getByTestId('flashcards-foot').getByRole('button', { name: 'Focus', exact: true })).toBeVisible()
+    // Permutation has questions in the bank, so More offers to practise it.
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    const more = page.getByRole('dialog', { name: 'More' })
+    await expect(more.getByTestId('flashcards-practice')).toBeVisible({ timeout: 20_000 })
+    await page.keyboard.press('Escape')
+    await expect(more).toBeHidden()
 
     // Edit turns the tiles into handles and crosses; a cross takes its card out.
     await page.getByRole('button', { name: /^Deck, 3 cards/ }).click()

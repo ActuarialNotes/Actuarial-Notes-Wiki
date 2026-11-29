@@ -440,8 +440,9 @@ Show answers after each question, Tap concepts to read them); and its own filled
   row. Unconverted papers stay listed and dimmed, as now (`lib/pastExams.ts`). Pass rates and
   the PDF buttons belong on the screen a paper opens to, which is not drawn.
 - **Flashcards** (`Flashcards`): one card at a time, with the concept's name, its level
-  square, the definition and formula, and a flip mark. The foot is the concept reader's:
-  Previous, **Practice this** (filled), Next.
+  square, the definition and formula, and a flip mark. The foot is Previous, **Focus**
+  (filled; it turns focus mode on and off) and Next; practising the card's concept is a row
+  of More (changed 2026-11-29).
 - **The deck follows the exam in focus** (built 2026-11-29 with roadmap X12, on a design canvas
   revised with the maintainer). A card belongs to every exam whose syllabus names its concept;
   what the reader is shown is cut down to the exams they have added. Under the top row a switch

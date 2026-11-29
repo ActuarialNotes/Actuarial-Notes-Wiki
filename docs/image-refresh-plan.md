@@ -1,6 +1,6 @@
 # Image refresh: the images in the redesign's look
 
-_Plan, 2026-11-29. Built: all 545 figures redrawn in the Mass style and all generated covers regenerated in black and white; the display changes are in progress. It settles `docs/redesign-spec.md` §10 question 4
+_Plan and record, 2026-11-29. Built: all 545 figures redrawn in the Mass style, all generated covers regenerated in black and white, and the display changes (§6). It settles `docs/redesign-spec.md` §10 question 4
 (whether the concept figures go monochrome) and `docs/redesign-consistency-review.md` item 2.4,
 and reviews how every image is shown._
 
@@ -42,7 +42,7 @@ most colourful thing in the app outside the exam logos.
 **Question images.** They are white-background scans. On the black ground each one is a bright
 slab with square corners and no margin, and its width is whatever the scan was.
 
-## 3. How they are shown today
+## 3. How they were shown before this work
 
 | Surface | Concept figure | Notes |
 |---|---|---|
@@ -98,7 +98,7 @@ photograph of an object, as a past paper's scan is.
   as now. In the reader: up to about 200 px tall, so on a phone the definition is still above
   the fold. That was the reason the reader hid figures. The cap answers it without making the
   reader ask for every picture.
-- **Hidden by one row of more on both surfaces** ("Hide figure" / "Show figure"). The choice is
+- **Hidden by one row of more on both surfaces** (superseded by I3: Hide is on the figure). The choice is
   the reader's, stored as today (`useFiguresCollapsed`), and applies to both surfaces. The guide
   header's rainbow toggle goes. Guides have no generated figures, so it becomes the same row.
 - **Tap for the viewer, everywhere.** `WikiArticle` marks the figure `data-zoomable` so the
@@ -149,13 +149,40 @@ carry the idea:
 
 Direction A was chosen. Its kit is `scripts/figures/mass_kit.py` and its brief `scripts/figures/BRIEF.md`.
 
-## 6. Phases
+## 6. What was built
 
-1. **Display** (§4.3, 4.4, 4.5). Small and independent of the decisions on colour: one PR,
-   e2e in `e2e/wiki.spec.ts`.
-2. **Figure kit** (§4.1 a–b). One PR: kit, tests, all 545 regenerated, contact sheets attached.
-3. **Figure pass** (§4.1 c). One PR per exam, each with before and after sheets.
-4. **Covers** (§4.2). One PR: `cover_kit.py` liveries and motif colours, 781 regenerated.
-5. **Docs.** `docs/concept-figures.md` (the palette tables, "Why hand-written SVG" point 1),
-   `docs/resource-covers.md` (the band), the style guide's figure section, spec §10 question 4
-   and consistency review item 2.4 struck, each in the PR that changes it.
+1. **Figures** (§4.1). Every builder was redrawn in the Mass style: `scripts/figures/`, one
+   `mass_<exam>_<n>.py` per batch over `mass_kit.py`, loaded by `figure_registry.py`. Ink and
+   ground only; the test fails a figure that draws grey. `docs/concept-figures.md` and
+   `scripts/figures/BRIEF.md` hold the rules.
+2. **Covers** (§4.2, as decided in I2). All paper, the subject drawn in ink, no grey and no
+   publisher colour; the publisher is named in the imprint. `docs/resource-covers.md`.
+3. **Display** (§4.3 to 4.5, as decided in I3 and I4).
+   - A figure is shown by default (`useFiguresCollapsed`), with **Hide** on its top-right
+     corner. Hidden, it is one row: a thumbnail, its name and **Show**
+     (`components/wiki/FigureFold.tsx`). One choice for the concept page and the reader. The
+     More menu's figure row and the guide header's rainbow toggle are gone.
+   - In the reader a figure is at most 200 px tall. On the concept page it is up to 360 px
+     wide and opens the viewer on tap (`data-zoomable`).
+   - No caption line; Previous/Next are outlined; the simulator card is an outlined row (the
+     foil ring is gone from `index.css`).
+   - A cover on a card has its border and no shadow.
+   - Question scans are served from `/Media/` (`ownMediaUrl` in `lib/vaultAssets.ts`, at
+     render time, so no question file changes). In dark mode a greyscale scan on white paper
+     is inverted and any other goes on a white plate (`lib/questionImageTone.ts`); which is
+     which is read off the pixels by `scripts/question_image_tones.py` into
+     `quiz/src/data/questionImageTones.json` (211 of 251 invert). Run it again after adding a
+     scan.
+
+## 7. Figures to look at again
+
+Found while redrawing; the figures are drawn, but each of these is worth a second look against
+its page:
+
+- Exam 5's reinsurance figures use two families of numbers (Net of Reinsurance 2,850 / 800 and
+  2,250 / 640); one set should be chosen.
+- Exam 6C *Bad Faith Damages* shows $1.6M where the page says $1.31M.
+- Exam 6C *Bias in Actuarial Practice* and the *Runoff* payout use illustrative numbers that no
+  page states.
+- A few margin bars (Exam 5) can be misread as totals rather than shares.
+- MAS-I *Interaction*: the labels are tight at reader size.

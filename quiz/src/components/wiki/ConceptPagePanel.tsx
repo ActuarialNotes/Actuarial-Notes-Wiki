@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
-import { Headphones, ImageIcon, Loader2, X } from 'lucide-react'
+import { Headphones, Loader2, X } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { recallPageScroll, rememberPageScroll } from '@/lib/pageScrollMemory'
@@ -15,8 +15,6 @@ import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
 import { ConceptImageBanner } from '@/components/wiki/ConceptImageBanner'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
-import { useFiguresCollapsed } from '@/hooks/useFiguresCollapsed'
-import { figureLabel, pictureImages } from '@/lib/conceptFigures'
 
 // The Assumptions Bank's card for a resource page (docs/assumptions-bank.md),
 // fetched with the bank only when a resource page is opened: the popup is in
@@ -34,11 +32,11 @@ const POPUP_HEADING_CLASS = 'prose-h2:text-lg sm:prose-h2:text-xl'
  * article or the Listen view), with the gallery it opens.
  *
  * A concept's header is its name as plain text, "more" (`ConceptMoreButton`:
- * the reader's level, opening Learning Progress, then Listen, the figure, Add to
+ * the reader's level, opening Learning Progress, then Listen, Add to
  * Flashcards, Fact Check), the focus-mode toggle and the close button. A
  * reading's header is drawn the same way, less the level; its Fact Check is a
  * row of "more", not a pill on its reference card. A guide page has no actions,
- * so its header keeps the figures toggle and Listen as buttons.
+ * so its header keeps Listen as a button. A figure's Hide is on the figure.
  *
  * Mounted per page, keyed by the ref, so opening another page of the stack is a
  * remount rather than a reset of a dozen pieces of state. What a reader would
@@ -107,7 +105,6 @@ export function ConceptPagePanel({
   // A page opened while the last one was being read aloud opens in Listen and
   // reads on — see hooks/useListenCarry.ts.
   const [listenView, setListenView] = useState(listenCarriesOver)
-  const [figuresCollapsed, setFiguresCollapsed] = useFiguresCollapsed()
   const bodyRef = useRef<HTMLDivElement>(null)
 
   // Fetch this page's markdown. The panel is keyed by its ref, so this runs
@@ -219,13 +216,6 @@ export function ConceptPagePanel({
   // reading the page.
   const hasActions = entry.kind !== 'guide'
 
-  // The figures toggle only means something on a page that has a picture to
-  // fold (a distribution illustration is the simulator card, always shown), and
-  // not in Listen, where the article — and its figure — isn't on screen.
-  const figureCount = pictureImages(images).length
-  const figuresShown = !figuresCollapsed
-  const figuresName = figureLabel(figureCount)
-
   return (
     <>
       {/* Header. Focus mode spans the full viewport, so the header and the body
@@ -234,8 +224,8 @@ export function ConceptPagePanel({
       {hasActions ? (
         // A concept or a reading (docs/redesign-spec.md §7.2): its name as plain
         // text, then "more", the focus toggle and close. Practice is the
-        // popup's foot. The level (a concept's), the view switches (Listen, the
-        // figure) and Fact Check are rows of "more", so the title keeps the width.
+        // popup's foot. The level (a concept's), Listen, On past papers and
+        // Fact Check are rows of "more", so the title keeps the width.
         <div className={`flex items-center gap-1.5 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'pl-4 pr-2 sm:pl-6'}`}>
           <h2 className="min-w-0 flex-1 truncate text-lg font-bold sm:text-xl" title={headerTitle}>{headerTitle}</h2>
           <ConceptMoreButton
@@ -255,15 +245,6 @@ export function ConceptPagePanel({
                 >
                   {listenView ? 'Stop listening' : 'Listen'}
                 </MoreRow>
-                {figureCount > 0 && !listenView && (
-                  <MoreRow
-                    icon={<ImageIcon />}
-                    pressed={figuresShown}
-                    onClick={() => { setFiguresCollapsed(!figuresCollapsed); close() }}
-                  >
-                    {figuresShown ? `Hide ${figuresName}` : `Show ${figuresName}`}
-                  </MoreRow>
-                )}
                 {pastPapers.row(close)}
               </>
             )}
@@ -284,25 +265,11 @@ export function ConceptPagePanel({
           )}
         </div>
       ) : (
-      // A guide page: no actions, so no "more". Its view switches (the
-      // figure, Listen) stay in the header.
+      // A guide page: no actions, so no "more". Listen stays in the header.
       <div className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
         <span className="flex-1 truncate font-semibold text-lg sm:text-xl min-w-0">
           {headerTitle}
         </span>
-        {figureCount > 0 && !listenView && (
-          <button
-            type="button"
-            data-sound={figuresShown ? 'toggleOff' : 'toggleOn'}
-            onClick={() => setFiguresCollapsed(!figuresCollapsed)}
-            aria-pressed={figuresShown}
-            className={`${HEADER_BUTTON} ${figuresShown ? 'rainbow-glow text-foreground' : HEADER_BUTTON_IDLE}`}
-            title={figuresShown ? `Hide ${figuresName}` : `Show ${figuresName}`}
-            aria-label={figuresShown ? `Hide ${figuresName}` : `Show ${figuresName}`}
-          >
-            <ImageIcon className="h-5 w-5" />
-          </button>
-        )}
         <button
           type="button"
           onClick={() => {

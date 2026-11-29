@@ -9,7 +9,8 @@ import { buildContinuousCurve, buildMassPoints } from '@/lib/distributionPlot'
 import { useFiguresCollapsed } from '@/hooks/useFiguresCollapsed'
 import { useTheme } from '@/hooks/useTheme'
 import { isThemedFigure, themedFigureSrc } from '@/lib/figureTheme'
-import { pictureImages } from '@/lib/conceptFigures'
+import { figureLabel, pictureImages } from '@/lib/conceptFigures'
+import { FigureFoldedRow, FigureHideButton } from '@/components/wiki/FigureFold'
 
 /**
  * A concept's figure, shown at the top of the concept popup.
@@ -27,27 +28,21 @@ import { pictureImages } from '@/lib/conceptFigures'
  * picture at all. Those embeds are static snapshots that the app renders as a
  * live simulator (see `docs/distribution-simulators.md`), so the banner shows
  * a **card** — a preview of the shape plus the distribution's name — that opens
- * the simulator in the same full-screen modal. That card wears the same
- * travelling rainbow foil edge as a collected flashcard (`.simulator-foil-ring`
- * in index.css): both mark a surface with something live behind it.
+ * the simulator in the same full-screen modal. The card is an outlined row,
+ * like every other row on the ground.
  *
  * The card leads the banner but does not replace the concept's figure: the
  * distribution pages carry a generated figure of their own (Media/Figures, see
  * `docs/concept-figures.md`) and it renders as a picture beneath the card, so a
  * distribution concept reads like every other one — a card to play with, and a
  * picture to look at. The two are counted separately: the Previous/Next pager
- * and the collapse control belong to the pictures alone.
+ * and the Hide control belong to the pictures alone.
  *
- * A picture starts folded away, leaving nothing behind it: the control that
- * brings it back is the **figures button in the popup's header**
- * (`ConceptPagePanel`), beside Listen, and it glows rainbow while the figures
- * are showing. The popup opens on a definition and a figure above it pushes
- * that definition below the fold, so the reader asks for the picture rather
- * than scrolling past it. The state is global and persisted
- * (`hooks/useFiguresCollapsed`), so it holds as the reader pages through
- * concepts and only changes when they use that button. The simulator card is
- * not collapsible: it is already a single row, and folding a live control away
- * behind another control buys nothing.
+ * A picture is shown by default, at most 200 px tall so the definition is
+ * still above the fold on a phone, with **Hide** on its corner. Hidden, it is
+ * one row with a thumbnail and **Show** (`FigureFold.tsx`). The state is global
+ * and persisted (`hooks/useFiguresCollapsed`), and the concept page shares it.
+ * The simulator card is not collapsible: it is already a single row.
  */
 
 export interface BannerImage {
@@ -137,7 +132,7 @@ function DistributionPreview({ spec }: { spec: DistributionSpec }) {
 
 export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBannerProps) {
   const [index, setIndex] = useState(0)
-  const [collapsed] = useFiguresCollapsed()
+  const [collapsed, setCollapsed] = useFiguresCollapsed()
   const { theme } = useTheme()
   // A figure whose file 404s is dropped rather than left as a broken frame the
   // Previous/Next counter still counts.
@@ -167,15 +162,8 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
   const safe = Math.min(index, Math.max(pictures.length - 1, 0))
   const current: BannerImage | undefined = pictures[safe]
 
-  // The popup this sits in is itself `bg-card`, so the card *shadow* has
-  // nothing to lift off — an inset region on a card takes the hairline instead
-  // (docs/style-guide.md §6.2: borders and shadows are alternatives). The
-  // hairline is kept out of the shared base because two of the three things
-  // that use it supply an edge of their own: the simulator card wears the foil
-  // ring, and a generated figure draws its own rounded card in `--edge` (which
-  // is `--border`, the same hairline). Adding one around those gave a box
-  // inside a box 8px apart. A photograph or a screenshot the vault embeds
-  // instead of a generated figure has no edge of its own and still takes one.
+  // A generated figure draws its own outlined card; a photograph or a
+  // screenshot the vault embeds instead has no edge of its own and takes one.
   const cardClass =
     'group block w-full rounded-lg text-left transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
@@ -187,10 +175,7 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
           type="button"
           onClick={() => onOpen(images.indexOf(img))}
           data-sound="open"
-          // No `border` here: `.simulator-foil-ring` paints the travelling
-          // rainbow edge the collected flashcards use, and a hairline underneath
-          // it would read as a second, static border (see index.css).
-          className={`${cardClass} simulator-foil-ring flex items-center gap-3 p-3${
+          className={`${cardClass} border border-border flex items-center gap-3 p-3${
             pictures.length > 0 ? ' mb-3' : ''
           }`}
           aria-label={`Open the ${spec.title} simulator`}
@@ -207,33 +192,40 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
         </button>
       ))}
 
-      {current && !collapsed && (
-        <button
-          type="button"
-          onClick={() => onOpen(images.indexOf(current))}
-          data-sound="open"
-          className={`${cardClass} overflow-hidden p-2${
-            isThemedFigure(current.src) ? '' : ' border border-border'
-          }`}
-          aria-label={`View ${current.alt || 'figure'} full screen`}
-        >
-          <img
-            key={current.src}
-            // The figure carries both palettes; the URL says which one this
-            // reader is in (`lib/figureTheme.ts`). Without it an OS-light
-            // reader on the default dark app got a white panel on a black card.
-            src={themedFigureSrc(current.src, theme)}
-            alt={current.alt}
-            // Concept figures are near-square (see docs/concept-figures.md), so a
-            // landscape-era height cap would shrink them to an unreadable column.
-            className="mx-auto max-h-80 w-full object-contain"
-            onError={() => setFailed(prev => new Set(prev).add(current.src))}
-          />
-        </button>
+      {current && collapsed && (
+        <FigureFoldedRow
+          src={themedFigureSrc(current.src, theme)}
+          label={figureLabel(pictures.length)}
+          onShow={() => setCollapsed(false)}
+        />
       )}
 
-      {current && !collapsed && current.caption && (
-        <p className="mt-1.5 text-center text-xs italic text-muted-foreground">{current.caption}</p>
+      {current && !collapsed && (
+        // A generated figure is near-square, so 200 px tall is about 200 px
+        // wide; the wrapper is that wide so Hide sits on the figure's corner.
+        <div className={`relative ${isThemedFigure(current.src) ? 'mx-auto max-w-[200px]' : ''}`}>
+          <button
+            type="button"
+            onClick={() => onOpen(images.indexOf(current))}
+            data-sound="open"
+            className={`${cardClass} overflow-hidden${
+              isThemedFigure(current.src) ? '' : ' border border-border p-2'
+            }`}
+            aria-label={`View ${current.alt || 'figure'} full screen`}
+          >
+            <img
+              key={current.src}
+              // The figure carries both palettes; the URL says which one this
+              // reader is in (`lib/figureTheme.ts`).
+              src={themedFigureSrc(current.src, theme)}
+              alt={current.alt}
+              // Capped so a phone still shows the definition below it.
+              className="mx-auto max-h-[200px] w-full object-contain"
+              onError={() => setFailed(prev => new Set(prev).add(current.src))}
+            />
+          </button>
+          <FigureHideButton label={figureLabel(pictures.length)} onHide={() => setCollapsed(true)} />
+        </div>
       )}
 
       {!collapsed && pictures.length > 1 && (
@@ -243,7 +235,7 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
             data-sound="page"
             onClick={() => setIndex(safe - 1)}
             disabled={safe === 0}
-            className="rounded-full bg-muted/40 p-1.5 text-foreground transition-colors hover:bg-muted disabled:opacity-30 disabled:hover:bg-muted/40"
+            className="rounded-full border border-border p-1.5 text-foreground transition-colors hover:bg-foreground/5 disabled:opacity-30 disabled:hover:bg-transparent"
             aria-label="Previous figure"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -256,7 +248,7 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
             data-sound="page"
             onClick={() => setIndex(safe + 1)}
             disabled={safe === pictures.length - 1}
-            className="rounded-full bg-muted/40 p-1.5 text-foreground transition-colors hover:bg-muted disabled:opacity-30 disabled:hover:bg-muted/40"
+            className="rounded-full border border-border p-1.5 text-foreground transition-colors hover:bg-foreground/5 disabled:opacity-30 disabled:hover:bg-transparent"
             aria-label="Next figure"
           >
             <ChevronRight className="h-4 w-4" />

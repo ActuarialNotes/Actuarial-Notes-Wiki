@@ -422,11 +422,13 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
-- **X13: images in the redesign's look (proposed 2026-11-29).** The 545 concept figures and 781
-  generated covers in black and white, and one way to show a figure on the concept page and in
-  the reader (shown at a capped size, hidden from more, tap for the viewer on both). Question
-  scans move to the app's own `/Media/` on a paper plate. `docs/image-refresh-plan.md` has the
-  review, the plan in five phases and decisions I1 to I4. Settles spec §10 question 4.
+- **X13: images in the redesign's look (built 2026-11-29).** The 545 concept figures redrawn in
+  the black-and-white Mass style (`scripts/figures/`), the 779 generated covers in ink on paper,
+  and one way to show a figure on the concept page and in the reader: shown by default, Hide on
+  its corner, folded to a row with Show, tap for the viewer on both. Question scans are served
+  from the app's own `/Media/` and, in dark mode, inverted or put on a white plate.
+  `docs/image-refresh-plan.md` has the review and decisions I1 to I4. Settles spec §10 question
+  4. Left: a handful of figures flagged for a second look (the plan's §7).
 
 - **C22: question sources for the exams with no bank (proposed 2026-11-28).** The CAS, SOA and
   CIA publish questions for 42 of the 66 exams and requirements that have no bank: fourteen

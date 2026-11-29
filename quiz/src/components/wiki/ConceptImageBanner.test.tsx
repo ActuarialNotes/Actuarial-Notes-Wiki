@@ -14,13 +14,11 @@ function render(images: BannerImage[]): string {
 }
 
 describe('ConceptImageBanner', () => {
-  // Figures start folded (see hooks/useFiguresCollapsed); everything below is
-  // about the picture itself, so unfold it first. The default is its own test.
   beforeEach(() => {
     setFiguresCollapsed(false)
   })
 
-  it('starts folded, so the definition leads the popup', async () => {
+  it('starts shown, with Hide on the figure', async () => {
     // A fresh module graph, so the store is back at its default rather than
     // whatever the last test left it at.
     vi.resetModules()
@@ -28,9 +26,17 @@ describe('ConceptImageBanner', () => {
     const html = renderToStaticMarkup(
       <Fresh images={[img('Media/Figures/One.svg')]} onOpen={() => {}} />,
     )
-    expect(html).not.toContain('<img')
-    // The control that unfolds it lives in the popup header, not the banner.
-    expect(html).toBe('<div class="not-prose mb-4"></div>')
+    expect(html).toContain('<img')
+    expect(html).toContain('aria-label="Hide figure"')
+  })
+
+  it('folds to one row with a thumbnail and Show', () => {
+    setFiguresCollapsed(true)
+    const html = render([img('Media/Figures/One.svg'), img('Media/Figures/Two.svg')])
+    expect(html).toContain('aria-label="Show 2 figures"')
+    expect(html).toContain('Media/Figures/One.svg')
+    expect(html).not.toContain('full screen')
+    expect(html).not.toContain('Next figure')
   })
 
   it('renders nothing when the concept has no figures', () => {
@@ -60,9 +66,9 @@ describe('ConceptImageBanner', () => {
     expect(html).not.toContain('Next figure')
   })
 
-  it('renders a figure caption', () => {
+  it('draws no caption line: the alt text says what the picture is', () => {
     const html = render([img('Media/Figures/One.svg', 'Real rate after inflation')])
-    expect(html).toContain('Real rate after inflation')
+    expect(html).not.toContain('Real rate after inflation')
   })
 
   it('swaps a distribution illustration for a card that opens the simulator', () => {
@@ -78,17 +84,15 @@ describe('ConceptImageBanner', () => {
     expect(html).not.toContain('then sample')
   })
 
-  it('gives the simulator card the flashcard foil border', () => {
+  it('draws the simulator card as an outlined row', () => {
     const html = render([img('Media/Normal_distribution_pdf.svg')])
-    expect(html).toContain('simulator-foil-ring')
-    // The foil ring *is* the card's edge; a hairline underneath would double it.
-    expect(html).not.toContain('border-border')
+    expect(html).not.toContain('simulator-foil-ring')
+    expect(html).toContain('border-border')
   })
 
-  it('leaves the fold control to the popup header', () => {
+  it('puts Hide on the figure itself', () => {
     const html = render([img('Media/Figures/One.svg'), img('Media/Figures/Two.svg')])
-    expect(html).not.toContain('Hide figure')
-    expect(html).not.toContain('Show figure')
+    expect(html).toContain('aria-label="Hide 2 figures"')
   })
 
   it('shows the concept figure beneath the simulator card', () => {

@@ -2188,7 +2188,14 @@ compile — don't "clean up" the flagged code as dead.
   concepts) draws the per-concept SVGs in `Media/Figures/` and inserts their embeds. Every
   figure is black and white in the **Mass** style (ink and ground only, no grey — the test
   fails one that draws grey); read `scripts/figures/BRIEF.md` before drawing one. The figures
-  are **generated** — edit the builder, not the SVG. See `docs/concept-figures.md`.
+  are **generated** — edit the builder, not the SVG. See `docs/concept-figures.md`. In the app
+  a figure is shown by default with **Hide** on its corner, folding to a row with Show, one
+  choice for the concept page and the reader (`components/wiki/FigureFold.tsx`,
+  `hooks/useFiguresCollapsed.ts`; `docs/image-refresh-plan.md`).
+- `question_image_tones.py` — which question scans invert in dark mode (greyscale on white
+  paper) and which go on a white plate, read off the pixels into
+  `quiz/src/data/questionImageTones.json` (`lib/questionImageTone.ts`). Re-run after adding a
+  scan; `--check` reports a stale file. Needs Pillow.
 - `dataset_extract.py` — published tables → the **Actuarial Tools** Data Sources
   (`quiz/src/lib/tools/data/datasets/*.json`): NCHS's and Statistics Canada's life tables, BLS's
   and Statistics Canada's price indexes, the Treasury's par yield curves, each file's URL, sha256

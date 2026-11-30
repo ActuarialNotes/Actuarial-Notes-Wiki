@@ -10,7 +10,8 @@
  * the desk the app already draws. Keep new cues in line with these:
  *   • Name the object first. A wooden key (`click`), a rubber stamp (`press`),
  *     a pencil (`tick`, and before a right answer), a brass latch (the
- *     toggles), paper (anything that moves), a wooden bar (every note), glass
+ *     toggles), paper (anything that moves), a carbon pad (`copy`), a
+ *     loupe over glossy prints (an image or an equation up close), a wooden bar (every note), glass
  *     beads (gems), a desk bell (a finished session).
  *   • Interface feedback is quiet, short and dry. Only `press` lands with a
  *     body; no everyday cue carries a third of its weight.
@@ -60,6 +61,23 @@ export type SoundEvent =
   | 'putDown'
   /** Two workflow steps connected: a wooden peg tapped home. */
   | 'connect'
+  /** Something copied to the clipboard: a slip torn off a carbon pad. */
+  | 'copy'
+  // — the loupe: an image or an equation looked at up close —
+  /** An image or an equation brought up to look at: a loupe set down on the page. */
+  | 'focusOpen'
+  /** …and the loupe lifted off again. */
+  | 'focusClose'
+  /** The next image or equation under the loupe: a glossy print slid aside. */
+  | 'viewNext'
+  /** …the one before: the print slid back on top. */
+  | 'viewPrev'
+  /** Asking past the first or the last: the print nudged against the end of the stack. */
+  | 'viewEdge'
+  /** Zooming in a step: the loupe brought closer to the page. */
+  | 'lensIn'
+  /** …and out a step: the loupe drawn back. */
+  | 'lensOut'
   // — paper —
   /** A panel or modal slides in. */
   | 'open'
@@ -716,7 +734,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.005, from: 4500, type: 'highpass', gain: 0.22, swell: 0 },
       { at: 0, dur: 0.03, from: 750, type: 'bandpass', q: 6, gain: 0.53, swell: 0 },
     ],
-    tones: [{ at: 0, dur: 0.025, freq: E3, glide: A2, type: 'sine', gain: 0.13, attack: 0.002 }],
+    tones: [{ at: 0, dur: 0.025, freq: E3, glide: A2, type: 'sine', gain: 0.07, attack: 0.002 }],
   },
   press: {
     // A committing action (start, finish, save, delete, Check): a rubber
@@ -731,7 +749,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.05, from: 900, type: 'lowpass', gain: 0.66, swell: 0 },
       { at: 0, dur: 0.012, from: 2500, type: 'bandpass', q: 1, gain: 0.22, swell: 0 },
     ],
-    tones: [{ at: 0, dur: 0.09, freq: A2, glide: A1, type: 'sine', gain: 0.92, attack: 0.003 }],
+    tones: [{ at: 0, dur: 0.09, freq: A2, glide: A1, type: 'sine', gain: 0.46, attack: 0.003 }],
   },
   select: {
     // Picking an answer, a tab, a row: a fingertip on a card. A soft tap and a
@@ -850,7 +868,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.09, dur: 0.006, from: 3000, type: 'bandpass', q: 3, gain: 0.14, swell: 0 },
       { at: 0.105, dur: 0.006, from: 3400, type: 'bandpass', q: 3, gain: 0.1, swell: 0 },
     ],
-    tones: [{ at: 0.1, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.22, attack: 0.003 }],
+    tones: [{ at: 0.1, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.11, attack: 0.003 }],
   },
   discard: {
     // Something removed: a card slid off the edge of the desk into the tray
@@ -886,7 +904,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.03, from: 700, type: 'lowpass', gain: 0.36, swell: 0 },
       { at: 0, dur: 0.02, from: 900, type: 'bandpass', q: 3, gain: 0.2, swell: 0 },
     ],
-    tones: [{ at: 0, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.24, attack: 0.003 }],
+    tones: [{ at: 0, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.12, attack: 0.003 }],
   },
   connect: {
     // Two workflow steps joined: a wooden peg tapped into a board, two
@@ -900,9 +918,117 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.07, dur: 0.022, from: 1050, type: 'bandpass', q: 6, gain: 0.44, swell: 0 },
     ],
     tones: [
-      { at: 0, dur: 0.022, freq: E3, glide: A2, type: 'sine', gain: 0.12, attack: 0.002 },
-      { at: 0.07, dur: 0.03, freq: A3, glide: E3, type: 'sine', gain: 0.14, attack: 0.002 },
+      { at: 0, dur: 0.022, freq: E3, glide: A2, type: 'sine', gain: 0.06, attack: 0.002 },
+      { at: 0.07, dur: 0.03, freq: A3, glide: E3, type: 'sine', gain: 0.07, attack: 0.002 },
     ],
+  },
+
+  copy: {
+    // Copied to the clipboard: a slip torn off a carbon pad. Two short rubs
+    // of the pencil pressing the copy through, then the slip torn along its
+    // perforation, a row of tiny crackles falling in pitch. No note: copying
+    // is filing a duplicate, not winning anything.
+    gain: 0.55,
+    throttleMs: 200,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.035, from: 1800, to: 2600, type: 'bandpass', q: 1.3, gain: 0.22, swell: 0.3 },
+      { at: 0.045, dur: 0.035, from: 2000, to: 2800, type: 'bandpass', q: 1.3, gain: 0.2, swell: 0.3 },
+      { at: 0.1, dur: 0.006, from: 4200, type: 'bandpass', q: 3, gain: 0.2, swell: 0 },
+      { at: 0.112, dur: 0.006, from: 3800, type: 'bandpass', q: 3, gain: 0.18, swell: 0 },
+      { at: 0.126, dur: 0.006, from: 3500, type: 'bandpass', q: 3, gain: 0.16, swell: 0 },
+      { at: 0.142, dur: 0.006, from: 3200, type: 'bandpass', q: 3, gain: 0.13, swell: 0 },
+      { at: 0.1, dur: 0.06, from: 2600, to: 1800, type: 'bandpass', q: 0.9, gain: 0.14, swell: 0.1 },
+    ],
+  },
+
+  // ---- the loupe ----------------------------------------------------------
+  //
+  // An image or an equation looked at up close (`ImageGalleryModal`,
+  // `MathFocusOverlay`, and the PDF reader's zoom): a magnifying loupe on the
+  // desk, over glossy prints. Its own family, so stepping through figures
+  // never sounds like stepping through a reading, and a zoom is heard as
+  // the lens moving rather than as a press. Dry, short and in the paper
+  // cues' register: you step through a dozen of these in a row.
+  focusOpen: {
+    // The loupe set down on the page: a breath of air as it comes down and
+    // the soft knock of its wooden rim landing. Lighter than `open`: nothing
+    // slides in, a thing is only looked at more closely.
+    gain: 0.55,
+    throttleMs: 150,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.11, from: 500, to: 1500, type: 'lowpass', gain: 0.3, swell: 0.6 },
+      { at: 0.1, dur: 0.022, from: 760, type: 'bandpass', q: 5, gain: 0.42, swell: 0 },
+      { at: 0.1, dur: 0.004, from: 4200, type: 'highpass', gain: 0.08, swell: 0 },
+    ],
+  },
+  focusClose: {
+    // …and lifted off: the rim leaving the paper with a small tick, and the
+    // breath falling away. Nothing lands, because it is being picked up.
+    gain: 0.5,
+    throttleMs: 150,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.012, from: 1100, type: 'bandpass', q: 4, gain: 0.24, swell: 0 },
+      { at: 0.005, dur: 0.1, from: 1500, to: 450, type: 'lowpass', gain: 0.28, swell: 0.15 },
+    ],
+  },
+  viewNext: {
+    // The next print: the top photograph slid aside off the one beneath it.
+    // Glossy paper is a narrower, brighter slide than a page (`page` sweeps
+    // wide; this is a tight band rising), and it stops with the faint tap of
+    // its corner on the desk.
+    gain: 0.5,
+    throttleMs: 60,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.075, from: 2000, to: 3400, type: 'bandpass', q: 2.2, gain: 0.26, swell: 0.35 },
+      { at: 0.07, dur: 0.014, from: 1000, type: 'bandpass', q: 4, gain: 0.22, swell: 0 },
+    ],
+  },
+  viewPrev: {
+    // …the one before: the print slid back on top, the tap first as its
+    // corner lifts and the slide falling. `viewNext` reversed, so the two
+    // directions are heard as a pair.
+    gain: 0.5,
+    throttleMs: 60,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.014, from: 1000, type: 'bandpass', q: 4, gain: 0.2, swell: 0 },
+      { at: 0.01, dur: 0.075, from: 3400, to: 2000, type: 'bandpass', q: 2.2, gain: 0.26, swell: 0.2 },
+    ],
+  },
+  viewEdge: {
+    // Past the first or the last: the print nudged against the end of the
+    // stack and going nowhere. One dull, muffled knock, no slide. Not a
+    // mistake, so nothing sour: only the sense of a wall.
+    gain: 0.45,
+    throttleMs: 250,
+    lowpass: 3000,
+    noise: [
+      { at: 0, dur: 0.028, from: 520, type: 'bandpass', q: 3, gain: 0.4, swell: 0 },
+      { at: 0.004, dur: 0.03, from: 900, to: 600, type: 'bandpass', q: 2, gain: 0.16, swell: 0 },
+    ],
+  },
+  lensIn: {
+    // A zoom step in: the loupe brought closer. A short breath of air rising
+    // through a band, the barest tick of the glass at the top. Quiet, because
+    // a pinch can cross several steps in a second.
+    gain: 0.4,
+    throttleMs: 90,
+    lowpass: 7000,
+    noise: [
+      { at: 0, dur: 0.07, from: 900, to: 2200, type: 'bandpass', q: 1.1, gain: 0.22, swell: 0.6 },
+      { at: 0.064, dur: 0.004, from: 5000, type: 'highpass', gain: 0.05, swell: 0 },
+    ],
+  },
+  lensOut: {
+    // …and a step out: the loupe drawn back, the breath falling.
+    gain: 0.4,
+    throttleMs: 90,
+    lowpass: 7000,
+    noise: [{ at: 0, dur: 0.07, from: 2200, to: 900, type: 'bandpass', q: 1.1, gain: 0.22, swell: 0.25 }],
   },
 
   // ---- paper --------------------------------------------------------------
@@ -917,7 +1043,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.22, from: 300, to: 1000, type: 'lowpass', gain: 0.57, swell: 0.6 },
       { at: 0.2, dur: 0.03, from: 600, type: 'bandpass', q: 3, gain: 0.33, swell: 0 },
     ],
-    tones: [{ at: 0.2, dur: 0.06, freq: A2, glide: D2, type: 'sine', gain: 0.44, attack: 0.004 }],
+    tones: [{ at: 0.2, dur: 0.06, freq: A2, glide: D2, type: 'sine', gain: 0.22, attack: 0.004 }],
   },
   close: {
     // The same sheet slid back and pressed flat: the slide falls, and lands
@@ -929,7 +1055,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.17, from: 1000, to: 300, type: 'lowpass', gain: 0.53, swell: 0.2 },
       { at: 0.15, dur: 0.04, from: 500, type: 'bandpass', q: 3, gain: 0.44, swell: 0 },
     ],
-    tones: [{ at: 0.15, dur: 0.08, freq: A2, glide: C2, type: 'sine', gain: 0.66, attack: 0.004 }],
+    tones: [{ at: 0.15, dur: 0.08, freq: A2, glide: C2, type: 'sine', gain: 0.33, attack: 0.004 }],
   },
   dismiss: {
     // A sheet pulled shut by its handle: flicked off the edge of the desk.
@@ -1073,7 +1199,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       mallet(0.19, 0.26),
     ],
     tones: [
-      { at: 0, dur: 0.07, freq: D3, glide: E2, type: 'sine', gain: 0.66, attack: 0.003 },
+      { at: 0, dur: 0.07, freq: D3, glide: E2, type: 'sine', gain: 0.46, attack: 0.003 },
       ...bar(C4, { at: 0.07, dur: 0.3, gain: 0.32 }),
       ...bar(C5, { at: 0.19, dur: 0.6, gain: 0.5, hold: 0.06 }),
       { at: 0.19, dur: 0.5, freq: G4, type: 'sine', gain: 0.18, attack: 0.004 },
@@ -1153,7 +1279,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.24, dur: 0.004, from: 5000, type: 'highpass', gain: 0.14, swell: 0 },
     ],
     tones: [
-      { at: 0.05, dur: 0.14, freq: G2, glide: A1, type: 'sine', gain: 0.88, attack: 0.004 },
+      { at: 0.05, dur: 0.14, freq: G2, glide: A1, type: 'sine', gain: 0.62, attack: 0.004 },
       ...bell(G5, { at: 0.24, dur: 1.5, gain: 0.35 }),
     ],
   },
@@ -1173,8 +1299,8 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       mallet(0.4, 0.2),
     ],
     tones: [
-      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.57, attack: 0.003 },
-      { at: 0.16, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.57, attack: 0.003 },
+      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.4, attack: 0.003 },
+      { at: 0.16, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.4, attack: 0.003 },
       ...bar(D4, { at: 0.4, dur: 0.6, gain: 0.4, hold: 0.03 }),
     ],
   },
@@ -1193,7 +1319,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       mallet(0.12, 0.2),
     ],
     tones: [
-      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.5, attack: 0.003 },
+      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.35, attack: 0.003 },
       ...bar(G4, { at: 0.02, dur: 0.28, gain: 0.34 }),
       ...bar(A4, { at: 0.12, dur: 0.55, gain: 0.46, hold: 0.05 }),
     ],

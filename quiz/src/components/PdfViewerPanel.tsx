@@ -19,6 +19,7 @@ import { usePdfDocument } from '@/hooks/usePdfDocument'
 import { usePdfChapters } from '@/hooks/usePdfChapters'
 import { NavProgressBar } from '@/components/NavProgressBar'
 import { chapterAt } from '@/lib/pdfChapters'
+import { zoomCue } from '@/lib/soundInteractions'
 import { pdfDownloadUrl, pdfProxyUrl, pdfSourceHost } from '@/lib/examPdf'
 import {
   anchoredScroll,
@@ -242,9 +243,15 @@ export function PdfDocumentView({
    * the middle of the panel for a zoom that names no position of its own (the
    * +/- keys).
    */
-  const requestZoom = useCallback((next: number, focus?: { x: number; y: number } | null) => {
+  const requestZoom = useCallback((next: number, focus?: { x: number; y: number } | null, stepped = false) => {
     const target = clampZoom(next, minZoomRef.current)
     if (target === zoomRef.current) return
+    // The loupe moving (docs/sound-design.md, "The loupe"): heard where a zoom
+    // crosses a half-octave step from the page's fit, so a pinch is a ratchet.
+    const cue = stepped
+      ? (target > zoomRef.current ? 'lensIn' : 'lensOut')
+      : zoomCue(zoomRef.current, target, minZoomRef.current)
+    if (cue) play(cue)
     setZoomed(true)
     const el = scrollRef.current
     if (el) {
@@ -260,7 +267,7 @@ export function PdfDocumentView({
     }
     zoomRef.current = target
     setZoom(target)
-  }, [])
+  }, [play])
 
   useEffect(() => { requestZoomRef.current = requestZoom }, [requestZoom])
 
@@ -336,13 +343,14 @@ export function PdfDocumentView({
   const turnPage = useCallback((direction: -1 | 1) => {
     setPage(current => {
       const next = clampPage(current + direction, pageCount)
-      if (next !== current) play('ruffle')
+      // A page past the first or the last knocks against the end of the stack.
+      play(next !== current ? 'ruffle' : 'viewEdge')
       return next
     })
   }, [pageCount, play])
 
   const changeZoom = useCallback((direction: -1 | 1) => {
-    requestZoom(nudgeZoom(zoomRef.current, direction, minZoomRef.current))
+    requestZoom(nudgeZoom(zoomRef.current, direction, minZoomRef.current), null, true)
   }, [requestZoom])
 
   // The arrows turn pages and `+`/`−` zoom. Esc is the frame's: it is what

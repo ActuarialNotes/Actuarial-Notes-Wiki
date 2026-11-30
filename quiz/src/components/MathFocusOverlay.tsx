@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useSoundEffects } from '@/hooks/useSoundEffects'
+import { playSound } from '@/lib/soundEngine'
+import { zoomCue } from '@/lib/soundInteractions'
 import {
   MATH_FOCUS_BASE_PX,
   fitScale,
@@ -33,9 +34,9 @@ function clampZoom(z: number) {
  * a flashcard, a quiz question — without the caller knowing what it drew.
  */
 export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
-  const { play } = useSoundEffects()
   const [index, setIndex] = useState(initialIndex)
-  const [zoom, setZoom] = useState(1)
+  const [zoom, setZoomState] = useState(1)
+  const zoomRef = useRef(1)
   const [fit, setFit] = useState(1)
   const stageRef = useRef<HTMLDivElement>(null)
   const holderRef = useRef<HTMLDivElement>(null)
@@ -44,16 +45,35 @@ export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
   const canPrev = index > 0
   const canNext = index < count - 1
 
+  /**
+   * Every zoom goes through here, so it is heard as the loupe moving
+   * (docs/sound-design.md, "The loupe"). A key press is a step and always
+   * sounds; the slider and a reset sound only where they cross a half-octave
+   * (`zoomCue`), so a drag along the slider is a ratchet, not a buzz.
+   */
+  const setZoom = useCallback((next: number, { stepped = false } = {}) => {
+    const from = zoomRef.current
+    const to = clampZoom(next)
+    if (to === from) return
+    const cue = stepped ? (to > from ? 'lensIn' : 'lensOut') : zoomCue(from, to)
+    if (cue) playSound(cue)
+    zoomRef.current = to
+    setZoomState(to)
+  }, [])
+
+  // The next equation under the loupe, or a knock against the end of the
+  // stack. Stepping resets the zoom quietly: the step is the one sound.
+  const indexRef = useRef(initialIndex)
   const step = useCallback((delta: -1 | 1) => {
-    setIndex(current => {
-      const next = stepIndex(current, delta, count)
-      if (next !== current) {
-        play('ruffle')
-        setZoom(1)
-      }
-      return next
-    })
-  }, [count, play])
+    const current = indexRef.current
+    const next = stepIndex(current, delta, count)
+    if (next === current) { playSound('viewEdge'); return }
+    playSound(delta > 0 ? 'viewNext' : 'viewPrev')
+    indexRef.current = next
+    setIndex(next)
+    zoomRef.current = 1
+    setZoomState(1)
+  }, [count])
 
   // Mount the copy and work out how far it can be blown up. Measuring happens
   // at MATH_FOCUS_BASE_PX and the result is applied as a font size (rather than
@@ -92,15 +112,15 @@ export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
       if (e.key === 'Escape') onClose()
       else if (e.key === 'ArrowLeft') step(-1)
       else if (e.key === 'ArrowRight') step(1)
-      else if (e.key === '+' || e.key === '=') setZoom(z => clampZoom(z + ZOOM_STEP))
-      else if (e.key === '-') setZoom(z => clampZoom(z - ZOOM_STEP))
-      else if (e.key === '0') setZoom(1)
+      else if (e.key === '+' || e.key === '=') setZoom(zoomRef.current + ZOOM_STEP, { stepped: true })
+      else if (e.key === '-') setZoom(zoomRef.current - ZOOM_STEP, { stepped: true })
+      else if (e.key === '0') setZoom(1, { stepped: true })
       else return
       e.preventDefault()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose, step])
+  }, [onClose, step, setZoom])
 
   // Focus mode covers the viewport, so lock the page behind it — restoring
   // whatever was there rather than clearing, since this can open on top of a
@@ -116,7 +136,7 @@ export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
       // Excludes the magnified copy from the delegated tap-to-magnify listener,
       // which would otherwise treat a tap on the equation as a fresh request.
       data-math-magnify="none"
-      data-overlay-sound="sheet"
+      data-overlay-sound="lens"
       className="fixed inset-0 z-[85] flex flex-col bg-background/95 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
@@ -178,7 +198,7 @@ export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
           max={ZOOM_MAX}
           step={0.05}
           value={zoom}
-          onChange={e => setZoom(clampZoom(parseFloat(e.target.value)))}
+          onChange={e => setZoom(parseFloat(e.target.value))}
           className="zoom-slider flex-1"
           aria-label="Zoom"
         />
@@ -191,7 +211,8 @@ export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
         {Math.abs(zoom - 1) > 0.001 && (
           <button
             type="button"
-            onClick={() => setZoom(1)}
+            onClick={() => setZoom(1, { stepped: true })}
+            data-sound="none"
             className="text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
           >
             reset
@@ -207,7 +228,7 @@ export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
           total={count}
           className="border-t"
           label={`Equation ${index + 1} of ${count}`}
-          onScrub={next => setIndex(next - 1)}
+          onScrub={next => { indexRef.current = next - 1; setIndex(next - 1) }}
           formatValue={n => `Equation ${n} of ${count}`}
         />
         <div className="flex items-stretch h-16 shrink-0 bg-background/60">

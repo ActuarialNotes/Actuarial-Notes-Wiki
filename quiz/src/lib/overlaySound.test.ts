@@ -24,6 +24,15 @@ describe('overlayKind', () => {
 })
 
 describe('overlayCue', () => {
+  it('sets a loupe down and lifts it off for an image or an equation up close', () => {
+    expect(overlayKind('lens', 'fixed inset-0')).toBe('lens')
+    expect(overlayCue(['lens'], [])).toBe('focusOpen')
+    expect(overlayCue([], [{ kind: 'lens' }])).toBe('focusClose')
+    // A sheet over the loupe, or the loupe over a sheet, is heard as the sheet.
+    expect(overlayCue(['sheet', 'lens'], [])).toBe('open')
+    expect(overlayCue([], [{ kind: 'lens' }, { kind: 'sheet' }])).toBe('close')
+  })
+
   it('opens and closes a sheet', () => {
     expect(overlayCue(['sheet'], [])).toBe('open')
     expect(overlayCue([], [{ kind: 'sheet' }])).toBe('close')

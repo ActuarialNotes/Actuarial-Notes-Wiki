@@ -85,7 +85,7 @@ function SendCode({ code }: { code: string }) {
     }
     try {
       await navigator.clipboard.writeText(link)
-      playSound('tick') // copied: marked done, in pencil
+      playSound('copy') // a slip torn off the carbon pad
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch { /* the code is on screen to read out */ }

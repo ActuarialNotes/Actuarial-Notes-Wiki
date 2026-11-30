@@ -67,6 +67,18 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    a phone does play on top of it: the stamp's felt and edge, the knock of a
    landing sheet, the snap of the latch. Headphones add the body; the speaker
    still gets the object.
+   **And the body stays a hint.** Headphones play everything under 300 Hz
+   that a phone drops, and that is where mud lives: measured in 2026-11, the
+   paper and press cues had half their energy under 150 Hz, and sounded
+   cleaner on a phone than on headphones. A-weighting, which the loudness
+   tests use, rates rumble as quiet, so it never showed there. Three things
+   now keep the bottom clean (`FLOOR`, `ROOM` in `soundEngine.ts`): every
+   noise burst is high-passed at 180 Hz, so a `lowpass` slide is really a
+   band (the floor sits an octave under every band the catalogue writes,
+   and `soundEngine.test.ts` holds it there); the output is high-passed at
+   38 Hz, under the stamp's A1; and the room gives nothing back under
+   260 Hz. An interface thud is about half the level it was. When you add
+   a cue, check it on headphones as well as on a phone.
 11. **Beginnings are shaped differently from endings.** `begin`, `launch`
    and `study` open something, so none of them resolves: see "The cues that
    start something" below.
@@ -125,11 +137,14 @@ never do, and the engine removes each of them.
 - **The room is small, and darkens as it rings** (`roomImpulse`, `ROOM`). An
   8 ms pre-delay, so the strike is heard before the walls answer it; an
   exponential decay (RT60 0.6 s — a study with a rug, not a hall), which is
-  what a room does; and damping that closes from ~3.2 kHz to ~350 Hz across
+  what a room does; and damping that closes from ~3.2 kHz to ~600 Hz across
   the tail, because in a real room the top end dies first. A tail with a
   constant spectrum is a plug-in; one that darkens is a place. The
   ConvolverNode scales every impulse response to the same power per sample,
   so a shorter room is also a quieter one — the sends were lowered with it.
+  The return is high-passed at 260 Hz (`ROOM.floorHz`): a chime's body stays
+  dry and up front, and only its upper part rings, so the tail never piles up
+  under the next sound.
 - **Overlaps are rounded off, not clipped** (`softClipCurve`). Every cue clears
   the ceiling on its own, but a chime still ringing when the next lands can sum
   past it, and a wave clipped flat is the harshest sound digital audio makes.
@@ -302,6 +317,11 @@ rather than bunching notes together.
 | `discard` | Removing something: a card from the deck, an exam, a workflow or a step, Leave on the Return to quiz pill. Slid into the tray |
 | `pickUp` / `putDown` | A drag starting and ending: the Deck's reorder, a workflow card, a Concept Craft card dropped on the board |
 | `connect` | Two workflow steps joined: a wooden peg tapped home |
+| `copy` | Something copied to the clipboard (a link, a value, a brief, a room code): a slip torn off a carbon pad |
+| `focusOpen` / `focusClose` | An image or an equation brought up to look at, and put away: a loupe set down on the page and lifted off. Played by `OverlaySound` for a `lens` overlay — see "The loupe" |
+| `viewNext` / `viewPrev` | The next or previous image or equation under the loupe: a glossy print slid aside, or back on top |
+| `viewEdge` | An arrow key with nowhere to go, in the loupe or the PDF reader: the print nudged against the end of the stack |
+| `lensIn` / `lensOut` | A zoom step in or out of an image, an equation or a PDF page: the loupe brought closer or drawn back |
 | `planStroke` / `planForm` | The study plan forming at the end of Add an exam: a pencil stroke per day filled, then an open fifth |
 | `page` | A flick within one surface — a flashcard turning over, a page already open being returned to |
 | `ruffle` | Stepping through a sequence: a Previous / Next footer, or a drag along the position bar above it. The quietest cue in the app — see "Stepping through a sequence" |
@@ -323,7 +343,33 @@ rather than bunching notes together.
 
 Some cues are reused for moments outside their family: `page` turns a quiz's
 question (Next, the arrow keys and a swipe alike) and chooses an exam in the
-switcher; `tick` marks a successful copy to the clipboard.
+switcher.
+
+## The loupe
+
+Looking closer at something already on the page — a figure tapped open
+(`components/wiki/ImageGalleryModal.tsx`), an equation in math focus
+(`components/MathFocusOverlay.tsx`), a PDF page zoomed — has its own family,
+a magnifying loupe over glossy prints, so stepping through figures never
+sounds like stepping through a reading.
+
+- **Opening and closing** is the loupe set down and lifted off (`focusOpen`,
+  `focusClose`). Both viewers carry `data-overlay-sound="lens"`, and
+  `OverlaySound` plays it; their close buttons are `data-sound="none"`, so
+  putting the loupe away is one sound. A sheet arriving or leaving in the same
+  batch outranks it.
+- **Next and previous** are a print slid aside and slid back (`viewNext`,
+  `viewPrev`), from the arrow keys, the chevrons and the thumbnails alike. The
+  arrow buttons are `data-sound="none"` so the step is the one sound.
+- **An arrow key at the end** knocks against the end of the stack
+  (`viewEdge`). A disabled button can't be pressed, so only the keys reach
+  it. It's no mistake, so nothing sour. The PDF reader's page keys do the
+  same; its page turns stay `ruffle`, because a PDF is read, not looked at.
+- **Zoom** is the lens moving (`lensIn`, `lensOut`). A pinch or a wheel zooms
+  sixty times a second, so `zoomCue` in `lib/soundInteractions.ts` cuts the
+  range into half-octave steps (1×, 1.41×, 2×, 2.83×, 4×, counted from the
+  page's fit in the PDF reader) and only crossing one is heard: a slow pinch is
+  a ratchet. A key press (`+`, `−`, `0`) is a step and always sounds.
 
 ## Windows, menus and folds
 
@@ -435,7 +481,9 @@ interface and under `complete`.
 Six surfaces share the same footer — a position bar over Previous / Next — and
 all six make the same sound when you move through them: the concept popup,
 the exam-PDF reader, flashcard study, the concept detail modal, mistakes
-review and math focus.
+review and math focus. Math focus's own Previous / Next and arrow keys are the
+loupe's (`viewNext` / `viewPrev`, see "The loupe"); a drag along its bar is
+still `ruffle`.
 
 That sound is `ruffle`, and it is written around one fact: the bar is
 *scrubbable*, so it fires **while a finger is still moving**. Dragging through a
@@ -464,7 +512,8 @@ different speeds. The bar keeps `data-sound="none"` so the delegated listener
 can't stack a press cue on the first stop of a drag.
 
 `page` is what's left over for a single sheet actually turning: a flashcard
-flipping over, a stacked page being returned to, an image gallery stepping on.
+flipping over, a stacked page being returned to. (An image gallery stepping on
+is the loupe's `viewNext`.)
 
 ## Collecting a card
 
@@ -569,7 +618,8 @@ delegated listener, and a `role="checkbox"` gets `tick`. Beyond that,
 - **A popup, sheet or menu** — nothing to wire: `OverlaySound` hears it by
   its class (`paper-scrim`, `paper-drop`, …) or role. Draw a new overlay with
   one of those classes, or give it `data-overlay-sound="sheet"` / `"menu"`
-  (`"none"` opts it out); `Popup` and `InfoSheet` take `sound="menu"` for a
+  (`"none"` opts it out; `"lens"` for a viewer that only looks closer, see
+  "The loupe"); `Popup` and `InfoSheet` take `sound="menu"` for a
   More menu drawn as a popup. Give a menu's trigger `aria-haspopup` so its
   `aria-expanded` isn't heard as a fold.
 - **A cue that belongs to a surface, not a button** — a celebration rather
@@ -580,6 +630,8 @@ delegated listener, and a `role="checkbox"` gets `tick`. Beyond that,
 - **A cue for a keyboard path** — the delegated listener sees pointer presses
   and Enter/Space activation, but not custom shortcuts. Call
   `playSound(...)` directly there, as Quiz does for its 1–4 answer keys.
+- **A zoom** — pass the old and new zoom through `zoomCue` and play what it
+  returns; never a cue per change.
 
 Nearest-wins: `data-sound` on a wrapper only applies to presses on the wrapper
 itself, so a button inside a `data-sound="none"` card still clicks.

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   PRESS_SLOP_PX,
   isSoundEvent,
+  zoomCue,
   pressActivates,
   resolveInteractionSound,
   routeCue,
@@ -152,5 +153,30 @@ describe('routeCue', () => {
     // A question turning is the quiz's own `page`, not a change of page.
     expect(routeCue('turn')).toBeNull()
     expect(routeCue('return')).toBeNull()
+  })
+})
+
+describe('zoomCue', () => {
+  it('is heard only where a zoom crosses a half-octave step', () => {
+    expect(zoomCue(1, 1.2)).toBeNull()
+    expect(zoomCue(1.2, 1.5)).toBe('lensIn')
+    expect(zoomCue(1.5, 1.2)).toBe('lensOut')
+    expect(zoomCue(1, 2)).toBe('lensIn')
+    expect(zoomCue(4, 1)).toBe('lensOut')
+  })
+
+  it('hears a zoom back to exactly where it started as a step out', () => {
+    expect(zoomCue(1.5, 1)).toBe('lensOut')
+  })
+
+  it('counts steps from the base, so a page fitted at 0.6× zooms like a picture at 1×', () => {
+    expect(zoomCue(0.6, 0.6 * 1.3, 0.6)).toBeNull()
+    expect(zoomCue(0.6, 0.6 * 1.5, 0.6)).toBe('lensIn')
+  })
+
+  it('says nothing for no change or a zoom that makes no sense', () => {
+    expect(zoomCue(2, 2)).toBeNull()
+    expect(zoomCue(0, 2)).toBeNull()
+    expect(zoomCue(1, 2, 0)).toBeNull()
   })
 })

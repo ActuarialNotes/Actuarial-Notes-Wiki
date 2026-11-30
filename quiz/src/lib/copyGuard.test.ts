@@ -21,7 +21,7 @@ const EXEMPT = [
 ]
 
 /** Lower this when you take em-dash hinges out of the UI; never raise it. */
-const EM_DASH_CEILING = 67
+const EM_DASH_CEILING = 66
 
 const BANNED: [RegExp, string][] = [
   [/\b(empower\w*|supercharg\w*|seamless(ly)?|effortless(ly)?|game-changer|elevate your)\b/i, 'an inflated word'],

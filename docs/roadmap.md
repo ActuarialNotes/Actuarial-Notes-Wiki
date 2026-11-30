@@ -430,6 +430,14 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   the order: a cohort sign-up built with A15's, one Exam 5 pilot class, then leagues reopened
   as cohorts by sitting. Its decisions are D38 to D41.
 
+- **X15: the gem economy, enforced and paced (built 2026-11-30).** `gem-economy.md`. Prices and
+  payments moved into the database (`gem_prices`, a once-only `gem_awards` ledger, `award_gems`
+  taken from the browser), every balance ×10 so a quiz pays 10 gems a point of credit (written
+  parts by their points), the Gem Shop repriced to take about one exam's study (a new animal
+  above a skin, skins for the six newer animals), the core quest sized to today's session, a
+  goal counted in the reader's days of study, and streak freezes for sale. Open: answers are still
+  as honest as the browser's `question_responses`, and banners are still browser-written.
+
 - **X13: images in the redesign's look (built 2026-11-29).** The 545 concept figures redrawn in
   the black-and-white Mass style (`scripts/figures/`), the 779 generated covers in ink on paper,
   and one way to show a figure on the concept page and in the reader: shown by default, Hide on
@@ -1285,7 +1293,7 @@ Where a default is given, sessions build with it until the decision is made.
 | Re-engagement | Daily email → session conversion | Instrumented (`reminder_opened` → `reminder_session`, L1); needs G1 live |
 | Calibration | The gap between confidence and accuracy | ⬜ L2 |
 | **Outcome** | Pass rate of readers who sat; forecast (L11) against result | ⬜ L18. The goal itself; every other row is a proxy for it |
-| Economy | Gems earned vs spent; quest-vs-plan adherence | 🟡 `quest_claimed` only |
+| Economy | Gems earned vs spent; quest-vs-plan adherence | 🟡 `quest_claimed`, and every payment a row of `gem_awards` (`gem-economy.md`) |
 | Social | League retention by final rank | ⬜ needs a rollover query |
 | Content trust | % of files verified (48.6%); open critical findings (2); stale files (21) | Measured (`Validation Status.md`) |
 | Publication | Exams ready (7 of 43); gates passed per beta exam | Measured (`publication_readiness.py`) |

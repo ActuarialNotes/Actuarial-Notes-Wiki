@@ -1728,7 +1728,7 @@ Other important `lib/` modules:
   quests. `questStore.ts` persists the state to the `user_quests` table (signed-in)
   or localStorage (guests); `ensureDailyQuests` seeds the board from Dashboard
   context, `recordQuestProgress` advances it from `quizStore` on quiz completion, and
-  `claimQuestRewards` pays collected quests (gems via the `award_gems` RPC, XP via
+  `claimQuestRewards` pays collected quests (gems via the `claim_quest_gems` RPC, XP via
   `recordXp`) — rewards are claimed by the user, never auto-paid. Surfaced via
   `hooks/useQuests.ts`, the profile's Today card (`pages/You.tsx`: a row per quest with its
   progress, Collect on a finished one, and `QuestSheet` for what it counts and pays) and
@@ -1736,6 +1736,16 @@ Other important `lib/` modules:
   bonus — `lib/planBonus.ts`, shared with `hooks/useDailyPlanBonus.ts` — and the quiz's gems,
   collected with one button).
   Gated by `QUESTS_ENABLED`.
+- `gemEconomy.ts` — **the gem economy** (`docs/gem-economy.md`): a quiz pays 10 gems a point of
+  credit (`sessionGems`, credit × points, a question at most 10 points, a quiz at most 1,000),
+  the core quest is one today's session can clear (`coreTargetCap`), a goal is counted in the
+  reader's own days of study (`gemPace`, `daysAway`, `hooks/useGemPace.ts`), and a streak freeze
+  is the one thing bought again. **The database pays and charges**
+  (`supabase/migrations/20261130_gem_economy.sql`): prices in `gem_prices` (`purchase_item`),
+  every payment a once-only row of `gem_awards` (`award_session_gems`, `claim_quest_gems`,
+  `claim_plan_bonus`), `buy_streak_freeze`, and `award_gems` taken from the browser. The shop's
+  prices and the quests' rewards are kept in both places; `gemEconomy.test.ts` holds them
+  together and `supabase/tests/gem_economy.sql` tests the SQL. Change a price in both.
 - `leagues.ts` / `leagueStore.ts` — weekly XP leagues (roadmap P4.1), the opt-in social
   layer. Leagues are **per-exam** (keyed by the exam_progress key: `P`/`FM`/`MAS-I`).
   `leagues.ts` is the pure, tested core: the Bronze→Diamond tier ladder, the

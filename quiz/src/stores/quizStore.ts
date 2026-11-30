@@ -30,6 +30,7 @@ import {
   type QuizSessionStatus,
 } from '@/lib/quizResume'
 import { scoredQuestions } from '@/lib/quizScore'
+import { answerWorth } from '@/lib/gemEconomy'
 import { finalSegments, type StepKind } from '@/lib/sessionProgress'
 import { writtenGradeDrafts, writtenGradeRows, type WrittenSource } from '@/lib/writtenGrades'
 import { useChecklistStore } from '@/stores/checklistStore'
@@ -603,6 +604,8 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
     chosen_answer: responses[q.id]?.chosen ?? null,
     correct_answer: q.answer,
     is_correct: (() => { const c = responses[q.id]?.chosen; return c !== undefined && effectiveIsCorrect(q, c, manualGrades) })(),
+    // What the answer is worth, which award_session_gems pays from.
+    ...answerWorth(q, responses[q.id]?.chosen, manualGrades),
     time_spent_seconds: responses[q.id]?.timeSpent ?? null,
     answered_at: answeredAt,
   }))
@@ -623,17 +626,25 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
   // a question just fixed stayed on the mistakes list until a reload.
   window.dispatchEvent(new CustomEvent('quiz-session-saved'))
 
-  // Award 1 gem per correct answer. Failure here is non-fatal: gem rewards
-  // are nice-to-have and shouldn't block session save.
-  if (correctCount > 0) {
-    const { error: gemError } = await supabase.rpc('award_gems', { p_amount: correctCount })
-    if (gemError) {
-      console.warn('award_gems failed:', gemError.message)
-    } else {
-      // Notify useGems subscribers to re-fetch immediately (Supabase realtime
-      // may lag or be blocked by RLS on RPC-triggered writes).
-      window.dispatchEvent(new CustomEvent('gems-awarded', { detail: { amount: correctCount } }))
-      addDailyGems(correctCount)
+  // The quiz's gems: the database works them out from the responses just
+  // written (10 a point of credit, lib/gemEconomy.ts) and pays them once.
+  // Failure here is non-fatal: gems shouldn't block saving the session.
+  if (!respError) {
+    try {
+      const { data: paid, error: gemError } = await supabase.rpc('award_session_gems', {
+        p_session_id: (session as { id: string }).id,
+      })
+      const amount = typeof paid === 'number' ? paid : 0
+      if (gemError) {
+        console.warn('award_session_gems failed:', gemError.message)
+      } else if (amount > 0) {
+        // Notify useGems subscribers to re-fetch immediately (Supabase realtime
+        // may lag or be blocked by RLS on RPC-triggered writes).
+        window.dispatchEvent(new CustomEvent('gems-awarded', { detail: { amount } }))
+        addDailyGems(amount)
+      }
+    } catch (err) {
+      console.warn('award_session_gems threw:', err)
     }
   }
 

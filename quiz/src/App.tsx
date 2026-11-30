@@ -37,6 +37,8 @@ import { ExamProgressProvider } from '@/contexts/ExamProgressContext'
 import { PlanTint } from '@/components/PlanTint'
 import { useAuth } from '@/hooks/useAuth'
 import { ProCelebration } from '@/components/ProCelebration'
+import { BannerUnlockHost } from '@/components/BannerUnlock'
+import { AwardWatcher } from '@/components/AwardWatcher'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
@@ -577,6 +579,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             <ImageFocus />
             {/* The welcome to Pro, whichever way it was got (lib/proCelebration.ts). */}
             <ProCelebration />
+            <BannerUnlockHost />
+            <AwardWatcher />
             {/* The app's one PDF reader. Root-level so a document opened from a
                 dialog, a sheet or a card clears it and outlives it. */}
             <PdfReaderHost />

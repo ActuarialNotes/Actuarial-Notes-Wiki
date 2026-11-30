@@ -35,7 +35,7 @@ export function ProCelebration() {
   useEffect(() => onProCelebrationRequest(request => {
     const step = requestCelebration(watch.current, request)
     watch.current = step.watch
-    if (step.celebrate) setOpen(true)
+    if (step.celebrate && !request.gift) setOpen(true)
     // Waiting on Pro: ask for it rather than hoping Realtime brings it.
     else if (step.watch.pending) refreshRef.current()
   }), [])

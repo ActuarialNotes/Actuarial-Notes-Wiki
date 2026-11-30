@@ -1,3 +1,4 @@
+import { SolutionSteps } from '@/components/SolutionSteps'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link, useLocation, useParams } from 'react-router-dom'
@@ -315,7 +316,7 @@ function SolutionPanel({ question }: { question: Question }) {
       {parts.length === 0 ? (
         <>
           {question.answer && <AnswerKey answer={question.answer} />}
-          {question.explanation && <MarkdownText className={READING_MD_CLASS}>{question.explanation}</MarkdownText>}
+          {question.explanation && <div data-math-scope><SolutionSteps markdown={question.explanation} className={READING_MD_CLASS} /></div>}
           {question.examiner_report && <ExaminerReportCard markdown={question.examiner_report} />}
         </>
       ) : parts.map(part => (
@@ -323,7 +324,7 @@ function SolutionPanel({ question }: { question: Question }) {
           <h2 className="text-sm font-semibold">Part {part.label}</h2>
           {part.answer && <AnswerKey answer={part.answer} />}
           {part.explanation && (part.answer
-            ? <MarkdownText className={READING_MD_CLASS}>{part.explanation}</MarkdownText>
+            ? <div data-math-scope><SolutionSteps markdown={part.explanation} className={READING_MD_CLASS} /></div>
             : <SampleAnswerCards markdown={part.explanation} />)}
           {part.examiner_report && <ExaminerReportCard markdown={part.examiner_report} />}
         </div>

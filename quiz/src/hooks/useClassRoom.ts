@@ -71,9 +71,12 @@ export function useClassRoom(opts: {
   /** The class's plan for a path; null until the class's data is in. */
   planFor: ((path: readonly PathItem[]) => ClassPlan) | null
   name: string
+  /** The reader's icon, already through `roomAvatar`; null for none. */
+  avatar?: string | null
   enabled: boolean
 }): ClassRoom {
   const { examKey, planFor, name, enabled } = opts
+  const avatar = opts.avatar ?? null
   const [me] = useState(randomId)
   const [since] = useState(() => Date.now())
   const [status, setStatus] = useState<ClassRoom['status']>('connecting')
@@ -101,8 +104,8 @@ export function useClassRoom(opts: {
     pathRef.current = p
     setStart(s)
     setPath(p)
-    transport.current?.track({ id: me, name, start: s, since, path: p })
-  }, [me, name, since])
+    transport.current?.track({ id: me, name, start: s, since, path: p, avatar })
+  }, [me, name, since, avatar])
 
   /** Take a path heard from the sitting if it is the longer one (or the leader's, where the two disagree). */
   const adopt = useCallback((heardPaths: ReadonlyArray<readonly PathItem[]>, leaderPath?: readonly PathItem[]) => {
@@ -194,7 +197,7 @@ export function useClassRoom(opts: {
       const plan = planForRef.current?.(pathRef.current)
       if (s == null || !plan) return
       const present = entriesRef.current.filter(e => e.start === s)
-      const leader = sittingLeader(present.some(e => e.id === me) ? present : [...present, { id: me, name, start: s, since, path: pathRef.current }], s)
+      const leader = sittingLeader(present.some(e => e.id === me) ? present : [...present, { id: me, name, start: s, since, path: pathRef.current, avatar }], s)
       if (leader?.id !== me) return
       const last = plan.stops.length - 1
       const stop = plan.stops[last]
@@ -212,19 +215,19 @@ export function useClassRoom(opts: {
       transport.current?.send({ t: 'path', v: ROOM_VERSION, from: me, start: s, path: next })
     }, LEAD_MS)
     return () => clearInterval(id)
-  }, [enabled, ready, me, name, since, track])
+  }, [enabled, ready, me, name, since, avatar, track])
 
   const send = useCallback((typed: string) => {
     const text = chatText(typed)
     const now = Date.now()
     if (!text || !canSend(sent.current, now)) return false
     sent.current = [...sent.current.filter(t => now - t < 30_000), now]
-    const m: ChatMessage = { t: 'chat', v: ROOM_VERSION, id: randomId(), from: me, name, text, at: now }
+    const m: ChatMessage = { t: 'chat', v: ROOM_VERSION, id: randomId(), from: me, name, text, at: now, avatar }
     seen.current.add(m.id)
     setMessages(prev => [...prev, m].slice(-KEEP))
     transport.current?.send(m)
     return true
-  }, [me, name])
+  }, [me, name, avatar])
 
   const sendAnswer = useCallback((question: string, key: string) => {
     const s = startRef.current

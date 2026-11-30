@@ -418,8 +418,8 @@ Open:
 
 The maintainer's next round, sketched in `docs/classes-ami-v2-prototype.html` (open it in a
 browser; the room is simulated). The rules are pure and tested in `lib/classSitting.ts`; the
-bridges are in `CLASS_BRIDGES`, so the nightly job records them. §11.3 and §11.7 are wired into
-the app; the rest is the prototype and the plan.
+bridges are in `CLASS_BRIDGES`, so the nightly job records them. §11.3, §11.7 and §11.8 are wired
+into the app; the rest is the prototype and the plan.
 
 ### 11.1 It keeps going, then pauses
 
@@ -507,7 +507,21 @@ class: a concept with no figure and no example shows only its formulas, and one 
 no canvas. Refreshers and bridges add nothing. The prototype shows it with the real Pure Premium
 and Loss Ratio figures.
 
-### 11.8 Open questions
+### 11.8 Players as icons, and bigger controls (built)
+
+Every reader in a class is drawn as their **Gem Shop animal** in its colourway (`AvatarDisplay`),
+their initials on a disc if they have none: overlapping under Ami (the reader first, six at most
+and a count past that, names spelled out for three or fewer), on the way in, at the head of the
+chat and beside every message (`RoomPeople`, `PlayerIcon` in `pages/Class.tsx`). The icon rides
+presence and each chat message as `avatar`, through `roomAvatar` in `lib/classRoom.ts`, which
+lets only an animal and a plain colourway id onto the channel: **a photo's URL is never sent**,
+and anything else arriving is dropped. Old clients ignore the field, so `ROOM_VERSION` is unchanged.
+
+The controls a thumb uses are larger: the foot's buttons are 56 px (Play / Pause fills the row on
+a phone), the top row's leave and chat buttons 48 px, Back to live 44 px, every answer and vote
+option at least 60 px, and the chat's box and Send 48 px.
+
+### 11.9 Open questions
 
 | | Question | Default if not decided |
 |---|---|---|

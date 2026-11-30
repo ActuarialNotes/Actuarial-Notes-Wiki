@@ -20,6 +20,7 @@
 // path.
 
 import { FINISH, VOTE_SECONDS, type PathItem } from './classes'
+import { ANIMAL_TYPES, parseAvatarUrl, serializeAvatar } from './avatar'
 
 /** Bumped when a message's shape changes, so two builds don't misread each other. */
 export const ROOM_VERSION = 2
@@ -44,6 +45,8 @@ export interface RoomEntry {
   since: number
   /** What its sitting has voted for so far. */
   path: PathItem[]
+  /** The reader's Gem Shop animal (`roomAvatar`), or null: their icon in the room and the chat. */
+  avatar: string | null
 }
 
 const MAX_NAME = 40
@@ -82,7 +85,7 @@ export function parseRoomEntry(raw: unknown): RoomEntry | null {
   const start = num(r.start)
   const since = num(r.since)
   const path = parsePath(r.path)
-  return id && name && start != null && since != null && path ? { id, name, start, since, path } : null
+  return id && name && start != null && since != null && path ? { id, name, start, since, path, avatar: roomAvatar(r.avatar) } : null
 }
 
 /** Presence as it arrives (any shape, possibly repeated) → one entry per id. */
@@ -180,6 +183,8 @@ export interface ChatMessage {
   text: string
   /** Sent at, ms since the epoch (the sender's clock). */
   at: number
+  /** The sender's icon (`roomAvatar`), or null. */
+  avatar: string | null
 }
 
 /** An answer to a check: counted, never shown as a person's. */
@@ -229,7 +234,7 @@ export function parseRoomMessage(raw: unknown): RoomMessage | null {
     const text = typeof r.text === 'string' ? r.text.trim() : ''
     const at = num(r.at)
     if (!id || !from || !name || !text || text.length > MAX_MESSAGE || at == null) return null
-    return { t: 'chat', v: ROOM_VERSION, id, from, name, text, at }
+    return { t: 'chat', v: ROOM_VERSION, id, from, name, text, at, avatar: roomAvatar(r.avatar) }
   }
   if (r.t === 'answer') {
     const question = str(r.question, 120)
@@ -294,4 +299,24 @@ export function roomName(metadata: Record<string, unknown> | null | undefined): 
     if (typeof v === 'string' && v.trim()) return v.trim().slice(0, MAX_NAME)
   }
   return 'Candidate'
+}
+
+/**
+ * The icon a reader is shown with in the room: their Gem Shop animal and its
+ * colourway, re-serialized from what was parsed, or null. Only an animal goes
+ * on the channel: a photo's URL is never sent, and anything else arriving is
+ * dropped (the channel is public to anyone who knows its name).
+ */
+export function roomAvatar(raw: unknown): string | null {
+  if (typeof raw !== 'string' || raw.length > 400) return null
+  const a = parseAvatarUrl(raw)
+  if (a.type !== 'animal' || !ANIMAL_TYPES.includes(a.value)) return null
+  const variant = a.variant && /^[a-z0-9-]{1,40}$/i.test(a.variant) ? a.variant : undefined
+  return serializeAvatar({ type: 'animal', value: a.value, ...(variant ? { variant } : {}) })
+}
+
+/** Two letters for a reader with no animal: "Priya Shah" → "PS". */
+export function roomInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase() || '?'
 }

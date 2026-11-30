@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Loader2, MessageCircle, Pause, Play, RotateCcw, RotateCw, Send, X } from 'lucide-react'
 import { Ami } from '@/components/ami/Ami'
+import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { ClassCanvas } from '@/components/ami/ClassCanvas'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -32,7 +33,7 @@ import {
   type ClassStop,
   type PathItem,
 } from '@/lib/classes'
-import { MAX_MESSAGE, roomCounts, roomName, roundVotes, sittingLeader, tallyAnswers } from '@/lib/classRoom'
+import { MAX_MESSAGE, roomAvatar, roomCounts, roomInitials, roomName, roundVotes, sittingLeader, tallyAnswers } from '@/lib/classRoom'
 import { clipTimingsFile, parseClipTimings, podcastBaseUrl, type ClipTimings } from '@/lib/podcast'
 import { clipPieces, readAlong, readAlongTokenAt, type ReadAlong } from '@/lib/podcastReadAlong'
 import { ANSWER_EDGE, ANSWER_FILL, ANSWER_PENDING, ANSWER_SOLID } from '@/lib/answerState'
@@ -89,6 +90,7 @@ export default function ClassPage() {
       examRoute={examRoute}
       onLeave={back.go}
       name={roomName(user?.user_metadata)}
+      avatar={roomAvatar(user?.user_metadata?.avatar_url)}
       userId={user?.id ?? null}
     />
   )
@@ -130,6 +132,7 @@ function ClassScreen({
   examRoute,
   onLeave,
   name,
+  avatar,
   userId,
 }: {
   data: ClassData
@@ -137,10 +140,11 @@ function ClassScreen({
   examRoute: string
   onLeave: () => void
   name: string
+  avatar: string | null
   userId: string | null
 }) {
   const title = `${data.examLabel} class`
-  const room = useClassRoom({ examKey: data.examKey, planFor, name, enabled: true })
+  const room = useClassRoom({ examKey: data.examKey, planFor, name, avatar, enabled: true })
   const plan = planFor(room.path)
 
   const load = useClassStore(s => s.load)
@@ -256,7 +260,7 @@ function ClassScreen({
     <div className="flex h-[100dvh] flex-col bg-ground" data-testid="class">
       {/* One row: leave, the class's bar, the time left, the room. */}
       <div className="flex items-center gap-3 border-b border-border px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
-        <button type="button" onClick={() => (joined ? setLeaving(true) : onLeave())} aria-label="Leave the class" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border">
+        <button type="button" onClick={() => (joined ? setLeaving(true) : onLeave())} aria-label="Leave the class" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border">
           <X className="h-5 w-5" aria-hidden />
         </button>
         <ClassBar plan={plan} elapsed={elapsed} answers={answers} />
@@ -266,10 +270,10 @@ function ClassScreen({
         <button
           type="button"
           onClick={() => setChatOpen(true)}
-          className="relative flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-border px-3.5 text-sm font-semibold lg:hidden"
+          className="relative flex h-12 shrink-0 items-center gap-1.5 rounded-full border border-border px-4 text-[15px] font-semibold lg:hidden"
           aria-label={`Chat, ${counts.room} in the room${unread ? `, ${unread} new` : ''}`}
         >
-          <MessageCircle className="h-4 w-4" aria-hidden />
+          <MessageCircle className="h-5 w-5" aria-hidden />
           <span className="tabular-nums">{counts.room}</span>
           {unread > 0 && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-foreground" aria-hidden />}
         </button>
@@ -279,8 +283,9 @@ function ClassScreen({
         <div className="relative h-40 border-b border-border sm:h-56 lg:h-auto lg:border-b-0 lg:border-r">
           <Ami state={amiState} bands={classBands} time={classTrackTime} words={allWords} rings={rings} />
           <span className="absolute left-4 top-3 text-sm font-semibold">With Ami</span>
+          <RoomPeople room={room} className="absolute bottom-3 left-4 right-4" />
           {joined && !following && !pos.over && (
-            <button type="button" onClick={goLive} className="absolute right-4 top-3 rounded-full border-[1.5px] border-foreground px-3 py-1 text-sm font-semibold">
+            <button type="button" onClick={goLive} className="absolute right-3 top-2 h-11 rounded-full border-[1.5px] border-foreground bg-ground px-4 text-[15px] font-semibold">
               Back to live
             </button>
           )}
@@ -297,6 +302,7 @@ function ClassScreen({
                 inSitting={counts.sitting}
                 liveNow={liveNow}
                 onJoin={onJoin}
+                people={<RoomPeople room={room} size={40} />}
               />
             ) : pos.over ? (
               <DoneCard plan={plan} bankLabel={data.bankLabel} examRoute={examRoute} />
@@ -340,21 +346,21 @@ function ClassScreen({
       </div>
 
       {joined && !pos.over && (
-        <div className="flex items-center justify-center gap-3 border-t border-border px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3.5">
-          <Button variant="edge" size="icon" className="h-12 w-12" onClick={() => skip(-15)} aria-label="Back 15 seconds">
-            <RotateCcw className="h-5 w-5" aria-hidden />
+        <div className="flex items-center justify-center gap-4 border-t border-border px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3.5">
+          <Button variant="edge" size="icon" className="h-14 w-14" onClick={() => skip(-15)} aria-label="Back 15 seconds">
+            <RotateCcw className="h-6 w-6" aria-hidden />
           </Button>
           <Button
             variant={atCheck ? 'edge' : 'default'}
-            className="h-12 min-w-[9rem] gap-2 text-base"
+            className="h-14 min-w-[11rem] flex-1 gap-2 text-[17px] sm:flex-none"
             onClick={toggle}
             disabled={status !== 'ready'}
           >
-            {status !== 'ready' ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : playing ? <Pause className="h-5 w-5" aria-hidden /> : <Play className="h-5 w-5" aria-hidden />}
+            {status !== 'ready' ? <Loader2 className="h-6 w-6 animate-spin" aria-hidden /> : playing ? <Pause className="h-6 w-6" aria-hidden /> : <Play className="h-6 w-6" aria-hidden />}
             {status !== 'ready' ? 'Loading' : playing ? 'Pause' : 'Play'}
           </Button>
-          <Button variant="edge" size="icon" className="h-12 w-12" onClick={() => skip(15)} aria-label="Forward 15 seconds" disabled={following}>
-            <RotateCw className="h-5 w-5" aria-hidden />
+          <Button variant="edge" size="icon" className="h-14 w-14" onClick={() => skip(15)} aria-label="Forward 15 seconds" disabled={following}>
+            <RotateCw className="h-6 w-6" aria-hidden />
           </Button>
         </div>
       )}
@@ -423,6 +429,7 @@ function JoinCard({
   inSitting,
   liveNow,
   onJoin,
+  people,
 }: {
   title: string
   data: ClassData
@@ -431,6 +438,7 @@ function JoinCard({
   inSitting: number
   liveNow: number
   onJoin: () => void
+  people?: React.ReactNode
 }) {
   const others = inSitting - 1
   const under = liveNow < 20
@@ -449,6 +457,7 @@ function JoinCard({
         <p className="mt-2 text-[17px]">Ami teaches a concept, asks a question on it, and the room votes on what comes next. {count} {count === 1 ? 'concept' : 'concepts'} to choose from.</p>
       </div>
       <p className="text-[17px] font-semibold" data-testid="class-room-status">{where}</p>
+      {people}
       <Button size="main" className="w-full" onClick={onJoin} disabled={!ready}>
         {!ready ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : others > 0 ? 'Join the class' : 'Start the class'}
       </Button>
@@ -525,7 +534,7 @@ function VoteCard({
               disabled={!open}
               onClick={() => vote(o.id)}
               className={cn(
-                'flex items-center gap-3 rounded-2xl border px-4 py-3 text-left disabled:cursor-default',
+                'flex min-h-[60px] items-center gap-3 rounded-2xl border px-4 py-3.5 text-left disabled:cursor-default',
                 picked ? 'border-[1.5px] border-foreground' : 'border-border',
                 !open && !picked && 'opacity-60',
               )}
@@ -567,6 +576,7 @@ function ChatStrip({ room, examKey, onOpen, className }: { room: ClassRoom; exam
           ? <span className="text-sm">Chat with the room. Messages aren't kept.</span>
           : messages.map(m => (
             <span key={m.id} className="truncate text-[15px]">
+              <PlayerIcon avatar={m.avatar} name={m.name} size={20} className="mr-1.5 align-[-4px]" />
               <span className="font-bold">{m.from === room.me ? 'You' : names.get(m.from) ?? m.name}</span> {m.text}
             </span>
           ))}
@@ -579,9 +589,9 @@ function ChatStrip({ room, examKey, onOpen, className }: { room: ClassRoom; exam
           placeholder={room.status === 'solo' ? 'No one else can join right now' : 'Message the class'}
           disabled={room.status === 'solo'}
           aria-label="Message the class"
-          className="h-10 min-w-0 flex-1 rounded-full border border-border bg-transparent px-4 text-[16px] focus:outline-none focus:ring-2 focus:ring-ring"
+          className="h-12 min-w-0 flex-1 rounded-full border border-border bg-transparent px-4 text-[16px] focus:outline-none focus:ring-2 focus:ring-ring"
         />
-        <Button type="submit" variant="edge" size="icon" className="h-10 w-10 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
+        <Button type="submit" variant="edge" size="icon" className="h-12 w-12 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
           <Send className="h-4 w-4" aria-hidden />
         </Button>
       </form>
@@ -680,7 +690,7 @@ function CheckCard({
               disabled={!!answer}
               onClick={() => setPicked(o.key)}
               className={cn(
-                'flex items-start gap-3 rounded-2xl border px-4 py-3 text-left text-[17px] disabled:cursor-default',
+                'flex min-h-[60px] items-start gap-3 rounded-2xl border px-4 py-4 text-left text-[17px] disabled:cursor-default',
                 isRight ? cn(ANSWER_SOLID.correct, 'border-transparent')
                   : isWrong ? ANSWER_EDGE.incorrect
                   : chosen === o.key ? 'border-[1.5px] border-foreground'
@@ -754,6 +764,7 @@ function ChatPanel({ room, examKey, className }: { room: ClassRoom; examKey: str
       <div className="border-b border-border px-5 py-4">
         <h2 className="text-[17px] font-bold">Chat</h2>
         <p className="mt-0.5 text-sm">{room.entries.length || 1} in the room. Messages aren't kept.</p>
+        <RoomPeople room={room} size={32} className="mt-3" />
       </div>
       <div ref={list} className="min-h-0 flex-1 overflow-y-auto px-5 py-3" aria-live="polite">
         {messages.length === 0 && <p className="py-6 text-center text-[15px]">Say hello to the others in this class.</p>}
@@ -761,16 +772,19 @@ function ChatPanel({ room, examKey, className }: { room: ClassRoom; examKey: str
           {messages.map(m => {
             const mine = m.from === room.me
             return (
-              <li key={m.id} className="group flex flex-col">
+              <li key={m.id} className="group flex gap-3">
+                <PlayerIcon avatar={mine ? m.avatar : room.entries.find(e => e.id === m.from)?.avatar ?? m.avatar} name={m.name} size={36} className="mt-0.5" />
+                <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-baseline gap-2">
                   <span className="text-sm font-bold">{mine ? 'You' : names.get(m.from) ?? m.name}</span>
                   {!mine && (
-                    <button type="button" onClick={() => room.mute(m.from)} className="text-xs underline-offset-2 opacity-70 hover:underline">
+                    <button type="button" onClick={() => room.mute(m.from)} className="-my-2 px-2 py-2 text-xs underline-offset-2 opacity-70 hover:underline">
                       Mute
                     </button>
                   )}
                 </div>
                 <p className="whitespace-pre-wrap break-words text-[16px]">{m.text}</p>
+                </div>
               </li>
             )
           })}
@@ -789,9 +803,9 @@ function ChatPanel({ room, examKey, className }: { room: ClassRoom; examKey: str
           placeholder={room.status === 'solo' ? 'No one else can join right now' : 'Message the class'}
           disabled={room.status === 'solo'}
           aria-label="Message the class"
-          className="h-11 min-w-0 flex-1 rounded-full border border-border bg-transparent px-4 text-[16px] focus:outline-none focus:ring-2 focus:ring-ring"
+          className="h-12 min-w-0 flex-1 rounded-full border border-border bg-transparent px-4 text-[16px] focus:outline-none focus:ring-2 focus:ring-ring"
         />
-        <Button type="submit" variant="edge" size="icon" className="h-11 w-11 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
+        <Button type="submit" variant="edge" size="icon" className="h-12 w-12 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
           <Send className="h-4 w-4" aria-hidden />
         </Button>
       </form>
@@ -811,5 +825,36 @@ function LeavePopup({ onStay, onLeave }: { onStay: () => void; onLeave: () => vo
         <Button variant="edge" className="w-full" onClick={onLeave}>Leave</Button>
       </div>
     </Popup>
+  )
+}
+
+/** A reader's icon: their Gem Shop animal, or their initials on a disc. */
+function PlayerIcon({ avatar, name, size, className }: { avatar: string | null; name: string; size: number; className?: string }) {
+  return <AvatarDisplay avatarUrl={avatar ?? ''} initials={roomInitials(name)} size={size} className={cn('ring-2 ring-ground', className)} />
+}
+
+/** Who is in the reader's sitting, as icons: the reader first, overlapping, the rest counted. */
+function RoomPeople({ room, size = 32, className }: { room: ClassRoom; size?: number; className?: string }) {
+  const sitting = room.start != null ? room.entries.filter(e => e.start === room.start) : room.entries
+  const people = [...sitting].sort((a, b) => (a.id === room.me ? -1 : b.id === room.me ? 1 : a.since - b.since))
+  if (people.length === 0) return null
+  const shown = people.slice(0, 6)
+  const more = people.length - shown.length
+  return (
+    <div className={cn('flex items-center', className)} aria-label={`In the class: ${people.map(p => (p.id === room.me ? 'you' : p.name)).join(', ')}`} data-testid="class-people">
+      <div className="flex">
+        {shown.map((p, i) => (
+          <span key={p.id} title={p.id === room.me ? 'You' : p.name} style={{ marginLeft: i ? -size * 0.28 : 0, zIndex: shown.length - i }} className="relative">
+            <PlayerIcon avatar={p.avatar} name={p.name} size={size} />
+          </span>
+        ))}
+      </div>
+      {more > 0 && <span className="ml-2 text-sm font-semibold tabular-nums">+{more}</span>}
+      {people.length <= 3 && (
+        <span className="ml-2.5 truncate text-sm font-semibold">
+          {people.map(p => (p.id === room.me ? 'You' : p.name)).join(', ')}
+        </span>
+      )}
+    </div>
   )
 }

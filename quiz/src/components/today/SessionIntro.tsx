@@ -46,8 +46,6 @@ interface SessionIntroProps {
 
 interface Row { key: string; n: number; label: string; note: string; kind: 'fix' | 'cover' | 'fill' }
 
-const stepName = { fix: 'Fix mistakes', learn: 'Learn', review: 'Review' } as const
-
 /** A tap this soon after Start is the same press, not a skip. */
 const SKIP_GUARD_MS = 400
 /** One eighth at 84 bpm: `begin` counts in on its sixteenths. Every step lands on this grid. */
@@ -102,9 +100,9 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
   const [hit, setHit] = useState<Set<number>>(new Set())
   const [covered, setCovered] = useState<Set<number>>(new Set())
   const [line, setLine] = useState<ReactNode>(null)
-  const [ready, setReady] = useState(false)
 
-  const bodyRef = useRef<HTMLDivElement>(null)
+  const sessionRef = useRef<HTMLOListElement>(null)
+  const conceptsRef = useRef<HTMLDivElement>(null)
   const poolRef = useRef<HTMLDivElement>(null)
   const riffling = useRef(false)
   /** How long the list takes to scroll to the next question: one step of the grid. */
@@ -124,12 +122,12 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
     if (performance.now() - openedAt.current > SKIP_GUARD_MS) finish()
   }, [finish])
 
-  // What no longer fits scrolls up off the top: the bottom (the list and the
-  // concepts) stays in view while the session grows above it.
+  // Each part keeps its own share of the screen. The session list keeps its
+  // newest row in view, what no longer fits scrolling up off its top.
   useEffect(() => {
     let frame = 0
     const pin = () => {
-      const el = bodyRef.current
+      const el = sessionRef.current
       if (el) {
         const over = el.scrollHeight > el.clientHeight + 1
         el.classList.toggle('session-intro-overflow', over)
@@ -157,6 +155,18 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
     if (reduce) box.scrollTop = top
     else smearScroll(box, top, scrollMs.current)
   }, [selected, reduce])
+
+  // The concepts a question tests are scrolled into view as they light.
+  useEffect(() => {
+    const box = conceptsRef.current
+    if (!box || hit.size === 0) return
+    const first = Math.min(...hit)
+    const el = box.querySelector<HTMLElement>(`[data-c="${first}"]`)
+    if (!el) return
+    const top = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, el.offsetTop - 8))
+    if (reduce) box.scrollTop = top
+    else smearScroll(box, top, scrollMs.current)
+  }, [hit, reduce])
 
   // ── The timeline ──────────────────────────────────────────────────────────
   useEffect(() => {
@@ -199,7 +209,7 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
       await wait(EIGHTH)
 
       // Every question on them, riffled in above the concepts, and squared.
-      setLine(`Every question that tests one of them.`)
+      setLine('Finding questions.')
       setPoolIn(true)
       riffling.current = true
       const len = plan.pool.length
@@ -222,7 +232,7 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
       if (plan.fix.length > 0) {
         const each = gridStep(FIX_EIGHTHS, plan.fix.length, SIXTEENTH / 2, EIGHTH)
         for (const f of plan.fix) {
-          add({ key: `f:${f.id}`, label: f.label, note: f.concept ? `Fix · ${f.concept}` : 'Fix', kind: 'fix' })
+          add({ key: `f:${f.id}`, label: f.label, note: 'Fix', kind: 'fix' })
           cue('fileAway')
           await wait(each)
         }
@@ -249,12 +259,10 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
           for (const c of pick.covered) done.add(c)
           setHit(new Set(tests))
           setCovered(new Set(done))
-          setLine(pick.covered.length === tests.length
-            ? `Tests ${plural(tests.length, 'concept')} not covered yet.${pick.overCap ? ' Nothing else did.' : ''}`
-            : `Tests ${plural(tests.length, 'concept')}, ${pick.covered.length} not covered yet.`)
+          setLine(`Covers ${plural(pick.covered.length, 'new concept')}.`)
           await wait(step)
-        } else setLine(`Tests ${pick.tests} of today's concepts.`)
-        add({ key: `q:${pick.id}`, label: pick.label, note: cover ? `+${pick.covered.length} new` : `tests ${pick.tests}`, kind: cover ? 'cover' : 'fill' })
+        } else setLine('Adding more practice.')
+        add({ key: `q:${pick.id}`, label: pick.label, note: cover ? `+${pick.covered.length} new` : '', kind: cover ? 'cover' : 'fill' })
         cue('fileAway')
         setTaken(t => new Set(t).add(pick.id))
         setSelected(null)
@@ -263,17 +271,14 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
         if (pick === coverPicks[coverPicks.length - 1]) {
           await toBeat()
           if (done.size === n) cue('planForm')
-          setLine(done.size === n
-            ? <><b>All {n} covered</b> with {plural(coverPicks.length, 'question')}.</>
-            : <><b>{done.size} of {n} covered</b> with {plural(coverPicks.length, 'question')}. No question tests the rest.</>)
+          setLine(<><b>{done.size} of {n} covered</b></>)
           // Let the fifth ring before the top-up goes on.
           await wait(3 * EIGHTH)
         }
       }
 
       await toBeat()
-      setLine(<><b>{plural(total, 'question')}</b> in {minutes} minutes.</>)
-      setReady(true)
+      setLine(<><b>{plural(total, 'question')}</b> · {minutes} min</>)
       await wait(3 * EIGHTH)
       if (reduce) await new Promise(res => window.setTimeout(res, 1500))
       if (!cancelled) finish()
@@ -294,9 +299,6 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
   const clip = !grown && origin
     ? `inset(${origin.top}px ${window.innerWidth - origin.right}px ${window.innerHeight - origin.bottom}px ${origin.left}px round 24px)`
     : 'inset(0px 0px 0px 0px round 0px)'
-  const groups = (['fix', 'learn', 'review'] as const)
-    .map(k => ({ k, c: plan.ids.filter(id => plan.steps[id] === k).length }))
-    .filter(g => g.c > 0)
   const shownPool = plan.pool.slice(0, poolShown)
   const poolCount = shownPool.filter(q => !q.held).length
 
@@ -312,55 +314,55 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
       onClick={tapToSkip}
     >
       <div className={cn(
-        'mx-auto flex h-full w-full max-w-[440px] flex-col px-[18px] pb-[max(18px,env(safe-area-inset-bottom))] pt-[max(22px,env(safe-area-inset-top))] transition-opacity duration-[179ms] motion-reduce:transition-none',
+        'mx-auto flex h-full w-full max-w-[480px] flex-col px-5 pb-[max(18px,env(safe-area-inset-bottom))] pt-[max(22px,env(safe-area-inset-top))] transition-opacity duration-[179ms] motion-reduce:transition-none',
         grown ? 'opacity-100 delay-[286ms]' : 'opacity-0',
       )}>
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-bold">Picking your questions</h2>
+          <h2 className="text-3xl font-bold">Picking your questions</h2>
           <button
             type="button"
             onClick={e => { e.stopPropagation(); finish() }}
-            className="rounded-full border-[1.5px] border-border px-3.5 py-1.5 text-sm font-semibold hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-full border-[1.5px] border-border px-4 py-2 text-base font-semibold hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Skip
           </button>
         </div>
-        <p aria-live="polite" className="mt-1.5 min-h-[1.25rem] text-[13.5px] text-muted-foreground [&_b]:font-semibold [&_b]:text-foreground">{line}</p>
+        <p aria-live="polite" className="mt-2 min-h-[1.75rem] text-lg text-muted-foreground [&_b]:font-semibold [&_b]:text-foreground">{line}</p>
 
-        <div ref={bodyRef} className="mt-4 min-h-0 flex-1 overflow-hidden" aria-hidden="true">
-          {rows.length > 0 && (
-            <div className="session-intro-fold">
-              <div className="pb-[22px]">
+        <div className="mt-5 flex min-h-0 flex-1 flex-col" aria-hidden="true">
+          <div className="flex min-h-0 flex-1 flex-col pb-[22px]">
+            {rows.length > 0 && (
+              <>
                 <SectionLabel title="Your session"><span className="tabular-nums">{rows.length} of {total}</span></SectionLabel>
-                <ol className="flex flex-col">
+                <ol ref={sessionRef} className="flex min-h-0 flex-1 flex-col overflow-hidden">
                   {rows.map(r => (
                     <li key={r.key} className="session-intro-fold">
-                      <div className="pb-1.5">
-                        <div className="flex items-center gap-2.5 rounded-[10px] border-[1.5px] border-border px-2.5 py-1.5 text-[13px]">
+                      <div className="pb-2">
+                        <div className="flex items-center gap-2.5 rounded-xl border-[1.5px] border-border px-3.5 py-3 text-lg">
                           <span className={cn(
-                            'grid h-[18px] w-[18px] flex-none place-items-center rounded-[5px] text-[10.5px] font-bold',
+                            'grid h-7 w-7 flex-none place-items-center rounded-md text-sm font-bold',
                             r.kind === 'fix' ? 'border-[1.5px] border-foreground' : 'bg-foreground text-background',
                           )}>{r.n}</span>
                           <span className="truncate font-semibold">{r.label}</span>
-                          <span className={cn('ml-auto whitespace-nowrap text-xs', r.kind === 'cover' ? 'font-semibold text-tint' : 'text-muted-foreground')}>{r.note}</span>
+                          <span className={cn('ml-auto whitespace-nowrap text-base', r.kind === 'cover' ? 'font-semibold text-tint' : 'text-muted-foreground')}>{r.note}</span>
                         </div>
                       </div>
                     </li>
                   ))}
                 </ol>
-              </div>
-            </div>
-          )}
+              </>
+            )}
+          </div>
 
           {poolIn && (
-            <div className="session-intro-fold">
+            <div className="session-intro-fold flex-none">
               <div className="pb-[22px]">
-                <SectionLabel title="Questions on today's concepts"><span className="tabular-nums">{Math.min(poolCount, fromPool)}</span></SectionLabel>
+                <SectionLabel title="All questions"><span className="tabular-nums">{Math.min(poolCount, fromPool)}</span></SectionLabel>
                 <div
                   ref={poolRef}
                   className={cn(
-                    'relative max-h-[min(206px,28vh)] overflow-hidden rounded-[14px] border-[1.5px] border-border p-1 [perspective:600px]',
-                    poolShown > 6 && '[mask-image:linear-gradient(transparent,#000_14px,#000_calc(100%-14px),transparent)]',
+                    'relative max-h-[100px] overflow-hidden rounded-[14px] border-[1.5px] border-border p-1 [perspective:600px]',
+                    poolShown > 3 && '[mask-image:linear-gradient(transparent,#000_14px,#000_calc(100%-14px),transparent)]',
                   )}
                 >
                   {shownPool.map(q => {
@@ -371,16 +373,13 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
                         key={q.id}
                         data-q={q.id}
                         className={cn(
-                          'session-intro-riffle flex items-center gap-2 rounded-[9px] border-[1.5px] px-2.5 py-1.5 text-[13px] transition-[background-color,border-color,opacity] duration-200',
+                          'session-intro-riffle flex items-center gap-2 rounded-[9px] border-[1.5px] px-3 py-2 text-base transition-[background-color,border-color,opacity] duration-200',
                           isSel ? 'border-foreground bg-muted' : 'border-transparent',
                           (q.held || isTaken) && !isSel && 'opacity-[.35]',
                         )}
                       >
                         <span className="whitespace-nowrap font-semibold">{q.label}</span>
-                        <span className={cn('truncate', isSel ? 'text-foreground' : 'text-muted-foreground')}>
-                          {q.concepts.map(c => plan.concepts[c].name).join(' · ')}
-                        </span>
-                        {isTaken && <span className="ml-auto flex-none text-xs">✓</span>}
+                        {isTaken && <span className="ml-auto flex-none text-sm">✓</span>}
                       </div>
                     )
                   })}
@@ -389,16 +388,23 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
             </div>
           )}
 
-          <div className={cn('transition-opacity duration-[179ms] motion-reduce:transition-none', conceptsShown > 0 ? 'opacity-100' : 'opacity-0')}>
+          <div className={cn('flex-none transition-opacity duration-[179ms] motion-reduce:transition-none', conceptsShown > 0 ? 'opacity-100' : 'opacity-0')}>
             <SectionLabel title="Today's concepts">
-              <span><b className="font-semibold tabular-nums text-foreground">{covered.size} of {n}</b> covered</span>
+              <span className="tabular-nums">{covered.size} of {n}</span>
             </SectionLabel>
-            <div className="flex flex-wrap gap-1.5">
+            <div
+              ref={conceptsRef}
+              className={cn(
+                'relative -mx-1 flex max-h-[30vh] flex-wrap gap-2 overflow-hidden p-1',
+                conceptsShown > 6 && '[mask-image:linear-gradient(#000_calc(100%-20px),transparent)]',
+              )}
+            >
               {plan.concepts.slice(0, conceptsShown).map((c, i) => (
                 <span
                   key={c.name}
+                  data-c={i}
                   className={cn(
-                    'session-intro-deal inline-flex items-center gap-1.5 rounded-[10px] border-[1.5px] px-2.5 py-1 text-[13px] font-medium transition-[background-color,border-color,box-shadow] duration-200 motion-reduce:transition-none',
+                    'session-intro-deal inline-flex items-center gap-2 rounded-xl border-[1.5px] px-3 py-1.5 text-base font-medium transition-[background-color,border-color,box-shadow] duration-200 motion-reduce:transition-none',
                     c.kind === 'learn' && !covered.has(i) && !hit.has(i) && 'border-dashed',
                     hit.has(i) ? 'border-foreground shadow-[0_0_0_1.5px_hsl(var(--foreground))]' : covered.has(i) ? 'border-tint' : 'border-border',
                     covered.has(i) && 'bg-[color-mix(in_srgb,var(--tint)_14%,transparent)]',
@@ -407,26 +413,13 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
                 >
                   {c.kind === 'review' && <LevelSquare state={c.state} size="sm" decorative />}
                   {c.name}
-                  {c.kind === 'learn' && <span className="text-[11px] text-muted-foreground">New</span>}
+                  {c.kind === 'learn' && <span className="text-sm text-muted-foreground">New</span>}
                 </span>
               ))}
-              {conceptsShown >= n && plan.held.count > 0 && plan.held.concept && (
-                <span className="session-intro-deal inline-flex items-center gap-1.5 rounded-[10px] border-[1.5px] border-dotted border-border px-2.5 py-1 text-[13px] font-medium opacity-50">
-                  {plan.held.concept} <span className="text-[11px] text-muted-foreground">Not today</span>
-                </span>
-              )}
             </div>
           </div>
         </div>
 
-        <div className={cn('flex flex-none gap-1 pt-3.5 transition-opacity duration-[179ms] motion-reduce:transition-none', ready ? 'opacity-100' : 'opacity-0')} aria-hidden={!ready}>
-          {groups.map(g => (
-            <div key={g.k} className="flex min-w-0 flex-col gap-1" style={{ flex: g.c }}>
-              <span className="whitespace-nowrap text-[11px] text-muted-foreground">{stepName[g.k]} · {g.c}</span>
-              <span className="h-1.5 rounded-full bg-foreground" />
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   )
@@ -435,7 +428,7 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
 
 function SectionLabel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="mb-2 flex justify-between gap-3 text-[12.5px] font-semibold text-muted-foreground">
+    <div className="mb-2.5 flex justify-between gap-3 text-base font-semibold text-muted-foreground">
       <span>{title}</span>
       {children}
     </div>

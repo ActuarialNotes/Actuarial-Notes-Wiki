@@ -318,6 +318,8 @@ rather than bunching notes together.
 | `pickUp` / `putDown` | A drag starting and ending: the Deck's reorder, a workflow card, a Concept Craft card dropped on the board |
 | `connect` | Two workflow steps joined: a wooden peg tapped home |
 | `copy` | Something copied to the clipboard (a link, a value, a brief, a room code): a slip torn off a carbon pad |
+| `fileIn` | A file taken in: a CSV on a workflow (added or replaced), files uploaded into a project. A sheet dropped into the in-tray |
+| `loading` / `loaded` | A wait long enough to show: a desk drawer pulled out, and pushed home when what was waited for arrives. Played by `LoadingSound` — see "Waiting" |
 | `focusOpen` / `focusClose` | An image or an equation brought up to look at, and put away: a loupe set down on the page and lifted off. Played by `OverlaySound` for a `lens` overlay — see "The loupe" |
 | `viewNext` / `viewPrev` | The next or previous image or equation under the loupe: a glossy print slid aside, or back on top |
 | `viewEdge` | An arrow key with nowhere to go, in the loupe or the PDF reader: the print nudged against the end of the stack |
@@ -431,6 +433,35 @@ something bigger (a connection in Concept Craft) that cue plays instead.
 | Podcast play and pause | The voice starting or stopping is the feedback |
 | A timed quiz running out of time | The clock counts on; a sound there would be the buzzer rule 8 forbids |
 | Show more loading as the list nears its foot | Nothing the reader pressed |
+| A wait the loading mark doesn't show for | Under 300 ms nothing is drawn, so nothing is heard ("Waiting") |
+
+## Waiting
+
+A page's chunk or its data reports no progress, so the app shows a wait only
+as "working": the loading mark (`components/LoadingMark.tsx`), which fades in
+after 300 ms, or a spinner beside a "Loading…" line. One observer,
+`components/LoadingSound.tsx`, hears them the way `OverlaySound` hears
+popups, and `lib/loadingSound.ts` is the decision, pure and tested.
+
+- **A wait is a drawer, not a sound that runs.** `loading` is a wooden drawer
+  pulled out to look for the sheet, once, as the wait shows; `loaded` is the
+  drawer pushed home when it ends. Nothing plays in between: the rules forbid
+  ambience, and a loop under a slow connection is the worst place for one.
+- **A wait too short to show is silent.** The observer waits as long as the
+  mark does (`LOADING_HEARD_MS`, 300 ms) before it is heard, so a fast load
+  draws nothing and sounds nothing.
+- **`loaded` answers a `loading`.** A wait that was never heard (before the
+  first gesture, under `begin`'s run-up, while a moment's cue holds the
+  follow-ups) ends silently too.
+- **A wait the reader left ends silently.** If the page changed under it, the
+  move has its own cue.
+- **One wait at a time.** Several loading lines on screen at once, or one
+  swapped for another in the same batch, are one wait.
+- **A spinner inside a control is the control's.** Save, Join or Redeem
+  showing a spinner is heard by what it does when it finishes, not as a wait.
+  Anything else opts in with `data-loading-sound` on it or around it, and
+  `data-loading-sound="none"` opts out: Quiz Battle's "Waiting for …" lines
+  do, since the battle has its own cues for the other player arriving.
 
 ## The cues that start something
 
@@ -632,6 +663,12 @@ delegated listener, and a `role="checkbox"` gets `tick`. Beyond that,
   `playSound(...)` directly there, as Quiz does for its 1–4 answer keys.
 - **A zoom** — pass the old and new zoom through `zoomCue` and play what it
   returns; never a cue per change.
+- **A loading state** — nothing to wire: draw it with `LoadingMark` or a
+  spinner outside a control, and `LoadingSound` hears it. A wait drawn some
+  other way takes `data-loading-sound`; `"none"` opts one out.
+- **Arrow keys in a radiogroup** — the press listener hears clicks, not
+  arrows, so a group that moves its pick with the arrows plays `select`
+  itself when the pick changes (`SegmentedControl`, `ExamStrip`).
 
 Nearest-wins: `data-sound` on a wrapper only applies to presses on the wrapper
 itself, so a button inside a `data-sound="none"` card still clicks.

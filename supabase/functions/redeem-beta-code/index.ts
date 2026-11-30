@@ -36,6 +36,10 @@ async function accessKeyHash(raw: string): Promise<string> {
   return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('')
 }
 
+// The banner a gifted Pro subscription unlocks. Mirrors GIFT_BANNER_ID in
+// quiz/src/lib/banners.ts.
+const GIFT_BANNER_ID = 'fully_credible'
+
 function addMonths(from: Date, months: number): Date {
   const d = new Date(from)
   d.setUTCMonth(d.getUTCMonth() + months)
@@ -109,7 +113,15 @@ async function redeemAccessKey(
     return json({ error: REDEEM_FAILED }, 500)
   }
 
-  return json({ success: true, currentPeriodEnd: end.toISOString() })
+  // A gifted Pro subscription comes with the Fully Credible banner
+  // (lib/banners.ts, GIFT_BANNER_ID). Pro is already granted, so a failure here
+  // is logged and the redemption still succeeds.
+  const { error: bannerErr } = await admin
+    .from('user_banners')
+    .upsert({ user_id: userId, banner_id: GIFT_BANNER_ID }, { onConflict: 'user_id,banner_id', ignoreDuplicates: true })
+  if (bannerErr) console.error('redeem-beta-code: gift banner error:', bannerErr)
+
+  return json({ success: true, currentPeriodEnd: end.toISOString(), banner: bannerErr ? null : GIFT_BANNER_ID })
 }
 
 Deno.serve(async (req: Request) => {

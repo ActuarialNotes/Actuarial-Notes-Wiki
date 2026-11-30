@@ -1288,6 +1288,12 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
   do (Buy, Wear it, Save for this…), and a purchase fills the silhouette with its colours and
   throws gems up from it (`.gem-reveal`, `.gem-fly`; still under reduced motion). The
   characters' own colours are the only hues on the screen.
+- **A gift banner's unlock** (`components/BannerUnlock.tsx` over `lib/bannerUnlock.ts`): the
+  **Fully Credible** banner, which a gifted Pro subscription comes with, is drawn as a rubber
+  stamp (`.credible-stamp`: a double rule, a slant). Its unlock counts Z from 0.00 to 1.00 along a
+  bar, brings the stamp down on it (`press`, the card giving under it) and then shows the
+  character and Wear it (`reward`). It replaces the Pro welcome for a gift, plays once per
+  account on a device, and can be played again from the Gem Shop.
 
 ### 13.10 Practice's pieces
 

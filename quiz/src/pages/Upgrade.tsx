@@ -8,6 +8,8 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamProgress } from '@/contexts/examProgress'
 import { examAccentStyle } from '@/lib/examColors'
 import { benefitApplies, defaultFocus, upgradeExam, upgradeHeadline, type UpgradeExam } from '@/lib/upgradeExam'
+import { GIFT_BANNER_ID } from '@/lib/banners'
+import { requestBannerUnlock } from '@/lib/bannerUnlock'
 import { requestProCelebration } from '@/lib/proCelebration'
 import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
@@ -164,7 +166,7 @@ export default function Upgrade() {
     setBetaSubmitting(true)
     setBetaError(null)
     try {
-      const { data, error: invokeError } = await supabase.functions.invoke<{ success?: boolean; error?: string }>(
+      const { data, error: invokeError } = await supabase.functions.invoke<{ success?: boolean; error?: string; banner?: string | null; currentPeriodEnd?: string }>(
         'redeem-beta-code',
         { body: { code } },
       )
@@ -179,7 +181,10 @@ export default function Upgrade() {
       if (data?.error) throw new Error(data.error)
       if (!data?.success) throw new Error('Redemption failed')
       setBetaSuccess(true)
-      requestProCelebration({ confirmed: true })
+      // A gifted key comes with the Fully Credible banner, and its unlock is the celebration.
+      const gift = data.banner === GIFT_BANNER_ID
+      requestProCelebration({ confirmed: true, gift })
+      if (gift) requestBannerUnlock({ banner: GIFT_BANNER_ID, proUntil: data.currentPeriodEnd ?? null })
     } catch (err) {
       setBetaError(betaCodeMessage(err instanceof Error ? err.message : ''))
     } finally {

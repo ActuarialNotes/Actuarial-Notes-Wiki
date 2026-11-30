@@ -23,8 +23,11 @@ import {
   bannerProgress,
   serializeBanner,
   parseBanner,
+  GIFT_BANNER_ID,
+  GIFT_BANNER_LABEL,
   type BannerEquip,
 } from '@/lib/banners'
+import { hasSeenUnlock, requestBannerUnlock } from '@/lib/bannerUnlock'
 import {
   CHARACTER_ITEMS,
   SHOP_FAMILIES,
@@ -177,6 +180,15 @@ export default function GemShop() {
 
   useEffect(() => { void fetchOwned() }, [fetchOwned])
 
+  // A gift banner this device hasn't celebrated (given before the unlock
+  // existed, or redeemed on another device) is unlocked here, once.
+  const ownsGift = ownedBanners.has(GIFT_BANNER_ID)
+  useEffect(() => {
+    if (userId && ownsGift && !hasSeenUnlock(userId, GIFT_BANNER_ID)) {
+      requestBannerUnlock({ banner: GIFT_BANNER_ID })
+    }
+  }, [userId, ownsGift])
+
   // The fox until the reader picks a character (lib/tutor/character.ts does the same).
   const wearing: Wearing = { animal: equippedAnimal ?? 'fox', variantKey: equippedVariant }
   const worn = CHARACTER_ITEMS.find(c => c.animal === wearing.animal)!
@@ -314,11 +326,13 @@ export default function GemShop() {
             <span aria-hidden="true" className="gem-shadow mt-2 block h-3 w-24 rounded-[50%] bg-foreground" />
           </div>
           <p className="mt-3 text-[22px] font-bold leading-tight">{wornSkin?.name ?? worn.name}</p>
-          {bannerWords && (
+          {bannerWords && (equippedBanner?.id === GIFT_BANNER_ID ? (
+            <p className="mt-3"><span className="credible-stamp text-[15px]">{bannerWords}</span></p>
+          ) : (
             <p className="mx-auto mt-2 w-fit rounded-full border-[1.5px] border-foreground px-3 py-0.5 text-[13px] font-bold uppercase tracking-[0.18em]">
               {bannerWords}
             </p>
-          )}
+          ))}
           <div className="mt-5 flex items-baseline justify-between gap-3 text-left">
             <span className="text-[15px] font-bold">Collection</span>
             <span className="text-[15px] tabular-nums" data-testid="gem-collection">
@@ -461,6 +475,7 @@ function bannerText(banner: BannerEquip | null): string | null {
   if (!banner) return null
   if (banner.id === 'custom') return banner.text?.trim() || null
   if (banner.id === 'beta_tester') return 'Beta Tester'
+  if (banner.id === GIFT_BANNER_ID) return GIFT_BANNER_LABEL
   return DESIGNATION_BANNERS.find(b => b.id === banner.id)?.label ?? null
 }
 
@@ -752,6 +767,35 @@ function Banners({
             </div>
           )
         })}
+      </section>
+
+      <section aria-labelledby="gem-gift" className="flex flex-col gap-3" data-testid="gem-gift-banner">
+        <h2 id="gem-gift" className="text-[17px] font-bold">{GIFT_BANNER_LABEL}</h2>
+        <div className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
+          <div className={cn('flex min-h-[88px] items-center justify-center rounded-[14px] px-5 py-4', !ownedBanners.has(GIFT_BANNER_ID) && 'border border-dashed border-border')}>
+            <span className={cn('credible-stamp text-[22px]', !ownedBanners.has(GIFT_BANNER_ID) && 'opacity-30')}>{GIFT_BANNER_LABEL}</span>
+          </div>
+          {ownedBanners.has(GIFT_BANNER_ID) ? (
+            <>
+              {equipped?.id === GIFT_BANNER_ID ? (
+                <Button variant="edge" disabled className="w-full gap-2"><CheckMark className="h-4 w-4 text-foreground" />Wearing</Button>
+              ) : (
+                <Button variant="edge" onClick={() => onEquip({ id: GIFT_BANNER_ID })} disabled={busyId === `equip-banner:${GIFT_BANNER_ID}`} className="w-full">
+                  {busyId === `equip-banner:${GIFT_BANNER_ID}` ? spin : 'Wear it'}
+                </Button>
+              )}
+              <button
+                type="button"
+                onClick={() => requestBannerUnlock({ banner: GIFT_BANNER_ID, replay: true })}
+                className={cn('h-10 self-center rounded-full px-3 text-[15px] font-semibold underline underline-offset-4', FOCUS)}
+              >
+                Stamp it again
+              </button>
+            </>
+          ) : (
+            <p className="flex items-center gap-2 text-[15px]"><Lock className="h-4 w-4" aria-hidden="true" /> Comes with a gift of Pro</p>
+          )}
+        </div>
       </section>
 
       <section aria-labelledby="gem-beta" className="flex flex-col gap-3">

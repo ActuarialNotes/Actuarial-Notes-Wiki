@@ -807,8 +807,40 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   background-size: 250% 100%;
   animation: gem-sheen 3.6s ease-in-out infinite;
 }
+/* The Fully Credible banner (components/BannerUnlock.tsx): a rubber stamp in
+   the text colour, a double rule round it, set at a slant. It slams down,
+   the card gives under it, and the rest rises into place. */
+.credible-stamp {
+  display: inline-block;
+  padding: 0.35em 0.7em;
+  border: 4px double currentColor;
+  border-radius: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  transform: rotate(-6deg);
+}
+@keyframes credible-slam {
+  0% { transform: scale(2.6) rotate(-18deg); opacity: 0; }
+  55% { transform: scale(0.92) rotate(-5deg); opacity: 1; }
+  75% { transform: scale(1.04) rotate(-6deg); }
+  100% { transform: scale(1) rotate(-6deg); }
+}
+.credible-slam { animation: credible-slam 380ms cubic-bezier(0.5, 0, 0.75, 0) both; }
+@keyframes credible-thud {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(5px) scale(0.99); }
+  60% { transform: translateY(-2px); }
+}
+.credible-thud { animation: credible-thud 300ms ease-out 200ms both; }
+@keyframes credible-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.credible-rise { animation: credible-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) {
-  .gem-bob, .gem-shadow, .gem-rare-sheen, .gem-fly { animation: none; }
+  .gem-bob, .gem-shadow, .gem-rare-sheen, .gem-fly, .credible-slam, .credible-thud, .credible-rise { animation: none; }
   .gem-fly { opacity: 0; }
   .gem-reveal { animation-duration: 1ms; }
 }

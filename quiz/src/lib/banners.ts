@@ -1,4 +1,13 @@
-export type BannerId = 'acas' | 'asa' | 'fcas' | 'fsa' | 'beta_tester' | 'custom'
+export type BannerId = 'acas' | 'asa' | 'fcas' | 'fsa' | 'beta_tester' | 'fully_credible' | 'custom'
+
+/**
+ * The banner a gifted Pro subscription comes with: Z = 1, full credibility.
+ * `redeem-beta-code` writes it to `user_banners` when a Pro access key is
+ * redeemed (mirrored there as GIFT_BANNER_ID), and the unlock is played once
+ * per device (`lib/bannerUnlock.ts`, `components/BannerUnlock.tsx`).
+ */
+export const GIFT_BANNER_ID = 'fully_credible' as const
+export const GIFT_BANNER_LABEL = 'Fully Credible'
 
 export interface BannerEquip {
   id: BannerId

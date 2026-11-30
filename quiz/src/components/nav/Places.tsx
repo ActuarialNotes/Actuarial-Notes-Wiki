@@ -237,6 +237,8 @@ function RailYou() {
     ? (banner.text ?? '').slice(0, 10) || null
     : banner?.id === 'beta_tester'
     ? 'Beta'
+    : banner?.id === 'fully_credible'
+    ? 'Z = 1'
     : banner
     ? banner.id.toUpperCase()
     : null

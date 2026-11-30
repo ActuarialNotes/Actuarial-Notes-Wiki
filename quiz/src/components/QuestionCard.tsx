@@ -305,6 +305,7 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
       isLocked && checks && partAnswer.trim() && !check && !checklist
         ? estimateEssayScore(partAnswer, part.explanation ?? '')
         : null
+    const grading = isLocked && showExplanation
 
     // No surface of its own: the question sits on the page, and a hairline
     // above each part is all that sets it off from the one before
@@ -316,7 +317,15 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
             <PartLabel part={part} />
             {!isLocked && wantsSheet && <SpreadsheetPartButton locked={sheetLocked} />}
           </div>
-          {part.stem && <MarkdownText className={cn(PART_STEM_CLASS, 'font-semibold')} conceptNames={conceptNames}>{part.stem}</MarkdownText>}
+          {/* While it is graded the part folds to one line, so the reader's
+              answer and the sample answer lead rather than the question. */}
+          {part.stem && (grading ? (
+            <FoldedQuestion question={{ stem: part.stem }} openLabel="The part" muted>
+              <MarkdownText className={cn(PART_STEM_CLASS, 'font-semibold')} conceptNames={conceptNames}>{part.stem}</MarkdownText>
+            </FoldedQuestion>
+          ) : (
+            <MarkdownText className={cn(PART_STEM_CLASS, 'font-semibold')} conceptNames={conceptNames}>{part.stem}</MarkdownText>
+          ))}
         </div>
 
         {!isLocked ? (
@@ -663,12 +672,23 @@ export function QuestionCard({
 
   // ── multi-part ───────────────────────────────────────────────────────────
   const parts = question.parts ?? []
+  // Once the parts are graded, the question folds to one line: the answers
+  // and sample answers are what the reader is reading now.
+  const foldStem = isLocked && showExplanation && !!question.stem.trim()
 
   return (
     <div className="w-full">
       <div className="pb-6">
-        {meta}
-        {stem}
+        {foldStem ? (
+          <FoldedQuestion question={{ stem: question.stem }} muted>
+            <div>{meta}{stem}</div>
+          </FoldedQuestion>
+        ) : (
+          <>
+            {meta}
+            {stem}
+          </>
+        )}
       </div>
 
       <div className="space-y-6">

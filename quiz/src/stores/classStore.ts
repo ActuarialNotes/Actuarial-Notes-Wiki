@@ -147,6 +147,34 @@ export function playAside(key: string): boolean {
   return true
 }
 
+/** A clip's bytes, fetched once per class. */
+function clipFetch(key: string, file: string): Promise<ArrayBuffer> {
+  let bytes = clipBytes.get(key)
+  if (!bytes) {
+    bytes = fetch(`${podcastBaseUrl(import.meta.env)}/${file}`).then(res => {
+      if (!res.ok) throw new Error(`${key}: ${res.status}`)
+      return res.arrayBuffer()
+    })
+    bytes.catch(() => clipBytes.delete(key))
+    clipBytes.set(key, bytes)
+  }
+  return bytes
+}
+
+/**
+ * Fetch clips before the plan needs them: while a vote is open, what each
+ * option would add. The chosen concept's track is then joined in a moment,
+ * in the vote's silence, rather than while Ami has started speaking.
+ */
+export function prefetchClips(keys: readonly string[]): void {
+  const s = useClassStore.getState().session
+  if (!s) return
+  for (const key of new Set(keys)) {
+    const clip = s.clips[key]
+    if (clip) void clipFetch(key, clip.a).catch(() => {})
+  }
+}
+
 function element(): HTMLAudioElement {
   if (audio) return audio
   audio = new Audio()
@@ -266,22 +294,10 @@ export const useClassStore = create<ClassState>((set, get) => {
 
   async function loadAudio(session: ClassSession): Promise<boolean> {
     const token = ++loadToken
-    const base = podcastBaseUrl(import.meta.env)
     try {
       const layout = trackLayout(session.plan)
       loadedKey = trackKey(session.plan)
-      const clips = await Promise.all(session.plan.steps.map(step => {
-        let bytes = clipBytes.get(step.key)
-        if (!bytes) {
-          bytes = fetch(`${base}/${session.clips[step.key].a}`).then(res => {
-            if (!res.ok) throw new Error(`${step.key}: ${res.status}`)
-            return res.arrayBuffer()
-          })
-          bytes.catch(() => clipBytes.delete(step.key))
-          clipBytes.set(step.key, bytes)
-        }
-        return bytes
-      }))
+      const clips = await Promise.all(session.plan.steps.map(step => clipFetch(step.key, session.clips[step.key].a)))
       if (token !== loadToken) return false
       const parts = layout.map(p => (p.kind === 'clip' ? clips[p.step] : (silentMp3(p.seconds).buffer as ArrayBuffer)))
       const old = objectUrl
@@ -289,6 +305,8 @@ export const useClassStore = create<ClassState>((set, get) => {
       element().src = objectUrl
       if (old) URL.revokeObjectURL(old)
       if (get().status === 'loading') set({ status: 'ready' })
+      // A new source starts paused at 0: put it back at the room's moment now, not on the next tick.
+      tick()
       return true
     } catch (err) {
       if (token === loadToken) { loadedKey = ''; set({ status: 'error' }) }

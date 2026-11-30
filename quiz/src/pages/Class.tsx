@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { Hand, Loader2, MessageCircle, Pause, Play, RotateCcw, RotateCw, Send, X } from 'lucide-react'
+import { ArrowDown, Hand, Loader2, MessageCircle, Pause, Play, RotateCcw, RotateCw, Send, X } from 'lucide-react'
 import { Ami } from '@/components/ami/Ami'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { ClassCanvas } from '@/components/ami/ClassCanvas'
@@ -56,7 +56,7 @@ import { PRACTICE_SIZE, objectivePracticeUrl } from '@/lib/practiceLaunch'
 import { trackClassChat, trackClassCheck, trackClassStart, trackClassVote } from '@/lib/analytics'
 import { fromSlug, wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
-import { classBands, classTrackTime, playAside, useClassStore } from '@/stores/classStore'
+import { classBands, classTrackTime, playAside, prefetchClips, useClassStore } from '@/stores/classStore'
 import { recordReviewAnswers } from '@/stores/quizStore'
 import { canvasCues } from '@/lib/classCanvas'
 
@@ -276,10 +276,11 @@ function ClassScreen({
     if (hold.w == null) sayOnce(`hold-${hold.at}`, 'class-hand', true)
     else sayOnce(`hold-${hold.at}-close`, hold.part ? 'class-again' : 'class-carry-on', true)
   }, [joined, hold, sayOnce])
-  // After a check, a line on how the room did, in the last seconds of its window.
+  // After a check, a line on how the room did, in the last seconds of its window: early enough to
+  // finish before the track speaks again, or not at all.
   const checkStop = pos.check != null && plan.stops[pos.check].kind === 'check' ? plan.stops[pos.check] : null
   useEffect(() => {
-    if (!joined || !following || !checkStop?.questionId || room.start == null || pos.checkLeft > 4) return
+    if (!joined || !following || !checkStop?.questionId || room.start == null || pos.checkLeft > 4 || pos.checkLeft < 2.5) return
     const q = data.questions.get(checkStop.questionId)
     if (!q) return
     const line = interludeAfterCheck(tallyAnswers(room.answers, room.start, q.id), q.answer)
@@ -328,15 +329,20 @@ function ClassScreen({
   })
   const lines = [...amiLines, ...handLines]
 
-  const chat = (
-    <ChatPanel
-      room={room}
-      examKey={data.examKey}
-      lines={lines}
-      replies={replies}
-      className="h-full"
-    />
-  )
+  // While a vote is open, fetch what each option would add, so the chosen concept starts on time.
+  const voteStop = plan.stops[plan.stops.length - 1]
+  const openVote = voteStop?.kind === 'vote' && voteStop.round === room.path.length && !plan.finished ? voteStop : null
+  useEffect(() => {
+    if (!openVote) return
+    const keys = openVote.options.flatMap(o => planFor([...room.path, { c: o.concept, w: openVote.seconds }]).steps.map(s => s.key))
+    prefetchClips(keys)
+  }, [openVote, planFor, room.path])
+
+  // The words follow Ami until the reader scrolls them; Follow along takes them back.
+  const [followWords, setFollowWords] = useState(true)
+  const onWords = boardCard === 'words' && !choosing
+  useEffect(() => { setFollowWords(true) }, [boardCard])
+  const letGo = () => { if (onWords) setFollowWords(false) }
 
   return (
     <div className="flex h-[100dvh] flex-col bg-ground" data-testid="class">
@@ -352,7 +358,7 @@ function ClassScreen({
         <button
           type="button"
           onClick={() => setChatOpen(true)}
-          className="relative flex h-12 shrink-0 items-center gap-1.5 rounded-full border border-border px-4 text-[15px] font-semibold lg:hidden"
+          className="relative flex h-12 shrink-0 items-center gap-1.5 rounded-full border border-border px-4 text-[15px] font-semibold"
           aria-label={`Chat, ${counts.room} in the room${unread ? `, ${unread} new` : ''}`}
         >
           <MessageCircle className="h-5 w-5" aria-hidden />
@@ -361,7 +367,7 @@ function ClassScreen({
         </button>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,auto)_minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)_360px] lg:grid-rows-1">
+      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,auto)_minmax(0,1fr)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:grid-rows-1">
         <div className="relative h-40 border-b border-border sm:h-56 lg:h-auto lg:border-b-0 lg:border-r">
           <Ami state={amiState} bands={classBands} time={classTrackTime} words={allWords} rings={rings} />
           <span className="absolute left-4 top-3 text-sm font-semibold">With Ami</span>
@@ -373,7 +379,14 @@ function ClassScreen({
           )}
         </div>
 
-        <div ref={boardScroll} className="min-h-0 overflow-y-auto px-5 py-5 sm:px-8">
+        <div className="relative min-h-0">
+        <div
+          ref={boardScroll}
+          className="h-full overflow-y-auto px-5 py-5 sm:px-8"
+          onWheel={letGo}
+          onTouchMove={letGo}
+          onKeyDown={e => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) letGo() }}
+        >
           <div className="mx-auto flex max-w-2xl flex-col gap-4">
             {!joined ? (
               <JoinCard
@@ -400,7 +413,7 @@ function ClassScreen({
             ) : replaying ? (
               <>
                 <p className="text-sm font-semibold">Again: {replaying.label.replace(/^(Say|Go through|Show) /, '')}</p>
-                <Board step={step?.concept ?? null} words={current} active={active} />
+                <Board step={step?.concept ?? null} words={current} active={active} follow={followWords} />
               </>
             ) : atCheck && atStop.kind === 'vote' ? (
               <VoteCard
@@ -430,15 +443,23 @@ function ClassScreen({
                 step={step ? (step.concept ?? null) : null}
                 words={current}
                 active={active}
+                follow={followWords}
                 canvas={step?.concept && cues.get(step.concept) ? <ClassCanvas cues={cues.get(step.concept)!} time={classTrackTime} /> : null}
               />
             )}
           </div>
         </div>
-
-        <aside className="hidden min-h-0 border-l border-border lg:flex">{chat}</aside>
-        {/* The chat stays open on a phone too: the newest messages and the box, under the board. */}
-        <ChatStrip room={room} examKey={data.examKey} lines={lines} replies={replies} onOpen={() => setChatOpen(true)} className="lg:hidden" />
+        {onWords && !followWords && (
+          <button
+            type="button"
+            onClick={() => setFollowWords(true)}
+            className="absolute bottom-4 left-1/2 flex h-11 -translate-x-1/2 items-center gap-2 rounded-full border-[1.5px] border-foreground bg-ground px-4 text-[15px] font-semibold"
+          >
+            <ArrowDown className="h-4 w-4" aria-hidden />
+            Follow along
+          </button>
+        )}
+        </div>
       </div>
 
       {joined && !pos.over && (
@@ -477,8 +498,15 @@ function ClassScreen({
       )}
 
       {chatOpen && (
-        <Popup onClose={() => setChatOpen(false)} label="Chat" full className="h-[85dvh] gap-0 p-0 sm:p-0">
-          {chat}
+        <Popup onClose={() => setChatOpen(false)} label="Chat" full className="gap-0 p-0 sm:h-[85dvh] sm:p-0">
+          <ChatPanel
+            room={room}
+            examKey={data.examKey}
+            lines={lines}
+            replies={replies}
+            onClose={() => setChatOpen(false)}
+            className="h-full"
+          />
         </Popup>
       )}
 
@@ -672,7 +700,6 @@ function VoteCard({
   )
 }
 
-/** The newest messages and the box, under the board on a phone; the whole chat opens from it. */
 /** A line in the chat that isn't a message: Ami saying something, or a hand going up. */
 interface ChatLine {
   id: string
@@ -706,57 +733,6 @@ function QuickReplies({ replies, onSend, disabled }: { replies: readonly string[
           {r}
         </button>
       ))}
-    </div>
-  )
-}
-
-function ChatStrip({ room, examKey, lines, replies, onOpen, className }: { room: ClassRoom; examKey: string; lines: readonly ChatLine[]; replies: readonly string[]; onOpen: () => void; className?: string }) {
-  const [text, setText] = useState('')
-  const items = chatItems(room, lines).slice(-2)
-  const names = new Map(room.entries.map(e => [e.id, e.name]))
-  const sendText = (t: string) => {
-    if (room.send(t)) {
-      setText('')
-      trackClassChat({ exam: examKey })
-    }
-  }
-  const send = (e: React.FormEvent) => {
-    e.preventDefault()
-    sendText(text)
-  }
-  return (
-    <div className={cn('border-t border-border', className)}>
-      <button type="button" onClick={onOpen} className="flex w-full flex-col gap-1 px-4 pt-2.5 text-left" aria-label="Open the chat">
-        {items.length === 0
-          ? <span className="text-sm">Chat with the room. Messages aren't kept.</span>
-          : items.map(item => item.kind === 'line' ? (
-            <span key={item.line.id} className="truncate text-[15px]">
-              {item.line.kind === 'ami' ? <><span className="font-bold">Ami</span> {item.line.text}</> : <>✋ {item.line.text}</>}
-            </span>
-          ) : (
-            <span key={item.message.id} className="truncate text-[15px]">
-              <PlayerIcon avatar={item.message.avatar} name={item.message.name} size={20} className="mr-1.5 align-[-4px]" />
-              <span className="font-bold">{item.message.from === room.me ? 'You' : names.get(item.message.from) ?? item.message.name}</span> {item.message.text}
-            </span>
-          ))}
-      </button>
-      <div className="px-4 pt-2">
-        <QuickReplies replies={replies} onSend={sendText} disabled={room.status === 'solo'} />
-      </div>
-      <form onSubmit={send} className="flex items-center gap-2 px-4 pb-2.5 pt-2">
-        <input
-          value={text}
-          onChange={e => setText(e.target.value)}
-          maxLength={MAX_MESSAGE}
-          placeholder={room.status === 'solo' ? 'No one else can join right now' : 'Message the class'}
-          disabled={room.status === 'solo'}
-          aria-label="Message the class"
-          className="h-12 min-w-0 flex-1 rounded-full border border-border bg-transparent px-4 text-[16px] focus:outline-none focus:ring-2 focus:ring-ring"
-        />
-        <Button type="submit" variant="edge" size="icon" className="h-12 w-12 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
-          <Send className="h-4 w-4" aria-hidden />
-        </Button>
-      </form>
     </div>
   )
 }
@@ -811,13 +787,13 @@ function HoldCard({ hold, room, parts, raw, concept }: { hold: Hold; room: Class
 }
 
 /** The words being said, the spoken one marked. */
-function Board({ step, words, active, canvas }: { step: string | null; words: StepWords | null; active: number | null; canvas?: React.ReactNode }) {
+function Board({ step, words, active, follow, canvas }: { step: string | null; words: StepWords | null; active: number | null; follow: boolean; canvas?: React.ReactNode }) {
   const mathHtml = useMathHtml(words?.along.tokens ?? [])
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (active == null) return
+    if (active == null || !follow) return
     ref.current?.querySelector<HTMLElement>(`[data-tok="${active}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }, [active])
+  }, [active, follow])
   return (
     <div ref={ref} className="class-board prose max-w-none py-2 text-[19px] dark:prose-invert prose-p:my-3 prose-p:leading-relaxed" aria-live="off">
       {step && <p className="!mb-1 !mt-0 text-sm font-semibold not-prose">{step}</p>}
@@ -953,7 +929,7 @@ function DoneCard({ plan, bankLabel, examRoute }: { plan: ClassPlan; bankLabel: 
   )
 }
 
-function ChatPanel({ room, examKey, lines, replies, className }: { room: ClassRoom; examKey: string; lines: readonly ChatLine[]; replies: readonly string[]; className?: string }) {
+function ChatPanel({ room, examKey, lines, replies, onClose, className }: { room: ClassRoom; examKey: string; lines: readonly ChatLine[]; replies: readonly string[]; onClose: () => void; className?: string }) {
   const [text, setText] = useState('')
   const [tooSoon, setTooSoon] = useState(false)
   const list = useRef<HTMLDivElement>(null)
@@ -977,7 +953,10 @@ function ChatPanel({ room, examKey, lines, replies, className }: { room: ClassRo
   }
   return (
     <div className={cn('flex min-h-0 w-full flex-col', className)} data-testid="class-chat">
-      <div className="border-b border-border px-5 py-4">
+      <div className="relative border-b border-border px-5 pb-4 pt-[max(16px,env(safe-area-inset-top))] sm:pt-4">
+        <button type="button" onClick={onClose} aria-label="Close the chat" className="absolute right-4 top-[max(12px,env(safe-area-inset-top))] flex h-11 w-11 items-center justify-center rounded-full border border-border sm:top-3">
+          <X className="h-5 w-5" aria-hidden />
+        </button>
         <h2 className="text-[17px] font-bold">Chat</h2>
         <p className="mt-0.5 text-sm">{room.entries.length || 1} in the room. Messages aren't kept.</p>
         <RoomPeople room={room} size={32} className="mt-3" />

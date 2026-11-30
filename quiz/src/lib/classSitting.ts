@@ -77,9 +77,18 @@ export function openHold(at: number): Hold {
   return { at, w: null, part: null, p: null, from: null, to: null }
 }
 
-/** A hold closed by a choice: the stretch to replay from `p`, or none (carry on). */
-export function closeHold(h: Hold, p: number, part: { id: string; from: number; to: number } | null): Hold {
-  if (!part) return { ...h, w: Math.max(0, p - h.at), part: null, p, from: null, to: null }
+/**
+ * How long the room stays still after a choice while Ami says so as an aside,
+ * so her words don't land on the track's: "Let's hear that part again." before
+ * a replay, "Good. Carrying on." before the class goes on.
+ */
+export const AGAIN_LEAD = 2.5
+export const CARRY_ON_LEAD = 2
+
+/** A hold closed by a choice at `chosen`: the stretch to replay, or none (carry on), after Ami's aside. */
+export function closeHold(h: Hold, chosen: number, part: { id: string; from: number; to: number } | null): Hold {
+  if (!part) return { ...h, w: Math.max(0, chosen - h.at) + CARRY_ON_LEAD, part: null, p: chosen, from: null, to: null }
+  const p = chosen + AGAIN_LEAD
   return { ...h, w: Math.max(0, p - h.at) + (part.to - part.from) + REPLAY_TAIL, part: part.id, p, from: part.from, to: part.to }
 }
 

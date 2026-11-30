@@ -89,11 +89,18 @@ test('an exam\'s class is opened from Today, steered by votes, in a room two rea
   await expect(other.getByTestId('class-room-status')).toHaveText(/^1 other is (starting now|in it)/, { timeout: 20_000 })
   await other.getByRole('button', { name: 'Join the class' }).click()
 
-  // They talk.
-  const input = page.getByRole('textbox', { name: 'Message the class' }).first()
+  // They talk, in the chat that opens over the class from the header.
+  const openChat = (p: typeof page) => p.getByRole('button', { name: /^Chat,/ }).click()
+  const closeChat = (p: typeof page) => p.getByRole('button', { name: 'Close the chat' }).click()
+  await openChat(page)
+  const input = page.getByRole('textbox', { name: 'Message the class' })
   await input.fill('Is LAE in the pure premium here?')
-  await page.getByRole('button', { name: 'Send' }).first().click()
+  await page.getByRole('button', { name: 'Send' }).click()
+  await closeChat(page)
+  await expect(other.getByRole('button', { name: /^Chat,.*1 new/ })).toBeVisible({ timeout: 10_000 })
+  await openChat(other)
   await expect(other.getByTestId('class-chat')).toContainText('Is LAE in the pure premium here?', { timeout: 10_000 })
+  await closeChat(other)
 
   // A hand: with two in the room, one is not enough; the second stops the class for both.
   // (The two pages share one browser's sign-in, so both go by the second reader's name.)
@@ -101,7 +108,9 @@ test('an exam\'s class is opened from Today, steered by votes, in a room two rea
   if (await hand.isVisible()) {
     await hand.click()
     await expect(hand).toHaveText(/Lower hand · 1 of 2/)
+    await openChat(other)
     await expect(other.getByTestId('class-chat')).toContainText(/raised a hand/, { timeout: 10_000 })
+    await closeChat(other)
     await other.getByTestId('class-hand').click()
     const hold = page.getByTestId('class-hold')
     await expect(hold).toContainText('What should Ami go over?', { timeout: 10_000 })

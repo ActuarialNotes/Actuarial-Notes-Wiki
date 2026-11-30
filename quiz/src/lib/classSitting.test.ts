@@ -5,6 +5,8 @@ import {
   HOLD_PICK_SECONDS,
   LINGER_SECONDS,
   REPLAY_TAIL,
+  AGAIN_LEAD,
+  CARRY_ON_LEAD,
   clarifyParts,
   closeHold,
   handsNeeded,
@@ -98,11 +100,13 @@ describe('holds', () => {
 
   it('closes on a part: the time chosen, the stretch, then a beat', () => {
     const h = closeHold(openHold(10), 14, { id: 'formula', from: 40, to: 52 })
-    expect(h).toMatchObject({ w: 4 + 12 + REPLAY_TAIL, part: 'formula', p: 14, from: 40, to: 52 })
-    expect(replayAt(h, 13)).toBeNull()
-    expect(replayAt(h, 15)).toBe(41)
-    expect(replayAt(h, 26.5)).toBeNull()
-    expect(closeHold(openHold(10), 10 + HOLD_PICK_SECONDS, null)).toMatchObject({ w: HOLD_PICK_SECONDS, part: null, from: null })
+    const p = 14 + AGAIN_LEAD
+    expect(h).toMatchObject({ w: 4 + AGAIN_LEAD + 12 + REPLAY_TAIL, part: 'formula', p, from: 40, to: 52 })
+    // Ami says "Let's hear that part again." first: the replay waits for her.
+    expect(replayAt(h, 15)).toBeNull()
+    expect(replayAt(h, p + 1)).toBe(41)
+    expect(replayAt(h, p + 12.5)).toBeNull()
+    expect(closeHold(openHold(10), 10 + HOLD_PICK_SECONDS, null)).toMatchObject({ w: HOLD_PICK_SECONDS + CARRY_ON_LEAD, part: null, from: null })
   })
 
   it('reads holds off the wire field by field', () => {

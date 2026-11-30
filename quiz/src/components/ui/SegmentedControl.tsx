@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 /**
  * The app's segmented control: a small row of mutually exclusive choices.
@@ -85,6 +86,8 @@ export function SegmentedControl<T extends string>({
     e.preventDefault()
     const at = enabled.findIndex(o => o.value === value)
     const next = enabled[(at + delta + enabled.length) % enabled.length]
+    // An arrow key is a pick the delegated press listener never sees.
+    if (next.value !== value) playSound('select')
     onChange(next.value)
     // Move focus with the selection so the next arrow press continues from here.
     const btn = groupRef.current?.querySelector<HTMLButtonElement>(

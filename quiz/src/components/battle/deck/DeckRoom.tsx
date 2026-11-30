@@ -253,7 +253,7 @@ export function DeckGuestRoom({ snapshot, onExit }: { snapshot: SessionSnapshot;
           </div>
         </div>
       )}
-      <p className="mt-auto flex items-center justify-center gap-2 text-sm text-[var(--deck-soft)]" aria-live="polite">
+      <p className="mt-auto flex items-center justify-center gap-2 text-sm text-[var(--deck-soft)]" aria-live="polite" data-loading-sound="none">
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
         {inRoom && host ? `Waiting for ${host.name} to start…` : 'Joining…'}
       </p>
@@ -381,7 +381,7 @@ export function DeckMatchIntro({ snapshot, note, opponent }: { snapshot: Session
           </p>
         )}
       </DeckTable>
-      <p className="flex items-center gap-2 text-sm text-[var(--deck-soft)]" aria-live="polite">
+      <p className="flex items-center gap-2 text-sm text-[var(--deck-soft)]" aria-live="polite" data-loading-sound="none">
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
         {note}
       </p>

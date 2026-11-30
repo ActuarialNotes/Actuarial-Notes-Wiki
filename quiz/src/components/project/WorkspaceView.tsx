@@ -17,6 +17,7 @@ import { useIsMobile } from '@/hooks/useIsMobile'
 import { fileKind, isDataPath, normalizePath, type ProjectAttempt } from '@/lib/pcpaAttempt'
 import { emptySheetFile, fromCsv, parseSheetFile, sheetToCsv, SHEET_ROW_LIMIT, toXlsxSheets } from '@/lib/project/sheetFile'
 import { downloadWorkbook } from '@/lib/xlsx'
+import { playSound } from '@/lib/soundEngine'
 import { LANGUAGE_LABEL, type RuntimeLanguage } from '@/lib/project/runtimeTypes'
 import { cn } from '@/lib/utils'
 
@@ -185,6 +186,7 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
       const path = uniquePath(folder, f.name.replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_'), f.name.split('.').pop() ?? 'txt')
       write(path, new Uint8Array(await f.arrayBuffer()))
     }
+    if (list.length > 0) playSound('fileIn')
   }
 
   function openInSheet(csvPath: string) {

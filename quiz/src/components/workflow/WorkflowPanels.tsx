@@ -33,6 +33,7 @@ import {
   type FieldMap,
 } from '@/lib/workflowCsv'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 export type PanelLayout = 'drawer' | 'sheet'
 
@@ -688,8 +689,10 @@ function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onReplace: (
           e.target.value = ''
           if (!file) return
           const read = await readCsvFile(file)
-          if (read.ok) onReplace(read.table)
-          else onNotice(read.error)
+          if (read.ok) {
+            playSound('fileIn')
+            onReplace(read.table)
+          } else onNotice(read.error)
         }}
       />
     </div>

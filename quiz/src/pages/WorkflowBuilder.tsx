@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Maximize, Plus, Trash2, ZoomIn, ZoomOut } from 'lucide-react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { playSound } from '@/lib/soundEngine'
 import { ClearButton, ControlGroup, MapButton } from '@/components/craft/CraftControls'
 import { WorkflowAddMenu, type ConceptShelf } from '@/components/workflow/WorkflowAddMenu'
 import { WorkflowBoard, type WorkflowBoardCommands } from '@/components/workflow/WorkflowBoard'
@@ -224,6 +225,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
       say(read.error)
       return
     }
+    playSound('fileIn')
     add({ kind: 'data', ref: CSV_DATA, csv: read.table })
   }
 

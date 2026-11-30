@@ -19,6 +19,7 @@ import SoundEffects from '@/components/SoundEffects'
 import MathFocus from '@/components/MathFocus'
 import OverlayExit from '@/components/OverlayExit'
 import OverlaySound from '@/components/OverlaySound'
+import LoadingSound from '@/components/LoadingSound'
 import PickSlide from '@/components/PickSlide'
 import SwipeNav from '@/components/SwipeNav'
 import PaperRouter from '@/components/PaperRouter'
@@ -447,6 +448,7 @@ export default function App({ initialSession }: { initialSession: Session | null
       <GlobalKeyHandler />
       <SoundEffects />
       <OverlaySound />
+      <LoadingSound />
       <OverlayExit />
       <PickSlide />
       <AuthProvider initialSession={initialSession}>

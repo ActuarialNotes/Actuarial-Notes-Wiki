@@ -371,7 +371,9 @@ before touching that area**:
   `components/OverlaySound.tsx` over `lib/overlaySound.ts`, hears every popup, sheet, menu and
   the reader arrive and leave — `open` / `close` / `dismiss`, `lift` / `lay` — so no surface wires
   its own; a disclosure's `aria-expanded` folds and unfolds; a page move is `navigate`, `back` or
-  `slide` by its shape), what stays silent by design, how to wire a new interaction, and Quiz
+  `slide` by its shape), **waiting** (one more observer, `components/LoadingSound.tsx` over
+  `lib/loadingSound.ts`: a wait long enough to show the loading mark is a drawer pulled out,
+  `loading`, and pushed home when it ends, `loaded`; nothing in between), what stays silent by design, how to wire a new interaction, and Quiz
   Battle's own cues and music (unchanged by the desk). Read before adding or changing a
   sound.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a

@@ -212,6 +212,17 @@ By screen: **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (T
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-11-30 · Gem Shop, items · *Not yet reviewed.* The tab is **Items**, its shelves **Hats**,
+  **Glasses** and **Necklaces**; an owned item worn reads "Take it off". Each item has one deadpan
+  line, as a character does: Beanie "For the walk to the test centre in February.", Party Hat "For
+  the day the results come out.", Green Eyeshade "What the office wore before spreadsheets.",
+  Mortarboard "Four years of this, and then the exams start.", Top Hat "Formal enough for a
+  reserving committee.", Crown "Heavy is the head that signs the opinion.", Round Glasses "For the
+  fine print in the syllabus.", Reading Glasses "For peering at a loss triangle over the top.",
+  Sunglasses "The pass list is out. Look relaxed.", Monocle "One eye on the data.", Bow Tie
+  "Business casual, actuarial edition.", Exam Lanyard "Proof you were in the room.", Pearls
+  "Classic, like a five-year average.", Gold Chain "Every link a development factor.", Gold Medal
+  "Awarded to yourself, for 150 gems."
 - 2026-11-30 · Gem Shop, awards and the new animals · *Not yet reviewed.* The awards' lines
   follow the rule below: "Exam P took the loss" / "You passed. It's developed to ultimate, with
   nothing left to emerge." (Ultimate Loss), "Every concept on the Exam P syllabus is at Level 3.

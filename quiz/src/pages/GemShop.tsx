@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Gem, Loader2, Lock, Sparkles } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
@@ -12,7 +12,7 @@ import { AnimalIcon } from '@/components/AnimalIcon'
 import { getAnimalPalette } from '@/lib/cosmetics'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { CheckMark } from '@/components/CheckMark'
-import { serializeAvatar, type AnimalType } from '@/lib/avatar'
+import { type AnimalType } from '@/lib/avatar'
 import { CORE_QUESTS, REVIVE_QUESTS, SPECIAL_QUESTS } from '@/data/quests'
 import {
   DESIGNATION_BANNERS,
@@ -26,8 +26,11 @@ import {
   type BannerEquip,
 } from '@/lib/banners'
 import { hasSeenUnlock, requestBannerUnlock } from '@/lib/bannerUnlock'
+import { SLOTS, isWorn, readWorn, withAccessory, type Worn } from '@/lib/accessories'
 import { AWARDS, awardById, isAwardId, type AwardId } from '@/lib/awards'
 import {
+  ACCESSORY_ITEMS,
+  ALL_ITEMS,
   CHARACTER_ITEMS,
   MYTHICAL_CHARACTERS,
   REAL_CHARACTERS,
@@ -54,11 +57,12 @@ import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Meter, Row, RowGroup, YouScreen } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 
-type StoreTab = 'characters' | 'skins' | 'banners'
+type StoreTab = 'characters' | 'skins' | 'items' | 'banners'
 
 const STORE_TABS: { value: StoreTab; label: string }[] = [
   { value: 'characters', label: 'Characters' },
   { value: 'skins', label: 'Skins' },
+  { value: 'items', label: 'Items' },
   { value: 'banners', label: 'Banners' },
 ]
 
@@ -71,8 +75,23 @@ const QUEST_RANGE = `${Math.min(...QUEST_GEMS)} to ${Math.max(...QUEST_GEMS)} ge
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
-function avatarOf(item: ShopItem): string {
-  return serializeAvatar({ type: 'animal', value: item.animal, variant: item.variantKey })
+/** An avatar as `avatar_url` holds it: the character, its skin and what it wears (lib/avatar.ts). */
+function avatarJson(animal: AnimalType, variantKey: string | null | undefined, worn: Worn): string {
+  return JSON.stringify({ type: 'animal', value: animal, ...(variantKey ? { variant: variantKey } : {}), ...worn })
+}
+
+/** What the reader wears, for the drawings that put an item on their character. */
+const WearingContext = createContext<Wearing>({ animal: 'fox', variantKey: null, worn: {} })
+
+/**
+ * How a thing on the shelf is drawn: a character or skin as itself; an item
+ * on the reader's own character, in place of what it wears in that slot.
+ */
+function avatarOf(item: ShopItem, wearing: Wearing): string {
+  if (item.accessory) {
+    return avatarJson(wearing.animal ?? 'fox', wearing.variantKey, withAccessory(wearing.worn ?? {}, item.accessory, true))
+  }
+  return avatarJson(item.animal!, item.variantKey, {})
 }
 
 /** A price as the shop prints it: the figure and a gem. */
@@ -92,14 +111,19 @@ function Price({ gems, className }: { gems: number; className?: string }) {
  * collection with gaps to fill.
  */
 function Portrait({ item, owned, size }: { item: ShopItem; owned: boolean; size: number }) {
-  if (owned) return <AvatarDisplay avatarUrl={avatarOf(item)} initials="" size={size} />
+  const wearing = useContext(WearingContext)
+  if (owned) return <AvatarDisplay avatarUrl={avatarOf(item, wearing)} initials="" size={size} />
+  // An item's silhouette is the reader's character wearing it, nothing else.
+  const animal = item.accessory ? wearing.animal ?? 'fox' : item.animal!
+  const variant = item.accessory ? wearing.variantKey ?? undefined : item.variantKey
+  const worn: Worn = item.accessory ? withAccessory({}, item.accessory, true) : {}
   return (
     <span
       className="inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-border"
       style={{ width: size, height: size }}
     >
       <span className="gem-ghost inline-flex">
-        <AnimalIcon animal={item.animal} palette={getAnimalPalette(item.animal, item.variantKey)} size={size} plate={false} />
+        <AnimalIcon animal={animal} palette={getAnimalPalette(animal, variant)} size={size} plate={false} worn={worn} />
       </span>
     </span>
   )
@@ -135,6 +159,7 @@ export default function GemShop() {
   // What is worn, parsed from user metadata
   const [equippedAnimal, setEquippedAnimal] = useState<AnimalType | null>(null)
   const [equippedVariant, setEquippedVariant] = useState<string | null>(null)
+  const [equippedWorn, setEquippedWorn] = useState<Worn>({})
   const [equippedBanner, setEquippedBanner] = useState<BannerEquip | null>(null)
 
   const [busyId, setBusyId] = useState<string | null>(null)
@@ -157,6 +182,7 @@ export default function GemShop() {
       if (parsed.type === 'animal') {
         setEquippedAnimal(parsed.value as AnimalType)
         setEquippedVariant(parsed.variant ?? null)
+        setEquippedWorn(readWorn(parsed))
       }
     } catch {
       setEquippedAnimal(null); setEquippedVariant(null)
@@ -211,14 +237,14 @@ export default function GemShop() {
   }, [unseenAwards])
 
   // The fox until the reader picks a character (lib/tutor/character.ts does the same).
-  const wearing: Wearing = { animal: equippedAnimal ?? 'fox', variantKey: equippedVariant }
+  const wearing: Wearing = { animal: equippedAnimal ?? 'fox', variantKey: equippedVariant, worn: equippedWorn }
   const worn = CHARACTER_ITEMS.find(c => c.animal === wearing.animal)!
-  const wornAvatar = serializeAvatar({ type: 'animal', value: wearing.animal!, variant: wearing.variantKey ?? undefined })
+  const wornAvatar = avatarJson(wearing.animal!, wearing.variantKey, equippedWorn)
   const wornSkin = wearing.variantKey ? itemById(`${wearing.animal}:${wearing.variantKey}`) : undefined
 
-  const tally = collection(ownedIds)
-  const goal = signedIn ? savingGoal(ownedIds, balance, pinned) : null
-  const buyable = signedIn ? affordableCount(ownedIds, balance) : 0
+  const tally = collection(ownedIds, ALL_ITEMS)
+  const goal = signedIn ? savingGoal(ownedIds, balance, pinned, ALL_ITEMS) : null
+  const buyable = signedIn ? affordableCount(ownedIds, balance, ALL_ITEMS) : 0
   const stateCtx = { signedIn, owned: ownedIds, wearing, balance, isPro }
 
   function signIn() { navigate('/auth', { state: { from: '/store/gems' } }) }
@@ -245,15 +271,20 @@ export default function GemShop() {
     setBusyId(null)
   }
 
+  /** Wear a character or skin (keeping the items on), or put an item on or take it off. */
   async function wear(item: ShopItem) {
     if (!userId) return
     setBusyId(`wear:${item.id}`); setError(null)
+    const animal = item.accessory ? wearing.animal! : item.animal!
+    const variant = item.accessory ? wearing.variantKey : item.variantKey ?? null
+    const worn = item.accessory ? withAccessory(equippedWorn, item.accessory, !isWorn(item.accessory, equippedWorn)) : equippedWorn
     const { error: updateError } = await supabase.auth.updateUser({
-      data: { avatar_url: avatarOf(item) },
+      data: { avatar_url: avatarJson(animal, variant, worn) },
     })
     if (updateError) { setError(updateError.message); setBusyId(null); return }
-    setEquippedAnimal(item.animal)
-    setEquippedVariant(item.variantKey ?? null)
+    setEquippedAnimal(animal)
+    setEquippedVariant(variant)
+    setEquippedWorn(worn)
     setBusyId(null)
   }
 
@@ -319,6 +350,7 @@ export default function GemShop() {
   const openItem = openId ? itemById(openId) ?? null : null
 
   return (
+    <WearingContext.Provider value={wearing}>
     <YouScreen
       title="Gem Shop"
       way="back"
@@ -451,6 +483,24 @@ export default function GemShop() {
             </div>
           )}
 
+          {shownTab === 'items' && (
+            <div className="flex flex-col gap-6">
+              {SLOTS.map(({ slot, title }) => {
+                const shelf = ACCESSORY_ITEMS.filter(i => i.accessory!.slot === slot)
+                return (
+                  <section key={slot} aria-labelledby={`gem-slot-${slot}`} className="flex flex-col gap-3">
+                    <ShelfHeading id={`gem-slot-${slot}`} title={title} count={collection(ownedIds, shelf)} />
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {shelf.map(item => (
+                        <ItemTile key={item.id} item={item} state={itemState(item, stateCtx)} onOpen={() => setOpenId(item.id)} />
+                      ))}
+                    </div>
+                  </section>
+                )
+              })}
+            </div>
+          )}
+
           {shownTab === 'banners' && (
             <Banners
               signedIn={signedIn}
@@ -500,6 +550,7 @@ export default function GemShop() {
         />
       )}
     </YouScreen>
+    </WearingContext.Provider>
   )
 }
 
@@ -543,7 +594,7 @@ function MythicalShelf({ open, opening, collected, tiles }: { open: boolean; ope
         <div className="relative mt-4 flex items-center justify-center gap-3">
           {MYTHICAL_CHARACTERS.map((item, i) => (
             <span key={item.id} className={cn('myth-ghost', opening && 'myth-ghost-reveal')} style={{ animationDelay: `${700 + i * 180}ms` }}>
-              <AnimalIcon animal={item.animal} palette={getAnimalPalette(item.animal)} size={72} plate={false} />
+              <AnimalIcon animal={item.animal!} palette={getAnimalPalette(item.animal!)} size={72} plate={false} />
             </span>
           ))}
           <span className={cn('absolute inset-0 flex items-center justify-center', opening && 'myth-lock-break')} aria-hidden="true">
@@ -712,19 +763,25 @@ function ItemPopup({
   onUpgrade: () => void
   onOpenCharacter: () => void
 }) {
-  const character = characterOf(item)
+  const wearingNow = useContext(WearingContext)
+  const accessory = item.accessory
+  const character = accessory ? null : characterOf(item)
   const left = gemsToGo(item.price, balance)
-  const kind = item.kind === 'character'
-    ? `${rarityLabel(item.rarity)} character`
-    : `${rarityLabel(item.rarity)} skin for the ${character.name}`
+  const kind = accessory
+    ? `${rarityLabel(item.rarity)} ${SLOTS.find(s => s.slot === accessory.slot)!.one.toLowerCase()}`
+    : item.kind === 'character'
+      ? `${rarityLabel(item.rarity)} character`
+      : `${rarityLabel(item.rarity)} skin for the ${character!.name}`
 
   const main = (() => {
     if (busy || state === null) return { label: <Loader2 className="h-5 w-5 animate-spin" aria-label="Working" />, disabled: true }
     switch (state) {
-      case 'wearing': return { label: <><CheckMark className="h-5 w-5" /> Wearing</>, disabled: true }
+      case 'wearing': return accessory
+        ? { label: 'Take it off', onClick: onWear }
+        : { label: <><CheckMark className="h-5 w-5" /> Wearing</>, disabled: true }
       case 'owned': return { label: 'Wear it', onClick: onWear }
       case 'sign-in': return { label: 'Sign in to buy', onClick: onSignIn }
-      case 'needs-character': return { label: `See the ${character.name}`, onClick: onOpenCharacter }
+      case 'needs-character': return { label: `See the ${character!.name}`, onClick: onOpenCharacter }
       case 'needs-pro': return { label: 'Upgrade to buy', onClick: onUpgrade }
       case 'needs-collection': return { label: `${animalsLeft} ${animalsLeft === 1 ? 'animal' : 'animals'} to go`, disabled: true }
       case 'affordable': return { label: <>Buy for <Price gems={item.price} /></>, onClick: onBuy, testId: 'gem-buy' }
@@ -742,7 +799,7 @@ function ItemPopup({
         <div className="relative mt-2 flex h-[188px] w-full items-center justify-center">
           <span aria-hidden="true" className="absolute bottom-3 h-3.5 w-28 rounded-[50%] bg-foreground opacity-15" />
           <span key={justBought ? 'bought' : 'shown'} className={cn('relative', justBought && 'gem-reveal')}>
-            <AvatarDisplay avatarUrl={avatarOf(item)} initials="" size={160} />
+            <AvatarDisplay avatarUrl={avatarOf(item, wearingNow)} initials="" size={160} />
           </span>
           {justBought && <GemBurst />}
         </div>
@@ -764,7 +821,7 @@ function ItemPopup({
               </p>
             )}
             {state === 'needs-character' && (
-              <p className="mt-2 text-[15px]">A skin is worn by its character. Get the {character.name} first.</p>
+              <p className="mt-2 text-[15px]">A skin is worn by its character. Get the {character!.name} first.</p>
             )}
             {state === 'needs-collection' && (
               <p className="mt-2 text-[15px]">The mythical animals open once you’ve collected all {REAL_CHARACTERS.length} real ones.</p>

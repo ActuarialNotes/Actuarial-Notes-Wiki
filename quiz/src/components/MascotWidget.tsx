@@ -7,6 +7,7 @@ import { AnimalIcon } from '@/components/AnimalIcon'
 import { FREE_ANIMALS } from '@/lib/characters'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/hooks/useAuth'
+import { readWorn, type Worn } from '@/lib/accessories'
 import { cn } from '@/lib/utils'
 
 // ── MascotWidget ──────────────────────────────────────────────────────────────
@@ -150,9 +151,15 @@ export function CharacterSkinSelector({ currentAvatarUrl, onClose, onSelect }: C
     if (saving) return
     setEquippedAnimal(animal)
     setEquippedVariant(variantKey)
-    const url = variantKey
+    // The hat, glasses and necklace stay on whichever character is picked (lib/accessories.ts).
+    let worn: Worn = {}
+    if (currentAvatarUrl?.startsWith('{')) {
+      try { worn = readWorn(JSON.parse(currentAvatarUrl)) } catch { /* nothing worn */ }
+    }
+    const base = variantKey
       ? serializeAvatar({ type: 'animal', value: animal, variant: variantKey })
       : serializeAvatar({ type: 'animal', value: animal })
+    const url = Object.keys(worn).length ? JSON.stringify({ ...JSON.parse(base), ...worn }) : base
     if (onSelect) { onSelect(url); return }
     setSaving(true)
     try {

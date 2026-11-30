@@ -8,12 +8,17 @@
 import type { AnimalType } from './avatar'
 import { CHARACTERS, type CharacterRarity } from './characters'
 import { COSMETICS } from './cosmetics'
+import { ACCESSORIES, isWorn, type Accessory, type Worn } from './accessories'
 
 export interface ShopItem {
   /** The id `purchase_cosmetic` is called with (`character:owl`, `owl:snowy`). */
   id: string
-  kind: 'character' | 'skin'
-  animal: AnimalType
+  kind: 'character' | 'skin' | 'accessory'
+  /**
+   * The character it is, or is a skin of. An accessory is worn by whichever
+   * character the reader wears, and carries none.
+   */
+  animal?: AnimalType
   /** A skin's variant; none for a character in its own colours. */
   variantKey?: string
   name: string
@@ -23,6 +28,8 @@ export interface ShopItem {
   proOnly?: boolean
   /** Dragon, Unicorn, Phoenix: sold only once every real animal is collected. */
   mythical?: boolean
+  /** An item: the hat, glasses or necklace it is. */
+  accessory?: Accessory
 }
 
 /** Every character in its own colours, in the shop's order. */
@@ -71,9 +78,23 @@ export interface ShopFamily {
   items: ShopItem[]
 }
 
+/** The hats, glasses and necklaces (lib/accessories.ts), as things on the shelf. */
+export const ACCESSORY_ITEMS: readonly ShopItem[] = ACCESSORIES.map(a => ({
+  id: a.id,
+  kind: 'accessory',
+  name: a.name,
+  price: a.price,
+  rarity: a.rarity,
+  quote: a.line,
+  accessory: a,
+}))
+
+/** Everything gems buy: characters, skins and items. */
+export const ALL_ITEMS: readonly ShopItem[] = [...SHOP_ITEMS, ...ACCESSORY_ITEMS]
+
 /** The families with skins to collect: a character, then its skins. */
 export const SHOP_FAMILIES: readonly ShopFamily[] = CHARACTER_ITEMS
-  .map(c => ({ animal: c.animal, name: c.name, items: SHOP_ITEMS.filter(i => i.animal === c.animal) }))
+  .map(c => ({ animal: c.animal!, name: c.name, items: SHOP_ITEMS.filter(i => i.animal === c.animal) }))
   .filter(f => f.items.length > 1)
 
 /** Whether every real animal is collected, which opens the mythical ones. */
@@ -82,12 +103,17 @@ export function mythicalOpen(owned: ReadonlySet<string>): boolean {
 }
 
 export function itemById(id: string): ShopItem | undefined {
-  return SHOP_ITEMS.find(i => i.id === id)
+  return ALL_ITEMS.find(i => i.id === id)
 }
 
-/** The character an item is worn on. */
+/** The character a character or skin is worn on. */
 export function characterOf(item: ShopItem): ShopItem {
   return CHARACTER_ITEMS.find(c => c.animal === item.animal)!
+}
+
+/** Whether nothing else has to be owned first: a skin needs its character. */
+function readyToBuy(item: ShopItem, owned: ReadonlySet<string>): boolean {
+  return item.kind !== 'skin' || isOwned(characterOf(item), owned)
 }
 
 /** Whether the reader has it: a free character always, anything else once bought. */
@@ -99,9 +125,12 @@ export function isOwned(item: ShopItem, owned: ReadonlySet<string>): boolean {
 export interface Wearing {
   animal: AnimalType | null
   variantKey: string | null
+  /** The hat, glasses and necklace on. */
+  worn?: Worn
 }
 
 export function isWearing(item: ShopItem, wearing: Wearing): boolean {
+  if (item.accessory) return isWorn(item.accessory, wearing.worn ?? {})
   if (item.animal !== wearing.animal) return false
   return item.kind === 'character' ? !wearing.variantKey : item.variantKey === wearing.variantKey
 }
@@ -155,7 +184,7 @@ export function savingGoal(
   const open = mythicalOpen(owned)
   const out = items
     .filter(i => !isOwned(i, owned) && !i.proOnly && i.price > balance && (open || !i.mythical))
-    .filter(i => i.kind === 'character' || isOwned(characterOf(i), owned))
+    .filter(i => readyToBuy(i, owned))
     .sort((a, b) => a.price - b.price)
   return out[0] ?? null
 }
@@ -169,7 +198,7 @@ export function affordableCount(
   const open = mythicalOpen(owned)
   return items
     .filter(i => !isOwned(i, owned) && !i.proOnly && i.price <= balance && (open || !i.mythical))
-    .filter(i => i.kind === 'character' || isOwned(characterOf(i), owned))
+    .filter(i => readyToBuy(i, owned))
     .length
 }
 

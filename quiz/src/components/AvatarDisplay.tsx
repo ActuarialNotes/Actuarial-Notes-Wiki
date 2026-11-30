@@ -22,7 +22,7 @@ export function AvatarDisplay({ avatarUrl, initials, size = 32, className }: Ava
         className={className}
         style={{ display: 'inline-flex', width: size, height: size, borderRadius: '50%', overflow: 'hidden', flexShrink: 0 }}
       >
-        <AnimalIcon animal={parsed.value} palette={palette} size={size} />
+        <AnimalIcon animal={parsed.value} palette={palette} size={size} worn={parsed.worn} />
       </span>
     )
   }

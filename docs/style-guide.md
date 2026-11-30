@@ -1305,6 +1305,11 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
   (`mythicalOpen` in `lib/gemShop.ts`). Until then they are the one filled card on the page, three
   shapes behind a padlock with the count of animals left; the first time it is seen open the lock
   shakes and springs off and each shape lights up (`.myth-lock-break`, `.myth-ghost-reveal`).
+- **Items** (`lib/accessories.ts`, drawn by `components/AccessoryArt.tsx`): hats, glasses and
+  necklaces, one of each worn at a time by whichever character the reader wears, kept in the
+  avatar (`avatar_url`'s `hat`, `glasses`, `necklace`). The Items tab draws each on the reader's
+  own character, as its silhouette until it is owned; a hat makes room for itself by drawing the
+  head a little smaller. Changing character, in the shop or the profile's picker, keeps them on.
 
 ### 13.10 Practice's pieces
 

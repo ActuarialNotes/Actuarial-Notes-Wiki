@@ -1,0 +1,302 @@
+[
+ {
+  "row": 151,
+  "question": "p-122",
+  "path": "questions/exam-p/p-122.md",
+  "page": "Multivariate Distribution"
+ },
+ {
+  "row": 152,
+  "question": "p-501",
+  "path": "questions/exam-p/p-501.md",
+  "page": "Conditional Probability"
+ },
+ {
+  "row": 153,
+  "question": "p-588",
+  "path": "questions/exam-p/p-588.md",
+  "page": "Standard Deviation"
+ },
+ {
+  "row": 154,
+  "question": "p-224",
+  "path": "questions/exam-p/p-224.md",
+  "page": "Probability Density Function (PDF)"
+ },
+ {
+  "row": 155,
+  "question": "p-266",
+  "path": "questions/exam-p/p-266.md",
+  "page": "Independent Events"
+ },
+ {
+  "row": 156,
+  "question": "p-565",
+  "path": "questions/exam-p/p-565.md",
+  "page": "Standard Deviation"
+ },
+ {
+  "row": 157,
+  "question": "p-416",
+  "path": "questions/exam-p/p-416.md",
+  "page": "Independent Random Variables"
+ },
+ {
+  "row": 158,
+  "question": "p-384",
+  "path": "questions/exam-p/p-384.md",
+  "page": "Probability Density Function (PDF)"
+ },
+ {
+  "row": 159,
+  "question": "p-336",
+  "path": "questions/exam-p/p-336.md",
+  "page": "Loss Random Variable"
+ },
+ {
+  "row": 160,
+  "question": "p-521",
+  "path": "questions/exam-p/p-521.md",
+  "page": "Probabilities for Linear Combinations"
+ },
+ {
+  "row": 161,
+  "question": "p-411",
+  "path": "questions/exam-p/p-411.md",
+  "page": "Conditional and Marginal Probability Functions"
+ },
+ {
+  "row": 162,
+  "question": "p-193",
+  "path": "questions/exam-p/p-193.md",
+  "page": "Permutation"
+ },
+ {
+  "row": 163,
+  "question": "p-561",
+  "path": "questions/exam-p/p-561.md",
+  "page": "Combination"
+ },
+ {
+  "row": 164,
+  "question": "p-071",
+  "path": "questions/exam-p/p-071.md",
+  "page": "Expected Value"
+ },
+ {
+  "row": 165,
+  "question": "p-176",
+  "path": "questions/exam-p/p-176.md",
+  "page": "Independent Random Variables"
+ },
+ {
+  "row": 166,
+  "question": "p-058",
+  "path": "questions/exam-p/p-058.md",
+  "page": "Variance and Standard Deviation"
+ },
+ {
+  "row": 167,
+  "question": "p-384",
+  "path": "questions/exam-p/p-384.md",
+  "page": "Joint Probability Density Function"
+ },
+ {
+  "row": 168,
+  "question": "p-549",
+  "path": "questions/exam-p/p-549.md",
+  "page": "Combinatorics"
+ },
+ {
+  "row": 169,
+  "question": "p-093",
+  "path": "questions/exam-p/p-093.md",
+  "page": "Uniform Continuous Distribution"
+ },
+ {
+  "row": 170,
+  "question": "p-425",
+  "path": "questions/exam-p/p-425.md",
+  "page": "Discrete Univariate Distributions"
+ },
+ {
+  "row": 171,
+  "question": "p-675",
+  "path": "questions/exam-p/p-675.md",
+  "page": "Expected Value"
+ },
+ {
+  "row": 172,
+  "question": "p-902",
+  "path": "questions/exam-p/p-902.md",
+  "page": "Correlation Coefficient"
+ },
+ {
+  "row": 173,
+  "question": "p-406",
+  "path": "questions/exam-p/p-406.md",
+  "page": "Discrete Univariate Distributions"
+ },
+ {
+  "row": 174,
+  "question": "p-515",
+  "path": "questions/exam-p/p-515.md",
+  "page": "Limited Expected Value"
+ },
+ {
+  "row": 175,
+  "question": "p-269",
+  "path": "questions/exam-p/p-269.md",
+  "page": "Expected Value"
+ },
+ {
+  "row": 176,
+  "question": "p-255",
+  "path": "questions/exam-p/p-255.md",
+  "page": "Payment"
+ },
+ {
+  "row": 177,
+  "question": "p-614",
+  "path": "questions/exam-p/p-614.md",
+  "page": "Probabilities for Linear Combinations"
+ },
+ {
+  "row": 178,
+  "question": "p-100",
+  "path": "questions/exam-p/p-100.md",
+  "page": "Mutually Exclusive Events"
+ },
+ {
+  "row": 179,
+  "question": "p-636",
+  "path": "questions/exam-p/p-636.md",
+  "page": "Independent Random Variables"
+ },
+ {
+  "row": 180,
+  "question": "p-056",
+  "path": "questions/exam-p/p-056.md",
+  "page": "Variance and Standard Deviation"
+ },
+ {
+  "row": 181,
+  "question": "p-071",
+  "path": "questions/exam-p/p-071.md",
+  "page": "Normal Distribution"
+ },
+ {
+  "row": 182,
+  "question": "p-222",
+  "path": "questions/exam-p/p-222.md",
+  "page": "Deductible"
+ },
+ {
+  "row": 183,
+  "question": "p-371",
+  "path": "questions/exam-p/p-371.md",
+  "page": "Quadratic Discriminant Analysis"
+ },
+ {
+  "row": 184,
+  "question": "p-429",
+  "path": "questions/exam-p/p-429.md",
+  "page": "Probability Density Function (PDF)"
+ },
+ {
+  "row": 185,
+  "question": "p-341",
+  "path": "questions/exam-p/p-341.md",
+  "page": "Probability Density Function (PDF)"
+ },
+ {
+  "row": 186,
+  "question": "p-463",
+  "path": "questions/exam-p/p-463.md",
+  "page": "Discrete Univariate Distributions"
+ },
+ {
+  "row": 187,
+  "question": "p-376",
+  "path": "questions/exam-p/p-376.md",
+  "page": "Combination"
+ },
+ {
+  "row": 188,
+  "question": "p-293",
+  "path": "questions/exam-p/p-293.md",
+  "page": "Expected Value"
+ },
+ {
+  "row": 189,
+  "question": "p-450",
+  "path": "questions/exam-p/p-450.md",
+  "page": "Expected Value"
+ },
+ {
+  "row": 190,
+  "question": "p-298",
+  "path": "questions/exam-p/p-298.md",
+  "page": "Insurance Premium"
+ },
+ {
+  "row": 191,
+  "question": "p-638",
+  "path": "questions/exam-p/p-638.md",
+  "page": "Variance"
+ },
+ {
+  "row": 192,
+  "question": "p-325",
+  "path": "questions/exam-p/p-325.md",
+  "page": "Venn Diagram"
+ },
+ {
+  "row": 193,
+  "question": "p-242",
+  "path": "questions/exam-p/p-242.md",
+  "page": "Covariance"
+ },
+ {
+  "row": 194,
+  "question": "p-496",
+  "path": "questions/exam-p/p-496.md",
+  "page": "Cumulative Distribution Function (CDF)"
+ },
+ {
+  "row": 195,
+  "question": "p-381",
+  "path": "questions/exam-p/p-381.md",
+  "page": "Conditional Probability Function"
+ },
+ {
+  "row": 196,
+  "question": "p-191",
+  "path": "questions/exam-p/p-191.md",
+  "page": "Inclusion-Exclusion Principle"
+ },
+ {
+  "row": 197,
+  "question": "p-183",
+  "path": "questions/exam-p/p-183.md",
+  "page": "Set Function"
+ },
+ {
+  "row": 198,
+  "question": "p-169",
+  "path": "questions/exam-p/p-169.md",
+  "page": "Joint Probability Density Function"
+ },
+ {
+  "row": 199,
+  "question": "p-070",
+  "path": "questions/exam-p/p-070.md",
+  "page": "Insurance Policy"
+ },
+ {
+  "row": 200,
+  "question": "p-376",
+  "path": "questions/exam-p/p-376.md",
+  "page": "Mutually Exclusive Events"
+ }
+]

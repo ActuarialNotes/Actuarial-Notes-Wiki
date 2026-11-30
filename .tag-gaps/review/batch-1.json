@@ -1,0 +1,302 @@
+[
+ {
+  "row": 1,
+  "question": "p-653",
+  "path": "questions/exam-p/p-653.md",
+  "page": "Independent Random Variables"
+ },
+ {
+  "row": 2,
+  "question": "p-215",
+  "path": "questions/exam-p/p-215.md",
+  "page": "Loss Random Variable"
+ },
+ {
+  "row": 3,
+  "question": "p-028",
+  "path": "questions/exam-p/p-028.md",
+  "page": "Cumulative Distribution Function (CDF)"
+ },
+ {
+  "row": 4,
+  "question": "p-635",
+  "path": "questions/exam-p/p-635.md",
+  "page": "Variance"
+ },
+ {
+  "row": 5,
+  "question": "p-619",
+  "path": "questions/exam-p/p-619.md",
+  "page": "Expected Value"
+ },
+ {
+  "row": 6,
+  "question": "p-225",
+  "path": "questions/exam-p/p-225.md",
+  "page": "Variance"
+ },
+ {
+  "row": 7,
+  "question": "p-504",
+  "path": "questions/exam-p/p-504.md",
+  "page": "Uniform Continuous Distribution"
+ },
+ {
+  "row": 8,
+  "question": "p-555",
+  "path": "questions/exam-p/p-555.md",
+  "page": "Percentile"
+ },
+ {
+  "row": 9,
+  "question": "p-410",
+  "path": "questions/exam-p/p-410.md",
+  "page": "Independent Events"
+ },
+ {
+  "row": 10,
+  "question": "p-253",
+  "path": "questions/exam-p/p-253.md",
+  "page": "Covariance"
+ },
+ {
+  "row": 11,
+  "question": "p-629",
+  "path": "questions/exam-p/p-629.md",
+  "page": "Variance"
+ },
+ {
+  "row": 12,
+  "question": "p-501",
+  "path": "questions/exam-p/p-501.md",
+  "page": "Predictive Distribution"
+ },
+ {
+  "row": 13,
+  "question": "p-031",
+  "path": "questions/exam-p/p-031.md",
+  "page": "Combinatorics"
+ },
+ {
+  "row": 14,
+  "question": "p-656",
+  "path": "questions/exam-p/p-656.md",
+  "page": "Multivariate Distribution"
+ },
+ {
+  "row": 15,
+  "question": "p-569",
+  "path": "questions/exam-p/p-569.md",
+  "page": "The Law of Total Probability"
+ },
+ {
+  "row": 16,
+  "question": "p-333",
+  "path": "questions/exam-p/p-333.md",
+  "page": "Hypergeometric Distribution"
+ },
+ {
+  "row": 17,
+  "question": "p-676",
+  "path": "questions/exam-p/p-676.md",
+  "page": "Independent Random Variables"
+ },
+ {
+  "row": 18,
+  "question": "p-452",
+  "path": "questions/exam-p/p-452.md",
+  "page": "Linear Combinations of Random Variables"
+ },
+ {
+  "row": 19,
+  "question": "p-402",
+  "path": "questions/exam-p/p-402.md",
+  "page": "Variance and Standard Deviation"
+ },
+ {
+  "row": 20,
+  "question": "p-231",
+  "path": "questions/exam-p/p-231.md",
+  "page": "Normal Approximation"
+ },
+ {
+  "row": 21,
+  "question": "p-962",
+  "path": "questions/exam-p/p-962.md",
+  "page": "Policy Limit"
+ },
+ {
+  "row": 22,
+  "question": "p-449",
+  "path": "questions/exam-p/p-449.md",
+  "page": "Joint Cumulative Distribution Function"
+ },
+ {
+  "row": 23,
+  "question": "p-130",
+  "path": "questions/exam-p/p-130.md",
+  "page": "Probability Addition Rule"
+ },
+ {
+  "row": 24,
+  "question": "p-928",
+  "path": "questions/exam-p/p-928.md",
+  "page": "Expected Value"
+ },
+ {
+  "row": 25,
+  "question": "p-632",
+  "path": "questions/exam-p/p-632.md",
+  "page": "Policy Limit"
+ },
+ {
+  "row": 26,
+  "question": "p-459",
+  "path": "questions/exam-p/p-459.md",
+  "page": "Sampling Distribution"
+ },
+ {
+  "row": 27,
+  "question": "p-069",
+  "path": "questions/exam-p/p-069.md",
+  "page": "Variance"
+ },
+ {
+  "row": 28,
+  "question": "p-110",
+  "path": "questions/exam-p/p-110.md",
+  "page": "Joint Probability Function"
+ },
+ {
+  "row": 29,
+  "question": "p-076",
+  "path": "questions/exam-p/p-076.md",
+  "page": "Variance"
+ },
+ {
+  "row": 30,
+  "question": "p-247",
+  "path": "questions/exam-p/p-247.md",
+  "page": "Joint Probability Density Function"
+ },
+ {
+  "row": 31,
+  "question": "p-112",
+  "path": "questions/exam-p/p-112.md",
+  "page": "Probability Density Function (PDF)"
+ },
+ {
+  "row": 32,
+  "question": "p-149",
+  "path": "questions/exam-p/p-149.md",
+  "page": "Conditional Probability"
+ },
+ {
+  "row": 33,
+  "question": "p-004",
+  "path": "questions/exam-p/p-004.md",
+  "page": "Mutually Exclusive Events"
+ },
+ {
+  "row": 34,
+  "question": "p-536",
+  "path": "questions/exam-p/p-536.md",
+  "page": "Sample Space"
+ },
+ {
+  "row": 35,
+  "question": "p-311",
+  "path": "questions/exam-p/p-311.md",
+  "page": "Expected Value"
+ },
+ {
+  "row": 36,
+  "question": "p-184",
+  "path": "questions/exam-p/p-184.md",
+  "page": "Inclusion-Exclusion Principle"
+ },
+ {
+  "row": 37,
+  "question": "p-617",
+  "path": "questions/exam-p/p-617.md",
+  "page": "Variance"
+ },
+ {
+  "row": 38,
+  "question": "p-182",
+  "path": "questions/exam-p/p-182.md",
+  "page": "Inclusion-Exclusion Principle"
+ },
+ {
+  "row": 39,
+  "question": "p-637",
+  "path": "questions/exam-p/p-637.md",
+  "page": "Independent Random Variables"
+ },
+ {
+  "row": 40,
+  "question": "p-388",
+  "path": "questions/exam-p/p-388.md",
+  "page": "Frequency Distribution"
+ },
+ {
+  "row": 41,
+  "question": "p-388",
+  "path": "questions/exam-p/p-388.md",
+  "page": "Variance"
+ },
+ {
+  "row": 42,
+  "question": "p-411",
+  "path": "questions/exam-p/p-411.md",
+  "page": "Variance and Standard Deviation"
+ },
+ {
+  "row": 43,
+  "question": "p-116",
+  "path": "questions/exam-p/p-116.md",
+  "page": "Normal Distribution"
+ },
+ {
+  "row": 44,
+  "question": "p-168",
+  "path": "questions/exam-p/p-168.md",
+  "page": "Transformations of Random Variables"
+ },
+ {
+  "row": 45,
+  "question": "p-457",
+  "path": "questions/exam-p/p-457.md",
+  "page": "Binomial Distribution"
+ },
+ {
+  "row": 46,
+  "question": "p-480",
+  "path": "questions/exam-p/p-480.md",
+  "page": "Variance and Standard Deviation"
+ },
+ {
+  "row": 47,
+  "question": "p-032",
+  "path": "questions/exam-p/p-032.md",
+  "page": "Cumulative Distribution Function (CDF)"
+ },
+ {
+  "row": 48,
+  "question": "p-453",
+  "path": "questions/exam-p/p-453.md",
+  "page": "Uniform Continuous Distribution"
+ },
+ {
+  "row": 49,
+  "question": "p-935",
+  "path": "questions/exam-p/p-935.md",
+  "page": "Geometric Distribution"
+ },
+ {
+  "row": 50,
+  "question": "p-679",
+  "path": "questions/exam-p/p-679.md",
+  "page": "Loss Random Variable"
+ }
+]

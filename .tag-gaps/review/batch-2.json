@@ -1,0 +1,302 @@
+[
+ {
+  "row": 51,
+  "question": "p-242",
+  "path": "questions/exam-p/p-242.md",
+  "page": "Independent Events"
+ },
+ {
+  "row": 52,
+  "question": "p-243",
+  "path": "questions/exam-p/p-243.md",
+  "page": "Policy Limit"
+ },
+ {
+  "row": 53,
+  "question": "p-903",
+  "path": "questions/exam-p/p-903.md",
+  "page": "Binomial Distribution"
+ },
+ {
+  "row": 54,
+  "question": "p-418",
+  "path": "questions/exam-p/p-418.md",
+  "page": "Independent Events"
+ },
+ {
+  "row": 55,
+  "question": "p-308",
+  "path": "questions/exam-p/p-308.md",
+  "page": "Variance and Standard Deviation"
+ },
+ {
+  "row": 56,
+  "question": "p-168",
+  "path": "questions/exam-p/p-168.md",
+  "page": "Central Limit Theorem"
+ },
+ {
+  "row": 57,
+  "question": "p-522",
+  "path": "questions/exam-p/p-522.md",
+  "page": "Median"
+ },
+ {
+  "row": 58,
+  "question": "p-423",
+  "path": "questions/exam-p/p-423.md",
+  "page": "Conditional Probability Function"
+ },
+ {
+  "row": 59,
+  "question": "p-219",
+  "path": "questions/exam-p/p-219.md",
+  "page": "Uniform Continuous Distribution"
+ },
+ {
+  "row": 60,
+  "question": "p-192",
+  "path": "questions/exam-p/p-192.md",
+  "page": "Sample Space"
+ },
+ {
+  "row": 61,
+  "question": "p-293",
+  "path": "questions/exam-p/p-293.md",
+  "page": "Moment"
+ },
+ {
+  "row": 62,
+  "question": "p-533",
+  "path": "questions/exam-p/p-533.md",
+  "page": "Combination"
+ },
+ {
+  "row": 63,
+  "question": "p-473",
+  "path": "questions/exam-p/p-473.md",
+  "page": "Mixture Distribution"
+ },
+ {
+  "row": 64,
+  "question": "p-606",
+  "path": "questions/exam-p/p-606.md",
+  "page": "Variance"
+ },
+ {
+  "row": 65,
+  "question": "p-373",
+  "path": "questions/exam-p/p-373.md",
+  "page": "Joint Probability Density Function"
+ },
+ {
+  "row": 66,
+  "question": "p-171",
+  "path": "questions/exam-p/p-171.md",
+  "page": "Covariance"
+ },
+ {
+  "row": 67,
+  "question": "p-an-004",
+  "path": "questions/exam-p/p-an-004.md",
+  "page": "Policy Limit"
+ },
+ {
+  "row": 68,
+  "question": "p-064",
+  "path": "questions/exam-p/p-064.md",
+  "page": "Probability Density Function (PDF)"
+ },
+ {
+  "row": 69,
+  "question": "p-513",
+  "path": "questions/exam-p/p-513.md",
+  "page": "Variance and Standard Deviation"
+ },
+ {
+  "row": 70,
+  "question": "p-396",
+  "path": "questions/exam-p/p-396.md",
+  "page": "Exponential Distribution"
+ },
+ {
+  "row": 71,
+  "question": "p-563",
+  "path": "questions/exam-p/p-563.md",
+  "page": "Payment Random Variable"
+ },
+ {
+  "row": 72,
+  "question": "p-537",
+  "path": "questions/exam-p/p-537.md",
+  "page": "Binomial Distribution"
+ },
+ {
+  "row": 73,
+  "question": "p-472",
+  "path": "questions/exam-p/p-472.md",
+  "page": "Discrete Univariate Distributions"
+ },
+ {
+  "row": 74,
+  "question": "p-474",
+  "path": "questions/exam-p/p-474.md",
+  "page": "Variance and Standard Deviation"
+ },
+ {
+  "row": 75,
+  "question": "p-174",
+  "path": "questions/exam-p/p-174.md",
+  "page": "Variance"
+ },
+ {
+  "row": 76,
+  "question": "p-526",
+  "path": "questions/exam-p/p-526.md",
+  "page": "Independent Random Variables"
+ },
+ {
+  "row": 77,
+  "question": "p-353",
+  "path": "questions/exam-p/p-353.md",
+  "page": "Conditional Probability Function"
+ },
+ {
+  "row": 78,
+  "question": "p-348",
+  "path": "questions/exam-p/p-348.md",
+  "page": "Uniform Continuous Distribution"
+ },
+ {
+  "row": 79,
+  "question": "p-421",
+  "path": "questions/exam-p/p-421.md",
+  "page": "Median"
+ },
+ {
+  "row": 80,
+  "question": "p-266",
+  "path": "questions/exam-p/p-266.md",
+  "page": "Probability Density Function (PDF)"
+ },
+ {
+  "row": 81,
+  "question": "p-467",
+  "path": "questions/exam-p/p-467.md",
+  "page": "Multivariate Distribution"
+ },
+ {
+  "row": 82,
+  "question": "p-046",
+  "path": "questions/exam-p/p-046.md",
+  "page": "Geometric Distribution"
+ },
+ {
+  "row": 83,
+  "question": "p-207",
+  "path": "questions/exam-p/p-207.md",
+  "page": "Continuous Univariate Distributions"
+ },
+ {
+  "row": 84,
+  "question": "p-048",
+  "path": "questions/exam-p/p-048.md",
+  "page": "Probability Density Function (PDF)"
+ },
+ {
+  "row": 85,
+  "question": "p-307",
+  "path": "questions/exam-p/p-307.md",
+  "page": "Normal Approximation"
+ },
+ {
+  "row": 86,
+  "question": "p-539",
+  "path": "questions/exam-p/p-539.md",
+  "page": "Variance"
+ },
+ {
+  "row": 87,
+  "question": "p-638",
+  "path": "questions/exam-p/p-638.md",
+  "page": "Variance and Standard Deviation"
+ },
+ {
+  "row": 88,
+  "question": "p-549",
+  "path": "questions/exam-p/p-549.md",
+  "page": "Permutation"
+ },
+ {
+  "row": 89,
+  "question": "p-122",
+  "path": "questions/exam-p/p-122.md",
+  "page": "Discrete Univariate Distributions"
+ },
+ {
+  "row": 90,
+  "question": "p-039",
+  "path": "questions/exam-p/p-039.md",
+  "page": "Independent Random Variables"
+ },
+ {
+  "row": 91,
+  "question": "p-158",
+  "path": "questions/exam-p/p-158.md",
+  "page": "Cumulative Distribution Function (CDF)"
+ },
+ {
+  "row": 92,
+  "question": "p-517",
+  "path": "questions/exam-p/p-517.md",
+  "page": "Conditional and Marginal Probability Functions"
+ },
+ {
+  "row": 93,
+  "question": "p-315",
+  "path": "questions/exam-p/p-315.md",
+  "page": "Normal Approximation"
+ },
+ {
+  "row": 94,
+  "question": "p-937",
+  "path": "questions/exam-p/p-937.md",
+  "page": "Marginal Probability Function"
+ },
+ {
+  "row": 95,
+  "question": "p-an-002",
+  "path": "questions/exam-p/p-an-002.md",
+  "page": "Expected Value"
+ },
+ {
+  "row": 96,
+  "question": "p-163",
+  "path": "questions/exam-p/p-163.md",
+  "page": "Limited Expected Value"
+ },
+ {
+  "row": 97,
+  "question": "p-224",
+  "path": "questions/exam-p/p-224.md",
+  "page": "Normal Distribution"
+ },
+ {
+  "row": 98,
+  "question": "p-501",
+  "path": "questions/exam-p/p-501.md",
+  "page": "Combinatorics"
+ },
+ {
+  "row": 99,
+  "question": "p-621",
+  "path": "questions/exam-p/p-621.md",
+  "page": "Cumulative Distribution Function (CDF)"
+ },
+ {
+  "row": 100,
+  "question": "p-529",
+  "path": "questions/exam-p/p-529.md",
+  "page": "Independent Random Variables"
+ }
+]

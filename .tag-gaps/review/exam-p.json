@@ -1,0 +1,2809 @@
+{
+ "exam": "Exam P-1 (SOA)",
+ "bank": "exam-p",
+ "seed": 20261130,
+ "per_band": 50,
+ "question": "Does answering this question require knowing or applying what this concept page teaches, as a step of its own (yes), only in passing (partial), or not at all (no)?",
+ "rows": [
+  {
+   "question": "p-653",
+   "path": "questions/exam-p/p-653.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 1
+  },
+  {
+   "question": "p-215",
+   "path": "questions/exam-p/p-215.md",
+   "page": "Loss Random Variable",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 2
+  },
+  {
+   "question": "p-028",
+   "path": "questions/exam-p/p-028.md",
+   "page": "Cumulative Distribution Function (CDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 3
+  },
+  {
+   "question": "p-635",
+   "path": "questions/exam-p/p-635.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 4
+  },
+  {
+   "question": "p-619",
+   "path": "questions/exam-p/p-619.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 5
+  },
+  {
+   "question": "p-225",
+   "path": "questions/exam-p/p-225.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 6
+  },
+  {
+   "question": "p-504",
+   "path": "questions/exam-p/p-504.md",
+   "page": "Uniform Continuous Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 7
+  },
+  {
+   "question": "p-555",
+   "path": "questions/exam-p/p-555.md",
+   "page": "Percentile",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 8
+  },
+  {
+   "question": "p-410",
+   "path": "questions/exam-p/p-410.md",
+   "page": "Independent Events",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 1
+   },
+   "row": 9
+  },
+  {
+   "question": "p-253",
+   "path": "questions/exam-p/p-253.md",
+   "page": "Covariance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 10
+  },
+  {
+   "question": "p-629",
+   "path": "questions/exam-p/p-629.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 11
+  },
+  {
+   "question": "p-501",
+   "path": "questions/exam-p/p-501.md",
+   "page": "Predictive Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 12
+  },
+  {
+   "question": "p-031",
+   "path": "questions/exam-p/p-031.md",
+   "page": "Combinatorics",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 13
+  },
+  {
+   "question": "p-656",
+   "path": "questions/exam-p/p-656.md",
+   "page": "Multivariate Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 14
+  },
+  {
+   "question": "p-569",
+   "path": "questions/exam-p/p-569.md",
+   "page": "The Law of Total Probability",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 15
+  },
+  {
+   "question": "p-333",
+   "path": "questions/exam-p/p-333.md",
+   "page": "Hypergeometric Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 16
+  },
+  {
+   "question": "p-676",
+   "path": "questions/exam-p/p-676.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 2,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 17
+  },
+  {
+   "question": "p-452",
+   "path": "questions/exam-p/p-452.md",
+   "page": "Linear Combinations of Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 18
+  },
+  {
+   "question": "p-402",
+   "path": "questions/exam-p/p-402.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 19
+  },
+  {
+   "question": "p-231",
+   "path": "questions/exam-p/p-231.md",
+   "page": "Normal Approximation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 20
+  },
+  {
+   "question": "p-962",
+   "path": "questions/exam-p/p-962.md",
+   "page": "Policy Limit",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 0
+   },
+   "row": 21
+  },
+  {
+   "question": "p-449",
+   "path": "questions/exam-p/p-449.md",
+   "page": "Joint Cumulative Distribution Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 3,
+    "uncovered": 3
+   },
+   "row": 22
+  },
+  {
+   "question": "p-130",
+   "path": "questions/exam-p/p-130.md",
+   "page": "Probability Addition Rule",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 1
+   },
+   "row": 23
+  },
+  {
+   "question": "p-928",
+   "path": "questions/exam-p/p-928.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 24
+  },
+  {
+   "question": "p-632",
+   "path": "questions/exam-p/p-632.md",
+   "page": "Policy Limit",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 25
+  },
+  {
+   "question": "p-459",
+   "path": "questions/exam-p/p-459.md",
+   "page": "Sampling Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 26
+  },
+  {
+   "question": "p-069",
+   "path": "questions/exam-p/p-069.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 27
+  },
+  {
+   "question": "p-110",
+   "path": "questions/exam-p/p-110.md",
+   "page": "Joint Probability Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 28
+  },
+  {
+   "question": "p-076",
+   "path": "questions/exam-p/p-076.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 29
+  },
+  {
+   "question": "p-247",
+   "path": "questions/exam-p/p-247.md",
+   "page": "Joint Probability Density Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 30
+  },
+  {
+   "question": "p-112",
+   "path": "questions/exam-p/p-112.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 31
+  },
+  {
+   "question": "p-149",
+   "path": "questions/exam-p/p-149.md",
+   "page": "Conditional Probability",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 2
+   },
+   "row": 32
+  },
+  {
+   "question": "p-004",
+   "path": "questions/exam-p/p-004.md",
+   "page": "Mutually Exclusive Events",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 33
+  },
+  {
+   "question": "p-536",
+   "path": "questions/exam-p/p-536.md",
+   "page": "Sample Space",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 34
+  },
+  {
+   "question": "p-311",
+   "path": "questions/exam-p/p-311.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 35
+  },
+  {
+   "question": "p-184",
+   "path": "questions/exam-p/p-184.md",
+   "page": "Inclusion-Exclusion Principle",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 36
+  },
+  {
+   "question": "p-617",
+   "path": "questions/exam-p/p-617.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 37
+  },
+  {
+   "question": "p-182",
+   "path": "questions/exam-p/p-182.md",
+   "page": "Inclusion-Exclusion Principle",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 38
+  },
+  {
+   "question": "p-637",
+   "path": "questions/exam-p/p-637.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 1,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 39
+  },
+  {
+   "question": "p-388",
+   "path": "questions/exam-p/p-388.md",
+   "page": "Frequency Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 40
+  },
+  {
+   "question": "p-388",
+   "path": "questions/exam-p/p-388.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 2,
+    "quoted": 0,
+    "uncovered": 2
+   },
+   "row": 41
+  },
+  {
+   "question": "p-411",
+   "path": "questions/exam-p/p-411.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 42
+  },
+  {
+   "question": "p-116",
+   "path": "questions/exam-p/p-116.md",
+   "page": "Normal Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 3,
+    "uncovered": 1
+   },
+   "row": 43
+  },
+  {
+   "question": "p-168",
+   "path": "questions/exam-p/p-168.md",
+   "page": "Transformations of Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 2,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 44
+  },
+  {
+   "question": "p-457",
+   "path": "questions/exam-p/p-457.md",
+   "page": "Binomial Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 45
+  },
+  {
+   "question": "p-480",
+   "path": "questions/exam-p/p-480.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 46
+  },
+  {
+   "question": "p-032",
+   "path": "questions/exam-p/p-032.md",
+   "page": "Cumulative Distribution Function (CDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 47
+  },
+  {
+   "question": "p-453",
+   "path": "questions/exam-p/p-453.md",
+   "page": "Uniform Continuous Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 48
+  },
+  {
+   "question": "p-935",
+   "path": "questions/exam-p/p-935.md",
+   "page": "Geometric Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 49
+  },
+  {
+   "question": "p-679",
+   "path": "questions/exam-p/p-679.md",
+   "page": "Loss Random Variable",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 50
+  },
+  {
+   "question": "p-242",
+   "path": "questions/exam-p/p-242.md",
+   "page": "Independent Events",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 51
+  },
+  {
+   "question": "p-243",
+   "path": "questions/exam-p/p-243.md",
+   "page": "Policy Limit",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 52
+  },
+  {
+   "question": "p-903",
+   "path": "questions/exam-p/p-903.md",
+   "page": "Binomial Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 53
+  },
+  {
+   "question": "p-418",
+   "path": "questions/exam-p/p-418.md",
+   "page": "Independent Events",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 54
+  },
+  {
+   "question": "p-308",
+   "path": "questions/exam-p/p-308.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 55
+  },
+  {
+   "question": "p-168",
+   "path": "questions/exam-p/p-168.md",
+   "page": "Central Limit Theorem",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 56
+  },
+  {
+   "question": "p-522",
+   "path": "questions/exam-p/p-522.md",
+   "page": "Median",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 1
+   },
+   "row": 57
+  },
+  {
+   "question": "p-423",
+   "path": "questions/exam-p/p-423.md",
+   "page": "Conditional Probability Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 58
+  },
+  {
+   "question": "p-219",
+   "path": "questions/exam-p/p-219.md",
+   "page": "Uniform Continuous Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 59
+  },
+  {
+   "question": "p-192",
+   "path": "questions/exam-p/p-192.md",
+   "page": "Sample Space",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 60
+  },
+  {
+   "question": "p-293",
+   "path": "questions/exam-p/p-293.md",
+   "page": "Moment",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 61
+  },
+  {
+   "question": "p-533",
+   "path": "questions/exam-p/p-533.md",
+   "page": "Combination",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 62
+  },
+  {
+   "question": "p-473",
+   "path": "questions/exam-p/p-473.md",
+   "page": "Mixture Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 0,
+    "quoted": 3,
+    "uncovered": 2
+   },
+   "row": 63
+  },
+  {
+   "question": "p-606",
+   "path": "questions/exam-p/p-606.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 64
+  },
+  {
+   "question": "p-373",
+   "path": "questions/exam-p/p-373.md",
+   "page": "Joint Probability Density Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 65
+  },
+  {
+   "question": "p-171",
+   "path": "questions/exam-p/p-171.md",
+   "page": "Covariance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 66
+  },
+  {
+   "question": "p-an-004",
+   "path": "questions/exam-p/p-an-004.md",
+   "page": "Policy Limit",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 67
+  },
+  {
+   "question": "p-064",
+   "path": "questions/exam-p/p-064.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 68
+  },
+  {
+   "question": "p-513",
+   "path": "questions/exam-p/p-513.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 69
+  },
+  {
+   "question": "p-396",
+   "path": "questions/exam-p/p-396.md",
+   "page": "Exponential Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 70
+  },
+  {
+   "question": "p-563",
+   "path": "questions/exam-p/p-563.md",
+   "page": "Payment Random Variable",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 71
+  },
+  {
+   "question": "p-537",
+   "path": "questions/exam-p/p-537.md",
+   "page": "Binomial Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 72
+  },
+  {
+   "question": "p-472",
+   "path": "questions/exam-p/p-472.md",
+   "page": "Discrete Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 73
+  },
+  {
+   "question": "p-474",
+   "path": "questions/exam-p/p-474.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 74
+  },
+  {
+   "question": "p-174",
+   "path": "questions/exam-p/p-174.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 75
+  },
+  {
+   "question": "p-526",
+   "path": "questions/exam-p/p-526.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 76
+  },
+  {
+   "question": "p-353",
+   "path": "questions/exam-p/p-353.md",
+   "page": "Conditional Probability Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 77
+  },
+  {
+   "question": "p-348",
+   "path": "questions/exam-p/p-348.md",
+   "page": "Uniform Continuous Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 78
+  },
+  {
+   "question": "p-421",
+   "path": "questions/exam-p/p-421.md",
+   "page": "Median",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 0
+   },
+   "row": 79
+  },
+  {
+   "question": "p-266",
+   "path": "questions/exam-p/p-266.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 80
+  },
+  {
+   "question": "p-467",
+   "path": "questions/exam-p/p-467.md",
+   "page": "Multivariate Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 81
+  },
+  {
+   "question": "p-046",
+   "path": "questions/exam-p/p-046.md",
+   "page": "Geometric Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 82
+  },
+  {
+   "question": "p-207",
+   "path": "questions/exam-p/p-207.md",
+   "page": "Continuous Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 83
+  },
+  {
+   "question": "p-048",
+   "path": "questions/exam-p/p-048.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 84
+  },
+  {
+   "question": "p-307",
+   "path": "questions/exam-p/p-307.md",
+   "page": "Normal Approximation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 85
+  },
+  {
+   "question": "p-539",
+   "path": "questions/exam-p/p-539.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 86
+  },
+  {
+   "question": "p-638",
+   "path": "questions/exam-p/p-638.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 87
+  },
+  {
+   "question": "p-549",
+   "path": "questions/exam-p/p-549.md",
+   "page": "Permutation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 1,
+    "quoted": 0,
+    "uncovered": 2
+   },
+   "row": 88
+  },
+  {
+   "question": "p-122",
+   "path": "questions/exam-p/p-122.md",
+   "page": "Discrete Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 89
+  },
+  {
+   "question": "p-039",
+   "path": "questions/exam-p/p-039.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 90
+  },
+  {
+   "question": "p-158",
+   "path": "questions/exam-p/p-158.md",
+   "page": "Cumulative Distribution Function (CDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 91
+  },
+  {
+   "question": "p-517",
+   "path": "questions/exam-p/p-517.md",
+   "page": "Conditional and Marginal Probability Functions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 92
+  },
+  {
+   "question": "p-315",
+   "path": "questions/exam-p/p-315.md",
+   "page": "Normal Approximation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 93
+  },
+  {
+   "question": "p-937",
+   "path": "questions/exam-p/p-937.md",
+   "page": "Marginal Probability Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 94
+  },
+  {
+   "question": "p-an-002",
+   "path": "questions/exam-p/p-an-002.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 95
+  },
+  {
+   "question": "p-163",
+   "path": "questions/exam-p/p-163.md",
+   "page": "Limited Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 96
+  },
+  {
+   "question": "p-224",
+   "path": "questions/exam-p/p-224.md",
+   "page": "Normal Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 97
+  },
+  {
+   "question": "p-501",
+   "path": "questions/exam-p/p-501.md",
+   "page": "Combinatorics",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 98
+  },
+  {
+   "question": "p-621",
+   "path": "questions/exam-p/p-621.md",
+   "page": "Cumulative Distribution Function (CDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 99
+  },
+  {
+   "question": "p-529",
+   "path": "questions/exam-p/p-529.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 100
+  },
+  {
+   "question": "p-357",
+   "path": "questions/exam-p/p-357.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 101
+  },
+  {
+   "question": "p-052",
+   "path": "questions/exam-p/p-052.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 102
+  },
+  {
+   "question": "p-628",
+   "path": "questions/exam-p/p-628.md",
+   "page": "Continuous Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 103
+  },
+  {
+   "question": "p-667",
+   "path": "questions/exam-p/p-667.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 104
+  },
+  {
+   "question": "p-259",
+   "path": "questions/exam-p/p-259.md",
+   "page": "The Law of Total Probability",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 105
+  },
+  {
+   "question": "p-337",
+   "path": "questions/exam-p/p-337.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 106
+  },
+  {
+   "question": "p-933",
+   "path": "questions/exam-p/p-933.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 107
+  },
+  {
+   "question": "p-452",
+   "path": "questions/exam-p/p-452.md",
+   "page": "Probabilities for Linear Combinations",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 1
+   },
+   "row": 108
+  },
+  {
+   "question": "p-410",
+   "path": "questions/exam-p/p-410.md",
+   "page": "Conditional Probability",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 109
+  },
+  {
+   "question": "p-023",
+   "path": "questions/exam-p/p-023.md",
+   "page": "Discrete Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 110
+  },
+  {
+   "question": "p-186",
+   "path": "questions/exam-p/p-186.md",
+   "page": "Conditional Probability Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 111
+  },
+  {
+   "question": "p-034",
+   "path": "questions/exam-p/p-034.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 112
+  },
+  {
+   "question": "p-327",
+   "path": "questions/exam-p/p-327.md",
+   "page": "Central Limit Theorem",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 113
+  },
+  {
+   "question": "p-913",
+   "path": "questions/exam-p/p-913.md",
+   "page": "Cumulative Distribution Function (CDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 114
+  },
+  {
+   "question": "p-198",
+   "path": "questions/exam-p/p-198.md",
+   "page": "Conditional Probability Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 115
+  },
+  {
+   "question": "p-257",
+   "path": "questions/exam-p/p-257.md",
+   "page": "Uniform Continuous Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 116
+  },
+  {
+   "question": "p-588",
+   "path": "questions/exam-p/p-588.md",
+   "page": "Linear Combinations of Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 117
+  },
+  {
+   "question": "p-916",
+   "path": "questions/exam-p/p-916.md",
+   "page": "Linear Combinations of Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 118
+  },
+  {
+   "question": "p-658",
+   "path": "questions/exam-p/p-658.md",
+   "page": "Inclusion-Exclusion Principle",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 119
+  },
+  {
+   "question": "p-633",
+   "path": "questions/exam-p/p-633.md",
+   "page": "Binomial Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 120
+  },
+  {
+   "question": "p-144",
+   "path": "questions/exam-p/p-144.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 121
+  },
+  {
+   "question": "p-252",
+   "path": "questions/exam-p/p-252.md",
+   "page": "Linear Combinations of Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 122
+  },
+  {
+   "question": "p-163",
+   "path": "questions/exam-p/p-163.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 123
+  },
+  {
+   "question": "p-195",
+   "path": "questions/exam-p/p-195.md",
+   "page": "Event",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 124
+  },
+  {
+   "question": "p-662",
+   "path": "questions/exam-p/p-662.md",
+   "page": "Discrete Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 125
+  },
+  {
+   "question": "p-075",
+   "path": "questions/exam-p/p-075.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 126
+  },
+  {
+   "question": "p-524",
+   "path": "questions/exam-p/p-524.md",
+   "page": "Inclusion-Exclusion Principle",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 127
+  },
+  {
+   "question": "p-208",
+   "path": "questions/exam-p/p-208.md",
+   "page": "Benefit Limit",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 128
+  },
+  {
+   "question": "p-285",
+   "path": "questions/exam-p/p-285.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 129
+  },
+  {
+   "question": "p-559",
+   "path": "questions/exam-p/p-559.md",
+   "page": "Percentile",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 130
+  },
+  {
+   "question": "p-128",
+   "path": "questions/exam-p/p-128.md",
+   "page": "Conditional Probability",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 131
+  },
+  {
+   "question": "p-674",
+   "path": "questions/exam-p/p-674.md",
+   "page": "Cumulative Distribution Function (CDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 132
+  },
+  {
+   "question": "p-310",
+   "path": "questions/exam-p/p-310.md",
+   "page": "Policy Limit",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 133
+  },
+  {
+   "question": "p-495",
+   "path": "questions/exam-p/p-495.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 2
+   },
+   "row": 134
+  },
+  {
+   "question": "p-920",
+   "path": "questions/exam-p/p-920.md",
+   "page": "Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 135
+  },
+  {
+   "question": "p-585",
+   "path": "questions/exam-p/p-585.md",
+   "page": "Cumulative Distribution Function (CDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 4,
+    "uncovered": 4
+   },
+   "row": 136
+  },
+  {
+   "question": "p-286",
+   "path": "questions/exam-p/p-286.md",
+   "page": "Event",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 1,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 137
+  },
+  {
+   "question": "p-512",
+   "path": "questions/exam-p/p-512.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 138
+  },
+  {
+   "question": "p-933",
+   "path": "questions/exam-p/p-933.md",
+   "page": "Compound Poisson Process",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 0,
+    "quoted": 3,
+    "uncovered": 2
+   },
+   "row": 139
+  },
+  {
+   "question": "p-496",
+   "path": "questions/exam-p/p-496.md",
+   "page": "Continuous Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 140
+  },
+  {
+   "question": "p-170",
+   "path": "questions/exam-p/p-170.md",
+   "page": "Combination",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 141
+  },
+  {
+   "question": "p-553",
+   "path": "questions/exam-p/p-553.md",
+   "page": "Median",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 142
+  },
+  {
+   "question": "p-189",
+   "path": "questions/exam-p/p-189.md",
+   "page": "Combinatorics",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 143
+  },
+  {
+   "question": "p-657",
+   "path": "questions/exam-p/p-657.md",
+   "page": "Mutually Exclusive Events",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 144
+  },
+  {
+   "question": "p-578",
+   "path": "questions/exam-p/p-578.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 145
+  },
+  {
+   "question": "p-521",
+   "path": "questions/exam-p/p-521.md",
+   "page": "Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 146
+  },
+  {
+   "question": "p-471",
+   "path": "questions/exam-p/p-471.md",
+   "page": "Conditional and Marginal Probability Functions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 147
+  },
+  {
+   "question": "p-655",
+   "path": "questions/exam-p/p-655.md",
+   "page": "Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 148
+  },
+  {
+   "question": "p-649",
+   "path": "questions/exam-p/p-649.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 149
+  },
+  {
+   "question": "p-443",
+   "path": "questions/exam-p/p-443.md",
+   "page": "Joint Probability Density Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 150
+  },
+  {
+   "question": "p-122",
+   "path": "questions/exam-p/p-122.md",
+   "page": "Multivariate Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 3,
+    "uncovered": 0
+   },
+   "row": 151
+  },
+  {
+   "question": "p-501",
+   "path": "questions/exam-p/p-501.md",
+   "page": "Conditional Probability",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 152
+  },
+  {
+   "question": "p-588",
+   "path": "questions/exam-p/p-588.md",
+   "page": "Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 153
+  },
+  {
+   "question": "p-224",
+   "path": "questions/exam-p/p-224.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 154
+  },
+  {
+   "question": "p-266",
+   "path": "questions/exam-p/p-266.md",
+   "page": "Independent Events",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 155
+  },
+  {
+   "question": "p-565",
+   "path": "questions/exam-p/p-565.md",
+   "page": "Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 156
+  },
+  {
+   "question": "p-416",
+   "path": "questions/exam-p/p-416.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 157
+  },
+  {
+   "question": "p-384",
+   "path": "questions/exam-p/p-384.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 0
+   },
+   "row": 158
+  },
+  {
+   "question": "p-336",
+   "path": "questions/exam-p/p-336.md",
+   "page": "Loss Random Variable",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 159
+  },
+  {
+   "question": "p-521",
+   "path": "questions/exam-p/p-521.md",
+   "page": "Probabilities for Linear Combinations",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 160
+  },
+  {
+   "question": "p-411",
+   "path": "questions/exam-p/p-411.md",
+   "page": "Conditional and Marginal Probability Functions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 161
+  },
+  {
+   "question": "p-193",
+   "path": "questions/exam-p/p-193.md",
+   "page": "Permutation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 162
+  },
+  {
+   "question": "p-561",
+   "path": "questions/exam-p/p-561.md",
+   "page": "Combination",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 163
+  },
+  {
+   "question": "p-071",
+   "path": "questions/exam-p/p-071.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 164
+  },
+  {
+   "question": "p-176",
+   "path": "questions/exam-p/p-176.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 2,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 165
+  },
+  {
+   "question": "p-058",
+   "path": "questions/exam-p/p-058.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 166
+  },
+  {
+   "question": "p-384",
+   "path": "questions/exam-p/p-384.md",
+   "page": "Joint Probability Density Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 167
+  },
+  {
+   "question": "p-549",
+   "path": "questions/exam-p/p-549.md",
+   "page": "Combinatorics",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 168
+  },
+  {
+   "question": "p-093",
+   "path": "questions/exam-p/p-093.md",
+   "page": "Uniform Continuous Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 169
+  },
+  {
+   "question": "p-425",
+   "path": "questions/exam-p/p-425.md",
+   "page": "Discrete Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 170
+  },
+  {
+   "question": "p-675",
+   "path": "questions/exam-p/p-675.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 171
+  },
+  {
+   "question": "p-902",
+   "path": "questions/exam-p/p-902.md",
+   "page": "Correlation Coefficient",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 172
+  },
+  {
+   "question": "p-406",
+   "path": "questions/exam-p/p-406.md",
+   "page": "Discrete Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 173
+  },
+  {
+   "question": "p-515",
+   "path": "questions/exam-p/p-515.md",
+   "page": "Limited Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 174
+  },
+  {
+   "question": "p-269",
+   "path": "questions/exam-p/p-269.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 175
+  },
+  {
+   "question": "p-255",
+   "path": "questions/exam-p/p-255.md",
+   "page": "Payment",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 1,
+    "quoted": 0,
+    "uncovered": 0
+   },
+   "row": 176
+  },
+  {
+   "question": "p-614",
+   "path": "questions/exam-p/p-614.md",
+   "page": "Probabilities for Linear Combinations",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 0,
+    "quoted": 3,
+    "uncovered": 2
+   },
+   "row": 177
+  },
+  {
+   "question": "p-100",
+   "path": "questions/exam-p/p-100.md",
+   "page": "Mutually Exclusive Events",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 178
+  },
+  {
+   "question": "p-636",
+   "path": "questions/exam-p/p-636.md",
+   "page": "Independent Random Variables",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 179
+  },
+  {
+   "question": "p-056",
+   "path": "questions/exam-p/p-056.md",
+   "page": "Variance and Standard Deviation",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 180
+  },
+  {
+   "question": "p-071",
+   "path": "questions/exam-p/p-071.md",
+   "page": "Normal Distribution",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 181
+  },
+  {
+   "question": "p-222",
+   "path": "questions/exam-p/p-222.md",
+   "page": "Deductible",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 182
+  },
+  {
+   "question": "p-371",
+   "path": "questions/exam-p/p-371.md",
+   "page": "Quadratic Discriminant Analysis",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 183
+  },
+  {
+   "question": "p-429",
+   "path": "questions/exam-p/p-429.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 184
+  },
+  {
+   "question": "p-341",
+   "path": "questions/exam-p/p-341.md",
+   "page": "Probability Density Function (PDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 2,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 185
+  },
+  {
+   "question": "p-463",
+   "path": "questions/exam-p/p-463.md",
+   "page": "Discrete Univariate Distributions",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 186
+  },
+  {
+   "question": "p-376",
+   "path": "questions/exam-p/p-376.md",
+   "page": "Combination",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 187
+  },
+  {
+   "question": "p-293",
+   "path": "questions/exam-p/p-293.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 0,
+    "quoted": 2,
+    "uncovered": 2
+   },
+   "row": 188
+  },
+  {
+   "question": "p-450",
+   "path": "questions/exam-p/p-450.md",
+   "page": "Expected Value",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 189
+  },
+  {
+   "question": "p-298",
+   "path": "questions/exam-p/p-298.md",
+   "page": "Insurance Premium",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 190
+  },
+  {
+   "question": "p-638",
+   "path": "questions/exam-p/p-638.md",
+   "page": "Variance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 191
+  },
+  {
+   "question": "p-325",
+   "path": "questions/exam-p/p-325.md",
+   "page": "Venn Diagram",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 1,
+    "head": 0,
+    "quoted": 0,
+    "uncovered": 1
+   },
+   "row": 192
+  },
+  {
+   "question": "p-242",
+   "path": "questions/exam-p/p-242.md",
+   "page": "Covariance",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 193
+  },
+  {
+   "question": "p-496",
+   "path": "questions/exam-p/p-496.md",
+   "page": "Cumulative Distribution Function (CDF)",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 194
+  },
+  {
+   "question": "p-381",
+   "path": "questions/exam-p/p-381.md",
+   "page": "Conditional Probability Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 195
+  },
+  {
+   "question": "p-191",
+   "path": "questions/exam-p/p-191.md",
+   "page": "Inclusion-Exclusion Principle",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "clear",
+    "named": 1,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 196
+  },
+  {
+   "question": "p-183",
+   "path": "questions/exam-p/p-183.md",
+   "page": "Set Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "unsupported"
+   },
+   "row": 197
+  },
+  {
+   "question": "p-169",
+   "path": "questions/exam-p/p-169.md",
+   "page": "Joint Probability Density Function",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 0
+   },
+   "row": 198
+  },
+  {
+   "question": "p-070",
+   "path": "questions/exam-p/p-070.md",
+   "page": "Insurance Policy",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "weak",
+    "named": 0,
+    "head": 0,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 199
+  },
+  {
+   "question": "p-376",
+   "path": "questions/exam-p/p-376.md",
+   "page": "Mutually Exclusive Events",
+   "verdict": null,
+   "note": "",
+   "_hidden": {
+    "source": "likely",
+    "named": 0,
+    "head": 1,
+    "quoted": 1,
+    "uncovered": 1
+   },
+   "row": 200
+  }
+ ]
+}

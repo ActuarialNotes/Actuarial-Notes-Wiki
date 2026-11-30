@@ -42,6 +42,14 @@ Usage (repo root; standard library only):
   python3 scripts/tag_gaps.py report --exam P            # one exam
   python3 scripts/tag_gaps.py report --all               # every bank with a record
   python3 scripts/tag_gaps.py show --exam P --question p-424
+  python3 scripts/tag_gaps.py sample --exam P --per-band 50 --out .tag-gaps/review/exam-p.json
+  python3 scripts/tag_gaps.py score .tag-gaps/review/exam-p.json
+
+`sample` draws a blind review set (Phase 1): rows from every band and from the unsupported tags,
+shuffled, each only a question and a page, so a reviewer judges "does this question test this
+concept?" without seeing why it was proposed. Each row gets a `verdict` (`yes`, `no`, or `partial`
+for a step the question uses but isn't about) and a `note`. `score` reads the verdicts back against
+the hidden bands and evidence: precision per band and per evidence pattern.
 """
 
 from __future__ import annotations
@@ -359,6 +367,51 @@ def find_exam(key: str) -> dict:
     raise SystemExit(f"no exam with a question bank for {key!r} in scripts/exam_catalog.json")
 
 
+def sample(r: dict, per_band: int, seed: int = 20261130) -> dict:
+    import random
+    rng = random.Random(seed)
+    pools = {b: [c for c in r["candidates"] if c["band"] == b] for b in ("clear", "likely", "weak")}
+    pools["unsupported"] = [u for u in r["unsupported"] if not u["broad"]]
+    rows = []
+    for source, pool in pools.items():
+        for item in rng.sample(pool, min(per_band, len(pool))):
+            hidden = {"source": source}
+            if source != "unsupported":
+                hidden.update({k: item[k] for k in ("named", "head", "quoted", "uncovered")})
+            rows.append({"question": item["question"], "path": item["path"], "page": item["page"],
+                         "verdict": None, "note": "", "_hidden": hidden})
+    rng.shuffle(rows)
+    for i, row in enumerate(rows, 1):
+        row["row"] = i
+    return {"exam": r["exam"], "bank": r["bank"], "seed": seed, "per_band": per_band,
+            "question": "Does answering this question require knowing or applying what this concept page "
+                        "teaches, as a step of its own (yes), only in passing (partial), or not at all (no)?",
+            "rows": rows}
+
+
+def pattern(h: dict) -> str:
+    if h["source"] == "unsupported":
+        return "unsupported"
+    parts = [f"{k}{h[k]}" for k in ("named", "head", "quoted") if h[k]]
+    return "+".join(parts) + (" uncovered" if h.get("uncovered") else "")
+
+
+def score(review: dict) -> dict:
+    by_source: dict[str, Counter] = defaultdict(Counter)
+    by_pattern: dict[str, Counter] = defaultdict(Counter)
+    for row in review["rows"]:
+        v = row.get("verdict")
+        if v not in ("yes", "no", "partial"):
+            continue
+        by_source[row["_hidden"]["source"]][v] += 1
+        by_pattern[pattern(row["_hidden"])][v] += 1
+
+    def table(d):
+        return {k: {**c, "n": sum(c.values()), "precision": round(c["yes"] / max(sum(c.values()), 1), 2)}
+                for k, c in sorted(d.items(), key=lambda kv: -sum(kv[1].values()))}
+    return {"by_source": table(by_source), "by_pattern": table(by_pattern)}
+
+
 def _exams(args) -> list[dict]:
     cat = VL.load_catalog()
     if args.all:
@@ -375,7 +428,24 @@ def main(argv: list[str] | None = None) -> int:
     sp = sub.add_parser("show", help="one question's candidates and unsupported tags")
     sp.add_argument("--exam", required=True)
     sp.add_argument("--question", required=True)
+    sa = sub.add_parser("sample", help="a blind review set for Phase 1")
+    sa.add_argument("--exam", required=True)
+    sa.add_argument("--per-band", type=int, default=50)
+    sa.add_argument("--out", required=True)
+    sc = sub.add_parser("score", help="precision per band from a reviewed sample")
+    sc.add_argument("review")
     args = ap.parse_args(argv)
+
+    if args.cmd == "sample":
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(sample(analyse(find_exam(args.exam)), args.per_band), indent=1,
+                                  ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"wrote {out}")
+        return 0
+    if args.cmd == "score":
+        print(json.dumps(score(json.loads(Path(args.review).read_text(encoding="utf-8"))), indent=1))
+        return 0
 
     if args.cmd == "report":
         exams = _exams(args)

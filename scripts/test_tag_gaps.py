@@ -42,6 +42,31 @@ class Bands(unittest.TestCase):
         self.assertEqual(T.classify(self.cand(("r1", "named"), ("r1", "quoted")), True), "broad")
 
 
+class Review(unittest.TestCase):
+    def test_score_reads_verdicts_against_the_hidden_bands(self):
+        rows = [
+            {"verdict": "yes", "_hidden": {"source": "clear", "named": 1, "head": 0, "quoted": 1, "uncovered": 0}},
+            {"verdict": "no", "_hidden": {"source": "clear", "named": 1, "head": 0, "quoted": 1, "uncovered": 0}},
+            {"verdict": "partial", "_hidden": {"source": "weak", "named": 0, "head": 0, "quoted": 1, "uncovered": 1}},
+            {"verdict": None, "_hidden": {"source": "unsupported"}},
+        ]
+        s = T.score({"rows": rows})
+        self.assertEqual(s["by_source"]["clear"]["precision"], 0.5)
+        self.assertEqual(s["by_source"]["weak"]["partial"], 1)
+        self.assertNotIn("unsupported", s["by_source"])
+        self.assertIn("named1+quoted1", s["by_pattern"])
+        self.assertIn("quoted1 uncovered", s["by_pattern"])
+
+    def test_a_sample_is_shuffled_and_drawn_from_every_band(self):
+        r = {"exam": "X", "bank": "b", "unsupported": [{"question": "u", "path": "p", "page": "U", "broad": False}],
+             "candidates": [{"question": f"q{i}", "path": "p", "page": "P", "band": b, "named": 1, "head": 0,
+                             "quoted": 0, "uncovered": 0} for i, b in enumerate(("clear", "likely", "weak") * 3)]}
+        out = T.sample(r, 2)
+        self.assertEqual(sorted(row["_hidden"]["source"] for row in out["rows"]).count("clear"), 2)
+        self.assertEqual(len(out["rows"]), 7)
+        self.assertEqual([row["row"] for row in out["rows"]], list(range(1, 8)))
+
+
 @unittest.skipUnless(AL.record_path("exam-p").exists(), "no Exam P answerability record")
 class ExamP(unittest.TestCase):
     """The case that found the problem: Exam P's permutation questions, tagged only Combinatorics."""

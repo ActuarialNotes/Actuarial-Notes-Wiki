@@ -453,6 +453,13 @@ export default function Dashboard() {
     session.start()
   }
 
+  // The daily podcast (Pro): today's plan read aloud, the session card's secondary button.
+  const podcast = PODCAST_ENABLED && isPro && activeSyllabus && activeKey && planConcepts.length > 0 ? (
+    <Suspense fallback={null}>
+      <PodcastButton plan={plan} examKey={activeKey} examLabel={activeSyllabus.examLabel} />
+    </Suspense>
+  ) : null
+
   const sessionCard = otherDay && dayView ? (
     <SessionCard
       view={dayView}
@@ -495,6 +502,7 @@ export default function Dashboard() {
       onFixMissed={session.fixMissed}
       expanded={wide}
       reading={todayReading}
+      listen={podcast}
       pace={!isPro && !subscriptionLoading ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
   ) : session.empty ? (
@@ -519,12 +527,6 @@ export default function Dashboard() {
     />
   )
 
-  // The daily podcast (Pro): today's plan read aloud, under the Today card.
-  const podcast = PODCAST_ENABLED && isPro && activeSyllabus && activeKey && planConcepts.length > 0 ? (
-    <Suspense fallback={null}>
-      <PodcastButton plan={plan} examKey={activeKey} examLabel={activeSyllabus.examLabel} className={cn('mt-2.5', dim)} />
-    </Suspense>
-  ) : null
 
   // The exam's class with Ami (docs/classes.md): one per exam, on demand, under the podcast.
   const classRow = CLASSES_ENABLED && !subscriptionLoading && activeSyllabus && activeKey ? (
@@ -571,7 +573,7 @@ export default function Dashboard() {
             // Desktop: the session on the left with its concepts listed, where
             // the reader stands on the right.
             <div className="flex items-start gap-10">
-              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{podcast}{classRow}</div>
+              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{classRow}</div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
                 <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} />
@@ -626,7 +628,7 @@ export default function Dashboard() {
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} className={cn('-mx-0.5 pt-4', dim)} />
-              <div className="pt-4">{sessionCard}{podcast}{classRow}</div>
+              <div className="pt-4">{sessionCard}{classRow}</div>
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}

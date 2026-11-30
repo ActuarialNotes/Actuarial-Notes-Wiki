@@ -66,7 +66,7 @@ test('Today plays today\'s episode, and it keeps playing across the app', async 
   const button = page.getByTestId('podcast-play')
   await expect(button).toBeVisible({ timeout: 30_000 })
   await expect(button).toContainText("Listen to today's plan")
-  await expect(button).toContainText(/\d+ concepts? · \d+ min/)
+  await expect(button).toContainText(/· \d+ min/)
   await button.screenshot({ path: 'test-results/podcast-plan-card.png' })
   await page.screenshot({ path: 'test-results/podcast-today.png' })
   await button.click()

@@ -295,3 +295,12 @@ export const COMMUNITY_OPEN_TO_ALL: boolean = import.meta.env.VITE_COMMUNITY_PRE
  */
 export const GAMES_ENABLED: boolean = import.meta.env.VITE_GAMES_PREVIEW === 'on'
 
+
+// ── Classes, taught by Ami (docs/classes.md) ────────────────────────────────
+//
+// One learning objective taught out loud from the podcast's recordings, with a
+// question after each concept, in a room other candidates are in (chat over
+// Supabase Realtime, nothing stored). Pro only: a class's row on the exam
+// page's objective card, `/class/<exam>/<class>`. Off hides the rows and sends
+// `/class/…` back to the study guide.
+export const CLASSES_ENABLED: boolean = true

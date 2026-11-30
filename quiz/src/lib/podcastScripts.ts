@@ -242,13 +242,71 @@ export function refresherScript(name: string, markdown: string): string | null {
   return joinPieces(refresherPieces(name, markdown))
 }
 
+/** A callout line that is nothing but display math: `$$…$$`. */
+const DISPLAY_MATH = /^\s*\$\$[\s\S]*\$\$\s*$/
+
+/**
+ * The page's first worked example (`> [!example]- <the question> {Example}`),
+ * as a class reads it (docs/classes.md §4.4): the question, then the working
+ * in the callout's own order — a long question's setup, then its answer, a
+ * nested `[!answer]` card read after "The answer." Each bullet and paragraph
+ * is a piece; a line of display math is a formula, read by the formula voice.
+ * Null for a page with no worked example.
+ */
+export function examplePieces(markdown: string): ScriptPiece[] | null {
+  const lines = pageBody(markdown)
+  const header = /^>\s*\[!example\][-+]?\s*(.*?)\s*\{Example\}\s*$/i
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(header)
+    if (!m) continue
+    const question = m[1].trim()
+    const pieces: ScriptPiece[] = []
+    if (question) pieces.push({ role: 'title', markdown: question, text: spokenText(question) })
+    let para: string[] = []
+    const flush = () => {
+      const md = para.join('\n').trim()
+      para = []
+      if (md) pieces.push({ role: 'body', markdown: md, text: spokenText(md) })
+    }
+    for (let j = i + 1; j < lines.length && /^>/.test(lines[j]); j++) {
+      // One level of quoting off; a nested card's own `>` off too.
+      let line = lines[j].replace(/^>\s?/, '')
+      if (/^>\s*\[!answer\]/i.test(line)) {
+        flush()
+        pieces.push({ role: 'label', markdown: 'The answer.', text: 'The answer.' })
+        continue
+      }
+      line = line.replace(/^(>\s?)+/, '')
+      if (DISPLAY_MATH.test(line)) {
+        flush()
+        pieces.push({ role: 'formula', markdown: `> ${line.trim()}`, text: spokenText(`> ${line.trim()}`) })
+        continue
+      }
+      if (line.trim() === '') { flush(); continue }
+      if (/^\s*([-*+]|\d+[.)])\s+/.test(line)) { flush(); para.push(line); flush(); continue }
+      para.push(line)
+    }
+    flush()
+    const spoken = pieces.filter(p => p.text)
+    return spoken.length > 1 || (spoken.length === 1 && spoken[0].role !== 'title') ? spoken : null
+  }
+  return null
+}
+
+export function exampleScript(markdown: string): string | null {
+  return joinPieces(examplePieces(markdown))
+}
+
 export function buildScriptHashes(pages: Array<{ name: string; markdown: string }>): PodcastScriptHashes {
   const out: PodcastScriptHashes = {}
   for (const { name, markdown } of pages) {
     const brief = briefScript(name, markdown)
     const refresher = refresherScript(name, markdown)
-    if (!brief && !refresher) continue
-    out[podcastSlug(name)] = [brief ? scriptHash(brief) : null, refresher ? scriptHash(refresher) : null]
+    const example = exampleScript(markdown)
+    if (!brief && !refresher && !example) continue
+    const row: PodcastScriptHashes[string] = [brief ? scriptHash(brief) : null, refresher ? scriptHash(refresher) : null]
+    if (example) row.push(scriptHash(example))
+    out[podcastSlug(name)] = row
   }
   return out
 }

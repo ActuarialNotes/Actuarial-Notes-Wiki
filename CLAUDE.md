@@ -720,6 +720,26 @@ before touching that area**:
   are not the account's; the lobby pairs on the exam alone, since a rating would have to be
   stored), and only click-markable multiple choice is raced. Read before touching anything
   named `battle*` or `Deck*`.
+- `docs/classes.md` — **Classes, taught by Ami** (Pro, `CLASSES_ENABLED`, roadmap L31): one
+  learning objective of an exam taught out loud, `/class/<exam page>/<class id>[/<part>]`, opened
+  from the objective's card on the exam page (`components/learn/ClassRow.tsx`). Every word is the
+  podcast's recordings: each concept's brief, its **worked example** (a clip kind of its own,
+  `examplePieces` in `lib/podcastScripts.ts`, recorded as `example/<slug>`) and seven fixed
+  sentences (`CLASS_BRIDGES` in `lib/podcast.ts`), joined into one track that **stops for a
+  check** after each concept (a question from the exam's bank, the same one for everyone that
+  day — `pickCheck`). A class is **live**: the room's clock is a function of when its sitting
+  started and nothing else (`livePosition` in `lib/classes.ts`), so everyone in a sitting hears
+  the same moment, and they talk in the room's chat over a Realtime channel with presence
+  (`lib/classRoom.ts`, `lib/classTransport.ts` — the lobby's `supabasePresenceTransport`,
+  generalised — `hooks/useClassRoom.ts`; nothing stored, Mute only). **Ami** is the teacher: the
+  podcast's voice, drawn as a ribbon of ink loops moving with the voice's spectrum (an
+  AnalyserNode on the class's `<audio>`) and pulsing on every word at its recorded time
+  (`lib/ami.ts`, `components/ami/Ami.tsx`). `stores/classStore.ts` is the player (a reader can
+  fall behind the room and come back to live); `lib/audioFocus.ts` stops the podcast when a class
+  starts and the reverse. Answers are banked through `recordReviewAnswers`. Ami doesn't read the
+  chat yet: answering the room in spoken asides needs a model and is the planned next phase (§7).
+  The flow is `e2e/class.spec.ts`. Read before touching anything named `class*`, `ami*` or
+  `CLASS_BRIDGES`.
 - `docs/tutor.md` — **the Tutor**, the plan and the build spec: the learning science it is
   built on (retrieval, spacing, successive relearning, interleaving, calibration, worked
   examples), the walk through the exam (phases from the exam date and the syllabus met), the

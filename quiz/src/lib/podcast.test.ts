@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
+  CLASS_BRIDGES,
   PODCAST_BRIDGES,
   chapterIndexAt,
   clipAudioFile,
@@ -24,6 +25,8 @@ import {
 } from './podcast'
 import {
   briefScript,
+  examplePieces,
+  exampleScript,
   buildScriptHashes,
   firstTrapMarkdown,
   ideaMarkdown,
@@ -134,6 +137,38 @@ describe('the concept scripts', () => {
   })
 })
 
+describe('a worked example, as a class reads it', () => {
+  it('reads the question, then each bullet, a formula by the formula voice', () => {
+    const md = [
+      'A **Thing** is a thing.',
+      '',
+      '> [!example]- What is $2+2$? {Example}',
+      '> - Add the two: $2+2 = 4$.',
+      '> $$x = 4$$',
+      '> - So it is 4.',
+    ].join('\n')
+    const pieces = examplePieces(md)!
+    expect(pieces.map(p => p.role)).toEqual(['title', 'body', 'formula', 'body'])
+    expect(pieces[0].markdown).toBe('What is $2+2$?')
+    expect(exampleScript(md)!.split('\n')).toHaveLength(4)
+  })
+
+  it('reads a long question\'s setup, then its answer card after "The answer."', () => {
+    const md = [
+      '> [!example]- What is the reserve? {Example}',
+      '> Paid losses are 100.',
+      '>',
+      '> > [!answer]-',
+      '> > - The reserve is 50.',
+    ].join('\n')
+    expect(examplePieces(md)!.map(p => p.text)).toEqual(['What is the reserve?', 'Paid losses are 100.', 'The answer.', 'The reserve is 50.'])
+  })
+
+  it('an untagged example is a learning objective, not a worked example', () => {
+    expect(examplePieces('> [!example]- Objective one\n> - a line')).toBeNull()
+  })
+})
+
 describe('the recordings index', () => {
   const clip = (h: string, d: number): PodcastClip => ({ h, d, b: d * 8000, a: '', voice: 'af_heart', model: 'kokoro-82m' })
 
@@ -208,6 +243,10 @@ describe('the recordings index', () => {
     expect(isCurrentClip('brief/unknown', 'b1', scripts)).toBe(false)
     expect(isCurrentClip('bridge/intro', scriptHash(PODCAST_BRIDGES.intro), scripts)).toBe(true)
     expect(isCurrentClip('bridge/intro', 'stale', scripts)).toBe(false)
+    expect(isCurrentClip('bridge/class-welcome', scriptHash(CLASS_BRIDGES['class-welcome']), scripts)).toBe(true)
+    expect(isCurrentClip('example/pure-premium', 'e1', scripts)).toBe(false)
+    const withExample = { 'pure-premium': ['b1', 'r1', 'e1'] as [string, string, string] }
+    expect(isCurrentClip('example/pure-premium', 'e1', withExample)).toBe(true)
   })
 })
 

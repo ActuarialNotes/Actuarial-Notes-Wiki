@@ -57,6 +57,12 @@ Once the voice can be generated per reader (ElevenLabs, below), a personal intro
 
 `node scripts/podcast-segments.mjs script "Bayes Theorem" [--refresher]` prints any clip's script.
 
+**Classes read the same clips.** A class (`docs/classes.md`) plays a concept's brief and
+refresher from this index, and adds two things the recorder makes beside them: each concept's
+worked example (`example/<slug>`, `examplePieces`) and a class's seven fixed sentences
+(`CLASS_BRIDGES`, `bridge/class-…`). `sync --kinds brief,refresher,example` limits a run to those
+kinds; `script "<Concept>" --example` prints an example's script.
+
 ## How it is built
 
 **A clip is shared; only the order is personal.** Bayes' Theorem's brief is the same in every

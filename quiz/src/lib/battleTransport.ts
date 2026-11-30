@@ -17,7 +17,7 @@ import { roomChannel } from './battleRoom'
 import type { BattleMessage } from './battleRoom'
 import type { BattleTransport, ConnectionStatus } from './battleSession'
 import { LOBBY_CHANNEL, type LobbyEntry, type LobbyMessage } from './battleLobby'
-import { presenceOverBroadcast, type LobbyTransport, type RawChannel } from './battleMatchmaking'
+import { presenceOverBroadcast, type LobbyTransport, type PresenceTransport, type RawChannel } from './battleMatchmaking'
 
 const EVENT = 'battle'
 
@@ -133,7 +133,12 @@ export function battleTransport(code: string): BattleTransport {
   return localBuild() ? localTransport(code) : supabaseTransport(code)
 }
 
-function localBuild(): boolean {
+/** A BroadcastChannel by name, for the local build: a class's room uses it too. */
+export function localRawChannel(name: string): RawChannel {
+  return rawLocalChannel(name)
+}
+
+export function localBuild(): boolean {
   return import.meta.env.VITE_BATTLE_TRANSPORT === 'local'
 }
 
@@ -148,21 +153,34 @@ const LOBBY_EVENT = 'lobby'
  * every second or two. The handshake rides the same channel as broadcasts.
  */
 export function supabaseLobbyTransport(presenceKey: string): LobbyTransport {
+  return supabasePresenceTransport<LobbyEntry, LobbyMessage>(LOBBY_CHANNEL, presenceKey, LOBBY_EVENT)
+}
+
+/**
+ * Any channel with presence on Supabase Realtime: the lobby's, and a class's
+ * room (lib/classTransport.ts). Messages ride the channel as broadcasts under
+ * `event`; nothing is stored.
+ */
+export function supabasePresenceTransport<E extends { id: string }, M>(
+  name: string,
+  presenceKey: string,
+  event: string,
+): PresenceTransport<E, M> {
   let channel: RealtimeChannel | null = null
   let open = false
-  let wanted: LobbyEntry | null = null
+  let wanted: E | null = null
   let cancel: (() => void) | null = null
   return {
     connect({ presence, message, status }) {
       status('connecting')
       const params = { config: { broadcast: { self: false, ack: false }, presence: { key: presenceKey } } }
-      cancel = openChannel(LOBBY_CHANNEL, params, ch => {
+      cancel = openChannel(name, params, ch => {
         channel = ch
         ch
           .on('presence', { event: 'sync' }, () => {
             if (channel === ch) presence(Object.values(ch.presenceState()).flat())
           })
-          .on('broadcast', { event: LOBBY_EVENT }, ({ payload }) => { if (channel === ch) message(payload) })
+          .on('broadcast', { event }, ({ payload }) => { if (channel === ch) message(payload) })
           .subscribe(state => {
             if (channel !== ch) return
             open = state === 'SUBSCRIBED'
@@ -179,13 +197,13 @@ export function supabaseLobbyTransport(presenceKey: string): LobbyTransport {
       wanted = null
       if (channel && open) void channel.untrack().catch(() => {})
     },
-    send(payload: LobbyMessage) {
+    send(payload: M) {
       if (!channel || !open) return
-      void channel.send({ type: 'broadcast', event: LOBBY_EVENT, payload }).catch(() => {})
+      void channel.send({ type: 'broadcast', event, payload }).catch(() => {})
     },
     close() {
       cancel?.()
-      if (channel) leaveChannel(LOBBY_CHANNEL, channel)
+      if (channel) leaveChannel(name, channel)
       channel = null
       open = false
     },

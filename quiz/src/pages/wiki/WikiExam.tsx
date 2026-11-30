@@ -31,6 +31,8 @@ import { ExamSittingInfoButton } from '@/components/wiki/ExamSittingInfoButton'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { FloatingSearchBack } from '@/components/FloatingSearchBar'
 import { ObjectiveCard, type PillState } from '@/components/learn/ObjectiveCard'
+import { ClassRow } from '@/components/learn/ClassRow'
+import { classesForExam } from '@/lib/classes'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { SyllabusBar } from '@/components/today/TodayTiles'
 import { useExamProgress } from '@/contexts/examProgress'
@@ -39,7 +41,7 @@ import { daysBetween, todayISO } from '@/lib/studyPlan'
 import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic, todaysPlanConcepts } from '@/lib/examMenu'
 import { examFootNotes, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
 import { examStatus } from '@/lib/examStatus'
-import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
+import { CLASSES_ENABLED, FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
 import { objectivePracticeUrl } from '@/lib/practiceLaunch'
 import { formatExamLength, formatExamUnits } from '@/lib/quizBankInfo'
@@ -281,6 +283,12 @@ function WikiExamPage() {
   // The bank, for the open objective's Practice button: fetched once an
   // objective is opened, never for a reader who only looks.
   const questions = useQuestionBank(openObjective !== null && !!bankLabel)
+  // Each objective's class with Ami (docs/classes.md), by the objective's index.
+  const lessons = useMemo(() => {
+    if (!CLASSES_ENABLED || !page) return new Map<number, ReturnType<typeof classesForExam>[number]>()
+    return new Map(classesForExam(page.objectives).map(c => [c.objective, c]))
+  }, [page])
+
   const practice = useMemo(() => {
     if (!openObjective || !bankLabel) return null
     const concepts = openObjective.concepts.map(p => p.name)
@@ -575,6 +583,7 @@ function WikiExamPage() {
                   pillState={pillState}
                   from={wikiExamId}
                   onOpenPill={onOpenPill}
+                  lesson={openIndex === i && lessons.get(i) ? <ClassRow examFileName={examFileName} cls={lessons.get(i)!} pro={isPro} /> : null}
                   practice={openIndex === i ? practice : null}
                 />
               </div>

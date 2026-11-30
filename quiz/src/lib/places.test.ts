@@ -105,6 +105,12 @@ describe('isSessionRoute', () => {
     expect(isSessionRoute('/')).toBe(false)
     expect(isSessionRoute('/quizzes')).toBe(false)
   })
+
+  it('is a class, taught by Ami', () => {
+    expect(isSessionRoute('/class/Exam+5+(CAS)/ratemaking')).toBe(true)
+    expect(showsPlaceBar('/class/Exam+5+(CAS)/ratemaking')).toBe(false)
+    expect(drawsOwnTopRow('/class/Exam+5+(CAS)/ratemaking')).toBe(true)
+  })
 })
 
 describe('learnTarget', () => {

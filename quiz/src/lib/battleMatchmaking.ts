@@ -47,7 +47,7 @@ import { systemClock, type Clock, type ConnectionStatus } from './battleSession'
  * The lobby channel: a broadcast channel with presence — every device sees
  * the entries everyone else is tracking, and the messages they send.
  */
-export interface LobbyTransport {
+export interface PresenceTransport<E extends { id: string }, M> {
   connect(handlers: {
     /** Everyone currently tracked on the channel, this device included — raw, to be validated. */
     presence: (entries: unknown[]) => void
@@ -55,12 +55,15 @@ export interface LobbyTransport {
     status: (status: ConnectionStatus) => void
   }): void
   /** Show (or update) this device's entry. */
-  track(entry: LobbyEntry): void
+  track(entry: E): void
   /** Take it down. */
   untrack(): void
-  send(message: LobbyMessage): void
+  send(message: M): void
   close(): void
 }
+
+/** The lobby's channel. A class's room is the same kind of channel (lib/classTransport.ts). */
+export type LobbyTransport = PresenceTransport<LobbyEntry, LobbyMessage>
 
 /** A plain broadcast channel, which is all the local transport and the tests have. */
 export interface RawChannel {
@@ -81,11 +84,14 @@ export const PRESENCE_EXPIRY_MS = 5000
  * answered at once. Supabase Realtime has presence built in
  * (lib/battleTransport.ts); this is for BroadcastChannel and the tests.
  */
-export function presenceOverBroadcast(raw: RawChannel, clock: Clock = systemClock): LobbyTransport {
+export function presenceOverBroadcast<E extends { id: string } = LobbyEntry, M = LobbyMessage>(
+  raw: RawChannel,
+  clock: Clock = systemClock,
+): PresenceTransport<E, M> {
   const peers = new Map<string, { entry: unknown; seen: number }>()
-  let mine: LobbyEntry | null = null
+  let mine: E | null = null
   let timer: unknown = null
-  let handlers: Parameters<LobbyTransport['connect']>[0] | null = null
+  let handlers: Parameters<PresenceTransport<E, M>['connect']>[0] | null = null
   let closed = false
 
   const publish = () => {

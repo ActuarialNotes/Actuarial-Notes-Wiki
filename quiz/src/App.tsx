@@ -90,6 +90,9 @@ const { Component: WorkflowBuilder, preload: loadWorkflowBuilder } = lazyRoute((
 // how they connect. Lazy: its graph, its physics and the wiki bundle it reads
 // the graph from are for the readers who open it.
 const { Component: Craft, preload: loadCraft } = lazyRoute(() => import('@/pages/Craft'))
+// A class, taught by Ami (docs/classes.md) — opened from an objective on an
+// exam page, Pro only, and a session screen of its own: lazy.
+const { Component: ClassPage, preload: loadClass } = lazyRoute(() => import('@/pages/Class'))
 // Settings, Search, the Gem Shop and the Upgrade page — opened on purpose,
 // never the first screen, so they wait for the click (first-paint budget, E3).
 const { Component: GemShop, preload: loadGemShop } = lazyRoute(() => import('@/pages/GemShop'))
@@ -129,6 +132,7 @@ function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/project' || route.startsWith('/project/')) return loadProject()
   if (route === '/battle') return loadBattle()
   if (route === '/craft' || route.startsWith('/craft/')) return loadCraft()
+  if (route.startsWith('/class/')) return loadClass()
   if (route === '/store') return loadStore()
   if (route === '/store/gems') return loadGemShop()
   if (route === '/upgrade') return loadUpgrade()
@@ -375,6 +379,16 @@ function CraftRoute() {
   )
 }
 
+function ClassRoute() {
+  return (
+    <ErrorBoundary>
+      <Suspense fallback={<WikiFallback />}>
+        <ClassPage />
+      </Suspense>
+    </ErrorBoundary>
+  )
+}
+
 function StoreRoute() {
   return (
     <ErrorBoundary>
@@ -477,6 +491,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* Concept Craft: the board, and a link adding one topic's pack to it. */}
                 <Route path="/craft" element={<CraftRoute />} />
                 <Route path="/craft/:topicId" element={<CraftRoute />} />
+                <Route path="/class/:exam/:classId" element={<ClassRoute />} />
+                <Route path="/class/:exam/:classId/:part" element={<ClassRoute />} />
                 <Route path="/review" element={<Review />} />
                 <Route path="/dashboard" element={<ErrorBoundary><Dashboard /></ErrorBoundary>} />
                 {/* Analytics was a screen of its own; it is an overlay on Today now. */}

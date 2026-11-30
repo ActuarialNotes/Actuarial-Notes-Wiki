@@ -21,7 +21,9 @@ type Page = { name: string; markdown: string | null; failed: boolean }
  * in view, and moving on to the next concept with the episode. A paragraph
  * tapped plays from there. Where each word falls is read off the timings the
  * recorder wrote beside the clip, or estimated from the clip's length for a
- * clip without them (lib/podcastReadAlong.ts).
+ * clip without them (lib/podcastReadAlong.ts). It is drawn as a class's board
+ * (pages/Class.tsx): the same large type, formula boxes, and the spoken word
+ * inverted in ink (`.class-board` in index.css).
  */
 export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
   const time = usePodcast(s => s.time)
@@ -152,22 +154,23 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
 
       <div
         ref={textRef}
-        className="prose max-w-none pb-6 pt-2 dark:prose-invert prose-p:my-4 prose-p:leading-relaxed [&_[data-tok]]:scroll-mb-24 [&_[data-tok]]:scroll-mt-40"
+        className="class-board prose max-w-none pb-6 pt-2 text-[19px] dark:prose-invert prose-p:my-3 prose-p:leading-relaxed [&_[data-tok]]:scroll-mb-24 [&_[data-tok]]:scroll-mt-40"
         aria-live="off"
       >
         {loading && (
           <div className="flex justify-center py-12 text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading" /></div>
         )}
-        {failed && <p className="text-muted-foreground">This page didn't load. The episode plays on.</p>}
-        {!loading && !failed && !words && <p className="text-muted-foreground">There are no words to show for this part.</p>}
+        {failed && <p>This page didn't load. The episode plays on.</p>}
+        {!loading && !failed && !words && <p>There are no words to show for this part.</p>}
         {words?.blocks.map((block, i) => (
           <div
             key={i}
             onClick={() => playFrom(block)}
             className={cn(
-              'cursor-pointer rounded-lg',
-              block.role === 'title' && 'text-2xl font-bold [&_p]:my-2',
-              block.role === 'label' && 'mt-6 text-sm font-semibold uppercase tracking-wide text-muted-foreground [&_p]:mb-1',
+              'cursor-pointer',
+              block.role === 'title' && 'text-[28px] font-bold leading-tight [&_p]:my-2',
+              block.role === 'label' && 'mt-5 text-sm font-semibold [&_p]:mb-1',
+              block.role === 'formula' && 'my-3 rounded-[18px] border border-border px-4 py-1',
             )}
           >
             <Block block={block} activeIndex={active} mathHtml={mathHtml} />

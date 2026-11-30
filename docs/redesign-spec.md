@@ -1072,7 +1072,7 @@ path is in, where the bar is drawn, which pages draw their own top row, where Le
   Guides (`learnTarget`). Study Guides keeps its name: it is the page that lists the reader's
   exams, Resources and the credentials.
 - **What lost its row:** Flashcards (a row of Practice), Projects, Tools, Workflows and Data
-  Sources (Apply's cards, and the row at the foot of Tools), the Store (a row of You) and
+  Sources (Apply's cards), the Store (a row of You) and
   Community (a row of You for the accounts that have it). The flag that hid the Tools, Data
   Sources and Store rows (`TOOLS_STORE_NAV_ENABLED`) went with them. The Research tab, off
   behind its flag, would be a row of Study Guides. The counts the rows carried (today's

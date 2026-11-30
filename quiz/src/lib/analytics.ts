@@ -142,6 +142,14 @@ export interface AnalyticsEventMap {
   /** A reader voted on what a class does next (once per vote; a changed vote isn't counted again). */
   class_vote: { exam: string; round: number; finish: boolean }
 
+  // ── Workflows, In Development (roadmap A15) ───────────────────────────────
+  /** Apply's Workflows card drawn for a reader who can't use Workflows yet (once a page load). */
+  workflows_card_seen: Record<string, never>
+  /** The In Development page at /workflows opened. */
+  workflows_page_opened: Record<string, never>
+  /** An address put on the list for updates; never the address itself. */
+  workflow_updates_signup: { signed_in: boolean }
+
   // ── Reliability (from lib/errorMonitoring.ts) ─────────────────────────────
   exception: { description: string; fatal: boolean }
 
@@ -650,6 +658,18 @@ export function trackMistakeReviewed(params: AnalyticsEventMap['mistake_reviewed
 }
 
 /** The Tutor's events (docs/tutor.md §12). */
+export function trackWorkflowsCardSeen() {
+  track('workflows_card_seen')
+}
+
+export function trackWorkflowsPageOpened() {
+  track('workflows_page_opened')
+}
+
+export function trackWorkflowUpdatesSignup(params: AnalyticsEventMap['workflow_updates_signup']) {
+  track('workflow_updates_signup', params)
+}
+
 export function trackTutorOffer(params: AnalyticsEventMap['tutor_offer']) {
   track('tutor_offer', params)
 }

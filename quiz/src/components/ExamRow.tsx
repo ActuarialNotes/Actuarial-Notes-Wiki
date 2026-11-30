@@ -64,6 +64,19 @@ export function ExamRow({
 }
 
 /**
+ * The dashed *In Development* tag: what isn't ready yet, an exam's material or
+ * Workflows on Apply (roadmap A15).
+ */
+export function DevelopmentTag({ label = 'In Development' }: { label?: string }) {
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border-[1.5px] border-dashed border-foreground px-[7px] py-px text-[13px] font-bold" data-testid="development-tag">
+      <Hammer className="h-3 w-3" aria-hidden />
+      {label}
+    </span>
+  )
+}
+
+/**
  * The material's status, as a tag beside the exam's name: an outlined word, as
  * the exam switcher draws it, and dashed for In Development, the "nothing here
  * yet" material. A finished exam (P, FM) carries none.
@@ -72,10 +85,7 @@ function ExamStatusTag({ status }: { status: ExamStatus }) {
   const label = EXAM_STATUS_LABEL[status]
   if (!label) return null
   return status === 'development' ? (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border-[1.5px] border-dashed border-foreground px-[7px] py-px text-[13px] font-bold">
-      <Hammer className="h-3 w-3" aria-hidden />
-      {label}
-    </span>
+    <DevelopmentTag label={label} />
   ) : (
     <span className="inline-flex shrink-0 items-center rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-[13px] font-bold">
       {label}

@@ -418,3 +418,15 @@ describe('a source in a workflow', () => {
     expect(parseWorkflow(JSON.parse(JSON.stringify(wf)))).toEqual(wf)
   })
 })
+
+describe('templatePreview', () => {
+  it('lists a template in run order, each step with what feeds it', async () => {
+    const { templatePreview } = await import('./workflow')
+    const steps = templatePreview(TEMPLATES[0])
+    expect(steps.map(s => s.name)).toEqual([
+      'Chain Ladder Method', 'Age-to-Age Factors', 'Development to Ultimate', 'Chain Ladder', 'Bornhuetter-Ferguson',
+    ])
+    expect(steps[0]).toEqual({ name: 'Chain Ladder Method', kind: 'Concept', uses: [] })
+    expect(steps[4]).toMatchObject({ kind: 'Calculation', uses: ['Development to Ultimate'] })
+  })
+})

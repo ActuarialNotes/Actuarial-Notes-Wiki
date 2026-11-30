@@ -1,8 +1,10 @@
 /**
- * **Apply's home** (`/apply`, docs/redesign-spec.md §7c.1): what its three
- * cards say. Projects, Tools and Workflows, in that order (R19), each a card
- * tapped into, each with one count in its heading and what the reader last
- * touched under it.
+ * **Apply's home** (`/apply`, docs/redesign-spec.md §7c.1): what its cards
+ * say. Projects, Workflows, Tools and Data Sources, in that order (roadmap
+ * X12, A15), each a card tapped into, each with one count in its heading and
+ * what the reader last touched under it. Workflows, for a reader who can't use
+ * it yet, and Data Sources (`catalogueLine` in lib/dataCatalogue.ts) say one
+ * line instead of a count.
  *
  * A card never disappears for want of something to count (decided 2026-11-23):
  * an exam with no tools of its own reads the whole catalogue's count, and a

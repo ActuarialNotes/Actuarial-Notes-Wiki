@@ -2,10 +2,12 @@ import { test, expect, type Page } from './test'
 import { signIn } from './fixtures/signedIn'
 
 /**
- * Apply's home (docs/redesign-spec.md §7c.1): Projects, Tools and Workflows as
- * cards, in that order, each tapped into, each with one count and what the
- * reader last touched. It is the fourth of the places. An exam with no project
- * yet has a Projects card marked Coming soon, which opens a preview.
+ * Apply's home (docs/redesign-spec.md §7c.1, roadmap X12): Projects, Workflows,
+ * Tools and Data Sources as cards, in that order, each tapped into, each with
+ * one count and what the reader last touched. It is the fourth of the places.
+ * An exam with no project yet has a Projects card marked Coming soon, which
+ * opens a preview. Workflows for a reader who can't use it is
+ * `workflows-soon.spec.ts`.
  */
 
 const BRIEF = 'Collision Claim Severity'
@@ -26,7 +28,7 @@ test.describe('apply', () => {
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Apply' }).click()
     await expect(page).toHaveURL(/\/apply$/)
     await expect(page.getByRole('heading', { name: 'Apply', level: 1 })).toBeVisible()
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Tools', 'Workflows'])
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Workflows', 'Tools', 'Data Sources'])
 
     // With no exam in focus and nothing started: every tool, and no count of workflows.
     await expect(page.getByTestId('apply-tools-count')).toHaveText(/^\d+ tools$/)
@@ -39,6 +41,10 @@ test.describe('apply', () => {
     await page.getByTestId('apply-workflows-open').click()
     await expect(page).toHaveURL(/\/workflows$/)
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
+    await page.goBack()
+    await expect(page.getByTestId('apply-data-sources-line')).toHaveText(/^\d+ values, \d+ tables and \d+ documents$/)
+    await page.getByTestId('apply-data-sources-open').click()
+    await expect(page).toHaveURL(/\/data-sources$/)
   })
 
   test('counts the tools of the exam in focus, and lists the tools used last with their level', async ({ page }) => {

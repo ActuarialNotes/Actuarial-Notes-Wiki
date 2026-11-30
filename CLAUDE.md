@@ -2466,19 +2466,25 @@ the knowledge-base export from its own deployment); `quiz/api/_mcp/` and `quiz/a
 ## Workflows and Data Sources (what was Cowork)
 
 Until 2026-11-14 this was **Cowork**, a second mode behind a pill beside the wordmark. It is now
-part of Apply: **Workflows** (`/workflows`) and **Tools** (`/tools`) are two of its cards, and **Data
-Sources** (`/data-sources`) is the row at the foot of Tools. Workflows is in **Preview**, gated by `COWORK_ENABLED`
-and open only to the approved accounts in `PREVIEW_APPROVED_EMAILS` (`lib/workflowsAccess.ts`);
-anyone else has no Workflows card on Apply, and `/workflows` redirects them to
-Today. Data Sources is open to everyone. The word *Cowork* is on no screen;
-the code keeps its `cowork*` names.
+part of Apply, whose cards are **Projects**, **Workflows** (`/workflows`), **Tools** (`/tools`) and
+**Data Sources** (`/data-sources`), in that order. Workflows is in **Preview**, gated by `COWORK_ENABLED`
+and usable only by the approved accounts in `PREVIEW_APPROVED_EMAILS` (`lib/workflowsAccess.ts`).
+**Everyone else sees it as *In Development*** (roadmap A15, built 2026-11-30): the card carries the
+dashed tag (`DevelopmentTag` in `components/ExamRow.tsx`) and `/workflows` is
+`pages/WorkflowsSoon.tsx` — what a workflow is, the Reserve review template as a read-only list
+of steps (`templatePreview` in `lib/workflow.ts`) and **Tell me when it's ready**, a sign-up for
+updates. The list is `workflow_updates` (`supabase/migrations/20261202_workflow_updates.sql`):
+read by the service role alone, joined, checked and left only through `join_workflow_updates`,
+`workflow_updates_status` and `leave_workflow_updates`, deleted with the account; a signed-out
+reader's address and its leave token are kept in the browser, and `/workflows?leave=<token>` is the
+link every update email will carry (`lib/workflowUpdates.ts`, `hooks/useWorkflowUpdates.ts`;
+`supabase/tests/workflow_updates.sql`, `e2e/workflows-soon.spec.ts`, which asks for this view in the
+open e2e build with `actuarial_workflows_preview=off`). Data Sources is open to everyone. The word
+*Cowork* is on no screen; the code keeps its `cowork*` names.
 
-**Decided 2026-11-29, not built** (roadmap §3.4: A14, A15, X12): Workflows is the product for
-practising actuaries, and Study Mode's job is to build the audience. Every reader will see
-Workflows as *In Development* with a sign-up for updates; Apply's cards become Workflows, Tools
-and Data Sources, with Projects kept on Apply (revised the same day; Practice opens on Quiz and
-Flashcards, which is built). The
-plans will be named Study, Workflows and Workflows for Teams. Until each is built, what is
+**Decided 2026-11-29** (roadmap §3.4: A14, A15, X12): Workflows is the product for practising
+actuaries, and Study Mode's job is to build the audience. A15 and Apply's cards are built; the
+plans will be named Study, Workflows and Workflows for Teams, which isn't. Until it is, what is
 written here and in `docs/cowork.md` is what the code does.
 
 ```

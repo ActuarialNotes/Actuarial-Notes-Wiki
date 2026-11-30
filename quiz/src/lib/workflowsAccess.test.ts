@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canUseWorkflows, isPreviewApproved } from './workflowsAccess'
+import { WORKFLOWS_PREVIEW_KEY, canUseWorkflows, isPreviewApproved, waitlistRequested } from './workflowsAccess'
 
 describe('isPreviewApproved', () => {
   it('matches an approved email case-insensitively, trimmed', () => {
@@ -24,5 +24,15 @@ describe('canUseWorkflows', () => {
   })
   it('opens to everyone in the preview build', () => {
     expect(canUseWorkflows({ signedIn: false }, true)).toBe(true)
+  })
+})
+
+describe('waitlistRequested', () => {
+  it('is asked for by the key set to off, and nothing else', () => {
+    expect(waitlistRequested({ getItem: k => (k === WORKFLOWS_PREVIEW_KEY ? 'off' : null) })).toBe(true)
+    expect(waitlistRequested({ getItem: () => 'on' })).toBe(false)
+    expect(waitlistRequested({ getItem: () => null })).toBe(false)
+    expect(waitlistRequested(null)).toBe(false)
+    expect(waitlistRequested({ getItem: () => { throw new Error('blocked') } })).toBe(false)
   })
 })

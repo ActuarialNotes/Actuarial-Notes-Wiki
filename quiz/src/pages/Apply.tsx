@@ -2,17 +2,20 @@
 // are put to work, each a card whose heading is tapped into; under it, what
 // the reader last touched there, a tap from being picked up again.
 //
-// The cards, in order (R19): **Projects** (the exam in focus's briefs and the
+// The cards, in order: **Projects** (the exam in focus's briefs and the
 // attempt in progress; for an exam with no project yet, a card marked Coming
-// soon whose popup previews the projects being built, roadmap X13), **Tools**
-// and **Workflows**. Projects came back here from Practice (roadmap X12,
-// revised 2026-11-29): a project is work, which is what Apply is for. What
-// each card says is `lib/apply.ts`. Apply is the fourth of the places
-// (lib/places.ts).
+// soon whose popup previews the projects being built, roadmap X13),
+// **Workflows**, **Tools** and **Data Sources** (roadmap X12). Projects came
+// back here from Practice (revised 2026-11-29): a project is work, which is
+// what Apply is for. Workflows is drawn for every reader: the working Preview
+// for an approved account, and otherwise under the In Development tag, leading
+// to its sign-up for updates (roadmap A15). Data Sources moved up from the foot
+// of the Tools screen. What each card says is `lib/apply.ts`. Apply is the
+// fourth of the places (lib/places.ts).
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Calculator, FlaskConical, Workflow as WorkflowIcon } from 'lucide-react'
+import { Calculator, Database, FlaskConical, Workflow as WorkflowIcon } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard, StepBar } from '@/components/apply/ApplyParts'
 import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
@@ -27,7 +30,9 @@ import { useSubscription } from '@/hooks/useSubscription'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useWorkflows } from '@/hooks/useWorkflows'
-import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
+import { WORKFLOWS_SHOWN, useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
+import { DevelopmentTag } from '@/components/ExamRow'
+import { trackWorkflowsCardSeen } from '@/lib/analytics'
 import { openAttempts, projectsCount, recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
 import { TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
@@ -133,6 +138,41 @@ function WorkflowsCard() {
   )
 }
 
+/** Seen once a page load: the first measure of interest in Workflows (roadmap A15). */
+let workflowsCardCounted = false
+
+/** Workflows for a reader who can't use it yet: In Development, leading to the sign-up. */
+function WorkflowsSoonCard() {
+  useEffect(() => {
+    if (workflowsCardCounted) return
+    workflowsCardCounted = true
+    trackWorkflowsCardSeen()
+  }, [])
+  return (
+    // The tag sits under the heading: beside it, a phone has no room for the title.
+    <PlaceCard to="/workflows" icon={WorkflowIcon} title="Workflows" count="" testId="apply-workflows-soon">
+      <div className="flex flex-col items-start gap-2">
+        <DevelopmentTag />
+        <p className="text-[15px] leading-snug">A piece of actuarial work as steps, run on the Tools and Data Sources by Claude or ChatGPT.</p>
+      </div>
+    </PlaceCard>
+  )
+}
+
+function DataSourcesCard() {
+  const [line, setLine] = useState('')
+  useEffect(() => {
+    let live = true
+    void import('@/data/dataSourcesTally').then(m => { if (live) setLine(m.DATA_SOURCES_LINE) })
+    return () => { live = false }
+  }, [])
+  return (
+    <PlaceCard to="/data-sources" icon={Database} title="Data Sources" count="" testId="apply-data-sources">
+      {line && <p className="text-[15px]" data-testid="apply-data-sources-line">{line}</p>}
+    </PlaceCard>
+  )
+}
+
 export default function Apply() {
   const workflows = useWorkflowsAccess()
   const { active, activeKey } = useExamInFocus()
@@ -144,8 +184,9 @@ export default function Apply() {
         {activeKey && (hasProject
           ? <ProjectsCard examKey={activeKey} />
           : <ProjectsComingSoon examKey={activeKey} examLabel={active?.examLabel ?? 'this exam'} />)}
+        {WORKFLOWS_SHOWN && (workflows ? <WorkflowsCard /> : <WorkflowsSoonCard />)}
         {TOOLS_ENABLED && TOOLS_LISTED && <ToolsCard />}
-        {workflows && <WorkflowsCard />}
+        {TOOLS_ENABLED && <DataSourcesCard />}
       </div>
     </div>
   )

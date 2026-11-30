@@ -89,7 +89,8 @@ One thing, one name. Use these exactly.
 | A concept's level, as a control | the level itself ("Level 2", "New"), which opens **Learning Progress** | Mastery, Progress |
 | The menu beside a concept's level | **More** (Add to Flashcards, Listen, Fact Check) | Actions, Options |
 | The concept after this one | **Next in General Probability** (the objective, by its name) | Up next, Continue |
-| The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
+| The place for projects, tools and workflows | **Apply** (the page at `/apply`; its cards **Projects**, **Workflows**, **Tools**, **Data Sources**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
+| Workflows for a reader who can't use it | the dashed **In Development** tag; the button **Tell me when it's ready**; once on the list "We'll email you at <address> when Workflows is ready." and **Take me off the list** | Coming soon, Join the waitlist, Notify me, Subscribe |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
 | A project's four steps | **Brief**, **Workspace**, **Report**, **Submit**; the page that leads into them is the attempt's **overview** (never a fifth step) | Stages, Phases, Dashboard, Summary |
 | The overview's checklist | **Brief read**, **Code runs clean**, **Report**, **Appendices**, **Submission questions**; a row not done reads "Not yet", a failed run "Stopped with an error" | Pending, Incomplete, Failed, TODO |
@@ -207,11 +208,25 @@ Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first. An entry not yet reviewed by the maintainer says so; it
 stands until they decide.
 
-By screen: **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Workflows, In Development** 2026-11-30 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-11-30 · Workflows, In Development (roadmap A15) · *Not yet reviewed.* Apply's card: "A
+  piece of actuarial work as steps, run on the Tools and Data Sources by Claude or ChatGPT."
+  The page's lead: "A workflow is a piece of actuarial work laid out as steps: the data it starts
+  from, the tools that calculate from it and the concepts behind them. Each step's results feed
+  the next, and Claude or ChatGPT can run it through the Actuarial Notes connector." The template
+  is headed "For example", each step its kind and "Uses <step>". Signed in, "We'll use
+  <address>." under the button; after: "We'll email you at <address> when Workflows is ready."
+  and "Take me off the list"; leaving: "Your address is off the list." Under it all: "Nothing is
+  sent before there is news about Workflows, and every email has a link to take you off the
+  list." Errors: "Enter an email address, like name@example.com." and "That didn't go through.
+  Try again in a minute." Data Sources' card: "17 values, 7 tables and 427 documents", counted
+  from the catalogue. → A page for something not built says what it will be in the present
+  tense of the design, shows a real template rather than a mock-up, and promises only what the
+  list does.
 - 2026-11-30 · Gem Shop, items · *Not yet reviewed.* The tab is **Items**, its shelves **Hats**,
   **Glasses** and **Necklaces**; an owned item worn reads "Take it off". Each item has one deadpan
   line, as a character does: Beanie "For the walk to the test centre in February.", Party Hat "For

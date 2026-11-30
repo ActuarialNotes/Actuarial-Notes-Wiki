@@ -3,10 +3,11 @@
 // Apply's home, the Data Sources page and the route guard all read this one
 // rule, so none of them decides it for itself.
 //
-// While in Preview they are open only to the accounts below. To everyone else
-// they don't exist: no Workflows row, `/workflows` redirects to the dashboard,
-// and the Data Sources page shows its tables and the Assumptions Bank (open to
-// everyone) without the publishers and their documents.
+// While in Preview they are open only to the accounts below. Everyone else
+// sees Workflows as In Development (roadmap A15): a card on Apply and, at
+// `/workflows`, a page saying what it will be with a sign-up for updates
+// (`pages/WorkflowsSoon.tsx`, `lib/workflowUpdates.ts`). Data Sources is open
+// to everyone.
 //
 // This is a UI gate, not a security boundary: the catalogue is bundled seed
 // data and the library and workflow stores are localStorage, so there is no
@@ -36,4 +37,19 @@ export function isPreviewApproved(email: string | null | undefined): boolean {
 export function canUseWorkflows(viewer: WorkflowsViewer, openToAll = false): boolean {
   if (openToAll) return true
   return viewer.signedIn && isPreviewApproved(viewer.email)
+}
+
+/**
+ * The e2e build opens Workflows to every viewer; a spec that needs the page a
+ * reader without access sees sets this key to `off` (`waitlistRequested`).
+ */
+export const WORKFLOWS_PREVIEW_KEY = 'actuarial_workflows_preview'
+
+/** Whether this page asked to be shown Workflows as a reader without access would. */
+export function waitlistRequested(storage: Pick<Storage, 'getItem'> | null): boolean {
+  try {
+    return storage?.getItem(WORKFLOWS_PREVIEW_KEY) === 'off'
+  } catch {
+    return false
+  }
 }

@@ -107,7 +107,7 @@ An item is ✅ only when all of the following are true:
 | **Fact Check / VERIFY** | Every reader | 🟢 operating by hand. 76.9% of files verified, every served question among them (2026-10-25); sweeps run by hand (D19) | `FACT_CHECK_UI_ENABLED` | §4.4; `verification.md`, `verification-plan.md` |
 | **AI connector** (MCP server + Agent Skill) | Claude and ChatGPT users | ✅ live, read-only, no sign-in | — | §4.5; `ai-connector.md` |
 | **Actuarial Tools**: 32 calculators + 3 data sources | People and agents | ✅ live at `/tools` (calculators) and `/data-sources` (one catalogue of values, tables and documents since 2026-11-15), and over MCP | `TOOLS_ENABLED` | §4.5; `actuarial-tools.md` |
-| **Workflows** (was Cowork, its own mode until 2026-11-14; Data Sources' sources and documents opened to everyone on 2026-11-14). The work product since 2026-11-29 (A14) | Practitioners | 🟡 Preview, one approved account; to be shown to everyone as *In Development* (A15) | `COWORK_ENABLED` + `PREVIEW_APPROVED_EMAILS` (`workflowsAccess.ts`) | §4.5; `cowork.md`, `workflows.md`, `cowork-source-inventory.md` |
+| **Workflows** (was Cowork, its own mode until 2026-11-14; Data Sources' sources and documents opened to everyone on 2026-11-14). The work product since 2026-11-29 (A14) | Practitioners | 🟡 Preview, one approved account; shown to everyone else as *In Development*, with a sign-up for updates (A15, built 2026-11-30) | `COWORK_ENABLED` + `PREVIEW_APPROVED_EMAILS` (`workflowsAccess.ts`) | §4.5; `cowork.md`, `workflows.md`, `cowork-source-inventory.md` |
 | **Projects**: the PCPA simulator | PCPA candidates (Pro) | ✅ live, 3 briefs, Pro only | — | `pcpa-project.md` |
 | **Quiz Battle** | Candidates | ✅ live | — | `quiz-battle.md` |
 | **Concept Craft** | Candidates | ✅ live. Its relation labels are AI-written and not yet reviewed | — | `concept-craft.md` |
@@ -514,8 +514,13 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Mode surfaces pause to make room (§10, *Breadth outruns depth*).
 
 - **A15: show Workflows as in development, with a sign-up for updates (the maintainer's
-  direction, 2026-11-29; not built).** Today a reader who isn't on the approved list has no
-  Workflows card and `/workflows` sends them to Today, so nobody knows it is coming. Proposed:
+  direction, 2026-11-29; built 2026-11-30, as proposed below, with the migration
+  `20261202_workflow_updates.sql` approved by the maintainer).** It is built with the defaults:
+  the list is reached only through three functions (join, status, leave), a signed-out
+  sign-up keeps a leave token in the browser, and `/workflows?leave=<token>` is the link for
+  the emails. To do: the first email, when there is something to announce (it reads the list
+  with the service role and carries each row's token). Before, a reader who wasn't on the
+  approved list had no Workflows card and `/workflows` sent them to Today. As proposed:
   - **Apply's Workflows card is drawn for every reader**, under the dashed *In Development* tag
     the exam rows use, with one line saying what a workflow is.
   - **The card opens a page at `/workflows`** for a reader who can't use Workflows yet: what it
@@ -553,10 +558,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
     after its name, and an Edit mode for removing and reordering; and **Add cards** rebuilt as
     one search drawn like the deck, naming only the exams the reader has added
     (`lib/flashcardScope.ts`, `components/flashcards/AddCardsSheet.tsx`).
-  - **Not built: Apply holds three cards, in this order: Workflows, Tools, Data Sources.** Data
-    Sources moves up from the row at the foot of Tools and needs a line of its own (default: how
-    many values, tables and documents the catalogue holds). The place keeps the name Apply.
-    Apply's home is Tools and Workflows until then. Build it with A15, since both redraw it.
+  - **Built with A15 (2026-11-30): Apply's cards are Projects, Workflows, Tools and Data
+    Sources, in that order.** Data Sources moved up from the row at the foot of Tools, and its
+    line says how many values, tables and documents the catalogue holds. The place keeps the
+    name Apply.
 
   It reworks part of the redesign's Phases G and I (built 2026-11-23 and 24);
   `docs/redesign-spec.md` §7a.1, §7a.3 and §7c.1 carry the decision.
@@ -1467,6 +1472,11 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-11-30, Workflows shown as In Development (A15 built).** On the maintainer's go-ahead:
+  Apply's Workflows card for every reader, the In Development page at `/workflows` with the
+  sign-up for updates, the `workflow_updates` migration, and Apply's cards in X12's order with
+  Data Sources a card of its own.
 
 - **2026-11-30, Leagues Coming soon, and classes (X14).** The maintainer set leagues to
   *Coming soon* and named classes as what a league will be joined for. Built the Coming soon

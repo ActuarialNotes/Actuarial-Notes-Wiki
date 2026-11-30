@@ -22,7 +22,7 @@ import { CATALOGUE_AREAS, CATALOGUE_TOOLS } from '@/lib/toolCatalogue'
 import { resolveToolsTab } from '@/lib/apply'
 import { highlightMatch } from '@/components/SearchHighlight'
 import { ToolsSearchBar, type Crumb } from '@/components/tools/ToolsSearchBar'
-import { ApplyRow, Chevron } from '@/components/apply/ApplyParts'
+import { Chevron } from '@/components/apply/ApplyParts'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeButton } from '@/components/learn/PracticeButton'
@@ -166,8 +166,6 @@ function Catalogue() {
                 </section>
               )
             })}
-            {/* The published tables and figures a calculator reads from are a page of their own. */}
-            {!area && <ApplyRow to="/data-sources" label="Data Sources" testId="data-sources-row" />}
           </div>
         )}
       </div>

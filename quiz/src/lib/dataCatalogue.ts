@@ -418,3 +418,21 @@ export function withCatalogueParam(params: URLSearchParams, key: string, value: 
   else next.set(key, value === true ? '1' : value)
   return next
 }
+
+/** How many of each type the catalogue holds: what Apply's Data Sources card says. */
+export function catalogueTally(items: readonly CatalogueItem[]): Record<CatalogueItem['type'], number> {
+  const tally = { value: 0, table: 0, document: 0 }
+  for (const item of items) tally[item.type] += 1
+  return tally
+}
+
+/** "36 values, 4 tables and 25 documents", leaving out a type with none. */
+export function catalogueLine(tally: Record<CatalogueItem['type'], number>): string {
+  const plural = (n: number, one: string) => `${n.toLocaleString('en-US')} ${one}${n === 1 ? '' : 's'}`
+  const parts = [
+    tally.value ? plural(tally.value, 'value') : '',
+    tally.table ? plural(tally.table, 'table') : '',
+    tally.document ? plural(tally.document, 'document') : '',
+  ].filter(Boolean)
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0] ?? ''
+}

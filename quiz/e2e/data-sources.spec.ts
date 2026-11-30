@@ -8,24 +8,17 @@ import { test, expect } from './test'
  * The approval rule itself is pinned by `src/lib/workflowsAccess.test.ts`.
  */
 test.describe('data sources', () => {
-  test('has no mode switch and no row of its own: it is in Apply, behind Tools', async ({ page }) => {
+  test('has no mode switch and no row of its own: it is a card on Apply', async ({ page }) => {
     await page.goto('/dashboard')
     await expect(page.getByRole('button', { name: /Mode:/ })).toHaveCount(0)
     const nav = page.getByRole('navigation', { name: 'Places' })
     await expect(nav.getByRole('link', { name: 'Data Sources' })).toHaveCount(0)
     await nav.getByRole('link', { name: 'Apply' }).click()
-    await page.getByTestId('apply-tools-open').click()
-    await page.getByTestId('data-sources-row').click()
-    await expect(page).toHaveURL(/\/data-sources$/)
-    await expect(nav.getByRole('link', { name: 'Apply' })).toHaveAttribute('aria-current', 'page')
-    await expect(page.getByText('Something went wrong')).toHaveCount(0)
-  })
-
-  test('is a row at the foot of the Tools screen', async ({ page }) => {
-    await page.goto('/tools')
-    await page.getByTestId('data-sources-row').click()
+    await page.getByTestId('apply-data-sources-open').click()
     await expect(page).toHaveURL(/\/data-sources$/)
     await expect(page.getByRole('heading', { name: 'Data Sources', exact: true })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Apply' })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
   test('is one catalogue: a need, a type or a filter changes the rows and nothing else', async ({ page }) => {

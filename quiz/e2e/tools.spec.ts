@@ -20,15 +20,15 @@ test.describe('tools', () => {
       await expect(page.getByRole('heading', { name: area, exact: true })).toBeVisible()
     }
     await expect(page.getByTestId('tool-row').first()).toBeVisible()
-    // The published tables are on Data Sources, reached from one row at the foot.
+    // The published tables are on Data Sources, a card of its own on Apply.
     await expect(page.getByRole('heading', { name: 'Data Sources', exact: true })).toHaveCount(0)
-    await expect(page.getByTestId('data-sources-row')).toBeVisible()
+    await expect(page.getByTestId('data-sources-row')).toHaveCount(0)
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
   test('lists the published tables and the Assumptions Bank on Data Sources, and sends old links there', async ({ page }) => {
-    await page.goto('/tools')
-    await page.getByTestId('data-sources-row').click()
+    await page.goto('/apply')
+    await page.getByTestId('apply-data-sources-open').click()
     await expect(page).toHaveURL(/\/data-sources$/)
     await expect(page.getByRole('heading', { name: 'Data Sources', exact: true })).toBeVisible()
     // A published table is a row of the catalogue, opened in its tool.

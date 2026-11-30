@@ -40,7 +40,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { ProCelebration } from '@/components/ProCelebration'
 import { BannerUnlockHost } from '@/components/BannerUnlock'
 import { AwardWatcher } from '@/components/AwardWatcher'
-import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
+import { WORKFLOWS_SHOWN, useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
 import { drawsOwnTopRow } from '@/lib/places'
@@ -90,6 +90,9 @@ const { Component: Community, preload: loadCommunity } = lazyRoute(() => import(
 // Workflows (docs/workflows.md) — sources, data, tools and concepts chained on
 // a board, opened from a library of the reader's workflows. Its own chunk.
 const { Component: WorkflowBuilder, preload: loadWorkflowBuilder } = lazyRoute(() => import('@/pages/WorkflowBuilder'))
+// Workflows for a reader who can't use it yet: In Development, with a sign-up
+// for updates (roadmap A15). A chunk of its own.
+const { Component: WorkflowsSoon, preload: loadWorkflowsSoon } = lazyRoute(() => import('@/pages/WorkflowsSoon'))
 // Concept Craft (docs/concept-craft.md) — a topic's concepts on a board, and
 // how they connect. Lazy: its graph, its physics and the wiki bundle it reads
 // the graph from are for the readers who open it.
@@ -129,7 +132,8 @@ const { Component: WikiQuestion, preload: loadWikiQuestion } = lazyRoute(() => i
 function preloadRoute(path: string): Promise<unknown> | null {
   const route = path.split('?')[0].split('#')[0]
   if (route === '/research' || route.startsWith('/research/')) return loadResearch()
-  if (TOOLS_ENABLED && (route === '/workflows' || route.startsWith('/workflows/'))) return loadWorkflowBuilder()
+  if (TOOLS_ENABLED && route === '/workflows') return Promise.all([loadWorkflowBuilder(), loadWorkflowsSoon()])
+  if (TOOLS_ENABLED && route.startsWith('/workflows/')) return loadWorkflowBuilder()
   if (TOOLS_ENABLED && (route === '/data-sources' || route.startsWith('/data-sources/'))) return loadDataSources()
   if (route === '/apply') return loadApply()
   if (route === '/practice/quiz') return loadQuizScreen()
@@ -429,16 +433,19 @@ function ToolsRoute() {
 
 /**
  * Workflows — in Preview, for the accounts `lib/workflowsAccess.ts` approves
- * (the hook also folds in the Cowork and Tools flags); anyone else lands on
- * the dashboard, as if the route didn't exist.
+ * (the hook also folds in the Cowork and Tools flags). Anyone else gets the
+ * In Development page at `/workflows` (roadmap A15), and a board's address
+ * leads there too.
  */
 function WorkflowRoute() {
   const allowed = useWorkflowsAccess()
-  if (!allowed) return <Navigate to="/dashboard" replace />
+  const { workflowId } = useParams()
+  if (!WORKFLOWS_SHOWN) return <Navigate to="/dashboard" replace />
+  if (!allowed && workflowId) return <Navigate to="/workflows" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
-        <WorkflowBuilder />
+        {allowed ? <WorkflowBuilder /> : <WorkflowsSoon />}
       </Suspense>
     </ErrorBoundary>
   )

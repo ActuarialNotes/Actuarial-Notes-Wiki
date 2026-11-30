@@ -769,3 +769,23 @@ export function fromTemplate(t: WorkflowTemplate, id: string, now: number): Work
   for (const [a, b] of t.edges) wf = connect(wf, `n${a + 1}`, `n${b + 1}`, now)
   return wf
 }
+
+/** One step of a template as the In Development page lists it (roadmap A15). */
+export interface PreviewStep {
+  name: string
+  /** `KIND_LABEL`: Calculation, Data, Concept… */
+  kind: string
+  /** The steps connected into this one, by name. */
+  uses: string[]
+}
+
+/** A template as a numbered list of steps, in run order: the read-only picture of a workflow. */
+export function templatePreview(t: WorkflowTemplate): PreviewStep[] {
+  const wf = fromTemplate(t, 'preview', 0)
+  const byId = new Map(wf.nodes.map(n => [n.id, n]))
+  return runOrder(wf).map(node => ({
+    name: stepName(node),
+    kind: KIND_LABEL[node.kind],
+    uses: wf.edges.filter(e => e.to === node.id).map(e => stepName(byId.get(e.from)!)),
+  }))
+}

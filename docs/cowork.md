@@ -25,17 +25,28 @@ screen.
 `hooks/useWorkflowsAccess.ts`. Data Sources — the catalogue and every publisher's page — is
 open to everyone (since 2026-11-14; the publishers and documents were Preview before). So:
 
-| Reader | Sidebar | `/data-sources` | `/workflows` |
-| --- | --- | --- | --- |
-| approved | Workflows, with Tools and Data Sources under it | the catalogue | the library |
-| anyone else | Tools and Data Sources as rows of their own | the catalogue | redirects to the dashboard |
+| Reader | Apply's Workflows card | `/data-sources` | `/workflows` | `/workflows/<id>` |
+| --- | --- | --- | --- | --- |
+| approved | the count of saved workflows and the latest | the catalogue | the library | the board |
+| anyone else | under the dashed *In Development* tag, with one line | the catalogue | the In Development page and the sign-up | redirects to `/workflows` |
 
-**Decided 2026-11-29, not built (roadmap A15, X12).** Workflows will be shown to every reader
-as *In Development*: a card on Apply and a page at `/workflows` that says what is coming and
-takes a sign-up for updates. Using Workflows stays with the approved accounts. Apply's cards
-become Workflows, Tools and Data Sources, with Projects kept on Apply (revised the same day,
-and built: Projects is Apply's first card). The table above is
-what the code does until then.
+Apply's cards are Projects, Workflows, Tools and Data Sources, in that order (roadmap X12, A15,
+built 2026-11-30); Data Sources moved up from the foot of the Tools screen and says how many
+values, tables and documents the catalogue holds (`catalogueLine`, fetched in its own chunk,
+`data/dataSourcesTally.ts`).
+
+**The In Development page** (`pages/WorkflowsSoon.tsx`, roadmap A15): what a workflow is, the
+Reserve review template as its numbered steps (read-only), and **Tell me when it's ready**.
+Signed in, one tap puts the account's own address on the list; signed out, an email field. The
+list is `workflow_updates` (`supabase/migrations/20261202_workflow_updates.sql`): RLS with no
+policy, so only the service role reads it; the browser calls `join_workflow_updates`,
+`workflow_updates_status` (signed in) and `leave_workflow_updates`. A signed-out sign-up gets a
+token, kept in the browser beside the address (`lib/workflowUpdates.ts`), which takes it off
+again; a second sign-up with the same address gets none, so typing someone's address can't
+fetch theirs. `/workflows?leave=<token>` does the same from a link, and every update email is to
+carry one. Rows are deleted with the account, by user id and by address. Nothing is sent yet.
+Three events measure it, none with an address: `workflows_card_seen`, `workflows_page_opened`,
+`workflow_updates_signup` (`signed_in`).
 
 The e2e suite's build sets `VITE_COWORK_PREVIEW=on` (playwright.config.ts) →
 `COWORK_OPEN_TO_ALL`, so Workflows is tested signed out. No deployed build

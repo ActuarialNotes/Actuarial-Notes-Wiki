@@ -9,6 +9,8 @@ import {
   NEED_BY_KIND,
   NO_FILTERS,
   buildCatalogue,
+  catalogueLine,
+  catalogueTally,
   detailKicker,
   detailValue,
   filterCatalogue,
@@ -184,5 +186,21 @@ describe('the address', () => {
     const p = new URLSearchParams('need=trend&item=a')
     expect(withCatalogueParam(p, 'ready', true).toString()).toBe('need=trend&item=a&ready=1')
     expect(withCatalogueParam(p, 'need', null).toString()).toBe('item=a')
+  })
+})
+
+describe('catalogueTally and catalogueLine', () => {
+  it('counts every item once, by its type', () => {
+    const tally = catalogueTally(ITEMS)
+    expect(tally.value + tally.table + tally.document).toBe(ITEMS.length)
+    expect(tally.value).toBeGreaterThan(0)
+    expect(tally.table).toBeGreaterThan(0)
+  })
+  it('says the counts as a sentence, leaving out a type with none', () => {
+    expect(catalogueLine({ value: 36, table: 4, document: 25 })).toBe('36 values, 4 tables and 25 documents')
+    expect(catalogueLine({ value: 1, table: 0, document: 1 })).toBe('1 value and 1 document')
+    expect(catalogueLine({ value: 0, table: 2, document: 0 })).toBe('2 tables')
+    expect(catalogueLine({ value: 0, table: 0, document: 0 })).toBe('')
+    expect(catalogueLine({ value: 1200, table: 0, document: 0 })).toBe('1,200 values')
   })
 })

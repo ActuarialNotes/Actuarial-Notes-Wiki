@@ -42,7 +42,7 @@ function startingFacets(exam: string, stored: Record<string, string[]> | undefin
   return exam ? toggleFacet(emptyFacets(), 'exam', exam) : emptyFacets()
 }
 
-export default function PracticeSearchPanel({ query: typed, exam, questions, initialFacets, onFacets, facetsShown = FACETS_SHOWN }: {
+export default function PracticeSearchPanel({ query: typed, exam, questions, initialFacets, onFacets, facetsShown = FACETS_SHOWN, onStart }: {
   query: string
   exam: string
   questions: Question[]
@@ -52,6 +52,8 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
   onFacets?: (facets: Record<string, string[]>) => void
   /** The filters drawn, when not the usual ones (a concept's practice adds Concepts). */
   facetsShown?: readonly QuestionFacet[]
+  /** Told when a quiz is started, before the page changes (an overlay closes). */
+  onStart?: () => void
 }) {
   const navigate = useNavigate()
   const quizSettings = useQuizBuilderSettings('quiz')
@@ -105,7 +107,12 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
   function startPractice(ids: readonly string[]) {
     if (ids.length === 0) return
     storeSelectedIds(ids)
-    navigate(quizLaunchUrl(
+    onStart?.()
+    // The picked ids wait in storage, so the address alone doesn't say which
+    // questions it is. A launch of its own (`run`) keeps it from resuming a
+    // quiz in progress at the same address (lib/quizResume.ts) — the one a
+    // reader left to open this concept, say.
+    const url = quizLaunchUrl(
       { kind: 'plan', count: ids.length },
       {
         mode: 'quiz',
@@ -113,7 +120,8 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
         links: quizSettings.conceptLinks ? '1' : '0',
         timed: quizSettings.timed,
       },
-    ))
+    )
+    navigate(`${url}&run=${Date.now().toString(36)}`)
   }
 
   return (

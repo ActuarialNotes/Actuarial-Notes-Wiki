@@ -265,6 +265,16 @@ function NotFound() {
   )
 }
 
+// The quiz page is keyed by its address: a launch made while a quiz is open
+// (a concept's Practice in the reader over a question) lands on /quiz again,
+// and without the key the page would stay mounted over the old session and
+// start nothing. The page never rewrites its own query, so the key changes
+// only when another quiz is asked for.
+function QuizRoute() {
+  const { search } = useLocation()
+  return <Quiz key={search} />
+}
+
 function PageTracker() {
   usePageTracking()
   // A concept opened over one page doesn't follow the reader to the next.
@@ -461,7 +471,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/practice/quiz" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Landing /></Suspense></ErrorBoundary>} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/auth/callback" element={<AuthCallback />} />
-                <Route path="/quiz" element={<Quiz />} />
+                <Route path="/quiz" element={<QuizRoute />} />
                 <Route path="/games" element={<Games />} />
                 <Route path="/battle" element={<BattleRoute />} />
                 {/* Concept Craft: the board, and a link adding one topic's pack to it. */}

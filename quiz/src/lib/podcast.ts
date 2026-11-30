@@ -55,7 +55,10 @@ export type PodcastScriptHashes = Record<string, [string | null, string | null]>
 // A voice's third element is the clip's encoding, and it is part of the file's
 // name: clips are cached for a year by name, so re-encoded audio needs a new
 // URL. A voice with no third element is the first encoding, 64 kb/s, whose
-// files carry no suffix.
+// files carry no suffix. A fourth element, `timed`, says the recorder wrote
+// each clip's word timings beside it (`clipTimingsFile`): when every line and
+// word of the script starts, read off the voice model (docs/daily-podcast.md,
+// "Read along").
 
 export interface PodcastClip {
   /** Hash of the script the clip was recorded from. */
@@ -71,11 +74,13 @@ export interface PodcastClip {
   model: string
   /** Encoding, e.g. `48k`; absent for the first, 64 kb/s files. */
   enc?: string
+  /** The recorder wrote the clip's word timings beside it (`clipTimingsFile`). */
+  timed?: true
 }
 
 export interface PodcastIndexFile {
   v: 1
-  voices: Array<[string, string] | [string, string, string]>
+  voices: Array<[string, string] | [string, string, string] | [string, string, string, 'timed']>
   clips: Record<string, [string, number, number, number]>
 }
 
@@ -93,7 +98,12 @@ export function parsePodcastIndex(raw: unknown): Record<string, PodcastClip> | n
     if (typeof d !== 'number' || !(d > 0) || typeof b !== 'number' || !(b > 0)) continue
     if (!Array.isArray(voice) || typeof voice[0] !== 'string' || !voice[0]) continue
     const enc = typeof voice[2] === 'string' && /^[a-z0-9]+$/.test(voice[2]) ? voice[2] : undefined
-    clips[key] = { h, d, b, a: clipAudioFile(key, h, voice[0], enc), voice: voice[0], model: String(voice[1] ?? ''), ...(enc ? { enc } : {}) }
+    const timed = enc != null && voice[3] === 'timed'
+    clips[key] = {
+      h, d, b, a: clipAudioFile(key, h, voice[0], enc), voice: voice[0], model: String(voice[1] ?? ''),
+      ...(enc ? { enc } : {}),
+      ...(timed ? { timed: true as const } : {}),
+    }
   }
   return clips
 }
@@ -104,8 +114,9 @@ export function podcastIndexFile(clips: Record<string, PodcastClip>): PodcastInd
   const out: PodcastIndexFile['clips'] = {}
   for (const key of Object.keys(clips).sort()) {
     const c = clips[key]
-    let v = voices.findIndex(([voice, model, enc]) => voice === c.voice && model === c.model && enc === c.enc)
-    if (v < 0) v = voices.push(c.enc ? [c.voice, c.model, c.enc] : [c.voice, c.model]) - 1
+    const timed = Boolean(c.enc && c.timed)
+    let v = voices.findIndex(([voice, model, enc, t]) => voice === c.voice && model === c.model && enc === c.enc && (t === 'timed') === timed)
+    if (v < 0) v = voices.push(timed ? [c.voice, c.model, c.enc!, 'timed'] : c.enc ? [c.voice, c.model, c.enc] : [c.voice, c.model]) - 1
     out[key] = [c.h, Math.round(c.d * 100) / 100, c.b, v]
   }
   return { v: 1, voices, clips: out }
@@ -114,6 +125,36 @@ export function podcastIndexFile(clips: Record<string, PodcastClip>): PodcastInd
 /** `brief/bayes-theorem-<hash>-af-heart-48k.mp3` — a new script, voice or encoding is a new URL. */
 export function clipAudioFile(key: string, hash: string, voice: string, enc?: string): string {
   return `${key}-${hash}-${podcastSlug(voice)}${enc ? `-${enc}` : ''}.mp3`
+}
+
+/** A clip's word timings: its audio file's name, `.json` for `.mp3`. Named by the same hash, so as immutable. */
+export function clipTimingsFile(audio: string): string {
+  return audio.replace(/\.mp3$/, '.json')
+}
+
+/**
+ * A clip's word timings as the recorder writes them: one entry per line of
+ * the script, `[when the line starts, [when each of its words starts]]`, in
+ * seconds from the clip's start, a word being the line split on whitespace.
+ */
+export interface ClipTimings {
+  v: 1
+  lines: Array<[number, number[]]>
+}
+
+/** A timings file, checked: null for anything that isn't one. */
+export function parseClipTimings(raw: unknown): ClipTimings | null {
+  if (!raw || typeof raw !== 'object') return null
+  const r = raw as { v?: unknown; lines?: unknown }
+  if (r.v !== 1 || !Array.isArray(r.lines)) return null
+  const lines: ClipTimings['lines'] = []
+  for (const line of r.lines) {
+    if (!Array.isArray(line) || typeof line[0] !== 'number' || !Number.isFinite(line[0]) || !Array.isArray(line[1])) return null
+    const words = line[1] as unknown[]
+    if (!words.every(w => typeof w === 'number' && Number.isFinite(w))) return null
+    lines.push([line[0], words as number[]])
+  }
+  return { v: 1, lines }
 }
 
 /** Whether a recording was made from the script the vault has now. */

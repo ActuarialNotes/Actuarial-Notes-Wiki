@@ -10,13 +10,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
+  cachedPlanFits,
   generateStudyPlan,
   loadCachedStudyPlan,
   loadStudyPlanConfig,
   saveCachedStudyPlan,
   saveStudyPlanConfig,
   todayISO,
-  PLAN_CACHE_VERSION,
   type StudyPlan,
   type StudyPlanConfig,
 } from '@/lib/studyPlan'
@@ -141,16 +141,8 @@ export function useStudyPlan(
     setLoading(true)
 
     const today = todayISO()
-    // A cached plan is today's only if it was built from this config and this
-    // exam date — the date sets the pace whenever no ready date is chosen, so a
-    // plan built for the old date is the wrong schedule. A plan cached before
-    // the date was recorded (examDate undefined) is taken as it stands.
-    const planMatches = (p: StudyPlan) =>
-      !!p.config &&
-      p.config.targetReadyDate === config.targetReadyDate &&
-      p.config.targetStrengthLevel === config.targetStrengthLevel &&
-      sameVacation(p.config, config) &&
-      (p.examDate === undefined || p.examDate === examDate)
+    const fits = (p: StudyPlan | null | undefined): p is StudyPlan =>
+      cachedPlanFits(p, { today, config, examDate })
 
     // Explicit regenerate() bypasses every cache and rebuilds from scratch.
     const force = forceRegenRef.current
@@ -158,7 +150,7 @@ export function useStudyPlan(
 
     // 1. Server plan wins — it's the cross-device source of truth. Mirror it to
     //    localStorage so offline refreshes stay consistent with other devices.
-    if (!force && serverPlan && serverPlan.planVersion === PLAN_CACHE_VERSION && serverPlan.generatedDate === today && planMatches(serverPlan)) {
+    if (!force && fits(serverPlan)) {
       saveCachedStudyPlan(serverPlan)
       setPlan(serverPlan)
       setLoading(false)
@@ -168,7 +160,7 @@ export function useStudyPlan(
     // 2. Local cache (same-day stability when the server has no plan yet).
     //    Push it up so other devices converge on this plan.
     const cached = loadCachedStudyPlan(examId)
-    if (!force && cached && cached.generatedDate === today && planMatches(cached)) {
+    if (!force && fits(cached)) {
       setPlan(cached)
       setLoading(false)
       updateStudyPlanCache(examId, cached).catch(() => { /* best-effort */ })

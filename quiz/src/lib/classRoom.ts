@@ -21,6 +21,7 @@
 
 import { FINISH, VOTE_SECONDS, type PathItem } from './classes'
 import { ANIMAL_TYPES, parseAvatarUrl, serializeAvatar } from './avatar'
+import { REACTIONS, parseHolds, type Hold } from './classSitting'
 
 /** Bumped when a message's shape changes, so two builds don't misread each other. */
 export const ROOM_VERSION = 2
@@ -47,6 +48,8 @@ export interface RoomEntry {
   path: PathItem[]
   /** The reader's Gem Shop animal (`roomAvatar`), or null: their icon in the room and the chat. */
   avatar: string | null
+  /** The holds its sitting has stood still for (the leader's word on them). */
+  holds: Hold[]
 }
 
 const MAX_NAME = 40
@@ -85,7 +88,8 @@ export function parseRoomEntry(raw: unknown): RoomEntry | null {
   const start = num(r.start)
   const since = num(r.since)
   const path = parsePath(r.path)
-  return id && name && start != null && since != null && path ? { id, name, start, since, path, avatar: roomAvatar(r.avatar) } : null
+  const holds = parseHolds(r.holds)
+  return id && name && start != null && since != null && path && holds ? { id, name, start, since, path, avatar: roomAvatar(r.avatar), holds } : null
 }
 
 /** Presence as it arrives (any shape, possibly repeated) → one entry per id. */
@@ -220,7 +224,47 @@ export interface PathMessage {
   path: PathItem[]
 }
 
-export type RoomMessage = ChatMessage | AnswerMessage | VoteMessage | PathMessage
+/** A hand raised or lowered; `at` is the sitting's raw clock when it was. */
+export interface HandMessage {
+  t: 'hand'
+  v: number
+  from: string
+  start: number
+  up: boolean
+  at: number
+}
+
+/** What the hand that stopped the class chose to hear again (a part's id), or null to carry on. */
+export interface PickMessage {
+  t: 'pick'
+  v: number
+  from: string
+  start: number
+  /** The hold it answers, by its start. */
+  hold: number
+  part: string | null
+}
+
+/** The leader's holds, sent the moment one opens or closes. */
+export interface HoldsMessage {
+  t: 'holds'
+  v: number
+  from: string
+  start: number
+  holds: Hold[]
+}
+
+/** A reaction to a chat message; a second one from the same reader takes it back. */
+export interface ReactMessage {
+  t: 'react'
+  v: number
+  from: string
+  /** The message's id. */
+  target: string
+  emoji: string
+}
+
+export type RoomMessage = ChatMessage | AnswerMessage | VoteMessage | PathMessage | HandMessage | PickMessage | HoldsMessage | ReactMessage
 
 export function parseRoomMessage(raw: unknown): RoomMessage | null {
   if (!raw || typeof raw !== 'object') return null
@@ -247,6 +291,28 @@ export function parseRoomMessage(raw: unknown): RoomMessage | null {
     const choice = r.choice === FINISH ? FINISH : str(r.choice, MAX_CONCEPT)
     if (!from || start == null || round == null || round < 0 || round > MAX_PATH || !Number.isInteger(round) || !choice) return null
     return { t: 'vote', v: ROOM_VERSION, from, start, round, choice }
+  }
+  if (r.t === 'hand') {
+    const at = num(r.at)
+    if (!from || start == null || typeof r.up !== 'boolean' || at == null || at < 0) return null
+    return { t: 'hand', v: ROOM_VERSION, from, start, up: r.up, at }
+  }
+  if (r.t === 'pick') {
+    const hold = num(r.hold)
+    const part = r.part === null ? null : typeof r.part === 'string' && /^[a-z]{1,20}$/.test(r.part) ? r.part : undefined
+    if (!from || start == null || hold == null || part === undefined) return null
+    return { t: 'pick', v: ROOM_VERSION, from, start, hold, part }
+  }
+  if (r.t === 'holds') {
+    const holds = parseHolds(r.holds)
+    if (!from || start == null || !holds) return null
+    return { t: 'holds', v: ROOM_VERSION, from, start, holds }
+  }
+  if (r.t === 'react') {
+    const target = str(r.target, 64)
+    const emoji = (REACTIONS as readonly string[]).includes(r.emoji as string) ? (r.emoji as string) : null
+    if (!from || !target || !emoji) return null
+    return { t: 'react', v: ROOM_VERSION, from, target, emoji }
   }
   if (r.t === 'path') {
     const path = parsePath(r.path)

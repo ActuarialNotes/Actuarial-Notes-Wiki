@@ -4,7 +4,7 @@ import { installWikiBundle } from '@/lib/wikiBundle'
 import { parseExamPage } from '@/lib/examPage'
 import { examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
 import { checkBank, classObjectives, pickCheck, planExamClass, type ClassObjective, type ClassPlan, type PathItem } from '@/lib/classes'
-import { isCurrentClip, type PodcastClip } from '@/lib/podcast'
+import { isCurrentClip, podcastSlug, type PodcastClip } from '@/lib/podcast'
 import { entryRefToRepoPath, examDisplayName } from '@/lib/wikiRoutes'
 import { loadParsedQuestions } from '@/lib/parsedQuestions'
 import type { Question } from '@/lib/parser'
@@ -83,12 +83,14 @@ export function useClassData(examFileName: string, enabled: boolean): ClassData 
       checks[c] = q?.id ?? null
       if (q) questions.set(q.id, q)
     }
+    const formulas: Record<string, boolean> = {}
+    for (const c of objectives.flatMap(o => o.concepts)) if (sources.formulas.has(podcastSlug(c))) formulas[c] = true
     const cache = new Map<string, ClassPlan>()
     const planFor = (path: readonly PathItem[]) => {
       const key = JSON.stringify(path)
       let plan = cache.get(key)
       if (!plan) {
-        plan = planExamClass({ objectives, path, clips: sources.clips, isCurrent, checks })
+        plan = planExamClass({ objectives, path, clips: sources.clips, isCurrent, checks, formulas })
         if (cache.size > 200) cache.clear()
         cache.set(key, plan)
       }

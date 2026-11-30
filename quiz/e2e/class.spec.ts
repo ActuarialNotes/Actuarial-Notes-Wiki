@@ -76,7 +76,8 @@ test('an exam\'s class is opened from Today, steered by votes, in a room two rea
   await page.screenshot({ path: 'test-results/class-vote.png' })
   await vote.getByRole('radio').first().click()
   await expect(page.getByRole('img', { name: /^Ami, (speaking|reading a formula)$/ })).toBeVisible({ timeout: 15_000 })
-  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
+  // Following the room there is no Pause: a hand stops the class.
+  await expect(page.getByTestId('class-hand')).toHaveText(/Raise hand/)
   await page.screenshot({ path: 'test-results/class-speaking.png' })
 
   // A second reader sees the class running on Today, and joins it where it is.
@@ -93,6 +94,23 @@ test('an exam\'s class is opened from Today, steered by votes, in a room two rea
   await input.fill('Is LAE in the pure premium here?')
   await page.getByRole('button', { name: 'Send' }).first().click()
   await expect(other.getByTestId('class-chat')).toContainText('Is LAE in the pure premium here?', { timeout: 10_000 })
+
+  // A hand: with two in the room, one is not enough; the second stops the class for both.
+  // (The two pages share one browser's sign-in, so both go by the second reader's name.)
+  const hand = page.getByTestId('class-hand')
+  if (await hand.isVisible()) {
+    await hand.click()
+    await expect(hand).toHaveText(/Lower hand · 1 of 2/)
+    await expect(other.getByTestId('class-chat')).toContainText(/raised a hand/, { timeout: 10_000 })
+    await other.getByTestId('class-hand').click()
+    const hold = page.getByTestId('class-hold')
+    await expect(hold).toContainText('What should Ami go over?', { timeout: 10_000 })
+    await expect(other.getByTestId('class-hold')).toContainText(/has a question/, { timeout: 10_000 })
+    await page.screenshot({ path: 'test-results/class-hold.png' })
+    await hold.getByRole('button', { name: 'Never mind, carry on' }).click()
+    await expect(hold).toBeHidden({ timeout: 10_000 })
+    await expect(other.getByTestId('class-hold')).toBeHidden({ timeout: 10_000 })
+  }
 
   // Not every concept has a multiple-choice check (most of Exam 5's bank is written answers):
   // the room votes on, both taking the first option, until a check comes up.

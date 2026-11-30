@@ -423,7 +423,9 @@ order below stands.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
 - **L31: classes, taught by Ami (proposed 2026-11-30; built the same day, Pro; reworked the same
-  day).** **One class per exam**, opened from **Today** (a row under the podcast saying who is in
+  day; v2 built 2026-12-01: Ami's canvas, players as icons, Raise hand, asides, a quicker chat,
+  silence in the track for a locked screen, and a class that runs on ten minutes after the room
+  empties then pauses, `docs/classes.md` §11).** **One class per exam**, opened from **Today** (a row under the podcast saying who is in
   it now). It is **on demand**: the first reader into an empty room starts it, the next joins it
   where it is, and it ends when the last one leaves. **The room steers it by voting**: after each
   concept a vote offers the next concept of the objective, the next of a few other objectives, and
@@ -1364,7 +1366,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/actuaria-online.md` | — | — | 🗑 **Deleted** 2026-11-11, with Actuaria | — |
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
-| `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro; Ami answering the room planned | 2026-11-30 |
+| `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro, v2 (§11) too; Ami answering the room planned | 2026-12-01 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |
 | `docs/community-strategy.md` | Review: leagues, live classes and Community together | X14, D38–D41 | Active: Coming soon built | 2026-11-30 |
 | `docs/visual-noise-review.md` | Backlog: UI copy | X8 | Active. Its line references are stale | 2026-10-05 |

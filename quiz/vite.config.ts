@@ -32,7 +32,7 @@ import { renderStaticPage, staticBody } from './src/lib/seoPrerender'
 import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, questionMarkdown, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
 import { parseAllQuestions, type Question } from './src/lib/parser'
 import { contentPathFromVerification } from './src/lib/verification'
-import { buildScriptHashes } from './src/lib/podcastScripts'
+import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
 import { isSyllabusPage } from './src/lib/wikiParser'
 
 const REPO_ROOT = path.resolve(__dirname, '..')
@@ -321,7 +321,7 @@ function podcastScriptsPlugin(): Plugin {
         const markdown = await readFile(path.join(REPO_ROOT, 'Concepts', name), 'utf-8').catch(() => null)
         if (markdown != null) pages.push({ name: name.replace(/\.md$/i, ''), markdown })
       }
-      return `export default ${JSON.stringify(buildScriptHashes(pages))}`
+      return `export default ${JSON.stringify(buildScriptHashes(pages))}\nexport const formulas = ${JSON.stringify(buildFormulaSlugs(pages))}`
     },
   }
 }

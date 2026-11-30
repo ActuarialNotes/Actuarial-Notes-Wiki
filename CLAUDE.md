@@ -1630,6 +1630,15 @@ Other important `lib/` modules:
   `lib/todayAnalytics.ts`; Pro only; `/dashboard/analytics` redirects to Today and opens it). A
   square (`components/today/ConceptSquares.tsx`) names its concept when pointed at and opens it in
   the concept popup.
+- `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
+  the session"): `planSessionQuiz` draws today's session as one quiz on Today — the misses, the
+  fewest questions covering every concept (`selectQuestionsForCoverage`, whose `onPick` reports
+  each pick), the top-up — and returns the record the intro plays (the pool, each pick, the
+  questions held back, concept pairs' shared counts, a seeded random draw for comparison). Its
+  one new rule: no question brings in a New concept outside today's Learn, unless nothing else
+  is left. Start hands the ids to the builder (`SessionMistakes.quiz`), which launches them as
+  they are. The intro is `components/today/SessionIntro.tsx` (lazy; a tap anywhere skips it;
+  reduced motion shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
 - `readingRoutes.ts` — **readings in the daily study plan** (`docs/study-plan-generation.md`,
   "Readings"): Today's card lists a **Read** step above the session's steps, the fewest readings
   that cover the day's Learn concepts. Derived, never scheduled: the plan engine, its cache, the

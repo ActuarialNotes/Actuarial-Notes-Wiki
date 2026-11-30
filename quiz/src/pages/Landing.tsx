@@ -287,6 +287,13 @@ export default function Landing() {
     // Every concept is covered first (one question can cover several), then
     // the rest are more questions on the same concepts. No plan is needed, so
     // a free reader's session launches the same way.
+    // Drawn on Today already, the quiz the session intro showed: asked as it is.
+    const drawn = sessionMistakes?.quiz
+    if (drawn && drawn.ids.every(id => known.has(id))) {
+      const launched = launchIds(drawn.ids, true)
+      if (launched) storeQuizSteps(drawn.steps)
+      return launched
+    }
     const sessionConcepts = sessionMistakes?.concepts ?? []
     if (sessionConcepts.length > 0) {
       const fixing = new Set(mistakeIds)

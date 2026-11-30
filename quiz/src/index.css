@@ -2624,3 +2624,24 @@ summary .katex-display,
     scale: none;
   }
 }
+
+/* Today's session intro (components/today/SessionIntro.tsx): a log line slides
+   in at the foot, the task in progress shimmers, and a pick's lines draw out
+   from its question to the concepts it covers. */
+@keyframes session-intro-in { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 44px; } }
+.session-intro-line { animation: session-intro-in 220ms ease-out backwards; flex: none; }
+.session-intro-row { animation: session-intro-in 260ms ease-out backwards; }
+@keyframes session-intro-shimmer { from { background-position: 120% 0; } to { background-position: -130% 0; } }
+.session-intro-shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted-foreground)) 0%, hsl(var(--foreground)) 40%, hsl(var(--muted-foreground)) 80%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: session-intro-shimmer 1.3s linear infinite;
+}
+@keyframes session-intro-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.session-intro-draw { stroke-dasharray: 1; animation: session-intro-draw 400ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .session-intro-line, .session-intro-row, .session-intro-draw, .session-intro-shimmer { animation: none; }
+  .session-intro-shimmer { color: hsl(var(--foreground)); }
+}

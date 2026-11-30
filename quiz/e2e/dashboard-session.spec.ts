@@ -243,3 +243,59 @@ test('a day in the week row takes the card, under its date, and Back to today re
   await expect(card.getByRole('heading', { level: 1 })).toHaveText('Wed, Nov 11')
   await page.screenshot({ path: 'test-results/today-next-week.png' })
 })
+
+// The session intro (components/today/SessionIntro.tsx): Start plays the draw
+// before the first question, and the quiz it launches is the one it showed.
+test.describe('the session intro', () => {
+  test.use({ reducedMotion: 'no-preference' })
+  test.setTimeout(60_000)
+
+  test('Start plays the draw, logs each task, and launches the quiz it drew', async ({ page }) => {
+    await setUp(page, true, 120)
+    await page.goto('/dashboard')
+    const start = page.getByTestId('today-start')
+    await expect(start).toBeVisible({ timeout: 30_000 })
+    // The longest the intro's list of questions gets: the quiz it hands over.
+    await page.evaluate(() => {
+      const w = window as unknown as { introMax: number }
+      w.introMax = 0
+      setInterval(() => { w.introMax = Math.max(w.introMax, document.querySelectorAll('[data-testid=session-intro] ol li').length) }, 50)
+    })
+    await start.click()
+    const intro = page.getByRole('dialog', { name: "Starting today's session" })
+    await expect(intro).toBeVisible()
+    await expect(intro.getByRole('heading', { name: "Today's session" })).toBeVisible()
+    await expect(intro.getByRole('heading', { name: 'Choosing your questions' })).toBeVisible({ timeout: 10_000 })
+    await expect(intro.getByText(/questions? tests? today's concepts\./)).toBeVisible({ timeout: 10_000 })
+    await expect(intro.getByText(/of \d+ covered/).first()).toBeVisible({ timeout: 10_000 })
+    await page.screenshot({ path: 'test-results/session-intro.png' })
+    await expect(page).toHaveURL(/\/quiz\?selection=stored/, { timeout: 30_000 })
+    const shown = await page.evaluate(() => (window as unknown as { introMax: number }).introMax)
+    const ids = await page.evaluate(() => JSON.parse(sessionStorage.getItem('actuarial_selected_ids') ?? '[]') as string[])
+    // Every question the intro listed is the quiz, and the misses go first.
+    expect(ids.length).toBe(shown)
+    expect(MISSED).toContain(ids[0])
+  })
+
+  test('Skip goes straight to the quiz', async ({ page }) => {
+    await setUp(page, true, 120)
+    await page.goto('/dashboard')
+    await page.getByTestId('today-start').click({ timeout: 30_000 })
+    const intro = page.getByRole('dialog', { name: "Starting today's session" })
+    await intro.getByRole('button', { name: 'Skip' }).click()
+    await expect(page).toHaveURL(/\/quiz\?selection=stored/, { timeout: 30_000 })
+    await expect(intro).toHaveCount(0)
+  })
+
+  test('a tap anywhere skips it too', async ({ page }) => {
+    await setUp(page, true, 120)
+    await page.goto('/dashboard')
+    await page.getByTestId('today-start').click({ timeout: 30_000 })
+    const intro = page.getByRole('dialog', { name: "Starting today's session" })
+    await expect(intro.getByRole('heading', { name: 'Choosing your questions' })).toBeVisible({ timeout: 10_000 })
+    await intro.click({ position: { x: 195, y: 600 } })
+    // At once, not when the intro would have ended.
+    await expect(page).toHaveURL(/\/quiz\?selection=stored/, { timeout: 3_000 })
+    await expect(intro).toHaveCount(0)
+  })
+})

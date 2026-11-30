@@ -204,10 +204,12 @@ interface AnimalIconProps {
   animal: AnimalType
   palette: AnimalPalette
   size: number
+  /** Draw the round tinted plate behind the head (default). Off, the head alone: the Gem Shop's silhouettes. */
+  plate?: boolean
 }
 
 /** One character as a round icon, `size` px across. */
-export function AnimalIcon({ animal, palette, size }: AnimalIconProps) {
+export function AnimalIcon({ animal, palette, size, plate = true }: AnimalIconProps) {
   const clipId = `animal${useId().replace(/:/g, '')}`
   const small = size <= SMALL_SIZE
   const Drawing = ART[animal]
@@ -219,7 +221,7 @@ export function AnimalIcon({ animal, palette, size }: AnimalIconProps) {
         </clipPath>
       </defs>
       <g clipPath={`url(#${clipId})`}>
-        <circle cx="32" cy="32" r="32" fill={mixHex(palette.belly, '#ffffff', 0.4)} />
+        {plate && <circle cx="32" cy="32" r="32" fill={mixHex(palette.belly, '#ffffff', 0.4)} />}
         <Drawing p={palette} w={LINE * (small ? SMALL_LINE_SCALE : 1)} detail={!small} />
       </g>
     </svg>

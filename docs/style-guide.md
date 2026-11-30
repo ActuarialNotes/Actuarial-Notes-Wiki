@@ -1278,6 +1278,16 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
 - **The league's table**: a row is rank, name and XP; the reader's row is filled in the text
   colour with 14px corners; the Promoted and Relegated lines are a 13px bold label with an arrow
   and a hairline running to the edge.
+- **The Gem Shop** (`pages/GemShop.tsx` over `lib/gemShop.ts`, `/store/gems`) is drawn from the
+  same pieces: the top row with the balance as an outlined pill, then a **stage** (the reader's
+  character, bobbing, in what they wear, its banner as an outlined label and the collection as a
+  `Meter`), **Saving for** (the cheapest thing out of reach, or the one pinned, counted in right
+  answers: a gem a right answer), the shelf as outlined tiles three to a row, and **Earn gems**
+  as a `RowGroup`. A thing not yet owned is its **silhouette** in a dashed ring (`AnimalIcon`'s
+  `plate={false}` under `.gem-ghost`); a tile opens a popup whose main button is the one thing to
+  do (Buy, Wear it, Save for this…), and a purchase fills the silhouette with its colours and
+  throws gems up from it (`.gem-reveal`, `.gem-fly`; still under reduced motion). The
+  characters' own colours are the only hues on the screen.
 
 ### 13.10 Practice's pieces
 

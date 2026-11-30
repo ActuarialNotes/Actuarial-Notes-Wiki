@@ -1,0 +1,177 @@
+// The Gem Shop as data (pages/GemShop.tsx): the things gems buy, laid out as
+// six families (a character and its skins), what a reader owns of them, what
+// each one's button says, and the one thing the reader is saving for.
+//
+// A gem is paid for every right answer (stores/quizStore.ts, `award_gems` with
+// the quiz's correct count), so a gap in gems is that many right answers.
+
+import type { AnimalType } from './avatar'
+import { CHARACTERS, type CharacterRarity } from './characters'
+import { COSMETICS } from './cosmetics'
+
+export interface ShopItem {
+  /** The id `purchase_cosmetic` is called with (`character:owl`, `owl:snowy`). */
+  id: string
+  kind: 'character' | 'skin'
+  animal: AnimalType
+  /** A skin's variant; none for a character in its own colours. */
+  variantKey?: string
+  name: string
+  price: number
+  rarity: CharacterRarity
+  quote?: string
+  proOnly?: boolean
+}
+
+/** Every character in its own colours, in the shop's order. */
+export const CHARACTER_ITEMS: readonly ShopItem[] = CHARACTERS.map(c => ({
+  id: c.purchaseId,
+  kind: 'character',
+  animal: c.animal,
+  name: c.label,
+  price: c.priceGems,
+  rarity: c.rarity,
+  quote: c.quote,
+}))
+
+// The Custom Badge is in the catalogue but nothing draws a profile badge yet,
+// so it isn't offered: a reader would pay 100 gems for something shown nowhere.
+/** Every skin the shop sells. */
+export const SKIN_ITEMS: readonly ShopItem[] = COSMETICS
+  .filter(c => c.type === 'variant' && c.animal && c.variantKey)
+  .map(c => ({
+    id: c.id,
+    kind: 'skin',
+    animal: c.animal!,
+    variantKey: c.variantKey,
+    name: c.variantName,
+    price: c.priceGems,
+    rarity: c.rarity,
+    proOnly: c.proOnly,
+  }))
+
+/** Everything gems buy, a character before its skins. */
+export const SHOP_ITEMS: readonly ShopItem[] = CHARACTER_ITEMS.flatMap(c => [
+  c,
+  ...SKIN_ITEMS.filter(s => s.animal === c.animal),
+])
+
+export interface ShopFamily {
+  animal: AnimalType
+  name: string
+  items: ShopItem[]
+}
+
+/** The six families: a character, then its skins. */
+export const SHOP_FAMILIES: readonly ShopFamily[] = CHARACTER_ITEMS.map(c => ({
+  animal: c.animal,
+  name: c.name,
+  items: SHOP_ITEMS.filter(i => i.animal === c.animal),
+}))
+
+export function itemById(id: string): ShopItem | undefined {
+  return SHOP_ITEMS.find(i => i.id === id)
+}
+
+/** The character an item is worn on. */
+export function characterOf(item: ShopItem): ShopItem {
+  return CHARACTER_ITEMS.find(c => c.animal === item.animal)!
+}
+
+/** Whether the reader has it: a free character always, anything else once bought. */
+export function isOwned(item: ShopItem, owned: ReadonlySet<string>): boolean {
+  return item.price === 0 || owned.has(item.id)
+}
+
+/** What is being worn: the character, and its skin if any. */
+export interface Wearing {
+  animal: AnimalType | null
+  variantKey: string | null
+}
+
+export function isWearing(item: ShopItem, wearing: Wearing): boolean {
+  if (item.animal !== wearing.animal) return false
+  return item.kind === 'character' ? !wearing.variantKey : item.variantKey === wearing.variantKey
+}
+
+/** How many of the shop's things the reader has, of how many. */
+export function collection(owned: ReadonlySet<string>, items: readonly ShopItem[] = SHOP_ITEMS): { owned: number; total: number } {
+  return { owned: items.filter(i => isOwned(i, owned)).length, total: items.length }
+}
+
+/** What an item's button can do for this reader. */
+export type ItemState =
+  | 'wearing'
+  | 'owned'
+  | 'sign-in'
+  | 'needs-character'
+  | 'needs-pro'
+  | 'affordable'
+  | 'short'
+
+export function itemState(
+  item: ShopItem,
+  ctx: { signedIn: boolean; owned: ReadonlySet<string>; wearing: Wearing; balance: number; isPro: boolean },
+): ItemState {
+  if (isOwned(item, ctx.owned)) return isWearing(item, ctx.wearing) ? 'wearing' : 'owned'
+  if (!ctx.signedIn) return 'sign-in'
+  if (item.kind === 'skin' && !isOwned(characterOf(item), ctx.owned)) return 'needs-character'
+  if (item.proOnly && !ctx.isPro) return 'needs-pro'
+  return ctx.balance >= item.price ? 'affordable' : 'short'
+}
+
+/** Gems still to earn before the price is reached: never below 0. */
+export function gemsToGo(price: number, balance: number): number {
+  return Math.max(0, Math.ceil(price - balance))
+}
+
+/**
+ * The thing the reader is saving for. The one they pinned, while they don't
+ * own it; else the cheapest thing they can't yet afford (a skin only once its
+ * character is theirs). None when everything left is within reach.
+ */
+export function savingGoal(
+  owned: ReadonlySet<string>,
+  balance: number,
+  pinned: string | null,
+  items: readonly ShopItem[] = SHOP_ITEMS,
+): ShopItem | null {
+  const pin = pinned ? items.find(i => i.id === pinned) : undefined
+  if (pin && !isOwned(pin, owned)) return pin
+  const out = items
+    .filter(i => !isOwned(i, owned) && !i.proOnly && i.price > balance)
+    .filter(i => i.kind === 'character' || isOwned(characterOf(i), owned))
+    .sort((a, b) => a.price - b.price)
+  return out[0] ?? null
+}
+
+/** How many of the things not yet owned the balance would buy now. */
+export function affordableCount(
+  owned: ReadonlySet<string>,
+  balance: number,
+  items: readonly ShopItem[] = SHOP_ITEMS,
+): number {
+  return items
+    .filter(i => !isOwned(i, owned) && !i.proOnly && i.price <= balance)
+    .filter(i => i.kind === 'character' || isOwned(characterOf(i), owned))
+    .length
+}
+
+/** The pinned goal, kept in the browser. */
+export const GOAL_KEY = 'actuarial_gem_goal'
+
+export function loadGoal(): string | null {
+  try { return localStorage.getItem(GOAL_KEY) } catch { return null }
+}
+
+export function saveGoal(id: string | null): void {
+  try {
+    if (id) localStorage.setItem(GOAL_KEY, id)
+    else localStorage.removeItem(GOAL_KEY)
+  } catch { /* the goal is a convenience */ }
+}
+
+/** A rarity's word on screen. */
+export function rarityLabel(rarity: CharacterRarity): string {
+  return rarity === 'free' ? 'Free' : rarity.charAt(0).toUpperCase() + rarity.slice(1)
+}

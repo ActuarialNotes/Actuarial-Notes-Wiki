@@ -770,6 +770,49 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   .designation-foil--hero::after { animation: none; }
 }
 
+/* ── The Gem Shop (pages/GemShop.tsx) ────────────────────────────────────────
+   The character on the stage breathes; a thing not yet owned is its shape
+   alone, a ghost in the line's weight; a purchase fills it with its colours
+   and sends a handful of gems up from the button. */
+@keyframes gem-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.gem-bob { animation: gem-bob 3.2s ease-in-out infinite; }
+@keyframes gem-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.18; }
+  50% { transform: scaleX(0.82); opacity: 0.1; }
+}
+.gem-shadow { animation: gem-shadow 3.2s ease-in-out infinite; }
+.gem-ghost { filter: brightness(0); opacity: 0.22; }
+.dark .gem-ghost { filter: brightness(0) invert(1); opacity: 0.3; }
+@keyframes gem-reveal {
+  0% { filter: brightness(0); transform: scale(0.9); }
+  55% { filter: brightness(1.4); transform: scale(1.12); }
+  100% { filter: none; transform: scale(1); }
+}
+.gem-reveal { animation: gem-reveal 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes gem-fly {
+  0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--gem-dx), var(--gem-dy)) scale(1) rotate(var(--gem-spin)); opacity: 0; }
+}
+.gem-fly { animation: gem-fly 900ms cubic-bezier(0.15, 0.7, 0.3, 1) both; }
+@keyframes gem-sheen {
+  0% { background-position: 150% 0; }
+  100% { background-position: -50% 0; }
+}
+.gem-rare-sheen {
+  background-image: linear-gradient(115deg, transparent 35%, hsl(var(--foreground) / 0.08) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: gem-sheen 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gem-bob, .gem-shadow, .gem-rare-sheen, .gem-fly { animation: none; }
+  .gem-fly { opacity: 0; }
+  .gem-reveal { animation-duration: 1ms; }
+}
+
 /* The concept popup's title is a control — it opens the page's action menu —
    so it is drawn as a link: a 2px underline in the text's own colour. */
 .action-title-underline {

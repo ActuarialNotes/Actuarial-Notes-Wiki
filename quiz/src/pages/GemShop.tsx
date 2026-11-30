@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Check, ChevronLeft, Gem, Loader2, Lock, Star } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Gem, Loader2, Lock, Sparkles } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useGems } from '@/hooks/useGems'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -8,10 +8,12 @@ import { useExamProgress } from '@/contexts/examProgress'
 import { supabase } from '@/lib/supabase'
 import { playSound } from '@/lib/soundEngine'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
-import { serializeAvatar, ANIMAL_LABELS, type AnimalType } from '@/lib/avatar'
-import { ProBadge } from '@/components/ProBadge'
-import { COSMETICS, type Cosmetic, type CosmeticRarity } from '@/lib/cosmetics'
-import { CHARACTERS, type CharacterDefinition, type CharacterRarity } from '@/lib/characters'
+import { AnimalIcon } from '@/components/AnimalIcon'
+import { getAnimalPalette } from '@/lib/cosmetics'
+import { AnimatedNumber } from '@/components/AnimatedNumber'
+import { CheckMark } from '@/components/CheckMark'
+import { serializeAvatar, type AnimalType } from '@/lib/avatar'
+import { CORE_QUESTS, REVIVE_QUESTS, SPECIAL_QUESTS } from '@/data/quests'
 import {
   DESIGNATION_BANNERS,
   CUSTOM_BANNER_PRICE,
@@ -23,54 +25,94 @@ import {
   parseBanner,
   type BannerEquip,
 } from '@/lib/banners'
+import {
+  CHARACTER_ITEMS,
+  SHOP_FAMILIES,
+  affordableCount,
+  characterOf,
+  collection,
+  gemsToGo,
+  itemById,
+  itemState,
+  loadGoal,
+  rarityLabel,
+  saveGoal,
+  savingGoal,
+  type ItemState,
+  type ShopItem,
+  type Wearing,
+} from '@/lib/gemShop'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
-import { backLabel, useBack } from '@/hooks/useBack'
+import { OUTLINE_CARD, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Meter, Row, RowGroup, YouScreen } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
-
-// The Custom Badge is in the catalogue but nothing draws a profile badge yet,
-// so it isn't offered: a reader would pay 100 gems for something shown
-// nowhere. Put it back once a surface shows it.
-const SHOP_COSMETICS = COSMETICS.filter(c => c.type !== 'badge')
 
 type StoreTab = 'characters' | 'skins' | 'banners'
 
-const STORE_TABS: StoreTab[] = ['characters', 'skins', 'banners']
+const STORE_TABS: { value: StoreTab; label: string }[] = [
+  { value: 'characters', label: 'Characters' },
+  { value: 'skins', label: 'Skins' },
+  { value: 'banners', label: 'Banners' },
+]
 
 function tabFromParam(value: string | null): StoreTab {
-  return STORE_TABS.find(t => t === value) ?? 'characters'
+  return STORE_TABS.find(t => t.value === value)?.value ?? 'characters'
 }
 
-type AnyRarity = CharacterRarity | CosmeticRarity
+const QUEST_GEMS = [...CORE_QUESTS, ...REVIVE_QUESTS, ...SPECIAL_QUESTS].map(q => q.gems)
+const QUEST_RANGE = `${Math.min(...QUEST_GEMS)} to ${Math.max(...QUEST_GEMS)} gems`
 
-const RARITY_STYLES: Record<AnyRarity, string> = {
-  free:   'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
-  common: 'bg-slate-400/15 text-slate-500 dark:text-slate-400',
-  rare:   'bg-violet-500/15 text-violet-600 dark:text-violet-400',
-  mythic: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
+
+function avatarOf(item: ShopItem): string {
+  return serializeAvatar({ type: 'animal', value: item.animal, variant: item.variantKey })
 }
 
-function RarityBadge({ rarity }: { rarity: AnyRarity }) {
-  const label = rarity === 'free' ? 'Free' : rarity.charAt(0).toUpperCase() + rarity.slice(1)
+/** A price as the shop prints it: the figure and a gem. */
+function Price({ gems, className }: { gems: number; className?: string }) {
   return (
-    <span className={cn('inline-block text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest', RARITY_STYLES[rarity])}>
-      {label}
+    <span className={cn('inline-flex items-center gap-1 tabular-nums', className)}>
+      {gems}
+      <Gem className="h-[15px] w-[15px]" strokeWidth={2.25} aria-hidden="true" />
+      <span className="sr-only">gems</span>
     </span>
   )
 }
 
 /**
- * The **Gem Shop** — where the gems earned for correct answers are spent on
- * characters, skins and banners. It is a corner of the Store
- * (`/store/gems`): the Store itself is real products, bought from their
- * sellers (`pages/Store.tsx`); this is the one place in it where something is
- * bought here, with gems.
+ * A thing on the shelf, drawn. Owned, in its colours on its plate; not yet,
+ * the head's shape alone inside a dashed ring, so the shelf reads as a
+ * collection with gaps to fill.
+ */
+function Portrait({ item, owned, size }: { item: ShopItem; owned: boolean; size: number }) {
+  if (owned) return <AvatarDisplay avatarUrl={avatarOf(item)} initials="" size={size} />
+  return (
+    <span
+      className="inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-border"
+      style={{ width: size, height: size }}
+    >
+      <span className="gem-ghost inline-flex">
+        <AnimalIcon animal={item.animal} palette={getAnimalPalette(item.animal, item.variantKey)} size={size} plate={false} />
+      </span>
+    </span>
+  )
+}
+
+/**
+ * The **Gem Shop** — where the gems earned for right answers are spent on
+ * characters, skins and banners. It is a corner of the Store (`/store/gems`):
+ * the Store itself is real products, bought from their sellers
+ * (`pages/Store.tsx`); this is the one place in it where something is bought
+ * here, with gems. What it sells and what each button says is `lib/gemShop.ts`.
+ *
+ * The reader's character stands on a stage at the top, wearing what they wear;
+ * a thing not yet owned is drawn as its shape alone, so the shelf reads as a
+ * collection to fill; and the next thing out of reach is the goal, counted in
+ * right answers.
  */
 export default function GemShop() {
   const navigate = useNavigate()
-  const back = useBack({ to: '/store', label: 'Store' })
   const { user } = useAuth()
   const { isPro, isBetaTester, loading: subLoading } = useSubscription()
   const { balance, loading: gemsLoading, refresh: refreshGems } = useGems()
@@ -78,41 +120,43 @@ export default function GemShop() {
   const [searchParams] = useSearchParams()
 
   const [shownTab, setActiveTab] = useState<StoreTab>(() => tabFromParam(searchParams.get('tab')))
-  const [skinAnimalFilter, setSkinAnimalFilter] = useState<AnimalType | null>(null)
 
   // All owned IDs from user_cosmetics (characters + paints + banner:custom)
   const [ownedIds, setOwnedIds] = useState<Set<string>>(new Set())
   // Free banner ownership from user_banners
   const [ownedBanners, setOwnedBanners] = useState<Set<string>>(new Set())
 
-  // Equipped state parsed from user metadata
+  // What is worn, parsed from user metadata
   const [equippedAnimal, setEquippedAnimal] = useState<AnimalType | null>(null)
-  const [equippedPaint, setEquippedPaint] = useState<string | null>(null)
+  const [equippedVariant, setEquippedVariant] = useState<string | null>(null)
   const [equippedBanner, setEquippedBanner] = useState<BannerEquip | null>(null)
 
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [customBannerText, setCustomBannerText] = useState('')
 
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [justBought, setJustBought] = useState<string | null>(null)
+  const [pinned, setPinned] = useState<string | null>(() => loadGoal())
+
   const userId = user?.id
+  const signedIn = !!user
   const actionsReady = !subLoading
 
-  // Parse avatar from user metadata
   useEffect(() => {
     const raw = user?.user_metadata?.avatar_url as string | undefined
-    if (!raw?.startsWith('{')) { setEquippedAnimal(null); setEquippedPaint(null); return }
+    if (!raw?.startsWith('{')) { setEquippedAnimal(null); setEquippedVariant(null); return }
     try {
       const parsed = JSON.parse(raw)
       if (parsed.type === 'animal') {
         setEquippedAnimal(parsed.value as AnimalType)
-        setEquippedPaint(parsed.variant ? `${parsed.value}:${parsed.variant}` : null)
+        setEquippedVariant(parsed.variant ?? null)
       }
     } catch {
-      setEquippedAnimal(null); setEquippedPaint(null)
+      setEquippedAnimal(null); setEquippedVariant(null)
     }
   }, [user])
 
-  // Parse banner from user metadata
   useEffect(() => {
     const raw = user?.user_metadata?.banner_data as string | undefined
     const b = parseBanner(raw)
@@ -133,63 +177,54 @@ export default function GemShop() {
 
   useEffect(() => { void fetchOwned() }, [fetchOwned])
 
-  // ── Character actions ──────────────────────────────────────────────────────
+  // The fox until the reader picks a character (lib/tutor/character.ts does the same).
+  const wearing: Wearing = { animal: equippedAnimal ?? 'fox', variantKey: equippedVariant }
+  const worn = CHARACTER_ITEMS.find(c => c.animal === wearing.animal)!
+  const wornAvatar = serializeAvatar({ type: 'animal', value: wearing.animal!, variant: wearing.variantKey ?? undefined })
+  const wornSkin = wearing.variantKey ? itemById(`${wearing.animal}:${wearing.variantKey}`) : undefined
 
-  async function handleBuyCharacter(char: CharacterDefinition) {
-    if (!userId) { navigate('/auth', { state: { from: '/store/gems' } }); return }
-    setBusyId(char.purchaseId); setError(null)
+  const tally = collection(ownedIds)
+  const goal = signedIn ? savingGoal(ownedIds, balance, pinned) : null
+  const buyable = signedIn ? affordableCount(ownedIds, balance) : 0
+  const stateCtx = { signedIn, owned: ownedIds, wearing, balance, isPro }
+
+  function signIn() { navigate('/auth', { state: { from: '/store/gems' } }) }
+
+  function pin(id: string | null) {
+    saveGoal(id)
+    setPinned(id)
+  }
+
+  // ── Characters and skins ───────────────────────────────────────────────────
+
+  async function buy(item: ShopItem) {
+    if (!userId) { signIn(); return }
+    setBusyId(item.id); setError(null)
     const { error: rpcError } = await supabase.rpc('purchase_cosmetic', {
-      p_cosmetic_id: char.purchaseId,
-      p_price: char.priceGems,
+      p_cosmetic_id: item.id,
+      p_price: item.price,
     })
     if (rpcError) { setError(rpcError.message); setBusyId(null); return }
     playSound('reward')
     await Promise.all([refreshGems(), fetchOwned()])
+    if (pinned === item.id) pin(null)
+    setJustBought(item.id)
     setBusyId(null)
   }
 
-  async function handleEquipCharacter(animal: AnimalType) {
+  async function wear(item: ShopItem) {
     if (!userId) return
-    setBusyId(`equip-char:${animal}`); setError(null)
+    setBusyId(`wear:${item.id}`); setError(null)
     const { error: updateError } = await supabase.auth.updateUser({
-      data: { avatar_url: serializeAvatar({ type: 'animal', value: animal }) },
+      data: { avatar_url: avatarOf(item) },
     })
     if (updateError) { setError(updateError.message); setBusyId(null); return }
-    setEquippedAnimal(animal)
-    setEquippedPaint(null)
+    setEquippedAnimal(item.animal)
+    setEquippedVariant(item.variantKey ?? null)
     setBusyId(null)
   }
 
-  // ── Paint actions ──────────────────────────────────────────────────────────
-
-  async function handleBuyPaint(cosmetic: Cosmetic) {
-    if (!userId) { navigate('/auth', { state: { from: '/store/gems' } }); return }
-    setBusyId(cosmetic.id); setError(null)
-    const { error: rpcError } = await supabase.rpc('purchase_cosmetic', {
-      p_cosmetic_id: cosmetic.id,
-      p_price: cosmetic.priceGems,
-    })
-    if (rpcError) { setError(rpcError.message); setBusyId(null); return }
-    playSound('reward')
-    await Promise.all([refreshGems(), fetchOwned()])
-    setBusyId(null)
-  }
-
-  async function handleEquipPaint(cosmetic: Cosmetic) {
-    if (!userId) return
-    setBusyId(cosmetic.id); setError(null)
-    const { error: updateError } = await supabase.auth.updateUser({
-      data: {
-        avatar_url: serializeAvatar({ type: 'animal', value: cosmetic.animal!, variant: cosmetic.variantKey! }),
-      },
-    })
-    if (updateError) { setError(updateError.message); setBusyId(null); return }
-    setEquippedAnimal(cosmetic.animal!)
-    setEquippedPaint(cosmetic.id)
-    setBusyId(null)
-  }
-
-  // ── Banner actions ─────────────────────────────────────────────────────────
+  // ── Banners ────────────────────────────────────────────────────────────────
 
   async function handleEquipBanner(equip: BannerEquip) {
     if (!userId) return
@@ -216,14 +251,14 @@ export default function GemShop() {
     const { error: updateError } = await supabase.auth.updateUser({
       data: { banner_data: serializeBanner(equip) },
     })
-    if (!updateError) setEquippedBanner(equip)
+    if (!updateError) { setEquippedBanner(equip); playSound('reward') }
     setBusyId(null)
   }
 
   async function handleBuyCustomBanner() {
-    if (!userId) { navigate('/auth', { state: { from: '/store/gems' } }); return }
+    if (!userId) { signIn(); return }
     const text = customBannerText.trim()
-    if (!text) { setError('Enter text for your banner first'); return }
+    if (!text) { setError('Type your banner’s words first.'); return }
     setBusyId(CUSTOM_BANNER_PURCHASE_ID); setError(null)
     const { error: rpcError } = await supabase.rpc('purchase_cosmetic', {
       p_cosmetic_id: CUSTOM_BANNER_PURCHASE_ID,
@@ -243,480 +278,550 @@ export default function GemShop() {
 
   async function handleUpdateCustomBanner() {
     const text = customBannerText.trim()
-    if (!text) { setError('Banner text cannot be empty'); return }
+    if (!text) { setError('A banner needs words.'); return }
     await handleEquipBanner({ id: 'custom', text })
   }
 
-  // ── Main render ────────────────────────────────────────────────────────────
+  const bannerWords = bannerText(equippedBanner)
+  const openItem = openId ? itemById(openId) ?? null : null
 
   return (
-    <div className="container max-w-3xl mx-auto px-4 py-8 space-y-6">
+    <YouScreen
+      title="Gem Shop"
+      way="back"
+      to="/store"
+      label="Store"
+      testId="gem-shop"
+      trailing={signedIn && (
+        <span
+          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3.5 text-[17px] font-bold tabular-nums"
+          aria-label={`${balance} gems`}
+          data-testid="gem-balance"
+        >
+          <Gem className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden="true" />
+          {gemsLoading ? '…' : <AnimatedNumber value={balance} />}
+        </span>
+      )}
+    >
+      <div className="flex flex-col gap-7 px-5 pb-[calc(var(--place-bar-height,0px)+3rem)] pt-4">
 
-      {/* Back to where the reader came from, or up to the Store this shop is a
-          corner of — either way, back where it was left. */}
-      <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabel(back)} className="-mb-3 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
-        <ChevronLeft className="h-4 w-4" /> {back.label}
-      </Link>
+        {/* The stage: the reader's character, wearing what they wear. */}
+        <section className={cn(OUTLINE_CARD, 'relative overflow-hidden px-5 pb-5 pt-7 text-center')} aria-label="You">
+          <div className="relative mx-auto flex w-fit flex-col items-center">
+            <div className="gem-bob">
+              <AvatarDisplay avatarUrl={wornAvatar} initials="" size={128} />
+            </div>
+            <span aria-hidden="true" className="gem-shadow mt-2 block h-3 w-24 rounded-[50%] bg-foreground" />
+          </div>
+          <p className="mt-3 text-[22px] font-bold leading-tight">{wornSkin?.name ?? worn.name}</p>
+          {bannerWords && (
+            <p className="mx-auto mt-2 w-fit rounded-full border-[1.5px] border-foreground px-3 py-0.5 text-[13px] font-bold uppercase tracking-[0.18em]">
+              {bannerWords}
+            </p>
+          )}
+          <div className="mt-5 flex items-baseline justify-between gap-3 text-left">
+            <span className="text-[15px] font-bold">Collection</span>
+            <span className="text-[15px] tabular-nums" data-testid="gem-collection">
+              <span className="font-bold">{tally.owned}</span> of {tally.total}
+            </span>
+          </div>
+          <Meter ratio={tally.owned / tally.total} className="mt-2" label={`${tally.owned} of ${tally.total} collected`} />
+          {!signedIn && (
+            <Button variant="edge" className="mt-5 w-full" onClick={signIn}>
+              Sign in to earn gems
+            </Button>
+          )}
+        </section>
 
-      {/* Header */}
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold tracking-tight">Gem Shop</h1>
-        {user && (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-semibold">
-            <Gem className="h-4 w-4" />
-            {gemsLoading ? '—' : balance.toLocaleString()}
+        {error && (
+          <div role="alert" className={cn(OUTLINE_TILE, 'flex items-center justify-between gap-3 border-answer-incorrect text-[15px]')}>
+            <span className="py-3 pl-4">{error}</span>
+            <button type="button" onClick={() => setError(null)} className={cn('h-11 shrink-0 px-4 font-semibold', FOCUS)}>
+              Dismiss
+            </button>
           </div>
         )}
-      </div>
 
-      <p className="text-muted-foreground">
-        Signed in, you earn a gem for every correct answer and more from daily quests. Spend them on characters, skins and banners.
-      </p>
+        {/* What the reader is saving for, counted in right answers. */}
+        {signedIn && !gemsLoading && (
+          <GoalCard
+            goal={goal}
+            pinned={!!goal && goal.id === pinned}
+            balance={balance}
+            buyable={buyable}
+            complete={tally.owned === tally.total}
+            onOpen={id => setOpenId(id)}
+            onUnpin={() => pin(null)}
+          />
+        )}
 
-      {error && (
-        <div className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive flex items-center justify-between gap-2">
-          <span>{error}</span>
-          <button onClick={() => setError(null)} className="opacity-60 hover:opacity-100 shrink-0">✕</button>
-        </div>
-      )}
-
-      {/* Tab bar */}
-      <div className="flex border-b border-border">
-        {STORE_TABS.map(tab => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={cn(
-              'px-4 py-2 text-sm font-medium capitalize transition-colors border-b-2 -mb-px',
-              shownTab === tab
-                ? 'border-foreground text-foreground'
-                : 'border-transparent text-muted-foreground hover:text-foreground',
-            )}
-          >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
-          </button>
-        ))}
-      </div>
-
-      {/* ── Characters ────────────────────────────────────────────────────────── */}
-      {shownTab === 'characters' && (
-        <div className="space-y-4">
-          <div>
-            <h2 className="font-semibold">Characters</h2>
-            <p className="text-sm text-muted-foreground">Fox, Koala, and Frog are free. Rare characters cost 50 gems.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {CHARACTERS.map(char => {
-              const isOwned = char.free || ownedIds.has(char.purchaseId)
-              const isEquipped = equippedAnimal === char.animal && !equippedPaint
-              const isBusy = busyId === char.purchaseId || busyId === `equip-char:${char.animal}`
-              const canAfford = balance >= char.priceGems
-              const previewUrl = serializeAvatar({ type: 'animal', value: char.animal })
-
-              return (
-                <Card key={char.animal}>
-                  <CardContent className="p-4 flex flex-col items-center gap-3">
-                    <AvatarDisplay avatarUrl={previewUrl} initials="" size={72} />
-                    <div className="text-center space-y-1.5">
-                      <p className="text-sm font-semibold">{char.label}</p>
-                      <RarityBadge rarity={char.rarity} />
-                      <p className="text-xs text-muted-foreground italic leading-snug">"{char.quote}"</p>
-                    </div>
-
-                    {isEquipped ? (
-                      <Button size="sm" variant="outline" disabled className="w-full gap-1.5">
-                        <Check className="h-4 w-4" />Equipped
-                      </Button>
-                    ) : isOwned ? (
-                      <Button size="sm" variant="outline" onClick={() => handleEquipCharacter(char.animal)} disabled={isBusy} className="w-full">
-                        {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Equip'}
-                      </Button>
-                    ) : !actionsReady ? (
-                      <Button size="sm" variant="outline" disabled className="w-full">
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      </Button>
-                    ) : !user ? (
-                      <Button size="sm" variant="outline" onClick={() => navigate('/auth', { state: { from: '/store/gems' } })} className="w-full gap-1.5">
-                        <Lock className="h-3.5 w-3.5" />Sign in to buy
-                      </Button>
-                    ) : canAfford ? (
-                      <Button size="sm" onClick={() => handleBuyCharacter(char)} disabled={isBusy} className="w-full gap-1.5">
-                        {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : (
-                          <>{char.priceGems} <Gem className="h-3.5 w-3.5" /></>
-                        )}
-                      </Button>
-                    ) : (
-                      <Button size="sm" disabled className="w-full gap-1.5 opacity-35">
-                        {char.priceGems} <Gem className="h-3.5 w-3.5" />
-                      </Button>
-                    )}
-                  </CardContent>
-                </Card>
-              )
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* ── Skins ─────────────────────────────────────────────────────────────── */}
-      {shownTab === 'skins' && (
-        <div className="space-y-6">
-          <p className="text-sm text-muted-foreground">Real-world color variants. Common skins cost 10 gems; Rare cost 50.</p>
-
-          {/* Character filter bubbles */}
-          <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
-            <button
-              onClick={() => setSkinAnimalFilter(null)}
-              className={cn(
-                'shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-colors',
-                skinAnimalFilter === null
-                  ? 'bg-foreground text-background'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              All
-            </button>
-            {CHARACTERS.map(char => {
-              const isCharOwned = char.free || ownedIds.has(char.purchaseId)
-              const isActive = skinAnimalFilter === char.animal
-              const previewUrl = serializeAvatar({ type: 'animal', value: char.animal })
+        {/* The shelf. */}
+        <div className="flex flex-col gap-4">
+          <div role="group" aria-label="Shelf" className="flex gap-1 self-start rounded-full border-[1.5px] border-foreground p-[3px]">
+            {STORE_TABS.map(tab => {
+              const on = shownTab === tab.value
               return (
                 <button
-                  key={char.animal}
-                  onClick={() => setSkinAnimalFilter(isActive ? null : char.animal)}
-                  className={cn(
-                    'shrink-0 flex flex-col items-center gap-1 p-2 rounded-xl transition-colors',
-                    isActive
-                      ? 'bg-foreground/10'
-                      : 'bg-muted/40 hover:bg-accent',
-                    !isCharOwned && 'opacity-40',
-                  )}
+                  key={tab.value}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setActiveTab(tab.value)}
+                  className={cn('flex h-9 items-center rounded-full px-4 text-[15px]', FOCUS, on ? 'bg-foreground font-bold text-ground' : 'font-semibold')}
                 >
-                  <AvatarDisplay avatarUrl={previewUrl} initials="" size={36} />
-                  <span className="text-[10px] font-medium leading-none">{char.label}</span>
+                  {tab.label}
                 </button>
               )
             })}
           </div>
 
-          {/* Skins grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {SHOP_COSMETICS
-              .filter(c => skinAnimalFilter ? c.animal === skinAnimalFilter : true)
-              .map(cosmetic => {
-                const isOwned = ownedIds.has(cosmetic.id)
-                const isEquipped = equippedPaint === cosmetic.id
-                const isBusy = busyId === cosmetic.id
-                const canAfford = balance >= cosmetic.priceGems
-                const previewUrl = cosmetic.type === 'variant'
-                  ? serializeAvatar({ type: 'animal', value: cosmetic.animal!, variant: cosmetic.variantKey! })
-                  : ''
-                const charDef = CHARACTERS.find(c => c.animal === cosmetic.animal)
-                const isCharOwned = charDef ? (charDef.free || ownedIds.has(charDef.purchaseId)) : true
+          {shownTab === 'characters' && (
+            <section aria-labelledby="gem-characters" className="flex flex-col gap-3">
+              <ShelfHeading id="gem-characters" title="Characters" count={collection(ownedIds, CHARACTER_ITEMS)} />
+              <div className="grid grid-cols-3 gap-2.5">
+                {CHARACTER_ITEMS.map(item => (
+                  <ItemTile key={item.id} item={item} state={itemState(item, stateCtx)} onOpen={() => setOpenId(item.id)} />
+                ))}
+              </div>
+            </section>
+          )}
 
-                return (
-                  <Card key={cosmetic.id}>
-                    <CardContent className="p-4 flex flex-col items-center gap-3">
-                      {cosmetic.type === 'badge' ? (
-                        <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-amber-400/15">
-                          <Star className="h-9 w-9 text-amber-500" />
-                        </div>
-                      ) : (
-                        <AvatarDisplay avatarUrl={previewUrl} initials="" size={72} />
-                      )}
-                      <div className="text-center space-y-1.5">
-                        <p className="text-sm font-semibold">{cosmetic.variantName}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {cosmetic.type === 'badge' ? 'Profile badge' : ANIMAL_LABELS[cosmetic.animal!]}
-                        </p>
-                        <div className="flex flex-wrap items-center justify-center gap-1.5">
-                          <RarityBadge rarity={cosmetic.rarity} />
-                          {cosmetic.proOnly && <ProBadge />}
-                        </div>
-                      </div>
-
-                      {isOwned ? (
-                        cosmetic.type === 'badge' ? (
-                          <Button size="sm" variant="outline" disabled className="w-full gap-1.5">
-                            <Check className="h-4 w-4" />Owned
-                          </Button>
-                        ) : isEquipped ? (
-                          <Button size="sm" variant="outline" disabled className="w-full gap-1.5">
-                            <Check className="h-4 w-4" />Equipped
-                          </Button>
-                        ) : (
-                          <Button size="sm" variant="outline" onClick={() => handleEquipPaint(cosmetic)} disabled={isBusy} className="w-full">
-                            {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Equip'}
-                          </Button>
-                        )
-                      ) : !actionsReady ? (
-                        <Button size="sm" variant="outline" disabled className="w-full">
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                        </Button>
-                      ) : !user ? (
-                        <Button size="sm" variant="outline" onClick={() => navigate('/auth', { state: { from: '/store/gems' } })} className="w-full gap-1.5">
-                          <Lock className="h-3.5 w-3.5" />Sign in to buy
-                        </Button>
-                      ) : !isCharOwned ? (
-                        <Button size="sm" variant="outline" onClick={() => setActiveTab('characters')} className="w-full gap-1.5 text-xs">
-                          <Lock className="h-3.5 w-3.5" />Get {charDef?.label} first
-                        </Button>
-                      ) : cosmetic.proOnly && !isPro ? (
-                        <Button size="sm" variant="outline" onClick={() => navigate('/upgrade')} className="w-full gap-1.5">
-                          <Lock className="h-3.5 w-3.5" />Upgrade to buy
-                        </Button>
-                      ) : canAfford ? (
-                        <Button size="sm" onClick={() => handleBuyPaint(cosmetic)} disabled={isBusy} className="w-full gap-1.5">
-                          {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : (
-                            <>{cosmetic.priceGems} <Gem className="h-3.5 w-3.5" /></>
-                          )}
-                        </Button>
-                      ) : (
-                        <Button size="sm" disabled className="w-full gap-1.5 opacity-35">
-                          {cosmetic.priceGems} <Gem className="h-3.5 w-3.5" />
-                        </Button>
-                      )}
-                    </CardContent>
-                  </Card>
-                )
-              })}
-          </div>
-        </div>
-      )}
-
-      {/* ── Banners ─────────────────────────────────────────────────────────── */}
-      {shownTab === 'banners' && (
-        <div className="space-y-8">
-          {!user ? (
-            <p className="text-sm text-muted-foreground">
-              <button
-                onClick={() => navigate('/auth', { state: { from: '/store/gems' } })}
-                className="underline font-medium"
-              >
-                Sign in
-              </button>{' '}to get and equip banners.
-            </p>
-          ) : (
-            <>
-              {/* Designation Banners */}
-              <section className="space-y-3">
-                <div>
-                  <h2 className="font-semibold">Designation Banners</h2>
-                  <p className="text-sm text-muted-foreground">Free once you’ve passed every requirement for the designation.</p>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {DESIGNATION_BANNERS.map(banner => {
-                    const { done, total } = bannerProgress(banner, progress)
-                    const earned = isBannerEarned(banner, progress)
-                    const owned = ownedBanners.has(banner.id)
-                    const isEquipped = equippedBanner?.id === banner.id
-                    const isBusy =
-                      busyId === `unlock-banner:${banner.id}` ||
-                      busyId === `equip-banner:${banner.id}`
-
-                    return (
-                      <Card key={banner.id}>
-                        <CardContent className="p-4 space-y-3">
-                          {/* Preview */}
-                          <div className="designation-foil designation-foil--hero rounded-md px-6 py-5 text-center select-none text-foreground">
-                            <div className="text-xl font-semibold tracking-[0.25em]">{banner.label}</div>
-                            <div className="mt-1.5 h-px w-8 mx-auto opacity-20 bg-foreground" />
-                            <div className="mt-1.5 text-[11px] tracking-wider uppercase font-medium opacity-60">{banner.fullName}</div>
-                          </div>
-
-                          {/* Progress */}
-                          <div className="space-y-1">
-                            <div className="flex justify-between text-xs text-muted-foreground">
-                              <span>Requirements</span>
-                              <span className={cn(earned && 'text-emerald-600 dark:text-emerald-400 font-medium')}>
-                                {done}/{total}
-                              </span>
-                            </div>
-                            <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                              <div
-                                className={cn(
-                                  'h-full rounded-full transition-all',
-                                  earned ? 'bg-emerald-500' : 'bg-primary/60',
-                                )}
-                                style={{ width: `${(done / total) * 100}%` }}
-                              />
-                            </div>
-                          </div>
-
-                          {/* Action */}
-                          {isEquipped ? (
-                            <Button size="sm" variant="outline" disabled className="w-full gap-1.5">
-                              <Check className="h-4 w-4" />Equipped
-                            </Button>
-                          ) : owned ? (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => handleEquipBanner({ id: banner.id })}
-                              disabled={isBusy}
-                              className="w-full"
-                            >
-                              {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Equip'}
-                            </Button>
-                          ) : earned ? (
-                            <Button
-                              size="sm"
-                              onClick={() => handleUnlockBanner(banner.id)}
-                              disabled={isBusy}
-                              className="w-full"
-                            >
-                              {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Unlock & Equip'}
-                            </Button>
-                          ) : (
-                            <Button size="sm" variant="outline" disabled className="w-full gap-1.5 text-xs">
-                              <Lock className="h-3.5 w-3.5" />
-                              Complete requirements ({done}/{total})
-                            </Button>
-                          )}
-                        </CardContent>
-                      </Card>
-                    )
-                  })}
-                </div>
-              </section>
-
-              {/* Special Banners */}
-              <section className="space-y-3">
-                <div>
-                  <h2 className="font-semibold">Special Banners</h2>
-                  <p className="text-sm text-muted-foreground">Given to beta testers.</p>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <Card>
-                    <CardContent className="p-4 space-y-3">
-                      <div className="rounded-lg px-4 py-4 text-center bg-gradient-to-r from-emerald-500 to-teal-600 text-white select-none">
-                        <div className="text-2xl font-bold">Beta Tester</div>
-                        <div className="text-xs mt-0.5 opacity-80">Early adopter</div>
-                      </div>
-
-                      {isBetaTester ? (
-                        equippedBanner?.id === 'beta_tester' ? (
-                          <Button size="sm" variant="outline" disabled className="w-full gap-1.5">
-                            <Check className="h-4 w-4" />Equipped
-                          </Button>
-                        ) : ownedBanners.has('beta_tester') ? (
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => handleEquipBanner({ id: 'beta_tester' })}
-                            disabled={busyId === 'equip-banner:beta_tester'}
-                            className="w-full"
-                          >
-                            {busyId === 'equip-banner:beta_tester'
-                              ? <Loader2 className="h-4 w-4 animate-spin" />
-                              : 'Equip'
-                            }
-                          </Button>
-                        ) : (
-                          <Button
-                            size="sm"
-                            onClick={() => handleUnlockBanner('beta_tester')}
-                            disabled={busyId === 'unlock-banner:beta_tester'}
-                            className="w-full"
-                          >
-                            {busyId === 'unlock-banner:beta_tester'
-                              ? <Loader2 className="h-4 w-4 animate-spin" />
-                              : 'Unlock & Equip'
-                            }
-                          </Button>
-                        )
-                      ) : (
-                        <Button size="sm" variant="outline" disabled className="w-full gap-1.5 text-xs">
-                          <Lock className="h-3.5 w-3.5" />Available to beta testers
-                        </Button>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
-              </section>
-
-              {/* Custom Banner */}
-              <section className="space-y-3">
-                <div>
-                  <h2 className="font-semibold">Custom Banner</h2>
-                  <p className="text-sm text-muted-foreground">
-                    {ownedIds.has(CUSTOM_BANNER_PURCHASE_ID)
-                      ? 'You own a custom banner. Changing its text is free.'
-                      : `Buy a custom banner for ${CUSTOM_BANNER_PRICE} gems. Up to ${CUSTOM_BANNER_MAX_CHARS} characters.`}
-                  </p>
-                </div>
-                <Card>
-                  <CardContent className="p-4 space-y-4">
-                    {/* Live preview */}
-                    <div className="rounded-lg px-4 py-4 min-h-[72px] flex items-center justify-center bg-gradient-to-r from-violet-600 to-purple-600 text-white select-none">
-                      <div className="text-2xl font-bold tracking-wide">
-                        {customBannerText.trim() || (
-                          <span className="opacity-40 italic text-lg font-normal">Your text here</span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Text input */}
-                    <div className="flex items-center gap-2">
-                      <Input
-                        value={customBannerText}
-                        onChange={e => setCustomBannerText(e.target.value.slice(0, CUSTOM_BANNER_MAX_CHARS))}
-                        placeholder={`Up to ${CUSTOM_BANNER_MAX_CHARS} characters`}
-                        maxLength={CUSTOM_BANNER_MAX_CHARS}
-                        className="flex-1"
+          {shownTab === 'skins' && (
+            <div className="flex flex-col gap-6">
+              {SHOP_FAMILIES.map(family => (
+                <section key={family.animal} aria-labelledby={`gem-family-${family.animal}`} className="flex flex-col gap-3">
+                  <ShelfHeading id={`gem-family-${family.animal}`} title={family.name} count={collection(ownedIds, family.items)} />
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {family.items.map(item => (
+                      <ItemTile
+                        key={item.id}
+                        item={item}
+                        label={item.kind === 'character' ? 'Classic' : undefined}
+                        state={itemState(item, stateCtx)}
+                        onOpen={() => setOpenId(item.id)}
                       />
-                      <span className="text-xs text-muted-foreground shrink-0 w-10 text-right">
-                        {customBannerText.length}/{CUSTOM_BANNER_MAX_CHARS}
-                      </span>
-                    </div>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          )}
 
-                    {/* Action */}
-                    {ownedIds.has(CUSTOM_BANNER_PURCHASE_ID) ? (
-                      isCustomBannerEquipped(equippedBanner, customBannerText) ? (
-                        <Button size="sm" variant="outline" disabled className="w-full gap-1.5">
-                          <Check className="h-4 w-4" />Equipped
-                        </Button>
-                      ) : (
-                        <Button
-                          size="sm"
-                          onClick={handleUpdateCustomBanner}
-                          disabled={busyId === 'equip-banner:custom' || !customBannerText.trim()}
-                          className="w-full"
-                        >
-                          {busyId === 'equip-banner:custom'
-                            ? <Loader2 className="h-4 w-4 animate-spin" />
-                            : equippedBanner?.id === 'custom' ? 'Update & Equip' : 'Equip'
-                          }
-                        </Button>
-                      )
-                    ) : balance >= CUSTOM_BANNER_PRICE ? (
-                      <Button
-                        size="sm"
-                        onClick={handleBuyCustomBanner}
-                        disabled={busyId === CUSTOM_BANNER_PURCHASE_ID || !customBannerText.trim()}
-                        className="w-full gap-1.5"
-                      >
-                        {busyId === CUSTOM_BANNER_PURCHASE_ID
-                          ? <Loader2 className="h-4 w-4 animate-spin" />
-                          : <><span>{CUSTOM_BANNER_PRICE}</span> <Gem className="h-3.5 w-3.5" /></>
-                        }
-                      </Button>
-                    ) : (
-                      <Button size="sm" disabled className="w-full gap-1.5 opacity-35">
-                        {CUSTOM_BANNER_PRICE} <Gem className="h-3.5 w-3.5" />
-                      </Button>
-                    )}
-                  </CardContent>
-                </Card>
-              </section>
-            </>
+          {shownTab === 'banners' && (
+            <Banners
+              signedIn={signedIn}
+              onSignIn={signIn}
+              progress={progress}
+              ownedBanners={ownedBanners}
+              ownsCustom={ownedIds.has(CUSTOM_BANNER_PURCHASE_ID)}
+              equipped={equippedBanner}
+              isBetaTester={isBetaTester}
+              busyId={busyId}
+              balance={balance}
+              customText={customBannerText}
+              onCustomText={setCustomBannerText}
+              onEquip={handleEquipBanner}
+              onUnlock={handleUnlockBanner}
+              onBuyCustom={handleBuyCustomBanner}
+              onUpdateCustom={handleUpdateCustomBanner}
+            />
           )}
         </div>
+
+        {/* Where gems come from. */}
+        <RowGroup title="Earn gems">
+          <Row label="A right answer" value="1 gem" to="/" testId="gem-earn-answer" />
+          <Row label="A daily quest" value={QUEST_RANGE} to="/you" />
+          <Row label="Today’s Study Plan" value="The day’s gems, twice" to="/dashboard" />
+        </RowGroup>
+      </div>
+
+      {openItem && (
+        <ItemPopup
+          item={openItem}
+          state={actionsReady ? itemState(openItem, stateCtx) : null}
+          balance={balance}
+          pinned={pinned === openItem.id}
+          busy={busyId === openItem.id || busyId === `wear:${openItem.id}`}
+          justBought={justBought === openItem.id}
+          onClose={() => { setOpenId(null); setJustBought(null) }}
+          onBuy={() => buy(openItem)}
+          onWear={() => wear(openItem)}
+          onPin={() => pin(openItem.id)}
+          onSignIn={signIn}
+          onUpgrade={() => navigate('/upgrade')}
+          onOpenCharacter={() => { setJustBought(null); setOpenId(characterOf(openItem).id) }}
+        />
       )}
+    </YouScreen>
+  )
+}
+
+function bannerText(banner: BannerEquip | null): string | null {
+  if (!banner) return null
+  if (banner.id === 'custom') return banner.text?.trim() || null
+  if (banner.id === 'beta_tester') return 'Beta Tester'
+  return DESIGNATION_BANNERS.find(b => b.id === banner.id)?.label ?? null
+}
+
+function ShelfHeading({ id, title, count }: { id: string; title: string; count: { owned: number; total: number } }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3">
+      <h2 id={id} className="text-[17px] font-bold">{title}</h2>
+      <span className="text-[15px] tabular-nums">{count.owned} of {count.total}</span>
     </div>
   )
 }
 
-function isCustomBannerEquipped(equipped: BannerEquip | null, text: string): boolean {
-  return equipped?.id === 'custom' && equipped.text === text.trim()
+/**
+ * One thing on the shelf. Owned, it is drawn in its colours; not yet, it is its
+ * shape alone, which is what makes the shelf a collection to fill. A rare one
+ * catches the light.
+ */
+function ItemTile({ item, state, label, onOpen }: { item: ShopItem; state: ItemState; label?: string; onOpen: () => void }) {
+  const owned = state === 'wearing' || state === 'owned'
+  const name = label ?? item.name
+  const rare = item.rarity === 'rare' || item.rarity === 'mythic'
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      aria-label={`${name}. ${tileWords(item, state)}`}
+      data-testid={`gem-item-${item.id}`}
+      className={cn(
+        OUTLINE_TILE, OUTLINE_TILE_PRESSABLE,
+        'relative flex flex-col items-center gap-2 overflow-hidden px-2 pb-3 pt-4',
+        state === 'wearing' && 'border-2 border-foreground',
+        rare && !owned && 'gem-rare-sheen',
+      )}
+    >
+      {state === 'wearing' && <CheckMark className="absolute right-2 top-2 h-5 w-5 text-foreground" label="Wearing" />}
+      <Portrait item={item} owned={owned} size={64} />
+      <span className="w-full truncate text-[15px] font-semibold leading-tight">{name}</span>
+      <span className="flex h-5 items-center text-[13px] font-bold">
+        {owned
+          ? state === 'wearing' ? 'Wearing' : 'Yours'
+          : state === 'needs-character' || state === 'needs-pro'
+            ? <Lock className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
+            : <Price gems={item.price} />}
+      </span>
+    </button>
+  )
+}
+
+function tileWords(item: ShopItem, state: ItemState): string {
+  switch (state) {
+    case 'wearing': return 'Wearing'
+    case 'owned': return 'Yours'
+    case 'needs-character': return `Needs the ${characterOf(item).name}`
+    case 'needs-pro': return 'Pro'
+    default: return `${item.price} gems`
+  }
+}
+
+/** The next thing out of reach, and how many right answers away it is. */
+function GoalCard({
+  goal, pinned, balance, buyable, complete, onOpen, onUnpin,
+}: {
+  goal: ShopItem | null
+  pinned: boolean
+  balance: number
+  buyable: number
+  complete: boolean
+  onOpen: (id: string) => void
+  onUnpin: () => void
+}) {
+  if (!goal) {
+    return (
+      <section className={cn(OUTLINE_CARD, 'flex items-center gap-4 p-5')} aria-label="Saving for" data-testid="gem-goal">
+        <Sparkles className="h-7 w-7 shrink-0" strokeWidth={2} aria-hidden="true" />
+        <p className="text-[17px] font-semibold leading-snug">
+          {complete
+            ? 'Every character and skin here is yours.'
+            : `Your gems buy ${buyable === 1 ? 'the next thing' : `${buyable} things`} on the shelf.`}
+        </p>
+      </section>
+    )
+  }
+  const left = gemsToGo(goal.price, balance)
+  return (
+    <section className={cn(OUTLINE_CARD, 'p-5')} aria-label="Saving for" data-testid="gem-goal">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-[15px] font-bold">Saving for</h2>
+        {pinned && (
+          <button type="button" onClick={onUnpin} className={cn('-my-2 h-9 rounded-full px-2 text-[15px] font-semibold underline underline-offset-4', FOCUS)}>
+            Stop saving
+          </button>
+        )}
+      </div>
+      <button type="button" onClick={() => onOpen(goal.id)} aria-haspopup="dialog" className={cn('mt-3 flex w-full items-center gap-4 rounded-[14px] text-left', FOCUS)}>
+        <Portrait item={goal} owned={false} size={56} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[17px] font-bold">{goal.name}</span>
+          <span className="mt-0.5 block text-[15px] tabular-nums">
+            {Math.min(balance, goal.price)} of <Price gems={goal.price} />
+          </span>
+        </span>
+      </button>
+      <Meter ratio={balance / goal.price} className="mt-4" label={`${balance} of ${goal.price} gems`} />
+      <p className="mt-3 text-[15px]">
+        <span className="font-bold tabular-nums">{left}</span> more right {left === 1 ? 'answer' : 'answers'} and it’s yours.
+      </p>
+    </section>
+  )
+}
+
+/** A handful of gems thrown up from the thing just bought. */
+function GemBurst() {
+  const gems = useMemo(() => Array.from({ length: 14 }, (_, i) => {
+    const angle = (i / 14) * Math.PI * 2 + (i % 2 ? 0.2 : -0.1)
+    const reach = 80 + ((i * 37) % 50)
+    return {
+      '--gem-dx': `${Math.round(Math.cos(angle) * reach)}px`,
+      '--gem-dy': `${Math.round(Math.sin(angle) * reach - 30)}px`,
+      '--gem-spin': `${(i % 3 - 1) * 180}deg`,
+      animationDelay: `${(i % 4) * 40}ms`,
+    } as CSSProperties
+  }), [])
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2">
+      {gems.map((style, i) => (
+        <span key={i} className="gem-fly absolute -ml-2 -mt-2" style={style}>
+          <Gem className="h-4 w-4" strokeWidth={2.25} />
+        </span>
+      ))}
+    </span>
+  )
+}
+
+/** One thing, big: what it is, and the one thing to do about it. */
+function ItemPopup({
+  item, state, balance, pinned, busy, justBought,
+  onClose, onBuy, onWear, onPin, onSignIn, onUpgrade, onOpenCharacter,
+}: {
+  item: ShopItem
+  state: ItemState | null
+  balance: number
+  pinned: boolean
+  busy: boolean
+  justBought: boolean
+  onClose: () => void
+  onBuy: () => void
+  onWear: () => void
+  onPin: () => void
+  onSignIn: () => void
+  onUpgrade: () => void
+  onOpenCharacter: () => void
+}) {
+  const character = characterOf(item)
+  const left = gemsToGo(item.price, balance)
+  const kind = item.kind === 'character'
+    ? `${rarityLabel(item.rarity)} character`
+    : `${rarityLabel(item.rarity)} skin for the ${character.name}`
+
+  const main = (() => {
+    if (busy || state === null) return { label: <Loader2 className="h-5 w-5 animate-spin" aria-label="Working" />, disabled: true }
+    switch (state) {
+      case 'wearing': return { label: <><CheckMark className="h-5 w-5" /> Wearing</>, disabled: true }
+      case 'owned': return { label: 'Wear it', onClick: onWear }
+      case 'sign-in': return { label: 'Sign in to buy', onClick: onSignIn }
+      case 'needs-character': return { label: `See the ${character.name}`, onClick: onOpenCharacter }
+      case 'needs-pro': return { label: 'Upgrade to buy', onClick: onUpgrade }
+      case 'affordable': return { label: <>Buy for <Price gems={item.price} /></>, onClick: onBuy, testId: 'gem-buy' }
+      case 'short': return pinned
+        ? { label: 'Saving for this', disabled: true }
+        : { label: 'Save for this', onClick: onPin }
+    }
+  })()
+
+  const owned = state === 'owned' || state === 'wearing'
+
+  return (
+    <Popup onClose={onClose} labelledBy="gem-item-title" className="sm:max-w-[420px]">
+      <div className="flex flex-col items-center px-6 pb-6 pt-4 text-center" data-testid="gem-item-popup">
+        <div className="relative mt-2 flex h-[188px] w-full items-center justify-center">
+          <span aria-hidden="true" className="absolute bottom-3 h-3.5 w-28 rounded-[50%] bg-foreground opacity-15" />
+          <span key={justBought ? 'bought' : 'shown'} className={cn('relative', justBought && 'gem-reveal')}>
+            <AvatarDisplay avatarUrl={avatarOf(item)} initials="" size={160} />
+          </span>
+          {justBought && <GemBurst />}
+        </div>
+        {justBought && <p className="mt-2 text-[13px] font-bold uppercase tracking-[0.2em]" role="status">It’s yours</p>}
+        <PopupTitle id="gem-item-title" className="mt-2">{item.name}</PopupTitle>
+        <p className="mt-1 text-[15px]">{kind}</p>
+        {item.quote && <p className="mt-4 text-[17px] italic leading-snug">“{item.quote}”</p>}
+
+        {!owned && state !== 'sign-in' && item.price > 0 && (
+          <div className="mt-6 w-full text-left">
+            <div className="flex items-baseline justify-between text-[15px]">
+              <span className="font-bold">Your gems</span>
+              <span className="tabular-nums">{Math.min(balance, item.price)} of {item.price}</span>
+            </div>
+            <Meter ratio={balance / item.price} className="mt-2" />
+            {state === 'short' && (
+              <p className="mt-2 text-[15px]">
+                <span className="font-bold tabular-nums">{left}</span> more right {left === 1 ? 'answer' : 'answers'} to go.
+              </p>
+            )}
+            {state === 'needs-character' && (
+              <p className="mt-2 text-[15px]">A skin is worn by its character. Get the {character.name} first.</p>
+            )}
+          </div>
+        )}
+
+        <Button
+          size="main"
+          className="mt-6 w-full"
+          disabled={main.disabled}
+          onClick={main.onClick}
+          data-testid={'testId' in main ? main.testId : undefined}
+          data-sound={state === 'affordable' ? 'none' : undefined}
+        >
+          {main.label}
+        </Button>
+      </div>
+    </Popup>
+  )
+}
+
+/** The banners: earned by passing, given to beta testers, or bought and written. */
+function Banners({
+  signedIn, onSignIn, progress, ownedBanners, ownsCustom, equipped, isBetaTester, busyId, balance,
+  customText, onCustomText, onEquip, onUnlock, onBuyCustom, onUpdateCustom,
+}: {
+  signedIn: boolean
+  onSignIn: () => void
+  progress: Record<string, string>
+  ownedBanners: Set<string>
+  ownsCustom: boolean
+  equipped: BannerEquip | null
+  isBetaTester: boolean
+  busyId: string | null
+  balance: number
+  customText: string
+  onCustomText: (text: string) => void
+  onEquip: (equip: BannerEquip) => void
+  onUnlock: (id: string) => void
+  onBuyCustom: () => void
+  onUpdateCustom: () => void
+}) {
+  if (!signedIn) {
+    return (
+      <section aria-labelledby="gem-banners" className="flex flex-col gap-3">
+        <h2 id="gem-banners" className="text-[17px] font-bold">Banners</h2>
+        <p className="text-[15px]">A banner rides under your character. Sign in to earn and wear one.</p>
+        <Button variant="edge" onClick={onSignIn} className="self-start">Sign in</Button>
+      </section>
+    )
+  }
+
+  const spin = <Loader2 className="h-4 w-4 animate-spin" aria-label="Working" />
+
+  return (
+    <div className="flex flex-col gap-7">
+      <section aria-labelledby="gem-designations" className="flex flex-col gap-3">
+        <h2 id="gem-designations" className="text-[17px] font-bold">Designations</h2>
+        <p className="text-[15px]">Free once you’ve passed every requirement.</p>
+        {DESIGNATION_BANNERS.map(banner => {
+          const { done, total } = bannerProgress(banner, progress)
+          const earned = isBannerEarned(banner, progress)
+          const owned = ownedBanners.has(banner.id)
+          const isEquipped = equipped?.id === banner.id
+          const busy = busyId === `unlock-banner:${banner.id}` || busyId === `equip-banner:${banner.id}`
+          return (
+            <div key={banner.id} className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
+              <div className={cn('rounded-[14px] px-5 py-4 text-center', (earned || owned) ? 'designation-foil designation-foil--hero' : 'border border-dashed border-border')}>
+                <div className={cn('text-xl font-bold tracking-[0.25em]', !(earned || owned) && 'opacity-40')}>{banner.label}</div>
+                <div className="mt-1 text-[13px] font-semibold uppercase tracking-wider">{banner.fullName}</div>
+              </div>
+              <div className="flex items-baseline justify-between text-[15px]">
+                <span className="font-bold">Requirements</span>
+                <span className="tabular-nums">{done} of {total}</span>
+              </div>
+              <Meter ratio={done / total} />
+              {isEquipped ? (
+                <Button variant="edge" disabled className="w-full gap-2"><CheckMark className="h-4 w-4 text-foreground" />Wearing</Button>
+              ) : owned ? (
+                <Button variant="edge" onClick={() => onEquip({ id: banner.id })} disabled={busy} className="w-full">{busy ? spin : 'Wear it'}</Button>
+              ) : earned ? (
+                <Button variant="edge" onClick={() => onUnlock(banner.id)} disabled={busy} className="w-full">{busy ? spin : 'Claim and wear'}</Button>
+              ) : (
+                <p className="flex items-center gap-2 text-[15px]"><Lock className="h-4 w-4" aria-hidden="true" /> {total - done} to go</p>
+              )}
+            </div>
+          )
+        })}
+      </section>
+
+      <section aria-labelledby="gem-beta" className="flex flex-col gap-3">
+        <h2 id="gem-beta" className="text-[17px] font-bold">Beta Tester</h2>
+        <div className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
+          <div className="rounded-[14px] bg-foreground px-5 py-4 text-center text-ground">
+            <div className="text-xl font-bold tracking-[0.2em] uppercase">Beta Tester</div>
+            <div className="mt-1 text-[13px] font-semibold">Early adopter</div>
+          </div>
+          {isBetaTester ? (
+            equipped?.id === 'beta_tester' ? (
+              <Button variant="edge" disabled className="w-full gap-2"><CheckMark className="h-4 w-4 text-foreground" />Wearing</Button>
+            ) : ownedBanners.has('beta_tester') ? (
+              <Button variant="edge" onClick={() => onEquip({ id: 'beta_tester' })} disabled={busyId === 'equip-banner:beta_tester'} className="w-full">
+                {busyId === 'equip-banner:beta_tester' ? spin : 'Wear it'}
+              </Button>
+            ) : (
+              <Button variant="edge" onClick={() => onUnlock('beta_tester')} disabled={busyId === 'unlock-banner:beta_tester'} className="w-full">
+                {busyId === 'unlock-banner:beta_tester' ? spin : 'Claim and wear'}
+              </Button>
+            )
+          ) : (
+            <p className="flex items-center gap-2 text-[15px]"><Lock className="h-4 w-4" aria-hidden="true" /> Given to beta testers</p>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="gem-custom" className="flex flex-col gap-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="gem-custom" className="text-[17px] font-bold">Your own words</h2>
+          {!ownsCustom && <Price gems={CUSTOM_BANNER_PRICE} className="text-[15px] font-bold" />}
+        </div>
+        <p className="text-[15px]">
+          {ownsCustom ? 'Yours. Changing the words is free.' : `Up to ${CUSTOM_BANNER_MAX_CHARS} characters, changed whenever you like.`}
+        </p>
+        <div className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
+          <div className="flex min-h-[64px] items-center justify-center rounded-[14px] border-[1.5px] border-foreground px-4 py-3">
+            <span className="text-xl font-bold uppercase tracking-[0.18em]">
+              {customText.trim() || <span className="opacity-30">Your words</span>}
+            </span>
+          </div>
+          <label className="flex h-12 items-center gap-2 rounded-full border-[1.5px] border-foreground px-4 focus-within:ring-2 focus-within:ring-ring">
+            <span className="sr-only">Banner words</span>
+            <input
+              value={customText}
+              onChange={e => onCustomText(e.target.value.slice(0, CUSTOM_BANNER_MAX_CHARS))}
+              placeholder="Type your banner"
+              maxLength={CUSTOM_BANNER_MAX_CHARS}
+              className="min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-foreground/40"
+            />
+            <span className="shrink-0 text-[13px] tabular-nums">{customText.length}/{CUSTOM_BANNER_MAX_CHARS}</span>
+          </label>
+          {ownsCustom ? (
+            equipped?.id === 'custom' && equipped.text === customText.trim() ? (
+              <Button variant="edge" disabled className="w-full gap-2"><CheckMark className="h-4 w-4 text-foreground" />Wearing</Button>
+            ) : (
+              <Button variant="edge" onClick={onUpdateCustom} disabled={busyId === 'equip-banner:custom' || !customText.trim()} className="w-full">
+                {busyId === 'equip-banner:custom' ? spin : equipped?.id === 'custom' ? 'Change and wear' : 'Wear it'}
+              </Button>
+            )
+          ) : balance >= CUSTOM_BANNER_PRICE ? (
+            <Button variant="edge" onClick={onBuyCustom} disabled={busyId === CUSTOM_BANNER_PURCHASE_ID || !customText.trim()} className="w-full gap-1.5">
+              {busyId === CUSTOM_BANNER_PURCHASE_ID ? spin : <>Buy for <Price gems={CUSTOM_BANNER_PRICE} /></>}
+            </Button>
+          ) : (
+            <p className="text-[15px]">
+              <span className="font-bold tabular-nums">{gemsToGo(CUSTOM_BANNER_PRICE, balance)}</span> more right answers to go.
+            </p>
+          )}
+        </div>
+      </section>
+    </div>
+  )
 }

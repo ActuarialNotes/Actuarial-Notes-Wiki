@@ -39,7 +39,7 @@ export function headingSlug(text: string): string {
 
 // "Expected Value" → "Expected+Value" (matches Obsidian Publish slugs, keeps
 // existing `wiki_link` values in question frontmatter working).
-function toSlug(name: string): string {
+export function toSlug(name: string): string {
   // encodeURIComponent first (encodes special chars), then swap %20 → +.
   // Doing the space→+ replacement before encodeURIComponent would cause +
   // to be double-encoded as %2B, breaking fromSlug round-trips.

@@ -16,8 +16,8 @@
 // length in characters. Pure and tested.
 
 import { buildListenContent, toSegments, type InlineToken, type ListenBlock } from './listenTokens'
-import { briefPieces, refresherPieces, type ScriptPiece } from './podcastScripts'
-import { PODCAST_BRIDGES, type ClipTimings, type PodcastBridge } from './podcast'
+import { briefPieces, examplePieces, refresherPieces, type ScriptPiece } from './podcastScripts'
+import { bridgeText, type ClipTimings } from './podcast'
 import type { EpisodeEntry } from './podcastPlayback'
 
 /** The recorder's pauses and piece size: scripts/podcast_tts_kokoro.py. */
@@ -39,10 +39,11 @@ export interface ReadAlong {
 /** What a clip reads: a concept's brief or refresher off its page, or a bridge's fixed sentence. */
 export function clipPieces(kind: EpisodeEntry['kind'], name: string, markdown: string | null): ScriptPiece[] | null {
   if (kind === 'bridge') {
-    const text = PODCAST_BRIDGES[name as PodcastBridge]
+    const text = bridgeText(name)
     return text ? [{ role: 'body', markdown: text, text }] : null
   }
   if (markdown == null) return null
+  if (kind === 'example') return examplePieces(markdown)
   return kind === 'brief' ? briefPieces(name, markdown) : refresherPieces(name, markdown)
 }
 

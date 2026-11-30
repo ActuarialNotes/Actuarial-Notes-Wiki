@@ -52,7 +52,8 @@ export function placeOf(pathname: string): PlaceId | null {
  * the way out.
  */
 export function isSessionRoute(pathname: string): boolean {
-  return pathname === '/quiz' || pathname === '/review'
+  // A class (docs/classes.md §6) is a session too: its own top row, its own foot.
+  return pathname === '/quiz' || pathname === '/review' || pathname.startsWith('/class/')
 }
 
 /**

@@ -422,6 +422,20 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **L31: classes, taught by Ami (proposed 2026-11-30; built the same day, Pro).** A class is one
+  learning objective taught out loud from the podcast's recordings: each concept's brief, its
+  worked example (a new clip kind, `example/<slug>`), a multiple-choice check from the exam's bank,
+  then a recap and **Practice these N**. It is **live**: everyone who opens a class at about the
+  same time is in one sitting on one shared clock, answers the same question in the same window
+  (the room's count shown) and talks in the room's chat (Supabase Realtime, nothing stored, Mute
+  only). **Ami** leads it: the podcast's voice, drawn as a ribbon of ink loops that moves with the
+  voice and pulses on every word at its recorded time. Answers are banked like the Tutor's.
+  Decided with the maintainer: the podcast's voice, Pro only with no free class, formulas in the
+  second voice, Ami never the corner Tutor, checks not read aloud, no speech input. **Next: Ami
+  watching the chat and answering the room in short spoken asides**, which needs a model (C6, and
+  a change to D2 for her asides alone, C9); chat moderation beyond Mute is open (C8).
+  `docs/classes.md` has all of it.
+
 - **X14: leagues as cohorts with live classes (the maintainer's direction, 2026-11-30).**
   Leagues are shown to every reader as *Coming soon* (built: `LEAGUES_OPEN` off, the League row
   on You tagged, `/you/league` describing the league and its classes, no way to join; the e2e
@@ -1344,6 +1358,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/actuaria-online.md` | — | — | 🗑 **Deleted** 2026-11-11, with Actuaria | — |
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
+| `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro; Ami answering the room planned | 2026-11-30 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |
 | `docs/community-strategy.md` | Review: leagues, live classes and Community together | X14, D38–D41 | Active: Coming soon built | 2026-11-30 |
 | `docs/visual-noise-review.md` | Backlog: UI copy | X8 | Active. Its line references are stale | 2026-10-05 |

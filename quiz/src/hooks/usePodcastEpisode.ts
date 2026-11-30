@@ -17,14 +17,15 @@ import type { PodcastEpisode } from '@/stores/podcastStore'
 // build's script hashes (`virtual:podcast-scripts`, a chunk of its own), which
 // is what keeps a clip recorded from an older page out of the episode.
 
-interface Sources {
+export interface PodcastSources {
   clips: Record<string, PodcastClip>
   scripts: PodcastScriptHashes
 }
 
-let sources: Promise<Sources | null> | null = null
+let sources: Promise<PodcastSources | null> | null = null
 
-function loadSources(): Promise<Sources | null> {
+/** The recordings' index and the build's script hashes, read once per page load. A class reads them too. */
+export function loadPodcastSources(): Promise<PodcastSources | null> {
   sources ??= Promise.all([
     fetch(`${podcastBaseUrl(import.meta.env)}/index.json`)
       .then(res => (res.ok ? res.json() : null))
@@ -44,12 +45,12 @@ export function usePodcastEpisode(
   examLabel: string,
   enabled: boolean,
 ): PodcastEpisode | null {
-  const [src, setSrc] = useState<Sources | null>(null)
+  const [src, setSrc] = useState<PodcastSources | null>(null)
 
   useEffect(() => {
     if (!enabled) return
     let live = true
-    void loadSources().then(s => { if (live) setSrc(s) })
+    void loadPodcastSources().then(s => { if (live) setSrc(s) })
     return () => { live = false }
   }, [enabled])
 

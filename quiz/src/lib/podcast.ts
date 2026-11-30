@@ -33,13 +33,35 @@ export const PODCAST_BRIDGES = {
 
 export type PodcastBridge = keyof typeof PODCAST_BRIDGES
 
+/**
+ * The fixed sentences a class is stitched with (docs/classes.md §4.3), in
+ * Ami's voice — the podcast's. Recorded once for everyone, so they name
+ * nothing. Keyed `bridge/<id>` like the podcast's.
+ */
+export const CLASS_BRIDGES = {
+  'class-welcome': "Let's begin.",
+  'class-example': "Here's one worked through.",
+  'class-your-turn': 'Your turn. Take your time.',
+  'class-right': "That's it.",
+  'class-again': "Let's hear that part again.",
+  'class-recap': 'To finish, the short version of each.',
+  'class-close': "That's the class. Practice is next.",
+} as const
+
+export type ClassBridge = keyof typeof CLASS_BRIDGES
+
+/** A bridge's sentence, the podcast's or a class's. */
+export function bridgeText(id: string): string | null {
+  return (PODCAST_BRIDGES as Record<string, string>)[id] ?? (CLASS_BRIDGES as Record<string, string>)[id] ?? null
+}
+
 /** A script's hash — the same hash Listen recordings are named by. */
 export function scriptHash(text: string): string {
   return narrationHash(text)
 }
 
-/** Every concept page's script hashes, keyed by slug: `[brief, refresher]`. */
-export type PodcastScriptHashes = Record<string, [string | null, string | null]>
+/** Every concept page's script hashes, keyed by slug: `[brief, refresher, example?]` (the third only when the page has a worked example). */
+export type PodcastScriptHashes = Record<string, [string | null, string | null, string?]>
 
 // ── The recordings' index ─────────────────────────────────────────────────────
 //
@@ -160,10 +182,13 @@ export function parseClipTimings(raw: unknown): ClipTimings | null {
 /** Whether a recording was made from the script the vault has now. */
 export function isCurrentClip(key: string, hash: string, scripts: PodcastScriptHashes): boolean {
   const [kind, slug] = key.split('/')
-  if (kind === 'bridge') return hash === scriptHash(PODCAST_BRIDGES[slug as PodcastBridge] ?? '')
+  if (kind === 'bridge') {
+    const text = bridgeText(slug)
+    return text != null && hash === scriptHash(text)
+  }
   const hashes = scripts[slug]
   if (!hashes) return false
-  return hash === (kind === 'brief' ? hashes[0] : kind === 'refresher' ? hashes[1] : null)
+  return hash === (kind === 'brief' ? hashes[0] : kind === 'refresher' ? hashes[1] : kind === 'example' ? (hashes[2] ?? null) : null)
 }
 
 // ── The episode ───────────────────────────────────────────────────────────────

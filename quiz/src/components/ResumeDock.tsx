@@ -32,6 +32,8 @@ export function ResumeDock() {
   useFollowBattleMatch()
 
   if (!quiz && !battle && !podcast) return null
+  // A class owns the screen and its own player (docs/classes.md §6).
+  if (pathname.startsWith('/class/')) return null
 
   return (
     <div

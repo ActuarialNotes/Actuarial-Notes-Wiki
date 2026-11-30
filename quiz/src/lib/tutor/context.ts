@@ -11,7 +11,7 @@ export type TutorSurface =
   | 'concept'     // a concept's page, or the concept popup
   | 'exam'        // an exam's study guide
   | 'quiz'        // a quiz in progress — the Tutor is silent
-  | 'battle'      // a Quiz Battle — silent
+  | 'battle'      // a Quiz Battle or a class — silent
   | 'review'      // the review after a quiz
   | 'dashboard'
   | 'flashcards'
@@ -38,6 +38,8 @@ export function tutorPlace(screen: ScreenState): TutorPlace {
   const path = screen.pathname.length > 1 ? screen.pathname.replace(/\/+$/, '') : screen.pathname
   if (path === '/quiz' && screen.quizInProgress) return { surface: 'quiz', concept: null, examPage: null }
   if (path === '/battle') return { surface: 'battle', concept: null, examPage: null }
+  // Ami has the class (docs/classes.md §3.1): the Tutor is silent, as in a battle.
+  if (path.startsWith('/class/')) return { surface: 'battle', concept: null, examPage: null }
   if (screen.popupConcept) return { surface: 'concept', concept: screen.popupConcept, examPage: examPageOf(path) }
   const concept = path.match(/^\/wiki\/concept\/([^/]+)$/)
   if (concept) return { surface: 'concept', concept: fromSlug(concept[1]), examPage: null }

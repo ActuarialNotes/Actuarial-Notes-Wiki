@@ -3,7 +3,7 @@
 // episode planning in it, stays out of the entry chunk. No imports.
 
 export interface EpisodeEntry {
-  kind: 'brief' | 'refresher' | 'bridge'
+  kind: 'brief' | 'refresher' | 'bridge' | 'example'
   /** The concept's name, or the bridge's id. */
   name: string
   key: string

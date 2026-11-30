@@ -130,6 +130,16 @@ export interface AnalyticsEventMap {
   /** Played to the end. */
   podcast_complete: { exam: string; minutes: number; concepts: number }
 
+  // ── Classes, taught by Ami (docs/classes.md) ──────────────────────────────
+  /** A class started playing; `room` is how many were in the sitting when it did. */
+  class_start: { exam: string; minutes: number; concepts: number; room: number }
+  /** A check was answered. */
+  class_check: { exam: string; correct: boolean }
+  /** A class played to its end. */
+  class_complete: { exam: string; minutes: number; concepts: number }
+  /** A chat message was sent (its words are never sent to analytics). */
+  class_chat: { exam: string }
+
   // ── Reliability (from lib/errorMonitoring.ts) ─────────────────────────────
   exception: { description: string; fatal: boolean }
 
@@ -661,6 +671,22 @@ export function trackPodcastPlay(params: AnalyticsEventMap['podcast_play']) {
 
 export function trackPodcastComplete(params: AnalyticsEventMap['podcast_complete']) {
   track('podcast_complete', params)
+}
+
+export function trackClassStart(params: AnalyticsEventMap['class_start']) {
+  track('class_start', params)
+}
+
+export function trackClassCheck(params: AnalyticsEventMap['class_check']) {
+  track('class_check', params)
+}
+
+export function trackClassComplete(params: AnalyticsEventMap['class_complete']) {
+  track('class_complete', params)
+}
+
+export function trackClassChat(params: AnalyticsEventMap['class_chat']) {
+  track('class_chat', params)
 }
 
 /**

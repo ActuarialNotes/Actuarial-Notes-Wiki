@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Record the daily podcast's clips (docs/daily-podcast.md).
 //
-//   node scripts/podcast-segments.mjs script "Bayes Theorem" [--refresher]
+//   node scripts/podcast-segments.mjs script "Bayes Theorem" [--refresher | --example]
 //       Print a clip's script — exactly what the voice is given.
 //
 //   node scripts/podcast-segments.mjs sync [--plans] [--concepts "A,B"] [--all]
@@ -10,12 +10,15 @@
 //                                          [--local] [--dry-run]
 //       Record what is missing or out of date, most needed first, until the
 //       budget runs out, then rewrite the index:
-//         1. the three fixed bridges (intro, the refreshers' link, outro);
+//         1. the fixed bridges: the podcast's three (intro, the refreshers'
+//            link, outro) and a class's seven (docs/classes.md §4.3);
 //         2. --plans: every concept on a Pro reader's plan in the next 7 days,
 //            and their refreshers (read with the service role — needs
 //            SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY);
 //         3. --concepts: the ones named;
-//         4. --all: every concept page, brief then refresher.
+//         4. --all: every concept page, brief then refresher, then every
+//            worked example (a class reads it, docs/classes.md §4.4).
+//       --kinds brief,refresher,example limits steps 2 to 4 to those kinds.
 //       A clip is out of date when its page's script has changed, or it was
 //       made with another voice (the formula voice included), or — Kokoro —
 //       without word timings. The index lists only clips current with the
@@ -142,12 +145,13 @@ function allScripts(app, pages) {
     const text = lines.map(l => l.text).join('\n')
     scripts.set(key, { text, lines, hash: app.scriptHash(text), label })
   }
-  for (const [id, text] of Object.entries(app.PODCAST_BRIDGES)) {
+  for (const [id, text] of [...Object.entries(app.PODCAST_BRIDGES), ...Object.entries(app.CLASS_BRIDGES)]) {
     add(app.podcastClipKey('bridge', id), [{ role: 'body', markdown: text, text }], `bridge: ${id}`)
   }
   for (const { name, markdown } of pages) {
     add(app.podcastClipKey('brief', name), app.briefPieces(name, markdown), name)
     add(app.podcastClipKey('refresher', name), app.refresherPieces(name, markdown), `${name} (refresher)`)
+    add(app.podcastClipKey('example', name), app.examplePieces(markdown), `${name} (worked example)`)
   }
   return scripts
 }
@@ -451,22 +455,31 @@ async function sync(app, flags) {
   }
 
   const wanted = []
-  const want = (key) => { if (scripts.has(key) && !wanted.includes(key)) wanted.push(key) }
-  for (const id of Object.keys(app.PODCAST_BRIDGES)) want(app.podcastClipKey('bridge', id))
+  const kinds = new Set(typeof flags.kinds === 'string' ? flags.kinds.split(',').map(k => k.trim()) : ['brief', 'refresher', 'example'])
+  const want = (key) => {
+    const kind = key.split('/')[0]
+    if (kind !== 'bridge' && !kinds.has(kind)) return
+    if (scripts.has(key) && !wanted.includes(key)) wanted.push(key)
+  }
+  for (const id of [...Object.keys(app.PODCAST_BRIDGES), ...Object.keys(app.CLASS_BRIDGES)]) want(app.podcastClipKey('bridge', id))
   if (flags.plans) {
     const { briefs, refreshers } = await planConcepts(app)
     for (const n of briefs) want(app.podcastClipKey('brief', n))
     for (const n of refreshers) want(app.podcastClipKey('refresher', n))
+    // A class reads the plan's concepts' worked examples (docs/classes.md).
+    for (const n of briefs) want(app.podcastClipKey('example', n))
   }
   if (typeof flags.concepts === 'string') {
     for (const n of flags.concepts.split(',').map(s => s.trim()).filter(Boolean)) {
       want(app.podcastClipKey('brief', n))
       want(app.podcastClipKey('refresher', n))
+      want(app.podcastClipKey('example', n))
     }
   }
   if (flags.all) {
     for (const key of scripts.keys()) if (key.startsWith('brief/')) want(key)
     for (const key of scripts.keys()) if (key.startsWith('refresher/')) want(key)
+    for (const key of scripts.keys()) if (key.startsWith('example/')) want(key)
   }
   const todo = wanted.filter(key => !kept[key])
   const dropped = Object.keys(index).length - Object.keys(kept).length
@@ -565,15 +578,16 @@ async function main() {
     const name = positional[0]
     if (!name) throw new Error('Name a concept.')
     const markdown = await readFile(path.join(VAULT, 'Concepts', `${name}.md`), 'utf8')
-    const text = flags.refresher ? app.refresherScript(name, markdown) : app.briefScript(name, markdown)
-    if (!text) throw new Error(`${name} has no ${flags.refresher ? 'refresher' : 'brief'} — its page has no opening.`)
+    const kind = flags.example ? 'worked example' : flags.refresher ? 'refresher' : 'brief'
+    const text = flags.example ? app.exampleScript(markdown) : flags.refresher ? app.refresherScript(name, markdown) : app.briefScript(name, markdown)
+    if (!text) throw new Error(`${name} has no ${kind}${flags.example ? '' : ' — its page has no opening'}.`)
     console.log(text)
     console.error(`\n${text.split(/\s+/).length} words, hash ${app.scriptHash(text)}`)
     return
   }
   if (command === 'sync') return sync(app, flags)
   if (command === 'prune') return prune(app, flags)
-  console.log('Usage: podcast-segments.mjs script "<Concept>" [--refresher] | sync [--plans] [--concepts "A,B"] [--all] [--local] [--dry-run] [--no-prune] | prune [--grace-hours 24] [--local] [--dry-run]')
+  console.log('Usage: podcast-segments.mjs script "<Concept>" [--refresher | --example] | sync [--plans] [--kinds brief,refresher,example] [--concepts "A,B"] [--all] [--local] [--dry-run] [--no-prune] | prune [--grace-hours 24] [--local] [--dry-run]')
   process.exitCode = 1
 }
 

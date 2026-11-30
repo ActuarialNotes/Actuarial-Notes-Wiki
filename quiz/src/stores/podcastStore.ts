@@ -8,6 +8,7 @@ import {
 } from '@/lib/podcastPlayback'
 import type { PodcastClip } from '@/lib/podcast'
 import { trackPodcastComplete, trackPodcastPlay } from '@/lib/analytics'
+import { claimAudio, releaseAudio } from '@/lib/audioFocus'
 
 // The daily podcast's player (docs/daily-podcast.md), held above the page.
 //
@@ -215,6 +216,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
         return
       }
       audio?.pause()
+      claimAudio('podcast', () => get().stop())
       set({ episode: ep, status: 'loading', playing: false, time: 0, panelOpen: true, readAlong: false })
       void load(ep).then(ok => {
         if (!ok) return
@@ -266,6 +268,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
 
     stop: () => {
       loadToken++
+      releaseAudio('podcast')
       audio?.pause()
       if (audio) audio.removeAttribute('src')
       if (objectUrl) URL.revokeObjectURL(objectUrl)

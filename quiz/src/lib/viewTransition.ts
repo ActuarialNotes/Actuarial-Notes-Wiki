@@ -66,6 +66,8 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/wiki', tab: 1, depth: 0, below: 1 },
   { prefix: '/wiki/exam', tab: 1, depth: 1 },
   { prefix: '/wiki/concept', tab: 1, depth: 2 },
+  // A class is opened from an objective on an exam page: a sheet over it.
+  { prefix: '/class', tab: 1, depth: 2 },
   { prefix: '/wiki/question', tab: 1, depth: 2 },
   // Resources is a row of Study Guides: the shelf is a sheet over it, and a
   // resource page a sheet over the shelf.

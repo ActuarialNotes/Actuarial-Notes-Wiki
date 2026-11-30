@@ -139,6 +139,8 @@ export interface AnalyticsEventMap {
   class_complete: { exam: string; minutes: number; concepts: number }
   /** A chat message was sent (its words are never sent to analytics). */
   class_chat: { exam: string }
+  /** A reader voted on what a class does next (once per vote; a changed vote isn't counted again). */
+  class_vote: { exam: string; round: number; finish: boolean }
 
   // ── Reliability (from lib/errorMonitoring.ts) ─────────────────────────────
   exception: { description: string; fatal: boolean }
@@ -687,6 +689,10 @@ export function trackClassComplete(params: AnalyticsEventMap['class_complete']) 
 
 export function trackClassChat(params: AnalyticsEventMap['class_chat']) {
   track('class_chat', params)
+}
+
+export function trackClassVote(params: AnalyticsEventMap['class_vote']) {
+  track('class_vote', params)
 }
 
 /**

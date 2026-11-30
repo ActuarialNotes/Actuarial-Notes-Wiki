@@ -1,18 +1,21 @@
 # Classes, taught by Ami
 
-_Status: **built** (2026-11-30), Pro only, behind `CLASSES_ENABLED`. Roadmap item **L31**. Ami
-answering the room is planned, not built (§7). The first sketch of Ami's look is
-`docs/classes-ami-prototype.html` (open it in a browser; it needs no build)._
+_Status: **built** (2026-11-30), Pro only, behind `CLASSES_ENABLED`. Roadmap item **L31**.
+Reworked the same day: one class per exam, on demand, opened from Today, steered by the room's
+votes (C10 to C12). Ami answering the room is planned, not built (§7). The first sketch of Ami's
+look is `docs/classes-ami-prototype.html` (open it in a browser; it needs no build)._
 
-A **class** is one learning objective of an exam, taught out loud: each of its concepts
-introduced, its worked example read through, and a question put to the room before the class
-moves on. **Ami** leads every class. She is a voice and a shape: the podcast's recorded voice,
-drawn as a ribbon of ink that moves with every word she says.
+A **class** is an exam taught out loud, one concept at a time: the concept introduced, its worked
+example read through, and a question put to the room. Then **the room votes on what comes next**:
+the next concept of the objective it is in, a concept from another objective, or Finish. **Ami**
+leads every class. She is a voice and a shape: the podcast's recorded voice, drawn as a ribbon of
+ink that moves with every word she says.
 
-A class is **live**. Everyone who opens the same class at about the same time is in one sitting:
-they hear the same moment, answer the same questions in the same window, and talk to each other
-in the room's chat. Ami is a recording for now; she doesn't read the chat (§7 is the plan for
-her to).
+There is **one class per exam**, opened from **Today** (§6.5), and it is **on demand**. Nothing is
+scheduled: the first reader into an empty room starts it, anyone who opens it while someone is in
+it joins it where it is, and when the last one leaves it is gone. Everyone in it hears the same
+moment, answers the same questions in the same window, votes in the same vote and talks in the
+room's chat. Ami is a recording for now; she doesn't read the chat (§7 is the plan for her to).
 
 A class is what the daily podcast becomes when the reader is looking at the screen, can answer,
 and isn't alone.
@@ -117,32 +120,37 @@ The core's pulse always comes from the timings.
 | Size | Where | Drawn |
 |---|---|---|
 | `stage` | The class screen | Seven loops and the core |
-| `card` | An objective's class row on the exam page | Three loops, resting |
+| `card` | The class's row on Today | Three loops, resting |
 | `pill` | (For the resume dock, not used yet) | One loop and the core |
 
 ## 4. What a class is made of
 
-### 4.1 One class per objective, in parts
+### 4.1 One class per exam
 
-A class is one learning objective of an exam page (`classesForExam` in `lib/classes.ts`: the
-objective's concepts in the page's order, each once). An objective longer than about 20 minutes is
-cut into parts at a concept boundary (`classParts`, `CLASS_TARGET_SECONDS`); a short last part
-joins the one before. Exam 5's two objectives are a few parts each. Nothing is authored per class.
+A class teaches an exam page's concepts (`classObjectives` in `lib/classes.ts`): each objective's
+concepts in the page's order, each concept once across the exam (under the first objective that
+names it), and only those whose brief is recorded and current. The rest are listed as not in the
+class yet. Nothing is authored per class, and there is no length: a class goes on until the room
+votes to finish or nothing is left.
 
-Its address is `/class/<exam page>/<class id>[/<part>]` (`classPath`), the id being the
-objective's name as a slug.
+Its address is `/class/<exam page>` (`classPath`). The first design's per-objective addresses
+(`/class/<exam page>/<objective>[/<part>]`) open the exam's class.
 
 ### 4.2 The running order
 
 ```
-Welcome ─► for each concept:  Brief ─► "Here's one worked through." Example ─► "Your turn." Check
-        ─► "To finish, the short version of each." Refreshers ─► Close ─► Practice these N
+Welcome ─► Vote: where do we start?
+        ─► for each concept the room chooses:  Brief ─► "Here's one worked through." Example
+                                               ─► "Your turn." Check ─► "What next? You choose." Vote
+        ─► once the room chooses Finish (or nothing is left): "To finish, the short version of each."
+           Refreshers ─► Close ─► Practice these N
 ```
 
-`planClass` builds it from the recordings' index. Whatever isn't recorded is left out, never
-filled in: a concept with no brief is not taught (it is listed under *Not in this class yet*), a
-missing example or sentence is skipped, a concept with no question has no check. The recap needs
-two concepts or more.
+`planExamClass` builds it from the recordings' index and the **path**, the list of what the
+room has chosen (a concept, or the end), each with how long its vote was open. Whatever isn't
+recorded is left out, never filled in: a missing example or sentence is skipped, a concept with no
+question has no check, the recap needs two concepts or more. A choice the vote didn't offer ends
+the path there, so a path heard from the channel can't add anything a vote couldn't.
 
 ### 4.3 The fixed sentences
 
@@ -156,6 +164,7 @@ two concepts or more.
 | `class-your-turn` | Your turn. Take your time. |
 | `class-right` | That's it. (recorded, not played yet) |
 | `class-again` | Let's hear that part again. (recorded, not played yet) |
+| `class-vote` | What next? You choose. |
 | `class-recap` | To finish, the short version of each. |
 | `class-close` | That's the class. Practice is next. |
 
@@ -177,12 +186,17 @@ The nightly job's `--plans` records the plan's concepts' examples with their bri
 records the rest after the refreshers. Until a concept's example is recorded, its class goes from
 the brief straight to the check.
 
-### 4.5 One track, stopping at the checks
+### 4.5 One track, stopping at the checks and votes
 
 A class is the clips joined into one MP3 (`joinClips`), one track a phone keeps playing. At each
-check the track stops for `CHECK_SECONDS` (30) of the room's clock. That is what makes a class
-live with no device in charge: **where a class is depends only on when its sitting started**
-(`livePosition`). `elapsedAt` and `elapsedAfterCheck` map the other way.
+check the track stops for `CHECK_SECONDS` (30) of the room's clock, and at each vote for as long as
+the vote was open (`VOTE_SECONDS`, 20, at most). That is what makes a class live with no device in
+charge of the clock: **where a class is depends only on when its sitting started and the path it
+has voted for** (`livePosition`). A longer path plans the same class as a shorter one up to where
+the shorter one ended, so a vote decided never moves what anyone has heard; the player joins the
+track again with the new clips (each fetched once). An open vote whose window has run out holds
+the room (`waiting`) until it is decided. `stopElapsed`, `elapsedAt` and `elapsedAfterCheck` map
+the other way.
 
 ## 5. The check
 
@@ -191,8 +205,8 @@ live with no device in charge: **where a class is depends only on when its sitti
 `pickCheck`: from the exam's own quiz pool (`checkBank`: nothing withheld for an open critical
 finding, nothing off the syllabus), tagged with the concept, multiple choice marked with a tap
 (Quiz Battle's `isBattleQuestion`), easy before medium, never hard. **Everyone taking a class on
-one day gets the same question** (the choice among the easiest is fixed by a seed of exam, class,
-part and date), so a room's answers can be counted together.
+one day gets the same question** (the choice among the easiest is fixed by a seed of exam and
+date), so a room's answers can be counted together.
 
 ### 5.2 On the board
 
@@ -205,20 +219,46 @@ The right option fills green, a wrong pick is outlined red, and each option show
 room picked it. The explanation is folded under it. A wrong answer offers **Listen again**, which
 goes back to the concept's example (or its brief) and puts the reader behind the room.
 
+### 5.4 The vote
+
+After the welcome, and after each concept, a vote puts what comes next on the board
+(`voteOptions`):
+
+- **The first vote**, where to start: the first concept of each objective, up to four.
+- **After a concept**: the next concept of the objective the class is in (around to its start,
+  past what is taught), then the next concept of each objective after it, up to `VOTE_CONCEPTS`
+  (3), and **Finish the class**.
+- **Nothing left**: no vote; the class finishes.
+
+A tap is a vote, and another tap changes it while the vote is open; each option shows how many
+picked it. The vote closes after `VOTE_SECONDS` (20), or as soon as everyone in the sitting has
+voted (after at least 1.5 s, so the last voter sees their pick land). The most votes wins; a tie
+goes to the option listed first, and a vote nobody cast takes the first option, so a class left
+playing goes on through its objective in the page's order. A reader behind the room sees what the
+room chose and goes on with **Continue**.
+
+**Who decides.** Votes ride the channel like answers (`VoteMessage`) and every device counts
+them, but one decides: the sitting's **leader**, whoever has been in it longest (`sittingLeader`).
+It appends the winner, with how long the vote was open, to its path, sends the path
+(`PathMessage`) and tracks it in its presence entry. Every device holds the longest path its
+sitting has that extends its own (`longestPath`; where two disagree, the leader's), so a reader
+who joins late, or misses a message, gets the path from presence. When the leader leaves, the
+next longest-present takes over with the same path.
+
 ## 6. The room and the screen
 
-### 6.1 Sittings
+### 6.1 The room and its sitting
 
-One Realtime channel per class part (`classRoomChannel`), with presence: each device tracks its
-id, its name and **when its sitting started** (`RoomEntry`). On opening, a device listens for
-1.5 s, then joins the most recently started sitting still running, or starts one
-(`pickSitting`). Two devices that both found the room empty meet in the earlier sitting if they
-started within 8 s of each other (`mergeSitting`). A reader arriving mid-class can **Join** where
-the room is, or **Start from the beginning**, a new sitting in the same room (the chat is the
-room's, every sitting's).
+One Realtime channel per exam (`classRoomChannel`), with presence: each device tracks its id, its
+name, **when its sitting started**, when it came into the sitting and the path the sitting has
+voted for (`RoomEntry`). On opening, a device listens for 1.5 s, then joins the biggest sitting
+still running, with its path (`pickSitting`), or starts one. That is the whole of "on demand": the
+class runs while someone is in it. Two devices that both found the room empty meet in the earlier
+sitting if they started within 8 s of each other (`mergeSitting`). A finished class's sitting is
+not joined: the next reader starts a new one.
 
-Without Realtime (a refused channel, no network) the class plays on its own and the chat says no
-one can join.
+Without Realtime (a refused channel, no network) the class plays on its own, the reader deciding
+every vote, and the chat says no one can join.
 
 ### 6.2 Following the room, or behind it
 
@@ -229,7 +269,9 @@ instead of running its window. Following, the window runs for everyone, answered
 
 ### 6.3 The chat
 
-The room's chat (`ChatPanel` in `pages/Class.tsx`, `hooks/useClassRoom.ts`):
+The room's chat (`ChatPanel` and `ChatStrip` in `pages/Class.tsx`, `hooks/useClassRoom.ts`) is
+**open**: beside the board on a wide screen, and under it on a phone (the newest two messages and
+the box; tapping the messages opens the whole chat). It can be read and written before joining.
 
 - Messages go under the name the reader set in Settings, never anything from their email
   (`roomName`; "Candidate" otherwise).
@@ -252,11 +294,25 @@ stays off it.
   red once its check is answered (`conceptSegments`), the minutes left, and on a phone the chat
   button with the room's count.
 - **Wide screen**: Ami on the left, the board in the middle, the chat on the right.
-- **Phone**: Ami above the board; the chat opens as a sheet.
+- **Phone**: Ami above the board, the chat's newest messages and box under it; the whole chat
+  opens as a sheet.
 - **Foot**: back 15 s, Play / Pause (the filled button, outlined at a check), forward 15 s.
-- **Before joining**: the class's title, its concepts, length and questions, who is in the room,
-  **Start the class** or **Join the class**, and the concepts listed.
-- **At the end**: **Practice these N** (a quiz on the class's concepts) and the way back.
+- **Before joining**: the class's title ("Exam 5 class"), what a class is, who is in the room and
+  what it is on, **Start the class** (an empty room) or **Join the class**, and what the sitting
+  has taught so far.
+- **At a vote**: "Where do we start?" or "What next?", the options with their counts, how many
+  have voted and the seconds left.
+- **At the end**: **Practice these N** (a quiz on the class's concepts), **Back to Today** and the
+  study guide.
+
+### 6.5 On Today
+
+Today has a row for the exam in focus's class, under the podcast (`components/today/ClassTodayRow.tsx`,
+lazy): Ami resting, **Class with Ami**, and who is in it now ("2 in it now, on Pure Premium") or
+that no one is and the reader can start it. It reads the room's presence without tracking
+(`useClassRoomPeek`), so looking from Today doesn't put anyone in the class. It is drawn only for an
+exam with a concept the class can teach. A reader without Pro sees the locked row, leading to
+Upgrade.
 
 Starting a class stops the podcast and the reverse (`lib/audioFocus.ts`).
 
@@ -301,9 +357,9 @@ This was level 1 of the chat designed before the room existed; it is cheap and c
 
 ## 8. Who can use it
 
-Classes are **Pro**, with no free class (decided, C2). The objective's class row on the exam page
-is drawn for everyone; a reader without Pro sees the dashed edge of a locked Pro feature and the
-Pro tag, and the row opens Upgrade. `/class/…` without Pro shows what a class is and **Upgrade to
+Classes are **Pro**, with no free class (decided, C2). Today's class row is drawn for everyone; a
+reader without Pro sees the dashed edge of a locked Pro feature and the Pro tag, and the row opens
+Upgrade. `/class/…` without Pro shows what a class is and **Upgrade to
 Pro**.
 
 ## 9. What is built, and what is next
@@ -312,13 +368,15 @@ Pro**.
 |---|---|---|
 | Ami | `lib/ami.ts`, `components/ami/Ami.tsx` | Built |
 | Recordings | `examplePieces`, `CLASS_BRIDGES`, the recorder's `example` kind and `--kinds` | Built; the clips are recorded by the nightly job |
-| The class | `lib/classes.ts`, `hooks/useClassData.ts`, `stores/classStore.ts`, `pages/Class.tsx`, the objective card's row (`components/learn/ClassRow.tsx`) | Built |
-| The room | `lib/classRoom.ts`, `lib/classTransport.ts`, `hooks/useClassRoom.ts` | Built |
-| Tests | `ami.test.ts`, `classes.test.ts`, `classRoom.test.ts`, `podcast.test.ts`; `e2e/class.spec.ts` (two readers in one room: chat, the check's count) | Built |
-| Next | Ami answering the room (§7); the dock pill while minimised; the Media Session's controls; Today's row and the Tutor's offer; the daily email's link; a written-answer check | Not built |
+| The class | `lib/classes.ts` (the exam's concepts, the vote's options, the plan for a path), `hooks/useClassData.ts`, `stores/classStore.ts`, `pages/Class.tsx` | Built |
+| The room | `lib/classRoom.ts` (sittings, the leader, paths, votes), `lib/classTransport.ts`, `hooks/useClassRoom.ts` | Built |
+| Today | `components/today/ClassTodayRow.tsx`, `useClassRoomPeek` | Built |
+| Tests | `ami.test.ts`, `classes.test.ts`, `classRoom.test.ts`, `podcast.test.ts`; `e2e/class.spec.ts` (from Today; two readers in one room: the votes, chat, the check's count) | Built |
+| Next | Ami answering the room (§7); the dock pill while minimised; the Media Session's controls; the Tutor's offer; the daily email's link; a written-answer check | Not built |
 
-Measured by `class_start` (with how many were in the sitting), `class_check`, `class_complete`
-and `class_chat` (a count, never the words). The question worth answering after a month: does a
+Measured by `class_start` (with how many were in the sitting), `class_check`, `class_vote` (the
+round, and whether it was for Finish), `class_complete` and `class_chat` (a count, never the
+words). The question worth answering after a month: does a
 concept taught in a class hold its level longer than one only quizzed? `concept_retention`
 (`lib/learningSignals.ts`) measures it.
 
@@ -326,9 +384,8 @@ concept taught in a class hold its level longer than one only quizzed? `concept_
 
 Main's roadmap X14 (`docs/community-strategy.md`, written the same day) says classes will be taken
 by joining a league, and leagues are *Coming soon*. The classes built here **don't depend on
-leagues**: a class opens from its objective's card, and its room is whoever opens it at the same
-time. When leagues reopen as cohorts by sitting, a cohort can become a class's room (the channel
-keyed by the cohort instead of the class part) without changing the class itself. Two of X14's
+leagues**: a class opens from Today, and its room is whoever is in it. When leagues reopen as cohorts by sitting, a cohort can become a class's room (the channel
+keyed by the cohort instead of the exam) without changing the class itself. Two of X14's
 decisions are touched: D39 (free, Pro or paid) is answered by C2, Pro; and D41 (a live class's
 conduct rules, default "nothing live until decided") covers this chat, which ships with Mute
 alone (C8).
@@ -346,6 +403,9 @@ Decided by the maintainer on 2026-11-30:
 | C5 | Does Ami read a check's question aloud? | No: shown, not read |
 | C6 | Does Ami talk with the room? | Yes, with a model, as a later phase (§7). For now she is a recording |
 | C7 | Can a reader ask out loud (speech to text)? | No |
+| C10 | How many classes? | One per exam (not one per objective), opened from Today |
+| C11 | When does a class run? | On demand: while someone is in it, joined where it is |
+| C12 | Who chooses what is taught? | The room, by a vote after each concept |
 
 Open:
 

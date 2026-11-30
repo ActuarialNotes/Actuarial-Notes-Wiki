@@ -4,6 +4,8 @@ import {
   canSend,
   chatText,
   classRoomChannel,
+  extendsPath,
+  longestPath,
   mergeSitting,
   overLimit,
   parseRoomMessage,
@@ -11,51 +13,105 @@ import {
   roomCounts,
   roomEntries,
   roomName,
+  roundVotes,
+  sittingLeader,
+  sittings,
   tallyAnswers,
   type AnswerMessage,
+  type RoomEntry,
+  type VoteMessage,
 } from './classRoom'
+import { FINISH, type PathItem } from './classes'
+
+const entry = (id: string, start: number, since = start, path: PathItem[] = []): RoomEntry => ({ id, name: id.toUpperCase(), start, since, path })
 
 describe('the room', () => {
-  it('is one channel per exam, class and part', () => {
-    expect(classRoomChannel('CAS-5', 'Ratemaking Basics', 1)).toBe('class:cas-5:ratemaking-basics:1')
+  it('is one channel per exam', () => {
+    expect(classRoomChannel('CAS-5')).toBe('class:cas-5')
   })
 
   it('reads presence field by field, once per id', () => {
     const entries = roomEntries([
-      { id: 'a', name: 'Ana', start: 1000 },
-      { id: 'a', name: 'Ana', start: 1000 },
-      { id: 'b', name: '', start: 1000 },
-      { id: 'c', name: 'Cy', start: 'soon' },
+      entry('a', 1000, 1000, [{ c: 'Pure Premium', w: 4 }]),
+      entry('a', 1000),
+      { ...entry('b', 1000), name: '' },
+      { ...entry('c', 1000), start: 'soon' },
+      { ...entry('d', 1000), path: [{ c: 'X', w: 99 }] },
+      { ...entry('e', 1000), path: 'everything' },
       null,
     ])
-    expect(entries).toEqual([{ id: 'a', name: 'Ana', start: 1000 }])
+    expect(entries).toEqual([entry('a', 1000)])
   })
 })
 
 describe('the sitting', () => {
-  const live = 600 // a ten-minute class
   const now = 1_000_000
+  const running = (e: RoomEntry) => e.start > now - 600_000
 
-  it('joins the most recently started sitting still running, else none', () => {
+  it('an empty room starts a class; otherwise the newcomer joins the biggest running sitting', () => {
+    expect(pickSitting([], now, running)).toBeNull()
     const entries = [
-      { id: 'a', name: 'A', start: now - 500_000 },
-      { id: 'b', name: 'B', start: now - 100_000 },
-      { id: 'c', name: 'C', start: now - 700_000 },
+      entry('a', now - 500_000, now - 500_000, [{ c: 'A', w: 3 }]),
+      entry('b', now - 500_000, now - 400_000, [{ c: 'A', w: 3 }, { c: 'B', w: 5 }]),
+      entry('c', now - 100_000),
+      entry('d', now - 700_000),
+      entry('e', now - 700_000),
+      entry('f', now - 700_000),
     ]
-    expect(pickSitting(entries, now, live)).toBe(now - 100_000)
-    expect(pickSitting([{ id: 'c', name: 'C', start: now - 700_000 }], now, live)).toBeNull()
-    expect(pickSitting([{ id: 'f', name: 'F', start: now + 60_000 }], now, live)).toBeNull()
+    // The three in d's sitting are past its end; of the rest, a's sitting has two.
+    expect(pickSitting(entries, now, running)).toEqual({ start: now - 500_000, path: [{ c: 'A', w: 3 }, { c: 'B', w: 5 }] })
+    expect(pickSitting([entry('f', now + 60_000)], now, running)).toBeNull()
   })
 
   it('two who started together meet in the earlier sitting, but only at first', () => {
-    const entries = [{ id: 'a', name: 'A', start: now - 3000 }]
-    expect(mergeSitting(now - 1000, entries, now)).toBe(now - 3000)
-    expect(mergeSitting(now - 20_000, [{ id: 'a', name: 'A', start: now - 25_000 }], now)).toBe(now - 20_000)
+    expect(mergeSitting(now - 1000, [entry('a', now - 3000)], now)).toBe(now - 3000)
+    expect(mergeSitting(now - 20_000, [entry('a', now - 25_000)], now)).toBe(now - 20_000)
   })
 
-  it('counts the sitting and the room', () => {
-    const entries = [{ id: 'a', name: 'A', start: 1 }, { id: 'b', name: 'B', start: 1 }, { id: 'c', name: 'C', start: 2 }]
+  it('counts the sitting and the room, biggest sitting first', () => {
+    const entries = [entry('a', 1), entry('b', 1), entry('c', 2)]
     expect(roomCounts(entries, 1)).toEqual({ sitting: 2, room: 3 })
+    expect(sittings(entries).map(s => s.start)).toEqual([1, 2])
+  })
+
+  it('is led by whoever came into it first', () => {
+    const entries = [entry('b', 1, 50), entry('a', 1, 50), entry('c', 1, 10), entry('z', 2, 0)]
+    expect(sittingLeader(entries, 1)!.id).toBe('c')
+    expect(sittingLeader(entries.slice(0, 2), 1)!.id).toBe('a')
+    expect(sittingLeader(entries, 3)).toBeNull()
+  })
+})
+
+describe('the path', () => {
+  const p = (...cs: Array<string | null>): PathItem[] => cs.map(c => ({ c, w: 1 }))
+
+  it('takes the longest path that extends its own', () => {
+    expect(extendsPath(p('A', 'B'), p('A'))).toBe(true)
+    expect(extendsPath(p('A'), p('A', 'B'))).toBe(false)
+    expect(longestPath([p('A'), p('A', 'B', null), p('C', 'D', 'E', 'F')], p('A'))).toEqual(p('A', 'B', null))
+  })
+
+  it('where two paths disagree, the leader\'s wins', () => {
+    expect(longestPath([], p('A', 'B'), p('A', 'C'))).toEqual(p('A', 'C'))
+    expect(longestPath([], p('A', 'B'), p('A'))).toEqual(p('A', 'B'))
+  })
+})
+
+describe('the votes', () => {
+  const v = (from: string, choice: string, round = 0, start = 1): VoteMessage => ({ t: 'vote', v: ROOM_VERSION, from, start, round, choice })
+
+  it('reads a vote and a path, and nothing malformed', () => {
+    expect(parseRoomMessage(v('x', 'Pure Premium'))).toEqual(v('x', 'Pure Premium'))
+    expect(parseRoomMessage(v('x', FINISH))).toEqual(v('x', FINISH))
+    expect(parseRoomMessage({ ...v('x', 'A'), round: 1.5 })).toBeNull()
+    expect(parseRoomMessage({ ...v('x', 'A'), round: -1 })).toBeNull()
+    const path = { t: 'path', v: ROOM_VERSION, from: 'x', start: 1, path: [{ c: 'A', w: 2 }, { c: null, w: 3 }] }
+    expect(parseRoomMessage(path)).toEqual(path)
+    expect(parseRoomMessage({ ...path, path: [{ c: 7, w: 2 }] })).toBeNull()
+  })
+
+  it('counts one round of one sitting', () => {
+    expect(roundVotes([v('x', 'A'), v('y', 'B', 1), v('z', 'C', 0, 2)], 1, 0)).toEqual([{ from: 'x', id: 'A' }])
   })
 })
 

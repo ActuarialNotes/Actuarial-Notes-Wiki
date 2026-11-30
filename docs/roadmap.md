@@ -422,18 +422,24 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
-- **L31: classes, taught by Ami (proposed 2026-11-30; built the same day, Pro).** A class is one
-  learning objective taught out loud from the podcast's recordings: each concept's brief, its
-  worked example (a new clip kind, `example/<slug>`), a multiple-choice check from the exam's bank,
-  then a recap and **Practice these N**. It is **live**: everyone who opens a class at about the
-  same time is in one sitting on one shared clock, answers the same question in the same window
-  (the room's count shown) and talks in the room's chat (Supabase Realtime, nothing stored, Mute
-  only). **Ami** leads it: the podcast's voice, drawn as a ribbon of ink loops that moves with the
-  voice and pulses on every word at its recorded time. Answers are banked like the Tutor's.
-  Decided with the maintainer: the podcast's voice, Pro only with no free class, formulas in the
-  second voice, Ami never the corner Tutor, checks not read aloud, no speech input. **Next: Ami
-  watching the chat and answering the room in short spoken asides**, which needs a model (C6, and
-  a change to D2 for her asides alone, C9); chat moderation beyond Mute is open (C8).
+- **L31: classes, taught by Ami (proposed 2026-11-30; built the same day, Pro; reworked the same
+  day).** **One class per exam**, opened from **Today** (a row under the podcast saying who is in
+  it now). It is **on demand**: the first reader into an empty room starts it, the next joins it
+  where it is, and it ends when the last one leaves. **The room steers it by voting**: after each
+  concept a vote offers the next concept of the objective, the next of a few other objectives, and
+  Finish; the most votes wins (none: the first), and the vote closes once everyone has voted. Each
+  concept is taught out loud from the podcast's recordings: its brief, its worked example (a clip
+  kind, `example/<slug>`), a multiple-choice check from the exam's bank; Finish plays the recap and
+  **Practice these N**. Everyone in the sitting shares one clock (a function of its start and the
+  path voted), answers the same question in the same window (the room's count shown) and talks in
+  the room's chat, open beside the board on a wide screen and under it on a phone (Supabase
+  Realtime, nothing stored, Mute only). **Ami** leads it: the podcast's voice, drawn as a ribbon of
+  ink loops that moves with the voice and pulses on every word at its recorded time. Answers are
+  banked like the Tutor's. Decided with the maintainer: the podcast's voice, Pro only with no free
+  class, formulas in the second voice, Ami never the corner Tutor, checks not read aloud, no
+  speech input; one class per exam, on demand, from Today, steered by votes. **Next: Ami watching
+  the chat and answering the room in short spoken asides**, which needs a model (C6, and a change
+  to D2 for her asides alone, C9); chat moderation beyond Mute is open (C8).
   `docs/classes.md` has all of it.
 
 - **X14: leagues as cohorts with live classes (the maintainer's direction, 2026-11-30).**

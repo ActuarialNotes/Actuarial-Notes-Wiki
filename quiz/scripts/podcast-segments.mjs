@@ -172,7 +172,7 @@ function isClipFile(file) {
 // The service-role credential, as Supabase wants it sent. A legacy key is a
 // JWT and goes in both headers; a new secret key (`sb_secret_…`) is not a JWT
 // and goes in `apikey` alone — the gateway turns it into the service role.
-function authHeaders(key) {
+export function authHeaders(key) {
   return key.startsWith('sb_') ? { apikey: key } : { Authorization: `Bearer ${key}`, apikey: key }
 }
 
@@ -360,7 +360,7 @@ async function planConcepts(app) {
 
 // ── Voices ──────────────────────────────────────────────────────────────────
 
-async function kokoroVoice() {
+export async function kokoroVoice() {
   const model = process.env.KOKORO_MODEL
   const voices = process.env.KOKORO_VOICES
   if (!model || !voices) throw new Error('Set KOKORO_MODEL and KOKORO_VOICES to the Kokoro model files.')
@@ -414,7 +414,7 @@ function elevenLabsVoice(modelId) {
 }
 
 /** Any audio → CBR 48 kb/s mono 44.1 kHz MP3, no tags, no Xing header — joinable byte for byte. */
-async function toClipMp3(input, output) {
+export async function toClipMp3(input, output) {
   await run('ffmpeg', [
     '-loglevel', 'error', '-y', '-i', input,
     '-ar', '44100', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', `${CLIP_KBPS}k`,

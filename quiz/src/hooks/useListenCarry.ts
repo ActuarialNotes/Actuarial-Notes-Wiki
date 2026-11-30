@@ -28,3 +28,28 @@ export function listenRate(): number {
 export function setListenRate(next: number): void {
   rate = next
 }
+
+/**
+ * Which voice a Pro reader wants Listen to read in: the recorded voice
+ * (Kokoro, made offline for every concept page) or the browser's own. Kept in
+ * the browser; a reader without Pro always hears the browser voice.
+ */
+export type ListenVoiceChoice = 'recorded' | 'browser'
+
+const VOICE_KEY = 'actuarial_listen_voice'
+
+export function listenVoice(): ListenVoiceChoice {
+  try {
+    return localStorage.getItem(VOICE_KEY) === 'browser' ? 'browser' : 'recorded'
+  } catch {
+    return 'recorded'
+  }
+}
+
+export function setListenVoice(next: ListenVoiceChoice): void {
+  try {
+    localStorage.setItem(VOICE_KEY, next)
+  } catch {
+    // Private mode: the choice lasts as long as the page.
+  }
+}

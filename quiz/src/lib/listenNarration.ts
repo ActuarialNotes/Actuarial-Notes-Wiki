@@ -158,6 +158,33 @@ export function marksFromWordTranscript(
   return alignTranscript(narration, words).marks
 }
 
+/** The script as the lines a voice that reads line by line is given: one per paragraph (Kokoro). */
+export function narrationLines(narration: Pick<Narration, 'text'>): string[] {
+  return narration.text.split('\n\n').map(l => l.trim()).filter(Boolean)
+}
+
+/**
+ * Words with their start times from a voice that times every word of every
+ * line it was given — Kokoro's reply (`scripts/podcast_tts_kokoro.py`):
+ * `[lineStart, [wordStart, …]]` per line, a line's words being it split on
+ * whitespace. The result is what `alignTranscript` lines up with the script.
+ */
+export function wordsFromLineTimings(
+  lines: string[],
+  timings: Array<[number, number[]]>,
+): Array<{ text: string; start: number }> {
+  const words: Array<{ text: string; start: number }> = []
+  lines.forEach((line, i) => {
+    const timing = timings[i]
+    if (!timing) return
+    const [lineStart, starts] = timing
+    line.split(/\s+/).filter(Boolean).forEach((text, k) => {
+      words.push({ text, start: starts[k] ?? lineStart })
+    })
+  })
+  return words
+}
+
 /**
  * `marksFromWordTranscript`, plus the tokens that could not be matched to any
  * spoken word. Tokens with no words of their own (a stray bracket) can't be

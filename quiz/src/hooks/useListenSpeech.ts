@@ -22,6 +22,8 @@ export interface ListenSpeech {
   applyRate: () => void
   /** Skip to the start of the next paragraph. */
   skipForward: () => void
+  /** Read on from the word being read, in whichever voice is now chosen. */
+  continueHere: () => void
 }
 
 const MAX_SSML_CHARS = 4000
@@ -64,12 +66,18 @@ function pickEnglishVoice(synth: SpeechSynthesis): SpeechSynthesisVoice | null {
 /**
  * Controller for the Listen view. Plays the given speech segments and reports
  * the token index currently being spoken. A concept with a recorded voice-over
- * (`recorded`) plays that, the highlight following the audio's clock; otherwise
- * Pro users get Google Cloud TTS (with SSML mark timepoints) and everyone else
- * (and any failure of either) uses the browser's Web Speech API with
- * word-boundary highlighting.
+ * (`recorded`, passed only for Pro) plays that, the highlight following the
+ * audio's clock; otherwise Pro users get Google Cloud TTS (with SSML mark
+ * timepoints) and everyone else — a Pro reader who chose the browser voice
+ * (`browserOnly`), and any failure of either — uses the browser's Web Speech
+ * API with word-boundary highlighting.
  */
-export function useListenSpeech(segments: SpeechSegment[], rate: number, recorded: RecordedVoice | null = null): ListenSpeech {
+export function useListenSpeech(
+  segments: SpeechSegment[],
+  rate: number,
+  recorded: RecordedVoice | null = null,
+  browserOnly = false,
+): ListenSpeech {
   const { isPro } = useSubscription()
   const [status, setStatus] = useState<ListenStatus>('idle')
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
@@ -81,6 +89,7 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
   const runIdRef = useRef(0)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const isProRef = useRef(isPro)
+  const browserOnlyRef = useRef(browserOnly)
   const activeIndexRef = useRef<number | null>(null)
   const recordedRef = useRef(recorded)
   const engineRef = useRef<ListenEngine>('browser')
@@ -92,6 +101,7 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
   segmentsRef.current = segments
   rateRef.current = rate
   isProRef.current = isPro
+  browserOnlyRef.current = browserOnly
 
   const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined
 
@@ -298,7 +308,7 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
     const first = fromToken == null ? segs[clamped] : segmentFrom(segs[clamped], fromToken)
     const queue = [first, ...segs.slice(clamped + 1)]
     setActive(first.ranges[0]?.index ?? null)
-    const live = () => (isProRef.current ? startCloud(runId, queue) : startBrowser(runId, queue))
+    const live = () => (isProRef.current && !browserOnlyRef.current ? startCloud(runId, queue) : startBrowser(runId, queue))
     if (recordedRef.current) startRecorded(runId, clamped, fromToken, live)
     else live()
   }, [hardStop, startCloud, startBrowser, startRecorded, setActive])
@@ -339,5 +349,5 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
   // Stop any audio when the hook unmounts (popup close / mode exit / navigation).
   useEffect(() => () => { hardStop() }, [hardStop])
 
-  return { status, activeIndex, engine, play, pause, resume, stop, rewind, applyRate, skipForward }
+  return { status, activeIndex, engine, play, pause, resume, stop, rewind, applyRate, skipForward, continueHere: continueFromWord }
 }

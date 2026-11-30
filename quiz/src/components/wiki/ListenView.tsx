@@ -6,7 +6,8 @@ import { useMathHtml } from '@/hooks/useMathHtml'
 import { useListenSpeech } from '@/hooks/useListenSpeech'
 import { useListenRecording } from '@/hooks/useListenRecording'
 import { listenSlug } from '@/lib/listenNarration'
-import { listenRate, setListenRate, setListenReading } from '@/hooks/useListenCarry'
+import { listenRate, listenVoice, setListenRate, setListenReading, setListenVoice, type ListenVoiceChoice } from '@/hooks/useListenCarry'
+import { useSubscription } from '@/hooks/useSubscription'
 
 interface Props {
   markdown: string
@@ -26,11 +27,16 @@ export function ListenView({ markdown, recordingFor }: Props) {
   // The speed the last page was read at, so paging on keeps it.
   const [rate, setRate] = useState(listenRate)
   const [rateDraft, setRateDraft] = useState(listenRate)
-  const recording = useListenRecording(recordingFor ? listenSlug(recordingFor) : undefined, segments)
-  const { status, activeIndex, engine, play, pause, resume, rewind, applyRate, skipForward } = useListenSpeech(
+  // The recorded voice is Pro's, and a Pro reader's default; anyone else hears the browser voice.
+  const { isPro, loading: subscriptionLoading } = useSubscription()
+  const [voiceChoice, setVoiceChoice] = useState<ListenVoiceChoice>(listenVoice)
+  const wantsRecording = isPro && voiceChoice === 'recorded'
+  const recording = useListenRecording(wantsRecording && recordingFor ? listenSlug(recordingFor) : undefined, segments)
+  const { status, activeIndex, engine, play, pause, resume, rewind, applyRate, skipForward, continueHere } = useListenSpeech(
     segments,
     rate,
     recording.status === 'ready' ? recording : null,
+    isPro && voiceChoice === 'browser',
   )
   const containerRef = useRef<HTMLDivElement>(null)
   const didMountRef = useRef(false)
@@ -38,13 +44,27 @@ export function ListenView({ markdown, recordingFor }: Props) {
   const mathHtml = useMathHtml(tokens)
 
   // Auto-play from the top whenever the concept (its segments) changes — once
-  // we know whether it has a recorded voice-over, so the live voice never
-  // starts only to be swapped out.
-  const checking = recording.status === 'checking'
+  // we know whether the reader has Pro and the page a recorded voice-over, so
+  // the live voice never starts only to be swapped out. A change of voice
+  // reads on from the word being read.
+  const checking = subscriptionLoading || recording.status === 'checking'
+  const voiceKey = recording.status === 'ready' ? 'recorded' : wantsRecording ? 'live' : voiceChoice
+  const playedRef = useRef<{ segments: typeof segments; voice: string } | null>(null)
   useEffect(() => {
     if (checking) return
-    play()
-  }, [segments, play, checking])
+    const last = playedRef.current
+    playedRef.current = { segments, voice: voiceKey }
+    if (!last || last.segments !== segments) play()
+    else if (last.voice !== voiceKey) continueHere()
+    // continueHere changes with the word being read; only a new page or voice restarts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [segments, play, checking, voiceKey])
+
+  const switchVoice = () => {
+    const next: ListenVoiceChoice = voiceChoice === 'recorded' ? 'browser' : 'recorded'
+    setListenVoice(next)
+    setVoiceChoice(next)
+  }
 
   useEffect(() => {
     if (rateDraft === rate) return
@@ -140,13 +160,20 @@ export function ListenView({ markdown, recordingFor }: Props) {
           />
           <span className="text-xs font-semibold tabular-nums text-foreground w-9 shrink-0">{rateDraft}×</span>
         </label>
-        <span className="ml-auto pr-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground shrink-0">
-          {engine === 'studio'
-            ? <><Sparkles className="h-3 w-3" /> Recorded voice</>
-            : engine === 'pro'
-            ? <><Sparkles className="h-3 w-3" /> Pro voice</>
-            : <><Volume2 className="h-3 w-3" /> Browser voice</>}
-        </span>
+        {isPro ? (
+          <button
+            type="button"
+            onClick={switchVoice}
+            className="ml-auto pr-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground shrink-0"
+            title={voiceChoice === 'recorded' ? 'Use the browser voice' : 'Use the Pro voice'}
+          >
+            <VoiceLabel engine={engine} />
+          </button>
+        ) : (
+          <span className="ml-auto pr-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground shrink-0">
+            <VoiceLabel engine={engine} />
+          </span>
+        )}
       </div>
 
       {/* Reading area */}
@@ -161,4 +188,10 @@ export function ListenView({ markdown, recordingFor }: Props) {
       </div>
     </div>
   )
+}
+
+function VoiceLabel({ engine }: { engine: ReturnType<typeof useListenSpeech>['engine'] }) {
+  if (engine === 'studio') return <><Sparkles className="h-3 w-3" /> Recorded voice</>
+  if (engine === 'pro') return <><Sparkles className="h-3 w-3" /> Pro voice</>
+  return <><Volume2 className="h-3 w-3" /> Browser voice</>
 }

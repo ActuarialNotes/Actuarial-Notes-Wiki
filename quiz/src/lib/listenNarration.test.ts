@@ -9,6 +9,8 @@ import {
   marksFromCharacterAlignment,
   marksFromWordTranscript,
   narrationHash,
+  narrationLines,
+  wordsFromLineTimings,
   readRecording,
   segmentStartTime,
   tokenAt,
@@ -139,6 +141,26 @@ describe('alignTranscript', () => {
       { text: 'Space', start: 0 }, { text: 'S', start: 1 }, { text: 'the', start: 2 }, { text: 'set', start: 3 },
     ])
     expect(unmatched).toEqual([])
+  })
+})
+
+describe('a voice that times each line (Kokoro)', () => {
+  it('is given one line per paragraph and times every word of the script', () => {
+    const n = narrationOf('Alpha beta.\n\nGamma delta.')
+    const lines = narrationLines(n)
+    expect(lines).toEqual(['Alpha beta.', 'Gamma delta.'])
+    const words = wordsFromLineTimings(lines, [[0, [0, 0.4]], [1.2, [1.2, 1.7]]])
+    expect(words).toEqual([
+      { text: 'Alpha', start: 0 }, { text: 'beta.', start: 0.4 },
+      { text: 'Gamma', start: 1.2 }, { text: 'delta.', start: 1.7 },
+    ])
+    const { marks, unmatched } = alignTranscript(n, words)
+    expect(unmatched).toEqual([])
+    expect(marks.map(m => m[1])).toEqual([0, 0.4, 1.2, 1.7])
+  })
+
+  it('gives a word with no time of its own its line\'s start', () => {
+    expect(wordsFromLineTimings(['One two'], [[3, [3]]])).toEqual([{ text: 'One', start: 3 }, { text: 'two', start: 3 }])
   })
 })
 

@@ -7,7 +7,7 @@ import { useSubscription } from '@/hooks/useSubscription'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamProgress } from '@/contexts/examProgress'
 import { examAccentStyle } from '@/lib/examColors'
-import { benefitApplies, defaultFocus, upgradeExam, type UpgradeExam } from '@/lib/upgradeExam'
+import { benefitApplies, defaultFocus, upgradeExam, upgradeHeadline, type UpgradeExam } from '@/lib/upgradeExam'
 import { requestProCelebration } from '@/lib/proCelebration'
 import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
@@ -142,7 +142,9 @@ export default function Upgrade() {
   const { targetDates } = useExamProgress()
   const targetDate = activeKey ? targetDates[activeKey] : null
   const exam = useMemo(() => upgradeExam(active, targetDate, new Date()), [active, targetDate])
-  const ordered = orderBenefits(BENEFITS.map(b => forExam(b, exam)), params.get('for') ?? defaultFocus(exam))
+  const focus = params.get('for') ?? defaultFocus(exam)
+  const ordered = orderBenefits(BENEFITS.map(b => forExam(b, exam)), focus)
+  const headline = upgradeHeadline(focus, exam)
   const benefits = ordered.filter(b => benefitApplies(b.id, exam))
   const elsewhere = ordered.filter(b => !benefitApplies(b.id, exam))
   const [submitting, setSubmitting] = useState(false)
@@ -240,14 +242,12 @@ export default function Upgrade() {
 
         <div className="flex flex-1 flex-col gap-9 px-5 pb-8 pt-5">
           <div className="flex flex-col gap-3">
-            <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-balance">
-              {exam ? <>Pace your <span className={ACCENT_TEXT}>{exam.label}</span> study plan to your exam date.</> : 'Pace your study plan to your exam date.'}
+            <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-balance" data-testid="upgrade-headline">
+              {headline.before}
+              {headline.exam && <span className={ACCENT_TEXT}>{headline.exam}</span>}
+              {headline.after}
             </h1>
-            <p className="text-[17px] leading-normal" data-testid="upgrade-lead">
-              {exam?.daysLeft
-                ? `Pro spreads the syllabus across the ${exam.daysLeft} ${exam.daysLeft === 1 ? 'day' : 'days'} you have left and sets what each day’s session covers.`
-                : 'Pro spreads the syllabus across the days you have left and sets what each day’s session covers.'}
-            </p>
+            <p className="text-[17px] leading-normal" data-testid="upgrade-lead">{headline.lead}</p>
           </div>
 
           <OutlineCard className="flex flex-col gap-5">

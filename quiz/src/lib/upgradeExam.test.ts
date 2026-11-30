@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { benefitApplies, defaultFocus, sectionName, upgradeExam, upgradeExamLabel } from './upgradeExam'
+import { benefitApplies, defaultFocus, sectionName, upgradeExam, upgradeExamLabel, upgradeHeadline, type UpgradeHeadline } from './upgradeExam'
 import type { WikiExamSyllabus } from './wikiParser'
 
 const TODAY = new Date('2026-11-29T12:00:00')
@@ -59,5 +59,32 @@ describe('names', () => {
     expect(upgradeExamLabel({ examId: 'P-1', fileName: 'Exam P-1 (SOA)' })).toBe('Exam P')
     expect(upgradeExamLabel({ examId: 'CP-351', fileName: 'Exam CP-351 (SOA)' })).toBe('Exam CP-351')
     expect(upgradeExamLabel({ examId: 'DISC-DA', fileName: 'DISC-DA (CAS)' })).toBe('DISC-DA')
+  })
+})
+
+describe('upgradeHeadline', () => {
+  const said = (h: UpgradeHeadline) => `${h.before}${h.exam ?? ''}${h.after}`
+  const exam5 = upgradeExam(EXAM_5, '2027-01-10', TODAY)
+  const fam = upgradeExam(syllabus('FAM', 'Exam FAM (SOA)', []), null, TODAY)
+
+  it('leads with the plan when the link names nothing, or names the plan', () => {
+    expect(said(upgradeHeadline(null, exam5))).toBe('Pace your Exam 5 study plan to your exam date.')
+    expect(upgradeHeadline('plan', exam5).lead).toMatch(/across the 42 days you have left/)
+    expect(said(upgradeHeadline('gems', null))).toBe('Pace your study plan to your exam date.')
+  })
+
+  it('opens on where marks are lost from the Analytics tile', () => {
+    const h = upgradeHeadline('analytics', exam5)
+    expect(h.exam).toBe('Exam 5')
+    expect(said(h)).toBe('See where you’re losing marks on Exam 5.')
+    expect(said(upgradeHeadline('analytics', null))).toBe('See where you’re losing marks.')
+  })
+
+  it('names the exam only where the benefit does something for it', () => {
+    expect(said(upgradeHeadline('spreadsheet', exam5))).toBe('Practice Exam 5 in the Pearson VUE spreadsheet.')
+    expect(upgradeHeadline('spreadsheet', fam).exam).toBeNull()
+    expect(upgradeHeadline('grade', fam).exam).toBeNull()
+    expect(upgradeHeadline('project', exam5).exam).toBeNull()
+    expect(upgradeHeadline('project', upgradeExam(syllabus('PCPA', 'Exam PCPA (CAS)', []), null, TODAY)).exam).toBe('Exam PCPA')
   })
 })

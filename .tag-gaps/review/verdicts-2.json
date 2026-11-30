@@ -1,0 +1,252 @@
+[
+ {
+  "row": 51,
+  "verdict": "partial",
+  "note": "Uses independence of the random variables X and Z to factor E[ZX]; the question practises variance, and the page is about events."
+ },
+ {
+  "row": 52,
+  "verdict": "yes",
+  "note": "The benefit is capped at 100, so the expected benefit is computed on min(50M, 100)."
+ },
+ {
+  "row": 53,
+  "verdict": "yes",
+  "note": "Needs the binomial variance np(1-p) = 5/2 for the covariance."
+ },
+ {
+  "row": 54,
+  "verdict": "yes",
+  "note": "Each two-year outcome's probability is a product of the years' probabilities, by independence."
+ },
+ {
+  "row": 55,
+  "verdict": "yes",
+  "note": "Computes the payment's variance from its two moments and takes the square root."
+ },
+ {
+  "row": 56,
+  "verdict": "partial",
+  "note": "Claims are exactly normal, so the sample mean is normal without the CLT; only the n-scaling of the mean's SD is used."
+ },
+ {
+  "row": 57,
+  "verdict": "yes",
+  "note": "Recovers the exponential mean from the median via F(m) = 0.5."
+ },
+ {
+  "row": 58,
+  "verdict": "partial",
+  "note": "Uses conditional probability of events from a two-by-two table, not a conditional distribution of one random variable given another."
+ },
+ {
+  "row": 59,
+  "verdict": "yes",
+  "note": "Computes E[min(X, d)] from the uniform density on [0, 450]."
+ },
+ {
+  "row": 60,
+  "verdict": "no",
+  "note": "Solution checks events for mutual exclusivity; the sample space itself plays no part."
+ },
+ {
+  "row": 61,
+  "verdict": "partial",
+  "note": "Takes first and second moments only as a step to the variance of X + Y."
+ },
+ {
+  "row": 62,
+  "verdict": "yes",
+  "note": "Probability is C(6,3)/C(10,3), a ratio of combination counts."
+ },
+ {
+  "row": 63,
+  "verdict": "partial",
+  "note": "Payment is a point mass at 0 plus a uniform piece and its moments are weighted by those pieces, but it is a deductible/variance question, not a mixture of distributions."
+ },
+ {
+  "row": 64,
+  "verdict": "yes",
+  "note": "Computes the conditional variance as E[X^2|Y=1] - E[X|Y=1]^2."
+ },
+ {
+  "row": 65,
+  "verdict": "partial",
+  "note": "Marginalises a discrete joint probability function; the page is about continuous joint densities."
+ },
+ {
+  "row": 66,
+  "verdict": "no",
+  "note": "Maximises Var(XY) and sums probabilities; no covariance is used."
+ },
+ {
+  "row": 67,
+  "verdict": "yes",
+  "note": "The maximum payment of 500 creates the 0.3 point mass at 500 that decides the answer."
+ },
+ {
+  "row": 68,
+  "verdict": "yes",
+  "note": "Integrates the density to a CDF, differentiates the maximum's CDF to a density and integrates y g(y)."
+ },
+ {
+  "row": 69,
+  "verdict": "yes",
+  "note": "Variance of the area from E[A^2] - E[A]^2."
+ },
+ {
+  "row": 70,
+  "verdict": "no",
+  "note": "The loss density is kx^0.25 on (0,100), not exponential."
+ },
+ {
+  "row": 71,
+  "verdict": "yes",
+  "note": "The payment is the loss capped at 1000, min(X, 1000), and its mean is the answer."
+ },
+ {
+  "row": 72,
+  "verdict": "partial",
+  "note": "Only 1 - (1-p)^3 for at least one evacuation; it is a complement of independent years, not a binomial count."
+ },
+ {
+  "row": 73,
+  "verdict": "partial",
+  "note": "Uses the binomial pmf specifically; the general discrete-distribution page is too broad to be what is practised."
+ },
+ {
+  "row": 74,
+  "verdict": "yes",
+  "note": "Variance of the sum of independent exponentials, solved for the second mean."
+ },
+ {
+  "row": 75,
+  "verdict": "yes",
+  "note": "Variance of the mixed claim amount from its first two moments."
+ },
+ {
+  "row": 76,
+  "verdict": "partial",
+  "note": "Independence lets the variances add, but the question practises the normal approximation of a sum."
+ },
+ {
+  "row": 77,
+  "verdict": "partial",
+  "note": "Conditions one random variable on an event about itself, P(X<=3 | X>=2.5); not a conditional distribution given another variable."
+ },
+ {
+  "row": 78,
+  "verdict": "yes",
+  "note": "P(loss > 30) = 0.7 read off the uniform on [0,100] is the key probability."
+ },
+ {
+  "row": 79,
+  "verdict": "yes",
+  "note": "Recovers the exponential mean from the median before finding the 87.5th percentile."
+ },
+ {
+  "row": 80,
+  "verdict": "yes",
+  "note": "Integrates the density from 10 to 25 to get P(X < 25)."
+ },
+ {
+  "row": 81,
+  "verdict": "yes",
+  "note": "Computes E[Y/X] by summing over the cells of the joint probability function."
+ },
+ {
+  "row": 82,
+  "verdict": "yes",
+  "note": "Failure-year probabilities are the geometric pmf (0.6)^(k-1)(0.4)."
+ },
+ {
+  "row": 83,
+  "verdict": "partial",
+  "note": "Only evaluates the CDF at V and takes 1 - F(V); the general distribution page is too broad."
+ },
+ {
+  "row": 84,
+  "verdict": "partial",
+  "note": "Integrates against the density, but the question practises the limited expected value E[X ^ 2]."
+ },
+ {
+  "row": 85,
+  "verdict": "partial",
+  "note": "Benefits are exactly normal, so the sample mean is standardised exactly; only the sigma/sqrt(n) form matches the approximation."
+ },
+ {
+  "row": 86,
+  "verdict": "yes",
+  "note": "Variance of the average: the 1/3 enters squared and independent variances add."
+ },
+ {
+  "row": 87,
+  "verdict": "yes",
+  "note": "Conditional variance of B given S = 2 from its two conditional moments."
+ },
+ {
+  "row": 88,
+  "verdict": "partial",
+  "note": "The intended route is a symmetry argument (2/5); circular permutation counting appears only as a check."
+ },
+ {
+  "row": 89,
+  "verdict": "partial",
+  "note": "A hypergeometric count with combinations; the general discrete-distribution page is too broad."
+ },
+ {
+  "row": 90,
+  "verdict": "partial",
+  "note": "Independence of the two groups gives the 2P(1-P) step; the question practises binomial probabilities."
+ },
+ {
+  "row": 91,
+  "verdict": "partial",
+  "note": "Uses 1 - P(N <= 2) once; the question practises the Poisson sum."
+ },
+ {
+  "row": 92,
+  "verdict": "yes",
+  "note": "Finds the marginal of X to solve for q and the marginal of Y for its variance."
+ },
+ {
+  "row": 93,
+  "verdict": "no",
+  "note": "Exact normal probabilities of lognormal losses; no approximation of a sum is involved."
+ },
+ {
+  "row": 94,
+  "verdict": "partial",
+  "note": "Reads P(X=1) and P(Y=1) off the table margins as a small step to a covariance/correlation question."
+ },
+ {
+  "row": 95,
+  "verdict": "partial",
+  "note": "Computes an expected payment, but expected value is too general; the question practises deductibles and limits."
+ },
+ {
+  "row": 96,
+  "verdict": "yes",
+  "note": "Sets E[min(X,180)] for the uniform loss equal to 144 and solves for b."
+ },
+ {
+  "row": 97,
+  "verdict": "no",
+  "note": "The density is proportional to 1/(t+1), not normal; symmetry alone is used."
+ },
+ {
+  "row": 98,
+  "verdict": "yes",
+  "note": "Hypergeometric probability built from combination counts C(8,2)C(2,1)/C(10,3)."
+ },
+ {
+  "row": 99,
+  "verdict": "partial",
+  "note": "Uses F(25) - F(5) once; the question practises the memoryless property."
+ },
+ {
+  "row": 100,
+  "verdict": "partial",
+  "note": "Independence is what makes the sum Poisson(0.5); the question practises Poisson sums."
+ }
+]

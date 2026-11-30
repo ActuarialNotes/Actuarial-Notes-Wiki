@@ -1,0 +1,252 @@
+[
+ {
+  "row": 151,
+  "verdict": "partial",
+  "note": "Pure hypergeometric counting with combinations; the joint distribution of several random variables is not worked with."
+ },
+ {
+  "row": 152,
+  "verdict": "partial",
+  "note": "The 'given three had losses' conditioning is implicit; the solution is a hypergeometric count, not the conditional probability formula."
+ },
+ {
+  "row": 153,
+  "verdict": "yes",
+  "note": "The answer is the square root of the summed variance; adding standard deviations is the trap."
+ },
+ {
+  "row": 154,
+  "verdict": "yes",
+  "note": "Normalizes a piecewise density and integrates it to find a percentile."
+ },
+ {
+  "row": 155,
+  "verdict": "yes",
+  "note": "The probability that all three claims are under 25 is the product of the single-claim probabilities by independence."
+ },
+ {
+  "row": 156,
+  "verdict": "yes",
+  "note": "Asks for the standard deviation; computes the variance from moments and takes its square root (variance is a distractor)."
+ },
+ {
+  "row": 157,
+  "verdict": "partial",
+  "note": "Independence is only the given that lets variances add before a normal approximation; the question practises the CLT."
+ },
+ {
+  "row": 158,
+  "verdict": "yes",
+  "note": "Normalizes the first plan's density and differentiates the CDF to obtain the second plan's density."
+ },
+ {
+  "row": 159,
+  "verdict": "yes",
+  "note": "Expected payment net of a deductible, E[(X-d)+], for a uniform loss is the whole solution."
+ },
+ {
+  "row": 160,
+  "verdict": "yes",
+  "note": "Finds P(X+Y<45) for a sum of independent normals."
+ },
+ {
+  "row": 161,
+  "verdict": "yes",
+  "note": "Sums the joint PMF over x to get the marginal of Y, then its moments."
+ },
+ {
+  "row": 162,
+  "verdict": "partial",
+  "note": "Uses 4! arrangements as the sample space, but the question is about derangements/inclusion-exclusion rather than nPk."
+ },
+ {
+  "row": 163,
+  "verdict": "yes",
+  "note": "Counts selections with binomial coefficients in a hypergeometric ratio."
+ },
+ {
+  "row": 164,
+  "verdict": "yes",
+  "note": "Computes E[Y] for one recruit's pensions as a step toward the normal approximation."
+ },
+ {
+  "row": 165,
+  "verdict": "yes",
+  "note": "The convolution multiplies the two drivers' marginal probabilities, which relies on independence."
+ },
+ {
+  "row": 166,
+  "verdict": "yes",
+  "note": "Computes the mean, variance and standard deviation of a discrete distribution to find the one-SD band."
+ },
+ {
+  "row": 167,
+  "verdict": "no",
+  "note": "A single-variable density and percentile question; no joint density is involved."
+ },
+ {
+  "row": 168,
+  "verdict": "yes",
+  "note": "Counts circular seatings with the two left-handers as a block."
+ },
+ {
+  "row": 169,
+  "verdict": "partial",
+  "note": "Uses the uniform's mean and variance as inputs to the law of total variance, which is the real subject."
+ },
+ {
+  "row": 170,
+  "verdict": "partial",
+  "note": "Mode of a Poisson distribution; the general PMF page is only background."
+ },
+ {
+  "row": 171,
+  "verdict": "partial",
+  "note": "Second moment from Var + mean^2 for a Poisson; the expected-value definition is used only in passing."
+ },
+ {
+  "row": 172,
+  "verdict": "partial",
+  "note": "'Pairwise uncorrelated' only supplies zero covariances; the question computes a covariance, not a correlation."
+ },
+ {
+  "row": 173,
+  "verdict": "yes",
+  "note": "Uses that the PMF's probabilities sum to 1 to solve for t, alongside a binomial step."
+ },
+ {
+  "row": 174,
+  "verdict": "no",
+  "note": "Asks for the median of a capped payment; no limited expected value is computed."
+ },
+ {
+  "row": 175,
+  "verdict": "partial",
+  "note": "Means of the two normals add in one trivial step; the question is about the sum's normal probability."
+ },
+ {
+  "row": 176,
+  "verdict": "partial",
+  "note": "Expected payment with 100% and 70% reimbursement of costs; the deductible/coinsurance/limit payment formula is touched only loosely."
+ },
+ {
+  "row": 177,
+  "verdict": "yes",
+  "note": "Solves for a mean from the probability that a sum of independent normals is positive."
+ },
+ {
+  "row": 178,
+  "verdict": "partial",
+  "note": "HGTV viewers are disjoint from the others so their count is added; the question is mainly inclusion-exclusion."
+ },
+ {
+  "row": 179,
+  "verdict": "partial",
+  "note": "Independence only justifies adding variances for a CLT approximation."
+ },
+ {
+  "row": 180,
+  "verdict": "yes",
+  "note": "Computes the variance of a mixed distribution from its first two moments."
+ },
+ {
+  "row": 181,
+  "verdict": "yes",
+  "note": "Approximates the total by a normal and standardizes to get the probability."
+ },
+ {
+  "row": 182,
+  "verdict": "partial",
+  "note": "The deductible only defines the conditioning event; the question is a conditional normal percentile, not the payment (X-d)+."
+ },
+ {
+  "row": 183,
+  "verdict": "no",
+  "note": "A normal-probability question with a quadratic inequality; QDA is unrelated."
+ },
+ {
+  "row": 184,
+  "verdict": "yes",
+  "note": "Normalizes a density proportional to x and integrates to the 80th percentile."
+ },
+ {
+  "row": 185,
+  "verdict": "yes",
+  "note": "Finds the normalizing constant and integrates the density over (5,10)."
+ },
+ {
+  "row": 186,
+  "verdict": "partial",
+  "note": "A Poisson-specific complement calculation; the general discrete-distribution page is only background."
+ },
+ {
+  "row": 187,
+  "verdict": "yes",
+  "note": "Counts committees with binomial coefficients in a hypergeometric probability."
+ },
+ {
+  "row": 188,
+  "verdict": "yes",
+  "note": "Computes E[X+Y] and E[(X+Y)^2] from the joint table as the core steps toward the SD."
+ },
+ {
+  "row": 189,
+  "verdict": "partial",
+  "note": "Linearity of expectation gives E[U] in one line; the question is about variance and the coefficient of variation."
+ },
+ {
+  "row": 190,
+  "verdict": "partial",
+  "note": "Premium is set as 125% of expected claims; the page's rate-times-exposure premium is not used."
+ },
+ {
+  "row": 191,
+  "verdict": "yes",
+  "note": "Computes a conditional variance as E[B^2|S] minus the squared conditional mean."
+ },
+ {
+  "row": 192,
+  "verdict": "yes",
+  "note": "Solves for the regions of a three-event Venn diagram to find one pairwise region."
+ },
+ {
+  "row": 193,
+  "verdict": "no",
+  "note": "Uses independence to get E[ZX] and E[(ZX)^2]; no covariance is computed."
+ },
+ {
+  "row": 194,
+  "verdict": "yes",
+  "note": "Evaluates the given CDF at 2 to get a failure probability."
+ },
+ {
+  "row": 195,
+  "verdict": "partial",
+  "note": "A conditional probability of one exponential variable's event; no conditional distribution from a joint function is used."
+ },
+ {
+  "row": 196,
+  "verdict": "yes",
+  "note": "Applies the three-event inclusion-exclusion formula directly."
+ },
+ {
+  "row": 197,
+  "verdict": "no",
+  "note": "Solves Venn-diagram region counts; the abstract set-function idea is not used."
+ },
+ {
+  "row": 198,
+  "verdict": "partial",
+  "note": "Normalizing and taking an expectation over a discrete joint PMF; the page is about continuous joint densities."
+ },
+ {
+  "row": 199,
+  "verdict": "partial",
+  "note": "Premium is expected claims plus a loading of 100; the policy concept is only the setting for a CLT question."
+ },
+ {
+  "row": 200,
+  "verdict": "partial",
+  "note": "Adds the disjoint 'exactly 3' and 'exactly 4' cases in passing; the question is a hypergeometric count."
+ }
+]

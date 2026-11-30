@@ -1,0 +1,252 @@
+[
+ {
+  "row": 1,
+  "verdict": "yes",
+  "note": "Multiplies probabilities across independent dice and independent rolls to get the match probability."
+ },
+ {
+  "row": 2,
+  "verdict": "yes",
+  "note": "Turns the median of the payment (X-1)+ into a probability about the loss X."
+ },
+ {
+  "row": 3,
+  "verdict": "yes",
+  "note": "Uses the exponential CDF F(t)=1-e^{-λt} to calibrate and then evaluate P(T≤80)."
+ },
+ {
+  "row": 4,
+  "verdict": "yes",
+  "note": "Variances of independent exponentials add for both X+Y+Z and X-Y."
+ },
+ {
+  "row": 5,
+  "verdict": "partial",
+  "note": "Expected value enters only as the Poisson mean and adding means; the question is about the Poisson pmf."
+ },
+ {
+  "row": 6,
+  "verdict": "partial",
+  "note": "Variance is only the last step, 1/λ² of an exponential; the work is solving F(2)=1.9F(1)."
+ },
+ {
+  "row": 7,
+  "verdict": "yes",
+  "note": "Uses the uniform percentile (1-q)a+qb on [2,10]."
+ },
+ {
+  "row": 8,
+  "verdict": "partial",
+  "note": "Places 290 at the 80th percentile of a normal sum; the question is about the sum of normals, the percentile is a z lookup."
+ },
+ {
+  "row": 9,
+  "verdict": "partial",
+  "note": "Independence of the two tornado losses is used once, (0.5)², in a joint CDF question."
+ },
+ {
+  "row": 10,
+  "verdict": "partial",
+  "note": "Variance of an independent linear combination; covariance never appears (zero by independence)."
+ },
+ {
+  "row": 11,
+  "verdict": "yes",
+  "note": "Solves for a from E(Y²) then applies Var = E(Y²) - E(Y)²."
+ },
+ {
+  "row": 12,
+  "verdict": "no",
+  "note": "Solved with a hypergeometric count; no predictive (posterior) distribution is involved."
+ },
+ {
+  "row": 13,
+  "verdict": "yes",
+  "note": "Counts outcomes with multinomial coefficients such as 4!/(2!2!)."
+ },
+ {
+  "row": 14,
+  "verdict": "yes",
+  "note": "Sums cells of a given joint (trinomial) probability function."
+ },
+ {
+  "row": 15,
+  "verdict": "no",
+  "note": "Counts independent hail and theft events directly; no conditioning on a partition."
+ },
+ {
+  "row": 16,
+  "verdict": "yes",
+  "note": "Direct hypergeometric probability C(10,3)C(7,3)/C(17,6)."
+ },
+ {
+  "row": 17,
+  "verdict": "yes",
+  "note": "Variance of a sum of independent Poisson counts is the sum of variances."
+ },
+ {
+  "row": 18,
+  "verdict": "yes",
+  "note": "Mean and variance of a sum of 25 independent normals (SD scales by √25)."
+ },
+ {
+  "row": 19,
+  "verdict": "yes",
+  "note": "Uses E[X²]=Var+mean² to solve for the Poisson λ."
+ },
+ {
+  "row": 20,
+  "verdict": "no",
+  "note": "The profit is exactly normal; no approximation of a sum is used."
+ },
+ {
+  "row": 21,
+  "verdict": "yes",
+  "note": "Expected payment E[min(X,3000)] under a limit for an exponential loss."
+ },
+ {
+  "row": 22,
+  "verdict": "yes",
+  "note": "Recovers a rectangle's probability from four joint CDF corners."
+ },
+ {
+  "row": 23,
+  "verdict": "yes",
+  "note": "Applies P(E∪H)=P(E)+P(H)-P(E∩H) to find the intersection."
+ },
+ {
+  "row": 24,
+  "verdict": "partial",
+  "note": "Uses the hypergeometric mean nK/N; expected value is the named formula rather than a computed step."
+ },
+ {
+  "row": 25,
+  "verdict": "yes",
+  "note": "Expected value of the capped benefit 30·min(X,3), a limit applied to a binomial count."
+ },
+ {
+  "row": 26,
+  "verdict": "yes",
+  "note": "Sampling distribution of the sample mean with SD σ/√n via the CLT."
+ },
+ {
+  "row": 27,
+  "verdict": "yes",
+  "note": "Var(X+Y) with covariance, then variance of a sum of 100 independent totals."
+ },
+ {
+  "row": 28,
+  "verdict": "yes",
+  "note": "Builds joint probabilities P(X=x,Y=y) from marginal times conditional and sums the cells."
+ },
+ {
+  "row": 29,
+  "verdict": "yes",
+  "note": "Finds the marginal of X and computes Var(X)=E[X²]-E[X]²."
+ },
+ {
+  "row": 30,
+  "verdict": "no",
+  "note": "The joint distribution is a discrete table; no joint density is used."
+ },
+ {
+  "row": 31,
+  "verdict": "yes",
+  "note": "Reads the density of the continuous part as the CDF's slope and integrates x f(x)."
+ },
+ {
+  "row": 32,
+  "verdict": "yes",
+  "note": "Multiplies by the conditional probability 4/9 that the 12th is damaged given the first 11."
+ },
+ {
+  "row": 33,
+  "verdict": "partial",
+  "note": "Adds the two disjoint same-colour cases once; the question is driven by independence of the urns."
+ },
+ {
+  "row": 34,
+  "verdict": "partial",
+  "note": "Writes events as sets of outcomes to see nesting and disjointness; the sample space idea is background."
+ },
+ {
+  "row": 35,
+  "verdict": "partial",
+  "note": "E(Z) and E(Z²) are intermediate moments for a variance question on a function of a joint pmf."
+ },
+ {
+  "row": 36,
+  "verdict": "yes",
+  "note": "Three-set inclusion-exclusion to count the union."
+ },
+ {
+  "row": 37,
+  "verdict": "yes",
+  "note": "Conditional variance via E[T²|F=1]-E[T|F=1]²."
+ },
+ {
+  "row": 38,
+  "verdict": "partial",
+  "note": "Solves Venn-diagram regions from overlap counts rather than applying the inclusion-exclusion formula."
+ },
+ {
+  "row": 39,
+  "verdict": "partial",
+  "note": "Independence justifies the √n SD scaling, but the question is a CLT normal approximation."
+ },
+ {
+  "row": 40,
+  "verdict": "no",
+  "note": "No claim-count distribution; the benefit is a zero/exponential mixture."
+ },
+ {
+  "row": 41,
+  "verdict": "yes",
+  "note": "Law of total variance (or E[X²]-E[X]²) for the mixture benefit."
+ },
+ {
+  "row": 42,
+  "verdict": "yes",
+  "note": "Marginal of Y then Var(Y)=E[Y²]-E[Y]²."
+ },
+ {
+  "row": 43,
+  "verdict": "yes",
+  "note": "Standardizes the binomial to a normal and uses z=1.282 for the 10% tail."
+ },
+ {
+  "row": 44,
+  "verdict": "yes",
+  "note": "Mean and SD of the linear transformation Y=1.04X+5."
+ },
+ {
+  "row": 45,
+  "verdict": "no",
+  "note": "No binomial; the visits are Poisson mixed over the illness count."
+ },
+ {
+  "row": 46,
+  "verdict": "yes",
+  "note": "Per-policy variance from moments, then variance of a sum of 144 independent counts."
+ },
+ {
+  "row": 47,
+  "verdict": "yes",
+  "note": "Integrates the density to the survival function 1-F(x) for the conditional probability."
+ },
+ {
+  "row": 48,
+  "verdict": "partial",
+  "note": "The uniform density 1/480 is just the given loss distribution; the question is about a mixed payment variable."
+ },
+ {
+  "row": 49,
+  "verdict": "partial",
+  "note": "Survival to year k is 0.9^k, a geometric tail, but the question is an expected present value, not a geometric probability."
+ },
+ {
+  "row": 50,
+  "verdict": "yes",
+  "note": "Translates a payment over 500 under deductible d into a loss over 500+d."
+ }
+]

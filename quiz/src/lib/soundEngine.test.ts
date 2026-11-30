@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { ROOM, pinkNoise, roomImpulse, softClipCurve } from './soundEngine'
+import { FLOOR, ROOM, pinkNoise, roomImpulse, softClipCurve } from './soundEngine'
+import { SOUND_RECIPES } from './soundConfig'
 
 /** A seeded stand-in for Math.random, so the buffers are the same every run. */
 function seeded(seed = 7): () => number {
@@ -97,5 +98,32 @@ describe('softClipCurve', () => {
 
   it('treats both halves of the wave alike', () => {
     for (const x of [0.3, 0.85, 0.95, 1]) expect(at(-x)).toBeCloseTo(-at(x), 6)
+  })
+})
+
+describe('the floor', () => {
+  const bursts = Object.values(SOUND_RECIPES).flatMap(recipe => recipe.noise ?? [])
+  const lowest = (n: { from: number; to?: number }) => Math.min(n.from, n.to ?? n.from)
+
+  it('sits under every lowpass slide, so a slide keeps a band of its own', () => {
+    for (const n of bursts.filter(n => n.type === 'lowpass')) {
+      expect(lowest(n)).toBeGreaterThan(FLOOR.noiseFloorHz * 1.3)
+    }
+  })
+
+  it('sits an octave under every band a cue writes, so it cuts rumble and nothing else', () => {
+    for (const n of bursts.filter(n => (n.type ?? 'bandpass') === 'bandpass')) {
+      expect(lowest(n)).toBeGreaterThanOrEqual(FLOOR.noiseFloorHz * 2)
+    }
+  })
+
+  it('leaves the lowest thud its body', () => {
+    const A1 = 55
+    expect(FLOOR.masterFloorHz).toBeLessThan(A1 * 0.75)
+  })
+
+  it('keeps the room out of the low mids', () => {
+    expect(ROOM.floorHz).toBeGreaterThanOrEqual(200)
+    expect(ROOM.darkHz).toBeGreaterThan(ROOM.floorHz * 2)
   })
 })

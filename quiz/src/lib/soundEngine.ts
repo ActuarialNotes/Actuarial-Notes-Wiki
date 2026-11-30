@@ -137,8 +137,40 @@ export const ROOM = {
   rt60: 0.6,
   /** Where the damping starts (Hz) — the tail's brightest moment… */
   brightHz: 3200,
-  /** …and where it has closed down to by the end of the tail. */
-  darkHz: 350,
+  /**
+   * …and where it has closed down to by the end of the tail. Not lower: a
+   * tail that darkens into the low mids ends every chime as a smear under the
+   * next sound, which headphones play in full and a phone never did.
+   */
+  darkHz: 600,
+  /**
+   * The room gives nothing back below this (Hz). A real small room doesn't
+   * hold its bass the way a convolver fed a thud does, and a low tail is the
+   * first thing that turns a mix to mud on headphones.
+   */
+  floorHz: 260,
+} as const
+
+/**
+ * Where the catalogue's sound stops at the bottom, for headphones.
+ *
+ * A phone speaker plays almost nothing under 300 Hz, so everything the synth
+ * puts down there reaches only headphones, and it was a lot: measured, the
+ * paper and press cues had half their energy under 150 Hz. That is the low
+ * end of pink noise through a lowpass (a "slide" written as `lowpass` reached
+ * all the way down to 20 Hz) and it is heard as mud, not weight. A-weighting,
+ * which the loudness tests use, says rumble is quiet, and so it never showed.
+ *
+ *  • `noiseFloorHz`: every noise burst is high-passed here, so a lowpass
+ *    slide is really a band. It sits under every band the catalogue writes,
+ *    so no cue loses its own sound, only the rumble beneath it.
+ *  • `masterFloorHz`: the output is high-passed here, under the lowest note
+ *    (A1, 55 Hz) so the stamp keeps its body, cutting only what is felt as
+ *    pressure rather than heard.
+ */
+export const FLOOR = {
+  noiseFloorHz: 180,
+  masterFloorHz: 38,
 } as const
 
 /**
@@ -164,7 +196,7 @@ function getCtx(): AudioContext | null {
       ctx = new Ctor()
       master = ctx.createGain()
       master.gain.value = settings.volume
-      master.connect(outputStage(ctx))
+      master.connect(floorStage(ctx, outputStage(ctx)))
     } catch {
       unavailable = true
       return null
@@ -206,6 +238,20 @@ export function softClipCurve(points = 2049, knee = CLIP_KNEE): Float32Array<Arr
     curve[i] = Math.sign(x) * y
   }
   return curve
+}
+
+/** A second-order highpass at `FLOOR.masterFloorHz`, into `dest`. */
+function floorStage(audio: AudioContext, dest: AudioNode): AudioNode {
+  try {
+    const floor = audio.createBiquadFilter()
+    floor.type = 'highpass'
+    floor.frequency.value = FLOOR.masterFloorHz
+    floor.Q.value = Math.SQRT1_2
+    floor.connect(dest)
+    return floor
+  } catch {
+    return dest
+  }
 }
 
 function outputStage(audio: AudioContext): AudioNode {
@@ -278,7 +324,7 @@ function getNoiseBuffer(audio: AudioContext): AudioBuffer {
  *    of an effect rather than a place.)
  *  • **Damping that closes in as it rings.** In a real room the high
  *    frequencies die first, soaked up by air and soft surfaces, so the tail
- *    starts bright and darkens — here from ~4.5 kHz to a few hundred hertz. A
+ *    starts bright and darkens — here from ~3.2 kHz to 600 Hz. A
  *    tail with a constant spectrum is the sound of a plug-in; one that darkens
  *    is the sound of somewhere.
  *
@@ -328,7 +374,14 @@ function getReverb(audio: AudioContext, dest: AudioNode): ConvolverNode | null {
     ir.getChannelData(1).set(right)
     reverb = audio.createConvolver()
     reverb.buffer = ir
-    reverb.connect(dest)
+    // The room's return is high-passed: the chime keeps its body dry and up
+    // front, and only the part of it above the low mids rings in the room.
+    const floor = audio.createBiquadFilter()
+    floor.type = 'highpass'
+    floor.frequency.value = ROOM.floorHz
+    floor.Q.value = Math.SQRT1_2
+    reverb.connect(floor)
+    floor.connect(dest)
   } catch {
     return null
   }
@@ -432,7 +485,18 @@ function scheduleNoise(
   gain.gain.exponentialRampToValueAtTime(SILENT, start + spec.dur)
 
   src.connect(filter)
-  filter.connect(gain)
+  // The floor under every burst — see `FLOOR`. A highpass written above it
+  // already cuts deeper, so it needs none.
+  if (filter.type === 'highpass' && spec.from >= FLOOR.noiseFloorHz) {
+    filter.connect(gain)
+  } else {
+    const floor = audio.createBiquadFilter()
+    floor.type = 'highpass'
+    floor.frequency.value = FLOOR.noiseFloorHz
+    floor.Q.value = Math.SQRT1_2
+    filter.connect(floor)
+    floor.connect(gain)
+  }
   gain.connect(dest)
   src.start(start, offset)
   src.stop(start + spec.dur + 0.02)

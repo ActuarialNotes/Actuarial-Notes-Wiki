@@ -67,6 +67,18 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    a phone does play on top of it: the stamp's felt and edge, the knock of a
    landing sheet, the snap of the latch. Headphones add the body; the speaker
    still gets the object.
+   **And the body stays a hint.** Headphones play everything under 300 Hz
+   that a phone drops, and that is where mud lives: measured in 2026-11, the
+   paper and press cues had half their energy under 150 Hz, and sounded
+   cleaner on a phone than on headphones. A-weighting, which the loudness
+   tests use, rates rumble as quiet, so it never showed there. Three things
+   now keep the bottom clean (`FLOOR`, `ROOM` in `soundEngine.ts`): every
+   noise burst is high-passed at 180 Hz, so a `lowpass` slide is really a
+   band (the floor sits an octave under every band the catalogue writes,
+   and `soundEngine.test.ts` holds it there); the output is high-passed at
+   38 Hz, under the stamp's A1; and the room gives nothing back under
+   260 Hz. An interface thud is about half the level it was. When you add
+   a cue, check it on headphones as well as on a phone.
 11. **Beginnings are shaped differently from endings.** `begin`, `launch`
    and `study` open something, so none of them resolves: see "The cues that
    start something" below.
@@ -125,11 +137,14 @@ never do, and the engine removes each of them.
 - **The room is small, and darkens as it rings** (`roomImpulse`, `ROOM`). An
   8 ms pre-delay, so the strike is heard before the walls answer it; an
   exponential decay (RT60 0.6 s — a study with a rug, not a hall), which is
-  what a room does; and damping that closes from ~3.2 kHz to ~350 Hz across
+  what a room does; and damping that closes from ~3.2 kHz to ~600 Hz across
   the tail, because in a real room the top end dies first. A tail with a
   constant spectrum is a plug-in; one that darkens is a place. The
   ConvolverNode scales every impulse response to the same power per sample,
   so a shorter room is also a quieter one — the sends were lowered with it.
+  The return is high-passed at 260 Hz (`ROOM.floorHz`): a chime's body stays
+  dry and up front, and only its upper part rings, so the tail never piles up
+  under the next sound.
 - **Overlaps are rounded off, not clipped** (`softClipCurve`). Every cue clears
   the ceiling on its own, but a chime still ringing when the next lands can sum
   past it, and a wave clipped flat is the harshest sound digital audio makes.

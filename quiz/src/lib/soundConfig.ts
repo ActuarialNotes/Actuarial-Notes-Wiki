@@ -716,7 +716,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.005, from: 4500, type: 'highpass', gain: 0.22, swell: 0 },
       { at: 0, dur: 0.03, from: 750, type: 'bandpass', q: 6, gain: 0.53, swell: 0 },
     ],
-    tones: [{ at: 0, dur: 0.025, freq: E3, glide: A2, type: 'sine', gain: 0.13, attack: 0.002 }],
+    tones: [{ at: 0, dur: 0.025, freq: E3, glide: A2, type: 'sine', gain: 0.07, attack: 0.002 }],
   },
   press: {
     // A committing action (start, finish, save, delete, Check): a rubber
@@ -731,7 +731,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.05, from: 900, type: 'lowpass', gain: 0.66, swell: 0 },
       { at: 0, dur: 0.012, from: 2500, type: 'bandpass', q: 1, gain: 0.22, swell: 0 },
     ],
-    tones: [{ at: 0, dur: 0.09, freq: A2, glide: A1, type: 'sine', gain: 0.92, attack: 0.003 }],
+    tones: [{ at: 0, dur: 0.09, freq: A2, glide: A1, type: 'sine', gain: 0.46, attack: 0.003 }],
   },
   select: {
     // Picking an answer, a tab, a row: a fingertip on a card. A soft tap and a
@@ -850,7 +850,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.09, dur: 0.006, from: 3000, type: 'bandpass', q: 3, gain: 0.14, swell: 0 },
       { at: 0.105, dur: 0.006, from: 3400, type: 'bandpass', q: 3, gain: 0.1, swell: 0 },
     ],
-    tones: [{ at: 0.1, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.22, attack: 0.003 }],
+    tones: [{ at: 0.1, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.11, attack: 0.003 }],
   },
   discard: {
     // Something removed: a card slid off the edge of the desk into the tray
@@ -886,7 +886,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.03, from: 700, type: 'lowpass', gain: 0.36, swell: 0 },
       { at: 0, dur: 0.02, from: 900, type: 'bandpass', q: 3, gain: 0.2, swell: 0 },
     ],
-    tones: [{ at: 0, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.24, attack: 0.003 }],
+    tones: [{ at: 0, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.12, attack: 0.003 }],
   },
   connect: {
     // Two workflow steps joined: a wooden peg tapped into a board, two
@@ -900,8 +900,8 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.07, dur: 0.022, from: 1050, type: 'bandpass', q: 6, gain: 0.44, swell: 0 },
     ],
     tones: [
-      { at: 0, dur: 0.022, freq: E3, glide: A2, type: 'sine', gain: 0.12, attack: 0.002 },
-      { at: 0.07, dur: 0.03, freq: A3, glide: E3, type: 'sine', gain: 0.14, attack: 0.002 },
+      { at: 0, dur: 0.022, freq: E3, glide: A2, type: 'sine', gain: 0.06, attack: 0.002 },
+      { at: 0.07, dur: 0.03, freq: A3, glide: E3, type: 'sine', gain: 0.07, attack: 0.002 },
     ],
   },
 
@@ -917,7 +917,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.22, from: 300, to: 1000, type: 'lowpass', gain: 0.57, swell: 0.6 },
       { at: 0.2, dur: 0.03, from: 600, type: 'bandpass', q: 3, gain: 0.33, swell: 0 },
     ],
-    tones: [{ at: 0.2, dur: 0.06, freq: A2, glide: D2, type: 'sine', gain: 0.44, attack: 0.004 }],
+    tones: [{ at: 0.2, dur: 0.06, freq: A2, glide: D2, type: 'sine', gain: 0.22, attack: 0.004 }],
   },
   close: {
     // The same sheet slid back and pressed flat: the slide falls, and lands
@@ -929,7 +929,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.17, from: 1000, to: 300, type: 'lowpass', gain: 0.53, swell: 0.2 },
       { at: 0.15, dur: 0.04, from: 500, type: 'bandpass', q: 3, gain: 0.44, swell: 0 },
     ],
-    tones: [{ at: 0.15, dur: 0.08, freq: A2, glide: C2, type: 'sine', gain: 0.66, attack: 0.004 }],
+    tones: [{ at: 0.15, dur: 0.08, freq: A2, glide: C2, type: 'sine', gain: 0.33, attack: 0.004 }],
   },
   dismiss: {
     // A sheet pulled shut by its handle: flicked off the edge of the desk.
@@ -1073,7 +1073,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       mallet(0.19, 0.26),
     ],
     tones: [
-      { at: 0, dur: 0.07, freq: D3, glide: E2, type: 'sine', gain: 0.66, attack: 0.003 },
+      { at: 0, dur: 0.07, freq: D3, glide: E2, type: 'sine', gain: 0.46, attack: 0.003 },
       ...bar(C4, { at: 0.07, dur: 0.3, gain: 0.32 }),
       ...bar(C5, { at: 0.19, dur: 0.6, gain: 0.5, hold: 0.06 }),
       { at: 0.19, dur: 0.5, freq: G4, type: 'sine', gain: 0.18, attack: 0.004 },
@@ -1153,7 +1153,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.24, dur: 0.004, from: 5000, type: 'highpass', gain: 0.14, swell: 0 },
     ],
     tones: [
-      { at: 0.05, dur: 0.14, freq: G2, glide: A1, type: 'sine', gain: 0.88, attack: 0.004 },
+      { at: 0.05, dur: 0.14, freq: G2, glide: A1, type: 'sine', gain: 0.62, attack: 0.004 },
       ...bell(G5, { at: 0.24, dur: 1.5, gain: 0.35 }),
     ],
   },
@@ -1173,8 +1173,8 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       mallet(0.4, 0.2),
     ],
     tones: [
-      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.57, attack: 0.003 },
-      { at: 0.16, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.57, attack: 0.003 },
+      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.4, attack: 0.003 },
+      { at: 0.16, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.4, attack: 0.003 },
       ...bar(D4, { at: 0.4, dur: 0.6, gain: 0.4, hold: 0.03 }),
     ],
   },
@@ -1193,7 +1193,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       mallet(0.12, 0.2),
     ],
     tones: [
-      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.5, attack: 0.003 },
+      { at: 0, dur: 0.05, freq: C3, glide: E2, type: 'sine', gain: 0.35, attack: 0.003 },
       ...bar(G4, { at: 0.02, dur: 0.28, gain: 0.34 }),
       ...bar(A4, { at: 0.12, dur: 0.55, gain: 0.46, hold: 0.05 }),
     ],

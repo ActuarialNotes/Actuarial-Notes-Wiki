@@ -786,6 +786,9 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
 .gem-shadow { animation: gem-shadow 3.2s ease-in-out infinite; }
 .gem-ghost { filter: brightness(0); opacity: 0.22; }
 .dark .gem-ghost { filter: brightness(0) invert(1); opacity: 0.3; }
+/* An item's own shape, over its faint wearer: solid enough to read. */
+.gem-ghost.gem-ghost-item { opacity: 0.85; }
+.gem-ghost.gem-ghost-faint { opacity: 0.12; }
 @keyframes gem-reveal {
   0% { filter: brightness(0); transform: scale(0.9); }
   55% { filter: brightness(1.4); transform: scale(1.12); }

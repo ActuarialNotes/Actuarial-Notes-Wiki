@@ -1,6 +1,7 @@
 import { createElement } from 'react'
 import type { AnimalType } from '@/lib/avatar'
 import type { GlassesKey, HatKey, NecklaceKey, Worn } from '@/lib/accessories'
+import { ACCESSORY_ANCHORS, type AccessoryAnchor } from '@/lib/accessoryAnchors'
 
 // The Gem Shop's hats, glasses and necklaces, drawn in the characters' style
 // (components/AnimalIcon.tsx): one dark outline round each piece, flat fills,
@@ -12,55 +13,6 @@ const GOLD = '#E0A526'
 const GOLD_DARK = '#B07C12'
 const WHITE = '#FAFAF5'
 const RED = '#D2464B'
-
-export interface AccessoryAnchor {
-  /** Where a hat's base sits: the top of the skull, between the ears. */
-  crownY: number
-  /** The eyes' centres, at x = 32 ± eyeDX. */
-  eyeY: number
-  eyeDX: number
-  /** Where a necklace hangs: the bottom of the head. */
-  neckY: number
-  /** A hat's size, 1 for a head about 40 units across. */
-  hatScale?: number
-  /** A lens's radius (default 5). */
-  lensR?: number
-  /** Half the necklace's width (default 12). */
-  neckDX?: number
-}
-
-export const ACCESSORY_ANCHORS: Record<AnimalType, AccessoryAnchor> = {
-  fox: { crownY: 24, eyeY: 33, eyeDX: 8, neckY: 53, hatScale: 0.8, neckDX: 11 },
-  koala: { crownY: 23, eyeY: 34, eyeDX: 10.5, neckY: 53, hatScale: 0.9 },
-  frog: { crownY: 28, eyeY: 22, eyeDX: 12, neckY: 52, hatScale: 0.6, lensR: 7.6, neckDX: 14 },
-  owl: { crownY: 17, eyeY: 33.5, eyeDX: 8.5, neckY: 53, hatScale: 0.95, lensR: 5.6 },
-  wolf: { crownY: 22, eyeY: 35.5, eyeDX: 8.5, neckY: 55, hatScale: 0.8, neckDX: 11 },
-  octopus: { crownY: 13, eyeY: 29, eyeDX: 7, neckY: 42, hatScale: 0.85, lensR: 5.8, neckDX: 13 },
-  bear: { crownY: 20, eyeY: 32.5, eyeDX: 8.5, neckY: 54 },
-  penguin: { crownY: 16, eyeY: 32, eyeDX: 7, neckY: 50, hatScale: 0.85, lensR: 4.6, neckDX: 11 },
-  rabbit: { crownY: 28, eyeY: 39, eyeDX: 7.5, neckY: 55.5, hatScale: 0.85, lensR: 4.8 },
-  cat: { crownY: 22, eyeY: 34, eyeDX: 8, neckY: 52.5, hatScale: 0.85 },
-  raccoon: { crownY: 22, eyeY: 35.5, eyeDX: 9, neckY: 53.5, hatScale: 0.85 },
-  panda: { crownY: 20, eyeY: 33.5, eyeDX: 8, neckY: 54 },
-  dragon: { crownY: 19, eyeY: 32, eyeDX: 8, neckY: 56, hatScale: 0.85 },
-  unicorn: { crownY: 18, eyeY: 34, eyeDX: 7, neckY: 57, hatScale: 0.75, lensR: 4.6, neckDX: 11 },
-  phoenix: { crownY: 21.5, eyeY: 35.5, eyeDX: 7.5, neckY: 54, hatScale: 0.8, lensR: 5.2 },
-}
-
-/** The tallest hat, in hat units: how much room a head leaves above it. */
-const HAT_HEIGHT = 21
-/** Where the top of a hat may reach. */
-const HAT_TOP = 3.5
-
-/**
- * How far a head is shrunk, about the circle's foot, so a hat fits above it.
- * The same for every hat, so changing hats never changes the head's size.
- */
-export function hatRoom(animal: AnimalType): number {
-  const a = ACCESSORY_ANCHORS[animal]
-  const top = a.crownY - HAT_HEIGHT * (a.hatScale ?? 1)
-  return Math.min(0.9, (64 - HAT_TOP) / (64 - top))
-}
 
 type Shape = [tag: 'path' | 'circle' | 'ellipse' | 'polygon' | 'rect', attrs: Record<string, string | number>, fill: string]
 
@@ -144,11 +96,12 @@ function Eyeshade({ w, detail }: Piece) {
       <Outline
         w={w}
         shapes={[
-          ['path', { d: 'M-17 -3 Q0 -9 17 -3 L19 2 Q0 -2.5 -19 2 Z' }, '#2E7D4A'],
-          ['path', { d: 'M-19 1.5 Q0 -3 19 1.5 Q16 9 0 9.5 Q-16 9 -19 1.5 Z' }, '#5DBB6E'],
+          ['path', { d: 'M-15 -2 Q0 -7 15 -2 L20.5 5.5 Q0 9 -20.5 5.5 Z' }, '#4FAE63'],
+          ['path', { d: 'M-15.5 -5.5 Q0 -11 15.5 -5.5 L15 -1.5 Q0 -6.5 -15 -1.5 Z' }, '#2E7D4A'],
         ]}
       />
-      {detail && <path d="M-13 4.5 Q0 1.5 13 4.5" fill="none" stroke="#9BDDA4" strokeWidth={1.4} strokeLinecap="round" />}
+      <path d="M-19.9 4.5 Q0 7.9 19.9 4.5 L20.5 5.5 Q0 9 -20.5 5.5 Z" fill="#2E7D4A" />
+      {detail && <path d="M-11 1.5 Q0 -1.5 11 1.5" fill="none" stroke="#93D69E" strokeWidth={1.4} strokeLinecap="round" />}
     </>
   )
 }
@@ -297,9 +250,14 @@ function Monocle({ a, w, detail }: Face) {
   const y = a.eyeY
   return (
     <>
-      {detail
-        ? <path d={`M${cx + r * 0.7} ${y + r * 0.7} Q${cx + r + 1} ${y + r + 8} ${cx + r + 6} ${y + r + 7}`} fill="none" stroke={GOLD_DARK} strokeWidth={1.3} strokeDasharray="1.6 1.2" strokeLinecap="round" />
-        : <path d={`M${cx + r * 0.7} ${y + r * 0.7} Q${cx + r + 1} ${y + r + 8} ${cx + r + 6} ${y + r + 7}`} fill="none" stroke={GOLD_DARK} strokeWidth={1.4} strokeLinecap="round" />}
+      <path
+        d={`M${cx + r * 0.7} ${y + r * 0.7} Q${cx + r + 1} ${y + r + 8} ${cx + r + 6} ${y + r + 7}`}
+        fill="none"
+        stroke={GOLD_DARK}
+        strokeWidth={detail ? 1.3 : 1.4}
+        strokeDasharray={detail ? '1.6 1.2' : undefined}
+        strokeLinecap="round"
+      />
       <circle cx={cx} cy={y} r={r} fill={LENS} />
       <circle cx={cx} cy={y} r={r} fill="none" stroke={INK} strokeWidth={w * 0.3 + 2} />
       <circle cx={cx} cy={y} r={r} fill="none" stroke={GOLD} strokeWidth={2} />
@@ -317,13 +275,14 @@ const GLASSES: Record<GlassesKey, (f: Face) => JSX.Element> = {
 // ---- Necklaces: under the chin. ----
 
 /** Points along the necklace's curve, from one side of the neck to the other. */
-function along(a: AccessoryAnchor, n: number, rise = 5): [number, number][] {
+function along(a: AccessoryAnchor, n: number): [number, number][] {
   const dx = a.neckDX ?? 12
+  const rise = a.neckRise ?? 6
   const y = a.neckY
   const pts: [number, number][] = []
   for (let i = 0; i < n; i++) {
     const t = i / (n - 1)
-    // Quadratic from (32-dx, y-rise) through control (32, y+rise) to (32+dx, y-rise).
+    // Quadratic from (32-dx, y-rise) to (32+dx, y-rise), its lowest point at (32, y).
     const x = (1 - t) * (1 - t) * (32 - dx) + 2 * (1 - t) * t * 32 + t * t * (32 + dx)
     const yy = (1 - t) * (1 - t) * (y - rise) + 2 * (1 - t) * t * (y + rise) + t * t * (y - rise)
     pts.push([x, yy])
@@ -332,7 +291,7 @@ function along(a: AccessoryAnchor, n: number, rise = 5): [number, number][] {
 }
 
 function BowTie({ a, w, detail }: Face) {
-  const y = a.neckY
+  const y = a.neckY - 1.5
   return (
     <>
       <Outline
@@ -350,16 +309,17 @@ function BowTie({ a, w, detail }: Face) {
 
 function Lanyard({ a, w, detail }: Face) {
   const y = a.neckY
-  const dx = (a.neckDX ?? 12) + 1
+  const dx = a.neckDX ?? 12
+  const top = y - (a.neckRise ?? 6) - 2
   return (
     <>
-      <Wire d={`M${32 - dx} ${y - 8} L32 ${y} L${32 + dx} ${y - 8}`} w={w * 0.6} colour="#3F7FC4" width={2.6} />
+      <Wire d={`M${32 - dx} ${top} L30 ${y - 2} M${32 + dx} ${top} L34 ${y - 2}`} w={w * 0.6} colour="#3F7FC4" width={2.6} />
       <Outline
         w={w * 0.55}
-        shapes={[['rect', { x: 27, y: y + 0.5, width: 10, height: 8, rx: 1.4 }, WHITE]]}
+        shapes={[['rect', { x: 28, y: y - 2.5, width: 8, height: 7, rx: 1.3 }, WHITE]]}
       />
-      <rect x="27" y={y + 0.5} width="10" height="2.4" fill="#3F7FC4" />
-      {detail && <path d={`M29 ${y + 5} L35 ${y + 5} M29 ${y + 7} L33 ${y + 7}`} stroke="#9A9AA3" strokeWidth={1} strokeLinecap="round" />}
+      <rect x="28" y={y - 2.5} width="8" height="2.2" fill="#3F7FC4" />
+      {detail && <path d={`M29.6 ${y + 1.5} L34.4 ${y + 1.5} M29.6 ${y + 3.1} L32.6 ${y + 3.1}`} stroke="#9A9AA3" strokeWidth={0.9} strokeLinecap="round" />}
     </>
   )
 }
@@ -393,18 +353,19 @@ function Chain({ a, w, detail }: Face) {
 
 function Medal({ a, w, detail }: Face) {
   const y = a.neckY
-  const dx = (a.neckDX ?? 12) - 1
+  const dx = a.neckDX ?? 12
+  const top = y - (a.neckRise ?? 6) - 2
   return (
     <>
       <Outline
         w={w * 0.55}
         shapes={[
-          ['path', { d: `M${32 - dx} ${y - 8} L${32 - dx + 4} ${y - 9} L33.5 ${y + 1} L30 ${y + 1} Z` }, '#3F7FC4'],
-          ['path', { d: `M${32 + dx} ${y - 8} L${32 + dx - 4} ${y - 9} L30.5 ${y + 1} L34 ${y + 1} Z` }, RED],
-          ['circle', { cx: 32, cy: y + 3.5, r: 5 }, GOLD],
+          ['path', { d: `M${32 - dx} ${top} L${32 - dx + 4.5} ${top} L33.5 ${y - 1} L29.5 ${y - 1} Z` }, '#3F7FC4'],
+          ['path', { d: `M${32 + dx} ${top} L${32 + dx - 4.5} ${top} L30.5 ${y - 1} L34.5 ${y - 1} Z` }, RED],
+          ['circle', { cx: 32, cy: y + 0.5, r: 4.6 }, GOLD],
         ]}
       />
-      <circle cx="32" cy={y + 3.5} r="2.9" fill="none" stroke={GOLD_DARK} strokeWidth={detail ? 1.1 : 1.4} />
+      <circle cx="32" cy={y + 0.5} r="2.6" fill="none" stroke={GOLD_DARK} strokeWidth={detail ? 1.1 : 1.4} />
     </>
   )
 }

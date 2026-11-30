@@ -113,17 +113,33 @@ function Price({ gems, className }: { gems: number; className?: string }) {
 function Portrait({ item, owned, size }: { item: ShopItem; owned: boolean; size: number }) {
   const wearing = useContext(WearingContext)
   if (owned) return <AvatarDisplay avatarUrl={avatarOf(item, wearing)} initials="" size={size} />
-  // An item's silhouette is the reader's character wearing it, nothing else.
-  const animal = item.accessory ? wearing.animal ?? 'fox' : item.animal!
-  const variant = item.accessory ? wearing.variantKey ?? undefined : item.variantKey
-  const worn: Worn = item.accessory ? withAccessory({}, item.accessory, true) : {}
+  if (item.accessory) {
+    // An item not yet owned: the reader's character, faint, and the item's
+    // shape on it, solid, so what it is reads at a glance.
+    const animal = wearing.animal ?? 'fox'
+    const palette = getAnimalPalette(animal, wearing.variantKey ?? undefined)
+    const worn = withAccessory({}, item.accessory, true)
+    return (
+      <span
+        className="relative inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-border"
+        style={{ width: size, height: size }}
+      >
+        <span className="gem-ghost gem-ghost-faint absolute inset-0 inline-flex">
+          <AnimalIcon animal={animal} palette={palette} size={size} plate={false} worn={worn} />
+        </span>
+        <span className="gem-ghost gem-ghost-item absolute inset-0 inline-flex">
+          <AnimalIcon animal={animal} palette={palette} size={size} plate={false} worn={worn} wornOnly />
+        </span>
+      </span>
+    )
+  }
   return (
     <span
       className="inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-border"
       style={{ width: size, height: size }}
     >
       <span className="gem-ghost inline-flex">
-        <AnimalIcon animal={animal} palette={getAnimalPalette(animal, variant)} size={size} plate={false} worn={worn} />
+        <AnimalIcon animal={item.animal!} palette={getAnimalPalette(item.animal!, item.variantKey)} size={size} plate={false} />
       </span>
     </span>
   )

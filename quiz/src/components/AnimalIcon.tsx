@@ -2,7 +2,8 @@ import { createElement, useId, type ReactNode } from 'react'
 import type { AnimalPalette } from '@/lib/cosmetics'
 import type { AnimalType } from '@/lib/avatar'
 import type { Worn } from '@/lib/accessories'
-import { AccessoryLayer, hatRoom } from '@/components/AccessoryArt'
+import { AccessoryLayer } from '@/components/AccessoryArt'
+import { hatRoom } from '@/lib/accessoryAnchors'
 
 // The characters, drawn in one style: a whole head in a single dark outline,
 // flat fills from the skin's three colours, on a tint of its lightest one. Every
@@ -437,10 +438,16 @@ interface AnimalIconProps {
   plate?: boolean
   /** What the character wears. With a hat, the head is drawn smaller and lower, so the hat fits. */
   worn?: Worn
+  /**
+   * Draw only what is worn, where it sits on this character's head (sized and
+   * placed as with the head): the Gem Shop lays it over a faint character to
+   * show an item's shape before it is owned.
+   */
+  wornOnly?: boolean
 }
 
 /** One character as a round icon, `size` px across. */
-export function AnimalIcon({ animal, palette, size, plate = true, worn }: AnimalIconProps) {
+export function AnimalIcon({ animal, palette, size, plate = true, worn, wornOnly = false }: AnimalIconProps) {
   const clipId = `animal${useId().replace(/:/g, '')}`
   const small = size <= SMALL_SIZE
   const Drawing = ART[animal]
@@ -451,7 +458,7 @@ export function AnimalIcon({ animal, palette, size, plate = true, worn }: Animal
   const room = worn?.hat ? hatRoom(animal) : 1
   const head = (
     <>
-      <Drawing p={palette} w={w / room} detail={!small} />
+      {!wornOnly && <Drawing p={palette} w={w / room} detail={!small} />}
       {worn && wearing && <AccessoryLayer animal={animal} worn={worn} w={w / room} detail={!small} />}
     </>
   )
@@ -463,7 +470,7 @@ export function AnimalIcon({ animal, palette, size, plate = true, worn }: Animal
         </clipPath>
       </defs>
       <g clipPath={`url(#${clipId})`}>
-        {plate && <circle cx="32" cy="32" r="32" fill={mixHex(palette.belly, '#ffffff', 0.4)} />}
+        {plate && !wornOnly && <circle cx="32" cy="32" r="32" fill={mixHex(palette.belly, '#ffffff', 0.4)} />}
         {room === 1 ? head : <g transform={`translate(32 64) scale(${room}) translate(-32 -64)`}>{head}</g>}
       </g>
     </svg>

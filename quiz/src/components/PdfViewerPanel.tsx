@@ -631,7 +631,7 @@ export function PdfDocumentView({
     <>
       {/* Header: what you're reading, then save and the frame's own controls.
           Focus mode spans the viewport, so it shares the body's reading column. */}
-      <div className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
+      <div data-sheet-grip={focusMode ? undefined : ''} className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
         <div className="flex-1 min-w-0">
           <h2 className="truncate font-semibold text-lg sm:text-xl min-w-0">{title}</h2>
           {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}

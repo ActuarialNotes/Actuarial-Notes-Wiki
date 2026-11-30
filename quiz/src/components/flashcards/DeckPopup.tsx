@@ -4,7 +4,9 @@
 // (lib/flashcardScope.ts). A tile goes to its card; its level square sits
 // after the name, so a New card's empty square never reads as a checkbox.
 // **Edit** turns the tiles into handles and crosses: a tile is dragged to
-// another place or taken out, and the foot empties the deck in view.
+// another place or taken out, a heading's **Remove all** empties that heading,
+// and the foot empties the deck in view. Outside Edit, **Add today's N** puts
+// the concepts of today's session that aren't in the deck into it.
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { GripVertical, Plus, X } from 'lucide-react'
@@ -168,6 +170,9 @@ export function DeckPopup({
   onReorder,
   onClearCompleted,
   onRemoveAll,
+  onRemoveSection,
+  todayMissing = 0,
+  onAddToday,
   onAdd,
   onClose,
 }: {
@@ -192,6 +197,12 @@ export function DeckPopup({
   onClearCompleted: () => void
   /** Take out every card in view. */
   onRemoveAll: () => void
+  /** Take out every card under one heading. */
+  onRemoveSection?: (names: string[]) => void
+  /** How many of today's session's concepts aren't in the deck. */
+  todayMissing?: number
+  /** Put them in. */
+  onAddToday?: () => void
   onAdd: () => void
   onClose: () => void
 }) {
@@ -278,6 +289,18 @@ export function DeckPopup({
                 {section.examId && <ExamLogo examKey={wikiExamIdToProgressKey(section.examId)} size="xs" />}
                 <span className="min-w-0 flex-1">{section.title}</span>
                 <span className="shrink-0 text-sm font-semibold tabular-nums">{section.cards.length}</span>
+                {editing && onRemoveSection && section.cards.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onRemoveSection(section.cards.map(c => c.name))}
+                    data-sound="discard"
+                    data-testid="deck-section-remove-all"
+                    aria-label={`Remove all ${section.cards.length} under ${section.title}`}
+                    className="-my-2 min-h-11 shrink-0 rounded-md pl-2 text-sm font-semibold text-answer-incorrect focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    Remove all
+                  </button>
+                )}
               </h3>
               <SortableContext items={section.cards.map(c => sortId(section.id, c.name))} strategy={rectSortingStrategy}>
                 <ul className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:grid-cols-3">
@@ -309,6 +332,11 @@ export function DeckPopup({
               <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
               Add cards
             </Button>
+            {todayMissing > 0 && onAddToday && (
+              <Button variant="edge" className="h-12 rounded-full text-base" onClick={onAddToday} data-testid="deck-add-today">
+                Add today's {todayMissing}
+              </Button>
+            )}
             {completed > 0 && (
               <Button variant="edge" className="h-12 rounded-full text-base" onClick={onClearCompleted}>
                 Clear {completed} completed

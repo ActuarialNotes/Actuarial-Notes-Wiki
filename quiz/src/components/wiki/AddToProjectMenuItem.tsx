@@ -1,11 +1,13 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
-import { FolderPlus, Plus, Check, Loader2, ChevronRight } from 'lucide-react'
+import { FolderPlus, Plus, Loader2, ChevronRight } from 'lucide-react'
+import { CheckMark } from '@/components/CheckMark'
 import { supabase } from '@/lib/supabase'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useResearchStore } from '@/stores/researchStore'
+import { INK_MENU, INK_MENU_HOVER, INK_MENU_ICON, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
 
 interface ProjectOption {
   id: string
@@ -119,31 +121,31 @@ export function AddToProjectMenuItem({ item, onNavigate }: { item: WikiEntryRef;
 
   return (
     <div className="relative">
-      <div className={`flex items-center transition-colors ${expanded ? 'bg-accent' : 'hover:bg-accent'}`}>
+      <div className={`flex items-center transition-colors ${expanded ? 'bg-foreground/[0.06]' : INK_MENU_HOVER}`}>
         <button
           ref={btnRef}
           type="button"
           onClick={toggleExpanded}
           aria-expanded={expanded}
           aria-haspopup="menu"
-          className="flex-1 flex items-center gap-2 px-3 py-2 text-sm text-left min-w-0"
+          className={inkMenuItem(false, 'min-w-0 flex-1 hover:bg-transparent')}
         >
-          <FolderPlus className="h-3.5 w-3.5 shrink-0" />
+          <span className={INK_MENU_ICON}><FolderPlus /></span>
           <span className="flex-1 text-left truncate">Add to Project</span>
           {savedIds.size > 0 && (
-            <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground tabular-nums">
+            <span className={INK_MENU_VALUE}>
               {savedIds.size}
             </span>
           )}
-          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+          <ChevronRight className="h-5 w-5 shrink-0" />
         </button>
         {savedIds.size > 0 && (
           <button
             type="button"
             onClick={handleView}
-            className="text-xs text-primary hover:underline pr-3 shrink-0"
+            className="flex min-h-12 shrink-0 items-center pr-4 pl-2 text-[15px] font-semibold underline underline-offset-4"
           >
-            view
+            View
           </button>
         )}
       </div>
@@ -153,14 +155,14 @@ export function AddToProjectMenuItem({ item, onNavigate }: { item: WikiEntryRef;
           role="menu"
           data-add-to-project-menu
           style={{ position: 'fixed', top: menuPos.top, left: menuPos.left, width: SUBMENU_WIDTH }}
-          className="rounded-md border bg-popover text-popover-foreground shadow-md z-50 py-1 max-h-72 overflow-y-auto"
+          className={`${INK_MENU} z-50 max-h-96 overflow-y-auto`}
         >
           {projects === null ? (
-            <div className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground">
-              <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" /> Loading projects…
+            <div className="flex items-center gap-2 px-4 py-3 text-[15px]">
+              <Loader2 className="h-4 w-4 animate-spin shrink-0" /> Loading projects…
             </div>
           ) : projects.length === 0 ? (
-            <p className="px-3 py-2 text-sm text-muted-foreground">No projects yet.</p>
+            <p className="px-4 py-3 text-[15px]">No projects yet.</p>
           ) : (
             projects.map(p => {
               const saved = savedIds.has(p.id)
@@ -170,14 +172,14 @@ export function AddToProjectMenuItem({ item, onNavigate }: { item: WikiEntryRef;
                   type="button"
                   onClick={() => addToProject(p.id)}
                   disabled={saved || busyId === p.id}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-sm text-left hover:bg-accent transition-colors disabled:opacity-60"
+                  className={inkMenuItem(saved, saved ? 'disabled:opacity-100' : undefined)}
                 >
                   {busyId === p.id ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />
+                    <span className={INK_MENU_ICON}><Loader2 className="animate-spin" /></span>
                   ) : saved ? (
-                    <Check className="h-3.5 w-3.5 text-primary shrink-0" />
+                    <span className={INK_MENU_ICON}><CheckMark className="text-foreground" /></span>
                   ) : (
-                    <Plus className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                    <span className={INK_MENU_ICON}><Plus /></span>
                   )}
                   <span className="flex-1 min-w-0 truncate">{p.name}</span>
                 </button>
@@ -188,12 +190,12 @@ export function AddToProjectMenuItem({ item, onNavigate }: { item: WikiEntryRef;
             type="button"
             onClick={createProject}
             disabled={creating}
-            className="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-accent transition-colors disabled:opacity-60 border-t"
+            className={inkMenuItem()}
           >
             {creating ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />
+              <span className={INK_MENU_ICON}><Loader2 className="animate-spin" /></span>
             ) : (
-              <FolderPlus className="h-3.5 w-3.5 shrink-0" />
+              <span className={INK_MENU_ICON}><FolderPlus /></span>
             )}
             <span className="flex-1 text-left">New Project</span>
           </button>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { cn } from '@/lib/utils'
 
 /** The standard modal (style guide §8.1), portalled so no workspace pane can clip it. */
@@ -95,7 +96,7 @@ export function PopMenu({
       {open && (
         <div
           role="menu"
-          className={cn('absolute top-full z-50 mt-1 min-w-[11rem] rounded-lg bg-popover p-1 text-popover-foreground shadow-lg', align === 'right' ? 'right-0' : 'left-0')}
+          className={cn(INK_MENU, 'absolute top-full z-50 mt-1 min-w-[13rem]', align === 'right' ? 'right-0' : 'left-0')}
         >
           {items.map(item => (
             <button
@@ -104,13 +105,10 @@ export function PopMenu({
               role="menuitem"
               disabled={item.disabled}
               onClick={() => { setOpen(false); item.onSelect() }}
-              className={cn(
-                'flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm hover:bg-accent disabled:pointer-events-none disabled:opacity-40',
-                item.destructive && 'text-destructive',
-              )}
+              className={item.destructive ? inkMenuDanger() : inkMenuItem()}
             >
-              {item.icon}
-              {item.label}
+              {item.icon && <span className={INK_MENU_ICON}>{item.icon}</span>}
+              <span className="whitespace-nowrap">{item.label}</span>
             </button>
           ))}
         </div>

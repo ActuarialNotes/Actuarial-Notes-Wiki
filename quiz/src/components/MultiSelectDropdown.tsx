@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { placeMenu } from '@/lib/menuPlacement'
 import { CheckMark } from '@/components/CheckMark'
-import { INK_MENU, INK_MENU_HEADING, inkChevron, inkMenuItem, inkTrigger } from '@/components/ui/ink'
+import { INK_MENU, INK_MENU_DETAIL, INK_MENU_HEADING, INK_MENU_VALUE, inkChevron, inkMenuItem, inkTrigger } from '@/components/ui/ink'
 
 interface MultiSelectOption {
   value: string
@@ -123,7 +123,7 @@ export function MultiSelectDropdown({
           ref={menuRef}
           data-overlay-sound="menu"
           style={{ left: menuShift }}
-          className={`absolute top-full mt-1.5 z-20 w-max min-w-[200px] max-w-[18rem] max-h-72 overflow-y-auto ${INK_MENU}`}>
+          className={`absolute top-full mt-1.5 z-20 w-max min-w-[200px] max-w-[20rem] max-h-96 overflow-y-auto ${INK_MENU}`}>
           {options.map((opt, i) => {
             const count = getCount?.(opt.value)
             const heading = opt.group && opt.group !== options[i - 1]?.group ? opt.group : null
@@ -147,20 +147,20 @@ export function MultiSelectDropdown({
                   {opt.hint ? (
                     <span className="flex-1 min-w-0">
                       <span className="capitalize">{opt.label}</span>
-                      <span className="block text-xs font-normal opacity-75 leading-snug">{opt.hint}</span>
+                      <span className={INK_MENU_DETAIL}>{opt.hint}</span>
                     </span>
                   ) : (
                     <span className="capitalize flex-1">{opt.label}</span>
                   )}
                   {count !== undefined && (
-                    <span className="ml-2 text-xs font-medium tabular-nums opacity-75 min-w-[1.5rem] text-right">
+                    <span className={`${INK_MENU_VALUE} ml-2 min-w-[1.5rem] text-right`}>
                       {count}
                     </span>
                   )}
-                  {/* The pick is solid; its check is the app's one checkmark, in the pick's text colour. */}
+                  {/* A chosen row keeps the ground and ends in the app's one checkmark. */}
                   {selected.has(opt.value)
-                    ? <CheckMark className="h-4 w-4 text-current" />
-                    : <span className="h-4 w-4 shrink-0" aria-hidden />}
+                    ? <CheckMark className="h-5 w-5 text-foreground" />
+                    : <span className="h-5 w-5 shrink-0" aria-hidden />}
                 </button>
               </div>
             )

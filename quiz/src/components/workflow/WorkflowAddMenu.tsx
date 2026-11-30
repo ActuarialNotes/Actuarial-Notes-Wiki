@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { BookOpen, Calculator, ChevronLeft, ChevronRight, Database, FileSpreadsheet, FileText, Library, PenLine, Plus, Search, Table2, Workflow as WorkflowIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
+import { INK_MENU, INK_MENU_ADD, INK_MENU_DETAIL, INK_MENU_HEADING, INK_MENU_ICON, INK_MENU_SEARCH, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
 import { EntityLogo } from '@/components/cowork/EntityLogo'
 import { COWORK_ENTITIES, COWORK_RESOURCES } from '@/data/coworkSources'
 import { useCoworkLibrary } from '@/hooks/useCoworkLibrary'
@@ -192,16 +193,16 @@ export function WorkflowAddMenu({
       body = query.trim()
         ? sourceMatches.length
           ? sourceMatches.map(r => sourceRow(r))
-          : <p className="px-4 py-3 text-sm text-muted-foreground">No resources match “{query.trim()}”.</p>
+          : <p className="px-4 py-3 text-[15px]">No resources match “{query.trim()}”.</p>
         : (
             <>
               {libraryDocs.length > 0 && (
                 <>
-                  <h3 className="px-4 pb-1.5 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your library</h3>
+                  <h3 className={INK_MENU_HEADING}>Your library</h3>
                   {libraryDocs.map(r => sourceRow(r))}
                 </>
               )}
-              <h3 className="px-4 pb-1.5 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Publishers</h3>
+              <h3 className={INK_MENU_HEADING}>Publishers</h3>
               {COWORK_ENTITIES.map(e => (
                 <NavRow
                   key={e.id}
@@ -257,7 +258,7 @@ export function WorkflowAddMenu({
       title = 'Workflow'
       body = (
         <>
-          <h3 className="px-4 pb-1.5 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your library</h3>
+          <h3 className={INK_MENU_HEADING}>Your library</h3>
           {library.length ? library.map(w => (
             <Row
               key={w.id}
@@ -270,9 +271,9 @@ export function WorkflowAddMenu({
               data={w.id}
             />
           )) : (
-            <p className="px-4 py-2 text-sm text-muted-foreground">Save a workflow to your library to use it here.</p>
+            <p className="px-4 py-3 text-[15px]">Save a workflow to your library to use it here.</p>
           )}
-          <h3 className="px-4 pb-1.5 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Templates</h3>
+          <h3 className={INK_MENU_HEADING}>Templates</h3>
           {TEMPLATES.map(t => (
             <Row
               key={t.id}
@@ -308,7 +309,7 @@ export function WorkflowAddMenu({
       body = query.trim()
         ? conceptMatches.length
           ? conceptMatches.map(conceptRow)
-          : <p className="px-4 py-3 text-sm text-muted-foreground">No concept pages match “{query.trim()}”.</p>
+          : <p className="px-4 py-3 text-[15px]">No concept pages match “{query.trim()}”.</p>
         : shelves
           ? shelves.map(shelf => (
               <NavRow
@@ -320,15 +321,15 @@ export function WorkflowAddMenu({
                 testId="workflow-add-exam"
               />
             ))
-          : <p className="px-4 py-3 text-sm text-muted-foreground" role="status">Reading the notes…</p>
+          : <p className="px-4 py-3 text-[15px]" role="status">Reading the notes…</p>
       break
     case 'exam':
       title = page.shelf.name
       body = query.trim()
         ? conceptMatches.map(conceptRow)
         : page.shelf.sections.map(section => (
-            <section key={section.id} aria-label={section.title}>
-              <h3 className="sticky top-0 z-10 bg-popover/95 px-4 pb-1.5 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground backdrop-blur-sm">
+            <section key={section.id} aria-label={section.title} className="divide-y divide-border">
+              <h3 className={cn(INK_MENU_HEADING, 'sticky top-0 z-10 bg-ground')}>
                 {section.title}
               </h3>
               {section.concepts.map(conceptRow)}
@@ -346,42 +347,44 @@ export function WorkflowAddMenu({
       role="menu"
       aria-label={title}
       data-testid="workflow-add-menu"
-      className="paper-drop absolute bottom-full right-0 z-50 mb-3 flex h-[min(60dvh,34rem)] w-[min(22rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-xl ring-1 ring-border"
+      className={cn(INK_MENU, 'paper-drop absolute bottom-full right-0 z-50 mb-3 flex h-[min(60dvh,34rem)] w-[min(22rem,calc(100vw-1.5rem))] flex-col')}
     >
-      <div className="flex shrink-0 items-center gap-1 border-b border-border/60 px-2 py-1.5">
+      <div className="flex shrink-0 items-center gap-1 px-2 py-1.5">
         {stack.length > 1 ? (
           <button
             type="button"
             onClick={back}
             aria-label="Back"
-            className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             data-testid="workflow-add-back"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-5 w-5" />
           </button>
         ) : (
           <span className="w-2" aria-hidden />
         )}
         <div className="min-w-0 flex-1 py-1">
-          <p className="truncate text-sm font-semibold">{title}</p>
-          {after && page.id === 'root' && <p className="truncate text-xs text-muted-foreground">After {after}</p>}
+          <p className="truncate text-[17px] font-bold">{title}</p>
+          {after && page.id === 'root' && <p className="truncate text-[15px]">After {after}</p>}
         </div>
       </div>
       {searching && (
-        <label className="mx-3 mt-2 flex shrink-0 items-center gap-2 rounded-lg bg-muted px-2.5 py-1.5 text-sm">
-          <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+        <div className="shrink-0 px-3 py-2.5">
+        <label className={INK_MENU_SEARCH}>
+          <Search className="h-4 w-4 shrink-0" aria-hidden />
           <input
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder={searchLabel}
             aria-label={searchLabel}
-            className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
+            className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-foreground/60"
             data-testid="workflow-add-search"
           />
         </label>
+        </div>
       )}
       {/* Keyed by the page, so each one opens at its top and slides in. */}
-      <div key={stack.length} className="paper-drop min-h-0 flex-1 overflow-y-auto overscroll-contain py-1 [scrollbar-width:thin]">
+      <div key={stack.length} className="paper-drop min-h-0 flex-1 divide-y divide-border overflow-y-auto overscroll-contain [scrollbar-width:thin]">
         {body}
       </div>
     </div>
@@ -409,18 +412,18 @@ function NavRow({
       role="menuitem"
       onClick={onClick}
       data-testid={testId}
-      className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+      className={inkMenuItem()}
     >
       {lead ?? (Icon && (
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
-          <Icon className="h-4 w-4" aria-hidden />
+        <span className={INK_MENU_ICON}>
+          <Icon aria-hidden />
         </span>
       ))}
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium">{title}</span>
-        {subtitle && <span className="block truncate text-xs text-muted-foreground">{subtitle}</span>}
+        <span className="block truncate">{title}</span>
+        {subtitle && <span className={cn(INK_MENU_DETAIL, 'truncate')}>{subtitle}</span>}
       </span>
-      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+      <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
     </button>
   )
 }
@@ -458,28 +461,25 @@ function Row({
       onClick={onClick}
       data-testid={testId}
       data-ref={data}
-      className={cn(
-        'flex w-full items-center gap-3 px-4 py-2 text-left transition-colors focus-visible:bg-accent focus-visible:outline-none',
-        added || blocked ? 'cursor-default' : 'hover:bg-accent',
-        blocked && 'opacity-50',
-      )}
+      // Added is marked by its checkmark rather than dimmed; blocked is dimmed, its subtitle says why.
+      className={inkMenuItem(false, added ? 'disabled:opacity-100' : undefined)}
     >
       {Icon && (
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
-          <Icon className="h-4 w-4" aria-hidden />
+        <span className={INK_MENU_ICON}>
+          <Icon aria-hidden />
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className={cn('block truncate text-sm', added && 'text-muted-foreground')}>{title}</span>
-        {subtitle && <span className="line-clamp-2 text-xs text-muted-foreground">{subtitle}</span>}
+        <span className="block truncate">{title}</span>
+        {subtitle && <span className={cn(INK_MENU_DETAIL, 'line-clamp-2')}>{subtitle}</span>}
       </span>
       {added ? (
-        <CheckMark className="h-4 w-4" label="On the board" />
+        <CheckMark className="h-5 w-5 text-foreground" label="On the board" />
       ) : blocked ? null : (
-        <span className="flex shrink-0 items-center gap-1.5">
-          {!!count && <span className="text-xs tabular-nums text-muted-foreground" title="On the board already">×{count}</span>}
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground" aria-hidden>
-            <Plus className="h-3.5 w-3.5" />
+        <span className="flex shrink-0 items-center gap-2">
+          {!!count && <span className={INK_MENU_VALUE} title="On the board already">×{count}</span>}
+          <span className={INK_MENU_ADD} aria-hidden>
+            <Plus />
           </span>
         </span>
       )}

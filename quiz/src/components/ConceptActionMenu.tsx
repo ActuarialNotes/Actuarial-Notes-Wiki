@@ -16,6 +16,7 @@ import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { CheckMark } from '@/components/CheckMark'
+import { INK_MENU, INK_MENU_HOVER, INK_MENU_ICON, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { factCheckBadge, parseVerification } from '@/lib/verification'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
@@ -226,7 +227,7 @@ export function ConceptActionMenu({
   const verification = useMemo(() => (markdown ? parseVerification(markdown) : null), [markdown])
   const factCheck = useMemo(() => factCheckBadge(verification), [verification])
 
-  const menuClass = `fixed z-[70] overflow-y-auto ${MENU_WIDTH_CLASS} ${ACTION_MENU_PANEL}`
+  const menuClass = `fixed z-[70] overflow-y-auto ${MENU_WIDTH_CLASS} ${INK_MENU}`
 
   // The height comes from the room measured, so a long menu scrolls inside the
   // viewport instead of continuing past its edge.
@@ -304,7 +305,7 @@ export function ConceptActionMenu({
           )}
 </>)}
           {/* One row: adding is the row, and once added its end is a way to the deck. */}
-          <div className="flex items-center transition-colors hover:bg-foreground/[0.06]">
+          <div className={`flex items-center transition-colors ${INK_MENU_HOVER}`}>
             <button
               type="button"
               data-tour="add-flashcard"
@@ -402,24 +403,14 @@ function samePlacement(a: MenuPlacement, b: MenuPlacement): boolean {
 }
 
 /**
- * The panel, in the redesign's popup shape (style guide §13.5): the ground, a
- * 1.5px edge in the text colour, 22px corners, and its rows parted by
- * hairlines, as an outlined list is (§13.1). One text colour, no fills.
- */
-const ACTION_MENU_PANEL =
-  'rounded-[22px] border-[1.5px] border-foreground bg-ground text-foreground shadow-lg divide-y divide-border'
-
-/**
  * The row every host uses for a menu item it adds through `leading` /
- * `trailing`, so an added row can't drift from the shared ones: 48px, 17px
- * semibold words after a 20px icon, a light wash under the pointer.
+ * `trailing`, so an added row can't drift from the shared ones. The panel and
+ * rows are Ink's menu (`ui/ink.ts`), which every menu in the app draws.
  */
-export const ACTION_MENU_ROW_CLASS =
-  'flex w-full min-h-12 items-center gap-3 px-4 py-2 text-left text-[17px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
+export const ACTION_MENU_ROW_CLASS = inkMenuItem()
 
 /** The icon's slot at the start of a row. */
-export const ACTION_MENU_ICON =
-  'flex h-5 w-5 shrink-0 items-center justify-center [&>svg]:h-5 [&>svg]:w-5'
+export const ACTION_MENU_ICON = INK_MENU_ICON
 
 /** A setting or verdict at the end of a row, as plain text. */
-const ACTION_MENU_VALUE = 'shrink-0 whitespace-nowrap text-[15px] font-normal'
+const ACTION_MENU_VALUE = INK_MENU_VALUE

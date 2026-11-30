@@ -25,6 +25,7 @@ import { useProjectSections, type SectionResource } from '@/hooks/useProjectSect
 import type { ResearchProject } from '@/hooks/useResearchProjects'
 import { effectiveSections, makeSectionKey, type SectionTemplate, type SubsectionTemplate } from '@/lib/researchProjectMeta'
 import { entryRefToRepoPath, type WikiEntryRef, type WikiEntryKind } from '@/lib/wikiRoutes'
+import { INK_MENU, INK_MENU_HEADING, INK_MENU_ICON, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
 
 // The body of a project: its sections, rendered as inline collapsible cards
 // (no page navigation). Sections can be reordered by drag handle, added, and
@@ -372,25 +373,24 @@ function AddResourceMenu({
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute left-0 right-0 z-20 mt-1 max-h-72 overflow-y-auto rounded-md border bg-popover py-1 shadow-md">
+          <div className={`${INK_MENU} absolute left-0 right-0 z-20 mt-1 max-h-96 overflow-y-auto`}>
             <button
               type="button"
               onClick={() => { setOpen(false); onOpenAddResources() }}
-              className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm font-medium text-primary hover:bg-accent"
+              className={inkMenuItem()}
             >
-              <FolderPlus className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span className={INK_MENU_ICON}><FolderPlus aria-hidden /></span>
               Add resources to project
             </button>
-            <div className="my-1 border-t" />
             {wikiItems.length === 0 ? (
-              <p className="px-3 py-2 text-xs text-muted-foreground">
+              <p className="px-4 py-3 text-[15px]">
                 Save resources to the project, then pin them here.
               </p>
             ) : available.length === 0 ? (
-              <p className="px-3 py-2 text-xs text-muted-foreground">All saved resources are already here.</p>
+              <p className="px-4 py-3 text-[15px]">All saved resources are already here.</p>
             ) : (
               <>
-                <p className="px-3 py-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                <p className={INK_MENU_HEADING}>
                   Pin a saved resource
                 </p>
                 {available.map(w => (
@@ -398,12 +398,10 @@ function AddResourceMenu({
                     key={`${w.kind}:${w.name}`}
                     type="button"
                     onClick={async () => { await onAdd(w); setOpen(false) }}
-                    className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-accent"
+                    className={inkMenuItem()}
                   >
-                    <span className="rounded bg-accent px-1.5 py-0.5 text-[10px] font-medium uppercase text-muted-foreground">
-                      {w.kind}
-                    </span>
                     <span className="min-w-0 flex-1 truncate">{w.name}</span>
+                    <span className={`${INK_MENU_VALUE} capitalize`}>{w.kind}</span>
                   </button>
                 ))}
               </>

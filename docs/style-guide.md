@@ -507,7 +507,7 @@ Every pill, button, chip and dropdown follows one style, **Ink**. Its class stri
 1. **Nothing is filled at rest.** A control is its words or its icon. A press or hover lays a
    light wash under it (`hover:bg-muted`). No borders on controls.
 2. **What is chosen goes solid, in the pick.** A selected chip or segment, an open dropdown
-   trigger, the picked menu row, an active tool, a filter that narrows the list: all
+   trigger, an active tool, a filter that narrows the list: all
    `bg-pick text-pick-foreground`. The pick is black on white / white on black, **inside an
    exam's scope too: no button or control wears the exam's colour**. What does is **today's
    study plan**, and nothing else: the outline of a level square whose concept is in the plan
@@ -520,11 +520,19 @@ Every pill, button, chip and dropdown follows one style, **Ink**. Its class stri
    the exam page's own `--tint`) sets that exam's. Only a reader with no exam sees it in the
    text colour. A screen not drawn for one exam asks `useInTodaysPlan()`
    (`hooks/useTodayConcepts.ts`) whether a concept is in the exam in focus's plan. The level
-   squares' fills stay neutral. The picked menu row ends in the
-   `CheckMark`, in the row's text colour.
+   squares' fills stay neutral. **Inside a menu the chosen row is not filled**: it keeps the
+   ground and ends in the `CheckMark`, in the text colour.
 3. **A dropdown is a bold label and a chevron** (`inkTrigger`, 40px, `text-base font-semibold`),
-   the same on the exam strip, the filter rows and the concept popup's footer; its menu is
-   `INK_MENU` with `inkMenuItem` rows (40px, 15px text).
+   the same on the exam strip, the filter rows and the concept popup's footer.
+   **Every menu is drawn in the popup's shape** (since 2026-11-30, from the concept page's
+   More menu): `INK_MENU`, the ground with a 1.5px edge in the text colour and 22px corners,
+   its rows parted by hairlines; `inkMenuItem` rows, 48px, 17px semibold, one text colour, a
+   light wash under the pointer; a 20px icon in `INK_MENU_ICON` with no tile behind it; a
+   count or setting at the end as 15px plain text (`INK_MENU_VALUE`), a second line under a
+   label at 15px (`INK_MENU_DETAIL`); a group's name at 15px bold (`INK_MENU_HEADING`). An
+   add button is an outlined circle (`INK_MENU_ADD`), a search field an outlined pill
+   (`INK_MENU_SEARCH`), and Delete red words (`inkMenuDanger`) whose second tap changes its
+   words, not its fill. No menu is drawn on `bg-popover`.
 4. **The committing action is the inverted solid** (`Button` `default`, `bg-primary`) — never
    the exam colour. So colour reads as *chosen* and black/white as *do it*. The **Return to
    quiz** pill is the inverted solid too: the one filled object on a page.

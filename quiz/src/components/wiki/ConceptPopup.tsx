@@ -19,7 +19,9 @@ import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { useSubscription } from '@/hooks/useSubscription'
 import { NavProgressBar } from '@/components/NavProgressBar'
 import { objectiveMarks } from '@/lib/syllabusChapters'
-import { INK_MENU, inkChevron, inkMenuItem, inkTrigger } from '@/components/ui/ink'
+import { CheckMark } from '@/components/CheckMark'
+import { cn } from '@/lib/utils'
+import { INK_MENU, INK_MENU_ICON, inkChevron, inkMenuItem, inkTrigger } from '@/components/ui/ink'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { ResourceCopyAction } from '@/components/wiki/ResourceMetaCard'
 import type { ResourceMeta } from '@/lib/resourceMeta'
@@ -341,14 +343,15 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                 </button>
 
                 {viewingDropdownOpen && (
-                  <div data-overlay-sound="menu" className={`absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-50 w-56 ${INK_MENU}`}>
+                  <div data-overlay-sound="menu" className={`absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-50 w-64 ${INK_MENU}`}>
                     {hasStudyPlan ? (
                       <button
                         type="button"
                         onClick={() => { setDashboardFilter('study-plan'); setViewingDropdownOpen(false) }}
                         className={inkMenuItem(currentFilter === 'study-plan')}
                       >
-                        {todayLabel}
+                        <span className="min-w-0 flex-1 truncate">{todayLabel}</span>
+                        {currentFilter === 'study-plan' && <CheckMark className="ml-auto h-5 w-5 text-foreground" />}
                       </button>
                     ) : isLoggedInPro ? (
                       <Link
@@ -364,7 +367,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                         onClick={() => { setShowProInfo(v => !v); setViewingDropdownOpen(false) }}
                         className={inkMenuItem(false, 'opacity-60')}
                       >
-                        <Lock className="h-3.5 w-3.5 shrink-0" />
+                        <span className={INK_MENU_ICON}><Lock /></span>
                         {todayLabel}
                       </button>
                     )}
@@ -373,7 +376,8 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                       onClick={() => { setDashboardFilter('entire-syllabus'); setViewingDropdownOpen(false) }}
                       className={inkMenuItem(currentFilter === 'entire-syllabus')}
                     >
-                      Entire Syllabus
+                      <span className="min-w-0 flex-1">Entire Syllabus</span>
+                      {currentFilter === 'entire-syllabus' && <CheckMark className="ml-auto h-5 w-5 text-foreground" />}
                     </button>
                     {hasSourceMaterial && (
                       <button
@@ -381,20 +385,21 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                         onClick={() => { setDashboardFilter('source-material'); setViewingDropdownOpen(false) }}
                         className={inkMenuItem(currentFilter === 'source-material')}
                       >
-                        Source Material
+                        <span className="min-w-0 flex-1">Source Material</span>
+                        {currentFilter === 'source-material' && <CheckMark className="ml-auto h-5 w-5 text-foreground" />}
                       </button>
                     )}
                   </div>
                 )}
 
                 {showProInfo && (
-                  <div className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 z-50 w-60 rounded-md bg-popover text-popover-foreground shadow-md p-3">
-                    <div className="flex items-center gap-1.5 mb-1.5 text-xs font-medium">
-                      <Lock className="h-3 w-3 shrink-0" />
+                  <div className={cn(INK_MENU, 'absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-50 w-64 divide-y-0 p-4')}>
+                    <div className="mb-1.5 flex items-center gap-1.5 text-[15px] font-semibold">
+                      <Lock className="h-4 w-4 shrink-0" />
                       <ProBadge />
                       feature
                     </div>
-                    <p className="text-xs text-muted-foreground mb-2.5">
+                    <p className="mb-2.5 text-[15px]">
                       {user
                         ? "Today's Study Plan is part of Pro."
                         : "Today's Study Plan is part of Pro. Sign in first."
@@ -403,7 +408,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
                     <Link
                       to={user ? upgradePath('plan') : '/auth'}
                       onClick={() => setShowProInfo(false)}
-                      className="text-xs text-primary hover:underline"
+                      className="text-[15px] font-semibold underline underline-offset-4"
                     >
                       {user ? 'Upgrade to Pro →' : 'Sign in →'}
                     </Link>

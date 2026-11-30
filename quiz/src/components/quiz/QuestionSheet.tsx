@@ -3,7 +3,8 @@ import { Workbook, type WorkbookInstance } from '@fortune-sheet/react'
 import '@fortune-sheet/react/dist/index.css'
 import { AlertTriangle, Calculator, ChevronDown, Download, ExternalLink, PanelRight, RotateCcw, Sheet as SheetIcon, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { INK_MENU, INK_MENU_HEADING, inkMenuItem } from '@/components/ui/ink'
+import { CheckMark } from '@/components/CheckMark'
+import { INK_MENU, INK_MENU_DETAIL, INK_MENU_HEADING, PICK, inkMenuItem } from '@/components/ui/ink'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { useContainTouches, useSheetTouchScroll } from '@/hooks/useSheetTouchScroll'
 import { useQuestionSheetStore } from '@/stores/questionSheetStore'
@@ -593,8 +594,8 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
             aria-haspopup="menu"
             aria-expanded={menuOpen}
             className={cn(
-              'inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-2.5 text-xs font-medium hover:bg-muted',
-              menuOpen && 'bg-muted',
+              'inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-2.5 text-xs font-medium transition-colors',
+              menuOpen ? PICK : 'hover:bg-muted',
             )}
           >
             <span className={cn('h-2 w-2 rounded-full', dot)} aria-hidden="true" />
@@ -614,20 +615,21 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
                   onClick={() => chooseRules(r)}
                   className={inkMenuItem(r === rules, 'items-start')}
                 >
-                  <span className="flex flex-col gap-0.5">
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span>{SHEET_RULES_LABEL[r]}</span>
-                    <span className={cn('text-xs font-normal leading-snug', r === rules ? 'opacity-80' : 'text-muted-foreground')}>{descriptions[r]}</span>
+                    <span className={INK_MENU_DETAIL}>{descriptions[r]}</span>
                   </span>
+                  {r === rules ? <CheckMark className="mt-0.5 h-5 w-5 text-foreground" /> : <span className="h-5 w-5 shrink-0" aria-hidden />}
                 </button>
               ))}
               <a
                 href={profile.rulesPage}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 flex items-center justify-between gap-2 border-t border-border px-3 pb-1.5 pt-2.5 text-xs text-muted-foreground hover:text-foreground"
+                className={inkMenuItem(false, 'justify-between text-[15px] font-normal')}
               >
                 <span>{allowed ? `${allowed.size} functions on ${profile.name}’s list` : 'What the exam’s Excel allows'}</span>
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
           )}

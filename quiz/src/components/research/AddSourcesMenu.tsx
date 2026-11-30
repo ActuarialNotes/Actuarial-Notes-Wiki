@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { FolderPlus, Library, Loader2, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAddResourceByUrl } from '@/hooks/useAddResourceByUrl'
+import { INK_MENU, INK_MENU_ICON, inkMenuItem } from '@/components/ui/ink'
 
 interface AddSourcesMenuProps {
   projectId: string
@@ -43,21 +44,21 @@ export function AddSourcesMenu({ projectId, onBrowseResources, onSourceAdded }: 
       </Button>
 
       {open && (
-        <div className="absolute right-0 z-20 mt-1 w-52 rounded-md border bg-popover p-1 shadow-md">
+        <div className={`${INK_MENU} absolute right-0 z-20 mt-1 w-60`}>
           <button
             type="button"
             onClick={() => { setOpen(false); onBrowseResources() }}
-            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-accent/60"
+            className={inkMenuItem()}
           >
-            <Library className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+            <span className={INK_MENU_ICON}><Library aria-hidden /></span>
             Browse Resources
           </button>
           <button
             type="button"
             onClick={() => { setOpen(false); setShowUpload(true) }}
-            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-accent/60"
+            className={inkMenuItem()}
           >
-            <Upload className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+            <span className={INK_MENU_ICON}><Upload aria-hidden /></span>
             Upload
           </button>
         </div>

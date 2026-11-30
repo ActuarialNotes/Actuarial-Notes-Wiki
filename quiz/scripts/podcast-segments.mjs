@@ -6,7 +6,7 @@
 //
 //   node scripts/podcast-segments.mjs sync [--plans] [--concepts "A,B"] [--all]
 //                                          [--budget-minutes 300] [--provider kokoro|elevenlabs]
-//                                          [--voice af_heart] [--formula-voice bm_george]
+//                                          [--voice af_heart] [--formula-voice bf_emma]
 //                                          [--local] [--dry-run]
 //       Record what is missing or out of date, most needed first, until the
 //       budget runs out, then rewrite the index:
@@ -77,7 +77,7 @@ const CLIP_KBPS = 48
 const CLIP_ENCODING = `${CLIP_KBPS}k`
 // The voice that reads a formula box, so an equation is heard as one
 // (docs/daily-podcast.md, "The voice"). Changing it re-records every clip.
-const FORMULA_VOICE = 'bm_george'
+const FORMULA_VOICE = 'bf_emma'
 // How far LAME's encoder delay moves the audio in a clip (measured: a click
 // at 1.000 s in the WAV plays at 1.026 s in the MP3). Added to every timing.
 const ENCODER_DELAY = 0.026

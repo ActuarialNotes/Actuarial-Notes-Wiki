@@ -136,7 +136,7 @@ about 760 MB.
 Each clip is `[script hash, seconds, bytes, voice index]`; its file is
 `<key>-<hash>-<voice slug>.mp3`. The byte size is kept for the RSS feed (below), which needs
 an enclosure's length. A voice entry's fourth element, `"timed"`, says its clips have word
-timings: `["af_heart+bm_george", "kokoro-82m", "48k", "timed"]`.
+timings: `["af_heart+bf_emma", "kokoro-82m", "48k", "timed"]`.
 
 ### Word timings
 
@@ -165,7 +165,7 @@ estimate. Adding the output needs the `onnx` package.
 and voices, run with `kokoro-onnx` (MIT) on the CPU, no PyTorch. **A formula box is read by a
 second voice**, `FORMULA_VOICE` in `podcast-segments.mjs` (`--formula-voice` for one run), so an
 equation is heard as one: a brief's formula pieces carry `role: 'formula'` and `scriptLines`
-marks their lines. The clip's voice is then both, `af_heart+bm_george`, so changing either
+marks their lines. The clip's voice is then both, `af_heart+bf_emma`, so changing either
 re-records every clip. On a 4-core machine it reads
 about 4× faster than real time; the whole vault (~1,380 briefs and refreshers, ~35 hours of
 audio) is about 9 hours of recording, so the nightly job's 5-hour budget backfills it in two

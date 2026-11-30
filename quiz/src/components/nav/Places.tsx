@@ -13,13 +13,15 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
 import { ProBadge, NAME_PILL } from '@/components/ProBadge'
 import { ProfileButton, ProfileRing, useProfileName } from '@/components/nav/ProfileButton'
+import { RailSearch, SearchButton } from '@/components/nav/HeaderSearch'
 import { useAuth } from '@/hooks/useAuth'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { parseBanner, DESIGNATION_BANNERS } from '@/lib/banners'
 import { awardById } from '@/lib/awards'
-import { PLACES, isSessionRoute, learnTarget, placeOf, showsPlaceBar, type PlaceId } from '@/lib/places'
+import { PLACES, isSessionRoute, learnTarget, showsPlaceBar, type PlaceId } from '@/lib/places'
+import { placeShown } from '@/lib/searchContext'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { YOU_PATH } from '@/lib/you'
 import { cn } from '@/lib/utils'
@@ -62,9 +64,10 @@ function lastLearnPath(): string | null {
 
 /** Each place with where it leads from the page showing, and whether the reader is in it. */
 export function usePlaceLinks() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const { active } = useExamInFocus()
-  const current = placeOf(pathname)
+  // The search is in the place it was opened from (lib/searchContext.ts).
+  const current = placeShown(pathname, search)
   const learnHome = active?.fileName ? wikiRoute({ kind: 'exam', name: active.fileName }) : null
   return PLACES.map(place => ({
     ...place,
@@ -89,7 +92,7 @@ function Wordmark({ className }: { className?: string }) {
  * before it. With no exam to name, the app's name stands at the left.
  */
 export function PlaceTopRow({
-  examKey, label, visiting = null, testId, desk = false, profile = true, claimable, className, children, lead,
+  examKey, label, visiting = null, testId, desk = false, profile = true, search = profile, claimable, className, children, lead,
 }: {
   /** Stands in for the exam at the left: a page's own exam control (Learn's exam page). */
   lead?: ReactNode
@@ -101,6 +104,8 @@ export function PlaceTopRow({
   /** Keep the exam on a wide screen too, where the rail already names the exam in focus. */
   desk?: boolean
   profile?: boolean
+  /** The search in the header (components/nav/HeaderSearch.tsx). On a wide screen the rail carries it. Drawn with the profile button unless a page says otherwise. */
+  search?: boolean
   claimable?: number
   className?: string
   /** The page's own controls, drawn before the profile button at every width. */
@@ -120,6 +125,7 @@ export function PlaceTopRow({
       </span>
       <span className="flex-1" />
       {children}
+      {search && <SearchButton className="lg:hidden" />}
       {profile && <ProfileButton claimable={claimable} className="lg:hidden" />}
     </div>
   )
@@ -130,7 +136,11 @@ export function PlaceTopRow({
  * (`drawsOwnTopRow` in lib/places.ts): the exam in focus and the profile
  * button. The sign-in screens get the app's name alone.
  */
-export function PlaceHeader({ lead }: { lead?: ReactNode } = {}) {
+export function PlaceHeader({ lead, search = true }: {
+  lead?: ReactNode
+  /** The search in the header; off where the page's own field sits right under it (Learn). */
+  search?: boolean
+} = {}) {
   const { pathname } = useLocation()
   const { active, activeKey } = useExamInFocus()
   const signingIn = pathname === '/auth' || pathname.startsWith('/auth/')
@@ -139,6 +149,7 @@ export function PlaceHeader({ lead }: { lead?: ReactNode } = {}) {
       examKey={signingIn ? null : activeKey}
       label={active?.examLabel}
       profile={!signingIn}
+      search={search && !signingIn}
       lead={lead}
       className="px-5 pt-3"
     />
@@ -286,6 +297,7 @@ export function PlaceRail() {
       className="paper-chrome-rail sticky top-0 hidden h-screen w-[var(--sidebar-width)] shrink-0 flex-col gap-1.5 overflow-y-auto border-r border-border bg-background px-4 py-5 lg:flex"
     >
       <RailExam />
+      <RailSearch />
       {links.map(place => (
         <Link
           key={place.id}

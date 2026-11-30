@@ -115,7 +115,7 @@ describe('runSearch', () => {
   })
 
   it('counts each tab, All being the three and the study guides', () => {
-    expect(tabCounts(results)).toEqual({ all: 7, concepts: 3, resources: 0, questions: 3 })
+    expect(tabCounts(results)).toEqual({ all: 7, concepts: 3, resources: 0, questions: 3, tools: 0 })
   })
 
   it('takes the questions already matched, and narrows those', () => {
@@ -208,6 +208,26 @@ describe('matchQuestions', () => {
   it('reads the parts of a question whose stem is empty', () => {
     const bank = [question({ id: 'a', stem: '', parts: [{ label: 'a', stem: 'Describe adverse selection.' }] as never })]
     expect(matchQuestions(bank, 'adverse selection').map(q => q.id)).toEqual(['a'])
+  })
+})
+
+describe('tools and screens', () => {
+  const TOOLS = [
+    { id: 'reserving.chain_ladder', name: 'Chain Ladder', path: '/tools/chain-ladder', area: 'Reserving', words: ['Chain Ladder', 'Reserving'] },
+    { id: 'reserving.bornhuetter_ferguson', name: 'Bornhuetter-Ferguson', path: '/tools/bornhuetter-ferguson', area: 'Reserving', words: ['Bornhuetter-Ferguson', 'BF', 'Reserving'] },
+  ]
+
+  it('finds tools by their names, the exam in focus first', () => {
+    const results = runSearch({ query: 'reserving', index: [], questions: [], syllabi: [], focus: null, tools: TOOLS, focusTools: new Set(['reserving.chain_ladder']) })
+    expect(results.tools.map(t => t.tool.id)).toEqual(['reserving.chain_ladder', 'reserving.bornhuetter_ferguson'])
+    expect(tabCounts(results).tools).toBe(2)
+    expect(runSearch({ query: 'bf', index: [], questions: [], syllabi: [], focus: null, tools: TOOLS }).tools.map(t => t.tool.name)).toEqual(['Bornhuetter-Ferguson'])
+  })
+
+  it("finds the app's own screens, counted under All", () => {
+    const results = runSearch({ query: 'settings', index: [], questions: [], syllabi: [], focus: null })
+    expect(results.pages.map(p => p.to)).toEqual(['/settings'])
+    expect(tabCounts(results).all).toBe(1)
   })
 })
 
@@ -310,6 +330,12 @@ describe('the address', () => {
     const one = searchStateFromParams(new URLSearchParams('concept=Bayes+Theorem'))
     expect(one.tab).toBe('questions')
     expect([...one.facets.concept]).toEqual(['Bayes Theorem'])
+  })
+
+  it('keeps the page the search was opened from', () => {
+    const state = searchStateFromParams(new URLSearchParams('q=bf&from=%2Fapply'))
+    expect(state.from).toBe('/apply')
+    expect(searchParamsFromState({ ...state, tab: 'tools' }).toString()).toBe('q=bf&tab=tools&from=%2Fapply')
   })
 
   it('keeps a question type as a filter', () => {

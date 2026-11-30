@@ -1,6 +1,8 @@
 /**
- * The one search (docs/redesign-spec.md §7a.4, R18): concepts, resources and
- * questions answered by one query, as data. The page (`pages/Search.tsx`)
+ * The one search (docs/redesign-spec.md §7a.4, R18): study guides, concepts,
+ * resources, questions, tools and the app's own screens answered by one query,
+ * as data. It is opened from the header of every page, and the page it was
+ * opened from orders what it finds (`lib/searchContext.ts`). The page (`pages/Search.tsx`)
  * draws what this returns.
  *
  * Results cover every exam. Within each kind the exam in focus comes first, in
@@ -9,6 +11,7 @@
  */
 
 import { foldText, nearMatch, rankMatch, searchBy } from './appSearch'
+import { searchAppPages, type AppPage } from './appPages'
 import type { Question } from './parser'
 import {
   QUESTION_FACETS,
@@ -25,13 +28,14 @@ import type { WikiExamSyllabus } from './wikiParser'
 
 // ─── Tabs and the address ────────────────────────────────────────────────────
 
-export type SearchTab = 'all' | 'concepts' | 'resources' | 'questions'
+export type SearchTab = 'all' | 'concepts' | 'resources' | 'questions' | 'tools'
 
 export const SEARCH_TABS: readonly { value: SearchTab; label: string }[] = [
   { value: 'all', label: 'All' },
   { value: 'concepts', label: 'Concepts' },
   { value: 'resources', label: 'Resources' },
   { value: 'questions', label: 'Questions' },
+  { value: 'tools', label: 'Tools' },
 ]
 
 /** What the search's address holds: the query, the tab and the question filters. */
@@ -39,6 +43,8 @@ export interface SearchState {
   query: string
   tab: SearchTab
   facets: FacetSelection
+  /** The page the search was opened from (`lib/searchContext.ts`). Absent when it names none. */
+  from?: string
 }
 
 function isTab(value: string | null): value is SearchTab {
@@ -68,7 +74,10 @@ export function searchStateFromParams(params: URLSearchParams): SearchState {
     }
   }
   if (!tab && facets.concept.size > 0) tab = 'questions'
-  return { query: params.get('q') ?? '', tab: tab ?? 'all', facets }
+  const state: SearchState = { query: params.get('q') ?? '', tab: tab ?? 'all', facets }
+  const from = params.get('from')
+  if (from) state.from = from
+  return state
 }
 
 /** The query string for a state: nothing for a default, keys in a fixed order. */
@@ -79,6 +88,7 @@ export function searchParamsFromState(state: SearchState): URLSearchParams {
   for (const facet of QUESTION_FACETS) {
     for (const value of [...state.facets[facet]].sort()) params.append(facet, value)
   }
+  if (state.from) params.set('from', state.from)
   return params
 }
 
@@ -119,11 +129,31 @@ export interface ExamResult {
   item: WikiIndexItem
 }
 
+/** A tool, as the search reads it: what it is found by and where it opens. */
+export interface SearchTool {
+  id: string
+  name: string
+  /** Its page: `/tools/<slug>`, or `/data-sources/<slug>` for a published table. */
+  path: string
+  /** Its practice area's name. */
+  area: string
+  /** What it is found by, most identifying first (`toolSearchText`). */
+  words: readonly string[]
+}
+
+export interface ToolResult {
+  tool: SearchTool
+  /** Whether a concept of the exam in focus is its method. */
+  inFocus: boolean
+}
+
 export interface SearchResults {
   exams: ExamResult[]
   concepts: ConceptResult[]
   resources: ResourceResult[]
   questions: QuestionResult[]
+  tools: ToolResult[]
+  pages: AppPage[]
 }
 
 export interface SearchInput {
@@ -140,6 +170,10 @@ export interface SearchInput {
    * filters count their options over the same list), so it is not found twice.
    */
   matched?: readonly Question[]
+  /** The tools to search. None are found without them. */
+  tools?: readonly SearchTool[]
+  /** The ids of the tools on the exam in focus's syllabus, listed first. */
+  focusTools?: ReadonlySet<string>
 }
 
 /** `items` with those `inFocus` first, each group in the order it came. */
@@ -331,24 +365,38 @@ export function runSearch(input: SearchInput): SearchResults {
     otherExam: focus?.bank && question.exam !== focus.bank ? question.exam : null,
   }))
 
+  const focusTools = input.focusTools
+  // With no query the Tools tab lists them all, as Questions does its bank.
+  const tools: ToolResult[] = (q ? searchBy(input.tools ?? [], q, t => [...t.words], NO_LIMIT) : [...(input.tools ?? [])])
+    .map(tool => ({ tool, inFocus: !!focusTools?.has(tool.id) }))
+
   return {
     exams,
     concepts: focusFirst(concepts, c => !!focus && c.place !== null && c.otherExam === null),
     resources: focusFirst(resources, r => !!focus && r.otherExam === null && (r.item.exams?.length ?? 0) > 0),
     questions: focusFirst(questionResults, r => !!focus?.bank && r.otherExam === null),
+    tools: focusFirst(tools, t => t.inFocus),
+    pages: searchAppPages(q),
   }
 }
 
-/** The count on each tab. All is the three and the study guides found. */
+/** The count on each tab. All is every kind found, the study guides and the app's screens with them. */
 export function tabCounts(results: SearchResults): Record<SearchTab, number> {
   const concepts = results.concepts.length
   const resources = results.resources.length
   const questions = results.questions.length
-  return { all: results.exams.length + concepts + resources + questions, concepts, resources, questions }
+  const tools = results.tools.length
+  return {
+    all: results.exams.length + results.pages.length + concepts + resources + questions + tools,
+    concepts,
+    resources,
+    questions,
+    tools,
+  }
 }
 
 /** How many of each kind the All tab shows before its "N more" row. */
-export const ALL_TAB_PREVIEW = { exams: 2, concepts: 3, resources: 2, questions: 2 } as const
+export const ALL_TAB_PREVIEW = { exams: 2, concepts: 3, resources: 2, questions: 2, tools: 3, pages: 3 } as const
 
 /** A kind's rows under All, and how many its "N more" row stands for. */
 export function previewOf<T>(items: readonly T[], size: number): { shown: T[]; more: number } {

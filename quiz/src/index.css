@@ -213,8 +213,9 @@
   color: hsl(var(--primary));
   box-shadow: 0 0 0 2px hsl(var(--primary) / 0.18);
 }
-/* A class's board marks the spoken word in the ink itself, inverted, so it
-   reads from across a room and in daylight (docs/classes.md §11.3). */
+/* A class's board, and the podcast's read-along drawn like it, mark the spoken
+   word in the ink itself, inverted, so it reads from across a room and in
+   daylight (docs/classes.md §11.3). */
 .class-board .tts-tok--active,
 .class-board .tts-tok--active .katex {
   background: hsl(var(--foreground));

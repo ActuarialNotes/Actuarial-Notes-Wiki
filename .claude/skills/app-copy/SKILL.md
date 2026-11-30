@@ -212,6 +212,16 @@ By screen: **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (T
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-11-30 · Gem Shop, awards and the new animals · *Not yet reviewed.* The awards' lines
+  follow the rule below: "Exam P took the loss" / "You passed. It's developed to ultimate, with
+  nothing left to emerge." (Ultimate Loss), "Every concept on the Exam P syllabus is at Level 3.
+  The triangle is complete." (Fully Developed), and "Gems can't buy these. Each one is stamped for
+  something you did." over the Awards section. The new animals' lines: Bear "Wake me for the
+  spring sitting.", Penguin "I dress for the sitting I want.", Rabbit "I multiply. Mostly
+  development factors.", Cat "I knock assumptions off the table to see if they hold.", Raccoon "I
+  go through the data nobody else wants to touch.", Panda "Black and white, like every answer I
+  give.", Dragon "I sit on a hoard and call it reserves.", Unicorn "I'm a 1-in-200-year event.
+  Plan for me.", Phoenix "I failed once. Then I sat it again."
 - 2026-11-30 · Gem Shop · The demo's sample banner, "Loss Ratio Fan", is not funny. *The
   rewrite below is not yet reviewed.* The characters' quotes were rewritten as dry jokes in
   each animal's voice, each landing on a real piece of the exam (Fox: "I don't guess. I

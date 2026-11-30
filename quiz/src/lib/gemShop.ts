@@ -21,6 +21,8 @@ export interface ShopItem {
   rarity: CharacterRarity
   quote?: string
   proOnly?: boolean
+  /** Dragon, Unicorn, Phoenix: sold only once every real animal is collected. */
+  mythical?: boolean
 }
 
 /** Every character in its own colours, in the shop's order. */
@@ -32,7 +34,14 @@ export const CHARACTER_ITEMS: readonly ShopItem[] = CHARACTERS.map(c => ({
   price: c.priceGems,
   rarity: c.rarity,
   quote: c.quote,
+  mythical: c.mythical,
 }))
+
+/** The real animals: collecting all of them opens the mythical ones. */
+export const REAL_CHARACTERS: readonly ShopItem[] = CHARACTER_ITEMS.filter(c => !c.mythical)
+
+/** The mythical characters, behind the collection. */
+export const MYTHICAL_CHARACTERS: readonly ShopItem[] = CHARACTER_ITEMS.filter(c => c.mythical)
 
 // The Custom Badge is in the catalogue but nothing draws a profile badge yet,
 // so it isn't offered: a reader would pay 100 gems for something shown nowhere.
@@ -62,12 +71,15 @@ export interface ShopFamily {
   items: ShopItem[]
 }
 
-/** The six families: a character, then its skins. */
-export const SHOP_FAMILIES: readonly ShopFamily[] = CHARACTER_ITEMS.map(c => ({
-  animal: c.animal,
-  name: c.name,
-  items: SHOP_ITEMS.filter(i => i.animal === c.animal),
-}))
+/** The families with skins to collect: a character, then its skins. */
+export const SHOP_FAMILIES: readonly ShopFamily[] = CHARACTER_ITEMS
+  .map(c => ({ animal: c.animal, name: c.name, items: SHOP_ITEMS.filter(i => i.animal === c.animal) }))
+  .filter(f => f.items.length > 1)
+
+/** Whether every real animal is collected, which opens the mythical ones. */
+export function mythicalOpen(owned: ReadonlySet<string>): boolean {
+  return REAL_CHARACTERS.every(c => isOwned(c, owned))
+}
 
 export function itemById(id: string): ShopItem | undefined {
   return SHOP_ITEMS.find(i => i.id === id)
@@ -105,6 +117,7 @@ export type ItemState =
   | 'owned'
   | 'sign-in'
   | 'needs-character'
+  | 'needs-collection'
   | 'needs-pro'
   | 'affordable'
   | 'short'
@@ -116,6 +129,7 @@ export function itemState(
   if (isOwned(item, ctx.owned)) return isWearing(item, ctx.wearing) ? 'wearing' : 'owned'
   if (!ctx.signedIn) return 'sign-in'
   if (item.kind === 'skin' && !isOwned(characterOf(item), ctx.owned)) return 'needs-character'
+  if (item.mythical && !mythicalOpen(ctx.owned)) return 'needs-collection'
   if (item.proOnly && !ctx.isPro) return 'needs-pro'
   return ctx.balance >= item.price ? 'affordable' : 'short'
 }
@@ -138,8 +152,9 @@ export function savingGoal(
 ): ShopItem | null {
   const pin = pinned ? items.find(i => i.id === pinned) : undefined
   if (pin && !isOwned(pin, owned)) return pin
+  const open = mythicalOpen(owned)
   const out = items
-    .filter(i => !isOwned(i, owned) && !i.proOnly && i.price > balance)
+    .filter(i => !isOwned(i, owned) && !i.proOnly && i.price > balance && (open || !i.mythical))
     .filter(i => i.kind === 'character' || isOwned(characterOf(i), owned))
     .sort((a, b) => a.price - b.price)
   return out[0] ?? null
@@ -151,10 +166,16 @@ export function affordableCount(
   balance: number,
   items: readonly ShopItem[] = SHOP_ITEMS,
 ): number {
+  const open = mythicalOpen(owned)
   return items
-    .filter(i => !isOwned(i, owned) && !i.proOnly && i.price <= balance)
+    .filter(i => !isOwned(i, owned) && !i.proOnly && i.price <= balance && (open || !i.mythical))
     .filter(i => i.kind === 'character' || isOwned(characterOf(i), owned))
     .length
+}
+
+/** The mythical shelf's opening, played once per account on a device. */
+export function mythicalSeenKey(userId: string): string {
+  return `actuarial_mythical_opened:${userId}`
 }
 
 /** The pinned goal, kept in the browser. */

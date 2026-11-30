@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Gem, Loader2, Lock, Sparkles } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
@@ -23,14 +23,17 @@ import {
   bannerProgress,
   serializeBanner,
   parseBanner,
-  GIFT_BANNER_ID,
-  GIFT_BANNER_LABEL,
   type BannerEquip,
 } from '@/lib/banners'
 import { hasSeenUnlock, requestBannerUnlock } from '@/lib/bannerUnlock'
+import { AWARDS, awardById, isAwardId, type AwardId } from '@/lib/awards'
 import {
   CHARACTER_ITEMS,
+  MYTHICAL_CHARACTERS,
+  REAL_CHARACTERS,
   SHOP_FAMILIES,
+  mythicalOpen,
+  mythicalSeenKey,
   affordableCount,
   characterOf,
   collection,
@@ -180,14 +183,32 @@ export default function GemShop() {
 
   useEffect(() => { void fetchOwned() }, [fetchOwned])
 
-  // A gift banner this device hasn't celebrated (given before the unlock
-  // existed, or redeemed on another device) is unlocked here, once.
-  const ownsGift = ownedBanners.has(GIFT_BANNER_ID)
+  // The mythical shelf opens once every real animal is collected, and the
+  // first time it is seen open (on this device) it breaks its lock. It waits
+  // for the popup the last purchase was made in to close.
+  const mythOpen = mythicalOpen(ownedIds)
+  const [mythOpening, setMythOpening] = useState(false)
   useEffect(() => {
-    if (userId && ownsGift && !hasSeenUnlock(userId, GIFT_BANNER_ID)) {
-      requestBannerUnlock({ banner: GIFT_BANNER_ID })
-    }
-  }, [userId, ownsGift])
+    if (!userId || !mythOpen || openId) return
+    let seen = true
+    try { seen = localStorage.getItem(mythicalSeenKey(userId)) !== null } catch { /* treat as seen */ }
+    if (seen) return
+    try { localStorage.setItem(mythicalSeenKey(userId), new Date().toISOString()) } catch { /* plays again, at worst */ }
+    setActiveTab('characters')
+    setMythOpening(true)
+    playSound('press')
+    const reveal = window.setTimeout(() => playSound('reward'), 700)
+    const done = window.setTimeout(() => setMythOpening(false), 2200)
+    return () => { window.clearTimeout(reveal); window.clearTimeout(done) }
+  }, [userId, mythOpen, openId])
+
+  // An award this device hasn't celebrated (earned before the unlock existed,
+  // or on another device) is unlocked here, once.
+  const unseenAwards = userId ? AWARDS.filter(a => ownedBanners.has(a.id) && !hasSeenUnlock(userId, a.id)).map(a => a.id).join(',') : ''
+  useEffect(() => {
+    if (!unseenAwards) return
+    for (const id of unseenAwards.split(',')) requestBannerUnlock({ banner: id as AwardId })
+  }, [unseenAwards])
 
   // The fox until the reader picks a character (lib/tutor/character.ts does the same).
   const wearing: Wearing = { animal: equippedAnimal ?? 'fox', variantKey: equippedVariant }
@@ -326,7 +347,7 @@ export default function GemShop() {
             <span aria-hidden="true" className="gem-shadow mt-2 block h-3 w-24 rounded-[50%] bg-foreground" />
           </div>
           <p className="mt-3 text-[22px] font-bold leading-tight">{wornSkin?.name ?? worn.name}</p>
-          {bannerWords && (equippedBanner?.id === GIFT_BANNER_ID ? (
+          {bannerWords && (equippedBanner && isAwardId(equippedBanner.id) ? (
             <p className="mt-3"><span className="credible-stamp text-[15px]">{bannerWords}</span></p>
           ) : (
             <p className="mx-auto mt-2 w-fit rounded-full border-[1.5px] border-foreground px-3 py-0.5 text-[13px] font-bold uppercase tracking-[0.18em]">
@@ -389,14 +410,24 @@ export default function GemShop() {
           </div>
 
           {shownTab === 'characters' && (
-            <section aria-labelledby="gem-characters" className="flex flex-col gap-3">
-              <ShelfHeading id="gem-characters" title="Characters" count={collection(ownedIds, CHARACTER_ITEMS)} />
-              <div className="grid grid-cols-3 gap-2.5">
-                {CHARACTER_ITEMS.map(item => (
+            <div className="flex flex-col gap-7">
+              <section aria-labelledby="gem-characters" className="flex flex-col gap-3">
+                <ShelfHeading id="gem-characters" title="Characters" count={collection(ownedIds, REAL_CHARACTERS)} />
+                <div className="grid grid-cols-3 gap-2.5">
+                  {REAL_CHARACTERS.map(item => (
+                    <ItemTile key={item.id} item={item} state={itemState(item, stateCtx)} onOpen={() => setOpenId(item.id)} />
+                  ))}
+                </div>
+              </section>
+              <MythicalShelf
+                open={mythOpen}
+                opening={mythOpening}
+                collected={collection(ownedIds, REAL_CHARACTERS).owned}
+                tiles={MYTHICAL_CHARACTERS.map(item => (
                   <ItemTile key={item.id} item={item} state={itemState(item, stateCtx)} onOpen={() => setOpenId(item.id)} />
                 ))}
-              </div>
-            </section>
+              />
+            </div>
           )}
 
           {shownTab === 'skins' && (
@@ -458,6 +489,7 @@ export default function GemShop() {
           pinned={pinned === openItem.id}
           busy={busyId === openItem.id || busyId === `wear:${openItem.id}`}
           justBought={justBought === openItem.id}
+          animalsLeft={REAL_CHARACTERS.length - collection(ownedIds, REAL_CHARACTERS).owned}
           onClose={() => { setOpenId(null); setJustBought(null) }}
           onBuy={() => buy(openItem)}
           onWear={() => wear(openItem)}
@@ -475,16 +507,65 @@ function bannerText(banner: BannerEquip | null): string | null {
   if (!banner) return null
   if (banner.id === 'custom') return banner.text?.trim() || null
   if (banner.id === 'beta_tester') return 'Beta Tester'
-  if (banner.id === GIFT_BANNER_ID) return GIFT_BANNER_LABEL
+  const award = awardById(banner.id)
+  if (award) return award.label
   return DESIGNATION_BANNERS.find(b => b.id === banner.id)?.label ?? null
 }
 
-function ShelfHeading({ id, title, count }: { id: string; title: string; count: { owned: number; total: number } }) {
+function ShelfHeading({ id, title, count, hideCount }: { id: string; title: string; count: { owned: number; total: number }; hideCount?: boolean }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
       <h2 id={id} className="text-[17px] font-bold">{title}</h2>
-      <span className="text-[15px] tabular-nums">{count.owned} of {count.total}</span>
+      {!hideCount && <span className="text-[15px] tabular-nums">{count.owned} of {count.total}</span>}
     </div>
+  )
+}
+
+/**
+ * The mythical animals. Sealed, it is the one filled card on the page: their
+ * three shapes behind a padlock and how many real animals are left. Open, it
+ * is a shelf like the others. The first time it is seen open, the padlock
+ * shakes and springs and the three come out of the dark one by one.
+ */
+function MythicalShelf({ open, opening, collected, tiles }: { open: boolean; opening: boolean; collected: number; tiles: ReactNode[] }) {
+  const total = REAL_CHARACTERS.length
+  if (!open || opening) {
+    return (
+      <section
+        aria-labelledby="gem-mythical"
+        className={'relative overflow-hidden rounded-[22px] bg-foreground px-5 pb-5 pt-5 text-ground'}
+        data-testid="gem-mythical"
+      >
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="gem-mythical" className="text-[17px] font-bold">Mythical</h2>
+          <span className="text-[15px] tabular-nums">{collected} of {total} animals</span>
+        </div>
+        <div className="relative mt-4 flex items-center justify-center gap-3">
+          {MYTHICAL_CHARACTERS.map((item, i) => (
+            <span key={item.id} className={cn('myth-ghost', opening && 'myth-ghost-reveal')} style={{ animationDelay: `${700 + i * 180}ms` }}>
+              <AnimalIcon animal={item.animal} palette={getAnimalPalette(item.animal)} size={72} plate={false} />
+            </span>
+          ))}
+          <span className={cn('absolute inset-0 flex items-center justify-center', opening && 'myth-lock-break')} aria-hidden="true">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-ground bg-foreground">
+              <Lock className="h-6 w-6" strokeWidth={2.5} />
+            </span>
+          </span>
+        </div>
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-ground/25" role="img" aria-label={`${collected} of ${total} animals collected`}>
+          <span className="block h-full rounded-full bg-ground transition-[width] duration-500" style={{ width: `${(collected / total) * 100}%` }} />
+        </div>
+        <p className="mt-3 text-[15px]">
+          {opening ? 'Every animal collected. The mythical ones are out.' : `Collect all ${total} animals to open it. ${total - collected} to go.`}
+        </p>
+      </section>
+    )
+  }
+  return (
+    <section aria-labelledby="gem-mythical" className="flex flex-col gap-3" data-testid="gem-mythical">
+      <ShelfHeading id="gem-mythical" title="Mythical" count={{ owned: 0, total: 0 }} hideCount />
+      <div className="grid grid-cols-3 gap-2.5">{tiles}</div>
+    </section>
   )
 }
 
@@ -517,7 +598,7 @@ function ItemTile({ item, state, label, onOpen }: { item: ShopItem; state: ItemS
       <span className="flex h-5 items-center text-[13px] font-bold">
         {owned
           ? state === 'wearing' ? 'Wearing' : 'Yours'
-          : state === 'needs-character' || state === 'needs-pro'
+          : state === 'needs-character' || state === 'needs-pro' || state === 'needs-collection'
             ? <Lock className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
             : <Price gems={item.price} />}
       </span>
@@ -531,6 +612,7 @@ function tileWords(item: ShopItem, state: ItemState): string {
     case 'owned': return 'Yours'
     case 'needs-character': return `Needs the ${characterOf(item).name}`
     case 'needs-pro': return 'Pro'
+    case 'needs-collection': return 'Opens when every animal is collected'
     default: return `${item.price} gems`
   }
 }
@@ -612,7 +694,7 @@ function GemBurst() {
 
 /** One thing, big: what it is, and the one thing to do about it. */
 function ItemPopup({
-  item, state, balance, pinned, busy, justBought,
+  item, state, balance, pinned, busy, justBought, animalsLeft,
   onClose, onBuy, onWear, onPin, onSignIn, onUpgrade, onOpenCharacter,
 }: {
   item: ShopItem
@@ -621,6 +703,7 @@ function ItemPopup({
   pinned: boolean
   busy: boolean
   justBought: boolean
+  animalsLeft: number
   onClose: () => void
   onBuy: () => void
   onWear: () => void
@@ -643,6 +726,7 @@ function ItemPopup({
       case 'sign-in': return { label: 'Sign in to buy', onClick: onSignIn }
       case 'needs-character': return { label: `See the ${character.name}`, onClick: onOpenCharacter }
       case 'needs-pro': return { label: 'Upgrade to buy', onClick: onUpgrade }
+      case 'needs-collection': return { label: `${animalsLeft} ${animalsLeft === 1 ? 'animal' : 'animals'} to go`, disabled: true }
       case 'affordable': return { label: <>Buy for <Price gems={item.price} /></>, onClick: onBuy, testId: 'gem-buy' }
       case 'short': return pinned
         ? { label: 'Saving for this', disabled: true }
@@ -681,6 +765,9 @@ function ItemPopup({
             )}
             {state === 'needs-character' && (
               <p className="mt-2 text-[15px]">A skin is worn by its character. Get the {character.name} first.</p>
+            )}
+            {state === 'needs-collection' && (
+              <p className="mt-2 text-[15px]">The mythical animals open once you’ve collected all {REAL_CHARACTERS.length} real ones.</p>
             )}
           </div>
         )}
@@ -735,6 +822,45 @@ function Banners({
 
   return (
     <div className="flex flex-col gap-7">
+      <section aria-labelledby="gem-awards" className="flex flex-col gap-3" data-testid="gem-awards">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="gem-awards" className="text-[17px] font-bold">Awards</h2>
+          <span className="text-[15px] tabular-nums">{AWARDS.filter(a => ownedBanners.has(a.id)).length} of {AWARDS.length}</span>
+        </div>
+        <p className="text-[15px]">Gems can’t buy these. Each one is stamped for something you did.</p>
+        {AWARDS.map(award => {
+          const owned = ownedBanners.has(award.id)
+          const busy = busyId === `equip-banner:${award.id}`
+          return (
+            <div key={award.id} className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')} data-testid={`gem-award-${award.id}`}>
+              <div className={cn('flex min-h-[88px] items-center justify-center rounded-[14px] px-5 py-4', !owned && 'border border-dashed border-border')}>
+                <span className={cn('credible-stamp text-[22px]', !owned && 'opacity-30')}>{award.label}</span>
+              </div>
+              {owned ? (
+                <>
+                  {equipped?.id === award.id ? (
+                    <Button variant="edge" disabled className="w-full gap-2"><CheckMark className="h-4 w-4 text-foreground" />Wearing</Button>
+                  ) : (
+                    <Button variant="edge" onClick={() => onEquip({ id: award.id })} disabled={busy} className="w-full">
+                      {busy ? spin : 'Wear it'}
+                    </Button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => requestBannerUnlock({ banner: award.id, replay: true })}
+                    className={cn('h-10 self-center rounded-full px-3 text-[15px] font-semibold underline underline-offset-4', FOCUS)}
+                  >
+                    Stamp it again
+                  </button>
+                </>
+              ) : (
+                <p className="flex items-center gap-2 text-[15px]"><Lock className="h-4 w-4 shrink-0" aria-hidden="true" /> {award.how}</p>
+              )}
+            </div>
+          )
+        })}
+      </section>
+
       <section aria-labelledby="gem-designations" className="flex flex-col gap-3">
         <h2 id="gem-designations" className="text-[17px] font-bold">Designations</h2>
         <p className="text-[15px]">Free once you’ve passed every requirement.</p>
@@ -767,35 +893,6 @@ function Banners({
             </div>
           )
         })}
-      </section>
-
-      <section aria-labelledby="gem-gift" className="flex flex-col gap-3" data-testid="gem-gift-banner">
-        <h2 id="gem-gift" className="text-[17px] font-bold">{GIFT_BANNER_LABEL}</h2>
-        <div className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
-          <div className={cn('flex min-h-[88px] items-center justify-center rounded-[14px] px-5 py-4', !ownedBanners.has(GIFT_BANNER_ID) && 'border border-dashed border-border')}>
-            <span className={cn('credible-stamp text-[22px]', !ownedBanners.has(GIFT_BANNER_ID) && 'opacity-30')}>{GIFT_BANNER_LABEL}</span>
-          </div>
-          {ownedBanners.has(GIFT_BANNER_ID) ? (
-            <>
-              {equipped?.id === GIFT_BANNER_ID ? (
-                <Button variant="edge" disabled className="w-full gap-2"><CheckMark className="h-4 w-4 text-foreground" />Wearing</Button>
-              ) : (
-                <Button variant="edge" onClick={() => onEquip({ id: GIFT_BANNER_ID })} disabled={busyId === `equip-banner:${GIFT_BANNER_ID}`} className="w-full">
-                  {busyId === `equip-banner:${GIFT_BANNER_ID}` ? spin : 'Wear it'}
-                </Button>
-              )}
-              <button
-                type="button"
-                onClick={() => requestBannerUnlock({ banner: GIFT_BANNER_ID, replay: true })}
-                className={cn('h-10 self-center rounded-full px-3 text-[15px] font-semibold underline underline-offset-4', FOCUS)}
-              >
-                Stamp it again
-              </button>
-            </>
-          ) : (
-            <p className="flex items-center gap-2 text-[15px]"><Lock className="h-4 w-4" aria-hidden="true" /> Comes with a gift of Pro</p>
-          )}
-        </div>
       </section>
 
       <section aria-labelledby="gem-beta" className="flex flex-col gap-3">

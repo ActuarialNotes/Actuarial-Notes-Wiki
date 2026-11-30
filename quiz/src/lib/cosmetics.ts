@@ -30,6 +30,15 @@ export const DEFAULT_PALETTES: Record<AnimalType, AnimalPalette> = {
   owl:     { primary: '#7C5C2E', secondary: '#5C3E18', belly: '#C8A876' },
   wolf:    { primary: '#5B6E8A', secondary: '#8AABCC', belly: '#8AABCC' },
   octopus: { primary: '#7C3AED', secondary: '#6025C0', belly: '#9D5FF5' },
+  bear:    { primary: '#8B5A2B', secondary: '#5E3A1A', belly: '#D9B48A' },
+  penguin: { primary: '#2A2D36', secondary: '#F29A2E', belly: '#FAFAF7' },
+  rabbit:  { primary: '#E4E1DD', secondary: '#F4A9B8', belly: '#FAF8F6' },
+  cat:     { primary: '#E08A3C', secondary: '#F6B7A6', belly: '#FBE6CF' },
+  raccoon: { primary: '#8A8F98', secondary: '#3A3D44', belly: '#EDEEF0' },
+  panda:   { primary: '#F7F6F2', secondary: '#25262B', belly: '#FFFFFF' },
+  dragon:  { primary: '#1F9D6B', secondary: '#E0A526', belly: '#B8E8C9' },
+  unicorn: { primary: '#FBFAFF', secondary: '#C9A7F0', belly: '#F6EEFF' },
+  phoenix: { primary: '#E0452B', secondary: '#F59E0B', belly: '#FDE2B8' },
 }
 
 // All variants are based on real-world animal types, subspecies, or color morphs.

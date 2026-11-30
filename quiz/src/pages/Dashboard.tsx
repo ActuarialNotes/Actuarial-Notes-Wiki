@@ -62,6 +62,8 @@ import { planConceptsToday, planDoneConceptSlugs } from '@/lib/planCompletion'
 import { requestProCelebration } from '@/lib/proCelebration'
 import type { QuestContext } from '@/lib/quests'
 import { computeExamReadiness } from '@/lib/readiness'
+import { examName, isFullyDeveloped } from '@/lib/awards'
+import { grantAward } from '@/lib/awardGrant'
 import { localDayKey } from '@/lib/streak'
 import { addDays, daysBetween, todayISO, type StudyPlan } from '@/lib/studyPlan'
 import { vacationTester } from '@/lib/studyVacation'
@@ -277,6 +279,11 @@ export default function Dashboard() {
     [activeSyllabus, examRecords, now],
   )
   const syllabusPct = readiness && readiness.counts.total > 0 ? Math.round(readiness.overallPct) : 0
+  // Every concept on the syllabus at Level 3: the Fully Developed award (lib/awards.ts).
+  const fullyDeveloped = !!readiness && !masteryLoading && isFullyDeveloped(readiness.counts)
+  useEffect(() => {
+    if (user?.id && fullyDeveloped && activeKey) void grantAward(user.id, 'fully_developed', examName(activeKey))
+  }, [user?.id, fullyDeveloped, activeKey])
   const gain = Math.max(0, useReadinessDelta(
     user?.id ?? null,
     activeKey,

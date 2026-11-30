@@ -1,4 +1,4 @@
-export type BannerId = 'acas' | 'asa' | 'fcas' | 'fsa' | 'beta_tester' | 'fully_credible' | 'custom'
+export type BannerId = 'acas' | 'asa' | 'fcas' | 'fsa' | 'beta_tester' | 'fully_credible' | 'fully_developed' | 'ultimate_loss' | 'custom'
 
 /**
  * The banner a gifted Pro subscription comes with: Z = 1, full credibility.

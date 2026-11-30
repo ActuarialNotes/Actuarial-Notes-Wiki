@@ -3,10 +3,21 @@ import { Gem } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
 import { playSound } from '@/lib/soundEngine'
-import { serializeBanner, parseBanner, GIFT_BANNER_LABEL } from '@/lib/banners'
+import { serializeBanner, parseBanner } from '@/lib/banners'
+import {
+  DEVELOPMENT_PATTERN,
+  TRIANGLE_SIZE,
+  ageToUltimate,
+  awardById,
+  developedAt,
+  triangleCells,
+  wavesFilled,
+  type Award,
+} from '@/lib/awards'
 import {
   UNLOCK_BEATS,
   credibilityAt,
+  enqueueUnlock,
   formatZ,
   markUnlockSeen,
   onBannerUnlockRequest,
@@ -19,49 +30,62 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 /**
- * The unlock of the **Fully Credible** banner, the one a gifted Pro
- * subscription comes with. Mounted once at the app root; when it plays is
- * `lib/bannerUnlock.ts`.
+ * An award's unlock (lib/awards.ts), mounted once at the app root; when it
+ * plays is `lib/bannerUnlock.ts`. Awards earned together play one after the
+ * other.
  *
- * Three beats, on the desk the app's sounds are made of: Z, the credibility
- * weight, climbs from 0.00 to 1.00 along its bar; a rubber stamp comes down
- * on it (`press`) and the card gives under the blow; then the banner, the
- * reader's character and a handful of gems (`reward`). A tap during the climb
+ * Three beats, on the desk the app's sounds are made of. First the award's
+ * own scene: Z climbing to 1.00 (Fully Credible), a loss triangle filling to
+ * a rectangle a diagonal at a time (Fully Developed), or losses developing to
+ * ultimate along their curve (Ultimate Loss). Then a rubber stamp comes down
+ * on it (`press`) and the card gives under the blow. Then the reader's
+ * character, a handful of gems (`reward`) and Wear it. A tap during the scene
  * goes straight to the end, and reduced motion starts there.
  */
 export function BannerUnlockHost() {
-  const [request, setRequest] = useState<BannerUnlockRequest | null>(null)
-  useEffect(() => onBannerUnlockRequest(setRequest), [])
-  if (!request) return null
-  return <BannerUnlockOverlay request={request} onClose={() => setRequest(null)} />
+  const [line, setLine] = useState<BannerUnlockRequest[]>([])
+  useEffect(() => onBannerUnlockRequest(r => setLine(l => enqueueUnlock(l, r))), [])
+  const request = line[0]
+  const award = request ? awardById(request.banner) : undefined
+  if (!request || !award) return null
+  return (
+    <BannerUnlockOverlay
+      key={`${request.banner}:${line.length}`}
+      request={request}
+      award={award}
+      onClose={() => setLine(l => l.slice(1))}
+    />
+  )
 }
 
-type Beat = 'count' | 'stamp' | 'reveal'
+type Beat = 'scene' | 'stamp' | 'reveal'
 
 function prefersReducedMotion(): boolean {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
 }
 
-function BannerUnlockOverlay({ request, onClose }: { request: BannerUnlockRequest; onClose: () => void }) {
+function BannerUnlockOverlay({ request, award, onClose }: { request: BannerUnlockRequest; award: Award; onClose: () => void }) {
   const { user } = useAuth()
   const reduced = useMemo(prefersReducedMotion, [])
-  const [beat, setBeat] = useState<Beat>(reduced ? 'reveal' : 'count')
-  const [z, setZ] = useState(reduced ? 1 : 0)
+  const [beat, setBeat] = useState<Beat>(reduced ? 'reveal' : 'scene')
+  const [ms, setMs] = useState<number>(reduced ? UNLOCK_BEATS.count : 0)
   const [wearing, setWearing] = useState(() => parseBanner(user?.user_metadata?.banner_data as string | undefined)?.id === request.banner)
   const [busy, setBusy] = useState(false)
   const timers = useRef<number[]>([])
   const frame = useRef(0)
+  const replay = !!request.replay
 
   const avatarUrl = (user?.user_metadata?.avatar_url as string | undefined)?.startsWith('{')
     ? user!.user_metadata.avatar_url as string
     : JSON.stringify({ type: 'animal', value: 'fox' })
-  const until = proUntilLabel(request.proUntil)
+  const until = award.id === 'fully_credible' ? proUntilLabel(request.proUntil) : null
+  const t = Math.min(1, ms / UNLOCK_BEATS.count)
 
   const finish = useCallback(() => {
-    timers.current.forEach(t => window.clearTimeout(t))
+    timers.current.forEach(id => window.clearTimeout(id))
     timers.current = []
     cancelAnimationFrame(frame.current)
-    setZ(1)
+    setMs(UNLOCK_BEATS.count)
     setBeat('reveal')
   }, [])
 
@@ -75,10 +99,9 @@ function BannerUnlockOverlay({ request, onClose }: { request: BannerUnlockReques
     let quarter = 0
     const step = (now: number) => {
       const elapsed = now - start
-      const next = credibilityAt(elapsed)
-      setZ(next)
+      setMs(elapsed)
       // A pencil tick at each quarter of the way.
-      if (next >= (quarter + 1) * 0.25 && quarter < 3) { quarter++; playSound('tick') }
+      if (elapsed >= (quarter + 1) * UNLOCK_BEATS.count / 4 && quarter < 3) { quarter++; playSound('tick') }
       if (elapsed < UNLOCK_BEATS.count) frame.current = requestAnimationFrame(step)
     }
     frame.current = requestAnimationFrame(step)
@@ -87,7 +110,7 @@ function BannerUnlockOverlay({ request, onClose }: { request: BannerUnlockReques
       window.setTimeout(() => { setBeat('reveal'); playSound('reward') }, UNLOCK_BEATS.reveal),
     ]
     return () => {
-      timers.current.forEach(t => window.clearTimeout(t))
+      timers.current.forEach(id => window.clearTimeout(id))
       cancelAnimationFrame(frame.current)
     }
   }, [reduced])
@@ -115,15 +138,16 @@ function BannerUnlockOverlay({ request, onClose }: { request: BannerUnlockReques
     }
   }
 
-  const stamped = beat !== 'count'
+  const stamped = beat !== 'scene'
   const revealed = beat === 'reveal'
+  const exam = replay ? null : request.exam ?? null
 
   return (
     <div
       className="streak-celebrate-overlay fixed inset-0 z-[90] flex items-center justify-center bg-ground/80 p-4"
       role="dialog"
       aria-modal="true"
-      aria-label={`${GIFT_BANNER_LABEL} unlocked`}
+      aria-label={`${award.label} unlocked`}
       onClick={() => { if (!revealed) finish() }}
       data-testid="banner-unlock"
     >
@@ -134,29 +158,22 @@ function BannerUnlockOverlay({ request, onClose }: { request: BannerUnlockReques
         )}
         onClick={e => e.stopPropagation()}
       >
-        <p className="text-[13px] font-bold uppercase tracking-[0.2em]">{request.replay ? GIFT_BANNER_LABEL : 'A gift'}</p>
+        <p className="text-[13px] font-bold uppercase tracking-[0.2em]">{replay ? award.label : award.kicker(exam)}</p>
 
-        {/* The weight climbing to 1, and the stamp that comes down on it. */}
-        <div className="relative mt-4 h-[132px]">
-          <div className={cn('transition-opacity duration-300', revealed && 'opacity-20')}>
-            <p className="text-[56px] font-bold leading-none tracking-[-0.03em] tabular-nums" aria-live="off">
-              <span className="font-semibold italic">Z</span> = {formatZ(z)}
-            </p>
-            <div className="relative mx-auto mt-5 h-2 w-full max-w-[260px] rounded-full bg-border">
-              <span className="absolute inset-y-0 left-0 rounded-full bg-foreground" style={{ width: `${z * 100}%` }} />
-              <span className="absolute -top-1.5 right-0 h-5 w-[2px] bg-foreground" aria-hidden="true" />
-            </div>
-            <div className="mx-auto mt-1.5 flex max-w-[260px] justify-between text-[13px] font-semibold tabular-nums" aria-hidden="true">
-              <span>0</span><span>1</span>
-            </div>
+        {/* The award's scene, and the stamp that comes down on it. */}
+        <div className="relative mt-4 h-[140px]">
+          <div className={cn('transition-opacity duration-300', revealed && 'opacity-20')} aria-hidden="true">
+            {award.scene === 'credibility' && <CredibilityScene ms={ms} />}
+            {award.scene === 'triangle' && <TriangleScene t={t} />}
+            {award.scene === 'development' && <DevelopmentScene t={t} />}
           </div>
 
           {stamped && (
-            <div className="absolute inset-0 flex items-center justify-center" aria-hidden={revealed ? undefined : true}>
-              <span className={cn('credible-stamp text-[26px]', !reduced && beat === 'stamp' && 'credible-slam')}>
-                {GIFT_BANNER_LABEL}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className={cn('credible-stamp whitespace-nowrap text-[22px]', !reduced && beat === 'stamp' && 'credible-slam')}>
+                {award.label}
               </span>
-              {!reduced && <InkSpatter />}
+              {!reduced && beat === 'stamp' && <InkSpatter />}
             </div>
           )}
         </div>
@@ -167,13 +184,9 @@ function BannerUnlockOverlay({ request, onClose }: { request: BannerUnlockReques
               <AvatarDisplay avatarUrl={avatarUrl} initials="" size={88} />
               {!reduced && <GemShower />}
             </div>
-            <h2 className="mt-4 text-[22px] font-bold leading-tight">You’re fully credible</h2>
-            <p className="mt-2 text-[15px] leading-snug">
-              {request.replay
-                ? 'Given with a gift of Pro. Z = 1, so no complement of credibility is needed.'
-                : 'Someone gave you Pro, and it comes with this banner. Z = 1, so no complement of credibility is needed.'}
-            </p>
-            {until && !request.replay && <p className="mt-2 text-[15px] font-semibold">Pro is yours until {until}.</p>}
+            <h2 className="mt-4 text-[22px] font-bold leading-tight">{award.title(exam)}</h2>
+            <p className="mt-2 text-[15px] leading-snug">{award.body(exam, replay)}</p>
+            {until && !replay && <p className="mt-2 text-[15px] font-semibold">Pro is yours until {until}.</p>}
 
             <Button
               size="main"
@@ -192,6 +205,104 @@ function BannerUnlockOverlay({ request, onClose }: { request: BannerUnlockReques
           </div>
         )}
       </div>
+    </div>
+  )
+}
+
+/** Z, the credibility weight, climbing to 1 along its bar. */
+function CredibilityScene({ ms }: { ms: number }) {
+  const z = credibilityAt(ms)
+  return (
+    <>
+      <p className="text-[56px] font-bold leading-none tracking-[-0.03em] tabular-nums">
+        <span className="font-semibold italic">Z</span> = {formatZ(z)}
+      </p>
+      <Track ratio={z} />
+      <TrackEnds left="0" right="1" />
+    </>
+  )
+}
+
+/**
+ * A loss triangle: accident years down, ages across. The known triangle is
+ * filled when the scene opens; the rest fills a calendar-year diagonal at a
+ * time until it is a rectangle.
+ */
+function TriangleScene({ t }: { t: number }) {
+  const cells = useMemo(() => triangleCells(), [])
+  const waves = wavesFilled(t)
+  const size = 17
+  const gap = 4
+  return (
+    <div className="flex flex-col items-center">
+      <div
+        className="grid"
+        style={{ gridTemplateColumns: `repeat(${TRIANGLE_SIZE}, ${size}px)`, gap }}
+      >
+        {cells.map(c => {
+          const filled = c.known || c.wave < waves
+          return (
+            <span
+              key={`${c.row}-${c.col}`}
+              className={cn(
+                'block rounded-[4px]',
+                filled ? 'bg-foreground' : 'border-[1.5px] border-dashed border-border',
+                !c.known && filled && 'credible-pop',
+              )}
+              style={{ width: size, height: size }}
+            />
+          )
+        })}
+      </div>
+      <div className="mt-2 flex justify-between text-[13px] font-semibold tabular-nums" style={{ width: TRIANGLE_SIZE * size + (TRIANGLE_SIZE - 1) * gap }}>
+        <span>12</span><span>months</span><span>72</span>
+      </div>
+    </div>
+  )
+}
+
+/** Losses developing along their curve to the ultimate line, and the age-to-ultimate factor falling to 1. */
+function DevelopmentScene({ t }: { t: number }) {
+  const W = 250
+  const H = 70
+  const share = developedAt(t)
+  const n = DEVELOPMENT_PATTERN.length - 1
+  const lo = DEVELOPMENT_PATTERN[0]
+  const x = (i: number) => (i / n) * W
+  const y = (v: number) => H - ((v - lo) / (1 - lo)) * (H - 6) - 3
+  // The curve drawn as far as `t`, finely sampled so it bends.
+  const steps = Math.max(1, Math.round(t * 60))
+  const points = Array.from({ length: steps + 1 }, (_, k) => {
+    const s = (k / 60)
+    return `${x(s * n).toFixed(1)},${y(developedAt(s)).toFixed(1)}`
+  })
+  const head = { x: x(t * n), y: y(share) }
+  return (
+    <div className="flex flex-col items-center">
+      <p className="text-[40px] font-bold leading-none tracking-[-0.03em] tabular-nums">×{ageToUltimate(share)}</p>
+      <svg width={W + 8} height={H + 8} viewBox={`-4 -4 ${W + 8} ${H + 8}`} className="mt-3 overflow-visible">
+        <line x1={0} x2={W} y1={y(1)} y2={y(1)} stroke="currentColor" strokeWidth={1.5} strokeDasharray={t >= 1 ? undefined : '4 4'} />
+        <text x={W} y={y(1) - 6} textAnchor="end" fontSize={13} fontWeight={600} fill="currentColor">Ultimate</text>
+        <polyline points={points.join(' ')} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={head.x} cy={head.y} r={5} fill="currentColor" />
+      </svg>
+    </div>
+  )
+}
+
+function Track({ ratio }: { ratio: number }) {
+  return (
+    <div className="relative mx-auto mt-5 h-2 w-full max-w-[260px] rounded-full bg-border">
+      <span className="absolute inset-y-0 left-0 rounded-full bg-foreground" style={{ width: `${ratio * 100}%` }} />
+      <span className="absolute -top-1.5 right-0 h-5 w-[2px] bg-foreground" />
+    </div>
+  )
+}
+
+function TrackEnds({ left, right }: { left: string; right: string }) {
+  return (
+    <div className="mx-auto mt-1.5 flex max-w-[260px] justify-between text-[13px] font-semibold tabular-nums">
+      <span>{left}</span><span>{right}</span>
     </div>
   )
 }

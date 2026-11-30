@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { UNLOCK_BEATS, credibilityAt, formatZ, proUntilLabel, requestBannerUnlock, onBannerUnlockRequest } from './bannerUnlock'
+import { UNLOCK_BEATS, credibilityAt, enqueueUnlock, formatZ, proUntilLabel, requestBannerUnlock, onBannerUnlockRequest } from './bannerUnlock'
 
 describe('the count', () => {
   it('runs from 0 to exactly 1, never backwards', () => {
@@ -39,5 +39,14 @@ describe('requests', () => {
     const off = onBannerUnlockRequest(r => got.push(r.banner))
     expect(got).toEqual(['fully_credible'])
     off()
+  })
+})
+
+describe('the line', () => {
+  it('plays each award once, in the order earned', () => {
+    let line = enqueueUnlock([], { banner: 'fully_developed', exam: 'Exam P' })
+    line = enqueueUnlock(line, { banner: 'ultimate_loss', exam: 'Exam P' })
+    line = enqueueUnlock(line, { banner: 'fully_developed', exam: 'Exam P' })
+    expect(line.map(r => r.banner)).toEqual(['fully_developed', 'ultimate_loss'])
   })
 })

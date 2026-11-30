@@ -1294,6 +1294,17 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
   bar, brings the stamp down on it (`press`, the card giving under it) and then shows the
   character and Wear it (`reward`). It replaces the Pro welcome for a gift, plays once per
   account on a device, and can be played again from the Gem Shop.
+- **Awards** (`lib/awards.ts`): banners gems can't buy, each with its own scene before the same
+  stamp. **Fully Credible** (a gift of Pro: Z climbs to 1.00), **Fully Developed** (every concept
+  on a syllabus at Level 3, granted by Today: a loss triangle fills to a rectangle a diagonal at a
+  time) and **Ultimate Loss** (an exam marked as passed, granted by `components/AwardWatcher.tsx`:
+  losses develop along their curve to the ultimate line, the age-to-ultimate factor falling to
+  1.000). `lib/awardGrant.ts` writes the row and asks for the unlock; awards earned together play
+  one after the other. The Banners tab lists them first, under **Awards**.
+- **The mythical shelf**: Dragon, Unicorn and Phoenix are sold once every real animal is collected
+  (`mythicalOpen` in `lib/gemShop.ts`). Until then they are the one filled card on the page, three
+  shapes behind a padlock with the count of animals left; the first time it is seen open the lock
+  shakes and springs off and each shape lights up (`.myth-lock-break`, `.myth-ghost-reveal`).
 
 ### 13.10 Practice's pieces
 

@@ -8,9 +8,16 @@ export type AvatarData =
   | { type: 'custom'; value: string }
   | { type: 'image'; value: string }
 
-export type AnimalType = 'fox' | 'koala' | 'frog' | 'owl' | 'wolf' | 'octopus'
+export type AnimalType =
+  | 'fox' | 'koala' | 'frog' | 'owl' | 'wolf' | 'octopus'
+  | 'bear' | 'penguin' | 'rabbit' | 'cat' | 'raccoon' | 'panda'
+  | 'dragon' | 'unicorn' | 'phoenix'
 
-export const ANIMAL_TYPES: AnimalType[] = ['fox', 'koala', 'frog', 'owl', 'wolf', 'octopus']
+export const ANIMAL_TYPES: AnimalType[] = [
+  'fox', 'koala', 'frog', 'owl', 'wolf', 'octopus',
+  'bear', 'penguin', 'rabbit', 'cat', 'raccoon', 'panda',
+  'dragon', 'unicorn', 'phoenix',
+]
 
 export function parseAvatarUrl(url: string): AvatarData {
   if (!url) return { type: 'color', value: '#475569' }
@@ -49,4 +56,13 @@ export const ANIMAL_LABELS: Record<AnimalType, string> = {
   owl: 'Owl',
   wolf: 'Wolf',
   octopus: 'Octopus',
+  bear: 'Bear',
+  penguin: 'Penguin',
+  rabbit: 'Rabbit',
+  cat: 'Cat',
+  raccoon: 'Raccoon',
+  panda: 'Panda',
+  dragon: 'Dragon',
+  unicorn: 'Unicorn',
+  phoenix: 'Phoenix',
 }

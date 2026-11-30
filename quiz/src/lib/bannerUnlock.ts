@@ -1,15 +1,18 @@
-// The unlock of a banner given rather than earned (the Fully Credible banner
-// a gifted Pro subscription comes with): when it plays and what it counts.
+// The unlock of an award (lib/awards.ts): when it plays and what it counts.
 // The drawing is components/BannerUnlock.tsx, mounted once at the app root.
 //
-// It plays once per account on a device: from the Upgrade page the moment a
-// gifted key is redeemed, or, for a banner given before this existed or on
-// another device, the first time the Gem Shop sees it owned.
+// It plays once per account on a device: the moment the award is earned (a
+// gifted key redeemed on the Upgrade page, a syllabus fully developed on
+// Today, an exam marked as passed), or, for one earned before this existed or
+// on another device, the first time the Gem Shop sees it owned. Requests made
+// while one is playing wait their turn.
 
-import { GIFT_BANNER_ID } from './banners'
+import type { AwardId } from './awards'
 
 export interface BannerUnlockRequest {
-  banner: typeof GIFT_BANNER_ID
+  banner: AwardId
+  /** The exam that earned it ("Exam P"), when it was one. */
+  exam?: string | null
   /** When the gifted Pro runs to, if known: said under the banner. */
   proUntil?: string | null
   /** Played again from the Gem Shop: nothing is new, so nothing says so. */
@@ -18,22 +21,25 @@ export interface BannerUnlockRequest {
 
 type Listener = (request: BannerUnlockRequest) => void
 let listener: Listener | null = null
-let queued: BannerUnlockRequest | null = null
+let queued: BannerUnlockRequest[] = []
 
 /** Ask the host to play the unlock; held until the host listens. */
 export function requestBannerUnlock(request: BannerUnlockRequest): void {
   if (listener) listener(request)
-  else queued = request
+  else queued.push(request)
 }
 
 export function onBannerUnlockRequest(fn: Listener): () => void {
   listener = fn
-  if (queued) {
-    const request = queued
-    queued = null
-    fn(request)
-  }
+  const held = queued
+  queued = []
+  held.forEach(fn)
   return () => { if (listener === fn) listener = null }
+}
+
+/** Add a request to the line, unless the same award is already in it. */
+export function enqueueUnlock(line: readonly BannerUnlockRequest[], request: BannerUnlockRequest): BannerUnlockRequest[] {
+  return line.some(r => r.banner === request.banner) ? [...line] : [...line, request]
 }
 
 export function unlockSeenKey(userId: string, banner: string): string {

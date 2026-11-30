@@ -397,6 +397,10 @@ The plan is automatically rebuilt when:
 - You change your study vacation days.
 - You tap **Refresh plan** on Your plan to force a fresh rebuild.
 
+Whether a stored plan (the server's or the local one) stands in for a fresh one is one pure
+check, `cachedPlanFits` in `lib/studyPlan.ts`: the current plan version, built today, from the
+same ready date, strategy and study vacation, for the same exam date.
+
 A change made on this device is applied to the local exam rows at once, before
 its write reaches Supabase (`ExamProgressContext`'s `writeColumn`), so the study
 plan modal's Save — config and exam date together — rebuilds the plan once. Each
@@ -410,6 +414,37 @@ two versions.
 ## Plan Version
 
 The plan carries an internal version number. When the generation logic changes in a way that would produce materially different results, the version is bumped and all cached plans (local and server) are invalidated, forcing a clean rebuild on next load. You won't see stale plans after algorithm improvements.
+
+## Testing
+
+Two test files hold the generator, and both run in CI with `npm test`:
+
+- `lib/studyPlan.test.ts` — worked examples: one behaviour at a time (an aliased concept, the
+  pipeline's days, a converging review pile-up, the vacation rules, local days).
+- `lib/studyPlanInvariants.test.ts` — what every plan must satisfy, at a pinned clock:
+  - **Invariants** (`planViolations`, written from this document and the mastery ladder, not
+    from the scheduler's code): each unmastered concept is booked exactly the stages its level
+    needs (New: introduce, → Level 2, → Level 3; Level 1: two; Level 2: one), one level a day,
+    with the ladder's gaps; each review lands while the level it builds on still holds to the
+    end of that day, unless the whole window is a vacation or the plan says **Behind**; nothing
+    is booked in the past, on a vacation day or twice on one day; at most five introductions a
+    day; a Level 3 refresher only for a concept that decays before the ready date, and before
+    it does; today's list is today's bookings; a plan booked on or after its ready date says
+    Behind; and the same input always gives the same plan. Checked over 400 seeded random
+    syllabi (weighted topics, aliases, concepts on two topics), mastery snapshots, runways,
+    ready dates (none, passed, up to 240 days), exam dates and vacations; over daylight-saving
+    changes in three time zones; and over every exam page in the vault.
+  - **A simulated learner**: the plan regenerated each morning with the clock moved a day, the
+    learner answering today's concepts through `applyAnswer`. A learner who does every day's
+    plan is at Level 3 on every concept on the morning of the ready date (synthetic runways from
+    1 concept in 5 days to 150 in 90, Exams P, FM, 5 and MAS-I from their own pages, with
+    weekdays off and a week's vacation, part learned, and late at night west of Greenwich), and
+    no session the plan books is one the ladder refuses. Learners who miss answers, skip days
+    or take a fortnight off get a valid plan every day.
+  - **The cache rule**, `cachedPlanFits`.
+
+A change to the scheduler that breaks a promise above fails one of them; a change to the
+promise itself means changing `planViolations` and this document together.
 
 ## Relationship to Mastery
 

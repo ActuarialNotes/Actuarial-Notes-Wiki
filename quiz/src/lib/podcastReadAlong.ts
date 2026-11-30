@@ -2,18 +2,22 @@
 // words of the clip playing, drawn the way the Listen view draws a page, with
 // the word being spoken marked.
 //
-// The clips carry no word timings yet, so each word's time is *estimated* from
-// the clip's length and the way the recorder speaks a script
-// (scripts/podcast_tts_kokoro.py): one call per line, a line longer than
-// `MAX_CHARS` cut into pieces with a short pause between, and a longer pause
-// after every line. The time left once the pauses are taken out is shared
-// among the lines, and within a line among its words, by their length in
-// characters. A line starts where the recorder starts it; a word within a long
-// line can drift by a second or so. Pure and tested.
+// A clip recorded with timings (`PodcastClip.timed`) has a file beside it
+// saying when every line and word of its script starts, read off the voice
+// model as it spoke (scripts/podcast_tts_kokoro.py), and each word is marked
+// at exactly that time.
+//
+// A clip without them — recorded before the recorder wrote them, or by a
+// voice that gives none — has each word's time *estimated* from the clip's
+// length and the way the recorder speaks a script: one call per line, a line
+// longer than `MAX_CHARS` cut into pieces with a short pause between, and a
+// longer pause after every line. The time left once the pauses are taken out
+// is shared among the lines, and within a line among its words, by their
+// length in characters. Pure and tested.
 
 import { buildListenContent, toSegments, type InlineToken, type ListenBlock } from './listenTokens'
 import { briefPieces, refresherPieces, type ScriptPiece } from './podcastScripts'
-import { PODCAST_BRIDGES, type PodcastBridge } from './podcast'
+import { PODCAST_BRIDGES, type ClipTimings, type PodcastBridge } from './podcast'
 import type { EpisodeEntry } from './podcastPlayback'
 
 /** The recorder's pauses and piece size: scripts/podcast_tts_kokoro.py. */
@@ -61,8 +65,12 @@ export function recorderPieces(line: string): number {
   return count + (cur ? 1 : 0)
 }
 
-/** The pieces as one set of blocks and tokens, each word given its estimated time in a clip `seconds` long. */
-export function readAlong(pieces: ScriptPiece[], seconds: number): ReadAlong {
+/**
+ * The pieces as one set of blocks and tokens, each word given its time in a
+ * clip `seconds` long: off `timings` when they are the script's (a line for
+ * every line, a time for every word), else estimated.
+ */
+export function readAlong(pieces: ScriptPiece[], seconds: number, timings?: ClipTimings | null): ReadAlong {
   const blocks: ReadAlongBlock[] = []
   const tokens: InlineToken[] = []
   const lines: Array<{ text: string; ranges: Array<{ index: number; start: number }> }> = []
@@ -81,6 +89,11 @@ export function readAlong(pieces: ScriptPiece[], seconds: number): ReadAlong {
     for (const seg of toSegments(content.blocks)) {
       lines.push({ text: seg.text, ranges: seg.ranges.map(r => ({ index: r.index + offset, start: r.start })) })
     }
+  }
+
+  if (timings && timings.lines.length === lines.length) {
+    const exact = timedMarks(lines, timings)
+    if (exact) return { blocks, tokens, marks: exact }
   }
 
   const chars = lines.reduce((n, l) => n + l.text.length, 0)
@@ -108,6 +121,31 @@ export function readAlong(pieces: ScriptPiece[], seconds: number): ReadAlong {
     at += duration + pauseAfter
   }
   return { blocks, tokens, marks }
+}
+
+/**
+ * Marks read off a clip's timings: a token is marked when the word its text
+ * starts in starts. Null when the timings don't fit the lines — a word count
+ * that differs means they were made from another script.
+ */
+function timedMarks(
+  lines: Array<{ text: string; ranges: Array<{ index: number; start: number }> }>,
+  timings: ClipTimings,
+): ReadAlong['marks'] | null {
+  const marks: ReadAlong['marks'] = []
+  for (let i = 0; i < lines.length; i++) {
+    const [lineStart, words] = timings.lines[i]
+    const starts = [...lines[i].text.matchAll(/\S+/g)].map(m => m.index)
+    if (starts.length !== words.length) return null
+    let w = 0
+    for (const r of lines[i].ranges) {
+      while (w + 1 < starts.length && starts[w + 1] <= r.start) w++
+      marks.push([r.index, round(words.length ? words[w] : lineStart)])
+    }
+  }
+  // Reading order, times never going back: a binary search reads them.
+  for (let i = 1; i < marks.length; i++) if (marks[i][1] < marks[i - 1][1]) marks[i][1] = marks[i - 1][1]
+  return marks
 }
 
 function round(t: number): number {

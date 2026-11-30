@@ -349,8 +349,10 @@ before touching that area**:
   `stores/podcastStore.ts`; the player is a pill in the resume dock
   (`components/podcast/PodcastPlayer.tsx`, lazy) that opens a popup — closing it minimises, only
   *End episode* stops — and **Read along** (`components/podcast/ReadAlong.tsx`) shows the clip's
-  words with the spoken one marked, its timing estimated from the clip's length
-  (`lib/podcastReadAlong.ts`). Read before touching anything named
+  words with the spoken one marked, at the times the recorder wrote beside each clip (Kokoro's
+  own phoneme durations, matched to the script's words — `podcast_tts_kokoro.py`; an estimate
+  for a clip without them, `lib/podcastReadAlong.ts`); a formula box is read by a second voice
+  (`FORMULA_VOICE` in `podcast-segments.mjs`). Read before touching anything named
   `podcast*`.
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
@@ -369,7 +371,9 @@ before touching that area**:
   `components/OverlaySound.tsx` over `lib/overlaySound.ts`, hears every popup, sheet, menu and
   the reader arrive and leave — `open` / `close` / `dismiss`, `lift` / `lay` — so no surface wires
   its own; a disclosure's `aria-expanded` folds and unfolds; a page move is `navigate`, `back` or
-  `slide` by its shape), what stays silent by design, how to wire a new interaction, and Quiz
+  `slide` by its shape), **waiting** (one more observer, `components/LoadingSound.tsx` over
+  `lib/loadingSound.ts`: a wait long enough to show the loading mark is a drawer pulled out,
+  `loading`, and pushed home when it ends, `loaded`; nothing in between), what stays silent by design, how to wire a new interaction, and Quiz
   Battle's own cues and music (unchanged by the desk). Read before adding or changing a
   sound.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
@@ -1735,7 +1739,7 @@ Other important `lib/` modules:
   quests. `questStore.ts` persists the state to the `user_quests` table (signed-in)
   or localStorage (guests); `ensureDailyQuests` seeds the board from Dashboard
   context, `recordQuestProgress` advances it from `quizStore` on quiz completion, and
-  `claimQuestRewards` pays collected quests (gems via the `award_gems` RPC, XP via
+  `claimQuestRewards` pays collected quests (gems via the `claim_quest_gems` RPC, XP via
   `recordXp`) — rewards are claimed by the user, never auto-paid. Surfaced via
   `hooks/useQuests.ts`, the profile's Today card (`pages/You.tsx`: a row per quest with its
   progress, Collect on a finished one, and `QuestSheet` for what it counts and pays) and
@@ -1743,6 +1747,16 @@ Other important `lib/` modules:
   bonus — `lib/planBonus.ts`, shared with `hooks/useDailyPlanBonus.ts` — and the quiz's gems,
   collected with one button).
   Gated by `QUESTS_ENABLED`.
+- `gemEconomy.ts` — **the gem economy** (`docs/gem-economy.md`): a quiz pays 10 gems a point of
+  credit (`sessionGems`, credit × points, a question at most 10 points, a quiz at most 1,000),
+  the core quest is one today's session can clear (`coreTargetCap`), a goal is counted in the
+  reader's own days of study (`gemPace`, `daysAway`, `hooks/useGemPace.ts`), and a streak freeze
+  is the one thing bought again. **The database pays and charges**
+  (`supabase/migrations/20261130_gem_economy.sql`): prices in `gem_prices` (`purchase_item`),
+  every payment a once-only row of `gem_awards` (`award_session_gems`, `claim_quest_gems`,
+  `claim_plan_bonus`), `buy_streak_freeze`, and `award_gems` taken from the browser. The shop's
+  prices and the quests' rewards are kept in both places; `gemEconomy.test.ts` holds them
+  together and `supabase/tests/gem_economy.sql` tests the SQL. Change a price in both.
 - `leagues.ts` / `leagueStore.ts` — weekly XP leagues (roadmap P4.1), the opt-in social
   layer. Leagues are **per-exam** (keyed by the exam_progress key: `P`/`FM`/`MAS-I`).
   `leagues.ts` is the pure, tested core: the Bronze→Diamond tier ladder, the
@@ -1993,7 +2007,7 @@ Other important `lib/` modules:
   modules are tested.
 - `featureFlags.ts` — build-time feature flags (`COWORK_ENABLED`, `TUTOR_ENABLED` and `TUTOR_OPEN_TO_ALL` (the Tutor; the e2e build's `VITE_TUTOR_PREVIEW=on` opens it only to a page that sets `actuarial_tutor_preview`), `RESEARCH_AI_ENABLED`, `RESEARCH_TAB_ENABLED`,
   `STREAK_ENABLED`, `XP_ENABLED`, `QUESTS_ENABLED`,
-  `LEAGUES_ENABLED`, `DAILY_PLAN_EMAIL_ENABLED`, `PODCAST_ENABLED`, `FACT_CHECK_UI_ENABLED`, `TOUR_ENABLED`, `GAMES_ENABLED` — off: the Quiz tab's Games row is hidden while Quiz Battle and Concept Craft are in development, their pages still open by address; the e2e build sets `VITE_GAMES_PREVIEW=on`). `TOUR_ENABLED` is
+  `LEAGUES_ENABLED` and `LEAGUES_OPEN` (off: the League row and screen say *Coming soon*, with classes; `docs/community-strategy.md`; the e2e build sets `VITE_LEAGUES_PREVIEW=on`), `DAILY_PLAN_EMAIL_ENABLED`, `PODCAST_ENABLED`, `FACT_CHECK_UI_ENABLED`, `TOUR_ENABLED`, `GAMES_ENABLED` — off: the Quiz tab's Games row is hidden while Quiz Battle and Concept Craft are in development, their pages still open by address; the e2e build sets `VITE_GAMES_PREVIEW=on`). `TOUR_ENABLED` is
   **off**: the guided onboarding tour (`components/OnboardingTour.tsx` +
   `hooks/useOnboardingTour.ts`) is parked pending a simpler rebuild, so `App.tsx` doesn't
   mount it and Help, on You, hides the "Take the tour" row. The component, store and

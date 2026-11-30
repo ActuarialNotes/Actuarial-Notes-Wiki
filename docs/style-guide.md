@@ -1069,6 +1069,7 @@ them; the session (the quiz's question screen and its results, §13.6) is the se
 | Line | `border-border` | The one neutral: hairlines, empty tracks, the outline of anything not selected |
 | Card | `OutlineCard` / `OUTLINE_CARD` | A 1px outline in the line colour, 22px corners. Rows inside are parted by hairlines (`OUTLINE_ROW_RULE`) |
 | Tile | `OutlineTile` / `OUTLINE_TILE` | The same at 18px corners. One that is a link or button adds `OUTLINE_TILE_PRESSABLE` |
+| Locked Pro feature | `PRO_LOCKED_EDGE` | A Pro feature drawn for a reader without Pro (Pace my plan, the Analytics tile and panel, Use spreadsheet, the estimated grade's row, a Pro cosmetic's Upgrade to buy) dashes its outline, beside the lock and the Pro tag. A row in a menu or a filled button has no outline to dash and keeps the Pro tag alone |
 
 All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo` and nowhere
 else on a redesigned screen.
@@ -1278,6 +1279,38 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
 - **The league's table**: a row is rank, name and XP; the reader's row is filled in the text
   colour with 14px corners; the Promoted and Relegated lines are a 13px bold label with an arrow
   and a hairline running to the edge.
+- **The Gem Shop** (`pages/GemShop.tsx` over `lib/gemShop.ts`, `/store/gems`) is drawn from the
+  same pieces: the top row with the balance as an outlined pill, then a **stage** (the reader's
+  character, bobbing, in what they wear, its banner as an outlined label and the collection as a
+  `Meter`), **Saving for** (the cheapest thing out of reach, or the one pinned, counted in right
+  answers: a gem a right answer), the shelf as outlined tiles three to a row, and **Earn gems**
+  as a `RowGroup`. A thing not yet owned is its **silhouette** in a dashed ring (`AnimalIcon`'s
+  `plate={false}` under `.gem-ghost`); a tile opens a popup whose main button is the one thing to
+  do (Buy, Wear it, Save for this…), and a purchase fills the silhouette with its colours and
+  throws gems up from it (`.gem-reveal`, `.gem-fly`; still under reduced motion). The
+  characters' own colours are the only hues on the screen.
+- **A gift banner's unlock** (`components/BannerUnlock.tsx` over `lib/bannerUnlock.ts`): the
+  **Fully Credible** banner, which a gifted Pro subscription comes with, is drawn as a rubber
+  stamp (`.credible-stamp`: a double rule, a slant). Its unlock counts Z from 0.00 to 1.00 along a
+  bar, brings the stamp down on it (`press`, the card giving under it) and then shows the
+  character and Wear it (`reward`). It replaces the Pro welcome for a gift, plays once per
+  account on a device, and can be played again from the Gem Shop.
+- **Awards** (`lib/awards.ts`): banners gems can't buy, each with its own scene before the same
+  stamp. **Fully Credible** (a gift of Pro: Z climbs to 1.00), **Fully Developed** (every concept
+  on a syllabus at Level 3, granted by Today: a loss triangle fills to a rectangle a diagonal at a
+  time) and **Ultimate Loss** (an exam marked as passed, granted by `components/AwardWatcher.tsx`:
+  losses develop along their curve to the ultimate line, the age-to-ultimate factor falling to
+  1.000). `lib/awardGrant.ts` writes the row and asks for the unlock; awards earned together play
+  one after the other. The Banners tab lists them first, under **Awards**.
+- **The mythical shelf**: Dragon, Unicorn and Phoenix are sold once every real animal is collected
+  (`mythicalOpen` in `lib/gemShop.ts`). Until then they are the one filled card on the page, three
+  shapes behind a padlock with the count of animals left; the first time it is seen open the lock
+  shakes and springs off and each shape lights up (`.myth-lock-break`, `.myth-ghost-reveal`).
+- **Items** (`lib/accessories.ts`, drawn by `components/AccessoryArt.tsx`): hats, glasses and
+  necklaces, one of each worn at a time by whichever character the reader wears, kept in the
+  avatar (`avatar_url`'s `hat`, `glasses`, `necklace`). The Items tab draws each on the reader's
+  own character, as its silhouette until it is owned; a hat makes room for itself by drawing the
+  head a little smaller. Changing character, in the shop or the profile's picker, keeps them on.
 
 ### 13.10 Practice's pieces
 

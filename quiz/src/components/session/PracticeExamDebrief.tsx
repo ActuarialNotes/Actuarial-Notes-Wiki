@@ -10,6 +10,7 @@ import {
 import { timeTaken } from '@/lib/sessionResults'
 import { cn } from '@/lib/utils'
 import { upgradePath } from '@/lib/upgradeBenefits'
+import { OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
 
 type Responses = Record<string, { chosen: string | null; timeSpent?: number } | undefined>
 
@@ -75,8 +76,8 @@ export function PracticeExamDebrief({ questions, responses, manualGrades, syllab
   if (!isPro) {
     if (!estimable) return null
     return (
-      <section aria-label="Estimated grade" className="border-t border-border">
-        <button type="button" className={ROW} onClick={() => navigate(upgradePath('grade'))} data-testid="debrief-pro">
+      <section aria-label="Estimated grade" className="border-t border-border pt-5">
+        <button type="button" className={cn(ROW, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE, 'rounded-[18px] border border-border px-4')} onClick={() => navigate(upgradePath('grade'))} data-testid="debrief-pro">
           <span className="min-w-0 flex-1 text-base font-semibold">See your estimated grade</span>
           <span className={PRO_TAG}>Pro</span>
           <ChevronRight aria-hidden="true" strokeWidth={2.5} className="h-4 w-4 shrink-0" />

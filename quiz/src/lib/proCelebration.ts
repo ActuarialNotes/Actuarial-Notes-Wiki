@@ -25,6 +25,12 @@
 export interface ProCelebrationRequest {
   /** The server has confirmed the upgrade (a redeemed code): play now. */
   confirmed: boolean
+  /**
+   * A gifted Pro subscription: the Fully Credible unlock
+   * (components/BannerUnlock.tsx) is its celebration, so this episode is
+   * marked celebrated without the Pro welcome playing over it.
+   */
+  gift?: boolean
 }
 
 type Listener = (request: ProCelebrationRequest) => void

@@ -240,7 +240,7 @@ export function MistakesReviewModal({ mistakes, masteryRecords, onFixedChange, o
 
       {/* Header. Focus mode spans the full viewport, so the header and the body
           below share a max-width reading column, as in the concept popup. */}
-      <div className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
+      <div data-sheet-grip={focusMode ? undefined : ''} className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
         <div className="flex items-center gap-2 flex-1 min-w-0">
           <h2 className="truncate font-semibold text-lg sm:text-xl min-w-0">{name}</h2>
           {/* Verdict pill, in the slot the concept popup gives the mastery pill.

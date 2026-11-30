@@ -19,9 +19,14 @@ import {
 import { cn } from '@/lib/utils'
 import type { QuestDef } from '@/data/quests'
 
-/** Today's Study Plan bonus waiting to be collected: the exam and the gems. */
+/**
+ * Today's Study Plan bonus waiting to be collected: the exam (its progress
+ * key, and its bank's label, which the database pays the bonus by) and the
+ * gems it should come to. The database works out what is paid.
+ */
 export interface PlanBonus {
   examKey: string
+  examLabel: string
   amount: number
 }
 
@@ -45,14 +50,14 @@ const COLLECTED_HOLD_MS = 900
  */
 export function RewardsOverlay({
   quizGems,
-  correctCount,
+  quizDetail,
   planBonus,
   onResolved,
 }: {
-  /** Gems this quiz's right answers added; 0 signed out. */
+  /** Gems this quiz's answers added; 0 signed out. */
   quizGems: number
-  /** Right answers in this quiz, for the Added row. */
-  correctCount: number
+  /** What earned them, for the Added row: "3 right answers", "4.5 points". */
+  quizDetail: string
   /** Today's Study Plan finished by this quiz, its bonus not yet paid; null otherwise. */
   planBonus: PlanBonus | null
   onResolved: () => void
@@ -107,7 +112,7 @@ export function RewardsOverlay({
     setState('collecting')
     const claims: Promise<unknown>[] = []
     if (quests.length > 0) claims.push(claimQuestRewards(user?.id ?? null, quests.map(q => q.id)))
-    if (user && plan) claims.push(claimPlanBonus(plan.examKey, plan.amount))
+    if (user && plan) claims.push(claimPlanBonus(plan.examKey, plan.examLabel))
     void Promise.allSettled(claims).then(() => {
       setState('collected')
       window.setTimeout(close, COLLECTED_HOLD_MS)
@@ -125,7 +130,7 @@ export function RewardsOverlay({
           {user && quizGems > 0 && (
             <RewardRow
               name="This quiz"
-              detail={`${correctCount} right ${correctCount === 1 ? 'answer' : 'answers'}`}
+              detail={quizDetail}
               tag="Added"
               gems={quizGems}
             />

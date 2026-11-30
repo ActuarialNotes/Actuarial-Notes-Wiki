@@ -15,10 +15,15 @@
 //     mastery ladder, and focusing on today's study plan — never raw volume
 //     alone. Revive/focus quests only appear when the student's actual mastery
 //     state / plan makes them achievable (see QuestContext in lib/quests.ts).
-//   • Economy sizing: the base earn rate is 1 gem per correct answer and Store
-//     prices are 10 (basic) / 50 (rare) / 100 (custom badge). A fully-cleared
-//     day pays ~40–55 gems, so a rare cosmetic is a few days of clearing quests
-//     — a real daily incentive that still keeps rare items feeling earned.
+//   • Economy sizing (docs/gem-economy.md): an answer pays 10 gems a point of
+//     credit, so a default 25-minute session pays about 30 from answers and a
+//     day's quests about 200 more. The Gem Shop's 28,000 or so gems of
+//     characters, skins, items and the custom banner then take three to four
+//     months of daily study, about one exam's, to collect.
+//   • The database pays these rewards, from its own copy
+//     (quest_gem_rewards in supabase/migrations/20261130_gem_economy.sql);
+//     gemEconomy.test.ts holds the two to each other. A focus quest pays
+//     FOCUS_QUEST_GEMS, which the migration's claim_quest_gems also names.
 
 /** What a quest counts. Evaluated from a completed quiz in lib/quests.ts. */
 export type QuestKind =
@@ -54,16 +59,27 @@ export const DAILY_QUEST_COUNT = 3
 
 /**
  * Core pool — always-achievable volume quests. Exactly one is picked per day so
- * every day has a quest any student can clear regardless of their mastery state.
+ * every day has a quest any student can clear regardless of their mastery state:
+ * only targets today's session can reach are drawn (coreTargetCap in
+ * lib/gemEconomy.ts), so a 2-question Exam 5 session gets First Steps.
  */
 export const CORE_QUESTS: readonly QuestDef[] = [
+  {
+    id: 'core-correct-2',
+    title: 'First Steps',
+    description: 'Answer 2 questions correctly',
+    kind: 'correct',
+    target: 2,
+    gems: 80,
+    xp: 25,
+  },
   {
     id: 'core-correct-3',
     title: 'Warm-Up',
     description: 'Answer 3 questions correctly',
     kind: 'correct',
     target: 3,
-    gems: 10,
+    gems: 100,
     xp: 30,
   },
   {
@@ -72,7 +88,7 @@ export const CORE_QUESTS: readonly QuestDef[] = [
     description: 'Answer 4 questions correctly',
     kind: 'correct',
     target: 4,
-    gems: 12,
+    gems: 120,
     xp: 35,
   },
   {
@@ -81,7 +97,7 @@ export const CORE_QUESTS: readonly QuestDef[] = [
     description: 'Answer 5 questions correctly',
     kind: 'correct',
     target: 5,
-    gems: 15,
+    gems: 150,
     xp: 40,
   },
 ]
@@ -99,7 +115,7 @@ export const REVIVE_QUESTS: readonly QuestDef[] = [
     description: 'Answer a question on a Forgotten concept correctly',
     kind: 'revive',
     target: 1,
-    gems: 12,
+    gems: 120,
     xp: 35,
   },
   {
@@ -108,7 +124,7 @@ export const REVIVE_QUESTS: readonly QuestDef[] = [
     description: 'Answer 2 questions on Forgotten concepts correctly',
     kind: 'revive',
     target: 2,
-    gems: 18,
+    gems: 180,
     xp: 50,
   },
   {
@@ -117,7 +133,7 @@ export const REVIVE_QUESTS: readonly QuestDef[] = [
     description: 'Answer 3 questions on Forgotten concepts correctly',
     kind: 'revive',
     target: 3,
-    gems: 24,
+    gems: 240,
     xp: 65,
   },
 ]
@@ -136,7 +152,7 @@ export const SPECIAL_QUESTS: readonly QuestDef[] = [
     description: 'Answer 2 hard questions correctly',
     kind: 'hard_correct',
     target: 2,
-    gems: 15,
+    gems: 150,
     xp: 40,
   },
   {
@@ -145,7 +161,7 @@ export const SPECIAL_QUESTS: readonly QuestDef[] = [
     description: 'Level up 2 concepts',
     kind: 'level_up',
     target: 2,
-    gems: 14,
+    gems: 140,
     xp: 40,
   },
   {
@@ -154,7 +170,7 @@ export const SPECIAL_QUESTS: readonly QuestDef[] = [
     description: `Finish a quiz of ${PERFECT_QUIZ_MIN}+ questions with a perfect score`,
     kind: 'perfect_quiz',
     target: 1,
-    gems: 18,
+    gems: 180,
     xp: 50,
   },
   {
@@ -163,7 +179,7 @@ export const SPECIAL_QUESTS: readonly QuestDef[] = [
     description: 'Answer 3 hard questions correctly',
     kind: 'hard_correct',
     target: 3,
-    gems: 20,
+    gems: 200,
     xp: 55,
   },
   {
@@ -172,10 +188,13 @@ export const SPECIAL_QUESTS: readonly QuestDef[] = [
     description: 'Level up 3 concepts',
     kind: 'level_up',
     target: 3,
-    gems: 18,
+    gems: 180,
     xp: 50,
   },
 ]
+
+/** What a study-plan focus quest pays. */
+export const FOCUS_QUEST_GEMS = 140
 
 /**
  * A study-plan focus quest, generated (not authored) for one of today's planned
@@ -190,7 +209,7 @@ export function makeConceptQuest(concept: string): QuestDef {
     description: `Answer 2 questions on ${concept} correctly`,
     kind: 'concept_correct',
     target: 2,
-    gems: 14,
+    gems: FOCUS_QUEST_GEMS,
     xp: 40,
     concept,
   }

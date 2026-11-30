@@ -5,12 +5,14 @@ import {
   PODCAST_BRIDGES,
   chapterIndexAt,
   clipAudioFile,
+  clipTimingsFile,
   clockLabel,
   episodeChapters,
   episodeFacts,
   episodeMinutesLabel,
   isCurrentClip,
   joinClips,
+  parseClipTimings,
   parsePodcastIndex,
   planEpisode,
   podcastBaseUrl,
@@ -176,6 +178,26 @@ describe('the recordings index', () => {
     expect(parsed['brief/a']).toMatchObject({ a: 'brief/a-abc-af-heart-48k.mp3', enc: '48k' })
     expect(parsed['brief/b'].a).toBe('brief/b-def-af-heart.mp3')
     expect(parsed['brief/b'].enc).toBeUndefined()
+  })
+
+  it('says which clips have word timings, and where they are', () => {
+    const file = podcastIndexFile({
+      'brief/a': { ...clip('abc', 70), voice: 'af_heart+bm_george', enc: '48k', timed: true },
+      'brief/b': { ...clip('def', 5), enc: '48k' },
+    })
+    expect(file.voices).toEqual([['af_heart+bm_george', 'kokoro-82m', '48k', 'timed'], ['af_heart', 'kokoro-82m', '48k']])
+    const parsed = parsePodcastIndex(JSON.parse(JSON.stringify(file)))!
+    expect(parsed['brief/a']).toMatchObject({ a: 'brief/a-abc-af-heart-bm-george-48k.mp3', timed: true })
+    expect(parsed['brief/b'].timed).toBeUndefined()
+    expect(clipTimingsFile(parsed['brief/a'].a)).toBe('brief/a-abc-af-heart-bm-george-48k.json')
+  })
+
+  it('reads a timings file, and nothing that isn\'t one', () => {
+    expect(parseClipTimings({ v: 1, lines: [[0, [0, 0.4]], [1.5, []]] })).toEqual({ v: 1, lines: [[0, [0, 0.4]], [1.5, []]] })
+    expect(parseClipTimings(null)).toBeNull()
+    expect(parseClipTimings({ v: 2, lines: [] })).toBeNull()
+    expect(parseClipTimings({ v: 1, lines: [[0, ['a']]] })).toBeNull()
+    expect(parseClipTimings({ v: 1, lines: [['0', []]] })).toBeNull()
   })
 
   it('a clip is current only when made from the script the vault has now', () => {

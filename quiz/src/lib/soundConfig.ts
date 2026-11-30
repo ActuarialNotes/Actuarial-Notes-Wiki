@@ -63,6 +63,15 @@ export type SoundEvent =
   | 'connect'
   /** Something copied to the clipboard: a slip torn off a carbon pad. */
   | 'copy'
+  /** A file taken in (a CSV, a project file): a sheet dropped into the in-tray. */
+  | 'fileIn'
+  /**
+   * A wait long enough to show the loading mark: a desk drawer pulled out to
+   * look for the sheet. Played by `LoadingSound`, never by a surface.
+   */
+  | 'loading'
+  /** …and what was waited for arriving: the drawer pushed home, the sheet on the desk. */
+  | 'loaded'
   // — the loupe: an image or an equation looked at up close —
   /** An image or an equation brought up to look at: a loupe set down on the page. */
   | 'focusOpen'
@@ -940,6 +949,57 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.142, dur: 0.006, from: 3200, type: 'bandpass', q: 3, gain: 0.13, swell: 0 },
       { at: 0.1, dur: 0.06, from: 2600, to: 1800, type: 'bandpass', q: 0.9, gain: 0.14, swell: 0.1 },
     ],
+  },
+
+  fileIn: {
+    // A file taken in — a CSV on a workflow, files uploaded into a project: a
+    // sheet dropped into the in-tray. A short fall of paper and the light tap
+    // of it landing on the sheets already there. No note: taking a file in is
+    // filing, not winning.
+    gain: 0.55,
+    throttleMs: 200,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.08, from: 2400, to: 1100, type: 'bandpass', q: 0.9, gain: 0.24, swell: 0.3 },
+      { at: 0.075, dur: 0.015, from: 950, type: 'bandpass', q: 4, gain: 0.3, swell: 0 },
+      { at: 0.075, dur: 0.05, from: 600, type: 'lowpass', gain: 0.16, swell: 0 },
+    ],
+  },
+
+  // ---- waiting ------------------------------------------------------------
+  //
+  // A page's chunk or data taking long enough that the loading mark shows
+  // (`components/LoadingMark.tsx`, after 300 ms). `components/LoadingSound.tsx`
+  // hears it, once at the start and once at the end, and never in between:
+  // the rules forbid ambience, so a wait is a drawer pulled out and pushed
+  // home, not a sound that runs while it lasts. A wait too short to show the
+  // mark makes no sound at all.
+  loading: {
+    // A wooden drawer pulled out to look for the sheet: the runners rolling,
+    // low and rising slowly, two faint ticks of the runner over its joints.
+    // No note and no knock: nothing has landed yet.
+    gain: 0.4,
+    throttleMs: 600,
+    lowpass: 5000,
+    noise: [
+      { at: 0, dur: 0.26, from: 260, to: 700, type: 'lowpass', gain: 0.34, swell: 0.6 },
+      { at: 0.07, dur: 0.008, from: 1150, type: 'bandpass', q: 5, gain: 0.12, swell: 0 },
+      { at: 0.17, dur: 0.008, from: 1250, type: 'bandpass', q: 5, gain: 0.1, swell: 0 },
+    ],
+  },
+  loaded: {
+    // …and the drawer pushed home, the sheet laid on the desk: a short brush
+    // falling and the soft knock of the drawer front closing. Lighter than
+    // `open`, since the page was already on its way.
+    gain: 0.5,
+    throttleMs: 600,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.06, from: 1800, to: 1100, type: 'bandpass', q: 1, gain: 0.18, swell: 0.2 },
+      { at: 0.05, dur: 0.022, from: 650, type: 'bandpass', q: 4, gain: 0.32, swell: 0 },
+      { at: 0.05, dur: 0.03, from: 500, type: 'lowpass', gain: 0.18, swell: 0 },
+    ],
+    tones: [{ at: 0.05, dur: 0.04, freq: A2, glide: E2, type: 'sine', gain: 0.1, attack: 0.003 }],
   },
 
   // ---- the loupe ----------------------------------------------------------

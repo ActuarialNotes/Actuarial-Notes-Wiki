@@ -18,6 +18,7 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { parseBanner, DESIGNATION_BANNERS } from '@/lib/banners'
+import { awardById } from '@/lib/awards'
 import { PLACES, isSessionRoute, learnTarget, placeOf, showsPlaceBar, type PlaceId } from '@/lib/places'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { YOU_PATH } from '@/lib/you'
@@ -237,6 +238,8 @@ function RailYou() {
     ? (banner.text ?? '').slice(0, 10) || null
     : banner?.id === 'beta_tester'
     ? 'Beta'
+    : banner && awardById(banner.id)
+    ? awardById(banner.id)!.short
     : banner
     ? banner.id.toUpperCase()
     : null

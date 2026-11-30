@@ -47,11 +47,12 @@ export interface ListenContent {
 }
 
 // $$…$$ (display) or $…$ (inline, non-empty, no surrounding whitespace).
-const MATH_SPLIT_RE = /(\$\$[\s\S]*?\$\$|\$(?!\s)(?:\\\$|[^$\n])*?(?<!\s)\$)/g
+// An escaped \$ (currency in a sentence) opens and closes nothing.
+const MATH_SPLIT_RE = /((?<!\\)\$\$[\s\S]*?(?<!\\)\$\$|(?<!\\)\$(?!\s)(?:\\\$|[^$\n])*?(?<![\s\\])\$)/g
 
 function stripInlineMarkup(text: string): string {
   return text
-    .replace(/\\\$(\d[\d,]*(?:\.\d+)?)/g, '$1 dollars') // an escaped dollar amount, \$130
+    .replace(/\\\$(\d[\d,]*(?:\.\d+)?)(\s+(?:thousand|million|billion|trillion)\b)?/g, '$1$2 dollars') // \$130, \$1.4 million
     .replace(/`([^`]*)`/g, '$1')   // inline code
     .replace(/[*~]/g, '')          // bold / italic / strikethrough markers
     .replace(/<[^>]+>/g, '')       // stray inline HTML

@@ -127,10 +127,7 @@ export function nearestIndexByY(centers: number[], y: number): number {
 
 /** Every equation that steps together with `target`, in document order. */
 export function collectMathScope(target: HTMLElement): HTMLElement[] {
-  let scope: Element | null = null
-  for (let node: Element | null = target; node; node = node.parentElement) {
-    if (node.matches(MATH_SCOPE_SELECTOR)) scope = node
-  }
+  const scope = mathScopeRoot(target)
   const found = equationsWithin(scope ?? target.ownerDocument.body)
   return found.includes(target) ? found : [target]
 }
@@ -157,4 +154,46 @@ export function fitScale(
 export function stepIndex(index: number, delta: number, count: number): number {
   if (count <= 0) return 0
   return Math.min(count - 1, Math.max(0, index + delta))
+}
+
+/** The headings an equation is filed under: a page's sections, not its title. */
+const SECTION_HEADING_SELECTOR = 'h2, h3, h4'
+
+/** The parts of an element `sectionHeading` reads (an `Element` has them all). */
+export interface HeadingNode {
+  parentElement: HeadingNode | null
+  previousElementSibling: HeadingNode | null
+  matches(selector: string): boolean
+  querySelectorAll(selector: string): ArrayLike<HeadingNode>
+  textContent: string | null
+}
+
+/**
+ * The section an equation sits in: the nearest heading before it, read back
+ * through its earlier siblings and then its ancestors' (a heading inside an
+ * earlier sibling counts by its last one), stopping at the scope it steps
+ * through. '' when no heading comes before it, as on a page's opening formula.
+ */
+export function sectionHeading(target: HeadingNode, scope: HeadingNode | null = null): string {
+  for (let node: HeadingNode | null = target; node && node !== scope; node = node.parentElement) {
+    for (let sib = node.previousElementSibling; sib; sib = sib.previousElementSibling) {
+      if (sib.matches(SECTION_HEADING_SELECTOR)) return headingText(sib)
+      const inside = sib.querySelectorAll(SECTION_HEADING_SELECTOR)
+      if (inside.length > 0) return headingText(inside[inside.length - 1])
+    }
+  }
+  return ''
+}
+
+function headingText(heading: HeadingNode): string {
+  return (heading.textContent ?? '').replace(/\s+/g, ' ').trim()
+}
+
+/** The outermost `[data-math-scope]` around `target`, or null for none. */
+export function mathScopeRoot(target: HTMLElement): HTMLElement | null {
+  let scope: HTMLElement | null = null
+  for (let node: HTMLElement | null = target; node; node = node.parentElement) {
+    if (node.matches(MATH_SCOPE_SELECTOR)) scope = node
+  }
+  return scope
 }

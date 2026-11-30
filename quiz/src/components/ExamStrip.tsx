@@ -3,6 +3,7 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { LogoTile } from '@/components/LogoTile'
 import { examAccentStyle } from '@/lib/examColors'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 export interface ExamStripItem {
   /** What choosing it reports — the Store's exam key, the Resources page's exam label. */
@@ -48,6 +49,8 @@ export function ExamStrip({
     e.preventDefault()
     const at = choices.indexOf(value)
     const next = choices[(at + delta + choices.length) % choices.length] ?? null
+    // An arrow key is a pick the delegated press listener never sees.
+    if (next !== value) playSound('select')
     onChange(next)
     groupRef.current?.querySelector<HTMLElement>(`[data-exam="${CSS.escape(next ?? 'all')}"]`)?.focus()
   }

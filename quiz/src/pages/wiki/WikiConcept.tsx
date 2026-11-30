@@ -188,7 +188,7 @@ export default function WikiConcept() {
         )}
       </div>
 
-      <h1 className="mt-[18px] text-[30px] font-bold leading-[1.15] tracking-tight">{conceptName}</h1>
+      <h1 data-focus-title={conceptName} className="mt-[18px] text-[30px] font-bold leading-[1.15] tracking-tight">{conceptName}</h1>
 
       {/* A concept on more than one syllabus: which exam it is being read for. */}
       {studyGuides.length > 1 && (

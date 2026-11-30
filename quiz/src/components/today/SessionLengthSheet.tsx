@@ -4,7 +4,7 @@
 // how many questions fit and what they are: mistakes to fix, concepts to
 // learn, concepts to review. The choice is the reader's length for every day
 // (R9), and it is kept however the sheet is closed: Done, the scrim, Escape
-// or a drag on its handle.
+// or a drag on its handle. Today's plan is outlined in the exam's colour.
 
 import { useId, useState } from 'react'
 import { CheckMark } from '@/components/CheckMark'
@@ -73,7 +73,10 @@ export function SessionLengthSheet({
               className={cn(
                 'grid min-h-[72px] grid-cols-[88px_minmax(0,1fr)_28px] items-center gap-x-3.5 rounded-[18px] px-[18px] py-3 text-left',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
-                on ? 'border-2 border-foreground' : 'border-[1.5px] border-border',
+                on ? 'border-2' : 'border-[1.5px]',
+                // Today's plan wears the exam's colour, as the plan does on
+                // every screen (style guide §13.2); the fixed lengths don't.
+                isPlan ? 'border-tint' : on ? 'border-foreground' : 'border-border',
               )}
             >
               <span className="flex flex-col">

@@ -35,7 +35,7 @@ These hold the design up. A change that breaks one is a decision for the maintai
 1. **No model writes or says anything.** Ami is not a chatbot and the app still calls no model
    (decision D2). Every word she says is the concept page's own, read through the Listen
    pipeline, or one of a short list of fixed sentences recorded once for everyone (§4.3). "AI
-   voice" means a neural text-to-speech model run when the clip is recorded, never at class time.
+   voice" means a neural text-to-speech model run when the clip is recorded, never at class time. The one exception would be the chat's level 2 (§6a.3, decision C6).
 2. **Every word on screen is the word being said.** The board shows the line Ami is reading,
    marked word by word from the recorded timings, so the text and the audio cannot disagree.
 3. **A clip is shared; only the order is personal.** As with the podcast: Bayes' Theorem's brief
@@ -68,8 +68,7 @@ Ami's voice is the voice the app already records with: **Kokoro-82M, `af_heart`*
 is read by the second voice, `bf_emma` (`FORMULA_VOICE`). In a class that second voice is **Ami
 writing on the board**: her shape changes register while a formula is read (§3.4), and the
 formula is drawn on the board as it is heard. This lets a class reuse every podcast clip as it is.
-When the recorder moves to ElevenLabs (`--provider elevenlabs`), Ami can be given a voice of her
-own; that is decision C1.
+Ami keeps this voice, the podcast's, whatever the recorder moves to (decided, C1).
 
 ### 3.3 Her shape
 
@@ -251,6 +250,67 @@ shows the class through the Media Session, as the podcast does.
 **One player.** A class and an episode share the one `<audio>`: starting one ends the other, with
 a toast saying so.
 
+## 6a. Asking Ami: the chat
+
+A reader can stop a class and ask. **Ask** sits in the class's foot beside the player's buttons;
+it pauses the class and opens the chat under the board (a sheet on a phone, a column beside the
+board on a wide screen). Ami answers in her voice, her shape speaking at 28 px beside each answer,
+and **Back to class** plays on from where it stopped.
+
+### 6a.1 The rules of the chat
+
+1. **Every answer names its page.** An answer ends in its source, the concept and the heading
+   ("Pure Premium · Projected pure premium"), and **Open page** opens it in the reader.
+2. **It never gives a check away.** While a check waits, the chat answers nothing about it: "Check
+   your answer first, then ask me." The connector's rule, that practice never shows the answer
+   first, kept in the classroom.
+3. **"Not in these notes" is an answer.** A question the vault can't answer says so and offers the
+   one search with the question typed in. Nothing is made up to fill the gap.
+4. **The chat is part of the class.** Questions and answers are kept with the class for the day
+   (localStorage), and asking costs the class nothing: no level moves, no XP.
+
+### 6a.2 Level 1: the notes answer (no model; buildable now)
+
+The question is read against the pages, never written about:
+
+- **What it is about.** The words are matched by the one search's ranking (`rankMatch` in
+  `lib/appSearch.ts`), the class's own concepts first, then the exam's, then the vault.
+- **What it asks for.** Fixed word patterns, like Community's topics: *formula, equation* → the
+  formula box; *example, worked, show me* → the worked example; *mistake, trap, wrong* → the trap
+  card; *why, idea* → *The idea*; anything else → the definition paragraph, or the bullet that
+  defines the term asked about (a formula's terms are bullets, so "what is LAE" lands on LAE's).
+- **What is said.** The passage, verbatim. Where it is a line of a recorded clip (a brief, a
+  refresher, an example), Ami plays that stretch of the clip, found by its line timings, so the
+  answer is in her recorded voice at no cost. Where it isn't, it is shown and not spoken, until
+  level 2's in-browser voice exists.
+
+This answers "what is severity", "give me the formula", "show me an example" and "what's the trap"
+for every concept in the vault. It cannot answer "why did my answer differ from the example", or
+anything that needs reasoning across two pages. That is level 2.
+
+### 6a.3 Level 2: live chat (a model)
+
+**Yes, live chat is possible**, with the voice the podcast uses, but it puts a model in the app,
+which the roadmap has kept out (D2). What it takes:
+
+| Piece | How |
+|---|---|
+| The answer | Claude, through a server function that holds the key (the shape of `api/chat.js`, which already proxies Anthropic with a rate limit), streamed. Pro accounts only, checked against Supabase, with a per-account daily limit |
+| Grounding | The same tools the AI connector serves (`quiz/api/_mcp/`): search, get_concept, the exam page. The model answers from what the tools return and cites it, with its fact-check status, as the connector does |
+| The check | The class sends the id of the question waiting, and the function withholds it (rule 2) |
+| Her voice, live | Kokoro running in the reader's browser (kokoro-js: the same model and `af_heart` voice, a one-time download of roughly 90 MB, WebGPU or WebAssembly), reading each sentence as it streams in, so a live answer sounds like the class. No server cost for speech. Word times are estimated rather than recorded, so the core's pulse is near the word rather than on it |
+| Speaking to her | Optional (C7): the browser's own speech recognition, which in Chrome sends the audio to Google, or Whisper in the browser |
+| Latency | The first words a second or two after the question: the model's first sentence, then the voice |
+| On screen | Level 1's answer shows first when there is one; a model's answer is labelled as written by Claude from these notes, with its sources |
+
+The risks are the vault's own principles: a model's answer is not fact checked (P1), and an exam
+candidate may trust it over the page. Keeping every answer tied to a quoted page is what makes it
+safe to try. Cost per question should be measured on the Preview before Pro's price carries it.
+
+Other kinds of live interaction, if that is what's wanted: live classes with other candidates in
+the room (Quiz Battle's Realtime channel would carry the shared position and the chat), or a
+human tutor joining. Neither is designed here.
+
 ## 7. Where classes are found
 
 - **The exam page.** Each objective's card (`components/learn/ObjectiveCard.tsx`) gains one row
@@ -263,10 +323,9 @@ a toast saying so.
 
 ## 8. Who can use it
 
-Classes are **Pro**, like the podcast whose clips they are made of, except **the first class of
-every exam**, which anyone can take, signed in or not. A reader without Pro sees every class's row,
-with its length, and the dashed edge of a locked Pro feature (`PRO_LOCKED_EDGE`); the row opens
-Upgrade. This is decision C2.
+Classes are **Pro**, like the podcast whose clips they are made of (decided, C2). There is no free
+class. A reader without Pro sees every class's row, with its length, and the dashed edge of a
+locked Pro feature (`PRO_LOCKED_EDGE`); the row opens Upgrade.
 
 ## 9. The build, in phases
 
@@ -275,8 +334,9 @@ Upgrade. This is decision C2.
 | **0. Ami** | `lib/ami.ts` (pure: the loop's points from bands and time, the state machine and its eases, the envelope from word timings), `components/ami/Ami.tsx` (the canvas, the analyser hook, the three sizes), `/design/ami` on the dev server beside `/design/base` | Tests on the geometry and envelope; her states shown in both themes |
 | **1. The recordings** | `exampleScript`, the `example` kind and the class sentences in `podcast-segments.mjs`; the nightly job records them | Every Exam 5 example recorded with timings |
 | **2. The class** | `lib/classes.ts` (`planClass`, the stops, the check's choice), `pages/Class.tsx`, the row on the objective card, answers banked | An Exam 5 objective taught end to end in `e2e/class.spec.ts` |
-| **3. Everywhere** | The dock pill, the Media Session, Today's row, the Tutor's offer, the email link, the free first class | The podcast's and the class's player cannot play over each other |
-| **4. Later** | A written-answer check (the reader writes, then grades against the sample answer, as a quiz does); Ami's own voice (C1); classes for the exams without bank questions | — |
+| **3. Everywhere** | The dock pill, the Media Session, Today's row, the Tutor's offer, the email link | The podcast's and the class's player cannot play over each other |
+| **4. Ask Ami** | §6a's level 1, the chat over the notes | A question about a class's concepts answered from their pages, spoken in her voice |
+| **5. Later** | A written-answer check (the reader writes, then grades against the sample answer, as a quiz does); §6a's level 2, if C6 says yes; classes for the exams without bank questions | — |
 
 Measured by `class_start`, `class_check` (right or not), `class_complete` and `class_leave` (at which
 concept), each with the exam, the objective and the minutes. The question worth answering after a
@@ -284,12 +344,21 @@ month: does a concept taught in a class hold its level longer than one only quiz
 `concept_retention` (`lib/learningSignals.ts`) already measures it, split by whether the concept was
 in a class first.
 
-## 10. Decisions for the maintainer
+## 10. Decisions
+
+Decided by the maintainer on 2026-11-30:
+
+| | Question | Decided |
+|---|---|---|
+| C1 | Ami's voice | The podcast's voice, Kokoro `af_heart`, kept |
+| C2 | Who can take a class | Pro only, no free class |
+| C3 | A formula read by the second voice, as Ami writing on the board | Yes, so every podcast clip is reused |
+| C4 | Is Ami ever the corner Tutor? | No: the corner stays the reader's own character |
+| C5 | Does Ami read a check's question aloud? | No: shown, not read |
+
+Open:
 
 | | Question | Default if not decided |
 |---|---|---|
-| C1 | Does Ami get her own voice (ElevenLabs, a voice nobody else in the app uses), or keep `af_heart`? | Keep `af_heart` until the recorder moves to ElevenLabs |
-| C2 | Pro, with the first class of each exam free? | Yes |
-| C3 | Is a formula read by the second voice, as Ami "writing", or re-recorded in Ami's own voice for classes? | The second voice, so every podcast clip is reused |
-| C4 | Is Ami ever the corner Tutor, for a reader with no Gem Shop character? | No: the corner stays the reader's own character |
-| C5 | Should the class read the question aloud at a check? Stems hold tables and exhibits that don't read well | No: shown, not read |
+| C6 | Does Ask Ami get level 2, a model answering live (§6a.3)? It reopens D2, the rule that the app calls no model | Level 1 first; level 2 built behind a Preview flag for one account, measured, then decided |
+| C7 | Can a reader ask out loud (speech to text)? | Not until level 2; typed only |

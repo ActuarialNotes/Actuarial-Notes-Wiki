@@ -430,7 +430,11 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   writes or says anything; the clips are the podcast's, plus one new kind (`example/<slug>`) and
   seven fixed sentences. Answers are banked like the Tutor's. `docs/classes.md` has the design,
   the phases (0: Ami; 1: the recordings; 2: the class on Exam 5; 3: everywhere) and decisions C1
-  to C5; `docs/classes-ami-prototype.html` is Ami, playable.
+  to C7. Decided with the maintainer 2026-11-30: the podcast's voice, Pro only, formulas in the
+  second voice, Ami never the corner Tutor, checks not read aloud. Added the same day: **Ask Ami**, a
+  chat in the class. Level 1 answers from the pages with no model; level 2, a model answering live
+  in the same voice, reopens D2 and is decision C6. `docs/classes-ami-prototype.html` is Ami and
+  the chat, playable.
 
 - **X13: images in the redesign's look (built 2026-11-29).** The 545 concept figures redrawn in
   the black-and-white Mass style (`scripts/figures/`), the 779 generated covers in ink on paper,

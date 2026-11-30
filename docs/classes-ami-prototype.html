@@ -53,12 +53,25 @@ p.lead{margin:0 0 20px;max-width:62ch}
 .st b{display:block}.st small{font-size:14px;display:block;margin-top:2px}
 .st[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .small{font-size:14px;margin-top:14px}
+.chat{display:none;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.chat.show{display:flex}
+.msgs{display:flex;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto}
+.me{align-self:flex-end;border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:8px 12px;max-width:85%}
+.her{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.her canvas{width:28px;height:28px}
+.her p{margin:0}.src{font-size:14px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+.src a{color:inherit}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;height:44px;border:1px solid var(--line);border-radius:22px;padding:0 16px;font:16px system-ui,sans-serif;background:none;color:inherit}
+.ask input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:16px;padding:4px 12px;background:none;color:inherit;font:14px system-ui,sans-serif;cursor:pointer}
 @media(max-width:720px){.main{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--line);min-height:280px}.board{padding:18px}.concept{font-size:24px}.line{font-size:17px}.foot{flex-wrap:nowrap;gap:8px}.btn{padding:0 14px}.btn.solid{min-width:0;flex:1}}
 </style>
 
 <div class="band">
   <h1>Ami</h1>
-  <p class="lead">Ami teaches a class out loud, one learning objective at a time. She is drawn as a ribbon of ink that moves with her voice, and her centre beats on every word, at the time the recording says it starts. Press Play to watch a short class on Pure Premium, then answer the check.</p>
+  <p class="lead">Ami teaches a class out loud, one learning objective at a time. She is drawn as a ribbon of ink that moves with her voice, and her centre beats on every word, at the time the recording says it starts. Press Play to watch a short class on Pure Premium, answer the check, and press Ask to stop the class and ask her about it.</p>
 
   <div class="screen" id="screen">
     <div class="top">
@@ -80,6 +93,11 @@ p.lead{margin:0 0 20px;max-width:62ch}
           <button class="opt" data-a="0">$5,500</button>
           <div class="note" id="qnote" hidden>A wrong answer gets no sound and no change in Ami. Listen again plays the part that answers it.</div>
         </div>
+        <div class="chat" id="chat">
+          <div class="msgs" id="msgs"></div>
+          <div class="chips" id="chips"><button class="chip">What is severity?</button><button class="chip">Give me the formula</button><button class="chip">Show me an example</button><button class="chip">What is LAE?</button></div>
+          <form class="ask" id="askForm"><input id="askIn" placeholder="Ask Ami about this class" autocomplete="off" aria-label="Ask Ami"><button class="btn" style="flex:none">Ask</button></form>
+        </div>
       </div>
     </div>
     <div class="foot">
@@ -87,9 +105,10 @@ p.lead{margin:0 0 20px;max-width:62ch}
       <button class="btn solid" id="play">Play</button>
       <button class="btn" id="again" hidden>Listen again</button>
       <button class="btn" id="fwd">+15 s</button>
+      <button class="btn" id="askBtn">Ask</button>
     </div>
   </div>
-  <p class="small">The check is a sample written for this prototype from the page's worked example; a real class takes one from the exam's bank. The voice here is silent: in the app it is the recorded Kokoro voice, and the board marks each word from its timings.</p>
+  <p class="small">The check is a sample written for this prototype from the page's worked example; a real class takes one from the exam's bank. The voice here is silent: in the app it is the recorded Kokoro voice, and the board marks each word from its timings. Ask answers the way level 1 of the design does: it finds the passage on the page and quotes it, with no model.</p>
 </div>
 
 <div class="band">
@@ -163,6 +182,34 @@ $('again').onclick=()=>{reset();clock=LINES[5].start;wsI=words.findIndex(w=>w.s>
 $('back').onclick=()=>{clock=Math.max(0,clock-15*TOTAL/240);wsI=words.findIndex(w=>w.s>=clock);if(wsI<0)wsI=0};
 $('fwd').onclick=()=>{if(!asked){clock=Math.min(LINES[7].start,clock+15*TOTAL/240);wsI=words.findIndex(w=>w.s>=clock);if(wsI<0)wsI=words.length}};
 $('restart').onclick=()=>reset(true);
+// Ask Ami, level 1: the page's own passages, matched by their words; never written
+const PAGE=[
+ {h:'Definition',k:'pure premium loss cost burning definition what mean',t:'A Pure Premium, also called a loss cost or burning cost, is the average loss per unit of exposure. It is the portion of the rate that pays claims, before any provision for expenses or profit.',def:1},
+ {h:'Definition',k:'formula equation calculate compute losses exposures',t:'Pure Premium = (Losses + LAE) / Earned Exposures, and Pure Premium = Frequency × Severity.',f:1},
+ {h:'Definition',k:'frequency severity claims average per claim',t:'Frequency is the number of claims per earned exposure, and Severity is the average loss per claim.'},
+ {h:'Definition',k:'lae loss adjustment expense',t:'LAE is the loss adjustment expense, which may be included in full, in part or not at all.'},
+ {h:'Definition',k:'earned exposures exposure unit base',t:'Earned Exposures are the earned exposures of the period, in the unit of the exposure base.'},
+ {h:'Worked example',k:'example worked show homeowners',t:'A homeowners book has 12,000 earned house-years, 960 ultimate claims and $5,280,000 of ultimate losses and LAE. Directly, the pure premium is 5,280,000 / 12,000 = $440 per house-year.',ex:1},
+ {h:'Projected pure premium',k:'projected project future rate trend period',t:'A rate is an estimate of future costs, so the pure premium used in a rate is projected to the period the rates will be in effect.'},
+ {h:'Projected pure premium',k:'cdf development develop ultimate factor',t:'CDF is the cumulative development factor that develops the losses from their current age to ultimate.'}];
+const STOP=new Set('what is the a an of me give show to how do does in for and about it this are'.split(' '));
+function answer(q){const w=q.toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(x=>x&&!STOP.has(x));
+ if(asked===true)return{t:'Check your answer first, then ask me.'};
+ if(!w.length)return null;let best=null,bs=0;for(const p of PAGE){let sc=0;for(const x of w){if(p.k.split(' ').some(k=>k.startsWith(x)||x.startsWith(k)&&k.length>2))sc+=1;if(p.t.toLowerCase().includes(x))sc+=.5}
+  if(/formula|equation/.test(q.toLowerCase())&&p.f)sc+=2;if(/example|worked/.test(q.toLowerCase())&&p.ex)sc+=2;if(sc>bs){bs=sc;best=p}}
+ return bs>=1?best:null}
+function mini(c,until){const x=c.getContext('2d'),d=devicePixelRatio||1;c.width=28*d;c.height=28*d;(function f(){const t=performance.now()/1000,talking=performance.now()<until,ink=getComputedStyle(c).color;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,28,28);x.strokeStyle=ink;x.fillStyle=ink;x.lineWidth=1.25;x.beginPath();for(let i=0;i<=48;i++){const th=i/48*Math.PI*2,r=10*(1+(talking?.09:.02)*Math.sin(3*th+t*4)+(talking?.06:0)*Math.sin(5*th-t*6));x[i?'lineTo':'moveTo'](14+r*Math.cos(th),14+r*Math.sin(th))}x.stroke();x.beginPath();x.arc(14,14,talking?2+Math.abs(Math.sin(t*9)):1.6,0,7);x.fill();if(document.body.contains(c))requestAnimationFrame(f)})()}
+let talkUntil=0;
+function say(q){if(!q.trim())return;openChat();const m=$('msgs');const me=document.createElement('div');me.className='me';me.textContent=q;m.appendChild(me);
+ const a=answer(q),her=document.createElement('div');her.className='her';her.innerHTML='<canvas></canvas><div><p></p><div class="src"></div></div>';
+ const txt=a?a.t:"That isn't on this page. Search the notes for it.";her.querySelector('p').textContent=txt;
+ her.querySelector('.src').innerHTML=a&&a.h?'<span>Pure Premium · '+a.h+'</span><a href="#" onclick="return false">Open page</a>':a?'':'<a href="#" onclick="return false">Search for it</a>';
+ m.appendChild(her);m.scrollTop=m.scrollHeight;const dur=a?Math.min(9000,txt.split(' ').length*380):1400;talkUntil=performance.now()+dur;mini(her.querySelector('canvas'),talkUntil);
+ forced=a&&a.f?'write':'speak';setMode(forced);clearTimeout(say.t);say.t=setTimeout(()=>{forced=null;setMode(asked===true?'ask':'rest')},dur)}
+function openChat(){if(playing){playing=false;$('play').textContent='Play'}$('chat').classList.add('show');$('askBtn').textContent='Back to class'}
+$('askBtn').onclick=()=>{if($('chat').classList.contains('show')){$('chat').classList.remove('show');$('askBtn').textContent='Ask';if(!asked){playing=true;$('play').textContent='Pause'}}else{openChat();$('askIn').focus()}};
+$('askForm').onsubmit=e=>{e.preventDefault();say($('askIn').value);$('askIn').value=''};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>say(c.textContent));
 function reset(){asked=false;playing=false;pick=null;lineShown=-1;clock=0;wsI=0;mode='rest';$('q').classList.remove('show');$('qnote').hidden=true;$('again').hidden=true;$('play').textContent='Play';segs.forEach(s=>s.className='seg');document.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.className='opt'});setMode('rest')}
 document.querySelectorAll('.st').forEach(b=>b.onclick=()=>{forced=forced===b.dataset.s?null:b.dataset.s;if(forced==='ok'||forced==='done')ring();setMode(forced||mode)});
 setMode('rest');requestAnimationFrame(tick);

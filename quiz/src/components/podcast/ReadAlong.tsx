@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ListMusic, Loader2 } from 'lucide-react'
 import { usePodcast, podcastClock, type PodcastEpisode } from '@/stores/podcastStore'
-import { chapterIndexAt, chapterLabel, clockLabel } from '@/lib/podcast'
+import { chapterIndexAt, chapterLabel, clipTimingsFile, clockLabel, parseClipTimings, podcastBaseUrl, type ClipTimings } from '@/lib/podcast'
 import { blockStart, clipPieces, readAlong, readAlongTokenAt, type ReadAlongBlock } from '@/lib/podcastReadAlong'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath } from '@/lib/wikiRoutes'
@@ -19,8 +19,9 @@ type Page = { name: string; markdown: string | null; failed: boolean }
  * the clip playing — the concept's name, definition, formulas, bullets, *The
  * idea* and trap, as the voice reads them — with the spoken word marked, kept
  * in view, and moving on to the next concept with the episode. A paragraph
- * tapped plays from there. Where each word falls is estimated from the clip's
- * length (lib/podcastReadAlong.ts).
+ * tapped plays from there. Where each word falls is read off the timings the
+ * recorder wrote beside the clip, or estimated from the clip's length for a
+ * clip without them (lib/podcastReadAlong.ts).
  */
 export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
   const time = usePodcast(s => s.time)
@@ -47,6 +48,22 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
     return () => { cancelled = true }
   }, [kind, chapterName])
 
+  // The clip's word timings, when the recorder wrote them. Until they arrive
+  // (or if they can't be read) the words are timed by the estimate.
+  const clip = entry ? episode.clips[entry.key] : undefined
+  const timingsFile = clip?.timed ? clipTimingsFile(clip.a) : null
+  const [timings, setTimings] = useState<{ file: string; timings: ClipTimings | null } | null>(null)
+  useEffect(() => {
+    if (!timingsFile) return
+    let cancelled = false
+    fetch(`${podcastBaseUrl(import.meta.env)}/${timingsFile}`)
+      .then(res => (res.ok ? res.json() : null))
+      .then(raw => { if (!cancelled) setTimings({ file: timingsFile, timings: parseClipTimings(raw) }) })
+      .catch(() => { if (!cancelled) setTimings({ file: timingsFile, timings: null }) })
+    return () => { cancelled = true }
+  }, [timingsFile])
+  const clipTimings = timingsFile && timings?.file === timingsFile ? timings.timings : null
+
   const isConcept = chapter?.kind !== 'bridge'
   const markdown = isConcept && page?.name === chapter?.name ? page.markdown : null
   const loading = isConcept && page?.name !== chapter?.name
@@ -55,8 +72,8 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
   const words = useMemo(() => {
     if (!chapter || !entry) return null
     const pieces = clipPieces(chapter.kind, chapter.name, markdown)
-    return pieces ? readAlong(pieces, entry.seconds) : null
-  }, [chapter, entry, markdown])
+    return pieces ? readAlong(pieces, entry.seconds, clipTimings) : null
+  }, [chapter, entry, markdown, clipTimings])
   const mathHtml = useMathHtml(words?.tokens ?? [])
 
   // The spoken word: read off the audio every frame while it plays (the

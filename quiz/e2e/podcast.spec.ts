@@ -23,6 +23,8 @@ function indexForVault(): string {
   const clips: Record<string, PodcastClip> = {}
   const clip = (h: string): PodcastClip => ({ h, a: '', d: CLIP_SECONDS, b: CLIP.length, voice: 'af_heart', model: 'kokoro-82m' })
   for (const [id, text] of Object.entries(PODCAST_BRIDGES)) clips[podcastClipKey('bridge', id)] = clip(scriptHash(text))
+  // The intro is recorded with word timings (served by INTRO_TIMINGS below).
+  clips['bridge/intro'] = { ...clips['bridge/intro'], enc: '48k', timed: true }
   const dir = resolve(HERE, '../../Concepts')
   for (const file of readdirSync(dir)) {
     if (!file.endsWith('.md')) continue
@@ -37,6 +39,9 @@ function indexForVault(): string {
 }
 
 const INDEX = indexForVault()
+// The intro's timings say every word starts at once, so the word marked at its
+// start is its last, "plan." — where the estimate would mark the first.
+const INTRO_TIMINGS = JSON.stringify({ v: 1, lines: [[0, PODCAST_BRIDGES.intro.split(/\s+/).map(() => 0)]] })
 
 async function setUp(page: Page) {
   await page.clock.setFixedTime(new Date('2026-10-31T10:00:00'))
@@ -51,6 +56,8 @@ async function setUp(page: Page) {
     route.fulfill({ status: 200, contentType: 'application/json', body: INDEX }))
   await page.route(`${PLACEHOLDER}/storage/v1/object/public/podcast/**/*.mp3`, route =>
     route.fulfill({ status: 200, contentType: 'audio/mpeg', body: CLIP }))
+  await page.route(`${PLACEHOLDER}/storage/v1/object/public/podcast/bridge/intro-*.json`, route =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: INTRO_TIMINGS }))
 }
 
 test('Today plays today\'s episode, and it keeps playing across the app', async ({ page }) => {
@@ -150,6 +157,8 @@ test('the read-along shows the words being read', async ({ page }) => {
   await panel.getByRole('button', { name: 'Pause' }).click()
   await panel.getByRole('button', { name: 'Read along' }).click()
   await expect(reader).toContainText("Welcome to today's study session")
+  // The intro has the recorder's timings, and the word marked is the one they name.
+  await expect(reader.locator('.tts-tok--active')).toHaveText('plan.')
   // Minimised, the pill stays.
   await readAlong.getByRole('button', { name: 'Minimise the read-along' }).click()
   await expect(readAlong).toBeHidden()

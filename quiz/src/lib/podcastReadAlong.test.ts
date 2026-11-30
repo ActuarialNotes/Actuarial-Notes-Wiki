@@ -9,8 +9,8 @@ import {
   readAlongTokenAt,
   recorderPieces,
 } from './podcastReadAlong'
-import { PODCAST_BRIDGES } from './podcast'
-import { briefScript, refresherScript } from './podcastScripts'
+import { PODCAST_BRIDGES, type ClipTimings } from './podcast'
+import { briefScript, refresherScript, scriptLines } from './podcastScripts'
 
 const PAGE = `A **Widget** is a thing that does $x + y$ work.
 
@@ -69,7 +69,7 @@ describe('readAlong', () => {
 
   it('draws the name as the title', () => {
     expect(ra.blocks[0].role).toBe('title')
-    expect(ra.blocks.slice(1).every(b => b.role === 'body')).toBe(true)
+    expect(ra.blocks.slice(1).map(b => b.role)).toEqual(['body', 'formula', 'body', 'body'])
   })
 
   it('times every spoken token, rising, inside the clip', () => {
@@ -89,6 +89,45 @@ describe('readAlong', () => {
   it('still fits a clip shorter than its pauses', () => {
     const short = readAlong(pieces, 1)
     expect(short.marks.at(-1)![1]).toBeLessThan(1)
+  })
+})
+
+describe('readAlong with the recorder\'s timings', () => {
+  const pieces = clipPieces('brief', 'Widget', PAGE)!
+  const lines = scriptLines(pieces)
+  // A made-up recording: line i starts at 10·i s, word j of it at 10·i + j s.
+  const timings: ClipTimings = {
+    v: 1,
+    lines: lines.map((l, i) => [10 * i, l.text.split(/\s+/).filter(Boolean).map((_, j) => 10 * i + j)]),
+  }
+  const ra = readAlong(pieces, 60, timings)
+
+  it('marks every token when the word it starts in starts', () => {
+    const titleTokens = ra.blocks[0].tokens.map(t => t.index)
+    expect(ra.marks.filter(([i]) => titleTokens.includes(i)).map(([, t]) => t)).toEqual([0])
+    const definition = ra.blocks[1]
+    const start = blockStart(definition, ra.marks)
+    expect(start).toBe(10)
+    const times = ra.marks.filter(([i]) => definition.tokens.some(t => t.index === i)).map(([, t]) => t)
+    // "A Widget is a thing that does x plus y work.": the math token is the
+    // three words "x plus y" and starts at the first; "work." is word 10.
+    expect(times).toEqual([10, 11, 12, 13, 14, 15, 16, 17, 20])
+  })
+
+  it('falls back to the estimate when the timings are another script\'s', () => {
+    const wrong: ClipTimings = { v: 1, lines: timings.lines.map(([s, w]) => [s, w.slice(1)]) }
+    expect(readAlong(pieces, 60, wrong).marks).toEqual(readAlong(pieces, 60).marks)
+    const short: ClipTimings = { v: 1, lines: timings.lines.slice(1) }
+    expect(readAlong(pieces, 60, short).marks).toEqual(readAlong(pieces, 60).marks)
+  })
+})
+
+describe('scriptLines', () => {
+  it('is the script, line for line, with the formula box marked', () => {
+    const lines = scriptLines(clipPieces('brief', 'Widget', PAGE)!)
+    expect(lines.map(l => l.text).join('\n')).toBe(briefScript('Widget', PAGE))
+    expect(lines.filter(l => l.formula).map(l => l.text)).toHaveLength(1)
+    expect(lines.find(l => l.formula)!.text).toMatch(/^W equals/)
   })
 })
 

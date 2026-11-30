@@ -418,7 +418,8 @@ Open:
 
 The maintainer's next round, sketched in `docs/classes-ami-v2-prototype.html` (open it in a
 browser; the room is simulated). The rules are pure and tested in `lib/classSitting.ts`; the
-bridges are in `CLASS_BRIDGES`, so the nightly job records them. Only §11.3 is wired into the app.
+bridges are in `CLASS_BRIDGES`, so the nightly job records them. §11.3 and §11.7 are wired into
+the app; the rest is the prototype and the plan.
 
 ### 11.1 It keeps going, then pauses
 
@@ -487,7 +488,26 @@ answered in the background is skipped, a vote takes the room's choice, and the M
 shows the class on the lock screen with play and pause. A truly closed browser can't play
 anything; this covers a locked phone and a hidden tab.
 
-### 11.7 Open questions
+### 11.7 Ami's canvas (built)
+
+Above the words on the board, a canvas fills in as Ami speaks about a concept, and clears for the
+next one (`lib/classCanvas.ts`, drawn by `components/ami/ClassCanvas.tsx`):
+
+| Piece | Where it comes from | When it appears |
+|---|---|---|
+| The figure | The concept page's own generated figure (`pageFigure`: its first `Media/Figures/*.svg` embed) | Drawn in left to right, a pen line at its edge, from the brief's start to the end of its first sentence |
+| A formula box | The brief's formula lines, the page's own LaTeX | When its first word is read |
+| The example's question | The example clip's title block, the page's words | When she starts reading it |
+| A line of working | Each inline equation in the example's working that states a number (`isWorking`) | At the word timing of that equation, numbered 1, 2, 3 |
+
+`canvasCues` builds the cues from the steps' read-alongs (the same word timings the highlight
+uses), so the canvas and the voice cannot disagree; `canvasAt` says what is up at a track time and
+how much of the figure is drawn. The newest piece is underlined in ink. Nothing is drawn for the
+class: a concept with no figure and no example shows only its formulas, and one with neither shows
+no canvas. Refreshers and bridges add nothing. The prototype shows it with the real Pure Premium
+and Loss Ratio figures.
+
+### 11.8 Open questions
 
 | | Question | Default if not decided |
 |---|---|---|

@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Loader2, MessageCircle, Pause, Play, RotateCcw, RotateCw, Send, X } from 'lucide-react'
 import { Ami } from '@/components/ami/Ami'
+import { ClassCanvas } from '@/components/ami/ClassCanvas'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -41,6 +42,7 @@ import { fromSlug, wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
 import { classBands, classTrackTime, useClassStore } from '@/stores/classStore'
 import { recordReviewAnswers } from '@/stores/quizStore'
+import { canvasCues } from '@/lib/classCanvas'
 
 // An exam's class, taught by Ami (docs/classes.md): the exam's concepts read
 // out loud from their pages, a question after each, the other candidates in
@@ -186,6 +188,11 @@ function ClassScreen({
     })
   }, [plan, data.pages, timings])
   const allWords = useMemo(() => stepWords.flatMap(w => w?.words ?? []), [stepWords])
+  // Ami's canvas: each concept's figure, formulas and working, cued to the words that bring them in.
+  const cues = useMemo(
+    () => canvasCues(plan.steps.map((s, i) => ({ kind: s.kind, concept: s.concept, start: s.start, seconds: s.seconds, along: stepWords[i]?.along ?? null })), data.pages),
+    [plan, stepWords, data.pages],
+  )
 
   // The word being said, read off the audio every frame while it plays.
   const current = stepWords[stepIndex] ?? null
@@ -317,7 +324,12 @@ function ClassScreen({
                 userId={userId}
               />
             ) : (
-              <Board step={step ? (step.concept ?? null) : null} words={current} active={active} />
+              <Board
+                step={step ? (step.concept ?? null) : null}
+                words={current}
+                active={active}
+                canvas={step?.concept && cues.get(step.concept) ? <ClassCanvas cues={cues.get(step.concept)!} time={classTrackTime} /> : null}
+              />
             )}
           </div>
         </div>
@@ -578,7 +590,7 @@ function ChatStrip({ room, examKey, onOpen, className }: { room: ClassRoom; exam
 }
 
 /** The words being said, the spoken one marked. */
-function Board({ step, words, active }: { step: string | null; words: StepWords | null; active: number | null }) {
+function Board({ step, words, active, canvas }: { step: string | null; words: StepWords | null; active: number | null; canvas?: React.ReactNode }) {
   const mathHtml = useMathHtml(words?.along.tokens ?? [])
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -588,6 +600,7 @@ function Board({ step, words, active }: { step: string | null; words: StepWords 
   return (
     <div ref={ref} className="class-board prose max-w-none py-2 text-[19px] dark:prose-invert prose-p:my-3 prose-p:leading-relaxed" aria-live="off">
       {step && <p className="!mb-1 !mt-0 text-sm font-semibold not-prose">{step}</p>}
+      {canvas && <div className="not-prose my-2">{canvas}</div>}
       {words?.along.blocks.map((block, i) => (
         <div
           key={i}

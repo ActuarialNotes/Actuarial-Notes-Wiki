@@ -221,6 +221,11 @@
   color: hsl(var(--background));
   box-shadow: 0 0 0 3px hsl(var(--foreground));
 }
+/* Ami's canvas: a piece arrives as it is said, and the newest is underlined in ink. */
+@keyframes class-canvas-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.class-canvas-in { animation: class-canvas-in 320ms var(--paper-ease, ease) both; }
+.class-canvas-new { box-shadow: inset 0 -2px 0 hsl(var(--foreground)); }
+@media (prefers-reduced-motion: reduce) { .class-canvas-in { animation: none; } }
 /* Highlight KaTeX equations as a single unit when their token is active.
    Target .katex directly (inline-block) so background fills the equation area. */
 .tts-tok--active .katex {

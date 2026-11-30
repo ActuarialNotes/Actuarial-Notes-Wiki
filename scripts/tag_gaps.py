@@ -22,18 +22,24 @@ come out of them:
 
 Each untagged (question, page) pair with evidence is a candidate, in a band:
 
-  clear   named, and quoted too (or named by two requirements)
-  likely  named once; or a head match with a quote; or quoted for two requirements no tagged page
-          teaches
-  weak    anything else — reported, never to be applied
+  propose  named; or a head match with a quote; or quoted for two requirements no tagged page
+           teaches. In Phase 1's blind review of 100 such rows on Exam P (clear and likely then, which
+           scored the same), none was wrong: two thirds were the question's own concept and the rest
+           a concept used in passing, nearly always one of the general pages below.
+  general  the same evidence, on a page `scripts/tag_gaps_broad.json` lists as `general`: a tool most
+           questions use in passing (*Expected Value*, *Independent Events*). Two thirds of these were
+           in passing in the review, so each needs a person to say whether the question is about it.
+  weak     anything else. In the review a third were right and a third wrong: never applied.
   broad   a page listed in `scripts/tag_gaps_broad.json`: a page about a whole field (*Probability*,
           *Random Variable*). Decision T2: a broad page is tagged only where the question is
           specifically about it, which a person decides, so it is never proposed; the question's
           narrower pages are. The report lists the pages evidence points at on more than
           `FREQUENT_SHARE` of a bank's questions, as candidates for that list.
 
-A tag with no requirement naming or quoting its page is **unsupported** — a review item, never an
-automatic removal (Phase 0 reads no text, so a tag can be right with nothing here to say so).
+A tag with no requirement naming or quoting its page is **unsupported**. Phase 1 found 47 of 50
+such tags right or close, so the list is not a removal list; it waits for the text channel (Phase 2).
+A tag on a **broad** page is listed too (decision T2: it belongs only where the question is about
+that page), as the wrong-tag review's starting point.
 
 A record entry checked against an earlier text of the question (`input_hash`) is skipped, and said
 so. The script edits nothing; it writes `.tag-gaps/<bank>.json` and `.tag-gaps/<bank>.md`.
@@ -70,7 +76,7 @@ import vault_links as VL  # noqa: E402
 OUT_DIR = AL.REPO_ROOT / ".tag-gaps"
 BROAD_FILE = Path(__file__).resolve().parent / "tag_gaps_broad.json"
 FREQUENT_SHARE = 0.10     # the report lists pages with evidence on more than this share of a bank's questions
-BANDS = ("clear", "likely", "weak", "broad")
+BANDS = ("propose", "general", "weak", "broad")
 _SPLIT = re.compile(r"\s*(?:,|;|/|&|\band\b|\bvs\.?\b|\bversus\b|\(|\))\s*", re.I)
 
 
@@ -169,29 +175,32 @@ class Candidate:
         return len(named), len(head), len(quoted)
 
 
-def classify(c: Candidate, broad: bool) -> str:
+def classify(c: Candidate, kind: str | None = None) -> str:
+    """The band; `kind` is `broad` or `general` for a page on those lists."""
     named, head, quoted = c.counts()
-    if broad:
+    if kind == "broad":
         return "broad"
-    if named and (quoted or named >= 2):
-        return "clear"
-    if named or (head and quoted):
-        return "likely"
     quoted_uncovered = {e.req for e in c.evidence if e.channel == "quoted" and e.req in c.uncovered}
-    if len(quoted_uncovered) >= 2:
-        return "likely"
-    return "weak"
+    if not (named or (head and quoted) or len(quoted_uncovered) >= 2):
+        return "weak"
+    return "general" if kind == "general" else "propose"
+
+
+def page_lists(path: Path = BROAD_FILE) -> dict[str, set[str]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {"broad": set(data["pages"]), "general": set(data.get("general", []))}
 
 
 def broad_pages(path: Path = BROAD_FILE) -> set[str]:
-    return set(json.loads(path.read_text(encoding="utf-8"))["pages"])
+    return page_lists(path)["broad"]
 
 
 def analyse(exam: dict, root: Path = AL.REPO_ROOT, record: dict | None = None) -> dict:
     bank = exam["bank"]
     record = record if record is not None else AL.load_record(bank)
     out = {"exam": exam["page"][:-3], "bank": bank, "recorded": record is not None, "questions": 0,
-           "stale": [], "not_checked": [], "candidates": [], "unsupported": [], "gaps": [], "frequent_pages": []}
+           "stale": [], "not_checked": [], "candidates": [], "unsupported": [], "broad_tags": [], "gaps": [],
+           "frequent_pages": []}
     if record is None:
         return out
     pages = AL.Pages(exam, root)
@@ -267,13 +276,14 @@ def analyse(exam: dict, root: Path = AL.REPO_ROOT, record: dict | None = None) -
         support[sid] = {"path": rel, "tags": sup, "requirements": len(entry.get("requirements") or [])}
 
     n = max(out["questions"], 1)
-    broad = broad_pages()
+    lists = page_lists()
+    broad, general = lists["broad"], lists["general"]
     out["frequent_pages"] = sorted(({"page": p, "share": round(k / n, 3), "broad": p in broad}
                                     for p, k in seen_on.items() if k / n > FREQUENT_SHARE),
                                    key=lambda d: -d["share"])
     for sid, cands in per_q.items():
         for c in cands.values():
-            c.band = classify(c, c.page in broad)
+            c.band = classify(c, "broad" if c.page in broad else "general" if c.page in general else None)
             named, head, quoted = c.counts()
             out["candidates"].append({
                 "question": sid, "path": c.path, "page": c.page, "band": c.band,
@@ -281,6 +291,9 @@ def analyse(exam: dict, root: Path = AL.REPO_ROOT, record: dict | None = None) -
                 "evidence": [{k: v for k, v in e.__dict__.items() if v is not None} for e in c.evidence],
             })
     for sid, s in support.items():
+        for page in s["tags"]:
+            if page in broad:
+                out["broad_tags"].append({"question": sid, "path": s["path"], "page": page})
         if not s["requirements"]:
             continue
         for page, evs in s["tags"].items():
@@ -303,8 +316,8 @@ def analyse(exam: dict, root: Path = AL.REPO_ROOT, record: dict | None = None) -
 def summary(r: dict) -> dict:
     bands = Counter(c["band"] for c in r["candidates"])
     return {"questions": r["questions"], **{b: bands.get(b, 0) for b in BANDS},
-            "questions_with_clear": len({c["question"] for c in r["candidates"] if c["band"] == "clear"}),
-            "unsupported": len(r["unsupported"]), "gaps": len(r["gaps"]), "stale": len(r["stale"]),
+            "questions_with_propose": len({c["question"] for c in r["candidates"] if c["band"] == "propose"}),
+            "unsupported": len(r["unsupported"]), "broad_tags": len(r["broad_tags"]), "gaps": len(r["gaps"]), "stale": len(r["stale"]),
             "not_checked": len(r["not_checked"])}
 
 
@@ -321,11 +334,12 @@ def markdown(r: dict) -> str:
              "See `docs/tagging-gaps-plan.md`.", "",
              f"- Questions read: {s['questions']} (skipped: {s['stale']} changed since checked, "
              f"{s['not_checked']} never checked)",
-             f"- Candidate tags: {s['clear']} clear on {s['questions_with_clear']} questions, {s['likely']} likely, "
-             f"{s['weak']} weak, {s['broad']} on broad pages",
+             f"- Candidate tags: {s['propose']} to propose on {s['questions_with_propose']} questions, "
+             f"{s['general']} on general pages, {s['weak']} weak, {s['broad']} on broad pages",
+             f"- Existing tags on broad pages: {s['broad_tags']}",
              f"- Tags nothing in the record supports: {s['unsupported']}",
              f"- Concepts named with no page: {s['gaps']}", ""]
-    for band in ("clear", "likely"):
+    for band in ("propose", "general"):
         rows = [c for c in r["candidates"] if c["band"] == band]
         lines += [f"## {band.capitalize()} ({len(rows)})", "",
                   "| Question | Add | Named | Quoted | Evidence |", "|---|---|---|---|---|"]
@@ -339,9 +353,13 @@ def markdown(r: dict) -> str:
               "(decision T2); add another there if it is about a whole field rather than one idea.", ""]
     lines += [f"- {b['page']}: {round(b['share'] * 100)}%{' (broad)' if b['broad'] else ''}"
               for b in r["frequent_pages"]] + [""]
-    lines += [f"## Unsupported tags ({len(r['unsupported'])})", "",
-              "No requirement names or quotes the page. Review only: a tag can be right with nothing here "
-              "to show it.", "", "| Question | Tag |", "|---|---|"]
+    lines += [f"## Existing tags on broad pages ({len(r['broad_tags'])})", "",
+              "Decision T2: a broad page is tagged only where the question is about it. Review each.", "",
+              "| Question | Tag |", "|---|---|"]
+    lines += [f"| {u['question']} | {u['page']} |" for u in r["broad_tags"]]
+    lines += ["", f"## Unsupported tags ({len(r['unsupported'])})", "",
+              "No requirement names or quotes the page. Not a removal list: in Phase 1, 47 of 50 such tags "
+              "were right or close.", "", "| Question | Tag |", "|---|---|"]
     lines += [f"| {u['question']} | {u['page']}{' (broad)' if u['broad'] else ''} |" for u in r["unsupported"]]
     lines += ["", f"## Concepts with no page ({len(r['gaps'])})", "",
               "For the concept-gap list (decision T3). *Nearest* is the page to tag meanwhile.", "",
@@ -370,7 +388,7 @@ def find_exam(key: str) -> dict:
 def sample(r: dict, per_band: int, seed: int = 20261130) -> dict:
     import random
     rng = random.Random(seed)
-    pools = {b: [c for c in r["candidates"] if c["band"] == b] for b in ("clear", "likely", "weak")}
+    pools = {b: [c for c in r["candidates"] if c["band"] == b] for b in ("propose", "general", "weak")}
     pools["unsupported"] = [u for u in r["unsupported"] if not u["broad"]]
     rows = []
     for source, pool in pools.items():
@@ -458,9 +476,9 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             write(r)
             s = summary(r)
-            print(f"{exam['exam_id']:>8} {s['questions']:4} questions  clear {s['clear']:4} "
-                  f"({s['questions_with_clear']} q)  likely {s['likely']:4}  weak {s['weak']:4}  "
-                  f"broad {s['broad']:4}  unsupported {s['unsupported']:4}  gaps {s['gaps']:4}  "
+            print(f"{exam['exam_id']:>8} {s['questions']:4} questions  propose {s['propose']:4} "
+                  f"({s['questions_with_propose']} q)  general {s['general']:4}  weak {s['weak']:4}  "
+                  f"broad {s['broad']:4}  broad tags {s['broad_tags']:4}  gaps {s['gaps']:4}  "
                   f"stale {s['stale']}")
         return 0
 

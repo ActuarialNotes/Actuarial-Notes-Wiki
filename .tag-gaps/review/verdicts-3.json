@@ -1,0 +1,252 @@
+[
+ {
+  "row": 101,
+  "verdict": "partial",
+  "note": "The solution rests on the geometric mean 1/p and a memoryless restart; expected value is only the quantity asked for."
+ },
+ {
+  "row": 102,
+  "verdict": "yes",
+  "note": "Finding k by setting the density's total area to 1 is a step of its own before the mean is integrated."
+ },
+ {
+  "row": 103,
+  "verdict": "yes",
+  "note": "Works with a continuous density: integrates it for the mean to find alpha, then for P(R > 0.5)."
+ },
+ {
+  "row": 104,
+  "verdict": "yes",
+  "note": "The answer is the second moment from E(X^2) = sigma^2 + mu^2, the variance identity; the trap is reporting the variance."
+ },
+ {
+  "row": 105,
+  "verdict": "partial",
+  "note": "Splits P(sports) into its multiple-car and one-car parts, a partition used in passing; the question is mostly multiplication and subtraction."
+ },
+ {
+  "row": 106,
+  "verdict": "yes",
+  "note": "Computes the expected payment E[(X-3)+] as P(X>3) times the expected excess given X>3."
+ },
+ {
+  "row": 107,
+  "verdict": "yes",
+  "note": "Gets E[X^2] = Var(X) + E[X]^2 for the claim size as a step of its own in the compound variance."
+ },
+ {
+  "row": 108,
+  "verdict": "yes",
+  "note": "Finds the probability that a sum of independent normals exceeds a threshold, from the sum's mean and SD."
+ },
+ {
+  "row": 109,
+  "verdict": "partial",
+  "note": "Weights P(Y <= 3 | X = 2) by P(X = 2) implicitly; the question is about a joint CDF."
+ },
+ {
+  "row": 110,
+  "verdict": "yes",
+  "note": "Sums the given discrete PMF over values (via telescoping) to get both probabilities."
+ },
+ {
+  "row": 111,
+  "verdict": "no",
+  "note": "A Bayes calculation with events (transfer composition and colour drawn); no conditional distribution of a random variable is used."
+ },
+ {
+  "row": 112,
+  "verdict": "yes",
+  "note": "Normalises the density to find k and integrates it for each tail probability."
+ },
+ {
+  "row": 113,
+  "verdict": "yes",
+  "note": "Uses the sampling distribution of the mean, N(2500, 500^2/100), to find the 99th percentile of the mean."
+ },
+ {
+  "row": 114,
+  "verdict": "yes",
+  "note": "The answer is read off cumulative Poisson probabilities P(N <= K)."
+ },
+ {
+  "row": 115,
+  "verdict": "no",
+  "note": "Bayes' theorem with events; no conditional distribution of one random variable given another."
+ },
+ {
+  "row": 116,
+  "verdict": "yes",
+  "note": "Uses the uniform's second moment to find a, then the uniform percentile for Y."
+ },
+ {
+  "row": 117,
+  "verdict": "yes",
+  "note": "Variance of a sum of five independent lifetimes, then its square root."
+ },
+ {
+  "row": 118,
+  "verdict": "yes",
+  "note": "Var(2X+3) = 4 Var(X), the variance of a linear function."
+ },
+ {
+  "row": 119,
+  "verdict": "yes",
+  "note": "Starts from the three-event inclusion-exclusion formula and simplifies it."
+ },
+ {
+  "row": 120,
+  "verdict": "partial",
+  "note": "The main solution uses Poisson probabilities; the binomial appears only as an optional shortcut."
+ },
+ {
+  "row": 121,
+  "verdict": "partial",
+  "note": "The mode is found by maximising the given density; the PDF is the object, but the question practises calculus for a mode."
+ },
+ {
+  "row": 122,
+  "verdict": "yes",
+  "note": "Variance of (X+Y)/2 for independent X and Y, then the coefficient of variation."
+ },
+ {
+  "row": 123,
+  "verdict": "yes",
+  "note": "Computes E[min(X,180)] by integrating the function of X against the uniform density."
+ },
+ {
+  "row": 124,
+  "verdict": "partial",
+  "note": "Events A and B are only named; the question is about the addition rule and conditional probability."
+ },
+ {
+  "row": 125,
+  "verdict": "partial",
+  "note": "Reads probabilities off a given PMF table; the question practises independence and enumerating pairs."
+ },
+ {
+  "row": 126,
+  "verdict": "yes",
+  "note": "Uses Var(X+Y) with covariance to get Cov, then Var(X + 100 + 1.1Y) with the scaling and shift rules."
+ },
+ {
+  "row": 127,
+  "verdict": "yes",
+  "note": "Uses the counting form |B ∩ C| = |B| + |C| - |B ∪ C| to split the patients into categories."
+ },
+ {
+  "row": 128,
+  "verdict": "no",
+  "note": "A conditional mean of an exponential given T < 10; no benefit limit appears."
+ },
+ {
+  "row": 129,
+  "verdict": "partial",
+  "note": "Independence gives P(all four <= theta) as a product; the question practises order statistics."
+ },
+ {
+  "row": 130,
+  "verdict": "no",
+  "note": "Solves for the exponential mean from a survival probability; no percentile is computed."
+ },
+ {
+  "row": 131,
+  "verdict": "partial",
+  "note": "Only the alternative route multiplies sequential conditional probabilities; the main solution is hypergeometric."
+ },
+ {
+  "row": 132,
+  "verdict": "yes",
+  "note": "Accumulates the Poisson CDF to find the smallest n with P(X <= n) >= 0.75."
+ },
+ {
+  "row": 133,
+  "verdict": "yes",
+  "note": "Policy 1 pays min(X,4), and its expected payment is the limited expected value."
+ },
+ {
+  "row": 134,
+  "verdict": "yes",
+  "note": "Computes Var(X) = E[X^2] - E[X]^2 for a continuous density."
+ },
+ {
+  "row": 135,
+  "verdict": "partial",
+  "note": "The work is the variance of a sum; the standard deviation is only its square root at the end."
+ },
+ {
+  "row": 136,
+  "verdict": "yes",
+  "note": "Integrates the density into the CDF and takes F differences for both probabilities."
+ },
+ {
+  "row": 137,
+  "verdict": "partial",
+  "note": "The event 'either loss is more than twice the other' is just stated; the question is a double integral over independent exponentials."
+ },
+ {
+  "row": 138,
+  "verdict": "yes",
+  "note": "Gets E[X^2] from Var(X) + E[X]^2 for the Poisson."
+ },
+ {
+  "row": 139,
+  "verdict": "yes",
+  "note": "Applies Var(S) = lambda E[X^2] for a Poisson number of claims, the compound Poisson variance."
+ },
+ {
+  "row": 140,
+  "verdict": "partial",
+  "note": "Only evaluates the given CDF at 2; the question practises independence and the complement of 'none fails'."
+ },
+ {
+  "row": 141,
+  "verdict": "yes",
+  "note": "Counts the pairs in each (R, D) cell with binomial coefficients over C(10,2)."
+ },
+ {
+  "row": 142,
+  "verdict": "yes",
+  "note": "The median is the 50th percentile, found from the exponential's percentile formula."
+ },
+ {
+  "row": 143,
+  "verdict": "yes",
+  "note": "The win probability is 1/C(30,6), a counting step of its own."
+ },
+ {
+  "row": 144,
+  "verdict": "yes",
+  "note": "The disjoint case is one endpoint of the range, where P(union) = P(c) + P(i)."
+ },
+ {
+  "row": 145,
+  "verdict": "yes",
+  "note": "Var of a sum of independent profits is the sum of the variances."
+ },
+ {
+  "row": 146,
+  "verdict": "partial",
+  "note": "SD is the square root of the summed variance; the question practises a sum of independent normals."
+ },
+ {
+  "row": 147,
+  "verdict": "yes",
+  "note": "Sums the joint probability function over y to get X's marginal, then its variance."
+ },
+ {
+  "row": 148,
+  "verdict": "partial",
+  "note": "Takes the square root of the Poisson variance; the question practises scaling the Poisson rate."
+ },
+ {
+  "row": 149,
+  "verdict": "yes",
+  "note": "Integrates the density up to m and sets the area to 0.5."
+ },
+ {
+  "row": 150,
+  "verdict": "no",
+  "note": "A single variable's density and E|X-2|; no joint density appears."
+ }
+]

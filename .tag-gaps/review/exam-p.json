@@ -9,8 +9,8 @@
    "question": "p-653",
    "path": "questions/exam-p/p-653.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Multiplies probabilities across independent dice and independent rolls to get the match probability.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -24,8 +24,8 @@
    "question": "p-215",
    "path": "questions/exam-p/p-215.md",
    "page": "Loss Random Variable",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Turns the median of the payment (X-1)+ into a probability about the loss X.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -39,8 +39,8 @@
    "question": "p-028",
    "path": "questions/exam-p/p-028.md",
    "page": "Cumulative Distribution Function (CDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Uses the exponential CDF F(t)=1-e^{-λt} to calibrate and then evaluate P(T≤80).",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -54,8 +54,8 @@
    "question": "p-635",
    "path": "questions/exam-p/p-635.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Variances of independent exponentials add for both X+Y+Z and X-Y.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -69,8 +69,8 @@
    "question": "p-619",
    "path": "questions/exam-p/p-619.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Expected value enters only as the Poisson mean and adding means; the question is about the Poisson pmf.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -84,8 +84,8 @@
    "question": "p-225",
    "path": "questions/exam-p/p-225.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Variance is only the last step, 1/λ² of an exponential; the work is solving F(2)=1.9F(1).",
    "_hidden": {
     "source": "unsupported"
    },
@@ -95,8 +95,8 @@
    "question": "p-504",
    "path": "questions/exam-p/p-504.md",
    "page": "Uniform Continuous Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Uses the uniform percentile (1-q)a+qb on [2,10].",
    "_hidden": {
     "source": "unsupported"
    },
@@ -106,8 +106,8 @@
    "question": "p-555",
    "path": "questions/exam-p/p-555.md",
    "page": "Percentile",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Places 290 at the 80th percentile of a normal sum; the question is about the sum of normals, the percentile is a z lookup.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -121,8 +121,8 @@
    "question": "p-410",
    "path": "questions/exam-p/p-410.md",
    "page": "Independent Events",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Independence of the two tornado losses is used once, (0.5)², in a joint CDF question.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -136,8 +136,8 @@
    "question": "p-253",
    "path": "questions/exam-p/p-253.md",
    "page": "Covariance",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Variance of an independent linear combination; covariance never appears (zero by independence).",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -151,8 +151,8 @@
    "question": "p-629",
    "path": "questions/exam-p/p-629.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Solves for a from E(Y²) then applies Var = E(Y²) - E(Y)².",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -166,8 +166,8 @@
    "question": "p-501",
    "path": "questions/exam-p/p-501.md",
    "page": "Predictive Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Solved with a hypergeometric count; no predictive (posterior) distribution is involved.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -181,8 +181,8 @@
    "question": "p-031",
    "path": "questions/exam-p/p-031.md",
    "page": "Combinatorics",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Counts outcomes with multinomial coefficients such as 4!/(2!2!).",
    "_hidden": {
     "source": "unsupported"
    },
@@ -192,8 +192,8 @@
    "question": "p-656",
    "path": "questions/exam-p/p-656.md",
    "page": "Multivariate Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Sums cells of a given joint (trinomial) probability function.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -207,8 +207,8 @@
    "question": "p-569",
    "path": "questions/exam-p/p-569.md",
    "page": "The Law of Total Probability",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Counts independent hail and theft events directly; no conditioning on a partition.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -222,8 +222,8 @@
    "question": "p-333",
    "path": "questions/exam-p/p-333.md",
    "page": "Hypergeometric Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Direct hypergeometric probability C(10,3)C(7,3)/C(17,6).",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -237,8 +237,8 @@
    "question": "p-676",
    "path": "questions/exam-p/p-676.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Variance of a sum of independent Poisson counts is the sum of variances.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -252,8 +252,8 @@
    "question": "p-452",
    "path": "questions/exam-p/p-452.md",
    "page": "Linear Combinations of Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Mean and variance of a sum of 25 independent normals (SD scales by √25).",
    "_hidden": {
     "source": "unsupported"
    },
@@ -263,8 +263,8 @@
    "question": "p-402",
    "path": "questions/exam-p/p-402.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Uses E[X²]=Var+mean² to solve for the Poisson λ.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -274,8 +274,8 @@
    "question": "p-231",
    "path": "questions/exam-p/p-231.md",
    "page": "Normal Approximation",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "The profit is exactly normal; no approximation of a sum is used.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -289,8 +289,8 @@
    "question": "p-962",
    "path": "questions/exam-p/p-962.md",
    "page": "Policy Limit",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Expected payment E[min(X,3000)] under a limit for an exponential loss.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -304,8 +304,8 @@
    "question": "p-449",
    "path": "questions/exam-p/p-449.md",
    "page": "Joint Cumulative Distribution Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Recovers a rectangle's probability from four joint CDF corners.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -319,8 +319,8 @@
    "question": "p-130",
    "path": "questions/exam-p/p-130.md",
    "page": "Probability Addition Rule",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Applies P(E∪H)=P(E)+P(H)-P(E∩H) to find the intersection.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -334,8 +334,8 @@
    "question": "p-928",
    "path": "questions/exam-p/p-928.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Uses the hypergeometric mean nK/N; expected value is the named formula rather than a computed step.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -345,8 +345,8 @@
    "question": "p-632",
    "path": "questions/exam-p/p-632.md",
    "page": "Policy Limit",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Expected value of the capped benefit 30·min(X,3), a limit applied to a binomial count.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -360,8 +360,8 @@
    "question": "p-459",
    "path": "questions/exam-p/p-459.md",
    "page": "Sampling Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Sampling distribution of the sample mean with SD σ/√n via the CLT.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -375,8 +375,8 @@
    "question": "p-069",
    "path": "questions/exam-p/p-069.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Var(X+Y) with covariance, then variance of a sum of 100 independent totals.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -390,8 +390,8 @@
    "question": "p-110",
    "path": "questions/exam-p/p-110.md",
    "page": "Joint Probability Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Builds joint probabilities P(X=x,Y=y) from marginal times conditional and sums the cells.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -405,8 +405,8 @@
    "question": "p-076",
    "path": "questions/exam-p/p-076.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Finds the marginal of X and computes Var(X)=E[X²]-E[X]².",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -420,8 +420,8 @@
    "question": "p-247",
    "path": "questions/exam-p/p-247.md",
    "page": "Joint Probability Density Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "The joint distribution is a discrete table; no joint density is used.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -435,8 +435,8 @@
    "question": "p-112",
    "path": "questions/exam-p/p-112.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Reads the density of the continuous part as the CDF's slope and integrates x f(x).",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -450,8 +450,8 @@
    "question": "p-149",
    "path": "questions/exam-p/p-149.md",
    "page": "Conditional Probability",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Multiplies by the conditional probability 4/9 that the 12th is damaged given the first 11.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -465,8 +465,8 @@
    "question": "p-004",
    "path": "questions/exam-p/p-004.md",
    "page": "Mutually Exclusive Events",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Adds the two disjoint same-colour cases once; the question is driven by independence of the urns.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -480,8 +480,8 @@
    "question": "p-536",
    "path": "questions/exam-p/p-536.md",
    "page": "Sample Space",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Writes events as sets of outcomes to see nesting and disjointness; the sample space idea is background.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -495,8 +495,8 @@
    "question": "p-311",
    "path": "questions/exam-p/p-311.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "E(Z) and E(Z²) are intermediate moments for a variance question on a function of a joint pmf.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -510,8 +510,8 @@
    "question": "p-184",
    "path": "questions/exam-p/p-184.md",
    "page": "Inclusion-Exclusion Principle",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Three-set inclusion-exclusion to count the union.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -525,8 +525,8 @@
    "question": "p-617",
    "path": "questions/exam-p/p-617.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Conditional variance via E[T²|F=1]-E[T|F=1]².",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -540,8 +540,8 @@
    "question": "p-182",
    "path": "questions/exam-p/p-182.md",
    "page": "Inclusion-Exclusion Principle",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Solves Venn-diagram regions from overlap counts rather than applying the inclusion-exclusion formula.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -555,8 +555,8 @@
    "question": "p-637",
    "path": "questions/exam-p/p-637.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Independence justifies the √n SD scaling, but the question is a CLT normal approximation.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -570,8 +570,8 @@
    "question": "p-388",
    "path": "questions/exam-p/p-388.md",
    "page": "Frequency Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "No claim-count distribution; the benefit is a zero/exponential mixture.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -585,8 +585,8 @@
    "question": "p-388",
    "path": "questions/exam-p/p-388.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Law of total variance (or E[X²]-E[X]²) for the mixture benefit.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -600,8 +600,8 @@
    "question": "p-411",
    "path": "questions/exam-p/p-411.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Marginal of Y then Var(Y)=E[Y²]-E[Y]².",
    "_hidden": {
     "source": "unsupported"
    },
@@ -611,8 +611,8 @@
    "question": "p-116",
    "path": "questions/exam-p/p-116.md",
    "page": "Normal Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Standardizes the binomial to a normal and uses z=1.282 for the 10% tail.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -626,8 +626,8 @@
    "question": "p-168",
    "path": "questions/exam-p/p-168.md",
    "page": "Transformations of Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Mean and SD of the linear transformation Y=1.04X+5.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -641,8 +641,8 @@
    "question": "p-457",
    "path": "questions/exam-p/p-457.md",
    "page": "Binomial Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "No binomial; the visits are Poisson mixed over the illness count.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -656,8 +656,8 @@
    "question": "p-480",
    "path": "questions/exam-p/p-480.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Per-policy variance from moments, then variance of a sum of 144 independent counts.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -667,8 +667,8 @@
    "question": "p-032",
    "path": "questions/exam-p/p-032.md",
    "page": "Cumulative Distribution Function (CDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Integrates the density to the survival function 1-F(x) for the conditional probability.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -682,8 +682,8 @@
    "question": "p-453",
    "path": "questions/exam-p/p-453.md",
    "page": "Uniform Continuous Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "The uniform density 1/480 is just the given loss distribution; the question is about a mixed payment variable.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -697,8 +697,8 @@
    "question": "p-935",
    "path": "questions/exam-p/p-935.md",
    "page": "Geometric Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Survival to year k is 0.9^k, a geometric tail, but the question is an expected present value, not a geometric probability.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -708,8 +708,8 @@
    "question": "p-679",
    "path": "questions/exam-p/p-679.md",
    "page": "Loss Random Variable",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Translates a payment over 500 under deductible d into a loss over 500+d.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -723,8 +723,8 @@
    "question": "p-242",
    "path": "questions/exam-p/p-242.md",
    "page": "Independent Events",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Uses independence of the random variables X and Z to factor E[ZX]; the question practises variance, and the page is about events.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -734,8 +734,8 @@
    "question": "p-243",
    "path": "questions/exam-p/p-243.md",
    "page": "Policy Limit",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The benefit is capped at 100, so the expected benefit is computed on min(50M, 100).",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -749,8 +749,8 @@
    "question": "p-903",
    "path": "questions/exam-p/p-903.md",
    "page": "Binomial Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Needs the binomial variance np(1-p) = 5/2 for the covariance.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -764,8 +764,8 @@
    "question": "p-418",
    "path": "questions/exam-p/p-418.md",
    "page": "Independent Events",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Each two-year outcome's probability is a product of the years' probabilities, by independence.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -779,8 +779,8 @@
    "question": "p-308",
    "path": "questions/exam-p/p-308.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes the payment's variance from its two moments and takes the square root.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -794,8 +794,8 @@
    "question": "p-168",
    "path": "questions/exam-p/p-168.md",
    "page": "Central Limit Theorem",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Claims are exactly normal, so the sample mean is normal without the CLT; only the n-scaling of the mean's SD is used.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -805,8 +805,8 @@
    "question": "p-522",
    "path": "questions/exam-p/p-522.md",
    "page": "Median",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Recovers the exponential mean from the median via F(m) = 0.5.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -820,8 +820,8 @@
    "question": "p-423",
    "path": "questions/exam-p/p-423.md",
    "page": "Conditional Probability Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Uses conditional probability of events from a two-by-two table, not a conditional distribution of one random variable given another.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -835,8 +835,8 @@
    "question": "p-219",
    "path": "questions/exam-p/p-219.md",
    "page": "Uniform Continuous Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes E[min(X, d)] from the uniform density on [0, 450].",
    "_hidden": {
     "source": "unsupported"
    },
@@ -846,8 +846,8 @@
    "question": "p-192",
    "path": "questions/exam-p/p-192.md",
    "page": "Sample Space",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Solution checks events for mutual exclusivity; the sample space itself plays no part.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -861,8 +861,8 @@
    "question": "p-293",
    "path": "questions/exam-p/p-293.md",
    "page": "Moment",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Takes first and second moments only as a step to the variance of X + Y.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -876,8 +876,8 @@
    "question": "p-533",
    "path": "questions/exam-p/p-533.md",
    "page": "Combination",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Probability is C(6,3)/C(10,3), a ratio of combination counts.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -891,8 +891,8 @@
    "question": "p-473",
    "path": "questions/exam-p/p-473.md",
    "page": "Mixture Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Payment is a point mass at 0 plus a uniform piece and its moments are weighted by those pieces, but it is a deductible/variance question, not a mixture of distributions.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -906,8 +906,8 @@
    "question": "p-606",
    "path": "questions/exam-p/p-606.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes the conditional variance as E[X^2|Y=1] - E[X|Y=1]^2.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -921,8 +921,8 @@
    "question": "p-373",
    "path": "questions/exam-p/p-373.md",
    "page": "Joint Probability Density Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Marginalises a discrete joint probability function; the page is about continuous joint densities.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -936,8 +936,8 @@
    "question": "p-171",
    "path": "questions/exam-p/p-171.md",
    "page": "Covariance",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Maximises Var(XY) and sums probabilities; no covariance is used.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -947,8 +947,8 @@
    "question": "p-an-004",
    "path": "questions/exam-p/p-an-004.md",
    "page": "Policy Limit",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The maximum payment of 500 creates the 0.3 point mass at 500 that decides the answer.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -962,8 +962,8 @@
    "question": "p-064",
    "path": "questions/exam-p/p-064.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Integrates the density to a CDF, differentiates the maximum's CDF to a density and integrates y g(y).",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -977,8 +977,8 @@
    "question": "p-513",
    "path": "questions/exam-p/p-513.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Variance of the area from E[A^2] - E[A]^2.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -988,8 +988,8 @@
    "question": "p-396",
    "path": "questions/exam-p/p-396.md",
    "page": "Exponential Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "The loss density is kx^0.25 on (0,100), not exponential.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1003,8 +1003,8 @@
    "question": "p-563",
    "path": "questions/exam-p/p-563.md",
    "page": "Payment Random Variable",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The payment is the loss capped at 1000, min(X, 1000), and its mean is the answer.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1014,8 +1014,8 @@
    "question": "p-537",
    "path": "questions/exam-p/p-537.md",
    "page": "Binomial Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Only 1 - (1-p)^3 for at least one evacuation; it is a complement of independent years, not a binomial count.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1025,8 +1025,8 @@
    "question": "p-472",
    "path": "questions/exam-p/p-472.md",
    "page": "Discrete Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Uses the binomial pmf specifically; the general discrete-distribution page is too broad to be what is practised.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1036,8 +1036,8 @@
    "question": "p-474",
    "path": "questions/exam-p/p-474.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Variance of the sum of independent exponentials, solved for the second mean.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1047,8 +1047,8 @@
    "question": "p-174",
    "path": "questions/exam-p/p-174.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Variance of the mixed claim amount from its first two moments.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1058,8 +1058,8 @@
    "question": "p-526",
    "path": "questions/exam-p/p-526.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Independence lets the variances add, but the question practises the normal approximation of a sum.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -1073,8 +1073,8 @@
    "question": "p-353",
    "path": "questions/exam-p/p-353.md",
    "page": "Conditional Probability Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Conditions one random variable on an event about itself, P(X<=3 | X>=2.5); not a conditional distribution given another variable.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1088,8 +1088,8 @@
    "question": "p-348",
    "path": "questions/exam-p/p-348.md",
    "page": "Uniform Continuous Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "P(loss > 30) = 0.7 read off the uniform on [0,100] is the key probability.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1103,8 +1103,8 @@
    "question": "p-421",
    "path": "questions/exam-p/p-421.md",
    "page": "Median",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Recovers the exponential mean from the median before finding the 87.5th percentile.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1118,8 +1118,8 @@
    "question": "p-266",
    "path": "questions/exam-p/p-266.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Integrates the density from 10 to 25 to get P(X < 25).",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -1133,8 +1133,8 @@
    "question": "p-467",
    "path": "questions/exam-p/p-467.md",
    "page": "Multivariate Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes E[Y/X] by summing over the cells of the joint probability function.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1148,8 +1148,8 @@
    "question": "p-046",
    "path": "questions/exam-p/p-046.md",
    "page": "Geometric Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Failure-year probabilities are the geometric pmf (0.6)^(k-1)(0.4).",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1163,8 +1163,8 @@
    "question": "p-207",
    "path": "questions/exam-p/p-207.md",
    "page": "Continuous Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Only evaluates the CDF at V and takes 1 - F(V); the general distribution page is too broad.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1174,8 +1174,8 @@
    "question": "p-048",
    "path": "questions/exam-p/p-048.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Integrates against the density, but the question practises the limited expected value E[X ^ 2].",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1189,8 +1189,8 @@
    "question": "p-307",
    "path": "questions/exam-p/p-307.md",
    "page": "Normal Approximation",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Benefits are exactly normal, so the sample mean is standardised exactly; only the sigma/sqrt(n) form matches the approximation.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1204,8 +1204,8 @@
    "question": "p-539",
    "path": "questions/exam-p/p-539.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Variance of the average: the 1/3 enters squared and independent variances add.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1219,8 +1219,8 @@
    "question": "p-638",
    "path": "questions/exam-p/p-638.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Conditional variance of B given S = 2 from its two conditional moments.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -1234,8 +1234,8 @@
    "question": "p-549",
    "path": "questions/exam-p/p-549.md",
    "page": "Permutation",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "The intended route is a symmetry argument (2/5); circular permutation counting appears only as a check.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -1249,8 +1249,8 @@
    "question": "p-122",
    "path": "questions/exam-p/p-122.md",
    "page": "Discrete Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "A hypergeometric count with combinations; the general discrete-distribution page is too broad.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1260,8 +1260,8 @@
    "question": "p-039",
    "path": "questions/exam-p/p-039.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Independence of the two groups gives the 2P(1-P) step; the question practises binomial probabilities.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1271,8 +1271,8 @@
    "question": "p-158",
    "path": "questions/exam-p/p-158.md",
    "page": "Cumulative Distribution Function (CDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Uses 1 - P(N <= 2) once; the question practises the Poisson sum.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1286,8 +1286,8 @@
    "question": "p-517",
    "path": "questions/exam-p/p-517.md",
    "page": "Conditional and Marginal Probability Functions",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Finds the marginal of X to solve for q and the marginal of Y for its variance.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1297,8 +1297,8 @@
    "question": "p-315",
    "path": "questions/exam-p/p-315.md",
    "page": "Normal Approximation",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Exact normal probabilities of lognormal losses; no approximation of a sum is involved.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1312,8 +1312,8 @@
    "question": "p-937",
    "path": "questions/exam-p/p-937.md",
    "page": "Marginal Probability Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Reads P(X=1) and P(Y=1) off the table margins as a small step to a covariance/correlation question.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1327,8 +1327,8 @@
    "question": "p-an-002",
    "path": "questions/exam-p/p-an-002.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Computes an expected payment, but expected value is too general; the question practises deductibles and limits.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1338,8 +1338,8 @@
    "question": "p-163",
    "path": "questions/exam-p/p-163.md",
    "page": "Limited Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Sets E[min(X,180)] for the uniform loss equal to 144 and solves for b.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1353,8 +1353,8 @@
    "question": "p-224",
    "path": "questions/exam-p/p-224.md",
    "page": "Normal Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "The density is proportional to 1/(t+1), not normal; symmetry alone is used.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1368,8 +1368,8 @@
    "question": "p-501",
    "path": "questions/exam-p/p-501.md",
    "page": "Combinatorics",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Hypergeometric probability built from combination counts C(8,2)C(2,1)/C(10,3).",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1379,8 +1379,8 @@
    "question": "p-621",
    "path": "questions/exam-p/p-621.md",
    "page": "Cumulative Distribution Function (CDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Uses F(25) - F(5) once; the question practises the memoryless property.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1394,8 +1394,8 @@
    "question": "p-529",
    "path": "questions/exam-p/p-529.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Independence is what makes the sum Poisson(0.5); the question practises Poisson sums.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1405,8 +1405,8 @@
    "question": "p-357",
    "path": "questions/exam-p/p-357.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "The solution rests on the geometric mean 1/p and a memoryless restart; expected value is only the quantity asked for.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1416,8 +1416,8 @@
    "question": "p-052",
    "path": "questions/exam-p/p-052.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Finding k by setting the density's total area to 1 is a step of its own before the mean is integrated.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -1431,8 +1431,8 @@
    "question": "p-628",
    "path": "questions/exam-p/p-628.md",
    "page": "Continuous Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Works with a continuous density: integrates it for the mean to find alpha, then for P(R > 0.5).",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1442,8 +1442,8 @@
    "question": "p-667",
    "path": "questions/exam-p/p-667.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The answer is the second moment from E(X^2) = sigma^2 + mu^2, the variance identity; the trap is reporting the variance.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1457,8 +1457,8 @@
    "question": "p-259",
    "path": "questions/exam-p/p-259.md",
    "page": "The Law of Total Probability",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Splits P(sports) into its multiple-car and one-car parts, a partition used in passing; the question is mostly multiplication and subtraction.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -1472,8 +1472,8 @@
    "question": "p-337",
    "path": "questions/exam-p/p-337.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes the expected payment E[(X-3)+] as P(X>3) times the expected excess given X>3.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1483,8 +1483,8 @@
    "question": "p-933",
    "path": "questions/exam-p/p-933.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Gets E[X^2] = Var(X) + E[X]^2 for the claim size as a step of its own in the compound variance.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1498,8 +1498,8 @@
    "question": "p-452",
    "path": "questions/exam-p/p-452.md",
    "page": "Probabilities for Linear Combinations",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Finds the probability that a sum of independent normals exceeds a threshold, from the sum's mean and SD.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1513,8 +1513,8 @@
    "question": "p-410",
    "path": "questions/exam-p/p-410.md",
    "page": "Conditional Probability",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Weights P(Y <= 3 | X = 2) by P(X = 2) implicitly; the question is about a joint CDF.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1528,8 +1528,8 @@
    "question": "p-023",
    "path": "questions/exam-p/p-023.md",
    "page": "Discrete Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Sums the given discrete PMF over values (via telescoping) to get both probabilities.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1539,8 +1539,8 @@
    "question": "p-186",
    "path": "questions/exam-p/p-186.md",
    "page": "Conditional Probability Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "A Bayes calculation with events (transfer composition and colour drawn); no conditional distribution of a random variable is used.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1554,8 +1554,8 @@
    "question": "p-034",
    "path": "questions/exam-p/p-034.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Normalises the density to find k and integrates it for each tail probability.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -1569,8 +1569,8 @@
    "question": "p-327",
    "path": "questions/exam-p/p-327.md",
    "page": "Central Limit Theorem",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Uses the sampling distribution of the mean, N(2500, 500^2/100), to find the 99th percentile of the mean.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1580,8 +1580,8 @@
    "question": "p-913",
    "path": "questions/exam-p/p-913.md",
    "page": "Cumulative Distribution Function (CDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The answer is read off cumulative Poisson probabilities P(N <= K).",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1595,8 +1595,8 @@
    "question": "p-198",
    "path": "questions/exam-p/p-198.md",
    "page": "Conditional Probability Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Bayes' theorem with events; no conditional distribution of one random variable given another.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1610,8 +1610,8 @@
    "question": "p-257",
    "path": "questions/exam-p/p-257.md",
    "page": "Uniform Continuous Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Uses the uniform's second moment to find a, then the uniform percentile for Y.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1621,8 +1621,8 @@
    "question": "p-588",
    "path": "questions/exam-p/p-588.md",
    "page": "Linear Combinations of Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Variance of a sum of five independent lifetimes, then its square root.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1632,8 +1632,8 @@
    "question": "p-916",
    "path": "questions/exam-p/p-916.md",
    "page": "Linear Combinations of Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Var(2X+3) = 4 Var(X), the variance of a linear function.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1647,8 +1647,8 @@
    "question": "p-658",
    "path": "questions/exam-p/p-658.md",
    "page": "Inclusion-Exclusion Principle",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Starts from the three-event inclusion-exclusion formula and simplifies it.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -1662,8 +1662,8 @@
    "question": "p-633",
    "path": "questions/exam-p/p-633.md",
    "page": "Binomial Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "The main solution uses Poisson probabilities; the binomial appears only as an optional shortcut.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1677,8 +1677,8 @@
    "question": "p-144",
    "path": "questions/exam-p/p-144.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "The mode is found by maximising the given density; the PDF is the object, but the question practises calculus for a mode.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -1692,8 +1692,8 @@
    "question": "p-252",
    "path": "questions/exam-p/p-252.md",
    "page": "Linear Combinations of Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Variance of (X+Y)/2 for independent X and Y, then the coefficient of variation.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1707,8 +1707,8 @@
    "question": "p-163",
    "path": "questions/exam-p/p-163.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes E[min(X,180)] by integrating the function of X against the uniform density.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1718,8 +1718,8 @@
    "question": "p-195",
    "path": "questions/exam-p/p-195.md",
    "page": "Event",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Events A and B are only named; the question is about the addition rule and conditional probability.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -1733,8 +1733,8 @@
    "question": "p-662",
    "path": "questions/exam-p/p-662.md",
    "page": "Discrete Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Reads probabilities off a given PMF table; the question practises independence and enumerating pairs.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1744,8 +1744,8 @@
    "question": "p-075",
    "path": "questions/exam-p/p-075.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Uses Var(X+Y) with covariance to get Cov, then Var(X + 100 + 1.1Y) with the scaling and shift rules.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1755,8 +1755,8 @@
    "question": "p-524",
    "path": "questions/exam-p/p-524.md",
    "page": "Inclusion-Exclusion Principle",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Uses the counting form |B ∩ C| = |B| + |C| - |B ∪ C| to split the patients into categories.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -1770,8 +1770,8 @@
    "question": "p-208",
    "path": "questions/exam-p/p-208.md",
    "page": "Benefit Limit",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "A conditional mean of an exponential given T < 10; no benefit limit appears.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1785,8 +1785,8 @@
    "question": "p-285",
    "path": "questions/exam-p/p-285.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Independence gives P(all four <= theta) as a product; the question practises order statistics.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1800,8 +1800,8 @@
    "question": "p-559",
    "path": "questions/exam-p/p-559.md",
    "page": "Percentile",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Solves for the exponential mean from a survival probability; no percentile is computed.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1815,8 +1815,8 @@
    "question": "p-128",
    "path": "questions/exam-p/p-128.md",
    "page": "Conditional Probability",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Only the alternative route multiplies sequential conditional probabilities; the main solution is hypergeometric.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1830,8 +1830,8 @@
    "question": "p-674",
    "path": "questions/exam-p/p-674.md",
    "page": "Cumulative Distribution Function (CDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Accumulates the Poisson CDF to find the smallest n with P(X <= n) >= 0.75.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1845,8 +1845,8 @@
    "question": "p-310",
    "path": "questions/exam-p/p-310.md",
    "page": "Policy Limit",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Policy 1 pays min(X,4), and its expected payment is the limited expected value.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1860,8 +1860,8 @@
    "question": "p-495",
    "path": "questions/exam-p/p-495.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes Var(X) = E[X^2] - E[X]^2 for a continuous density.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -1875,8 +1875,8 @@
    "question": "p-920",
    "path": "questions/exam-p/p-920.md",
    "page": "Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "The work is the variance of a sum; the standard deviation is only its square root at the end.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -1890,8 +1890,8 @@
    "question": "p-585",
    "path": "questions/exam-p/p-585.md",
    "page": "Cumulative Distribution Function (CDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Integrates the density into the CDF and takes F differences for both probabilities.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -1905,8 +1905,8 @@
    "question": "p-286",
    "path": "questions/exam-p/p-286.md",
    "page": "Event",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "The event 'either loss is more than twice the other' is just stated; the question is a double integral over independent exponentials.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -1920,8 +1920,8 @@
    "question": "p-512",
    "path": "questions/exam-p/p-512.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Gets E[X^2] from Var(X) + E[X]^2 for the Poisson.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -1935,8 +1935,8 @@
    "question": "p-933",
    "path": "questions/exam-p/p-933.md",
    "page": "Compound Poisson Process",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Applies Var(S) = lambda E[X^2] for a Poisson number of claims, the compound Poisson variance.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -1950,8 +1950,8 @@
    "question": "p-496",
    "path": "questions/exam-p/p-496.md",
    "page": "Continuous Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Only evaluates the given CDF at 2; the question practises independence and the complement of 'none fails'.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -1961,8 +1961,8 @@
    "question": "p-170",
    "path": "questions/exam-p/p-170.md",
    "page": "Combination",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Counts the pairs in each (R, D) cell with binomial coefficients over C(10,2).",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -1976,8 +1976,8 @@
    "question": "p-553",
    "path": "questions/exam-p/p-553.md",
    "page": "Median",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The median is the 50th percentile, found from the exponential's percentile formula.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -1991,8 +1991,8 @@
    "question": "p-189",
    "path": "questions/exam-p/p-189.md",
    "page": "Combinatorics",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The win probability is 1/C(30,6), a counting step of its own.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2002,8 +2002,8 @@
    "question": "p-657",
    "path": "questions/exam-p/p-657.md",
    "page": "Mutually Exclusive Events",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The disjoint case is one endpoint of the range, where P(union) = P(c) + P(i).",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2017,8 +2017,8 @@
    "question": "p-578",
    "path": "questions/exam-p/p-578.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Var of a sum of independent profits is the sum of the variances.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2032,8 +2032,8 @@
    "question": "p-521",
    "path": "questions/exam-p/p-521.md",
    "page": "Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "SD is the square root of the summed variance; the question practises a sum of independent normals.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2047,8 +2047,8 @@
    "question": "p-471",
    "path": "questions/exam-p/p-471.md",
    "page": "Conditional and Marginal Probability Functions",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Sums the joint probability function over y to get X's marginal, then its variance.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2058,8 +2058,8 @@
    "question": "p-655",
    "path": "questions/exam-p/p-655.md",
    "page": "Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Takes the square root of the Poisson variance; the question practises scaling the Poisson rate.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2073,8 +2073,8 @@
    "question": "p-649",
    "path": "questions/exam-p/p-649.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Integrates the density up to m and sets the area to 0.5.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2084,8 +2084,8 @@
    "question": "p-443",
    "path": "questions/exam-p/p-443.md",
    "page": "Joint Probability Density Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "A single variable's density and E|X-2|; no joint density appears.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2099,8 +2099,8 @@
    "question": "p-122",
    "path": "questions/exam-p/p-122.md",
    "page": "Multivariate Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Pure hypergeometric counting with combinations; the joint distribution of several random variables is not worked with.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2114,8 +2114,8 @@
    "question": "p-501",
    "path": "questions/exam-p/p-501.md",
    "page": "Conditional Probability",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "The 'given three had losses' conditioning is implicit; the solution is a hypergeometric count, not the conditional probability formula.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2129,8 +2129,8 @@
    "question": "p-588",
    "path": "questions/exam-p/p-588.md",
    "page": "Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The answer is the square root of the summed variance; adding standard deviations is the trap.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2144,8 +2144,8 @@
    "question": "p-224",
    "path": "questions/exam-p/p-224.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Normalizes a piecewise density and integrates it to find a percentile.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -2159,8 +2159,8 @@
    "question": "p-266",
    "path": "questions/exam-p/p-266.md",
    "page": "Independent Events",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The probability that all three claims are under 25 is the product of the single-claim probabilities by independence.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2174,8 +2174,8 @@
    "question": "p-565",
    "path": "questions/exam-p/p-565.md",
    "page": "Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Asks for the standard deviation; computes the variance from moments and takes its square root (variance is a distractor).",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2189,8 +2189,8 @@
    "question": "p-416",
    "path": "questions/exam-p/p-416.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Independence is only the given that lets variances add before a normal approximation; the question practises the CLT.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -2204,8 +2204,8 @@
    "question": "p-384",
    "path": "questions/exam-p/p-384.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Normalizes the first plan's density and differentiates the CDF to obtain the second plan's density.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -2219,8 +2219,8 @@
    "question": "p-336",
    "path": "questions/exam-p/p-336.md",
    "page": "Loss Random Variable",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Expected payment net of a deductible, E[(X-d)+], for a uniform loss is the whole solution.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2234,8 +2234,8 @@
    "question": "p-521",
    "path": "questions/exam-p/p-521.md",
    "page": "Probabilities for Linear Combinations",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Finds P(X+Y<45) for a sum of independent normals.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2249,8 +2249,8 @@
    "question": "p-411",
    "path": "questions/exam-p/p-411.md",
    "page": "Conditional and Marginal Probability Functions",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Sums the joint PMF over x to get the marginal of Y, then its moments.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2260,8 +2260,8 @@
    "question": "p-193",
    "path": "questions/exam-p/p-193.md",
    "page": "Permutation",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Uses 4! arrangements as the sample space, but the question is about derangements/inclusion-exclusion rather than nPk.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2275,8 +2275,8 @@
    "question": "p-561",
    "path": "questions/exam-p/p-561.md",
    "page": "Combination",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Counts selections with binomial coefficients in a hypergeometric ratio.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2290,8 +2290,8 @@
    "question": "p-071",
    "path": "questions/exam-p/p-071.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes E[Y] for one recruit's pensions as a step toward the normal approximation.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2305,8 +2305,8 @@
    "question": "p-176",
    "path": "questions/exam-p/p-176.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "The convolution multiplies the two drivers' marginal probabilities, which relies on independence.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -2320,8 +2320,8 @@
    "question": "p-058",
    "path": "questions/exam-p/p-058.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes the mean, variance and standard deviation of a discrete distribution to find the one-SD band.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2331,8 +2331,8 @@
    "question": "p-384",
    "path": "questions/exam-p/p-384.md",
    "page": "Joint Probability Density Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "A single-variable density and percentile question; no joint density is involved.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2346,8 +2346,8 @@
    "question": "p-549",
    "path": "questions/exam-p/p-549.md",
    "page": "Combinatorics",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Counts circular seatings with the two left-handers as a block.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2357,8 +2357,8 @@
    "question": "p-093",
    "path": "questions/exam-p/p-093.md",
    "page": "Uniform Continuous Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Uses the uniform's mean and variance as inputs to the law of total variance, which is the real subject.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -2372,8 +2372,8 @@
    "question": "p-425",
    "path": "questions/exam-p/p-425.md",
    "page": "Discrete Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Mode of a Poisson distribution; the general PMF page is only background.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2383,8 +2383,8 @@
    "question": "p-675",
    "path": "questions/exam-p/p-675.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Second moment from Var + mean^2 for a Poisson; the expected-value definition is used only in passing.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2394,8 +2394,8 @@
    "question": "p-902",
    "path": "questions/exam-p/p-902.md",
    "page": "Correlation Coefficient",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "'Pairwise uncorrelated' only supplies zero covariances; the question computes a covariance, not a correlation.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2409,8 +2409,8 @@
    "question": "p-406",
    "path": "questions/exam-p/p-406.md",
    "page": "Discrete Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Uses that the PMF's probabilities sum to 1 to solve for t, alongside a binomial step.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2420,8 +2420,8 @@
    "question": "p-515",
    "path": "questions/exam-p/p-515.md",
    "page": "Limited Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Asks for the median of a capped payment; no limited expected value is computed.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2431,8 +2431,8 @@
    "question": "p-269",
    "path": "questions/exam-p/p-269.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Means of the two normals add in one trivial step; the question is about the sum's normal probability.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2446,8 +2446,8 @@
    "question": "p-255",
    "path": "questions/exam-p/p-255.md",
    "page": "Payment",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Expected payment with 100% and 70% reimbursement of costs; the deductible/coinsurance/limit payment formula is touched only loosely.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2461,8 +2461,8 @@
    "question": "p-614",
    "path": "questions/exam-p/p-614.md",
    "page": "Probabilities for Linear Combinations",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Solves for a mean from the probability that a sum of independent normals is positive.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -2476,8 +2476,8 @@
    "question": "p-100",
    "path": "questions/exam-p/p-100.md",
    "page": "Mutually Exclusive Events",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "HGTV viewers are disjoint from the others so their count is added; the question is mainly inclusion-exclusion.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2491,8 +2491,8 @@
    "question": "p-636",
    "path": "questions/exam-p/p-636.md",
    "page": "Independent Random Variables",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Independence only justifies adding variances for a CLT approximation.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -2506,8 +2506,8 @@
    "question": "p-056",
    "path": "questions/exam-p/p-056.md",
    "page": "Variance and Standard Deviation",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes the variance of a mixed distribution from its first two moments.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2517,8 +2517,8 @@
    "question": "p-071",
    "path": "questions/exam-p/p-071.md",
    "page": "Normal Distribution",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Approximates the total by a normal and standardizes to get the probability.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2532,8 +2532,8 @@
    "question": "p-222",
    "path": "questions/exam-p/p-222.md",
    "page": "Deductible",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "The deductible only defines the conditioning event; the question is a conditional normal percentile, not the payment (X-d)+.",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -2547,8 +2547,8 @@
    "question": "p-371",
    "path": "questions/exam-p/p-371.md",
    "page": "Quadratic Discriminant Analysis",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "A normal-probability question with a quadratic inequality; QDA is unrelated.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2562,8 +2562,8 @@
    "question": "p-429",
    "path": "questions/exam-p/p-429.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Normalizes a density proportional to x and integrates to the 80th percentile.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2577,8 +2577,8 @@
    "question": "p-341",
    "path": "questions/exam-p/p-341.md",
    "page": "Probability Density Function (PDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Finds the normalizing constant and integrates the density over (5,10).",
    "_hidden": {
     "source": "clear",
     "named": 2,
@@ -2592,8 +2592,8 @@
    "question": "p-463",
    "path": "questions/exam-p/p-463.md",
    "page": "Discrete Univariate Distributions",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "A Poisson-specific complement calculation; the general discrete-distribution page is only background.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2603,8 +2603,8 @@
    "question": "p-376",
    "path": "questions/exam-p/p-376.md",
    "page": "Combination",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Counts committees with binomial coefficients in a hypergeometric probability.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2618,8 +2618,8 @@
    "question": "p-293",
    "path": "questions/exam-p/p-293.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes E[X+Y] and E[(X+Y)^2] from the joint table as the core steps toward the SD.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -2633,8 +2633,8 @@
    "question": "p-450",
    "path": "questions/exam-p/p-450.md",
    "page": "Expected Value",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Linearity of expectation gives E[U] in one line; the question is about variance and the coefficient of variation.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2648,8 +2648,8 @@
    "question": "p-298",
    "path": "questions/exam-p/p-298.md",
    "page": "Insurance Premium",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Premium is set as 125% of expected claims; the page's rate-times-exposure premium is not used.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2663,8 +2663,8 @@
    "question": "p-638",
    "path": "questions/exam-p/p-638.md",
    "page": "Variance",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Computes a conditional variance as E[B^2|S] minus the squared conditional mean.",
    "_hidden": {
     "source": "likely",
     "named": 0,
@@ -2678,8 +2678,8 @@
    "question": "p-325",
    "path": "questions/exam-p/p-325.md",
    "page": "Venn Diagram",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Solves for the regions of a three-event Venn diagram to find one pairwise region.",
    "_hidden": {
     "source": "likely",
     "named": 1,
@@ -2693,8 +2693,8 @@
    "question": "p-242",
    "path": "questions/exam-p/p-242.md",
    "page": "Covariance",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Uses independence to get E[ZX] and E[(ZX)^2]; no covariance is computed.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2708,8 +2708,8 @@
    "question": "p-496",
    "path": "questions/exam-p/p-496.md",
    "page": "Cumulative Distribution Function (CDF)",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Evaluates the given CDF at 2 to get a failure probability.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2723,8 +2723,8 @@
    "question": "p-381",
    "path": "questions/exam-p/p-381.md",
    "page": "Conditional Probability Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "A conditional probability of one exponential variable's event; no conditional distribution from a joint function is used.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2738,8 +2738,8 @@
    "question": "p-191",
    "path": "questions/exam-p/p-191.md",
    "page": "Inclusion-Exclusion Principle",
-   "verdict": null,
-   "note": "",
+   "verdict": "yes",
+   "note": "Applies the three-event inclusion-exclusion formula directly.",
    "_hidden": {
     "source": "clear",
     "named": 1,
@@ -2753,8 +2753,8 @@
    "question": "p-183",
    "path": "questions/exam-p/p-183.md",
    "page": "Set Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "no",
+   "note": "Solves Venn-diagram region counts; the abstract set-function idea is not used.",
    "_hidden": {
     "source": "unsupported"
    },
@@ -2764,8 +2764,8 @@
    "question": "p-169",
    "path": "questions/exam-p/p-169.md",
    "page": "Joint Probability Density Function",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Normalizing and taking an expectation over a discrete joint PMF; the page is about continuous joint densities.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2779,8 +2779,8 @@
    "question": "p-070",
    "path": "questions/exam-p/p-070.md",
    "page": "Insurance Policy",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Premium is expected claims plus a loading of 100; the policy concept is only the setting for a CLT question.",
    "_hidden": {
     "source": "weak",
     "named": 0,
@@ -2794,8 +2794,8 @@
    "question": "p-376",
    "path": "questions/exam-p/p-376.md",
    "page": "Mutually Exclusive Events",
-   "verdict": null,
-   "note": "",
+   "verdict": "partial",
+   "note": "Adds the disjoint 'exactly 3' and 'exactly 4' cases in passing; the question is a hypergeometric count.",
    "_hidden": {
     "source": "likely",
     "named": 0,

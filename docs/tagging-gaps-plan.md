@@ -1,7 +1,8 @@
 # Tagging gaps: concepts a question tests but doesn't tag
 
-**Status:** Phase 0 built 2026-11-30 (`scripts/tag_gaps.py`, reports in `.tag-gaps/`). Decisions
-T1 to T4 settled the same day (§6). Nothing has been applied to a question yet.
+**Status:** Phases 0 and 1 done 2026-11-30 (`scripts/tag_gaps.py`, reports in `.tag-gaps/`,
+results in §7 and §8). Decisions T1 to T4 settled the same day (§6). Nothing has been applied to a
+question yet.
 
 ## 1. The problem
 
@@ -120,7 +121,7 @@ Every change follows the vault's rule that a model judges and code checks:
 | Phase | Work | Output |
 |---|---|---|
 | 0 ✅ | `tag_gaps.py` channels A1 and A2 only, over the existing records. Tests on the permutation questions (`scripts/test_tag_gaps.py`). | Ranked candidates for 13 banks, with no edits (§7). |
-| 1 | Hand-review a sample of 50 Exam P candidates from each band to set the thresholds. | Band cut-offs and a measured precision for each band. |
+| 1 ✅ | A blind review of 200 Exam P rows, 50 from each band and 50 unsupported tags (`tag_gaps.py sample` / `score`). | The bands redrawn as propose / general / weak (§8). |
 | 2 | Channels B, C and D. Add a CI warning (warn only) in `content-validation.yml` for a **new** question with a Clear candidate, so the gap doesn't come back. | The detector at full strength. |
 | 3 | `verify_record.py retag` (§4, step 3), then `tag_gaps.py apply`. Apply by paper: Exam P first, then FM (the most gaps), then the ready CAS exams in content-plan order. | Retagged banks that keep their fact checks. |
 | 4 | Wrong-tag review, using the same files. | Over-tagged questions cleaned up. |
@@ -150,7 +151,8 @@ D until `./check-answerable` has run on it.
 ## 7. Phase 0 results (2026-11-30)
 
 `python3 scripts/tag_gaps.py report --all` over the 13 recorded banks (about 3,000 questions,
-about 15 seconds):
+about 15 seconds). These are Phase 0's bands; §8 redraws them, and a fresh run prints the new
+ones:
 
 | Exam | Questions | Clear (questions) | Likely | Weak | Broad | Unsupported tags | No page |
 |---|---|---|---|---|---|---|---|
@@ -186,3 +188,55 @@ What the numbers say:
   existing pages and aliases.
 - Exams 5, 7 and 9 have 22 questions skipped because their text changed after their
   answerability check.
+
+## 8. Phase 1 results (2026-11-30)
+
+**How it was run.** `tag_gaps.py sample --exam P --per-band 50` drew 50 rows each from Clear,
+Likely and Weak, plus 50 unsupported existing tags, shuffled together. Each row showed only a
+question and a page. Four reviewer agents, 50 rows each, read the question, its solution and the
+concept page, and answered one question: does answering it require what the page teaches, as a
+step of its own (*yes*), only in passing (*partial*), or not at all (*no*)? They couldn't see the
+band or the evidence. The verdicts are in `.tag-gaps/review/exam-p.json`, and `tag_gaps.py score`
+reads them back. The reviewers were models, not a person, so the precision figures below are a
+model's judgment.
+
+| Band then | n | yes | partial | no |
+|---|---|---|---|---|
+| Clear | 50 | 34 | 16 | 0 |
+| Likely | 50 | 33 | 17 | 0 |
+| Weak | 50 | 15 | 17 | 18 |
+| Unsupported (existing tags) | 50 | 29 | 18 | 3 |
+
+What it showed:
+
+1. **Clear and Likely are the same band.** They scored alike and neither was ever wrong. The
+   evidence counts that separated them don't predict anything, so they are merged as **propose**.
+2. **The misses are about how general a page is, not how strong the evidence is.** The partials
+   gathered on tools most questions use in passing: *Expected Value*, *Standard Deviation*,
+   *Conditional Probability*, *Independent Events*, *Independent Random Variables*, *Mutually
+   Exclusive Events*. Those pages are now a `general` list in `scripts/tag_gaps_broad.json`, and a
+   candidate on them is its own band, **general**, for a person to decide (decision T2). Of the
+   100 Clear and Likely rows, the 72 now in *propose* were 57 yes and 15 partial; the 28 now in
+   *general* were 10 yes and 18 partial. That list was read off this same sample, so the 79% is
+   optimistic until another sample confirms it.
+3. **Weak stays unapplied.** It had 18 of 50 wrong.
+4. **The unsupported list is not a removal list.** 47 of 50 flagged tags were right or close; the
+   3 wrong (p-171 *Covariance*, p-515 *Limited Expected Value*, p-183 *Set Function*) can't be told
+   apart from the rest without the text channel. What the reviewers did mark were existing tags on
+   umbrella pages (*Discrete Univariate Distributions*, *Continuous Univariate Distributions*),
+   which are now on the broad list. The report lists every existing tag on a broad page as the
+   wrong-tag review's starting point: 219 on Exam P.
+
+After the change, `report --all` proposes 1,909 tags on 1,328 questions across the 13 banks (418
+on 331 Exam P questions).
+
+**Limits.** The general list was read off Exam P alone. Other exams have their own general pages
+(FM's general band is empty, which surely means its list is missing, not that it has none), so each
+bank needs a small sample before its proposals are applied. 50 propose rows and 50 general rows
+should be enough.
+
+**What this changes in the plan.** Phase 2's text and notation channels were for finding more
+candidates and for sharpening the bands. The bands are already good where it matters, so Phase 2
+now matters mostly for wrong tags. The next step is Phase 3's first half: `verify_record.py retag`
+(decision T4), then applying Exam P's propose band once a person has skimmed it.
+

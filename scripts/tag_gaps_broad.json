@@ -1,11 +1,13 @@
 {
-  "_comment": "Broad pages (docs/tagging-gaps-plan.md, decision T2): pages about a whole field rather than one idea. scripts/tag_gaps.py never proposes adding one, because nearly every question uses them in passing; a question gets one of these tags only when it is specifically about that page, which a person decides. Add a page here when a tag_gaps report keeps proposing it for questions about something narrower.",
+  "_comment": "Pages scripts/tag_gaps.py treats specially (docs/tagging-gaps-plan.md, decision T2). `pages`: broad pages about a whole field; never proposed, and existing tags on them are listed for review, since a question carries one only when it is about that page. `general`: tools most questions use in passing; proposed only for a person to decide whether the question is about them. Phase 1 (Exam P, blind review) put Discrete and Continuous Univariate Distributions on the first list and the general list's pages on the second.",
   "pages": [
     "Axioms of Probability",
     "Continuous Random Variable",
+    "Continuous Univariate Distributions",
     "Discrete Random Variable",
-    "Interest Rate",
+    "Discrete Univariate Distributions",
     "Insurer",
+    "Interest Rate",
     "Life Insurance",
     "Loss Reserving",
     "Probability",
@@ -17,5 +19,15 @@
     "Risk",
     "Statistics",
     "Time Value of Money"
+  ],
+  "general": [
+    "Conditional Probability",
+    "Event",
+    "Expected Value",
+    "Independent Events",
+    "Independent Random Variables",
+    "Mutually Exclusive Events",
+    "Sample Space",
+    "Standard Deviation"
   ]
 }

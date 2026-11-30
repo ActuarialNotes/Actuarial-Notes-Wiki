@@ -29,17 +29,17 @@ class Bands(unittest.TestCase):
         return c
 
     def test_bands(self):
-        self.assertEqual(T.classify(self.cand(("r1", "named"), ("r1", "quoted")), False), "clear")
-        self.assertEqual(T.classify(self.cand(("r1", "named"), ("r2", "named")), False), "clear")
-        self.assertEqual(T.classify(self.cand(("r1", "named")), False), "likely")
-        self.assertEqual(T.classify(self.cand(("r1", "head"), ("r2", "quoted")), False), "likely")
-        self.assertEqual(T.classify(self.cand(("r1", "quoted"), ("r2", "quoted"), uncovered=("r1", "r2")),
-                                    False), "likely")
-        self.assertEqual(T.classify(self.cand(("r1", "quoted"), ("r2", "quoted")), False), "weak")
-        self.assertEqual(T.classify(self.cand(("r1", "head")), False), "weak")
+        self.assertEqual(T.classify(self.cand(("r1", "named"), ("r1", "quoted"))), "propose")
+        self.assertEqual(T.classify(self.cand(("r1", "named"))), "propose")
+        self.assertEqual(T.classify(self.cand(("r1", "head"), ("r2", "quoted"))), "propose")
+        self.assertEqual(T.classify(self.cand(("r1", "quoted"), ("r2", "quoted"), uncovered=("r1", "r2"))), "propose")
+        self.assertEqual(T.classify(self.cand(("r1", "quoted"), ("r2", "quoted"))), "weak")
+        self.assertEqual(T.classify(self.cand(("r1", "head"))), "weak")
 
-    def test_a_broad_page_is_never_proposed(self):
-        self.assertEqual(T.classify(self.cand(("r1", "named"), ("r1", "quoted")), True), "broad")
+    def test_a_broad_page_is_never_proposed_and_a_general_one_is_held_for_a_person(self):
+        self.assertEqual(T.classify(self.cand(("r1", "named"), ("r1", "quoted")), "broad"), "broad")
+        self.assertEqual(T.classify(self.cand(("r1", "named")), "general"), "general")
+        self.assertEqual(T.classify(self.cand(("r1", "quoted")), "general"), "weak")
 
 
 class Review(unittest.TestCase):
@@ -60,9 +60,9 @@ class Review(unittest.TestCase):
     def test_a_sample_is_shuffled_and_drawn_from_every_band(self):
         r = {"exam": "X", "bank": "b", "unsupported": [{"question": "u", "path": "p", "page": "U", "broad": False}],
              "candidates": [{"question": f"q{i}", "path": "p", "page": "P", "band": b, "named": 1, "head": 0,
-                             "quoted": 0, "uncovered": 0} for i, b in enumerate(("clear", "likely", "weak") * 3)]}
+                             "quoted": 0, "uncovered": 0} for i, b in enumerate(("propose", "general", "weak") * 3)]}
         out = T.sample(r, 2)
-        self.assertEqual(sorted(row["_hidden"]["source"] for row in out["rows"]).count("clear"), 2)
+        self.assertEqual(sorted(row["_hidden"]["source"] for row in out["rows"]).count("propose"), 2)
         self.assertEqual(len(out["rows"]), 7)
         self.assertEqual([row["row"] for row in out["rows"]], list(range(1, 8)))
 
@@ -91,10 +91,8 @@ class ExamP(unittest.TestCase):
         self.assertEqual((pages, whole), ([("Permutation", "head")], False))
 
     def test_permutation_questions_are_found(self):
-        self.assertEqual(self.band("p-424", "Permutation"), "clear")
-        self.assertEqual(self.band("p-389", "Permutation"), "clear")
-        self.assertIn(self.band("p-193", "Permutation"), ("clear", "likely"))
-        self.assertIn(self.band("p-549", "Permutation"), ("clear", "likely"))
+        for q in ("p-424", "p-389", "p-193", "p-549"):
+            self.assertEqual(self.band(q, "Permutation"), "propose", q)
 
     def test_p185s_permutation_tag_is_unsupported(self):
         self.assertIn(("p-185", "Permutation"), {(u["question"], u["page"]) for u in self.report["unsupported"]})

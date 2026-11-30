@@ -878,7 +878,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
         to: t.to,
         at: new Date().toISOString(),
       })))
-      addDailyQuizStats(correctCount, scoredCount)
+      addDailyQuizStats(correctCount, scoredCount, questions[0]?.exam ?? null)
       // Remember what today's quizzes have already served so the next Today's
       // Plan launch draws fresh questions rather than repeating these.
       appendTodayAnsweredIds(questions.map(q => q.id))
@@ -931,7 +931,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     }
     keepPaperResult(completedSession)
 
-    addDailyQuizStats(correctCount, scoredCount)
+    addDailyQuizStats(correctCount, scoredCount, questions[0]?.exam ?? null)
     // Remember what today's quizzes have already served so the next Today's
     // Plan launch draws fresh questions rather than repeating these.
     appendTodayAnsweredIds(questions.map(q => q.id))
@@ -1138,7 +1138,7 @@ export async function recordReviewAnswers(
     t => t.to === 'level1' || t.to === 'level2' || t.to === 'level3',
   )
 
-  addDailyQuizStats(correctCount, answered.length)
+  addDailyQuizStats(correctCount, answered.length, answered[0]?.exam ?? null)
   appendTodayAnsweredIds(answered.map(q => q.id))
   appendTodayLevelUps(upward.map(t => ({
     conceptSlug: t.conceptSlug,

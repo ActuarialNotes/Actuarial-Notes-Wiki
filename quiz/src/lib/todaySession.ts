@@ -266,6 +266,11 @@ export interface StoredSession {
    * length sheet's plan row say the same minutes.
    */
   unsized?: boolean
+  /**
+   * The reader wrapped up today once everything had been tried: the card shows
+   * Done though some of it is still wrong.
+   */
+  wrapped?: boolean
 }
 
 function unique(names: readonly string[]): string[] {
@@ -390,6 +395,7 @@ export function sessionFromStored(raw: unknown): StoredSession | null {
   const fixOf = typeof v.fixOf === 'number' && v.fixOf >= v.fix.length ? v.fixOf : v.fix.length
   const out: StoredSession = { day: v.day, choice, minutes: v.minutes, fix: v.fix, fixOf, learn: v.learn, review: v.review }
   if (v.unsized === true) out.unsized = true
+  if (v.wrapped === true) out.wrapped = true
   return out
 }
 
@@ -461,7 +467,7 @@ export interface SessionStep {
   of: number | null
   attempted: number
   achieved: number
-  /** Every item has been tried today. */
+  /** Every item has been fixed, learned or reviewed: got right, not just tried. */
   finished: boolean
 }
 
@@ -472,7 +478,11 @@ export interface SessionView {
   questions: number
   /** Something has been tried. */
   started: boolean
-  /** Everything has been tried: the card's Done state. */
+  /** Everything has been tried, right or wrong: the day can be wrapped up. */
+  tried: boolean
+  /** Wrapped up with something still wrong. */
+  wrapped: boolean
+  /** Everything has been got right, or tried and wrapped up: the card's Done state. */
   finished: boolean
 }
 
@@ -481,15 +491,17 @@ export function readSession(session: StoredSession, facts: SessionFacts): Sessio
 
   const push = (kind: SessionStepKind, items: SessionItem[], of: number | null) => {
     if (items.length === 0) return
-    const attempted = items.filter(i => i.attempted).length
+    const achieved = items.filter(i => i.achieved).length
     steps.push({
       kind,
       items,
       count: items.length,
       of,
-      attempted,
-      achieved: items.filter(i => i.achieved).length,
-      finished: attempted === items.length,
+      attempted: items.filter(i => i.attempted).length,
+      achieved,
+      // Tried is not done: a miss still to fix or a concept answered wrong
+      // keeps the step open, and Start with it.
+      finished: achieved === items.length,
     })
   }
 
@@ -506,12 +518,17 @@ export function readSession(session: StoredSession, facts: SessionFacts): Sessio
   push('review', conceptItems(session.review), null)
 
   const questions = steps.reduce((n, s) => n + s.count, 0)
+  const tried = steps.length > 0 && steps.every(s => s.attempted === s.count)
+  const allRight = steps.length > 0 && steps.every(s => s.finished)
+  const wrapped = !allRight && tried && session.wrapped === true
   return {
     minutes: session.minutes,
     steps,
     questions,
     started: steps.some(s => s.attempted > 0),
-    finished: steps.length > 0 && steps.every(s => s.finished),
+    tried,
+    wrapped,
+    finished: allRight || wrapped,
   }
 }
 
@@ -722,7 +739,7 @@ export function planDayView(
   })
   const steps = [step('learn', learn), step('review', review)].filter(s => s.count > 0)
   if (steps.length === 0) return null
-  return { minutes: DEFAULT_SESSION_LENGTH, steps, questions: learn.length + review.length, started: false, finished: false }
+  return { minutes: DEFAULT_SESSION_LENGTH, steps, questions: learn.length + review.length, started: false, tried: false, wrapped: false, finished: false }
 }
 
 /** One exam's practice on one day: questions answered and how many were right. */

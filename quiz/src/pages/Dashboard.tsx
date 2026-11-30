@@ -55,7 +55,7 @@ import { useTodaySession } from '@/hooks/useTodaySession'
 import { openReading, useDayReadings } from '@/hooks/useDayReadings'
 import { learnConcepts } from '@/lib/readingRoutes'
 import { accuracyPercent } from '@/lib/accuracyTrend'
-import { getDailyQuizStats, LEVELUP_EVENT } from '@/lib/dailyProgressStore'
+import { dailyCorrectFor, getDailyQuizStats, LEVELUP_EVENT } from '@/lib/dailyProgressStore'
 import { useDoneReveal } from '@/hooks/useDoneReveal'
 import { questionExamLabel } from '@/lib/examIds'
 import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED, QUESTS_ENABLED } from '@/lib/featureFlags'
@@ -324,18 +324,19 @@ export default function Dashboard() {
     openDashboard(refs, walk && walk.length > 0 ? walk : null, 'entire-syllabus', idx, { studyPlanLabel: "Today's session" })
   }, [session.conceptRefs, session.view, openDashboard])
 
-  // ── The weeks: the account's, whichever exam was studied ──────────────────
+  // ── The weeks: this exam's days studied ─────────────────────────────────
   const today = todayISO()
   const { weeks, current: currentWeek } = useMemo(() => {
     const studied = new Set<string>()
     for (const s of sessions) {
+      if (examLabel !== null && s.exam !== examLabel) continue
       if (s.correct_count > 0) studied.add(localDayKey(new Date(s.completed_at)))
     }
     // A quiz finished on this device today counts before the sessions are read
     // back, so today's circle is ticked the moment Today opens after a quiz.
-    if (getDailyQuizStats().correct > 0) studied.add(today)
+    if (dailyCorrectFor(getDailyQuizStats(), examLabel) > 0) studied.add(today)
     return weeksAround(today, studied, targetDate)
-  }, [sessions, today, targetDate])
+  }, [sessions, today, targetDate, examLabel])
   const studiedToday = weeks[currentWeek]?.some(d => d.isToday && d.state === 'studied') ?? false
 
   // Ticks earned since Today was last on screen are drawn as they land: the
@@ -517,6 +518,7 @@ export default function Dashboard() {
       view={session.view}
       onLength={() => setLengthOpen(true)}
       onStart={startSession}
+      onWrapUp={session.wrapUp}
       launching={session.launching}
       onConcept={session.openConcept}
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}

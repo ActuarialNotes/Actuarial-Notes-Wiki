@@ -196,6 +196,13 @@ function StudySessionSummaryDialog({
 
 // ─── Study Area ───────────────────────────────────────────────────────────────
 
+// Focus mode keeps only the words at full strength: every line, mark and
+// control fades to this, and comes back while it is pointed at (on a device
+// that can point) or reached by keyboard. A tap leaves no lingering focus
+// lit, so a phone stays quiet after the Focus button is pressed.
+const FOCUS_QUIET =
+  'opacity-25 transition-opacity duration-300 [@media(hover:hover)]:hover:opacity-100 focus-visible:opacity-100 has-[:focus-visible]:opacity-100'
+
 interface FlashcardStudyAreaHandle {
   flip: () => void
   isFlipped: () => boolean
@@ -241,6 +248,8 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   // Tells the page which face is up, so the foot can offer Again / Got it.
   onFlippedChange?: (flipped: boolean) => void
   isCompleted: boolean
+  // Focus mode: the outline and the marks fade, the words stay.
+  quiet?: boolean
 }>(function FlashcardStudyArea({
   cards,
   index,
@@ -254,6 +263,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   hasPrev,
   onFlippedChange,
   isCompleted,
+  quiet = false,
 }, ref) {
   const inPlan = useInTodaysPlan()
   const [flipped, setFlipped] = useState(defaultFlipped)
@@ -400,7 +410,9 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
         data-face={flipped ? 'back' : 'front'}
         data-sound="none"
         className={cn(
-          'relative flex min-h-[min(50dvh,28rem)] w-full cursor-pointer flex-col gap-[18px] rounded-[26px] border-[1.5px] border-foreground bg-ground p-6 text-foreground',
+          'relative flex min-h-[min(50dvh,28rem)] w-full cursor-pointer flex-col gap-[18px] rounded-[26px] border-[1.5px] bg-ground p-6 text-foreground transition-colors duration-300',
+          quiet ? 'border-foreground/15' : 'border-foreground',
+          quiet && '[&_blockquote[data-math-block]]:border-transparent',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
           !flipped && 'select-none',
           isFlashing && 'flashcard-highlight',
@@ -444,8 +456,10 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
         {/* The same row on both faces, so the card doesn't jump as it turns. */}
         <div className="flex items-center gap-2.5">
           <span className="min-w-0 flex-1 break-words text-2xl font-bold leading-tight">{current.name}</span>
-          {isCompleted && <CheckMark className="h-6 w-6 shrink-0 text-foreground" label="Completed" />}
-          <LevelSquare state={level} size="md" today={inPlan(current.name)} />
+          <span className={cn('flex shrink-0 items-center gap-2.5', quiet && 'opacity-25 transition-opacity duration-300')}>
+            {isCompleted && <CheckMark className="h-6 w-6 shrink-0 text-foreground" label="Completed" />}
+            <LevelSquare state={level} size="md" today={inPlan(current.name)} />
+          </span>
         </div>
 
         {flipped && (
@@ -479,7 +493,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
           </div>
         )}
 
-        <Repeat className="mt-auto h-[26px] w-[26px] shrink-0 self-center" aria-hidden="true" />
+        <Repeat className={cn('mt-auto h-[26px] w-[26px] shrink-0 self-center', quiet && 'opacity-25')} aria-hidden="true" />
       </div>
 
     </div>
@@ -512,13 +526,14 @@ export default function Flashcards() {
  * exams it is on (or, on none of them, the exam it is from in plain text).
  */
 function CardContext({
-  card, viewScope, focusExamId, yourExams, index,
+  card, viewScope, focusExamId, yourExams, index, quiet = false,
 }: {
   card: FlashCard
   viewScope: DeckScope
   focusExamId: string | null
   yourExams: readonly WikiExamSyllabus[]
   index: ConceptExamIndex
+  quiet?: boolean
 }) {
   const places = index.get(card.name.toLowerCase()) ?? []
   const focusPlace = focusExamId ? places.find(p => p.examId === focusExamId) : undefined
@@ -540,7 +555,7 @@ function CardContext({
     ) : <span className="min-w-0 truncate">{otherExamsLabel(card, index)}</span>
   }
   return (
-    <div className="mb-3 flex min-h-5 items-center gap-2 text-[13px] font-semibold" data-testid="flashcard-exam">
+    <div className={cn('mb-3 flex min-h-5 items-center gap-2 text-[13px] font-semibold', quiet && 'opacity-25 transition-opacity duration-300')} data-testid="flashcard-exam">
       {body}
     </div>
   )
@@ -1090,7 +1105,7 @@ function FlashcardsDeck() {
         <button
           type="button"
           onClick={() => setFocusMode(false)}
-          className={cn(PRACTICE_HEADER_BUTTON, 'fixed right-4 top-3 z-[60] bg-ground')}
+          className={cn(PRACTICE_HEADER_BUTTON, 'fixed right-4 top-3 z-[60] bg-ground', FOCUS_QUIET)}
           title="Exit focus mode (Esc)"
           aria-label="Exit focus mode"
         >
@@ -1114,7 +1129,7 @@ function FlashcardsDeck() {
           style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
           onClick={focusMode ? closeFocusFromBackdrop : undefined}
         >
-          <CardContext card={activeCard} viewScope={viewScope} focusExamId={focusExamId} yourExams={yourExams} index={examIndex} />
+          <CardContext card={activeCard} viewScope={viewScope} focusExamId={focusExamId} yourExams={yourExams} index={examIndex} quiet={focusMode} />
           <FlashcardStudyArea
             ref={studyAreaRef}
             cards={orderedCards}
@@ -1129,6 +1144,7 @@ function FlashcardsDeck() {
             hasPrev={activeIndex > 0}
             onFlippedChange={setCardFlipped}
             isCompleted={!!activeCard.completedAt}
+            quiet={focusMode}
           />
         </div>
       </div>
@@ -1157,8 +1173,8 @@ function FlashcardsDeck() {
           the next unfinished card; "Again" keeps it cycling until it sticks),
           both outlined since the screen's filled button is Focus. Under them,
           Previous, Focus, Next. Focus turns focus mode on and off; Practice is
-          a row of More. Focus mode dims the navigation row until it is
-          reached for, never the rating row. */}
+          a row of More. In focus mode both rows fade, Exit focus is an
+          outline, and only the card's words stay at full strength. */}
       <div
         ref={footerRef}
         data-testid="flashcards-foot"
@@ -1168,7 +1184,7 @@ function FlashcardsDeck() {
         )}
       >
         {cardFlipped && (
-          <div className="mx-auto flex w-full max-w-xl items-stretch gap-2.5 px-5 pt-3">
+          <div className={cn('mx-auto flex w-full max-w-xl items-stretch gap-2.5 px-5 pt-3', focusMode && FOCUS_QUIET)}>
             <Button
               variant="edge"
               className="h-[52px] flex-1 gap-2 text-base"
@@ -1190,7 +1206,7 @@ function FlashcardsDeck() {
         )}
         <div className={cn(
           'mx-auto flex w-full max-w-xl items-center gap-2.5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3',
-          focusMode && 'opacity-30 transition-opacity duration-300 focus-within:opacity-100 hover:opacity-100',
+          focusMode && FOCUS_QUIET,
         )}>
           <button
             type="button"
@@ -1209,7 +1225,12 @@ function FlashcardsDeck() {
             aria-pressed={focusMode}
             title={focusMode ? 'Exit focus (Esc)' : 'Focus mode (F)'}
             onClick={() => setFocusMode(v => !v)}
-            className="flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+            className={cn(
+              'flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-5 text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
+              focusMode
+                ? 'border-[1.5px] border-foreground text-foreground hover:bg-foreground/10'
+                : 'bg-primary text-primary-foreground hover:bg-primary/90',
+            )}
           >
             {focusMode
               ? <Minimize2 className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />

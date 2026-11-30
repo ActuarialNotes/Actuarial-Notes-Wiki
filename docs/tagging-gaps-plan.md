@@ -1,6 +1,7 @@
 # Tagging gaps: concepts a question tests but doesn't tag
 
-**Status:** proposed 2026-11-30. Nothing is built yet.
+**Status:** Phase 0 built 2026-11-30 (`scripts/tag_gaps.py`, reports in `.tag-gaps/`). Decisions
+T1 to T4 settled the same day (§6). Nothing has been applied to a question yet.
 
 ## 1. The problem
 
@@ -100,10 +101,16 @@ Every change follows the vault's rule that a model judges and code checks:
 2. `tag_gaps.py apply <review file>` adds the approved `wiki_link` entries (`Concepts/` path,
    spaces written `+`, order kept) by editing that one frontmatter list in place, the same way
    `standardize_questions.py --objectives` does. It never round-trips the YAML.
-3. `verify_check.py --sync` then marks each edited question's fact check **stale** (P4: the
-   verification hash covers `wiki_link:`). That's the cost of every retag, so changes go in **by
-   paper**, and each paper is fact checked again as a packet (`docs/verification-plan.md`). Ready
-   exams can't lose G7 this way unless a PR goes in without a re-verify plan.
+3. **A retag keeps the question's fact check** (decision T4). Today `verify_check.py --sync`
+   would mark the edited question **stale**, because the verification hash covers `wiki_link:`
+   (P4). A retag changes no word the source was checked against, so re-reading the source proves
+   nothing new. What needs checking is the tag, and that check is internal: the solution uses the
+   concept, and the concept page teaches it. Phase 3 therefore starts with a `verify_record.py
+   retag` command. It refuses unless the only change since the last recorded hash is to
+   `wiki_link:`. It appends a log entry naming each tag added or removed and its evidence (the
+   requirement and the quote, checked on the page in code), then records the new hash and keeps
+   the status. `docs/verification.md` gains the rule beside P4, and `verify_check.py` accepts a
+   hash change that a retag entry covers.
 4. Afterwards, run `generate_coverage_report.py` and `publication_readiness.py --check` for the
    exam. G6 coverage can only go up. G8 gets easier, since `elsewhere` requirements move into
    reach.
@@ -112,27 +119,70 @@ Every change follows the vault's rule that a model judges and code checks:
 
 | Phase | Work | Output |
 |---|---|---|
-| 0 | `tag_gaps.py` channels A1 and A2 only, over the existing records. Tests on the five permutation questions above (all five must come out Clear for Permutation, and p-185's tag must be flagged). | Ranked candidates for 13 banks, with no edits. |
+| 0 ✅ | `tag_gaps.py` channels A1 and A2 only, over the existing records. Tests on the permutation questions (`scripts/test_tag_gaps.py`). | Ranked candidates for 13 banks, with no edits (§7). |
 | 1 | Hand-review a sample of 50 Exam P candidates from each band to set the thresholds. | Band cut-offs and a measured precision for each band. |
 | 2 | Channels B, C and D. Add a CI warning (warn only) in `content-validation.yml` for a **new** question with a Clear candidate, so the gap doesn't come back. | The detector at full strength. |
-| 3 | Apply by paper: Exam P first, then FM (the most gaps), then the ready CAS exams in content-plan order, each paired with its re-verify packet. | Retagged banks, verified again. |
+| 3 | `verify_record.py retag` (§4, step 3), then `tag_gaps.py apply`. Apply by paper: Exam P first, then FM (the most gaps), then the ready CAS exams in content-plan order. | Retagged banks that keep their fact checks. |
 | 4 | Wrong-tag review, using the same files. | Over-tagged questions cleaned up. |
 | 5 | Question writers: the `question-writer` skill and the converters run `tag_gaps.py --file` on their output before linting. | Gaps caught when a question is written. |
 
 A bank with no answerability record (6C, ASTAM, ALTAM, PA, ATPA, 6U) only gets channels B, C and
 D until `./check-answerable` has run on it.
 
-## 6. Decisions for the maintainer
+## 6. Decisions (settled 2026-11-30)
 
-- **T1. A cap on tags per question.** `update_wiki_links.py` kept to three. A Clear candidate
-  can make a fourth or fifth. Default: no cap, with the concept the question is *about* (its
-  `topic`) first.
-- **T2. Foundation pages.** Should *Probability*, *Expected Value* or *Time Value of Money* be
-  tagged everywhere they're used? That would add thousands of tags and level them up on every
-  answer. Default: never add a foundation page to a question that already tags a narrower one.
-  A short list in the script names the foundation pages.
-- **T3. Missing pages.** A requirement concept with no page (*Derangement*, *Circular
-  Permutations*) goes to the concept-gap backlog, not into a tag. Default: list them in the
-  report and leave writing them to the content plan.
-- **T4. Re-verification order.** Retagging a ready exam stales its bank. Default: retag and
-  re-verify in the same campaign, one paper at a time, never a whole bank at once.
+- **T1. No cap** on tags per question. The concept the question is *about* (its `topic`) stays
+  first.
+- **T2. Broad pages are not tagged everywhere they're used.** A question gets *Probability* or
+  *Random Variable* only when it is specifically about that page, and a person decides that.
+  The broad pages are a short authored list, `scripts/tag_gaps_broad.json`, and the detector never
+  proposes one. (Phase 0 first tried "evidence on more than 10% of a bank's questions", but that
+  flagged *Exponential Distribution*, *Annuity Immediate* and *Loss Development*, which are
+  specific concepts that are simply tested often. The report still lists the frequent pages, as
+  candidates for the list.)
+- **T3. Both.** A concept with no page is tagged with its nearest existing page (*Circular
+  Permutations* → *Permutation*) and put on the concept-gap list. Once its page is written, the
+  questions are retagged to it.
+- **T4. A retag doesn't send the question back to its source.** Only the tag changed, so the
+  fact check carries over, with the tag's own evidence recorded in the log (§4, step 3). This
+  changes VERIFY's P4 for this one case and has to be built before anything is applied.
+
+## 7. Phase 0 results (2026-11-30)
+
+`python3 scripts/tag_gaps.py report --all` over the 13 recorded banks (about 3,000 questions,
+about 15 seconds):
+
+| Exam | Questions | Clear (questions) | Likely | Weak | Broad | Unsupported tags | No page |
+|---|---|---|---|---|---|---|---|
+| P | 719 | 353 (279) | 188 | 949 | 632 | 491 | 247 |
+| FM | 460 | 382 (280) | 178 | 739 | 98 | 1,187 | 194 |
+| FAM | 274 | 44 (38) | 120 | 400 | 84 | 341 | 278 |
+| SRM | 77 | 1 (1) | 16 | 16 | 0 | 142 | 70 |
+| MAS-I | 281 | 67 (62) | 44 | 312 | 50 | 271 | 310 |
+| MAS-II | 124 | 0 | 0 | 20 | 1 | 410 | 12 |
+| DISC-DA | 70 | 10 (8) | 31 | 43 | 1 | 41 | 148 |
+| DISC-RM | 144 | 27 (21) | 47 | 113 | 19 | 80 | 243 |
+| DISC-IA | 221 | 23 (22) | 30 | 179 | 4 | 164 | 422 |
+| 5 | 339 | 84 (73) | 196 | 432 | 30 | 1,022 | 636 |
+| 7 | 121 | 13 (13) | 40 | 157 | 13 | 254 | 255 |
+| 8 | 136 | 31 (29) | 75 | 182 | 8 | 256 | 293 |
+| 9 | 100 | 15 (14) | 28 | 150 | 24 | 182 | 220 |
+
+What the numbers say:
+
+- **The permutation case is found.** p-424 and p-389 come out Clear for *Permutation*, p-193 and
+  p-549 Likely, and p-185's *Permutation* tag is unsupported.
+- **Clear reads as right.** In a sample of 30 Clear rows from P, FM and Exam 5, every one was a
+  concept the solution uses as a step (*Mixture Distribution*, *Macaulay Duration*, *Loss
+  Elimination Ratio*). Likely was close behind. Phase 1 measures this properly.
+- **Unsupported is noisy without the text channel.** A requirement names *Bond Pricing* where
+  the tag is *Coupon Rate*, and both are right. Phase 0 can't tell them apart, so these rows are
+  for review only, and Phase 2's text and hierarchy channels should cut them down.
+- **MAS-II has almost nothing** because its record was imported from a report and most of its
+  requirements carry no `concept` name. It needs a fresh `./check-answerable` run before this
+  works there.
+- **"No page" is long and raw.** Many names are steps rather than concepts ("Bond Pricing (Premium
+  /Discount)"). Before anything goes to `find_concept_gaps.py`, the list needs merging against
+  existing pages and aliases.
+- Exams 5, 7 and 9 have 22 questions skipped because their text changed after their
+  answerability check.

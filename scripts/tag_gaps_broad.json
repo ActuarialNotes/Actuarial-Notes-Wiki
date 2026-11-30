@@ -1,0 +1,21 @@
+{
+  "_comment": "Broad pages (docs/tagging-gaps-plan.md, decision T2): pages about a whole field rather than one idea. scripts/tag_gaps.py never proposes adding one, because nearly every question uses them in passing; a question gets one of these tags only when it is specifically about that page, which a person decides. Add a page here when a tag_gaps report keeps proposing it for questions about something narrower.",
+  "pages": [
+    "Axioms of Probability",
+    "Continuous Random Variable",
+    "Discrete Random Variable",
+    "Interest Rate",
+    "Insurer",
+    "Life Insurance",
+    "Loss Reserving",
+    "Probability",
+    "Probability Distributions",
+    "Probability Rules",
+    "Probability Theory",
+    "Random Variable",
+    "Ratemaking",
+    "Risk",
+    "Statistics",
+    "Time Value of Money"
+  ]
+}

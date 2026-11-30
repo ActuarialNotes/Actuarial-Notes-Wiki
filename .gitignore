@@ -44,3 +44,6 @@ usage-reports/
 # D-OSFI-2 settles where the data lives.
 .osfi/**/*.labels.json
 .osfi/**/*.values.json
+
+# tag_gaps.py: the JSON reports are rebuilt in seconds; the markdown reports are committed
+.tag-gaps/*.json

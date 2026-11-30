@@ -286,4 +286,16 @@ test.describe('the session intro', () => {
     await expect(page).toHaveURL(/\/quiz\?selection=stored/, { timeout: 30_000 })
     await expect(intro).toHaveCount(0)
   })
+
+  test('a tap anywhere skips it too', async ({ page }) => {
+    await setUp(page, true, 120)
+    await page.goto('/dashboard')
+    await page.getByTestId('today-start').click({ timeout: 30_000 })
+    const intro = page.getByRole('dialog', { name: "Starting today's session" })
+    await expect(intro.getByRole('heading', { name: 'Choosing your questions' })).toBeVisible({ timeout: 10_000 })
+    await intro.click({ position: { x: 195, y: 600 } })
+    // At once, not when the intro would have ended.
+    await expect(page).toHaveURL(/\/quiz\?selection=stored/, { timeout: 3_000 })
+    await expect(intro).toHaveCount(0)
+  })
 })

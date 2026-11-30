@@ -1633,8 +1633,8 @@ Other important `lib/` modules:
   questions held back, concept pairs' shared counts, a seeded random draw for comparison). Its
   one new rule: no question brings in a New concept outside today's Learn, unless nothing else
   is left. Start hands the ids to the builder (`SessionMistakes.quiz`), which launches them as
-  they are. The intro is `components/today/SessionIntro.tsx` (lazy, Skip, reduced motion
-  shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
+  they are. The intro is `components/today/SessionIntro.tsx` (lazy; a tap anywhere skips it;
+  reduced motion shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
 - `readingRoutes.ts` — **readings in the daily study plan** (`docs/study-plan-generation.md`,
   "Readings"): Today's card lists a **Read** step above the session's steps, the fewest readings
   that cover the day's Learn concepts. Derived, never scheduled: the plan engine, its cache, the

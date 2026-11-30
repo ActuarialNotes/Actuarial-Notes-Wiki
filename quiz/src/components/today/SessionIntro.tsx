@@ -12,8 +12,9 @@
 //    A log above it keeps each finished task, newest at the foot.
 //
 // Nothing is decided here: `plan` is `planSessionQuiz`'s, and the quiz it
-// launches is that plan's ids. The intro can always be skipped, and with
-// reduced motion it shows its last frame for a moment and goes on.
+// launches is that plan's ids. A tap anywhere skips it (as do its button and
+// Esc), and with reduced motion it shows its last frame for a moment and goes
+// on.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -45,6 +46,9 @@ interface LogLine { key: number; body: ReactNode; done: boolean }
 const ROW_TILES = 8
 
 const stepName = { fix: 'Fix mistakes', learn: 'Learn', review: 'Review' } as const
+
+/** A tap this soon after Start is the same press, not a skip. */
+const SKIP_GUARD_MS = 400
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 const list = (names: string[]) => names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
@@ -115,6 +119,12 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
     doneRef.current = true
     onDone()
   }, [onDone])
+  // A tap anywhere skips, once the intro has been up long enough that the tap
+  // can't be a second press of Start.
+  const openedAt = useRef(performance.now())
+  const tapToSkip = useCallback(() => {
+    if (performance.now() - openedAt.current > SKIP_GUARD_MS) finish()
+  }, [finish])
 
   // ── The log ───────────────────────────────────────────────────────────────
   const lineKey = useRef(0)
@@ -327,8 +337,9 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
       aria-modal="true"
       aria-label="Starting today's session"
       data-testid="session-intro"
-      className="fixed inset-0 z-[70] bg-background text-foreground transition-[clip-path] duration-500 ease-[cubic-bezier(.7,0,.2,1)] motion-reduce:transition-none"
+      className="fixed inset-0 z-[70] cursor-pointer select-none bg-background text-foreground transition-[clip-path] duration-500 ease-[cubic-bezier(.7,0,.2,1)] motion-reduce:transition-none"
       style={{ clipPath: clip }}
+      onClick={tapToSkip}
     >
       <div className={cn(
         'mx-auto flex h-full w-full max-w-[440px] flex-col px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-[max(20px,env(safe-area-inset-top))] transition-opacity duration-200 motion-reduce:transition-none',
@@ -338,10 +349,10 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
           <h2 className="text-xl font-bold">{screen === 1 ? "Today's session" : 'Choosing your questions'}</h2>
           <button
             type="button"
-            onClick={finish}
+            onClick={e => { e.stopPropagation(); finish() }}
             className="rounded-full px-3 py-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Skip
+            Tap to skip
           </button>
         </div>
 

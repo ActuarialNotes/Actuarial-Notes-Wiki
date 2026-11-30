@@ -212,8 +212,8 @@ This is the part with new logic. Put it in `lib/todaySession.ts`, pure and teste
 - **Carry-over:** what doesn't fit stays outstanding and is offered again tomorrow.
 
 **Starting the session** (built 2026-11-30): Start plays a short intro before the first
-question (`components/today/SessionIntro.tsx`, lazy; about 9 seconds, **Skip** at the top, Esc
-too, and with reduced motion its last frame for a moment). Two screens. *Today's session*: the
+question (`components/today/SessionIntro.tsx`, lazy; about 9 seconds; a tap anywhere skips it, as do
+**Tap to skip** at the top and Esc; with reduced motion, its last frame for a moment). Two screens. *Today's session*: the
 card grows to fill the screen and its steps open in turn, each concept lit in the plan's tint
 (at most 8 a row, then "6 more"). *Choosing your questions*: today's concepts on a ring, every
 question on them a dot between the concepts it tests, a line between two concepts as thick as

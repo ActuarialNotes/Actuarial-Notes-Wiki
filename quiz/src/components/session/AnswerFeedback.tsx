@@ -4,6 +4,7 @@ import { MarkdownText, QUESTION_MD_CLASS } from '@/components/MarkdownText'
 import { ANSWER_EDGE, ANSWER_SOLID, ANSWER_TEXT, type AnswerState } from '@/lib/answerState'
 import { askLine, conceptName } from '@/lib/sessionResults'
 import { slugForLink } from '@/lib/conceptMatch'
+import { SolutionSteps } from '@/components/SolutionSteps'
 import { cn } from '@/lib/utils'
 
 // The pieces of the feedback after an answer (docs/redesign-spec.md §5.2): the
@@ -120,16 +121,21 @@ function useMathScrollHint(ref: React.RefObject<HTMLElement | null>, deps: unkno
   }, deps)
 }
 
-/** The solution: plain text on the page, each formula in an outlined box that scrolls sideways. */
+const SOLUTION_MD = cn(QUESTION_MD_CLASS, 'text-[17px] leading-normal [&_p]:my-3.5 [&_table]:text-sm')
+
+/**
+ * The solution: plain text on the page, each formula in an outlined box that
+ * scrolls sideways. A solution of several paragraphs is drawn as numbered
+ * steps, cut where its own paragraphs break (lib/solutionSteps.ts), with the
+ * paragraph naming the answer after them; the vault's text is unchanged.
+ */
 export function Solution({ markdown }: { markdown: string }) {
   const ref = useRef<HTMLDivElement>(null)
   useMathScrollHint(ref, [markdown])
   if (!markdown.trim()) return null
   return (
     <div ref={ref} data-math-scope className="session-solution">
-      <MarkdownText className={cn(QUESTION_MD_CLASS, 'text-[17px] leading-normal [&_p]:my-3.5 [&_table]:text-sm')}>
-        {markdown}
-      </MarkdownText>
+      <SolutionSteps markdown={markdown} className={SOLUTION_MD} />
     </div>
   )
 }

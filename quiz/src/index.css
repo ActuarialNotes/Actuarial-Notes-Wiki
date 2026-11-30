@@ -2531,6 +2531,70 @@ summary .katex-display,
   display: block;
   white-space: nowrap;
 }
+/* A formula on a line of its own is the scroller itself (the .katex), and
+   KaTeX centres its text: a formula wider than the box lost its left end,
+   which a scroll container can't reach. The same fit-content floor as above. */
+.session-solution .session-formula > .katex-html {
+  display: block;
+  width: fit-content;
+  min-width: 100%;
+}
+
+/* A worked solution as numbered steps (lib/solutionSteps.ts). */
+.solution-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.solution-step {
+  position: relative;
+  display: flex;
+  gap: 0.875rem;
+  padding-bottom: 0.5rem;
+}
+.solution-step:not(:last-child)::before {
+  /* the line joining one step's number to the next */
+  content: '';
+  position: absolute;
+  left: 0.8125rem;
+  top: 2rem;
+  bottom: 0.25rem;
+  width: 1px;
+  background: hsl(var(--border));
+}
+.solution-step-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  margin-top: 0.125rem;
+  border: 1.5px solid hsl(var(--foreground));
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.solution-step-title {
+  display: block;
+  margin-top: 0.1875rem;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.solution-step > div > div > :first-child,
+.solution-step > div > div > p:first-child {
+  margin-top: 0.25rem;
+}
+.solution-step .solution-step-title + div > :first-child {
+  margin-top: 0.5rem;
+}
+.solution-conclusion {
+  margin-top: 0.5rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid hsl(var(--border));
+}
+
 .session-solution .session-formula + br,
 .session-solution br:has(+ .session-formula) {
   display: none;

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { cn } from '@/lib/utils'
 import { MarkdownText, QUESTION_MD_CLASS } from '@/components/MarkdownText'
+import { SolutionSteps } from '@/components/SolutionSteps'
 import { WikiContent } from '@/components/WikiContent'
 import { FactCheckBadge } from '@/components/FactCheckBadge'
 import { contentPathFromVerification, type Verification } from '@/lib/verification'
@@ -79,9 +80,9 @@ export function ExplanationPanel({
 
       <div ref={bodyRef} className="rounded-lg bg-card p-4 space-y-3">
         {explanation && (
-          <MarkdownText className={QUESTION_MD_CLASS}>
-            {explanation}
-          </MarkdownText>
+          <div data-math-scope>
+            <SolutionSteps markdown={explanation} className={QUESTION_MD_CLASS} />
+          </div>
         )}
 
         {examinerReport && (

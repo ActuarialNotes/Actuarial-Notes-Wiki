@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { X } from 'lucide-react'
-import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
 
-/** The standard modal (style guide §8.1), portalled so no workspace pane can clip it. */
+/** The redesign's popup (style guide §13.5), portalled so no workspace pane can clip it. */
 export function ProjectDialog({
   title,
   onClose,
@@ -19,33 +19,22 @@ export function ProjectDialog({
   footer?: ReactNode
   wide?: boolean
 }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
   return (
-    <OverlayPortal>
-      <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm paper-scrim"
-        onClick={onClose}
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-      >
-        <div
-          className={cn('relative flex max-h-[90dvh] w-full flex-col gap-4 overflow-y-auto rounded-2xl bg-card p-6 shadow-2xl', wide ? 'max-w-lg' : 'max-w-sm')}
-          onClick={e => e.stopPropagation()}
+    <Popup onClose={onClose} label={title} layer="z-50" className={wide ? 'sm:max-w-lg' : undefined}>
+      <div className="flex items-start justify-between gap-3">
+        <PopupTitle className="min-w-0">{title}</PopupTitle>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Dismiss"
+          className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5"
         >
-          <button type="button" onClick={onClose} aria-label="Dismiss" className="absolute right-4 top-4 text-muted-foreground hover:text-foreground">
-            <X className="h-4 w-4" />
-          </button>
-          <h2 className="pr-6 text-base font-semibold">{title}</h2>
-          {children}
-          {footer && <div className="flex flex-wrap justify-end gap-2">{footer}</div>}
-        </div>
+          <X className="h-5 w-5" aria-hidden />
+        </button>
       </div>
-    </OverlayPortal>
+      {children}
+      {footer && <div className="flex flex-wrap justify-end gap-2">{footer}</div>}
+    </Popup>
   )
 }
 
@@ -170,13 +159,14 @@ export function ChoiceCards<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(c.value)}
             className={cn(
-              'flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors',
+              'flex flex-col items-start gap-1 rounded-[18px] p-3.5 text-left transition-colors',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background',
-              active ? 'border-primary bg-primary/10' : 'border-border hover:bg-accent/60',
+              // The chosen option is a 2px outline in the text colour (style guide §13.4).
+              active ? 'border-2 border-foreground' : 'border border-border hover:bg-foreground/5',
             )}
           >
-            <span className="flex items-center gap-2 text-sm font-semibold">{c.icon}{c.label}</span>
-            <span className="text-xs leading-snug text-muted-foreground">{c.detail}</span>
+            <span className="flex items-center gap-2 text-[15px] font-semibold">{c.icon}{c.label}</span>
+            <span className="text-[13px] leading-snug">{c.detail}</span>
           </button>
         )
       })}
@@ -188,8 +178,8 @@ export function ChoiceCards<T extends string>({
 export function Pill({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'neutral' | 'info' }) {
   return (
     <span className={tone === 'info'
-      ? 'inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-xs font-medium text-blue-600 dark:text-blue-400'
-      : 'inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground'}
+      ? 'inline-flex items-center rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-[13px] font-semibold'
+      : 'inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-[13px] font-medium'}
     >
       {children}
     </span>

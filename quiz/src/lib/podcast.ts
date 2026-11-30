@@ -47,6 +47,13 @@ export const CLASS_BRIDGES = {
   'class-vote': 'What next? You choose.',
   'class-recap': 'To finish, the short version of each.',
   'class-close': "That's the class. Practice is next.",
+  // Said between the parts, so a class sounds like a class (docs/classes.md §11.4).
+  'class-write-down': 'This one is worth writing down.',
+  'class-most-got-it': 'Most of you got that one.',
+  'class-split': "That one split the room. Here's why.",
+  'class-hand': "A hand is up. Let's stop there.",
+  'class-carry-on': 'Good. Carrying on.',
+  'class-still-here': "I'll keep going for a while, in case you come back.",
 } as const
 
 export type ClassBridge = keyof typeof CLASS_BRIDGES

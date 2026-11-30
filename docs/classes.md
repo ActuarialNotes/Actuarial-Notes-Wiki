@@ -413,3 +413,84 @@ Open:
 |---|---|---|
 | C8 | How is the chat moderated? Mute is all there is: no report, no ban, nothing stored | Mute only while classes are Pro; before they open wider, a report that stores the reported message alone, and §7's model flagging abuse |
 | C9 | Does §7 change D2 for the app as a whole, or only for Ami's asides? | Only for Ami's asides, behind a server function |
+
+## 11. Ami, v2 (asked for 2026-11-30; prototype)
+
+The maintainer's next round, sketched in `docs/classes-ami-v2-prototype.html` (open it in a
+browser; the room is simulated). The rules are pure and tested in `lib/classSitting.ts`; the
+bridges are in `CLASS_BRIDGES`, so the nightly job records them. Only §11.3 is wired into the app.
+
+### 11.1 It keeps going, then pauses
+
+Once started, a class plays on for `LINGER_SECONDS` (600) after the last reader leaves, its votes
+taking their first option (`unattendedPath`, the rule `voteWinner` already gives a vote nobody
+cast). Then it **pauses** where it got to, and the next reader resumes it there rather than
+starting a new sitting. Ami says so as the room empties: "I'll keep going for a while, in case
+you come back." (`class-still-here`).
+
+This needs the one thing a class doesn't have today: a record of the sitting that outlives its
+last device. The plan is a small `class_sittings` row per exam (start, path, `empty_since`, and
+its pauses as `[from, to]` pairs), written by the leader when presence empties and read by the
+next device to arrive; `sittingElapsed` is the room's clock with the pauses taken out, and
+`sittingState` says live, lingering or paused. No chat or answer is stored (rule 7 stands).
+
+### 11.2 A raised hand, not a pause
+
+The foot's Play / Pause becomes **Raise hand** (the reader's own −15 s and Back to live stay).
+
+- **Alone**, a hand stops the class at once (`handsNeeded(1) = 1`) and offers the concept page's
+  own parts to hear again (`clarifyOptions`: the definition, the formula, its symbols, the worked
+  example, The idea, the trap — only those the page has), and **Never mind, carry on**. Each
+  replays its recorded stretch: no model, no new words.
+- **In a room**, a second hand is needed (`handsStop`). Until then a hand shows in the chat ("One
+  more and Ami stops"); the second stops the room for everyone, and the first hand picks what
+  Ami goes over. Hands ride the channel like votes and are counted per reader (`handsUp`).
+- A stop for a hand goes into the path like a vote, so every device's clock stays one function
+  of the start and the path.
+
+### 11.3 The spoken word, in solid ink
+
+The board marks the word being said inverted, the text colour behind it and the ground in front
+(`.class-board .tts-tok--active` in `index.css`), instead of the Listen view's pale tint, so it
+reads in daylight and from across a desk. Built.
+
+### 11.4 It sounds like a class
+
+Ami says a line between the parts, every one a fixed sentence recorded once:
+
+| Key | Sentence | When |
+|---|---|---|
+| `class-write-down` | This one is worth writing down. | Before a formula line |
+| `class-most-got-it` | Most of you got that one. | After a check, 75% or more right (`interludeAfterCheck`) |
+| `class-split` | That one split the room. Here's why. | After a check, half or fewer right, before Listen again's stretch |
+| `class-hand` | A hand is up. Let's stop there. | The hands are enough |
+| `class-carry-on` | Good. Carrying on. | After a clarification |
+| `class-still-here` | I'll keep going for a while, in case you come back. | The room empties |
+
+A check's tally differs between devices, so the leader picks the line and writes it into the path
+with the check, as it does a vote's winner.
+
+### 11.5 An easier chat
+
+- **One-tap replies** for what is on the board (`quickReplies`): Got it / Slower, please / Lost me
+  there while she teaches; nothing that names an option while a check is open.
+- **A reaction** (👍, ❓) on any message, counted like an answer.
+- **Ami's lines appear in the chat** as she says them, so the room can react to her.
+
+### 11.6 Playing with the browser closed
+
+On a phone the class stops when the screen locks, because the track pauses at each stop and a
+background tab can't start it again. The fix is to make the stops part of the audio: a recorded
+second of silence (`bridge/class-silence`) repeated for each check and vote, so the joined track
+plays straight through and the room's clock and the track's time are the same thing. A check not
+answered in the background is skipped, a vote takes the room's choice, and the Media Session
+shows the class on the lock screen with play and pause. A truly closed browser can't play
+anything; this covers a locked phone and a hidden tab.
+
+### 11.7 Open questions
+
+| | Question | Default if not decided |
+|---|---|---|
+| C13 | Store a sitting (§11.1) in Supabase? It is the class's first table | Yes, one row per exam, no chat |
+| C14 | Does a second hand in a big room become "two hands" or a share of the room? | Two, at any size |
+| C15 | Does Raise hand replace Pause for a reader behind the room too? | No: behind the room, Pause stays |

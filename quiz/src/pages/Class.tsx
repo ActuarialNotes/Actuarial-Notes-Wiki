@@ -586,7 +586,7 @@ function Board({ step, words, active }: { step: string | null; words: StepWords 
     ref.current?.querySelector<HTMLElement>(`[data-tok="${active}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [active])
   return (
-    <div ref={ref} className="prose max-w-none py-2 text-[19px] dark:prose-invert prose-p:my-3 prose-p:leading-relaxed" aria-live="off">
+    <div ref={ref} className="class-board prose max-w-none py-2 text-[19px] dark:prose-invert prose-p:my-3 prose-p:leading-relaxed" aria-live="off">
       {step && <p className="!mb-1 !mt-0 text-sm font-semibold not-prose">{step}</p>}
       {words?.along.blocks.map((block, i) => (
         <div

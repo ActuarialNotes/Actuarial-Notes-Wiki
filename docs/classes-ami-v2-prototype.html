@@ -1,0 +1,242 @@
+<title>Ami's class, v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday study, calm: the app's own black and white
+   IDEA the class screen itself, with a room of simulated candidates
+   PICTURE Ami as a ribbon of ink loops; the board marks the spoken word inverted
+   COLOUR ground white/black, ink black/white, one hairline grey; green and red only at the check
+   TYPE system UI, as the app
+   LAYOUT laptop: Ami | board | chat, a room strip above; phone: row, Ami, board, chat strip, foot */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--line:light-dark(#c7c7c7,#424242);--soft:light-dark(#f2f2f2,#141414);--ok:light-dark(#137a3e,#3ddc84);--no:light-dark(#c62a21,#ff5247)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding-block:clamp(20px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 10px}
+p.lead{margin:0 0 18px;max-width:70ch}
+.room{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.room .lbl{font-weight:600;margin-right:4px}
+.pp{border:1px solid var(--line);border-radius:18px;padding:5px 12px;background:none;color:inherit;font:14px system-ui,sans-serif;cursor:pointer}
+.pp[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.pp.me{border-color:var(--ink)}
+.screen{border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.icon{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;display:grid;place-items:center;font-size:18px;cursor:pointer;flex:none}
+.bar{flex:1;display:flex;gap:3px}
+.seg{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:var(--ink)}
+.seg.ok i{background:var(--ok);width:100%!important}.seg.no i{background:var(--no);width:100%!important}
+.left{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1fr);min-height:460px}
+.stage{position:relative;border-right:1px solid var(--line);min-height:300px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.who{position:absolute;left:16px;top:12px;font-size:14px}
+.state{position:absolute;left:16px;bottom:12px;font-size:14px;font-weight:600}
+.board{padding:22px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--line)}
+.kicker{font-size:14px;font-weight:600}
+.concept{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.line{font-size:20px;line-height:1.6;min-height:3.2em}
+.line span{border-radius:4px;padding:1px 2px;transition:background .1s,color .1s}
+.line span.ahead{opacity:.4}
+.line span.on{background:var(--ink);color:var(--bg);box-shadow:0 0 0 3px var(--ink);opacity:1}
+.formula{border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center;font:italic 22px/1.3 "Times New Roman",serif}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.opt.pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.opt small{font-variant-numeric:tabular-nums}
+.note{font-size:14px}
+.banner{border:1px solid var(--ink);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner b{flex:1 1 200px}
+.chat{display:flex;flex-direction:column;padding:14px;gap:10px;min-height:0}
+.chat h3{margin:0;font-size:16px}
+.msgs{flex:1;display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:330px;min-height:120px}
+.m{font-size:15px;line-height:1.4}
+.m b{font-weight:600}
+.m.ami{border-left:2px solid var(--ink);padding-left:8px}
+.m.sys{font-size:14px;opacity:.7}
+.m .re{display:inline-flex;gap:4px;margin-left:6px}
+.re button{border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:13px system-ui;padding:0 6px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:16px;padding:4px 11px;background:none;color:inherit;font:14px system-ui,sans-serif;cursor:pointer}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;height:42px;border:1px solid var(--line);border-radius:21px;padding:0 14px;font:16px system-ui,sans-serif;background:none;color:inherit}
+.foot{display:flex;justify-content:center;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line);background:none;color:inherit;font:600 16px system-ui,sans-serif;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:150px}
+.btn[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.clock{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.clock input{width:180px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.rule{border:1px solid var(--line);border-radius:18px;padding:14px}
+.rule b{display:block;margin-bottom:4px}
+.rule p{margin:0;font-size:15px}
+.tl{display:flex;height:34px;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 4px}
+.tl div{display:grid;place-items:center;font-size:13px;white-space:nowrap;overflow:hidden}
+.tl .live{background:var(--ink);color:var(--bg)}.tl .ling{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px)}.tl .paus{background:var(--soft)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.chat{grid-column:1/-1;border-top:1px solid var(--line)}.board{border-right:0}}
+@media(max-width:620px){.main{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--line);min-height:200px}.board{padding:16px}.concept{font-size:24px}.line{font-size:18px}.msgs{max-height:180px}.foot{gap:8px}.btn{padding:0 14px}.btn.solid{min-width:0;flex:1}}
+</style>
+
+<div class="band">
+  <h1>Ami's class, v2</h1>
+  <p class="lead">A prototype of the five changes: the spoken word marked in solid ink, a hand to raise instead of a pause, Ami saying a line between the parts, a chat you can answer with a tap, and a class that keeps running for ten minutes after the last person leaves. Tap the names to take people in and out of the room.</p>
+
+  <div class="room" id="room"><span class="lbl">In the room</span></div>
+
+  <div class="screen">
+    <div class="top">
+      <button class="icon" id="restart" aria-label="Start over">↺</button>
+      <div class="bar" id="bar"></div>
+      <span class="left" id="left"></span>
+    </div>
+    <div class="main">
+      <div class="stage"><canvas id="ami" aria-label="Ami"></canvas><span class="who">With Ami</span><span class="state" id="stateName">Resting</span></div>
+      <div class="board" id="board"></div>
+      <div class="chat">
+        <h3 id="chatHead">Chat</h3>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="ask" id="askForm"><input id="askIn" placeholder="Say something to the room" autocomplete="off" aria-label="Message"><button class="btn" style="flex:none;height:42px">Send</button></form>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn" id="back">−15 s</button>
+      <button class="btn solid" id="play">Join the class</button>
+      <button class="btn" id="hand" aria-pressed="false">✋ Raise hand</button>
+      <button class="btn" id="fwd">+15 s</button>
+    </div>
+  </div>
+  <div class="clock"><b>When the room empties</b><span id="clockTxt">Everyone is here.</span></div>
+  <div class="tl" id="tl" aria-hidden="true"></div>
+  <p class="note">Sample content: Exam 5's Pure Premium and Loss Ratio, with a check written for this page. The other candidates are simulated. The voice is silent here; in the app it is the recorded Kokoro voice, and the class keeps playing with the screen locked because the checks and votes are recorded silence in the one track.</p>
+</div>
+
+<div class="band">
+  <h2>What changed</h2>
+  <div class="rules">
+    <div class="rule"><b>Solid highlight</b><p>The spoken word is inverted, ink behind and ground in front, instead of a pale tint. It reads in daylight and from across a desk.</p></div>
+    <div class="rule"><b>Raise hand</b><p>There is no Pause. Alone, a hand stops the class at once and offers the page's own parts to hear again. In a room, a second hand is needed; until then your hand shows in the chat.</p></div>
+    <div class="rule"><b>Ami between the parts</b><p>Fixed sentences, recorded once: "This one is worth writing down." before a formula, "Most of you got that one." or "That one split the room." after a check.</p></div>
+    <div class="rule"><b>An easier chat</b><p>One-tap replies for what is on the board, a reaction on any message, and Ami's lines in the chat so the room can answer her. Never an answer chip while a check is open.</p></div>
+    <div class="rule"><b>It keeps going</b><p>Once started, the class plays on for ten minutes after the last person leaves, votes taking their first option, then pauses. The next person resumes it there.</p></div>
+    <div class="rule"><b>Playing with the browser closed</b><p>Checks and votes become silence inside the track, so a locked phone or a closed tab keeps hearing the class. Unanswered checks are skipped, and the lock screen shows the class.</p></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id)
+const PEOPLE=[{id:'me',n:'You'},{id:'p',n:'Priya'},{id:'d',n:'Diego'},{id:'s',n:'Sam'}]
+const here={me:true,p:true,d:true,s:false}
+const SCRIPT=[
+ {k:'say',c:'Pure Premium',t:"Let's begin. Today, Pure Premium."},
+ {k:'say',c:'Pure Premium',t:'A pure premium is the expected loss per unit of exposure, before any expense or profit is loaded.'},
+ {k:'aside',c:'Pure Premium',t:'This one is worth writing down.'},
+ {k:'say',c:'Pure Premium',t:'Pure premium equals frequency times severity.',f:'Pure Premium = Frequency × Severity'},
+ {k:'say',c:'Pure Premium',t:'Frequency is claims per exposure. Severity is loss per claim.',f:'Pure Premium = Frequency × Severity'},
+ {k:'check',c:'Pure Premium',q:'A book has 12,000 earned house-years and 960 claims, with a severity of $5,500. What is its pure premium?',o:['$400','$440','$458','$5,500'],a:1},
+ {k:'vote',c:'Pure Premium',opts:['Loss Ratio','Exposure Base','Finish the class']},
+ {k:'say',c:'Loss Ratio',t:'A loss ratio is losses divided by premium, both on the same basis.',f:'Loss Ratio = Losses ÷ Premium'},
+ {k:'say',c:'Loss Ratio',t:'Compare it with the permissible loss ratio to see whether rates are adequate.'},
+ {k:'end',c:'Loss Ratio',t:"That's the class. Practice is next."}
+]
+const CLAR={'Pure Premium':[['Say the definition again',1],['Go through the formula',3],['What do the symbols mean?',4]],'Loss Ratio':[['Say the definition again',7],['Where do people go wrong?',8]]}
+const QUICK={teaching:['Got it','Slower, please','Lost me there'],check:['Thinking…','Need a hint'],answered:['Same here','Tricky one','Why not B?'],vote:["Let's do this one",'Finish soon']}
+let st
+function reset(){st={i:0,w:0,t:0,joined:false,stopped:false,hands:new Set(),pick:null,answered:false,tally:{},votes:{},myVote:null,emptyAt:null,paused:false,said:new Set(),clar:null}
+ $('msgs').innerHTML='';sys('Priya and Diego are in the room. The class starts when you join.');render()}
+const step=()=>SCRIPT[st.i]
+const words=s=>(s.t||'').split(' ')
+const count=()=>Object.values(here).filter(Boolean).length
+const others=()=>PEOPLE.filter(p=>p.id!=='me'&&here[p.id])
+function msg(cls,who,text,react){const d=document.createElement('div');d.className='m '+cls
+ d.innerHTML=(who?'<b></b> ':'')+'<span></span>'+(react?'<span class="re"><button>👍</button><button>❓</button></span>':'')
+ if(who)d.querySelector('b').textContent=who;d.querySelector('span').textContent=text
+ d.querySelectorAll('.re button').forEach(b=>b.onclick=()=>{b.textContent=b.textContent.replace(/ \d+$/,'')+' '+((+(b.textContent.split(' ')[1]||0))+1)})
+ $('msgs').append(d);$('msgs').scrollTop=1e6}
+const sys=t=>msg('sys','',t,false)
+const ami=t=>msg('ami','Ami',t,true)
+function moment(){const s=step();if(s.k==='check')return st.answered?'answered':'check';if(s.k==='vote')return'vote';return'teaching'}
+function chips(){const box=$('chips');box.innerHTML='';(st.clar||st.paused?[]:QUICK[moment()]).forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>say(t);box.append(b)})}
+function say(t){if(!t)return;msg('','You',t,true);const o=others();if(!o.length)return
+ const r={'Lost me there':'Same, the second part.','Slower, please':'+1','Need a hint':'Think per exposure, then per claim.','Why not B?':"B's right, it's 0.08 × 5,500."}[t]
+ if(r)setTimeout(()=>msg('',o[0].n,r,true),900)}
+function render(){
+ const s=step(),b=$('board')
+ $('play').textContent=!st.joined?(count()>1?'Join the class':'Start the class'):st.paused?'Resume the class':s.k==='end'&&st.w>=words(s).length?'Practice these 2':'Back to live'
+ $('hand').disabled=!st.joined||st.paused||s.k==='end'
+ $('hand').setAttribute('aria-pressed',st.hands.has('me'))
+ $('hand').textContent=st.hands.has('me')?'✋ Lower hand':'✋ Raise hand'
+ $('chatHead').textContent='Chat · '+count()+' here'
+ if(st.paused){b.innerHTML='<div class="banner"><b>Paused. No one was here for ten minutes.</b></div><div class="note">The next person to open the class resumes it at "'+s.c+'".</div>';chips();bar();return}
+ if(st.clar){b.innerHTML='<div class="kicker">Your hand is up</div><div class="concept">What should Ami go over?</div><div class="opts" id="co"></div>'
+  st.clar.forEach(([l,to])=>{const o=document.createElement('button');o.className='opt';o.textContent=l;o.onclick=()=>{st.clar=null;st.hands.clear();ami('Good question. '+l.replace(/\?$/,'')+'.');st.i=to;st.w=0;render()};$('co').append(o)})
+  const c=document.createElement('button');c.className='opt';c.textContent='Never mind, carry on';c.onclick=()=>{st.clar=null;st.hands.clear();ami('Good. Carrying on.');render()};$('co').append(c)
+  chips();bar();return}
+ let h='<div class="kicker">'+(s.k==='aside'?'Ami, between the parts':s.c)+'</div>'
+ if(s.k==='say'||s.k==='aside'||s.k==='end'){h+=(s.k==='say'&&st.i<2||s.k==='end'?'':'')+'<div class="concept">'+s.c+'</div><div class="line">'+words(s).map((x,j)=>'<span class="'+(j===st.w?'on':j>st.w?'ahead':'')+'">'+x+'</span>').join(' ')+'</div>'+(s.f?'<div class="formula">'+s.f+'</div>':'')}
+ if(s.k==='check'){const tot=Object.values(st.tally).reduce((a,x)=>a+x,0)
+  h+='<div class="concept">Your turn</div><div>'+s.q+'</div><div class="opts">'+s.o.map((o,j)=>'<button class="opt'+(st.pick===j?' pick':'')+(st.answered&&j===s.a?' right':'')+(st.answered&&st.pick===j&&j!==s.a?' wrong':'')+'" data-j="'+j+'">'+o+'<small>'+(st.answered?(st.tally[j]||0):'')+'</small></button>').join('')+'</div><div class="note">'+(st.answered?tot+' answered':'Answers are counted, never shown as a person\'s.')+'</div>'+(st.pick!=null&&!st.answered?'<button class="btn solid" id="chk">Check</button>':'')}
+ if(s.k==='vote'){const n=Object.keys(st.votes).length
+  h+='<div class="concept">What next?</div><div class="opts">'+s.opts.map((o,j)=>'<button class="opt'+(st.myVote===j?' pick':'')+'" data-v="'+j+'">'+o+'<small>'+(Object.values(st.votes).filter(v=>v===j).length||'')+'</small></button>').join('')+'</div><div class="note">'+n+' of '+count()+' voted</div>'}
+ b.innerHTML=h
+ b.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>{if(st.answered)return;st.pick=+x.dataset.j;render()})
+ const ck=$('chk');if(ck)ck.onclick=answer
+ b.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{st.myVote=+x.dataset.v;st.votes.me=st.myVote;render()})
+ chips();bar()}
+function bar(){const segs=['Pure Premium','Loss Ratio'];$('bar').innerHTML=segs.map(c=>{const d=SCRIPT.findIndex(s=>s.c===c),e=SCRIPT.map(s=>s.c).lastIndexOf(c);const p=Math.max(0,Math.min(1,(st.i-d)/(e-d+1)));const chk=SCRIPT.find(s=>s.c===c&&s.k==='check');return'<div class="seg'+(chk&&st.answered&&st.i>SCRIPT.indexOf(chk)?(st.pick===chk.a?' ok':' no'):'')+'"><i style="width:'+p*100+'%"></i></div>'}).join('')
+ $('left').textContent=Math.max(1,SCRIPT.length-st.i)+' min left'}
+function answer(){const s=step();st.answered=true;st.tally={};st.tally[st.pick]=1;others().forEach((p,k)=>{const j=k===1?2:s.a;st.tally[j]=(st.tally[j]||0)+1})
+ const tot=count(),right=st.tally[s.a]||0;render()
+ if(tot>1)setTimeout(()=>{if(right/tot>=.75)ami('Most of you got that one.');else if(right/tot<=.5)ami("That one split the room. Here's why: 960 ÷ 12,000 is 0.08, and 0.08 × 5,500 is 440.");else ami('Good. Carrying on.')},700)}
+function advance(){const s=step();if(s.k==='end')return;st.i++;st.w=0;st.pick=null;st.answered=false;st.votes={};st.myVote=null
+ const n=step();if(n.k==='aside')ami(n.t);if(n.k==='vote')ami('What next? You choose.');if(n.k==='check')ami('Your turn. Take your time.');render()}
+function tick(){st.t++
+ if(st.emptyAt!=null&&!st.paused){if(st.t-st.emptyAt>=LINGER){st.paused=true;sys('Ten minutes with nobody here. The class paused.');render();return}}
+ if(!st.joined&&st.emptyAt==null||st.paused||st.clar)return draw()
+ const s=step()
+ if(s.k==='say'||s.k==='aside'||s.k==='end'){if(st.t%3===0){st.w++;if(st.w>=words(s).length){if(s.k!=='end'&&st.t%3===0)advance();else render()}else render()}}
+ if(s.k==='check'&&!st.answered&&st.t%40===0&&st.emptyAt!=null)advance()
+ if(s.k==='check'&&st.answered&&st.t%20===0)advance()
+ if(s.k==='vote'){others().forEach((p,k)=>{if(st.votes[p.id]==null&&Math.random()<.04){st.votes[p.id]=k===2?1:0;render()}})
+  const all=Object.keys(st.votes).length>=count();if(all||st.t%60===0&&st.emptyAt!=null){const c={};Object.values(st.votes).forEach(v=>c[v]=(c[v]||0)+1);const win=+(Object.entries(c).sort((a,b)=>b[1]-a[1])[0]||[0])[0];if(win===2){st.i=SCRIPT.length-1;st.w=0;ami("That's the class. Practice is next.");render()}else{sys('The room chose '+s.opts[win]+'.');advance()}}}
+ // others raise a hand sometimes when someone is lost
+ if(st.hands.has('me')&&count()>1&&!st.hands.has('p')&&Math.random()<.01){st.hands.add('p');msg('','Priya','✋ raised a hand too',false);handCheck()}
+ draw()}
+const LINGER=150 // 10 min, shown at 15 s for the prototype
+function handCheck(){const need=count()<=1?1:2;if(st.hands.size>=need){ami("A hand is up. Let's stop there.");st.clar=CLAR[step().c]||CLAR['Pure Premium'];render()}else{msg('','You','✋ raised a hand. One more and Ami stops.',false);render()}}
+$('hand').onclick=()=>{if(st.hands.has('me')){st.hands.delete('me');render();return}st.hands.add('me');handCheck()}
+$('play').onclick=()=>{const s=step();if(st.paused){st.paused=false;st.emptyAt=here.me?null:st.t;sys('You resumed the class.');render();return}if(!st.joined){st.joined=true;here.me=true;people();sys(count()>1?'You joined. The class is on.':'You started the class.');render();return}if(s.k==='end')return;render()}
+$('back').onclick=()=>{if(st.i>0&&!st.clar){st.i=Math.max(0,st.i-1);st.w=0;render()}}
+$('fwd').onclick=()=>{if(step().k!=='check'&&step().k!=='vote')advance()}
+$('restart').onclick=()=>{here.me=true;here.p=true;here.d=true;here.s=false;people();reset()}
+$('askForm').onsubmit=e=>{e.preventDefault();say($('askIn').value.trim());$('askIn').value=''}
+function people(){const r=$('room');r.querySelectorAll('.pp').forEach(x=>x.remove());PEOPLE.forEach(p=>{const b=document.createElement('button');b.className='pp'+(p.id==='me'?' me':'');b.textContent=p.n;b.setAttribute('aria-pressed',here[p.id]);b.onclick=()=>{here[p.id]=!here[p.id];if(!here[p.id])st.hands.delete(p.id);sys(p.n+(here[p.id]?' came in.':' left.'));if(st.joined){if(count()===0&&st.emptyAt==null){st.emptyAt=st.t;ami("I'll keep going for a while, in case you come back.")}else if(count()>0&&st.emptyAt!=null&&!st.paused){st.emptyAt=null;sys('Someone is back. The class went on without a gap.')}}people();render()};r.append(b)})}
+function clockView(){const tl=$('tl');let txt
+ if(st.paused)txt='Paused. Resumes where it stopped.'
+ else if(st.emptyAt!=null){const left=Math.max(0,LINGER-(st.t-st.emptyAt));txt='Nobody here. Plays on for '+Math.ceil(left/LINGER*10)+' more min, then pauses.'}
+ else txt=count()?count()+' here. The class is live.':'Not started.'
+ $('clockTxt').textContent=txt
+ const used=st.emptyAt==null?0:Math.min(1,(st.t-st.emptyAt)/LINGER)
+ tl.innerHTML='<div class="live" style="flex:2">In use</div><div class="ling" style="flex:1.6">'+(used?Math.round(used*10)+' of 10 min':'10 min with nobody')+'</div><div class="paus" style="flex:1.2">Paused</div>'}
+// Ami
+const cv=$('ami'),cx=cv.getContext('2d');let ph=0,lvl=0
+function draw(){clockView();const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(cv.width!==r.width*dpr){cv.width=r.width*dpr;cv.height=r.height*dpr}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,r.width,r.height);const ink=getComputedStyle(document.body).color
+ const s=step(),speaking=st.joined&&!st.paused&&!st.clar&&(s.k==='say'||s.k==='aside');const target=speaking?.9:.15;lvl+=(target-lvl)*.15;ph+=.04
+ const state=st.paused?'Paused':st.clar?'Listening':s.k==='check'||s.k==='vote'?'Asking':s.f&&speaking?'Writing':speaking?'Speaking':'Resting'
+ $('stateName').textContent=state
+ const R=Math.min(r.width,r.height)*.28,cxp=r.width/2,cyp=r.height/2+8
+ for(let L=0;L<7;L++){cx.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=.05){let d=0;for(let k=2;k<8;k++)d+=Math.sin(a*(state==='Writing'?(k%3?3:6):k)+ph*(k*.3)-L*.35)*(lvl*.06)/(k*.4);const rr=R*(1-L*.06)*(1+d);const x=cxp+Math.cos(a)*rr,y=cyp+Math.sin(a)*rr;a?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.strokeStyle=ink;cx.globalAlpha=1-L*.13;cx.lineWidth=L?1:1.8;cx.stroke()}
+ cx.globalAlpha=1;cx.beginPath();cx.arc(cxp,cyp,6+(speaking&&st.t%3===0?4:0),0,7);cx.stroke()
+ if(st.clar||st.hands.size){cx.font='28px system-ui';cx.fillText('✋',cxp+R*.9,cyp-R*.9)}}
+people();reset()
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+setInterval(tick,100);if(reduce)lvl=0
+}
+</script>

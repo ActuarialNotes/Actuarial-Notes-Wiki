@@ -117,18 +117,18 @@ export function CompareSheet({
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+        <div className="absolute inset-0 bg-ground/70" onClick={onClose} aria-hidden="true" />
         <div
           ref={panelRef}
           data-testid="store-compare-sheet"
           style={examAccentStyle(examKey)}
-          className="relative z-10 flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-background text-foreground shadow-2xl sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl"
+          className="relative z-10 flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-[22px] border-[1.5px] border-b-0 border-foreground bg-ground text-foreground sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-[22px] sm:border-b-[1.5px]"
         >
           <header className="shrink-0 space-y-2.5 border-b border-border px-5 pb-3 pt-4 sm:space-y-3">
             <div className="flex items-start gap-3">
-              <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold leading-tight tracking-tight">
+              <h2 id={titleId} className="min-w-0 flex-1 text-[22px] font-bold leading-tight">
                 {title ?? 'Compare study materials'}
-                <span className="block text-sm font-normal text-muted-foreground">
+                <span className="block text-sm font-normal">
                   {examName} · comparing {shown.length} of {listed.length}
                 </span>
               </h2>
@@ -137,9 +137,9 @@ export function CompareSheet({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
             <div role="radiogroup" aria-label="Exam" className="-mx-5 flex gap-1 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -158,7 +158,7 @@ export function CompareSheet({
                   }}
                   className={cn(
                     'shrink-0 rounded-lg p-1 transition-[background-color,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    exam.key === examKey ? 'bg-accent' : 'opacity-55 hover:opacity-100',
+                    exam.key === examKey ? 'ring-2 ring-inset ring-foreground' : 'opacity-55 hover:opacity-100',
                   )}
                 >
                   <ExamLogo examKey={exam.key} size="sm" />
@@ -178,8 +178,8 @@ export function CompareSheet({
                     }}
                     data-sound="select"
                     className={cn(
-                      'shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
-                      kind === k ? 'bg-pick text-pick-foreground' : 'bg-accent hover:bg-accent/80',
+                      'shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors',
+                      kind === k ? 'border-[1.5px] border-foreground bg-pick text-pick-foreground' : 'border-[1.5px] border-border hover:bg-foreground/5',
                     )}
                   >
                     {k ? STUDY_KIND_LABEL[k] : 'All kinds'}
@@ -191,11 +191,11 @@ export function CompareSheet({
 
           <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5" data-testid="store-compare-body">
             {listed.length === 0 ? (
-              <p className="px-1 text-sm text-muted-foreground">Nothing to compare for {examName} yet.</p>
+              <p className="px-1 text-sm">Nothing to compare for {examName} yet.</p>
             ) : (
               <>
                 <section aria-labelledby={`${titleId}-pick`}>
-                  <h3 id={`${titleId}-pick`} className="flex items-baseline justify-between gap-2 px-4 pb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <h3 id={`${titleId}-pick`} className="flex items-baseline justify-between gap-2 px-4 pb-2 text-[13px] font-semibold uppercase tracking-wider">
                     Compare
                     {listed.length > 1 && (
                       <button
@@ -207,7 +207,7 @@ export function CompareSheet({
                       </button>
                     )}
                   </h3>
-                  <ul className="overflow-hidden rounded-2xl bg-card" aria-label="Products">
+                  <ul className="overflow-hidden rounded-[22px] border border-border bg-ground" aria-label="Products">
                     {listed.map((item, i) => {
                       const seller = STORE_SELLERS[item.study.offer.sellerId]
                       const on = !left.has(item.id)
@@ -238,7 +238,7 @@ export function CompareSheet({
                             )}
                           >
                             {item.name}
-                            {seller && <span className="block text-xs font-normal text-muted-foreground">{seller.name}</span>}
+                            {seller && <span className="block text-[13px] font-normal">{seller.name}</span>}
                           </button>
                         </li>
                       )
@@ -247,7 +247,7 @@ export function CompareSheet({
                 </section>
 
                 {shown.length === 0 ? (
-                  <p className="px-4 text-sm text-muted-foreground">Tick the products to compare above.</p>
+                  <p className="px-4 text-sm">Tick the products to compare above.</p>
                 ) : (
                 <>
                 <Section label="Price" note={scale ? `On one scale, $0 to ${formatPrice({ amount: scale, currency: 'USD' })}` : undefined}>
@@ -292,7 +292,7 @@ export function CompareSheet({
               </>
             )}
 
-            <div className="space-y-1.5 px-1 pb-2 text-[11px] leading-relaxed text-muted-foreground" data-testid="store-disclaimer">
+            <div className="space-y-1.5 px-1 pb-2 text-[13px] leading-relaxed" data-testid="store-disclaimer">
               {storeDisclaimer(null, null).map(p => <p key={p}>{p}</p>)}
             </div>
           </div>
@@ -305,11 +305,11 @@ export function CompareSheet({
 function Section({ label, note, children }: { label: string; note?: string; children: ReactNode }) {
   return (
     <section aria-label={label}>
-      <h3 className="flex items-baseline justify-between gap-2 px-4 pb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <h3 className="flex items-baseline justify-between gap-2 px-4 pb-2 text-[13px] font-semibold uppercase tracking-wider">
         {label}
         {note && <span className="font-medium normal-case tracking-normal">{note}</span>}
       </h3>
-      <ul className="overflow-hidden rounded-2xl bg-card">{children}</ul>
+      <ul className="overflow-hidden rounded-[22px] border border-border bg-ground">{children}</ul>
     </section>
   )
 }
@@ -326,7 +326,7 @@ function Line({ item, children }: { item: StudyItem; children: ReactNode }) {
     <li className="flex flex-col gap-1.5 border-t border-border px-4 py-3 text-sm leading-snug first:border-t-0 sm:flex-row sm:items-start sm:gap-4">
       <span className="flex min-w-0 items-center gap-2 sm:w-52 sm:shrink-0">
         {seller && <SellerLogo seller={seller} size="xs" />}
-        <span className="min-w-0 truncate text-xs font-semibold text-muted-foreground" title={item.name}>{item.name}</span>
+        <span className="min-w-0 truncate text-[13px] font-semibold" title={item.name}>{item.name}</span>
       </span>
       <span className="min-w-0 flex-1">
         {empty ? <span className="text-muted-foreground" aria-label="Not stated">—</span> : children}
@@ -344,26 +344,26 @@ function PriceAnswer({ item, scale, cheapest }: { item: StudyItem; scale: number
     <span className="flex flex-col gap-1.5">
       <span className="flex items-center gap-3">
         {scale && (
-          <span className="relative h-1.5 flex-1 rounded-full bg-muted" aria-hidden>
+          <span className="relative h-1.5 flex-1 rounded-full bg-border" aria-hidden>
             {bar && (
               <span
-                className="absolute top-0 h-1.5 min-w-[6px] rounded-full bg-foreground/60"
+                className="absolute top-0 h-1.5 min-w-[6px] rounded-full bg-foreground"
                 style={{ left: `${bar.left}%`, width: `${bar.width}%` }}
               />
             )}
           </span>
         )}
-        <span className={cn('shrink-0 font-semibold tabular-nums', span.low === 0 && 'text-green-600 dark:text-green-400', scale && 'w-28 text-right')}>
+        <span className={cn('shrink-0 font-semibold tabular-nums', scale && 'w-28 text-right')}>
           {formatPrice({ amount: span.low, currency })}
-          {span.high > span.low && <span className="font-normal text-muted-foreground">–{formatPrice({ amount: span.high, currency })}</span>}
+          {span.high > span.low && <span className="font-normal">–{formatPrice({ amount: span.high, currency })}</span>}
         </span>
       </span>
       {(cheapest || item.study.offer.price?.note) && (
         <span className="flex flex-wrap items-center gap-2">
           {cheapest && (
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold">Lowest price</span>
+            <span className="rounded-full border border-foreground px-2 py-0.5 text-[13px] font-semibold">Lowest price</span>
           )}
-          {item.study.offer.price?.note && <span className="text-xs text-muted-foreground">{item.study.offer.price.note}</span>}
+          {item.study.offer.price?.note && <span className="text-[13px]">{item.study.offer.price.note}</span>}
         </span>
       )}
     </span>
@@ -381,7 +381,7 @@ function Included({ lines }: { lines: readonly string[] }) {
           <span>{line}</span>
         </li>
       ))}
-      {more > 0 && <li className="pl-5 text-xs text-muted-foreground">+{more} more</li>}
+      {more > 0 && <li className="pl-5 text-[13px]">+{more} more</li>}
     </ul>
   )
 }

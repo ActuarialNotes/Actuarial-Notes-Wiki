@@ -45,25 +45,30 @@ test('the quiz builder carries the same deadline', async ({ page }) => {
   await expect(page.getByText('Registration for the December 3 Exam FM sitting closes in 4 days')).toBeVisible({ timeout: 20_000 })
 })
 
-test('Analytics opens over Today and reads the span: accuracy, pace, marks lost, difficulty', async ({ page }) => {
-  // The address it had as a screen of its own still opens it.
+test('Analytics opens over Today and reads the span: a fraction until 20 answers, then the percentage and pace', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard/analytics')
   const overlay = page.getByRole('dialog', { name: 'Analytics' })
   const days = overlay.getByRole('group', { name: 'Days' })
   await expect(days).toBeVisible({ timeout: 30_000 })
-  await days.getByRole('button', { name: '7', exact: true }).click()
-  await expect(days.getByRole('button', { name: '7', exact: true })).toHaveAttribute('aria-pressed', 'true')
-  // 7 of 10 right in the past week.
-  await expect(overlay.getByText('70%').first()).toBeVisible({ timeout: 30_000 })
-  await expect(overlay.getByText('accuracy')).toBeVisible()
-  // Every answer took 200 s; Exam FM allows 5:00 a question.
-  await expect(overlay.getByText('3:20')).toBeVisible()
-  await expect(overlay.getByText('Exam 5:00')).toBeVisible()
-  await expect(overlay.getByText('Marks lost', { exact: true })).toBeVisible()
-  await expect(overlay.getByText('By difficulty')).toBeVisible()
+  await days.getByRole('button', { name: '7 days', exact: true }).click()
+  await expect(days.getByRole('button', { name: '7 days', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  // Ten answers in the week: the fraction, and the way to the rest.
+  const headline = overlay.getByTestId('analytics-headline')
+  await expect(headline.getByText('7 of 10')).toBeVisible({ timeout: 30_000 })
+  await expect(overlay.getByTestId('analytics-gate')).toContainText('Answer 10 more')
+  await expect(overlay.getByText(/The exam allows/)).toHaveCount(0)
+
+  // Twenty in the month: the percentage, the sections and the pace.
+  await days.getByRole('button', { name: '30 days', exact: true }).click()
+  await expect(headline.getByText('50%')).toBeVisible()
+  await expect(overlay.getByTestId('analytics-gate')).toHaveCount(0)
+  await expect(overlay.getByText('3:20 a question. The exam allows 5:00.')).toBeVisible()
+  await expect(overlay.getByRole('heading', { name: 'By section' })).toBeVisible()
+  await expect(overlay.getByRole('heading', { name: 'Days practised' })).toBeVisible()
   await expect(page).toHaveURL(/\/dashboard$/)
-  await page.screenshot({ path: 'test-results/analytics-screen.png' })
-  // Closing it leaves Today where it was.
+  await page.screenshot({ path: 'test-results/analytics-screen.png', fullPage: true })
+
   await overlay.getByRole('button', { name: 'Close' }).click()
   await expect(overlay).toBeHidden()
   await expect(page.getByTestId('today-session')).toBeVisible()
@@ -75,18 +80,20 @@ test('every figure opens what is behind it: the biggest win, a day, a section, r
   const overlay = page.getByRole('dialog', { name: 'Analytics' })
   const days = overlay.getByRole('group', { name: 'Days' })
   await expect(days).toBeVisible({ timeout: 30_000 })
-  await days.getByRole('button', { name: '30', exact: true }).click()
+  await days.getByRole('button', { name: '30 days', exact: true }).click()
 
   // Over 30 days the spot-rate question was missed four times: that concept leads.
-  const win = overlay.getByTestId('analytics-biggest-win')
-  await expect(win.getByText(/is costing you about \d+ marks? out of 100/)).toBeVisible({ timeout: 30_000 })
+  const win = overlay.getByTestId('analytics-fix-next')
+  await expect(win.getByText(/You missed \d+ of \d+ on it in the past 30 days/)).toBeVisible({ timeout: 30_000 })
   await expect(win.getByRole('button', { name: /^Practice \d+$/ })).toBeVisible()
-  await expect(overlay.getByText('New questions')).toBeVisible()
-  await expect(overlay.getByText('Retries')).toBeVisible()
-  await expect(overlay.getByRole('heading', { name: 'Missed more than once' })).toBeVisible()
   await page.screenshot({ path: 'test-results/analytics-insights.png', fullPage: true })
 
-  // A day's column opens that day's questions.
+  // The foot's row opens the questions missed more than once.
+  await overlay.getByRole('button', { name: /^Missed more than once/ }).click()
+  await expect(overlay.getByRole('button', { name: /^Fix (this one|these \d+)$/ })).toBeVisible()
+  await overlay.getByRole('button', { name: 'Back to Analytics' }).click()
+
+  // A day of the calendar opens that day's questions.
   await overlay.getByRole('button', { name: /Oct 30: 4 of 5 right/ }).click()
   const day = overlay.getByTestId('analytics-day')
   await expect(day.getByText('4 of 5')).toBeVisible()
@@ -102,7 +109,7 @@ test('every figure opens what is behind it: the biggest win, a day, a section, r
   await expect(section.getByRole('button', { name: /^Bonds: \d+ of \d+ right/ }).first()).toBeVisible()
   await page.screenshot({ path: 'test-results/analytics-section.png', fullPage: true })
   await section.getByRole('button', { name: 'Back to Analytics' }).click()
-  await expect(overlay.getByTestId('analytics-biggest-win')).toBeVisible()
+  await expect(overlay.getByTestId('analytics-fix-next')).toBeVisible()
 })
 
 test('Today\'s Analytics tile carries the accuracy and opens the overlay', async ({ page }) => {
@@ -111,7 +118,7 @@ test('Today\'s Analytics tile carries the accuracy and opens the overlay', async
   const tile = page.getByTestId('today-analytics')
   await expect(tile).toHaveAccessibleName(/Analytics: \d+% accuracy over 30 days/, { timeout: 30_000 })
   await tile.click()
-  await expect(page.getByRole('dialog', { name: 'Analytics' }).getByText('accuracy')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('dialog', { name: 'Analytics' }).getByTestId('analytics-headline')).toBeVisible({ timeout: 30_000 })
   await expect(page).toHaveURL(/\/dashboard$/)
   await page.screenshot({ path: 'test-results/analytics-overlay-phone.png' })
 })

@@ -32,9 +32,11 @@ test.beforeEach(async ({ page }) => {
 test('Written answers shows the points kept by kind and command word, and a word opens the parts it lost', async ({ page }) => {
   await page.goto('/dashboard/analytics')
   const overlay = page.getByRole('dialog', { name: 'Analytics' })
+  await overlay.getByRole('group', { name: 'Days' }).getByRole('button', { name: '30 days', exact: true }).click({ timeout: 30_000 })
+  // Written answers is a row at the foot of the main view.
+  await overlay.getByRole('button', { name: 'Written answers' }).click()
   const section = overlay.getByTestId('written-answers')
-  await expect(section).toBeVisible({ timeout: 30_000 })
-  await overlay.getByRole('group', { name: 'Days' }).getByRole('button', { name: '30', exact: true }).click()
+  await expect(section).toBeVisible()
 
   // Kept: 0.5×(0 + ½) + 0.25×1 + 0.5×0 = 0.5 of 1.75 points.
   await expect(section.getByText('29%').first()).toBeVisible()

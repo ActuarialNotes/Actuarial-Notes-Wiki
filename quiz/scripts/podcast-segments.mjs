@@ -6,7 +6,8 @@
 //
 //   node scripts/podcast-segments.mjs sync [--plans] [--concepts "A,B"] [--all]
 //                                          [--budget-minutes 300] [--provider kokoro|elevenlabs]
-//                                          [--voice af_heart] [--local] [--dry-run]
+//                                          [--voice af_heart] [--formula-voice bf_emma]
+//                                          [--local] [--dry-run]
 //       Record what is missing or out of date, most needed first, until the
 //       budget runs out, then rewrite the index:
 //         1. the three fixed bridges (intro, the refreshers' link, outro);
@@ -16,7 +17,8 @@
 //         3. --concepts: the ones named;
 //         4. --all: every concept page, brief then refresher.
 //       A clip is out of date when its page's script has changed, or it was
-//       made with another voice. The index lists only clips current with the
+//       made with another voice (the formula voice included), or — Kokoro —
+//       without word timings. The index lists only clips current with the
 //       vault this runs on, so a page's old recording drops out of it.
 //       A current clip in an older encoding is re-encoded from its own audio
 //       first (no voice needed), all of them before the index is written, so
@@ -33,7 +35,11 @@
 // Providers:
 //   kokoro      Kokoro-82M via scripts/podcast_tts_kokoro.py (kokoro-onnx on the
 //               CPU). Needs KOKORO_MODEL and KOKORO_VOICES (the model files) and a
-//               Python with kokoro-onnx + soundfile (PODCAST_PYTHON, default python3).
+//               Python with kokoro-onnx, soundfile and onnx (PODCAST_PYTHON,
+//               default python3). A formula box's lines are read by
+//               --formula-voice (FORMULA_VOICE); the clip's voice is then
+//               `<voice>+<formula voice>`. Each clip gets its word timings,
+//               `<audio>.json` beside it (lib/podcast.ts, clipTimingsFile).
 //   elevenlabs  ElevenLabs' text-to-speech API, mp3_44100_64. Needs
 //               ELEVENLABS_API_KEY; --voice is a voice id, --model a model id
 //               (default eleven_multilingual_v2). Untested until there's a key.
@@ -69,6 +75,12 @@ const DEFAULT_GRACE_HOURS = 24
 // sync re-encodes every clip under new names and the prune clears the old.
 const CLIP_KBPS = 48
 const CLIP_ENCODING = `${CLIP_KBPS}k`
+// The voice that reads a formula box, so an equation is heard as one
+// (docs/daily-podcast.md, "The voice"). Changing it re-records every clip.
+const FORMULA_VOICE = 'bf_emma'
+// How far LAME's encoder delay moves the audio in a clip (measured: a click
+// at 1.000 s in the WAV plays at 1.026 s in the MP3). Added to every timing.
+const ENCODER_DELAY = 0.026
 
 // ── The app's own code ──────────────────────────────────────────────────────
 
@@ -121,19 +133,34 @@ async function conceptPages() {
   return pages
 }
 
-/** Every clip the vault can make now: key → { text, hash, label }. */
+/** Every clip the vault can make now: key → { text, lines, hash, label }, `lines` marking a formula box's. */
 function allScripts(app, pages) {
   const scripts = new Map()
+  const add = (key, pieces, label) => {
+    if (!pieces) return
+    const lines = app.scriptLines(pieces)
+    const text = lines.map(l => l.text).join('\n')
+    scripts.set(key, { text, lines, hash: app.scriptHash(text), label })
+  }
   for (const [id, text] of Object.entries(app.PODCAST_BRIDGES)) {
-    scripts.set(app.podcastClipKey('bridge', id), { text, hash: app.scriptHash(text), label: `bridge: ${id}` })
+    add(app.podcastClipKey('bridge', id), [{ role: 'body', markdown: text, text }], `bridge: ${id}`)
   }
   for (const { name, markdown } of pages) {
-    const brief = app.briefScript(name, markdown)
-    if (brief) scripts.set(app.podcastClipKey('brief', name), { text: brief, hash: app.scriptHash(brief), label: name })
-    const refresher = app.refresherScript(name, markdown)
-    if (refresher) scripts.set(app.podcastClipKey('refresher', name), { text: refresher, hash: app.scriptHash(refresher), label: `${name} (refresher)` })
+    add(app.podcastClipKey('brief', name), app.briefPieces(name, markdown), name)
+    add(app.podcastClipKey('refresher', name), app.refresherPieces(name, markdown), `${name} (refresher)`)
   }
   return scripts
+}
+
+/** The recorder's timings as the timings file: every time moved by the encoder's delay. */
+function timingsFile(lines) {
+  const at = t => Math.round((t + ENCODER_DELAY) * 1000) / 1000
+  return JSON.stringify({ v: 1, lines: lines.map(([start, words]) => [at(start), words.map(at)]) })
+}
+
+/** A clip's own files in the bucket: its audio, and its word timings (`<audio>.json`, never index.json or retired.json). */
+function isClipFile(file) {
+  return file.includes('/') && (file.endsWith('.mp3') || file.endsWith('.json'))
 }
 
 // ── Storage ─────────────────────────────────────────────────────────────────
@@ -165,7 +192,7 @@ function storage(local) {
       },
       async listAudio() {
         const files = await readdir(LOCAL_DIR, { recursive: true }).catch(() => [])
-        return files.map(f => f.split(path.sep).join('/')).filter(f => f.endsWith('.mp3'))
+        return files.map(f => f.split(path.sep).join('/')).filter(isClipFile)
       },
       async remove(files) {
         for (const f of files) await rm(path.join(LOCAL_DIR, f), { force: true })
@@ -181,10 +208,10 @@ function storage(local) {
       const res = await fetch(`${base}/storage/v1/object/public/${BUCKET}/index.json?t=${Date.now()}`)
       return res.ok ? res.json() : null
     },
-    // Audio is named by its script hash and voice, so it is cached for a year;
-    // the index is the one file that changes under a name, cached for a minute.
+    // Audio and its timings are named by the script hash and voice, so they are
+    // cached for a year; the index and retired.json change under one name, a minute.
     async put(file, body, contentType) {
-      const immutable = file.endsWith('.mp3')
+      const immutable = isClipFile(file)
       const res = await fetch(`${base}/storage/v1/object/${BUCKET}/${file}`, {
         method: 'POST',
         headers: {
@@ -220,7 +247,7 @@ function storage(local) {
         for (const item of page) {
           const full = prefix ? `${prefix}/${item.name}` : item.name
           if (item.id == null) files.push(...await this.listAudio(full))
-          else if (full.endsWith('.mp3')) files.push(full)
+          else if (isClipFile(full)) files.push(full)
         }
         if (page.length < 1000) return files
       }
@@ -262,11 +289,11 @@ async function prune(app, flags, store = storage(Boolean(flags.local))) {
   const index = app.parsePodcastIndex(await store.readIndex())
   // No index read means nothing can be called live — never prune blind.
   if (!index) { console.log('Prune: no index to prune against; skipped.'); return }
-  const live = new Set(Object.values(index).map(clip => clip.a))
+  const live = new Set(Object.values(index).flatMap(clip => (clip.timed ? [clip.a, app.clipTimingsFile(clip.a)] : [clip.a])))
   const files = await store.listAudio()
   const { remove, retired } = planPrune(files, live, await store.readJson(RETIRED), Date.now(), graceHours * 3_600_000)
   const waiting = Object.keys(retired).length
-  console.log(`Prune: ${files.length} audio file(s), ${live.size} in the index, ${remove.length} to delete, ${waiting} waiting out the ${graceHours} h grace.`)
+  console.log(`Prune: ${files.length} clip file(s), ${live.size} in the index, ${remove.length} to delete, ${waiting} waiting out the ${graceHours} h grace.`)
   if (flags['dry-run']) {
     for (const f of remove) console.log(`  ${f}`)
     return
@@ -346,11 +373,13 @@ async function kokoroVoice() {
   if (!ready.ready) throw new Error('The Kokoro process did not start.')
   return {
     model: 'kokoro-82m',
-    async speak(text, voice, wavOut) {
-      child.stdin.write(JSON.stringify({ text, voice, out: wavOut }) + '\n')
+    timed: true,
+    // `lines`: [{ text, voice }]. Answers the WAV and when each line and word starts in it.
+    async speak(lines, wavOut) {
+      child.stdin.write(JSON.stringify({ lines, out: wavOut }) + '\n')
       const reply = await next()
       if (!reply.ok) throw new Error(reply.error)
-      return wavOut
+      return { file: wavOut, timings: reply.lines }
     },
     close: () => child.stdin.end(),
   }
@@ -361,7 +390,11 @@ function elevenLabsVoice(modelId) {
   if (!key) throw new Error('Set ELEVENLABS_API_KEY.')
   return {
     model: modelId,
-    async speak(text, voice, _wav, mp3Raw) {
+    timed: false,
+    // One voice for the whole clip, and no timings (the read-along estimates them).
+    async speak(lines, _wav, mp3Raw) {
+      const text = lines.map(l => l.text).join('\n')
+      const voice = lines[0]?.voice
       const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}?output_format=mp3_44100_64`, {
         method: 'POST',
         headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
@@ -370,7 +403,7 @@ function elevenLabsVoice(modelId) {
       })
       if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${await res.text()}`)
       await writeFile(mp3Raw, Buffer.from(await res.arrayBuffer()))
-      return mp3Raw
+      return { file: mp3Raw, timings: null }
     },
     close() {},
   }
@@ -396,6 +429,11 @@ async function sync(app, flags) {
   const provider = flags.provider ?? 'kokoro'
   const voiceId = flags.voice ?? (provider === 'kokoro' ? 'af_heart' : null)
   if (!voiceId) throw new Error('--voice is required for ElevenLabs (a voice id).')
+  // ElevenLabs reads a clip in one call, so in one voice.
+  const formulaVoice = provider === 'kokoro' ? (flags['formula-voice'] ?? FORMULA_VOICE) : null
+  if (provider !== 'kokoro' && flags['formula-voice']) console.log('--formula-voice is for Kokoro; ElevenLabs reads a clip in one voice.')
+  const clipVoice = formulaVoice && formulaVoice !== voiceId ? `${voiceId}+${formulaVoice}` : voiceId
+  const timed = provider === 'kokoro'
   const store = storage(Boolean(flags.local))
   const scripts = allScripts(app, await conceptPages())
 
@@ -407,7 +445,7 @@ async function sync(app, flags) {
   const reencode = []
   for (const [key, clip] of Object.entries(index)) {
     const now = scripts.get(key)
-    if (!(now && now.hash === clip.h && clip.voice === voiceId && clip.model === modelName)) continue
+    if (!(now && now.hash === clip.h && clip.voice === clipVoice && clip.model === modelName && (!timed || clip.timed))) continue
     kept[key] = clip
     if (clip.enc !== CLIP_ENCODING) reencode.push(key)
   }
@@ -432,7 +470,7 @@ async function sync(app, flags) {
   }
   const todo = wanted.filter(key => !kept[key])
   const dropped = Object.keys(index).length - Object.keys(kept).length
-  console.log(`${Object.keys(kept).length} clip(s) current, ${dropped} dropped as out of date, ${reencode.length} to re-encode at ${CLIP_ENCODING}, ${todo.length} to record (${provider}, ${voiceId}).`)
+  console.log(`${Object.keys(kept).length} clip(s) current, ${dropped} dropped as out of date, ${reencode.length} to re-encode at ${CLIP_ENCODING}, ${todo.length} to record (${provider}, ${clipVoice}).`)
   if (flags['dry-run']) {
     for (const key of todo) console.log(`  ${key}`)
     return
@@ -456,9 +494,11 @@ async function sync(app, flags) {
           const out = path.join(tmp, 'out.mp3')
           await writeFile(input, await store.get(clip.a))
           const { bytes, seconds } = await toClipMp3(input, out)
-          const audio = app.clipAudioFile(key, clip.h, voiceId, CLIP_ENCODING)
+          const audio = app.clipAudioFile(key, clip.h, clip.voice, CLIP_ENCODING)
+          // The words fall where they did: the timings move to the new name as they are.
+          if (clip.timed) await store.put(app.clipTimingsFile(audio), await store.get(app.clipTimingsFile(clip.a)), 'application/json')
           await store.put(audio, await readFile(out), 'audio/mpeg')
-          kept[key] = { h: clip.h, a: audio, d: seconds, b: bytes, voice: clip.voice, model: clip.model, enc: CLIP_ENCODING }
+          kept[key] = { h: clip.h, a: audio, d: seconds, b: bytes, voice: clip.voice, model: clip.model, enc: CLIP_ENCODING, ...(clip.timed ? { timed: true } : {}) }
           if (++done % 250 === 0) console.log(`  re-encoded ${done} of ${reencode.length}`)
         } catch (err) {
           delete kept[key]
@@ -489,15 +529,17 @@ async function sync(app, flags) {
         console.log(`Budget reached; ${todo.length - made - failed} left for the next run.`)
         break
       }
-      const { text, hash, label } = scripts.get(key)
+      const { lines, hash, label } = scripts.get(key)
       try {
-        const raw = await voice.speak(text, voiceId, path.join(tmp, 'clip.wav'), path.join(tmp, 'clip-raw.mp3'))
+        const spoken = lines.map(l => ({ text: l.text, voice: l.formula && formulaVoice ? formulaVoice : voiceId }))
+        const said = await voice.speak(spoken, path.join(tmp, 'clip.wav'), path.join(tmp, 'clip-raw.mp3'))
         const out = path.join(tmp, 'clip.mp3')
-        const { bytes, seconds } = await toClipMp3(raw, out)
-        const audio = app.clipAudioFile(key, hash, voiceId, CLIP_ENCODING)
-        // Audio first: the index must never name a file that isn't there.
+        const { bytes, seconds } = await toClipMp3(said.file, out)
+        const audio = app.clipAudioFile(key, hash, clipVoice, CLIP_ENCODING)
+        // Timings and audio first: the index must never name a file that isn't there.
+        if (said.timings) await store.put(app.clipTimingsFile(audio), timingsFile(said.timings), 'application/json')
         await store.put(audio, await readFile(out), 'audio/mpeg')
-        kept[key] = { h: hash, a: audio, d: seconds, b: bytes, voice: voiceId, model: voice.model, enc: CLIP_ENCODING }
+        kept[key] = { h: hash, a: audio, d: seconds, b: bytes, voice: clipVoice, model: voice.model, enc: CLIP_ENCODING, ...(said.timings ? { timed: true } : {}) }
         made++
         console.log(`  ${label} — ${seconds.toFixed(1)} s`)
         if (made % 25 === 0) await writeIndex()

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { MathFocusOverlay } from '@/components/MathFocusOverlay'
 import { collectMathScope, resolveMathTarget } from '@/lib/mathFocus'
+import { focusTitle } from '@/lib/focusTitle'
 
 /**
  * Mounted once at the app root. Makes *every* rendered equation magnifiable
@@ -21,6 +22,8 @@ const DRAG_SLOP_PX = 10
 interface FocusState {
   equations: HTMLElement[]
   index: number
+  /** The page or popup's title, kept at the top of the overlay. */
+  title: string
 }
 
 export default function MathFocus() {
@@ -56,6 +59,7 @@ export default function MathFocus() {
       setState({
         equations: scope.map(el => el.cloneNode(true) as HTMLElement),
         index: Math.max(0, scope.indexOf(target)),
+        title: focusTitle(target),
       })
     }
 
@@ -72,6 +76,7 @@ export default function MathFocus() {
     <MathFocusOverlay
       equations={state.equations}
       initialIndex={state.index}
+      title={state.title}
       onClose={() => setState(null)}
     />
   )

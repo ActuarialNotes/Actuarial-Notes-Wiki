@@ -523,7 +523,7 @@ function WikiExamPage() {
         <>
           <header className="flex flex-col gap-[18px] px-1">
             <div className="flex flex-col gap-1.5">
-              <h1 className="text-[30px] font-bold leading-tight tracking-tight">{title}</h1>
+              <h1 data-focus-title={title} className="text-[30px] font-bold leading-tight tracking-tight">{title}</h1>
               {subjectLine && <p className="text-base">{subjectLine}</p>}
               {sizeLine && <p className="text-base">{sizeLine}</p>}
             </div>

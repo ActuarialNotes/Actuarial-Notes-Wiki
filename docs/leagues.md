@@ -27,6 +27,13 @@ Where the pieces live:
 
 ## Where it surfaces
 
+**Coming soon since 2026-11-30.** With `LEAGUES_OPEN` off (every build but the e2e suite's,
+which sets `VITE_LEAGUES_PREVIEW=on`), the profile's League row carries a *Coming soon* tag for
+every reader and `/you/league` describes the league and the live classes it will be joined for,
+with no way to join. Nothing below is removed, and quiz completion still credits XP to anyone
+already a member. What leagues become is `docs/community-strategy.md` (roadmap X14). What follows
+is the screen as built, shown once `LEAGUES_OPEN` is on.
+
 The league is a screen of its own, `/you/league`, opened from the **League** row on
 the profile (`/you`), which shows the reader's tier and rank, or **Join** for a reader
 in no league (`docs/redesign-spec.md` §7b.2). The table is rank, name and the week's

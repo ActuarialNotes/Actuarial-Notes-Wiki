@@ -156,16 +156,26 @@ function isPointer(bullet: string): boolean {
  * One piece of a clip's script: the markdown it was read from (what the
  * player's read-along draws) and the line(s) the voice was given for it.
  * `role` says how it is drawn: the concept's name as a title, a fixed lead-in
- * ("The idea.") as a label, the page's own words as body.
+ * ("The idea.") as a label, the page's own words as body, and a formula box as
+ * a formula — drawn as body, and read by the formula voice.
  */
 export interface ScriptPiece {
-  role: 'title' | 'label' | 'body'
+  role: 'title' | 'label' | 'body' | 'formula'
   markdown: string
   text: string
 }
 
 function joinPieces(pieces: ScriptPiece[] | null): string | null {
   return pieces ? pieces.map(p => p.text).filter(Boolean).join('\n') : null
+}
+
+/**
+ * A clip's script as the recorder speaks it: one entry per line, in order,
+ * each marked when it is a formula box's (a second voice reads those). The
+ * lines joined with newlines are the script (`briefScript`, `refresherScript`).
+ */
+export function scriptLines(pieces: ScriptPiece[]): Array<{ text: string; formula: boolean }> {
+  return pieces.flatMap(p => (p.text ? p.text.split('\n') : []).map(text => ({ text, formula: p.role === 'formula' })))
 }
 
 /**
@@ -191,7 +201,7 @@ export function briefPieces(name: string, markdown: string): ScriptPiece[] | nul
     if (unit.kind === 'formula') {
       // Past the cap, stop: what follows a formula left out may refer to it.
       if (formulas++ >= BRIEF_MAX_FORMULAS) break
-      parts.push(body(unit.markdown))
+      parts.push({ ...body(unit.markdown), role: 'formula' })
       continue
     }
     if (isPointer(unit.markdown) || extras >= BRIEF_MAX_EXTRAS) continue

@@ -27,6 +27,7 @@ interface ImportMetaEnv {
   readonly VITE_COWORK_PREVIEW?: string
   readonly VITE_COMMUNITY_PREVIEW?: string
   readonly VITE_GAMES_PREVIEW?: string
+  readonly VITE_LEAGUES_PREVIEW?: string
   readonly VITE_TOOLS_PREVIEW?: string
   /**
    * `on` lets a page that asks for it (localStorage `actuarial_tutor_preview`)

@@ -35,7 +35,7 @@ test.describe('flashcard focus mode on a phone', () => {
     })
 
     await page.goto('/flashcards')
-    // Focus mode is the foot's filled button.
+    // Focus is the foot's filled button (an outline once in focus mode).
     await page.getByTestId('flashcards-focus').click()
     const card = page.locator('[data-tour="flip-card"]')
     await card.click()

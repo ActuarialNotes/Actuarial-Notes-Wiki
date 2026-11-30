@@ -10,7 +10,7 @@ import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3, decayIfStale }
 import { buildMasteryLookup, lookupConceptRecord, resolveConceptState } from '@/lib/conceptMatch'
 import { orderConceptsForPlan } from '@/lib/studyPlanOrder'
 import { localDayKey } from '@/lib/streak'
-import { vacationTester } from '@/lib/studyVacation'
+import { sameVacation, vacationTester } from '@/lib/studyVacation'
 
 // Bump when the generation logic changes in a way that should invalidate
 // already-cached plans (local + server), forcing one clean regeneration even
@@ -177,6 +177,27 @@ export function saveCachedStudyPlan(plan: StudyPlan): void {
   try {
     localStorage.setItem(PLAN_KEY + plan.examId, JSON.stringify(plan))
   } catch { /* quota */ }
+}
+
+/**
+ * Whether a stored plan (the local cache or the server's copy) can stand in for
+ * a fresh one: built by the current logic, today, from the same ready date,
+ * strategy and study vacation, and for the same exam date — the date sets the
+ * pace whenever no ready date is chosen, so a plan built for the old date is the
+ * wrong schedule. A plan cached before the exam date was recorded (`examDate`
+ * undefined) is taken as it stands.
+ */
+export function cachedPlanFits(
+  plan: StudyPlan | null | undefined,
+  want: { today: string; config: StudyPlanConfig; examDate: string | null },
+): plan is StudyPlan {
+  if (!plan || !plan.config) return false
+  if (plan.planVersion !== PLAN_CACHE_VERSION) return false
+  if (plan.generatedDate !== want.today) return false
+  return plan.config.targetReadyDate === want.config.targetReadyDate &&
+    plan.config.targetStrengthLevel === want.config.targetStrengthLevel &&
+    sameVacation(plan.config, want.config) &&
+    (plan.examDate === undefined || plan.examDate === want.examDate)
 }
 
 // ── Plan generation ───────────────────────────────────────────────────────────

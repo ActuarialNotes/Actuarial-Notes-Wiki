@@ -55,7 +55,7 @@ import { MAX_STREAK_FREEZES, STREAK_FREEZE_PRICE, daysAway } from '@/lib/gemEcon
 import { useGemPace } from '@/hooks/useGemPace'
 import { useStreak } from '@/hooks/useStreak'
 import { Button } from '@/components/ui/button'
-import { OUTLINE_CARD, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
+import { OUTLINE_CARD, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Meter, Row, RowGroup, YouScreen } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
@@ -520,6 +520,7 @@ export default function GemShop() {
           item={openItem}
           state={actionsReady ? itemState(openItem, stateCtx) : null}
           balance={balance}
+          pace={pace}
           pinned={pinned === openItem.id}
           busy={busyId === openItem.id || busyId === `wear:${openItem.id}`}
           justBought={justBought === openItem.id}
@@ -728,12 +729,14 @@ function GemBurst() {
 
 /** One thing, big: what it is, and the one thing to do about it. */
 function ItemPopup({
-  item, state, balance, pinned, busy, justBought, animalsLeft,
+  item, state, balance, pace, pinned, busy, justBought, animalsLeft,
   onClose, onBuy, onWear, onPin, onSignIn, onUpgrade, onOpenCharacter,
 }: {
   item: ShopItem
   state: ItemState | null
   balance: number
+  /** The reader's gems a day of study (useGemPace); null with none yet. */
+  pace: number | null
   pinned: boolean
   busy: boolean
   justBought: boolean
@@ -789,13 +792,11 @@ function ItemPopup({
           <div className="mt-6 w-full text-left">
             <div className="flex items-baseline justify-between text-[15px]">
               <span className="font-bold">Your gems</span>
-              <span className="tabular-nums">{Math.min(balance, item.price)} of {item.price}</span>
+              <span className="tabular-nums">{formatGems(Math.min(balance, item.price))} of {formatGems(item.price)}</span>
             </div>
             <Meter ratio={balance / item.price} className="mt-2" />
             {state === 'short' && (
-              <p className="mt-2 text-[15px]">
-                <span className="font-bold tabular-nums">{left}</span> right {left === 1 ? 'answer' : 'answers'} away.
-              </p>
+              <p className="mt-2 text-[15px]">{awayLine(left, daysAway(left, pace))}</p>
             )}
             {state === 'needs-character' && (
               <p className="mt-2 text-[15px]">A skin is worn by its character. Get the {character.name} first.</p>
@@ -808,7 +809,7 @@ function ItemPopup({
 
         <Button
           size="main"
-          className="mt-6 w-full"
+          className={cn('mt-6 w-full', state === 'needs-pro' && PRO_LOCKED_EDGE)}
           disabled={main.disabled}
           onClick={main.onClick}
           data-testid={'testId' in main ? main.testId : undefined}

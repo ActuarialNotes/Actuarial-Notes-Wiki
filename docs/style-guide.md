@@ -1069,6 +1069,7 @@ them; the session (the quiz's question screen and its results, §13.6) is the se
 | Line | `border-border` | The one neutral: hairlines, empty tracks, the outline of anything not selected |
 | Card | `OutlineCard` / `OUTLINE_CARD` | A 1px outline in the line colour, 22px corners. Rows inside are parted by hairlines (`OUTLINE_ROW_RULE`) |
 | Tile | `OutlineTile` / `OUTLINE_TILE` | The same at 18px corners. One that is a link or button adds `OUTLINE_TILE_PRESSABLE` |
+| Locked Pro feature | `PRO_LOCKED_EDGE` | A Pro feature drawn for a reader without Pro (Pace my plan, the Analytics tile and panel, Use spreadsheet, the estimated grade's row, a Pro cosmetic's Upgrade to buy) dashes its outline, beside the lock and the Pro tag. A row in a menu or a filled button has no outline to dash and keeps the Pro tag alone |
 
 All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo` and nowhere
 else on a redesigned screen.

@@ -349,8 +349,10 @@ before touching that area**:
   `stores/podcastStore.ts`; the player is a pill in the resume dock
   (`components/podcast/PodcastPlayer.tsx`, lazy) that opens a popup — closing it minimises, only
   *End episode* stops — and **Read along** (`components/podcast/ReadAlong.tsx`) shows the clip's
-  words with the spoken one marked, its timing estimated from the clip's length
-  (`lib/podcastReadAlong.ts`). Read before touching anything named
+  words with the spoken one marked, at the times the recorder wrote beside each clip (Kokoro's
+  own phoneme durations, matched to the script's words — `podcast_tts_kokoro.py`; an estimate
+  for a clip without them, `lib/podcastReadAlong.ts`); a formula box is read by a second voice
+  (`FORMULA_VOICE` in `podcast-segments.mjs`). Read before touching anything named
   `podcast*`.
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
@@ -1994,7 +1996,7 @@ Other important `lib/` modules:
   modules are tested.
 - `featureFlags.ts` — build-time feature flags (`COWORK_ENABLED`, `TUTOR_ENABLED` and `TUTOR_OPEN_TO_ALL` (the Tutor; the e2e build's `VITE_TUTOR_PREVIEW=on` opens it only to a page that sets `actuarial_tutor_preview`), `RESEARCH_AI_ENABLED`, `RESEARCH_TAB_ENABLED`,
   `STREAK_ENABLED`, `XP_ENABLED`, `QUESTS_ENABLED`,
-  `LEAGUES_ENABLED`, `DAILY_PLAN_EMAIL_ENABLED`, `PODCAST_ENABLED`, `FACT_CHECK_UI_ENABLED`, `TOUR_ENABLED`, `GAMES_ENABLED` — off: the Quiz tab's Games row is hidden while Quiz Battle and Concept Craft are in development, their pages still open by address; the e2e build sets `VITE_GAMES_PREVIEW=on`). `TOUR_ENABLED` is
+  `LEAGUES_ENABLED` and `LEAGUES_OPEN` (off: the League row and screen say *Coming soon*, with classes; `docs/community-strategy.md`; the e2e build sets `VITE_LEAGUES_PREVIEW=on`), `DAILY_PLAN_EMAIL_ENABLED`, `PODCAST_ENABLED`, `FACT_CHECK_UI_ENABLED`, `TOUR_ENABLED`, `GAMES_ENABLED` — off: the Quiz tab's Games row is hidden while Quiz Battle and Concept Craft are in development, their pages still open by address; the e2e build sets `VITE_GAMES_PREVIEW=on`). `TOUR_ENABLED` is
   **off**: the guided onboarding tour (`components/OnboardingTour.tsx` +
   `hooks/useOnboardingTour.ts`) is parked pending a simpler rebuild, so `App.tsx` doesn't
   mount it and Help, on You, hides the "Take the tour" row. The component, store and

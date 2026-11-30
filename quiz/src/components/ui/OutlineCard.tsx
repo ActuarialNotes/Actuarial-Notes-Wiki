@@ -23,6 +23,14 @@ export const OUTLINE_TILE = 'rounded-[18px] border border-border bg-ground text-
 export const OUTLINE_TILE_PRESSABLE =
   'transition-colors hover:border-foreground active:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
+/**
+ * What a Pro feature drawn for a reader without Pro adds to its outline: the
+ * line is dashed, so a locked tile, row or button reads as not yet theirs at a
+ * glance, beside the lock and the Pro tag. Every locked Pro surface with an
+ * outline uses it (style guide §13.1).
+ */
+export const PRO_LOCKED_EDGE = 'border-dashed'
+
 /** A hairline between the rows inside a card. */
 export const OUTLINE_ROW_RULE = 'border-b border-border last:border-b-0'
 

@@ -64,10 +64,12 @@ const ROW = 'flex min-h-[56px] w-full items-center gap-3.5 text-left'
 
 /** A row that goes somewhere or opens something: its label, its value, a chevron. */
 export function Row({
-  label, value, leading, to, onClick, testId,
+  label, value, tag, leading, to, onClick, testId,
 }: {
   label: string
   value?: string | null
+  /** A tag beside the label (Coming soon). */
+  tag?: ReactNode
   leading?: ReactNode
   to?: string
   onClick?: () => void
@@ -76,7 +78,10 @@ export function Row({
   const inner = (
     <>
       {leading}
-      <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{label}</span>
+      <span className="flex min-w-0 flex-1 items-center gap-2">
+        <span className="min-w-0 truncate text-[17px] font-medium">{label}</span>
+        {tag}
+      </span>
       {value && <span className="max-w-[55%] shrink-0 truncate text-[15px]">{value}</span>}
       {(to || onClick) && <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
     </>

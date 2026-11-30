@@ -21,6 +21,37 @@ const KEPT_OPEN_MS = 1000
 const MAX_FRACTION = 0.92
 
 const OWN_TOUCHES = 'input, textarea, select, [contenteditable="true"], [role="slider"], [data-no-sheet-drag]'
+/** A control inside a grip keeps its own touches. */
+const CONTROLS = 'button, a, [role="button"], [role="menuitem"], [role="tab"]'
+
+/**
+ * Whether a touch on `target` pulls the sheet as its handle does: on the
+ * handle itself, or on the plain part of a grip (`data-sheet-grip`, a pane's
+ * header row), which gives the finger a bigger place to take hold of.
+ */
+function onGrip(target: Element): boolean {
+  if (target.closest('[data-sheet-handle]')) return true
+  return !!target.closest('[data-sheet-grip]') && !target.closest(CONTROLS)
+}
+
+/**
+ * Whether a finger moving `dy` (down is positive) over `target` scrolls
+ * something inside `panel`. When nothing in the panel can go that way, the
+ * browser hands the scroll to the page behind the sheet, which is never what
+ * a touch on a sheet means.
+ */
+function scrollsInside(target: Element | null, panel: HTMLElement, dy: number): boolean {
+  for (let node = target; node; node = node.parentElement) {
+    if (node.scrollHeight > node.clientHeight + 1) {
+      const overflow = getComputedStyle(node).overflowY
+      if (overflow === 'auto' || overflow === 'scroll') {
+        if (dy > 0 ? node.scrollTop > 0 : node.scrollTop + node.clientHeight < node.scrollHeight - 1) return true
+      }
+    }
+    if (node === panel) return false
+  }
+  return false
+}
 
 /** Whether `target` and everything up to `panel` is scrolled to its top. */
 function atTop(target: Element | null, panel: HTMLElement): boolean {
@@ -47,7 +78,11 @@ export interface SheetDragOptions {
   anyWidth?: boolean
   /** The smallest height the handle shrinks the sheet to. Default: the height it opened at. */
   minHeight?: number
-  /** The sheet's new height, as it is dragged (`done` false) and when the handle is let go. */
+  /**
+   * The sheet's new height when the handle is let go (`done` is always true
+   * now). While the finger moves, the hook sizes the sheet itself: a caller
+   * re-rendering on every move made the drag lag behind the finger.
+   */
   onResize?: (height: number, done: boolean) => void
 }
 
@@ -62,6 +97,9 @@ export interface SheetDragOptions {
  *
  * Only on a phone, where a popup is a sheet, unless `anyWidth`. A text field,
  * a slider or anything marked `data-no-sheet-drag` keeps its own touches.
+ * The plain part of a header marked `data-sheet-grip` pulls like the handle.
+ * And a touch on the sheet never scrolls the page behind it: a move up or
+ * down that nothing in the sheet can scroll is held still.
  */
 export function useDragToClose(
   panel: RefObject<HTMLElement | null>,
@@ -91,6 +129,14 @@ export function useDragToClose(
     let offset = 0
     let samples: { t: number; y: number }[] = []
     let timer = 0
+    /** The tallest the sheet may go, read once when a touch begins. */
+    let limit = 0
+    /** The finger's latest place, drawn on the next frame. */
+    let pendingY: number | null = null
+    let frame = 0
+    /** Whether this touch's moves are kept from scrolling the page behind. */
+    let trap: boolean | null = null
+    let trapStart = { x: 0, y: 0 }
 
     const fade = (value: number | null) => {
       const b = backdrop?.current
@@ -103,10 +149,13 @@ export function useDragToClose(
       el.style.transform = y ? `translateY(${y}px)` : ''
       const b = backdrop?.current
       if (b) b.style.transition = ms ? `opacity ${ms}ms ease-out` : 'none'
-      fade(backdropOpacity(y, el.offsetHeight))
+      // The height is known: reading offsetHeight here would make the
+      // browser lay the sheet out again in the middle of every frame.
+      fade(backdropOpacity(y, height || el.offsetHeight))
     }
     const reset = () => {
       el.style.transition = ''
+      el.style.willChange = ''
       el.style.transform = ''
       const b = backdrop?.current
       if (b) b.style.transition = ''
@@ -124,7 +173,7 @@ export function useDragToClose(
       dragging = false
       if (!anyWidth && !window.matchMedia(SHEET_QUERY).matches) return false
       if (!target || target.closest(OWN_TOUCHES)) return false
-      onHandle = !!target.closest('[data-sheet-handle]')
+      onHandle = onGrip(target)
       if (handleOnly && !onHandle) return false
       window.clearTimeout(timer)
       tracking = true
@@ -137,7 +186,30 @@ export function useDragToClose(
       offset = 0
       sized = false
       samples = [{ t, y }]
+      limit = maxHeight()
+      pendingY = null
       return true
+    }
+
+    /**
+     * Draw the sheet where the finger is. Called once a frame however many
+     * moves came in, so the sheet keeps pace with the screen rather than
+     * laying itself out two or three times a frame and dropping some.
+     */
+    const draw = () => {
+      frame = 0
+      if (pendingY === null) return
+      const y = pendingY
+      pendingY = null
+      const next = sheetPlacement(startHeight, y - start.y, floor(), limit)
+      offset = next.offset
+      if (next.height !== height || sized) {
+        sized = true
+        height = next.height
+        // Back at the height it takes by itself, the sheet is left to size itself again.
+        el.style.height = minHeight === undefined && height === natural ? '' : `${height}px`
+      }
+      place(offset, 0)
     }
 
     /** Returns whether the move was the sheet's (the caller then keeps the page still). */
@@ -158,18 +230,11 @@ export function useDragToClose(
           return false
         }
       }
-      const next = sheetPlacement(startHeight, y - start.y, floor(), maxHeight())
-      offset = next.offset
-      if (next.height !== height || sized) {
-        sized = true
-        height = next.height
-        // Back at the height it takes by itself, the sheet is left to size itself again.
-        el.style.height = minHeight === undefined && height === natural ? '' : `${height}px`
-        resized.current?.(Math.min(height, maxHeight()), false)
-      }
+      if (!frame) el.style.willChange = 'transform, height'
+      pendingY = y
       samples.push({ t, y })
       if (samples.length > 12) samples = samples.slice(-6)
-      place(offset, 0)
+      if (!frame) frame = window.requestAnimationFrame(draw)
       return true
     }
 
@@ -178,6 +243,9 @@ export function useDragToClose(
       tracking = false
       if (!dragging) return
       dragging = false
+      // The last move, drawn now rather than on a frame after the release.
+      if (frame) window.cancelAnimationFrame(frame)
+      draw()
       const velocity = releaseVelocity(samples, t)
       const last = samples[samples.length - 1]
       const travelled = last ? last.y - origin.y : 0
@@ -207,7 +275,7 @@ export function useDragToClose(
         }, ms)
       } else {
         // A resized sheet carries on a little the way it was thrown.
-        const rest = sized ? coastHeight(height, still ? 0 : velocity, floor(), maxHeight()) : height
+        const rest = sized ? coastHeight(height, still ? 0 : velocity, floor(), limit) : height
         const ms = still ? 0 : settleMs(Math.max(offset, Math.abs(rest - height)), velocity)
         place(0, ms)
         if (sized) {
@@ -229,15 +297,31 @@ export function useDragToClose(
     const onStart = (e: TouchEvent) => {
       tracking = false
       dragging = false
+      trap = null
       if (e.touches.length !== 1) return
       const t = e.touches[0]
-      begin(e.target as Element | null, t.clientX, t.clientY, e.timeStamp)
+      trapStart = { x: t.clientX, y: t.clientY }
+      const target = e.target as Element | null
+      if (target?.closest(OWN_TOUCHES)) trap = false
+      begin(target, t.clientX, t.clientY, e.timeStamp)
     }
     const onMove = (e: TouchEvent) => {
-      if (!tracking) return
-      if (e.touches.length !== 1) { tracking = false; return }
+      if (e.touches.length !== 1) { tracking = false; trap = false; return }
       const t = e.touches[0]
-      if (move(t.clientX, t.clientY, e.timeStamp) && e.cancelable) e.preventDefault()
+      if (tracking && move(t.clientX, t.clientY, e.timeStamp)) {
+        if (e.cancelable) e.preventDefault()
+        return
+      }
+      // A touch on the sheet scrolls the sheet or nothing. Decided on its
+      // first move up or down: once the page has started scrolling, the
+      // browser no longer lets it be stopped.
+      if (trap === null) {
+        const dx = t.clientX - trapStart.x
+        const dy = t.clientY - trapStart.y
+        if (dx === 0 && dy === 0) return
+        trap = Math.abs(dy) >= Math.abs(dx) && !scrollsInside(e.target as Element | null, el, dy)
+      }
+      if (trap && e.cancelable) e.preventDefault()
     }
     const onEnd = (e: TouchEvent) => end(e.timeStamp)
 
@@ -279,6 +363,7 @@ export function useDragToClose(
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('mouseup', onMouseUp)
       window.clearTimeout(timer)
+      window.cancelAnimationFrame(frame)
     }
   }, [panel, backdrop, enabled, handleOnly, anyWidth, minHeight])
 }

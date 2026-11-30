@@ -5,6 +5,10 @@
 //
 // A reader who hasn't joined this exam's league gets the way in on the same
 // screen: how they will appear, what joining shares, and Join.
+//
+// Until LEAGUES_OPEN, the screen is Coming soon (roadmap X14,
+// docs/community-strategy.md): what a league will be and the live classes taken
+// through it, with no way to join. Everything below it stays compiled.
 
 import { useId, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
@@ -13,11 +17,12 @@ import { useAuth } from '@/hooks/useAuth'
 import { useLeague } from '@/hooks/useLeague'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { usePageLabel } from '@/hooks/useBack'
-import { LEAGUES_ENABLED } from '@/lib/featureFlags'
+import { LEAGUES_ENABLED, LEAGUES_OPEN } from '@/lib/featureFlags'
 import { COHORT_CAP } from '@/lib/leagues'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { SETTINGS_PATH, YOU_PATH, leagueResultLine, leagueTable, readerName, weekLeftLabel } from '@/lib/you'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
+import { ComingSoonTag } from '@/components/practice/ProjectPreview'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
@@ -58,6 +63,7 @@ export default function League() {
   const leaveId = useId()
 
   if (!LEAGUES_ENABLED) return <Navigate to={YOU_PATH} replace />
+  if (!LEAGUES_OPEN) return <LeagueComingSoon />
 
   const name = readerName(user)
   const avatarUrl = (user?.user_metadata?.avatar_url as string | undefined) ?? ''
@@ -262,6 +268,28 @@ export default function League() {
           </div>
         </Popup>
       )}
+    </YouScreen>
+  )
+}
+
+/** The league before it opens: what it will be, and the classes taken through it. */
+function LeagueComingSoon() {
+  return (
+    <YouScreen way="back" to={YOU_PATH} label="You" title="League" testId="league">
+      <div className="flex flex-col gap-5 px-5 pb-6 pt-4" data-testid="league-coming-soon">
+        <ComingSoonTag className="self-start" />
+        <p className="text-[17px] leading-normal">
+          Each week you’ll be put in a table of up to {COHORT_CAP} students studying the same exam, ranked by the XP
+          earned that week. On Monday the top of the table moves up a league and the bottom moves down.
+        </p>
+        <section className="flex flex-col gap-2" aria-label="Classes">
+          <h2 className="text-[17px] font-bold">Classes</h2>
+          <p className="text-[17px] leading-normal">
+            Joining a league will also let you take its classes: live sessions on the exam, for the students in that
+            league.
+          </p>
+        </section>
+      </div>
     </YouScreen>
   )
 }

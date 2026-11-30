@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
+import { focusTitle } from '@/lib/focusTitle'
 import { collectImageScope, resolveImageTarget, toFocusImage, type FocusImage } from '@/lib/imageFocus'
 
 /**
@@ -24,6 +25,8 @@ const DRAG_SLOP_PX = 10
 interface ViewerState {
   images: FocusImage[]
   index: number
+  /** The page or popup's title, kept at the top of the viewer. */
+  title: string
 }
 
 export default function ImageFocus() {
@@ -56,6 +59,7 @@ export default function ImageFocus() {
       setState({
         images: scope.map(img => toFocusImage(img)),
         index: Math.max(0, scope.indexOf(target)),
+        title: focusTitle(target),
       })
     }
 
@@ -81,6 +85,7 @@ export default function ImageFocus() {
     <ImageGalleryModal
       images={state.images}
       initialIndex={state.index}
+      title={state.title}
       placement="fullscreen"
       onClose={() => setState(null)}
     />

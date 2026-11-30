@@ -75,7 +75,8 @@ jobs:
 
       - name: Install Kokoro
         run: |
-          python -m pip install --quiet kokoro-onnx==0.6.1 soundfile==0.14.0
+          # onnx adds the duration output the word timings are read from (podcast_tts_kokoro.py).
+          python -m pip install --quiet kokoro-onnx==0.6.1 soundfile==0.14.0 onnx==1.23.2
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
       - name: Cache the Kokoro model

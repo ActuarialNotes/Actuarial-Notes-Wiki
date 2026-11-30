@@ -25,13 +25,11 @@ playing as the reader moves around the app, with controls on a phone's lock scre
   and the audio can't disagree; a bridge's fixed sentence) — drawn as the Listen view draws a
   page (`components/wiki/ListenText.tsx`), with the spoken word marked and kept in view. It moves
   on with the episode, a paragraph tapped plays from there, and **Read the whole page** opens the
-  concept in the reader. **The word timing is an estimate** (`lib/podcastReadAlong.ts`): the clips
-  carry no timestamps, so the clip's length, less the recorder's pauses (0.45 s after each line,
-  0.12 s between the pieces of a line over 380 characters), is shared among the lines and their
-  words by length in characters. A line starts close to where the recorder starts it; within a
-  long line a word can be off by a second or so. Recording each piece's start in the recorder
-  (it knows each piece's sample count) and keeping it beside the clip would make line starts
-  exact; ElevenLabs' `/with-timestamps` would make every word exact.
+  concept in the reader. **Every word is marked when the voice starts it**: the recorder writes
+  each clip's word timings beside it (below, "Word timings"), and the read-along reads them
+  (`lib/podcastReadAlong.ts`). A clip without them (recorded before they were, or by ElevenLabs)
+  falls back to an estimate: the clip's length, less the recorder's pauses, shared among the
+  lines and their words by length in characters, which can put a word a second or so off.
 - **The email**: each exam's section gets *🎧 Listen to today's plan · 9 min*, linking to
   `/dashboard?episode=<exam key>` — the Dashboard switches to that exam and opens its episode.
 
@@ -137,12 +135,38 @@ about 760 MB.
 
 Each clip is `[script hash, seconds, bytes, voice index]`; its file is
 `<key>-<hash>-<voice slug>.mp3`. The byte size is kept for the RSS feed (below), which needs
-an enclosure's length.
+an enclosure's length. A voice entry's fourth element, `"timed"`, says its clips have word
+timings: `["af_heart+bf_emma", "kokoro-82m", "48k", "timed"]`.
+
+### Word timings
+
+Beside every Kokoro clip is `<the audio's name>.json` (`clipTimingsFile`), named by the same
+hash and cached as long:
+
+```json
+{ "v": 1, "lines": [[0.026, [0.131, 0.481]], [1.569, [1.62, 1.97, 2.445, …]], …] }
+```
+
+One entry per line of the script: when the line starts, and when each of its words (the line
+split on whitespace) starts, in seconds from the clip's start. They are **exact, not
+estimated**. Kokoro's duration predictor decides how many 25 ms frames every phoneme gets before
+any audio is made; `podcast_tts_kokoro.py` adds that tensor to the model as a second output
+(`timed_model`, an extra output and nothing else, so the audio is the same) and kokoro-onnx turns
+it into phoneme times. The phonemes are matched back to the script's words in order (`align`:
+each word phonemized alone, matched in groups of up to three, since espeak runs "of A" into one
+word and reads "0.95" as several), and every time is moved by LAME's encoder delay (26 ms,
+`ENCODER_DELAY`). The read-along marks a token when the word its text starts in starts
+(`timedMarks`); timings whose lines or word counts don't fit the script are ignored for the
+estimate. Adding the output needs the `onnx` package.
 
 ## The voice
 
 **Now: Kokoro-82M**, voice `af_heart` (the maintainer's pick, 2026-11-02) — Apache-2.0 model
-and voices, run with `kokoro-onnx` (MIT) on the CPU, no PyTorch. On a 4-core machine it reads
+and voices, run with `kokoro-onnx` (MIT) on the CPU, no PyTorch. **A formula box is read by a
+second voice**, `FORMULA_VOICE` in `podcast-segments.mjs` (`--formula-voice` for one run), so an
+equation is heard as one: a brief's formula pieces carry `role: 'formula'` and `scriptLines`
+marks their lines. The clip's voice is then both, `af_heart+bf_emma`, so changing either
+re-records every clip. On a 4-core machine it reads
 about 4× faster than real time; the whole vault (~1,380 briefs and refreshers, ~35 hours of
 audio) is about 9 hours of recording, so the nightly job's 5-hour budget backfills it in two
 nights. Each run records, in order: the three bridges; every concept on a Pro reader's plan in
@@ -206,8 +230,8 @@ its content.
   frozen when first built (a `podcast_episodes` row), since a podcast app may fetch yesterday's
   episode tomorrow. Podcasting 2.0 chapters come almost free from `episodeChapters`.
 - **A personal intro**, once the voice is ElevenLabs.
-- **Exact read-along timing.** The read-along's word times are estimated (above). The recorder
-  could write each line's start beside the clip; ElevenLabs' `/with-timestamps` would give every
-  word's.
+- **Timings and a formula voice for ElevenLabs.** It reads a clip in one call, so in one voice
+  and with no timings; `/with-timestamps` gives character times, which would map onto the words
+  the way Kokoro's phonemes do.
 - **Long-tail pages**: 19 concept pages have no opening paragraph (they start with a callout or a
   heading) and so no clip; they are listed under *Also on today's plan*.

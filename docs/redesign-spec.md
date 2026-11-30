@@ -242,12 +242,28 @@ Canvas: `Analytics`. Replaces `components/analytics/AnalyticsSection.tsx` and it
 only (R1); the data and the span picker are what exist today (`lib/analyticsSummary.ts`,
 `lib/performanceAnalytics.ts`).
 
-- A 7 / 30 / 90 day picker.
-- **Accuracy:** the figure, and answers per day as stacked bars, green correct and red missed.
-- **Pace:** the reader's time per question as a dot on a line, with the exam's pace as a tick.
-- **Marks lost:** one bar per section, as long as the section's share of the exam, the lost
-  part in red, with the number.
-- **By difficulty:** three bars.
+Simplified 2026-11-30 (`components/today/AnalyticsScreen.tsx`, the figures in
+`lib/todayAnalytics.ts`). The main view answers three questions in order: how am I doing,
+what to fix next, am I fast enough. It says nothing the span's answers can't support: one
+threshold, `ENOUGH_ANSWERS` (20), gates the percentage, the change on the span before, the
+sections' percentages and Start here, and the pace.
+
+- **7 days / 30 days / 90 days**, a full-width switch under the title.
+- **The headline:** "2 of 4 right" below the threshold, "62% right" at it, and every answer
+  as a green or red dot, oldest first (one bar past `DOT_LIMIT`, 40).
+- **The meter**, below the threshold: "Answer 16 more to see how you're doing by section and
+  whether you're on pace." One meter replaces each section's own "N more answers".
+- **Fix next:** the Biggest win's concept (`biggestWin`), "You missed 3 of 4 on it", Practice N
+  (the one filled button) and Read it.
+- **By section**, in syllabus order: the exam's weight as the syllabus prints it, the section's
+  answers as dots, "7 of 12 right", the percentage at 8 answers of its own, and **Start here**
+  on the weaker section once every section is judged. A row opens its learning objectives.
+- **Pace:** "3:20 a question. The exam allows 5:00.", a line with the exam's pace as a dashed
+  tick, and On pace or Slow (over 5%).
+- **Days practised:** a square a day, shaded by answers (three days a square over 90 days); a
+  day opens its questions.
+- Rows at the foot: **Missed more than once** and **Written answers**, each opening its view.
+  The marks-lost bars, the New questions / Retries tiles and By difficulty are gone from it.
 
 ---
 

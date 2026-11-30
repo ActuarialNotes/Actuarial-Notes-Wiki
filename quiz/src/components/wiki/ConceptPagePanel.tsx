@@ -251,8 +251,8 @@ export function ConceptPagePanel({
         // text, then "more", the focus toggle and close. Practice is the
         // popup's foot. The level (a concept's), Listen, On past papers and
         // Fact Check are rows of "more", so the title keeps the width.
-        <div className={`flex items-center gap-1.5 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'pl-4 pr-2 sm:pl-6'}`}>
-          <h2 className="min-w-0 flex-1 truncate text-lg font-bold sm:text-xl" title={headerTitle}>{headerTitle}</h2>
+        <div data-sheet-grip={focusMode ? undefined : ''} className={`flex items-center gap-1.5 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'pl-4 pr-2 sm:pl-6'}`}>
+          <h2 data-focus-title={headerTitle} className="min-w-0 flex-1 truncate text-lg font-bold sm:text-xl" title={headerTitle}>{headerTitle}</h2>
           <ConceptMoreButton
             entry={entry}
             content={content}
@@ -291,7 +291,7 @@ export function ConceptPagePanel({
         </div>
       ) : (
       // A guide page: no actions, so no "more". Listen stays in the header.
-      <div className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
+      <div data-sheet-grip={focusMode ? undefined : ''} className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
         <span className="flex-1 truncate font-semibold text-lg sm:text-xl min-w-0">
           {headerTitle}
         </span>
@@ -401,6 +401,7 @@ export function ConceptPagePanel({
           images={images}
           initialIndex={galleryIndex}
           placement={focusMode ? 'popup-focus' : 'popup'}
+          title={headerTitle}
           onClose={() => setShowGallery(false)}
         />
       )}

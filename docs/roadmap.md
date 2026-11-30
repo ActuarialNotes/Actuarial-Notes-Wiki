@@ -422,7 +422,15 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
-- **X14: the gem economy, enforced and paced (built 2026-11-30).** `gem-economy.md`. Prices and
+- **X14: leagues as cohorts with live classes (the maintainer's direction, 2026-11-30).**
+  Leagues are shown to every reader as *Coming soon* (built: `LEAGUES_OPEN` off, the League row
+  on You tagged, `/you/league` describing the league and its classes, no way to join; the e2e
+  build opens them). Classes will be taken by joining a league. `docs/community-strategy.md`
+  reviews how leagues, classes, the Community tab and Quiz Battle fit together and proposes
+  the order: a cohort sign-up built with A15's, one Exam 5 pilot class, then leagues reopened
+  as cohorts by sitting. Its decisions are D38 to D41.
+
+- **X15: the gem economy, enforced and paced (built 2026-11-30).** `gem-economy.md`. Prices and
   payments moved into the database (`gem_prices`, a once-only `gem_awards` ledger, `award_gems`
   taken from the browser), every balance ×10 so a quiz pays 10 gems a point of credit (written
   parts by their points), the Gem Shop repriced to take about one exam's study (a new animal
@@ -1150,7 +1158,7 @@ Subplans: `daily-plan-email.md`, `daily-podcast.md`, `leagues.md`, `seo.md`,
 | G3 | The GA4 admin checklist | ⬜ checked 2026-10-19: steps 1, 2, 5, 6 not done | Next | 8 manual steps in `analytics-and-monitoring.md`. The audit (`analytics-audit-2026-10-19.md`) found history-change page views still on (~47% of page views are duplicates), the Internal Traffic filter in Testing (internal devices are 66% of engagement time), and no custom definitions or key events. Steps 3, 4, 7, 8 can't be read through the API. |
 | G4 | Monetization packaging | 🟡 "Pro" rename; Today's Study Plan is Pro-only | Later | Stripe hasn't changed since July. Waits on D13. Rule: never paywall the core retrieval loop. Was P4.3. |
 | G5 | Referrals | 🅿️ | Parked | Was P4.2. Comes back once the gem economy's metrics (§7) are actually read. |
-| G6 | Leagues' deliberate deferrals | ⬜ | Later | Realtime boards, study-group leagues, league history. |
+| G6 | Leagues' deliberate deferrals | ⬜ | Later | Realtime boards, study-group leagues, league history. Leagues are *Coming soon* since 2026-11-30 and will reopen as cohorts with classes (X14, D40). |
 | G7 | README is stale | ✅ 2026-10-17 | — | The exam table follows `examStatus.ts` (MAS-I, 7 and the DISCs complete; the SOA exams past FM listed as in development), and the counts are current (43 exam pages, ~1,400 concepts, ~750 sources, 3,300+ questions). |
 
 ### 4.7 X: Experiences and experiments
@@ -1241,6 +1249,10 @@ Where a default is given, sessions build with it until the decision is made.
 | D34 | Ask readers **how their exam went** (opt-in, private, aggregate use only) | `learning-review.md` §3.8 | L18 | Ask, opt-in, pass / didn't pass / didn't sit / rather not say; no score |
 | D35 | The daily podcast: **when to move to ElevenLabs** (which voice, which model), and whether to build the **private RSS feed** | `daily-podcast.md` | G10 | Kokoro `af_heart` until then; no feed |
 | D36 | Quiz Battle **saves a record** for signed-in players (results, a rating per exam, an opt-in leaderboard), reversing §6.2's "Quiz Battle saves nothing". Still no mastery, XP or streak from a battle | `quiz-battle-redesign.md` §5 | X10 phase 3 | Nothing saved until decided; phases 1 and 2 don't need it |
+| D38 | Who teaches a **class**: paid instructors, partners who already teach, peer-led study halls, or set sessions with a live host | `community-strategy.md` §4 | X14 | No classes; leagues *Coming soon* |
+| D39 | Whether classes are **free, Pro or paid separately** | `community-strategy.md` §4 | X14 | Not offered until decided |
+| D40 | What a league **groups by and ranks by**: tier and weekly XP as built, or the exam's sitting and something nearer passing (concepts levelled, plan days kept) | `community-strategy.md` §2–3 | X14, G6 | Built leagues kept, closed to new members |
+| D41 | A live class's **platform, recording and conduct rules**: what is recorded and kept, who moderates, what joining shares | `community-strategy.md` §6 | X14 | Nothing live until decided |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1324,6 +1336,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |
+| `docs/community-strategy.md` | Review: leagues, live classes and Community together | X14, D38–D41 | Active: Coming soon built | 2026-11-30 |
 | `docs/visual-noise-review.md` | Backlog: UI copy | X8 | Active. Its line references are stale | 2026-10-05 |
 | `docs/syllabus-pipeline-review.md` | Record: the pipeline's design review | C12 | Record; its open packages are in the content plan §3.4 | 2026-10-18 |
 | `docs/actuarial-agent-product-plan.md` | Plan: an in-app agent | A5 | 🅿️ Phase A shipped as the connector; the rest waits on D2 | 2026-10-09 |
@@ -1422,6 +1435,10 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-11-30, Leagues Coming soon, and classes (X14).** The maintainer set leagues to
+  *Coming soon* and named classes as what a league will be joined for. Built the Coming soon
+  screen; reviewed the community strategy in `docs/community-strategy.md`; added D38 to D41.
 
 - **2026-11-29, Projects back on Apply (X12 revised).** The maintainer moved Projects back from
   Practice to Apply, where it is drawn for every exam: a Coming soon card with a preview of the

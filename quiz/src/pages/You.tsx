@@ -15,6 +15,7 @@ import { useXp } from '@/hooks/useXp'
 import { useStreak } from '@/hooks/useStreak'
 import { useGems } from '@/hooks/useGems'
 import { useQuests } from '@/hooks/useQuests'
+import { ComingSoonTag } from '@/components/practice/ProjectPreview'
 import { useLeague } from '@/hooks/useLeague'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -22,7 +23,7 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { usePageLabel } from '@/hooks/useBack'
 import { useExamProgress } from '@/contexts/examProgress'
-import { LEAGUES_ENABLED, QUESTS_ENABLED, STREAK_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
+import { LEAGUES_ENABLED, LEAGUES_OPEN, QUESTS_ENABLED, STREAK_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
 import { todaysPlanConcepts } from '@/lib/examMenu'
 import { serializeAvatar } from '@/lib/avatar'
 import { decayIfStale } from '@/lib/mastery'
@@ -70,7 +71,7 @@ export default function You() {
   const streak = useStreak()
   const gems = useGems()
   const exam = useExamInFocus()
-  const league = useLeague(user && LEAGUES_ENABLED ? exam.activeKey : null)
+  const league = useLeague(user && LEAGUES_ENABLED && LEAGUES_OPEN ? exam.activeKey : null)
   const showCommunity = useCommunityAccess()
   const questContext = useQuestContext(isPro, !authLoading && !subLoading)
   const quests = useQuests(QUESTS_ENABLED ? questContext : undefined)
@@ -226,7 +227,11 @@ export default function You() {
 
         {/* Onwards. */}
         <div className="flex flex-col divide-y divide-border">
-          {LEAGUES_ENABLED && user && (
+          {/* Coming soon to everyone until leagues open (roadmap X14). */}
+          {LEAGUES_ENABLED && !LEAGUES_OPEN && (
+            <Row label="League" tag={<ComingSoonTag />} to={leaguePath()} testId="you-league" />
+          )}
+          {LEAGUES_ENABLED && LEAGUES_OPEN && user && (
             <Row
               label="League"
               to={leaguePath(exam.activeKey)}

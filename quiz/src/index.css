@@ -2703,7 +2703,7 @@ summary .katex-display,
 .session-intro-riffle { transform-origin: 50% 0; animation: session-intro-riffle 179ms var(--paper-ease) backwards; }
 @keyframes session-intro-deal { from { transform: translateY(-10px) rotate(-3deg) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
 .session-intro-deal { animation: session-intro-deal 179ms var(--paper-ease) backwards; }
-@keyframes session-intro-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes session-intro-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
 .session-intro-pulse { animation: session-intro-pulse 357ms var(--paper-ease); }
 .session-intro-overflow { mask-image: linear-gradient(transparent, #000 24px); }
 @media (prefers-reduced-motion: reduce) {

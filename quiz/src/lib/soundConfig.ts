@@ -33,6 +33,8 @@ export type SoundEvent =
   | 'click'
   /** A weighty press: the solid, primary-action buttons. `click` plus a thump. */
   | 'press'
+  /** Checking an answer in a quiz: a thump of the stamp and the click of its catch. */
+  | 'check'
   /** Picking one of several things (answer option, list row, tab). */
   | 'select'
   /** Ticking an item in a list of choices — a topic, a concept, a question. */
@@ -759,6 +761,22 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.012, from: 2500, type: 'bandpass', q: 1, gain: 0.22, swell: 0 },
     ],
     tones: [{ at: 0, dur: 0.09, freq: A2, glide: A1, type: 'sine', gain: 0.46, attack: 0.003 }],
+  },
+  check: {
+    // Check, under a quiz question: the answer handed in. A thump and a
+    // click — the stamp brought down hard, and the wooden key's snap as its
+    // catch locks. The thump is rounder and a little longer than `press`'s,
+    // so handing in an answer lands with more weight than an everyday
+    // commit, and the click sits just after it, so the two are heard apart.
+    gain: 0.5,
+    throttleMs: 60,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.06, from: 700, type: 'lowpass', gain: 0.6, swell: 0 },
+      { at: 0.018, dur: 0.005, from: 4500, type: 'highpass', gain: 0.26, swell: 0 },
+      { at: 0.018, dur: 0.028, from: 750, type: 'bandpass', q: 6, gain: 0.6, swell: 0 },
+    ],
+    tones: [{ at: 0, dur: 0.11, freq: A2, glide: A1, type: 'sine', gain: 0.56, attack: 0.003 }],
   },
   select: {
     // Picking an answer, a tab, a row: a fingertip on a card. A soft tap and a

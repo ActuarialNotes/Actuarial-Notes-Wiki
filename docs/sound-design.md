@@ -304,6 +304,7 @@ rather than bunching notes together.
 | --- | --- |
 | `click` | Any button, link or menu item — a wooden key |
 | `press` | A committing action: the solid `Button` variants, or `data-sound="press"`. A rubber stamp |
+| `check` | Check, under a quiz question (the button or Enter): a thump and then a click, the stamp brought down and its catch locking |
 | `select` | Picking one of several — an answer option, a tab, a radio |
 | `tick` | Ticking an item in a list of choices — a topic, a concept, a question. A pencil tick, the same either way |
 | `toggleOn` / `toggleOff` | Switches, pitched up or down to match |

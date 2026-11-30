@@ -38,7 +38,7 @@ const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 's
 const LAUNCHES = ['begin', 'launch', 'study'] as const
 
 /** Everything a user hears dozens of times an hour. */
-const INTERFACE = ['click', 'press', 'select', 'tick', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
+const INTERFACE = ['click', 'press', 'check', 'select', 'tick', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
   'lift', 'lay', 'unfold', 'fold', 'discard', 'pickUp', 'putDown', 'connect',
   'open', 'close', 'dismiss', 'page', 'ruffle', 'shuffle', 'fileAway', 'fileIn', 'loading', 'loaded'] as const
 
@@ -860,6 +860,22 @@ describe('sound catalogue', () => {
 
     it('keeps a weighty press short', () => {
       expect(recipeDuration(SOUND_RECIPES.press)).toBeLessThan(0.1)
+    })
+
+    it('checks an answer with a thump and then a click', () => {
+      const { check, press, click } = SOUND_RECIPES
+      const thump = check.tones!.find(isThud)!
+      expect(thump, 'check has no thump').toBeDefined()
+      expect(thump.at).toBe(0)
+      // The thump carries at least the stamp's weight.
+      expect((thump.gain ?? 1) * check.gain).toBeGreaterThanOrEqual((press.tones![0].gain ?? 1) * press.gain)
+      // The click is the wooden key's: its snap and its 750 Hz knock, just after the thump lands.
+      const knock = check.noise!.find(n => n.type === 'bandpass' && n.from === click.noise![1].from)!
+      const snap = check.noise!.find(n => n.type === 'highpass')!
+      expect(knock.at).toBeGreaterThan(0)
+      expect(snap.at).toBe(knock.at)
+      expect(principals(check), 'check has a melody').toHaveLength(0)
+      expect(recipeDuration(check)).toBeLessThan(0.15)
     })
 
     it('draws the list tick in pencil: two strokes, the second lifting off', () => {

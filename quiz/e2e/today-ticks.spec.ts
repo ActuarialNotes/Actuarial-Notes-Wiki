@@ -1,0 +1,57 @@
+import { expect, test } from './test'
+import { USER_ID, signIn } from './fixtures/signedIn'
+
+// Back on Today after a quiz, what the quiz did is ticked off as the page
+// opens: a concept's mark lands and its line is struck through, then today's
+// circle in the week (lib/doneReveal.ts). A tick already seen is drawn still.
+
+test.use({ viewport: { width: 390, height: 844 } })
+
+test('a tick new since Today was last open lands once, and is still on the next visit', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-07T10:00:00'))
+  await signIn(page, { pro: false, examProgress: [{ exam_id: 'P', status: 'in_progress', target_date: '2027-01-14' }] })
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('actuarial_session_length_v1')) {
+      localStorage.setItem('actuarial_session_length_v1', JSON.stringify({ everyDay: 25 }))
+    }
+  })
+  await page.goto('/dashboard')
+  const card = page.getByTestId('today-session')
+  await expect(card.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
+  await expect(page.locator('.done-reveal')).toHaveCount(0)
+
+  // What a quiz leaves in the browser: a Learn concept answered right, and a
+  // day of study.
+  const concept = await page.evaluate(userId => {
+    const key = Object.keys(localStorage).find(k => k.endsWith(`:${userId}:P`) && k.includes('session'))
+    const stored = JSON.parse(localStorage.getItem(key!)!) as { learn: string[] }
+    const name = stored.learn[0]
+    const at = new Date().toISOString()
+    localStorage.setItem('actuarial_local_mastery_v1', JSON.stringify({
+      [`P::${name}`]: {
+        user_id: userId, exam_id: 'P', concept_slug: name, state: 'level1',
+        correct_count: 1, incorrect_streak: 0, hard_correct_count: 0,
+        last_correct_at: at, last_attempted_at: at,
+      },
+    }))
+    const d = new Date()
+    const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    localStorage.setItem(`actuarial_daily_quiz_stats_${day}`, JSON.stringify({ correct: 1, total: 1 }))
+    return name
+  }, USER_ID)
+
+  await page.reload()
+  await expect(card.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
+  // The step unfolds so its tick is seen landing.
+  await expect(card.locator('[data-step="learn"] button[aria-expanded]')).toHaveAttribute('aria-expanded', 'true')
+  const row = card.locator(`[data-study-concept="${concept.toLowerCase()}"]`)
+  await expect(row.getByRole('img', { name: 'Done' })).toBeVisible()
+  await expect(card.locator('li.done-reveal')).toHaveCount(1)
+  await expect(page.getByTestId('today-week').locator('.done-reveal')).toHaveCount(1)
+
+  // Seen: the next visit draws both still.
+  await page.reload()
+  await expect(card.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
+  await expect(page.locator('.done-reveal')).toHaveCount(0)
+  await expect(page.getByTestId('today-week').getByRole('button', { name: /today, studied/ })).toBeVisible()
+})

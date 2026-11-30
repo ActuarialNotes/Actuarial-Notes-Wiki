@@ -54,7 +54,8 @@ import { useTodaySession } from '@/hooks/useTodaySession'
 import { openReading, useDayReadings } from '@/hooks/useDayReadings'
 import { learnConcepts } from '@/lib/readingRoutes'
 import { accuracyPercent } from '@/lib/accuracyTrend'
-import { LEVELUP_EVENT } from '@/lib/dailyProgressStore'
+import { getDailyQuizStats, LEVELUP_EVENT } from '@/lib/dailyProgressStore'
+import { useDoneReveal } from '@/hooks/useDoneReveal'
 import { questionExamLabel } from '@/lib/examIds'
 import { CLASSES_ENABLED, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED, QUESTS_ENABLED } from '@/lib/featureFlags'
 import { decayIfStale } from '@/lib/mastery'
@@ -329,8 +330,28 @@ export default function Dashboard() {
     for (const s of sessions) {
       if (s.correct_count > 0) studied.add(localDayKey(new Date(s.completed_at)))
     }
+    // A quiz finished on this device today counts before the sessions are read
+    // back, so today's circle is ticked the moment Today opens after a quiz.
+    if (getDailyQuizStats().correct > 0) studied.add(today)
     return weeksAround(today, studied, targetDate)
   }, [sessions, today, targetDate])
+  const studiedToday = weeks[currentWeek]?.some(d => d.isToday && d.state === 'studied') ?? false
+
+  // Ticks earned since Today was last on screen are drawn as they land: the
+  // session's concepts one by one, then the card's check, then today's circle.
+  const doneNow = useMemo(() => {
+    const keys: string[] = []
+    const view = session.view
+    if (view) {
+      for (const step of view.steps) {
+        for (const item of step.items) if (item.achieved) keys.push(`${step.kind}:${item.key}`)
+      }
+      if (view.finished) keys.push('session')
+    }
+    if (studiedToday) keys.push('week')
+    return keys
+  }, [session.view, studiedToday])
+  const reveal = useDoneReveal(activeKey ? `${user?.id ?? 'guest'}:${activeKey}` : null, today, doneNow)
 
   // ── Another day in the card ───────────────────────────────────────────────
   const shownDay = pickedDay ?? today
@@ -502,6 +523,7 @@ export default function Dashboard() {
       onFixMissed={session.fixMissed}
       expanded={wide}
       reading={todayReading}
+      reveal={reveal}
       listen={podcast}
       pace={!isPro && !subscriptionLoading ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
@@ -576,7 +598,7 @@ export default function Dashboard() {
               <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{classRow}</div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
-                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} />
+                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} reveal={reveal.get('week')} />
                 <div className="border-t border-border pt-7">
                   <SyllabusPanel
                     pct={syllabusPct}
@@ -627,7 +649,7 @@ export default function Dashboard() {
             // Phone: everything down to Start on the first screen.
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
-              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} className={cn('-mx-0.5 pt-4', dim)} />
+              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
               <div className="pt-4">{sessionCard}{classRow}</div>
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} plan={planPart} />

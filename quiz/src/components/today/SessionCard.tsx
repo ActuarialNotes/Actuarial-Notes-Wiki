@@ -11,7 +11,7 @@
 // (`lib/readingRoutes.ts`). Reading is no part of the session's count or its
 // Done state; a row opens the reading's page and carries a tick of its own.
 
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen, ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
@@ -25,6 +25,7 @@ import {
   type SessionView,
 } from '@/lib/todaySession'
 import { sectionsLine, type ReadRow } from '@/lib/readingRoutes'
+import { revealProps } from '@/lib/doneReveal'
 import { cn } from '@/lib/utils'
 import { PaceMyPlanRow } from './TodayTiles'
 
@@ -66,6 +67,12 @@ export interface SessionCardProps {
   pace?: { to: string; dateLabel: string | null }
   /** The daily podcast's button, the secondary action under Start. Not on another day's plan. */
   listen?: ReactNode
+  /**
+   * Ticks new since Today was last on screen (`hooks/useDoneReveal.ts`), each
+   * key's place in the run: `<step kind>:<item key>`, and `session` for the
+   * card's own check. Drawn ticking off, one after another.
+   */
+  reveal?: ReadonlyMap<string, number>
   className?: string
 }
 
@@ -79,10 +86,17 @@ export interface SessionReading {
 
 export function SessionCard({
   view, onLength, onStart, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, className,
+  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, reveal, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
+  // A step with ticks landing unfolds, so they are seen landing.
+  const landing = reveal
+    ? view.steps.find(s => s.items.some(i => reveal.has(`${s.kind}:${i.key}`)))?.kind ?? null
+    : null
+  useEffect(() => {
+    if (landing) setOpen(o => o ?? landing)
+  }, [landing])
   const dim = currentConcept !== null
 
   return (
@@ -94,7 +108,9 @@ export function SessionCard({
       <div className={cn('flex min-h-9 items-center justify-between transition-opacity lg:min-h-10', dim && 'opacity-30')}>
         <h1 className="text-xl font-bold lg:text-[26px]">{otherDay ? otherDay.title : 'Today'}</h1>
         {otherDay ? null : view.finished ? (
-          <CheckMark className="h-8 w-8 text-foreground" label="Today's session is done" />
+          <span className="flex" {...revealProps(reveal?.get('session'))}>
+            <CheckMark className="done-mark h-8 w-8 text-foreground" label="Today's session is done" />
+          </span>
         ) : (
           <Button
             variant="edge"
@@ -152,6 +168,7 @@ export function SessionCard({
             onToggle={() => setOpen(o => (o === step.kind ? null : step.kind))}
             onConcept={onConcept}
             currentConcept={currentConcept}
+            reveal={reveal}
           />
         ))}
       </div>
@@ -226,7 +243,7 @@ export function DayNoteCard({
 }
 
 function Step({
-  step, finished, last, open, fixed, onToggle, onConcept, currentConcept,
+  step, finished, last, open, fixed, onToggle, onConcept, currentConcept, reveal,
 }: {
   step: SessionStep
   finished: boolean
@@ -237,6 +254,7 @@ function Step({
   onToggle: () => void
   onConcept: (name: string) => void
   currentConcept: string | null
+  reveal?: ReadonlyMap<string, number>
 }) {
   const Icon = STEP_ICON[step.kind]
   const label = SESSION_STEP_LABEL[step.kind]
@@ -282,8 +300,9 @@ function Step({
         <ul className="pb-2">
           {rows.map(item => {
             const current = currentConcept !== null && item.concept!.toLowerCase() === currentConcept
+            const landing = item.achieved ? revealProps(reveal?.get(`${step.kind}:${item.key}`)) : {}
             return (
-              <li key={item.key}>
+              <li key={item.key} className={landing.className} style={landing.style}>
                 <button
                   type="button"
                   onClick={() => onConcept(item.concept!)}
@@ -296,9 +315,11 @@ function Step({
                       : cn('hover:bg-foreground/10', dim && 'opacity-30'),
                   )}
                 >
-                  <span className={cn('min-w-0 flex-1', item.achieved && !current && 'line-through')}>{item.concept}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className={cn('done-strike', item.achieved && !current && 'line-through')}>{item.concept}</span>
+                  </span>
                   {item.achieved
-                    ? <CheckMark className={cn('h-5 w-5 shrink-0', current ? 'text-ground' : 'text-foreground')} label="Done" />
+                    ? <CheckMark className={cn('done-mark h-5 w-5 shrink-0', current ? 'text-ground' : 'text-foreground')} label="Done" />
                     : <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
                 </button>
               </li>

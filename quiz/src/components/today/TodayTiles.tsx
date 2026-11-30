@@ -9,6 +9,7 @@ import { CalendarRange, ChevronLeft, ChevronRight, Lock } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
+import { revealProps } from '@/lib/doneReveal'
 import { dayTitle, weekSummary, type WeekDay } from '@/lib/todaySession'
 import type { PlanShare } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
@@ -80,7 +81,7 @@ function dateOf(day: string): Date {
  * that day in the Today card.
  */
 export function WeekRow({
-  weeks, current, selected, onSelect, isVacation, className,
+  weeks, current, selected, onSelect, isVacation, reveal, className,
 }: {
   weeks: readonly (readonly WeekDay[])[]
   /** Index of this week in `weeks`. */
@@ -90,6 +91,8 @@ export function WeekRow({
   onSelect: (day: string) => void
   /** A day the plan keeps free: drawn as a dashed ring. */
   isVacation?: (day: string) => boolean
+  /** Today's tick is new: its place in Today's run of ticks (`hooks/useDoneReveal.ts`). */
+  reveal?: number
   className?: string
 }) {
   const scroller = useRef<HTMLDivElement>(null)
@@ -157,7 +160,9 @@ export function WeekRow({
                     )}
                   >
                     {d.state === 'studied' ? (
-                      <CheckMark className="h-[30px] w-[30px] text-tint lg:h-8 lg:w-8" strokeWidth={3} />
+                      <span className="flex" {...(d.isToday ? revealProps(reveal) : {})}>
+                        <CheckMark className="done-mark h-[30px] w-[30px] text-tint lg:h-8 lg:w-8" strokeWidth={3} />
+                      </span>
                     ) : (
                       <span
                         className={cn(

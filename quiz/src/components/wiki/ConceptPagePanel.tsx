@@ -252,7 +252,7 @@ export function ConceptPagePanel({
         // popup's foot. The level (a concept's), Listen, On past papers and
         // Fact Check are rows of "more", so the title keeps the width.
         <div className={`flex items-center gap-1.5 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'pl-4 pr-2 sm:pl-6'}`}>
-          <h2 className="min-w-0 flex-1 truncate text-lg font-bold sm:text-xl" title={headerTitle}>{headerTitle}</h2>
+          <h2 data-focus-title={headerTitle} className="min-w-0 flex-1 truncate text-lg font-bold sm:text-xl" title={headerTitle}>{headerTitle}</h2>
           <ConceptMoreButton
             entry={entry}
             content={content}
@@ -401,6 +401,7 @@ export function ConceptPagePanel({
           images={images}
           initialIndex={galleryIndex}
           placement={focusMode ? 'popup-focus' : 'popup'}
+          title={headerTitle}
           onClose={() => setShowGallery(false)}
         />
       )}

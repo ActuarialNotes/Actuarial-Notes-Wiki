@@ -39,13 +39,15 @@ interface ImageGalleryModalProps {
   images: GalleryImage[]
   initialIndex: number
   placement?: GalleryPlacement
+  /** The title of the page or popup the image was opened from ('' for none). */
+  title?: string
   onClose: () => void
 }
 
 const MIN_ZOOM = 1
 const MAX_ZOOM = 4
 
-export function ImageGalleryModal({ images, initialIndex, placement = 'fullscreen', onClose }: ImageGalleryModalProps) {
+export function ImageGalleryModal({ images, initialIndex, placement = 'fullscreen', title = '', onClose }: ImageGalleryModalProps) {
   const [index, setIndex] = useState(initialIndex)
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })
@@ -231,16 +233,22 @@ export function ImageGalleryModal({ images, initialIndex, placement = 'fullscree
       data-overlay-sound="lens"
       onWheel={e => e.stopPropagation()}
     >
-      {/* Top bar — dimmed chrome */}
-      <div className="flex items-center justify-between px-4 py-2 shrink-0 opacity-30 hover:opacity-70 transition-opacity">
-        <span className="text-sm text-white tabular-nums">
-          {index + 1} / {images.length}
-        </span>
+      {/* Top bar — the page's title at full strength, so the reader still
+          knows whose figure this is; the position and exit stay dimmed. */}
+      <div className="flex items-center justify-between gap-3 px-4 py-2 shrink-0">
+        <div className="flex min-w-0 items-baseline gap-3">
+          {title && (
+            <span className="min-w-0 truncate text-lg font-bold text-white sm:text-xl" title={title}>{title}</span>
+          )}
+          <span className="shrink-0 text-sm text-white tabular-nums opacity-50">
+            {index + 1} / {images.length}
+          </span>
+        </div>
         <button
           type="button"
           onClick={onClose}
           data-sound="none"
-          className="text-white p-1.5 rounded"
+          className="shrink-0 text-white p-1.5 rounded opacity-50 hover:opacity-90 transition-opacity"
           aria-label="Close gallery"
         >
           <X className="h-5 w-5" />

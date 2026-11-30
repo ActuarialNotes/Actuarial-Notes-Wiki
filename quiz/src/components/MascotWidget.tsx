@@ -9,6 +9,8 @@ import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/hooks/useAuth'
 import { readWorn, type Worn } from '@/lib/accessories'
 import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
 
 // ── MascotWidget ──────────────────────────────────────────────────────────────
 
@@ -135,12 +137,6 @@ export function CharacterSkinSelector({ currentAvatarUrl, onClose, onSelect }: C
     return () => { cancelled = true }
   }, [user?.id])
 
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
-  }, [onClose])
-
   const isCharacterOwned = (animal: AnimalType) =>
     FREE_ANIMALS.has(animal) || ownedCosmetics.has(`character:${animal}`)
 
@@ -191,131 +187,95 @@ export function CharacterSkinSelector({ currentAvatarUrl, onClose, onSelect }: C
 
   const skinVariants = COSMETICS.filter(c => c.type === 'variant' && c.animal === equippedAnimal)
 
-  return (
-    <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 z-[65] bg-black/50 backdrop-blur-sm paper-fade"
-        onClick={onClose}
-        aria-hidden="true"
-      />
+  const tile = (active: boolean) => cn(
+    'relative flex flex-col items-center gap-1.5 rounded-[18px] px-1 py-2.5 transition-colors',
+    active ? 'border-2 border-foreground' : 'border-2 border-transparent hover:bg-foreground/5',
+  )
 
-      {/* Popup — centered on all screen sizes */}
-      <div
-        className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[66] w-[calc(100vw-2rem)] max-w-[340px] bg-card rounded-2xl shadow-2xl p-4 outline-none paper-drop"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Choose character and skin"
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between mb-3">
-          <span className="font-semibold text-sm">Your Character</span>
+  return (
+    <Popup onClose={onClose} label="Choose character and skin" layer="z-[66]">
+      <div className="flex items-center justify-between gap-3">
+        <PopupTitle>Your Character</PopupTitle>
+        <button
+          type="button"
+          onClick={onClose}
+          className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5"
+          aria-label="Close"
+        >
+          <X className="h-5 w-5" aria-hidden />
+        </button>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2">
+        {ANIMAL_TYPES.map(animal => {
+          const owned = isCharacterOwned(animal)
+          const active = equippedAnimal === animal
+          return (
+            <button
+              key={animal}
+              type="button"
+              onClick={() => handleCharacterClick(animal)}
+              aria-pressed={active}
+              className={cn(tile(active), !owned && 'opacity-60')}
+            >
+              <MascotAnimalIcon animal={animal} size={40} />
+              <span className="text-[13px] font-medium leading-none">{ANIMAL_LABELS[animal]}</span>
+              {!owned && (
+                <span className="absolute right-1.5 top-1.5">
+                  <Lock className="h-3.5 w-3.5" aria-hidden />
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="space-y-2">
+        <h3 className="text-[15px] font-semibold">Skins · {ANIMAL_LABELS[equippedAnimal]}</h3>
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={onClose}
-            className="text-muted-foreground hover:text-foreground p-1 rounded-md hover:bg-muted transition-colors"
-            aria-label="Close"
+            onClick={() => handleSkinClick(null)}
+            aria-pressed={equippedVariant === null}
+            className={cn(tile(equippedVariant === null), 'px-2')}
           >
-            <X className="h-4 w-4" />
+            <MascotAnimalIcon animal={equippedAnimal} size={36} />
+            <span className="text-[13px] font-medium leading-none">Default</span>
           </button>
-        </div>
 
-        {/* Characters grid */}
-        <div className="grid grid-cols-3 gap-2 mb-4">
-          {ANIMAL_TYPES.map(animal => {
-            const owned = isCharacterOwned(animal)
-            const active = equippedAnimal === animal
+          {skinVariants.map(cosmetic => {
+            const owned = isSkinOwned(equippedAnimal, cosmetic.variantKey!)
+            const active = equippedVariant === cosmetic.variantKey
             return (
               <button
-                key={animal}
+                key={cosmetic.id}
                 type="button"
-                onClick={() => handleCharacterClick(animal)}
-                className={cn(
-                  'relative flex flex-col items-center gap-1 py-2.5 px-1 rounded-xl border-2 transition-colors',
-                  active
-                    ? 'border-primary bg-primary/5'
-                    : 'border-transparent hover:bg-muted',
-                  !owned && 'opacity-60'
-                )}
+                onClick={() => handleSkinClick(cosmetic.variantKey!)}
+                aria-pressed={active}
+                className={cn(tile(active), 'px-2', !owned && 'opacity-60')}
               >
-                <MascotAnimalIcon animal={animal} size={40} />
-                <span className="text-[10px] leading-none text-muted-foreground mt-0.5">
-                  {ANIMAL_LABELS[animal]}
-                </span>
+                <MascotAnimalIcon animal={equippedAnimal} variant={cosmetic.variantKey} size={36} />
+                <span className="text-[13px] font-medium leading-none">{cosmetic.variantName}</span>
                 {!owned && (
-                  <span className="absolute top-1.5 right-1.5">
-                    <Lock className="h-3 w-3 text-muted-foreground" />
+                  <span className="absolute right-1.5 top-1.5">
+                    <Lock className="h-3.5 w-3.5" aria-hidden />
                   </span>
                 )}
               </button>
             )
           })}
         </div>
-
-        {/* Skins section */}
-        <div className="space-y-2">
-          <div className="text-xs font-medium text-muted-foreground">
-            Skins · {ANIMAL_LABELS[equippedAnimal]}
-          </div>
-          <div className="flex gap-2 flex-wrap">
-            {/* Default / base skin */}
-            <button
-              type="button"
-              onClick={() => handleSkinClick(null)}
-              className={cn(
-                'flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl border-2 transition-colors',
-                equippedVariant === null
-                  ? 'border-primary bg-primary/5'
-                  : 'border-transparent hover:bg-muted'
-              )}
-            >
-              <MascotAnimalIcon animal={equippedAnimal} size={36} />
-              <span className="text-[10px] leading-none text-muted-foreground">Default</span>
-            </button>
-
-            {/* Variant skins */}
-            {skinVariants.map(cosmetic => {
-              const owned = isSkinOwned(equippedAnimal, cosmetic.variantKey!)
-              const active = equippedVariant === cosmetic.variantKey
-              return (
-                <button
-                  key={cosmetic.id}
-                  type="button"
-                  onClick={() => handleSkinClick(cosmetic.variantKey!)}
-                  className={cn(
-                    'relative flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl border-2 transition-colors',
-                    active
-                      ? 'border-primary bg-primary/5'
-                      : 'border-transparent hover:bg-muted',
-                    !owned && 'opacity-60'
-                  )}
-                >
-                  <MascotAnimalIcon animal={equippedAnimal} variant={cosmetic.variantKey} size={36} />
-                  <span className="text-[10px] leading-none text-muted-foreground">{cosmetic.variantName}</span>
-                  {!owned && (
-                    <span className="absolute top-1.5 right-1.5">
-                      <Lock className="h-3 w-3 text-muted-foreground" />
-                    </span>
-                  )}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Store link */}
-        <div className="mt-3 pt-3">
-          <button
-            type="button"
-            onClick={() => { navigate('/store/gems'); onClose() }}
-            className="text-xs text-primary hover:underline"
-          >
-            + More in the Gem Shop
-          </button>
-        </div>
       </div>
-    </>
+
+      <Button
+        variant="edge"
+        size="lg"
+        className="w-full text-[17px]"
+        onClick={() => { navigate('/store/gems'); onClose() }}
+      >
+        More in the Gem Shop
+      </Button>
+    </Popup>
   )
 }
 

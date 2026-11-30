@@ -776,11 +776,14 @@ before touching that area**:
   Arctic Shift archive by `quiz/api/community-feed.js` and shown as posted; upcoming meetings and
   the communities themselves (forums, the CAS regional affiliates, local clubs, student
   associations), transcribed from their own pages into `data/communityEvents.ts` /
-  `data/communityPlaces.ts` with `source` and `checked`; everything browsed and followed by
-  **topic** (`lib/community/topics.ts` — plain word patterns, never a model) and sorted by
-  distance from a home city the reader picks (`lib/community/places.ts`; an affiliate matched by
-  the territory it names, `servingHome`). Follows and home are localStorage
-  (`hooks/useCommunity.ts`). Read before touching anything named `community*` or `Community`.
+  `data/communityPlaces.ts` with `source` and `checked`. Since 2026-11-30 it is **three tabs**,
+  Events, Groups and Posts (`lib/community/screen.ts`): one city in the top row sorts events and
+  groups by distance (`lib/community/places.ts`; an affiliate matched by the territory it names,
+  `servingHome`), Posts alone has a **topic** filter (`lib/community/topics.ts` — plain word
+  patterns, never a model) and opens on the reader's own exams (`examTopics`), and a row opens a
+  popup whose one filled button goes out (`components/community/`). Nothing is followed. City,
+  radius, last tab and filter are localStorage (`hooks/useCommunity.ts`). Read before touching
+  anything named `community*` or `Community`.
 - `docs/ai-connector.md` — the **AI connector**: Actuarial Notes as an MCP server that Claude and
   ChatGPT add as a custom connector (facts = the build-time vault export, tools = search / fetch /
   syllabus / concept / practice / marking, skills = MCP prompts + the uploadable Agent Skill). Covers

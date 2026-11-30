@@ -98,9 +98,9 @@ export function postsInTopic(posts: readonly CommunityPost[], topic: TopicId | n
   return topic ? posts.filter(p => inTopic(p.topics, topic)) : [...posts]
 }
 
-/** The For You feed: posts in any followed topic. Empty when nothing is followed. */
-export function postsForYou(posts: readonly CommunityPost[], followed: readonly TopicId[]): CommunityPost[] {
-  return posts.filter(p => inAnyTopic(p.topics, followed))
+/** *Your exams*: posts in any of the reader's exams' topics. Empty when there are none. */
+export function postsForYou(posts: readonly CommunityPost[], topics: readonly TopicId[]): CommunityPost[] {
+  return posts.filter(p => inAnyTopic(p.topics, topics))
 }
 
 /** Posts whose title, flair or excerpt carry every word of the query. */

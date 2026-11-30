@@ -44,44 +44,55 @@ async function stubFeed(page: Page) {
 }
 
 test.describe('community', () => {
-  test('is a row of You and opens on the overview', async ({ page }) => {
+  test('is a row of You and opens on Events, asking for a city', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/you')
     await page.getByTestId('you-community').click()
     await expect(page).toHaveURL(/\/community$/)
     await expect(page.getByRole('heading', { name: 'Community', level: 1 })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'What actuaries are saying' })).toBeVisible()
-    // The overview leads with the most-discussed thread (30 comments to 14).
-    await expect(page.getByTestId('community-post').first()).toContainText('Entry level salary')
-    await expect(page.getByTestId('community-featured-event')).toBeVisible()
+    await expect(page.getByRole('tab', { name: 'Events' })).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByTestId('community-ask-city')).toBeVisible()
   })
 
-  test('follows a topic and builds For you from it', async ({ page }) => {
+  test('sets the city once, and lists the CAS affiliate serving it under Groups', async ({ page }) => {
     await stubFeed(page)
-    await page.goto('/community')
-    await page.getByRole('button', { name: /Careers/ }).first().click()
-    await page.getByRole('button', { name: 'For you' }).click()
-    await expect(page).toHaveURL(/scope=following/)
-    await page.getByRole('radio', { name: 'Discussions' }).click()
-    await expect(page.getByTestId('community-post')).toHaveCount(1)
-    await expect(page.getByTestId('community-post')).toContainText('Entry level salary')
+    await page.goto('/community?tab=groups')
+    await page.getByTestId('community-city-button').click()
+    await page.getByTestId('community-city-search').fill('Toronto')
+    await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
+    await expect(page.getByTestId('community-city-button')).toContainText('Toronto')
+    const near = page.getByRole('region', { name: 'Near Toronto, ON' })
+    await expect(near.getByTestId('community-group').filter({ hasText: 'Ontario Conference of Casualty Actuaries' })).toBeVisible()
+
+    // A row opens its popup, with one way out to the group's own page.
+    await near.getByTestId('community-group').filter({ hasText: 'Ontario Conference of Casualty Actuaries' }).click()
+    const popup = page.getByRole('dialog', { name: 'Ontario Conference of Casualty Actuaries' })
+    await expect(popup.getByRole('link', { name: /Visit OCCA/ })).toBeVisible()
+
+    // The city is kept: Events opens on it too.
+    await page.keyboard.press('Escape')
+    await page.getByRole('tab', { name: 'Events' }).click()
+    await expect(page.getByRole('region', { name: 'Near Toronto, ON' })).toBeVisible()
   })
 
-  test('opens a topic page with its exams and a follow button', async ({ page }) => {
+  test('filters posts by topic and opens one', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=posts')
+    // A visitor has no exams, so Posts opens on All.
+    await expect(page.getByRole('radio', { name: 'All' })).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('community-post')).toHaveCount(2)
+    await page.getByRole('radio', { name: 'Careers' }).click()
+    await expect(page).toHaveURL(/topic=careers/)
+    await expect(page.getByTestId('community-post')).toHaveCount(1)
+    await page.getByTestId('community-post').click()
+    const popup = page.getByRole('dialog', { name: 'Entry level salary in Toronto?' })
+    await expect(popup.getByRole('link', { name: 'Read the thread on r/actuary' })).toHaveAttribute('href', FEED.posts[1].url)
+  })
+
+  test('sends an old topic page to Posts on that topic', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/community/topic/exams')
-    await expect(page.getByRole('heading', { name: 'Exams', level: 1 })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Exam FM', exact: true })).toBeVisible()
-    const follow = page.getByRole('button', { name: 'Follow Exams' })
-    await follow.click()
-    await expect(page.getByRole('button', { name: 'Unfollow Exams' })).toBeVisible()
-  })
-
-  test('sorts events by a chosen home city, and shows its CAS affiliate', async ({ page }) => {
-    await stubFeed(page)
-    await page.goto('/community?view=places')
-    await page.getByTestId('community-home').first().selectOption('Toronto, ON')
-    await expect(page.getByRole('heading', { name: 'Serving Toronto, ON' })).toBeVisible()
-    await expect(page.getByRole('link', { name: /Ontario Conference of Casualty Actuaries/ })).toBeVisible()
+    await expect(page).toHaveURL(/\/community\?tab=posts&topic=exams$/)
+    await expect(page.getByRole('radio', { name: 'Exams', exact: true })).toHaveAttribute('aria-checked', 'true')
   })
 })

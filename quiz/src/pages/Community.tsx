@@ -1,750 +1,377 @@
-import { useMemo, useState, type MouseEvent, type ReactNode } from 'react'
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
-import {
-  ArrowLeft,
-  CalendarDays,
-  ChevronRight,
-  Compass,
-  LayoutGrid,
-  MapPinned,
-  MessagesSquare,
-  Search,
-  Sparkles,
-  Users,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { EventCard, FeaturedEvent } from '@/components/community/EventCard'
-import { HomePicker } from '@/components/community/HomePicker'
-import { PlaceCard, PlaceMark } from '@/components/community/PlaceCard'
-import { PostRow } from '@/components/community/PostRow'
-import { FollowButton, TopicLink, TopicPicker } from '@/components/community/TopicChips'
-import { topicIcon } from '@/components/community/topicIcons'
+// Community (docs/community.md): where actuaries gather, as three tabs, one
+// question each. Events: what is coming up. Groups: where to join. Posts:
+// what people are saying on r/actuary. A screen of You, opened from its
+// Community row; Preview, approved accounts (lib/community/access.ts).
+//
+// One city, in the top row, measures "near" for Events and Groups. Posts is
+// the one list with a filter, and opens on the reader's own exams. A row
+// opens a popup (components/community/CommunityPopups.tsx) whose one filled
+// button goes out to where the thing lives. What each tab lists is
+// lib/community/screen.ts.
+
+import { useMemo, useState, type ReactNode } from 'react'
+import { Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { ArrowDownUp, ChevronDown, ChevronRight, ExternalLink, MapPin } from 'lucide-react'
+import { CitySheet } from '@/components/community/CitySheet'
+import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
+import { EventRow, GroupRow, PostRow } from '@/components/community/CommunityRows'
+import { LoadingMark } from '@/components/LoadingMark'
+import { ListPanel } from '@/components/ui/ListPanel'
+import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { buttonVariants } from '@/components/ui/buttonVariants'
+import { YouScreen } from '@/components/you/rows'
 import { COMMUNITY_EVENTS } from '@/data/communityEvents'
 import { COMMUNITY_PLACES } from '@/data/communityPlaces'
 import { useCommunity } from '@/hooks/useCommunity'
 import { useCommunityFeed } from '@/hooks/useCommunityFeed'
-import { useBack, backLabel, usePageLabel } from '@/hooks/useBack'
+import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
+import { FEED_SOURCES, sortPosts, type PostSort } from '@/lib/community/feed'
+import { homeCities, localDay, PLACE_KIND_LABEL, type Home } from '@/lib/community/places'
 import {
-  FEED_SOURCES,
-  agoLabel,
-  postsForYou,
-  postsInLastDay,
-  postsInTopic,
-  searchPosts,
-  sortPosts,
-  type CommunityPost,
-  type PostSort,
-} from '@/lib/community/feed'
-import {
-  eventTopics,
-  eventWhere,
-  eventsByMonth,
-  homeCities,
-  localDay,
-  placeTopics,
-  placeWhere,
-  searchEvents,
-  searchPlaces,
-  servingHome,
-  splitByDistance,
-  upcomingEvents,
-  type CommunityEvent,
-  type CommunityPlace,
-} from '@/lib/community/places'
-import { ROOT_TOPICS, childTopics, inAnyTopic, inTopic, isTopicId, topicById, type TopicId } from '@/lib/community/topics'
-import { hueStyle, topicAccentStyle, topicHue } from '@/lib/community/topicColors'
+  COMMUNITY_TABS,
+  eventLists,
+  examTopics,
+  filterPosts,
+  groupLists,
+  hostName,
+  hostOf,
+  nextMeeting,
+  postFilterOptions,
+  resolvePostFilter,
+  resolveTab,
+  type CommunityTab,
+  type Placed,
+} from '@/lib/community/screen'
+import { isTopicId, topicById } from '@/lib/community/topics'
 import type { PageHead } from '@/lib/seo'
+import { YOU_PATH } from '@/lib/you'
+import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { cn } from '@/lib/utils'
-
-// The Community tab (docs/community.md): where actuaries gather — what they
-// are saying in public forums, what is coming up near the reader, and the
-// places to join — browsed by topic, and followed. Preview, one account
-// (lib/community/access.ts).
-//
-// The look: every topic wears a hue (lib/community/topicColors.ts) and the
-// page is drawn in them — the hero's drifting colour field, a topic page's
-// wash, an event's date tile, a post's tags — so the page reads as many
-// conversations rather than one list. Cards rise in on arrival; the live dot
-// breathes. Both stop under reduced motion (index.css, "Community").
-
-type View = 'overview' | 'discussions' | 'events' | 'places'
-type Scope = 'all' | 'following'
-
-const VIEW_ICON: Record<View, LucideIcon> = {
-  overview: LayoutGrid,
-  discussions: MessagesSquare,
-  events: CalendarDays,
-  places: MapPinned,
-}
-const VIEWS: { value: View; label: string }[] = [
-  { value: 'overview', label: 'Overview' },
-  { value: 'discussions', label: 'Discussions' },
-  { value: 'events', label: 'Events' },
-  { value: 'places', label: 'Places' },
-]
 
 const HEAD: PageHead = {
   title: 'Community | Actuarial Notes',
-  description: 'r/actuary’s latest posts, actuarial meetings near you, and the forums and clubs you can join.',
+  description: 'Actuarial meetings near you, the groups you can join, and r/actuary’s latest posts.',
   noindex: true,
 }
 
+const CITIES = homeCities(COMMUNITY_PLACES, COMMUNITY_EVENTS)
 const PLACE_BY_ID = new Map(COMMUNITY_PLACES.map(p => [p.id, p]))
-const hostName = (e: CommunityEvent) => PLACE_BY_ID.get(e.host)?.name ?? e.host
+const EVENT_BY_ID = new Map(COMMUNITY_EVENTS.map(e => [e.id, e]))
 
-function parseView(raw: string | null): View {
-  return VIEWS.some(v => v.value === raw) ? (raw as View) : 'overview'
-}
+/** What is open over the screen: one popup at a time. */
+type Open = { kind: 'event'; id: string } | { kind: 'group'; id: string } | { kind: 'post'; id: string } | { kind: 'city' } | null
 
 export default function Community() {
   const { topicId } = useParams()
   const [params, setParams] = useSearchParams()
-  const topic = topicId && isTopicId(topicId) ? topicById(topicId)! : null
-  const view = parseView(params.get('view'))
-  const scope: Scope = !topic && params.get('scope') === 'following' ? 'following' : 'all'
-  const sort: PostSort = params.get('sort') === 'discussed' ? 'discussed' : 'new'
-  const query = params.get('q') ?? ''
-
-  const follows = useCommunity()
+  const store = useCommunity()
   const feed = useCommunityFeed()
-  const back = useBack({ to: '/community', label: 'Community' })
-  usePageHead(topic ? { ...HEAD, title: `${topic.label} · Community | Actuarial Notes` } : HEAD)
-  usePageLabel(topic ? `${topic.label} · Community` : 'Community')
+  const focus = useExamInFocus()
+  usePageHead(HEAD)
+  usePageLabel('Community')
 
-  // "Now" is read once per mount: a countdown that ticks while the page is
-  // open would re-sort the lists under the reader's finger.
+  // "Now" is read once per mount, so the lists don't re-sort under the reader's finger.
   const [now] = useState(() => new Date())
   const today = localDay(now)
+  const [open, setOpen] = useState<Open>(null)
+
+  // The exam in focus first, then the reader's other exams.
+  const mine = useMemo(() => {
+    const keys = focus.exams.map(s => wikiExamIdToProgressKey(s.examId))
+    if (focus.activeKey) keys.unshift(focus.activeKey)
+    return examTopics(keys)
+  }, [focus.exams, focus.activeKey])
+
+  const tab = resolveTab(params.get('tab'), store.tab)
+  const filter = resolvePostFilter(params.get('topic'), store.topic, mine)
+  const sort: PostSort = params.get('sort') === 'discussed' ? 'discussed' : 'new'
+  const { home, radiusKm } = store
+
+  const events = useMemo(() => eventLists(COMMUNITY_EVENTS, today, home, radiusKm), [today, home, radiusKm])
+  const groups = useMemo(() => groupLists(COMMUNITY_PLACES, home, radiusKm), [home, radiusKm])
+  const posts = useMemo(() => sortPosts(filterPosts(feed.posts, filter, mine), sort), [feed.posts, filter, mine, sort])
+
+  // An old topic page's address opens Posts on that topic.
+  if (topicId) {
+    return <Navigate to={isTopicId(topicId) ? `/community?tab=posts&topic=${topicId}` : '/community'} replace />
+  }
 
   const set = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params)
     for (const [k, v] of Object.entries(patch)) {
-      if (v === null || v === '') next.delete(k)
+      if (v === null) next.delete(k)
       else next.set(k, v)
     }
     setParams(next, { replace: true })
   }
+  const chooseTab = (t: CommunityTab) => {
+    store.setTab(t)
+    set({ tab: t })
+  }
+  const chooseFilter = (f: string) => {
+    store.setTopic(f)
+    set({ topic: f })
+  }
 
-  // What the page is scoped to: one topic, the followed topics, or everything.
-  const scopeTopics: TopicId[] | null = topic ? [topic.id] : scope === 'following' ? follows.topics : null
-  const matches = (tags: TopicId[]) => (scopeTopics ? (topic ? inTopic(tags, topic.id) : inAnyTopic(tags, scopeTopics)) : true)
-
-  const posts = useMemo(() => {
-    const scoped = topic ? postsInTopic(feed.posts, topic.id) : scope === 'following' ? postsForYou(feed.posts, follows.topics) : feed.posts
-    return searchPosts(scoped, query)
-  }, [feed.posts, topic, scope, follows.topics, query])
-
-  const events = useMemo(
-    () => searchEvents(upcomingEvents(COMMUNITY_EVENTS, today), query).filter(e => matches(eventTopics(e))),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [today, query, topic, scope, follows.topics],
+  const eventRow = ({ item, km }: Placed<(typeof COMMUNITY_EVENTS)[number]>) => (
+    <EventRow key={item.id} event={item} km={km} host={hostName(item, COMMUNITY_PLACES)} today={today} onOpen={() => setOpen({ kind: 'event', id: item.id })} />
   )
-  const places = useMemo(
-    () => searchPlaces(COMMUNITY_PLACES, query).filter(p => matches(placeTopics(p))),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [query, topic, scope, follows.topics],
+  const groupRow = ({ item, km }: Placed<(typeof COMMUNITY_PLACES)[number]>) => (
+    <GroupRow key={item.id} place={item} kind={PLACE_KIND_LABEL[item.kind]} km={km} onOpen={() => setOpen({ kind: 'group', id: item.id })} />
   )
-
-  const cities = useMemo(() => homeCities(COMMUNITY_PLACES, COMMUNITY_EVENTS), [])
-  const eventSplit = useMemo(() => splitByDistance(events, eventWhere, follows.home, follows.radiusKm), [events, follows.home, follows.radiusKm])
-  const placeSplit = useMemo(() => splitByDistance(places, placeWhere, follows.home, follows.radiusKm), [places, follows.home, follows.radiusKm])
-  const serving = useMemo(() => servingHome(places, follows.home), [places, follows.home])
-  const upcomingByHost = useMemo(() => {
-    const counts = new Map<string, number>()
-    for (const e of upcomingEvents(COMMUNITY_EVENTS, today)) counts.set(e.host, (counts.get(e.host) ?? 0) + 1)
-    return counts
-  }, [today])
-
-  const homePicker = (
-    <HomePicker cities={cities} home={follows.home} radiusKm={follows.radiusKm} onHome={follows.setHome} onRadius={follows.setRadius} />
-  )
-  const placeCard = (p: CommunityPlace, i: number, km?: number) => (
-    <PlaceCard
-      key={p.id}
-      index={i}
-      place={p}
-      km={follows.home ? km : undefined}
-      following={follows.places.includes(p.id)}
-      onToggleFollow={() => follows.togglePlace(p.id)}
-      upcoming={upcomingByHost.get(p.id) ?? 0}
-    />
-  )
-  const eventCard = (e: CommunityEvent, i: number, km?: number, className?: string) => (
-    <EventCard key={e.id} index={i} event={e} hostName={hostName(e)} today={today} km={follows.home ? km : undefined} className={className} />
-  )
-
-  if (topicId && !topic) return <Navigate to="/community" replace />
-
-  const stats = { today: postsInLastDay(feed.posts, now), events: upcomingEvents(COMMUNITY_EVENTS, today).length, places: COMMUNITY_PLACES.length }
-  const overviewPlaces = [...serving.slice(0, 1), ...placeSplit.near.slice(0, 2).map(n => n.item), ...placeSplit.online].slice(0, 4)
+  const askCity = !home && <AskCity onChoose={() => setOpen({ kind: 'city' })} />
+  const nearHeading = home ? `Near ${home.label}` : ''
 
   return (
-    <div className="container mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-      {topic ? (
-        <TopicHero
-          topicId={topic.id}
-          back={<BackLink to={back.to} onClick={back.onLinkClick} label={backLabel(back)} />}
-          following={follows.topics.includes(topic.id)}
-          onToggle={() => follows.toggleTopic(topic.id)}
-          counts={{ posts: posts.length, events: events.length, places: places.length, loading: feed.status === 'loading' }}
-          followedIds={follows.topics}
-        />
-      ) : (
-        <>
-          <Hero stats={stats} feedLive={feed.status === 'ready'} />
-          <nav aria-label="Topics" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+    <YouScreen
+      way="back"
+      to={YOU_PATH}
+      label="You"
+      title="Community"
+      testId="community"
+      trailing={
+        <div className="flex items-center gap-2">
+          <span className="hidden rounded-full border-[1.5px] border-border px-2 text-[13px] font-semibold leading-[22px] sm:inline">Preview</span>
+          {tab !== 'posts' && <CityButton home={home} onClick={() => setOpen({ kind: 'city' })} />}
+        </div>
+      }
+    >
+      <div className="flex flex-col gap-5 px-5 pb-10 pt-3">
+        <div role="tablist" aria-label="Show" className="grid grid-cols-3 gap-1 rounded-3xl border-[1.5px] border-foreground p-1">
+          {COMMUNITY_TABS.map(t => (
             <button
+              key={t.value}
               type="button"
-              aria-pressed={scope === 'following'}
-              onClick={() => set({ scope: scope === 'following' ? null : 'following' })}
-              disabled={follows.topics.length === 0}
-              title={follows.topics.length === 0 ? 'Follow a topic first' : undefined}
+              role="tab"
+              aria-selected={t.value === tab}
+              onClick={() => chooseTab(t.value)}
               className={cn(
-                'inline-flex shrink-0 items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-sm font-semibold transition-colors disabled:opacity-50',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                scope === 'following' ? 'border-transparent bg-foreground text-background' : 'border-border bg-card hover:bg-accent',
+                'h-10 rounded-[20px] text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                t.value === tab ? 'bg-foreground font-bold text-ground' : 'font-semibold',
               )}
             >
-              <span
-                className={cn(
-                  'flex h-6 w-6 items-center justify-center rounded-full',
-                  scope === 'following' ? 'bg-background/20' : 'bg-gradient-to-br from-amber-400 via-pink-500 to-violet-500 text-white',
-                )}
-              >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              </span>
-              For you
+              {t.label}
             </button>
-            {ROOT_TOPICS.map(t => (
-              <TopicLink key={t.id} id={t.id} followed={follows.topics.includes(t.id) || childTopics(t.id).some(c => follows.topics.includes(c.id))} />
-            ))}
-          </nav>
-        </>
-      )}
-
-      <div className="sticky top-14 z-10 -mx-4 lg:top-0 flex flex-col gap-2 bg-background/85 px-4 py-2 backdrop-blur-md sm:mx-0 sm:flex-row sm:items-center sm:px-0">
-        <SegmentedControl
-          label="Show"
-          size="md"
-          pill
-          value={view}
-          onChange={v => set({ view: v === 'overview' ? null : v })}
-          options={VIEWS.map(v => {
-            const Icon = VIEW_ICON[v.value]
-            return {
-              value: v.value,
-              ariaLabel: v.label,
-              label: (
-                <>
-                  <Icon className="hidden h-4 w-4 sm:block" aria-hidden />
-                  <span className="text-xs sm:text-sm">{v.label}</span>
-                </>
-              ),
-            }
-          })}
-          className="sm:w-auto"
-        />
-        <label className="relative flex min-w-0 flex-1 items-center">
-          <Search className="pointer-events-none absolute left-3 h-4 w-4 text-muted-foreground" aria-hidden />
-          <span className="sr-only">Search the community</span>
-          <input
-            type="search"
-            value={query}
-            onChange={e => set({ q: e.target.value })}
-            placeholder={topic ? `Search ${topic.label}` : 'Search posts, events and places'}
-            className="h-10 w-full rounded-full border bg-card pl-9 pr-9 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          />
-          {query && (
-            <button type="button" onClick={() => set({ q: null })} aria-label="Clear search" className="absolute right-2 rounded-full p-1 text-muted-foreground hover:text-foreground">
-              <X className="h-4 w-4" />
-            </button>
-          )}
-        </label>
-      </div>
-
-      {view === 'overview' && (
-        <div className="space-y-10">
-          {!topic && follows.topics.length === 0 && !query && (
-            <Section icon={Sparkles} hue={48} title="Follow Topics" subtitle="Follow a few topics and For you shows their posts, events and places.">
-              <TopicPicker topics={ROOT_TOPICS} followed={follows.topics} onToggle={follows.toggleTopic} />
-            </Section>
-          )}
-
-          <Section
-            icon={CalendarDays}
-            hue={topicHue('events')}
-            title={follows.home ? `Coming up near ${follows.home.label}` : 'Coming up'}
-            action={<SeeAll onClick={() => set({ view: 'events' })} label="All events" />}
-          >
-            {homePicker}
-            <EventPreview
-              split={eventSplit}
-              hasHome={!!follows.home}
-              emptyAction={topic || scope === 'following' ? { label: 'See every event', to: '/community?view=events' } : undefined}
-              feature={(e, km) => <FeaturedEvent key={e.id} event={e} hostName={hostName(e)} today={today} km={follows.home ? km : undefined} />}
-              card={(e, i, km) => eventCard(e, i, km, 'w-[85%] shrink-0 snap-start sm:w-[340px]')}
-            />
-          </Section>
-
-          <Section
-            icon={MessagesSquare}
-            hue={topicHue('careers')}
-            title="What actuaries are saying"
-            subtitle={feed.status === 'ready' ? 'The most discussed of r/actuary’s latest posts.' : undefined}
-            live={feed.status === 'ready'}
-            action={<SeeAll onClick={() => set({ view: 'discussions' })} label="All discussions" />}
-          >
-            <PostList posts={sortPosts(posts, 'discussed').slice(0, 5)} status={feed.status} now={now} scoped={!!scopeTopics || !!query} />
-          </Section>
-
-          <Section icon={Users} hue={150} title="Places to gather" action={<SeeAll onClick={() => set({ view: 'places' })} label="All places" />}>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {overviewPlaces.map((p, i) => placeCard(p, i, placeSplit.near.find(n => n.item === p)?.km))}
-            </div>
-            {places.length === 0 && (
-              <Empty action={topic ? { label: 'Browse every place', to: '/community?view=places' } : undefined}>
-                {topic ? `No community here is only about ${topic.label}.` : 'No places match.'}
-              </Empty>
-            )}
-          </Section>
+          ))}
         </div>
-      )}
 
-      {view === 'discussions' && (
-        <Section
-          icon={MessagesSquare}
-          hue={topicHue('careers')}
-          title="What actuaries are saying"
-          subtitle={feedSourceLine(feed.asOf, now)}
-          live={feed.status === 'ready'}
-          action={
-            <SegmentedControl
-              label="Sort"
-              size="sm"
-              pill
-              value={sort}
-              onChange={v => set({ sort: v === 'new' ? null : v })}
-              options={[
-                { value: 'new', label: <span className="text-xs">Newest</span>, ariaLabel: 'Newest' },
-                { value: 'discussed', label: <span className="whitespace-nowrap text-xs">Most discussed</span>, ariaLabel: 'Most discussed' },
-              ]}
-            />
-          }
-        >
-          <PostList posts={sortPosts(posts, sort)} status={feed.status} now={now} scoped={!!scopeTopics || !!query} />
-        </Section>
-      )}
-
-      {view === 'events' && (
-        <div className="space-y-8">
-          {homePicker}
-          {follows.home && (
-            <EventMonths title={`Near ${follows.home.label}`} icon={MapPinned} items={eventSplit.near} card={eventCard} empty="Nothing in person within this distance. Widen it, or look online below." />
+        <div role="tabpanel" className="flex flex-col gap-6">
+          {tab === 'events' && (
+            <>
+              {askCity}
+              {home && (
+                <Group title={nearHeading} count={events.near.length}>
+                  {events.near.length ? <ListPanel>{events.near.map(eventRow)}</ListPanel> : <Empty>Nothing in person within this distance. Change it from the city button.</Empty>}
+                </Group>
+              )}
+              <Group title="Online" count={events.online.length}>
+                {events.online.length ? <ListPanel>{events.online.map(eventRow)}</ListPanel> : <Empty>No online events coming up.</Empty>}
+              </Group>
+              {events.farther.length > 0 && (
+                <Fold title={home ? 'Farther away' : 'In person'} count={events.farther.length}>
+                  <ListPanel>{events.farther.map(eventRow)}</ListPanel>
+                </Fold>
+              )}
+            </>
           )}
-          <EventMonths title="Online" icon={Compass} items={eventSplit.online.map(item => ({ item }))} card={eventCard} empty="No online events coming up." />
-          <EventMonths
-            title={follows.home ? 'Farther away' : 'In person'}
-            icon={CalendarDays}
-            items={eventSplit.farther}
-            card={eventCard}
-            empty={follows.home ? 'Nothing farther away.' : 'No in-person events coming up.'}
-          />
-          <p className="text-xs text-muted-foreground">
-            Every event is transcribed from its organiser’s own page, which the card opens. Check the dates there before you go.
-          </p>
-        </div>
-      )}
 
-      {view === 'places' && (
-        <div className="space-y-10">
-          {follows.places.length > 0 && (
-            <Section icon={Sparkles} hue={48} title="Following">
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                {places.filter(p => follows.places.includes(p.id)).map((p, i) => placeCard(p, i))}
+          {tab === 'groups' && (
+            <>
+              {askCity}
+              {home && (
+                <Group title={nearHeading} count={groups.near.length}>
+                  {groups.near.length ? <ListPanel>{groups.near.map(groupRow)}</ListPanel> : <Empty>No group within this distance. Change it from the city button.</Empty>}
+                </Group>
+              )}
+              <Group title="Online" count={groups.online.length}>
+                <ListPanel>{groups.online.map(groupRow)}</ListPanel>
+              </Group>
+              {groups.elsewhere.length > 0 && (
+                <Fold title={home ? 'Everywhere else' : 'In person'} count={groups.elsewhere.length}>
+                  <ListPanel>{groups.elsewhere.map(groupRow)}</ListPanel>
+                </Fold>
+              )}
+            </>
+          )}
+
+          {tab === 'posts' && (
+            <>
+              <div role="radiogroup" aria-label="Topic" className="-mx-5 -mb-2 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-no-swipe>
+                {postFilterOptions(mine).map(o => {
+                  const on = o.value === filter
+                  return (
+                    <button
+                      key={o.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => chooseFilter(o.value)}
+                      className={cn(
+                        'h-9 shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                        on ? 'border-foreground bg-foreground text-ground' : 'border-border',
+                      )}
+                    >
+                      {o.label}
+                    </button>
+                  )
+                })}
               </div>
-            </Section>
-          )}
-          <Section icon={Compass} hue={204} title="Online" subtitle="Forums, chats and the societies’ own communities.">
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">{placeSplit.online.map((p, i) => placeCard(p, i))}</div>
-            {placeSplit.online.length === 0 && <Empty>No online places match.</Empty>}
-          </Section>
-          <Section icon={MapPinned} hue={150} title={follows.home ? `Near ${follows.home.label}` : 'In real life'} subtitle="Local actuaries’ clubs and student associations.">
-            {homePicker}
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {(follows.home ? placeSplit.near : placeSplit.farther).map((n, i) => placeCard(n.item, i, n.km))}
-            </div>
-            {(follows.home ? placeSplit.near : placeSplit.farther).length === 0 && <Empty>Nothing within this distance. Widen it to see more.</Empty>}
-          </Section>
-          <Section
-            icon={Users}
-            hue={topicHue('pc')}
-            title={serving.length ? `Serving ${follows.home?.label}` : 'Regional affiliates'}
-            subtitle={
-              serving.length
-                ? 'The CAS regional affiliates whose territory includes your province or state.'
-                : 'CAS regional affiliates serve a territory rather than a city. Each lists the states or provinces it covers.'
-            }
-          >
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {(serving.length ? serving : placeSplit.elsewhere).map((p, i) => placeCard(p, i))}
-            </div>
-            {serving.length > 0 && placeSplit.elsewhere.length > serving.length && (
-              <details className="group">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-semibold topic-ink">
-                  <ChevronRight className="h-4 w-4 transition-transform group-open:rotate-90" aria-hidden />
-                  Every other affiliate
-                </summary>
-                <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
-                  {placeSplit.elsewhere.filter(p => !serving.includes(p)).map((p, i) => placeCard(p, i))}
+              <section className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="text-[17px] font-bold">{FEED_SOURCES.reddit.name}</h2>
+                  {feed.status === 'ready' && (
+                    <button
+                      type="button"
+                      onClick={() => set({ sort: sort === 'new' ? 'discussed' : null })}
+                      className="-mr-2 inline-flex h-10 items-center gap-1.5 rounded-full px-2 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      aria-label={`Sorted by ${sort === 'new' ? 'newest' : 'most discussed'}. Change`}
+                    >
+                      <ArrowDownUp className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+                      {sort === 'new' ? 'Newest' : 'Most discussed'}
+                    </button>
+                  )}
                 </div>
-              </details>
-            )}
-          </Section>
-          {follows.home && placeSplit.farther.length > 0 && (
-            <Section icon={MapPinned} hue={220} title="Farther away">
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">{placeSplit.farther.map((n, i) => placeCard(n.item, i, n.km))}</div>
-            </Section>
+                {feed.status === 'loading' ? (
+                  <LoadingMark className="flex justify-center py-12" />
+                ) : feed.status === 'unavailable' ? (
+                  <Empty>The feed couldn’t be read just now. The posts are on {FEED_SOURCES.reddit.name} itself.</Empty>
+                ) : posts.length ? (
+                  <ListPanel>
+                    {posts.map(p => (
+                      <PostRow key={p.id} post={p} now={now} onOpen={() => setOpen({ kind: 'post', id: p.id })} />
+                    ))}
+                  </ListPanel>
+                ) : (
+                  <Empty>
+                    No recent post mentions {filter === 'mine' ? 'your exams' : topicById(filter)?.label ?? 'this'}.{' '}
+                    <button type="button" onClick={() => chooseFilter('all')} className="font-bold underline underline-offset-2">
+                      Show every post
+                    </button>
+                  </Empty>
+                )}
+              </section>
+              <a
+                href={FEED_SOURCES.reddit.home}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')}
+              >
+                More on {FEED_SOURCES.reddit.name}
+                <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+              </a>
+            </>
           )}
         </div>
+      </div>
+
+      {open?.kind === 'city' && (
+        <CitySheet cities={CITIES} home={home} radiusKm={radiusKm} onHome={store.setHome} onRadius={store.setRadius} onClose={() => setOpen(null)} />
       )}
-    </div>
+      {open?.kind === 'event' && EVENT_BY_ID.get(open.id) && (() => {
+        const event = EVENT_BY_ID.get(open.id)!
+        const host = hostOf(event, COMMUNITY_PLACES)
+        const km = [...events.near, ...events.farther].find(n => n.item.id === event.id)?.km ?? null
+        return (
+          <EventPopup
+            key={event.id}
+            event={event}
+            host={host}
+            home={home}
+            km={km}
+            onOpenHost={() => host && setOpen({ kind: 'group', id: host.id })}
+            onClose={() => setOpen(null)}
+          />
+        )
+      })()}
+      {open?.kind === 'group' && PLACE_BY_ID.get(open.id) && (() => {
+        const place = PLACE_BY_ID.get(open.id)!
+        const next = nextMeeting(place, COMMUNITY_EVENTS, today)
+        return (
+          <GroupPopup
+            key={place.id}
+            place={place}
+            next={next}
+            onOpenNext={() => next && setOpen({ kind: 'event', id: next.id })}
+            onClose={() => setOpen(null)}
+          />
+        )
+      })()}
+      {open?.kind === 'post' && (() => {
+        const post = feed.posts.find(p => p.id === open.id)
+        return post ? <PostPopup post={post} now={now} onClose={() => setOpen(null)} /> : null
+      })()}
+    </YouScreen>
   )
 }
 
-/**
- * The tab's front page: a field of the topics' colours drifting slowly behind
- * the title, three live facts — posts today, meetings ahead, places to join —
- * and the places themselves stacked like faces in a crowd.
- */
-function Hero({ stats, feedLive }: { stats: { today: number; events: number; places: number }; feedLive: boolean }) {
-  const faces = COMMUNITY_PLACES.filter(p => p.online || p.kind === 'local-club').slice(0, 6)
-  const blob = (topic: TopicId, l = 55) => ({ background: `hsl(${topicHue(topic)} 85% ${l}%)` })
+/** The city, as the top row's one control. */
+function CityButton({ home, onClick }: { home: Home | null; onClick: () => void }) {
+  // The city alone: the province is in the popup, and the row has little room.
+  const city = home ? home.label.split(',')[0] : 'Your city'
   return (
-    <header className="relative isolate overflow-hidden rounded-3xl border bg-card p-5 shadow-[var(--shadow-card)] sm:p-8">
-      <div aria-hidden className="community-drift pointer-events-none absolute inset-0 -z-10">
-        <span className="absolute -left-16 -top-24 h-72 w-72 rounded-full opacity-30 blur-3xl" style={blob('exams')} />
-        <span className="absolute -right-10 -top-16 h-64 w-64 rounded-full opacity-25 blur-3xl" style={blob('life-health', 58)} />
-        <span className="absolute -bottom-28 left-1/3 h-72 w-72 rounded-full opacity-25 blur-3xl" style={blob('careers', 50)} />
-        <span className="absolute -bottom-20 -right-10 h-56 w-56 rounded-full opacity-20 blur-3xl" style={blob('reforms')} />
-      </div>
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-2">
-          <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Preview</span>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Community</h1>
-          <p className="max-w-md text-[15px] text-muted-foreground">
-            r/actuary’s latest posts, upcoming meetings, and the forums and clubs you can join.
-          </p>
-        </div>
-        <div className="flex items-center" aria-hidden>
-          {faces.map((p, i) => (
-            <PlaceMark key={p.id} place={p} size="sm" className={cn('ring-2 ring-card', i > 0 && '-ml-2.5')} />
-          ))}
-          <span className="-ml-2.5 flex h-8 min-w-8 items-center justify-center rounded-full bg-muted px-2 text-[11px] font-bold ring-2 ring-card">
-            +{Math.max(0, stats.places - faces.length)}
-          </span>
-        </div>
-      </div>
-      <div className="mt-5 flex flex-wrap gap-2 text-sm">
-        <Stat>
-          <span className={cn('h-2 w-2 rounded-full', feedLive ? 'community-live bg-emerald-500' : 'bg-muted-foreground/40')} aria-hidden />
-          {feedLive ? (
-            <span>
-              <b className="tabular-nums">{stats.today}</b> new on r/actuary today
-            </span>
-          ) : (
-            'Live from r/actuary'
-          )}
-        </Stat>
-        <Stat>
-          <CalendarDays className="h-4 w-4 text-muted-foreground" aria-hidden />
-          <span>
-            <b className="tabular-nums">{stats.events}</b> meetings ahead
-          </span>
-        </Stat>
-        <Stat>
-          <Users className="h-4 w-4 text-muted-foreground" aria-hidden />
-          <span>
-            <b className="tabular-nums">{stats.places}</b> places to join
-          </span>
-        </Stat>
-      </div>
-    </header>
+    <button
+      type="button"
+      onClick={onClick}
+      data-testid="community-city-button"
+      aria-label={home ? `Your city: ${home.label}. Change` : 'Choose your city'}
+      className="inline-flex h-10 max-w-[11rem] items-center gap-1 rounded-full border-[1.5px] border-foreground pl-2.5 pr-2 text-[15px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      <span className="truncate">{city}</span>
+      <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+    </button>
   )
 }
 
-function Stat({ children }: { children: ReactNode }) {
-  return <span className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5 backdrop-blur-sm">{children}</span>
-}
-
-/** A topic's page: washed in the topic's colour, with its numbers and its follow button. */
-function TopicHero({
-  topicId,
-  back,
-  following,
-  onToggle,
-  counts,
-  followedIds,
-}: {
-  topicId: TopicId
-  back: ReactNode
-  following: boolean
-  onToggle: () => void
-  counts: { posts: number; events: number; places: number; loading: boolean }
-  followedIds: readonly TopicId[]
-}) {
-  const topic = topicById(topicId)!
-  const Icon = topicIcon(topicId)
-  const family = topic.parent ?? topic.id
-  const children = childTopics(family)
+/** Asked once, where a tab measures distance and no city has been chosen. */
+function AskCity({ onChoose }: { onChoose: () => void }) {
   return (
-    <header className="space-y-4" style={topicAccentStyle(topicId)}>
-      {back}
-      <div className="relative isolate overflow-hidden rounded-3xl border border-[var(--topic-muted)] bg-card p-5 shadow-[var(--shadow-card)] sm:p-7">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-[var(--topic-soft)] via-transparent to-transparent" />
-        <div aria-hidden className="community-drift pointer-events-none absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-[var(--topic-accent)] opacity-25 blur-3xl" />
-        <div className="flex items-start gap-4">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--topic-vivid)] text-white shadow-md" aria-hidden>
-            <Icon className="h-7 w-7" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{topic.label}</h1>
-            <p className="mt-0.5 text-sm text-muted-foreground">{topic.blurb}</p>
-          </div>
-          <span className="hidden sm:block">
-            <FollowButton tone="topic" following={following} onToggle={onToggle} label={topic.label} />
-          </span>
-        </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-          <Stat>
-            <MessagesSquare className="h-4 w-4 topic-ink" aria-hidden />
-            <span>
-              <b className="tabular-nums">{counts.loading ? '…' : counts.posts}</b> recent posts
-            </span>
-          </Stat>
-          <Stat>
-            <CalendarDays className="h-4 w-4 topic-ink" aria-hidden />
-            <span>
-              <b className="tabular-nums">{counts.events}</b> events
-            </span>
-          </Stat>
-          <Stat>
-            <Users className="h-4 w-4 topic-ink" aria-hidden />
-            <span>
-              <b className="tabular-nums">{counts.places}</b> places
-            </span>
-          </Stat>
-          <span className="ml-auto sm:hidden">
-            <FollowButton tone="topic" following={following} onToggle={onToggle} label={topic.label} />
-          </span>
-        </div>
-      </div>
-      {children.length > 0 && (
-        <nav aria-label={`Inside ${topicById(family)?.label}`} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-          <TopicLink id={family} followed={followedIds.includes(family)} active={family === topicId} />
-          {children.map(c => (
-            <TopicLink key={c.id} id={c.id} followed={followedIds.includes(c.id)} active={c.id === topicId} />
-          ))}
-        </nav>
-      )}
-    </header>
+    <section className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5')} data-testid="community-ask-city">
+      <h2 className="text-xl font-bold">Where are you?</h2>
+      <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city.</p>
+      <button type="button" onClick={onChoose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
+        Choose a city
+      </button>
+    </section>
   )
 }
 
-function BackLink({ to, onClick, label }: { to: string; onClick: (e: MouseEvent) => void; label: string }) {
+function Group({ title, count, children }: { title: string; count: number; children: ReactNode }) {
   return (
-    <Link to={to} onClick={onClick} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground">
-      <ArrowLeft className="h-4 w-4" aria-hidden />
-      {label}
-    </Link>
-  )
-}
-
-function Section({
-  title,
-  subtitle,
-  action,
-  icon: Icon,
-  hue,
-  live,
-  children,
-}: {
-  title: string
-  subtitle?: string
-  action?: ReactNode
-  icon?: LucideIcon
-  hue?: number
-  live?: boolean
-  children: ReactNode
-}) {
-  return (
-    <section className="space-y-3" style={hue !== undefined ? hueStyle(hue) : undefined}>
-      <div className="space-y-1">
-        <div className="flex items-center gap-3">
-          {Icon && (
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--topic-soft)] topic-ink" aria-hidden>
-              <Icon className="h-[18px] w-[18px]" />
-            </span>
-          )}
-          <h2 className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-lg font-semibold leading-tight tracking-tight">
-            {title}
-            {live && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                <span className="community-live h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
-                Live
-              </span>
-            )}
-          </h2>
-          {action}
-        </div>
-        {subtitle && <p className={cn('text-sm text-muted-foreground', Icon && 'sm:pl-12')}>{subtitle}</p>}
-      </div>
+    <section className="flex flex-col gap-2" aria-label={title}>
+      <h2 className="flex items-baseline justify-between gap-3 text-[17px] font-bold">
+        {title}
+        <span className="text-[15px] font-semibold tabular-nums">{count}</span>
+      </h2>
       {children}
     </section>
   )
 }
 
-function SeeAll({ onClick, label }: { onClick: () => void; label: string }) {
+/** What is out of reach, folded under one row with its count. */
+function Fold({ title, count, children }: { title: string; count: number; children: ReactNode }) {
+  const [unfolded, setUnfolded] = useState(false)
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="group inline-flex shrink-0 items-center gap-0.5 rounded-full px-2 py-1 text-sm font-semibold topic-ink transition-colors hover:bg-[var(--topic-soft)]"
-    >
-      {label}
-      <ChevronRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden />
-    </button>
+    <section className="flex flex-col gap-2" aria-label={title}>
+      <button
+        type="button"
+        aria-expanded={unfolded}
+        onClick={() => setUnfolded(u => !u)}
+        className="flex h-[52px] w-full items-center justify-between rounded-[18px] border border-border px-4 text-base font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {title}
+        <span className="flex items-center gap-1.5 text-[15px] font-semibold tabular-nums">
+          {count}
+          <ChevronRight className={cn('h-4 w-4 transition-transform', unfolded && 'rotate-90')} strokeWidth={2.5} aria-hidden />
+        </span>
+      </button>
+      {unfolded && children}
+    </section>
   )
 }
 
-function Empty({ children, action }: { children: ReactNode; action?: { label: string; to: string } }) {
-  return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed bg-[var(--topic-soft,transparent)] p-6 text-center text-sm text-muted-foreground">
-      <p>{children}</p>
-      {action && (
-        <Link to={action.to} className="inline-flex items-center gap-1 rounded-full bg-card px-3 py-1.5 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-accent">
-          {action.label}
-          <ChevronRight className="h-4 w-4" aria-hidden />
-        </Link>
-      )}
-    </div>
-  )
-}
-
-function feedSourceLine(asOf: Date | null, now: Date): string {
-  const read = asOf ? ` · read ${agoLabel(asOf, now) === 'now' ? 'just now' : `${agoLabel(asOf, now)} ago`}` : ''
-  return `The newest posts on ${FEED_SOURCES.reddit.name}, as posted${read}.`
-}
-
-function PostList({ posts, status, now, scoped }: { posts: CommunityPost[]; status: 'loading' | 'ready' | 'unavailable'; now: Date; scoped: boolean }) {
-  if (status === 'loading') {
-    return (
-      <div className="overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]" aria-busy="true">
-        {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className="flex gap-3 px-4 py-4">
-            <div className="h-9 w-9 animate-pulse rounded-full bg-muted" />
-            <div className="flex-1 space-y-2">
-              <div className="h-3 w-24 animate-pulse rounded bg-muted" />
-              <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
-              <div className="h-3 w-1/2 animate-pulse rounded bg-muted" />
-            </div>
-          </div>
-        ))}
-      </div>
-    )
-  }
-  if (status === 'unavailable') {
-    return (
-      <Empty>
-        The discussion feed couldn’t be read just now.{' '}
-        <a href={FEED_SOURCES.reddit.home} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-          Open {FEED_SOURCES.reddit.name}
-        </a>
-      </Empty>
-    )
-  }
-  if (posts.length === 0) return <Empty>{scoped ? 'No recent posts on this.' : 'No recent posts.'}</Empty>
-  return (
-    <div className="overflow-hidden rounded-2xl bg-card text-card-foreground shadow-[var(--shadow-card)]">
-      {posts.map((p, i) => (
-        <PostRow key={p.id} post={p} now={now} index={i} />
-      ))}
-    </div>
-  )
-}
-
-/**
- * The overview's events: the next one as a poster, the few after it on a rail
- * to swipe along. With a home, what is near comes first, then what can be
- * joined online; without one, simply what is next, wherever it is.
- */
-function EventPreview({
-  split,
-  hasHome,
-  emptyAction,
-  feature,
-  card,
-}: {
-  split: ReturnType<typeof splitByDistance<CommunityEvent>>
-  hasHome: boolean
-  emptyAction?: { label: string; to: string }
-  feature: (e: CommunityEvent, km?: number) => ReactNode
-  card: (e: CommunityEvent, i: number, km?: number) => ReactNode
-}) {
-  const picked: { item: CommunityEvent; km?: number }[] = (
-    hasHome
-      ? [...split.near, ...split.online.map(item => ({ item }))].slice(0, 7)
-      : [...split.online.map(item => ({ item })), ...split.farther].sort((a, b) => a.item.start.localeCompare(b.item.start)).slice(0, 7)
-  ).sort((a, b) => a.item.start.localeCompare(b.item.start))
-  if (picked.length === 0) return <Empty action={emptyAction}>Nothing on the calendar here{hasHome ? ' within reach' : ''} yet.</Empty>
-  const [first, ...rest] = picked
-  return (
-    <div className="space-y-3">
-      {feature(first.item, first.km)}
-      {rest.length > 0 && (
-        <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-1 sm:scroll-px-0 [scrollbar-width:none] sm:mx-0 sm:px-0">
-          {rest.map((p, i) => card(p.item, i + 1, p.km))}
-        </div>
-      )}
-    </div>
-  )
-}
-
-function EventMonths({
-  title,
-  icon,
-  items,
-  card,
-  empty,
-}: {
-  title: string
-  icon: LucideIcon
-  items: { item: CommunityEvent; km?: number }[]
-  card: (e: CommunityEvent, i: number, km?: number) => ReactNode
-  empty: string
-}) {
-  const km = new Map(items.map(i => [i.item.id, i.km]))
-  const months = eventsByMonth([...items.map(i => i.item)].sort((a, b) => a.start.localeCompare(b.start)))
-  return (
-    <Section title={title} icon={icon} hue={topicHue('events')}>
-      {months.length === 0 ? (
-        <Empty>{empty}</Empty>
-      ) : (
-        <div className="space-y-6">
-          {months.map(m => (
-            <div key={m.key} className="space-y-2.5">
-              <h3 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                {m.label}
-                <span className="h-px flex-1 bg-border" aria-hidden />
-                <span className="tabular-nums normal-case tracking-normal">{m.events.length}</span>
-              </h3>
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">{m.events.map((e, i) => card(e, i, km.get(e.id)))}</div>
-            </div>
-          ))}
-        </div>
-      )}
-    </Section>
-  )
+function Empty({ children }: { children: ReactNode }) {
+  return <p className="text-[15px] leading-normal">{children}</p>
 }

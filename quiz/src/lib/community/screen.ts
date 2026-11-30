@@ -1,0 +1,192 @@
+// The Community screen as data (docs/community.md, "The screen"): its three
+// tabs, the one filter Posts carries, and what each tab lists under which
+// heading. Pure and tested; `pages/Community.tsx` draws it.
+//
+// Three tabs, one question each: Events (what is coming up), Groups (where to
+// join) and Posts (what people are saying). Only Posts has a filter: its
+// hundred posts are many, while the catalogue's events and groups fit on a
+// screen or two once they are sorted by distance from the reader's city.
+
+import { postsForYou, postsInTopic, type CommunityPost } from './feed'
+import {
+  distanceKm,
+  eventWhere,
+  servingHome,
+  splitByDistance,
+  upcomingEvents,
+  type CommunityEvent,
+  type CommunityPlace,
+  type Home,
+} from './places'
+import { ROOT_TOPICS, isTopicId, type TopicId } from './topics'
+
+export type CommunityTab = 'events' | 'groups' | 'posts'
+
+export const COMMUNITY_TABS: readonly { value: CommunityTab; label: string }[] = [
+  { value: 'events', label: 'Events' },
+  { value: 'groups', label: 'Groups' },
+  { value: 'posts', label: 'Posts' },
+]
+
+function isTab(raw: unknown): raw is CommunityTab {
+  return COMMUNITY_TABS.some(t => t.value === raw)
+}
+
+/** The tab an address asks for, else the one last used, else Events. */
+export function resolveTab(raw: string | null, last: unknown): CommunityTab {
+  if (isTab(raw)) return raw
+  if (isTab(last)) return last
+  return 'events'
+}
+
+/**
+ * The exams the topics name, by exam_progress key. Exam 6's variants share
+ * `CAS-6`, and so does the topic. A requirement with no topic (a DISC, a VEE)
+ * maps to none.
+ */
+const EXAM_TOPIC: Readonly<Record<string, TopicId>> = {
+  P: 'exam-p',
+  FM: 'exam-fm',
+  FAM: 'exam-fam',
+  SRM: 'exam-srm',
+  PA: 'exam-pa',
+  ALTAM: 'exam-altam',
+  ASTAM: 'exam-astam',
+  'MAS-I': 'exam-mas-i',
+  'MAS-II': 'exam-mas-ii',
+  'CAS-5': 'exam-5',
+  'CAS-6': 'exam-6',
+  'CAS-7': 'exam-7',
+  'CAS-8': 'exam-8',
+  'CAS-9': 'exam-9',
+}
+
+/** The reader's exams as topics, each once, in the order given. */
+export function examTopics(progressKeys: readonly string[]): TopicId[] {
+  const out: TopicId[] = []
+  for (const key of progressKeys) {
+    const topic = EXAM_TOPIC[key]
+    if (topic && !out.includes(topic)) out.push(topic)
+  }
+  return out
+}
+
+/** Posts' filter: the reader's exams, every post, or one topic. */
+export type PostFilter = 'mine' | 'all' | TopicId
+
+/**
+ * The filter an address asks for, else the one last used. *Your exams* comes
+ * first whenever the reader has an exam a topic names, and is never offered
+ * to one who hasn't: their first filter is All.
+ */
+export function resolvePostFilter(raw: string | null, last: unknown, mine: readonly TopicId[]): PostFilter {
+  const read = (v: unknown): PostFilter | null => {
+    if (v === 'all') return 'all'
+    if (v === 'mine') return mine.length ? 'mine' : null
+    return isTopicId(v) ? v : null
+  }
+  return read(raw) ?? read(last) ?? (mine.length ? 'mine' : 'all')
+}
+
+/** The filter row: Your exams (when there are any), All, then the top-level topics. */
+export function postFilterOptions(mine: readonly TopicId[]): { value: PostFilter; label: string }[] {
+  return [
+    ...(mine.length ? [{ value: 'mine' as const, label: 'Your exams' }] : []),
+    { value: 'all', label: 'All' },
+    ...ROOT_TOPICS.map(t => ({ value: t.id, label: t.label })),
+  ]
+}
+
+export function filterPosts(posts: readonly CommunityPost[], filter: PostFilter, mine: readonly TopicId[]): CommunityPost[] {
+  if (filter === 'all') return [...posts]
+  if (filter === 'mine') return postsForYou(posts, mine)
+  return postsInTopic(posts, filter)
+}
+
+/** A row and how far it is from the reader's city, when it has a city and the reader one. */
+export interface Placed<T> {
+  item: T
+  km: number | null
+}
+
+/** Events, by where the reader can get to them. */
+export interface EventLists {
+  /** In person within reach, nearest first. Empty with no city. */
+  near: Placed<CommunityEvent>[]
+  /** Online, or in person out of reach but joinable online. Soonest first. */
+  online: Placed<CommunityEvent>[]
+  /** Everything else in person. Soonest first. */
+  farther: Placed<CommunityEvent>[]
+}
+
+export function eventLists(events: readonly CommunityEvent[], today: string, home: Home | null, radiusKm: number | null): EventLists {
+  const upcoming = upcomingEvents(events, today)
+  const split = splitByDistance(upcoming, eventWhere, home, radiusKm)
+  const soonest = (a: Placed<CommunityEvent>, b: Placed<CommunityEvent>) => a.item.start.localeCompare(b.item.start)
+  // With no city nothing is in reach in person, so a meeting that can be
+  // joined online is listed with the online ones.
+  const reachable = (e: CommunityEvent) => !home && e.hybrid
+  return {
+    near: split.near.map(n => ({ item: n.item, km: n.km })),
+    online: [
+      ...split.online.map(item => ({ item, km: null })),
+      ...split.farther.filter(n => reachable(n.item)).map(n => ({ item: n.item, km: null })),
+    ].sort(soonest),
+    farther: [
+      ...split.farther.filter(n => !reachable(n.item)).map(n => ({ item: n.item, km: home ? n.km : null })),
+      ...split.elsewhere.map(item => ({ item, km: null })),
+    ].sort(soonest),
+  }
+}
+
+/** Groups, by where the reader can get to them. */
+export interface GroupLists {
+  /**
+   * In person within reach, nearest first, then the CAS regional affiliates
+   * whose territory takes in the reader's province or state.
+   */
+  near: Placed<CommunityPlace>[]
+  /** Online. */
+  online: Placed<CommunityPlace>[]
+  /** Everything else. */
+  elsewhere: Placed<CommunityPlace>[]
+}
+
+export function groupLists(places: readonly CommunityPlace[], home: Home | null, radiusKm: number | null): GroupLists {
+  const serving = new Set(servingHome(places, home).map(p => p.id))
+  const near: Placed<CommunityPlace>[] = []
+  const online: Placed<CommunityPlace>[] = []
+  const elsewhere: Placed<CommunityPlace>[] = []
+  for (const p of places) {
+    const km = home && p.location ? distanceKm(home, p.location) : null
+    if (km !== null && (radiusKm === null || km <= radiusKm)) near.push({ item: p, km })
+    else if (serving.has(p.id)) near.push({ item: p, km: null })
+    else if (p.online) online.push({ item: p, km: null })
+    else elsewhere.push({ item: p, km })
+  }
+  // Measured ones nearest first; a territory (no distance) after them, in catalogue order.
+  near.sort((a, b) => (a.km ?? Infinity) - (b.km ?? Infinity))
+  return { near, online, elsewhere }
+}
+
+/** The group an event is hosted by, when the host is in the catalogue. */
+export function hostOf(event: CommunityEvent, places: readonly CommunityPlace[]): CommunityPlace | null {
+  return places.find(p => p.id === event.host) ?? null
+}
+
+/** The host's name: the group's own, or the organiser as the event names it. */
+export function hostName(event: CommunityEvent, places: readonly CommunityPlace[]): string {
+  return hostOf(event, places)?.name ?? event.host
+}
+
+/** A group's next meeting in the catalogue, if it has one coming up. */
+export function nextMeeting(place: CommunityPlace, events: readonly CommunityEvent[], today: string): CommunityEvent | null {
+  return upcomingEvents(events, today).find(e => e.host === place.id) ?? null
+}
+
+/** "540 km"; nothing under 10 km, which is the reader's own city. */
+export function kmLabel(km: number | null): string | null {
+  if (km === null || km < 10) return null
+  const rounded = km < 100 ? Math.round(km) : Math.round(km / 10) * 10
+  return `${rounded.toLocaleString('en-US')} km`
+}

@@ -309,10 +309,10 @@ export function eventDateLabel(start: string, end: string | null): string {
   return `${MONTHS[a.m - 1]} ${a.d}–${b.d}, ${a.y}`
 }
 
-/** The calendar tile's two lines: "NOV" over "8". */
+/** The date tile's two lines: "Nov" over "8". */
 export function eventTile(start: string): { month: string; day: string } {
   const { m, d } = parts(start)
-  return { month: MONTHS[m - 1].toUpperCase(), day: String(d) }
+  return { month: MONTHS[m - 1], day: String(d) }
 }
 
 /** Whole days from `today` to an event's start (0 on the day, negative once begun). */

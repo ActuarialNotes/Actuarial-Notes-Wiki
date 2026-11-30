@@ -1,0 +1,145 @@
+// The Community screen's rows (docs/community.md, "The screen"): an event, a
+// group and a post, each one row of an outlined list (`ListPanel`). A row
+// opens its popup (`CommunityPopups.tsx`); nothing leaves the app on the
+// first tap. Drawn in the redesign's base: no colour, one text colour, a
+// 48px outlined tile leading an event (its date) or a group (its kind).
+
+import type { ReactNode } from 'react'
+import { ChevronRight, Coffee, GraduationCap, Landmark, MapPinned, MessageCircle, MessagesSquare, Users, type LucideIcon } from 'lucide-react'
+import { agoLabel, type CommunityPost } from '@/lib/community/feed'
+import { eventTile, isHappening, type CommunityEvent, type CommunityPlace, type PlaceKind } from '@/lib/community/places'
+import { kmLabel } from '@/lib/community/screen'
+import { cn } from '@/lib/utils'
+
+function Row({
+  leading,
+  title,
+  detail,
+  meta,
+  onClick,
+  testId,
+}: {
+  leading?: ReactNode
+  title: string
+  detail?: string | null
+  meta: ReactNode
+  onClick: () => void
+  testId: string
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      data-testid={testId}
+      className={cn(
+        'group relative flex w-full items-center gap-3 py-3 pl-4 pr-3 text-left transition-colors duration-150',
+        'hover:bg-foreground/5 active:bg-foreground/10',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+        "before:pointer-events-none before:absolute before:right-0 before:top-0 before:h-px before:bg-border before:content-['']",
+        leading ? 'before:left-[76px]' : 'before:left-4',
+      )}
+    >
+      {leading}
+      <span className="min-w-0 flex-1">
+        <span className="line-clamp-2 text-base font-semibold leading-snug">{title}</span>
+        {detail && <span className="mt-0.5 line-clamp-2 text-[15px] leading-snug">{detail}</span>}
+        <span className="mt-0.5 block text-sm font-medium tabular-nums">{meta}</span>
+      </span>
+      <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+    </button>
+  )
+}
+
+/** The 48px outlined tile a row leads with. */
+function Tile({ children }: { children: ReactNode }) {
+  return (
+    <span aria-hidden className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-[14px] border-[1.5px] border-border leading-none">
+      {children}
+    </span>
+  )
+}
+
+/** "Toronto · 540 km", "Online", "Chicago · or online". */
+function eventPlaceLine(event: CommunityEvent, km: number | null): string {
+  if (event.virtual || !event.location) return 'Online'
+  return [event.location.city, kmLabel(km), event.hybrid ? 'or online' : null].filter(Boolean).join(' · ')
+}
+
+export function EventRow({
+  event,
+  km,
+  host,
+  today,
+  onOpen,
+}: {
+  event: CommunityEvent
+  km: number | null
+  host: string
+  today: string
+  onOpen: () => void
+}) {
+  const tile = eventTile(event.start)
+  return (
+    <Row
+      testId="community-event"
+      onClick={onOpen}
+      leading={
+        <Tile>
+          {isHappening(event, today) ? (
+            <span className="text-[13px] font-bold">Now</span>
+          ) : (
+            <>
+              <span className="text-[13px] font-semibold">{tile.month}</span>
+              <span className="mt-0.5 text-xl font-bold">{tile.day}</span>
+            </>
+          )}
+        </Tile>
+      }
+      title={event.title}
+      meta={`${host} · ${eventPlaceLine(event, km)}`}
+    />
+  )
+}
+
+/** A group's tile: what kind of group it is, as one icon. The name beside it says which. */
+const KIND_ICON: Record<PlaceKind, LucideIcon> = {
+  forum: MessagesSquare,
+  social: Users,
+  society: Landmark,
+  'regional-affiliate': MapPinned,
+  'local-club': Coffee,
+  student: GraduationCap,
+  chat: MessageCircle,
+}
+
+/** "Local club · Toronto", "CAS regional affiliate · Serves Ontario", "Forum". */
+function groupLine(place: CommunityPlace, kind: string, km: number | null): string {
+  if (place.location) return [kind, place.location.city, kmLabel(km)].filter(Boolean).join(' · ')
+  if (place.covers) {
+    const first = place.covers.split(',')[0].trim()
+    return `${kind} · Serves ${first}${place.covers.includes(',') ? ' and more' : ''}`
+  }
+  return kind
+}
+
+export function GroupRow({ place, kind, km, onOpen }: { place: CommunityPlace; kind: string; km: number | null; onOpen: () => void }) {
+  const Icon = KIND_ICON[place.kind]
+  return (
+    <Row
+      testId="community-group"
+      onClick={onOpen}
+      leading={
+        <Tile>
+          <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
+        </Tile>
+      }
+      title={place.name}
+      meta={groupLine(place, kind, km)}
+    />
+  )
+}
+
+export function PostRow({ post, now, onOpen }: { post: CommunityPost; now: Date; onOpen: () => void }) {
+  const meta = [post.author ? `u/${post.author}` : null, agoLabel(post.createdAt, now), `${post.comments} comments`, post.flair].filter(Boolean).join(' · ')
+  return <Row testId="community-post" onClick={onOpen} title={post.title} detail={post.excerpt} meta={meta} />
+}

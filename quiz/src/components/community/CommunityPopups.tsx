@@ -1,0 +1,184 @@
+// What a Community row opens (docs/community.md, "The screen"): an event, a
+// group or a post in the redesign's popup. Each is the same shape: the facts
+// as an outlined list, the page's own words, then one filled button out to
+// where the thing lives. An event's organiser and a group's next meeting are
+// rows of the list that open the other popup.
+//
+// Every fact is the catalogue's or the feed's, as transcribed (the rule in
+// docs/community.md); the line at the foot says where it was read and when.
+
+import { useId, type ReactNode } from 'react'
+import { ChevronRight, ExternalLink } from 'lucide-react'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { buttonVariants } from '@/components/ui/buttonVariants'
+import { agoLabel, FEED_SOURCES, type CommunityPost } from '@/lib/community/feed'
+import {
+  cityLabel,
+  eventDateLabel,
+  PLACE_KIND_LABEL,
+  type CommunityEvent,
+  type CommunityPlace,
+  type Home,
+} from '@/lib/community/places'
+import { kmLabel } from '@/lib/community/screen'
+import { topicById } from '@/lib/community/topics'
+import { cn } from '@/lib/utils'
+
+const OUT_LINK = cn(buttonVariants({ size: 'main' }), 'w-full')
+const FACT = 'flex min-h-[48px] w-full items-center justify-between gap-4 px-4 py-2.5 text-[15px]'
+
+/** The facts: one outlined list, a label and its value on each row. */
+function Facts({ children }: { children: ReactNode }) {
+  return <dl className="flex flex-col divide-y divide-border overflow-hidden rounded-[18px] border border-border">{children}</dl>
+}
+
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className={FACT}>
+      <dt className="shrink-0 font-semibold">{label}</dt>
+      <dd className="text-right">{children}</dd>
+    </div>
+  )
+}
+
+/** A fact that opens something: the other popup. */
+function FactButton({ label, children, onClick, testId }: { label: string; children: ReactNode; onClick: () => void; testId?: string }) {
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={onClick}
+        data-testid={testId}
+        className={cn(FACT, 'text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring')}
+      >
+        <dt className="shrink-0 font-semibold">{label}</dt>
+        <dd className="flex items-center gap-1 text-right">
+          {children}
+          <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+        </dd>
+      </button>
+    </div>
+  )
+}
+
+function OutLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={OUT_LINK}>
+      {children}
+      <ExternalLink className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+    </a>
+  )
+}
+
+const readOn = (day: string) => eventDateLabel(day, null)
+
+export function EventPopup({
+  event,
+  host,
+  home,
+  km,
+  onOpenHost,
+  onClose,
+}: {
+  event: CommunityEvent
+  /** The hosting group, when it is in the catalogue. */
+  host: CommunityPlace | null
+  home: Home | null
+  km: number | null
+  onOpenHost: () => void
+  onClose: () => void
+}) {
+  const titleId = useId()
+  const where = event.virtual || !event.location ? 'Online' : [event.venue, event.location.city].filter(Boolean).join(', ')
+  const distance = home && !event.virtual ? kmLabel(km) : null
+  return (
+    <Popup onClose={onClose} labelledBy={titleId}>
+      <PopupTitle id={titleId}>{event.title}</PopupTitle>
+      <Facts>
+        <Fact label="When">{eventDateLabel(event.start, event.end)}</Fact>
+        <Fact label="Where">
+          {where}
+          {event.hybrid && !event.virtual && <span className="block">or online</span>}
+        </Fact>
+        {distance && <Fact label={`From ${home!.label}`}>{distance}</Fact>}
+        {host ? (
+          <FactButton label="Organiser" onClick={onOpenHost} testId="community-event-host">
+            {host.name}
+          </FactButton>
+        ) : (
+          <Fact label="Organiser">{event.host}</Fact>
+        )}
+      </Facts>
+      <p className="text-base leading-normal">{event.summary}</p>
+      <OutLink href={event.url}>Open the organiser’s page</OutLink>
+      <p className="text-sm">From the organiser’s page, read {readOn(event.checked)}. Check the dates there before you go.</p>
+    </Popup>
+  )
+}
+
+export function GroupPopup({
+  place,
+  next,
+  onOpenNext,
+  onClose,
+}: {
+  place: CommunityPlace
+  /** Its next meeting in the catalogue. */
+  next: CommunityEvent | null
+  onOpenNext: () => void
+  onClose: () => void
+}) {
+  const titleId = useId()
+  return (
+    <Popup onClose={onClose} labelledBy={titleId}>
+      <PopupTitle id={titleId}>{place.name}</PopupTitle>
+      <Facts>
+        <Fact label="Kind">{PLACE_KIND_LABEL[place.kind]}</Fact>
+        {place.location && <Fact label="Meets in">{cityLabel(place.location)}</Fact>}
+        {place.covers && <Fact label="Serves">{place.covers}</Fact>}
+        {next && (
+          <FactButton label="Next meeting" onClick={onOpenNext} testId="community-group-next">
+            {eventDateLabel(next.start, next.end)}
+          </FactButton>
+        )}
+      </Facts>
+      <p className="text-base leading-normal">{place.description}</p>
+      <OutLink href={place.url}>Visit {place.short ?? place.name}</OutLink>
+      {place.eventsUrl && (
+        <a href={place.eventsUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')}>
+          Its events page
+          <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+        </a>
+      )}
+      <p className="text-sm">From its own page, read {readOn(place.checked)}.</p>
+    </Popup>
+  )
+}
+
+export function PostPopup({ post, now, onClose }: { post: CommunityPost; now: Date; onClose: () => void }) {
+  const titleId = useId()
+  const source = FEED_SOURCES[post.source]
+  // The most specific first (an exam says more than Exams), and none the flair already says.
+  const mentions = [...post.topics]
+    .map(t => topicById(t))
+    .filter((t): t is NonNullable<typeof t> => !!t && t.label.toLowerCase() !== post.flair?.toLowerCase())
+    .sort((a, b) => Number(!a.parent) - Number(!b.parent))
+    .map(t => t.label)
+  const byline = [post.author ? `u/${post.author}` : null, agoLabel(post.createdAt, now), post.flair].filter(Boolean).join(' · ')
+  return (
+    <Popup onClose={onClose} labelledBy={titleId}>
+      <div className="flex flex-col gap-1.5">
+        <p className="text-sm font-medium">{byline}</p>
+        <PopupTitle id={titleId}>{post.title}</PopupTitle>
+      </div>
+      {post.excerpt && <p className="whitespace-pre-line text-base leading-normal">{post.excerpt}</p>}
+      <Facts>
+        <Fact label="Score">{post.score}</Fact>
+        <Fact label="Comments">{post.comments}</Fact>
+        {mentions.length > 0 && <Fact label="Mentions">{mentions.join(', ')}</Fact>}
+      </Facts>
+      <OutLink href={post.url}>Read the thread on {source.name}</OutLink>
+      <p className="text-sm">Shown as posted on {source.name}: the start of its own text, cut at a word.</p>
+    </Popup>
+  )
+}

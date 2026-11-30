@@ -4,6 +4,8 @@ import { DistributionSimulator } from '@/components/wiki/DistributionSimulator'
 import { distributionForImage } from '@/lib/distributions'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { themedFigureSrc } from '@/lib/figureTheme'
+import { playSound } from '@/lib/soundEngine'
+import { zoomCue } from '@/lib/soundInteractions'
 
 interface GalleryImage {
   src: string
@@ -69,7 +71,12 @@ export function ImageGalleryModal({ images, initialIndex, placement = 'fullscree
     setCursor('pointer')
   }
 
+  // Stepping through the figures is the loupe's own sound (docs/sound-design.md,
+  // "The loupe"): a print slid aside for the next, back for the one before, and
+  // a knock against the end of the stack for an arrow key with nowhere to go.
   function goTo(i: number) {
+    if (i === index) return
+    playSound(i > index ? 'viewNext' : 'viewPrev')
     setIndex(i)
     resetView()
   }
@@ -87,6 +94,9 @@ export function ImageGalleryModal({ images, initialIndex, placement = 'fullscree
 
   function applyZoom(z: number) {
     const clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z))
+    const cue = zoomCue(zoomRef.current, clamped)
+    if (cue) playSound(cue)
+    zoomRef.current = clamped
     setZoom(clamped)
     if (clamped <= MIN_ZOOM) {
       setPan({ x: 0, y: 0 })
@@ -104,8 +114,11 @@ export function ImageGalleryModal({ images, initialIndex, placement = 'fullscree
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose()
-      else if (e.key === 'ArrowLeft' && canPrev) goToRef.current(index - 1)
-      else if (e.key === 'ArrowRight' && canNext) goToRef.current(index + 1)
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const forward = e.key === 'ArrowRight'
+        if (forward ? canNext : canPrev) goToRef.current(index + (forward ? 1 : -1))
+        else playSound('viewEdge')
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -215,7 +228,7 @@ export function ImageGalleryModal({ images, initialIndex, placement = 'fullscree
       // 57 clears the popup in focus mode (z-index 56) as well. How far up from
       // the bottom it stops is the host's call; see GalleryPlacement.
       className={`fixed inset-x-0 top-0 z-[57] flex flex-col bg-black/95 ${PLACEMENT_INSET[placement]}`}
-      data-overlay-sound="sheet"
+      data-overlay-sound="lens"
       onWheel={e => e.stopPropagation()}
     >
       {/* Top bar — dimmed chrome */}
@@ -226,6 +239,7 @@ export function ImageGalleryModal({ images, initialIndex, placement = 'fullscree
         <button
           type="button"
           onClick={onClose}
+          data-sound="none"
           className="text-white p-1.5 rounded"
           aria-label="Close gallery"
         >
@@ -240,6 +254,7 @@ export function ImageGalleryModal({ images, initialIndex, placement = 'fullscree
             type="button"
             onPointerDown={e => e.stopPropagation()}
             onClick={() => goTo(index - 1)}
+            data-sound="none"
             className="absolute left-2 sm:left-4 text-white/30 hover:text-white/80 p-2.5 rounded-full hover:bg-black/40 transition-colors z-10 shrink-0"
             aria-label="Previous image"
           >
@@ -295,6 +310,7 @@ export function ImageGalleryModal({ images, initialIndex, placement = 'fullscree
             type="button"
             onPointerDown={e => e.stopPropagation()}
             onClick={() => goTo(index + 1)}
+            data-sound="none"
             className="absolute right-2 sm:right-4 text-white/30 hover:text-white/80 p-2.5 rounded-full hover:bg-black/40 transition-colors z-10 shrink-0"
             aria-label="Next image"
           >
@@ -318,6 +334,7 @@ export function ImageGalleryModal({ images, initialIndex, placement = 'fullscree
               key={img.src}
               type="button"
               onClick={() => goTo(i)}
+              data-sound="none"
               className={`shrink-0 h-14 w-14 rounded border-2 overflow-hidden transition-colors ${
                 i === index ? 'border-white' : 'border-white/20 hover:border-white/60'
               }`}

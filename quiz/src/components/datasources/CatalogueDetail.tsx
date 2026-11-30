@@ -20,6 +20,7 @@ import { detailValue, groupSetRows, type CatalogueItem } from '@/lib/dataCatalog
 import { publisherPath, resourceTablePath } from '@/lib/dataSources'
 import type { AssumptionSet } from '@/lib/assumptionBank'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 export interface CatalogueDetailProps {
   item: CatalogueItem
@@ -58,7 +59,7 @@ function CopyValue({ value }: { value: string }) {
   return (
     <button
       type="button"
-      onClick={() => { void navigator.clipboard?.writeText(value).then(() => setCopied(true)) }}
+      onClick={() => { void navigator.clipboard?.writeText(value).then(() => { playSound('copy'); setCopied(true) }) }}
       className={cn(ACTION, OUTLINE, 'justify-center')}
     >
       {copied ? 'Copied' : 'Copy value'}

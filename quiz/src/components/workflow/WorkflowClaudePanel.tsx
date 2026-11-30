@@ -46,7 +46,7 @@ export function WorkflowClaudePanel({
   const copy = async (what: 'brief' | 'url', text: string) => {
     try {
       await navigator.clipboard.writeText(text)
-      playSound('tick') // copied: marked done, in pencil
+      playSound('copy') // a slip torn off the carbon pad
       setCopied(what)
       window.setTimeout(() => setCopied(c => (c === what ? null : c)), 1600)
     } catch { /* no clipboard: the brief is on screen below to select */ }

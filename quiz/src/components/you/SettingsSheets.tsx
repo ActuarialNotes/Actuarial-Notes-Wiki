@@ -188,7 +188,7 @@ export function AiAssistantsSheet({ onClose }: { onClose: () => void }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url)
-      playSound('tick') // copied: marked done, in pencil
+      playSound('copy') // a slip torn off the carbon pad
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch {

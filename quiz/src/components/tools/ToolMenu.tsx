@@ -23,7 +23,7 @@ const MENU_WIDTH = 232
 async function copy(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text)
-    playSound('tick') // copied: marked done, in pencil
+    playSound('copy') // a slip torn off the carbon pad
     return true
   } catch {
     return false

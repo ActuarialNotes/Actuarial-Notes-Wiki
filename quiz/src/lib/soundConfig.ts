@@ -10,7 +10,8 @@
  * the desk the app already draws. Keep new cues in line with these:
  *   • Name the object first. A wooden key (`click`), a rubber stamp (`press`),
  *     a pencil (`tick`, and before a right answer), a brass latch (the
- *     toggles), paper (anything that moves), a wooden bar (every note), glass
+ *     toggles), paper (anything that moves), a carbon pad (`copy`), a
+ *     loupe over glossy prints (an image or an equation up close), a wooden bar (every note), glass
  *     beads (gems), a desk bell (a finished session).
  *   • Interface feedback is quiet, short and dry. Only `press` lands with a
  *     body; no everyday cue carries a third of its weight.
@@ -60,6 +61,23 @@ export type SoundEvent =
   | 'putDown'
   /** Two workflow steps connected: a wooden peg tapped home. */
   | 'connect'
+  /** Something copied to the clipboard: a slip torn off a carbon pad. */
+  | 'copy'
+  // — the loupe: an image or an equation looked at up close —
+  /** An image or an equation brought up to look at: a loupe set down on the page. */
+  | 'focusOpen'
+  /** …and the loupe lifted off again. */
+  | 'focusClose'
+  /** The next image or equation under the loupe: a glossy print slid aside. */
+  | 'viewNext'
+  /** …the one before: the print slid back on top. */
+  | 'viewPrev'
+  /** Asking past the first or the last: the print nudged against the end of the stack. */
+  | 'viewEdge'
+  /** Zooming in a step: the loupe brought closer to the page. */
+  | 'lensIn'
+  /** …and out a step: the loupe drawn back. */
+  | 'lensOut'
   // — paper —
   /** A panel or modal slides in. */
   | 'open'
@@ -903,6 +921,114 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.022, freq: E3, glide: A2, type: 'sine', gain: 0.06, attack: 0.002 },
       { at: 0.07, dur: 0.03, freq: A3, glide: E3, type: 'sine', gain: 0.07, attack: 0.002 },
     ],
+  },
+
+  copy: {
+    // Copied to the clipboard: a slip torn off a carbon pad. Two short rubs
+    // of the pencil pressing the copy through, then the slip torn along its
+    // perforation, a row of tiny crackles falling in pitch. No note: copying
+    // is filing a duplicate, not winning anything.
+    gain: 0.55,
+    throttleMs: 200,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.035, from: 1800, to: 2600, type: 'bandpass', q: 1.3, gain: 0.22, swell: 0.3 },
+      { at: 0.045, dur: 0.035, from: 2000, to: 2800, type: 'bandpass', q: 1.3, gain: 0.2, swell: 0.3 },
+      { at: 0.1, dur: 0.006, from: 4200, type: 'bandpass', q: 3, gain: 0.2, swell: 0 },
+      { at: 0.112, dur: 0.006, from: 3800, type: 'bandpass', q: 3, gain: 0.18, swell: 0 },
+      { at: 0.126, dur: 0.006, from: 3500, type: 'bandpass', q: 3, gain: 0.16, swell: 0 },
+      { at: 0.142, dur: 0.006, from: 3200, type: 'bandpass', q: 3, gain: 0.13, swell: 0 },
+      { at: 0.1, dur: 0.06, from: 2600, to: 1800, type: 'bandpass', q: 0.9, gain: 0.14, swell: 0.1 },
+    ],
+  },
+
+  // ---- the loupe ----------------------------------------------------------
+  //
+  // An image or an equation looked at up close (`ImageGalleryModal`,
+  // `MathFocusOverlay`, and the PDF reader's zoom): a magnifying loupe on the
+  // desk, over glossy prints. Its own family, so stepping through figures
+  // never sounds like stepping through a reading, and a zoom is heard as
+  // the lens moving rather than as a press. Dry, short and in the paper
+  // cues' register: you step through a dozen of these in a row.
+  focusOpen: {
+    // The loupe set down on the page: a breath of air as it comes down and
+    // the soft knock of its wooden rim landing. Lighter than `open`: nothing
+    // slides in, a thing is only looked at more closely.
+    gain: 0.55,
+    throttleMs: 150,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.11, from: 500, to: 1500, type: 'lowpass', gain: 0.3, swell: 0.6 },
+      { at: 0.1, dur: 0.022, from: 760, type: 'bandpass', q: 5, gain: 0.42, swell: 0 },
+      { at: 0.1, dur: 0.004, from: 4200, type: 'highpass', gain: 0.08, swell: 0 },
+    ],
+  },
+  focusClose: {
+    // …and lifted off: the rim leaving the paper with a small tick, and the
+    // breath falling away. Nothing lands, because it is being picked up.
+    gain: 0.5,
+    throttleMs: 150,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.012, from: 1100, type: 'bandpass', q: 4, gain: 0.24, swell: 0 },
+      { at: 0.005, dur: 0.1, from: 1500, to: 450, type: 'lowpass', gain: 0.28, swell: 0.15 },
+    ],
+  },
+  viewNext: {
+    // The next print: the top photograph slid aside off the one beneath it.
+    // Glossy paper is a narrower, brighter slide than a page (`page` sweeps
+    // wide; this is a tight band rising), and it stops with the faint tap of
+    // its corner on the desk.
+    gain: 0.5,
+    throttleMs: 60,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.075, from: 2000, to: 3400, type: 'bandpass', q: 2.2, gain: 0.26, swell: 0.35 },
+      { at: 0.07, dur: 0.014, from: 1000, type: 'bandpass', q: 4, gain: 0.22, swell: 0 },
+    ],
+  },
+  viewPrev: {
+    // …the one before: the print slid back on top, the tap first as its
+    // corner lifts and the slide falling. `viewNext` reversed, so the two
+    // directions are heard as a pair.
+    gain: 0.5,
+    throttleMs: 60,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.014, from: 1000, type: 'bandpass', q: 4, gain: 0.2, swell: 0 },
+      { at: 0.01, dur: 0.075, from: 3400, to: 2000, type: 'bandpass', q: 2.2, gain: 0.26, swell: 0.2 },
+    ],
+  },
+  viewEdge: {
+    // Past the first or the last: the print nudged against the end of the
+    // stack and going nowhere. One dull, muffled knock, no slide. Not a
+    // mistake, so nothing sour: only the sense of a wall.
+    gain: 0.45,
+    throttleMs: 250,
+    lowpass: 3000,
+    noise: [
+      { at: 0, dur: 0.028, from: 520, type: 'bandpass', q: 3, gain: 0.4, swell: 0 },
+      { at: 0.004, dur: 0.03, from: 900, to: 600, type: 'bandpass', q: 2, gain: 0.16, swell: 0 },
+    ],
+  },
+  lensIn: {
+    // A zoom step in: the loupe brought closer. A short breath of air rising
+    // through a band, the barest tick of the glass at the top. Quiet, because
+    // a pinch can cross several steps in a second.
+    gain: 0.4,
+    throttleMs: 90,
+    lowpass: 7000,
+    noise: [
+      { at: 0, dur: 0.07, from: 900, to: 2200, type: 'bandpass', q: 1.1, gain: 0.22, swell: 0.6 },
+      { at: 0.064, dur: 0.004, from: 5000, type: 'highpass', gain: 0.05, swell: 0 },
+    ],
+  },
+  lensOut: {
+    // …and a step out: the loupe drawn back, the breath falling.
+    gain: 0.4,
+    throttleMs: 90,
+    lowpass: 7000,
+    noise: [{ at: 0, dur: 0.07, from: 2200, to: 900, type: 'bandpass', q: 1.1, gain: 0.22, swell: 0.25 }],
   },
 
   // ---- paper --------------------------------------------------------------

@@ -173,3 +173,29 @@ export function routeCue(move: PaperMove | null): SoundEvent | null {
     default: return null
   }
 }
+
+/** How far apart the zoom's sounded steps are, as a ratio: one every half-octave of magnification. */
+export const ZOOM_STEP_RATIO = Math.SQRT2
+
+/** Which half-octave step of zoom `zoom` sits on, counted from `base` (1×, or the page's fit). */
+function zoomStep(zoom: number, base: number): number {
+  return Math.floor(Math.log(zoom / base) / Math.log(ZOOM_STEP_RATIO) + 1e-6)
+}
+
+/**
+ * The lens cue for a zoom moving from `from` to `to`, or `null`.
+ *
+ * A pinch or a wheel zooms continuously, sixty changes a second, so a cue per
+ * change would be a buzz. Instead the range is cut into steps a half-octave
+ * apart (1×, 1.41×, 2×, 2.83×, 4×), and only crossing one is heard: `lensIn`
+ * going up, `lensOut` coming down. A key that zooms by a step crosses one, so
+ * it is heard every press; a slow pinch is heard as a ratchet.
+ */
+export function zoomCue(from: number, to: number, base = 1): 'lensIn' | 'lensOut' | null {
+  if (!(from > 0) || !(to > 0) || !(base > 0) || from === to) return null
+  const a = zoomStep(from, base)
+  const b = zoomStep(to, base)
+  if (b > a) return 'lensIn'
+  if (b < a) return 'lensOut'
+  return null
+}

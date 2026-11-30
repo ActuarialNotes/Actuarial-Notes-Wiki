@@ -65,6 +65,17 @@ const DAILY_QUIZ_EVENT = 'actuarial_daily_quiz_stats'
 interface DailyQuizStats {
   correct: number
   total: number
+  /** Correct answers by the quiz's exam label. */
+  byExam?: Record<string, number>
+}
+
+/**
+ * Today's correct answers on one exam. Stats kept before they were split by
+ * exam say nothing about which, so they count for none.
+ */
+export function dailyCorrectFor(stats: DailyQuizStats, exam: string | null): number {
+  if (exam === null) return stats.correct
+  return stats.byExam?.[exam] ?? 0
 }
 
 function todayQuizStatsKey(): string {
@@ -80,11 +91,13 @@ export function getDailyQuizStats(): DailyQuizStats {
   }
 }
 
-export function addDailyQuizStats(correct: number, total: number): void {
+export function addDailyQuizStats(correct: number, total: number, exam: string | null = null): void {
   if (total <= 0) return
   try {
     const prev = getDailyQuizStats()
-    const next = { correct: prev.correct + correct, total: prev.total + total }
+    const byExam = { ...prev.byExam }
+    if (exam) byExam[exam] = (byExam[exam] ?? 0) + correct
+    const next: DailyQuizStats = { correct: prev.correct + correct, total: prev.total + total, byExam }
     localStorage.setItem(todayQuizStatsKey(), JSON.stringify(next))
     window.dispatchEvent(new CustomEvent(DAILY_QUIZ_EVENT, { detail: next }))
   } catch { /* quota exceeded */ }

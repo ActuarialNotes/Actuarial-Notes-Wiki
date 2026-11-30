@@ -144,6 +144,8 @@ export interface TodaySession {
   intro: SessionQuizPlan | null
   /** The intro has played (or was skipped): launch the quiz it showed. */
   finishIntro: () => void
+  /** Mark today done once everything has been tried, right or wrong. */
+  wrapUp: () => void
   /** Questions missed today and not yet answered right. */
   missedToday: string[]
   fixMissed: () => void
@@ -408,6 +410,13 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     setIntro(null)
   }, [intro])
 
+  const wrapUp = useCallback(() => {
+    if (!key || !stored || !view?.tried || view.finished) return
+    const next: StoredSession = { ...stored, wrapped: true }
+    setStored(next)
+    try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* private window */ }
+  }, [key, stored, view])
+
   const missedToday = useMemo(
     () => mistakes.filter(m => localDayKey(new Date(m.answeredAt)) === today).map(m => m.question.id),
     [mistakes, today],
@@ -419,6 +428,6 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   return {
     choice, setMinutes, view, empty, options: shownOptions, launching, start,
     intro: intro?.plan ?? null, finishIntro,
-    missedToday, fixMissed, openConcept, conceptRefs: allConceptRefs,
+    wrapUp, missedToday, fixMissed, openConcept, conceptRefs: allConceptRefs,
   }
 }

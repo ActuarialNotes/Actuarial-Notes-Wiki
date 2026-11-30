@@ -1,8 +1,10 @@
 // Today's session card (docs/redesign-spec.md §4.2): the title and the session
 // length, a bar cut into the steps, up to three steps that unfold their
 // concepts in place, and Start, the screen's one filled button. Once
-// everything has been tried it is the Done state: the bar full, the steps as
-// Fixed / Learned / Reviewed, and "Fix the N you missed" when something was.
+// everything has been got right it is the Done state: the bar full and the
+// steps as Fixed / Learned / Reviewed. Once everything has been tried, "Wrap up
+// today" under Start reaches Done with misses left, shown as "Fixed 1 of 2".
+// Either way, "Fix the N you missed" when something was missed today.
 //
 // The data is `SessionView` (`lib/todaySession.ts`); nothing here decides what
 // is in a session.
@@ -43,6 +45,8 @@ export interface SessionCardProps {
   /** Opens the session length sheet. */
   onLength: () => void
   onStart: () => void
+  /** Wrap up today: Done with misses left. Offered once something is tried; works once everything is. */
+  onWrapUp?: () => void
   launching: boolean
   /** Opens a concept of the session in the reader. */
   onConcept: (name: string) => void
@@ -85,7 +89,7 @@ export interface SessionReading {
 }
 
 export function SessionCard({
-  view, onLength, onStart, launching, onConcept, currentConcept,
+  view, onLength, onStart, onWrapUp, launching, onConcept, currentConcept,
   missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, reveal, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
@@ -127,13 +131,13 @@ export function SessionCard({
       </div>
 
       {/* One piece per step, as long as its share of the session. A piece
-          fills as its questions are tried. */}
+          fills as its items are got right. */}
       <div aria-hidden="true" className={cn('flex h-2 gap-1 transition-opacity', dim && 'opacity-30')}>
         {view.steps.map(step => (
           <span key={step.kind} className="overflow-hidden rounded bg-border" style={{ flex: `${step.count} 1 0` }}>
             <span
               className="block h-full rounded bg-tint transition-[width] duration-300"
-              style={{ width: `${(step.attempted / step.count) * 100}%` }}
+              style={{ width: `${(step.achieved / step.count) * 100}%` }}
             />
           </span>
         ))}
@@ -199,6 +203,24 @@ export function SessionCard({
           <Play className="h-[18px] w-[18px] fill-current" aria-hidden="true" />
           Start
         </Button>
+      )}
+
+      {onWrapUp && !otherDay && !view.finished && view.started && (
+        <div className={cn('-mt-1.5 flex flex-col gap-1 transition-opacity lg:-mt-2', dim && 'opacity-30')}>
+          <Button
+            variant="edge"
+            size="lg"
+            data-testid="today-wrap-up"
+            onClick={onWrapUp}
+            disabled={!view.tried || launching}
+            className="h-[52px] w-full text-base"
+          >
+            Wrap up today
+          </Button>
+          {!view.tried && (
+            <p className="text-center text-sm">Try everything once to wrap up</p>
+          )}
+        </div>
       )}
 
       {listen && !otherDay && (

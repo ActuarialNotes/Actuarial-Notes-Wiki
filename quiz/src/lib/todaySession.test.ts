@@ -304,7 +304,7 @@ describe('reading a session against the day', () => {
     expect(view.steps[0].items.map(i => i.concept)).toEqual(['Variance', null, null])
   })
 
-  it('is finished once everything has been tried, whatever was got right', () => {
+  it('is not finished while something tried is still wrong', () => {
     const tried: SessionFacts = {
       ...NOTHING,
       isOutstanding: id => id === 'q2',
@@ -313,13 +313,48 @@ describe('reading a session against the day', () => {
       conceptAchieved: name => name !== 'Percentile',
     }
     const view = readSession(session, tried)
-    expect(view.finished).toBe(true)
+    expect(view.finished).toBe(false)
+    expect(view.steps.map(s => s.finished)).toEqual([false, true, false])
     expect(view.steps.map(s => [s.kind, s.achieved, s.count])).toEqual([
       ['fix', 2, 3],
       ['learn', 2, 2],
       ['review', 3, 4],
     ])
     expect(sessionRemaining(view)).toEqual({ fixIds: ['q2'], concepts: ['Percentile'] })
+  })
+
+  it('is finished once everything has been got right', () => {
+    const view = readSession(session, {
+      ...NOTHING,
+      isOutstanding: () => false,
+      conceptAchieved: () => true,
+    })
+    expect(view.finished).toBe(true)
+    expect(sessionRemaining(view)).toEqual({ fixIds: [], concepts: [] })
+  })
+
+  it('is finished when wrapped up once everything has been tried', () => {
+    const tried: SessionFacts = {
+      ...NOTHING,
+      isOutstanding: id => id === 'q2',
+      answeredToday: () => true,
+      conceptAttempted: () => true,
+      conceptAchieved: name => name !== 'Percentile',
+    }
+    const view = readSession({ ...session, wrapped: true }, tried)
+    expect(view.tried).toBe(true)
+    expect(view.wrapped).toBe(true)
+    expect(view.finished).toBe(true)
+  })
+
+  it('ignores a wrap-up while something is still untried', () => {
+    const view = readSession({ ...session, wrapped: true }, { ...NOTHING, isOutstanding: id => id !== 'q1' })
+    expect(view.tried).toBe(false)
+    expect(view.finished).toBe(false)
+  })
+
+  it('keeps a wrap-up through storage', () => {
+    expect(sessionFromStored(JSON.parse(JSON.stringify({ ...session, wrapped: true })))?.wrapped).toBe(true)
   })
 
   it('is started, not finished, part-way through', () => {

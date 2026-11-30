@@ -1,23 +1,33 @@
-// A class's room (docs/classes.md §6b): the other candidates taking the same
-// class, their chat, and how many have answered each check. Pure: the channel
-// is lib/classTransport.ts, the hook hooks/useClassRoom.ts.
+// A class's room (docs/classes.md §6): the other candidates taking the exam's
+// class, their chat, the votes that steer it and how many have answered each
+// check. Pure: the channel is lib/classTransport.ts, the hook
+// hooks/useClassRoom.ts.
 //
-// One Realtime channel per class, named after the exam and the class, with
-// presence (who is here, and which sitting they are in) and broadcasts (chat,
-// answers). Like Quiz Battle's rooms, nothing is stored: a message is relayed
-// to whoever is in the room and forgotten. The channel is public to anyone who
-// knows its name, so every message is parsed field by field.
+// One Realtime channel per exam, with presence (who is here, which sitting
+// they are in and the path that sitting has voted for) and broadcasts (chat,
+// answers, votes, a decided path). A class is **on demand**: it runs while
+// someone is in it. The first reader into an empty room starts a sitting; the
+// next joins it where it is; when the last one leaves, it is gone. Like Quiz
+// Battle's rooms, nothing is stored: a message is relayed to whoever is in the
+// room and forgotten. The channel is public to anyone who knows its name, so
+// every message is parsed field by field.
 //
-// Ami doesn't read the chat yet. A class is her recording; the plan for her to
-// answer the room is docs/classes.md §6c.
+// No device is in charge of the clock (lib/classes.ts), but one decides each
+// vote: the sitting's **leader**, whoever has been in it longest
+// (`sittingLeader`). It counts the votes, appends the winner to its path and
+// says so; everyone else takes the longest path that extends their own.
+// When the leader leaves, the next longest-present takes over with the same
+// path.
+
+import { FINISH, VOTE_SECONDS, type PathItem } from './classes'
 
 /** Bumped when a message's shape changes, so two builds don't misread each other. */
-export const ROOM_VERSION = 1
+export const ROOM_VERSION = 2
 
-/** The Realtime channel of one class. */
-export function classRoomChannel(examKey: string, classId: string, part: number): string {
+/** The Realtime channel of an exam's class. */
+export function classRoomChannel(examKey: string): string {
   const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')
-  return `class:${clean(examKey)}:${clean(classId)}:${part}`
+  return `class:${clean(examKey)}`
 }
 
 // ── Who is here ──────────────────────────────────────────────────────────────
@@ -30,9 +40,15 @@ export interface RoomEntry {
   name: string
   /** When its sitting started (ms since the epoch): everyone with the same start hears the same moment. */
   start: number
+  /** When this device came into the sitting (ms): the earliest still here leads the votes. */
+  since: number
+  /** What its sitting has voted for so far. */
+  path: PathItem[]
 }
 
 const MAX_NAME = 40
+const MAX_CONCEPT = 160
+const MAX_PATH = 200
 export const MAX_MESSAGE = 280
 
 function str(v: unknown, max: number): string | null {
@@ -41,13 +57,32 @@ function str(v: unknown, max: number): string | null {
   return t && t.length <= max ? t : null
 }
 
+const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+
+/** A path as it arrives: every item a concept's name (or null, the end) and a vote's seconds; null if any isn't. */
+export function parsePath(raw: unknown): PathItem[] | null {
+  if (!Array.isArray(raw) || raw.length > MAX_PATH) return null
+  const out: PathItem[] = []
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') return null
+    const r = item as Record<string, unknown>
+    const c = r.c === null ? null : str(r.c, MAX_CONCEPT)
+    const w = num(r.w)
+    if ((c === null && r.c !== null) || w == null || w < 0 || w > VOTE_SECONDS) return null
+    out.push({ c, w: Math.round(w * 10) / 10 })
+  }
+  return out
+}
+
 export function parseRoomEntry(raw: unknown): RoomEntry | null {
   if (!raw || typeof raw !== 'object') return null
   const r = raw as Record<string, unknown>
   const id = str(r.id, 64)
   const name = str(r.name, MAX_NAME)
-  const start = typeof r.start === 'number' && Number.isFinite(r.start) ? r.start : null
-  return id && name && start != null ? { id, name, start } : null
+  const start = num(r.start)
+  const since = num(r.since)
+  const path = parsePath(r.path)
+  return id && name && start != null && since != null && path ? { id, name, start, since, path } : null
 }
 
 /** Presence as it arrives (any shape, possibly repeated) → one entry per id. */
@@ -60,20 +95,37 @@ export function roomEntries(raw: readonly unknown[]): RoomEntry[] {
   return [...byId.values()]
 }
 
-/**
- * The sitting a newcomer joins: the most recently started one still running
- * (the most class left to share), or null to start one now. Every device
- * computes this from the same presence, so the people who arrive together
- * land in one sitting. A start in the future (a wrong clock) is ignored.
- */
-export function pickSitting(entries: readonly RoomEntry[], now: number, liveSeconds: number): number | null {
-  let best: number | null = null
+/** The sittings in the room, each with its members, the biggest first (an earlier start breaking a tie). */
+export function sittings(entries: readonly RoomEntry[]): Array<{ start: number; members: RoomEntry[] }> {
+  const by = new Map<number, RoomEntry[]>()
+  for (const e of entries) by.set(e.start, [...(by.get(e.start) ?? []), e])
+  return [...by.entries()]
+    .map(([start, members]) => ({ start, members }))
+    .sort((a, b) => b.members.length - a.members.length || a.start - b.start)
+}
+
+/** Who decides a sitting's votes: whoever came into it first (the lowest id breaking a tie). */
+export function sittingLeader(entries: readonly RoomEntry[], start: number): RoomEntry | null {
+  let best: RoomEntry | null = null
   for (const e of entries) {
-    if (e.start > now + 5000) continue
-    if (now - e.start >= liveSeconds * 1000) continue
-    if (best == null || e.start > best) best = e.start
+    if (e.start !== start) continue
+    if (!best || e.since < best.since || (e.since === best.since && e.id < best.id)) best = e
   }
   return best
+}
+
+/**
+ * The sitting a newcomer joins: the biggest one still running, or null to
+ * start one now (the room is empty, or every sitting in it is over). A start
+ * in the future (a wrong clock) is ignored.
+ */
+export function pickSitting(entries: readonly RoomEntry[], now: number, running: (e: RoomEntry) => boolean): { start: number; path: PathItem[] } | null {
+  for (const s of sittings(entries.filter(e => e.start <= now + 5000))) {
+    const leader = sittingLeader(s.members, s.start)!
+    if (!running(leader)) continue
+    return { start: s.start, path: longestPath(s.members.map(m => m.path), leader.path) }
+  }
+  return null
 }
 
 /**
@@ -94,6 +146,25 @@ export function mergeSitting(mine: number, entries: readonly RoomEntry[], now: n
 /** How many are in each sitting: mine, and the whole room. */
 export function roomCounts(entries: readonly RoomEntry[], start: number): { sitting: number; room: number } {
   return { sitting: entries.filter(e => e.start === start).length, room: entries.length }
+}
+
+const same = (a: PathItem, b: PathItem) => a.c === b.c
+
+/** `longer` starts with every choice of `shorter`. */
+export function extendsPath(longer: readonly PathItem[], shorter: readonly PathItem[]): boolean {
+  return longer.length >= shorter.length && shorter.every((p, i) => same(p, longer[i]))
+}
+
+/**
+ * The path a device holds, given the paths it has heard from its sitting:
+ * the longest that extends its own. A path that disagrees with its own (two
+ * leaders, a moment apart) loses to its own, unless it is the leader's.
+ */
+export function longestPath(heard: ReadonlyArray<readonly PathItem[]>, mine: readonly PathItem[], leader?: readonly PathItem[]): PathItem[] {
+  let best: readonly PathItem[] = mine
+  if (leader && !extendsPath(leader, mine) && !extendsPath(mine, leader)) best = leader
+  for (const p of heard) if (p.length > best.length && extendsPath(p, best)) best = p
+  return [...best]
 }
 
 // ── What is said ─────────────────────────────────────────────────────────────
@@ -123,28 +194,59 @@ export interface AnswerMessage {
   key: string
 }
 
-export type RoomMessage = ChatMessage | AnswerMessage
+/** A vote for what comes next: counted, never shown as a person's. */
+export interface VoteMessage {
+  t: 'vote'
+  v: number
+  from: string
+  start: number
+  /** The path's index it decides. */
+  round: number
+  /** A concept's name, or `FINISH`. */
+  choice: string
+}
+
+/** The leader's path, sent the moment a vote is decided (presence catches up a moment later). */
+export interface PathMessage {
+  t: 'path'
+  v: number
+  from: string
+  start: number
+  path: PathItem[]
+}
+
+export type RoomMessage = ChatMessage | AnswerMessage | VoteMessage | PathMessage
 
 export function parseRoomMessage(raw: unknown): RoomMessage | null {
   if (!raw || typeof raw !== 'object') return null
   const r = raw as Record<string, unknown>
   if (r.v !== ROOM_VERSION) return null
+  const from = str(r.from, 64)
+  const start = num(r.start)
   if (r.t === 'chat') {
     const id = str(r.id, 64)
-    const from = str(r.from, 64)
     const name = str(r.name, MAX_NAME)
     const text = typeof r.text === 'string' ? r.text.trim() : ''
-    const at = typeof r.at === 'number' && Number.isFinite(r.at) ? r.at : null
+    const at = num(r.at)
     if (!id || !from || !name || !text || text.length > MAX_MESSAGE || at == null) return null
     return { t: 'chat', v: ROOM_VERSION, id, from, name, text, at }
   }
   if (r.t === 'answer') {
-    const from = str(r.from, 64)
     const question = str(r.question, 120)
     const key = typeof r.key === 'string' && /^[A-Za-z0-9]{1,3}$/.test(r.key) ? r.key : null
-    const start = typeof r.start === 'number' && Number.isFinite(r.start) ? r.start : null
     if (!from || !question || !key || start == null) return null
     return { t: 'answer', v: ROOM_VERSION, from, start, question, key }
+  }
+  if (r.t === 'vote') {
+    const round = num(r.round)
+    const choice = r.choice === FINISH ? FINISH : str(r.choice, MAX_CONCEPT)
+    if (!from || start == null || round == null || round < 0 || round > MAX_PATH || !Number.isInteger(round) || !choice) return null
+    return { t: 'vote', v: ROOM_VERSION, from, start, round, choice }
+  }
+  if (r.t === 'path') {
+    const path = parsePath(r.path)
+    if (!from || start == null || !path) return null
+    return { t: 'path', v: ROOM_VERSION, from, start, path }
   }
   return null
 }
@@ -178,6 +280,11 @@ export function tallyAnswers(answers: readonly AnswerMessage[], start: number, q
   const byKey: Record<string, number> = {}
   for (const k of latest.values()) byKey[k] = (byKey[k] ?? 0) + 1
   return { total: latest.size, byKey }
+}
+
+/** One round's votes in one sitting, as `tallyVotes` reads them. */
+export function roundVotes(votes: readonly VoteMessage[], start: number, round: number): Array<{ from: string; id: string }> {
+  return votes.filter(v => v.start === start && v.round === round).map(v => ({ from: v.from, id: v.choice }))
 }
 
 /** The name a reader's chat goes under: the name they set, never anything from their email. */

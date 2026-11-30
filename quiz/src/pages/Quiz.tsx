@@ -1017,7 +1017,8 @@ export default function Quiz() {
     {sheetProPrompt && sheetProfile && sheetLocked && (
       <SpreadsheetProPopup profile={sheetProfile} onClose={() => setSheetProPrompt(false)} />
     )}
-    <ConceptPopup />
+    {/* No Practice in the reader: it would take the reader out of the quiz. */}
+    <ConceptPopup noPractice />
     </>
   )
 }

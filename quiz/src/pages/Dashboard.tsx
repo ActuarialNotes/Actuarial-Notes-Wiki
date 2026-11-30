@@ -56,7 +56,7 @@ import { learnConcepts } from '@/lib/readingRoutes'
 import { accuracyPercent } from '@/lib/accuracyTrend'
 import { LEVELUP_EVENT } from '@/lib/dailyProgressStore'
 import { questionExamLabel } from '@/lib/examIds'
-import { DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED, QUESTS_ENABLED } from '@/lib/featureFlags'
+import { CLASSES_ENABLED, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED, QUESTS_ENABLED } from '@/lib/featureFlags'
 import { decayIfStale } from '@/lib/mastery'
 import { planConceptsToday, planDoneConceptSlugs } from '@/lib/planCompletion'
 import { requestProCelebration } from '@/lib/proCelebration'
@@ -84,6 +84,7 @@ const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
+const ClassTodayRow = lazy(() => import('@/components/today/ClassTodayRow').then(m => ({ default: m.ClassTodayRow })))
 const SessionIntro = lazy(() => import('@/components/today/SessionIntro'))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
 
@@ -525,6 +526,13 @@ export default function Dashboard() {
     </Suspense>
   ) : null
 
+  // The exam's class with Ami (docs/classes.md): one per exam, on demand, under the podcast.
+  const classRow = CLASSES_ENABLED && !subscriptionLoading && activeSyllabus && activeKey ? (
+    <Suspense fallback={null}>
+      <ClassTodayRow syllabus={activeSyllabus} examKey={activeKey} pro={isPro} className={cn('mt-2.5', dim)} />
+    </Suspense>
+  ) : null
+
   return (
     <>
     <div className={cn(GROUND, 'relative min-h-dvh')} style={activeKey ? examAccentStyle(activeKey) : undefined}>
@@ -563,7 +571,7 @@ export default function Dashboard() {
             // Desktop: the session on the left with its concepts listed, where
             // the reader stands on the right.
             <div className="flex items-start gap-10">
-              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{podcast}</div>
+              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{podcast}{classRow}</div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
                 <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} />
@@ -618,7 +626,7 @@ export default function Dashboard() {
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} className={cn('-mx-0.5 pt-4', dim)} />
-              <div className="pt-4">{sessionCard}{podcast}</div>
+              <div className="pt-4">{sessionCard}{podcast}{classRow}</div>
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}

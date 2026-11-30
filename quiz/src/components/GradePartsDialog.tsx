@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { MarkdownText } from '@/components/MarkdownText'
 import { SelfGradeButtons } from '@/components/SelfGradeButtons'
 import { GradeSuggestion } from '@/components/GradeSuggestion'
@@ -55,21 +55,6 @@ export function GradePartsDialog({
 }: GradePartsDialogProps) {
   const allTicks = useChecklistStore(state => state.ticks)
   const checks = useAnswerChecks(true)
-  const panelRef = useRef<HTMLDivElement>(null)
-
-  // Focus moves into the dialog once, as it opens — not on every render, or
-  // grading a part would pull focus off the button just pressed.
-  useEffect(() => {
-    panelRef.current?.focus()
-  }, [])
-
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onCancel()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onCancel])
 
   const remaining = parts.filter(p => grades[p.label] === undefined).length
   const title = parts.length > 1
@@ -77,87 +62,68 @@ export function GradePartsDialog({
     : isOnlyPart ? 'Grade your answer' : `Grade Part ${parts[0]?.label.toUpperCase()}`
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 paper-scrim"
-      onClick={onCancel}
-    >
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="grade-parts-title"
-        tabIndex={-1}
-        className="relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-card text-card-foreground shadow-2xl p-5 sm:p-6 space-y-5 focus:outline-none"
-        onClick={e => e.stopPropagation()}
-      >
+    <Popup onClose={onCancel} labelledBy="grade-parts-title" layer="z-50" className="sm:max-w-lg">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 space-y-1">
+          <PopupTitle id="grade-parts-title">{title}</PopupTitle>
+          <p className="text-[15px]">Mark yourself against the sample answer before moving on.</p>
+        </div>
         <button
           type="button"
           onClick={onCancel}
           aria-label="Back to the answer"
-          className="absolute top-4 right-4 rounded-full p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <X className="h-5 w-5" />
+          <X className="h-5 w-5" aria-hidden />
         </button>
-
-        <div className="space-y-1 pr-8">
-          <h2 id="grade-parts-title" className="text-lg font-semibold">{title}</h2>
-          <p className="text-sm text-muted-foreground">
-            Mark yourself against the sample answer before moving on.
-          </p>
-        </div>
-
-        <ul className="space-y-5">
-          {parts.map(part => {
-            const name = isOnlyPart ? 'Your answer' : `Part ${part.label.toUpperCase()}`
-            const preview = part.stem ? stemPreview(part.stem, 140) : ''
-            const asked = part.stem ? part : { ...part, stem: questionStem }
-            const check = checks?.checkNumericAnswer(responses[part.label] ?? '', asked) ?? null
-            const checklist = checks && !check ? checks.partChecklist(asked) : null
-            const ticked = checks && checklist ? checks.checklistSuggestion(checklist, allTicks[checklistKey(questionId, part.label)] ?? {}) : null
-            return (
-              <li key={part.label} className="space-y-2.5">
-                <div className="space-y-0.5">
-                  <p className="text-sm font-semibold">
-                    {name}
-                    {part.points > 0 && (
-                      <span className="ml-1.5 font-normal text-muted-foreground">{pointsLabel(part.points)}</span>
-                    )}
-                  </p>
-                  {preview && !isOnlyPart && (
-                    <MarkdownText inline className="line-clamp-2 text-sm text-muted-foreground">
-                      {preview}
-                    </MarkdownText>
-                  )}
-                </div>
-                <SelfGradeButtons
-                  value={grades[part.label] ?? null}
-                  onChange={grade => onGrade(part.label, grade)}
-                  prompt={null}
-                  label={isOnlyPart ? 'Grade for your answer' : `Grade for ${name}`}
-                  suggested={check?.suggestion ?? ticked?.suggestion}
-                  hint={checks && (check
-                    ? <GradeSuggestion {...checks.numericCheckMessage(check)} from="figure" />
-                    : ticked && checklist && <GradeSuggestion {...checks.checklistMessage(ticked, checklist)} from="checklist" />)}
-                />
-              </li>
-            )
-          })}
-        </ul>
-
-        <div className="flex flex-wrap justify-end gap-2 pt-1">
-          <Button variant="outline" size="lg" onClick={onContinue}>
-            Skip grading
-          </Button>
-          <Button
-            size="lg"
-            onClick={onContinue}
-            disabled={remaining > 0}
-            className="bg-foreground text-background hover:bg-foreground/90"
-          >
-            {continueLabel}
-          </Button>
-        </div>
       </div>
-    </div>
+
+      <ul className="space-y-5">
+        {parts.map(part => {
+          const name = isOnlyPart ? 'Your answer' : `Part ${part.label.toUpperCase()}`
+          const preview = part.stem ? stemPreview(part.stem, 140) : ''
+          const asked = part.stem ? part : { ...part, stem: questionStem }
+          const check = checks?.checkNumericAnswer(responses[part.label] ?? '', asked) ?? null
+          const checklist = checks && !check ? checks.partChecklist(asked) : null
+          const ticked = checks && checklist ? checks.checklistSuggestion(checklist, allTicks[checklistKey(questionId, part.label)] ?? {}) : null
+          return (
+            <li key={part.label} className="space-y-2.5">
+              <div className="space-y-0.5">
+                <p className="text-[17px] font-semibold">
+                  {name}
+                  {part.points > 0 && (
+                    <span className="ml-1.5 text-[15px] font-normal">{pointsLabel(part.points)}</span>
+                  )}
+                </p>
+                {preview && !isOnlyPart && (
+                  <MarkdownText inline className="line-clamp-2 text-[15px]">
+                    {preview}
+                  </MarkdownText>
+                )}
+              </div>
+              <SelfGradeButtons
+                value={grades[part.label] ?? null}
+                onChange={grade => onGrade(part.label, grade)}
+                prompt={null}
+                label={isOnlyPart ? 'Grade for your answer' : `Grade for ${name}`}
+                suggested={check?.suggestion ?? ticked?.suggestion}
+                hint={checks && (check
+                  ? <GradeSuggestion {...checks.numericCheckMessage(check)} from="figure" />
+                  : ticked && checklist && <GradeSuggestion {...checks.checklistMessage(ticked, checklist)} from="checklist" />)}
+              />
+            </li>
+          )
+        })}
+      </ul>
+
+      <div className="flex flex-col gap-2.5">
+        <Button size="main" className="w-full" onClick={onContinue} disabled={remaining > 0}>
+          {continueLabel}
+        </Button>
+        <Button variant="edge" size="lg" className="w-full text-[17px]" onClick={onContinue}>
+          Skip grading
+        </Button>
+      </div>
+    </Popup>
   )
 }

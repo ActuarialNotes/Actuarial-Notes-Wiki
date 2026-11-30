@@ -133,7 +133,7 @@ show. Test 4.
 
 ### 3.7 Field labels that duplicate their control
 
-`components/ConceptDetailModal.tsx` ~L344 prefixes a `<select>` with a muted "Viewing:". A
+The concept detail modal (deleted 2026-11-30) prefixed a `<select>` with a muted "Viewing:". A
 select whose current value reads "Entire syllabus" does not need to be told it is what is
 being viewed. Sweep for the pattern (`Viewing:`, `Showing:`, `Filter:` beside a populated
 control) — the value is the label.

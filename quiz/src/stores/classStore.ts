@@ -5,6 +5,7 @@ import {
   elapsedAfterCheck,
   elapsedAt,
   livePosition,
+  stopElapsed,
   type ClassPlan,
 } from '@/lib/classes'
 import { joinClips, podcastBaseUrl } from '@/lib/podcastPlayback'
@@ -19,9 +20,13 @@ import { trackClassComplete } from '@/lib/analytics'
 // own place on that clock, `elapsed`, and drives one <audio> element to it.
 // A reader *following* the room is at the room's moment; one who paused,
 // went back 15 seconds or listened again is behind it and catches up with
-// **Live**. A check holds a reader who is behind until they answer and press
-// Continue; a reader
-// following the room has the room's window to answer in, like everyone else.
+// **Live**. A check (or a vote already decided) holds a reader who is behind
+// until they press Continue; a reader following the room has the room's
+// window to answer or vote in, like everyone else.
+//
+// The plan grows as the room votes (`setPlan`): the new plan is the old one
+// with the chosen concept added, so the reader's place on the clock stands
+// and the track is joined again with the new clips (each clip fetched once).
 //
 // Ami's shape reads the voice through an AnalyserNode on the element (its
 // track is a blob on our own origin, so it can be read), created on the tap
@@ -60,6 +65,8 @@ interface ClassState {
   /** When a ring last left Ami's edge (performance.now). */
   rings: number[]
   load: (session: ClassSession) => void
+  /** The room voted: the same class, a longer plan. */
+  setPlan: (plan: ClassPlan) => void
   /** The room said which sitting this is. */
   setStart: (start: number) => void
   /** The tap that starts the class: the speaker, and the room's moment. */
@@ -81,6 +88,8 @@ let loadToken = 0
 let ticker: ReturnType<typeof setInterval> | null = null
 let lastTick = 0
 let completed = ''
+/** Each clip's bytes, by key, fetched once per class. */
+const clipBytes = new Map<string, Promise<ArrayBuffer>>()
 
 let ctx: AudioContext | null = null
 let analyser: AnalyserNode | null = null
@@ -166,8 +175,8 @@ export const useClassStore = create<ClassState>((set, get) => {
     }
     const pos = livePosition(plan, e)
     if (pos.check != null && !following && s.playing) {
-      // Behind the room, a check waits for the reader: to answer, then Continue.
-      e = elapsedAt(plan, plan.stops[pos.check].at)
+      // Behind the room, a stop waits for the reader: to answer, then Continue.
+      e = stopElapsed(plan, pos.check)
     }
     const el = audio
     const ready = s.status === 'ready' && s.joined
@@ -180,7 +189,7 @@ export const useClassStore = create<ClassState>((set, get) => {
       }
     }
     if (pos.over && ready) {
-      const id = `${s.session.examKey}|${s.start}|${s.session.title}`
+      const id = `${s.session.examKey}|${s.start}`
       if (completed !== id) {
         completed = id
         set({ rings: [...s.rings, performance.now()] })
@@ -200,15 +209,23 @@ export const useClassStore = create<ClassState>((set, get) => {
     const token = ++loadToken
     const base = podcastBaseUrl(import.meta.env)
     try {
-      const parts = await Promise.all(session.plan.steps.map(async step => {
-        const res = await fetch(`${base}/${session.clips[step.key].a}`)
-        if (!res.ok) throw new Error(`${step.key}: ${res.status}`)
-        return res.arrayBuffer()
+      const parts = await Promise.all(session.plan.steps.map(step => {
+        let bytes = clipBytes.get(step.key)
+        if (!bytes) {
+          bytes = fetch(`${base}/${session.clips[step.key].a}`).then(res => {
+            if (!res.ok) throw new Error(`${step.key}: ${res.status}`)
+            return res.arrayBuffer()
+          })
+          bytes.catch(() => clipBytes.delete(step.key))
+          clipBytes.set(step.key, bytes)
+        }
+        return bytes
       }))
       if (token !== loadToken) return false
-      if (objectUrl) URL.revokeObjectURL(objectUrl)
+      const old = objectUrl
       objectUrl = URL.createObjectURL(new Blob([joinClips(parts) as BlobPart], { type: 'audio/mpeg' }))
       element().src = objectUrl
+      if (old) URL.revokeObjectURL(old)
       return true
     } catch (err) {
       if (token === loadToken) set({ status: 'error' })
@@ -233,6 +250,15 @@ export const useClassStore = create<ClassState>((set, get) => {
       set({ session, status: 'loading', start: null, elapsed: 0, playing: false, following: true, joined: false, answers: {}, rings: [] })
       void loadAudio(session).then(ok => { if (ok) set({ status: 'ready' }) })
       startTicker()
+    },
+
+    setPlan: plan => {
+      const s = get().session
+      if (!s || s.plan === plan) return
+      const next = { ...s, plan }
+      const grew = plan.steps.length !== s.plan.steps.length
+      set({ session: next })
+      if (grew) void loadAudio(next)
     },
 
     setStart: start => {
@@ -297,6 +323,7 @@ export const useClassStore = create<ClassState>((set, get) => {
       if (audio) audio.removeAttribute('src')
       if (objectUrl) URL.revokeObjectURL(objectUrl)
       objectUrl = null
+      clipBytes.clear()
       if (ticker) clearInterval(ticker)
       ticker = null
       set({ session: null, status: 'idle', start: null, elapsed: 0, playing: false, following: true, joined: false, answers: {}, rings: [] })

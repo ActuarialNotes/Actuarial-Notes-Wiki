@@ -20,48 +20,56 @@ import { countQuestions, practiceSettings, useQuestionBank } from '@/hooks/usePr
 import { CLASSES_ENABLED } from '@/lib/featureFlags'
 import type { AmiState, AmiWord } from '@/lib/ami'
 import {
+  FINISH,
   classMinutesLabel,
+  classPath,
   conceptSegments,
   livePosition,
   stepAt,
+  tallyVotes,
   type ClassPlan,
+  type ClassStop,
+  type PathItem,
 } from '@/lib/classes'
-import { MAX_MESSAGE, roomCounts, roomName, tallyAnswers } from '@/lib/classRoom'
+import { MAX_MESSAGE, roomCounts, roomName, roundVotes, sittingLeader, tallyAnswers } from '@/lib/classRoom'
 import { clipTimingsFile, parseClipTimings, podcastBaseUrl, type ClipTimings } from '@/lib/podcast'
 import { clipPieces, readAlong, readAlongTokenAt, type ReadAlong } from '@/lib/podcastReadAlong'
 import { ANSWER_EDGE, ANSWER_FILL, ANSWER_PENDING, ANSWER_SOLID } from '@/lib/answerState'
 import { PRACTICE_SIZE, objectivePracticeUrl } from '@/lib/practiceLaunch'
-import { trackClassChat, trackClassCheck, trackClassStart } from '@/lib/analytics'
+import { trackClassChat, trackClassCheck, trackClassStart, trackClassVote } from '@/lib/analytics'
 import { fromSlug, wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
 import { classBands, classTrackTime, useClassStore } from '@/stores/classStore'
 import { recordReviewAnswers } from '@/stores/quizStore'
 
-// A class, taught by Ami (docs/classes.md): one learning objective read out
-// loud from its concept pages, a question after each concept, and the other
-// candidates in the room. `/class/<exam page>/<class id>[/<part>]`.
+// An exam's class, taught by Ami (docs/classes.md): the exam's concepts read
+// out loud from their pages, a question after each, the other candidates in
+// the room, and a vote after each concept on where the class goes next.
+// `/class/<exam page>`, opened from Today. On demand: it runs while someone is
+// in it, and a reader who opens it joins whoever is there.
 //
 // Ami is a recording: she doesn't read the chat. The plan for her to answer
-// the room, with a model, is docs/classes.md §6c.
+// the room, with a model, is docs/classes.md §7.
 
 export default function ClassPage() {
   const params = useParams()
   const examFileName = fromSlug(params.exam ?? '')
-  const classId = params.classId ?? ''
-  const part = Math.max(1, Number(params.part ?? 1) || 1)
   const { user } = useAuth()
   const { isPro, loading: subLoading } = useSubscription()
   const allowed = isPro
-  const data = useClassData(examFileName, classId, part, CLASSES_ENABLED && allowed)
+  const old = !!params['*']
+  const data = useClassData(examFileName, CLASSES_ENABLED && allowed && !old)
   const examRoute = wikiRoute({ kind: 'exam', name: examFileName })
-  const back = useBack({ to: examRoute, label: data.examLabel })
-  usePageLabel(data.cls ? `Class: ${data.cls.name}` : 'Class')
+  const back = useBack({ to: '/dashboard', label: 'Today' })
+  usePageLabel(`Class: ${data.examLabel}`)
 
-  if (!CLASSES_ENABLED) return <Navigate to={examRoute} replace />
+  if (!CLASSES_ENABLED) return <Navigate to="/dashboard" replace />
+  // An objective's class (the first design) is the exam's class now.
+  if (old) return <Navigate to={classPath(examFileName)} replace />
   if (subLoading) return <Centered><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading" /></Centered>
   if (!allowed) return <ProGate onLeave={back.go} signedIn={!!user} />
   if (data.status === 'loading') return <Centered><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading the class" /></Centered>
-  if (data.status !== 'ready' || !data.plan || !data.cls) {
+  if (data.status !== 'ready' || !data.planFor) {
     return (
       <Centered>
         <p className="max-w-sm text-center text-lg">
@@ -73,10 +81,9 @@ export default function ClassPage() {
   }
   return (
     <ClassScreen
-      key={`${examFileName}|${classId}|${part}`}
+      key={examFileName}
       data={data}
-      plan={data.plan}
-      part={part}
+      planFor={data.planFor}
       examRoute={examRoute}
       onLeave={back.go}
       name={roomName(user?.user_metadata)}
@@ -100,7 +107,7 @@ function ProGate({ onLeave, signedIn }: { onLeave: () => void; signedIn: boolean
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
         <div className="h-48 w-48"><Ami state="resting" /></div>
         <div className="flex items-center gap-2"><h1 className="text-[28px] font-bold leading-tight">Classes with Ami</h1><ProBadge /></div>
-        <p className="text-lg">Ami teaches each learning objective out loud, with a question after every concept, in a room with other candidates.</p>
+        <p className="text-lg">Ami teaches your exam out loud, with a question after every concept, in a room with other candidates who vote on what comes next.</p>
         <Link to={signedIn ? '/upgrade' : '/auth'} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>Upgrade to Pro</Link>
       </div>
     </div>
@@ -117,33 +124,36 @@ interface StepWords {
 
 function ClassScreen({
   data,
-  plan,
-  part,
+  planFor,
   examRoute,
   onLeave,
   name,
   userId,
 }: {
   data: ClassData
-  plan: ClassPlan
-  part: number
+  planFor: (path: readonly PathItem[]) => ClassPlan
   examRoute: string
   onLeave: () => void
   name: string
   userId: string | null
 }) {
-  const cls = data.cls!
-  const title = data.parts > 1 ? `${cls.name}, part ${part} of ${data.parts}` : cls.name
-  const room = useClassRoom({ examKey: data.examKey, classId: cls.id, part, liveSeconds: plan.liveSeconds, name, enabled: true })
+  const title = `${data.examLabel} class`
+  const room = useClassRoom({ examKey: data.examKey, planFor, name, enabled: true })
+  const plan = planFor(room.path)
 
   const load = useClassStore(s => s.load)
   const stop = useClassStore(s => s.stop)
   const setStart = useClassStore(s => s.setStart)
+  const setPlan = useClassStore(s => s.setPlan)
+  const firstPlan = useRef(plan)
   useEffect(() => {
-    load({ examKey: data.examKey, examLabel: data.examLabel, title, plan, clips: data.clips })
+    load({ examKey: data.examKey, examLabel: data.examLabel, title, plan: firstPlan.current, clips: data.clips })
     return () => stop()
-  }, [load, stop, data.examKey, data.examLabel, title, plan, data.clips])
+  }, [load, stop, data.examKey, data.examLabel, title, data.clips])
+  useEffect(() => { setPlan(plan) }, [plan, setPlan])
   useEffect(() => { if (room.start != null) setStart(room.start) }, [room.start, setStart])
+  const { wantPages } = data
+  useEffect(() => { wantPages(plan.concepts) }, [plan.concepts, wantPages])
 
   const status = useClassStore(s => s.status)
   const elapsed = useClassStore(s => s.elapsed)
@@ -156,6 +166,7 @@ function ClassScreen({
   const toggle = useClassStore(s => s.toggle)
   const skip = useClassStore(s => s.skip)
   const goLive = useClassStore(s => s.goLive)
+  const continueAfterCheck = useClassStore(s => s.continueAfterCheck)
 
   const pos = livePosition(plan, elapsed)
   const stepIndex = stepAt(plan.steps, pos.track)
@@ -194,9 +205,10 @@ function ClassScreen({
   const activeBlock = current && active != null ? current.along.blocks.find(b => b.tokens.some(t => t.index === active)) : null
 
   const ready = status === 'ready' && room.start != null
+  const atStop = pos.check != null ? plan.stops[pos.check] : null
   const amiState: AmiState =
     pos.over && joined ? 'done'
-    : pos.check != null && joined ? 'asking'
+    : atStop && joined ? 'asking'
     : joined && playing && ready ? (activeBlock?.role === 'formula' ? 'writing' : 'speaking')
     : 'resting'
 
@@ -218,12 +230,12 @@ function ClassScreen({
   const [leaving, setLeaving] = useState(false)
   // A new card on the board (joining, a check, the end) starts at its top.
   const boardScroll = useRef<HTMLDivElement>(null)
-  const boardCard = !joined ? 'join' : pos.over ? 'done' : pos.check != null ? `check-${pos.check}` : 'words'
+  const boardCard = !joined ? 'join' : pos.over ? 'done' : pos.check != null ? `stop-${pos.check}` : 'words'
   useEffect(() => { boardScroll.current?.scrollTo({ top: 0 }) }, [boardCard])
   const counts = room.start != null ? roomCounts(room.entries, room.start) : { sitting: 1, room: 1 }
   const liveNow = room.start != null ? (Date.now() - room.start) / 1000 : 0
   const left = Math.max(0, plan.liveSeconds - elapsed)
-  const atCheck = pos.check != null && joined
+  const atCheck = atStop != null && joined
 
   const chat = (
     <ChatPanel
@@ -241,7 +253,9 @@ function ClassScreen({
           <X className="h-5 w-5" aria-hidden />
         </button>
         <ClassBar plan={plan} elapsed={elapsed} answers={answers} />
-        <span className="shrink-0 text-sm font-semibold tabular-nums">{classMinutesLabel(left)} left</span>
+        <span className="shrink-0 text-sm font-semibold tabular-nums">
+          {plan.finished ? `${classMinutesLabel(left)} left` : plan.concepts.length > 0 ? `${plan.concepts.length} ${plan.concepts.length === 1 ? 'concept' : 'concepts'}` : ''}
+        </span>
         <button
           type="button"
           onClick={() => setChatOpen(true)}
@@ -254,8 +268,8 @@ function ClassScreen({
         </button>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,auto)_minmax(0,1fr)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)_360px] lg:grid-rows-1">
-        <div className="relative h-52 border-b border-border sm:h-64 lg:h-auto lg:border-b-0 lg:border-r">
+      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,auto)_minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)_360px] lg:grid-rows-1">
+        <div className="relative h-40 border-b border-border sm:h-56 lg:h-auto lg:border-b-0 lg:border-r">
           <Ami state={amiState} bands={classBands} time={classTrackTime} words={allWords} rings={rings} />
           <span className="absolute left-4 top-3 text-sm font-semibold">With Ami</span>
           {joined && !following && !pos.over && (
@@ -270,16 +284,27 @@ function ClassScreen({
             {!joined ? (
               <JoinCard
                 title={title}
+                data={data}
                 plan={plan}
                 ready={ready}
                 inSitting={counts.sitting}
                 liveNow={liveNow}
-                unread={plan.unread}
                 onJoin={onJoin}
-                onRestart={() => room.restart()}
               />
             ) : pos.over ? (
               <DoneCard plan={plan} bankLabel={data.bankLabel} examRoute={examRoute} />
+            ) : atCheck && atStop.kind === 'vote' ? (
+              <VoteCard
+                key={pos.check!}
+                stop={atStop}
+                room={room}
+                left={pos.checkLeft}
+                waiting={pos.waiting}
+                following={following}
+                decided={room.path[atStop.round]?.c ?? (room.path.length > atStop.round ? FINISH : null)}
+                onContinue={() => continueAfterCheck(pos.check!)}
+                examKey={data.examKey}
+              />
             ) : atCheck ? (
               <CheckCard
                 key={pos.check!}
@@ -298,6 +323,8 @@ function ClassScreen({
         </div>
 
         <aside className="hidden min-h-0 border-l border-border lg:flex">{chat}</aside>
+        {/* The chat stays open on a phone too: the newest messages and the box, under the board. */}
+        <ChatStrip room={room} examKey={data.examKey} onOpen={() => setChatOpen(true)} className="lg:hidden" />
       </div>
 
       {joined && !pos.over && (
@@ -361,8 +388,7 @@ function ClassBar({ plan, elapsed, answers }: { plan: ClassPlan; elapsed: number
   return (
     <div className="flex min-w-0 flex-1 gap-1" role="progressbar" aria-label="Class progress" aria-valuemin={0} aria-valuemax={Math.round(plan.liveSeconds)} aria-valuenow={Math.round(elapsed)}>
       {segments.map(seg => {
-        const check = plan.stops.findIndex(s => s.concept === seg.concept)
-        const a = check >= 0 ? answers[check] : undefined
+        const a = seg.check >= 0 ? answers[seg.check] : undefined
         const share = Math.max(0, Math.min(1, (elapsed - seg.start) / Math.max(1, seg.end - seg.start)))
         return (
           <div key={seg.concept} className={cn('h-2 flex-1 overflow-hidden rounded-full', ANSWER_PENDING)}>
@@ -379,49 +405,174 @@ function ClassBar({ plan, elapsed, answers }: { plan: ClassPlan; elapsed: number
 
 function JoinCard({
   title,
+  data,
   plan,
   ready,
   inSitting,
   liveNow,
-  unread,
   onJoin,
-  onRestart,
 }: {
   title: string
+  data: ClassData
   plan: ClassPlan
   ready: boolean
   inSitting: number
   liveNow: number
-  unread: string[]
   onJoin: () => void
-  onRestart: () => void
 }) {
   const others = inSitting - 1
   const under = liveNow < 20
+  const on = plan.concepts[plan.concepts.length - 1]
   const where = !ready ? 'Finding the room'
-    : others <= 0 ? "You're the first here"
+    : others <= 0 ? "No one's in the class. Start it, and choose where it begins."
     : under ? `${others} ${others === 1 ? 'other is' : 'others are'} starting now`
-    : `${others} ${others === 1 ? 'other is' : 'others are'} ${classMinutesLabel(liveNow).replace('Under a minute', 'under a minute')} in`
+    : on ? `${others} ${others === 1 ? 'other is' : 'others are'} in it, on ${on}`
+    : `${others} ${others === 1 ? 'other is' : 'others are'} in it, choosing where to start`
+  const count = data.objectives.reduce((n, o) => n + o.concepts.length, 0)
   return (
     <div className="flex flex-col gap-5 py-2">
       <div>
-        <p className="text-sm font-semibold">Class</p>
+        <p className="text-sm font-semibold">With Ami</p>
         <h1 className="mt-1 text-[28px] font-bold leading-tight">{title}</h1>
-        <p className="mt-2 text-[17px]">{plan.concepts.length} {plan.concepts.length === 1 ? 'concept' : 'concepts'} · {classMinutesLabel(plan.liveSeconds)} · {plan.stops.length} {plan.stops.length === 1 ? 'question' : 'questions'}</p>
+        <p className="mt-2 text-[17px]">Ami teaches a concept, asks a question on it, and the room votes on what comes next. {count} {count === 1 ? 'concept' : 'concepts'} to choose from.</p>
       </div>
       <p className="text-[17px] font-semibold" data-testid="class-room-status">{where}</p>
       <Button size="main" className="w-full" onClick={onJoin} disabled={!ready}>
-        {!ready ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : others > 0 && !under ? 'Join the class' : 'Start the class'}
+        {!ready ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : others > 0 ? 'Join the class' : 'Start the class'}
       </Button>
-      {ready && others > 0 && !under && (
-        <Button variant="edge" className="w-full" onClick={onRestart}>Start from the beginning</Button>
+      {plan.concepts.length > 0 && (
+        <ul className={cn(OUTLINE_CARD, 'flex flex-col px-5 py-2')} aria-label="Taught so far">
+          {plan.concepts.map(c => (
+            <li key={c} className="border-b border-border py-3 text-[16px] last:border-b-0">{c}</li>
+          ))}
+        </ul>
       )}
-      <ul className={cn(OUTLINE_CARD, 'flex flex-col px-5 py-2')} aria-label="Concepts in this class">
-        {plan.concepts.map(c => (
-          <li key={c} className="border-b border-border py-3 text-[16px] last:border-b-0">{c}</li>
-        ))}
-      </ul>
-      {unread.length > 0 && <p className="text-sm">Not in this class yet: {unread.join(', ')}.</p>}
+      {data.unread.length > 0 && <p className="text-sm">Not in the class yet: {data.unread.length} {data.unread.length === 1 ? 'concept' : 'concepts'} with no recording.</p>}
+    </div>
+  )
+}
+
+/**
+ * A vote on what comes next (docs/classes.md §5.4): the options, how many in
+ * the room picked each, and the seconds left. A tap is a vote, and another tap
+ * changes it while the vote is open. A reader behind the room sees what the
+ * room chose and goes on with Continue.
+ */
+function VoteCard({
+  stop,
+  room,
+  left,
+  waiting,
+  following,
+  decided,
+  onContinue,
+  examKey,
+}: {
+  stop: ClassStop
+  room: ClassRoom
+  left: number
+  waiting: boolean
+  following: boolean
+  /** What the room chose (a concept, or `FINISH`), once it has. */
+  decided: string | null
+  onContinue: () => void
+  examKey: string
+}) {
+  const votes = room.start != null ? roundVotes(room.votes, room.start, stop.round) : []
+  const tally = tallyVotes(votes)
+  const mine = [...votes].reverse().find(v => v.from === room.me)?.id ?? null
+  const here = room.start != null ? roomCounts(room.entries, room.start).sitting : 1
+  const open = decided == null
+  const leader = room.start != null ? sittingLeader(room.entries, room.start) : null
+  const vote = (id: string) => {
+    if (!open) return
+    room.sendVote(stop.round, id)
+    if (mine == null) trackClassVote({ exam: examKey, round: stop.round, finish: id === FINISH })
+  }
+  const heading = stop.round === 0 ? 'Where do we start?' : 'What next?'
+  return (
+    <div className="flex flex-col gap-4 py-2" data-testid="class-vote">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-[24px] font-bold leading-tight">{heading}</h2>
+        <p className="shrink-0 text-sm font-semibold tabular-nums">
+          {open
+            ? `${tally.total} of ${Math.max(here, tally.total)} voted${waiting ? '' : ` · ${Math.ceil(left)} s`}`
+            : 'Decided'}
+        </p>
+      </div>
+      <div className="flex flex-col gap-2.5" role="radiogroup" aria-label="Choose what comes next">
+        {stop.options.map(o => {
+          const picked = open ? mine === o.id : decided === o.id
+          const n = tally.byId[o.id] ?? 0
+          return (
+            <button
+              key={o.id}
+              type="button"
+              role="radio"
+              aria-checked={picked}
+              disabled={!open}
+              onClick={() => vote(o.id)}
+              className={cn(
+                'flex items-center gap-3 rounded-2xl border px-4 py-3 text-left disabled:cursor-default',
+                picked ? 'border-[1.5px] border-foreground' : 'border-border',
+                !open && !picked && 'opacity-60',
+              )}
+            >
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-[17px] font-semibold">{o.concept ?? 'Finish the class'}</span>
+                <span className="text-sm">
+                  {o.kind === 'next' ? `Next in ${o.objective}` : o.kind === 'objective' ? o.objective : 'The short version of each, then practice'}
+                </span>
+              </span>
+              {n > 0 && <span className="shrink-0 text-sm font-semibold tabular-nums">{n}</span>}
+            </button>
+          )
+        })}
+      </div>
+      {open
+        ? <p className="text-[16px]">{waiting && leader?.id !== room.me ? 'Counting the votes.' : mine ? 'Tap another to change your vote.' : 'Most votes wins. With none, the class takes the first.'}</p>
+        : !following && <Button size="main" className="w-full" onClick={onContinue}>Continue</Button>}
+    </div>
+  )
+}
+
+/** The newest messages and the box, under the board on a phone; the whole chat opens from it. */
+function ChatStrip({ room, examKey, onOpen, className }: { room: ClassRoom; examKey: string; onOpen: () => void; className?: string }) {
+  const [text, setText] = useState('')
+  const messages = room.messages.filter(m => !room.muted.has(m.from)).slice(-2)
+  const names = new Map(room.entries.map(e => [e.id, e.name]))
+  const send = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (room.send(text)) {
+      setText('')
+      trackClassChat({ exam: examKey })
+    }
+  }
+  return (
+    <div className={cn('border-t border-border', className)}>
+      <button type="button" onClick={onOpen} className="flex w-full flex-col gap-1 px-4 pt-2.5 text-left" aria-label="Open the chat">
+        {messages.length === 0
+          ? <span className="text-sm">Chat with the room. Messages aren't kept.</span>
+          : messages.map(m => (
+            <span key={m.id} className="truncate text-[15px]">
+              <span className="font-bold">{m.from === room.me ? 'You' : names.get(m.from) ?? m.name}</span> {m.text}
+            </span>
+          ))}
+      </button>
+      <form onSubmit={send} className="flex items-center gap-2 px-4 pb-2.5 pt-2">
+        <input
+          value={text}
+          onChange={e => setText(e.target.value)}
+          maxLength={MAX_MESSAGE}
+          placeholder={room.status === 'solo' ? 'No one else can join right now' : 'Message the class'}
+          disabled={room.status === 'solo'}
+          aria-label="Message the class"
+          className="h-10 min-w-0 flex-1 rounded-full border border-border bg-transparent px-4 text-[16px] focus:outline-none focus:ring-2 focus:ring-ring"
+        />
+        <Button type="submit" variant="edge" size="icon" className="h-10 w-10 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
+          <Send className="h-4 w-4" aria-hidden />
+        </Button>
+      </form>
     </div>
   )
 }
@@ -471,7 +622,7 @@ function CheckCard({
   userId: string | null
 }) {
   const stop = plan.stops[index]
-  const question = data.questions.get(stop.questionId)
+  const question = stop.questionId ? data.questions.get(stop.questionId) : undefined
   const answer = useClassStore(s => s.answers[index])
   const record = useClassStore(s => s.answer)
   const continueAfterCheck = useClassStore(s => s.continueAfterCheck)
@@ -479,7 +630,7 @@ function CheckCard({
   const { records } = useConceptMastery()
   const [picked, setPicked] = useState<string | null>(null)
   const shownAt = useRef(Date.now())
-  const tally = room.start != null ? tallyAnswers(room.answers, room.start, stop.questionId) : { total: 0, byKey: {} }
+  const tally = room.start != null && stop.questionId ? tallyAnswers(room.answers, room.start, stop.questionId) : { total: 0, byKey: {} as Record<string, number> }
   const here = room.start != null ? roomCounts(room.entries, room.start).sitting : 1
 
   if (!question) return null
@@ -562,7 +713,8 @@ function DoneCard({ plan, bankLabel, examRoute }: { plan: ClassPlan; bankLabel: 
       {bankLabel && available > 0 && (
         <Link to={objectivePracticeUrl(bankLabel, plan.concepts, available, practiceSettings())} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>Practice these {Math.min(available, PRACTICE_SIZE)}</Link>
       )}
-      <Link to={examRoute} className={cn(buttonVariants({ variant: 'edge' }), 'w-full')}>Back to the study guide</Link>
+      <Link to="/dashboard" className={cn(buttonVariants({ variant: 'edge' }), 'w-full')}>Back to Today</Link>
+      <Link to={examRoute} className={cn(buttonVariants({ variant: 'edge' }), 'w-full')}>Open the study guide</Link>
     </div>
   )
 }
@@ -640,7 +792,7 @@ function LeavePopup({ onStay, onLeave }: { onStay: () => void; onLeave: () => vo
   return (
     <Popup onClose={onStay} labelledBy={id}>
       <PopupTitle id={id}>Leave the class?</PopupTitle>
-      <p className="text-[17px]">The room goes on without you. Come back to join where it is.</p>
+      <p className="text-[17px]">The class goes on while others are in it. Come back from Today to join where it is.</p>
       <div className="mt-2 flex flex-col gap-3">
         <Button size="main" className="w-full" onClick={onStay}>Stay</Button>
         <Button variant="edge" className="w-full" onClick={onLeave}>Leave</Button>

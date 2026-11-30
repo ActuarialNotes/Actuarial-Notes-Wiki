@@ -10,10 +10,14 @@ export const PRACTICE_HEADER_BUTTON =
   'transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
   'focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
-/** The way back from a screen under Practice: to the page left, else up to Practice. */
-export function PracticeBack({ className }: { className?: string }) {
-  const back = useBack({ to: '/', label: 'Practice' })
-  const label = back.fromTrail ? backLabel(back) : 'Back to Practice'
+/**
+ * The way back from a screen under Practice: to the page left, else up to
+ * Practice, or to `to` where the screen knows where it was opened from (the
+ * search, `?from=`).
+ */
+export function PracticeBack({ className, to = '/', label: name = 'Practice' }: { className?: string; to?: string; label?: string }) {
+  const back = useBack({ to, label: name })
+  const label = back.fromTrail ? backLabel(back) : `Back to ${name}`
   return (
     <Link
       to={back.to}

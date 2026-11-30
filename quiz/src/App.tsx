@@ -44,6 +44,7 @@ import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
 import { drawsOwnTopRow } from '@/lib/places'
+import { SEARCH_PATH, searchHref } from '@/lib/searchContext'
 import { captureError } from '@/lib/errorMonitoring'
 import { lazyRoute } from '@/lib/lazyRoute'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -299,9 +300,10 @@ function GlobalKeyHandler() {
         // An answer being written, or a grid with keys of its own, keeps the key.
         if (target && (target.tagName === 'TEXTAREA' || target.isContentEditable || target.closest('[data-own-keys]'))) return
         // The search answers it itself, by going to its field (pages/Search.tsx).
-        if (window.location.pathname === '/search') return
+        if (window.location.pathname === SEARCH_PATH) return
         e.preventDefault()
-        navigate('/search')
+        // Opened with the page it was pressed on, which orders what it finds.
+        navigate(searchHref(window.location.pathname + window.location.search))
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -495,8 +497,9 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* Concept Craft: the board, and a link adding one topic's pack to it. */}
                 <Route path="/craft" element={<CraftRoute />} />
                 <Route path="/craft/:topicId" element={<CraftRoute />} />
-                <Route path="/class/:exam/:classId" element={<ClassRoute />} />
-                <Route path="/class/:exam/:classId/:part" element={<ClassRoute />} />
+                {/* One class per exam; an objective's old address opens the exam's class. */}
+                <Route path="/class/:exam" element={<ClassRoute />} />
+                <Route path="/class/:exam/*" element={<ClassRoute />} />
                 <Route path="/review" element={<Review />} />
                 <Route path="/dashboard" element={<ErrorBoundary><Dashboard /></ErrorBoundary>} />
                 {/* Analytics was a screen of its own; it is an overlay on Today now. */}

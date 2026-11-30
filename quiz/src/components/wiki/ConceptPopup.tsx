@@ -56,7 +56,12 @@ function pageKey(ref: StackPageRef): string {
  * Previous / Next take the footer's place — it is what the arrows turn — and
  * the walk's footer comes back with the page it folds down to.
  */
-export function ConceptPopup({ fallback = false }: { /** The app root's own, for a page that mounts none. */ fallback?: boolean } = {}) {
+export function ConceptPopup({ fallback = false, noPractice = false }: {
+  /** The app root's own, for a page that mounts none. */
+  fallback?: boolean
+  /** No Practice at the foot: the quiz mounts it so, since Practice would leave the quiz. */
+  noPractice?: boolean
+} = {}) {
   const mount = useConceptPopupMounts(s => s.mount)
   useEffect(() => (fallback ? undefined : mount()), [fallback, mount])
   const raised = useConceptPopup(s => s.raised)
@@ -274,7 +279,7 @@ export function ConceptPopup({ fallback = false }: { /** The app root's own, for
   const [resourceMeta, setResourceMeta] = useState<ResourceMeta | null>(null)
 
   // The concept the foot's Practice is about: the open page, when it is one.
-  const practiceConcept = open && activePage?.kind === 'concept' ? activePage.name : null
+  const practiceConcept = open && !noPractice && activePage?.kind === 'concept' ? activePage.name : null
   const practiceCount = useConceptQuestionCount(practiceConcept)
 
   if (!open || !current || !activePage) return null

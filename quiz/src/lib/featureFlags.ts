@@ -310,9 +310,9 @@ export const GAMES_ENABLED: boolean = import.meta.env.VITE_GAMES_PREVIEW === 'on
 
 // ── Classes, taught by Ami (docs/classes.md) ────────────────────────────────
 //
-// One learning objective taught out loud from the podcast's recordings, with a
-// question after each concept, in a room other candidates are in (chat over
-// Supabase Realtime, nothing stored). Pro only: a class's row on the exam
-// page's objective card, `/class/<exam>/<class>`. Off hides the rows and sends
-// `/class/…` back to the study guide.
+// One class per exam, taught out loud from the podcast's recordings, with a
+// question after each concept and a vote on what comes next, in a room other
+// candidates are in (chat over Supabase Realtime, nothing stored). On demand:
+// it runs while someone is in it. Pro only: a row on Today, `/class/<exam>`.
+// Off hides the row and sends `/class/…` back to Today.
 export const CLASSES_ENABLED: boolean = true

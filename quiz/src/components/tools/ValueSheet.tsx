@@ -7,8 +7,10 @@
 // reader's own value on the app's keypad (so the phone's keyboard never covers
 // the sheet) and the way back to the default. For a choice, its options.
 //
-// A bottom sheet on a phone, a centred one from `sm` — the quiz setup sheet's
-// frame. Every change applies as it is made; the card behind recomputes live.
+// A bottom sheet on a phone, a centred one from `sm`, drawn as the redesign's
+// popup (style guide §13.5): the ground, a 1.5px edge in the text colour, the
+// page behind dimmed with no blur. It keeps its own shell rather than `Popup`
+// because it carries the exam accent's custom properties and its own layer. Every change applies as it is made; the card behind recomputes live.
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Delete, X } from 'lucide-react'
@@ -20,6 +22,8 @@ import { fromDisplay } from '@/lib/tools/format'
 import { keypadValue, pressKey, type KeypadKey, type ValueSource } from '@/lib/toolTemplate'
 import { useDragToClose } from '@/hooks/useDragToClose'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { SheetHandle } from '@/components/ui/SheetHandle'
+import { Button } from '@/components/ui/button'
 import { CheckMark } from '@/components/CheckMark'
 import { cn } from '@/lib/utils'
 
@@ -33,8 +37,9 @@ export function BottomSheet({ title, symbol, value, onClose, style, children }: 
 }) {
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
+  const backdropRef = useRef<HTMLDivElement>(null)
   // On a phone the sheet is resized by its handle, and pulled down to close it.
-  useDragToClose(panelRef, onClose)
+  useDragToClose(panelRef, onClose, { backdrop: backdropRef })
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
@@ -47,35 +52,33 @@ export function BottomSheet({ title, symbol, value, onClose, style, children }: 
   return (
     <OverlayPortal>
       <div
-        className="paper-scrim fixed inset-0 z-[60] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-4"
+        className="paper-scrim fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-4"
         style={style}
-        onClick={e => { if (e.target === e.currentTarget) onClose() }}
       >
+        <div ref={backdropRef} className="absolute inset-0 bg-ground/70" onClick={onClose} aria-hidden="true" />
         <div
           ref={panelRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-background text-foreground shadow-2xl sm:max-w-sm sm:rounded-3xl"
+          className="relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[22px] border-[1.5px] border-b-0 border-foreground bg-ground text-foreground sm:max-w-sm sm:rounded-[22px] sm:border-b-[1.5px]"
           data-testid="value-sheet"
         >
-          <div data-sheet-handle className="flex shrink-0 touch-none justify-center pt-2 pb-1 -mb-1 sm:hidden" aria-hidden>
-            <div className="h-1 w-9 rounded-full bg-border" />
-          </div>
-          <div className="flex shrink-0 items-center gap-3 px-4 pb-1 pt-3">
-            {symbol && <Symbol>{symbol}</Symbol>}
-            <h2 id={titleId} className="min-w-0 flex-1 truncate text-base font-semibold">{title}</h2>
+          <SheetHandle className="-mb-2 sm:hidden" />
+          <div className="flex shrink-0 items-center gap-3 px-5 pb-1 pt-3 sm:pt-5">
+            {symbol && <Symbol className="border border-border bg-transparent">{symbol}</Symbol>}
+            <h2 id={titleId} className="min-w-0 flex-1 truncate text-[22px] font-bold leading-tight">{title}</h2>
             {value != null && <span className="shrink-0 text-2xl font-bold tabular-nums" data-testid="value-sheet-value">{value}</span>}
             <button
               type="button"
               aria-label="Close"
               onClick={onClose}
-              className="-mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-foreground/5"
             >
               <X className="h-5 w-5" aria-hidden />
             </button>
           </div>
-          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
             {children}
           </div>
         </div>
@@ -97,8 +100,8 @@ export function Symbol({ children, className }: { children: string; className?: 
 function SheetGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <section className="space-y-1.5">
-      <h3 className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</h3>
-      <div className="divide-y divide-border/60 overflow-hidden rounded-xl bg-card">{children}</div>
+      <h3 className="px-1 text-[15px] font-semibold">{label}</h3>
+      <div className="divide-y divide-border overflow-hidden rounded-[22px] border border-border bg-ground">{children}</div>
     </section>
   )
 }
@@ -118,18 +121,18 @@ function OptionRow({ on, onPick, label, detail, value, testId }: {
       role="radio"
       aria-checked={on}
       onClick={onPick}
-      className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-muted/60"
+      className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-foreground/5"
       data-testid={testId}
     >
       <span
-        className={cn('h-[18px] w-[18px] shrink-0 rounded-full border-2', on ? 'border-[5px] border-pick' : 'border-muted-foreground/60')}
+        className={cn('h-[18px] w-[18px] shrink-0 rounded-full border-2', on ? 'border-[5px] border-pick' : 'border-foreground/60')}
         aria-hidden
       />
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium">{label}</span>
-        {detail && <span className="block text-xs text-muted-foreground">{detail}</span>}
+        <span className="block text-[15px] font-medium">{label}</span>
+        {detail && <span className="block text-[13px]">{detail}</span>}
       </span>
-      {value != null && <span className="shrink-0 text-sm font-semibold tabular-nums">{value}</span>}
+      {value != null && <span className="shrink-0 text-[15px] font-semibold tabular-nums">{value}</span>}
     </button>
   )
 }
@@ -191,7 +194,7 @@ export function NumberSheet({
         <SheetGroup label="Published">
           <div data-testid="tool-bank-figures">
             {figures.map(f => (
-              <div key={f.id} className="px-3.5 py-1">
+              <div key={f.id} className="px-4 py-1">
                 <FigureLine figure={f} open={opened === f.id} onToggle={() => setOpened(o => (o === f.id ? null : f.id))} />
                 {opened === f.id && (
                   <div className="pb-2">
@@ -200,22 +203,22 @@ export function NumberSheet({
                       yours={figure?.id === f.id ? null : { value, shown: format(value) }}
                       onUse={figure?.id === f.id ? undefined : () => { setText(''); onPickFigure(f.id) }}
                     />
-                    {figure?.id === f.id && <p className="pt-1 text-xs font-medium" data-testid="figure-in-use">In use</p>}
+                    {figure?.id === f.id && <p className="pt-1 text-[13px] font-semibold" data-testid="figure-in-use">In use</p>}
                   </div>
                 )}
               </div>
             ))}
             {pending.map(({ set, row }) => (
-              <div key={row.id} className="space-y-1.5 px-3.5 py-2.5" data-testid="pending-figure" aria-disabled="true">
-                <p className="text-xs text-muted-foreground">{set.publisher}, {set.edition}</p>
+              <div key={row.id} className="space-y-1.5 px-4 py-3" data-testid="pending-figure" aria-disabled="true">
+                <p className="text-[13px]">{set.publisher}, {set.edition}</p>
                 <p className="flex items-center gap-2 text-sm">
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{row.label}</span>
-                    <span className="block text-xs text-muted-foreground">{row.locator}</span>
+                    <span className="block text-[13px]">{row.locator}</span>
                   </span>
-                  <span className="shrink-0 text-muted-foreground" aria-label="No value yet">—</span>
+                  <span className="shrink-0" aria-label="No value yet">—</span>
                 </p>
-                <p className="text-xs text-muted-foreground">The figures are in the document but haven’t been entered here yet.</p>
+                <p className="text-[13px]">The figures are in the document but haven’t been entered here yet.</p>
                 <button
                   type="button"
                   onClick={() => readFigure({ document: set.document, title: set.title, publisher: set.publisher, locator: row.locator, resource: set.source, pageOffset: set.pageOffset })}
@@ -236,7 +239,7 @@ export function NumberSheet({
             onPick={() => undefined}
             label="Type a value"
             value={
-              <span className={cn('rounded-md bg-muted px-2 py-1', !typing && 'text-muted-foreground')} data-testid="keypad-entry">
+              <span className={cn('rounded-md border border-border px-2 py-1', !typing && 'opacity-60')} data-testid="keypad-entry">
                 {typing ? text : format(value).replace(/[%$,]/g, '')}
                 {suffix}
               </span>
@@ -257,7 +260,7 @@ export function NumberSheet({
               onClick={() => press(k)}
               disabled={(k === '.' && field.integer) || false}
               aria-label={k === '⌫' ? 'Delete' : k === '.' ? 'Point' : k}
-              className="flex h-11 items-center justify-center rounded-lg bg-muted text-lg font-semibold tabular-nums transition-colors active:bg-muted-foreground/20 disabled:opacity-30"
+              className="flex h-11 items-center justify-center rounded-[14px] border border-border text-lg font-semibold tabular-nums transition-colors hover:bg-foreground/5 active:bg-foreground/10 disabled:opacity-30"
             >
               {k === '⌫' ? <Delete className="h-5 w-5" aria-hidden /> : k}
             </button>
@@ -267,7 +270,7 @@ export function NumberSheet({
               type="button"
               onClick={() => press('±')}
               aria-label="Change sign"
-              className="col-span-3 flex h-9 items-center justify-center rounded-lg bg-muted text-sm font-semibold"
+              className="col-span-3 flex h-10 items-center justify-center rounded-[14px] border border-border text-[15px] font-semibold transition-colors hover:bg-foreground/5 active:bg-foreground/10"
             >
               ±
             </button>
@@ -275,13 +278,9 @@ export function NumberSheet({
         </div>
       </SheetGroup>
 
-      <button
-        type="button"
-        onClick={onClose}
-        className="flex h-12 w-full items-center justify-center rounded-2xl bg-primary text-base font-semibold text-primary-foreground"
-      >
+      <Button size="main" className="w-full" onClick={onClose}>
         Done
-      </button>
+      </Button>
     </BottomSheet>
   )
 }
@@ -310,11 +309,11 @@ export function ChoiceSheet({ field, value, onChange, onClose, style }: {
           onChange={e => setQuery(e.target.value)}
           placeholder={`Search ${field.options.length} ${field.label.toLowerCase()}s`}
           aria-label={`Search ${field.label.toLowerCase()}`}
-          className="mb-2 h-10 w-full rounded-xl bg-muted px-3.5 text-sm outline-none focus:ring-2 focus:ring-ring"
+          className="mb-2 h-11 w-full rounded-full border-[1.5px] border-foreground bg-ground px-4 text-[15px] outline-none focus:ring-2 focus:ring-ring"
         />
       )}
-      {searchable && shown.length === 0 && <p className="px-1 py-3 text-sm text-muted-foreground">Nothing matches "{query.trim()}".</p>}
-      <div role="radiogroup" aria-label={field.label} className="divide-y divide-border/60 overflow-hidden rounded-xl bg-card">
+      {searchable && shown.length === 0 && <p className="px-1 py-3 text-[15px]">Nothing matches "{query.trim()}".</p>}
+      <div role="radiogroup" aria-label={field.label} className="divide-y divide-border overflow-hidden rounded-[22px] border border-border bg-ground">
         {shown.map(o => (
           <button
             key={o.value}
@@ -322,7 +321,7 @@ export function ChoiceSheet({ field, value, onChange, onClose, style }: {
             role="radio"
             aria-checked={o.value === value}
             onClick={() => { onChange(o.value); onClose() }}
-            className={cn('flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left text-sm font-medium transition-colors hover:bg-muted/60', o.value === value && 'bg-pick text-pick-foreground hover:bg-pick')}
+            className={cn('flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-[15px] font-medium transition-colors hover:bg-foreground/5', o.value === value && 'bg-pick text-pick-foreground hover:bg-pick')}
           >
             {o.label}
             {o.value === value && <CheckMark className="h-4 w-4" />}

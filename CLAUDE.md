@@ -244,7 +244,7 @@ before touching that area**:
   or several in one grid, then Continue; the pace is `lib/levelUpCeremony.ts`. The ceremony plays only for a
   card collected for the first time or a concept reaching Level 3 (`ceremonyMoves` in
   `lib/sessionResults.ts`); every move up is a row under the results' **Levelled up**. Before a quiz, `components/PreQuizConcepts.tsx` lists the quiz's New
-  concepts, each opening in the concept popup.
+  concepts as plain text (no row opens anything; the quiz's concept popup has no Practice, `noPractice`).
 - `docs/verification.md` — **VERIFY**, the fact-check layer (**Fact Check** is what it is
   called on screen; the vault-side schema and toolchain keep the `verify`/`verification`
   spelling): the `verification:`
@@ -722,22 +722,31 @@ before touching that area**:
   are not the account's; the lobby pairs on the exam alone, since a rating would have to be
   stored), and only click-markable multiple choice is raced. Read before touching anything
   named `battle*` or `Deck*`.
-- `docs/classes.md` — **Classes, taught by Ami** (Pro, `CLASSES_ENABLED`, roadmap L31): one
-  learning objective of an exam taught out loud, `/class/<exam page>/<class id>[/<part>]`, opened
-  from the objective's card on the exam page (`components/learn/ClassRow.tsx`). Every word is the
+- `docs/classes.md` — **Classes, taught by Ami** (Pro, `CLASSES_ENABLED`, roadmap L31): **one
+  class per exam**, `/class/<exam page>`, opened from a row on **Today**
+  (`components/today/ClassTodayRow.tsx`, which shows who is in it now by reading the room's
+  presence without joining — `useClassRoomPeek`). It is **on demand**: the first reader into an
+  empty room starts it, the next joins it where it is, and it is gone when the last one leaves.
+  **The room steers it by voting**: after each concept a vote offers the next concept of the
+  objective, the next of a few other objectives and Finish (`voteOptions`); the sitting's
+  **leader** (longest present, `sittingLeader`) decides it and every device holds the longest
+  path its sitting has (`longestPath`). Every word is the
   podcast's recordings: each concept's brief, its **worked example** (a clip kind of its own,
-  `examplePieces` in `lib/podcastScripts.ts`, recorded as `example/<slug>`) and seven fixed
+  `examplePieces` in `lib/podcastScripts.ts`, recorded as `example/<slug>`) and eight fixed
   sentences (`CLASS_BRIDGES` in `lib/podcast.ts`), joined into one track that **stops for a
   check** after each concept (a question from the exam's bank, the same one for everyone that
-  day — `pickCheck`). A class is **live**: the room's clock is a function of when its sitting
-  started and nothing else (`livePosition` in `lib/classes.ts`), so everyone in a sitting hears
-  the same moment, and they talk in the room's chat over a Realtime channel with presence
+  day — `pickCheck`) and for each vote. A class is **live**: the room's clock is a function of
+  when its sitting started and the path it voted for (`livePosition` over `planExamClass` in
+  `lib/classes.ts`; a longer path plans the same class up to where the shorter one ended), so
+  everyone in a sitting hears the same moment, and they talk in the room's chat, open beside the
+  board or under it on a phone, over a Realtime channel per exam with presence
   (`lib/classRoom.ts`, `lib/classTransport.ts` — the lobby's `supabasePresenceTransport`,
   generalised — `hooks/useClassRoom.ts`; nothing stored, Mute only). **Ami** is the teacher: the
   podcast's voice, drawn as a ribbon of ink loops moving with the voice's spectrum (an
   AnalyserNode on the class's `<audio>`) and pulsing on every word at its recorded time
   (`lib/ami.ts`, `components/ami/Ami.tsx`). `stores/classStore.ts` is the player (a reader can
-  fall behind the room and come back to live); `lib/audioFocus.ts` stops the podcast when a class
+  fall behind the room and come back to live; the track is joined again as the path grows);
+  `lib/audioFocus.ts` stops the podcast when a class
   starts and the reverse. Answers are banked through `recordReviewAnswers`. Ami doesn't read the
   chat yet: answering the room in spoken asides needs a model and is the planned next phase (§7).
   The flow is `e2e/class.spec.ts`. Read before touching anything named `class*`, `ami*` or
@@ -1216,8 +1225,8 @@ Other important `lib/` modules:
 - `questionAttempts.ts` — turns a learner's per-question response tally (`hooks/useQuestionAttempts`,
   backed by `question_responses`) into the display state every question list shows: attempted or not,
   and how many attempts were successful vs unsuccessful. Rendered by `components/QuestionAttemptBadge.tsx`,
-  which is the single chip used by the Search page, the quiz floating search, the concept question
-  browser and the concept detail modal — add it to any new surface that lists questions rather than
+  which is the single chip used by the Search page, the quiz floating search and the concept question
+  browser — add it to any new surface that lists questions rather than
   writing a new chip. Attempt history is server-side only, so signed-out viewers pass
   `showNew={false}` (via the hook's `tracked` flag) and see no chip instead of a false "Not attempted".
 - `questionPreview.ts` — the collapsed preview every question list shows: a few lines of the
@@ -1239,7 +1248,7 @@ Other important `lib/` modules:
   once an exam is chosen, a sitting means that exam's paper, so a question carried over
   (`originally_exam`) is on none of its sittings — `filterQuestions`' rule for the shelf.
   Drawn by `components/QuestionFilterBar.tsx`, the one filter row used by the quiz search
-  panel, the concept question browser, the concept detail modal (Type + Source + Exam + Sitting)
+  panel, the concept question browser (Type + Source + Exam + Sitting)
   and the Search page (Type, Source, Sitting); Source, Exam and Sitting are always on screen,
   Sitting disabled for an undated pool. Add it to any new surface that lists questions.
   Pure and tested.
@@ -1875,7 +1884,16 @@ Other important `lib/` modules:
   marked — the one implementation the wiki search, the one search and Cowork all call (`INK_MARK`
   is the redesign's mark, the text colour filled).
 - `oneSearch.ts` / `appSearch.ts` — **the one search** (`/search`, `pages/Search.tsx`, lazy;
-  `docs/redesign-spec.md` §7a.4, R18), opened by Ctrl/⌘ K and by a concept's Practice button.
+  `docs/redesign-spec.md` §7a.4, R18), opened by Ctrl/⌘ K, by a concept's Practice button and from
+  **the header of every page** (`components/nav/HeaderSearch.tsx`: a magnifier in a phone's top row,
+  `PlaceTopRow`, and a Search row at the head of the rail). It covers study guides, concepts,
+  resources, questions, **tools** (a Tools tab) and the app's own screens (`lib/appPages.ts`, under
+  *Go to*), and is **context aware** (`lib/searchContext.ts`): the header opens it with `?from=<the
+  page>`, and that page decides which exam leads (an exam's study guide, a concept read for one,
+  Practice on one, else the exam in focus), the order of the kinds under All (Learn concepts,
+  Practice questions, Apply tools; a query naming a screen puts it first), what is offered before
+  anything is typed (the page's concept's or exam's questions, the tools), where Back goes, and which
+  place the rail keeps lit (`placeShown`). Learn's own field ends in a row into it.
   **Practice's own search row no longer opens it**: `components/practice/PracticeSearch.tsx` is a
   field under the top row that searches questions only, its Exam filter starting on the exam
   the page shows, with the results laid over the page (`PracticeSearchPanel`, lazy; the rows are

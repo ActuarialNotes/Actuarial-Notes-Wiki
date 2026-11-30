@@ -2,7 +2,8 @@ import { PlaceHeader } from '@/components/nav/Places'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { BookMarked, GraduationCap, Play } from 'lucide-react'
+import { BookMarked, ChevronRight, GraduationCap, Play, Search as SearchIcon } from 'lucide-react'
+import { searchHref } from '@/lib/searchContext'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { ROW_FOCUS, ROW_RULE } from '@/components/search/QuestionRow'
@@ -222,7 +223,9 @@ export function WikiFloatingSearch({ pageRefs, pageTitle, pageIcon, pageTitleBad
     <>
       {isExpanded && <SearchBackdrop onDismiss={dismiss} />}
 
-      {phone && <PlaceHeader lead={pageTitle ? pageIcon : undefined} />}
+      {/* Learn's field sits right under this row and opens the search in the
+          header from its results, so the row needs no magnifier of its own. */}
+      {phone && <PlaceHeader lead={pageTitle ? pageIcon : undefined} search={false} />}
 
       <FloatingSearchBar
         ref={containerRef}
@@ -290,6 +293,17 @@ export function WikiFloatingSearch({ pageRefs, pageTitle, pageIcon, pageTitleBad
                   ))
                 )}
               </ul>
+              {/* The rest of the app answers the same words: questions, tools, the app's own screens. */}
+              <Link
+                to={searchHref(location.pathname + location.search, deferredQuery)}
+                onClick={dismiss}
+                data-testid="wiki-search-everything"
+                className={cn('mt-1 flex h-12 items-center gap-2.5 rounded-lg text-[15px] font-semibold', ROW_FOCUS)}
+              >
+                <SearchIcon className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate">Search questions, tools and more for “{deferredQuery.trim()}”</span>
+                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              </Link>
             </div>
           )}
         </div>

@@ -199,7 +199,6 @@ export function ObjectiveCard({
   pillState,
   from,
   onOpenPill,
-  lesson,
   practice,
 }: {
   objective: ExamObjective
@@ -210,8 +209,6 @@ export function ObjectiveCard({
   pillState: (name: string) => PillState
   from: string
   onOpenPill: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void
-  /** The objective's class with Ami (docs/classes.md §7), when there is one. */
-  lesson?: ReactNode
   /** The Practice button, when the bank has questions on this objective. */
   practice: ReactNode
 }) {
@@ -257,7 +254,6 @@ export function ObjectiveCard({
               <Line key={i} line={line} first={i === 0} pillState={pillState} from={from} onOpen={onOpenPill} />
             ))}
           </div>
-          {lesson}
           {practice}
         </div>
         </div>

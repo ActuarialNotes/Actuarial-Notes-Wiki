@@ -1,163 +1,412 @@
-// The pictures on the Upgrade page.
+// The pictures on the Upgrade page, each one a demo to try.
 //
-// Each benefit is shown as a small, static vignette of the surface it opens:
-// the day's plan, the strategy picker, the daily podcast, Analytics, a project
-// attempt. They are drawn the way the redesigned screens are (style guide
-// §13): outlines on the one ground, one text colour, a chosen option a 2px
-// outline with the CheckMark, and the answer colours only where answers are
-// counted (Analytics). They are pictures, not controls: every one is
-// `aria-hidden` and carries no handlers; the card beside it says it in words.
-// Inside the exam in focus (the Upgrade page spreads `examAccentStyle`) the
-// fills and marks take the exam's colour, and each vignette can be handed the
-// exam's own concepts and sections; without them it draws the defaults below.
-// ListenArt and CoworkArt, at the foot, are for benefits not on the page yet
-// and keep the older look until they are.
+// Each benefit is shown as a small working model of the surface it opens, like
+// the "Try me" button on a toy in a shop: tick the day's concepts and skip a
+// day, switch the plan's order, play the episode, change Analytics' span, type
+// a formula into the sheet, slide a Practice Exam's score along the CAS's
+// scale, write the project's report. The rules they move by are the app's own
+// and the figures are a demonstration (lib/proBenefitDemo.ts); nothing here is
+// saved or sent. They are drawn the way the redesigned screens are (style
+// guide §13): outlines on the one ground, one text colour, a chosen option a
+// 2px outline with the CheckMark, and the answer colours only where answers
+// are counted (Analytics). Each frame carries a "Try it" tag until it is first
+// touched. Inside the exam in focus (the Upgrade page spreads
+// `examAccentStyle`) the fills and marks take the exam's colour, and each demo
+// can be handed the exam's own concepts and sections; without them it draws
+// the defaults below. ListenArt and CoworkArt, at the foot, are for benefits
+// not on the page yet and stay still pictures.
 
-import { Car, FileSpreadsheet, Headphones, Pause } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Car, FileSpreadsheet, Headphones, Pause, Play, RotateCcw } from 'lucide-react'
+import { notInPearsonButInExcel } from '@/data/pearsonVueFunctions.json'
 import { CheckMark } from '@/components/CheckMark'
 import { LevelSquare } from '@/components/LevelSquare'
 import { LogoTile } from '@/components/LogoTile'
 import { ANSWER_FILL } from '@/lib/answerState'
 import { examAccentStyle } from '@/lib/examColors'
+import { casGrade, gradeLabel } from '@/lib/practiceExamEstimate'
+import {
+  accuracy, analyticsColumns, cellName, clock, episodeAt, evaluateFormula, marksLost, nextDay, orderSections,
+  PARAGRAPH_WORDS, planBar, perDay, reportState, SHEET, sheetFigure, SPANS, startPlanDemo, suggestedFormula,
+  toggleConcept, type DemoSection, type PlanOrder, type Span,
+} from '@/lib/proBenefitDemo'
+import { useFlipList } from '@/hooks/useFlipList'
 import { cn } from '@/lib/utils'
 
 /** The exam's colour where one is in scope, else the text colour. */
 const ACCENT_FILL = { background: 'var(--exam-accent-vivid, hsl(var(--foreground)))' }
 const ACCENT_TEXT = 'text-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]'
+const ACCENT_OUTLINE = 'outline outline-2 -outline-offset-2 outline-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]'
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+const EASE = 'duration-300 ease-[var(--paper-ease)] motion-reduce:transition-none'
+/** A small outlined control inside a demo. */
+const CHIP = cn('rounded-full border border-border px-2.5 py-1 text-[12px] font-semibold', FOCUS)
 
-/** The frame every vignette sits in, so they read as one set. */
-function ArtFrame({ children, className }: { children: React.ReactNode; className?: string }) {
+/**
+ * The frame every demo sits in, so they read as one set. A demo is a group of
+ * real controls, named for the benefit; a still picture (`still`) is hidden
+ * from assistive technology and takes no pointer.
+ */
+function ArtFrame({ children, className, label, still = false }: {
+  children: React.ReactNode
+  className?: string
+  label?: string
+  still?: boolean
+}) {
+  const [tried, setTried] = useState(false)
+  if (still) {
+    return (
+      <div aria-hidden="true" className={cn('pointer-events-none min-w-0 select-none rounded-[14px] border border-border p-4 text-[13px] leading-tight', className)}>
+        {children}
+      </div>
+    )
+  }
   return (
     <div
-      aria-hidden="true"
-      className={cn(
-        'pointer-events-none min-w-0 select-none rounded-[14px] border border-border p-4 text-[13px] leading-tight',
-        className,
-      )}
+      role="group"
+      aria-label={label ? `Try it: ${label}` : 'Try it'}
+      onPointerDownCapture={() => setTried(true)}
+      onKeyDownCapture={() => setTried(true)}
+      data-pro-demo
+      className={cn('relative min-w-0 select-none rounded-[14px] border border-border p-4 text-[13px] leading-tight', className)}
     >
+      <span
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute -top-2.5 right-3 rounded-full bg-foreground px-2 py-0.5 text-[11px] font-bold text-background transition-opacity',
+          EASE,
+          tried ? 'opacity-0' : 'animate-pulse motion-reduce:animate-none',
+        )}
+      >
+        Try it
+      </span>
       {children}
     </div>
   )
 }
 
-/** A track and its fill in the text colour, with an optional tick on it. */
-function Track({ pct, tick }: { pct: number; tick?: number }) {
-  return (
-    <div className="relative h-2 rounded-full bg-border">
-      <div className="h-full rounded-full" style={{ ...ACCENT_FILL, width: `${pct}%` }} />
+/** A track and its fill in the exam's colour, with an optional tick on it. */
+function Track({ pct, tick, onSeek, label }: { pct: number; tick?: number; onSeek?: (share: number) => void; label?: string }) {
+  const fill = (
+    <>
+      <div className={cn('h-full rounded-full transition-[width]', EASE)} style={{ ...ACCENT_FILL, width: `${Math.min(100, pct)}%` }} />
       {tick !== undefined && (
-        <span className="absolute -top-1 h-4 w-0.5 bg-foreground" style={{ left: `${tick}%` }} />
+        <span className={cn('absolute -top-1 h-4 w-0.5 bg-foreground transition-[left]', EASE)} style={{ left: `${Math.min(100, tick)}%` }} />
       )}
+    </>
+  )
+  if (!onSeek) return <div className="relative h-2 rounded-full bg-border">{fill}</div>
+  return (
+    <div
+      role="slider"
+      tabIndex={0}
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(pct)}
+      className={cn('relative -my-2 cursor-pointer py-2', FOCUS)}
+      onPointerDown={e => {
+        const box = e.currentTarget.getBoundingClientRect()
+        onSeek(Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)))
+      }}
+      onKeyDown={e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); onSeek(Math.min(1, pct / 100 + 0.05)) }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); onSeek(Math.max(0, pct / 100 - 0.05)) }
+      }}
+    >
+      <div className="relative h-2 rounded-full bg-border">{fill}</div>
     </div>
   )
 }
 
-const PLAN_CONCEPTS = ['Bayes Theorem', 'Poisson Distribution', 'Annuity Immediate', 'Loss Development']
+const PLAN_CONCEPTS = ['Bayes Theorem', 'Poisson Distribution', 'Annuity Immediate', 'Loss Development', 'Expected Value', 'Variance']
 
-/** The plan: a day's concepts, two done, and the syllabus bar with the plan's tick on it. */
+/**
+ * The plan: tick the day's concepts and the syllabus bar fills to the plan's
+ * tick; skip to the next day and what wasn't ticked stays at the top, with the
+ * rest spread over the days left.
+ */
 export function StudyPlanArt({ concepts, daysLeft }: { concepts?: string[]; daysLeft?: number | null }) {
-  const names = concepts && concepts.length >= 2 ? concepts.slice(0, 4) : PLAN_CONCEPTS
-  const rows = names.map((name, i) => ({ name, done: i < 2, level: i < 2 ? 'level1' as const : 'new' as const }))
-  const days = daysLeft ?? 42
+  const pool = concepts && concepts.length >= 2 ? concepts : PLAN_CONCEPTS
+  const start = useMemo(() => startPlanDemo(pool, daysLeft ?? 42), [pool, daysLeft])
+  const [plan, setPlan] = useState(start)
+  useEffect(() => setPlan(start), [start])
+  const { pct } = planBar(plan)
+  const daily = perDay(plan.remaining - plan.done.length, plan.daysLeft - 1)
+  const todayPct = plan.today.length ? (plan.done.length / plan.today.length) * 100 : 100
   return (
-    <ArtFrame className="flex flex-col gap-3">
+    <ArtFrame label="Know What to Study Each Day" className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
         <span className="font-bold">Today</span>
-        <span>Exam in {days} {days === 1 ? 'day' : 'days'}</span>
+        <span className="tabular-nums">Exam in {plan.daysLeft} {plan.daysLeft === 1 ? 'day' : 'days'}</span>
       </div>
-      <ul className="flex flex-col gap-2">
-        {rows.map(row => (
-          <li key={row.name} className="flex items-center gap-2.5">
-            <LevelSquare state={row.level} size="sm" decorative />
-            <span className="min-w-0 flex-1 truncate">{row.name}</span>
-            {row.done && <CheckMark className={cn('h-4 w-4', ACCENT_TEXT)} />}
-          </li>
-        ))}
+      <ul className="flex flex-col gap-1">
+        {plan.today.map(name => {
+          const done = plan.done.includes(name)
+          return (
+            <li key={name}>
+              <button
+                type="button"
+                aria-pressed={done}
+                onClick={() => setPlan(p => toggleConcept(p, name))}
+                className={cn('-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2.5 rounded-[8px] px-1.5 py-0.5 text-left', FOCUS)}
+              >
+                <LevelSquare state={done ? 'level1' : 'new'} size="sm" decorative />
+                <span className="min-w-0 flex-1 truncate">{name}</span>
+                <CheckMark className={cn('h-4 w-4 transition-opacity', EASE, ACCENT_TEXT, done ? 'opacity-100' : 'opacity-0')} />
+              </button>
+            </li>
+          )
+        })}
       </ul>
       <div className="flex flex-col gap-2 pt-1">
-        <Track pct={38} tick={36} />
-        <div className="flex justify-between">
-          <span className="font-semibold">Syllabus 38%</span>
-          <span>On pace</span>
+        <Track pct={todayPct} />
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="font-semibold tabular-nums">{plan.done.length === plan.today.length ? 'Done for today' : `${plan.done.length} of ${plan.today.length} done`}</span>
+          <span className="tabular-nums">Syllabus {pct}%</span>
         </div>
+      </div>
+      <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
+        <span className="min-w-0 text-[12px]">
+          {plan.daysLeft > 1 ? `Then ${daily} a day` : 'Exam tomorrow'}
+        </span>
+        <span className="flex shrink-0 gap-1.5">
+          <button type="button" onClick={() => setPlan(start)} aria-label="Start over" className={cn(CHIP, 'px-2')}>
+            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => setPlan(p => nextDay(p, pool))} disabled={plan.daysLeft <= 1} className={cn(CHIP, 'disabled:opacity-40')}>
+            Next day
+          </button>
+        </span>
       </div>
     </ArtFrame>
   )
 }
 
-/** The strategy step: the two ways a plan can order the syllabus, one chosen. */
-export function StrategyArt() {
+const DEFAULT_SECTIONS: DemoSection[] = [
+  { name: 'Introduction', weight: 10 },
+  { name: 'Ratemaking', weight: 45 },
+  { name: 'Reserving', weight: 35 },
+  { name: 'Professionalism', weight: 10 },
+]
+
+/** The strategy step: the two ways a plan can order the syllabus, and the sections taken in that order. */
+export function StrategyArt({ sections }: { sections?: DemoSection[] }) {
+  const all = sections && sections.length >= 2 ? sections : DEFAULT_SECTIONS
+  const weighted = all.some(s => s.weight !== all[0].weight)
+  const [order, setOrder] = useState<PlanOrder>('heaviest')
+  const rows = orderSections(all, order).slice(0, 4)
+  const max = Math.max(...all.map(s => s.weight))
+  const listRef = useFlipList<HTMLOListElement>(`${order}:${rows.map(r => r.name).join('|')}`)
+  const option = (value: PlanOrder, text: string) => {
+    const on = order === value
+    return (
+      <button
+        type="button"
+        role="radio"
+        aria-checked={on}
+        onClick={() => setOrder(value)}
+        className={cn(
+          'flex items-center gap-2 rounded-[12px] px-3 py-2.5 text-left font-semibold',
+          on ? 'border-2 border-foreground' : 'border border-border',
+          FOCUS,
+        )}
+      >
+        <span className="min-w-0 flex-1">{text}</span>
+        {on && <CheckMark className={cn('h-4 w-4', ACCENT_TEXT)} />}
+      </button>
+    )
+  }
   return (
-    <ArtFrame className="flex flex-col gap-2">
-      <div className="rounded-[12px] border border-border px-3 py-2.5 font-semibold">Syllabus order</div>
-      <div className="flex items-center gap-2 rounded-[12px] border-2 border-foreground px-3 py-2.5">
-        <span className="min-w-0 flex-1 font-semibold">Heaviest topics first</span>
-        <CheckMark className={cn('h-4 w-4', ACCENT_TEXT)} />
+    <ArtFrame label="Study the Heaviest Topics First" className="flex flex-col gap-3">
+      <div role="radiogroup" aria-label="Order" className="flex flex-col gap-2">
+        {option('syllabus', 'Syllabus order')}
+        {option('heaviest', 'Heaviest topics first')}
       </div>
+      <ol ref={listRef} className="flex flex-col gap-1.5 text-[12px]" aria-label="The plan takes">
+        {rows.map((s, i) => (
+          <li key={s.name} data-flip={s.name} className="flex items-center gap-2">
+            <span className="w-3 shrink-0 font-bold tabular-nums">{i + 1}</span>
+            <span className="min-w-0 flex-1 truncate">{s.name}</span>
+            {weighted && (
+              <span className="flex w-16 shrink-0 items-center gap-1.5">
+                <span className="h-1.5 rounded-full" style={{ ...ACCENT_FILL, width: `${Math.max(8, (s.weight / max) * 100)}%` }} />
+                <span className="tabular-nums">{Math.round(s.weight)}%</span>
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
     </ArtFrame>
   )
 }
 
 /**
- * A project attempt under way: the brief's tile (drawn here from its parts so
- * this chunk doesn't carry the brief catalogue), a line of the model in R, and
- * the report against the word limit. The tile is PCPA's colour unless an exam
- * is in scope.
+ * A project attempt: switch Rehearsal and Practice, run the model in R, and
+ * write the report up to its word limit.
  */
-export function ProjectArt({ inExam = false }: { inExam?: boolean }) {
+export function ProjectArt({ inExam = false, limit = 1250 }: { inExam?: boolean; limit?: number }) {
+  const [mode, setMode] = useState<'Rehearsal' | 'Practice'>('Rehearsal')
+  const [run, setRun] = useState<'idle' | 'running' | 'done'>('idle')
+  const [words, setWords] = useState(912)
+  useEffect(() => {
+    if (run !== 'running') return
+    const id = setTimeout(() => setRun('done'), 900)
+    return () => clearTimeout(id)
+  }, [run])
+  const state = reportState(words, limit)
   return (
-    <ArtFrame className="flex flex-col gap-3">
+    <ArtFrame label="Rehearse a project" className="flex flex-col gap-3">
       <div className="flex items-center gap-2.5">
         <LogoTile size="sm" style={inExam ? undefined : examAccentStyle('CAS-PCPA')} className="bg-[var(--exam-accent-vivid)] text-white">
           <Car className="h-3.5 w-3.5" />
         </LogoTile>
         <span className="min-w-0 flex-1 truncate font-bold">Collision Claim Severity</span>
-        <span className="shrink-0 rounded-full border border-foreground px-2 py-0.5 text-[12px] font-semibold">Rehearsal</span>
+        <button
+          type="button"
+          onClick={() => setMode(m => (m === 'Rehearsal' ? 'Practice' : 'Rehearsal'))}
+          aria-label={`${mode}. Switch to ${mode === 'Rehearsal' ? 'Practice' : 'Rehearsal'}`}
+          className={cn('shrink-0 rounded-full border border-foreground px-2 py-0.5 text-[12px] font-semibold', FOCUS)}
+        >
+          {mode}
+        </button>
       </div>
-      <div className="truncate rounded-[8px] border border-border px-2.5 py-2 font-mono text-[12px]">
-        fit &lt;- glm(severity ~ ., family = Gamma(link = &quot;log&quot;))
+      <p className="-mt-1.5 text-[12px]">{mode === 'Rehearsal' ? '16 days to submit. Feedback after you submit.' : 'No deadline. The report is checked as you write.'}</p>
+      <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1 truncate rounded-[8px] border border-border px-2.5 py-2 font-mono text-[12px]">
+          fit &lt;- glm(severity ~ ., family = Gamma(link = &quot;log&quot;))
+        </div>
+        <button
+          type="button"
+          onClick={() => setRun('running')}
+          disabled={run === 'running'}
+          aria-label="Run the code"
+          className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-foreground', FOCUS)}
+        >
+          <Play className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />
+        </button>
       </div>
+      <p className="-mt-1.5 font-mono text-[12px]" aria-live="polite">
+        {run === 'running' ? 'Running…' : run === 'done' ? '> Model fitted. Submit to score it on new data.' : ' '}
+      </p>
       <div className="flex flex-col gap-2">
         <div className="flex justify-between">
           <span className="font-semibold">Report</span>
-          <span className="tabular-nums">912 / 1,250 words</span>
+          <span className={cn('tabular-nums', state === 'over' && 'font-semibold text-answer-incorrect')}>
+            {words.toLocaleString('en-US')} / {limit.toLocaleString('en-US')} words
+          </span>
         </div>
-        <Track pct={73} />
+        <Track pct={(words / limit) * 100} />
+      </div>
+      <div className="flex justify-end gap-1.5">
+        {state === 'over' ? (
+          <button type="button" onClick={() => setWords(limit - 38)} className={CHIP}>Cut to fit</button>
+        ) : (
+          <button type="button" onClick={() => setWords(w => w + PARAGRAPH_WORDS)} className={CHIP}>Write a paragraph</button>
+        )}
       </div>
     </ArtFrame>
   )
 }
 
-const SHEET_ROWS: string[][] = [
-  ['AY', '12', '24', '36'],
-  ['2022', '410', '480', '500'],
-  ['2023', '430', '505', ''],
-  ['2024', '455', '', ''],
-]
+const BLOCKED_IN_PEARSON = new Set(notInPearsonButInExcel)
 
-/** Open in spreadsheet: a question's triangle laid out, a formula in the bar. */
+/**
+ * Open in spreadsheet: a question's triangle. Tap an empty cell and its
+ * chain-ladder formula is in the bar; press Enter to work it out, or type
+ * your own. On Pearson VUE's sheet a function it doesn't have is refused.
+ */
 export function SpreadsheetArt({ name }: { name?: string | null }) {
+  const [filled, setFilled] = useState<Record<string, number>>({})
+  const [selected, setSelected] = useState<[number, number]>([2, 3])
+  const [formula, setFormula] = useState(suggestedFormula(2, 3))
+  const [message, setMessage] = useState<string | null>(null)
+  const pearson = name !== 'Excel'
+  const value = (r: number, c: number): number | null => {
+    const key = cellName(r, c)
+    if (key in filled) return filled[key]
+    const raw = SHEET[r]?.[c]
+    if (r === 0 || c === 0 || !raw) return null
+    return Number(raw)
+  }
+  const pick = (r: number, c: number) => {
+    setSelected([r, c])
+    setMessage(null)
+    const key = cellName(r, c)
+    const empty = !SHEET[r][c]
+    setFormula(empty && !(key in filled) ? suggestedFormula(r, c) : SHEET[r][c] ? SHEET[r][c] : `=${sheetFigure(filled[key])}`)
+  }
+  const commit = () => {
+    const [r, c] = selected
+    if (SHEET[r][c]) { setMessage('That cell is part of the question.'); return }
+    const result = evaluateFormula(formula, value, pearson ? BLOCKED_IN_PEARSON : new Set())
+    if (result.ok) {
+      setFilled(f => ({ ...f, [cellName(r, c)]: result.value }))
+      setMessage(null)
+      const next = [[2, 3], [3, 2], [3, 3]].find(([nr, nc]) => !(cellName(nr, nc) in filled) && !(nr === r && nc === c))
+      if (next) { setSelected([next[0], next[1]]); setFormula(suggestedFormula(next[0], next[1])) }
+    } else if (result.reason === 'blocked') {
+      setMessage(`${result.name} isn’t on Pearson VUE’s list of functions.`)
+    } else if (result.reason === 'unknown') {
+      setMessage(`This demo knows SUM, PRODUCT, AVERAGE, MIN, MAX and ROUND. ${result.name} isn’t one of them.`)
+    } else {
+      setMessage('That formula doesn’t work out. Try =C3*D2/C2.')
+    }
+  }
   return (
-    <ArtFrame className="flex flex-col gap-2.5">
+    <ArtFrame label="Practice in the spreadsheet" className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2">
-        <div className="min-w-0 flex-1 truncate rounded-[8px] border border-border px-2.5 py-2 font-mono text-[12px]">
-          <span className="font-bold">D3</span> =C3*D2/C2
-        </div>
+        <label className="flex min-w-0 flex-1 items-center gap-1.5 rounded-[8px] border border-border px-2.5 py-1.5 font-mono text-[12px] focus-within:border-foreground">
+          <span className="shrink-0 font-bold">{cellName(...selected)}</span>
+          <input
+            value={formula}
+            onChange={e => { setFormula(e.target.value); setMessage(null) }}
+            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); commit() } }}
+            aria-label={`Formula for ${cellName(...selected)}`}
+            autoCapitalize="characters"
+            autoCorrect="off"
+            spellCheck={false}
+            className="min-w-0 flex-1 bg-transparent outline-none"
+          />
+        </label>
+        <button type="button" onClick={commit} className={cn(CHIP, 'shrink-0 border-foreground')}>Enter</button>
         {name && <span className="shrink-0 rounded-full border border-foreground px-2 py-0.5 text-[12px] font-semibold">{name}</span>}
       </div>
       <div className="grid grid-cols-4 overflow-hidden rounded-[8px] border border-border tabular-nums">
-        {SHEET_ROWS.flatMap((row, r) => row.map((cell, c) => (
-          <div
-            key={`${r}-${c}`}
-            className={cn(
-              'border-b border-r border-border px-2 py-1.5 text-right [&:nth-child(4n)]:border-r-0 [&:nth-last-child(-n+4)]:border-b-0',
-              (r === 0 || c === 0) && 'font-bold',
-              r === 2 && c === 3 && 'outline outline-2 -outline-offset-2 outline-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]',
-            )}
-          >
-            {cell || '\u00a0'}
-          </div>
-        )))}
+        {SHEET.flatMap((row, r) => row.map((cell, c) => {
+          const key = cellName(r, c)
+          const shown = cell || (key in filled ? sheetFigure(filled[key]) : '')
+          const isSel = selected[0] === r && selected[1] === c
+          const head = r === 0 || c === 0
+          return (
+            <button
+              type="button"
+              key={key}
+              disabled={head}
+              onClick={() => pick(r, c)}
+              aria-label={`${key}${shown ? `, ${shown}` : ', empty'}`}
+              className={cn(
+                'border-b border-r border-border px-2 py-1.5 text-right [&:nth-child(4n)]:border-r-0 [&:nth-last-child(-n+4)]:border-b-0',
+                head && 'font-bold',
+                !cell && key in filled && cn('font-semibold', ACCENT_TEXT),
+                isSel && ACCENT_OUTLINE,
+                FOCUS,
+              )}
+            >
+              {shown || ' '}
+            </button>
+          )
+        }))}
+      </div>
+      <div className="flex min-h-[1.25rem] items-start justify-between gap-2 text-[12px]" aria-live="polite">
+        <span className={cn('min-w-0', message && 'text-answer-incorrect')}>
+          {message ?? (Object.keys(filled).length ? 'Filled in by your formula.' : 'Tap an empty cell, then Enter.')}
+        </span>
+        {Object.keys(filled).length > 0 && (
+          <button type="button" onClick={() => { setFilled({}); pick(2, 3) }} aria-label="Start over" className={cn(CHIP, 'shrink-0 px-2')}>
+            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+          </button>
+        )}
       </div>
     </ArtFrame>
   )
@@ -166,14 +415,27 @@ export function SpreadsheetArt({ name }: { name?: string | null }) {
 // A Practice Exam's debrief: the estimated grade, then its sections.
 const DEBRIEF_LINES = ['Lost 6 of 24 points, 1 hr 52 min of 1 hr 45 min', 'Lost 3 of 29 points, 1 hr 30 min of 2 hr 7 min']
 
+/** The debrief: slide the score and the grade moves along the CAS's 0 to 10 scale. */
 export function DebriefArt({ sitting, sections }: { sitting?: string | null; sections?: string[] }) {
   const names = sections && sections.length > 0 ? sections.slice(0, 2) : ['Ratemaking', 'Reserving']
+  const [share, setShare] = useState(93)
+  const grade = casGrade(share / 100)
   return (
-    <ArtFrame className="flex flex-col gap-2.5">
+    <ArtFrame label="See your grade on the CAS’s scale" className="flex flex-col gap-2.5">
       <div className="flex items-baseline gap-2.5">
-        <span className={cn('text-[32px] font-bold leading-none tabular-nums', ACCENT_TEXT)}>5</span>
-        <span className="text-[13px]">93% of the {sitting ?? 'Fall 2019'} pass mark</span>
+        <span className={cn('min-w-[1.5ch] text-[32px] font-bold leading-none tabular-nums', ACCENT_TEXT)}>{gradeLabel(grade)}</span>
+        <span className="text-[13px] tabular-nums">{share}% of the {sitting ?? 'Fall 2019'} pass mark</span>
       </div>
+      <input
+        type="range"
+        min={30}
+        max={120}
+        step={1}
+        value={share}
+        onChange={e => setShare(Number(e.target.value))}
+        aria-label="Your score, as a share of the pass mark"
+        className="w-full accent-[var(--exam-accent-vivid,hsl(var(--foreground)))]"
+      />
       <ul className="flex flex-col text-[12px]">
         {names.map((name, i) => [name, DEBRIEF_LINES[i]]).map(([name, line]) => (
           <li key={name} className="border-b border-border py-1 last:border-b-0">
@@ -186,60 +448,112 @@ export function DebriefArt({ sitting, sections }: { sitting?: string | null; sec
   )
 }
 
-// A studied day's answers: how many were right, how many missed.
-const ANSWER_DAYS: { right: number; missed: number }[] = [
-  { right: 3, missed: 3 }, { right: 6, missed: 4 }, { right: 0, missed: 0 },
-  { right: 8, missed: 4 }, { right: 6, missed: 2 }, { right: 10, missed: 4 },
-  { right: 0, missed: 0 }, { right: 7, missed: 2 }, { right: 9, missed: 2 },
-  { right: 6, missed: 1 },
-]
-
-/** Analytics: accuracy over a span, each day's answers, and the marks a section cost. */
-export function AnalyticsArt({ section }: { section?: string | null }) {
-  const max = Math.max(...ANSWER_DAYS.map(d => d.right + d.missed))
+/** Analytics: pick a span, tap a column for its day, and step through the marks each section cost. */
+export function AnalyticsArt({ section, sections }: { section?: string | null; sections?: string[] }) {
+  const [span, setSpan] = useState<Span>(30)
+  const [picked, setPicked] = useState<number | null>(null)
+  const [lossAt, setLossAt] = useState(0)
+  const columns = useMemo(() => analyticsColumns(span), [span])
+  const names = sections && sections.length > 0 ? sections : [section ?? 'Loss Development', 'Ratemaking', 'Credibility']
+  const losses = marksLost(names, span)
+  const loss = losses[lossAt % Math.max(1, losses.length)]
+  const max = Math.max(...columns.map(d => d.right + d.missed), 1)
+  const col = picked !== null ? columns[picked] : null
   return (
-    <ArtFrame className="flex flex-col gap-3">
+    <ArtFrame label="Analyze where you’re losing marks" className="flex flex-col gap-3">
       <div className="flex items-baseline gap-2">
-        <span className="text-[28px] font-bold leading-none tabular-nums">74%</span>
-        <span className="min-w-0 flex-1 font-medium">accuracy</span>
-        <span>30 days</span>
+        <span className="text-[28px] font-bold leading-none tabular-nums">
+          {col ? (col.right + col.missed ? Math.round((col.right / (col.right + col.missed)) * 100) : 0) : accuracy(columns)}%
+        </span>
+        <span className="min-w-0 flex-1 truncate font-medium">{col ? col.label : 'accuracy'}</span>
+        <span role="radiogroup" aria-label="Span" className="flex shrink-0 gap-1">
+          {SPANS.map(s => (
+            <button
+              key={s}
+              type="button"
+              role="radio"
+              aria-checked={span === s}
+              onClick={() => { setSpan(s); setPicked(null) }}
+              className={cn('rounded-full px-1.5 py-0.5 text-[12px] font-semibold tabular-nums', span === s ? 'bg-pick text-pick-foreground' : '', FOCUS)}
+            >
+              {s}d
+            </button>
+          ))}
+        </span>
       </div>
       <div className="flex h-12 items-end gap-1">
-        {ANSWER_DAYS.map((d, i) => (
-          <div key={i} className="flex h-full flex-1 flex-col justify-end gap-0.5">
-            {d.missed > 0 && (
-              <div className={cn('rounded-sm', ANSWER_FILL.incorrect)} style={{ height: `${(d.missed / max) * 100}%` }} />
+        {columns.map((d, i) => (
+          <button
+            key={`${span}-${i}`}
+            type="button"
+            aria-label={`${d.label}: ${d.right} right, ${d.missed} missed`}
+            aria-pressed={picked === i}
+            onClick={() => setPicked(p => (p === i ? null : i))}
+            className={cn(
+              'flex h-full flex-1 flex-col justify-end gap-0.5 rounded-sm transition-opacity',
+              EASE,
+              picked !== null && picked !== i && 'opacity-35',
+              FOCUS,
             )}
-            {d.right > 0 && (
-              <div className={cn('rounded-sm', ANSWER_FILL.correct)} style={{ height: `${(d.right / max) * 100}%` }} />
-            )}
-          </div>
+          >
+            {d.missed > 0 && <span className={cn('block rounded-sm transition-[height]', EASE, ANSWER_FILL.incorrect)} style={{ height: `${(d.missed / max) * 100}%` }} />}
+            {d.right > 0 && <span className={cn('block rounded-sm transition-[height]', EASE, ANSWER_FILL.correct)} style={{ height: `${(d.right / max) * 100}%` }} />}
+          </button>
         ))}
       </div>
-      <div className="flex items-baseline justify-between border-t border-border pt-3">
+      <button
+        type="button"
+        onClick={() => setLossAt(i => i + 1)}
+        aria-label={loss ? `Marks lost: ${loss.name}, ${loss.marks}. Show the next section` : 'Marks lost'}
+        className={cn('-mx-1 flex items-baseline justify-between rounded-[8px] border-t border-border px-1 pt-3 text-left', FOCUS)}
+      >
         <span className="shrink-0 font-semibold">Marks lost</span>
-        <span className="min-w-0 truncate pl-3">{section ?? 'Loss Development'} 4.5</span>
-      </div>
+        <span className="min-w-0 truncate pl-3 tabular-nums">{loss ? `${loss.name} ${loss.marks}` : '0'}</span>
+      </button>
     </ArtFrame>
   )
 }
 
-/** The daily podcast, playing, over the concept it is on. */
-export function PodcastArt({ concept }: { concept?: string | null }) {
+const EPISODE_SECONDS = 663
+
+/** The daily podcast: play it, and the episode reads through the day's concepts, a part at a time. */
+export function PodcastArt({ concept, concepts }: { concept?: string | null; concepts?: string[] }) {
+  const list = concepts && concepts.length > 0 ? concepts.slice(0, 4) : [concept ?? 'Poisson Distribution', 'Bayes Theorem', 'Loss Development']
+  const [at, setAt] = useState(252)
+  const [playing, setPlaying] = useState(false)
+  useEffect(() => {
+    if (!playing) return
+    // A demo second is twelve of the episode's, so the parts go by while you watch.
+    const id = setInterval(() => setAt(t => {
+      const next = t + 6
+      if (next >= EPISODE_SECONDS) { setPlaying(false); return EPISODE_SECONDS }
+      return next
+    }), 500)
+    return () => clearInterval(id)
+  }, [playing])
+  const now = episodeAt(at, EPISODE_SECONDS, list)
   return (
-    <ArtFrame className="flex flex-col gap-3">
+    <ArtFrame label="Listen to your study plan" className="flex flex-col gap-3">
       <div className="flex items-center gap-2.5">
-        <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-current', ACCENT_TEXT)}>
-          <Headphones className="h-4 w-4" />
-        </span>
+        <button
+          type="button"
+          onClick={() => { if (at >= EPISODE_SECONDS) setAt(0); setPlaying(p => !p) }}
+          aria-label={playing ? 'Pause' : 'Play'}
+          aria-pressed={playing}
+          className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-current', ACCENT_TEXT, FOCUS)}
+        >
+          {playing
+            ? <Pause className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />
+            : at > 0 && at < EPISODE_SECONDS ? <Play className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" /> : <Headphones className="h-4 w-4" aria-hidden="true" />}
+        </button>
         <span className="min-w-0 flex-1 truncate font-bold">Listen to today’s plan</span>
         <span className="shrink-0">11 min</span>
       </div>
       <div className="flex flex-col gap-2">
-        <Track pct={38} />
-        <div className="flex justify-between">
-          <span className="truncate">{concept ?? 'Poisson Distribution'}</span>
-          <span className="shrink-0 tabular-nums">4:12 / 11:03</span>
+        <Track pct={(at / EPISODE_SECONDS) * 100} label="Episode position" onSeek={share => setAt(Math.round(share * EPISODE_SECONDS))} />
+        <div className="flex justify-between gap-2">
+          <span className="min-w-0 truncate" aria-live="polite">{now.concept}<span className="font-semibold"> · {now.part}</span></span>
+          <span className="shrink-0 tabular-nums">{clock(at)} / {clock(EPISODE_SECONDS)}</span>
         </div>
       </div>
     </ArtFrame>
@@ -255,7 +569,7 @@ const PLAYED = 11
 /** Listen — a page read aloud, the sentence being spoken highlighted. */
 export function ListenArt() {
   return (
-    <ArtFrame className={OLD_FRAME}>
+    <ArtFrame still className={OLD_FRAME}>
       <div className="rounded-md bg-card p-3 shadow-sm">
         <p className="text-[11px] leading-relaxed text-muted-foreground">
           The chain ladder method projects{' '}
@@ -286,7 +600,7 @@ export function ListenArt() {
 /** Cowork — a deliverable's exhibit, columns laid out and ready for Excel. */
 export function CoworkArt() {
   return (
-    <ArtFrame className={cn(OLD_FRAME, 'bg-violet-500/5 ring-violet-500/20')}>
+    <ArtFrame still className={cn(OLD_FRAME, 'bg-violet-500/5 ring-violet-500/20')}>
       <div className="rounded-md bg-card p-2.5 shadow-sm">
         <div className="mb-2 flex items-center gap-1.5">
           <FileSpreadsheet className="h-3.5 w-3.5 text-violet-500" />

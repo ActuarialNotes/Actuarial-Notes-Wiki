@@ -24,10 +24,12 @@ export interface UpgradeExam {
   key: string
   /** "Exam FAM", "Exam MAS-I", "PCPA". */
   label: string
-  /** Its first few concepts, in syllabus order. */
+  /** Its first dozen concepts, in syllabus order. */
   concepts: string[]
   /** Its sections, heaviest first, without their letters. */
   sections: string[]
+  /** Its sections in syllabus order, each with its weight (the middle of its range; 1 when unweighted). */
+  syllabusSections: { name: string; weight: number }[]
   /** Days to the reader's exam date, or null with no date (or one passed). */
   daysLeft: number | null
   /** The spreadsheet it is sat with, by name, or null. */
@@ -67,14 +69,15 @@ export function upgradeExam(
   for (const topic of syllabus.topics) {
     for (const c of topic.concepts) {
       if (!concepts.includes(c.name)) concepts.push(c.name)
-      if (concepts.length >= 4) break
+      if (concepts.length >= 12) break
     }
-    if (concepts.length >= 4) break
+    if (concepts.length >= 12) break
   }
 
-  const sections = syllabus.topics
+  const syllabusSections = syllabus.topics
     .map((t, i) => ({ name: sectionName(t.name), weight: parseSectionWeight(t.weight), i }))
     .filter(t => t.name)
+  const sections = [...syllabusSections]
     .sort((a, b) => b.weight - a.weight || a.i - b.i)
     .map(t => t.name)
 
@@ -87,6 +90,7 @@ export function upgradeExam(
     label: upgradeExamLabel(syllabus),
     concepts,
     sections,
+    syllabusSections: syllabusSections.map(({ name, weight }) => ({ name, weight })),
     daysLeft: days !== null && days > 0 ? days : null,
     spreadsheet: spreadsheetProfileFor(key)?.name ?? null,
     gradeSitting: newest ? `${newest.session} ${newest.year}` : null,

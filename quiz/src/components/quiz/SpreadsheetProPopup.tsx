@@ -25,7 +25,7 @@ export default function SpreadsheetProPopup({ profile, onClose }: {
   return (
     <Popup onClose={onClose} labelledBy={titleId} layer="z-[90]">
       <PopupTitle id={titleId}>The spreadsheet comes with Pro</PopupTitle>
-      <SpreadsheetArt />
+      <SpreadsheetArt name={profile.name} />
       <p className="text-[17px] leading-normal">
         Work this question in a spreadsheet beside it that already holds its tables. {onExamDay}
       </p>

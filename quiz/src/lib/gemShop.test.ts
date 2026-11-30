@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   MYTHICAL_CHARACTERS, REAL_CHARACTERS, SHOP_FAMILIES, SHOP_ITEMS, affordableCount, collection, gemsToGo, itemById,
-  itemState, mythicalOpen, savingGoal,
+  itemState, mythicalOpen, savingGoal, awayLine, formatGems, purchaseErrorMessage,
 } from './gemShop'
 
 const none = new Set<string>()
@@ -16,8 +16,19 @@ describe('the catalogue', () => {
       expect(family.items[0].kind).toBe('character')
       expect(family.items.slice(1).every(i => i.kind === 'skin' && i.animal === family.animal)).toBe(true)
     }
-    // Only the characters with skins have a family on the Skins shelf.
-    expect(SHOP_FAMILIES.map(f => f.animal)).toEqual(['fox', 'koala', 'frog', 'owl', 'wolf', 'octopus'])
+    // Every real animal has a family of skins; the mythical ones have none.
+    expect(SHOP_FAMILIES.map(f => f.animal)).toEqual(REAL_CHARACTERS.map(c => c.animal))
+    for (const family of SHOP_FAMILIES) expect(family.items).toHaveLength(3)
+  })
+
+  it('prices a new animal above a new colour of one', () => {
+    const price = (kind: 'character' | 'skin', rarity: string) =>
+      [...new Set(SHOP_ITEMS.filter(i => i.kind === kind && i.rarity === rarity).map(i => i.price))]
+    expect(price('skin', 'common')).toEqual([150])
+    expect(price('skin', 'rare')).toEqual([400])
+    expect(price('character', 'common')).toEqual([400])
+    expect(price('character', 'rare')).toEqual([800])
+    expect(price('character', 'mythic')).toEqual([3000])
   })
 
   it('counts the free characters as collected', () => {
@@ -44,19 +55,21 @@ describe('itemState', () => {
   })
 
   it('sets the price against the balance', () => {
-    expect(itemState(owl, ctx({ balance: 50 }))).toBe('affordable')
-    expect(itemState(owl, ctx({ balance: 49 }))).toBe('short')
+    expect(itemState(owl, ctx({ balance: 800 }))).toBe('affordable')
+    expect(itemState(owl, ctx({ balance: 799 }))).toBe('short')
   })
 })
 
 describe('the goal', () => {
   it('is the cheapest thing out of reach, skins only once their character is owned', () => {
-    expect(savingGoal(none, 5)?.price).toBe(10)
-    // The cheapest out of reach is a 25-gem animal; past 25, a free character's rare skin
-    // is in reach of the goal, and a bought character's isn't yet.
-    expect(savingGoal(none, 20)?.id).toBe('character:bear')
-    expect(savingGoal(none, 30)?.id).toBe('fox:arctic')
-    expect(savingGoal(new Set(['fox:arctic', 'koala:slate', 'frog:tropical']), 30)?.id).toBe('character:owl')
+    expect(savingGoal(none, 5)?.price).toBe(150)
+    // Past the basic skins, a free character's rare skin comes before a new
+    // animal at the same price (the shelf's order), and a bought character's
+    // skins aren't in reach of the goal yet.
+    expect(savingGoal(none, 200)?.id).toBe('fox:arctic')
+    const rares = new Set(['fox:arctic', 'koala:slate', 'frog:tropical'])
+    expect(savingGoal(rares, 200)?.id).toBe('character:bear')
+    expect(savingGoal(rares, 500)?.id).toBe('character:owl')
   })
 
   it('keeps a pinned goal until it is owned', () => {
@@ -66,7 +79,7 @@ describe('the goal', () => {
 
   it('is none when everything left is affordable', () => {
     expect(savingGoal(none, 10_000)).toBeNull()
-    expect(affordableCount(none, 10)).toBe(3)
+    expect(affordableCount(none, 150)).toBe(3)
   })
 
   it('counts the gems to go, never below none', () => {
@@ -91,5 +104,24 @@ describe('the mythical shelf', () => {
     const almost = new Set([...allReal].filter(id => id !== 'character:panda'))
     expect(savingGoal(almost, 0, null, REAL_CHARACTERS.concat(MYTHICAL_CHARACTERS))?.id).toBe('character:panda')
     expect(affordableCount(none, 9999, MYTHICAL_CHARACTERS)).toBe(0)
+  })
+})
+
+describe('the words', () => {
+  it('prints gems with thousands marked', () => {
+    expect(formatGems(3000)).toBe('3,000')
+    expect(formatGems(150)).toBe('150')
+  })
+
+  it('counts a goal in days of study, or in gems with no pace yet', () => {
+    expect(awayLine(450, 2)).toBe('About 2 days of study away.')
+    expect(awayLine(100, 1)).toBe('About 1 day of study away.')
+    expect(awayLine(450, null)).toBe('450 gems to go.')
+  })
+
+  it('turns the database\'s refusals into the shop\'s words', () => {
+    expect(purchaseErrorMessage('insufficient gems')).toBe('Not enough gems yet.')
+    expect(purchaseErrorMessage('character not owned')).toBe('Get the character first, then its skins.')
+    expect(purchaseErrorMessage('something else')).toBe('something else')
   })
 })

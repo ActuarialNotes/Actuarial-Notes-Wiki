@@ -1,16 +1,18 @@
 // The Gem Shop as data (pages/GemShop.tsx): the things gems buy, laid out as
-// six families (a character and its skins), what a reader owns of them, what
+// a family per real animal (a character and its skins), what a reader owns of them, what
 // each one's button says, and the one thing the reader is saving for.
 //
-// A gem is paid for every right answer (stores/quizStore.ts, `award_gems` with
-// the quiz's correct count), so a gap in gems is that many right answers.
+// Gems are paid by the database: 10 a point of credit for a quiz's answers,
+// and more for quests and Today's Study Plan (lib/gemEconomy.ts,
+// docs/gem-economy.md). The database also charges the prices below
+// (gem_prices); gemEconomy.test.ts holds the two copies together.
 
 import type { AnimalType } from './avatar'
 import { CHARACTERS, type CharacterRarity } from './characters'
 import { COSMETICS } from './cosmetics'
 
 export interface ShopItem {
-  /** The id `purchase_cosmetic` is called with (`character:owl`, `owl:snowy`). */
+  /** The id `purchase_item` is called with (`character:owl`, `owl:snowy`). */
   id: string
   kind: 'character' | 'skin'
   animal: AnimalType
@@ -44,7 +46,7 @@ export const REAL_CHARACTERS: readonly ShopItem[] = CHARACTER_ITEMS.filter(c => 
 export const MYTHICAL_CHARACTERS: readonly ShopItem[] = CHARACTER_ITEMS.filter(c => c.mythical)
 
 // The Custom Badge is in the catalogue but nothing draws a profile badge yet,
-// so it isn't offered: a reader would pay 100 gems for something shown nowhere.
+// so it isn't offered: a reader would pay 1,000 gems for something shown nowhere.
 /** Every skin the shop sells. */
 export const SKIN_ITEMS: readonly ShopItem[] = COSMETICS
   .filter(c => c.type === 'variant' && c.animal && c.variantKey)
@@ -195,4 +197,31 @@ export function saveGoal(id: string | null): void {
 /** A rarity's word on screen. */
 export function rarityLabel(rarity: CharacterRarity): string {
   return rarity === 'free' ? 'Free' : rarity.charAt(0).toUpperCase() + rarity.slice(1)
+}
+
+/** A number of gems as the shop prints it: "3,000". */
+export function formatGems(n: number): string {
+  return Math.round(n).toLocaleString('en-US')
+}
+
+/**
+ * What the shop says when the database refuses a purchase. The database's
+ * reasons are fixed words (supabase/migrations/20261130_gem_economy.sql);
+ * anything else is shown as it came.
+ */
+export function purchaseErrorMessage(raw: string): string {
+  if (raw.includes('insufficient gems')) return 'Not enough gems yet.'
+  if (raw.includes('already owned')) return 'This is already yours.'
+  if (raw.includes('character not owned')) return 'Get the character first, then its skins.'
+  if (raw.includes('collection not complete')) return 'Collect every animal first.'
+  if (raw.includes('not for sale')) return 'This isn’t for sale.'
+  if (raw.includes('freezes full')) return 'You already hold the most streak freezes you can.'
+  if (raw.includes('not authenticated')) return 'Sign in to spend gems.'
+  return raw
+}
+
+/** How far away a gap is, in the reader's own days of study, or in gems. */
+export function awayLine(gap: number, days: number | null): string {
+  if (days == null) return `${formatGems(gap)} gems to go.`
+  return `About ${days} ${days === 1 ? 'day' : 'days'} of study away.`
 }

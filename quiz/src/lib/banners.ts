@@ -103,6 +103,6 @@ export const DESIGNATION_BANNERS: DesignationBanner[] = [
   },
 ]
 
-export const CUSTOM_BANNER_PRICE = 100
+export const CUSTOM_BANNER_PRICE = 1000
 export const CUSTOM_BANNER_PURCHASE_ID = 'banner:custom'
 export const CUSTOM_BANNER_MAX_CHARS = 15

@@ -47,7 +47,13 @@ import {
   type ItemState,
   type ShopItem,
   type Wearing,
+  awayLine,
+  formatGems,
+  purchaseErrorMessage,
 } from '@/lib/gemShop'
+import { MAX_STREAK_FREEZES, STREAK_FREEZE_PRICE, daysAway } from '@/lib/gemEconomy'
+import { useGemPace } from '@/hooks/useGemPace'
+import { useStreak } from '@/hooks/useStreak'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -79,7 +85,7 @@ function avatarOf(item: ShopItem): string {
 function Price({ gems, className }: { gems: number; className?: string }) {
   return (
     <span className={cn('inline-flex items-center gap-1 tabular-nums', className)}>
-      {gems}
+      {formatGems(gems)}
       <Gem className="h-[15px] w-[15px]" strokeWidth={2.25} aria-hidden="true" />
       <span className="sr-only">gems</span>
     </span>
@@ -107,7 +113,8 @@ function Portrait({ item, owned, size }: { item: ShopItem; owned: boolean; size:
 
 /**
  * The **Gem Shop** — where the gems earned for right answers are spent on
- * characters, skins and banners. It is a corner of the Store (`/store/gems`):
+ * characters, skins, banners and streak freezes. The database charges the
+ * prices (gem_prices, supabase/migrations/20261130_gem_economy.sql). It is a corner of the Store (`/store/gems`):
  * the Store itself is real products, bought from their sellers
  * (`pages/Store.tsx`); this is the one place in it where something is bought
  * here, with gems. What it sells and what each button says is `lib/gemShop.ts`.
@@ -115,7 +122,7 @@ function Portrait({ item, owned, size }: { item: ShopItem; owned: boolean; size:
  * The reader's character stands on a stage at the top, wearing what they wear;
  * a thing not yet owned is drawn as its shape alone, so the shelf reads as a
  * collection to fill; and the next thing out of reach is the goal, counted in
- * right answers.
+ * the reader's own days of study (hooks/useGemPace.ts).
  */
 export default function GemShop() {
   const navigate = useNavigate()
@@ -147,6 +154,9 @@ export default function GemShop() {
 
   const userId = user?.id
   const signedIn = !!user
+  // The reader's own gems a day of study, which a goal is counted in.
+  const pace = useGemPace(userId ?? null, balance)
+  const streak = useStreak()
   const actionsReady = !subLoading
 
   useEffect(() => {
@@ -233,11 +243,10 @@ export default function GemShop() {
   async function buy(item: ShopItem) {
     if (!userId) { signIn(); return }
     setBusyId(item.id); setError(null)
-    const { error: rpcError } = await supabase.rpc('purchase_cosmetic', {
-      p_cosmetic_id: item.id,
-      p_price: item.price,
-    })
-    if (rpcError) { setError(rpcError.message); setBusyId(null); return }
+    // The database charges its own price (gem_prices) and checks what the
+    // item needs: its character, or for a mythical one, every animal.
+    const { error: rpcError } = await supabase.rpc('purchase_item', { p_item_id: item.id })
+    if (rpcError) { setError(purchaseErrorMessage(rpcError.message)); setBusyId(null); return }
     playSound('reward')
     await Promise.all([refreshGems(), fetchOwned()])
     if (pinned === item.id) pin(null)
@@ -254,6 +263,19 @@ export default function GemShop() {
     if (updateError) { setError(updateError.message); setBusyId(null); return }
     setEquippedAnimal(item.animal)
     setEquippedVariant(item.variantKey ?? null)
+    setBusyId(null)
+  }
+
+  // ── Streak freezes ─────────────────────────────────────────────────────────
+
+  async function buyFreeze() {
+    if (!userId) { signIn(); return }
+    setBusyId('streak-freeze'); setError(null)
+    const { error: rpcError } = await supabase.rpc('buy_streak_freeze')
+    if (rpcError) { setError(purchaseErrorMessage(rpcError.message)); setBusyId(null); return }
+    playSound('reward')
+    await refreshGems()
+    streak.refresh()
     setBusyId(null)
   }
 
@@ -293,11 +315,8 @@ export default function GemShop() {
     const text = customBannerText.trim()
     if (!text) { setError('Type your banner’s words first.'); return }
     setBusyId(CUSTOM_BANNER_PURCHASE_ID); setError(null)
-    const { error: rpcError } = await supabase.rpc('purchase_cosmetic', {
-      p_cosmetic_id: CUSTOM_BANNER_PURCHASE_ID,
-      p_price: CUSTOM_BANNER_PRICE,
-    })
-    if (rpcError) { setError(rpcError.message); setBusyId(null); return }
+    const { error: rpcError } = await supabase.rpc('purchase_item', { p_item_id: CUSTOM_BANNER_PURCHASE_ID })
+    if (rpcError) { setError(purchaseErrorMessage(rpcError.message)); setBusyId(null); return }
     playSound('reward')
     await refreshGems()
     setOwnedIds(prev => new Set([...prev, CUSTOM_BANNER_PURCHASE_ID]))
@@ -377,12 +396,13 @@ export default function GemShop() {
           </div>
         )}
 
-        {/* What the reader is saving for, counted in right answers. */}
+        {/* What the reader is saving for, counted in their own days of study. */}
         {signedIn && !gemsLoading && (
           <GoalCard
             goal={goal}
             pinned={!!goal && goal.id === pinned}
             balance={balance}
+            pace={pace}
             buyable={buyable}
             complete={tally.owned === tally.total}
             onOpen={id => setOpenId(id)}
@@ -458,6 +478,7 @@ export default function GemShop() {
               progress={progress}
               ownedBanners={ownedBanners}
               ownsCustom={ownedIds.has(CUSTOM_BANNER_PURCHASE_ID)}
+              pace={pace}
               equipped={equippedBanner}
               isBetaTester={isBetaTester}
               busyId={busyId}
@@ -474,11 +495,24 @@ export default function GemShop() {
 
         {/* Where gems come from. */}
         <RowGroup title="Earn gems">
-          <Row label="A right answer" value="1 gem" to="/" testId="gem-earn-answer" />
+          <Row label="A right answer" value="10 gems a point" to="/" testId="gem-earn-answer" />
           <Row label="A daily quest" value={QUEST_RANGE} to="/you" />
           {/* The plan bonus is paid only where there is a plan: Pro's (hooks/useDailyPlanBonus.ts). */}
-          {isPro && <Row label="Today’s Study Plan" value="Pays the day’s gems again" to="/dashboard" />}
+          {isPro && <Row label="Today’s Study Plan" value="Pays the day’s quiz gems again" to="/dashboard" />}
         </RowGroup>
+
+        {/* The one thing bought again: a freeze covers a missed day of the streak. */}
+        {signedIn && (
+          <RowGroup title="Spend gems">
+            <FreezeRow
+              held={streak.freezes}
+              balance={balance}
+              busy={busyId === 'streak-freeze'}
+              loading={streak.loading || gemsLoading}
+              onBuy={buyFreeze}
+            />
+          </RowGroup>
+        )}
       </div>
 
       {openItem && (
@@ -613,17 +647,19 @@ function tileWords(item: ShopItem, state: ItemState): string {
     case 'needs-character': return `Needs the ${characterOf(item).name}`
     case 'needs-pro': return 'Pro'
     case 'needs-collection': return 'Opens when every animal is collected'
-    default: return `${item.price} gems`
+    default: return `${formatGems(item.price)} gems`
   }
 }
 
-/** The next thing out of reach, and how many right answers away it is. */
+/** The next thing out of reach, and how many of the reader's days of study away it is. */
 function GoalCard({
-  goal, pinned, balance, buyable, complete, onOpen, onUnpin,
+  goal, pinned, balance, pace, buyable, complete, onOpen, onUnpin,
 }: {
   goal: ShopItem | null
   pinned: boolean
   balance: number
+  /** The reader's gems a day of study (useGemPace); null with none yet. */
+  pace: number | null
   buyable: number
   complete: boolean
   onOpen: (id: string) => void
@@ -657,14 +693,12 @@ function GoalCard({
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[17px] font-bold">{goal.name}</span>
           <span className="mt-0.5 block text-[15px] tabular-nums">
-            {Math.min(balance, goal.price)} of <Price gems={goal.price} />
+            {formatGems(Math.min(balance, goal.price))} of <Price gems={goal.price} />
           </span>
         </span>
       </button>
-      <Meter ratio={balance / goal.price} className="mt-4" label={`${balance} of ${goal.price} gems`} />
-      <p className="mt-3 text-[15px]">
-        <span className="font-bold tabular-nums">{left}</span> right {left === 1 ? 'answer' : 'answers'} away.
-      </p>
+      <Meter ratio={balance / goal.price} className="mt-4" label={`${formatGems(balance)} of ${formatGems(goal.price)} gems`} />
+      <p className="mt-3 text-[15px]">{awayLine(left, daysAway(left, pace))}</p>
     </section>
   )
 }
@@ -789,7 +823,7 @@ function ItemPopup({
 
 /** The banners: earned by passing, given to beta testers, or bought and written. */
 function Banners({
-  signedIn, onSignIn, progress, ownedBanners, ownsCustom, equipped, isBetaTester, busyId, balance,
+  signedIn, onSignIn, progress, ownedBanners, ownsCustom, pace, equipped, isBetaTester, busyId, balance,
   customText, onCustomText, onEquip, onUnlock, onBuyCustom, onUpdateCustom,
 }: {
   signedIn: boolean
@@ -797,6 +831,7 @@ function Banners({
   progress: Record<string, string>
   ownedBanners: Set<string>
   ownsCustom: boolean
+  pace: number | null
   equipped: BannerEquip | null
   isBetaTester: boolean
   busyId: string | null
@@ -959,11 +994,38 @@ function Banners({
             </Button>
           ) : (
             <p className="text-[15px]">
-              <span className="font-bold tabular-nums">{gemsToGo(CUSTOM_BANNER_PRICE, balance)}</span> right answers away.
+              {awayLine(gemsToGo(CUSTOM_BANNER_PRICE, balance), daysAway(gemsToGo(CUSTOM_BANNER_PRICE, balance), pace))}
             </p>
           )}
         </div>
       </section>
+    </div>
+  )
+}
+
+/** A streak freeze: how many are held, and the way to buy one. */
+function FreezeRow({
+  held, balance, busy, loading, onBuy,
+}: {
+  held: number
+  balance: number
+  busy: boolean
+  loading: boolean
+  onBuy: () => void
+}) {
+  const full = held >= MAX_STREAK_FREEZES
+  const short = balance < STREAK_FREEZE_PRICE
+  return (
+    <div className="flex min-h-[56px] items-center gap-3 py-2" data-testid="gem-streak-freeze">
+      <span className="min-w-0 flex-1">
+        <span className="block text-[17px] font-medium">Streak freeze</span>
+        <span className="block text-[15px]">
+          Covers a missed day. {loading ? '' : `${held} of ${MAX_STREAK_FREEZES} held.`}
+        </span>
+      </span>
+      <Button variant="edge" onClick={onBuy} disabled={loading || busy || full || short} className="shrink-0 gap-1.5">
+        {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : full ? 'Full' : <>Buy for <Price gems={STREAK_FREEZE_PRICE} /></>}
+      </Button>
     </div>
   )
 }

@@ -308,11 +308,15 @@ stays off it.
 ### 6.5 On Today
 
 Today has a row for the exam in focus's class, under the podcast (`components/today/ClassTodayRow.tsx`,
-lazy): Ami resting, **Class with Ami**, and who is in it now ("2 in it now, on Pure Premium") or
-that no one is and the reader can start it. It reads the room's presence without tracking
+lazy): Ami resting and **Class with Ami**. While anyone is in the room the title carries **LIVE**
+(the pick, the inverted solid, its dot pulsing), the line under it is the concept the room is on
+("On **Pure Premium**"), and a foot under a hairline gives how many are in it as a figure ("**3** in
+it") beside **Join**. An empty room reads "No one's in class yet. Join to get class started." with
+Join beside it: the first reader to join starts the class. Every state is one word, Join, drawn as
+an edge button; the whole tile is the link. It reads the room's presence without tracking
 (`useClassRoomPeek`), so looking from Today doesn't put anyone in the class. It is drawn only for an
-exam with a concept the class can teach. A reader without Pro sees the locked row, leading to
-Upgrade.
+exam with a concept the class can teach. A reader without Pro sees the locked row (dashed edge, Pro
+tag, a chevron), leading to Upgrade; the room is not peeked for them.
 
 Starting a class stops the podcast and the reverse (`lib/audioFocus.ts`).
 

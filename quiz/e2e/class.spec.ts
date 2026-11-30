@@ -59,7 +59,7 @@ test('an exam\'s class is opened from Today, steered by votes, in a room two rea
   const row = page.getByTestId('class-today')
   await expect(row).toBeVisible({ timeout: 20_000 })
   await expect(row).toContainText('Class with Ami')
-  await expect(row).toContainText("No one's in it")
+  await expect(row).toContainText("No one's in class yet")
   await row.click()
 
   // Before it starts: an empty room is the reader's to start.
@@ -83,7 +83,7 @@ test('an exam\'s class is opened from Today, steered by votes, in a room two rea
   const other = await context.newPage()
   await setUp(other, 'Ben')
   await other.goto('/dashboard')
-  await expect(other.getByTestId('class-today')).toContainText(/1 in it now/, { timeout: 20_000 })
+  await expect(other.getByTestId('class-today')).toContainText(/LIVE[\s\S]*1in it/, { timeout: 20_000 })
   await other.goto(CLASS)
   await expect(other.getByTestId('class-room-status')).toHaveText(/^1 other is (starting now|in it)/, { timeout: 20_000 })
   await other.getByRole('button', { name: 'Join the class' }).click()

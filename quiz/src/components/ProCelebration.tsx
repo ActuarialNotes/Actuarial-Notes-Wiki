@@ -9,7 +9,8 @@ import {
   onProCelebrationRequest,
   requestCelebration,
 } from '@/lib/proCelebration'
-import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
+import { Popup } from '@/components/ui/Popup'
 
 /**
  * The welcome to Pro: mounted once at the app root, it watches the
@@ -39,13 +40,6 @@ export function ProCelebration() {
     // Waiting on Pro: ask for it rather than hoping Realtime brings it.
     else if (step.watch.pending) refreshRef.current()
   }), [])
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
 
   if (!open) return null
   return <ProCelebrationOverlay onClose={() => setOpen(false)} />
@@ -79,74 +73,58 @@ function ProCelebrationOverlay({ onClose }: { onClose: () => void }) {
   )
 
   return (
-    <div
-      className="streak-celebrate-overlay fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-label="You have Pro"
-      onClick={onClose}
-    >
-      <div
-        className="streak-celebrate-card relative w-full max-w-sm space-y-5 overflow-hidden rounded-2xl bg-card p-6 text-center shadow-2xl"
-        onClick={e => e.stopPropagation()}
-      >
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-0 overflow-visible">
-          {confetti.map((p, i) => (
-            <span
+    <Popup onClose={onClose} label="You have Pro" layer="z-[70]" className="relative overflow-hidden text-center">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-0 overflow-visible">
+        {confetti.map((p, i) => (
+          <span
+            key={i}
+            className="battle-confetti absolute top-0 block rounded-[1px] bg-foreground"
+            style={{
+              left: `${p.left}%`,
+              width: p.wide ? 8 : 5,
+              height: p.wide ? 5 : 9,
+              animationDelay: `${p.delay}ms`,
+              ['--drift' as string]: `${p.drift}px`,
+              ['--spin' as string]: `${p.spin}deg`,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="flex flex-col items-center gap-4 pt-2">
+        <div aria-hidden className="relative flex h-32 w-40 items-center justify-center">
+          <span className="streak-celebrate-halo absolute inset-3 rounded-full border border-border" />
+          {BURST.map((s, i) => (
+            <Star
               key={i}
-              className={cn('battle-confetti absolute top-0 block rounded-[1px]', p.gold ? 'bg-amber-400' : 'bg-foreground')}
+              className="pro-celebrate-star absolute text-foreground"
+              fill="currentColor"
+              strokeWidth={1}
               style={{
-                left: `${p.left}%`,
-                width: p.wide ? 8 : 5,
-                height: p.wide ? 5 : 9,
-                animationDelay: `${p.delay}ms`,
-                ['--drift' as string]: `${p.drift}px`,
-                ['--spin' as string]: `${p.spin}deg`,
+                width: s.size,
+                height: s.size,
+                animationDelay: `${s.delay}ms`,
+                ['--dx' as string]: `${Math.cos((s.angle * Math.PI) / 180) * s.dist}px`,
+                ['--dy' as string]: `${Math.sin((s.angle * Math.PI) / 180) * s.dist * 0.75}px`,
               }}
             />
           ))}
+          <span className="pro-celebrate-chip relative inline-flex items-center rounded-full bg-foreground px-6 py-2.5 text-3xl font-extrabold leading-none tracking-wide text-background">
+            Pro
+            <Sparkles className="pro-celebrate-sparkle absolute -right-3 -top-3 h-6 w-6 text-foreground" fill="currentColor" strokeWidth={1.5} />
+          </span>
         </div>
-
-        <div className="flex flex-col items-center gap-4 pt-2">
-          <div aria-hidden className="relative flex h-32 w-40 items-center justify-center">
-            <span className="streak-celebrate-halo absolute inset-3 rounded-full bg-amber-400/20" />
-            {BURST.map((s, i) => (
-              <Star
-                key={i}
-                className="pro-celebrate-star absolute text-amber-400"
-                fill="currentColor"
-                strokeWidth={1}
-                style={{
-                  width: s.size,
-                  height: s.size,
-                  animationDelay: `${s.delay}ms`,
-                  ['--dx' as string]: `${Math.cos((s.angle * Math.PI) / 180) * s.dist}px`,
-                  ['--dy' as string]: `${Math.sin((s.angle * Math.PI) / 180) * s.dist * 0.75}px`,
-                }}
-              />
-            ))}
-            <span className="pro-celebrate-chip relative inline-flex items-center rounded-full bg-foreground px-6 py-2.5 text-3xl font-extrabold leading-none tracking-wide text-background shadow-lg">
-              Pro
-              <Sparkles className="pro-celebrate-sparkle absolute -right-3 -top-3 h-6 w-6 text-amber-400" fill="currentColor" strokeWidth={1.5} />
-            </span>
-          </div>
-          <div className="space-y-1.5">
-            <p className="text-xl font-bold tracking-tight">You have Pro</p>
-            <p className="text-sm text-muted-foreground">
-              Today's Study Plan, study strategies, Analytics and the PCPA project are now on your account.
-            </p>
-          </div>
+        <div className="space-y-1.5">
+          <p className="text-[22px] font-bold leading-tight">You have Pro</p>
+          <p className="text-[15px]">
+            Today's Study Plan, study strategies, Analytics and the PCPA project are now on your account.
+          </p>
         </div>
-
-        <button
-          type="button"
-          onClick={onClose}
-          autoFocus
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-4 py-2.5 text-sm font-bold text-background transition-opacity hover:opacity-90"
-        >
-          Start studying
-        </button>
       </div>
-    </div>
+
+      <Button size="main" className="w-full" onClick={onClose} autoFocus>
+        Start studying
+      </Button>
+    </Popup>
   )
 }

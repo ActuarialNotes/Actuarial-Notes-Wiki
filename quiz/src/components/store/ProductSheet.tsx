@@ -95,11 +95,11 @@ export function ProductSheet({ item, today, onClose }: { item: StoreItem; today:
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+        <div className="absolute inset-0 bg-ground/70" onClick={onClose} aria-hidden="true" />
         <div
           ref={panelRef}
           data-testid="store-sheet"
-          className="relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-card text-card-foreground shadow-2xl sm:max-h-[88vh] sm:max-w-xl sm:rounded-2xl"
+          className="relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[22px] border-[1.5px] border-b-0 border-foreground bg-ground text-foreground sm:max-h-[88vh] sm:max-w-xl sm:rounded-[22px] sm:border-b-[1.5px]"
         >
           <ArtStage
             examKey={body.artExam}
@@ -113,15 +113,15 @@ export function ProductSheet({ item, today, onClose }: { item: StoreItem; today:
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-background/80 text-muted-foreground shadow-sm backdrop-blur transition-colors hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-foreground bg-ground text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" aria-hidden />
           </button>
 
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 pb-6 pt-5">
             <header className="space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{body.kind}</p>
-              <h2 id={titleId} className="text-xl font-semibold leading-tight tracking-tight">{item.name}</h2>
+              <p className="text-[13px] font-semibold uppercase tracking-wider">{body.kind}</p>
+              <h2 id={titleId} className="text-[22px] font-bold leading-tight">{item.name}</h2>
               {body.byline}
             </header>
             {body.content}
@@ -130,7 +130,7 @@ export function ProductSheet({ item, today, onClose }: { item: StoreItem; today:
           </div>
 
           {body.footer && (
-            <div className="shrink-0 space-y-2 border-t border-border bg-card px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+            <div className="shrink-0 space-y-2 border-t border-border bg-ground px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
               {body.footer}
             </div>
           )}
@@ -174,7 +174,7 @@ function sheetBody(item: StoreItem, today: string, amazon: AmazonPrice | null): 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2.5">
-      <h3 className="text-sm font-semibold">{title}</h3>
+      <h3 className="text-[17px] font-semibold">{title}</h3>
       {children}
     </section>
   )
@@ -186,7 +186,7 @@ function Facts({ facts }: { facts: readonly { label: string; value: string }[] }
     <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
       {facts.map(f => (
         <div key={f.label} className="contents">
-          <dt className="text-muted-foreground">{f.label}</dt>
+          <dt className="font-medium">{f.label}</dt>
           <dd className="min-w-0">{f.value}</dd>
         </div>
       ))}
@@ -209,9 +209,9 @@ function Included({ items }: { items: readonly string[] }) {
 
 function Quote({ text, seller }: { text: string; seller?: StoreSeller }) {
   return (
-    <figure className="rounded-lg bg-muted/50 px-4 py-3">
+    <figure className="rounded-[18px] border border-border bg-ground px-4 py-3">
       <blockquote className="text-sm italic leading-relaxed">“{text}”</blockquote>
-      {seller && <figcaption className="mt-1.5 text-xs text-muted-foreground">— {seller.name}</figcaption>}
+      {seller && <figcaption className="mt-1.5 text-[13px]">— {seller.name}</figcaption>}
     </figure>
   )
 }
@@ -219,14 +219,14 @@ function Quote({ text, seller }: { text: string; seller?: StoreSeller }) {
 function Byline({ seller, label }: { seller?: StoreSeller; label?: string }) {
   if (!seller) return null
   return (
-    <p className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
+    <p className="flex min-w-0 items-center gap-2 text-sm">
       <SellerLogo seller={seller} size="sm" />
       <span className="truncate">{label ?? seller.name}</span>
       <a
         href={seller.site}
         target="_blank"
         rel="noopener noreferrer"
-        className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs hover:text-foreground"
+        className="ml-auto inline-flex shrink-0 items-center gap-1 text-[13px] hover:text-foreground"
       >
         {hostOf(seller.site)}
         <ExternalLink className="h-3 w-3" aria-hidden />
@@ -247,12 +247,12 @@ function hostOf(url: string): string {
 function BigPrice({ price, from }: { price: StorePrice; from?: boolean }) {
   return (
     <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-      {from && <span className="text-sm font-medium text-muted-foreground">From</span>}
-      <span className={cn('text-3xl font-bold tracking-tight tabular-nums', price.amount === 0 && 'text-green-600 dark:text-green-400')}>
+      {from && <span className="text-sm font-medium">From</span>}
+      <span className="text-3xl font-bold tracking-tight tabular-nums">
         {formatPrice(price)}
       </span>
-      {price.amount > 0 && <span className="text-sm text-muted-foreground">{price.currency}</span>}
-      {price.note && <span className="text-sm text-muted-foreground">· {price.note}</span>}
+      {price.amount > 0 && <span className="text-sm">{price.currency}</span>}
+      {price.note && <span className="text-sm">· {price.note}</span>}
     </p>
   )
 }
@@ -273,30 +273,30 @@ function Options({ offer }: { offer: StoreOffer }) {
     <div className="space-y-3">
       {groups.map((group, i) => (
         <div key={group.name ?? i} className="space-y-1.5">
-          {group.name && <p className="text-xs font-medium text-muted-foreground">{group.name}</p>}
+          {group.name && <p className="text-[13px] font-medium">{group.name}</p>}
           {isLadder(group.options) ? (
             // A price ladder — the same thing for 7 days, 15, 30 … 365 — reads
             // as a grid of short tiles rather than a column of long rows.
             <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
               {group.options.map(option => (
-                <li key={option.name} className="flex items-baseline justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-sm">
-                  <span className="truncate text-muted-foreground">{option.name}</span>
+                <li key={option.name} className="flex items-baseline justify-between gap-2 rounded-[18px] border border-border bg-ground px-3 py-2 text-sm">
+                  <span className="truncate">{option.name}</span>
                   {option.price && <span className="shrink-0 font-semibold tabular-nums">{formatPrice(option.price)}</span>}
                 </li>
               ))}
             </ul>
           ) : (
-          <ul className="divide-y divide-border overflow-hidden rounded-lg bg-muted/40">
+          <ul className="divide-y divide-border overflow-hidden rounded-[22px] border border-border bg-ground">
             {group.options.map(option => (
               <li key={option.name} className="flex items-start justify-between gap-3 px-3.5 py-2">
                 <span className="min-w-0">
                   <span className="block text-sm">{option.name}</span>
-                  {option.description && <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{option.description}</span>}
+                  {option.description && <span className="mt-0.5 block text-[13px] leading-relaxed">{option.description}</span>}
                 </span>
                 {option.price && (
                   <span className="shrink-0 text-sm font-semibold tabular-nums">
                     {formatPrice(option.price)}
-                    {option.price.note && <span className="block text-right text-[11px] font-normal text-muted-foreground">{option.price.note}</span>}
+                    {option.price.note && <span className="block text-right text-[13px] font-normal">{option.price.note}</span>}
                   </span>
                 )}
               </li>
@@ -323,7 +323,7 @@ function BuyButton({ href, item, sellerId, children }: { href: string; item: Sto
       rel="noopener noreferrer"
       data-sound="open"
       onClick={() => trackStoreOutbound({ product: item.id, seller: sellerId ?? hostOf(href), aisle: item.aisle })}
-      className={buttonVariants({ size: 'lg', className: 'w-full gap-2 text-base' })}
+      className={buttonVariants({ size: 'main', className: 'w-full' })}
     >
       {children}
       <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -333,14 +333,14 @@ function BuyButton({ href, item, sellerId, children }: { href: string; item: Sto
 
 /** Where the facts were read and when — and that nothing is sold here. */
 function Provenance({ children }: { children: ReactNode }) {
-  return <p className="text-center text-xs leading-relaxed text-muted-foreground">{children}</p>
+  return <p className="text-center text-[13px] leading-relaxed">{children}</p>
 }
 
 function ExamRows({ exams }: { exams: readonly string[] }) {
   return (
     <span className="flex flex-wrap items-center gap-2">
       {exams.map(key => (
-        <span key={key} className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 py-0.5 pl-0.5 pr-2.5 text-xs font-medium">
+        <span key={key} className="inline-flex items-center gap-1.5 rounded-full border border-border py-0.5 pl-0.5 pr-2.5 text-[13px] font-medium">
           <ExamLogo examKey={key} size="xs" />
           {storeExam(key)?.name ?? key}
         </span>
@@ -431,18 +431,18 @@ function registrationBody(item: Extract<StoreItem, { type: 'registration' }>, to
           <div className="space-y-1">
             <BigPrice price={{ amount: parts[0]!.amount, currency: 'USD' }} />
             {parts[0]!.student !== undefined && (
-              <p className="text-sm text-muted-foreground">{dollars(parts[0]!.student!)} for full-time students</p>
+              <p className="text-sm">{dollars(parts[0]!.student!)} for full-time students</p>
             )}
           </div>
         ) : (
           <Section title="Fees">
-            <ul className="divide-y divide-border overflow-hidden rounded-lg bg-muted/40">
+            <ul className="divide-y divide-border overflow-hidden rounded-[22px] border border-border bg-ground">
               {parts.map(p => (
                 <li key={p.part} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm">
                   <span className="font-medium capitalize">{p.part}</span>
                   <span className="text-right tabular-nums">
                     <span className="font-semibold">{dollars(p.amount)}</span>
-                    {p.student !== undefined && <span className="block text-[11px] text-muted-foreground">{dollars(p.student)} full-time students</span>}
+                    {p.student !== undefined && <span className="block text-[13px]">{dollars(p.student)} full-time students</span>}
                   </span>
                 </li>
               ))}
@@ -454,26 +454,26 @@ function registrationBody(item: Extract<StoreItem, { type: 'registration' }>, to
           {status.sitting ? (
             <>
               {status.state === 'closed' && (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm">
                   Registration for this sitting has closed
                   {status.later
                     ? `. The next one is ${formatSittingDate(status.later)}.`
                     : `, and the ${registration.body} hasn’t published the one after it yet.`}
                 </p>
               )}
-              <SittingTimeline steps={steps} today={today} windowNote={details?.windowNote} listClassName="border-0 bg-muted/40" />
+              <SittingTimeline steps={steps} today={today} windowNote={details?.windowNote} listClassName="border border-border bg-ground" />
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">The {registration.body} hasn’t published the next sitting yet.</p>
+            <p className="text-sm">The {registration.body} hasn’t published the next sitting yet.</p>
           )}
         </Section>
 
         <Section title="How registration works">
           <ul className="space-y-1.5 text-sm">
             {registration.register.notes.map(note => (
-              <li key={note} className="rounded-lg bg-muted/40 px-3.5 py-2.5 leading-relaxed">
+              <li key={note} className="rounded-[18px] border border-border bg-ground px-3.5 py-2.5 leading-relaxed">
                 “{note}”
-                <span className="mt-0.5 block text-xs text-muted-foreground">— {registration.register.label.replace(/ — .*/, '')}</span>
+                <span className="mt-0.5 block text-[13px]">— {registration.register.label.replace(/ — .*/, '')}</span>
               </li>
             ))}
           </ul>
@@ -493,7 +493,7 @@ function registrationBody(item: Extract<StoreItem, { type: 'registration' }>, to
 
         {fee.terms?.length ? (
           <Section title="Fine print">
-            <ul className="space-y-1.5 text-xs leading-relaxed text-muted-foreground">
+            <ul className="space-y-1.5 text-[13px] leading-relaxed">
               {fee.terms.map(t => <li key={t}>{t}</li>)}
             </ul>
           </Section>
@@ -547,7 +547,7 @@ function calculatorBody(item: Extract<StoreItem, { type: 'calculator' }>): Sheet
                     {allowed ? `On the ${body}’s list` : `Not on the ${body}’s list`}
                   </span>
                   {policy && (
-                    <a href={policy.url} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
+                    <a href={policy.url} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 text-[13px] hover:text-foreground">
                       Policy
                       <ExternalLink className="h-3 w-3" aria-hidden />
                     </a>
@@ -560,7 +560,7 @@ function calculatorBody(item: Extract<StoreItem, { type: 'calculator' }>): Sheet
 
         {offers.length > 0 && (
           <Section title="Where to buy">
-            <ul className="divide-y divide-border overflow-hidden rounded-lg bg-muted/40">
+            <ul className="divide-y divide-border overflow-hidden rounded-[22px] border border-border bg-ground">
               {offers.map(offer => {
                 const seller = STORE_SELLERS[offer.sellerId]
                 const price = lowest(offer)
@@ -570,15 +570,15 @@ function calculatorBody(item: Extract<StoreItem, { type: 'calculator' }>): Sheet
                       href={offer.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-accent/60"
+                      className="flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-foreground/5"
                     >
                       {seller && <SellerLogo seller={seller} size="sm" />}
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{seller?.name ?? hostOf(offer.url)}</span>
-                        <span className="block text-[11px] text-muted-foreground">Checked {shortDate(offer.checked)}{offer.note ? ` · ${offer.note}` : ''}</span>
+                        <span className="block text-[13px]">Checked {shortDate(offer.checked)}{offer.note ? ` · ${offer.note}` : ''}</span>
                       </span>
                       {price !== undefined && <span className="font-semibold tabular-nums">{formatPrice({ amount: price, currency: offer.price?.currency ?? 'USD' })}</span>}
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
                     </a>
                   </li>
                 )
@@ -588,7 +588,7 @@ function calculatorBody(item: Extract<StoreItem, { type: 'calculator' }>): Sheet
         )}
 
         {calculator.discontinued && (
-          <p className="rounded-lg bg-muted/50 px-4 py-3 text-sm">
+          <p className="rounded-[18px] border border-border bg-ground px-4 py-3 text-sm">
             Texas Instruments no longer makes the {calculator.model}, and no seller we checked lists it new. It is still on
             both bodies’ lists, so one you already own is allowed in.
           </p>
@@ -598,11 +598,11 @@ function calculatorBody(item: Extract<StoreItem, { type: 'calculator' }>): Sheet
           <Section title="Also allowed">
             <ul className="space-y-2">
               {calculator.variants.map(v => (
-                <li key={v.model} className="rounded-lg bg-muted/40 px-3.5 py-2.5 text-sm">
+                <li key={v.model} className="rounded-[18px] border border-border bg-ground px-3.5 py-2.5 text-sm">
                   <span className="flex items-center gap-2">
                     <CheckMark className="h-4 w-4" />
                     <span className="font-medium">{v.model}</span>
-                    <span className="ml-auto flex shrink-0 items-center gap-3 text-xs text-muted-foreground">
+                    <span className="ml-auto flex shrink-0 items-center gap-3 text-[13px]">
                       {v.makerUrl && (
                         <a href={v.makerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
                           TI <ExternalLink className="h-3 w-3" aria-hidden />
@@ -615,7 +615,7 @@ function calculatorBody(item: Extract<StoreItem, { type: 'calculator' }>): Sheet
                       )}
                     </span>
                   </span>
-                  <span className="mt-1 block pl-6 text-xs leading-relaxed text-muted-foreground">{v.note}</span>
+                  <span className="mt-1 block pl-6 text-[13px] leading-relaxed">{v.note}</span>
                 </li>
               ))}
             </ul>
@@ -627,7 +627,7 @@ function calculatorBody(item: Extract<StoreItem, { type: 'calculator' }>): Sheet
             <ul className="grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-2">
               {calculator.features.map(f => (
                 <li key={f} className="flex items-start gap-2">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground" aria-hidden />
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-foreground" aria-hidden />
                   <span>{f}</span>
                 </li>
               ))}
@@ -645,7 +645,7 @@ function calculatorBody(item: Extract<StoreItem, { type: 'calculator' }>): Sheet
 
         {policies.some(p => p.rules.length > 0) && (
           <Section title="Exam-room rules">
-            <ul className="space-y-1.5 text-xs leading-relaxed text-muted-foreground">
+            <ul className="space-y-1.5 text-[13px] leading-relaxed">
               {policies.flatMap(p => p.rules.map(rule => <li key={`${p.body}-${rule}`}><span className="font-semibold text-foreground">{p.body}:</span> {rule}</li>))}
             </ul>
           </Section>
@@ -702,7 +702,7 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
       {amazon && (
         <div className="space-y-1">
           <BigPrice price={{ amount: amazon.amount, currency: amazon.currency === 'CAD' ? 'CAD' : 'USD' }} />
-          <p className="text-xs text-muted-foreground">at Amazon, as of {priceStamp(amazon.asOf)}</p>
+          <p className="text-[13px]">at Amazon, as of {priceStamp(amazon.asOf)}</p>
         </div>
       )}
 
@@ -715,7 +715,7 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
                 {key && <ExamLogo examKey={key} size="sm" />}
                 <span className="min-w-0 text-sm">
                   <span className="block font-medium">{r.exam}</span>
-                  {r.detail && <span className="block text-xs leading-relaxed text-muted-foreground">{r.detail}</span>}
+                  {r.detail && <span className="block text-[13px] leading-relaxed">{r.detail}</span>}
                 </span>
               </li>
             )
@@ -741,7 +741,7 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
 
       {places.length > 0 && isbnDigits(book.isbn) && (
         <Section title="Where to get it">
-          <ul className="divide-y divide-border overflow-hidden rounded-lg bg-muted/40">
+          <ul className="divide-y divide-border overflow-hidden rounded-[22px] border border-border bg-ground">
             {places.map(place => {
               const priced = place.id === 'amazon' && place.site === 'amazon.com' ? amazon : null
               const price = priced
@@ -757,29 +757,29 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
                     href={priced?.url ?? place.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-accent/60"
+                    className="flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-foreground/5"
                   >
                     <LogoTile size="sm" className="overflow-hidden bg-white ring-1 ring-black/5">
                       <img src={place.logo} alt="" className="h-full w-full object-contain" />
                     </LogoTile>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{place.label}</span>
-                      <span className="block text-[11px] text-muted-foreground">
+                      <span className="block text-[13px]">
                         {place.offer ? `${offerLine(place.offer, region)} · as of ${checkedOn(place.offer.checked)}` : place.note}
                       </span>
                     </span>
                     {price && <span className="font-semibold tabular-nums">{price}</span>}
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
                   </a>
                 </li>
               )
             })}
           </ul>
           {amazon && (
-            <div className="space-y-1 text-[11px] leading-4 text-muted-foreground">
+            <div className="space-y-1 text-[13px] leading-4">
               <p>{AMAZON_PRICE_DISCLAIMER}</p>
               <p>{AMAZON_ASSOCIATE_DISCLOSURE}</p>
-              <p className="text-[10px] leading-[14px]">{AMAZON_CONTENT_DISCLAIMER}</p>
+              <p className="text-[13px] leading-5">{AMAZON_CONTENT_DISCLAIMER}</p>
             </div>
           )}
         </Section>
@@ -789,7 +789,7 @@ function BookContent({ item, amazon }: { item: Extract<StoreItem, { type: 'book'
         to={wikiRoute({ kind: 'resource', name: book.name })}
         className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline-offset-2 hover:underline"
       >
-        <BookOpen className="h-4 w-4 text-muted-foreground" aria-hidden />
+        <BookOpen className="h-4 w-4" aria-hidden />
         Read about it in the study guide
       </Link>
     </>
@@ -837,12 +837,12 @@ function ProductReviews({ item }: { item: StoreItem }) {
 
   return (
     <Section title="Reviews">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground" data-testid="store-review-tally">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px]" data-testid="store-review-tally">
         {rating && (
           <a href={rating.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-foreground hover:underline">
             <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden />
             {rating.value} / {rating.outOf}
-            {rating.count !== null && <span className="font-normal text-muted-foreground">· {rating.count.toLocaleString()} ratings on {seller?.short ?? 'the seller'}’s page</span>}
+            {rating.count !== null && <span className="font-normal">· {rating.count.toLocaleString()} ratings on {seller?.short ?? 'the seller'}’s page</span>}
           </a>
         )}
         {reviewTally(reviews).map(t => (
@@ -854,9 +854,9 @@ function ProductReviews({ item }: { item: StoreItem }) {
       </div>
       <ul className="space-y-3">
         {shown.map(review => (
-          <li key={review.url + review.quote} className="rounded-lg bg-muted/50 px-3.5 py-3">
+          <li key={review.url + review.quote} className="rounded-[18px] border border-border bg-ground px-3.5 py-3">
             <blockquote className="text-sm leading-relaxed">“{review.quote}”</blockquote>
-            <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
+            <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px]">
               <ReviewSourceMark source={review.source} seller={seller} />
               <span className="font-medium text-foreground">
                 {review.author ? (review.source === 'reddit' ? `u/${review.author}` : review.author) : sourceName(review.source)}
@@ -877,11 +877,11 @@ function ProductReviews({ item }: { item: StoreItem }) {
         ))}
       </ul>
       {reviews.length > REVIEWS_SHOWN && (
-        <button type="button" onClick={() => setAll(v => !v)} className="text-sm font-medium text-muted-foreground hover:text-foreground">
+        <button type="button" onClick={() => setAll(v => !v)} className="text-sm font-medium hover:text-foreground">
           {all ? 'Show fewer' : `Show all ${reviews.length} reviews`}
         </button>
       )}
-      <p className="text-xs text-muted-foreground">
+      <p className="text-[13px]">
         Quoted as written, with links to where each was posted. Gathered {shortDate(REVIEWS_CHECKED)}.
       </p>
     </Section>
@@ -905,7 +905,7 @@ function Disclaimer({ item }: { item: StoreItem }) {
         : item.type === 'registration' ? item.registration.fee.checked
           : null
   return (
-    <section className="space-y-1.5 border-t border-border pt-4 text-[11px] leading-relaxed text-muted-foreground" data-testid="store-disclaimer">
+    <section className="space-y-1.5 border-t border-border pt-4 text-[13px] leading-relaxed" data-testid="store-disclaimer">
       <h3 className="font-semibold uppercase tracking-wider">Disclaimer</h3>
       {storeDisclaimer(seller, checked).map(p => <p key={p}>{p}</p>)}
     </section>

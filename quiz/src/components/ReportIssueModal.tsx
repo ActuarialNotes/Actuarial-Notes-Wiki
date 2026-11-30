@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Calculator,
   CalendarClock,
-  Circle,
   FileDiff,
   Globe,
   HelpCircle,
@@ -21,9 +20,11 @@ import {
   XCircle,
   type LucideIcon,
 } from 'lucide-react'
-import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { Popup } from '@/components/ui/Popup'
+import { OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
 import { Button } from '@/components/ui/button'
 import { CheckMark } from '@/components/CheckMark'
+import { TickBox } from '@/components/ui/TickBox'
 import { NavProgressBar } from '@/components/NavProgressBar'
 import { useContentReports } from '@/hooks/useContentReports'
 import {
@@ -118,21 +119,8 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName }: Re
     setDraft(EMPTY_DRAFT)
   }, [open, reset])
 
-  // Esc closes the report and only the report. It is opened from the Fact
-  // Check sheet, which binds Esc on the window too — so this listens in the
-  // capture phase, ahead of it, and stops the key there; otherwise one press
-  // would close the record behind the report as well.
-  useEffect(() => {
-    if (!open) return
-    function onKey(e: KeyboardEvent) {
-      if (e.key !== 'Escape') return
-      e.preventDefault()
-      e.stopPropagation()
-      onClose()
-    }
-    window.addEventListener('keydown', onKey, true)
-    return () => window.removeEventListener('keydown', onKey, true)
-  }, [open, onClose])
+  // Esc closes the report and only the report: `Popup` takes the key in the
+  // capture phase and stops it there, ahead of the Fact Check sheet's own.
 
   // Focus follows the page: into the text box on the page that is one, onto
   // the new heading otherwise, so a screen reader hears which page this is.
@@ -170,217 +158,204 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName }: Re
   const showSteps = canReport && !submitted
 
   return (
-    <OverlayPortal>
-      <div
-        className="fixed inset-0 z-[130] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-4 paper-scrim"
-        onClick={onClose}
-        role="presentation"
-      >
-        <div
-          className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-card shadow-2xl sm:rounded-2xl"
-          onClick={(e) => e.stopPropagation()}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={headingId}
-        >
-          <div className="flex items-start justify-between gap-3 px-5 pt-5">
-            <div className="min-w-0">
-              <p className="truncate text-xs text-muted-foreground">
-                Report an issue · {contentName ?? contentPath}
-              </p>
-              <h2
-                ref={headingRef}
-                id={headingId}
-                tabIndex={-1}
-                className="mt-0.5 text-base font-semibold outline-none"
-              >
-                {title}
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close"
-              data-sound="tap"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-
-          <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-4">
-            {!canReport ? (
-              <p className="py-4 text-sm text-muted-foreground">
-                Sign in to report an issue with this page.
-              </p>
-            ) : submitted ? (
-              <div className="space-y-3 py-4 text-center">
-                <CheckMark className="mx-auto h-8 w-8" />
-                <p className="text-sm text-muted-foreground">
-                  Thank you. It will be added to this page's public fact-check log and read in
-                  full at the next review.
-                </p>
-              </div>
-            ) : step === 'category' ? (
-              <div className="grid gap-1.5 sm:grid-cols-2">
-                {categories.map((option) => {
-                  const Icon = CATEGORY_ICONS[option.value]
-                  const selected = draft.category === option.value
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      aria-pressed={selected}
-                      data-sound="select"
-                      onClick={() => {
-                        update({ category: option.value })
-                        setStepIndex(1)
-                      }}
-                      className={cn(
-                        'flex items-start gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
-                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                        selected ? 'bg-accent' : 'bg-muted/50 hover:bg-accent',
-                      )}
-                    >
-                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-medium leading-snug">{option.label}</span>
-                        <span className="block text-xs text-muted-foreground">{option.hint}</span>
-                      </span>
-                      {selected && <CheckMark className="mt-0.5 h-4 w-4" />}
-                    </button>
-                  )
-                })}
-              </div>
-            ) : step === 'details' ? (
-              <div>
-                {chosen && <CategoryPill category={chosen.value} label={chosen.label} />}
-                <label htmlFor={bodyId} className="sr-only">
-                  Describe the problem
-                </label>
-                <textarea
-                  id={bodyId}
-                  ref={bodyRef}
-                  value={draft.body}
-                  onChange={(e) => update({ body: e.target.value.slice(0, REPORT_MAX_LENGTH) })}
-                  onKeyDown={(e) => {
-                    // ⌘/Ctrl+Enter moves on; a plain Enter is a new line.
-                    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
-                      e.preventDefault()
-                      goNext()
-                    }
-                  }}
-                  rows={6}
-                  placeholder={chosen?.prompt ?? 'What looks wrong?'}
-                  className="mt-3 w-full resize-y rounded-lg border border-input bg-background px-3 py-2 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
-                />
-                {draft.body.length >= SHOW_COUNT_FROM && (
-                  <p className="mt-1 text-right text-xs tabular-nums text-muted-foreground">
-                    {draft.body.length}/{REPORT_MAX_LENGTH}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {/* The report exactly as it will appear in the log — what the
-                    reader is agreeing to publish, not a description of it. */}
-                <figure className="rounded-lg bg-muted/60 p-3">
-                  {chosen && <CategoryPill category={chosen.value} label={chosen.label} />}
-                  <blockquote className="mt-2 line-clamp-5 whitespace-pre-wrap break-words text-sm">
-                    {draft.body.trim()}
-                  </blockquote>
-                  <figcaption className="mt-2 text-xs text-muted-foreground">
-                    — {anonymous ? 'Anonymous' : creditName}
-                  </figcaption>
-                </figure>
-
-                <CheckRow
-                  checked={anonymous}
-                  disabled={!creditName}
-                  onToggle={() => update({ anonymous: !draft.anonymous })}
-                  detail={creditName ? undefined : 'No display name is set on your account'}
-                >
-                  Report anonymously
-                </CheckRow>
-
-                <section aria-label="What happens next">
-                  <h3 className="mb-2 text-xs font-medium text-muted-foreground">What happens next</h3>
-                  <ol className="space-y-2.5">
-                    <NextStep icon={Globe} title="It's published">
-                      Added to this page's public fact-check log on GitHub. Your email and account
-                      are never included, so leave out anything private.
-                    </NextStep>
-                    <NextStep icon={ScanSearch} title="It's reviewed">
-                      The next fact-check review reads it in full and checks it against the source.
-                    </NextStep>
-                    <NextStep icon={Wrench} title="It's fixed if it holds up">
-                      A confirmed problem is corrected, and shows up in this page's Fact Check record.
-                    </NextStep>
-                  </ol>
-                </section>
-
-                <CheckRow checked={draft.consent} onToggle={() => update({ consent: !draft.consent })}>
-                  I agree to this report being published as shown
-                </CheckRow>
-
-                {error && (
-                  <p className="text-xs text-destructive" role="alert">{error}</p>
-                )}
-              </div>
-            )}
-          </div>
-
-          {showSteps && (
-            <NavProgressBar
-              current={stepIndex + 1}
-              total={REPORT_STEPS.length}
-              segments={STEP_SEGMENTS}
-              label={`Step ${stepIndex + 1} of ${REPORT_STEPS.length}`}
-            />
-          )}
-          <div className="flex items-center justify-between gap-2 px-5 py-3">
-            {showSteps && stepIndex > 0 ? (
-              <Button type="button" variant="ghost" onClick={goBack} data-sound="tap">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back
-              </Button>
-            ) : showSteps ? (
-              <Button type="button" variant="ghost" onClick={onClose} data-sound="tap">
-                Cancel
-              </Button>
-            ) : <span />}
-            {!showSteps ? (
-              <Button type="button" onClick={onClose} data-sound="tap">
-                Close
-              </Button>
-            ) : step === 'send' ? (
-              <Button
-                type="button"
-                onClick={send}
-                disabled={submitting || !canContinue('send', draft)}
-                data-sound="tap"
-              >
-                <Send className="mr-2 h-4 w-4" />
-                {submitting ? 'Sending…' : 'Send report'}
-              </Button>
-            ) : (
-              <Button type="button" onClick={goNext} disabled={!canContinue(step, draft)} data-sound="tap">
-                Next
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            )}
-          </div>
+    <Popup onClose={onClose} labelledBy={headingId} layer="z-[130]" className="sm:max-w-lg">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-[15px]">
+            Report an issue · {contentName ?? contentPath}
+          </p>
+          <h2
+            ref={headingRef}
+            id={headingId}
+            tabIndex={-1}
+            className="mt-0.5 text-[22px] font-bold leading-tight outline-none"
+          >
+            {title}
+          </h2>
         </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          data-sound="tap"
+          className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <X className="h-5 w-5" />
+        </button>
       </div>
-    </OverlayPortal>
+
+      <div>
+        {!canReport ? (
+          <p className="py-4 text-[15px]">
+            Sign in to report an issue with this page.
+          </p>
+        ) : submitted ? (
+          <div className="space-y-3 py-4 text-center">
+            <CheckMark className="mx-auto h-8 w-8 text-foreground" />
+            <p className="text-[15px]">
+              Thank you. It will be added to this page's public fact-check log and read in
+              full at the next review.
+            </p>
+          </div>
+        ) : step === 'category' ? (
+          <ul className="overflow-hidden rounded-[22px] border border-border">
+            {categories.map((option) => {
+              const Icon = CATEGORY_ICONS[option.value]
+              const selected = draft.category === option.value
+              return (
+                <li key={option.value} className={OUTLINE_ROW_RULE}>
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    data-sound="select"
+                    onClick={() => {
+                      update({ category: option.value })
+                      setStepIndex(1)
+                    }}
+                    className={cn(
+                      'flex h-full w-full items-start gap-3 px-4 py-3 text-left transition-colors',
+                      'hover:bg-foreground/5 active:bg-foreground/10',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+                    )}
+                  >
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[17px] font-semibold leading-snug">{option.label}</span>
+                      <span className="block text-[15px] leading-snug">{option.hint}</span>
+                    </span>
+                    {selected && <CheckMark className="mt-0.5 h-5 w-5 text-foreground" />}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        ) : step === 'details' ? (
+          <div>
+            {chosen && <CategoryPill category={chosen.value} label={chosen.label} />}
+            <label htmlFor={bodyId} className="sr-only">
+              Describe the problem
+            </label>
+            <textarea
+              id={bodyId}
+              ref={bodyRef}
+              value={draft.body}
+              onChange={(e) => update({ body: e.target.value.slice(0, REPORT_MAX_LENGTH) })}
+              onKeyDown={(e) => {
+                // ⌘/Ctrl+Enter moves on; a plain Enter is a new line.
+                if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                  e.preventDefault()
+                  goNext()
+                }
+              }}
+              rows={6}
+              placeholder={chosen?.prompt ?? 'What looks wrong?'}
+              className="mt-3 w-full resize-y rounded-[14px] border border-border bg-ground px-3.5 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+            {draft.body.length >= SHOW_COUNT_FROM && (
+              <p className="mt-1 text-right text-[13px] tabular-nums">
+                {draft.body.length}/{REPORT_MAX_LENGTH}
+              </p>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {/* The report exactly as it will appear in the log — what the
+                reader is agreeing to publish, not a description of it. */}
+            <figure className="rounded-[18px] border border-border p-4">
+              {chosen && <CategoryPill category={chosen.value} label={chosen.label} />}
+              <blockquote className="mt-2 line-clamp-5 whitespace-pre-wrap break-words text-[15px]">
+                {draft.body.trim()}
+              </blockquote>
+              <figcaption className="mt-2 text-[13px]">
+                — {anonymous ? 'Anonymous' : creditName}
+              </figcaption>
+            </figure>
+
+            <CheckRow
+              checked={anonymous}
+              disabled={!creditName}
+              onToggle={() => update({ anonymous: !draft.anonymous })}
+              detail={creditName ? undefined : 'No display name is set on your account'}
+            >
+              Report anonymously
+            </CheckRow>
+
+            <section aria-label="What happens next">
+              <h3 className="mb-2 text-[15px] font-semibold">What happens next</h3>
+              <ol className="space-y-2.5">
+                <NextStep icon={Globe} title="It's published">
+                  Added to this page's public fact-check log on GitHub. Your email and account
+                  are never included, so leave out anything private.
+                </NextStep>
+                <NextStep icon={ScanSearch} title="It's reviewed">
+                  The next fact-check review reads it in full and checks it against the source.
+                </NextStep>
+                <NextStep icon={Wrench} title="It's fixed if it holds up">
+                  A confirmed problem is corrected, and shows up in this page's Fact Check record.
+                </NextStep>
+              </ol>
+            </section>
+
+            <CheckRow checked={draft.consent} onToggle={() => update({ consent: !draft.consent })}>
+              I agree to this report being published as shown
+            </CheckRow>
+
+            {error && (
+              <p className="text-[13px] text-destructive" role="alert">{error}</p>
+            )}
+          </div>
+        )}
+      </div>
+
+      {showSteps && (
+        <NavProgressBar
+          current={stepIndex + 1}
+          total={REPORT_STEPS.length}
+          segments={STEP_SEGMENTS}
+          label={`Step ${stepIndex + 1} of ${REPORT_STEPS.length}`}
+        />
+      )}
+      <div className="flex items-center justify-between gap-2">
+        {showSteps && stepIndex > 0 ? (
+          <Button type="button" variant="edge" onClick={goBack} data-sound="tap">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back
+          </Button>
+        ) : showSteps ? (
+          <Button type="button" variant="edge" onClick={onClose} data-sound="tap">
+            Cancel
+          </Button>
+        ) : <span />}
+        {!showSteps ? (
+          <Button type="button" onClick={onClose} data-sound="tap">
+            Close
+          </Button>
+        ) : step === 'send' ? (
+          <Button
+            type="button"
+            onClick={send}
+            disabled={submitting || !canContinue('send', draft)}
+            data-sound="tap"
+          >
+            <Send className="mr-2 h-4 w-4" />
+            {submitting ? 'Sending…' : 'Send report'}
+          </Button>
+        ) : (
+          <Button type="button" onClick={goNext} disabled={!canContinue(step, draft)} data-sound="tap">
+            Next
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        )}
+      </div>
+    </Popup>
   )
 }
 
 function CategoryPill({ category, label }: { category: ReportCategory; label: string }) {
   const Icon = CATEGORY_ICONS[category]
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-medium">
-      <Icon className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+    <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-[13px] font-semibold">
+      <Icon className="h-3.5 w-3.5" aria-hidden />
       {label}
     </span>
   )
@@ -410,19 +385,15 @@ function CheckRow({
       data-sound="tick"
       onClick={onToggle}
       className={cn(
-        'flex w-full items-start gap-2.5 rounded-lg bg-muted/50 px-3 py-2.5 text-left text-sm transition-colors',
+        'flex w-full items-start gap-3 rounded-[18px] border border-border px-4 py-3 text-left text-[15px] transition-colors',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        disabled ? 'cursor-not-allowed opacity-60' : 'hover:bg-accent',
+        disabled ? 'cursor-not-allowed opacity-60' : 'hover:bg-foreground/5',
       )}
     >
-      {checked ? (
-        <CheckMark className="mt-0.5 h-4 w-4" />
-      ) : (
-        <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50" aria-hidden />
-      )}
+      <TickBox state={checked ? 'all' : 'none'} />
       <span className="min-w-0 flex-1">
-        <span className="block font-medium leading-snug">{children}</span>
-        {detail && <span className="block text-xs text-muted-foreground">{detail}</span>}
+        <span className="block font-semibold leading-snug">{children}</span>
+        {detail && <span className="block text-[13px]">{detail}</span>}
       </span>
     </button>
   )
@@ -431,10 +402,10 @@ function CheckRow({
 function NextStep({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
   return (
     <li className="flex items-start gap-3">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-      <p className="min-w-0 text-sm">
-        <span className="font-medium">{title}.</span>{' '}
-        <span className="text-muted-foreground">{children}</span>
+      <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+      <p className="min-w-0 text-[15px]">
+        <span className="font-semibold">{title}.</span>{' '}
+        <span>{children}</span>
       </p>
     </li>
   )

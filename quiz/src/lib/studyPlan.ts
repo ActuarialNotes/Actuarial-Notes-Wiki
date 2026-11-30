@@ -746,6 +746,22 @@ export interface CoverageOptions {
    * serve new questions instead of replaying the ones just answered.
    */
   seenIds?: ReadonlySet<string>
+  /**
+   * Told of each question as it is taken, in order: the concepts it newly
+   * covered and how many questions scored as well as it did at that moment
+   * (`ties`, itself included). Phase 2's top-ups report `phase: 'fill'` and
+   * cover nothing. Today's session intro replays the draw from this.
+   */
+  onPick?: (pick: CoveragePick) => void
+}
+
+export interface CoveragePick {
+  id: string
+  phase: 'cover' | 'fill'
+  /** Lower-cased concepts this question covered first; empty for a fill. */
+  covered: string[]
+  /** Questions that scored the same as this one when it was taken, itself included. */
+  ties: number
 }
 
 /**
@@ -791,16 +807,19 @@ export function selectQuestionsForCoverage<T extends CoverageQuestion>(
     while (uncovered.size > 0 && selected.length < cap && pool.length > 0) {
       let bestIdx = -1
       let bestCovered: Set<string> = new Set()
+      let ties = 0
       for (let i = 0; i < pool.length; i++) {
         const covered = new Set([...linkedConceptNames(pool[i].wiki_link)].filter(c => uncovered.has(c)))
         if (covered.size > bestCovered.size) {
           bestCovered = covered
           bestIdx = i
-        }
+          ties = 1
+        } else if (covered.size > 0 && covered.size === bestCovered.size) ties++
       }
       if (bestIdx === -1) break
       const [chosen] = pool.splice(bestIdx, 1)
       selected.push(chosen)
+      options?.onPick?.({ id: chosen.id, phase: 'cover', covered: [...bestCovered], ties })
       for (const c of bestCovered) uncovered.delete(c)
     }
   }
@@ -816,6 +835,7 @@ export function selectQuestionsForCoverage<T extends CoverageQuestion>(
       for (const q of pool) {
         if (selected.length >= count) break
         selected.push(q)
+        options?.onPick?.({ id: q.id, phase: 'fill', covered: [], ties: 1 })
       }
     }
   }

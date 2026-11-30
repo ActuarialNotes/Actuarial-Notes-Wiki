@@ -103,8 +103,8 @@ export function drawsOwnTopRow(pathname: string): boolean {
   if (pathname.startsWith('/project/')) return true
   // The Concept Craft board, and the topic links that open it.
   if (isUnder(pathname, '/craft')) return true
-  // The Store's search bar; the Gem Shop under it is a plain page.
-  if (pathname === '/store') return true
+  // The Store's search bar, and the Gem Shop's back arrow, title and balance.
+  if (pathname === '/store' || pathname === '/store/gems') return true
   // Tools, Workflows and Data Sources: a search bar or a board's header.
   if (isUnder(pathname, '/tools') || isUnder(pathname, '/workflows') || isUnder(pathname, '/data-sources')) return true
   // You's three screens: a cross or a back arrow. Upgrade, over them: a back arrow.

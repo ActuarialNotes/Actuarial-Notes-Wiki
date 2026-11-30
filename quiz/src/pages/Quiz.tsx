@@ -477,7 +477,11 @@ export default function Quiz() {
     '4': () => selectAnswerByIndex(3),
     'Enter': () => {
       if (isLocked) handleNextFromAnswer()
-      else if (pendingAnswer !== null) handleConfirmAnswer()
+      else if (pendingAnswer !== null) {
+        // A page shortcut, not a press the delegated listener sees.
+        playSound('check')
+        handleConfirmAnswer()
+      }
     },
     'ArrowRight': () => { if (isLocked) handleNextFromAnswer() },
     'ArrowLeft': () => { if (currentIndex > 0) goToPreviousQuestion() },
@@ -963,6 +967,7 @@ export default function Quiz() {
             size="main"
             disabled={!showConfirmButton}
             data-tour="confirm-answer"
+            data-sound="check"
             className="w-full"
           >
             Check

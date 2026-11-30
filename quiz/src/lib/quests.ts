@@ -32,6 +32,7 @@ import {
   type QuestKind,
 } from '@/data/quests'
 import type { XpAnswer } from './xp'
+import { coreTargetCap } from './gemEconomy'
 
 /** The authored pools a day's board draws from (swappable in tests). */
 export interface QuestPools {
@@ -59,6 +60,11 @@ export interface QuestContext {
   forgottenDue: number
   /** Concept names in today's study plan (focus-quest candidates). */
   planConcepts: readonly string[]
+  /**
+   * Questions in today's session, when known: the core quest is drawn from the
+   * targets it can reach (coreTargetCap). Absent, every core quest is drawn.
+   */
+  sessionQuestions?: number
 }
 
 export const EMPTY_QUEST_CONTEXT: QuestContext = { forgottenDue: 0, planConcepts: [] }
@@ -87,8 +93,11 @@ export function pickDailyQuests(
   pools: QuestPools = DEFAULT_POOLS,
 ): QuestDef[] {
   const picks: QuestDef[] = []
-  if (pools.core.length > 0) {
-    picks.push(pools.core[hashString(`${dayKey}:core`) % pools.core.length])
+  const cap = coreTargetCap(context.sessionQuestions)
+  const reachable = cap == null ? pools.core : pools.core.filter(q => q.target <= cap)
+  const core = reachable.length > 0 ? reachable : pools.core.slice(0, 1)
+  if (core.length > 0) {
+    picks.push(core[hashString(`${dayKey}:core`) % core.length])
   }
 
   if (context.forgottenDue > 0 && pools.revive.length > 0 && picks.length < DAILY_QUEST_COUNT) {

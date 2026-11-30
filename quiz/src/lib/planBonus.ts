@@ -1,8 +1,10 @@
 // The daily plan bonus: once every concept on today's study plan is done, the
-// day's gems are paid a second time. Collected from Rewards after the quiz that
-// finishes the plan (components/RewardsOverlay.tsx), or silently by Today
-// (hooks/useDailyPlanBonus.ts) when it wasn't. Both read and write the one
-// flag below, so the bonus is never paid twice.
+// gems that exam's quizzes paid today are paid a second time. Collected from
+// Rewards after the quiz that finishes the plan (components/RewardsOverlay.tsx),
+// or silently by Today (hooks/useDailyPlanBonus.ts) when it wasn't. The
+// database works out the amount and pays it once per exam a day
+// (`claim_plan_bonus`, supabase/migrations/20261130_gem_economy.sql); the flag
+// below only saves asking twice.
 
 import { supabase } from './supabase'
 import { todayISO } from './studyPlan'
@@ -22,20 +24,27 @@ export function planBonusClaimed(examKey: string): boolean {
   }
 }
 
-/** Pay today's bonus: the gems, then the flag. True when it was paid. */
-export async function claimPlanBonus(examKey: string, amount: number): Promise<boolean> {
-  if (amount <= 0) return false
+/**
+ * Ask for today's bonus on an exam: its progress key (for the flag) and its
+ * bank's label (what the database files quiz gems under). True when the
+ * question is settled, paid or with nothing to pay.
+ */
+export async function claimPlanBonus(examKey: string, examLabel: string): Promise<boolean> {
+  let amount = 0
   try {
-    const { error } = await supabase.rpc('award_gems', { p_amount: amount })
+    const { data, error } = await supabase.rpc('claim_plan_bonus', { p_day: todayISO(), p_exam: examLabel })
     if (error) {
-      console.warn('plan bonus award_gems failed:', error.message)
+      console.warn('claim_plan_bonus failed:', error.message)
       return false
     }
+    amount = typeof data === 'number' ? data : 0
   } catch (err) {
-    console.warn('plan bonus award_gems threw:', err)
+    console.warn('claim_plan_bonus threw:', err)
     return false
   }
-  try { localStorage.setItem(planBonusKey(examKey), JSON.stringify({ amount })) } catch { /* private window */ }
-  window.dispatchEvent(new CustomEvent('gems-awarded', { detail: { amount } }))
+  if (amount > 0) {
+    try { localStorage.setItem(planBonusKey(examKey), JSON.stringify({ amount })) } catch { /* private window */ }
+    window.dispatchEvent(new CustomEvent('gems-awarded', { detail: { amount } }))
+  }
   return true
 }

@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 /** The standard modal (style guide §8.1), portalled so no workspace pane can clip it. */
 export function ProjectDialog({
@@ -150,6 +151,8 @@ export function ChoiceCards<T extends string>({
     e.preventDefault()
     const at = choices.findIndex(c => c.value === value)
     const next = choices[(at + delta + choices.length) % choices.length]
+    // An arrow key is a pick the delegated press listener never sees.
+    if (next.value !== value) playSound('select')
     onChange(next.value)
     groupRef.current?.querySelector<HTMLButtonElement>(`[data-choice="${CSS.escape(next.value)}"]`)?.focus()
   }

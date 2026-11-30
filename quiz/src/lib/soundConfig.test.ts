@@ -38,9 +38,9 @@ const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 's
 const LAUNCHES = ['begin', 'launch', 'study'] as const
 
 /** Everything a user hears dozens of times an hour. */
-const INTERFACE = ['click', 'press', 'select', 'tick', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
+const INTERFACE = ['click', 'press', 'check', 'select', 'tick', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
   'lift', 'lay', 'unfold', 'fold', 'discard', 'pickUp', 'putDown', 'connect',
-  'open', 'close', 'dismiss', 'page', 'ruffle', 'shuffle', 'fileAway'] as const
+  'open', 'close', 'dismiss', 'page', 'ruffle', 'shuffle', 'fileAway', 'fileIn', 'loading', 'loaded'] as const
 
 /**
  * A thud: the low body of a stamp, a knock or a closing book. A falling sine
@@ -853,13 +853,29 @@ describe('sound catalogue', () => {
         .filter(isThump).map(t => (t.gain ?? 1) * SOUND_RECIPES[event].gain))
       const press = weight('press')
       expect(press, 'press lost its body').toBeGreaterThan(0)
-      for (const event of ['click', 'select', 'tick', 'toggleOn', 'toggleOff', 'lift', 'lay', 'unfold', 'fold', 'pickUp', 'putDown', 'connect'] as const) {
+      for (const event of ['click', 'select', 'tick', 'toggleOn', 'toggleOff', 'lift', 'lay', 'unfold', 'fold', 'pickUp', 'putDown', 'connect', 'fileIn', 'loading', 'loaded'] as const) {
         expect(weight(event), `${event} has a body thumping under it`).toBeLessThan(press / 3)
       }
     })
 
     it('keeps a weighty press short', () => {
       expect(recipeDuration(SOUND_RECIPES.press)).toBeLessThan(0.1)
+    })
+
+    it('checks an answer with a thump and then a click', () => {
+      const { check, press, click } = SOUND_RECIPES
+      const thump = check.tones!.find(isThud)!
+      expect(thump, 'check has no thump').toBeDefined()
+      expect(thump.at).toBe(0)
+      // The thump carries at least the stamp's weight.
+      expect((thump.gain ?? 1) * check.gain).toBeGreaterThanOrEqual((press.tones![0].gain ?? 1) * press.gain)
+      // The click is the wooden key's: its snap and its 750 Hz knock, just after the thump lands.
+      const knock = check.noise!.find(n => n.type === 'bandpass' && n.from === click.noise![1].from)!
+      const snap = check.noise!.find(n => n.type === 'highpass')!
+      expect(knock.at).toBeGreaterThan(0)
+      expect(snap.at).toBe(knock.at)
+      expect(principals(check), 'check has a melody').toHaveLength(0)
+      expect(recipeDuration(check)).toBeLessThan(0.15)
     })
 
     it('draws the list tick in pencil: two strokes, the second lifting off', () => {
@@ -932,11 +948,25 @@ describe('sound catalogue', () => {
       expect(slide.to).toBeUndefined()
     })
 
-    it('removes, drags and connects with no note and no climb', () => {
-      for (const event of ['discard', 'pickUp', 'putDown', 'connect'] as const) {
+    it('removes, drags, connects, files and waits with no note and no climb', () => {
+      for (const event of ['discard', 'pickUp', 'putDown', 'connect', 'fileIn', 'loading', 'loaded'] as const) {
         expect(principals(SOUND_RECIPES[event]), `${event} has a melody`).toHaveLength(0)
         expect(SOUND_RECIPES[event].combo, `${event} climbs`).toBeUndefined()
       }
+    })
+
+    it('hears a wait as a drawer: out with nothing landing, home under the sheet it opens', () => {
+      const { loading, loaded, open } = SOUND_RECIPES
+      expect(loading.tones ?? [], 'loading lands with a knock').toHaveLength(0)
+      const runners = loading.noise![0]
+      expect(runners.to!).toBeGreaterThan(runners.from)
+      for (const event of ['loading', 'loaded'] as const) {
+        expect(loudness(SOUND_RECIPES[event]), `${event} is as loud as open`).toBeLessThan(loudness(open))
+        // Heard twice a wait at most, never a run of them.
+        expect(SOUND_RECIPES[event].throttleMs ?? 0).toBeGreaterThanOrEqual(500)
+      }
+      expect(recipeDuration(loading)).toBeLessThan(0.3)
+      expect(recipeDuration(loaded)).toBeLessThan(0.15)
     })
 
     it('sweeps `open` upward and `close` back down', () => {

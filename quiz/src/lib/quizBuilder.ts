@@ -608,12 +608,30 @@ export interface SessionMistakes {
   learn?: string[]
   /** Questions the session wants on `concepts`: one per concept it lists, askable or not. */
   count?: number
+  /**
+   * The quiz itself, already drawn on Today (`planSessionQuiz`, the one the
+   * session intro shows): the ids in step order and each one's step. The
+   * builder launches it as it is.
+   */
+  quiz?: { ids: string[]; steps: Record<string, 'fix' | 'learn' | 'review'> }
+}
+
+function readStoredQuiz(raw: unknown): SessionMistakes['quiz'] | undefined {
+  if (!raw || typeof raw !== 'object') return undefined
+  const { ids, steps } = raw as { ids?: unknown; steps?: unknown }
+  if (!Array.isArray(ids) || !steps || typeof steps !== 'object') return undefined
+  const list = ids.filter((id): id is string => typeof id === 'string')
+  const kinds: Record<string, 'fix' | 'learn' | 'review'> = {}
+  for (const [id, k] of Object.entries(steps as Record<string, unknown>)) {
+    if (k === 'fix' || k === 'learn' || k === 'review') kinds[id] = k
+  }
+  return list.length > 0 ? { ids: list, steps: kinds } : undefined
 }
 
 /** Hands Start's session to the quiz builder; null clears it. */
 export function storeSessionMistakes(value: SessionMistakes | null): void {
   try {
-    if (value && (value.ids.length > 0 || (value.concepts?.length ?? 0) > 0)) {
+    if (value && (value.ids.length > 0 || (value.concepts?.length ?? 0) > 0 || (value.quiz?.ids.length ?? 0) > 0)) {
       sessionStorage.setItem(SESSION_MISTAKES_KEY, JSON.stringify(value))
     } else sessionStorage.removeItem(SESSION_MISTAKES_KEY)
   } catch { /* ignore */ }
@@ -630,11 +648,13 @@ export function peekSessionMistakes(): SessionMistakes | null {
     const concepts = Array.isArray(v.concepts)
       ? v.concepts.filter((c): c is string => typeof c === 'string')
       : []
-    if (ids.length === 0 && concepts.length === 0) return null
+    const quiz = readStoredQuiz(v.quiz)
+    if (ids.length === 0 && concepts.length === 0 && !quiz) return null
     const learn = Array.isArray(v.learn)
       ? v.learn.filter((c): c is string => typeof c === 'string')
       : []
     const count = typeof v.count === 'number' && v.count > 0 ? Math.floor(v.count) : undefined
+    if (quiz) return { ids, plan: false, concepts, learn, ...(count ? { count } : {}), quiz }
     return concepts.length > 0
       ? { ids, plan: false, concepts, learn, ...(count ? { count } : {}) }
       : { ids, plan: v.plan !== false }

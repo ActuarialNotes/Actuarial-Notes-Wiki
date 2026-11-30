@@ -16,8 +16,12 @@ import { cn } from '@/lib/utils'
  * it only while it is folded: the answer rows, which the opened question's own
  * options already mark, so they would say the same thing twice.
  */
-export function FoldedQuestion({ question, children, folded, defaultOpen = false }: {
+export function FoldedQuestion({ question, children, folded, defaultOpen = false, openLabel = 'The question', muted = false }: {
   question: { stem: string; parts?: { label: string; stem: string }[] }
+  /** What the row says while the fold is open. */
+  openLabel?: string
+  /** The folded line in the quieter colour, so the answers under it lead. */
+  muted?: boolean
   /** The question in full: what the fold opens to. */
   children: ReactNode
   /** Shown below the fold while it is closed. */
@@ -30,12 +34,12 @@ export function FoldedQuestion({ question, children, folded, defaultOpen = false
       <button
         type="button"
         aria-expanded={open}
-        aria-label={open ? 'Hide the question' : 'Show the question'}
+        aria-label={open ? `Hide ${openLabel.toLowerCase()}` : `Show ${openLabel.toLowerCase()}`}
         onClick={() => setOpen(o => !o)}
         className="flex min-h-[48px] w-full items-center gap-2.5 text-left text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
       >
-        <span className={cn('min-w-0 flex-1', open ? 'font-semibold' : 'truncate')}>
-          {open ? 'The question' : <MarkdownText inline className="[&_p]:inline">{askLine(question)}</MarkdownText>}
+        <span className={cn('min-w-0 flex-1', open ? 'font-semibold' : cn('truncate', muted && 'text-muted-foreground'))}>
+          {open ? openLabel : <MarkdownText inline className="[&_p]:inline">{askLine(question)}</MarkdownText>}
         </span>
         <ChevronDown aria-hidden="true" strokeWidth={2.5} className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} />
       </button>

@@ -26,6 +26,7 @@ import { ConceptLevelUpCeremony } from '@/components/ConceptLevelUpCeremony'
 import { STREAK_ENABLED } from '@/lib/featureFlags'
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { getDailyGems } from '@/lib/dailyProgressStore'
+import { sessionGems } from '@/lib/gemEconomy'
 import { planBonusClaimed } from '@/lib/planBonus'
 import { useSubscription } from '@/hooks/useSubscription'
 import { PracticeExamDebrief } from '@/components/session/PracticeExamDebrief'
@@ -73,11 +74,11 @@ const STATE_ORDER: Record<MasteryState, number> = {
 // closed, or at once when it has nothing to show, handing on to the next.
 // `onDone` fires once both have had their turn, for the save prompt.
 function AfterQuizPopups({
-  streakEligible, quizGems, correctCount, planBonus, onDone,
+  streakEligible, quizGems, quizDetail, planBonus, onDone,
 }: {
   streakEligible: boolean
   quizGems: number
-  correctCount: number
+  quizDetail: string
   planBonus: PlanBonus | null
   onDone: () => void
 }) {
@@ -92,7 +93,7 @@ function AfterQuizPopups({
       {streakDone && (
         <RewardsOverlay
           quizGems={quizGems}
-          correctCount={correctCount}
+          quizDetail={quizDetail}
           planBonus={planBonus}
           onResolved={() => onDoneRef.current()}
         />
@@ -203,8 +204,9 @@ export default function Review() {
     if (planBonusHandledRef.current || !planJustCompleted || !progressKey || !user) return
     planBonusHandledRef.current = true
     const amount = getDailyGems()
-    if (amount > 0 && !planBonusClaimed(progressKey)) setPlanBonus({ examKey: progressKey, amount })
-  }, [planJustCompleted, progressKey, user])
+    const examLabel = session?.questions[0]?.exam
+    if (amount > 0 && examLabel && !planBonusClaimed(progressKey)) setPlanBonus({ examKey: progressKey, examLabel, amount })
+  }, [planJustCompleted, progressKey, user, session])
 
   // ── The syllabus, and how far this quiz moved it ──────────────────────────
   const syllabus = useMemo(() => {
@@ -246,6 +248,15 @@ export default function Review() {
     session.responses,
     manualGrades,
   )
+  // The quiz's gems, worked out as the database works them out (it pays them).
+  const quizGems = sessionGems(
+    scoredQuestions(session.questions, session.responses, session.mode, manualGrades),
+    session.responses,
+    manualGrades,
+  )
+  const quizDetail = points.unitPoints && points.earned === correctCount
+    ? `${correctCount} right ${correctCount === 1 ? 'answer' : 'answers'}`
+    : `${formatScore(points.earned)} ${points.earned === 1 ? 'point' : 'points'}`
 
   // Every question's final colour, and the bar cut by step in today's session.
   const states = finalSegments(session.questions, session.responses, manualGrades)
@@ -355,8 +366,8 @@ export default function Review() {
     {celebrationsReady && (
       <AfterQuizPopups
         streakEligible={STREAK_ENABLED && correctCount > 0}
-        quizGems={user ? correctCount : 0}
-        correctCount={correctCount}
+        quizGems={user ? quizGems : 0}
+        quizDetail={quizDetail}
         planBonus={planBonus}
         onDone={() => setCelebrationsDone(true)}
       />

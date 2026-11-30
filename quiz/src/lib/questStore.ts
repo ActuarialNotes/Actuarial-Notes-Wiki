@@ -12,9 +12,9 @@
 //     board from the Dashboard's mastery/plan context.
 //   • recordQuestProgress — advances the board on quiz completion. Completed
 //     quests become *claimable*; nothing is paid here.
-//   • claimQuestRewards — collects claimable quests: gems via the same
-//     award_gems SECURITY DEFINER RPC the per-answer reward uses (signed-in
-//     only, like the existing earn path), XP via recordXp (guests too).
+//   • claimQuestRewards — collects claimable quests: gems via the
+//     claim_quest_gems RPC, which pays each quest from its own table once a
+//     day (signed-in only), XP via recordXp (guests too).
 
 import { supabase } from '@/lib/supabase'
 import {
@@ -24,7 +24,6 @@ import {
 } from '@/lib/analytics'
 import { localDayKey } from '@/lib/streak'
 import { resolveTimeZone } from '@/lib/streakStore'
-import { addDailyGems } from '@/lib/dailyProgressStore'
 import { recordXp } from '@/lib/xpStore'
 import {
   applyQuizEvent,
@@ -282,7 +281,7 @@ export async function recordQuestProgress(
 /**
  * Collect completed-but-unclaimed quests (optionally only the given ids) and
  * pay their rewards: XP for everyone via recordXp, gems for signed-in users via
- * the award_gems RPC. The claim is persisted *before* anything is paid, so a
+ * the claim_quest_gems RPC. The claim is persisted *before* anything is paid, so a
  * retry after a payout failure can never double-pay. Returns the totals paid,
  * or null when nothing was claimable. Never throws.
  */
@@ -315,18 +314,23 @@ export async function claimQuestRewards(
   // are per-exam, so there's no single exam to attribute it to.
   if (totals.xp > 0) await recordXp(userId, totals.xp)
 
+  // The database pays each quest's gems from its own table, once per day
+  // (`claim_quest_gems`); what it paid is what the balance moves by.
   if (totals.gems > 0 && userId) {
     try {
-      const { error } = await supabase.rpc('award_gems', { p_amount: totals.gems })
+      const { data, error } = await supabase.rpc('claim_quest_gems', {
+        p_day: today,
+        p_quest_ids: claimed.map(q => q.id),
+      })
+      const paid = typeof data === 'number' ? data : 0
       if (error) {
-        console.warn('quest award_gems failed:', error.message)
-      } else {
+        console.warn('claim_quest_gems failed:', error.message)
+      } else if (paid > 0) {
         // Same signal quizStore fires so useGems refetches immediately.
-        dispatch('gems-awarded', { amount: totals.gems })
-        addDailyGems(totals.gems)
+        dispatch('gems-awarded', { amount: paid })
       }
     } catch (err) {
-      console.warn('quest award_gems threw:', err)
+      console.warn('claim_quest_gems threw:', err)
     }
   }
 

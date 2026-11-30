@@ -108,6 +108,18 @@ export const QUESTS_ENABLED: boolean = true
 export const LEAGUES_ENABLED: boolean = true
 
 /**
+ * Leagues are shown as *Coming soon* (2026-11-30, roadmap X14): the profile's
+ * League row carries the tag and `/you/league` describes the league and the
+ * live classes taken through it, with no way to join. Nothing behind it is
+ * removed — the table, joining, leaving and the server's rollover all stay
+ * compiled, and quiz completion still credits XP to anyone already a member
+ * (a no-op for everyone else). Only the e2e build sets
+ * `VITE_LEAGUES_PREVIEW=on` (playwright.config.ts), so the league's flows keep
+ * running. Opening leagues is setting this to `true`.
+ */
+export const LEAGUES_OPEN: boolean = import.meta.env.VITE_LEAGUES_PREVIEW === 'on'
+
+/**
  * Daily study-plan email — an opt-in daily email listing what the study plan
  * has scheduled for today. When ON, the Dashboard's reminders modal
  * (signed-in only) carries the opt-in toggle and a local send-time picker,

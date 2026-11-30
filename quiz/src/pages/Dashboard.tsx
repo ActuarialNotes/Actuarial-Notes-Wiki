@@ -62,6 +62,8 @@ import { planConceptsToday, planDoneConceptSlugs } from '@/lib/planCompletion'
 import { requestProCelebration } from '@/lib/proCelebration'
 import type { QuestContext } from '@/lib/quests'
 import { computeExamReadiness } from '@/lib/readiness'
+import { examName, isFullyDeveloped } from '@/lib/awards'
+import { grantAward } from '@/lib/awardGrant'
 import { localDayKey } from '@/lib/streak'
 import { addDays, daysBetween, todayISO, type StudyPlan } from '@/lib/studyPlan'
 import { vacationTester } from '@/lib/studyVacation'
@@ -82,6 +84,7 @@ const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
+const SessionIntro = lazy(() => import('@/components/today/SessionIntro'))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
 
 /** The span the Analytics tile's figure covers, in days. */
@@ -245,6 +248,7 @@ export default function Dashboard() {
     return winConcept(answerRows, bank, activeSyllabus, todayISO(), spanFromStored(stored))
   }, [answerRows, activeSyllabus, examLabel, allQuestions])
 
+  const startOrigin = useRef<DOMRect | null>(null)
   const session = useTodaySession({
     userId: user?.id ?? null,
     accountMinutes: user?.user_metadata?.session_minutes,
@@ -277,6 +281,11 @@ export default function Dashboard() {
     [activeSyllabus, examRecords, now],
   )
   const syllabusPct = readiness && readiness.counts.total > 0 ? Math.round(readiness.overallPct) : 0
+  // Every concept on the syllabus at Level 3: the Fully Developed award (lib/awards.ts).
+  const fullyDeveloped = !!readiness && !masteryLoading && isFullyDeveloped(readiness.counts)
+  useEffect(() => {
+    if (user?.id && fullyDeveloped && activeKey) void grantAward(user.id, 'fully_developed', examName(activeKey))
+  }, [user?.id, fullyDeveloped, activeKey])
   const gain = Math.max(0, useReadinessDelta(
     user?.id ?? null,
     activeKey,
@@ -390,24 +399,27 @@ export default function Dashboard() {
 
   // ── What used to ride the plan card ───────────────────────────────────────
   const planConcepts = useMemo(() => planConceptsToday(plan), [plan])
-  const gemsToday = useMemo(
+  const quizzesToday = useMemo(
     () => sessions
       .filter(s => s.exam === examLabel && localDayKey(new Date(s.completed_at)) === today)
-      .reduce((n, s) => n + s.correct_count, 0),
+      .length,
     [sessions, examLabel, today],
   )
   useDailyPlanBonus({
     userId: user?.id ?? null,
     examKey: activeKey,
+    examLabel: examLabel ?? null,
     planDone: planConcepts.length > 0 && planConcepts.every(c => planDone.has(c.toLowerCase())),
-    gemsToday,
+    quizzesToday,
   })
 
+  const sessionQuestions = session.view?.questions ?? null
   const questContext = useMemo<QuestContext | undefined>(() => {
     if (masteryLoading || planLoading) return undefined
     const forgottenDue = masteryRecords.filter(r => decayIfStale(r, new Date()).state === 'forgotten').length
-    return { forgottenDue, planConcepts }
-  }, [masteryLoading, planLoading, masteryRecords, planConcepts])
+    // The session's size picks a core quest it can clear (data/quests.ts).
+    return { forgottenDue, planConcepts, sessionQuestions: sessionQuestions ?? undefined }
+  }, [masteryLoading, planLoading, masteryRecords, planConcepts, sessionQuestions])
   // Today seeds the day's quests, and counts the finished ones on the profile button.
   const quests = useQuests(QUESTS_ENABLED ? questContext : undefined)
   const claimable = QUESTS_ENABLED && user ? quests.claimable.length : 0
@@ -433,6 +445,12 @@ export default function Dashboard() {
   // The reader is open on one of the session's concepts: the rest of Today steps back.
   const reading = popupConcept !== null
   const dim = cn('transition-opacity', reading && 'opacity-30')
+
+  // Start: the intro grows out of the card, so note where the card is.
+  const startSession = () => {
+    startOrigin.current = document.querySelector('[data-testid="today-start"]')?.closest('section')?.getBoundingClientRect() ?? null
+    session.start()
+  }
 
   const sessionCard = otherDay && dayView ? (
     <SessionCard
@@ -468,7 +486,7 @@ export default function Dashboard() {
     <SessionCard
       view={session.view}
       onLength={() => setLengthOpen(true)}
-      onStart={session.start}
+      onStart={startSession}
       launching={session.launching}
       onConcept={session.openConcept}
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
@@ -710,6 +728,16 @@ export default function Dashboard() {
         onSave={next => { updatePlanConfig(next); regeneratePlan() }}
         onClose={() => setPlanPanel('plan')}
       />
+    )}
+    {session.intro && (
+      <Suspense fallback={null}>
+        <SessionIntro
+          plan={session.intro}
+          minutes={session.view?.minutes ?? 0}
+          origin={startOrigin.current}
+          onDone={session.finishIntro}
+        />
+      </Suspense>
     )}
     {!isGuest && DAILY_PLAN_EMAIL_ENABLED && remindersOpen && (
       <Suspense fallback={null}>

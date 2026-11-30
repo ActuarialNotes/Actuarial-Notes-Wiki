@@ -322,6 +322,17 @@ and `class_chat` (a count, never the words). The question worth answering after 
 concept taught in a class hold its level longer than one only quizzed? `concept_retention`
 (`lib/learningSignals.ts`) measures it.
 
+## 9a. Classes and leagues
+
+Main's roadmap X14 (`docs/community-strategy.md`, written the same day) says classes will be taken
+by joining a league, and leagues are *Coming soon*. The classes built here **don't depend on
+leagues**: a class opens from its objective's card, and its room is whoever opens it at the same
+time. When leagues reopen as cohorts by sitting, a cohort can become a class's room (the channel
+keyed by the cohort instead of the class part) without changing the class itself. Two of X14's
+decisions are touched: D39 (free, Pro or paid) is answered by C2, Pro; and D41 (a live class's
+conduct rules, default "nothing live until decided") covers this chat, which ships with Mute
+alone (C8).
+
 ## 10. Decisions
 
 Decided by the maintainer on 2026-11-30:

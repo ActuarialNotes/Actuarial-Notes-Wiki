@@ -371,7 +371,9 @@ before touching that area**:
   `components/OverlaySound.tsx` over `lib/overlaySound.ts`, hears every popup, sheet, menu and
   the reader arrive and leave — `open` / `close` / `dismiss`, `lift` / `lay` — so no surface wires
   its own; a disclosure's `aria-expanded` folds and unfolds; a page move is `navigate`, `back` or
-  `slide` by its shape), what stays silent by design, how to wire a new interaction, and Quiz
+  `slide` by its shape), **waiting** (one more observer, `components/LoadingSound.tsx` over
+  `lib/loadingSound.ts`: a wait long enough to show the loading mark is a drawer pulled out,
+  `loading`, and pushed home when it ends, `loaded`; nothing in between), what stays silent by design, how to wire a new interaction, and Quiz
   Battle's own cues and music (unchanged by the desk). Read before adding or changing a
   sound.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
@@ -1648,6 +1650,15 @@ Other important `lib/` modules:
   `lib/todayAnalytics.ts`; Pro only; `/dashboard/analytics` redirects to Today and opens it). A
   square (`components/today/ConceptSquares.tsx`) names its concept when pointed at and opens it in
   the concept popup.
+- `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
+  the session"): `planSessionQuiz` draws today's session as one quiz on Today — the misses, the
+  fewest questions covering every concept (`selectQuestionsForCoverage`, whose `onPick` reports
+  each pick), the top-up — and returns the record the intro plays (the pool, each pick, the
+  questions held back, concept pairs' shared counts, a seeded random draw for comparison). Its
+  one new rule: no question brings in a New concept outside today's Learn, unless nothing else
+  is left. Start hands the ids to the builder (`SessionMistakes.quiz`), which launches them as
+  they are. The intro is `components/today/SessionIntro.tsx` (lazy; a tap anywhere skips it;
+  reduced motion shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
 - `readingRoutes.ts` — **readings in the daily study plan** (`docs/study-plan-generation.md`,
   "Readings"): Today's card lists a **Read** step above the session's steps, the fewest readings
   that cover the day's Learn concepts. Derived, never scheduled: the plan engine, its cache, the
@@ -1748,7 +1759,7 @@ Other important `lib/` modules:
   quests. `questStore.ts` persists the state to the `user_quests` table (signed-in)
   or localStorage (guests); `ensureDailyQuests` seeds the board from Dashboard
   context, `recordQuestProgress` advances it from `quizStore` on quiz completion, and
-  `claimQuestRewards` pays collected quests (gems via the `award_gems` RPC, XP via
+  `claimQuestRewards` pays collected quests (gems via the `claim_quest_gems` RPC, XP via
   `recordXp`) — rewards are claimed by the user, never auto-paid. Surfaced via
   `hooks/useQuests.ts`, the profile's Today card (`pages/You.tsx`: a row per quest with its
   progress, Collect on a finished one, and `QuestSheet` for what it counts and pays) and
@@ -1756,6 +1767,16 @@ Other important `lib/` modules:
   bonus — `lib/planBonus.ts`, shared with `hooks/useDailyPlanBonus.ts` — and the quiz's gems,
   collected with one button).
   Gated by `QUESTS_ENABLED`.
+- `gemEconomy.ts` — **the gem economy** (`docs/gem-economy.md`): a quiz pays 10 gems a point of
+  credit (`sessionGems`, credit × points, a question at most 10 points, a quiz at most 1,000),
+  the core quest is one today's session can clear (`coreTargetCap`), a goal is counted in the
+  reader's own days of study (`gemPace`, `daysAway`, `hooks/useGemPace.ts`), and a streak freeze
+  is the one thing bought again. **The database pays and charges**
+  (`supabase/migrations/20261130_gem_economy.sql`): prices in `gem_prices` (`purchase_item`),
+  every payment a once-only row of `gem_awards` (`award_session_gems`, `claim_quest_gems`,
+  `claim_plan_bonus`), `buy_streak_freeze`, and `award_gems` taken from the browser. The shop's
+  prices and the quests' rewards are kept in both places; `gemEconomy.test.ts` holds them
+  together and `supabase/tests/gem_economy.sql` tests the SQL. Change a price in both.
 - `leagues.ts` / `leagueStore.ts` — weekly XP leagues (roadmap P4.1), the opt-in social
   layer. Leagues are **per-exam** (keyed by the exam_progress key: `P`/`FM`/`MAS-I`).
   `leagues.ts` is the pure, tested core: the Bronze→Diamond tier ladder, the
@@ -2006,7 +2027,7 @@ Other important `lib/` modules:
   modules are tested.
 - `featureFlags.ts` — build-time feature flags (`COWORK_ENABLED`, `TUTOR_ENABLED` and `TUTOR_OPEN_TO_ALL` (the Tutor; the e2e build's `VITE_TUTOR_PREVIEW=on` opens it only to a page that sets `actuarial_tutor_preview`), `RESEARCH_AI_ENABLED`, `RESEARCH_TAB_ENABLED`,
   `STREAK_ENABLED`, `XP_ENABLED`, `QUESTS_ENABLED`,
-  `LEAGUES_ENABLED`, `DAILY_PLAN_EMAIL_ENABLED`, `PODCAST_ENABLED`, `FACT_CHECK_UI_ENABLED`, `TOUR_ENABLED`, `GAMES_ENABLED` — off: the Quiz tab's Games row is hidden while Quiz Battle and Concept Craft are in development, their pages still open by address; the e2e build sets `VITE_GAMES_PREVIEW=on`). `TOUR_ENABLED` is
+  `LEAGUES_ENABLED` and `LEAGUES_OPEN` (off: the League row and screen say *Coming soon*, with classes; `docs/community-strategy.md`; the e2e build sets `VITE_LEAGUES_PREVIEW=on`), `DAILY_PLAN_EMAIL_ENABLED`, `PODCAST_ENABLED`, `FACT_CHECK_UI_ENABLED`, `TOUR_ENABLED`, `GAMES_ENABLED` — off: the Quiz tab's Games row is hidden while Quiz Battle and Concept Craft are in development, their pages still open by address; the e2e build sets `VITE_GAMES_PREVIEW=on`). `TOUR_ENABLED` is
   **off**: the guided onboarding tour (`components/OnboardingTour.tsx` +
   `hooks/useOnboardingTour.ts`) is parked pending a simpler rebuild, so `App.tsx` doesn't
   mount it and Help, on You, hides the "Take the tour" row. The component, store and

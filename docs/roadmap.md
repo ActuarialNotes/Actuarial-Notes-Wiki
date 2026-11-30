@@ -422,6 +422,15 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **X14: the session intro (built 2026-11-30).** Today's Start plays two short screens before
+  the first question: what the session covers, step by step, then the draw of the fewest
+  questions covering every concept, on a ring of today's concepts with a log of each task and a
+  random draw for comparison. The quiz is drawn on Today and asked as shown. Adds one rule: no
+  question brings in a New concept outside today's Learn unless nothing else is left.
+  `docs/redesign-spec.md` §4.3. Open: whether it plays on every Start or once a day; whether
+  a question testing mostly review concepts should count as Review (`lib/sessionSteps.ts` files
+  any question touching a Learn concept as Learn, so a long session can show no Review step).
+
 - **X13: images in the redesign's look (built 2026-11-29).** The 545 concept figures redrawn in
   the black-and-white Mass style (`scripts/figures/`), the 779 generated covers in ink on paper,
   and one way to show a figure on the concept page and in the reader: shown by default, Hide on

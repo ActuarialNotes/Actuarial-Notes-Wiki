@@ -82,6 +82,7 @@ const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
+const SessionIntro = lazy(() => import('@/components/today/SessionIntro'))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
 
 /** The span the Analytics tile's figure covers, in days. */
@@ -245,6 +246,7 @@ export default function Dashboard() {
     return winConcept(answerRows, bank, activeSyllabus, todayISO(), spanFromStored(stored))
   }, [answerRows, activeSyllabus, examLabel, allQuestions])
 
+  const startOrigin = useRef<DOMRect | null>(null)
   const session = useTodaySession({
     userId: user?.id ?? null,
     accountMinutes: user?.user_metadata?.session_minutes,
@@ -434,6 +436,12 @@ export default function Dashboard() {
   const reading = popupConcept !== null
   const dim = cn('transition-opacity', reading && 'opacity-30')
 
+  // Start: the intro grows out of the card, so note where the card is.
+  const startSession = () => {
+    startOrigin.current = document.querySelector('[data-testid="today-start"]')?.closest('section')?.getBoundingClientRect() ?? null
+    session.start()
+  }
+
   const sessionCard = otherDay && dayView ? (
     <SessionCard
       view={dayView}
@@ -468,7 +476,7 @@ export default function Dashboard() {
     <SessionCard
       view={session.view}
       onLength={() => setLengthOpen(true)}
-      onStart={session.start}
+      onStart={startSession}
       launching={session.launching}
       onConcept={session.openConcept}
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
@@ -710,6 +718,16 @@ export default function Dashboard() {
         onSave={next => { updatePlanConfig(next); regeneratePlan() }}
         onClose={() => setPlanPanel('plan')}
       />
+    )}
+    {session.intro && (
+      <Suspense fallback={null}>
+        <SessionIntro
+          plan={session.intro}
+          minutes={session.view?.minutes ?? 0}
+          origin={startOrigin.current}
+          onDone={session.finishIntro}
+        />
+      </Suspense>
     )}
     {!isGuest && DAILY_PLAN_EMAIL_ENABLED && remindersOpen && (
       <Suspense fallback={null}>

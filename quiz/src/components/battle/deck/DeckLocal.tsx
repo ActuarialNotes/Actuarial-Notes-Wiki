@@ -306,7 +306,7 @@ type DraftTurn =
   | { step: 'deal'; draft: BattleDraft; keys: BattleQuestionKey[] }
 
 /** The second player has no account on this device, so their tiles wear no level. */
-const NO_LEVELS: ConceptLevels = { levelOf: () => 'new', isCollected: () => true }
+const NO_LEVELS: ConceptLevels = { levelOf: () => 'new', isCollected: () => true, doneToday: () => false }
 
 /**
  * The draft's screens read a room's snapshot; on one screen there is no room,

@@ -51,12 +51,15 @@ function AddTile({
   name,
   level,
   inDeck,
+  doneToday,
   tags,
   onToggle,
 }: {
   name: string
   level: MasteryState
   inDeck: boolean
+  /** Answered right today: struck through and marked, as on Today's session card. */
+  doneToday: boolean
   tags?: ReactNode
   onToggle: () => void
 }) {
@@ -68,13 +71,20 @@ function AddTile({
         data-sound="none"
         data-testid="add-card"
         data-in-deck={inDeck || undefined}
+        data-done-today={doneToday || undefined}
         aria-pressed={inDeck}
-        aria-label={inDeck ? `${name}, in your deck. Take it out` : `Add ${name}`}
+        aria-label={`${inDeck ? `${name}, in your deck. Take it out` : `Add ${name}`}${doneToday ? '. Done today' : ''}`}
         onClick={onToggle}
         className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[18px] py-2 pl-3.5 pr-3 text-left text-[15px] font-semibold leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="break-words">{name}</span>
+          <span className={cn('break-words', doneToday && 'line-through')}>{name}</span>
+          {doneToday && (
+            <span className="flex items-center gap-1.5 text-[13px] font-medium" data-testid="add-card-done-today">
+              <CheckMark className="h-3.5 w-3.5 shrink-0 text-foreground" />
+              Done today
+            </span>
+          )}
           {tags && <span className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium">{tags}</span>}
         </span>
         <LevelSquare state={level} size="sm" today={inPlan(name)} decorative />
@@ -122,7 +132,7 @@ export function AddCardsSheet({ onClose }: { onClose: () => void }) {
   const { syllabi, exams: yourExams, active } = useExamInFocus()
   const { addCard, removeCard, hasCard } = useFlashcards()
   const collected = useCollectedCards(s => s.cards)
-  const { levelOf } = useConceptLevels()
+  const { levelOf, doneToday } = useConceptLevels()
   const [query, setQuery] = useState('')
   const [scope, setScope] = useState<DeckScope>('exam')
   const [openObjective, setOpenObjective] = useState<number | null>(null)
@@ -168,7 +178,7 @@ export function AddCardsSheet({ onClose }: { onClose: () => void }) {
   const missingOf = (names: readonly string[]) => names.filter(n => !hasCard(n)).length
 
   const tile = (name: string, tags?: ReactNode) => (
-    <AddTile key={name} name={name} level={levelOf(name)} inDeck={hasCard(name)} tags={tags} onToggle={() => toggle(name)} />
+    <AddTile key={name} name={name} level={levelOf(name)} inDeck={hasCard(name)} doneToday={doneToday(name)} tags={tags} onToggle={() => toggle(name)} />
   )
 
   // ── Before typing ──

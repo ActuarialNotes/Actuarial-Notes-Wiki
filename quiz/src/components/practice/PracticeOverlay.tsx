@@ -10,6 +10,7 @@ import PracticeSearchPanel from '@/components/practice/PracticeSearchPanel'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { handleResultKeys } from '@/components/search/resultKeys'
 import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { conceptLabel, type QuestionFacet } from '@/lib/questionFilters'
 
 const FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'source', 'exam', 'sitting']
@@ -64,6 +65,12 @@ export default function PracticeOverlay({ concept, onClose }: { concept: string;
             questions={questions}
             initialFacets={facets}
             facetsShown={FACETS}
+            onStart={() => {
+              // Started from over a quiz, the address stays /quiz, so neither
+              // this nor the reader under it is closed by the page change.
+              onClose()
+              useConceptPopup.getState().close()
+            }}
           />
         )}
       </div>

@@ -222,3 +222,25 @@ test.describe('concepts in a question', () => {
     await expect(page.locator('[data-concept-mention]')).toHaveCount(0)
   })
 })
+
+test.describe('practice from a concept in a quiz', () => {
+  test("the reader's Practice starts a new quiz over the one in progress", async ({ page }) => {
+    await page.goto('/quiz?ids=cas6c-2015s-q33&mode=quiz&reveal=during&links=1')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const mention = page.getByRole('button', { name: 'Read Materiality' }).first()
+    await expect(startQuiz.or(mention).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+    await mention.click()
+
+    // The reader's foot opens the concept's questions over the quiz.
+    await page.getByRole('link', { name: /^Practice/ }).last().click()
+    const overlay = page.getByTestId('practice-overlay')
+    await expect(overlay).toBeVisible()
+    await overlay.getByRole('button', { name: /^Practice (\d+|all|this)/ }).click()
+
+    // A new quiz on those questions, with the overlay and the reader gone.
+    await expect(overlay).toHaveCount(0)
+    await expect(page).toHaveURL(/selection=stored.*run=/)
+    await expect(page.getByText('Describe the concept of materiality.')).toHaveCount(0)
+  })
+})

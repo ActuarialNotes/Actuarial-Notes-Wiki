@@ -1,29 +1,35 @@
-// Classes, taught by Ami (docs/classes.md): one learning objective of an exam,
-// taught out loud from the podcast's recordings, with a question from the
-// exam's bank after each concept, in a room other candidates are in.
+// Classes, taught by Ami (docs/classes.md): one class per exam, taught out
+// loud from the podcast's recordings, with a question from the exam's bank
+// after each concept, in a room other candidates are in. **The room chooses
+// where it goes**: after each concept a vote puts the next few concepts on the
+// board, and the class teaches the one the room picks.
 //
 // A class is a **timeline everyone in the room shares**. Its audio is the
 // recorded clips joined end to end (the podcast's `joinClips`), and at each
-// check the track stops for `CHECK_SECONDS` of the room's clock. So where a
-// class is at any moment is a function of when its sitting started and
-// nothing else (`livePosition`): no device leads, and a reader who joins late
-// hears what everyone else is hearing. Pure: the page, the player and the room
-// are lib/classRoom.ts, stores/classStore.ts and pages/Class.tsx.
+// stop (a check, a vote) the track holds for that stop's seconds of the
+// room's clock. So where a class is at any moment is a function of when its
+// sitting started and the **path** the room has voted for (`livePosition`
+// over `planExamClass`). The path only ever grows, and a longer path plans
+// the same timeline up to where the shorter one ended, so a vote decided
+// never moves what anyone has already heard. Pure: the page, the player and
+// the room are lib/classRoom.ts, stores/classStore.ts and pages/Class.tsx.
 //
 // Nothing is written by a model: every word is a concept page's, through the
 // Listen pipeline, or one of the fixed sentences in `CLASS_BRIDGES`.
 
 import { filterQuestions, type Question } from './parser'
 import { isBattleQuestion } from './battle'
-import { podcastClipKey, podcastSlug } from './podcast'
+import { podcastClipKey } from './podcast'
 import type { EpisodeEntry } from './podcastPlayback'
 import type { ExamObjective } from './examPage'
 import { toSlug } from './wikiRoutes'
 
 /** How long a check holds the room, in seconds of its clock. */
 export const CHECK_SECONDS = 30
-/** A class runs about this long; an objective with more is cut into parts. */
-export const CLASS_TARGET_SECONDS = 20 * 60
+/** How long a vote stays open at most. It closes as soon as everyone in the sitting has voted. */
+export const VOTE_SECONDS = 20
+/** A vote offers at most this many concepts (and Finish, once something is taught). */
+export const VOTE_CONCEPTS = 3
 
 /** A recording, as much of the index as a class needs. */
 export interface ClassClip {
@@ -35,70 +41,10 @@ export interface ClassClip {
 
 export type ClipOk = (key: string) => boolean
 
-/** One learning objective's class, before its clips are known. */
-export interface ClassRef {
-  /** `podcastSlug` of the objective's name: the class's address. */
-  id: string
+/** An objective of the exam page, as a class teaches it: the concepts with a recording. */
+export interface ClassObjective {
   name: string
-  /** The objective's concepts, in the page's order, each once. */
   concepts: string[]
-  /** Which objective of the page it is (its index in `objectives`). */
-  objective: number
-}
-
-/** Every objective of an exam page with at least one concept, as a class. */
-export function classesForExam(objectives: readonly ExamObjective[]): ClassRef[] {
-  const out: ClassRef[] = []
-  const ids = new Set<string>()
-  objectives.forEach((o, objective) => {
-    const concepts = [...new Set(o.concepts.map(p => p.name))]
-    if (concepts.length === 0) return
-    let id = podcastSlug(o.name) || 'objective'
-    // Two objectives with one name (a CIA page's parts): number the second.
-    for (let n = 2; ids.has(id); n++) id = `${podcastSlug(o.name)}-${n}`
-    ids.add(id)
-    out.push({ id, name: o.name, concepts, objective })
-  })
-  return out
-}
-
-/** The clip kinds a class plays. */
-export type ClassClipKind = EpisodeEntry['kind']
-
-/** One stretch of the class's track: a recorded clip. */
-export interface ClassStep {
-  kind: ClassClipKind
-  /** The concept's name, or the bridge's id. */
-  name: string
-  key: string
-  /** The concept the step is teaching; null for the welcome, recap and close. */
-  concept: string | null
-  /** Where it starts on the joined track, and how long it is (seconds). */
-  start: number
-  seconds: number
-}
-
-/** A check: the track stops here and a question goes on the board. */
-export interface ClassStop {
-  concept: string
-  /** Track time it stops at. */
-  at: number
-  questionId: string
-  /** The step to go back to on Listen again: the concept's example, else its brief. */
-  replayStep: number
-}
-
-export interface ClassPlan {
-  steps: ClassStep[]
-  stops: ClassStop[]
-  /** The concepts it teaches, in order. */
-  concepts: string[]
-  /** Concepts of the class with no recording yet: listed, not taught. */
-  unread: string[]
-  /** The joined track's length. */
-  trackSeconds: number
-  /** The class's length on the room's clock: the track and every check. */
-  liveSeconds: number
 }
 
 function okFor(clips: Record<string, ClassClip>, isCurrent?: (key: string, hash: string) => boolean): ClipOk {
@@ -108,49 +54,105 @@ function okFor(clips: Record<string, ClassClip>, isCurrent?: (key: string, hash:
   }
 }
 
-/** About how long a concept takes in a class: brief, example and a check, with their bridges. */
-function conceptSeconds(name: string, clips: Record<string, ClassClip>, ok: ClipOk): number {
-  const brief = podcastClipKey('brief', name)
-  if (!ok(brief)) return 0
-  const example = podcastClipKey('example', name)
-  return clips[brief].d + (ok(example) ? clips[example].d + 2 : 0) + CHECK_SECONDS + 3
+/**
+ * The exam's objectives as one class teaches them: each objective's concepts
+ * in the page's order, each concept once across the exam (under the first
+ * objective that names it), only those whose brief is recorded and current.
+ * The rest are `unread`: listed, not taught.
+ */
+export function classObjectives(
+  objectives: readonly ExamObjective[],
+  clips: Record<string, ClassClip>,
+  isCurrent?: (key: string, hash: string) => boolean,
+): { objectives: ClassObjective[]; unread: string[] } {
+  const ok = okFor(clips, isCurrent)
+  const seen = new Set<string>()
+  const out: ClassObjective[] = []
+  const unread: string[] = []
+  for (const o of objectives) {
+    const concepts: string[] = []
+    for (const { name } of o.concepts) {
+      if (seen.has(name)) continue
+      seen.add(name)
+      if (ok(podcastClipKey('brief', name))) concepts.push(name)
+      else unread.push(name)
+    }
+    if (concepts.length) out.push({ name: o.name, concepts })
+  }
+  return { objectives: out, unread }
+}
+
+// ── The vote ─────────────────────────────────────────────────────────────────
+
+/** One step the room has chosen: a concept, or the end (`c: null`), and how long its vote was open. */
+export interface PathItem {
+  c: string | null
+  /** Seconds the vote that chose it was open (it closes early once everyone has voted). */
+  w: number
+}
+
+/** The id a vote for the end is cast under. */
+export const FINISH = '__finish'
+
+export interface VoteOption {
+  /** What a vote is cast under: the concept's name, or `FINISH`. */
+  id: string
+  kind: 'next' | 'objective' | 'finish'
+  /** The concept it teaches; null for Finish. */
+  concept: string | null
+  /** The objective the concept is under. */
+  objective: string | null
 }
 
 /**
- * An objective's concepts cut into classes of about `target` seconds, at a
- * concept boundary; a concept with no brief recorded yet is in no part.
- * One concept longer than the target is a class of its own.
+ * What a vote offers, after the concepts `taught` (in order): the next concept
+ * of the objective the class is in, then the next of each objective after it
+ * (around to the first), up to `VOTE_CONCEPTS`; and Finish once something has
+ * been taught. The first vote offers where to start: the first concept of
+ * each objective. Every device computes the same list from the same path, and
+ * the first option is what the room gets when nobody votes.
  */
-export function classParts(
-  concepts: readonly string[],
-  clips: Record<string, ClassClip>,
-  isCurrent?: (key: string, hash: string) => boolean,
-  target = CLASS_TARGET_SECONDS,
-): { parts: string[][]; unread: string[] } {
-  const ok = okFor(clips, isCurrent)
-  const parts: string[][] = []
-  const unread: string[] = []
-  let cur: string[] = []
-  let secs = 0
-  for (const name of concepts) {
-    const s = conceptSeconds(name, clips, ok)
-    if (s === 0) { unread.push(name); continue }
-    if (cur.length > 0 && secs + s > target) {
-      parts.push(cur)
-      cur = []
-      secs = 0
-    }
-    cur.push(name)
-    secs += s
+export function voteOptions(objectives: readonly ClassObjective[], taught: readonly string[]): VoteOption[] {
+  const done = new Set(taught)
+  const last = taught[taught.length - 1]
+  const at = last == null ? -1 : objectives.findIndex(o => o.concepts.includes(last))
+  const out: VoteOption[] = []
+  const nextOf = (o: ClassObjective) => o.concepts.find(c => !done.has(c)) ?? null
+  if (at >= 0) {
+    const o = objectives[at]
+    const from = o.concepts.indexOf(last!)
+    const next = o.concepts.slice(from + 1).find(c => !done.has(c)) ?? nextOf(o)
+    if (next) out.push({ id: next, kind: 'next', concept: next, objective: o.name })
   }
-  if (cur.length) parts.push(cur)
-  // A last part much shorter than the rest joins the one before it.
-  if (parts.length > 1) {
-    const last = parts[parts.length - 1]
-    const lastSecs = last.reduce((n, c) => n + conceptSeconds(c, clips, ok), 0)
-    if (lastSecs < target * 0.25) parts[parts.length - 2].push(...parts.pop()!)
+  const max = taught.length === 0 ? VOTE_CONCEPTS + 1 : VOTE_CONCEPTS
+  for (let k = 1; k <= objectives.length && out.length < max; k++) {
+    const i = (Math.max(at, -1) + k) % objectives.length
+    if (i === at) continue
+    const next = nextOf(objectives[i])
+    if (next && !out.some(x => x.concept === next)) out.push({ id: next, kind: 'objective', concept: next, objective: objectives[i].name })
   }
-  return { parts, unread }
+  if (out.length > 0 && taught.length > 0) out.push({ id: FINISH, kind: 'finish', concept: null, objective: null })
+  return out
+}
+
+/** Votes to one round: the latest of each voter. */
+export function tallyVotes(votes: ReadonlyArray<{ from: string; id: string }>): { total: number; byId: Record<string, number> } {
+  const latest = new Map<string, string>()
+  for (const v of votes) latest.set(v.from, v.id)
+  const byId: Record<string, number> = {}
+  for (const id of latest.values()) byId[id] = (byId[id] ?? 0) + 1
+  return { total: latest.size, byId }
+}
+
+/** The option a vote chooses: the most votes, a tie going to the one listed first (and no votes to the first). */
+export function voteWinner(options: readonly VoteOption[], byId: Record<string, number>): VoteOption | null {
+  let best: VoteOption | null = null
+  let most = -1
+  for (const o of options) {
+    const n = byId[o.id] ?? 0
+    if (n > most) { best = o; most = n }
+  }
+  return best
 }
 
 // ── The check ────────────────────────────────────────────────────────────────
@@ -177,7 +179,7 @@ const LEVEL: Record<string, number> = { easy: 0, medium: 1 }
  * on the syllabus and with no open critical finding (`filterQuestions`'s
  * rules), easy before medium, never hard. Everyone in a sitting gets the same
  * one, so their answers can be counted together: the choice among the easiest
- * is fixed by `seed` (the sitting), not by the reader.
+ * is fixed by `seed`, not by the reader.
  */
 export function pickCheck(concept: string, bank: readonly Question[], seed: string): Question | null {
   const wanted = concept.toLowerCase()
@@ -199,17 +201,71 @@ export function checkBank(all: readonly Question[], examLabel: string): Question
 
 // ── The plan ─────────────────────────────────────────────────────────────────
 
+/** The clip kinds a class plays. */
+export type ClassClipKind = EpisodeEntry['kind']
+
+/** One stretch of the class's track: a recorded clip. */
+export interface ClassStep {
+  kind: ClassClipKind
+  /** The concept's name, or the bridge's id. */
+  name: string
+  key: string
+  /** The concept the step is teaching; null for the welcome, a vote's bridge, the recap and close. */
+  concept: string | null
+  /** Where it starts on the joined track, and how long it is (seconds). */
+  start: number
+  seconds: number
+}
+
+/** Where the track holds: a check (a question on the board) or a vote (what next). */
+export interface ClassStop {
+  kind: 'check' | 'vote'
+  /** The check's concept; for a vote, the concept just taught (null at the first). */
+  concept: string | null
+  /** Track time it holds at. */
+  at: number
+  /** How long it holds the room's clock. */
+  seconds: number
+  /** A check's question. */
+  questionId: string | null
+  /** A check's step to go back to on Listen again: the concept's example, else its brief. */
+  replayStep: number
+  /** A vote's round (the path's index it decides) and what it offers. */
+  round: number
+  options: VoteOption[]
+}
+
+export interface ClassPlan {
+  steps: ClassStep[]
+  stops: ClassStop[]
+  /** The concepts taught so far, in order. */
+  concepts: string[]
+  /** The part of the path that planned: what the room chose, in order. */
+  path: PathItem[]
+  /** The room chose to finish (or nothing was left): the recap and close are on the track. */
+  finished: boolean
+  /** The joined track's length. */
+  trackSeconds: number
+  /** The class's length so far on the room's clock: the track and every stop (an open vote's whole window). */
+  liveSeconds: number
+}
+
 /**
- * A class's running order (docs/classes.md §4.2): the welcome; for each
- * concept its brief, then "Here's one worked through." and its worked
- * example, then "Your turn." and a check; then, for two concepts or more,
- * the recap and every concept's refresher; then the close. A part not yet
- * recorded is skipped, never filled in: a concept with no brief is not
- * taught (it is `unread`), a missing example or bridge is left out, a concept
- * with no question has no check.
+ * A class's running order (docs/classes.md §4.2) for the path the room has
+ * chosen: the welcome and the first vote; for each chosen concept its brief,
+ * "Here's one worked through." and its worked example, "Your turn." and a
+ * check, then "What next?" and a vote; once the room chooses Finish (or
+ * nothing is left to choose), the recap with every concept's refresher, and
+ * the close. A part not yet recorded is skipped, never filled in. A path item
+ * the vote didn't offer ends the path there.
+ *
+ * Planning a longer path gives the same steps and stops up to the end of the
+ * shorter one (the open vote's window aside), which is what lets the room's
+ * clock run on while the votes are decided.
  */
-export function planClass(input: {
-  concepts: readonly string[]
+export function planExamClass(input: {
+  objectives: readonly ClassObjective[]
+  path: readonly PathItem[]
   clips: Record<string, ClassClip>
   isCurrent?: (key: string, hash: string) => boolean
   /** The check for each concept, by name; absent or null for none. */
@@ -219,8 +275,8 @@ export function planClass(input: {
   const ok = okFor(clips, input.isCurrent)
   const steps: ClassStep[] = []
   const stops: ClassStop[] = []
-  const unread: string[] = []
   const taught: string[] = []
+  const path: PathItem[] = []
   let t = 0
   const add = (kind: ClassClipKind, name: string, key: string, concept: string | null) => {
     steps.push({ kind, name, key, concept, start: t, seconds: clips[key].d })
@@ -230,16 +286,23 @@ export function planClass(input: {
     const key = podcastClipKey('bridge', id)
     if (ok(key)) add('bridge', id, key, concept)
   }
-
-  const teachable = input.concepts.filter(name => {
-    if (ok(podcastClipKey('brief', name))) return true
-    unread.push(name)
-    return false
-  })
-  if (teachable.length === 0) return { steps, stops, concepts: [], unread, trackSeconds: 0, liveSeconds: 0 }
+  const empty = { steps, stops, concepts: taught, path, finished: false, trackSeconds: 0, liveSeconds: 0 }
+  if (!input.objectives.some(o => o.concepts.some(c => ok(podcastClipKey('brief', c))))) return empty
 
   bridge('class-welcome', null)
-  for (const name of teachable) {
+  let finished = false
+  for (let round = 0; ; round++) {
+    const options = voteOptions(input.objectives, taught).filter(o => !o.concept || ok(podcastClipKey('brief', o.concept)))
+    if (!options.some(o => o.concept)) { finished = true; break }
+    if (round > 0) bridge('class-vote', null)
+    const chosen = input.path[round]
+    const option = chosen ? options.find(o => (chosen.c == null ? o.kind === 'finish' : o.concept === chosen.c)) : undefined
+    const seconds = option ? Math.max(0, Math.min(VOTE_SECONDS, chosen!.w)) : VOTE_SECONDS
+    stops.push({ kind: 'vote', concept: taught[taught.length - 1] ?? null, at: t, seconds, questionId: null, replayStep: -1, round, options })
+    if (!option) break
+    path.push({ c: option.concept, w: seconds })
+    if (!option.concept) { finished = true; break }
+    const name = option.concept
     taught.push(name)
     add('brief', name, podcastClipKey('brief', name), name)
     let replayStep = steps.length - 1
@@ -252,22 +315,25 @@ export function planClass(input: {
     const questionId = input.checks[name]
     if (questionId) {
       bridge('class-your-turn', name)
-      stops.push({ concept: name, at: t, questionId, replayStep })
+      stops.push({ kind: 'check', concept: name, at: t, seconds: CHECK_SECONDS, questionId, replayStep, round: -1, options: [] })
     }
   }
-  const refreshers = taught.filter(n => ok(podcastClipKey('refresher', n)))
-  if (taught.length >= 2 && refreshers.length > 0) {
-    bridge('class-recap', null)
-    for (const name of refreshers) add('refresher', name, podcastClipKey('refresher', name), name)
+  if (finished) {
+    const refreshers = taught.filter(n => ok(podcastClipKey('refresher', n)))
+    if (taught.length >= 2 && refreshers.length > 0) {
+      bridge('class-recap', null)
+      for (const name of refreshers) add('refresher', name, podcastClipKey('refresher', name), name)
+    }
+    bridge('class-close', null)
   }
-  bridge('class-close', null)
   return {
     steps,
     stops,
     concepts: taught,
-    unread,
+    path,
+    finished,
     trackSeconds: t,
-    liveSeconds: t + stops.length * CHECK_SECONDS,
+    liveSeconds: t + stops.reduce((n, s) => n + s.seconds, 0),
   }
 }
 
@@ -275,49 +341,63 @@ export function planClass(input: {
 
 /** Where a class is, `elapsed` seconds into its sitting. */
 export interface ClassPosition {
-  /** Seconds into the joined track (held at a stop during its check). */
+  /** Seconds into the joined track (held at a stop while it is on the board). */
   track: number
-  /** The check on the board, by index into `plan.stops`; null while the track plays. */
+  /** The stop on the board, by index into `plan.stops`; null while the track plays. */
   check: number | null
-  /** Seconds left of that check. */
+  /** Seconds left of that stop. */
   checkLeft: number
-  /** Past the end. */
+  /** Past the end of a finished class. */
   over: boolean
+  /** At the open vote with its window run out: the room is deciding. */
+  waiting: boolean
 }
 
-export function livePosition(plan: Pick<ClassPlan, 'stops' | 'trackSeconds' | 'liveSeconds'>, elapsed: number): ClassPosition {
+type Clock = Pick<ClassPlan, 'stops' | 'trackSeconds' | 'liveSeconds' | 'finished'>
+
+export function livePosition(plan: Clock, elapsed: number): ClassPosition {
   const e = Math.max(0, elapsed)
   let shift = 0
   for (let i = 0; i < plan.stops.length; i++) {
     const s = plan.stops[i]
-    if (e < s.at + shift) return { track: e - shift, check: null, checkLeft: 0, over: false }
-    if (e < s.at + shift + CHECK_SECONDS) {
-      return { track: s.at, check: i, checkLeft: s.at + shift + CHECK_SECONDS - e, over: false }
+    if (e < s.at + shift) return { track: e - shift, check: null, checkLeft: 0, over: false, waiting: false }
+    if (e < s.at + shift + s.seconds) {
+      return { track: s.at, check: i, checkLeft: s.at + shift + s.seconds - e, over: false, waiting: false }
     }
-    shift += CHECK_SECONDS
+    shift += s.seconds
+  }
+  const last = plan.stops.length - 1
+  // An open vote is the plan's last stop: past its window the room holds there until it is decided.
+  if (!plan.finished && last >= 0 && plan.stops[last].kind === 'vote' && plan.stops[last].at >= plan.trackSeconds) {
+    return { track: plan.stops[last].at, check: last, checkLeft: 0, over: false, waiting: true }
   }
   const track = Math.min(e - shift, plan.trackSeconds)
-  return { track, check: null, checkLeft: 0, over: e >= plan.liveSeconds }
+  return { track, check: null, checkLeft: 0, over: plan.finished && e >= plan.liveSeconds, waiting: false }
 }
 
-/**
- * The room's clock at a track time. At a stop's own time it is the start of
- * the check's window, or with `afterCheck` its end — where the step that
- * starts there begins.
- */
-export function elapsedAt(plan: Pick<ClassPlan, 'stops'>, track: number, afterCheck = false): number {
+/** The room's clock where stop `index` goes on the board. */
+export function stopElapsed(plan: Pick<ClassPlan, 'stops'>, index: number): number {
+  const s = plan.stops[index]
+  if (!s) return 0
+  let shift = 0
+  for (let i = 0; i < index; i++) shift += plan.stops[i].seconds
+  return s.at + shift
+}
+
+/** The room's clock where stop `index` ends: where a reader who answered goes on from. */
+export function elapsedAfterCheck(plan: Pick<ClassPlan, 'stops'>, index: number): number {
+  const s = plan.stops[index]
+  return s ? stopElapsed(plan, index) + s.seconds : 0
+}
+
+/** The room's clock where a step starting at `track` starts: after every stop held at or before it. */
+export function elapsedAt(plan: Pick<ClassPlan, 'stops'>, track: number): number {
   let shift = 0
   for (const s of plan.stops) {
-    if (track > s.at || (afterCheck && track === s.at)) shift += CHECK_SECONDS
+    if (s.at <= track) shift += s.seconds
     else break
   }
   return track + shift
-}
-
-/** The room's clock where check `index` ends: where a reader who answered goes on from. */
-export function elapsedAfterCheck(plan: Pick<ClassPlan, 'stops'>, index: number): number {
-  const s = plan.stops[index]
-  return s ? elapsedAt(plan, s.at) + CHECK_SECONDS : 0
 }
 
 /** The step playing at a track time (the last one past the end); -1 for an empty plan. */
@@ -327,27 +407,27 @@ export function stepAt(steps: readonly ClassStep[], track: number): number {
 }
 
 /** The concepts' segments for the progress bar: where each starts and ends on the room's clock. */
-export function conceptSegments(plan: ClassPlan): Array<{ concept: string; start: number; end: number }> {
-  const out: Array<{ concept: string; start: number; end: number }> = []
+export function conceptSegments(plan: ClassPlan): Array<{ concept: string; start: number; end: number; check: number }> {
+  const out: Array<{ concept: string; start: number; end: number; check: number }> = []
   for (const c of plan.concepts) {
     const own = plan.steps.filter(s => s.concept === c && s.kind !== 'refresher')
     if (own.length === 0) continue
     const first = own[0]
     const last = own[own.length - 1]
-    const stop = plan.stops.find(s => s.concept === c)
-    const end = stop ? elapsedAt(plan, stop.at) + CHECK_SECONDS : elapsedAt(plan, last.start + last.seconds)
-    out.push({ concept: c, start: elapsedAt(plan, first.start, true), end })
+    const check = plan.stops.findIndex(s => s.kind === 'check' && s.concept === c)
+    const end = check >= 0 ? elapsedAfterCheck(plan, check) : elapsedAt(plan, last.start) + last.seconds
+    out.push({ concept: c, start: elapsedAt(plan, first.start), end, check })
   }
   return out
 }
 
-/** "14 min", for a class's row and its header. */
+/** "14 min", for a class's header. */
 export function classMinutesLabel(seconds: number): string {
   if (seconds < 60) return 'Under a minute'
   return `${Math.round(seconds / 60)} min`
 }
 
-/** Where a class is: `/class/<exam page>/<class id>`. */
-export function classPath(examFileName: string, classId: string, part = 1): string {
-  return `/class/${toSlug(examFileName)}/${encodeURIComponent(classId)}${part > 1 ? `/${part}` : ''}`
+/** Where an exam's class is: `/class/<exam page>`. */
+export function classPath(examFileName: string): string {
+  return `/class/${toSlug(examFileName)}`
 }

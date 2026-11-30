@@ -497,8 +497,9 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* Concept Craft: the board, and a link adding one topic's pack to it. */}
                 <Route path="/craft" element={<CraftRoute />} />
                 <Route path="/craft/:topicId" element={<CraftRoute />} />
-                <Route path="/class/:exam/:classId" element={<ClassRoute />} />
-                <Route path="/class/:exam/:classId/:part" element={<ClassRoute />} />
+                {/* One class per exam; an objective's old address opens the exam's class. */}
+                <Route path="/class/:exam" element={<ClassRoute />} />
+                <Route path="/class/:exam/*" element={<ClassRoute />} />
                 <Route path="/review" element={<Review />} />
                 <Route path="/dashboard" element={<ErrorBoundary><Dashboard /></ErrorBoundary>} />
                 {/* Analytics was a screen of its own; it is an overlay on Today now. */}

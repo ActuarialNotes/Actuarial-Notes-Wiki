@@ -44,6 +44,7 @@ export const CLASS_BRIDGES = {
   'class-your-turn': 'Your turn. Take your time.',
   'class-right': "That's it.",
   'class-again': "Let's hear that part again.",
+  'class-vote': 'What next? You choose.',
   'class-recap': 'To finish, the short version of each.',
   'class-close': "That's the class. Practice is next.",
 } as const

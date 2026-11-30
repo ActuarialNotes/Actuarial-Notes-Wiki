@@ -6,9 +6,10 @@ import { PLACEHOLDER, signIn } from './fixtures/signedIn'
 import { CLASS_BRIDGES, podcastClipKey, podcastIndexFile, scriptHash, type PodcastClip } from '../src/lib/podcast'
 import { briefScript, exampleScript, refresherScript } from '../src/lib/podcastScripts'
 
-// A class, taught by Ami (docs/classes.md): a Pro reader opens an objective's
-// class from the exam page, starts it, and a second reader joins the same
-// sitting; they chat, and the room counts their answers at the check.
+// An exam's class, taught by Ami (docs/classes.md): a Pro reader opens the
+// exam's one class from Today, starts it and votes on where it begins; a
+// second reader joins the same sitting; they chat, the room counts their
+// answers at the check, and both vote on what comes next.
 //
 // The recordings are the podcast spec's fixture: every clip the same three-
 // second tone, indexed under the real vault's script hashes. The room is the
@@ -39,7 +40,7 @@ function indexForVault(): string {
 }
 
 const INDEX = indexForVault()
-const EXAM = '/wiki/exam/Exam+5+(CAS)'
+const CLASS = '/class/Exam+5+(CAS)'
 
 async function setUp(page: Page, name: string) {
   await signIn(page, { pro: true, displayName: name, examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
@@ -49,55 +50,83 @@ async function setUp(page: Page, name: string) {
     route.fulfill({ status: 200, contentType: 'audio/mpeg', body: CLIP }))
 }
 
-test('an objective\'s class is taught by Ami, in a room two readers share', async ({ page, context }) => {
-  test.setTimeout(120_000)
+test('an exam\'s class is opened from Today, steered by votes, in a room two readers share', async ({ page, context }) => {
+  test.setTimeout(150_000)
   await setUp(page, 'Ada')
-  await page.goto(EXAM)
+  await page.goto('/dashboard')
 
-  // The objective's card carries its class.
-  const objective = page.locator('[data-objective]').first()
-  await objective.getByRole('button').first().click()
-  const row = page.getByTestId('class-row')
-  await expect(row).toBeVisible()
+  // Today carries the exam's class.
+  const row = page.getByTestId('class-today')
+  await expect(row).toBeVisible({ timeout: 20_000 })
   await expect(row).toContainText('Class with Ami')
+  await expect(row).toContainText("No one's in it")
   await row.click()
 
-  // Before it starts: what it covers, and who is in the room.
-  await expect(page).toHaveURL(/\/class\/Exam\+5\+\(CAS\)\/a-ratemaking/)
+  // Before it starts: an empty room is the reader's to start.
+  await expect(page).toHaveURL(/\/class\/Exam\+5\+\(CAS\)$/)
   const status = page.getByTestId('class-room-status')
-  await expect(status).toHaveText("You're the first here", { timeout: 20_000 })
+  await expect(status).toHaveText(/^No one's in the class/, { timeout: 20_000 })
   await page.screenshot({ path: 'test-results/class-join.png' })
   await page.getByRole('button', { name: 'Start the class' }).click()
-  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 20_000 })
+
+  // The first vote: where to start. Alone in the room, a vote closes it.
+  const vote = page.getByTestId('class-vote')
+  await expect(vote).toBeVisible({ timeout: 30_000 })
+  await expect(vote).toContainText('Where do we start?')
+  await page.screenshot({ path: 'test-results/class-vote.png' })
+  await vote.getByRole('radio').first().click()
   await expect(page.getByRole('img', { name: /^Ami, (speaking|reading a formula)$/ })).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
   await page.screenshot({ path: 'test-results/class-speaking.png' })
 
-  // A second reader arrives and lands in the same sitting.
+  // A second reader sees the class running on Today, and joins it where it is.
   const other = await context.newPage()
   await setUp(other, 'Ben')
-  await other.goto(page.url())
-  await expect(other.getByTestId('class-room-status')).toHaveText(/^1 other is (starting now|.+ in)$/, { timeout: 20_000 })
-  await other.getByRole('button', { name: /^(Start|Join) the class$/ }).click()
+  await other.goto('/dashboard')
+  await expect(other.getByTestId('class-today')).toContainText(/1 in it now/, { timeout: 20_000 })
+  await other.goto(CLASS)
+  await expect(other.getByTestId('class-room-status')).toHaveText(/^1 other is (starting now|in it)/, { timeout: 20_000 })
+  await other.getByRole('button', { name: 'Join the class' }).click()
 
   // They talk.
-  const input = page.getByRole('textbox', { name: 'Message the class' })
+  const input = page.getByRole('textbox', { name: 'Message the class' }).first()
   await input.fill('Is LAE in the pure premium here?')
-  await page.getByRole('button', { name: 'Send' }).click()
+  await page.getByRole('button', { name: 'Send' }).first().click()
   await expect(other.getByTestId('class-chat')).toContainText('Is LAE in the pure premium here?', { timeout: 10_000 })
 
-  // The first check: Ami waits, the room's answers are counted.
+  // Not every concept has a multiple-choice check (most of Exam 5's bank is written answers):
+  // the room votes on, both taking the first option, until a check comes up.
   const check = page.getByTestId('class-check')
-  await expect(check).toBeVisible({ timeout: 45_000 })
+  for (let i = 0; i < 12; i++) {
+    await expect(check.or(page.getByTestId('class-vote'))).toBeVisible({ timeout: 45_000 })
+    if (await check.isVisible()) break
+    for (const p of [page, other]) {
+      const radio = p.getByTestId('class-vote').getByRole('radio').first()
+      if (await radio.isVisible()) await radio.click().catch(() => {})
+    }
+    await expect(page.getByTestId('class-vote')).toBeHidden({ timeout: 30_000 })
+  }
+
+  // The check: the room's answers are counted.
+  await expect(check).toBeVisible()
   await expect(page.getByRole('img', { name: 'Ami, waiting for your answer' })).toBeVisible()
   await check.getByRole('radio').first().click()
   await check.getByRole('button', { name: 'Check' }).click()
   await expect(other.getByTestId('class-check')).toContainText(/1 of 2 answered/, { timeout: 15_000 })
   await page.screenshot({ path: 'test-results/class-check.png' })
+
+  // What next: each sees the other's vote counted, and Finish is offered.
+  const next = other.getByTestId('class-vote')
+  await expect(next).toBeVisible({ timeout: 60_000 })
+  await expect(next).toContainText('What next?')
+  await expect(next).toContainText('Finish the class')
+  await next.getByRole('radio').first().click()
+  await expect(page.getByTestId('class-vote')).toContainText(/1 of 2 voted/, { timeout: 10_000 })
 })
 
 test('a reader without Pro is shown the way to it', async ({ page }) => {
   await signIn(page, { examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
-  await page.goto('/class/Exam+5+(CAS)/a-ratemaking')
+  await page.goto(CLASS)
   await expect(page.getByRole('heading', { name: 'Classes with Ami' })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByRole('link', { name: 'Upgrade to Pro' })).toBeVisible()
 })

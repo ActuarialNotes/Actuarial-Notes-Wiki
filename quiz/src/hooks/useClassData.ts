@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { fetchWikiFile } from '@/lib/github'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { parseExamPage } from '@/lib/examPage'
 import { examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
-import { checkBank, classParts, classesForExam, pickCheck, planClass, type ClassPlan, type ClassRef } from '@/lib/classes'
+import { checkBank, classObjectives, pickCheck, planExamClass, type ClassObjective, type ClassPlan, type PathItem } from '@/lib/classes'
 import { isCurrentClip, type PodcastClip } from '@/lib/podcast'
 import { entryRefToRepoPath, examDisplayName } from '@/lib/wikiRoutes'
 import { loadParsedQuestions } from '@/lib/parsedQuestions'
@@ -11,8 +11,8 @@ import type { Question } from '@/lib/parser'
 import { todayISO } from '@/lib/studyPlan'
 import { loadPodcastSources } from '@/hooks/usePodcastEpisode'
 
-// Everything a class needs before it can start (docs/classes.md §4): its exam
-// page (the objective and its concepts), the recordings' index, the question
+// Everything an exam's class needs before it can start (docs/classes.md §4):
+// its exam page (the objectives and their concepts), the recordings' index, the question
 // bank its checks come from, and the concept pages its board reads from.
 
 let bundle: Promise<void> | null = null
@@ -27,10 +27,12 @@ export type ClassDataStatus = 'loading' | 'ready' | 'missing' | 'error'
 
 export interface ClassData {
   status: ClassDataStatus
-  cls: ClassRef | null
-  /** How many parts the objective is cut into. */
-  parts: number
-  plan: ClassPlan | null
+  /** The exam's objectives with the concepts a class can teach. */
+  objectives: ClassObjective[]
+  /** Concepts of the exam with no recording yet: listed, not taught. */
+  unread: string[]
+  /** The class's plan for the path the room has chosen; null until the data is in. */
+  planFor: ((path: readonly PathItem[]) => ClassPlan) | null
   clips: Record<string, PodcastClip>
   examKey: string
   examLabel: string
@@ -40,9 +42,12 @@ export interface ClassData {
   questions: Map<string, Question>
   /** Concept pages' markdown, by name, as they arrive. */
   pages: Record<string, string>
+  /** Fetch the pages of these concepts (the ones the class has taught or is about to). */
+  wantPages: (concepts: readonly string[]) => void
 }
 
-export function useClassData(examFileName: string, classId: string, part: number, enabled: boolean): ClassData {
+/** Everything an exam's one class needs (docs/classes.md §4). */
+export function useClassData(examFileName: string, enabled: boolean): ClassData {
   const examKey = examProgressKeyFromFile(examFileName)
   const examLabel = examDisplayName(examFileName)
   const bankLabel = examQuizTopic(examFileName)
@@ -50,72 +55,75 @@ export function useClassData(examFileName: string, classId: string, part: number
   const [sources, setSources] = useState<Awaited<ReturnType<typeof loadPodcastSources>> | 'error' | undefined>(undefined)
   const [bank, setBank] = useState<Question[] | null>(null)
   const [pages, setPages] = useState<Record<string, string>>({})
+  const asked = useRef(new Set<string>())
 
   useEffect(() => {
     if (!enabled) return
     let live = true
-    // The vault ships in the wiki bundle; a class opened cold (a shared link,
-    // a reload) is outside Learn, which installs it, so it installs it here.
+    // The vault ships in the wiki bundle; a class opened cold (Today, a shared
+    // link, a reload) is outside Learn, which installs it, so it installs it here.
     wikiReady().then(() => fetchWikiFile(`${examFileName}.md`)).then(md => { if (live) setPage(md) }).catch(() => { if (live) setPage('error') })
     loadPodcastSources().then(s => { if (live) setSources(s ?? 'error') }).catch(() => { if (live) setSources('error') })
     loadParsedQuestions().then(q => { if (live) setBank(q) }).catch(() => { if (live) setBank([]) })
     return () => { live = false }
   }, [examFileName, enabled])
 
-  const cls = useMemo(() => {
-    if (typeof page !== 'string') return null
-    return classesForExam(parseExamPage(page).objectives).find(c => c.id === classId) ?? null
-  }, [page, classId])
-
   const built = useMemo(() => {
-    if (!cls || !sources || sources === 'error' || !bank) return null
+    if (typeof page !== 'string' || !sources || sources === 'error' || !bank) return null
     const isCurrent = (key: string, hash: string) => isCurrentClip(key, hash, sources.scripts)
-    const { parts } = classParts(cls.concepts, sources.clips, isCurrent)
-    const concepts = parts[part - 1] ?? []
+    const { objectives, unread } = classObjectives(parseExamPage(page).objectives, sources.clips, isCurrent)
     const pool = bankLabel ? checkBank(bank, bankLabel) : []
-    // Everyone taking this class today is asked the same questions, so a
-    // room's answers can be counted together.
-    const seed = `${examKey}|${classId}|${part}|${todayISO()}`
+    // Everyone taking the class today is asked the same question after each
+    // concept, so a room's answers can be counted together.
+    const seed = `${examKey}|${todayISO()}`
     const questions = new Map<string, Question>()
     const checks: Record<string, string | null> = {}
-    for (const c of concepts) {
+    for (const c of objectives.flatMap(o => o.concepts)) {
       const q = pickCheck(c, pool, seed)
       checks[c] = q?.id ?? null
       if (q) questions.set(q.id, q)
     }
-    const plan = planClass({ concepts, clips: sources.clips, isCurrent, checks })
-    return { parts: parts.length, plan, questions, clips: sources.clips }
-  }, [cls, sources, bank, part, bankLabel, examKey, classId])
+    const cache = new Map<string, ClassPlan>()
+    const planFor = (path: readonly PathItem[]) => {
+      const key = JSON.stringify(path)
+      let plan = cache.get(key)
+      if (!plan) {
+        plan = planExamClass({ objectives, path, clips: sources.clips, isCurrent, checks })
+        if (cache.size > 200) cache.clear()
+        cache.set(key, plan)
+      }
+      return plan
+    }
+    return { objectives, unread, questions, clips: sources.clips, planFor }
+  }, [page, sources, bank, bankLabel, examKey])
 
-  // The board reads each concept's page: its brief and its worked example.
-  const conceptKey = built?.plan.concepts.join('|') ?? ''
-  useEffect(() => {
-    if (!conceptKey) return
-    let live = true
-    for (const name of conceptKey.split('|')) {
+  // The board reads each concept's page as the class reaches it: its brief and its worked example.
+  const wantPages = useCallback((concepts: readonly string[]) => {
+    for (const name of concepts) {
+      if (asked.current.has(name)) continue
+      asked.current.add(name)
       wikiReady().then(() => fetchWikiFile(entryRefToRepoPath({ kind: 'concept', name })))
-        .then(md => { if (live) setPages(prev => ({ ...prev, [name]: md })) })
+        .then(md => setPages(prev => ({ ...prev, [name]: md })))
         .catch(() => { /* the board shows the concept's name alone */ })
     }
-    return () => { live = false }
-  }, [conceptKey])
+  }, [])
 
   const status: ClassDataStatus =
     page === 'error' || sources === 'error' ? 'error'
-    : typeof page === 'string' && !cls ? 'missing'
-    : built && built.plan.steps.length === 0 ? 'missing'
+    : built && built.objectives.length === 0 ? 'missing'
     : built ? 'ready' : 'loading'
 
   return {
     status,
-    cls,
-    parts: built?.parts ?? 0,
-    plan: built?.plan ?? null,
+    objectives: built?.objectives ?? [],
+    unread: built?.unread ?? [],
+    planFor: built?.planFor ?? null,
     clips: built?.clips ?? {},
     examKey,
     examLabel,
     bankLabel,
     questions: built?.questions ?? new Map(),
     pages,
+    wantPages,
   }
 }

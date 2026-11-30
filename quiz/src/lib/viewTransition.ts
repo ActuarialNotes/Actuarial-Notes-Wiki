@@ -246,6 +246,57 @@ export function sheetInset(doc: Document | null = globalThis.document ?? null): 
 // clear the move a newer one has just written.
 let current: object | null = null
 
+// ── A tap during a move ───────────────────────────────────────────────────
+//
+// While a transition draws, the browser hit-tests its pictures, not the page:
+// every pointer event goes to the root element, whatever `pointer-events` the
+// `::view-transition` pseudo-elements are given. A tap in those 400ms (a close
+// button, the next tab, a link on the arriving page) would be lost, and the
+// smear cut makes the page look arrived well before the move ends. So a press
+// during a move finishes the move at once (its last frame is the live page, so
+// nothing jumps) and the click it ends in is handed to what is under the finger.
+
+/** A press began on the root while a move was drawing; its click is to be retargeted. */
+let pressDuringMove = false
+let tapsInstalled = false
+
+/** What a retargeted click is given to: the element under the point, or null. */
+export function tapTarget(doc: Document, x: number, y: number): HTMLElement | null {
+  let el: Element | null = doc.elementFromPoint?.(x, y) ?? null
+  while (el && !(el instanceof HTMLElement)) el = el.parentElement
+  if (!el || el === doc.documentElement || el === doc.body) return null
+  return el
+}
+
+function isField(el: HTMLElement): boolean {
+  if (el.isContentEditable) return true
+  if (el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return true
+  return el instanceof HTMLInputElement && !['button', 'submit', 'reset', 'checkbox', 'radio', 'file', 'range', 'color', 'image'].includes(el.type)
+}
+
+function installTapRetarget(doc: Document): void {
+  if (tapsInstalled || typeof doc.addEventListener !== 'function') return
+  tapsInstalled = true
+  const root = doc.documentElement
+  doc.addEventListener('pointerdown', e => {
+    pressDuringMove = false
+    if (!current || e.target !== root) return
+    pressDuringMove = true
+    ;(current as { skipTransition?: () => void }).skipTransition?.()
+  }, { capture: true })
+  doc.addEventListener('click', e => {
+    if (!pressDuringMove) return
+    pressDuringMove = false
+    if (e.target !== root) return
+    const target = tapTarget(doc, e.clientX, e.clientY)
+    if (!target) return
+    e.stopPropagation()
+    e.preventDefault()
+    if (isField(target)) target.focus()
+    else target.click()
+  }, { capture: true })
+}
+
 // Set while a transition's update runs. A move asked for in there — a page
 // changing its screen as it mounts — is part of the page being laid down, not
 // a move of its own: starting one would skip the move already drawing it.
@@ -281,6 +332,7 @@ export function startViewTransition(update: () => void, options: StartOptions = 
       }
     })
     current = transition
+    installTapRetarget(doc!)
     const settle = () => {
       if (current !== transition) return
       current = null

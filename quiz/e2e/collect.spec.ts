@@ -2,8 +2,8 @@ import { test, expect } from './test'
 
 // A flashcard is collected the first time its concept reaches Level 1 — there
 // is no comprehension check to pass (docs/flashcard-collection.md). This walks
-// that path signed out: the pre-quiz list names the quiz's New concepts and
-// opens one in the concept popup, a right answer levels them up, and the
+// that path signed out: the pre-quiz list names the quiz's New concepts (as
+// text, opening nothing), a right answer levels them up, and the
 // results screen's ceremony plays the collect animation for them — two
 // concepts, so both cards trace in one grid — and Continue closes it.
 //
@@ -18,18 +18,11 @@ test.describe('flashcard collection', () => {
     // Every concept is New on a fresh session, so the list comes first.
     await expect(page.getByRole('heading', { name: 'New concepts' })).toBeVisible()
 
-    // A row opens the concept in the popup, to read before the questions start.
-    await page.getByRole('button', { name: 'Independent Events' }).click()
-    await expect(page.getByRole('complementary', { name: 'Concept: Independent Events' })).toBeVisible()
-    // The row the popup shows is the one marked, and Next moves the mark down the list.
-    await expect(page.locator('.wiki-link--active')).toHaveText('Independent Events')
-    await page.getByRole('complementary', { name: /^Concept: / }).getByRole('button', { name: /^Next/ }).click()
-    await expect(page.locator('.wiki-link--active')).toHaveCount(1)
-    await expect(page.locator('.wiki-link--active')).not.toHaveText('Independent Events')
+    // The rows are text: nothing on the list opens the concept popup.
+    await expect(page.getByRole('listitem').filter({ hasText: 'Independent Events' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Independent Events' })).toHaveCount(0)
 
     await page.getByRole('button', { name: 'Start Quiz' }).click()
-    // Starting the quiz leaves the popup behind with the list.
-    await expect(page.getByRole('complementary', { name: /^Concept: / })).toHaveCount(0)
 
     await page.getByRole('button', { name: 'Option A' }).click()
     await page.getByRole('button', { name: 'Check' }).click()

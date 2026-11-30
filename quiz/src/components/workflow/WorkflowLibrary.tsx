@@ -7,6 +7,7 @@ import { TEMPLATES, fromTemplate, type Workflow, type WorkflowTemplate } from '@
 import { editedLabel, libraryWorkflows, workflowThumbnail } from '@/lib/workflowLibrary'
 import { KIND_TINT } from './kindTint'
 import { cn } from '@/lib/utils'
+import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 
 /** Past this many workflows the library offers a search. */
 const SEARCH_FROM = 8
@@ -258,27 +259,28 @@ function CardMenu({ workflow, onRename, onClose }: { workflow: Workflow; onRenam
     }
   }, [onClose])
 
-  const row = 'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none'
+  const row = inkMenuItem()
   return (
     <div
       ref={ref}
       role="menu"
       aria-label={workflow.title}
-      className="paper-drop absolute bottom-12 right-2 z-20 w-48 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-xl ring-1 ring-border"
+      className={cn(INK_MENU, 'paper-drop absolute bottom-12 right-2 z-20 w-56')}
       data-testid="workflow-card-actions"
     >
       <button type="button" role="menuitem" className={row} onClick={() => { onClose(); onRename() }} data-testid="workflow-card-rename-action">
-        <Pencil className="h-4 w-4 shrink-0" aria-hidden />
+        <span className={INK_MENU_ICON}><Pencil aria-hidden /></span>
         Rename
       </button>
       <button type="button" role="menuitem" className={row} onClick={() => { duplicate(workflow.id); onClose() }} data-testid="workflow-card-duplicate">
-        <Copy className="h-4 w-4 shrink-0" aria-hidden />
+        <span className={INK_MENU_ICON}><Copy aria-hidden /></span>
         Duplicate
       </button>
       <button
         type="button"
         role="menuitem"
-        className={cn(row, confirming ? 'bg-destructive text-destructive-foreground hover:bg-destructive' : 'text-destructive hover:bg-destructive/10')}
+        // The second tap is asked for in words; the row stays on the ground.
+        className={inkMenuDanger(confirming ? 'font-bold' : undefined)}
         onClick={() => {
           if (!confirming) {
             setConfirming(true)
@@ -290,7 +292,7 @@ function CardMenu({ workflow, onRename, onClose }: { workflow: Workflow; onRenam
         data-testid="workflow-card-delete"
         data-sound={confirming ? 'discard' : undefined}
       >
-        <Trash2 className="h-4 w-4 shrink-0" aria-hidden />
+        <span className={INK_MENU_ICON}><Trash2 aria-hidden /></span>
         {confirming ? 'Tap again to delete' : 'Delete'}
       </button>
     </div>

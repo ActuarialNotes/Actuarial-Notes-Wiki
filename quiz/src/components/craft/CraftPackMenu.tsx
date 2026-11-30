@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Plus } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
+import { INK_MENU, INK_MENU_ADD, INK_MENU_DETAIL, INK_MENU_HEADING, inkMenuItem } from '@/components/ui/ink'
 import type { CraftTopic } from '@/lib/conceptCraft'
-import { examAccentStyle } from '@/lib/examColors'
 import { cn } from '@/lib/utils'
 
 export interface PackGroup {
@@ -58,13 +58,13 @@ export function CraftPackMenu({
       role="menu"
       aria-label="Starter packs"
       data-testid="craft-pack-menu"
-      className="paper-drop absolute bottom-full right-0 z-50 mb-3 flex max-h-[min(60dvh,34rem)] w-[min(22rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-xl ring-1 ring-border"
+      className={cn(INK_MENU, 'paper-drop absolute bottom-full right-0 z-50 mb-3 flex max-h-[min(60dvh,34rem)] w-[min(22rem,calc(100vw-1.5rem))] flex-col')}
     >
-      <p className="shrink-0 border-b border-border/60 px-4 py-2.5 text-sm font-semibold">Add a starter pack</p>
+      <p className={cn(INK_MENU_HEADING, 'shrink-0 pb-3 text-[17px]')}>Add a starter pack</p>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-1 [scrollbar-width:thin]">
         {groups.map(group => (
-          <section key={group.name} aria-label={group.name} style={examAccentStyle(group.exam)}>
-            <h3 className="sticky top-0 z-10 flex items-center gap-2 bg-popover/95 px-4 pb-1.5 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground backdrop-blur-sm">
+          <section key={group.name} aria-label={group.name} className="divide-y divide-border border-b border-border last:border-b-0">
+            <h3 className={cn(INK_MENU_HEADING, 'sticky top-0 z-10 flex items-center gap-2 bg-ground')}>
               <ExamLogo examKey={group.exam} size="sm" />
               {group.name}
             </h3>
@@ -80,26 +80,20 @@ export function CraftPackMenu({
                   onClick={() => onAdd(t)}
                   data-testid="craft-pack"
                   data-pack={t.id}
-                  className={cn(
-                    'flex w-full items-center gap-3 px-4 py-2 text-left transition-colors focus-visible:outline-none focus-visible:bg-accent',
-                    isAdded ? 'cursor-default' : 'hover:bg-accent',
-                  )}
+                  // Added is marked by its checkmark, so the row isn't dimmed as disabled.
+                  className={inkMenuItem(false, 'disabled:opacity-100')}
                 >
                   <span className="min-w-0 flex-1">
-                    <span className={cn('block truncate text-sm', isAdded && 'text-muted-foreground')}>{t.title}</span>
-                    <span className="block truncate text-xs tabular-nums text-muted-foreground">
+                    <span className="block truncate">{t.title}</span>
+                    <span className={cn(INK_MENU_DETAIL, 'truncate tabular-nums')}>
                       {t.concepts.length} concepts{t.weight ? ` · ${t.weight} of the exam` : ''}
                     </span>
                   </span>
                   {isAdded ? (
-                    <CheckMark className="h-4 w-4" label="On the board" />
+                    <CheckMark className="h-5 w-5 text-foreground" label="On the board" />
                   ) : (
-                    <span
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
-                      style={{ background: 'var(--exam-accent-vivid, hsl(var(--primary)))' }}
-                      aria-hidden
-                    >
-                      <Plus className="h-3.5 w-3.5" />
+                    <span className={INK_MENU_ADD} aria-hidden>
+                      <Plus />
                     </span>
                   )}
                 </button>

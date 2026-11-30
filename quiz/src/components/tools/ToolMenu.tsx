@@ -2,7 +2,9 @@
 // the answer or an input — copy, share, export, and Send to… the next tool.
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, BookOpen, Bot, Braces, Check, Download, Link2, MoreHorizontal } from 'lucide-react'
+import { ArrowRight, BookOpen, Bot, Braces, Download, Link2, MoreHorizontal } from 'lucide-react'
+import { CheckMark } from '@/components/CheckMark'
+import { INK_MENU, INK_MENU_ICON, inkMenuItem } from '@/components/ui/ink'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
 import { cn } from '@/lib/utils'
@@ -18,7 +20,7 @@ export interface ToolMenuItem {
 }
 
 const ICONS = { method: BookOpen, link: Link2, ai: Bot, json: Braces, download: Download, next: ArrowRight }
-const MENU_WIDTH = 232
+const MENU_WIDTH = 304
 
 async function copy(text: string): Promise<boolean> {
   try {
@@ -92,15 +94,15 @@ export function ToolMenu({ items, header }: { items: ToolMenuItem[]; header?: Re
             ref={menu}
             role="menu"
             style={{ position: 'fixed', left: place.left, top: place.top ?? undefined, bottom: place.bottom ?? undefined, width: MENU_WIDTH, maxHeight: place.maxHeight }}
-            className="paper-drop z-[70] overflow-y-auto rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-lg"
+            className={cn(INK_MENU, 'paper-drop z-[70] overflow-y-auto')}
           >
             {header && (
-              <div className="px-2.5 py-2 text-xs text-muted-foreground">
+              <div className="px-4 py-3 text-[15px]">
                 {typeof header === 'function' ? header(() => setOpen(false)) : header}
               </div>
             )}
             {items.map(item => {
-              const Icon = copied === item.key ? Check : ICONS[item.icon]
+              const Icon = ICONS[item.icon]
               return (
                 <button
                   key={item.key}
@@ -108,12 +110,12 @@ export function ToolMenu({ items, header }: { items: ToolMenuItem[]; header?: Re
                   role="menuitem"
                   disabled={item.disabled}
                   onClick={() => choose(item)}
-                  className={cn(
-                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-accent disabled:opacity-50',
-                    copied === item.key && 'text-emerald-600 dark:text-emerald-400',
-                  )}
+                  className={inkMenuItem()}
                 >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden />
+                  {/* Copied is the app's one checkmark: hue is for answers alone. */}
+                  <span className={INK_MENU_ICON}>
+                    {copied === item.key ? <CheckMark className="text-foreground" /> : <Icon aria-hidden />}
+                  </span>
                   <span className="truncate">{copied === item.key ? 'Copied' : item.label}</span>
                 </button>
               )

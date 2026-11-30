@@ -63,6 +63,7 @@ import {
 } from '@/lib/workflow'
 import type { Cell } from '@/lib/workflowGrid'
 import { cn } from '@/lib/utils'
+import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { isSyllabusPage } from '@/lib/wikiParser'
 
 const HEAD = {
@@ -646,17 +647,17 @@ function WorkflowMenu({ workflow, onDuplicated, onClose }: { workflow: Workflow;
     }
   }, [onClose])
 
-  const row = 'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none'
+  const row = inkMenuItem()
   return (
     <div
       ref={ref}
       role="dialog"
       aria-label="Workflow"
-      className="paper-drop absolute left-0 top-full z-50 mt-2 flex w-[min(20rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-xl ring-1 ring-border"
+      className={cn(INK_MENU, 'paper-drop absolute left-0 top-full z-50 mt-2 flex w-[min(20rem,calc(100vw-1.5rem))] flex-col')}
       data-testid="workflow-menu"
     >
-      <label className="block space-y-1 border-b border-border/60 px-4 py-3">
-        <span className="block text-xs font-semibold text-muted-foreground">Name</span>
+      <label className="block space-y-1.5 px-4 py-3">
+        <span className="block text-[15px] font-bold">Name</span>
         <input
           value={name}
           onChange={e => {
@@ -664,11 +665,11 @@ function WorkflowMenu({ workflow, onDuplicated, onClose }: { workflow: Workflow;
             if (e.target.value.trim()) rename(workflow.id, e.target.value)
           }}
           onBlur={e => { if (!e.target.value.trim()) { rename(workflow.id, ''); setName(useWorkflows.getState().workflows.find(w => w.id === workflow.id)?.title ?? '') } }}
-          className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="w-full rounded-full border-[1.5px] border-foreground bg-ground px-4 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="workflow-rename"
         />
       </label>
-      <div className="space-y-0.5 p-2">
+      <div className="divide-y divide-border">
         <button
           type="button"
           onClick={() => {
@@ -682,7 +683,7 @@ function WorkflowMenu({ workflow, onDuplicated, onClose }: { workflow: Workflow;
           className={row}
           data-testid="workflow-duplicate"
         >
-          <Copy className="h-4 w-4 shrink-0" aria-hidden />
+          <span className={INK_MENU_ICON}><Copy aria-hidden /></span>
           Duplicate
         </button>
         <button
@@ -696,10 +697,11 @@ function WorkflowMenu({ workflow, onDuplicated, onClose }: { workflow: Workflow;
             onClose()
             navigate('/workflows', { replace: true })
           }}
-          className={cn(row, confirming ? 'bg-destructive text-destructive-foreground hover:bg-destructive' : 'text-destructive hover:bg-destructive/10')}
+          // The second tap is asked for in words; the row stays on the ground.
+          className={inkMenuDanger(confirming ? 'font-bold' : undefined)}
           data-testid="workflow-delete"
         >
-          <Trash2 className="h-4 w-4" aria-hidden />
+          <span className={INK_MENU_ICON}><Trash2 aria-hidden /></span>
           {confirming ? 'Tap again to delete it' : 'Delete this workflow'}
         </button>
       </div>

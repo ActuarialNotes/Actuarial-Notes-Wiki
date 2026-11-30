@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { FolderPlus, Plus, Check, Loader2 } from 'lucide-react'
+import { FolderPlus, Plus, Loader2 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import { CheckMark } from '@/components/CheckMark'
+import { INK_MENU, INK_MENU_HEADING, inkMenuItem } from '@/components/ui/ink'
 
 interface ProjectOption {
   id: string
@@ -84,19 +86,19 @@ export function AddToProjectButton({ documentId }: { documentId: string }) {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-20 mt-1 w-56 rounded-md border bg-popover p-1 shadow-md">
-          <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <div className={`${INK_MENU} absolute right-0 z-20 mt-1 w-64`}>
+          <p className={INK_MENU_HEADING}>
             Save to project
           </p>
 
           {projects === null ? (
-            <div className="flex items-center gap-2 px-2 py-2 text-xs text-muted-foreground">
+            <div className="flex items-center gap-2 px-4 py-3 text-[15px]">
               <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
             </div>
           ) : projects.length === 0 ? (
-            <p className="px-2 py-1 text-xs text-muted-foreground">No projects yet — create one below.</p>
+            <p className="px-4 py-3 text-[15px]">No projects yet. Create one below.</p>
           ) : (
-            <ul className="max-h-48 overflow-y-auto">
+            <ul className="max-h-60 divide-y divide-border overflow-y-auto">
               {projects.map(p => {
                 const saved = savedIds.has(p.id)
                 return (
@@ -105,14 +107,14 @@ export function AddToProjectButton({ documentId }: { documentId: string }) {
                       type="button"
                       onClick={() => addToProject(p.id)}
                       disabled={saved || busyId === p.id}
-                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-accent/60 disabled:opacity-60"
+                      className={inkMenuItem(saved, saved ? 'disabled:opacity-100' : undefined)}
                     >
                       {busyId === p.id ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <Loader2 className="h-5 w-5 animate-spin" />
                       ) : saved ? (
-                        <Check className="h-3.5 w-3.5 text-primary" />
+                        <CheckMark className="h-5 w-5 text-foreground" />
                       ) : (
-                        <Plus className="h-3.5 w-3.5 text-muted-foreground" />
+                        <Plus className="h-5 w-5" />
                       )}
                       <span className="truncate">{p.name}</span>
                     </button>
@@ -122,24 +124,24 @@ export function AddToProjectButton({ documentId }: { documentId: string }) {
             </ul>
           )}
 
-          <div className="mt-1 border-t pt-1">
-            <div className="flex items-center gap-1 px-1">
+          <div className="px-3 py-2.5">
+            <div className="flex items-center gap-1">
               <input
                 type="text"
                 value={newName}
                 onChange={e => setNewName(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); createAndAdd() } }}
                 placeholder="New project…"
-                className="h-7 flex-1 rounded border border-input bg-background px-2 text-xs focus:outline-none focus:ring-1 focus:ring-ring"
+                className="h-10 flex-1 rounded-full border-[1.5px] border-foreground bg-ground px-4 text-base focus:outline-none focus:ring-1 focus:ring-ring"
               />
               <button
                 type="button"
                 onClick={createAndAdd}
                 disabled={creating || !newName.trim()}
-                className="rounded p-1 text-muted-foreground hover:text-foreground disabled:opacity-50"
+                className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-foreground/[0.06] disabled:opacity-40"
                 aria-label="Create project and save"
               >
-                {creating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
+                {creating ? <Loader2 className="h-5 w-5 animate-spin" /> : <Plus className="h-5 w-5" />}
               </button>
             </div>
           </div>

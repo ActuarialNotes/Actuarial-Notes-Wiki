@@ -10,7 +10,7 @@ import {
   type ExamSitting,
 } from '@/data/examSittings'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
-import { INK_MENU, INK_MENU_HEADING, inkChevron, inkMenuItem, inkTrigger } from '@/components/ui/ink'
+import { INK_MENU, INK_MENU_HEADING, INK_MENU_VALUE, inkChevron, inkMenuItem, inkTrigger } from '@/components/ui/ink'
 import { examAccentStyle } from '@/lib/examColors'
 
 /**
@@ -107,7 +107,7 @@ export function ExamVersionMenu({
       data-exam-version-menu
       role="listbox"
       aria-label="Sitting"
-      className={`fixed w-64 ${layer} overflow-y-auto ${INK_MENU}`}
+      className={`fixed w-72 ${layer} overflow-y-auto ${INK_MENU}`}
       style={{
         // Portalled out of the strip, so it brings the exam's pick with it.
         ...examAccentStyle(progressKey),
@@ -130,9 +130,9 @@ export function ExamVersionMenu({
             className={inkMenuItem(active)}
           >
             <span className="min-w-0 flex-1">{formatSittingDate(s)}</span>
-            <span className={`shrink-0 text-xs font-medium ${active ? 'opacity-75' : 'text-muted-foreground'}`}>{s.format}</span>
-            {/* The pick is solid; its check is the app's one checkmark, in the pick's text colour. */}
-            {active ? <CheckMark className="h-4 w-4 text-current" /> : <span className="h-4 w-4 shrink-0" aria-hidden />}
+            <span className={INK_MENU_VALUE}>{s.format}</span>
+            {/* A chosen row keeps the ground and ends in the app's one checkmark. */}
+            {active ? <CheckMark className="h-5 w-5 text-foreground" /> : <span className="h-5 w-5 shrink-0" aria-hidden />}
           </button>
         )
       })}
@@ -160,5 +160,5 @@ export function ExamVersionMenu({
   )
 }
 
-const MENU_WIDTH_PX = 256
+const MENU_WIDTH_PX = 288
 const MENU_MAX_HEIGHT_PX = 360

@@ -58,6 +58,7 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 | ~~2.4~~ | ~~Concept page~~ | Done 2026-11-29: every generated figure redrawn in black and white on the ground, an outlined card, no hue (`docs/image-refresh-plan.md`) | |
 | 2.5 | Quiz setup popup | Three solid difficulty buttons and solid checkboxes beside the solid Start | One filled button; a chosen option is a 2px outline (style guide §13.4) |
 | ~~2.6~~ | ~~Results~~ | Done 2026-11-29: the popups after a quiz are the redesign's `Popup` with no hue: the level-up ceremony's traced cards, the streak's figure and week, one **Rewards** popup for quests and the plan bonus (`RewardsOverlay`, replacing `QuestCompleteOverlay` and `StudyPlanCompleteOverlay`) and the save prompt (style guide §13.6) | |
+| ~~2.7~~ | ~~Every dropdown and ⋯ / + menu~~ | Done 2026-11-30: the fourteen menus still on the grey Ink panel (question filters, the sitting picker, the reader's viewing menu, the spreadsheet's rules, a tool's More, the Projects file menus, Concept Craft's and Workflows' + menus, the workflow ⋯ menus, and the flag-gated Research menus) draw the concept More menu's shape, now `INK_MENU` / `inkMenuItem` in `ui/ink.ts` (style guide §7.0) | |
 
 ## 3. Screens still in the old system
 

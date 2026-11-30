@@ -73,7 +73,7 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 | 3.6 | **A tool's page** (`components/tools/ToolTemplate.tsx`) | Only the answer card was outlined, as Phase I decided. The chain strip, "Takes from" and the input groups are filled grey, and a chosen value is solid in the exam's colour | Ground, Hue. Needs a decision: Phase I kept the sheets' colour |
 | 3.7 | **Data Sources**, **Workflows** | Filled cards and grey captions; Workflows' own screens were left out of the design | Ground, One text colour |
 | 3.8 | **Projects' views** (workspace, report, results, submit) | Filled panels, much text under 13px | Ground, 13px |
-| 3.9 | **Community** | A gradient hero and coloured topic chips | Hue. Preview, one account |
+| ~~3.9~~ | ~~**Community**~~ | Done 2026-11-30: redesigned as three tabs (Events, Groups, Posts) on the ground, outlined lists and popups with one filled button, no topic hues, the gradient hero and the Live dot gone (`docs/community.md`, "The screen") | |
 | 3.10 | **Sign in** | A filled card | Ground |
 | 3.11 | **Quiz Battle**, **Concept Craft** | Their own look by design (player colours, a dark board) | A decision, not a fix |
 

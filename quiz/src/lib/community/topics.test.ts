@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COMMUNITY_TOPICS, ROOT_TOPICS, childTopics, cleanFollows, inAnyTopic, inTopic, topicsFor, toggleFollow } from './topics'
+import { COMMUNITY_TOPICS, ROOT_TOPICS, childTopics, inAnyTopic, inTopic, topicsFor } from './topics'
 
 describe('topicsFor', () => {
   it('tags an exam post with its exam and with Exams', () => {
@@ -58,21 +58,11 @@ describe('the catalogue', () => {
   })
 })
 
-describe('membership and follows', () => {
+describe('membership', () => {
   it('counts a child-tagged item under its parent', () => {
     expect(inTopic(['exam-fm'], 'exams')).toBe(true)
     expect(inTopic(['exams'], 'exam-fm')).toBe(false)
     expect(inAnyTopic(['careers'], ['exams', 'careers'])).toBe(true)
     expect(inAnyTopic(['careers'], [])).toBe(false)
-  })
-
-  it('cleans a stored follow set', () => {
-    expect(cleanFollows(['careers', 'nope', 'exams', 'careers', 3])).toEqual(['exams', 'careers'])
-    expect(cleanFollows('exams')).toEqual([])
-  })
-
-  it('toggles a follow', () => {
-    expect(toggleFollow([], 'reforms')).toEqual(['reforms'])
-    expect(toggleFollow(['reforms', 'exams'], 'reforms')).toEqual(['exams'])
   })
 })

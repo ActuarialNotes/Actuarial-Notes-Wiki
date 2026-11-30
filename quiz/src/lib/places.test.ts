@@ -80,19 +80,19 @@ describe('showsPlaceBar', () => {
 
 describe('drawsOwnTopRow', () => {
   it('claims the pages that open on a row of their own', () => {
-    for (const path of ['/', '/dashboard', '/wiki', '/wiki/concept/Bayes+Theorem', '/research/projects', '/flashcards', '/papers', '/search', '/project/pcpa/p-1', '/craft', '/store', '/store/gems', '/tools', '/tools/chain-ladder', '/workflows', '/data-sources', '/you', '/you/league', '/settings', '/upgrade', '/quiz', '/review']) {
+    for (const path of ['/', '/dashboard', '/wiki', '/wiki/concept/Bayes+Theorem', '/research/projects', '/flashcards', '/papers', '/search', '/project/pcpa/p-1', '/craft', '/store', '/store/gems', '/community', '/community/topic/exams', '/tools', '/tools/chain-ladder', '/workflows', '/data-sources', '/you', '/you/league', '/settings', '/upgrade', '/quiz', '/review']) {
       expect(drawsOwnTopRow(path)).toBe(true)
     }
   })
 
   it('leaves every other page to the app\'s top row', () => {
-    for (const path of ['/apply', '/project', '/games', '/battle', '/community', '/auth']) {
+    for (const path of ['/apply', '/project', '/games', '/battle', '/auth']) {
       expect(drawsOwnTopRow(path)).toBe(false)
     }
   })
 
   it('does not match a route that merely starts with a claimed one', () => {
-    for (const path of ['/wikipedia', '/researching', '/dashboards', '/flashcards/deck', '/projects', '/toolshed']) {
+    for (const path of ['/wikipedia', '/researching', '/dashboards', '/flashcards/deck', '/projects', '/toolshed', '/communityx']) {
       expect(drawsOwnTopRow(path)).toBe(false)
     }
   })

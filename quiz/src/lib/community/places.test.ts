@@ -131,7 +131,7 @@ describe('dates', () => {
   })
 
   it('draws a calendar tile', () => {
-    expect(eventTile('2026-11-08')).toEqual({ month: 'NOV', day: '8' })
+    expect(eventTile('2026-11-08')).toEqual({ month: 'Nov', day: '8' })
   })
 
   it('counts down', () => {

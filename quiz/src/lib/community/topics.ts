@@ -1,6 +1,6 @@
-// The Community tab's **topics** — what a reader browses and follows
-// (docs/community.md). One catalogue, read by every surface: the topic pills,
-// a topic's own page, the For You feed and the badges on a post or an event.
+// The Community tab's **topics** — what Posts is filtered by
+// (docs/community.md). One catalogue: the filter row's topics, and the exams
+// that *Your exams* matches (lib/community/screen.ts).
 //
 // A topic is matched off the *words* of what it tags — a post's title and the
 // start of its text, an event's title and summary — by plain patterns. That is
@@ -194,24 +194,7 @@ export function inTopic(tags: readonly TopicId[], topic: TopicId): boolean {
   return tags.some(t => BY_ID.get(t)?.parent === topic)
 }
 
-/** Whether something tagged `tags` is in any of the followed topics. */
-export function inAnyTopic(tags: readonly TopicId[], followed: readonly TopicId[]): boolean {
-  return followed.some(f => inTopic(tags, f))
-}
-
-/** A follow set read back from storage: known ids only, each once, in catalogue order. */
-export function cleanFollows(raw: unknown): TopicId[] {
-  if (!Array.isArray(raw)) return []
-  const wanted = new Set(raw.filter(isTopicId))
-  return COMMUNITY_TOPICS.filter(t => wanted.has(t.id)).map(t => t.id)
-}
-
-/** The follow set with `id` toggled. */
-export function toggleFollow(follows: readonly TopicId[], id: TopicId): TopicId[] {
-  return follows.includes(id) ? follows.filter(f => f !== id) : cleanFollows([...follows, id])
-}
-
-/** A topic's own page. */
-export function topicRoute(id: TopicId): string {
-  return `/community/topic/${id}`
+/** Whether something tagged `tags` is in any of `topics`. */
+export function inAnyTopic(tags: readonly TopicId[], topics: readonly TopicId[]): boolean {
+  return topics.some(f => inTopic(tags, f))
 }

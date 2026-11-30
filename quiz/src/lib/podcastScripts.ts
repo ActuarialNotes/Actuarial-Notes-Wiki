@@ -311,3 +311,12 @@ export function buildScriptHashes(pages: Array<{ name: string; markdown: string 
   return out
 }
 
+
+/**
+ * The concepts whose brief reads a formula box, by slug: a class says the
+ * formula is worth writing down after their brief (docs/classes.md §11.4).
+ * Built with the script hashes, so every device plans the same class.
+ */
+export function buildFormulaSlugs(pages: Array<{ name: string; markdown: string }>): string[] {
+  return pages.filter(({ name, markdown }) => briefPieces(name, markdown)?.some(p => p.role === 'formula')).map(p => podcastSlug(p.name))
+}

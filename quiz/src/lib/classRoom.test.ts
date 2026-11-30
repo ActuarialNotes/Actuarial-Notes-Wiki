@@ -20,10 +20,12 @@ import {
   type AnswerMessage,
   type RoomEntry,
   type VoteMessage,
+  roomAvatar,
+  roomInitials,
 } from './classRoom'
 import { FINISH, type PathItem } from './classes'
 
-const entry = (id: string, start: number, since = start, path: PathItem[] = []): RoomEntry => ({ id, name: id.toUpperCase(), start, since, path })
+const entry = (id: string, start: number, since = start, path: PathItem[] = []): RoomEntry => ({ id, name: id.toUpperCase(), start, since, path, avatar: null, holds: [] })
 
 describe('the room', () => {
   it('is one channel per exam', () => {
@@ -118,11 +120,25 @@ describe('the votes', () => {
 describe('what is said', () => {
   it('reads a chat message, and nothing that isn\'t one', () => {
     const ok = { t: 'chat', v: ROOM_VERSION, id: 'm1', from: 'a', name: 'Ana', text: ' Hi ', at: 5 }
-    expect(parseRoomMessage(ok)).toEqual({ ...ok, text: 'Hi' })
+    expect(parseRoomMessage(ok)).toEqual({ ...ok, text: 'Hi', avatar: null })
     expect(parseRoomMessage({ ...ok, v: 99 })).toBeNull()
     expect(parseRoomMessage({ ...ok, text: 'x'.repeat(281) })).toBeNull()
     expect(parseRoomMessage({ ...ok, text: '   ' })).toBeNull()
     expect(parseRoomMessage('hi')).toBeNull()
+  })
+
+  it('carries a Gem Shop animal as the icon, and never a photo', () => {
+    const fox = '{"type":"animal","value":"fox","variant":"arctic"}'
+    expect(roomAvatar(fox)).toBe(fox)
+    expect(roomAvatar('https://lh3.googleusercontent.com/a/photo.jpg')).toBeNull()
+    expect(roomAvatar('{"type":"custom","value":"https://x.test/me.png"}')).toBeNull()
+    expect(roomAvatar('{"type":"animal","value":"lion"}')).toBeNull()
+    expect(roomAvatar('{"type":"animal","value":"owl","variant":"<script>"}')).toBe('{"type":"animal","value":"owl"}')
+    expect(roomAvatar(42)).toBeNull()
+    const ok = { t: 'chat', v: ROOM_VERSION, id: 'm2', from: 'a', name: 'Ana', text: 'Hi', at: 5, avatar: fox }
+    expect((parseRoomMessage(ok) as { avatar: string | null }).avatar).toBe(fox)
+    expect(roomInitials('Priya  Shah')).toBe('PS')
+    expect(roomInitials('Candidate')).toBe('C')
   })
 
   it('reads an answer, and counts each person\'s last one for that sitting\'s check', () => {
@@ -149,5 +165,26 @@ describe('what is said', () => {
   it('names a reader by the name they set, never their email', () => {
     expect(roomName({ display_name: ' Jo ' })).toBe('Jo')
     expect(roomName({ email: 'jo@example.com' })).toBe('Candidate')
+  })
+})
+
+describe('hands, holds and reactions on the wire', () => {
+  it('reads each field by field', () => {
+    const base = { v: ROOM_VERSION, from: 'a', start: 5 }
+    expect(parseRoomMessage({ ...base, t: 'hand', up: true, at: 12.5 })).toEqual({ ...base, t: 'hand', up: true, at: 12.5 })
+    expect(parseRoomMessage({ ...base, t: 'hand', up: 'yes', at: 1 })).toBeNull()
+    expect(parseRoomMessage({ ...base, t: 'pick', hold: 10, part: 'formula' })).toMatchObject({ part: 'formula' })
+    expect(parseRoomMessage({ ...base, t: 'pick', hold: 10, part: null })).toMatchObject({ part: null })
+    expect(parseRoomMessage({ ...base, t: 'pick', hold: 10, part: 'DROP TABLE' })).toBeNull()
+    expect(parseRoomMessage({ ...base, t: 'holds', holds: [{ at: 3, w: 4 }] })).toMatchObject({ holds: [{ at: 3, w: 4 }] })
+    expect(parseRoomMessage({ ...base, t: 'holds', holds: [{ at: 'x' }] })).toBeNull()
+    expect(parseRoomMessage({ v: ROOM_VERSION, t: 'react', from: 'a', target: 'm1', emoji: '👍' })).toMatchObject({ emoji: '👍' })
+    expect(parseRoomMessage({ v: ROOM_VERSION, t: 'react', from: 'a', target: 'm1', emoji: '💣' })).toBeNull()
+  })
+
+  it('carries a sitting’s holds in presence, and drops an entry whose holds are malformed', () => {
+    const e = { id: 'a', name: 'A', start: 1, since: 1, path: [], holds: [{ at: 3, w: null }] }
+    expect(roomEntries([e])[0].holds[0]).toMatchObject({ at: 3, w: null })
+    expect(roomEntries([{ ...e, holds: 'x' }])).toEqual([])
   })
 })

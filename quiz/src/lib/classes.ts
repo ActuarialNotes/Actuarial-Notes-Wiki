@@ -270,6 +270,8 @@ export function planExamClass(input: {
   isCurrent?: (key: string, hash: string) => boolean
   /** The check for each concept, by name; absent or null for none. */
   checks: Record<string, string | null | undefined>
+  /** The concepts whose page has a formula box: Ami says it is worth writing down after the brief. */
+  formulas?: Record<string, boolean>
 }): ClassPlan {
   const { clips } = input
   const ok = okFor(clips, input.isCurrent)
@@ -306,6 +308,7 @@ export function planExamClass(input: {
     taught.push(name)
     add('brief', name, podcastClipKey('brief', name), name)
     let replayStep = steps.length - 1
+    if (input.formulas?.[name]) bridge('class-write-down', name)
     const example = podcastClipKey('example', name)
     if (ok(example)) {
       bridge('class-example', name)
@@ -430,4 +433,45 @@ export function classMinutesLabel(seconds: number): string {
 /** Where an exam's class is: `/class/<exam page>`. */
 export function classPath(examFileName: string): string {
   return `/class/${toSlug(examFileName)}`
+}
+
+/** Silence after the open vote, so the track plays on while the room decides (§11.6). */
+export const VOTE_TAIL_SECONDS = 120
+
+/** One piece of the class's audio: a step's clip, or a stop held as silence. */
+export type TrackPiece = { kind: 'clip'; step: number } | { kind: 'silence'; seconds: number }
+
+/**
+ * The class as audio (docs/classes.md §11.6): every step's clip in order, and
+ * every stop held as that many seconds of silence where it falls, then a tail
+ * while an open vote is decided. The audio's time is then the class's clock,
+ * so the track plays straight through a check or a vote and a locked phone
+ * keeps hearing it.
+ */
+export function trackLayout(plan: Pick<ClassPlan, 'steps' | 'stops' | 'finished'>): TrackPiece[] {
+  const out: TrackPiece[] = []
+  let next = 0
+  const stopsTo = (t: number) => {
+    while (next < plan.stops.length && plan.stops[next].at <= t + 1e-6) {
+      if (plan.stops[next].seconds > 0) out.push({ kind: 'silence', seconds: plan.stops[next].seconds })
+      next++
+    }
+  }
+  plan.steps.forEach((s, i) => {
+    stopsTo(s.start)
+    out.push({ kind: 'clip', step: i })
+  })
+  stopsTo(Infinity)
+  if (!plan.finished && plan.stops.length > 0) out.push({ kind: 'silence', seconds: VOTE_TAIL_SECONDS })
+  return out
+}
+
+/** A layout's identity: the track needs joining again only when this changes. */
+export function trackKey(plan: Pick<ClassPlan, 'steps' | 'stops' | 'finished'>): string {
+  return trackLayout(plan).map(p => (p.kind === 'clip' ? plan.steps[p.step].key : `~${p.seconds}`)).join('|')
+}
+
+/** Where a track time (a moment of a step) is in the audio: the class clock it plays at. */
+export function audioAt(plan: Pick<ClassPlan, 'stops'>, track: number): number {
+  return elapsedAt(plan, track)
 }

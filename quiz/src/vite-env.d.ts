@@ -75,6 +75,8 @@ declare module 'virtual:podcast-scripts' {
   /** Every concept page's podcast script hashes, by slug — see lib/podcast.ts. */
   const hashes: PodcastScriptHashes
   export default hashes
+  /** The concepts whose brief reads a formula box, by slug (a class says it is worth writing down). */
+  export const formulas: string[]
 }
 
 declare module 'virtual:reading-routes' {

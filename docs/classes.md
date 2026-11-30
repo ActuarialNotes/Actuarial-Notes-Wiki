@@ -1,6 +1,6 @@
 # Classes, taught by Ami
 
-_Status: **built** (2026-11-30), Pro only, behind `CLASSES_ENABLED`. Roadmap item **L31**.
+_Status: **built** (2026-11-30; v2, §11, 2026-12-01), Pro only, behind `CLASSES_ENABLED`. Roadmap item **L31**.
 Reworked the same day: one class per exam, on demand, opened from Today, steered by the room's
 votes (C10 to C12). Ami answering the room is planned, not built (§7). The first sketch of Ami's
 look is `docs/classes-ami-prototype.html` (open it in a browser; it needs no build)._
@@ -417,3 +417,137 @@ Open:
 |---|---|---|
 | C8 | How is the chat moderated? Mute is all there is: no report, no ban, nothing stored | Mute only while classes are Pro; before they open wider, a report that stores the reported message alone, and §7's model flagging abuse |
 | C9 | Does §7 change D2 for the app as a whole, or only for Ami's asides? | Only for Ami's asides, behind a server function |
+
+## 11. Ami, v2 (built 2026-12-01)
+
+The maintainer's round of 2026-11-30, first sketched in `docs/classes-ami-v2-prototype.html` (open
+it in a browser; the room is simulated), now built. The rules are pure and tested in
+`lib/classSitting.ts` and `lib/classSilence.ts`; the room is `hooks/useClassRoom.ts`, the player
+`stores/classStore.ts`, the screen `pages/Class.tsx`. The new sentences are in `CLASS_BRIDGES`, so
+the nightly job records them; until one is recorded it is skipped. The flows are in
+`e2e/class.spec.ts` (two readers' hands stop the class for both).
+
+### 11.1 It keeps going, then pauses
+
+Once started, a class plays on for `LINGER_SECONDS` (600) after the last reader leaves, its votes
+taking their first option (`unattendedPath`, the rule `voteWinner` already gives a vote nobody
+cast). Then it **pauses** where it got to, and the next reader resumes it there rather than
+starting a new sitting.
+
+That needs a record of the sitting that outlives its last device: `class_sittings`
+(`supabase/migrations/20261201_class_sittings.sql`), one row per exam with the sitting's start,
+its path, its holds and when someone was last in it. The sitting's leader writes it every 20 s and
+as the page is left (`lib/classSittingSync.ts`); no chat, answer or name is stored (rule 7 stands).
+A reader who finds the room empty reads it (giving up after 1.5 s) and `resumeSitting` says what
+to do: still **lingering**, join it where it is now; **paused**, add a hold from the pause to now
+(§11.2), so the class's clock reads where it stopped; over, or no record, start a new sitting. The
+join card says which ("No one's here, but the class kept going…", "The class paused on … when
+everyone left"), and Leave says the class goes on for ten minutes.
+
+### 11.2 A raised hand, not a pause
+
+Following the room, the foot's Play / Pause is **Raise hand** (−15 s and +15 s stay; a reader
+behind the room keeps Play / Pause and Back to live, C15).
+
+- **A hold** is how the class stops for everyone: a stretch of the sitting's raw clock taken out
+  of the class's clock (`Hold`, `heldClock`). Only the leader writes holds; every device takes the
+  leader's (presence and a `holds` message), so the room stops and goes on together.
+- **Hands** ride the channel (`HandMessage`). The leader opens a hold when they are enough:
+  one for a reader alone, two in a room (`handsNeeded`, `handsStop`, C14). Until then the button
+  reads "Lower hand · 1 of 2" and the chat says who raised one.
+- **The first hand chooses** (`HoldCard`): the concept's recorded parts (`clarifyParts`: the
+  definition, the formula with its terms, the idea, the trap, the worked example, each with where
+  it is on the track) or **Never mind, carry on**. Everyone else sees who is choosing and the
+  seconds left; after `HOLD_PICK_SECONDS` (30) the class carries on. The pick (`PickMessage`)
+  closes the hold for the stretch's length plus a beat (`closeHold`), and every device **replays
+  that stretch of the track** (`replayAt`), the board marking the words again. No model, no new
+  words.
+
+### 11.3 The spoken word, in solid ink
+
+The board marks the word being said inverted, the text colour behind it and the ground in front
+(`.class-board .tts-tok--active` in `index.css`), instead of the Listen view's pale tint, so it
+reads in daylight and from across a desk.
+
+### 11.4 It sounds like a class
+
+Ami says a line between the parts, every one a fixed sentence recorded once:
+
+| Key | Sentence | When |
+|---|---|---|
+| `class-write-down` | This one is worth writing down. | On the track, after the brief of a concept whose brief reads a formula box (`buildFormulaSlugs`, built with the script hashes so every device plans the same class) |
+| `class-most-got-it` | Most of you got that one. | An aside in a check's last seconds, 75% or more of two or more right (`interludeAfterCheck`) |
+| `class-split` | That one split the room. Listen again if it was you. | The same, half or fewer right |
+| `class-hand` | A hand is up. Let's stop there. | An aside as a hold opens |
+| `class-again` | Let's hear that part again. | An aside as a hold closes on a part |
+| `class-carry-on` | Good. Carrying on. | An aside as a hold closes with nothing chosen |
+
+An **aside** plays on a second audio element (`playAside`) over the track's silence, so it never
+moves the room's clock; each device picks it from its own count, which differ by at most a late
+answer.
+
+### 11.5 An easier chat
+
+- **One-tap replies** for what is on the board (`quickReplies`): Got it / Slower, please / Lost me
+  there while she teaches, Thinking… / Need a hint at a check (nothing that names an option),
+  Same here / Tricky one / Makes sense now after it, and two for a vote. They are ordinary
+  messages, under the same limits.
+- **Reactions** (👍, ❓) on every message (`ReactMessage`, `tallyReactions`: each reader once, a
+  second tap taking it back).
+- **Ami's lines and the hands are in the chat**, in time order with the messages: every fixed
+  sentence as she says it (on the track or aside), and "Priya raised a hand". Her mark there is a
+  still drawing of her loops.
+
+### 11.6 Playing with the screen locked
+
+The track now **holds every stop as silence** (`trackLayout`, `lib/classSilence.ts`): MP3 frames
+in the clips' own format (MPEG-1 Layer III, 44.1 kHz, mono, 48 kb/s) with empty side information,
+which decode as silence and join byte for byte. So the audio's time is the class's clock
+(`audioAt`), the element plays straight through a check or a vote, and a phone with its screen
+locked keeps hearing the class; an open vote is followed by `VOTE_TAIL_SECONDS` of silence while
+it is decided. A check not answered in the background passes as for anyone who doesn't answer,
+and a vote takes the room's choice. The Media Session carries play, pause and ±15 s for the lock
+screen. When a vote grows the plan the track is joined again and the element restarted; a phone
+that won't restart audio from the background then picks up when the screen is next on. A closed
+browser plays nothing: it is the room that goes on (§11.1).
+
+### 11.7 Ami's canvas (built)
+
+Above the words on the board, a canvas fills in as Ami speaks about a concept, and clears for the
+next one (`lib/classCanvas.ts`, drawn by `components/ami/ClassCanvas.tsx`):
+
+| Piece | Where it comes from | When it appears |
+|---|---|---|
+| The figure | The concept page's own generated figure (`pageFigure`: its first `Media/Figures/*.svg` embed) | Drawn in left to right, a pen line at its edge, from the brief's start to the end of its first sentence |
+| A formula box | The brief's formula lines, the page's own LaTeX | When its first word is read |
+| The example's question | The example clip's title block, the page's words | When she starts reading it |
+| A line of working | Each inline equation in the example's working that states a number (`isWorking`) | At the word timing of that equation, numbered 1, 2, 3 |
+
+`canvasCues` builds the cues from the steps' read-alongs (the same word timings the highlight
+uses), so the canvas and the voice cannot disagree; `canvasAt` says what is up at a track time and
+how much of the figure is drawn. The newest piece is underlined in ink. Nothing is drawn for the
+class: a concept with no figure and no example shows only its formulas, and one with neither shows
+no canvas. Refreshers and bridges add nothing. The prototype shows it with the real Pure Premium
+and Loss Ratio figures.
+
+### 11.8 Players as icons, and bigger controls (built)
+
+Every reader in a class is drawn as their **Gem Shop animal** in its colourway (`AvatarDisplay`),
+their initials on a disc if they have none: overlapping under Ami (the reader first, six at most
+and a count past that, names spelled out for three or fewer), on the way in, at the head of the
+chat and beside every message (`RoomPeople`, `PlayerIcon` in `pages/Class.tsx`). The icon rides
+presence and each chat message as `avatar`, through `roomAvatar` in `lib/classRoom.ts`, which
+lets only an animal and a plain colourway id onto the channel: **a photo's URL is never sent**,
+and anything else arriving is dropped. Old clients ignore the field, so `ROOM_VERSION` is unchanged.
+
+The controls a thumb uses are larger: the foot's buttons are 56 px (Play / Pause fills the row on
+a phone), the top row's leave and chat buttons 48 px, Back to live 44 px, every answer and vote
+option at least 60 px, and the chat's box and Send 48 px.
+
+### 11.9 Open questions
+
+| | Question | Default if not decided |
+|---|---|---|
+| C13 | Store a sitting (§11.1) in Supabase? It is the class's first table | Yes, one row per exam, no chat (built so) |
+| C14 | Does a second hand in a big room become "two hands" or a share of the room? | Two, at any size (built so) |
+| C15 | Does Raise hand replace Pause for a reader behind the room too? | No: behind the room, Pause stays (built so) |

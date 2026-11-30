@@ -20,6 +20,8 @@ import type { PodcastEpisode } from '@/stores/podcastStore'
 export interface PodcastSources {
   clips: Record<string, PodcastClip>
   scripts: PodcastScriptHashes
+  /** The concepts whose brief reads a formula box, by slug. */
+  formulas: Set<string>
 }
 
 let sources: Promise<PodcastSources | null> | null = null
@@ -31,8 +33,8 @@ export function loadPodcastSources(): Promise<PodcastSources | null> {
       .then(res => (res.ok ? res.json() : null))
       .then(parsePodcastIndex)
       .catch(() => null),
-    import('virtual:podcast-scripts').then(m => m.default),
-  ]).then(([clips, scripts]) => (clips ? { clips, scripts } : null))
+    import('virtual:podcast-scripts'),
+  ]).then(([clips, m]) => (clips ? { clips, scripts: m.default, formulas: new Set(m.formulas) } : null))
     // A failed read is tried again on the next page load, not the next render.
     .catch(() => null)
   return sources

@@ -2,12 +2,17 @@ import { create } from 'zustand'
 import { analyserBands } from '@/lib/ami'
 import { claimAudio, releaseAudio } from '@/lib/audioFocus'
 import {
+  audioAt,
   elapsedAfterCheck,
   elapsedAt,
   livePosition,
   stopElapsed,
+  trackKey,
+  trackLayout,
   type ClassPlan,
 } from '@/lib/classes'
+import { heldClock, holdAt, replayAt, type Hold } from '@/lib/classSitting'
+import { silentMp3 } from '@/lib/classSilence'
 import { joinClips, podcastBaseUrl } from '@/lib/podcastPlayback'
 import type { PodcastClip } from '@/lib/podcast'
 import { trackClassComplete } from '@/lib/analytics'
@@ -27,6 +32,13 @@ import { trackClassComplete } from '@/lib/analytics'
 // The plan grows as the room votes (`setPlan`): the new plan is the old one
 // with the chosen concept added, so the reader's place on the clock stands
 // and the track is joined again with the new clips (each clip fetched once).
+//
+// **The track holds every stop as silence** (docs/classes.md §11.6,
+// `trackLayout`), so the audio's time *is* the class's clock: the element
+// plays straight through a check or a vote, and a phone with its screen
+// locked keeps hearing the class. A **hold** (a raised hand) stops the room's
+// clock for everyone (`heldClock`); while it is closed on a part, every device
+// replays that stretch of the track, then the class goes on.
 //
 // Ami's shape reads the voice through an AnalyserNode on the element (its
 // track is a blob on our own origin, so it can be read), created on the tap
@@ -64,6 +76,13 @@ interface ClassState {
   answers: Record<number, ClassAnswer>
   /** When a ring last left Ami's edge (performance.now). */
   rings: number[]
+  /** The room's holds (the leader's word on them). */
+  holds: Hold[]
+  /** The room is standing still for a hand (or replaying what it asked for). */
+  holding: boolean
+  /** Where a replay is on the track; null when none is playing. */
+  replayTrack: number | null
+  setHolds: (holds: Hold[]) => void
   load: (session: ClassSession) => void
   /** The room voted: the same class, a longer plan. */
   setPlan: (plan: ClassPlan) => void
@@ -88,6 +107,9 @@ let loadToken = 0
 let ticker: ReturnType<typeof setInterval> | null = null
 let lastTick = 0
 let completed = ''
+/** The audio being joined (or joined): a plan whose layout is the same needs no new track. */
+let loadedKey = ''
+let aside: HTMLAudioElement | null = null
 /** Each clip's bytes, by key, fetched once per class. */
 const clipBytes = new Map<string, Promise<ArrayBuffer>>()
 
@@ -106,9 +128,23 @@ export function classBands(): number[] | null {
 export function classTrackTime(): number {
   const s = useClassStore.getState()
   if (!s.session) return 0
-  const pos = livePosition(s.session.plan, s.elapsed)
-  if (pos.check == null && audio && !audio.paused) return audio.currentTime
-  return pos.track
+  if (audio && !audio.paused) return livePosition(s.session.plan, audio.currentTime).track
+  return s.replayTrack ?? livePosition(s.session.plan, s.elapsed).track
+}
+
+/**
+ * Ami says one of the fixed sentences over whatever is playing (a check's
+ * silence, a hold): an aside, on its own element so the room's track and
+ * clock are untouched. Only once the reader has joined.
+ */
+export function playAside(key: string): boolean {
+  const s = useClassStore.getState()
+  const clip = s.session?.clips[key]
+  if (!clip || !s.joined || typeof Audio === 'undefined') return false
+  aside ??= new Audio()
+  aside.src = `${podcastBaseUrl(import.meta.env)}/${clip.a}`
+  void aside.play().catch(() => {})
+  return true
 }
 
 function element(): HTMLAudioElement {
@@ -147,13 +183,22 @@ function mediaSession(session: ClassSession) {
       album: `Class · ${session.examLabel}`,
       artwork: [{ src: '/actuarialnotes-logo-black-512.png', sizes: '512x512', type: 'image/png' }],
     })
-  } catch { /* MediaMetadata missing */ }
+    // The lock screen's controls: play and pause, and back 15 seconds.
+    const store = () => useClassStore.getState()
+    navigator.mediaSession.setActionHandler('play', () => { if (!store().playing) store().toggle() })
+    navigator.mediaSession.setActionHandler('pause', () => { if (store().playing) store().toggle() })
+    navigator.mediaSession.setActionHandler('seekbackward', () => store().skip(-15))
+    navigator.mediaSession.setActionHandler('seekforward', () => store().skip(15))
+  } catch { /* MediaMetadata missing, or an action this browser doesn't know */ }
 }
 
 export const useClassStore = create<ClassState>((set, get) => {
-  function liveElapsed(): number {
+  function rawClock(): number {
     const start = get().start
     return start == null ? 0 : Math.max(0, (Date.now() - start) / 1000)
+  }
+  function liveElapsed(): number {
+    return heldClock(rawClock(), get().holds)
   }
 
   function tick() {
@@ -178,16 +223,30 @@ export const useClassStore = create<ClassState>((set, get) => {
       // Behind the room, a stop waits for the reader: to answer, then Continue.
       e = stopElapsed(plan, pos.check)
     }
+    // A hold stands the room still; closed on a part, it replays that stretch.
+    const raw = rawClock()
+    const held = following ? holdAt(s.holds, raw) : -1
+    const replay = held >= 0 ? replayAt(s.holds[held], raw) : null
     const el = audio
     const ready = s.status === 'ready' && s.joined
+    const drive = (target: number) => {
+      if (!el) return
+      if (Math.abs(el.currentTime - target) > 0.4) el.currentTime = target
+      if (el.paused) void el.play().catch(() => {})
+    }
     if (el && ready) {
-      if (!s.playing || pos.check != null || pos.over) {
+      if (held >= 0) {
+        if (replay != null && s.playing) drive(audioAt(plan, replay))
+        else if (!el.paused) el.pause()
+      } else if (!s.playing || pos.over || (pos.check != null && !following)) {
         if (!el.paused) el.pause()
       } else {
-        if (Math.abs(el.currentTime - pos.track) > 0.4) el.currentTime = pos.track
-        if (el.paused) void el.play().catch(() => {})
+        // The track holds each stop as silence, so the class clock is the audio's time.
+        drive(e)
       }
     }
+    const holding = held >= 0
+    if (holding !== s.holding || replay !== s.replayTrack) set({ holding, replayTrack: replay })
     if (pos.over && ready) {
       const id = `${s.session.examKey}|${s.start}`
       if (completed !== id) {
@@ -209,7 +268,9 @@ export const useClassStore = create<ClassState>((set, get) => {
     const token = ++loadToken
     const base = podcastBaseUrl(import.meta.env)
     try {
-      const parts = await Promise.all(session.plan.steps.map(step => {
+      const layout = trackLayout(session.plan)
+      loadedKey = trackKey(session.plan)
+      const clips = await Promise.all(session.plan.steps.map(step => {
         let bytes = clipBytes.get(step.key)
         if (!bytes) {
           bytes = fetch(`${base}/${session.clips[step.key].a}`).then(res => {
@@ -222,13 +283,15 @@ export const useClassStore = create<ClassState>((set, get) => {
         return bytes
       }))
       if (token !== loadToken) return false
+      const parts = layout.map(p => (p.kind === 'clip' ? clips[p.step] : (silentMp3(p.seconds).buffer as ArrayBuffer)))
       const old = objectUrl
       objectUrl = URL.createObjectURL(new Blob([joinClips(parts) as BlobPart], { type: 'audio/mpeg' }))
       element().src = objectUrl
       if (old) URL.revokeObjectURL(old)
+      if (get().status === 'loading') set({ status: 'ready' })
       return true
     } catch (err) {
-      if (token === loadToken) set({ status: 'error' })
+      if (token === loadToken) { loadedKey = ''; set({ status: 'error' }) }
       console.warn('class: could not load the recordings', err)
       return false
     }
@@ -244,10 +307,18 @@ export const useClassStore = create<ClassState>((set, get) => {
     joined: false,
     answers: {},
     rings: [],
+    holds: [],
+    holding: false,
+    replayTrack: null,
+
+    setHolds: holds => {
+      if (JSON.stringify(holds) !== JSON.stringify(get().holds)) set({ holds })
+    },
 
     load: session => {
       audio?.pause()
-      set({ session, status: 'loading', start: null, elapsed: 0, playing: false, following: true, joined: false, answers: {}, rings: [] })
+      loadedKey = ''
+      set({ session, status: 'loading', start: null, elapsed: 0, playing: false, following: true, joined: false, answers: {}, rings: [], holds: [], holding: false, replayTrack: null })
       void loadAudio(session).then(ok => { if (ok) set({ status: 'ready' }) })
       startTicker()
     },
@@ -256,9 +327,9 @@ export const useClassStore = create<ClassState>((set, get) => {
       const s = get().session
       if (!s || s.plan === plan) return
       const next = { ...s, plan }
-      const grew = plan.steps.length !== s.plan.steps.length
       set({ session: next })
-      if (grew) void loadAudio(next)
+      // Joined again only when the audio changes: a new clip, or a vote's window settled.
+      if (trackKey(plan) !== loadedKey) void loadAudio(next)
     },
 
     setStart: start => {
@@ -326,7 +397,9 @@ export const useClassStore = create<ClassState>((set, get) => {
       clipBytes.clear()
       if (ticker) clearInterval(ticker)
       ticker = null
-      set({ session: null, status: 'idle', start: null, elapsed: 0, playing: false, following: true, joined: false, answers: {}, rings: [] })
+      aside?.pause()
+      loadedKey = ''
+      set({ session: null, status: 'idle', start: null, elapsed: 0, playing: false, following: true, joined: false, answers: {}, rings: [], holds: [], holding: false, replayTrack: null })
       if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) navigator.mediaSession.metadata = null
     },
   }

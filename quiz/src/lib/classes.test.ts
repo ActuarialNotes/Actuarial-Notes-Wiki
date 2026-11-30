@@ -20,6 +20,10 @@ import {
   type ClassClip,
   type ClassObjective,
   type PathItem,
+  trackLayout,
+  trackKey,
+  audioAt,
+  VOTE_TAIL_SECONDS,
 } from './classes'
 import { CLASS_BRIDGES, podcastClipKey } from './podcast'
 import type { Question } from './parser'
@@ -207,5 +211,45 @@ describe('the check', () => {
     expect(pickCheck('Pure Premium', bank, 'sitting-1')!.id).toBe(picked.id)
     expect(pickCheck('Pure Premium', [q('m1', 'Pure Premium', 'medium'), q('h1', 'Pure Premium', 'hard')], 's')!.id).toBe('m1')
     expect(pickCheck('Severity', bank, 's')).toBeNull()
+  })
+})
+
+describe('the class as audio', () => {
+  const objectives: ClassObjective[] = [{ name: 'One', concepts: ['A', 'B'] }]
+  const clips = clipsFor({ A: { brief: 30 }, B: { brief: 30 } })
+  const checks = { A: 'q1' }
+
+  it('holds every stop as silence where it falls, then a tail while a vote is open', () => {
+    const plan = planExamClass({ objectives, path: [{ c: 'A', w: 4 }], clips, checks })
+    const layout = trackLayout(plan)
+    const seconds = layout.reduce((n, p) => n + (p.kind === 'clip' ? plan.steps[p.step].seconds : p.seconds), 0)
+    // Without the tail, the audio is exactly the class's clock.
+    expect(seconds - VOTE_TAIL_SECONDS).toBeCloseTo(plan.liveSeconds, 6)
+    expect(layout[layout.length - 1]).toEqual({ kind: 'silence', seconds: VOTE_TAIL_SECONDS })
+    // Each stop's silence starts where its clock does.
+    let t = 0
+    const silences: number[] = []
+    for (const p of layout) {
+      if (p.kind === 'silence') silences.push(t)
+      t += p.kind === 'clip' ? plan.steps[p.step].seconds : p.seconds
+    }
+    expect(silences.slice(0, plan.stops.length)).toEqual(plan.stops.map((_, i) => stopElapsed(plan, i)))
+  })
+
+  it('maps a moment of the track to the audio, and has no tail once finished', () => {
+    const plan = planExamClass({ objectives, path: [{ c: 'A', w: 4 }, { c: null, w: 2 }], clips, checks })
+    expect(plan.finished).toBe(true)
+    expect(trackLayout(plan).some(p => p.kind === 'silence' && p.seconds === VOTE_TAIL_SECONDS)).toBe(false)
+    const brief = plan.steps.find(s => s.kind === 'brief')!
+    expect(audioAt(plan, brief.start + 5)).toBe(elapsedAt(plan, brief.start) + 5)
+    expect(trackKey(plan)).not.toBe(trackKey(planExamClass({ objectives, path: [{ c: 'A', w: 9 }, { c: null, w: 2 }], clips, checks })))
+  })
+
+  it('says a formula is worth writing down after the brief, only where the page has one', () => {
+    const plain = planExamClass({ objectives, path: [{ c: 'A', w: 4 }], clips, checks })
+    const noted = planExamClass({ objectives, path: [{ c: 'A', w: 4 }], clips, checks, formulas: { A: true } })
+    expect(plain.steps.some(s => s.name === 'class-write-down')).toBe(false)
+    const i = noted.steps.findIndex(s => s.name === 'class-write-down')
+    expect(noted.steps[i - 1]).toMatchObject({ kind: 'brief', name: 'A' })
   })
 })

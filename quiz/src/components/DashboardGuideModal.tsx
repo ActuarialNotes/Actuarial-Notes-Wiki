@@ -15,6 +15,9 @@ import {
   StudyPlanSlide,
   ExamReadinessSlide,
 } from '@/components/DashboardGuideSlides'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { ReadinessProjectionSlide } from '@/components/HeatmapInfoPanel'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import type { StudyPlan } from '@/lib/studyPlan'
@@ -82,83 +85,69 @@ export function DashboardGuideModal({ open, onClose, syllabus, masteryRecords, e
   const next = () => setSlide(s => Math.min(total - 1, s + 1))
 
   return (
-    <div
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-background/80 backdrop-blur-sm p-4 overflow-y-auto paper-scrim"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Dashboard help"
-      onClick={e => { if (e.target === e.currentTarget) onClose() }}
-    >
-      <div className="w-full max-w-lg bg-card rounded-xl shadow-2xl flex flex-col my-12">
-        {/* Header */}
-        <div className="flex items-center gap-2 px-4 h-12 shrink-0">
-          <Icon className="h-4 w-4 text-primary shrink-0" />
-          <span className="flex-1 font-semibold text-sm">{title}</span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="text-muted-foreground hover:text-foreground p-2 transition-colors rounded-md hover:bg-muted/50"
-            aria-label="Close"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Slide content — the active slide only (slides are heterogeneous, so
-            unlike the single-topic panels we don't stack them). */}
-        <div
-          className="p-5 text-sm leading-relaxed"
-          onTouchStart={e => setTouchStart(e.touches[0].clientX)}
-          onTouchEnd={e => {
-            const diff = touchStart - e.changedTouches[0].clientX
-            if (Math.abs(diff) > 40) { diff > 0 ? next() : prev() }
-          }}
+    <Popup onClose={onClose} label="Dashboard help" layer="z-[70]" className="sm:max-w-lg">
+      {/* Header */}
+      <div className="flex items-center gap-3">
+        <Icon className="h-[22px] w-[22px] shrink-0" />
+        <PopupTitle className="min-w-0 flex-1">{title}</PopupTitle>
+        <button
+          type="button"
+          onClick={onClose}
+          className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5"
+          aria-label="Close"
         >
-          <Content />
-        </div>
+          <X className="h-5 w-5" />
+        </button>
+      </div>
 
-        {/* Footer: prev / dots / next-or-got-it */}
-        <div className="px-5 pb-5 flex items-center justify-between">
+      {/* Slide content — the active slide only (slides are heterogeneous, so
+          unlike the single-topic panels we don't stack them). */}
+      <div
+        className="text-[15px] leading-relaxed"
+        onTouchStart={e => setTouchStart(e.touches[0].clientX)}
+        onTouchEnd={e => {
+          const diff = touchStart - e.changedTouches[0].clientX
+          if (Math.abs(diff) > 40) { diff > 0 ? next() : prev() }
+        }}
+      >
+        <Content />
+      </div>
+
+      {/* Footer: prev / dots / next-or-got-it */}
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          onClick={prev}
+          disabled={safe === 0}
+          className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-foreground text-foreground transition-colors hover:bg-foreground/10 disabled:opacity-30 disabled:hover:bg-transparent"
+          aria-label="Previous"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <div className="flex gap-1.5 items-center">
+          {Array.from({ length: total }).map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setSlide(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={cn('rounded-full transition-all duration-200', i === safe ? 'w-4 h-1.5 bg-foreground' : 'w-1.5 h-1.5 bg-foreground/25 hover:bg-foreground/50')}
+            />
+          ))}
+        </div>
+        {safe < total - 1 ? (
           <button
             type="button"
-            onClick={prev}
-            disabled={safe === 0}
-            className="p-2.5 rounded-full bg-muted/40 text-foreground hover:bg-muted disabled:opacity-30 disabled:hover:bg-muted/40 transition-colors shadow-sm"
-            aria-label="Previous"
+            onClick={next}
+            className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-foreground text-foreground transition-colors hover:bg-foreground/10"
+            aria-label="Next"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronRight className="h-5 w-5" />
           </button>
-          <div className="flex gap-1.5 items-center">
-            {Array.from({ length: total }).map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setSlide(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                className={`rounded-full transition-all duration-200 ${i === safe ? 'w-4 h-1.5 bg-primary' : 'w-1.5 h-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/60'}`}
-              />
-            ))}
-          </div>
-          {safe < total - 1 ? (
-            <button
-              type="button"
-              onClick={next}
-              className="p-2.5 rounded-full bg-muted/40 text-foreground hover:bg-muted transition-colors shadow-sm"
-              aria-label="Next"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-md px-3 py-1.5 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-            >
-              Got it
-            </button>
-          )}
-        </div>
+        ) : (
+          <Button onClick={onClose}>Got it</Button>
+        )}
       </div>
-    </div>
+    </Popup>
   )
 }

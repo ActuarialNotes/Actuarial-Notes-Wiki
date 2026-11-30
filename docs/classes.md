@@ -1,6 +1,6 @@
 # Classes, taught by Ami
 
-_Status: **built** (2026-11-30; v2, §11, 2026-12-01), Pro only, behind `CLASSES_ENABLED`. Roadmap item **L31**.
+_Status: **built** (2026-11-30; v2, §11, 2026-12-01), Pro only, behind `CLASSES_ENABLED`; in **Preview** since 2026-11-30, open to one approved account (`CLASSES_APPROVED_EMAILS` in `quiz/src/lib/classAccess.ts`; the e2e build opens it with `VITE_CLASSES_PREVIEW=on`). Roadmap item **L31**.
 Reworked the same day: one class per exam, on demand, opened from Today, steered by the room's
 votes (C10 to C12). Ami answering the room is planned, not built (§7). The first sketch of Ami's
 look is `docs/classes-ami-prototype.html` (open it in a browser; it needs no build)._

@@ -316,3 +316,10 @@ export const GAMES_ENABLED: boolean = import.meta.env.VITE_GAMES_PREVIEW === 'on
 // it runs while someone is in it. Pro only: a row on Today, `/class/<exam>`.
 // Off hides the row and sends `/class/…` back to Today.
 export const CLASSES_ENABLED: boolean = true
+
+/**
+ * Classes are in Preview, open to the approved accounts in
+ * `lib/classAccess.ts`. Only the e2e suite's build sets `VITE_CLASSES_PREVIEW=on`
+ * (playwright.config.ts), which opens them to every viewer so e2e/class.spec.ts runs.
+ */
+export const CLASSES_OPEN_TO_ALL: boolean = import.meta.env.VITE_CLASSES_PREVIEW === 'on'

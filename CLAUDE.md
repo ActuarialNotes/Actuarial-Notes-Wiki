@@ -722,7 +722,8 @@ before touching that area**:
   are not the account's; the lobby pairs on the exam alone, since a rating would have to be
   stored), and only click-markable multiple choice is raced. Read before touching anything
   named `battle*` or `Deck*`.
-- `docs/classes.md` — **Classes, taught by Ami** (Pro, `CLASSES_ENABLED`, roadmap L31): **one
+- `docs/classes.md` — **Classes, taught by Ami** (Pro, `CLASSES_ENABLED`, roadmap L31; Preview: one
+  approved account, `CLASSES_APPROVED_EMAILS` in `lib/classAccess.ts`): **one
   class per exam**, `/class/<exam page>`, opened from a row on **Today**
   (`components/today/ClassTodayRow.tsx`, which shows who is in it now by reading the room's
   presence without joining — `useClassRoomPeek`). It is **on demand**: the first reader into an

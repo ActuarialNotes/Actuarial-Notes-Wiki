@@ -34,7 +34,8 @@ import {
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useMathHtml } from '@/hooks/useMathHtml'
 import { countQuestions, practiceSettings, useQuestionBank } from '@/hooks/usePractice'
-import { CLASSES_ENABLED } from '@/lib/featureFlags'
+import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL } from '@/lib/featureFlags'
+import { canUseClasses } from '@/lib/classAccess'
 import type { AmiState, AmiWord } from '@/lib/ami'
 import {
   FINISH,
@@ -72,9 +73,10 @@ import { canvasCues } from '@/lib/classCanvas'
 export default function ClassPage() {
   const params = useParams()
   const examFileName = fromSlug(params.exam ?? '')
-  const { user } = useAuth()
+  const { user, loading: authLoading } = useAuth()
   const { isPro, loading: subLoading } = useSubscription()
-  const allowed = isPro
+  const approved = canUseClasses({ signedIn: !!user, email: user?.email }, CLASSES_OPEN_TO_ALL)
+  const allowed = approved && isPro
   const old = !!params['*']
   const data = useClassData(examFileName, CLASSES_ENABLED && allowed && !old)
   const examRoute = wikiRoute({ kind: 'exam', name: examFileName })
@@ -82,6 +84,8 @@ export default function ClassPage() {
   usePageLabel(`Class: ${data.examLabel}`)
 
   if (!CLASSES_ENABLED) return <Navigate to="/dashboard" replace />
+  if (authLoading) return <Centered><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading" /></Centered>
+  if (!approved) return <Navigate to="/dashboard" replace />
   // An objective's class (the first design) is the exam's class now.
   if (old) return <Navigate to={classPath(examFileName)} replace />
   if (subLoading) return <Centered><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading" /></Centered>

@@ -41,6 +41,8 @@ const buildEnv = {
   VITE_LEAGUES_PREVIEW: 'on',
   // The Tools card is hidden from Apply's home for now.
   VITE_TOOLS_PREVIEW: 'on',
+  // Classes with Ami are open to one approved account; the suite opens them (`CLASSES_OPEN_TO_ALL`).
+  VITE_CLASSES_PREVIEW: 'on',
 }
 
 export default defineConfig({

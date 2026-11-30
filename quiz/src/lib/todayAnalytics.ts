@@ -4,9 +4,12 @@
 // `performanceAnalytics.ts`, `analyticsSummary.ts`); this module only turns
 // them into heights, widths and positions. Pure and tested.
 
-import { ACCURACY_SPANS, type AccuracySpan, type AccuracyTrend, type Tally } from './accuracyTrend'
+import { ACCURACY_SPANS, type AccuracySpan, type AccuracyTrend, type AnswerRow, type Tally } from './accuracyTrend'
 import { dailyColumns } from './analyticsSummary'
-import type { PacingResult, SectionLeak } from './performanceAnalytics'
+import { linkConceptKey, type PacingResult, type SectionLeak } from './performanceAnalytics'
+import { parseSectionWeight } from './readiness'
+import type { Question } from './parser'
+import type { WikiExamSyllabus } from './wikiParser'
 import { localDayKey } from './streak'
 
 // ── The span ────────────────────────────────────────────────────────────────
@@ -170,4 +173,140 @@ export function winHeadline(name: string, marks: number): string {
 export function totalMarksLost(leaks: readonly SectionLeak[]): number | null {
   const judged = leaks.filter(l => l.marksLost !== null)
   return judged.length === 0 ? null : judged.reduce((sum, l) => sum + (l.marksLost ?? 0), 0)
+}
+
+// ── What the main view can say ──────────────────────────────────────────────
+//
+// The main view answers three questions — how am I doing, what to fix next,
+// am I fast enough — and says nothing the span's answers can't support. One
+// threshold gates the percentage, the sections' verdict and the pace: below
+// it the view shows the answers themselves, as a fraction and a dot each.
+
+/** Answers in the span before the view reads a percentage, a section verdict or a pace. */
+export const ENOUGH_ANSWERS = 20
+
+/** A section's own answers before it can be the one to start with. */
+export const SECTION_JUDGED = 8
+
+/** Most answers drawn as one dot each; past this they are one bar, green over red. */
+export const DOT_LIMIT = 40
+
+/** How far the span is towards `ENOUGH_ANSWERS`. */
+export function analyticsGate(answered: number): { enough: boolean; more: number; percent: number } {
+  const n = Math.max(0, answered)
+  return {
+    enough: n >= ENOUGH_ANSWERS,
+    more: Math.max(0, ENOUGH_ANSWERS - n),
+    percent: Math.min(100, Math.round((100 * n) / ENOUGH_ANSWERS)),
+  }
+}
+
+/** The answers, oldest first, as right (true) or missed (false). */
+export function answerMarks(rows: readonly Pick<AnswerRow, 'is_correct' | 'answered_at'>[]): boolean[] {
+  return [...rows].sort((a, b) => a.answered_at.localeCompare(b.answered_at)).map(r => r.is_correct)
+}
+
+export interface SectionRow extends Tally {
+  name: string
+  /** The weight as the syllabus prints it ("45–55%"), else the share it works out to. */
+  weight: string
+  /** The section's answers, oldest first. */
+  marks: boolean[]
+  /** Enough of its own answers to print a percentage (once the span has `ENOUGH_ANSWERS`). */
+  judged: boolean
+  /** The weakest section, tagged Start here: only once every section is judged. */
+  startHere: boolean
+}
+
+/**
+ * One row per syllabus section, in the syllabus's order: its answers in the
+ * span (a question counts in each section one of its concepts is listed
+ * under, as `sectionLeaks` counts it) and the exam's weight beside them. The
+ * weakest section is tagged once the span has `ENOUGH_ANSWERS` and every
+ * section has `SECTION_JUDGED` of its own, and only when it is weaker.
+ */
+export function sectionRows(
+  rows: readonly AnswerRow[],
+  questionsById: ReadonlyMap<string, Pick<Question, 'wiki_link'>>,
+  syllabus: Pick<WikiExamSyllabus, 'topics'>,
+): SectionRow[] {
+  const sectionsOf = new Map<string, number[]>()
+  syllabus.topics.forEach((t, i) => {
+    for (const c of t.concepts) {
+      const key = c.name.toLowerCase()
+      const list = sectionsOf.get(key) ?? []
+      if (!list.includes(i)) list.push(i)
+      sectionsOf.set(key, list)
+    }
+  })
+  const weights = syllabus.topics.map(t => parseSectionWeight(t.weight))
+  const totalWeight = weights.reduce((a, b) => a + b, 0)
+  const marks: AnswerRow[][] = syllabus.topics.map(() => [])
+  for (const row of rows) {
+    const q = questionsById.get(row.question_id)
+    if (!q) continue
+    const hit = new Set<number>()
+    for (const link of q.wiki_link) for (const i of sectionsOf.get(linkConceptKey(link)) ?? []) hit.add(i)
+    for (const i of hit) marks[i].push(row)
+  }
+  const out = syllabus.topics.map((t, i): SectionRow => {
+    const m = answerMarks(marks[i])
+    const correct = m.filter(Boolean).length
+    return {
+      name: t.name,
+      weight: t.weight?.trim() || (totalWeight > 0 ? `${Math.round((100 * weights[i]) / totalWeight)}%` : ''),
+      marks: m,
+      answered: m.length,
+      correct,
+      judged: m.length >= SECTION_JUDGED,
+      startHere: false,
+    }
+  })
+  const answered = rows.filter(r => questionsById.has(r.question_id)).length
+  if (out.length > 1 && answered >= ENOUGH_ANSWERS && out.every(s => s.judged)) {
+    const rate = (s: SectionRow) => s.correct / s.answered
+    const weakest = [...out].sort((a, b) => rate(a) - rate(b))[0]
+    if (out.some(s => rate(s) > rate(weakest))) weakest.startHere = true
+  }
+  return out
+}
+
+/** Pace counts as slow past this much over the exam's allowance. */
+export const SLOW_OVER = 1.05
+
+/** One word for the pace line. */
+export function paceVerdict(median: number, allowed: number): 'On pace' | 'Slow' {
+  return median > allowed * SLOW_OVER ? 'Slow' : 'On pace'
+}
+
+export interface PracticeCell {
+  /** The cell's last day (YYYY-MM-DD); a pooled cell covers the `days` before it too. */
+  day: string
+  days: number
+  answered: number
+  /** 0 for no answers, else 1–4 by the busiest cell. */
+  shade: 0 | 1 | 2 | 3 | 4
+}
+
+/** Most cells the Days practised calendar draws: a 90-day span pools three days a cell. */
+export const MAX_PRACTICE_CELLS = 30
+
+/** The span as a calendar of cells, oldest first, the newest ending today. */
+export function practiceCells(
+  trend: Pick<AccuracyTrend, 'span' | 'days'>,
+  today: string,
+  max = MAX_PRACTICE_CELLS,
+): PracticeCell[] {
+  const daily = dailyColumns(trend, today)
+  const size = Math.max(1, Math.ceil(daily.length / max))
+  const cells: Omit<PracticeCell, 'shade'>[] = []
+  for (let end = daily.length; end > 0; end -= size) {
+    const slice = daily.slice(Math.max(0, end - size), end)
+    cells.unshift({ day: slice[slice.length - 1].day, days: slice.length, answered: slice.reduce((s, d) => s + d.answered, 0) })
+  }
+  const most = Math.max(0, ...cells.map(c => c.answered))
+  return cells.map(c => ({
+    ...c,
+    shade: c.answered === 0 || most === 0 ? 0 : (Math.max(1, Math.ceil((4 * c.answered) / most)) as 1 | 2 | 3 | 4),
+  }))
 }

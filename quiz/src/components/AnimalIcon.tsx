@@ -1,6 +1,9 @@
 import { createElement, useId, type ReactNode } from 'react'
 import type { AnimalPalette } from '@/lib/cosmetics'
 import type { AnimalType } from '@/lib/avatar'
+import type { Worn } from '@/lib/accessories'
+import { AccessoryLayer } from '@/components/AccessoryArt'
+import { hatRoom } from '@/lib/accessoryAnchors'
 
 // The characters, drawn in one style: a whole head in a single dark outline,
 // flat fills from the skin's three colours, on a tint of its lightest one. Every
@@ -433,13 +436,32 @@ interface AnimalIconProps {
   size: number
   /** Draw the round tinted plate behind the head (default). Off, the head alone: the Gem Shop's silhouettes. */
   plate?: boolean
+  /** What the character wears. With a hat, the head is drawn smaller and lower, so the hat fits. */
+  worn?: Worn
+  /**
+   * Draw only what is worn, where it sits on this character's head (sized and
+   * placed as with the head): the Gem Shop lays it over a faint character to
+   * show an item's shape before it is owned.
+   */
+  wornOnly?: boolean
 }
 
 /** One character as a round icon, `size` px across. */
-export function AnimalIcon({ animal, palette, size, plate = true }: AnimalIconProps) {
+export function AnimalIcon({ animal, palette, size, plate = true, worn, wornOnly = false }: AnimalIconProps) {
   const clipId = `animal${useId().replace(/:/g, '')}`
   const small = size <= SMALL_SIZE
   const Drawing = ART[animal]
+  const w = LINE * (small ? SMALL_LINE_SCALE : 1)
+  const wearing = !!worn && !!(worn.hat || worn.glasses || worn.necklace)
+  // A hat needs room above the head: the head shrinks about the circle's foot,
+  // the line kept at the same weight.
+  const room = worn?.hat ? hatRoom(animal) : 1
+  const head = (
+    <>
+      {!wornOnly && <Drawing p={palette} w={w / room} detail={!small} />}
+      {worn && wearing && <AccessoryLayer animal={animal} worn={worn} w={w / room} detail={!small} />}
+    </>
+  )
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
@@ -448,8 +470,8 @@ export function AnimalIcon({ animal, palette, size, plate = true }: AnimalIconPr
         </clipPath>
       </defs>
       <g clipPath={`url(#${clipId})`}>
-        {plate && <circle cx="32" cy="32" r="32" fill={mixHex(palette.belly, '#ffffff', 0.4)} />}
-        <Drawing p={palette} w={LINE * (small ? SMALL_LINE_SCALE : 1)} detail={!small} />
+        {plate && !wornOnly && <circle cx="32" cy="32" r="32" fill={mixHex(palette.belly, '#ffffff', 0.4)} />}
+        {room === 1 ? head : <g transform={`translate(32 64) scale(${room}) translate(-32 -64)`}>{head}</g>}
       </g>
     </svg>
   )

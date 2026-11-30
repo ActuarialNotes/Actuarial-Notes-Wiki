@@ -15,6 +15,8 @@ interface Props {
   initialIndex: number
   /** The title of the page or popup the equation was tapped on ('' for none). */
   title?: string
+  /** Each equation's section heading, shown under the title ('' for none). */
+  headings?: string[]
   onClose: () => void
 }
 
@@ -35,17 +37,19 @@ function clampZoom(z: number) {
  * source, which is what lets this work anywhere KaTeX has rendered — the wiki,
  * a flashcard, a quiz question — without the caller knowing what it drew.
  */
-export function MathFocusOverlay({ equations, initialIndex, title = '', onClose }: Props) {
+export function MathFocusOverlay({ equations, initialIndex, title = '', headings = [], onClose }: Props) {
   const [index, setIndex] = useState(initialIndex)
   const [zoom, setZoomState] = useState(1)
   const zoomRef = useRef(1)
   const [fit, setFit] = useState(1)
   const stageRef = useRef<HTMLDivElement>(null)
   const holderRef = useRef<HTMLDivElement>(null)
+  const numberRef = useRef<HTMLSpanElement>(null)
 
   const count = equations.length
   const canPrev = index > 0
   const canNext = index < count - 1
+  const heading = headings[index] ?? ''
 
   /**
    * Every zoom goes through here, so it is heard as the loupe moving
@@ -94,7 +98,10 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', onClose 
       // size; .katex-display is a full-width block and would always "fit".
       const box = holder.querySelector<HTMLElement>('.katex') ?? holder
       const rect = box.getBoundingClientRect()
-      setFit(fitScale(rect.width, rect.height, stage.clientWidth - 32, stage.clientHeight - 32))
+      // The equation's number sits under it, so its height (and the gap) is
+      // room the equation can't have.
+      const numberHeight = numberRef.current ? numberRef.current.offsetHeight + 12 : 0
+      setFit(fitScale(rect.width, rect.height, stage.clientWidth - 32, stage.clientHeight - 32 - numberHeight))
     }
 
     measure()
@@ -145,27 +152,36 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', onClose 
       aria-label="Equation focus"
       onWheel={e => e.stopPropagation()}
     >
-      {/* Top bar — the page's title, so the reader still knows whose formula
-          this is, with the position after it; exit on the right. */}
-      <div className="flex items-center justify-between gap-3 h-16 shrink-0 pl-4 pr-3 sm:pl-6">
-        <div className="flex min-w-0 items-baseline gap-3">
+      {/* Top bar — the page's title in full, so the reader still knows whose
+          formula this is, and under it the section the formula is in; the
+          position and exit on the right. Clear of a phone's status bar. */}
+      <div className="flex items-start justify-between gap-3 shrink-0 pl-4 pr-3 pb-3 pt-[max(1rem,env(safe-area-inset-top))] sm:pl-6">
+        <div className="min-w-0">
           {title && (
-            <span className="min-w-0 truncate text-lg font-bold sm:text-xl" title={title}>{title}</span>
+            <h2 className="text-lg font-bold leading-snug break-words sm:text-xl">{title}</h2>
           )}
-          <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
-            {count > 1 ? `${index + 1} / ${count}` : title ? '' : 'Equation'}
-          </span>
+          {heading && (
+            <p className="mt-0.5 text-base leading-snug text-muted-foreground break-words">{heading}</p>
+          )}
+          {!title && !heading && count <= 1 && (
+            <span className="text-sm text-muted-foreground">Equation</span>
+          )}
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          data-sound="none"
-          className="shrink-0 text-muted-foreground hover:text-foreground p-1"
-          title="Close (Esc)"
-          aria-label="Close equation focus"
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <div className="flex shrink-0 items-center gap-3 pt-0.5">
+          {count > 1 && (
+            <span className="text-sm text-muted-foreground tabular-nums">{`${index + 1} / ${count}`}</span>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            data-sound="none"
+            className="text-muted-foreground hover:text-foreground p-1"
+            title="Close (Esc)"
+            aria-label="Close equation focus"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       {/* Stage — a tap on the empty space around the equation closes, matching
@@ -178,11 +194,21 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', onClose 
       >
         {/* `m-auto` centres the equation rather than `justify-center` on the
             stage: auto margins collapse when the copy outgrows the stage, so an
-            oversized equation stays scrollable from its left edge. */}
-        <div
-          ref={holderRef}
-          className="m-auto text-foreground [&_.katex-display]:!my-0 [&_.katex-display]:!overflow-visible [&_.katex-display]:!pb-0 [&_.katex-display>.katex]:!w-auto [&_.katex-display>.katex]:!min-w-0"
-        />
+            oversized equation stays scrollable from its left edge. Its number
+            sits under it, where a phone has room for it. */}
+        <div className="m-auto flex flex-col items-center gap-3">
+          <div
+            ref={holderRef}
+            className="shrink-0 text-foreground [&_.katex-display]:!my-0 [&_.katex-display]:!overflow-visible [&_.katex-display]:!pb-0 [&_.katex-display>.katex]:!w-auto [&_.katex-display>.katex]:!min-w-0"
+          />
+          <span
+            ref={numberRef}
+            className="shrink-0 text-base text-muted-foreground tabular-nums"
+            aria-label={`Equation ${index + 1}`}
+          >
+            ({index + 1})
+          </span>
+        </div>
       </div>
 
       {/* Zoom — the same slider the image gallery uses (`.zoom-slider`), which

@@ -6,6 +6,8 @@ import {
   fitScale,
   nearestIndexByY,
   stepIndex,
+  sectionHeading,
+  type HeadingNode,
 } from './mathFocus'
 
 describe('fitScale', () => {
@@ -69,5 +71,48 @@ describe('stepIndex', () => {
 
   it('survives an empty set', () => {
     expect(stepIndex(0, 1, 0)).toBe(0)
+  })
+})
+
+describe('sectionHeading', () => {
+  // A minimal tree: each node knows its tag, text and children.
+  interface Fake extends HeadingNode { tag: string; children: Fake[] }
+  function el(tag: string, text = '', children: Fake[] = []): Fake {
+    const node: Fake = {
+      tag, children, textContent: text, parentElement: null, previousElementSibling: null,
+      matches: sel => sel.split(',').map(s => s.trim()).includes(tag),
+      querySelectorAll: sel => {
+        const out: Fake[] = []
+        const walk = (n: Fake) => n.children.forEach(c => { if (c.matches(sel)) out.push(c); walk(c) })
+        walk(node)
+        return out
+      },
+    }
+    children.forEach((c, i) => { c.parentElement = node; c.previousElementSibling = children[i - 1] ?? null })
+    return node
+  }
+
+  it('finds the nearest heading before the equation, through its ancestors', () => {
+    const first = el('div')
+    const gbm = el('div')
+    el('article', '', [
+      first,
+      el('h2', ' Geometric  Brownian motion '),
+      el('p'),
+      el('blockquote', '', [gbm]),
+    ])
+    expect(sectionHeading(gbm)).toBe('Geometric Brownian motion')
+    expect(sectionHeading(first)).toBe('')
+  })
+
+  it('reads the last heading inside an earlier sibling, and stops at the scope', () => {
+    const eq = el('div')
+    const scope = el('section', '', [el('div', '', [el('h2', 'A'), el('h3', 'B')]), eq])
+    el('main', '', [el('h2', 'Outside'), scope])
+    expect(sectionHeading(eq, scope)).toBe('B')
+    const lone = el('div')
+    const scope2 = el('section', '', [lone])
+    el('main', '', [el('h2', 'Outside'), scope2])
+    expect(sectionHeading(lone, scope2)).toBe('')
   })
 })

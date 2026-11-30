@@ -212,17 +212,19 @@ This is the part with new logic. Put it in `lib/todaySession.ts`, pure and teste
 - **Carry-over:** what doesn't fit stays outstanding and is offered again tomorrow.
 
 **Starting the session** (built 2026-11-30): Start plays a short intro before the first
-question (`components/today/SessionIntro.tsx`, lazy; about 4 seconds; a tap anywhere skips it, as do
-**Tap to skip** at the top and Esc; with reduced motion, its last frame for a moment). One screen,
-*Picking your questions*, grown out of Today's card: today's concepts as chips at the top (Learn
-dashed, Review with its level square, a concept the New-concept rule holds back greyed as *Not
-today*), "N of M covered · from K questions" under them, then three beats. The misses drop into the
-list first, outlined. Then the draw, one question at a time (about 3 seconds in all): its row says
-"+N new", the chips it covers first fill in the plan's tint and pulse, and a chip it tests that was
-already covered is only outlined, which is what shows why that question was taken. Last, the
-top-up as one row ("+5 more on the same concepts"), "N questions in M minutes", the Fix / Learn /
-Review bar, and the quiz. (It replaced a two-screen version, 2026-11-30, with a ring of concepts, a
-log and a random draw for comparison: too much to read in the time.) The quiz is drawn on Today (`planSessionQuiz` in
+question (`components/today/SessionIntro.tsx`, lazy; about 12 to 20 seconds at its calm pace, each
+beat capped so a big pool or a long session plays no longer; **Skip** at the top ends it, as do a
+tap anywhere and Esc; with reduced motion, its last frame for a moment). One screen, *Picking your
+questions*, grown out of Today's card and filling from the top down. Today's concepts appear first,
+as chips (Learn dashed, Review with its level square, a concept the New-concept rule holds back
+greyed as *Not today*). Every question on them then riffles in above, one row after another like
+cards off a deck, pushing the concepts down. Then the session is built from that list: the misses
+first, then each question in turn, the list scrolling to it and marking it, every concept it tests
+lighting up (those it covers first stay filled in the plan's tint), and the question joining *Your
+session* at the top, pushing the list and the concepts down until the screen scrolls. A covering
+question's row says "+N new", a top-up's "tests N". Last, "N questions in M minutes", the Fix /
+Learn / Review bar, and the quiz. (It replaced a two-screen version, 2026-11-30, with a ring of
+concepts, a log and a random draw for comparison: too much to read in the time.) The quiz is drawn on Today (`planSessionQuiz` in
 `lib/sessionIntro.ts`, over `selectQuestionsForCoverage`'s `onPick` trace) and handed to the
 builder as ids (`SessionMistakes.quiz`), so what the intro shows is what is asked. It adds one
 rule to the draw: **no question brings in a New concept that isn't one of today's Learn

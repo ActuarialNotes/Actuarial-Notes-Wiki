@@ -2689,12 +2689,19 @@ summary .katex-display,
   }
 }
 
-/* Today's session intro (components/today/SessionIntro.tsx): a question's row
-   drops into the list, and a concept it covers first pulses as it fills. */
-@keyframes session-intro-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-.session-intro-row { animation: session-intro-in 300ms cubic-bezier(.2,.7,.2,1) backwards; }
-@keyframes session-intro-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
-.session-intro-pulse { animation: session-intro-pulse 450ms ease-out; }
+/* Today's session intro (components/today/SessionIntro.tsx): a section or a
+   session row unfolds and pushes what is below it down, a question riffles into
+   the list like a card off a deck, and a concept a question tests pulses. The
+   fills are `backwards` so a row's own opacity (held back, taken) holds once it
+   has arrived. */
+@keyframes session-intro-fold { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
+.session-intro-fold { display: grid; grid-template-rows: 1fr; animation: session-intro-fold 320ms cubic-bezier(.2,.7,.2,1) backwards; }
+.session-intro-fold > * { overflow: hidden; min-height: 0; }
+@keyframes session-intro-riffle { from { transform: rotateX(-80deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.session-intro-riffle { transform-origin: 50% 0; animation: session-intro-riffle 160ms cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes session-intro-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.session-intro-pulse { animation: session-intro-pulse 400ms ease-out; }
+.session-intro-overflow { mask-image: linear-gradient(transparent, #000 24px); }
 @media (prefers-reduced-motion: reduce) {
-  .session-intro-row, .session-intro-pulse { animation: none; }
+  .session-intro-fold, .session-intro-riffle, .session-intro-pulse { animation: none; }
 }

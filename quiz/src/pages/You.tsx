@@ -9,8 +9,9 @@
 
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, Flame, Gem } from 'lucide-react'
+import { ChevronDown, Flame, Gem, Pencil } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
+import { useSettings } from '@/hooks/useSettings'
 import { useXp } from '@/hooks/useXp'
 import { useStreak } from '@/hooks/useStreak'
 import { useGems } from '@/hooks/useGems'
@@ -38,6 +39,7 @@ import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 import { GoalSheet, HelpSheet, QuestSheet } from '@/components/you/YouSheets'
+import { TextFieldSheet } from '@/components/you/SettingsSheets'
 import { Meter, Row, YouScreen } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 
@@ -75,8 +77,9 @@ export default function You() {
   const showCommunity = useCommunityAccess()
   const questContext = useQuestContext(isPro, !authLoading && !subLoading)
   const quests = useQuests(QUESTS_ENABLED ? questContext : undefined)
+  const { updateProfile } = useSettings()
 
-  const [sheet, setSheet] = useState<'goal' | 'help' | 'character' | null>(null)
+  const [sheet, setSheet] = useState<'goal' | 'help' | 'character' | 'name' | null>(null)
   const [questId, setQuestId] = useState<string | null>(null)
   const [collecting, setCollecting] = useState(false)
 
@@ -121,6 +124,16 @@ export default function You() {
             {user ? (
               <span className="flex min-w-0 items-center gap-2.5">
                 <span className="truncate text-2xl font-bold" data-testid="you-name">{name}</span>
+                <button
+                  type="button"
+                  onClick={() => setSheet('name')}
+                  aria-label="Edit name"
+                  aria-haspopup="dialog"
+                  data-testid="you-edit-name"
+                  className="-m-1.5 shrink-0 rounded-full p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Pencil className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                </button>
                 {isPro && (
                   <span className="shrink-0 rounded-[10px] bg-foreground px-[9px] py-0.5 text-[13px] font-bold text-ground">Pro</span>
                 )}
@@ -251,6 +264,17 @@ export default function You() {
 
       {sheet === 'goal' && <GoalSheet onClose={() => setSheet(null)} />}
       {sheet === 'help' && <HelpSheet onClose={() => setSheet(null)} />}
+      {sheet === 'name' && user && (
+        <TextFieldSheet
+          title="Name"
+          label="Your name"
+          initial={(user.user_metadata?.display_name as string | undefined) ?? ''}
+          autoComplete="nickname"
+          note="A league you’ve joined shows the name you had when you joined it."
+          onSave={value => updateProfile({ displayName: value })}
+          onClose={() => setSheet(null)}
+        />
+      )}
       {sheet === 'character' && user && (
         <CharacterSkinSelector currentAvatarUrl={avatarUrl} onClose={() => setSheet(null)} />
       )}

@@ -1653,6 +1653,14 @@ Other important `lib/` modules:
   under that day's date in place of "Today" (`planDayView`: a paid plan's concepts for a day
   ahead; `dayNote` / `dayPractice`: one sentence for any other day), and the plan's tick on the
   syllabus bar (`planTickPct`). Pure and tested; the flows are `e2e/dashboard-session.spec.ts`.
+  **Ticks land**: back on Today after a quiz, a tick new since Today was last on screen plays once —
+  the concept's mark pops in and its line is struck through, one after another (its step unfolds),
+  then the card's check and today's circle in the week, each with the pencil `tick` cue
+  (`lib/doneReveal.ts`, `hooks/useDoneReveal.ts`, `.done-reveal` in `index.css`; what was seen is kept
+  per account, exam and day). It shows on the first frame because `useConceptMastery` opens on the
+  browser's copy of mastery, which a quiz writes before the database, and keeps a local record newer
+  than the database's (`preferNewer` in `lib/localMasteryStore.ts`); the week counts a quiz finished
+  on this device today the same way. `e2e/today-ticks.spec.ts`.
   Which exam Today shows is the exam in focus (`hooks/useExamInFocus.ts`, `examFocus.ts` below). **Syllabus and Analytics open as overlays on
   Today**, never as screens: `SyllabusOverlay` (`components/today/SyllabusPanel.tsx`: each learning
   objective's concepts as level squares, with the way to the exam's study guide) and

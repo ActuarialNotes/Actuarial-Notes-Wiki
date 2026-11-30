@@ -68,3 +68,22 @@ export function clearLocalMastery(examId?: string): void {
   }
   save(store)
 }
+
+const keyOf = (r: ConceptMasteryRecord) => `${r.exam_id}::${r.concept_slug}`
+
+/**
+ * The database's records, with this browser's in place of any it holds a
+ * newer copy of (by `last_attempted_at`) and added where the
+ * database has none.
+ */
+export function preferNewer(db: ConceptMasteryRecord[], local: ConceptMasteryRecord[]): ConceptMasteryRecord[] {
+  const stamp = (r: ConceptMasteryRecord) => r.last_attempted_at ?? ''
+  const localByKey = new Map(local.map(r => [keyOf(r), r]))
+  const out = db.map(r => {
+    const l = localByKey.get(keyOf(r))
+    return l && stamp(l) > stamp(r) ? l : r
+  })
+  const dbKeys = new Set(db.map(keyOf))
+  for (const r of local) if (!dbKeys.has(keyOf(r))) out.push(r)
+  return out
+}

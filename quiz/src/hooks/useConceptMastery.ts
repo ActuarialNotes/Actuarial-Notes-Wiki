@@ -3,7 +3,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import { sanitizeMasteryState, decayIfStale } from '@/lib/mastery'
-import { readLocalMastery, syncLocalMastery } from '@/lib/localMasteryStore'
+import { preferNewer, readLocalMastery, syncLocalMastery } from '@/lib/localMasteryStore'
 
 export interface UseConceptMasteryResult {
   records: ConceptMasteryRecord[]
@@ -22,7 +22,10 @@ export function useConceptMastery(): UseConceptMasteryResult {
   // "cannot add postgres_changes callbacks after subscribe()" when multiple
   // components hold concurrent subscriptions.
   const channelId = useRef(`concept-mastery-${Math.random().toString(36).slice(2)}`)
-  const [records, setRecords] = useState<ConceptMasteryRecord[]>([])
+  // Open on what this browser already holds (a quiz writes it before the
+  // database), so a page arriving from a quiz shows its result on the first
+  // frame rather than after the fetch. `loading` stays true until the fetch.
+  const [records, setRecords] = useState<ConceptMasteryRecord[]>(() => (userId ? readLocalMastery(userId) : []))
   const [loading, setLoading] = useState(true)
   const [version, setVersion] = useState(0)
 
@@ -58,10 +61,10 @@ export function useConceptMastery(): UseConceptMasteryResult {
       // Supplement DB records with any localStorage entries not yet in the
       // DB (handles the case where mergeLocalMastery ran but the upsert
       // subsequently failed, leaving valid state only in localStorage).
+      // A local record newer than the database's also wins: the read can
+      // land before a write from this device has.
       const localRecords = readLocalMastery(uid)
-      const dbKeys = new Set(dbRecords.map((r: ConceptMasteryRecord) => `${r.exam_id}::${r.concept_slug}`))
-      const localOnly = localRecords.filter(r => !dbKeys.has(`${r.exam_id}::${r.concept_slug}`))
-      let allRecords = [...dbRecords, ...localOnly]
+      let allRecords = preferNewer(dbRecords, localRecords)
 
       // For any record still showing 'new', check daily_completions to see if a
       // level-up was recorded there (can happen when the concept_mastery upsert

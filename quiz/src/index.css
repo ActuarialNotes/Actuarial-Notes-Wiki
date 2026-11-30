@@ -2710,3 +2710,33 @@ summary .katex-display,
 @media (prefers-reduced-motion: reduce) {
   .session-intro-fold, .session-intro-riffle, .session-intro-deal, .session-intro-pulse { animation: none; }
 }
+
+/* ── Today's ticks, landing ─────────────────────────────────────────────
+   A tick earned since Today was last on screen (lib/doneReveal.ts) is drawn
+   landing: the mark pops in and a concept's line is struck through from left
+   to right, one after another (`--reveal-delay`). A tick already seen is
+   drawn still. */
+@keyframes done-pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes done-strike {
+  from { background-size: 0% 1.5px; }
+  to { background-size: 100% 1.5px; }
+}
+.done-reveal .done-mark {
+  animation: done-pop 340ms var(--paper-ease, ease-out) var(--reveal-delay, 0ms) both;
+}
+.done-reveal .done-strike.line-through {
+  text-decoration-line: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 55%;
+  animation: done-strike 280ms var(--paper-ease, ease-out) var(--reveal-delay, 0ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .done-reveal .done-mark,
+  .done-reveal .done-strike.line-through { animation: none; }
+  .done-reveal .done-strike.line-through { background-size: 100% 1.5px; }
+}

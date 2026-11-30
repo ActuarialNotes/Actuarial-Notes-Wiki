@@ -11,7 +11,7 @@
 // (`lib/readingRoutes.ts`). Reading is no part of the session's count or its
 // Done state; a row opens the reading's page and carries a tick of its own.
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen, ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
@@ -64,6 +64,8 @@ export interface SessionCardProps {
    * it would pace (R15). Absent with Pro and on another day's plan.
    */
   pace?: { to: string; dateLabel: string | null }
+  /** The daily podcast's button, the secondary action under Start. Not on another day's plan. */
+  listen?: ReactNode
   className?: string
 }
 
@@ -77,7 +79,7 @@ export interface SessionReading {
 
 export function SessionCard({
   view, onLength, onStart, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, className,
+  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
@@ -180,6 +182,10 @@ export function SessionCard({
           <Play className="h-[18px] w-[18px] fill-current" aria-hidden="true" />
           Start
         </Button>
+      )}
+
+      {listen && !otherDay && (
+        <div className={cn('-mt-1.5 transition-opacity lg:-mt-2', dim && 'opacity-30')}>{listen}</div>
       )}
     </section>
   )

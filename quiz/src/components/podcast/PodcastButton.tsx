@@ -5,7 +5,7 @@ import { usePodcast } from '@/stores/podcastStore'
 import { episodeMinutesLabel } from '@/lib/podcast'
 import { PODCAST_ENABLED } from '@/lib/featureFlags'
 import type { StudyPlan } from '@/lib/studyPlan'
-import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 /**
@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
  * "Listen to today's plan · 11 min". It renders nothing until there is an
  * episode to play — none of today's concepts recorded yet is no button, not a
  * disabled one. It is only ever drawn for a Pro reader, as the plan is Pro:
- * an outlined row under the Today card, in the card's own type.
+ * the Today card's secondary button, outlined, under Start.
  */
 export function PodcastButton({ plan, examKey, examLabel, className }: { plan: StudyPlan | null; examKey: string; examLabel: string; className?: string }) {
   const episode = usePodcastEpisode(plan, examKey, examLabel, PODCAST_ENABLED)
@@ -32,26 +32,23 @@ export function PodcastButton({ plan, examKey, examLabel, className }: { plan: S
   const isThis = loaded?.examKey === examKey && loaded.date === episode.date
   const nowPlaying = isThis && playing
 
+  const minutes = episodeMinutesLabel(episode.seconds)
+  const concepts = episode.concepts === 1 ? '1 concept' : `${episode.concepts} concepts`
+
   return (
-    <button
-      type="button"
+    <Button
+      variant="edge"
+      size="lg"
       onClick={() => (nowPlaying ? toggle() : play(episode, 'dashboard'))}
       data-testid="podcast-play"
-      className={cn(
-        OUTLINE_TILE, OUTLINE_TILE_PRESSABLE,
-        'flex min-h-[64px] w-full items-center gap-3.5 px-5 py-3 text-left lg:rounded-[22px] lg:px-7',
-        className,
-      )}
+      title={concepts}
+      className={cn('h-[52px] w-full gap-2 text-base', className)}
     >
       {nowPlaying
-        ? <Pause className="h-[22px] w-[22px] shrink-0 fill-current" aria-hidden />
-        : <Headphones className="h-[22px] w-[22px] shrink-0" aria-hidden />}
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[17px] font-medium">{nowPlaying ? 'Playing today\'s plan' : 'Listen to today\'s plan'}</span>
-        <span className="text-sm tabular-nums">
-          {episode.concepts === 1 ? '1 concept' : `${episode.concepts} concepts`} · {episodeMinutesLabel(episode.seconds)}
-        </span>
-      </span>
-    </button>
+        ? <Pause className="h-[18px] w-[18px] fill-current" aria-hidden />
+        : <Headphones className="h-[18px] w-[18px]" aria-hidden />}
+      {nowPlaying ? 'Playing today\'s plan' : 'Listen to today\'s plan'}
+      <span className="font-normal tabular-nums">· {minutes}</span>
+    </Button>
   )
 }

@@ -333,8 +333,8 @@ before touching that area**:
   "today's concepts" from the (usually day-old) `study_plan_cache`, the hourly pg_cron →
   edge-function send loop, and the one-time Resend/vault setup checklist.
 - `docs/daily-podcast.md` — the **daily podcast** (Pro): Today's Study Plan read aloud, from the
-  plan card's *Listen to today's plan* (`components/podcast/PodcastButton.tsx`, lazy, an outlined row under
-  the Today card) and the daily email's Listen button (`/dashboard?episode=<exam key>`). Every
+  plan card's *Listen to today's plan* (`components/podcast/PodcastButton.tsx`, lazy, the card's outlined
+  secondary button under Start) and the daily email's Listen button (`/dashboard?episode=<exam key>`). Every
   word is the concept page's, through the Listen pipeline, with fixed links between — **no model
   writes anything** (`lib/podcastScripts.ts`: definition, two formulas, a few bullets, *The
   idea*, the first exam trap). A clip is shared by every reader and named by its script's hash

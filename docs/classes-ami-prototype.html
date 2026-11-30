@@ -1,0 +1,170 @@
+<title>Ami, the class</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday study, calm: the app's own black and white
+   IDEA a class screen from the app, with Ami as the stage
+   PICTURE Ami, a ribbon of ink loops that moves with every word
+   COLOUR ground white/black, ink black/white, one hairline grey; green and red only at the check
+   TYPE system UI, as the app
+   LAYOUT laptop: Ami left third, board right; phone: row, Ami, board, foot */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--line:light-dark(#c7c7c7,#424242);--soft:light-dark(#f2f2f2,#141414);--ok:light-dark(#137a3e,#3ddc84);--no:light-dark(#c62a21,#ff5247)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;overflow-x:clip}
+.band{max-width:1100px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px}
+p.lead{margin:0 0 20px;max-width:62ch}
+.screen{border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.top b{white-space:nowrap}
+.icon{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;display:grid;place-items:center;font-size:18px;cursor:pointer;flex:none}
+.bar{flex:1;display:flex;gap:3px}
+.seg{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:var(--ink)}
+.seg.ok i{background:var(--ok);width:100%!important}.seg.no i{background:var(--no);width:100%!important}
+.left{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);min-height:420px}
+.stage{position:relative;border-right:1px solid var(--line);min-height:320px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.who{position:absolute;left:16px;top:12px;font-size:14px}
+.state{position:absolute;left:16px;bottom:12px;font-size:14px}
+.board{padding:24px;display:flex;flex-direction:column;gap:14px}
+.concept{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.line{font-size:19px;line-height:1.55;min-height:3.1em}
+.line span{border-radius:4px;padding:0 1px;transition:background .12s}
+.line span.on{background:var(--ink);color:var(--bg)}
+.line span.said{opacity:1}.line span.ahead{opacity:.42}
+.formula{border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;font:italic 22px/1.3 "Times New Roman",serif;opacity:0;transform:translateY(6px);transition:opacity .32s,transform .32s}
+.formula.show{opacity:1;transform:none}
+.q{display:none;flex-direction:column;gap:10px}
+.q.show{display:flex}
+.opt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.opt.pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.note{font-size:14px}
+.foot{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{height:46px;padding:0 22px;border-radius:23px;border:1px solid var(--line);background:none;color:inherit;font:600 16px system-ui,sans-serif;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:140px}
+.btn[hidden]{display:none}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:4px}
+.st{border:1px solid var(--line);border-radius:18px;padding:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.st b{display:block}.st small{font-size:14px;display:block;margin-top:2px}
+.st[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.small{font-size:14px;margin-top:14px}
+@media(max-width:720px){.main{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--line);min-height:280px}.board{padding:18px}.concept{font-size:24px}.line{font-size:17px}.foot{flex-wrap:nowrap;gap:8px}.btn{padding:0 14px}.btn.solid{min-width:0;flex:1}}
+</style>
+
+<div class="band">
+  <h1>Ami</h1>
+  <p class="lead">Ami teaches a class out loud, one learning objective at a time. She is drawn as a ribbon of ink that moves with her voice, and her centre beats on every word, at the time the recording says it starts. Press Play to watch a short class on Pure Premium, then answer the check.</p>
+
+  <div class="screen" id="screen">
+    <div class="top">
+      <button class="icon" aria-label="Leave the class" id="restart">×</button>
+      <div class="bar" id="bar" aria-label="Class progress"></div>
+      <span class="left" id="left">4 min left</span>
+    </div>
+    <div class="main">
+      <div class="stage"><canvas id="ami" aria-label="Ami"></canvas><span class="who">With Ami</span><span class="state" id="stateName">Resting</span></div>
+      <div class="board">
+        <div class="concept" id="concept">Pure Premium</div>
+        <div class="line" id="line" aria-live="polite"></div>
+        <div class="formula" id="formula">Pure Premium = Frequency × Severity</div>
+        <div class="q" id="q">
+          <div>A book has 12,000 earned house-years and 960 ultimate claims, at a severity of $5,500. What is its pure premium per house-year?</div>
+          <button class="opt" data-a="0">$400</button>
+          <button class="opt" data-a="1">$440</button>
+          <button class="opt" data-a="0">$458</button>
+          <button class="opt" data-a="0">$5,500</button>
+          <div class="note" id="qnote" hidden>A wrong answer gets no sound and no change in Ami. Listen again plays the part that answers it.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn" id="back">−15 s</button>
+      <button class="btn solid" id="play">Play</button>
+      <button class="btn" id="again" hidden>Listen again</button>
+      <button class="btn" id="fwd">+15 s</button>
+    </div>
+  </div>
+  <p class="small">The check is a sample written for this prototype from the page's worked example; a real class takes one from the exam's bank. The voice here is silent: in the app it is the recorded Kokoro voice, and the board marks each word from its timings.</p>
+</div>
+
+<div class="band">
+  <h2>Her states</h2>
+  <div class="states" id="states"></div>
+</div>
+
+<script>
+{
+const LINES=[
+ {c:'Pure Premium',t:'Pure Premium.'},
+ {c:'Pure Premium',t:'A Pure Premium, also called a loss cost or burning cost, is the average loss per unit of exposure.'},
+ {c:'Pure Premium',t:'It is the portion of the rate that pays claims, before any provision for expenses or profit.'},
+ {c:'Pure Premium',t:'Pure premium equals frequency times severity.',f:1},
+ {c:'Worked example',t:"Here's one worked through."},
+ {c:'Worked example',t:'The frequency is 960 over 12,000, which is 0.080 claims per house-year.'},
+ {c:'Worked example',t:'Their product is 0.080 times 5,500, which is 440 dollars per house-year.',f:1},
+ {c:'Your turn',t:'Your turn. Take your time.',ask:1}
+];
+const STATES=[['rest','Resting','Open, not started, or paused'],['speak','Speaking','Moves with the voice'],['write','Writing','A formula is read: she turns crystalline'],['ask','Asking','Her turn is over; the opening turns'],['ok','Got it','One ring leaves her edge'],['miss','Missed','Nothing changes, by design'],['done','Done','Gathers into one circle']];
+// timeline: each word gets a start time by its length, like the recorder's timings
+let T=0;const words=[];
+LINES.forEach((L,i)=>{L.start=T;L.w=L.t.split(' ').map(w=>{const d=.16+w.replace(/\W/g,'').length*.055;const o={s:T,d,len:w.length,line:i,f:L.f};T+=d;words.push(o);return o});T+=.55;L.end=T});
+const TOTAL=T;let clock=0,playing=false,mode='rest',forced=null,last=performance.now(),lineShown=-1,asked=false;
+const $=id=>document.getElementById(id),cv=$('ami'),ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const segs=[0,4,7].map(()=>{const s=document.createElement('div');s.className='seg';s.innerHTML='<i></i>';$('bar').appendChild(s);return s});
+$('states').innerHTML=STATES.map(s=>`<button class="st" data-s="${s[0]}" aria-pressed="false"><b>${s[1]}</b><small>${s[2]}</small></button>`).join('');
+let W=0,H=0,dpr=1;const ro=new ResizeObserver(()=>{dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr});ro.observe(cv);
+// seeded profile per word: which bands it lights (a vowel low, a sibilant high)
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;const R=rnd(7);words.forEach(w=>{w.b=Array.from({length:6},(_,k)=>.25+R()*(k<2?1:.6))});
+const bands=new Array(6).fill(0),hist=[];let core=0,rings=[],wsI=0,blend={speak:0,write:0,ask:0,done:0};
+function env(t){let e=0;const b=new Array(6).fill(0);for(const w of words){const x=t-w.s;if(x<-.03||x>.5)continue;const a=x<0?(x+.03)/.03:Math.exp(-x/.22);const g=a*(.6+Math.min(w.len,9)/15);e=Math.max(e,g);w.b.forEach((v,k)=>b[k]=Math.max(b[k],g*v))}return{e,b}}
+function lineAt(t){for(let i=LINES.length-1;i>=0;i--)if(t>=LINES[i].start)return i;return 0}
+function showLine(i){const L=LINES[i];$('concept').textContent=L.c;$('line').innerHTML=L.t.split(' ').map(w=>`<span class="ahead">${w.replace(/</g,'&lt;')}</span>`).join(' ');$('formula').classList.toggle('show',!!L.f);$('formula').textContent=i>=5?'0.080 × 5,500 = 440':'Pure Premium = Frequency × Severity'}
+let lastM='',lastF='';function setMode(m){if(m===lastM&&forced===lastF){mode=m;return}lastM=m;lastF=forced;mode=m;$('stateName').textContent=STATES.find(s=>s[0]===m)[1];document.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===(forced||'')))}
+function ring(){rings.push({t:performance.now()})}
+function ask(){playing=false;asked=true;$('play').textContent='Check';$('q').classList.add('show');$('line').innerHTML='';$('formula').classList.remove('show');setMode('ask')}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){clock+=dt;const ask0=LINES[7].end-.4;if(clock>=ask0&&!asked){clock=ask0;ask()}}
+ const li=lineAt(clock);if(li!==lineShown&&!asked){lineShown=li;showLine(li)}
+ if(!asked){const spans=$('line').children;LINES[li].w.forEach((w,k)=>{const s=spans[k];if(!s)return;const on=playing&&clock>=w.s&&clock<w.s+w.d;s.className=on?'on':clock>=w.s?'said':'ahead'})}
+ while(wsI<words.length&&words[wsI].s<=clock){if(playing)core=1;wsI++}
+ const sig=playing&&!forced?env(clock):forced==='speak'||forced==='write'?env((now/1000)%TOTAL):{e:0,b:new Array(6).fill(0)};
+ if((forced==='speak'||forced==='write')&&Math.random()<dt*2.6)core=1;
+ sig.b.forEach((v,k)=>bands[k]+=(v-bands[k])*(v>bands[k]?.45:.12));
+ if(!forced&&!asked&&mode!=='done'){const L=LINES[li];setMode(playing?(L.f&&clock>=L.start?'write':'speak'):'rest')}
+ const m=forced||mode,tgt={speak:m==='speak'||m==='miss'?1:0,write:m==='write'?1:0,ask:m==='ask'||m==='ok'?1:0,done:m==='done'?1:0};
+ for(const k in blend)blend[k]+=(tgt[k]-blend[k])*(1-Math.exp(-dt/.09));
+ hist.unshift(bands.slice());if(hist.length>60)hist.pop();core*=Math.exp(-dt/.16);draw(now/1000);requestAnimationFrame(tick)}
+function radius(th,b,t,j){const breathe=.012*Math.sin(t*1.57+j*.4);let s=0;for(let k=0;k<6;k++)s+=b[k]*.075*Math.sin((k+2)*th+t*(.35+k*.13)+k*1.7+j*.18);
+ let c=0;const amp=(b[0]+b[1]+b[2])/3;c=(.05+amp*.09)*Math.pow(Math.abs(Math.cos(3*th+t*.2)),.5)+(amp*.05)*Math.cos(6*th);
+ const w=blend.write,a=blend.ask,d=blend.done;const live=(1-w)*s+w*c;return(1+breathe+live*(1-a)*(1-d))*(1-.16*a)}
+function draw(t){if(!W)return;const ink=getComputedStyle(cv).color;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const cx=W/2,cy=H/2+6,R0=Math.min(W,H)*.3,N=120,layers=reduce?1:Math.round(7-6*blend.done);ctx.strokeStyle=ink;ctx.fillStyle=ink;
+ const gapC=t*.6,gapH=.42*blend.ask;
+ for(let j=layers-1;j>=0;j--){const b=hist[Math.min(j*3,hist.length-1)]||bands;const sc=1-j*.055;ctx.globalAlpha=j?Math.max(.12,.75-j*.1):1;
+  ctx.lineWidth=reduce?1.25+3*((b[0]+b[1])/2):j?1:1.5;ctx.beginPath();let pen=false;
+  for(let i=0;i<=N;i++){const th=i/N*Math.PI*2;let dg=Math.abs(((th-gapC)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI);
+   if(dg<gapH&&j<3){pen=false;continue}const r=R0*sc*radius(th,b,reduce?0:t,j);const x=cx+r*Math.cos(th),y=cy+r*Math.sin(th);pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true}
+  ctx.stroke()}
+ ctx.globalAlpha=1;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R0*.07*(1+core*.9),0,Math.PI*2);ctx.stroke();
+ ctx.globalAlpha=.35+core*.65;ctx.beginPath();ctx.arc(cx,cy,R0*.025*(1+core),0,Math.PI*2);ctx.fill();
+ const now=performance.now();rings=rings.filter(r=>now-r.t<700);for(const r of rings){const p=(now-r.t)/700,e=1-Math.pow(1-p,3);ctx.globalAlpha=(1-p)*.8;ctx.lineWidth=1.25;ctx.beginPath();ctx.arc(cx,cy,R0*(.86+e*.55),0,Math.PI*2);ctx.stroke()}
+ ctx.globalAlpha=1;const left=Math.max(0,(TOTAL-clock)/TOTAL*4);$('left').textContent=(left<1?'Under a minute':Math.ceil(left)+' min')+' left';
+ const fr=[[0,4],[4,7],[7,8]];fr.forEach(([a,b],k)=>{const s=LINES[a].start,e=LINES[b-1].end;segs[k].firstChild.style.width=Math.max(0,Math.min(1,(clock-s)/(e-s)))*100+'%'})}
+let pick=null;
+document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(o.disabled)return;document.querySelectorAll('.opt').forEach(x=>x.classList.remove('pick'));o.classList.add('pick');pick=o});
+$('play').onclick=()=>{forced=null;if(asked){if(!pick)return;const right=pick.dataset.a==='1';document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.a==='1')x.classList.add('right')});if(right){segs[2].classList.add('ok');setMode('ok');ring();setTimeout(()=>{setMode('done');ring()},900);$('play').textContent='Practice these 3'}else{pick.classList.add('wrong');segs[2].classList.add('no');$('qnote').hidden=false;$('again').hidden=false;setMode('speak');$('play').textContent='Continue'}asked='answered';return}
+ if(asked==='answered'){reset();return}playing=!playing;$('play').textContent=playing?'Pause':'Play'};
+$('again').onclick=()=>{reset();clock=LINES[5].start;wsI=words.findIndex(w=>w.s>=clock);playing=true;$('play').textContent='Pause'};
+$('back').onclick=()=>{clock=Math.max(0,clock-15*TOTAL/240);wsI=words.findIndex(w=>w.s>=clock);if(wsI<0)wsI=0};
+$('fwd').onclick=()=>{if(!asked){clock=Math.min(LINES[7].start,clock+15*TOTAL/240);wsI=words.findIndex(w=>w.s>=clock);if(wsI<0)wsI=words.length}};
+$('restart').onclick=()=>reset(true);
+function reset(){asked=false;playing=false;pick=null;lineShown=-1;clock=0;wsI=0;mode='rest';$('q').classList.remove('show');$('qnote').hidden=true;$('again').hidden=true;$('play').textContent='Play';segs.forEach(s=>s.className='seg');document.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.className='opt'});setMode('rest')}
+document.querySelectorAll('.st').forEach(b=>b.onclick=()=>{forced=forced===b.dataset.s?null:b.dataset.s;if(forced==='ok'||forced==='done')ring();setMode(forced||mode)});
+setMode('rest');requestAnimationFrame(tick);
+}
+</script>

@@ -422,6 +422,16 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **L31: classes, taught by Ami (proposed 2026-11-30; nothing built).** A class is one learning
+  objective taught out loud: each concept's podcast brief, its worked example read through, and a
+  multiple-choice check from the exam's bank before the class moves on, then a recap and
+  **Practice these N**. **Ami** leads it: the recorded Kokoro voice, drawn as a ribbon of ink loops
+  that moves with the voice's spectrum and pulses on every word at its recorded time. No model
+  writes or says anything; the clips are the podcast's, plus one new kind (`example/<slug>`) and
+  seven fixed sentences. Answers are banked like the Tutor's. `docs/classes.md` has the design,
+  the phases (0: Ami; 1: the recordings; 2: the class on Exam 5; 3: everywhere) and decisions C1
+  to C5; `docs/classes-ami-prototype.html` is Ami, playable.
+
 - **X13: images in the redesign's look (built 2026-11-29).** The 545 concept figures redrawn in
   the black-and-white Mass style (`scripts/figures/`), the 779 generated covers in ink on paper,
   and one way to show a figure on the concept page and in the reader: shown by default, Hide on
@@ -1315,6 +1325,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/actuaria-online.md` | — | — | 🗑 **Deleted** 2026-11-11, with Actuaria | — |
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
+| `docs/classes.md` | Plan: classes, taught by Ami | L31 | Proposed; prototype of Ami only | 2026-11-30 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |
 | `docs/visual-noise-review.md` | Backlog: UI copy | X8 | Active. Its line references are stale | 2026-10-05 |
 | `docs/syllabus-pipeline-review.md` | Record: the pipeline's design review | C12 | Record; its open packages are in the content plan §3.4 | 2026-10-18 |

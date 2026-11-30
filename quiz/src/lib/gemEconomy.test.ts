@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { SHOP_ITEMS } from './gemShop'
+import { ALL_ITEMS, SHOP_ITEMS } from './gemShop'
 import { CUSTOM_BANNER_PRICE, CUSTOM_BANNER_PURCHASE_ID } from './banners'
 import { CORE_QUESTS, FOCUS_QUEST_GEMS, REVIVE_QUESTS, SPECIAL_QUESTS, makeConceptQuest } from '@/data/quests'
 import { pickDailyQuests } from './quests'
@@ -32,7 +32,7 @@ const rewards = new Map([...block('quest-rewards').matchAll(REWARD_ROW)].map(m =
 
 describe('the prices', () => {
   it('are the same in the shop and the database, item for item', () => {
-    const sold = SHOP_ITEMS.filter(i => i.price > 0 && !i.proOnly)
+    const sold = ALL_ITEMS.filter(i => i.price > 0 && !i.proOnly)
       .map(i => ({ id: i.id, price: i.price }))
       .concat([{ id: CUSTOM_BANNER_PURCHASE_ID, price: CUSTOM_BANNER_PRICE }])
     expect(prices.map(p => ({ id: p.id, price: p.price })).sort((a, b) => a.id.localeCompare(b.id)))

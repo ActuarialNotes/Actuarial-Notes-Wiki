@@ -35,7 +35,7 @@ describe('items in the shop', () => {
 
   it('need nothing else owned first, and count toward the collection', () => {
     const beanie = itemById('hat:beanie')!
-    expect(itemState(beanie, { signedIn: true, owned: none, wearing, balance: 25, isPro: false })).toBe('affordable')
+    expect(itemState(beanie, { signedIn: true, owned: none, wearing, balance: 150, isPro: false })).toBe('affordable')
     expect(collection(none, ALL_ITEMS).total).toBe(collection(none).total + ACCESSORY_ITEMS.length)
   })
 

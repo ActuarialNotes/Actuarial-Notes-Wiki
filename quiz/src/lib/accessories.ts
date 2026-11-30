@@ -34,22 +34,24 @@ export interface Accessory {
 const item = (slot: AccessorySlot, key: AccessoryKey, name: string, price: number, rarity: Accessory['rarity'], line: string): Accessory =>
   ({ id: `${slot}:${key}`, slot, key, name, price, rarity, line })
 
+// Priced as skins are (docs/gem-economy.md): 150 common, 400 rare, and 1,200
+// for the two mythic ones. The database charges these (gem_prices).
 export const ACCESSORIES: readonly Accessory[] = [
-  item('hat', 'beanie', 'Beanie', 25, 'common', 'For the walk to the test centre in February.'),
-  item('hat', 'party', 'Party Hat', 25, 'common', 'For the day the results come out.'),
-  item('hat', 'eyeshade', 'Green Eyeshade', 50, 'rare', 'What the office wore before spreadsheets.'),
-  item('hat', 'mortarboard', 'Mortarboard', 50, 'rare', 'Four years of this, and then the exams start.'),
-  item('hat', 'tophat', 'Top Hat', 50, 'rare', 'Formal enough for a reserving committee.'),
-  item('hat', 'crown', 'Crown', 150, 'mythic', 'Heavy is the head that signs the opinion.'),
-  item('glasses', 'round', 'Round Glasses', 25, 'common', 'For the fine print in the syllabus.'),
-  item('glasses', 'halfmoon', 'Reading Glasses', 25, 'common', 'For peering at a loss triangle over the top.'),
-  item('glasses', 'sunglasses', 'Sunglasses', 50, 'rare', 'The pass list is out. Look relaxed.'),
-  item('glasses', 'monocle', 'Monocle', 50, 'rare', 'One eye on the data.'),
-  item('necklace', 'bowtie', 'Bow Tie', 25, 'common', 'Business casual, actuarial edition.'),
-  item('necklace', 'lanyard', 'Exam Lanyard', 25, 'common', 'Proof you were in the room.'),
-  item('necklace', 'pearls', 'Pearls', 50, 'rare', 'Classic, like a five-year average.'),
-  item('necklace', 'chain', 'Gold Chain', 50, 'rare', 'Every link a development factor.'),
-  item('necklace', 'medal', 'Gold Medal', 150, 'mythic', 'Awarded to yourself, for 150 gems.'),
+  item('hat', 'beanie', 'Beanie', 150, 'common', 'For the walk to the test centre in February.'),
+  item('hat', 'party', 'Party Hat', 150, 'common', 'For the day the results come out.'),
+  item('hat', 'eyeshade', 'Green Eyeshade', 400, 'rare', 'What the office wore before spreadsheets.'),
+  item('hat', 'mortarboard', 'Mortarboard', 400, 'rare', 'Four years of this, and then the exams start.'),
+  item('hat', 'tophat', 'Top Hat', 400, 'rare', 'Formal enough for a reserving committee.'),
+  item('hat', 'crown', 'Crown', 1200, 'mythic', 'Heavy is the head that signs the opinion.'),
+  item('glasses', 'round', 'Round Glasses', 150, 'common', 'For the fine print in the syllabus.'),
+  item('glasses', 'halfmoon', 'Reading Glasses', 150, 'common', 'For peering at a loss triangle over the top.'),
+  item('glasses', 'sunglasses', 'Sunglasses', 400, 'rare', 'The pass list is out. Look relaxed.'),
+  item('glasses', 'monocle', 'Monocle', 400, 'rare', 'One eye on the data.'),
+  item('necklace', 'bowtie', 'Bow Tie', 150, 'common', 'Business casual, actuarial edition.'),
+  item('necklace', 'lanyard', 'Exam Lanyard', 150, 'common', 'Proof you were in the room.'),
+  item('necklace', 'pearls', 'Pearls', 400, 'rare', 'Classic, like a five-year average.'),
+  item('necklace', 'chain', 'Gold Chain', 400, 'rare', 'Every link a development factor.'),
+  item('necklace', 'medal', 'Gold Medal', 1200, 'mythic', 'Awarded to yourself, for 1,200 gems.'),
 ]
 
 export const SLOTS: readonly { slot: AccessorySlot; title: string; one: string }[] = [

@@ -17,9 +17,9 @@
 //     state / plan makes them achievable (see QuestContext in lib/quests.ts).
 //   • Economy sizing (docs/gem-economy.md): an answer pays 10 gems a point of
 //     credit, so a default 25-minute session pays about 30 from answers and a
-//     day's quests about 200 more. The Gem Shop's 22,000 or so gems of
-//     characters, skins and the custom banner then take about three months of
-//     daily study, one exam's, to collect.
+//     day's quests about 200 more. The Gem Shop's 28,000 or so gems of
+//     characters, skins, items and the custom banner then take three to four
+//     months of daily study, about one exam's, to collect.
 //   • The database pays these rewards, from its own copy
 //     (quest_gem_rewards in supabase/migrations/20261130_gem_economy.sql);
 //     gemEconomy.test.ts holds the two to each other. A focus quest pays

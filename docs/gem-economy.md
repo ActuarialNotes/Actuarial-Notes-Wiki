@@ -5,8 +5,8 @@ after a review of the earn rate against the Gem Shop's prices.
 
 ## The rule of thumb
 
-The Gem Shop should take **about one exam's study** to collect: three months of
-daily study for someone doing the default 25-minute session. An item arrives every
+The Gem Shop should take **about one exam's study** to collect: three to four months
+of daily study for someone doing the default 25-minute session. An item arrives every
 few days along the way, so no stretch of the study period has nothing new to buy.
 After the shop is collected, gems still buy **streak freezes**.
 
@@ -45,13 +45,17 @@ right answers.
 | Mythical: Dragon, Unicorn, Phoenix, once every real animal is owned | 3,000 | 3 |
 | Basic skin (a colour morph) | 150 | 12 |
 | Rare skin (a subspecies or another species) | 400 | 12 |
+| Item (hat, glasses or necklace), common | 150 | 6 |
+| Item, rare | 400 | 7 |
+| Item, mythic: Crown, Gold Medal | 1,200 | 2 |
 | Custom banner | 1,000 | 1 |
 | Streak freeze (at most 2 held) | 500 | any |
 
-A new animal costs more than a new colour of one already owned. Every real animal
-has a basic and a rare skin; a skin is sold once its character is owned.
+A new animal costs more than a new colour of one already owned, and an item, worn by
+whichever animal the reader wears, is priced as a skin is. Every real animal has a
+basic and a rare skin; a skin is sold once its character is owned.
 
-Everything once: about **22,200 gems**.
+Everything once: about **28,300 gems**.
 
 ### When things arrive, at 250 gems a day
 
@@ -61,7 +65,8 @@ Everything once: about **22,200 gems**.
 | 2 | The first new animal |
 | ~22 | Every real animal: the mythical shelf opens |
 | ~58 | All three mythical animals |
-| ~89 | Everything, skins and the banner included |
+| ~89 | Every skin and the banner |
+| ~113 | Everything, the items included |
 
 Exams with written answers (Exams 5 to 9) earn less a day, since a session is 2–3
 questions and a written answer rarely earns full credit. Points-based answers and
@@ -92,6 +97,7 @@ tested by `supabase/tests/gem_economy.sql` (`supabase/tests/run.sh gem_economy`)
 
 ## Changing a price
 
-Change it in `lib/characters.ts`, `lib/cosmetics.ts` or `lib/banners.ts`, **and** in
+Change it in `lib/characters.ts`, `lib/cosmetics.ts`, `lib/accessories.ts` or
+`lib/banners.ts`, **and** in
 a new migration that updates `gem_prices`. The test fails until both agree. A quest
 reward is the same: `data/quests.ts` and `quest_gem_rewards`.

@@ -83,6 +83,21 @@ INSERT INTO gem_prices (item_id, price, requires, mythical) VALUES
   ('raccoon:cozumel',    400, 'character:raccoon', false),
   ('panda:albino',       150, 'character:panda', false),
   ('panda:qinling',      400, 'character:panda', false),
+  ('hat:beanie',         150, NULL, false),
+  ('hat:party',          150, NULL, false),
+  ('hat:eyeshade',       400, NULL, false),
+  ('hat:mortarboard',    400, NULL, false),
+  ('hat:tophat',         400, NULL, false),
+  ('hat:crown',         1200, NULL, false),
+  ('glasses:round',      150, NULL, false),
+  ('glasses:halfmoon',   150, NULL, false),
+  ('glasses:sunglasses', 400, NULL, false),
+  ('glasses:monocle',    400, NULL, false),
+  ('necklace:bowtie',    150, NULL, false),
+  ('necklace:lanyard',   150, NULL, false),
+  ('necklace:pearls',    400, NULL, false),
+  ('necklace:chain',     400, NULL, false),
+  ('necklace:medal',    1200, NULL, false),
   ('banner:custom',     1000, NULL, false)
 ON CONFLICT (item_id) DO UPDATE
   SET price = EXCLUDED.price, requires = EXCLUDED.requires, mythical = EXCLUDED.mythical;

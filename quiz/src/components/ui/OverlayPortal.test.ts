@@ -49,15 +49,14 @@ const SHARED_OVERLAYS = [
   'components/wiki/ConceptQuestionsModal.tsx',
   'components/wiki/LearningProgressModal.tsx',
   'components/wiki/ChooseSyllabusModal.tsx',
-  'components/ConceptDetailModal.tsx',
   'components/KeyboardShortcutsHelp.tsx',
 ]
 
 describe('shared overlays', () => {
   it.each(SHARED_OVERLAYS)('%s portals to the body', rel => {
     const src = read(rel)
-    // `InfoSheet` (components/ui/InfoSheet.tsx) portals for the popups built on it.
-    const portalled = src.includes('OverlayPortal') || src.includes('createPortal') || src.includes('<InfoSheet')
+    // `InfoSheet` and `Popup` (components/ui/) portal for the popups built on them.
+    const portalled = src.includes('OverlayPortal') || src.includes('createPortal') || src.includes('<InfoSheet') || src.includes('<Popup')
     expect(portalled).toBe(true)
   })
 

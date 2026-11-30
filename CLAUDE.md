@@ -1216,8 +1216,8 @@ Other important `lib/` modules:
 - `questionAttempts.ts` — turns a learner's per-question response tally (`hooks/useQuestionAttempts`,
   backed by `question_responses`) into the display state every question list shows: attempted or not,
   and how many attempts were successful vs unsuccessful. Rendered by `components/QuestionAttemptBadge.tsx`,
-  which is the single chip used by the Search page, the quiz floating search, the concept question
-  browser and the concept detail modal — add it to any new surface that lists questions rather than
+  which is the single chip used by the Search page, the quiz floating search and the concept question
+  browser — add it to any new surface that lists questions rather than
   writing a new chip. Attempt history is server-side only, so signed-out viewers pass
   `showNew={false}` (via the hook's `tracked` flag) and see no chip instead of a false "Not attempted".
 - `questionPreview.ts` — the collapsed preview every question list shows: a few lines of the
@@ -1239,7 +1239,7 @@ Other important `lib/` modules:
   once an exam is chosen, a sitting means that exam's paper, so a question carried over
   (`originally_exam`) is on none of its sittings — `filterQuestions`' rule for the shelf.
   Drawn by `components/QuestionFilterBar.tsx`, the one filter row used by the quiz search
-  panel, the concept question browser, the concept detail modal (Type + Source + Exam + Sitting)
+  panel, the concept question browser (Type + Source + Exam + Sitting)
   and the Search page (Type, Source, Sitting); Source, Exam and Sitting are always on screen,
   Sitting disabled for an undated pool. Add it to any new surface that lists questions.
   Pure and tested.

@@ -50,6 +50,8 @@ const KEEP = 200
 const LEAD_MS = 250
 /** A vote everyone has cast closes after at least this long, so the last voter sees their pick land. */
 const MIN_VOTE_SECONDS = 1.5
+/** How far ahead of the clock a vote is decided: the time a device has to join the chosen concept's track. */
+const DECIDE_LEAD = 1.5
 
 function randomId(): string {
   return typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -324,10 +326,11 @@ export function useClassRoom(opts: {
       if (into < 0) return
       const tally = tallyVotes(roundVotes(votesRef.current, s, stop.round))
       const everyone = tally.total >= Math.max(1, sitting.length) && into >= MIN_VOTE_SECONDS
-      if (!everyone && into < stop.seconds) return
+      if (!everyone && into < stop.seconds - DECIDE_LEAD) return
       const winner = voteWinner(stop.options, tally.byId)
       if (!winner) return
-      const next = [...pathRef.current, { c: winner.concept, w: Math.round(Math.min(stop.seconds, into) * 10) / 10 }]
+      // The chosen concept starts DECIDE_LEAD from now, so every device joins its track in the vote's silence.
+      const next = [...pathRef.current, { c: winner.concept, w: Math.round(Math.min(stop.seconds, into + DECIDE_LEAD) * 10) / 10 }]
       if (!extendsPath(next, pathRef.current)) return
       track(s, next)
       transport.current?.send({ t: 'path', v: ROOM_VERSION, from: me, start: s, path: next })

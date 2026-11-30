@@ -39,6 +39,7 @@ import { useWrittenGrades } from '@/hooks/useWrittenGrades'
 import { hasWrittenFeedback } from '@/lib/writtenGrades'
 import { useAllQuestions } from '@/hooks/useAllQuestions'
 import { useAuth } from '@/hooks/useAuth'
+import { canUseClasses } from '@/lib/classAccess'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useDailyPlanBonus } from '@/hooks/useDailyPlanBonus'
@@ -56,7 +57,7 @@ import { learnConcepts } from '@/lib/readingRoutes'
 import { accuracyPercent } from '@/lib/accuracyTrend'
 import { LEVELUP_EVENT } from '@/lib/dailyProgressStore'
 import { questionExamLabel } from '@/lib/examIds'
-import { CLASSES_ENABLED, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED, QUESTS_ENABLED } from '@/lib/featureFlags'
+import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED, QUESTS_ENABLED } from '@/lib/featureFlags'
 import { decayIfStale } from '@/lib/mastery'
 import { planConceptsToday, planDoneConceptSlugs } from '@/lib/planCompletion'
 import { requestProCelebration } from '@/lib/proCelebration'
@@ -529,7 +530,7 @@ export default function Dashboard() {
 
 
   // The exam's class with Ami (docs/classes.md): one per exam, on demand, under the podcast.
-  const classRow = CLASSES_ENABLED && !subscriptionLoading && activeSyllabus && activeKey ? (
+  const classRow = CLASSES_ENABLED && canUseClasses({ signedIn: !!user, email: user?.email }, CLASSES_OPEN_TO_ALL) && !subscriptionLoading && activeSyllabus && activeKey ? (
     <Suspense fallback={null}>
       <ClassTodayRow syllabus={activeSyllabus} examKey={activeKey} pro={isPro} className={cn('mt-2.5', dim)} />
     </Suspense>

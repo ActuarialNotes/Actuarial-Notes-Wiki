@@ -42,6 +42,10 @@ import {
   type DeckSection,
 } from '@/lib/flashcardScope'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { useAuth } from '@/hooks/useAuth'
+import { storedSessionConcepts } from '@/hooks/useTodaySession'
+import { showAddedToDeck } from '@/hooks/useToast'
+import { todayISO } from '@/lib/studyPlan'
 import { ExamScopeSwitch } from '@/components/switcher/ExamScope'
 import { ExamLogo } from '@/components/ExamLogo'
 import { AddCardsSheet } from '@/components/flashcards/AddCardsSheet'
@@ -571,12 +575,13 @@ const FOOT_ARROW =
 
 function FlashcardsDeck() {
   const {
-    cards, removeCard, clearCards, customOrder, setCustomOrder,
+    cards, addCard, hasCard, removeCard, clearCards, customOrder, setCustomOrder,
     toggleCompleted, clearCompleted, resetCompleted,
   } = useFlashcards()
   const { openSheet } = useContext(AddFlashcardsSheetContext)
   const { syllabi, exams: yourExams, active: focusExam } = useExamInFocus()
   const { records: masteryRecords } = useConceptMastery()
+  const { user } = useAuth()
   // The exam in focus, or every card (docs/redesign-spec.md §7a.3).
   const [scope, setScope] = useState<DeckScope>('exam')
   const popupOpen = useConceptPopup(s => s.open)
@@ -916,6 +921,29 @@ function FlashcardsDeck() {
   function handleReorder(name: string, onto: string) {
     setCustomOrder(reorderDeck(deckOrder.map(c => c.name), orderedCards.map(c => c.name), name, onto))
     setGroupBy('custom')
+  }
+
+  // Today's session's concepts on the exam in focus that aren't in the deck,
+  // for the Deck popup's Add today's N (read when the popup is open).
+  const todayMissing = useMemo(() => {
+    if (!deckOpen || !focusExam) return []
+    const keys = storedSessionConcepts(user?.id ?? null, wikiExamIdToProgressKey(focusExam.examId), todayISO())
+    if (keys.size === 0) return []
+    const syllabus = syllabi.find(s => s.examId === focusExam.examId) ?? focusExam
+    const names = new Map<string, string>()
+    for (const t of syllabus.topics) for (const c of t.concepts) {
+      const key = c.name.toLowerCase()
+      if (keys.has(key) && !names.has(key) && !hasCard(c.name)) names.set(key, c.name)
+    }
+    return [...names.values()]
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- hasCard reads the store; cards is what changes
+  }, [deckOpen, focusExam, syllabi, user?.id, hasCard, cards])
+
+  function addToday() {
+    if (todayMissing.length === 0 || !focusExam) return
+    for (const name of todayMissing) addCard({ kind: 'concept', name }, focusExam.examId)
+    playSound('addToDeck')
+    showAddedToDeck(todayMissing.length)
   }
 
   // Take out every card in view: the exam's, or the whole deck.
@@ -1265,6 +1293,9 @@ function FlashcardsDeck() {
           onReorder={handleReorder}
           onClearCompleted={handleClearCompleted}
           onRemoveAll={removeInView}
+          onRemoveSection={names => { for (const name of names) removeCard(name) }}
+          todayMissing={todayMissing.length}
+          onAddToday={addToday}
           onAdd={() => { setDeckOpen(false); openSheet() }}
           onClose={() => setDeckOpen(false)}
         />

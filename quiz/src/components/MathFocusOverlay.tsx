@@ -13,6 +13,8 @@ interface Props {
   /** Detached copies of the equations in the tapped scope, in reading order. */
   equations: HTMLElement[]
   initialIndex: number
+  /** The title of the page or popup the equation was tapped on ('' for none). */
+  title?: string
   onClose: () => void
 }
 
@@ -33,7 +35,7 @@ function clampZoom(z: number) {
  * source, which is what lets this work anywhere KaTeX has rendered — the wiki,
  * a flashcard, a quiz question — without the caller knowing what it drew.
  */
-export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
+export function MathFocusOverlay({ equations, initialIndex, title = '', onClose }: Props) {
   const [index, setIndex] = useState(initialIndex)
   const [zoom, setZoomState] = useState(1)
   const zoomRef = useRef(1)
@@ -143,16 +145,22 @@ export function MathFocusOverlay({ equations, initialIndex, onClose }: Props) {
       aria-label="Equation focus"
       onWheel={e => e.stopPropagation()}
     >
-      {/* Top bar — position on the left, exit on the right */}
-      <div className="flex items-center justify-between h-14 shrink-0 px-4">
-        <span className="text-sm text-muted-foreground tabular-nums">
-          {count > 1 ? `${index + 1} / ${count}` : 'Equation'}
-        </span>
+      {/* Top bar — the page's title, so the reader still knows whose formula
+          this is, with the position after it; exit on the right. */}
+      <div className="flex items-center justify-between gap-3 h-16 shrink-0 pl-4 pr-3 sm:pl-6">
+        <div className="flex min-w-0 items-baseline gap-3">
+          {title && (
+            <span className="min-w-0 truncate text-lg font-bold sm:text-xl" title={title}>{title}</span>
+          )}
+          <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+            {count > 1 ? `${index + 1} / ${count}` : title ? '' : 'Equation'}
+          </span>
+        </div>
         <button
           type="button"
           onClick={onClose}
           data-sound="none"
-          className="text-muted-foreground hover:text-foreground p-1"
+          className="shrink-0 text-muted-foreground hover:text-foreground p-1"
           title="Close (Esc)"
           aria-label="Close equation focus"
         >

@@ -6,8 +6,9 @@
  * debrief, a project brief. That reader already knows what they want, so the
  * page leads with it: each link says where it came from (`/upgrade?for=…`,
  * `upgradePath`) and that benefit is drawn first, in the list beside the price
- * and among the cards. Nothing else on the page changes. A link with no `for`,
- * or one this list doesn't know, keeps the authored order.
+ * and among the cards, and the headline and lead are told for it
+ * (`upgradeHeadline` in lib/upgradeExam.ts). A link with no `for`, or one this
+ * list doesn't know, keeps the authored order and leads with the plan.
  */
 
 export const UPGRADE_BENEFITS = ['plan', 'strategy', 'listen', 'analytics', 'spreadsheet', 'grade', 'project'] as const

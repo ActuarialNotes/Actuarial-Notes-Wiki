@@ -107,3 +107,65 @@ export function benefitApplies(id: UpgradeBenefit, exam: UpgradeExam | null): bo
 export function defaultFocus(exam: UpgradeExam | null): UpgradeBenefit | null {
   return exam?.isPcpa ? 'project' : null
 }
+
+/**
+ * The page's headline and lead, told for the way the reader came in. A link
+ * from the Analytics tile opens on where marks are lost, one from "Pace my
+ * plan" on pacing the plan, and so on (`?for=`, lib/upgradeBenefits.ts). The
+ * exam's name sits between `before` and `after`, in its colour; with no exam
+ * in focus, or one the benefit does nothing for, `exam` is null and the two
+ * halves read as one sentence. A link that names nothing leads with the plan.
+ */
+export interface UpgradeHeadline {
+  before: string
+  exam: string | null
+  after: string
+  lead: string
+}
+
+export function upgradeHeadline(focus: string | null | undefined, exam: UpgradeExam | null): UpgradeHeadline {
+  const named = (before: string, after: string, otherwise: string, applies = true): Pick<UpgradeHeadline, 'before' | 'exam' | 'after'> =>
+    exam && applies ? { before, exam: exam.label, after } : { before: otherwise, exam: null, after: '' }
+
+  switch (focus) {
+    case 'strategy':
+      return {
+        ...named('Study the heaviest topics of ', ' first.', 'Study the heaviest topics first.'),
+        lead: 'Pro can order your plan by how much of the exam each topic is worth, so the sections that carry the most marks come first.',
+      }
+    case 'listen':
+      return {
+        ...named('Listen to your ', ' study plan.', 'Listen to your study plan.'),
+        lead: 'Pro reads each day’s concepts aloud as one short episode, with their definitions, key formulas and the trap to watch for.',
+      }
+    case 'analytics':
+      return {
+        ...named('See where you’re losing marks on ', '.', 'See where you’re losing marks.'),
+        lead: 'Pro shows how often you’re right over 7, 30 or 90 days, your time per question against the exam’s pace, and the marks each syllabus section cost you.',
+      }
+    case 'spreadsheet':
+      return {
+        ...named('Practice ', ` in ${exam?.spreadsheet === 'Excel' ? 'Excel' : 'the Pearson VUE spreadsheet'}.`, 'Practice in the exam’s spreadsheet.', !!exam?.spreadsheet),
+        lead: 'Pro opens a question beside the spreadsheet its exam is sat with, its tables already in.',
+      }
+    case 'grade':
+      return {
+        ...named('See your ', ' grade on the CAS’s 0 to 10 scale.', 'See your grade on the CAS’s 0 to 10 scale.', !!exam?.gradeSitting),
+        lead: 'Finish a CAS Practice Exam and Pro places your score on the CAS’s 0 to 10 scale, against the pass marks the CAS published.',
+      }
+    case 'project':
+      return {
+        ...(exam?.isPcpa
+          ? { before: 'Rehearse the ', exam: exam.label, after: ' project.' }
+          : named('Simulate using ', ' on the Job.', 'Simulate using your exam on the Job.')),
+        lead: 'Pro gives you a case and a data set, R and Python in the browser, and a report written under a word limit.',
+      }
+    default:
+      return {
+        ...named('Pace your ', ' study plan to your exam date.', 'Pace your study plan to your exam date.'),
+        lead: exam?.daysLeft
+          ? `Pro spreads the syllabus across the ${exam.daysLeft} ${exam.daysLeft === 1 ? 'day' : 'days'} you have left and sets what each day’s session covers.`
+          : 'Pro spreads the syllabus across the days you have left and sets what each day’s session covers.',
+      }
+  }
+}

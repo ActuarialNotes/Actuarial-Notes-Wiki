@@ -1,7 +1,10 @@
-// The one search (docs/redesign-spec.md §7a.4, R18): one field over concepts,
-// resources and questions, opened from Practice's search row. What a query
-// finds, the order it comes in and the address it rides are lib/oneSearch.ts;
-// this page draws them.
+// The one search (docs/redesign-spec.md §7a.4, R18): one field over study
+// guides, concepts, resources, questions, tools and the app's own screens,
+// opened from the header of every page (components/nav/HeaderSearch.tsx) and
+// Ctrl/⌘ K. What a query finds, the order it comes in and the address it rides
+// are lib/oneSearch.ts; the page it was opened from, `?from=`, decides which
+// exam leads, which kind comes first under All and what is offered before
+// anything is typed (lib/searchContext.ts). This page draws them.
 //
 // Four tabs with counts. All shows each kind's first few results and a row for
 // the rest; Questions adds the question filters, a box on every question to
@@ -12,7 +15,7 @@
 import { PRACTICE_EXAM_KEY } from '@/lib/practiceHome'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ChevronRight, GraduationCap, History, Play, Search as SearchIcon, X } from 'lucide-react'
+import { Calculator, ChevronRight, GraduationCap, History, LayoutGrid, Play, Search as SearchIcon, X } from 'lucide-react'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeBack } from '@/components/practice/PracticeHeader'
@@ -35,6 +38,14 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlipList } from '@/hooks/useFlipList'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { bankLabelFor } from '@/lib/examIds'
+import { SEARCH_FIELD_ID } from '@/components/nav/HeaderSearch'
+import type { AppPage } from '@/lib/appPages'
+import { TOOLS_ENABLED } from '@/lib/featureFlags'
+import { PLACES } from '@/lib/places'
+import { kindOrder, searchContextOf, type SearchContext, type SearchKind } from '@/lib/searchContext'
+import { AREAS, TOOLS, toolPath, toolSearchText } from '@/lib/tools'
+import { toolsForExam } from '@/lib/toolExam'
+import { placeLabel } from '@/lib/navTrail'
 import {
   ALL_TAB_PREVIEW,
   PRACTICE_LIMIT,
@@ -57,14 +68,17 @@ import {
   type ResourceResult,
   type SearchFocus,
   type SearchState,
+  type SearchTool,
+  type ToolResult,
 } from '@/lib/oneSearch'
 import type { MasteryState } from '@/lib/mastery'
 import { loadRecentSearches, saveRecentSearches, withRecentSearch } from '@/lib/recentSearches'
-import { toggleFacet, type QuestionFacet } from '@/lib/questionFilters'
+import { emptyFacets, toggleFacet, type QuestionFacet } from '@/lib/questionFilters'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
 import { cn } from '@/lib/utils'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { buildWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
+import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import { FROM_SEARCH, examDisplayName, pathToEntryRef, wikiRoute } from '@/lib/wikiRoutes'
 
 /** The filters the Questions tab offers. Results span exams, so Exam is one of them. */
@@ -72,13 +86,23 @@ const QUESTION_FACETS_SHOWN: readonly QuestionFacet[] = ['difficulty', 'type', '
 const QUESTION_FACETS_WITH_CONCEPT: readonly QuestionFacet[] = ['difficulty', 'type', 'concept', 'source', 'exam', 'sitting']
 
 
-/** The exam in focus, as each index spells it. Null for a reader studying no exam. */
-function useSearchFocus(): SearchFocus | null {
+/**
+ * The exam whose results lead, as each index spells it, and its syllabus: the
+ * exam the page the search was opened from shows, else the exam in focus.
+ * Null for a reader studying no exam on a page about none.
+ */
+function useSearchFocus(context: SearchContext): { focus: SearchFocus; syllabus: WikiExamSyllabus } | null {
   const { active, syllabi } = useExamInFocus()
   return useMemo(() => {
+    const named = (file: string) => file.replace(/\.md$/i, '').toLowerCase()
+    // The page's own exam: a study guide, a concept read for one, Practice on one.
+    let exam: (typeof syllabi)[number] | null =
+      (context.examFile && syllabi.find(s => s.fileName && named(s.fileName) === named(context.examFile!)))
+      || (context.bank && syllabi.find(s => bankLabelFor(s) === context.bank))
+      || null
     // The exam Today shows; for a reader studying none, the exam last opened
     // on Practice in this browser (hooks/useQuizExamScreen.ts).
-    let exam: (typeof syllabi)[number] | null = active
+    exam ??= active
     if (!exam) {
       let remembered = ''
       try { remembered = localStorage.getItem(PRACTICE_EXAM_KEY) ?? '' } catch { /* private window */ }
@@ -86,12 +110,26 @@ function useSearchFocus(): SearchFocus | null {
     }
     if (!exam) return null
     return {
-      examId: exam.examId,
-      bank: bankLabelFor(exam),
-      resourceLabel: examDisplayName(exam.fileName ?? `Exam ${exam.examId}`),
+      syllabus: exam,
+      focus: {
+        examId: exam.examId,
+        bank: bankLabelFor(exam),
+        resourceLabel: examDisplayName(exam.fileName ?? `Exam ${exam.examId}`),
+      },
     }
-  }, [active, syllabi])
+  }, [active, syllabi, context.examFile, context.bank])
 }
+
+/** Every tool, as the search reads it. None while the Tools page is off. */
+const SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED
+  ? TOOLS.map(t => ({
+      id: t.id,
+      name: t.name,
+      path: toolPath(t),
+      area: AREAS.find(a => a.id === t.area)?.label ?? t.area,
+      words: toolSearchText(t),
+    }))
+  : []
 
 /** How long the field is left alone before what it holds is written to the address. */
 const ADDRESS_SETTLE_MS = 200
@@ -101,6 +139,9 @@ export default function Search() {
   const [searchParams, setSearchParams] = useSearchParams()
   const state = useMemo(() => searchStateFromParams(searchParams), [searchParams])
   const { tab, facets } = state
+  const from = state.from
+  // The page the search was opened from (lib/searchContext.ts).
+  const context = useMemo(() => searchContextOf(from), [from])
 
   // The field is the page's own state, so a keystroke is drawn at once: the
   // results follow it when the browser has a moment (a deferred value), and
@@ -126,18 +167,25 @@ export default function Search() {
   }, [setSearchParams])
   useEffect(() => {
     if (text === written.current) return
-    const timer = setTimeout(() => write({ query: text, tab, facets }), ADDRESS_SETTLE_MS)
+    const timer = setTimeout(() => write({ query: text, tab, facets, from }), ADDRESS_SETTLE_MS)
     return () => clearTimeout(timer)
-  }, [text, tab, facets, write])
+  }, [text, tab, facets, from, write])
   // A change of tab or filter rewrites this entry at once: Back leaves the search.
   const update = useCallback((next: Partial<SearchState>) => {
     if (next.query !== undefined) setText(next.query)
-    write({ query: text, tab, facets, ...next })
-  }, [write, text, tab, facets])
+    write({ query: text, tab, facets, from, ...next })
+  }, [write, text, tab, facets, from])
 
   const { questions, loading: questionsLoading, error: questionsError } = useAllQuestions()
   const { syllabi } = useWikiSyllabus()
-  const focus = useSearchFocus()
+  const focused = useSearchFocus(context)
+  const focus = focused?.focus ?? null
+  const focusSyllabus = focused?.syllabus ?? null
+  // The tools on the leading exam's syllabus come first.
+  const focusTools = useMemo(
+    () => new Set(focusSyllabus ? toolsForExam(TOOLS, focusSyllabus).map(t => t.id) : []),
+    [focusSyllabus],
+  )
   const { levelOf } = useConceptLevels()
   const { byQuestionId: attempts, tracked } = useQuestionAttempts()
   const quizSettings = useQuizBuilderSettings('quiz')
@@ -163,8 +211,8 @@ export default function Search() {
   // over, and what the results are narrowed from. Found once per query.
   const questionPool = useMemo(() => matchQuestions(questions, query), [questions, query])
   const results = useMemo(
-    () => runSearch({ query, index, questions, syllabi, focus, facets, matched: questionPool }),
-    [query, index, questions, syllabi, focus, facets, questionPool],
+    () => runSearch({ query, index, questions, syllabi, focus, facets, matched: questionPool, tools: SEARCH_TOOLS, focusTools }),
+    [query, index, questions, syllabi, focus, facets, questionPool, focusTools],
   )
   // What a question is matched on is read the first time it is searched
   // (lib/oneSearch.ts). Done while the reader is still reaching for the
@@ -224,6 +272,7 @@ export default function Search() {
   const paged = usePagedList(results.questions, `one-search:${query}:${facetKey}`)
   const pagedConcepts = usePagedList(results.concepts, `one-search-concepts:${query}`)
   const pagedResources = usePagedList(results.resources, `one-search-resources:${query}`)
+  const pagedTools = usePagedList(results.tools, `one-search-tools:${query}`)
 
   // The questions ticked, and the count drawn when none are. Both are this
   // visit's: a tick on a question the filters hide waits for it to come back.
@@ -270,6 +319,7 @@ export default function Search() {
     <ConceptRow key={c.item.path} result={c} query={query} level={levelOf(c.item.name)} />
   )
   const resourceRow = (r: ResourceResult) => <ResourceRow key={r.item.path} result={r} query={query} />
+  const toolRow = (t: ToolResult) => <ToolRow key={t.tool.id} result={t} query={query} />
   const questionRow = (r: QuestionResult) => (
     <QuestionRow
       key={r.question.id}
@@ -285,6 +335,67 @@ export default function Search() {
   const concepts = previewOf(results.concepts, ALL_TAB_PREVIEW.concepts)
   const resources = previewOf(results.resources, ALL_TAB_PREVIEW.resources)
   const questionsPreview = previewOf(results.questions, ALL_TAB_PREVIEW.questions)
+  const toolsPreview = previewOf(results.tools, ALL_TAB_PREVIEW.tools)
+  const pagesPreview = previewOf(results.pages, ALL_TAB_PREVIEW.pages)
+
+  // Under All, each kind's section in the order the page it was opened from
+  // leads with: concepts from Learn, questions from Practice, tools from Apply.
+  const sections: Record<SearchKind, ReactNode> = {
+    exams: results.exams.length > 0 && (
+      <Section key="exams" title="Study guides" more={0} onMore={() => {}}>
+        {exams.shown.map(e => <ExamRow key={e.item.path} result={e} query={query} />)}
+      </Section>
+    ),
+    concepts: results.concepts.length > 0 && (
+      <Section key="concepts" title="Concepts" more={concepts.more} onMore={() => update({ tab: 'concepts' })}>
+        {concepts.shown.map(conceptRow)}
+      </Section>
+    ),
+    resources: results.resources.length > 0 && (
+      <Section key="resources" title="Resources" more={resources.more} onMore={() => update({ tab: 'resources' })}>
+        {resources.shown.map(resourceRow)}
+      </Section>
+    ),
+    questions: results.questions.length > 0 && (
+      <Section key="questions" title="Questions" more={questionsPreview.more} onMore={() => update({ tab: 'questions' })}>
+        {questionsPreview.shown.map(questionRow)}
+      </Section>
+    ),
+    tools: results.tools.length > 0 && (
+      <Section key="tools" title="Tools" more={toolsPreview.more} onMore={() => update({ tab: 'tools' })}>
+        {toolsPreview.shown.map(toolRow)}
+      </Section>
+    ),
+    pages: results.pages.length > 0 && (
+      <Section key="pages" title="Go to" more={0} onMore={() => {}}>
+        {pagesPreview.shown.map(p => <PageRow key={p.to} page={p} query={query} />)}
+      </Section>
+    ),
+  }
+  const order = kindOrder(context, query, results.pages)
+
+  // Offered before anything is typed: what the page it was opened from is about.
+  const suggestions = useMemo(() => {
+    const rows: { key: string; label: string; next: Partial<SearchState> }[] = []
+    if (context.concept) {
+      rows.push({
+        key: 'concept',
+        label: `Questions on ${context.concept}`,
+        next: { tab: 'questions', facets: toggleFacet(emptyFacets(), 'concept', context.concept) },
+      })
+    }
+    if (focus?.bank && (context.examFile || context.bank)) {
+      rows.push({
+        key: 'exam',
+        label: `${focus.bank} questions`,
+        next: { tab: 'questions', facets: toggleFacet(emptyFacets(), 'exam', focus.bank) },
+      })
+    }
+    if (context.place === 'apply' && SEARCH_TOOLS.length > 0) {
+      rows.push({ key: 'tools', label: `All ${SEARCH_TOOLS.length} tools`, next: { tab: 'tools' } })
+    }
+    return rows
+  }, [context, focus])
 
   const nothing = (kind: string) => (
     <p className="py-6 text-[16px]">
@@ -301,11 +412,12 @@ export default function Search() {
         {/* The field and the tabs stay in reach however far the results run. */}
         <div className="sticky top-0 z-30 -mx-5 bg-ground px-5 pb-2 pt-3">
           <div className="flex items-center gap-2">
-            <PracticeBack />
+            <PracticeBack to={context.from ?? undefined} label={context.from ? placeLabel(context.from) : undefined} />
             <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full border-[1.5px] border-foreground pl-4 pr-1.5 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-ground">
               <SearchIcon className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
               <input
                 ref={inputRef}
+                id={SEARCH_FIELD_ID}
                 type="search"
                 aria-label="Search"
                 placeholder="Search"
@@ -330,10 +442,10 @@ export default function Search() {
           </div>
 
           <div role="tablist" aria-label="Show" className="-mx-5 mt-3.5 flex gap-1 overflow-x-auto px-5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {SEARCH_TABS.map(t => {
+            {SEARCH_TABS.filter(t => t.value !== 'tools' || SEARCH_TOOLS.length > 0).map(t => {
               const on = t.value === tab
               // A count says what the query found; with no query only Questions has one.
-              const count = hasQuery || t.value === 'questions' ? counts[t.value] : null
+              const count = hasQuery || t.value === 'questions' || t.value === 'tools' ? counts[t.value] : null
               return (
                 <button
                   key={t.value}
@@ -402,6 +514,19 @@ export default function Search() {
               <section aria-label="Browse" className="flex flex-col">
                 <h2 className="mb-0.5 text-[15px] font-bold">Browse</h2>
                 <ul className="flex flex-col">
+                  {suggestions.map(row => (
+                    <li key={row.key} className={ROW_RULE}>
+                      <button
+                        type="button"
+                        data-result
+                        onClick={() => update(row.next)}
+                        className={cn('flex min-h-12 w-full items-center gap-3 rounded-lg py-1.5 text-left', ROW_FOCUS, ROW_SCROLL)}
+                      >
+                        <span className="min-w-0 flex-1 text-[16px] font-semibold">{row.label}</span>
+                        <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
                   <li className={ROW_RULE}>
                     <button
                       type="button"
@@ -427,26 +552,7 @@ export default function Search() {
               <p className="py-6 text-[16px]">Nothing matches “{query.trim()}”.</p>
             ) : (
               <div className="flex flex-col gap-4 [&>section+section]:border-t [&>section+section]:border-border [&>section+section]:pt-3.5">
-                {results.exams.length > 0 && (
-                  <Section title="Study guides" more={0} onMore={() => {}}>
-                    {exams.shown.map(e => <ExamRow key={e.item.path} result={e} query={query} />)}
-                  </Section>
-                )}
-                {results.concepts.length > 0 && (
-                  <Section title="Concepts" more={concepts.more} onMore={() => update({ tab: 'concepts' })}>
-                    {concepts.shown.map(conceptRow)}
-                  </Section>
-                )}
-                {results.resources.length > 0 && (
-                  <Section title="Resources" more={resources.more} onMore={() => update({ tab: 'resources' })}>
-                    {resources.shown.map(resourceRow)}
-                  </Section>
-                )}
-                {results.questions.length > 0 && (
-                  <Section title="Questions" more={questionsPreview.more} onMore={() => update({ tab: 'questions' })}>
-                    {questionsPreview.shown.map(questionRow)}
-                  </Section>
-                )}
+                {order.map(kind => sections[kind])}
               </div>
             )
           )}
@@ -469,6 +575,17 @@ export default function Search() {
                 <>
                   <ul className="flex flex-col">{pagedResources.shown.map(resourceRow)}</ul>
                   <ShowMore nextSize={pagedResources.nextSize} remaining={pagedResources.remaining} noun="resources" onShowMore={pagedResources.showMore} />
+                </>
+              )
+          )}
+
+          {tab === 'tools' && (
+            results.tools.length === 0
+              ? nothing('tools')
+              : (
+                <>
+                  <ul className="flex flex-col">{pagedTools.shown.map(toolRow)}</ul>
+                  <ShowMore nextSize={pagedTools.nextSize} remaining={pagedTools.remaining} noun="tools" onShowMore={pagedTools.showMore} />
                 </>
               )
           )}
@@ -655,6 +772,41 @@ function ResourceRow({ result, query }: { result: ResourceResult; query: string 
             {highlightMatch(item.title ?? item.name, query, INK_MARK)}
           </span>
           {meta && <span className="truncate text-[14px] leading-snug">{highlightMatch(meta, query, INK_MARK)}</span>}
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+      </Link>
+    </li>
+  )
+}
+
+/** A tool among the results: its name, its practice area, and its page. */
+function ToolRow({ result, query }: { result: ToolResult; query: string }) {
+  const { tool } = result
+  return (
+    <li className={ROW_RULE} data-flip={`tool:${tool.id}`}>
+      <Link to={tool.path} data-result className={cn('flex min-h-14 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
+        <Calculator className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-[16px] font-semibold leading-snug">{highlightMatch(tool.name, query, INK_MARK)}</span>
+          <span className="truncate text-[14px] leading-snug">{tool.area}</span>
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+      </Link>
+    </li>
+  )
+}
+
+/** One of the app's own screens, with the place it is in. */
+function PageRow({ page, query }: { page: AppPage; query: string }) {
+  const place = page.place ? PLACES.find(p => p.id === page.place)?.label : null
+  const where = place && place !== page.label ? place : null
+  return (
+    <li className={ROW_RULE} data-flip={`page:${page.to}`}>
+      <Link to={page.to} data-result className={cn('flex min-h-12 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
+        <LayoutGrid className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-[16px] font-semibold leading-snug">{highlightMatch(page.label, query, INK_MARK)}</span>
+          {where && <span className="truncate text-[14px] leading-snug">{where}</span>}
         </span>
         <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
       </Link>

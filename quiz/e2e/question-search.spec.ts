@@ -31,6 +31,33 @@ test.describe('search', () => {
     await expect(page).toHaveURL(/\/search\?/)
   })
 
+  test('opens from the header with the page it was opened on, which leads', async ({ page }) => {
+    // A wide screen: the search at the head of the rail.
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/tools')
+    await page.getByTestId('rail-search').click()
+    await expect(page).toHaveURL(/\/search\?from=%2Ftools/)
+    // Apply stays lit while the reader searches from it, and its tools come first.
+    await expect(page.getByTestId('place-rail').getByRole('link', { name: 'Apply' })).toHaveAttribute('aria-current', 'page')
+    await page.getByRole('searchbox', { name: 'Search' }).fill('chain ladder')
+    await expect(page.locator('#search-results section').first()).toHaveAttribute('aria-label', 'Tools')
+    // A screen's name finds the screen.
+    await page.getByRole('searchbox', { name: 'Search' }).fill('settings')
+    await expect(page.locator('#search-results section').first()).toHaveAttribute('aria-label', 'Go to')
+    await page.getByRole('link', { name: 'Settings' }).click()
+    await expect(page).toHaveURL(/\/settings$/)
+
+    // A phone: the magnifier in the top row, and Ctrl K from a concept's page.
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/dashboard')
+    await page.getByTestId('header-search').click()
+    await expect(page).toHaveURL(/\/search\?from=%2Fdashboard/)
+    await page.goto('/wiki/concept/Bayes+Theorem')
+    await page.keyboard.press('Control+k')
+    await expect(page).toHaveURL(/from=%2Fwiki%2Fconcept/)
+    await expect(page.getByRole('button', { name: /^Questions on Bayes/ })).toBeVisible()
+  })
+
   test('a result is not where Learn opens, and a concept opens on its study guide', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/search?q=p-004&tab=questions')

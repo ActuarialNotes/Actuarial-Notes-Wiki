@@ -1,0 +1,71 @@
+// The search in the header (lib/searchContext.ts): a button in the top row of
+// a phone and a row at the head of the rail on a wide screen, on every page
+// that draws either. Both open the one search (pages/Search.tsx) with the page
+// they were pressed on, so what that page is about comes first.
+
+import type { MouseEvent } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { Search as SearchIcon } from 'lucide-react'
+import { SEARCH_PATH, searchHref } from '@/lib/searchContext'
+import { cn } from '@/lib/utils'
+
+/** The id of the search's own field, which a press on the search itself goes to. */
+export const SEARCH_FIELD_ID = 'one-search-field'
+
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+
+/** The search's address from the page showing, and what a press does on the search itself. */
+function useHeaderSearch() {
+  const { pathname, search } = useLocation()
+  const onSearch = pathname === SEARCH_PATH
+  const onClick = (e: MouseEvent) => {
+    if (!onSearch) return
+    e.preventDefault()
+    const field = document.getElementById(SEARCH_FIELD_ID) as HTMLInputElement | null
+    field?.focus()
+    field?.select()
+  }
+  return { to: onSearch ? pathname + search : searchHref(pathname + search), onClick }
+}
+
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform ?? '')
+
+/** The search in a phone's top row: a magnifier beside the profile button. */
+export function SearchButton({ className }: { className?: string }) {
+  const { to, onClick } = useHeaderSearch()
+  return (
+    <Link
+      to={to}
+      onClick={onClick}
+      aria-label="Search"
+      title="Search"
+      data-testid="header-search"
+      className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10', FOCUS, className)}
+    >
+      <SearchIcon className="h-[22px] w-[22px]" strokeWidth={2.2} aria-hidden="true" />
+    </Link>
+  )
+}
+
+/** The search at the head of the rail: a field-shaped row that opens it, with its key. */
+export function RailSearch() {
+  const { to, onClick } = useHeaderSearch()
+  return (
+    <Link
+      to={to}
+      onClick={onClick}
+      data-testid="rail-search"
+      aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
+      className={cn(
+        'mb-3 flex h-11 shrink-0 items-center gap-2.5 rounded-full border-[1.5px] border-foreground pl-3.5 pr-2.5 text-base font-medium hover:bg-foreground/10',
+        FOCUS,
+      )}
+    >
+      <SearchIcon className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
+      <span className="min-w-0 flex-1 truncate">Search</span>
+      <kbd className="shrink-0 rounded-md border border-border px-1.5 font-sans text-[12px] font-semibold leading-5" aria-hidden="true">
+        {isMac ? '⌘K' : 'Ctrl K'}
+      </kbd>
+    </Link>
+  )
+}

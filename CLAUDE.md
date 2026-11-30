@@ -1873,7 +1873,16 @@ Other important `lib/` modules:
   marked — the one implementation the wiki search, the one search and Cowork all call (`INK_MARK`
   is the redesign's mark, the text colour filled).
 - `oneSearch.ts` / `appSearch.ts` — **the one search** (`/search`, `pages/Search.tsx`, lazy;
-  `docs/redesign-spec.md` §7a.4, R18), opened by Ctrl/⌘ K and by a concept's Practice button.
+  `docs/redesign-spec.md` §7a.4, R18), opened by Ctrl/⌘ K, by a concept's Practice button and from
+  **the header of every page** (`components/nav/HeaderSearch.tsx`: a magnifier in a phone's top row,
+  `PlaceTopRow`, and a Search row at the head of the rail). It covers study guides, concepts,
+  resources, questions, **tools** (a Tools tab) and the app's own screens (`lib/appPages.ts`, under
+  *Go to*), and is **context aware** (`lib/searchContext.ts`): the header opens it with `?from=<the
+  page>`, and that page decides which exam leads (an exam's study guide, a concept read for one,
+  Practice on one, else the exam in focus), the order of the kinds under All (Learn concepts,
+  Practice questions, Apply tools; a query naming a screen puts it first), what is offered before
+  anything is typed (the page's concept's or exam's questions, the tools), where Back goes, and which
+  place the rail keeps lit (`placeShown`). Learn's own field ends in a row into it.
   **Practice's own search row no longer opens it**: `components/practice/PracticeSearch.tsx` is a
   field under the top row that searches questions only, its Exam filter starting on the exam
   the page shows, with the results laid over the page (`PracticeSearchPanel`, lazy; the rows are

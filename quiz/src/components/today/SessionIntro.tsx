@@ -1,16 +1,19 @@
 // The session intro: what plays between Today's Start and the first question
-// (docs/redesign-spec.md §4, "Starting the session"). One screen, three beats.
+// (docs/redesign-spec.md §4, "Starting the session"). One screen that fills
+// from the top down.
 //
-// Today's concepts sit at the top as chips. First the misses drop into the
-// list, outlined. Then the draw, one question at a time: a question's row says
-// how many concepts it adds, and the chips it covers first fill in the plan's
-// tint and pulse, while one it tests that was already covered is only
-// outlined. Last, the top-up as one row, the step bar, and the quiz.
+// Today's concepts appear first. Every question on them riffles in above,
+// pushing the concepts down. Then the session is built from that list, one
+// question at a time: the list scrolls to the question and marks it, every
+// concept it tests lights up (the ones it covers first stay filled in the
+// plan's tint), and it joins "Your session" at the top, pushing the rest down
+// until the screen scrolls. The misses go in first; the top-up comes last.
 //
 // Nothing is decided here: `plan` is `planSessionQuiz`'s, and the quiz it
-// launches is that plan's ids. A tap anywhere skips it (as do its button and
-// Esc), and with reduced motion it shows its last frame for a moment and goes
-// on.
+// launches is that plan's ids. Skip (or a tap anywhere, or Esc) ends it, and
+// with reduced motion it shows its last frame for a moment and goes on. Each
+// beat has a time cap, so a big pool or a long session plays no longer than a
+// small one.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -22,24 +25,28 @@ import { cn } from '@/lib/utils'
 
 interface SessionIntroProps {
   plan: SessionQuizPlan
-  /** The session length, for the top-up's row and the closing line. */
+  /** The session length, for the closing line. */
   minutes: number
   /** Where Today's card was, so the intro grows out of it; null to fade in. */
   origin: DOMRect | null
   onDone: () => void
 }
 
-interface Row { key: string; n: string; label: string; note: string; kind: 'fix' | 'pick' | 'more' }
+interface Row { key: string; n: number; label: string; note: string; kind: 'fix' | 'cover' | 'fill' }
 
 const stepName = { fix: 'Fix mistakes', learn: 'Learn', review: 'Review' } as const
 
 /** A tap this soon after Start is the same press, not a skip. */
 const SKIP_GUARD_MS = 400
-/** The whole cover beat, however many questions it takes. */
-const COVER_MS = 3000
+/** Every wait is this much longer than the demo's quick pace: the calm pace. */
+const PACE = 1.4
+/** The longest each beat may take, before the pace. */
+const FIX_MS = 1400
+const RIFFLE_MS = 1300
+const COVER_MS = 4000
+const FILL_MS = 3000
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
-const list = (names: string[]) => names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
 
 export default function SessionIntro({ plan, minutes, origin, onDone }: SessionIntroProps) {
   useBodyScrollLock(true)
@@ -47,18 +54,23 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
   const n = plan.concepts.length
   const total = plan.ids.length
   const fromPool = plan.pool.length - plan.held.count
-  const coverPicks = plan.picks.filter(p => p.phase === 'cover')
-  const fillCount = plan.picks.length - coverPicks.length
+  const conceptsOf = useMemo(() => new Map(plan.pool.map(q => [q.id, q.concepts])), [plan.pool])
 
   const [grown, setGrown] = useState(!origin || reduce)
-  const [covered, setCovered] = useState<Set<number>>(new Set())
-  const [pulse, setPulse] = useState<Set<number>>(new Set())
-  const [touched, setTouched] = useState<Set<number>>(new Set())
+  const [conceptsIn, setConceptsIn] = useState(false)
+  const [poolIn, setPoolIn] = useState(false)
+  const [poolShown, setPoolShown] = useState(0)
   const [rows, setRows] = useState<Row[]>([])
-  const [line, setLine] = useState<{ key: number; body: ReactNode } | null>(null)
+  const [selected, setSelected] = useState<string | null>(null)
+  const [taken, setTaken] = useState<Set<string>>(new Set())
+  const [hit, setHit] = useState<Set<number>>(new Set())
+  const [covered, setCovered] = useState<Set<number>>(new Set())
+  const [line, setLine] = useState<ReactNode>(null)
   const [ready, setReady] = useState(false)
 
-  const listRef = useRef<HTMLOListElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
+  const poolRef = useRef<HTMLDivElement>(null)
+  const riffling = useRef(false)
   const doneRef = useRef(false)
   const finish = useCallback(() => {
     if (doneRef.current) return
@@ -72,70 +84,122 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
     if (performance.now() - openedAt.current > SKIP_GUARD_MS) finish()
   }, [finish])
 
-  // The newest row stays in view when the list outgrows its room.
+  // What no longer fits scrolls up off the top: the bottom (the list and the
+  // concepts) stays in view while the session grows above it.
   useEffect(() => {
-    const el = listRef.current
-    if (el) el.scrollTop = el.scrollHeight
-  }, [rows])
+    let frame = 0
+    const pin = () => {
+      const el = bodyRef.current
+      if (el) {
+        const over = el.scrollHeight > el.clientHeight + 1
+        el.classList.toggle('session-intro-overflow', over)
+        if (over) el.scrollTop = el.scrollHeight
+      }
+      frame = requestAnimationFrame(pin)
+    }
+    frame = requestAnimationFrame(pin)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  // While the list riffles in, its newest row stays in view.
+  useEffect(() => {
+    const box = poolRef.current
+    if (box && riffling.current) box.scrollTop = box.scrollHeight
+  }, [poolShown])
+
+  // The question being taken is scrolled to the middle of the list.
+  useEffect(() => {
+    const box = poolRef.current
+    if (!box || !selected) return
+    const el = box.querySelector<HTMLElement>(`[data-q="${CSS.escape(selected)}"]`)
+    if (el) box.scrollTo({ top: el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2, behavior: reduce ? 'auto' : 'smooth' })
+  }, [selected, reduce])
 
   // ── The timeline ──────────────────────────────────────────────────────────
   useEffect(() => {
     let cancelled = false
     const sleep = (ms: number) => new Promise<void>((resolve, reject) => {
-      window.setTimeout(() => (cancelled ? reject(new Error('cancelled')) : resolve()), reduce ? 0 : ms)
+      window.setTimeout(() => (cancelled ? reject(new Error('cancelled')) : resolve()), reduce ? 0 : ms * PACE)
     })
-    let lineKey = 0
-    const say = (body: ReactNode) => setLine({ key: ++lineKey, body })
-    const add = (row: Row) => setRows(r => [...r, row])
-    const names = (idx: number[]) => list(idx.map(i => plan.concepts[i].name))
+    const coverPicks = plan.picks.filter(p => p.phase === 'cover')
+    const fillPicks = plan.picks.filter(p => p.phase === 'fill')
+    let num = 0
+    const add = (row: Omit<Row, 'n'>) => setRows(r => [...r, { ...row, n: ++num }])
 
     const run = async () => {
       await sleep(30)
       setGrown(true)
-      await sleep(520)
-      let num = 0
+      await sleep(450)
 
-      // 1. The misses go first.
+      // Today's concepts, alone at the top.
+      setLine("Today's concepts.")
+      setConceptsIn(true)
+      await sleep(650)
+
+      // Every question on them, riffled in above the concepts.
+      setLine(`Every question that tests one of them.`)
+      setPoolIn(true)
+      riffling.current = true
+      const len = plan.pool.length
+      const slow = Math.min(6, len)
+      for (let k = 1; k <= slow; k++) { setPoolShown(k); await sleep(70) }
+      const steps = Math.max(1, Math.min(len - slow, Math.round(RIFFLE_MS / 22)))
+      for (let s = 1; s <= steps && len > slow; s++) {
+        setPoolShown(slow + Math.round(((len - slow) * s) / steps))
+        await sleep(RIFFLE_MS / steps)
+      }
+      setPoolShown(len)
+      riffling.current = false
+      await sleep(250)
+      poolRef.current?.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+      await sleep(450)
+
+      // The misses open the session.
       if (plan.fix.length > 0) {
-        const each = Math.min(200, 1000 / plan.fix.length)
+        const each = Math.min(280, FIX_MS / plan.fix.length)
         for (const f of plan.fix) {
-          add({ key: `f:${f.id}`, n: String(++num), label: f.label, note: f.concept ? `Fix · ${f.concept}` : 'Fix', kind: 'fix' })
+          add({ key: `f:${f.id}`, label: f.label, note: f.concept ? `Fix · ${f.concept}` : 'Fix', kind: 'fix' })
           await sleep(each)
         }
-        say(plan.fix.length === 1 ? <><b>Your mistake</b> goes first.</> : <><b>Your {plan.fix.length} mistakes</b> go first.</>)
+        setLine(plan.fix.length === 1 ? <><b>Your mistake</b> goes first.</> : <><b>Your {plan.fix.length} mistakes</b> go first.</>)
         await sleep(500)
       }
 
-      // 2. The cover: each question fills in what it covers first.
-      const per = Math.min(500, COVER_MS / Math.max(1, coverPicks.length))
+      // Then each question, taken from the list.
       const done = new Set<number>()
-      for (let p = 0; p < coverPicks.length; p++) {
-        const pick = coverPicks[p]
-        add({ key: `c:${pick.id}`, n: String(++num), label: pick.label, note: `+${pick.covered.length} new`, kind: 'pick' })
-        await sleep(per * 0.3)
-        const also = plan.pool.find(q => q.id === pick.id)?.concepts.filter(c => done.has(c)) ?? []
-        for (const c of pick.covered) done.add(c)
+      const coverK = Math.min(1, COVER_MS / Math.max(1, coverPicks.length * 1000))
+      const fillK = Math.min(1, FILL_MS / Math.max(1, fillPicks.length * 500))
+      for (const pick of plan.picks) {
+        const cover = pick.phase === 'cover'
+        const k = cover ? coverK : fillK
+        const tests = conceptsOf.get(pick.id) ?? []
+        setSelected(pick.id)
+        await sleep((cover ? 380 : 200) * k)
         playSound('tick')
+        for (const c of pick.covered) done.add(c)
+        setHit(new Set(tests))
         setCovered(new Set(done))
-        setPulse(new Set(pick.covered))
-        setTouched(new Set(also))
-        const last = p === coverPicks.length - 1
-        if (last && done.size === n) say(<><b>All {n} covered</b> with {plural(coverPicks.length, 'question')}.</>)
-        else if (last) say(<><b>{done.size} of {n} covered</b> with {plural(coverPicks.length, 'question')}. No question tests the rest.</>)
-        else say(<>Covers {names(pick.covered)}.{also.length > 0 && ` Also tests ${names(also)}.`}{pick.overCap && ' Nothing else did.'}</>)
-        await sleep(per * 0.7)
-        setPulse(new Set())
-        setTouched(new Set())
+        if (cover) {
+          setLine(pick.covered.length === tests.length
+            ? `Tests ${plural(tests.length, 'concept')} not covered yet.${pick.overCap ? ' Nothing else did.' : ''}`
+            : `Tests ${plural(tests.length, 'concept')}, ${pick.covered.length} not covered yet.`)
+        } else setLine(`Tests ${pick.tests} of today's concepts.`)
+        await sleep((cover ? 420 : 220) * k)
+        add({ key: `q:${pick.id}`, label: pick.label, note: cover ? `+${pick.covered.length} new` : `tests ${pick.tests}`, kind: cover ? 'cover' : 'fill' })
+        setTaken(t => new Set(t).add(pick.id))
+        setSelected(null)
+        setHit(new Set())
+        if (pick === coverPicks[coverPicks.length - 1]) {
+          setLine(done.size === n
+            ? <><b>All {n} covered</b> with {plural(coverPicks.length, 'question')}.</>
+            : <><b>{done.size} of {n} covered</b> with {plural(coverPicks.length, 'question')}. No question tests the rest.</>)
+          await sleep(650)
+        } else await sleep((cover ? 200 : 80) * k)
       }
-      await sleep(250)
 
-      // 3. The top-up, as one row, and the session.
-      if (fillCount > 0) {
-        add({ key: 'more', n: '+', label: `${fillCount} more on the same concepts`, note: `${minutes} minutes`, kind: 'more' })
-      }
-      say(<><b>{plural(total, 'question')}</b> in {minutes} minutes.</>)
+      setLine(<><b>{plural(total, 'question')}</b> in {minutes} minutes.</>)
       setReady(true)
-      await sleep(1100)
+      await sleep(1200)
       if (reduce) await new Promise(res => window.setTimeout(res, 1500))
       if (!cancelled) finish()
     }
@@ -158,6 +222,8 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
   const groups = (['fix', 'learn', 'review'] as const)
     .map(k => ({ k, c: plan.ids.filter(id => plan.steps[id] === k).length }))
     .filter(g => g.c > 0)
+  const shownPool = plan.pool.slice(0, poolShown)
+  const poolCount = shownPool.filter(q => !q.held).length
 
   const overlay = (
     <div
@@ -171,7 +237,7 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
       onClick={tapToSkip}
     >
       <div className={cn(
-        'mx-auto flex h-full w-full max-w-[440px] flex-col px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-[max(20px,env(safe-area-inset-top))] transition-opacity duration-200 motion-reduce:transition-none',
+        'mx-auto flex h-full w-full max-w-[440px] flex-col px-[18px] pb-[max(18px,env(safe-area-inset-bottom))] pt-[max(22px,env(safe-area-inset-top))] transition-opacity duration-200 motion-reduce:transition-none',
         grown ? 'opacity-100 delay-300' : 'opacity-0',
       )}>
         <div className="flex items-center justify-between gap-3">
@@ -179,57 +245,106 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
           <button
             type="button"
             onClick={e => { e.stopPropagation(); finish() }}
-            className="rounded-full px-3 py-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-full border-[1.5px] border-border px-3.5 py-1.5 text-sm font-semibold hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Tap to skip
+            Skip
           </button>
         </div>
+        <p aria-live="polite" className="mt-1.5 min-h-[1.25rem] text-[13.5px] text-muted-foreground [&_b]:font-semibold [&_b]:text-foreground">{line}</p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5" aria-hidden="true">
-          {plan.concepts.map((c, i) => (
-            <span
-              key={c.name}
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-[10px] border-[1.5px] px-2 py-1 text-[13px] font-medium transition-[background-color,border-color] duration-300 motion-reduce:transition-none',
-                c.kind === 'learn' && 'border-dashed',
-                covered.has(i) ? 'border-tint bg-[color-mix(in_srgb,var(--tint)_14%,transparent)]' : touched.has(i) ? 'border-foreground' : 'border-border',
-                pulse.has(i) && !reduce && 'session-intro-pulse',
-              )}
-            >
-              {c.kind === 'review' && <LevelSquare state={c.state} size="sm" decorative />}
-              {c.name}
-              {c.kind === 'learn' && <span className="text-[11px] text-muted-foreground">New</span>}
-            </span>
-          ))}
-          {plan.held.count > 0 && plan.held.concept && (
-            <span className="inline-flex items-center gap-1.5 rounded-[10px] border-[1.5px] border-dotted border-border px-2 py-1 text-[13px] font-medium opacity-50">
-              {plan.held.concept} <span className="text-[11px] text-muted-foreground">Not today</span>
-            </span>
+        <div ref={bodyRef} className="mt-4 min-h-0 flex-1 overflow-hidden" aria-hidden="true">
+          {rows.length > 0 && (
+            <div className="session-intro-fold">
+              <div className="pb-[22px]">
+                <SectionLabel title="Your session"><span className="tabular-nums">{rows.length} of {total}</span></SectionLabel>
+                <ol className="flex flex-col">
+                  {rows.map(r => (
+                    <li key={r.key} className="session-intro-fold">
+                      <div className="pb-1.5">
+                        <div className="flex items-center gap-2.5 rounded-[10px] border-[1.5px] border-border px-2.5 py-1.5 text-[13px]">
+                          <span className={cn(
+                            'grid h-[18px] w-[18px] flex-none place-items-center rounded-[5px] text-[10.5px] font-bold',
+                            r.kind === 'fix' ? 'border-[1.5px] border-foreground' : 'bg-foreground text-background',
+                          )}>{r.n}</span>
+                          <span className="truncate font-semibold">{r.label}</span>
+                          <span className={cn('ml-auto whitespace-nowrap text-xs', r.kind === 'cover' ? 'font-semibold text-tint' : 'text-muted-foreground')}>{r.note}</span>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
           )}
+
+          {poolIn && (
+            <div className="session-intro-fold">
+              <div className="pb-[22px]">
+                <SectionLabel title="Questions on today's concepts"><span className="tabular-nums">{Math.min(poolCount, fromPool)}</span></SectionLabel>
+                <div
+                  ref={poolRef}
+                  className={cn(
+                    'relative max-h-[min(206px,28vh)] overflow-hidden rounded-[14px] border-[1.5px] border-border p-1 [perspective:600px]',
+                    poolShown > 6 && '[mask-image:linear-gradient(transparent,#000_14px,#000_calc(100%-14px),transparent)]',
+                  )}
+                >
+                  {shownPool.map(q => {
+                    const isTaken = taken.has(q.id)
+                    const isSel = selected === q.id
+                    return (
+                      <div
+                        key={q.id}
+                        data-q={q.id}
+                        className={cn(
+                          'session-intro-riffle flex items-center gap-2 rounded-[9px] border-[1.5px] px-2.5 py-1.5 text-[13px] transition-[background-color,border-color,opacity] duration-200',
+                          isSel ? 'border-foreground bg-muted' : 'border-transparent',
+                          (q.held || isTaken) && !isSel && 'opacity-[.35]',
+                        )}
+                      >
+                        <span className="whitespace-nowrap font-semibold">{q.label}</span>
+                        <span className={cn('truncate', isSel ? 'text-foreground' : 'text-muted-foreground')}>
+                          {q.concepts.map(c => plan.concepts[c].name).join(' · ')}
+                        </span>
+                        {isTaken && <span className="ml-auto flex-none text-xs">✓</span>}
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className={cn('transition-opacity duration-300 motion-reduce:transition-none', conceptsIn ? 'opacity-100' : 'opacity-0')}>
+            <SectionLabel title="Today's concepts">
+              <span><b className="font-semibold tabular-nums text-foreground">{covered.size} of {n}</b> covered</span>
+            </SectionLabel>
+            <div className="flex flex-wrap gap-1.5">
+              {plan.concepts.map((c, i) => (
+                <span
+                  key={c.name}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-[10px] border-[1.5px] px-2.5 py-1 text-[13px] font-medium transition-[background-color,border-color,box-shadow] duration-200 motion-reduce:transition-none',
+                    c.kind === 'learn' && !covered.has(i) && !hit.has(i) && 'border-dashed',
+                    hit.has(i) ? 'border-foreground shadow-[0_0_0_1.5px_hsl(var(--foreground))]' : covered.has(i) ? 'border-tint' : 'border-border',
+                    covered.has(i) && 'bg-[color-mix(in_srgb,var(--tint)_14%,transparent)]',
+                    hit.has(i) && !reduce && 'session-intro-pulse',
+                  )}
+                >
+                  {c.kind === 'review' && <LevelSquare state={c.state} size="sm" decorative />}
+                  {c.name}
+                  {c.kind === 'learn' && <span className="text-[11px] text-muted-foreground">New</span>}
+                </span>
+              ))}
+              {plan.held.count > 0 && plan.held.concept && (
+                <span className="inline-flex items-center gap-1.5 rounded-[10px] border-[1.5px] border-dotted border-border px-2.5 py-1 text-[13px] font-medium opacity-50">
+                  {plan.held.concept} <span className="text-[11px] text-muted-foreground">Not today</span>
+                </span>
+              )}
+            </div>
+          </div>
         </div>
 
-        <p className="mt-3 text-sm text-muted-foreground">
-          <b className="font-semibold tabular-nums text-foreground">{covered.size} of {n}</b> covered · from {plural(fromPool, 'question')}
-        </p>
-
-        <ol ref={listRef} className="mt-3 flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden">
-          {rows.map(r => (
-            <li key={r.key} className="session-intro-row flex flex-none items-center gap-2.5 rounded-xl border-[1.5px] border-border px-2.5 py-2 text-[13.5px]">
-              <span className={cn(
-                'grid h-5 w-5 flex-none place-items-center rounded-md text-[11px] font-bold',
-                r.kind === 'fix' ? 'border-[1.5px] border-foreground' : r.kind === 'more' ? 'bg-muted' : 'bg-foreground text-background',
-              )}>{r.n}</span>
-              <span className="truncate font-semibold">{r.label}</span>
-              <span className={cn('ml-auto whitespace-nowrap text-[12.5px]', r.kind === 'pick' ? 'font-semibold text-tint' : 'text-muted-foreground')}>{r.note}</span>
-            </li>
-          ))}
-        </ol>
-
-        <p aria-live="polite" className="mt-2.5 min-h-[1.25rem] flex-none text-[13.5px] text-muted-foreground [&_b]:font-semibold [&_b]:text-foreground">
-          {line && <span key={line.key} className="session-intro-row inline-block">{line.body}</span>}
-        </p>
-
-        <div className={cn('flex flex-none gap-1 pt-3 transition-opacity duration-300 motion-reduce:transition-none', ready ? 'opacity-100' : 'opacity-0')} aria-hidden={!ready}>
+        <div className={cn('flex flex-none gap-1 pt-3.5 transition-opacity duration-300 motion-reduce:transition-none', ready ? 'opacity-100' : 'opacity-0')} aria-hidden={!ready}>
           {groups.map(g => (
             <div key={g.k} className="flex min-w-0 flex-col gap-1" style={{ flex: g.c }}>
               <span className="whitespace-nowrap text-[11px] text-muted-foreground">{stepName[g.k]} · {g.c}</span>
@@ -241,4 +356,13 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
     </div>
   )
   return createPortal(overlay, document.body)
+}
+
+function SectionLabel({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="mb-2 flex justify-between gap-3 text-[12.5px] font-semibold text-muted-foreground">
+      <span>{title}</span>
+      {children}
+    </div>
+  )
 }

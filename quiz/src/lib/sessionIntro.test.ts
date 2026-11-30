@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from './parser'
-import { hasIntro, planSessionQuiz, questionShortName, randomComparison, seededRandom, type SessionQuizInput } from './sessionIntro'
+import { hasIntro, planSessionQuiz, questionShortName, type SessionQuizInput } from './sessionIntro'
 
 function q(id: string, concepts: string[], extra: Partial<Question> = {}): Question {
   return {
@@ -95,14 +95,6 @@ describe('planSessionQuiz', () => {
     expect(plan.concepts.every((_, i) => plan.picks.some(p => p.covered.includes(i)))).toBe(true)
   })
 
-  it('counts the questions each concept pair shares, and each concept’s', () => {
-    const plan = planSessionQuiz(input())
-    const idx = (n: string) => plan.concepts.findIndex(c => c.name === n)
-    const pair = plan.shared.find(([i, j]) => i === Math.min(idx('Alpha'), idx('Beta')) && j === Math.max(idx('Alpha'), idx('Beta')))
-    expect(pair?.[2]).toBe(1)
-    expect(plan.perConcept[idx('Alpha')]).toBe(3)
-  })
-
   it('is the same every time it is built', () => {
     expect(planSessionQuiz(input())).toEqual(planSessionQuiz(input()))
   })
@@ -110,26 +102,6 @@ describe('planSessionQuiz', () => {
   it('has an intro only with a draw over two or more concepts', () => {
     expect(hasIntro(planSessionQuiz(input()))).toBe(true)
     expect(hasIntro(planSessionQuiz(input({ learn: [], review: ['Alpha'] })))).toBe(false)
-  })
-})
-
-describe('randomComparison', () => {
-  it('reports how much a random draw of the same size misses', () => {
-    const pool = [
-      { id: 'a', label: 'a', concepts: [0], held: false },
-      { id: 'b', label: 'b', concepts: [1], held: false },
-      { id: 'c', label: 'c', concepts: [2], held: false },
-      { id: 'd', label: 'd', concepts: [0], held: false },
-      { id: 'e', label: 'e', concepts: [0], held: false },
-    ]
-    const r = randomComparison(pool, 3, 2, seededRandom(1))!
-    expect(r.missed).toBeGreaterThan(1)
-    expect(r.full).toBe(0)
-    expect(r.sample.length).toBeGreaterThan(0)
-  })
-
-  it('has nothing to compare when the draw is the whole pool', () => {
-    expect(randomComparison([{ id: 'a', label: 'a', concepts: [0], held: false }], 2, 1, seededRandom(1))).toBeNull()
   })
 })
 

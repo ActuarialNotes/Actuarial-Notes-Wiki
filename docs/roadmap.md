@@ -452,10 +452,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   goal counted in the reader's days of study, and streak freezes for sale. Open: answers are still
   as honest as the browser's `question_responses`, and banners are still browser-written.
 
-- **X16: the session intro (built 2026-11-30).** Today's Start plays two short screens before
-  the first question: what the session covers, step by step, then the draw of the fewest
-  questions covering every concept, on a ring of today's concepts with a log of each task and a
-  random draw for comparison. The quiz is drawn on Today and asked as shown. Adds one rule: no
+- **X16: the session intro (built 2026-11-30).** Today's Start plays one short screen before
+  the first question: today's concepts as chips, the misses first, then each question of the
+  draw filling in the concepts it covers first, until every concept is covered, then the
+  top-up as one row (simplified 2026-11-30). The quiz is drawn on Today and asked as shown. Adds one rule: no
   question brings in a New concept outside today's Learn unless nothing else is left.
   `docs/redesign-spec.md` §4.3. Open: whether it plays on every Start or once a day; whether
   a question testing mostly review concepts should count as Review (`lib/sessionSteps.ts` files

@@ -53,7 +53,7 @@ export interface IntroConcept {
 
 export interface IntroQuestion {
   id: string
-  /** "Fall 2015, Question 5", for the ticker. */
+  /** "Fall 2015, Question 5". */
   label: string
   /** Indexes into `concepts`. */
   concepts: number[]
@@ -75,15 +75,6 @@ export interface IntroPick {
   overCap: boolean
 }
 
-export interface RandomComparison {
-  /** Concepts a random draw of the same size misses, on average. */
-  missed: number
-  /** Share of random draws that cover every concept, 0 to 1. */
-  full: number
-  /** One typical random draw's missed concepts, by index. */
-  sample: number[]
-}
-
 export interface SessionQuizPlan {
   /** The quiz, in step order (Fix mistakes, Learn, Review). */
   ids: string[]
@@ -96,11 +87,6 @@ export interface SessionQuizPlan {
   held: { count: number; concept: string | null; conceptCount: number }
   /** The draw, in the order it was made. */
   picks: IntroPick[]
-  /** Concept pairs and how many questions test both: [i, j, count], i < j. */
-  shared: [number, number, number][]
-  /** Questions per concept, by index. */
-  perConcept: number[]
-  random: RandomComparison | null
 }
 
 /** "Fall 2015, Question 5", or the question's own name when it was sat on no paper. */
@@ -109,52 +95,8 @@ export function questionShortName(q: Pick<Question, 'id' | 'year' | 'session'>):
   return q.year ? `${sittingLabel(q.year, q.session)}, ${title}` : title
 }
 
-/** A seeded generator, so a plan is the same every time it is built. */
-export function seededRandom(seed: number): () => number {
-  let a = seed >>> 0
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0
-    let t = a
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-const RANDOM_TRIALS = 2000
-
-/** What a random draw of `n` from `pool` would have covered, against the plan's draw. */
-export function randomComparison(
-  pool: readonly IntroQuestion[],
-  conceptCount: number,
-  n: number,
-  random: () => number,
-): RandomComparison | null {
-  if (n <= 0 || pool.length <= n || conceptCount < 2) return null
-  let missedTotal = 0
-  let fullTotal = 0
-  const draws: number[][] = []
-  for (let t = 0; t < RANDOM_TRIALS; t++) {
-    const left = [...pool]
-    const seen = new Set<number>()
-    for (let k = 0; k < n; k++) {
-      const [q] = left.splice(Math.floor(random() * left.length), 1)
-      for (const c of q.concepts) seen.add(c)
-    }
-    const missed: number[] = []
-    for (let c = 0; c < conceptCount; c++) if (!seen.has(c)) missed.push(c)
-    missedTotal += missed.length
-    if (missed.length === 0) fullTotal++
-    if (draws.length < 50) draws.push(missed)
-  }
-  const missed = missedTotal / RANDOM_TRIALS
-  const typical = Math.max(1, Math.round(missed))
-  const sample = draws.find(d => d.length === typical) ?? draws.find(d => d.length > 0) ?? []
-  return { missed, full: fullTotal / RANDOM_TRIALS, sample }
-}
-
 /** Today's session as one quiz, with the record the intro plays. */
-export function planSessionQuiz(input: SessionQuizInput, seed = 1): SessionQuizPlan {
+export function planSessionQuiz(input: SessionQuizInput): SessionQuizPlan {
   const stateOf = new Map(input.standings.map(s => [s.name.toLowerCase(), s]))
   const learnKeys = new Set(input.learn.map(c => c.toLowerCase()))
   const concepts: IntroConcept[] = [
@@ -238,23 +180,11 @@ export function planSessionQuiz(input: SessionQuizInput, seed = 1): SessionQuizP
   const fixIds = input.fix.map(f => f.id).filter(id => byId.has(id))
   const { ids, steps } = sessionQuizSteps(fixIds, chosen, input.learn)
 
-  const shared: [number, number, number][] = []
-  for (let i = 0; i < concepts.length; i++) {
-    for (let j = i + 1; j < concepts.length; j++) {
-      const n = pool.filter(p => p.concepts.includes(i) && p.concepts.includes(j)).length
-      if (n > 0) shared.push([i, j, n])
-    }
-  }
-  const perConcept = concepts.map((_, i) => pool.filter(p => p.concepts.includes(i)).length)
-
   let heldConcept: string | null = null
   let heldConceptCount = 0
   for (const [k, n] of heldBy) {
     if (n > heldConceptCount) { heldConcept = stateOf.get(k)?.name ?? k; heldConceptCount = n }
   }
-
-  const drawn = chosen.length
-  const random = randomComparison(pool.filter(p => !p.held), concepts.length, drawn, seededRandom(seed))
 
   return {
     ids,
@@ -264,9 +194,6 @@ export function planSessionQuiz(input: SessionQuizInput, seed = 1): SessionQuizP
     pool,
     held: { count: heldIds.size, concept: heldConcept, conceptCount: heldConceptCount },
     picks,
-    shared,
-    perConcept,
-    random,
   }
 }
 

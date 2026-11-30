@@ -1653,11 +1653,12 @@ Other important `lib/` modules:
 - `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
   the session"): `planSessionQuiz` draws today's session as one quiz on Today — the misses, the
   fewest questions covering every concept (`selectQuestionsForCoverage`, whose `onPick` reports
-  each pick), the top-up — and returns the record the intro plays (the pool, each pick, the
-  questions held back, concept pairs' shared counts, a seeded random draw for comparison). Its
+  each pick), the top-up — and returns the record the intro plays (the pool, each pick and what it covered first, the
+  questions held back). Its
   one new rule: no question brings in a New concept outside today's Learn, unless nothing else
   is left. Start hands the ids to the builder (`SessionMistakes.quiz`), which launches them as
-  they are. The intro is `components/today/SessionIntro.tsx` (lazy; a tap anywhere skips it;
+  they are. The intro is `components/today/SessionIntro.tsx` (lazy, one screen: the concepts
+  as chips, each question filling in the ones it covers first; a tap anywhere skips it;
   reduced motion shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
 - `readingRoutes.ts` — **readings in the daily study plan** (`docs/study-plan-generation.md`,
   "Readings"): Today's card lists a **Read** step above the session's steps, the fewest readings

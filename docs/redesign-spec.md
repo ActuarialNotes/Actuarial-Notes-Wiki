@@ -212,14 +212,17 @@ This is the part with new logic. Put it in `lib/todaySession.ts`, pure and teste
 - **Carry-over:** what doesn't fit stays outstanding and is offered again tomorrow.
 
 **Starting the session** (built 2026-11-30): Start plays a short intro before the first
-question (`components/today/SessionIntro.tsx`, lazy; about 9 seconds; a tap anywhere skips it, as do
-**Tap to skip** at the top and Esc; with reduced motion, its last frame for a moment). Two screens. *Today's session*: the
-card grows to fill the screen and its steps open in turn, each concept lit in the plan's tint
-(at most 8 a row, then "6 more"). *Choosing your questions*: today's concepts on a ring, every
-question on them a dot between the concepts it tests, a line between two concepts as thick as
-the questions they share; the draw replayed as it was made, with a log above it keeping each
-finished task (newest at the foot, a spinner and a ticker on the one in progress), and a random
-draw of the same size for comparison. The quiz is drawn on Today (`planSessionQuiz` in
+question (`components/today/SessionIntro.tsx`, lazy; about 4 seconds; a tap anywhere skips it, as do
+**Tap to skip** at the top and Esc; with reduced motion, its last frame for a moment). One screen,
+*Picking your questions*, grown out of Today's card: today's concepts as chips at the top (Learn
+dashed, Review with its level square, a concept the New-concept rule holds back greyed as *Not
+today*), "N of M covered · from K questions" under them, then three beats. The misses drop into the
+list first, outlined. Then the draw, one question at a time (about 3 seconds in all): its row says
+"+N new", the chips it covers first fill in the plan's tint and pulse, and a chip it tests that was
+already covered is only outlined, which is what shows why that question was taken. Last, the
+top-up as one row ("+5 more on the same concepts"), "N questions in M minutes", the Fix / Learn /
+Review bar, and the quiz. (It replaced a two-screen version, 2026-11-30, with a ring of concepts, a
+log and a random draw for comparison: too much to read in the time.) The quiz is drawn on Today (`planSessionQuiz` in
 `lib/sessionIntro.ts`, over `selectQuestionsForCoverage`'s `onPick` trace) and handed to the
 builder as ids (`SessionMistakes.quiz`), so what the intro shows is what is asked. It adds one
 rule to the draw: **no question brings in a New concept that isn't one of today's Learn

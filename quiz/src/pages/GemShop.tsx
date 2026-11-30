@@ -29,6 +29,7 @@ import { Input } from '@/components/ui/input'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { backLabel, useBack } from '@/hooks/useBack'
 import { cn } from '@/lib/utils'
+import { PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
 
 // The Custom Badge is in the catalogue but nothing draws a profile badge yet,
 // so it isn't offered: a reader would pay 100 gems for something shown
@@ -462,7 +463,7 @@ export default function GemShop() {
                           <Lock className="h-3.5 w-3.5" />Get {charDef?.label} first
                         </Button>
                       ) : cosmetic.proOnly && !isPro ? (
-                        <Button size="sm" variant="outline" onClick={() => navigate('/upgrade')} className="w-full gap-1.5">
+                        <Button size="sm" variant="outline" onClick={() => navigate('/upgrade')} className={cn('w-full gap-1.5', PRO_LOCKED_EDGE)}>
                           <Lock className="h-3.5 w-3.5" />Upgrade to buy
                         </Button>
                       ) : canAfford ? (

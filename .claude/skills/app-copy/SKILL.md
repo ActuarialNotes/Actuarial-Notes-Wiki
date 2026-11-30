@@ -207,11 +207,20 @@ Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first. An entry not yet reviewed by the maintainer says so; it
 stands until they decide.
 
-By screen: **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-11-30 · Gem Shop · The demo's sample banner, "Loss Ratio Fan", is not funny. *The
+  rewrite below is not yet reviewed.* The characters' quotes were rewritten as dry jokes in
+  each animal's voice, each landing on a real piece of the exam (Fox: "I don't guess. I
+  estimate, with a confidence interval."; Owl: "I've read Friedland twice. On purpose."), the
+  goal is "16 right answers away", a banner is collected ("Collect and wear", not "Claim"),
+  the custom banner's limit is "letters and spaces" (on a page of animals, "characters" is
+  the animals), and the plan bonus row is drawn only for Pro. → A joke in the app is one
+  actuarial fact said deadpan, in the character's voice; a label with "Fan" or "Lover" in it
+  is a placeholder, not a joke.
 - 2026-11-29 · Upgrade page, fourth review · Headline is now "Pace your Exam 5 study
   plan to your exam date." (was "Pace your Exam 5 study to your exam date."). → What Pro
   paces is the plan; name the thing, not the activity.

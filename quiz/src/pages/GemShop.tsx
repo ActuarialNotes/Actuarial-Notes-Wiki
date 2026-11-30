@@ -431,7 +431,8 @@ export default function GemShop() {
         <RowGroup title="Earn gems">
           <Row label="A right answer" value="1 gem" to="/" testId="gem-earn-answer" />
           <Row label="A daily quest" value={QUEST_RANGE} to="/you" />
-          <Row label="Today’s Study Plan" value="The day’s gems, twice" to="/dashboard" />
+          {/* The plan bonus is paid only where there is a plan: Pro's (hooks/useDailyPlanBonus.ts). */}
+          {isPro && <Row label="Today’s Study Plan" value="Pays the day’s gems again" to="/dashboard" />}
         </RowGroup>
       </div>
 
@@ -565,7 +566,7 @@ function GoalCard({
       </button>
       <Meter ratio={balance / goal.price} className="mt-4" label={`${balance} of ${goal.price} gems`} />
       <p className="mt-3 text-[15px]">
-        <span className="font-bold tabular-nums">{left}</span> more right {left === 1 ? 'answer' : 'answers'} and it’s yours.
+        <span className="font-bold tabular-nums">{left}</span> right {left === 1 ? 'answer' : 'answers'} away.
       </p>
     </section>
   )
@@ -660,7 +661,7 @@ function ItemPopup({
             <Meter ratio={balance / item.price} className="mt-2" />
             {state === 'short' && (
               <p className="mt-2 text-[15px]">
-                <span className="font-bold tabular-nums">{left}</span> more right {left === 1 ? 'answer' : 'answers'} to go.
+                <span className="font-bold tabular-nums">{left}</span> right {left === 1 ? 'answer' : 'answers'} away.
               </p>
             )}
             {state === 'needs-character' && (
@@ -744,7 +745,7 @@ function Banners({
               ) : owned ? (
                 <Button variant="edge" onClick={() => onEquip({ id: banner.id })} disabled={busy} className="w-full">{busy ? spin : 'Wear it'}</Button>
               ) : earned ? (
-                <Button variant="edge" onClick={() => onUnlock(banner.id)} disabled={busy} className="w-full">{busy ? spin : 'Claim and wear'}</Button>
+                <Button variant="edge" onClick={() => onUnlock(banner.id)} disabled={busy} className="w-full">{busy ? spin : 'Collect and wear'}</Button>
               ) : (
                 <p className="flex items-center gap-2 text-[15px]"><Lock className="h-4 w-4" aria-hidden="true" /> {total - done} to go</p>
               )}
@@ -769,7 +770,7 @@ function Banners({
               </Button>
             ) : (
               <Button variant="edge" onClick={() => onUnlock('beta_tester')} disabled={busyId === 'unlock-banner:beta_tester'} className="w-full">
-                {busyId === 'unlock-banner:beta_tester' ? spin : 'Claim and wear'}
+                {busyId === 'unlock-banner:beta_tester' ? spin : 'Collect and wear'}
               </Button>
             )
           ) : (
@@ -784,7 +785,7 @@ function Banners({
           {!ownsCustom && <Price gems={CUSTOM_BANNER_PRICE} className="text-[15px] font-bold" />}
         </div>
         <p className="text-[15px]">
-          {ownsCustom ? 'Yours. Changing the words is free.' : `Up to ${CUSTOM_BANNER_MAX_CHARS} characters, changed whenever you like.`}
+          {ownsCustom ? 'Yours. Changing the words is free.' : `Up to ${CUSTOM_BANNER_MAX_CHARS} letters and spaces. Changing them later is free.`}
         </p>
         <div className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
           <div className="flex min-h-[64px] items-center justify-center rounded-[14px] border-[1.5px] border-foreground px-4 py-3">
@@ -797,7 +798,7 @@ function Banners({
             <input
               value={customText}
               onChange={e => onCustomText(e.target.value.slice(0, CUSTOM_BANNER_MAX_CHARS))}
-              placeholder="Type your banner"
+              placeholder="Fully credible"
               maxLength={CUSTOM_BANNER_MAX_CHARS}
               className="min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-foreground/40"
             />
@@ -817,7 +818,7 @@ function Banners({
             </Button>
           ) : (
             <p className="text-[15px]">
-              <span className="font-bold tabular-nums">{gemsToGo(CUSTOM_BANNER_PRICE, balance)}</span> more right answers to go.
+              <span className="font-bold tabular-nums">{gemsToGo(CUSTOM_BANNER_PRICE, balance)}</span> right answers away.
             </p>
           )}
         </div>

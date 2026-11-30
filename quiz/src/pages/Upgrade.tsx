@@ -56,19 +56,19 @@ const BENEFITS: Benefit[] = [
     id: 'strategy',
     title: 'Study the Heaviest Topics First',
     body: 'Work through the syllabus in order, or start with the topics worth the most marks. Switch whenever you like and the plan is rebuilt to match.',
-    Art: () => <StrategyArt />,
+    Art: ({ exam }) => <StrategyArt sections={exam?.syllabusSections} />,
   },
   {
     id: 'listen',
     title: 'Listen to Your Study Plan as a Podcast',
     body: 'Hear the day’s concepts read aloud as one short episode, with your phone in your pocket. Each concept gets its definition, its key formulas and the trap to watch for.',
-    Art: ({ exam }) => <PodcastArt concept={exam?.concepts[1] ?? exam?.concepts[0]} />,
+    Art: ({ exam }) => <PodcastArt concept={exam?.concepts[1] ?? exam?.concepts[0]} concepts={exam?.concepts.slice(0, 4)} />,
   },
   {
     id: 'analytics',
     title: 'Analyze Where You’re Losing Marks',
     body: 'See how often you’re right over 7, 30 or 90 days, and your time per question against the exam’s pace. Each syllabus section is listed with the marks it cost you, and on Exams 5 to 9, the points your written answers kept.',
-    Art: ({ exam }) => <AnalyticsArt section={exam?.sections[0]} />,
+    Art: ({ exam }) => <AnalyticsArt section={exam?.sections[0]} sections={exam?.sections} />,
   },
   {
     id: 'spreadsheet',

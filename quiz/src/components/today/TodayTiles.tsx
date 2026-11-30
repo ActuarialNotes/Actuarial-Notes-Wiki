@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 import { CalendarRange, ChevronLeft, ChevronRight, Lock } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
-import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
+import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
 import { dayTitle, weekSummary, type WeekDay } from '@/lib/todaySession'
 import type { PlanShare } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
@@ -348,7 +348,7 @@ export function AnalyticsTile({
 /** Analytics for a reader without Pro: a lock and the Pro tag in place of the figure. */
 export function AnalyticsLockedTile({ to }: { to: string }) {
   return (
-    <Link to={to} aria-label="Analytics, a Pro feature" data-testid="today-analytics" className={TILE}>
+    <Link to={to} aria-label="Analytics, a Pro feature" data-testid="today-analytics" className={cn(TILE, PRO_LOCKED_EDGE)}>
       <TileHead aside={<ProBadge />}>Analytics</TileHead>
       <Lock className="h-6 w-6" aria-hidden="true" />
       <span aria-hidden="true" className="flex h-4 items-end gap-[3px]">
@@ -369,6 +369,7 @@ export function PaceMyPlanRow({ to, dateLabel, className }: { to: string; dateLa
       className={cn(
         'flex h-[52px] items-center gap-3 rounded-2xl border-[1.5px] border-border px-5 text-[15px] font-medium',
         OUTLINE_TILE_PRESSABLE,
+        PRO_LOCKED_EDGE,
         className,
       )}
     >
@@ -399,7 +400,7 @@ export function AnalyticsLockedPanel({ to }: { to: string }) {
         <ChevronRight className="ml-auto h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
       </span>
       <span className="grid gap-3 xl:grid-cols-2">
-        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex flex-col gap-3 p-5')}>
+        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE, 'flex flex-col gap-3 p-5')}>
           <span className="text-sm font-semibold">Accuracy</span>
           <span className="flex items-center gap-2.5">
             <Lock className="h-6 w-6" aria-hidden="true" />
@@ -411,7 +412,7 @@ export function AnalyticsLockedPanel({ to }: { to: string }) {
             ))}
           </span>
         </span>
-        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex flex-col gap-3 p-5')}>
+        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE, 'flex flex-col gap-3 p-5')}>
           <span className="text-sm font-semibold">Priority study area</span>
           <span className="text-[15px] leading-normal">The topic costing you the most marks, and questions to practise on it.</span>
           <span aria-hidden="true" className="flex flex-col gap-2.5">

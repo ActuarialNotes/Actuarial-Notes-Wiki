@@ -1989,8 +1989,9 @@ summary .katex-display,
      of a page to fly on a path of its own; only the chrome — the rail, the
      phone header — stays still, as the frame the sheets move under.
 
-   The page stays live under the pictures (pointer-events: none), so a click
-   during a slide lands on the page that is arriving. */
+   The browser sends every press during a move to the root, whatever
+   pointer-events says, so lib/viewTransition.ts finishes the move on a press
+   and hands its click to the page that is arriving. */
 :root {
   --paper-duration: 400ms;
   /* The fallback, for a browser that can't draw linear(); the smear cut is

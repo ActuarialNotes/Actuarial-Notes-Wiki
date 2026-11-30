@@ -82,6 +82,20 @@ test.describe('tab-switch view transitions', () => {
     await expect(page.getByTestId('practice-exam')).toBeVisible()
   })
 
+  test('a tap while a move is still drawing is not lost', async ({ page }) => {
+    await page.goto('/dashboard')
+    const places = page.getByRole('navigation', { name: 'Places' })
+    const learn = places.getByRole('link', { name: 'Learn' })
+    const apply = places.getByRole('link', { name: 'Apply' })
+    await expect(apply).toBeVisible()
+    const box = await apply.boundingBox()
+    await learn.click()
+    // Mid-move, every press goes to the root; the second tap must still land.
+    await page.waitForFunction(() => !!document.documentElement.dataset.paper)
+    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
+    await page.waitForURL(url => url.pathname === '/apply')
+  })
+
   test('a move onto a page that redraws its top row runs to its end', async ({ page }) => {
     // On a phone the exam at the left and the profile button are held still
     // through a move. An exam's study guide learns what stands at the left a

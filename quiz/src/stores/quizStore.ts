@@ -3,7 +3,7 @@ import { questionCredit } from '@/lib/parser'
 import type { Question, QuizMode, SelfGrade } from '@/lib/parser'
 import { supabase } from '@/lib/supabase'
 import { applyAnswer, decayIfStale, emptyRecord, sanitizeMasteryState, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
-import { mergeLocalMastery } from '@/lib/localMasteryStore'
+import { GUEST_MASTERY_ID, mergeLocalMastery } from '@/lib/localMasteryStore'
 import { slugForLink } from '@/lib/conceptMatch'
 import { appendTodayLevelUps, addDailyGems, addDailyQuizStats, appendTodayAnsweredIds } from '@/lib/dailyProgressStore'
 import { recordStreakActivity } from '@/lib/streakStore'
@@ -406,10 +406,13 @@ function computeMasteryTransitions(
   responses: Record<string, { chosen: string }>,
   priorRecords: ConceptMasteryRecord[],
   manualGrades: Record<string, SelfGrade> = {},
+  /** Handed the records as they stand after the answers (a visitor's are kept in the browser). */
+  keep?: (records: ConceptMasteryRecord[]) => void,
 ): MasteryTransition[] {
+  // Keyed by exam and concept: a concept on two exams has a record on each.
   const bySlug = new Map<string, ConceptMasteryRecord>()
   for (const r of priorRecords) {
-    bySlug.set(r.concept_slug.toLowerCase(), r)
+    bySlug.set(`${r.exam_id}::${r.concept_slug.toLowerCase()}`, r)
   }
 
   // Simulate answers in question order, accumulating state per concept
@@ -426,7 +429,7 @@ function computeMasteryTransitions(
     const isHard = q.difficulty === 'hard'
 
     for (const conceptSlug of conceptsForQuestion(q)) {
-      const key = conceptSlug.toLowerCase()
+      const key = `${examId}::${conceptSlug.toLowerCase()}`
       const current = simulated.get(key) ?? bySlug.get(key) ?? emptyRecord('', examId, conceptSlug)
       const next = applyAnswer(current, { isCorrect, isHard, at: now })
       simulated.set(key, next)
@@ -454,7 +457,14 @@ function computeMasteryTransitions(
       })
     }
   }
+  keep?.([...simulated.values()])
   return transitions
+}
+
+// A visitor has no database: their mastery lives in this browser, under
+// GUEST_MASTERY_ID, where useConceptMastery reads it while signed out.
+function keepGuestMastery(records: ConceptMasteryRecord[]): void {
+  mergeLocalMastery(records.map(r => ({ ...r, user_id: GUEST_MASTERY_ID })))
 }
 
 export const LAST_SESSION_KEY = 'actuarial_last_session'
@@ -848,7 +858,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       // caller-provided priorMasteryRecords (localStorage). Fire the level-up
       // event so TodayCard reflects progress, then return early.
       const masteryTransitions = collectLevelledConcepts(
-        computeMasteryTransitions(questions, responses, priorMasteryRecords, manualGrades),
+        computeMasteryTransitions(questions, responses, priorMasteryRecords, manualGrades, keepGuestMastery),
       )
       const upward = masteryTransitions.filter(
         t => t.to === 'level1' || t.to === 'level2' || t.to === 'level3',
@@ -1130,7 +1140,7 @@ export async function recordReviewAnswers(
       masteryTransitions = computeMasteryTransitions(answered, responses, priorMasteryRecords, manualGrades)
     }
   } else {
-    masteryTransitions = computeMasteryTransitions(answered, responses, priorMasteryRecords, manualGrades)
+    masteryTransitions = computeMasteryTransitions(answered, responses, priorMasteryRecords, manualGrades, keepGuestMastery)
   }
   masteryTransitions = collectLevelledConcepts(masteryTransitions)
 

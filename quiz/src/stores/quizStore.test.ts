@@ -34,6 +34,7 @@ vi.mock('@/hooks/useFlashcards', () => ({
 }))
 
 import { useQuizStore, readLastSession } from './quizStore'
+import { GUEST_MASTERY_ID, readLocalMastery } from '@/lib/localMasteryStore'
 import type { Question } from '@/lib/parser'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 
@@ -125,6 +126,21 @@ describe('completeQuiz collects a card on reaching Level 1 (guest)', () => {
     expect(collect).toHaveBeenCalledWith('Accumulation Function', { silent: true })
     expect(addCard).not.toHaveBeenCalled()
     expect(readLastSession()?.masteryTransitions?.[0]?.collected).toBeUndefined()
+  })
+})
+
+describe('a visitor\'s mastery is kept in the browser', () => {
+  it('keeps the level a signed-out quiz reaches, and builds on it next time', async () => {
+    await finish([[question('q1', 'Accumulation Function'), 'A']])
+    const first = readLocalMastery(GUEST_MASTERY_ID)
+    expect(first).toEqual([
+      expect.objectContaining({ user_id: GUEST_MASTERY_ID, exam_id: 'FM', concept_slug: 'Accumulation Function', state: 'level1', correct_count: 1 }),
+    ])
+
+    await finish([[question('q2', 'Accumulation Function'), 'A']], first)
+    expect(readLocalMastery(GUEST_MASTERY_ID)[0]).toMatchObject({ correct_count: 2 })
+    // Nothing is kept under an account's id.
+    expect(readLocalMastery('')).toEqual([])
   })
 })
 

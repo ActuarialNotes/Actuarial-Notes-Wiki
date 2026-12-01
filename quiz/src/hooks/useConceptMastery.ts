@@ -3,7 +3,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import { sanitizeMasteryState, decayIfStale } from '@/lib/mastery'
-import { preferNewer, readLocalMastery, syncLocalMastery } from '@/lib/localMasteryStore'
+import { GUEST_MASTERY_ID, preferNewer, readLocalMastery, syncLocalMastery } from '@/lib/localMasteryStore'
 
 export interface UseConceptMasteryResult {
   records: ConceptMasteryRecord[]
@@ -25,7 +25,8 @@ export function useConceptMastery(): UseConceptMasteryResult {
   // Open on what this browser already holds (a quiz writes it before the
   // database), so a page arriving from a quiz shows its result on the first
   // frame rather than after the fetch. `loading` stays true until the fetch.
-  const [records, setRecords] = useState<ConceptMasteryRecord[]>(() => (userId ? readLocalMastery(userId) : []))
+  // A signed-out visitor's records are this browser's alone (quizStore keeps them).
+  const [records, setRecords] = useState<ConceptMasteryRecord[]>(() => readLocalMastery(userId ?? GUEST_MASTERY_ID))
   const [loading, setLoading] = useState(true)
   const [version, setVersion] = useState(0)
 
@@ -33,7 +34,7 @@ export function useConceptMastery(): UseConceptMasteryResult {
 
   useEffect(() => {
     if (!userId) {
-      setRecords([])
+      setRecords(readLocalMastery(GUEST_MASTERY_ID))
       setLoading(false)
       return
     }

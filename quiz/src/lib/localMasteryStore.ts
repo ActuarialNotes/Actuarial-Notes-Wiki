@@ -8,6 +8,9 @@ import { sanitizeMasteryState } from '@/lib/mastery'
 
 const KEY = 'actuarial_local_mastery_v1'
 
+/** The user id a signed-out visitor's records are kept under. */
+export const GUEST_MASTERY_ID = 'guest'
+
 type LocalStore = Record<string, ConceptMasteryRecord>
 
 function load(): LocalStore {

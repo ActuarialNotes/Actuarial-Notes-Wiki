@@ -106,9 +106,11 @@ function placeOrder(place: PlaceId | null): SearchKind[] {
 }
 
 /** The search's address, opened from the page at `from` (path and query), already holding `query`. */
-export function searchHref(from: string, query = ''): string {
+export function searchHref(from: string, query = '', start: { tab?: string; exam?: string | null } = {}): string {
   const params = new URLSearchParams()
   if (query.trim()) params.set('q', query.trim())
+  if (start.tab) params.set('tab', start.tab)
+  if (start.exam) params.append('exam', start.exam)
   const clean = cleanFrom(from)
   if (clean) params.set('from', clean)
   const qs = params.toString()
@@ -125,4 +127,74 @@ export function placeShown(pathname: string, search: string): PlaceId | null {
     if (from) return placeOf(from.split(/[?#]/)[0]!)
   }
   return placeOf(pathname)
+}
+
+/**
+ * Where the header's search opens from a page: on the questions of the exam
+ * the page shows when it is opened from Practice (`bank`, "Exam P"), on All
+ * with the page's own exam leading anywhere else.
+ */
+export function headerSearchHref(from: string, bank: string | null): string {
+  const path = from.split(/[?#]/)[0]!
+  if (placeOf(path) !== 'practice') return searchHref(from)
+  return searchHref(from, '', { tab: 'questions', exam: bank })
+}
+
+// ─── The search as an overlay ─────────────────────────────────────────────────
+//
+// The header opens the search over the page it was pressed on: the address is
+// the search's (`/search?…`, so Back closes it and a link to it still opens the
+// whole page), and the entry's state carries the page under it, which App.tsx
+// keeps drawing beneath. A search opened from a link or a reload with no such
+// state is a page of its own.
+
+/** The key on a history entry's state naming the page the search is laid over. */
+export const SEARCH_OVER = 'searchOver'
+
+/** The parts of a location the overlay keeps of the page under it. */
+export interface UnderLocation {
+  pathname: string
+  search: string
+  hash: string
+  state: unknown
+  key: string
+}
+
+/** The page the search at `location` is laid over, or null when it is a page of its own. */
+export function searchUnder(location: { pathname: string; state: unknown }): UnderLocation | null {
+  if (location.pathname !== SEARCH_PATH) return null
+  const state = location.state as Record<string, unknown> | null | undefined
+  const under = state && typeof state === 'object' ? state[SEARCH_OVER] : null
+  if (!under || typeof under !== 'object') return null
+  const u = under as Partial<UnderLocation>
+  if (typeof u.pathname !== 'string' || u.pathname === SEARCH_PATH) return null
+  return {
+    pathname: u.pathname,
+    search: typeof u.search === 'string' ? u.search : '',
+    hash: typeof u.hash === 'string' ? u.hash : '',
+    state: u.state ?? null,
+    key: typeof u.key === 'string' ? u.key : 'default',
+  }
+}
+
+/** The state a link opening the search over `location` carries. */
+export function searchOverState(location: UnderLocation): Record<string, unknown> {
+  const { pathname, search, hash, state, key } = location
+  return { [SEARCH_OVER]: { pathname, search, hash, state, key } }
+}
+
+/**
+ * Whether a move only lays the search over a page or lifts it off again: the
+ * page under it never moved, so nothing slides and the window keeps its place.
+ */
+export function isSearchOverlayMove(
+  from: { pathname: string; state: unknown; key: string } | null,
+  to: { pathname: string; state: unknown; key: string },
+): boolean {
+  if (!from) return false
+  const opening = searchUnder(to)
+  if (opening && from.pathname !== SEARCH_PATH) return true
+  const closing = searchUnder(from)
+  if (closing && to.pathname !== SEARCH_PATH && closing.key === to.key) return true
+  return !!opening && !!searchUnder(from)
 }

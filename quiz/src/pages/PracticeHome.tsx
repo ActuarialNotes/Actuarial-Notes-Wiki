@@ -16,7 +16,6 @@ import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyPar
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { PlaceTopRow } from '@/components/nav/Places'
-import { PracticeSearch } from '@/components/practice/PracticeSearch'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { useAllQuestions } from '@/hooks/useAllQuestions'
@@ -118,7 +117,6 @@ function Home() {
           <div className="mt-6"><AddExamPanel testId="practice-add-exam" /></div>
         ) : (
           <>
-            {topic && <PracticeSearch exam={topic} questions={questions} className="mt-4" />}
             <div className="-mx-2 mt-5 flex flex-col gap-2.5">
               <QuizCard topic={exam ? topic : ''} count={bankCount} />
               <FlashcardsCard examId={active?.examId ?? null} />

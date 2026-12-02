@@ -40,9 +40,9 @@ test.describe('wiki', () => {
   })
 
   test('All exams opens any exam\'s study guide without adding it', async ({ page }) => {
-    await page.goto('/wiki')
-    await page.getByTestId('exam-scope').getByRole('button', { name: 'All exams' }).click()
-    await expect(page).toHaveURL(/exams=all/)
+    // The exam switcher's Browse all exams leads here.
+    await page.goto('/wiki?exams=all')
+    await expect(page.getByRole('heading', { name: 'All exams' })).toBeVisible()
     await page.getByTestId('all-exams').getByRole('link', { name: /^Exam FM\b/ }).click()
     await expect(page).toHaveURL(/\/wiki\/exam\//)
     await expect(page.getByTestId('exam-page')).toBeVisible()

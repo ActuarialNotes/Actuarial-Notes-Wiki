@@ -8,7 +8,7 @@
 
 import { useId, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Plus } from 'lucide-react'
+import { LayoutGrid, Plus } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { AddExamFlow, ExamDateStep, examChoiceFor, examRowName, type ExamChoice } from '@/components/switcher/AddExamFlow'
@@ -26,6 +26,7 @@ import { wikiRoute } from '@/lib/wikiRoutes'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 import { holdFollowUps } from '@/lib/soundEngine'
+import { placeOf } from '@/lib/places'
 
 /** How long choosing an exam keeps the cues it causes quiet: the sheet closing, the page moving. */
 const SWITCH_COVERS_MS = 700
@@ -274,6 +275,22 @@ export default function ExamSwitcherSheet() {
         <button type="button" className={DASHED_ROW} onClick={() => setView({ kind: 'add', initial: null })}>
           <span className="flex w-11 justify-center"><Plus className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" /></span>
           Add an exam
+        </button>
+      )}
+      {!editing && (
+        // Every exam, each opened without adding it: Practice's from Practice,
+        // the study guides from anywhere else.
+        <button
+          type="button"
+          className={DASHED_ROW}
+          data-testid="switcher-all-exams"
+          onClick={() => {
+            close()
+            navigate(placeOf(location.pathname) === 'practice' ? `${QUIZ_SCREEN}?exams=all` : '/wiki?exams=all')
+          }}
+        >
+          <span className="flex w-11 justify-center"><LayoutGrid className="h-[22px] w-[22px]" strokeWidth={2.2} aria-hidden="true" /></span>
+          Browse all exams
         </button>
       )}
     </Popup>

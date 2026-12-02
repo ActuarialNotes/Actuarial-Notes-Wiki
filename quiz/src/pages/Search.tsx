@@ -14,7 +14,7 @@
 
 import { PRACTICE_EXAM_KEY } from '@/lib/practiceHome'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Calculator, ChevronRight, GraduationCap, History, LayoutGrid, Play, Search as SearchIcon, X } from 'lucide-react'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
@@ -137,6 +137,10 @@ const ADDRESS_SETTLE_MS = 200
 export default function Search() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
+  // Laid over a page, the entry's state names that page: a rewrite keeps it.
+  const entryState = useLocation().state
+  const entryStateRef = useRef(entryState)
+  entryStateRef.current = entryState
   const state = useMemo(() => searchStateFromParams(searchParams), [searchParams])
   const { tab, facets } = state
   const from = state.from
@@ -163,7 +167,7 @@ export default function Search() {
 
   const write = useCallback((next: SearchState) => {
     written.current = next.query
-    setSearchParams(searchParamsFromState(next), { replace: true })
+    setSearchParams(searchParamsFromState(next), { replace: true, state: entryStateRef.current })
   }, [setSearchParams])
   useEffect(() => {
     if (text === written.current) return

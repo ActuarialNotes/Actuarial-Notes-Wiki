@@ -44,7 +44,6 @@ import {
 import {
   papersCountDetail,
   practiceExamDetail,
-  QUIZ_SCREEN,
   settingPills,
   toggleTopic,
   toggleTopicConcept,
@@ -54,13 +53,13 @@ import {
 import { sessionQuizSteps, storeQuizSteps } from '@/lib/sessionSteps'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
-import { AddExamPanel, ExamScopeSwitch, examScopeFrom, type ExamScope } from '@/components/switcher/ExamScope'
+import { AddExamPanel, examScopeFrom } from '@/components/switcher/ExamScope'
+import { SearchButton } from '@/components/nav/HeaderSearch'
 import { useBuilderPool } from '@/hooks/useBuilderPool'
 import { useTodaysPlanQuiz } from '@/hooks/useTodaysPlanQuiz'
 import { QuizGamesPanel } from '@/components/landing/QuizGamesPanel'
 import { GAMES_ENABLED } from '@/lib/featureFlags'
 import { PlaceTopRow } from '@/components/nav/Places'
-import { PracticeSearch } from '@/components/practice/PracticeSearch'
 import { PracticeHeader } from '@/components/practice/PracticeHeader'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
 import { GROUND } from '@/components/ui/OutlineCard'
@@ -134,14 +133,6 @@ export default function Landing() {
 
   // The exam the page is on: the address's, else the exam in focus.
   const { topic, visiting, focusWithoutBank, hasExams, focusLoading } = useQuizExamScreen()
-  // Your exams or All exams (`?exams=all`). An exam opened from All exams that
-  // isn't one of the reader's is a visit, and keeps All exams lit.
-  const scope: ExamScope = examScopeFrom(searchParams) === 'all' || visiting ? 'all' : 'yours'
-  const changeScope = (next: ExamScope) => {
-    if (next === scope && !(next === 'all' && visiting)) return
-    navigate(next === 'all' ? `${QUIZ_SCREEN}?exams=all` : QUIZ_SCREEN)
-  }
-  const scopeSwitch = <ExamScopeSwitch value={scope} onChange={changeScope} className="mt-4" />
 
   const [selectedConcept, setSelectedConcept] = useState(initialConcept)
   // Empty is every topic; `null` is none, after the reader unticks them all.
@@ -499,9 +490,7 @@ export default function Landing() {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-all-exams">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          <PracticeHeader title="Quiz" />
-          <PlaceTopRow examKey={null} testId="practice-exam" profile={false} className="mt-3" />
-          {scopeSwitch}
+          <PracticeHeader title="All exams"><SearchButton className="lg:hidden" /></PracticeHeader>
           <div className="mt-6">
             <Suspense fallback={null}>
               <AllExamsList target="practice" />
@@ -524,7 +513,7 @@ export default function Landing() {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-empty">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          <PracticeHeader title="Quiz" />
+          <PracticeHeader title="Quiz"><SearchButton className="lg:hidden" /></PracticeHeader>
           <PlaceTopRow
             profile={false}
             className="mt-3"
@@ -533,7 +522,6 @@ export default function Landing() {
             testId="practice-exam"
             desk={!!focusWithoutBank}
           />
-          {scopeSwitch}
           {focusWithoutBank ? (
             <div className="mt-6 flex flex-col items-start gap-4" data-testid="quiz-no-bank">
               <p className="text-[17px] leading-normal">{focusWithoutBank.examLabel} has no practice questions yet.</p>
@@ -569,6 +557,7 @@ export default function Landing() {
               showing. The exam stays on a wide screen too: on a visit it isn't
               the exam the rail names. */}
           <PracticeHeader title="Quiz">
+            <SearchButton className="lg:hidden" />
             {currentExam && (
               <QuizExamInfoButton
                 exam={currentExam.value}
@@ -588,13 +577,10 @@ export default function Landing() {
             className="mt-3"
             desk
           />
-          {scopeSwitch}
 
           {status !== 'ready' && (
             <div className="mt-3 overflow-hidden rounded-xl"><ExamStatusBanner status={status} /></div>
           )}
-
-          <PracticeSearch exam={topic} questions={allQuestions} className="mt-5" />
 
           {currentExam?.progressKey && (
             <Suspense fallback={null}>

@@ -1,14 +1,19 @@
 // The profile button (docs/redesign-spec.md R2, §7b): the reader's character in
-// a ring, at the top right of a place on a phone. It opens You. On a wide
-// screen the rail's foot carries the same link (`PlaceRail`). A visitor, who
-// has no character yet, gets Sign in beside an empty ring.
+// a ring, at the top right of a place on a phone. It opens the account menu:
+// You (or Sign in, for a visitor), Settings, the Store, light or dark, and
+// Sign out. On a wide screen the rail's foot carries the way to You
+// (`PlaceRail`). A visitor, who has no character yet, gets an empty ring.
 //
 // It is the same control on every page, in the same place (20px in from the
 // right, 12px down: `PlaceTopRow` and Learn's search bar both put it there),
 // and `paper-chrome-profile` holds it still while the page under it moves.
 
-import { Link, useLocation } from 'react-router-dom'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
+import { toggleTheme, useTheme, type Theme } from '@/hooks/useTheme'
+import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { INK_MENU, INK_MENU_VALUE, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { YOU_PATH } from '@/lib/you'
 import { cn } from '@/lib/utils'
@@ -52,56 +57,156 @@ export function ProfileRing({ size }: { size: number }) {
   )
 }
 
+/** Light or dark, as two words the reader picks between in the menu. */
+const THEMES: readonly { value: Theme; label: string }[] = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+]
+
 export function ProfileButton({ claimable = 0, className }: {
   /** Quests finished and waiting to be collected, counted on the button. */
   claimable?: number
   className?: string
 }) {
-  const { signedIn } = useProfileName()
+  const { name, signedIn } = useProfileName()
+  const { signOut } = useAuth()
   const { pathname, search } = useLocation()
-  // One element carries the name for a visitor and an account alike: a named
-  // element replaced while a page move is drawing ends the move on the spot.
-  const shell = cn('paper-chrome-profile flex shrink-0 items-center gap-2', className)
-  if (!signedIn) {
-    // A visitor: Sign in, then the empty ring, which still opens You (what the
-    // browser keeps: the streak, the goal, quests, theme and sound).
-    return (
-      <span className={shell}>
-        <Link
-          to="/auth"
-          state={{ from: pathname + search }}
-          data-testid="profile-sign-in"
-          className="flex h-11 items-center rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold outline-none hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          Sign in
-        </Link>
-        <Link
-          to={YOU_PATH}
-          aria-label="You"
-          data-testid="profile-button"
-          className="block shrink-0 rounded-full outline-none transition-transform duration-150 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ProfileRing size={44} />
-        </Link>
-      </span>
-    )
+  const navigate = useNavigate()
+  const { theme } = useTheme()
+  const [open, setOpen] = useState(false)
+  const [place, setPlace] = useState<{ top: number; right: number } | null>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  const close = useCallback(() => setOpen(false), [])
+  // The menu hangs under the button, its right edge on the button's.
+  const toggle = () => {
+    const rect = buttonRef.current?.getBoundingClientRect()
+    if (rect) setPlace({ top: rect.bottom + 6, right: Math.max(8, window.innerWidth - rect.right) })
+    setOpen(o => !o)
+  }
+  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Node
+      if (menuRef.current?.contains(t) || buttonRef.current?.contains(t)) return
+      setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      buttonRef.current?.focus()
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const go = (to: string, state?: unknown) => {
+    setOpen(false)
+    navigate(to, state ? { state } : undefined)
   }
   const ready = claimable > 0 ? `. ${claimable} ${claimable === 1 ? 'quest' : 'quests'} to collect` : ''
+
   return (
-    <span className={shell}>
-    <Link
-      to={YOU_PATH}
-      aria-label={`You${ready}`}
-      data-testid="profile-button"
-      className="relative block shrink-0 rounded-full outline-none transition-transform duration-150 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <ProfileRing size={44} />
-      {claimable > 0 && (
-        <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-foreground px-1 text-[13px] font-bold leading-none text-ground tabular-nums" aria-hidden="true">
-          {claimable}
-        </span>
+    // One element carries the name for a visitor and an account alike: a named
+    // element replaced while a page move is drawing ends the move on the spot.
+    <span className={cn('paper-chrome-profile flex shrink-0 items-center', className)}>
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={toggle}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={signedIn ? `${name}, account${ready}` : 'Account'}
+        data-testid="profile-button"
+        className="relative block shrink-0 rounded-full outline-none transition-transform duration-150 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <ProfileRing size={44} />
+        {claimable > 0 && (
+          <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-foreground px-1 text-[13px] font-bold leading-none text-ground tabular-nums" aria-hidden="true">
+            {claimable}
+          </span>
+        )}
+      </button>
+      {open && place && (
+        <OverlayPortal>
+          <div
+            ref={menuRef}
+            role="menu"
+            aria-label="Account"
+            data-overlay-sound="menu"
+            data-testid="profile-menu"
+            style={{ top: place.top, right: place.right }}
+            className={cn('fixed z-[70] w-[min(17rem,calc(100vw-1rem))]', INK_MENU)}
+          >
+            {signedIn ? (
+              <button type="button" role="menuitem" onClick={() => go(YOU_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-you">
+                <ProfileRing size={28} />
+                <span className="min-w-0 flex-1 truncate">{name}</span>
+                {claimable > 0 && <span className={INK_MENU_VALUE}>{claimable} to collect</span>}
+              </button>
+            ) : (
+              <div className="p-3">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => go('/auth', { from: pathname + search })}
+                  data-testid="profile-sign-in"
+                  className="flex h-11 w-full items-center justify-center rounded-full bg-foreground text-[16px] font-bold text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  Sign in
+                </button>
+              </div>
+            )}
+            {!signedIn && (
+              <button type="button" role="menuitem" onClick={() => go(YOU_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-you">
+                <span className="flex-1">You</span>
+              </button>
+            )}
+            <button type="button" role="menuitem" onClick={() => go('/settings')} className={inkMenuItem(false)}>
+              <span className="flex-1">Settings</span>
+            </button>
+            <button type="button" role="menuitem" onClick={() => go('/store')} className={inkMenuItem(false)}>
+              <span className="flex-1">Store</span>
+            </button>
+            <div className="flex items-center gap-3 px-4 py-2.5">
+              <span className="flex-1 text-[17px] font-semibold">Theme</span>
+              <div role="radiogroup" aria-label="Theme" className="flex gap-1" data-testid="profile-menu-theme">
+                {THEMES.map(t => (
+                  <button
+                    key={t.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={theme === t.value}
+                    onClick={() => { if (theme !== t.value) toggleTheme() }}
+                    className={cn(
+                      'h-9 rounded-full px-3.5 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      theme === t.value ? 'bg-foreground font-bold text-background' : 'font-semibold hover:bg-foreground/10',
+                    )}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {signedIn && (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => { close(); void signOut() }}
+                className={inkMenuDanger()}
+              >
+                Sign out
+              </button>
+            )}
+          </div>
+        </OverlayPortal>
       )}
-    </Link>
     </span>
   )
 }

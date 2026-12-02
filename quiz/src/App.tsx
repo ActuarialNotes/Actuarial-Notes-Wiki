@@ -1,4 +1,4 @@
-import { Suspense, Component, useEffect, type ReactNode, type ErrorInfo } from 'react'
+import { Suspense, Component, useEffect, useMemo, useRef, type ReactNode, type ErrorInfo } from 'react'
 import { Routes, Route, Link, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom'
 import { usePageTracking } from '@/hooks/usePageTracking'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -44,7 +44,9 @@ import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
 import { drawsOwnTopRow } from '@/lib/places'
-import { SEARCH_PATH, searchHref } from '@/lib/searchContext'
+import { SEARCH_PATH, searchUnder } from '@/lib/searchContext'
+import { useHeaderSearch } from '@/components/nav/HeaderSearch'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { captureError } from '@/lib/errorMonitoring'
 import { lazyRoute } from '@/lib/lazyRoute'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -286,13 +288,57 @@ function QuizRoute() {
 function PageTracker() {
   usePageTracking()
   // A concept opened over one page doesn't follow the reader to the next.
-  const { pathname } = useLocation()
+  // The search laid over a page hasn't left it.
+  const { pathname } = useShownLocation()
   useEffect(() => { useConceptPopup.getState().closeIfLeft(pathname) }, [pathname])
   return null
 }
 
+/**
+ * The location the page is drawn from: the address, or, while the search is
+ * laid over a page (lib/searchContext.ts), the page under it.
+ */
+function useShownLocation() {
+  const location = useLocation()
+  return useMemo(() => {
+    const under = searchUnder(location)
+    return under ? { ...location, ...under } : location
+  }, [location])
+}
+
+/** The routes, drawn from the page shown, with the search laid over it when it is open there. */
+function ShownRoutes({ children }: { children: ReactNode }) {
+  const location = useLocation()
+  const shown = useShownLocation()
+  return (
+    <>
+      <Routes location={shown}>{children}</Routes>
+      {shown !== location && <SearchOverlay />}
+    </>
+  )
+}
+
+/** The search, over the page it was opened on. Back, or its own back arrow, lifts it off. */
+function SearchOverlay() {
+  useBodyScrollLock(true)
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search"
+      data-testid="search-overlay"
+      className="paper-scrim fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-ground lg:left-[var(--sidebar-width)]"
+    >
+      <Suspense fallback={null}><Search /></Suspense>
+    </div>
+  )
+}
+
 function GlobalKeyHandler() {
   const navigate = useNavigate()
+  const header = useHeaderSearch()
+  const headerRef = useRef(header)
+  headerRef.current = header
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -302,8 +348,8 @@ function GlobalKeyHandler() {
         // The search answers it itself, by going to its field (pages/Search.tsx).
         if (window.location.pathname === SEARCH_PATH) return
         e.preventDefault()
-        // Opened with the page it was pressed on, which orders what it finds.
-        navigate(searchHref(window.location.pathname + window.location.search))
+        // Opened over the page it was pressed on, which orders what it finds.
+        navigate(headerRef.current.to, { state: headerRef.current.state })
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -318,7 +364,7 @@ function GlobalKeyHandler() {
 // `lib/places.ts`. The padding at the foot keeps the page clear of the phone's
 // place bar (`--place-bar-height`, 0 where the bar isn't drawn).
 function Main({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation()
+  const { pathname } = useShownLocation()
   return (
     <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 pb-[var(--place-bar-height,0px)] focus:outline-none">
       {!drawsOwnTopRow(pathname) && <PlaceHeader />}
@@ -461,7 +507,6 @@ export default function App({ initialSession }: { initialSession: Session | null
     <PaperRouter preload={preloadRoute}>
       <PageTracker />
       <WarmStudyGuides />
-      <GlobalKeyHandler />
       <SoundEffects />
       <OverlaySound />
       <LoadingSound />
@@ -471,6 +516,7 @@ export default function App({ initialSession }: { initialSession: Session | null
         <FlashcardSync />
         <ExamProgressProvider>
           <AnalyticsTracker />
+          <GlobalKeyHandler />
           {/* The first tab stop: past the navigation to the page. */}
           <a
             href="#main-content"
@@ -486,7 +532,7 @@ export default function App({ initialSession }: { initialSession: Session | null
           <div className="min-h-screen bg-background text-foreground flex">
             <PlaceRail />
             <Main>
-              <Routes>
+              <ShownRoutes>
                 <Route path="/" element={<PracticeHome />} />
                 <Route path="/practice/quiz" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Landing /></Suspense></ErrorBoundary>} />
                 <Route path="/auth" element={<Auth />} />
@@ -591,7 +637,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                   <Route path="/design/base" element={<Suspense fallback={<WikiFallback />}><DesignBase /></Suspense>} />
                 )}
                 <Route path="*" element={<NotFound />} />
-              </Routes>
+              </ShownRoutes>
             </Main>
             <PlaceBar />
             <SwipeNav />

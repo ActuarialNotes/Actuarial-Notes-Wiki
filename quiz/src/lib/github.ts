@@ -1,3 +1,4 @@
+import type { RawCommit } from './pageEdits'
 const REPO = import.meta.env.VITE_GITHUB_REPO as string
 const BRANCH = import.meta.env.VITE_GITHUB_BRANCH as string
 const TOKEN = import.meta.env.VITE_GITHUB_TOKEN as string | undefined
@@ -88,6 +89,35 @@ interface GitTreeResponse {
  * otherwise hand the reader a link to `undefined`.
  */
 export const VAULT_REPO_URL = 'https://github.com/ActuarialNotes/Actuarial-Notes-Wiki'
+
+const VAULT_API = 'https://api.github.com/repos/ActuarialNotes/Actuarial-Notes-Wiki'
+
+/**
+ * The commits that touched one vault file since a moment, newest first — what
+ * the Fact Check panel's *Edited since the check* lists. The GitHub API, so
+ * limited to 60 requests an hour without a token: only ever called when a
+ * reader opens that panel on a stale page, and the panel says so when it fails.
+ */
+export async function fetchFileCommits(path: string, since: string): Promise<RawCommit[]> {
+  const params = new URLSearchParams({ path, since, per_page: '30' })
+  const res = await fetchWithTimeout(`${VAULT_API}/commits?${params}`, { headers: authHeaders() })
+  if (!res.ok) throw new Error(`Failed to list commits for ${path} (${res.status})`)
+  return res.json()
+}
+
+/** One commit's unified diff of one file, or '' when the commit carries none for it. */
+export async function fetchCommitPatch(sha: string, path: string): Promise<string> {
+  const res = await fetchWithTimeout(`${VAULT_API}/commits/${encodeURIComponent(sha)}`, { headers: authHeaders() })
+  if (!res.ok) throw new Error(`Failed to load commit ${sha} (${res.status})`)
+  const body = await res.json() as { files?: { filename: string; patch?: string }[] }
+  return body.files?.find((f) => f.filename === path)?.patch ?? ''
+}
+
+/** A vault file's history on GitHub. */
+export function githubHistoryUrl(path: string): string {
+  const encoded = path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')
+  return `${VAULT_REPO_URL}/commits/main/${encoded}`
+}
 
 /** A repo-relative vault path as a link a reader can open. */
 export function githubBlobUrl(path: string): string {

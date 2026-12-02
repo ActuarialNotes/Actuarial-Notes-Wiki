@@ -293,8 +293,8 @@ export function factCheckOverview(v: Verification | null | undefined): FactCheck
       return {
         headline: badge.label,
         sentence: date
-          ? `Edited since its last check on ${date}, so what is below describes the earlier version.`
-          : 'Edited since its last check, so what is below describes the earlier version.',
+          ? `Edited since its last check on ${date}. The edits come first below, and the rest of the record describes the earlier version.`
+          : 'Edited since its last check. The edits come first below, and the rest of the record describes the earlier version.',
       }
     case 'disputed':
       return { headline: badge.label, sentence: 'Sources disagree, or a critical issue is still open.' }

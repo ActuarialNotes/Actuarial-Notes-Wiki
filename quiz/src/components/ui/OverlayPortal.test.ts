@@ -92,7 +92,7 @@ describe('shared overlays', () => {
   })
 
   it('leaves the bars that share it without a backdrop of their own to drift', () => {
-    for (const rel of ['components/wiki/WikiFloatingSearch.tsx', 'components/cowork/CoworkTopBar.tsx']) {
+    for (const rel of ['components/cowork/CoworkTopBar.tsx']) {
       const src = read(rel)
       expect(src).toContain('SearchBackdrop')
       expect(src).not.toMatch(/fixed inset-0 z-/)

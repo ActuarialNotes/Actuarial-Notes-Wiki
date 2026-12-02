@@ -4,6 +4,7 @@ import { Router } from 'react-router-dom'
 import { createBrowserHistory, type BrowserHistory, type Location, type Action } from '@remix-run/router'
 import { canTransition, effectiveAction, isPageMove, paperMove, sheetInset, startViewTransition } from '@/lib/viewTransition'
 import { arrivalScroll, loadScrollMemory, rememberScroll, saveScrollMemory, type ScrollMemory } from '@/lib/routeScrollMemory'
+import { isSearchOverlayMove } from '@/lib/searchContext'
 import { currentHistoryIndex, recordNavigation, startNavTrail } from '@/hooks/useBack'
 
 function trailEntry(location: Location) {
@@ -147,6 +148,8 @@ export default function PaperRouter({
   useLayoutEffect(() => {
     const from = shownRef.current
     shownRef.current = state.location
+    // The search laid over a page, or lifted off it, leaves the page where it was.
+    if (isSearchOverlayMove(from, state.location)) return
     const top = arrivalScroll(memoryRef.current!, from, state.location, effectiveAction(state.action, state.location.state) as Action)
     if (top !== null) scrollToSettled(top)
   }, [state])
@@ -181,7 +184,8 @@ export default function PaperRouter({
 
       const byGesture = action === 'POP' && gestureDrewBack
       gestureDrewBack = false
-      const move = byGesture ? null : paperMove(from.pathname, location.pathname, effectiveAction(action, location.state), delta)
+      const overlay = isSearchOverlayMove(from, location)
+      const move = byGesture || overlay ? null : paperMove(from.pathname, location.pathname, effectiveAction(action, location.state), delta)
 
       if (!move || !canTransition()) {
         setState(next)

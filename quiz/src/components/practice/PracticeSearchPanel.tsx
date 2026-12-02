@@ -1,4 +1,4 @@
-// What Practice's search found (components/practice/PracticeSearch.tsx):
+// What a search of Practice's questions found:
 // questions only, the Exam filter starting on the exam the page shows, each
 // with a box to pick it, ending in the button that starts a quiz on them.
 // The matching, filters and draw are the one search's (lib/oneSearch.ts).
@@ -30,7 +30,7 @@ import { useFlipList } from '@/hooks/useFlipList'
 
 const FACETS_SHOWN: readonly QuestionFacet[] = ['exam', 'difficulty', 'type', 'source', 'sitting']
 
-/** The filters as they were left (components/practice/PracticeSearch.tsx), or the exam the page shows. */
+/** The filters as they were left , or the exam the page shows. */
 function startingFacets(exam: string, stored: Record<string, string[]> | undefined): FacetSelection {
   if (stored) {
     let facets = emptyFacets()

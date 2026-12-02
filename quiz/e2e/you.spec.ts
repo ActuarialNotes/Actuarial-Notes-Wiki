@@ -242,14 +242,17 @@ test.describe('You, on a phone', () => {
 })
 
 test.describe('the ways in to You', () => {
-  test('the profile button on a phone opens the profile', async ({ page }) => {
+  test('the profile button on a phone opens the account menu, and You from it', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await account(page)
     await page.goto('/dashboard')
     const badge = page.getByTestId('profile-button')
     await expect(badge).toBeVisible({ timeout: 30_000 })
-    await expect(badge).toHaveAccessibleName('You. 1 quest to collect')
+    await expect(badge).toHaveAccessibleName('Ada, account. 1 quest to collect')
     await badge.click()
+    const menu = page.getByTestId('profile-menu')
+    await expect(menu.getByRole('radio', { name: 'Dark' })).toBeVisible()
+    await menu.getByTestId('profile-menu-you').click()
     await expect(page).toHaveURL(/\/you$/)
     await expect(page.getByTestId('you-name')).toHaveText('Ada')
     // The cross goes back where the reader came from.

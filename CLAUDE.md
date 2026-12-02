@@ -553,11 +553,12 @@ before touching that area**:
   (`leagueTable`); `components/you/rows.tsx` the shared row, group, switch and top row. A visitor
   keeps what the browser keeps (level, streak, goal, quests; theme, sound, session length) and is
   asked to sign in for the rest. It replaced the level badge's popup, the old sidebar's theme and
-  sound buttons and its account menu; the ways in are the profile button on a phone and the foot
-  of the rail on a wide screen. Below `lg` the three screens have no place bar and no top row but
+  sound buttons and its account menu; the ways in are the profile button on a phone, which opens
+  the **account menu** (`components/nav/ProfileButton.tsx`: You, or Sign in for a visitor, then
+  Settings, the Store, Light / Dark and Sign out; 2026-12-02, replacing the Sign in pill beside it),
+  and the foot of the rail on a wide screen. Below `lg` the three screens have no place bar and no top row but
   their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again), and reworked by roadmap X12 (2026-11-29):
-  **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus, the question search
-  and two cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
+  **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus and two cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
   (the bank's count and the last quiz on it) and **Flashcards** (the exam in focus's cards as level
   squares and *Continue at*). The Quiz card opens the **Quiz screen** (`pages/Landing.tsx`,
   `/practice/quiz`, `QUIZ_SCREEN` in `lib/practiceHome.ts`): the setup popup, Practice Exam and
@@ -1152,7 +1153,7 @@ Other important `lib/` modules:
   joins it to what it draws: `components/practice/` (and the Games row, `components/landing/`).
   **The Quiz screen** (`docs/redesign-spec.md` §7a, built as Phase G; its own screen since X12) opens on the exam in focus
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in
-  focus; the exam at the top is the exam switcher, and the old exam list is gone): a search row that finds questions over the page (`PracticeSearch`); `QuizCard`, the reader's quiz as an
+  focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions): `QuizCard`, the reader's quiz as an
   outline (the count between a minus and a plus, typed when pressed, the time it should take, four
   pills that each say a setting's current value — `settingPills` — and Start, the page's one filled
   button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
@@ -1733,11 +1734,12 @@ Other important `lib/` modules:
   last two carry one switch, this exam or **All exams**. Pure and tested; the flows are
   `e2e/exam-switcher.spec.ts`. You, the league, Apply, Tools and the one search read the same
   hook. The parked onboarding tour's `quiz-exam-p` target went with the exam list; re-enabling the tour means re-pointing that step.
-  **Study Guides' home and Practice carry a Your exams / All exams switch** (`ExamScopeSwitch` in
-  `components/switcher/ExamScope.tsx`, `?exams=all`): All exams is every exam by society
-  (`AllExamsList.tsx`, lazy, over `addExamSections`), each opening its study guide (Learn) or its
-  questions (Practice, `/?topic=`, only exams with a bank) as a visit, never adding it; on Practice
-  a visit keeps All exams lit. A reader with no exams sees one **Add an exam** row
+  **All exams is the exam switcher's last row, Browse all exams** (2026-12-02; the Your exams / All
+  exams switch on Study Guides and Practice is gone): it opens `/wiki?exams=all`, or
+  `/practice/quiz?exams=all` from Practice — every exam by society (`AllExamsList.tsx`, lazy, over
+  `addExamSections`), each opening its study guide (Learn) or its questions (Practice, `/?topic=`,
+  only exams with a bank) as a visit, never adding it. `ExamScopeSwitch` is still Flashcards',
+  Resources' and Add cards' this-exam / all switch. A reader with no exams sees one **Add an exam** row
   (`AddExamPanel`, opening the switcher) on Today, Study Guides and Practice, never the inline flow.
 - `writtenGrades.ts` / `writtenFeedback.ts` — **written-answer feedback across attempts** (Pro,
   Exams 5 to 9; `docs/answer-checking.md`, "Feedback across attempts"). `writtenGrades.ts` turns a
@@ -1905,22 +1907,19 @@ Other important `lib/` modules:
   Practice on one, else the exam in focus), the order of the kinds under All (Learn concepts,
   Practice questions, Apply tools; a query naming a screen puts it first), what is offered before
   anything is typed (the page's concept's or exam's questions, the tools), where Back goes, and which
-  place the rail keeps lit (`placeShown`). Learn's own field ends in a row into it.
-  **Practice's own search row no longer opens it**: `components/practice/PracticeSearch.tsx` is a
-  field under the top row that searches questions only, its Exam filter starting on the exam
-  the page shows, with the results laid over the page (`PracticeSearchPanel`, lazy; the rows are
-  `components/search/QuestionRow.tsx`, shared with the page). **Its panel opens when the field is
-  entered**, on the exam's questions and their filters, before a word is typed; the page under it
-  is held still (`hooks/useBodyScrollLock.ts`) and the panel is as tall as the room under the
-  field, so one thing scrolls; and what was typed and filtered is kept for the history entry
-  (sessionStorage), so Back from a question finds the panel as it was left. Below `md` the open
-  search is the **whole screen** (fixed to the visual viewport: the field at the top, the
-  Practice button resting on the keyboard), since a panel hung in the page was moved about by
-  the phone's browser whenever the keyboard came or went. **Pressing a question's row ticks it
+  place the rail keeps lit (`placeShown`). **It is the only search field** (2026-12-02): Learn's
+  "Search concepts" field and Practice's "Search questions" field are gone, and **the header opens
+  it as an overlay over the page** (`SearchOverlay` in `App.tsx`): the address is still `/search?…`,
+  and the entry's state carries the page under it (`searchOverState` / `searchUnder` in
+  `lib/searchContext.ts`), which `ShownRoutes` keeps drawing beneath; Back lifts it off, and
+  `PaperRouter` neither slides nor scrolls for that move (`isSearchOverlayMove`). A `/search` link
+  or a reload with no such state is still a page of its own. From Practice it opens on the
+  Questions tab filtered to the exam showing (`headerSearchHref`). `PracticeSearchPanel` is still
+  the concept's Practice overlay's list (`components/practice/PracticeOverlay.tsx`; the rows are
+  `components/search/QuestionRow.tsx`, shared with the page). **Pressing a question's row ticks it
   for practice** on every surface; the chevron opens the whole question under the row (stem,
   options, parts, never an answer), which is where its own page is linked from. Question lists
-  load their next page as the reader nears the foot (`ShowMore`'s `auto`). Learn's search is laid out the same
-  way on a phone: the app's top row, then the field as a pill under it (`WikiFloatingSearch`). It
+  load their next page as the reader nears the foot (`ShowMore`'s `auto`). It
   replaced the old Search page, the Quiz tab's floating search and the Flashcards bar. The field,
   then four tabs with counts — All, Concepts, Resources, Questions — over every exam, the exam in
   focus's results first within each kind and a result from another exam labelled with it

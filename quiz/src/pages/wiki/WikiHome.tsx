@@ -2,11 +2,13 @@
 // stood here is the exam switcher's now: the page leads with the exam in focus
 // and the way to the reader's others, then the guides that belong to no exam,
 // the Resources shelf and the six credentials. The full ladder, with the
-// in-development exams folded, is Add an exam. A switch at the top shows All
-// exams instead: every exam's study guide, opened without adding it.
+// in-development exams folded, is Add an exam. The exam switcher's Browse all
+// exams opens it on All exams (`?exams=all`): every exam's study guide, opened
+// without adding it.
 
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ChevronLeft } from 'lucide-react'
 import { Compass, Microscope } from 'lucide-react'
 import { RESEARCH_TAB_ENABLED } from '@/lib/featureFlags'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
@@ -26,7 +28,7 @@ import { computeExamReadiness } from '@/lib/readiness'
 import { examStatus } from '@/lib/examStatus'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useExamSwitcher } from '@/stores/examSwitcher'
-import { AddExamPanel, ExamScopeSwitch, examScopeFrom, type ExamScope } from '@/components/switcher/ExamScope'
+import { AddExamPanel, examScopeFrom } from '@/components/switcher/ExamScope'
 
 const AllExamsList = lazy(() => import('@/components/switcher/AllExamsList'))
 
@@ -51,15 +53,8 @@ export default function WikiHome() {
   const openAt = useConceptPopup(s => s.openAt)
   const { active, activeKey, exams, loading: examsLoading } = useExamInFocus()
   const openSwitcher = useExamSwitcher(s => s.open)
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams] = useSearchParams()
   const scope = examScopeFrom(searchParams)
-  const changeScope = (next: ExamScope) => {
-    setSearchParams(params => {
-      if (next === 'all') params.set('exams', 'all')
-      else params.delete('exams')
-      return params
-    }, { replace: true })
-  }
   // Seeded from the bundle, so the Resources row's count is there on the first frame.
   const [index, setIndex] = useState<WikiIndexItem[]>(() => bundledWikiIndex() ?? [])
 
@@ -95,9 +90,17 @@ export default function WikiHome() {
 
   return (
     <div className="space-y-8">
-      <header>
-        <h1 className="truncate text-2xl font-bold tracking-tight">Study Guides</h1>
-        <ExamScopeSwitch value={scope} onChange={changeScope} className="mt-4 max-w-md" />
+      <header className="flex items-center gap-1">
+        {scope === 'all' && (
+          <Link
+            to="/wiki"
+            aria-label="Back to Study Guides"
+            className="-ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
+          </Link>
+        )}
+        <h1 className="truncate text-2xl font-bold tracking-tight">{scope === 'all' ? 'All exams' : 'Study Guides'}</h1>
       </header>
 
       {/* The exam in focus, and the way to the others; or every exam. */}

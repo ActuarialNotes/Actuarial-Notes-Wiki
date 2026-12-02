@@ -136,34 +136,26 @@ test.describe('practice home', () => {
     await expect(page.getByTestId('todays-plan-tile')).toHaveCount(0)
     await expect(page.getByText("Today's Study Plan")).toHaveCount(0)
     await expect(page.getByTestId('practice').getByRole('link', { name: /Flashcards/ })).toHaveCount(0)
-    // The search stays on Practice: its results are laid over the page,
-    // questions only, the Exam filter on the exam showing.
-    // A tap on the field is enough: the exam's questions and their filters open
-    // under it, with the field not yet focused (no keyboard on a phone).
-    await page.getByRole('button', { name: 'Search questions' }).click()
-    const search = page.getByRole('searchbox', { name: 'Search questions' })
-    await expect(search).not.toBeFocused()
-    const results = page.getByTestId('practice-search-results')
-    await expect(results.getByTestId('search-question').first()).toBeVisible({ timeout: 30_000 })
-    await expect(results.getByRole('button', { name: /Exam 5/ })).toBeVisible()
-    await search.fill('loss')
-    await expect(results.getByTestId('search-question').first()).toBeVisible({ timeout: 30_000 })
-    await expect(page).not.toHaveURL(/\/search/)
-    await expect(results.getByRole('button', { name: /Exam 5/ })).toBeVisible()
-    // A question opened from the results and left again finds them as they were.
-    // Pressing a row ticks it; the chevron opens the whole question, which links to its page.
-    const row = results.getByTestId('search-question').first()
-    await row.getByRole('checkbox').click()
-    await expect(row.getByRole('checkbox')).toHaveAttribute('aria-checked', 'true')
-    await expect(page).not.toHaveURL(/\/wiki\/question\//)
+    // The header's search opens over the page, on the questions of the exam showing.
+    await page.getByTestId('rail-search').click()
+    const overlay = page.getByTestId('search-overlay')
+    await expect(overlay).toBeVisible()
+    await expect(page).toHaveURL(/\/search\?tab=questions&exam=Exam(\+|%20)5/)
+    await expect(page.getByTestId('practice')).toBeAttached()
+    await overlay.getByRole('searchbox', { name: 'Search' }).fill('loss')
+    const row = overlay.getByTestId('search-question').first()
+    await expect(row).toBeVisible({ timeout: 30_000 })
+    // A question opened from the results and left again finds the search as it was.
     await row.getByRole('button', { name: 'Show the whole question' }).click()
     await row.getByRole('link', { name: 'Open question' }).click()
     await expect(page).toHaveURL(/\/wiki\/question\//)
     await page.goBack()
-    await expect(search).toHaveValue('loss')
-    await expect(results.getByTestId('search-question').first()).toBeVisible({ timeout: 30_000 })
-    await page.keyboard.press('Escape')
-    await expect(results).toHaveCount(0)
+    await expect(overlay.getByRole('searchbox', { name: 'Search' })).toHaveValue('loss')
+    // Back lifts it off the page it was opened on.
+    await page.goBack()
+    await expect(overlay).toHaveCount(0)
+    await expect(page).toHaveURL(/\/practice\/quiz\?topic=Exam(%20|\+)5$/)
+    await expect(page.getByTestId('practice')).toBeVisible()
   })
 
   test('the page opens on the exam in focus, and an address that names another exam is a visit', async ({ page }) => {
@@ -183,18 +175,14 @@ test.describe('practice home', () => {
   })
 
   test('All exams lists every exam with questions, and opens one without adding it', async ({ page }) => {
-    await page.goto('/practice/quiz')
-    const scope = page.getByTestId('exam-scope')
-    await expect(scope.getByRole('button', { name: 'Your exams' })).toHaveAttribute('aria-pressed', 'true')
-    await scope.getByRole('button', { name: 'All exams' }).click()
-    await expect(page).toHaveURL(/exams=all/)
+    // The exam switcher's Browse all exams leads here.
+    await page.goto('/practice/quiz?exams=all')
     const all = page.getByTestId('all-exams')
     await all.getByRole('button', { name: 'CAS' }).click()
     await all.getByRole('link', { name: /^Exam 5\b/ }).click()
     await expect(page.getByTestId('practice-exam')).toContainText('Exam 5')
-    // A visit keeps All exams lit; Your exams goes back to the reader's own.
-    await expect(page.getByTestId('exam-scope').getByRole('button', { name: 'All exams' })).toHaveAttribute('aria-pressed', 'true')
-    await page.getByTestId('exam-scope').getByRole('button', { name: 'Your exams' }).click()
+    // The visit added nothing.
+    await page.goto('/practice/quiz')
     await expect(page.getByTestId('practice-add-exam')).toBeVisible()
   })
 })

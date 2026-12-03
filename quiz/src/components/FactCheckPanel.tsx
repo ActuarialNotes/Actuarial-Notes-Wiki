@@ -18,6 +18,7 @@ import { PdfLinkButton } from '@/components/PdfLinkButton'
 import { ReportIssueModal } from '@/components/ReportIssueModal'
 import { FactCheckSection } from '@/components/FactCheckSection'
 import { FactCheckSources } from '@/components/FactCheckSources'
+import { FactCheckEdits } from '@/components/FactCheckEdits'
 import { AnswerabilitySection } from '@/components/AnswerabilitySection'
 import { cn } from '@/lib/utils'
 import {
@@ -50,6 +51,9 @@ import {
  * A reader opens this with three questions, and the panel answers them in the
  * order they are asked:
  *
+ *  0. For a stale page, **why does it need a re-check?** — **Edited since the
+ *     check** (`components/FactCheckEdits.tsx`), each edit after the check
+ *     with the lines it changed, unfolded and first.
  *  1. **Can I trust it?** — the verdict, in the banner of the sheet this is
  *     drawn in (`FactCheckBadge`): whether the page was checked, when, against
  *     how many sources, and how many issues are still open. Always on screen,
@@ -127,6 +131,11 @@ export function FactCheckPanel({
       {/* The verdict leads the sheet (`FactCheckBadge`'s banner); the record
           is one grouped surface of folding rows under it. */}
       <div className="overflow-hidden rounded-[18px] border border-border divide-y divide-border empty:hidden">
+        {/* Why a stale page needs a re-check: what was edited after it. */}
+        {verification?.status === 'stale' && verification.lastChecked && (
+          <FactCheckEdits contentPath={contentPath} lastChecked={verification.lastChecked} />
+        )}
+
         {summary && summary.open.length > 0 && (
           <FactCheckSection
             title="Open issues"

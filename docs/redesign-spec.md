@@ -217,11 +217,10 @@ beat capped so a big pool or a long session plays no longer; **Skip** at the top
 tap anywhere and Esc; with reduced motion, its last frame for a moment). One screen, *Picking your
 questions*, grown out of Today's card and filling from the top down. Today's concepts appear first,
 as chips (Learn dashed, Review with its level square, a concept the New-concept rule holds back
-greyed as *Not today*). Every question on them then riffles in above, one row after another like
-cards off a deck, pushing the concepts down. Then the session is built from that list: the misses
-first, then each question in turn, the list scrolling to it and marking it, every concept it tests
-lighting up (those it covers first stay filled in the plan's tint), and the question joining *Your
-session* at the top, pushing the list and the concepts down until the screen scrolls. A covering
+greyed as *Not today*). Then *All questions* with how many there are on them, a count and no list
+(2026-12-02: the list riffling in and scrolling to each pick was cut). Then the session is built:
+the misses first, then each question in turn joining *Your session* at the top, the concepts it
+covers first filling in the plan's tint, pushing the rest down until the screen scrolls. A covering
 question's row says "+N new", a top-up's "tests N". Last, "N questions in M minutes", the Fix /
 Learn / Review bar, and the quiz. (It replaced a two-screen version, 2026-11-30, with a ring of
 concepts, a log and a random draw for comparison: too much to read in the time.) The quiz is drawn on Today (`planSessionQuiz` in

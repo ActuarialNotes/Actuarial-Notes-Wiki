@@ -250,7 +250,7 @@ test.describe('the session intro', () => {
   test.use({ reducedMotion: 'no-preference' })
   test.setTimeout(90_000)
 
-  test('Start riffles in the questions, takes them one by one, and launches the quiz it drew', async ({ page }) => {
+  test('Start shows the concepts, the question count, then the questions picked, and launches the quiz it drew', async ({ page }) => {
     await setUp(page, true, 120)
     await page.goto('/dashboard')
     const start = page.getByTestId('today-start')

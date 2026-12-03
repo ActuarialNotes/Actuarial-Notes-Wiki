@@ -2,12 +2,10 @@
 // (docs/redesign-spec.md §4, "Starting the session"). One screen that fills
 // from the top down.
 //
-// Today's concepts appear first. Every question on them riffles in above,
-// pushing the concepts down. Then the session is built from that list, one
-// question at a time: the list scrolls to the question and marks it, every
-// concept it tests lights up (the ones it covers first stay filled in the
-// plan's tint), and it joins "Your session" at the top, pushing the rest down
-// until the screen scrolls. The misses go in first; the top-up comes last.
+// Today's concepts appear first, then how many questions there are on them
+// (a count, not a list). Then the session is built, one question at a time:
+// each joins "Your session" at the top, the concepts it covers first filling
+// in the plan's tint. The misses go in first; the top-up comes last.
 //
 // Nothing is decided here: `plan` is `planSessionQuiz`'s, and the quiz it
 // launches is that plan's ids. Skip (or a tap anywhere, or Esc) ends it, and
@@ -16,20 +14,19 @@
 // small one.
 //
 // It is heard as well as seen, on the desk's cues (docs/sound-design.md, "The
-// session intro"): the concepts dealt, the questions riffled and squared, each
+// session intro"): the concepts dealt, the question count put down, each
 // question ticked in pencil and slid onto the session with a wooden note a rung
 // higher than the last, an open fifth when every concept is covered, and
 // `launch` at the end, finishing the phrase Start's `begin` left open. Every
 // step lands on a grid of eighths at 84 bpm, `begin`'s own tempo, kept against
 // the clock rather than added up from timers, so the cues fall in time. Every
 // move is the smear cut (`lib/motion.ts`): held, skipped through in one frame,
-// settled; the list scrolls to each question on it too.
+// settled.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { LevelSquare } from '@/components/LevelSquare'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
-import { smearAt } from '@/lib/motion'
 import type { SoundEvent } from '@/lib/soundConfig'
 import { playSound, resetSoundCombo } from '@/lib/soundEngine'
 import type { SessionQuizPlan } from '@/lib/sessionIntro'
@@ -53,7 +50,6 @@ const EIGHTH = 60_000 / 84 / 2
 const SIXTEENTH = EIGHTH / 2
 /** The longest each part may take, in eighths. */
 const DEAL_EIGHTHS = 4
-const RIFFLE_EIGHTHS = 4
 const FIX_EIGHTHS = 4
 const COVER_EIGHTHS = 12
 const FILL_EIGHTHS = 8
@@ -66,20 +62,6 @@ function gridStep(eighths: number, count: number, min: number, max: number): num
   return Math.min(max, Math.max(min, Math.floor(raw / min) * min))
 }
 
-/** Scroll `box` to `top` on the smear: held, skipped through, settled. */
-function smearScroll(box: HTMLElement, top: number, ms: number) {
-  const from = box.scrollTop
-  if (Math.abs(top - from) < 1) return
-  const t0 = performance.now()
-  const step = (now: number) => {
-    if (!box.isConnected) return
-    const t = Math.min(1, (now - t0) / ms)
-    box.scrollTop = from + (top - from) * smearAt(t)
-    if (t < 1) requestAnimationFrame(step)
-  }
-  requestAnimationFrame(step)
-}
-
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
 export default function SessionIntro({ plan, minutes, origin, onDone }: SessionIntroProps) {
@@ -88,25 +70,16 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
   const n = plan.concepts.length
   const total = plan.ids.length
   const fromPool = plan.pool.length - plan.held.count
-  const conceptsOf = useMemo(() => new Map(plan.pool.map(q => [q.id, q.concepts])), [plan.pool])
 
   const [grown, setGrown] = useState(!origin || reduce)
   const [conceptsShown, setConceptsShown] = useState(0)
   const [poolIn, setPoolIn] = useState(false)
-  const [poolShown, setPoolShown] = useState(0)
   const [rows, setRows] = useState<Row[]>([])
-  const [selected, setSelected] = useState<string | null>(null)
-  const [taken, setTaken] = useState<Set<string>>(new Set())
-  const [hit, setHit] = useState<Set<number>>(new Set())
   const [covered, setCovered] = useState<Set<number>>(new Set())
   const [line, setLine] = useState<ReactNode>(null)
 
   const sessionRef = useRef<HTMLOListElement>(null)
   const conceptsRef = useRef<HTMLDivElement>(null)
-  const poolRef = useRef<HTMLDivElement>(null)
-  const riffling = useRef(false)
-  /** How long the list takes to scroll to the next question: one step of the grid. */
-  const scrollMs = useRef(EIGHTH)
   const doneRef = useRef(false)
   const finish = useCallback(() => {
     if (doneRef.current) return
@@ -138,35 +111,6 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
     frame = requestAnimationFrame(pin)
     return () => cancelAnimationFrame(frame)
   }, [])
-
-  // While the list riffles in, its newest row stays in view.
-  useEffect(() => {
-    const box = poolRef.current
-    if (box && riffling.current) box.scrollTop = box.scrollHeight
-  }, [poolShown])
-
-  // The question being taken is scrolled to the middle of the list.
-  useEffect(() => {
-    const box = poolRef.current
-    if (!box || !selected) return
-    const el = box.querySelector<HTMLElement>(`[data-q="${CSS.escape(selected)}"]`)
-    if (!el) return
-    const top = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2))
-    if (reduce) box.scrollTop = top
-    else smearScroll(box, top, scrollMs.current)
-  }, [selected, reduce])
-
-  // The concepts a question tests are scrolled into view as they light.
-  useEffect(() => {
-    const box = conceptsRef.current
-    if (!box || hit.size === 0) return
-    const first = Math.min(...hit)
-    const el = box.querySelector<HTMLElement>(`[data-c="${first}"]`)
-    if (!el) return
-    const top = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, el.offsetTop - 8))
-    if (reduce) box.scrollTop = top
-    else smearScroll(box, top, scrollMs.current)
-  }, [hit, reduce])
 
   // ── The timeline ──────────────────────────────────────────────────────────
   useEffect(() => {
@@ -208,25 +152,11 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
       await toBeat()
       await wait(EIGHTH)
 
-      // Every question on them, riffled in above the concepts, and squared.
-      setLine('Finding questions.')
+      // How many questions there are on them: the count, put down.
       setPoolIn(true)
-      riffling.current = true
-      const len = plan.pool.length
-      const steps = Math.max(1, Math.min(len, 24))
-      for (let s = 1; s <= steps; s++) {
-        setPoolShown(Math.round((len * s) / steps))
-        cue('ruffle')
-        await wait((RIFFLE_EIGHTHS * EIGHTH) / steps)
-      }
-      setPoolShown(len)
-      riffling.current = false
-      await toBeat()
+      setLine(<><b>{plural(fromPool, 'question')}</b> on them.</>)
       cue('putDown')
-      await wait(EIGHTH)
-      const box = poolRef.current
-      if (box) { if (reduce) box.scrollTop = 0; else smearScroll(box, 0, EIGHTH) }
-      await wait(EIGHTH)
+      await wait(2 * EIGHTH)
 
       // The misses open the session.
       if (plan.fix.length > 0) {
@@ -241,33 +171,23 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
         await wait(EIGHTH)
       }
 
-      // Then each question, taken from the list. A covering question is three
-      // steps: the list scrolls to it (held, then the cut), it is ticked and
-      // its concepts light, and it slides onto the session with its note.
+      // Then each question selected, onto the session: a covering question is
+      // ticked, the concepts it covers first fill in, and it slides on.
       const done = new Set<number>()
-      const coverStep = gridStep(COVER_EIGHTHS, coverPicks.length * 3, SIXTEENTH / 2, EIGHTH)
-      const fillStep = gridStep(FILL_EIGHTHS, fillPicks.length * 2, SIXTEENTH / 2, SIXTEENTH)
+      const coverStep = gridStep(COVER_EIGHTHS, coverPicks.length, SIXTEENTH, EIGHTH)
+      const fillStep = gridStep(FILL_EIGHTHS, fillPicks.length, SIXTEENTH / 2, SIXTEENTH)
       for (const pick of plan.picks) {
         const cover = pick.phase === 'cover'
-        const step = cover ? coverStep : fillStep
-        const tests = conceptsOf.get(pick.id) ?? []
-        scrollMs.current = step
-        setSelected(pick.id)
-        await wait(step)
+        if (pick === coverPicks[0]) setLine("Covering today's concepts.")
+        if (pick === fillPicks[0]) setLine('Adding more practice.')
         if (cover) {
           cue('tick')
           for (const c of pick.covered) done.add(c)
-          setHit(new Set(tests))
           setCovered(new Set(done))
-          setLine(`Covers ${plural(pick.covered.length, 'new concept')}.`)
-          await wait(step)
-        } else setLine('Adding more practice.')
+        }
         add({ key: `q:${pick.id}`, label: pick.label, note: cover ? `+${pick.covered.length} new` : '', kind: cover ? 'cover' : 'fill' })
         cue('fileAway')
-        setTaken(t => new Set(t).add(pick.id))
-        setSelected(null)
-        setHit(new Set())
-        await wait(step)
+        await wait(cover ? coverStep : fillStep)
         if (pick === coverPicks[coverPicks.length - 1]) {
           await toBeat()
           if (done.size === n) cue('planForm')
@@ -299,8 +219,6 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
   const clip = !grown && origin
     ? `inset(${origin.top}px ${window.innerWidth - origin.right}px ${window.innerHeight - origin.bottom}px ${origin.left}px round 24px)`
     : 'inset(0px 0px 0px 0px round 0px)'
-  const shownPool = plan.pool.slice(0, poolShown)
-  const poolCount = shownPool.filter(q => !q.held).length
 
   const overlay = (
     <div
@@ -357,33 +275,7 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
           {poolIn && (
             <div className="session-intro-fold flex-none">
               <div className="pb-[22px]">
-                <SectionLabel title="All questions"><span className="tabular-nums">{Math.min(poolCount, fromPool)}</span></SectionLabel>
-                <div
-                  ref={poolRef}
-                  className={cn(
-                    'relative max-h-[100px] overflow-hidden rounded-[14px] border-[1.5px] border-border p-1 [perspective:600px]',
-                    poolShown > 3 && '[mask-image:linear-gradient(transparent,#000_14px,#000_calc(100%-14px),transparent)]',
-                  )}
-                >
-                  {shownPool.map(q => {
-                    const isTaken = taken.has(q.id)
-                    const isSel = selected === q.id
-                    return (
-                      <div
-                        key={q.id}
-                        data-q={q.id}
-                        className={cn(
-                          'session-intro-riffle flex items-center gap-2 rounded-[9px] border-[1.5px] px-3 py-2 text-base transition-[background-color,border-color,opacity] duration-200',
-                          isSel ? 'border-foreground bg-muted' : 'border-transparent',
-                          (q.held || isTaken) && !isSel && 'opacity-[.35]',
-                        )}
-                      >
-                        <span className="whitespace-nowrap font-semibold">{q.label}</span>
-                        {isTaken && <span className="ml-auto flex-none text-sm">✓</span>}
-                      </div>
-                    )
-                  })}
-                </div>
+                <SectionLabel title="All questions"><span className="tabular-nums">{fromPool}</span></SectionLabel>
               </div>
             </div>
           )}
@@ -405,10 +297,10 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
                   data-c={i}
                   className={cn(
                     'session-intro-deal inline-flex items-center gap-2 rounded-xl border-[1.5px] px-3 py-1.5 text-base font-medium transition-[background-color,border-color,box-shadow] duration-200 motion-reduce:transition-none',
-                    c.kind === 'learn' && !covered.has(i) && !hit.has(i) && 'border-dashed',
-                    hit.has(i) ? 'border-foreground shadow-[0_0_0_1.5px_hsl(var(--foreground))]' : covered.has(i) ? 'border-tint' : 'border-border',
+                    c.kind === 'learn' && !covered.has(i) && 'border-dashed',
+                    covered.has(i) ? 'border-tint' : 'border-border',
                     covered.has(i) && 'bg-[color-mix(in_srgb,var(--tint)_14%,transparent)]',
-                    hit.has(i) && !reduce && 'session-intro-pulse',
+                    covered.has(i) && !reduce && 'session-intro-pulse',
                   )}
                 >
                   {c.kind === 'review' && <LevelSquare state={c.state} size="sm" decorative />}

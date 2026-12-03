@@ -518,8 +518,7 @@ the desk already has. Nothing new was written for it:
 | --- | --- |
 | Today's card grows into the screen | nothing: `begin`'s note is still ringing |
 | Each of today's concepts dealt in (the first eight) | `deal` |
-| The questions on them riffled in | `ruffle`, once a step |
-| …and squared off | `putDown` |
+| How many questions there are on them | `putDown` |
 | Each mistake put first | `fileAway` |
 | A question picked to cover a concept | `tick` |
 | …slid onto the session | `fileAway`, a rung higher each time |

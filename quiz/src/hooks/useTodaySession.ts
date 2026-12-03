@@ -360,10 +360,10 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     openDashboard(allConceptRefs, walk, 'study-plan', idx === -1 ? 0 : idx, { studyPlanLabel: "Today's session" })
   }, [view, allConceptRefs, openDashboard])
 
-  const launch = useCallback((ids: string[], concepts: string[], learn: string[] = [], count?: number, quiz?: SessionQuizPlan) => {
+  const launch = useCallback((ids: string[], concepts: string[], learn: string[] = [], quiz?: SessionQuizPlan) => {
     if (!examLabel) return
     storeSessionMistakes({
-      ids, plan: false, concepts, learn, count,
+      ids, plan: false, concepts, learn,
       ...(quiz && quiz.ids.length > 0 ? { quiz: { ids: quiz.ids, steps: quiz.steps } } : {}),
     })
     setLaunching(true)
@@ -384,9 +384,8 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     const learn = new Set(
       view.steps.filter(s => s.kind === 'learn').flatMap(s => s.items.map(i => i.key.toLowerCase())),
     )
-    // One question for each concept still to do, whether or not a question
-    // is tagged with its name: the quiz is as long as the card says. The quiz
-    // is drawn here, so the intro can show the draw that is then asked.
+    // The fewest questions that cover the concepts still to do. The quiz is
+    // drawn here, so the intro can show the draw that is then asked.
     const learnAskable = askable.filter(c => learn.has(c.toLowerCase()))
     // The draw's module is fetched on Start: it is not part of Today's first paint.
     void import('@/lib/sessionIntro').then(({ hasIntro, planSessionQuiz }) => {
@@ -395,14 +394,13 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
         fix: fixIds.map(id => ({ id, concept: mistakeById.get(id)?.problemConcepts[0]?.name ?? null })),
         learn: learnAskable,
         review: askable.filter(c => !learn.has(c.toLowerCase())),
-        count: concepts.length,
         seenIds: todayAnsweredIds,
         standings,
       })
-      const go = () => launch(fixIds, askable, learnAskable, concepts.length, plan)
+      const go = () => launch(fixIds, askable, learnAskable, plan)
       if (hasIntro(plan)) setIntro({ plan, go })
       else go()
-    }, () => launch(fixIds, askable, learnAskable, concepts.length))
+    }, () => launch(fixIds, askable, learnAskable))
   }, [view, launching, intro, quizzable, launch, openConcept, examQuestions, mistakeById, todayAnsweredIds, standings])
   const finishIntro = useCallback(() => {
     if (!intro) return

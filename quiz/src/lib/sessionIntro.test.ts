@@ -43,7 +43,6 @@ function input(over: Partial<SessionQuizInput> = {}): SessionQuizInput {
     fix: [{ id: 'm1', concept: 'Alpha' }],
     learn: ['Gamma', 'Delta'],
     review: ['Alpha', 'Beta'],
-    count: 4,
     seenIds: new Set(),
     standings,
     ...over,
@@ -51,16 +50,16 @@ function input(over: Partial<SessionQuizInput> = {}): SessionQuizInput {
 }
 
 describe('planSessionQuiz', () => {
-  it('covers every concept with the fewest questions, then tops up to the count', () => {
+  it('covers every concept with the fewest questions and adds nothing more', () => {
     const plan = planSessionQuiz(input())
     const cover = plan.picks.filter(p => p.phase === 'cover')
     expect(cover.map(p => p.id)).toEqual(['q1', 'q2'])
     expect(cover[0].covered.map(i => plan.concepts[i].name)).toEqual(['Gamma', 'Alpha', 'Beta'].sort((a, b) =>
       plan.concepts.findIndex(c => c.name === a) - plan.concepts.findIndex(c => c.name === b)))
-    expect(plan.picks.filter(p => p.phase === 'fill').map(p => p.id)).toEqual(['q5', 'q6'])
-    // Fix first, then Learn (tagged with a Learn concept), then Review.
-    expect(plan.ids).toEqual(['m1', 'q1', 'q2', 'q5', 'q6'])
-    expect(plan.steps).toEqual({ m1: 'fix', q1: 'learn', q2: 'learn', q5: 'review', q6: 'review' })
+    expect(plan.picks.filter(p => p.phase === 'fill')).toEqual([])
+    // Fix first, then the covering questions in step order.
+    expect(plan.ids).toEqual(['m1', 'q1', 'q2'])
+    expect(plan.steps).toEqual({ m1: 'fix', q1: 'learn', q2: 'learn' })
   })
 
   it('holds back a question that would bring in a New concept not on today’s list', () => {
@@ -80,12 +79,6 @@ describe('planSessionQuiz', () => {
     const rescue = plan.picks.filter(p => p.overCap)
     expect(rescue.map(p => p.id)).toEqual(['q4'])
     expect(plan.concepts[rescue[0].covered[0]].name).toBe('Delta')
-  })
-
-  it('tops up with a held-back question only once nothing else is left', () => {
-    const plan = planSessionQuiz(input({ count: 6 }))
-    const fills = plan.picks.filter(p => p.phase === 'fill')
-    expect(fills.map(p => [p.id, p.overCap])).toEqual([['q5', false], ['q6', false], ['q3', true], ['q4', true]])
   })
 
   it('draws fresh questions before ones answered today', () => {

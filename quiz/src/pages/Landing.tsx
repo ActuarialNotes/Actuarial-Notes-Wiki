@@ -290,14 +290,7 @@ export default function Landing() {
       const fixing = new Set(mistakeIds)
       const pool = questionsOnConcepts(allQuestions, topic, sessionConcepts).filter(q => !fixing.has(q.id))
       const cover = pool.length > 0
-        ? selectQuestionsForCoverage(
-            pool, sessionConcepts,
-            Math.max(
-              sessionMistakes?.count ?? sessionConcepts.length,
-              minQuestionsToCoverConcepts(pool, sessionConcepts, { seenIds: todayAnsweredIds }),
-            ),
-            { seenIds: todayAnsweredIds },
-          )
+        ? selectQuestionsForCoverage(pool, sessionConcepts, undefined, { seenIds: todayAnsweredIds })
         : []
       // In step order (Fix mistakes, Learn, Review), with each question's step
       // left for the quiz page: its progress bar is grouped by them.

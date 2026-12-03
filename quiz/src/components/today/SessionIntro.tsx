@@ -5,7 +5,7 @@
 // Today's concepts appear first, then how many questions there are on them
 // (a count, not a list). Then the session is built, one question at a time:
 // each joins "Your session" at the top, the concepts it covers first filling
-// in the plan's tint. The misses go in first; the top-up comes last.
+// in the plan's tint. The misses go in first.
 //
 // Nothing is decided here: `plan` is `planSessionQuiz`'s, and the quiz it
 // launches is that plan's ids. Skip (or a tap anywhere, or Esc) ends it, and

@@ -221,14 +221,14 @@ greyed as *Not today*). Then *All questions* with how many there are on them, a 
 (2026-12-02: the list riffling in and scrolling to each pick was cut). Then the session is built:
 the misses first, then each question in turn joining *Your session* at the top, the concepts it
 covers first filling in the plan's tint, pushing the rest down until the screen scrolls. A covering
-question's row says "+N new", a top-up's "tests N". Last, "N questions in M minutes", the Fix /
+question's row says "+N new". There is no top-up (2026-12-03): the session is the misses and the
+fewest questions that cover today's concepts, nothing more. Last, "N questions in M minutes", the Fix /
 Learn / Review bar, and the quiz. (It replaced a two-screen version, 2026-11-30, with a ring of
 concepts, a log and a random draw for comparison: too much to read in the time.) The quiz is drawn on Today (`planSessionQuiz` in
 `lib/sessionIntro.ts`, over `selectQuestionsForCoverage`'s `onPick` trace) and handed to the
 builder as ids (`SessionMistakes.quiz`), so what the intro shows is what is asked. It adds one
 rule to the draw: **no question brings in a New concept that isn't one of today's Learn
-concepts**, unless nothing else is left to cover a concept or to make the quiz as long as the
-card says. The intro plays on every Start; a session of misses alone, or one concept, starts at
+concepts**, unless nothing else is left to cover a concept. The intro plays on every Start; a session of misses alone, or one concept, starts at
 once (`hasIntro`).
 
 **The session length sheet** (`Length`): four options, 10, 25, 45 and 120 minutes. Each

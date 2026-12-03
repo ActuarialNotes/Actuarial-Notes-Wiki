@@ -606,8 +606,6 @@ export interface SessionMistakes {
   concepts?: string[]
   /** The ones among `concepts` that are the session's Learn step; the rest are Review. */
   learn?: string[]
-  /** Questions the session wants on `concepts`: one per concept it lists, askable or not. */
-  count?: number
   /**
    * The quiz itself, already drawn on Today (`planSessionQuiz`, the one the
    * session intro shows): the ids in step order and each one's step. The
@@ -653,10 +651,9 @@ export function peekSessionMistakes(): SessionMistakes | null {
     const learn = Array.isArray(v.learn)
       ? v.learn.filter((c): c is string => typeof c === 'string')
       : []
-    const count = typeof v.count === 'number' && v.count > 0 ? Math.floor(v.count) : undefined
-    if (quiz) return { ids, plan: false, concepts, learn, ...(count ? { count } : {}), quiz }
+    if (quiz) return { ids, plan: false, concepts, learn, quiz }
     return concepts.length > 0
-      ? { ids, plan: false, concepts, learn, ...(count ? { count } : {}) }
+      ? { ids, plan: false, concepts, learn }
       : { ids, plan: v.plan !== false }
   } catch { return null }
 }

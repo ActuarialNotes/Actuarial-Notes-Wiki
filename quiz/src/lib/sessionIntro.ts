@@ -2,14 +2,12 @@
 // that the session intro plays before the first question
 // (`components/today/SessionIntro.tsx`).
 //
-// The draw is the quiz builder's: the misses to fix first, then the fewest
-// questions that touch every concept of the session (`selectQuestionsForCoverage`,
-// greedy), then more questions on the same concepts until the session's count
-// is reached. One rule is added here: **no question brings in a New concept
-// that isn't one of today's Learn concepts**, so the session's new concepts are
-// the ones its card names. A question held back that way is used only when
-// nothing else is left: to cover a concept, or to make the quiz as long as the
-// card says.
+// The draw is the misses to fix first, then the fewest questions that touch
+// every concept of the session (`selectQuestionsForCoverage`, greedy), and
+// nothing more: no top-up to a count. One rule is added here: **no question
+// brings in a New concept that isn't one of today's Learn concepts**, so the
+// session's new concepts are the ones its card names. A question held back
+// that way is used only when nothing else covers a concept.
 //
 // Nothing here is drawn or timed; the intro reads the plan and animates it, and
 // Start hands its `ids` and `steps` to the quiz unchanged, so what the intro
@@ -37,8 +35,6 @@ export interface SessionQuizInput {
   learn: readonly string[]
   /** The session's Review concepts, by name. */
   review: readonly string[]
-  /** Questions the session wants on its concepts (one per concept it lists). */
-  count: number
   /** Answered today: drawn only once nothing fresh is left. */
   seenIds: ReadonlySet<string>
   /** Every syllabus concept and its level today: what decides "New". */
@@ -153,29 +149,6 @@ export function planSessionQuiz(input: SessionQuizInput): SessionQuizPlan {
     ? selectQuestionsForCoverage(heldQs, leftover, undefined, { seenIds: input.seenIds, onPick: record(true) })
     : []
   const chosen = [...cover, ...rescue]
-
-  // Then more questions on the same concepts, the ones testing the most first,
-  // fresh before seen: the builder's own top-up.
-  const target = Math.max(input.count, chosen.length)
-  const taken = new Set(chosen.map(q => q.id))
-  const score = (q: Question) => new Set(q.wiki_link.map(linkedConcept).filter(k => index.has(k))).size
-  // A held-back question only once nothing else is left: the quiz is as long
-  // as the card says.
-  const groups: [Question[], boolean][] = [
-    [allowed.filter(q => !taken.has(q.id) && !input.seenIds.has(q.id)), false],
-    [allowed.filter(q => !taken.has(q.id) && input.seenIds.has(q.id)), false],
-    [heldQs.filter(q => !taken.has(q.id) && !input.seenIds.has(q.id)), true],
-    [heldQs.filter(q => !taken.has(q.id) && input.seenIds.has(q.id)), true],
-  ]
-  for (const [group, overCap] of groups) {
-    const ranked = [...group].sort((a, b) => score(b) - score(a))
-    for (const q of ranked) {
-      if (chosen.length >= target) break
-      chosen.push(q)
-      taken.add(q.id)
-      record(overCap)({ id: q.id, phase: 'fill', covered: [], ties: 1 })
-    }
-  }
 
   const fixIds = input.fix.map(f => f.id).filter(id => byId.has(id))
   const { ids, steps } = sessionQuizSteps(fixIds, chosen, input.learn)

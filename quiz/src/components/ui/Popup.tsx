@@ -131,7 +131,9 @@ export function Popup({
             className,
           )}
         >
-          {!full && <SheetHandle className="-mx-5 -mb-2 -mt-2.5 sm:hidden" />}
+          {/* The handle stays at the top while the sheet scrolls, so the title never
+              slides up under the sheet's rounded edge and the handle is always there. */}
+          {!full && <SheetHandle className="sticky -top-2.5 z-10 -mx-5 -mb-2 -mt-2.5 bg-ground sm:hidden" />}
           {children}
         </div>
       </div>

@@ -446,6 +446,10 @@ Two test files hold the generator, and both run in CI with `npm test`:
 A change to the scheduler that breaks a promise above fails one of them; a change to the
 promise itself means changing `planViolations` and this document together.
 
+Beside them, `lib/fmJourney.sim.test.ts` is a measurement rather than a gate (skipped unless
+`FM_JOURNEY=1`): the whole Exam FM journey through Today's session, the real FM bank and the quiz
+store's mastery writes. Its findings are `docs/study-plan-fm-journey.md`.
+
 ## Relationship to Mastery
 
 The study plan reads mastery state but does not write it. Mastery advances only when you answer questions correctly in a quiz session. The plan's job is to decide **when** to schedule each concept; the [concept learning progression](concept-learning-progression.md) decides **how far along** you are.

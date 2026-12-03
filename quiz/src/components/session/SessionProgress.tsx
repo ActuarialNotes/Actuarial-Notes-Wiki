@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { playSound } from '@/lib/soundEngine'
 import { ANSWER_FILL, type AnswerState } from '@/lib/answerState'
 import { segmentGap, type Segment, type SegmentGroup, type SegmentState } from '@/lib/sessionProgress'
 import { cn } from '@/lib/utils'
@@ -57,9 +58,18 @@ export function SessionProgress({
     return best
   }
 
+  // Every question crossed ruffles, as on every other scrubbable bar
+  // (NavProgressBar's `moveTo`; docs/sound-design.md, "Stepping through a
+  // sequence"): a drag through ten questions sounds like ten going past.
+  function jump(i: number) {
+    if (i === current) return
+    playSound('ruffle')
+    onJump?.(i)
+  }
+
   function jumpTo(clientX: number) {
     const i = indexAt(clientX)
-    if (i !== null && i !== current) onJump?.(i)
+    if (i !== null) jump(i)
   }
 
   const interactive = onJump
@@ -81,8 +91,8 @@ export function SessionProgress({
         onPointerCancel: () => { dragging.current = false },
         onKeyDown: (e: React.KeyboardEvent) => {
           // The page's own ← and → step through the quiz; Home and End are the bar's.
-          if (e.key === 'Home' && current !== 0) { e.preventDefault(); onJump(0) }
-          if (e.key === 'End' && current !== total - 1) { e.preventDefault(); onJump(total - 1) }
+          if (e.key === 'Home') { e.preventDefault(); jump(0) }
+          if (e.key === 'End') { e.preventDefault(); jump(total - 1) }
         },
       }
     : { role: 'img' as const, 'aria-label': label }

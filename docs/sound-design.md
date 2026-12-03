@@ -574,6 +574,11 @@ cue — stepping one item and dragging past ten are then the same gesture at
 different speeds. The bar keeps `data-sound="none"` so the delegated listener
 can't stack a press cue on the first stop of a drag.
 
+A quiz's own bar, `SessionProgress` (`components/session/`), is drawn
+differently but scrubs the same way, so it plays the same `ruffle` per question
+crossed (and for Home / End). A quiz's Next, arrow keys and swipe stay `page`:
+those turn one question; the bar jumps.
+
 `page` is what's left over for a single sheet actually turning: a flashcard
 flipping over, a stacked page being returned to. (An image gallery stepping on
 is the loupe's `viewNext`.)

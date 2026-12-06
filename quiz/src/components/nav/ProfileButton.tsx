@@ -13,7 +13,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { toggleTheme, useTheme, type Theme } from '@/hooks/useTheme'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
-import { INK_MENU, INK_MENU_VALUE, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
+import { INK_MENU, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { YOU_PATH } from '@/lib/you'
 import { cn } from '@/lib/utils'
@@ -63,11 +63,7 @@ const THEMES: readonly { value: Theme; label: string }[] = [
   { value: 'dark', label: 'Dark' },
 ]
 
-export function ProfileButton({ claimable = 0, className }: {
-  /** Quests finished and waiting to be collected, counted on the button. */
-  claimable?: number
-  className?: string
-}) {
+export function ProfileButton({ className }: { className?: string }) {
   const { name, signedIn } = useProfileName()
   const { signOut } = useAuth()
   const { pathname, search } = useLocation()
@@ -110,7 +106,6 @@ export function ProfileButton({ claimable = 0, className }: {
     setOpen(false)
     navigate(to, state ? { state } : undefined)
   }
-  const ready = claimable > 0 ? `. ${claimable} ${claimable === 1 ? 'quest' : 'quests'} to collect` : ''
 
   return (
     // One element carries the name for a visitor and an account alike: a named
@@ -122,16 +117,11 @@ export function ProfileButton({ claimable = 0, className }: {
         onClick={toggle}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={signedIn ? `${name}, account${ready}` : 'Account'}
+        aria-label={signedIn ? `${name}, account` : 'Account'}
         data-testid="profile-button"
         className="relative block shrink-0 rounded-full outline-none transition-transform duration-150 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ProfileRing size={44} />
-        {claimable > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-foreground px-1 text-[13px] font-bold leading-none text-ground tabular-nums" aria-hidden="true">
-            {claimable}
-          </span>
-        )}
       </button>
       {open && place && (
         <OverlayPortal>
@@ -148,7 +138,6 @@ export function ProfileButton({ claimable = 0, className }: {
               <button type="button" role="menuitem" onClick={() => go(YOU_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-you">
                 <ProfileRing size={28} />
                 <span className="min-w-0 flex-1 truncate">{name}</span>
-                {claimable > 0 && <span className={INK_MENU_VALUE}>{claimable} to collect</span>}
               </button>
             ) : (
               <div className="p-3">

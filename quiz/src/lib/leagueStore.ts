@@ -4,7 +4,7 @@
 // in lib/leagues.ts; the authoritative state lives server-side behind SECURITY
 // DEFINER RPCs (supabase/migrations/20260710_leagues.sql) because a leaderboard
 // is inherently cross-user: the client can never write its own weekly XP or read
-// the raw member table. Unlike streak/xp/questStore there is no localStorage
+// the raw member table. Unlike streak/xp there is no localStorage
 // fallback — leagues are signed-in only and have no meaningful offline state.
 //
 // Every function here is fail-soft (never throws): a league hiccup must not

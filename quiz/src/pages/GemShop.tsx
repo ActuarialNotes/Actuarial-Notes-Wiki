@@ -13,7 +13,8 @@ import { getAnimalPalette } from '@/lib/cosmetics'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { CheckMark } from '@/components/CheckMark'
 import { type AnimalType } from '@/lib/avatar'
-import { CORE_QUESTS, REVIVE_QUESTS, SPECIAL_QUESTS } from '@/data/quests'
+import { noteSticker } from '@/lib/stickerStore'
+import { STICKERS_ENABLED } from '@/lib/featureFlags'
 import {
   DESIGNATION_BANNERS,
   CUSTOM_BANNER_PRICE,
@@ -76,8 +77,6 @@ function tabFromParam(value: string | null): StoreTab {
   return STORE_TABS.find(t => t.value === value)?.value ?? 'characters'
 }
 
-const QUEST_GEMS = [...CORE_QUESTS, ...REVIVE_QUESTS, ...SPECIAL_QUESTS].map(q => q.gems)
-const QUEST_RANGE = `${Math.min(...QUEST_GEMS)} to ${Math.max(...QUEST_GEMS)} gems`
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
@@ -290,6 +289,7 @@ export default function GemShop() {
     const { error: rpcError } = await supabase.rpc('purchase_item', { p_item_id: item.id })
     if (rpcError) { setError(purchaseErrorMessage(rpcError.message)); setBusyId(null); return }
     playSound('reward')
+    if (STICKERS_ENABLED) noteSticker('shop')
     await Promise.all([refreshGems(), fetchOwned()])
     if (pinned === item.id) pin(null)
     setJustBought(item.id)
@@ -562,7 +562,6 @@ export default function GemShop() {
         {/* Where gems come from. */}
         <RowGroup title="Earn gems">
           <Row label="A right answer" value="10 gems a point" to="/" testId="gem-earn-answer" />
-          <Row label="A daily quest" value={QUEST_RANGE} to="/you" />
           {/* The plan bonus is paid only where there is a plan: Pro's (hooks/useDailyPlanBonus.ts). */}
           {isPro && <Row label="Today’s Study Plan" value="Pays the day’s quiz gems again" to="/dashboard" />}
         </RowGroup>

@@ -8,7 +8,7 @@ import { account } from './fixtures/account'
 test.describe('You, on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  test('the profile shows who, how far, the streak, gems, and the day’s goal and quests', async ({ page }) => {
+  test('the profile shows who, how far, the streak, gems, the day’s goal and the stickers', async ({ page }) => {
     await account(page)
     await page.goto('/you')
     const you = page.getByTestId('you')
@@ -19,24 +19,37 @@ test.describe('You, on a phone', () => {
     await expect(you.getByTestId('you-gems')).toContainText('86gems')
     await expect(you.getByRole('button', { name: 'Daily goal, 60 of 100 XP. Change' })).toBeVisible()
 
-    // A finished quest shows Collect, the screen's one filled button; the others their count.
-    const warmUp = you.locator('[data-quest="core-correct-3"]')
-    await expect(warmUp.getByRole('button', { name: 'Collect' })).toBeVisible()
-    await expect(you.locator('[data-quest="hard-2"]')).toContainText('1/2')
-    await expect(you.locator('[data-quest="levelup-2"]')).toContainText('0/2')
-    await expect(you.getByRole('button', { name: 'Collect' })).toHaveCount(1)
+    // No quests: the stickers are one row, counting what is unlocked.
+    await expect(you.locator('[data-quest]')).toHaveCount(0)
+    await expect(you.getByTestId('you-stickers')).toContainText(/3 of \d+/)
 
     // No app header above it: the cross is the way out.
     await expect(page.getByRole('link', { name: 'Close' })).toBeVisible()
     await expect(page.getByTestId('place-bar')).toHaveCount(0)
-
-    // Collecting marks the quest collected.
-    await warmUp.getByRole('button', { name: 'Collect' }).click()
-    await expect(warmUp.getByRole('img', { name: 'Collected' })).toBeVisible()
-    await expect(you.getByRole('button', { name: 'Collect' })).toHaveCount(0)
   })
 
-  test('the goal, a quest and Help open as popups', async ({ page }) => {
+  test('the sticker book shows what is unlocked and how far the rest are', async ({ page }) => {
+    await account(page)
+    await page.goto('/you')
+    await page.getByTestId('you-stickers').click({ timeout: 30_000 })
+    await expect(page).toHaveURL(/\/you\/stickers$/)
+    const book = page.getByTestId('stickers')
+    await expect(book.getByTestId('stickers-count')).toHaveText(/^3 of \d+$/)
+    await expect(book.locator('[data-sticker="streak-7"][data-unlocked="true"]')).toHaveCount(1)
+
+    // A sticker not yet unlocked says what earns it and how far the reader is.
+    await book.getByRole('button', { name: 'Ten Right, 5 of 10' }).click()
+    const sheet = page.getByRole('dialog', { name: 'Ten Right' })
+    await expect(sheet).toContainText('Answer 10 questions right')
+    await expect(sheet).toContainText('5/10')
+    await sheet.getByRole('button', { name: 'Close' }).click()
+
+    // An unlocked one says when.
+    await book.getByRole('button', { name: 'Week Strong, unlocked' }).click()
+    await expect(page.getByRole('dialog', { name: 'Week Strong' })).toContainText('Unlocked Nov 20, 2026')
+  })
+
+  test('the goal and Help open as popups', async ({ page }) => {
     await account(page)
     await page.goto('/you')
     await page.getByRole('button', { name: /^Daily goal, 60 of 100 XP/ }).click({ timeout: 30_000 })
@@ -45,12 +58,6 @@ test.describe('You, on a phone', () => {
     await expect(goal.getByRole('radio', { name: /Regular/ })).toBeChecked()
     await goal.getByRole('button', { name: 'Done' }).click()
     await expect(goal).toHaveCount(0)
-
-    await page.getByRole('button', { name: 'Second Wind: 1 of 2' }).click()
-    const quest = page.getByRole('dialog', { name: 'Second Wind' })
-    await expect(quest).toContainText('Answer 2 hard questions correctly')
-    await expect(quest).toContainText('15 gems and 40 XP')
-    await quest.getByRole('button', { name: 'Close' }).click()
 
     await page.getByTestId('you-help').click()
     const help = page.getByRole('dialog', { name: 'Help' })
@@ -248,7 +255,7 @@ test.describe('the ways in to You', () => {
     await page.goto('/dashboard')
     const badge = page.getByTestId('profile-button')
     await expect(badge).toBeVisible({ timeout: 30_000 })
-    await expect(badge).toHaveAccessibleName('Ada, account. 1 quest to collect')
+    await expect(badge).toHaveAccessibleName('Ada, account')
     await badge.click()
     const menu = page.getByTestId('profile-menu')
     await expect(menu.getByRole('radio', { name: 'Dark' })).toBeVisible()

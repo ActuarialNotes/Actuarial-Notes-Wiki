@@ -1,17 +1,15 @@
-// The gem economy's two copies held together: the prices the shop prints and
-// the quest rewards it lists against the rows the database charges and pays
-// (supabase/migrations/20261130_gem_economy.sql), and the rules both follow.
+// The gem economy's two copies held together: the prices the shop prints
+// against the rows the database charges (supabase/migrations/20261130_gem_economy.sql),
+// and the rules both follow.
 
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ALL_ITEMS, SHOP_ITEMS } from './gemShop'
 import { CUSTOM_BANNER_PRICE, CUSTOM_BANNER_PURCHASE_ID } from './banners'
-import { CORE_QUESTS, FOCUS_QUEST_GEMS, REVIVE_QUESTS, SPECIAL_QUESTS, makeConceptQuest } from '@/data/quests'
-import { pickDailyQuests } from './quests'
 import {
   GEMS_PER_POINT, MAX_SESSION_GEMS, MAX_STREAK_FREEZES, STREAK_FREEZE_PRICE,
-  coreTargetCap, daysAway, gemPace, gemsForAnswers,
+  daysAway, gemPace, gemsForAnswers,
 } from './gemEconomy'
 
 const SQL = readFileSync(resolve(__dirname, '../../../supabase/migrations/20261130_gem_economy.sql'), 'utf8')
@@ -27,8 +25,6 @@ const PRICE_ROW = /\('([^']+)',\s*(\d+),\s*(NULL|'[^']+'),\s*(true|false)\)/g
 const prices = [...block('gem-prices').matchAll(PRICE_ROW)].map(m => ({
   id: m[1], price: Number(m[2]), requires: m[3] === 'NULL' ? null : m[3].slice(1, -1), mythical: m[4] === 'true',
 }))
-const REWARD_ROW = /\('([^']+)',\s*(\d+)\)/g
-const rewards = new Map([...block('quest-rewards').matchAll(REWARD_ROW)].map(m => [m[1], Number(m[2])]))
 
 describe('the prices', () => {
   it('are the same in the shop and the database, item for item', () => {
@@ -56,15 +52,6 @@ describe('the prices', () => {
   it('sell a streak freeze at the price and limit the shop prints', () => {
     expect(SQL).toMatch(new RegExp(`freeze_price constant integer := ${STREAK_FREEZE_PRICE};`))
     expect(SQL).toMatch(new RegExp(`max_freezes  constant integer := ${MAX_STREAK_FREEZES};`))
-  })
-})
-
-describe('the quest rewards', () => {
-  it('are the same in the app and the database', () => {
-    const app = new Map([...CORE_QUESTS, ...REVIVE_QUESTS, ...SPECIAL_QUESTS].map(q => [q.id, q.gems]))
-    expect(rewards).toEqual(app)
-    expect(SQL).toMatch(new RegExp(`focus_quest_gems constant integer := ${FOCUS_QUEST_GEMS};`))
-    expect(makeConceptQuest('Sample Space').id.startsWith('concept-')).toBe(true)
   })
 })
 
@@ -103,21 +90,5 @@ describe('the pace', () => {
     expect(daysAway(10, 225)).toBe(1)
     expect(daysAway(0, 225)).toBe(0)
     expect(daysAway(450, null)).toBeNull()
-  })
-})
-
-describe('the core quest', () => {
-  it('is one today\'s session can clear', () => {
-    expect(coreTargetCap(null)).toBeNull()
-    expect(coreTargetCap(2)).toBe(2)
-    expect(coreTargetCap(4)).toBe(3)
-    expect(coreTargetCap(7)).toBe(5)
-    for (let day = 1; day <= 30; day++) {
-      const key = `2026-11-${String(day).padStart(2, '0')}`
-      const [core] = pickDailyQuests(key, { forgottenDue: 0, planConcepts: [], sessionQuestions: 2 })
-      expect(core.target).toBe(2)
-      const [four] = pickDailyQuests(key, { forgottenDue: 0, planConcepts: [], sessionQuestions: 4 })
-      expect(four.target).toBeLessThanOrEqual(3)
-    }
   })
 })

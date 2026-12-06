@@ -74,18 +74,14 @@ export const STREAK_ENABLED: boolean = true
 export const XP_ENABLED: boolean = true
 
 /**
- * Daily quests (roadmap P1.4) — the piece that turns the flat gem economy into
- * a loop. When ON, a personalized board of 3 daily quests (authored in
- * data/quests.ts, generated/evaluated by the pure lib/quests.ts engine —
- * revive quests only when concepts are actually forgotten, a focus quest from
- * today's study plan) appears on the Dashboard, advances as quizzes complete,
- * and pays gems + XP when the student collects a cleared quest
- * (lib/questStore.ts; a collect prompt also pops after the quiz that cleared
- * it). The engine and its tests stay compiled either way; the `: boolean`
- * annotation keeps both branches of every gate type-checked (see the flags
- * above). Gate it off to dark-launch or roll back independently of streaks/XP.
+ * Stickers (docs/stickers.md), which replaced the daily quests on 2026-12-06.
+ * When ON, moments across the app (quizzes, pages read, streaks, cards
+ * collected, games, the podcast, tools) add to running counts, and a sticker
+ * is unlocked for good when its count reaches its target: announced where it
+ * happens and kept in the sticker book at /you/stickers. Off, nothing is
+ * counted and You has no Stickers row.
  */
-export const QUESTS_ENABLED: boolean = true
+export const STICKERS_ENABLED: boolean = true
 
 /**
  * Weekly XP leagues (roadmap P4.1) — opt-in, privacy-first light social. When

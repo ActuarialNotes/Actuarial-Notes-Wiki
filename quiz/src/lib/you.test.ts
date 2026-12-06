@@ -11,7 +11,6 @@ import {
   leagueTable,
   ordinal,
   proRowValue,
-  questReward,
   readerName,
   signInProvider,
   soundValue,
@@ -132,17 +131,9 @@ describe('the values on the Settings rows', () => {
   })
 })
 
-describe('questReward', () => {
-  it('pays gems to an account and XP alone to a visitor', () => {
-    expect(questReward({ gems: 10, xp: 30 }, true)).toBe('10 gems and 30 XP')
-    expect(questReward({ gems: 10, xp: 30 }, false)).toBe('30 XP')
-    expect(questReward({ gems: 0, xp: 30 }, true)).toBe('30 XP')
-  })
-})
-
 describe('isYouRoute', () => {
   it('is the three screens and nothing under them', () => {
-    expect(['/you', '/you/league', '/settings'].every(isYouRoute)).toBe(true)
+    expect(['/you', '/you/league', '/you/stickers', '/settings'].every(isYouRoute)).toBe(true)
     expect(['/', '/dashboard', '/you/league/x', '/store'].some(isYouRoute)).toBe(false)
   })
 })

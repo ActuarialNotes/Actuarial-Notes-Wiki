@@ -460,6 +460,13 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   goal counted in the reader's days of study, and streak freezes for sale. Open: answers are still
   as honest as the browser's `question_responses`, and banners are still browser-written.
 
+- **X17: stickers replace the daily quests (the maintainer's direction, built 2026-12-06).**
+  `stickers.md`. The quests took most of the profile and asked for a Collect every day; they are
+  gone, and a sticker book takes their place: 36 stickers earned once each, from moments across
+  the app (quizzes, pages read, streaks, cards collected, Level 3, games, the podcast, classes,
+  tools, projects, the Gem Shop), announced where they happen and kept at `/you/stickers`. Open:
+  stickers pay no gems, so the gem economy earns about an eighth of what X15 paced the shop to
+  (D42).
 - **X16: the session intro (built 2026-11-30).** Today's Start plays one screen before the
   first question: today's concepts, every question on them riffled in above, then the session
   built from that list one question at a time, each lighting up the concepts it tests, the misses
@@ -1284,6 +1291,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D39 | Whether classes are **free, Pro or paid separately** | `community-strategy.md` §4 | X14 | Not offered until decided |
 | D40 | What a league **groups by and ranks by**: tier and weekly XP as built, or the exam's sitting and something nearer passing (concepts levelled, plan days kept) | `community-strategy.md` §2–3 | X14, G6 | Built leagues kept, closed to new members |
 | D41 | A live class's **platform, recording and conduct rules**: what is recorded and kept, who moderates, what joining shares | `community-strategy.md` §6 | X14 | Nothing live until decided |
+| D42 | With the quests gone (X17), **where a day's gems come from**: stickers pay gems (a new once-only payment in the database), the answers pay more, or the Gem Shop's prices come down | `gem-economy.md`, `stickers.md` | X17, X15 | Stickers pay nothing; the shop takes about eight times longer |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1324,7 +1332,7 @@ Where a default is given, sessions build with it until the decision is made.
 | Re-engagement | Daily email → session conversion | Instrumented (`reminder_opened` → `reminder_session`, L1); needs G1 live |
 | Calibration | The gap between confidence and accuracy | ⬜ L2 |
 | **Outcome** | Pass rate of readers who sat; forecast (L11) against result | ⬜ L18. The goal itself; every other row is a proxy for it |
-| Economy | Gems earned vs spent; quest-vs-plan adherence | 🟡 `quest_claimed`, and every payment a row of `gem_awards` (`gem-economy.md`) |
+| Economy | Gems earned vs spent; stickers unlocked | 🟡 `sticker_unlocked`, and every payment a row of `gem_awards` (`gem-economy.md`) |
 | Social | League retention by final rank | ⬜ needs a rollover query |
 | Content trust | % of files verified (48.6%); open critical findings (2); stale files (21) | Measured (`Validation Status.md`) |
 | Publication | Exams ready (7 of 43); gates passed per beta exam | Measured (`publication_readiness.py`) |

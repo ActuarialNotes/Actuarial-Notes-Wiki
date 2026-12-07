@@ -3,6 +3,12 @@
 How gems are earned and spent, how fast, and what enforces it. Decided 2026-11-30
 after a review of the earn rate against the Gem Shop's prices.
 
+> **2026-12-06: the daily quests are gone**, replaced by stickers (`docs/stickers.md`),
+> which pay no gems. A day of study now earns about 30 gems instead of about 250,
+> so the arrival times below are about eight times too fast until the earn rate or
+> the prices are set again (roadmap §6, an open decision). `claim_quest_gems` and
+> `quest_gem_rewards` are still in the database and nothing calls them.
+
 ## The rule of thumb
 
 The Gem Shop should take **about one exam's study** to collect: three to four months
@@ -15,17 +21,11 @@ After the shop is collected, gems still buy **streak freezes**.
 | Source | Gems | Paid by |
 |---|---|---|
 | A quiz's answers | 10 per point of credit: a right 1-point answer is 10, Partial on a 2.5-point written part is 13 | `award_session_gems(session_id)` |
-| A daily quest | 80 to 240 (`data/quests.ts`) | `claim_quest_gems(day, ids)` |
 | Today's Study Plan (Pro) | The exam's quiz gems from the last 24 hours, paid again | `claim_plan_bonus(day, exam)` |
 
 Answers pay by **points of credit**, `questionCredit × questionPoints`, so a
 self-graded written part earns what a multiple-choice question earns for the same
 time. A question counts for at most 10 points and a quiz pays at most 1,000.
-
-The core quest ("Answer N correctly") is drawn from the targets today's session can
-reach: about three in four of its questions, never below 2 (`coreTargetCap` in
-`lib/gemEconomy.ts`). A 4-question Exam P session gets *Warm-Up* (3) or *First
-Steps* (2); a 2-question Exam 5 session always gets *First Steps*.
 
 ### A typical day
 
@@ -99,5 +99,4 @@ tested by `supabase/tests/gem_economy.sql` (`supabase/tests/run.sh gem_economy`)
 
 Change it in `lib/characters.ts`, `lib/cosmetics.ts`, `lib/accessories.ts` or
 `lib/banners.ts`, **and** in
-a new migration that updates `gem_prices`. The test fails until both agree. A quest
-reward is the same: `data/quests.ts` and `quest_gem_rewards`.
+a new migration that updates `gem_prices`. The test fails until both agree.

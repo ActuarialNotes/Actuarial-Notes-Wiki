@@ -184,8 +184,8 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   SOA's and CAS's fee pages — the info panel's "Fee" row and the Store's registration
   price), `storeCatalog.ts` (the Store's sellers, study materials and calculators — see
   `docs/store.md`),
-  `quests.ts` (daily-quest
-  catalogue), `examGuides.ts` (the exam-page orientation guide — the tip
+  `stickers.ts` (the sticker
+  book), `examGuides.ts` (the exam-page orientation guide — the tip
   pages themselves live in the vault under `Guides/`, see below), `tracks.ts`
 - `hooks/` — React hooks wrapping lib logic + Supabase queries
 - `stores/` — Zustand stores: `quizStore.ts` (active quiz session), `researchStore.ts` (flag-gated)
@@ -542,8 +542,9 @@ before touching that area**:
   a brief** (`/project/brief/<case id>`, `pages/Project/BriefPage.tsx`); starting one is Pro's
   (**Upgrade to start**). **Phase H, You, is built** (§7b and §8; style guide §13.9): three
   pages. The profile, `/you` (`pages/You.tsx`): the reader's character,
-  name, Pro tag and level, the streak and gems, a Today card with the daily goal and the day's
-  quests (a finished one shows Collect), and rows to League, Settings, Store and Help. The league,
+  name, Pro tag and level, the streak and gems, a Today card with the daily goal, and rows to
+  Stickers, League, Settings, Store and Help. The sticker book, `/you/stickers` (`pages/Stickers.tsx`,
+  `docs/stickers.md`). The league,
   `/you/league` (`pages/League.tsx`): one exam's table for the week, the reader's row filled,
   lines labelled Promoted and Relegated, the days left, Leave at the foot, and for a reader not
   in it the way to join. Settings, `/settings` (`pages/Settings.tsx`): one screen in four groups
@@ -551,7 +552,7 @@ before touching that area**:
   a popup (`components/you/SettingsSheets.tsx`), then Sign out and Delete account as plain red
   text; it holds no quiz settings (R3). `lib/you.ts` is what each row says and the league's table
   (`leagueTable`); `components/you/rows.tsx` the shared row, group, switch and top row. A visitor
-  keeps what the browser keeps (level, streak, goal, quests; theme, sound, session length) and is
+  keeps what the browser keeps (level, streak, goal, stickers; theme, sound, session length) and is
   asked to sign in for the rest. It replaced the level badge's popup, the old sidebar's theme and
   sound buttons and its account menu; the ways in are the profile button on a phone, which opens
   the **account menu** (`components/nav/ProfileButton.tsx`: You, or Sign in for a visitor, then
@@ -1608,7 +1609,7 @@ Other important `lib/` modules:
   position bar above every Previous / Next footer and becomes a video-timeline-style control
   wherever a surface passes `onScrub` — the exam-PDF reader, the
   concept popup, flashcard study, the concept detail and mistakes modals, math focus. Bars
-  that measure something *earned* (mastery, XP, readiness, quests) deliberately don't get a
+  that measure something *earned* (mastery, XP, readiness, stickers) deliberately don't get a
   handler: there is nowhere to drag to. A quiz's own bar is `SessionProgress`
   (`components/session/`), pressed or dragged the same way. See `docs/style-guide.md` §7.5.
 - `passRates.ts` — the client half of the live pass-rate pipeline: sanitises what
@@ -1775,32 +1776,29 @@ Other important `lib/` modules:
   called from `quizStore` on quiz completion (`recordXp`). Surfaced via `hooks/useXp.ts`
   + the profile, `/you` (the level with its bar, and the daily goal on its Today card, which
   opens `GoalSheet`, the goal presets). Gated by `XP_ENABLED`.
-- `quests.ts` / `questStore.ts` — daily-quest engine (roadmap P1.4), the gem-economy
-  loop. `quests.ts` is the pure, tested core: it generates a *personalized* daily
-  board from the catalogue authored in `data/quests.ts` (one always-achievable "core"
-  quest, a revive quest only when concepts have actually decayed to Forgotten, a
-  focus quest from today's study plan, generic specials filling the rest), freezes it
-  into `QuestsState` for the day, tallies per-quiz progress, and claims completed
-  quests. `questStore.ts` persists the state to the `user_quests` table (signed-in)
-  or localStorage (guests); `ensureDailyQuests` seeds the board from Dashboard
-  context, `recordQuestProgress` advances it from `quizStore` on quiz completion, and
-  `claimQuestRewards` pays collected quests (gems via the `claim_quest_gems` RPC, XP via
-  `recordXp`) — rewards are claimed by the user, never auto-paid. Surfaced via
-  `hooks/useQuests.ts`, the profile's Today card (`pages/You.tsx`: a row per quest with its
-  progress, Collect on a finished one, and `QuestSheet` for what it counts and pays) and
-  `components/RewardsOverlay.tsx` (on /review: the quests a quiz cleared, Today's Study Plan
-  bonus — `lib/planBonus.ts`, shared with `hooks/useDailyPlanBonus.ts` — and the quiz's gems,
-  collected with one button).
-  Gated by `QUESTS_ENABLED`.
+- `stickers.ts` / `stickerStore.ts` — **stickers** (`docs/stickers.md`), which replaced the
+  daily quests on 2026-12-06: a sticker is unlocked once, for good, when one of the reader's
+  running counts reaches its target. The book is `data/stickers.ts`; `stickers.ts` is the pure,
+  tested engine (`stickerProgressFor` reads an analytics event for the counts it adds to,
+  `applyStickerProgress`, `mergeStickers`, `stickerBook`); `stickerStore.ts` keeps the record
+  (browser, and `user_metadata.stickers` for an account, joined on sign-in by
+  `components/stickers/StickerSync.tsx`) and announces unlocks (`STICKER_UNLOCKED_EVENT` →
+  `components/stickers/StickerToast.tsx`). **`track` in `lib/analytics.ts` hands every event to
+  `noteStickerEvent`** before its GA4 gate, so a moment the app already reports counts without
+  more wiring; the quiz store notes right answers, hard ones, Level 3 and cards collected, and a
+  tool's page and the Gem Shop note their own. Stickers pay no gems (roadmap D42). Drawn by
+  `components/stickers/Sticker.tsx`; the book is `/you/stickers`, one row on You. Gated by
+  `STICKERS_ENABLED`. `RewardsOverlay` (on /review) is now the quiz's gems and Today's Study Plan
+  bonus only.
 - `gemEconomy.ts` — **the gem economy** (`docs/gem-economy.md`): a quiz pays 10 gems a point of
   credit (`sessionGems`, credit × points, a question at most 10 points, a quiz at most 1,000),
-  the core quest is one today's session can clear (`coreTargetCap`), a goal is counted in the
+  a goal is counted in the
   reader's own days of study (`gemPace`, `daysAway`, `hooks/useGemPace.ts`), and a streak freeze
   is the one thing bought again. **The database pays and charges**
   (`supabase/migrations/20261130_gem_economy.sql`): prices in `gem_prices` (`purchase_item`),
-  every payment a once-only row of `gem_awards` (`award_session_gems`, `claim_quest_gems`,
-  `claim_plan_bonus`), `buy_streak_freeze`, and `award_gems` taken from the browser. The shop's
-  prices and the quests' rewards are kept in both places; `gemEconomy.test.ts` holds them
+  every payment a once-only row of `gem_awards` (`award_session_gems`, `claim_plan_bonus`; the
+  quests' `claim_quest_gems` is unused since they were removed), `buy_streak_freeze`, and
+  `award_gems` taken from the browser. The shop's prices are kept in both places; `gemEconomy.test.ts` holds them
   together and `supabase/tests/gem_economy.sql` tests the SQL. Change a price in both.
 - `leagues.ts` / `leagueStore.ts` — weekly XP leagues (roadmap P4.1), the opt-in social
   layer. Leagues are **per-exam** (keyed by the exam_progress key: `P`/`FM`/`MAS-I`).
@@ -1813,7 +1811,7 @@ Other important `lib/` modules:
   `supabase/migrations/20260710_leagues.sql`) because a leaderboard is cross-user — the
   client can never write its own weekly XP or read the raw member table. `recordLeagueXp`
   is fired alongside `recordXp` from `quizStore` on quiz completion, credited to the
-  quiz's exam (quest XP is not — quests are cross-exam). Surfaced as the profile's **League**
+  quiz's exam. Surfaced as the profile's **League**
   row (the tier and rank, or Join) and the league's own screen, `/you/league`
   (`pages/League.tsx`: the week's table with its Promoted and Relegated lines, the exam switched
   in place, joining and leaving). `hooks/useLeague.ts` is `useLeague(exam)`. Gated by `LEAGUES_ENABLED`.
@@ -2057,7 +2055,7 @@ Other important `lib/` modules:
   `battleDisplay.ts`. The battle's cues are `BATTLE_RECIPES` in `soundConfig.ts`. All pure
   modules are tested.
 - `featureFlags.ts` — build-time feature flags (`COWORK_ENABLED`, `TUTOR_ENABLED` and `TUTOR_OPEN_TO_ALL` (the Tutor; the e2e build's `VITE_TUTOR_PREVIEW=on` opens it only to a page that sets `actuarial_tutor_preview`), `RESEARCH_AI_ENABLED`, `RESEARCH_TAB_ENABLED`,
-  `STREAK_ENABLED`, `XP_ENABLED`, `QUESTS_ENABLED`,
+  `STREAK_ENABLED`, `XP_ENABLED`, `STICKERS_ENABLED`,
   `LEAGUES_ENABLED` and `LEAGUES_OPEN` (off: the League row and screen say *Coming soon*, with classes; `docs/community-strategy.md`; the e2e build sets `VITE_LEAGUES_PREVIEW=on`), `DAILY_PLAN_EMAIL_ENABLED`, `PODCAST_ENABLED`, `FACT_CHECK_UI_ENABLED`, `TOUR_ENABLED`, `GAMES_ENABLED` — off: the Quiz tab's Games row is hidden while Quiz Battle and Concept Craft are in development, their pages still open by address; the e2e build sets `VITE_GAMES_PREVIEW=on`). `TOUR_ENABLED` is
   **off**: the guided onboarding tour (`components/OnboardingTour.tsx` +
   `hooks/useOnboardingTour.ts`) is parked pending a simpler rebuild, so `App.tsx` doesn't

@@ -29,6 +29,8 @@
 //     a page load: the line between a person and a page that was merely loaded.
 
 import { reachMilestone, recordVisitAndCheckDay2 } from './funnel'
+import { STICKERS_ENABLED } from './featureFlags'
+import { noteStickerEvent } from './stickerStore'
 import {
   conceptRetentionEvents,
   minutesAfterOpen,
@@ -74,9 +76,8 @@ export interface AnalyticsEventMap {
   streak_extended: { length: number; longest: number }
   xp_earned: { amount: number; total: number }
   daily_goal_met: { goal: string; xp: number }
-  quest_completed: { quest: string; gems: number; xp: number }
-  quest_claimed: { quests: number; gems: number; xp: number }
-  daily_quests_cleared: { quests: number }
+  /** A sticker unlocked (docs/stickers.md). */
+  sticker_unlocked: { sticker: string }
   league_joined: { tier: number }
   league_left: Record<string, never>
   /** A quiz built on the Search page — the query and filters it was built from. */
@@ -196,6 +197,8 @@ export function track<E extends AnalyticsEvent>(
   event: E,
   ...params: AnalyticsEventMap[E] extends Record<string, never> ? [] : [AnalyticsEventMap[E]]
 ): void {
+  // Stickers count the same moments, measured visit or not (lib/stickerStore.ts).
+  if (STICKERS_ENABLED) noteStickerEvent(event, params[0] as Record<string, unknown> | undefined)
   const gtag = gtagFn()
   if (!gtag || stopped) return
   gtag('event', event, params[0] && fitParams(params[0]))
@@ -508,19 +511,9 @@ export function trackDailyGoalMet(params: AnalyticsEventMap['daily_goal_met']) {
   track('daily_goal_met', params)
 }
 
-/** Fires once per quest per day, when its target is reached (roadmap P1.4). */
-export function trackQuestCompleted(params: AnalyticsEventMap['quest_completed']) {
-  track('quest_completed', params)
-}
-
-/** Fires when the student collects quest rewards (the actual gem/XP payout). */
-export function trackQuestClaimed(params: AnalyticsEventMap['quest_claimed']) {
-  track('quest_claimed', params)
-}
-
-/** Fires when the last of the day's quests is cleared. */
-export function trackDailyQuestsCleared(params: AnalyticsEventMap['daily_quests_cleared']) {
-  track('daily_quests_cleared', params)
+/** Fires when a sticker is unlocked. */
+export function trackStickerUnlocked(params: AnalyticsEventMap['sticker_unlocked']) {
+  track('sticker_unlocked', params)
 }
 
 /** A Quiz Battle begins — on one screen, or online as host or guest. */

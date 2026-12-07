@@ -9,15 +9,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useGems } from '@/hooks/useGems'
 import { useSoundEffects, useSoundOnMount } from '@/hooks/useSoundEffects'
 import { claimPlanBonus } from '@/lib/planBonus'
-import { questRewards } from '@/lib/quests'
-import {
-  claimQuestRewards,
-  clearJustCompletedQuests,
-  QUEST_COMPLETED_EVENT,
-  readJustCompletedQuests,
-} from '@/lib/questStore'
 import { cn } from '@/lib/utils'
-import type { QuestDef } from '@/data/quests'
 
 /**
  * Today's Study Plan bonus waiting to be collected: the exam (its progress
@@ -35,17 +27,11 @@ const COLLECTED_HOLD_MS = 900
 
 /**
  * Rewards, the last popup before the results (style guide §13.6): what the
- * quiz earned, in one place. Each quest it cleared is a row with the
- * CheckMark and what it pays; finishing Today's Study Plan is one more row,
- * the day's gems paid again; the gems the quiz's right answers already added
- * lead the list, marked Added; and the balance sits at the card's foot,
- * counting up when Collect is pressed. One Collect button pays the lot, and
- * Later leaves it to collect from You (quests) and Today (the plan bonus).
- * Signed out there are no gems, so the rows say XP and Collect collects it.
- *
- * Quest progress is recorded fire-and-forget while the app moves to /review,
- * so this reads the day-keyed "just completed" marker questStore parks in
- * localStorage and listens for QUEST_COMPLETED_EVENT for ones that land after.
+ * quiz earned, in one place. Finishing Today's Study Plan is a row, the day's
+ * gems paid again; the gems the quiz's right answers already added lead the
+ * list, marked Added; and the balance sits at the card's foot, counting up
+ * when Collect is pressed. Later leaves the bonus to collect from Today.
+ * Stickers the quiz unlocked are announced on their own (StickerToast).
  * It shows nothing, and resolves, when there is nothing to collect.
  */
 export function RewardsOverlay({
@@ -64,7 +50,6 @@ export function RewardsOverlay({
 }) {
   const { user } = useAuth()
   const gems = useGems()
-  const [quests, setQuests] = useState<QuestDef[]>(() => readJustCompletedQuests())
   const [plan, setPlan] = useState<PlanBonus | null>(user ? planBonus : null)
   const [state, setState] = useState<'open' | 'collecting' | 'collected' | 'closed'>('open')
   const { play } = useSoundEffects()
@@ -74,13 +59,7 @@ export function RewardsOverlay({
     if (user && planBonus) setPlan(p => p ?? planBonus)
   }, [user, planBonus])
 
-  useEffect(() => {
-    const handler = () => setQuests(readJustCompletedQuests())
-    window.addEventListener(QUEST_COMPLETED_EVENT, handler)
-    return () => window.removeEventListener(QUEST_COMPLETED_EVENT, handler)
-  }, [])
-
-  const empty = quests.length === 0 && !plan
+  const empty = !plan
   const open = state !== 'closed' && !empty
   useSoundOnMount('complete', open)
 
@@ -93,25 +72,15 @@ export function RewardsOverlay({
 
   if (!open) return null
 
-  const totals = questRewards(quests)
-  const gemsToCollect = user ? totals.gems + (plan?.amount ?? 0) : 0
-  const xpToCollect = totals.xp
-  const collectLabel = [
-    gemsToCollect > 0 ? `${gemsToCollect} gems` : null,
-    xpToCollect > 0 ? `${xpToCollect} XP` : null,
-  ].filter(Boolean).join(' and ')
+  const gemsToCollect = plan?.amount ?? 0
 
-  const close = () => {
-    clearJustCompletedQuests()
-    setState('closed')
-  }
+  const close = () => setState('closed')
 
   const collect = () => {
     if (state !== 'open') return
     play('reward')
     setState('collecting')
     const claims: Promise<unknown>[] = []
-    if (quests.length > 0) claims.push(claimQuestRewards(user?.id ?? null, quests.map(q => q.id)))
     if (user && plan) claims.push(claimPlanBonus(plan.examKey, plan.examLabel))
     void Promise.allSettled(claims).then(() => {
       setState('collected')
@@ -119,7 +88,7 @@ export function RewardsOverlay({
     })
   }
 
-  const title = user ? 'Rewards' : quests.length === 1 ? 'Quest done' : `${quests.length} quests done`
+  const title = 'Rewards'
 
   return (
     <Popup onClose={close} label={title} layer="z-[100]">
@@ -135,16 +104,6 @@ export function RewardsOverlay({
               gems={quizGems}
             />
           )}
-          {quests.map(q => (
-            <RewardRow
-              key={q.id}
-              done
-              name={q.title}
-              detail={q.description}
-              gems={user ? q.gems : undefined}
-              xp={q.xp}
-            />
-          ))}
           {user && plan && (
             <RewardRow done name="Today's Study Plan" detail="Gems doubled" gems={plan.amount} />
           )}
@@ -163,7 +122,7 @@ export function RewardsOverlay({
       <div className="flex flex-col gap-2.5">
         <Button size="main" className="w-full" onClick={collect} disabled={state !== 'open'} autoFocus>
           {state === 'collecting' && <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />}
-          {state === 'collected' ? 'Collected' : `Collect ${collectLabel}`}
+          {state === 'collected' ? 'Collected' : `Collect ${gemsToCollect} gems`}
         </Button>
         <Button variant="edge" size="lg" className="w-full text-[17px]" onClick={close} disabled={state !== 'open'}>
           Later
@@ -174,14 +133,13 @@ export function RewardsOverlay({
 }
 
 function RewardRow({
-  name, detail, done = false, tag, gems, xp,
+  name, detail, done = false, tag, gems,
 }: {
   name: string
   detail: string
   done?: boolean
   tag?: string
   gems?: number
-  xp?: number
 }) {
   return (
     <li className={cn('flex min-h-[64px] items-center gap-3 py-3.5', OUTLINE_ROW_RULE)}>
@@ -198,9 +156,6 @@ function RewardRow({
       <span className="shrink-0 text-right text-[15px] leading-snug tabular-nums">
         {gems !== undefined && gems > 0 && (
           <span className="block"><strong className="text-[17px]">{tag ? `+${gems}` : gems}</strong> gems</span>
-        )}
-        {xp !== undefined && xp > 0 && (
-          <span className="block"><strong className="text-[17px]">{xp}</strong> XP</span>
         )}
       </span>
     </li>

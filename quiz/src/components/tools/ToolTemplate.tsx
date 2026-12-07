@@ -29,6 +29,8 @@
 // Every value pill opens the edit sheet (`ValueSheet`).
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { noteSticker } from '@/lib/stickerStore'
+import { STICKERS_ENABLED } from '@/lib/featureFlags'
 import { useNavigate } from 'react-router-dom'
 import { ChevronDown, ChevronRight, Landmark, RotateCcw, Undo2 } from 'lucide-react'
 import {
@@ -143,6 +145,8 @@ export function ToolTemplate({
 }) {
   const m = useToolCard({ spec, initialInput, onOpenMethod, persist, sender })
   const navigate = useNavigate()
+  // A tool opened counts for its sticker (lib/stickerStore.ts).
+  useEffect(() => { if (STICKERS_ENABLED) noteSticker('tools') }, [spec.id])
   const accent = examKey ? examAccentStyle(examKey) : undefined
   const [editing, setEditing] = useState<string | null>(null)
   const [note, setNote] = useState<Note>(null)

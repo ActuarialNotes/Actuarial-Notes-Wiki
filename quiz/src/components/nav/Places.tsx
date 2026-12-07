@@ -92,7 +92,7 @@ function Wordmark({ className }: { className?: string }) {
  * before it. With no exam to name, the app's name stands at the left.
  */
 export function PlaceTopRow({
-  examKey, label, visiting = null, testId, desk = false, profile = true, search = profile, claimable, className, children, lead,
+  examKey, label, visiting = null, testId, desk = false, profile = true, search = profile, className, children, lead,
 }: {
   /** Stands in for the exam at the left: a page's own exam control (Learn's exam page). */
   lead?: ReactNode
@@ -106,7 +106,6 @@ export function PlaceTopRow({
   profile?: boolean
   /** The search in the header (components/nav/HeaderSearch.tsx). On a wide screen the rail carries it. Drawn with the profile button unless a page says otherwise. */
   search?: boolean
-  claimable?: number
   className?: string
   /** The page's own controls, drawn before the profile button at every width. */
   children?: ReactNode
@@ -126,7 +125,7 @@ export function PlaceTopRow({
       <span className="flex-1" />
       {children}
       {search && <SearchButton className="lg:hidden" />}
-      {profile && <ProfileButton claimable={claimable} className="lg:hidden" />}
+      {profile && <ProfileButton className="lg:hidden" />}
     </div>
   )
 }

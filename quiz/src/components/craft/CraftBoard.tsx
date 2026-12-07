@@ -35,7 +35,7 @@ import {
   type View,
 } from '@/lib/craftLayout'
 import { flashcardFoilClass } from '@/lib/flashcardFoil'
-import { hashString } from '@/lib/quests'
+import { hashString } from '@/lib/hash'
 import type { ConceptLevels } from '@/hooks/useConceptLevels'
 import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'

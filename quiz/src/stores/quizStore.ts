@@ -11,10 +11,10 @@ import { todayISO } from '@/lib/studyPlan'
 import { dailyCompletionRows, levelEventRows, type LevelChange } from '@/lib/levelEvents'
 import { xpForAnswers } from '@/lib/xp'
 import { recordXp } from '@/lib/xpStore'
-import { recordQuestProgress } from '@/lib/questStore'
+import { noteStickers } from '@/lib/stickerStore'
 import { recordLeagueXp } from '@/lib/leagueStore'
-import type { QuestAnswer } from '@/lib/quests'
-import { LEAGUES_ENABLED, QUESTS_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
+import type { XpAnswer } from '@/lib/xp'
+import { LEAGUES_ENABLED, STICKERS_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { useCollectedCards } from '@/hooks/useCollectedCards'
 import { useFlashcards } from '@/hooks/useFlashcards'
@@ -99,54 +99,57 @@ function retentionAnswers(
   return answers
 }
 
-// The answered questions of a completed quiz, reduced to the shape both the XP
-// engine (roadmap P1.2) and the quest engine (P1.4) consume: difficulty-weighted
-// correctness, the concepts each question touches (for study-plan focus
-// quests), and whether the answer correctly revived a concept that had decayed
-// to Forgotten — the `from: 'forgotten'` transitions tell us which concepts
-// were revisited.
+// The answered questions of a completed quiz, reduced to the shape the XP
+// engine (roadmap P1.2) and the stickers consume: difficulty-weighted
+// correctness, and whether the answer correctly revived a concept that had
+// decayed to Forgotten — the `from: 'forgotten'` transitions tell us which
+// concepts were revisited.
 function quizAnswers(
   questions: Question[],
   responses: Record<string, Response>,
   manualGrades: Record<string, SelfGrade>,
   transitions: MasteryTransition[],
-): QuestAnswer[] {
+): XpAnswer[] {
   const decayed = new Set(
     transitions.filter(t => t.from === 'forgotten').map(t => t.conceptSlug),
   )
-  const answers: QuestAnswer[] = []
+  const answers: XpAnswer[] = []
   for (const q of questions) {
     const chosen = responses[q.id]?.chosen
     if (chosen === undefined) continue
-    const concepts = conceptsForQuestion(q)
     answers.push({
       isCorrect: effectiveIsCorrect(q, chosen, manualGrades),
       difficulty: q.difficulty,
-      reviving: concepts.some(slug => decayed.has(slug)),
-      concepts,
+      reviving: conceptsForQuestion(q).some(slug => decayed.has(slug)),
     })
   }
   return answers
 }
 
-// Award quiz XP toward the daily goal and the weekly league, then advance
-// today's quests (which pay their own gem/XP rewards). Sequenced in one
-// fire-and-forget chain — never awaited by callers — because both recordXp and
-// a quest payout read-modify-write the same user_xp row; firing them
-// concurrently could drop one of the writes. All three stores swallow their
-// own failures, so this can never break quiz completion.
-function awardXpAndQuests(
+// Award quiz XP toward the daily goal and the weekly league, and add the quiz
+// to the reader's sticker counts. XP and league XP are sequenced in one
+// fire-and-forget chain — never awaited by callers — because both stores
+// swallow their own failures and must never break quiz completion. A guest
+// session carried onto an account on sign-in passes `stickers: false`: the
+// browser counted it when it was played.
+function awardXpAndStickers(
   userId: string | null,
   questions: Question[],
   responses: Record<string, Response>,
   manualGrades: Record<string, SelfGrade>,
   transitions: MasteryTransition[],
+  stickers = true,
 ): void {
-  if (!XP_ENABLED && !QUESTS_ENABLED && !LEAGUES_ENABLED) return
   const answers = quizAnswers(questions, responses, manualGrades, transitions)
-  const levelUps = transitions.filter(
-    t => t.to === 'level1' || t.to === 'level2' || t.to === 'level3',
-  ).length
+  if (STICKERS_ENABLED && stickers) {
+    noteStickers([
+      { counter: 'correct', amount: answers.filter(a => a.isCorrect).length },
+      { counter: 'hard', amount: answers.filter(a => a.isCorrect && a.difficulty === 'hard').length },
+      { counter: 'level3', amount: transitions.filter(t => t.to === 'level3' && t.from !== 'level3').length },
+      { counter: 'collected', amount: transitions.filter(t => t.collected).length },
+    ])
+  }
+  if (!XP_ENABLED && !LEAGUES_ENABLED) return
   const xp = xpForAnswers(answers)
   // League XP is per-exam: credit it to this quiz's exam (undefined for untracked
   // exams, in which case recordLeagueXp no-ops).
@@ -154,9 +157,6 @@ function awardXpAndQuests(
   void (async () => {
     if (XP_ENABLED) await recordXp(userId, xp)
     if (LEAGUES_ENABLED) await recordLeagueXp(userId, leagueExam, xp)
-    if (QUESTS_ENABLED) {
-      await recordQuestProgress(userId, { answers, levelUps, totalQuestions: questions.length })
-    }
   })()
 }
 
@@ -896,8 +896,8 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       // localStorage). Gated on at least one correct answer so an all-wrong quiz
       // doesn't bank the day. Idempotent per local day; fire-and-forget.
       if (correctCount > 0) void recordStreakActivity(null)
-      // Award XP + quest progress (guest: localStorage). Fire-and-forget.
-      awardXpAndQuests(null, questions, responses, manualGrades, masteryTransitions)
+      // Award XP and count the quiz for stickers (guest: localStorage). Fire-and-forget.
+      awardXpAndStickers(null, questions, responses, manualGrades, masteryTransitions)
       return
     }
 
@@ -951,8 +951,8 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     // doesn't bank the day. Idempotent per local day; fire-and-forget so a
     // streak write never blocks or fails the session save.
     if (correctCount > 0) void recordStreakActivity(userId)
-    // Award XP + quest progress (signed-in: Supabase). Fire-and-forget.
-    awardXpAndQuests(userId, questions, responses, manualGrades, masteryTransitions)
+    // Award XP (signed-in: Supabase) and count the quiz for stickers. Fire-and-forget.
+    awardXpAndStickers(userId, questions, responses, manualGrades, masteryTransitions)
 
     // Fire level-up event AFTER mastery is written to localStorage + DB so
     // Dashboard's refresh() call sees up-to-date records immediately.
@@ -1083,8 +1083,9 @@ export async function syncPendingSessionToCloud(
   // Seed the signed-in streak for today from this just-synced guest session —
   // only when it had a correct answer (matches the live completeQuiz gate).
   if (correctCount > 0) void recordStreakActivity(userId)
-  // Award XP + quest progress for the just-synced guest session on the account.
-  awardXpAndQuests(userId, questions, responses, manualGrades, masteryTransitions)
+  // Award XP for the just-synced guest session on the account. Its stickers
+  // were counted in the browser when it was played.
+  awardXpAndStickers(userId, questions, responses, manualGrades, masteryTransitions, false)
 
   // Mark as synced so a later visit to /review (or a re-render of this one)
   // doesn't insert a duplicate quiz_sessions row. Keep the rest of the session
@@ -1157,7 +1158,7 @@ export async function recordReviewAnswers(
     at: new Date().toISOString(),
   })))
   if (correctCount > 0) void recordStreakActivity(userId)
-  awardXpAndQuests(userId, answered, responses, manualGrades, masteryTransitions)
+  awardXpAndStickers(userId, answered, responses, manualGrades, masteryTransitions)
 
   if (!userId) return
 

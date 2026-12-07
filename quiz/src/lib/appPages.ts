@@ -7,7 +7,7 @@
  */
 
 import { searchBy } from './appSearch'
-import { COMMUNITY_ENABLED, GAMES_ENABLED, TOOLS_ENABLED } from './featureFlags'
+import { COMMUNITY_ENABLED, GAMES_ENABLED, STICKERS_ENABLED, TOOLS_ENABLED } from './featureFlags'
 import type { PlaceId } from './places'
 
 export interface AppPage {
@@ -32,8 +32,9 @@ const ALL_PAGES: readonly (AppPage & { shown?: boolean })[] = [
   { label: 'Projects', to: '/project', place: 'apply', aka: ['pcpa', 'brief'] },
   { label: 'Tools', to: '/tools', place: 'apply', aka: ['calculators'], shown: TOOLS_ENABLED },
   { label: 'Data Sources', to: '/data-sources', place: 'apply', aka: ['assumptions', 'tables', 'publishers'] },
-  { label: 'You', to: '/you', place: null, aka: ['profile', 'account', 'quests', 'streak'] },
+  { label: 'You', to: '/you', place: null, aka: ['profile', 'account', 'streak'] },
   { label: 'League', to: '/you/league', place: null, aka: ['leaderboard'] },
+  { label: 'Stickers', to: '/you/stickers', place: null, aka: ['achievements', 'badges', 'sticker book'], shown: STICKERS_ENABLED },
   { label: 'Settings', to: '/settings', place: null, aka: ['preferences', 'theme', 'dark mode', 'sound', 'daily email', 'sign out'] },
   { label: 'Store', to: '/store', place: null, aka: ['registration', 'study materials', 'calculators', 'buy'] },
   { label: 'Gem Shop', to: '/store/gems', place: null, aka: ['gems', 'avatar', 'cosmetics'] },

@@ -59,7 +59,8 @@ import { useBuilderPool } from '@/hooks/useBuilderPool'
 import { useTodaysPlanQuiz } from '@/hooks/useTodaysPlanQuiz'
 import { QuizGamesPanel } from '@/components/landing/QuizGamesPanel'
 import { GAMES_ENABLED } from '@/lib/featureFlags'
-import { PlaceTopRow } from '@/components/nav/Places'
+import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
+import { ProfileButton } from '@/components/nav/ProfileButton'
 import { PracticeHeader } from '@/components/practice/PracticeHeader'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
 import { GROUND } from '@/components/ui/OutlineCard'
@@ -111,6 +112,20 @@ function RowBody({ title, detail }: { title: string; detail?: string }) {
       {detail && <span className="shrink-0 text-[15px] tabular-nums">{detail}</span>}
       <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
     </>
+  )
+}
+
+/**
+ * The search and the profile button at the right of the Quiz screen's top
+ * row, in the same order and spacing as every other page's top row, so the
+ * search doesn't move between pages. A wide screen has both on the rail.
+ */
+function HeaderEnd() {
+  return (
+    <span className="flex items-center gap-2 lg:hidden">
+      <SearchButton />
+      <ProfileButton />
+    </span>
   )
 }
 
@@ -490,7 +505,7 @@ export default function Landing() {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-all-exams">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          <PracticeHeader title="All exams"><SearchButton className="lg:hidden" /></PracticeHeader>
+          <PracticeHeader title="All exams" className={TOP_ROW_EDGES}><HeaderEnd /></PracticeHeader>
           <div className="mt-6">
             <Suspense fallback={null}>
               <AllExamsList target="practice" />
@@ -513,7 +528,7 @@ export default function Landing() {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-empty">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          <PracticeHeader title="Quiz"><SearchButton className="lg:hidden" /></PracticeHeader>
+          <PracticeHeader title="Quiz" className={TOP_ROW_EDGES}><HeaderEnd /></PracticeHeader>
           <PlaceTopRow
             profile={false}
             className="mt-3"
@@ -556,8 +571,7 @@ export default function Landing() {
           {/* The way back to Practice and the bank's info, then the exam
               showing. The exam stays on a wide screen too: on a visit it isn't
               the exam the rail names. */}
-          <PracticeHeader title="Quiz">
-            <SearchButton className="lg:hidden" />
+          <PracticeHeader title="Quiz" className={TOP_ROW_EDGES}>
             {currentExam && (
               <QuizExamInfoButton
                 exam={currentExam.value}
@@ -567,6 +581,7 @@ export default function Landing() {
                 questions={examBank}
               />
             )}
+            <HeaderEnd />
           </PracticeHeader>
           <PlaceTopRow
             examKey={currentExam?.progressKey ?? ''}

@@ -366,7 +366,7 @@ function GlobalKeyHandler() {
 function Main({ children }: { children: ReactNode }) {
   const { pathname } = useShownLocation()
   return (
-    <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 pb-[var(--place-bar-height,0px)] focus:outline-none">
+    <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 max-lg:overflow-x-clip pb-[var(--place-bar-height,0px)] focus:outline-none">
       {!drawsOwnTopRow(pathname) && <PlaceHeader />}
       {children}
     </main>

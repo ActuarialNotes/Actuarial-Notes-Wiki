@@ -12,7 +12,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
 import { ActiveExamCardEmpty, ActiveExamCardLoading } from '@/components/ActiveExamCard'
-import { PlaceTopRow } from '@/components/nav/Places'
+import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { useQuests } from '@/hooks/useQuests'
 import { DayNoteCard, SessionCard } from '@/components/today/SessionCard'
 import { SessionLengthSheet } from '@/components/today/SessionLengthSheet'
@@ -576,7 +576,7 @@ export default function Dashboard() {
             label={activeSyllabus?.examLabel}
             testId="today-exam"
             claimable={claimable}
-            className={cn('px-2 lg:hidden', dim)}
+            className={cn(TOP_ROW_EDGES, 'lg:hidden', dim)}
           />
 
           {exam.loading ? (

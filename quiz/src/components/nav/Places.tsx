@@ -28,6 +28,14 @@ import { cn } from '@/lib/utils'
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
+/**
+ * Below lg, a top row that carries the search spans the screen whatever
+ * column its page is drawn in, 20px in from each edge, so the search and the
+ * profile button stand in the same place on every page. Needs a centred
+ * column (`mx-auto`); `main` clips the sideways overflow.
+ */
+export const TOP_ROW_EDGES = 'max-lg:mx-[calc(50%_-_50vw)] max-lg:px-5'
+
 /** A place's icon: outlined at rest, filled for the place the reader is in. */
 function PlaceIcon({ place, filled = false, className }: { place: PlaceId; filled?: boolean; className?: string }) {
   const shape = {

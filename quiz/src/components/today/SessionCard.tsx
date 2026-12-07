@@ -13,13 +13,14 @@
 // (`lib/readingRoutes.ts`). Reading is no part of the session's count or its
 // Done state; a row opens the reading's page and carries a tick of its own.
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen, ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
 import {
   SESSION_STEP_LABEL,
   type SessionStep,
@@ -94,6 +95,7 @@ export function SessionCard({
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
+  const [confirmWrapUp, setConfirmWrapUp] = useState(false)
   // A step with ticks landing unfolds, so they are seen landing.
   const landing = reveal
     ? view.steps.find(s => s.items.some(i => reveal.has(`${s.kind}:${i.key}`)))?.kind ?? null
@@ -211,7 +213,7 @@ export function SessionCard({
             variant="edge"
             size="lg"
             data-testid="today-wrap-up"
-            onClick={onWrapUp}
+            onClick={() => setConfirmWrapUp(true)}
             disabled={!view.tried || launching}
             className="h-[52px] w-full text-base"
           >
@@ -223,10 +225,45 @@ export function SessionCard({
         </div>
       )}
 
+      {confirmWrapUp && onWrapUp && (
+        <WrapUpConfirm
+          onCancel={() => setConfirmWrapUp(false)}
+          onConfirm={() => { setConfirmWrapUp(false); onWrapUp() }}
+        />
+      )}
+
       {listen && !otherDay && (
         <div className={cn('-mt-1.5 transition-opacity lg:-mt-2', dim && 'opacity-30')}>{listen}</div>
       )}
     </section>
+  )
+}
+
+/** What Wrap up today does, asked before it is done: it can't be taken back. */
+function WrapUpConfirm({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
+  const titleId = useId()
+  return (
+    <Popup onClose={onCancel} labelledBy={titleId}>
+      <PopupTitle id={titleId}>Wrap up today?</PopupTitle>
+      <p className="text-base">
+        Today's session ends here and counts as done, with the questions you missed still unfixed.
+        You can fix them later from this card, but Start won't come back today. This can't be undone.
+      </p>
+      <div className="flex flex-col gap-2.5">
+        <Button size="main" className="w-full" onClick={onCancel}>
+          Keep going
+        </Button>
+        <Button
+          variant="edge"
+          size="lg"
+          data-testid="today-wrap-up-confirm"
+          className="h-[52px] w-full text-base"
+          onClick={onConfirm}
+        >
+          Wrap up today
+        </Button>
+      </div>
+    </Popup>
   )
 }
 

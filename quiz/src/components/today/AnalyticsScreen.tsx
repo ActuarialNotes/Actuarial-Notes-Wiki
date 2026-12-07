@@ -115,7 +115,7 @@ export function AnalyticsOverlay({ trends, rows, onClose, accent, ...rest }: Ana
 }) {
   const titleId = useId()
   return (
-    <Popup onClose={onClose} labelledBy={titleId} className="sm:max-w-[640px]">
+    <Popup onClose={onClose} labelledBy={titleId} aboveReader className="sm:max-w-[640px]">
       <div className="contents" style={accent}>
       {trends && rows ? (
         <AnalyticsBody trends={trends} rows={rows} onClose={onClose} titleId={titleId} {...rest} />

@@ -20,6 +20,7 @@ import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeBack } from '@/components/practice/PracticeHeader'
 import { QuestionFilterBar } from '@/components/QuestionFilterBar'
+import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { PracticeCount, QuestionRow, ROW_FOCUS, ROW_RULE, ROW_SCROLL } from '@/components/search/QuestionRow'
 import { handleResultKeys } from '@/components/search/resultKeys'
 import { INK_MARK, highlightMatch } from '@/components/SearchHighlight'
@@ -53,6 +54,7 @@ import {
   attemptDot,
   conceptPlaceLine,
   drawIds,
+  examFilterOptions,
   matchQuestions,
   pickedIds,
   practiceCount,
@@ -142,7 +144,7 @@ export default function Search() {
   const entryStateRef = useRef(entryState)
   entryStateRef.current = entryState
   const state = useMemo(() => searchStateFromParams(searchParams), [searchParams])
-  const { tab, facets } = state
+  const { tab, facets, onExams } = state
   const from = state.from
   // The page the search was opened from (lib/searchContext.ts).
   const context = useMemo(() => searchContextOf(from), [from])
@@ -163,7 +165,7 @@ export default function Search() {
   const query = useDeferredValue(text)
   useSearchTracking(query)
   // The rows that stay through a change of query, tab or filter slide to their new places.
-  const resultsRef = useFlipList<HTMLDivElement>(searchParamsFromState({ query, tab, facets }).toString())
+  const resultsRef = useFlipList<HTMLDivElement>(searchParamsFromState({ query, tab, facets, onExams }).toString())
 
   const write = useCallback((next: SearchState) => {
     written.current = next.query
@@ -171,14 +173,19 @@ export default function Search() {
   }, [setSearchParams])
   useEffect(() => {
     if (text === written.current) return
-    const timer = setTimeout(() => write({ query: text, tab, facets, from }), ADDRESS_SETTLE_MS)
+    const timer = setTimeout(() => write({ query: text, tab, facets, onExams, from }), ADDRESS_SETTLE_MS)
     return () => clearTimeout(timer)
-  }, [text, tab, facets, from, write])
+  }, [text, tab, facets, onExams, from, write])
   // A change of tab or filter rewrites this entry at once: Back leaves the search.
   const update = useCallback((next: Partial<SearchState>) => {
     if (next.query !== undefined) setText(next.query)
-    write({ query: text, tab, facets, from, ...next })
-  }, [write, text, tab, facets, from])
+    write({ query: text, tab, facets, onExams, from, ...next })
+  }, [write, text, tab, facets, onExams, from])
+  const toggleExam = useCallback((exam: string) => {
+    const next = new Set(onExams ?? [])
+    if (!next.delete(exam)) next.add(exam)
+    update({ onExams: next })
+  }, [onExams, update])
 
   const { questions, loading: questionsLoading, error: questionsError } = useAllQuestions()
   const { syllabi } = useWikiSyllabus()
@@ -215,9 +222,11 @@ export default function Search() {
   // over, and what the results are narrowed from. Found once per query.
   const questionPool = useMemo(() => matchQuestions(questions, query), [questions, query])
   const results = useMemo(
-    () => runSearch({ query, index, questions, syllabi, focus, facets, matched: questionPool, tools: SEARCH_TOOLS, focusTools }),
-    [query, index, questions, syllabi, focus, facets, questionPool, focusTools],
+    () => runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, tools: SEARCH_TOOLS, focusTools }),
+    [query, index, questions, syllabi, focus, facets, onExams, questionPool, focusTools],
   )
+  const conceptExamOptions = useMemo(() => examFilterOptions(results.conceptPool), [results.conceptPool])
+  const resourceExamOptions = useMemo(() => examFilterOptions(results.resourcePool), [results.resourcePool])
   // What a question is matched on is read the first time it is searched
   // (lib/oneSearch.ts). Done while the reader is still reaching for the
   // keyboard, the first letter typed doesn't wait for four thousand of them.
@@ -255,7 +264,7 @@ export default function Search() {
 
   // New results start at their top. Not on arrival: coming Back to the search
   // returns to where it was left (lib/routeScrollMemory.ts).
-  const facetKey = searchParamsFromState({ query: '', tab: 'all', facets }).toString()
+  const facetKey = searchParamsFromState({ query: '', tab: 'all', facets, onExams }).toString()
   const arrived = useRef(false)
   useEffect(() => {
     if (!arrived.current) { arrived.current = true; return }
@@ -274,8 +283,8 @@ export default function Search() {
   const forget = useCallback(() => { setRecent([]); saveRecentSearches([]) }, [])
 
   const paged = usePagedList(results.questions, `one-search:${query}:${facetKey}`)
-  const pagedConcepts = usePagedList(results.concepts, `one-search-concepts:${query}`)
-  const pagedResources = usePagedList(results.resources, `one-search-resources:${query}`)
+  const pagedConcepts = usePagedList(results.concepts, `one-search-concepts:${query}:${facetKey}`)
+  const pagedResources = usePagedList(results.resources, `one-search-resources:${query}:${facetKey}`)
   const pagedTools = usePagedList(results.tools, `one-search-tools:${query}`)
 
   // The questions ticked, and the count drawn when none are. Both are this
@@ -401,11 +410,30 @@ export default function Search() {
     return rows
   }, [context, focus])
 
-  const nothing = (kind: string) => (
+  const nothing = (kind: string, filtered = false) => (
     <p className="py-6 text-[16px]">
-      {hasQuery ? `No ${kind} match “${query.trim()}”.` : `Type a word to search ${kind}.`}
+      {hasQuery
+        ? `No ${kind} match “${query.trim()}”${filtered ? ' on these exams' : ''}.`
+        : filtered ? `No ${kind} on these exams.` : `No ${kind} yet.`}
     </p>
   )
+  const examFiltered = (onExams?.size ?? 0) > 0
+  // The Concepts and Resources tabs' one filter: the exams the results are on.
+  const examFilter = (options: { value: string; label: string; count: number }[], noun: string) => {
+    const counts = new Map(options.map(o => [o.value, o.count]))
+    return (
+      <div className="pb-2">
+        <MultiSelectDropdown
+          label="Exam"
+          options={options}
+          selected={onExams ?? new Set<string>()}
+          onToggle={toggleExam}
+          getCount={value => counts.get(value) ?? 0}
+          emptyTitle={`None of these ${noun} is on an exam's syllabus`}
+        />
+      </div>
+    )
+  }
 
   return (
     <div
@@ -448,8 +476,8 @@ export default function Search() {
           <div role="tablist" aria-label="Show" className="-mx-5 mt-3.5 flex gap-1 overflow-x-auto px-5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {SEARCH_TABS.filter(t => t.value !== 'tools' || SEARCH_TOOLS.length > 0).map(t => {
               const on = t.value === tab
-              // A count says what the query found; with no query only Questions has one.
-              const count = hasQuery || t.value === 'questions' || t.value === 'tools' ? counts[t.value] : null
+              // A count says what the tab holds; with no query All has none.
+              const count = hasQuery || t.value !== 'all' ? counts[t.value] : null
               return (
                 <button
                   key={t.value}
@@ -562,25 +590,31 @@ export default function Search() {
           )}
 
           {tab === 'concepts' && (
-            results.concepts.length === 0
-              ? (indexLoading ? <p className="py-6 text-[16px]" aria-live="polite">Searching…</p> : nothing('concepts'))
-              : (
-                <>
-                  <ul className="flex flex-col">{pagedConcepts.shown.map(conceptRow)}</ul>
-                  <ShowMore nextSize={pagedConcepts.nextSize} remaining={pagedConcepts.remaining} noun="concepts" onShowMore={pagedConcepts.showMore} />
-                </>
-              )
+            <>
+              {examFilter(conceptExamOptions, 'concepts')}
+              {results.concepts.length === 0
+                ? (indexLoading ? <p className="py-6 text-[16px]" aria-live="polite">Loading the concepts…</p> : nothing('concepts', examFiltered))
+                : (
+                  <>
+                    <ul className="flex flex-col">{pagedConcepts.shown.map(conceptRow)}</ul>
+                    <ShowMore auto nextSize={pagedConcepts.nextSize} remaining={pagedConcepts.remaining} noun="concepts" onShowMore={pagedConcepts.showMore} />
+                  </>
+                )}
+            </>
           )}
 
           {tab === 'resources' && (
-            results.resources.length === 0
-              ? (indexLoading ? <p className="py-6 text-[16px]" aria-live="polite">Searching…</p> : nothing('resources'))
-              : (
-                <>
-                  <ul className="flex flex-col">{pagedResources.shown.map(resourceRow)}</ul>
-                  <ShowMore nextSize={pagedResources.nextSize} remaining={pagedResources.remaining} noun="resources" onShowMore={pagedResources.showMore} />
-                </>
-              )
+            <>
+              {examFilter(resourceExamOptions, 'resources')}
+              {results.resources.length === 0
+                ? (indexLoading ? <p className="py-6 text-[16px]" aria-live="polite">Loading the resources…</p> : nothing('resources', examFiltered))
+                : (
+                  <>
+                    <ul className="flex flex-col">{pagedResources.shown.map(resourceRow)}</ul>
+                    <ShowMore auto nextSize={pagedResources.nextSize} remaining={pagedResources.remaining} noun="resources" onShowMore={pagedResources.showMore} />
+                  </>
+                )}
+            </>
           )}
 
           {tab === 'tools' && (

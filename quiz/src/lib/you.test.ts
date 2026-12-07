@@ -123,6 +123,11 @@ describe('the values on the Settings rows', () => {
     expect(proRowValue({ isPro: false, isBetaTester: false })).toBe('Get Pro')
     expect(proRowValue({ isPro: true, isBetaTester: false })).toBe('Manage')
     expect(proRowValue({ isPro: true, isBetaTester: true })).toBe('Beta tester')
+    expect(proRowValue({ isPro: true, isBetaTester: false, hasBilling: true })).toBe('Manage')
+  })
+  it('lets a beta tester who pays reach the billing page', () => {
+    expect(proRowValue({ isPro: true, isBetaTester: true, hasBilling: true })).toBe('Manage')
+    expect(proRowValue({ isPro: false, isBetaTester: true, hasBilling: true })).toBe('Get Pro')
   })
   it('names who signs in an account that has no password', () => {
     expect(signInProvider({ app_metadata: { provider: 'google' } })).toBe('Google')

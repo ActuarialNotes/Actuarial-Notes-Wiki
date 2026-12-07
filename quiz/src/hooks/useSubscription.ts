@@ -17,6 +17,11 @@ export interface SubscriptionState {
   status: SubscriptionStatus
   isPro: boolean
   isBetaTester: boolean
+  /**
+   * The account pays through Stripe (its row carries a subscription id), so it
+   * has a billing page to manage and cancel on, whatever else it holds.
+   */
+  hasBilling: boolean
   currentPeriodEnd: string | null
   loading: boolean
 }
@@ -26,6 +31,7 @@ const DEFAULT: SubscriptionState = {
   status: 'inactive',
   isPro: false,
   isBetaTester: false,
+  hasBilling: false,
   currentPeriodEnd: null,
   loading: false,
 }
@@ -61,7 +67,7 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
     Promise.all([
       supabase
         .from('user_subscriptions')
-        .select('tier, status, current_period_end')
+        .select('tier, status, current_period_end, stripe_subscription_id')
         .eq('user_id', userId)
         .maybeSingle(),
       supabase
@@ -92,6 +98,7 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
         status,
         isPro: isActivePro(tier, status, row.current_period_end),
         isBetaTester,
+        hasBilling: !!row.stripe_subscription_id,
         currentPeriodEnd: row.current_period_end,
         loading: false,
       })
@@ -110,7 +117,7 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
         'postgres_changes',
         { event: '*', schema: 'public', table: 'user_subscriptions', filter: `user_id=eq.${userId}` },
         (payload: { new: Record<string, unknown> | null }) => {
-          const row = payload.new as { tier: string; status: string; current_period_end: string | null } | null
+          const row = payload.new as { tier: string; status: string; current_period_end: string | null; stripe_subscription_id?: string | null } | null
           setState(prev => {
             const isBetaTester = prev.isBetaTester
             if (!row) return { ...DEFAULT, isBetaTester, loading: false }
@@ -123,6 +130,7 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
               status,
               isPro: isActivePro(tier, status, row.current_period_end),
               isBetaTester,
+              hasBilling: !!row.stripe_subscription_id,
               currentPeriodEnd: row.current_period_end,
               loading: false,
             }

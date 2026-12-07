@@ -500,8 +500,12 @@ export function ResetSheet({ onReset, onClose }: { onReset: (examId: string | nu
   )
 }
 
-/** Delete the account. The reader types DELETE before the button will press. */
-export function DeleteAccountSheet({ onDelete, onClose }: { onDelete: () => Promise<boolean>; onClose: () => void }) {
+/**
+ * Delete the account. The reader types DELETE before the button will press.
+ * `cancelsPro`: the account pays through Stripe, and deleting it cancels that
+ * subscription first (the `delete-account` function), so the sheet says so.
+ */
+export function DeleteAccountSheet({ cancelsPro = false, onDelete, onClose }: { cancelsPro?: boolean; onDelete: () => Promise<boolean>; onClose: () => void }) {
   const titleId = useId()
   const [typed, setTyped] = useState('')
   const [busy, setBusy] = useState(false)
@@ -522,6 +526,11 @@ export function DeleteAccountSheet({ onDelete, onClose }: { onDelete: () => Prom
       <p className="text-[17px] leading-normal">
         This deletes your account, your quiz history and your exam progress. It can’t be undone.
       </p>
+      {cancelsPro && (
+        <p className="text-[17px] leading-normal" data-testid="delete-cancels-pro">
+          Your Pro subscription is cancelled now, and you won’t be charged again.
+        </p>
+      )}
       <form className="flex flex-col gap-[18px]" onSubmit={e => void submit(e)}>
         <Field label="Type DELETE to confirm">
           {id => <input id={id} value={typed} onChange={e => setTyped(e.target.value)} autoComplete="off" autoCapitalize="characters" className={FIELD} />}

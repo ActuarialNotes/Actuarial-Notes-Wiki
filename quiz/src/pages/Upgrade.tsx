@@ -12,6 +12,7 @@ import { GIFT_BANNER_ID } from '@/lib/banners'
 import { requestBannerUnlock } from '@/lib/bannerUnlock'
 import { requestProCelebration } from '@/lib/proCelebration'
 import { supabase } from '@/lib/supabase'
+import { openBillingPage } from '@/lib/billing'
 import { Button } from '@/components/ui/button'
 import { GROUND, OutlineCard, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { CheckMark } from '@/components/CheckMark'
@@ -123,6 +124,15 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 // What a reader sees when checkout or a code fails: never the server's own
 // words (R5 in the app-copy skill), which can be a config error or "Unauthorized".
 const CHECKOUT_FAILED = 'Checkout didn’t open. Try again in a minute, or contact us from Help if it keeps happening.'
+// stripe-create-checkout refuses a second subscription (`already_subscribed`).
+const ALREADY_SUBSCRIBED = 'This account already has a Pro subscription. Manage it from Settings.'
+const BILLING_FAILED = 'The billing page didn’t open. Try again in a minute, or contact us from Help.'
+// A subscription whose retries are over but which wasn't cancelled: there is a
+// bill to pay, not a new checkout to start.
+const PAYMENT_FAILED = 'Your last payment didn’t go through, so Pro is off. Pay or update your card on the billing page to turn it back on.'
+
+/** Checkout's refusal of a second subscription, told apart from a failure. */
+class AlreadySubscribed extends Error {}
 
 /** The redeem-beta-code function's errors, said the way a reader needs them. */
 function betaCodeMessage(raw: string): string {
@@ -138,7 +148,10 @@ export default function Upgrade() {
   const navigate = useNavigate()
   const back = useBack({ to: '/you', label: 'You' })
   const { user } = useAuth()
-  const { isPro, loading: subLoading } = useSubscription()
+  const { isPro, paymentDue, loading: subLoading } = useSubscription()
+  // A payment failed and the retries are over: Pro is off, but the account
+  // still has its subscription, so the page offers the billing page.
+  const owesPayment = paymentDue && !isPro
   const [params] = useSearchParams()
   const { active, activeKey } = useExamInFocus()
   const { targetDates } = useExamProgress()
@@ -173,9 +186,15 @@ export default function Upgrade() {
       if (invokeError) {
         let msg = invokeError.message
         const ctx = (invokeError as { context?: Response }).context
+        let code: unknown = null
         if (ctx) {
-          try { const body = await ctx.json(); if (typeof body?.error === 'string') msg = body.error } catch {}
+          try {
+            const body = await ctx.json()
+            if (typeof body?.error === 'string') msg = body.error
+            code = body?.code
+          } catch {}
         }
+        if (code === 'already_subscribed') throw new AlreadySubscribed(msg)
         throw new Error(msg)
       }
       if (data?.error) throw new Error(data.error)
@@ -208,9 +227,15 @@ export default function Upgrade() {
       if (invokeError) {
         let msg = invokeError.message
         const ctx = (invokeError as { context?: Response }).context
+        let code: unknown = null
         if (ctx) {
-          try { const body = await ctx.json(); if (typeof body?.error === 'string') msg = body.error } catch {}
+          try {
+            const body = await ctx.json()
+            if (typeof body?.error === 'string') msg = body.error
+            code = body?.code
+          } catch {}
         }
+        if (code === 'already_subscribed') throw new AlreadySubscribed(msg)
         console.error('upgrade: invoke error:', invokeError)
         throw new Error(msg)
       }
@@ -219,7 +244,17 @@ export default function Upgrade() {
       window.location.assign(data.url)
     } catch (err) {
       console.error('upgrade: checkout failed:', err)
-      setError(CHECKOUT_FAILED)
+      setError(err instanceof AlreadySubscribed ? ALREADY_SUBSCRIBED : CHECKOUT_FAILED)
+      setSubmitting(false)
+    }
+  }
+
+  async function handleManage() {
+    setSubmitting(true)
+    setError(null)
+    const ok = await openBillingPage()
+    if (!ok) {
+      setError(BILLING_FAILED)
       setSubmitting(false)
     }
   }
@@ -303,7 +338,7 @@ export default function Upgrade() {
             )}
           </section>
 
-          {!isPro && !subLoading && (
+          {!isPro && !owesPayment && !subLoading && (
             <section className="flex flex-col gap-2" aria-labelledby="upgrade-code">
               <h2 id="upgrade-code" className="text-[15px] font-bold">Have a code?</h2>
               {betaSuccess ? (
@@ -343,7 +378,16 @@ export default function Upgrade() {
           )}
         </div>
 
-        {!isPro && (
+        {owesPayment && (
+          <div className="sticky bottom-0 z-30 flex flex-col gap-2 border-t border-border bg-ground px-5 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3" data-testid="upgrade-payment-failed">
+            <p className="text-[15px] leading-normal">{PAYMENT_FAILED}</p>
+            {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
+            <Button onClick={() => void handleManage()} disabled={waiting} size="main" className="w-full">
+              {submitting ? 'Opening…' : 'Manage subscription'}
+            </Button>
+          </div>
+        )}
+        {!isPro && !owesPayment && (
           <div className="sticky bottom-0 z-30 flex flex-col gap-2 border-t border-border bg-ground px-5 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3">
             {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
             <Button

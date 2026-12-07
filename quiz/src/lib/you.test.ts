@@ -11,6 +11,7 @@ import {
   leagueTable,
   ordinal,
   proRowValue,
+  proSheetText,
   readerName,
   signInProvider,
   soundValue,
@@ -121,13 +122,34 @@ describe('the values on the Settings rows', () => {
   })
   it('names the Pro row by plan', () => {
     expect(proRowValue({ isPro: false, isBetaTester: false })).toBe('Get Pro')
-    expect(proRowValue({ isPro: true, isBetaTester: false })).toBe('Manage')
-    expect(proRowValue({ isPro: true, isBetaTester: true })).toBe('Beta tester')
     expect(proRowValue({ isPro: true, isBetaTester: false, hasBilling: true })).toBe('Manage')
+    expect(proRowValue({ isPro: true, isBetaTester: true })).toBe('Beta tester')
+    expect(proRowValue({ isPro: true, isBetaTester: false })).toBe('From a code')
   })
   it('lets a beta tester who pays reach the billing page', () => {
     expect(proRowValue({ isPro: true, isBetaTester: true, hasBilling: true })).toBe('Manage')
     expect(proRowValue({ isPro: false, isBetaTester: true, hasBilling: true })).toBe('Get Pro')
+  })
+  it('never offers Get Pro for a failed payment, which would start a second subscription', () => {
+    expect(proRowValue({ isPro: true, isBetaTester: false, hasBilling: true, paymentDue: true })).toBe('Payment failed')
+    expect(proRowValue({ isPro: false, isBetaTester: true, hasBilling: true, paymentDue: true })).toBe('Payment failed')
+  })
+  it('says what the Pro sheet says, by plan', () => {
+    const base = { isPro: true, hasBilling: true, paymentDue: false, endsAtPeriodEnd: false, date: 'March 3, 2027' }
+    expect(proSheetText(base)).toEqual({
+      lines: ['Renews March 3, 2027.', 'Change your card, switch plans or cancel on the billing page.'],
+      manage: true,
+    })
+    const cancelled = proSheetText({ ...base, endsAtPeriodEnd: true })
+    expect(cancelled.lines[0]).toBe('Pro ends March 3, 2027. You won’t be charged again.')
+    expect(cancelled.lines.join(' ')).not.toMatch(/Renews/)
+    expect(cancelled.manage).toBe(true)
+    expect(proSheetText({ ...base, paymentDue: true }).lines[0]).toMatch(/Update your card .* to keep Pro/)
+    expect(proSheetText({ ...base, isPro: false, paymentDue: true }).lines[0]).toMatch(/Pro is off/)
+    const gift = proSheetText({ ...base, hasBilling: false })
+    expect(gift.manage).toBe(false)
+    expect(gift.lines).toEqual(['Pro ends March 3, 2027.', 'It came from a code, so it doesn’t renew and you won’t be charged.'])
+    expect(proSheetText({ ...base, hasBilling: false, date: null }).lines).toHaveLength(1)
   })
   it('names who signs in an account that has no password', () => {
     expect(signInProvider({ app_metadata: { provider: 'google' } })).toBe('Google')

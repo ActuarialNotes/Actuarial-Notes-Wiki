@@ -362,12 +362,14 @@ export function PasswordSheet({
   )
 }
 
-/** A subscriber's Pro: when it renews, and the way to the billing page. */
+/**
+ * The account's Pro: when it renews or ends, and the way to the billing page
+ * when it is paid for (`proSheetText` in lib/you.ts says which).
+ */
 export function ProSheet({
-  renews, onManage, onClose,
+  text, onManage, onClose,
 }: {
-  /** The renewal date, printed; null when the account carries none. */
-  renews: string | null
+  text: { lines: string[]; manage: boolean }
   /** Opens the billing page; resolves false when it couldn't. */
   onManage: () => Promise<boolean>
   onClose: () => void
@@ -378,21 +380,22 @@ export function ProSheet({
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
       <PopupTitle id={titleId}>Pro</PopupTitle>
-      {renews && <p className="text-[17px] leading-normal">Renews {renews}.</p>}
-      <p className="text-[17px] leading-normal">Change your card, switch plans or cancel on the billing page.</p>
+      {text.lines.map(line => <p key={line} className="text-[17px] leading-normal">{line}</p>)}
       {failed && <Message alert>The billing page didn’t open. Try again in a minute, or contact us from Help.</Message>}
-      <Button
-        size="main"
-        className="w-full"
-        disabled={busy}
-        onClick={() => {
-          setBusy(true)
-          setFailed(false)
-          void onManage().then(ok => { if (!ok) { setBusy(false); setFailed(true) } })
-        }}
-      >
-        {busy ? 'Opening…' : 'Manage subscription'}
-      </Button>
+      {text.manage && (
+        <Button
+          size="main"
+          className="w-full"
+          disabled={busy}
+          onClick={() => {
+            setBusy(true)
+            setFailed(false)
+            void onManage().then(ok => { if (!ok) { setBusy(false); setFailed(true) } })
+          }}
+        >
+          {busy ? 'Opening…' : 'Manage subscription'}
+        </Button>
+      )}
     </Popup>
   )
 }

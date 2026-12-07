@@ -64,11 +64,13 @@ async function redeemAccessKey(
     .maybeSingle()
 
   const periodEnd = sub?.current_period_end ? new Date(sub.current_period_end as string) : null
-  const activePro = sub?.tier === 'premium' && sub?.status === 'active' &&
+  const activePro = sub?.tier === 'premium' && (sub?.status === 'active' || sub?.status === 'past_due') &&
     (!periodEnd || periodEnd > now)
   // A paying subscriber's period is Stripe's to set — the webhook would
-  // overwrite the extension — so don't spend their key on nothing.
-  if (activePro && sub?.stripe_subscription_id) {
+  // overwrite the extension — so don't spend their key on nothing. That
+  // includes a subscription whose renewal failed: it is still Stripe's.
+  const billed = sub?.tier === 'premium' && sub?.status !== 'canceled' && !!sub?.stripe_subscription_id
+  if (billed) {
     return json({ error: 'You already have a Pro subscription, so there’s nothing to redeem.' }, 400)
   }
 
@@ -99,6 +101,10 @@ async function redeemAccessKey(
         tier: 'premium',
         status: 'active',
         current_period_end: end.toISOString(),
+        // This Pro is the key's, not Stripe's: a subscription id left from an
+        // earlier, ended subscription would make the app offer a billing page
+        // for it. The customer id stays, for a later checkout.
+        stripe_subscription_id: null,
         updated_at: now.toISOString(),
       },
       { onConflict: 'user_id' },

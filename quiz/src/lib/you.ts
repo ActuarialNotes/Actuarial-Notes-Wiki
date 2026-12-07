@@ -117,15 +117,68 @@ export function soundValue(sound: { enabled: boolean; volume: number }): string 
   return sound.enabled ? `${Math.round(sound.volume * 100)}%` : 'Off'
 }
 
+/** What the Pro row says, which is also what pressing it does. */
+export type ProRowValue = 'Get Pro' | 'Manage' | 'Payment failed' | 'Beta tester' | 'From a code'
+
 /**
- * The Pro row, by plan. A beta tester's Pro has nothing to manage, unless they
- * also pay through Stripe: then the row is the way to the billing page, where
- * they cancel, so it must never be hidden behind "Beta tester".
+ * The Pro row, by plan. An account that pays through Stripe always gets a way
+ * to the billing page (Manage, or Payment failed when a payment didn't go
+ * through), even if it also redeemed a beta code: that page is where a reader
+ * cancels. A failed payment is never "Get Pro", which would start a second
+ * subscription beside the first. Pro from a code has no bill, so it says so.
  */
-export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBilling?: boolean }): 'Get Pro' | 'Manage' | 'Beta tester' {
+export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBilling?: boolean; paymentDue?: boolean }): ProRowValue {
+  if (plan.paymentDue) return 'Payment failed'
   if (!plan.isPro) return 'Get Pro'
   if (plan.hasBilling) return 'Manage'
-  return plan.isBetaTester ? 'Beta tester' : 'Manage'
+  return plan.isBetaTester ? 'Beta tester' : 'From a code'
+}
+
+/**
+ * What the Pro sheet says, and whether it has the billing page's button.
+ * `date` is the period's end, already printed (null when the row has none).
+ */
+export function proSheetText(plan: {
+  isPro: boolean
+  hasBilling: boolean
+  paymentDue: boolean
+  endsAtPeriodEnd: boolean
+  date: string | null
+}): { lines: string[]; manage: boolean } {
+  const { date } = plan
+  if (plan.paymentDue) {
+    return {
+      lines: plan.isPro
+        ? ['Your last payment didn’t go through. Update your card on the billing page to keep Pro.']
+        : ['Your last payment didn’t go through, so Pro is off. Pay or update your card on the billing page to turn it back on.'],
+      manage: true,
+    }
+  }
+  if (plan.hasBilling && plan.endsAtPeriodEnd) {
+    return {
+      lines: [
+        date ? `Pro ends ${date}. You won’t be charged again.` : 'Your Pro is cancelled. You won’t be charged again.',
+        'To keep Pro, renew it on the billing page.',
+      ],
+      manage: true,
+    }
+  }
+  if (plan.hasBilling) {
+    return {
+      lines: [
+        ...(date ? [`Renews ${date}.`] : []),
+        'Change your card, switch plans or cancel on the billing page.',
+      ],
+      manage: true,
+    }
+  }
+  return {
+    lines: [
+      ...(date ? [`Pro ends ${date}.`] : []),
+      'It came from a code, so it doesn’t renew and you won’t be charged.',
+    ],
+    manage: false,
+  }
 }
 
 /** Who signs an account in, when it isn't a password: "Google", else null. */

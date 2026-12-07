@@ -534,6 +534,30 @@ async function persistWrittenGrades(
   }
 }
 
+/**
+ * Inserts a quiz's answers. `credit` and `points` (what the answer is worth,
+ * which `award_session_gems` pays from) come with the gem economy migration;
+ * on a database without them the insert is refused whole, and every answer
+ * of every quiz was lost — Analytics, Fix mistakes and the attempt dots all
+ * read these rows. So a refusal that names one of those columns is retried
+ * without them: the answers are kept and only the gems wait for the migration.
+ */
+async function insertResponses(rows: Record<string, unknown>[]): Promise<{ message: string } | null> {
+  if (rows.length === 0) return null
+  const { error } = await supabase.from('question_responses').insert(rows)
+  if (!error) return null
+  if (/\b(credit|points)\b/.test(error.message)) {
+    console.warn('question_responses insert without credit/points:', error.message)
+    const plain = rows.map(({ credit: _c, points: _p, ...rest }) => rest)
+    const { error: retryError } = await supabase.from('question_responses').insert(plain)
+    if (!retryError) return null
+    console.warn('question_responses insert failed:', retryError.message)
+    return retryError
+  }
+  console.warn('question_responses insert failed:', error.message)
+  return error
+}
+
 // Writes a completed quiz to Supabase: quiz_sessions, question_responses,
 // daily_completions, gem rewards and exam_progress. Shared by completeQuiz
 // (for users who were already signed in) and syncPendingSessionToCloud (for
@@ -620,9 +644,7 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
     answered_at: answeredAt,
   }))
 
-  const { error: respError } = await supabase
-    .from('question_responses')
-    .insert(responseRows)
+  const respError = await insertResponses(responseRows)
 
   await persistWrittenGrades(userId, (session as { id: string }).id, questions, responses, manualGrades, writtenSource, partLabels, answeredAt)
 

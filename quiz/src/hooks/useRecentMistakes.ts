@@ -10,6 +10,7 @@ import {
 } from '@/lib/recentMistakes'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import type { Question } from '@/lib/parser'
+import { hasCriticalFinding } from '@/lib/verification'
 
 interface UseRecentMistakesResult {
   mistakes: RecentMistake[]
@@ -76,8 +77,12 @@ export function useRecentMistakes(
     return () => window.removeEventListener('quiz-session-saved', refetch)
   }, [userId])
 
+  // Only questions a quiz can serve: an off-syllabus question or one with an
+  // open critical finding is never asked again (`filterQuestions`), so listing
+  // it as a mistake would leave a miss that can never be fixed.
   const examQuestions = useMemo<Question[]>(
-    () => (examTopic ? questions.filter(q => q.exam === examTopic) : questions),
+    () => questions.filter(q =>
+      (!examTopic || q.exam === examTopic) && !q.off_syllabus && !hasCriticalFinding(q.verification)),
     [questions, examTopic],
   )
 

@@ -282,9 +282,10 @@ function Step({
   const label = SESSION_STEP_LABEL[step.kind]
   const dim = currentConcept !== null
   const count = finished ? step.achieved : step.count
-  const of = finished
-    ? (step.achieved < step.count ? step.count : null)
-    : step.of
+  // Done: "Fixed 1 of 2". Before then, "of" would read as progress, so the
+  // misses that didn't fit today are named as waiting for a later day.
+  const of = finished && step.achieved < step.count ? step.count : null
+  const later = !finished && step.of !== null ? step.of - step.count : 0
   // A miss with no one concept behind it has no page to open, so it has no row.
   const rows = step.items.filter(item => item.concept !== null)
   const canOpen = rows.length > 0
@@ -295,6 +296,14 @@ function Step({
       <span className="flex-1 text-[17px] font-medium">{finished ? label.done : label.todo}</span>
       <span className="text-[17px] font-bold tabular-nums">{count}</span>
       {of !== null && <span className="min-w-[44px] text-right text-sm tabular-nums">of {of}</span>}
+      {later > 0 && (
+        <span
+          className="text-right text-sm tabular-nums text-muted-foreground"
+          aria-label={`${later} more ${later === 1 ? 'miss waits' : 'misses wait'} for another day`}
+        >
+          {later} later
+        </span>
+      )}
       {!fixed && canOpen && (
         <ChevronDown
           className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')}

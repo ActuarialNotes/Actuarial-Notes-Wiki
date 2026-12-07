@@ -22,7 +22,10 @@ This script is the one definition of "everything", so the content plan
   G4 checked    every syllabus concept page is `verified`
   G5 sources    every Source Material reading has a `Resources/` page, `verified`
   G6 questions  every syllabus concept has at least one served question in the
-                exam's own bank (the coverage rule of `generate_coverage_report.py`)
+                exam's own bank (the coverage rule of `generate_coverage_report.py`).
+                Here a syllabus concept is every concept page the objectives link,
+                a lead sentence's links included: what the app's syllabus counts and
+                its study plan books (`syllabus_concepts`)
   G7 bank       every served question in the bank is `verified`
   G8 answerable every served question can be answered from the pages within its
                 reach: checked by `simulations/check-answerable` since its text
@@ -217,6 +220,28 @@ def objective_lines(page: Path, vault: VL.Vault, wiki_id: str, tables: dict) -> 
     return out
 
 
+def syllabus_links(page: Path, vault: VL.Vault, wiki_id: str, tables: dict) -> list[tuple[str, str]]:
+    """(the name a link is written under, the concept page it lands on) for every concept link in
+    the learning objectives, numbered line or not."""
+    out: list[tuple[str, str]] = []
+    for s in SL.parse_exam_page(str(page)).sections:
+        for line in s.lines:
+            for link in VL.iter_links(line):
+                raw = VL.link_basename(link.target)
+                name = VL.canonical_page(raw, vault, wiki_id, tables)
+                if name and vault.is_concept(name) and (raw, name) not in out:
+                    out.append((raw, name))
+    return out
+
+
+def syllabus_concepts(page: Path, vault: VL.Vault, wiki_id: str, tables: dict) -> list[str]:
+    """Every concept page the learning objectives link, numbered line or not: the set the app's
+    syllabus parser counts (`parseExamSyllabus`), so the plan books and readiness scores these.
+    A link in an objective's lead sentence is on the syllabus as far as the app is concerned, so
+    G6 holds it to a question too (docs/study-plan-exam5-journey.md §4.2)."""
+    return list(dict.fromkeys(name for _, name in syllabus_links(page, vault, wiki_id, tables)))
+
+
 def served_bank(bank: str | None) -> tuple[Counter, list[str]]:
     """Concept tag counts over the questions the quiz serves, and those questions' paths."""
     counts: Counter = Counter()
@@ -252,7 +277,7 @@ def assess(exam: dict, vault: VL.Vault, tables: dict) -> dict:
     stubs.update({name: "no page" for name in unresolved_links(page, vault, wiki_id, tables)})
     catch_alls = {c: ts for c, ts in items.items() if len(ts) > MAX_ITEMS}
     unchecked = {c: s for c in concepts if (s := status_of(rel[c])) != "verified"}
-    no_question = [c for c in concepts if counts[c.lower()] == 0]
+    no_question = [c for c in syllabus_concepts(page, vault, wiki_id, tables) if counts[c.lower()] == 0]
 
     sources: dict[str, str] = {}
     for _, link, _ in SL.source_entries(SL.parse_exam_page(str(page))):
@@ -377,9 +402,17 @@ def main() -> int:
     ap.add_argument("--json", metavar="PATH", help="write the full assessment as JSON")
     ap.add_argument("--hold", action="store_true",
                     help="exit 1 if a ready exam fails a structural gate (G2, G3, G6); warn on the rest")
+    ap.add_argument("--syllabus-concepts", action="store_true",
+                    help="print each exam page's syllabus concepts, the set G6 reads, as JSON: the name "
+                         "each is linked under and the concept page it lands on "
+                         "(quiz/src/lib/syllabusAgreement.test.ts holds the app to it)")
     args = ap.parse_args()
 
     vault, tables, catalog = VL.Vault(), VL.load_aliases(), VL.load_catalog()
+    if args.syllabus_concepts:
+        print(json.dumps({e["page"]: dict(syllabus_links(REPO_ROOT / e["page"], vault, e["wiki_id"], tables))
+                          for e in catalog if (REPO_ROOT / e["page"]).exists()}, indent=1))
+        return 0
     key = args.exam or args.check
     if key:
         exam = VL.exam_for_id(key, catalog)

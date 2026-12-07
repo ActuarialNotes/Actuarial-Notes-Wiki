@@ -63,7 +63,7 @@ script is the single definition, for both bodies, so the plan is measured rather
 | **G3 specific** | No concept page is linked *under another name* from more than two objective lines of one exam page. |
 | **G4 checked** | Every syllabus concept page is `verified`. |
 | **G5 sources** | Every Source Material reading has a `Resources/` page, and it is `verified`. |
-| **G6 questions** | Every syllabus concept has at least one question the quiz serves, in the exam's own bank. |
+| **G6 questions** | Every syllabus concept has at least one question the quiz serves, in the exam's own bank. A syllabus concept here is every concept page the learning objectives link, a lead sentence's links included: the set the app's syllabus counts and its study plan books (held together by `quiz/src/lib/syllabusAgreement.test.ts`; until 2026-12-07 G6 read numbered lines only). |
 | **G7 bank** | Every question the quiz serves from that bank is `verified`. |
 | **G8 answerable** | Every served question has been through `check-answerable` since its text last changed, and everything its official solution uses is either quoted — re-read in code, against the page as it is now — on a page the question is tagged with, one link from one, a page the exam's own learning objectives link, or a page of an exam its exam assumes, or recorded as not required, with a note. |
 

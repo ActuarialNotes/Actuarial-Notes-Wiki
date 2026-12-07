@@ -76,8 +76,22 @@ class AssessTest(unittest.TestCase):
     def test_an_exam_with_no_bank_cannot_cover_its_concepts(self):
         exam = dict(vl.exam_for_id("6u-1", self.catalog), bank=None)
         r = pr.assess(exam, self.vault, self.tables)
-        self.assertEqual(len(r["no_question"]), r["concepts"])
+        page = pr.REPO_ROOT / exam["page"]
+        every = pr.syllabus_concepts(page, self.vault, exam["wiki_id"], self.tables)
+        self.assertEqual(r["no_question"], every)
         self.assertTrue(r["failing"]["questions"])
+
+    def test_g6_reads_an_objective_s_lead_sentence_as_the_app_does(self):
+        # Exam 5's objective B links Insurer and Risk above its numbered lines. The app's syllabus
+        # counts them and its plan books them, so G6 holds them to a question too, while G2-G4
+        # read numbered lines (docs/study-plan-exam5-journey.md §4.2).
+        exam = vl.exam_for_id("5-1", self.catalog)
+        page = pr.REPO_ROOT / exam["page"]
+        numbered = {n for _, _, names, _ in pr.objective_lines(page, self.vault, exam["wiki_id"], self.tables) for n in names}
+        every = set(pr.syllabus_concepts(page, self.vault, exam["wiki_id"], self.tables))
+        self.assertTrue({"Insurer", "Risk"} <= every - numbered)
+        r = pr.assess(exam, self.vault, self.tables)
+        self.assertIn("Insurer", r["no_question"])
 
     def test_ready_exams_are_not_assessed_as_failing_the_written_gate(self):
         # Exam P and FM are `ready`: every link on their pages lands and no concept is a stub.

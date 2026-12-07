@@ -447,7 +447,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   (`EXAM_JOURNEY=fm`). **Re-run on Exam 5 (2026-12-07, `docs/study-plan-exam5-journey.md`): all three
   findings hold there** (On track shown on 57 days a realistic learner was 15+ points under the line;
   Today's plan a median of 130 minutes, up to 530, at Exam 5's ~10 minutes a question), and the run
-  found L33 and L34 below.
+  found L33 and L34 below. **Behind measured against the plan's line is built (2026-12-07)**:
+  Behind when Level 3 is 15+ points under the line from the plan's seventh day (`PACE_MARGIN`,
+  `BEHIND_AFTER_DAYS` in `lib/studyPlan.ts`). Still open: advance only drawn concepts (maintainer),
+  a ceiling on Today's plan, and the content items.
 
 - **L33: book only what the bank can ask (proposed 2026-12-07, from
   `docs/study-plan-exam5-journey.md` §4.2).** Exam 5's page links *Insurer* and *Risk* in objective
@@ -458,7 +461,12 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Proposed: the plan and Today's session book only concepts the exam's bank can ask, as the free
   session already does (default: an exam with no bank keeps every concept), and the app's syllabus
   and G6 count the same concepts, held by a test. A rough scan suggests MAS-I, MAS-II, Exam 7, 9, FAM,
-  ASTAM and ALTAM have such concepts too. Can be built with that default.
+  ASTAM and ALTAM have such concepts too. Can be built with that default. **Built 2026-12-07**: the
+  plan books from `askableSyllabus` (`lib/bankConcepts.ts`, a build-time table
+  `virtual:unaskable-concepts`), Today's session holds a cached plan to the bank, and G6 counts
+  every concept the objectives link, lead sentences included, held to the app's syllabus by
+  `syllabusAgreement.test.ts`. G6 now fails on the exams whose lead sentences link untested
+  concepts (Exam 5, 7, 9, MAS-II, FAM, ALTAM, ASTAM, PA, ATPA, P): content items.
 
 - **L34: what partial credit does to levels (proposed 2026-12-07, from
   `docs/study-plan-exam5-journey.md` §4.1).** A written question counts as right only with full

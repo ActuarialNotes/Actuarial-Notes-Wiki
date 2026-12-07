@@ -86,6 +86,13 @@ declare module 'virtual:reading-routes' {
   export default routes
 }
 
+declare module 'virtual:unaskable-concepts' {
+  import type { UnaskableConcepts } from '@/lib/bankConcepts'
+  /** Each syllabus's concepts its bank can't ask, by wiki exam id — see lib/bankConcepts.ts. */
+  const unaskable: UnaskableConcepts
+  export default unaskable
+}
+
 declare module 'virtual:store-books' {
   import type { StoreBook } from '@/lib/storeBooks'
   /** The textbooks a candidate buys, with the exams that assign them — see lib/storeBooks.ts. */

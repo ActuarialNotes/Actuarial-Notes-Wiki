@@ -26,6 +26,8 @@ import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { useExamProgress } from '@/contexts/examProgress'
 import { readTodayLevelUps } from '@/lib/dailyProgressStore'
 import { sameVacation, vacationSignature } from '@/lib/studyVacation'
+import { askableSyllabus } from '@/lib/bankConcepts'
+import unaskable from 'virtual:unaskable-concepts'
 
 export interface UseStudyPlanResult {
   plan: StudyPlan | null
@@ -172,7 +174,12 @@ export function useStudyPlan(
     //    each level-up against its own syllabus (by display name or page name),
     //    so another exam's concepts never reach today's plan.
     const todaysLevelUps = readTodayLevelUps().map(lu => lu.conceptSlug)
-    const fresh = generateStudyPlan({ examId, syllabus, masteryRecords: masteryRef.current, config, examDate, todaysLevelUps })
+    // The plan books a concept for a quiz, so only one its bank can ask: a
+    // concept no question tests would stay New and hold its slot every day
+    // (lib/bankConcepts.ts). An exam with no bank keeps every concept.
+    const fresh = generateStudyPlan({
+      examId, syllabus: askableSyllabus(syllabus, unaskable), masteryRecords: masteryRef.current, config, examDate, todaysLevelUps,
+    })
     saveCachedStudyPlan(fresh)
     updateStudyPlanCache(examId, fresh).catch(() => { /* best-effort */ })
     setPlan(fresh)

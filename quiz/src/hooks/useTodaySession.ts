@@ -259,7 +259,10 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       // A paid plan: what it introduces today, then what it brings back. A
       // longer session goes on to what the plan introduces next, then the
       // rest of the syllabus, and to what is due for review.
-      const planConcepts = planConceptsToday(plan).filter(n => !planDone.has(n.toLowerCase()))
+      // Only what the bank can ask: the plan is built that way (lib/bankConcepts.ts),
+      // and a plan cached before it was is held to it here.
+      const askable = (n: string) => quizzable.size === 0 || quizzable.has(n.toLowerCase())
+      const planConcepts = planConceptsToday(plan).filter(n => !planDone.has(n.toLowerCase()) && askable(n))
       const scheduledNew = new Set(
         plan.assignments
           .filter(a => a.scheduledDate === today && a.initialState === 'new')
@@ -269,7 +272,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       const learnKeys = new Set(learn.map(n => n.toLowerCase()))
       const newNow = new Set(freeLearn.map(n => n.toLowerCase()))
       const upcoming = plan.status === 'review_mode' ? [] : plan.assignments
-        .filter(a => a.scheduledDate > today && newNow.has(a.conceptName.toLowerCase()))
+        .filter(a => a.scheduledDate > today && newNow.has(a.conceptName.toLowerCase()) && askable(a.conceptName))
         .sort((a, b) => a.scheduledDate.localeCompare(b.scheduledDate))
         .map(a => a.conceptName)
       return {

@@ -33,7 +33,8 @@ import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, questio
 import { parseAllQuestions, type Question } from './src/lib/parser'
 import { contentPathFromVerification } from './src/lib/verification'
 import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
-import { isSyllabusPage } from './src/lib/wikiParser'
+import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/wikiParser'
+import { buildUnaskableConcepts } from './src/lib/bankConceptsBuild'
 
 const REPO_ROOT = path.resolve(__dirname, '..')
 
@@ -573,6 +574,30 @@ async function collectQuestions(): Promise<string[]> {
   return rawFiles
 }
 
+// The syllabus concepts each exam's bank can't ask, by wiki exam id
+// (lib/bankConcepts.ts): a few names, so the study plan books only what a quiz
+// can ask without waiting for the question bank's chunk.
+async function collectUnaskableConcepts() {
+  const syllabi = Object.entries(await collectExamPages()).flatMap(([name, markdown]) => {
+    const meta = parseExamMetadata(markdown)
+    return meta ? [parseExamSyllabus(markdown, meta.examId, meta.examLabel, meta.examTopic, name.replace(/\.md$/i, ''))] : []
+  })
+  return buildUnaskableConcepts(syllabi, parseAllQuestions(await collectQuestions()))
+}
+
+function unaskableConceptsPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:unaskable-concepts'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'unaskable-concepts',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default ${JSON.stringify(await collectUnaskableConcepts())}`
+    },
+  }
+}
+
 function questionsContentPlugin(): Plugin {
   const VIRTUAL_ID = 'virtual:questions-content'
   const RESOLVED_ID = '\0' + VIRTUAL_ID
@@ -1073,7 +1098,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), unaskableConceptsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

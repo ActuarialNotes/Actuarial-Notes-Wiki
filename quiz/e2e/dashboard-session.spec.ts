@@ -50,7 +50,7 @@ test('Today fits one phone screen down to Start, and Start runs the session as o
   // 25 minutes of Exam P at 6:00 a question is four questions: a miss, then
   // the plan's concepts. More misses wait than fit.
   await expect(card.getByRole('button', { name: 'Session length, 25 minutes. Change' })).toBeVisible()
-  await expect(card.locator('[data-step="fix"]')).toContainText(/Fix mistakes\s*[1-3]\s*of 5/)
+  await expect(card.locator('[data-step="fix"]')).toContainText(/Fix mistakes\s*[1-3]\s*[2-4] later/)
   // The Read step lists readings, not questions.
   const counts = await card.locator(QUESTION_STEPS).evaluateAll(els => els.map(e => Number(e.querySelector('.font-bold')?.textContent)))
   expect(counts.reduce((a, b) => a + b, 0)).toBe(4)

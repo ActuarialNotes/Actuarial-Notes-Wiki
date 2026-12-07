@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { useWikiPage } from '@/hooks/useWikiPage'
-import { StudyGuidesPageRow } from '@/components/wiki/StudyGuidesPageRow'
-import { variantExamName } from '@/lib/examVariants'
+import { backLabel, useBack } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
-import { ExamScopeSwitch } from '@/components/switcher/ExamScope'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useFlipList } from '@/hooks/useFlipList'
@@ -41,7 +39,8 @@ import { AddedCount, ChangePill, DroppedToggle } from '@/components/wiki/Vintage
 import { usePagedList } from '@/hooks/usePagedList'
 import { ShowMore } from '@/components/ShowMore'
 
-// The Exam filter is the strip of exam logos; the rest are dropdowns.
+// The Exam filter leads the row; it writes the address its own way
+// (`toggleExam`), so the other facets are drawn after it.
 const DROPDOWN_FACETS = RESOURCE_FACETS.filter(facet => facet !== 'exam')
 
 const EMPTY_TITLE: Record<ResourceFacet, string> = {
@@ -130,6 +129,27 @@ function ResourceShelfRow({
 }
 
 /**
+ * The way back to Learn's home, Study Guides (`/wiki`), whose row opened this
+ * page: the browser's Back when the reader came from there, else up to it.
+ */
+function ResourcesBack() {
+  const back = useBack({ to: '/wiki', label: 'Study Guides' })
+  const label = back.fromTrail ? backLabel(back) : 'Back to Study Guides'
+  return (
+    <Link
+      to={back.to}
+      onClick={back.onLinkClick}
+      aria-label={label}
+      title={label}
+      data-testid="resources-back"
+      className="-ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
+    </Link>
+  )
+}
+
+/**
  * The Study Guides tab's **Resources** page (`/wiki/resources`): every
  * `Resources/Books` page — the syllabus readings and the documents beside
  * them — as one shelf, filtered by Exam, Publisher and Year
@@ -180,10 +200,6 @@ export default function WikiResources() {
   // The shelf, as shown: the address's filters, on the exams the shelf is showing.
   const selection = useMemo(() => ({ ...urlSelection, exam: shelf.exams }), [urlSelection, shelf.exams])
   const chosenExam = shelf.exams.size > 0 ? [...shelf.exams][0] : null
-  // With every exam showing, the exam the switch goes back to: the exam in focus.
-  const lastExam = shelf.all ? focusLabel : null
-  // An address naming several pages is an exam's regions together: "Exam 6".
-  const chosenName = chosenExam ? (shelf.exams.size > 1 ? variantExamName(chosenExam) : chosenExam) : null
   // An address that names one of the reader's exams puts it in focus.
   const namedId = !shelf.fromFocus && shelf.exams.size === 1
     ? myExams.find(e => e.fileName && examDisplayName(e.fileName) === chosenExam)?.examId ?? null
@@ -225,6 +241,13 @@ export default function WikiResources() {
     [pool, facetSelection],
   ) as Record<ResourceFacet, ReturnType<typeof resourceFacetOptions>>
 
+  // The Exam filter counts over every reading, whatever edition is showing:
+  // choosing another exam leaves the edition behind.
+  const examOptions = useMemo(
+    () => resourceFacetOptions(books, 'exam', selection),
+    [books, selection],
+  )
+
   const vintageOptions = useMemo(
     () => (vintage?.editions ?? []).map((edition, i) => ({
       value: edition.label,
@@ -249,11 +272,17 @@ export default function WikiResources() {
     setSearchParams(resourceFacetsToParams(toggleResourceFacet(urlSelection, facet, value), searchParams), { replace: true })
   }
 
-  // This exam, or every exam. The exam in focus needs no name in the address;
-  // an exam the address named stays named. A vintage is an edition of one
-  // exam's syllabus, so the change starts at the newest.
-  function showAll(all: boolean) {
-    const exam = new Set(all ? [ALL_EXAMS] : [])
+  // An exam ticked in or out of the shelf. Nothing ticked is every exam
+  // (`?exam=all`), and the exam in focus alone needs no name in the address.
+  // A sitting is an edition of one exam's syllabus, so the change starts at
+  // the newest.
+  function toggleExam(value: string) {
+    const ticked = new Set(shelf.exams)
+    if (ticked.has(value)) ticked.delete(value)
+    else ticked.add(value)
+    const exam = ticked.size === 0
+      ? new Set([ALL_EXAMS])
+      : ticked.size === 1 && focusLabel && ticked.has(focusLabel) ? new Set<string>() : ticked
     const next = resourceFacetsToParams({ ...urlSelection, exam }, searchParams)
     setSearchParams(vintageToParams(null, showDropped, next), { replace: true })
   }
@@ -277,21 +306,36 @@ export default function WikiResources() {
 
   return (
     <div className="space-y-6">
-      <header>
+      <header className="flex items-center gap-1">
+        <ResourcesBack />
         <h1 className="truncate text-2xl font-bold tracking-tight">Resources</h1>
-        {/* The exam in focus, or the one the address names, against every exam:
-            the switch Study Guides' home carries. */}
-        {(chosenName || lastExam) && (
-          <ExamScopeSwitch
-            value={shelf.all ? 'all' : 'yours'}
-            onChange={value => showAll(value === 'all')}
-            yoursLabel={chosenName ?? lastExam ?? undefined}
-            className="mt-4 max-w-md"
-          />
-        )}
       </header>
 
-      <div className="-mt-3 flex flex-wrap items-center gap-2">
+      {/* The filters every list of questions offers in the search: Exam and
+          Sitting (here, the edition of one exam's syllabus), then Publisher
+          and Year. */}
+      <div className="-mt-2 flex flex-wrap items-center gap-2" data-testid="resource-filters">
+        <MultiSelectDropdown
+          label={RESOURCE_FACET_LABEL.exam}
+          options={examOptions}
+          selected={selection.exam}
+          onToggle={toggleExam}
+          getCount={value => examOptions.find(o => o.value === value)?.count ?? 0}
+          emptyTitle={EMPTY_TITLE.exam}
+        />
+        <MultiSelectDropdown
+          label="Sitting"
+          options={vintageOptions}
+          selected={new Set(vintage ? [vintage.edition.label] : [])}
+          onToggle={chooseVintage}
+          getCount={value => vintageOptions.find(o => o.value === value)?.count ?? 0}
+          emptyTitle={
+            selection.exam.size === 1
+              ? 'No earlier edition of this exam’s syllabus is on file'
+              : 'Choose one exam to see its syllabus by sitting'
+          }
+          single
+        />
         {DROPDOWN_FACETS.map(facet => {
           const opts = options[facet]
           const counts = new Map(opts.map(o => [o.value, o.count]))
@@ -307,19 +351,6 @@ export default function WikiResources() {
             />
           )
         })}
-        <MultiSelectDropdown
-          label="Syllabus edition"
-          options={vintageOptions}
-          selected={new Set(vintage ? [vintage.edition.label] : [])}
-          onToggle={chooseVintage}
-          getCount={value => vintageOptions.find(o => o.value === value)?.count ?? 0}
-          emptyTitle={
-            selection.exam.size === 1
-              ? 'No earlier edition of this exam’s syllabus is on file'
-              : 'Open one exam to see its syllabus by edition'
-          }
-          single
-        />
       </div>
 
       {vintage?.previous && (
@@ -333,16 +364,6 @@ export default function WikiResources() {
             active={showDropped}
             onToggle={toggleDropped}
           />
-        </div>
-      )}
-
-      {/* The way back across to the tab's other page, the exam ladder — the
-          row the ladder carries to here, pointing the other way. Half the
-          width from sm up, as it is in the ladder's guide row. Gone once an
-          exam is chosen: the shelf is then that exam's, not the tab's. */}
-      {!chosenExam && (
-        <div className="sm:max-w-md">
-          <StudyGuidesPageRow page="exams" />
         </div>
       )}
 

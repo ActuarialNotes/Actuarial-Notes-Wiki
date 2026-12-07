@@ -15,21 +15,24 @@ test.describe('store', () => {
       await expect(page.getByRole('heading', { name: aisle, exact: true })).toBeVisible()
     }
 
-    // An address that names an exam opens its kit, its steps with registration
-    // in the spotlight; All exams is one tap away.
+    // An address that names an exam opens its kit: registration as a status,
+    // then what the reader will use; All exams is one tap away.
     await page.goto('/store?exam=FM')
     await expect(page.getByRole('radiogroup', { name: 'Exams shown' }).getByRole('radio', { name: 'Exam FM' })).toBeChecked()
     const kit = page.getByTestId('store-kit')
-    await expect(kit.getByTestId('store-kit-next')).toContainText('Register')
+    await expect(kit.getByTestId('store-kit-registration')).toBeVisible()
     await expect(page.getByTestId('store-item-register-FM')).toBeVisible()
     await expect(page.getByTestId('store-item-register-P')).toHaveCount(0)
     // FM is an SOA exam: the calculators on the SOA's list are its calculator step.
-    await kit.getByRole('button', { name: /^Calculator\s*\d+ allowed/ }).click()
-    await expect(page.getByTestId('store-item-ba-ii-plus')).toBeVisible()
+    await kit.getByTestId('store-kit-step-calculator').click()
+    const chooser = page.getByTestId('store-kit-chooser')
+    await expect(chooser.getByTestId('store-item-ba-ii-plus')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(chooser).toHaveCount(0)
 
-    // The aisles ride above the kit: one leaves it for that aisle's shelf, and
-    // the first pill comes back to the kit.
-    await page.getByRole('navigation', { name: 'Aisles' }).getByRole('button', { name: /^Calculators/ }).click()
+    // The kit lists the aisles as rows: one leaves it for that aisle's shelf,
+    // and the aisles' first pill comes back to the kit.
+    await kit.getByRole('button', { name: /^Calculators/ }).click()
     await expect(page).toHaveURL(/aisle=calculators/)
     await expect(page.getByTestId('store-kit')).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Registration', exact: true })).toHaveCount(0)
@@ -102,37 +105,40 @@ test.describe('store', () => {
     await expect(page.getByTestId('store-item-actex-fm-manual')).toBeVisible()
   })
 
-  test('ticks a kit step off and brings the next one forward', async ({ page }) => {
+  test('chooses what the kit holds and adds up what it costs', async ({ page }) => {
     await page.goto('/store?exam=P')
-    const next = page.getByTestId('store-kit-next')
-    await expect(next).toContainText('Register')
-    await next.getByRole('button', { name: 'I’ve registered' }).click()
-    await expect(next).toContainText('Calculator')
-    await expect(page.getByTestId('store-kit-progress')).toHaveAttribute('aria-label', /^1 of 5 steps done/)
+    const cost = page.getByTestId('store-kit-cost')
+    // The fee counts before anything is chosen.
+    await expect(cost).toContainText('Registration')
 
-    // Undo puts it back, and so does its tick, which stays on the step.
-    await page.getByTestId('store-kit-undo').getByRole('button', { name: 'Undo' }).click()
-    await expect(page.getByTestId('store-kit-next')).toContainText('Register')
-    await page.getByRole('button', { name: 'Mark Register done' }).click()
-    await expect(page.getByTestId('store-kit-next')).toContainText('Calculator')
-    await page.getByRole('button', { name: /^Register: done/ }).click()
-    await expect(page.getByTestId('store-kit-next')).toContainText('Register')
-    await page.getByRole('button', { name: 'Mark Register done' }).click()
+    const registration = page.getByTestId('store-kit-registration')
+    await registration.getByRole('button', { name: 'I’ve registered' }).click()
+    await expect(registration).toContainText('Registered')
 
-    // The calculator step asks which one; the pick names the step.
-    await page.getByRole('radio', { name: 'I have BA II Plus', exact: true }).click()
+    // The calculator step asks which one; nothing changes until it is confirmed.
+    await page.getByTestId('store-kit-step-calculator').click()
+    const chooser = page.getByTestId('store-kit-chooser')
+    await chooser.getByRole('radio', { name: 'BA II Plus', exact: true }).click()
+    await chooser.getByTestId('store-kit-choose').click()
+    await expect(chooser).toHaveCount(0)
     await expect(page.getByTestId('store-kit-step-calculator')).toContainText('You have the BA II Plus')
-    await expect(page.getByTestId('store-kit-progress')).toHaveAttribute('aria-label', /^2 of 5 steps done/)
+    await expect(cost).toContainText('BA II Plus')
+    await expect(page.getByTestId('store-kit-next')).toContainText('Choose a study guide')
 
-    // The picks outlive the visit.
+    // The choices outlive the visit.
     await page.reload()
-    await expect(page.getByTestId('store-kit-next')).toContainText('Learn the syllabus')
     await expect(page.getByTestId('store-kit-step-calculator')).toContainText('You have the BA II Plus')
+    await expect(page.getByTestId('store-kit-registration')).toContainText('Registered')
+
+    // A choice is cleared from its chooser.
+    await page.getByTestId('store-kit-step-calculator').click()
+    await page.getByTestId('store-kit-chooser').getByRole('button', { name: 'Clear choice' }).click()
+    await expect(page.getByTestId('store-kit-step-calculator')).toContainText('Choose')
   })
 
   test('compares a step’s study materials, question by question', async ({ page }) => {
     await page.goto('/store?exam=MAS-I')
-    await page.getByRole('button', { name: /^Learn the syllabus/ }).click()
+    await page.getByTestId('store-kit-step-learn').click()
     await page.getByTestId('store-compare').click()
     const sheet = page.getByTestId('store-compare-sheet')
     await expect(sheet).toBeVisible()
@@ -158,7 +164,7 @@ test.describe('store', () => {
   test('the comparison reads on a phone without scrolling sideways', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/store?exam=MAS-I')
-    await page.getByRole('button', { name: /^Learn the syllabus/ }).click()
+    await page.getByTestId('store-kit-step-learn').click()
     await page.getByTestId('store-compare').click()
     const body = page.getByTestId('store-compare-body')
     await expect(body).toBeVisible()

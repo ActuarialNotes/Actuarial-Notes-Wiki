@@ -1356,10 +1356,13 @@ Other important `lib/` modules:
   nothing cached in the browser, and the "as of" stamp, disclaimers and associate disclosure
   beside any price (the wording is pinned by `amazonPrice.test.ts`).
 - `storeKit.ts` — the Store's **exam kit** (`docs/store.md`, "The kit"): one exam's shelf as
-  steps (register → calculator → learn → practice → review), the first unticked one in the
-  spotlight, prices on one scale (`priceScale` / `priceBar`, shared with the question-by-question
-  comparison), and the reader's ticks (`hooks/useStoreKit.ts`, localStorage). Drawn by
-  `components/store/ExamKit.tsx`; pure and tested.
+  steps (register → calculator → learn → practice → review), what the kit costs (`kitCost`:
+  the fee plus the lowest price of each product chosen), a step's products filtered and sorted
+  for the chooser (`stepKinds`, `stepOptions`), prices on one scale (`priceScale` / `priceBar`,
+  shared with the question-by-question comparison), and the reader's choices
+  (`hooks/useStoreKit.ts`, localStorage). Drawn by `components/store/ExamKit.tsx` (cost,
+  registration's status, a row per step, the aisles as rows, one filled button for the next
+  decision) and `components/store/KitChooser.tsx` (a step's products in a popup); pure and tested.
 - `apply.ts` / `attemptOverview.ts` / `toolCatalogue.ts` — **Apply** (`docs/redesign-spec.md`
   §7c). `apply.ts` is what the home's cards say: the attempts still open
   (`openAttempts`), each card's count (`projectsCount`, `toolsCount`, `workflowsCount`), the

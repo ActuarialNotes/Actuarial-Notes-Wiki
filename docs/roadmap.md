@@ -422,6 +422,17 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **L32: let the study plan set the pace (proposed 2026-12-03, from `docs/study-plan-fm-journey.md`).**
+  A simulated Exam FM journey through the real plan, session, bank and mastery code found the plan
+  correct but outpaced: an FM question carries five concept tags on average and a right answer
+  advances all of them, so a learner doing 1–5 questions a day reaches Level 3 on 82 of 91 concepts
+  before their planned introduction and 100% readiness after 216 answers, seven weeks early. And
+  **Behind** shows only when the plan can no longer fit (a struggling learner read *On track* while
+  15+ points under the plan's line for a month). Proposed: advance only the concepts a quiz was drawn
+  for (maintainer's decision), Behind measured against the plan's line, FM's 11 off-syllabus tags
+  and six thin concepts as content items. The simulation is `quiz/src/lib/fmJourney.sim.test.ts`
+  (`FM_JOURNEY=1`).
+
 - **L31: classes, taught by Ami (proposed 2026-11-30; built the same day, Pro; reworked the same
   day; v2 built 2026-12-01: Ami's canvas, players as icons, Raise hand, asides, a quicker chat,
   silence in the track for a locked screen, and a class that runs on ten minutes after the room

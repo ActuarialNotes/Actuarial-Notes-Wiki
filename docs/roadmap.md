@@ -443,8 +443,33 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   **Behind** shows only when the plan can no longer fit (a struggling learner read *On track* while
   15+ points under the plan's line for a month). Proposed: advance only the concepts a quiz was drawn
   for (maintainer's decision), Behind measured against the plan's line, FM's 11 off-syllabus tags
-  and six thin concepts as content items. The simulation is `quiz/src/lib/fmJourney.sim.test.ts`
-  (`FM_JOURNEY=1`).
+  and six thin concepts as content items. The simulation is `quiz/src/lib/examJourney.sim.test.ts`
+  (`EXAM_JOURNEY=fm`). **Re-run on Exam 5 (2026-12-07, `docs/study-plan-exam5-journey.md`): all three
+  findings hold there** (On track shown on 57 days a realistic learner was 15+ points under the line;
+  Today's plan a median of 130 minutes, up to 530, at Exam 5's ~10 minutes a question), and the run
+  found L33 and L34 below.
+
+- **L33: book only what the bank can ask (proposed 2026-12-07, from
+  `docs/study-plan-exam5-journey.md` §4.2).** Exam 5's page links *Insurer* and *Risk* in objective
+  B's lead sentence; the app's syllabus parser counts them, G6 (numbered lines only) does not, and no
+  question tests them. The paid plan booked *Insurer* as its one new concept every day for 80 days,
+  so nothing else was introduced (the reserving methods slid into the last two weeks), the card
+  could never read Done, and the plan read Behind for a learner with everything else at Level 3.
+  Proposed: the plan and Today's session book only concepts the exam's bank can ask, as the free
+  session already does (default: an exam with no bank keeps every concept), and the app's syllabus
+  and G6 count the same concepts, held by a test. A rough scan suggests MAS-I, MAS-II, Exam 7, 9, FAM,
+  ASTAM and ALTAM have such concepts too. Can be built with that default.
+
+- **L34: what partial credit does to levels (proposed 2026-12-07, from
+  `docs/study-plan-exam5-journey.md` §4.1).** A written question counts as right only with full
+  credit on every part (`effectiveIsCorrect`), so a part graded Partial writes a wrong answer to all
+  ~5 tagged concepts and puts the question in Fix mistakes. A realistic Exam 5 learner got full
+  credit on 28% of questions and ended at **29% readiness**; counting half credit as right took the
+  same learner to 99% in a fifth of the answers. Options: right at half credit or more; Partial as an
+  attempt that moves nothing; or per-part concepts (the Tutor's split). Maintainer's decision, to be
+  taken with L32's first item, since together they set the pace on every written exam (5–9, ASTAM,
+  ALTAM). Also from the run: *Heaviest topics first* does nothing where section weights tie (Exam 5's
+  two at 45–55%), and 24 thin concepts and 38 off-syllabus tag pages as content items.
 
 - **L31: classes, taught by Ami (proposed 2026-11-30; built the same day, Pro; reworked the same
   day; v2 built 2026-12-01: Ami's canvas, players as icons, Raise hand, asides, a quicker chat,

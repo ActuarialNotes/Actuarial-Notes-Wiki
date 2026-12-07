@@ -1,9 +1,12 @@
 # The Exam FM journey, simulated: a review of the study plan
 
 _2026-12-03. A simulated learner taken from the day they add Exam FM to the morning of the sitting,
-through the code the app runs. The simulation is `quiz/src/lib/fmJourney.sim.test.ts`; re-run it
-with `cd quiz && FM_JOURNEY=1 npx vitest run src/lib/fmJourney.sim.test.ts` (it writes a JSON report
-to `FM_JOURNEY_OUT`, default the OS temp dir). Without `FM_JOURNEY=1` it is skipped, so CI doesn't
+through the code the app runs. The simulation is `quiz/src/lib/examJourney.sim.test.ts` (it was
+`fmJourney.sim.test.ts` until the Exam 5 run generalised it, `docs/study-plan-exam5-journey.md`);
+re-run it with `cd quiz && EXAM_JOURNEY=fm npx vitest run src/lib/examJourney.sim.test.ts` (it writes
+a JSON report to `EXAM_JOURNEY_OUT`, default the OS temp dir). A quiz now takes the exam's own pace
+in simulated time rather than 4 minutes a question, which moves scenarios C, H and I slightly; the
+rest reproduce exactly. Without `EXAM_JOURNEY` it is skipped, so CI doesn't
 run it._
 
 ## 1. Verdict

@@ -12,7 +12,8 @@
 
 import { useId, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
-import { ArrowDown, ArrowUp, ChevronDown, Loader2, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, Loader2 } from 'lucide-react'
+import { Notice } from '@/components/ui/Notice'
 import { useAuth } from '@/hooks/useAuth'
 import { useLeague } from '@/hooks/useLeague'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -158,17 +159,11 @@ export default function League() {
       <>
         {examPicker}
         {result && examKey && (
-          <p role="status" className="mx-5 mt-2.5 flex items-center gap-2 rounded-[14px] border border-border py-1 pl-3.5 pr-1 text-[15px] font-semibold">
-            <span className="min-w-0 flex-1">{leagueResultLine(result.result, league.tier.label, result.rank)}</span>
-            <button
-              type="button"
-              aria-label="Dismiss"
-              onClick={() => { acknowledgeResult(examKey, result.week); setDismissedWeek(result.week) }}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <X className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-            </button>
-          </p>
+          <Notice
+            className="mx-5 mt-2.5"
+            title={leagueResultLine(result.result, league.tier.label, result.rank)}
+            onDismiss={() => { acknowledgeResult(examKey, result.week); setDismissedWeek(result.week) }}
+          />
         )}
         {entries.length === 0 ? (
           <p className="px-5 pt-5 text-[17px] leading-normal">

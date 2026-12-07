@@ -4,7 +4,9 @@ import { authErrorMessage } from '@/lib/authMessages'
 import { supabase } from '@/lib/supabase'
 import { identifyUser, trackLogin, trackSignup } from '@/lib/analytics'
 import { useAuth } from '@/hooks/useAuth'
+import { AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Notice } from '@/components/ui/Notice'
 import { GROUND } from '@/components/ui/OutlineCard'
 
 type Mode = 'signin' | 'signup'
@@ -168,9 +170,7 @@ export default function Auth() {
         )}
 
         {error && (
-          <p role="alert" className="rounded-[14px] border-[1.5px] border-foreground px-3.5 py-3 text-[15px] font-semibold leading-normal">
-            {error}
-          </p>
+          <Notice tone="alert" icon={AlertCircle} title={error} />
         )}
 
         <Button type="submit" size="main" className="mt-1.5 w-full" disabled={submitting}>

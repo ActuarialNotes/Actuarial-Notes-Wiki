@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { useBack } from '@/hooks/useBack'
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { Loader2, X, AlertCircle } from 'lucide-react'
+import { Notice } from '@/components/ui/Notice'
 import { useQuestions } from '@/hooks/useQuestions'
 import { useAuth } from '@/hooks/useAuth'
 import { useQuizStore } from '@/stores/quizStore'
@@ -951,10 +952,7 @@ export default function Quiz() {
       </div>
 
       {submitError && (
-        <div role="alert" className="mt-5 flex items-center gap-2 rounded-[14px] border-[1.5px] border-answer-incorrect px-4 py-3 text-base">
-          <AlertCircle className="h-5 w-5 flex-shrink-0 text-answer-incorrect" />
-          {submitError}
-        </div>
+        <Notice tone="alert" icon={AlertCircle} className="mt-5" title={submitError} />
       )}
 
       {/* The foot: one filled button. Check before the answer is in; after it,

@@ -29,6 +29,8 @@ import {
   type StudyPlan, type TargetStrengthLevel,
 } from '@/lib/studyPlan'
 import { cn } from '@/lib/utils'
+import unaskable from 'virtual:unaskable-concepts'
+import { askableSyllabus } from '@/lib/bankConcepts'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { requirementDisplayName, wikiRoute } from '@/lib/wikiRoutes'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
@@ -503,7 +505,8 @@ function PlanFormingStep({
     built.current = true
     const fresh = generateStudyPlan({
       examId: exam.key,
-      syllabus,
+      // Only what the bank can ask, as useStudyPlan books (lib/bankConcepts.ts).
+      syllabus: askableSyllabus(syllabus, unaskable),
       masteryRecords: records,
       config: { ...loadStudyPlanConfig(exam.key) },
       examDate,

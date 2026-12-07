@@ -29,7 +29,9 @@ import { sameVacation, vacationTester } from '@/lib/studyVacation'
 // the last study day or after its concept would decay; last_correct_at is read
 // as a local day.
 // v9: study vacation days (lib/studyVacation.ts) are kept free of every session.
-export const PLAN_CACHE_VERSION = 9
+// v10: only concepts the exam's bank can ask are booked (lib/bankConcepts.ts),
+// and Behind also means progress 15+ points under the plan's line.
+export const PLAN_CACHE_VERSION = 10
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -90,6 +92,13 @@ export interface StudyPlan {
   effectiveReadyDate: string     // may differ from config if target has passed
   targetPassedFallback: boolean  // true when we fell back to exam date
 }
+
+/** How far from the plan's line, as a share of the syllabus, reads as Ahead or Behind. */
+export const PACE_MARGIN = 0.15
+/** Days into the plan before being under its line reads as Behind: a concept
+ *  takes three study days from its introduction to Level 3, so the first week
+ *  is always a little under it. */
+export const BEHIND_AFTER_DAYS = 7
 
 // ── Date helpers ──────────────────────────────────────────────────────────────
 //
@@ -634,9 +643,15 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
   const conceptsPerDay = Math.max(1, neededNewPerDay)
 
   // ── Pacing status ─────────────────────────────────────────────────────────
-  // A schedule is "behind" when unmastered concepts can't fit in the remaining
-  // days: introducing them would take more than MAX_NEW_PER_DAY a day, or some
-  // session could only be booked after the last study day.
+  // Ahead and Behind are measured against the plan's line: the share of the
+  // syllabus at Level 3 it expects by today, rising evenly from nothing on the
+  // plan's first day to all of it on the ready date (the syllabus bar's tick,
+  // `planTickPct`). A schedule is also behind when what is left can't fit:
+  // introducing it would take more than MAX_NEW_PER_DAY a day, or some session
+  // could only be booked after the last study day. That alone used to be the
+  // rule, and because the plan is rebuilt each morning over the days left it
+  // fits until the last few: a learner a month under the line read On track
+  // (docs/study-plan-fm-journey.md §4.2).
   let status: PacingStatus = 'on_track'
   if (targetPassedFallback) {
     status = 'target_passed'
@@ -648,7 +663,9 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
     const daysElapsed = totalDaysFromStart - daysRemaining
     const expectedMasteredFraction = daysElapsed / totalDaysFromStart
     const actualMasteredFraction = mastered.length / allConcepts.length
-    if (daysElapsed > 2 && actualMasteredFraction > expectedMasteredFraction + 0.15) {
+    if (daysElapsed >= BEHIND_AFTER_DAYS && actualMasteredFraction < expectedMasteredFraction - PACE_MARGIN) {
+      status = 'behind'
+    } else if (daysElapsed > 2 && actualMasteredFraction > expectedMasteredFraction + PACE_MARGIN) {
       status = 'ahead'
     }
   }

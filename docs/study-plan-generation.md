@@ -10,6 +10,20 @@
 
 The study plan is a personalised daily schedule that tells you which concepts to practice each day. It works backwards from your target ready date, spaces revisits according to how well you know each concept, and adjusts its pacing status so you always know whether you're on track.
 
+## What the plan books
+
+The plan books a concept for a quiz, so it books only the concepts the exam's own bank can ask:
+those some served question (on the syllabus, with no open critical finding) is tagged with. The
+rest of the syllabus is left out of the plan (`askableSyllabus` in `lib/bankConcepts.ts`, over the
+build-time table `virtual:unaskable-concepts`; `useStudyPlan` and Add an exam apply it, and
+Today's session holds a cached plan to it too). A concept no question tests would stay New and be
+booked again every morning: Exam 5's plan held *Insurer*, linked in an objective's lead sentence,
+as its one new concept for 80 days, and nothing else was introduced
+(`docs/study-plan-exam5-journey.md` §4.2). An exam with no bank keeps every concept. The free
+session has always drawn this way. Readiness still counts the whole syllabus, and the publication
+gate's G6 counts the same concepts the app does (`syllabusAgreement.test.ts`), so such a concept is
+a content item there.
+
 ## Setting Up Your Plan
 
 Open the study plan configuration panel and set two things:
@@ -352,7 +366,17 @@ The plan tells you how your pace compares to what's needed:
 |---|---|
 | **On track** | You're progressing at a rate that will get you to mastery by the target date |
 | **Ahead** | You've mastered more than 15% beyond the expected fraction at this point in the plan |
-| **Behind** | The remaining unmastered concepts can't all fit within the remaining days — at the maximum rate of 5 new concepts per day, or because some session could only be booked on or after the ready date |
+| **Behind** | You've mastered more than 15% *less* than the expected fraction, from the plan's seventh day on, or the remaining unmastered concepts can't all fit within the remaining days (at the maximum rate of 5 new concepts per day, or because some session could only be booked on or after the ready date) |
+
+The expected fraction is the plan's line: the share of the syllabus at Level 3 it expects by
+today, rising evenly from nothing on the plan start date to all of it on the ready date (the
+syllabus bar's tick, `planTickPct`). Ahead and Behind are measured against the same line
+(`PACE_MARGIN`). Behind used to mean only that what is left can't fit; because the plan is rebuilt
+each morning over the days left, that fits until the last few days, and a simulated learner a
+month under the line read On track until three days before the ready date
+(`docs/study-plan-fm-journey.md` §4.2). The first week is exempt (`BEHIND_AFTER_DAYS`): a concept
+takes three study days from its introduction to Level 3, so a plan's first days are always a
+little under its line.
 | **Target passed** | Your target ready date has passed; the plan has fallen back to your exam date |
 | **Review mode** | Every concept is at Level 3 — only spaced review remains |
 

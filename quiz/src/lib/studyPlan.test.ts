@@ -259,6 +259,47 @@ describe('generateStudyPlan — pacing status', () => {
     expect(plan.status).toBe('ahead')
   })
 
+  // A plan 100 days long, `elapsed` days in, with the first `masteredCount` of 100 concepts at Level 3.
+  function underTheLine(elapsed: number, masteredCount: number) {
+    return generateStudyPlan({
+      examId: 'FM',
+      syllabus: largeSyllabus(100),
+      masteryRecords: Array.from({ length: masteredCount }, (_, i) =>
+        rec(`Concept ${i + 1}`, { state: 'level3', last_correct_at: NOW_ISO })),
+      config: {
+        targetReadyDate: addDays(todayISO(), 100 - elapsed),
+        targetStrengthLevel: 'strong_all',
+        planStartDate: addDays(todayISO(), -elapsed),
+      },
+      examDate: addDays(todayISO(), 120),
+    })
+  }
+
+  it('returns "behind" when progress is more than 15 points under the line, though the rest still fits', () => {
+    // 40 of 100 days gone: the line expects 40%. 20% mastered is 20 points under.
+    // The other 80 fit easily (ceil(80 / 57) = 2 a day), which alone read On track.
+    const plan = underTheLine(40, 20)
+    expect(plan.conceptsPerDay).toBeLessThanOrEqual(5)
+    expect(plan.status).toBe('behind')
+  })
+
+  it('stays "on_track" within 15 points of the line', () => {
+    expect(underTheLine(40, 30).status).toBe('on_track')
+  })
+
+  it('does not read "behind" in the plan\'s first week, while the first concepts are still climbing', () => {
+    // Six days in, nothing yet at Level 3, against a line at 6%... and on a short plan, more.
+    expect(underTheLine(6, 0).status).toBe('on_track')
+    const shortPlan = generateStudyPlan({
+      examId: 'FM',
+      syllabus: largeSyllabus(20),
+      masteryRecords: [],
+      config: { targetReadyDate: addDays(todayISO(), 14), targetStrengthLevel: 'strong_all', planStartDate: addDays(todayISO(), -6) },
+      examDate: addDays(todayISO(), 30),
+    })
+    expect(shortPlan.status).toBe('on_track')
+  })
+
   it('returns "target_passed" when targetReadyDate is in the past but exam date is future', () => {
     const plan = generateStudyPlan({
       examId: 'FM',

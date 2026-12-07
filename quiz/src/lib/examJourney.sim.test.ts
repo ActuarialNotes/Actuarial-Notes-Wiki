@@ -37,6 +37,8 @@ import { vacationTester } from './studyVacation'
 import { computeExamReadiness } from './readiness'
 import { buildRecentMistakes, type MistakeResponseRow } from './recentMistakes'
 import { planSessionQuiz } from './sessionIntro'
+import { askableSyllabus } from './bankConcepts'
+import { buildUnaskableConcepts } from './bankConceptsBuild'
 import {
   PLAN_LENGTH, buildSession, planTickPct, learnCandidates, planBudget, readSession, reviewCandidates,
   secondsPerQuestion, sessionBudget, sessionIsEmpty, sessionMinutes, sessionRemaining,
@@ -236,6 +238,8 @@ function simulate(sc: Scenario, syllabus: WikiExamSyllabus, bank: Question[], la
   const quizzable = new Set<string>()
   for (const q of bank) for (const l of q.wiki_link) quizzable.add(linkedConcept(l))
   const byName = new Map(syllabusConcepts.map(c => [c.name.toLowerCase(), c]))
+  // The plan books only what the bank can ask, as useStudyPlan does.
+  const plannable = askableSyllabus(syllabus, buildUnaskableConcepts([syllabus], bank))
 
   const recs = () => [...records.values()]
   const stateOfConcept = (c: { name: string; target?: string | null }, at: Date) =>
@@ -252,7 +256,7 @@ function simulate(sc: Scenario, syllabus: WikiExamSyllabus, bank: Question[], la
 
     // 1. The plan, generated on the morning's first load (frozen for the day).
     const plan = sc.paid
-      ? generateStudyPlan({ examId, syllabus, masteryRecords: recs(), config, examDate: sc.examDate, todaysLevelUps: [] })
+      ? generateStudyPlan({ examId, syllabus: plannable, masteryRecords: recs(), config, examDate: sc.examDate, todaysLevelUps: [] })
       : null
 
     if (plan && offset === 0) for (const a of plan.assignments) {
@@ -275,7 +279,7 @@ function simulate(sc: Scenario, syllabus: WikiExamSyllabus, bank: Question[], la
     const freeReview = reviewCandidates(pool, morning, today, iso => localDayKey(new Date(iso)))
     let supply: SessionSupply
     if (plan) {
-      const planConcepts = planConceptsToday(plan)
+      const planConcepts = planConceptsToday(plan).filter(n => quizzable.has(n.toLowerCase()))
       const scheduledNew = new Set(plan.assignments.filter(a => a.scheduledDate === today && a.initialState === 'new').map(a => a.conceptName.toLowerCase()))
       const learn = plan.status === 'review_mode' ? [] : planConcepts.filter(n => scheduledNew.has(n.toLowerCase()))
       const learnKeys = new Set(learn.map(n => n.toLowerCase()))

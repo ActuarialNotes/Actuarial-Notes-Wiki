@@ -64,7 +64,7 @@ export default function Settings() {
   const { theme, toggleTheme } = useTheme()
   const sound = useSoundEffects()
   const xp = useXp()
-  const { isPro, isBetaTester, currentPeriodEnd, loading: subLoading } = useSubscription()
+  const { isPro, isBetaTester, hasBilling, status: subStatus, currentPeriodEnd, loading: subLoading } = useSubscription()
   const emailPrefs = useEmailPrefs()
   const { changePassword, updateProfile, resetHistory, deleteAccount, accountState } = useSettings()
   const { examRows, targetDates, selectedTrack, setSelectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
@@ -93,7 +93,7 @@ export default function Settings() {
   const name = readerName(user)
   const provider = signInProvider(user)
   const track = TRACKS.find(t => t.key === selectedTrack) ?? TRACKS[0]
-  const proValue = proRowValue({ isPro, isBetaTester })
+  const proValue = proRowValue({ isPro, isBetaTester, hasBilling })
   const openExam = exams.find(s => wikiExamIdToProgressKey(s.examId) === examKey) ?? null
 
   const setExamStatus = (key: string, status: 'completed' | 'not_started') =>
@@ -297,6 +297,7 @@ export default function Settings() {
       {sheet === 'reset' && <ResetSheet onReset={resetHistory} onClose={close} />}
       {sheet === 'delete' && (
         <DeleteAccountSheet
+          cancelsPro={hasBilling && subStatus !== 'canceled'}
           onDelete={async () => {
             const ok = await deleteAccount()
             if (ok) navigate('/')

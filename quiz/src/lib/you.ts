@@ -117,9 +117,14 @@ export function soundValue(sound: { enabled: boolean; volume: number }): string 
   return sound.enabled ? `${Math.round(sound.volume * 100)}%` : 'Off'
 }
 
-/** The Pro row, by plan. A beta tester's Pro has nothing to manage. */
-export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean }): 'Get Pro' | 'Manage' | 'Beta tester' {
+/**
+ * The Pro row, by plan. A beta tester's Pro has nothing to manage, unless they
+ * also pay through Stripe: then the row is the way to the billing page, where
+ * they cancel, so it must never be hidden behind "Beta tester".
+ */
+export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBilling?: boolean }): 'Get Pro' | 'Manage' | 'Beta tester' {
   if (!plan.isPro) return 'Get Pro'
+  if (plan.hasBilling) return 'Manage'
   return plan.isBetaTester ? 'Beta tester' : 'Manage'
 }
 

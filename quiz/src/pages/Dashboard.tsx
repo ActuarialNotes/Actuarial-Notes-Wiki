@@ -13,7 +13,6 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
 import { ActiveExamCardEmpty, ActiveExamCardLoading } from '@/components/ActiveExamCard'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
-import { useQuests } from '@/hooks/useQuests'
 import { DayNoteCard, SessionCard } from '@/components/today/SessionCard'
 import { SessionLengthSheet } from '@/components/today/SessionLengthSheet'
 import { PlanRefreshSheet, PlanSheet, PlanStepSheet, type PlanStep } from '@/components/today/PlanSheet'
@@ -58,11 +57,9 @@ import { accuracyPercent } from '@/lib/accuracyTrend'
 import { dailyCorrectFor, getDailyQuizStats, LEVELUP_EVENT } from '@/lib/dailyProgressStore'
 import { useDoneReveal } from '@/hooks/useDoneReveal'
 import { questionExamLabel } from '@/lib/examIds'
-import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED, QUESTS_ENABLED } from '@/lib/featureFlags'
-import { decayIfStale } from '@/lib/mastery'
+import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED } from '@/lib/featureFlags'
 import { planConceptsToday, planDoneConceptSlugs } from '@/lib/planCompletion'
 import { requestProCelebration } from '@/lib/proCelebration'
-import type { QuestContext } from '@/lib/quests'
 import { computeExamReadiness } from '@/lib/readiness'
 import { examName, isFullyDeveloped } from '@/lib/awards'
 import { grantAward } from '@/lib/awardGrant'
@@ -437,16 +434,6 @@ export default function Dashboard() {
     quizzesToday,
   })
 
-  const sessionQuestions = session.view?.questions ?? null
-  const questContext = useMemo<QuestContext | undefined>(() => {
-    if (masteryLoading || planLoading) return undefined
-    const forgottenDue = masteryRecords.filter(r => decayIfStale(r, new Date()).state === 'forgotten').length
-    // The session's size picks a core quest it can clear (data/quests.ts).
-    return { forgottenDue, planConcepts, sessionQuestions: sessionQuestions ?? undefined }
-  }, [masteryLoading, planLoading, masteryRecords, planConcepts, sessionQuestions])
-  // Today seeds the day's quests, and counts the finished ones on the profile button.
-  const quests = useQuests(QUESTS_ENABLED ? questContext : undefined)
-  const claimable = QUESTS_ENABLED && user ? quests.claimable.length : 0
 
   const unsupportedActiveExams = useMemo(() => {
     if (exam.syllabi.length === 0) return []
@@ -575,7 +562,6 @@ export default function Dashboard() {
             examKey={hasExams && activeSyllabus ? activeKey : null}
             label={activeSyllabus?.examLabel}
             testId="today-exam"
-            claimable={claimable}
             className={cn(TOP_ROW_EDGES, 'lg:hidden', dim)}
           />
 

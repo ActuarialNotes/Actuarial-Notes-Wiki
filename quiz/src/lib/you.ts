@@ -7,6 +7,7 @@ import { timeUntilWeekEnd, zoneForRank } from './leagues'
 
 export const YOU_PATH = '/you'
 export const LEAGUE_PATH = '/you/league'
+export const STICKERS_PATH = '/you/stickers'
 export const SETTINGS_PATH = '/settings'
 
 /** The league's address for one exam (an exam_progress key). */
@@ -14,9 +15,14 @@ export function leaguePath(examKey?: string | null): string {
   return examKey ? `${LEAGUE_PATH}?exam=${encodeURIComponent(examKey)}` : LEAGUE_PATH
 }
 
-/** Whether a path is one of You's three screens, which draw their own top row. */
+/** The sticker book, opened on one sticker when given its id. */
+export function stickerPath(id?: string | null): string {
+  return id ? `${STICKERS_PATH}?sticker=${encodeURIComponent(id)}` : STICKERS_PATH
+}
+
+/** Whether a path is one of You's screens, which draw their own top row. */
 export function isYouRoute(pathname: string): boolean {
-  return pathname === YOU_PATH || pathname === LEAGUE_PATH || pathname === SETTINGS_PATH
+  return pathname === YOU_PATH || pathname === LEAGUE_PATH || pathname === STICKERS_PATH || pathname === SETTINGS_PATH
 }
 
 /** 1st, 2nd, 3rd, 4th … 11th, 12th, 13th … 21st. */
@@ -78,11 +84,6 @@ export function leagueResultLine(result: 'promoted' | 'demoted' | 'stayed', tier
       ? `You moved down to ${tierLabel}`
       : `You stayed in ${tierLabel}`
   return rank ? `${moved}, finishing ${ordinal(rank)}.` : `${moved}.`
-}
-
-/** What a quest pays. Gems go to an account, so a visitor's quest pays XP alone. */
-export function questReward(quest: { gems: number; xp: number }, signedIn: boolean): string {
-  return signedIn && quest.gems > 0 ? `${quest.gems} gems and ${quest.xp} XP` : `${quest.xp} XP`
 }
 
 // ── Settings: the value each row shows ───────────────────────────────────────

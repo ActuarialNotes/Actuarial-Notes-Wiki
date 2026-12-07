@@ -1,5 +1,5 @@
 // The popups the profile opens (docs/redesign-spec.md §7b.1): the daily goal's
-// presets, one quest in full, and Help.
+// presets and Help.
 
 import { lazy, Suspense, useId, useMemo, useState } from 'react'
 import { useAuth } from '@/hooks/useAuth'
@@ -13,16 +13,13 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { setDailyGoal } from '@/lib/xpStore'
 import { DAILY_GOALS } from '@/lib/xp'
-import { PERFECT_QUIZ_MIN, type QuestKind } from '@/data/quests'
-import type { QuestProgressView } from '@/lib/quests'
 import { TOUR_ENABLED } from '@/lib/featureFlags'
 import { supabase } from '@/lib/supabase'
 import { CheckMark } from '@/components/CheckMark'
 import { ContactDialog } from '@/components/ContactDialog'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
-import { questReward } from '@/lib/you'
-import { Meter, Row } from '@/components/you/rows'
+import { Row } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 
 const DashboardGuideModal = lazy(() =>
@@ -63,50 +60,6 @@ export function GoalSheet({ onClose }: { onClose: () => void }) {
         })}
       </div>
       <Button size="main" className="w-full" onClick={onClose}>Done</Button>
-    </Popup>
-  )
-}
-
-// ── One quest ────────────────────────────────────────────────────────────────
-
-/** What each kind of quest counts. */
-const KIND_DETAIL: Record<QuestKind, string> = {
-  correct: 'Counts every question you answer correctly today, in any quiz, at any difficulty.',
-  hard_correct: 'Counts correct answers on hard questions only.',
-  revive: 'Counts correct answers on concepts at Forgotten.',
-  level_up: 'Counts concepts that go up a level today, such as New to Level 1 or Level 2 to Level 3.',
-  perfect_quiz: `Counts a quiz of ${PERFECT_QUIZ_MIN} or more questions with every answer correct.`,
-  concept_correct: 'Counts correct answers on this quest’s concept, which is in today’s study plan.',
-}
-
-export function QuestSheet({
-  view, signedIn, busy, onCollect, onClose,
-}: {
-  view: QuestProgressView
-  signedIn: boolean
-  busy: boolean
-  onCollect: () => void
-  onClose: () => void
-}) {
-  const titleId = useId()
-  const { quest, earned, target, ratio, claimed, claimable } = view
-  return (
-    <Popup onClose={onClose} labelledBy={titleId}>
-      <PopupTitle id={titleId}>{quest.title}</PopupTitle>
-      <p className="text-[17px] leading-normal">{quest.description}. {KIND_DETAIL[quest.kind]}</p>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3.5">
-        <Meter ratio={ratio} />
-        <span className="text-[15px] font-bold tabular-nums">{earned}/{target}</span>
-      </div>
-      <p className="text-[17px]">
-        {claimed ? 'Collected: ' : 'Pays '}
-        <strong>{questReward(quest, signedIn)}</strong>
-      </p>
-      {claimable ? (
-        <Button size="main" className="w-full" disabled={busy} data-sound="none" onClick={onCollect}>Collect</Button>
-      ) : (
-        <Button variant="edge" size="lg" className="w-full" onClick={onClose}>Close</Button>
-      )}
     </Popup>
   )
 }

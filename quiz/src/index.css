@@ -222,6 +222,17 @@
   color: hsl(var(--background));
   box-shadow: 0 0 0 3px hsl(var(--foreground));
 }
+/* A sticker unlocked (components/stickers/StickerToast.tsx): the pill drops in
+   and the sticker is slapped down onto it. */
+@keyframes sticker-toast-in { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+@keyframes sticker-slap {
+  0% { opacity: 0; transform: scale(1.8) rotate(-24deg); }
+  60% { opacity: 1; transform: scale(0.92) rotate(4deg); }
+  100% { transform: none; }
+}
+.sticker-toast { animation: sticker-toast-in 260ms var(--paper-ease, ease) both; }
+.sticker-slap { display: inline-flex; animation: sticker-slap 420ms 120ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
+@media (prefers-reduced-motion: reduce) { .sticker-toast, .sticker-slap { animation: none; } }
 /* Ami's canvas: a piece arrives as it is said, and the newest is underlined in ink. */
 @keyframes class-canvas-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .class-canvas-in { animation: class-canvas-in 320ms var(--paper-ease, ease) both; }

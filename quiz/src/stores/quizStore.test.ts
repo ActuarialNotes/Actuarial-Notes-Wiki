@@ -14,7 +14,7 @@ vi.mock('@/lib/dailyProgressStore', () => ({
 }))
 vi.mock('@/lib/streakStore', () => ({ recordStreakActivity: vi.fn() }))
 vi.mock('@/lib/xpStore', () => ({ recordXp: vi.fn() }))
-vi.mock('@/lib/questStore', () => ({ recordQuestProgress: vi.fn() }))
+vi.mock('@/lib/stickerStore', () => ({ noteStickers: vi.fn(), noteStickerEvent: vi.fn() }))
 vi.mock('@/lib/leagueStore', () => ({ recordLeagueXp: vi.fn() }))
 vi.mock('@/lib/analytics', () => ({ trackConceptCollected: vi.fn(), trackConceptRetention: vi.fn() }))
 

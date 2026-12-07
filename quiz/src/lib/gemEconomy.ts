@@ -2,7 +2,7 @@
 // (supabase/migrations/20261130_gem_economy.sql); this module is the same
 // rules on the reader's side, so a screen can say what a quiz earned or how
 // far away a goal is before the server answers. gemEconomy.test.ts holds the
-// numbers here, the shop's prices and the quests' rewards to the migration.
+// numbers here and the shop's prices to the migration.
 
 import { questionCredit, type Question, type SelfGrade } from '@/lib/parser'
 import { questionPoints } from '@/lib/quizScore'
@@ -86,14 +86,4 @@ export function daysAway(gap: number, pace: number | null): number | null {
   if (gap <= 0) return 0
   if (pace == null || !(pace > 0)) return null
   return Math.max(1, Math.ceil(gap / pace))
-}
-
-/**
- * The largest "answer N correctly" target today's session can clear: about
- * three in four of its questions, never below 2. Null when the session's size
- * isn't known, which leaves every core quest in the draw.
- */
-export function coreTargetCap(sessionQuestions: number | null | undefined): number | null {
-  if (sessionQuestions == null || !(sessionQuestions > 0)) return null
-  return Math.max(2, Math.round(sessionQuestions * 0.75))
 }

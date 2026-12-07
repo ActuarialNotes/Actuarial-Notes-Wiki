@@ -1,13 +1,13 @@
 // You, the profile (docs/redesign-spec.md §7b.1): the reader's character, name
-// and level; the streak and gems; a Today card with the daily goal and the
-// day's quests; and the rows that lead on to League, Settings, Store, Community
-// (for the accounts that have it) and Help.
+// and level; the streak and gems; the daily goal; and the rows that lead on to
+// Stickers, League, Settings, Store, Community (for the accounts that have it)
+// and Help.
 //
-// A visitor's level, streak, goal and quests are kept in the browser, so the
+// A visitor's level, streak, goal and stickers are kept in the browser, so the
 // screen works without an account; what an account holds (a name, the Pro
 // tag, gems, the league) is replaced by Sign in.
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, Flame, Gem, Pencil } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
@@ -15,73 +15,44 @@ import { useSettings } from '@/hooks/useSettings'
 import { useXp } from '@/hooks/useXp'
 import { useStreak } from '@/hooks/useStreak'
 import { useGems } from '@/hooks/useGems'
-import { useQuests } from '@/hooks/useQuests'
+import { useStickers } from '@/hooks/useStickers'
 import { ComingSoonTag } from '@/components/practice/ProjectPreview'
 import { useLeague } from '@/hooks/useLeague'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
-import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { usePageLabel } from '@/hooks/useBack'
-import { useExamProgress } from '@/contexts/examProgress'
-import { LEAGUES_ENABLED, LEAGUES_OPEN, QUESTS_ENABLED, STREAK_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
-import { todaysPlanConcepts } from '@/lib/examMenu'
+import { LEAGUES_ENABLED, LEAGUES_OPEN, STICKERS_ENABLED, STREAK_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
 import { serializeAvatar } from '@/lib/avatar'
-import { decayIfStale } from '@/lib/mastery'
-import { playSound } from '@/lib/soundEngine'
-import { localDayKey } from '@/lib/streak'
-import type { QuestContext } from '@/lib/quests'
-import { SETTINGS_PATH, leaguePath, leagueRowValue, readerName } from '@/lib/you'
+import { STICKERS } from '@/data/stickers'
+import { unlockedCount } from '@/lib/stickers'
+import { SETTINGS_PATH, STICKERS_PATH, leaguePath, leagueRowValue, readerName } from '@/lib/you'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
-import { CheckMark } from '@/components/CheckMark'
 import { CharacterSkinSelector } from '@/components/MascotWidget'
-import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
-import { GoalSheet, HelpSheet, QuestSheet } from '@/components/you/YouSheets'
+import { GoalSheet, HelpSheet } from '@/components/you/YouSheets'
+import { Sticker } from '@/components/stickers/Sticker'
 import { TextFieldSheet } from '@/components/you/SettingsSheets'
 import { Meter, Row, YouScreen } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 
 const TILE = cn(OUTLINE_TILE, 'flex min-w-0 flex-1 basis-0 items-center gap-3 px-4 py-3.5')
 
-/**
- * What the day's quests are drawn from, for a reader who opens You before
- * Today: the concepts at Forgotten, and today's concepts from the paced plan
- * Today last kept (Pro). Today hands the board the same two facts.
- */
-function useQuestContext(isPro: boolean, ready: boolean): QuestContext | undefined {
-  const { records, loading } = useConceptMastery()
-  const { examRows, loadingExams } = useExamProgress()
-  const { activeKey, loading: examLoading } = useExamInFocus()
-  return useMemo(() => {
-    if (!ready || loading || loadingExams || examLoading) return undefined
-    const now = new Date()
-    const cache = isPro ? examRows.find(r => r.exam_id === activeKey)?.study_plan_cache : null
-    return {
-      forgottenDue: records.filter(r => decayIfStale(r, now).state === 'forgotten').length,
-      planConcepts: todaysPlanConcepts(cache, localDayKey(now)) ?? [],
-    }
-  }, [ready, loading, loadingExams, examLoading, isPro, examRows, activeKey, records])
-}
-
 export default function You() {
   usePageLabel('You')
   const { user, loading: authLoading } = useAuth()
-  const { isPro, loading: subLoading } = useSubscription()
+  const { isPro } = useSubscription()
   const xp = useXp()
   const streak = useStreak()
   const gems = useGems()
   const exam = useExamInFocus()
   const league = useLeague(user && LEAGUES_ENABLED && LEAGUES_OPEN ? exam.activeKey : null)
   const showCommunity = useCommunityAccess()
-  const questContext = useQuestContext(isPro, !authLoading && !subLoading)
-  const quests = useQuests(QUESTS_ENABLED ? questContext : undefined)
+  const stickers = useStickers()
   const { updateProfile } = useSettings()
 
   const [sheet, setSheet] = useState<'goal' | 'help' | 'character' | 'name' | null>(null)
-  const [questId, setQuestId] = useState<string | null>(null)
-  const [collecting, setCollecting] = useState(false)
 
   const name = readerName(user)
   // A visitor is drawn as the first free character, the fox.
@@ -89,15 +60,10 @@ export default function You() {
     ? ((user.user_metadata?.avatar_url as string | undefined) ?? '')
     : serializeAvatar({ type: 'animal', value: 'fox' })
   const levelRatio = xp.xpForLevel > 0 ? xp.xpIntoLevel / xp.xpForLevel : 0
-  const openQuest = questId ? (quests.board.find(v => v.quest.id === questId) ?? null) : null
-  const firstClaimable = quests.claimable[0]?.quest.id ?? null
-
-  const collect = (id: string) => {
-    if (collecting) return
-    playSound('reward')
-    setCollecting(true)
-    void quests.claim([id]).finally(() => setCollecting(false))
-  }
+  // The sticker unlocked last leads the Stickers row.
+  const latestSticker = STICKERS
+    .filter(st => stickers.unlocked[st.id])
+    .reduce<(typeof STICKERS)[number] | null>((a, b) => (!a || stickers.unlocked[b.id] >= stickers.unlocked[a.id] ? b : a), null)
 
   const character = <AvatarDisplay avatarUrl={avatarUrl} initials={name.slice(0, 2).toUpperCase()} size={64} />
   const frame = 'flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full border-2 border-foreground'
@@ -181,10 +147,10 @@ export default function You() {
           </div>
         )}
 
-        {/* Today: the daily goal, then the day's quests. */}
+        {/* Today: the daily goal. */}
         {XP_ENABLED && (
-          <section className={cn(OUTLINE_TILE, 'flex flex-col px-4 pb-1 pt-4')} aria-labelledby="you-today">
-            <span className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 pb-3">
+          <section className={cn(OUTLINE_TILE, 'px-4 py-3')} aria-labelledby="you-today">
+            <span className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3">
               <h2 id="you-today" className="text-[17px] font-bold">Today</h2>
               <Meter ratio={xp.ratio} />
               <button
@@ -198,48 +164,21 @@ export default function You() {
                 <ChevronDown className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
               </button>
             </span>
-            {QUESTS_ENABLED && quests.board.map(view => {
-              const { quest, earned, target, ratio, claimed, claimable } = view
-              return (
-                <div
-                  key={quest.id}
-                  data-quest={quest.id}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3.5 border-t border-border py-3.5"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setQuestId(quest.id)}
-                    aria-haspopup="dialog"
-                    aria-label={`${quest.title}: ${earned} of ${target}`}
-                    className="flex min-w-0 flex-col gap-2 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <span className="truncate text-[17px] font-medium">{quest.title}</span>
-                    <Meter ratio={ratio} className="h-1.5 w-full" />
-                  </button>
-                  {claimable ? (
-                    // One filled button a screen: the first quest to collect.
-                    <Button
-                      variant={quest.id === firstClaimable ? 'default' : 'edge'}
-                      className="h-10 px-[18px] font-bold"
-                      disabled={collecting}
-                      data-sound="none"
-                      onClick={() => collect(quest.id)}
-                    >
-                      Collect
-                    </Button>
-                  ) : claimed ? (
-                    <CheckMark className="h-7 w-7 text-foreground" label="Collected" />
-                  ) : (
-                    <span className="min-w-9 text-right text-[15px] font-bold tabular-nums" aria-hidden="true">{earned}/{target}</span>
-                  )}
-                </div>
-              )
-            })}
           </section>
         )}
 
         {/* Onwards. */}
         <div className="flex flex-col divide-y divide-border">
+          {/* Stickers, earned across the app (docs/stickers.md). */}
+          {STICKERS_ENABLED && (
+            <Row
+              label="Stickers"
+              leading={latestSticker ? <Sticker sticker={latestSticker} unlocked size={32} /> : undefined}
+              value={`${unlockedCount(stickers)} of ${STICKERS.length}`}
+              to={STICKERS_PATH}
+              testId="you-stickers"
+            />
+          )}
           {/* Coming soon to everyone until leagues open (roadmap X14). */}
           {LEAGUES_ENABLED && !LEAGUES_OPEN && (
             <Row label="League" tag={<ComingSoonTag />} to={leaguePath()} testId="you-league" />
@@ -277,15 +216,6 @@ export default function You() {
       )}
       {sheet === 'character' && user && (
         <CharacterSkinSelector currentAvatarUrl={avatarUrl} onClose={() => setSheet(null)} />
-      )}
-      {openQuest && (
-        <QuestSheet
-          view={openQuest}
-          signedIn={!!user}
-          busy={collecting}
-          onCollect={() => collect(openQuest.quest.id)}
-          onClose={() => setQuestId(null)}
-        />
       )}
     </YouScreen>
   )

@@ -8,13 +8,12 @@ import type { ItemStatus } from '@/data/tracks'
 //   'ready'       — a mature syllabus page plus a full question bank, all of it
 //                   fact checked and every question answerable from its pages:
 //                   every gate of `scripts/publication_readiness.py` passes.
-//                   Exams P and FM (ready again 2026-10-30, all eight gates)
-//                   and MAS-I, the three DISCs and Exam 7 (2026-10-31). All
-//                   seven were ready before, and went back to beta from
-//                   2026-10-25 until their banks passed answerability (G8).
-//                   MAS-II, the first beta exam to pass all eight (2026-10-31),
-//                   and Exams 9 and 5 (2026-10-31)
-//   'beta'        — usable, still being filled out (Exams
+//                   None today. The twelve that were (P, FM, FAM, SRM, MAS-I,
+//                   MAS-II, the three DISCs and Exams 5, 7 and 9) went back to
+//                   beta on 2026-12-07: the concept pages rewritten since
+//                   2026-11-06 lost their fact checks (G4) and the quotes the
+//                   answerability record leans on (G8).
+//   'beta'        — usable, still being filled out (the twelve above, Exams
 //                   6C and 8 — their banks converted from the released
 //                   papers — FAM and SRM, from the SOA's sample sets, ALTAM and
 //                   ASTAM from their sample sets and released papers, and
@@ -38,8 +37,9 @@ import type { ItemStatus } from '@/data/tracks'
 export type ExamStatus = 'ready' | 'beta' | 'development'
 
 /** Exams whose material is finished enough to carry no status label at all: each passes all eight
- * gates of `publication_readiness.py --check` (P and FM again since 2026-10-30, MAS-I, the DISCs and Exam 7 since 2026-10-31, after G8 emptied it on 2026-10-25; MAS-II, Exam 9 and Exam 5 since 2026-10-31; SRM and FAM since 2026-10-31). */
-const READY_EXAMS = new Set<string>(['P', 'FM', 'MAS-I', 'CAS-DA', 'CAS-RM', 'CAS-IA', 'CAS-7', 'MAS-II', 'CAS-9', 'CAS-5', 'SRM', 'FAM'])
+ * gates of `publication_readiness.py --check`. Empty since 2026-12-07, when the twelve ready exams went
+ * back to beta on G4 and G8 (docs/roadmap.md, Lane 3); each comes back once `--check` passes again. */
+const READY_EXAMS = new Set<string>([])
 
 /**
  * Exams that exist only as a syllabus outline so far. Greyed out wherever they

@@ -258,6 +258,14 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    in that doc.
 
 **Lane 3, content and Fact Check** (ordered by `content-plan.md`'s phases since 2026-10-18):
+000. **Every ready exam back to beta (2026-12-07).** `publication_readiness.py` found all twelve
+   ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7 and 9) failing G4 and
+   G8: the concept pages rewritten in the short shape since 2026-11-06 were edited, so their fact
+   checks went stale (P4) and the quotes the answerability records cite left the pages. The
+   maintainer moved them all to `beta` the same day. To promote each again: re-verify its concept
+   pages, re-run `check-answerable` on its bank and close the items, then `--check`. FM is nearest
+   (one concept page, one question). `--hold` only guards structural gates, which is why CI said
+   nothing.
 0. **Content plan, Phase 2: every beta exam to `ready`.** The lane's focus from 2026-10-25 (the
    maintainer's priority). Phase Q's claim was re-checked file by file: 3,639 of 3,639 served
    questions are verified with current hashes. So G7 passes on all nine beta exams with a bank,

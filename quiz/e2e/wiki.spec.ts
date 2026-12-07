@@ -136,15 +136,18 @@ test.describe('wiki', () => {
     // A visitor with no exams sees every exam's readings, each row naming its exams.
     const rows = page.getByTestId('resource-shelf').getByRole('button')
     await expect.poll(() => rows.count()).toBeGreaterThan(10)
-    await expect(page.getByTestId('exam-scope')).toHaveCount(0)
+    const filters = page.getByTestId('resource-filters')
+    await expect(filters.getByRole('button', { name: 'Exam', exact: true })).toBeVisible()
 
-    // An address that names an exam shows its readings, with All exams one tap away.
+    // An address that names an exam shows its readings; the Exam filter names it.
     await page.goto('/wiki/resources?exam=Exam+7')
-    const shown = page.getByTestId('exam-scope')
-    await expect(shown.getByRole('button', { name: 'Exam 7' })).toHaveAttribute('aria-pressed', 'true')
+    const exam = filters.getByRole('button', { name: 'Exam: Exam 7' })
+    await expect(exam).toBeVisible()
     await expect.poll(() => rows.count()).toBeGreaterThan(0)
     const some = await rows.count()
-    await shown.getByRole('button', { name: 'All exams' }).click()
+    // Unticking it shows every exam.
+    await exam.click()
+    await page.getByRole('button', { name: /^Exam 7/, pressed: true }).click()
     await expect(page).toHaveURL(/\/wiki\/resources\?exam=all$/)
     await expect.poll(() => rows.count()).toBeGreaterThan(some)
     await expect(rows.filter({ hasText: 'Exam 7' }).first()).toBeVisible()
@@ -153,23 +156,26 @@ test.describe('wiki', () => {
   test('Resources opens on the exam in focus', async ({ page }) => {
     await studying(page)
     await page.goto('/wiki/resources')
-    const shown = page.getByTestId('exam-scope')
-    await expect(shown.getByRole('button', { name: 'Exam P-1' })).toHaveAttribute('aria-pressed', 'true')
+    const filters = page.getByTestId('resource-filters')
+    await expect(filters.getByRole('button', { name: 'Exam: Exam P-1' })).toBeVisible()
+    await expect(filters.getByRole('button', { name: /^Sitting/ })).toBeVisible()
     const rows = page.getByTestId('resource-shelf').getByRole('button')
     await expect.poll(() => rows.count()).toBeGreaterThan(0)
     // One exam's shelf: a row doesn't repeat the exam's name.
     await expect(rows.filter({ hasText: 'Exam P-1' })).toHaveCount(0)
-    // Every exam, and back to this one.
-    await shown.getByRole('button', { name: 'All exams' }).click()
-    await expect(page).toHaveURL(/exam=all/)
-    await shown.getByRole('button', { name: 'Exam P-1' }).click()
-    await expect(page).toHaveURL(/\/wiki\/resources$/)
   })
 
-  // An address naming an exam's regions together still shows them as one exam.
+  // The back arrow leads to Learn's home, Study Guides.
+  test('Resources goes back to Study Guides', async ({ page }) => {
+    await page.goto('/wiki/resources')
+    await page.getByTestId('resources-back').click()
+    await expect(page).toHaveURL(/\/wiki$/)
+  })
+
+  // An address naming an exam's regions together shows both on the Exam filter.
   test('shows the regions of Exam 6 an address names', async ({ page }) => {
     await page.goto('/wiki/resources?exam=Exam+6C&exam=Exam+6U')
-    await expect(page.getByTestId('exam-scope').getByRole('button', { name: 'Exam 6', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByTestId('resource-filters').getByRole('button', { name: 'Exam (2)' })).toBeVisible()
   })
 })
 

@@ -123,7 +123,7 @@ export function PdfDocumentView({
   const { play } = useSoundEffects()
 
   const proxied = useMemo(() => pdfProxyUrl(url), [url])
-  const { doc, pageCount, status } = usePdfDocument(proxied)
+  const { doc, pageCount, status, error } = usePdfDocument(proxied)
   // The document's own bookmarks, which cut the page bar into chapters. Empty
   // for anything that carries none — most of the scanned papers — and the bar
   // is then the plain strip it has always been.
@@ -663,7 +663,7 @@ export function PdfDocumentView({
       >
         {status === 'error' ? (
           <ReadingFailure
-            message="This document couldn't be loaded here. Open it at the source, or download it."
+            message={`This document couldn't be loaded here${error ? `: ${error.replace(/\.$/, '')}` : ''}. Open it at the source, or download it.`}
             url={url}
             sourceHost={sourceHost}
           />

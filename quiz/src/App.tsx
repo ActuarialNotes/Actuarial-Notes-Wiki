@@ -10,10 +10,8 @@ import PracticeHome from '@/pages/PracticeHome'
 import Auth from '@/pages/Auth'
 import AuthCallback from '@/pages/AuthCallback'
 import Quiz from '@/pages/Quiz'
-import Games from '@/pages/Games'
 import Review from '@/pages/Review'
 import Dashboard from '@/pages/Dashboard'
-import Flashcards from '@/pages/Flashcards'
 import { PlaceBar, PlaceHeader, PlaceRail } from '@/components/nav/Places'
 import SoundEffects from '@/components/SoundEffects'
 import MathFocus from '@/components/MathFocus'
@@ -110,6 +108,8 @@ const { Component: You, preload: loadYou } = lazyRoute(() => import('@/pages/You
 const { Component: League, preload: loadLeague } = lazyRoute(() => import('@/pages/League'))
 const { Component: Stickers, preload: loadStickers } = lazyRoute(() => import('@/pages/Stickers'))
 const { Component: Search, preload: loadSearch } = lazyRoute(() => import('@/pages/Search'))
+const { Component: Flashcards, preload: loadFlashcards } = lazyRoute(() => import('@/pages/Flashcards'))
+const { Component: Games, preload: loadGames } = lazyRoute(() => import('@/pages/Games'))
 const { Component: PastPapers, preload: loadPastPapers } = lazyRoute(() => import('@/pages/PastPapers'))
 const { Component: Upgrade, preload: loadUpgrade } = lazyRoute(() => import('@/pages/Upgrade'))
 // The onboarding tour is parked (TOUR_ENABLED is off): lazy, so a parked
@@ -151,6 +151,8 @@ function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/you/stickers') return loadStickers()
   if (route === '/search') return loadSearch()
   if (route === '/papers') return loadPastPapers()
+  if (route === '/flashcards') return loadFlashcards()
+  if (route === '/games') return loadGames()
   if (COMMUNITY_ENABLED && (route === '/community' || route.startsWith('/community/'))) return loadCommunity()
   if (TOOLS_ENABLED && (route === '/tools' || route.startsWith('/tools/'))) return loadTools()
   if (route === '/wiki') return Promise.all([loadWikiLayout(), loadWikiHome()])

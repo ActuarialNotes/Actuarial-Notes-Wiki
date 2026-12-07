@@ -183,7 +183,7 @@ test.describe('concept craft', () => {
     const tiles = page.getByTestId('craft-deck-tile')
     await tiles.nth(0).click()
     await tiles.nth(1).click()
-    await expect(medals).toContainText(/in 6 for Gold/)
+    await expect(medals).toContainText(/to Gold\s*6 connections left/)
   })
 
   test('connects by tapping a deck card, then a card on the board', async ({ page }) => {

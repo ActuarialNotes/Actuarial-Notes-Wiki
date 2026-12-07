@@ -36,7 +36,7 @@ test('a tick new since Today was last open lands once, and is still on the next 
     }))
     const d = new Date()
     const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-    localStorage.setItem(`actuarial_daily_quiz_stats_${day}`, JSON.stringify({ correct: 1, total: 1 }))
+    localStorage.setItem(`actuarial_daily_quiz_stats_${day}`, JSON.stringify({ correct: 1, total: 1, byExam: { Probability: 1 } }))
     return name
   }, USER_ID)
 

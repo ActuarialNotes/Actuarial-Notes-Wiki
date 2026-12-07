@@ -219,7 +219,12 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    now: 881 kB). And the flashcard-focus test read the wrong card once the deck began to be
    filed by exam. Four tests (two quiz, the Tutor, a Workflows link) still pass only on a
    retry: each click hangs to the 30 s timeout on CI's runner. **CI is green on `main` again
-   (2026-11-01: the runs after #1733 and #1734 passed).** Left: **D14**: make the CI checks required on `main`, which is what
+   (2026-11-01: the runs after #1733 and #1734 passed).** 2026-12-07: red again since at least
+   2026-12-03, on both counts: first paint at 917 kB (Flashcards and Games are lazy routes now:
+   887 kB), and seven e2e tests behind the UI (the Read step counted as questions, the week's
+   tick counted per exam, the quiz's concept reader with no Practice, Concept Craft's medal
+   wording) plus one real regression: the PDF reader no longer said *why* a document failed to
+   load, and says it again. Left: **D14**: make the CI checks required on `main`, which is what
    keeps a red e2e job from merging again. Until then, every other "✅ with tests" in this
    file is weaker than it looks.
 2. ~~**E3: move the question bank out of the entry chunk, and add a size budget to CI.**~~

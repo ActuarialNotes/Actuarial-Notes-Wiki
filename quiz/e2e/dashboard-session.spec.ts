@@ -33,6 +33,9 @@ async function setUp(page: import('@playwright/test').Page, pro: boolean, length
   })
 }
 
+// Fix mistakes, Learn and Review: the steps a session's questions are counted in.
+const QUESTION_STEPS = '[data-step]:not([data-step="read"])'
+
 test('Today fits one phone screen down to Start, and Start runs the session as one quiz', async ({ page }) => {
   await setUp(page, true)
   await page.goto('/dashboard')
@@ -48,7 +51,8 @@ test('Today fits one phone screen down to Start, and Start runs the session as o
   // the plan's concepts. More misses wait than fit.
   await expect(card.getByRole('button', { name: 'Session length, 25 minutes. Change' })).toBeVisible()
   await expect(card.locator('[data-step="fix"]')).toContainText(/Fix mistakes\s*[1-3]\s*of 5/)
-  const counts = await card.locator('[data-step]').evaluateAll(els => els.map(e => Number(e.querySelector('.font-bold')?.textContent)))
+  // The Read step lists readings, not questions.
+  const counts = await card.locator(QUESTION_STEPS).evaluateAll(els => els.map(e => Number(e.querySelector('.font-bold')?.textContent)))
   expect(counts.reduce((a, b) => a + b, 0)).toBe(4)
   // One filled button on the screen, and no wheel.
   await expect(page.getByRole('button', { name: /Exam readiness/i })).toHaveCount(0)
@@ -109,7 +113,7 @@ test('a plan opens at the length today\'s plan takes, and a longer length goes p
   const card = page.getByRole('region', { name: "Today's session" })
   const lengthButton = card.getByRole('button', { name: /^Session length, \d+ minutes\. Change$/ })
   await expect(lengthButton).toBeVisible({ timeout: 30_000 })
-  const total = async () => (await card.locator('[data-step]').evaluateAll(els => els.map(e => Number(e.querySelector('.font-bold')?.textContent))))
+  const total = async () => (await card.locator(QUESTION_STEPS).evaluateAll(els => els.map(e => Number(e.querySelector('.font-bold')?.textContent))))
     .reduce((a, b) => a + b, 0)
   await expect(card.locator('[data-step]').first()).toBeVisible()
   const planned = await total()

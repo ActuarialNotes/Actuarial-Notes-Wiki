@@ -5,7 +5,8 @@
 // Today's concepts appear first, then how many questions there are on them
 // (a count, not a list). Then the session is built, one question at a time:
 // each joins "Your session" at the top, the concepts it covers first filling
-// in the plan's tint. The misses go in first; the top-up comes last.
+// in the plan's tint. The misses go in first, filling the concepts they are
+// on; a top-up, for a session sized in minutes, comes last.
 //
 // Nothing is decided here: `plan` is `planSessionQuiz`'s, and the quiz it
 // launches is that plan's ids. Skip (or a tap anywhere, or Esc) ends it, and
@@ -158,22 +159,33 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
       cue('putDown')
       await wait(2 * EIGHTH)
 
-      // The misses open the session.
+      // The misses open the session, and cover the concepts they are on.
+      const done = new Set<number>()
       if (plan.fix.length > 0) {
         const each = gridStep(FIX_EIGHTHS, plan.fix.length, SIXTEENTH / 2, EIGHTH)
         for (const f of plan.fix) {
-          add({ key: `f:${f.id}`, label: f.label, note: 'Fix', kind: 'fix' })
+          if (f.covered.length > 0) {
+            cue('tick')
+            for (const c of f.covered) done.add(c)
+            setCovered(new Set(done))
+          }
+          add({ key: `f:${f.id}`, label: f.label, note: f.covered.length > 0 ? `Fix · +${f.covered.length}` : 'Fix', kind: 'fix' })
           cue('fileAway')
           await wait(each)
         }
         setLine(plan.fix.length === 1 ? <><b>Your mistake</b> goes first.</> : <><b>Your {plan.fix.length} mistakes</b> go first.</>)
         await toBeat()
         await wait(EIGHTH)
+        // The misses covered every concept: nothing more is picked.
+        if (coverPicks.length === 0 && done.size > 0) {
+          if (done.size === n) cue('planForm')
+          setLine(<><b>{done.size} of {n} covered</b></>)
+          await wait(3 * EIGHTH)
+        }
       }
 
       // Then each question selected, onto the session: a covering question is
       // ticked, the concepts it covers first fill in, and it slides on.
-      const done = new Set<number>()
       const coverStep = gridStep(COVER_EIGHTHS, coverPicks.length, SIXTEENTH, EIGHTH)
       const fillStep = gridStep(FILL_EIGHTHS, fillPicks.length, SIXTEENTH / 2, SIXTEENTH)
       for (const pick of plan.picks) {

@@ -226,6 +226,13 @@ describe('building a session', () => {
     expect(optionsWithKept(options.slice(1), kept).map(o => o.choice)).toEqual([PLAN_LENGTH, 10])
     expect(optionsWithKept(options, null)).toBe(options)
   })
+
+  it("keeps today's plan's question count with the session and on its row", () => {
+    const kept = { ...buildSession('2026-11-23', PLAN_LENGTH, 35, 6, supply), questions: 4 }
+    expect(sessionFromStored(JSON.parse(JSON.stringify(kept)))).toEqual(kept)
+    const shown = optionsWithKept([{ choice: PLAN_LENGTH, minutes: 20 }], kept)
+    expect(shown[0].questions).toBe(4)
+  })
 })
 
 describe('a session with a plan', () => {
@@ -380,6 +387,8 @@ describe('words', () => {
     expect(countsSummary({ fix: 0, learn: 0, review: 0 })).toBe('Nothing waiting')
     expect(questionsLine({ fix: 3, learn: 2, review: 4 })).toBe('9 questions')
     expect(questionsLine({ fix: 0, learn: 1, review: 0 })).toBe('1 question')
+    // Today's plan says what its quiz asks: one question can cover several concepts.
+    expect(questionsLine({ fix: 3, learn: 2, review: 4 }, 6)).toBe('6 questions')
   })
 })
 

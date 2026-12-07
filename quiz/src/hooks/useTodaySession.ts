@@ -13,6 +13,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '@/lib/supabase'
 import { useRecentMistakes } from '@/hooks/useRecentMistakes'
+import { useQuestionAttempts } from '@/hooks/useQuestionAttempts'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { buildMasteryLookup, lookupConceptRecord, resolveConceptState } from '@/lib/conceptMatch'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
@@ -59,6 +60,7 @@ import { focusFirst } from '@/lib/analyticsInsights'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { readTodayConcepts, todaySessionKey } from '@/lib/todayConcepts'
 import type { SessionQuizPlan } from '@/lib/sessionIntro'
+import { drawSessionQuiz, type QuestionHistory } from '@/lib/sessionDraw'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
 /** Outstanding misses read for Fix: everything waiting, bounded. */
@@ -142,6 +144,8 @@ export interface TodaySession {
   start: () => void
   /** The quiz Start drew, while its intro plays; null otherwise. */
   intro: SessionQuizPlan | null
+  /** Minutes the quiz Start drew takes. */
+  introMinutes: number
   /** The intro has played (or was skipped): launch the quiz it showed. */
   finishIntro: () => void
   /** Mark today done once everything has been tried, right or wrong. */
@@ -171,6 +175,14 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
 
   // ── What the session draws from ───────────────────────────────────────────
   const { mistakes, loading: mistakesLoading } = useRecentMistakes(examRecords, examLabel, MISTAKE_LIMIT)
+  // Each question's last answer: a question answered right is asked again only
+  // when nothing else covers its concept (`lib/sessionDraw.ts`).
+  const { byQuestionId: attempts, loading: attemptsLoading } = useQuestionAttempts()
+  const history = useMemo(() => {
+    const map = new Map<string, QuestionHistory>()
+    for (const [id, a] of attempts) map.set(id, { lastCorrect: a.last_correct, lastAnsweredAt: a.last_answered_at })
+    return map
+  }, [attempts])
 
   const pace = paceForExam(examLabel)
   const examQuestions = useMemo(
@@ -273,24 +285,63 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     return { mistakes: outstanding, learn: freeLearn, review: freeReview }
   }, [mistakes, focusConcept, plan, planDone, today, standings, quizzable, now])
 
-  /** Questions and minutes today's plan takes; null with no plan, or nothing left in it today. */
-  const planQuestions = useMemo(() => planBudget(supply), [supply])
-  const planMinutes = planQuestions === null ? null : sessionMinutes(planQuestions, secondsEach)
+  /**
+   * Questions the quiz for these misses and concepts takes when it stops once
+   * every concept is covered: the misses, then the fewest questions that
+   * cover what they leave. A concept no question is tagged with counts one,
+   * its reading.
+   */
+  const coveredSize = useCallback((items: { fix: readonly string[]; learn: readonly string[]; review: readonly string[] }): number => {
+    const askable = (n: string) => quizzable.has(n.toLowerCase())
+    const unaskable = [...items.learn, ...items.review].filter(n => !askable(n)).length
+    if (examQuestions.length === 0) return items.fix.length + unaskable
+    const draw = drawSessionQuiz({
+      questions: examQuestions,
+      fix: items.fix.map(id => ({ id, concept: null })),
+      learn: items.learn.filter(askable),
+      review: items.review.filter(askable),
+      count: 0,
+      fill: false,
+      seenIds: todayAnsweredIds,
+      history,
+      standings,
+    })
+    return draw.ids.length + unaskable
+  }, [quizzable, examQuestions, todayAnsweredIds, history, standings])
 
-  /** A choice as minutes and questions. Today's plan with nothing to size it by is the default length. */
-  const sized = useCallback((c: SessionChoice): { minutes: number; n: number } => {
+  /**
+   * Today's plan: `planBudget` says which misses and concepts it holds (all of
+   * the plan's, with Fix's share), and the quiz on them, covering each concept
+   * once, says how many questions and minutes that is. Null with no plan, or
+   * nothing left in it today.
+   */
+  const planQuestions = useMemo(() => planBudget(supply), [supply])
+  const planAsked = useMemo(
+    () => (planQuestions === null ? null : coveredSize(buildSession(today, PLAN_LENGTH, 1, planQuestions, supply))),
+    [planQuestions, coveredSize, today, supply],
+  )
+  const planMinutes = planAsked === null ? null : sessionMinutes(planAsked, secondsEach)
+
+  /**
+   * A choice as minutes, the budget it draws its concepts with (`n`), and, for
+   * today's plan, the questions its quiz asks. Today's plan with nothing to
+   * size it by is the default length.
+   */
+  const sized = useCallback((c: SessionChoice): { minutes: number; n: number; questions?: number } => {
     if (c === PLAN_LENGTH) {
-      if (planQuestions !== null && planMinutes !== null) return { minutes: planMinutes, n: planQuestions }
+      if (planQuestions !== null && planMinutes !== null && planAsked !== null) {
+        return { minutes: planMinutes, n: planQuestions, questions: planAsked }
+      }
       return { minutes: DEFAULT_SESSION_LENGTH, n: sessionBudget(DEFAULT_SESSION_LENGTH, secondsEach) }
     }
     return { minutes: c, n: sessionBudget(c, secondsEach) }
-  }, [planQuestions, planMinutes, secondsEach])
+  }, [planQuestions, planMinutes, planAsked, secondsEach])
 
   const options = useMemo<SessionOption[]>(() => SESSION_CHOICES
     .filter(c => c !== PLAN_LENGTH || planQuestions !== null)
     .map(c => {
-      const { minutes, n } = sized(c)
-      return { choice: c, minutes, counts: sessionCounts(n, supply) }
+      const { minutes, n, questions } = sized(c)
+      return { choice: c, minutes, counts: sessionCounts(n, supply), ...(questions !== undefined ? { questions } : {}) }
     }), [sized, planQuestions, supply])
 
   // ── Today's session, frozen ───────────────────────────────────────────────
@@ -302,11 +353,12 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     setEmpty(false)
   }, [key])
 
-  const ready = !!key && !!syllabus && !loading && !mistakesLoading
+  const ready = !!key && !!syllabus && !loading && !mistakesLoading && !attemptsLoading
   const build = useCallback((forChoice: SessionChoice) => {
     if (!key) return
-    const { minutes, n } = sized(forChoice)
+    const { minutes, n, questions } = sized(forChoice)
     const next = buildSession(today, forChoice, minutes, n, supply)
+    if (questions !== undefined) next.questions = questions
     if (forChoice === PLAN_LENGTH && planQuestions === null) next.unsized = true
     if (sessionIsEmpty(next)) {
       setStored(null)
@@ -370,7 +422,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     navigate(`${quizScreenPath(examLabel)}&mode=quiz&autostart=1`)
   }, [examLabel, navigate])
 
-  const [intro, setIntro] = useState<{ plan: SessionQuizPlan; go: () => void } | null>(null)
+  const [intro, setIntro] = useState<{ plan: SessionQuizPlan; minutes: number; go: () => void } | null>(null)
   const start = useCallback(() => {
     if (!view || launching || intro) return
     const { fixIds, concepts } = sessionRemaining(view)
@@ -384,9 +436,13 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     const learn = new Set(
       view.steps.filter(s => s.kind === 'learn').flatMap(s => s.items.map(i => i.key.toLowerCase())),
     )
-    // One question for each concept still to do, whether or not a question
-    // is tagged with its name: the quiz is as long as the card says. The quiz
-    // is drawn here, so the intro can show the draw that is then asked.
+    // Today's plan covers each concept once, the misses counting for the
+    // concepts they are on. A length in minutes wants one question for each
+    // concept still to do, whether or not a question is tagged with its name,
+    // so it tops up to that. The quiz is drawn here, so the intro can show the
+    // draw that is then asked.
+    const fill = choice !== PLAN_LENGTH
+    const count = fill ? concepts.length : 0
     const learnAskable = askable.filter(c => learn.has(c.toLowerCase()))
     // The draw's module is fetched on Start: it is not part of Today's first paint.
     void import('@/lib/sessionIntro').then(({ hasIntro, planSessionQuiz }) => {
@@ -395,15 +451,18 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
         fix: fixIds.map(id => ({ id, concept: mistakeById.get(id)?.problemConcepts[0]?.name ?? null })),
         learn: learnAskable,
         review: askable.filter(c => !learn.has(c.toLowerCase())),
-        count: concepts.length,
+        count,
+        fill,
         seenIds: todayAnsweredIds,
+        history,
         standings,
       })
-      const go = () => launch(fixIds, askable, learnAskable, concepts.length, plan)
-      if (hasIntro(plan)) setIntro({ plan, go })
+      const go = () => launch(fixIds, askable, learnAskable, count, plan)
+      const minutes = fill ? view.minutes : sessionMinutes(plan.ids.length, secondsEach)
+      if (hasIntro(plan)) setIntro({ plan, minutes, go })
       else go()
-    }, () => launch(fixIds, askable, learnAskable, concepts.length))
-  }, [view, launching, intro, quizzable, launch, openConcept, examQuestions, mistakeById, todayAnsweredIds, standings])
+    }, () => launch(fixIds, askable, learnAskable, count))
+  }, [view, launching, intro, quizzable, launch, openConcept, examQuestions, mistakeById, todayAnsweredIds, history, standings, choice, secondsEach])
   const finishIntro = useCallback(() => {
     if (!intro) return
     intro.go()
@@ -427,7 +486,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
 
   return {
     choice, setMinutes, view, empty, options: shownOptions, launching, start,
-    intro: intro?.plan ?? null, finishIntro,
+    intro: intro?.plan ?? null, introMinutes: intro?.minutes ?? 0, finishIntro,
     wrapUp, missedToday, fixMissed, openConcept, conceptRefs: allConceptRefs,
   }
 }

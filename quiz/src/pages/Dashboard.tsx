@@ -754,7 +754,7 @@ export default function Dashboard() {
       <Suspense fallback={null}>
         <SessionIntro
           plan={session.intro}
-          minutes={session.view?.minutes ?? 0}
+          minutes={session.introMinutes}
           origin={startOrigin.current}
           onDone={session.finishIntro}
         />

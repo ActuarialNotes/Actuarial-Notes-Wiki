@@ -1,4 +1,4 @@
-// The whole Exam FM learning journey, simulated end to end.
+// An exam's whole learning journey, simulated end to end (Exam FM and Exam 5).
 //
 // Unlike `studyPlanInvariants.test.ts`, whose learner answers each of today's
 // plan concepts directly, this learner goes through what the app actually
@@ -7,13 +7,17 @@
 // sized by `planBudget` at the exam's pace), Start draws the quiz the way the
 // hook does (`planSessionQuiz` over the real FM bank), and every answer reaches
 // mastery the way `stores/quizStore.ts` writes it — one event per concept the
-// question is tagged with (`slugForLink`), all at the quiz's end time. Misses
+// question is tagged with (`slugForLink`), all at the quiz's end time. A written
+// question counts as right only with full credit on every part
+// (`questionCredit` ≥ 1, `effectiveIsCorrect`), so a part graded Partial or None
+// records the whole question as wrong for every concept it is tagged with. Misses
 // come back through `buildRecentMistakes`, and the card is read through
 // `readSession`.
 //
-// It is a measurement, not a gate: run with FM_JOURNEY=1. It writes a JSON
-// report to FM_JOURNEY_OUT (default: the OS temp dir) and prints a summary.
-// docs/study-plan-fm-journey.md is the review written from it.
+// It is a measurement, not a gate: run with EXAM_JOURNEY=fm or EXAM_JOURNEY=5. It
+// writes a JSON report to EXAM_JOURNEY_OUT (default: the OS temp dir) and prints a
+// summary. docs/study-plan-fm-journey.md and docs/study-plan-exam5-journey.md are
+// the reviews written from it.
 
 import { describe, it, vi } from 'vitest'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -27,7 +31,7 @@ import { parseExamMetadata, parseExamSyllabus, type WikiExamSyllabus } from './w
 import { questionExamLabel, EXAM_LABEL_TO_ID } from './examIds'
 import { linkedConcept } from './quizBuilder'
 import { planConceptsToday } from './planCompletion'
-import { paceForExam } from './quizTiming'
+import { paceForExam, pointsForPace } from './quizTiming'
 import { localDayKey } from './streak'
 import { vacationTester } from './studyVacation'
 import { computeExamReadiness } from './readiness'
@@ -39,20 +43,28 @@ import {
   type ConceptStanding, type SessionChoice, type SessionSupply, type StoredSession,
 } from './todaySession'
 
-const RUN = process.env.FM_JOURNEY === '1'
 const ROOT = join(__dirname, '../../..')
-const EXAM_PAGE = 'Exam FM-2 (SOA).md'
+
+interface ExamInputs { page: string; bankDir: string }
+const EXAMS: Record<string, ExamInputs> = {
+  fm: { page: 'Exam FM-2 (SOA).md', bankDir: 'questions/exam-fm' },
+  '5': { page: 'Exam 5 (CAS).md', bankDir: 'questions/exam-5' },
+}
+// FM_JOURNEY=1 was the first spelling, kept so the FM review's command still runs.
+const WHICH = process.env.EXAM_JOURNEY ?? (process.env.FM_JOURNEY === '1' ? 'fm' : '')
+const RUN = WHICH in EXAMS
+const INPUTS: ExamInputs = EXAMS[WHICH] ?? EXAMS.fm!
 
 // ── Inputs: the real syllabus and bank ─────────────────────────────────────────
 
 function loadSyllabus(): WikiExamSyllabus {
-  const md = readFileSync(join(ROOT, EXAM_PAGE), 'utf8')
+  const md = readFileSync(join(ROOT, INPUTS.page), 'utf8')
   const meta = parseExamMetadata(md)
-  return parseExamSyllabus(md, meta?.examId ?? '', meta?.examLabel ?? '', meta?.examTopic ?? '', EXAM_PAGE)
+  return parseExamSyllabus(md, meta?.examId ?? '', meta?.examLabel ?? '', meta?.examTopic ?? '', INPUTS.page)
 }
 
 function loadQuestions(label: string): Question[] {
-  const dir = join(ROOT, 'questions/exam-fm')
+  const dir = join(ROOT, INPUTS.bankDir)
   const raw = readdirSync(dir).filter(f => f.endsWith('.md')).map(f => readFileSync(join(dir, f), 'utf8'))
   // filterQuestions drops off-syllabus questions and any with an open critical finding.
   return filterQuestions(parseAllQuestions(raw), { exam: label }).filter(q => q.exam === label && !q.off_syllabus)
@@ -80,6 +92,8 @@ interface Learner {
   launchesPerDay: number
   /** Days (offset from start) the learner is away. */
   away?: (day: number) => boolean
+  /** Of a written part not answered in full, the share graded Partial rather than None. */
+  partialShare?: number
 }
 
 const PERFECT: Learner = { accuracy: { new: 1, forgotten: 1, level1: 1, level2: 1, level3: 1 }, skipDay: 0, launchesPerDay: 3 }
@@ -98,6 +112,32 @@ interface Scenario {
   strategy?: StudyPlanConfig['targetStrengthLevel']
   vacation?: Pick<StudyPlanConfig, 'restWeekdays' | 'vacationDays'>
   seed: number
+  /**
+   * What credit a question needs to count as right. 'app' is what the quiz store
+   * does (full credit on every part); 'half' is a counterfactual (half credit or
+   * more), measured to show what the rule costs.
+   */
+  creditRule?: 'app' | 'half'
+}
+
+/**
+ * The credit one question earns: a multiple-choice question is right or wrong;
+ * a written question's parts are each Full with the learner's chance, else
+ * Partial or None, weighted by their points as `questionCredit` weights them.
+ */
+function answerCredit(q: Question, p: number, partialShare: number, r: () => number): { credit: number; parts: number } {
+  const parts = q.type === 'multi-part' ? (q.parts ?? []) : []
+  if (parts.length === 0) return { credit: r() < p ? 1 : 0, parts: 1 }
+  const weighted = parts.every(pt => pt.points > 0)
+  let earned = 0
+  let total = 0
+  for (const pt of parts) {
+    const w = weighted ? pt.points : 1
+    total += w
+    if (r() < p) earned += w
+    else if (r() < partialShare) earned += w * 0.5
+  }
+  return { credit: total > 0 ? earned / total : 0, parts: parts.length }
 }
 
 // ── One day, as the app runs it ───────────────────────────────────────────────
@@ -129,6 +169,8 @@ interface DayLog {
   offPlanIntros: string[]
   /** Answers the ladder refused to advance (already advanced today). */
   wastedCorrect: number
+  /** Questions answered with some credit but not full credit: recorded wrong under the app's rule. */
+  partialCredit: number
   l3: number
   l2: number
   l1: number
@@ -157,6 +199,7 @@ interface ScenarioResult {
   maxPlanToday: number
   unfinishedDays: number
   offPlanIntros: number
+  partialCredit: number
   /** Per concept: the day-one plan's intro date, and the days it first reached Level 1 and Level 3. */
   concepts: Record<string, { plannedIntro: string | null; inPlanDays: number; firstL1: string | null; firstL3: string | null }>
 }
@@ -165,7 +208,10 @@ function simulate(sc: Scenario, syllabus: WikiExamSyllabus, bank: Question[], la
   const r = mulberry32(sc.seed)
   const examId = EXAM_LABEL_TO_ID[label]!
   const pace = paceForExam(label)
-  const secondsEach = secondsPerQuestion(pace)
+  // As useTodaySession sizes it: an exam paced by the point prices a question at the bank's average.
+  const secondsEach = pace?.per === 'point' && bank.length
+    ? secondsPerQuestion(pace, bank.reduce((n, q) => n + pointsForPace(q.points, pace), 0) / bank.length)
+    : secondsPerQuestion(pace)
   const records = new Map<string, ConceptMasteryRecord>()
   const responses: MistakeResponseRow[] = []
   const days: DayLog[] = []
@@ -257,7 +303,7 @@ function simulate(sc: Scenario, syllabus: WikiExamSyllabus, bank: Question[], la
       planUnaskable: plan ? planToday.filter(n => !quizzable.has(n.toLowerCase())) : [],
       sessionMinutes: sized.minutes, sessionQuestions: session.fix.length + session.learn.length + session.review.length,
       fix: session.fix.length, fixOf: session.fixOf, launches: 0, answered: 0, correct: 0,
-      finished: false, tried: false, missedTargets: [], offPlanIntros: [], wastedCorrect: 0,
+      finished: false, tried: false, missedTargets: [], offPlanIntros: [], wastedCorrect: 0, partialCredit: 0,
       l3: 0, l2: 0, l1: 0, forgotten: 0, newC: 0, readinessPct: 0, planTick: null,
     }
     const newBefore = new Set(standings.filter(s => s.state === 'new').map(s => s.name.toLowerCase()))
@@ -304,8 +350,8 @@ function simulate(sc: Scenario, syllabus: WikiExamSyllabus, bank: Question[], la
           standings: standings.map(s => ({ name: s.name, state: stateOfConcept(byName.get(s.name.toLowerCase())!, new Date()) })),
         })
         log.launches++
-        // Answer the quiz, a few minutes a question; mastery is written at the end.
-        vi.setSystemTime(new Date(Date.now() + quizPlan.ids.length * 4 * 60_000 + 60_000))
+        // Answer the quiz at the exam's pace; mastery is written at the end.
+        vi.setSystemTime(new Date(Date.now() + quizPlan.ids.length * secondsEach * 1000 + 60_000))
         const at = new Date()
         const qById = new Map(bank.map(q => [q.id, q]))
         const events: { slug: string; ok: boolean; hard: boolean }[] = []
@@ -314,7 +360,9 @@ function simulate(sc: Scenario, syllabus: WikiExamSyllabus, bank: Question[], la
           const onSyl = q.wiki_link.map(linkedConcept).map(k => byName.get(k)).filter(Boolean) as { name: string; target?: string | null }[]
           const weakest = onSyl.length ? Math.min(...onSyl.map(c => RANK[stateOfConcept(c, at)])) : 3
           const weakestState: MasteryState = (['new', 'level1', 'level2', 'level3'] as const)[weakest]!
-          const ok = r() < sc.learner.accuracy[weakestState]
+          const { credit } = answerCredit(q, sc.learner.accuracy[weakestState], sc.learner.partialShare ?? 0.5, r)
+          const ok = sc.creditRule === 'half' ? credit >= 0.5 : credit >= 1
+          if (credit > 0 && credit < 1) log.partialCredit++
           answeredToday.add(id)
           responseOfDay.push({ id, ok })
           responses.unshift({ question_id: id, is_correct: ok, answered_at: at.toISOString() })
@@ -406,6 +454,7 @@ function simulate(sc: Scenario, syllabus: WikiExamSyllabus, bank: Question[], la
     maxPlanToday: Math.max(...days.map(dl => dl.planToday)),
     unfinishedDays: days.filter(dl => dl.studied && !dl.finished).length,
     offPlanIntros: days.reduce((n, dl) => n + dl.offPlanIntros.length, 0),
+    partialCredit: days.reduce((n, dl) => n + dl.partialCredit, 0),
     concepts: timeline,
   }
 }
@@ -432,6 +481,9 @@ function staticReport(syllabus: WikiExamSyllabus, bank: Question[]) {
   const tagsPerQ = bank.map(q => new Set(q.wiki_link.map(linkedConcept)).size)
   const histogram: Record<string, number> = {}
   for (const n of tagsPerQ) histogram[n] = (histogram[n] ?? 0) + 1
+  const partsPerQ: Record<string, number> = {}
+  for (const q of bank) { const n = q.type === 'multi-part' ? Math.max(1, q.parts?.length ?? 0) : 1; partsPerQ[n] = (partsPerQ[n] ?? 0) + 1 }
+  const conceptsNoTag = concepts.filter(c => !linkCount.has(c.name.toLowerCase()) && !(targetOf(c) && linkCount.has(targetOf(c)!)))
   const thin = concepts.filter(c => (linkCount.get(c.name.toLowerCase()) ?? 0) > 0 && (linkCount.get(c.name.toLowerCase()) ?? 0) < 3)
     .map(c => `${c.name} (${linkCount.get(c.name.toLowerCase())})`)
   return {
@@ -444,44 +496,71 @@ function staticReport(syllabus: WikiExamSyllabus, bank: Question[]) {
     offSyllabusTags: offSyllabusTags.map(([k, n]) => `${k} (${n})`),
     tagsPerQuestion: histogram,
     thinConcepts: thin,
+    partsPerQuestion: partsPerQ,
+    unaskable: conceptsNoTag.map(c => `${c.name} [${c.topic}]`),
+    averagePoints: bank.length ? bank.reduce((n, q) => n + q.points, 0) / bank.length : 0,
   }
 }
 
 // ── Run ───────────────────────────────────────────────────────────────────────
 
-describe.runIf(RUN)('Exam FM journey simulation', () => {
+function scenarios(): { start: string; list: Scenario[] } {
+  const oneWeekBefore = (d: string) => addDays(d, -7)
+  if (WHICH === '5') {
+    // CAS Exam 5's next window opens 13 April 2027 (data/examSittings.ts).
+    const START = '2026-12-07'
+    const APRIL = '2027-04-13'
+    const OCT = '2027-10-18'
+    const ready = oneWeekBefore(APRIL)
+    return { start: START, list: [
+      { name: 'A. Perfect learner, Pro, April sitting, ready 1 week before, Today\'s plan length', learner: PERFECT, start: START, examDate: APRIL, readyDate: ready, paid: true, choice: PLAN_LENGTH, seed: 1 },
+      { name: 'B. Realistic learner, Pro, April, Today\'s plan length', learner: REALISTIC, start: START, examDate: APRIL, readyDate: ready, paid: true, choice: PLAN_LENGTH, seed: 2 },
+      { name: 'C. Realistic learner, Pro, April, fixed 45 minutes', learner: REALISTIC, start: START, examDate: APRIL, readyDate: ready, paid: true, choice: 45, seed: 2 },
+      { name: 'D. Realistic learner, Pro, April, weekends off + a week away at New Year', learner: REALISTIC, start: START, examDate: APRIL, readyDate: ready, paid: true, choice: PLAN_LENGTH, seed: 3,
+        vacation: { restWeekdays: [0, 6], vacationDays: Array.from({ length: 7 }, (_, i) => addDays('2026-12-26', i)) } },
+      { name: 'E. Realistic learner, Pro, heaviest topics first', learner: REALISTIC, start: START, examDate: APRIL, readyDate: ready, paid: true, choice: PLAN_LENGTH, strategy: 'strong_key', seed: 2 },
+      { name: 'F. Realistic learner, Pro, October sitting (10 months), ready 1 week before', learner: REALISTIC, start: START, examDate: OCT, readyDate: oneWeekBefore(OCT), paid: true, choice: PLAN_LENGTH, seed: 4 },
+      { name: 'G. Struggling learner, Pro, April', learner: STRUGGLING, start: START, examDate: APRIL, readyDate: ready, paid: true, choice: PLAN_LENGTH, seed: 5 },
+      { name: 'H. Free reader, realistic, 25 minutes, April', learner: REALISTIC, start: START, examDate: APRIL, readyDate: null, paid: false, choice: 25, seed: 2 },
+      { name: 'I. Free reader, perfect, 25 minutes, April', learner: PERFECT, start: START, examDate: APRIL, readyDate: null, paid: false, choice: 25, seed: 1 },
+      { name: 'J. Realistic learner, Pro, April, half credit counts (counterfactual)', learner: REALISTIC, start: START, examDate: APRIL, readyDate: ready, paid: true, choice: PLAN_LENGTH, seed: 2, creditRule: 'half' },
+      { name: 'K. Struggling learner, Pro, April, half credit counts (counterfactual)', learner: STRUGGLING, start: START, examDate: APRIL, readyDate: ready, paid: true, choice: PLAN_LENGTH, seed: 5, creditRule: 'half' },
+    ] }
+  }
+  const START = '2026-12-03'
+  const APRIL = '2027-04-01'
+  const FEB = '2027-02-04'
+  return { start: START, list: [
+    { name: 'A. Perfect learner, Pro, April sitting, ready 1 week before, Today\'s plan length', learner: PERFECT, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, seed: 1 },
+    { name: 'B. Realistic learner, Pro, April, Today\'s plan length', learner: REALISTIC, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, seed: 2 },
+    { name: 'C. Realistic learner, Pro, April, fixed 25 minutes', learner: REALISTIC, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: 25, seed: 2 },
+    { name: 'D. Realistic learner, Pro, April, weekends off + a week away at New Year', learner: REALISTIC, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, seed: 3,
+      vacation: { restWeekdays: [0, 6], vacationDays: Array.from({ length: 7 }, (_, i) => addDays('2026-12-26', i)) } },
+    { name: 'E. Realistic learner, Pro, heaviest topics first', learner: REALISTIC, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, strategy: 'strong_key', seed: 2 },
+    { name: 'F. Realistic learner, Pro, February sitting (9 weeks), ready the day before', learner: REALISTIC, start: START, examDate: FEB, readyDate: addDays(FEB, -1), paid: true, choice: PLAN_LENGTH, seed: 4 },
+    { name: 'G. Struggling learner, Pro, April', learner: STRUGGLING, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, seed: 5 },
+    { name: 'H. Free reader, realistic, 25 minutes, April', learner: REALISTIC, start: START, examDate: APRIL, readyDate: null, paid: false, choice: 25, seed: 2 },
+    { name: 'I. Free reader, perfect, 25 minutes, April', learner: PERFECT, start: START, examDate: APRIL, readyDate: null, paid: false, choice: 25, seed: 1 },
+  ] }
+}
+
+describe.runIf(RUN)(`Exam ${WHICH} journey simulation`, () => {
   it('runs every scenario and writes the report', () => {
     vi.useFakeTimers()
     const syllabus = loadSyllabus()
     const label = questionExamLabel(syllabus)
     const bank = loadQuestions(label)
     const stat = staticReport(syllabus, bank)
-
-    const START = '2026-12-03'
-    const APRIL = '2027-04-01'
-    const FEB = '2027-02-04'
-    const oneWeekBefore = (d: string) => addDays(d, -7)
-    const sc: Scenario[] = [
-      { name: 'A. Perfect learner, Pro, April sitting, ready 1 week before, Today\'s plan length', learner: PERFECT, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, seed: 1 },
-      { name: 'B. Realistic learner, Pro, April, Today\'s plan length', learner: REALISTIC, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, seed: 2 },
-      { name: 'C. Realistic learner, Pro, April, fixed 25 minutes', learner: REALISTIC, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: 25, seed: 2 },
-      { name: 'D. Realistic learner, Pro, April, weekends off + a week away at New Year', learner: REALISTIC, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, seed: 3,
-        vacation: { restWeekdays: [0, 6], vacationDays: Array.from({ length: 7 }, (_, i) => addDays('2026-12-26', i)) } },
-      { name: 'E. Realistic learner, Pro, heaviest topics first', learner: REALISTIC, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, strategy: 'strong_key', seed: 2 },
-      { name: 'F. Realistic learner, Pro, February sitting (9 weeks), ready the day before', learner: REALISTIC, start: START, examDate: FEB, readyDate: addDays(FEB, -1), paid: true, choice: PLAN_LENGTH, seed: 4 },
-      { name: 'G. Struggling learner, Pro, April', learner: STRUGGLING, start: START, examDate: APRIL, readyDate: oneWeekBefore(APRIL), paid: true, choice: PLAN_LENGTH, seed: 5 },
-      { name: 'H. Free reader, realistic, 25 minutes, April', learner: REALISTIC, start: START, examDate: APRIL, readyDate: null, paid: false, choice: 25, seed: 2 },
-      { name: 'I. Free reader, perfect, 25 minutes, April', learner: PERFECT, start: START, examDate: APRIL, readyDate: null, paid: false, choice: 25, seed: 1 },
-    ]
+    const { list: sc } = scenarios()
     const results = sc.map(s => simulate(s, syllabus, bank, label))
-    const out = process.env.FM_JOURNEY_OUT ?? join(tmpdir(), 'fm-journey.json')
+    const out = process.env.EXAM_JOURNEY_OUT ?? process.env.FM_JOURNEY_OUT ?? join(tmpdir(), `exam-${WHICH}-journey.json`)
     writeFileSync(out, JSON.stringify({ static: stat, results }, null, 1))
     console.log(JSON.stringify(stat, null, 1))
     for (const res of results) {
-      const { days, notL3OnReady, notL3OnExam, ...summary } = res
+      const { days, notL3OnReady, notL3OnExam, concepts, ...summary } = res
       console.log(JSON.stringify({ ...summary, notL3OnReady: notL3OnReady.length, notL3OnExam: notL3OnExam.length, sampleNotL3: notL3OnReady.slice(0, 12) }, null, 1))
-      void days
+      void days; void concepts
     }
     console.log('report:', out, todayISO())
-  }, 600_000)
+  }, 1_800_000)
 })

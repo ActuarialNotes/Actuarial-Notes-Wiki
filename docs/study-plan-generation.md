@@ -446,9 +446,10 @@ Two test files hold the generator, and both run in CI with `npm test`:
 A change to the scheduler that breaks a promise above fails one of them; a change to the
 promise itself means changing `planViolations` and this document together.
 
-Beside them, `lib/fmJourney.sim.test.ts` is a measurement rather than a gate (skipped unless
-`FM_JOURNEY=1`): the whole Exam FM journey through Today's session, the real FM bank and the quiz
-store's mastery writes. Its findings are `docs/study-plan-fm-journey.md`.
+Beside them, `lib/examJourney.sim.test.ts` is a measurement rather than a gate (skipped unless
+`EXAM_JOURNEY=fm` or `EXAM_JOURNEY=5`): a whole exam's journey through Today's session, the real
+bank and the quiz store's mastery writes. Its findings are `docs/study-plan-fm-journey.md` and
+`docs/study-plan-exam5-journey.md`.
 
 ## Relationship to Mastery
 

@@ -18,6 +18,7 @@ import {
   searchParamsFromState,
   searchStateFromParams,
   tabCounts,
+  examFilterOptions,
   type SearchFocus,
 } from './oneSearch'
 import type { Question } from './parser'
@@ -60,8 +61,8 @@ const book = (name: string, over: Partial<WikiIndexItem> = {}): WikiIndexItem =>
 })
 
 const SYLLABI = [
-  syllabus('P-1', 'Exam P', { 'Univariate Random Variables': ['Poisson Distribution'] }),
-  syllabus('MAS-I', 'Exam MAS-I', { 'Stochastic Processes': ['Poisson Process', 'Compound Poisson Process'] }),
+  { ...syllabus('P-1', 'Exam P', { 'Univariate Random Variables': ['Poisson Distribution'] }), fileName: 'Exam P-1 (SOA).md' },
+  { ...syllabus('MAS-I', 'Exam MAS-I', { 'Stochastic Processes': ['Poisson Process', 'Compound Poisson Process'] }), fileName: 'Exam MAS-I (CAS).md' },
 ]
 const INDEX: WikiIndexItem[] = [
   concept('Compound Poisson Process'),
@@ -148,11 +149,31 @@ describe('runSearch', () => {
     expect(narrowed.concepts).toHaveLength(3)
   })
 
-  it('finds every question and nothing else for an empty query', () => {
+  it('lists everything for an empty query, the exam in focus first', () => {
     const all = runSearch({ query: ' ', index: INDEX, questions: QUESTIONS, syllabi: SYLLABI, focus: FOCUS })
-    expect(all.concepts).toEqual([])
-    expect(all.resources).toEqual([])
+    expect(all.concepts.map(c => c.item.name)).toEqual([
+      'Poisson Distribution', 'Bayes Theorem', 'Compound Poisson Process', 'Poisson Process',
+    ])
+    expect(all.resources.map(r => r.item.name)).toEqual(['A First Course in Probability', 'Introduction to Probability Models'])
     expect(all.questions.map(r => r.question.id)).toEqual(['p-1', 'p-2', 'p-3', 'masi-1'])
+  })
+
+  it('narrows concepts and resources to the exams chosen, and counts each exam', () => {
+    const onExams = new Set(['Exam MAS-I'])
+    const on = runSearch({ query: '', index: INDEX, questions: QUESTIONS, syllabi: SYLLABI, focus: FOCUS, onExams })
+    expect(on.concepts.map(c => c.item.name)).toEqual(['Compound Poisson Process', 'Poisson Process'])
+    expect(on.resources.map(r => r.item.name)).toEqual(['Introduction to Probability Models'])
+    expect(on.questions).toHaveLength(4)
+    expect(examFilterOptions(on.conceptPool)).toEqual([
+      { value: 'Exam P-1', label: 'Exam P-1', count: 1 },
+      { value: 'Exam MAS-I', label: 'Exam MAS-I', count: 2 },
+    ])
+  })
+
+  it('carries the Exam filter in the address', () => {
+    const state = searchStateFromParams(new URLSearchParams('tab=concepts&on=Exam+5&on=Exam+P-1'))
+    expect([...(state.onExams ?? [])]).toEqual(['Exam 5', 'Exam P-1'])
+    expect(searchParamsFromState(state).toString()).toBe('tab=concepts&on=Exam+5&on=Exam+P-1')
   })
 })
 

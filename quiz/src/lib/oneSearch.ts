@@ -18,6 +18,7 @@ import {
   conceptLabel,
   emptyFacets,
   matchesFacets,
+  type FacetOption,
   type FacetSelection,
   type QuestionFacet,
 } from './questionFilters'
@@ -25,6 +26,8 @@ import type { AttemptCounts } from './questionAttempts'
 import type { AnswerState } from './answerState'
 import type { WikiIndexItem } from './wikiIndex'
 import type { WikiExamSyllabus } from './wikiParser'
+import { compareExamLabels } from './resourceExams'
+import { examDisplayName } from './wikiRoutes'
 
 // ─── Tabs and the address ────────────────────────────────────────────────────
 
@@ -43,9 +46,18 @@ export interface SearchState {
   query: string
   tab: SearchTab
   facets: FacetSelection
+  /**
+   * The Exam filter of the Concepts and Resources tabs: exam labels as a
+   * resource's `exams` spells them ("Exam P-1"), riding the address as `?on=`.
+   * Absent or empty when none is chosen.
+   */
+  onExams?: ReadonlySet<string>
   /** The page the search was opened from (`lib/searchContext.ts`). Absent when it names none. */
   from?: string
 }
+
+/** The address key of the Concepts and Resources tabs' Exam filter. */
+export const EXAM_FILTER_PARAM = 'on'
 
 function isTab(value: string | null): value is SearchTab {
   return SEARCH_TABS.some(t => t.value === value)
@@ -75,6 +87,8 @@ export function searchStateFromParams(params: URLSearchParams): SearchState {
   }
   if (!tab && facets.concept.size > 0) tab = 'questions'
   const state: SearchState = { query: params.get('q') ?? '', tab: tab ?? 'all', facets }
+  const on = params.getAll(EXAM_FILTER_PARAM).filter(Boolean)
+  if (on.length > 0) state.onExams = new Set(on)
   const from = params.get('from')
   if (from) state.from = from
   return state
@@ -88,6 +102,7 @@ export function searchParamsFromState(state: SearchState): URLSearchParams {
   for (const facet of QUESTION_FACETS) {
     for (const value of [...state.facets[facet]].sort()) params.append(facet, value)
   }
+  for (const value of [...(state.onExams ?? [])].sort()) params.append(EXAM_FILTER_PARAM, value)
   if (state.from) params.set('from', state.from)
   return params
 }
@@ -112,11 +127,15 @@ export interface ConceptResult {
   place: { exam: string; topic: string; examFile: string } | null
   /** The exam it belongs to, when that isn't the exam in focus. */
   otherExam: string | null
+  /** Every exam whose syllabus names it, as the Exam filter spells them ("Exam P-1"). */
+  exams: string[]
 }
 
 export interface ResourceResult {
   item: WikiIndexItem
   otherExam: string | null
+  /** The exams it is a reading for ("Exam P-1"). */
+  exams: string[]
 }
 
 export interface QuestionResult {
@@ -154,6 +173,9 @@ export interface SearchResults {
   questions: QuestionResult[]
   tools: ToolResult[]
   pages: AppPage[]
+  /** The concepts and resources found before the Exam filter, which its options count over. */
+  conceptPool: ConceptResult[]
+  resourcePool: ResourceResult[]
 }
 
 export interface SearchInput {
@@ -165,6 +187,8 @@ export interface SearchInput {
   focus: SearchFocus | null
   /** The question filters. They narrow the questions alone. */
   facets?: FacetSelection
+  /** The Exam filter. It narrows the concepts and resources alone. */
+  onExams?: ReadonlySet<string>
   /**
    * `matchQuestions(questions, query)`, when the caller already has it (the
    * filters count their options over the same list), so it is not found twice.
@@ -219,19 +243,56 @@ function placements(syllabi: readonly WikiExamSyllabus[]): Map<string, Placement
   return map
 }
 
+/** A syllabus's name as the Exam filter spells it: "Exam P-1", as a resource's `exams` does. */
+export function syllabusExamLabel(syllabus: WikiExamSyllabus): string {
+  return syllabus.fileName ? examDisplayName(syllabus.fileName) : syllabus.examLabel
+}
+
 function conceptPlace(
   name: string,
   syllabi: readonly WikiExamSyllabus[],
   focus: SearchFocus | null,
-): { place: ConceptResult['place']; inFocus: boolean } {
+): { place: ConceptResult['place']; inFocus: boolean; exams: string[] } {
   const on = placements(syllabi).get(name.toLowerCase()) ?? []
-  if (on.length === 0) return { place: null, inFocus: false }
+  if (on.length === 0) return { place: null, inFocus: false, exams: [] }
+  const exams = [...new Set(on.map(p => syllabusExamLabel(p.syllabus)))].sort(compareExamLabels)
   const mine = focus ? on.find(p => p.syllabus.examId === focus.examId) : undefined
   const at = mine ?? on[0]!
   return {
     place: { exam: at.syllabus.examLabel, topic: at.topic, examFile: at.syllabus.fileName ?? at.syllabus.examLabel },
     inFocus: !!mine,
+    exams,
   }
+}
+
+/** The concepts of one syllabus in its order: objective by objective, each line's concepts as written. */
+function syllabusOrder(syllabus: WikiExamSyllabus | undefined): Map<string, number> {
+  const order = new Map<string, number>()
+  if (!syllabus) return order
+  for (const topic of syllabus.topics) {
+    for (const c of topic.concepts) {
+      for (const key of [c.name.toLowerCase(), c.target.split('/').pop()?.replace(/\.md$/i, '').toLowerCase() ?? '']) {
+        if (key && !order.has(key)) order.set(key, order.size)
+      }
+    }
+  }
+  return order
+}
+
+const byName = (a: WikiIndexItem, b: WikiIndexItem) =>
+  (a.title ?? a.name).localeCompare(b.title ?? b.name, undefined, { sensitivity: 'base' })
+
+/** The Exam filter's options over a pool: every exam its items are on, with how many each would leave. */
+export function examFilterOptions(pool: readonly { exams: readonly string[] }[]): FacetOption[] {
+  const counts = new Map<string, number>()
+  for (const item of pool) for (const exam of item.exams) counts.set(exam, (counts.get(exam) ?? 0) + 1)
+  return [...counts.keys()].sort(compareExamLabels).map(value => ({ value, label: value, count: counts.get(value)! }))
+}
+
+/** Whether an item is on one of the chosen exams. None chosen keeps everything. */
+export function onChosenExams(item: { exams: readonly string[] }, chosen: ReadonlySet<string> | undefined): boolean {
+  if (!chosen || chosen.size === 0) return true
+  return item.exams.some(exam => chosen.has(exam))
 }
 
 // ─── Questions ───────────────────────────────────────────────────────────────
@@ -337,27 +398,34 @@ export function runSearch(input: SearchInput): SearchResults {
     NO_LIMIT,
   ).map(item => ({ item }))
 
-  const concepts: ConceptResult[] = searchBy(
-    index.filter(it => it.category === 'concept'),
-    q,
-    it => [it.title ?? it.name, it.name],
-    NO_LIMIT,
-    { near: true },
-  ).map(item => {
-    const { place, inFocus } = conceptPlace(item.name, syllabi, focus)
-    return { item, place, otherExam: focus && place && !inFocus ? place.exam : null }
+  // With no query, every concept and every resource is listed, as Questions
+  // lists its bank: the exam in focus's concepts in its syllabus's order,
+  // everything else by name.
+  const conceptItems = index.filter(it => it.category === 'concept')
+  const focusOrder = q ? null : syllabusOrder(syllabi.find(s => s.examId === focus?.examId))
+  const conceptMatches = q
+    ? searchBy(conceptItems, q, it => [it.title ?? it.name, it.name], NO_LIMIT, { near: true })
+    : [...conceptItems].sort((a, b) => {
+        const ra = focusOrder!.get(a.name.toLowerCase()) ?? Infinity
+        const rb = focusOrder!.get(b.name.toLowerCase()) ?? Infinity
+        return ra !== rb ? (ra < rb ? -1 : 1) : byName(a, b)
+      })
+  const concepts: ConceptResult[] = conceptMatches.map(item => {
+    const { place, inFocus, exams } = conceptPlace(item.name, syllabi, focus)
+    return { item, place, otherExam: focus && place && !inFocus ? place.exam : null, exams }
   })
 
-  const resources: ResourceResult[] = searchBy(
-    index.filter(it => it.category === 'document'),
-    q,
-    it => [it.title ?? it.name, it.name, it.author],
-    NO_LIMIT,
+  const resourceItems = index.filter(it => it.category === 'document')
+  const resources: ResourceResult[] = (q
+    ? searchBy(resourceItems, q, it => [it.title ?? it.name, it.name, it.author], NO_LIMIT)
+    : [...resourceItems].sort(byName)
   ).map(item => {
     const exams = item.exams ?? []
     const inFocus = !!focus && exams.includes(focus.resourceLabel)
-    return { item, otherExam: focus && !inFocus && exams.length > 0 ? exams[0]! : null }
+    return { item, otherExam: focus && !inFocus && exams.length > 0 ? exams[0]! : null, exams }
   })
+  const conceptPool = focusFirst(concepts, c => !!focus && c.place !== null && c.otherExam === null)
+  const resourcePool = focusFirst(resources, r => !!focus && r.otherExam === null && (r.item.exams?.length ?? 0) > 0)
 
   const matched = (input.matched ?? matchQuestions(questions, q)).filter(question => matchesFacets(question, facets))
   const questionResults: QuestionResult[] = matched.map(question => ({
@@ -372,11 +440,13 @@ export function runSearch(input: SearchInput): SearchResults {
 
   return {
     exams,
-    concepts: focusFirst(concepts, c => !!focus && c.place !== null && c.otherExam === null),
-    resources: focusFirst(resources, r => !!focus && r.otherExam === null && (r.item.exams?.length ?? 0) > 0),
+    concepts: conceptPool.filter(c => onChosenExams(c, input.onExams)),
+    resources: resourcePool.filter(r => onChosenExams(r, input.onExams)),
     questions: focusFirst(questionResults, r => !!focus?.bank && r.otherExam === null),
     tools: focusFirst(tools, t => t.inFocus),
     pages: searchAppPages(q),
+    conceptPool,
+    resourcePool,
   }
 }
 

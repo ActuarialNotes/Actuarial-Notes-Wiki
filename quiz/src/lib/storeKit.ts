@@ -195,3 +195,80 @@ export function pickKitStep(done: KitDone, exam: string, step: KitStepId, pick: 
 export function toggleKitStep(done: KitDone, exam: string, step: KitStepId): KitDone {
   return pickKitStep(done, exam, step, done[exam]?.[step] !== undefined ? null : KIT_OWN)
 }
+
+// ── What the kit costs ───────────────────────────────────────────────────────
+
+/** One thing the kit's total counts: the registration fee, or a product picked. */
+export interface KitCostPart {
+  step: KitStepId
+  /** The product's name, or the step's title for the registration fee. */
+  label: string
+  /** The lowest price it is sold at. */
+  amount: number
+  /** It is sold at more than one price, so the total is a "from". */
+  ranged: boolean
+}
+
+export interface KitCost {
+  parts: KitCostPart[]
+  total: number
+  currency: string
+  /** Some part is sold at more than one price. */
+  from: boolean
+  /** Picks priced in another currency, left out of the total rather than converted. */
+  leftOut: number
+}
+
+/**
+ * What the reader's kit costs: the registration fee (an exam has to be
+ * registered for, so it counts before anything is picked, when the exam has
+ * one fee) and the lowest price of each product picked. A step ticked with no
+ * product named, or a product with no printed price, adds nothing. Prices in
+ * a second currency are counted out, not converted. Null with nothing to count.
+ */
+export function kitCost(kit: ExamKit, picks: KitPicks): KitCost | null {
+  const priced: { part: KitCostPart; currency: string }[] = []
+  for (const step of kit.steps) {
+    const pick = picks[step.id]
+    const fee = step.id === 'register' && step.items.length === 1 && step.items[0]!.type === 'registration' ? step.items[0]! : null
+    const item = fee ?? (pick ? step.items.find(i => i.id === pick) : undefined)
+    const span = item ? priceSpan(item) : null
+    if (!item || !span) continue
+    priced.push({
+      part: { step: step.id, label: fee ? 'Registration' : item.name, amount: span.low, ranged: span.high > span.low },
+      currency: span.currency,
+    })
+  }
+  if (priced.length === 0) return null
+  const currency = priced[0]!.currency
+  const parts = priced.filter(p => p.currency === currency).map(p => p.part)
+  return {
+    parts,
+    total: parts.reduce((sum, p) => sum + p.amount, 0),
+    currency,
+    from: parts.some(p => p.ranged),
+    leftOut: priced.length - parts.length,
+  }
+}
+
+// ── Choosing a step's product ────────────────────────────────────────────────
+
+export type KitSort = 'shelf' | 'price'
+
+/** The study kinds a step's products come in, when there are two or more to filter between. */
+export function stepKinds(step: KitStep): StudyKind[] {
+  const present = new Set(step.items.flatMap(i => (i.type === 'study' ? [i.study.kind] : [])))
+  return present.size >= 2 ? STUDY_KIND_ORDER.filter(k => present.has(k)) : []
+}
+
+/**
+ * A step's products as the chooser lists them: narrowed to one study kind
+ * (null for all), in the shelf's own order or lowest price first, with
+ * anything carrying no price last.
+ */
+export function stepOptions(step: KitStep, kind: StudyKind | null, sort: KitSort): StoreItem[] {
+  const shown = kind ? step.items.filter(i => i.type === 'study' && i.study.kind === kind) : [...step.items]
+  if (sort === 'shelf') return shown
+  const low = (i: StoreItem) => priceSpan(i)?.low ?? Infinity
+  return shown.map((item, i) => ({ item, i })).sort((a, b) => low(a.item) - low(b.item) || a.i - b.i).map(x => x.item)
+}

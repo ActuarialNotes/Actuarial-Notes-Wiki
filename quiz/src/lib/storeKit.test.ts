@@ -6,12 +6,15 @@ import {
   comparableKinds,
   defaultKitExam,
   examKit,
+  kitCost,
   nextStep,
   parseKitDone,
   pickKitStep,
   priceBar,
   priceScale,
   priceSpan,
+  stepKinds,
+  stepOptions,
   toggleKitStep,
 } from './storeKit'
 
@@ -118,5 +121,50 @@ describe('kit storage', () => {
     expect(pickKitStep(picked, 'P', 'calculator', null)).toEqual({})
     // A tick with no product on a step that has one un-sorts it.
     expect(toggleKitStep(picked, 'P', 'calculator')).toEqual({})
+  })
+})
+
+describe('kitCost', () => {
+  const kit = examKit(items, 'CAS-5')
+  const fee = priceSpan(kit.steps.find(s => s.id === 'register')!.items[0]!)!.low
+
+  it('counts the registration fee before anything is picked', () => {
+    const cost = kitCost(kit, {})!
+    expect(cost.parts.map(p => p.step)).toEqual(['register'])
+    expect(cost.total).toBe(fee)
+    expect(cost.from).toBe(false)
+  })
+
+  it('adds the lowest price of each product picked, and says "from" for a range', () => {
+    const learn = kit.steps.find(s => s.id === 'learn')!
+    const ranged = learn.items.find(i => { const s = priceSpan(i); return s && s.high > s.low })!
+    const cost = kitCost(kit, { learn: ranged.id })!
+    expect(cost.total).toBe(fee + priceSpan(ranged)!.low)
+    expect(cost.from).toBe(true)
+  })
+
+  it('adds nothing for a step ticked with no product, or a product with no price', () => {
+    const calc = kit.steps.find(s => s.id === 'calculator')!
+    const unpriced = calc.items.find(i => priceSpan(i) === null)
+    expect(kitCost(kit, { calculator: '' })!.total).toBe(fee)
+    if (unpriced) expect(kitCost(kit, { calculator: unpriced.id })!.total).toBe(fee)
+  })
+})
+
+describe('stepOptions', () => {
+  const learn = examKit(items, 'CAS-5').steps.find(s => s.id === 'learn')!
+
+  it('offers a kind filter only where a step has two kinds or more', () => {
+    expect(stepKinds(learn).length).toBeGreaterThanOrEqual(2)
+    const calc = examKit(items, 'CAS-5').steps.find(s => s.id === 'calculator')!
+    expect(stepKinds(calc)).toEqual([])
+  })
+
+  it('narrows to one kind and sorts lowest price first, unpriced last', () => {
+    const kind = stepKinds(learn)[0]!
+    expect(stepOptions(learn, kind, 'shelf').every(i => i.type === 'study' && i.study.kind === kind)).toBe(true)
+    const lows = stepOptions(learn, null, 'price').map(i => priceSpan(i)?.low ?? Infinity)
+    expect(lows).toEqual([...lows].sort((a, b) => a - b))
+    expect(stepOptions(learn, null, 'shelf').map(i => i.id)).toEqual(learn.items.map(i => i.id))
   })
 })

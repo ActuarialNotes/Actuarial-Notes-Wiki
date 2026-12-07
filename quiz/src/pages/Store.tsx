@@ -15,6 +15,8 @@ import { CompareSheet } from '@/components/store/CompareSheet'
 import { ExamKit } from '@/components/store/ExamKit'
 import { useStoreKit } from '@/hooks/useStoreKit'
 import { examKit } from '@/lib/storeKit'
+import { QUIZ_EXAMS } from '@/lib/quizBuilder'
+import { quizScreenPath } from '@/lib/practiceHome'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { STORE_REVIEWS } from '@/data/storeReviews'
 import { CALCULATORS, STUDY_PRODUCTS } from '@/data/storeCatalog'
@@ -146,6 +148,16 @@ export default function Store() {
   // is browsing instead, and shows the shelves.
   const kitMode = !!exam && !aisle && !refined
   const kit = useMemo(() => (kitMode && exam ? examKit(items, exam, variant) : null), [kitMode, items, exam, variant])
+  // What the app already gives for the kit's steps: the exam's question bank in
+  // Practice, and the flashcards its quizzes collect.
+  const included = useMemo(() => {
+    const bank = exam ? QUIZ_EXAMS.find(e => e.progressKey === exam) : undefined
+    if (!bank) return {}
+    return {
+      practise: { label: `${bank.label} questions in Practice`, to: quizScreenPath(bank.value) },
+      review: { label: 'Your flashcard deck in Practice', to: '/flashcards' },
+    }
+  }, [exam])
 
   // A filter is the same page showing something else: it replaces the history
   // entry rather than stacking one per tap (as the Resources shelf does).
@@ -260,10 +272,10 @@ export default function Store() {
           )}
         </header>
 
-        {/* The aisles ride above the kit as well as the shelf: with an exam
-            chosen, the first pill is that exam's kit. */}
+        {/* The aisles ride above the shelf. The kit lists them as rows of its own,
+            so its one filled button is the next thing to decide. */}
         <div ref={shelfTop} className="scroll-mt-16" />
-        <AisleNav value={aisle} counts={counts} kit={!!exam && !refined} onChange={a => choose({ aisle: a })} />
+        {!kit && <AisleNav value={aisle} counts={counts} kit={!!exam && !refined} onChange={a => choose({ aisle: a })} />}
 
         {kit && exam ? (
           <ExamKit
@@ -274,9 +286,11 @@ export default function Store() {
             onPick={(step, value) => kitTicks.pick(exam, step, value)}
             today={today}
             isPro={isPro}
+            included={included}
+            aisleCounts={counts}
+            onAisle={seeAll}
             onOpen={setOpen}
             onCompare={(kinds, title) => setComparing({ exam, kinds, title })}
-            onTextbooks={() => seeAll('textbooks')}
           />
         ) : (
           <>

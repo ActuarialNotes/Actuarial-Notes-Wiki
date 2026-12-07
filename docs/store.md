@@ -56,34 +56,50 @@ where the subscription is taken through Stripe. It reads *Active* for a reader w
 
 ## The kit
 
-With an exam chosen and nothing else — no aisle, no search, no refinement — the Shop is that
-exam's **kit** (`components/store/ExamKit.tsx`, `lib/storeKit.ts`): its shelf read as the
-steps a candidate goes through — **Register**, **Calculator**, **Learn the syllabus**
-(manuals, video courses, seminars, courses, bundles), **Practice questions** and **Review on
-the go** (flashcards) — each holding every product the Shop carries for it, in the shelf's
-order. A step with nothing in it is left out. With no exam in the address the Shop opens on
-the first exam the reader is studying that it stocks (`defaultKitExam`); choosing **All** writes
-`?exam=all`, so the reader's choice holds.
+With an exam chosen and nothing else (no aisle, no search, no refinement) the Shop is that
+exam's **kit** (`components/store/ExamKit.tsx`, `components/store/KitChooser.tsx`,
+`lib/storeKit.ts`): its shelf read as what a candidate needs for the exam. Redesigned
+2026-12-07 after a review of the step-by-step kit, which had three filled buttons on one
+screen, a Register button beside "Dates not published yet", a "0 of 4 done" bar that graded
+shopping, and an accordion that showed one step at a time. With no exam in the address the
+Shop opens on the exam in focus; choosing **All** writes `?exam=all`.
 
-- A **segmented bar**, one piece per step, fills in the exam's colour as steps are sorted.
-- The steps are **one list in a fixed order** — sorting a step never moves it. Each leads with
-  its **tick**, always there and always tappable, so a step is un-sorted the way it was sorted.
-  The first step not sorted is open and marked *Next*; any other opens on a tap.
-- An open step lists its products, each with its seller, its price range and a bar on the
-  step's one price scale (drawn in the page's ink — the exam's colour marks what is chosen,
-  not a price). Each product has a **radio: "this is the one I have"** — the kit remembers
-  *which* calculator or manual the reader has, and the folded step says so ("You have the
-  BA II Plus"). A study step ends in **Something not listed here**; registration has its fee,
-  **Register** and **I’ve registered**. Where there is a choice, **Compare N side by side**.
-- Sorting a step folds it, opens the next, and shows an **Undo** bar for five seconds.
-- **Optional** holds the syllabus textbooks and Pro. The aisles are the pill row above the kit,
-  whose first pill — **Your kit** with an exam chosen, **Everything** without — is the kit.
+From the top:
 
-The picks are the reader's own checklist, kept in this browser only
-(`hooks/useStoreKit.ts`, `actuarial_store_kit_v1`: per exam, per step, the product's id or `''`
-for a tick with no product; the first version's list of ticked steps still reads) — nothing
-else reads them. The kit decides nothing about what to buy: every product still opens its
-sheet, and the sheet's one button goes to the seller.
+- **The sitting**: its date and how far off it is.
+- **Your kit costs**: the registration fee, which counts before anything is chosen, plus the
+  lowest price of each product the reader has chosen, as one total ("from" when any of them
+  is sold at more than one price) with a bar of each part's share (`kitCost`). A step ticked
+  with no product named, or a product with no printed price, adds nothing; a choice priced in
+  another currency is left out of the total and the card says so, never converted.
+- **Registration**, a status rather than a button: open (closes when, how many days),
+  opens (when), closed, or not published yet, from `registrationStatus`; the fee; **Dates
+  and fee**, which opens the registration's sheet (its timeline, and the button out to the
+  body); and **I’ve registered**. An exam whose registration is several course packages (the
+  DISCs) gets a row in the list below instead.
+- **What you’ll use**: one row per step (Calculator, Study guide or course, Practice
+  questions, Review with flashcards), never reordered. A row says what the reader chose,
+  **Included** where the app already gives it (the exam's question bank in Practice and the
+  flashcard deck, for an exam in `QUIZ_EXAMS`), or **Choose** with the step's count and price
+  range. A step with no products and nothing included is left out.
+- **Browse**: the aisles as rows, with their counts, then Pro. The aisle pills are drawn only
+  off the kit; their first pill, **Your kit**, comes back to it.
+- **One filled button** at the foot, for the next decision the reader can act on: register
+  while registration is open, then the first step with neither a choice nor anything included.
+
+A row opens the **chooser**, a popup of the step's products: a kind filter where the step has
+two kinds or more (`stepKinds`), **By kind** (the shelf's order) or **Lowest price first**
+(`stepOptions`), each product with its kind, seller, price range and a bar on the step's one
+price scale, and a chevron to its sheet. The study steps end in **Something not listed here**;
+practice and flashcards begin with what the app includes. Picking is confirmed (**Use this
+one**), so a stray tap changes nothing, and **Clear choice** undoes it. **Compare N** opens the
+comparison for the step's kinds.
+
+The choices are the reader's own, kept in this browser only (`hooks/useStoreKit.ts`,
+`actuarial_store_kit_v1`: per exam, per step, the product's id or `''` for a choice that names
+no product; the first version's list of ticked steps still reads). The step id `practise` keeps
+its old spelling for those saved choices. The kit decides nothing about what to buy: every
+product still opens its sheet, and the sheet's one button goes to the seller.
 
 ## The shelf
 
@@ -244,6 +260,8 @@ online free wears a **Free online** sticker.
 | `quiz/src/components/store/ProductSheet.tsx` | The product sheet, per aisle — with its reviews and disclaimer |
 | `quiz/src/components/store/CompareSheet.tsx` | The comparison table of one exam's study materials |
 | `quiz/src/components/store/useStoreDialog.ts` | What both dialogs do while open: focus, Tab, Escape, scroll lock |
+| `quiz/src/components/store/ExamKit.tsx` | The kit: the cost, registration's status, what the reader will use, the aisles as rows |
+| `quiz/src/components/store/KitChooser.tsx` | The kit's chooser: one step's products, filtered, sorted and picked |
 | `quiz/src/components/store/ProductArt.tsx` | The pictures: bound covers, product photos, the Store's book, the drawn calculator |
 | `quiz/src/components/store/SellerLogo.tsx` | A seller's logo tile, monogram fallback |
 | `quiz/src/lib/store.ts` | Types, aisles, prices, registration status, the shelf and its filters (pure, tested) |

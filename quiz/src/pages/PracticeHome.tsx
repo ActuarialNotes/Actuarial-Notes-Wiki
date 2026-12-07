@@ -15,7 +15,7 @@ import { Copy, ListChecks } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquares } from '@/components/LevelSquare'
-import { PlaceTopRow } from '@/components/nav/Places'
+import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { useAllQuestions } from '@/hooks/useAllQuestions'
@@ -110,7 +110,7 @@ function Home() {
   return (
     <div className={cn(GROUND, 'min-h-full')} data-testid="practice">
       <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-24 pt-3 lg:pt-8">
-        <PlaceTopRow examKey={activeKey} label={active?.examLabel} testId="practice-exam" desk />
+        <PlaceTopRow examKey={activeKey} label={active?.examLabel} testId="practice-exam" desk className={TOP_ROW_EDGES} />
         <h1 className="mt-5 text-[28px] font-bold tracking-tight">Practice</h1>
 
         {!loading && exams.length === 0 ? (

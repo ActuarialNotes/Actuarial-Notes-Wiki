@@ -1,5 +1,6 @@
 import { expect, test } from './test'
 import { account } from './fixtures/account'
+import { PLACEHOLDER } from './fixtures/signedIn'
 
 // You (docs/redesign-spec.md §7b): the profile, the league and Settings, for
 // an account and for a visitor, and the two ways in: the profile button on a
@@ -198,6 +199,51 @@ test.describe('You, on a phone', () => {
     await expect(page.getByTestId('you').getByText('Pro', { exact: true })).toHaveCount(0)
     await page.getByTestId('you-help').click()
     await expect(page.getByRole('dialog', { name: 'Help' }).getByRole('button', { name: 'Restore purchase' })).toBeVisible()
+  })
+
+  test('the Pro sheet says whether Pro renews, ends, or is waiting on a payment', async ({ page }) => {
+    await account(page)
+    let row: Record<string, unknown> = {}
+    await page.route(`${PLACEHOLDER}/rest/v1/user_subscriptions*`, route => {
+      const single = (route.request().headers()['accept'] ?? '').includes('vnd.pgrst.object')
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(single ? row : [row]) })
+    })
+    const paid = { tier: 'premium', status: 'active', current_period_end: '2099-03-03T00:00:00Z', stripe_subscription_id: 'sub_e2e', cancel_at_period_end: false }
+    const sheet = page.getByRole('dialog', { name: 'Pro' })
+
+    // Cancelled on the billing page: paid to the end, and says so.
+    row = { ...paid, cancel_at_period_end: true }
+    await page.goto('/settings')
+    await expect(page.getByTestId('settings-pro')).toContainText('Manage', { timeout: 30_000 })
+    await page.getByTestId('settings-pro').click()
+    await expect(sheet).toContainText('Pro ends')
+    await expect(sheet).toContainText('You won’t be charged again.')
+    await expect(sheet).not.toContainText('Renews')
+    await expect(sheet.getByRole('button', { name: 'Manage subscription' })).toBeVisible()
+
+    // A renewal being retried: still Pro, asked to update the card.
+    row = { ...paid, status: 'past_due' }
+    await page.goto('/settings')
+    await expect(page.getByTestId('settings-pro')).toContainText('Payment failed', { timeout: 30_000 })
+    await expect(page.getByTestId('settings-daily-email')).not.toContainText('Pro')
+    await page.getByTestId('settings-pro').click()
+    await expect(sheet).toContainText('Update your card on the billing page to keep Pro.')
+    await expect(sheet.getByRole('button', { name: 'Manage subscription' })).toBeVisible()
+
+    // Pro from a code: nothing to bill, so no billing page.
+    row = { ...paid, stripe_subscription_id: null }
+    await page.goto('/settings')
+    await expect(page.getByTestId('settings-pro')).toContainText('From a code', { timeout: 30_000 })
+    await page.getByTestId('settings-pro').click()
+    await expect(sheet).toContainText('It came from a code, so it doesn’t renew and you won’t be charged.')
+    await expect(sheet.getByRole('button', { name: 'Manage subscription' })).toHaveCount(0)
+
+    // Retries over, subscription left open: Upgrade offers the bill, not a second checkout.
+    row = { ...paid, status: 'inactive' }
+    await page.goto('/upgrade')
+    await expect(page.getByTestId('upgrade-payment-failed')).toContainText('Pro is off', { timeout: 30_000 })
+    await expect(page.getByTestId('upgrade-get-pro')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Have a code?' })).toHaveCount(0)
   })
 
   test('a visitor’s You works from the browser, with Sign in for what an account holds', async ({ page }) => {

@@ -1,34 +1,17 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno'
+import { LIVE_STATUSES, customerIdOf, subscriptionRow, writeSubscriptionRow } from '../_shared/subscription.ts'
 
 // Comments
 // Stripe webhooks come from Stripe's servers, not the browser — no CORS, no
 // user auth header. We verify authenticity via the signature header.
-
-function tierFromStatus(status: Stripe.Subscription.Status): { tier: 'free' | 'premium'; status: 'active' | 'canceled' | 'past_due' | 'inactive' } {
-  switch (status) {
-    case 'active':
-    case 'trialing':
-      return { tier: 'premium', status: 'active' }
-    case 'past_due':
-    case 'unpaid':
-      return { tier: 'premium', status: 'past_due' }
-    case 'canceled':
-    case 'incomplete_expired':
-      return { tier: 'free', status: 'canceled' }
-    default:
-      return { tier: 'free', status: 'inactive' }
-  }
-}
 
 async function syncSubscription(
   admin: ReturnType<typeof createClient>,
   stripe: Stripe,
   subscription: Stripe.Subscription,
 ) {
-  const customerId = typeof subscription.customer === 'string'
-    ? subscription.customer
-    : subscription.customer.id
+  const customerId = customerIdOf(subscription)
 
   // Prefer subscription metadata, then customer metadata, then DB lookup.
   let userId = subscription.metadata?.supabase_user_id ?? null
@@ -51,22 +34,32 @@ async function syncSubscription(
     return
   }
 
-  const { tier, status } = tierFromStatus(subscription.status)
+  // The row holds one subscription. An event about an older one that has ended
+  // (a customer can have had two) must not overwrite a newer one's Pro.
+  if (!LIVE_STATUSES.has(subscription.status)) {
+    const { data: current } = await admin
+      .from('user_subscriptions')
+      .select('stripe_subscription_id')
+      .eq('user_id', userId)
+      .maybeSingle()
+    const stored = (current?.stripe_subscription_id as string | null | undefined) ?? null
+    if (stored && stored !== subscription.id) {
+      console.warn('webhook: ignoring ended subscription', subscription.id, '; the row holds', stored)
+      return
+    }
+  }
 
-  await admin
-    .from('user_subscriptions')
-    .upsert(
-      {
-        user_id: userId,
-        tier,
-        status,
-        stripe_customer_id: customerId,
-        stripe_subscription_id: subscription.id,
-        current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'user_id' },
-    )
+  const error = await writeSubscriptionRow(admin, subscriptionRow(userId, subscription))
+  if (!error) return
+  // The account is gone (deleting one cancels its subscription, and Stripe's
+  // event can land after the user): nothing to write, and nothing to retry.
+  if (error.code === '23503') {
+    console.warn('webhook: user', userId, 'no longer exists; subscription', subscription.id, 'not stored')
+    return
+  }
+  // Anything else fails the event, so Stripe sends it again rather than the
+  // account silently keeping (or never getting) Pro.
+  throw new Error(`user_subscriptions upsert failed: ${error.message}`)
 }
 
 Deno.serve(async (req: Request) => {

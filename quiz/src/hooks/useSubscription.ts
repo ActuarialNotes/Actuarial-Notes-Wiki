@@ -1,47 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
+import { NO_SUBSCRIPTION, readSubscription, type SubscriptionFields, type SubscriptionRow } from '@/lib/subscription'
 
-/**
- * The paid tier is called **Pro** everywhere a reader can see it. The stored
- * value is still `'premium'`: it is the `user_subscriptions.tier` CHECK
- * constraint, what the Stripe webhook and `redeem-beta-code` write, and what
- * every existing subscriber's row already holds — renaming it would be a data
- * migration, not a rename. Keep the literal, read it as "Pro".
- */
-export type SubscriptionTier = 'free' | 'premium'
-export type SubscriptionStatus = 'active' | 'canceled' | 'past_due' | 'inactive'
+export type { SubscriptionStatus, SubscriptionTier } from '@/lib/subscription'
 
-export interface SubscriptionState {
-  tier: SubscriptionTier
-  status: SubscriptionStatus
-  isPro: boolean
+/** The account's plan: its row read (`lib/subscription.ts`), and beta status. */
+export interface SubscriptionState extends SubscriptionFields {
   isBetaTester: boolean
-  /**
-   * The account pays through Stripe (its row carries a subscription id), so it
-   * has a billing page to manage and cancel on, whatever else it holds.
-   */
-  hasBilling: boolean
-  currentPeriodEnd: string | null
   loading: boolean
 }
 
-const DEFAULT: SubscriptionState = {
-  tier: 'free',
-  status: 'inactive',
-  isPro: false,
-  isBetaTester: false,
-  hasBilling: false,
-  currentPeriodEnd: null,
-  loading: false,
-}
-
-function isActivePro(tier: string, status: string, periodEnd: string | null): boolean {
-  if (tier !== 'premium') return false
-  if (status !== 'active') return false
-  if (!periodEnd) return true
-  return new Date(periodEnd).getTime() > Date.now()
-}
+const DEFAULT: SubscriptionState = { ...NO_SUBSCRIPTION, isBetaTester: false, loading: false }
 
 export function useSubscription(): SubscriptionState & { refresh: () => void } {
   const { user } = useAuth()
@@ -67,7 +37,10 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
     Promise.all([
       supabase
         .from('user_subscriptions')
-        .select('tier, status, current_period_end, stripe_subscription_id')
+        // Every column, not a list: `cancel_at_period_end` is added by a
+        // migration applied by hand, and naming a column the database doesn't
+        // have yet fails the whole read (and with it, the reader's Pro).
+        .select('*')
         .eq('user_id', userId)
         .maybeSingle(),
       supabase
@@ -84,24 +57,8 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
         console.warn('useSubscription: failed to load beta status:', betaResult.error.message)
       }
       const isBetaTester = !!betaResult.data
-      const row = subResult.data ?? null
-      if (!row) {
-        setState({ ...DEFAULT, isBetaTester, loading: false })
-        return
-      }
-      const tier = (row.tier === 'premium' ? 'premium' : 'free') as SubscriptionTier
-      const status = (['active', 'canceled', 'past_due', 'inactive'].includes(row.status)
-        ? row.status
-        : 'inactive') as SubscriptionStatus
-      setState({
-        tier,
-        status,
-        isPro: isActivePro(tier, status, row.current_period_end),
-        isBetaTester,
-        hasBilling: !!row.stripe_subscription_id,
-        currentPeriodEnd: row.current_period_end,
-        loading: false,
-      })
+      const row = (subResult.data ?? null) as SubscriptionRow | null
+      setState({ ...readSubscription(row), isBetaTester, loading: false })
     })
 
     return () => { cancelled = true }
@@ -117,24 +74,8 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
         'postgres_changes',
         { event: '*', schema: 'public', table: 'user_subscriptions', filter: `user_id=eq.${userId}` },
         (payload: { new: Record<string, unknown> | null }) => {
-          const row = payload.new as { tier: string; status: string; current_period_end: string | null; stripe_subscription_id?: string | null } | null
-          setState(prev => {
-            const isBetaTester = prev.isBetaTester
-            if (!row) return { ...DEFAULT, isBetaTester, loading: false }
-            const tier = (row.tier === 'premium' ? 'premium' : 'free') as SubscriptionTier
-            const status = (['active', 'canceled', 'past_due', 'inactive'].includes(row.status as string)
-              ? row.status
-              : 'inactive') as SubscriptionStatus
-            return {
-              tier,
-              status,
-              isPro: isActivePro(tier, status, row.current_period_end),
-              isBetaTester,
-              hasBilling: !!row.stripe_subscription_id,
-              currentPeriodEnd: row.current_period_end,
-              loading: false,
-            }
-          })
+          const row = payload.new as SubscriptionRow | null
+          setState(prev => ({ ...readSubscription(row), isBetaTester: prev.isBetaTester, loading: false }))
         },
       )
       .subscribe()

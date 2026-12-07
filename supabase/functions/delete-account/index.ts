@@ -1,13 +1,10 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno'
+import { LIVE_STATUSES } from '../_shared/subscription.ts'
 
 // What the reader sees when their subscription couldn't be stopped; the cause
 // goes to the log. The account is kept, so nothing is lost and they can retry.
 const BILLING_NOT_CANCELLED = 'Your Pro subscription couldn’t be cancelled, so your account wasn’t deleted. Try again in a minute, or contact us from Help.'
-
-// Every Stripe status that can still charge the card. `canceled` and
-// `incomplete_expired` are over and are left alone.
-const LIVE_STATUSES = new Set(['active', 'trialing', 'past_due', 'unpaid', 'incomplete', 'paused'])
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': 'https://quiz.actuarialnotes.com',

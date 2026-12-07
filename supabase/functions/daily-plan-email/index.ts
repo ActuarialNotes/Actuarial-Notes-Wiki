@@ -486,9 +486,10 @@ function renderText(sections: ExamSection[], friendlyDate: string): string {
 // (useSubscription.ts); the stored tier value is still `premium` — see the note
 // on SubscriptionTier there. An opt-in kept from a lapsed subscription stays in
 // user_email_prefs and simply isn't sent until the account is Pro again.
+// A renewal being retried (`past_due`) keeps Pro, as in the app.
 function isActivePro(tier: string, status: string, periodEnd: string | null): boolean {
   if (tier !== 'premium') return false
-  if (status !== 'active') return false
+  if (status !== 'active' && status !== 'past_due') return false
   if (!periodEnd) return true
   return new Date(periodEnd).getTime() > Date.now()
 }

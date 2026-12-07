@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno'
+import { LIVE_STATUSES } from '../_shared/subscription.ts'
 
 const APP_ORIGIN = 'https://quiz.actuarialnotes.com'
 // What the reader sees when checkout can't start; the cause goes to the log.
@@ -67,6 +68,15 @@ Deno.serve(async (req: Request) => {
           { user_id: user.id, stripe_customer_id: customerId, updated_at: new Date().toISOString() },
           { onConflict: 'user_id' },
         )
+    }
+
+    // One subscription per account. A reader whose card failed reads as not
+    // Pro in some states, and a second checkout would bill them twice: send
+    // them to the billing page instead. `incomplete` is left out because a
+    // checkout that never finished paying expires on its own.
+    const live = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 10 })
+    if (live.data.some(s => s.status !== 'incomplete' && LIVE_STATUSES.has(s.status))) {
+      return json({ error: 'This account already has a Pro subscription. Manage it from Settings.', code: 'already_subscribed' }, 409)
     }
 
     const session = await stripe.checkout.sessions.create({

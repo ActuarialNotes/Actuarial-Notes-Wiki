@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno'
+import { LIVE_STATUSES, subscriptionRow, writeSubscriptionRow } from '../_shared/subscription.ts'
 
 // Post-payment sync fallback: called by the frontend after Stripe redirects back
 // to the app. Bridges the gap when webhooks are slow or not yet configured.
@@ -20,25 +21,6 @@ function json(body: unknown, status = 200) {
     status,
     headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
   })
-}
-
-function tierFromStatus(status: Stripe.Subscription.Status): {
-  tier: 'free' | 'premium'
-  status: 'active' | 'canceled' | 'past_due' | 'inactive'
-} {
-  switch (status) {
-    case 'active':
-    case 'trialing':
-      return { tier: 'premium', status: 'active' }
-    case 'past_due':
-    case 'unpaid':
-      return { tier: 'premium', status: 'past_due' }
-    case 'canceled':
-    case 'incomplete_expired':
-      return { tier: 'free', status: 'canceled' }
-    default:
-      return { tier: 'free', status: 'inactive' }
-  }
 }
 
 Deno.serve(async (req: Request) => {
@@ -115,38 +97,25 @@ Deno.serve(async (req: Request) => {
         : session.subscription.id
       subscription = await stripe.subscriptions.retrieve(subId)
     } else if (subRow?.stripe_customer_id) {
-      // No session ID provided — find the most recent active subscription for this customer
+      // No session ID provided — the customer's newest subscription that is
+      // still live (active, or a renewal being retried), so a reader whose card
+      // failed gets their row back too.
       const subscriptions = await stripe.subscriptions.list({
         customer: subRow.stripe_customer_id,
-        limit: 1,
-        status: 'active',
+        limit: 10,
+        status: 'all',
       })
-      subscription = subscriptions.data[0] ?? null
+      subscription = subscriptions.data.find(s => LIVE_STATUSES.has(s.status)) ?? null
     }
 
     if (!subscription) {
       return json({ synced: false, reason: 'no subscription found' })
     }
 
-    const { tier, status } = tierFromStatus(subscription.status)
-    const customerId = typeof subscription.customer === 'string'
-      ? subscription.customer
-      : subscription.customer.id
-
-    await admin
-      .from('user_subscriptions')
-      .upsert(
-        {
-          user_id: user.id,
-          tier,
-          status,
-          stripe_customer_id: customerId,
-          stripe_subscription_id: subscription.id,
-          current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: 'user_id' },
-      )
+    const row = subscriptionRow(user.id, subscription)
+    const writeErr = await writeSubscriptionRow(admin, row)
+    if (writeErr) throw new Error(`user_subscriptions upsert failed: ${writeErr.message}`)
+    const { tier, status } = row
 
     return json({ synced: true, tier, status })
   } catch (err) {

@@ -62,7 +62,7 @@ export async function signIn(page: Page, opts: SignedInOptions = {}) {
       return json((opts.examProgress ?? []).map(r => ({ user_id: USER_ID, ...r })))
     }
     if (opts.pro && url.pathname === '/rest/v1/user_subscriptions' && route.request().method() === 'GET') {
-      const row = { tier: 'premium', status: 'active', current_period_end: null }
+      const row = { tier: 'premium', status: 'active', current_period_end: null, stripe_subscription_id: 'sub_e2e', cancel_at_period_end: false }
       const single = (route.request().headers()['accept'] ?? '').includes('vnd.pgrst.object')
       return json(single ? row : [row])
     }

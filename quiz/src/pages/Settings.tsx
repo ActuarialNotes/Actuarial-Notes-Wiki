@@ -25,10 +25,10 @@ import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
 import { isAnalyticsOptedOut, setAnalyticsOptOut } from '@/lib/analytics'
 import { DAILY_PLAN_EMAIL_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
-import { supabase } from '@/lib/supabase'
+import { openBillingPage } from '@/lib/billing'
 import { DEFAULT_SESSION_LENGTH, PLAN_LENGTH, SESSION_CHOICES, withLength, type SessionChoice } from '@/lib/todaySession'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
-import { YOU_PATH, dailyEmailValue, examDateValue, proRowValue, readerName, signInProvider, soundValue } from '@/lib/you'
+import { YOU_PATH, dailyEmailValue, examDateValue, proRowValue, proSheetText, readerName, signInProvider, soundValue } from '@/lib/you'
 import { todayISO } from '@/lib/studyPlan'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
@@ -64,7 +64,7 @@ export default function Settings() {
   const { theme, toggleTheme } = useTheme()
   const sound = useSoundEffects()
   const xp = useXp()
-  const { isPro, isBetaTester, hasBilling, status: subStatus, currentPeriodEnd, loading: subLoading } = useSubscription()
+  const { isPro, isBetaTester, hasBilling, paymentDue, endsAtPeriodEnd, currentPeriodEnd, loading: subLoading } = useSubscription()
   const emailPrefs = useEmailPrefs()
   const { changePassword, updateProfile, resetHistory, deleteAccount, accountState } = useSettings()
   const { examRows, targetDates, selectedTrack, setSelectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
@@ -93,7 +93,7 @@ export default function Settings() {
   const name = readerName(user)
   const provider = signInProvider(user)
   const track = TRACKS.find(t => t.key === selectedTrack) ?? TRACKS[0]
-  const proValue = proRowValue({ isPro, isBetaTester, hasBilling })
+  const proValue = proRowValue({ isPro, isBetaTester, hasBilling, paymentDue })
   const openExam = exams.find(s => wikiExamIdToProgressKey(s.examId) === examKey) ?? null
 
   const setExamStatus = (key: string, status: 'completed' | 'not_started') =>
@@ -107,20 +107,6 @@ export default function Settings() {
     const next = withLength(length, minutes, todayISO(), true)
     setLength(next)
     saveSessionLength(user?.id ?? null, next, true)
-  }
-
-  const openBilling = async () => {
-    try {
-      const { data, error } = await supabase.functions.invoke('stripe-create-portal', {
-        body: { return_url: window.location.href },
-      })
-      if (error || !data?.url) throw new Error('portal')
-      window.location.href = data.url
-      return true
-    } catch (err) {
-      console.error('settings: billing portal failed:', err)
-      return false
-    }
   }
 
   return (
@@ -198,7 +184,7 @@ export default function Settings() {
               <Row label="Pro" />
             ) : proValue === 'Get Pro' ? (
               <Row label="Pro" value={proValue} to="/upgrade" testId="settings-pro" />
-            ) : proValue === 'Manage' ? (
+            ) : proValue !== 'Beta tester' ? (
               <Row label="Pro" value={proValue} onClick={() => setSheet('pro')} testId="settings-pro" />
             ) : (
               <Row label="Pro" value={proValue} testId="settings-pro" />
@@ -286,10 +272,16 @@ export default function Settings() {
       )}
       {sheet === 'pro' && (
         <ProSheet
-          renews={currentPeriodEnd
-            ? new Date(currentPeriodEnd).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
-            : null}
-          onManage={openBilling}
+          text={proSheetText({
+            isPro,
+            hasBilling,
+            paymentDue,
+            endsAtPeriodEnd,
+            date: currentPeriodEnd
+              ? new Date(currentPeriodEnd).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+              : null,
+          })}
+          onManage={() => openBillingPage()}
           onClose={close}
         />
       )}
@@ -297,7 +289,7 @@ export default function Settings() {
       {sheet === 'reset' && <ResetSheet onReset={resetHistory} onClose={close} />}
       {sheet === 'delete' && (
         <DeleteAccountSheet
-          cancelsPro={hasBilling && subStatus !== 'canceled'}
+          cancelsPro={hasBilling}
           onDelete={async () => {
             const ok = await deleteAccount()
             if (ok) navigate('/')

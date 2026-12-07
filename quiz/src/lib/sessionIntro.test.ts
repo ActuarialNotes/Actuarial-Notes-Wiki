@@ -44,6 +44,7 @@ function input(over: Partial<SessionQuizInput> = {}): SessionQuizInput {
     learn: ['Gamma', 'Delta'],
     review: ['Alpha', 'Beta'],
     count: 4,
+    fill: true,
     seenIds: new Set(),
     standings,
     ...over,
@@ -55,8 +56,9 @@ describe('planSessionQuiz', () => {
     const plan = planSessionQuiz(input())
     const cover = plan.picks.filter(p => p.phase === 'cover')
     expect(cover.map(p => p.id)).toEqual(['q1', 'q2'])
-    expect(cover[0].covered.map(i => plan.concepts[i].name)).toEqual(['Gamma', 'Alpha', 'Beta'].sort((a, b) =>
-      plan.concepts.findIndex(c => c.name === a) - plan.concepts.findIndex(c => c.name === b)))
+    // The miss covers Alpha, so q1 covers the other two it tests.
+    expect(plan.fix[0].covered.map(i => plan.concepts[i].name)).toEqual(['Alpha'])
+    expect(cover[0].covered.map(i => plan.concepts[i].name)).toEqual(['Gamma', 'Beta'])
     expect(plan.picks.filter(p => p.phase === 'fill').map(p => p.id)).toEqual(['q5', 'q6'])
     // Fix first, then Learn (tagged with a Learn concept), then Review.
     expect(plan.ids).toEqual(['m1', 'q1', 'q2', 'q5', 'q6'])
@@ -92,16 +94,29 @@ describe('planSessionQuiz', () => {
     const plan = planSessionQuiz(input({ seenIds: new Set(['q1']) }))
     const cover = plan.picks.filter(p => p.phase === 'cover').map(p => p.id)
     expect(cover[0]).not.toBe('q1')
-    expect(plan.concepts.every((_, i) => plan.picks.some(p => p.covered.includes(i)))).toBe(true)
+    expect(plan.concepts.every((_, i) =>
+      plan.picks.some(p => p.covered.includes(i)) || plan.fix.some(f => f.covered.includes(i)))).toBe(true)
   })
 
   it('is the same every time it is built', () => {
     expect(planSessionQuiz(input())).toEqual(planSessionQuiz(input()))
   })
 
+  it('names every question it draws', () => {
+    const plan = planSessionQuiz(input())
+    expect(plan.fix[0].label).toMatch(/^Fall 2015, /)
+    expect(plan.picks.every(p => p.label.length > 0)).toBe(true)
+  })
+
   it('has an intro only with a draw over two or more concepts', () => {
     expect(hasIntro(planSessionQuiz(input()))).toBe(true)
     expect(hasIntro(planSessionQuiz(input({ learn: [], review: ['Alpha'] })))).toBe(false)
+    // Misses that cover every concept are a draw worth showing too.
+    expect(hasIntro(planSessionQuiz(input({
+      questions: [...input().questions, q('m2', ['Beta'])],
+      fix: [{ id: 'm1', concept: 'Alpha' }, { id: 'm2', concept: 'Beta' }],
+      learn: [], review: ['Alpha', 'Beta'], fill: false,
+    })))).toBe(true)
   })
 })
 

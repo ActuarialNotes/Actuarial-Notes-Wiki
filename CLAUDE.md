@@ -1649,7 +1649,7 @@ Other important `lib/` modules:
   `planBudget` is the shortest session holding every concept the plan has today, offered first in
   the length sheet at its minutes (`sessionMinutes`); a shorter length takes the first of the
   plan, a longer one finishes it and goes on to the plan's next concepts and what is due for
-  review (`SessionSupply.more`). **A session of N items is a quiz of N questions**: Start hands the builder the count, and the quiz covers every concept first and then adds more questions on the same concepts (never just the fewest that cover them); the length sheet prints each row's questions and what they are (`questionsLine`, `countsSummary`). A free reader's are the next New concepts in syllabus order
+  review (`SessionSupply.more`). **A length in minutes is a quiz of N questions**: the quiz covers every concept first and then adds more questions on the same concepts up to the count. **Today's plan is not padded** (2026-12-07): its quiz stops once every concept is covered, the misses counting for the concepts they are on, and the card's minutes and the plan row's question count are that draw's (`StoredSession.questions`, `SessionOption.questions`); the length sheet prints each row's questions and what they are (`questionsLine`, `countsSummary`). A free reader's are the next New concepts in syllabus order
   and the concepts closest to stepping down (`learnCandidates`, `reviewCandidates`). The session
   is **built once a day and kept in the browser** (`StoredSession`, by `hooks/useTodaySession.ts`)
   and read against the day (`readSession`): finished when everything has been tried. Start hands
@@ -1674,13 +1674,17 @@ Other important `lib/` modules:
   `lib/todayAnalytics.ts`; Pro only; `/dashboard/analytics` redirects to Today and opens it). A
   square (`components/today/ConceptSquares.tsx`) names its concept when pointed at and opens it in
   the concept popup.
-- `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
-  the session"): `planSessionQuiz` draws today's session as one quiz on Today — the misses, the
-  fewest questions covering every concept (`selectQuestionsForCoverage`, whose `onPick` reports
-  each pick), the top-up — and returns the record the intro plays (the pool, each pick and what it covered first, the
-  questions held back). Its
-  one new rule: no question brings in a New concept outside today's Learn, unless nothing else
-  is left. Start hands the ids to the builder (`SessionMistakes.quiz`), which launches them as
+- `sessionDraw.ts` / `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
+  the session"): `drawSessionQuiz` (`sessionDraw.ts`, small enough for Today's card to size the
+  plan by) draws today's session as one quiz — the misses, crediting the concepts they are on; the
+  fewest questions covering the rest (`selectQuestionsForCoverage`, whose `onPick` reports each
+  pick), reaching first for one never answered or missed last time, then one **answered right
+  before** (the longest ago first, so only when nothing else covers the concept: `repeat`), then
+  one answered today (`QuestionHistory` from `useQuestionAttempts`); and a top-up only for a
+  length in minutes (`fill`). `planSessionQuiz` (`sessionIntro.ts`) names each question and
+  returns the record the intro plays (the pool, each pick and what it covered first, the
+  questions held back). One more rule: no question brings in a New concept outside today's
+  Learn, unless nothing else is left. Start hands the ids to the builder (`SessionMistakes.quiz`), which launches them as
   they are. The intro is `components/today/SessionIntro.tsx` (lazy, one screen: the concepts,
   every question on them riffled in above, then each question taken from that list into the
   session at the top, lighting up the concepts it tests; Skip, a tap or Esc ends it;

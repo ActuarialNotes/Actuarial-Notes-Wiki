@@ -184,6 +184,12 @@ export interface SessionOption {
   minutes: number | null
   /** What it would hold if the session were built now: the row's dots. */
   counts?: SessionCounts
+  /**
+   * Today's plan only: the questions its quiz asks, covering each concept once
+   * with the misses counting for theirs. Fewer than `counts` adds up to when
+   * one question covers several concepts.
+   */
+  questions?: number
 }
 
 // ── What a free session draws from ───────────────────────────────────────────
@@ -254,6 +260,8 @@ export interface StoredSession {
   choice: SessionChoice
   /** The minutes it was built for (for today's plan, what the plan takes). */
   minutes: number
+  /** Today's plan: the questions its quiz asks (`SessionOption.questions`). */
+  questions?: number
   /** Missed question ids to fix. */
   fix: string[]
   /** Outstanding misses when it was built: the "of 15" beside Fix. */
@@ -394,6 +402,7 @@ export function sessionFromStored(raw: unknown): StoredSession | null {
   if (!strings(v.fix) || !strings(v.learn) || !strings(v.review)) return null
   const fixOf = typeof v.fixOf === 'number' && v.fixOf >= v.fix.length ? v.fixOf : v.fix.length
   const out: StoredSession = { day: v.day, choice, minutes: v.minutes, fix: v.fix, fixOf, learn: v.learn, review: v.review }
+  if (typeof v.questions === 'number' && v.questions >= 0) out.questions = v.questions
   if (v.unsized === true) out.unsized = true
   if (v.wrapped === true) out.wrapped = true
   return out
@@ -425,6 +434,7 @@ export function optionsWithKept(options: SessionOption[], kept: StoredSession | 
     choice: kept.choice,
     minutes: kept.minutes,
     counts: { fix: kept.fix.length, learn: kept.learn.length, review: kept.review.length },
+    ...(kept.questions !== undefined ? { questions: kept.questions } : {}),
   }
   // Today's plan whose concepts are all done no longer sizes a row of its own,
   // but the session kept from it is still the one the card shows.
@@ -593,9 +603,13 @@ export const SESSION_STEP_LABEL: Record<SessionStepKind, { todo: string; done: s
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
-/** "9 questions": how many a length holds, one for each miss and each concept. */
-export function questionsLine(counts: SessionCounts): string {
-  return plural(counts.fix + counts.learn + counts.review, 'question')
+/**
+ * "9 questions": how many a length holds. Today's plan says how many its quiz
+ * asks (`questions`); a length in minutes holds one for each miss and each
+ * concept.
+ */
+export function questionsLine(counts: SessionCounts, questions?: number): string {
+  return plural(questions ?? counts.fix + counts.learn + counts.review, 'question')
 }
 
 /** "Fix 3 mistakes, learn 2 concepts, review 4 concepts": what a length holds, in the order it is done. */

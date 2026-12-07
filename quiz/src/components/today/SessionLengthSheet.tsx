@@ -68,7 +68,7 @@ export function SessionLengthSheet({
               type="button"
               role="radio"
               aria-checked={on}
-              aria-label={counts ? `${name}: ${questionsLine(counts)}. ${countsSummary(counts)}` : name}
+              aria-label={counts ? `${name}: ${questionsLine(counts, option.questions)}. ${countsSummary(counts)}` : name}
               onClick={() => { setPicked(option.choice); setChanged(true) }}
               className={cn(
                 'grid min-h-[72px] grid-cols-[88px_minmax(0,1fr)_28px] items-center gap-x-3.5 rounded-[18px] px-[18px] py-3 text-left',
@@ -95,7 +95,7 @@ export function SessionLengthSheet({
               <span aria-hidden="true" className="flex min-w-0 flex-col gap-0.5">
                 {counts && (
                   <>
-                    <span className="text-[15px] font-semibold tabular-nums">{questionsLine(counts)}</span>
+                    <span className="text-[15px] font-semibold tabular-nums">{questionsLine(counts, option.questions)}</span>
                     <span className="text-[13px] leading-snug">{countsSummary(counts)}</span>
                   </>
                 )}

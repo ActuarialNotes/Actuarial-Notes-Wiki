@@ -70,6 +70,11 @@ test.describe('wiki', () => {
     await page.goBack()
     await expect(page).toHaveURL(/\/wiki$/)
     await expect.poll(scrollY).toBe(listY)
+    // The router holds a restore for a few frames while the page settles
+    // (scrollToSettled in PaperRouter); leave it to finish before moving on,
+    // or the next click races it.
+    await page.waitForTimeout(500)
+    expect(await scrollY()).toBe(listY)
 
     await exam.click()
     await expect(page).toHaveURL(/\/wiki\/exam\//)

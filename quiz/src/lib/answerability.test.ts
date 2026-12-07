@@ -179,6 +179,8 @@ describe('the panel against the gate', () => {
     if (!meta) return []
     return parseExamSyllabus(page, meta.examId, meta.examLabel, meta.examTopic).topics.flatMap((t) => t.concepts.map((c) => c.name))
   }
+  // No exam is ready since 2026-12-07; the suite still needs a test to run.
+  if (ready.length === 0) it('has no ready exam to hold', () => expect(ready).toEqual([]))
   for (const exam of ready) {
     it(`${exam.page}: every served question reads Answerable`, () => {
       const pages = objectivePages(exam.page)

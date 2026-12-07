@@ -1011,11 +1011,12 @@ Other important `lib/` modules:
 - `conceptMatch.ts` — resolves concept name variants/aliases to a canonical slug (`slugForLink`)
 - `examStatus.ts` — how far along each exam's material is, keyed by exam_progress key:
   `ready` (an exam that passes all eight gates of `scripts/publication_readiness.py --check` —
-  **Exams P and FM**, ready again since 2026-10-30, and **MAS-I**, the **three DISCs** and **Exam 7**, since 2026-10-31 — and **MAS-II**, the first beta exam to pass all eight, the same day, and **Exam 9** and **Exam 5** after it: P, FM, MAS-I, the three DISCs and Exam 7 went
-  back to beta on 2026-10-25, when answerability became gate G8, and each is promoted again once its
-  bank passed it),
-  `beta` (Exams 6C and 8,
-  FAM and SRM — their banks the SOA's sample sets — ASTAM and ALTAM, from their sample sets and
+  **none today**: the twelve that were — P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs and
+  Exams 5, 7 and 9 — went back to beta on 2026-12-07, when the concept pages rewritten since
+  2026-11-06 had lost their fact checks (G4) and the quotes the answerability record leans on (G8);
+  each is promoted again once `--check` passes),
+  `beta` (those twelve, Exams 6C and 8,
+  ASTAM and ALTAM, from their sample sets and
   released papers, PA and ATPA — their banks the vault's own questions, since both are sat as
   projects — and PCPA) or `development` (Exams 6U, 6I and 6T, the FSA pathway's exams, keyed
   `FSA-GH101` etc. — and the **non-exam

@@ -42,7 +42,9 @@ test.beforeEach(async ({ page }) => {
 test('the quiz builder carries the same deadline', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/?topic=Financial%20Mathematics')
-  await expect(page.getByText('Registration for the December 3 Exam FM sitting closes in 4 days')).toBeVisible({ timeout: 20_000 })
+  const nudge = page.getByTestId('registration-nudge')
+  await expect(nudge.getByText('Exam FM registration closes in 4 days')).toBeVisible({ timeout: 20_000 })
+  await expect(nudge.getByText(/For the December 3 sitting/)).toBeVisible()
 })
 
 test('Analytics opens over Today and reads the span: a fraction until 20 answers, then the percentage and pace', async ({ page }) => {

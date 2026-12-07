@@ -1348,3 +1348,30 @@ Built with Phase G (`docs/redesign-spec.md` §7a), in `components/practice/` unl
   26px corners, the name at 24px bold with its level square at the right, the definition at
   17px, each formula in a box outlined in the line colour. The foot is the reader's: Previous
   and Next as 58px round outlined buttons either side of the filled **Practice this**.
+
+### 13.11 The notice
+
+A message the app puts on a page itself, not one the reader asked for: a registration deadline
+coming up (`RegistrationNudge`), last week's league result, an exam's Beta or In Development
+status on the quiz builder, a sign-in, purchase or submit that failed. Every one is
+`components/ui/Notice.tsx` (redesigned 2026-12-07; the registration notice was an amber fill
+with grey text and underlined links, and the Beta strip an amber band at 11px).
+
+- **An outlined tile** (`OUTLINE_TILE`) on the ground. No tinted fill: amber, green and red are
+  for answers (§13.3).
+- **One text colour.** An optional 20px icon, then the headline at 17px semibold, then any detail
+  at 15px. Lead with the fact ("Exam P registration closes in 8 days") and put the particulars
+  under it.
+- **Actions are outlined pills** (`NOTICE_ACTION`, 44px) in a row across the tile's whole width
+  under the words, so two fit on a phone. None is filled: the screen's one filled button is its
+  own main action. Keep their labels short; an external link names its destination in its
+  `aria-label`.
+- **A 44px ✕** at the top right when the reader may put it away (`onDismiss`). A notice that
+  lasts as long as its cause (an exam's status, an error the next try clears) has none.
+- **`tone="alert"`** for something that went wrong: a 1.5px edge in the text colour, announced
+  as an alert. Otherwise it is a status.
+
+Beside a page's own strip (the exam page's floating bar) the status is the same words at strip
+scale, `ExamStatusBanner`: 13px in the text colour under a hairline, dashed while the exam is in
+development. The toasts that rise from the foot (`Toast`, the sticker toast, the kit's Undo) are
+a different piece and are not notices.

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarClock, ExternalLink, X } from 'lucide-react'
+import { CalendarClock, ExternalLink } from 'lucide-react'
+import { NOTICE_ACTION, Notice } from '@/components/ui/Notice'
 import { REGISTRATION_PAGES, registrationStatus } from '@/lib/store'
 import { STORE_EXAMS } from '@/lib/storeExams'
 import { closesIn, monthDay, registrationNudge } from '@/lib/registrationNudge'
@@ -44,42 +45,29 @@ export default function RegistrationNudge({ examKey }: { examKey: string }) {
   }
 
   return (
-    <div role="status" className="relative flex gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 pr-10 text-sm">
-      <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-      <div className="min-w-0 space-y-1">
-        <p className="font-semibold text-foreground">
-          Registration for the {monthDay(nudge.sittingStart)} {examName} sitting closes {closesIn(nudge.daysLeft)}
-        </p>
-        <p className="text-muted-foreground">
-          The deadline is {monthDay(nudge.deadline)}{nudge.deadlineNote ? `, ${nudge.deadlineNote}` : ''}.
-        </p>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
-          {register && (
-            <a
-              href={register.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-foreground underline underline-offset-2 hover:no-underline"
-            >
-              Register with the {exam!.body} <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          )}
-          <Link
-            to={`/store?exam=${encodeURIComponent(examKey)}&aisle=registration`}
-            className="font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground"
+    <Notice
+      icon={CalendarClock}
+      title={<>{examName} registration closes {closesIn(nudge.daysLeft)}</>}
+      onDismiss={dismiss}
+      testId="registration-nudge"
+      actions={<>
+        {register && (
+          <a
+            href={register.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Register with the ${exam!.body} (opens in a new tab)`}
+            className={NOTICE_ACTION}
           >
-            Fee and dates
-          </Link>
-        </div>
-      </div>
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label="Dismiss"
-        className="absolute right-2 top-2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-      >
-        <X className="h-4 w-4" />
-      </button>
-    </div>
+            Register <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
+        <Link to={`/store?exam=${encodeURIComponent(examKey)}&aisle=registration`} className={NOTICE_ACTION}>
+          Fee and dates
+        </Link>
+      </>}
+    >
+      For the {monthDay(nudge.sittingStart)} sitting. The deadline is {monthDay(nudge.deadline)}{nudge.deadlineNote ? `, ${nudge.deadlineNote}` : ''}.
+    </Notice>
   )
 }

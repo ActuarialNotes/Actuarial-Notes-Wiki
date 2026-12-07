@@ -1,5 +1,5 @@
 import { forwardRef, useCallback, useEffect, useRef, type ReactNode, type Ref } from 'react'
-import { ChevronLeft, Hammer, Search, X } from 'lucide-react'
+import { ChevronLeft, FlaskConical, Hammer, Search, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSearchTracking } from '@/hooks/useSearchTracking'
 import { backLabel, type Back } from '@/hooks/useBack'
@@ -230,29 +230,34 @@ export function FloatingSearchStrip({ title, icon, backLink, children }: Floatin
   )
 }
 
+/** What an exam's status says, and its mark: one sentence, wherever it is drawn. */
+export const EXAM_STATUS_NOTICE = {
+  development: { icon: Hammer, title: 'In Development', line: 'Syllabus outline only. No practice questions yet.' },
+  beta: { icon: FlaskConical, title: 'Beta', line: 'Questions and pages are still being added and checked.' },
+} as const
+
 /**
  * The thin full-bleed line under an exam's strip saying how far along its
- * material is (`lib/examStatus.ts`) — passed as the bar's `banner`. The study
- * guide and the quiz builder draw the same one, so an exam reads the same on
- * both tabs. A ready exam has none.
+ * material is (`lib/examStatus.ts`) — passed as the bar's `banner`. A notice
+ * (style guide §13.11) at the strip's scale: the text colour on the ground,
+ * a hairline above it, dashed while the exam is in development. The quiz
+ * builder draws the same words as a `Notice`. A ready exam has none.
  */
 export function ExamStatusBanner({ status }: { status: ExamStatus }) {
-  if (status === 'development') {
-    return (
-      <div className="flex items-center justify-center gap-1 border-t border-dashed border-muted-foreground/40 py-1.5 text-center text-[11px] font-medium tracking-wide text-muted-foreground">
-        <Hammer className="h-3 w-3 shrink-0" aria-hidden />
-        In Development · Syllabus outline only. No practice questions yet.
-      </div>
-    )
-  }
-  if (status === 'beta') {
-    return (
-      <div className="bg-amber-500/15 py-1.5 text-center text-[11px] font-medium tracking-wide text-amber-600 dark:text-amber-400">
-        Beta · Questions and pages are still being added and checked.
-      </div>
-    )
-  }
-  return null
+  if (status === 'ready') return null
+  const { icon: Icon, title, line } = EXAM_STATUS_NOTICE[status]
+  return (
+    <div
+      role="status"
+      className={cn(
+        'border-t border-border px-4 py-2 text-center text-[13px] leading-snug text-foreground',
+        status === 'development' && 'border-dashed',
+      )}
+    >
+      <Icon className="-mt-0.5 mr-1.5 inline h-3.5 w-3.5 align-middle" aria-hidden="true" />
+      <span className="font-semibold">{title}</span> · {line}
+    </div>
+  )
 }
 
 /**

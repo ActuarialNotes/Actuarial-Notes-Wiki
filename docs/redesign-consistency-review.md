@@ -98,6 +98,10 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 - **4.7 The check mark.** `CheckMark` defaults to the exam's colour, or green
   (`CHECK_COLOR`). On a redesigned screen every caller has to pass `text-foreground`; the
   default should be the text colour once the old screens are gone.
+- ~~**4.8 Notices.**~~ Done 2026-12-07: the registration notice (an amber fill, grey text and
+  underlined links), the Beta strip (an amber band at 11px), the league result and the sign-in,
+  Gem Shop and submit errors (three different outlines, two in red) are one piece,
+  `components/ui/Notice.tsx` (style guide §13.11).
 
 ## 5. Suggested order
 

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Gem, Loader2, Lock, Sparkles } from 'lucide-react'
+import { AlertCircle, Gem, Loader2, Lock, Sparkles } from 'lucide-react'
+import { Notice } from '@/components/ui/Notice'
 import { useAuth } from '@/hooks/useAuth'
 import { useGems } from '@/hooks/useGems'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -436,12 +437,7 @@ export default function GemShop() {
         </section>
 
         {error && (
-          <div role="alert" className={cn(OUTLINE_TILE, 'flex items-center justify-between gap-3 border-answer-incorrect text-[15px]')}>
-            <span className="py-3 pl-4">{error}</span>
-            <button type="button" onClick={() => setError(null)} className={cn('h-11 shrink-0 px-4 font-semibold', FOCUS)}>
-              Dismiss
-            </button>
-          </div>
+          <Notice tone="alert" icon={AlertCircle} title={error} onDismiss={() => setError(null)} />
         )}
 
         {/* What the reader is saving for, counted in their own days of study. */}

@@ -1840,7 +1840,7 @@ Other important `lib/` modules:
   questions *Missed more than once*, the slowest answers, and a section's **Learning Objectives**
   (`objectiveGroups`: the exam page's numbered lines, read through `ObjectiveLine.names`) — each
   opened in place of the main view by `components/today/AnalyticsViews.tsx`; and the
-  **registration deadline nudge** (`components/RegistrationNudge.tsx`, lazy, on the quiz builder): within 14 days of the deadline `registrationStatus` reads off the transcribed
+  **registration deadline nudge** (`components/RegistrationNudge.tsx`, lazy, on the quiz builder, drawn as a `Notice` — `components/ui/Notice.tsx`, the one shape of every inline banner, style guide §13.11): within 14 days of the deadline `registrationStatus` reads off the transcribed
   sittings tables, dismissed per sitting in localStorage. Pure and tested; flows in
   `e2e/accuracy.spec.ts`.
 - `learningSignals.ts` — the **learning instrumentation** (roadmap L1): whether studying

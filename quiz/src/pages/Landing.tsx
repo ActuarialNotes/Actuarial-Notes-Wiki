@@ -2,7 +2,8 @@ import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback } fro
 import { usePageLabel } from '@/hooks/useBack'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
-import { ExamStatusBanner } from '@/components/FloatingSearchBar'
+import { EXAM_STATUS_NOTICE } from '@/components/FloatingSearchBar'
+import { Notice } from '@/components/ui/Notice'
 import { useExamProgress } from '@/contexts/examProgress'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -594,7 +595,13 @@ export default function Landing() {
           />
 
           {status !== 'ready' && (
-            <div className="mt-3 overflow-hidden rounded-xl"><ExamStatusBanner status={status} /></div>
+            <Notice
+              className="mt-3"
+              icon={EXAM_STATUS_NOTICE[status].icon}
+              title={EXAM_STATUS_NOTICE[status].title}
+            >
+              {EXAM_STATUS_NOTICE[status].line}
+            </Notice>
           )}
 
           {currentExam?.progressKey && (

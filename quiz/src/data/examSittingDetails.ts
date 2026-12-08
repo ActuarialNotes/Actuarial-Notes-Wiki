@@ -157,16 +157,19 @@ const SOA_DELIVERY = { label: 'Delivery', value: 'Prometric test centre; paper a
 // multiple-choice questions", "The course fee includes one attempt at the
 // exam", and The Institutes "will send a copy of the grades directly to the CAS
 // Office at the conclusion of the test window ... This can take up to 10-15
-// business days." The page names no test-window dates, so there is no sitting.
+// business days." The test windows themselves are in the 2026 Syllabus of Basic
+// Education (`examSittings.ts`); the CAS's 2027 schedule doesn't list the DISCs.
 const DISC: ExamAbout = {
   facts: [
     { label: 'Exam', value: '75 multiple-choice questions in 100 minutes' },
     { label: 'Course', value: 'Online, with The Institutes' },
     { label: 'Fee', value: 'The course fee includes one exam attempt' },
+    { label: 'Test window', value: 'Picked when you sign up for the course' },
     { label: 'Grades', value: 'Sent to CAS after the test window; can take 10–15 business days' },
   ],
   source: CAS_DISC,
-  noSittings: 'The DISCs are online courses the CAS runs with The Institutes, and CAS publishes no sitting dates for them.',
+  factSources: [CAS_SOBE],
+  noSittings: 'The CAS hasn’t published the DISCs’ test windows after December 15, 2026 yet.',
 }
 
 export const EXAM_ABOUT: Record<string, ExamAbout> = {

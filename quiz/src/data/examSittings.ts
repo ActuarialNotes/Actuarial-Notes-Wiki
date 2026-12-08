@@ -8,6 +8,12 @@ export interface ExamSitting {
   startDate: string       // ISO YYYY-MM-DD
   endDate: string | null  // null = single-day
   registrationDeadline: string | null
+  /**
+   * A test window the candidate books one day inside, months long — the CAS
+   * DISCs' quarterly windows. Longer than `MAX_EXAM_WINDOW_DAYS`, yet a sitting
+   * all the same, where an unmarked row that long is a registration span.
+   */
+  testWindow?: true
 }
 
 // All 2026 exam sittings sourced from Exam Database 2026-03-30.csv, with the
@@ -28,6 +34,22 @@ export const EXAM_SITTINGS: ExamSitting[] = [
   // ── CAS ──────────────────────────────────────────────────────────────────
   { examId: 'MAS-I',    format: 'CBT', startDate: '2026-01-28', endDate: '2026-02-03', registrationDeadline: '2026-01-08' },
   { examId: 'MAS-II',   format: 'CBT', startDate: '2026-01-28', endDate: '2026-02-03', registrationDeadline: '2026-01-08' },
+  // The DISCs' 2026 test windows, from the 2026 Syllabus of Basic Education
+  // (Revision 1, 6/26/2026), "Examination Schedule for 2026 — Exams for CAS
+  // DISCs through The Institutes": "When signing up for the course, candidates
+  // will pick their desired exam window." It prints no registration deadline.
+  { examId: 'CAS-DA',   format: 'CBT', startDate: '2026-01-15', endDate: '2026-03-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-IA',   format: 'CBT', startDate: '2026-01-15', endDate: '2026-03-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-RM',   format: 'CBT', startDate: '2026-01-15', endDate: '2026-03-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-DA',   format: 'CBT', startDate: '2026-04-15', endDate: '2026-06-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-IA',   format: 'CBT', startDate: '2026-04-15', endDate: '2026-06-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-RM',   format: 'CBT', startDate: '2026-04-15', endDate: '2026-06-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-DA',   format: 'CBT', startDate: '2026-07-15', endDate: '2026-09-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-IA',   format: 'CBT', startDate: '2026-07-15', endDate: '2026-09-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-RM',   format: 'CBT', startDate: '2026-07-15', endDate: '2026-09-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-DA',   format: 'CBT', startDate: '2026-10-15', endDate: '2026-12-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-IA',   format: 'CBT', startDate: '2026-10-15', endDate: '2026-12-15', registrationDeadline: null, testWindow: true },
+  { examId: 'CAS-RM',   format: 'CBT', startDate: '2026-10-15', endDate: '2026-12-15', registrationDeadline: null, testWindow: true },
   // PCPA rows are the *project* windows; the exam half is sat on demand.
   { examId: 'CAS-PCPA', format: 'Project', startDate: '2026-03-16', endDate: '2026-03-31', registrationDeadline: null },
   { examId: 'CAS-5',    format: 'CBT', startDate: '2026-04-14', endDate: '2026-04-21', registrationDeadline: '2026-03-25' },
@@ -412,7 +434,8 @@ export function selectVersion(
  * Longest span, in days, that `examWindowFor` treats as one sitting's window.
  * The CAS and SOA CBT windows run one to two weeks (PCPA's project window about
  * a fortnight); a row that spans more is a registration span covering several
- * sittings (FAM's Oct 2025 – Oct 2026 row), not a window anyone sits in.
+ * sittings (FAM's Oct 2025 – Oct 2026 row), not a window anyone sits in —
+ * unless the row is marked `testWindow` (the DISCs' quarterly windows).
  */
 export const MAX_EXAM_WINDOW_DAYS = 31
 
@@ -444,7 +467,7 @@ export function examWindowFor(
     const days = Math.round(
       (Date.parse(s.endDate + 'T00:00:00Z') - Date.parse(s.startDate + 'T00:00:00Z')) / 86400000,
     ) + 1
-    if (days > MAX_EXAM_WINDOW_DAYS || days <= bestDays) continue
+    if ((days > MAX_EXAM_WINDOW_DAYS && !s.testWindow) || days <= bestDays) continue
     best = { start: s.startDate, end: s.endDate }
     bestDays = days
   }

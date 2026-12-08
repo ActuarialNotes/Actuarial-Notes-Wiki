@@ -26,11 +26,14 @@ export interface WindowDay {
 
 /**
  * A sitting's window as calendar weeks, Monday first, so the reader can say
- * which day they booked. Days already past are in the grid but can't be picked.
+ * which day they booked. Past days in this week are in the grid but can't be
+ * picked; whole weeks already gone are left out (a DISC's test window runs two
+ * months, and most of it can be behind the reader).
  */
 export function windowWeeks(start: string, end: string, today: string): WindowDay[][] {
-  const back = (new Date(`${start}T12:00:00`).getDay() + 6) % 7
-  const gridStart = addDays(start, -back)
+  const from = today > start && today <= end ? today : start
+  const back = (new Date(`${from}T12:00:00`).getDay() + 6) % 7
+  const gridStart = addDays(from, -back)
   const weeks: WindowDay[][] = []
   let date = gridStart
   while (date <= end) {

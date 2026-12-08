@@ -279,6 +279,27 @@ test.describe('the session intro', () => {
     expect(MISSED).toContain(ids[0])
   })
 
+  test("today's plan says the minutes its quiz takes, even when the kept session was sized for more", async ({ page }) => {
+    await setUp(page, true, null)
+    // A session kept earlier in the day with more minutes than its quiz now
+    // takes: the card reads the quiz Start would draw, not the kept figure.
+    await page.addInitScript(key => {
+      const kept = localStorage.getItem(key)
+      if (kept) localStorage.setItem(key, JSON.stringify({ ...JSON.parse(kept), minutes: 999 }))
+    }, `actuarial_today_session_v1:${USER_ID}:P`)
+    await page.goto('/dashboard')
+    const card = page.getByRole('region', { name: "Today's session" })
+    const lengthButton = card.getByRole('button', { name: /^Session length, \d+ minutes\. Change$/ })
+    await expect(lengthButton).toBeVisible({ timeout: 30_000 })
+    await page.reload()
+    await expect(lengthButton).toBeVisible({ timeout: 30_000 })
+    await expect(lengthButton).not.toHaveAccessibleName(/999/)
+    const minutes = Number((await lengthButton.getAttribute('aria-label'))!.match(/(\d+) minutes/)![1])
+    await page.getByTestId('today-start').click()
+    const intro = page.getByRole('dialog', { name: "Starting today's session" })
+    await expect(intro.getByText(new RegExp(`questions? · ${minutes} min$`))).toBeVisible({ timeout: 20_000 })
+  })
+
   test('Skip goes straight to the quiz', async ({ page }) => {
     await setUp(page, true, 120)
     await page.goto('/dashboard')

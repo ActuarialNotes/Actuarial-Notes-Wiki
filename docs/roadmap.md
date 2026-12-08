@@ -197,6 +197,12 @@ not because anything regressed.
 - **Errors aren't collected.** `VITE_ERROR_ENDPOINT` is unset, so production errors reach
   only GA4 `exception` events.
 
+**Usage, measured 2026-12-08** (`docs/usage-report.md`, Aug 1 – Dec 8, bots and the team
+taken out). 845 people engaged; about 100 a week since late October, unpromoted. 193 opened a
+quiz, 84 answered a question, 30 finished one. 118 came back on a later day (8% of new
+visitors). 30 accounts were created; 15 set an exam date and 8 practised. Two paying
+subscribers. What this means for the roadmap is G11.
+
 ---
 
 ## 3. Priorities
@@ -434,6 +440,33 @@ order below stands.
 ### 3.4 Proposed (not yet ranked)
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
+
+- **G11: from visitor to practice: the first answer and day two (proposed 2026-12-08, from the
+  usage report of that day).** About 100 people a week now find the app and engage with it,
+  unpromoted (845 engaged since Aug 1). Few of them practise: of 845, 193 opened a quiz, 84
+  answered a question and 30 finished one. 8% of new visitors came back on a later day and 3.2%
+  the next day, yet returning visitors are 14% of people and 64% of the time spent. Of 30 accounts
+  created, 15 set an exam date and 8 practised. The two strongest first days (the paying DISC-IA
+  subscriber, and an FM account that sat a 30-question Practice Exam on its first day) both came
+  within a week of the reader's sitting. That is two accounts, and readers also search more as a
+  sitting nears, so it is a lead to measure, not a finding. Three parts, cheapest first:
+  1. **The exam date at sign-up.** A new account with no exams is asked for its exam and date
+     (Add an exam, `AddExamFlow`) before it returns to the page it came from, and lands on Today
+     with the days left and today's session (free, sized by time; a Pro account's is Today's Study
+     Plan). Today nothing asks: sign-up returns to the page it was opened from (Today when none,
+     where a reader with no exams sees an *Add an exam* row), so a reader who signed up from a
+     question or concept page meets the date question only if they go looking for it. Most
+     visitors arrive on those pages from search (472 of 845 engaged; 148 sessions began on a
+     question page).
+  2. **The first answer (L10).** 56% of people who open a quiz never answer a question: 66% on a
+     phone, 47% on a desktop. L10's event for leaving the concept list comes first.
+  3. **A reason to come back on day two.** The only reminder is the daily email, which is Pro
+     only and not confirmed live (G1): its one opt-in has never been sent. A free reader has no
+     reminder at all. Which one a free reader gets is D43.
+  Measured by sign-up → exam date set (15 of 30), quiz opened → first answer (44%) and next-day
+  return (3.2%), each split by days to the reader's sitting, so part 1's premise is checked rather
+  than assumed. It changes what a new account sees first, so it is the maintainer's to rank; by
+  §0.3 rule 1, part 3's unsent email is already Now (G1).
 
 - **L32: let the study plan set the pace (proposed 2026-12-03, from `docs/study-plan-fm-journey.md`).**
   A simulated Exam FM journey through the real plan, session, bank and mastery code found the plan
@@ -914,7 +947,9 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   interacts) that passes `decideMeasurement`: a normal user agent and no `navigator.webdriver`.
   Still arriving (426 on 2026-10-18). Block or challenge it in the Vercel firewall from its
   logged user agent and IPs (a Vercel setting, so the maintainer's), or add its user agent to
-  `isAutomatedUserAgent`. *(GA4 audit, 2026-10-19.)*
+  `isAutomatedUserAgent`. *(GA4 audit, 2026-10-19.)* Still arriving on 2026-12-08 (10,677
+  users filtered out of the usage report since Aug 1); the firewall rule (country Singapore,
+  user agent containing "Windows NT 10.0", Deny) is not finished.
 - **G9: a result count on the `search` event.** "Searches that lead nowhere" can't be read
   without one, and the 1.5 s pause fires mid-word (`liability`, `liability for`,
   `liability for in`). Add `result_count` (and register it), and fire on a pause plus leaving
@@ -923,7 +958,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   first quiz in 90 days, 17 answered a question. The pre-quiz concept list
   (`PreQuizConcepts`) or the first question is where they leave; the audit can't tell which.
   An event for leaving the concept list, or a look at the flow on a phone, would.
-  *(GA4 audit, 2026-10-19.)*
+  *(GA4 audit, 2026-10-19.)* Re-measured 2026-12-08 over Aug 1 – Dec 8: of 193 people who
+  opened a quiz, 84 answered (56% left first; 66% on a phone, 47% on a desktop). Now part of G11.
 
 - **L11–L18: preparing for the paper, not the bank (the 2026-11-01 learning review).**
   `docs/learning-review.md` reviews Study Mode against the research on learning and exam
@@ -1129,7 +1165,7 @@ Shipped:
 | L7 | Web push reminders | ⬜ | Later | Blocked on E12. Same rules as the email: opt-in, quiet days, framed as an invitation. Was half of P1.3. |
 | L8 | **The Tutor** | 🟡 Phase 1 built 2026-10-18, Preview | Next | `tutor.md`. The reader's own Gem Shop character, floating on every page, walking an Exam 5 candidate through the exam: phases from the exam date, a part served at the moment it is worth most (after reading, when due, to relearn a miss), an FSRS-4.5 scheduler capped by the days left, confidence before every reveal, self-grades banked through `recordReviewAnswers`, and a diagnosis of what is confusing (sure-and-wrong, persistent misses, confusable siblings on one syllabus line, shaky foundations, the weakest kind of part, calibration) with the examiners' reports quoted verbatim. No model. Simplified 2026-11-28: tapped, it says one sentence about what is on screen with at most one button, which opens one part; its tabs, sessions, day plan and all but the after-reading bubble were removed. Next: Phase 2 (timed sets, a `user_tutor_events` sync table), then Beta for Pro (D25). |
 | L9 | Written parts count for their self-grade | ✅ by 2026-10-24 | — | `questionCredit` in `lib/parser.ts`: an ungraded written part is out of the tally; nothing graded, no credit. |
-| L10 | Why half of first quizzes end before the first answer | ⬜ | Proposed | §3.4; `analytics-audit-2026-10-19.md`. L17 may bear on it. |
+| L10 | Why half of first quizzes end before the first answer | ⬜ | Proposed | §3.4; `analytics-audit-2026-10-19.md`. L17 may bear on it. Re-measured 2026-12-08: 56% of quiz openers never answer (66% phone, 47% desktop); part 2 of G11. |
 | L11 | A predicted score beside coverage | ⬜ | Proposed | `learning-review.md` §3.1. Shares a build with the Pro proposal's forecast; D32. Needs L12; checked against L18. |
 | L12 | Novelty-weighted mastery; unseen-first draws; a held-out set | ⬜ | Proposed | `learning-review.md` §3.2; D33. |
 | L13 | The Tutor's scheduler behind the study plan, every ready exam | ⬜ | Proposed | `learning-review.md` §3.3. Merges L3, L5, L6; reuses `lib/tutor/memory.ts`, `log.ts`, `scheduler.ts`. |
@@ -1246,7 +1282,7 @@ Subplans: `daily-plan-email.md`, `daily-podcast.md`, `leagues.md`, `seo.md`,
 
 | ID | Item | Status | Tier | Notes |
 |---|---|---|---|---|
-| G1 | Confirm the daily email sends | 🟢 built; live state unknown | **Now** | Maintainer: Resend, the secrets, the smoke test. Record the outcome in the doc. |
+| G1 | Confirm the daily email sends | 🟢 built; live state unknown | **Now** | Maintainer: Resend, the secrets, the smoke test. Record the outcome in the doc. 2026-12-08: the one opt-in has never been sent an email. The email is Pro only, so a free reader has no reminder at all (G11, D43). |
 | G10 | **The daily podcast** (Pro) | 🟢 built 2026-11-02; nothing recorded yet | Now | `daily-podcast.md`. Today's Study Plan read aloud: each concept's definition, two formulas, a few bullets, *The idea* and first exam trap, from its page through the Listen pipeline, with fixed links between (no model). Clips are shared and named by script hash; the browser joins them into one track. Played from the plan card and the email's Listen button; keeps playing across the app and on the lock screen. Kokoro-82M (`af_heart`) records nightly in Actions. Maintainer: apply the bucket migration and run the workflow once. Next: ElevenLabs (D35), a personal intro, an RSS feed. |
 | G2 | SEO outside the repo | ⬜ | Next | A path-preserving `wiki.actuarialnotes.com` redirect (today it sends every path to the home page); submitting the sitemap.  Also `VERCEL_DEEP_CLONE=true` on the Vercel project, so every sitemap entry gets its `lastmod` (a shallow clone dates only the last few commits' pages). |
 | G8 | Search: question pages, real 404s, a dated sitemap | ✅ 2026-10-30 | — | Every served question has a page of its own, `/wiki/question/<id>` (stem, options, parts — the answer behind a click into the quiz; `lib/seoQuestions.ts`); a missing exam, concept, resource or question URL answers 404, not a 200 soft 404; sitemap entries carry `lastmod` from git. See `seo.md`. |
@@ -1349,6 +1385,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D40 | What a league **groups by and ranks by**: tier and weekly XP as built, or the exam's sitting and something nearer passing (concepts levelled, plan days kept) | `community-strategy.md` §2–3 | X14, G6 | Built leagues kept, closed to new members |
 | D41 | A live class's **platform, recording and conduct rules**: what is recorded and kept, who moderates, what joining shares | `community-strategy.md` §6 | X14 | Nothing live until decided |
 | D42 | With the quests gone (X17), **where a day's gems come from**: stickers pay gems (a new once-only payment in the database), the answers pay more, or the Gem Shop's prices come down | `gem-economy.md`, `stickers.md` | X17, X15 | Stickers pay nothing; the shop takes about eight times longer |
+| D43 | A **free reminder to come back**: the daily email opened to free accounts (with today's session in place of the plan), a web push (L7), or none | G11 | G11 part 3 | None until decided; the email stays Pro |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1382,8 +1419,9 @@ Where a default is given, sessions build with it until the decision is made.
 
 | Category | Metric | Status |
 |---|---|---|
-| Activation | % of new users finishing a first quiz on day 0 | Instrumented (`lib/funnel.ts`) |
-| Retention | D1 / D7 / D30 return | Instrumented (`day2_return` + GA4) |
+| Activation | % of new users finishing a first quiz on day 0 | Instrumented (`lib/funnel.ts`). 2026-12-08: 30 of 1,530 new visitors finished a quiz; 84 of 193 quiz openers answered |
+| Activation | % of new accounts that set an exam date; first-day practice by days to the sitting | 🟡 15 of 30 accounts set a date (2026-12-08); the split by days to the sitting is G11's |
+| Retention | D1 / D7 / D30 return | Instrumented (`day2_return` + GA4). 2026-12-08: 3.2% of new visitors came back the next day, 8% on any later day |
 | Engagement | Median streak; daily-goal completion | Instrumented |
 | Learning | Per-concept retention: correct on revisit after the decay window | Instrumented (`concept_retention`, L1) |
 | Re-engagement | Daily email → session conversion | Instrumented (`reminder_opened` → `reminder_session`, L1); needs G1 live |
@@ -1532,6 +1570,13 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-12-08, from visitors to practice (G11, D43).** The usage report shows people finding
+  the app and staying at about 100 a week without promotion, and few of them practising (84 of
+  845 answered a question; 3.2% back the next day). Proposed G11: the exam date at sign-up, the
+  first answer (L10, re-measured) and a free reason to come back (D43, since the daily email is
+  Pro only and its one opt-in was never sent). Usage figures added to §2 and §7; G1, L10 and the
+  crawler item updated. Nothing is built or re-ranked.
 
 - **2026-11-30, Leagues Coming soon, and classes (X14).** The maintainer set leagues to
   *Coming soon* and named classes as what a league will be joined for. Built the Coming soon

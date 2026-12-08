@@ -2146,6 +2146,10 @@ compile — don't "clean up" the flagged code as dead.
   `[!trap]` are **note cards** — always open, in the Examiner's report shape (`MarkdownCallout`,
   style guide §7.2b). Nothing callout-shaped goes above the bullets: the opening is read by
   Concept Craft's recipe reader (`pageOpening`, which skips a leading figure) and the SEO lead.
+  `scripts/concept_lint.py` checks the parts of this shape a script can read (figure first, the
+  bold-term opening, examples folded and tagged, one open idea and trap card, no retired parts);
+  `--summary` counts the pages still in the old shape, `--exam <exam>` one exam's. CI runs it
+  report-only (`content-validation.yml`). Tests: `scripts/test_concept_lint.py`.
   `Resources/Books/` pages have their own skill, `resource-pages`.
 - Exam pages use callout blocks (`> [!example]-`) listing learning objectives with weight
   percentages, e.g. `{23-30%}`. The app draws each as a card (`lib/examPage.ts`): the lines

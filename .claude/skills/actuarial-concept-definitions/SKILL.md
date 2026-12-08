@@ -337,9 +337,17 @@ bullets answer it, each a claim with its reason.
    ```bash
    python3 .claude/skills/actuarial-concept-definitions/validate_links.py \
        --exam "Exam P-1 (SOA)" --questions exam-p
+   python3 scripts/concept_lint.py "Concepts/<page>.md"
    python3 scripts/verify_check.py --sync "Concepts/<page>.md"
    python3 scripts/validate_content.py
    ```
+
+   `concept_lint.py` checks the parts of the shape a script can read: the
+   figure first, the definition opening the page with its bold term, examples
+   folded and tagged (and split past 25 words), one open idea card titled *The
+   idea*, at most one open trap, no retired parts, no table in a bullet.
+   `--exam "<exam>"` lints the pages an exam's syllabus links; `--summary`
+   counts the findings and the pages still in the old shape.
 
    If you added or renamed a file, also `cd quiz && npm run build && npm test`.
 7. **Re-quote the answerability record** once the maintainer has approved the
@@ -388,7 +396,7 @@ Every sentence a reader sees follows `docs/writing-style.md`: true to its source
 - [ ] Worked numbers recomputed in code
 - [ ] All `[[links]]` resolve, to the right namesake
 - [ ] Frontmatter holds only `aliases:` (if needed) and the synced `verification:`
-- [ ] `validate_links.py`, `verify_check.py --sync` and `validate_content.py` pass
+- [ ] `concept_lint.py`, `validate_links.py`, `verify_check.py --sync` and `validate_content.py` pass
 - [ ] Answerability requirements on the page checked (`page_quotes.py`), re-quoted after approval
 
 ## After bulk additions

@@ -17,6 +17,9 @@ name: Content Validation
 # The third gates the resource pages (docs/resource-pages.md): every
 # Resources/Books/ page in the one shape the standard defines, its syllabus
 # callout matching the exam pages, its sources named (scripts/resource_lint.py).
+# The same job reports the concept pages against the shape the
+# actuarial-concept-definitions skill sets (scripts/concept_lint.py), without
+# failing yet.
 #
 # The fourth holds the simulated learner (docs/simulated-learner.md) to its
 # isolation guarantee: no question's solution reaches the learner. It runs on
@@ -37,6 +40,7 @@ on:
       - 'scripts/validate_content.py'
       - 'scripts/syllabus_*.py'
       - 'scripts/resource_*.py'
+      - 'scripts/concept_lint.py'
       - 'scripts/vault_links.py'
       - 'scripts/publication_readiness.py'
       - 'scripts/answerability_lib.py'
@@ -60,6 +64,7 @@ on:
       - 'scripts/validate_content.py'
       - 'scripts/syllabus_*.py'
       - 'scripts/resource_*.py'
+      - 'scripts/concept_lint.py'
       - 'scripts/vault_links.py'
       - 'scripts/publication_readiness.py'
       - 'scripts/answerability_lib.py'
@@ -128,6 +133,12 @@ jobs:
       # Standard library only (resource_extract.py, which needs PyMuPDF, is not run here).
       - name: Lint resource pages
         run: python3 scripts/resource_lint.py
+
+      # The concept-page shape (the actuarial-concept-definitions skill). Report only for
+      # now: the pages still in the old shape are listed, and the step never fails. Drop
+      # --report-only once the backlog is cleared, to make it a gate.
+      - name: Lint concept pages (report only)
+        run: python3 scripts/concept_lint.py --quiet --report-only
 
       # The Assumptions Bank (docs/assumptions-bank.md). Stdlib only: `--against`, which
       # reads a document, is run by whoever transcribes a set, not here.

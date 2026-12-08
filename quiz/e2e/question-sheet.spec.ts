@@ -85,11 +85,19 @@ test.describe('question spreadsheet', () => {
     const sheet = page.getByRole('dialog', { name: 'Spreadsheet for this question' })
     await expect(page.locator('html')).toHaveAttribute('data-question-sheet', 'docked')
 
-    await sheet.getByRole('button', { name: 'Pop out' }).click()
+    await sheet.getByRole('button', { name: 'More for this spreadsheet' }).click()
+    await sheet.getByRole('menuitem', { name: 'Pop out' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-question-sheet', 'popped')
     await expect(sheet.getByRole('separator', { name: 'Resize the window' })).toBeVisible()
 
-    await sheet.getByRole('button', { name: 'Dock beside the question' }).click()
+    await sheet.getByRole('button', { name: 'More for this spreadsheet' }).click()
+    await sheet.getByRole('menuitem', { name: 'Dock beside the question' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-question-sheet', 'docked')
+
+    // Full screen covers the page, and Esc brings it back.
+    await sheet.getByRole('button', { name: 'Full screen' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-question-sheet', 'full')
+    await sheet.getByRole('button', { name: 'Exit full screen' }).click()
     await expect(page.locator('html')).toHaveAttribute('data-question-sheet', 'docked')
     await sheet.getByRole('button', { name: 'Close spreadsheet' }).click()
     await expect(sheet).toHaveCount(0)

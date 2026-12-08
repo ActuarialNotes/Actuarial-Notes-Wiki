@@ -65,10 +65,15 @@ syllabi). Those two banks open the same pane under a profile of their own (below
 - **No zoom.** A phone zooms in on a field under 16px when it is focused, so the entry line is
   18px and, on a touch screen, the grid's cell editor, formula bar and name box are 16px
   (`index.css`).
-- **Pop out.** On a wide screen the header's pop-out button lifts the sheet into a window of its own,
+- **The header** is the concept reader's: *Spreadsheet* in its title size, the exam-day rules as a
+  dropdown, then three 44px round buttons. **More** (⋯) holds Pop out or Dock beside the question,
+  Download as .xlsx and Reset sheet (Reset asks first, inside the menu). **Full screen** spreads the
+  sheet over the whole screen, docked or popped, on a phone too, until it is pressed again or Esc;
+  the page reads `data-question-sheet="full"` meanwhile. **Close** is last.
+- **Pop out.** On a wide screen More's Pop out lifts the sheet into a window of its own,
   over the question, moved by its title bar and sized by its corner, kept on screen
-  (`clampWindowRect`). The window's place is remembered. Its dock button puts it back. A phone only
-  docks.
+  (`clampWindowRect`). The window's place is remembered. More's Dock beside the question puts it
+  back. A phone only docks.
 - **The question's tables, already in.** Every markdown table in the stem and the parts is laid down
   column A under its caption (the bold line the bank writes above it), a blank row between tables,
   numbers as numbers in the format they were printed in: `\$1,709,000` is 1709000 shown as
@@ -89,7 +94,7 @@ syllabi). Those two banks open the same pane under a profile of their own (below
 
 ## Exam-day rules: Off, Warn, Enforce
 
-The pill in the sheet's header picks how closely the sheet keeps to the exam's spreadsheet:
+The dropdown in the sheet's header picks how closely the sheet keeps to the exam's spreadsheet:
 
 | Rules | What happens |
 |---|---|

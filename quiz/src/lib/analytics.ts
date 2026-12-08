@@ -154,6 +154,8 @@ export interface AnalyticsEventMap {
   first_correct: { mode: string; exam: string }
   concept_collected: { concept: string }
   day2_return: Record<string, never>
+  /** A new account with no exams was asked for its exam and date (lib/signupExamPrompt.ts). Once per account. */
+  exam_prompt_shown: Record<string, never>
 }
 
 export type AnalyticsEvent = keyof AnalyticsEventMap
@@ -570,6 +572,11 @@ export function trackLogin(method: string = 'password') {
 /** Account created (GA4's recommended `sign_up`). Fires at the signup action — once per account. */
 export function trackSignup(method: string = 'password') {
   track('sign_up', { method })
+}
+
+/** A new account was asked for its exam and date (roadmap G11). */
+export function trackExamPromptShown() {
+  track('exam_prompt_shown')
 }
 
 /** First quiz ever started on this device. */

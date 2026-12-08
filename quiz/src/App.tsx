@@ -25,6 +25,7 @@ import ImageFocus from '@/components/ImageFocus'
 import PdfReaderHost from '@/components/PdfReaderHost'
 import { ConceptPopupHost } from '@/components/ConceptPopupHost'
 import { ExamSwitcherHost } from '@/components/switcher/ExamSwitcherHost'
+import { SignupExamPrompt } from '@/components/switcher/SignupExamPrompt'
 import { PracticeOverlayHost } from '@/components/practice/PracticeOverlayHost'
 import FlashcardSync from '@/components/FlashcardSync'
 import { StickerSync } from '@/components/stickers/StickerSync'
@@ -662,6 +663,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             {/* The concept reader, for a page that mounts none of its own. */}
             <ConceptPopupHost />
             <ExamSwitcherHost />
+            {/* A new account with no exams is asked for its exam and date, once (roadmap G11). */}
+            <SignupExamPrompt />
             {/* Today's plan in the exam in focus's colour, on every screen. */}
             <PlanTint />
             <PracticeOverlayHost />

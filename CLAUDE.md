@@ -1743,6 +1743,13 @@ Other important `lib/` modules:
   last two carry one switch, this exam or **All exams**. Pure and tested; the flows are
   `e2e/exam-switcher.spec.ts`. You, the league, Apply, Tools and the one search read the same
   hook. The parked onboarding tour's `quiz-exam-p` target went with the exam list; re-enabling the tour means re-pointing that step.
+  **A new account is asked for its exam at sign-up** (roadmap G11, part 1): an account created
+  in the last 14 days with no exams gets Add an exam once, wherever it lands, never over a
+  session, a game or the sign-in screens, and the answer ends on Today
+  (`lib/signupExamPrompt.ts`, `components/switcher/SignupExamPrompt.tsx`, mounted in `App`;
+  asked is `user_metadata.exam_prompted_at` and the browser's `quiz.examPrompted`; the event is
+  `exam_prompt_shown`; `e2e/signup-exam-prompt.spec.ts`). The e2e fixture's account is created
+  long ago, so no other spec is asked; pass `createdAt` to `signIn` to be.
   **All exams is the exam switcher's last row, Browse all exams** (2026-12-02; the Your exams / All
   exams switch on Study Guides and Practice is gone): it opens `/wiki?exams=all`, or
   `/practice/quiz?exams=all` from Practice — every exam by society (`AllExamsList.tsx`, lazy, over

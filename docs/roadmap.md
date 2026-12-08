@@ -450,7 +450,12 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   subscriber, and an FM account that sat a 30-question Practice Exam on its first day) both came
   within a week of the reader's sitting. That is two accounts, and readers also search more as a
   sitting nears, so it is a lead to measure, not a finding. Three parts, cheapest first:
-  1. **The exam date at sign-up.** A new account with no exams is asked for its exam and date
+  1. **The exam date at sign-up.** ✅ Built 2026-12-08 (`lib/signupExamPrompt.ts`,
+     `components/switcher/SignupExamPrompt.tsx`, `e2e/signup-exam-prompt.spec.ts`): an account
+     created in the last 14 days with no exams is asked once, wherever it lands (never over a
+     session, a game or the sign-in screens), and the answer ends on Today. Asked is kept on the
+     account (`user_metadata.exam_prompted_at`) and in the browser; `exam_prompt_shown` counts
+     it. As proposed: a new account with no exams is asked for its exam and date
      (Add an exam, `AddExamFlow`) before it returns to the page it came from, and lands on Today
      with the days left and today's session (free, sized by time; a Pro account's is Today's Study
      Plan). Today nothing asks: sign-up returns to the page it was opened from (Today when none,
@@ -1576,7 +1581,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
   845 answered a question; 3.2% back the next day). Proposed G11: the exam date at sign-up, the
   first answer (L10, re-measured) and a free reason to come back (D43, since the daily email is
   Pro only and its one opt-in was never sent). Usage figures added to §2 and §7; G1, L10 and the
-  crawler item updated. Nothing is built or re-ranked.
+  crawler item updated. Later the same day the maintainer asked for part 1, and it was built:
+  a new account with no exams is asked for its exam and date once.
 
 - **2026-11-30, Leagues Coming soon, and classes (X14).** The maintainer set leagues to
   *Coming soon* and named classes as what a league will be joined for. Built the Coming soon

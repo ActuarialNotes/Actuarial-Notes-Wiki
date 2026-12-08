@@ -17,6 +17,8 @@ export interface SignedInOptions {
   examProgress?: { exam_id: string; status: string; target_date: string | null }[]
   /** More of the account's `user_metadata`: `{ exam_in_focus: 'FM-2' }`. */
   metadata?: Record<string, unknown>
+  /** When the account was created (ISO). Defaults to long ago, so a spec isn't asked for an exam at sign-up. */
+  createdAt?: string
   /** An active Pro subscription (a `user_subscriptions` row), for Pro-only features. */
   pro?: boolean
   /** An RPC's answer by name, given its arguments. Undefined falls through to null. */
@@ -31,7 +33,7 @@ export async function signIn(page: Page, opts: SignedInOptions = {}) {
     email: 'ada@example.com',
     user_metadata: { display_name: opts.displayName ?? 'Ada', ...opts.metadata },
     app_metadata: { provider: 'email' },
-    created_at: '2026-01-01T00:00:00Z',
+    created_at: opts.createdAt ?? '2026-01-01T00:00:00Z',
   }
   const session = {
     access_token: 'e2e-access-token',

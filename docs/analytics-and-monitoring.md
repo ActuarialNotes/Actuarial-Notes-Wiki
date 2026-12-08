@@ -150,6 +150,7 @@ backed, unit-tested). Call sites:
 | `first_correct` | `Quiz.tsx`, on first correct answer | `reachMilestone` |
 | `concept_collected` | `stores/quizStore.ts` (`collectLevelledConcepts`), when a concept's first Level 1 collects its card | `reachMilestone` |
 | `day2_return` | `main.tsx`, on boot | `recordVisitAndCheckDay2` (once/device) |
+| `exam_prompt_shown` | `components/switcher/SignupExamPrompt.tsx` | A new account with no exams was asked for its exam and date (`lib/signupExamPrompt.ts`, roadmap G11); once per account |
 
 `day2_return` fires the first time a user opens the app on a **later calendar
 day** than their first-ever visit — the D1 return signal.

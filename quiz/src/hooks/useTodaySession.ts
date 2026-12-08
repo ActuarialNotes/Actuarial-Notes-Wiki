@@ -385,7 +385,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   }, [length, today, saveLength])
 
   const mistakeById = useMemo(() => new Map(mistakes.map(m => [m.question.id, m])), [mistakes])
-  const view = useMemo(() => {
+  const keptView = useMemo(() => {
     if (!sessionIsCurrent(stored, today, choice, planQuestions !== null)) return null
     return readSession(stored, {
       // Until the misses have loaded nothing reads as fixed.
@@ -397,10 +397,61 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     })
   }, [stored, today, choice, planQuestions, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday])
 
-  const shownOptions = useMemo(
-    () => optionsWithKept(options, sessionIsCurrent(stored, today, choice, planQuestions !== null) ? stored : null),
-    [options, stored, today, choice, planQuestions],
+  /**
+   * What Start would draw now from what is left of the session: the same
+   * inputs the quiz is launched with, so the card's minutes are the minutes
+   * Start's quiz takes. Null with nothing askable (an exam with no bank).
+   */
+  const drawInput = useCallback((v: SessionView) => {
+    const { fixIds, concepts } = sessionRemaining(v)
+    const askable = concepts.filter(c => quizzable.has(c.toLowerCase()))
+    const learn = new Set(
+      v.steps.filter(s => s.kind === 'learn').flatMap(s => s.items.map(i => i.key.toLowerCase())),
+    )
+    // Today's plan covers each concept once, the misses counting for the
+    // concepts they are on. A length in minutes wants one question for each
+    // concept still to do, whether or not a question is tagged with its name,
+    // so it tops up to that.
+    const fill = choice !== PLAN_LENGTH
+    const count = fill ? concepts.length : 0
+    const learnAskable = askable.filter(c => learn.has(c.toLowerCase()))
+    return {
+      fixIds, concepts, askable, learnAskable, count, fill,
+      input: {
+        questions: examQuestions,
+        fix: fixIds.map(id => ({ id, concept: mistakeById.get(id)?.problemConcepts[0]?.name ?? null })),
+        learn: learnAskable,
+        review: askable.filter(c => !learn.has(c.toLowerCase())),
+        count,
+        fill,
+        seenIds: todayAnsweredIds,
+        history,
+        standings,
+      },
+    }
+  }, [quizzable, choice, examQuestions, mistakeById, todayAnsweredIds, history, standings])
+
+  /**
+   * The minutes left: today's plan is sized by the quiz Start would draw now
+   * (what is done drops out of it); a length in minutes is the length chosen.
+   */
+  const minutesLeft = useMemo(() => {
+    if (!keptView || choice !== PLAN_LENGTH || keptView.finished || examQuestions.length === 0) return null
+    const d = drawInput(keptView)
+    if (d.fixIds.length === 0 && d.askable.length === 0) return null
+    const ids = drawSessionQuiz(d.input).ids.length
+    return ids > 0 ? sessionMinutes(ids, secondsEach) : null
+  }, [keptView, choice, examQuestions.length, drawInput, secondsEach])
+
+  const view = useMemo(
+    () => (keptView && minutesLeft !== null && minutesLeft !== keptView.minutes ? { ...keptView, minutes: minutesLeft } : keptView),
+    [keptView, minutesLeft],
   )
+
+  const shownOptions = useMemo(() => {
+    const kept = sessionIsCurrent(stored, today, choice, planQuestions !== null) ? stored : null
+    return optionsWithKept(options, kept && minutesLeft !== null ? { ...kept, minutes: minutesLeft } : kept)
+  }, [options, stored, today, choice, planQuestions, minutesLeft])
 
   // ── Launching ─────────────────────────────────────────────────────────────
   const [launching, setLaunching] = useState(false)
@@ -428,44 +479,23 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   const [intro, setIntro] = useState<{ plan: SessionQuizPlan; minutes: number; go: () => void } | null>(null)
   const start = useCallback(() => {
     if (!view || launching || intro) return
-    const { fixIds, concepts } = sessionRemaining(view)
-    const askable = concepts.filter(c => quizzable.has(c.toLowerCase()))
+    const { fixIds, concepts, askable, learnAskable, count, fill, input } = drawInput(view)
     if (fixIds.length === 0 && askable.length === 0) {
       // An exam with no question bank: the session is its reading.
       const first = concepts[0] ?? sessionWalk(view)[0]
       if (first) openConcept(first)
       return
     }
-    const learn = new Set(
-      view.steps.filter(s => s.kind === 'learn').flatMap(s => s.items.map(i => i.key.toLowerCase())),
-    )
-    // Today's plan covers each concept once, the misses counting for the
-    // concepts they are on. A length in minutes wants one question for each
-    // concept still to do, whether or not a question is tagged with its name,
-    // so it tops up to that. The quiz is drawn here, so the intro can show the
-    // draw that is then asked.
-    const fill = choice !== PLAN_LENGTH
-    const count = fill ? concepts.length : 0
-    const learnAskable = askable.filter(c => learn.has(c.toLowerCase()))
+    // The quiz is drawn here, so the intro can show the draw that is then asked.
     // The draw's module is fetched on Start: it is not part of Today's first paint.
     void import('@/lib/sessionIntro').then(({ hasIntro, planSessionQuiz }) => {
-      const plan = planSessionQuiz({
-        questions: examQuestions,
-        fix: fixIds.map(id => ({ id, concept: mistakeById.get(id)?.problemConcepts[0]?.name ?? null })),
-        learn: learnAskable,
-        review: askable.filter(c => !learn.has(c.toLowerCase())),
-        count,
-        fill,
-        seenIds: todayAnsweredIds,
-        history,
-        standings,
-      })
+      const plan = planSessionQuiz(input)
       const go = () => launch(fixIds, askable, learnAskable, count, plan)
       const minutes = fill ? view.minutes : sessionMinutes(plan.ids.length, secondsEach)
       if (hasIntro(plan)) setIntro({ plan, minutes, go })
       else go()
     }, () => launch(fixIds, askable, learnAskable, count))
-  }, [view, launching, intro, quizzable, launch, openConcept, examQuestions, mistakeById, todayAnsweredIds, history, standings, choice, secondsEach])
+  }, [view, launching, intro, drawInput, launch, openConcept, secondsEach])
   const finishIntro = useCallback(() => {
     if (!intro) return
     intro.go()

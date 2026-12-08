@@ -13,6 +13,15 @@ describe('windowWeeks', () => {
     expect(weeks[2][1]).toMatchObject({ date: '2027-01-26', inWindow: false })
     expect(weeks.flat().filter(d => d.inWindow)).toHaveLength(12)
   })
+
+  it('leaves out the weeks of a long window already gone', () => {
+    // A DISC window, Oct 15 – Dec 15, 2026, on Monday Nov 23.
+    const weeks = windowWeeks('2026-10-15', '2026-12-15', '2026-11-23')
+    expect(weeks[0][0]).toMatchObject({ date: '2026-11-23', inWindow: true, open: true })
+    expect(weeks).toHaveLength(4)
+    // On a Thursday the week's past days stay, closed.
+    expect(windowWeeks('2026-10-15', '2026-12-15', '2026-11-26')[0][0]).toMatchObject({ date: '2026-11-23', open: false })
+  })
 })
 
 describe('inWindow', () => {

@@ -251,7 +251,8 @@ function windowDays(s: ExamSitting): number {
  * The next sittings of an exam, from the published table: at most `limit`,
  * soonest first, one per start date (Exam P's paper day opens its CBT window;
  * the window is the row kept). A row longer than a sitting's window is a
- * registration span, not a sitting, and is left out. An exam with no row to
+ * registration span, not a sitting, and is left out, unless it is marked a
+ * test window (the DISCs'). An exam with no row to
  * come gets an empty list, and the screen then offers only "Another date" and
  * "Not sure yet".
  */
@@ -266,7 +267,7 @@ export function offeredSittings(
   for (const s of sittings) {
     if (s.examId !== key) continue
     if ((s.endDate ?? s.startDate) < todayISO) continue
-    if (windowDays(s) > MAX_EXAM_WINDOW_DAYS) continue
+    if (windowDays(s) > MAX_EXAM_WINDOW_DAYS && !s.testWindow) continue
     const kept = byStart.get(s.startDate)
     if (!kept || windowDays(s) > windowDays(kept)) byStart.set(s.startDate, s)
   }

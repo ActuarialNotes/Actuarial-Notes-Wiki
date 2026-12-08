@@ -160,6 +160,16 @@ describe('the sittings offered', () => {
     ])
   })
 
+  it('include a months-long test window marked as one (the DISCs)', () => {
+    const disc: ExamSitting[] = [
+      { examId: 'DISC', format: 'CBT', startDate: '2026-10-15', endDate: '2026-12-15', registrationDeadline: null, testWindow: true },
+    ]
+    expect(offeredSittings('DISC', TODAY, disc)).toEqual([
+      { id: '2026-10-15', label: expect.any(String), date: '2026-11-23', daysAway: 0, endDate: '2026-12-15' },
+    ])
+    expect(offeredSittings('CAS-IA', new Date(2026, 11, 7)).map(o => o.endDate)).toEqual(['2026-12-15'])
+  })
+
   it('are always rows of the published table', () => {
     const today = new Date(2026, 10, 23)
     for (const key of new Set(EXAM_SITTINGS.map(s => s.examId))) {

@@ -64,7 +64,30 @@ test('Add an exam is a popup over the page, closed by its Close button or the pa
   await expect(page.getByTestId('today-add-exam')).toBeVisible()
 })
 
+test('a DISC offers its test window, open now, and with Pro asks which day', async ({ page }) => {
+  await signIn(page, { pro: true })
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  const add = page.getByTestId('add-exam')
+  await add.getByRole('button', { name: 'CAS' }).click()
+  await add.getByRole('button', { name: /^DISC-DA/ }).click()
+  const date = page.getByTestId('exam-date')
+  // The 2026 Syllabus of Basic Education's Oct 15 – Dec 15 window, then the two that need none.
+  await expect(date.getByRole('radio')).toHaveCount(3)
+  await expect(date.getByRole('radio').first()).toBeChecked()
+  await expect(date.getByRole('radio').first()).toContainText('Open now')
+  const day = date.getByTestId('exam-day')
+  // The weeks already gone are left out.
+  await expect(day.getByRole('button', { name: /November 22/ })).toHaveCount(0)
+  await expect(day.getByRole('button', { name: /November 23/ })).toHaveAttribute('aria-pressed', 'true')
+  await day.getByRole('button', { name: /December 10/ }).click()
+  await expect(day.getByRole('button', { name: /December 10/ })).toHaveAttribute('aria-pressed', 'true')
+  await page.screenshot({ path: test.info().outputPath('disc-window.png'), fullPage: false })
+})
+
 test('an exam with no sitting on file offers only Another date and Not sure yet', async ({ page }) => {
+  // After the DISCs' last published window (Oct 15 – Dec 15, 2026).
+  await page.clock.setFixedTime(new Date('2026-12-20T10:00:00'))
   await page.goto('/dashboard')
   await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
   const add = page.getByTestId('add-exam')

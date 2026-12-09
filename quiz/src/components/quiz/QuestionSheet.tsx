@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Workbook, type WorkbookInstance } from '@fortune-sheet/react'
 import '@fortune-sheet/react/dist/index.css'
-import { AlertTriangle, Calculator, ChevronDown, Download, ExternalLink, PanelRight, RotateCcw, Sheet as SheetIcon, X } from 'lucide-react'
+import { AlertTriangle, Calculator, ChevronDown, Download, ExternalLink, Maximize2, Minimize2, MoreHorizontal, PanelRight, RotateCcw, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CheckMark } from '@/components/CheckMark'
-import { INK_MENU, INK_MENU_DETAIL, INK_MENU_HEADING, PICK, inkMenuItem } from '@/components/ui/ink'
+import { INK_MENU, INK_MENU_DETAIL, INK_MENU_HEADING, INK_MENU_ICON, inkChevron, inkMenuDanger, inkMenuItem, inkTrigger } from '@/components/ui/ink'
+import { PANE_SHELL } from '@/components/ui/SheetHandle'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { useContainTouches, useSheetTouchScroll } from '@/hooks/useSheetTouchScroll'
 import { useQuestionSheetStore } from '@/stores/questionSheetStore'
@@ -37,6 +38,12 @@ import { formulaRefs } from '@/lib/formulaRefs'
  * readable beside it, or as a sheet up from the bottom of a narrow one. **Pop
  * out** lifts it into a window of its own, moved by its title bar and sized by
  * its corner, which is how the test driver's tools sit over the question.
+ * **Full screen** (the concept reader's focus toggle) spreads it over the whole
+ * screen, docked or popped, until it is pressed again or Esc.
+ *
+ * The header is the concept reader's: the name, then the exam-day rules as a
+ * dropdown, and More (pop out or dock, download, reset), full screen and close
+ * as 44px round buttons.
  *
  * The sheet starts with the question's own tables (`questionWorkbook`) and is
  * kept per question with the quiz session. The exam day's rules — Off, Warn,
@@ -147,6 +154,8 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   const rules: SheetRules = choices.includes(storedRules) ? storedRules : 'off'
   const descriptions = profile.functionList ? DESCRIPTIONS : keyDescriptions(profile.blockedKeys)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const [full, setFull] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const [resetCount, setResetCount] = useState(0)
   const [notice, setNotice] = useState<string | null>(null)
@@ -194,7 +203,9 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   // out from under it (index.css, `.question-sheet-host`).
   useEffect(() => {
     const root = document.documentElement
-    if (view === 'docked') {
+    if (full) {
+      root.dataset.questionSheet = 'full'
+    } else if (view === 'docked') {
       root.dataset.questionSheet = 'docked'
       root.style.setProperty('--question-sheet-width', `${dockWidth}px`)
       root.style.setProperty('--question-sheet-height', `${dockHeight}px`)
@@ -206,7 +217,20 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
       root.style.removeProperty('--question-sheet-width')
       root.style.removeProperty('--question-sheet-height')
     }
-  }, [view, dockWidth, dockHeight])
+  }, [full, view, dockWidth, dockHeight])
+
+  // Esc leaves full screen, unless a cell is being typed in (Esc cancels that).
+  useEffect(() => {
+    if (!full) return
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== 'Escape' || menuOpen || moreOpen) return
+      const t = e.target as HTMLElement | null
+      if (t?.closest('input, textarea, [contenteditable="true"]')) return
+      setFull(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [full, menuOpen, moreOpen])
 
   // Fortune-sheet measures its box on a window resize only, so a pane dragged
   // wider or a window popped out would keep the old canvas. Tell it.
@@ -478,6 +502,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     pending.current = null
     onWorkbookChange(question.id, null)
     setConfirmReset(false)
+    setMoreOpen(false)
     setResetCount(n => n + 1)
   }
 
@@ -486,19 +511,35 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     downloadWorkbook(`${question.id}.xlsx`, toXlsxSheets(file))
   }
 
-  // Close the rules menu on an outside press.
+  // Close a menu on an outside press, or on Esc.
   const menuRef = useRef<HTMLDivElement>(null)
+  const moreRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (!menuOpen) return
+    if (!menuOpen && !moreOpen) return
     function onDown(e: PointerEvent) {
-      if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false)
+      const target = e.target as Node
+      if (menuOpen && !menuRef.current?.contains(target)) setMenuOpen(false)
+      if (moreOpen && !moreRef.current?.contains(target)) { setMoreOpen(false); setConfirmReset(false) }
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== 'Escape') return
+      e.stopPropagation()
+      setMenuOpen(false)
+      setMoreOpen(false)
+      setConfirmReset(false)
     }
     document.addEventListener('pointerdown', onDown)
-    return () => document.removeEventListener('pointerdown', onDown)
-  }, [menuOpen])
+    window.addEventListener('keydown', onKey, true)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('keydown', onKey, true)
+    }
+  }, [menuOpen, moreOpen])
 
   // ── Frame ─────────────────────────────────────────────────────────────────
-  const frameStyle = view === 'popped'
+  const frameStyle = full
+    ? { bottom: keyboardInset || undefined }
+    : view === 'popped'
     ? { left: rect.x, top: rect.y, width: rect.width, height: rect.height }
     : narrow
       ? {
@@ -509,7 +550,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
       : { width: dockWidth }
 
   function dragWindow(e: ReactPointerEvent) {
-    if ((e.target as HTMLElement).closest('button')) return
+    if ((e.target as HTMLElement).closest('button, a, [role="menu"]')) return
     const start = rect
     let last = start
     startDrag(e, (dx, dy) => {
@@ -539,8 +580,9 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     }
   }
 
-  const dot = rules === 'off' ? 'bg-muted-foreground' : rules === 'warn' ? 'bg-amber-500' : 'bg-[var(--exam-accent-vivid,hsl(var(--foreground)))]'
   const mine = selected?.questionId === question.id ? selected : null
+  const popped = view === 'popped' && !full
+  const docked = view === 'docked' && !full
 
   return (
     <div
@@ -550,61 +592,60 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
       data-math-magnify="none"
       data-image-zoom="none"
       data-own-keys
+      data-full={full || undefined}
       className={cn(
-        'fixed z-40 flex flex-col overscroll-contain bg-background text-foreground',
-        view === 'popped'
-          ? 'rounded-xl border border-border shadow-2xl'
-          : narrow
-            ? 'inset-x-0 bottom-0 rounded-t-2xl border-t border-border shadow-[0_-12px_40px_rgba(0,0,0,0.25)]'
-            : 'inset-y-0 right-0 border-l border-border',
+        'fixed flex flex-col overscroll-contain bg-ground text-foreground',
+        full
+          ? 'inset-0 z-[60]'
+          : popped
+            ? 'z-40 rounded-[22px] border-[1.5px] border-foreground shadow-2xl'
+            : narrow
+              ? cn('inset-x-0 bottom-0 z-40', PANE_SHELL)
+              : 'inset-y-0 right-0 z-40 border-l-[1.5px] border-foreground',
       )}
       style={frameStyle}
     >
       {/* Resize handle: the left edge docked on the right, the top edge docked below. */}
-      {view === 'docked' && (
+      {docked && (
         <div
           role="separator"
           aria-orientation={narrow ? 'horizontal' : 'vertical'}
           aria-label="Resize the spreadsheet"
           onPointerDown={resizeDock}
           className={cn(
-            'absolute z-10 flex items-center justify-center touch-none',
-            narrow ? 'inset-x-0 -top-1 h-5 cursor-ns-resize' : 'inset-y-0 -left-1.5 w-3 cursor-ew-resize',
+            'z-10 flex touch-none items-center justify-center',
+            narrow ? 'shrink-0 cursor-ns-resize pb-1 pt-2.5' : 'absolute inset-y-0 -left-1.5 w-3 cursor-ew-resize',
           )}
         >
-          <span className={cn('rounded-full bg-border', narrow ? 'mt-2 h-1.5 w-10' : 'h-10 w-1.5')} />
+          <span className={cn('rounded-full', narrow ? 'h-1 w-10 bg-foreground' : 'h-10 w-1.5 bg-border')} />
         </div>
       )}
 
       <header
-        onPointerDown={view === 'popped' ? dragWindow : undefined}
+        onPointerDown={popped ? dragWindow : undefined}
         className={cn(
-          'flex h-12 shrink-0 items-center gap-1 border-b border-border pl-3 pr-1.5',
-          narrow && view === 'docked' && 'mt-2',
-          view === 'popped' && 'cursor-move rounded-t-xl bg-muted/40 touch-none',
+          'relative z-30 flex h-14 shrink-0 items-center gap-1 border-b border-border pl-4 pr-2 sm:h-16 sm:pl-5',
+          popped && 'cursor-move touch-none',
+          full && 'pt-[env(safe-area-inset-top)] box-content',
         )}
       >
-        <SheetIcon className="h-4 w-4 shrink-0 text-[var(--exam-accent,currentColor)]" aria-hidden="true" />
-        <span className="mr-1 truncate text-sm font-semibold">Spreadsheet</span>
+        <h2 className="mr-1 min-w-0 truncate text-lg font-bold sm:text-xl">Spreadsheet</h2>
 
-        <div ref={menuRef} className="relative">
+        <div ref={menuRef} className="relative min-w-0">
           <button
             type="button"
-            onClick={() => setMenuOpen(o => !o)}
+            onClick={() => { setMenuOpen(o => !o); setMoreOpen(false) }}
             aria-haspopup="menu"
             aria-expanded={menuOpen}
-            className={cn(
-              'inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-2.5 text-xs font-medium transition-colors',
-              menuOpen ? PICK : 'hover:bg-muted',
-            )}
+            title="Exam-day rules"
+            className={inkTrigger(menuOpen, 'max-w-full')}
           >
-            <span className={cn('h-2 w-2 rounded-full', dot)} aria-hidden="true" />
-            <span className="hidden sm:inline">{profile.name} ·</span>
-            <span className="font-semibold">{SHEET_RULES_LABEL[rules]}</span>
-            <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', menuOpen && 'rotate-180')} aria-hidden="true" />
+            <span className="hidden truncate font-normal sm:inline">{profile.name} ·</span>
+            <span>{SHEET_RULES_LABEL[rules]}</span>
+            <ChevronDown className={inkChevron(menuOpen)} aria-hidden="true" />
           </button>
           {menuOpen && (
-            <div role="menu" className={cn(INK_MENU, 'absolute left-0 top-10 z-20 w-80')}>
+            <div role="menu" data-overlay-sound="menu" className={cn(INK_MENU, 'absolute left-0 top-full z-20 mt-1.5 w-80 max-w-[calc(100vw-2rem)]')}>
               <p className={INK_MENU_HEADING}>Exam-day rules · {profile.name}</p>
               {choices.map(r => (
                 <button
@@ -637,24 +678,69 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
 
         <div className="flex-1" />
 
-        {confirmReset ? (
-          <span className="flex items-center gap-1 text-xs">
-            <span className="hidden text-muted-foreground sm:inline">Reset to the question’s tables?</span>
-            <button type="button" onClick={reset} className="h-8 rounded-md px-2 font-semibold hover:bg-muted">Reset</button>
-            <button type="button" onClick={() => setConfirmReset(false)} className="h-8 rounded-md px-2 hover:bg-muted">Cancel</button>
-          </span>
-        ) : (
-          <>
-            <IconButton label="Reset sheet" onClick={() => setConfirmReset(true)}><RotateCcw className="h-4 w-4" /></IconButton>
-            <IconButton label="Download as .xlsx" onClick={download}><Download className="h-4 w-4" /></IconButton>
-            {!narrow && (
-              view === 'docked'
-                ? <IconButton label="Pop out" onClick={() => setView('popped')}><ExternalLink className="h-4 w-4" /></IconButton>
-                : <IconButton label="Dock beside the question" onClick={() => setView('docked')}><PanelRight className="h-4 w-4" /></IconButton>
-            )}
-            <IconButton label="Close spreadsheet" onClick={onClose}><X className="h-4 w-4" /></IconButton>
-          </>
-        )}
+        <div ref={moreRef}>
+          <HeaderButton
+            label="More for this spreadsheet"
+            title="More"
+            onClick={() => { setMoreOpen(o => !o); setMenuOpen(false); setConfirmReset(false) }}
+            expanded={moreOpen}
+          >
+            <MoreHorizontal className="h-[22px] w-[22px]" />
+          </HeaderButton>
+          {moreOpen && (
+            <div role="menu" data-overlay-sound="menu" className={cn(INK_MENU, 'absolute right-2 top-full z-20 mt-1.5 w-72 max-w-[calc(100%-1rem)]')}>
+              {confirmReset ? (
+                <>
+                  <p className={INK_MENU_HEADING}>Reset to the question’s tables? Your working on this sheet goes.</p>
+                  <button type="button" role="menuitem" onClick={reset} className={inkMenuDanger()}>
+                    <span className={INK_MENU_ICON}><RotateCcw /></span>
+                    Reset
+                  </button>
+                  <button type="button" role="menuitem" onClick={() => setConfirmReset(false)} className={inkMenuItem()}>
+                    <span className={INK_MENU_ICON} aria-hidden />
+                    Cancel
+                  </button>
+                </>
+              ) : (
+                <>
+                  {!narrow && !full && (
+                    view === 'docked'
+                      ? (
+                        <button type="button" role="menuitem" onClick={() => { setView('popped'); setMoreOpen(false) }} className={inkMenuItem()}>
+                          <span className={INK_MENU_ICON}><ExternalLink /></span>
+                          Pop out
+                        </button>
+                      ) : (
+                        <button type="button" role="menuitem" onClick={() => { setView('docked'); setMoreOpen(false) }} className={inkMenuItem()}>
+                          <span className={INK_MENU_ICON}><PanelRight /></span>
+                          Dock beside the question
+                        </button>
+                      )
+                  )}
+                  <button type="button" role="menuitem" onClick={() => { download(); setMoreOpen(false) }} className={inkMenuItem()}>
+                    <span className={INK_MENU_ICON}><Download /></span>
+                    Download as .xlsx
+                  </button>
+                  <button type="button" role="menuitem" onClick={() => setConfirmReset(true)} className={inkMenuItem()}>
+                    <span className={INK_MENU_ICON}><RotateCcw /></span>
+                    Reset sheet
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+        <HeaderButton
+          label={full ? 'Exit full screen' : 'Full screen'}
+          title={full ? 'Exit full screen (Esc)' : 'Full screen'}
+          pressed={full}
+          onClick={() => { setFull(v => !v); setMoreOpen(false); setMenuOpen(false) }}
+        >
+          {full ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
+        </HeaderButton>
+        <HeaderButton label="Close spreadsheet" onClick={onClose}>
+          <X className="h-5 w-5" strokeWidth={2.5} />
+        </HeaderButton>
       </header>
 
       <div
@@ -679,7 +765,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
 
       {keypadOn && notice && (
         <p className="flex shrink-0 items-center gap-1.5 border-t border-border px-3 py-1.5 text-xs" aria-live="polite">
-          <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
+          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
           <span className="truncate">{notice}</span>
         </p>
       )}
@@ -701,20 +787,20 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
           onHide={hideKeypad}
         />
       ) : (
-      <footer className={cn('flex min-h-9 shrink-0 items-center justify-between gap-3 border-t border-border px-3 text-xs', view === 'popped' && 'rounded-b-xl')}>
+      <footer className={cn('flex min-h-12 shrink-0 items-center justify-between gap-3 border-t border-border pl-4 pr-2 text-sm', (full || narrow) && 'pb-[env(safe-area-inset-bottom)]')}>
         <span className="truncate text-muted-foreground">
           {mine ? <><span className="font-semibold text-foreground">{mine.address}</span>{mine.value && <> · {mine.value}</>}</> : 'Select a cell to insert it into your answer'}
         </span>
         <span className="flex min-w-0 items-center gap-2" aria-live="polite">
           {notice ? (
             <span className="flex items-center gap-1.5 truncate text-foreground">
-              <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
+              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
               <span className="truncate">{notice}</span>
             </span>
           ) : flagged.length > 0 ? (
             <>
               <span className="flex items-center gap-1.5 truncate text-amber-700 dark:text-amber-300">
-                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">
                   {flagged.length === 1
                     ? `${flagged[0].address} uses ${flagged[0].functions.join(', ')}, which ${profile.name} doesn’t have`
@@ -730,7 +816,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
             <button
               type="button"
               onClick={() => { editCell.current = focus.current && { ...focus.current }; setEntry(readyEntry(editCell.current ? contentOf(editCell.current.row, editCell.current.column) : '')); setKeypad(true) }}
-              className="-mr-1.5 flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2 font-semibold hover:bg-muted"
+              className="flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-base font-semibold hover:bg-foreground/10"
             >
               <Calculator className="h-4 w-4" aria-hidden="true" />
               Keypad
@@ -740,7 +826,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
       </footer>
       )}
 
-      {view === 'popped' && (
+      {popped && (
         <div
           role="separator"
           aria-label="Resize the window"
@@ -756,14 +842,26 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   )
 }
 
-function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+/** A header button: the concept reader's 44px round one. */
+function HeaderButton({ label, title, onClick, expanded, pressed, children }: {
+  label: string
+  title?: string
+  onClick: () => void
+  /** For a button that opens a menu. */
+  expanded?: boolean
+  pressed?: boolean
+  children: React.ReactNode
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={label}
-      title={label}
-      className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+      title={title ?? label}
+      aria-haspopup={expanded === undefined ? undefined : 'menu'}
+      aria-expanded={expanded}
+      aria-pressed={pressed}
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {children}
     </button>

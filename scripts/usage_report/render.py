@@ -383,6 +383,9 @@ def watchlist_table(F: dict) -> str:
             total += f' · {plural(w["practice_exams"], "practice exam")}'
         exam = (f'{esc(w["exam"])}, {fmt_day(w["exam_date"], False)} <b>({"today" if w["countdown"] == 0 else plural(w["countdown"], "day")})</b>'
                 if w["exam"] else '<span class="muted">none dated</span>')
+        if w.get("sat"):
+            back = (f'back on {plural(len(w["after_sat"]), "day")} since' if w["after_sat"] else "not back since")
+            exam = f'Sat {esc(w["sat"][0])} {fmt_day(w["sat"][1], False)}, {back}' + ("<br>" + exam if w["exam"] else "")
         flags = []
         if w["renews"]:
             flags.append(f'renews {fmt_day(w["renews"], False)}')
@@ -430,9 +433,49 @@ def checks_html(F: dict) -> tuple[str, str]:
     return top, bottom
 
 
+def facts_html(F: dict) -> str:
+    facts = F.get("facts") or []
+    if not facts:
+        return ""
+    def safe(t):  # names and dates are escaped; the facts' own <b> is kept
+        return esc(t).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
+    return ('<div class="facts"><h3>What happened</h3><p class="small muted">Worked out by the report.</p><ul>'
+            + "".join(f"<li>{safe(t)}</li>" for t in facts) + "</ul></div>")
+
+
+def funnel_weeks(F: dict, N: int = 8) -> str:
+    rows = F.get("weekly_funnel", [])[-N:]
+    if not rows:
+        return ""
+    def r(a, b):
+        return f"{round(100 * a / b)}%" if b else "—"
+    body = [[fmt_day(w["monday"], False), w["new"], f'{w["quiz"]} ({r(w["quiz"], w["new"])})',
+             w["answered"], w["returned"]]
+            for w in rows]
+    return ("<h3>New visitors, week by week</h3>"
+            '<p class="small muted">People per week (from Monday): first visits, first quizzes (with the share of that week\'s new people), '
+            "people who answered a question and people who came back on a later day. The last two include earlier visitors active that week, "
+            "so they aren't a share of the week's new people. The last week is partial.</p>"
+            + table(["Week of", "New", "First quiz", "Answered", "Came back"], body))
+
+
+def revenue_html(F: dict) -> str:
+    R = F.get("revenue")
+    if not R:
+        return ""
+    names = {w["uid"]: w["masked"] for w in F.get("watchlist", [])}
+    ren = "; ".join(f"{esc(names.get(u, u))} on {fmt_day(d, False)}" for u, d in R["renewals"]) or "none"
+    canc = f" · {len(R['cancelling'])} set to cancel" if R["cancelling"] else ""
+    lapsed = f" · {len(R['lapsed'])} lapsed" if R["lapsed"] else ""
+    return (f'<p class="revenue"><b>{R["paying"]} paying</b> · <b>${R["mrr"]}</b> a month{canc}{lapsed} · '
+            f'renewals in the next 30 days: {ren}. <span class="muted small">At ${R["price"]} a month, the Upgrade page\'s price.</span></p>')
+
+
 # ── the page ───────────────────────────────────────────────────────────────────
 
 EXTRA_CSS = """
+.facts{background:var(--surface);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:6px} .facts ul{gap:4px;font-size:14px}
+.revenue{font-size:14px;max-width:none}
 .callout ul{margin-top:6px} .checks p{max-width:none}
 .kpi .delta{font-size:12px;color:var(--muted)} .kpi .delta em{font-style:normal;font-weight:600}
 .kpi .delta .up{color:var(--good)} .kpi .delta .down{color:var(--bad)} .kpi .delta i{font-style:normal}
@@ -513,7 +556,8 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
         (" and has answered no questions." if not next((r["answers"] for r in F["account_rows"] if r["uid"] == p["uid"]), 0) else ".") + "</li>"
         for p in F["paying"] if p.get("period_end"))
     notes = notes_html.strip() or '<p class="muted">No notes for this run. Write the day\'s reading of the numbers and the actions in a notes file and pass it with <code>--notes</code>.</p>'
-    scalars_json = json.dumps({"end": F["end"], "generated": generated, "scalars": S}, sort_keys=True)
+    scalars_json = json.dumps({"end": F["end"], "generated": generated, "scalars": S, "state": F.get("state")},
+                              sort_keys=True).replace("</", "<\\/")
     week_kpi = (f"{'this week so far' if partial else 'this week'}, against {last_w} last week") if weeks else ""
     checks_top, checks_bottom = checks_html(F)
     today_note = " Today is partial, and GA4 is still processing it." if partial else ""
@@ -536,12 +580,14 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
 <section class="notes">
   <h2>This run: what changed and what to do</h2>
   {checks_top}
+  {facts_html(F)}
   {notes}
 </section>
 
 <section id="watch">
   <h2>Watchlist</h2>
-  <p class="small muted">Accounts active in the last seven days, every paying or Pro account, and every account with an exam in the next 60 days. Answers here are questions in finished quizzes.</p>
+  {revenue_html(F)}
+  <p class="small muted">Accounts active in the last seven days, every paying or Pro account, every account with an exam in the next 60 days, and every account whose exam was in the last 30. Answers here are questions in finished quizzes.</p>
   {watchlist_table(F)}
 </section>
 
@@ -568,6 +614,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
     <li><b>Search</b> sends the most engaged visitors ({search['engaged']} of {search['new']}), but only {rate(search,'quiz')}% start a quiz; {S['question_landing_sessions']} sessions began on a question page. <b>LinkedIn</b> visitors start quizzes at {rate(social,'quiz')}%.</li>
   </ul>
   {table(["Source", "New visitors", "Engaged", "Start quiz", "Answer", "Came back", "Time"], ch_rows)}
+  {funnel_weeks(F)}
   {sitting_table(F)}
 </section>
 
@@ -604,13 +651,10 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
     <p class="small">Each row is the people whose first visit fell on that day; D<i>n</i> counts how many were back <i>n</i> days later. {S['cohort_d1']} of {n(S['cohort_new'])} ({S['next_day_pct']}%) came back the next day.</p>
     {cohort_table(F)}
   </details>
-  <details><summary>Audience and devices</summary>
+  <details><summary>Devices and guests</summary>
     <ul class="small">
-      <li><b>Where people are:</b> {countries}.</li>
       <li><b>Device:</b> {S['mobile_share_pct']}% of people are on mobile, producing {S['mobile_time_pct']}% of the time spent.</li>
       {table(["Device", "Opened quiz", "Answered", "Lost"], dev_rows)}
-      <li><b>Concentration:</b> five devices produced {S['top5_device_time_pct']}% of all time spent ({S['engaged_hours']} hours in total).</li>
-      <li><b>LinkedIn</b> sent {S['linkedin_visitors']} visitors; its biggest days were {li_days}. <b>ChatGPT</b> sent {S['chatgpt_visitors']}, {S['chatgpt_engaged']} of them engaged.</li>
       <li><b>Guests vs accounts:</b> GA4 recorded {n(S['answer_events'])} answers and accounts saved {n(S['db_answers'])}; at least {S['guest_answer_share_min_pct']}% of answers came from guests.</li>
       <li><b>Daily-plan email:</b> {S['email_optins']} opted in. Content reports from readers: {S['content_reports']}.</li>
     </ul>

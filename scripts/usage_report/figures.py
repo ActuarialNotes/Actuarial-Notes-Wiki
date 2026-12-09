@@ -216,6 +216,10 @@ def compute(data: dict) -> dict:
         S[f"last7_{key}"] = now
     F["watchlist"] = watchlist(F["account_rows"], F["paying"], db, data["end"])
     F["by_sitting"] = by_sitting(F["account_rows"], data["start"], data["end"])
+    F["weekly_funnel"] = weekly_funnel(g)
+    F["revenue"] = revenue(db, data["end"])
+    S["mrr"] = F["revenue"]["mrr"]
+    F["state"] = state(F)
     F["scalars"] = S
     return F
 
@@ -410,13 +414,16 @@ def watchlist(rows: list[dict], paying: list[dict], db: dict, end: str, horizon:
         answered = sum(int(k["quiz"]["s"] or 0) for k in week.values() if "quiz" in k)
         right = sum(int(k["qc"]["s"] or 0) for k in week.values() if "qc" in k)
         practised_days = sorted(d for d, k in r["days"].items() if "quiz" in k or "ans" in k)
-        exams = [(x, d) for x, d in _exam_dates(r) if d >= end]
+        all_exams = _exam_dates(r)
+        lo30 = (e - dt.timedelta(days=30)).isoformat()
+        sat = max(((x, d) for x, d in all_exams if lo30 <= d < end), key=lambda t: t[1], default=None)
+        exams = [(x, d) for x, d in all_exams if d >= end]
         exams.sort(key=lambda t: t[1])
         nearest = exams[0] if exams else None
         countdown = (day(nearest[1]) - e).days if nearest else None
         exam_soon = countdown is not None and countdown <= horizon
         is_paying, is_pro = r["uid"] in paying_ids, r["uid"] in pro_ids
-        if not (visits or is_paying or is_pro or exam_soon):
+        if not (visits or is_paying or is_pro or exam_soon or sat):
             continue
         practice_exams = sum(x.count("mock-exam|") for k in r["days"].values() if "quiz" in k
                              for x in [k["quiz"]["xs"] or ""])
@@ -438,6 +445,9 @@ def watchlist(rows: list[dict], paying: list[dict], db: dict, end: str, horizon:
             "exam": nearest[0] if nearest else None, "exam_date": nearest[1] if nearest else None,
             "countdown": countdown,
             "renews": paying_ids[r["uid"]].get("period_end") if is_paying else None,
+            "sat": sat,
+            "after_sat": (sorted(d for d, k in r["days"].items() if d > sat[1] and any(x != "sub" for x in k))
+                          if sat else []),
         })
     seen = {w["uid"] for w in out}
     meta = {a["uid"]: a for a in db["accounts"]}
@@ -450,6 +460,7 @@ def watchlist(rows: list[dict], paying: list[dict], db: dict, end: str, horizon:
             "created": meta.get(uid, {}).get("created", ""), "week_days": 0, "week_answers": 0, "week_right": 0,
             "answers": 0, "correct": 0, "last_answered": None, "last_seen": last, "practised_days": 0,
             "practice_exams": 0, "exam": None, "exam_date": None, "countdown": None, "renews": sub.get("period_end"),
+            "sat": None, "after_sat": [],
         })
     # This week's practice first, then the rest of the week's visitors, then the quiet ones.
     out.sort(key=lambda w: (-w["week_answers"], -w["week_days"], w["countdown"] if w["countdown"] is not None else 999))
@@ -527,4 +538,131 @@ def checks(S: dict, prev: dict | None) -> list[dict]:
     out.append({"name": "Answers saved", "ok": u == 0,
                 "text": "every question in a finished quiz was saved" if u == 0
                 else f"{u} questions in finished quizzes weren't saved as answers in the last 14 days"})
+    return out
+
+
+# ── new visitors' funnel, week by week ─────────────────────────────────────────
+
+def weekly_funnel(g: dict) -> list[dict]:
+    """Per ISO week: people who first visited, opened a first quiz, answered, and
+    came back on a later day. GA4 counts each person once per week per event, and a
+    return is counted in the week it happens, so the rates are approximate."""
+    wk: dict = collections.defaultdict(dict)
+    for w, name, users in g.get("weekly_funnel", []):
+        wk[w][name] = i(users)
+    out = []
+    for w in sorted(wk):
+        x = wk[w]
+        y, n_ = int(w[:4]), int(w[4:])
+        monday = dt.date.fromisocalendar(y, n_, 1).isoformat()
+        out.append({"week": w, "monday": monday, "new": x.get("first_visit", 0), "quiz": x.get("first_quiz", 0),
+                    "answered": x.get("question_answered", 0), "returned": x.get("day2_return", 0)})
+    return out
+
+
+# ── revenue ────────────────────────────────────────────────────────────────────
+
+PLAN_PRICE = 10  # USD a month: the one Pro plan, as the Upgrade page prices it (Stripe's amount isn't in the database)
+
+
+def revenue(db: dict, end: str) -> dict:
+    subs = [s for s in db["subscriptions"] if s["stripe"]]
+    paying = [s for s in subs if s["tier"] == "premium" and s["status"] == "active"]
+    lapsed = [s for s in subs if not (s["tier"] == "premium" and s["status"] == "active")]
+    e = day(end)
+    soon = sorted((s for s in paying if s.get("period_end") and day(s["period_end"]) <= e + dt.timedelta(days=30)),
+                  key=lambda s: s["period_end"])
+    return {"paying": len(paying), "mrr": PLAN_PRICE * sum(1 for s in paying if not s.get("cancelling")),
+            "cancelling": [s["uid"] for s in paying if s.get("cancelling")],
+            "renewals": [(s["uid"], s["period_end"]) for s in soon], "lapsed": [s["uid"] for s in lapsed],
+            "price": PLAN_PRICE}
+
+
+# ── state carried to the next run, and the facts worked out from it ───────────
+
+def state(F: dict) -> dict:
+    """What the next run needs to say what changed: each account's finished-quiz
+    questions and right answers, the paying subscribers, the watchlist's exam dates."""
+    acc = {}
+    for r in F["account_rows"]:
+        q = sum(int(k["quiz"]["s"] or 0) for k in r["days"].values() if "quiz" in k)
+        c = sum(int(k["qc"]["s"] or 0) for k in r["days"].values() if "qc" in k)
+        acc[r["uid"]] = [q, c]
+    return {"end": F["end"], "accounts": acc, "paying": sorted(s["uid"] for s in F["paying"])}
+
+
+def _d(iso: str) -> str:
+    x = day(iso)
+    return f"{x:%b} {x.day}"
+
+
+def auto_facts(F: dict, prev_blob: dict | None) -> list[str]:
+    """The factual half of the notes, as plain sentences (HTML-escaped by the caller
+    except for <b>): what changed since the previous run's state, or, with none,
+    since yesterday began."""
+    S, end = F["scalars"], F["end"]
+    names = {r["uid"]: r["masked"] for r in F["account_rows"]}
+    meta_created = {r["uid"]: r["created"] for r in F["account_rows"]}
+    prev_state = (prev_blob or {}).get("state")
+    out = []
+    if prev_state:
+        since = f"since the last run ({prev_blob.get('generated', prev_state.get('end', ''))})"
+        before = prev_state["accounts"]
+        new = [u for u in names if u not in before and meta_created.get(u, "") >= prev_state["end"]]
+    else:
+        since = "since yesterday began"
+        y = (day(end) - dt.timedelta(days=1)).isoformat()
+        before = {}
+        for r in F["account_rows"]:
+            q = sum(int(k["quiz"]["s"] or 0) for d, k in r["days"].items() if "quiz" in k and d < y)
+            c = sum(int(k["qc"]["s"] or 0) for d, k in r["days"].items() if "qc" in k and d < y)
+            before[r["uid"]] = [q, c]
+        new = [u for u, c in meta_created.items() if c >= y]
+    now = F["state"]["accounts"]
+
+    if new:
+        bits = []
+        for u in new:
+            q = now.get(u, [0, 0])[0]
+            w = next((x for x in F["watchlist"] if x["uid"] == u), None)
+            exam = f", exam {w['exam']} in {w['countdown']} day{'s' if w['countdown'] != 1 else ''}" if w and w.get("exam") else ""
+            bits.append(f"{names[u]} ({'answered ' + str(q) if q else 'no answers yet'}{exam})")
+        out.append(f"<b>{len(new)} new account{'s' if len(new) != 1 else ''}</b> {since}: " + "; ".join(bits) + ".")
+    else:
+        out.append(f"<b>No new accounts</b> {since}.")
+
+    moved = []
+    for u, (q, c) in now.items():
+        q0, c0 = before.get(u, [0, 0])
+        if q > q0 and u not in new:
+            dq, dc = q - q0, c - c0
+            moved.append((dq, f"{names.get(u, u)} {dq} ({round(100 * dc / dq)}% right)"))
+    if moved:
+        moved.sort(key=lambda m: -m[0])
+        out.append(f"<b>Practised</b> {since}, questions in finished quizzes: " + "; ".join(m[1] for m in moved) + ".")
+    else:
+        out.append(f"<b>No account practised</b> {since}.")
+
+    if prev_state:
+        was, is_ = set(prev_state.get("paying", [])), {s["uid"] for s in F["paying"]}
+        for u in sorted(is_ - was):
+            out.append(f"<b>New paying subscriber:</b> {names.get(u, u)}.")
+        for u in sorted(was - is_):
+            out.append(f"<b>Subscription ended:</b> {names.get(u, u)}.")
+    for u in F["revenue"]["cancelling"]:
+        out.append(f"<b>Set to cancel:</b> {names.get(u, u)} won't renew.")
+
+    for w in F["watchlist"]:
+        if w.get("sat") and w["sat"][1] >= (day(end) - dt.timedelta(days=3)).isoformat():
+            out.append(f"<b>{w['masked']} sat {w['sat'][0]}</b> on {_d(w['sat'][1])}.")
+        if w.get("countdown") is not None and w["countdown"] <= 14 and w["last_answered"] \
+                and (day(end) - day(w["last_answered"])).days >= 3:
+            out.append(f"<b>{w['masked']} has gone quiet:</b> last practised {_d(w['last_answered'])}, "
+                       f"{w['exam']} " + ("today." if w["countdown"] == 0 else "tomorrow." if w["countdown"] == 1
+                                          else f"in {w['countdown']} days."))
+
+    figs = F.get("rolling", {}).get("figures", {})
+    if figs:
+        e_now, e_before = figs.get("engaged", (0, 0))
+        out.append(f"<b>{e_now} engaged people</b> in the last seven full days, against {e_before} the seven before.")
     return out

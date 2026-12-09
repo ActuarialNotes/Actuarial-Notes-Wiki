@@ -60,6 +60,7 @@ def synthetic() -> dict:
         "crawler_linux": [["20"]],
         "e2e_host": "127.0.0.1",
         "bot_resolutions": [],
+        "weekly_funnel": [["202644", "first_visit", "10"], ["202644", "first_quiz", "4"], ["202644", "question_answered", "2"]],
         "rolling": {"this": [["user_engagement", "12"], ["question_answered", "3"]],
                     "prev": [["user_engagement", "9"], ["question_answered", "3"]]},
     }
@@ -179,6 +180,23 @@ class Compute(unittest.TestCase):
         self.assertFalse(c["Visitors and engaged people moved together"]["ok"])  # +100 visitors, +10 engaged
         self.assertTrue(c["Answers saved"]["ok"])
         self.assertEqual([x["name"] for x in figures.checks(self.S, None)], ["Answers saved"])
+
+    def test_weekly_funnel(self):
+        w = self.F["weekly_funnel"][0]
+        self.assertEqual((w["monday"], w["new"], w["quiz"], w["answered"], w["returned"]), ("2026-10-26", 10, 4, 2, 0))
+
+    def test_revenue(self):
+        R = self.F["revenue"]
+        self.assertEqual((R["paying"], R["mrr"]), (1, 10))
+        self.assertEqual(R["renewals"], [("bbbb2222", "2026-11-15")])
+
+    def test_auto_facts(self):
+        facts = figures.auto_facts(self.F, None)                  # no previous state: since yesterday began
+        self.assertTrue(any("2 new accounts" in f for f in facts))
+        prev = {"generated": "x", "state": {"end": "2026-11-02", "accounts": {"aaaa1111": [4, 3]}, "paying": []}}
+        facts = figures.auto_facts(self.F, prev)
+        self.assertTrue(any("ab***@example.com 6 (67% right)" in f for f in facts))   # 10-4 questions, 7-3 right
+        self.assertTrue(any("New paying subscriber" in f for f in facts))
 
     def test_unsaved_answers(self):
         self.assertEqual(self.S["answers_unsaved_last14"], 0)     # 10 in the quiz, 10 saved

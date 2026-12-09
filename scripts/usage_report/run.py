@@ -46,11 +46,17 @@ LABELS = {  # the scalars worth reading first in a diff, in order
 }
 
 
-def previous_scalars(path: str) -> dict:
+def previous_blob(path: str) -> dict:
+    """The figures a previous page embedded: scalars, and (since Dec 2026) the state
+    the next run's facts are worked out from."""
     text = Path(path).read_text()
     m = re.search(r'<script type="application/json" id="usage-figures">(.*?)</script>', text, re.S)
     blob = json.loads(m.group(1) if m else text)
-    return blob.get("scalars", blob)
+    return blob if "scalars" in blob else {"scalars": blob}
+
+
+def previous_scalars(path: str) -> dict:
+    return previous_blob(path)["scalars"]
 
 
 def diff(prev: dict, cur: dict) -> str:
@@ -88,8 +94,10 @@ def main() -> None:
     F = figures.compute(data)
     (out / "figures.json").write_text(json.dumps(F["scalars"], indent=1, sort_keys=True))
     notes = Path(a.notes).read_text() if a.notes else ""
-    prev = previous_scalars(a.previous) if a.previous else None
+    blob = previous_blob(a.previous) if a.previous else None
+    prev = blob["scalars"] if blob else None
     F["checks"] = figures.checks(F["scalars"], prev)
+    F["facts"] = figures.auto_facts(F, blob)
     (out / "report.html").write_text(render.render(F, notes, now.strftime("%Y-%m-%d %H:%M %Z")))
     print(f"Wrote {out / 'report.html'}", file=sys.stderr)
     if a.previous:

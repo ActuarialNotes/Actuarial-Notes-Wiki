@@ -20,6 +20,7 @@ FUNNEL_EVENTS = ["first_visit", "user_engagement", "first_quiz", "question_answe
 # popup or the PDF reader, which have no URL of their own), answers and finished quizzes.
 ACTIVITY_EVENTS = ["page_view", "content_view", "question_answered", "quiz_completed"]
 # The week-on-week header: people who engaged, answered, opened a quiz, were new, came back.
+WEEKLY_FUNNEL_EVENTS = ["first_visit", "first_quiz", "question_answered", "day2_return"]
 ROLLING_EVENTS = ["user_engagement", "question_answered", "first_quiz", "first_visit", "day2_return"]
 
 
@@ -90,6 +91,10 @@ def pull_ga(p: Puller) -> dict:
         "prev": p.ga(["eventName"], ["totalUsers"], extra=roll_ev,
                      start=(e - dt.timedelta(days=14)).isoformat(), end=(e - dt.timedelta(days=8)).isoformat()),
     }
+    # New visitors' funnel, week by week (people per ISO week who fired each event).
+    g["weekly_funnel"] = p.ga(["isoYearIsoWeek", "eventName"], ["totalUsers"],
+                              extra=[f_in("eventName", WEEKLY_FUNNEL_EVENTS)],
+                              order=[{"dimension": {"dimensionName": "isoYearIsoWeek"}}])
     fun = [f_in("eventName", FUNNEL_EVENTS)]
     g["ev_channel"] = p.ga(["sessionDefaultChannelGroup", "eventName"], ["totalUsers"], extra=fun)
     g["ev_device"] = p.ga(["deviceCategory", "eventName"], ["totalUsers"], extra=fun)
@@ -160,7 +165,7 @@ def pull_db(p: Puller) -> dict:
     db["activity"] = p.sql(ACTIVITY_SQL.format(team=team, tz=tz, end=p.end))
     db["subscriptions"] = p.sql(f"""
       select left(s.user_id::text,8) uid, tier, status, current_period_end::date::text period_end,
-             stripe_subscription_id is not null stripe
+             stripe_subscription_id is not null stripe, coalesce(cancel_at_period_end, false) cancelling
       from user_subscriptions s join auth.users u on u.id=s.user_id where u.email not in ({team})""")
     db["pro_keys"] = p.sql(f"""
       select count(*) total,

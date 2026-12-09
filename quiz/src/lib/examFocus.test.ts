@@ -4,7 +4,7 @@ import { TRACKS } from '../data/tracks'
 import {
   addExamBody, addExamSections, addressFocus, browserExamsToMerge, daysAwayLabel, daysLeftLabel, daysUntil,
   focusOnLoad, isUsableExamDate, nearestSittingExam, offeredSittings, parseBrowserExams, parseStoredFocus,
-  passedExams, readerExams, resolveFocus, switchDestination, switcherRows, variantForPage, type ExamPage,
+  passedExams, readerExams, variantForBankLabel, groupRegionalExams, regionLabel, resolveFocus, switchDestination, switcherRows, variantForPage, type ExamPage,
 } from './examFocus'
 
 const page = (examId: string, examLabel = `Exam ${examId}`, examTopic = 'Topic'): ExamPage =>
@@ -42,6 +42,18 @@ describe('the reader\'s exams', () => {
     const progress = { P: 'in_progress', FM: 'completed', 'CAS-6': 'in_progress' }
     expect(readerExams(PAGES, progress, { 'CAS-6': 'CA' }).map(e => e.examId)).toEqual(['P-1', '6C'])
     expect(readerExams(PAGES, progress, { 'CAS-6': 'US' }).map(e => e.examId)).toEqual(['P-1', '6U'])
+  })
+
+  it('reads a regional exam with no region recorded as one exam, not every region', () => {
+    const progress = { P: 'in_progress', 'CAS-6': 'in_progress' }
+    expect(readerExams(PAGES, progress, {}).map(e => e.examId)).toEqual(['P-1', '6C'])
+    expect(readerExams(PAGES, progress, { 'CAS-6': null }).map(e => e.examId)).toEqual(['P-1', '6C'])
+  })
+
+  it('names the region a quiz\'s bank stands for', () => {
+    expect(variantForBankLabel('CAS-6', 'Exam 6C')).toBe('CA')
+    expect(variantForBankLabel('CAS-6', 'Exam 6U')).toBe('US')
+    expect(variantForBankLabel('CAS-5', 'Exam 5')).toBeNull()
   })
 
   it('lists the passed ones apart, so a pass marked by mistake can be undone', () => {
@@ -170,6 +182,19 @@ describe('the sittings offered', () => {
     expect(offeredSittings('CAS-IA', new Date(2026, 11, 7)).map(o => o.endDate)).toEqual(['2026-12-15'])
   })
 
+  it('are only the windows the reader\'s region is sat in, for an exam sat by region', () => {
+    const regional: ExamSitting[] = [
+      { examId: 'R', format: 'CBT', startDate: '2027-04-13', endDate: '2027-04-20', registrationDeadline: null, variants: ['CA', 'US'] },
+      { examId: 'R', format: 'CBT', startDate: '2027-10-18', endDate: '2027-10-26', registrationDeadline: null, variants: ['CA', 'INT', 'US'] },
+    ]
+    expect(offeredSittings('R', TODAY, regional, 3, 'INT').map(o => o.id)).toEqual(['2027-10-18'])
+    expect(offeredSittings('R', TODAY, regional, 3, 'CA').map(o => o.id)).toEqual(['2027-04-13', '2027-10-18'])
+    expect(offeredSittings('R', TODAY, regional, 3, 'TW')).toEqual([])
+    expect(offeredSittings('R', TODAY, regional).map(o => o.id)).toEqual(['2027-04-13', '2027-10-18'])
+    // Exam 6I is sat in the fall only.
+    expect(offeredSittings('CAS-6', TODAY, undefined, 3, 'INT').map(o => o.id)).toEqual(['2027-10-18'])
+  })
+
   it('are always rows of the published table', () => {
     const today = new Date(2026, 10, 23)
     for (const key of new Set(EXAM_SITTINGS.map(s => s.examId))) {
@@ -221,6 +246,31 @@ describe('Add an exam', () => {
     const us = acas.development.find(r => r.examId === '6U')!
     expect(us.added).toBe(false)
     expect(us.status).toBe('development')
+  })
+
+  it('draws a regional exam as one row holding every region, where its first studiable region stood', () => {
+    const acas = addExamSections('CAS', TRACKS, pages, { 'CAS-6': 'in_progress' }, { 'CAS-6': 'CA' }, name)
+      .find(s => s.track === 'ACAS')!
+    const grouped = groupRegionalExams(acas)
+    const keys = grouped.items.map(i => i.kind === 'exam' ? i.row.examId : i.group.key)
+    expect(keys.filter(k => k === 'CAS-6')).toHaveLength(1)
+    expect(keys).not.toContain('6C')
+    expect(keys.indexOf('CAS-6')).toBe(acas.rows.findIndex(r => r.examId === '6C'))
+    const group = grouped.items.find(i => i.kind === 'regional')!
+    if (group.kind !== 'regional') throw new Error('not grouped')
+    expect(group.group.name).toBe('Exam 6')
+    expect(group.group.regions.map(r => r.examId)).toEqual(['6C', '6U'])
+    expect(group.group.held?.examId).toBe('6C')
+    expect(grouped.development.map(r => r.examId)).not.toContain('6U')
+  })
+
+  it('leaves a regional exam ungrouped while the reader holds none of it', () => {
+    const acas = addExamSections('CAS', TRACKS, pages, {}, {}, name).find(s => s.track === 'ACAS')!
+    const group = groupRegionalExams(acas).items.find(i => i.kind === 'regional')!
+    if (group.kind !== 'regional') throw new Error('not grouped')
+    expect(group.group.held).toBeNull()
+    expect(regionLabel('CAS-6', '6U')).toBe('United States')
+    expect(regionLabel('CAS-5', '5')).toBeNull()
   })
 
   it('shows the CIA\'s own requirements under the CIA', () => {

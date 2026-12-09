@@ -17,6 +17,7 @@
 
 import {
   EXAM_SITTINGS,
+  LOCALIZED_EXAMS,
   LOCALIZED_EXAM_VARIANT_IDS,
   MAX_EXAM_WINDOW_DAYS,
   formatSittingDate,
@@ -81,8 +82,27 @@ export function readerExams<T extends ExamPage>(
 ): T[] {
   return pages.filter(p => {
     const key = wikiExamIdToProgressKey(p.examId)
-    return progress[key] === 'in_progress' && matchesSelectedVariant(key, p.examId, variants[key])
+    return progress[key] === 'in_progress' && isReadersVariant(key, p.examId, variants[key])
   })
+}
+
+/**
+ * The region a record of a regional exam stands for when it names none: a
+ * quiz finished before the region was recorded, or a record from an older
+ * build. Exam 6 is one exam sat under one region's syllabus, so such a
+ * record is one exam, not four: the first region with a question bank.
+ */
+export const DEFAULT_EXAM_VARIANT: Record<string, string> = { 'CAS-6': 'CA' }
+
+/** Whether a page is the reader's region of its exam (always, for an exam with one syllabus). */
+function isReadersVariant(key: string, pageId: string, variant: string | null | undefined): boolean {
+  if (!LOCALIZED_EXAM_VARIANT_IDS[key]) return true
+  return matchesSelectedVariant(key, pageId, variant ?? DEFAULT_EXAM_VARIANT[key] ?? null)
+}
+
+/** The region a quiz's bank label stands for: `Exam 6U` → `US`. Null for an exam with one syllabus. */
+export function variantForBankLabel(key: string, label: string): string | null {
+  return variantForPage(key, label.replace(/^Exam\s+/, ''))
 }
 
 /** The exams the reader has marked as passed, which the switcher's Edit lists so a mistake can be undone. */
@@ -93,7 +113,7 @@ export function passedExams<T extends ExamPage>(
 ): T[] {
   return pages.filter(p => {
     const key = wikiExamIdToProgressKey(p.examId)
-    return progress[key] === 'completed' && matchesSelectedVariant(key, p.examId, variants[key])
+    return progress[key] === 'completed' && isReadersVariant(key, p.examId, variants[key])
   })
 }
 
@@ -261,11 +281,14 @@ export function offeredSittings(
   today: Date,
   sittings: readonly ExamSitting[] = EXAM_SITTINGS,
   limit = 3,
+  /** The region, for an exam sat by region: only the windows that region is sat in. */
+  variant: string | null = null,
 ): SittingOption[] {
   const todayISO = isoDay(today)
   const byStart = new Map<string, ExamSitting>()
   for (const s of sittings) {
     if (s.examId !== key) continue
+    if (variant && s.variants && !s.variants.includes(variant)) continue
     if ((s.endDate ?? s.startDate) < todayISO) continue
     if (windowDays(s) > MAX_EXAM_WINDOW_DAYS && !s.testWindow) continue
     const kept = byStart.get(s.startDate)
@@ -361,11 +384,15 @@ export function addExamSections(
       for (const item of part.items) {
         if (seen.has(item.id)) continue
         seen.add(item.id)
-        for (const page of pagesByKey.get(item.id) ?? []) {
+        const siblings = pagesByKey.get(item.id) ?? []
+        const state = progress[item.id] as ItemStatus | undefined
+        // A regional exam is one exam: the reader's region of it, if they have it.
+        const held = state === 'in_progress' || state === 'completed'
+          ? siblings.find(p => isReadersVariant(item.id, p.examId, variants[item.id])) ?? null
+          : null
+        for (const page of siblings) {
           const status = examStatus(item.id, page.examId)
-          const mine = matchesSelectedVariant(item.id, page.examId, variants[item.id])
-            && (LOCALIZED_EXAM_VARIANT_IDS[item.id] ? variants[item.id] != null : true)
-          const state = progress[item.id] as ItemStatus | undefined
+          const mine = held === page
           const row: AddExamRow = {
             examId: page.examId,
             key: item.id,
@@ -384,6 +411,74 @@ export function addExamSections(
     if (section.rows.length > 0 || section.development.length > 0) sections.push(section)
   }
   return sections
+}
+
+// ── A regional exam, as one row ──────────────────────────────────────────────
+
+/** What a regional exam is called before its region is chosen. */
+export const REGIONAL_EXAM_NAMES: Record<string, string> = { 'CAS-6': 'Exam 6' }
+
+/** The region a page is sat in, as the reader names it: `6C` → `Canada`. Null for an exam with one syllabus. */
+export function regionLabel(key: string, pageId: string): string | null {
+  const id = variantForPage(key, pageId)
+  return id ? LOCALIZED_EXAMS[key]?.find(v => v.id === id)?.label ?? null : null
+}
+
+/** A regional exam on Add an exam: one row, opening the choice of region. */
+export interface RegionalExamGroup {
+  key: string
+  /** "Exam 6". */
+  name: string
+  /** Every region's page, in the list's order; in-development ones included. */
+  regions: AddExamRow[]
+  /** The reader's region, added or passed; null when they have none. */
+  held: AddExamRow | null
+}
+
+export type AddExamItem =
+  | { kind: 'exam'; row: AddExamRow }
+  | { kind: 'regional'; group: RegionalExamGroup }
+
+export interface AddExamListSection {
+  track: string
+  items: AddExamItem[]
+  development: AddExamRow[]
+}
+
+/**
+ * A section of Add an exam with each regional exam drawn as one row: a
+ * candidate sits one region's paper, so Exam 6 is one exam with a region to
+ * choose, not four exams. The row stands where its first studiable region
+ * stood; an exam whose regions are all in development stays in the fold.
+ */
+export function groupRegionalExams(section: AddExamSection): AddExamListSection {
+  const regional = (row: AddExamRow) => !!LOCALIZED_EXAM_VARIANT_IDS[row.key]
+  const grouped = new Set(section.rows.filter(regional).map(r => r.key))
+  const items: AddExamItem[] = []
+  const placed = new Set<string>()
+  for (const row of section.rows) {
+    if (!grouped.has(row.key)) {
+      items.push({ kind: 'exam', row })
+      continue
+    }
+    if (placed.has(row.key)) continue
+    placed.add(row.key)
+    const regions = [...section.rows, ...section.development].filter(r => r.key === row.key)
+    items.push({
+      kind: 'regional',
+      group: {
+        key: row.key,
+        name: REGIONAL_EXAM_NAMES[row.key] ?? row.name,
+        regions,
+        held: regions.find(r => r.added || r.passed) ?? null,
+      },
+    })
+  }
+  return {
+    track: section.track,
+    items,
+    development: section.development.filter(r => !grouped.has(r.key)),
+  }
 }
 
 /** The body the Add an exam screen opens on: the stored choice, else the reader's track's. */

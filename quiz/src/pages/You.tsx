@@ -1,6 +1,6 @@
 // You, the profile (docs/redesign-spec.md §7b.1): the reader's character, name
 // and level; the streak and gems; the daily goal; and the rows that lead on to
-// Stickers, League, Settings, Store, Community (for the accounts that have it)
+// Stickers, League, Quiz history, Settings, Store, Community (for the accounts that have it)
 // and Help.
 //
 // A visitor's level, streak, goal and stickers are kept in the browser, so the
@@ -18,6 +18,7 @@ import { useGems } from '@/hooks/useGems'
 import { useStickers } from '@/hooks/useStickers'
 import { ComingSoonTag } from '@/components/practice/ProjectPreview'
 import { useLeague } from '@/hooks/useLeague'
+import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -193,6 +194,12 @@ export default function You() {
               testId="you-league"
             />
           )}
+          {/* Every quiz finished, and its results again (Pro, docs/quiz-history.md). */}
+          <QuizHistoryEntry
+            render={({ to, onOpen, tag }) => (
+              <Row label="Quiz history" tag={tag} to={to} onClick={onOpen} testId="you-quiz-history" />
+            )}
+          />
           <Row label="Settings" to={SETTINGS_PATH} testId="you-settings" />
           <Row label="Store" to="/store" testId="you-store" />
           {/* Preview, approved accounts (docs/community.md). */}

@@ -8,7 +8,7 @@ import { slugForLink } from '@/lib/conceptMatch'
 import { appendTodayLevelUps, addDailyGems, addDailyQuizStats, appendTodayAnsweredIds } from '@/lib/dailyProgressStore'
 import { recordStreakActivity } from '@/lib/streakStore'
 import { todayISO } from '@/lib/studyPlan'
-import { dailyCompletionRows, levelEventRows, type LevelChange } from '@/lib/levelEvents'
+import { dailyCompletionRows, levelEventRows, type LevelChange, type LevelEventRow } from '@/lib/levelEvents'
 import { xpForAnswers } from '@/lib/xp'
 import { recordXp } from '@/lib/xpStore'
 import { noteStickers } from '@/lib/stickerStore'
@@ -29,7 +29,8 @@ import {
   SAVED_SESSION_KEY,
   type QuizSessionStatus,
 } from '@/lib/quizResume'
-import { scoredQuestions } from '@/lib/quizScore'
+import { quizPoints, scoredQuestions } from '@/lib/quizScore'
+import { sessionKind, sittingValue, type SessionKind } from '@/lib/quizHistory'
 import { answerWorth } from '@/lib/gemEconomy'
 import { finalSegments, type StepKind } from '@/lib/sessionProgress'
 import { writtenGradeDrafts, writtenGradeRows, type WrittenSource } from '@/lib/writtenGrades'
@@ -353,6 +354,8 @@ export interface CompletedSession {
   manualGrades?: Record<string, SelfGrade>
   /** Today's session: each question's step, in question order (lib/sessionSteps.ts). */
   steps?: StepKind[]
+  /** A whole past paper sat as a Practice Exam (`quiz_sessions.sitting`). */
+  sitting?: string
   // True when this session was completed while signed out, meaning it was
   // only written to localStorage and still needs to be persisted to Supabase
   // once the user signs in (see syncPendingSessionToCloud).
@@ -496,6 +499,19 @@ export const LAST_SESSION_KEY = 'actuarial_last_session'
  * sitting counts (`year=` in its address): "Fix these N" on a paper's misses
  * is the same paper's questions, and must not stand in for the paper.
  */
+/**
+ * The paper a quiz sat whole, as `quiz_sessions.sitting` keeps it: only a quiz
+ * launched as a sitting (`year=` in its address), as for `keepPaperResult`.
+ */
+function paperSitting(mode: QuizMode, questions: readonly Question[]): string | undefined {
+  try {
+    if (!new URLSearchParams(window.location.search).has('year')) return undefined
+    return sittingValue(sittingOf(mode, questions)) ?? undefined
+  } catch {
+    return undefined
+  }
+}
+
 function keepPaperResult(session: Pick<CompletedSession, 'questions' | 'responses' | 'mode' | 'manualGrades' | 'completedAt'>): void {
   try {
     if (!new URLSearchParams(window.location.search).has('year')) return
@@ -518,6 +534,10 @@ interface PersistableSession {
   writtenSource?: WrittenSource
   /** A free-entry question standing for one part of a real one (the Tutor's): its part, by id. */
   partLabels?: Record<string, string | null>
+  /** What was sat (`quiz_sessions.kind`, lib/quizHistory.ts); `review` for answers banked one at a time. */
+  kind: SessionKind
+  /** A whole past paper sat as a Practice Exam: '2019 Spring' (`sittingValue`). */
+  sitting?: string | null
 }
 
 /**
@@ -567,9 +587,9 @@ async function insertResponses(rows: Record<string, unknown>[]): Promise<{ messa
   if (rows.length === 0) return null
   const { error } = await supabase.from('question_responses').insert(rows)
   if (!error) return null
-  if (/\b(credit|points)\b/.test(error.message)) {
-    console.warn('question_responses insert without credit/points:', error.message)
-    const plain = rows.map(({ credit: _c, points: _p, ...rest }) => rest)
+  if (/\b(credit|points|position)\b/.test(error.message)) {
+    console.warn('question_responses insert without credit/points/position:', error.message)
+    const plain = rows.map(({ credit: _c, points: _p, position: _n, ...rest }) => rest)
     const { error: retryError } = await supabase.from('question_responses').insert(plain)
     if (!retryError) return null
     console.warn('question_responses insert failed:', retryError.message)
@@ -579,13 +599,61 @@ async function insertResponses(rows: Record<string, unknown>[]): Promise<{ messa
   return error
 }
 
+/** The score the results screen prints, kept on the session for Quiz history. */
+function historyPoints(
+  questions: Question[],
+  responses: Record<string, Response>,
+  manualGrades: Record<string, SelfGrade>,
+): { points_earned: number; points_possible: number } {
+  const points = quizPoints(questions, responses, manualGrades)
+  return { points_earned: Math.round(points.earned * 100) / 100, points_possible: points.possible }
+}
+
+/**
+ * Inserts a quiz's session row. The history's columns (`kind`, `sitting`,
+ * the points) come with the quiz history migration; on a database without
+ * them the insert is refused whole, so a refusal that names one is retried
+ * without them, as `insertResponses` does for `credit`.
+ */
+async function insertSession(
+  base: Record<string, unknown>,
+  history: Record<string, unknown>,
+): Promise<{ session: { id: string } | null; error: string | null }> {
+  const first = await supabase.from('quiz_sessions').insert({ ...base, ...history }).select('id').single()
+  if (!first.error && first.data) return { session: first.data as { id: string }, error: null }
+  if (first.error && /\b(kind|sitting|points_earned|points_possible|quiz_sessions_kind)\b/.test(first.error.message)) {
+    console.warn('quiz_sessions insert without the history columns:', first.error.message)
+    const retry = await supabase.from('quiz_sessions').insert(base).select('id').single()
+    if (!retry.error && retry.data) return { session: retry.data as { id: string }, error: null }
+    return { session: null, error: retry.error?.message ?? 'Failed to save session' }
+  }
+  return { session: null, error: first.error?.message ?? 'Failed to save session' }
+}
+
+/** A quiz's level changes, tagged with the quiz; retried untagged before the migration. Never throws. */
+async function insertLevelEvents(rows: LevelEventRow[], sessionId: string): Promise<void> {
+  if (rows.length === 0) return
+  try {
+    const { error } = await supabase.from('concept_level_events').insert(rows.map(r => ({ ...r, session_id: sessionId })))
+    if (!error) return
+    if (/\bsession_id\b/.test(error.message)) {
+      const { error: retryError } = await supabase.from('concept_level_events').insert(rows)
+      if (retryError) console.warn('concept_level_events insert failed:', retryError.message)
+      return
+    }
+    console.warn('concept_level_events insert failed:', error.message)
+  } catch (err) {
+    console.warn('concept_level_events insert threw:', err)
+  }
+}
+
 // Writes a completed quiz to Supabase: quiz_sessions, question_responses,
 // daily_completions, gem rewards and exam_progress. Shared by completeQuiz
 // (for users who were already signed in) and syncPendingSessionToCloud (for
 // sessions completed while signed out and persisted retroactively after the
 // user signs in).
 async function persistSessionToCloud(userId: string, params: PersistableSession): Promise<{ error: string | null }> {
-  const { questions: served, responses, mode, correctCount, totalSeconds, masteryTransitions, manualGrades = {}, writtenSource = 'quiz', partLabels } = params
+  const { questions: served, responses, mode, correctCount, totalSeconds, masteryTransitions, manualGrades = {}, writtenSource = 'quiz', partLabels, kind, sitting = null } = params
   // A quiz's unanswered questions were never tried, so they are recorded
   // nowhere — not in the session's total, not as a wrong response. A practice
   // exam's blanks are part of its score and are kept.
@@ -594,18 +662,6 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
   // session) falls back to the quiz's first question's exam.
   const fallbackExamId = EXAM_LABEL_TO_ID[questions[0]?.exam ?? ''] ?? null
   const changedAt = new Date()
-
-  // Every level change, falls included, to the append-only history the
-  // Learning Progress graph draws. Wrapped like the write below.
-  try {
-    const eventRows = levelEventRows(userId, masteryTransitions, fallbackExamId, changedAt)
-    if (eventRows.length > 0) {
-      const { error: eventsError } = await supabase.from('concept_level_events').insert(eventRows)
-      if (eventsError) console.warn('concept_level_events insert failed:', eventsError.message)
-    }
-  } catch (err) {
-    console.warn('concept_level_events insert threw:', err)
-  }
 
   // Persist the level-ups to daily_completions so the "completed today"
   // checkmark syncs across devices (localStorage above is device-local only).
@@ -625,23 +681,30 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
     console.warn('daily_completions upsert threw:', err)
   }
 
-  const { data: session, error: sessionError } = await supabase
-    .from('quiz_sessions')
-    .insert({
-      user_id: userId,
-      mode,
-      total_questions: questions.length,
-      correct_count: correctCount,
-      time_taken_seconds: totalSeconds,
-      exam: questions[0]?.exam ?? null,
-      topic: questions[0]?.topic ?? null,
-    })
-    .select()
-    .single()
+  const { session, error: sessionError } = await insertSession({
+    user_id: userId,
+    mode,
+    total_questions: questions.length,
+    correct_count: correctCount,
+    time_taken_seconds: totalSeconds,
+    exam: questions[0]?.exam ?? null,
+    topic: questions[0]?.topic ?? null,
+  }, {
+    // What Quiz history lists (lib/quizHistory.ts): the kind, the paper, and
+    // the score as the results screen printed it.
+    kind,
+    sitting,
+    ...historyPoints(questions, responses, manualGrades),
+  })
 
   if (sessionError || !session) {
-    return { error: sessionError?.message ?? 'Failed to save session' }
+    return { error: sessionError ?? 'Failed to save session' }
   }
+
+  // Every level change, falls included, to the append-only history the
+  // Learning Progress graph draws, under the quiz it came from (Quiz
+  // history's Levelled up). Never throws: the quiz is saved all the same.
+  await insertLevelEvents(levelEventRows(userId, masteryTransitions, fallbackExamId, changedAt), session.id)
 
   // Use a JS timestamp for answered_at rather than the DB DEFAULT now().
   // daily_completions.at is also a JS timestamp set earlier in this function,
@@ -652,8 +715,10 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
   const answeredAt = new Date().toISOString()
 
   // Build all response rows and bulk-insert in a single call
-  const responseRows = questions.map(q => ({
-    session_id: (session as { id: string }).id,
+  const responseRows = questions.map((q, position) => ({
+    session_id: session.id,
+    // The question's place in the quiz, for the results screen read back.
+    position,
     user_id: userId,
     question_id: q.id,
     chosen_answer: responses[q.id]?.chosen ?? null,
@@ -667,7 +732,7 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
 
   const respError = await insertResponses(responseRows)
 
-  await persistWrittenGrades(userId, (session as { id: string }).id, questions, responses, manualGrades, writtenSource, partLabels, answeredAt)
+  await persistWrittenGrades(userId, session.id, questions, responses, manualGrades, writtenSource, partLabels, answeredAt)
 
   // Signal same-tab listeners to refetch immediately — Supabase Realtime doesn't
   // fire for quiz_sessions because it's not in the realtime publication.
@@ -685,7 +750,7 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
   if (!respError) {
     try {
       const { data: paid, error: gemError } = await supabase.rpc('award_session_gems', {
-        p_session_id: (session as { id: string }).id,
+        p_session_id: session.id,
       })
       const amount = typeof paid === 'number' ? paid : 0
       if (gemError) {
@@ -918,6 +983,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
         masteryTransitions,
         manualGrades: Object.keys(manualGrades).length > 0 ? manualGrades : undefined,
         steps: steps ?? undefined,
+        sitting: paperSitting(mode, questions),
         needsCloudSync: true,
       }
       try {
@@ -977,6 +1043,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       masteryTransitions,
       manualGrades: Object.keys(manualGrades).length > 0 ? manualGrades : undefined,
       steps: steps ?? undefined,
+      sitting: paperSitting(mode, questions),
     }
     try {
       localStorage.setItem(LAST_SESSION_KEY, JSON.stringify(completedSession))
@@ -1015,6 +1082,8 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       totalSeconds,
       masteryTransitions,
       manualGrades: Object.keys(manualGrades).length > 0 ? manualGrades : undefined,
+      kind: sessionKind(mode, steps),
+      sitting: completedSession.sitting ?? null,
     })
     if (error) set({ error })
   },
@@ -1118,6 +1187,8 @@ export async function syncPendingSessionToCloud(
     totalSeconds: timeTakenSeconds,
     masteryTransitions,
     manualGrades: Object.keys(manualGrades).length > 0 ? manualGrades : undefined,
+    kind: sessionKind(mode, session.steps),
+    sitting: session.sitting ?? null,
   })
   if (error) {
     console.error('Failed to save pending quiz session after sign-in:', error)
@@ -1216,6 +1287,8 @@ export async function recordReviewAnswers(
     manualGrades: Object.keys(manualGrades).length > 0 ? manualGrades : undefined,
     writtenSource: written.source,
     partLabels: written.partLabels,
+    // Answers banked one at a time are not a quiz: Quiz history leaves them out.
+    kind: 'review',
   })
   if (error) console.error('Failed to save reviewed answers:', error)
 }

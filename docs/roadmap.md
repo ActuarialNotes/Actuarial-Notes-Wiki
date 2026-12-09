@@ -435,6 +435,15 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **L35: quiz history (asked for and built 2026-12-09, Pro).** Every quiz the reader finishes, in a
+  table on a wide screen and by day on a phone: kind (Today's session, Quiz, Practice Exam), exam,
+  questions, score as a bar in the answer colours, time; filtered by the exam in focus or all
+  exams, kind and span, with the totals for the rows shown. A row opens that quiz's results screen
+  again, without the ceremony, streak, rewards or syllabus gain. Rows on the Quiz screen and on You;
+  a free reader's row opens a popup with Upgrade to Pro. The maintainer's choices: no free taste, no
+  deleting a quiz from the history, and the Tutor's, a class's and Quiz Battle's answers left out.
+  `docs/quiz-history.md`.
+
 - **L32: let the study plan set the pace (proposed 2026-12-03, from `docs/study-plan-fm-journey.md`).**
   A simulated Exam FM journey through the real plan, session, bank and mastery code found the plan
   correct but outpaced: an FM question carries five concept tags on average and a right answer
@@ -1147,6 +1156,7 @@ Shipped:
 | L28 | Syllabus change notice | ⬜ | Proposed | §3.4. From `data/syllabusVintages.ts`. |
 | L29 | Anki export | ⬜ | Proposed | §3.4. The reader's deck. |
 | L30 | Readings in the daily study plan | 🟡 built 2026-11-29 | Built | §3.4; `study-plan-generation.md`, "Readings". A **Read** step on Today's card: the fewest readings covering the day's new concepts, a tick per row kept in the browser (`lib/readingRoutes.ts`). Open: "taught here" links on resource pages (Exam 6C first), a textbook choice, ticks on the account, the email. |
+| L35 | Quiz history | ✅ 2026-12-09 | Built, Pro | §3.4; `quiz-history.md`. Every finished quiz in a table (`/practice/history`) with its score, time and the figures for the rows shown, and its results screen opened again (`/practice/history/<id>`, `Review.tsx` in its past mode). Needs migration `20261209_quiz_history.sql` applied. |
 | — | Comprehension checks | 🗑 | — | Retired 2026-09-25. Collection happens at Level 1. Was P1.5; see R2. |
 | — | "Fading concepts" card | 🗑 | — | Removed. `lib/masteryAnalytics.ts` stays for the heatmap. Was P2.5. |
 | — | In-app "report this question" | ✅ | — | Built as part of VERIFY. What's left is operating it (V2). Was P2.3. |
@@ -1431,6 +1441,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/actuaria-online.md` | — | — | 🗑 **Deleted** 2026-11-11, with Actuaria | — |
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
+| `docs/quiz-history.md` | Build spec: quiz history | L35 | Built, Pro | 2026-12-09 |
 | `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro, v2 (§11) too; Ami answering the room planned | 2026-12-01 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |
 | `docs/community-strategy.md` | Review: leagues, live classes and Community together | X14, D38–D41 | Active: Coming soon built | 2026-11-30 |
@@ -1532,6 +1543,11 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-12-09, quiz history (L35).** Asked for, designed on a canvas and built the same day, Pro:
+  the list of finished quizzes and each one's results screen read back. One migration adds what the
+  results screen needed and the tables didn't keep (the question order, the kind, the paper, the
+  points, the quiz a level change came from).
 
 - **2026-11-30, Leagues Coming soon, and classes (X14).** The maintainer set leagues to
   *Coming soon* and named classes as what a league will be joined for. Built the Coming soon

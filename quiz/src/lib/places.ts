@@ -62,7 +62,7 @@ export function isSessionRoute(pathname: string): boolean {
  * It is on every page a reader moves between places from. It is off a screen
  * that owns the bottom edge or the whole screen, each of which has its own way
  * back: the session, a game's board, You's three screens (a cross or a back
- * arrow), Upgrade (a back arrow, and Get Pro at its foot), a concept or a question being read and a tool being used (their
+ * arrow), Upgrade (a back arrow, and Get Pro at its foot), a past quiz's results, a concept or a question being read and a tool being used (their
  * foot is Practice this), a resource being read (its foot is Read PDF or Get a
  * copy), the flashcards and the search (sheets over
  * Practice), a project being worked and a workflow's board.
@@ -73,6 +73,8 @@ export function showsPlaceBar(pathname: string): boolean {
   if (isUnder(pathname, '/auth') || isUnder(pathname, '/design')) return false
   if (isUnder(pathname, '/battle') || isUnder(pathname, '/craft')) return false
   if (pathname === '/flashcards' || pathname === '/search') return false
+  // A quiz read back from Quiz history: the results screen, with its own way back.
+  if (pathname.startsWith('/practice/history/')) return false
   if (pathname.startsWith('/wiki/concept/') || pathname.startsWith('/wiki/question/')) return false
   // A resource page ends in its Read PDF / Get a copy, as a concept ends in Practice.
   if (pathname.startsWith('/wiki/resource/')) return false

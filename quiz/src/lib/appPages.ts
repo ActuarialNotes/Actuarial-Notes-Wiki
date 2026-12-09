@@ -26,6 +26,7 @@ const ALL_PAGES: readonly (AppPage & { shown?: boolean })[] = [
   { label: 'Practice', to: '/', place: 'practice', aka: [] },
   { label: 'Quiz', to: '/practice/quiz', place: 'practice', aka: ['practice exam', 'mock exam'] },
   { label: 'Past papers', to: '/papers', place: 'practice', aka: ['past exams', 'sittings', 'examiner report'] },
+  { label: 'Quiz history', to: '/practice/history', place: 'practice', aka: ['past quizzes', 'my quizzes', 'results', 'scores'] },
   { label: 'Flashcards', to: '/flashcards', place: 'practice', aka: ['cards', 'deck'] },
   { label: 'Games', to: '/games', place: 'practice', aka: ['quiz battle', 'concept craft'], shown: GAMES_ENABLED },
   { label: 'Apply', to: '/apply', place: 'apply', aka: [] },

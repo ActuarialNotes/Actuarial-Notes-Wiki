@@ -78,6 +78,8 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   // Practice's own screens are sheets laid over it: the Quiz screen, the past
   // papers, the flashcards and the one search (docs/redesign-spec.md §7a).
   { prefix: '/practice', tab: 2, depth: 1 },
+  // Quiz history, and a quiz's results read back over it.
+  { prefix: '/practice/history', tab: 2, depth: 1, below: 2 },
   { prefix: '/papers', tab: 2, depth: 1 },
   { prefix: '/flashcards', tab: 2, depth: 1 },
   { prefix: '/search', tab: 2, depth: 1 },

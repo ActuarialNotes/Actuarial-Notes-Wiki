@@ -111,6 +111,9 @@ const { Component: Search, preload: loadSearch } = lazyRoute(() => import('@/pag
 const { Component: Flashcards, preload: loadFlashcards } = lazyRoute(() => import('@/pages/Flashcards'))
 const { Component: Games, preload: loadGames } = lazyRoute(() => import('@/pages/Games'))
 const { Component: PastPapers, preload: loadPastPapers } = lazyRoute(() => import('@/pages/PastPapers'))
+// Quiz history (Pro, docs/quiz-history.md): the list, and one quiz's results read back.
+const { Component: QuizHistory, preload: loadQuizHistory } = lazyRoute(() => import('@/pages/QuizHistory'))
+const { Component: QuizHistoryResult } = lazyRoute(() => import('@/pages/QuizHistoryResult'))
 const { Component: Upgrade, preload: loadUpgrade } = lazyRoute(() => import('@/pages/Upgrade'))
 // The onboarding tour is parked (TOUR_ENABLED is off): lazy, so a parked
 // feature costs first paint nothing.
@@ -151,6 +154,7 @@ function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/you/stickers') return loadStickers()
   if (route === '/search') return loadSearch()
   if (route === '/papers') return loadPastPapers()
+  if (route === '/practice/history') return loadQuizHistory()
   if (route === '/flashcards') return loadFlashcards()
   if (route === '/games') return loadGames()
   if (COMMUNITY_ENABLED && (route === '/community' || route.startsWith('/community/'))) return loadCommunity()
@@ -558,6 +562,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* Analytics was a screen of its own; it is an overlay on Today now. */}
                 <Route path="/dashboard/analytics" element={<Navigate to="/dashboard?show=analytics" replace />} />
                 <Route path="/search" element={<Suspense fallback={<WikiFallback />}><Search /></Suspense>} />
+                <Route path="/practice/history" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizHistory /></Suspense></ErrorBoundary>} />
+                <Route path="/practice/history/:id" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizHistoryResult /></Suspense></ErrorBoundary>} />
                 <Route path="/papers" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><PastPapers /></Suspense></ErrorBoundary>} />
                 <Route path="/flashcards" element={<ErrorBoundary><Flashcards /></ErrorBoundary>} />
                 <Route path="/browse" element={<Navigate to="/search" replace />} />

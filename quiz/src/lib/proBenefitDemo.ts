@@ -4,7 +4,7 @@
  * Each picture on the Upgrade page is a small working model of the surface it
  * stands for, there to be tried before buying (components/ProBenefitArt.tsx):
  * tick the day's concepts and skip a day, switch the plan's order, play the
- * episode, change Analytics' span, type a formula into the sheet, move a
+ * episode, change Analytics' span, open a past quiz, type a formula into the sheet, move a
  * Practice Exam's score along the CAS's scale, write the project's report.
  * The figures are a demonstration, not the reader's: the rules they move by
  * are the app's own (a plan spreads what is left over the days left; a grade
@@ -319,4 +319,53 @@ export const PARAGRAPH_WORDS = 120
 export function reportState(words: number, limit: number): 'under' | 'at' | 'over' {
   if (words > limit) return 'over'
   return words === limit ? 'at' : 'under'
+}
+
+// ── Quiz history ────────────────────────────────────────────────────────────
+
+export type DemoKind = 'Today’s session' | 'Quiz' | 'Practice Exam'
+export const DEMO_KINDS: readonly DemoKind[] = ['Today’s session', 'Quiz', 'Practice Exam']
+
+export interface DemoQuiz {
+  day: string
+  kind: DemoKind
+  /** One mark a question, in the order served: true right, false missed. */
+  answers: boolean[]
+  /** The concepts of the missed questions, in order. */
+  missed: string[]
+}
+
+/**
+ * The demo's past quizzes, newest first, told with the exam's own concepts.
+ * Scores climb towards today, as a reader's should.
+ */
+export function historyDemo(concepts: readonly string[]): DemoQuiz[] {
+  const pool = concepts.length > 0 ? concepts : ['Loss Development', 'Trend', 'Credibility', 'Exposure Base']
+  const at = (i: number) => pool[i % pool.length]
+  const marks = (pattern: string) => [...pattern].map(c => c === '1')
+  const quizzes: Omit<DemoQuiz, 'missed'>[] = [
+    { day: 'Today', kind: 'Today’s session', answers: marks('1111011111') },
+    { day: 'Yesterday', kind: 'Quiz', answers: marks('11011101') },
+    { day: 'Mon', kind: 'Practice Exam', answers: marks('101101110110101101') },
+    { day: 'Sun', kind: 'Today’s session', answers: marks('1010111001') },
+  ]
+  let next = 0
+  return quizzes.map(q => ({ ...q, missed: q.answers.filter(a => !a).map(() => at(next++)) }))
+}
+
+/** The quizzes of one kind, or all of them. */
+export function historyOfKind(quizzes: readonly DemoQuiz[], kind: DemoKind | 'All'): DemoQuiz[] {
+  return kind === 'All' ? [...quizzes] : quizzes.filter(q => q.kind === kind)
+}
+
+/** "7 of 10" and the share right, as a whole percent. */
+export function historyScore(quiz: DemoQuiz): { label: string; pct: number } {
+  const right = quiz.answers.filter(Boolean).length
+  return { label: `${right} of ${quiz.answers.length}`, pct: Math.round((right / Math.max(1, quiz.answers.length)) * 100) }
+}
+
+/** The share right over the quizzes shown, as a whole percent. */
+export function historyAccuracy(quizzes: readonly DemoQuiz[]): number {
+  const all = quizzes.flatMap(q => q.answers)
+  return all.length ? Math.round((all.filter(Boolean).length / all.length) * 100) : 0
 }

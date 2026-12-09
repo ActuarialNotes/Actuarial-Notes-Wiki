@@ -16,7 +16,7 @@ import { openBillingPage } from '@/lib/billing'
 import { Button } from '@/components/ui/button'
 import { GROUND, OutlineCard, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { CheckMark } from '@/components/CheckMark'
-import { AnalyticsArt, DebriefArt, PodcastArt, ProjectArt, SpreadsheetArt, StrategyArt, StudyPlanArt } from '@/components/ProBenefitArt'
+import { AnalyticsArt, DebriefArt, HistoryArt, PodcastArt, ProjectArt, SpreadsheetArt, StrategyArt, StudyPlanArt } from '@/components/ProBenefitArt'
 import { trackUpgradeClicked } from '@/lib/analytics'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { orderBenefits, type UpgradeBenefit } from '@/lib/upgradeBenefits'
@@ -72,6 +72,12 @@ const BENEFITS: Benefit[] = [
     title: 'Analyze Where You’re Losing Marks',
     body: 'See how often you’re right over 7, 30 or 90 days, and your time per question against the exam’s pace. Each syllabus section is listed with the marks it cost you, and on Exams 5 to 9, the points your written answers kept.',
     Art: ({ exam }) => <AnalyticsArt section={exam?.sections[0]} sections={exam?.sections} />,
+  },
+  {
+    id: 'history',
+    title: 'Look Back at Every Quiz',
+    body: 'Every quiz you finish is kept with its score and time. Filter them by exam, kind and span, and open any one on its results again, with what to fix and what levelled up.',
+    Art: ({ exam }) => <HistoryArt concepts={exam?.concepts} />,
   },
   {
     id: 'spreadsheet',

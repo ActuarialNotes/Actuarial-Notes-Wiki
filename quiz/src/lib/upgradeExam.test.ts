@@ -80,6 +80,11 @@ describe('upgradeHeadline', () => {
     expect(said(upgradeHeadline('analytics', null))).toBe('See where you’re losing marks.')
   })
 
+  it('opens on every quiz from Quiz history', () => {
+    expect(said(upgradeHeadline('history', exam5))).toBe('Look back at every Exam 5 quiz you’ve taken.')
+    expect(said(upgradeHeadline('history', null))).toBe('Look back at every quiz you’ve taken.')
+  })
+
   it('names the exam only where the benefit does something for it', () => {
     expect(said(upgradeHeadline('spreadsheet', exam5))).toBe('Practice Exam 5 in the Pearson VUE spreadsheet.')
     expect(upgradeHeadline('spreadsheet', fam).exam).toBeNull()

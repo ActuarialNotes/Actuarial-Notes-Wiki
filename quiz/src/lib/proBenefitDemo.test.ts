@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   accuracy, analyticsColumns, cellAt, clock, episodeAt, evaluateFormula, marksLost, nextDay, orderSections,
-  perDay, planBar, reportState, SHEET, startPlanDemo, suggestedFormula, toggleConcept,
+  historyAccuracy, historyDemo, historyOfKind, historyScore, perDay, planBar, reportState, SHEET, startPlanDemo, suggestedFormula, toggleConcept,
 } from './proBenefitDemo'
 
 const POOL = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
@@ -114,5 +114,27 @@ describe('the report demo', () => {
     expect(reportState(912, 1250)).toBe('under')
     expect(reportState(1250, 1250)).toBe('at')
     expect(reportState(1272, 1250)).toBe('over')
+  })
+})
+
+describe('the quiz history demo', () => {
+  const quizzes = historyDemo(['Trend', 'Credibility'])
+
+  it('names each miss with the exam’s own concepts, in turn', () => {
+    expect(quizzes[0].missed).toEqual(['Trend'])
+    expect(quizzes[1].missed).toEqual(['Credibility', 'Trend'])
+    for (const q of quizzes) expect(q.missed.length).toBe(q.answers.filter(a => !a).length)
+  })
+
+  it('filters by kind and scores what is shown', () => {
+    expect(historyOfKind(quizzes, 'All')).toHaveLength(4)
+    expect(historyOfKind(quizzes, 'Practice Exam').map(q => q.day)).toEqual(['Mon'])
+    expect(historyScore(quizzes[0])).toEqual({ label: '9 of 10', pct: 90 })
+    expect(historyAccuracy(historyOfKind(quizzes, 'Quiz'))).toBe(75)
+    expect(historyAccuracy([])).toBe(0)
+  })
+
+  it('falls back to default concepts', () => {
+    expect(historyDemo([])[0].missed).toEqual(['Loss Development'])
   })
 })

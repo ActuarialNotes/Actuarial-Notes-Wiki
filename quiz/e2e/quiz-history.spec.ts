@@ -86,5 +86,5 @@ test("a free reader's row opens the Pro popup", async ({ page }) => {
   await page.goto('/you')
   await page.getByTestId('you-quiz-history').click({ timeout: 30_000 })
   await expect(page.getByTestId('quiz-history-pro')).toBeVisible()
-  await expect(page.getByTestId('quiz-history-upgrade')).toHaveAttribute('href', '/upgrade?for=analytics')
+  await expect(page.getByTestId('quiz-history-upgrade')).toHaveAttribute('href', '/upgrade?for=history')
 })

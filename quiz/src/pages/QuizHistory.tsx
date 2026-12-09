@@ -69,7 +69,7 @@ function Locked({ signedIn }: { signedIn: boolean }) {
         open again.
       </p>
       {signedIn ? (
-        <Link to={upgradePath('analytics')} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>Upgrade to Pro</Link>
+        <Link to={upgradePath('history')} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>Upgrade to Pro</Link>
       ) : (
         <Link to="/auth" state={{ from: QUIZ_HISTORY_PATH }} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>Sign in</Link>
       )}

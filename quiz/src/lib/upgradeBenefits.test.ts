@@ -11,7 +11,7 @@ describe('upgradeBenefits', () => {
 
   it('draws the benefit asked for first and the rest as authored', () => {
     expect(orderBenefits(items, 'grade').map(i => i.id)).toEqual(
-      ['grade', 'plan', 'strategy', 'listen', 'analytics', 'spreadsheet', 'project'],
+      ['grade', 'plan', 'strategy', 'listen', 'analytics', 'history', 'spreadsheet', 'project'],
     )
   })
 
@@ -19,6 +19,7 @@ describe('upgradeBenefits', () => {
     expect(upgradePath()).toBe('/upgrade')
     expect(upgradePath('analytics')).toBe('/upgrade?for=analytics')
     expect(isUpgradeBenefit('analytics')).toBe(true)
+    expect(upgradePath('history')).toBe('/upgrade?for=history')
     expect(isUpgradeBenefit('')).toBe(false)
   })
 })

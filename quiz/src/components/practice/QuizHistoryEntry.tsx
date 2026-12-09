@@ -28,7 +28,7 @@ export function QuizHistoryProPopup({ signedIn, onClose }: { signedIn: boolean; 
       </div>
       <div className="flex flex-col gap-2.5">
         {signedIn ? (
-          <Link to={upgradePath('analytics')} className={cn(buttonVariants({ size: 'main' }), 'w-full')} data-testid="quiz-history-upgrade">
+          <Link to={upgradePath('history')} className={cn(buttonVariants({ size: 'main' }), 'w-full')} data-testid="quiz-history-upgrade">
             Upgrade to Pro
           </Link>
         ) : (

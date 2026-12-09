@@ -342,9 +342,9 @@ def journey_details(rows: list[dict]) -> str:
 # ── the page ───────────────────────────────────────────────────────────────────
 
 EXTRA_CSS = """
-.lanes-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.lanes-scroll{overflow-x:auto;border-radius:var(--radius);background:var(--surface)}
 .lanes{min-width:600px;display:flex;flex-direction:column;gap:2px;padding:10px 14px}
-.lane-row{border-top:1px solid var(--line);padding-top:6px} .lane-row:first-of-type{border-top:0}
+.lane-row{border-top:1px solid var(--fill);padding-top:6px} .lane-row:first-of-type{border-top:0}
 .lane-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px;line-height:1.3}
 .lane-head code{font-size:11.5px;color:var(--muted)} .lane-sum{color:var(--muted);font-variant-numeric:tabular-nums}
 .chart.lane .lane-span{stroke:var(--line);stroke-width:2}
@@ -354,31 +354,31 @@ EXTRA_CSS = """
 .chart.lane circle:hover,.chart.lane rect:hover{opacity:.7}
 .lane-axis-bottom{margin-top:4px}
 .legend .sw{display:inline-block;vertical-align:-2px;margin-right:6px}
-.journey{border-top:1px solid var(--line);padding:8px 0} .journey summary{font-size:14.5px;color:var(--fg)}
+.journey{border-top:1px solid var(--fill);padding:8px 0} .journey summary{font-size:14.5px;color:var(--fg)}
 .journey summary code{font-size:12px;color:var(--muted)} .journey ul{margin-top:8px;font-size:14px;gap:8px}
 .journey li{list-style:none;margin-left:-20px;display:grid;grid-template-columns:110px 1fr;gap:10px}
 .journey li.muted{display:block;padding-left:120px}
 @media (max-width:640px){.journey li{grid-template-columns:1fr;gap:0} .journey li.muted{padding-left:0}}
 .jd{color:var(--muted);white-space:nowrap}
-.more>details{border-top:1px solid var(--line);padding:12px 0} .more>details>summary{font-family:var(--display);font-size:19px;font-weight:600;color:var(--fg)}
+.more>details{border-top:1px solid var(--line);padding:12px 0} .more>details>summary{font-size:17px;font-weight:600;color:var(--fg)}
 .more>details[open]>summary{margin-bottom:12px} .more>details>*:not(summary)+*{margin-top:12px}
 .multiples{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:640px){.multiples{grid-template-columns:1fr}}
-.mult{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 14px 6px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mult{background:var(--surface);border-radius:var(--radius);padding:14px 14px 6px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .mult-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:15px}
 .mult-head b{font-family:var(--mono);font-weight:500;font-size:22px;font-variant-numeric:tabular-nums}
 .mult-sub{font-size:12.5px;color:var(--muted);line-height:1.35}
 .chart .hit:hover path{opacity:.75}
 details summary{cursor:pointer;color:var(--muted)} details .tbl{margin-top:8px}
 .tbl.acct td.who{width:30%;background:var(--surface)} .tbl.acct td.day{white-space:nowrap;width:1%}
-.tbl.acct tr.grp td{border-top:2px solid var(--line)} .tbl.acct td code,.tbl td code{font-size:12px;color:var(--muted)}
+.tbl.acct tr.grp td{border-top:2px solid var(--fill)} .tbl.acct td code,.tbl td code{font-size:12px;color:var(--muted)}
 .scroll{max-height:560px;overflow:auto} .scroll thead th{position:sticky;top:0;background:var(--surface);z-index:1}
 table.ret{font-size:13.5px} table.ret th,table.ret td{padding:6px 8px} table.ret td.day{white-space:nowrap}
-table.ret td.c1{background:color-mix(in srgb,var(--accent) 22%,transparent)}
-table.ret td.c2{background:color-mix(in srgb,var(--accent) 45%,transparent)}
-table.ret td.c3,table.ret td.cp{background:var(--accent);color:var(--surface)}
+table.ret td.c1{background:color-mix(in srgb,var(--good) 18%,transparent)}
+table.ret td.c2{background:color-mix(in srgb,var(--good) 40%,transparent)}
+table.ret td.c3,table.ret td.cp{background:var(--good);color:var(--surface)}
 .scroll table.ret tbody tr:not(.hasret) td{color:var(--muted)}
-table.ret tfoot td{font-weight:600;border-top:2px solid var(--line);position:sticky;bottom:0;background:var(--surface)}
-.dotp{color:var(--accent)} .notes{display:flex;flex-direction:column;gap:12px}
+table.ret tfoot td{font-weight:600;border-top:2px solid var(--fill);position:sticky;bottom:0;background:var(--surface)}
+.dotp{color:var(--good)} .notes{display:flex;flex-direction:column;gap:12px}
 .kpis{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
 """
 
@@ -421,7 +421,6 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
 
     return f"""<title>Actuarial Notes Usage</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>{CSS}{EXTRA_CSS}</style>
 <script type="application/json" id="usage-figures">{scalars_json}</script>
 <main>

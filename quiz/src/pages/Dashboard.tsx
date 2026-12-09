@@ -587,7 +587,7 @@ export default function Dashboard() {
               <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{classRow}</div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
-                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} reveal={reveal.get('week')} />
+                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} />
                 <div className="border-t border-border pt-7">
                   <SyllabusPanel
                     pct={syllabusPct}
@@ -638,7 +638,7 @@ export default function Dashboard() {
             // Phone: everything down to Start on the first screen.
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
-              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
+              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
               <div className="pt-4">{sessionCard}{classRow}</div>
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} plan={planPart} />

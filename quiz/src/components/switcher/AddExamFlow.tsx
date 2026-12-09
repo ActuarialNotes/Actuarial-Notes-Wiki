@@ -579,7 +579,9 @@ function ExamListRow({ row, onPick }: { row: AddExamRow; onPick: (row: AddExamRo
           <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
         )}
       </span>
-      <span className="truncate text-sm">{row.passed ? `Passed · ${row.topic}` : row.topic}</span>
+      <span className="truncate text-sm">
+        {row.passed ? `Passed · ${row.topic}` : row.replaces ? `Replaces ${row.replaces}` : row.topic}
+      </span>
     </span>
   )
   if (row.added) {

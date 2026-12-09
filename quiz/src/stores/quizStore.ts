@@ -16,6 +16,7 @@ import { recordLeagueXp } from '@/lib/leagueStore'
 import type { XpAnswer } from '@/lib/xp'
 import { LEAGUES_ENABLED, STICKERS_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
+import { variantForBankLabel } from '@/lib/examFocus'
 import { useCollectedCards } from '@/hooks/useCollectedCards'
 import { useFlashcards } from '@/hooks/useFlashcards'
 import { trackConceptCollected, trackConceptRetention, trackMistakeReviewed } from '@/lib/analytics'
@@ -707,16 +708,23 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
   if (examId) {
     const { data: existing } = await supabase
       .from('exam_progress')
-      .select('status')
+      .select('status, study_plan_config')
       .eq('user_id', userId)
       .eq('exam_id', examId)
       .maybeSingle()
 
     if (!existing || existing.status === 'not_started') {
+      // A regional exam (Exam 6) records the region the quiz was on, or the
+      // record would stand for every region's syllabus at once.
+      const config = (existing?.study_plan_config ?? {}) as { examVariant?: string | null }
+      const variant = config.examVariant ? null : variantForBankLabel(examId, examLabel!)
       await supabase
         .from('exam_progress')
         .upsert(
-          { user_id: userId, exam_id: examId, status: 'in_progress', updated_at: new Date().toISOString() },
+          {
+            user_id: userId, exam_id: examId, status: 'in_progress', updated_at: new Date().toISOString(),
+            ...(variant ? { study_plan_config: { ...config, examVariant: variant } } : {}),
+          },
           { onConflict: 'user_id,exam_id' }
         )
       // Mirror to quiz-journey localStorage so ExamProgressBar reflects on next render

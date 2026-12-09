@@ -81,8 +81,27 @@ export function readerExams<T extends ExamPage>(
 ): T[] {
   return pages.filter(p => {
     const key = wikiExamIdToProgressKey(p.examId)
-    return progress[key] === 'in_progress' && matchesSelectedVariant(key, p.examId, variants[key])
+    return progress[key] === 'in_progress' && isReadersVariant(key, p.examId, variants[key])
   })
+}
+
+/**
+ * The region a record of a regional exam stands for when it names none: a
+ * quiz finished before the region was recorded, or a record from an older
+ * build. Exam 6 is one exam sat under one region's syllabus, so such a
+ * record is one exam, not four: the first region with a question bank.
+ */
+export const DEFAULT_EXAM_VARIANT: Record<string, string> = { 'CAS-6': 'CA' }
+
+/** Whether a page is the reader's region of its exam (always, for an exam with one syllabus). */
+function isReadersVariant(key: string, pageId: string, variant: string | null | undefined): boolean {
+  if (!LOCALIZED_EXAM_VARIANT_IDS[key]) return true
+  return matchesSelectedVariant(key, pageId, variant ?? DEFAULT_EXAM_VARIANT[key] ?? null)
+}
+
+/** The region a quiz's bank label stands for: `Exam 6U` → `US`. Null for an exam with one syllabus. */
+export function variantForBankLabel(key: string, label: string): string | null {
+  return variantForPage(key, label.replace(/^Exam\s+/, ''))
 }
 
 /** The exams the reader has marked as passed, which the switcher's Edit lists so a mistake can be undone. */
@@ -93,7 +112,7 @@ export function passedExams<T extends ExamPage>(
 ): T[] {
   return pages.filter(p => {
     const key = wikiExamIdToProgressKey(p.examId)
-    return progress[key] === 'completed' && matchesSelectedVariant(key, p.examId, variants[key])
+    return progress[key] === 'completed' && isReadersVariant(key, p.examId, variants[key])
   })
 }
 
@@ -310,6 +329,11 @@ export interface AddExamRow {
   added: boolean
   /** Marked as passed. */
   passed: boolean
+  /**
+   * Another region of the same exam is the reader's: adding this one
+   * replaces it (`Exam 6C`), since a candidate sits one region's paper.
+   */
+  replaces?: string
 }
 
 export interface AddExamSection {
@@ -361,11 +385,15 @@ export function addExamSections(
       for (const item of part.items) {
         if (seen.has(item.id)) continue
         seen.add(item.id)
-        for (const page of pagesByKey.get(item.id) ?? []) {
+        const siblings = pagesByKey.get(item.id) ?? []
+        const state = progress[item.id] as ItemStatus | undefined
+        // A regional exam is one exam: the reader's region of it, if they have it.
+        const held = state === 'in_progress' || state === 'completed'
+          ? siblings.find(p => isReadersVariant(item.id, p.examId, variants[item.id])) ?? null
+          : null
+        for (const page of siblings) {
           const status = examStatus(item.id, page.examId)
-          const mine = matchesSelectedVariant(item.id, page.examId, variants[item.id])
-            && (LOCALIZED_EXAM_VARIANT_IDS[item.id] ? variants[item.id] != null : true)
-          const state = progress[item.id] as ItemStatus | undefined
+          const mine = held === page
           const row: AddExamRow = {
             examId: page.examId,
             key: item.id,
@@ -375,6 +403,7 @@ export function addExamSections(
             status,
             added: mine && state === 'in_progress',
             passed: mine && state === 'completed',
+            ...(held && !mine && LOCALIZED_EXAM_VARIANT_IDS[item.id] ? { replaces: displayName(held) } : {}),
           }
           if (status === 'development') section.development.push(row)
           else section.rows.push(row)

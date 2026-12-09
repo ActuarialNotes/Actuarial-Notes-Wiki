@@ -4,7 +4,7 @@ import { TRACKS } from '../data/tracks'
 import {
   addExamBody, addExamSections, addressFocus, browserExamsToMerge, daysAwayLabel, daysLeftLabel, daysUntil,
   focusOnLoad, isUsableExamDate, nearestSittingExam, offeredSittings, parseBrowserExams, parseStoredFocus,
-  passedExams, readerExams, resolveFocus, switchDestination, switcherRows, variantForPage, type ExamPage,
+  passedExams, readerExams, variantForBankLabel, resolveFocus, switchDestination, switcherRows, variantForPage, type ExamPage,
 } from './examFocus'
 
 const page = (examId: string, examLabel = `Exam ${examId}`, examTopic = 'Topic'): ExamPage =>
@@ -42,6 +42,18 @@ describe('the reader\'s exams', () => {
     const progress = { P: 'in_progress', FM: 'completed', 'CAS-6': 'in_progress' }
     expect(readerExams(PAGES, progress, { 'CAS-6': 'CA' }).map(e => e.examId)).toEqual(['P-1', '6C'])
     expect(readerExams(PAGES, progress, { 'CAS-6': 'US' }).map(e => e.examId)).toEqual(['P-1', '6U'])
+  })
+
+  it('reads a regional exam with no region recorded as one exam, not every region', () => {
+    const progress = { P: 'in_progress', 'CAS-6': 'in_progress' }
+    expect(readerExams(PAGES, progress, {}).map(e => e.examId)).toEqual(['P-1', '6C'])
+    expect(readerExams(PAGES, progress, { 'CAS-6': null }).map(e => e.examId)).toEqual(['P-1', '6C'])
+  })
+
+  it('names the region a quiz\'s bank stands for', () => {
+    expect(variantForBankLabel('CAS-6', 'Exam 6C')).toBe('CA')
+    expect(variantForBankLabel('CAS-6', 'Exam 6U')).toBe('US')
+    expect(variantForBankLabel('CAS-5', 'Exam 5')).toBeNull()
   })
 
   it('lists the passed ones apart, so a pass marked by mistake can be undone', () => {
@@ -221,6 +233,14 @@ describe('Add an exam', () => {
     const us = acas.development.find(r => r.examId === '6U')!
     expect(us.added).toBe(false)
     expect(us.status).toBe('development')
+    expect(us.replaces).toBe('Exam 6C')
+    expect(acas.rows.find(r => r.examId === '6C')!.replaces).toBeUndefined()
+  })
+
+  it('offers no replacement while the reader has no region of a regional exam', () => {
+    const sections = addExamSections('CAS', TRACKS, pages, {}, {}, name)
+    const rows = sections.flatMap(s => [...s.rows, ...s.development])
+    expect(rows.filter(r => r.replaces)).toEqual([])
   })
 
   it('shows the CIA\'s own requirements under the CIA', () => {

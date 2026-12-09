@@ -215,6 +215,7 @@ def compute(data: dict) -> dict:
     for key, (now, _before) in F["rolling"]["figures"].items():
         S[f"last7_{key}"] = now
     F["watchlist"] = watchlist(F["account_rows"], F["paying"], db, data["end"])
+    F["by_sitting"] = by_sitting(F["account_rows"], data["start"], data["end"])
     F["scalars"] = S
     return F
 
@@ -452,4 +453,78 @@ def watchlist(rows: list[dict], paying: list[dict], db: dict, end: str, horizon:
         })
     # This week's practice first, then the rest of the week's visitors, then the quiet ones.
     out.sort(key=lambda w: (-w["week_answers"], -w["week_days"], w["countdown"] if w["countdown"] is not None else 999))
+    return out
+
+
+# ── accounts by how far off their exam was ────────────────────────────────────
+
+SITTING_BUCKETS = [  # (label, lowest days, highest days); None = no date set
+    ("Within 2 weeks", 0, 14),
+    ("2 weeks to 2 months", 15, 60),
+    ("More than 2 months", 61, 10**6),
+    ("No exam date", None, None),
+]
+
+
+def _practised(k: dict) -> bool:
+    return "quiz" in k or "ans" in k
+
+
+def by_sitting(rows: list[dict], start: str, end: str) -> list[dict]:
+    """Accounts created in the window, grouped by how many days their nearest
+    exam was from the day they signed up: how many practised that day, came
+    back on a later day, and practised on a later day. An account created
+    today has had no later day yet, so it counts only towards the first day.
+    The exam date is the nearest one on any exam list the account saved.
+    """
+    out = {lab: {"label": lab, "accounts": 0, "first_day": 0, "eligible": 0, "returned": 0, "practised_later": 0}
+           for lab, *_ in SITTING_BUCKETS}
+    for r in rows:
+        created = r["created"]
+        if not (start <= created <= end):
+            continue
+        dates = sorted(x.split(":", 1)[1] for k in r["days"].values() if "exam" in k
+                       for x in (k["exam"]["xs"] or "").split("; ") if ":" in x)
+        ahead = [d for d in dates if d >= created]
+        gap = (day(ahead[0]) - day(created)).days if ahead else None
+        lab = next(lab for lab, lo, hi in SITTING_BUCKETS
+                   if (gap is None and lo is None) or (gap is not None and lo is not None and lo <= gap <= hi))
+        b = out[lab]
+        b["accounts"] += 1
+        b["first_day"] += _practised(r["days"].get(created, {}))
+        if created < end:
+            later = {d: k for d, k in r["days"].items() if d > created and any(x != "sub" for x in k)}
+            b["eligible"] += 1
+            b["returned"] += bool(later)
+            b["practised_later"] += any(_practised(k) for k in later.values())
+    return [out[lab] for lab, *_ in SITTING_BUCKETS]
+
+
+# ── checks ─────────────────────────────────────────────────────────────────────
+
+def checks(S: dict, prev: dict | None) -> list[dict]:
+    """The data-quality checks, each {name, ok, text}. Those comparing with the
+    previous run are left out when there is none."""
+    out = []
+    if prev:
+        dv = S.get("visitors", 0) - prev.get("visitors", 0)
+        de = S.get("engaged", 0) - prev.get("engaged", 0)
+        ok = 0 <= de <= dv <= 2 * de + 25
+        out.append({"name": "Visitors and engaged people moved together", "ok": ok,
+                    "text": f"+{dv} visitors, +{de} engaged" + ("" if ok else ": visitors rose far faster than engaged "
+                                                                       "people, which is what a new bot looks like")})
+        dx = S.get("exception", 0) - prev.get("exception", 0)
+        out.append({"name": "JavaScript errors", "ok": dx <= 5,
+                    "text": (f"{dx} more {'person' if dx == 1 else 'people'} hit one" if dx > 0 else "none new")
+                            + f" ({S.get('exception', 0)} people in all)"})
+        dc = S.get("crawler_singapore", 0) - prev.get("crawler_singapore", 0)
+        out.append({"name": "Singapore crawler filtered", "ok": True,
+                    "text": f"+{dc} since the last run" + (", so it is still running" if dc else "")})
+        dt_ = S.get("internal_ids", 0) - prev.get("internal_ids", 0)
+        out.append({"name": "Team devices tagged", "ok": True,
+                    "text": f"{S.get('internal_ids', 0)}" + (f" (+{dt_})" if dt_ else "")})
+    u = S.get("answers_unsaved_last14", 0)
+    out.append({"name": "Answers saved", "ok": u == 0,
+                "text": "every question in a finished quiz was saved" if u == 0
+                else f"{u} questions in finished quizzes weren't saved as answers in the last 14 days"})
     return out

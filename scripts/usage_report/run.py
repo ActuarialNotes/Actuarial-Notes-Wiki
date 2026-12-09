@@ -88,10 +88,12 @@ def main() -> None:
     F = figures.compute(data)
     (out / "figures.json").write_text(json.dumps(F["scalars"], indent=1, sort_keys=True))
     notes = Path(a.notes).read_text() if a.notes else ""
+    prev = previous_scalars(a.previous) if a.previous else None
+    F["checks"] = figures.checks(F["scalars"], prev)
     (out / "report.html").write_text(render.render(F, notes, now.strftime("%Y-%m-%d %H:%M %Z")))
     print(f"Wrote {out / 'report.html'}", file=sys.stderr)
     if a.previous:
-        md = diff(previous_scalars(a.previous), F["scalars"])
+        md = diff(prev, F["scalars"])
         (out / "changes.md").write_text(md + "\n")
         print(md)
 

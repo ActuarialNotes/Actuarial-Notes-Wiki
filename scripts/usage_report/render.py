@@ -396,9 +396,44 @@ def watchlist_table(F: dict) -> str:
     return f'<div class="tbl watch"><table><thead>{head}</thead><tbody>{"".join(body)}</tbody></table></div>'
 
 
+def sitting_table(F: dict) -> str:
+    rows = F.get("by_sitting", [])
+    if not any(b["accounts"] for b in rows):
+        return ""
+
+    def frac(a, b):
+        return f"{a} of {b}" if b else '<span class="muted">—</span>'
+    body = [[esc(b["label"]), b["accounts"], frac(b["first_day"], b["accounts"]),
+             frac(b["returned"], b["eligible"]), frac(b["practised_later"], b["eligible"])] for b in rows]
+    return ("<h3>Accounts by how far off their exam was</h3>"
+            '<p class="small muted">Accounts created in the window, by days from sign-up to the nearest exam date they set. '
+            "Today's sign-ups count only towards the first day. The numbers are small: read them as a direction, not a rate.</p>"
+            + table(["Exam was", "Accounts", "Practised on day one", "Came back later", "Practised later"], body))
+
+
+def checks_html(F: dict) -> tuple[str, str]:
+    """(a callout for the top when a check fails, the one-line summary for the bottom)."""
+    cs = F.get("checks", [])
+    if not cs:
+        return "", ""
+    failed = [c for c in cs if not c["ok"]]
+    days = ", ".join(fmt_day(d, False) for d in F.get("unsaved_days", []))
+    def text(c):
+        t = esc(c["text"])
+        return t + (f" ({days})" if c["name"] == "Answers saved" and not c["ok"] and days else "")
+    top = ""
+    if failed:
+        items = "".join(f"<li><b>{esc(c['name'])}:</b> {text(c)}</li>" for c in failed)
+        top = f'<div class="callout"><b>{plural(len(failed), "check")} failed</b><ul class="small">{items}</ul></div>'
+    line = " · ".join(f'<span class="{"ok" if c["ok"] else "hi"}">{"✓" if c["ok"] else "✗"}</span> {esc(c["name"])}: {text(c)}' for c in cs)
+    bottom = f'<section class="checks"><p class="small muted"><b>Checks.</b> {line}.</p></section>'
+    return top, bottom
+
+
 # ── the page ───────────────────────────────────────────────────────────────────
 
 EXTRA_CSS = """
+.callout ul{margin-top:6px} .checks p{max-width:none}
 .kpi .delta{font-size:12px;color:var(--muted)} .kpi .delta em{font-style:normal;font-weight:600}
 .kpi .delta .up{color:var(--good)} .kpi .delta .down{color:var(--bad)} .kpi .delta i{font-style:normal}
 .watch table{font-size:13.5px} .watch td{line-height:1.45} .watch td:first-child{white-space:nowrap}
@@ -480,10 +515,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
     notes = notes_html.strip() or '<p class="muted">No notes for this run. Write the day\'s reading of the numbers and the actions in a notes file and pass it with <code>--notes</code>.</p>'
     scalars_json = json.dumps({"end": F["end"], "generated": generated, "scalars": S}, sort_keys=True)
     week_kpi = (f"{'this week so far' if partial else 'this week'}, against {last_w} last week") if weeks else ""
-    unsaved = S.get("answers_unsaved_last14", 0)
-    unsaved_note = (f'<p class="callout small"><b>{unsaved} answers in finished quizzes weren\'t saved as answers</b> in the last 14 days '
-                    f'({", ".join(fmt_day(d, False) for d in F.get("unsaved_days", []))}). Mastery, accuracy and anything read from saved answers is short by that much.</p>'
-                    if unsaved else "")
+    checks_top, checks_bottom = checks_html(F)
     today_note = " Today is partial, and GA4 is still processing it." if partial else ""
 
     return f"""<title>Actuarial Notes Usage</title>
@@ -503,6 +535,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
 
 <section class="notes">
   <h2>This run: what changed and what to do</h2>
+  {checks_top}
   {notes}
 </section>
 
@@ -510,7 +543,6 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
   <h2>Watchlist</h2>
   <p class="small muted">Accounts active in the last seven days, every paying or Pro account, and every account with an exam in the next 60 days. Answers here are questions in finished quizzes.</p>
   {watchlist_table(F)}
-  {unsaved_note}
 </section>
 
 <section>
@@ -536,6 +568,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
     <li><b>Search</b> sends the most engaged visitors ({search['engaged']} of {search['new']}), but only {rate(search,'quiz')}% start a quiz; {S['question_landing_sessions']} sessions began on a question page. <b>LinkedIn</b> visitors start quizzes at {rate(social,'quiz')}%.</li>
   </ul>
   {table(["Source", "New visitors", "Engaged", "Start quiz", "Answer", "Came back", "Time"], ch_rows)}
+  {sitting_table(F)}
 </section>
 
 <section id="journeys">
@@ -558,6 +591,8 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
   <div>{journey_details(lane_rows)}</div>
   <script>document.querySelectorAll('.lanes-scroll').forEach(e => {{ e.scrollLeft = e.scrollWidth; }});</script>
 </section>
+
+{checks_bottom}
 
 <section class="more">
   <h2>More detail</h2>

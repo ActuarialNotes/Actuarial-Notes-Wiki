@@ -166,6 +166,20 @@ class Compute(unittest.TestCase):
         self.assertIn("Paying", w["bbbb2222"]["tags"])
         self.assertNotIn("cccc3333", w)                           # idle, not paying, no exam
 
+    def test_by_sitting(self):
+        b = {x["label"]: x for x in self.F["by_sitting"]}
+        a = b["2 weeks to 2 months"]                              # signed up Nov 1, MAS-I on Nov 20: 19 days
+        self.assertEqual((a["accounts"], a["first_day"], a["eligible"], a["returned"], a["practised_later"]), (1, 0, 1, 1, 1))
+        self.assertEqual(b["No exam date"]["accounts"], 1)        # the Stripe account
+        self.assertEqual(b["No exam date"]["returned"], 0)        # a renewal is not a visit
+
+    def test_checks(self):
+        prev = dict(self.S, visitors=self.S["visitors"] - 100, engaged=self.S["engaged"] - 10)
+        c = {x["name"]: x for x in figures.checks(self.S, prev)}
+        self.assertFalse(c["Visitors and engaged people moved together"]["ok"])  # +100 visitors, +10 engaged
+        self.assertTrue(c["Answers saved"]["ok"])
+        self.assertEqual([x["name"] for x in figures.checks(self.S, None)], ["Answers saved"])
+
     def test_unsaved_answers(self):
         self.assertEqual(self.S["answers_unsaved_last14"], 0)     # 10 in the quiz, 10 saved
 

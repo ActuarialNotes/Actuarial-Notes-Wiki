@@ -204,8 +204,11 @@ function WikiExamPage() {
   // A paced plan's place on the bar (Pro), from today's cached plan.
   const tick = useMemo(() => {
     const cache = examRows.find(r => r.exam_id === progressKey)?.study_plan_cache
-    return isPro && cache && todaysPlanConcepts(cache, today) ? planTickPct(cache) : null
-  }, [examRows, progressKey, isPro, today])
+    if (!isPro || !cache || !todaysPlanConcepts(cache, today)) return null
+    // A plan built for another exam date is on a line that has since started again.
+    if (cache.examDate !== undefined && cache.examDate !== (targetDates[progressKey] ?? null)) return null
+    return planTickPct(cache)
+  }, [examRows, progressKey, isPro, today, targetDates])
 
   const examState = progress[progressKey] ?? 'not_started'
   const examDate = examState === 'in_progress' ? targetDates[progressKey] : null
@@ -533,14 +536,14 @@ function WikiExamPage() {
               role="img"
               aria-label={[
                 `${syllabusPct}% of the syllabus covered`,
-                tick !== null ? `plan target ${tick}%` : null,
+                tick !== null ? `your plan has you at ${tick}% by today` : null,
                 examState === 'completed' ? 'passed' : daysLeft !== null && daysLeft >= 0 ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left` : null,
               ].filter(Boolean).join(', ')}
               data-testid="exam-syllabus"
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5"
+              className={cn('grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5', tick !== null && 'pb-3')}
             >
               <span className="text-2xl font-bold tabular-nums"><AnimatedNumber value={syllabusPct} />%</span>
-              <SyllabusBar pct={syllabusPct} tick={tick} thick />
+              <SyllabusBar pct={syllabusPct} tick={tick} labelTick thick />
               <span className="text-[15px] tabular-nums">
                 {examState === 'completed'
                   ? 'Passed'

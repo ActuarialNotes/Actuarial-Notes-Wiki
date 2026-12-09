@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
-import { generateStudyPlan, todayISO, addDays, daysBetween, PLAN_CACHE_VERSION, selectQuestionsForCoverage, minQuestionsToCoverConcepts } from './studyPlan'
+import { generateStudyPlan, todayISO, addDays, daysBetween, PLAN_CACHE_VERSION, selectQuestionsForCoverage, minQuestionsToCoverConcepts, planLineKey, restartPlanLine, type StudyPlanConfig } from './studyPlan'
 import { emptyRecord, type ConceptMasteryRecord } from './mastery'
 import type { WikiExamSyllabus } from './wikiParser'
 
@@ -1205,5 +1205,40 @@ describe('minQuestionsToCoverConcepts', () => {
 
   it('is zero when there are no questions', () => {
     expect(minQuestionsToCoverConcepts([], ['A', 'B'])).toBe(0)
+  })
+})
+
+describe('restartPlanLine', () => {
+  const base: StudyPlanConfig = {
+    targetReadyDate: '2027-01-30', targetStrengthLevel: 'strong_all', planStartDate: '2026-05-01',
+  }
+  const today = '2026-12-09'
+  const lined = { ...base, planLine: planLineKey(base, '2027-02-05') }
+
+  it('keeps the line while nothing about the plan changes', () => {
+    expect(restartPlanLine(lined, '2027-02-05', today)).toBe(lined)
+  })
+
+  it('adopts a config saved before the line was recorded, without moving its start', () => {
+    const out = restartPlanLine(base, '2027-02-05', today)
+    expect(out.planStartDate).toBe('2026-05-01')
+    expect(out.planLine).toBe(planLineKey(base, '2027-02-05'))
+  })
+
+  it.each([
+    ['the ready date', { targetReadyDate: '2027-01-20' }, '2027-02-05'],
+    ['the strategy', { targetStrengthLevel: 'strong_key' as const }, '2027-02-05'],
+    ['a study vacation', { restWeekdays: [0] }, '2027-02-05'],
+    ['the region', { examVariant: 'CA' }, '2027-02-05'],
+    ['the exam date', {}, '2027-03-01'],
+  ])('starts the line again today after a change to %s', (_what, change, examDate) => {
+    const out = restartPlanLine({ ...lined, ...change }, examDate, today)
+    expect(out.planStartDate).toBe(today)
+    expect(out.planLine).toBe(planLineKey({ ...lined, ...change }, examDate))
+  })
+
+  it('leaves a config with no ready date alone', () => {
+    const none = { ...base, targetReadyDate: null }
+    expect(restartPlanLine(none, '2027-02-05', today)).toBe(none)
   })
 })

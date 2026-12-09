@@ -655,7 +655,9 @@ building it:
   the rest; every step with work gets one question when the budget allows; a share a step
   can't fill goes to Review, then Fix, then Learn. A Learn or Review concept costs one question.
 - **The plan's tick** (`planTickPct`): a straight line from 0% on the plan's first day to 100%
-  on its ready date; absent once the target has passed or the plan is in review mode.
+  on its ready date; absent once the target has passed or the plan is in review mode. The line
+  starts again whenever the plan is changed (`restartPlanLine`), and where the bar has room the
+  tick is labelled under it, "Plan 79%" (2026-12-09).
 - **The session is frozen for the day** in the browser once built (`StoredSession`), because a
   list rebuilt from the record would never finish. It is finished when everything has been
   tried; "Fix the N you missed" is the questions missed today.

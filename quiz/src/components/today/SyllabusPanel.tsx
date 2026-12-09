@@ -55,7 +55,7 @@ function Objectives({
 }
 
 function barLabel(pct: number, tick: number | null): string {
-  return `Syllabus: ${pct}% covered${tick !== null ? `, plan target ${tick}%` : ''}`
+  return `Syllabus: ${pct}% covered${tick !== null ? `, your plan has you at ${tick}% by today` : ''}`
 }
 
 export function SyllabusPanel({
@@ -76,7 +76,7 @@ export function SyllabusPanel({
         className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <h2 className="text-xl font-bold">Syllabus</h2>
-        <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} thick />
+        <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} labelTick thick />
         <span className="flex items-baseline gap-2 text-xl font-bold tabular-nums">
           <span><AnimatedNumber value={pct} />%</span>
           <GainMark gain={gain} className="text-sm" />
@@ -130,8 +130,8 @@ export function SyllabusOverlay({
           </span>
           <CloseButton onClose={onClose} />
         </div>
-        <span role="img" aria-label={barLabel(pct, tick)} className="flex h-4 items-center">
-          <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} thick className="flex-1" />
+        <span role="img" aria-label={barLabel(pct, tick)} className={cn('flex h-4 items-center', tick !== null && 'mb-3')}>
+          <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} labelTick thick className="flex-1" />
         </span>
         <Objectives objectives={objectives} onConcept={onConcept} current={current} size="lg" />
         <Link to={guideTo} className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'h-[52px] w-full gap-1.5 text-base')}>

@@ -377,6 +377,16 @@ month under the line read On track until three days before the ready date
 (`docs/study-plan-fm-journey.md` §4.2). The first week is exempt (`BEHIND_AFTER_DAYS`): a concept
 takes three study days from its introduction to Level 3, so a plan's first days are always a
 little under its line.
+
+**The line starts again whenever the plan is changed** (`restartPlanLine` in `lib/studyPlan.ts`):
+a new ready date, exam date, strategy, study vacation or region moves the plan start date to that
+day. The config records what the line was started for (`planLine`, `planLineKey`), so the change
+is noticed wherever it was made (Your plan, the exam switcher's Edit, Add an exam) the next time
+the plan is built. A line kept from before the change measured the reader against a plan they no
+longer had: a plan set months ago for an earlier sitting put the tick most of the way along the
+bar on the first day of the new one. A config saved before `planLine` existed adopts its key
+without moving its start. On screen the tick is labelled under the bar, "Plan 79%", on the exam
+page and Today's Syllabus panel and overlay (`labelTick` on `SyllabusBar`).
 | **Target passed** | Your target ready date has passed; the plan has fallen back to your exam date |
 | **Review mode** | Every concept is at Level 3 — only spaced review remains |
 

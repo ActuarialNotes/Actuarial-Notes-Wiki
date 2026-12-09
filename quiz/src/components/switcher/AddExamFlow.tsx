@@ -25,7 +25,7 @@ import {
 import { readTodayLevelUps } from '@/lib/dailyProgressStore'
 import { defaultReadyPreset, inWindow, isUsableReadyDate, readyOptions, windowWeeks, type ReadyPreset } from '@/lib/planSetup'
 import {
-  addDays, generateStudyPlan, loadStudyPlanConfig, saveCachedStudyPlan, saveStudyPlanConfig, todayISO,
+  addDays, generateStudyPlan, loadStudyPlanConfig, restartPlanLine, saveCachedStudyPlan, saveStudyPlanConfig, todayISO,
   type StudyPlan, type TargetStrengthLevel,
 } from '@/lib/studyPlan'
 import { cn } from '@/lib/utils'
@@ -76,8 +76,10 @@ export function useAddExam() {
           planStartDate: todayISO(),
         } : {}),
       }
-      saveStudyPlanConfig(exam.key, config)
-      await updateStudyPlanConfig(exam.key, config)
+      // Record what the line was started for, so the next change starts it again.
+      const lined = restartPlanLine(config, date, todayISO())
+      saveStudyPlanConfig(exam.key, lined)
+      await updateStudyPlanConfig(exam.key, lined)
     }
     setFocusId(exam.examId)
     return true
@@ -503,12 +505,19 @@ function PlanFormingStep({
   useEffect(() => {
     if (built.current || loading || !syllabus) return
     built.current = true
+    // The plan as set up just now (a new date, or days kept free) starts its line today.
+    const saved = loadStudyPlanConfig(exam.key)
+    const config = restartPlanLine(saved, examDate, todayISO())
+    if (config !== saved) {
+      saveStudyPlanConfig(exam.key, config)
+      updateStudyPlanConfig(exam.key, config).catch(() => { /* best-effort */ })
+    }
     const fresh = generateStudyPlan({
       examId: exam.key,
       // Only what the bank can ask, as useStudyPlan books (lib/bankConcepts.ts).
       syllabus: askableSyllabus(syllabus, unaskable),
       masteryRecords: records,
-      config: { ...loadStudyPlanConfig(exam.key) },
+      config,
       examDate,
       todaysLevelUps: readTodayLevelUps().map(lu => lu.conceptSlug),
     })
@@ -516,7 +525,7 @@ function PlanFormingStep({
     saveCachedStudyPlan(fresh)
     updateStudyPlanCache(exam.key, fresh).catch(() => { /* best-effort */ })
     setPlan(fresh)
-  }, [loading, syllabus, records, exam.key, examDate, updateStudyPlanCache, build])
+  }, [loading, syllabus, records, exam.key, examDate, updateStudyPlanCache, updateStudyPlanConfig, build])
 
   // With nothing to build from (no syllabus bundled), the flow simply ends.
   useEffect(() => {

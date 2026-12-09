@@ -77,11 +77,12 @@ export function FlashcardsMoreMenu({
   /** A quiz on the card's concept; absent when the bank has no questions on it. */
   onPractice?: () => void
   completedCount: number
-  onClearCompleted: () => void
+  /** Take the completed cards out of the deck; absent on Today's deck, which nothing is taken out of. */
+  onClearCompleted?: () => void
   /** Un-complete every card and start over. */
   onStudyAgain: () => void
-  /** Take the card on screen out of the deck. */
-  onRemove: () => void
+  /** Take the card on screen out of the deck; absent when it isn't in My deck. */
+  onRemove?: () => void
   onShortcuts: () => void
 }) {
   const icon = 'h-[22px] w-[22px]'
@@ -121,15 +122,17 @@ export function FlashcardsMoreMenu({
         ))}
         {completedCount > 0 && (
           <>
-            <Row
-              icon={<Sparkles className={icon} />}
-              label={`Clear ${completedCount} completed`}
-              onClick={then(onClearCompleted)}
-            />
+            {onClearCompleted && (
+              <Row
+                icon={<Sparkles className={icon} />}
+                label={`Clear ${completedCount} completed`}
+                onClick={then(onClearCompleted)}
+              />
+            )}
             <Row icon={<RotateCcw className={icon} />} label="Study them all again" sound="study" onClick={then(onStudyAgain)} />
           </>
         )}
-        <Row icon={<Trash2 className={icon} />} label="Remove this card" onClick={then(onRemove)} sound="discard" />
+        {onRemove && <Row icon={<Trash2 className={icon} />} label="Remove this card" onClick={then(onRemove)} sound="discard" />}
         <Row icon={<Keyboard className={icon} />} label="Keyboard shortcuts" onClick={then(onShortcuts)} className="hidden sm:block" />
       </ul>
     </Popup>

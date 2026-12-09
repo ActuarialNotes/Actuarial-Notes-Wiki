@@ -565,9 +565,14 @@ before touching that area**:
   an autostart, `?concept=`) opens the Quiz screen with the same query (`quizScreenRedirect`).
   See `quizBuilder.ts`, `pastExams.ts` and `oneSearch.ts` below. Flashcards
   (`pages/Flashcards.tsx`) is one card at a time with Previous, **Focus** (focus mode) and Next at the
-  foot, and **the deck follows the exam in focus** (`lib/flashcardScope.ts`): a card belongs to
-  every exam whose syllabus names its concept, a switch shows that exam's cards or all of them,
-  and the reader sees only the exams they have added — a card on none of them is under **Not on
+  foot, and **two decks** under the top row (2026-12-09, `lib/todayDeck.ts`,
+  `components/flashcards/TodayDeck.tsx`): **Today** — the Learn and then Review concepts of the
+  session Today built for the exam in focus, collected or not, read only, outlined in the plan's
+  tint, its Got it kept per day apart from My deck's completed marks, ending on a done screen
+  (*Practice today's concepts*, *Keep going in My deck*); it opens first while today has cards —
+  and **My deck**, the reader's own, where **+** and Edit live. My deck **follows the exam in
+  focus** (`lib/flashcardScope.ts`): a card belongs to every exam whose syllabus names its
+  concept, a chip shows that exam's cards or all of them, and the reader sees only the exams they have added — a card on none of them is under **Not on
   your exams**, naming its exam. The **Deck** popup groups the cards under the exam's learning
   objectives (or the reader's exams), its level square after the name, and **Edit** for removing
   and reordering; adding is **+**, the **Add cards** sheet (`components/flashcards/AddCardsSheet.tsx`):

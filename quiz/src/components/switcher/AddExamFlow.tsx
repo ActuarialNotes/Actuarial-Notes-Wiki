@@ -19,8 +19,8 @@ import { StrategyPicture } from '@/components/switcher/StrategyPicture'
 import { VacationSheet } from '@/components/today/VacationSheet'
 import { loadGuideBody, saveBody, type GuideBody } from '@/lib/bodyFilter'
 import {
-  addExamBody, addExamSections, daysAwayLabel, isUsableExamDate, offeredSittings, variantForPage,
-  type AddExamRow, type AddExamSection, type ExamPage,
+  addExamBody, addExamSections, daysAwayLabel, groupRegionalExams, isUsableExamDate, offeredSittings, regionLabel,
+  variantForPage, type AddExamListSection, type AddExamRow, type ExamPage, type RegionalExamGroup,
 } from '@/lib/examFocus'
 import { readTodayLevelUps } from '@/lib/dailyProgressStore'
 import { defaultReadyPreset, inWindow, isUsableReadyDate, readyOptions, windowWeeks, type ReadyPreset } from '@/lib/planSetup'
@@ -127,7 +127,11 @@ export function ExamDateStep({
 }) {
   const titleId = useId()
   const today = useMemo(() => new Date(), [])
-  const sittings = useMemo(() => offeredSittings(exam.key, today), [exam.key, today])
+  // An exam sat by region offers only the windows the reader's region is sat in.
+  const sittings = useMemo(
+    () => offeredSittings(exam.key, today, undefined, undefined, variantForPage(exam.key, exam.examId)),
+    [exam.key, exam.examId, today],
+  )
   const [choice, setChoice] = useState<DateChoice>(() => {
     if (mode === 'edit' || current) {
       if (!current) return { kind: 'unsure' }
@@ -579,9 +583,7 @@ function ExamListRow({ row, onPick }: { row: AddExamRow; onPick: (row: AddExamRo
           <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
         )}
       </span>
-      <span className="truncate text-sm">
-        {row.passed ? `Passed · ${row.topic}` : row.replaces ? `Replaces ${row.replaces}` : row.topic}
-      </span>
+      <span className="truncate text-sm">{row.passed ? `Passed · ${row.topic}` : row.topic}</span>
     </span>
   )
   if (row.added) {
@@ -609,7 +611,7 @@ function ExamListRow({ row, onPick }: { row: AddExamRow; onPick: (row: AddExamRo
 }
 
 /** A credential's in-development exams, folded under one row; each opens its study guide. */
-function DevelopmentFold({ section, alone, onLeave }: { section: AddExamSection; alone: boolean; onLeave?: () => void }) {
+function DevelopmentFold({ section, alone, onLeave }: { section: AddExamListSection; alone: boolean; onLeave?: () => void }) {
   const [open, setOpen] = useState(false)
   const listId = useId()
   return (
@@ -651,6 +653,131 @@ function DevelopmentFold({ section, alone, onLeave }: { section: AddExamSection;
   )
 }
 
+/** A regional exam on the list: one row, which opens the choice of region. */
+function RegionalExamRow({ group, onOpen }: { group: RegionalExamGroup; onOpen: () => void }) {
+  const held = group.held
+  const heldRegion = held ? regionLabel(group.key, held.examId) : null
+  const status = group.regions.some(r => r.status === 'ready') ? 'ready' : 'beta'
+  return (
+    <li className="border-b border-border">
+      <button
+        type="button"
+        onClick={onOpen}
+        data-testid={`add-exam-regional-${group.key}`}
+        className={cn('flex min-h-[64px] w-full items-center gap-3.5 py-2 text-left', FOCUS_RING)}
+      >
+        <ExamLogo examKey={group.key} size="md" />
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="flex items-center gap-2 text-[17px] font-semibold">
+            <span className="truncate">{group.name}</span>
+            {status === 'beta' && (
+              <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
+            )}
+          </span>
+          <span className="truncate text-sm">
+            {held
+              ? `${held.passed ? 'Passed · ' : ''}${held.name}${heldRegion ? ` · ${heldRegion}` : ''}`
+              : 'Choose your region'}
+          </span>
+        </span>
+        {held?.added && <CheckMark className="h-7 w-7 text-foreground" label="Added" />}
+        <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+      </button>
+    </li>
+  )
+}
+
+/** "Which region do you sit?": a regional exam's pages, one a region. */
+function RegionStep({
+  group, onPick, onBack, onClose, onLeave, titleId,
+}: {
+  group: RegionalExamGroup
+  onPick: (row: AddExamRow) => void
+  onBack: () => void
+  onClose?: () => void
+  onLeave?: () => void
+  titleId?: string
+}) {
+  const held = group.held
+  return (
+    <div className="flex flex-col gap-[18px]" data-testid="add-exam-region">
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label="Back to Add an exam"
+          className={cn('-ml-3 flex h-11 w-11 items-center justify-center rounded-full', FOCUS_RING)}
+        >
+          <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
+        </button>
+        <h2 id={titleId} className="text-[22px] font-bold leading-tight">Which region do you sit?</h2>
+        {onClose && <CloseButton onClose={onClose} />}
+      </div>
+      <p className="text-[15px]">
+        {group.name} has a syllabus for each region, and you sit one of them.
+        {held && ` Choosing another replaces ${held.name}.`}
+      </p>
+      <ul className="flex flex-col">
+        {group.regions.map(row => {
+          const region = regionLabel(row.key, row.examId) ?? row.topic
+          const label = (
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="flex items-center gap-2 text-[17px] font-semibold">
+                <span className="truncate">{region}</span>
+                {row.status === 'beta' && (
+                  <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
+                )}
+              </span>
+              <span className="truncate text-sm">
+                {row.passed ? `Passed · ${row.name}` : row.status === 'development' ? `${row.name} · In development` : row.name}
+              </span>
+            </span>
+          )
+          if (row.added) {
+            return (
+              <li key={row.examId} className="flex min-h-[64px] items-center gap-3.5 border-b border-border py-2">
+                <ExamLogo examKey={row.key} size="md" />
+                {label}
+                <CheckMark className="h-7 w-7 text-foreground" label="Added" />
+              </li>
+            )
+          }
+          // An in-development region can't be added yet: it opens its study guide, as the fold does.
+          if (row.status === 'development') {
+            return (
+              <li key={row.examId} className="border-b border-border">
+                <Link
+                  to={wikiRoute({ kind: 'exam', name: row.fileName })}
+                  onClick={onLeave}
+                  className={cn('flex min-h-[64px] items-center gap-3.5 py-2', FOCUS_RING)}
+                >
+                  <ExamLogo examKey={row.key} size="md" muted />
+                  {label}
+                  <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                </Link>
+              </li>
+            )
+          }
+          return (
+            <li key={row.examId} className="border-b border-border">
+              <button
+                type="button"
+                onClick={() => onPick(row)}
+                data-testid={`add-exam-region-${row.examId}`}
+                className={cn('flex min-h-[64px] w-full items-center gap-3.5 py-2 text-left', FOCUS_RING)}
+              >
+                <ExamLogo examKey={row.key} size="md" />
+                {label}
+                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
 export function AddExamList({
   onPick, onBack, onClose, onLeave, titleId,
 }: {
@@ -667,9 +794,26 @@ export function AddExamList({
   const { progress, examVariants, selectedTrack } = useExamProgress()
   const [body, setBody] = useState<GuideBody>(() => addExamBody(loadGuideBody(), selectedTrack))
   const sections = useMemo(
-    () => addExamSections(body, TRACKS, syllabi, progress, examVariants, examRowName),
+    () => addExamSections(body, TRACKS, syllabi, progress, examVariants, examRowName).map(groupRegionalExams),
     [body, syllabi, progress, examVariants],
   )
+  // A regional exam's row opens the choice of region in place of the list.
+  const [regionKey, setRegionKey] = useState<string | null>(null)
+  const regionGroup = regionKey
+    ? sections.flatMap(s => s.items).find(i => i.kind === 'regional' && i.group.key === regionKey)
+    : undefined
+  if (regionGroup?.kind === 'regional') {
+    return (
+      <RegionStep
+        group={regionGroup.group}
+        onPick={r => onPick({ examId: r.examId, key: r.key, name: r.name })}
+        onBack={() => setRegionKey(null)}
+        onClose={onClose}
+        onLeave={onLeave}
+        titleId={titleId}
+      />
+    )
+  }
 
   return (
     <div className="flex flex-col gap-[18px]" data-testid="add-exam">
@@ -708,16 +852,18 @@ export function AddExamList({
 
       <div className="flex flex-col">
         {sections.map(section => {
-          const alone = section.rows.length === 0
+          const alone = section.items.length === 0
           return (
             <section key={section.track} aria-label={section.track} className="flex flex-col">
               {!alone && <h3 className="mb-1 mt-2 text-[15px] font-semibold first:mt-0">{section.track}</h3>}
               {!alone && (
                 <ul className="flex flex-col">
-                  {section.rows.map(row => (
+                  {section.items.map(item => item.kind === 'regional' ? (
+                    <RegionalExamRow key={item.group.key} group={item.group} onOpen={() => setRegionKey(item.group.key)} />
+                  ) : (
                     <ExamListRow
-                      key={row.examId}
-                      row={row}
+                      key={item.row.examId}
+                      row={item.row}
                       onPick={r => onPick({ examId: r.examId, key: r.key, name: r.name })}
                     />
                   ))}

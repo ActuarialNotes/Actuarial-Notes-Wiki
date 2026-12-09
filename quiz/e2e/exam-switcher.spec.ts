@@ -45,6 +45,37 @@ test('a visitor\'s Today is Add an exam, and adding one lands on Today', async (
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
 })
 
+test('Exam 6 is one row that asks for the region, and offers that region\'s sittings', async ({ page }) => {
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  const add = page.getByTestId('add-exam')
+  await add.getByRole('button', { name: 'CAS' }).click()
+  // One Exam 6, not a row a region.
+  await expect(add.getByRole('button', { name: /^Exam 6C/ })).toHaveCount(0)
+  await add.getByTestId('add-exam-regional-CAS-6').click()
+
+  const region = page.getByTestId('add-exam-region')
+  await expect(region.getByRole('heading', { name: 'Which region do you sit?' })).toBeVisible()
+  await expect(region.getByText('Canada')).toBeVisible()
+  await expect(region.getByText('United States')).toBeVisible()
+  await region.getByTestId('add-exam-region-6C').click()
+
+  const date = page.getByTestId('exam-date')
+  await expect(date.getByRole('heading', { name: 'When is your exam?' })).toBeVisible()
+  await expect(date.getByRole('radio').first()).toContainText('Apr 13–20, 2027')
+  await date.getByRole('button', { name: 'Add Exam 6C' }).click()
+  await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam 6C', { timeout: 30_000 })
+
+  // Back on the list, Exam 6 names the region added and still opens the choice.
+  await page.getByTestId('today-exam').click()
+  await page.getByRole('button', { name: /Add an exam/ }).click()
+  // It opens on the society last chosen.
+  await expect(page.getByRole('button', { name: 'CAS', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByTestId('add-exam-regional-CAS-6')).toContainText('Exam 6C · Canada')
+  await page.getByTestId('add-exam-regional-CAS-6').click()
+  await expect(page.getByTestId('add-exam-region')).toContainText('Choosing another replaces Exam 6C.')
+})
+
 test('Add an exam is a popup over the page, closed by its Close button or the page behind', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard')

@@ -14,6 +14,12 @@ export interface ExamSitting {
    * all the same, where an unmarked row that long is a registration span.
    */
   testWindow?: true
+  /**
+   * The regions sat in this window, for an exam with a syllabus per region
+   * (`LOCALIZED_EXAM_VARIANT_IDS`): Exam 6I is sat in the fall only. Absent
+   * means every region.
+   */
+  variants?: readonly string[]
 }
 
 // All 2026 exam sittings sourced from Exam Database 2026-03-30.csv, with the
@@ -53,8 +59,7 @@ export const EXAM_SITTINGS: ExamSitting[] = [
   // PCPA rows are the *project* windows; the exam half is sat on demand.
   { examId: 'CAS-PCPA', format: 'Project', startDate: '2026-03-16', endDate: '2026-03-31', registrationDeadline: null },
   { examId: 'CAS-5',    format: 'CBT', startDate: '2026-04-14', endDate: '2026-04-21', registrationDeadline: '2026-03-25' },
-  { examId: 'CAS-6',    format: 'CBT', startDate: '2026-04-14', endDate: '2026-04-21', registrationDeadline: '2026-03-25' },
-  { examId: 'CAS-6',    format: 'CBT', startDate: '2026-04-14', endDate: '2026-04-21', registrationDeadline: '2026-03-25' }, // US variant — deduped at query time
+  { examId: 'CAS-6',    format: 'CBT', startDate: '2026-04-14', endDate: '2026-04-21', registrationDeadline: '2026-03-25', variants: ['CA', 'US'] },
   { examId: 'CAS-7',    format: 'CBT', startDate: '2026-04-14', endDate: '2026-04-21', registrationDeadline: '2026-03-25' },
   { examId: 'CAS-8',    format: 'CBT', startDate: '2026-04-14', endDate: '2026-04-21', registrationDeadline: '2026-03-25' },
   { examId: 'CAS-9',    format: 'CBT', startDate: '2026-04-14', endDate: '2026-04-21', registrationDeadline: '2026-03-25' },
@@ -70,9 +75,7 @@ export const EXAM_SITTINGS: ExamSitting[] = [
   // September 16. The info panel carries the disagreement as a note.
   { examId: 'CAS-PCPA', format: 'Project', startDate: '2026-09-15', endDate: '2026-09-30', registrationDeadline: '2026-09-08' },
   { examId: 'CAS-5',    format: 'CBT', startDate: '2026-10-19', endDate: '2026-10-27', registrationDeadline: '2026-09-29' },
-  { examId: 'CAS-6',    format: 'CBT', startDate: '2026-10-19', endDate: '2026-10-27', registrationDeadline: '2026-09-29' }, // Canada variant
-  { examId: 'CAS-6',    format: 'CBT', startDate: '2026-10-19', endDate: '2026-10-27', registrationDeadline: '2026-09-29' }, // Intl variant — deduped
-  { examId: 'CAS-6',    format: 'CBT', startDate: '2026-10-19', endDate: '2026-10-27', registrationDeadline: '2026-09-29' }, // US variant — deduped
+  { examId: 'CAS-6',    format: 'CBT', startDate: '2026-10-19', endDate: '2026-10-27', registrationDeadline: '2026-09-29', variants: ['CA', 'INT', 'US'] },
   { examId: 'CAS-7',    format: 'CBT', startDate: '2026-10-19', endDate: '2026-10-27', registrationDeadline: '2026-09-29' },
   { examId: 'CAS-8',    format: 'CBT', startDate: '2026-10-19', endDate: '2026-10-27', registrationDeadline: '2026-09-29' },
   { examId: 'CAS-9',    format: 'CBT', startDate: '2026-10-19', endDate: '2026-10-27', registrationDeadline: '2026-09-29' },
@@ -292,7 +295,7 @@ export const EXAM_SITTINGS: ExamSitting[] = [
   // PCPA rows are the *project* windows; the exam half is sat on demand.
   { examId: 'CAS-PCPA', format: 'Project', startDate: '2027-03-16', endDate: '2027-03-31', registrationDeadline: null },
   { examId: 'CAS-5',    format: 'CBT', startDate: '2027-04-13', endDate: '2027-04-20', registrationDeadline: null },
-  { examId: 'CAS-6',    format: 'CBT', startDate: '2027-04-13', endDate: '2027-04-20', registrationDeadline: null }, // 6C, 6U — Exam 6I is sat in the fall only
+  { examId: 'CAS-6',    format: 'CBT', startDate: '2027-04-13', endDate: '2027-04-20', registrationDeadline: null, variants: ['CA', 'US'] }, // Exam 6I is sat in the fall only
   { examId: 'CAS-7',    format: 'CBT', startDate: '2027-04-13', endDate: '2027-04-20', registrationDeadline: null },
   { examId: 'CAS-8',    format: 'CBT', startDate: '2027-04-13', endDate: '2027-04-20', registrationDeadline: null },
   { examId: 'CAS-9',    format: 'CBT', startDate: '2027-04-13', endDate: '2027-04-20', registrationDeadline: null },
@@ -303,7 +306,7 @@ export const EXAM_SITTINGS: ExamSitting[] = [
   { examId: 'MAS-II',   format: 'CBT', startDate: '2027-07-28', endDate: '2027-08-03', registrationDeadline: null },
   { examId: 'CAS-PCPA', format: 'Project', startDate: '2027-09-15', endDate: '2027-09-30', registrationDeadline: null },
   { examId: 'CAS-5',    format: 'CBT', startDate: '2027-10-18', endDate: '2027-10-26', registrationDeadline: null },
-  { examId: 'CAS-6',    format: 'CBT', startDate: '2027-10-18', endDate: '2027-10-26', registrationDeadline: null }, // 6C, 6I, 6U
+  { examId: 'CAS-6',    format: 'CBT', startDate: '2027-10-18', endDate: '2027-10-26', registrationDeadline: null, variants: ['CA', 'INT', 'US'] },
   { examId: 'CAS-7',    format: 'CBT', startDate: '2027-10-18', endDate: '2027-10-26', registrationDeadline: null },
   { examId: 'CAS-8',    format: 'CBT', startDate: '2027-10-18', endDate: '2027-10-26', registrationDeadline: null },
   { examId: 'CAS-9',    format: 'CBT', startDate: '2027-10-18', endDate: '2027-10-26', registrationDeadline: null },

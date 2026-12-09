@@ -23,8 +23,7 @@ const SETTLE_TIMEOUT_MS = 4000
 /**
  * The popup shown right after a quiz whose correct answer(s) extended today's
  * daily streak (style guide §13.6): the day count as the big figure, counting up
- * from yesterday's, and the week as Today draws it, today's day filling and
- * tomorrow a dashed ring. It plays after the level-up ceremony and before
+ * from yesterday's, and the week, today's day filling. It plays after the level-up ceremony and before
  * Rewards. recordStreakActivity runs
  * fire-and-forget while the app navigates here, so this reads the day-keyed
  * celebration marker streakStore parks in localStorage (guests write it before
@@ -109,9 +108,10 @@ function StreakCount({ streak }: { streak: number }) {
 }
 
 /**
- * This week, Monday to Sunday, as Today's week row draws it: a day with a quiz
- * that had a right answer is a filled disc with the tick, today fills a beat
- * after the popup opens, tomorrow is a dashed ring and the rest are empty.
+ * This week, Monday to Sunday: a day with a quiz that had a right answer is a
+ * filled disc with the tick, today fills a beat after the popup opens and the
+ * rest are empty rings. Unlike Today's week row, tomorrow isn't marked: the
+ * popup is about the day just studied.
  * Days studied come from the account's quizzes; signed out, only today.
  */
 function StreakWeek() {
@@ -130,13 +130,11 @@ function StreakWeek() {
     studied.add(today)
     return weekOf(today, studied)
   }, [sessions, today])
-  const todayAt = week.findIndex(d => d.isToday)
 
   return (
     <ol className="grid grid-cols-7 gap-1.5" aria-label={`This week: ${week.filter(d => d.state === 'studied').length} days studied`}>
-      {week.map((d, i) => {
+      {week.map(d => {
         const done = d.state === 'studied' && (!d.isToday || filled)
-        const tomorrow = todayAt >= 0 && i === todayAt + 1
         return (
           <li
             key={d.day}
@@ -150,13 +148,7 @@ function StreakWeek() {
                 strokeWidth={3}
               />
             ) : (
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'box-border h-8 w-8 rounded-full border-2',
-                  tomorrow ? 'border-dashed border-foreground' : 'border-border',
-                )}
-              />
+              <span aria-hidden="true" className="box-border h-8 w-8 rounded-full border-2 border-border" />
             )}
           </li>
         )

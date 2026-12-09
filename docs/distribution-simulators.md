@@ -23,7 +23,10 @@ fallback for Obsidian, GitHub, and the published site.
 The simulator is drawn in the redesign's black and white (style guide §13): an outlined card on
 the ground, the PDF/CDF switch as a pill-shaped segmented control (the chosen side solid in the
 text colour), the reset as an outlined round button, the three moments as one outlined strip
-parted by hairlines, and **Simulate** as an outlined (`edge`) button, since a concept page's one
+parted by hairlines (each its name, then its symbol beside the figure, `μ 4.0`, and the simulated
+figure under it, `x̄ 3.9`; the type sized by the strip's own width, `.sim-moments`, so a narrow
+phone shrinks it before a figure is cut off), each parameter a row with its symbol large in a
+column of its own, and **Simulate** as an outlined (`edge`) button, since a concept page's one
 filled button is Practice. The plot carries no hue: the theoretical curve or stems in the text
 colour, the simulated draws in the line colour behind them, the grid in hairlines. The sliders
 (`.sim-slider` in `index.css`, which the tools' number rows share) are a line-colour track filled

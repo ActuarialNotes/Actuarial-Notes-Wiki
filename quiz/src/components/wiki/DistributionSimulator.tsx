@@ -140,8 +140,9 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
         <div className="min-w-0">
           {/* "Binomial", not "Binomial Distribution": the long names wrapped to
               a second line next to the switch, and the notation right below
-              says what it is anyway. */}
-          <p className="text-[17px] font-bold leading-tight">{spec.title.replace(/\s+Distribution$/, '')}</p>
+              says what it is anyway. A soft hyphen lets "Hypergeometric" break
+              as Hyper-geometric beside the switch on the narrowest phones. */}
+          <p className="text-[17px] font-bold leading-tight [overflow-wrap:anywhere]">{spec.title.replace(/\s+Distribution$/, '').replace('geometric', '\u00ADgeometric')}</p>
           <p className="text-[15px] tabular-nums mt-1 leading-snug min-h-[2.75em]">{spec.notation(params)}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -158,7 +159,7 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
                 aria-pressed={view === mode}
                 data-sound="select"
                 className={cn(
-                  'h-9 min-w-12 rounded-full px-3 text-sm',
+                  'h-9 min-w-11 rounded-full px-2.5 text-sm',
                   view === mode ? 'bg-foreground font-bold text-ground' : 'font-semibold',
                 )}
               >
@@ -185,7 +186,7 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
           every width — variance is left out on purpose: σ is the one in the
           same units as the axis, and σ² is a square away from it. One outlined
           strip parted by hairlines, never filled tiles (style guide §13.1). */}
-      <div className="grid grid-cols-3 divide-x divide-border rounded-[18px] border border-border">
+      <div className="sim-moments grid grid-cols-3 divide-x divide-border rounded-[18px] border border-border">
         <Stat
           symbol="μ"
           label="Mean"
@@ -220,7 +221,7 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
       />
 
       {/* Parameter sliders */}
-      <div className="space-y-1">
+      <div className="space-y-2">
         {spec.params.map(param => {
           const min = param.min
           const max = paramMax(param, params)
@@ -228,11 +229,17 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
           const fill = max > min ? Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100)) : 0
           return (
             <div key={param.key}>
-              <div className="flex items-baseline justify-between gap-2">
-                <label htmlFor={`${spec.key}-${param.key}`} className="text-[15px]">
-                  <span className="font-bold">{param.symbol}</span> {param.label}
+              {/* The symbol in a column of its own, large, so a row reads as
+                  "λ = 4.00" at a glance; the name beside it says what it is. */}
+              <div className="flex items-center gap-3">
+                <span className="w-7 shrink-0 text-center text-[24px] font-semibold leading-none" aria-hidden>
+                  {param.symbol}
+                </span>
+                <label htmlFor={`${spec.key}-${param.key}`} className="min-w-0 flex-1 text-[15px] leading-snug">
+                  <span className="sr-only">{param.symbol}, </span>
+                  {sentenceCase(param.label)}
                 </label>
-                <span className="text-[17px] font-bold tabular-nums">
+                <span className="shrink-0 text-[20px] font-bold tabular-nums">
                   {param.integer ? value : formatStat(value)}
                 </span>
               </div>
@@ -266,6 +273,11 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
   )
 }
 
+/** "rate (mean count)" → "Rate (mean count)": the specs write labels mid-sentence. */
+function sentenceCase(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
 function Stat({
   symbol,
   label,
@@ -279,16 +291,29 @@ function Stat({
   sample?: string | null
   sampleSymbol?: string
 }) {
+  // The name on top, then the symbol beside its value as it would be written
+  // (μ 4.0), then the simulated figure under it in the same form (x̄ 3.9).
+  // The symbols are set large: they are what a reader matches to the formula.
+  // The sizes follow the strip's own width (`.sim-moments` in index.css), so a
+  // narrow phone shrinks the type rather than cutting a figure off.
   return (
-    <div className="min-w-0 px-3 py-2.5">
-      <p className="text-[13px] leading-none truncate">
-        <span className="font-bold">{symbol}</span> {label}
+    <div className="min-w-0 px-2.5 py-3 sm:px-3">
+      <p className="sim-moment-label font-semibold leading-none">{label}</p>
+      <p className="mt-2 flex items-baseline gap-1.5 leading-none">
+        <span className="sim-moment-symbol font-medium" aria-hidden>{symbol}</span>
+        <span className="sr-only">{label}</span>
+        <span className="sim-moment-value font-bold tabular-nums">{value}</span>
       </p>
-      <p className="text-[22px] font-bold tabular-nums mt-1.5 leading-none">{value}</p>
       {/* Always a line here, blank before the first draw, so the strip keeps
           its height when the simulated figures arrive. */}
-      <p className="text-[13px] tabular-nums mt-1.5 leading-none min-h-[1em]">
-        {sample !== null ? `${sampleSymbol ?? 'sim'} ${sample}` : ''}
+      <p className="mt-2 flex min-h-[18px] items-baseline gap-1.5 leading-none tabular-nums">
+        {sample !== null && (
+          <>
+            <span className="text-[17px] font-medium" aria-hidden>{sampleSymbol ?? 'sim'}</span>
+            <span className="sr-only">Simulated</span>
+            <span className="text-[15px]">{sample}</span>
+          </>
+        )}
       </p>
     </div>
   )

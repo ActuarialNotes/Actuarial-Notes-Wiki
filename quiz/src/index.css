@@ -1864,6 +1864,23 @@ summary .katex-display,
   .sim-slider:active::-webkit-slider-thumb { transform: none; }
 }
 
+/* The distribution simulator's moments strip: three figures across, whose
+   type is sized by the strip's own width (it sits in a page, the reader and the
+   full-screen gallery), so a narrow phone shrinks the type before a figure has
+   to be cut off. */
+.sim-moments {
+  container-type: inline-size;
+}
+.sim-moment-label {
+  font-size: clamp(13px, 5.4cqi, 14px);
+}
+.sim-moment-symbol {
+  font-size: clamp(18px, 8cqi, 22px);
+}
+.sim-moment-value {
+  font-size: clamp(20px, 9.6cqi, 26px);
+}
+
 /* Zoom slider for math focus mode, which is read one-handed on a phone with the
    thumb resting at the bottom of the screen, so the knob is deliberately huge
    and the track spans the width. (The image gallery and the PDF panel used to

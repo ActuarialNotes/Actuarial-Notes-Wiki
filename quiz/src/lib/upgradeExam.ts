@@ -147,6 +147,11 @@ export function upgradeHeadline(focus: string | null | undefined, exam: UpgradeE
         ...named('See where you’re losing marks on ', '.', 'See where you’re losing marks.'),
         lead: 'Pro shows how often you’re right over 7, 30 or 90 days, your time per question against the exam’s pace, and the marks each syllabus section cost you.',
       }
+    case 'history':
+      return {
+        ...named('Look back at every ', ' quiz you’ve taken.', 'Look back at every quiz you’ve taken.'),
+        lead: 'Pro keeps every quiz you finish, with its score and time, and opens any of them on its results again, with what to fix and what levelled up.',
+      }
     case 'spreadsheet':
       return {
         ...named('Practice ', ` in ${exam?.spreadsheet === 'Excel' ? 'Excel' : 'the Pearson VUE spreadsheet'}.`, 'Practice in the exam’s spreadsheet.', !!exam?.spreadsheet),

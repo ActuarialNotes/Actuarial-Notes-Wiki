@@ -2,7 +2,7 @@
  * The Upgrade page's benefits, by id, and the order they are drawn in.
  *
  * Nearly every way into Upgrade starts from one Pro feature: the Analytics
- * tile, "Pace my plan" on Today, a question's spreadsheet, the Practice Exam
+ * tile, "Pace my plan" on Today, Quiz history, a question's spreadsheet, the Practice Exam
  * debrief, a project brief. That reader already knows what they want, so the
  * page leads with it: each link says where it came from (`/upgrade?for=…`,
  * `upgradePath`) and that benefit is drawn first, in the list beside the price
@@ -11,7 +11,7 @@
  * list doesn't know, keeps the authored order and leads with the plan.
  */
 
-export const UPGRADE_BENEFITS = ['plan', 'strategy', 'listen', 'analytics', 'spreadsheet', 'grade', 'project'] as const
+export const UPGRADE_BENEFITS = ['plan', 'strategy', 'listen', 'analytics', 'history', 'spreadsheet', 'grade', 'project'] as const
 
 export type UpgradeBenefit = (typeof UPGRADE_BENEFITS)[number]
 

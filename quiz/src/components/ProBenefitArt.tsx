@@ -2,8 +2,8 @@
 //
 // Each benefit is shown as a small working model of the surface it opens, like
 // the "Try me" button on a toy in a shop: tick the day's concepts and skip a
-// day, switch the plan's order, play the episode, change Analytics' span, type
-// a formula into the sheet, slide a Practice Exam's score along the CAS's
+// day, switch the plan's order, play the episode, change Analytics' span, open
+// a past quiz, type a formula into the sheet, slide a Practice Exam's score along the CAS's
 // scale, write the project's report. The rules they move by are the app's own
 // and the figures are a demonstration (lib/proBenefitDemo.ts); nothing here is
 // saved or sent. They are drawn the way the redesigned screens are (style
@@ -17,7 +17,7 @@
 // not on the page yet and stay still pictures.
 
 import { useEffect, useMemo, useState } from 'react'
-import { Car, FileSpreadsheet, Headphones, Pause, Play, RotateCcw } from 'lucide-react'
+import { Car, ChevronLeft, ChevronRight, FileSpreadsheet, Headphones, Pause, Play, RotateCcw } from 'lucide-react'
 import { notInPearsonButInExcel } from '@/data/pearsonVueFunctions.json'
 import { CheckMark } from '@/components/CheckMark'
 import { LevelSquare } from '@/components/LevelSquare'
@@ -26,9 +26,10 @@ import { ANSWER_FILL } from '@/lib/answerState'
 import { examAccentStyle } from '@/lib/examColors'
 import { casGrade, gradeLabel } from '@/lib/practiceExamEstimate'
 import {
-  accuracy, analyticsColumns, cellName, clock, episodeAt, evaluateFormula, marksLost, nextDay, orderSections,
-  PARAGRAPH_WORDS, planBar, perDay, reportState, SHEET, sheetFigure, SPANS, startPlanDemo, suggestedFormula,
-  toggleConcept, type DemoSection, type PlanOrder, type Span,
+  accuracy, analyticsColumns, cellName, clock, episodeAt, evaluateFormula, historyAccuracy, historyDemo,
+  historyOfKind, historyScore, marksLost, nextDay, orderSections, PARAGRAPH_WORDS, planBar, perDay, reportState,
+  SHEET, sheetFigure, SPANS, startPlanDemo, suggestedFormula, toggleConcept, type DemoKind, type DemoQuiz,
+  type DemoSection, type PlanOrder, type Span,
 } from '@/lib/proBenefitDemo'
 import { useFlipList } from '@/hooks/useFlipList'
 import { cn } from '@/lib/utils'
@@ -510,6 +511,100 @@ export function AnalyticsArt({ section, sections }: { section?: string | null; s
         <span className="shrink-0 font-semibold">Marks lost</span>
         <span className="min-w-0 truncate pl-3 tabular-nums">{loss ? `${loss.name} ${loss.marks}` : '0'}</span>
       </button>
+    </ArtFrame>
+  )
+}
+
+/** A quiz's answers as one bar, a segment a question, in the order served. */
+function AnswerBar({ answers }: { answers: readonly boolean[] }) {
+  return (
+    <span className="flex h-1.5 min-w-0 flex-1 gap-px overflow-hidden rounded-full">
+      {answers.map((right, i) => (
+        <span key={i} className={cn('flex-1', ANSWER_FILL[right ? 'correct' : 'incorrect'])} />
+      ))}
+    </span>
+  )
+}
+
+const HISTORY_FILTERS: (DemoKind | 'All')[] = ['All', 'Quiz', 'Practice Exam']
+
+/** Quiz history: filter the quizzes by kind, and open one to read its results again. */
+export function HistoryArt({ concepts }: { concepts?: string[] }) {
+  const quizzes = useMemo(() => historyDemo(concepts ?? []), [concepts])
+  const [kind, setKind] = useState<DemoKind | 'All'>('All')
+  const [open, setOpen] = useState<DemoQuiz | null>(null)
+  const shown = historyOfKind(quizzes, kind)
+  if (open) {
+    const score = historyScore(open)
+    return (
+      <ArtFrame label="Look back at every quiz" className="flex flex-col gap-2.5">
+        <button type="button" onClick={() => setOpen(null)} className={cn('-ml-1 flex items-center gap-0.5 self-start rounded-[8px] px-1 font-semibold', FOCUS)}>
+          <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+          Quiz history
+        </button>
+        <div className="flex items-baseline gap-2">
+          <span className="text-[28px] font-bold leading-none tabular-nums">{score.label}</span>
+          <span className="min-w-0 truncate font-medium">{open.kind}, {open.day === 'Today' || open.day === 'Yesterday' ? open.day.toLowerCase() : open.day}</span>
+        </div>
+        <AnswerBar answers={open.answers} />
+        <div className="border-t border-border pt-2">
+          <span className="font-semibold">To fix</span>
+          <ul className="mt-1 flex flex-col gap-0.5 text-[12px]">
+            {open.missed.slice(0, 3).map((name, i) => (
+              <li key={`${name}-${i}`} className="flex items-center gap-1.5 truncate">
+                <span aria-hidden="true" className={cn('h-1.5 w-1.5 shrink-0 rounded-full', ANSWER_FILL.incorrect)} />
+                {name}
+              </li>
+            ))}
+            {open.missed.length > 3 && <li className="pl-3">and {open.missed.length - 3} more</li>}
+          </ul>
+        </div>
+      </ArtFrame>
+    )
+  }
+  return (
+    <ArtFrame label="Look back at every quiz" className="flex flex-col gap-2.5">
+      <div className="flex items-baseline gap-2">
+        <span className="text-[28px] font-bold leading-none tabular-nums">{historyAccuracy(shown)}%</span>
+        <span className="min-w-0 flex-1 truncate font-medium">over {shown.length} {shown.length === 1 ? 'quiz' : 'quizzes'}</span>
+      </div>
+      <span role="radiogroup" aria-label="Kind" className="flex gap-1">
+        {HISTORY_FILTERS.map(k => (
+          <button
+            key={k}
+            type="button"
+            role="radio"
+            aria-checked={kind === k}
+            onClick={() => setKind(k)}
+            className={cn('rounded-full px-2 py-0.5 text-[12px] font-semibold', kind === k ? 'bg-pick text-pick-foreground' : '', FOCUS)}
+          >
+            {k}
+          </button>
+        ))}
+      </span>
+      <ul className="flex flex-col">
+        {shown.map(q => {
+          const score = historyScore(q)
+          return (
+            <li key={`${q.day}-${q.kind}`} className="border-b border-border last:border-b-0">
+              <button
+                type="button"
+                onClick={() => setOpen(q)}
+                aria-label={`${q.kind}, ${q.day}: ${score.label}. Open its results`}
+                className={cn('flex w-full items-center gap-2 py-1.5 text-left', FOCUS)}
+              >
+                <span className="flex w-[6.5rem] shrink-0 flex-col text-[12px] leading-tight">
+                  <span className="truncate font-semibold">{q.day}</span>
+                  <span className="truncate">{q.kind}</span>
+                </span>
+                <AnswerBar answers={q.answers} />
+                <span className="shrink-0 whitespace-nowrap text-right text-[12px] tabular-nums">{score.label}</span>
+                <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              </button>
+            </li>
+          )
+        })}
+      </ul>
     </ArtFrame>
   )
 }

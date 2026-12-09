@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { ChevronDown, ChevronRight, Loader2, X } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react'
 import { useBack } from '@/hooks/useBack'
 import { useQuizStore, readLastSession, syncPendingSessionToCloud } from '@/stores/quizStore'
 import type { CompletedSession } from '@/stores/quizStore'
@@ -52,6 +52,7 @@ import type { Question } from '@/lib/parser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
+import { QUIZ_HISTORY_PATH } from '@/lib/quizHistory'
 
 // Shared "quiz these exact questions" seam (same key RecentMistakesCard and
 // MasteryAnalyticsCard write) — keeps the retry URL small for a long miss list.
@@ -108,9 +109,25 @@ function AfterQuizPopups({
 // the score as one figure and the time, the bar in its final colours with its
 // counts, what to fix with the one filled button, what levelled up with the
 // syllabus gain, the right answers folded, and the way back to Today.
-export default function Review() {
+/**
+ * A quiz read back from Quiz history (pages/QuizHistoryResult.tsx): the same
+ * screen, with nothing of the moment replayed — no ceremony, streak, rewards,
+ * plan bonus, save prompt or syllabus gain — and the way back to the history.
+ */
+export interface PastResultsView {
+  session: CompletedSession
+  /** What was sat: "Quiz · Reserving for Reinsurance". */
+  heading: string
+  /** The exam and when: "Exam 5 · Today, 7:40 AM". */
+  detail: string
+  /** Answers whose question is no longer in the bank. */
+  missing: number
+}
+
+export default function Review({ past }: { past?: PastResultsView } = {}) {
   const navigate = useNavigate()
   const back = useBack({ to: QUIZ_SCREEN, label: 'Quiz' }, { skip: path => path.split(/[?#]/)[0] === '/quiz' })
+  const historyBack = useBack({ to: QUIZ_HISTORY_PATH, label: 'Quiz history' })
   const [searchParams] = useSearchParams()
   const { user, loading: authLoading } = useAuth()
   const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
@@ -118,7 +135,8 @@ export default function Review() {
   const { isPro, loading: subscriptionLoading } = useSubscription()
   const { syllabi } = useWikiSyllabus()
   const openConceptAt = useConceptPopup(s => s.openAt)
-  const [session, setSession] = useState<CompletedSession | null>(null)
+  const [session, setSession] = useState<CompletedSession | null>(past?.session ?? null)
+  const isPast = !!past
   // Holds the streak and Rewards until the level-up ceremony (if any) has been
   // closed, so they play one after another rather than stacking.
   const [levelUpsDone, setLevelUpsDone] = useState(false)
@@ -132,6 +150,7 @@ export default function Review() {
   const [guestSaveAsked, setGuestSaveAsked] = useState(() => readGuestSavePromptAsked())
 
   useEffect(() => {
+    if (isPast) return
     const last = readLastSession()
     if (last) {
       setSession(last)
@@ -147,7 +166,7 @@ export default function Review() {
   // "Sign In" prompt, persist it to their account now — same DB writes as if
   // they'd been logged in when they finished the quiz.
   useEffect(() => {
-    if (!user || !session?.needsCloudSync || masteryLoading || syncingRef.current) return
+    if (isPast || !user || !session?.needsCloudSync || masteryLoading || syncingRef.current) return
     syncingRef.current = true
     syncPendingSessionToCloud(user.id, masteryRecords)
       .then(synced => {
@@ -155,7 +174,7 @@ export default function Review() {
       })
       .catch(err => console.error('Failed to sync pending quiz session:', err))
       .finally(() => { syncingRef.current = false })
-  }, [user, session, masteryLoading, masteryRecords])
+  }, [isPast, user, session, masteryLoading, masteryRecords])
 
   const progressKey = useMemo(() => {
     if (!session) return null
@@ -201,12 +220,12 @@ export default function Review() {
   const planBonusHandledRef = useRef(false)
 
   useEffect(() => {
-    if (planBonusHandledRef.current || !planJustCompleted || !progressKey || !user) return
+    if (isPast || planBonusHandledRef.current || !planJustCompleted || !progressKey || !user) return
     planBonusHandledRef.current = true
     const amount = getDailyGems()
     const examLabel = session?.questions[0]?.exam
     if (amount > 0 && examLabel && !planBonusClaimed(progressKey)) setPlanBonus({ examKey: progressKey, examLabel, amount })
-  }, [planJustCompleted, progressKey, user, session])
+  }, [isPast, planJustCompleted, progressKey, user, session])
 
   // ── The syllabus, and how far this quiz moved it ──────────────────────────
   const syllabus = useMemo(() => {
@@ -214,7 +233,7 @@ export default function Review() {
     return exam ? syllabusForBank(syllabi, exam) : null
   }, [syllabi, session])
   const syllabusFigures = useMemo(() => {
-    if (!syllabus || !progressKey || masteryLoading || !session) return null
+    if (isPast || !syllabus || !progressKey || masteryLoading || !session) return null
     const now = new Date()
     const records = masteryRecords.filter(r => r.exam_id === progressKey)
     const after = computeExamReadiness(syllabus, records, now)
@@ -225,7 +244,7 @@ export default function Review() {
       now,
     )
     return syllabusGain(before.overallPct, after.overallPct)
-  }, [syllabus, progressKey, masteryLoading, masteryRecords, session])
+  }, [isPast, syllabus, progressKey, masteryLoading, masteryRecords, session])
 
   if (!session) {
     return (
@@ -305,10 +324,10 @@ export default function Review() {
 
   // The ceremony plays first, then hands off to the streak and Rewards, and
   // the save prompt comes last. With no ceremony the others start at once.
-  const hasCeremony = ceremony.length > 0
+  const hasCeremony = !past && ceremony.length > 0
   const showLevelUpCeremony = hasCeremony && !levelUpsDone
   const celebrationsReady = !hasCeremony || levelUpsDone
-  const showGuestSavePrompt = celebrationsReady && celebrationsDone
+  const showGuestSavePrompt = !past && celebrationsReady && celebrationsDone
     && shouldAskGuestToSave({
       authLoading,
       signedIn: !!user,
@@ -329,11 +348,13 @@ export default function Review() {
   // Back to Today for an account; a visitor has no Today yet, so back to where
   // the quiz was started.
   function leave() {
+    // A past quiz leaves the last one's results where they are.
+    if (past) { historyBack.go(); return }
     resetQuiz()
     if (user) navigate('/dashboard')
     else back.go()
   }
-  const leaveLabel = user ? 'Back to Today' : `Back to ${back.label}`
+  const leaveLabel = past ? 'Back to Quiz history' : user ? 'Back to Today' : `Back to ${back.label}`
 
   const time = timeTaken(timeTakenSeconds)
   const scoreUnit = points.unitPoints ? '' : ' points'
@@ -363,7 +384,7 @@ export default function Review() {
     )}
     {/* The streak (if today's grew), then Rewards, after the ceremony and
         over the results below. */}
-    {celebrationsReady && (
+    {celebrationsReady && !past && (
       <AfterQuizPopups
         streakEligible={STREAK_ENABLED && correctCount > 0}
         quizGems={user ? quizGems : 0}
@@ -394,10 +415,25 @@ export default function Review() {
           aria-label={leaveLabel}
           className="-ml-3 flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <X aria-hidden="true" strokeWidth={2.5} className="h-[22px] w-[22px]" />
+          {past
+            ? <ChevronLeft aria-hidden="true" strokeWidth={2.5} className="h-6 w-6" />
+            : <X aria-hidden="true" strokeWidth={2.5} className="h-[22px] w-[22px]" />}
         </button>
         {time && <span className="text-[15px] tabular-nums">{time}</span>}
       </div>
+
+      {past && (
+        <div className="-mt-3 flex flex-col gap-1" data-testid="past-results-heading">
+          <p className="text-[15px] font-bold">{past.heading}</p>
+          <p className="text-[13px]">{past.detail}</p>
+          {past.missing > 0 && (
+            <p className="text-[13px]">
+              {past.missing === 1 ? '1 question' : `${past.missing} questions`} from this quiz
+              {past.missing === 1 ? ' is' : ' are'} no longer in the question bank and {past.missing === 1 ? "isn't" : "aren't"} shown.
+            </p>
+          )}
+        </div>
+      )}
 
       {/* 1 and 2: the score as one figure, the bar, its counts. */}
       <section aria-label="Score" className="flex flex-col gap-4">

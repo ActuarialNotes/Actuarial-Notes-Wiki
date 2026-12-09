@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback } from 'react'
+import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, type ReactNode } from 'react'
 import { usePageLabel } from '@/hooks/useBack'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
@@ -63,6 +63,7 @@ import { GAMES_ENABLED } from '@/lib/featureFlags'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { ProfileButton } from '@/components/nav/ProfileButton'
 import { PracticeHeader } from '@/components/practice/PracticeHeader'
+import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { QuizCard } from '@/components/practice/QuizCard'
@@ -106,10 +107,10 @@ const ROW =
   'flex min-h-[64px] w-full items-center gap-3.5 border-b border-border text-left last:border-b-0 ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 
-function RowBody({ title, detail }: { title: string; detail?: string }) {
+function RowBody({ title, detail, tag }: { title: string; detail?: string; tag?: ReactNode }) {
   return (
     <>
-      <span className="min-w-0 flex-1 text-[17px] font-semibold">{title}</span>
+      <span className="flex min-w-0 flex-1 items-center gap-2 text-[17px] font-semibold">{title}{tag}</span>
       {detail && <span className="shrink-0 text-[15px] tabular-nums">{detail}</span>}
       <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
     </>
@@ -636,6 +637,18 @@ export default function Landing() {
                 <RowBody title={examSourceName} detail={sourceRowDetail} />
               </button>
             )}
+            {/* Every quiz finished, and its results again (Pro, docs/quiz-history.md). */}
+            <QuizHistoryEntry
+              render={({ to, onOpen, tag }) => to ? (
+                <Link to={to} className={ROW} data-testid="quiz-history-row">
+                  <RowBody title="Quiz history" />
+                </Link>
+              ) : (
+                <button type="button" aria-haspopup="dialog" onClick={onOpen} className={ROW} data-testid="quiz-history-row">
+                  <RowBody title="Quiz history" tag={tag} />
+                </button>
+              )}
+            />
           </div>
           {GAMES_ENABLED && <div className="-mx-2 mt-6"><QuizGamesPanel /></div>}
         </div>

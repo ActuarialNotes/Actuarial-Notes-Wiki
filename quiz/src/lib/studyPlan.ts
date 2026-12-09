@@ -10,7 +10,7 @@ import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3, decayIfStale }
 import { buildMasteryLookup, lookupConceptRecord, resolveConceptState } from '@/lib/conceptMatch'
 import { orderConceptsForPlan } from '@/lib/studyPlanOrder'
 import { localDayKey } from '@/lib/streak'
-import { sameVacation, vacationTester } from '@/lib/studyVacation'
+import { sameVacation, vacationSignature, vacationTester } from '@/lib/studyVacation'
 
 // Bump when the generation logic changes in a way that should invalidate
 // already-cached plans (local + server), forcing one clean regeneration even
@@ -55,7 +55,9 @@ export const QUICK_SET_PRESETS: QuickSetPreset[] = ['1d', '1w', '2w', '1m', '2m'
 export interface StudyPlanConfig {
   targetReadyDate: string | null   // YYYY-MM-DD; null = unconfigured
   targetStrengthLevel: TargetStrengthLevel
-  planStartDate: string | null     // YYYY-MM-DD; set on first save, used for day numbering
+  planStartDate: string | null     // YYYY-MM-DD; where the plan's line starts (`restartPlanLine`)
+  /** What the line was started for (`planLineKey`): change any of it and the line starts again today. */
+  planLine?: string
   examVariant?: string | null      // regional variant ID for localized exams (e.g. 'US', 'CA', 'INT')
   /** Study vacation: dates (YYYY-MM-DD, local) the plan books nothing on. */
   vacationDays?: string[]
@@ -206,7 +208,49 @@ export function cachedPlanFits(
   return plan.config.targetReadyDate === want.config.targetReadyDate &&
     plan.config.targetStrengthLevel === want.config.targetStrengthLevel &&
     sameVacation(plan.config, want.config) &&
+    (plan.config.planStartDate ?? null) === (want.config.planStartDate ?? null) &&
     (plan.examDate === undefined || plan.examDate === want.examDate)
+}
+
+// ── The plan's line ───────────────────────────────────────────────────────────
+
+/**
+ * What a paced plan's line is drawn for: the ready date, the exam date, the
+ * strategy, the days kept free and the regional syllabus. The line runs from
+ * `planStartDate` to the ready date, and Ahead / Behind and the syllabus bar's
+ * tick are read off it.
+ */
+export function planLineKey(config: StudyPlanConfig, examDate: string | null): string {
+  return [
+    config.targetReadyDate ?? '',
+    examDate ?? '',
+    config.targetStrengthLevel,
+    vacationSignature(config),
+    config.examVariant ?? '',
+  ].join('|')
+}
+
+/**
+ * The config with its line started again today whenever the plan was changed:
+ * a new ready date, exam date, strategy, study vacation or region. A line
+ * kept from before the change would measure the reader against a plan they no
+ * longer have (a plan set months ago for an earlier sitting put the tick most
+ * of the way along the bar). Returns the same object when nothing changed, and
+ * leaves a config with no ready date alone: no plan, no line.
+ *
+ * A config saved before `planLine` existed adopts its key without moving the
+ * start, so an honest Behind is not wiped out by an update.
+ */
+export function restartPlanLine(
+  config: StudyPlanConfig,
+  examDate: string | null,
+  today: string,
+): StudyPlanConfig {
+  if (!config.targetReadyDate) return config
+  const key = planLineKey(config, examDate)
+  if (config.planLine === key && config.planStartDate) return config
+  if (config.planLine === undefined && config.planStartDate) return { ...config, planLine: key }
+  return { ...config, planStartDate: today, planLine: key }
 }
 
 // ── Plan generation ───────────────────────────────────────────────────────────

@@ -222,6 +222,7 @@ export function SyllabusBar({
   gain = 0,
   plan = null,
   tick = null,
+  labelTick = false,
   thick = false,
   className,
 }: {
@@ -229,6 +230,7 @@ export function SyllabusBar({
   gain?: number
   plan?: PlanShare | null
   tick?: number | null
+  labelTick?: boolean
   thick?: boolean
   className?: string
 }) {
@@ -263,8 +265,24 @@ export function SyllabusBar({
       {tick !== null && (
         <span className="absolute -inset-y-1 w-0.5 bg-tint" style={{ left: `min(${tick}%, calc(100% - 2px))` }} />
       )}
+      {tick !== null && labelTick && (
+        <span
+          data-testid="syllabus-bar-tick-label"
+          className="absolute top-full mt-1.5 whitespace-nowrap text-xs font-semibold leading-none tabular-nums text-tint"
+          style={{ left: `${tick}%`, transform: `translateX(${tickLabelShift(tick)})` }}
+        >
+          Plan {tick}%
+        </span>
+      )}
     </span>
   )
+}
+
+/** Keeps the tick's label inside the bar: centred on the tick, or held to the end it is near. */
+function tickLabelShift(tick: number): string {
+  if (tick < 12) return '0%'
+  if (tick > 88) return '-100%'
+  return '-50%'
 }
 
 /** "▲ 2": today's movement, up. A fall is shown by the bar alone. */
@@ -304,7 +322,7 @@ export function SyllabusTile({
   const label = [
     `Syllabus: ${pct > 0 ? `${pct}% covered` : 'nothing covered yet'}`,
     gain > 0 ? `up ${gain} today` : null,
-    tick !== null ? `plan target ${tick}%` : null,
+    tick !== null ? `your plan has you at ${tick}% by today` : null,
   ].filter(Boolean).join(', ')
   return (
     <button type="button" onClick={onOpen} aria-haspopup="dialog" aria-label={label} data-testid="today-syllabus" className={TILE}>

@@ -14,6 +14,7 @@ import {
   generateStudyPlan,
   loadCachedStudyPlan,
   loadStudyPlanConfig,
+  restartPlanLine,
   saveCachedStudyPlan,
   saveStudyPlanConfig,
   todayISO,
@@ -48,6 +49,7 @@ function sameConfig(a: StudyPlanConfig, b: StudyPlanConfig): boolean {
   return a.targetReadyDate === b.targetReadyDate &&
     a.targetStrengthLevel === b.targetStrengthLevel &&
     a.planStartDate === b.planStartDate &&
+    (a.planLine ?? null) === (b.planLine ?? null) &&
     (a.examVariant ?? null) === (b.examVariant ?? null) &&
     sameVacation(a, b)
 }
@@ -81,6 +83,8 @@ export function useStudyPlan(
   const [tick, setTick] = useState(0)
   // Set by regenerate() so the next run skips all caches and rebuilds the plan.
   const forceRegenRef = useRef(false)
+  // The last restarted line saved, so a change is written once (`restartPlanLine`).
+  const savedLineRef = useRef<string | null>(null)
 
   // Keep a stable ref so plan generation always uses the latest mastery snapshot
   // without masteryRecords being a reactive dependency (plan must stay stable within a day).
@@ -143,8 +147,24 @@ export function useStudyPlan(
     setLoading(true)
 
     const today = todayISO()
+
+    // Any change to the plan (ready date, exam date, strategy, study vacation,
+    // region) starts its line again today. Save it and come back: the new
+    // config re-runs this effect, and no cached plan drawn on the old line fits.
+    // Saved once per change: should the save not stick (a failed write is
+    // refetched over it), the plan is still drawn on the new line, without a
+    // loop of writes.
+    const lined = restartPlanLine(config, examDate, today)
+    const lineWrite = `${examId}|${lined.planStartDate}|${lined.planLine}`
+    if (lined !== config && savedLineRef.current !== lineWrite) {
+      savedLineRef.current = lineWrite
+      saveStudyPlanConfig(examId, lined)
+      updateStudyPlanConfig(examId, lined).catch(() => { /* best-effort */ })
+      setConfig(lined)
+      return
+    }
     const fits = (p: StudyPlan | null | undefined): p is StudyPlan =>
-      cachedPlanFits(p, { today, config, examDate })
+      cachedPlanFits(p, { today, config: lined, examDate })
 
     // Explicit regenerate() bypasses every cache and rebuilds from scratch.
     const force = forceRegenRef.current
@@ -178,7 +198,7 @@ export function useStudyPlan(
     // concept no question tests would stay New and hold its slot every day
     // (lib/bankConcepts.ts). An exam with no bank keeps every concept.
     const fresh = generateStudyPlan({
-      examId, syllabus: askableSyllabus(syllabus, unaskable), masteryRecords: masteryRef.current, config, examDate, todaysLevelUps,
+      examId, syllabus: askableSyllabus(syllabus, unaskable), masteryRecords: masteryRef.current, config: lined, examDate, todaysLevelUps,
     })
     saveCachedStudyPlan(fresh)
     updateStudyPlanCache(examId, fresh).catch(() => { /* best-effort */ })
@@ -190,11 +210,8 @@ export function useStudyPlan(
   const updateConfig = useCallback((next: Partial<StudyPlanConfig>) => {
     if (!examId) return
     setConfig(prev => {
-      const merged: StudyPlanConfig = {
-        ...prev,
-        ...next,
-        planStartDate: prev.planStartDate ?? (next.targetReadyDate ? todayISO() : null),
-      }
+      // A change to the plan starts its line again today.
+      const merged = restartPlanLine({ ...prev, ...next }, examDate, todayISO())
       // Write to localStorage immediately (fast local update + offline fallback)
       saveStudyPlanConfig(examId, merged)
       // Persist to DB asynchronously for cross-device / cross-browser sync.
@@ -202,7 +219,7 @@ export function useStudyPlan(
       updateStudyPlanConfig(examId, merged).catch(() => { /* best-effort */ })
       return merged
     })
-  }, [examId, updateStudyPlanConfig])
+  }, [examId, examDate, updateStudyPlanConfig])
 
   const regenerate = useCallback(() => {
     forceRegenRef.current = true

@@ -3,9 +3,10 @@
  * stems), the histogram of whatever variates have been simulated, mean/σ
  * markers, and a hover readout.
  *
- * Colour follows the style guide — the theoretical shape is the one thing that
- * gets `--primary`, the empirical bars are muted, and axes are hairlines at low
- * opacity, so the plot reads the same in every theme and in dark mode.
+ * Colour follows the redesign (style guide §13.1): no hue at all. The
+ * theoretical shape is drawn in the text colour, the simulated draws in the
+ * line colour behind it, and the grid in hairlines of the line colour, so the
+ * plot reads the same in both themes.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -186,11 +187,11 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
   return (
     <div className="space-y-1">
       {/* Fixed-height readout strip so the plot never jumps as the cursor moves. */}
-      <div className="flex items-center justify-between gap-2 h-5 text-sm text-muted-foreground tabular-nums">
+      <div className="flex items-center justify-between gap-2 h-5 text-[13px] tabular-nums">
         <span>
           {hovered ? (
             <>
-              <span className="text-foreground font-medium">
+              <span className="font-bold">
                 {spec.xLabel.split(' ')[0]} = {formatStat(hovered.x, { integer: discrete })}
               </span>
               {'  ·  '}
@@ -199,11 +200,11 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
               P(X ≤ {discrete ? 'k' : 'x'}) = {formatStat(hovered.cumulative)}
             </>
           ) : (
-            <span className="opacity-70">{spec.support}</span>
+            <span>{spec.support}</span>
           )}
         </span>
         {histogram && histogram.n > 0 && (
-          <span className="shrink-0" aria-live="polite">
+          <span className="shrink-0 font-bold" aria-live="polite">
             {histogram.n.toLocaleString()} draws
           </span>
         )}
@@ -214,7 +215,7 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
         viewBox={`0 0 ${VB_W} ${height}`}
         width="100%"
         preserveAspectRatio="xMidYMid meet"
-        className="w-full text-muted-foreground touch-pan-y"
+        className="w-full text-foreground touch-pan-y"
         role="img"
         aria-label={label}
         // Hover on a mouse; press-and-drag on touch. `touch-pan-y` keeps the
@@ -232,11 +233,10 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
               x2={padLeft + chartW}
               y1={sy(t)}
               y2={sy(t)}
-              stroke="currentColor"
-              strokeOpacity={0.12}
+              className="stroke-border"
               strokeDasharray={t === 0 ? undefined : '3 3'}
             />
-            <text x={padLeft - axisFont * 0.45} y={sy(t) + axisFont * 0.35} textAnchor="end" fontSize={axisFont} fill="currentColor" opacity={0.6}>
+            <text x={padLeft - axisFont * 0.45} y={sy(t) + axisFont * 0.35} textAnchor="end" fontSize={axisFont} fill="currentColor">
               {formatTick(t)}
             </text>
           </g>
@@ -258,13 +258,12 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
               textAnchor={anchor}
               fontSize={axisFont}
               fill="currentColor"
-              opacity={0.6}
             >
               {formatTick(t)}
             </text>
           )
         })}
-        <text x={padLeft + chartW} y={height - 3} textAnchor="end" fontSize={axisFont} fill="currentColor" opacity={0.5}>
+        <text x={padLeft + chartW} y={height - 3} textAnchor="end" fontSize={axisFont} fill="currentColor" fontWeight={600}>
           {spec.xLabel}
         </text>
         {/* The y-axis title is the first thing to go when the plot is narrow —
@@ -278,7 +277,7 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
             dominantBaseline="middle"
             fontSize={axisFont}
             fill="currentColor"
-            opacity={0.5}
+            fontWeight={600}
           >
             {view === 'pdf' ? spec.yLabel : `P(X ≤ ${discrete ? 'k' : 'x'})`}
           </text>
@@ -294,8 +293,8 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
             )}
             y={PAD_TOP}
             height={chartH}
-            className="fill-primary"
-            opacity={0.06}
+            fill="currentColor"
+            opacity={0.05}
           />
         )}
 
@@ -309,18 +308,17 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
                 width={Math.max(1, sx(bin.hi) - sx(bin.lo) - (discrete ? 3 : 0.5))}
                 y={sy(bin.density)}
                 height={Math.max(0, sy(0) - sy(bin.density))}
-                fill="currentColor"
-                opacity={0.28}
+                className="fill-border"
               />
             ),
           )}
         {empiricalPath && (
-          <path d={empiricalPath} fill="none" stroke="currentColor" strokeWidth={1.5} opacity={0.4} />
+          <path d={empiricalPath} fill="none" className="stroke-border" strokeWidth={3} />
         )}
 
         {/* Theoretical shape */}
-        {!discrete && view === 'pdf' && <path d={areaPath} className="fill-primary" opacity={0.1} />}
-        {!discrete && <path d={linePath} fill="none" className="stroke-primary" strokeWidth={2} strokeLinejoin="round" />}
+        {!discrete && view === 'pdf' && <path d={areaPath} fill="currentColor" opacity={0.08} />}
+        {!discrete && <path d={linePath} fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" />}
         {/* Discrete: stems for the mass, a staircase for the CDF */}
         {discrete && view === 'pdf' &&
           mass.map(pt => (
@@ -330,18 +328,17 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
                 x2={sx(pt.k)}
                 y1={sy(0)}
                 y2={sy(pt.mass)}
-                className="stroke-primary"
+                stroke="currentColor"
                 strokeWidth={Math.max(1, Math.min(6, (chartW / Math.max(mass.length, 1)) * 0.28))}
-                opacity={0.55}
               />
-              {mass.length <= 45 && <circle cx={sx(pt.k)} cy={sy(pt.mass)} r={2.4} className="fill-primary" />}
+              {mass.length <= 45 && <circle cx={sx(pt.k)} cy={sy(pt.mass)} r={2.4} fill="currentColor" />}
             </g>
           ))}
         {discreteCdfPath && (
           <path
             d={discreteCdfPath}
             fill="none"
-            className="stroke-primary"
+            stroke="currentColor"
             strokeWidth={2}
             strokeLinejoin="round"
           />
@@ -355,17 +352,16 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
               x2={sx(moments.mean)}
               y1={PAD_TOP}
               y2={PAD_TOP + chartH}
-              className="stroke-primary"
+              stroke="currentColor"
               strokeWidth={1.5}
               strokeDasharray="5 4"
-              opacity={0.7}
             />
             <text
               x={sx(moments.mean) + 5}
               y={PAD_TOP + 12}
               fontSize={axisFont}
-              className="fill-primary"
-              opacity={0.85}
+              fill="currentColor"
+              fontWeight={700}
             >
               E[X]
             </text>
@@ -380,7 +376,6 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
             y1={PAD_TOP}
             y2={PAD_TOP + chartH}
             stroke="currentColor"
-            strokeOpacity={0.35}
             strokeWidth={1}
             strokeDasharray="4 3"
           />
@@ -393,7 +388,6 @@ export function DistributionPlot({ spec, params, view, samples, height = 250 }: 
           y1={sy(0)}
           y2={sy(0)}
           stroke="currentColor"
-          strokeOpacity={0.35}
         />
       </svg>
     </div>

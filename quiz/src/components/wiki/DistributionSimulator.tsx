@@ -10,16 +10,20 @@
  *
  * The whole card is meant to fit a phone screen without scrolling, so the
  * chrome is kept to a minimum: the view switch and reset ride beside the title,
- * three stat tiles across, and simulation is a single button that keeps adding
- * draws.
+ * three moments across, and simulation is a single button that keeps adding
+ * draws. It is drawn in the redesign's black and white (style guide §13): an
+ * outlined card on the ground, one text colour, outlined controls.
  *
  * The maths lives in `lib/distributions.ts` + `lib/distributionPlot.ts`; this
  * file is state and layout only.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { DistributionPlot } from '@/components/wiki/DistributionPlot'
+import { Button } from '@/components/ui/button'
+import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { cn } from '@/lib/utils'
 import { createRng, type Rng } from '@/lib/distributionMath'
 import {
   defaultParams,
@@ -124,12 +128,7 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
   const integerValued = spec.kind === 'discrete'
 
   return (
-    <div
-      className={
-        'not-prose rounded-xl border border-border bg-card text-card-foreground p-3 sm:p-4 space-y-2.5 ' +
-        (className ?? '')
-      }
-    >
+    <div className={cn('not-prose p-4 sm:p-5 space-y-4', OUTLINE_CARD, className)}>
       {/* Header: what's being plotted (left) + how (right).
           The switch and reset sit in their own column, top-aligned and
           `shrink-0`: the notation restates the current parameter values, so it
@@ -137,18 +136,21 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
           Anything sharing a *wrapping* row with it hopped around mid-drag —
           a fixed column can't, and the notation still reserves two lines of
           height so the sliders below it don't shift either. */}
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {/* "Binomial", not "Binomial Distribution": the long names wrapped to
               a second line next to the switch, and the notation right below
-              says what it is anyway. */}
-          <p className="text-base font-semibold leading-tight">{spec.title.replace(/\s+Distribution$/, '')}</p>
-          <p className="text-sm text-muted-foreground tabular-nums mt-0.5 leading-snug min-h-[2.75em]">
-            {spec.notation(params)}
-          </p>
+              says what it is anyway. A soft hyphen lets "Hypergeometric" break
+              as Hyper-geometric beside the switch on the narrowest phones. */}
+          <p className="text-[17px] font-bold leading-tight [overflow-wrap:anywhere]">{spec.title.replace(/\s+Distribution$/, '').replace('geometric', '\u00ADgeometric')}</p>
+          <p className="text-[15px] tabular-nums mt-1 leading-snug min-h-[2.75em]">{spec.notation(params)}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <div className="flex rounded-lg border border-border overflow-hidden" role="group" aria-label="Plot view">
+          <div
+            className="grid grid-cols-2 rounded-full border-[1.5px] border-border p-[3px]"
+            role="group"
+            aria-label="Plot view"
+          >
             {(['pdf', 'cdf'] as const).map(mode => (
               <button
                 key={mode}
@@ -156,9 +158,10 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
                 onClick={() => setView(mode)}
                 aria-pressed={view === mode}
                 data-sound="select"
-                className={`h-10 px-2.5 text-sm font-semibold transition-colors ${
-                  view === mode ? 'bg-secondary text-secondary-foreground' : 'text-muted-foreground hover:bg-accent'
-                }`}
+                className={cn(
+                  'h-9 min-w-11 rounded-full px-2.5 text-sm',
+                  view === mode ? 'bg-foreground font-bold text-ground' : 'font-semibold',
+                )}
               >
                 {mode === 'pdf' ? (spec.kind === 'discrete' ? 'PMF' : 'PDF') : 'CDF'}
               </button>
@@ -170,7 +173,7 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
               clearSamples()
               setParams(defaultParams(spec))
             }}
-            className="h-10 w-10 inline-flex items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+            className="h-11 w-11 inline-flex items-center justify-center rounded-full border-[1.5px] border-foreground hover:bg-foreground/10 transition-colors"
             aria-label="Reset parameters and draws"
             title="Reset parameters and draws"
           >
@@ -181,8 +184,9 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
 
       {/* The headline moments, above the plot they describe. Three across on
           every width — variance is left out on purpose: σ is the one in the
-          same units as the axis, and σ² is a square away from it. */}
-      <div className="grid grid-cols-3 gap-2">
+          same units as the axis, and σ² is a square away from it. One outlined
+          strip parted by hairlines, never filled tiles (style guide §13.1). */}
+      <div className="sim-moments grid grid-cols-3 divide-x divide-border rounded-[18px] border border-border">
         <Stat
           symbol="μ"
           label="Mean"
@@ -217,30 +221,38 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
       />
 
       {/* Parameter sliders */}
-      <div className="space-y-1">
+      <div className="space-y-2">
         {spec.params.map(param => {
+          const min = param.min
           const max = paramMax(param, params)
           const value = params[param.key]
+          const fill = max > min ? Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100)) : 0
           return (
             <div key={param.key}>
-              <div className="flex items-baseline justify-between gap-2">
-                <label htmlFor={`${spec.key}-${param.key}`} className="text-sm">
-                  <span className="font-semibold">{param.symbol}</span>
-                  <span className="text-muted-foreground"> — {param.label}</span>
+              {/* The symbol in a column of its own, large, so a row reads as
+                  "λ = 4.00" at a glance; the name beside it says what it is. */}
+              <div className="flex items-center gap-3">
+                <span className="w-7 shrink-0 text-center text-[24px] font-semibold leading-none" aria-hidden>
+                  {param.symbol}
+                </span>
+                <label htmlFor={`${spec.key}-${param.key}`} className="min-w-0 flex-1 text-[15px] leading-snug">
+                  <span className="sr-only">{param.symbol}, </span>
+                  {sentenceCase(param.label)}
                 </label>
-                <span className="text-base font-semibold tabular-nums">
+                <span className="shrink-0 text-[20px] font-bold tabular-nums">
                   {param.integer ? value : formatStat(value)}
                 </span>
               </div>
               <input
                 id={`${spec.key}-${param.key}`}
                 type="range"
-                min={param.min}
+                min={min}
                 max={max}
                 step={param.step}
                 value={value}
                 onChange={e => setParam(param.key, Number(e.target.value))}
                 className="sim-slider"
+                style={{ '--sim-fill': `${fill}%` } as CSSProperties}
               />
             </div>
           )
@@ -250,18 +262,20 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
       {/* Simulation: one button, pressed as many times as you like. The running
           total is printed by the plot's readout strip, so nothing here states a
           batch size; reset (in the header) clears the draws with the
-          parameters. */}
-      <button
-        type="button"
-        onClick={runSimulation}
-        className="h-10 w-full rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
-      >
+          parameters. Outlined, not filled: on a concept page the one filled
+          button is Practice (style guide §13.4). */}
+      <Button type="button" variant="edge" onClick={runSimulation} className="h-11 w-full rounded-full text-[15px]">
         Simulate
-      </button>
+      </Button>
 
-      {caption && <p className="text-sm text-muted-foreground text-center">{caption}</p>}
+      {caption && <p className="text-[15px] text-center">{caption}</p>}
     </div>
   )
+}
+
+/** "rate (mean count)" → "Rate (mean count)": the specs write labels mid-sentence. */
+function sentenceCase(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
 function Stat({
@@ -277,17 +291,30 @@ function Stat({
   sample?: string | null
   sampleSymbol?: string
 }) {
+  // The name on top, then the symbol beside its value as it would be written
+  // (μ 4.0), then the simulated figure under it in the same form (x̄ 3.9).
+  // The symbols are set large: they are what a reader matches to the formula.
+  // The sizes follow the strip's own width (`.sim-moments` in index.css), so a
+  // narrow phone shrinks the type rather than cutting a figure off.
   return (
-    <div className="rounded-lg bg-muted/50 px-2.5 py-1.5 min-w-0">
-      <p className="text-xs text-muted-foreground leading-none truncate">
-        <span className="font-semibold text-foreground">{symbol}</span> {label}
+    <div className="min-w-0 px-2.5 py-3 sm:px-3">
+      <p className="sim-moment-label font-semibold leading-none">{label}</p>
+      <p className="mt-2 flex items-baseline gap-1.5 leading-none">
+        <span className="sim-moment-symbol font-medium" aria-hidden>{symbol}</span>
+        <span className="sr-only">{label}</span>
+        <span className="sim-moment-value font-bold tabular-nums">{value}</span>
       </p>
-      <p className="text-lg font-semibold tabular-nums mt-1 leading-none">{value}</p>
-      {sample !== null && (
-        <p className="text-xs text-muted-foreground tabular-nums mt-1 leading-none">
-          {sampleSymbol ?? 'sim'} {sample}
-        </p>
-      )}
+      {/* Always a line here, blank before the first draw, so the strip keeps
+          its height when the simulated figures arrive. */}
+      <p className="mt-2 flex min-h-[18px] items-baseline gap-1.5 leading-none tabular-nums">
+        {sample !== null && (
+          <>
+            <span className="text-[17px] font-medium" aria-hidden>{sampleSymbol ?? 'sim'}</span>
+            <span className="sr-only">Simulated</span>
+            <span className="text-[15px]">{sample}</span>
+          </>
+        )}
+      </p>
     </div>
   )
 }

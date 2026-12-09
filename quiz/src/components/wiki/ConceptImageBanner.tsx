@@ -11,6 +11,8 @@ import { useTheme } from '@/hooks/useTheme'
 import { isThemedFigure, themedFigureSrc } from '@/lib/figureTheme'
 import { figureLabel, pictureImages } from '@/lib/conceptFigures'
 import { FigureFoldedRow, FigureHideButton } from '@/components/wiki/FigureFold'
+import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
+import { cn } from '@/lib/utils'
 
 /**
  * A concept's figure, shown at the top of the concept popup.
@@ -102,7 +104,7 @@ function DistributionPreview({ spec }: { spec: DistributionSpec }) {
   return (
     <svg
       viewBox={`0 0 ${VB_W} ${VB_H}`}
-      className="h-11 w-24 shrink-0 text-primary"
+      className="h-11 w-24 shrink-0 text-foreground"
       role="presentation"
       aria-hidden
     >
@@ -175,20 +177,23 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
           type="button"
           onClick={() => onOpen(images.indexOf(img))}
           data-sound="open"
-          className={`${cardClass} border border-border flex items-center gap-3 p-3${
-            pictures.length > 0 ? ' mb-3' : ''
-          }`}
+          className={cn(
+            'group flex w-full items-center gap-3 p-3 text-left',
+            OUTLINE_TILE,
+            OUTLINE_TILE_PRESSABLE,
+            pictures.length > 0 && 'mb-3',
+          )}
           aria-label={`Open the ${spec.title} simulator`}
         >
           <DistributionPreview spec={spec} />
           {/* The distribution's name is the whole label — the preview shape and
               the sliders icon already say "live simulator", so naming the knobs
               in a sub-line only crowded the card. */}
-          <span className="flex min-w-0 flex-1 items-center gap-1.5 text-sm font-semibold leading-snug tracking-tight">
-            <SlidersHorizontal className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+          <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[17px] font-semibold leading-snug">
+            <SlidersHorizontal className="h-5 w-5 shrink-0" aria-hidden />
             <span className="min-w-0 truncate">{spec.title}</span>
           </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+          <ChevronRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden />
         </button>
       ))}
 

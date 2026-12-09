@@ -1789,8 +1789,8 @@ summary .katex-display,
 /* Distribution-simulator parameter sliders. The plots are dragged far more
    than any other control in the app — often one-handed on a phone inside the
    full-screen gallery — so the knob is deliberately much larger than a native
-   range thumb and the whole row is a 44px touch target. Colours come from the
-   theme tokens so every theme and both modes work. */
+   range thumb and the whole row is a 44px touch target. The tools' number rows
+   use it too. */
 .sim-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -1807,52 +1807,78 @@ summary .katex-display,
   /* Vertical scrolling still works when a drag starts on the knob. */
   touch-action: pan-y;
 }
+/* The redesign's black and white (style guide §13): the track is the line
+   colour, the knob the text colour with a ring of the ground round it, and no
+   shadow. A slider that sets `--sim-fill` (the knob's place, as a percentage)
+   has the track filled in the text colour up to the knob. */
 .sim-slider::-webkit-slider-runnable-track {
-  height: 10px;
+  height: 6px;
   border-radius: 9999px;
-  background: hsl(var(--muted));
-  border: 1px solid hsl(var(--border));
+  background: linear-gradient(
+    to right,
+    hsl(var(--foreground)) var(--sim-fill, 0%),
+    hsl(var(--border)) var(--sim-fill, 0%)
+  );
 }
 .sim-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: hsl(var(--primary));
-  border: 2px solid hsl(var(--card));
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.28);
+  background: hsl(var(--foreground));
+  border: 3px solid hsl(var(--ground));
   cursor: grab;
-  /* Centre the 32px knob on the 10px track (+1px border). */
-  margin-top: -12px;
+  /* Centre the 28px knob on the 6px track. */
+  margin-top: -11px;
 }
 .sim-slider:active::-webkit-slider-thumb {
   cursor: grabbing;
   transform: scale(1.08);
 }
 .sim-slider::-moz-range-track {
-  height: 10px;
+  height: 6px;
   border-radius: 9999px;
-  background: hsl(var(--muted));
-  border: 1px solid hsl(var(--border));
+  background: hsl(var(--border));
+}
+.sim-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 9999px;
+  background: hsl(var(--foreground));
 }
 .sim-slider::-moz-range-thumb {
-  width: 32px;
-  height: 32px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: hsl(var(--primary));
-  border: 2px solid hsl(var(--card));
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.28);
+  background: hsl(var(--foreground));
+  border: 3px solid hsl(var(--ground));
   cursor: grab;
 }
 .sim-slider:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px hsl(var(--ring) / 0.45);
+  box-shadow: 0 0 0 2px hsl(var(--foreground));
 }
 .sim-slider:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 4px hsl(var(--ring) / 0.45);
+  box-shadow: 0 0 0 2px hsl(var(--foreground));
 }
 @media (prefers-reduced-motion: reduce) {
   .sim-slider:active::-webkit-slider-thumb { transform: none; }
+}
+
+/* The distribution simulator's moments strip: three figures across, whose
+   type is sized by the strip's own width (it sits in a page, the reader and the
+   full-screen gallery), so a narrow phone shrinks the type before a figure has
+   to be cut off. */
+.sim-moments {
+  container-type: inline-size;
+}
+.sim-moment-label {
+  font-size: clamp(13px, 5.4cqi, 14px);
+}
+.sim-moment-symbol {
+  font-size: clamp(18px, 8cqi, 22px);
+}
+.sim-moment-value {
+  font-size: clamp(20px, 9.6cqi, 26px);
 }
 
 /* Zoom slider for math focus mode, which is read one-handed on a phone with the

@@ -20,6 +20,15 @@ fallback for Obsidian, GitHub, and the published site.
 | `quiz/src/components/wiki/DistributionPlot.tsx` | The SVG canvas (curve/stems, histogram, mean + ±1σ markers, hover readout). |
 | `quiz/src/components/wiki/DistributionSimulator.tsx` | State + layout: sliders, PDF/CDF switch, stat tiles, the Simulate button. |
 
+The simulator is drawn in the redesign's black and white (style guide §13): an outlined card on
+the ground, the PDF/CDF switch as a pill-shaped segmented control (the chosen side solid in the
+text colour), the reset as an outlined round button, the three moments as one outlined strip
+parted by hairlines, and **Simulate** as an outlined (`edge`) button, since a concept page's one
+filled button is Practice. The plot carries no hue: the theoretical curve or stems in the text
+colour, the simulated draws in the line colour behind them, the grid in hairlines. The sliders
+(`.sim-slider` in `index.css`, which the tools' number rows share) are a line-colour track filled
+in the text colour up to the knob (`--sim-fill`), and a solid knob with no shadow.
+
 Wired in at two places:
 
 - `components/wiki/WikiArticle.tsx` — the `img` renderer swaps a recognised illustration for the

@@ -1,5 +1,5 @@
 // Today's session card (docs/redesign-spec.md §4.2): the title and the session
-// length, a bar cut into the steps, up to three steps that unfold their
+// length, one progress bar, up to three steps that unfold their
 // concepts in place, and Start, the screen's one filled button. Once
 // everything has been got right it is the Done state: the bar full and the
 // steps as Fixed / Learned / Reviewed. Once everything has been tried, "Wrap up
@@ -132,17 +132,12 @@ export function SessionCard({
         )}
       </div>
 
-      {/* One piece per step, as long as its share of the session. A piece
-          fills as its items are got right. */}
-      <div aria-hidden="true" className={cn('flex h-2 gap-1 transition-opacity', dim && 'opacity-30')}>
-        {view.steps.map(step => (
-          <span key={step.kind} className="overflow-hidden rounded bg-border" style={{ flex: `${step.count} 1 0` }}>
-            <span
-              className="block h-full rounded bg-tint transition-[width] duration-300"
-              style={{ width: `${(step.achieved / step.count) * 100}%` }}
-            />
-          </span>
-        ))}
+      {/* One bar for the whole session, filling as its items are got right. */}
+      <div aria-hidden="true" className={cn('h-2 overflow-hidden rounded bg-border transition-opacity', dim && 'opacity-30')}>
+        <span
+          className="block h-full rounded bg-tint transition-[width] duration-300"
+          style={{ width: `${sessionPct(view.steps)}%` }}
+        />
       </div>
 
       {pace && !otherDay && (
@@ -474,4 +469,11 @@ function ReadStep({
       )}
     </div>
   )
+}
+
+/** How much of the session is done, as a percentage of all its items. */
+function sessionPct(steps: { count: number; achieved: number }[]): number {
+  const total = steps.reduce((n, s) => n + s.count, 0)
+  if (total === 0) return 0
+  return (steps.reduce((n, s) => n + Math.min(s.achieved, s.count), 0) / total) * 100
 }

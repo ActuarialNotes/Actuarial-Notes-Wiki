@@ -1204,8 +1204,9 @@ ceremony, the streak, Rewards and, for a visitor's first quiz, the save prompt. 
   the title names the run and Continue appears under the cards. No summary list: the results
   behind list every level-up.
 - **The streak** (`StreakCompleteOverlay`): the day count as the big figure with an outlined
-  flame, counting up from yesterday's, and the week as Today draws it: studied days as the
-  `CheckMark` in the text colour, today filling, tomorrow a dashed ring.
+  flame, counting up from yesterday's, and the week: studied days as the `CheckMark` in the
+  text colour, today filling, every other day an empty ring. Unlike Today's week row it doesn't
+  mark tomorrow, since the popup is about the day just studied.
 - **Rewards** (`RewardsOverlay`): one card of rows, the quiz's gems (tagged Added), each quest
   cleared and Today's Study Plan bonus with the `CheckMark`, what each pays at the right, and the
   gem balance at the foot, counting up on **Collect**. **Later** is `edge`.

@@ -5,8 +5,8 @@
 // after the name, so a New card's empty square never reads as a checkbox.
 // **Edit** turns the tiles into handles and crosses: a tile is dragged to
 // another place or taken out, a heading's **Remove all** empties that heading,
-// and the foot empties the deck in view. Outside Edit, **Add today's N** puts
-// the concepts of today's session that aren't in the deck into it.
+// and the foot empties the deck in view. Today's session's cards are a deck of
+// their own on Flashcards (Today's deck, components/flashcards/TodayDeck.tsx).
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { GripVertical, Plus, X } from 'lucide-react'
@@ -171,8 +171,6 @@ export function DeckPopup({
   onClearCompleted,
   onRemoveAll,
   onRemoveSection,
-  todayMissing = 0,
-  onAddToday,
   onAdd,
   onClose,
 }: {
@@ -199,10 +197,6 @@ export function DeckPopup({
   onRemoveAll: () => void
   /** Take out every card under one heading. */
   onRemoveSection?: (names: string[]) => void
-  /** How many of today's session's concepts aren't in the deck. */
-  todayMissing?: number
-  /** Put them in. */
-  onAddToday?: () => void
   onAdd: () => void
   onClose: () => void
 }) {
@@ -332,11 +326,6 @@ export function DeckPopup({
               <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
               Add cards
             </Button>
-            {todayMissing > 0 && onAddToday && (
-              <Button variant="edge" className="h-12 rounded-full text-base" onClick={onAddToday} data-testid="deck-add-today">
-                Add today's {todayMissing}
-              </Button>
-            )}
             {completed > 0 && (
               <Button variant="edge" className="h-12 rounded-full text-base" onClick={onClearCompleted}>
                 Clear {completed} completed

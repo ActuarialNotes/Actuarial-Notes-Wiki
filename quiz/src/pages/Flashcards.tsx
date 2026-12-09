@@ -1,5 +1,5 @@
 import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ChevronLeft,
   ChevronRight,
@@ -28,6 +28,7 @@ import {
   summarizeSession,
   type StudyRating,
 } from '@/lib/flashcardStudy'
+import { QUIZ_EXAMS } from '@/lib/quizBuilder'
 import { deckCountLabel, opensDeck, saveLastCard, toggleBackPart, type CardBackPart } from '@/lib/flashcardDeck'
 import {
   bySyllabus,
@@ -43,9 +44,17 @@ import {
 } from '@/lib/flashcardScope'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useAuth } from '@/hooks/useAuth'
-import { storedSessionConcepts } from '@/hooks/useTodaySession'
-import { showAddedToDeck } from '@/hooks/useToast'
-import { todayISO } from '@/lib/studyPlan'
+import { localDayKey } from '@/lib/streak'
+import { questionExamLabel } from '@/lib/examIds'
+import {
+  gotCount,
+  openingDeck,
+  readTodayDeck,
+  readTodayGot,
+  saveTodayGot,
+  todayDeckDone,
+} from '@/lib/todayDeck'
+import { DeckSwitch, ScopeChip, TodayDeckDone, TodayDeckPopup, type DeckChoice } from '@/components/flashcards/TodayDeck'
 import { ExamScopeSwitch } from '@/components/switcher/ExamScope'
 import { ExamLogo } from '@/components/ExamLogo'
 import { AddCardsSheet } from '@/components/flashcards/AddCardsSheet'
@@ -254,6 +263,8 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   isCompleted: boolean
   // Focus mode: the outline and the marks fade, the words stay.
   quiet?: boolean
+  // A card of Today's deck: outlined in today's plan's colour.
+  tinted?: boolean
 }>(function FlashcardStudyArea({
   cards,
   index,
@@ -268,6 +279,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   onFlippedChange,
   isCompleted,
   quiet = false,
+  tinted = false,
 }, ref) {
   const inPlan = useInTodaysPlan()
   const [flipped, setFlipped] = useState(defaultFlipped)
@@ -415,7 +427,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
         data-sound="none"
         className={cn(
           'relative flex min-h-[min(50dvh,28rem)] w-full cursor-pointer flex-col gap-[18px] rounded-[26px] border-[1.5px] bg-ground p-6 text-foreground transition-colors duration-300',
-          quiet ? 'border-foreground/15' : 'border-foreground',
+          quiet ? 'border-foreground/15' : tinted ? 'border-tint' : 'border-foreground',
           quiet && '[&_blockquote[data-math-block]]:border-transparent',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
           !flipped && 'select-none',
@@ -530,7 +542,7 @@ export default function Flashcards() {
  * exams it is on (or, on none of them, the exam it is from in plain text).
  */
 function CardContext({
-  card, viewScope, focusExamId, yourExams, index, quiet = false,
+  card, viewScope, focusExamId, yourExams, index, quiet = false, step,
 }: {
   card: FlashCard
   viewScope: DeckScope
@@ -538,6 +550,8 @@ function CardContext({
   yourExams: readonly WikiExamSyllabus[]
   index: ConceptExamIndex
   quiet?: boolean
+  /** On Today's deck: the session step the card is from. */
+  step?: 'Learn' | 'Review'
 }) {
   const places = index.get(card.name.toLowerCase()) ?? []
   const focusPlace = focusExamId ? places.find(p => p.examId === focusExamId) : undefined
@@ -546,6 +560,8 @@ function CardContext({
     body = (
       <>
         <ExamLogo examKey={wikiExamIdToProgressKey(focusExamId)} size="xs" />
+        {step && <span className="shrink-0">{step}</span>}
+        {step && focusPlace && <span aria-hidden="true">·</span>}
         {focusPlace && <span className="min-w-0 truncate">{focusPlace.objective}</span>}
       </>
     )
@@ -575,7 +591,7 @@ const FOOT_ARROW =
 
 function FlashcardsDeck() {
   const {
-    cards, addCard, hasCard, removeCard, clearCards, customOrder, setCustomOrder,
+    cards, removeCard, clearCards, customOrder, setCustomOrder,
     toggleCompleted, clearCompleted, resetCompleted,
   } = useFlashcards()
   const { openSheet } = useContext(AddFlashcardsSheetContext)
@@ -589,6 +605,39 @@ function FlashcardsDeck() {
   const [searchParams, setSearchParams] = useSearchParams()
   const highlightName = searchParams.get('highlight')
   const viewParam = searchParams.get('view')
+  const navigate = useNavigate()
+
+  // Today's deck (the cards of today's session, read only) or My deck
+  // (lib/todayDeck.ts). Until the reader picks, the page opens on Today while
+  // today's session has cards; a link to a card or to the Deck opens My deck.
+  const [deckPick, setDeckPick] = useState<DeckChoice | null>(null)
+  const day = localDayKey(new Date())
+  const userId = user?.id ?? null
+  const focusExamKey = focusExam ? wikiExamIdToProgressKey(focusExam.examId) : null
+  const todayNames = useMemo(
+    () => (focusExamKey ? readTodayDeck(userId, focusExamKey, day) : { learn: [], review: [] }),
+    [userId, focusExamKey, day],
+  )
+  const todayAll = useMemo(() => [...todayNames.learn, ...todayNames.review], [todayNames])
+  const todayTotal = todayAll.length
+  const [todayGot, setTodayGot] = useState<Set<string>>(() => new Set())
+  useEffect(() => {
+    setTodayGot(focusExamKey ? readTodayGot(userId, focusExamKey, day) : new Set())
+  }, [userId, focusExamKey, day])
+  function updateTodayGot(next: Set<string>) {
+    setTodayGot(next)
+    if (focusExamKey) saveTodayGot(userId, focusExamKey, day, next)
+  }
+  const deck: DeckChoice = focusExamKey
+    ? (deckPick ?? openingDeck(todayNames, !!highlightName || opensDeck(viewParam)))
+    : 'mine'
+  const isToday = deck === 'today'
+  const deckSize = isToday ? todayTotal : cards.length
+  useEffect(() => {
+    if (highlightName || opensDeck(viewParam)) setDeckPick('mine')
+  }, [highlightName, viewParam])
+  // The list of today's cards, opened from Deck on Today's deck.
+  const [todayListOpen, setTodayListOpen] = useState(false)
 
   const [flashingCard, setFlashingCard] = useState<string | null>(null)
   const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -659,7 +708,7 @@ function FlashcardsDeck() {
   // unmounts when the deck empties, so a clear/remove that takes the last card
   // has to release the lock too. (The popups lock the page themselves.)
   const lockPageScroll = shouldLockPageScroll({
-    deckSize: cards.length,
+    deckSize,
     galleryExpanded: false,
     focusMode,
   })
@@ -673,12 +722,13 @@ function FlashcardsDeck() {
   // …and drop the overlay state itself, so re-adding a card doesn't drop the
   // reader straight back into a popup or focus mode they never reopened.
   useEffect(() => {
-    if (cards.length === 0) {
+    if (deckSize === 0) {
       setDeckOpen(false)
       setMoreOpen(false)
       setFocusMode(false)
+      setTodayListOpen(false)
     }
-  }, [cards.length])
+  }, [deckSize])
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -702,7 +752,7 @@ function FlashcardsDeck() {
     's': () => { handleShuffle() },
     'f': () => { setFocusMode(v => !v) },
     '?': () => setShowShortcutsHelp(v => !v),
-  }, !deckOpen && !moreOpen && !popupOpen && !showShortcutsHelp && !showSessionSummary && cards.length > 0)
+  }, !deckOpen && !todayListOpen && !moreOpen && !popupOpen && !showShortcutsHelp && !showSessionSummary && deckSize > 0)
 
   // Reset tracked popup name when popup closes
   useEffect(() => {
@@ -770,8 +820,8 @@ function FlashcardsDeck() {
       .map(section => (section.examId ? { ...section, cards: bySyllabus(section.cards, section.examId, examIndex) } : section))
   }, [deckOrder, viewScope, focusExamId, examIndex, groupBy, yourExams])
 
-  // The order the cards are studied in: down the headings, each card once.
-  const orderedCards = useMemo((): FlashCard[] => {
+  // The order My deck is studied in: down the headings, each card once.
+  const mineCards = useMemo((): FlashCard[] => {
     const seen = new Set<string>()
     const out: FlashCard[] = []
     for (const section of sections) {
@@ -785,6 +835,23 @@ function FlashcardsDeck() {
     return out
   }, [sections])
 
+  // Today's deck: Learn, then Review (or shuffled). A concept already in My
+  // deck is that card; one that isn't yet is drawn all the same. Got it marks
+  // it for today only, never in My deck.
+  const todayCards = useMemo((): FlashCard[] => {
+    const byName = new Map(cards.map(c => [c.name.toLowerCase(), c]))
+    let list = todayAll
+    if (groupBy === 'shuffle') {
+      const pos = new Map(shuffleOrder.map((n, i) => [n.toLowerCase(), i]))
+      list = [...list].sort((a, b) => (pos.get(a.toLowerCase()) ?? 1e9) - (pos.get(b.toLowerCase()) ?? 1e9))
+    }
+    return list.map(name => {
+      const base: FlashCard = byName.get(name.toLowerCase()) ?? { kind: 'concept', name, addedAt: 0, exam: focusExamId ?? undefined }
+      return { ...base, completedAt: todayGot.has(name.toLowerCase()) ? 1 : undefined }
+    })
+  }, [cards, todayAll, todayGot, groupBy, shuffleOrder, focusExamId])
+
+  const orderedCards = isToday ? todayCards : mineCards
   orderedCardsRef.current = orderedCards
 
   // Derived, not stored: re-point at the named active card on every re-sort so
@@ -827,6 +894,17 @@ function FlashcardsDeck() {
 
   // Shuffle is a switch: on draws a fresh order, off goes back to the order
   // the deck was in.
+  // Every card either deck can show, once: what a shuffle orders.
+  function allNames(): string[] {
+    const seen = new Set<string>()
+    return [...cards.map(c => c.name), ...todayAll].filter(n => {
+      const key = n.toLowerCase()
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+  }
+
   function handleShuffle() {
     if (groupBy === 'shuffle') {
       setGroupBy(beforeShuffleRef.current)
@@ -835,7 +913,7 @@ function FlashcardsDeck() {
     }
     beforeShuffleRef.current = groupBy
     playSound('shuffle')
-    setShuffleOrder(shuffled(cards.map(c => c.name)))
+    setShuffleOrder(shuffled(allNames()))
     setGroupBy('shuffle')
     resetActiveIndex()
   }
@@ -845,6 +923,26 @@ function FlashcardsDeck() {
   // un-completes a previously finished card that has slipped). Once nothing is
   // left unfinished, the session summary takes over.
   function applyRating(rating: StudyRating, card: FlashCard, index: number) {
+    if (isToday) {
+      const key = card.name.toLowerCase()
+      const nextGot = new Set(todayGot)
+      if (rating === 'got') {
+        playSound('correct')
+        nextGot.add(key)
+      } else {
+        resetSoundCombo('correct')
+        setAgainCounts(m => ({ ...m, [card.name]: (m[card.name] ?? 0) + 1 }))
+        nextGot.delete(key)
+      }
+      updateTodayGot(nextGot)
+      const flags = orderedCards.map(c => nextGot.has(c.name.toLowerCase()))
+      const next = nextIncompleteIndex(flags, index)
+      // Every card Got it: the page shows today's deck as done.
+      if (next === -1) window.setTimeout(() => playSound('complete'), 380)
+      else if (next === index) studyAreaRef.current?.flip()
+      else setActiveIndex(next)
+      return
+    }
     // "Got it" is a right answer like any other — and a run of them climbs in
     // pitch. "Again" is not a mistake, so it keeps the plain press cue the
     // delegated listener already gives it, but it does end the run.
@@ -923,29 +1021,6 @@ function FlashcardsDeck() {
     setGroupBy('custom')
   }
 
-  // Today's session's concepts on the exam in focus that aren't in the deck,
-  // for the Deck popup's Add today's N (read when the popup is open).
-  const todayMissing = useMemo(() => {
-    if (!deckOpen || !focusExam) return []
-    const keys = storedSessionConcepts(user?.id ?? null, wikiExamIdToProgressKey(focusExam.examId), todayISO())
-    if (keys.size === 0) return []
-    const syllabus = syllabi.find(s => s.examId === focusExam.examId) ?? focusExam
-    const names = new Map<string, string>()
-    for (const t of syllabus.topics) for (const c of t.concepts) {
-      const key = c.name.toLowerCase()
-      if (keys.has(key) && !names.has(key) && !hasCard(c.name)) names.set(key, c.name)
-    }
-    return [...names.values()]
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- hasCard reads the store; cards is what changes
-  }, [deckOpen, focusExam, syllabi, user?.id, hasCard, cards])
-
-  function addToday() {
-    if (todayMissing.length === 0 || !focusExam) return
-    for (const name of todayMissing) addCard({ kind: 'concept', name }, focusExam.examId)
-    playSound('addToDeck')
-    showAddedToDeck(todayMissing.length)
-  }
-
   // Take out every card in view: the exam's, or the whole deck.
   function removeInView() {
     if (viewScope === 'all') clearCards()
@@ -972,7 +1047,7 @@ function FlashcardsDeck() {
   const [cardFlipped, setCardFlipped] = useState(false)
   useActionBarHeight(footerRef, cards.length > 0)
 
-  // The exam in focus or every card, under the top row and in the Deck popup.
+  // The exam in focus or every card, in the Deck popup.
   const scopeSwitch = focusExam && cards.length > 0 ? (
     <ExamScopeSwitch
       value={viewScope === 'exam' ? 'yours' : 'all'}
@@ -988,24 +1063,91 @@ function FlashcardsDeck() {
     />
   ) : null
 
-  // No cards yet (or none for the exam in focus): the same top row, one
-  // sentence and the way to add some.
-  if (cards.length === 0 || !activeCard) {
+  // My deck's exam, a chip under the switch: the exam in focus's cards or all of them.
+  const examCardCount = focusExam ? scopeCards(cards, 'exam', focusExam.examId, examIndex).length : 0
+  const scopeChip = !isToday && focusExam && cards.length > 0 ? (
+    <ScopeChip
+      label={viewScope === 'exam'
+        ? <><ExamLogo examKey={wikiExamIdToProgressKey(focusExam.examId)} size="xs" /><span className="truncate">{focusExam.examLabel} · {examCardCount}</span></>
+        : <span className="truncate">All exams · {cards.length}</span>}
+      options={[
+        {
+          id: 'exam',
+          label: <><ExamLogo examKey={wikiExamIdToProgressKey(focusExam.examId)} size="xs" /><span className="truncate">{focusExam.examLabel} · {examCardCount}</span></>,
+          picked: viewScope === 'exam',
+        },
+        { id: 'all', label: <span>All exams · {cards.length}</span>, picked: viewScope === 'all' },
+      ]}
+      onPick={id => { setScope(id === 'all' ? 'all' : 'exam'); resetActiveIndex() }}
+    />
+  ) : null
+
+  const todayGotN = gotCount(todayAll, todayGot)
+  const todayIsDone = todayDeckDone(todayNames, todayGot)
+  const deckSwitch = focusExam ? (
+    <DeckSwitch
+      value={deck}
+      onChange={next => { setDeckPick(next); resetActiveIndex() }}
+      todayLabel={todayTotal === 0 ? 'Today' : todayIsDone ? 'Today · Done' : `Today · ${todayGotN} of ${todayTotal}`}
+      mineLabel={`My deck · ${cards.length}`}
+    />
+  ) : null
+
+  const levelOf = (name: string): MasteryState => conceptMasteryMap.get(name.toLowerCase()) ?? 'new'
+
+  // A quiz on today's concepts, as the daily email's link draws one: the
+  // fewest questions that cover them. Only for an exam with a question bank.
+  const practiceToday = focusExam && QUIZ_EXAMS.some(e => e.progressKey === focusExamKey)
+    ? () => {
+      const names = todayAll.filter(n => !n.includes(','))
+      const params = new URLSearchParams({
+        exam: questionExamLabel(focusExam), concepts: names.join(','), plan: '1', mode: 'quiz',
+      })
+      navigate(`/quiz?${params.toString()}`)
+    }
+    : undefined
+
+  // Today's deck finished, Today's deck with no session yet, or My deck with
+  // no cards (or none for the exam in focus): the same top row, then the way on.
+  if (!activeCard || (isToday && todayIsDone)) {
     return (
       <>
         <div className={cn(GROUND, 'min-h-dvh')}>
           <div className="mx-auto w-full max-w-xl px-5 pb-16 pt-3">
             <PracticeHeader title="Flashcards" />
-            {scopeSwitch}
-            <div className="flex flex-col items-center gap-6 pt-24 text-center">
-              <p className="text-[17px]">
-                {cards.length === 0 || !focusExam ? 'Your deck is empty.' : `No ${focusExam.examLabel} cards in your deck yet.`}
-              </p>
-              <Button size="main" data-tour="add-flashcards-btn" onClick={openSheet}>
-                <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
-                Add cards
-              </Button>
-            </div>
+            {deckSwitch}
+            {isToday && todayIsDone ? (
+              <TodayDeckDone
+                names={todayAll}
+                levelOf={levelOf}
+                onPractice={practiceToday}
+                onMine={() => { setDeckPick('mine'); resetActiveIndex() }}
+                onAgain={handleStudyAgain}
+              />
+            ) : isToday ? (
+              <div className="flex flex-col items-center gap-6 pt-24 text-center" data-testid="today-empty">
+                <p className="text-[17px]">Today's cards come from today's session. Open Today to build it.</p>
+                <Link
+                  to="/dashboard"
+                  className="flex h-[52px] items-center justify-center rounded-full bg-primary px-8 text-base font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Open Today
+                </Link>
+              </div>
+            ) : (
+              <>
+                {scopeChip}
+                <div className="flex flex-col items-center gap-6 pt-24 text-center">
+                  <p className="text-[17px]">
+                    {cards.length === 0 || !focusExam ? 'Your deck is empty.' : `No ${focusExam.examLabel} cards in your deck yet.`}
+                  </p>
+                  <Button size="main" data-tour="add-flashcards-btn" onClick={openSheet}>
+                    <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+                    Add cards
+                  </Button>
+                </div>
+              </>
+            )}
           </div>
         </div>
         <ConceptPopup />
@@ -1051,8 +1193,9 @@ function FlashcardsDeck() {
   }
 
   function handleStudyAgain() {
-    resetCompleted()
-    if (groupBy === 'shuffle') setShuffleOrder(shuffled(cards.map(c => c.name)))
+    if (isToday) updateTodayGot(new Set())
+    else resetCompleted()
+    if (groupBy === 'shuffle') setShuffleOrder(shuffled(allNames()))
     setAgainCounts({})
     setShowSessionSummary(false)
     resetActiveIndex()
@@ -1066,6 +1209,16 @@ function FlashcardsDeck() {
   const cardSegments = orderedCards.length <= MAX_CARD_SEGMENTS
     ? orderedCards.map((c, i) => ({ start: i + 1, label: c.name }))
     : undefined
+  // Today's deck in session order is cut into its two steps; shuffled, it isn't.
+  const todaySegments = groupBy === 'shuffle'
+    ? undefined
+    : [
+      ...(todayNames.learn.length > 0 ? [{ start: 1, label: 'Learn' }] : []),
+      ...(todayNames.review.length > 0 ? [{ start: todayNames.learn.length + 1, label: 'Review' }] : []),
+    ]
+  const activeStep = isToday
+    ? (todayNames.learn.some(n => n.toLowerCase() === activeCard.name.toLowerCase()) ? 'Learn' as const : 'Review' as const)
+    : undefined
 
   return (
     <div className={cn(GROUND, 'min-h-dvh')}>
@@ -1078,22 +1231,24 @@ function FlashcardsDeck() {
                 type="button"
                 data-testid="flashcards-deck"
                 aria-haspopup="dialog"
-                aria-label={`Deck, ${deckCountLabel(orderedCards.length)}`}
-                onClick={() => setDeckOpen(true)}
+                aria-label={isToday ? `Deck, ${deckCountLabel(orderedCards.length)} today` : `Deck, ${deckCountLabel(orderedCards.length)}`}
+                onClick={() => (isToday ? setTodayListOpen(true) : setDeckOpen(true))}
                 className={cn(PRACTICE_HEADER_BUTTON, 'w-auto px-4 text-[15px] font-semibold')}
               >
                 Deck
               </button>
-              <button
-                type="button"
-                data-tour="add-flashcards-btn"
-                aria-label="Add cards"
-                title="Add cards"
-                onClick={openSheet}
-                className={PRACTICE_HEADER_BUTTON}
-              >
-                <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
-              </button>
+              {!isToday && (
+                <button
+                  type="button"
+                  data-tour="add-flashcards-btn"
+                  aria-label="Add cards"
+                  title="Add cards"
+                  onClick={openSheet}
+                  className={PRACTICE_HEADER_BUTTON}
+                >
+                  <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+                </button>
+              )}
               <button
                 type="button"
                 aria-label="More"
@@ -1106,7 +1261,8 @@ function FlashcardsDeck() {
               </button>
             </div>
           </PracticeHeader>
-          {scopeSwitch}
+          {deckSwitch}
+          {scopeChip}
           <NavProgressBar
             className="mt-[18px]"
             current={activeIndex + 1}
@@ -1114,9 +1270,9 @@ function FlashcardsDeck() {
             label={`Card ${position}`}
             onScrub={next => setActiveIndex(next - 1)}
             formatValue={n => orderedCards[n - 1]?.name ?? `${n} of ${orderedCards.length}`}
-            segments={cardSegments}
+            segments={isToday ? todaySegments : cardSegments}
             trackClassName="rounded-full bg-border"
-            fillClassName="rounded-full bg-foreground dark:bg-foreground"
+            fillClassName={isToday ? 'rounded-full bg-tint' : 'rounded-full bg-foreground dark:bg-foreground'}
             segmentClassName="rounded-full bg-border"
           />
         </div>
@@ -1157,7 +1313,7 @@ function FlashcardsDeck() {
           style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
           onClick={focusMode ? closeFocusFromBackdrop : undefined}
         >
-          <CardContext card={activeCard} viewScope={viewScope} focusExamId={focusExamId} yourExams={yourExams} index={examIndex} quiet={focusMode} />
+          <CardContext card={activeCard} viewScope={isToday ? 'exam' : viewScope} focusExamId={focusExamId} yourExams={yourExams} index={examIndex} quiet={focusMode} step={activeStep} />
           <FlashcardStudyArea
             ref={studyAreaRef}
             cards={orderedCards}
@@ -1173,6 +1329,7 @@ function FlashcardsDeck() {
             onFlippedChange={setCardFlipped}
             isCompleted={!!activeCard.completedAt}
             quiet={focusMode}
+            tinted={isToday}
           />
         </div>
       </div>
@@ -1279,7 +1436,20 @@ function FlashcardsDeck() {
         </div>
       </div>
 
-      {deckOpen && (
+      {todayListOpen && focusExam && (
+        <TodayDeckPopup
+          examLabel={focusExam.examLabel}
+          learn={todayNames.learn}
+          review={todayNames.review}
+          got={todayGot}
+          levelOf={levelOf}
+          activeName={activeCard.name}
+          onSelect={goToCardByName}
+          onClose={() => setTodayListOpen(false)}
+        />
+      )}
+
+      {deckOpen && !isToday && (
         <DeckPopup
           sections={sections}
           total={orderedCards.length}
@@ -1294,8 +1464,6 @@ function FlashcardsDeck() {
           onClearCompleted={handleClearCompleted}
           onRemoveAll={removeInView}
           onRemoveSection={names => { for (const name of names) removeCard(name) }}
-          todayMissing={todayMissing.length}
-          onAddToday={addToday}
           onAdd={() => { setDeckOpen(false); openSheet() }}
           onClose={() => setDeckOpen(false)}
         />
@@ -1313,10 +1481,10 @@ function FlashcardsDeck() {
           backParts={reverseCardModes}
           onBackPart={part => setReverseCardModes(prev => toggleBackPart(prev, part))}
           onPractice={practiceConcept && practiceCount ? () => openPractice(practiceConcept) : undefined}
-          completedCount={completedCount}
-          onClearCompleted={handleClearCompleted}
+          completedCount={isToday ? todayGotN : completedCount}
+          onClearCompleted={isToday ? undefined : handleClearCompleted}
           onStudyAgain={handleStudyAgain}
-          onRemove={() => removeCard(activeCard.name)}
+          onRemove={isToday ? undefined : () => removeCard(activeCard.name)}
           onShortcuts={() => setShowShortcutsHelp(true)}
         />
       )}

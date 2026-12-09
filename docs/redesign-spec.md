@@ -482,10 +482,21 @@ Show answers after each question, Tap concepts to read them); and its own filled
   square, the definition and formula, and a flip mark. The foot is Previous, **Focus**
   (filled; it turns focus mode on and off) and Next; practising the card's concept is a row
   of More (changed 2026-11-29).
-- **The deck follows the exam in focus** (built 2026-11-29 with roadmap X12, on a design canvas
+- **Two decks: Today and My deck** (decided with the maintainer and built 2026-12-09). Under
+  the top row a switch reads *Today · 3 of 7* / *My deck · 50*. **Today** is the cards of
+  today's session for the exam in focus: its Learn concepts, then its Review concepts (Fix
+  mistakes is questions, so it is left out), new concepts included before they are collected.
+  It is read only (no **+**, no Edit), outlined in the plan's tint, and its **Deck** opens the
+  list of today's cards. Got it marks a card for today only, never in My deck; once every card
+  is marked, the deck says so and offers *Practice today's concepts* and *Keep going in My
+  deck*, and stays open on that for the rest of the day. It opens first while today has cards.
+  **My deck** is everything collected or added, with **+** and Edit; the exam switch moved
+  into it as a chip. Both decks share one More menu. The rules are `lib/todayDeck.ts`, the
+  pieces `components/flashcards/TodayDeck.tsx`; the Deck popup's *Add today's N* is gone.
+- **My deck follows the exam in focus** (built 2026-11-29 with roadmap X12, on a design canvas
   revised with the maintainer). A card belongs to every exam whose syllabus names its concept;
-  what the reader is shown is cut down to the exams they have added. Under the top row a switch
-  shows the exam in focus's cards ("Exam FAM · 23") or all of them ("All exams · 77"), and the
+  what the reader is shown is cut down to the exams they have added. A chip (a switch under the
+  top row until 2026-12-09) shows the exam in focus's cards ("Exam FAM · 23") or all of them ("All exams · 77"), and the
   card says which exam and objective it is from. The **Deck** popup groups the cards under the
   exam's learning objectives, or under each of the reader's exams and then **Not on your
   exams** (each card naming its exam in plain text); a card on two of the reader's exams is

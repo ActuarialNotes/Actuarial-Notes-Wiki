@@ -147,9 +147,9 @@ test.describe('the deck follows the exam in focus', () => {
     })
     await page.goto('/flashcards')
 
-    // Exam P's two cards, the card saying where it sits.
-    const scope = page.getByTestId('exam-scope').first()
-    await expect(scope.getByRole('button', { name: /Exam P.* · 2/ })).toHaveAttribute('aria-pressed', 'true', { timeout: 30_000 })
+    // No session today, so My deck: Exam P's two cards, the card saying where it sits.
+    await expect(page.getByTestId('deck-switch-mine')).toHaveAttribute('aria-pressed', 'true', { timeout: 30_000 })
+    await expect(page.getByTestId('deck-scope')).toHaveText(/Exam P.* · 2/)
     await expect(page.getByTestId('flashcard-exam')).toBeVisible()
     await page.getByRole('button', { name: /^Deck, 2 cards/ }).click()
     const deck = page.getByRole('dialog', { name: 'Deck' })
@@ -176,5 +176,50 @@ test.describe('the deck follows the exam in focus', () => {
     await expect(other.getByRole('button', { name: 'Double Lift Chart, in your deck. Take it out' })).toBeVisible()
     await add.getByTestId('add-cards-done').click()
     await expect(add).toBeHidden()
+  })
+
+  test('Today’s deck is today’s session, read only; once every card is Got it, it says so', async ({ page }) => {
+    await serveVault(page)
+    await page.addInitScript(() => {
+      const now = new Date()
+      const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+      localStorage.setItem('quiz.browserExams', JSON.stringify([
+        { exam_id: 'P', status: 'in_progress', target_date: '2027-01-14' },
+      ]))
+      localStorage.setItem('actuarial_flashcards', JSON.stringify([
+        { kind: 'concept', name: 'Lift', addedAt: 1 },
+      ]))
+      localStorage.setItem('actuarial_today_session_v1:visitor:P', JSON.stringify({
+        day, choice: 25, minutes: 25, fix: [], fixOf: 0, learn: ['Combination'], review: ['Permutation'],
+      }))
+    })
+    await page.goto('/flashcards')
+
+    // Today's deck opens first: Learn's card, then Review's. Nothing is added here.
+    await expect(page.getByTestId('deck-switch-today')).toHaveAttribute('aria-pressed', 'true', { timeout: 30_000 })
+    await expect(page.getByTestId('deck-switch-today')).toHaveText('Today · 0 of 2')
+    await expect(page.getByTestId('flashcard-exam')).toContainText('Learn')
+    await expect(page.getByTestId('flashcard')).toContainText('Combination')
+    await expect(page.getByRole('button', { name: 'Add cards' })).toHaveCount(0)
+
+    // The list of today's cards, from Deck.
+    await page.getByRole('button', { name: /^Deck, 2 cards today/ }).click()
+    const list = page.getByRole('dialog', { name: 'Today’s cards'.replace('’', "'") })
+    await expect(list.getByTestId('today-card')).toHaveCount(2)
+    await list.getByRole('button', { name: 'Continue at Combination' }).click()
+    await expect(list).toBeHidden()
+
+    for (const name of ['Combination', 'Permutation']) {
+      await expect(page.getByTestId('flashcard')).toContainText(name)
+      await page.getByTestId('flashcard').click()
+      await page.getByRole('button', { name: 'Got it' }).click()
+    }
+    await expect(page.getByTestId('today-done')).toContainText('Today’s 2 cards are done'.replace('’', "'"))
+    await expect(page.getByTestId('deck-switch-today')).toHaveText('Today · Done')
+
+    // My deck is untouched: its one card, and the way to add more.
+    await page.getByRole('button', { name: 'Keep going in My deck' }).click()
+    await expect(page.getByTestId('deck-switch-mine')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: 'Add cards' })).toBeVisible()
   })
 })

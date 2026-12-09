@@ -5,7 +5,7 @@
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarRange, ChevronLeft, ChevronRight, Lock } from 'lucide-react'
+import { CalendarRange, ChevronLeft, ChevronRight, Flag, Lock, PencilLine } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
@@ -77,11 +77,13 @@ function dateOf(day: string): Date {
  * The weeks, seven circles each, Monday to Sunday: studied (filled, checked),
  * today (outlined), the rest in the line colour. The row scrolls a week at a
  * time, back to the first day studied and ahead to the exam; a week that isn't
- * this one shows its dates in place of the letters. A day is a button: it puts
- * that day in the Today card.
+ * this one shows its dates in place of the letters. The exam day is a disc
+ * filled in the exam's colour, and the day the plan has the reader ready by a
+ * ring in it with a flag, each labelled Exam or Ready under it. A day is a
+ * button: it puts that day in the Today card.
  */
 export function WeekRow({
-  weeks, current, selected, onSelect, isVacation, reveal, className,
+  weeks, current, selected, onSelect, isVacation, examDate, readyDate, reveal, className,
 }: {
   weeks: readonly (readonly WeekDay[])[]
   /** Index of this week in `weeks`. */
@@ -91,6 +93,10 @@ export function WeekRow({
   onSelect: (day: string) => void
   /** A day the plan keeps free: drawn as a dashed ring. */
   isVacation?: (day: string) => boolean
+  /** The reader's exam date, YYYY-MM-DD. */
+  examDate?: string | null
+  /** The day a paced plan has the reader ready by, YYYY-MM-DD; drawn only before the exam. */
+  readyDate?: string | null
   /** Today's tick is new: its place in Today's run of ticks (`hooks/useDoneReveal.ts`). */
   reveal?: number
   className?: string
@@ -132,10 +138,16 @@ export function WeekRow({
             {week.map((d, i) => {
               const on = d.day === selected && !d.isToday
               const off = d.state !== 'studied' && !!isVacation?.(d.day)
+              const isExam = !!examDate && d.day === examDate
+              const isReady = !isExam && !!readyDate && d.day === readyDate && (!examDate || readyDate < examDate)
               const date = dateOf(d.day)
               // Off this week the letters give way to dates, the month named
               // where it starts.
-              const label = w === current
+              const label = isExam
+                ? 'Exam'
+                : isReady
+                  ? 'Ready'
+                  : w === current
                 ? d.letter
                 : i === 0 || date.getDate() === 1
                   ? date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
@@ -146,8 +158,10 @@ export function WeekRow({
                   type="button"
                   onClick={() => onSelect(d.day)}
                   aria-pressed={d.day === selected}
-                  aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}${off ? ', study vacation' : ''}`}
+                  aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}${off ? ', study vacation' : ''}${isExam ? ', exam day' : ''}${isReady ? ', ready by' : ''}`}
+                  title={isExam ? 'Exam day' : isReady ? 'Ready by' : undefined}
                   data-vacation={off ? '' : undefined}
+                  data-mark={isExam ? 'exam' : isReady ? 'ready' : undefined}
                   data-day={d.day}
                   // Out of the tab order while its week is scrolled away.
                   tabIndex={w === shown ? 0 : -1}
@@ -163,6 +177,14 @@ export function WeekRow({
                       <span className="flex" {...(d.isToday ? revealProps(reveal) : {})}>
                         <CheckMark className="done-mark h-[30px] w-[30px] text-tint lg:h-8 lg:w-8" strokeWidth={3} />
                       </span>
+                    ) : isExam ? (
+                      <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-tint text-white lg:h-8 lg:w-8">
+                        <PencilLine className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                      </span>
+                    ) : isReady ? (
+                      <span className="box-border flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-tint text-tint lg:h-8 lg:w-8">
+                        <Flag className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+                      </span>
                     ) : (
                       <span
                         className={cn(
@@ -173,7 +195,7 @@ export function WeekRow({
                       />
                     )}
                   </span>
-                  <span className={cn('whitespace-nowrap text-[13px] tabular-nums', (d.isToday || on) && 'font-bold')}>{label}</span>
+                  <span className={cn('whitespace-nowrap text-[13px] tabular-nums', (d.isToday || on || isExam || isReady) && 'font-bold')}>{label}</span>
                 </button>
               )
             })}

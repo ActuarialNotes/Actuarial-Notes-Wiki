@@ -9,7 +9,7 @@
 // day", on the account (`user_metadata.session_minutes`), so another device
 // opens at the same length.
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '@/lib/supabase'
 import { useRecentMistakes } from '@/hooks/useRecentMistakes'
@@ -477,8 +477,11 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   }, [examLabel, navigate])
 
   const [intro, setIntro] = useState<{ plan: SessionQuizPlan; minutes: number; go: () => void } | null>(null)
+  // Set before the draw's module is fetched: `launching` and `intro` are only
+  // set once it arrives, so a second tap meanwhile would launch twice.
+  const startingRef = useRef(false)
   const start = useCallback(() => {
-    if (!view || launching || intro) return
+    if (!view || launching || intro || startingRef.current) return
     const { fixIds, concepts, askable, learnAskable, count, fill, input } = drawInput(view)
     if (fixIds.length === 0 && askable.length === 0) {
       // An exam with no question bank: the session is its reading.
@@ -488,13 +491,15 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     }
     // The quiz is drawn here, so the intro can show the draw that is then asked.
     // The draw's module is fetched on Start: it is not part of Today's first paint.
+    startingRef.current = true
     void import('@/lib/sessionIntro').then(({ hasIntro, planSessionQuiz }) => {
+      startingRef.current = false
       const plan = planSessionQuiz(input)
       const go = () => launch(fixIds, askable, learnAskable, count, plan)
       const minutes = fill ? view.minutes : sessionMinutes(plan.ids.length, secondsEach)
       if (hasIntro(plan)) setIntro({ plan, minutes, go })
       else go()
-    }, () => launch(fixIds, askable, learnAskable, count))
+    }, () => { startingRef.current = false; launch(fixIds, askable, learnAskable, count) })
   }, [view, launching, intro, drawInput, launch, openConcept, secondsEach])
   const finishIntro = useCallback(() => {
     if (!intro) return

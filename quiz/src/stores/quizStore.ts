@@ -18,7 +18,7 @@ import { LEAGUES_ENABLED, STICKERS_ENABLED, XP_ENABLED } from '@/lib/featureFlag
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { useCollectedCards } from '@/hooks/useCollectedCards'
 import { useFlashcards } from '@/hooks/useFlashcards'
-import { trackConceptCollected, trackConceptRetention } from '@/lib/analytics'
+import { trackConceptCollected, trackConceptRetention, trackMistakeReviewed } from '@/lib/analytics'
 import type { RetentionAnswer } from '@/lib/learningSignals'
 import type { PendingAnswer } from '@/lib/pendingAnswer'
 import {
@@ -97,6 +97,27 @@ function retentionAnswers(
     answers.push({ exam: q.exam, concepts: conceptsForQuestion(q), isCorrect: effectiveIsCorrect(q, chosen, manualGrades) })
   }
   return answers
+}
+
+// The answered questions of today's session that were its Fix mistakes step
+// (lib/sessionSteps.ts): each is a missed question tried again, which is what
+// `mistake_reviewed` reports and the Second Look sticker counts. The store
+// doesn't know when the miss was, so `days_since_miss` is left out.
+export function mistakeReviews(
+  questions: Question[],
+  responses: Record<string, { chosen: string }>,
+  manualGrades: Record<string, SelfGrade>,
+  steps: readonly StepKind[] | null,
+): { question_id: string; exam: string; is_correct: boolean }[] {
+  if (!steps) return []
+  const reviews: { question_id: string; exam: string; is_correct: boolean }[] = []
+  questions.forEach((q, i) => {
+    if (steps[i] !== 'fix') return
+    const chosen = responses[q.id]?.chosen
+    if (chosen === undefined) return
+    reviews.push({ question_id: q.id, exam: q.exam, is_correct: effectiveIsCorrect(q, chosen, manualGrades) })
+  })
+  return reviews
 }
 
 // The answered questions of a completed quiz, reduced to the shape the XP
@@ -874,6 +895,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     // Before any mastery write: which decayed concepts did this quiz revisit,
     // and were they still known? (roadmap L1)
     trackConceptRetention(retentionAnswers(questions, responses, manualGrades), priorMasteryRecords)
+    for (const review of mistakeReviews(questions, responses, manualGrades, steps)) trackMistakeReviewed(review)
 
     if (!userId) {
       // Unauthenticated: no DB to fetch from, so compute transitions from the
@@ -1122,9 +1144,9 @@ export async function syncPendingSessionToCloud(
 }
 
 /**
- * Persist answers given outside a quiz run — today only the Fix-Mistakes
- * reviewer (components/MistakesReviewModal.tsx), which answers missed questions
- * one at a time in a panel instead of launching a quiz. Runs the same writes
+ * Persist answers given outside a quiz run — the Tutor's parts, a class's
+ * checks, and any other surface that answers questions one at a time instead
+ * of launching a quiz. Runs the same writes
  * completeQuiz performs for an authenticated user (mastery, quiz_sessions +
  * question_responses, gems, exam progress, daily stats, streak, XP/quests/
  * leagues) so a question fixed in the panel counts exactly as much as one fixed

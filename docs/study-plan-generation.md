@@ -239,55 +239,14 @@ You mastered "Bond Price" today. It won't decay for 30 days, and your target rea
 
 Today's concepts are the deduplicated list of everything scheduled for the current date. If you have already levelled up some concepts earlier in the day (in a prior quiz session), those levelled-up concepts are preserved at the top of the list. Fresh unlearned concepts fill remaining slots. This keeps the plan grounded in what you actually practiced rather than replacing it with concepts you haven't touched yet.
 
-## The "questions left today" badge
+## The "questions left today" badge (removed)
 
-Once today's concepts are settled, the app answers one more question everywhere it can:
-**how many questions until today's plan is done?** That number is the size of the quiz a
-"Today's Plan" launch will actually contain — the fewest questions that cover every concept
-still outstanding (`minQuestionsToCoverConcepts`, the same greedy cover the launch itself
-uses), with concepts already finished today dropped so a re-launch after some wrong
-answers only re-tests what's left.
-
-**"Finished today" means exactly what the checklist means by it** — `planDoneConceptSlugs`
-in `lib/planCompletion.ts`, the same `isConceptDoneToday` rule that strikes a row through in
-the Today card and the study-guide plan list: the concept was advanced today *on any device*
-(device-local level-ups merged with `daily_completions`), **or** its mastery already sits at
-today's target. Both clauses matter to the count:
-
-- Level-ups alone miss a concept that needs no work today. A Level 3 maintenance refresher
-  (Step 3, "Zero") is already at its target — `targetStateFor('level3') === 'level3'` — so it
-  can never produce a level-up, and a badge counting level-ups would go on asking for a
-  question against a row the user sees ticked off, all day.
-- Local level-ups alone miss a quiz finished on another device.
-
-So the badge, the quiz the button launches, and the ticks in the checklist are three views of
-one set. If you add a fourth, build it from `planDoneConceptSlugs` too.
-
-The rule is that the badge appears on **every surface a quiz that would accomplish today's
-plan can be started from** — a learner should never have to guess whether the button in
-front of them is the one that finishes the day. Today that's:
-
-| Surface | Scope |
-|---|---|
-| Quiz row in the sidebar | all active exams, summed |
-| Sidebar exam pill + its **Start Quiz** menu item | that exam |
-| Quiz tab exam cards (`Landing`) | that exam |
-| Quiz tab **Start Quiz** button | that exam, and only when the picked count is sized to finish the plan |
-| Dashboard **Start Today's Quiz** | the active exam |
-
-Concept-scoped launches (a flashcard, a concept popup, the Search selection) deliberately
-have no badge — they don't complete the plan.
-
-- `lib/todayPlanCount.ts` is the pure, tested core: `todayPlanCountForExam` returns the
-  count plus a `complete` flag, and `badgeCountFor` collapses that to what the badge should
-  show (0 once the plan is done — a finished plan still has a re-launchable question count,
-  but nothing left to nag about).
-- `hooks/useTodayQuizCount.ts` assembles the per-exam study plans and exposes
-  `useTodayQuizCounts()` → `{ byExam, total }`. Pro-only, same as Today's Plan itself.
-- `components/TodayQuizBadge.tsx` is the shared look (orange, corner or inline variant).
-
-**When you add a new way to start a plan-completing quiz, badge it** — pull the count from
-the hook rather than recomputing it, so every surface keeps showing the same number.
+The orange count of questions left in today's plan rode the old sidebar, the Quiz tab's
+exam cards and the old Dashboard. Those surfaces went with the redesign (Phases B, E and F),
+and on 2026-12-09 the badge's last pieces — `lib/todayPlanCount.ts`,
+`hooks/useTodayQuizCount.ts` and `components/TodayQuizBadge.tsx` — were deleted unused.
+Today's session card now says how many questions the plan's quiz holds
+(`lib/todaySession.ts`).
 
 ## Fresh questions on a re-launch
 
@@ -310,8 +269,8 @@ The seen set is written by `quizStore` on quiz completion into the day-keyed
 second device starts from a clean slate, which at worst costs a repeat.
 
 Because holding questions back can make the cover slightly larger (a seen question covering
-three concepts may be replaced by two fresh ones), the badge passes the same seen set to
-`todayPlanCountForExam` — the count and the quiz it launches are computed the same way.
+three concepts may be replaced by two fresh ones), whatever sizes the plan's quiz must pass
+the same seen set, so the count shown and the quiz launched are computed the same way.
 
 ## Readings
 

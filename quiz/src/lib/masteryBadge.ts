@@ -20,11 +20,6 @@
  * amber to *warning / caution / at risk* — which names decaying concepts
  * explicitly. A forgotten concept is at risk, not an error, so the badge ladder
  * uses amber.
- *
- * The Study Guide radial (`lib/masteryFill.ts`) still draws Forgotten red. It
- * kept red while it drew a second, gold ladder beside the green one, where an
- * amber spoke would have read as a healthy gold one; that ladder is gone, so
- * the radial is now free to follow this one.
  */
 
 import type { MasteryState } from '@/lib/mastery'

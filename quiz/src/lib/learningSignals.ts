@@ -9,8 +9,9 @@
 //     was it still known? `retained` is the first answer of the revisit.
 //   • reminder_opened / reminder_session — did the daily study-plan email bring
 //     the learner back, and did that visit turn into a quiz?
-//   • mistake_reviewed — when a missed question is tried again in the
-//     fix-mistakes reviewer, is it right this time, and how long after the miss?
+//   • mistake_reviewed — when a missed question is tried again in the Fix
+//     mistakes step of Today's session, is it right this time? (Fired from
+//     quizStore, `mistakeReviews`.)
 //
 // No I/O and no React: the storage for "already reported" is passed in, the
 // same arrangement as lib/funnel.ts.

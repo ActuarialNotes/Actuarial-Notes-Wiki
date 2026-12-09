@@ -20,8 +20,8 @@ export interface StoreExam {
   ladders: readonly ExamBody[]
   /**
    * Its regional variants, by study guide — `6C`, `6U` — when it is sat under a
-   * syllabus per jurisdiction (`lib/examVariants.ts`). The strip shows the exam
-   * once and asks for the region underneath.
+   * syllabus per jurisdiction. The Store opens on the region of the page in
+   * focus.
    */
   variants?: readonly string[]
 }

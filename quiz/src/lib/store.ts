@@ -882,17 +882,6 @@ export function stockedExams(items: readonly StoreItem[], body?: ExamBody): Stor
   )
 }
 
-/**
- * The body a shelf opens on when its URL names an exam: the exam's own ladder
- * if the picked body's doesn't hold it (a link to Exam FAM opens on SOA
- * whatever was last picked), otherwise the one picked — the Resources page's
- * rule (`bodyForExam` in `lib/resourceFilters.ts`).
- */
-export function storeBodyForExam(examKey: string | null, picked: ExamBody): ExamBody {
-  const ladders = examKey ? storeExam(examKey)?.ladders : undefined
-  return !ladders || ladders.includes(picked) ? picked : ladders[0]!
-}
-
 // ── Pictures ──────────────────────────────────────────────────────────────────
 
 /**

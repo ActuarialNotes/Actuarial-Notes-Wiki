@@ -22,7 +22,6 @@ import {
   shortDate,
   showcase,
   storeShelf,
-  storeBodyForExam,
   storeExam,
   stockedExams,
   itemMatchesFilter,
@@ -216,9 +215,6 @@ describe('exams', () => {
     expect(soa).not.toContain('CAS-5')
     expect(cas.slice(0, 3)).toEqual(['P', 'FM', 'MAS-I'])
     expect(cas).not.toContain('FAM')
-    expect(storeBodyForExam('FAM', 'CAS')).toBe('SOA')
-    expect(storeBodyForExam('FM', 'CAS')).toBe('CAS')
-    expect(storeBodyForExam(null, 'SOA')).toBe('SOA')
   })
 
   it('reads the exam and aisle off the URL, and nothing else', () => {

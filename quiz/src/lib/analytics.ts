@@ -112,8 +112,8 @@ export interface AnalyticsEventMap {
   reminder_opened: { channel: string }
   /** The first quiz finished within a few hours of opening a reminder. */
   reminder_session: { channel: string; exam: string; question_count: number; correct_count: number; minutes_after_open: number }
-  /** A missed question answered again in the fix-mistakes reviewer. */
-  mistake_reviewed: { question_id: string; exam: string; is_correct: boolean; days_since_miss: number }
+  /** A missed question answered again: the Fix mistakes step of Today's session. */
+  mistake_reviewed: { question_id: string; exam: string; is_correct: boolean; days_since_miss?: number }
 
   // ── The Tutor (docs/tutor.md §12) ─────────────────────────────────────────
   /** A bubble shown, accepted or declined — which moments are worth an interruption. */
@@ -637,7 +637,7 @@ export function trackReminderSession(
   track('reminder_session', { channel: visit.channel, ...params, minutes_after_open: minutesAfterOpen(visit, now) })
 }
 
-/** A missed question answered again in the fix-mistakes reviewer. */
+/** A missed question answered again: the Fix mistakes step of Today's session. */
 export function trackMistakeReviewed(params: AnalyticsEventMap['mistake_reviewed']) {
   track('mistake_reviewed', params)
 }

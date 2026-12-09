@@ -50,6 +50,11 @@ export function useFlashcardSync(): void {
   const userId = user?.id ?? null
   // Per-mount channel suffix so a second mount can't collide on the channel name.
   const channelId = useRef(`flashcards-${Math.random().toString(36).slice(2)}`)
+  // The account signed in now. A pull that resolves after a sign-out or a
+  // switch of account is dropped, or it would put that account's deck on a
+  // guest's device (or the next account's).
+  const userRef = useRef(userId)
+  userRef.current = userId
 
   const pull = useCallback(async (id: string) => {
     const mode = hydrateMode()
@@ -57,6 +62,7 @@ export function useFlashcardSync(): void {
     const remote = await fetchRemoteFlashcards(id)
     // Read failed (offline, or the migration isn't applied): keep local as-is.
     if (!remote) return
+    if (userRef.current !== id) return
 
     if (mode === 'replace') {
       // The server is the source of truth for this device — but not over a

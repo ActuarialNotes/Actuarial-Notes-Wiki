@@ -81,8 +81,8 @@ export type CheckMarkCornerSize = keyof typeof CORNER_SIZES
  * The corner overlay form — the mark a card, tile or button wears at its
  * top-right once the thing it stands for is finished. Absolutely positioned,
  * so the host needs `relative`; nudge it with `className` (e.g. `-top-1
- * -right-1.5`). The sizes are the same three `TodayQuizCornerBadge` uses, so
- * a count and a check occupy the same corner at the same weight.
+ * -right-1.5`). Three sizes, so a mark sits in the corner of a small
+ * pill as well as a card.
  *
  * The ring is drawn on the wrapper rather than the mark, so it separates the
  * disc from the surface behind without filling the tick back in.

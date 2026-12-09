@@ -177,6 +177,9 @@ export function ExamProgressProvider({ children }: { children: ReactNode }) {
 
   // Initial load
   useEffect(() => {
+    // A fetch still in flight for the account before is dropped: landing after
+    // a sign-out it would put that account's exams in the browser's list.
+    fetchSeq.current++
     if (!userId) {
       // Signed out: the browser's own list (empty once it was merged into an account).
       setExamRows(readBrowserExams())

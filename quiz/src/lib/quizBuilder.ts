@@ -445,8 +445,6 @@ export function questionsOnConcepts(
  * question pool that can cover them, so a re-launch after some wrong answers
  * only re-tests what's left. When everything is already done it falls back to
  * the full plan for extra practice. `null` when there is nothing to draw.
- * Mirrors `todayPlanCountForExam` (lib/todayPlanCount.ts), whose badge counts
- * the quiz this builds.
  */
 export function todaysPlanSelection(
   plan: StudyPlan | null,

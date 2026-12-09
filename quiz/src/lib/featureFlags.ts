@@ -142,25 +142,6 @@ export const DAILY_PLAN_EMAIL_ENABLED: boolean = true
 export const PODCAST_ENABLED: boolean = true
 
 /**
- * Fix-mistakes card — surfaces the questions a learner most recently got wrong
- * and, for each, ranks the concept(s) most likely to blame (weighted by the
- * learner's miss-rate on that concept plus its current mastery level — see
- * lib/recentMistakes.ts). When ON, a compact card appears on the Dashboard
- * (signed-in only) naming the concept behind the latest miss, with an orange
- * count of what's still outstanding and how many misses have since been
- * corrected; tapping it opens MistakesReviewModal — the missed questions
- * themselves, one at a time, answered in place (the quiz's own QuestionCard)
- * and paged with Previous/Next, in the concept popup's resizable bottom panel. Answers are banked on close through
- * recordReviewAnswers, so a question corrected there drops off the list. It
- * reads only data the Dashboard already loads
- * plus the learner's question-response history — no new heavy fetch. The pure engine and its tests
- * stay compiled either way; the `: boolean` annotation keeps both branches of
- * every gate type-checked (see the flags above). Gate it off to dark-launch or
- * roll back independently of the other surfaces.
- */
-export const MISTAKES_REVIEW_ENABLED: boolean = true
-
-/**
  * Guided onboarding tour — currently OFF.
  *
  * The 17-step walkthrough (components/OnboardingTour.tsx, driven by the

@@ -127,9 +127,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `components/CheckMark.tsx` is **the** checkmark — a filled disc with the tick masked out
   of it, so the tick shows whatever the mark is sitting on. Everything that means *done* or
   *picked* draws it (completed plan rows, a levelled-up concept's card, a selected quiz
-  topic), and `CompletionCornerBadge` is its corner form — the same corner, at the same
-  sizes, that `TodayQuizBadge` counts down in, so a finished plan ends in a mark rather than
-  an empty corner. Don't reach for lucide's `Check` / `CheckCircle2` for these: their tick is
+  topic), and `CompletionCornerBadge` is its corner form. Don't reach for lucide's `Check` / `CheckCircle2` for these: their tick is
   a drawn stroke, and the white-tick-on-green-disc it replaces is only invisible against one
   surface. See `docs/style-guide.md` §10.1.
   `components/ui/ink.ts` (with `ui/buttonVariants.ts`) is **Ink**, the one control style:
@@ -600,8 +598,7 @@ before touching that area**:
   work stays consistent, minimalistic, and hierarchy-aware.
 - `docs/store.md` — the **Store** (`/store`, a row of You; its header is the
   Resources page's — a search bar and one switch, the exam in focus or All exams; an exam with
-  regional syllabi like Exam 6 opens on the region of the page in focus — `lib/storeExams.ts`,
-  `lib/examVariants.ts`): real products
+  regional syllabi like Exam 6 opens on the region of the page in focus — `lib/storeExams.ts`): real products
   — exam **registration**, **study materials**, the **calculators** SOA and CAS allow, the
   syllabus **textbooks** — each opening a sheet of what its seller says about it, whose one
   button goes to the seller in a new tab. **Nothing is sold here** (the Gem Shop at
@@ -1775,8 +1772,8 @@ Other important `lib/` modules:
   `STREAK_CELEBRATION_EVENT`; `components/StreakCompleteOverlay.tsx` reads that on /review
   to show the new count and the week when today's streak grew, then resolves so
   `RewardsOverlay` follows (sequenced by `AfterQuizPopups` in `pages/Review.tsx`; style guide §13.6).
-  Also surfaced via `hooks/useStreak.ts` + `components/StreakBadge.tsx` on the
-  Dashboard. Gated by `STREAK_ENABLED`.
+  Also surfaced via `hooks/useStreak.ts` on You and in the Gem Shop. Gated by
+  `STREAK_ENABLED`.
 - `xp.ts` / `xpStore.ts` — daily goal + XP engine (roadmap P1.2). `xp.ts` is the
   pure, tested core: per-answer XP weighted toward hard + decaying (revived) concepts,
   a level curve, and the configurable daily-goal presets (`DAILY_GOALS`). `xpStore.ts`
@@ -1855,11 +1852,11 @@ Other important `lib/` modules:
   *worked*, as pure functions `lib/analytics.ts` sends. `concept_retention` — a concept
   answered for the first time after its decay window (`decayIfStale` steps it down), with
   `retained` its first answer, once per decay episode (keyed by `last_correct_at`, the keys
-  kept in localStorage), fired by `quizStore` before any mastery write for quizzes and the
-  fix-mistakes reviewer; `reminder_opened` / `reminder_session` — a landing whose
+  kept in localStorage), fired by `quizStore` before any mastery write; `reminder_opened` / `reminder_session` — a landing whose
   `utm_source` names a reminder (`REMINDER_SOURCES`; the daily email's CTA carries
   `daily-plan-email`, held to the edge function's source by the test) and the first quiz
-  finished within six hours of it; and `mistake_reviewed` from `MistakesReviewModal`.
+  finished within six hours of it; and `mistake_reviewed` for each answer in the Fix mistakes
+  step of Today's session (`mistakeReviews` in `quizStore`), which the Second Look sticker counts.
   Read `docs/analytics-and-monitoring.md`, "Reading the learning events", before using them.
 - `mathFocus.ts` — math focus mode: tapping a rendered equation magnifies it in a
   full-screen overlay with Previous/Next through the equations around it. This module
@@ -2097,8 +2094,8 @@ Other important `lib/` modules:
   which is why `findSyllabiForConcept` lives in `wikiParser.ts` (re-exported from
   `conceptMatch.ts`) and `examIds.ts` imports `./wikiParser`.
 
-`*.test.ts` files sit alongside the modules they test (vitest). There are **216 test files /
-~4200 tests**, concentrated on the trickiest logic (mastery, study plan, parsing, ontology
+`*.test.ts` files sit alongside the modules they test (vitest). There are **about 350 test files /
+~7000 tests**, concentrated on the trickiest logic (mastery, study plan, parsing, ontology
 matching, the gamification engines, the sound catalogue, the research/resource-timeline
 modules, and the AI connector's protocol and tools — `mcp*.test.ts` exercise the plain-JS
 endpoint under `quiz/api/` the way `passRate*.test.ts` do theirs).

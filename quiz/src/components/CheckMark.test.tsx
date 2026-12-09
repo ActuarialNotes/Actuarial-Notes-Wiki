@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { CheckMark, CompletionCornerBadge } from './CheckMark'
-import { TodayQuizCornerBadge, TodayQuizNavBadge } from './TodayQuizBadge'
 
 describe('CheckMark', () => {
   it('cuts the tick out of the disc rather than painting it on top', () => {
@@ -50,31 +49,5 @@ describe('CompletionCornerBadge', () => {
     const html = renderToStaticMarkup(<CompletionCornerBadge label="Done" />)
     expect(html).toContain('ring-2 ring-background')
     expect(html).not.toContain('bg-green')
-  })
-})
-
-describe('TodayQuizCornerBadge', () => {
-  it('counts down while there is work left', () => {
-    const html = renderToStaticMarkup(<TodayQuizCornerBadge count={3} />)
-    expect(html).toContain('3')
-    expect(html).toContain('bg-orange-500')
-  })
-
-  it('renders nothing at zero when the plan was never finished', () => {
-    expect(renderToStaticMarkup(<TodayQuizCornerBadge count={0} />)).toBe('')
-  })
-
-  it('becomes the checkmark once the plan is complete, whatever the count says', () => {
-    const html = renderToStaticMarkup(<TodayQuizCornerBadge count={12} complete />)
-    expect(html).not.toContain('bg-orange-500')
-    expect(html).toContain('<svg')
-    expect(html).toContain('study plan complete')
-  })
-
-  it('does the same inline', () => {
-    expect(renderToStaticMarkup(<TodayQuizNavBadge count={0} />)).toBe('')
-    const html = renderToStaticMarkup(<TodayQuizNavBadge count={0} complete />)
-    expect(html).toContain('<svg')
-    expect(html).toContain('study plan complete')
   })
 })

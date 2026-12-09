@@ -284,15 +284,24 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   const dragXRef = useRef(0)
 
   const current = cards[index]
+  // The card on screen. A back that loads after the reader has moved on is
+  // dropped, or it would show on the next card (`markdown` is not cleared again).
+  const shownRef = useRef<string | null>(null)
+  shownRef.current = current ? entryRefToRepoPath(current) : null
+
+  function loadBack(card: typeof current) {
+    const path = entryRefToRepoPath(card)
+    setLoadStatus('loading')
+    fetchWikiFile(path)
+      .then(raw => { if (shownRef.current === path) { setMarkdown(raw); setLoadStatus('idle') } })
+      .catch(() => { if (shownRef.current === path) setLoadStatus('error') })
+  }
 
   useEffect(() => {
     setFlipped(defaultFlipped)
     setMarkdown(null)
     if (defaultFlipped) {
-      setLoadStatus('loading')
-      fetchWikiFile(entryRefToRepoPath(cards[index]))
-        .then(raw => { setMarkdown(raw); setLoadStatus('idle') })
-        .catch(() => setLoadStatus('error'))
+      loadBack(cards[index])
     } else {
       setLoadStatus('idle')
     }
@@ -319,12 +328,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
     if (!flipped) {
       setFlipped(true)
       trackFlashcardReviewed({ concept: current.name, kind: current.kind })
-      if (markdown === null && loadStatus === 'idle') {
-        setLoadStatus('loading')
-        fetchWikiFile(entryRefToRepoPath(current))
-          .then(raw => { setMarkdown(raw); setLoadStatus('idle') })
-          .catch(() => setLoadStatus('error'))
-      }
+      if (markdown === null && loadStatus === 'idle') loadBack(current)
     } else {
       setFlipped(false)
     }
@@ -710,7 +714,12 @@ function FlashcardsDeck() {
   }, [popupOpen])
 
   // Cancel any in-flight "Clear completed" animation timer on unmount.
-  useEffect(() => () => { clearTimersRef.current.forEach(clearTimeout) }, [])
+  // The ?highlight= flash's timer too: it rewrites the address, so left running
+  // past a move to another page it would bring the reader back here.
+  useEffect(() => () => {
+    clearTimersRef.current.forEach(clearTimeout)
+    if (flashTimerRef.current) clearTimeout(flashTimerRef.current)
+  }, [])
 
   // Follow the concept reader: when it moves to a concept in the deck, the
   // card behind it moves too.

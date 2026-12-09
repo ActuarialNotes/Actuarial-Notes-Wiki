@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { supabase } from '@/lib/supabase'
 import type { QuizSession } from '@/lib/supabase'
 import { useAuth } from './useAuth'
@@ -9,7 +9,17 @@ export function useProgress() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  // Mount, a save on this device, Realtime and tab focus can all start a fetch,
+  // so they overlap. Only the latest one, for the account still signed in, is
+  // kept: an older response would drop the quiz just saved, and one landing
+  // after sign-out would bring the last account's sessions back.
+  const ticketRef = useRef(0)
+  const userIdRef = useRef<string | undefined>(undefined)
+  userIdRef.current = user?.id
+
   const fetchSessions = useCallback((uid: string) => {
+    const ticket = ++ticketRef.current
+    const current = () => ticket === ticketRef.current && userIdRef.current === uid
     setLoading(true)
     setError(null)
     supabase
@@ -19,20 +29,23 @@ export function useProgress() {
       .order('completed_at', { ascending: false })
       .limit(1000)
       .then(({ data, error: err }: { data: QuizSession[] | null; error: { message: string } | null }) => {
+        if (!current()) return
         if (err) {
           setError(err.message)
         } else {
           setSessions(data ?? [])
         }
       })
-      .finally(() => setLoading(false))
+      .finally(() => { if (current()) setLoading(false) })
   }, [])
 
   // Keyed on the id, not the user object — stable across token refreshes.
   const userId = user?.id
   useEffect(() => {
     if (!userId) {
+      ticketRef.current++
       setSessions([])
+      setLoading(false)
       return
     }
     fetchSessions(userId)

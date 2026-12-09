@@ -16,7 +16,8 @@ vi.mock('@/lib/streakStore', () => ({ recordStreakActivity: vi.fn() }))
 vi.mock('@/lib/xpStore', () => ({ recordXp: vi.fn() }))
 vi.mock('@/lib/stickerStore', () => ({ noteStickers: vi.fn(), noteStickerEvent: vi.fn() }))
 vi.mock('@/lib/leagueStore', () => ({ recordLeagueXp: vi.fn() }))
-vi.mock('@/lib/analytics', () => ({ trackConceptCollected: vi.fn(), trackConceptRetention: vi.fn() }))
+const { trackMistakeReviewed } = vi.hoisted(() => ({ trackMistakeReviewed: vi.fn() }))
+vi.mock('@/lib/analytics', () => ({ trackConceptCollected: vi.fn(), trackConceptRetention: vi.fn(), trackMistakeReviewed }))
 
 const collected = new Set<string>()
 const collect = vi.fn((name: string, _opts?: { silent?: boolean }) => void collected.add(name.toLowerCase()))
@@ -33,10 +34,11 @@ vi.mock('@/hooks/useFlashcards', () => ({
   useFlashcards: { getState: () => ({ cards: [], addCard }) },
 }))
 
-import { useQuizStore, readLastSession } from './quizStore'
+import { useQuizStore, readLastSession, mistakeReviews } from './quizStore'
 import { GUEST_MASTERY_ID, readLocalMastery } from '@/lib/localMasteryStore'
 import type { Question } from '@/lib/parser'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
+import type { StepKind } from '@/lib/sessionProgress'
 
 let store: Map<string, string>
 
@@ -57,8 +59,9 @@ function question(id: string, concept: string): Question {
   }
 }
 
-async function finish(answers: Array<[Question, string]>, prior: ConceptMasteryRecord[] = []) {
+async function finish(answers: Array<[Question, string]>, prior: ConceptMasteryRecord[] = [], steps: StepKind[] | null = null) {
   useQuizStore.setState({
+    steps,
     questions: answers.map(([q]) => q),
     responses: Object.fromEntries(answers.map(([q, chosen]) => [q.id, { chosen, timeSpent: 1 }])),
     mode: 'quiz',
@@ -81,6 +84,7 @@ beforeEach(() => {
   collected.clear()
   collect.mockClear()
   addCard.mockClear()
+  trackMistakeReviewed.mockClear()
 })
 
 afterEach(() => {
@@ -126,6 +130,28 @@ describe('completeQuiz collects a card on reaching Level 1 (guest)', () => {
     expect(collect).toHaveBeenCalledWith('Accumulation Function', { silent: true })
     expect(addCard).not.toHaveBeenCalled()
     expect(readLastSession()?.masteryTransitions?.[0]?.collected).toBeUndefined()
+  })
+})
+
+describe('a missed question tried again', () => {
+  const qs = [question('q1', 'Annuity'), question('q2', 'Perpetuity'), question('q3', 'Loan'), question('q4', 'Bond')]
+  const responses = { q1: { chosen: 'A' }, q2: { chosen: 'B' }, q4: { chosen: 'A' } }
+
+  it("is the Fix step's answered questions, right or wrong", () => {
+    expect(mistakeReviews(qs, responses, {}, ['fix', 'fix', 'fix', 'review'])).toEqual([
+      { question_id: 'q1', exam: 'Financial Mathematics', is_correct: true },
+      { question_id: 'q2', exam: 'Financial Mathematics', is_correct: false },
+    ])
+  })
+
+  it('is nothing for a quiz that is not a session', () => {
+    expect(mistakeReviews(qs, responses, {}, null)).toEqual([])
+  })
+
+  it('is reported when the session is finished, so the Second Look sticker can count it', async () => {
+    await finish([[qs[0]!, 'A'], [qs[3]!, 'A']], [], ['fix', 'review'])
+    expect(trackMistakeReviewed).toHaveBeenCalledTimes(1)
+    expect(trackMistakeReviewed).toHaveBeenCalledWith({ question_id: 'q1', exam: 'Financial Mathematics', is_correct: true })
   })
 })
 

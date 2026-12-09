@@ -137,7 +137,7 @@ browsers will still lose the tag.
 
 ## The page
 
-Top to bottom: five headline figures; the day's notes (*what changed and what to do*, the only hand-written part); **1. Usage** (daily people, then four weekly activity panels); **2. Engagement** (the funnel, the three rates that matter, the source table); **3. Account journeys**; and **More detail**, folded: what people study, returns by first-visit day, audience and devices, errors and data quality, method.
+Top to bottom: five headline figures for **the last seven full days against the seven before** (today is left out of both so a morning and an evening run compare the same days; an arrow shows the change); the day's notes (*what changed and what to do*, the only hand-written part); the **Watchlist** — every account active in the last seven days, every paying or Pro account and every account with an exam in the next 60 days, with its week, its all-time record, its next exam and countdown, worked out by the report so the notes don't have to (and, under it, a warning whenever finished quizzes hold more questions than saved answers in the last 14 days); **1. Usage** (daily people, then four weekly activity panels); **2. Engagement** (the funnel, the three rates that matter, the source table); **3. Account journeys**; and **More detail**, folded: what people study, returns by first-visit day, audience and devices, errors and data quality, method.
 
 ## What the numbers mean
 
@@ -147,6 +147,9 @@ Top to bottom: five headline figures; the day's notes (*what changed and what to
 | Visitors | `totalUsers` in the human segment: an upper bound (the distributed bot). |
 | Opened a quiz | `first_quiz` IDs. `quiz_started` fires when the quiz page loads its questions, before the pre-quiz concept list. |
 | Answered a question | `question_answered` IDs: an answer was confirmed. |
+| Header figures | Last seven full days vs the seven before. People: GA4 `user_engagement`, `question_answered`, `day2_return` IDs per window. Accounts: reader accounts that finished a quiz or saved an answer, and accounts created. |
+| Watchlist answers | Questions in **finished quizzes** (`quiz_sessions.total_questions`, right = `correct_count`), not `question_responses`: those stopped saving from Nov 30 to Dec 7 2026 while quizzes kept saving. A practice exam is a quiz in `mock-exam` mode. |
+| Answers not saved | Per day over the last 14: questions in finished quizzes minus answers saved, where positive. Anything but 0 means the answer write is failing. |
 | Quiz openers who never answer | 1 − answered ÷ opened. The biggest leak since the first audit. |
 | Came back on a later day | `day2_return` IDs: fired once, the first time a browser opens the app on a later calendar day. |
 | Daily returns (D1, D2, …) | Active users by `firstSessionDate` × `date`: people first seen on day X and active again n days later. Someone back on several days counts in several columns. The day's "New" equals `first_visit`, which is the check that this is right. |

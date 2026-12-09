@@ -211,6 +211,10 @@ def compute(data: dict) -> dict:
     F["chatgpt_days"] = sorted({day(r[0]).isoformat() for r in g["chatgpt"]})
 
     F.update(accounts(db, data["start"], data["end"], S))
+    F["rolling"] = rolling(g, db, data["end"])
+    for key, (now, _before) in F["rolling"]["figures"].items():
+        S[f"last7_{key}"] = now
+    F["watchlist"] = watchlist(F["account_rows"], F["paying"], db, data["end"])
     F["scalars"] = S
     return F
 
@@ -298,6 +302,8 @@ def accounts(db: dict, start: str, end: str, S: dict) -> dict:
         "paying_subscribers": len(paying),
         "paying_without_answers": sum(1 for s in paying if not next((r["answers"] for r in rows if r["uid"] == s["uid"]), 0)),
         "db_answers": sum(r["answers"] for r in rows),
+        "accounts_practised_2plus_days": sum(1 for r in rows if sum(1 for k in r["days"].values() if "ans" in k) >= 2),
+        "practice_exams": sum((k["quiz"]["xs"] or "").count("mock-exam|") for r in rows for k in r["days"].values() if "quiz" in k),
         "pro_keys_total": int(db["pro_keys"]["total"]),
         "pro_keys_readers": int(db["pro_keys"]["by_readers"]),
         "content_reports": int(db["content_reports"]),
@@ -307,5 +313,143 @@ def accounts(db: dict, start: str, end: str, S: dict) -> dict:
         "all_accounts": int(db["all_accounts"]),
     }
     S.update(A)
+    lo14 = (day(end) - dt.timedelta(days=13)).isoformat()
+    per_day = collections.defaultdict(lambda: [0, 0])
+    for r in db["activity"]:
+        if r["uid"] in meta and lo14 <= r["d"] <= end:
+            if r["k"] == "quiz":
+                per_day[r["d"]][0] += int(r["s"] or 0)
+            elif r["k"] == "ans":
+                per_day[r["d"]][1] += int(r["n"])
+    gaps = {d: q - a for d, (q, a) in per_day.items() if q > a}
+    S["answers_unsaved_last14"] = sum(gaps.values())
+    A_gap_days = sorted(gaps)
     S["guest_answer_share_min_pct"] = max(0, 100 - pct(A["db_answers"], S["answer_events"])) if S.get("answer_events") else 0
-    return {"account_rows": rows, "paying": paying}
+    return {"account_rows": rows, "paying": paying, "unsaved_days": A_gap_days}
+
+
+# ── week on week and the watchlist ─────────────────────────────────────────────
+
+ROLLING_LABELS = [  # (key, what the header says under the number)
+    ("engaged", "people engaged"),
+    ("answered", "people answered a question"),
+    ("returned", "came back on a later day"),
+    ("accounts_practised", "accounts practised"),
+    ("new_accounts", "new accounts"),
+]
+
+
+def rolling(g: dict, db: dict, end: str) -> dict:
+    """The last seven full days against the seven before, as {key: (now, before)}.
+
+    GA4 counts people (browser IDs) per window; the database counts accounts. Today
+    is left out of both, so a morning run and an evening run compare the same days.
+    """
+    e = day(end)
+    this = (e - dt.timedelta(days=7), e - dt.timedelta(days=1))
+    prev = (e - dt.timedelta(days=14), e - dt.timedelta(days=8))
+    ga = {k: {r[0]: i(r[1]) for r in rows} for k, rows in g.get("rolling", {}).items()}
+
+    def db_counts(lo: dt.date, hi: dt.date) -> tuple[int, int]:
+        lo_s, hi_s = lo.isoformat(), hi.isoformat()
+        team_free = {a["uid"] for a in db["accounts"]}
+        practised = {r["uid"] for r in db["activity"]
+                     if r["k"] in ("ans", "quiz") and lo_s <= r["d"] <= hi_s and r["uid"] in team_free}
+        new = sum(1 for a in db["accounts"] if lo_s <= a["created"] <= hi_s)
+        return len(practised), new
+
+    (p_now, n_now), (p_prev, n_prev) = db_counts(*this), db_counts(*prev)
+    t, b = ga.get("this", {}), ga.get("prev", {})
+    figures = {
+        "engaged": (t.get("user_engagement", 0), b.get("user_engagement", 0)),
+        "answered": (t.get("question_answered", 0), b.get("question_answered", 0)),
+        "returned": (t.get("day2_return", 0), b.get("day2_return", 0)),
+        "accounts_practised": (p_now, p_prev),
+        "new_accounts": (n_now, n_prev),
+    }
+    return {"figures": figures, "this": [d.isoformat() for d in this], "prev": [d.isoformat() for d in prev]}
+
+
+def _days(r: dict, lo: str, hi: str) -> dict:
+    return {d: k for d, k in r["days"].items() if lo <= d <= hi}
+
+
+def _exam_dates(r: dict) -> list[tuple[str, str]]:
+    """The exams with dates on the account's latest saved exam list, as (exam, date)."""
+    saved = [k["exam"]["xs"] for _d, k in sorted(r["days"].items()) if "exam" in k and k["exam"]["xs"]]
+    if not saved:
+        return []
+    out = []
+    for x in saved[-1].split("; "):
+        if ":" in x:
+            name, date = x.split(":", 1)
+            name = name.removeprefix("CAS-")
+            out.append(("DISC-" + name if name in ("IA", "RM", "DA") else name, date))
+    return out
+
+
+def watchlist(rows: list[dict], paying: list[dict], db: dict, end: str, horizon: int = 60) -> list[dict]:
+    """The accounts worth a look today: active in the last seven days (today
+    included), paying or on a Pro key, or with an exam in the next `horizon` days.
+
+    Each row carries what the daily notes used to work out by hand: answers and
+    accuracy this week, the last day it answered, the nearest exam and its
+    countdown, and how many days it has ever practised on.
+    """
+    e = day(end)
+    lo = (e - dt.timedelta(days=6)).isoformat()
+    paying_ids = {s["uid"]: s for s in paying}
+    pro_ids = {s["uid"] for s in db["subscriptions"] if s["tier"] == "premium" and s["status"] == "active"}
+    out = []
+    for r in rows:
+        week = _days(r, lo, end)
+        visits = [d for d, k in week.items() if any(x != "sub" for x in k)]
+        # Questions in finished quizzes (quiz_sessions), not question_responses: the
+        # latter stopped saving from Nov 30 to Dec 7 2026 while quizzes kept saving.
+        answered = sum(int(k["quiz"]["s"] or 0) for k in week.values() if "quiz" in k)
+        right = sum(int(k["qc"]["s"] or 0) for k in week.values() if "qc" in k)
+        practised_days = sorted(d for d, k in r["days"].items() if "quiz" in k or "ans" in k)
+        exams = [(x, d) for x, d in _exam_dates(r) if d >= end]
+        exams.sort(key=lambda t: t[1])
+        nearest = exams[0] if exams else None
+        countdown = (day(nearest[1]) - e).days if nearest else None
+        exam_soon = countdown is not None and countdown <= horizon
+        is_paying, is_pro = r["uid"] in paying_ids, r["uid"] in pro_ids
+        if not (visits or is_paying or is_pro or exam_soon):
+            continue
+        practice_exams = sum(x.count("mock-exam|") for k in r["days"].values() if "quiz" in k
+                             for x in [k["quiz"]["xs"] or ""])
+        tags = []
+        if is_paying:
+            tags.append("Paying")
+        elif is_pro:
+            tags.append("Pro key" if r["key"] else "Pro")
+        if r["created"] >= lo:
+            tags.append("New")
+        out.append({
+            "uid": r["uid"], "masked": r["masked"], "tags": tags, "created": r["created"],
+            "week_days": len(visits), "week_answers": answered, "week_right": right,
+            "answers": sum(int(k["quiz"]["s"] or 0) for k in r["days"].values() if "quiz" in k),
+            "correct": sum(int(k["qc"]["s"] or 0) for k in r["days"].values() if "qc" in k),
+            "last_answered": practised_days[-1] if practised_days else None,
+            "last_seen": max([d for d, k in r["days"].items() if any(x != "sub" for x in k)] or [r["created"]]),
+            "practised_days": len(practised_days), "practice_exams": practice_exams,
+            "exam": nearest[0] if nearest else None, "exam_date": nearest[1] if nearest else None,
+            "countdown": countdown,
+            "renews": paying_ids[r["uid"]].get("period_end") if is_paying else None,
+        })
+    seen = {w["uid"] for w in out}
+    meta = {a["uid"]: a for a in db["accounts"]}
+    for uid, sub in paying_ids.items():  # a paying subscriber with nothing in the window still belongs here
+        if uid in seen:
+            continue
+        last = max([x["d"] for x in db["activity"] if x["uid"] == uid and x["k"] != "sub"] or [""]) or None
+        out.append({
+            "uid": uid, "masked": meta.get(uid, {}).get("masked", uid), "tags": ["Paying"],
+            "created": meta.get(uid, {}).get("created", ""), "week_days": 0, "week_answers": 0, "week_right": 0,
+            "answers": 0, "correct": 0, "last_answered": None, "last_seen": last, "practised_days": 0,
+            "practice_exams": 0, "exam": None, "exam_date": None, "countdown": None, "renews": sub.get("period_end"),
+        })
+    # This week's practice first, then the rest of the week's visitors, then the quiet ones.
+    out.sort(key=lambda w: (-w["week_answers"], -w["week_days"], w["countdown"] if w["countdown"] is not None else 999))
+    return out

@@ -60,6 +60,8 @@ def synthetic() -> dict:
         "crawler_linux": [["20"]],
         "e2e_host": "127.0.0.1",
         "bot_resolutions": [],
+        "rolling": {"this": [["user_engagement", "12"], ["question_answered", "3"]],
+                    "prev": [["user_engagement", "9"], ["question_answered", "3"]]},
     }
     act = lambda uid, d, k, n=1, s=1, xs=None: {"uid": uid, "d": d, "k": k, "n": n, "s": s, "xs": xs}  # noqa: E731
     db = {
@@ -68,6 +70,8 @@ def synthetic() -> dict:
                      {"uid": "cccc3333", "masked": "ef***@example.com", "created": "2026-06-01", "confirmed": True}],
         "activity": [act("aaaa1111", "2026-11-01", "signup"), act("aaaa1111", "2026-11-02", "ans", 10, 7),
                      act("aaaa1111", "2026-11-02", "quiz", 1, 10, "mock-exam|Time Series|7/10"),
+                     act("aaaa1111", "2026-11-02", "qc", 1, 7),
+                     act("aaaa1111", "2026-11-02", "exam", xs="MAS-I:2026-11-20; CAS-IA:2026-12-15"),
                      act("bbbb2222", "2026-11-01", "signup"), act("bbbb2222", "2026-11-02", "sub", xs="premium/active"),
                      act("cccc3333", "2026-06-01", "signup")],
         "subscriptions": [{"uid": "bbbb2222", "tier": "premium", "status": "active", "period_end": "2026-11-15", "stripe": True}],
@@ -146,6 +150,24 @@ class Compute(unittest.TestCase):
         self.assertEqual(S["paying_without_answers"], 1)
         self.assertEqual(S["db_answers"], 10)
         self.assertEqual(S["guest_answer_share_min_pct"], 75)    # 40 GA answers, 10 in the database
+
+    def test_rolling(self):
+        f = self.F["rolling"]["figures"]
+        self.assertEqual(f["engaged"], (12, 9))
+        self.assertEqual(f["answered"], (3, 3))
+        self.assertEqual(self.F["rolling"]["this"], ["2026-10-26", "2026-11-01"])  # today left out
+        self.assertEqual(f["new_accounts"], (2, 0))
+
+    def test_watchlist(self):
+        w = {r["uid"]: r for r in self.F["watchlist"]}
+        a = w["aaaa1111"]
+        self.assertEqual((a["week_answers"], a["week_right"], a["practice_exams"]), (10, 7, 1))
+        self.assertEqual((a["exam"], a["countdown"]), ("MAS-I", 18))  # nearest dated exam, CAS- dropped
+        self.assertIn("Paying", w["bbbb2222"]["tags"])
+        self.assertNotIn("cccc3333", w)                           # idle, not paying, no exam
+
+    def test_unsaved_answers(self):
+        self.assertEqual(self.S["answers_unsaved_last14"], 0)     # 10 in the quiz, 10 saved
 
     def test_render_embeds_scalars_and_masks(self):
         page = render.render(self.F, "<p>note</p>", "2026-11-02 12:00 EST")

@@ -19,6 +19,8 @@ FUNNEL_EVENTS = ["first_visit", "user_engagement", "first_quiz", "question_answe
 # What people do, week by week: pages (page_view, plus content_view for a concept
 # popup or the PDF reader, which have no URL of their own), answers and finished quizzes.
 ACTIVITY_EVENTS = ["page_view", "content_view", "question_answered", "quiz_completed"]
+# The week-on-week header: people who engaged, answered, opened a quiz, were new, came back.
+ROLLING_EVENTS = ["user_engagement", "question_answered", "first_quiz", "first_visit", "day2_return"]
 
 
 class Puller:
@@ -78,6 +80,16 @@ def pull_ga(p: Puller) -> dict:
     g["weekly_events"] = p.ga(["isoYearIsoWeek", "eventName"], ["eventCount"],
                               extra=[f_in("eventName", ACTIVITY_EVENTS)],
                               order=[{"dimension": {"dimensionName": "isoYearIsoWeek"}}])
+    # The last seven full days and the seven before: the header's week-on-week figures.
+    # Today is left out because GA4 hasn't processed it (Trap 1).
+    e = dt.date.fromisoformat(p.end)
+    roll_ev = [f_in("eventName", ROLLING_EVENTS)]
+    g["rolling"] = {
+        "this": p.ga(["eventName"], ["totalUsers"], extra=roll_ev,
+                     start=(e - dt.timedelta(days=7)).isoformat(), end=(e - dt.timedelta(days=1)).isoformat()),
+        "prev": p.ga(["eventName"], ["totalUsers"], extra=roll_ev,
+                     start=(e - dt.timedelta(days=14)).isoformat(), end=(e - dt.timedelta(days=8)).isoformat()),
+    }
     fun = [f_in("eventName", FUNNEL_EVENTS)]
     g["ev_channel"] = p.ga(["sessionDefaultChannelGroup", "eventName"], ["totalUsers"], extra=fun)
     g["ev_device"] = p.ga(["deviceCategory", "eventName"], ["totalUsers"], extra=fun)
@@ -119,6 +131,7 @@ with u as (select id from auth.users where email not in ({team})),
 ev as (
  select user_id, (answered_at at time zone '{tz}')::date d, 'ans' k, is_correct::int v, question_id x from question_responses
  union all select user_id,(completed_at at time zone '{tz}')::date,'quiz',total_questions, mode||'|'||coalesce(topic,'')||'|'||correct_count||'/'||total_questions from quiz_sessions
+ union all select user_id,(completed_at at time zone '{tz}')::date,'qc',correct_count,null from quiz_sessions
  union all select user_id,(collected_at at time zone '{tz}')::date,'card',1,null from user_collected_cards
  union all select user_id,(added_at at time zone '{tz}')::date,'deck',1,null from user_flashcards
  union all select user_id,(at at time zone '{tz}')::date,'lvl',1,to_state from concept_level_events

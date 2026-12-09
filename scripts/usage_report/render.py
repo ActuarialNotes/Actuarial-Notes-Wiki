@@ -339,9 +339,72 @@ def journey_details(rows: list[dict]) -> str:
     return "".join(items)
 
 
+
+# ── week on week and the watchlist ─────────────────────────────────────────────
+
+def rolling_kpis(F: dict) -> str:
+    """Five figures for the last seven full days, each against the seven before."""
+    from figures import ROLLING_LABELS
+    R = F.get("rolling", {})
+    figs = R.get("figures", {})
+    cells = []
+    for key, label in ROLLING_LABELS:
+        now, before = figs.get(key, (0, 0))
+        if now > before:
+            delta = f'<em class="up">▲ {now - before}</em>'
+        elif now < before:
+            delta = f'<em class="down">▼ {before - now}</em>'
+        else:
+            delta = '<em class="flat">same</em>'
+        cells.append(f'<div class="kpi"><b>{n(now)}</b><span>{label}</span>'
+                     f'<span class="delta">{delta} <i>from {n(before)}</i></span></div>')
+    span = ""
+    if R.get("this"):
+        a, b = R["this"]
+        span = f"{fmt_day(a, False)} – {fmt_day(b, False)}, against the seven days before. Today is left out until GA4 has processed it."
+    return f'<div class="kpis">{"".join(cells)}</div><p class="small muted">{span}</p>'
+
+
+def watchlist_table(F: dict) -> str:
+    rows = F.get("watchlist", [])
+    if not rows:
+        return "<p>No account to watch today.</p>"
+    end = F["end"]
+    body = []
+    for w in rows:
+        tags = "".join(f'<span class="tag t-{t.split()[0].lower()}">{esc(t)}</span>' for t in w["tags"])
+        week = (f'{w["week_answers"]} answered, {round(100*w["week_right"]/w["week_answers"])}% right'
+                if w["week_answers"] else ("opened the app" if w["week_days"] else '<span class="muted">not seen</span>'))
+        if w["week_days"]:
+            week += f' · {plural(w["week_days"], "day")}'
+        total = (f'{n(w["answers"])} answered, {round(100*w["correct"]/w["answers"])}% right · {plural(w["practised_days"], "day")} practised'
+                 if w["answers"] else '<span class="muted">never practised</span>')
+        if w["practice_exams"]:
+            total += f' · {plural(w["practice_exams"], "practice exam")}'
+        exam = (f'{esc(w["exam"])}, {fmt_day(w["exam_date"], False)} <b>({"today" if w["countdown"] == 0 else plural(w["countdown"], "day")})</b>'
+                if w["exam"] else '<span class="muted">none dated</span>')
+        flags = []
+        if w["renews"]:
+            flags.append(f'renews {fmt_day(w["renews"], False)}')
+        if w["last_answered"] and w["last_answered"] < end and not w["week_answers"]:
+            flags.append(f'last practised {fmt_day(w["last_answered"], False)}')
+        if not w["last_answered"] and w["last_seen"]:
+            flags.append(f'last seen {fmt_day(w["last_seen"], False)}')
+        body.append(f'<tr><td><b>{esc(w["masked"])}</b> {tags}<br><code>{w["uid"]}</code></td><td>{week}</td><td>{total}</td>'
+                    f'<td>{exam}</td><td class="muted">{"; ".join(flags)}</td></tr>')
+    head = "<tr><th>Account</th><th>Last 7 days</th><th>All time</th><th>Next exam</th><th></th></tr>"
+    return f'<div class="tbl watch"><table><thead>{head}</thead><tbody>{"".join(body)}</tbody></table></div>'
+
+
 # ── the page ───────────────────────────────────────────────────────────────────
 
 EXTRA_CSS = """
+.kpi .delta{font-size:12px;color:var(--muted)} .kpi .delta em{font-style:normal;font-weight:600}
+.kpi .delta .up{color:var(--good)} .kpi .delta .down{color:var(--bad)} .kpi .delta i{font-style:normal}
+.watch table{font-size:13.5px} .watch td{line-height:1.45} .watch td:first-child{white-space:nowrap}
+.watch table{min-width:680px}
+.t-paying{background:var(--fg);color:var(--surface);font-weight:700} .t-pro{background:var(--fg);color:var(--surface)}
+.t-new{background:var(--good-soft);color:var(--good-ink)}
 .lanes-scroll{overflow-x:auto;border-radius:var(--radius);background:var(--surface)}
 .lanes{min-width:600px;display:flex;flex-direction:column;gap:2px;padding:10px 14px}
 .lane-row{border-top:1px solid var(--fill);padding-top:6px} .lane-row:first-of-type{border-top:0}
@@ -417,6 +480,10 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
     notes = notes_html.strip() or '<p class="muted">No notes for this run. Write the day\'s reading of the numbers and the actions in a notes file and pass it with <code>--notes</code>.</p>'
     scalars_json = json.dumps({"end": F["end"], "generated": generated, "scalars": S}, sort_keys=True)
     week_kpi = (f"{'this week so far' if partial else 'this week'}, against {last_w} last week") if weeks else ""
+    unsaved = S.get("answers_unsaved_last14", 0)
+    unsaved_note = (f'<p class="callout small"><b>{unsaved} answers in finished quizzes weren\'t saved as answers</b> in the last 14 days '
+                    f'({", ".join(fmt_day(d, False) for d in F.get("unsaved_days", []))}). Mastery, accuracy and anything read from saved answers is short by that much.</p>'
+                    if unsaved else "")
     today_note = " Today is partial, and GA4 is still processing it." if partial else ""
 
     return f"""<title>Actuarial Notes Usage</title>
@@ -431,18 +498,19 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
 </header>
 
 <section>
-  <div class="kpis">
-    <div class="kpi"><b>{n(S['engaged'])}</b><span>people engaged with the app</span></div>
-    <div class="kpi"><b>{this_w}</b><span>engaged {week_kpi}</span></div>
-    <div class="kpi"><b>{S['question_answered']}</b><span>people answered a question</span></div>
-    <div class="kpi"><b>{S['day2_return']}</b><span>came back on a later day</span></div>
-    <div class="kpi"><b>{S['accounts_created']}</b><span>accounts created, {S['accounts_practised']} practised</span></div>
-  </div>
+  {rolling_kpis(F)}
 </section>
 
 <section class="notes">
   <h2>This run: what changed and what to do</h2>
   {notes}
+</section>
+
+<section id="watch">
+  <h2>Watchlist</h2>
+  <p class="small muted">Accounts active in the last seven days, every paying or Pro account, and every account with an exam in the next 60 days. Answers here are questions in finished quizzes.</p>
+  {watchlist_table(F)}
+  {unsaved_note}
 </section>
 
 <section>

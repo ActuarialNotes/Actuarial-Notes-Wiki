@@ -1,12 +1,8 @@
 import { useEffect, useState } from 'react'
-import { fetchAllQuestions } from '@/lib/github'
-import { parseAllQuestions, type Question } from '@/lib/parser'
+import { type Question } from '@/lib/parser'
 import { pickSimilarQuestion } from '@/lib/similarQuestion'
 import { useShowFlaggedQuestions } from '@/hooks/useShowFlaggedQuestions'
-
-// The bank, parsed once per copy of it: a quiz has already loaded it, so this
-// is the same array the quiz drew from.
-const parsed = new WeakMap<string[], Question[]>()
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
 
 /**
  * The question **Try a similar one** would queue after a miss on `missed`
@@ -22,14 +18,9 @@ export function useSimilarQuestion(missed: Question | null, inQuiz: readonly str
     setSimilar(null)
     if (!missed) return
     let cancelled = false
-    fetchAllQuestions()
-      .then(raw => {
+    loadParsedQuestions()
+      .then(pool => {
         if (cancelled) return
-        let pool = parsed.get(raw)
-        if (!pool) {
-          pool = parseAllQuestions(raw)
-          parsed.set(raw, pool)
-        }
         setSimilar(pickSimilarQuestion(missed, pool, { excludeIds: inQuizKey.split(','), includeFlagged: showFlagged }))
       })
       .catch(() => { /* no bank, nothing to offer */ })

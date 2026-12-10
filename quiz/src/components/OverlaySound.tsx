@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { followUpsHeld, playSound } from '@/lib/soundEngine'
+import { followUpsHeld, playSound, soundAudible } from '@/lib/soundEngine'
 import {
   OVERLAY_SELECTOR,
   PAGE_MOVE_QUIET_MS,
@@ -73,7 +73,7 @@ export default function OverlaySound() {
         path = location.pathname
         movedAt = Date.now()
       }
-      if (!gestured || Date.now() - movedAt < PAGE_MOVE_QUIET_MS) return
+      if (!gestured || !soundAudible() || Date.now() - movedAt < PAGE_MOVE_QUIET_MS) return
 
       const arrived: OverlayKind[] = []
       const left: LeftOverlay[] = []

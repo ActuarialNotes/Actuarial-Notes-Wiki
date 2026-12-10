@@ -6,7 +6,8 @@ vi.mock('@/lib/supabase', () => ({ supabase: {} }))
 
 import { EntryDetail } from './FactCheckPanel'
 import { FactCheckSection } from './FactCheckSection'
-import { parseVerificationLog, summarizeLog } from '@/lib/verification'
+import { summarizeLog } from '@/lib/verification'
+import { parseVerificationLog } from '@/lib/verificationParse'
 
 // The Wackerly finding from `.verify/Exam P-1 (SOA).md`, trimmed, and the
 // resolution that closed it.

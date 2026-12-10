@@ -545,7 +545,7 @@ before touching that area**:
   concept page's button, not drawn for a concept with no questions). An **attempt opens on its
   overview** (`components/project/AttemptOverviewView.tsx` over `lib/attemptOverview.ts`): title
   and company, Rehearsal or Practice as a tag, the four-step bar (`StepBar` in
-  `components/apply/ApplyParts.tsx`), the submission checklist with its figures, each row a
+  `components/apply/StepBar.tsx`), the submission checklist with its figures, each row a
   button to the view where it is done, **Continue in <step>** and a row to read the brief. The
   overview is a view of the attempt's page (`?view=overview`), so going into a view replaces the
   history entry; `briefReadAt` and `cleanRun` on the attempt's record feed it. **Anyone can read
@@ -570,7 +570,8 @@ before touching that area**:
   and the foot of the rail on a wide screen. Below `lg` the three screens have no place bar and no top row but
   their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again), and reworked by roadmap X12 (2026-11-29):
   **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus and two cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
-  (the bank's count and the last quiz on it) and **Flashcards** (the exam in focus's cards as level
+  (the bank's count — counted at build time, `virtual:question-counts`, so `/` never fetches the
+  bank — and the last quiz on it) and **Flashcards** (the exam in focus's cards as level
   squares and *Continue at*). The Quiz card opens the **Quiz screen** (`pages/Landing.tsx`,
   `/practice/quiz`, `QUIZ_SCREEN` in `lib/practiceHome.ts`): the setup popup, Practice Exam and
   Past papers. An old address of the home that asked the builder for something (`/?topic=…`,
@@ -963,10 +964,18 @@ before touching that area**:
   which lays the selected sitting's dates out as a timeline — see "The sitting's details".
 
 Other important `lib/` modules:
-- `parser.ts` — parses question markdown (frontmatter + body) into `Question` objects
+- `parser.ts` / `questionParser.ts` — questions as data: `parser.ts` is the `Question` type and
+  what is done with one (marking, `questionCredit`, `filterQuestions`), `questionParser.ts` reads
+  question markdown (frontmatter + body) into `Question` objects (`parseQuestion`,
+  `parseAllQuestions`). They are split because the second carries the YAML reader (front-matter →
+  js-yaml), which the first paint has no use for. **Read the bank through
+  `loadParsedQuestions()`** (`lib/parsedQuestions.ts`): it fetches the bank and the parser together
+  and parses once per session; never `fetchAllQuestions().then(parseAllQuestions)` again in a new
+  surface — each copy is another parse of four thousand questions on the reader's phone.
 - `verification.ts` — the app-side read half of **VERIFY** (`docs/verification.md`): parses the
   `verification:` block off any content file (`parseVerification`, and `Question.verification`
-  via `parser.ts`), parses a sidecar log, and decides what the **Fact Check** badge says
+  via `questionParser.ts`), parses a sidecar log (both readers of raw text, which need the YAML
+  library, live in `verificationParse.ts`), and decides what the **Fact Check** badge says
   (`factCheckBadge` → `components/FactCheckBadge.tsx` → `FactCheckPanel`; on a concept or
   resource page the way in is the *Fact Check* item of the action menu (a concept's **more**
   button), on a question it is
@@ -1559,7 +1568,9 @@ Other important `lib/` modules:
   since the old picture stays frozen on screen until the new page renders: lazy routes are
   `lib/lazyRoute.ts` (a plain `React.lazy` suspends once even with its chunk loaded),
   `PaperRouter` warms a route's chunk when the pointer reaches its link, and
-  `WarmStudyGuides` in `App.tsx` fetches the Study Guides chunk when the app is idle. Dialogs
+  `WarmCoreRoutes` in `App.tsx` fetches Today's, the question screen's, the results' and Study
+  Guides' chunks one after another when the app is idle (and `main.tsx` fetches the landing page's
+  chunk while it reads the session, so a lazy first page draws without a loading screen). Dialogs
   get the matching entrance from the `paper-scrim` class (or `paper-fade` + `paper-drop` for
   a separate backdrop and panel). Their closing is drawn too, by
   `components/OverlayExit.tsx` (mounted once in `App`): an element with one of those classes,
@@ -2103,7 +2114,10 @@ Other important `lib/` modules:
   `buildSeoPages` describes every public page from the vault (title, description,
   canonical path, breadcrumb, `noindex` for stubs), `pageHead` / `fallbackHead` say
   what the document head should hold, `headTagsHtml` writes it as HTML and
-  `sitemapXml` the sitemap. `seoPrerender.ts` is build-only (unified → a minimal hast
+  `sitemapXml` the sitemap. The heads the app sets on its own (`fallbackHead`, `NOT_FOUND_HEAD`,
+  the Store's, Tools' and Data Sources' heads, the site constants) live in `seoHead.ts`, which
+  `seo.ts` re-exports: the app shell imports them from there, since `seo.ts` reads front matter
+  with the YAML library. `seoPrerender.ts` is build-only (unified → a minimal hast
   serialiser): the crawlable article each page's static file carries. `seoPages.ts`
   looks the build's records up by route (`virtual:seo-pages`, wiki chunk only);
   `documentHead.ts` writes a head into the live document by the same selectors the
@@ -2389,14 +2403,22 @@ npm run size       # after a build: first-paint bytes against the CI budget
 
 Vite plugins (`vite.config.ts`) bundle the markdown content at build time via virtual
 modules that read directly from the repo root:
-- `virtual:exam-pages` — just the root syllabus pages (`isSyllabusPage`, ~80 KB), read by
-  `hooks/useWikiSyllabus.ts`. Separate from `virtual:wiki-content` on purpose: that
+- `virtual:exam-syllabi` — every root syllabus page **parsed at build time** (`parseExamSyllabus`,
+  each concept's `excerpt` left out for size), emitted as a `JSON.parse` string, read by
+  `hooks/useWikiSyllabus.ts` in the first-paint bundle: the browser parses no syllabus markdown.
+  `useWikiSyllabus.test.ts` holds it to parsing `virtual:exam-pages`. Separate from `virtual:wiki-content` on purpose: that
   module is megabytes and is imported from `WikiLayout`'s lazy chunk, but the Dashboard,
   the navigation, the quiz builder and Flashcards all need to know *which exams exist* and none of
   them mount `WikiLayout`. They used to resolve that from GitHub's Contents API at
   runtime, so a rate-limit or outage left the app with no exams at all — an account
   could add one and never see it appear. **Which exams exist is a build-time fact; keep
   it off the network.**
+- `virtual:exam-pages` — the root syllabus pages' raw markdown (`isSyllabusPage`, ~1 MB), for the
+  few lazy screens that read a page's text (the Tutor, which needs `excerpt`; Analytics; the
+  answerability section). Never import it from the first-paint bundle — use `virtual:exam-syllabi`
+- `virtual:question-counts` — how many questions a quiz on each exam can draw (`filterQuestions`
+  with the exam alone), by lower-case exam label: a few bytes, so Practice's home shows the count
+  without the question bank's chunk. `lib/questionCounts.test.ts` holds it to the bank
 - `virtual:wiki-content` — the syllabus pages, `Concepts/`, every folder under `Resources/` (resource
   pages in any folder are indexed as documents; `installWikiBundle` in `lib/wikiBundle.ts`
   registers where each lives — `lib/resourceFolders.ts`, `resourceRepoPath`)

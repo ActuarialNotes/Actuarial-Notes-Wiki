@@ -45,7 +45,7 @@ import {
   type Placed,
 } from '@/lib/community/screen'
 import { isTopicId, topicById } from '@/lib/community/topics'
-import type { PageHead } from '@/lib/seo'
+import type { PageHead } from '@/lib/seoHead'
 import { YOU_PATH } from '@/lib/you'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { cn } from '@/lib/utils'

@@ -3,15 +3,12 @@ import { Routes, Route, Link, Navigate, useNavigate, useLocation, useParams } fr
 import { usePageTracking } from '@/hooks/usePageTracking'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { usePageHead } from '@/hooks/usePageHead'
-import { NOT_FOUND_HEAD } from '@/lib/seo'
+import { NOT_FOUND_HEAD } from '@/lib/seoHead'
 import { PageLoading } from '@/components/LoadingMark'
 import type { Session } from '@supabase/supabase-js'
 import PracticeHome from '@/pages/PracticeHome'
 import Auth from '@/pages/Auth'
 import AuthCallback from '@/pages/AuthCallback'
-import Quiz from '@/pages/Quiz'
-import Review from '@/pages/Review'
-import Dashboard from '@/pages/Dashboard'
 import { PlaceBar, PlaceHeader, PlaceRail } from '@/components/nav/Places'
 import SoundEffects from '@/components/SoundEffects'
 import MathFocus from '@/components/MathFocus'
@@ -126,6 +123,14 @@ const { Component: WikiConcept, preload: loadWikiConcept } = lazyRoute(() => imp
 const { Component: WikiResource, preload: loadWikiResource } = lazyRoute(() => import('@/pages/wiki/WikiResource'))
 const { Component: WikiResources, preload: loadWikiResources } = lazyRoute(() => import('@/pages/wiki/WikiResources'))
 const { Component: WikiQuestion, preload: loadWikiQuestion } = lazyRoute(() => import('@/pages/wiki/WikiQuestion'))
+// Today, the question screen and the results: each carries the markdown and
+// math renderer (react-markdown, KaTeX) and the concept reader, which together
+// were most of the first-paint bundle. Lazy, so every other page starts without
+// them; the page a reader lands on is fetched beside the session (`main.tsx`),
+// and the rest are warmed once the app is idle (`WarmCoreRoutes`).
+const { Component: Dashboard, preload: loadDashboard } = lazyRoute(() => import('@/pages/Dashboard'))
+const { Component: Quiz, preload: loadQuiz } = lazyRoute(() => import('@/pages/Quiz'))
+const { Component: Review, preload: loadReview } = lazyRoute(() => import('@/pages/Review'))
 
 /**
  * Warm the chunks a path needs before navigating to it, or null when it needs
@@ -134,8 +139,11 @@ const { Component: WikiQuestion, preload: loadWikiQuestion } = lazyRoute(() => i
  * slide its Suspense spinner in instead of the page. Returning null is the
  * common case — every eagerly imported page.
  */
-function preloadRoute(path: string): Promise<unknown> | null {
+export function preloadRoute(path: string): Promise<unknown> | null {
   const route = path.split('?')[0].split('#')[0]
+  if (route === '/dashboard' || route.startsWith('/dashboard/')) return loadDashboard()
+  if (route === '/quiz') return loadQuiz()
+  if (route === '/review') return loadReview()
   if (route === '/research' || route.startsWith('/research/')) return loadResearch()
   if (TOOLS_ENABLED && (route === '/workflows' || route.startsWith('/workflows/'))) return loadWorkflowBuilder()
   if (TOOLS_ENABLED && (route === '/data-sources' || route.startsWith('/data-sources/'))) return loadDataSources()
@@ -169,23 +177,33 @@ function preloadRoute(path: string): Promise<unknown> | null {
 }
 
 /**
- * Study Guides is one tap from every page, and its chunk carries the whole
- * wiki bundle — the slowest route to open cold. Once the app is idle, fetch
- * it, so the first switch to it moves at once instead of holding the old page
- * on screen while it downloads. Skipped for a reader who has asked the browser
- * to save data.
+ * Fetch the chunks most readers open next once the app is idle, so the first
+ * move to them is drawn at once instead of holding the old page on screen
+ * while one downloads: Today, the question screen and its results, and Study
+ * Guides (whose chunk carries the whole wiki bundle, the slowest route to open
+ * cold). One at a time, so they never compete with what the page itself is
+ * fetching. Skipped for a reader who has asked the browser to save data.
  */
-function WarmStudyGuides() {
+const WARM_PATHS = ['/dashboard', '/quiz', '/review', '/wiki']
+
+function WarmCoreRoutes() {
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     if (connection?.saveData) return
-    const warm = () => { preloadRoute('/wiki')?.catch(() => { /* fetched again on the click */ }) }
-    if (typeof window.requestIdleCallback === 'function') {
-      const id = window.requestIdleCallback(warm, { timeout: 5000 })
-      return () => window.cancelIdleCallback(id)
+    let cancelled = false
+    const warm = async () => {
+      for (const path of WARM_PATHS) {
+        if (cancelled) return
+        // A failed fetch is tried again on the click.
+        await preloadRoute(path)?.catch(() => undefined)
+      }
     }
-    const timer = window.setTimeout(warm, 3000)
-    return () => window.clearTimeout(timer)
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(() => { void warm() }, { timeout: 5000 })
+      return () => { cancelled = true; window.cancelIdleCallback(id) }
+    }
+    const timer = window.setTimeout(() => { void warm() }, 3000)
+    return () => { cancelled = true; window.clearTimeout(timer) }
   }, [])
   return null
 }
@@ -516,7 +534,7 @@ export default function App({ initialSession }: { initialSession: Session | null
     // see components/PaperRouter.tsx and lib/viewTransition.ts.
     <PaperRouter preload={preloadRoute}>
       <PageTracker />
-      <WarmStudyGuides />
+      <WarmCoreRoutes />
       <SoundEffects />
       <OverlaySound />
       <LoadingSound />

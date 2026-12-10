@@ -33,7 +33,8 @@ function shortDate(iso: string): string {
 function readyByValue(
   target: string | null, examDate: string | null, effective: string | null, today: string,
 ): string {
-  if (target && target > today) return shortDate(target)
+  // A ready date after the exam isn't used (generateStudyPlan builds to the exam).
+  if (target && target > today && (!examDate || target <= examDate)) return shortDate(target)
   if (examDate && examDate > today) return 'Exam date'
   return effective && effective > today ? shortDate(effective) : 'Not set'
 }

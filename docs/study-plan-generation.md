@@ -30,7 +30,7 @@ Open the study plan configuration panel and set two things:
 
 | Setting | What it does |
 |---|---|
-| **Target ready date** | The date by which you want to have mastered all concepts. The plan uses this as its deadline. If the date passes, the plan falls back to your exam date; if that has also passed, it uses 30 days from today. |
+| **Target ready date** | The date by which you want to have mastered all concepts. The plan uses this as its deadline. If the date passes, the plan falls back to your exam date; if that has also passed, it uses 30 days from today. A ready date after the exam date (an exam date moved earlier than a saved ready date) is never used: the plan is built to the exam date. |
 | **Study strategy** | **All concepts equally** works through the syllabus in the order it teaches it. **Heaviest topics first** starts with the topics that carry the most weight on the exam, so the parts worth the most marks are learned first. |
 
 Quick-set presets (1 day, 1 week, 1 month, … 8 months before the exam) let you pick a target relative to the exam date without calculating it yourself.

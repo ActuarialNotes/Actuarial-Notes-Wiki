@@ -45,7 +45,7 @@ import { SEARCH_PATH, searchUnder } from '@/lib/searchContext'
 import { useHeaderSearch } from '@/components/nav/HeaderSearch'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { captureError } from '@/lib/errorMonitoring'
-import { lazyRoute } from '@/lib/lazyRoute'
+import { lazyRoute, retryFailedChunks } from '@/lib/lazyRoute'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { RotateCw } from 'lucide-react'
 
@@ -182,14 +182,16 @@ export function preloadRoute(path: string): Promise<unknown> | null {
  * while one downloads: Today, the question screen and its results, and Study
  * Guides (whose chunk carries the whole wiki bundle, the slowest route to open
  * cold). One at a time, so they never compete with what the page itself is
- * fetching. Skipped for a reader who has asked the browser to save data.
+ * fetching. Skipped for a reader who has asked the browser to save data, or on
+ * a 2G connection.
  */
 const WARM_PATHS = ['/dashboard', '/quiz', '/review', '/wiki']
 
 function WarmCoreRoutes() {
   useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    if (connection?.saveData) return
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    // On a very slow line the downloads would compete with the reader's next tap.
+    if (connection?.saveData || /2g/.test(connection?.effectiveType ?? '')) return
     let cancelled = false
     const warm = async () => {
       for (const path of WARM_PATHS) {
@@ -240,7 +242,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   render() {
     if (this.state.error) {
       if (this.props.fallback !== undefined) return this.props.fallback
-      return <CrashScreen error={this.state.error} onRetry={() => this.setState({ error: null })} />
+      return <CrashScreen error={this.state.error} onRetry={() => { retryFailedChunks(); this.setState({ error: null }) }} />
     }
     return this.props.children
   }
@@ -566,7 +568,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/practice/quiz" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Landing /></Suspense></ErrorBoundary>} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/auth/callback" element={<AuthCallback />} />
-                <Route path="/quiz" element={<QuizRoute />} />
+                <Route path="/quiz" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizRoute /></Suspense></ErrorBoundary>} />
                 <Route path="/games" element={<Games />} />
                 <Route path="/battle" element={<BattleRoute />} />
                 {/* Concept Craft: the board, and a link adding one topic's pack to it. */}
@@ -575,8 +577,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* One class per exam; an objective's old address opens the exam's class. */}
                 <Route path="/class/:exam" element={<ClassRoute />} />
                 <Route path="/class/:exam/*" element={<ClassRoute />} />
-                <Route path="/review" element={<Review />} />
-                <Route path="/dashboard" element={<ErrorBoundary><Dashboard /></ErrorBoundary>} />
+                <Route path="/review" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Review /></Suspense></ErrorBoundary>} />
+                <Route path="/dashboard" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Dashboard /></Suspense></ErrorBoundary>} />
                 {/* Analytics was a screen of its own; it is an overlay on Today now. */}
                 <Route path="/dashboard/analytics" element={<Navigate to="/dashboard?show=analytics" replace />} />
                 <Route path="/search" element={<Suspense fallback={<WikiFallback />}><Search /></Suspense>} />
@@ -674,8 +676,10 @@ export default function App({ initialSession }: { initialSession: Session | null
             <PlaceBar />
             <SwipeNav />
             {TOUR_ENABLED && <Suspense fallback={null}><OnboardingTour /></Suspense>}
-            <MathFocus />
-            <ImageFocus />
+            {/* Their overlays are lazy: a chunk that fails to load removes the
+                overlay, never the page. */}
+            <ErrorBoundary fallback={null}><MathFocus /></ErrorBoundary>
+            <ErrorBoundary fallback={null}><ImageFocus /></ErrorBoundary>
             {/* The welcome to Pro, whichever way it was got (lib/proCelebration.ts). */}
             <ProCelebration />
             <BannerUnlockHost />

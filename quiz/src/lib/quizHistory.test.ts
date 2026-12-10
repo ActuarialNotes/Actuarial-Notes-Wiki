@@ -8,6 +8,7 @@ import {
   filtersInto,
   gradesFrom,
   historyEntry,
+  todayHistory,
   historyResultPath,
   hoursMinutes,
   inServedOrder,
@@ -211,5 +212,16 @@ describe('one quiz, read back', () => {
     expect(quiz.questions.map(q => q.id)).toEqual(['q1', 'q2'])
     expect(quiz.responses).toEqual({ q1: { chosen: 'B', timeSpent: 12 } })
     expect(quiz.missing).toBe(1)
+  })
+})
+
+describe('todayHistory', () => {
+  it('counts the span, the points kept and the last three', () => {
+    const entries = ['a', 'b', 'c', 'd'].map(id => historyEntry(session({ id }))!)
+    const shown = todayHistory(entries)
+    expect(shown.count).toBe(4)
+    expect(shown.keptPct).toBe(70)
+    expect(shown.recent.map(e => e.id)).toEqual(['a', 'b', 'c'])
+    expect(todayHistory([])).toEqual({ count: 0, keptPct: null, recent: [] })
   })
 })

@@ -12,6 +12,13 @@ quiz's results and the free reader's popup).
 - The ways in: a **Quiz history** row on the Quiz screen under Practice Exam and Past papers
   (`pages/Landing.tsx`), a row on You between League and Settings (`pages/You.tsx`), and *Go to*
   in the one search (`lib/appPages.ts`). Both rows are `components/practice/QuizHistoryEntry.tsx`.
+- **Today** has a Quiz history card for the exam in focus, over the last 30 days
+  (`components/today/QuizHistoryCard.tsx`, lazy, what it says is `todayHistory` in
+  `lib/quizHistory.ts`): on a phone a tile under Syllabus and Analytics, the quiz count, the share
+  of points kept and each quiz's score as a column, opening the history; on a wide screen a
+  section of *Where you stand* under Analytics, the same figure and the last three quizzes, each
+  opening its results. A free reader gets one locked row to `/upgrade?for=history`
+  (`QuizHistoryLockedRow` in `components/today/TodayTiles.tsx`), and nothing is read for them.
 
 ## Who sees it
 

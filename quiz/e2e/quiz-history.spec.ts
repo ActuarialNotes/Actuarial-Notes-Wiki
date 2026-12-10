@@ -88,3 +88,34 @@ test("a free reader's row opens the Pro popup", async ({ page }) => {
   await expect(page.getByTestId('quiz-history-pro')).toBeVisible()
   await expect(page.getByTestId('quiz-history-upgrade')).toHaveAttribute('href', '/upgrade?for=history')
 })
+
+test('Today has a Quiz history card', async ({ page }) => {
+  // A phone: a tile under Syllabus and Analytics, opening the history.
+  await page.setViewportSize({ width: 400, height: 900 })
+  await page.goto('/dashboard')
+  const tile = page.getByTestId('today-quiz-history')
+  await expect(tile).toHaveAttribute('aria-label', 'Quiz history: 2 quizzes in 30 days, 70% of points kept', { timeout: 30_000 })
+  await tile.scrollIntoViewIfNeeded()
+  await page.screenshot({ path: 'test-results/today-quiz-history.png' })
+  await tile.click()
+  await expect(page).toHaveURL(/\/practice\/history$/)
+
+  // A wide screen: the last quizzes, each opening its results again.
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/dashboard')
+  const panel = page.getByTestId('today-quiz-history-panel')
+  await expect(panel.getByTestId('today-quiz-history-entry')).toHaveCount(2, { timeout: 30_000 })
+  await expect(panel).toContainText('1 of 3')
+  await panel.scrollIntoViewIfNeeded()
+  await page.screenshot({ path: 'test-results/today-quiz-history-wide.png' })
+  await panel.getByTestId('today-quiz-history-entry').first().click()
+  await expect(page).toHaveURL(/\/practice\/history\/sess-quiz/)
+})
+
+test("a free reader's Today row goes to Upgrade", async ({ page }) => {
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
+  await signIn(page, { examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
+  await page.setViewportSize({ width: 400, height: 900 })
+  await page.goto('/dashboard')
+  await expect(page.getByTestId('today-quiz-history')).toHaveAttribute('href', '/upgrade?for=history', { timeout: 30_000 })
+})

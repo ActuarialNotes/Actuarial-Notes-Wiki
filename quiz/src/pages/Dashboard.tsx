@@ -331,6 +331,8 @@ export default function Dashboard() {
 
   // ── The weeks: this exam's days studied ─────────────────────────────────
   const today = todayISO()
+  const sessionDone = session.view?.finished ?? false
+  const sessionEmpty = session.empty
   const { weeks, current: currentWeek } = useMemo(() => {
     const studied = new Set<string>()
     for (const s of sessions) {
@@ -340,8 +342,11 @@ export default function Dashboard() {
     // A quiz finished on this device today counts before the sessions are read
     // back, so today's circle is ticked the moment Today opens after a quiz.
     if (dailyCorrectFor(getDailyQuizStats(), examLabel) > 0) studied.add(today)
+    // Today's circle waits for today's session to be done (or built with
+    // nothing in it): a quiz that leaves some of it open doesn't tick the day.
+    if (!(sessionDone || sessionEmpty)) studied.delete(today)
     return weeksAround(today, studied, targetDate)
-  }, [sessions, today, targetDate, examLabel])
+  }, [sessions, today, targetDate, examLabel, sessionDone, sessionEmpty])
   const studiedToday = weeks[currentWeek]?.some(d => d.isToday && d.state === 'studied') ?? false
 
   // Ticks earned since Today was last on screen are drawn as they land: the

@@ -230,10 +230,14 @@ export function FloatingSearchStrip({ title, icon, backLink, children }: Floatin
   )
 }
 
-/** What an exam's status says, and its mark: one sentence, wherever it is drawn. */
+/**
+ * What an exam's status says, and its mark. `line` is the sentence a notice
+ * with room draws (the quiz builder); `short` is the banner's, which has to fit
+ * on one line beside the title on the narrowest phone.
+ */
 export const EXAM_STATUS_NOTICE = {
-  development: { icon: Hammer, title: 'In Development', line: 'Syllabus outline only. No practice questions yet.' },
-  beta: { icon: FlaskConical, title: 'Beta', line: 'Questions and pages are still being added and checked.' },
+  development: { icon: Hammer, title: 'In Development', line: 'Syllabus outline only. No practice questions yet.', short: 'Syllabus outline only.' },
+  beta: { icon: FlaskConical, title: 'Beta', line: 'Questions and pages are still being added and checked.', short: 'Still being added and checked.' },
 } as const
 
 /**
@@ -245,17 +249,19 @@ export const EXAM_STATUS_NOTICE = {
  */
 export function ExamStatusBanner({ status }: { status: ExamStatus }) {
   if (status === 'ready') return null
-  const { icon: Icon, title, line } = EXAM_STATUS_NOTICE[status]
+  const { icon: Icon, title, line, short } = EXAM_STATUS_NOTICE[status]
   return (
     <div
       role="status"
+      title={line}
       className={cn(
-        'border-t border-border px-4 py-2 text-center text-[13px] leading-snug text-foreground',
+        'truncate whitespace-nowrap border-t border-border px-4 py-2 text-center text-[13px] leading-snug text-foreground',
         status === 'development' && 'border-dashed',
       )}
     >
       <Icon className="-mt-0.5 mr-1.5 inline h-3.5 w-3.5 align-middle" aria-hidden="true" />
-      <span className="font-semibold">{title}</span> · {line}
+      <span className="font-semibold">{title}</span> · <span className="sm:hidden">{short}</span>
+      <span className="max-sm:hidden">{line}</span>
     </div>
   )
 }

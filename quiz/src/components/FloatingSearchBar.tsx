@@ -1,5 +1,5 @@
-import { forwardRef, useCallback, useEffect, useRef, type ReactNode, type Ref } from 'react'
-import { ChevronLeft, FlaskConical, Hammer, Search, X } from 'lucide-react'
+import { forwardRef, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
+import { BadgeInfo, ChevronLeft, ChevronRight, FlaskConical, Hammer, Search, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSearchTracking } from '@/hooks/useSearchTracking'
 import { backLabel, type Back } from '@/hooks/useBack'
@@ -7,6 +7,8 @@ import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
 import { inkChip } from '@/components/ui/ink'
 import type { ExamStatus } from '@/lib/examStatus'
+
+const BetaExamInfo = lazy(() => import('@/components/wiki/BetaExamInfo'))
 
 /**
  * The **floating search bar** — the bar a top-level place pins to the top of
@@ -244,7 +246,32 @@ export const EXAM_STATUS_NOTICE = {
  * builder draws the same words as a `Notice`. A ready exam has none.
  */
 export function ExamStatusBanner({ status }: { status: ExamStatus }) {
+  const [open, setOpen] = useState(false)
+  const close = useCallback(() => setOpen(false), [])
   if (status === 'ready') return null
+  // Beta is one line that opens what it means (`BetaExamInfo`).
+  if (status === 'beta') {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          data-sound="tap"
+          className="flex w-full items-center justify-center gap-1.5 border-t border-border px-4 py-2 text-[13px] font-semibold leading-snug text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        >
+          <BadgeInfo className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          This exam is in Beta
+          <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        </button>
+        {open && (
+          <Suspense fallback={null}>
+            <BetaExamInfo onClose={close} />
+          </Suspense>
+        )}
+      </>
+    )
+  }
   const { icon: Icon, title, line } = EXAM_STATUS_NOTICE[status]
   return (
     <div

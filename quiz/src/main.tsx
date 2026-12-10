@@ -26,7 +26,9 @@ trackReminderOpenedOnBoot()
 async function bootstrap() {
   // The landing page's chunk, fetched while the session is read, so a lazy
   // page draws on the first render instead of a loading screen after it
-  // (lib/lazyRoute.ts). A failed fetch is left to the page's own Suspense.
+  // (lib/lazyRoute.ts). A failed fetch is left to the page's own Suspense, and
+  // a slow one is waited for no more than a moment past the session: the app
+  // then draws, with the page's loading screen, rather than nothing at all.
   const landing = preloadRoute(window.location.pathname)?.catch(() => undefined)
 
   // Detect email confirmation before getSession() strips the hash.
@@ -58,7 +60,7 @@ async function bootstrap() {
   trackDay2ReturnOnBoot()
 
   bootStep('session')
-  await landing
+  if (landing) await Promise.race([landing, new Promise(resolve => setTimeout(resolve, 1500))])
 
   const rootElement = document.getElementById('root')
   if (!rootElement) throw new Error('Root element #root not found in index.html')

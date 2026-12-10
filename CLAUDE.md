@@ -1570,7 +1570,14 @@ Other important `lib/` modules:
   `PaperRouter` warms a route's chunk when the pointer reaches its link, and
   `WarmCoreRoutes` in `App.tsx` fetches Today's, the question screen's, the results' and Study
   Guides' chunks one after another when the app is idle (and `main.tsx` fetches the landing page's
-  chunk while it reads the session, so a lazy first page draws without a loading screen). Dialogs
+  chunk while it reads the session, so a lazy first page draws without a loading screen). A move
+  waits for its chunk at most `CHUNK_WAIT_MS` (1.5 s), then goes unanimated to the page's loading
+  screen, so a slow line never leaves a tap looking ignored; the boot waits at most 1.5 s. **Every
+  lazy route has its own `ErrorBoundary` and `Suspense`** (and an app-level lazy overlay an
+  `ErrorBoundary fallback={null}`): without them a chunk that fails blanks the whole app. A chunk
+  is tried twice (`loadChunk`), a tab left open across a deploy reloads onto the new build when
+  index.html names another entry script, and the crash screen's Try again loads afresh
+  (`retryFailedChunks`). Dialogs
   get the matching entrance from the `paper-scrim` class (or `paper-fade` + `paper-drop` for
   a separate backdrop and panel). Their closing is drawn too, by
   `components/OverlayExit.tsx` (mounted once in `App`): an element with one of those classes,

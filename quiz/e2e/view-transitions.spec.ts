@@ -47,7 +47,7 @@ test.describe('tab-switch view transitions', () => {
           // phone header and the "Return to quiz" pill are the chrome held
           // still over it, with the phone's top row (the profile button and the
           // exam at its left), which stand in the same place on every page.
-          const allowed = new Set(['root', 'paper-rail', 'paper-bar', 'paper-resume', 'paper-tutor', 'paper-profile', 'paper-lead'])
+          const allowed = new Set(['root', 'paper-rail', 'paper-bar', 'paper-resume', 'paper-tutor', 'paper-profile', 'paper-search', 'paper-lead'])
           expect(names.every(n => allowed.has(n)), `${path} · ${body} · ${move}: ${names.join(', ')}`).toBe(true)
           expect(new Set(names).size, `${path} · ${body} · ${move}: ${names.join(', ')}`).toBe(names.length)
         }

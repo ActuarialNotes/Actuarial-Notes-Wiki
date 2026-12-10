@@ -9,6 +9,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Search as SearchIcon } from 'lucide-react'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { bankLabelFor } from '@/lib/examIds'
+import { examDisplayName } from '@/lib/wikiRoutes'
 import { SEARCH_PATH, headerSearchHref, searchOverState } from '@/lib/searchContext'
 import { cn } from '@/lib/utils'
 
@@ -32,8 +33,10 @@ export function useHeaderSearch() {
   }
   // Practice's own exam: the one its address names, else the exam in focus.
   const bank = new URLSearchParams(search).get('topic') || (active ? bankLabelFor(active) ?? null : null)
+  // The exam in focus as the Resources shelf names it ("Exam P-1").
+  const focusExam = active?.fileName ? examDisplayName(active.fileName) : null
   return {
-    to: onSearch ? pathname + search : headerSearchHref(pathname + search, bank),
+    to: onSearch ? pathname + search : headerSearchHref(pathname + search, bank, focusExam),
     state: onSearch ? location.state : searchOverState(location),
     onClick,
   }
@@ -45,17 +48,21 @@ const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigat
 export function SearchButton({ className }: { className?: string }) {
   const { to, state, onClick } = useHeaderSearch()
   return (
-    <Link
-      to={to}
-      state={state}
-      onClick={onClick}
-      aria-label="Search"
-      title="Search"
-      data-testid="header-search"
-      className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10', FOCUS, className)}
-    >
-      <SearchIcon className="h-[22px] w-[22px]" strokeWidth={2.2} aria-hidden="true" />
-    </Link>
+    // `paper-chrome-search` holds the magnifier still while the page under it
+    // moves (index.css), as `paper-chrome-profile` does the profile button.
+    <span className={cn('paper-chrome-search flex shrink-0 items-center', className)}>
+      <Link
+        to={to}
+        state={state}
+        onClick={onClick}
+        aria-label="Search"
+        title="Search"
+        data-testid="header-search"
+        className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10', FOCUS)}
+      >
+        <SearchIcon className="h-[22px] w-[22px]" strokeWidth={2.2} aria-hidden="true" />
+      </Link>
+    </span>
   )
 }
 

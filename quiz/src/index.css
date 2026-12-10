@@ -2089,10 +2089,12 @@ summary .katex-display,
    screen the rail carries both. */
 @media (max-width: 1023.98px) {
   .paper-chrome-profile { view-transition-name: paper-profile; }
+  .paper-chrome-search { view-transition-name: paper-search; }
   .paper-chrome-lead { view-transition-name: paper-lead; }
 }
 
 ::view-transition-group(paper-profile),
+::view-transition-group(paper-search),
 ::view-transition-group(paper-lead),
 ::view-transition-group(paper-rail),
 ::view-transition-group(paper-bar),
@@ -2111,6 +2113,8 @@ summary .katex-display,
 ::view-transition-new(paper-tutor),
 ::view-transition-old(paper-profile),
 ::view-transition-new(paper-profile),
+::view-transition-old(paper-search),
+::view-transition-new(paper-search),
 ::view-transition-old(paper-lead),
 ::view-transition-new(paper-lead) {
   animation-duration: 180ms;

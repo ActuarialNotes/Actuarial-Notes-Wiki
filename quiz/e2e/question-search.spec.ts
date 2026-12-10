@@ -36,9 +36,12 @@ test.describe('search', () => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/tools')
     await page.getByTestId('rail-search').click()
-    await expect(page).toHaveURL(/\/search\?from=%2Ftools/)
-    // Apply stays lit while the reader searches from it, and its tools come first.
+    // From Apply it opens on the Tools tab, and Apply stays lit while the reader searches from it.
+    await expect(page).toHaveURL(/\/search\?tab=tools&from=%2Ftools/)
+    await expect(page.getByRole('tab', { name: /^Tools/ })).toHaveAttribute('aria-selected', 'true')
     await expect(page.getByTestId('place-rail').getByRole('link', { name: 'Apply' })).toHaveAttribute('aria-current', 'page')
+    // Under All, Apply's tools come first.
+    await page.getByRole('tab', { name: /^All/ }).click()
     await page.getByRole('searchbox', { name: 'Search' }).fill('chain ladder')
     await expect(page.locator('#search-results section').first()).toHaveAttribute('aria-label', 'Tools')
     // A screen's name finds the screen.
@@ -54,8 +57,9 @@ test.describe('search', () => {
     await expect(page).toHaveURL(/\/search\?from=%2Fdashboard/)
     await page.goto('/wiki/concept/Bayes+Theorem')
     await page.keyboard.press('Control+k')
-    await expect(page).toHaveURL(/from=%2Fwiki%2Fconcept/)
-    await expect(page.getByRole('button', { name: /^Questions on Bayes/ })).toBeVisible()
+    // From Learn it opens on the Concepts tab.
+    await expect(page).toHaveURL(/\/search\?tab=concepts&from=%2Fwiki%2Fconcept/)
+    await expect(page.getByRole('tab', { name: /^Concepts/ })).toHaveAttribute('aria-selected', 'true')
   })
 
   test('a result is not where Learn opens, and a concept opens on its study guide', async ({ page }) => {

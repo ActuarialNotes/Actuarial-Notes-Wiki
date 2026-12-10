@@ -1244,7 +1244,7 @@ Apply's home, the Tools screen and an attempt's overview (`pages/Apply.tsx`, `pa
 - **An entry card** (`ApplyCard` in `pages/Apply.tsx`): an outlined card whose heading row is
   the link (a 26px icon, the name at 22px, one count, a chevron). What the reader last touched
   sits under a hairline as links of its own, never nested in the heading's.
-- **The step bar** (`StepBar` in `components/apply/ApplyParts.tsx`): a project's four steps as
+- **The step bar** (`components/apply/StepBar.tsx`): a project's four steps as
   one image. A step done is solid in the text colour, the current one dashed with its name in
   bold, one not reached the line colour.
 - **A labelled row** (`ApplyRow`): 56px, a label at 17px, an optional leading square and

@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { filterQuestions, parseQuestion, type Question } from './parser'
-import { hasCriticalFinding, factCheckBadge, parseVerification } from './verification'
+import { filterQuestions, type Question } from './parser'
+import { parseQuestion } from './questionParser'
+import { hasCriticalFinding, factCheckBadge } from './verification'
+import { parseVerification } from './verificationParse'
 
 /**
  * The quiz-side consequence of the fact-check record: a question the record says

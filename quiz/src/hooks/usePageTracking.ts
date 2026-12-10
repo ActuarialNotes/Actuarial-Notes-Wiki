@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
-import { fallbackHead } from '@/lib/seo'
+import { fallbackHead } from '@/lib/seoHead'
 import { applyPageHead, currentCanonical } from '@/lib/documentHead'
 import { trackPageView } from '@/lib/analytics'
 import { isNewPageView, type PageAddress } from '@/lib/analyticsPolicy'

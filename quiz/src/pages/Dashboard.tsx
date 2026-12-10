@@ -29,7 +29,6 @@ import {
   WeekRow,
 } from '@/components/today/TodayTiles'
 import { GROUND, OUTLINE_CARD } from '@/components/ui/OutlineCard'
-import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useExamProgress } from '@/contexts/examProgress'
 import { EXAM_ID_TO_TRACK_NAME } from '@/data/tracks'
 import { useAccuracyTrend } from '@/hooks/useAccuracyTrend'
@@ -78,6 +77,12 @@ import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
 import { upgradePath } from '@/lib/upgradeBenefits'
+
+// The concept reader (the wiki's article renderer, math, Listen, the PDF reader
+// behind it) is its own chunk: Today draws without it, and it arrives just
+// after. A concept opened before it has is shown by the app's own reader
+// (`ConceptPopupHost`).
+const ConceptPopup = lazy(() => import('@/components/wiki/ConceptPopup').then(m => ({ default: m.ConceptPopup })))
 
 // Lazy: none of these is on Today's first paint.
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
@@ -670,7 +675,9 @@ export default function Dashboard() {
       </div>
     </div>
 
-    <ConceptPopup />
+    <Suspense fallback={null}>
+      <ConceptPopup />
+    </Suspense>
 
     {overlay === 'syllabus' && activeSyllabus && (
       <SyllabusOverlay

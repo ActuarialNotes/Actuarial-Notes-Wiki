@@ -31,3 +31,19 @@ export function lazyRoute<P extends object>(load: () => Promise<{ default: Compo
 
   return { Component: LazyRoute, preload }
 }
+
+/**
+ * Run `preload` once the browser is idle (or after a few seconds where it
+ * can't say), for a chunk the page doesn't need to draw but a tap soon may:
+ * an overlay that opens on a tap opens at once instead of after a download.
+ * Returns the cancel, for an effect's cleanup.
+ */
+export function warmWhenIdle(preload: () => Promise<unknown>): () => void {
+  const run = () => { preload().catch(() => { /* fetched again when needed */ }) }
+  if (typeof window.requestIdleCallback === 'function') {
+    const id = window.requestIdleCallback(run, { timeout: 8000 })
+    return () => window.cancelIdleCallback(id)
+  }
+  const timer = window.setTimeout(run, 4000)
+  return () => window.clearTimeout(timer)
+}

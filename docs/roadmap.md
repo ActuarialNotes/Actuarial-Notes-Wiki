@@ -226,7 +226,12 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    wording) plus one real regression: the PDF reader no longer said *why* a document failed to
    load, and says it again. Left: **D14**: make the CI checks required on `main`, which is what
    keeps a red e2e job from merging again. Until then, every other "✅ with tests" in this
-   file is weaker than it looks.
+   file is weaker than it looks. 2026-12-10: first paint is **371 kB** gzip, from 897
+   (the speed pass: Today, the question screen and the results are lazy routes warmed while
+   idle; syllabi parsed at build time, `virtual:exam-syllabi`; the YAML reader, the SEO
+   builder and the focus overlays off the entry; Practice's count at build time,
+   `virtual:question-counts`, so `/` no longer downloads the bank). The full e2e suite
+   passes locally (269, 4 skipped).
 2. ~~**E3: move the question bank out of the entry chunk, and add a size budget to CI.**~~
    ✅ 2026-10-17: `fetchAllQuestions` dynamic-imports the bank; the entry is 730 kB gzip
    (from 3,667), and `npm run size` holds first paint to 900 kB in CI. E12 is unblocked.
@@ -1404,7 +1409,7 @@ Where a default is given, sessions build with it until the decision is made.
 | Content trust | % of files verified (48.6%); open critical findings (2); stale files (21) | Measured (`Validation Status.md`) |
 | Publication | Exams ready (7 of 43); gates passed per beta exam | Measured (`publication_readiness.py`) |
 | Reliability | Crash-free sessions; CI green on `main` | 🟡 the `exception` events exist; CI green on `main` since 2026-11-01, not yet required (D14) |
-| Performance | Entry chunk gzip (today 730 kB, budget 900 kB for first paint); LCP / INP | 🟡 the budget is in CI; LCP / INP unmeasured |
+| Performance | First paint gzip (371 kB on 2026-12-10, budget 900 kB); LCP / INP | 🟡 the budget is in CI; LCP / INP unmeasured (a throttled lab run on 2026-12-10: `/` ready in 0.76 s from 1.39, Today 0.96 s from 1.48) |
 | Monetization | Trial → paid; Pro retention | Stripe data |
 
 ---

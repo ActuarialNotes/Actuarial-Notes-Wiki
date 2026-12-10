@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   AlertCircle,
   ChevronDown,
@@ -19,7 +19,6 @@ import { ReportIssueModal } from '@/components/ReportIssueModal'
 import { FactCheckSection } from '@/components/FactCheckSection'
 import { FactCheckSources } from '@/components/FactCheckSources'
 import { FactCheckEdits } from '@/components/FactCheckEdits'
-import { AnswerabilitySection } from '@/components/AnswerabilitySection'
 import { cn } from '@/lib/utils'
 import {
   FACT_CHECK_DIFF,
@@ -27,7 +26,6 @@ import {
   SEVERITY_TONE,
 } from '@/lib/factCheckTone'
 import {
-  parseVerificationLog,
   checkerName,
   findingOutcome,
   formatCheckedDate,
@@ -44,6 +42,12 @@ import {
   type Verification,
   type VerificationLog,
 } from '@/lib/verification'
+import { parseVerificationLog } from '@/lib/verificationParse'
+
+// A question's answerability history reads the exam pages' raw markdown, which
+// no page showing a Fact Check badge should have to load: fetched once the
+// panel is open.
+const AnswerabilitySection = lazy(() => import('@/components/AnswerabilitySection').then(m => ({ default: m.AnswerabilitySection })))
 
 /**
  * The read-only **Fact Check** record for one page.
@@ -157,7 +161,9 @@ export function FactCheckPanel({
 
         {/* A question's other check: whether the notes teach what its
             solution uses. Draws nothing for a page or an unchecked question. */}
-        <AnswerabilitySection contentPath={contentPath} />
+        <Suspense fallback={null}>
+          <AnswerabilitySection contentPath={contentPath} />
+        </Suspense>
       </div>
 
       {state.kind === 'loading' && everChecked && (

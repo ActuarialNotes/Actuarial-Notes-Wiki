@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
-import { ApplyRow, StepBar } from '@/components/apply/ApplyParts'
+import { ApplyRow } from '@/components/apply/ApplyParts'
+import { StepBar } from '@/components/apply/StepBar'
 import { ExamLogo } from '@/components/ExamLogo'
 import { GROUND } from '@/components/ui/OutlineCard'
 import type { ProjectCase } from '@/data/pcpaProjects'

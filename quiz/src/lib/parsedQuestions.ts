@@ -6,13 +6,15 @@
 // The list is shared: read it, never change it.
 
 import { fetchAllQuestions } from '@/lib/github'
-import { parseAllQuestions, type Question } from '@/lib/parser'
+import type { Question } from '@/lib/parser'
 
 let bank: Promise<Question[]> | null = null
 
 export function loadParsedQuestions(): Promise<Question[]> {
-  bank ??= fetchAllQuestions()
-    .then(parseAllQuestions)
+  // The parser comes with the bank: it carries the YAML reader, which nothing
+  // before the first question needs.
+  bank ??= Promise.all([fetchAllQuestions(), import('@/lib/questionParser')])
+    .then(([files, { parseAllQuestions }]) => parseAllQuestions(files))
     .catch(err => {
       // A failed load is tried again by the next surface that asks.
       bank = null

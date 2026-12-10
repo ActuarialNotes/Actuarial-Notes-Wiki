@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest'
 import {
-  parseVerification,
-  parseVerificationLog,
   openFindings,
   openCriticalFindings,
   checkerName,
@@ -15,6 +13,7 @@ import {
   verificationLogPath,
   contentPathFromVerification,
 } from './verification'
+import { parseVerification, parseVerificationLog } from './verificationParse'
 
 const VERIFIED = `---
 id: "cas5-2019f-q17"

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { BookOpen, CheckCheck, Play, Plus, TrendingUp } from 'lucide-react'
-import { fetchAllQuestions, fetchWikiFile } from '@/lib/github'
+import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
-import { filterQuestions, parseAllQuestions } from '@/lib/parser'
+import { filterQuestions } from '@/lib/parser'
 import { useFlashcards } from '@/hooks/useFlashcards'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -18,7 +18,8 @@ import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { CheckMark } from '@/components/CheckMark'
 import { INK_MENU, INK_MENU_HOVER, INK_MENU_ICON, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
-import { factCheckBadge, parseVerification } from '@/lib/verification'
+import { factCheckBadge } from '@/lib/verification'
+import { parseVerification } from '@/lib/verificationParse'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { AddToProjectMenuItem } from '@/components/wiki/AddToProjectMenuItem'
@@ -26,6 +27,7 @@ import { ConceptQuestionsModal } from '@/components/wiki/ConceptQuestionsModal'
 import { LearningProgressModal } from '@/components/wiki/LearningProgressModal'
 import { FACT_CHECK_UI_ENABLED, RESEARCH_TAB_ENABLED } from '@/lib/featureFlags'
 import { studyGuidesForResource } from '@/lib/examMenu'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
 
 /**
  * The concept action menu — the one menu a concept's actions live on, wherever
@@ -202,15 +204,14 @@ export function ConceptActionMenu({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, content, fetchedContent, entry.kind, entry.name])
 
-  // How many questions are tagged to this concept (the Start Quiz count). fetchAllQuestions is cached, so this costs one
-  // parse per entry.
+  // How many questions are tagged to this concept (the Start Quiz count), from
+  // the bank every surface shares (parsed once per session).
   useEffect(() => {
     if (!open || more || entry.kind !== 'concept') return
     let cancelled = false
-    fetchAllQuestions()
-      .then(rawFiles => {
+    loadParsedQuestions()
+      .then(all => {
         if (cancelled) return
-        const all = parseAllQuestions(rawFiles)
         setQuestionCount(filterQuestions(all, { concept: entry.name }).length)
       })
       .catch(() => {})

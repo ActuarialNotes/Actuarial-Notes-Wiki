@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { parseQuestion, isAnswerCorrect, normalizeAnswerText, questionCredit, questionOutcome, filterQuestions, objectiveKey } from './parser'
+import { isAnswerCorrect, normalizeAnswerText, questionCredit, questionOutcome, filterQuestions, objectiveKey } from './parser'
+import { parseQuestion } from './questionParser'
 import type { Question } from './parser'
 
 // ── normalizeAnswerText ───────────────────────────────────────────────────────

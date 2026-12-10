@@ -25,7 +25,8 @@
 // into its own Node graph, which doesn't resolve the alias.
 
 import fm from 'front-matter'
-import { parseQuestion, type AnswerOption, type Difficulty, type QuestionType } from './parser'
+import { type AnswerOption, type Difficulty, type QuestionType } from './parser'
+import { parseQuestion } from './questionParser'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './wikiParser'
 import { extractSourceMaterial } from './sourceMaterial'
 import {

@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
+import { Suspense, useEffect, useRef, useState, type ComponentProps } from 'react'
+import { lazyRoute, warmWhenIdle } from '@/lib/lazyRoute'
 import { focusTitle } from '@/lib/focusTitle'
 import { collectImageScope, resolveImageTarget, toFocusImage, type FocusImage } from '@/lib/imageFocus'
+
+// The viewer is its own chunk: nothing is drawn until a tap, so the first
+// paint doesn't carry it. Warmed once the page is idle, so a tap opens it at once.
+const { Component: ImageGalleryModal, preload: loadImageGalleryModal } = lazyRoute<ComponentProps<typeof import('@/components/wiki/ImageGalleryModal').ImageGalleryModal>>(() => import('@/components/wiki/ImageGalleryModal').then(m => ({ default: m.ImageGalleryModal })))
 
 /**
  * Mounted once at the app root. Makes *every* content image openable in the
@@ -30,6 +34,7 @@ interface ViewerState {
 }
 
 export default function ImageFocus() {
+  useEffect(() => warmWhenIdle(loadImageGalleryModal), [])
   const [state, setState] = useState<ViewerState | null>(null)
   const pressPoint = useRef<{ x: number; y: number } | null>(null)
 
@@ -82,12 +87,16 @@ export default function ImageFocus() {
 
   if (!state) return null
   return (
-    <ImageGalleryModal
-      images={state.images}
-      initialIndex={state.index}
-      title={state.title}
-      placement="fullscreen"
-      onClose={() => setState(null)}
-    />
+    // Its own boundary: a tap before the chunk has arrived waits here, not on
+    // the whole app's loading screen.
+    <Suspense fallback={null}>
+      <ImageGalleryModal
+        images={state.images}
+        initialIndex={state.index}
+        title={state.title}
+        placement="fullscreen"
+        onClose={() => setState(null)}
+      />
+    </Suspense>
   )
 }

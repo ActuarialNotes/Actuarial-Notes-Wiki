@@ -30,7 +30,8 @@ import { VAULT_MEDIA_DIR, vaultMediaUrl } from './src/lib/vaultAssets'
 import { buildSeoPages, countQuestionsByExam, lastModifiedFromGitLog, NOT_FOUND_HEAD, pageHead, sitemapXml, SITEMAP_APP_PATHS, type SeoCrumb, type SeoPage } from './src/lib/seo'
 import { renderStaticPage, staticBody } from './src/lib/seoPrerender'
 import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, questionMarkdown, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
-import { parseAllQuestions, type Question } from './src/lib/parser'
+import { filterQuestions, type Question } from './src/lib/parser'
+import { parseAllQuestions } from './src/lib/questionParser'
 import { contentPathFromVerification } from './src/lib/verification'
 import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/wikiParser'
@@ -205,6 +206,42 @@ function examPagesPlugin(): Plugin {
     load: async (id) => {
       if (id !== RESOLVED_ID) return
       return `export default ${JSON.stringify(await collectExamPages())}`
+    },
+  }
+}
+
+// Every syllabus page, parsed (`parseExamSyllabus`) — what decides which exams
+// exist, read by `useWikiSyllabus` in the first-paint bundle. Parsed here
+// rather than in the browser, so a phone doesn't spend its first frames
+// reading 1 MB of markdown, and shipped as a JSON string, which the engine
+// reads faster than the same object written as JavaScript. Each concept's
+// `excerpt` (its whole syllabus line, repeated per concept: most of the bytes)
+// is left out; the Tutor, the one reader of it, parses its page itself. The raw
+// pages stay in `virtual:exam-pages` for the few lazy screens that read the markdown.
+async function collectExamSyllabi() {
+  const out: ReturnType<typeof parseExamSyllabus>[] = []
+  for (const [name, content] of Object.entries(await collectExamPages())) {
+    try {
+      const meta = parseExamMetadata(content)
+      if (!meta) continue
+      out.push(parseExamSyllabus(content, meta.examId, meta.examLabel, meta.examTopic, name.replace(/\.md$/i, '')))
+    } catch {
+      // A malformed page shouldn't take the other exams down with it.
+    }
+  }
+  return out
+}
+
+function examSyllabiPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:exam-syllabi'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'exam-syllabi',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      const json = JSON.stringify(await collectExamSyllabi(), (key, value) => key === 'excerpt' ? undefined : value)
+      return `export default JSON.parse(${JSON.stringify(json)})`
     },
   }
 }
@@ -574,6 +611,39 @@ async function collectQuestions(): Promise<string[]> {
   return rawFiles
 }
 
+// The bank parsed once per build, for the modules below that read it.
+let parsedBank: Promise<Question[]> | null = null
+function parseBankOnce(): Promise<Question[]> {
+  parsedBank ??= collectQuestions().then(parseAllQuestions)
+  return parsedBank
+}
+
+// How many questions a quiz on each exam can draw (`filterQuestions` with the
+// exam alone), keyed by the exam's label in lower case. A few bytes, so
+// Practice's home shows the count without fetching the question bank's chunk,
+// which is many megabytes.
+async function collectQuestionCounts(): Promise<Record<string, number>> {
+  const bank = await parseBankOnce()
+  const counts: Record<string, number> = {}
+  for (const exam of new Set(bank.map(q => q.exam.toLowerCase()))) {
+    counts[exam] = filterQuestions(bank, { exam }).length
+  }
+  return counts
+}
+
+function questionCountsPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:question-counts'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'question-counts',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default ${JSON.stringify(await collectQuestionCounts())}`
+    },
+  }
+}
+
 // The syllabus concepts each exam's bank can't ask, by wiki exam id
 // (lib/bankConcepts.ts): a few names, so the study plan books only what a quiz
 // can ask without waiting for the question bank's chunk.
@@ -582,7 +652,7 @@ async function collectUnaskableConcepts() {
     const meta = parseExamMetadata(markdown)
     return meta ? [parseExamSyllabus(markdown, meta.examId, meta.examLabel, meta.examTopic, name.replace(/\.md$/i, ''))] : []
   })
-  return buildUnaskableConcepts(syllabi, parseAllQuestions(await collectQuestions()))
+  return buildUnaskableConcepts(syllabi, await parseBankOnce())
 }
 
 function unaskableConceptsPlugin(): Plugin {
@@ -1098,7 +1168,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), unaskableConceptsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), questionCountsPlugin(), unaskableConceptsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

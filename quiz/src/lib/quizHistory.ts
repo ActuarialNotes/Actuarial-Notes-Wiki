@@ -414,3 +414,21 @@ export const QUIZ_HISTORY_PATH = '/practice/history'
 export function historyResultPath(sessionId: string): string {
   return `${QUIZ_HISTORY_PATH}/${encodeURIComponent(sessionId)}`
 }
+
+// ── Today's card ─────────────────────────────────────────────────────────────
+
+/** The span Today's Quiz history card covers, in days. */
+export const TODAY_HISTORY_SPAN = 30
+
+/**
+ * What Today's Quiz history card says about the quizzes in its span: how many,
+ * the share of points kept over them (null with none), and the last few, newest
+ * first, for its rows.
+ */
+export function todayHistory(entries: readonly HistoryEntry[], rows = 3): {
+  count: number
+  keptPct: number | null
+  recent: HistoryEntry[]
+} {
+  return { count: entries.length, keptPct: summarize(entries).pointsPct, recent: entries.slice(0, rows) }
+}

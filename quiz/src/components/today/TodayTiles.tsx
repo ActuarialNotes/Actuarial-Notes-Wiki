@@ -1,6 +1,6 @@
 // The pieces of Today around the session card (docs/redesign-spec.md §4.1,
 // §4.2): the days left, the week, the Syllabus and Analytics tiles, and the
-// free plan's one row to Upgrade.
+// free plan's rows to Upgrade (pacing the plan, Quiz history).
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
@@ -425,6 +425,26 @@ export function PaceMyPlanRow({ to, dateLabel, className }: { to: string; dateLa
   )
 }
 
+/** Quiz history for a reader without Pro: one row to Upgrade, opened on it. */
+export function QuizHistoryLockedRow({ to, className }: { to: string; className?: string }) {
+  return (
+    <Link
+      to={to}
+      aria-label="Quiz history, a Pro feature"
+      data-testid="today-quiz-history"
+      className={cn(
+        'flex h-[52px] items-center gap-3 rounded-2xl border-[1.5px] border-border px-5 text-[15px] font-medium',
+        OUTLINE_TILE_PRESSABLE,
+        PRO_LOCKED_EDGE,
+        className,
+      )}
+    >
+      <Lock className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+      <span className="min-w-0 flex-1 truncate">Quiz history</span>
+      <ProBadge />
+    </Link>
+  )
+}
 
 /**
  * Analytics for a reader without Pro, on a wide screen: the panel's two cards

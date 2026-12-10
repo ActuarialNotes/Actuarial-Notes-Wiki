@@ -1,6 +1,6 @@
 // **Today** (docs/redesign-spec.md §4): the exam, the days to it, the weeks,
-// today's session with its one Start, and the Syllabus and Analytics, each of
-// which opens as an overlay on this page. A day picked in the week row takes
+// today's session with its one Start, the Syllabus and Analytics, each of
+// which opens as an overlay on this page, and Quiz history. A day picked in the week row takes
 // the session card's place with that day's plan.
 // Today is the first of the four places (lib/places.ts); its route is still
 // /dashboard.
@@ -23,6 +23,7 @@ import {
   AnalyticsLockedPanel,
   AnalyticsLockedTile,
   AnalyticsTile,
+  QuizHistoryLockedRow,
   DaysLeft,
   SyllabusTile,
   WeekRow,
@@ -81,6 +82,8 @@ import { upgradePath } from '@/lib/upgradeBenefits'
 // Lazy: none of these is on Today's first paint.
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
+const QuizHistoryTile = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryTile })))
+const QuizHistoryPanel = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryPanel })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
 const ClassTodayRow = lazy(() => import('@/components/today/ClassTodayRow').then(m => ({ default: m.ClassTodayRow })))
@@ -540,6 +543,20 @@ export default function Dashboard() {
   )
 
 
+  // Quiz history (Pro, docs/quiz-history.md): the exam in focus's last 30 days,
+  // read only for Pro; a free reader gets one row to Upgrade.
+  const historyCard = (layout: 'tile' | 'panel') => {
+    if (subscriptionLoading) return null
+    if (!isPro || !user) return <QuizHistoryLockedRow to={upgradePath('history')} />
+    if (!examLabel) return null
+    const Card = layout === 'tile' ? QuizHistoryTile : QuizHistoryPanel
+    return (
+      <Suspense fallback={<div className={layout === 'tile' ? 'h-[92px]' : 'h-[160px]'} />}>
+        <Card userId={user.id} examLabel={examLabel} />
+      </Suspense>
+    )
+  }
+
   // The exam's class with Ami (docs/classes.md): one per exam, on demand, under the podcast.
   const classRow = CLASSES_ENABLED && canUseClasses({ signedIn: !!user, email: user?.email }, CLASSES_OPEN_TO_ALL) && !subscriptionLoading && activeSyllabus && activeKey ? (
     <Suspense fallback={null}>
@@ -632,6 +649,7 @@ export default function Dashboard() {
                     <div className="max-w-[240px]">{analyticsTile}</div>
                   )}
                 </div>
+                <div className="border-t border-border pt-7">{historyCard('panel')}</div>
               </section>
             </div>
           ) : (
@@ -644,6 +662,7 @@ export default function Dashboard() {
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}
               </div>
+              <div className={cn('mt-2.5', dim)}>{historyCard('tile')}</div>
             </>
           )}
 

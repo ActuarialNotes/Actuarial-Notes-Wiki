@@ -73,8 +73,25 @@ describe('headerSearchHref', () => {
     expect(headerSearchHref('/practice/quiz', 'Exam P')).toBe('/search?tab=questions&exam=Exam+P&from=%2Fpractice%2Fquiz')
     expect(headerSearchHref('/', null)).toBe('/search?tab=questions&from=%2F')
   })
+  it("opens on the concepts of an exam's study guide, and of the exam a concept is read for", () => {
+    expect(headerSearchHref('/wiki/exam/Exam+P-1+(SOA)', 'Exam P')).toBe(
+      '/search?tab=concepts&on=Exam+P-1&from=%2Fwiki%2Fexam%2FExam%2BP-1%2B%28SOA%29',
+    )
+    expect(headerSearchHref('/wiki/concept/Bayes+Theorem?from=Exam+P-1+(SOA)', null)).toContain('tab=concepts&on=Exam+P-1&')
+  })
+  it('opens on concepts anywhere else in Learn', () => {
+    expect(headerSearchHref('/wiki', null, 'Exam P-1')).toBe('/search?tab=concepts&from=%2Fwiki')
+  })
+  it("opens on resources from Resources, on the shelf's exam", () => {
+    expect(headerSearchHref('/wiki/resources', null, 'Exam P-1')).toBe('/search?tab=resources&on=Exam+P-1&from=%2Fwiki%2Fresources')
+    expect(headerSearchHref('/wiki/resources?exam=Exam+FM-2', null, 'Exam P-1')).toContain('tab=resources&on=Exam+FM-2&')
+    expect(headerSearchHref('/wiki/resources?exam=all', null, 'Exam P-1')).toBe('/search?tab=resources&from=%2Fwiki%2Fresources%3Fexam%3Dall')
+  })
+  it('opens on tools from Apply', () => {
+    expect(headerSearchHref('/apply', null)).toBe('/search?tab=tools&from=%2Fapply')
+  })
   it('opens on All anywhere else', () => {
-    expect(headerSearchHref('/wiki/exam/Exam+P', 'Exam P')).toBe('/search?from=%2Fwiki%2Fexam%2FExam%2BP')
+    expect(headerSearchHref('/dashboard', 'Exam P')).toBe('/search?from=%2Fdashboard')
   })
 })
 

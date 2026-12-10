@@ -18,6 +18,10 @@
 
 import { foldText } from './appSearch'
 import { placeOf, type PlaceId } from './places'
+import { RESOURCES_ROUTE, examDisplayName } from './wikiRoutes'
+
+/** The Resources shelf's `?exam=` for every exam (`ALL_EXAMS` in lib/resourceFilters.ts). */
+const ALL_EXAMS_PARAM = 'all'
 
 /** Every kind of result the search finds. */
 export type SearchKind = 'exams' | 'concepts' | 'resources' | 'questions' | 'tools' | 'pages'
@@ -106,11 +110,17 @@ function placeOrder(place: PlaceId | null): SearchKind[] {
 }
 
 /** The search's address, opened from the page at `from` (path and query), already holding `query`. */
-export function searchHref(from: string, query = '', start: { tab?: string; exam?: string | null } = {}): string {
+export function searchHref(
+  from: string,
+  query = '',
+  start: { tab?: string; exam?: string | null; on?: readonly string[] } = {},
+): string {
   const params = new URLSearchParams()
   if (query.trim()) params.set('q', query.trim())
   if (start.tab) params.set('tab', start.tab)
   if (start.exam) params.append('exam', start.exam)
+  // The Concepts and Resources tabs' Exam filter (`EXAM_FILTER_PARAM` in lib/oneSearch.ts).
+  for (const exam of start.on ?? []) params.append('on', exam)
   const clean = cleanFrom(from)
   if (clean) params.set('from', clean)
   const qs = params.toString()
@@ -130,14 +140,32 @@ export function placeShown(pathname: string, search: string): PlaceId | null {
 }
 
 /**
- * Where the header's search opens from a page: on the questions of the exam
- * the page shows when it is opened from Practice (`bank`, "Exam P"), on All
- * with the page's own exam leading anywhere else.
+ * Where the header's search opens from a page: on the tab of what that page
+ * is about, filtered to the exam it shows.
+ *
+ *   - Practice: the questions of its exam (`bank`, "Exam P").
+ *   - An exam's study guide, or a concept read for one: that exam's concepts.
+ *   - Resources (the shelf or a resource's page): resources, on the shelf's
+ *     exam (`?exam=`, else `focusExam`, "Exam P-1"; none for `?exam=all`).
+ *   - Anywhere else in Learn: concepts.
+ *   - Apply: tools.
+ *   - Anywhere else: All, with the page's own exam leading.
  */
-export function headerSearchHref(from: string, bank: string | null): string {
-  const path = from.split(/[?#]/)[0]!
-  if (placeOf(path) !== 'practice') return searchHref(from)
-  return searchHref(from, '', { tab: 'questions', exam: bank })
+export function headerSearchHref(from: string, bank: string | null, focusExam: string | null = null): string {
+  const [path = '/', query = ''] = from.split('#')[0]!.split('?')
+  const place = placeOf(path)
+  if (place === 'practice') return searchHref(from, '', { tab: 'questions', exam: bank })
+  if (place === 'apply') return searchHref(from, '', { tab: 'tools' })
+  if (place !== 'learn') return searchHref(from)
+  const params = new URLSearchParams(query)
+  if (path === RESOURCES_ROUTE || path.startsWith('/wiki/resource/')) {
+    const named = params.getAll('exam').filter(Boolean)
+    const on = named.includes(ALL_EXAMS_PARAM) ? [] : named.length > 0 ? named : focusExam ? [focusExam] : []
+    return searchHref(from, '', { tab: 'resources', on })
+  }
+  const ctx = searchContextOf(from)
+  const on = ctx.examFile ? [examDisplayName(ctx.examFile)] : []
+  return searchHref(from, '', { tab: 'concepts', on })
 }
 
 // ─── The search as an overlay ─────────────────────────────────────────────────

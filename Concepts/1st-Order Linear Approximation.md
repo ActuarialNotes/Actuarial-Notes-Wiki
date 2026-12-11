@@ -19,20 +19,35 @@ verification:
   log: .verify/Concepts/1st-Order Linear Approximation.md
 ---
 
-The **1st-order linear approximation** (or first-order Taylor approximation) estimates the change in bond price for a small change in [[Yield Rate]] $\Delta j$, using [[Modified Duration]]:
-
-> $$\Delta P \approx -D_{Mod} \cdot P \cdot \Delta j$$
-
-> $$\frac{\Delta P}{P} \approx -D_{Mod} \cdot \Delta j = -\frac{D_{Mac}}{1+j} \cdot \Delta j$$
-
-- This approximation is accurate for small $\Delta j$ but underestimates price increases and overestimates price decreases for large shifts, because the price-yield relationship is convex
-- The [[Convexity]] term corrects for this curvature
-
 ![[Media/Figures/1st-Order_Linear_Approximation.svg|340]]
 
-> [!example]- Estimating Price Change {Example}
-> A bond has price \$$950$, modified duration $8.5$ years. Yields fall by 25 basis points ($\Delta j = -0.0025$).
->
-> > [!answer]-
-> > $$\Delta P \approx -8.5 \times 950 \times (-0.0025) = 8.5 \times 950 \times 0.0025 = 20.19$$
-> > The bond price increases by approximately \$$20.19$.
+The **1st-Order Linear Approximation** is an estimate of the [[Present Value|present value]] of a set of [[Cash Flow|cash flows]] at a new interest rate, from its present value and [[Modified Duration|modified duration]] at the current rate. It is also called the first-order modified approximation.
+
+At the current effective rate $i_0$, with present value $P(i_0)$ and modified duration $D_{\text{mod}}(i_0)$, the present value at a nearby rate $i$ is approximately
+
+> $$P(i) \approx P(i_0)\,\big[1 - (i - i_0)\,D_{\text{mod}}(i_0)\big]$$
+
+The estimate is the tangent line to $P(i)$ at $i_0$, the first-order Taylor approximation. It assumes the amounts and times of the cash flows do not change with the rate. Written as a relative change, it is
+
+> $$\frac{P(i) - P(i_0)}{P(i_0)} \approx -(i - i_0)\,D_{\text{mod}}(i_0)$$
+
+> [!example]- A 10-year annuity-immediate of $\$1{,}000$ a year has present value $7{,}023.5815$ and modified duration $4.6224963$ at 7%. What is its estimated present value at 6.5%? {Example}
+> - The change in rate is $i - i_0 = -0.005$.
+> - The estimate is $7{,}023.5815 \times (1 + 0.005 \times 4.6224963) = 7{,}185.91$.
+> - The exact present value at 6.5% is $1{,}000\,a_{\overline{10}\vert 0.065} = 7{,}188.83$, so the estimate is $0.04\%$ low.
+
+## Estimating from Macaulay duration
+
+When the [[Macaulay Duration|Macaulay duration]] is given, it is first converted with $D_{\text{mod}} = D_{\text{mac}} / (1 + i_0)$.
+
+> [!example]- A bond has a Macaulay duration of 7.5 years at an effective annual yield of 6%. By what percentage is its price estimated to change if the yield rises to 6.5%? {Example}
+> - The modified duration is $7.5 / 1.06 = 7.0755$.
+> - The relative change is $-0.005 \times 7.0755 = -0.0354$.
+> - The price is estimated to fall by $3.54\%$.
+
+## Accuracy of the estimate
+
+For cash flows whose amounts are all positive, the estimate is never above the exact present value, whether the rate rises or falls. The [[1st-Order Macaulay Approximation]] is always at least as close. The [[Convexity#Second-order approximation of present value|second-order approximation]] adds a convexity term for the curvature.
+
+> [!trap] Using Macaulay duration in place of modified duration
+> The formula needs $D_{\text{mod}}$. In the bond example above, using the Macaulay duration 7.5 gives a fall of $0.005 \times 7.5 = 3.75\%$ instead of $3.54\%$.

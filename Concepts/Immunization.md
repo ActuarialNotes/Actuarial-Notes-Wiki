@@ -24,29 +24,36 @@ verification:
   log: .verify/Concepts/Immunization.md
 ---
 
-**Immunization** is a [[Portfolio]] management strategy that protects the value of a surplus (assets minus liabilities) against adverse interest rate movements. The two main types are:
-
-- **[[Redington Immunization]]**: protects against small parallel yield shifts; requires three conditions
-- **[[Full Immunization]]**: protects against any single interest rate shift (up or down)
-
-**Redington Immunization conditions** (at current yield $i$):
-1. $PV(assets) = PV(liabilities)$
-2. $D_{Mac}(assets) = D_{Mac}(liabilities)$ ([[Duration Matching]])
-3. $C_{assets} > C_{liabilities}$ ([[Convexity]] of assets exceeds liabilities)
-
 ![[Media/Figures/Immunization.svg|340]]
 
-### What immunization assumes about the yield curve
+**Immunization** is structuring a [[Portfolio|portfolio]] of assets against the liabilities it funds so that a change in interest rates does not reduce the surplus, the present value of the assets less the present value of the liabilities. It is part of [[Asset-Liability Management|asset-liability management]], and the [[Asset-Liability Portfolio|asset-liability portfolio]] is what it protects.
 
-- Redington and full immunization are developed under a flat yield curve: one rate discounts the cash flows at every term, and a change in interest rates moves that single rate (a parallel shift of the curve).
-- Neither gives any guarantee when the yield curve shifts in a non-parallel way, for example when short-term rates move more than long-term rates.
-- The need to immunize comes from the chance that interest rates change, which exists whatever the current shape of the yield curve: an upward-sloping, flat or inverted curve does not reduce it.
+There are three strategies, from the least to the most restrictive:
 
-> [!example]- Verifying Redington Immunization {Example}
-> Assets: $PV = 10000$, $D_{Mac} = 5$, convexity $= 30$. Liabilities: $PV = 10000$, $D_{Mac} = 5$, convexity $= 25$. Is Redington immunization achieved?
+| Strategy | Conditions at the current rate | Protects the surplus against |
+| :--- | :--- | :--- |
+| [[Redington Immunization]] | equal present values, equal durations, asset convexity greater than liability convexity | small changes in the rate |
+| [[Full Immunization]] | equal present values, equal durations, asset cash flows before and after each liability | any immediate change in the rate |
+| [[Cash Flow Matching]] | asset cash flows equal to the liability cash flows at every date | any change in the rate, with no rebalancing |
+
+The first two conditions of Redington and full immunization are [[Duration Matching|duration matching]]. Together they make the surplus and its derivative with respect to the rate both zero. Either [[Macaulay Duration|Macaulay]] or [[Modified Duration|modified duration]] may be matched, since both are measured at the same rate. When an asset amount is unknown, the condition that the present values are equal is used to find it.
+
+> [!example]- Is this position Redington immunized? {Example}
+> The assets and the liabilities each have present value $\$10{,}000$ and Macaulay duration 5 at the current rate. The convexity of the assets is 30 and the convexity of the liabilities is 32.
 >
 > > [!answer]-
-> > Condition 1: $PV_A = PV_L = 10000$
-> > Condition 2: $D_{Mac,A} = D_{Mac,L} = 5$
-> > Condition 3: $C_A = 30 > C_L = 25$
-> > All three conditions are met — Redington immunization is achieved.
+> > - The present values are equal, so the first condition holds.
+> > - The durations are equal, so the second condition holds.
+> > - The convexity of the assets is less than that of the liabilities, so the third condition fails.
+> > - The position is not Redington immunized. A small change in the rate either way would leave the assets worth less than the liabilities.
+
+## Assumptions and limits
+
+Redington and full immunization are developed under a flat [[Yield Curve|yield curve]], in which one rate discounts every cash flow. A change in interest rates moves that one rate, which is a parallel shift of the curve. Neither gives any guarantee when the yield curve shifts in a non-parallel way. In practice the strategies also face these difficulties:
+
+- The rate $i$ at which to match is not always clear.
+- Redington immunization does not work well for large changes in $i$.
+- Short-term rates are more volatile than long-term rates.
+- The portfolio must be rebalanced often to keep the durations of the assets and liabilities equal.
+- The liability cash flows may not be known exactly and may have to be estimated.
+- Assets may not have maturities long enough to match the liabilities.

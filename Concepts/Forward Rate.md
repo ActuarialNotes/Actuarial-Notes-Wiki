@@ -19,20 +19,37 @@ verification:
   log: .verify/Concepts/Forward Rate.md
 ---
 
-A **forward rate** $f_{t_1, t_2}$ is the interest rate agreed upon today for an investment (or loan) beginning at a future time $t_1$ and maturing at time $t_2$. Forward rates are implied by the [[Yield Curve]] via [[Spot Rate]]s:
-
-> $$(1+s_{t_2})^{t_2} = (1+s_{t_1})^{t_1} \cdot (1+f_{t_1, t_2})^{t_2-t_1}$$
-
-> $$f_{t, t+1} = \frac{(1+s_{t+1})^{t+1}}{(1+s_t)^t} - 1$$
-
-- The second formula gives the one-period forward rate from time $t$ to $t+1$
-- Forward rates are used to price interest rate derivatives and to construct [[Yield Curve]]s from market data
-
 ![[Media/Figures/Forward_Rate.svg|340]]
 
-> [!example]- Computing a Forward Rate {Example}
-> The 1-year spot rate is $4\%$ and the 2-year spot rate is $5\%$. Find the 1-year forward rate for year 2.
->
-> > [!answer]-
-> > $$(1.05)^2 = (1.04)(1+f_{1,2}) \implies 1+f_{1,2} = \frac{(1.05)^2}{1.04} = \frac{1.1025}{1.04} = 1.0601$$
-> > $$f_{1,2} = 6.01\%$$
+A **Forward Rate** is an annual effective rate of interest, implied by today's [[Spot Rate|spot rates]], for an investment that starts at a future time and lasts for a set term. An $m$-year spot rate that comes into effect $t$ years in the future is called the "$m$-year forward rate, deferred $t$ years" or the "$m$-year forward rate, starting in $t$ years", written $f_{t,m}$. It is the rate that can be locked in today for that future period.
+
+Investing for $t + m$ years at the $(t+m)$-year spot rate must accumulate to the same amount as investing for $t$ years at the $t$-year spot rate and then for $m$ years at the forward rate:
+
+> $$(1+s_{t+m})^{t+m} = (1+s_t)^t\,(1+f_{t,m})^m$$
+
+Solving for the forward rate, it is
+
+> $$f_{t,m} = \left[\frac{(1+s_{t+m})^{t+m}}{(1+s_t)^t}\right]^{1/m} - 1$$
+
+> [!example]- With spot rates $s_2 = 4\%$ and $s_4 = 6\%$, what is the 2-year forward rate deferred 2 years? {Example}
+> - The investment runs from time 2 to time 4, so $t = 2$ and $m = 2$.
+> - $(1 + f_{2,2})^2 = 1.06^4 / 1.04^2 = 1.262477 / 1.0816 = 1.167231$.
+> - $f_{2,2} = 1.167231^{1/2} - 1 = 8.04\%$.
+
+## One-year forward rates
+
+The one-year forward rate deferred $t$ years, from time $t$ to time $t+1$, is written $f_t$. It is
+
+> $$f_t = \frac{(1+s_{t+1})^{t+1}}{(1+s_t)^t} - 1$$
+
+- $f_0 = s_1$.
+
+With $P(t)$ the price of a zero-coupon bond paying 1 at time $t$, this is $f_t = P(t)/P(t+1) - 1$. The rate for the $n$th year runs from time $n-1$ to time $n$, so it is $f_{n-1}$.
+
+> [!example]- With spot rates $s_2 = 4\%$ and $s_3 = 5.5\%$, what is the one-year forward rate for the third year? {Example}
+> - The third year runs from time 2 to time 3, so the rate is $f_2$.
+> - $1 + f_2 = 1.055^3 / 1.04^2 = 1.174241 / 1.0816 = 1.085652$.
+> - $f_2 = 8.57\%$.
+
+> [!trap] The $n$th year starts at time $n - 1$
+> The forward rate for the fifth year is $f_4$, from time 4 to time 5. Using $f_5$ prices the sixth year.

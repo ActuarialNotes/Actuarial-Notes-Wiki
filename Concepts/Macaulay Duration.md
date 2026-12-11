@@ -22,39 +22,72 @@ verification:
   log: .verify/Concepts/Macaulay Duration.md
 ---
 
-**Macaulay duration** $D_{Mac}$ is the weighted-average time to receipt of a bond's cash flows, where each cash flow is weighted by its [[Present Value]] as a fraction of total price:
-
-> $$D_{Mac} = \frac{\displaystyle\sum_{t=1}^{n} t \cdot C_t \cdot v^t}{\displaystyle\sum_{t=1}^{n} C_t \cdot v^t}$$
-
-> $$= \frac{\displaystyle\sum_{t} t \cdot \text{PV}(C_t)}{P}$$
-
-- where $v = 1/(1+j)$ and $P$ is the bond price; Macaulay duration is measured in time units (years)
-- The relationship to [[Modified Duration]] is $D_{Mod} = D_{Mac}/(1+j)$
-- For a level [[Perpetuity]]-immediate — payments of 1 at the **end** of each period, forever — $D_{Mac} = (1+j)/j = 1/d$ periods. The formula depends on that timing: a perpetuity-due pays each amount one period sooner, so it does not apply there
-
 ![[Media/Figures/Macaulay_Duration.svg|340]]
 
-### Standard streams in annuity symbols
+The **Macaulay Duration** of a set of [[Cash Flow|cash flows]] is the average time at which they are paid, each time weighted by the [[Present Value|present value]] of the cash flow paid then. On Exam FM, "duration" alone means Macaulay duration.
 
-- Scaling every cash flow by the same constant leaves the Macaulay duration unchanged, because the constant cancels between the numerator and the price.
-- For a level annuity-immediate of $n$ payments the payment cancels, so $D_{Mac} = (Ia)_{\overline{n}|} / a_{\overline{n}|}$ periods.
-- For a coupon bond with coupon $Fr$, redemption value $C$ and price $P$, $D_{Mac} = \left[Fr\,(Ia)_{\overline{n}|j} + n\,C\,v^n\right] / P$ coupon periods.
+For cash flows $R_t$ at times $t$, valued at an effective rate of interest $i$ per period, the Macaulay duration is
 
-> $$D_{Mac}^{\text{bond}} = \frac{Fr\,(Ia)_{\overline{n}|j} + n\,C\,v^n}{P}$$
+> $$D_{\text{mac}} = \frac{\sum_t t\,R_t\,(1+i)^{-t}}{\sum_t R_t\,(1+i)^{-t}}$$
 
-- A bond bought at par (coupon rate equal to the yield rate, $Fr = Cj$, so $P = C$) has a Macaulay duration of $\ddot{a}_{\overline{n}|j}$ coupon periods, since $j\,(Ia)_{\overline{n}|j} + n\,v^n = \ddot{a}_{\overline{n}|j}$.
-- A level perpetuity-due (first payment now) pays each amount one period sooner than the perpetuity-immediate, so its Macaulay duration is $1/d - 1 = 1/j$ periods.
-- For bonds of the same term and yield, a higher coupon rate puts more present-value weight on the early coupons and less on the redemption payment, so it lowers the Macaulay duration; a zero-coupon bond, the extreme, has duration equal to its term.
+- The denominator is the present value of the cash flows, $P(i)$. For a bond it is the [[Bond Price|price]].
+- $D_{\text{mac}}$ is measured in periods of the rate $i$.
 
-### Moving the stream in time
+Each cash flow's weight is its present value as a share of the total, so multiplying every cash flow by the same amount leaves the Macaulay duration unchanged. A single payment due at time $t$ has a Macaulay duration of $t$, whatever the rate.
 
-- Deferring every cash flow by $k$ periods adds exactly $k$ to the Macaulay duration (and $k/(1+j)$ to the modified duration), because every time in the weighted average shifts by $k$ while the weights stay the same.
-- At an unchanged yield, the duration of the remaining cash flows falls one-for-one with time elapsed between payment dates: $s$ periods later, provided no payment has been made in between (up to just before the next payment), it is the earlier duration minus $s$.
-- Immediately after a payment is made, that payment drops out and the duration is recomputed from the remaining cash flows only, so it jumps up — a payment due now adds to the price but nothing to the numerator.
-
-> [!example]- Macaulay Duration of a Bond {Example}
-> A 2-year bond pays $100$ per year plus $1000$ at maturity, priced at $j = 5\%$. Find $D_{Mac}$.
+> [!example]- At $i = 5\%$, what is the Macaulay duration of payments of $\$2{,}000$ at time 3 and $\$5{,}000$ at time 10? {Example}
 >
-> > [!answer]-
-> > $\text{PV}_1 = 100/1.05 = 95.24$, $\text{PV}_2 = 1100/1.05^2 = 997.73$. $P = 95.24 + 997.73 = 1092.97$.
-> > $$D_{Mac} = \frac{1 \times 95.24 + 2 \times 997.73}{1092.97} = \frac{95.24 + 1995.46}{1092.97} = \frac{2090.70}{1092.97} = 1.913 \text{ years}$$
+> | Time $t$ | Cash flow | Present value | $t \times$ present value |
+> | ---: | ---: | ---: | ---: |
+> | 3 | 2,000 | 1,727.68 | 5,183.03 |
+> | 10 | 5,000 | 3,069.57 | 30,695.66 |
+> | Total | | 4,797.24 | 35,878.69 |
+>
+> - Each present value is the cash flow times $(1.05)^{-t}$.
+> - The Macaulay duration is $35{,}878.69 / 4{,}797.24 = 7.479$ years.
+
+## Macaulay duration and modified duration
+
+Differentiating the present value term by term, a cash flow $R_t$ at time $t$ contributes $-t\,R_t\,(1+i)^{-t-1}$ to the derivative $P'(i)$. So the Macaulay duration is $1 + i$ times the [[Modified Duration|modified duration]]:
+
+> $$D_{\text{mac}} = (1+i)\,D_{\text{mod}} = -(1+i)\,\frac{P'(i)}{P(i)}$$
+
+> [!example]- A bond's modified duration is 7.2 at an effective annual yield of 4%. What is its Macaulay duration? {Example}
+> - The Macaulay duration is the modified duration times $1 + i$.
+> - $D_{\text{mac}} = 7.2 \times 1.04 = 7.488$ years.
+
+## Macaulay duration of a coupon bond
+
+A [[Bonds|bond]] with face amount $F$, coupon rate $r$ per period, redemption value $C$ and $n$ coupon periods left pays $Fr$ at times $1$ to $n$ and $C$ at time $n$. At a yield rate $i$ per coupon period, its Macaulay duration is
+
+> $$D_{\text{mac}} = \frac{Fr\,(Ia)_{\overline{n}\vert i} + n\,C\,v^n}{Fr\,a_{\overline{n}\vert i} + C\,v^n}$$
+
+- $(Ia)_{\overline{n}\vert i} = \frac{\ddot{a}_{\overline{n}\vert i} - n\,v^n}{i}$ is the present value of an [[Arithmetic Increasing Annuity|increasing annuity-immediate]] paying $1, 2, \ldots, n$.
+- $v = \frac{1}{1+i}$.
+
+The duration comes out in coupon periods. For a bond with semiannual coupons, divide it by 2 to give years.
+
+> [!example]- What is the Macaulay duration of a $\$1{,}000$ 3-year bond with 8% coupons paid semiannually, at a yield of 6% convertible semiannually? {Example}
+> - The coupon is $Fr = 40$ per half-year, $i = 0.03$ and $n = 6$.
+> - $a_{\overline{6}\vert 0.03} = 5.417191$, $(Ia)_{\overline{6}\vert 0.03} = 18.493388$ and $v^6 = 0.837484$.
+> - The price is $40 \times 5.417191 + 1{,}000 \times 0.837484 = 1{,}054.17$.
+> - The numerator is $40 \times 18.493388 + 6 \times 1{,}000 \times 0.837484 = 5{,}764.64$.
+> - The duration is $5{,}764.64 / 1{,}054.17 = 5.4684$ half-years, which is $2.734$ years.
+
+## Macaulay duration of an annuity and a perpetuity
+
+For a level [[Annuity Immediate|annuity-immediate]] the payment cancels, so its Macaulay duration is
+
+> $$D_{\text{mac}} = \frac{(Ia)_{\overline{n}\vert}}{a_{\overline{n}\vert}}$$
+
+As $n$ grows without limit this becomes the Macaulay duration of a level [[Perpetuity|perpetuity]]-immediate:
+
+> $$D_{\text{mac}} = \frac{1+i}{i} = \frac{1}{d}$$
+
+- $d = \frac{i}{1+i}$ is the effective rate of discount.
+
+Its modified duration is $\frac{1}{i}$. A level perpetuity-due pays every amount one period sooner, so its Macaulay duration is one less, $\frac{1}{i}$.
+
+> [!example]- A level perpetuity-immediate has a Macaulay duration of 21 years. What is the interest rate, and what is its modified duration? {Example}
+> - Setting $\frac{1+i}{i} = 1 + \frac{1}{i} = 21$ gives $i = \frac{1}{20} = 5\%$.
+> - The modified duration is $\frac{1}{i} = 20$ years.

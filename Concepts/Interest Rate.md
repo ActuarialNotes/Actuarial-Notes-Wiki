@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f3ffe1fe76201c965fc2577a8836f906ac67d74dad2de98fe230a8151d323944
+  content_hash: sha256:e12f1fa5c7a92b796876ec9f7be8cf730c894a18631f68502f230de59d83ae82
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.22, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
@@ -16,21 +16,55 @@ verification:
   log: .verify/Concepts/Interest Rate.md
 ---
 
-The **interest rate** (or rate of interest) $i$ is the amount of interest earned per unit of principal per unit of time. Under [[Compound Interest]], $1$ invested grows to $(1+i)^n$ after $n$ periods.
-
-- The interest rate connects [[Present Value]] and [[Future Value]]:
-
-> $$\text{FV} = \text{PV} \cdot (1+i)^n$$
-
-> $$\text{PV} = \frac{\text{FV}}{(1+i)^n}$$
-
-- The **effective annual interest rate** is the interest earned over a year per unit invested at the start of the year, however often interest is credited during the year — an account credited quarterly whose balance grows 4.5% a year has an effective annual rate of 4.5%. SOA denotes it $i$, and a nominal rate convertible $m$ times a year $i^{(m)}$.
-- Related measures include the [[Nominal Interest Rate|nominal rate]] convertible $m$-thly, the [[Discount Rate]], and the [[Force of Interest]].
-
 ![[Media/Figures/Interest_Rate.svg|340]]
 
-> [!example]- Finding the Interest Rate {Example}
-> An investment of $5{,}000$ grows to $6{,}802.44$ in 5 years under compound interest. Find the annual effective interest rate.
->
-> > [!answer]-
-> > $$6802.44 = 5000(1+i)^5 \implies (1+i)^5 = 1.36049 \implies i = 1.36049^{1/5} - 1 = 0.0635 = 6.35\%$$
+An **Interest Rate** is [[Interest|interest]] expressed as a share of the [[Principal|principal]] it is earned on, over a stated period. The rate of interest for a period is the interest earned during the period divided by the amount invested at its start:
+
+> $$i = \frac{A(1) - A(0)}{A(0)}$$
+
+- $A(t)$ is the amount at time $t$.
+
+On the exam a rate is annual unless the question says otherwise. The annual [[Effective Rate|effective rate]] is the percentage by which a balance grows over a full year, however often interest is credited within the year. Interest paid on a principal $P$ at the end of each year at effective rate $i$ is $Pi$ a year.
+
+> [!example]- An account credits interest quarterly, and a balance of $\$2{,}000$ grows to $\$2{,}090$ in a year. What is the annual effective rate? {Example}
+> - The interest earned in the year is $2{,}090 - 2{,}000 = 90$.
+> - The annual effective rate is $90 / 2{,}000 = 4.5\%$, whatever the quarterly credits were.
+
+## Measures of an interest rate
+
+One rate of growth can be quoted in several ways, and each has its own page:
+
+| Measure | Symbol |
+| :--- | :--- |
+| Effective rate of interest | $i$ |
+| Effective rate of discount | $d$ |
+| Nominal rate of interest payable $m$ times a year | $i^{(m)}$ |
+| Nominal rate of discount payable $m$ times a year | $d^{(m)}$ |
+| Force of interest | $\delta$, or $\delta_t$ when it varies |
+| Real rate of interest | $i'$ |
+
+The pages are [[Effective Rate]], [[Effective Discount Rate]], [[Nominal Interest Rate Convertible m-thly]], [[Nominal Discount Rate Convertible m-thly]], [[Force of Interest]] and [[Real Rate of Interest]]. Two measures are equivalent when they give the same accumulated value over the same time.
+
+## Solving for an unknown rate
+
+Under [[Compound Interest|compound interest]], an amount $P$ at time 0 accumulates to $P(1+i)^n$ after $n$ years. Given the amount and its accumulated value $Q$, the effective rate is
+
+> $$i = \left(\frac{Q}{P}\right)^{1/n} - 1$$
+
+The same rate gives the [[Present Value|present value]] of $Q$ due in $n$ years as $Q/(1+i)^n$. The annual yield of an investment is the constant annual effective rate that grows the amount invested to its total accumulated value. Two investments with different payments are compared by their total accumulated value at the end of the term per unit invested.
+
+When two ways of investing must give the same result, their accumulated values are set equal and the equation is solved for the rate, taking the $n$th root of the accumulation factor. Given the discount factor for $n$ years, $v^n = (1+i)^{-n}$, the rate is $i = (v^n)^{-1/n} - 1$.
+
+> [!example]- $\$5{,}000$ grows to $\$6{,}802.44$ in 5 years under compound interest. What is the annual effective rate? {Example}
+> - The accumulation factor over 5 years is $6{,}802.44 / 5{,}000 = 1.360488$.
+> - The annual effective rate is $1.360488^{1/5} - 1 = 6.35\%$.
+
+A zero-coupon bond that pays 1 at time $n$ for a price $P$ gives the $n$-year [[Spot Rate|spot rate]] the same way: $s_n = P^{-1/n} - 1$.
+
+> [!example]- A zero-coupon bond paying $\$1$ in 4 years costs $\$0.80$. What is the 4-year spot rate? {Example}
+> - The price satisfies $0.80 = (1 + s_4)^{-4}$.
+> - $s_4 = 0.80^{-1/4} - 1 = 5.74\%$.
+
+## Components of an interest rate
+
+The rate a lender charges reflects the risk that the borrower does not repay, and rates tend to move with the rate of inflation. The CIA's syllabus for the ACIA Capstone Exam lists the components of an interest rate as the [[Real Rate of Interest|real risk-free rate]], the inflation rate, the default risk premium, the liquidity premium and the maturity risk premium.

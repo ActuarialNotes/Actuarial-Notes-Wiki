@@ -18,19 +18,44 @@ verification:
   log: .verify/Concepts/Portfolio.md
 ---
 
-A **portfolio** is a collection of financial assets (bonds, stocks, cash flows) held together. In the context of Exam FM, portfolio analysis focuses on:
-
-- **[[Yield Rate]] of a portfolio**: the internal rate of return of the combined cash flows
-- **[[Duration]] of a portfolio**: the weighted average of individual asset durations, weighted by market values
-- **[[Convexity]] of a portfolio**: the weighted average of individual convexities
-- **[[Immunization]]**: structuring a portfolio so its value is protected against interest rate changes
-
-> $$D_{Mod}^{\text{portfolio}} = \frac{\sum_i P_i \cdot D_{Mod,i}}{\sum_i P_i}$$
-
 ![[Media/Figures/Portfolio.svg|340]]
 
-> [!example]- Portfolio Duration {Example}
-> A portfolio has \$$40{,}000$ in a bond with modified duration 3 years and \$$60{,}000$ in a bond with modified duration 8 years. Find the portfolio's modified duration.
+A **Portfolio** is a collection of assets held together, such as bonds, stocks or other sets of [[Cash Flow|cash flows]]. At an interest rate $i$, its value is the sum of the present values of its assets.
+
+For assets $k = 1, \ldots, n$ with present values (prices) $P_k(i)$, the value of the portfolio is
+
+> $$P(i) = P_1(i) + P_2(i) + \cdots + P_n(i)$$
+
+The [[Yield Rate|yield rate]] of a portfolio is the rate at which the present value of all its cash flows together equals the price paid for it.
+
+## Duration of a portfolio
+
+When every asset is valued at the same rate, the duration of the portfolio is the average of the assets' durations, each weighted by its share of the portfolio's value:
+
+> $$D = \frac{\sum_k P_k(i)\,D_k}{\sum_k P_k(i)}$$
+
+- $D_k$ is the duration of asset $k$, [[Macaulay Duration|Macaulay]] or [[Modified Duration|modified]]. The portfolio's duration is of the same kind.
+
+The amount invested in each asset is its present value, so it is the asset's weight. For a portfolio of zero-coupon bonds, each $D_k$ is the bond's term, so the portfolio's Macaulay duration is the average of the terms weighted by the amounts invested.
+
+> [!example]- What is the Macaulay duration of this portfolio? {Example}
+> At one yield rate, $\$2{,}000$ is invested in a bond with Macaulay duration 4, $\$3{,}000$ in one with duration 9 and $\$5{,}000$ in one with duration 12.
 >
 > > [!answer]-
-> > $$D_{Mod}^{\text{portfolio}} = \frac{40000 \times 3 + 60000 \times 8}{40000 + 60000} = \frac{120000 + 480000}{100000} = 6.0 \text{ years}$$
+> > - The portfolio is worth $2{,}000 + 3{,}000 + 5{,}000 = 10{,}000$.
+> > - The weighted sum of durations is $2{,}000 \times 4 + 3{,}000 \times 9 + 5{,}000 \times 12 = 95{,}000$.
+> > - The duration is $95{,}000 / 10{,}000 = 9.5$.
+
+With no asset sold short, the weights lie between 0 and 1, so the portfolio's duration lies between the shortest and the longest of the assets' durations. A target duration needs at least one asset with a longer duration and one with a shorter one.
+
+## Convexity of a portfolio
+
+In the same way, the [[Convexity|convexity]] of a portfolio is the average of the assets' convexities, each weighted by its share of the portfolio's value:
+
+> $$\text{Conv} = \frac{\sum_k P_k(i)\,\text{Conv}_k}{\sum_k P_k(i)}$$
+
+- $\text{Conv}_k$ is the convexity of asset $k$, modified or Macaulay.
+
+> [!example]- If the three bonds above have convexities 20, 90 and 160, what is the convexity of the portfolio? {Example}
+> - The weighted sum is $2{,}000 \times 20 + 3{,}000 \times 90 + 5{,}000 \times 160 = 1{,}110{,}000$.
+> - The convexity is $1{,}110{,}000 / 10{,}000 = 111$.

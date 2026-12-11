@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7c8976a24defd2db6ef00dea123fcf3bf8ce6dd77293e188c1c80bdcf2b158b0
+  content_hash: sha256:fb08e8c285332e5c3100849fb1c1c7c2f7aad170ea94bbd88afa431259044a31
   sources:
     - "SOA, Notation and terminology used for Exam FM (rev. Dec 2025), PDF p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, Topic 1 Time Value of Money, learning outcomes a)-c), PDF p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
@@ -16,18 +16,32 @@ verification:
   log: .verify/Concepts/Convertible m-thly.md
 ---
 
-A [[Nominal Interest Rate]] is **convertible $m$-thly** (or compounded $m$ times per year) when interest is credited $m$ times per year at the periodic rate $i^{(m)}/m$. The equivalent effective annual rate is:
-
-> $$1 + i = \left(1 + \frac{i^{(m)}}{m}\right)^m$$
-
-- Common cases: $m=2$ (semi-annual), $m=4$ (quarterly), $m=12$ (monthly), $m=365$ (daily).
-- As $m \to \infty$, the nominal rate convertible $m$-thly approaches continuous compounding and the [[Force of Interest]] $\delta = \ln(1+i)$.
-
 ![[Media/Figures/Convertible_m-thly.svg|340]]
 
-> [!example]- Monthly Rate to Annual Effective Rate {Example}
-> A savings account pays a nominal rate of 6% convertible monthly ($m=12$). Find the equivalent effective annual rate.
->
-> > [!answer]-
-> > $$1 + i = \left(1 + \frac{0.06}{12}\right)^{12} = (1.005)^{12} = 1.06168$$
-> > $$i = 6.168\%$$
+A rate is **Convertible m-thly** when interest is paid, and reinvested, $m$ times in each period the rate is quoted for. Each $\frac{1}{m}$ of the period is an interest conversion period, and the rate per conversion period is the quoted rate divided by $m$. "Payable $m$-thly" and "compounded $m$ times a year" mean the same.
+
+| Words in a question | $m$ | Conversion period |
+| :--- | ---: | :--- |
+| Convertible semiannually | 2 | half a year |
+| Convertible quarterly | 4 | 3 months |
+| Convertible monthly | 12 | 1 month |
+| Convertible daily | 365 | 1 day |
+
+A rate of interest convertible $m$-thly is the [[Nominal Interest Rate Convertible m-thly|nominal interest rate]] $i^{(m)}$, paid at the end of each conversion period. A rate of discount convertible $m$-thly is the [[Nominal Discount Rate Convertible m-thly|nominal discount rate]] $d^{(m)}$, paid at the start of each one. Over $t$ years at $i^{(m)}$ there are $mt$ conversion periods, so 1 accumulates to
+
+> $$\left(1 + \frac{i^{(m)}}{m}\right)^{mt}$$
+
+A rate convertible $m$-thly is equivalent to the annual effective rate $i$ with $1 + i = \left(1 + i^{(m)}/m\right)^m$. It is equivalent to the [[Force of Interest|force of interest]] $\delta = m \ln\left(1 + i^{(m)}/m\right)$.
+
+> [!example]- At 7% convertible semiannually, what is the present value of $\$8{,}000$ due in 5 years, and at 7% payable in advance and convertible semiannually? {Example}
+> - At 7% convertible semiannually, the rate is $3.5\%$ for each of 10 half-years: $8{,}000 \times 1.035^{-10} = 5{,}671.35$.
+> - At 7% payable in advance, the discount rate is $3.5\%$ for each of 10 half-years: $8{,}000 \times 0.965^{10} = 5{,}602.26$.
+
+## Payments made more or less often than interest is converted
+
+When payments are made at a different frequency from the conversion period, the rate is first turned into the [[Effective Rate|effective rate]] for the payment period. A rate $j$ per conversion period gives $(1+j)^k - 1$ over $k$ conversion periods. An annual effective rate $i$ gives the monthly rate $j$ by solving $(1+j)^{12} = 1 + i$.
+
+> [!example]- Payments are monthly, and the rate is 8% convertible quarterly. What is the effective rate per month? {Example}
+> - The rate per quarter is $2\%$.
+> - A quarter is 3 months, so the monthly rate $j$ satisfies $(1+j)^3 = 1.02$.
+> - $j = 1.02^{1/3} - 1 = 0.6623\%$.

@@ -15,56 +15,50 @@ verification:
   log: .verify/Concepts/Full Immunization.md
 ---
 
-**Full immunization** protects an [[Asset-Liability Portfolio|asset-liability position]] against **any** immediate change in the interest rate — small or large, up or down — in contrast to [[Redington Immunization]], which only covers small changes. A single liability $L$ due at time $T$ is fully immunized when all three conditions hold:
-
-1. $PV(\text{assets}) = PV(\text{liability})$ at the current rate $i$
-2. The [[Duration]] of the assets equals the duration of the liability ([[Duration Matching]])
-3. There is an asset cash flow before the liability date and one after it
-
-With two zero-coupon assets, $A$ at time $T-a$ and $B$ at time $T+b$, conditions 1 and 2 are the two equations
-
-> $$A\,v^{T-a} + B\,v^{T+b} = L\,v^{T}$$
-
-> $$(T-a)\,A\,v^{T-a} + (T+b)\,B\,v^{T+b} = T\,L\,v^{T}$$
-
-- $v = 1/(1+i)$; condition 3 is $a > 0$ and $b > 0$
-- Dividing through by $v^T$ reduces them to $A(1+i)^{a} + B(1+i)^{-b} = L$ and $a\,A(1+i)^{a} = b\,B(1+i)^{-b}$
-- Under these conditions the surplus $PV_A - PV_L$ is zero at $i$ and positive at every other rate, whichever way the rate moves
-- For several liabilities, repeat the construction for each one: two asset cash flows per liability. As with Redington immunization, the portfolio must be rebalanced periodically to keep the durations equal
-
 ![[Media/Figures/Full_Immunization.svg|340]]
 
-> [!example]- Full Immunization Setup {Example}
-> A single liability of $L$ is due at time $T$. Show how to fully immunize with two assets.
->
-> > [!answer]-
-> > Purchase two zero-coupon bonds: one maturing before $T$ (at time $T_1 < T$) and one after $T$ (at time $T_2 > T$), with amounts $A_1$ and $A_2$ such that $A_1 v^{T_1} + A_2 v^{T_2} = L v^T$ **and** the durations match, $T_1 A_1 v^{T_1} + T_2 A_2 v^{T_2} = T L v^T$. Present values and durations matched, with the liability bracketed by the two asset dates, the surplus rises whichever way the rate moves.
+**Full Immunization** is arranging assets against a liability so that the surplus, the present value of the assets less the present value of the liability, is zero at the current interest rate and positive after any immediate change in the rate, however large. [[Redington Immunization]] protects only against small changes.
 
-> [!example]- Immunizing a 15-Year Liability with 10- and 20-Year Zeros {Example}
-> An investor owes $1{,}000$ in 15 years. Zero-coupon bonds of every term yield $4\%$. Find the maturity values $A$ (10-year) and $B$ (20-year) that fully immunize the liability, and the surplus if the rate immediately moves to $2\%$ or $6\%$.
+A single liability due at time $T$ is fully immunized at the current rate $i$ when
+
+1. The present value of the assets equals the present value of the liability.
+2. The [[Duration Matching|duration of the assets equals the duration of the liability]].
+3. There is an asset cash flow before time $T$ and one after it.
+
+The third condition makes the assets' [[Convexity|convexity]] greater than the liability's, so a fully immunized position is also Redington immunized.
+
+With an amount $A$ received at time $T - a$ and an amount $B$ at time $T + b$, funding a liability $L$ due at time $T$, conditions 1 and 2 are
+
+> $$A\,(1+i)^{a} + B\,(1+i)^{-b} = L$$
+
+> $$a\,A\,(1+i)^{a} = b\,B\,(1+i)^{-b}$$
+
+- $a > 0$ and $b > 0$, which is condition 3.
+
+These are the two conditions with every cash flow valued at time $T$, the liability's date. Valuing at time $T$ instead of time 0 multiplies every present value by $(1+i)^T$, which changes neither condition. The second equation says the derivative of the surplus with respect to $i$ is zero.
+
+> [!example]- What amounts at times 5 and 12 fully immunize the liability, and what is the surplus if the rate moves at once to 3% or 7%? {Example}
+> A liability of $\$5{,}000$ is due at time 8, valued at an effective rate of 5%. The assets are zero-coupon bonds maturing at times 5 and 12.
 >
 > > [!answer]-
-> > Here $a = b = 5$, so the reduced equations are
-> > $$
-> > \begin{align*}
-> > A(1.04)^{5} + B(1.04)^{-5} &= 1{,}000 \\
-> > 5A(1.04)^{5} &= 5B(1.04)^{-5}
-> > \end{align*}
-> > $$
-> > Each term is therefore $500$:
-> > $$
-> > \begin{align*}
-> > A &= 500(1.04)^{-5} = 410.96 \\
-> > B &= 500(1.04)^{5} = 608.33
-> > \end{align*}
-> > $$
-> > At $4\%$ both sides are worth $1{,}000(1.04)^{-15} = 555.26$. After an immediate move:
-> > $$
-> > \begin{align*}
-> > i = 2\%:\ \ 410.96(1.02)^{-10} + 608.33(1.02)^{-20} &= 746.52 \\
-> > 1{,}000(1.02)^{-15} &= 743.01 \\
-> > i = 6\%:\ \ 410.96(1.06)^{-10} + 608.33(1.06)^{-20} &= 419.16 \\
-> > 1{,}000(1.06)^{-15} &= 417.27
-> > \end{align*}
-> > $$
-> > The surplus is $3.50$ at $2\%$ and $1.89$ at $6\%$ — positive in both directions.
+> > - Here $a = 3$ and $b = 4$. Write $X = A\,(1.05)^3$ and $Y = B\,(1.05)^{-4}$, the bonds' values at time 8.
+> > - The equations are $X + Y = 5{,}000$ and $3X = 4Y$, so $X = 2{,}857.14$ and $Y = 2{,}142.86$.
+> > - The maturity amounts are $A = 2{,}857.14\,(1.05)^{-3} = 2{,}468.11$ and $B = 2{,}142.86\,(1.05)^{4} = 2{,}604.66$.
+> > - At 5% the assets and the liability are both worth $5{,}000\,(1.05)^{-8} = 3{,}384.20$.
+> > - At 3% the assets are worth $3{,}955.86$ and the liability $3{,}947.05$, a surplus of $8.82$.
+> > - At 7% the assets are worth $2{,}916.23$ and the liability $2{,}910.05$, a surplus of $6.18$.
+
+The two equations can also be solved for the time of an asset, when its amount is unknown too.
+
+> [!example]- What single later payment fully immunizes this liability? {Example}
+> A liability of $\$1{,}000$ is due at time 6, valued at 5%. An asset pays $\$345.54$ at time 3.
+>
+> > [!answer]-
+> > - With $a = 3$, the earlier asset's value at time 6 is $345.54\,(1.05)^3 = 400$.
+> > - The first equation gives the later payment's value at time 6 as $1{,}000 - 400 = 600$.
+> > - The second gives $3 \times 400 = b \times 600$, so $b = 2$ and the payment is due at time 8.
+> > - Its amount is $600\,(1.05)^{2} = 661.50$.
+
+## Several liabilities
+
+For several liabilities, the construction is repeated for each one, with two asset cash flows for each liability. Like a Redington-immunized portfolio, a fully immunized one must be rebalanced periodically to keep the durations of the assets and liabilities equal. The protection is against a change in the one rate of a flat [[Yield Curve|yield curve]], a parallel shift.

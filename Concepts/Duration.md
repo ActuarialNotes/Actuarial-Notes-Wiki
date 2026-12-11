@@ -13,23 +13,37 @@ verification:
   log: .verify/Concepts/Duration.md
 ---
 
-**Duration** measures the weighted-average time of a bond's (or portfolio's) cash flows, and quantifies its sensitivity to interest rate changes. Two main types:
-
-- **[[Macaulay Duration]]** $D_{Mac}$: weighted-average time of cash flows, weighted by present value
-- **[[Modified Duration]]** $D_{Mod}$: approximate percentage decrease in price per unit increase in yield
-
-On Exam FM, "duration" means Macaulay duration unless the question says otherwise.
-
-> $$D_{Mod} = \frac{D_{Mac}}{1+j} = -\frac{1}{P}\frac{dP}{dj}$$
-
-- where $j$ is the [[Yield Rate]] per period; a longer duration means higher interest rate sensitivity
-- Duration is the foundation for [[Immunization]] and [[Duration Matching]]
-
 ![[Media/Figures/Duration.svg|340]]
 
-> [!example]- Duration and Price Change {Example}
-> A bond has modified duration of 6 years. Yields rise by 0.5%. Estimate the percentage change in price.
+**Duration** is a measure of how much the present value of a set of [[Cash Flow|cash flows]] changes when the [[Interest Rate|interest rate]] changes. There are two measures, [[Macaulay Duration|Macaulay duration]] and [[Modified Duration|modified duration]]. On Exam FM, "duration" alone means Macaulay duration.
+
+For cash flows $R_t$ at times $t$, valued at an effective rate of interest $i$, the present value is $P(i) = \sum_t R_t\,(1+i)^{-t}$. The Macaulay duration is
+
+> $$D_{\text{mac}} = \frac{\sum_t t\,R_t\,(1+i)^{-t}}{\sum_t R_t\,(1+i)^{-t}}$$
+
+and the modified duration is
+
+> $$D_{\text{mod}} = -\frac{P'(i)}{P(i)}$$
+
+- $P'(i)$ is the derivative of the present value with respect to $i$.
+
+Macaulay duration is the average time of the cash flows, each weighted by its present value. Modified duration is the rate at which the present value falls as $i$ rises, as a fraction of the present value. The two are linked by
+
+> $$D_{\text{mod}} = \frac{D_{\text{mac}}}{1+i}$$
+
+A longer duration means a larger change in present value for the same change in $i$.
+
+> [!example]- A bond has a Macaulay duration of 8.4 years at an effective annual yield of 5%. What is its modified duration? {Example}
+> - The modified duration is the Macaulay duration divided by $1 + i$.
+> - $D_{\text{mod}} = 8.4 / 1.05 = 8.0$.
+
+Two sets of cash flows valued at the same rate have their two durations in the same ratio, $1 + i$.
+
+> [!example]- What is the modified duration of bond B? {Example}
+> Bonds A and B are valued at the same yield. Bond A has Macaulay duration 6.3 and modified duration 6.0. Bond B has Macaulay duration 9.45.
 >
 > > [!answer]-
-> > $$\frac{\Delta P}{P} \approx -D_{Mod} \cdot \Delta j = -6 \times 0.005 = -0.03 = -3\%$$
-> > The bond price falls approximately 3%.
+> > - For bond A, $1 + i = 6.3 / 6.0 = 1.05$.
+> > - Bond B is valued at the same rate, so its modified duration is $9.45 / 1.05 = 9.0$.
+
+The change in present value for a given change in $i$ is estimated with the [[1st-Order Linear Approximation]] from modified duration or the [[1st-Order Macaulay Approximation]] from Macaulay duration. [[Convexity]] measures the curvature these estimates leave out, and matching durations is the basis of [[Immunization|immunization]].

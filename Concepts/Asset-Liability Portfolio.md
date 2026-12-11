@@ -18,21 +18,42 @@ verification:
   log: .verify/Concepts/Asset-Liability Portfolio.md
 ---
 
-An **asset-liability portfolio** is the combined position of an institution's assets and the liabilities they are held to fund, valued together. Its **surplus** — the present value of the asset cash flows $A_t$ less that of the liability cash flows $L_t$ — is what asset-liability management protects against changes in the interest rate $i$.
-
-> $$S(i) = \sum_{t} v^t \left(A_t - L_t\right) = PV_A(i) - PV_L(i)$$
-
-- **[[Cash Flow Matching]]** (dedication): choose assets whose cash flow on each date exactly equals the liability cash flow due that date, which protects the surplus against any movement in interest rates
-- **[[Redington Immunization]]**: equal present values, equal [[Modified Duration|modified durations]] ([[Duration Matching]]), and asset [[Convexity]] *greater than* liability convexity — all three are required; it protects against small changes in $i$
-- **[[Full Immunization]]** (single liability): equal present values, equal durations, and one asset cash flow before and one after the liability — the surplus is positive for any immediate change in $i$
-- Banks, insurers and pension funds manage their assets and liabilities together because their net worth — the surplus — fluctuates with the interest rate ([[Immunization]] is the general name for the duration-based strategies)
-
 ![[Media/Figures/Asset-Liability_Portfolio.svg|340]]
 
-> [!example]- Simple ALM {Example}
-> An insurer has a liability of $50{,}000$ due in exactly 4 years at $i=5\%$. Describe a cash-flow-matched portfolio.
+An **Asset-Liability Portfolio** is the assets an institution holds together with the liabilities they are held to fund, valued together. Banks, insurers and pension funds manage the two together because their net worth, the surplus, changes with interest rates.
+
+For asset cash flows $A_t$ and liability cash flows $L_t$, the surplus at an effective rate of interest $i$ is
+
+> $$S(i) = \text{PV}_A(i) - \text{PV}_L(i) = \sum_t (A_t - L_t)\,(1+i)^{-t}$$
+
+- $\text{PV}_A(i)$ and $\text{PV}_L(i)$ are the present values of the asset and liability cash flows at rate $i$.
+
+The effect of an immediate change in the rate is found by holding the cash flows fixed and revaluing both sides at the new rate.
+
+> [!example]- What is the surplus at 5%, and at 6% after an immediate rise? {Example}
+> The assets pay $\$3{,}000$ at time 2 and $\$4{,}500$ at time 8. The liability is $\$7{,}000$ due at time 5.
 >
 > > [!answer]-
-> > Purchase a 4-year zero-coupon bond with face value $50{,}000$ at a cost of
-> > $$50{,}000(1.05)^{-4} = 41{,}135.12$$
-> > The bond's single cash flow exactly matches the liability, so the surplus is zero at every interest rate: the position carries no interest rate risk.
+> > - At 5% the asset cash flows are worth $3{,}000\,(1.05)^{-2} = 2{,}721.09$ and $4{,}500\,(1.05)^{-8} = 3{,}045.78$, so $\text{PV}_A = 5{,}766.87$.
+> > - At 5%, $\text{PV}_L = 7{,}000\,(1.05)^{-5} = 5{,}484.68$, so the surplus is $282.18$.
+> > - At 6%, $\text{PV}_A = 5{,}493.34$ and $\text{PV}_L = 5{,}230.81$, so the surplus is $262.54$.
+
+Three strategies protect the surplus from a change in rates, together called [[Immunization|immunization]]:
+
+- **[[Cash Flow Matching]]**: the asset cash flow on each date equals the liability cash flow due that date. The surplus is protected against any change in rates, and the cost is the sum of the prices of the assets bought.
+- **[[Redington Immunization]]**: equal present values, equal durations, and asset convexity greater than liability convexity. The surplus is protected against small changes in the rate.
+- **[[Full Immunization]]**: equal present values, equal durations, and an asset cash flow before and after each liability. The surplus is positive after any immediate change in the rate.
+
+The assets are often zero-coupon bonds. A zero-coupon bond with face amount $F$ maturing in $n$ years pays only $F$ at maturity, so its price at a yield rate $i$ is $F\,(1+i)^{-n}$.
+
+## Profit or loss at the liability date
+
+When the assets pay before a liability is due, their proceeds are reinvested at whatever rate is then available. The profit or loss at the liability date is the accumulated value of the asset proceeds less the liability. A shortfall is a loss.
+
+> [!example]- What is the profit or loss when the liability is paid? {Example}
+> A liability of $\$10{,}000$ is due in 4 years. Its present value at 5%, $8{,}227.02$, is invested in a 2-year zero-coupon bond yielding 5%. At time 2 the proceeds can only be reinvested at 3% for 2 years.
+>
+> > [!answer]-
+> > - The bond pays $8{,}227.02\,(1.05)^2 = 9{,}070.29$ at time 2.
+> > - Reinvested at 3%, this accumulates to $9{,}070.29\,(1.03)^2 = 9{,}622.68$ at time 4.
+> > - The loss is $10{,}000 - 9{,}622.68 = 377.32$.

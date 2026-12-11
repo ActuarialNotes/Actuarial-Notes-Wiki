@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a3e8e2c1c259a1d2c9e3ee55bf40277683eefab0856cf1331e5267ef48aac375
+  content_hash: sha256:f3c6bef7cb01de4bc2a42978a25e9862ec5f04494c1412b285b93787b952ec4a
   sources:
     - "SOA, Notation and terminology used for Exam FM (rev. Dec 2025), PDF p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, Topic 1 Time Value of Money, learning outcomes a)-c), PDF p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
@@ -17,24 +17,42 @@ verification:
   log: .verify/Concepts/Nominal Interest Rate.md
 ---
 
-The **nominal interest rate** $i^{(m)}$ is a quoted annual rate convertible (compounded) $m$ times per year. Rather than crediting interest once at year-end, the year is divided into $m$ sub-periods each earning a periodic rate of $i^{(m)}/m$.
-
-> $$i^{(m)} = m\left[(1+i)^{1/m} - 1\right]$$
-
-- The two-way relationship with the effective annual rate $i$ is:
-
-> $$\left(1 + \frac{i^{(m)}}{m}\right)^m = 1 + i$$
-
-> $$i^{(m)} = m\left[(1+i)^{1/m} - 1\right]$$
-
-- As $m \to \infty$ the nominal rate converges to the [[Force of Interest]]: $\displaystyle\lim_{m\to\infty} i^{(m)} = \delta = \ln(1+i)$.
-- For a fixed effective rate, $i^{(m)}$ is a decreasing function of $m$ — more frequent compounding requires a smaller stated rate to achieve the same year-end accumulation.
-
 ![[Media/Figures/Nominal_Interest_Rate.svg|340]]
 
-> [!example]- Converting a Nominal Rate to an Effective Rate {Example}
-> A savings account advertises a nominal interest rate of $i^{(12)} = 6\%$ convertible monthly. Find the equivalent effective annual interest rate.
->
-> > [!answer]-
-> > The monthly periodic rate is $6\%/12 = 0.5\%$, so:
-> > $$i = \left(1 + \frac{0.06}{12}\right)^{12} - 1 = (1.005)^{12} - 1 \approx 6.168\%$$
+A **Nominal Interest Rate** is an annual rate quoted for interest paid more than once a year. It is $m$ times the effective rate of interest for each $\frac{1}{m}$ of a year. A nominal rate $i^{(m)}$ [[Convertible m-thly|convertible $m$ times a year]] credits interest at the rate
+
+> $$j = \frac{i^{(m)}}{m}$$
+
+- $j$ is the [[Effective Rate|effective rate]] per $\frac{1}{m}$ of a year.
+
+So the nominal rate is $i^{(m)} = m\,j$. A nominal rate of 12% convertible monthly is 1% effective per month. A question works in periods of $\frac{1}{m}$ of a year at the rate $i^{(m)}/m$, and a term of $n$ years is $mn$ periods.
+
+> [!example]- What is $\$1{,}000$ worth after 3 years at 24% convertible monthly? {Example}
+> - The rate per month is $0.24/12 = 2\%$, and 3 years is 36 months.
+> - The accumulated value is $1{,}000 \times 1.02^{36} = 2{,}039.89$.
+
+## Nominal yields on bonds
+
+A bond's yield is usually quoted as a nominal annual rate convertible as often as the coupons are paid. The yield per coupon period is the nominal yield divided by $m$, and an $n$-year bond has $mn$ coupon periods. The coupon per period is the nominal coupon rate divided by $m$, times the face amount.
+
+> [!example]- A 10-year bond pays coupons semiannually and is priced at a yield of 6% convertible semiannually. What yield rate and number of periods price it? {Example}
+> - The yield per half-year is $6\% / 2 = 3\%$.
+> - Ten years is $2 \times 10 = 20$ half-years.
+> - The [[Bond Price|price]] is found at $i = 3\%$ over $n = 20$ periods.
+
+When a question gives the effective rate per period and asks for the nominal rate, it is $m$ times that rate: a 2.5% effective rate per half-year is a nominal rate of $i^{(2)} = 5\%$.
+
+## Nominal rate and effective rate
+
+Compounding the rate per period over a year gives the annual effective rate, $(1 + i^{(m)}/m)^m - 1$. For the same effective rate, a nominal rate convertible more than once a year is lower than the effective rate, because interest credited within the year earns interest before the year ends. Solving for the nominal rate gives the [[Nominal Interest Rate Convertible m-thly|nominal rate convertible $m$-thly]] equivalent to an effective rate $i$, $i^{(m)} = m\left[(1+i)^{1/m} - 1\right]$.
+
+> [!example]- What annual effective rate is equivalent to 6% convertible monthly? {Example}
+> - The rate per month is $0.5\%$.
+> - The annual effective rate is $1.005^{12} - 1 = 6.168\%$.
+
+## Nominal rate as the rate before inflation
+
+In the study of inflation, "nominal rate" also means the rate charged in the market, before the effect of inflation is removed. Its counterpart is the [[Real Rate of Interest|real rate of interest]].
+
+> [!trap] Using the nominal rate as the rate per period
+> At $i^{(4)} = 8\%$, a payment due in 2 years is discounted at $2\%$ a quarter for 8 quarters, to $1.02^{-8} = 0.853490$ per unit. Discounting at $8\%$ a year for 2 years gives $0.857339$, which is wrong.

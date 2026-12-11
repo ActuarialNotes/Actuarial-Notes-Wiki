@@ -450,9 +450,12 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   row in Settings. The maintainer's choices: v1 is the VEEs and the CIA pathways (cross-body exam
   credit and transition rules after); a reader's course is **searched inside the app**, so the SOA's
   VEE directory and the CIA's accredited programs' mandatory courses are imported by a script,
-  hashed and dated, and re-run each term; Credited counts as done. Open: whether the SOA's terms
-  allow importing its directory (an ASP.NET form at `store.soa.org`, one postback per school and
-  topic), or whether to ask the SOA for the data.
+  hashed and dated, and re-run each term; Credited counts as done. **Blocked on the SOA's
+  permission:** its Website Terms of Use (read 2026-12-11) forbid using "any type of spider, web
+  crawler, or robot" to "extract information from the Website" and any "public or commercial"
+  use of its information without written permission, so the VEE directory is not scraped. Ask the
+  SOA (customerservice@soa.org, vee@soa.org) for the data or permission; until then a course
+  links out to the directory.
 
 - **L35: quiz history (asked for and built 2026-12-09, Pro).** Every quiz the reader finishes, in a
   table on a wide screen and by day on a phone: kind (Today's session, Quiz, Practice Exam), exam,

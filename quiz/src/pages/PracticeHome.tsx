@@ -17,7 +17,7 @@ import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyPar
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
-import { AddExamPanel } from '@/components/switcher/ExamScope'
+import { FirstVisit } from '@/components/switcher/FirstVisit'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { usePageLabel } from '@/hooks/useBack'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
@@ -111,7 +111,7 @@ function Home() {
         <h1 className="mt-5 text-[28px] font-bold tracking-tight">Practice</h1>
 
         {!loading && exams.length === 0 ? (
-          <div className="mt-6"><AddExamPanel testId="practice-add-exam" /></div>
+          <div className="mt-6"><FirstVisit testId="practice-add-exam" /></div>
         ) : (
           <>
             <div className="-mx-2 mt-5 flex flex-col gap-2.5">

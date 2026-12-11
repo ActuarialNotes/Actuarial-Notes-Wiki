@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { isSyllabusPage } from './wikiParser'
-import { examDisplayName, headingSlug, hrefToEntryRef, isNonExamRequirement, pathToEntryRef, renamedSyllabusPage, requirementDisplayName, studyGuidesSection, RESOURCES_ROUTE, FROM_SEARCH, remembersWikiPlace } from './wikiRoutes'
+import { examDisplayName, examShortName, headingSlug, hrefToEntryRef, isNonExamRequirement, pathToEntryRef, renamedSyllabusPage, requirementDisplayName, studyGuidesSection, RESOURCES_ROUTE, FROM_SEARCH, remembersWikiPlace } from './wikiRoutes'
 
 describe('syllabus page names', () => {
   it('reads an exam page and a non-exam requirement\'s page as syllabus pages', () => {
@@ -29,6 +29,20 @@ describe('syllabus page names', () => {
     expect(renamedSyllabusPage('Exam PC-M1 (CIA).md')).toBe('PC-M1 (CIA)')
     expect(renamedSyllabusPage('Exam P-1 (SOA)')).toBeNull()
     expect(renamedSyllabusPage('VEE-MS (SOA)')).toBeNull()
+  })
+})
+
+describe('examShortName', () => {
+  it("names the SOA's preliminary exams as the SOA does", () => {
+    expect(examShortName('Exam P-1')).toBe('Exam P')
+    expect(examShortName('Exam FM-2')).toBe('Exam FM')
+    expect(requirementDisplayName('Exam P-1 (SOA).md')).toBe('Exam P')
+  })
+
+  it('leaves every other name alone', () => {
+    for (const name of ['Exam MAS-I', 'Exam GH-101', 'Exam CP-311', 'Exam 6C', 'Exam 5', 'DISC-DA', 'Exam F1PC']) {
+      expect(examShortName(name)).toBe(name)
+    }
   })
 })
 

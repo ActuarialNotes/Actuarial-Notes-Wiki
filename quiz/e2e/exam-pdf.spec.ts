@@ -44,7 +44,7 @@ test.describe('exam syllabus', () => {
     // reading of this very document.
     const panel = page.getByRole('complementary', { name: /Syllabus/ })
     await expect(panel).toBeVisible()
-    await expect(panel.getByText('Exam FM-2')).toBeVisible()
+    await expect(panel.getByText('Exam FM', { exact: true })).toBeVisible()
     await expect(panel.getByText('1 of 2')).toBeVisible()
     await expect.poll(() => canvasIsDrawn(page)).toBe(true)
 

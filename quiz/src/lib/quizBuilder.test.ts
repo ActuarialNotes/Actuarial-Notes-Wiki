@@ -100,7 +100,7 @@ describe('the exams', () => {
   })
 
   it('finds an exam by its bank label', () => {
-    expect(quizExamFor('Probability')?.label).toBe('Exam P-1')
+    expect(quizExamFor('Probability')?.label).toBe('Exam P')
     expect(quizExamFor('Exam 6I')).toBeUndefined()
     expect(quizExamFor('')).toBeUndefined()
   })

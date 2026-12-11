@@ -214,7 +214,7 @@ test('an exam page\'s address puts the reader\'s exam in focus; any other exam i
   // One of the reader's exams: its page makes it the exam in focus.
   await page.goto('/wiki/exam/Exam+FM-2+(SOA)')
   const control = page.getByTestId('exam-switcher')
-  await expect(control).toHaveAccessibleName('Switch exam, Exam FM-2', { timeout: 30_000 })
+  await expect(control).toHaveAccessibleName('Switch exam, Exam FM', { timeout: 30_000 })
   await expect.poll(() => page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
   await expect(page.getByRole('button', { name: 'Add exam' })).toHaveCount(0)
 
@@ -240,12 +240,12 @@ test('the Quiz screen opens on the exam in focus, and the switcher changes it', 
   await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }, { exam_id: 'FM', target_date: '2027-04-14' }])
   await page.goto('/practice/quiz')
   const control = page.getByTestId('practice-exam')
-  await expect(control).toHaveAccessibleName('Switch exam, Exam P-1', { timeout: 30_000 })
+  await expect(control).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
   await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
 
   await control.click()
   await page.getByRole('dialog', { name: 'Your exams' }).getByRole('radio', { name: /^Exam FM/ }).click()
-  await expect(control).toHaveAccessibleName('Switch exam, Exam FM-2')
+  await expect(control).toHaveAccessibleName('Switch exam, Exam FM')
 
   // An address that names an exam still opens it; one the reader hasn't added is a visit.
   await page.goto('/?topic=Exam%205')
@@ -253,7 +253,7 @@ test('the Quiz screen opens on the exam in focus, and the switcher changes it', 
   expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
   // One the reader has added comes into focus.
   await page.goto('/?topic=Probability')
-  await expect(control).toHaveAccessibleName('Switch exam, Exam P-1', { timeout: 30_000 })
+  await expect(control).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
   await expect.poll(() => page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('P-1')
 })
 
@@ -262,20 +262,20 @@ test('the switcher moves a page whose address names an exam', async ({ page }) =
   // The Quiz screen opened on `?topic=`: the choice drops the topic and shows the exam chosen.
   await page.goto('/practice/quiz?topic=Probability')
   const practice = page.getByTestId('practice-exam')
-  await expect(practice).toHaveAccessibleName('Switch exam, Exam P-1', { timeout: 30_000 })
+  await expect(practice).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
   await practice.click()
   await page.getByRole('dialog', { name: 'Your exams' }).getByRole('radio', { name: /^Exam FM/ }).click()
-  await expect(practice).toHaveAccessibleName('Switch exam, Exam FM-2')
+  await expect(practice).toHaveAccessibleName('Switch exam, Exam FM')
   await expect(page).toHaveURL(/\/practice\/quiz$/)
 
   // An exam's study guide: the choice opens the chosen exam's guide, and Back returns.
   await page.goto('/wiki/exam/Exam+FM-2+(SOA)')
   const guide = page.getByTestId('exam-switcher')
-  await expect(guide).toHaveAccessibleName('Switch exam, Exam FM-2', { timeout: 30_000 })
+  await expect(guide).toHaveAccessibleName('Switch exam, Exam FM', { timeout: 30_000 })
   await guide.click()
   await page.getByRole('dialog', { name: 'Your exams' }).getByRole('radio', { name: /^Exam P/ }).click()
   await expect(page).toHaveURL(/\/wiki\/exam\/Exam\+P-1/)
-  await expect(guide).toHaveAccessibleName('Switch exam, Exam P-1')
+  await expect(guide).toHaveAccessibleName('Switch exam, Exam P')
   await page.goBack()
   await expect(page).toHaveURL(/\/wiki\/exam\/Exam\+FM-2/)
 })
@@ -288,7 +288,7 @@ test('Practice with no exams is Add an exam, and an exam with no questions says 
   // An exam added here opens its quiz setup, on the Quiz screen.
   await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
   await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam P' }).click()
-  await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam P-1')
+  await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam P')
   await expect(page).toHaveURL(/\/practice\/quiz$/)
   await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
 

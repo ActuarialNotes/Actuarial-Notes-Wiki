@@ -73,7 +73,7 @@ import { cn } from '@/lib/utils'
 import { examAccentStyle } from '@/lib/examColors'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
-import { AddExamPanel } from '@/components/switcher/ExamScope'
+import { FirstVisit } from '@/components/switcher/FirstVisit'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
 import { upgradePath } from '@/lib/upgradeBenefits'
@@ -602,9 +602,9 @@ export default function Dashboard() {
                 loadError={exam.syllabi.length === 0 ? exam.syllabusError : null}
               />
             ) : (
-              // No exams yet: the one way on is Add an exam (R11), as on Study Guides.
+              // No exams yet: what the app is, a question to try, and Add an exam (R11).
               <div className="mx-auto w-full max-w-[460px] px-2 pt-2 lg:px-0">
-                <AddExamPanel testId="today-add-exam" />
+                <FirstVisit testId="today-add-exam" />
               </div>
             )
           ) : wide ? (

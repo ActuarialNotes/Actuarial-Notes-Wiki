@@ -14,7 +14,7 @@ import { ChevronDown, ChevronRight, ChevronUp, Loader2 } from 'lucide-react'
 import { holdInPlace } from '@/lib/scrollAnchor'
 import { fetchWikiFile } from '@/lib/github'
 import { extractWikiLinksFromText } from '@/lib/wikiExtract'
-import { fromSlug, examIdFromFile, examDisplayName, renamedSyllabusPage, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
+import { fromSlug, examIdFromFile, examDisplayName, examShortName, renamedSyllabusPage, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { useConceptPopup, type OccurrenceRef } from '@/hooks/useConceptPopup'
 import { useConceptHighlight } from '@/hooks/useConceptHighlight'
@@ -176,7 +176,7 @@ function WikiExamPage() {
 
   // The page's own `# ` heading, with the examining-body suffix the vault
   // filenames carry stripped off — "Exam MAS-I", never "Exam MAS-I (CAS)".
-  const title = page?.title ? examDisplayName(page.title) : examDisplayName(examFileName)
+  const title = examShortName(page?.title ? examDisplayName(page.title) : examDisplayName(examFileName))
 
   // ── The reader's standing ─────────────────────────────────────────────────
   const { syllabi } = useWikiSyllabus()
@@ -470,7 +470,7 @@ function WikiExamPage() {
   // ── The strip above the page ──────────────────────────────────────────────
   // The strip's icon is the exam switcher: this exam's logo and name, and the
   // way to the reader's others.
-  const stripLabel = examDisplayName(examFileName)
+  const stripLabel = examShortName(examDisplayName(examFileName))
   const pageIcon = useMemo(
     () => <ExamSwitcherButton examKey={progressKey} label={stripLabel} visiting={isMine ? null : pageId} />,
     [progressKey, stripLabel, isMine, pageId],

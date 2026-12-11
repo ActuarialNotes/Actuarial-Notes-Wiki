@@ -259,13 +259,23 @@ export function isNonExamRequirement(examId: string): boolean {
 //   "PC-M1 (CIA).md"  → "PC Module 1"
 //   "Exam ACIA-CAPSTONE (CIA).md" → "ACIA Capstone Exam"
 export function requirementDisplayName(name: string): string {
-  const label = examDisplayName(name)
+  const label = examShortName(examDisplayName(name))
   const id = label.replace(/^Exam\s+/i, '')
   // The CIA's Capstone has a name of its own, which its id only abbreviates.
   if (id === 'ACIA-CAPSTONE') return 'ACIA Capstone Exam'
   if (!isNonExamRequirement(id)) return label
   const module = id.match(CIA_MODULE_RE)
   return module ? `${module[1]} Module ${module[2]}` : id
+}
+
+/**
+ * An exam's name as a reader sees it: the SOA's preliminary exams drop the
+ * number their page carries ("Exam P-1" → "Exam P", "Exam FM-2" → "Exam FM"),
+ * the name the SOA, the switcher and Today use. Every other name is unchanged.
+ * Display only: the full name stays the page's id and the resource filters' key.
+ */
+export function examShortName(label: string): string {
+  return label.replace(/^(Exam [A-Z]+)-\d$/, '$1')
 }
 
 // Display name for an exam page: the file name without its `.md` extension and

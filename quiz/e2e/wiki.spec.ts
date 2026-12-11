@@ -99,13 +99,13 @@ test.describe('wiki', () => {
     // the same way, into the builder.
     await studying(page)
     await page.goto('/practice/quiz')
-    await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam P-1')
+    await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam P')
     const learn = page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' })
     // Learn opens on the exam in focus's study guide; from there it leads up to Study Guides.
     await learn.click()
     await expect(page).toHaveURL(/\/wiki\/exam\//)
     // The page is laid down once its chunk has come, and Learn leads up only from there.
-    await expect(page.getByRole('heading', { name: 'Exam P-1', level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Exam P', exact: true, level: 1 })).toBeVisible()
     await learn.click()
     await expect(page).toHaveURL(/\/wiki$/)
     await page.locator('a[data-tour="exam-p"]').click()
@@ -251,7 +251,7 @@ test.describe('learn', () => {
     await page.goto(EXAM)
     const exam = page.getByTestId('exam-page')
     // The title is text, not a menu.
-    await expect(exam.getByRole('heading', { level: 1, name: 'Exam P-1' })).toBeVisible()
+    await expect(exam.getByRole('heading', { level: 1, name: 'Exam P', exact: true })).toBeVisible()
     await expect(exam.getByRole('heading', { level: 1 }).getByRole('button')).toHaveCount(0)
     await expect(exam).toContainText('Probability')
     await expect(exam).toContainText('30 questions · 3 hours')

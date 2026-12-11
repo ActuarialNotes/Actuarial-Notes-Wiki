@@ -122,7 +122,7 @@ test.describe('quiz in progress', () => {
     await page.getByRole('button', { name: 'Leave the quiz' }).click()
     await page.getByRole('dialog').getByRole('button', { name: /Quit quiz/ }).click()
     await page.waitForURL(url => url.pathname === '/practice/quiz' && url.searchParams.has('topic'))
-    await expect(switcher).toHaveAccessibleName('Switch exam, Exam P-1')
+    await expect(switcher).toHaveAccessibleName('Switch exam, Exam P')
     await expect(pill(page)).toHaveCount(0)
   })
 

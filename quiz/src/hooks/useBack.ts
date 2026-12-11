@@ -4,6 +4,7 @@ import {
   backTarget,
   emptyTrail,
   entryLabel,
+  isLeftQuiz,
   labelEntry,
   loadTrail,
   recordArrival,
@@ -14,6 +15,18 @@ import {
   type TrailEntry,
 } from '@/lib/navTrail'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
+import { REPLACE_AS_PUSH } from '@/lib/viewTransition'
+import { isQuizInProgress } from '@/lib/quizResume'
+import { useQuizStore } from '@/stores/quizStore'
+
+/**
+ * Going *up* to a fallback replaces the page being left rather than laying a
+ * new entry on it: a pushed fallback put the page left behind it, so the
+ * fallback's own back control led straight back to it, and the two pages
+ * sent the reader between them forever. Drawn as a move to a new page all the
+ * same, opened where that page was last left.
+ */
+const UP_STATE = { ...RESTORE_SCROLL, ...REPLACE_AS_PUSH }
 
 /**
  * The React half of `lib/navTrail.ts`: the one record of where the reader has
@@ -113,12 +126,19 @@ export interface BackFallback {
 export function useBack(fallback: BackFallback, options?: BackOptions): Back {
   const navigate = useNavigate()
   const current = useNavTrail()
-  const target = backTarget(current, options)
+  // The address of the quiz in progress, if any: every other `/quiz` entry
+  // behind this page would only start a new quiz.
+  const resumable = useQuizStore(s => (isQuizInProgress(s) ? s.search : null))
+  const skip = options?.skip
+  const target = backTarget(current, {
+    ...options,
+    skip: path => isLeftQuiz(path, resumable) || !!skip?.(path),
+  })
   const delta = target?.delta ?? 0
 
   const go = useCallback(() => {
     if (delta < 0) navigate(delta)
-    else navigate(fallback.to, { state: RESTORE_SCROLL })
+    else navigate(fallback.to, { replace: true, state: UP_STATE })
   }, [delta, navigate, fallback.to])
 
   const onLinkClick = useCallback((e: MouseEvent) => {

@@ -143,6 +143,20 @@ export interface BackOptions {
   only?: (path: string) => boolean
 }
 
+/**
+ * A quiz the reader has left is never a place to go back to: opening `/quiz`
+ * at any address but the session in progress starts a new quiz, so Back onto
+ * one drew the pre-quiz list again and its X led back here — a loop.
+ * `resumable` is the address of the quiz in progress (`?…`, or '' for none
+ * held), or null when no quiz is in progress.
+ */
+export function isLeftQuiz(path: string, resumable: string | null): boolean {
+  if (pathnameOf(path) !== '/quiz') return false
+  if (resumable === null) return true
+  const search = /\?[^#]*/.exec(path)?.[0] ?? ''
+  return (search === '?' ? '' : search) !== resumable
+}
+
 /** The sign-in screens: never a place to go back to. */
 function isAuthPath(pathname: string): boolean {
   return pathname === '/auth' || pathname.startsWith('/auth/')

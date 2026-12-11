@@ -33,6 +33,8 @@ import { CheckMark } from '@/components/CheckMark'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import { useExamCredits } from '@/hooks/useExamCredits'
+import { requirementName, ruleLabel } from '@/lib/examCreditClaims'
 import { matchesSelectedVariant } from '@/data/examSittings'
 import { computeExamReadiness } from '@/lib/readiness'
 import { examStatus } from '@/lib/examStatus'
@@ -101,9 +103,28 @@ export function ItemTile({ item }: { item: PathItem }) {
 }
 
 /** What the row says about the reader's own progress on it. Quiet for "nothing yet". */
-function ItemStatus({ progress }: { progress: ItemProgress | null }) {
+function ItemStatus({
+  progress, credited, open, onToggle,
+}: { progress: ItemProgress | null; credited?: boolean; open?: boolean; onToggle?: () => void }) {
   if (!progress || progress.state === 'todo') return null
-  if (progress.state === 'done') return <CheckMark className="mt-0.5 h-4 w-4" label="Done" />
+  if (progress.state === 'done') {
+    return (
+      <span className="flex shrink-0 items-center gap-1.5">
+        {credited && (
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={onToggle}
+            className="text-xs font-medium text-muted-foreground underline decoration-dotted underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            data-testid="by-credit"
+          >
+            By credit
+          </button>
+        )}
+        <CheckMark className="mt-0.5 h-4 w-4" label={credited ? 'Done by credit' : 'Done'} />
+      </span>
+    )
+  }
   return (
     <span className="shrink-0 pt-0.5 text-xs tabular-nums text-muted-foreground">
       {progress.readyPct !== undefined ? `${Math.round(progress.readyPct)}% ready` : 'Studying'}
@@ -112,6 +133,10 @@ function ItemStatus({ progress }: { progress: ItemProgress | null }) {
 }
 
 export function ItemRow({ item, progress, onOpen }: { item: PathItem; progress: ItemProgress | null; onOpen: OpenRef }) {
+  const { record } = useExamCredits()
+  const [why, setWhy] = useState(false)
+  const claims = progress?.state === 'done' ? record.credits.filter(c => (item.trackIds ?? []).includes(c.id)) : []
+  const credited = claims.length > 0
   return (
     <li className="flex items-start gap-3 py-2">
       <ItemTile item={item} />
@@ -125,8 +150,13 @@ export function ItemRow({ item, progress, onOpen }: { item: PathItem; progress: 
             <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, progress.readyPct)}%` }} />
           </div>
         )}
+        {credited && why && (
+          <p className="mt-0.5 text-sm text-foreground" data-testid="by-credit-rule">
+            {claims.map(c => `${requirementName(c.id)}: ${ruleLabel(c.rule)}`).join('. ')}
+          </p>
+        )}
       </div>
-      <ItemStatus progress={progress} />
+      <ItemStatus progress={progress} credited={credited} open={why} onToggle={() => setWhy(w => !w)} />
     </li>
   )
 }

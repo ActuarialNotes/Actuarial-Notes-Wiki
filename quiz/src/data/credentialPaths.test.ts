@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
+  isCreditCheckerMarker,
   CREDENTIAL_MAP_MARKER,
   CREDENTIAL_PATHS,
   CREDENTIAL_PATH_MARKER,
@@ -139,6 +140,7 @@ describe('credential paths', () => {
   it('maps all three societies on the Credential Path page', () => {
     const md = readFileSync(resolve(VAULT, MAP_PAGE), 'utf8')
     expect(md.split('\n').filter(isCredentialMapMarker)).toHaveLength(1)
+    expect(md.split('\n').filter(isCreditCheckerMarker)).toHaveLength(1)
     for (const path of Object.values(CREDENTIAL_PATHS)) {
       for (const stage of path.stages) {
         if (stage.ref) expect(md, stage.ref.name).toContain(`[[${stage.ref.name}|`)

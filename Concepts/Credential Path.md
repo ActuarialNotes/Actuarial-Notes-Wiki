@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:519bce5d3ae081c5ae93da57c2d3992bfaee6854b6895e5332b1ed0dee598bb5
+  content_hash: sha256:1ab3c72c4c7ebadc42a21ea59c8430da66d9b80ccb3f2611b80f53598a2bbcc2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -34,6 +34,12 @@ The SOA's fellowship is where a candidate picks a practice area, general insuran
 ## Practicing in Canada
 
 The CIA's own path starts from a CIA-accredited degree. An associate-level credential from the SOA or CAS carries credit toward the ACIA, and a fellowship toward the FCIA, so many Canadian actuaries hold two designations. Some roles in Canada, such as the [[Appointed Actuary]], require the FCIA.
+
+## Credit you already have
+
+Answer a few questions to see which of the CIA's pathways you are on and what each still asks for. The VEEs are credited for university courses and other approved study, and each society publishes which courses count.
+
+%%credit-checker%%
 
 ## Keeping a credential
 

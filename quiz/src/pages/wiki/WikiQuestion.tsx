@@ -1,5 +1,5 @@
 import { SolutionSteps } from '@/components/SolutionSteps'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
@@ -31,6 +31,18 @@ import { useAuth } from '@/hooks/useAuth'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { trackQuestionPageAnswered } from '@/lib/analytics'
+import type { ExamPage } from '@/lib/examFocus'
+
+// Asked after the first answer; its add-exam code is a chunk of its own.
+const ExamDateAsk = lazy(() => import('@/components/question/ExamDateAsk'))
+
+/** A chunk that fails to load leaves the question as it was, with no card. */
+class QuietBoundary extends Component<{ children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() { return this.state.failed ? null : this.props.children }
+}
 
 /**
  * One practice question as a page — what a search for "CAS Exam 5 Fall 2013
@@ -64,6 +76,16 @@ export default function WikiQuestion() {
       const label = bankLabelFor(s)
       if (!label || map.has(label) || !s.fileName) continue
       map.set(label, { name: examDisplayName(s.fileName), path: wikiRoute({ kind: 'exam', name: s.fileName }) })
+    }
+    return map
+  }, [syllabi])
+
+  // The study guide's page itself, for the exam-date question.
+  const examPageByBank = useMemo(() => {
+    const map = new Map<string, ExamPage>()
+    for (const s of syllabi) {
+      const label = bankLabelFor(s)
+      if (label && !map.has(label)) map.set(label, s)
     }
     return map
   }, [syllabi])
@@ -115,7 +137,7 @@ export default function WikiQuestion() {
             <p className="text-sm text-muted-foreground">No current syllabus covers this question. It's kept for the record.</p>
           )}
 
-          <QuestionPractice key={question.id} question={question} next={next} nextName={next ? nameOf(next) : undefined} concept={concepts[0]} />
+          <QuestionPractice key={question.id} question={question} next={next} nextName={next ? nameOf(next) : undefined} concept={concepts[0]} examPage={examPageByBank.get(question.exam)} />
 
           {concepts.length > 0 && (
             <section className="space-y-2">
@@ -175,12 +197,14 @@ export default function WikiQuestion() {
  * answer, count with it. "Show solution" without an answer banks nothing: a
  * skip is not a miss.
  */
-function QuestionPractice({ question, next, nextName, concept }: {
+function QuestionPractice({ question, next, nextName, concept, examPage }: {
   question: Question
   next?: Question
   nextName?: string
   /** The first concept the question is tagged with — the "Practice" quiz. */
   concept?: string
+  /** The study guide whose bank holds the question: whose date is asked after an answer. */
+  examPage?: ExamPage
 }) {
   const { user } = useAuth()
   const { records: masteryRecords } = useConceptMastery()
@@ -219,8 +243,10 @@ function QuestionPractice({ question, next, nextName, concept }: {
 
   function commit(answer: string) {
     if (answered) return
-    if (isAnswerCorrect(question, answer)) play('correct')
+    const correct = isAnswerCorrect(question, answer)
+    if (correct) play('correct')
     else resetCombo('correct')
+    trackQuestionPageAnswered({ question_id: question.id, exam: question.exam, is_correct: correct })
     setResponse({ chosen: answer, timeSpent: Math.round((Date.now() - shownAt.current) / 1000) })
     setPending(null)
   }
@@ -277,6 +303,13 @@ function QuestionPractice({ question, next, nextName, concept }: {
 
       {done && (
         <div className="space-y-3">
+          {answered && examPage && (
+            <QuietBoundary>
+              <Suspense fallback={null}>
+                <ExamDateAsk page={examPage} />
+              </Suspense>
+            </QuietBoundary>
+          )}
           <div className="flex flex-col gap-2 sm:flex-row">
             {next && (
               <Link to={questionRoute(next.id)} className={buttonVariants({ size: 'lg', className: 'min-w-0 bg-foreground text-background hover:bg-foreground/90' })}>

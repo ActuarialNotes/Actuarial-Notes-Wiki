@@ -83,8 +83,21 @@ describe('examCredits', () => {
 
   it('never matches a rule it cannot test', () => {
     const untested = PATHWAY_RULES.filter((r) => !r.holds).map((r) => r.id)
-    expect(untested).toEqual(['p1-acia', 'p2-acia-iaa-unrecognized'])
+    expect(untested).toEqual(['p2-acia-iaa-unrecognized'])
     const everything = held([...TRACK_IDS], ['ASA', 'ACAS', 'FSA', 'FCAS', 'ACIA'])
-    expect(pathwayMatches(everything).map((m) => m.rule.id)).not.toContain('p1-acia')
+    expect(pathwayMatches(everything).map((m) => m.rule.id)).not.toContain('p2-acia-iaa-unrecognized')
+  })
+
+  it('puts a student of an accredited program on Pathway 1, on their word', () => {
+    expect(pathwayMatches(held([], [])).map((m) => m.rule.id)).not.toContain('p1-acia')
+    const student = { ...held([], []), accreditedProgram: true }
+    expect(pathwayMatches(student).map((m) => m.rule.id)).toEqual(['p1-acia'])
+  })
+
+  it('names the society of each candidates’ rule', () => {
+    expect(PATHWAY_RULES.filter((r) => r.candidateOf).map((r) => [r.id, r.candidateOf])).toEqual([
+      ['p2-acia-cas-candidate', 'CAS'],
+      ['p2-acia-soa-candidate', 'SOA'],
+    ])
   })
 })

@@ -22,6 +22,7 @@ import ImageFocus from '@/components/ImageFocus'
 import PdfReaderHost from '@/components/PdfReaderHost'
 import { ConceptPopupHost } from '@/components/ConceptPopupHost'
 import { ExamSwitcherHost } from '@/components/switcher/ExamSwitcherHost'
+import { CreditCheckerHost } from '@/components/credits/CreditCheckerHost'
 import { PracticeOverlayHost } from '@/components/practice/PracticeOverlayHost'
 import FlashcardSync from '@/components/FlashcardSync'
 import { StickerSync } from '@/components/stickers/StickerSync'
@@ -690,6 +691,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             {/* The concept reader, for a page that mounts none of its own. */}
             <ConceptPopupHost />
             <ExamSwitcherHost />
+            {/* The credit checker (roadmap L36), opened from wherever credit comes up. */}
+            <ErrorBoundary fallback={null}><CreditCheckerHost /></ErrorBoundary>
             {/* Today's plan in the exam in focus's colour, on every screen. */}
             <PlanTint />
             <PracticeOverlayHost />

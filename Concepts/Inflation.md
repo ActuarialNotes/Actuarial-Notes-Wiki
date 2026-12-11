@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-11-06
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-11
   last_checked_by: agent:validate-v1
-  content_hash: sha256:37a716cd31131c8db64509ec1d23cbcb9bc39c3d75b5c643859dbc017b6aaf1a
+  content_hash: sha256:ac2a7ef00b9940a912bed286b671650ae279761782e449dce27a806269096b94
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), §VII Inflation: fixed deductibles and limits; deductible 500 table 650 -> 998 (+54%) vs losses 750 -> 1098 (+46%) PDF p.10; maximum 12,500 table 610 -> 819 (+34%) PDF p.11, sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.3.1 scale distributions and inflation (lognormal mu + log 1.3, sigma unchanged); §3.4.3 inflated loss (1 + r)X with d and u unchanged, E(Y^L) = alpha(1 + r)[E(X^(u/(1+r))) - E(X^(d/(1+r)))], sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -18,7 +18,12 @@ verification:
     - "SOA Exam P Sample Solutions (2026-05 edition), Q328 solution Var(1.03X + 2.5) = 1.03^2 Var X (PDF p.90), sha256:e10d2649bdf708541f87849c85ef6cde195019cfc8a46ee9647f6733d74d04b2 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-solutions.pdf"
     - "SOA, Tables for Exam C (Fall 2009), A.3.3.1 exponential E[X^x] = theta(1 - e^(-x/theta)) PDF p.11, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 2 outcome: as well as other factors, such as inflation, PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-  open_findings: 2
+    - "SOA Exam FM Sample Questions (current edition), Q402, PDF p.172, sha256:ec6daae1da57bc9597849a1831c5b241ca527e6e0724cc6313fc9b8a9cf413ad — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
+    - "SOA Exam FM Sample Solutions (current edition), Q402 solution (1 + i')(1 + r) = 1 + i, PDF p.105, sha256:156a906e6f00cff0091d214d132c6a6fcb3346331a3debbfa047daeefcc0fe5d — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+    - "Bahnemann, Distributions for Actuaries (CAS Monograph 2), §5.5 Inflation Effects: excess severity trend (5.19), excess count (5.20), aggregate excess leveraging (5.21), layer trend 2,701/2,667 - 1 in Example 5.10, PDF pp.166-168, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), Ch.11 incremental paid severities and severity trend by maturity PDF pp.213-215; latest diagonal and type of claim closed PDF pp.80, 218, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "SOA Exam P Sample Solutions (2026-05 edition, current file), Q328 solution Var[1.03X + 2.5] = 1.03^2 Var X, PDF p.90, sha256:147ff95346ea891a1fc9e889f412701a3a41561dcd6f330d285422249ae25c84 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-solutions.pdf"
+  open_findings: 3
   open_critical: 0
   log: .verify/Concepts/Inflation.md
 ---
@@ -47,9 +52,9 @@ The inflated loss is at most $x$ exactly when the original loss is at most $x/(1
 
 Each cumulative probability stays the same, and the loss amount it belongs to is scaled up by $1 + r$. A family with a [[Scale and Shape Parameters|scale parameter]] $\theta$ stays in the family, with $\theta$ replaced by $(1 + r)\theta$:
 
-- an [[Exponential Distribution|exponential]] with mean $\theta$ becomes an exponential with mean $(1 + r)\theta$,
-- a [[Pareto Distribution|Pareto]] or a [[Gamma|gamma]] keeps its shape $\alpha$, and its $\theta$ becomes $(1 + r)\theta$,
-- a lognormal keeps its $\sigma$, and its $\mu$ becomes $\mu + \ln(1 + r)$.
+- An [[Exponential Distribution|exponential]] with mean $\theta$ becomes an exponential with mean $(1 + r)\theta$.
+- A [[Pareto Distribution|Pareto]] or a [[Gamma|gamma]] keeps its shape $\alpha$, and its $\theta$ becomes $(1 + r)\theta$.
+- A [[Lognormal Distribution|lognormal]] keeps its $\sigma$, and its $\mu$ becomes $\mu + \ln(1 + r)$.
 
 > [!example]- Losses are exponential with mean 1,000. Every loss rises 10%. What is the probability that a loss next year exceeds 2,000? {Example}
 > - Next year's loss is exponential with mean 1,100.
@@ -101,5 +106,5 @@ The payment rises by less than $r$, because every loss above the limit still pay
 
 - **Exam 5 and Exam 8** treat inflation as a driver of [[Loss Trend|loss trend]]. Limits leverage it: the basic limits trend is at most the total limits trend, which is at most the excess losses trend. A deductible leverages it the other way, so the losses above a fixed deductible rise faster than the ground-up trend.
 - **Exam 8** finds the excess ratio of an inflated loss $mX$ at a limit $L$ by evaluating the original loss's excess ratio at $L/m$. The implied trend in a layer is the ratio of the trended to the untrended expected loss in the layer, less 1.
-- **Exam 5 reserving** measures severity trend by the ratios of incremental severities between adjacent accident years at the same age. A shift along the latest diagonal points to a [[Calendar Year Effect|calendar year effect]], such as an inflation shift. Development techniques assume that past development patterns already reflect inflation. The [[Frequency-Severity Method|frequency-severity method]] trends severities explicitly, so it addresses inflation directly but depends heavily on the selected trend.
+- **Exam 5 reserving** measures severity trend by the ratios of incremental severities between adjacent accident years at the same age. A shift along the latest diagonal can point to a [[Calendar Year Effect|calendar year effect]], such as an inflation shift. It can also come from a change in the type of claim being closed at each age. Development techniques assume that past development patterns already reflect inflation. The [[Frequency-Severity Method|frequency-severity method]] trends severities explicitly, so it addresses inflation directly but depends heavily on the selected trend.
 - **Exam FM** uses the word for prices in general: the [[Real Rate of Interest|real rate of interest]] $i'$ satisfies $1 + i' = (1 + i)/(1 + r)$.

@@ -70,9 +70,47 @@ The duration comes out in coupon periods. For a bond with semiannual coupons, di
 > [!example]- What is the Macaulay duration of a $\$1{,}000$ 3-year bond with 8% coupons paid semiannually, at a yield of 6% convertible semiannually? {Example}
 > - The coupon is $Fr = 40$ per half-year, $i = 0.03$ and $n = 6$.
 > - $a_{\overline{6}\vert 0.03} = 5.417191$, $(Ia)_{\overline{6}\vert 0.03} = 18.493388$ and $v^6 = 0.837484$.
-> - The price is $40 \times 5.417191 + 1{,}000 \times 0.837484 = 1{,}054.17$.
-> - The numerator is $40 \times 18.493388 + 6 \times 1{,}000 \times 0.837484 = 5{,}764.64$.
+> - The price is
+>
+> > $$
+> > \begin{aligned}
+> > P &= 40 \times 5.417191 + 1{,}000 \times 0.837484 \\
+> > &= 1{,}054.17
+> > \end{aligned}
+> > $$
+>
+> - The numerator is
+>
+> > $$
+> > \begin{aligned}
+> > &40 \times 18.493388 + 6 \times 1{,}000 \times 0.837484 \\
+> > &= 5{,}764.64
+> > \end{aligned}
+> > $$
+>
 > - The duration is $5{,}764.64 / 1{,}054.17 = 5.4684$ half-years, which is $2.734$ years.
+
+A bond bought at par has a coupon equal to the interest on its redemption value, $Fr = Ci$, and a price equal to $C$. Its Macaulay duration, in coupon periods, is then
+
+> $$D_{\text{mac}} = \ddot{a}_{\overline{n}\vert i}$$
+
+- $\ddot{a}_{\overline{n}\vert i}$ is the present value of an [[Annuity Due|annuity-due]] of 1 a period for $n$ periods.
+
+For bonds with the same term and yield, a higher coupon rate puts more weight on the payments before the redemption, so it lowers the Macaulay duration. A zero-coupon bond, with no coupons, has a duration equal to its term.
+
+> [!example]- A 6-year bond with 4% annual coupons is bought at par. What is its Macaulay duration? {Example}
+> - At par the yield equals the coupon rate, so $i = 0.04$.
+> - $D_{\text{mac}} = \ddot{a}_{\overline{6}\vert 0.04} = 5.4518$ years.
+
+## Macaulay duration over time
+
+Deferring every cash flow by $k$ periods adds $k$ to each time in the weighted average and leaves the weights unchanged, so it adds exactly $k$ to the Macaulay duration. The modified duration rises by $\frac{k}{1+i}$.
+
+At an unchanged yield, the Macaulay duration of the cash flows still to come falls by one for each period that passes while no payment is made. Just after a payment, that payment drops out and the duration is worked out again from the remaining cash flows, so it jumps up.
+
+> [!example]- For the par bond above, what is the Macaulay duration just before and just after the first coupon is paid, at the same yield? {Example}
+> - One year has passed with no payment, so just before the coupon the duration is $5.4518 - 1 = 4.4518$ years.
+> - Just after it, the bond is a 5-year par bond, with duration $\ddot{a}_{\overline{5}\vert 0.04} = 4.6299$ years.
 
 ## Macaulay duration of an annuity and a perpetuity
 

@@ -4,13 +4,13 @@ verification:
   confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:88d32137472eb8cd06d3f7e08f24416deeda6e16f3d5bdaa80155cfecb24b9f9
+  content_hash: sha256:b3ae9f75bc7d5c4105cf2ecf95ebfa8eca70dcf202e2b38b9804245fc4c5dfe6
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.56-58, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.69, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.84, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
-  open_findings: 0
+  open_findings: 3
   open_critical: 0
   log: .verify/Concepts/Discount Rate.md
 ---

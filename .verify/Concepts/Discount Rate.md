@@ -46,3 +46,45 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Page unchanged; re-checked: definition (interest in advance; borrower receives 1-d of a loan of 1) vs FIN §8 p.56; d = i/(1+i) vs NOTE p.1 and FIN (8.2) p.57; d = 1-v, d = iv, i = d/(1-d) vs FIN (8.4),(8.3),(8.1) p.57; d < i from i - d = id (FIN (8.5) p.57-58); (1 - d^(m)/m)^m = 1 - d = v vs FIN §9 p.69; d^(m) -> delta vs FIN Ex.10.11 p.84. Example recomputed in python: 0.08/1.08 = 0.074074, v = 0.925926, iv = 0.074074. Inbound question tags now FM only (fm-009, 076, 172, 214, 349, all d/d^(m) questions); the seven CAS tags were retagged (see resolution). Links resolve. Medium: worked example is the vault's own.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.56-58, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.69, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.84, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
+
+## [F-002] v^n = (1+i)^-n not on the page
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- severity: major
+- status: open
+- locus: From a discount factor to a rate
+- claim: Requirement exam-fam faml-4-07:r4 (v = 1/(1+i), so v^n = (1+i)^-n) is placed on this page, which gave v but not v^n.
+- evidence: SOA, Notation and terminology used for Exam FM, p.1 (v = 1/(1+i)); Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.50 (discount function).
+- proposed_action: Add the clause.
+- applied: true
+- fingerprint: 31536327180f
+
+## [F-003] Discount rate in valuation had no outside source
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Discount rate in valuation
+- claim: 'In valuing insurance and pension liabilities, discount rate also means the interest rate used to find the present value of future cash flows.' No source read in the session stated it for insurance liabilities.
+- evidence: ASOP No. 27, Selection of Economic Assumptions for Measuring Pension Obligations (2013), §3.1, p.10: pension obligation values 'require discount rates to convert future expected payments into present values.' Finan does not use the term in this sense.
+- proposed_action: Narrow the sentence to pension obligations and cite ASOP 27. The insurance-liability sense (ILA-M1) needs its own source if wanted.
+- applied: true
+- fingerprint: 24b297a7a0cc
+
+## [F-004] Requirement faml-5-07:r2 belongs on a FAM annuity page
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: answerability record
+- claim: exam-fam faml-5-07:r2 (a-double-dot_{x:n} = (1 - A_{x:n})/d) is placed on this page, which teaches only d = i/(1+i).
+- evidence: Writer's handoff G1 and a read of the page this session: the page does not teach it; it is another page's subject.
+- proposed_action: Re-home to the life annuity-due page.
+- applied: false
+- fingerprint: ae9f8e2436cd

@@ -46,3 +46,17 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Definition (interest paid once per measurement period; equivalent effective rate of a nominal rate) vs FIN §9 p.66-67 and NOTE p.1 (effective rate i); i = (1 + i^(m)/m)^m - 1 vs FIN §9 p.67; d = iv = i/(1+i) vs NOTE p.1 and FIN (8.2)-(8.3) p.57. Example recomputed in python: 1.035^2 - 1 = 0.0712250; 1.00575^12 - 1 = 0.0712245; difference 5.05e-7 (0.00005 pp); 12[(1.071225)^(1/12) - 1] = 0.0690005. Conclusion now matches the numbers. align* fences on own lines; links resolve. Medium: worked example is the vault's own.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.57, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66-67, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
+
+## [F-002] Equivalence over any horizon not stated
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Equivalent effective rates for different periods
+- claim: Requirement fm-001:r3 says equivalent rates give equal accumulation over any time horizon; the page said only 'over the same time'.
+- evidence: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.67: equivalent rates give the same accumulated value in one year, and (1+i^(m)/m)^(mt) = (1+i)^t for t years.
+- proposed_action: Add one sentence.
+- applied: true
+- fingerprint: e3f5501d267a

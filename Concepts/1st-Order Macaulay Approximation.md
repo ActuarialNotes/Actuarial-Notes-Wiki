@@ -54,7 +54,23 @@ The two estimates agree in value and slope at $i_0$. For cash flows whose amount
 > An insurer's liabilities have present value $\$10{,}000{,}000$ at an effective rate of 4% and a Macaulay duration of 6.2 years. The rate rises to 5%.
 >
 > > [!answer]-
-> > - The Macaulay estimate is $10{,}000{,}000 \times (1.04 / 1.05)^{6.2} = 9{,}423{,}952$.
+> > - The Macaulay estimate is
+> >
+> > > $$
+> > > \begin{aligned}
+> > > &10{,}000{,}000 \times (1.04 / 1.05)^{6.2} \\
+> > > &= 9{,}423{,}952
+> > > \end{aligned}
+> > > $$
+> >
 > > - The modified duration is $6.2 / 1.04 = 5.9615$.
-> > - The linear estimate is $10{,}000{,}000 \times (1 - 0.01 \times 5.9615) = 9{,}403{,}846$.
+> > - The linear estimate is
+> >
+> > > $$
+> > > \begin{aligned}
+> > > &10{,}000{,}000 \times (1 - 0.01 \times 5.9615) \\
+> > > &= 9{,}403{,}846
+> > > \end{aligned}
+> > > $$
+> >
 > > - The linear estimate is lower, and the exact present value is above both.

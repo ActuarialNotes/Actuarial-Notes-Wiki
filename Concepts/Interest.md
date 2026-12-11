@@ -4,13 +4,13 @@ verification:
   confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:39e3786bf2a07bf93cf659af9d81557122a6a6d8fa932ae3871dc22a3acbe279
+  content_hash: sha256:ad0408ba9e7434c5274020dd890162d72cb2b9297c5068a976aca0fb05bb2a19
   sources:
     - "SOA Financial Mathematics Exam syllabus, December 2026, Topic 3 Loans (15-25%), learning outcomes a)-b), PDF p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §1 The Meaning of Interest, PDF p.10, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §38 Amortization Schedules, PDF p.342, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA, Notation and terminology used for Exam FM (rev. Dec 2025), PDF p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
-  open_findings: 0
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Interest.md
 ---
@@ -74,4 +74,4 @@ On a loan that repays a fixed amount of principal $R$ each period plus interest 
 
 ## Interest as a valuation assumption
 
-In life contingencies, the interest rate is one of the assumptions used to value future payments. A higher interest rate lowers the present value of every future payment.
+In measuring pension obligations, the discount rate is one of the economic assumptions used to convert future payments into present values. A higher interest rate lowers the present value of every future payment.

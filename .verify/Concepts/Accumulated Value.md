@@ -46,3 +46,31 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Re-verified after resolving F-001. Definition vs NOTE p.1 ('future value' when all cash flows are accumulated): consistent. AV = PV a(t) and accumulation factor a(t)/a(s) = value at t of 1 deposited at s vs Finan Remark 2.1 p.16: match; compound (1+i)^(t−s) vs Finan §7 p.50-51: match; force of interest a(t)/a(s) = exp(∫_s^t δ_r dr) vs Finan Example 10.7 p.82 (10 a(5)/a(2) = 10 e^{∫_2^5 δ}): match. Multi-cash-flow Σ C a(t)/a(t_k) now carries its condition; simple-interest block Σ C[1 + i(t − t_k)] vs NOTE p.2, Finan Remark 4.3/Example 4.5 p.31 and SOA S112 p.32 (Gomer's deposit at time 3 accumulates by 1 + 2y to time 5): match. Syllabus Topic 1 b) p.2 asks for these values under simple or compound interest. Examples recomputed in python: 500(1.05)^4 = 607.753, 800(1.05)^2 = 882.000, total 1489.75 = page; simple-interest example 100(1.3) + 100(1.2) = 250.00, ratio route 248.18 = page. Links [[Accumulation Function]], [[Present Value]], [[Compound Interest]], [[Variable Force of Interest]], [[Simple Interest]] resolve; figure exists; align* fenced on its own lines. Examples are the vault's own -> medium.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.16, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.31, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.82, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 112, solutions PDF p.32, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf
+
+## [F-002] Product of accumulation factors under a changing rate not on the page
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- severity: major
+- status: open
+- locus: opening section
+- claim: Requirement fm-321:r1 (accumulated value under a rate that changes each period is the deposit times the product of the period factors) is placed on this page, which no longer said it.
+- evidence: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.93 (11.1) and p.23: A(n) = (1+i_1)...(1+i_n)A(0).
+- proposed_action: Add a sentence linking to the Accumulation Function section.
+- applied: true
+- fingerprint: 94adeb0d02bb
+
+## [F-003] Requirements fm-332:r4, fm-215:r4 and fm-443:r5 belong on annuity pages
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: answerability record
+- claim: exam-fm fm-332:r4 (a later-starting payment stream as a separate annuity) is taught only as the general sum rule; fm-215:r4 and fm-443:r5 (geometric annuity accumulated value and annuity-due conversion) are taught only in their 'AV = PV times (1+i)^n' part.
+- evidence: Writer's handoff G1 and a read of the page this session: the page does not teach it; it is another page's subject.
+- proposed_action: Re-home the annuity parts to Annuity Due / Geometric Annuity.
+- applied: false
+- fingerprint: 2191f40167a7

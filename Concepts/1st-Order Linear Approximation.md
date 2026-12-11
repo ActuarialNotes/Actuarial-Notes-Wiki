@@ -33,7 +33,15 @@ The estimate is the tangent line to $P(i)$ at $i_0$, the first-order Taylor appr
 
 > [!example]- A 10-year annuity-immediate of $\$1{,}000$ a year has present value $7{,}023.5815$ and modified duration $4.6224963$ at 7%. What is its estimated present value at 6.5%? {Example}
 > - The change in rate is $i - i_0 = -0.005$.
-> - The estimate is $7{,}023.5815 \times (1 + 0.005 \times 4.6224963) = 7{,}185.91$.
+> - The estimate is
+>
+> > $$
+> > \begin{aligned}
+> > &7{,}023.5815 \times (1 + 0.005 \times 4.6224963) \\
+> > &= 7{,}185.91
+> > \end{aligned}
+> > $$
+>
 > - The exact present value at 6.5% is $1{,}000\,a_{\overline{10}\vert 0.065} = 7{,}188.83$, so the estimate is $0.04\%$ low.
 
 ## Estimating from Macaulay duration

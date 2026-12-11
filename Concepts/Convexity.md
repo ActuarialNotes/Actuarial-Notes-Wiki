@@ -28,7 +28,15 @@ Where [[Modified Duration|modified duration]] uses the first derivative, $-P'(i)
 
 > [!example]- What is the convexity of a 10-year zero-coupon bond at an effective annual yield of 6%? {Example}
 > - The bond is a single payment at $t = 10$, so the face amount cancels.
-> - $\text{Conv}_{\text{mod}} = \frac{10 \times 11}{(1.06)^2} = \frac{110}{1.1236} = 97.90$.
+> - The convexity is
+>
+> > $$
+> > \begin{aligned}
+> > \text{Conv}_{\text{mod}} &= \frac{10 \times 11}{(1.06)^2} \\
+> > &= \frac{110}{1.1236} \\
+> > &= 97.90
+> > \end{aligned}
+> > $$
 
 ## Macaulay convexity
 
@@ -42,7 +50,15 @@ A single payment due at time $t$ has a Macaulay convexity of $t^2$. The two conv
 
 > [!example]- At $i = 5\%$, payments of $\$2{,}000$ at time 3 and $\$5{,}000$ at time 10 have Macaulay duration 7.4790. What are their Macaulay and modified convexities? {Example}
 > - The present values are $1{,}727.68$ at time 3 and $3{,}069.57$ at time 10, a total of $4{,}797.24$.
-> - The sum of $t^2$ times present value is $9 \times 1{,}727.68 + 100 \times 3{,}069.57 = 322{,}506.12$.
+> - The sum of $t^2$ times present value is
+>
+> > $$
+> > \begin{aligned}
+> > &9 \times 1{,}727.68 + 100 \times 3{,}069.57 \\
+> > &= 322{,}506.12
+> > \end{aligned}
+> > $$
+>
 > - The Macaulay convexity is $322{,}506.12 / 4{,}797.24 = 67.227$.
 > - The modified convexity is $(67.227 + 7.479) / 1.05^2 = 67.761$.
 
@@ -62,6 +78,17 @@ The squared term is positive whichever way the rate moves, so for cash flows wit
 > > [!answer]-
 > > - The change in rate is $i - i_0 = -0.005$.
 > > - The duration term is $0.005 \times 4.6224963 = 0.0231125$.
-> > - The convexity term is $\frac{(0.005)^2}{2} \times 32.729830 = 0.0004091$.
-> > - The estimate is $7{,}023.5815 \times (1 + 0.0231125 + 0.0004091) = 7{,}188.79$.
+> > - The convexity term is
+> >
+> > > $$\frac{(0.005)^2}{2} \times 32.729830 = 0.0004091$$
+> >
+> > - The estimate is
+> >
+> > > $$
+> > > \begin{aligned}
+> > > &7{,}023.5815 \times (1 + 0.0231125 + 0.0004091) \\
+> > > &= 7{,}188.79
+> > > \end{aligned}
+> > > $$
+> >
 > > - The exact present value at 6.5% is $7{,}188.83$.

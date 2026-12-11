@@ -46,3 +46,17 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Definition (amount of discount / amount at end of period; interest paid at the beginning, borrower has use of 1-d) vs FIN §8 p.56-57; d = i/(1+i) vs NOTE p.1 and FIN (8.2) p.57; d = iv, d = 1-v, i = d/(1-d) vs FIN (8.3),(8.4),(8.1) p.57; accumulation 1/(1-d), (1-d)^-t under compound discount vs FIN §8 p.58. Loan example recomputed: 0.06 x 5000 = 300, 4700 received, i = 300/4700 = 0.06/0.94 = 0.063830. T-bill example recomputed: 10000 x 0.04 x 91/360 = 101.11, price 9898.89 (simple discount, actual/360 per FIN §42 p.381), 10000/9898.89 = 1.0102143, i = 1.0102143^(365/91) - 1 = 0.041604, d = 0.041604/1.041604 = 0.039942 = 1 - 0.989889^(365/91). align* fences on own lines; links resolve. Medium: worked examples are the vault's own.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.56-58, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.381, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
+
+## [F-002] Requirements fm-419:r1 and the distinct-measures one are taught elsewhere
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: answerability record
+- claim: exam-fm fm-419:r1 (zero-coupon price F v^n, solve for the rate) is taught on Interest Rate; the requirement that force of interest, discount rate and simple interest rate are distinct measures is taught on Force of Interest.
+- evidence: Writer's handoff G1 and a read of the page this session: the page does not teach it; it is another page's subject.
+- proposed_action: Re-home both quotes to those pages.
+- applied: false
+- fingerprint: 60a6d60be288

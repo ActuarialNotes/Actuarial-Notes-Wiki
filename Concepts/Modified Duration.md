@@ -26,7 +26,7 @@ For cash flows $R_t$ at times $t$, with present value $P(i) = \sum_t R_t\,(1+i)^
 For positive cash flows $P'(i)$ is negative, so the minus sign makes the modified duration positive.
 
 > [!example]- What is the modified duration of a 10-year annuity-immediate of $\$1{,}000$ a year at $i = 7\%$? {Example}
-> - The present value is $P(0.07) = 1{,}000\,a_{\overline{10}\vert 0.07} = 7{,}023.5815$.
+> - The present value is $1{,}000\,a_{\overline{10}\vert 0.07} = 7{,}023.5815$.
 > - Each payment at time $t$ contributes $-1{,}000\,t\,(1.07)^{-t-1}$ to the derivative.
 > - Summed over $t = 1$ to $10$, these give $-1{,}000\,(Ia)_{\overline{10}\vert 0.07} / 1.07$.
 > - With $(Ia)_{\overline{10}\vert 0.07} = 34.739133$, the derivative is $P'(0.07) = -32{,}466.48$.
@@ -38,7 +38,7 @@ Taking $\frac{1}{1+i}$ out of every term of $P'(i)$ leaves the numerator of the 
 
 > $$D_{\text{mod}} = \frac{D_{\text{mac}}}{1+i}$$
 
-When $i > 0$ the modified duration is less than the Macaulay duration. Sets of cash flows valued at the same rate keep the same order under both measures.
+When $i > 0$ the modified duration is less than the Macaulay duration. Sets of cash flows valued at the same rate keep the same order under both measures. A level [[Perpetuity|perpetuity]]-immediate has [[Macaulay Duration#Macaulay duration of an annuity and a perpetuity|Macaulay duration]] $\frac{1+i}{i}$, so its modified duration is $\frac{1}{i}$.
 
 > [!example]- A bond has a Macaulay duration of 7.5 years at an effective annual yield of 6%. What is its modified duration? {Example}
 > - $D_{\text{mod}} = 7.5 / 1.06 = 7.0755$ years.

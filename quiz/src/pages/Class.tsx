@@ -918,6 +918,8 @@ function CheckCard({
 }
 
 function DoneCard({ plan, bankLabel, examRoute }: { plan: ClassPlan; bankLabel: string | undefined; examRoute: string }) {
+  // Back to the Today the class was opened from, not a new Today on top of it.
+  const back = useBack({ to: '/dashboard', label: 'Today' }, { only: path => path.split(/[?#]/)[0] === '/dashboard' })
   const bank = useQuestionBank(!!bankLabel)
   const available = (bankLabel ? countQuestions(bank, { exam: bankLabel, concepts: plan.concepts }) : 0) ?? 0
   return (
@@ -927,7 +929,7 @@ function DoneCard({ plan, bankLabel, examRoute }: { plan: ClassPlan; bankLabel: 
       {bankLabel && available > 0 && (
         <Link to={objectivePracticeUrl(bankLabel, plan.concepts, available, practiceSettings())} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>Practice these {Math.min(available, PRACTICE_SIZE)}</Link>
       )}
-      <Link to="/dashboard" className={cn(buttonVariants({ variant: 'edge' }), 'w-full')}>Back to Today</Link>
+      <Link to={back.to} onClick={back.onLinkClick} className={cn(buttonVariants({ variant: 'edge' }), 'w-full')}>Back to Today</Link>
       <Link to={examRoute} className={cn(buttonVariants({ variant: 'edge' }), 'w-full')}>Open the study guide</Link>
     </div>
   )

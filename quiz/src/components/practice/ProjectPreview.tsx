@@ -25,19 +25,20 @@ export function ProjectPreview({
   isPro,
   onClose,
 }: {
-  examKey: string
-  examLabel: string
+  /** The exam in focus; null with none, when the popup says nothing about one exam. */
+  examKey: string | null
+  examLabel: string | null
   isPro: boolean
   onClose: () => void
 }) {
   const titleId = useId()
-  const preview = projectPreview(examKey)
+  const preview = examKey ? projectPreview(examKey) : null
 
   return (
     <Popup onClose={onClose} labelledBy={titleId} layer="z-[60]" className="sm:max-w-lg">
       <div className="flex flex-col gap-2" data-testid="project-preview">
         <ComingSoonTag className="self-start" />
-        <PopupTitle id={titleId}>Projects for {examLabel}</PopupTitle>
+        <PopupTitle id={titleId}>{examLabel ? `Projects for ${examLabel}` : 'Projects'}</PopupTitle>
         <p className="text-[15px] leading-relaxed">
           A project is a case to work from start to finish: a brief from someone who needs an answer,
           a data set drawn from a model we know, and a result graded against the truth behind the data.
@@ -57,7 +58,7 @@ export function ProjectPreview({
         ))}
       </ol>
 
-      <section className="flex flex-col gap-2 rounded-[18px] border-[1.5px] border-border p-4" data-testid="project-preview-exam">
+      {preview && <section className="flex flex-col gap-2 rounded-[18px] border-[1.5px] border-border p-4" data-testid="project-preview-exam">
         <h3 className="text-base font-bold">On {examLabel}</h3>
         <p className="text-[15px] leading-snug">{preview.task}</p>
         <p className="text-[15px] leading-snug">{preview.graded}</p>
@@ -66,10 +67,10 @@ export function ProjectPreview({
             <li key={w} className="rounded-full border-[1.5px] border-foreground px-3 py-0.5 text-sm font-semibold">{w}</li>
           ))}
         </ul>
-      </section>
+      </section>}
 
       <p className="text-[15px] leading-snug" data-testid="project-preview-status">
-        {preview.pilot
+        {preview?.pilot
           ? 'We are building these now, and Exam 5 is first: a reserve review and a rate indication.'
           : 'We are building these now. Exam 5 is first, and the other exams follow.'}
         {' '}Every case is invented and says so, and the time limit and marking are ours, not the examining body’s.

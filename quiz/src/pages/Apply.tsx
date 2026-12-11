@@ -3,7 +3,7 @@
 // the reader last touched there, a tap from being picked up again.
 //
 // The cards, in order (R19): **Projects** (the exam in focus's briefs and the
-// attempt in progress; for an exam with no project yet, a card marked Coming
+// attempt in progress; for an exam with no project yet, or no exam in focus, a card marked Coming
 // soon whose popup previews the projects being built, roadmap X13), **Tools**
 // and **Workflows**. Projects came back here from Practice (roadmap X12,
 // revised 2026-11-29): a project is work, which is what Apply is for. What
@@ -65,7 +65,7 @@ function ProjectsCard({ examKey }: { examKey: string }) {
   )
 }
 
-function ProjectsComingSoon({ examKey, examLabel }: { examKey: string; examLabel: string }) {
+function ProjectsComingSoon({ examKey, examLabel }: { examKey: string | null; examLabel: string | null }) {
   const { isPro } = useSubscription()
   const [open, setOpen] = useState(false)
   return (
@@ -142,9 +142,9 @@ export default function Apply() {
     <div className={cn(GROUND, 'min-h-dvh')}>
       <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10">
         <h1 className="px-2 pb-3 text-[28px] font-bold tracking-tight">Apply</h1>
-        {activeKey && (hasProject
+        {activeKey && hasProject
           ? <ProjectsCard examKey={activeKey} />
-          : <ProjectsComingSoon examKey={activeKey} examLabel={active?.examLabel ?? 'this exam'} />)}
+          : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} />}
         {TOOLS_ENABLED && TOOLS_LISTED && <ToolsCard />}
         {workflows && <WorkflowsCard />}
       </div>

@@ -26,12 +26,13 @@ test.describe('apply', () => {
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Apply' }).click()
     await expect(page).toHaveURL(/\/apply$/)
     await expect(page.getByRole('heading', { name: 'Apply', level: 1 })).toBeVisible()
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Tools', 'Workflows'])
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Tools', 'Workflows'])
 
     // With no exam in focus and nothing started: every tool, and no count of workflows.
     await expect(page.getByTestId('apply-tools-count')).toHaveText(/^\d+ tools$/)
     await expect(page.getByTestId('apply-workflows-count')).toHaveCount(0)
     await expect(page.getByTestId('apply-recent-tool')).toHaveCount(0)
+    await expect(page.getByTestId('apply-projects-soon')).toContainText('Coming soon')
 
     await page.getByTestId('apply-tools-open').click()
     await expect(page).toHaveURL(/\/tools$/)

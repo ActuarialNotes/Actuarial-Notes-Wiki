@@ -455,7 +455,9 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   crawler, or robot" to "extract information from the Website" and any "public or commercial"
   use of its information without written permission, so the VEE directory is not scraped. Ask the
   SOA (customerservice@soa.org, vee@soa.org) for the data or permission; until then a course
-  links out to the directory.
+  links out to the directory. The CIA's side is built: `scripts/cia_programs.py` reads its accredited programs'
+  mandatory courses into `data/ciaPrograms.json` (hashed, dated, `--check` for a stale copy), and
+  `lib/ciaCourses.ts` searches them by code, title or university.
 
 - **L35: quiz history (asked for and built 2026-12-09, Pro).** Every quiz the reader finishes, in a
   table on a wide screen and by day on a phone: kind (Today's session, Quiz, Practice Exam), exam,

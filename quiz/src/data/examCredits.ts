@@ -393,22 +393,9 @@ export const FAST_TRACK_EXAMS: { track: string; exam: string; title: string; id:
   { track: 'RET', exam: 'F1RET', title: 'Pension Funding and Regulation', id: 'CIA-F1RET', when: 'In all other cases.' },
 ]
 
-/** The CIA's accredited universities, in the order its page lists them. */
-export const CIA_ACCREDITED_UNIVERSITIES: string[] = [
-  'Concordia University',
-  'Simon Fraser University',
-  'Université de Montréal',
-  'Université du Québec à Montréal (UQAM)',
-  'Université Laval',
-  'University of Calgary',
-  'University of Manitoba',
-  'University of Regina',
-  'University of Toronto',
-  'University of Waterloo – Undergraduate Program',
-  'University of Waterloo – Graduate Program',
-  'University of Western Ontario',
-  'York University',
-]
+// The CIA's accredited universities, their programs and mandatory courses are
+// `data/ciaPrograms.json`, read off the CIA's page by `scripts/cia_programs.py`
+// (`lib/ciaCourses.ts` searches them).
 
 // ── Reading the rules ───────────────────────────────────────────────────────
 

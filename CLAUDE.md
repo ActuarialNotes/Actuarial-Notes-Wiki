@@ -2379,6 +2379,10 @@ compile — don't "clean up" the flagged code as dead.
   fetched by the app (`lib/toolFilings.ts`) and by the connector (`/ai/osfi-pc4-summary.json`),
   and an input may be a filed cell, `{ "filed": "osfi-pc:<quarter>:<id>:<address>" }`. Never
   hand-edit the file; re-run the export. See `docs/osfi-tools-design.md` §8.
+- `cia_programs.py` — the CIA's accredited programs and their mandatory courses → `quiz/src/data/ciaPrograms.json`
+  (one page, hashed and dated; `--check` reports a stale copy; never hand-edit the JSON), searched by
+  `lib/ciaCourses.ts` for the credit checker (roadmap L36, `data/examCredits.ts`). Stdlib. Tests:
+  `scripts/test_cia_programs.py`.
 - `tool_fixtures.py` — published worked examples → **Actuarial Tools** fixtures
   (`quiz/src/lib/tools/fixtures/*.json`): Friedland's and Werner & Modlin's exhibits read off
   the CAS's PDFs, each checked by sha256, with no model retyping a number. PyMuPDF, imported

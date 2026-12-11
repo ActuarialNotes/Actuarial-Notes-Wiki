@@ -26,6 +26,8 @@ A **Perpetuity** is an annuity whose payments continue forever. A perpetuity-imm
 
 It is the limit of the [[Annuity Immediate|annuity-immediate]] $a_{\overline{n}|} = \frac{1 - v^n}{i}$ as $n \to \infty$, because $v^n \to 0$. A perpetuity has no accumulated value, since its payments never end.
 
+A perpetuity whose first payment is later is valued one period before that payment, then discounted. One whose payments all come a fraction $f$ of a period earlier is worth $(1+i)^f$ times as much. Just after a payment, the payments still to come form a new perpetuity-immediate. A price or a fund buys a perpetuity-immediate whose payment is $i$ times the price, as for a [[Level Perpetuity#Finding the payment from a price|level perpetuity]].
+
 > [!example]- At $i = 4\%$, what is $\$100$ at the end of each year forever worth today? {Example}
 > - The payments form a perpetuity-immediate, valued one period before the first payment.
 > - The present value is $\frac{100}{0.04} = 2{,}500$.
@@ -40,7 +42,7 @@ Each payment of a perpetuity-due is made one period earlier than under the perpe
 
 - $d = \frac{i}{1+i}$ is the [[Effective Discount Rate|effective rate of discount]], so $\frac{1}{d} = \frac{1+i}{i} = (1+i)\,a_{\overline{\infty}|}$.
 
-The second box is the first payment, made at once, plus a perpetuity-immediate. A perpetuity whose payments come every few periods is valued the same way, as in [[Level Perpetuity#Payments less often than each period|payments less often than each period]].
+The second box is the first payment, made at once, plus a perpetuity-immediate. A perpetuity-due paying 1 every $k$ periods is valued the same way, as 1 plus a [[Level Perpetuity#Payments less often than each period|perpetuity-immediate paying every $k$ periods]], $\frac{1}{(1+i)^k - 1}$.
 
 > [!example]- At $i = 6\%$, what is $\$500$ a year forever worth, with the first payment today? {Example}
 > - The payments form a perpetuity-due, valued at the first payment.

@@ -51,7 +51,7 @@ Setting the value equal to a known amount and dividing by the factor gives the p
 - $\text{AV}$ is the target accumulated value at the time of the last deposit.
 - $s_{\overline{n}|i} = \frac{(1+i)^n - 1}{i}$.
 
-The payment of a level perpetuity is found the same way, from its [[Level Perpetuity#Finding the payment from a price|price]].
+The payment of a level perpetuity-immediate is found the same way, as $i$ times its [[Level Perpetuity#Finding the payment from a price|price]].
 
 > [!example]- A loan of $\$20{,}000$ at $i = 5\%$ is repaid by 5 level payments at the end of each year. What is each payment? {Example}
 > - The annuity factor is $a_{\overline{5}|0.05} = \frac{1 - (1.05)^{-5}}{0.05} = 4.329477$.

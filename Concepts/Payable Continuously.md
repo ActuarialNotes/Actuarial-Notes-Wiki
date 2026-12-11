@@ -25,7 +25,7 @@ An annuity is **Payable Continuously** when its payments flow without a break, a
 - $\delta = \ln(1+i)$ is the [[Force of Interest|force of interest]].
 - $a_{\overline{n}|} = \frac{1 - v^n}{i}$ is the [[Annuity Immediate|annuity-immediate]] of 1 per year, with $v = \frac{1}{1+i}$.
 
-It is the limit of an annuity [[Payable m-thly|payable $m$-thly]] as $m \to \infty$, because $i^{(m)}$ and $d^{(m)}$ both tend to $\delta$.
+The first box is $\int_0^n e^{-\delta t}\,dt$, because the integral of $e^{ct}$ is $\frac{e^{ct}}{c}$ and $v^n = e^{-\delta n}$. It is the limit of an annuity [[Payable m-thly|payable $m$-thly]] as $m \to \infty$, because $i^{(m)}$ and $d^{(m)}$ both tend to $\delta$.
 
 > [!idea] The idea
 > For the same total each year, money paid earlier is worth more, so the annuity's value rises as its payments move earlier.

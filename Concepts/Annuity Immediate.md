@@ -25,10 +25,12 @@ An **Annuity Immediate** is an annuity whose payments are made at the end of eac
 - $v = \frac{1}{1+i}$ is the [[Discount Factor|discount factor]].
 - The subscript $i$ is dropped when only one rate is in use.
 
-A level payment $K$ at the end of each period has present value $K\,a_{\overline{n}|}$. The rate $i$ is the effective rate for the period between payments, so monthly payments are valued at the effective rate per month.
+A level payment $K$ at the end of each period has present value $K\,a_{\overline{n}|}$. A [[Bond Price|bond]]'s coupons are valued this way. An [[Annuity Due|annuity-due]] makes the same payments one period earlier, at times $0$ to $n - 1$. The rate $i$ is the effective rate for the period between payments, so monthly payments are valued at the effective rate per month.
 
 > [!idea] The idea
 > A deposit of 1 for $n$ periods pays interest $i$ at the end of each period and is returned at time $n$, so $1 = i\,a_{\overline{n}|} + v^n$.
+
+With no last payment the annuity is a [[Perpetuity|perpetuity-immediate]], worth $a_{\overline{\infty}|} = \frac{1}{i}$. Since $i\,a_{\overline{n}|} = 1 - v^n$, its first $n$ payments make up the share $1 - v^n$ of that value. For the same reason, $\frac{1 - v^m}{1 - v^k} = \frac{a_{\overline{m}|}}{a_{\overline{k}|}}$.
 
 > [!example]- At $i = 6\%$, what is the present value of $\$1{,}200$ at the end of each year for 5 years? {Example}
 > - The discount factor for 5 years is $v^5 = (1.06)^{-5} = 0.747258$.
@@ -73,6 +75,8 @@ A loan whose first payment is deferred is accumulated to time $k$, and that amou
 A [[Loans|loan]] of amount $L$ equals the present value of its payments at the loan rate. For $n$ level payments at the end of each period, the payment is
 
 > $$K = \frac{L}{a_{\overline{n}|i}}$$
+
+Just after the $t$th payment, the [[Outstanding Balance|outstanding balance]] is the present value of the payments left, $\text{OB}_t = K\,a_{\overline{n-t}|}$.
 
 > [!example]- A loan of $\$15{,}000$ at $i^{(12)} = 6\%$ is repaid by 36 monthly payments at the end of each month. What is each payment? {Example}
 > - The effective rate per month is $\frac{0.06}{12} = 0.005$.

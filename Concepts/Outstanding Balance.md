@@ -4,13 +4,13 @@ verification:
   confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:878c0c14329da2fe1a0f4363e5b5ad57df5d6d91c386abad92f379797eceede4
+  content_hash: sha256:83cf533a26870d88a11ed1a4a8bd0a1550feed66d459de7461e81292491dac0f
   sources:
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.334-335, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 60, solutions PDF p.18, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 232, solutions PDF pp.59-60, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Outstanding Balance.md
 ---
@@ -70,5 +70,5 @@ When the payments $K_s$ are not level, the outstanding balance is, prospectively
 > > - Retrospectively, $\text{OB}_3 = 10{,}507.81(1.06)^3 - 1{,}000\,s_{\overline{3}|}$.
 > > - That is $12{,}514.97 - 3{,}183.60 = 9{,}331.37$, as before.
 
-> [!trap] Subtracting the payments without interest
+> [!trap] Valuing the balance at time 0
 > The balance is not $L - K\,a_{\overline{t}|i}$, which takes the present value of the payments made from the loan at time 0. For the $\$20{,}000$ loan above, $20{,}000 - 4{,}326.3077 \times a_{\overline{3}|0.08} = 8{,}850.69$ is the time-0 value of what is still owed. Accumulated to time 3 it is $8{,}850.69 \times (1.08)^3 = 11{,}149.31$.

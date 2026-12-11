@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:562c13fce409659d19c883e7f03eb5d03e7156ea033fc580a3d6d89108e3dcaf
+  content_hash: sha256:50b12403ecf392725eb3cf1d2b8b90c00ebb920cd3297324f5e5fc56cda48122
   sources:
     - "SOA, Notation and terminology used for Exam FM (rev. Dec 2025), PDF p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, Topic 1 Time Value of Money (5-15%), learning outcomes a)-d), PDF p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
@@ -13,7 +13,7 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §30 Discounted Cash Flow Technique, PDF p.278, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §31 Theorem 31.1 p.286, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §31 proof of Theorem 31.1 p.287, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Net Present Value.md
 ---
@@ -40,7 +40,7 @@ Amounts paid and received at the same time are netted into one cash flow before 
 
 At a required rate $i$, a project with a positive net present value is accepted and a project with a negative net present value is rejected. A negative net present value means the project returns less than the rate $i$ requires. At a net present value of zero, the project neither gains nor loses value at rate $i$.
 
-Of two projects, the one with the higher net present value at rate $i$ is preferred.
+Of two projects, the one with the higher net present value at rate $i$ is preferred. Net present values add across projects, since each is a sum over cash flows. When any set of independent projects may be taken, the best set is the projects with a positive net present value, the highest first when their number is limited.
 
 > [!example]- Which project has the higher net present value at 6%? {Example}
 > Each project costs $\$10{,}000$ today. Project A returns $\$4{,}000$ at the end of each of the next 3 years. Project B returns $\$12{,}500$ at the end of year 3.

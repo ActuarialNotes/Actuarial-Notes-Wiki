@@ -70,3 +70,17 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Re-checked on the new bytes: PV = P a_n + Q(a_n - n v^n)/i vs Finan (26.3) p.234; (P-Q)a_n + Q(Ia)_n split vs Finan Ex. 26.1 p.235 (level 480 + 20(Ia)_16); (Ia)_n = (ä_n - n v^n)/i vs SOA solution Q4 p.4 and Finan (26.5); AV = P s_n + Q(s_n - n)/i vs (26.4) p.234; perpetuity P/i + Q/i^2 vs p.237; due form P ä_n + Q(a_n - n v^n)/d vs p.249; 'arithmetic progression, finite term and perpetuity' vs syllabus p.3. Examples recomputed in python: 1,214.69 (a_5 = 4.212364, 5v^5 = 3.736291; brute force 1,214.691) and 9,304.34 (a_10 = 7.721735, 10v^10 = 6.139133, (Ia)_10 = 39.373783; brute force 9,304.337; wrong split 9,690.42, excess 386.09). 45 math nodes typeset in KaTeX; links resolve.
 - sources_checked: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.234-237, 249, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 4, solutions PDF p.4, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf
+
+## [F-003] (Ia) perpetuity form (1+i)/i^2 not given (fm-144 r3, fm-195 r4)
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:20Z/7228
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Perpetuity with payments in arithmetic progression
+- claim: Only 1/i + 1/i^2 shown; resolutions need (1+i)/i^2
+- evidence: Finan p.237
+- proposed_action: Add = (1+i)/i^2
+- applied: true
+- fingerprint: ff29cc1c22d8

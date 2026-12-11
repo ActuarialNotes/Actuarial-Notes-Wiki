@@ -4,12 +4,12 @@ verification:
   confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:09b18b0d6da9b78c5725ccb68ee505c63240314e96e751c1c8e196f787c7e021
+  content_hash: sha256:3c255eea68107e019c6dda27af57b2717ed1f04a2ff002ee767c0703d8045e4b
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.234-237, 249, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 4, solutions PDF p.4, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Arithmetic Progression.md
 ---
@@ -90,7 +90,7 @@ With $P > 0$, $Q > 0$ and no last payment, the [[Perpetuity|perpetuity-immediate
 
 > $$\text{PV} = \frac{P}{i} + \frac{Q}{i^2}$$
 
-With $P = Q = 1$, the payments are $1, 2, 3, \ldots$, and $(Ia)_{\overline{\infty}|} = \frac{1}{i} + \frac{1}{i^2}$.
+With $P = Q = 1$, the payments are $1, 2, 3, \ldots$, and $(Ia)_{\overline{\infty}|} = \frac{1}{i} + \frac{1}{i^2} = \frac{1+i}{i^2}$.
 
 > [!example]- At 5%, what is the present value of a perpetuity paying $\$1{,}000$ at the end of year 1 and $\$50$ more each year after? {Example}
 > - The level part is $1{,}000 / 0.05 = 20{,}000$.

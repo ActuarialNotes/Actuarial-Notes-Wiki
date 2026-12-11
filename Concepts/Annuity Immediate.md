@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1692231995564fb944b36e629aba5ff67f6fae94c6ab2deb94f90d382c9a735b
+  content_hash: sha256:aae143efb8867f21711d0a8cbc6b7aaa288ec91be14018a2f0a01bf77ee4cc9a
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.144-146, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
@@ -30,7 +30,7 @@ A level payment $K$ at the end of each period has present value $K\,a_{\overline
 > [!idea] The idea
 > A deposit of 1 for $n$ periods pays interest $i$ at the end of each period and is returned at time $n$, so $1 = i\,a_{\overline{n}|} + v^n$.
 
-With no last payment the annuity is a [[Perpetuity|perpetuity-immediate]], worth $a_{\overline{\infty}|} = \frac{1}{i}$. Since $i\,a_{\overline{n}|} = 1 - v^n$, its first $n$ payments make up the share $1 - v^n$ of that value. For the same reason, $\frac{1 - v^m}{1 - v^k} = \frac{a_{\overline{m}|}}{a_{\overline{k}|}}$.
+With no last payment the annuity is a [[Perpetuity|perpetuity-immediate]], worth $a_{\overline{\infty}|} = \frac{1}{i}$. Since $i\,a_{\overline{n}|} = 1 - v^n$, the perpetuity's first $n$ payments make up the share $1 - v^n$ of that value. For the same reason, $\frac{1 - v^m}{1 - v^k} = \frac{a_{\overline{m}|}}{a_{\overline{k}|}}$.
 
 > [!example]- At $i = 6\%$, what is the present value of $\$1{,}200$ at the end of each year for 5 years? {Example}
 > - The discount factor for 5 years is $v^5 = (1.06)^{-5} = 0.747258$.

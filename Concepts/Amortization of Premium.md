@@ -25,9 +25,12 @@ Part of each coupon $Fr$ is interest earned at the yield rate $i$ on the book va
 
 > $$Fr - i\,\text{BV}_{t-1}$$
 
+- $\text{BV}_{t-1}$ is the book value just after the previous coupon, and $i\,\text{BV}_{t-1}$ is the interest earned.
+
+Written with the bond's terms alone, it is
+
 > $$(Fr - Ci)\,v^{n-t+1}$$
 
-- $\text{BV}_{t-1}$ is the book value just after the previous coupon, and $i\,\text{BV}_{t-1}$ is the interest earned.
 - $n$ is the number of coupons, and $n - t + 1$ is the number left just before the $t$th is paid.
 
 The amount equals the fall in book value over the period, $\text{BV}_{t-1} - \text{BV}_t$. It is positive when $Fr > Ci$, which is when the bond is at a premium.
@@ -42,7 +45,7 @@ The amount equals the fall in book value over the period, $\text{BV}_{t-1} - \te
 
 ## Amortization over several coupons
 
-Each coupon's amount is the one before it times $1 + i$, so the amounts form a geometric progression. The amounts over the first $t$ coupons add up to
+Each coupon's amount is the one before it times $1 + i$, so the amounts form a geometric progression. The amounts over the first $t$ coupons add up to the first coupon's amount, $(Fr - Ci)\,v^n$, times $s_{\overline{t}|i}$:
 
 > $$(Fr - Ci)\,v^n\,s_{\overline{t}|i}$$
 

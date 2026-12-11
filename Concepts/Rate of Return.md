@@ -4,14 +4,14 @@ verification:
   confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:04b7f5ad572c92c437f7c5d1f3e629de81368989246164d001d6beaa98ee2a8b
+  content_hash: sha256:0c4df0ccc0a82f49aa26a900b4731d9315fa676c184e9112f9e8886bf3fcb14c
   sources:
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.5, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.6, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "SOA Exam FM Sample Questions (rev. Aug 2026), introduction, questions PDF p.1, sha256:d20b5cf2b78cb4cddb3dc556e0df62c40b7d510b7941b546809cc58c4b71a069 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.279, 285-287, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.302-303, 311-312, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Rate of Return.md
 ---
@@ -47,7 +47,7 @@ When the investor reinvests what it receives during the term, $\text{AV}$ is the
 
 ## When the rate of return is unique
 
-The equation is a polynomial in $v$, so it can have more than one root. When the net cash flows change sign only once, with all outlays before all receipts, there is exactly one rate of return. This follows from Descartes' rule of signs. With more than one change of sign, there can be two rates or none.
+The equation is a polynomial in $v$, so it can have more than one root. When the net cash flows change sign only once, with all outlays before all receipts, there is exactly one rate of return. This follows from Descartes' rule of signs. With more than one change of sign, there can be more than one rate or none.
 
 > [!example]- An investor pays $\$100$ now, receives $\$230$ in one year and pays $\$132$ in two years. What is the rate of return? {Example}
 > - The equation is $-100 + 230v - 132v^2 = 0$.

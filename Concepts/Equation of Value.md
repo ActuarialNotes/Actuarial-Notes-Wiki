@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:82e5c063bb8d5640a246f2a85b2a49fda0c1900f4c73d9ae1ca524e09cef31fc
+  content_hash: sha256:c2ea1bb069aabe35243e1e2702c062d44ec99b0fccffe76db05c126f72c8fc54
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
@@ -14,7 +14,7 @@ verification:
     - "SOA Exam FM Sample Questions (rev. Aug 2026), Q 403, questions PDF pp.170-171, sha256:d20b5cf2b78cb4cddb3dc556e0df62c40b7d510b7941b546809cc58c4b71a069 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 403, solutions PDF p.106, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
-  open_findings: 0
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Equation of Value.md
 ---
@@ -51,6 +51,8 @@ Under [[Compound Interest|compound interest]] at one rate, every comparison date
 
 An unknown payment appears multiplied by a known factor, so it is found by dividing. A level payment over several periods is multiplied by an [[Annuity Immediate|annuity]] factor. An unknown [[Number of Periods|number of periods]] is found by taking logarithms. An unknown [[Rate of Return|rate of return]] is found numerically, or with the quadratic formula when the equation is a quadratic in $v$.
 
+When payments are made at a different frequency from the rate, each stream is valued as an annuity at the equivalent rate for its own payment period. Monthly deposits are valued at the monthly rate $j$, with $(1+j)^{12} = 1+i$, and annual withdrawals at the annual rate $i$. Both values are then moved to the same date.
+
 > [!example]- What level deposit at the end of each year for 5 years, at 4%, accumulates to $\$10{,}000$ at the end of year 5? {Example}
 > - Take time 5 as the comparison date and call the deposit $K$.
 > - The deposits accumulate to $K\,s_{\overline{5}|0.04} = 5.416323\,K$.
@@ -78,6 +80,7 @@ Under [[Simple Interest|simple interest]], each payment earns interest from its 
 > > [!answer]-
 > > - At comparison date 10, the payment now grows to $100(1 + 10 \times 0.05) = 150$.
 > > - The payment at time 5 grows to $100(1 + 5 \times 0.05) = 125$, so $X = 275$.
-> > - At comparison date 15, $X$ itself earns 5 years of interest, so $1.25X = 175 + 150$.
+> > - At comparison date 15, the two payments grow to $100(1 + 15 \times 0.05) = 175$ and $100(1 + 10 \times 0.05) = 150$.
+> > - $X$ itself earns 5 years of interest to time 15, so $1.25X = 175 + 150$.
 > > - That gives $X = 325/1.25 = 260$.
 > > - The two comparison dates give different payments.

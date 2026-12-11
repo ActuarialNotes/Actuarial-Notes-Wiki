@@ -26,9 +26,12 @@ The interest earned at the yield rate $i$ on the book value is more than the cou
 
 > $$i\,\text{BV}_{t-1} - Fr$$
 
+- $\text{BV}_{t-1}$ is the book value just after the previous coupon, and $i\,\text{BV}_{t-1}$ is the interest earned.
+
+Written with the bond's terms alone, it is
+
 > $$(Ci - Fr)\,v^{n-t+1}$$
 
-- $\text{BV}_{t-1}$ is the book value just after the previous coupon, and $i\,\text{BV}_{t-1}$ is the interest earned.
 - $n$ is the number of coupons, and $n - t + 1$ is the number left just before the $t$th is paid.
 
 The amount equals the rise in book value over the period, $\text{BV}_t - \text{BV}_{t-1}$. It is positive when $Fr < Ci$, which is when the coupon rate is below the yield rate for a bond with $C = F$. In an amortization schedule that writes every row as the coupon less the interest, this amount appears as a negative principal adjustment.
@@ -43,7 +46,7 @@ The amount equals the rise in book value over the period, $\text{BV}_t - \text{B
 
 ## Accumulation over several coupons
 
-Each coupon's amount is the one before it times $1 + i$. The amounts over the first $t$ coupons add up to
+Each coupon's amount is the one before it times $1 + i$. The amounts over the first $t$ coupons add up to the first coupon's amount, $(Ci - Fr)\,v^n$, times $s_{\overline{t}|i}$:
 
 > $$(Ci - Fr)\,v^n\,s_{\overline{t}|i}$$
 

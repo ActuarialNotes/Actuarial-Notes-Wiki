@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f0737775e0d5ef69bd8721d4dbb654f5636ba87b220a34e36b784dba61da9219
+  content_hash: sha256:7ee1d7a0caef6b2e2431142e07c204b40fdf7c4ee83ee5638a1a90e10da6d3d1
   sources:
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 161, solutions PDF p.42, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §37 Finding the Loan Balance Using Prospective and Retrospective Methods, PDF p.335, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
@@ -18,63 +18,81 @@ verification:
   log: .verify/Concepts/Payment Amount.md
 ---
 
-The **payment amount** $P$ is the level amount paid each period under an [[Annuities|annuity]] or an amortized [[Loans|loan]]; it is found by dividing the value of the payment stream by the matching annuity factor, and each loan payment splits into [[Interest|interest]] on the outstanding balance plus repayment of [[Principal|principal]].
+The **Payment Amount** is the level amount paid each period under an [[Annuities|annuity]] or an amortized [[Loans|loan]]. A loan amount equals the [[Present Value|present value]] of its level payments at the loan interest rate, so for a loan $L$ repaid by $n$ payments at the end of each period, at an effective rate $i$ per [[Payment Period|payment period]], the payment amount $P$ is
 
 > $$P = \frac{L}{a_{\overline{n}|i}}$$
 
-> $$P = \frac{PV}{\ddot{a}_{\overline{n}|i}}$$
+- $a_{\overline{n}|i} = \frac{1 - v^n}{i}$ is the present value of an [[Annuity Immediate|annuity-immediate]] of 1 for $n$ periods, with $v = \frac{1}{1+i}$.
 
-> $$P = \frac{FV}{s_{\overline{n}|i}}$$
+The same [[Equation of Value|equation of value]], $L = P\,a_{\overline{n}|i}$, gives the rate when the payment is known. It is solved numerically, with a calculator. The level payment a fund can buy is found the same way, with the fund's balance in place of $L$.
 
-- $L$ is the loan principal, $n$ the number of payments and $i$ the effective rate **per payment period**. Use $a_{\overline{n}|}$ for payments at the end of each period ([[Annuity Immediate]]), $\ddot{a}_{\overline{n}|} = (1+i)\,a_{\overline{n}|}$ for payments at the start ([[Annuity Due]]), and $s_{\overline{n}|}$ to accumulate to a target. If the rate is quoted on another period, convert it first — see [[Payment Period]].
-- **Interest and principal in the $k$-th payment** of a level-payment loan:
+> [!example]- A $\$30{,}000$ loan is repaid by monthly payments over 5 years at 6% convertible monthly. What is the payment? {Example}
+> - The rate per month is $0.06/12 = 0.005$, and there are $n = 60$ payments.
+> - $a_{\overline{60}|0.005} = 51.725561$.
+> - The payment is $30{,}000/51.725561 = 579.98$.
 
-> $$I_k = i \cdot OB_{k-1} = P\left(1 - v^{\,n-k+1}\right)$$
+## Payments at the start of each period
 
-> $$PR_k = P\,v^{\,n-k+1}$$
+When the payments are made at the start of each period, the payment amount for a present value $\text{PV}$ is
 
-- The principal portions grow by the factor $(1+i)$ each period while the interest portions shrink — the pattern laid out row by row in an [[Amortization Schedule]]. The [[Outstanding Balance]] after $k$ payments is $OB_k = P\,a_{\overline{n-k}|}$.
-- Given any four of principal, rate, payment amount, [[Term of Loan|term]] and payment period, the fifth follows. When the term is not a whole number of level payments, the last one is a [[Drop Payment]] or [[Balloon Payment]].
-- **Namesake.** This is the FM annuity/loan payment. The page [[Payment]] is Exam P's *insurance* payment $Y$ — what an insurer pays on a loss after a deductible and limit.
+> $$P = \frac{\text{PV}}{\ddot{a}_{\overline{n}|i}}$$
 
-> [!example]- Monthly Payment and Its Interest/Principal Split {Example}
-> A \$30,000 loan is repaid with level monthly payments over 5 years at 6% convertible monthly. Find the payment, and the interest and principal in the 25th payment.
->
-> > [!answer]-
-> > The rate per month is $0.06/12 = 0.005$ and $n = 60$.
-> >
-> > $$
-> > \begin{align*}
-> > P &= \frac{30{,}000}{a_{\overline{60}|0.005}} \\
-> > &= \frac{30{,}000}{51.7256} \\
-> > &= 579.98
-> > \end{align*}
-> > $$
-> >
-> > For $k = 25$ there are $n - k + 1 = 36$ payments left including this one:
-> >
-> > $$
-> > \begin{align*}
-> > PR_{25} &= 579.98\,(1.005)^{-36} \\
-> > &= 484.66 \\
-> > I_{25} &= 579.98 - 484.66 \\
-> > &= 95.32
-> > \end{align*}
-> > $$
-> >
-> > Check: $OB_{24} = P\,a_{\overline{36}|0.005} = 19{,}064.66$ and $0.005 \times 19{,}064.66 = 95.32$. Two years in, about 84% of each payment is already repaying principal.
+- $\ddot{a}_{\overline{n}|i} = (1+i)\,a_{\overline{n}|i}$ is the present value of an [[Annuity Due|annuity-due]] of 1 for $n$ periods.
 
-> [!example]- Structured Settlement Paid in Advance {Example}
-> An insurer settles a bodily injury claim by buying an annuity for \$500,000. It pays the claimant a level amount at the start of each year for 20 years, at an effective rate of 4%. Find the annual payment.
->
-> > [!answer]-
-> > $$
-> > \begin{align*}
-> > \ddot{a}_{\overline{20}|0.04} &= 1.04 \times 13.5903 \\
-> > &= 14.1339 \\
-> > P &= \frac{500{,}000}{14.1339} \\
-> > &= 35{,}375.84
-> > \end{align*}
-> > $$
-> >
-> > The claimant receives \$35,375.84 a year. Paid at year-end instead, the payment would be $1.04$ times larger, \$36,790.88, because each payment waits a year longer.
+> [!example]- At 4%, what level amount at the start of each year for 20 years does $\$500{,}000$ buy? {Example}
+> - $\ddot{a}_{\overline{20}|0.04} = 1.04 \times 13.590326 = 14.133939$.
+> - The payment is $500{,}000/14.133939 = 35{,}375.84$.
+
+## Payments that accumulate to a target
+
+When level payments at the end of each period must accumulate to an amount $\text{AV}$ at the last payment, the payment amount is
+
+> $$P = \frac{\text{AV}}{s_{\overline{n}|i}}$$
+
+- $s_{\overline{n}|i}$ is the accumulated value of an annuity-immediate of 1 for $n$ periods.
+
+> [!example]- At 5%, what deposit at the end of each year for 10 years accumulates to $\$50{,}000$? {Example}
+> - $s_{\overline{10}|0.05} = 12.577893$.
+> - The deposit is $50{,}000/12.577893 = 3{,}975.23$.
+
+## Interest and principal in each payment
+
+Each payment of a level-payment loan is interest on the [[Outstanding Balance|outstanding balance]] plus repayment of [[Principal|principal]]. Just before the $k$th payment, $n - k + 1$ payments are left and $\text{OB}_{k-1} = P\,a_{\overline{n-k+1}|}$. The interest in the $k$th payment is
+
+> $$I_k = i\,\text{OB}_{k-1} = P\left(1 - v^{\,n-k+1}\right)$$
+
+and the principal repaid in it is
+
+> $$\text{PR}_k = P\,v^{\,n-k+1}$$
+
+The first payment's interest is $P(1 - v^n)$. The last payment repays $\text{PR}_n = Pv$, the whole remaining balance, and its interest is $P(1 - v)$. The [[Amortization Schedule|amortization schedule]] lays these out payment by payment.
+
+> [!example]- For the $\$30{,}000$ loan above, how much of the 25th payment is interest and how much is principal? {Example}
+> - With $k = 25$ and $n = 60$, there are $n - k + 1 = 36$ payments left including this one.
+> - $\text{PR}_{25} = 579.98 \times 1.005^{-36} = 484.66$.
+> - $I_{25} = 579.98 - 484.66 = 95.32$, which is also $0.005 \times \text{OB}_{24} = 0.005 \times 19{,}064.66$.
+
+## Growth of the principal portions
+
+The principal portions of successive level payments grow by the factor $(1+i)$ each period, so the principal repaid in payment $k+1$ is
+
+> $$\text{PR}_{k+1} = (1+i)\,\text{PR}_k$$
+
+- $i$ is the effective rate per payment period.
+
+The difference between consecutive principal portions is $i\,\text{PR}_k$, the rate times the earlier one.
+
+> [!example]- In a level-payment loan at 5% a year, the 3rd payment repays $\$500$ of principal. How much principal does the 8th payment repay? {Example}
+> - The 8th payment is 5 payments after the 3rd.
+> - $\text{PR}_8 = 500 \times 1.05^5 = 638.14$.
+
+## A new payment amount after a change
+
+When the term or rate of a loan changes after $k$ payments, the new payment is $\text{OB}_k / a_{\overline{n'}|}$, the outstanding balance divided by the annuity factor for the $n'$ new payments at the loan rate.
+
+> [!example]- After 24 payments on the $\$30{,}000$ loan, the remaining balance is spread over 48 more months at the same rate. What is the new payment? {Example}
+> - $\text{OB}_{24} = 19{,}064.66$ and $a_{\overline{48}|0.005} = 42.580318$.
+> - The new payment is $19{,}064.66/42.580318 = 447.73$.
+
+> [!trap] Counting the payments left
+> The exponent in $\text{PR}_k = P\,v^{\,n-k+1}$ counts the $k$th payment itself among those left. For the 25th of 60 payments it is 36, not 35. Using 35 gives $579.98 \times 1.005^{-35} = 487.08$ instead of $484.66$.

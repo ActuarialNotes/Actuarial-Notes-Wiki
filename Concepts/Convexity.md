@@ -1,14 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-29
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-11
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4cc03dff05a5c9b3f61a255c96a3c104d80ab6180abfc3118ed934bcf257c18d
+  content_hash: sha256:ac31b5c81385fbd965662c844bafa56f49c386b64407636408bc3f8ab6eb3d3e
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), pp.7-8, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 295, solutions PDF p.77, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+    - "SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), PDF pp.7-8, (5.1)-(5.6), (6.1), (6.3), sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf"
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.479-480, 483, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Convexity.md

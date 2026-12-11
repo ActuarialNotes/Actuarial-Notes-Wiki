@@ -70,3 +70,59 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: D_Mod = -P'/P vs FM-24-17 (3.2) PDF p.5 and notation note p.2 ✓; = D_Mac/(1+j) vs (3.3) ✓; dP ≈ -D_Mod·P·dj vs (4.1) PDF p.6 ✓; second-order form vs (6.1) PDF p.8 ✓; less than Macaulay for j > 0 ✓. Example recomputed: 7.5/1.06 = 7.075472, -(7.075472)(100,000)(0.005) = -3,537.74, 3.54%, new price 96,462 ✓. Links and figure resolve. Medium: example is the vault's own.
 - sources_checked: SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), pp.5-8, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf; SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf
+
+## [F-003] Perpetuity modified duration 1/i not taught
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- severity: major
+- status: open
+- locus: Modified duration and Macaulay duration
+- claim: Page did not state the modified duration of a level perpetuity-immediate, cited by requirement fm-411:r3.
+- evidence: Finan p.472 Ex 54.7 (perpetuity-immediate D_mac = (1+i)/i); D_mod = D_mac/(1+i), Finan p.471
+- proposed_action: Add one sentence: modified duration of a level perpetuity-immediate is 1/i.
+- applied: true
+- fingerprint: 950aa4fca383
+
+## [F-004] Long inline math in example cards
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- severity: nit
+- status: open
+- locus: example cards
+- claim: Inline $...$ spans of over about 30 rendered characters (chained products, sums, fractions) inside example cards.
+- evidence: vault-mechanics.md LaTeX rule 5 (keep inline spans short; move long expressions into a boxed display, aligned rows)
+- proposed_action: Move each into a boxed aligned display or shorten it.
+- applied: true
+- fingerprint: 790270b40158
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Recomputed Alps annuity (7,023.5815, P'=-32,466.48, 4.6225), 7.0755, 929.81; formulas against SOA p.2, Alps (3.2), (3.8), (4.1); requirements checked.
+- sources_checked: SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), pp.5-8, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf; SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), PDF pp.5-6, (3.2), (3.8), (4.1), sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.471-472, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- resolves: F-003
+- status: resolved
+- note: Added: a level perpetuity-immediate's modified duration is 1/i, linked to Macaulay Duration's perpetuity section.
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- resolves: F-004
+- status: resolved
+- note: Present value line shortened to 1,000 a_10 = 7,023.5815.

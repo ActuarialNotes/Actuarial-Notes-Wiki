@@ -94,3 +94,36 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Macaulay = PV-weighted average time vs FM-24-17 (3.1) and p.5 text ✓; D_Mod = D_Mac/(1+j) = -P'/P vs (3.2)-(3.3) and notation note p.2 ✓; FM default 'duration' = Macaulay now stated, vs notation note p.2 ✓; modified duration as approximate % decrease per unit rate increase vs (4.1) ✓; longer duration, greater sensitivity follows from (4.1) ✓. Example recomputed: -6 × 0.005 = -0.03 = -3% ✓. Links and figure resolve. Medium: example is the vault's own.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), pp.5-6, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf
+
+## [F-004] Larger change in present value should be relative
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- severity: nit
+- status: open
+- locus: after the D_mod = D_mac/(1+i) box
+- claim: 'A longer duration means a larger change in present value'
+- evidence: Alps (3.2) PDF p.5: modified duration is the derivative 'expressed as a fraction of the present value'
+- proposed_action: Say 'as a fraction of the present value'.
+- applied: true
+- fingerprint: 2230f999c933
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Recomputed both examples (8.4/1.05=8.0; 1+i=1.05, 9.45/1.05=9.0); definitions and D_mod=D_mac/(1+i) against SOA p.2 and Alps (3.1)-(3.3); requirements via page_quotes.
+- sources_checked: SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), pp.5-6, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf; SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), PDF pp.5-6, (3.1)-(3.3), sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.471, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- resolves: F-004
+- status: resolved
+- note: Now 'a larger change in present value, as a fraction of the present value'.

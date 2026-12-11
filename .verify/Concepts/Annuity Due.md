@@ -57,3 +57,83 @@ created: 2026-09-28
 - checks_run: Diff vs HEAD additions only (section "Annuity-due as a payment now plus an annuity-immediate"); prior bytes unchanged. ä_n=1+a_{n-1} vs Finan Thm 16.3(a) p.161; s̈_n=s_{n+1}-1 vs Thm 16.3(b) s_n=s̈_{n-1}+1 (index shifted). No question numbers; LaTeX well-formed.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.157-160, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §16 Theorem 16.3, PDF p.161, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
 - note: G8 re-check after writer addition: Annuity Due (Exam FM answerability gaps)
+
+## [F-002] Requirement statements misstate the annuity-due valuation date
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: answerability record fm-182:r2, fm-334:r4
+- claim: Both statements say ä_n is valued one period before the first payment; ä_n = 1 + v + ... + v^(n-1) is the value at the first payment, as the page says
+- evidence: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.157; SOA Exam FM notation sheet p.1
+- proposed_action: Reword the two requirement statements when re-quoted; page unchanged
+- applied: false
+- fingerprint: 09e245ac42a3
+
+## [F-003] Geometric annuity-due formula not taught here
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: The idea
+- claim: fm-420:r2 needs P(1+i)[1-((1+k)/(1+i))^n]/(i-k); the page gives only the (1+i) rule, not the geometric annuity-immediate formula
+- evidence: page text
+- proposed_action: Re-home fm-420:r2 to Geometric Increasing Annuity
+- applied: false
+- fingerprint: e97fdd69f7cb
+
+## [F-004] Annuity-due duration not taught here
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: opening
+- claim: fm-100:r2 needs the Macaulay duration sum over t = 0..n-1; the page teaches only the payment times
+- evidence: page text
+- proposed_action: Re-home fm-100:r2 to Macaulay Duration
+- applied: false
+- fingerprint: 0f2a3e40b015
+
+## [F-005] FAM premium requirements only partly taught
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Life annuities
+- claim: faml-6-17:r4 (EPV of two premiums P(1 + v p_x)) and faml-7-41:r3 (commission-adjusted premiums) are placed here; survival-weighted EPVs are not taught on this page
+- evidence: page text
+- proposed_action: Re-home to the FAM premium/life annuity pages
+- applied: false
+- fingerprint: 14fb399de4bf
+
+## [F-006] Deposit balance per year not stated
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Accumulated value
+- claim: fm-363:r1 says the balance during year k of deposits at times 0..n-1 is k deposits (before interest); the page does not state it
+- evidence: page text
+- proposed_action: Re-home or reword fm-363:r1
+- applied: false
+- fingerprint: 1eee582446d7
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Every formula re-derived against Finan and the SOA notation sheet; every example number recomputed in Python; answerability requirements placed or resolved here checked as taught (re-homing findings left open for the coordinator); links validated.
+- sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.157-160, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §16 Theorem 16.3, PDF p.161, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.144-147, 157-161, 168, 176-178, 184, 192, 210-213, 218-220, 228-232, 237-239, 268, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA, Notation and terminology used for Exam FM, p.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf

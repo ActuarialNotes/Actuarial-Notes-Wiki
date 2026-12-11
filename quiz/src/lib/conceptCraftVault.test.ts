@@ -141,8 +141,8 @@ describe('Concept Craft over the vault', () => {
     ['exam-5-ratemaking', 'Written Premium', 'Earned Premium', 'Unearned Premium'],
     ['exam-5-ratemaking', 'On Level Premium', 'Rate Change', 'On-Leveling'],
     ['exam-5-estimating-claim-liabilities-reserving', 'Age to Age Factor', 'Tail Factor', 'Cumulative Development Factor'],
-    ['exam-fm-general-cash-flows-portfolios-and-asset-liability-management', 'Spot Rate', 'Yield Rate', 'Yield Curve'],
-    ['exam-fm-bonds', 'Face Value', 'Coupon Rate', 'Coupon'],
+    ['exam-fm-general-cash-flows-portfolios-and-asset-liability-management', 'Cash Flow', 'Present Value', 'Macaulay Duration'],
+    ['exam-fm-bonds', 'Coupon', 'Yield Rate', 'Bond Price'],
     ['exam-mas-ii-introduction-to-credibility', 'Limited Fluctuation Credibility', 'Full Credibility Standard', 'Partial Credibility'],
     ['exam-6c-canadian-financial-reporting-solvency-and-professional-responsibility', 'Liability for Incurred Claims', 'Liability for Remaining Coverage', 'Insurance Contract Liabilities'],
   ])('%s: %s and %s make %s', (id, a, b, made) => {

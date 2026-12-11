@@ -46,3 +46,59 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Three conditions (PV equal, durations equal, asset convexity > liability convexity) vs S268, S295 and Finan p.480 (1)-(3) ✓; Macaulay vs modified duration equivalence at one rate vs S106 and FM-24-17 (3.3) ✓; small parallel shifts only and rebalancing vs S432 (E, B) and Finan p.480 (d) ✓; dS ≈ ½(C_A - C_L)V(dj)^2 from the second-order expansion, Finan p.480 and FM-24-17 (6.1) ✓; less restrictive than matching vs S147 ✓. Example recomputed: Xv^2 = Yv^6 = 5,000v^4 = 4,113.51, X = 4,535.15, Y = 5,512.50, PV 8,227.02 both sides, D_A = 4.0 ✓; modified convexity C_A = 24/1.1025 = 21.77 > C_L = 20/1.1025 = 18.14 (zero-coupon convexity t(t+1)/(1+i)^2 per FM-24-17 (5.4), S390) ✓. Links and figure resolve. Medium: example is the vault's own.
 - sources_checked: SOA Exam FM Sample Solutions (rev. Aug 2026), Q 268, solutions PDF pp.69-70, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 295, solutions PDF p.77, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 106, solutions PDF p.30, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 432, solutions PDF pp.112-113, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 390, solutions PDF pp.103-104, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), pp.5-8, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.479-480, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
+
+## [F-002] Cash-flow-matched portfolio 'needs no rebalancing' not in the sources
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Limits of Redington immunization
+- claim: 'more often than a cash-flow-matched portfolio, which needs no rebalancing'
+- evidence: SOA Exam FM Sample Solutions Q432 p.112: Redington 'Requires more rebalancing'; Finan p.480 (d) frequent rebalancing is required
+- proposed_action: State frequent rebalancing is needed, more than for a cash-flow-matched portfolio.
+- applied: true
+- fingerprint: de2f44795eed
+
+## [F-003] Portfolio averages for duration and convexity not taught
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- severity: major
+- status: open
+- locus: Finding the asset amounts
+- claim: Requirement fm-106:r6 (asset duration and convexity are value-weighted averages of each asset's) was not stated on the page.
+- evidence: Finan p.474-475 (portfolio duration as weighted average), p.483 (convexity)
+- proposed_action: Add a sentence linking Portfolio#Duration of a portfolio.
+- applied: true
+- fingerprint: 81a0a0c13dc4
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Recomputed 8,227.02, X=Y=4,113.51, faces 4,535.15 and 5,512.50, convexities 20>16; conditions and limits against Finan pp.479-480, SOA Q147, Q432.
+- sources_checked: SOA Exam FM Sample Solutions (rev. Aug 2026), Q 268, solutions PDF pp.69-70, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 295, solutions PDF p.77, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 106, solutions PDF p.30, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 432, solutions PDF pp.112-113, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 390, solutions PDF pp.103-104, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), pp.5-8, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.479-480, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 147, p.40; Q 432, p.112, sha256:156a906e6f00cff0091d214d132c6a6fcb3346331a3debbfa047daeefcc0fe5d — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- resolves: F-002
+- status: resolved
+- note: Now: frequent rebalancing is needed, more than for a cash-flow-matched portfolio (Finan p.480 (d), SOA Q432).
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- resolves: F-003
+- status: resolved
+- note: Added: asset duration and convexity are the averages of each asset's, weighted by the amount invested, linked to Portfolio.

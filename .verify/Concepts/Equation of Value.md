@@ -94,3 +94,59 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Re-verified after resolving F-001, F-002, F-003. Definition vs Finan §12 p.100 (common comparison date; accumulate or discount each payment) and NOTE p.1 (current value; present value all discounted, future value all accumulated): match; syllabus Topic 1 a)/d) p.2 lists present value, current value and equation of value. Rate bullet vs Finan Example 12.4 p.102 (X = 1256.21) and SOA Q403/S403 (i = 8.00%): match. Invariance under one compound rate vs Finan p.101 (Example 12.2): match; simple-interest failure vs Finan p.101-102 and NOTE p.2: match. Examples recomputed in python: 1000(1.06) + 2000(1.06)^−2 = 1060 + 1779.993 = 2839.99 = page, and the same X at comparison date 0; simple-interest example 275 (date 10) and 260 (date 15) = page = Finan Example 12.3; at 5% compound both dates give 290.52, as the closing line says. Links [[Current Value]], [[Present Value]], [[Future Value]], [[Interest Rate]], [[Compound Interest]], [[Simple Interest]] resolve; figure (PV in/PV out at time 0) is the t_0 = 0 case; align* fences on their own lines. Examples are the vault's own / Finan's -> medium.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.100, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.101, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.102, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Questions (rev. Aug 2026), Q 403, questions PDF pp.170-171, sha256:d20b5cf2b78cb4cddb3dc556e0df62c40b7d510b7941b546809cc58c4b71a069 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 403, solutions PDF p.106, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf
+
+## [F-004] Payments on another frequency than the rate not taught (fm-114 r5)
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:20Z/7228
+- date: 2026-12-11
+- severity: major
+- status: open
+- locus: Solving for the unknown
+- claim: Page did not say how to value payment streams whose frequency differs from the rate's
+- evidence: Finan, A Basic Course in the Theory of Interest, p.206 (section 22: find the equivalent rate per payment period, then value the annuity)
+- proposed_action: Add the equivalent-rate rule for each stream and moving both to one date
+- applied: true
+- fingerprint: 4aaca639d191
+
+## [F-005] Simple-interest example skips where 175 and 150 come from
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:20Z/7228
+- date: 2026-12-11
+- severity: nit
+- status: open
+- locus: The comparison date under simple interest, example
+- claim: 1.25X = 175 + 150 stated without the two growth steps
+- evidence: Finan p.101-102, Example 12.3
+- proposed_action: Add the step computing 175 and 150
+- applied: true
+- fingerprint: c09e3e9aee5e
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:20Z/7228
+- date: 2026-12-11
+- resolves: F-004
+- status: resolved
+- note: Added the equivalent-rate rule for streams paid at another frequency (Finan section 22, p.206).
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:20Z/7228
+- date: 2026-12-11
+- resolves: F-005
+- status: resolved
+- note: Added the step giving 175 and 150.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:20Z/7228
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Comparison-date rule and simple-interest dependence vs Finan pp.100-102; examples recomputed (2,839.99 both dates; K = 1,846.27; t = 9.57; 275 vs 260); added other-frequency rule from p.206 (fm-114 r5); resolution requirements fm-083 r5, fm-191 r6, fm-217 r3 taught
+- sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.100, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.101, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.102, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Questions (rev. Aug 2026), Q 403, questions PDF pp.170-171, sha256:d20b5cf2b78cb4cddb3dc556e0df62c40b7d510b7941b546809cc58c4b71a069 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 403, solutions PDF p.106, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.100-102, 206, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA, Exam FM syllabus, December 2026, pp.2-3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf

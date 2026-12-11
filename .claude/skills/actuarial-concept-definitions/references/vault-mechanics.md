@@ -274,8 +274,33 @@ range parameter on the classical ones; a page needing both (the *Credibility*
 overview) states the classical one only through a link. $\mathbf{Z}_i$ (a design matrix) and $Z$ (a credibility) never share a page.
 
 Other exams:
-- **Exam FM:** `i`, `v`, `d`, `\delta`, `a_{\overline{n}|}`, `s_{\overline{n}|}`,
-  `\ddot{a}_{\overline{n}|}`.
+- **Exam FM** (set 2026-12-11, from the SOA's *Notation and terminology used for
+  Exam FM* and the pages' own majority use; Present Value and Bond Price are the
+  models):
+
+  | Thing | Written | Not |
+  | --- | --- | --- |
+  | effective rate of interest per period; a second rate | $i$; $j$, $k$ | $r$ for an interest rate |
+  | nominal rates payable $m$ times a period | $i^{(m)}$, $d^{(m)}$ | $i_m$, $j_m$ |
+  | effective rate of discount; discount factor | $d = \frac{i}{1+i}$; $v = \frac{1}{1+i}$ | |
+  | force of interest, constant; varying | $\delta$; $\delta_t$ | |
+  | accumulation function; amount function | $a(t)$; $A(t) = A(0)\,a(t)$ | |
+  | a cash flow at time $t$ | $C_t$; $R_t$ only in the duration and convexity formulas, as the SOA writes them | $CF_t$ |
+  | present, accumulated, current and net present value | words in a sentence; $\text{PV}$, $\text{AV}$, $\text{NPV}$ in `\text{}` where a formula needs a name | $PV$, $FV$ as bare letters |
+  | level annuities of 1 | $a_{\overline{n}\vert i}$, $s_{\overline{n}\vert i}$, $\ddot{a}_{\overline{n}\vert i}$, $\ddot{s}_{\overline{n}\vert i}$ (the rate dropped when only one is in use); continuous $\bar{a}_{\overline{n}\vert}$; perpetuity $a_{\overline{\infty}\vert}$; $m$-thly $a^{(m)}_{\overline{n}\vert}$ | `\angl`, `a_{n\neg}` |
+  | increasing and decreasing annuities | $(Ia)_{\overline{n}\vert}$, $(Da)_{\overline{n}\vert}$, $(I\ddot{a})_{\overline{n}\vert}$ | |
+  | a level payment; a loan | payment $K$ (annuity payment $P$ only on a page with no bond price); loan amount $L$ | |
+  | a loan's schedule at time $t$ | outstanding balance $\text{OB}_t$; interest $I_t$; principal repaid $\text{PR}_t$ | $B_t$ |
+  | bonds | face $F$, coupon rate per period $r$, coupon $Fr$, redemption value $C$, modified coupon rate $g = Fr/C$, yield rate per coupon period $i$, $n$ coupon periods, price $P$, book value $\text{BV}_t$ | $j$ for the yield (use $j$ only for a second rate) |
+  | duration and convexity | $D_{\text{mac}}$, $D_{\text{mod}}$; $\text{Conv}_{\text{mac}}$, $\text{Conv}_{\text{mod}}$; price as a function of the rate, $P(i)$ | $C$ for convexity (it is the redemption value) |
+  | spot and forward rates | $t$-year spot rate $s_t$; one-year forward rate from $t$ to $t+1$, $f_t$; $m$-year forward rate deferred $t$ years, $f_{t,m}$ | $r_t$ |
+  | rates of return | dollar-weighted $i_{\text{DW}}$, time-weighted $i_{\text{TW}}$ | |
+  | inflation and the real rate | real rate $i'$, inflation rate $r$, as the SOA's sample question 402 writes them: $1 + i' = \frac{1+i}{1+r}$. $r$ means inflation only on the inflation and real-rate pages, never on a page about bonds | |
+  | assets and liabilities (immunization) | present values $\text{PV}_A$, $\text{PV}_L$; cash flows $A_t$, $L_t$ | |
+
+  Rates are annual unless the page says otherwise, as on the exam. "Duration"
+  alone means Macaulay duration and "convexity" alone means modified convexity,
+  as the SOA's sheet says; a page using either word bare says so once.
 - **Exam 5** — ratemaking (set 2026-11-07, from the Pure Premium, Loss Ratio
   and Exposure Base pages; Werner & Modlin's ratios, written out in words as on
   the Frequency and Severity pages):

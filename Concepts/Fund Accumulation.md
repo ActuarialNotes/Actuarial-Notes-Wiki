@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-10-30
+  last_checked: 2026-12-11
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c2ff244e4d0eeed9666aae68da1002adf55158057c71ca312f6d97f1e09a9ffa
+  content_hash: sha256:73199d5e274f88d21366fc9c1f02f94e203e534baa6b8161464d11c1bac109ba
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
@@ -13,43 +13,82 @@ verification:
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 403, solutions PDF p.106, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §32 interest reinvested at a different rate, PDF p.292-293, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §26 (Is)_n, PDF p.235, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.292-294, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Fund Accumulation.md
 ---
 
-**Fund accumulation** is the growth of a fund's balance over time from an initial deposit and/or a stream of periodic deposits or withdrawals, each earning interest at the fund's rate. It generalizes the single-sum [[Accumulation Function]] to a fund that also receives ongoing cash flows.
-
-> $$AV_n = F_0(1+i)^n + \sum_t C_t(1+i)^{n-t}$$
-
-- $F_0$ is the initial balance, $C_t$ is the net deposit (or withdrawal, if negative) at time $t$, and $i$ is the fund's effective interest rate.
-- When the deposits are a level $C$ at the end of each period — times $t = 1, \ldots, n$ — $\sum_t C_t(1+i)^{n-t}$ reduces to $C\cdot s_{\overline{n}|i}$, the [[Annuity Immediate|annuity-immediate]] accumulated value. Level deposits at the start of each period ($t = 0, \ldots, n-1$) give $C\cdot \ddot{s}_{\overline{n}|i}$ instead (an [[Annuity Due]]).
-- A common Exam FM scenario: amounts withdrawn from one fund are immediately deposited into and accumulate within a **second** fund earning a different rate — the accumulated value in the second fund uses its own rate, even though the deposits originated from the first fund's activity.
-- Directly related to [[Accumulated Value]] and [[Future Value]].
-
-### Interest paid out on level deposits and reinvested
-
-- With level deposits $D$ and the fund's interest at rate $i$ paid out each period and reinvested at rate $j$, the balance after $k$ deposits is $kD$, so the interest paid out is the arithmetic increasing stream $iD, 2iD, 3iD, \ldots$
-- Deposits at the end of each period: the interest stream starts one period after the first deposit, so $n$ deposits produce $n-1$ interest payments and $AV_n = nD + iD\,(Is)_{\overline{n-1}|j}$.
-- Deposits at the start of each period: the interest stream starts at the end of the first period, so $n$ deposits produce $n$ interest payments and $AV_n = nD + iD\,(Is)_{\overline{n}|j}$.
-- The accumulated value is the deposits themselves plus $iD$ times the increasing annuity $(Is)$ at the reinvestment rate $j$, where $(Is)_{\overline{m}|j} = (\ddot{s}_{\overline{m}|j} - m)/j$.
-
-> $$AV_n = nD + iD\,(Is)_{\overline{n-1}|j}$$
-
 ![[Media/Figures/Fund_Accumulation.svg|340]]
 
-> [!example]- Fund with an Initial Deposit and Level Additions {Example}
-> \$$2{,}000$ is deposited into a fund today, and an additional \$$300$ is deposited at the end of each year for 6 years. The fund earns an annual effective interest rate of $5\%$. Find the accumulated value of the fund at the end of year 6.
->
-> > [!answer]-
-> > $$F_0(1.05)^6 = 2{,}000(1.34010) \approx \$2{,}680.19$$
-> > $$300\cdot s_{\overline{6}|0.05} = 300\left(\frac{1.34010-1}{0.05}\right) = 300(6.80191) \approx \$2{,}040.57$$
-> > $$AV_6 \approx 2{,}680.19 + 2{,}040.57 = \$4{,}720.76$$
+**Fund Accumulation** is the growth of a fund's balance from the deposits made into it, less the withdrawals made from it, and the interest that the balance earns.
 
-> [!example]- Reinvesting Interest From One Fund Into Another {Example}
-> \$$500$ is deposited into Fund A, which earns an annual effective rate of $5\%$. At the end of each year, the interest earned by Fund A is withdrawn and deposited into Fund B, which earns $8\%$. Find the accumulated value of Fund B at the end of year 4.
+For a fund earning an [[Effective Rate|effective rate]] $i$ per period, with a net deposit $C_t$ at time $t$, the balance at time $n$ is
+
+> $$\text{AV}_n = \sum_{t \le n} C_t\,(1+i)^{n-t}$$
+
+- $C_t$ is negative for a withdrawal.
+- An initial deposit is $C_0$, accumulated for all $n$ periods.
+
+The balance is the [[Accumulated Value|accumulated value]] of the deposits minus the accumulated value of the withdrawals. Level deposits $K$ at the end of each period accumulate to $K\,s_{\overline{n}|i}$, an [[Annuity Immediate|annuity-immediate]], and level deposits at the start of each period to $K\,\ddot{s}_{\overline{n}|i}$, an [[Annuity Due|annuity-due]].
+
+> [!example]- What is the fund's balance at the end of year 6? {Example}
+> $\$2{,}000$ is deposited into a fund today, and $\$300$ more at the end of each year for 6 years. The fund earns 5% a year.
 >
 > > [!answer]-
-> > Since the \$$500$ principal stays in Fund A, it earns level interest of $500(0.05) = \$25$ per year, deposited into Fund B.
-> > $$s_{\overline{4}|0.08} = \frac{(1.08)^4 - 1}{0.08} = \frac{1.36049-1}{0.08} \approx 4.50611$$
-> > $$AV_B = 25 \times 4.50611 \approx \$112.65$$
+> > - The initial deposit accumulates to $2{,}000(1.05)^6 = 2{,}680.19$.
+> > - The yearly deposits accumulate to $300\,s_{\overline{6}|0.05} = 300 \times 6.801913 = 2{,}040.57$.
+> > - The balance is $2{,}680.19 + 2{,}040.57 = 4{,}720.76$.
+
+Money moved from one fund into a second fund accumulates in the second fund at the second fund's rate.
+
+## Interest paid out and reinvested
+
+When a fund pays out its interest each period, the deposit stays in the fund and earns the same interest every period. A deposit $K$ earning rate $i$ pays $iK$ at the end of each period. If that interest is reinvested at a rate $j$, the total at the end of $n$ periods is
+
+> $$\text{AV}_n = K + iK\,s_{\overline{n}|j}$$
+
+- $s_{\overline{n}|j} = \frac{(1+j)^n - 1}{j}$ is the accumulated value of an annuity-immediate of 1 at rate $j$.
+
+When $j = i$ this is $K(1+i)^n$. A deposit earning [[Simple Interest|simple interest]] behaves the same way. Its interest of $iK$ a year is not added to the deposit, and the deposit is returned at the end.
+
+> [!example]- What is the total in the two funds at the end of year 4? {Example}
+> $\$500$ is deposited into Fund A, which pays interest at 5% at the end of each year. The interest is moved into Fund B, which earns 8%.
+>
+> > [!answer]-
+> > - Fund A keeps the $500$ and pays $500 \times 0.05 = 25$ a year.
+> > - Fund B holds $25\,s_{\overline{4}|0.08} = 25 \times 4.506112 = 112.65$.
+> > - The total is $500 + 112.65 = 612.65$.
+
+## Level deposits with interest reinvested
+
+When level deposits $K$ earn rate $i$ and the interest is paid out and reinvested at rate $j$, the balance on which interest is paid grows by $K$ with each deposit. The interest payments are $iK, 2iK, 3iK, \ldots$, an [[Arithmetic Progression|arithmetic progression]]. For $n$ deposits at the end of each period, the first interest payment is one period after the first deposit, and the total at time $n$ is
+
+> $$\text{AV}_n = nK + iK\,\frac{s_{\overline{n}|j} - n}{j}$$
+
+- $\frac{s_{\overline{n}|j} - n}{j}$ is the accumulated value at time $n$ of payments $0, 1, \ldots, n-1$ at times $1, \ldots, n$.
+
+For $n$ deposits at the start of each period, there are $n$ interest payments $iK, \ldots, niK$ at times $1, \ldots, n$, and the total is
+
+> $$\text{AV}_n = nK + iK\,\frac{s_{\overline{n+1}|j} - (n+1)}{j}$$
+
+> [!example]- What is the total at the end of year 5? {Example}
+> $\$1{,}000$ is deposited at the end of each year for 5 years into a fund paying 6%. The interest is paid out each year and reinvested at 4%.
+>
+> > [!answer]-
+> > - The interest payments are $60, 120, 180, 240$ at times 2 to 5.
+> > - With $s_{\overline{5}|0.04} = 5.416323$, the reinvested interest is $60 \times \frac{5.416323 - 5}{0.04} = 624.48$.
+> > - The total is $5 \times 1{,}000 + 624.48 = 5{,}624.48$.
+
+## Loan payments reinvested
+
+A lender who reinvests each loan payment accumulates the payments at the reinvestment rate, whatever the loan's rate. The loan's rate sets the payment, and the reinvestment rate sets what the payments grow to. When the reinvestment rate changes during the term, the payments before the change are accumulated to the date of the change at the first rate, and that amount and the later payments grow at the new rate. The lender's [[Rate of Return|rate of return]] over the term solves $L(1+i)^n = \text{AV}_n$ for a loan amount $L$.
+
+> [!example]- What is the lender's rate of return over the term? {Example}
+> A loan of $\$10{,}000$ at 8% is repaid by 5 level payments at the end of each year. The lender reinvests each payment at 5%.
+>
+> > [!answer]-
+> > - The payment is $10{,}000 / a_{\overline{5}|0.08} = 10{,}000 / 3.992710 = 2{,}504.56$.
+> > - The payments accumulate to $2{,}504.56\,s_{\overline{5}|0.05} = 2{,}504.56 \times 5.525631 = 13{,}839.30$.
+> > - The rate of return solves $10{,}000(1+i)^5 = 13{,}839.30$.
+> > - So $i = 1.383930^{1/5} - 1 = 6.71\%$, less than the loan's 8%.

@@ -10,7 +10,7 @@ import { Search as SearchIcon } from 'lucide-react'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { bankLabelFor } from '@/lib/examIds'
 import { examDisplayName } from '@/lib/wikiRoutes'
-import { SEARCH_PATH, headerSearchHref, searchOverState } from '@/lib/searchContext'
+import { SEARCH_NO_FOCUS, SEARCH_PATH, headerSearchHref, opensWithoutFocus, searchOverState } from '@/lib/searchContext'
 import { cn } from '@/lib/utils'
 
 /** The id of the search's own field, which a press on the search itself goes to. */
@@ -47,13 +47,17 @@ const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigat
 /** The search in a phone's top row: a magnifier beside the profile button. */
 export function SearchButton({ className }: { className?: string }) {
   const { to, state, onClick } = useHeaderSearch()
+  // A tap opens the search with the keyboard down: it comes up when the field is tapped.
+  const quietState = state && typeof state === 'object' && !opensWithoutFocus(state)
+    ? { ...(state as Record<string, unknown>), [SEARCH_NO_FOCUS]: true }
+    : state
   return (
     // `paper-chrome-search` holds the magnifier still while the page under it
     // moves (index.css), as `paper-chrome-profile` does the profile button.
     <span className={cn('paper-chrome-search flex shrink-0 items-center', className)}>
       <Link
         to={to}
-        state={state}
+        state={quietState}
         onClick={onClick}
         aria-label="Search"
         title="Search"

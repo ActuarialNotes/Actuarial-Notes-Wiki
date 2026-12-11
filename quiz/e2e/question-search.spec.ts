@@ -55,6 +55,8 @@ test.describe('search', () => {
     await page.goto('/dashboard')
     await page.getByTestId('header-search').click()
     await expect(page).toHaveURL(/\/search\?from=%2Fdashboard/)
+    // The magnifier leaves the keyboard down: the field waits to be tapped.
+    await expect(page.getByRole('searchbox', { name: 'Search' })).not.toBeFocused()
     await page.goto('/wiki/concept/Bayes+Theorem')
     await page.keyboard.press('Control+k')
     // From Learn it opens on the Concepts tab.

@@ -14,13 +14,14 @@ import type { PdfReaderDoc } from '@/hooks/usePdfReader'
 import { DistributionSimulator } from '@/components/wiki/DistributionSimulator'
 import { SourceMaterialGallery } from '@/components/wiki/SourceMaterialGallery'
 import { examPillLabel } from '@/lib/resourceExams'
-import { isCredentialMapMarker, readCredentialPathMarker } from '@/data/credentialPaths'
+import { isCredentialMapMarker, isCreditCheckerMarker, readCredentialPathMarker } from '@/data/credentialPaths'
 
 // The credential path and map are drawn on a handful of pages (the general
 // study guide, the six designation pages, Credential Path), so they load with
 // the page that places them rather than riding in the first page's bundle.
 const CredentialPath = lazy(() => import('@/components/wiki/CredentialPath').then(m => ({ default: m.CredentialPath })))
 const CredentialMap = lazy(() => import('@/components/wiki/CredentialMap').then(m => ({ default: m.CredentialMap })))
+const CreditChecker = lazy(() => import('@/components/credits/CreditChecker'))
 import { extractSourceMaterial, parseSyllabusObjectives, SOURCE_MATERIAL_MARKER } from '@/lib/sourceMaterial'
 import { headingSlug, hrefToEntryRef, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { isInWikiIndex } from '@/lib/wikiIndex'
@@ -234,6 +235,14 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
         )
       }
       // The three societies on one map — the Credential Path page.
+      // The credit checker: what the reader holds, and the CIA pathways it puts them on.
+      if (only && only.type === 'text' && isCreditCheckerMarker(only.value)) {
+        return (
+          <Suspense fallback={null}>
+            <CreditChecker />
+          </Suspense>
+        )
+      }
       if (only && only.type === 'text' && isCredentialMapMarker(only.value)) {
         return (
           <Suspense fallback={null}>

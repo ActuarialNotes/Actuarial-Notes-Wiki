@@ -33,6 +33,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import { useExamCredits } from '@/hooks/useExamCredits'
 import { matchesSelectedVariant } from '@/data/examSittings'
 import { computeExamReadiness } from '@/lib/readiness'
 import { examStatus } from '@/lib/examStatus'
@@ -101,9 +102,16 @@ export function ItemTile({ item }: { item: PathItem }) {
 }
 
 /** What the row says about the reader's own progress on it. Quiet for "nothing yet". */
-function ItemStatus({ progress }: { progress: ItemProgress | null }) {
+function ItemStatus({ progress, credited }: { progress: ItemProgress | null; credited?: boolean }) {
   if (!progress || progress.state === 'todo') return null
-  if (progress.state === 'done') return <CheckMark className="mt-0.5 h-4 w-4" label="Done" />
+  if (progress.state === 'done') {
+    return (
+      <span className="flex shrink-0 items-center gap-1.5">
+        {credited && <span className="text-xs font-medium text-muted-foreground" data-testid="by-credit">By credit</span>}
+        <CheckMark className="mt-0.5 h-4 w-4" label={credited ? 'Done by credit' : 'Done'} />
+      </span>
+    )
+  }
   return (
     <span className="shrink-0 pt-0.5 text-xs tabular-nums text-muted-foreground">
       {progress.readyPct !== undefined ? `${Math.round(progress.readyPct)}% ready` : 'Studying'}
@@ -112,6 +120,8 @@ function ItemStatus({ progress }: { progress: ItemProgress | null }) {
 }
 
 export function ItemRow({ item, progress, onOpen }: { item: PathItem; progress: ItemProgress | null; onOpen: OpenRef }) {
+  const { record } = useExamCredits()
+  const credited = progress?.state === 'done' && (item.trackIds ?? []).some(id => record.credits.some(c => c.id === id))
   return (
     <li className="flex items-start gap-3 py-2">
       <ItemTile item={item} />
@@ -126,7 +136,7 @@ export function ItemRow({ item, progress, onOpen }: { item: PathItem; progress: 
           </div>
         )}
       </div>
-      <ItemStatus progress={progress} />
+      <ItemStatus progress={progress} credited={credited} />
     </li>
   )
 }

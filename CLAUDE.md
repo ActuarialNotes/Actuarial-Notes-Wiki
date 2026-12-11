@@ -1792,6 +1792,13 @@ Other important `lib/` modules:
   (`components/today/WrittenAnswers.tsx`, `hooks/useWrittenGrades.ts`): points kept by kind and by
   command word over the span, and a group's lost parts with every attempt and the report's words.
   Pure and tested over the five banks; the flow is `e2e/written-answers.spec.ts`.
+- `examCreditClaims.ts` — **exam credits** (roadmap L36): the reader's record of requirements held by
+  credit (with the route or CIA pathway rule each came by, `data/examCredits.ts`) and designations held,
+  kept in the browser and `user_metadata.exam_credits` (`hooks/useExamCredits.ts`). A claim also saves the
+  requirement as `completed`, so every surface treats it as done; the route marks it *By credit*. Drawn by
+  `components/credits/`: the checker (`%%credit-checker%%` on the Credential Path page), *Ways to get
+  credit* on a VEE's or ACIA requirement's page, and *Your credits* in Settings. Pure and tested;
+  `e2e/credits.spec.ts`.
 - `analyticsSummary.ts` — the Analytics figures' helpers (`dailyColumns`, `formatMarks`, accuracy
   by difficulty) that Today's Analytics overlay draws through `lib/todayAnalytics.ts`. Pure and tested.
 - `distributionMath.ts` / `distributions.ts` / `distributionPlot.ts` — the distribution-simulator

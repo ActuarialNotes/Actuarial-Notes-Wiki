@@ -74,7 +74,7 @@ test.describe('tab-switch view transitions', () => {
     await page.waitForURL('**/wiki/exam/**')
     // The wiki route is lazy: the transition must have waited for its chunk,
     // so the exam's page is on screen rather than a Suspense spinner.
-    await expect(page.getByRole('heading', { name: 'Exam P-1', level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Exam P', exact: true, level: 1 })).toBeVisible()
     expect(await page.evaluate(() => (window as unknown as { __vtCalls: number }).__vtCalls)).toBeGreaterThan(0)
 
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Practice' }).click()
@@ -119,7 +119,7 @@ test.describe('tab-switch view transitions', () => {
     await page.goto('/')
     await expect(page.getByTestId('practice-exam')).toBeVisible()
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' }).click()
-    await expect(page.getByRole('heading', { name: 'Exam P-1', level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Exam P', exact: true, level: 1 })).toBeVisible()
     const runs = () => page.evaluate(() => (window as unknown as { __runs: number[] }).__runs)
     await expect.poll(async () => (await runs()).length).toBe(1)
     // `--paper-duration` is 400ms; a move cut short ends within a frame or two.
@@ -161,7 +161,7 @@ test.describe('tab-switch view transitions', () => {
     // Practice → Learn: the place to the left, open on the exam in focus's study guide.
     await places.getByRole('link', { name: 'Learn' }).click()
     await page.waitForURL('**/wiki/exam/**')
-    await expect(page.getByRole('heading', { name: 'Exam P-1', level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Exam P', exact: true, level: 1 })).toBeVisible()
     // Learn again, from its home: up to Study Guides, that sheet swiped off.
     await places.getByRole('link', { name: 'Learn' }).click()
     await page.waitForURL('**/wiki')

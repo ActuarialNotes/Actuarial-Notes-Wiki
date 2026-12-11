@@ -5,7 +5,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
 import { isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
 import { pendingAnswerFor, tagPendingAnswer, type PendingAnswer } from '@/lib/pendingAnswer'
-import { examDisplayName, wikiRoute } from '@/lib/wikiRoutes'
+import { examDisplayName, examShortName, wikiRoute } from '@/lib/wikiRoutes'
 import { bankLabelFor } from '@/lib/examIds'
 import { NOT_FOUND_HEAD, pageHead, type SeoCrumb } from '@/lib/seo'
 import {
@@ -63,7 +63,7 @@ export default function WikiQuestion() {
     for (const s of syllabi) {
       const label = bankLabelFor(s)
       if (!label || map.has(label) || !s.fileName) continue
-      map.set(label, { name: examDisplayName(s.fileName), path: wikiRoute({ kind: 'exam', name: s.fileName }) })
+      map.set(label, { name: examShortName(examDisplayName(s.fileName)), path: wikiRoute({ kind: 'exam', name: s.fileName }) })
     }
     return map
   }, [syllabi])

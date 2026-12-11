@@ -207,11 +207,18 @@ Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first. An entry not yet reviewed by the maintainer says so; it
 stands until they decide.
 
-By screen: **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **First visit** 2026-12-11 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-11 · First visit (Today and Practice with no exams) · A heading, two paragraphs
+  (what the app holds, that every page shows its Fact Check, "Free to use, without an account.
+  Pro adds a study plan paced to your exam date.") and two rows was far too much copy for the
+  first page. Kept the heading "Study guides and practice questions for actuarial exams", the
+  "Try a question" row and "Add an exam". → A first screen is a heading and the things to do; a
+  question to try shows the app better than a paragraph describes it. What is free is said
+  where Pro appears, not on the first page.
 - 2026-11-30 · Gem Shop, items · *Not yet reviewed.* The tab is **Items**, its shelves **Hats**,
   **Glasses** and **Necklaces**; an owned item worn reads "Take it off". Each item has one deadpan
   line, as a character does: Beanie "For the walk to the test centre in February.", Party Hat "For

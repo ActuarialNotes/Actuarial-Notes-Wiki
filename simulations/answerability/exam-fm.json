@@ -35,6 +35,14 @@
      "places": [
       {
        "page": "Force of Interest",
+       "quote": "The accumulation factor over $t$ years is $e^{\\delta t}$, so one year grows by a factor of $e^{\\delta}$."
+      },
+      {
+       "page": "Accumulation Function",
+       "quote": "Under a constant force of interest $\\delta$, the accumulation factor over $t$ years is $e^{\\delta t}$ and the present value of 1 due in $t$ years is $e^{-\\delta t}$."
+      },
+      {
+       "page": "Force of Interest",
        "quote": "$$a(t) = e^{\\delta t}$$"
       },
       {
@@ -50,6 +58,14 @@
      "concept": "Equivalent Rates of Interest",
      "status": "tagged",
      "places": [
+      {
+       "page": "Effective Rate",
+       "quote": "Rates that give the same accumulated value over one year give the same accumulated value over any length of time."
+      },
+      {
+       "page": "Nominal Interest Rate Convertible m-thly",
+       "quote": "It is equivalent to the annual [[Effective Rate|effective rate]] $i$ when both give the same accumulated value after one year:"
+      },
       {
        "page": "Effective Rate",
        "quote": "It is the rate that, applied once per period, produces the same accumulation as an equivalent [[Nominal Interest Rate]] compounded more frequently."
@@ -73,7 +89,8 @@
       }
      ]
     }
-   ]
+   ],
+   "relocated": "answerability-20261211-142757-fm"
   },
   "fm-002": {
    "path": "questions/exam-fm/fm-002.md",
@@ -104,6 +121,10 @@
      "places": [
       {
        "page": "Geometric Progression",
+       "quote": "$$P\\,\\frac{1 - x^n}{1 - x}$$"
+      },
+      {
+       "page": "Geometric Progression",
        "quote": "$$\\text{PV} = \\frac{1}{1+i} \\cdot \\frac{1-\\left(\\frac{1+g}{1+i}\\right)^n}{1 - \\frac{1+g}{1+i}}$$"
       }
      ]
@@ -115,6 +136,14 @@
      "concept": "Annuity-Immediate",
      "status": "tagged",
      "places": [
+      {
+       "page": "Annuity Immediate",
+       "quote": "$$s_{\\overline{n}|i} = \\frac{(1+i)^n - 1}{i}$$"
+      },
+      {
+       "page": "Level Payment Annuity",
+       "quote": "| end of each period | the last payment | $s_{\\overline{n}\\vert} = \\frac{(1+i)^n - 1}{i}$ |"
+      },
       {
        "page": "Annuity Immediate",
        "quote": "$$s_{\\overline{n}|} = \\frac{(1+i)^n - 1}{i}$$"
@@ -131,7 +160,12 @@
      "statement": "Payments made every k years can be treated as an annuity whose effective rate per k-year period is (1+i)^k - 1, so the accumulated value equals the payment times s_angle(n)/a_angle(k) evaluated at the annual rate i (for payments at the start of each k-year period).",
      "concept": "Annuity with Payment Period Longer than Interest Period",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Payment Period",
+       "quote": "When payments are made every $k$ years, each $k$-year period is one payment period, at the effective rate $(1+i)^k - 1$."
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Payment Period",
@@ -155,7 +189,8 @@
       "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
      }
     }
-   ]
+   ],
+   "relocated": "answerability-20261211-142757-fm"
   },
   "fm-003": {
    "path": "questions/exam-fm/fm-003.md",
@@ -170,6 +205,14 @@
      "concept": "Nominal Interest Rate",
      "status": "linked",
      "places": [
+      {
+       "page": "Nominal Interest Rate Convertible m-thly",
+       "quote": "The **Nominal Interest Rate Convertible m-thly**, $i^{(m)}$, is the [[Nominal Interest Rate|nominal annual rate of interest]] payable $m$ times a year, at the effective rate $i^{(m)}/m$ for each $\\frac{1}{m}$ of a year."
+      },
+      {
+       "page": "Nominal Interest Rate",
+       "quote": "A **Nominal Interest Rate** is an annual rate quoted for interest paid more than once a year. It is $m$ times the effective rate of interest for each $\\frac{1}{m}$ of a year."
+      },
       {
        "page": "Convertible m-thly",
        "quote": "when interest is credited $m$ times per year at the periodic rate $i^{(m)}/m$"
@@ -193,6 +236,14 @@
      "places": [
       {
        "page": "Compound Interest",
+       "quote": "$$A(n) = P(1+i)^n$$"
+      },
+      {
+       "page": "Nominal Interest Rate Convertible m-thly",
+       "quote": "Over $t$ years the accumulation factor is $\\left(1 + i^{(m)}/m\\right)^{mt} = (1+i)^t$, so a deposit $P$ accumulates to $P\\left(1 + i^{(m)}/m\\right)^{mn}$ after $n$ years."
+      },
+      {
+       "page": "Compound Interest",
        "quote": "$$A(t) = P(1+i)^t$$"
       },
       {
@@ -207,7 +258,16 @@
      "statement": "Interest earned during a single period equals the balance at the end of the previous period times the periodic rate (equivalently, the difference of consecutive accumulated values).",
      "concept": "Compound Interest",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Compound Interest",
+       "quote": "$$P\\left[(1+i)^n - (1+i)^{n-1}\\right] = P\\,i\\,(1+i)^{n-1}$$"
+      },
+      {
+       "page": "Interest",
+       "quote": "On a loan, the interest due in a period is the effective rate per period times the [[Outstanding Balance|outstanding balance]] at the start of the period, which is the balance just after the previous payment:"
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Interest",
@@ -244,7 +304,8 @@
       "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
      }
     }
-   ]
+   ],
+   "relocated": "answerability-20261211-142757-fm"
   },
   "fm-004": {
    "path": "questions/exam-fm/fm-004.md",

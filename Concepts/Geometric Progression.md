@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fd1dcca057c18ab01f00a97f307a9326403e8c9e7a7d82a6ba5eb2766bcb78d5
+  content_hash: sha256:e381e4df11dba3e0aa610e8be68bd6cbeb55e55bb4689e637c31719468135f96
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §26 Varying Annuity-Immediate, geometric progression, PDF p.238-239, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 451, solutions PDF p.118, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -15,23 +15,67 @@ verification:
   log: .verify/Concepts/Geometric Progression.md
 ---
 
-In the context of annuities, a **geometric progression** refers to a sequence of payments where each payment is a constant multiple $(1+g)$ of the previous one. Starting from $1$, the payments are $1, (1+g), (1+g)^2, \ldots$
-
-- This is the basis of the [[Geometric Increasing Annuity]].
-- The present value for $n$ payments (annuity-immediate):
-
-> $$\text{PV} = \frac{1}{1+i} \cdot \frac{1-\left(\frac{1+g}{1+i}\right)^n}{1 - \frac{1+g}{1+i}}$$
-
-> $$= \frac{1-(1+g)^n(1+i)^{-n}}{i-g}$$
-
-> $$i \neq g$$
-
-- For a geometric [[Perpetuity]] ($i > g$): $\text{PV} = 1/(i-g)$.
-
 ![[Media/Figures/Geometric_Progression.svg|340]]
 
-> [!example]- Geometric Perpetuity {Example}
-> A cash flow starts at $5{,}000$ at end of year 1 and grows at $2\%$ per year forever. Find the PV at $i=8\%$.
->
-> > [!answer]-
-> > $$\text{PV} = \frac{5000}{0.08 - 0.02} = \frac{5000}{0.06} = 83{,}333$$
+A **Geometric Progression** is a sequence in which each term is the term before it multiplied by the same number, the common ratio. Payments that each grow by a rate $g$ over the one before form a geometric progression with ratio $1 + g$. For a first payment $P$, the $k$th payment is
+
+> $$P(1+g)^{k-1}$$
+
+- $g < 0$ gives payments that decrease.
+
+A payment $K\%$ larger than the one before has $g = K/100$. When the growth rate changes, the payments after the change grow from the last payment before it at the new rate.
+
+> [!example]- A payment of $\$1{,}000$ grows by 3% a year. What is the fifth payment? {Example}
+> - The fifth payment follows four increases.
+> - It is $1{,}000(1.03)^4 = 1{,}125.51$.
+
+## Sum of a geometric series
+
+The sum of the first $n$ terms of a geometric progression with first term $P$ and common ratio $x \ne 1$ is
+
+> $$P\,\frac{1 - x^n}{1 - x}$$
+
+When $-1 < x < 1$, the sum of all the terms is
+
+> $$\frac{P}{1 - x}$$
+
+> [!example]- What is $100 + 90 + 81 + 72.9 + 65.61$, and what is the sum when the terms go on forever? {Example}
+> - The first term is $P = 100$ and the common ratio is $x = 0.9$.
+> - The sum of five terms is $100 \times \frac{1 - 0.9^5}{1 - 0.9} = 409.51$.
+> - The sum of all the terms is $100 / (1 - 0.9) = 1{,}000$.
+
+## Annuity with payments in geometric progression
+
+Payments $P, P(1+g), \ldots, P(1+g)^{n-1}$ at the end of each of $n$ periods, at an [[Effective Rate|effective rate]] $i$ per period, are discounted by $v, v^2, \ldots, v^n$. Their present values form a geometric series with ratio $\frac{1+g}{1+i}$, and the present value for $i \ne g$ is
+
+> $$\text{PV} = P\,\frac{1 - \left(\frac{1+g}{1+i}\right)^n}{i - g}$$
+
+When $g = i$, every payment has present value $\frac{P}{1+i}$, and the present value is $\frac{nP}{1+i}$. A stream of this kind is a [[Geometric Increasing Annuity|geometric increasing annuity]].
+
+> [!example]- At 8%, what is the present value of 30 yearly payments that start at $\$500$ in one year and grow by 5% a year? {Example}
+> - The ratio is $\frac{1.05}{1.08}$, and $\left(\frac{1.05}{1.08}\right)^{30} = 0.429503$.
+> - The present value is $500 \times \frac{1 - 0.429503}{0.08 - 0.05} = 9{,}508.28$.
+
+## Accumulated value
+
+Multiplying the present value by $(1+i)^n$, the accumulated value at the time of the last payment is
+
+> $$\text{AV} = P\,\frac{(1+i)^n - (1+g)^n}{i - g}$$
+
+> [!example]- What do the 30 payments above accumulate to at the time of the last payment? {Example}
+> - The factors are $(1.08)^{30} = 10.062657$ and $(1.05)^{30} = 4.321942$.
+> - The accumulated value is $500 \times \frac{10.062657 - 4.321942}{0.03} = 95{,}678.58$.
+
+## Perpetuity with payments in geometric progression
+
+When $g < i$, a [[Perpetuity|perpetuity-immediate]] whose first payment is $P$ has present value
+
+> $$\text{PV} = \frac{P}{i - g}$$
+
+When $g \ge i$, the present value is infinite. A perpetuity-due, with its first payment now, is worth $(1+i)$ times as much, $\frac{P(1+i)}{i - g}$.
+
+> [!example]- At 8%, what is the present value of a perpetuity paying $\$5{,}000$ in one year and growing by 2% a year? {Example}
+> - The present value is $\frac{5{,}000}{0.08 - 0.02} = 83{,}333.33$.
+
+> [!trap] Raising the ratio to the payment's number
+> The first payment is $P$, with no growth yet, so the $k$th payment has $k - 1$ increases. Taking the fifth payment above as $1{,}000(1.03)^5 = 1{,}159.27$ adds one increase too many.

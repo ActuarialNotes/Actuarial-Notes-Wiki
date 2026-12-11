@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:58c00ba015e8f1c4f23ec817e8af01c628217c4b7c3019a2a50edb33ca7de606
+  content_hash: sha256:04b7f5ad572c92c437f7c5d1f3e629de81368989246164d001d6beaa98ee2a8b
   sources:
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.5, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.6, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
@@ -16,69 +16,75 @@ verification:
   log: .verify/Concepts/Rate of Return.md
 ---
 
-The **rate of return** on an investment is the interest rate at which the money put in and the money taken out are equivalent — the [[Yield Rate|yield rate]] or **internal rate of return (IRR)** of its cash flows.
+The **Rate of Return** of an investment is the [[Interest Rate|interest rate]] at which the [[Present Value|present value]] of the amounts the investor receives equals the present value of the amounts the investor pays in. It is also called the [[Yield Rate|yield rate]] or the [[Internal Rate of Return|internal rate of return]].
 
-> $$\sum_{t} C_t\, v^t = 0$$
+Writing $C_t$ for the net [[Cash Flow|cash flow]] at time $t$, the rate of return is an effective rate $i$ per period at which
 
-- $C_t$ is the net cash flow at time $t$ (outflows negative) and $v = 1/(1+i)$; the IRR is the $i$ that makes the [[Net Present Value|net present value]] zero. For a bond it is the yield to maturity.
-- It is unique when the cash flows change sign only once — all outlays before all receipts; with several sign changes there can be more than one root.
-- On Exam FM, "yield rate/rate of return" is a term of Topic 5, General Cash Flows, Portfolios, and Asset Liability Management, studied alongside [[Duration]] and [[Immunization]].
+> $$\sum_t C_t\,v^t = 0$$
 
-> [!example]- IRR of an Investment {Example}
-> An insurer pays \$10,000 today for a note that returns \$6,000 in one year and \$5,500 in two years. Find the rate of return.
+- $C_t$ is the amount received at time $t$ minus the amount paid in at time $t$.
+- $v = \frac{1}{1+i}$.
+
+The left side is the [[Net Present Value|net present value]] at rate $i$, so the rate of return is the rate at which the net present value is zero. The rate is the same from the lender's side and the borrower's, since reversing every sign leaves the equation unchanged. The cash flows of several investors are combined by adding the cash flows at each date into one net cash flow.
+
+> [!example]- An insurer pays $\$10{,}000$ today for a note that returns $\$6{,}000$ in one year and $\$5{,}500$ in two years. What is its rate of return? {Example}
+> - The equation is $-10{,}000 + 6{,}000v + 5{,}500v^2 = 0$, a quadratic in $v$.
+> - The discriminant is $6{,}000^2 + 4(5{,}500)(10{,}000) = 16{,}000^2$.
+> - The positive root is $v = \frac{-6{,}000 + 16{,}000}{11{,}000} = 0.909091$.
+> - The rate of return is $i = 1/0.909091 - 1 = 10\%$.
+
+## Rate of return of a single investment
+
+When an amount $P$ is invested once and returns one amount $\text{AV}$ after $n$ periods, the rate of return is
+
+> $$i = \left(\frac{\text{AV}}{P}\right)^{1/n} - 1$$
+
+When the investor reinvests what it receives during the term, $\text{AV}$ is the accumulated value of those receipts at the reinvestment rate at time $n$.
+
+> [!example]- An investment of $\$1{,}000$ is worth $\$1{,}500$ after 5 years. What is its annual effective rate of return? {Example}
+> - The growth factor is $1{,}500 / 1{,}000 = 1.5$.
+> - The rate of return is $1.5^{1/5} - 1 = 8.45\%$.
+
+## When the rate of return is unique
+
+The equation is a polynomial in $v$, so it can have more than one root. When the net cash flows change sign only once, with all outlays before all receipts, there is exactly one rate of return. This follows from Descartes' rule of signs. With more than one change of sign, there can be two rates or none.
+
+> [!example]- An investor pays $\$100$ now, receives $\$230$ in one year and pays $\$132$ in two years. What is the rate of return? {Example}
+> - The equation is $-100 + 230v - 132v^2 = 0$.
+> - The cash flows change sign twice, so there may be two roots.
+> - The roots are $v = 0.909091$ and $v = 0.833333$.
+> - Both $i = 10\%$ and $i = 20\%$ are rates of return.
+
+## Dollar-weighted and time-weighted rates of return
+
+A fund that receives deposits and pays withdrawals during a year has two measures of its return over the year. The December 2026 Exam FM syllabus does not name them. The ACIA Capstone exam does.
+
+For a fund worth $A$ at the start of the year and $B$ at the end, with net deposits $C_t$ at times $t$ during the year, the **dollar-weighted rate of return** $i_{\text{DW}}$ solves
+
+> $$A(1+i) + \sum_t C_t\,(1+i)^{1-t} = B$$
+
+Replacing $(1+i)^{1-t}$ by $1 + (1-t)i$ gives the approximation
+
+> $$i_{\text{DW}} \approx \frac{I}{A + \sum_t C_t\,(1-t)}$$
+
+- $t$ is measured in years from the start of the year.
+- $I = B - A - \sum_t C_t$ is the interest earned during the year.
+
+The **time-weighted rate of return** $i_{\text{TW}}$ splits the year at each deposit or withdrawal and multiplies the growth factors of the pieces. It is given by
+
+> $$1 + i_{\text{TW}} = \prod_{k=1}^{m} \frac{B_k}{B_{k-1} + C_{k-1}}$$
+
+- $B_k$ is the fund's value just before the $k$th deposit or withdrawal, $C_k$, with $B_0 = A$, $C_0 = 0$ and $B_m = B$.
+
+The time-weighted rate does not depend on the size or timing of the deposits and withdrawals, so it measures the fund manager. The dollar-weighted rate reflects the investor's own timing. With no deposits or withdrawals during the year, the two are equal.
+
+> [!example]- What are the fund's dollar-weighted and time-weighted rates of return for the year? {Example}
+> A fund is worth $\$100{,}000$ on January 1. On July 1 it is worth $\$120{,}000$, and $\$50{,}000$ is deposited. On December 31 it is worth $\$160{,}000$.
 >
 > > [!answer]-
-> > Set the net present value to zero and solve the quadratic in $v$:
-> >
-> > $$
-> > \begin{align*}
-> > -10{,}000 + 6{,}000v + 5{,}500v^2 &= 0 \\
-> > v &= \frac{-6{,}000 + \sqrt{6{,}000^2 + 4(5{,}500)(10{,}000)}}{2(5{,}500)} \\
-> > &= \frac{-6{,}000 + 16{,}000}{11{,}000} \\
-> > &= 0.90909
-> > \end{align*}
-> > $$
-> >
-> > So $i = 1/0.90909 - 1 = 10\%$. There is one sign change, so this is the only rate of return.
-
-## Dollar-weighted and time-weighted returns
-
-*Not on the December 2026 Exam FM syllabus.* Its learning outcomes name only "yield rate/rate of return"; the textbook sections devoted to these measures are left out of its assigned readings (Broverman §5.2, Dollar-weighted and Time-weighted Rate of Return; Vaaler §2.6, Dollar-weighted yield rates; Brown & Kopp §§7.3–7.4, since only §§7.1–7.2 of that chapter are assigned); and SOA's sample questions, pruned to the syllabus since October 2022, include none. They are kept here for reference.
-
-For a fund with deposits and withdrawals during the year, the rate of return is measured two ways: **dollar-weighted**, which reflects the investor's own timing, and **time-weighted**, which removes it.
-
-> $$i_{DW} \approx \frac{I}{A + \sum_t C_t\,(1-t)}$$
-
-> $$1 + i_{TW} = \prod_{k=1}^{m} \frac{B_k}{B_{k-1} + C_{k-1}}$$
-
-- **Dollar-weighted.** Over one year, $A$ is the fund at the start, $B$ at the end, $C_t$ the net deposit at time $t$ (withdrawals negative), $C = \sum C_t$, and $I = B - A - C$ the interest earned. The formula is the simple-interest approximation to the exact equation $A(1+i) + \sum_t C_t (1+i)^{1-t} = B$.
-- **Time-weighted.** Split the year at every deposit or withdrawal. $B_0 = A$, $C_0 = 0$, $B_k$ is the fund value just before cash flow $C_k$, and $B_m = B$. Each ratio is one sub-period's growth; chaining them gives a return that does not depend on how much money was in the fund when.
-- **Which to use.** The time-weighted rate measures the **fund manager** (who does not control the deposits); the dollar-weighted rate measures the **investor's** actual experience. With no cash flows during the year, the two coincide.
-
-> [!example]- Dollar-Weighted Versus Time-Weighted Return {Example}
-> An insurer's investment fund is worth \$100,000 on January 1. On July 1 it is worth \$120,000, and the insurer immediately deposits another \$50,000. On December 31 the fund is worth \$160,000. Find the dollar-weighted and time-weighted rates of return.
->
-> > [!answer]-
-> > Dollar-weighted, with $I = 160{,}000 - 100{,}000 - 50{,}000 = 10{,}000$:
-> >
-> > $$
-> > \begin{align*}
-> > i_{DW} &\approx \frac{10{,}000}{100{,}000 + 50{,}000(0.5)} \\
-> > &= \frac{10{,}000}{125{,}000} \\
-> > &= 8.00\%
-> > \end{align*}
-> > $$
-> >
-> > (Solving the exact equation $100{,}000(1+i) + 50{,}000(1+i)^{0.5} = 160{,}000$ gives $8.03\%$.)
-> >
-> > Time-weighted, splitting the year at July 1:
-> >
-> > $$
-> > \begin{align*}
-> > 1 + i_{TW} &= \frac{120{,}000}{100{,}000} \times \frac{160{,}000}{120{,}000 + 50{,}000} \\
-> > &= 1.2 \times 0.94118 \\
-> > &= 1.12941
-> > \end{align*}
-> > $$
-> >
-> > So $i_{TW} = 12.94\%$. The manager earned $20\%$ in the first half and lost $5.9\%$ in the second; the dollar-weighted rate is lower because the insurer added money just before the losing half.
+> > - The interest earned is $I = 160{,}000 - 100{,}000 - 50{,}000 = 10{,}000$.
+> > - The deposit is at $t = 0.5$, so the denominator is $100{,}000 + 50{,}000(0.5) = 125{,}000$.
+> > - The approximation gives $i_{\text{DW}} \approx 10{,}000 / 125{,}000 = 8.00\%$.
+> > - The exact equation, with $A = 100{,}000$, $C_{0.5} = 50{,}000$ and $B = 160{,}000$, gives $i_{\text{DW}} = 8.03\%$.
+> > - The fund grows by $\frac{120{,}000}{100{,}000} = 1.2$ in the first half and by $\frac{160{,}000}{170{,}000} = 0.941176$ in the second.
+> > - So $1 + i_{\text{TW}} = 1.2 \times 0.941176 = 1.129412$, and $i_{\text{TW}} = 12.94\%$.

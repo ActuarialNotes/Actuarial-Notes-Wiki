@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3bab8bb04970ea4de28b64f897fbbb2c5e522cc4e672f3b460df22faaa2b0547
+  content_hash: sha256:8a278863e2f7de6e89fc3a31452152247d9382890f893c325746810947ff8aad
   sources:
     - "SOA, Notation and terminology used for Exam FM (rev. Dec 2025), PDF p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "SOA, Notation and terminology used for Exam FM (rev. Dec 2025), PDF p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
@@ -22,62 +22,56 @@ verification:
   log: .verify/Concepts/Number of Periods.md
 ---
 
-The **number of periods** $n$ (or time $t$) is the length of time, counted in the same unit as the [[Interest Rate|interest rate]], over which an amount is accumulated or discounted; in a time-value-of-money problem it is the unknown found when the rate, the [[Present Value|present value]] and the [[Future Value|future value]] are given.
+The **Number of Periods** is the length of time over which an amount is [[Accumulated Value|accumulated]] or [[Present Value|discounted]], counted in periods of the [[Interest Rate|interest rate]]. It is the unknown found when the rate, the present value and the [[Future Value|future value]] are given.
 
-> $$n = \frac{\ln(FV/PV)}{\ln(1+i)}$$
+Under [[Compound Interest|compound interest]] at an [[Effective Rate|effective rate]] $i$ per period, the number of periods for a present value to grow to a future value is
 
-> $$t = \frac{FV/PV - 1}{i}$$
+> $$n = \frac{\ln(\text{FV}/\text{PV})}{\ln(1+i)}$$
 
-- The first block solves $FV = PV(1+i)^n$ under [[Compound Interest|compound interest]]; the second solves $FV = PV(1 + it)$ under [[Simple Interest|simple interest]].
-- **Units follow the rate.** With a nominal rate $i^{(12)}$ the natural rate is $i^{(12)}/12$ per month, so $n$ comes out in months. At $6\%$ convertible monthly, money doubles in $\ln 2 / \ln 1.005 = 138.98$ months, or $11.58$ years.
-- Since $\ln(1+i) = \delta$, the [[Force of Interest|force of interest]], the compound answer is also $n = \ln(FV/PV)/\delta$. Under a [[Variable Force of Interest|variable force]] $\delta(t)$, solve $\int_0^n \delta(t)\,dt = \ln(FV/PV)$ for $n$.
-- Under compound interest $n$ need not be a whole number — $(1+i)^t$ is defined for every real $t$. For an annuity or loan, the number of *payments* is the [[Term of Annuity]] or [[Term of Loan]], and a non-integer answer means a smaller final [[Drop Payment]] or a larger [[Balloon Payment]].
-- It is one of the four quantities in a [[Time Value of Money Equations|time-value-of-money equation]]: given any three of rate, time, present value and future value, the [[Equation of Value]] gives the fourth.
+- The formula solves $\text{FV} = \text{PV}\,(1+i)^n$ by taking logarithms.
 
-> [!example]- Time for a Claims Fund to Reach Its Target {Example}
-> An insurer sets aside \$2,000,000 to meet a settlement it expects to cost \$2,500,000. How long must the fund be invested at 4% per year to reach the target under (a) compound interest and (b) simple interest?
->
-> > [!answer]-
-> > The ratio needed is $FV/PV = 2{,}500{,}000/2{,}000{,}000 = 1.25$.
-> >
-> > $$
-> > \begin{align*}
-> > n_{\text{compound}} &= \frac{\ln 1.25}{\ln 1.04} \\
-> > &= \frac{0.22314}{0.03922} \\
-> > &= 5.69 \text{ years}
-> > \end{align*}
-> > $$
-> >
-> > $$
-> > \begin{align*}
-> > t_{\text{simple}} &= \frac{1.25 - 1}{0.04} \\
-> > &= 6.25 \text{ years}
-> > \end{align*}
-> > $$
-> >
-> > Compound interest reaches the target about seven months sooner, because interest earned in the early years itself earns interest.
+An equation of the form $(1+i)^{-n} = x$ is solved the same way, as $n = -\ln x / \ln(1+i)$. The number of periods need not be a whole number.
 
-> [!example]- Solving for Time Under a Variable Force of Interest {Example}
-> A fund grows under the force of interest $\delta(t) = 0.02 + 0.004t$. How long does it take a deposit to grow to 150% of its original amount?
->
-> > [!answer]-
-> > Set the accumulated force equal to $\ln 1.5$:
-> >
-> > $$
-> > \begin{align*}
-> > \int_0^n (0.02 + 0.004t)\,dt &= \ln 1.5 \\
-> > 0.02n + 0.002n^2 &= 0.405465
-> > \end{align*}
-> > $$
-> >
-> > Solve the quadratic $0.002n^2 + 0.02n - 0.405465 = 0$, keeping the positive root:
-> >
-> > $$
-> > \begin{align*}
-> > n &= \frac{-0.02 + \sqrt{0.02^2 + 4(0.002)(0.405465)}}{2(0.002)} \\
-> > &= \frac{-0.02 + 0.060363}{0.004} \\
-> > &= 10.09 \text{ years}
-> > \end{align*}
-> > $$
-> >
-> > The deposit reaches 150% of its value after about 10.1 years.
+> [!example]- At an effective annual rate of 4%, how long does $\$2{,}000{,}000$ take to grow to $\$2{,}500{,}000$? {Example}
+> - The growth factor is $2{,}500{,}000 / 2{,}000{,}000 = 1.25$.
+> - The number of years is $n = \ln 1.25 / \ln 1.04 = 0.223144 / 0.039221 = 5.69$.
+
+## Periods of a nominal rate
+
+The number of periods is in the unit of the rate. A [[Nominal Interest Rate|nominal rate]] $i^{(m)}$ is a rate of $i^{(m)}/m$ per $\frac{1}{m}$ of a year, so the formula with that rate gives $n$ in $m$ths of a year. Dividing by $m$ gives years. A period is 6 months when $m = 2$ and 1 month when $m = 12$.
+
+> [!example]- At 6% convertible monthly, how long does an amount take to double? {Example}
+> - The rate is $0.06/12 = 0.5\%$ a month.
+> - The number of months is $\ln 2 / \ln 1.005 = 138.98$.
+> - Dividing by 12, this is $11.58$ years.
+
+## Simple interest
+
+Under [[Simple Interest|simple interest]] at rate $i$, the time for a present value to grow to a future value is
+
+> $$t = \frac{\text{FV}/\text{PV} - 1}{i}$$
+
+> [!example]- At 4% simple interest, how long does $\$2{,}000{,}000$ take to grow to $\$2{,}500{,}000$? {Example}
+> - The growth factor is $1.25$, so the interest earned is $0.25$ of the amount invested.
+> - The time is $t = 0.25 / 0.04 = 6.25$ years, longer than the $5.69$ years under compound interest.
+
+## Under an accumulation function
+
+For an [[Accumulation Function|accumulation function]] $a(t)$, the time $t$ solves $a(t) = \text{FV}/\text{PV}$. Under a constant [[Force of Interest|force of interest]] $\delta$, $n = \ln(\text{FV}/\text{PV})/\delta$. Under a [[Variable Force of Interest|varying force]] $\delta_t$, the time $n$ solves
+
+> $$\int_0^n \delta_t\,dt = \ln\frac{\text{FV}}{\text{PV}}$$
+
+> [!example]- Under the force of interest $\delta_t = 0.02 + 0.004t$, how long does a deposit take to grow to 150% of its amount? {Example}
+> - The integral is $\int_0^n (0.02 + 0.004t)\,dt = 0.02n + 0.002n^2$.
+> - Setting it equal to $\ln 1.5 = 0.405465$ gives $0.002n^2 + 0.02n - 0.405465 = 0$.
+> - The positive root of this quadratic is $n = 10.09$ years.
+
+## Number of payments
+
+For an annuity, a loan or a [[Bond Price|bond]], the number of payments is found by solving the equation of value for $v^n$ or $(1+i)^n$ and taking logarithms. When the answer is not a whole number, a question that asks when a target is first reached takes the next whole period. A loan with a non-integer term ends with a smaller [[Drop Payment|drop payment]] or a larger [[Balloon Payment|balloon payment]].
+
+> [!example]- Deposits of $\$1{,}000$ are made at the end of each year into a fund earning 5%. How many deposits does the fund need to reach $\$10{,}000$? {Example}
+> - The equation of value is $1{,}000\,s_{\overline{n}|0.05} = 10{,}000$, so $\frac{(1.05)^n - 1}{0.05} = 10$.
+> - This gives $(1.05)^n = 1.5$ and $n = \ln 1.5 / \ln 1.05 = 8.31$.
+> - After 8 deposits the fund holds $9{,}549.11$, short of the target.
+> - The fund needs 9 deposits, after which it holds $11{,}026.56$.

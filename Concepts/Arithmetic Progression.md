@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2e9a526d74eaa017c54144e98a499116551f87fbda9ff3ca38878985498c164d
+  content_hash: sha256:09b18b0d6da9b78c5725ccb68ee505c63240314e96e751c1c8e196f787c7e021
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.234-237, 249, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 4, solutions PDF p.4, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -14,49 +14,88 @@ verification:
   log: .verify/Concepts/Arithmetic Progression.md
 ---
 
-In the context of annuities, an **arithmetic progression** is a sequence of payments that changes by a fixed amount $Q$ each period: starting from a first payment $P$, the payments are $P,\ P+Q,\ P+2Q,\ \ldots,\ P+(n-1)Q$. Paid at the end of each of $n$ periods at the effective rate $i$ per period, they have present value
+![[Media/Figures/Arithmetic_Progression.svg|340]]
 
-> $$PV = P\,a_{\overline{n}|} + Q\,\frac{a_{\overline{n}|} - nv^n}{i}$$
+An **Arithmetic Progression** is a sequence in which each term differs from the term before it by the same amount, the common difference. For a first term $P$ and common difference $Q$, the $k$th term is
 
-- The first term values a level payment of $P$ every period; the second values what is added on top of it, $0, Q, 2Q, \ldots, (n-1)Q$. $Q > 0$ gives an increasing annuity, $Q < 0$ a [[Decreasing Annuity|decreasing]] one.
-- Equivalently, write each payment $P + (t-1)Q$ as $(P-Q) + Qt$: a [[Level Annuity|level annuity]] of $P - Q$ plus $Q$ times the [[Arithmetic Increasing Annuity|increasing annuity]] $1, 2, \ldots, n$:
+> $$P + (k-1)Q$$
 
-> $$PV = (P-Q)\,a_{\overline{n}|} + Q\,(Ia)_{\overline{n}|}$$
+- $Q > 0$ gives an increasing sequence and $Q < 0$ a decreasing one.
+
+When the terms are numbered from 0, term $k$ is $P + kQ$.
+
+The sum of the first $n$ terms is
+
+> $$n\,\frac{P + \bigl(P + (n-1)Q\bigr)}{2}$$
+
+- The fraction is the average of the first and last terms.
+
+> [!example]- Payments of $\$100$, $\$120$, $\$140$ and so on rise to $\$300$. How many payments are there, and what is their total? {Example}
+> - The $k$th payment is $100 + 20(k-1)$, which equals $300$ when $k = 11$.
+> - The total is $11 \times \frac{100 + 300}{2} = 2{,}200$.
+
+## Annuity with payments in arithmetic progression
+
+Payments $P, P+Q, \ldots, P+(n-1)Q$ at the end of each of $n$ periods, at an [[Effective Rate|effective rate]] $i$ per period, have present value one period before the first payment of
+
+> $$\text{PV} = P\,a_{\overline{n}|} + Q\,\frac{a_{\overline{n}|} - nv^n}{i}$$
+
+- $a_{\overline{n}|} = \frac{1 - v^n}{i}$ is the present value of an [[Annuity Immediate|annuity-immediate]] of 1 for $n$ periods.
+- $v = \frac{1}{1+i}$.
+
+The first term values a level payment of $P$ every period. The second values the increases $0, Q, 2Q, \ldots, (n-1)Q$ on top of it. A stream whose increases start later is valued one period before its first payment and then discounted to time 0.
+
+> [!example]- At $i = 6\%$, what is the present value of $\$100$, $\$200$, $\$300$, $\$400$ and $\$500$ paid at the end of years 1 to 5? {Example}
+> - Here $P = 100$, $Q = 100$ and $n = 5$, with $a_{\overline{5}|} = 4.212364$ and $5v^5 = 3.736291$.
+> - The level part is $100 \times 4.212364 = 421.24$.
+> - The increases are worth $100 \times \frac{4.212364 - 3.736291}{0.06} = 793.45$.
+> - The present value is $421.24 + 793.45 = 1{,}214.69$.
+
+## Level and increasing parts
+
+Writing the $k$th payment as $(P - Q) + kQ$ splits the stream into a [[Level Annuity|level annuity]] of $P - Q$ and $Q$ times the [[Arithmetic Increasing Annuity|increasing annuity]] $1, 2, \ldots, n$. The present value is
+
+> $$\text{PV} = (P-Q)\,a_{\overline{n}|} + Q\,(Ia)_{\overline{n}|}$$
 
 > $$(Ia)_{\overline{n}|} = \frac{\ddot{a}_{\overline{n}|} - nv^n}{i}$$
 
-- The first increase arrives with the second payment, so a level annuity of $P$ *plus* $Q\,(Ia)_{\overline{n}|}$ overstates the value by $Q\,a_{\overline{n}|}$.
-- The accumulated value at time $n$ is $P\,s_{\overline{n}|} + Q\,(s_{\overline{n}|} - n)/i$. With $P, Q > 0$ and no end date, the [[Perpetuity|perpetuity]]-immediate is worth $P/i + Q/i^2$.
-- Paid at the start of each period instead, the present value is $P\,\ddot{a}_{\overline{n}|} + Q\,(a_{\overline{n}|} - nv^n)/d$.
+- $\ddot{a}_{\overline{n}|} = (1+i)\,a_{\overline{n}|}$ is the present value of an [[Annuity Due|annuity-due]] of 1.
 
-![[Media/Figures/Arithmetic_Progression.svg|340]]
+With $P = n$ and $Q = -1$, the payments are $n, n-1, \ldots, 1$, a [[Decreasing Annuity|decreasing annuity]].
 
-> [!example]- Payments Rising from 100 to 500 {Example}
-> Payments of $100, 200, 300, 400, 500$ are made at the end of years 1–5. Find the PV at $i=6\%$.
->
-> > [!answer]-
-> > $P = 100$, $Q = 100$, $n = 5$, with $a_{\overline{5}|} = 4.212364$ and $5v^5 = 3.736291$:
-> > $$
-> > \begin{align*}
-> > PV &= 100\,a_{\overline{5}|} + 100\,\frac{a_{\overline{5}|} - 5v^5}{0.06} \\
-> > &= 100(4.212364) + 100\,\frac{0.476073}{0.06} \\
-> > &= 421.24 + 793.45 \\
-> > &= 1{,}214.69
-> > \end{align*}
-> > $$
-> > Here $P - Q = 0$, so this is exactly $100\,(Ia)_{\overline{5}|} = 100(12.146912)$.
+> [!example]- At 5%, what is the present value of a lease paying $\$1{,}000$ at the end of year 1 and $\$50$ more each year, for 10 payments? {Example}
+> - The $k$th payment is $950 + 50k$, so $P - Q = 950$ and $Q = 50$.
+> - The factors are $a_{\overline{10}|} = 7.721735$ and $(Ia)_{\overline{10}|} = 39.373783$.
+> - The present value is $950 \times 7.721735 + 50 \times 39.373783 = 9{,}304.34$.
 
-> [!example]- A Lease That Rises Each Year {Example}
-> A lease pays \$1,000 at the end of the first year, and each later payment is \$50 more than the one before, for 10 payments in all. Find its present value at $i = 5\%$.
->
-> > [!answer]-
-> > $P = 1{,}000$, $Q = 50$, with $a_{\overline{10}|} = 7.721735$ and $10v^{10} = 6.139133$:
-> > $$
-> > \begin{align*}
-> > PV &= 1{,}000\,a_{\overline{10}|} + 50\,\frac{a_{\overline{10}|} - 10v^{10}}{0.05} \\
-> > &= 7{,}721.73 + 50\,\frac{1.582602}{0.05} \\
-> > &= 7{,}721.73 + 1{,}582.60 \\
-> > &= 9{,}304.34
-> > \end{align*}
-> > $$
-> > Check with the other split: $950\,a_{\overline{10}|} + 50\,(Ia)_{\overline{10}|} = 7{,}335.65 + 50(39.373783) = 9{,}304.34$. Taking $1{,}000\,a_{\overline{10}|} + 50\,(Ia)_{\overline{10}|}$ instead gives $9{,}690.42$ — too much by $50\,a_{\overline{10}|} = 386.09$.
+## Accumulated value
+
+Multiplying the present value by $(1+i)^n$, the accumulated value at the time of the last payment is
+
+> $$\text{AV} = P\,s_{\overline{n}|} + Q\,\frac{s_{\overline{n}|} - n}{i}$$
+
+- $s_{\overline{n}|} = \frac{(1+i)^n - 1}{i}$.
+
+Payments $0, Q, \ldots, (n-1)Q$ at times $1, \ldots, n$ accumulate to $Q\,\frac{s_{\overline{n}|} - n}{i}$.
+
+> [!example]- At 4%, what do payments of $\$100$, $\$150$, $\$200$, $\$250$ and $\$300$ at the end of years 1 to 5 accumulate to at time 5? {Example}
+> - Here $P = 100$, $Q = 50$, and $s_{\overline{5}|0.04} = 5.416323$.
+> - The level part is $100 \times 5.416323 = 541.63$.
+> - The increases are worth $50 \times \frac{5.416323 - 5}{0.04} = 520.40$.
+> - The accumulated value is $541.63 + 520.40 = 1{,}062.04$.
+
+## Perpetuity with payments in arithmetic progression
+
+With $P > 0$, $Q > 0$ and no last payment, the [[Perpetuity|perpetuity-immediate]] has present value
+
+> $$\text{PV} = \frac{P}{i} + \frac{Q}{i^2}$$
+
+With $P = Q = 1$, the payments are $1, 2, 3, \ldots$, and $(Ia)_{\overline{\infty}|} = \frac{1}{i} + \frac{1}{i^2}$.
+
+> [!example]- At 5%, what is the present value of a perpetuity paying $\$1{,}000$ at the end of year 1 and $\$50$ more each year after? {Example}
+> - The level part is $1{,}000 / 0.05 = 20{,}000$.
+> - The increases are worth $50 / 0.05^2 = 20{,}000$.
+> - The present value is $40{,}000$.
+
+> [!trap] Counting the first increase twice
+> The first increase comes with the second payment. A level annuity of $P$ plus $Q\,(Ia)_{\overline{n}|}$ adds $Q$ to the first payment too. For the lease above it gives $9{,}690.42$, too much by $50\,a_{\overline{10}|} = 386.09$.

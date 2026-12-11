@@ -440,6 +440,25 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **L36: exam credit and exemptions (proposed 2026-12-11).** Show a reader what their university
+  courses, passed exams and designations already count for at the SOA, the CAS and the CIA, and stop
+  planning study for it. A table of credit rules transcribed from the societies' pages
+  (`data/examCredits.ts`, draft: the VEE routes and the CIA's three pathways, with the Pathway 2
+  table and Pathway 3B's fast-track exams); a credit checker on the Credential Path page; "Ways to
+  get credit" on each requirement's page; a **Credited** progress state that the route, Today and
+  Add an exam treat as done, tagged *By credit*; one question in Add an exam and a *Your credits*
+  row in Settings. The maintainer's choices: v1 is the VEEs and the CIA pathways (cross-body exam
+  credit and transition rules after); a reader's course is **searched inside the app**, so the SOA's
+  VEE directory and the CIA's accredited programs' mandatory courses are imported by a script,
+  hashed and dated, and re-run each term; Credited counts as done. **Blocked on the SOA's
+  permission:** its Website Terms of Use (read 2026-12-11) forbid using "any type of spider, web
+  crawler, or robot" to "extract information from the Website" and any "public or commercial"
+  use of its information without written permission, so the VEE directory is not scraped. Ask the
+  SOA (customerservice@soa.org, vee@soa.org) for the data or permission; until then a course
+  links out to the directory. The CIA's side is built: `scripts/cia_programs.py` reads its accredited programs'
+  mandatory courses into `data/ciaPrograms.json` (hashed, dated, `--check` for a stale copy), and
+  `lib/ciaCourses.ts` searches them by code, title or university.
+
 - **L35: quiz history (asked for and built 2026-12-09, Pro).** Every quiz the reader finishes, in a
   table on a wide screen and by day on a phone: kind (Today's session, Quiz, Practice Exam), exam,
   questions, score as a bar in the answer colours, time; filtered by the exam in focus or all

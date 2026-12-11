@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3a01e02c50a54d5d7b1563fb9f6926555f060e64758a69f52daef70c314b2d44
+  content_hash: sha256:2f219a045e44479f397c629261885fd1473950068c9b25e4b1ed72e72f913a6d
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.335, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.342, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
@@ -15,32 +15,63 @@ verification:
   log: .verify/Concepts/Loan Repayment Comparison.md
 ---
 
-**Loan repayment comparison** problems compare two different repayment structures for a loan of the same [[Principal]] $L$ over $n$ periods at rate $i$ — most commonly [[Level Annuity|level payments]] (standard [[Amortization]]) versus **constant-principal** payments (equal principal repaid each period, plus interest on the declining [[Outstanding Balance]]) — and equate or contrast the resulting payments or total interest.
-
-> $$P_{\text{level}} = \frac{L}{a_{\overline{n}|i}}$$
-
-> $$\text{Total interest (level)} = n\,P_{\text{level}} - L$$
-
-> $$\text{Total interest (constant principal)} = i\,L\cdot\frac{n+1}{2}$$
-
-- Under constant-principal repayment, the principal portion each period is $L/n$, and interest is charged on the declining balance $L\cdot\frac{n-t+1}{n}$ at time $t$; summing the interest over all $n$ periods gives $iL\frac{n+1}{2}$.
-- At the same rate, both methods charge $iL$ of interest in the first period, but level payments repay principal more slowly at first, so the balance stays higher and every later period carries more interest: total interest under level payments is larger. The two can be tied together by setting their total payments or total interest equal and solving for an unknown rate or payment.
-- The same comparison approach applies to two loans repaid by the same method at different [[Interest Rate]]s or [[Term of Loan]]s: write the equation of value for each and set the quantities of interest equal.
-
 ![[Media/Figures/Loan_Repayment_Comparison.svg|340]]
 
-> [!example]- Solving for the Rate That Equates Two Repayment Methods {Example}
-> A \$$3{,}000$ loan can be repaid over 5 years in one of two ways: (i) level annual payments at an annual effective rate of $10\%$, or (ii) principal payments of \$$600$ per year plus interest on the unpaid balance at rate $j$. The total payments under both options are equal. Find $j$.
->
-> > [!answer]-
-> > **Option (i):** $P = 3{,}000 / a_{\overline{5}|0.10} = 3{,}000/3.79079 \approx \$791.39$, so total paid $= 5(791.392) = \$3{,}956.96$ and total interest $= 3{,}956.96 - 3{,}000 = \$956.96$.
-> >
-> > **Option (ii):** Total interest $= j(3{,}000)\dfrac{6}{2} = 9{,}000j$.
-> >
-> > $$9{,}000j = 956.96 \implies j \approx 10.63\%$$
+A **Loan Repayment Comparison** sets two ways of repaying the same [[Loans|loan]] side by side, by their payments, their total interest or their rates. The usual pair is level payments by the [[Amortization|amortization method]] and equal installments of [[Principal|principal]] plus interest on the unpaid balance.
 
-> [!example]- Total Interest Under Constant-Principal Repayment {Example}
-> A borrower takes a \$$5{,}000$ loan at an annual effective interest rate of $6\%$, to be repaid with principal payments of \$$1{,}000$ per year for 5 years plus interest on the outstanding balance. Find the total interest paid over the life of the loan.
+Each payment repays principal or pays [[Interest|interest]], and the principal repaid adds up to the loan amount $L$. So over the whole loan, the total interest is
+
+> $$\text{Total interest} = \text{Total of the payments} - L$$
+
+Interest each period is $i$ times the [[Outstanding Balance|outstanding balance]] at the start of the period, so the total interest is also
+
+> $$\text{Total interest} = i \sum_{t=1}^{n} \text{OB}_{t-1}$$
+
+- $n$ is the number of payments, and $\text{OB}_0 = L$.
+
+With level payments $K$, the total of the payments is $nK$, so the total interest is $nK - L$.
+
+## Equal principal installments
+
+When the loan is repaid by $L/n$ of principal each period plus interest on the unpaid balance, the balance at the start of period $t$ is $L(n-t+1)/n$. The interest payments fall by the same amount each period, and their total is
+
+> $$\text{Total interest} = i\,L\,\frac{n+1}{2}$$
+
+> [!example]- What rate $j$ makes the two options' totals equal? {Example}
+> A $\$3{,}000$ loan is repaid over 5 years in one of two ways. Option 1 is level annual payments at $i = 10\%$. Option 2 is $\$600$ of principal a year plus interest on the unpaid balance at rate $j$. The two options have the same total of payments.
 >
 > > [!answer]-
-> > $$\text{Total interest} = iL\cdot\frac{n+1}{2} = 0.06(5{,}000)\cdot\frac{6}{2} = 0.06(5{,}000)(3) = \$900$$
+> > - Option 1's payment is $3{,}000 / a_{\overline{5}|0.10} = 3{,}000 / 3.790787 = 791.3924$.
+> > - Its total interest is $5 \times 791.3924 - 3{,}000 = 956.96$.
+> > - Option 2's total interest is $j \times 3{,}000 \times 6/2 = 9{,}000\,j$.
+> > - Equal totals of payments mean equal total interest, so $9{,}000\,j = 956.96$ and $j = 10.63\%$.
+
+## Two options at the same rate
+
+When two options for the same loan are at the same unknown rate, the rate is solved from the option whose payments are all given. That rate then gives the unknown payment of the other option, since the loan amount is the [[Present Value|present value]] of each option's payments.
+
+> [!example]- What payment $X$ does the second option need? {Example}
+> A $\$10{,}000$ loan can be repaid by 5 annual payments of $\$2{,}500$ at the end of each year, or by 10 annual payments of $X$ at the start of each year, at the same rate.
+>
+> > [!answer]-
+> > - The rate solves $2{,}500\,a_{\overline{5}|i} = 10{,}000$, which gives $i = 7.931\%$.
+> > - At that rate, $\ddot{a}_{\overline{10}|i} = 7.264897$.
+> > - So $X = 10{,}000 / 7.264897 = 1{,}376.48$.
+
+## The sinking fund method
+
+By the **sinking fund method**, the borrower pays the lender only the interest $iL$ each period and repays the whole loan $L$ at the end of $n$ periods. To have $L$ then, the borrower makes level deposits into a fund that earns rate $j$. The total paid each period is
+
+> $$i\,L + \frac{L}{s_{\overline{n}|j}}$$
+
+- $s_{\overline{n}|j} = \frac{(1+j)^n - 1}{j}$.
+
+When $j = i$, this equals the amortization payment $L / a_{\overline{n}|i}$, because $\frac{1}{a_{\overline{n}|i}} = i + \frac{1}{s_{\overline{n}|i}}$. When the fund earns less than the loan charges, $j < i$, the sinking fund method costs more each period.
+
+> [!example]- What is the total paid each year if the fund earns 8%, and if it earns 6%? {Example}
+> A $\$1{,}000$ loan at $i = 8\%$ is repaid by the sinking fund method over 4 years.
+>
+> > [!answer]-
+> > - The interest paid to the lender is $0.08 \times 1{,}000 = 80$ a year.
+> > - At 8%, the deposit is $1{,}000 / s_{\overline{4}|0.08} = 1{,}000/4.506112 = 221.92$, and the total is $301.92$, the amortization payment $1{,}000 / a_{\overline{4}|0.08}$.
+> > - At 6%, the deposit is $1{,}000 / s_{\overline{4}|0.06} = 1{,}000/4.374616 = 228.59$, and the total is $308.59$.

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6c2ca0b930cd5682bf088ffa9ec8874ac96fef506a3e8f6510c1bde34798ae2f
+  content_hash: sha256:878c0c14329da2fe1a0f4363e5b5ad57df5d6d91c386abad92f379797eceede4
   sources:
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.334-335, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
@@ -15,39 +15,60 @@ verification:
   log: .verify/Concepts/Outstanding Balance.md
 ---
 
-**Outstanding balance** (or outstanding loan balance) is the amount still owed on a loan at a given time, calculated by either the prospective or retrospective method.
-
-- **Prospective method** (present value of future payments):
-
-> $$OB_k = P \cdot a_{\overline{n-k}|i}$$
-
-- **Retrospective method** (accumulated value of loan minus accumulated payments):
-
-> $$OB_k = L(1+i)^k - P \cdot s_{\overline{k}|i}$$
-
-- The **outstanding balance** $OB_k$ is the remaining principal owed immediately after the $k$-th payment on a loan of original amount $L$, level payment $P$, interest rate $i$ per period, and $n$ total payments.
-- Both formulas give the same result. The prospective method needs only the remaining payments; the retrospective method needs only the original loan and the payments already made, which makes it the one to use when the future payments are not fully known — for example a loan settled by a final balloon payment of unknown size.
-- Note that the formula $OB_k = L - P\,a_{\overline{k}|i}$ is **incorrect** in general; it would only apply if interest were zero.
-
 ![[Media/Figures/Outstanding_Balance.svg|340]]
 
-> [!example]- Outstanding Balance After 3 Payments {Example}
-> A \$$20{,}000$ loan is repaid with level annual payments over 6 years at $i = 8\%$. Find the outstanding balance immediately after the 3rd payment using both methods.
+The **Outstanding Balance** of a [[Loans|loan]] at time $t$, $\text{OB}_t$, is the amount still owed on the loan just after the payment at time $t$. It is also the balance at the start of the next period, so the balance at the start of year $t+1$ is $\text{OB}_t$.
+
+By the **prospective method**, the outstanding balance is the [[Present Value|present value]] at time $t$ of the payments still to be made, at the loan's rate $i$. For a loan of $n$ level payments $K$ at the end of each period, $n - t$ payments remain after payment $t$, and the outstanding balance is
+
+> $$\text{OB}_t = K\,a_{\overline{n-t}|i}$$
+
+- $a_{\overline{n-t}|i} = \frac{1 - v^{\,n-t}}{i}$, with $v = \frac{1}{1+i}$.
+
+The first remaining payment, payment $t+1$, is one period after time $t$. Counting time from $t$, the remaining payments are an [[Annuity Immediate|annuity-immediate]] of $n - t$ payments. With monthly payments, $n$ and $t$ count months, so a 30-year loan has $n = 360$.
+
+> [!example]- A $\$20{,}000$ loan is repaid by 6 level annual payments at $i = 8\%$. What is the outstanding balance just after the 3rd payment? {Example}
+> - The payment is $K = 20{,}000 / a_{\overline{6}|0.08} = 20{,}000 / 4.622880 = 4{,}326.3077$, kept unrounded.
+> - After the 3rd payment, $6 - 3 = 3$ payments remain.
+> - The outstanding balance is $\text{OB}_3 = 4{,}326.3077\,a_{\overline{3}|0.08}$, which is $4{,}326.3077 \times 2.577097 = 11{,}149.31$.
+
+## The retrospective method
+
+By the **retrospective method**, the outstanding balance is the loan amount $L$ accumulated to time $t$, less the [[Accumulated Value|accumulated value]] at time $t$ of the payments already made. For level payments $K$, it is
+
+> $$\text{OB}_t = L(1+i)^t - K\,s_{\overline{t}|i}$$
+
+- $s_{\overline{t}|i} = \frac{(1+i)^t - 1}{i}$ is the accumulated value of $t$ payments of 1.
+
+The two methods give the same balance, because the loan amount equals the present value of all the payments. The retrospective method does not need the payments after time $t$, or how many there are. It is the method to use when the later payments are not known, such as a final payment of unknown size. A later payment, such as a [[Balloon Payment|balloon payment]] at the end of the loan, does not change the balance before it is paid.
+
+> [!example]- A $\$20{,}000$ loan is repaid by 6 level annual payments of $\$4{,}326.3077$ at $i = 8\%$. What is the outstanding balance just after the 3rd payment, by the retrospective method? {Example}
+> - The loan accumulates to $20{,}000(1.08)^3 = 25{,}194.24$.
+> - The 3 payments accumulate to $4{,}326.3077 \times s_{\overline{3}|0.08} = 4{,}326.3077 \times 3.2464 = 14{,}044.93$.
+> - The outstanding balance is $25{,}194.24 - 14{,}044.93 = 11{,}149.31$, as by the prospective method.
+
+The same formula gives the balance of any account with money in and out at one rate. A fund's balance is its first deposit accumulated, less the accumulated withdrawals. A credit balance is the amount first owed and later charges accumulated, less the accumulated payments.
+
+## Loans with non-level payments
+
+When the payments $K_s$ are not level, the outstanding balance is, prospectively and retrospectively,
+
+> $$\text{OB}_t = \sum_{s > t} K_s\,v^{\,s-t}$$
+
+> $$\text{OB}_t = L(1+i)^t - \sum_{s \le t} K_s\,(1+i)^{t-s}$$
+
+- The first sum runs over the payments after time $t$, and the second over the payments up to and including time $t$.
+
+> [!example]- How much is owed just after the 3rd payment? {Example}
+> A loan is repaid by 10 annual payments at $i = 6\%$: $\$1{,}000$ at the end of each of the first 5 years and $\$2{,}000$ at the end of each of the last 5 years.
 >
 > > [!answer]-
-> > **Payment**: $P = 20000 / a_{\overline{6}|8\%} = 20000 / 4.6228797 = \$4{,}326.3077$, about \$$4{,}326.31$ a year.
-> >
-> > **Prospective**: $OB_3 = P \cdot a_{\overline{3}|8\%} = 4326.3077 \times 2.577097 = \$11{,}149.31$
-> >
-> > **Retrospective**:
-> >
-> > $$
-> > \begin{align*}
-> > OB_3 &= 20000(1.08)^3 - 4326.3077\,s_{\overline{3}|8\%} \\
-> > &= 20000(1.259712) - 4326.3077(3.2464) \\
-> > &= 25194.24 - 14044.93 \\
-> > &= \$11{,}149.31
-> > \end{align*}
-> > $$
-> >
-> > Both methods give the same balance. (Rounding $P$ to $4{,}326.31$ before using it moves the results by at most a cent — $11{,}149.32$ prospectively, $11{,}149.31$ retrospectively — which is rounding, not a difference between the methods.)
+> > - After the 3rd payment, 2 payments of $1{,}000$ and then 5 of $2{,}000$ remain.
+> > - Prospectively, $\text{OB}_3 = 1{,}000\,a_{\overline{2}|} + 2{,}000\,v^2 a_{\overline{5}|}$.
+> > - That is $1{,}833.39 + 7{,}497.98 = 9{,}331.37$.
+> > - The loan amount is $1{,}000\,a_{\overline{5}|} + 2{,}000\,v^5 a_{\overline{5}|} = 10{,}507.81$.
+> > - Retrospectively, $\text{OB}_3 = 10{,}507.81(1.06)^3 - 1{,}000\,s_{\overline{3}|}$.
+> > - That is $12{,}514.97 - 3{,}183.60 = 9{,}331.37$, as before.
+
+> [!trap] Subtracting the payments without interest
+> The balance is not $L - K\,a_{\overline{t}|i}$, which takes the present value of the payments made from the loan at time 0. For the $\$20{,}000$ loan above, $20{,}000 - 4{,}326.3077 \times a_{\overline{3}|0.08} = 8{,}850.69$ is the time-0 value of what is still owed. Accumulated to time 3 it is $8{,}850.69 \times (1.08)^3 = 11{,}149.31$.

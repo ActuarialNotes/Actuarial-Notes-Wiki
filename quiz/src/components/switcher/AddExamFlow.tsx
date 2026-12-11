@@ -28,6 +28,8 @@ import {
   addDays, generateStudyPlan, loadStudyPlanConfig, restartPlanLine, saveCachedStudyPlan, saveStudyPlanConfig, todayISO,
   type StudyPlan, type TargetStrengthLevel,
 } from '@/lib/studyPlan'
+import { ListPanel, ListRow } from '@/components/ui/ListPanel'
+import { useCreditChecker } from '@/stores/creditChecker'
 import { cn } from '@/lib/utils'
 import unaskable from 'virtual:unaskable-concepts'
 import { askableSyllabus } from '@/lib/bankConcepts'
@@ -799,6 +801,7 @@ export function AddExamList({
   )
   // A regional exam's row opens the choice of region in place of the list.
   const [regionKey, setRegionKey] = useState<string | null>(null)
+  const showCreditChecker = useCreditChecker(st => st.show)
   const regionGroup = regionKey
     ? sections.flatMap(s => s.items).find(i => i.kind === 'regional' && i.group.key === regionKey)
     : undefined
@@ -874,6 +877,16 @@ export function AddExamList({
           )
         })}
       </div>
+
+      {/* Credit for a requirement takes it off the list of things to study (roadmap L36). */}
+      <ListPanel>
+        <ListRow
+          title="Already have credit for something?"
+          subtitle="Designations, VEEs and the CIA's pathways"
+          onClick={() => { onClose?.(); showCreditChecker() }}
+          data-testid="add-exam-credit"
+        />
+      </ListPanel>
     </div>
   )
 }

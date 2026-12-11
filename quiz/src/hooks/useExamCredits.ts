@@ -11,6 +11,7 @@ import {
   withClaims,
   withDesignation,
   withoutClaim,
+  type CreditAnswers,
   type CreditRecord,
 } from '@/lib/examCreditClaims'
 
@@ -65,6 +66,19 @@ export interface ExamCredits {
   /** Take a credit back: the requirement goes back to not started. */
   unclaim: (id: string) => Promise<boolean>
   setDesignation: (designation: Designation, held: boolean) => void
+  /**
+   * The checker's one save: its answers and designations, the requirements
+   * ticked as passed, and the credits recorded (each by its rule), all at once.
+   * Every requirement passed or credited is saved as completed.
+   */
+  save: (change: CreditSave) => Promise<boolean>
+}
+
+export interface CreditSave {
+  answers: CreditAnswers
+  designations: Designation[]
+  passed: string[]
+  claims: { ids: string[]; rule: string }[]
 }
 
 /**
@@ -123,5 +137,19 @@ export function useExamCredits(): ExamCredits {
     commit(withDesignation(read(), designation, held))
   }, [commit])
 
-  return { record, claim, unclaim, setDesignation }
+  const save = useCallback(async (change: CreditSave) => {
+    const before = read()
+    let next: CreditRecord = { ...before, ...change.answers, designations: change.designations }
+    for (const c of change.claims) next = withClaims(next, c.ids, c.rule, today())
+    const credited = next.credits.filter(c => !before.credits.some(o => o.id === c.id)).map(c => c.id)
+    const done = [...new Set([...change.passed, ...credited])].filter(id => progress?.progress[id] !== 'completed')
+    if (progress && done.length > 0) {
+      const ok = await progress.saveExamRows(done.map(id => ({ exam_id: id, status: 'completed', target_date: targetDate(id) })))
+      if (!ok) return false
+    }
+    commit(parseCreditRecord(next))
+    return true
+  }, [commit, progress, targetDate])
+
+  return { record, claim, unclaim, setDesignation, save }
 }

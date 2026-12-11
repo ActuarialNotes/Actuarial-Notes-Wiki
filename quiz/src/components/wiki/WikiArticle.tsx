@@ -21,7 +21,7 @@ import { isCredentialMapMarker, isCreditCheckerMarker, readCredentialPathMarker 
 // the page that places them rather than riding in the first page's bundle.
 const CredentialPath = lazy(() => import('@/components/wiki/CredentialPath').then(m => ({ default: m.CredentialPath })))
 const CredentialMap = lazy(() => import('@/components/wiki/CredentialMap').then(m => ({ default: m.CredentialMap })))
-const CreditChecker = lazy(() => import('@/components/credits/CreditChecker'))
+const CreditCheckerRow = lazy(() => import('@/components/credits/CreditCheckerRow'))
 import { extractSourceMaterial, parseSyllabusObjectives, SOURCE_MATERIAL_MARKER } from '@/lib/sourceMaterial'
 import { headingSlug, hrefToEntryRef, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { isInWikiIndex } from '@/lib/wikiIndex'
@@ -235,11 +235,11 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
         )
       }
       // The three societies on one map — the Credential Path page.
-      // The credit checker: what the reader holds, and the CIA pathways it puts them on.
+      // The way into the credit checker: what the reader holds, and the CIA pathways it puts them on.
       if (only && only.type === 'text' && isCreditCheckerMarker(only.value)) {
         return (
           <Suspense fallback={null}>
-            <CreditChecker />
+            <CreditCheckerRow />
           </Suspense>
         )
       }

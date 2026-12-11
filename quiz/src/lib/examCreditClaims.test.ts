@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   EMPTY_RECORD,
-  CHECKER_PATH,
   CHECKER_REQUIREMENTS,
   creditsValue,
   hasCreditWays,
@@ -76,8 +75,10 @@ describe('claims', () => {
 
 describe('mergeCreditRecords', () => {
   it('keeps the account’s claim where both have one, and every designation', () => {
-    const account = { credits: [{ id: 'VEE-AF', rule: 'own', at: AT }], designations: ['ASA' as const] }
+    const account = { ...EMPTY_RECORD, credits: [{ id: 'VEE-AF', rule: 'own', at: AT }], designations: ['ASA' as const] }
     const local = {
+      ...EMPTY_RECORD,
+      accredited: true,
       credits: [
         { id: 'VEE-AF', rule: 'soa-course-VEE-AF', at: '2026-12-01' },
         { id: 'VEE-MS', rule: 'own', at: AT },
@@ -85,6 +86,8 @@ describe('mergeCreditRecords', () => {
       designations: ['ACAS' as const],
     }
     expect(mergeCreditRecords(account, local)).toEqual({
+      ...EMPTY_RECORD,
+      accredited: true,
       credits: [
         { id: 'VEE-AF', rule: 'own', at: AT },
         { id: 'VEE-MS', rule: 'own', at: AT },
@@ -133,6 +136,18 @@ describe('pathways', () => {
     const held = heldFrom({ P: 'completed', FM: 'in_progress' }, record)
     expect([...held.credits].sort()).toEqual(['P', 'VEE-AF'])
     expect([...held.designations]).toEqual(['ACAS'])
+    expect(held.accreditedProgram).toBe(false)
+  })
+
+  it('counts a fellow as holding the associateship below it', () => {
+    const held = heldFrom({}, withDesignation(EMPTY_RECORD, 'FCAS', true))
+    expect([...held.designations].sort()).toEqual(['ACAS', 'FCAS'])
+  })
+
+  it('reads the checker’s answers', () => {
+    const record = parseCreditRecord({ candidateOf: 'CAS', accredited: true, university: 'Université Laval', courses: ['ACT-1000', 'ACT-1000', 3] })
+    expect(record).toMatchObject({ candidateOf: 'CAS', accredited: true, university: 'Université Laval', courses: ['ACT-1000'] })
+    expect(parseCreditRecord({ candidateOf: 'IFoA', accredited: 'yes' })).toMatchObject({ candidateOf: null, accredited: null })
   })
 })
 
@@ -147,9 +162,5 @@ describe('screens', () => {
     expect(creditsValue(0)).toBeNull()
     expect(creditsValue(1)).toBe('1 credit')
     expect(creditsValue(3)).toBe('3 credits')
-  })
-
-  it('links to the checker on the Credential Path page', () => {
-    expect(CHECKER_PATH).toBe('/wiki/concept/Credential+Path#credit-you-already-have')
   })
 })

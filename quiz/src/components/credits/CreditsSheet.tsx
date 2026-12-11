@@ -4,17 +4,18 @@
 // checker, which the sheet links to.
 
 import { useId, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { useExamCredits } from '@/hooks/useExamCredits'
-import { CHECKER_PATH, requirementName, ruleLabel } from '@/lib/examCreditClaims'
+import { requirementName, ruleLabel } from '@/lib/examCreditClaims'
+import { useCreditChecker } from '@/stores/creditChecker'
 import { cn } from '@/lib/utils'
 
 export default function CreditsSheet({ onClose }: { onClose: () => void }) {
   const titleId = useId()
   const { record, unclaim } = useExamCredits()
+  const showChecker = useCreditChecker(s => s.show)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -52,9 +53,9 @@ export default function CreditsSheet({ onClose }: { onClose: () => void }) {
         <p className="text-[15px]">Designations you hold: {record.designations.join(', ')}</p>
       )}
       {error && <p role="alert" className="text-[15px] text-destructive">{error}</p>}
-      <Link to={CHECKER_PATH} onClick={onClose} className="text-[17px] font-semibold underline underline-offset-2">
-        Check what you hold
-      </Link>
+      <Button variant="outline" size="main" className="w-full" onClick={() => { onClose(); showChecker() }} data-testid="add-credit">
+        Add a credit
+      </Button>
     </Popup>
   )
 }

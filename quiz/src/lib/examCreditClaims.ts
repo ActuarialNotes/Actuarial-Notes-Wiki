@@ -10,7 +10,6 @@
 // (`user_metadata.exam_credits`, `hooks/useExamCredits.ts`). Pure and tested.
 
 import { TRACKS } from '../data/tracks'
-import { wikiRoute } from './wikiRoutes'
 import { PATHWAY_RULES, VEE_ROUTES, type Designation } from '../data/examCredits'
 
 /** One requirement held by credit. */
@@ -23,12 +22,26 @@ export interface CreditClaim {
   at: string
 }
 
-export interface CreditRecord {
+/** The checker's answers, kept so it opens where the reader left it. */
+export interface CreditAnswers {
+  /** Without a designation: whose exams the reader is taking. */
+  candidateOf: 'SOA' | 'CAS' | null
+  /** Studies at, or graduated from, a CIA-accredited program. Null until asked. */
+  accredited: boolean | null
+  /** The accredited university, by its name in `data/ciaPrograms.json`. */
+  university: string | null
+  /** Its mandatory courses ticked done, by `courseKey`. */
+  courses: string[]
+}
+
+export interface CreditRecord extends CreditAnswers {
   credits: CreditClaim[]
   designations: Designation[]
 }
 
-export const EMPTY_RECORD: CreditRecord = { credits: [], designations: [] }
+export const EMPTY_RECORD: CreditRecord = {
+  credits: [], designations: [], candidateOf: null, accredited: null, university: null, courses: [],
+}
 
 /** The designations the checker offers, in the order it lists them. */
 export const DESIGNATIONS: readonly Designation[] = [
@@ -42,7 +55,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 /** A record read from storage or the account, field by field; anything unknown is dropped. */
 export function parseCreditRecord(raw: unknown): CreditRecord {
   if (!raw || typeof raw !== 'object') return EMPTY_RECORD
-  const value = raw as { credits?: unknown; designations?: unknown }
+  const value = raw as Record<string, unknown>
   const credits: CreditClaim[] = []
   const seen = new Set<string>()
   if (Array.isArray(value.credits)) {
@@ -59,11 +72,17 @@ export function parseCreditRecord(raw: unknown): CreditRecord {
   const designations = Array.isArray(value.designations)
     ? DESIGNATIONS.filter(d => (value.designations as unknown[]).includes(d))
     : []
-  return { credits, designations }
+  const candidateOf = value.candidateOf === 'SOA' || value.candidateOf === 'CAS' ? value.candidateOf : null
+  const accredited = typeof value.accredited === 'boolean' ? value.accredited : null
+  const university = typeof value.university === 'string' && value.university.length <= 200 ? value.university : null
+  const courses = Array.isArray(value.courses)
+    ? [...new Set(value.courses.filter((c): c is string => typeof c === 'string' && c.length <= 200))]
+    : []
+  return { credits, designations, candidateOf, accredited, university, courses }
 }
 
 export function isEmptyRecord(record: CreditRecord): boolean {
-  return record.credits.length === 0 && record.designations.length === 0
+  return sameRecord(record, EMPTY_RECORD)
 }
 
 /** Record credit for these requirements, by one rule. A requirement already claimed keeps its first record. */
@@ -93,7 +112,14 @@ export function withDesignation(record: CreditRecord, designation: Designation, 
  */
 export function mergeCreditRecords(account: CreditRecord, local: CreditRecord): CreditRecord {
   const ids = new Set(account.credits.map(c => c.id))
+  // The answers are the account's where it has given them.
+  const answers = account.accredited !== null || account.candidateOf !== null || account.university !== null
+    ? account : local
   return {
+    candidateOf: answers.candidateOf,
+    accredited: answers.accredited,
+    university: answers.university,
+    courses: answers.courses,
     credits: [...account.credits, ...local.credits.filter(c => !ids.has(c.id))],
     designations: DESIGNATIONS.filter(d => account.designations.includes(d) || local.designations.includes(d)),
   }
@@ -170,10 +196,25 @@ export const CHECKER_REQUIREMENTS: readonly string[] = (() => {
 })()
 
 /** What the reader holds, for `pathwayMatches`: every requirement completed or credited, and the designations ticked. */
-export function heldFrom(progress: Record<string, string | undefined>, record: CreditRecord): { credits: Set<string>; designations: Set<Designation> } {
+export function heldFrom(
+  progress: Record<string, string | undefined>,
+  record: Pick<CreditRecord, 'credits' | 'designations'> & { accredited?: boolean | null },
+): { credits: Set<string>; designations: Set<Designation>; accreditedProgram: boolean } {
   const credits = new Set<string>(record.credits.map(c => c.id))
   for (const [id, status] of Object.entries(progress)) if (status === 'completed') credits.add(id)
-  return { credits, designations: new Set(record.designations) }
+  return { credits, designations: withImplied(record.designations), accreditedProgram: record.accredited === true }
+}
+
+/** A fellow holds the associateship below it: an FCAS is an ACAS, an FSA an ASA. */
+const IMPLIES: Partial<Record<Designation, Designation>> = { FCAS: 'ACAS', FSA: 'ASA' }
+
+export function withImplied(designations: readonly Designation[]): Set<Designation> {
+  const out = new Set(designations)
+  for (const d of designations) {
+    const implied = IMPLIES[d]
+    if (implied) out.add(implied)
+  }
+  return out
 }
 
 /** The VEEs, as the tracks key them. */
@@ -183,9 +224,6 @@ export const VEE_IDS: readonly string[] = ['VEE-MS', 'VEE-ECON', 'VEE-AF']
 export function hasCreditWays(id: string): boolean {
   return VEE_IDS.includes(id) || ACIA_TRACKED.includes(id)
 }
-
-/** The credit checker, on the Credential Path page. */
-export const CHECKER_PATH = `${wikiRoute({ kind: 'concept', name: 'Credential Path' })}#credit-you-already-have`
 
 /** What the Settings row says: how many credits, or nothing. */
 export function creditsValue(count: number): string | null {

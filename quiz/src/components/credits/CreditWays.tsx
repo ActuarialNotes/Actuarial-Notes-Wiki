@@ -8,7 +8,8 @@ import { ChevronDown } from 'lucide-react'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { cn } from '@/lib/utils'
 import { PATHWAY_RULES, veeRoutes, type CreditRoute, type CreditSource, type VeeId } from '@/data/examCredits'
-import { ACIA_TRACKED, VEE_IDS, pathwaysFor, ruleLabel } from '@/lib/examCreditClaims'
+import { ACIA_TRACKED, VEE_IDS, pathwaysFor } from '@/lib/examCreditClaims'
+import { routeHeading } from '@/lib/creditGuide'
 
 
 const readOn = (iso: string) =>
@@ -29,28 +30,27 @@ function RouteCard({ route }: { route: CreditRoute }) {
   const [open, setOpen] = useState(false)
   const conditions = route.conditions ?? []
   return (
-    <li className={cn(OUTLINE_TILE, 'px-4 py-3')} data-testid="credit-route">
-      <p className="text-[15px] font-bold">{ruleLabel(route.id)}</p>
-      <p className="mt-1 text-[15px] leading-snug">{route.words}</p>
-      {conditions.length > 0 && (
-        <>
-          <button
-            type="button"
-            aria-expanded={open}
-            onClick={() => setOpen(o => !o)}
-            className="mt-2 inline-flex items-center gap-1 text-sm font-semibold"
-          >
-            Conditions ({conditions.length})
-            <ChevronDown className={cn('h-4 w-4 transition-transform', open && 'rotate-180')} aria-hidden="true" />
-          </button>
-          {open && (
-            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-snug">
+    <li className="border-t border-border first:border-t-0" data-testid="credit-route">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(o => !o)}
+        className="flex min-h-12 w-full items-center gap-2 py-2 text-left text-[15px] font-semibold"
+      >
+        <span className="flex-1">{routeHeading(route)}</span>
+        <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="pb-3">
+          <p className="text-[15px] leading-snug">{route.words}</p>
+          {conditions.length > 0 && (
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-snug">
               {conditions.map(c => <li key={c}>{c}</li>)}
             </ul>
           )}
-        </>
+          <SourceLine source={route.source} />
+        </div>
       )}
-      <SourceLine source={route.source} />
     </li>
   )
 }
@@ -59,7 +59,7 @@ function RouteCard({ route }: { route: CreditRoute }) {
 export function VeeRouteList({ requirement }: { requirement: VeeId }) {
   const routes = veeRoutes(requirement)
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul className={cn(OUTLINE_TILE, 'flex flex-col px-4')}>
       {routes.map(route => <RouteCard key={route.id} route={route} />)}
     </ul>
   )

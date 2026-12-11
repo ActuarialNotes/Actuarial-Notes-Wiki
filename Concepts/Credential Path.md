@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ac0c03e63e1d5b4f3640c12753fbfbd490e37885a0325cc459f118eba4427eb3
+  content_hash: sha256:1ab3c72c4c7ebadc42a21ea59c8430da66d9b80ccb3f2611b80f53598a2bbcc2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,7 +37,7 @@ The CIA's own path starts from a CIA-accredited degree. An associate-level crede
 
 ## Credit you already have
 
-Tick what you hold to see which of the CIA's pathways you are on and what each still asks for. The VEEs are credited for university courses and other approved study, and each society publishes which courses count.
+Answer a few questions to see which of the CIA's pathways you are on and what each still asks for. The VEEs are credited for university courses and other approved study, and each society publishes which courses count.
 
 %%credit-checker%%
 

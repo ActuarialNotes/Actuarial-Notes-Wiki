@@ -239,6 +239,8 @@ export interface PathwayRequirement {
 export interface Holds {
   allOf?: string[][]
   designationAnyOf?: Designation[]
+  /** The reader studies at, or graduated from, a CIA-accredited program (they say so; the app can't check it). */
+  accreditedProgram?: boolean
 }
 
 export interface PathwayRule {
@@ -254,6 +256,8 @@ export interface PathwayRule {
   source: CreditSource
   /** Where `holds` or an `id` is our reading of the page rather than its words. */
   reading?: string
+  /** A rule for a society's candidates, whose exams it lists: which society. */
+  candidateOf?: 'SOA' | 'CAS'
 }
 
 const WORKSHOP: PathwayRequirement = { name: 'CIA Professionalism Workshop' }
@@ -269,6 +273,7 @@ export const PATHWAY_RULES: PathwayRule[] = [
     pathway: '1',
     designation: 'ACIA',
     eligible: 'Pathway 1 is designed for students and graduates of CIA-accredited programs who want to achieve the ACIA and FCIA designations.',
+    holds: { accreditedProgram: true },
     requires: [
       { name: 'Enrol as a Student member of the CIA while in the first year of your actuarial science program and successfully complete the CIA orientation module.' },
       { name: 'ACIA Module 1', id: 'CIA-ACIA-M1' },
@@ -294,6 +299,7 @@ export const PATHWAY_RULES: PathwayRule[] = [
     pathway: '2',
     designation: 'ACIA',
     eligible: 'CAS candidates with credit for VEE AF, VEE E, exams 1, 2, M1, M2, DISCS RM, IA, DA',
+    candidateOf: 'CAS',
     holds: {
       allOf: [['VEE-AF'], ['VEE-ECON'], ['P'], ['FM'], ['MAS-I'], ['MAS-II'], ['CAS-RM'], ['CAS-IA'], ['CAS-DA']],
     },
@@ -306,6 +312,7 @@ export const PATHWAY_RULES: PathwayRule[] = [
     pathway: '2',
     designation: 'ACIA',
     eligible: 'SOA candidates with credit for VEE AF, VEE E, VEE MS, exams P, FM, FAM, ALTAM or ASTAM and SRM',
+    candidateOf: 'SOA',
     holds: {
       allOf: [['VEE-AF'], ['VEE-ECON'], ['VEE-MS'], ['P'], ['FM'], ['FAM'], ['ALTAM', 'ASTAM'], ['SRM']],
     },
@@ -403,11 +410,14 @@ export interface Held {
   /** Track ids the reader has passed or holds credit for. */
   credits: ReadonlySet<string>
   designations: ReadonlySet<Designation>
+  /** The reader says they study at, or graduated from, a CIA-accredited program. */
+  accreditedProgram?: boolean
 }
 
 /** Whether a rule's `holds` is met. A rule with none can't be tested, and never matches. */
 export function holdsMet(holds: Holds | undefined, held: Held): boolean {
   if (!holds) return false
+  if (holds.accreditedProgram && !held.accreditedProgram) return false
   const groups = holds.allOf ?? []
   const allOf = groups.every((group) => group.some((id) => held.credits.has(id)))
   const designation = holds.designationAnyOf

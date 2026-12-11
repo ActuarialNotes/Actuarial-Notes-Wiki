@@ -1,8 +1,8 @@
 ---
 verification:
-  status: stale
+  status: in_review
   confidence: null
-  last_checked: 2026-09-28
+  last_checked: 2026-12-11
   last_checked_by: agent:validate-v1
   content_hash: sha256:a8a5f42d228bfa8af909b80623ef974de7acc181679f1460ccfb4686872be42b
   sources:

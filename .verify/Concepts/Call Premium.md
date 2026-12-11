@@ -26,3 +26,12 @@ created: 2026-09-28
 - proposed_action: Find a syllabus-level text (Kellison, Broverman, Vaaler-Daniel) that defines call premium, cite it, or have the maintainer accept the glossary sources; until then the page stays in review.
 - applied: false
 - fingerprint: 0d0e30a5f78d
+
+## [C-002] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:20Z/d67b
+- date: 2026-12-11
+- status_set: in_review
+- checks_run: Searched SOA sample questions/solutions, notation sheet, Finan, FM syllabus, Investor.gov for a definition; recomputed examples.
+- note: Open major F-001: the definition (call price minus face value) and the falling call schedule are sourced only from web glossaries; no SOA document, Finan or the notation sheet defines call premium. Arithmetic of both examples recomputed and correct (30, 15; 192.545 + 937.438 = 1,129.98).

@@ -1,8 +1,8 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-29
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-11
   last_checked_by: agent:validate-v1
   content_hash: sha256:042e5856b20eb98dafa5be18e0222be7c0d86a03bd0f01be4625159d77337adc
   sources:
@@ -11,7 +11,10 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.50, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Exam FM Sample Questions (rev. Aug 2026), Q 410, questions PDF pp.173-174, sha256:d20b5cf2b78cb4cddb3dc556e0df62c40b7d510b7941b546809cc58c4b71a069 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 410, solutions PDF p.108, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
-  open_findings: 2
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.454, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
+    - "CIA, Education Syllabus – ACIA Capstone Exam and Modules (2026), A2.8 Determinants of interest rates, p.12, sha256:e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Interest Rate.md
 ---

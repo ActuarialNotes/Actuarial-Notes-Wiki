@@ -33,7 +33,16 @@ Solving for the forward rate, it is
 
 > [!example]- With spot rates $s_2 = 4\%$ and $s_4 = 6\%$, what is the 2-year forward rate deferred 2 years? {Example}
 > - The investment runs from time 2 to time 4, so $t = 2$ and $m = 2$.
-> - $(1 + f_{2,2})^2 = 1.06^4 / 1.04^2 = 1.262477 / 1.0816 = 1.167231$.
+> - The accumulation factor is
+>
+> > $$
+> > \begin{aligned}
+> > (1 + f_{2,2})^2 &= \frac{1.06^4}{1.04^2} \\
+> > &= \frac{1.262477}{1.0816} \\
+> > &= 1.167231
+> > \end{aligned}
+> > $$
+>
 > - $f_{2,2} = 1.167231^{1/2} - 1 = 8.04\%$.
 
 ## One-year forward rates
@@ -48,7 +57,16 @@ With $P(t)$ the price of a zero-coupon bond paying 1 at time $t$, this is $f_t =
 
 > [!example]- With spot rates $s_2 = 4\%$ and $s_3 = 5.5\%$, what is the one-year forward rate for the third year? {Example}
 > - The third year runs from time 2 to time 3, so the rate is $f_2$.
-> - $1 + f_2 = 1.055^3 / 1.04^2 = 1.174241 / 1.0816 = 1.085652$.
+> - The accumulation factor is
+>
+> > $$
+> > \begin{aligned}
+> > 1 + f_2 &= \frac{1.055^3}{1.04^2} \\
+> > &= \frac{1.174241}{1.0816} \\
+> > &= 1.085652
+> > \end{aligned}
+> > $$
+>
 > - $f_2 = 8.57\%$.
 
 > [!trap] The $n$th year starts at time $n - 1$

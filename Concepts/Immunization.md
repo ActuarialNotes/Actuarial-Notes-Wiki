@@ -34,7 +34,7 @@ There are three strategies, from the least to the most restrictive:
 | :--- | :--- | :--- |
 | [[Redington Immunization]] | equal present values, equal durations, asset convexity greater than liability convexity | small changes in the rate |
 | [[Full Immunization]] | equal present values, equal durations, asset cash flows before and after each liability | any immediate change in the rate |
-| [[Cash Flow Matching]] | asset cash flows equal to the liability cash flows at every date | any change in the rate, with no rebalancing |
+| [[Cash Flow Matching]] | asset cash flows equal to the liability cash flows at every date | any movement in interest rates, with less rebalancing |
 
 The first two conditions of Redington and full immunization are [[Duration Matching|duration matching]]. Together they make the surplus and its derivative with respect to the rate both zero. Either [[Macaulay Duration|Macaulay]] or [[Modified Duration|modified duration]] may be matched, since both are measured at the same rate. When an asset amount is unknown, the condition that the present values are equal is used to find it.
 
@@ -49,7 +49,7 @@ The first two conditions of Redington and full immunization are [[Duration Match
 
 ## Assumptions and limits
 
-Redington and full immunization are developed under a flat [[Yield Curve|yield curve]], in which one rate discounts every cash flow. A change in interest rates moves that one rate, which is a parallel shift of the curve. Neither gives any guarantee when the yield curve shifts in a non-parallel way. In practice the strategies also face these difficulties:
+Redington and full immunization are developed under a flat [[Yield Curve|yield curve]], in which one rate discounts every cash flow. A change in interest rates moves that one rate, which is a parallel shift of the curve. Neither gives any guarantee when the yield curve shifts in a non-parallel way. The need for immunization does not depend on the shape of the curve: long-term rates below short-term rates do not reduce it. In practice the strategies also face these difficulties:
 
 - The rate $i$ at which to match is not always clear.
 - Redington immunization does not work well for large changes in $i$.

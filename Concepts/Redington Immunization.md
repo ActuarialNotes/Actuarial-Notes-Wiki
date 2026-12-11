@@ -42,7 +42,7 @@ A position that fails any one of the three is not Redington immunized.
 
 ## Finding the asset amounts
 
-With two assets, conditions 1 and 2 are two equations in the amounts invested, solved together. Condition 3 is then checked. When the present values and durations are equal, comparing the modified convexities is the same as comparing the Macaulay convexities, the present-value-weighted averages of the squared times. A single liability's Macaulay convexity is its time squared.
+With two assets, conditions 1 and 2 are two equations in the amounts invested, solved together. Condition 3 is then checked. The duration and convexity of the assets are the [[Portfolio#Duration of a portfolio|averages of each asset's]], weighted by the amount invested in it. When the present values and durations are equal, comparing the modified convexities is the same as comparing the Macaulay convexities, the present-value-weighted averages of the squared times. A single liability's Macaulay convexity is its time squared.
 
 > [!example]- What face amounts of the two bonds immunize the liability, and is the convexity condition met? {Example}
 > A liability of $\$10{,}000$ is due in 4 years. The rate is 5%, and zero-coupon bonds maturing in 2 years and in 6 years are available.
@@ -64,4 +64,4 @@ When one liability is funded by assets paying both before and after its date, th
 
 Redington immunization protects the surplus only against small changes in the rate. It assumes a flat [[Yield Curve|yield curve]] that shifts in parallel, by the same amount at every term. It gives no guarantee for a large change or a non-parallel shift.
 
-The durations of the assets and liabilities change at different rates as time passes and rates move, so the match holds only at the moment it is set. The portfolio must be rebalanced periodically, more often than a [[Cash Flow Matching|cash-flow-matched]] portfolio, which needs no rebalancing. [[Full Immunization]] extends the protection to any immediate change in the rate.
+The durations of the assets and liabilities change at different rates as time passes and rates move, so the match holds only at the moment it is set. Frequent rebalancing is needed to keep the durations equal, more than for a [[Cash Flow Matching|cash-flow-matched]] portfolio. [[Full Immunization]] extends the protection to any immediate change in the rate.

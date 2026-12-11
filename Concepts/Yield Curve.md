@@ -31,7 +31,7 @@ With a yield curve, each cash flow is discounted at the spot rate for its own ti
 >
 > > [!answer]-
 > > - Each payment is discounted at its own spot rate: $1{,}000 / 1.03 = 970.87$, $1{,}000 / 1.04^2 = 924.56$ and $1{,}000 / 1.045^3 = 876.30$.
-> > - The present value is $970.87 + 924.56 + 876.30 = 2{,}771.73$.
+> > - The present value is $970.87 + 924.56 + 876.30$, which is $2{,}771.73$.
 > > - The level yield rate $i$ solves $1{,}000\,a_{\overline{3}\vert i} = 2{,}771.73$.
 > > - Solved numerically, $i = 4.064\%$.
 

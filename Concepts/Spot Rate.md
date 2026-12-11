@@ -70,5 +70,13 @@ Investing for $n$ years at the $n$-year spot rate accumulates to the same amount
 So $1 + s_n$ is the geometric mean of $1 + f_0, \ldots, 1 + f_{n-1}$.
 
 > [!example]- The one-year forward rates are $f_0 = 4\%$, $f_1 = 5\%$ and $f_2 = 6\%$. What is the 3-year spot rate? {Example}
-> - $(1+s_3)^3 = 1.04 \times 1.05 \times 1.06 = 1.15752$.
+> - The accumulation factor is
+>
+> > $$
+> > \begin{aligned}
+> > (1+s_3)^3 &= 1.04 \times 1.05 \times 1.06 \\
+> > &= 1.15752
+> > \end{aligned}
+> > $$
+>
 > - $s_3 = 1.15752^{1/3} - 1 = 4.997\%$.

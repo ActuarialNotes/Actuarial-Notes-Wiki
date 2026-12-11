@@ -23,7 +23,7 @@ For asset cash flows $A_t$ and liability cash flows $L_t$, the condition is
 
 > $$A_t = L_t \quad \text{for every } t$$
 
-Each liability is paid by the asset cash flow due on the same date, so the match holds whatever happens to interest rates, and the portfolio needs no rebalancing. Prices and yield rates are not needed to find how much of each asset to buy. They are needed only for the cost, which is the sum of the prices paid for the assets.
+Each liability is paid by the asset cash flow due on the same date, so the portfolio is fully protected against any movement in interest rates. The assets must pay exactly the liability on every date, no more and no less, so an asset that pays on a date when the liabilities are already met cannot be part of the match. Prices and yield rates are not needed to find how much of each asset to buy. They are needed only for the cost, which is the sum of the prices paid for the assets.
 
 The simplest match is a zero-coupon bond for each liability, maturing on the liability's date with a face amount equal to the liability. Its price is the face amount discounted at that bond's own yield rate.
 
@@ -57,7 +57,9 @@ A [[Bonds|bond]] with face amount $F$ and coupon rate $r$ redeemed at par pays $
 
 ## Cash flow matching and immunization
 
-The assets of a cash-flow-matched portfolio have the same present value as the liabilities at every rate, so the surplus is zero whatever the rate. Many portfolios meet the conditions of [[Redington Immunization|Redington immunization]], and cash flow matching restricts the choice to far fewer. A Redington-immunized portfolio must be rebalanced as time passes and rates move, and a matched one does not need to be. An asset whose present value merely equals the liabilities' present value is not a match, since a change in rates can leave it short when a later liability is due.
+The assets of a cash-flow-matched portfolio have the same present value as the liabilities at every rate, so the surplus is zero whatever the rate. Many portfolios meet the conditions of [[Redington Immunization|Redington immunization]], and cash flow matching limits the investment choices to a subset of them. A Redington-immunized portfolio requires more rebalancing than a cash-flow-matched one. An asset whose present value merely equals the liabilities' present value is not a match, since a change in rates can leave it short when a later liability is due.
+
+When an asset pays on the date a liability is due, its payment can be subtracted from that liability, and only the rest immunized with the other assets.
 
 Cash flow matching has its own problems:
 

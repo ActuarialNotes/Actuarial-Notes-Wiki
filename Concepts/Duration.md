@@ -31,7 +31,7 @@ Macaulay duration is the average time of the cash flows, each weighted by its pr
 
 > $$D_{\text{mod}} = \frac{D_{\text{mac}}}{1+i}$$
 
-A longer duration means a larger change in present value for the same change in $i$.
+A longer duration means a larger change in present value, as a fraction of the present value, for the same change in $i$.
 
 > [!example]- A bond has a Macaulay duration of 8.4 years at an effective annual yield of 5%. What is its modified duration? {Example}
 > - The modified duration is the Macaulay duration divided by $1 + i$.

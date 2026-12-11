@@ -43,7 +43,15 @@ The amount invested in each asset is its present value, so it is the asset's wei
 >
 > > [!answer]-
 > > - The portfolio is worth $2{,}000 + 3{,}000 + 5{,}000 = 10{,}000$.
-> > - The weighted sum of durations is $2{,}000 \times 4 + 3{,}000 \times 9 + 5{,}000 \times 12 = 95{,}000$.
+> > - The weighted sum of durations is
+> >
+> > > $$
+> > > \begin{aligned}
+> > > &2{,}000 \times 4 + 3{,}000 \times 9 + 5{,}000 \times 12 \\
+> > > &= 95{,}000
+> > > \end{aligned}
+> > > $$
+> >
 > > - The duration is $95{,}000 / 10{,}000 = 9.5$.
 
 With no asset sold short, the weights lie between 0 and 1, so the portfolio's duration lies between the shortest and the longest of the assets' durations. A target duration needs at least one asset with a longer duration and one with a shorter one.
@@ -57,5 +65,13 @@ In the same way, the [[Convexity|convexity]] of a portfolio is the average of th
 - $\text{Conv}_k$ is the convexity of asset $k$, modified or Macaulay.
 
 > [!example]- If the three bonds above have convexities 20, 90 and 160, what is the convexity of the portfolio? {Example}
-> - The weighted sum is $2{,}000 \times 20 + 3{,}000 \times 90 + 5{,}000 \times 160 = 1{,}110{,}000$.
+> - The weighted sum is
+>
+> > $$
+> > \begin{aligned}
+> > &2{,}000 \times 20 + 3{,}000 \times 90 + 5{,}000 \times 160 \\
+> > &= 1{,}110{,}000
+> > \end{aligned}
+> > $$
+>
 > - The convexity is $1{,}110{,}000 / 10{,}000 = 111$.

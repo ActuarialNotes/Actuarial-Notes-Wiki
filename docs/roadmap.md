@@ -457,7 +457,20 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   SOA (customerservice@soa.org, vee@soa.org) for the data or permission; until then a course
   links out to the directory. The CIA's side is built: `scripts/cia_programs.py` reads its accredited programs'
   mandatory courses into `data/ciaPrograms.json` (hashed, dated, `--check` for a stale copy), and
-  `lib/ciaCourses.ts` searches them by code, title or university.
+  `lib/ciaCourses.ts` searches them by code, title or university. **The screens are built**
+  (2026-12-11), reworked the same day after a UX review: the credit checker is a popup
+  (`components/credits/CreditChecker.tsx`, `stores/creditChecker.ts`) opened from the Credential
+  Path page (`%%credit-checker%%` draws its row), a requirement's page, Your credits in Settings and
+  Add an exam. It asks only what the answers so far make matter (designations; without one, whose
+  exams and which of the CIA's listed ones are passed; a CIA-accredited university, then its
+  mandatory courses as a checklist), keeps the answer pinned at the top ("Pathway 2: 2 steps left
+  to the ACIA"), leads each pathway with what it skips, draws two pathways that both fit side by
+  side, and saves everything with one *Save to my route* (`lib/creditGuide.ts`). *Ways to get
+  credit* at the foot of a VEE's or an ACIA requirement's page folds each route under a plain
+  heading; *By credit* on the route says, when tapped, which rule gave it. A credit is saved as
+  `completed` in `exam_progress` and recorded, with its rule and the checker's answers, in
+  `user_metadata.exam_credits` (`lib/examCreditClaims.ts`, `hooks/useExamCredits.ts`), so no
+  migration. Still open: cross-body exam credit and transition rules.
 
 - **L35: quiz history (asked for and built 2026-12-09, Pro).** Every quiz the reader finishes, in a
   table on a wide screen and by day on a phone: kind (Today's session, Quiz, Practice Exam), exam,

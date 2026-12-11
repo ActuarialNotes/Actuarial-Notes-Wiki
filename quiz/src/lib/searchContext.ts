@@ -212,6 +212,17 @@ export function searchOverState(location: UnderLocation): Record<string, unknown
 }
 
 /**
+ * Marks a search opened by a tap on the phone's magnifier: the field is not
+ * focused on arrival, so the keyboard stays down until the field is tapped.
+ */
+export const SEARCH_NO_FOCUS = 'searchNoFocus'
+
+/** Whether the search was opened asking that its field not be focused. */
+export function opensWithoutFocus(state: unknown): boolean {
+  return !!state && typeof state === 'object' && (state as Record<string, unknown>)[SEARCH_NO_FOCUS] === true
+}
+
+/**
  * Whether a move only lays the search over a page or lifts it off again: the
  * page under it never moved, so nothing slides and the window keeps its place.
  */

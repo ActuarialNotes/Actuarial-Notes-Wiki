@@ -43,7 +43,7 @@ import { SEARCH_FIELD_ID } from '@/components/nav/HeaderSearch'
 import type { AppPage } from '@/lib/appPages'
 import { TOOLS_ENABLED } from '@/lib/featureFlags'
 import { PLACES } from '@/lib/places'
-import { kindOrder, searchContextOf, type SearchContext, type SearchKind } from '@/lib/searchContext'
+import { kindOrder, opensWithoutFocus, searchContextOf, type SearchContext, type SearchKind } from '@/lib/searchContext'
 import { AREAS, TOOLS, toolPath, toolSearchText } from '@/lib/tools'
 import { toolsForExam } from '@/lib/toolExam'
 import { placeLabel } from '@/lib/navTrail'
@@ -246,7 +246,8 @@ export default function Search() {
 
   const inputRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
-    if (!hasQuery) inputRef.current?.focus()
+    // Not when the phone's magnifier opened it: the keyboard waits for a tap on the field.
+    if (!hasQuery && !opensWithoutFocus(entryState)) inputRef.current?.focus()
     // Only on arrival: the field is not taken back while the reader works the tabs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

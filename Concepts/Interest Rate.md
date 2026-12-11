@@ -24,7 +24,7 @@ An **Interest Rate** is [[Interest|interest]] expressed as a share of the [[Prin
 
 - $A(t)$ is the amount at time $t$.
 
-On the exam a rate is annual unless the question says otherwise. The annual [[Effective Rate|effective rate]] is the percentage by which a balance grows over a full year, however often interest is credited within the year. Interest paid on a principal $P$ at the end of each year at effective rate $i$ is $Pi$ a year.
+On the exam a rate is annual unless the question says otherwise. The annual [[Effective Rate|effective rate]] is the percentage by which a balance grows over a full year, however often interest is credited within the year. Interest paid on a principal $P$ at the end of each year at effective rate $i$ is $Pi$ a year. When interest is credited $m$ times a year at an effective rate $j$ for each $\frac{1}{m}$ of a year, the interest earned in a year is the balance at the start of the year times $(1+j)^m - 1$.
 
 > [!example]- An account credits interest quarterly, and a balance of $\$2{,}000$ grows to $\$2{,}090$ in a year. What is the annual effective rate? {Example}
 > - The interest earned in the year is $2{,}090 - 2{,}000 = 90$.

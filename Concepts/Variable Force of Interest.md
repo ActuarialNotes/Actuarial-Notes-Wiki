@@ -25,7 +25,7 @@ A **Variable Force of Interest** is a [[Force of Interest|force of interest]] $\
 
 - $a(t)$ is the [[Accumulation Function|accumulation function]].
 
-From time 0 the accumulation function is $a(t) = \exp\left(\int_0^t \delta_r\,dr\right)$. The present value at time $t_1$ of 1 due at time $t_2$ is the reciprocal, $\exp\left(-\int_{t_1}^{t_2} \delta_r\,dr\right)$.
+From time 0 the accumulation function is $a(t) = \exp\left(\int_0^t \delta_r\,dr\right)$. The present value at time $t_1$ of 1 due at time $t_2$ is the reciprocal, $\exp\left(-\int_{t_1}^{t_2} \delta_r\,dr\right)$. A nominal or effective rate equivalent to the force of interest over an interval is found by setting its accumulation factor over the interval equal to this one and solving for the rate.
 
 > [!example]- The force of interest is $\delta_t = 0.04 + 0.002t$. What does 1 invested at time 0 accumulate to by time 3? {Example}
 > - $\int_0^3 (0.04 + 0.002r)\,dr = 0.04 \times 3 + 0.001 \times 9 = 0.129$.

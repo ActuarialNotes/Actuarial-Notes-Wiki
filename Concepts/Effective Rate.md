@@ -36,7 +36,7 @@ Two rates are equivalent when they give the same accumulated value over the same
 
 - $m$ is the number of periods in a year.
 
-So $i = (1+j)^m - 1$, and $j = (1+i)^{1/m} - 1$. An effective rate for a longer period is found by compounding: a monthly rate $j$ gives a quarterly rate of $(1+j)^3 - 1$. When payments are made more often than interest is quoted, or a bond's coupons are paid more often than its yield is converted, the rate is converted this way to the period of the payments.
+Rates that give the same accumulated value over one year give the same accumulated value over any length of time. So $i = (1+j)^m - 1$, and $j = (1+i)^{1/m} - 1$. An effective rate for a longer period is found by compounding: a monthly rate $j$ gives a quarterly rate of $(1+j)^3 - 1$. When payments are made more often than interest is quoted, or a bond's coupons are paid more often than its yield is converted, the rate is converted this way to the period of the payments.
 
 > [!example]- The annual effective rate is 8%. What is the equivalent effective rate per month? {Example}
 > - The monthly rate $j$ satisfies $(1+j)^{12} = 1.08$.

@@ -26,7 +26,7 @@ The **Accumulated Value** of a payment at a later date is the amount the payment
 
 - $n - t$ is the number of periods from the payment to the valuation date, and it may be fractional.
 
-A single amount $P$ invested at time 0 accumulates to $P(1+i)^n$ after $n$ periods. Under any [[Accumulation Function|accumulation function]] $a(t)$, the payment is multiplied by the [[Accumulation Function#Accumulation factor|accumulation factor]] $a(n)/a(t)$ in place of $(1+i)^{n-t}$. Under a [[Variable Force of Interest|force of interest]] $\delta_r$ that factor is $\exp\left(\int_t^n \delta_r\,dr\right)$, and under a constant force $\delta$ it is $e^{\delta(n-t)}$.
+A single amount $P$ invested at time 0 accumulates to $P(1+i)^n$ after $n$ periods. Under any [[Accumulation Function|accumulation function]] $a(t)$, the payment is multiplied by the [[Accumulation Function#Accumulation factor|accumulation factor]] $a(n)/a(t)$ in place of $(1+i)^{n-t}$. Under a [[Variable Force of Interest|force of interest]] $\delta_r$ that factor is $\exp\left(\int_t^n \delta_r\,dr\right)$, and under a constant force $\delta$ it is $e^{\delta(n-t)}$. When the rate changes from one period to the next, the factor is the [[Accumulation Function#Accumulation when the rate changes|product of the accumulation factors]] for each period.
 
 > [!example]- At 5% a year, what is the accumulated value at time 4 of $\$800$ paid at time 2? {Example}
 > - The payment earns interest for $4 - 2 = 2$ years.

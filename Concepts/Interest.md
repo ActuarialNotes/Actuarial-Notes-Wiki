@@ -33,7 +33,7 @@ The $n$th period runs from time $n-1$ to time $n$. With amount function $A(t)$, 
 
 > $$I_n = A(n) - A(n-1)$$
 
-The interest earned between times $s$ and $t$ on an investment of $k$ is $A(t) - A(s) = k\left[a(t) - a(s)\right]$, where $a(t)$ is the [[Accumulation Function|accumulation function]]. The interest earned in period $n$ divided by the amount at its start is the [[Effective Rate|effective rate of interest]] for the period.
+The interest earned between times $s$ and $t$ on an investment of $k$ is $A(t) - A(s) = k\left[a(t) - a(s)\right]$, where $a(t)$ is the [[Accumulation Function|accumulation function]]. The interest earned in period $n$ divided by the amount at its start is the [[Effective Rate|effective rate of interest]] for the period. Under [[Compound Interest#Interest earned under compound interest|compound interest]] at rate $i$, the interest earned in year $n$ on a deposit $P$ made at time 0 is $P\,i\,(1+i)^{n-1}$.
 
 > [!example]- A fund's amount function is $A(t) = 100 + 5t$. How much interest is earned in year 5? {Example}
 > - $A(5) = 125$ and $A(4) = 120$.
@@ -66,7 +66,7 @@ In a level-payment loan the interest portion falls and the principal portion ris
 
 On a loan where only interest is paid each period and the principal is repaid at the end, the interest each period is the principal times the effective rate per period. The total interest is that amount times the number of periods. For a nominal annual rate [[Convertible m-thly|convertible $m$-thly]], the rate per period is the nominal rate divided by $m$.
 
-On a loan that repays a fixed amount of principal $R$ each period plus interest on the unpaid balance, the balance at the start of period $k$ is $L - (k-1)R$. The interest in period $k$ is $i\left[L - (k-1)R\right]$.
+On a loan that repays a fixed amount of principal $R$ each period plus interest on the unpaid balance, the balance at the start of period $k$ is $L - (k-1)R$. The interest in period $k$ is $i\left[L - (k-1)R\right]$. So the interest falls by $iR$ from each period to the next.
 
 > [!example]- A $\$20{,}000$ loan charges 6% convertible monthly, and only interest is paid each month. What is each monthly payment? {Example}
 > - The rate per month is $0.06/12 = 0.005$.

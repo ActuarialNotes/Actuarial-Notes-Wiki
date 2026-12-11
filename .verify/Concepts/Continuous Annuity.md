@@ -81,3 +81,31 @@ created: 2026-09-28
 - checks_run: Diff vs HEAD additions only (section "Payments growing continuously"); prior bytes unchanged. PV=∫f(t)e^{-δt}dt vs Finan eq 29.1 p.268 (constant force); (1+g)^t e^{-δt}=e^{-(δ-ln(1+g))t} and closed form (1-e^{-(δ-ln(1+g))n})/(δ-ln(1+g)), perpetuity 1/(δ-ln(1+g)) finite iff δ>ln(1+g): integrated by hand. No question numbers; LaTeX well-formed.
 - sources_checked: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.228-230, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 115, solutions PDF p.33, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §29 continuous varying annuities eq. 29.1, PDF p.268, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
 - note: G8 re-check after writer addition: Continuous Annuity (Exam FM answerability gaps)
+
+## [F-003] Geometric continuous perpetuity not taught
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: major
+- status: open
+- locus: Continuous perpetuity
+- claim: fm-085:r5 is resolved to this page: PV of a continuous perpetuity with rate (1+g)^t is 1/(delta - ln(1+g)); the page did not state it
+- evidence: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.268 (29.1) and p.230
+- proposed_action: Add the formula with its condition
+- applied: true
+- fingerprint: ed7f9b01e49e
+
+## [F-004] Continuous increasing life annuity not taught here
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Life annuities
+- claim: faml-5-03:r1 ((Ibar abar)_{x:t} integral with survival) is placed here; the page teaches the varying-rate integral but not survival weights
+- evidence: page text
+- proposed_action: Re-home faml-5-03:r1 to a FAM life-annuity page
+- applied: false
+- fingerprint: 1fbc36ad9885

@@ -19,11 +19,11 @@ verification:
 
 ![[Media/Figures/Call_Premium.svg|340]]
 
-The **Call Premium** of a [[Callable Bond|callable bond]] is the amount by which its [[Call Price|call price]] exceeds its [[Face Value|face value]] $F$. On a call date where the call price is $C_m$, the call premium is
+A **Call Premium** is an amount above the [[Face Value|face value]] $F$ that the issuer of a [[Callable Bond|callable bond]] sometimes pays when it calls the bond before maturity. When a call on date $m$ pays $C_m$, the call premium is
 
 > $$C_m - F$$
 
-It is paid to the bondholder as part of the call price when the bond is called. A call schedule often starts with a high call premium that falls on later call dates, down to none at maturity.
+- $C_m$ is the amount paid on the call, besides the coupon due. On Exam FM it is given as the [[Call Price|call price]], premium included.
 
 > [!example]- A $\$1{,}000$ bond is callable at $1{,}030$ after 2 years and at $1{,}015$ after 4 years. What is the call premium on each date? {Example}
 > - After 2 years the call premium is $1{,}030 - 1{,}000 = 30$.
@@ -31,7 +31,7 @@ It is paid to the bondholder as part of the call price when the bond is called. 
 
 ## Call price quoted with a call premium
 
-A call price is often stated as the face value plus a call premium, or as a percentage of the face value. A bond callable at $102$ per $100$ of face value has a call premium of 2% of face, and a bond callable "at $100$ over par" has a call premium of $100$. The call price, premium included, is the redemption value used to price the bond to that call date.
+A call price can be stated as the face value plus a call premium. A bond that "can be called at 100 over the par value of 1100" pays $1{,}200$ on a call, a call premium of $100$. That amount is the redemption value used to price the bond to that call date.
 
 > [!example]- What does an early call of this bond pay, and what is its price to the earliest call? {Example}
 > A 10-year bond with face value $\$1{,}100$ pays coupons semiannually at an annual coupon rate of 4%. It can be called at $100$ over par on any coupon date from the end of year 5. The yield is 5% convertible semiannually.

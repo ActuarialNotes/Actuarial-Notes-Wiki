@@ -4,12 +4,12 @@ verification:
   confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b2542eccfaf427db9fd38135d80b9f747dd0f46c02f71933710358510f1b7758
+  content_hash: sha256:43b7b93121b8ce78f4487c2c1cb95c1e3705784c3d96b16855621eb73360e685
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §25 Continuous Annuities, PDF p.228-230, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 115, solutions PDF p.33, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, Topic 2 Annuities/cash flows with non-contingent payments (20-30%), learning outcomes a)-b), PDF p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Payable Continuously.md
 ---
@@ -53,4 +53,4 @@ In order of value,
 
 ## Life annuities payable continuously
 
-On Exam FAM a [[Life Annuity|life annuity]] can be payable continuously too. It pays at its rate until $(x)$ dies, and its actuarial present value is written $\bar{a}_x$.
+On Exam FAM a [[Life Annuity|life annuity]] can be payable continuously too. It pays at its rate until $(x)$ dies, at time $T_x$. Its present value is $\bar{a}_{\overline{T_x}|} = \frac{1 - v^{T_x}}{\delta}$, a linear function of $v^{T_x}$, the present value of a [[Whole Life Insurance|whole life insurance]] of 1 paid at the moment of death. Its actuarial present value is written $\bar{a}_x$.

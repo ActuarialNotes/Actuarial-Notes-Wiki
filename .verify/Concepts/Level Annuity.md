@@ -46,3 +46,17 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Re-checked on the new bytes: level annuity = level payment annuity and 'Level annuity, finite term' vs syllabus p.3; level payments at equal intervals vs Finan p.143; immediate (end) / due (beginning) vs notation note p.1; a_n = (1-v^n)/i vs Finan p.144; ä_n = (1-v^n)/d vs Finan p.158; ä_n = (1+i)a_n vs Finan p.160. Example recomputed in python: a_4@5% = 3.545951, 3,545.95; ä_4 = 3.723248, 3,723.25. 6 math nodes typeset in KaTeX; links and figure resolve.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.143-144, 158-160, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf
+
+## [F-002] Unsupported claim that no formula gives i for n > 2
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Finding the interest rate
+- claim: Page said no formula gives i when n > 2; a polynomial of degree 3 or 4 has algebraic roots, and Finan says algebraic solution is practical for small n
+- evidence: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.192
+- proposed_action: Reword: polynomial in v of degree n, algebraic for small n, else numerical
+- applied: true
+- fingerprint: 9f995a9cc178

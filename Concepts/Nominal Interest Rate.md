@@ -25,7 +25,7 @@ A **Nominal Interest Rate** is an annual rate quoted for interest paid more than
 
 - $j$ is the [[Effective Rate|effective rate]] per $\frac{1}{m}$ of a year.
 
-So the nominal rate is $i^{(m)} = m\,j$. A nominal rate of 12% convertible monthly is 1% effective per month. A question works in periods of $\frac{1}{m}$ of a year at the rate $i^{(m)}/m$, and a term of $n$ years is $mn$ periods.
+So the nominal rate is $i^{(m)} = m\,j$. A nominal rate of 12% convertible monthly is 1% effective per month. A question works in periods of $\frac{1}{m}$ of a year at the rate $i^{(m)}/m$, and a term of $n$ years is $mn$ periods. On a loan where only interest is paid each period, the interest each period is the principal times $i^{(m)}/m$.
 
 > [!example]- What is $\$1{,}000$ worth after 3 years at 24% convertible monthly? {Example}
 > - The rate per month is $0.24/12 = 2\%$, and 3 years is 36 months.
@@ -44,7 +44,7 @@ When a question gives the effective rate per period and asks for the nominal rat
 
 ## Nominal rate and effective rate
 
-Compounding the rate per period over a year gives the annual effective rate, $(1 + i^{(m)}/m)^m - 1$. For the same effective rate, a nominal rate convertible more than once a year is lower than the effective rate, because interest credited within the year earns interest before the year ends. Solving for the nominal rate gives the [[Nominal Interest Rate Convertible m-thly|nominal rate convertible $m$-thly]] equivalent to an effective rate $i$, $i^{(m)} = m\left[(1+i)^{1/m} - 1\right]$.
+Compounding the rate per period over a year gives the annual effective rate, $(1 + i^{(m)}/m)^m - 1$. For the same effective rate, a nominal rate convertible more than once a year is lower than the effective rate, because interest credited within the year earns interest before the year ends. Solving for the nominal rate gives the [[Nominal Interest Rate Convertible m-thly|nominal rate convertible $m$-thly]] equivalent to an effective rate $i$, $i^{(m)} = m\left[(1+i)^{1/m} - 1\right]$. The effective rate per $\frac{1}{m}$ of a year equivalent to an annual effective rate $i$ is $(1+i)^{1/m} - 1$, not $i/m$.
 
 > [!example]- What annual effective rate is equivalent to 6% convertible monthly? {Example}
 > - The rate per month is $0.5\%$.

@@ -40,6 +40,8 @@ The **Accumulation Function** is the function $a(t)$ that gives the [[Accumulate
 
 Time $t$ is measured in years unless a question says otherwise, and it may be fractional. When interest is credited only at the end of each period, $a(t)$ stays level between credit dates and jumps on each one.
 
+The interest earned in year $n$ on an investment of $P$ is $P\left[a(n) - a(n-1)\right] = A(n) - A(n-1)$, and the [[Effective Rate|effective rate of interest]] in year $n$ is $a(n)/a(n-1) - 1$. When principal is deposited or withdrawn during a period, the interest earned is the balance at the end less the balance at the start less the net deposits made during the period.
+
 > [!example]- An account's accumulation function is $a(t) = 1 + 0.01t^2$. What is $A(5)$ for an investment of $\$100$ at time 0? {Example}
 > - $a(5) = 1 + 0.01 \times 25 = 1.25$.
 > - $A(5) = 100 \times 1.25 = 125$.
@@ -92,6 +94,8 @@ An investment $P$ at time 0 accumulates to $P \exp\left(\int_0^n \delta_t\,dt\ri
 Accumulation factors over successive intervals multiply, each interval at the rate in force over it. With [[Effective Rate|effective rate of interest]] $i_k$ in year $k$, the accumulation function at time $n$ is
 
 > $$a(n) = (1+i_1)(1+i_2)\cdots(1+i_n)$$
+
+The [[Present Value|present value]] of 1 due at time $n$ is the reciprocal, $(1+i_1)^{-1}(1+i_2)^{-1}\cdots(1+i_n)^{-1}$. A stretch at a nominal rate or a force of interest enters the product through its own accumulation factor. A payment is discounted over each stretch between it and the valuation date at the rate in force over that stretch. So a stream of payments is split at the change: the later payments are valued at the change date at the later rate, and that value is discounted to time 0 at the earlier rate.
 
 > [!example]- $\$1{,}000$ earns 4% a year for 2 years and then 5% a year for 3 years. What is it worth at time 5? {Example}
 > - The accumulation factor for the first 2 years is $1.04^2 = 1.0816$.

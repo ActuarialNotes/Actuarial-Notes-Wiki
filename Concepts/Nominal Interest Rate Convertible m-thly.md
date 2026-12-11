@@ -26,7 +26,7 @@ Solving for $i^{(m)}$ gives
 
 > $$i^{(m)} = m\left[(1+i)^{1/m} - 1\right]$$
 
-Over $t$ years the accumulation factor is $\left(1 + i^{(m)}/m\right)^{mt} = (1+i)^t$, so a deposit $P$ accumulates to $P\left(1 + i^{(m)}/m\right)^{mn}$ after $n$ years.
+Over $t$ years the accumulation factor is $\left(1 + i^{(m)}/m\right)^{mt} = (1+i)^t$, so a deposit $P$ accumulates to $P\left(1 + i^{(m)}/m\right)^{mn}$ after $n$ years. The discount factor over $t$ years is the reciprocal, $\left(1 + i^{(m)}/m\right)^{-mt}$.
 
 > [!example]- The annual effective rate is 8%. What is the nominal rate convertible quarterly? {Example}
 > - $i^{(4)} = 4\left(1.08^{1/4} - 1\right) = 4 \times 0.019427 = 7.771\%$.
@@ -52,7 +52,7 @@ Two nominal rates with different frequencies are equivalent when they give the s
 
 For a fixed effective rate $i > 0$, $i^{(m)}$ falls as $m$ rises, and it tends to the [[Force of Interest|force of interest]] $\delta = \ln(1+i)$ as $m$ grows without bound. At $i = 6\%$:
 
-| $m$ | 1 | 2 | 4 | 12 | 365 | no limit |
+| $m$ | 1 | 2 | 4 | 12 | 365 | $m \to \infty$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | $i^{(m)}$ | 6.000% | 5.913% | 5.870% | 5.841% | 5.827% | $\delta = 5.827\%$ |
 

@@ -32,7 +32,7 @@ A rate of interest divides the same amount of interest by the amount at the star
 
 ## From a discount factor to a rate
 
-The [[Discount Factor|discount factor]] $v = 1/(1+i)$ is 1 less the effective discount rate, $v = 1 - d$. A discount factor for one month is raised to the 12th power to give the annual discount factor, and then $i = 1/v - 1$ and $d = 1 - v$.
+The [[Discount Factor|discount factor]] $v = 1/(1+i)$ is 1 less the effective discount rate, $v = 1 - d$, and $v^n = (1+i)^{-n}$ discounts over $n$ years. A discount factor for one month is raised to the 12th power to give the annual discount factor, and then $i = 1/v - 1$ and $d = 1 - v$.
 
 > $$v_{\text{annual}} = v_{\text{month}}^{12}$$
 
@@ -43,4 +43,4 @@ The [[Discount Factor|discount factor]] $v = 1/(1+i)$ is 1 less the effective di
 
 ## Discount rate in valuation
 
-In valuing insurance and pension liabilities, "discount rate" also means the interest rate used to find the [[Present Value|present value]] of future cash flows. A future payment $C$ due in $t$ years at a discount rate $i$ in this sense has present value $C(1+i)^{-t}$, and a higher discount rate gives a lower present value.
+In measuring pension obligations, "discount rate" also means the rate used to convert future expected payments into [[Present Value|present values]]. A future payment $C$ due in $t$ years at a discount rate $i$ in this sense has present value $C(1+i)^{-t}$, and a higher discount rate gives a lower present value.

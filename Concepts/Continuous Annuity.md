@@ -4,13 +4,13 @@ verification:
   confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b86f51714380799385893755784d9d62b1255abe262bb6473206e8a6befa7bb7
+  content_hash: sha256:4b16d89c62e368f0e6de0a59081d14c8297fc7656d2c4d884e547d631446e484
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.228-230, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 115, solutions PDF p.33, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §29 continuous varying annuities eq. 29.1, PDF p.268, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
-  open_findings: 0
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Continuous Annuity.md
 ---
@@ -71,6 +71,12 @@ The accumulated value at time $n$ carries each payment from its time $t$ to time
 As $n \to \infty$, payments at a rate of 1 per year forever have present value
 
 > $$\bar{a}_{\overline{\infty}|} = \frac{1}{\delta}$$
+
+When the rate of payment grows to $(1+g)^t$ at time $t$, the present value of the perpetuity is
+
+> $$\int_0^\infty (1+g)^t\,v^t\,dt = \frac{1}{\delta - \ln(1+g)}$$
+
+- $\ln(1+g) < \delta$. Otherwise the present value is infinite.
 
 > [!example]- A perpetuity paid continuously at $\$500$ a year costs $\$10{,}000$. What is the annual effective rate? {Example}
 > - The price is $\frac{500}{\delta} = 10{,}000$, so $\delta = 0.05$.

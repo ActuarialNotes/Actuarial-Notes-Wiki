@@ -4,12 +4,12 @@ verification:
   confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:74adca8ebf9e6bf7b48188dc5a30c72fb1b9fc511ee549d08e860e873d2063f0
+  content_hash: sha256:5a4c03618320b9d8914a4ff9c0dd1defc1a7337dbf1e23a429ae27adcd7a2c49
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.143-144, 158-160, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Level Annuity.md
 ---
@@ -55,7 +55,7 @@ When $n$ is not a whole number, the whole part of $n$ is the number of full paym
 
 ## Finding the interest rate
 
-No formula gives $i$ from $\text{PV} = K\,a_{\overline{n}|i}$ when $n > 2$. It is solved numerically, with a calculator's financial functions or by trial. A higher rate gives a lower $a_{\overline{n}|i}$, which tells each trial which way to move.
+The equation $\text{PV} = K\,a_{\overline{n}|i}$ is a polynomial in $v$ of degree $n$. For small $n$, such as $n = 2$, it can be solved algebraically. Otherwise it is solved numerically, with a calculator's financial functions or by trial. A higher rate gives a lower $a_{\overline{n}|i}$, which tells each trial which way to move.
 
 > [!example]- Ten yearly payments of $\$1{,}000$, the first in one year, cost $\$7{,}500$. What is the annual effective rate? {Example}
 > - The equation is $1{,}000\,a_{\overline{10}|i} = 7{,}500$, so $a_{\overline{10}|i} = 7.5$.

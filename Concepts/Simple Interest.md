@@ -27,6 +27,7 @@ verification:
 
 - The [[Accumulation Function|accumulation function]] is $a(t) = 1 + it$, a straight line in $t$.
 - $t$ is in years, so a time quoted in months is divided by 12.
+- $t$ is measured from the moment each cash flow occurs, so a deposit made at time $s$ is worth $1 + i(t - s)$ per unit at time $t$. This is the SOA's rule for Exam FM.
 
 The interest earned in each year is $Pi$. The principal stays unchanged and is returned at the end of the term.
 
@@ -63,7 +64,7 @@ The [[Force of Interest|force of interest]] is $a'(t)/a(t)$. Under simple intere
 
 > $$\delta_t = \frac{i}{1 + it}$$
 
-It falls as $t$ grows. An account that receives one deposit at time $s$ and credits simple interest on it has accumulation function $1 + i(t - s)$ from that date, so its force of interest at time $t$ is $i/[1 + i(t - s)]$.
+It falls as $t$ grows. An account that receives one deposit at time $s$ has accumulation function $1 + i(t - s)$ from that date, so its force of interest at time $t$ is $i/[1 + i(t - s)]$.
 
 > [!example]- An account credits 8% simple interest on a deposit made at time 0. What is its force of interest at time 5? {Example}
 > - $a(5) = 1 + 0.08 \times 5 = 1.4$.

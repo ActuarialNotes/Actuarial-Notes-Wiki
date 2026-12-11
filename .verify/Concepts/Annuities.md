@@ -46,3 +46,45 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: New page checked line by line: annuity/annuity-certain/contingent definitions against Finan p.143 and the syllabus's 'non-contingent payments' (p.3); current value against the notation note p.1; a_n=(1-v^n)/i, ä_n=(1+i)a_n, s_n=(1+i)^n a_n against Finan p.144-146, 160. Examples recomputed: a10@5%=7.72173, 2000a10=15,443.47, 2000ä10=16,215.64; s3@4%=3.12160, a5=4.45182, CV3=7,573.42, a8=6.73274, 1.04^3=1.124864. Links resolve (validate_links --studiable clean); 22 math nodes typeset in KaTeX.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.143-146, 160, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf
+
+## [F-002] Annuity-due formula with d missing
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Kinds of annuity table
+- claim: Table gave only ä = (1+i)a; requirement faml-7-11:r2 (resolved to this page) needs ä = (1-v^n)/d with d = i/(1+i)
+- evidence: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.157-158
+- proposed_action: Add (1-v^n)/d to the cell and define d
+- applied: true
+- fingerprint: 8836a2805fb0
+
+## [F-003] Increasing annuity formula not taught here
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Kinds of annuity
+- claim: fm-409:r5 places (Ia)_n = (ä_n - n v^n)/i on Annuities; the page only links Arithmetic Increasing Annuity
+- evidence: page text
+- proposed_action: Re-home fm-409:r5 to Arithmetic Increasing Annuity
+- applied: false
+- fingerprint: ff2bcfaf7112
+
+## [F-004] Life-table requirement not taught here
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: whole page
+- claim: faml-5-03:r5 (Standard Ultimate Life Table values of nEx) is placed on Annuities, which is an FM page and does not teach it
+- evidence: page text
+- proposed_action: Re-home faml-5-03:r5 to a FAM page
+- applied: false
+- fingerprint: 6d04ff76fa5b

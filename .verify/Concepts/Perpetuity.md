@@ -46,3 +46,17 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Re-checked on the new bytes: perpetuity as an annuity paying forever, a_∞ = lim(1-v^n)/i = 1/i vs Finan p.176 and SOA solution Q4 p.4 ('present value one period before the start of each perpetuity is 1/i'); ä_∞ = 1/d = (1+i)/i = 1 + a_∞ and the one-period-earlier reading vs Finan p.177; 'perpetuity' vs syllabus p.3. The 'models …' bullet trimmed to what Finan's examples support (a stock's indefinite dividend, Ex. 18.1 p.176) plus the page's own endowment example; consols and preferred stock, not in any source read, removed. Example recomputed: 50,000/0.04 = 1,250,000. 11 math nodes typeset in KaTeX; links and figure resolve.
 - sources_checked: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.176-177, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 4, solutions PDF p.4, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf
+
+## [F-002] Finite geometric annuity formula not taught here
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/b5ca
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Non-level perpetuities
+- claim: fm-313:r2 needs P[1-((1+g)/(1+i))^n]/(i-g); the page gives only the geometric perpetuity
+- evidence: page text
+- proposed_action: Re-home fm-313:r2 to Geometric Increasing Annuity
+- applied: false
+- fingerprint: 1748016759db

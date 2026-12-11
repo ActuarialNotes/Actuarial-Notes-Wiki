@@ -16,6 +16,8 @@ export type FunnelMilestone =
   | 'first_correct'
   | 'concept_collected'
   | 'day2_return'
+  /** The first answer on a question page (`question_page_answered.first`). */
+  | 'first_question_page_answer'
 
 const MILESTONE_PREFIX = 'actuarial_funnel_'
 const FIRST_VISIT_KEY = 'actuarial_funnel_first_visit_day'

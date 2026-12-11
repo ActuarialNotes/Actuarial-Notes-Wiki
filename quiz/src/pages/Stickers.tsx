@@ -4,24 +4,16 @@
 // the reader is, or the day it was unlocked. `?sticker=<id>` opens one (the
 // unlock announcement's link).
 
-import { useId } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { STICKER_SECTIONS } from '@/data/stickers'
 import { useStickers } from '@/hooks/useStickers'
 import { usePageLabel } from '@/hooks/useBack'
 import { STICKERS_ENABLED } from '@/lib/featureFlags'
-import { stickerBook, type StickerView } from '@/lib/stickers'
+import { stickerBook } from '@/lib/stickers'
 import { YOU_PATH } from '@/lib/you'
 import { Sticker } from '@/components/stickers/Sticker'
-import { Button } from '@/components/ui/button'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
-import { Meter, YouScreen } from '@/components/you/rows'
-
-/** "Dec 6, 2026" for a 'YYYY-MM-DD' day. */
-function dayLabel(day: string): string {
-  const [y, m, d] = day.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-}
+import { StickerSheet } from '@/components/stickers/StickerSheet'
+import { YouScreen } from '@/components/you/rows'
 
 export default function Stickers() {
   usePageLabel('Stickers')
@@ -78,28 +70,5 @@ export default function Stickers() {
       </div>
       {open && <StickerSheet view={open} onClose={() => show(null)} />}
     </YouScreen>
-  )
-}
-
-function StickerSheet({ view, onClose }: { view: StickerView; onClose: () => void }) {
-  const titleId = useId()
-  const { sticker, count, ratio, unlockedOn } = view
-  return (
-    <Popup onClose={onClose} labelledBy={titleId}>
-      <div className="flex justify-center py-2">
-        <Sticker sticker={sticker} unlocked={!!unlockedOn} size={132} />
-      </div>
-      <PopupTitle id={titleId}>{sticker.name}</PopupTitle>
-      <p className="text-[17px] leading-normal">{sticker.how}.</p>
-      {unlockedOn ? (
-        <p className="text-[17px]">Unlocked <strong>{dayLabel(unlockedOn)}</strong></p>
-      ) : sticker.target > 1 ? (
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3.5">
-          <Meter ratio={ratio} label={`${count} of ${sticker.target}`} />
-          <span className="text-[15px] font-bold tabular-nums" aria-hidden="true">{count}/{sticker.target}</span>
-        </div>
-      ) : null}
-      <Button variant="edge" size="lg" className="w-full" onClick={onClose}>Close</Button>
-    </Popup>
   )
 }

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:dd294b0519d6cc22acd036d5982eaa4b1bda9a2f5b33b9448d770af8545e4a6c
+  content_hash: sha256:0a271934653c51e445cd6115d870c4a0722ef01132dd0cc6e078f645ee5ed0f8
   sources:
     - "SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), pp.5-6, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
@@ -48,7 +48,7 @@ Each cash flow's weight is its present value as a share of the total, so multipl
 
 ## Macaulay duration and modified duration
 
-Differentiating the present value term by term, a cash flow $R_t$ at time $t$ contributes $-t\,R_t\,(1+i)^{-t-1}$ to the derivative $P'(i)$. So the Macaulay duration is $1 + i$ times the [[Modified Duration|modified duration]]:
+Differentiating the present value term by term, a cash flow $R_t$ at time $t$ contributes $-t\,R_t\,(1+i)^{-t-1}$ to the derivative $P'(i)$. So the Macaulay duration, $1 + i$ times the [[Modified Duration|modified duration]], is
 
 > $$D_{\text{mac}} = (1+i)\,D_{\text{mod}} = -(1+i)\,\frac{P'(i)}{P(i)}$$
 
@@ -80,7 +80,7 @@ For a level [[Annuity Immediate|annuity-immediate]] the payment cancels, so its 
 
 > $$D_{\text{mac}} = \frac{(Ia)_{\overline{n}\vert}}{a_{\overline{n}\vert}}$$
 
-As $n$ grows without limit this becomes the Macaulay duration of a level [[Perpetuity|perpetuity]]-immediate:
+The Macaulay duration of a level [[Perpetuity|perpetuity]]-immediate is the limit of this as $n$ grows without bound, which is
 
 > $$D_{\text{mac}} = \frac{1+i}{i} = \frac{1}{d}$$
 

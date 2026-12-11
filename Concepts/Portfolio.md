@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b97aaf30679889df2fc61081c599feb669a74200ea39af368adbad5552adb901
+  content_hash: sha256:caf0fe87edaa50606e262b20ef5bcbcd17b20e3069b1b4c9ae0c198785f73b38
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §54 Macaulay and Modified Durations, PDF p.474, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §55 Redington Immunization and Convexity, PDF p.483, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
@@ -30,7 +30,7 @@ The [[Yield Rate|yield rate]] of a portfolio is the rate at which the present va
 
 ## Duration of a portfolio
 
-When every asset is valued at the same rate, the duration of the portfolio is the average of the assets' durations, each weighted by its share of the portfolio's value:
+When every asset is valued at the same rate, the duration of the portfolio is the average of the assets' durations, each weighted by its share of the portfolio's value. It is
 
 > $$D = \frac{\sum_k P_k(i)\,D_k}{\sum_k P_k(i)}$$
 
@@ -50,7 +50,7 @@ With no asset sold short, the weights lie between 0 and 1, so the portfolio's du
 
 ## Convexity of a portfolio
 
-In the same way, the [[Convexity|convexity]] of a portfolio is the average of the assets' convexities, each weighted by its share of the portfolio's value:
+In the same way, the [[Convexity|convexity]] of a portfolio is the average of the assets' convexities, each weighted by its share of the portfolio's value. It is
 
 > $$\text{Conv} = \frac{\sum_k P_k(i)\,\text{Conv}_k}{\sum_k P_k(i)}$$
 

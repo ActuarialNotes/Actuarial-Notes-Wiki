@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5bc5be6f5a454356cdbac6e74259054752be6567d8a06fb97c46cd3d599d58a9
+  content_hash: sha256:d555cbe68ddcb26d31ce843ff2e68ca9ad0753afea8eb2772568eaae9d14307b
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §53 The Term Structure of Interest Rates and Yield Curves, PDF p.459, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §53 The Term Structure of Interest Rates and Yield Curves, PDF p.462, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
@@ -61,7 +61,7 @@ Spot rates are found one term at a time from coupon bond prices. The shortest bo
 
 ## Spot rates and forward rates
 
-Investing for $n$ years at the $n$-year spot rate accumulates to the same amount as investing one year at a time at the one-year [[Forward Rate|forward rates]] $f_0, f_1, \ldots, f_{n-1}$:
+Investing for $n$ years at the $n$-year spot rate accumulates to the same amount as investing one year at a time at the one-year [[Forward Rate|forward rates]] $f_0, f_1, \ldots, f_{n-1}$. So the accumulation factor is
 
 > $$(1+s_n)^n = (1+f_0)(1+f_1)\cdots(1+f_{n-1})$$
 

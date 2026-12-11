@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3adf5f826881a723c7f941cca73d30f25facdd70deaedd5516d6410061b6b302
+  content_hash: sha256:f844818873aeaa6a863a807a4210a5a875b16515fba1a41192b2496836003046
   sources:
     - "SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), pp.5-8, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
@@ -34,7 +34,7 @@ For positive cash flows $P'(i)$ is negative, so the minus sign makes the modifie
 
 ## Modified duration and Macaulay duration
 
-Taking $\frac{1}{1+i}$ out of every term of $P'(i)$ leaves the numerator of the [[Macaulay Duration|Macaulay duration]], so
+Taking $\frac{1}{1+i}$ out of every term of $P'(i)$ leaves the numerator of the [[Macaulay Duration|Macaulay duration]], so the modified duration is
 
 > $$D_{\text{mod}} = \frac{D_{\text{mac}}}{1+i}$$
 
@@ -45,7 +45,7 @@ When $i > 0$ the modified duration is less than the Macaulay duration. Sets of c
 
 ## Estimating a change in present value
 
-The modified duration gives the [[1st-Order Linear Approximation|first-order estimate]] of the present value at a nearby rate $i$ from the present value at the current rate $i_0$:
+The modified duration gives the [[1st-Order Linear Approximation|first-order estimate]] of the present value at a nearby rate $i$ from the present value at the current rate $i_0$. The estimate is
 
 > $$P(i) \approx P(i_0)\,\big[1 - (i - i_0)\,D_{\text{mod}}(i_0)\big]$$
 
@@ -53,6 +53,9 @@ The modified duration gives the [[1st-Order Linear Approximation|first-order est
 
 The present value falls by about $D_{\text{mod}}$ percent for each 1% rise in the rate. The estimate leaves out the curvature that [[Convexity|convexity]] measures, $P''(i)/P(i)$.
 
-> [!example]- A bond is priced at $\$950$ at a yield of 6% and has a modified duration of 8.5. What is its estimated price at a yield of 6.25%? {Example}
-> - The change in yield is $i - i_0 = 0.0025$.
-> - The estimated price is $950\,(1 - 0.0025 \times 8.5) = 950 \times 0.97875 = 929.81$.
+> [!example]- What is this bond's estimated price at a yield of 6.25%? {Example}
+> A bond is priced at $\$950$ at a yield of 6% and has a modified duration of 8.5.
+>
+> > [!answer]-
+> > - The change in yield is $i - i_0 = 0.0025$.
+> > - The estimated price is $950\,(1 - 0.0025 \times 8.5) = 929.81$.

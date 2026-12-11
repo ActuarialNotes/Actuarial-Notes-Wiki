@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5f7b1f18f6ee8eeca58b9336c777bb4e27cb5ca35c8ea91fc32d547cb8e7df35
+  content_hash: sha256:688f647b6fe49344ec69caf28a243f8b9f30788a8705cf1d986e9c922e82a7a8
   sources:
     - "SOA, Notation and terminology used for Exam FM (rev. Dec 2025), PDF p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §53 The Term Structure of Interest Rates and Yield Curves, PDF p.460, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
@@ -23,7 +23,7 @@ verification:
 
 A **Forward Rate** is an annual effective rate of interest, implied by today's [[Spot Rate|spot rates]], for an investment that starts at a future time and lasts for a set term. An $m$-year spot rate that comes into effect $t$ years in the future is called the "$m$-year forward rate, deferred $t$ years" or the "$m$-year forward rate, starting in $t$ years", written $f_{t,m}$. It is the rate that can be locked in today for that future period.
 
-Investing for $t + m$ years at the $(t+m)$-year spot rate must accumulate to the same amount as investing for $t$ years at the $t$-year spot rate and then for $m$ years at the forward rate:
+Investing for $t + m$ years at the $(t+m)$-year spot rate must accumulate to the same amount as investing for $t$ years at the $t$-year spot rate and then for $m$ years at the forward rate. So the accumulation factor is
 
 > $$(1+s_{t+m})^{t+m} = (1+s_t)^t\,(1+f_{t,m})^m$$
 

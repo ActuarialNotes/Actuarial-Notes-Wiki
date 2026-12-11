@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:537b9918d4b89839f1f63dfe8cf26c98fab591dc3a0e2f3529eb9f567e8fb87c
+  content_hash: sha256:b86f51714380799385893755784d9d62b1255abe262bb6473206e8a6befa7bb7
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.228-230, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 115, solutions PDF p.33, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -15,58 +15,75 @@ verification:
   log: .verify/Concepts/Continuous Annuity.md
 ---
 
-The **continuous annuity** $\bar{a}_{\overline{n}|}$ is the [[Present Value]] of a payment stream flowing continuously at a constant rate of 1 per unit time over $[0, n]$, discounted at a constant [[Force of Interest]] $\delta$.
-
-> $$\bar{a}_{\overline{n}|} = \int_0^n e^{-\delta t}\,dt$$
-
-> $$= \frac{1 - v^n}{\delta}$$
-
-> $$\bar{s}_{\overline{n}|} = \int_0^n e^{\delta(n-t)}\,dt$$
-
-> $$= \frac{(1+i)^n - 1}{\delta}$$
-
-- Here $v = e^{-\delta}$ is the annual discount factor and $\delta = \ln(1+i)$ links the force of interest to the effective annual rate $i$.
-- Equivalent forms: $\bar{a}_{\overline{n}|} = \dfrac{1 - e^{-\delta n}}{\delta}$ and $\bar{s}_{\overline{n}|} = \dfrac{e^{\delta n} - 1}{\delta}$.
-- Compared with the [[Annuity Immediate|annuity-immediate]] $a_{\overline{n}|} = (1 - v^n)/i$, the interest rate $i$ in the denominator is replaced by $\delta$. Since $\delta < i$, we have $\bar{a}_{\overline{n}|} > a_{\overline{n}|}$ — continuous receipt is worth more than end-of-period receipt.
-- [[Accumulated Value]] and present value are linked by $\bar{s}_{\overline{n}|} = (1+i)^n\,\bar{a}_{\overline{n}|}$.
-
-### Payments growing continuously
-
-- A payment stream flowing at rate $f(t)$ at time $t$ is valued by integrating each instant's payment times its discount factor, $\text{PV} = \int_0^n f(t)\, e^{-\delta t}\, dt$.
-- A continuous payment stream at rate $(1+g)^t$ discounted at force $\delta$ is a level continuous annuity at the reduced force $\delta - \ln(1+g)$, since $(1+g)^t e^{-\delta t} = e^{-(\delta - \ln(1+g))t}$.
-- As a perpetuity its present value is $1/(\delta - \ln(1+g))$, which is finite only when $\delta > \ln(1+g)$.
-
-> $$\int_0^n (1+g)^t e^{-\delta t}\, dt = \frac{1 - e^{-(\delta - \ln(1+g))n}}{\delta - \ln(1+g)}$$
-
 ![[Media/Figures/Continuous_Annuity.svg|340]]
 
-> [!example]- Present Value of a Continuous Annuity {Example}
-> Payments flow continuously at a rate of \$$1{,}000$ per year for 10 years at a force of interest $\delta = 0.06$. Find the present value.
->
-> > [!answer]-
-> > $$
-> > \begin{align*}
-> > \bar{a}_{\overline{10}|} &= \frac{1 - e^{-0.06 \times 10}}{0.06} \\
-> > &= \frac{1 - 0.5488116}{0.06} \\
-> > &= \frac{0.4511884}{0.06} \\
-> > &= 7.519807 \\
-> > PV &= 1{,}000 \times 7.519807 \\
-> > &= \$7{,}519.81
-> > \end{align*}
-> > $$
+A **Continuous Annuity** is an annuity whose payments are made continuously over its term, at a rate per year, rather than on separate dates. For payments at a rate of 1 per year for $n$ years, at a constant [[Force of Interest|force of interest]] $\delta$, the present value is
 
-> [!example]- Accumulated Value of a Continuous Annuity {Example}
-> A fund receives contributions continuously at \$$500$ per year for 8 years. The annual effective interest rate is $i = 5\%$. Find the accumulated value at time 8.
->
-> > [!answer]-
-> > First convert to the force of interest: $\delta = \ln(1.05) = 0.04879016$.
-> > $$
-> > \begin{align*}
-> > \bar{s}_{\overline{8}|} &= \frac{(1.05)^8 - 1}{0.04879016} \\
-> > &= \frac{1.4774554 - 1}{0.04879016} \\
-> > &= \frac{0.4774554}{0.04879016} \\
-> > &= 9.785895 \\
-> > AV &= 500 \times 9.785895 \\
-> > &= \$4{,}892.95
-> > \end{align*}
-> > $$
+> $$\bar{a}_{\overline{n}|} = \int_0^n v^t\,dt$$
+
+> $$\bar{a}_{\overline{n}|} = \frac{1 - v^n}{\delta}$$
+
+- $v^t = e^{-\delta t}$, so $1 - v^n = 1 - e^{-\delta n}$.
+- $\delta = \ln(1+i)$, where $i$ is the effective annual rate.
+
+The payment between $t$ and $t + dt$ is $dt$, and the integral adds the present values of these payments. The formula is the [[Annuity Immediate|annuity-immediate]]'s with $\delta$ in place of $i$. It is the limit of an annuity [[Payable m-thly|payable $m$-thly]] as $m \to \infty$.
+
+> [!example]- Payments flow at $\$1{,}000$ a year for 10 years. At $\delta = 0.06$, what is their present value? {Example}
+> - The discount factor for 10 years is $e^{-0.06 \times 10} = 0.548812$.
+> - The annuity factor is $\bar{a}_{\overline{10}|} = \frac{1 - 0.548812}{0.06} = 7.519806$.
+> - The present value is $1{,}000 \times 7.519806 = 7{,}519.81$.
+
+## Accumulated value
+
+The accumulated value at time $n$ of payments at a rate of 1 per year for $n$ years is
+
+> $$\bar{s}_{\overline{n}|} = \int_0^n (1+i)^{n-t}\,dt$$
+
+> $$\bar{s}_{\overline{n}|} = \frac{(1+i)^n - 1}{\delta}$$
+
+- It also equals $\frac{e^{\delta n} - 1}{\delta}$ and $(1+i)^n\,\bar{a}_{\overline{n}|}$.
+
+> [!example]- A fund receives $\$500$ a year continuously for 8 years at $i = 5\%$. What is it worth at time 8? {Example}
+> - The force of interest is $\delta = \ln 1.05 = 0.048790$.
+> - The accumulation factor is $(1.05)^8 = 1.477455$.
+> - The annuity factor is $\bar{s}_{\overline{8}|} = \frac{1.477455 - 1}{0.048790} = 9.785895$.
+> - The fund is $500 \times 9.785895 = 4{,}892.95$.
+
+## Payments at a varying rate
+
+When payments are made at the rate $f(t)$ per year at time $t$, the present value is
+
+> $$\text{PV} = \int_0^n f(t)\,v^t\,dt$$
+
+- Under a varying force of interest $\delta_t$, $v^t$ is replaced by $e^{-\int_0^t \delta_s\,ds}$.
+
+The accumulated value at time $n$ carries each payment from its time $t$ to time $n$ with the [[Accumulation Function|accumulation function]] $a(t)$:
+
+> $$\text{AV} = \int_0^n f(t)\,\frac{a(n)}{a(t)}\,dt$$
+
+> [!example]- Payments flow at the rate $100e^{0.02t}$ a year for 10 years. At $\delta = 0.05$, what is their present value? {Example}
+> - Each instant's payment is discounted by $e^{-0.05t}$, so the integrand is $100e^{-0.03t}$.
+> - The integral of $e^{ct}$ is $\frac{e^{ct}}{c}$, here with $c = -0.03$.
+> - The present value is $\frac{100\,(1 - e^{-0.3})}{0.03} = \frac{100 \times 0.259182}{0.03} = 863.94$.
+
+## Continuous perpetuity
+
+As $n \to \infty$, payments at a rate of 1 per year forever have present value
+
+> $$\bar{a}_{\overline{\infty}|} = \frac{1}{\delta}$$
+
+> [!example]- A perpetuity paid continuously at $\$500$ a year costs $\$10{,}000$. What is the annual effective rate? {Example}
+> - The price is $\frac{500}{\delta} = 10{,}000$, so $\delta = 0.05$.
+> - The effective rate is $i = e^{0.05} - 1 = 5.127\%$.
+
+## Life annuities
+
+On Exam FAM the term of a continuous annuity can be the future lifetime $T_x$ of a life $(x)$. A [[Life Annuity|life annuity]] paid at a rate of 1 per year until $(x)$ dies has present value
+
+> $$\bar{a}_{\overline{T_x}|} = \frac{1 - v^{T_x}}{\delta}$$
+
+- $v^{T_x}$ is the present value of a whole life insurance of 1 paid at the moment of death, so the annuity's present value is a linear function of it.
+
+> [!example]- At $\delta = 0.04$, $(x)$ dies at time 2.5. What is the present value of the life annuity of 1 a year? {Example}
+> - The annuity pays for $T_x = 2.5$ years.
+> - The present value is $\frac{1 - e^{-0.04 \times 2.5}}{0.04} = \frac{1 - 0.904837}{0.04} = 2.379065$.

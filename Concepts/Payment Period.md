@@ -1,17 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-28
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-11
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d63a4ab276ba563ec43e284c2cdb240fa6eed928b104622797a184c65c3c7ba6
+  content_hash: sha256:092617d95ef2afd681ea8d4c223bb3197592b1e16e3efd7246cd8b8e74534705
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), Part 'The Basics of Annuity Theory' introduction, PDF p.143, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §22 Annuities Payable at a Different Frequency than Interest is Convertible, PDF p.206, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §24 Analysis of Annuities Payable More Frequently than Interest is Convertible, PDF p.218-220, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, Topic 3 Loans (15-25%), learning outcomes a)-b), PDF p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "SOA, Notation and terminology used for Exam FM (rev. Dec 2025), PDF p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
-  open_findings: 0
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §22-24 annuities payable at a different frequency, PDF p.206-207, 210-211, 218, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, Basics of Annuity Theory, §15-16, PDF p.143-145, 157, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
+    - "SOA, Notation and terminology used for Exam FM, p.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Payment Period.md
 ---
@@ -30,7 +33,7 @@ When the rate is a [[Nominal Interest Rate Convertible m-thly|nominal rate]] $i^
 
 - When $k = m$, the payments fall on the conversion dates and $j = i^{(m)}/m$.
 
-Instead of converting the rate, time can be measured in the rate's own period. A payment at month 5 is $5/3$ quarters away and is discounted at a quarterly rate by $(1+j_{\text{q}})^{-5/3}$.
+Instead of converting the rate, time can be measured in the rate's own period. A payment at month 5 is $5/3$ quarters away and is discounted at a quarterly effective rate $k$ by $(1+k)^{-5/3}$.
 
 > [!example]- A $\$300{,}000$ mortgage is repaid monthly over 25 years at 5% convertible semiannually. What is the monthly payment? {Example}
 > - The rate per half-year is $2.5\%$, so $j = (1.025)^{2/12} - 1 = 0.0041239$ per month.

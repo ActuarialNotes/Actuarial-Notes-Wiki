@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8422ade2082f9dabd5f040b24a0e06d729754736a192f31a6d27d524d8307ac6
+  content_hash: sha256:9e1a9ebe0fad6a7b7808b89608a82a2267b4e2a23cfb2ed85b6f64327c96a081
   sources:
     - "Alps, Using Duration and Convexity to Approximate Change in Present Value (SOA study note FM-24-17, 2017), §1 Introduction, PDF p.3, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf"
     - "Alps, Using Duration and Convexity to Approximate Change in Present Value (SOA study note FM-24-17, 2017), §3 Macaulay and Modified Duration, (3.2)-(3.3), PDF p.5, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf"
@@ -40,10 +40,13 @@ The estimate is the tangent line to $P(i)$ at $i_0$, the first-order Taylor appr
 
 When the [[Macaulay Duration|Macaulay duration]] is given, it is first converted with $D_{\text{mod}} = D_{\text{mac}} / (1 + i_0)$.
 
-> [!example]- A bond has a Macaulay duration of 7.5 years at an effective annual yield of 6%. By what percentage is its price estimated to change if the yield rises to 6.5%? {Example}
-> - The modified duration is $7.5 / 1.06 = 7.0755$.
-> - The relative change is $-0.005 \times 7.0755 = -0.0354$.
-> - The price is estimated to fall by $3.54\%$.
+> [!example]- By what percentage is this bond's price estimated to change? {Example}
+> A bond has a Macaulay duration of 7.5 years at an effective annual yield of 6%. The yield rises to 6.5%.
+>
+> > [!answer]-
+> > - The modified duration is $7.5 / 1.06 = 7.0755$.
+> > - The relative change is $-0.005 \times 7.0755 = -0.0354$.
+> > - The price is estimated to fall by $3.54\%$.
 
 ## Accuracy of the estimate
 

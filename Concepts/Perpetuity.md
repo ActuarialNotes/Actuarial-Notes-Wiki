@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b4fd5ea2c10799efdf0bc921a471af72dbea84aa45f0b1c26735fbf8fca2f013
+  content_hash: sha256:a9f2bdb98a7c6b62b8b5311cbed3defe29df288c5a85c2f7362a3cfa8714a384
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.176-177, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 4, solutions PDF p.4, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -14,24 +14,71 @@ verification:
   log: .verify/Concepts/Perpetuity.md
 ---
 
-A **perpetuity** is an annuity that pays 1 per period forever. For a **perpetuity-immediate** (payments at end of each period) the present value is obtained by letting $n \to \infty$ in $a_{\overline{n}|} = (1-v^n)/i$; since $v^n \to 0$:
+![[Media/Figures/Perpetuity.svg|340]]
+
+A **Perpetuity** is an annuity whose payments continue forever. A perpetuity-immediate makes its first payment one period after the valuation date, and a perpetuity-due makes it on the valuation date. The present value of a perpetuity-immediate of 1 per period, at an [[Effective Rate|effective rate]] $i$ per period, is
+
+> $$a_{\overline{\infty}|} = v + v^2 + v^3 + \cdots$$
 
 > $$a_{\overline{\infty}|} = \frac{1}{i}$$
 
-- For a **perpetuity-due** (payments at the start of each period), each payment comes one period earlier than under the perpetuity-immediate, so its value is $(1+i)\,a_{\overline{\infty}|}$:
+- $v = \frac{1}{1+i}$ is the [[Discount Factor|discount factor]], and the sum is $\frac{v}{1-v} = \frac{1}{i}$.
+
+It is the limit of the [[Annuity Immediate|annuity-immediate]] $a_{\overline{n}|} = \frac{1 - v^n}{i}$ as $n \to \infty$, because $v^n \to 0$. A perpetuity has no accumulated value, since its payments never end.
+
+> [!example]- At $i = 4\%$, what is $\$100$ at the end of each year forever worth today? {Example}
+> - The payments form a perpetuity-immediate, valued one period before the first payment.
+> - The present value is $\frac{100}{0.04} = 2{,}500$.
+
+## Perpetuity-due
+
+Each payment of a perpetuity-due is made one period earlier than under the perpetuity-immediate. Its present value at the first payment is
 
 > $$\ddot{a}_{\overline{\infty}|} = \frac{1}{d}$$
 
-> $$= \frac{1+i}{i}$$
+> $$\ddot{a}_{\overline{\infty}|} = 1 + \frac{1}{i}$$
 
-- The relationship $\ddot{a}_{\overline{\infty}|} = 1 + a_{\overline{\infty}|}$ holds because the perpetuity-due can be seen as an immediate payment of 1 followed by a perpetuity-immediate.
-- Perpetuities model payments meant to continue indefinitely, such as a fixed dividend on a stock or the payout of an endowment fund.
+- $d = \frac{i}{1+i}$ is the [[Effective Discount Rate|effective rate of discount]], so $\frac{1}{d} = \frac{1+i}{i} = (1+i)\,a_{\overline{\infty}|}$.
 
-![[Media/Figures/Perpetuity.svg|340]]
+The second box is the first payment, made at once, plus a perpetuity-immediate. A perpetuity whose payments come every few periods is valued the same way, as in [[Level Perpetuity#Payments less often than each period|payments less often than each period]].
 
-> [!example]- Endowment Fund Perpetuity {Example}
-> A university endowment must pay \$$50{,}000$ per year in perpetuity, with the first payment one year from now. If the fund earns $i = 4\%$ per year, how much must be deposited today?
->
-> > [!answer]-
-> > This is a perpetuity-immediate, so:
-> > $$PV = \frac{50{,}000}{i} = \frac{50{,}000}{0.04} = \$1{,}250{,}000$$
+> [!example]- At $i = 6\%$, what is $\$500$ a year forever worth, with the first payment today? {Example}
+> - The payments form a perpetuity-due, valued at the first payment.
+> - The rate of discount is $d = \frac{0.06}{1.06}$.
+> - The present value is $\frac{500}{d} = \frac{500 \times 1.06}{0.06} = 8{,}833.33$.
+
+## An annuity as the difference of two perpetuities
+
+An annuity-immediate of $n$ payments is a perpetuity-immediate less the same perpetuity deferred $n$ periods. So the present value of an annuity-immediate of $n$ payments of 1 is
+
+> $$a_{\overline{n}|} = \frac{1}{i} - \frac{v^n}{i}$$
+
+- $\frac{v^n}{i}$ is the present value of the payments from time $n + 1$ on.
+
+The first $n$ payments of a perpetuity make up the share $1 - v^n$ of its present value.
+
+> [!example]- At $i = 5\%$, what share of a level perpetuity-immediate's present value comes from its first 10 payments? {Example}
+> - The share is $\frac{a_{\overline{10}|}}{1/i} = 1 - v^{10}$.
+> - $v^{10} = (1.05)^{-10} = 0.613913$.
+> - The share is $1 - 0.613913 = 0.386087$, or $38.6\%$.
+
+## Non-level perpetuities
+
+A perpetuity whose payments change is the limit of its annuity, valued the same way. A perpetuity-immediate paying $1, 2, 3, \ldots$ is an [[Arithmetic Increasing Annuity|increasing]] perpetuity, with present value
+
+> $$(Ia)_{\overline{\infty}|} = \frac{1}{i\,d}$$
+
+- It equals $\frac{1}{i} + \frac{1}{i^2}$.
+
+A perpetuity-immediate whose first payment is 1 and whose payments grow at the rate $g$ each period is a [[Geometric Increasing Perpetuity|geometric]] perpetuity, with present value
+
+> $$\text{PV} = \frac{1}{i - g}$$
+
+- $g < i$. When $g \ge i$ the present value is infinite.
+
+> [!example]- At $i = 8\%$, a stock pays a dividend of $\$5$ in one year, growing by $3\%$ a year forever. What is it worth? {Example}
+> - The dividends form a geometric perpetuity-immediate with first payment 5 and $g = 0.03$.
+> - The present value is $\frac{5}{0.08 - 0.03} = 100$.
+
+> [!trap] A first payment today makes it a perpetuity-due
+> A perpetuity whose first payment is on the valuation date is a perpetuity-due, worth $\frac{1}{d}$ per unit. At $i = 4\%$, $\$100$ a year starting today is worth $\frac{100}{d} = 2{,}600$. Valuing it at $\frac{100}{i} = 2{,}500$ leaves out the payment made today.

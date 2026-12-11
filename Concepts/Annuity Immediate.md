@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:67f3bb78f3403a3cd89c1fd1d264234c4729162b4f72bb311b18552cbb240866
+  content_hash: sha256:1692231995564fb944b36e629aba5ff67f6fae94c6ab2deb94f90d382c9a735b
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.144-146, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
@@ -14,30 +14,70 @@ verification:
   log: .verify/Concepts/Annuity Immediate.md
 ---
 
-An **annuity-immediate** is a series of $n$ level payments of 1 made at the **end** of each period. The present value, valued one period before the first payment, is $a_{\overline{n}|}$, and the accumulated value at the time of the last payment is $s_{\overline{n}|}$.
-
-> $$a_{\overline{n}|} = \frac{1-v^n}{i}$$
-
-> $$= \frac{1-(1+i)^{-n}}{i}$$
-
-> $$s_{\overline{n}|} = \frac{(1+i)^n - 1}{i}$$
-
-- The two are related by $s_{\overline{n}|} = (1+i)^n \cdot a_{\overline{n}|}$.
-- For a level payment of $P$ per period, multiply through by $P$.
-- The annuity-immediate is the standard building block for loan amortisation, bond pricing, and insurance reserve calculations.
-
 ![[Media/Figures/Annuity_Immediate.svg|340]]
 
-> [!example]- Present Value of a 5-Year Annuity-Immediate {Example}
-> An annuity pays \$$1{,}200$ at the end of each year for 5 years. The effective annual interest rate is $i = 6\%$. Find the present value.
->
-> > [!answer]-
-> > $$
-> > \begin{align*}
-> > a_{\overline{5}|0.06} &= \frac{1-(1.06)^{-5}}{0.06} \\
-> > &= \frac{1-0.747258}{0.06} \\
-> > &= 4.212364 \\
-> > PV &= 1{,}200 \times 4.212364 \\
-> > &= \$5{,}054.84
-> > \end{align*}
-> > $$
+An **Annuity Immediate** is an annuity whose payments are made at the end of each period. An annuity-immediate of $n$ payments of 1 pays at times $1, 2, \ldots, n$. Its present value one period before the first payment, at an [[Effective Rate|effective rate]] $i$ per period, is
+
+> $$a_{\overline{n}|i} = v + v^2 + \cdots + v^n$$
+
+> $$a_{\overline{n}|i} = \frac{1 - v^n}{i}$$
+
+- $v = \frac{1}{1+i}$ is the [[Discount Factor|discount factor]].
+- The subscript $i$ is dropped when only one rate is in use.
+
+A level payment $K$ at the end of each period has present value $K\,a_{\overline{n}|}$. The rate $i$ is the effective rate for the period between payments, so monthly payments are valued at the effective rate per month.
+
+> [!idea] The idea
+> A deposit of 1 for $n$ periods pays interest $i$ at the end of each period and is returned at time $n$, so $1 = i\,a_{\overline{n}|} + v^n$.
+
+> [!example]- At $i = 6\%$, what is the present value of $\$1{,}200$ at the end of each year for 5 years? {Example}
+> - The discount factor for 5 years is $v^5 = (1.06)^{-5} = 0.747258$.
+> - The annuity factor is $a_{\overline{5}|0.06} = \frac{1 - 0.747258}{0.06} = 4.212364$.
+> - The present value is $1{,}200 \times 4.212364 = 5{,}054.84$.
+
+## Accumulated value
+
+The [[Accumulated Value|accumulated value]] of an annuity-immediate of $n$ payments of 1, at the time of the last payment, is
+
+> $$s_{\overline{n}|i} = \frac{(1+i)^n - 1}{i}$$
+
+> $$s_{\overline{n}|i} = (1+i)^n\,a_{\overline{n}|i}$$
+
+- The last payment is made on the valuation date and earns no interest.
+
+> [!example]- $\$500$ is deposited at the end of each year for 10 years at $i = 4\%$. What is the fund worth just after the last deposit? {Example}
+> - The accumulation factor for 10 years is $(1.04)^{10} = 1.480244$.
+> - The annuity factor is $s_{\overline{10}|0.04} = \frac{1.480244 - 1}{0.04} = 12.006107$.
+> - The fund is $500 \times 12.006107 = 6{,}003.05$.
+
+## Deferred annuity-immediate
+
+When the first payment is at time $k + 1$, the formula gives the value at time $k$. The present value at time 0 of this [[Deferred Annuity|deferred annuity]] is
+
+> $$v^k\,a_{\overline{n}|}$$
+
+> $$a_{\overline{k+n}|} - a_{\overline{k}|}$$
+
+- $k$ is the number of periods from time 0 to one period before the first payment.
+
+A loan whose first payment is deferred is accumulated to time $k$, and that amount is set equal to $K\,a_{\overline{n}|}$.
+
+> [!example]- At $i = 6\%$, five yearly payments of $\$1{,}000$ start at the end of year 4. What is their present value? {Example}
+> - The first payment is at time 4, so the formula gives the value at time 3: $1{,}000\,a_{\overline{5}|} = 4{,}212.36$.
+> - Discounting 3 years, $v^3 = (1.06)^{-3} = 0.839619$.
+> - The present value is $4{,}212.36 \times 0.839619 = 3{,}536.78$.
+> - As a check, $1{,}000\,(a_{\overline{8}|} - a_{\overline{3}|}) = 3{,}536.78$.
+
+## Loan repaid by level payments
+
+A [[Loans|loan]] of amount $L$ equals the present value of its payments at the loan rate. For $n$ level payments at the end of each period, the payment is
+
+> $$K = \frac{L}{a_{\overline{n}|i}}$$
+
+> [!example]- A loan of $\$15{,}000$ at $i^{(12)} = 6\%$ is repaid by 36 monthly payments at the end of each month. What is each payment? {Example}
+> - The effective rate per month is $\frac{0.06}{12} = 0.005$.
+> - The annuity factor is $a_{\overline{36}|0.005} = \frac{1 - (1.005)^{-36}}{0.005} = 32.871016$.
+> - The payment is $\frac{15{,}000}{32.871016} = 456.33$.
+
+> [!trap] Dividing an effective annual rate by 12
+> Monthly payments of $\$100$ for 10 years at an effective annual rate of $6\%$ are 120 payments at the monthly rate $j = (1.06)^{1/12} - 1 = 0.486755\%$. Their present value is $100\,a_{\overline{120}|j} = 9{,}072.43$. Using $\frac{6\%}{12} = 0.5\%$ gives $9{,}007.35$, which is wrong.

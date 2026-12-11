@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fd604a09edc7dc8cbab30ccae429d0f1c44109b7b13449820d4fcd865b0f9890
+  content_hash: sha256:7a0841b8b553f4fcb8bddf0832f6ee820e93439ec8343023e0225a61d45070e3
   sources:
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 382, solutions PDF p.101, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 307, solutions PDF p.81, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -37,7 +37,7 @@ With an amount $A$ received at time $T - a$ and an amount $B$ at time $T + b$, f
 
 These are the two conditions with every cash flow valued at time $T$, the liability's date. Valuing at time $T$ instead of time 0 multiplies every present value by $(1+i)^T$, which changes neither condition. The second equation says the derivative of the surplus with respect to $i$ is zero.
 
-> [!example]- What amounts at times 5 and 12 fully immunize the liability, and what is the surplus if the rate moves at once to 3% or 7%? {Example}
+> [!example]- What amounts at times 5 and 12 fully immunize the liability, and what is the surplus after an immediate move to 3% or 7%? {Example}
 > A liability of $\$5{,}000$ is due at time 8, valued at an effective rate of 5%. The assets are zero-coupon bonds maturing at times 5 and 12.
 >
 > > [!answer]-

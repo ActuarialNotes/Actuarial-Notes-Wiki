@@ -144,6 +144,9 @@ browsers will still lose the tag.
 | Opened a quiz | `first_quiz` IDs. `quiz_started` fires when the quiz page loads its questions, before the pre-quiz concept list. |
 | Answered a question | `question_answered` IDs: an answer was confirmed. |
 | Quiz openers who never answer | 1 − answered ÷ opened. The biggest leak since the first audit. |
+| Answered on a question page | `question_page_answered` IDs: a question answered on its own page with no quiz started (since 2026-12-11). Not in *Answered a question*, so the quiz leak above keeps its meaning. |
+| Google landings on a question page | Sessions whose `landingPage` is `/wiki/question/…` and `sessionSource` is `google`, as people: engaged, answered there, started a quiz (`first_quiz`), asked their exam date (`exam_date_asked`), gave it (`exam_date_set`). *Answered there* ÷ engaged is the figure to hold against the 8% of Google visitors who started a quiz before 2026-12-11 (`qpage_google_answered_pct`). |
+| Exam date given when asked | `exam_date_set` ÷ `exam_date_asked` IDs, Google landings on a question page. Supabase's `exam_progress.target_date` is the check for signed-in readers; a visitor's date stays in the browser. |
 | Came back on a later day | `day2_return` IDs: fired once, the first time a browser opens the app on a later calendar day. |
 | Daily returns (D1, D2, …) | Active users by `firstSessionDate` × `date`: people first seen on day X and active again n days later. Someone back on several days counts in several columns. The day's "New" equals `first_visit`, which is the check that this is right. |
 | Search / social / ChatGPT rows | `sessionDefaultChannelGroup` of the session in which each event fired. |

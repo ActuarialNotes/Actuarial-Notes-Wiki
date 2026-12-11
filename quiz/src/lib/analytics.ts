@@ -72,6 +72,22 @@ export interface AnalyticsEventMap {
   quiz_started: { mode: string; exam: string; question_count: number }
   question_answered: { question_id: string; is_correct: boolean; exam: string; mode: string }
   quiz_completed: { mode: string; exam: string; question_count: number; correct_count: number }
+  /**
+   * A question answered on its own page (`/wiki/question/<id>`), with no quiz
+   * started — what a reader from a search does first. Its own name, not
+   * `question_answered`, so the quiz funnel (quiz opened → answered) keeps its
+   * meaning and the usage report can count this by event name alone.
+   * `first` is this device's first answer on a question page.
+   */
+  question_page_answered: { question_id: string; exam: string; is_correct: boolean; first: boolean }
+  /**
+   * "When is your exam?" asked, answered or put off. `surface` is where it was
+   * asked (`question_page`). `choice` is `sitting` (a published sitting) or
+   * `other` (a date typed in); `days_away` the days from today to the date.
+   */
+  exam_date_asked: { exam: string; surface: string }
+  exam_date_set: { exam: string; surface: string; choice: string; days_away: number }
+  exam_date_skipped: { exam: string; surface: string }
   flashcard_reviewed: { concept: string; kind: string }
   streak_extended: { length: number; longest: number }
   xp_earned: { amount: number; total: number }
@@ -472,6 +488,23 @@ export function trackQuizStarted(params: AnalyticsEventMap['quiz_started']) {
 
 export function trackQuestionAnswered(params: AnalyticsEventMap['question_answered']) {
   track('question_answered', params)
+}
+
+/** A question answered on its own page; `first` comes from `reachMilestone('first_question_page_answer')`. */
+export function trackQuestionPageAnswered(params: Omit<AnalyticsEventMap['question_page_answered'], 'first'>) {
+  track('question_page_answered', { ...params, first: reachMilestone('first_question_page_answer') })
+}
+
+export function trackExamDateAsked(params: AnalyticsEventMap['exam_date_asked']) {
+  track('exam_date_asked', params)
+}
+
+export function trackExamDateSet(params: AnalyticsEventMap['exam_date_set']) {
+  track('exam_date_set', params)
+}
+
+export function trackExamDateSkipped(params: AnalyticsEventMap['exam_date_skipped']) {
+  track('exam_date_skipped', params)
 }
 
 export function trackQuizCompleted(params: AnalyticsEventMap['quiz_completed']) {

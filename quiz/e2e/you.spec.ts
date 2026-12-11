@@ -238,12 +238,66 @@ test.describe('You, on a phone', () => {
     await expect(sheet).toContainText('It came from a code, so it doesn’t renew and you won’t be charged.')
     await expect(sheet.getByRole('button', { name: 'Manage subscription' })).toHaveCount(0)
 
+    // Pro from a pass: it ends on its date, its invoice is on the billing page,
+    // and another pass can be added.
+    await page.route(`${PLACEHOLDER}/rest/v1/pro_pass_purchases*`, route => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{ pass: '3m', months: 3, amount_total: 2500, currency: 'usd', pro_until: '2099-03-03T00:00:00Z', created_at: '2098-12-03T00:00:00Z' }]),
+    }))
+    await page.goto('/settings')
+    await expect(page.getByTestId('settings-pro')).toContainText('Pass', { timeout: 30_000 })
+    await page.getByTestId('settings-pro').click()
+    await expect(sheet).toContainText('It’s a pass, so it doesn’t renew')
+    await expect(sheet).toContainText('3-month pass, bought')
+    await expect(sheet.getByRole('button', { name: 'See invoices' })).toBeVisible()
+    await sheet.getByTestId('pro-sheet-more').click()
+    await expect(page.getByTestId('upgrade-price')).toContainText('$25', { timeout: 30_000 })
+    await expect(page.getByTestId('upgrade-plan-monthly')).toHaveCount(0)
+    await expect(page.getByTestId('upgrade-pass-note')).toContainText('added to the Pro you have')
+    await page.unroute(`${PLACEHOLDER}/rest/v1/pro_pass_purchases*`)
+
     // Retries over, subscription left open: Upgrade offers the bill, not a second checkout.
     row = { ...paid, status: 'inactive' }
     await page.goto('/upgrade')
     await expect(page.getByTestId('upgrade-payment-failed')).toContainText('Pro is off', { timeout: 30_000 })
     await expect(page.getByTestId('upgrade-get-pro')).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Have a code?' })).toHaveCount(0)
+  })
+
+  test('Upgrade sells a 3- or 6-month pass beside the monthly subscription', async ({ page }) => {
+    await account(page)
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, OPTIONS' }
+    let asked: unknown = null
+    const free = { tier: 'free', status: 'inactive', current_period_end: null, stripe_subscription_id: null }
+    await page.route(`${PLACEHOLDER}/rest/v1/user_subscriptions*`, route => {
+      const single = (route.request().headers()['accept'] ?? '').includes('vnd.pgrst.object')
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(single ? free : [free]) })
+    })
+    await page.route(`${PLACEHOLDER}/functions/v1/stripe-create-checkout`, route => {
+      if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 200, headers: cors })
+      asked = route.request().postDataJSON()
+      return route.fulfill({ status: 409, headers: cors, contentType: 'application/json', body: JSON.stringify({ error: 'x', code: 'has_subscription' }) })
+    })
+    await page.goto('/upgrade')
+    const buy = page.getByTestId('upgrade-get-pro')
+    await expect(buy).toHaveText('Get Pro', { timeout: 30_000 })
+    await expect(page.getByTestId('upgrade-price')).toContainText('$10a month')
+
+    await page.getByTestId('upgrade-plan-6m').click()
+    await expect(page.getByTestId('upgrade-plan-6m')).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('upgrade-price')).toContainText('$50for 6 months')
+    await expect(page.getByTestId('upgrade-pass-note')).toContainText('Pro on every exam for 6 months from the day you pay.')
+    await expect(page.getByTestId('upgrade-terms')).toContainText('doesn’t renew')
+    await expect(buy).toHaveText('Buy the 6-month pass')
+
+    await buy.click()
+    await expect(page.getByRole('alert')).toContainText('This account pays for Pro monthly.')
+    expect(asked).toEqual({ plan: '6m' })
+
+    // An address can open on a pass.
+    await page.goto('/upgrade?plan=3m')
+    await expect(page.getByTestId('upgrade-get-pro')).toHaveText('Buy the 3-month pass', { timeout: 30_000 })
   })
 
   test('a visitor’s You works from the browser, with Sign in for what an account holds', async ({ page }) => {

@@ -16,6 +16,7 @@ BIN="$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)"
 # The migrations each test loads, in order (the stub first).
 declare -A NEEDS=(
   [gem_economy]="20260523_user_gems 20260523_user_cosmetics 20260430_quiz_sessions 20260522_quiz_sessions_rename_columns 20260706_user_streaks 20261130_gem_economy"
+  [pro_passes]="20260523_user_subscriptions 20261207_subscription_cancel_at_period_end 20261211_pro_passes"
   [drop_actuaria]="20260523_user_gems 20260523_user_cosmetics 20260523_user_subscriptions 20260706_user_streaks 20260710_leagues 20260929_actuaria 20260930_actuaria_crews 20261001_actuaria_pro 20261002_actuaria_approved 20261111_drop_actuaria"
 )
 

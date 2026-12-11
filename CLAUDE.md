@@ -614,6 +614,12 @@ before touching that area**:
   theming, the shallow type scale, the semantic state-colour map, spacing/radius/elevation,
   component & overlay patterns, motion, and a11y. Read before adding or restyling UI so new
   work stays consistent, minimalistic, and hierarchy-aware.
+- `docs/pro-passes.md` — **Pro passes**: beside the $10 monthly subscription, Pro for 3 months
+  ($25) or 6 months ($50) paid once, so a candidate can expense it. The plans the Upgrade page
+  draws are `lib/proPlans.ts`; the server sells them through `supabase/functions/_shared/pass.ts`
+  (one-time Stripe Checkout with an invoice) and applies each once with the `grant_pro_pass` SQL
+  function, which adds the months after any Pro left and never touches a live subscription. Read
+  before touching `stripe-*`, `useSubscription`, `lib/subscription.ts` or the Upgrade page's price.
 - `docs/store.md` — the **Store** (`/store`, a row of You; its header is the
   Resources page's — a search bar and one switch, the exam in focus or All exams; an exam with
   regional syllabi like Exam 6 opens on the region of the page in focus — `lib/storeExams.ts`): real products

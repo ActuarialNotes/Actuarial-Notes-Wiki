@@ -43,6 +43,12 @@ export interface SubscriptionFields {
   paymentDue: boolean
   /** Cancelled on the billing page; paid, and Pro, until the period ends. */
   endsAtPeriodEnd: boolean
+  /**
+   * Pro that isn't billed, on an account that has bought a pass (3 or 6
+   * months, paid once — lib/proPlans.ts): it ends on its date, and the billing
+   * page holds the pass's invoice.
+   */
+  fromPass: boolean
   currentPeriodEnd: string | null
 }
 
@@ -53,6 +59,7 @@ export const NO_SUBSCRIPTION: SubscriptionFields = {
   hasBilling: false,
   paymentDue: false,
   endsAtPeriodEnd: false,
+  fromPass: false,
   currentPeriodEnd: null,
 }
 
@@ -69,20 +76,26 @@ export function isActivePro(tier: string, status: string, periodEnd: string | nu
   return new Date(periodEnd).getTime() > now
 }
 
-export function readSubscription(row: SubscriptionRow | null, now = Date.now()): SubscriptionFields {
+/**
+ * The row, read. `boughtPass`: the account has a pass on record
+ * (`pro_pass_purchases`), which says where unbilled Pro came from.
+ */
+export function readSubscription(row: SubscriptionRow | null, now = Date.now(), boughtPass = false): SubscriptionFields {
   if (!row) return NO_SUBSCRIPTION
   const tier: SubscriptionTier = row.tier === 'premium' ? 'premium' : 'free'
   const status: SubscriptionStatus = (STATUSES as readonly string[]).includes(row.status)
     ? row.status as SubscriptionStatus
     : 'inactive'
   const hasBilling = !!row.stripe_subscription_id && tier === 'premium' && status !== 'canceled'
+  const isPro = isActivePro(tier, status, row.current_period_end, now)
   return {
     tier,
     status,
-    isPro: isActivePro(tier, status, row.current_period_end, now),
+    isPro,
     hasBilling,
     paymentDue: hasBilling && (status === 'past_due' || status === 'inactive'),
     endsAtPeriodEnd: hasBilling && row.cancel_at_period_end === true,
+    fromPass: boughtPass && isPro && !hasBilling,
     currentPeriodEnd: row.current_period_end,
   }
 }

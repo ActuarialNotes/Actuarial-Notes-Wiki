@@ -207,11 +207,18 @@ Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first. An entry not yet reviewed by the maintainer says so; it
 stands until they decide.
 
-By screen: **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Gem Shop** 2026-11-30 · **Upgrade page** 2026-12-11, 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-11 · Upgrade price card, passes · *Not yet reviewed.* The price card's figure is the
+  chosen plan's ("$25 for 3 months"); rows **Monthly**, **3-month pass**, **6-month pass**, a
+  pass's row "$8.33 a month, paid once"; buttons **Get Pro**, **Buy the 3-month pass**, **Buy the
+  6-month pass**; a pass's terms "One payment through Stripe, and it doesn't renew. Stripe emails
+  you an invoice to expense." Settings' row reads **Pass**, its sheet **See invoices** and **Add
+  months with a pass**. → A pass is named by its length ("3-month pass"), never "plan" or
+  "bundle"; no discount language beside it (Selling Pro, rule 5).
 - 2026-11-30 · Gem Shop, items · *Not yet reviewed.* The tab is **Items**, its shelves **Hats**,
   **Glasses** and **Necklaces**; an owned item worn reads "Take it off". Each item has one deadpan
   line, as a character does: Beanie "For the walk to the test centre in February.", Party Hat "For

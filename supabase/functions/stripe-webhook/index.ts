@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno'
 import { LIVE_STATUSES, customerIdOf, subscriptionRow, writeSubscriptionRow } from '../_shared/subscription.ts'
+import { grantPass, passOf } from '../_shared/pass.ts'
 
 // Comments
 // Stripe webhooks come from Stripe's servers, not the browser — no CORS, no
@@ -35,7 +36,8 @@ async function syncSubscription(
   }
 
   // The row holds one subscription. An event about an older one that has ended
-  // (a customer can have had two) must not overwrite a newer one's Pro.
+  // (a customer can have had two) must not overwrite a newer one's Pro, nor a
+  // pass or access key bought since (their rows hold no subscription id).
   if (!LIVE_STATUSES.has(subscription.status)) {
     const { data: current } = await admin
       .from('user_subscriptions')
@@ -43,7 +45,7 @@ async function syncSubscription(
       .eq('user_id', userId)
       .maybeSingle()
     const stored = (current?.stripe_subscription_id as string | null | undefined) ?? null
-    if (stored && stored !== subscription.id) {
+    if (stored !== subscription.id) {
       console.warn('webhook: ignoring ended subscription', subscription.id, '; the row holds', stored)
       return
     }
@@ -89,9 +91,19 @@ Deno.serve(async (req: Request) => {
 
   try {
     switch (event.type) {
-      case 'checkout.session.completed': {
+      case 'checkout.session.completed':
+      case 'checkout.session.async_payment_succeeded': {
         const session = event.data.object as Stripe.Checkout.Session
-        if (session.mode === 'subscription' && session.subscription) {
+        if (passOf(session)) {
+          // A pass: applied once its payment has cleared (a card at once; a
+          // bank debit later, with async_payment_succeeded).
+          const userId = session.metadata?.supabase_user_id
+          if (!userId) {
+            console.error('webhook: pass checkout', session.id, 'has no user')
+            break
+          }
+          await grantPass(admin, session, userId)
+        } else if (session.mode === 'subscription' && session.subscription) {
           const subId = typeof session.subscription === 'string'
             ? session.subscription
             : session.subscription.id

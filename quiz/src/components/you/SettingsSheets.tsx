@@ -3,6 +3,7 @@
 
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Copy, Download } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { TRACKS } from '@/data/tracks'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { SKILL_ASSET, connectorUrl } from '@/lib/aiConnector'
@@ -363,13 +364,14 @@ export function PasswordSheet({
 }
 
 /**
- * The account's Pro: when it renews or ends, and the way to the billing page
- * when it is paid for (`proSheetText` in lib/you.ts says which).
+ * The account's Pro: when it renews or ends, the way to the billing page when
+ * it is paid for, and to another pass when its Pro has an end (`proSheetText`
+ * in lib/you.ts says which).
  */
 export function ProSheet({
   text, onManage, onClose,
 }: {
-  text: { lines: string[]; manage: boolean }
+  text: { lines: string[]; manage: boolean; manageLabel: string; more: boolean }
   /** Opens the billing page; resolves false when it couldn't. */
   onManage: () => Promise<boolean>
   onClose: () => void
@@ -393,8 +395,18 @@ export function ProSheet({
             void onManage().then(ok => { if (!ok) { setBusy(false); setFailed(true) } })
           }}
         >
-          {busy ? 'Opening…' : 'Manage subscription'}
+          {busy ? 'Opening…' : text.manageLabel}
         </Button>
+      )}
+      {text.more && (
+        <Link
+          to="/upgrade?plan=3m"
+          onClick={onClose}
+          className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full')}
+          data-testid="pro-sheet-more"
+        >
+          Add months with a pass
+        </Link>
       )}
     </Popup>
   )

@@ -28,6 +28,7 @@ import { DAILY_PLAN_EMAIL_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
 import { openBillingPage } from '@/lib/billing'
 import { DEFAULT_SESSION_LENGTH, PLAN_LENGTH, SESSION_CHOICES, withLength, type SessionChoice } from '@/lib/todaySession'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
+import { purchaseLine } from '@/lib/proPlans'
 import { YOU_PATH, dailyEmailValue, examDateValue, proRowValue, proSheetText, readerName, signInProvider, soundValue } from '@/lib/you'
 import { todayISO } from '@/lib/studyPlan'
 import { ExamLogo } from '@/components/ExamLogo'
@@ -58,13 +59,16 @@ type Sheet =
   | 'name' | 'email' | 'password' | 'pro'
   | 'export' | 'reset' | 'delete'
 
+/** "March 3, 2027", in the reader's own way of writing dates. */
+const longDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+
 export default function Settings() {
   const navigate = useNavigate()
   const { user, loading: authLoading, signOut } = useAuth()
   const { theme, toggleTheme } = useTheme()
   const sound = useSoundEffects()
   const xp = useXp()
-  const { isPro, isBetaTester, hasBilling, paymentDue, endsAtPeriodEnd, currentPeriodEnd, loading: subLoading } = useSubscription()
+  const { isPro, isBetaTester, hasBilling, paymentDue, endsAtPeriodEnd, fromPass, passes, currentPeriodEnd, loading: subLoading } = useSubscription()
   const emailPrefs = useEmailPrefs()
   const { changePassword, updateProfile, resetHistory, deleteAccount, accountState } = useSettings()
   const { examRows, targetDates, selectedTrack, setSelectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
@@ -93,7 +97,7 @@ export default function Settings() {
   const name = readerName(user)
   const provider = signInProvider(user)
   const track = TRACKS.find(t => t.key === selectedTrack) ?? TRACKS[0]
-  const proValue = proRowValue({ isPro, isBetaTester, hasBilling, paymentDue })
+  const proValue = proRowValue({ isPro, isBetaTester, hasBilling, paymentDue, fromPass })
   const openExam = exams.find(s => wikiExamIdToProgressKey(s.examId) === examKey) ?? null
 
   const setExamStatus = (key: string, status: 'completed' | 'not_started') =>
@@ -277,9 +281,9 @@ export default function Settings() {
             hasBilling,
             paymentDue,
             endsAtPeriodEnd,
-            date: currentPeriodEnd
-              ? new Date(currentPeriodEnd).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
-              : null,
+            fromPass,
+            passes: passes.filter(p => p.pro_until).map(p => purchaseLine(p, longDate)),
+            date: currentPeriodEnd ? longDate(currentPeriodEnd) : null,
           })}
           onManage={() => openBillingPage()}
           onClose={close}

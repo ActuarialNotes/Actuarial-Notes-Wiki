@@ -2,16 +2,38 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
 import { NO_SUBSCRIPTION, readSubscription, type SubscriptionFields, type SubscriptionRow } from '@/lib/subscription'
+import type { PassPurchase } from '@/lib/proPlans'
 
 export type { SubscriptionStatus, SubscriptionTier } from '@/lib/subscription'
 
-/** The account's plan: its row read (`lib/subscription.ts`), and beta status. */
+/** The account's plan: its row read (`lib/subscription.ts`), beta status and passes bought. */
 export interface SubscriptionState extends SubscriptionFields {
   isBetaTester: boolean
+  /** The passes the account bought, newest first (lib/proPlans.ts). */
+  passes: PassPurchase[]
   loading: boolean
 }
 
-const DEFAULT: SubscriptionState = { ...NO_SUBSCRIPTION, isBetaTester: false, loading: false }
+const DEFAULT: SubscriptionState = { ...NO_SUBSCRIPTION, isBetaTester: false, passes: [], loading: false }
+
+/**
+ * The account's passes. A database without the table yet (its migration is
+ * applied by hand) reads as none rather than failing the plan.
+ */
+async function loadPasses(userId: string): Promise<PassPurchase[]> {
+  const { data, error } = await supabase
+    .from('pro_pass_purchases')
+    .select('pass, months, amount_total, currency, pro_until, created_at')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+  if (error) {
+    console.warn('useSubscription: failed to load passes:', error.message)
+    return []
+  }
+  return (data ?? []) as PassPurchase[]
+}
+
+const applied = (passes: PassPurchase[]) => passes.some(p => !!p.pro_until)
 
 export function useSubscription(): SubscriptionState & { refresh: () => void } {
   const { user } = useAuth()
@@ -48,7 +70,8 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
         .select('id')
         .eq('user_id', userId)
         .maybeSingle(),
-    ]).then(([subResult, betaResult]) => {
+      loadPasses(userId),
+    ]).then(([subResult, betaResult, passes]) => {
       if (cancelled) return
       if (subResult.error) {
         console.warn('useSubscription: failed to load subscription:', subResult.error.message)
@@ -58,7 +81,7 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
       }
       const isBetaTester = !!betaResult.data
       const row = (subResult.data ?? null) as SubscriptionRow | null
-      setState({ ...readSubscription(row), isBetaTester, loading: false })
+      setState({ ...readSubscription(row, Date.now(), applied(passes)), isBetaTester, passes, loading: false })
     })
 
     return () => { cancelled = true }
@@ -75,7 +98,11 @@ export function useSubscription(): SubscriptionState & { refresh: () => void } {
         { event: '*', schema: 'public', table: 'user_subscriptions', filter: `user_id=eq.${userId}` },
         (payload: { new: Record<string, unknown> | null }) => {
           const row = payload.new as SubscriptionRow | null
-          setState(prev => ({ ...readSubscription(row), isBetaTester: prev.isBetaTester, loading: false }))
+          setState(prev => ({ ...prev, ...readSubscription(row, Date.now(), applied(prev.passes)), loading: false }))
+          // A pass applied by the webhook changes the row: read the passes again.
+          void loadPasses(userId).then(passes => {
+            setState(prev => ({ ...prev, ...readSubscription(row, Date.now(), applied(passes)), passes }))
+          })
         },
       )
       .subscribe()

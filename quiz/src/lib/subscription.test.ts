@@ -53,3 +53,15 @@ describe('readSubscription', () => {
     expect(readSubscription({ tier: 'premium', status: 'weird', current_period_end: null }, NOW).status).toBe('inactive')
   })
 })
+
+describe('a pass', () => {
+  const row = { tier: 'premium', status: 'active', current_period_end: LATER, stripe_subscription_id: null }
+  it('reads Pro with no bill, from a pass when one was bought', () => {
+    expect(readSubscription(row, NOW, true)).toMatchObject({ isPro: true, hasBilling: false, fromPass: true })
+    expect(readSubscription(row, NOW).fromPass).toBe(false)
+  })
+  it('is not a pass once it has ended, nor beside a subscription', () => {
+    expect(readSubscription({ ...row, current_period_end: EARLIER }, NOW, true).fromPass).toBe(false)
+    expect(readSubscription({ ...row, stripe_subscription_id: 'sub_1' }, NOW, true).fromPass).toBe(false)
+  })
+})

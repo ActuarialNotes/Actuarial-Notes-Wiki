@@ -20,6 +20,7 @@ import { AnalyticsArt, DebriefArt, HistoryArt, PodcastArt, ProjectArt, Spreadshe
 import { trackUpgradeClicked } from '@/lib/analytics'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { orderBenefits, type UpgradeBenefit } from '@/lib/upgradeBenefits'
+import { formatDollars, monthlyEquivalent, offeredPlans, passEnd, planById, planFromParam, type ProPlan, type ProPlanId } from '@/lib/proPlans'
 import { cn } from '@/lib/utils'
 
 // The screen is drawn in the redesign's system (docs/style-guide.md §13): the
@@ -133,12 +134,61 @@ const CHECKOUT_FAILED = 'Checkout didn’t open. Try again in a minute, or conta
 // stripe-create-checkout refuses a second subscription (`already_subscribed`).
 const ALREADY_SUBSCRIBED = 'This account already has a Pro subscription. Manage it from Settings.'
 const BILLING_FAILED = 'The billing page didn’t open. Try again in a minute, or contact us from Help.'
+// stripe-create-checkout refuses a pass to an account paying monthly (`has_subscription`).
+const HAS_SUBSCRIPTION = 'This account pays for Pro monthly. Cancel the subscription from Settings, and buy a pass once it has ended.'
 // A subscription whose retries are over but which wasn't cancelled: there is a
 // bill to pay, not a new checkout to start.
 const PAYMENT_FAILED = 'Your last payment didn’t go through, so Pro is off. Pay or update your card on the billing page to turn it back on.'
 
 /** Checkout's refusal of a second subscription, told apart from a failure. */
 class AlreadySubscribed extends Error {}
+/** Checkout's refusal of a pass beside a subscription. */
+class HasSubscription extends Error {}
+
+/** "March 11, 2027". */
+const longDate = (d: Date) => d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+
+/**
+ * The ways to pay, as a choice of rows in the price card (lib/proPlans.ts). The
+ * chosen one is outlined and ticked, and the foot's one button buys it.
+ */
+function PlanChoice({ plans, chosen, onChoose }: { plans: readonly ProPlan[]; chosen: ProPlan; onChoose: (id: ProPlanId) => void }) {
+  return (
+    <div role="radiogroup" aria-label="How to pay" className="flex flex-col gap-2" data-testid="upgrade-plans">
+      {plans.map(plan => {
+        const on = plan.id === chosen.id
+        const equivalent = monthlyEquivalent(plan)
+        return (
+          <button
+            key={plan.id}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => onChoose(plan.id)}
+            data-testid={`upgrade-plan-${plan.id}`}
+            className={cn(
+              OUTLINE_TILE,
+              'flex min-h-14 w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left',
+              on && 'border-foreground shadow-[inset_0_0_0_1px_hsl(var(--foreground))]',
+              FOCUS,
+            )}
+          >
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-[17px] font-semibold">{plan.name}</span>
+              {equivalent && <span className="text-[15px]">{equivalent}, paid once</span>}
+            </span>
+            <span className="shrink-0 text-[17px] font-semibold tabular-nums">
+              {formatDollars(plan.price)}{plan.months === null ? ' / month' : ''}
+            </span>
+            {on
+              ? <CheckMark className={cn('h-5 w-5 shrink-0', ACCENT_TEXT)} />
+              : <span className="h-5 w-5 shrink-0 rounded-full border-[1.5px] border-foreground/40" aria-hidden="true" />}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
 
 /** The redeem-beta-code function's errors, said the way a reader needs them. */
 function betaCodeMessage(raw: string): string {
@@ -154,7 +204,7 @@ export default function Upgrade() {
   const navigate = useNavigate()
   const back = useBack({ to: '/you', label: 'You' })
   const { user } = useAuth()
-  const { isPro, paymentDue, loading: subLoading } = useSubscription()
+  const { isPro, paymentDue, hasBilling, isBetaTester, currentPeriodEnd, loading: subLoading } = useSubscription()
   // A payment failed and the retries are over: Pro is off, but the account
   // still has its subscription, so the page offers the billing page.
   const owesPayment = paymentDue && !isPro
@@ -174,6 +224,13 @@ export default function Upgrade() {
   const [betaSubmitting, setBetaSubmitting] = useState(false)
   const [betaError, setBetaError] = useState<string | null>(null)
   const [betaSuccess, setBetaSuccess] = useState(false)
+  // The ways to pay this account can take, and the one chosen (`?plan=` opens on a pass).
+  const offered = offeredPlans({ isPro, hasBilling, paymentDue, isBetaTester })
+  const [planId, setPlanId] = useState<ProPlanId | null>(null)
+  const plan = offered.length > 0 ? planFromParam(planId ?? params.get('plan'), offered) : planById('monthly')
+  // With Pro that ends (a pass, a code), a pass adds its months after that date.
+  const extending = isPro && offered.length > 0
+  const proUntil = extending ? passEnd(plan.months ?? 0, currentPeriodEnd) : null
 
   async function handleBetaCode() {
     if (!user) {
@@ -228,7 +285,7 @@ export default function Upgrade() {
     try {
       const { data, error: invokeError } = await supabase.functions.invoke<{ url?: string; error?: string }>(
         'stripe-create-checkout',
-        { body: {} },
+        { body: { plan: plan.id } },
       )
       if (invokeError) {
         let msg = invokeError.message
@@ -242,6 +299,7 @@ export default function Upgrade() {
           } catch {}
         }
         if (code === 'already_subscribed') throw new AlreadySubscribed(msg)
+        if (code === 'has_subscription') throw new HasSubscription(msg)
         console.error('upgrade: invoke error:', invokeError)
         throw new Error(msg)
       }
@@ -250,7 +308,11 @@ export default function Upgrade() {
       window.location.assign(data.url)
     } catch (err) {
       console.error('upgrade: checkout failed:', err)
-      setError(err instanceof AlreadySubscribed ? ALREADY_SUBSCRIBED : CHECKOUT_FAILED)
+      setError(
+        err instanceof AlreadySubscribed ? ALREADY_SUBSCRIBED
+          : err instanceof HasSubscription ? HAS_SUBSCRIPTION
+          : CHECKOUT_FAILED,
+      )
       setSubmitting(false)
     }
   }
@@ -297,10 +359,17 @@ export default function Upgrade() {
           </div>
 
           <OutlineCard className="flex flex-col gap-5">
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-[64px] font-bold leading-none tracking-[-0.03em]">$10</span>
-              <span className="text-[20px] font-medium">a month</span>
+            <div className="flex items-baseline gap-2.5" data-testid="upgrade-price">
+              <span className="text-[64px] font-bold leading-none tracking-[-0.03em]">{formatDollars(plan.price)}</span>
+              <span className="text-[20px] font-medium">{plan.per}</span>
             </div>
+            {offered.length > 1 && <PlanChoice plans={offered} chosen={plan} onChoose={setPlanId} />}
+            {plan.months !== null && (
+              <p className="text-[15px] leading-normal" data-testid="upgrade-pass-note">
+                Pro on every exam for {plan.months} months
+                {proUntil ? `, added to the Pro you have: it runs to ${longDate(proUntil)}.` : ' from the day you pay.'}
+              </p>
+            )}
             <ul className="flex flex-col gap-3 text-[15px] leading-snug">
               {benefits.map(({ id, title }) => (
                 <li key={id} className="flex items-start gap-3">
@@ -393,7 +462,7 @@ export default function Upgrade() {
             </Button>
           </div>
         )}
-        {!isPro && !owesPayment && (
+        {offered.length > 0 && (
           <div className="sticky bottom-0 z-30 flex flex-col gap-2 border-t border-border bg-ground px-5 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3">
             {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
             <Button
@@ -408,9 +477,9 @@ export default function Upgrade() {
                   <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
                   Opening checkout…
                 </>
-              ) : user ? 'Get Pro' : 'Sign in to get Pro'}
+              ) : user ? plan.action : 'Sign in to get Pro'}
             </Button>
-            <p className="text-center text-[13px]">Secure checkout with Stripe. Cancel anytime.</p>
+            <p className="text-center text-[13px]" data-testid="upgrade-terms">{plan.terms}</p>
           </div>
         )}
       </div>

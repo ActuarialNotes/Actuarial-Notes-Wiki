@@ -118,33 +118,44 @@ export function soundValue(sound: { enabled: boolean; volume: number }): string 
 }
 
 /** What the Pro row says, which is also what pressing it does. */
-export type ProRowValue = 'Get Pro' | 'Manage' | 'Payment failed' | 'Beta tester' | 'From a code'
+export type ProRowValue = 'Get Pro' | 'Manage' | 'Payment failed' | 'Beta tester' | 'Pass' | 'From a code'
 
 /**
  * The Pro row, by plan. An account that pays through Stripe always gets a way
  * to the billing page (Manage, or Payment failed when a payment didn't go
  * through), even if it also redeemed a beta code: that page is where a reader
  * cancels. A failed payment is never "Get Pro", which would start a second
- * subscription beside the first. Pro from a code has no bill, so it says so.
+ * subscription beside the first. Pro from a pass or a code has no bill, so it
+ * says which.
  */
-export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBilling?: boolean; paymentDue?: boolean }): ProRowValue {
+export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBilling?: boolean; paymentDue?: boolean; fromPass?: boolean }): ProRowValue {
   if (plan.paymentDue) return 'Payment failed'
   if (!plan.isPro) return 'Get Pro'
   if (plan.hasBilling) return 'Manage'
-  return plan.isBetaTester ? 'Beta tester' : 'From a code'
+  if (plan.isBetaTester) return 'Beta tester'
+  return plan.fromPass ? 'Pass' : 'From a code'
 }
 
 /**
- * What the Pro sheet says, and whether it has the billing page's button.
- * `date` is the period's end, already printed (null when the row has none).
+ * What the Pro sheet says, and whether it has the billing page's button
+ * (`manage`, with `manageLabel` on it) and a way to buy another pass (`more`).
+ * `date` is the period's end, already printed (null when the row has none);
+ * `passes` the passes bought, each a line already written (`purchaseLine`).
  */
 export function proSheetText(plan: {
   isPro: boolean
   hasBilling: boolean
   paymentDue: boolean
   endsAtPeriodEnd: boolean
+  fromPass?: boolean
+  passes?: string[]
   date: string | null
-}): { lines: string[]; manage: boolean } {
+}): { lines: string[]; manage: boolean; manageLabel: string; more: boolean } {
+  const text = proSheetLines(plan)
+  return { manageLabel: 'Manage subscription', more: false, ...text }
+}
+
+function proSheetLines(plan: Parameters<typeof proSheetText>[0]): { lines: string[]; manage: boolean; manageLabel?: string; more?: boolean } {
   const { date } = plan
   if (plan.paymentDue) {
     return {
@@ -172,12 +183,25 @@ export function proSheetText(plan: {
       manage: true,
     }
   }
+  if (plan.fromPass) {
+    return {
+      lines: [
+        ...(date ? [`Pro ends ${date}.`] : []),
+        'It’s a pass, so it doesn’t renew and you won’t be charged again. Its invoice is on the billing page.',
+        ...(plan.passes ?? []),
+      ],
+      manage: true,
+      manageLabel: 'See invoices',
+      more: true,
+    }
+  }
   return {
     lines: [
       ...(date ? [`Pro ends ${date}.`] : []),
       'It came from a code, so it doesn’t renew and you won’t be charged.',
     ],
     manage: false,
+    more: true,
   }
 }
 

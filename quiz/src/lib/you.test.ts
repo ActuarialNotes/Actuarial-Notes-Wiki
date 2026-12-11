@@ -139,6 +139,8 @@ describe('the values on the Settings rows', () => {
     expect(proSheetText(base)).toEqual({
       lines: ['Renews March 3, 2027.', 'Change your card, switch plans or cancel on the billing page.'],
       manage: true,
+      manageLabel: 'Manage subscription',
+      more: false,
     })
     const cancelled = proSheetText({ ...base, endsAtPeriodEnd: true })
     expect(cancelled.lines[0]).toBe('Pro ends March 3, 2027. You won’t be charged again.')
@@ -150,6 +152,20 @@ describe('the values on the Settings rows', () => {
     expect(gift.manage).toBe(false)
     expect(gift.lines).toEqual(['Pro ends March 3, 2027.', 'It came from a code, so it doesn’t renew and you won’t be charged.'])
     expect(proSheetText({ ...base, hasBilling: false, date: null }).lines).toHaveLength(1)
+    expect(gift.more).toBe(true)
+  })
+  it('says a pass ends on its date, with its invoices and a way to add months', () => {
+    const pass = proSheetText({
+      isPro: true, hasBilling: false, paymentDue: false, endsAtPeriodEnd: false, fromPass: true,
+      passes: ['3-month pass, bought December 11, 2026, $25 USD'], date: 'March 11, 2027',
+    })
+    expect(pass.lines[0]).toBe('Pro ends March 11, 2027.')
+    expect(pass.lines[1]).toMatch(/doesn’t renew/)
+    expect(pass.lines).toContain('3-month pass, bought December 11, 2026, $25 USD')
+    expect(pass).toMatchObject({ manage: true, manageLabel: 'See invoices', more: true })
+    expect(proRowValue({ isPro: true, isBetaTester: false, fromPass: true })).toBe('Pass')
+    expect(proRowValue({ isPro: true, isBetaTester: false, hasBilling: true, fromPass: true })).toBe('Manage')
+    expect(proRowValue({ isPro: false, isBetaTester: false, fromPass: true })).toBe('Get Pro')
   })
   it('names who signs in an account that has no password', () => {
     expect(signInProvider({ app_metadata: { provider: 'google' } })).toBe('Google')

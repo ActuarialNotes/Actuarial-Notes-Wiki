@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno'
 import { LIVE_STATUSES, subscriptionRow, writeSubscriptionRow } from '../_shared/subscription.ts'
+import { grantPass, passOf } from '../_shared/pass.ts'
 
 // Post-payment sync fallback: called by the frontend after Stripe redirects back
 // to the app. Bridges the gap when webhooks are slow or not yet configured.
@@ -85,6 +86,15 @@ Deno.serve(async (req: Request) => {
       if (!ownsSession) {
         console.error('stripe-sync-session: session does not belong to user', user.id)
         return json({ error: 'That checkout belongs to a different account. Sign in with the account you paid with.' }, 403)
+      }
+
+      // A pass: applied here if the webhook hasn't yet (grant_pro_pass counts a
+      // checkout once, whichever gets there first).
+      if (passOf(session)) {
+        const { result, proUntil } = await grantPass(admin, session, user.id)
+        return json(result === 'applied'
+          ? { synced: true, tier: 'premium', status: 'active', currentPeriodEnd: proUntil }
+          : { synced: false, reason: result })
       }
 
       if (session.payment_status !== 'paid' || session.mode !== 'subscription' || !session.subscription) {

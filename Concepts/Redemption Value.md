@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ec1a0f1a71127300604bec8775331ced7b22c58de44ed99a9843708bd9593ff5
+  content_hash: sha256:e27540a3028beb118d2cf79f67bc5dfd1f8e2adbaecfe94b8b58b163cb3b2530
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.384-385, p.396, p.421, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
@@ -15,21 +15,30 @@ verification:
   log: .verify/Concepts/Redemption Value.md
 ---
 
-The **redemption value** $C$ is the amount paid to the bondholder at maturity (when the bond is "redeemed"). For most bonds, the redemption value equals the [[Face Value]] ($C = F$, called redemption **at par**). However, redemption can occur at a premium ($C > F$) or discount ($C < F$). That describes $C$ against $F$; whether the bond is *bought* at a [[Premium|premium]] or [[Discount|discount]] compares the price $P$ with $C$.
-
-- The basic bond price formula uses $C$ as the terminal payment:
-
-> $$P = Fr \cdot a_{\overline{n}|j} + C \cdot v^n$$
-
-- For [[Callable Bond]]s, the redemption value may vary by call date, and the buyer must calculate the worst-case yield (minimum yield) to determine the appropriate price.
-
 ![[Media/Figures/Redemption_Value.svg|340]]
 
-> [!example]- Bond Redeemable at a Premium {Example}
-> A $1{,}000$ face bond with 6% annual coupons matures in 5 years with redemption at $1{,}050$. Price at yield $7\%$.
+The **Redemption Value** of a [[Bonds|bond]], $C$, is the amount paid to the bondholder on the date the bond is redeemed, together with the last [[Coupon|coupon]]. Unless a question says otherwise, it equals the [[Face Value|face value]] $F$, and the bond is redeemed at par.
+
+At a [[Yield Rate|yield rate]] $i$ per coupon period, with $n$ coupon periods to the redemption date, the present value of the redemption value is
+
+> $$C\,v^n$$
+
+- $v = \frac{1}{1+i}$.
+
+The [[Bond Price|price]] of the bond, or its [[Book Value|book value]] with $n$ coupons left, is this plus the present value of the coupons, $Fr\,a_{\overline{n}|i} + C\,v^n$. The coupon $Fr$ is calculated on the face value, never on $C$. At a fixed yield rate, changing the coupon changes the price only through $Fr\,a_{\overline{n}|i}$, and $C\,v^n$ is unchanged.
+
+> [!example]- What is the price of this bond at a yield rate of 5% effective? {Example}
+> A $\$1{,}000$ par bond pays coupons semiannually at an annual coupon rate of 6% and is redeemed at 105% of par at the end of 15 years.
 >
 > > [!answer]-
-> > $P = 1000(0.06) \cdot a_{\overline{5}|7\%} + 1050(1.07)^{-5} = 60(4.1002) + 1050(0.712986)$
-> > $= 246.01 + 748.64 = 994.65$
-> >
-> > The bond is redeemable at a premium ($C = 1{,}050 > F$) but is bought at a discount ($P = 994.65 < C$): its modified coupon rate $g = 60/1{,}050 = 5.71\%$ is below the 7% yield.
+> > - The coupon is $1{,}000 \times 0.03 = 30$ per half-year, and $C = 1.05 \times 1{,}000 = 1{,}050$.
+> > - The yield per half-year is $i = (1.05)^{1/2} - 1 = 2.4695\%$, over $n = 30$ half-years.
+> > - The redemption value is worth $C\,v^{30} = 1{,}050\,(1.05)^{-15} = 505.07$.
+> > - The coupons are worth $30\,a_{\overline{30}|i} = 30 \times 21.015643 = 630.47$.
+> > - The price is $630.47 + 505.07 = 1{,}135.54$.
+
+## Redeemed at a premium or a discount
+
+A bond with $C > F$ is redeemable at a premium, and one with $C < F$ at a discount. This compares $C$ with $F$. Whether the bond is *bought* at a [[Premium|premium]] or a [[Discount|discount]] compares the price $P$ with $C$. The bond in the example is redeemable at a premium, and it is also bought at a premium of $85.54$, because $P > C$.
+
+A [[Callable Bond|callable bond]] can be redeemed before maturity. Its redemption value on a call date is the [[Call Price|call price]] for that date.

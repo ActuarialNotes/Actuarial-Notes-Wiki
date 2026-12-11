@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:867dc04a457b03f71c0b6b60c61da67fd54227faf439673e3d653cb15fcd119e
+  content_hash: sha256:a8a5f42d228bfa8af909b80623ef974de7acc181679f1460ccfb4686872be42b
   sources:
     - "SOA Financial Mathematics Exam syllabus, December 2026, Topic 4 Bonds (15-25%), learning outcome a), PDF p.4, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "SOA Exam FM Sample Questions (rev. Aug 2026), Q 43, questions PDF p.20, sha256:d20b5cf2b78cb4cddb3dc556e0df62c40b7d510b7941b546809cc58c4b71a069 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
@@ -17,20 +17,30 @@ verification:
   log: .verify/Concepts/Call Premium.md
 ---
 
-The **call premium** is the amount by which the [[Call Price]] of a [[Callable Bond]] exceeds its [[Face Value]]:
-
-> $$\text{Call Premium} = \text{Call Price} - \text{Face Value}$$
-
-- It compensates the bondholder for giving up future coupon income if the bond is called early.
-- The call premium typically declines as the call date approaches maturity, eventually reaching zero at maturity (where call price = face value).
-- From the issuer's perspective, the call premium is a cost of the call option. Higher call premiums make bonds more attractive to investors but increase the issuer's redemption cost.
-
 ![[Media/Figures/Call_Premium.svg|340]]
 
-> [!example]- Identifying the Call Premium {Example}
-> A bond with $1{,}000$ face value is callable at $1{,}030$ after 2 years and at $1{,}015$ after 4 years.
+The **Call Premium** of a [[Callable Bond|callable bond]] is the amount by which its [[Call Price|call price]] exceeds its [[Face Value|face value]] $F$. On a call date where the call price is $C_m$, the call premium is
+
+> $$C_m - F$$
+
+It is paid to the bondholder as part of the call price when the bond is called. A call schedule often starts with a high call premium that falls on later call dates, down to none at maturity.
+
+> [!example]- A $\$1{,}000$ bond is callable at $1{,}030$ after 2 years and at $1{,}015$ after 4 years. What is the call premium on each date? {Example}
+> - After 2 years the call premium is $1{,}030 - 1{,}000 = 30$.
+> - After 4 years it is $1{,}015 - 1{,}000 = 15$.
+
+## Call price quoted with a call premium
+
+A call price is often stated as the face value plus a call premium, or as a percentage of the face value. A bond callable at $102$ per $100$ of face value has a call premium of 2% of face, and a bond callable "at $100$ over par" has a call premium of $100$. The call price, premium included, is the redemption value used to price the bond to that call date.
+
+> [!example]- What does an early call of this bond pay, and what is its price to the earliest call? {Example}
+> A 10-year bond with face value $\$1{,}100$ pays coupons semiannually at an annual coupon rate of 4%. It can be called at $100$ over par on any coupon date from the end of year 5. The yield is 5% convertible semiannually.
 >
 > > [!answer]-
-> > Call premium at year 2: $1030 - 1000 = 30$.
-> > Call premium at year 4: $1015 - 1000 = 15$.
-> > The declining call premium schedule gives the issuer an increasing financial incentive to delay calling, while protecting the investor if called early.
+> > - An early call pays the coupon of $1{,}100 \times 0.02 = 22$ and the call price of $1{,}100 + 100 = 1{,}200$.
+> > - The earliest call is after 10 half-years, at $i = 2.5\%$.
+> > - The coupons are worth $22\,a_{\overline{10}|0.025} = 192.545$, and the call price is worth $1{,}200\,(1.025)^{-10} = 937.438$.
+> > - The price to that call is $192.545 + 937.438 = 1{,}129.98$.
+
+> [!trap] Call premium versus buying at a premium
+> A call premium is part of what the issuer pays on a call. A bond bought at a [[Premium|premium]] is one whose price exceeds its redemption value. A bond with a call premium can still be bought at a discount, as the one above is against its call price of $1{,}200$.

@@ -1,9 +1,12 @@
 # Question formats: what the exams set, and the plan to match them
 
-Roadmap **L37** (proposed 2026-12-12). This document reviews the question formats the SOA and
-the CAS set today, sets them against what the quiz app can serve, and plans the formats still
-missing. Nothing in it is built yet. Until a phase lands, `.claude/skills/question-writer/references/formats.md`
-describes what the app does.
+Roadmap **L37** (proposed and approved 2026-12-12). This document reviews the question formats
+the SOA and the CAS set today, sets them against what the quiz app can serve, and plans the
+formats still missing. Phase 0 is built; until a later phase lands,
+`.claude/skills/question-writer/references/formats.md` describes what the app does.
+
+A clickable demo of the four formats, each with its question file, was published for review
+before Phases 1 to 5 are built (an artifact, not in the repo; Claude can republish it).
 
 ## 1. What the exams set
 
@@ -271,7 +274,7 @@ Each phase changes these together. A type is not done until each row is done or 
 
 Ordered by how many exams a format is on, and by cost.
 
-**Phase 0: the record, and the percent sign.** Small, and true on its own.
+**Phase 0: the record, and the percent sign.** ✅ Built 2026-12-12.
 - Strip a trailing `%` in `normalizeAnswerText` (every free entry gains it).
 - Update `data/examSittingDetails.ts`: Enhanced Matching on Exams 5, 7 and 9 for the April/May
   2027 sitting, and PCPA's exam's four types.
@@ -305,9 +308,9 @@ item types goes into each sitting's syllabus refresh (`docs/syllabus-pipeline.md
 
 ## 6. Decisions for the maintainer
 
-Proposed in the roadmap's §6.1; sessions build with the default meanwhile.
+Settled by the maintainer on 2026-12-12: every default below was accepted.
 
-| ID | Decision | Default meanwhile |
+| ID | Decision | Settled |
 |---|---|---|
 | D43 | How the app scores the new types: all or nothing (the FAQ's rule for Multiple Selection, the MAS summaries' for every item), or partial credit by piece on Exams 5 to 9, where no source says | All or nothing in the score; each piece marked right or wrong in the feedback |
 | D44 | Move the vault's faked matching questions to the new type, which stales their fact check | Yes for the CAS banks that list matching (7 questions); no for ATPA and PA |

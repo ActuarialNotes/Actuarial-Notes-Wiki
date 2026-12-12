@@ -109,13 +109,17 @@ export interface QuestionFilter {
 
 export type SelfGrade = 'correct' | 'partial' | 'incorrect'
 
-// Normalize a free-entry answer for comparison: strip whitespace and common
-// currency/formatting characters ($, €, £, commas), then if parseable as a
-// number round to 4 decimal places so "3400", "$3,400", and "3,400" all compare
-// equal, and "3.670" and "3.67" compare equal.
+// Normalize a free-entry answer for comparison: strip whitespace, common
+// currency/formatting characters ($, €, £, commas) and a trailing percent sign,
+// then if parseable as a number round to 4 decimal places so "3400", "$3,400",
+// and "3,400" all compare equal, "3.670" and "3.67" compare equal, and "3.6%"
+// and "3.6" compare equal. The % is a unit the question already prints beside
+// the blank (the CAS's New Item Types FAQ: "________% … type in a value like
+// '3.6'"), so it never changes the number; "0.036" is still not "3.6%"
+// (docs/question-formats.md, D45).
 export function normalizeAnswerText(s: string): string {
   const trimmed = s.trim()
-  const stripped = trimmed.replace(/[$€£,]/g, '')
+  const stripped = trimmed.replace(/[$€£,]/g, '').replace(/\s*%$/, '')
   const num = Number(stripped)
   if (stripped !== '' && !isNaN(num)) {
     return String(Math.round(num * 10000) / 10000)

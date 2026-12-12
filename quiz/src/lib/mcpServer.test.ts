@@ -391,7 +391,7 @@ describe('what the endpoint mirrors from the app', () => {
   })
 
   it('normalises answers and objectives exactly as parser.ts does', () => {
-    for (const s of ['$3,400', '3400.00001', '3.670', ' Payroll ', '€1,000', 'abc']) expect(mcpNormalizeAnswer(s), s).toBe(normalizeAnswerText(s))
+    for (const s of ['$3,400', '3400.00001', '3.670', ' Payroll ', '€1,000', 'abc', '3.6%', '+4.477 %', '% change']) expect(mcpNormalizeAnswer(s), s).toBe(normalizeAnswerText(s))
     for (const s of ['A. Ratemaking', 'ratemaking', '  B.  Estimating   Claim Liabilities ']) expect(mcpObjectiveKey(s), s).toBe(objectiveKey(s))
   })
 

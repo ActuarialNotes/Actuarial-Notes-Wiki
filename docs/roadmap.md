@@ -451,7 +451,11 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   types (`multiple-select`, `fill-in`, `matching`, `point-click`), each marked all or nothing as
   the CAS's FAQ and MAS summaries say, built in six phases from the % fix to converting the CAS's
   own sample items. No released paper has these formats (the bank's CAS papers end in 2019), so
-  the questions are the vault's own. Decisions D43–D46.
+  the questions are the vault's own. Decisions D43–D46, settled 2026-12-12 with the defaults.
+  **Approved 2026-12-12**; Phase 0 built the same day (a trailing % is ignored in every free
+  entry, in the app and the connector; the Dates and fees panel lists Enhanced Matching for 5, 7
+  and 9 and PCPA's exam's types). A clickable demo of the four formats was published for review
+  before Phases 1–5 are built.
 
 - **L36: exam credit and exemptions (proposed 2026-12-11).** Show a reader what their university
   courses, passed exams and designations already count for at the SOA, the CAS and the CIA, and stop
@@ -1207,7 +1211,7 @@ Shipped:
 | L29 | Anki export | ⬜ | Proposed | §3.4. The reader's deck. |
 | L30 | Readings in the daily study plan | 🟡 built 2026-11-29 | Built | §3.4; `study-plan-generation.md`, "Readings". A **Read** step on Today's card: the fewest readings covering the day's new concepts, a tick per row kept in the browser (`lib/readingRoutes.ts`). Open: "taught here" links on resource pages (Exam 6C first), a textbook choice, ticks on the account, the email. |
 | L35 | Quiz history | ✅ 2026-12-09 | Built, Pro | §3.4; `quiz-history.md`. Every finished quiz in a table (`/practice/history`) with its score, time and the figures for the rows shown, and its results screen opened again (`/practice/history/<id>`, `Review.tsx` in its past mode). Needs migration `20261209_quiz_history.sql` applied. |
-| L37 | The CAS's new question formats | ⬜ | Proposed | §3.4; `question-formats.md`. Multiple Selection, Fill in the Blank with several blanks, Matching, Point and Click; D43–D46. |
+| L37 | The CAS's new question formats | 🟡 Phase 0 built 2026-12-12 | Approved | §3.4; `question-formats.md`. Multiple Selection, Fill in the Blank with several blanks, Matching, Point and Click; D43–D46. |
 | — | Comprehension checks | 🗑 | — | Retired 2026-09-25. Collection happens at Level 1. Was P1.5; see R2. |
 | — | "Fading concepts" card | 🗑 | — | Removed. `lib/masteryAnalytics.ts` stays for the heatmap. Was P2.5. |
 | — | In-app "report this question" | ✅ | — | Built as part of VERIFY. What's left is operating it (V2). Was P2.3. |
@@ -1411,10 +1415,10 @@ Where a default is given, sessions build with it until the decision is made.
 | D40 | What a league **groups by and ranks by**: tier and weekly XP as built, or the exam's sitting and something nearer passing (concepts levelled, plan days kept) | `community-strategy.md` §2–3 | X14, G6 | Built leagues kept, closed to new members |
 | D41 | A live class's **platform, recording and conduct rules**: what is recorded and kept, who moderates, what joining shares | `community-strategy.md` §6 | X14 | Nothing live until decided |
 | D42 | With the quests gone (X17), **where a day's gems come from**: stickers pay gems (a new once-only payment in the database), the answers pay more, or the Gem Shop's prices come down | `gem-economy.md`, `stickers.md` | X17, X15 | Stickers pay nothing; the shop takes about eight times longer |
-| D43 | How the app scores the CAS's new item types: all or nothing, or partial credit by piece on Exams 5 to 9, where no source says | `question-formats.md` §6 | L37 | All or nothing; each piece marked in the feedback |
-| D44 | Move the vault's faked matching questions to the new type (stales their fact check) | `question-formats.md` §6 | L37 | Yes for the CAS banks that list matching (7); no for ATPA and PA |
-| D45 | Accept a percentage typed as a decimal; keep writing ordering questions for SOA and CAS banks | `question-formats.md` §6 | L37 | No, and no (existing ones stay) |
-| D46 | Build Enhanced Matching as plain matching until the CAS's samples show the difference | `question-formats.md` §6 | L37 | Yes |
+| D43 | How the app scores the CAS's new item types: all or nothing, or partial credit by piece on Exams 5 to 9, where no source says | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **all or nothing**; each piece marked in the feedback |
+| D44 | Move the vault's faked matching questions to the new type (stales their fact check) | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **yes** for the CAS banks that list matching (7); no for ATPA and PA |
+| D45 | Accept a percentage typed as a decimal; keep writing ordering questions for SOA and CAS banks | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **no, and no** (existing ones stay) |
+| D46 | Build Enhanced Matching as plain matching until the CAS's samples show the difference | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **yes** |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1480,7 +1484,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/redesign-consistency-review.md` | Backlog: where the app still disagrees with the redesign's rules, screen by screen | X11 (§3.4) | Active. §1 (the info popups) done | 2026-11-24 |
 | `docs/resource-page-v2.md` | Subplan: resource page redesign (the Reference Card) | C-RP2 (§3.4) | Active. Phase 1 built | 2026-11-11 |
 | `docs/learning-review.md` | Review: Study Mode against the research on exam preparation | L11–L18 (§3.4) | Proposed | 2026-11-01 |
-| `docs/question-formats.md` | Review and plan: the question formats the SOA and CAS set, against what the app serves | L37 (§3.4) | Proposed, nothing built | 2026-12-12 |
+| `docs/question-formats.md` | Review and plan: the question formats the SOA and CAS set, against what the app serves | L37 (§3.4) | Active, Phase 0 built | 2026-12-12 |
 | `docs/content-plan.md` | **Subplan: all vault content**: the gates, every exam's standing, the workstreams, the phases, the content decisions, the campaign records | C1–C18, V3–V11 | Active. Phase Q (every question verified) closed 2026-10-25; Phase 2 next | 2026-10-25 |
 | `docs/verification-plan.md` | Method: fact-check packets, tooling, sizing | V5 | Reference. Its waves and decisions moved to the content plan | 2026-10-18 |
 | `CONCEPT_GAPS_PLAN.md` | Record of phases A–D, and the generated gap worklist | C11 | Record; its open items are in the content plan §3.3 | 2026-10-18 |

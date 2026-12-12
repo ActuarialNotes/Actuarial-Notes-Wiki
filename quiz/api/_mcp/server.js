@@ -331,10 +331,10 @@ function questionFull(ix, q) {
 
 // ── Marking ──────────────────────────────────────────────────────────────────
 
-/** Mirrors `normalizeAnswerText` in src/lib/parser.ts: "$3,400" and "3400" are one answer. */
+/** Mirrors `normalizeAnswerText` in src/lib/parser.ts: "$3,400" and "3400" are one answer, and so are "3.6%" and "3.6". */
 export function normalizeAnswerText(value) {
   const trimmed = String(value ?? '').trim()
-  const stripped = trimmed.replace(/[$€£,]/g, '')
+  const stripped = trimmed.replace(/[$€£,]/g, '').replace(/\s*%$/, '')
   const num = Number(stripped)
   if (stripped !== '' && !isNaN(num)) return String(Math.round(num * 10000) / 10000)
   return trimmed.toLowerCase()

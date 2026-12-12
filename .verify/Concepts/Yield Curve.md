@@ -101,3 +101,36 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Yield curve = spot rates against term, spot rate = zero-coupon yield vs Finan p.459 and S371 p.98 ✓; P = sum C_t/(1+s_t)^t vs Finan p.459 (NPV with spot rates) and Ex. 53.4 p.462 ✓; upward-sloping = expected rate rises, inverted, flat vs Finan p.459 ✓ (unsourced liquidity-premium and slowdown remarks deleted); bootstrapping spot rates from coupon bond yields vs Finan Ex. 53.5 p.462 ✓; PV using a yield curve is syllabus p.5 outcome b ✓. Example recomputed: 48.54 + 46.23 + 920.11 = 1,014.88 ✓, premium since every spot rate is below the 5% coupon ✓. Links and figure resolve. Medium: example is the vault's own, definitions rest on Finan (rank 3).
 - sources_checked: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.459-462, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 371, solutions PDF p.98, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.5, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf
+
+## [F-004] Long inline math in example cards
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- severity: nit
+- status: open
+- locus: example cards
+- claim: Inline $...$ spans of over about 30 rendered characters (chained products, sums, fractions) inside example cards.
+- evidence: vault-mechanics.md LaTeX rule 5 (keep inline spans short; move long expressions into a boxed display, aligned rows)
+- proposed_action: Move each into a boxed aligned display or shorten it.
+- applied: true
+- fingerprint: 790270b40158
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Recomputed 2,771.73, level yield 4.064%, flat 5%; shapes against Finan p.459, level yield Finan Ex 53.1.
+- sources_checked: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.459-462, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 371, solutions PDF p.98, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.5, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.459-460, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- resolves: F-004
+- status: resolved
+- note: Sum split into two short spans.

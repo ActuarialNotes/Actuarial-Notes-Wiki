@@ -46,3 +46,27 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Re-verified after resolving F-001. Definition and PV = FV(1+i)^−n = FV v^n vs NOTE p.1 (v = 1/(1+i); 'present value' when all cash flows are discounted) and Finan §7 p.50 (ν^t the present value of 1 due at the end of t periods; Example 7.1 PV = 8000(1.11)^−3): match. PV = Σ C_t v^t vs Finan §7 p.50: match. Syllabus Topic 1 a) p.2 (present value, discount factor). Example recomputed in python: 1.07^6 = 1.5007304, 5000/1.5007304 = 3331.711 -> 3,331.71 = page. Links [[Annuity Immediate]], [[Net Present Value]], [[Deferred Annuity]] resolve; figure exists; LaTeX ok. Example is the vault's own -> medium.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.50, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf
+
+## [F-002] Summed derivative called the numerator of modified duration; the numerator is its negative
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:12Z/7a88
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Present value as a function of the interest rate, sentence after the box
+- claim: The same derivative summed over a set of cash flows is the numerator of modified duration.
+- evidence: Alps, Using Duration and Convexity to Approximate Change in Present Value (SOA FM-24-17), PDF pp.4-6; SOA Notation and terminology for Exam FM p.2 (modified duration = -P'(i)/P(i))
+- proposed_action: Say the summed derivative is P'(i) and the numerator of modified duration is -P'(i).
+- applied: true
+- fingerprint: fadc92b04d8c
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:12Z/7a88
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Recomputed in python: 5000/1.07^6 = 3331.71 (1.07^6 = 1.500730); v, v^2, v^4 at 5% and 952.38 + 907.03 + 2468.11 = 4327.52; 1000(1.05)^-10 = 613.91, derivative -5846.79, 58.47 estimate vs exact 558.39 (fall 55.52); 1.04^-10 = 0.675564, 675.56; trap 1000(1.005)^-18 = 914.14 vs 1000(1.06)^-1.5 = 916.31. Definition, v, sum of C_t v^t, derivative and P(i), zero-coupon price, nominal rate per 1/m period vs Finan pp.50, 66, 385, Alps (2.1) and §3, SOA notation sheet. All 73 recorded requirements taught (second derivative of fm-104 r3 and APV of masi-2018f-q12 r4 were never on the page; their PV part is). Links clean.
+- sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.50, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Financial Mathematics Exam syllabus, December 2026, p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf; SOA, Notation and terminology used for Exam FM, pp.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66 (nominal rate i^(m), effective rate i^(m)/m per mth of a period), sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Alps, Using Duration and Convexity to Approximate Change in Present Value (SOA study note FM-24-17), §2 eq. (2.1) PV as a function of i, §3 modified duration, PDF pp.4-6, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf

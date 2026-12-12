@@ -2,46 +2,71 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-09-29
+  last_checked: 2026-12-11
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0a2c1c1bf8b48491ecf0073e60bde0b61c544a03d4c50b7ffdfef5fa03e4c575
+  content_hash: sha256:bc19fc035ffc2703f1746309848787212ce99035b786bca7565d33098797424a
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.57, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66-67, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.22, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Effective Rate.md
 ---
 
-The **effective interest rate** $i$ is the rate of interest credited once per measurement period, at the end of the period. It is the rate that, applied once per period, produces the same accumulation as an equivalent [[Nominal Interest Rate]] compounded more frequently.
+![[Media/Figures/Effective_Rate.svg|340]]
 
-- For a nominal rate $i^{(m)}$ [[Convertible m-thly]]:
+The **Effective Rate** of interest for a period is the interest earned during the period divided by the amount at the start of the period, with interest paid once, at the end of the period. With amount function $A(t)$, the effective rate of interest in period $n$ is
+
+> $$i_n = \frac{A(n) - A(n-1)}{A(n-1)}$$
+
+- The $n$th period runs from time $n-1$ to time $n$.
+
+$1 + i_n$ is the accumulation factor from time $n-1$ to time $n$. Under [[Compound Interest|compound interest]] $i_n$ is the same in every period and is written $i$. Under [[Simple Interest#Effective rate under simple interest|simple interest]] it falls from period to period.
+
+> [!example]- A fund's amount function is $A(t) = 100 + 5t$. What is the effective rate of interest in year 5? {Example}
+> - At the start of year 5 the fund is $A(4) = 120$, and at the end it is $A(5) = 125$.
+> - The effective rate in year 5 is $(125 - 120)/120 = 4.167\%$.
+
+## Equivalent effective rates for different periods
+
+Two rates are equivalent when they give the same accumulated value over the same time. An effective rate $j$ per $\frac{1}{m}$ of a year and an annual effective rate $i$ are equivalent when
+
+> $$(1+j)^m = 1+i$$
+
+- $m$ is the number of periods in a year.
+
+Rates that give the same accumulated value over one year give the same accumulated value over any length of time. So $i = (1+j)^m - 1$, and $j = (1+i)^{1/m} - 1$. An effective rate for a longer period is found by compounding: a monthly rate $j$ gives a quarterly rate of $(1+j)^3 - 1$. When payments are made more often than interest is quoted, or a bond's coupons are paid more often than its yield is converted, the rate is converted this way to the period of the payments.
+
+> [!example]- The annual effective rate is 8%. What is the equivalent effective rate per month? {Example}
+> - The monthly rate $j$ satisfies $(1+j)^{12} = 1.08$.
+> - $j = 1.08^{1/12} - 1 = 0.6434\%$.
+
+> [!example]- A bond's yield is 3% effective per half-year. What is the annual effective yield? {Example}
+> - Two half-years make a year, so $1 + i = 1.03^2 = 1.0609$.
+> - The annual effective yield is $6.09\%$.
+
+## Effective rate from a nominal rate
+
+A [[Nominal Interest Rate Convertible m-thly|nominal rate]] $i^{(m)}$ credits an effective rate of $i^{(m)}/m$ in each $\frac{1}{m}$ of a year. Compounding that rate over the year gives the annual effective rate:
 
 > $$i = \left(1 + \frac{i^{(m)}}{m}\right)^m - 1$$
 
-- The effective rate is the standard benchmark for comparing interest rates across different compounding frequencies.
-- The effective [[Discount Rate]] $d$ satisfies $d = iv = i/(1+i)$.
+Over $k$ periods of $\frac{1}{m}$ of a year the effective rate is $\left(1 + i^{(m)}/m\right)^k - 1$. Annual effective rates compare rates quoted with different frequencies.
 
-![[Media/Figures/Effective_Rate.svg|340]]
+> [!example]- Which is higher: 7% convertible semiannually, or 6.9% convertible monthly? {Example}
+> - 7% convertible semiannually is $1.035^2 - 1 = 7.12250\%$ effective.
+> - 6.9% convertible monthly is $1.00575^{12} - 1 = 7.12245\%$ effective.
+> - 7% convertible semiannually is higher, by $0.00005\%$.
 
-> [!example]- Comparing Two Rates {Example}
-> Which is better: 7% compounded semi-annually, or 6.9% compounded monthly?
->
-> > [!answer]-
-> > Convert each to an effective annual rate:
-> > $$
-> > \begin{align*}
-> > i_{\text{semi}} &= \left(1 + \frac{0.07}{2}\right)^2 - 1 \\
-> >   &= (1.035)^2 - 1 \\
-> >   &= 0.0712250 = 7.12250\%
-> > \end{align*}
-> > $$
-> > $$
-> > \begin{align*}
-> > i_{\text{monthly}} &= \left(1 + \frac{0.069}{12}\right)^{12} - 1 \\
-> >   &= (1.00575)^{12} - 1 \\
-> >   &= 0.0712245 = 7.12245\%
-> > \end{align*}
-> > $$
-> > The two are practically equivalent: 7% semi-annually is higher by only 0.00005 percentage points. (The nominal monthly rate equivalent to 7% semi-annually is $12\left[(1.071225)^{1/12} - 1\right] = 6.90005\%$.) Neither rate is materially better; strictly, the semi-annual rate is marginally higher.
+## Effective rate from a discount factor
+
+The [[Discount Factor|discount factor]] for a year is $v = 1/(1+i)$, so $i = 1/v - 1$. If $v$ is the discount factor for $\frac{1}{m}$ of a year, the annual effective rate satisfies
+
+> $$1 + i = v^{-m}$$
+
+> [!example]- The discount factor for one month is 0.995. What is the annual effective rate? {Example}
+> - $1 + i = 0.995^{-12} = 1.061996$.
+> - The annual effective rate is $6.20\%$.

@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-09-29
+  last_checked: 2026-12-11
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4611e0164ec00c9fe721b281ac46494c9e8c8fb35253738f01bd43aaf7d6ae6c
+  content_hash: sha256:6ec8b00c0942d39865ea9507b051b08e5d75fcbf84ead3821736a5912d5019a5
   sources:
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 37, solutions PDF p.12, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 192, solutions PDF p.49, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -12,39 +12,58 @@ verification:
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 432, solutions PDF pp.112-113, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 147, solutions PDF p.40, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.489-490, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
+    - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 147, p.40; Q 148, p.40; Q 304, p.79; Q 432, p.112, sha256:156a906e6f00cff0091d214d132c6a6fcb3346331a3debbfa047daeefcc0fe5d — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Cash Flow Matching.md
 ---
 
-**Cash flow matching** (also called **dedication**) is a portfolio strategy in which asset cash flows are structured to exactly equal liability cash flows at every future date, eliminating both [[Price Risk]] and [[Reinvestment Risk]] entirely.
+**Cash Flow Matching** is buying assets whose cash flows equal the liability cash flows in amount and timing at every date. It is also called dedication or absolute matching.
 
-- Unlike [[Redington Immunization]], which only protects against small parallel rate shifts and needs periodic rebalancing, a matched portfolio requires **no rebalancing** once constructed — each liability is funded directly by a matching asset cash flow.
-- It is more conservative, and typically more expensive, than immunization: it removes reinvestment risk at the cost of reduced flexibility.
-- Construction proceeds **backwards** from the last liability date — fund the final liability first, then the second-to-last, and so on.
-- A coupon bond bought for a later liability also pays coupons on the earlier dates, so those coupons reduce the amount still to be funded at each earlier date.
+For asset cash flows $A_t$ and liability cash flows $L_t$, the condition is
 
-> [!example]- Cash Flow Matching a Two-Period Liability {Example}
-> A company has liabilities of \$$5{,}000$ due at time 1 and \$$10{,}000$ due at time 2. Zero-coupon bonds are available at all maturities. Show how to construct a cash flow matched portfolio.
+> $$A_t = L_t \quad \text{for every } t$$
+
+Each liability is paid by the asset cash flow due on the same date, so the portfolio is fully protected against any movement in interest rates. The assets must pay exactly the liability on every date, no more and no less, so an asset that pays on a date when the liabilities are already met cannot be part of the match. Prices and yield rates are not needed to find how much of each asset to buy. They are needed only for the cost, which is the sum of the prices paid for the assets.
+
+The simplest match is a zero-coupon bond for each liability, maturing on the liability's date with a face amount equal to the liability. Its price is the face amount discounted at that bond's own yield rate.
+
+> [!example]- What does it cost to match these liabilities with zero-coupon bonds? {Example}
+> Liabilities of $\$2{,}000$ at time 1 and $\$3{,}000$ at time 2 are matched with zero-coupon bonds yielding 4% for 1 year and 5% for 2 years.
 >
 > > [!answer]-
-> > **Step 1 — Fund the time-2 liability:** Buy a 2-year zero-coupon bond with face value \$$10{,}000$. At time 2 it pays exactly \$$10{,}000$. ✓
-> >
-> > **Step 2 — Fund the time-1 liability:** Buy a 1-year zero-coupon bond with face value \$$5{,}000$. At time 1 it pays exactly \$$5{,}000$. ✓
-> >
-> > The portfolio cost is $\dfrac{10{,}000}{(1+s_2)^2} + \dfrac{5{,}000}{1+s_1}$, where $s_1, s_2$ are the current spot rates. Once purchased, no rebalancing is needed and the liabilities are fully funded regardless of future interest rate movements.
+> > - The 1-year bond has face $2{,}000$ and costs $2{,}000 / 1.04 = 1{,}923.08$.
+> > - The 2-year bond has face $3{,}000$ and costs $3{,}000 / 1.05^2 = 2{,}721.09$.
+> > - The match costs $1{,}923.08 + 2{,}721.09 = 4{,}644.17$.
 
-> [!example]- Matching with a Coupon Bond {Example}
-> A pension fund must pay $1{,}000$ at time 1 and $2{,}000$ at time 2. It can buy a 1-year zero-coupon bond and a 2-year bond with 5% annual coupons. Find the face amount of each bond that exactly matches the liabilities.
+## Matching with coupon bonds
+
+A [[Bonds|bond]] with face amount $F$ and coupon rate $r$ redeemed at par pays $Fr$ at the end of each period, and $F(1+r)$ at maturity, the last coupon with the redemption. A coupon bond bought for a later liability also pays coupons on the earlier dates. So the match is built backwards from the last liability:
+
+1. The bond maturing last is the only asset paying on the last date, so its face amount is the last liability divided by $1 + r$.
+2. Its coupons are subtracted from each earlier liability.
+3. The bond maturing next covers what is left on its maturity date, and its coupons are subtracted in turn.
+4. This repeats down to the shortest bond.
+
+> [!example]- What face amount of each bond exactly matches the liabilities? {Example}
+> Liabilities of $\$5{,}000$, $\$8{,}000$ and $\$6{,}000$ are due at times 1, 2 and 3. The assets available are a 3-year bond with 6% annual coupons, a 2-year bond with 4% annual coupons and a 1-year zero-coupon bond, all redeemed at par.
 >
 > > [!answer]-
-> > **Time 2 first:** the 2-year bond pays its face $F$ plus a coupon of $0.05F$ at time 2, so
-> > $$
-> > \begin{align*}
-> > 1.05F &= 2{,}000 \\
-> > F &= 1{,}904.76
-> > \end{align*}
-> > $$
-> > **Then time 1:** that bond also pays a coupon of $0.05(1{,}904.76) = 95.24$ at time 1, so the zero-coupon bond only has to supply the rest:
-> > $$1{,}000 - 95.24 = 904.76$$
-> > Buy a 2-year bond with face $1{,}904.76$ and a 1-year zero-coupon bond with face $904.76$; the asset cash flows are exactly $1{,}000$ at time 1 and $2{,}000$ at time 2.
+> > - At time 3 only the 3-year bond pays, so its face is $6{,}000 / 1.06 = 5{,}660.38$. Its coupon is $339.62$.
+> > - At time 2 the 2-year bond must pay $8{,}000 - 339.62 = 7{,}660.38$, so its face is $7{,}660.38 / 1.04 = 7{,}365.75$. Its coupon is $294.63$.
+> > - At time 1 the zero-coupon bond must pay $5{,}000 - 339.62 - 294.63 = 4{,}365.75$, which is its face.
+
+> [!trap] Leaving out the coupons of the longer bonds
+> Each earlier liability is reduced by the coupons of every longer bond. Above, buying $5{,}000$ of the zero-coupon bond would pay $634.25$ more at time 1 than the liability.
+
+## Cash flow matching and immunization
+
+The assets of a cash-flow-matched portfolio have the same present value as the liabilities at every rate, so the surplus is zero whatever the rate. Many portfolios meet the conditions of [[Redington Immunization|Redington immunization]], and cash flow matching limits the investment choices to a subset of them. A Redington-immunized portfolio requires more rebalancing than a cash-flow-matched one. An asset whose present value merely equals the liabilities' present value is not a match, since a change in rates can leave it short when a later liability is due.
+
+When an asset pays on the date a liability is due, its payment can be subtracted from that liability, and only the rest immunized with the other assets.
+
+Cash flow matching has its own problems:
+
+- Cash flows are often not predictable, on either side.
+- For long-term liabilities it may be impossible to find assets that match exactly without creating [[Reinvestment Risk|reinvestment risk]].
+- The yield on a portfolio built under these restrictions may be lower than on one with more choice.

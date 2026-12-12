@@ -46,3 +46,59 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: Dedication / exact matching with full protection against rate movements vs Finan p.489 ✓; no rebalancing vs Redington's periodic rebalancing vs S432 (B false: Redington requires more rebalancing) ✓; fewer choices / lower yield vs S147 (B) and Finan p.489 item 3 ✓; backward construction and coupon netting vs S37, S192, S346 ✓ (replaces the carry-forward bullet); example 1: zero-coupon faces 10,000 and 5,000 match exactly, cost with spot rates ✓; example 2 recomputed: F = 2000/1.05 = 1,904.76, coupon 95.24, zero face 904.76 ✓; links resolve. Medium: examples are the vault's own.
 - sources_checked: SOA Exam FM Sample Solutions (rev. Aug 2026), Q 37, solutions PDF p.12, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 192, solutions PDF p.49, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 346, solutions PDF p.92, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 432, solutions PDF pp.112-113, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 147, solutions PDF p.40, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.489-490, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
+
+## [F-002] Redington and rebalancing comparisons stated beyond the sources
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Cash flow matching and immunization; opening paragraph
+- claim: 'cash flow matching restricts the choice to far fewer' and 'a matched one does not need to be [rebalanced]' / 'needs no rebalancing'.
+- evidence: SOA Exam FM Sample Solutions Q147 p.40: 'Cash-flow matching limits the number of investment choices available to the portfolio manager to a subset of the choices available for immunization'; Q432 p.112 (B): Redington 'Requires more rebalancing' than cash-flow matched; Finan p.489: dedication gives 'full protection against any movement in interest rates'
+- proposed_action: Say exactly that: a subset of the choices; Redington requires more rebalancing; full protection against any movement in rates. No claim that the strict convexity condition holds.
+- applied: true
+- fingerprint: c87b1d6d670f
+
+## [F-003] Two requirements not taught: over-paying assets and netting a matched liability
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- severity: major
+- status: open
+- locus: opening paragraph; Cash flow matching and immunization
+- claim: Page did not say an asset paying when the liabilities are already met cannot be in an exact match (fm-148:r4), nor that an asset paying on a liability date is netted from it before immunizing the rest (fm-304:r3).
+- evidence: Finan p.489 (cash inflow exactly matches outflow); SOA Exam FM Sample Solutions Q148 p.40 (feasible combinations only); Q304 p.79 (Asset Y's 250,000 applied to reduce the liability to 500,000, the rest immunized)
+- proposed_action: Add a sentence for each.
+- applied: true
+- fingerprint: ed3aefdf1b6b
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Recomputed 4,644.17; faces 5,660.38, 7,365.75, 4,365.75 and 634.25; Redington and rebalancing comparisons now say exactly what SOA Q147 and Q432 say; Finan pp.489-490.
+- sources_checked: SOA Exam FM Sample Solutions (rev. Aug 2026), Q 37, solutions PDF p.12, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 192, solutions PDF p.49, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 346, solutions PDF p.92, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 432, solutions PDF pp.112-113, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 147, solutions PDF p.40, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.489-490, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 147, p.40; Q 148, p.40; Q 304, p.79; Q 432, p.112, sha256:156a906e6f00cff0091d214d132c6a6fcb3346331a3debbfa047daeefcc0fe5d — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- resolves: F-002
+- status: resolved
+- note: Now: full protection against any movement in interest rates (Finan p.489); matching limits the choices to a subset of those meeting Redington's conditions (SOA Q147); Redington requires more rebalancing than a matched portfolio (SOA Q432). No claim either way on the strict convexity condition.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:24Z/c01c
+- date: 2026-12-11
+- resolves: F-003
+- status: resolved
+- note: Added both sentences (no asset paying when the liabilities are already met; net a same-date asset payment from the liability and immunize the rest, SOA Q304).

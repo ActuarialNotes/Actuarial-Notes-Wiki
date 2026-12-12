@@ -46,3 +46,41 @@ created: 2026-09-28
 - confidence: medium
 - checks_run: New version re-read. Basic formula P = Fr a_n|j + Cv^n and premium/discount formula P = C + (Fr − Cj)a_n|j vs FIN p.385 and FM-23-05 p.19; premium iff Fr > Cj (P > C) vs FIN p.396 and SOA S421 p.110; C = F by default vs NOTE p.2. Example recomputed in python: v^20 = 0.553675754, a_20|3% = 14.877474860, 40a = 595.098994, 1000v^20 = 553.675754, P = 1148.774749 → every displayed figure (0.5536758, 14.877475, 595.0990, 553.6758, 1148.7748, 1,148.77) matches; 40 × 14.877475 = 595.0990 and 1000 × 0.5536758 = 553.6758 exactly. align* has its 22298 fences on their own lines. Figure and links resolve; validate_links.py --studiable clean. Example is the vault's own, so medium.
 - sources_checked: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.384-385, p.396, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA study note FM-23-05, Broverman, Review of Calculator Functions for the Texas Instruments BA II Plus, p.19, sha256:1b71586cc1b08d7bc36c04ecb3d4e6b367fce30f394e63efafc879e6b6e466fa — https://www.soa.org/globalassets/assets/files/edu/FM-23-05.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 421, solutions PDF p.110, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf
+
+## [F-002] Premium and discount linked to the amortization pages, not to Premium and Discount
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:12Z/7a88
+- date: 2026-12-11
+- severity: minor
+- status: open
+- locus: Premium/discount formula, paragraph after the bullet
+- claim: [[Amortization of Premium|premium]] ... [[Accumulation of Discount|discount]]
+- evidence: Finan pp.396-397: premium P - C and discount C - P are defined terms, amortization of premium and accumulation of discount are the write-down and write-up processes; the vault has Concepts/Premium.md and Concepts/Discount.md for the terms
+- proposed_action: Link [[Premium|premium]] and [[Discount|discount]].
+- applied: true
+- fingerprint: a9a37b56788b
+
+## [F-003] Present value unlinked in the definition; v bullet not a sentence
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:12Z/7a88
+- date: 2026-12-11
+- severity: nit
+- status: open
+- locus: Definition and the first box's bullets
+- claim: The Bond Price is the present value of ...; - v = 1/(1+i).
+- evidence: Skill checklist: every named term with a page is linked; bullets are full sentences. Finan p.50: v is the discount factor
+- proposed_action: Link [[Present Value|present value]]; write the bullet as 'v = 1/(1+i) is the discount factor.'
+- applied: true
+- fingerprint: 2c08f767ee81
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:12Z/7a88
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Recomputed in python: a_20 at 3% = 14.877475, 1.03^-20 = 0.553676, price 1148.77; a_5 at 6% = 4.212364, 1000 - 20 x 4.212364 = 915.75, discount 84.25; trap 80 a_10 + 1000 v^10 at 6% = 1147.20. Basic formula, premium/discount formula P = C + (Fr - Ci)a_n, g = Fr/C, premium/discount/par conditions vs Finan pp.384-386, 396; C = F default vs SOA notation sheet p.2. All recorded requirements taught on the page or its linked Present Value page (zero-coupon price). Links clean.
+- sources_checked: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.384-385, p.396, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; SOA study note FM-23-05, Broverman, Review of Calculator Functions for the Texas Instruments BA II Plus, p.19, sha256:1b71586cc1b08d7bc36c04ecb3d4e6b367fce30f394e63efafc879e6b6e466fa — https://www.soa.org/globalassets/assets/files/edu/FM-23-05.pdf; SOA Exam FM Sample Solutions (rev. Aug 2026), Q 421, solutions PDF p.110, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf; SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; SOA, Notation and terminology used for Exam FM, pp.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.384-386 (basic and premium/discount formulas), sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.396-397 (premium, discount, book value, amortization of premium, accumulation of discount), sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf

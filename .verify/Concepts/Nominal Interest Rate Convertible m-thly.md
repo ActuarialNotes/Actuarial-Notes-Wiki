@@ -57,3 +57,59 @@ created: 2026-09-28
 - checks_run: Diff vs HEAD: one added bullet (interest credited only at conversion dates -> step function; target reached at the first conversion date on or after the continuous-formula time); all other lines unchanged (prior pass covers them). Checked vs Finan §2 (P3) p.15 (no accrual between payment dates -> a(t) constant, jumps when interest is added, a step function) and §9 p.66 (i^(m)/m credited each mth; a(t) = (1+i^(m)/m)^(mt)): match. No fm-062 figures on the page. LaTeX ok.
 - sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66-67, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.86-87, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §2 p.15, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §9 p.66, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
 - note: G8 re-check after writer addition: step-function accumulation when interest is credited only at conversion dates
+
+## [F-002] Discount factor over t years not stated
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- severity: major
+- status: open
+- locus: opening section
+- claim: Requirement exam-fam faml-4-02:r2 (discount factor over t years is (1+i^(m)/m)^(-mt)) is placed on this page, which gave only the accumulation factor.
+- evidence: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.67: (1+i^(m)/m)^(mt) = (1+i)^t; the discount factor is its reciprocal (p.50).
+- proposed_action: Add one sentence.
+- applied: true
+- fingerprint: 8c22e95058b4
+
+## [F-003] Table header 'no limit'
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- severity: nit
+- status: open
+- locus: How i^(m) changes with m, table
+- claim: The last column was headed 'no limit'.
+- evidence: Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.78: delta = lim i^(m) as m -> infinity.
+- proposed_action: Head it m -> infinity.
+- applied: true
+- fingerprint: e450dca04421
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- status_set: verified
+- confidence: medium
+- checks_run: Every definition, formula and condition re-checked against the cited pages; every number in every example (and the intermediate figures) recomputed in Python; every answerability requirement placed on or resolved to the page read against it (gaps added from the source or recorded for re-homing); FM notation table; validate_links clean.
+- sources_checked: SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66-67, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.86-87, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §2 p.15, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §9 p.66, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.78, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf; Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.86, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- resolves: F-002
+- status: resolved
+- note: Fixed on the page in this run, as the finding's proposed action says; re-read against the cited source.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-11T14:23Z/be12
+- date: 2026-12-11
+- resolves: F-003
+- status: resolved
+- note: Fixed on the page in this run, as the finding's proposed action says; re-read against the cited source.

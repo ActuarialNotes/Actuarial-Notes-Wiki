@@ -130,7 +130,7 @@ function WikiExamPage() {
   // A resource to open on arrival — the action menu's Open in Study Guide.
   const resourceParam = searchParams.get('resource')
   const examFileName = fromSlug(slug)
-  const { setPageRefs, setExamId, setPageTitle, setPageIcon, setPageTitleBadge, setBackLink, setIsInDevelopment, setIsBeta, setGround } = useWikiPage()
+  const { setPageRefs, setExamId, setPageTitle, setPageIcon, setPageTitleBadge, setBackLink, setHeaderBack, setIsInDevelopment, setIsBeta, setGround } = useWikiPage()
   const openAt = useConceptPopup(s => s.openAt)
   const [content, setContent] = useState<string | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
@@ -502,6 +502,7 @@ function WikiExamPage() {
   useEffect(() => { setPageIcon(pageIcon) }, [pageIcon, setPageIcon])
   useEffect(() => { setPageTitleBadge(null) }, [setPageTitleBadge])
   useEffect(() => { setBackLink(backLink) }, [backLink, setBackLink])
+  useEffect(() => { setHeaderBack(back) }, [back, setHeaderBack])
 
   // ── The foot rows ─────────────────────────────────────────────────────────
   const [openRow, setOpenRow] = useState<string | null>(null)

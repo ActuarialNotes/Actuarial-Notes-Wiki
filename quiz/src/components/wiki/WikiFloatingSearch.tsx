@@ -6,7 +6,8 @@
 // along the exam's material is.
 
 import React from 'react'
-import { PlaceHeader } from '@/components/nav/Places'
+import { HeaderBack, PlaceHeader } from '@/components/nav/Places'
+import type { Back } from '@/hooks/useBack'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { ExamStatusBanner, FloatingSearchBar, FloatingSearchStrip } from '@/components/FloatingSearchBar'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
@@ -24,24 +25,24 @@ interface WikiFloatingSearchProps {
   pageIcon?: React.ReactNode
   pageTitleBadge?: React.ReactNode
   backLink?: React.ReactNode
+  /** The page's way back, at the left of the phone's top row. */
+  headerBack?: Back | null
   isInDevelopment?: boolean
   isBeta?: boolean
 }
 
-export function WikiFloatingSearch({ pageTitle, pageIcon, pageTitleBadge, backLink, isInDevelopment, isBeta }: WikiFloatingSearchProps) {
+export function WikiFloatingSearch({ pageTitle, pageIcon, pageTitleBadge, backLink, headerBack, isInDevelopment, isBeta }: WikiFloatingSearchProps) {
   const phone = useIsMobile(1023)
   const banner = pageTitle
     ? <ExamStatusBanner status={isInDevelopment ? 'development' : isBeta ? 'beta' : 'ready'} />
     : null
   // On a phone the page's way back and its exam stand at the left of the top row.
-  const phoneLead = phone && pageTitle && pageIcon
-    ? <span className="flex min-w-0 items-center gap-1">{backLink}{pageIcon}</span>
-    : undefined
+  const phoneLead = phone && pageTitle && pageIcon ? pageIcon : undefined
   const strip = pageTitle && !phoneLead
 
   return (
     <>
-      {phone && <PlaceHeader lead={phoneLead} />}
+      {phone && <PlaceHeader lead={phoneLead} back={headerBack ? <HeaderBack back={headerBack} restoreScroll /> : undefined} />}
       {(strip || (phone && banner)) && (
         <FloatingSearchBar className={phone ? 'border-b-0' : undefined} banner={banner}>
           {strip && (

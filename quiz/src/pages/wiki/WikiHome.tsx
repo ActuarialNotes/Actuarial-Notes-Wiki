@@ -7,6 +7,7 @@
 // without adding it.
 
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import type { Back } from '@/hooks/useBack'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
 import { Compass, Microscope } from 'lucide-react'
@@ -44,9 +45,17 @@ function SectionHeading({ children }: { children: string }) {
   return <h2 className="mb-2 text-[15px] font-bold">{children}</h2>
 }
 
+const ALL_EXAMS_UP: Back = {
+  label: 'Study Guides',
+  to: '/wiki',
+  fromTrail: true,
+  go: () => {},
+  onLinkClick: () => {},
+}
+
 export default function WikiHome() {
   const { loading } = useWikiSyllabus()
-  const { setPageRefs, setExamId } = useWikiPage()
+  const { setPageRefs, setExamId, setHeaderBack } = useWikiPage()
   useWikiPageHead('hub', '')
   const { targetDates } = useExamProgress()
   const { records: masteryRecords } = useConceptMastery()
@@ -55,6 +64,11 @@ export default function WikiHome() {
   const openSwitcher = useExamSwitcher(s => s.open)
   const [searchParams] = useSearchParams()
   const scope = examScopeFrom(searchParams)
+  // All exams' way up to Study Guides: in the phone's top row, beside the title on a wide screen.
+  // A plain link, since the two are one page to the history (a query apart).
+  useEffect(() => {
+    setHeaderBack(scope === 'all' ? ALL_EXAMS_UP : null)
+  }, [scope, setHeaderBack])
   // Seeded from the bundle, so the Resources row's count is there on the first frame.
   const [index, setIndex] = useState<WikiIndexItem[]>(() => bundledWikiIndex() ?? [])
 
@@ -95,7 +109,7 @@ export default function WikiHome() {
           <Link
             to="/wiki"
             aria-label="Back to Study Guides"
-            className="-ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="-ml-3 flex max-lg:hidden h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
           </Link>

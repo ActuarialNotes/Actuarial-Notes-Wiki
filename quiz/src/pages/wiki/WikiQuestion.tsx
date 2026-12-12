@@ -56,7 +56,7 @@ class QuietBoundary extends Component<{ children: React.ReactNode }, { failed: b
  */
 export default function WikiQuestion() {
   const { id = '' } = useParams()
-  const { setPageRefs, setExamId } = useWikiPage()
+  const { setPageRefs, setExamId, setHeaderBack } = useWikiPage()
   const { syllabi } = useWikiSyllabus()
   const [questions, setQuestions] = useState<Question[] | null>(null)
   const [failed, setFailed] = useState(false)
@@ -104,6 +104,8 @@ export default function WikiQuestion() {
 
   usePageLabel(page?.name)
   const back = useBack({ to: page?.parent?.path ?? '/wiki', label: page?.parent?.name ?? 'Study Guides' })
+  // On a phone it stands in the top row; on a wide screen, above the question.
+  useEffect(() => { setHeaderBack(back) }, [back, setHeaderBack])
   const concepts = useMemo(() => (question ? questionConcepts(question) : []), [question])
   const { previous, next } = question ? questionNeighbours(runs, question) : {}
   const nameOf = (q: Question) => pages.find(p => p.question.id === q.id)?.page.name ?? q.id
@@ -115,7 +117,7 @@ export default function WikiQuestion() {
 
   return (
     <div className="space-y-5 max-w-3xl">
-      <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabel(back)} className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
+      <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabel(back)} className="inline-flex items-center gap-1 max-lg:hidden text-xs text-muted-foreground hover:text-foreground">
         <ChevronLeft className="h-4 w-4" /> {back.label}
       </Link>
 

@@ -120,13 +120,14 @@ limits (`fitParams`: 100 characters; page params longer).
 |--------|--------|
 | Pages & people | `page_view`, `first_interaction` |
 | Reading — no URL of their own | `content_view` (`content_type`, `content_name`, `surface`: `popup` for the concept popup's open page, `reader` for the PDF reader), `search` (GA4's recommended event: `search_term`, `search_scope`) |
-| Studying | `quiz_started`, `question_answered`, `quiz_completed`, `flashcard_reviewed`, `search_query` (a quiz built on the Search page), `battle_started` (`format`: `same_screen` / `room_host` / `room_guest` / `matched`), `project_started`, `craft_combined` (a pair dropped together on a Concept Craft board — `exam`, `topic`, `outcome`, the connection's `strength` and how many concepts a new one `made`) `craft_topic_completed` and `craft_medal_won` (the `medal`, with how many `connections` it was won in on a board of how many `concepts`; docs/concept-craft.md) |
+| Studying | `quiz_started`, `question_answered`, `quiz_completed`, `question_page_answered` (a question answered on its own page, no quiz started: `question_id`, `exam`, `is_correct`, `first` — this device's first such answer; kept apart from `question_answered` so the quiz funnel keeps its meaning), `flashcard_reviewed`, `search_query` (a quiz built on the Search page), `battle_started` (`format`: `same_screen` / `room_host` / `room_guest` / `matched`), `project_started`, `craft_combined` (a pair dropped together on a Concept Craft board — `exam`, `topic`, `outcome`, the connection's `strength` and how many concepts a new one `made`) `craft_topic_completed` and `craft_medal_won` (the `medal`, with how many `connections` it was won in on a board of how many `concepts`; docs/concept-craft.md) |
 | Learning (roadmap L1, `lib/learningSignals.ts`) | `concept_retention` (a concept answered for the first time after its decay window: `concept`, `exam`, `retained` — that answer — its earned `level` and `days_since_correct`; once per decay episode per device, from `quizStore`), `reminder_opened` (a landing with a reminder's `utm_source`; `channel`), `reminder_session` (the first quiz finished within 6 h of that landing: `channel`, `exam`, `question_count`, `correct_count`, `minutes_after_open`), `mistake_reviewed` (a missed question answered again in the Fix mistakes step of Today's session: `question_id`, `exam`, `is_correct`; `days_since_miss` is no longer sent, since the session doesn't carry the miss's date) |
 | The Tutor (`docs/tutor.md` §12) | `tutor_offer` (a bubble: `kind` — the moment — `exam`, `response`: `shown` / `accepted` / `declined`), `tutor_answer` (a part answered in the Tutor: `exam`, `kind` of part, `grade`, `confidence`, `relearn`, `days_since_last` answer on the concept, −1 for a first), `tutor_confused` (`exam`, `reason`), `tutor_session` (a session ended: `exam`, `items`, `minutes`, `phase`) |
 | The daily podcast (`docs/daily-podcast.md`) | `podcast_play` (an episode started, once per episode per page load: `exam`, `minutes`, `concepts`, `source` — `dashboard` or `email`), `podcast_complete` (played to the end: `exam`, `minutes`, `concepts`) |
 | Gamification | `streak_extended`, `xp_earned`, `daily_goal_met`, `quest_completed`, `quest_claimed`, `daily_quests_cleared`, `league_joined`, `league_left` |
 | Money & accounts | `upgrade_clicked`, `store_outbound_clicked` (product, seller, aisle — docs/store.md), `login`, `sign_up` |
 | Reliability | `exception` (from `errorMonitoring.ts`) |
+| The exam date (`lib/examDateAsk.ts`) | `exam_date_asked`, `exam_date_set`, `exam_date_skipped` (`exam`, `surface` — `question_page` today; `exam_date_set` adds `choice`, `sitting` or `other`, and `days_away`). Asked on a question page after the first answer there (`docs/seo.md`) |
 | Activation funnel | `sign_up → first_quiz → first_correct → concept_collected → day2_return` |
 
 `search` comes from `hooks/useSearchTracking.ts`, mounted on every search box
@@ -200,7 +201,8 @@ Several of these must be done in GA4 itself — the code can't:
    `seconds_to_interaction` (seconds), and for the learning events `days_since_correct`,
    `days_since_miss` and `minutes_after_open`.
 6. **Admin → Key events**: `sign_up` (re-mark it if `signup` was one), `first_quiz`,
-   `quiz_completed`, `day2_return`, `upgrade_clicked`.
+   `quiz_completed`, `day2_return`, `upgrade_clicked`, `question_page_answered`,
+   `exam_date_set`.
 7. **Admin → Reporting identity → Observed** (user id, then device).
 8. Check it works: open `https://quiz.actuarialnotes.com/?ga_debug=1` and watch
    **Admin → DebugView**.

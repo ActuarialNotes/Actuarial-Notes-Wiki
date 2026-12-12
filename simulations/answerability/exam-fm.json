@@ -25982,7 +25982,15 @@
        "page": "Discount",
        "quote": "A **discount** bond is a [[Bonds|bond]] whose price $P$ is below its [[Redemption Value|redemption value]] $C$. The shortfall $C - P$ is the **discount**."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Discount",
+      "quote": "A **Discount** is the amount $C - P$ by which a [[Bonds|bond]]'s price $P$ falls below its [[Redemption Value|redemption value]] $C$.",
+      "note": "Re-quoted after the Discount page's rewrite: its opening sentence still defines the discount as C - P, so a price bought at a discount of D is C - D.",
+      "date": "2026-12-11",
+      "run": "claude/keen-brahmagupta-e8nn8b"
+     }
     },
     {
      "id": "r4",

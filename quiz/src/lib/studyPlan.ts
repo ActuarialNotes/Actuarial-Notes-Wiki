@@ -419,6 +419,13 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
   let effectiveReadyDate = config.targetReadyDate
   let targetPassedFallback = false
 
+  // A ready date after the exam means nothing: nothing can be studied for an
+  // exam once it is sat. It happens when the exam date is moved earlier than a
+  // ready date already saved, so the plan is built to the exam date instead.
+  if (effectiveReadyDate && examDate && effectiveReadyDate > examDate) {
+    effectiveReadyDate = examDate
+  }
+
   const targetHasPassed = !effectiveReadyDate || daysBetween(today, effectiveReadyDate) <= 0
 
   if (targetHasPassed) {

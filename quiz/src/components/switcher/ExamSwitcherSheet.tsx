@@ -20,6 +20,7 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { daysLeftLabel, passedExams, switchDestination, switcherRows, type SwitcherRow } from '@/lib/examFocus'
 import { isExamInDevelopment } from '@/lib/examStatus'
 import { computeExamReadiness } from '@/lib/readiness'
+import { loadStudyPlanConfig, saveStudyPlanConfig } from '@/lib/studyPlan'
 import { cn } from '@/lib/utils'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -65,7 +66,7 @@ export default function ExamSwitcherSheet() {
   const adding = useExamSwitcher(s => s.adding)
   const close = useExamSwitcher(s => s.close)
   const { exams, active, select, syllabi } = useExamInFocus()
-  const { targetDates, saveExamRows, updateTargetDate, progress, examVariants } = useExamProgress()
+  const { targetDates, saveExamRows, updateTargetDate, updateStudyPlanConfig, progress, examVariants } = useExamProgress()
   const { records } = useConceptMastery()
   const navigate = useNavigate()
   const location = useLocation()
@@ -165,8 +166,17 @@ export default function ExamSwitcherSheet() {
           onBack={() => { setError(null); setView({ kind: 'list' }) }}
           onClose={close}
           onConfirm={async date => {
-            if (await updateTargetDate(exam.key, date)) setView({ kind: 'list' })
-            else setError("The date wasn't saved. Check your connection and try again.")
+            if (await updateTargetDate(exam.key, date)) {
+              // A ready date on or after the new exam date no longer means anything
+              // (the plan sheet's own exam-date row does the same).
+              const config = loadStudyPlanConfig(exam.key)
+              if (config.targetReadyDate && (!date || config.targetReadyDate >= date)) {
+                const cleared = { ...config, targetReadyDate: null }
+                saveStudyPlanConfig(exam.key, cleared)
+                void updateStudyPlanConfig(exam.key, cleared)
+              }
+              setView({ kind: 'list' })
+            } else setError("The date wasn't saved. Check your connection and try again.")
           }}
         />
       </Popup>

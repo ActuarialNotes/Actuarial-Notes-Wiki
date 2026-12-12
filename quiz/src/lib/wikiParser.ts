@@ -23,7 +23,12 @@ export function stripFrontmatter(raw: string): string {
 export interface WikiConcept {
   name: string     // canonical concept page name (last path segment of target)
   target: string   // raw [[target]] before the | alias
-  excerpt?: string // cleaned text of the syllabus line that mentions this concept
+  /**
+   * Cleaned text of the syllabus line that mentions this concept. Absent from
+   * the bundled syllabi (`useWikiSyllabus`), which leave it out for size: a
+   * reader of it parses the page (`parseExamSyllabus`).
+   */
+  excerpt?: string
 }
 
 export interface WikiTopic {

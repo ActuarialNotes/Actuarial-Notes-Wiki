@@ -226,7 +226,12 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    wording) plus one real regression: the PDF reader no longer said *why* a document failed to
    load, and says it again. Left: **D14**: make the CI checks required on `main`, which is what
    keeps a red e2e job from merging again. Until then, every other "✅ with tests" in this
-   file is weaker than it looks.
+   file is weaker than it looks. 2026-12-10: first paint is **371 kB** gzip, from 897
+   (the speed pass: Today, the question screen and the results are lazy routes warmed while
+   idle; syllabi parsed at build time, `virtual:exam-syllabi`; the YAML reader, the SEO
+   builder and the focus overlays off the entry; Practice's count at build time,
+   `virtual:question-counts`, so `/` no longer downloads the bank). The full e2e suite
+   passes locally (269, 4 skipped).
 2. ~~**E3: move the question bank out of the entry chunk, and add a size budget to CI.**~~
    ✅ 2026-10-17: `fetchAllQuestions` dynamic-imports the bank; the entry is 730 kB gzip
    (from 3,667), and `npm run size` holds first paint to 900 kB in CI. E12 is unblocked.
@@ -434,6 +439,38 @@ order below stands.
 ### 3.4 Proposed (not yet ranked)
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
+
+- **L36: exam credit and exemptions (proposed 2026-12-11).** Show a reader what their university
+  courses, passed exams and designations already count for at the SOA, the CAS and the CIA, and stop
+  planning study for it. A table of credit rules transcribed from the societies' pages
+  (`data/examCredits.ts`, draft: the VEE routes and the CIA's three pathways, with the Pathway 2
+  table and Pathway 3B's fast-track exams); a credit checker on the Credential Path page; "Ways to
+  get credit" on each requirement's page; a **Credited** progress state that the route, Today and
+  Add an exam treat as done, tagged *By credit*; one question in Add an exam and a *Your credits*
+  row in Settings. The maintainer's choices: v1 is the VEEs and the CIA pathways (cross-body exam
+  credit and transition rules after); a reader's course is **searched inside the app**, so the SOA's
+  VEE directory and the CIA's accredited programs' mandatory courses are imported by a script,
+  hashed and dated, and re-run each term; Credited counts as done. **Blocked on the SOA's
+  permission:** its Website Terms of Use (read 2026-12-11) forbid using "any type of spider, web
+  crawler, or robot" to "extract information from the Website" and any "public or commercial"
+  use of its information without written permission, so the VEE directory is not scraped. Ask the
+  SOA (customerservice@soa.org, vee@soa.org) for the data or permission; until then a course
+  links out to the directory. The CIA's side is built: `scripts/cia_programs.py` reads its accredited programs'
+  mandatory courses into `data/ciaPrograms.json` (hashed, dated, `--check` for a stale copy), and
+  `lib/ciaCourses.ts` searches them by code, title or university. **The screens are built**
+  (2026-12-11), reworked the same day after a UX review: the credit checker is a popup
+  (`components/credits/CreditChecker.tsx`, `stores/creditChecker.ts`) opened from the Credential
+  Path page (`%%credit-checker%%` draws its row), a requirement's page, Your credits in Settings and
+  Add an exam. It asks only what the answers so far make matter (designations; without one, whose
+  exams and which of the CIA's listed ones are passed; a CIA-accredited university, then its
+  mandatory courses as a checklist), keeps the answer pinned at the top ("Pathway 2: 2 steps left
+  to the ACIA"), leads each pathway with what it skips, draws two pathways that both fit side by
+  side, and saves everything with one *Save to my route* (`lib/creditGuide.ts`). *Ways to get
+  credit* at the foot of a VEE's or an ACIA requirement's page folds each route under a plain
+  heading; *By credit* on the route says, when tapped, which rule gave it. A credit is saved as
+  `completed` in `exam_progress` and recorded, with its rule and the checker's answers, in
+  `user_metadata.exam_credits` (`lib/examCreditClaims.ts`, `hooks/useExamCredits.ts`), so no
+  migration. Still open: cross-body exam credit and transition rules.
 
 - **L35: quiz history (asked for and built 2026-12-09, Pro).** Every quiz the reader finishes, in a
   table on a wide screen and by day on a phone: kind (Today's session, Quiz, Practice Exam), exam,
@@ -1260,6 +1297,7 @@ Subplans: `daily-plan-email.md`, `daily-podcast.md`, `leagues.md`, `seo.md`,
 | G10 | **The daily podcast** (Pro) | 🟢 built 2026-11-02; nothing recorded yet | Now | `daily-podcast.md`. Today's Study Plan read aloud: each concept's definition, two formulas, a few bullets, *The idea* and first exam trap, from its page through the Listen pipeline, with fixed links between (no model). Clips are shared and named by script hash; the browser joins them into one track. Played from the plan card and the email's Listen button; keeps playing across the app and on the lock screen. Kokoro-82M (`af_heart`) records nightly in Actions. Maintainer: apply the bucket migration and run the workflow once. Next: ElevenLabs (D35), a personal intro, an RSS feed. |
 | G2 | SEO outside the repo | ⬜ | Next | A path-preserving `wiki.actuarialnotes.com` redirect (today it sends every path to the home page); submitting the sitemap.  Also `VERCEL_DEEP_CLONE=true` on the Vercel project, so every sitemap entry gets its `lastmod` (a shallow clone dates only the last few commits' pages). |
 | G8 | Search: question pages, real 404s, a dated sitemap | ✅ 2026-10-30 | — | Every served question has a page of its own, `/wiki/question/<id>` (stem, options, parts — the answer behind a click into the quiz; `lib/seoQuestions.ts`); a missing exam, concept, resource or question URL answers 404, not a 200 soft 404; sitemap entries carry `lastmod` from git. See `seo.md`. |
+| G11 | Search visitors answer first, then give their exam date | 🟢 built 2026-12-11; nothing measured yet | Next | The 2027 business plan's first recommendation: only 8% of Google visitors started a quiz. A question page was already answered in place (G8); a visitor's first answer there is now followed by **When is your exam?** under the solution (`components/question/ExamDateAsk.tsx`, `lib/examDateAsk.ts`), which adds the exam with its date (or fills in the date) without leaving the question. Measured by `question_page_answered`, `exam_date_asked`, `exam_date_set` and `exam_date_skipped`, which the usage report reads for Google landings on a question page (`usage-report.md`). Next: a month of data against the 8% baseline; mark `question_page_answered` and `exam_date_set` as key events in GA4. |
 | G3 | The GA4 admin checklist | ⬜ checked 2026-10-19: steps 1, 2, 5, 6 not done | Next | 8 manual steps in `analytics-and-monitoring.md`. The audit (`analytics-audit-2026-10-19.md`) found history-change page views still on (~47% of page views are duplicates), the Internal Traffic filter in Testing (internal devices are 66% of engagement time), and no custom definitions or key events. Steps 3, 4, 7, 8 can't be read through the API. |
 | G4 | Monetization packaging | 🟡 "Pro" rename; Today's Study Plan is Pro-only | Later | Stripe hasn't changed since July. Waits on D13. Rule: never paywall the core retrieval loop. Was P4.3. |
 | G5 | Referrals | 🅿️ | Parked | Was P4.2. Comes back once the gem economy's metrics (§7) are actually read. |
@@ -1404,7 +1442,7 @@ Where a default is given, sessions build with it until the decision is made.
 | Content trust | % of files verified (48.6%); open critical findings (2); stale files (21) | Measured (`Validation Status.md`) |
 | Publication | Exams ready (7 of 43); gates passed per beta exam | Measured (`publication_readiness.py`) |
 | Reliability | Crash-free sessions; CI green on `main` | 🟡 the `exception` events exist; CI green on `main` since 2026-11-01, not yet required (D14) |
-| Performance | Entry chunk gzip (today 730 kB, budget 900 kB for first paint); LCP / INP | 🟡 the budget is in CI; LCP / INP unmeasured |
+| Performance | First paint gzip (371 kB on 2026-12-10, budget 900 kB); LCP / INP | 🟡 the budget is in CI; LCP / INP unmeasured (a throttled lab run on 2026-12-10: `/` ready in 0.76 s from 1.39, Today 0.96 s from 1.48) |
 | Monetization | Trial → paid; Pro retention | Stripe data |
 
 ---

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseQuestion } from '../parser'
+import { parseQuestion } from '../questionParser'
 import { DEFAULT_TUTOR_EXAM } from './exams'
 import { buildItems, commandWord, isServable, itemsByConcept, itemsForQuestion, partConcepts, partKind, MIN_ITEM_MINUTES } from './items'
 

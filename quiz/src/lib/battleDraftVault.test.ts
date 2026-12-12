@@ -4,7 +4,8 @@ import { resolve } from 'node:path'
 import { battleExamCounts, battlePool } from './battle'
 import { catalogueTopics, topicCatalogue } from './battleTopics'
 import { HAND_SIZE, battlePairReader, dealPairs, drawRound, keptCards, roundPairs, topUpHand, type ReadPair } from './battleDraft'
-import { filterQuestions, parseQuestion, type Question } from './parser'
+import { filterQuestions, type Question } from './parser'
+import { parseQuestion } from './questionParser'
 
 // The draft played on the real bank (docs/quiz-battle-redesign.md §4): random
 // hands, random strikes, the deal, and how many rounds a coin has to settle

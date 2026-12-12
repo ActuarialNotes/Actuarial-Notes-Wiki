@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import examPages from 'virtual:exam-pages'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useExamProgress } from '@/contexts/examProgress'
-import { fetchAllQuestions } from '@/lib/github'
-import { parseAllQuestions, type Question } from '@/lib/parser'
+import { type Question } from '@/lib/parser'
 import { decayIfStale, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { loadCachedStudyPlan } from '@/lib/studyPlan'
 import { EXAM_SITTINGS } from '@/data/examSittings'
@@ -23,6 +22,8 @@ import {
 import { tutorSyllabus, type SchedulerInput, type SyllabusConcept } from '@/lib/tutor/scheduler'
 import { diagnose, foundationsOf, oneWayFoundations, type Finding } from '@/lib/tutor/diagnosis'
 import { useTutorStore } from '@/stores/tutorStore'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { parseExamMetadata, parseExamSyllabus } from '@/lib/wikiParser'
 
 // The Tutor's engine, wired to the app (docs/tutor.md §15): the bundled
 // syllabus page, the candidate's mastery rows, their exam date, today's study
@@ -71,10 +72,9 @@ function useExamQuestions(exam: TutorExam): Question[] | null {
   const [questions, setQuestions] = useState<Question[] | null>(null)
   useEffect(() => {
     let cancelled = false
-    const label = new RegExp(`^exam:\\s*["']?${exam.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']?\\s*$`, 'm')
     const load = () => {
-      fetchAllQuestions()
-        .then(raw => { if (!cancelled) setQuestions(parseAllQuestions(raw.filter(r => label.test(r)))) })
+      loadParsedQuestions()
+        .then(all => { if (!cancelled) setQuestions(all.filter(q => q.exam === exam.label)) })
         .catch(() => { if (!cancelled) setQuestions([]) })
     }
     // Not on the first paint's critical path: wait for the app to settle.
@@ -118,16 +118,20 @@ export function useTutorEngine(): TutorEngine {
   const exam = DEFAULT_TUTOR_EXAM
   const now = useMinuteClock()
   const today = dayKey(now)
-  const { syllabi } = useWikiSyllabus()
   const { records } = useConceptMastery()
   const { targetDates } = useExamProgress()
   const events = useTutorStore(s => s.events)
   const questions = useExamQuestions(exam)
 
+  // Parsed here from the page itself: the scheduler reads each concept's
+  // syllabus line (`excerpt`), which the app-wide syllabi leave out to keep the
+  // first paint small (`virtual:exam-syllabi`).
   const syllabus = useMemo(() => {
-    const page = syllabi.find(s => s.fileName === exam.pageFile)
-    return page ? tutorSyllabus(page) : []
-  }, [syllabi, exam.pageFile])
+    const markdown = examPages[`${exam.pageFile}.md`]
+    const meta = markdown ? parseExamMetadata(markdown) : null
+    if (!markdown || !meta) return []
+    return tutorSyllabus(parseExamSyllabus(markdown, meta.examId, meta.examLabel, meta.examTopic, exam.pageFile))
+  }, [exam.pageFile])
 
   const items = useMemo(() => (questions ? buildItems(questions, exam) : []), [questions, exam])
   const byConcept = useMemo(() => itemsByConcept(items), [items])

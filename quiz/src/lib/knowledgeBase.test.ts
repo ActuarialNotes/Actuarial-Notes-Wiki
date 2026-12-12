@@ -13,7 +13,7 @@ import {
   summarize,
   type KnowledgeBaseSources,
 } from './knowledgeBase'
-import { parseQuestion } from './parser'
+import { parseQuestion } from './questionParser'
 
 const REPO = 'ActuarialNotes/Actuarial-Notes-Wiki'
 const SITE = { url: 'https://quiz.actuarialnotes.com', repo: REPO, branch: 'main', commit: 'abc123', builtAt: '2026-09-26T00:00:00.000Z' }

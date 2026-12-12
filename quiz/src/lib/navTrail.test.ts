@@ -3,6 +3,7 @@ import {
   backTarget,
   emptyTrail,
   entryLabel,
+  isLeftQuiz,
   labelEntry,
   loadTrail,
   placeLabel,
@@ -169,5 +170,33 @@ describe('storage', () => {
     expect(loadTrail(storage)).toEqual({ entries: [null, null, { key: 'k', path: '/x' }], index: 0 })
     store.set('nav-trail', 'not json')
     expect(loadTrail(storage)).toEqual(emptyTrail())
+  })
+})
+
+describe('isLeftQuiz', () => {
+  it('is any quiz address when no quiz is in progress', () => {
+    expect(isLeftQuiz('/quiz?exam=P', null)).toBe(true)
+    expect(isLeftQuiz('/quiz', null)).toBe(true)
+  })
+  it('keeps the address of the quiz in progress', () => {
+    expect(isLeftQuiz('/quiz?exam=P&count=5', '?exam=P&count=5')).toBe(false)
+    expect(isLeftQuiz('/quiz?exam=P&count=6', '?exam=P&count=5')).toBe(true)
+    expect(isLeftQuiz('/quiz', '')).toBe(false)
+  })
+  it('is never another page', () => {
+    expect(isLeftQuiz('/search?q=quiz', null)).toBe(false)
+    expect(isLeftQuiz('/quizzes', null)).toBe(false)
+  })
+  it('lets the back target skip a left quiz', () => {
+    const trail: NavTrail = {
+      entries: [
+        { key: 'a', path: '/dashboard' },
+        { key: 'b', path: '/quiz?exam=P' },
+        { key: 'c', path: '/search' },
+      ],
+      index: 2,
+    }
+    expect(backTarget(trail, { skip: p => isLeftQuiz(p, null) })?.entry.path).toBe('/dashboard')
+    expect(backTarget(trail, { skip: p => isLeftQuiz(p, '?exam=P') })?.entry.path).toBe('/quiz?exam=P')
   })
 })

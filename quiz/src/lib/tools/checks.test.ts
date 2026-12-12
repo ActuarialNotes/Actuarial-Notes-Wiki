@@ -4,7 +4,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { CHECKS, checkedValueCount, checksFor, runQuestionCheck, verifyCheck } from './checks'
 import { QUESTION_CHECKS, type QuestionCheck } from './questionChecks'
-import { parseQuestion } from '../parser'
+import { parseQuestion } from '../questionParser'
 import { toolById } from './registry'
 import friedland from './fixtures/friedland-2010.json'
 

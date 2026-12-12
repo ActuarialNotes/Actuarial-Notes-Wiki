@@ -2,8 +2,9 @@ import { expect, test } from './test'
 import { USER_ID, signIn } from './fixtures/signedIn'
 
 // Back on Today after a quiz, what the quiz did is ticked off as the page
-// opens: a concept's mark lands and its line is struck through, then today's
-// circle in the week (lib/doneReveal.ts). A tick already seen is drawn still.
+// opens: a concept's mark lands and its line is struck through (lib/doneReveal.ts).
+// Today's circle in the week waits for the whole session to be done, so one
+// concept right leaves it open. A tick already seen is drawn still.
 
 test.use({ viewport: { width: 390, height: 844 } })
 
@@ -47,11 +48,12 @@ test('a tick new since Today was last open lands once, and is still on the next 
   const row = card.locator(`[data-study-concept="${concept.toLowerCase()}"]`)
   await expect(row.getByRole('img', { name: 'Done' })).toBeVisible()
   await expect(card.locator('li.done-reveal')).toHaveCount(1)
-  await expect(page.getByTestId('today-week').locator('.done-reveal')).toHaveCount(1)
+  await expect(page.getByTestId('today-week').locator('.done-reveal')).toHaveCount(0)
+  await expect(page.getByTestId('today-week').getByRole('button', { name: /today, studied/ })).toHaveCount(0)
 
   // Seen: the next visit draws both still.
   await page.reload()
   await expect(card.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
   await expect(page.locator('.done-reveal')).toHaveCount(0)
-  await expect(page.getByTestId('today-week').getByRole('button', { name: /today, studied/ })).toBeVisible()
+  await expect(page.getByTestId('today-week').getByRole('button', { name: /today, studied/ })).toHaveCount(0)
 })

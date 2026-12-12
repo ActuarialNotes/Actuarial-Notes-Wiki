@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  SEARCH_NO_FOCUS,
+  opensWithoutFocus,
   cleanFrom, headerSearchHref, isSearchOverlayMove, kindOrder, placeShown, searchContextOf, searchHref,
   searchOverState, searchUnder,
 } from './searchContext'
@@ -116,5 +118,14 @@ describe('the search as an overlay', () => {
     expect(isSearchOverlayMove(over, { pathname: '/wiki/concept/Bayes', state: null, key: 'd4' })).toBe(false)
     expect(isSearchOverlayMove({ ...page }, { pathname: '/search', state: null, key: 'e5' })).toBe(false)
     expect(isSearchOverlayMove(null, over)).toBe(false)
+  })
+})
+
+describe('opensWithoutFocus', () => {
+  it('reads the magnifier\'s flag off the entry\'s state', () => {
+    expect(opensWithoutFocus({ [SEARCH_NO_FOCUS]: true })).toBe(true)
+    expect(opensWithoutFocus({})).toBe(false)
+    expect(opensWithoutFocus(null)).toBe(false)
+    expect(opensWithoutFocus('x')).toBe(false)
   })
 })

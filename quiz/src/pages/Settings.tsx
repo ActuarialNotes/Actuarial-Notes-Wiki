@@ -50,13 +50,16 @@ import {
   TrackSheet,
 } from '@/components/you/SettingsSheets'
 import { Row, RowGroup, SwitchRow, YouScreen } from '@/components/you/rows'
+import CreditsSheet from '@/components/credits/CreditsSheet'
+import { creditsValue } from '@/lib/examCreditClaims'
+import { useExamCredits } from '@/hooks/useExamCredits'
 import { cn } from '@/lib/utils'
 
 type Sheet =
   | 'length' | 'goal' | 'email-daily' | 'track'
   | 'sound' | 'ai'
   | 'name' | 'email' | 'password' | 'pro'
-  | 'export' | 'reset' | 'delete'
+  | 'export' | 'reset' | 'delete' | 'credits'
 
 export default function Settings() {
   const navigate = useNavigate()
@@ -70,6 +73,7 @@ export default function Settings() {
   const { examRows, targetDates, selectedTrack, setSelectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
   const { exams } = useExamInFocus()
   const openAddExam = useExamSwitcher(s => s.openAdd)
+  const credits = useExamCredits()
 
   // `/settings#ai` opens AI assistants: Workflows' Run in Claude links to it.
   const { hash } = useLocation()
@@ -158,6 +162,7 @@ export default function Settings() {
               testId="settings-daily-email"
             />
           )}
+          <Row label="Your credits" value={creditsValue(credits.record.credits.length)} onClick={() => setSheet('credits')} testId="settings-credits" />
           {user && <Row label="Credential track" value={track.name} onClick={() => setSheet('track')} testId="settings-track" />}
         </RowGroup>
 
@@ -243,6 +248,7 @@ export default function Settings() {
       {sheet === 'track' && <TrackSheet selected={track.key} onPick={setSelectedTrack} onClose={close} />}
       {sheet === 'sound' && <SoundSheet onClose={close} />}
       {sheet === 'ai' && <AiAssistantsSheet onClose={close} />}
+      {sheet === 'credits' && <CreditsSheet onClose={close} />}
       {sheet === 'name' && user && (
         <TextFieldSheet
           title="Name"

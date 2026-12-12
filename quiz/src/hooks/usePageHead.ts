@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { applyPageHead } from '@/lib/documentHead'
-import type { PageHead } from '@/lib/seo'
+import type { PageHead } from '@/lib/seoHead'
 
 /**
  * Write a page's own head once the page knows it. Runs as a passive effect, so

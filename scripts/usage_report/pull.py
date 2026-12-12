@@ -15,7 +15,13 @@ from segments import (BOT_RESOLUTIONS, E2E_HOST, INTERNAL, PROD, event, f_and, f
                       f_eq, f_in, human)
 
 FUNNEL_EVENTS = ["first_visit", "user_engagement", "first_quiz", "question_answered",
-                 "quiz_completed", "day2_return", "sign_up"]
+                 "quiz_completed", "day2_return", "sign_up",
+                 # A question answered on its own page, and the exam date asked after it.
+                 "question_page_answered", "exam_date_asked", "exam_date_set"]
+
+# What people who land on a question page do in that session (docs/usage-report.md).
+QUESTION_LANDING_EVENTS = ["user_engagement", "question_page_answered", "first_quiz",
+                           "exam_date_asked", "exam_date_set", "exam_date_skipped"]
 
 
 class Puller:
@@ -85,6 +91,9 @@ def pull_ga(p: Puller) -> dict:
     g["first_quiz_pages"] = p.ga(["pagePath"], ["totalUsers"], extra=[event("first_quiz")], limit=200)
     g["question_landings"] = p.ga(["sessionSource"], ["sessions", "engagedSessions", "totalUsers"],
                                   extra=[f_begins("landingPage", "/wiki/question/")])
+    g["question_landing_events"] = p.ga(["sessionSource", "eventName"], ["totalUsers"],
+                                        extra=[f_begins("landingPage", "/wiki/question/"),
+                                               f_in("eventName", QUESTION_LANDING_EVENTS)])
     g["top_devices"] = p.ga(["city", "screenResolution"], ["userEngagementDuration"], limit=5)
     g["exceptions_page"] = p.ga(["unifiedPagePathScreen"], ["eventCount", "totalUsers"], extra=[event("exception")], limit=10)
     g["exceptions_browser"] = p.ga(["browser", "operatingSystem"], ["totalUsers"], extra=[event("exception")], limit=20)

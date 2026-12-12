@@ -6,7 +6,7 @@
 // are updated in place rather than duplicated. Google renders the app before it
 // indexes, so this is what it reads once the page has run.
 
-import type { PageHead } from '@/lib/seo'
+import type { PageHead } from '@/lib/seoHead'
 
 function setMeta(doc: Document, attr: 'name' | 'property', key: string, content: string | undefined): void {
   let el = doc.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)

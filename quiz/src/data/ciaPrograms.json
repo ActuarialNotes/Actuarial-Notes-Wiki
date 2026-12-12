@@ -1,0 +1,2541 @@
+{
+  "source": {
+    "label": "CIA: Actuarial education in Canada, accredited universities",
+    "url": "https://www.cia-ica.ca/starting-your-journey/actuarial-education-in-canada/",
+    "sha256": "a968cd56f0edc09b3944dc176de8c8690dde5685825b2ae88eecc54eca72c393",
+    "read": "2026-12-11",
+    "notice": "© Canadian Institute of Actuaries. Transcribed from the page above; the CIA's page is authoritative."
+  },
+  "universities": [
+    {
+      "name": "Concordia University",
+      "website": "https://www.concordia.ca/artsci/math-stats.html",
+      "programs": [
+        "BA or BSc Honours in Actuarial Mathematics",
+        "BA or BSc Specialization in Actuarial Mathematics",
+        "BA or BSc Specialization in Actuarial Mathematics/Finance"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course Number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "STAT 249"
+              ],
+              "title": [
+                "Probability 1"
+              ],
+              "codes": [
+                "STAT249"
+              ]
+            },
+            {
+              "number": [
+                "STAT 250"
+              ],
+              "title": [
+                "Probability 2"
+              ],
+              "codes": [
+                "STAT250"
+              ]
+            },
+            {
+              "number": [
+                "ACTU 256"
+              ],
+              "title": [
+                "Mathematics of Finance"
+              ],
+              "codes": [
+                "ACTU256"
+              ]
+            },
+            {
+              "number": [
+                "ACCO 230"
+              ],
+              "title": [
+                "Introduction to Financial Accounting"
+              ],
+              "codes": [
+                "ACCO230"
+              ]
+            },
+            {
+              "number": [
+                "ECON 201"
+              ],
+              "title": [
+                "Introduction to Microeconomics"
+              ],
+              "codes": [
+                "ECON201"
+              ]
+            },
+            {
+              "number": [
+                "ECON 203"
+              ],
+              "title": [
+                "Introduction to Macroeconomics"
+              ],
+              "codes": [
+                "ECON203"
+              ]
+            },
+            {
+              "number": [
+                "MACF 301"
+              ],
+              "title": [
+                "Introduction to Quantitative Finance"
+              ],
+              "codes": [
+                "MACF301"
+              ]
+            },
+            {
+              "number": [
+                "ACTU 257"
+              ],
+              "title": [
+                "Actuarial Mathematics I"
+              ],
+              "codes": [
+                "ACTU257"
+              ]
+            },
+            {
+              "number": [
+                "ACTU 357"
+              ],
+              "title": [
+                "Actuarial Mathematics II"
+              ],
+              "codes": [
+                "ACTU357"
+              ]
+            },
+            {
+              "number": [
+                "ACTU 457"
+              ],
+              "title": [
+                "Risk Theory"
+              ],
+              "codes": [
+                "ACTU457"
+              ]
+            },
+            {
+              "number": [
+                "ACTU 458"
+              ],
+              "title": [
+                "Credibility Theory"
+              ],
+              "codes": [
+                "ACTU458"
+              ]
+            },
+            {
+              "number": [
+                "ACTU 459"
+              ],
+              "title": [
+                "Short term insurance 2"
+              ],
+              "codes": [
+                "ACTU459"
+              ]
+            },
+            {
+              "number": [
+                "STAT 380 / ACTU 491"
+              ],
+              "title": [
+                "Statistical Learning"
+              ],
+              "codes": [
+                "STAT380",
+                "ACTU491"
+              ]
+            },
+            {
+              "number": [
+                "STAT 460"
+              ],
+              "title": [
+                "Time Series and Forecasting"
+              ],
+              "codes": [
+                "STAT460"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Simon Fraser University",
+      "website": "https://www.stat.sfu.ca/",
+      "programs": [
+        "BSc Major in Actuarial Science",
+        "BSc Honours in Actuarial Science",
+        "MSc in Actuarial Science"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "ACMA 101"
+              ],
+              "title": [
+                "Introduction to Insurance"
+              ],
+              "codes": [
+                "ACMA101"
+              ]
+            },
+            {
+              "number": [
+                "ACMA 201"
+              ],
+              "title": [
+                "Interest Theory and Applications"
+              ],
+              "codes": [
+                "ACMA201"
+              ]
+            },
+            {
+              "number": [
+                "ACMA 301"
+              ],
+              "title": [
+                "Long-Term Actuarial Mathematics I"
+              ],
+              "codes": [
+                "ACMA301"
+              ]
+            },
+            {
+              "number": [
+                "ACMA 340"
+              ],
+              "title": [
+                "Financial Economics for Actuaries"
+              ],
+              "codes": [
+                "ACMA340"
+              ]
+            },
+            {
+              "number": [
+                "ACMA 355"
+              ],
+              "title": [
+                "Loss Models I"
+              ],
+              "codes": [
+                "ACMA355"
+              ]
+            },
+            {
+              "number": [
+                "ACMA 360W*"
+              ],
+              "title": [
+                "Actuarial Communication"
+              ],
+              "codes": [
+                "ACMA360W"
+              ]
+            },
+            {
+              "number": [
+                "ACMA 401"
+              ],
+              "title": [
+                "Long-Term Actuarial Mathematics II"
+              ],
+              "codes": [
+                "ACMA401"
+              ]
+            },
+            {
+              "number": [
+                "ACMA 455"
+              ],
+              "title": [
+                "Loss Models II"
+              ],
+              "codes": [
+                "ACMA455"
+              ]
+            },
+            {
+              "number": [
+                "BUS 251"
+              ],
+              "title": [
+                "Financial Accounting"
+              ],
+              "codes": [
+                "BUS251"
+              ]
+            },
+            {
+              "number": [
+                "ECON 103"
+              ],
+              "title": [
+                "Principles of Microeconomics"
+              ],
+              "codes": [
+                "ECON103"
+              ]
+            },
+            {
+              "number": [
+                "ECON 105"
+              ],
+              "title": [
+                "Principles of Macroeconomics"
+              ],
+              "codes": [
+                "ECON105"
+              ]
+            },
+            {
+              "number": [
+                "STAT 270"
+              ],
+              "title": [
+                "Introduction to Probability and Statistics"
+              ],
+              "codes": [
+                "STAT270"
+              ]
+            },
+            {
+              "number": [
+                "STAT 330"
+              ],
+              "title": [
+                "Introduction to Mathematical Statistics"
+              ],
+              "codes": [
+                "STAT330"
+              ]
+            },
+            {
+              "number": [
+                "STAT 350"
+              ],
+              "title": [
+                "Linear Models in Applied Statistics"
+              ],
+              "codes": [
+                "STAT350"
+              ]
+            },
+            {
+              "number": [
+                "STAT 452"
+              ],
+              "title": [
+                "Statistical Learning and Prediction"
+              ],
+              "codes": [
+                "STAT452"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "*Or any other W course."
+      ]
+    },
+    {
+      "name": "Université de Montréal",
+      "website": "https://www.dms.umontreal.ca/",
+      "programs": [
+        "Baccalauréat spécialisé en mathématiques, orientation actuariat",
+        "Baccalauréat spécialisé en mathématiques, orientation actuariat COOP"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title (offered in French)"
+          ],
+          "rows": [
+            {
+              "number": [
+                "MAT1720"
+              ],
+              "title": [
+                "Probabilités"
+              ],
+              "codes": [
+                "MAT1720"
+              ]
+            },
+            {
+              "number": [
+                "ACT1240"
+              ],
+              "title": [
+                "Mathématiques financières"
+              ],
+              "codes": [
+                "ACT1240"
+              ]
+            },
+            {
+              "number": [
+                "ACT 2242, et",
+                "ECN1000 ou",
+                "ECN1050"
+              ],
+              "title": [
+                "Finance corporative",
+                "Principes d’économie ou",
+                "Introduction à la macroéconomie"
+              ],
+              "codes": [
+                "ACT2242",
+                "ECN1000",
+                "ECN1050"
+              ]
+            },
+            {
+              "number": [
+                "ACT2242 et",
+                "ACT2243"
+              ],
+              "title": [
+                "Finance corporative",
+                "Investissements"
+              ],
+              "codes": [
+                "ACT2242",
+                "ACT2243"
+              ]
+            },
+            {
+              "number": [
+                "ACT2241"
+              ],
+              "title": [
+                "Produits dérivés et gestion du risque"
+              ],
+              "codes": [
+                "ACT2241"
+              ]
+            },
+            {
+              "number": [
+                "ACT2250 et",
+                "ACT 3201"
+              ],
+              "title": [
+                "Mathématiques de l’assurance vie 1",
+                "Régimes de retraite"
+              ],
+              "codes": [
+                "ACT2250",
+                "ACT3201"
+              ]
+            },
+            {
+              "number": [
+                "ACT2284 et",
+                "ACT 3251"
+              ],
+              "title": [
+                "Mathématique de l’assurance IARD",
+                "Théorie du risque"
+              ],
+              "codes": [
+                "ACT2284",
+                "ACT3251"
+              ]
+            },
+            {
+              "number": [
+                "ACT3261",
+                "(ou STT2700 et STT3790 si le cours ACT3261 ne peut pas être offert)"
+              ],
+              "title": [
+                "Modélisation prédictive"
+              ],
+              "codes": [
+                "ACT3261",
+                "STT2700",
+                "STT3790"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Université du Québec à Montréal (UQAM)",
+      "website": "https://actuariat.uqam.ca/",
+      "programs": [
+        "Baccalauréat en actuariat",
+        "Maîtrise en mathématiques actuarielles et financières"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title (offered in French)"
+          ],
+          "rows": [
+            {
+              "number": [
+                "MAT1700"
+              ],
+              "title": [
+                "Probabilités I"
+              ],
+              "codes": [
+                "MAT1700"
+              ]
+            },
+            {
+              "number": [
+                "ACT1200"
+              ],
+              "title": [
+                "Mathématiques Financières I"
+              ],
+              "codes": [
+                "ACT1200"
+              ]
+            },
+            {
+              "number": [
+                "ECO1013"
+              ],
+              "title": [
+                "Microéconomie I"
+              ],
+              "codes": [
+                "ECO1013"
+              ]
+            },
+            {
+              "number": [
+                "ECO1023"
+              ],
+              "title": [
+                "Macroéconomie I"
+              ],
+              "codes": [
+                "ECO1023"
+              ]
+            },
+            {
+              "number": [
+                "SCO1250"
+              ],
+              "title": [
+                "Introduction aux sciences comptables"
+              ],
+              "codes": [
+                "SCO1250"
+              ]
+            },
+            {
+              "number": [
+                "ACT4310"
+              ],
+              "title": [
+                "Mathématiques de la finance actuarielle I"
+              ],
+              "codes": [
+                "ACT4310"
+              ]
+            },
+            {
+              "number": [
+                "FIN3500"
+              ],
+              "title": [
+                "Gestion financière"
+              ],
+              "codes": [
+                "FIN3500"
+              ]
+            },
+            {
+              "number": [
+                "ACT5310"
+              ],
+              "title": [
+                "Mathématiques de la finance actuarielle II"
+              ],
+              "codes": [
+                "ACT5310"
+              ]
+            },
+            {
+              "number": [
+                "ACT3300"
+              ],
+              "title": [
+                "Mathématiques de l’assurance de personne I"
+              ],
+              "codes": [
+                "ACT3300"
+              ]
+            },
+            {
+              "number": [
+                "ACT4300"
+              ],
+              "title": [
+                "Mathématiques de l’assurance de personne II"
+              ],
+              "codes": [
+                "ACT4300"
+              ]
+            },
+            {
+              "number": [
+                "ACT2060"
+              ],
+              "title": [
+                "Applications probabilistes des risques actuariels"
+              ],
+              "codes": [
+                "ACT2060"
+              ]
+            },
+            {
+              "number": [
+                "ACT3400"
+              ],
+              "title": [
+                "Distribution de pertes"
+              ],
+              "codes": [
+                "ACT3400"
+              ]
+            },
+            {
+              "number": [
+                "ACT4400"
+              ],
+              "title": [
+                "Modèles de survie"
+              ],
+              "codes": [
+                "ACT4400"
+              ]
+            },
+            {
+              "number": [
+                "ACT5400"
+              ],
+              "title": [
+                "Crédibilité"
+              ],
+              "codes": [
+                "ACT5400"
+              ]
+            },
+            {
+              "number": [
+                "ACT3035"
+              ],
+              "title": [
+                "Laboratoire d’actuariat"
+              ],
+              "codes": [
+                "ACT3035"
+              ]
+            },
+            {
+              "number": [
+                "ACT6100"
+              ],
+              "title": [
+                "Analyse de données en actuariat"
+              ],
+              "codes": [
+                "ACT6100"
+              ]
+            },
+            {
+              "number": [
+                "STT5100"
+              ],
+              "title": [
+                "Modèles linéaires appliqués"
+              ],
+              "codes": [
+                "STT5100"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Université Laval",
+      "website": "http://www.act.ulaval.ca/",
+      "programs": [
+        "Baccalauréat en actuariat",
+        "Maîtrise en actuariat",
+        "Doctorat en actuariat"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course Number",
+            "Course title (offered in French)"
+          ],
+          "rows": [
+            {
+              "number": [
+                "ACT-1002"
+              ],
+              "title": [
+                "Analyse probabiliste des risques actuariels"
+              ],
+              "codes": [
+                "ACT1002"
+              ]
+            },
+            {
+              "number": [
+                "ACT-1001"
+              ],
+              "title": [
+                "Mathématiques financières"
+              ],
+              "codes": [
+                "ACT1001"
+              ]
+            },
+            {
+              "number": [
+                "CTB-1000 et",
+                "ECN-1000 ou",
+                "ECN-1010"
+              ],
+              "title": [
+                "Comptabilité générale",
+                "Principes de microéconomie",
+                "Principes de macroéconomie"
+              ],
+              "codes": [
+                "CTB1000",
+                "ECN1000",
+                "ECN1010"
+              ]
+            },
+            {
+              "number": [
+                "ACT-1006"
+              ],
+              "title": [
+                "Gestion du risque financier 1"
+              ],
+              "codes": [
+                "ACT1006"
+              ]
+            },
+            {
+              "number": [
+                "ACT-2011"
+              ],
+              "title": [
+                "Gestion du risque financier 2"
+              ],
+              "codes": [
+                "ACT2011"
+              ]
+            },
+            {
+              "number": [
+                "ACT-2004",
+                "ACT-2007"
+              ],
+              "title": [
+                "Mathématiques actuarielles vie 1",
+                "Mathématiques actuarielles vie 2"
+              ],
+              "codes": [
+                "ACT2004",
+                "ACT2007"
+              ]
+            },
+            {
+              "number": [
+                "ACT-1000",
+                "ACT-2005",
+                "ACT-2008"
+              ],
+              "title": [
+                "Introduction à l’actuariat 1",
+                "Mathématiques actuarielles IARD 1",
+                "Mathématiques actuarielles IARD 2"
+              ],
+              "codes": [
+                "ACT1000",
+                "ACT2005",
+                "ACT2008"
+              ]
+            },
+            {
+              "number": [
+                "ACT-2000",
+                "ACT-2003",
+                "ACT-2005",
+                "ACT-3114"
+              ],
+              "title": [
+                "Analyse statistique des risques actuariels",
+                "Modèles linéaires",
+                "Mathématiques actuarielles IARD 1",
+                "Apprentissage statistique en actuariat"
+              ],
+              "codes": [
+                "ACT2000",
+                "ACT2003",
+                "ACT2005",
+                "ACT3114"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Université Laval – Graduate program",
+          "header": [
+            "Course Number",
+            "Course title (offered in French)"
+          ],
+          "rows": [
+            {
+              "number": [
+                "ACT-6114"
+              ],
+              "title": [
+                "Apprentissage statistique en actuariat"
+              ],
+              "codes": [
+                "ACT6114"
+              ]
+            },
+            {
+              "number": [
+                "ACT-6115"
+              ],
+              "title": [
+                "Mathématiques actuarielles IARD I"
+              ],
+              "codes": [
+                "ACT6115"
+              ]
+            },
+            {
+              "number": [
+                "ACT-7110"
+              ],
+              "title": [
+                "Mathématiques financières et actuarielles vie"
+              ],
+              "codes": [
+                "ACT7110"
+              ]
+            },
+            {
+              "number": [
+                "ACT-7117"
+              ],
+              "title": [
+                "Fondements de la théorie du risque"
+              ],
+              "codes": [
+                "ACT7117"
+              ]
+            },
+            {
+              "number": [
+                "ACT-7120"
+              ],
+              "title": [
+                "Analyse quantitative des risques financiers"
+              ],
+              "codes": [
+                "ACT7120"
+              ]
+            },
+            {
+              "number": [
+                "ACT-7121"
+              ],
+              "title": [
+                "Provisionnement et crédibilité"
+              ],
+              "codes": [
+                "ACT7121"
+              ]
+            },
+            {
+              "number": [
+                "ECN-7000 or ECN-7010"
+              ],
+              "title": [
+                "Microéconomique I ou Macroéconomique I"
+              ],
+              "codes": [
+                "ECN7000",
+                "ECN7010"
+              ]
+            },
+            {
+              "number": [
+                "STT-7125"
+              ],
+              "title": [
+                "Théorie et application des méthodes de régression"
+              ],
+              "codes": [
+                "STT7125"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "University of Calgary",
+      "website": "https://www.ucalgary.ca/future-students/undergraduate/explore-programs/actuarial-science",
+      "programs": [
+        "BSc Major in Actuarial Science",
+        "BSc Honors in Actuarial Science",
+        "BComm/BSc (Actuarial Science) double degree"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "ACSC325"
+              ],
+              "title": [
+                "Theory of Interest/Mathematics of Finance"
+              ],
+              "codes": [
+                "ACSC325"
+              ]
+            },
+            {
+              "number": [
+                "ACSC327"
+              ],
+              "title": [
+                "Life Contingencies I"
+              ],
+              "codes": [
+                "ACSC327"
+              ]
+            },
+            {
+              "number": [
+                "ACSC425"
+              ],
+              "title": [
+                "Intermediate Finance and Investment"
+              ],
+              "codes": [
+                "ACSC425"
+              ]
+            },
+            {
+              "number": [
+                "ACSC427"
+              ],
+              "title": [
+                "Life Contingencies II"
+              ],
+              "codes": [
+                "ACSC427"
+              ]
+            },
+            {
+              "number": [
+                "ACSC437"
+              ],
+              "title": [
+                "Actuarial Models"
+              ],
+              "codes": [
+                "ACSC437"
+              ]
+            },
+            {
+              "number": [
+                "ACSC511"
+              ],
+              "title": [
+                "Generalized Linear Models for Actuaries"
+              ],
+              "codes": [
+                "ACSC511"
+              ]
+            },
+            {
+              "number": [
+                "ACSC515"
+              ],
+              "title": [
+                "Models for Financial Economics"
+              ],
+              "codes": [
+                "ACSC515"
+              ]
+            },
+            {
+              "number": [
+                "ACSC527"
+              ],
+              "title": [
+                "Life Contingencies III"
+              ],
+              "codes": [
+                "ACSC527"
+              ]
+            },
+            {
+              "number": [
+                "ACSC531"
+              ],
+              "title": [
+                "Loss Distribution and Their Estimation"
+              ],
+              "codes": [
+                "ACSC531"
+              ]
+            },
+            {
+              "number": [
+                "ACSC537"
+              ],
+              "title": [
+                "Credibility Theory"
+              ],
+              "codes": [
+                "ACSC537"
+              ]
+            },
+            {
+              "number": [
+                "ECON201"
+              ],
+              "title": [
+                "Principles of Microeconomics"
+              ],
+              "codes": [
+                "ECON201"
+              ]
+            },
+            {
+              "number": [
+                "ECON203"
+              ],
+              "title": [
+                "Principles of Macroeconomics"
+              ],
+              "codes": [
+                "ECON203"
+              ]
+            },
+            {
+              "number": [
+                "STAT321"
+              ],
+              "title": [
+                "Introduction to Probability"
+              ],
+              "codes": [
+                "STAT321"
+              ]
+            },
+            {
+              "number": [
+                "STAT429"
+              ],
+              "title": [
+                "Linear Models and Their Applications"
+              ],
+              "codes": [
+                "STAT429"
+              ]
+            },
+            {
+              "number": [
+                "STAT543*"
+              ],
+              "title": [
+                "Statistical Learning"
+              ],
+              "codes": [
+                "STAT543"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "*ACSC513 (Fundamentals of Actuarial Practice) and STAT517 (Practice of Statistics) are accepted in lieu of STAT543 for degrees completed by the end of the winter 2027 term, and STAT543 is required for degrees completed thereafter."
+      ]
+    },
+    {
+      "name": "University of Manitoba",
+      "website": "http://www.umanitoba.ca/management",
+      "programs": [
+        "BComm (Hons) Actuarial Mathematics",
+        "BSc (Hons) Actuarial Mathematics",
+        "BSc (Hons) Actuarial Mathematics and Statistics Joint Program"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "STAT 2400"
+              ],
+              "title": [
+                "Introduction to Probability 1"
+              ],
+              "codes": [
+                "STAT2400"
+              ]
+            },
+            {
+              "number": [
+                "STAT 2800"
+              ],
+              "title": [
+                "Introduction to Probability 2"
+              ],
+              "codes": [
+                "STAT2800"
+              ]
+            },
+            {
+              "number": [
+                "ACT 2120"
+              ],
+              "title": [
+                "Interest Theory"
+              ],
+              "codes": [
+                "ACT2120"
+              ]
+            },
+            {
+              "number": [
+                "ECON 1010"
+              ],
+              "title": [
+                "Intro to Microeconomic Principles"
+              ],
+              "codes": [
+                "ECON1010"
+              ]
+            },
+            {
+              "number": [
+                "ECON 1020"
+              ],
+              "title": [
+                "Intro to Macroeconomic Principles"
+              ],
+              "codes": [
+                "ECON1020"
+              ]
+            },
+            {
+              "number": [
+                "ACC 100"
+              ],
+              "title": [
+                "Intro accounting"
+              ],
+              "codes": [
+                "ACC100"
+              ]
+            },
+            {
+              "number": [
+                "FIN 2200"
+              ],
+              "title": [
+                "Corporate finance"
+              ],
+              "codes": [
+                "FIN2200"
+              ]
+            },
+            {
+              "number": [
+                "ACT 2020"
+              ],
+              "title": [
+                "Economic & Financial Applications"
+              ],
+              "codes": [
+                "ACT2020"
+              ]
+            },
+            {
+              "number": [
+                "ACT 3340"
+              ],
+              "title": [
+                "Financial Derivatives for Actuarial Practice"
+              ],
+              "codes": [
+                "ACT3340"
+              ]
+            },
+            {
+              "number": [
+                "ACT 3130"
+              ],
+              "title": [
+                "Actuarial Models 1"
+              ],
+              "codes": [
+                "ACT3130"
+              ]
+            },
+            {
+              "number": [
+                "ACT 3230"
+              ],
+              "title": [
+                "Actuarial Models 2"
+              ],
+              "codes": [
+                "ACT3230"
+              ]
+            },
+            {
+              "number": [
+                "ACT 4020"
+              ],
+              "title": [
+                "Short Term Actuarial Mathematics 1"
+              ],
+              "codes": [
+                "ACT4020"
+              ]
+            },
+            {
+              "number": [
+                "ACT 4030"
+              ],
+              "title": [
+                "Short Term Actuarial Mathematics 2"
+              ],
+              "codes": [
+                "ACT4030"
+              ]
+            },
+            {
+              "number": [
+                "ACT 4010"
+              ],
+              "title": [
+                "Regression Modeling in Actuarial Science"
+              ],
+              "codes": [
+                "ACT4010"
+              ]
+            },
+            {
+              "number": [
+                "IDM 4050"
+              ],
+              "title": [
+                "Readings in Management"
+              ],
+              "codes": [
+                "IDM4050"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "University of Regina",
+      "website": "http://www.uregina.ca/science/mathstat/",
+      "programs": [
+        "Bachelor of Science with a major in Actuarial Science"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "STAT 251"
+              ],
+              "title": [
+                "Introduction to Probability"
+              ],
+              "codes": [
+                "STAT251"
+              ]
+            },
+            {
+              "number": [
+                "STAT 351"
+              ],
+              "title": [
+                "Intermediate Probability"
+              ],
+              "codes": [
+                "STAT351"
+              ]
+            },
+            {
+              "number": [
+                "ACSC/STAT 116"
+              ],
+              "title": [
+                "Mathematics of Finance I"
+              ],
+              "codes": [
+                "ACSC116",
+                "STAT116"
+              ]
+            },
+            {
+              "number": [
+                "ACSC/STAT 216"
+              ],
+              "title": [
+                "Mathematics of Finance II"
+              ],
+              "codes": [
+                "ACSC216",
+                "STAT216"
+              ]
+            },
+            {
+              "number": [
+                "ECON 201"
+              ],
+              "title": [
+                "Introductory Microeconomics"
+              ],
+              "codes": [
+                "ECON201"
+              ]
+            },
+            {
+              "number": [
+                "BUS 285"
+              ],
+              "title": [
+                "Introduction to Financial Accounting"
+              ],
+              "codes": [
+                "BUS285"
+              ]
+            },
+            {
+              "number": [
+                "ECON 202"
+              ],
+              "title": [
+                "Introductory Macroeconomics"
+              ],
+              "codes": [
+                "ECON202"
+              ]
+            },
+            {
+              "number": [
+                "BUS 395"
+              ],
+              "title": [
+                "Finance: Theory and Application"
+              ],
+              "codes": [
+                "BUS395"
+              ]
+            },
+            {
+              "number": [
+                "ACSC 316"
+              ],
+              "title": [
+                "Mathematics of Finance III"
+              ],
+              "codes": [
+                "ACSC316"
+              ]
+            },
+            {
+              "number": [
+                "ACSC/STAT 217"
+              ],
+              "title": [
+                "Introduction to Actuarial Mathematics"
+              ],
+              "codes": [
+                "ACSC217",
+                "STAT217"
+              ]
+            },
+            {
+              "number": [
+                "ACSC/STAT 317"
+              ],
+              "title": [
+                "Actuarial Models I"
+              ],
+              "codes": [
+                "ACSC317",
+                "STAT317"
+              ]
+            },
+            {
+              "number": [
+                "ACSC 419"
+              ],
+              "title": [
+                "Estimation and Selection of Actuarial Models"
+              ],
+              "codes": [
+                "ACSC419"
+              ]
+            },
+            {
+              "number": [
+                "ACSC 318"
+              ],
+              "title": [
+                "Actuarial Models II"
+              ],
+              "codes": [
+                "ACSC318"
+              ]
+            },
+            {
+              "number": [
+                "ACSC 417"
+              ],
+              "title": [
+                "Introduction to Casualty Insurance and Credibility"
+              ],
+              "codes": [
+                "ACSC417"
+              ]
+            },
+            {
+              "number": [
+                "ACSC/STAT 300"
+              ],
+              "title": [
+                "Statistical Learning and Predictive Modeling"
+              ],
+              "codes": [
+                "ACSC300",
+                "STAT300"
+              ]
+            },
+            {
+              "number": [
+                "STAT 252"
+              ],
+              "title": [
+                "Introduction to Statistical Inference"
+              ],
+              "codes": [
+                "STAT252"
+              ]
+            },
+            {
+              "number": [
+                "ACSC/STAT 418"
+              ],
+              "title": [
+                "Time Series Analysis and Forecasting"
+              ],
+              "codes": [
+                "ACSC418",
+                "STAT418"
+              ]
+            },
+            {
+              "number": [
+                "ACSC 456"
+              ],
+              "title": [
+                "Applied Stochastic Processes"
+              ],
+              "codes": [
+                "ACSC456"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "University of Toronto",
+      "website": "http://www.utstat.toronto.edu/",
+      "programs": [
+        "Specialist and Major program in Actuarial Science"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "STA257 or",
+                "STA237"
+              ],
+              "title": [
+                "Probability and Statistics I",
+                "Probability, Statistics and Data Analysis I"
+              ],
+              "codes": [
+                "STA257",
+                "STA237"
+              ]
+            },
+            {
+              "number": [
+                "ACT240"
+              ],
+              "title": [
+                "Mathematics of investment & credit"
+              ],
+              "codes": [
+                "ACT240"
+              ]
+            },
+            {
+              "number": [
+                "ACT245"
+              ],
+              "title": [
+                "Financial principles for actuarial science I"
+              ],
+              "codes": [
+                "ACT245"
+              ]
+            },
+            {
+              "number": [
+                "ECO101"
+              ],
+              "title": [
+                "Microeconomics"
+              ],
+              "codes": [
+                "ECO101"
+              ]
+            },
+            {
+              "number": [
+                "ECO102"
+              ],
+              "title": [
+                "Macroeconomics"
+              ],
+              "codes": [
+                "ECO102"
+              ]
+            },
+            {
+              "number": [
+                "MGT201 or RSM219"
+              ],
+              "title": [
+                "Fundamentals of financial accounting or Introduction to financial accounting"
+              ],
+              "codes": [
+                "MGT201",
+                "RSM219"
+              ]
+            },
+            {
+              "number": [
+                "ACT349"
+              ],
+              "title": [
+                "Corporate finance for actuarial science"
+              ],
+              "codes": [
+                "ACT349"
+              ]
+            },
+            {
+              "number": [
+                "ACT370"
+              ],
+              "title": [
+                "Financial principles for actuarial science II"
+              ],
+              "codes": [
+                "ACT370"
+              ]
+            },
+            {
+              "number": [
+                "ACT247"
+              ],
+              "title": [
+                "Introductory Life Contingencies"
+              ],
+              "codes": [
+                "ACT247"
+              ]
+            },
+            {
+              "number": [
+                "ACT348"
+              ],
+              "title": [
+                "Advanced life contingencies"
+              ],
+              "codes": [
+                "ACT348"
+              ]
+            },
+            {
+              "number": [
+                "ACT351 or ACT451"
+              ],
+              "title": [
+                "Loss model"
+              ],
+              "codes": [
+                "ACT351",
+                "ACT451"
+              ]
+            },
+            {
+              "number": [
+                "ACT352 or ACT452"
+              ],
+              "title": [
+                "Loss model II"
+              ],
+              "codes": [
+                "ACT352",
+                "ACT452"
+              ]
+            },
+            {
+              "number": [
+                "ACT466"
+              ],
+              "title": [
+                "Credibility and Simulation"
+              ],
+              "codes": [
+                "ACT466"
+              ]
+            },
+            {
+              "number": [
+                "STA261 or",
+                "STA237"
+              ],
+              "title": [
+                "Probability and Statistics II",
+                "Probability, Statistics and Data Analysis II"
+              ],
+              "codes": [
+                "STA261",
+                "STA237"
+              ]
+            },
+            {
+              "number": [
+                "STA302"
+              ],
+              "title": [
+                "Methods of data analysis I"
+              ],
+              "codes": [
+                "STA302"
+              ]
+            },
+            {
+              "number": [
+                "STA314"
+              ],
+              "title": [
+                "Statistical methods for machine learning I"
+              ],
+              "codes": [
+                "STA314"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "University of Waterloo – Undergraduate Program",
+      "website": "https://uwaterloo.ca/future-students/programs/actuarial-science",
+      "programs": [
+        "BMath, Actuarial Science",
+        "BMath, Actuarial Science/Finance Specialization",
+        "BMath, Actuarial Science/Predictive Analytics Specialization"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "STAT 230"
+              ],
+              "title": [
+                "Probability"
+              ],
+              "codes": [
+                "STAT230"
+              ]
+            },
+            {
+              "number": [
+                "STAT 330"
+              ],
+              "title": [
+                "Mathematical Statistics"
+              ],
+              "codes": [
+                "STAT330"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC 231"
+              ],
+              "title": [
+                "Introductory Financial Mathematics"
+              ],
+              "codes": [
+                "ACTSC231"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC 372"
+              ],
+              "title": [
+                "Corporate Finance"
+              ],
+              "codes": [
+                "ACTSC372"
+              ]
+            },
+            {
+              "number": [
+                "AFM 101"
+              ],
+              "title": [
+                "Introduction to Financial Accounting"
+              ],
+              "codes": [
+                "AFM101"
+              ]
+            },
+            {
+              "number": [
+                "ECON 101"
+              ],
+              "title": [
+                "Introduction to Microeconomics"
+              ],
+              "codes": [
+                "ECON101"
+              ]
+            },
+            {
+              "number": [
+                "ECON 102"
+              ],
+              "title": [
+                "Introduction to Macroeconomics"
+              ],
+              "codes": [
+                "ECON102"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC 446"
+              ],
+              "title": [
+                "Mathematics of Financial Markets"
+              ],
+              "codes": [
+                "ACTSC446"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC 232"
+              ],
+              "title": [
+                "Life Contingencies 1"
+              ],
+              "codes": [
+                "ACTSC232"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC 331"
+              ],
+              "title": [
+                "Life Contingencies 2"
+              ],
+              "codes": [
+                "ACTSC331"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC 363"
+              ],
+              "title": [
+                "Casualty and Health Insurance Mathematics 1"
+              ],
+              "codes": [
+                "ACTSC363"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC 431"
+              ],
+              "title": [
+                "Casualty and Health Insurance Mathematics 2"
+              ],
+              "codes": [
+                "ACTSC431"
+              ]
+            },
+            {
+              "number": [
+                "STAT 231"
+              ],
+              "title": [
+                "Statistics"
+              ],
+              "codes": [
+                "STAT231"
+              ]
+            },
+            {
+              "number": [
+                "ENGL 378"
+              ],
+              "title": [
+                "Professional Communications in Statistics and Actuarial Science"
+              ],
+              "codes": [
+                "ENGL378"
+              ]
+            },
+            {
+              "number": [
+                "STAT 331"
+              ],
+              "title": [
+                "Applied Linear Models"
+              ],
+              "codes": [
+                "STAT331"
+              ]
+            },
+            {
+              "number": [
+                "STAT 341"
+              ],
+              "title": [
+                "Computational Statistics and Data Analysis"
+              ],
+              "codes": [
+                "STAT341"
+              ]
+            },
+            {
+              "heading": "AND two of"
+            },
+            {
+              "number": [
+                "STAT 431"
+              ],
+              "title": [
+                "Generalized Linear Models and their Applications"
+              ],
+              "codes": [
+                "STAT431"
+              ]
+            },
+            {
+              "number": [
+                "STAT 441"
+              ],
+              "title": [
+                "Statistical Learning – Classification"
+              ],
+              "codes": [
+                "STAT441"
+              ]
+            },
+            {
+              "number": [
+                "STAT 443"
+              ],
+              "title": [
+                "Forecasting"
+              ],
+              "codes": [
+                "STAT443"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "University of Waterloo – Graduate Program",
+      "website": "https://uwaterloo.ca/statistics-and-actuarial-science/programs/graduate-programs/master-actuarial-science",
+      "programs": [
+        "Master of Actuarial Science (MActSc)"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "ACTSC613"
+              ],
+              "title": [
+                "Statistics for Actuarial Science"
+              ],
+              "codes": [
+                "ACTSC613"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC611"
+              ],
+              "title": [
+                "Financial Mathematics I"
+              ],
+              "codes": [
+                "ACTSC611"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC614"
+              ],
+              "title": [
+                "Corporate Finance and Accounting"
+              ],
+              "codes": [
+                "ACTSC614"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC615"
+              ],
+              "title": [
+                "Economics"
+              ],
+              "codes": [
+                "ACTSC615"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC621"
+              ],
+              "title": [
+                "Financial Mathematics II"
+              ],
+              "codes": [
+                "ACTSC621"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC631"
+              ],
+              "title": [
+                "Financial Mathematics III"
+              ],
+              "codes": [
+                "ACTSC631"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC612"
+              ],
+              "title": [
+                "Life Insurance Mathematics I"
+              ],
+              "codes": [
+                "ACTSC612"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC622"
+              ],
+              "title": [
+                "Life Insurance Mathematics II"
+              ],
+              "codes": [
+                "ACTSC622"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC625"
+              ],
+              "title": [
+                "Casualty and Health Insurance"
+              ],
+              "codes": [
+                "ACTSC625"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC623"
+              ],
+              "title": [
+                "Applied Statistics"
+              ],
+              "codes": [
+                "ACTSC623"
+              ]
+            },
+            {
+              "number": [
+                "ACTSC632"
+              ],
+              "title": [
+                "Data Science with Actuarial Applications"
+              ],
+              "codes": [
+                "ACTSC632"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "University of Western Ontario",
+      "website": "https://www.uwo.ca/stats/",
+      "programs": [
+        "Honors Specialization in Actuarial Science",
+        "Major in Actuarial Science"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "Stats 2857"
+              ],
+              "title": [
+                "Probability and Statistics I"
+              ],
+              "codes": [
+                "STATS2857"
+              ]
+            },
+            {
+              "number": [
+                "Stats 3657"
+              ],
+              "title": [
+                "Intermediate Probability"
+              ],
+              "codes": [
+                "STATS3657"
+              ]
+            },
+            {
+              "number": [
+                "Act Sci 2553"
+              ],
+              "title": [
+                "Mathematics of Finance"
+              ],
+              "codes": [
+                "SCI2553"
+              ]
+            },
+            {
+              "number": [
+                "Fin Mod 2557"
+              ],
+              "title": [
+                "Financial Markets and Investments"
+              ],
+              "codes": [
+                "MOD2557"
+              ]
+            },
+            {
+              "number": [
+                "Eco 1021"
+              ],
+              "title": [
+                "Principles of Microeconomics"
+              ],
+              "codes": [
+                "ECO1021"
+              ]
+            },
+            {
+              "number": [
+                "Eco 1022"
+              ],
+              "title": [
+                "Principles of Macroeconomics"
+              ],
+              "codes": [
+                "ECO1022"
+              ]
+            },
+            {
+              "number": [
+                "Fin Mod 2555"
+              ],
+              "title": [
+                "Corporate Finance"
+              ],
+              "codes": [
+                "MOD2555"
+              ]
+            },
+            {
+              "number": [
+                "Fin Mod 3520"
+              ],
+              "title": [
+                "Financial Modelling I"
+              ],
+              "codes": [
+                "MOD3520"
+              ]
+            },
+            {
+              "number": [
+                "Act Sci 2427"
+              ],
+              "title": [
+                "Long Term Actuarial Math I"
+              ],
+              "codes": [
+                "SCI2427"
+              ]
+            },
+            {
+              "number": [
+                "Act Sci 3429"
+              ],
+              "title": [
+                "Long Term Actuarial Math II"
+              ],
+              "codes": [
+                "SCI3429"
+              ]
+            },
+            {
+              "number": [
+                "Act Sci 3431"
+              ],
+              "title": [
+                "Long Term Actuarial Math III"
+              ],
+              "codes": [
+                "SCI3431"
+              ]
+            },
+            {
+              "number": [
+                "Act Sci 3424"
+              ],
+              "title": [
+                "Short Term Actuarial Math I"
+              ],
+              "codes": [
+                "SCI3424"
+              ]
+            },
+            {
+              "number": [
+                "Act Sci 4824"
+              ],
+              "title": [
+                "Short Term Actuarial Math II"
+              ],
+              "codes": [
+                "SCI4824"
+              ]
+            },
+            {
+              "number": [
+                "Stats 2858"
+              ],
+              "title": [
+                "Probability and Statistics II"
+              ],
+              "codes": [
+                "STATS2858"
+              ]
+            },
+            {
+              "number": [
+                "Data Sci 3000"
+              ],
+              "title": [
+                "Introduction to Machine Learning"
+              ],
+              "codes": [
+                "SCI3000"
+              ]
+            },
+            {
+              "number": [
+                "Stats 3859"
+              ],
+              "title": [
+                "Regression"
+              ],
+              "codes": [
+                "STATS3859"
+              ]
+            },
+            {
+              "number": [
+                "Stats 4861"
+              ],
+              "title": [
+                "Time Series"
+              ],
+              "codes": [
+                "STATS4861"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "York University",
+      "website": "https://www.yorku.ca/science/mathstats/programs/actuarial-science/",
+      "programs": [
+        "Specialized Honours (BA)",
+        "Honours Major (BA)"
+      ],
+      "sections": [
+        {
+          "label": null,
+          "header": [
+            "Course number",
+            "Course title"
+          ],
+          "rows": [
+            {
+              "number": [
+                "ADMS2500"
+              ],
+              "title": [
+                "Introduction to Financial Accounting"
+              ],
+              "codes": [
+                "ADMS2500"
+              ]
+            },
+            {
+              "number": [
+                "ECON1000"
+              ],
+              "title": [
+                "Introduction to Microeconomic"
+              ],
+              "codes": [
+                "ECON1000"
+              ]
+            },
+            {
+              "number": [
+                "ECON1010"
+              ],
+              "title": [
+                "Introduction to Macroeconomics"
+              ],
+              "codes": [
+                "ECON1010"
+              ]
+            },
+            {
+              "number": [
+                "MATH1130"
+              ],
+              "title": [
+                "Introduction to Data Science"
+              ],
+              "codes": [
+                "MATH1130"
+              ]
+            },
+            {
+              "number": [
+                "MATH2030"
+              ],
+              "title": [
+                "Elementary Probability"
+              ],
+              "codes": [
+                "MATH2030"
+              ]
+            },
+            {
+              "number": [
+                "MATH2130"
+              ],
+              "title": [
+                "Principles and Techniques of Data Science"
+              ],
+              "codes": [
+                "MATH2130"
+              ]
+            },
+            {
+              "number": [
+                "MATH2131"
+              ],
+              "title": [
+                "Introduction to Statistics II"
+              ],
+              "codes": [
+                "MATH2131"
+              ]
+            },
+            {
+              "number": [
+                "MATH2280"
+              ],
+              "title": [
+                "The Mathematical Theory of Interest"
+              ],
+              "codes": [
+                "MATH2280"
+              ]
+            },
+            {
+              "number": [
+                "MATH2281"
+              ],
+              "title": [
+                "Models for Financial Economics"
+              ],
+              "codes": [
+                "MATH2281"
+              ]
+            },
+            {
+              "number": [
+                "MATH3131"
+              ],
+              "title": [
+                "Mathematical Statistics I"
+              ],
+              "codes": [
+                "MATH3131"
+              ]
+            },
+            {
+              "number": [
+                "MATH3280"
+              ],
+              "title": [
+                "Mathematics of Life Contingencies I"
+              ],
+              "codes": [
+                "MATH3280"
+              ]
+            },
+            {
+              "number": [
+                "MATH3281"
+              ],
+              "title": [
+                "Mathematics of Life Contingencies II"
+              ],
+              "codes": [
+                "MATH3281"
+              ]
+            },
+            {
+              "number": [
+                "MATH3333"
+              ],
+              "title": [
+                "Data analytics: A Hands-on Approach"
+              ],
+              "codes": [
+                "MATH3333"
+              ]
+            },
+            {
+              "number": [
+                "MATH4130B"
+              ],
+              "title": [
+                "Topics in Probability and Statistics: Introduction to the Theory and Methods of Time Series Analysis"
+              ],
+              "codes": [
+                "MATH4130B"
+              ]
+            },
+            {
+              "number": [
+                "MATH4280"
+              ],
+              "title": [
+                "Risk Theory – Loss Models and Risk Measures"
+              ],
+              "codes": [
+                "MATH4280"
+              ]
+            },
+            {
+              "number": [
+                "MATH4281"
+              ],
+              "title": [
+                "Risk Theory – Ruin and Credibility"
+              ],
+              "codes": [
+                "MATH4281"
+              ]
+            },
+            {
+              "number": [
+                "MATH4282"
+              ],
+              "title": [
+                "Mathematics of Life Contingencies III"
+              ],
+              "codes": [
+                "MATH4282"
+              ]
+            },
+            {
+              "number": [
+                "MATH4430"
+              ],
+              "title": [
+                "Stochastic Processes"
+              ],
+              "codes": [
+                "MATH4430"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Accreditation of the Actuarial Science Bachelor of Arts program (Specialized Honours/Honours Major) takes effect with the fall 2025 cohort, with all CIA mandatory courses mentioned above.",
+        "Degrees completed between June 30, 2021, and October 31, 2026, may meet accreditation requirements through Pathway 1 without completion of all CIA mandatory courses. Please send your transcripts showing a completed degree at education@cia-ica.ca to request confirmation that your degree can meet Pathway 1 eligibility."
+      ]
+    }
+  ]
+}

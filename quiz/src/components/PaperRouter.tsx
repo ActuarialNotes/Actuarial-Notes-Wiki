@@ -86,7 +86,8 @@ function scrollToSettled(top: number) {
  *   straight into one draws its Suspense spinner and slides *that* in. The
  *   route's chunk is warmed first and the transition starts once it has come
  *   — and warmed earlier still, as the pointer reaches the link, so the click
- *   doesn't wait on a download.
+ *   doesn't wait on a download. The wait is capped (`CHUNK_WAIT_MS`): a chunk
+ *   still downloading after that is waited for on the page's loading screen.
  * - **The newest update wins.** Every update takes a ticket; a transition that
  *   comes up after a newer update has already landed does nothing, so a slow
  *   chunk can never pull the reader back to the page they clicked past.
@@ -95,6 +96,14 @@ function scrollToSettled(top: number) {
  *   (`hasUAVisualTransition`); sliding the page again after it would show the
  *   move twice.
  */
+/**
+ * How long a move waits for its page's chunk before going without it. Long
+ * enough for a quick download and the wiki chunk's parse (which the slide
+ * waits for: e2e/view-transitions.spec.ts), short enough that a slow line
+ * never leaves a tap looking ignored for long.
+ */
+const CHUNK_WAIT_MS = 1500
+
 export default function PaperRouter({
   children,
   preload,
@@ -208,8 +217,26 @@ export default function PaperRouter({
 
       const path = `${location.pathname}${location.search}${location.hash}`
       const pending = preloadRef.current?.(path)
-      if (pending) pending.then(run, run)
-      else run()
+      if (!pending) {
+        run()
+        return
+      }
+      // Wait for the chunk only briefly: on a slow connection a page that
+      // ignored the tap for seconds reads as broken. Past the limit the page
+      // moves at once, unanimated, onto its loading screen.
+      let settled = false
+      const limit = window.setTimeout(() => {
+        if (settled) return
+        settled = true
+        if (mine === ticket) setState(next)
+      }, CHUNK_WAIT_MS)
+      const arrive = () => {
+        window.clearTimeout(limit)
+        if (settled) return
+        settled = true
+        run()
+      }
+      pending.then(arrive, arrive)
     })
 
     return () => {

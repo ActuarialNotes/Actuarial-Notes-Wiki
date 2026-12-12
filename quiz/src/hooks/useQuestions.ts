@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { fetchAllQuestions } from '@/lib/github'
-import { parseAllQuestions, filterQuestions } from '@/lib/parser'
+import { filterQuestions } from '@/lib/parser'
 import { drawByDifficulty, shuffle } from '@/lib/quizDifficulty'
 import { inPaperOrder } from '@/lib/pastExams'
 import { drawPracticeExam, practiceExamBlueprint, syllabusForBank } from '@/lib/practiceExam'
@@ -9,6 +8,7 @@ import type { Question, QuestionFilter } from '@/lib/parser'
 import { useShowFlaggedQuestions } from '@/hooks/useShowFlaggedQuestions'
 import { planConceptTargets } from '@/lib/planCompletion'
 import { selectQuestionsForCoverage } from '@/lib/studyPlan'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
 
 export function useQuestions(filters: QuestionFilter) {
   // Questions carrying an unresolved critical finding are excluded from a
@@ -33,10 +33,9 @@ export function useQuestions(filters: QuestionFilter) {
     setLoading(true)
     setError(null)
 
-    fetchAllQuestions()
-      .then(rawFiles => {
+    loadParsedQuestions()
+      .then(parsed => {
         if (cancelled) return
-        const parsed = parseAllQuestions(rawFiles)
         // Today's plan by link (the daily email's quiz): the plan names a
         // concept as the syllabus shows it, a question tags it by its page.
         const planConcepts = filters.cover && filters.concepts?.length && filters.exam

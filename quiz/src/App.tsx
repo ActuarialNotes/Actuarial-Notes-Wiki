@@ -3,15 +3,12 @@ import { Routes, Route, Link, Navigate, useNavigate, useLocation, useParams } fr
 import { usePageTracking } from '@/hooks/usePageTracking'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { usePageHead } from '@/hooks/usePageHead'
-import { NOT_FOUND_HEAD } from '@/lib/seo'
+import { NOT_FOUND_HEAD } from '@/lib/seoHead'
 import { PageLoading } from '@/components/LoadingMark'
 import type { Session } from '@supabase/supabase-js'
 import PracticeHome from '@/pages/PracticeHome'
 import Auth from '@/pages/Auth'
 import AuthCallback from '@/pages/AuthCallback'
-import Quiz from '@/pages/Quiz'
-import Review from '@/pages/Review'
-import Dashboard from '@/pages/Dashboard'
 import { PlaceBar, PlaceHeader, PlaceRail } from '@/components/nav/Places'
 import SoundEffects from '@/components/SoundEffects'
 import MathFocus from '@/components/MathFocus'
@@ -25,6 +22,7 @@ import ImageFocus from '@/components/ImageFocus'
 import PdfReaderHost from '@/components/PdfReaderHost'
 import { ConceptPopupHost } from '@/components/ConceptPopupHost'
 import { ExamSwitcherHost } from '@/components/switcher/ExamSwitcherHost'
+import { CreditCheckerHost } from '@/components/credits/CreditCheckerHost'
 import { PracticeOverlayHost } from '@/components/practice/PracticeOverlayHost'
 import FlashcardSync from '@/components/FlashcardSync'
 import { StickerSync } from '@/components/stickers/StickerSync'
@@ -48,7 +46,7 @@ import { SEARCH_PATH, searchUnder } from '@/lib/searchContext'
 import { useHeaderSearch } from '@/components/nav/HeaderSearch'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { captureError } from '@/lib/errorMonitoring'
-import { lazyRoute } from '@/lib/lazyRoute'
+import { lazyRoute, retryFailedChunks } from '@/lib/lazyRoute'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { RotateCw } from 'lucide-react'
 
@@ -126,6 +124,14 @@ const { Component: WikiConcept, preload: loadWikiConcept } = lazyRoute(() => imp
 const { Component: WikiResource, preload: loadWikiResource } = lazyRoute(() => import('@/pages/wiki/WikiResource'))
 const { Component: WikiResources, preload: loadWikiResources } = lazyRoute(() => import('@/pages/wiki/WikiResources'))
 const { Component: WikiQuestion, preload: loadWikiQuestion } = lazyRoute(() => import('@/pages/wiki/WikiQuestion'))
+// Today, the question screen and the results: each carries the markdown and
+// math renderer (react-markdown, KaTeX) and the concept reader, which together
+// were most of the first-paint bundle. Lazy, so every other page starts without
+// them; the page a reader lands on is fetched beside the session (`main.tsx`),
+// and the rest are warmed once the app is idle (`WarmCoreRoutes`).
+const { Component: Dashboard, preload: loadDashboard } = lazyRoute(() => import('@/pages/Dashboard'))
+const { Component: Quiz, preload: loadQuiz } = lazyRoute(() => import('@/pages/Quiz'))
+const { Component: Review, preload: loadReview } = lazyRoute(() => import('@/pages/Review'))
 
 /**
  * Warm the chunks a path needs before navigating to it, or null when it needs
@@ -134,8 +140,11 @@ const { Component: WikiQuestion, preload: loadWikiQuestion } = lazyRoute(() => i
  * slide its Suspense spinner in instead of the page. Returning null is the
  * common case — every eagerly imported page.
  */
-function preloadRoute(path: string): Promise<unknown> | null {
+export function preloadRoute(path: string): Promise<unknown> | null {
   const route = path.split('?')[0].split('#')[0]
+  if (route === '/dashboard' || route.startsWith('/dashboard/')) return loadDashboard()
+  if (route === '/quiz') return loadQuiz()
+  if (route === '/review') return loadReview()
   if (route === '/research' || route.startsWith('/research/')) return loadResearch()
   if (TOOLS_ENABLED && (route === '/workflows' || route.startsWith('/workflows/'))) return loadWorkflowBuilder()
   if (TOOLS_ENABLED && (route === '/data-sources' || route.startsWith('/data-sources/'))) return loadDataSources()
@@ -169,23 +178,35 @@ function preloadRoute(path: string): Promise<unknown> | null {
 }
 
 /**
- * Study Guides is one tap from every page, and its chunk carries the whole
- * wiki bundle — the slowest route to open cold. Once the app is idle, fetch
- * it, so the first switch to it moves at once instead of holding the old page
- * on screen while it downloads. Skipped for a reader who has asked the browser
- * to save data.
+ * Fetch the chunks most readers open next once the app is idle, so the first
+ * move to them is drawn at once instead of holding the old page on screen
+ * while one downloads: Today, the question screen and its results, and Study
+ * Guides (whose chunk carries the whole wiki bundle, the slowest route to open
+ * cold). One at a time, so they never compete with what the page itself is
+ * fetching. Skipped for a reader who has asked the browser to save data, or on
+ * a 2G connection.
  */
-function WarmStudyGuides() {
+const WARM_PATHS = ['/dashboard', '/quiz', '/review', '/wiki']
+
+function WarmCoreRoutes() {
   useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    if (connection?.saveData) return
-    const warm = () => { preloadRoute('/wiki')?.catch(() => { /* fetched again on the click */ }) }
-    if (typeof window.requestIdleCallback === 'function') {
-      const id = window.requestIdleCallback(warm, { timeout: 5000 })
-      return () => window.cancelIdleCallback(id)
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    // On a very slow line the downloads would compete with the reader's next tap.
+    if (connection?.saveData || /2g/.test(connection?.effectiveType ?? '')) return
+    let cancelled = false
+    const warm = async () => {
+      for (const path of WARM_PATHS) {
+        if (cancelled) return
+        // A failed fetch is tried again on the click.
+        await preloadRoute(path)?.catch(() => undefined)
+      }
     }
-    const timer = window.setTimeout(warm, 3000)
-    return () => window.clearTimeout(timer)
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(() => { void warm() }, { timeout: 5000 })
+      return () => { cancelled = true; window.cancelIdleCallback(id) }
+    }
+    const timer = window.setTimeout(() => { void warm() }, 3000)
+    return () => { cancelled = true; window.clearTimeout(timer) }
   }, [])
   return null
 }
@@ -222,7 +243,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   render() {
     if (this.state.error) {
       if (this.props.fallback !== undefined) return this.props.fallback
-      return <CrashScreen error={this.state.error} onRetry={() => this.setState({ error: null })} />
+      return <CrashScreen error={this.state.error} onRetry={() => { retryFailedChunks(); this.setState({ error: null }) }} />
     }
     return this.props.children
   }
@@ -516,7 +537,7 @@ export default function App({ initialSession }: { initialSession: Session | null
     // see components/PaperRouter.tsx and lib/viewTransition.ts.
     <PaperRouter preload={preloadRoute}>
       <PageTracker />
-      <WarmStudyGuides />
+      <WarmCoreRoutes />
       <SoundEffects />
       <OverlaySound />
       <LoadingSound />
@@ -548,7 +569,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/practice/quiz" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Landing /></Suspense></ErrorBoundary>} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/auth/callback" element={<AuthCallback />} />
-                <Route path="/quiz" element={<QuizRoute />} />
+                <Route path="/quiz" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizRoute /></Suspense></ErrorBoundary>} />
                 <Route path="/games" element={<Games />} />
                 <Route path="/battle" element={<BattleRoute />} />
                 {/* Concept Craft: the board, and a link adding one topic's pack to it. */}
@@ -557,8 +578,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* One class per exam; an objective's old address opens the exam's class. */}
                 <Route path="/class/:exam" element={<ClassRoute />} />
                 <Route path="/class/:exam/*" element={<ClassRoute />} />
-                <Route path="/review" element={<Review />} />
-                <Route path="/dashboard" element={<ErrorBoundary><Dashboard /></ErrorBoundary>} />
+                <Route path="/review" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Review /></Suspense></ErrorBoundary>} />
+                <Route path="/dashboard" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Dashboard /></Suspense></ErrorBoundary>} />
                 {/* Analytics was a screen of its own; it is an overlay on Today now. */}
                 <Route path="/dashboard/analytics" element={<Navigate to="/dashboard?show=analytics" replace />} />
                 <Route path="/search" element={<Suspense fallback={<WikiFallback />}><Search /></Suspense>} />
@@ -656,8 +677,10 @@ export default function App({ initialSession }: { initialSession: Session | null
             <PlaceBar />
             <SwipeNav />
             {TOUR_ENABLED && <Suspense fallback={null}><OnboardingTour /></Suspense>}
-            <MathFocus />
-            <ImageFocus />
+            {/* Their overlays are lazy: a chunk that fails to load removes the
+                overlay, never the page. */}
+            <ErrorBoundary fallback={null}><MathFocus /></ErrorBoundary>
+            <ErrorBoundary fallback={null}><ImageFocus /></ErrorBoundary>
             {/* The welcome to Pro, whichever way it was got (lib/proCelebration.ts). */}
             <ProCelebration />
             <BannerUnlockHost />
@@ -668,6 +691,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             {/* The concept reader, for a page that mounts none of its own. */}
             <ConceptPopupHost />
             <ExamSwitcherHost />
+            {/* The credit checker (roadmap L36), opened from wherever credit comes up. */}
+            <ErrorBoundary fallback={null}><CreditCheckerHost /></ErrorBoundary>
             {/* Today's plan in the exam in focus's colour, on every screen. */}
             <PlanTint />
             <PracticeOverlayHost />

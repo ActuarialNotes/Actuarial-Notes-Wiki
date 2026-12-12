@@ -3,8 +3,8 @@
 // opens a popup with the way to Upgrade (or to sign in, for a visitor, since
 // history is kept with the account). Nothing of the history is fetched here.
 
-import { useId, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useId, useState, type ReactNode } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ProBadge } from '@/components/ProBadge'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -60,14 +60,24 @@ export function QuizHistoryEntry({
 }) {
   const { user } = useAuth()
   const { isPro, loading } = useSubscription()
+  const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const unlocked = !!user && isPro
+  // A tap made before the plan is known waits for it: then the list opens for
+  // Pro, the popup for anyone else. (A link here took a free reader who tapped
+  // early to the history's locked page instead of the popup.)
+  useEffect(() => {
+    if (!open || loading || !unlocked) return
+    setOpen(false)
+    navigate(QUIZ_HISTORY_PATH)
+  }, [open, loading, unlocked, navigate])
   return (
     <>
-      {unlocked || loading
+      {unlocked && !loading
         ? render({ to: QUIZ_HISTORY_PATH, tag: null })
-        : render({ onOpen: () => setOpen(true), tag: <ProBadge /> })}
-      {open && <QuizHistoryProPopup signedIn={!!user} onClose={() => setOpen(false)} />}
+        // No Pro tag until the plan is known, so a Pro reader never sees one flash.
+        : render({ onOpen: () => setOpen(true), tag: loading ? null : <ProBadge /> })}
+      {open && !loading && !unlocked && <QuizHistoryProPopup signedIn={!!user} onClose={() => setOpen(false)} />}
     </>
   )
 }

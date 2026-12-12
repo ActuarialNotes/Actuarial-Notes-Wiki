@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { parseQuestion, type Question } from './parser'
+import { type Question } from './parser'
+import { parseQuestion } from './questionParser'
 import {
   conceptExaminerNotes,
   conceptPaperSeries,

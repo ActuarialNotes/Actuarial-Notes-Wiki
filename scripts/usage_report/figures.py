@@ -70,7 +70,8 @@ def compute(data: dict) -> dict:
     for k in ["user_engagement", "first_visit", "first_quiz", "question_answered", "first_correct",
               "quiz_completed", "day2_return", "sign_up", "exception", "search", "concept_collected",
               "streak_extended", "quest_completed", "flashcard_reviewed", "craft_combined",
-              "battle_started", "project_started", "store_outbound_clicked", "tutor_offer"]:
+              "battle_started", "project_started", "store_outbound_clicked", "tutor_offer",
+              "question_page_answered", "exam_date_asked", "exam_date_set", "exam_date_skipped"]:
         S[k] = users(k)
     S["engaged"] = S.pop("user_engagement")
     S["answer_events"] = ev.get("question_answered", (0, 0))[1]
@@ -129,6 +130,7 @@ def compute(data: dict) -> dict:
     F["channels"] = [
         {"label": lab, "new": c.get("first_visit", 0), "engaged": c.get("user_engagement", 0),
          "quiz": c.get("first_quiz", 0), "answered": c.get("question_answered", 0),
+         "page_answered": c.get("question_page_answered", 0), "date_set": c.get("exam_date_set", 0),
          "returned": c.get("day2_return", 0), "hours": hours(secs)}
         for lab, c, secs in rows
     ]
@@ -138,6 +140,8 @@ def compute(data: dict) -> dict:
     srch = ch.get("Organic Search", {})
     S["search_new"], S["search_engaged"] = srch.get("first_visit", 0), srch.get("user_engagement", 0)
     S["search_quiz"] = srch.get("first_quiz", 0)
+    S["search_page_answered"] = srch.get("question_page_answered", 0)
+    S["search_date_set"] = srch.get("exam_date_set", 0)
     li = [(day(r[0]).isoformat(), i(r[1])) for r in g["linkedin_daily"]]
     F["linkedin_top_days"] = sorted(li, key=lambda x: -x[1])[:3]
 
@@ -171,6 +175,19 @@ def compute(data: dict) -> dict:
     S["question_landing_sessions"] = sum(i(r[1]) for r in ql)
     S["question_landing_engaged"] = sum(i(r[2]) for r in ql)
     S["question_landing_google"] = sum(i(r[1]) for r in ql if r[0] == "google")
+    # Google visitors landing on a question page: answered there, started a quiz,
+    # were asked their exam date, gave it. People, so a share is of the engaged.
+    qe = collections.Counter()
+    for src, name, u in g.get("question_landing_events", []):
+        if src == "google":
+            qe[name] += i(u)
+    S["qpage_google_engaged"] = qe["user_engagement"]
+    S["qpage_google_answered"] = qe["question_page_answered"]
+    S["qpage_google_quiz"] = qe["first_quiz"]
+    S["qpage_google_date_asked"] = qe["exam_date_asked"]
+    S["qpage_google_date_set"] = qe["exam_date_set"]
+    S["qpage_google_answered_pct"] = pct(qe["question_page_answered"], qe["user_engagement"])
+    S["qpage_google_date_set_pct"] = pct(qe["exam_date_set"], qe["exam_date_asked"])
 
     # errors
     F["exception_pages"] = [(r[0], i(r[1]), i(r[2])) for r in g["exceptions_page"][:5]]

@@ -29,7 +29,6 @@ import {
   WeekRow,
 } from '@/components/today/TodayTiles'
 import { GROUND, OUTLINE_CARD } from '@/components/ui/OutlineCard'
-import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useExamProgress } from '@/contexts/examProgress'
 import { EXAM_ID_TO_TRACK_NAME } from '@/data/tracks'
 import { useAccuracyTrend } from '@/hooks/useAccuracyTrend'
@@ -78,6 +77,12 @@ import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
 import { upgradePath } from '@/lib/upgradeBenefits'
+
+// The concept reader (the wiki's article renderer, math, Listen, the PDF reader
+// behind it) is its own chunk: Today draws without it, and it arrives just
+// after. A concept opened before it has is shown by the app's own reader
+// (`ConceptPopupHost`).
+const ConceptPopup = lazy(() => import('@/components/wiki/ConceptPopup').then(m => ({ default: m.ConceptPopup })))
 
 // Lazy: none of these is on Today's first paint.
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
@@ -326,6 +331,8 @@ export default function Dashboard() {
 
   // ── The weeks: this exam's days studied ─────────────────────────────────
   const today = todayISO()
+  const sessionDone = session.view?.finished ?? false
+  const sessionEmpty = session.empty
   const { weeks, current: currentWeek } = useMemo(() => {
     const studied = new Set<string>()
     for (const s of sessions) {
@@ -335,8 +342,11 @@ export default function Dashboard() {
     // A quiz finished on this device today counts before the sessions are read
     // back, so today's circle is ticked the moment Today opens after a quiz.
     if (dailyCorrectFor(getDailyQuizStats(), examLabel) > 0) studied.add(today)
+    // Today's circle waits for today's session to be done (or built with
+    // nothing in it): a quiz that leaves some of it open doesn't tick the day.
+    if (!(sessionDone || sessionEmpty)) studied.delete(today)
     return weeksAround(today, studied, targetDate)
-  }, [sessions, today, targetDate, examLabel])
+  }, [sessions, today, targetDate, examLabel, sessionDone, sessionEmpty])
   const studiedToday = weeks[currentWeek]?.some(d => d.isToday && d.state === 'studied') ?? false
 
   // Ticks earned since Today was last on screen are drawn as they land: the
@@ -670,7 +680,9 @@ export default function Dashboard() {
       </div>
     </div>
 
-    <ConceptPopup />
+    <Suspense fallback={null}>
+      <ConceptPopup />
+    </Suspense>
 
     {overlay === 'syllabus' && activeSyllabus && (
       <SyllabusOverlay

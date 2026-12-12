@@ -571,3 +571,11 @@ export const CREDENTIAL_MAP_MARKER = '%%credential-map%%'
 export function isCredentialMapMarker(text: string): boolean {
   return text.trim() === CREDENTIAL_MAP_MARKER
 }
+
+/** The line in a page's markdown that the credit checker replaces (`components/credits/CreditChecker.tsx`). */
+export const CREDIT_CHECKER_MARKER = '%%credit-checker%%'
+
+/** Whether a line is the credit checker's marker. */
+export function isCreditCheckerMarker(text: string): boolean {
+  return text.trim() === CREDIT_CHECKER_MARKER
+}

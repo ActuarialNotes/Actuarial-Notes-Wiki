@@ -2,8 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ClosesForConcept } from '@/hooks/useConceptPopup'
 import { useNavigate } from 'react-router-dom'
 import { Loader2, Play, X } from 'lucide-react'
-import { fetchAllQuestions } from '@/lib/github'
-import { parseAllQuestions } from '@/lib/parser'
 import type { Question } from '@/lib/parser'
 import { hrefToEntryRef } from '@/lib/wikiRoutes'
 import { QuestionSearchRow } from '@/components/QuestionSearchRow'
@@ -24,6 +22,7 @@ import { SheetHandle } from '@/components/ui/SheetHandle'
 import { PopupTitle } from '@/components/ui/Popup'
 import { TickBox } from '@/components/ui/TickBox'
 import { Button } from '@/components/ui/button'
+import { loadParsedQuestions } from '@/lib/parsedQuestions'
 
 // Matches a raw wiki_link value against a concept name. Handles two formats:
 //   "Concepts/Fund+Accumulation"  (hrefToEntryRef resolves the name directly)
@@ -57,10 +56,9 @@ export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: Con
     let cancelled = false
     setLoading(true)
     setError(null)
-    fetchAllQuestions()
-      .then(raw => {
+    loadParsedQuestions()
+      .then(all => {
         if (cancelled) return
-        const all = parseAllQuestions(raw)
         const filtered = all.filter(q =>
           q.wiki_link.some(link => linkMatchesConcept(link, conceptName))
         )

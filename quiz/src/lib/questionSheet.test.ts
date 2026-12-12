@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { parseQuestion } from './parser'
+import { parseQuestion } from './questionParser'
 import {
   cellAddress, clampDockWidth, columnWidths, clampWindowRect, defaultWindowRect, formulaFunctions, insertAtCaret,
   markdownTables, offListCells, offListFunctions, parseCell, partWantsSheet, questionMarkdown, questionWorkbook, shownValue,

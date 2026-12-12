@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { gradingProgress, splitSampleAnswers, ungradedWrittenParts, writtenParts, partResponses } from './writtenAnswer'
-import { parseQuestion } from './parser'
+import { parseQuestion } from './questionParser'
 
 describe('splitSampleAnswers', () => {
   it('leaves a single sample whole', () => {

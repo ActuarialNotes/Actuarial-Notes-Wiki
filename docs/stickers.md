@@ -10,7 +10,7 @@ something done anywhere in the app, and kept in a book.
 - **Where it happens:** a pill drops in at the top of the screen with the sticker
   slapped onto it and its name, *Sticker unlocked*, for about four seconds
   (`components/stickers/StickerToast.tsx`, mounted once in `App`). Several unlocked at
-  once come one after another. Tapping it opens the sticker in the book.
+  once come one after another. Tapping it opens the sticker's popup over the page the reader is on.
 - **On You:** one row, *Stickers*, led by the sticker unlocked last and saying how many
   of the book are unlocked (`pages/You.tsx`).
 - **The book**, `/you/stickers` (`pages/Stickers.tsx`): every sticker, grouped by where

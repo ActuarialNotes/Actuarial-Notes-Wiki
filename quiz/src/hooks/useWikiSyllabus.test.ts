@@ -14,6 +14,7 @@ import { readdirSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import examPages from 'virtual:exam-pages'
+import examSyllabi from 'virtual:exam-syllabi'
 import { parseExamMetadata, parseExamSyllabus } from '@/lib/wikiParser'
 import { isSyllabusPage } from '../lib/wikiParser'
 
@@ -39,5 +40,20 @@ describe('virtual:exam-pages', () => {
     )
     expect(syllabus.topics.length).toBeGreaterThan(0)
     expect(syllabus.topics.some(t => t.concepts.length > 0)).toBe(true)
+  })
+})
+
+// What the app reads (`useWikiSyllabus`) is the pages parsed by the build, so
+// the browser parses nothing: held here to parsing the same pages, in the same
+// order, less each concept's `excerpt`, which the build leaves out for size.
+describe('virtual:exam-syllabi', () => {
+  it('is every exam page parsed, without excerpts', () => {
+    const expected = Object.entries(examPages).flatMap(([fileName, markdown]) => {
+      const meta = parseExamMetadata(markdown)
+      if (!meta) return []
+      return [parseExamSyllabus(markdown, meta.examId, meta.examLabel, meta.examTopic, fileName.replace(/\.md$/i, ''))]
+    })
+    const withoutExcerpts = JSON.parse(JSON.stringify(expected, (key, value) => key === 'excerpt' ? undefined : value))
+    expect(examSyllabi).toEqual(withoutExcerpts)
   })
 })

@@ -24,7 +24,7 @@ import { useExamProgress } from '@/contexts/examProgress'
 import { useSubscription } from '@/hooks/useSubscription'
 import { ProBadge } from '@/components/ProBadge'
 import { usePageHead } from '@/hooks/usePageHead'
-import { STORE_HEAD } from '@/lib/seo'
+import { STORE_HEAD } from '@/lib/seoHead'
 import {
   AISLE_LABEL,
   PRICE_BANDS,

@@ -70,6 +70,13 @@ declare module 'virtual:exam-pages' {
   export default examPages
 }
 
+declare module 'virtual:exam-syllabi' {
+  import type { WikiExamSyllabus } from '@/lib/wikiParser'
+  /** Every root syllabus page, parsed at build time (`parseExamSyllabus`), without concept excerpts. */
+  const syllabi: WikiExamSyllabus[]
+  export default syllabi
+}
+
 declare module 'virtual:podcast-scripts' {
   import type { PodcastScriptHashes } from '@/lib/podcast'
   /** Every concept page's podcast script hashes, by slug — see lib/podcast.ts. */
@@ -84,6 +91,12 @@ declare module 'virtual:reading-routes' {
   /** Each exam page's readings and the concepts tied to their divisions — see lib/readingRoutes.ts. */
   const routes: ReadingRoutes
   export default routes
+}
+
+declare module 'virtual:question-counts' {
+  /** How many questions a quiz on each exam can draw, by the exam's label in lower case. */
+  const counts: Record<string, number>
+  export default counts
 }
 
 declare module 'virtual:unaskable-concepts' {

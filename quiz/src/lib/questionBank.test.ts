@@ -10,7 +10,8 @@ import { describe, it, expect } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { filterQuestions, isFromAnotherExamsPaper, parseQuestion } from './parser'
+import { filterQuestions, isFromAnotherExamsPaper } from './parser'
+import { parseQuestion } from './questionParser'
 import { paperQuestionNumber } from './pastExams'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')

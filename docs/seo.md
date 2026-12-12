@@ -149,6 +149,19 @@ goes to the next question on the paper at its own page, **Practice <concept>**
 starts a quiz on the first concept it tests (`conceptQuizUrl`), and a reader who
 isn't signed in is told their answers are only saved in this browser.
 
+**Then the exam date.** An answer (not *Show solution*) puts **When is your
+<exam>?** under the solution, above Next (`components/question/ExamDateAsk.tsx`,
+lazy): the next two published sittings, *Another date* and *Not sure yet*. A
+choice adds the exam with that date (`useAddExam`, signed out too: a visitor's
+exams live in the browser), or fills in the date of an exam the reader already
+has, and the reader stays on the question; a window sitting records its first
+day to come. It is asked only for an exam that can be added, not passed, with no
+date, and not put off with *Not sure yet* on this device (`shouldAskExamDate` in
+`lib/examDateAsk.ts`). The answer is `question_page_answered` in GA4 (never
+`question_answered`, which is the quiz funnel's), the card `exam_date_asked`,
+`exam_date_set` and `exam_date_skipped`; the usage report reads them for Google
+landings (`docs/usage-report.md`). The flow is `e2e/question-page.spec.ts`.
+
 **Getting crawled.** A question is reached from the pages about it, not only from
 the sitemap: each concept page's static file lists the questions that test it
 (`questionPagesByConcept`, up to `CONCEPT_QUESTION_LINKS`, in paper order), and

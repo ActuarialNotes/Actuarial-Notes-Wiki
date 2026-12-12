@@ -82,6 +82,15 @@ export function getSoundSettings(): SoundSettings {
   return settings
 }
 
+/**
+ * Whether a cue would be heard: sound on and the volume above zero. The
+ * observers that listen to the whole page for a cue (`OverlaySound`,
+ * `LoadingSound`) skip their work while it is false.
+ */
+export function soundAudible(): boolean {
+  return settings.enabled && settings.volume > 0
+}
+
 export function setSoundEnabled(enabled: boolean) {
   if (settings.enabled === enabled) return
   settings = { ...settings, enabled }
@@ -586,7 +595,7 @@ export function resetSoundCombo(event: SoundEvent) {
  * returns.
  */
 export function playSound(event: SoundEvent) {
-  if (!settings.enabled || settings.volume <= 0) return
+  if (!soundAudible()) return
   const recipe = SOUND_RECIPES[event]
   if (!recipe) return
   if (throttled(event, recipe)) return

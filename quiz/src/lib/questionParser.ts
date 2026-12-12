@@ -1,0 +1,278 @@
+// Reading a question file (YAML frontmatter + markdown body) into a
+// `Question`. Apart from `parser.ts`, which holds what is done with a question
+// once read, because the frontmatter reader (front-matter → js-yaml) is a sizable
+// library: only the code that parses the bank (`lib/parsedQuestions.ts`, which
+// loads this module with the bank itself) and build-time code carry it.
+
+import fm from 'front-matter'
+import { verificationFromAttributes } from './verification'
+import { type AnswerOption, type Difficulty, type Part, type Question, type QuestionType } from './parser'
+
+interface QuestionFrontmatter {
+  id?: unknown
+  exam?: unknown
+  topic?: unknown
+  learning_objective?: unknown
+  difficulty?: unknown
+  type?: unknown
+  wiki_link?: unknown
+  answer?: unknown
+  explanation?: unknown  // kept for backward compat
+  points?: unknown
+  author?: unknown
+  year?: unknown
+  session?: unknown
+  originally_exam?: unknown
+  off_syllabus?: unknown
+  verification?: unknown
+}
+
+const OPTION_REGEX = /^- ([A-E])\)\s+(.+)/
+
+// Parse the content within a single Part block into its sub-sections.
+function parsePartSections(content: string): {
+  stem: string
+  answer: string
+  explanation: string
+  examiner_report?: string
+  options: AnswerOption[]
+} {
+  const sectionBlocks = content.split(/^### /m)
+  const rawStem = sectionBlocks[0].trim()
+
+  let answer = ''
+  let explanation = ''
+  let examiner_report: string | undefined
+
+  for (let i = 1; i < sectionBlocks.length; i++) {
+    const block = sectionBlocks[i]
+    const newlineIdx = block.indexOf('\n')
+    const heading = (newlineIdx >= 0 ? block.slice(0, newlineIdx) : block).trim().toLowerCase()
+    const body = (newlineIdx >= 0 ? block.slice(newlineIdx + 1) : '').trim()
+
+    if (heading === 'answer') {
+      answer = body.split('\n')[0].trim()
+    } else if (heading === 'explanation') {
+      explanation = body
+    } else if (heading === 'examiner report') {
+      examiner_report = body
+    }
+  }
+
+  // Detect option lines within the stem (supports mixed MC/free-entry multi-part)
+  const stemLines = rawStem.split('\n')
+  const optionStartIdx = stemLines.findIndex(l => OPTION_REGEX.test(l))
+  let stem = rawStem
+  let options: AnswerOption[] = []
+
+  if (optionStartIdx >= 0) {
+    stem = stemLines.slice(0, optionStartIdx).join('\n').trim()
+    options = stemLines
+      .slice(optionStartIdx)
+      .filter(l => OPTION_REGEX.test(l))
+      .map(l => {
+        const match = l.match(OPTION_REGEX)!
+        return { key: match[1], text: match[2].trim() }
+      })
+  }
+
+  return { stem, answer, explanation, examiner_report, options }
+}
+
+// Parse the body of a multi-part question into an array of Parts.
+// Format:
+//   ## Part a (0.25 points)
+//   [stem text]
+//   ### Answer
+//   4.5
+//   ### Explanation
+//   [text]
+//   ### Examiner Report
+//   [text]
+function parseMultiPartBody(body: string): Part[] | null {
+  const PART_HEADING_RE = /^## Part ([A-Ha-h])(?:\s*\(([0-9.]+)\s*points?\))?[^\n]*/gm
+  const matches = [...body.matchAll(PART_HEADING_RE)]
+  if (matches.length === 0) return null
+
+  const parts: Part[] = []
+  for (let i = 0; i < matches.length; i++) {
+    const match = matches[i]
+    const label = match[1].toLowerCase()
+    const points = match[2] ? parseFloat(match[2]) : 0
+
+    const startIdx = match.index! + match[0].length
+    const endIdx = i + 1 < matches.length ? matches[i + 1].index! : body.length
+    const partContent = body.slice(startIdx, endIdx).trim()
+
+    const { stem, answer, explanation, examiner_report, options } = parsePartSections(partContent)
+    const type: 'multiple-choice' | 'free-entry' = options.length > 0 ? 'multiple-choice' : 'free-entry'
+
+    // Skip malformed MC parts where the answer key has no matching option
+    if (type === 'multiple-choice' && answer && !options.some(o => o.key === answer)) {
+      continue
+    }
+
+    parts.push({ label, points, stem, type, options, answer, explanation, examiner_report })
+  }
+
+  return parts.length > 0 ? parts : null
+}
+
+export function parseQuestion(raw: string): Question | null {
+  try {
+    const parsed = fm<QuestionFrontmatter>(raw)
+    const data = parsed.attributes
+    const content = parsed.body
+    const type = data.type as QuestionType
+
+    if (!data.id || !data.exam || !data.topic || !data.difficulty || !data.type) {
+      return null
+    }
+    // multi-part stores answers in parts[], not in frontmatter
+    if (type !== 'multi-part' && !data.answer) {
+      return null
+    }
+
+    const rawLink = data.wiki_link
+    const wikiLinks: string[] = Array.isArray(rawLink)
+      ? (rawLink as unknown[]).map(String).filter(s => s.length > 0)
+      : rawLink ? [String(rawLink)].filter(s => s.length > 0) : []
+
+    const base = {
+      id: String(data.id),
+      exam: String(data.exam),
+      topic: String(data.topic),
+      learning_objective: data.learning_objective ? String(data.learning_objective) : '',
+      difficulty: data.difficulty as Difficulty,
+      type,
+      wiki_link: wikiLinks,
+      points: Number(data.points ?? 1),
+      author: data.author ? String(data.author) : undefined,
+      year: data.year ? Number(data.year) : undefined,
+      session: data.session ? String(data.session) : undefined,
+      originally_exam: data.originally_exam ? String(data.originally_exam) : undefined,
+      off_syllabus: String(data.off_syllabus).toLowerCase() === 'true' ? true : undefined,
+      verification: verificationFromAttributes(data) ?? undefined,
+    }
+
+    // ── multi-part ──────────────────────────────────────────────────────────
+    if (type === 'multi-part') {
+      const firstPartIdx = content.search(/^## Part /m)
+      const parts = parseMultiPartBody(content)
+      if (parts) {
+        const stem = firstPartIdx >= 0
+          ? content.slice(0, firstPartIdx).trim()
+          : content.trim()
+        return { ...base, stem, options: [], answer: '', explanation: '', parts }
+      }
+
+      // No explicit "## Part" headings — treat the whole body as a single
+      // implicit part. Covers single-part CAS written/calculation questions
+      // authored with ### Answer/### Explanation/### Examiner Report sections
+      // but no part split, so they parse instead of being silently dropped.
+      const sec = parsePartSections(content)
+      if (!sec.answer && !sec.explanation) return null
+      const singlePart: Part = {
+        label: 'a',
+        points: base.points,
+        stem: '',
+        type: sec.options.length > 0 ? 'multiple-choice' : 'free-entry',
+        options: sec.options,
+        answer: sec.answer,
+        explanation: sec.explanation,
+        examiner_report: sec.examiner_report,
+      }
+      return { ...base, stem: sec.stem, options: [], answer: '', explanation: '', parts: [singlePart] }
+    }
+
+    // ── free-entry and multiple-choice ──────────────────────────────────────
+    // Split off "## Explanation" section
+    const bodyParts = content.split(/^## Explanation\s*$/m)
+    const bodyBeforeExplanation = bodyParts[0]
+    const rawExplanation = bodyParts.length > 1 ? bodyParts[1].trim() : null
+
+    // Split off "## Examiner Report" from whichever section it appears in
+    let explanation: string
+    let examiner_report: string | undefined
+
+    if (rawExplanation !== null) {
+      const expParts = rawExplanation.split(/^## Examiner Report\s*$/m)
+      explanation = expParts[0].trim()
+      examiner_report = expParts.length > 1 ? expParts[1].trim() : undefined
+    } else {
+      // Backward compat: explanation in YAML frontmatter
+      explanation = String(data.explanation ?? '')
+    }
+
+    // Also check body-before-explanation for an Examiner Report block
+    if (!examiner_report) {
+      const bodyExParts = bodyBeforeExplanation.split(/^## Examiner Report\s*$/m)
+      if (bodyExParts.length > 1) {
+        examiner_report = bodyExParts[1].split(/^## /m)[0].trim() || undefined
+      }
+    }
+
+    // ── free-entry ──────────────────────────────────────────────────────────
+    if (type === 'free-entry') {
+      const stemContent = bodyBeforeExplanation
+        .split(/^## Examiner Report\s*$/m)[0]
+        .trim()
+
+      return {
+        ...base,
+        stem: stemContent,
+        options: [],
+        answer: String(data.answer),
+        explanation,
+        examiner_report,
+      }
+    }
+
+    // ── multiple-choice ─────────────────────────────────────────────────────
+    const lines = bodyBeforeExplanation.trim().split('\n')
+    const optionStartIdx = lines.findIndex(l => OPTION_REGEX.test(l))
+
+    const stem = optionStartIdx > 0
+      ? lines.slice(0, optionStartIdx).join('\n').trim()
+      : bodyBeforeExplanation.trim()
+
+    const options: AnswerOption[] = optionStartIdx >= 0
+      ? lines
+          .slice(optionStartIdx)
+          .filter(l => OPTION_REGEX.test(l))
+          .map(l => {
+            const match = l.match(OPTION_REGEX)!
+            return { key: match[1], text: match[2].trim() }
+          })
+      : []
+
+    const answerKey = String(data.answer)
+    if (options.length === 0 || !options.some(o => o.key === answerKey)) {
+      return null
+    }
+
+    return {
+      ...base,
+      stem,
+      options,
+      answer: answerKey,
+      explanation,
+      examiner_report,
+    }
+  } catch {
+    return null
+  }
+}
+
+export function parseAllQuestions(rawFiles: string[]): Question[] {
+  const seen = new Set<string>()
+  const result: Question[] = []
+  for (const raw of rawFiles) {
+    const q = parseQuestion(raw)
+    if (!q) continue
+    if (seen.has(q.id)) continue
+    seen.add(q.id)
+    result.push(q)
+  }
+  return result
+}

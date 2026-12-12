@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { parseQuestion, type Part, type Question, type SelfGrade } from './parser'
+import { type Part, type Question, type SelfGrade } from './parser'
+import { parseQuestion } from './questionParser'
 import {
   MIN_WORD_ATTEMPTS, OTHER_WORD, WRITTEN_FEEDBACK_EXAMS, keptChange, lostParts, namedWords, partFacts, writtenSummary,
   type GradeRecord,

@@ -10,6 +10,7 @@
 // the same query (`quizScreenRedirect`).
 
 import { useMemo, useState } from 'react'
+import questionCounts from 'virtual:question-counts'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { Copy, ListChecks } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
@@ -18,7 +19,6 @@ import { LevelSquares } from '@/components/LevelSquare'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { GROUND } from '@/components/ui/OutlineCard'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
 import { usePageLabel } from '@/hooks/useBack'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -27,7 +27,6 @@ import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { ANSWER_SOLID } from '@/lib/answerState'
 import { deckCountLabel, readLastCard } from '@/lib/flashcardDeck'
 import { bySyllabus, conceptExamIndex, scopeCards } from '@/lib/flashcardScope'
-import { filterQuestions } from '@/lib/parser'
 import { dayWord, QUIZ_SCREEN, quizCardCount, quizScreenRedirect } from '@/lib/practiceHome'
 import { quizExamFor } from '@/lib/quizBuilder'
 import { finalSegments } from '@/lib/sessionProgress'
@@ -98,13 +97,11 @@ function FlashcardsCard({ examId }: { examId: string | null }) {
 function Home() {
   const { active, activeKey, exams, loading } = useExamInFocus()
   const { topic } = useQuizExamScreen()
-  const { questions } = useAllQuestions()
   usePageLabel('Practice')
 
-  const bankCount = useMemo(
-    () => (topic ? filterQuestions(questions, { exam: topic }).length : 0),
-    [questions, topic],
-  )
+  // Counted at build time (`filterQuestions` with the exam alone): the bank
+  // itself is many megabytes, and this page needs only the number.
+  const bankCount = topic ? questionCounts[topic.toLowerCase()] ?? 0 : 0
   const exam = topic ? quizExamFor(topic) : undefined
 
   return (

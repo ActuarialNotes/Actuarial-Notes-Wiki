@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { followUpsHeld, msSinceSound, playSound } from '@/lib/soundEngine'
+import { followUpsHeld, msSinceSound, playSound, soundAudible } from '@/lib/soundEngine'
 import { LOADING_HEARD_MS, LOADING_SELECTOR, isWait, waitStep, type Wait } from '@/lib/loadingSound'
 
 // Every wait the reader is shown, heard as it shows and as it ends
@@ -62,6 +62,13 @@ export default function LoadingSound() {
     // swaps one loading line for another isn't heard as a wait ending and a
     // new one beginning.
     const observer = new MutationObserver(() => {
+      // Silent: no wait to hear, so no reason to look through the page on
+      // every change. A wait already begun is forgotten.
+      if (!soundAudible()) {
+        wait = null
+        clearTimeout(timer)
+        return
+      }
       if (queued) return
       queued = true
       queueMicrotask(check)

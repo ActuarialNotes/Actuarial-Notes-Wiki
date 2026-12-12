@@ -283,7 +283,7 @@ nothing under its explanation heading — and names it instead. A missing
 
 A CAS question with no lettered parts is still `type: multi-part`, and the app
 reads such a file as one implicit part built from `###` sections
-(`parseQuestion` in `quiz/src/lib/parser.ts`) — so the writer puts its answer
+(`parseQuestion` in `quiz/src/lib/questionParser.ts`) — so the writer puts its answer
 under `### Explanation` and the report's commentary under `### Examiner Report`.
 Written under `## Explanation`, as it once was, the app found no section at all
 and dropped the question: forty Exam 5 questions sat in the vault and never

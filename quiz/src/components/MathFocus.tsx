@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import { MathFocusOverlay } from '@/components/MathFocusOverlay'
+import { Suspense, useEffect, useRef, useState, type ComponentProps } from 'react'
+import { lazyRoute, warmWhenIdle } from '@/lib/lazyRoute'
 import { collectMathScope, mathScopeRoot, resolveMathTarget, sectionHeading } from '@/lib/mathFocus'
 import { focusTitle } from '@/lib/focusTitle'
+
+// The viewer is its own chunk: nothing is drawn until a tap, so the first
+// paint doesn't carry it. Warmed once the page is idle, so a tap opens it at once.
+const { Component: MathFocusOverlay, preload: loadMathFocusOverlay } = lazyRoute<ComponentProps<typeof import('@/components/MathFocusOverlay').MathFocusOverlay>>(() => import('@/components/MathFocusOverlay').then(m => ({ default: m.MathFocusOverlay })))
 
 /**
  * Mounted once at the app root. Makes *every* rendered equation magnifiable
@@ -29,6 +33,7 @@ interface FocusState {
 }
 
 export default function MathFocus() {
+  useEffect(() => warmWhenIdle(loadMathFocusOverlay), [])
   const [state, setState] = useState<FocusState | null>(null)
   const pressPoint = useRef<{ x: number; y: number } | null>(null)
 
@@ -77,12 +82,16 @@ export default function MathFocus() {
 
   if (!state) return null
   return (
-    <MathFocusOverlay
-      equations={state.equations}
-      initialIndex={state.index}
-      title={state.title}
-      headings={state.headings}
-      onClose={() => setState(null)}
-    />
+    // Its own boundary: a tap before the chunk has arrived waits here, not on
+    // the whole app's loading screen.
+    <Suspense fallback={null}>
+      <MathFocusOverlay
+        equations={state.equations}
+        initialIndex={state.index}
+        title={state.title}
+        headings={state.headings}
+        onClose={() => setState(null)}
+      />
+    </Suspense>
   )
 }

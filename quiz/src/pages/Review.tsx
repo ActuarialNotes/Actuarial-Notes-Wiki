@@ -124,10 +124,19 @@ export interface PastResultsView {
   missing: number
 }
 
+const ONLY_TODAY = {
+  skip: (path: string) => path.split(/[?#]/)[0] === '/quiz',
+  only: (path: string) => path.split(/[?#]/)[0] === '/dashboard',
+}
+
 export default function Review({ past }: { past?: PastResultsView } = {}) {
   const navigate = useNavigate()
   const back = useBack({ to: QUIZ_SCREEN, label: 'Quiz' }, { skip: path => path.split(/[?#]/)[0] === '/quiz' })
   const historyBack = useBack({ to: QUIZ_HISTORY_PATH, label: 'Quiz history' })
+  // Back to Today: the browser's Back when Today is the page behind the quiz,
+  // else up to it in the review's place. Never a new entry on top, which left
+  // the results behind Today for the phone's Back to open again.
+  const today = useBack({ to: '/dashboard', label: 'Today' }, ONLY_TODAY)
   const [searchParams] = useSearchParams()
   const { user, loading: authLoading } = useAuth()
   const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
@@ -351,7 +360,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
     // A past quiz leaves the last one's results where they are.
     if (past) { historyBack.go(); return }
     resetQuiz()
-    if (user) navigate('/dashboard')
+    if (user) today.go()
     else back.go()
   }
   const leaveLabel = past ? 'Back to Quiz history' : user ? 'Back to Today' : `Back to ${back.label}`

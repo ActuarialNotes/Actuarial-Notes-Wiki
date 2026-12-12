@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App'
+import App, { preloadRoute } from './App'
 import { BootDone, bootStep } from './components/BootDone'
 import { supabase } from './lib/supabase'
 import { hydrateFromSharedCookie } from './lib/hydrateSession'
@@ -24,6 +24,13 @@ initAnalytics()
 trackReminderOpenedOnBoot()
 
 async function bootstrap() {
+  // The landing page's chunk, fetched while the session is read, so a lazy
+  // page draws on the first render instead of a loading screen after it
+  // (lib/lazyRoute.ts). A failed fetch is left to the page's own Suspense, and
+  // a slow one is waited for no more than a moment past the session: the app
+  // then draws, with the page's loading screen, rather than nothing at all.
+  const landing = preloadRoute(window.location.pathname)?.catch(() => undefined)
+
   // Detect email confirmation before getSession() strips the hash.
   //
   // Both flows have to be checked. The implicit flow puts `type=signup` in the
@@ -53,6 +60,7 @@ async function bootstrap() {
   trackDay2ReturnOnBoot()
 
   bootStep('session')
+  if (landing) await Promise.race([landing, new Promise(resolve => setTimeout(resolve, 1500))])
 
   const rootElement = document.getElementById('root')
   if (!rootElement) throw new Error('Root element #root not found in index.html')

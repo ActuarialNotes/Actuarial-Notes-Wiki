@@ -332,6 +332,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
   {table(["Source", "New visitors", "Engaged", "Start quiz", "Answer", "Return later", "Engaged time"], ch_rows)}
   <ul>
     <li><b>Search</b> engages {round(100*search['engaged']/max(search['new'],1))}% of the people it sends, but only {rate(search,'quiz')}% start a quiz. Since question pages went live, {S['question_landing_sessions']} sessions landed on one ({S['question_landing_google']} from Google, {S['question_landing_engaged']} engaged).</li>
+    <li><b>Answering on the question page.</b> Of {S.get('qpage_google_engaged', 0)} engaged people who landed on a question page from Google, {S.get('qpage_google_answered', 0)} ({S.get('qpage_google_answered_pct', 0)}%) answered it there and {S.get('qpage_google_quiz', 0)} went on to start a quiz. {S.get('qpage_google_date_asked', 0)} were asked their exam date after answering and {S.get('qpage_google_date_set', 0)} ({S.get('qpage_google_date_set_pct', 0)}%) gave it. All search visitors: {S.get('search_page_answered', 0)} answered on a question page, {S.get('search_date_set', 0)} gave a date.</li>
     <li><b>Social</b> visitors start quizzes at {rate(social,'quiz')}%; {rate(social,'returned')}% came back on a later day. The lowest return rate among sources with 30+ visitors: {esc(worst_return)}.</li>
     <li><b>ChatGPT</b> sent {S['chatgpt_visitors']} visitors, {S['chatgpt_engaged']} of them engaged. The distributed bot also fakes chatgpt.com as its referrer, so the visitor count overstates it.</li>
   </ul>

@@ -315,6 +315,19 @@ describe('generateStudyPlan — pacing status', () => {
     expect(plan.status).toBe('target_passed')
     expect(plan.effectiveReadyDate).toBe(addDays(todayISO(), 30))
   })
+  it('builds to the exam date when the saved ready date is after the exam, booking nothing past it', () => {
+    const examDate = addDays(todayISO(), 20)
+    const plan = generateStudyPlan({
+      examId: 'FM',
+      syllabus: largeSyllabus(40),
+      masteryRecords: [],
+      config: { targetReadyDate: addDays(todayISO(), 34), targetStrengthLevel: 'strong_all', planStartDate: todayISO() },
+      examDate,
+    })
+    expect(plan.effectiveReadyDate).toBe(examDate)
+    expect(plan.assignments.length).toBeGreaterThan(0)
+    for (const a of plan.assignments) expect(a.scheduledDate < examDate).toBe(true)
+  })
 })
 
 // ── Spacing: eligible dates ───────────────────────────────────────────────────

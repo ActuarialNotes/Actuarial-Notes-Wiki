@@ -284,6 +284,14 @@ def selection_key(response) -> str:
     return "".join(sorted(set(letters)))
 
 
+BLANK_RE = re.compile(r"\{\{(\d+)\}\}")
+
+
+def blank_keys(key: str) -> list[str]:
+    """A fill-in question's keys, one a blank: "3.6|1,250" → ["3.6", "1,250"]."""
+    return [k.strip() for k in str(key or "").split("|")] if key else []
+
+
 SELECTION_KEY_RE = re.compile(r"^[A-E](?:\s*,?\s*[A-E])+$", re.I)
 
 
@@ -301,6 +309,9 @@ def _choice_key(fm: dict) -> str:
         return raw
     if fm.get("type") == "multiple-select":
         return selection_key(raw)
+    if fm.get("type") == "fill-in":
+        # Fill in the blank: each blank's key in order, "3.6|1,250" (kept as written).
+        return str(fm.get("answer") or "").strip()
     return ""
 
 
@@ -310,6 +321,9 @@ def is_gradable(q: RawQuestion) -> bool:
         return bool(q.answer) and q.answer in q.option_keys
     if q.type == "multiple-select":
         return len(q.answer) > 1 and all(k in q.option_keys for k in q.answer)
+    if q.type == "fill-in":
+        keys = blank_keys(q.answer)
+        return bool(keys) and all(keys) and len(BLANK_RE.findall(q.stem)) == len(keys)
     if q.type == "multi-part":
         if q.parts:
             return all(p.explanation or p.answer for p in q.parts)

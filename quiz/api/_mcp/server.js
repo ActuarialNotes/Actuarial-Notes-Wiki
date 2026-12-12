@@ -285,12 +285,18 @@ const SELECT_ALL = '(Select every option that applies.)'
 // A stem that already says so ("Select every option that applies.") isn't told twice.
 const SAYS_SELECT_ALL = /\b(every|all) (options? )?that appl(y|ies)\b/i
 const selectAllNote = (stem) => (SAYS_SELECT_ALL.test(stem ?? '') ? [] : ['', SELECT_ALL])
+// A fill-in question's blanks are {{1}}, {{2}}, … where they sit in the text.
+const blanksNote = (key) => {
+  const n = String(key ?? '').split('|').length
+  return ['', `(Fill in the ${n} blanks, {{1}} to {{${n}}}. Give the answers in order, separated by |.)`]
+}
 
 /** The question as a student sees it: no answer, no solution. */
 function questionPrompt(ix, q) {
   const lines = [questionHeading(ix, q), '', q.stem]
   if (q.options.length) lines.push('', ...optionLines(q.options))
   if (q.type === 'multiple-select') lines.push(...selectAllNote(q.stem))
+  if (q.type === 'fill-in') lines.push(...blanksNote(q.answer))
   for (const part of q.parts ?? []) {
     // A question with no lettered parts is parsed as one implicit part with no
     // stem of its own: its points are already in the heading.
@@ -298,6 +304,7 @@ function questionPrompt(ix, q) {
     if (!implicit) lines.push('', `**(${part.label})** ${part.points ? `[${part.points} point${part.points === 1 ? '' : 's'}] ` : ''}${part.stem}`.trim())
     if (part.options.length) lines.push('', ...optionLines(part.options))
     if (part.type === 'multiple-select') lines.push(...selectAllNote(`${q.stem}\n${part.stem}`))
+    if (part.type === 'fill-in') lines.push(...blanksNote(part.answer))
   }
   if (q.factCheck.status !== 'unverified' || q.factCheck.openFindings > 0) lines.push('', `Fact check: ${q.factCheck.label} — ${q.factCheck.detail}`)
   return lines.join('\n')
@@ -308,16 +315,21 @@ function solutionLines(q) {
   if (q.parts?.length) {
     for (const part of q.parts) {
       const label = q.parts.length === 1 ? '' : ` (${part.label})`
-      if (part.answer) lines.push('', `### Answer${label}: ${answerText(part.answer, part.options)}`)
+      if (part.answer) lines.push('', `### Answer${label}: ${part.type === 'fill-in' ? blanksText(part.answer) : answerText(part.answer, part.options)}`)
       if (part.explanation) lines.push('', `### ${part.answer ? 'Solution' : 'Model answer'}${label}`, part.explanation)
       if (part.examinerReport) lines.push('', `### Examiner's report${label}`, part.examinerReport)
     }
   } else {
-    lines.push('', `### Answer: ${answerText(q.answer, q.options)}`)
+    lines.push('', `### Answer: ${q.type === 'fill-in' ? blanksText(q.answer) : answerText(q.answer, q.options)}`)
     if (q.explanation) lines.push('', '### Solution', q.explanation)
     if (q.examinerReport) lines.push('', "### Examiner's report", q.examinerReport)
   }
   return lines
+}
+
+/** A fill-in key, "3.6|1,250", as each blank's answer: "{{1}} 3.6; {{2}} 1,250". */
+function blanksText(key) {
+  return String(key ?? '').split('|').map((k, i) => `{{${i + 1}}} ${k.trim()}`).join('; ')
 }
 
 function answerText(answer, options) {
@@ -394,6 +406,50 @@ export function selectionLetters(raw, options) {
 export function markSelection(q, raw) {
   const letters = selectionLetters(raw, q.options)
   return { letters, correct: letters !== null && letters === q.answer }
+}
+
+/**
+ * What a student typed in each of `count` blanks: an array, a JSON array, or
+ * a string with the entries separated by |, ; or new lines, or numbered
+ * ("1) 3.6 2) 1250"). Never split on commas: "1,250" is one number. Null when
+ * the count doesn't come out right.
+ */
+export function blankEntries(raw, count) {
+  let entries = null
+  if (Array.isArray(raw)) entries = raw.map(v => String(v ?? ''))
+  else {
+    const s = String(raw ?? '').trim()
+    if (s.startsWith('[')) {
+      try {
+        const v = JSON.parse(s)
+        if (Array.isArray(v)) entries = v.map(x => String(x ?? ''))
+      } catch { /* not JSON: read it as text */ }
+    }
+    if (!entries) {
+      const numbered = [...s.matchAll(/(?:^|\s)(?:\{\{(\d+)\}\}:?|\(?(\d+)[).:])\s+(.+?)(?=\s+(?:\{\{\d+\}\}|\(?\d+[).:])\s|$)/g)]
+        .map(m => [m[0], m[1] ?? m[2], m[3]])
+      const split = s.split(/\s*[|;\n]\s*/).filter(x => x !== '')
+      if (split.length === count) entries = split
+      else if (numbered.length === count && numbered.every((m, i) => Number(m[1]) === i + 1)) entries = numbered.map(m => m[2])
+      else if (count === 1 && s) entries = [s]
+    }
+  }
+  if (!entries || entries.length !== count) return null
+  return entries.map(e => e.trim().replace(/[;|]$/, '').trim())
+}
+
+/** check_answer's marking of a fill-in: each blank as a free entry, the whole all or nothing. */
+export function markBlanks(key, raw) {
+  const keys = String(key ?? '').split('|').map(k => k.trim())
+  const entries = blankEntries(raw, keys.length)
+  if (!entries) return { entries: null, verdicts: [], correct: false }
+  const verdicts = keys.map((k, i) => markFreeEntry(entries[i], k))
+  return { entries, verdicts, correct: verdicts.every(v => v === 'correct') }
+}
+
+function blankLines(key, marked) {
+  const keys = String(key ?? '').split('|').map(k => k.trim())
+  return keys.map((k, i) => `- {{${i + 1}}}: ${VERDICT[marked.verdicts[i]]} — student entered ${marked.entries[i]}, key ${k}`)
 }
 
 function numeric(value) {
@@ -626,7 +682,7 @@ export const TOOLS = [
       type: 'object',
       properties: {
         question_id: { type: 'string', description: 'The question id, e.g. "p-004" or "cas5-2013f-q1".' },
-        answer: { type: 'string', description: "The student's answer: an option letter (\"C\"), every letter they select for a select-all question (\"A, C\"), a number, or their written response." },
+        answer: { type: 'string', description: "The student's answer: an option letter (\"C\"), every letter they select for a select-all question (\"A, C\"), each blank's entry in order separated by | for a fill-in (\"3.6 | 1,250\"), a number, or their written response." },
         parts: {
           type: 'object',
           additionalProperties: { type: 'string' },
@@ -839,6 +895,10 @@ function markQuestion(ix, q, answer, parts) {
       if (response === undefined) continue
       if (!part.answer) {
         lines.push('', `${label}: written answer — grade it against the model answer and examiner's report below.`, `Student wrote: ${response}`)
+      } else if (part.type === 'fill-in') {
+        const marked = markBlanks(part.answer, response)
+        if (!marked.entries) lines.push('', `${label}: couldn't read one entry per blank from "${response}" — give them in order, separated by |`)
+        else lines.push('', `${label}: ${VERDICT[marked.correct ? 'correct' : 'incorrect']} (every blank or nothing)`, ...blankLines(part.answer, marked))
       } else if (part.type === 'multiple-select') {
         const letters = selectionLetters(response, part.options)
         lines.push('', `${label}: ${letters === null ? `couldn't read the option letters from "${response}"` : VERDICT[letters === part.answer ? 'correct' : 'incorrect']} — student chose ${letters ?? response}, key ${part.answer} (every right option and no other)`)
@@ -859,6 +919,16 @@ function markQuestion(ix, q, answer, parts) {
         }
       }
       lines.push('', `${VERDICT[correct ? 'correct' : 'incorrect']} — the student chose ${answerText(letter, q.options)}.`)
+    } else if (q.type === 'fill-in') {
+      const marked = markBlanks(q.answer, answer)
+      if (!marked.entries) {
+        const n = String(q.answer).split('|').length
+        return {
+          unreadable: true,
+          text: `Couldn't read ${n} entries, one a blank, from "${answer}". Ask the student for each blank's answer, {{1}} to {{${n}}}, and send them in order separated by |. The answer has not been revealed.`,
+        }
+      }
+      lines.push('', `${VERDICT[marked.correct ? 'correct' : 'incorrect']} — marked all or nothing: every blank must be right.`, ...blankLines(q.answer, marked))
     } else if (q.type === 'multiple-select') {
       const { letters, correct } = markSelection(q, answer)
       if (letters === null) {

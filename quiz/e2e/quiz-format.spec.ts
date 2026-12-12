@@ -233,7 +233,7 @@ test.describe('a concept read in a quiz', () => {
 // masi-an-177's key is A, C and D; masi-an-175's is A, B and D.
 test.describe('multiple selection', () => {
   test('ticks and unticks, and marks one letter short as wrong', async ({ page }) => {
-    await page.goto('/quiz?ids=masi-an-177,masi-an-175&reveal=during')
+    await page.goto('/quiz?ids=masi-an-177&reveal=during')
     const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
     const options = page.getByRole('group', { name: 'Options: select all that apply' })
     await expect(startQuiz.or(options).first()).toBeVisible()
@@ -254,11 +254,61 @@ test.describe('multiple selection', () => {
     await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(2)
     await expect(page.getByRole('img', { name: 'Correct answer', exact: true })).toHaveCount(1)
 
-    await page.getByRole('button', { name: 'Next', exact: true }).click()
+  })
+
+  // A pinned id list is shuffled, so each question gets a quiz of its own.
+  test('the whole set is Correct', async ({ page }) => {
+    await page.goto('/quiz?ids=masi-an-175&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
     const next = page.getByRole('group', { name: 'Options: select all that apply' })
+    await expect(startQuiz.or(next).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
     for (const key of ['D', 'A', 'B']) await next.getByRole('checkbox', { name: `Option ${key}` }).click()
     await page.getByRole('button', { name: 'Check' }).click()
     await expect(page.getByRole('status').filter({ hasText: /^Correct$/ })).toBeAttached()
     await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(3)
+  })
+})
+
+// A Fill in the Blank item (docs/question-formats.md §3.2): a box where each
+// blank stands in the stem, Enter moves to the next, and Check marks every
+// blank, the set all or nothing, a wrong blank shown beside its key. masii-an-034's key is 16, 0.20 and 324;
+// masii-an-035's is 61.4, 61.9 and 60.
+test.describe('fill in the blank', () => {
+  test('types into each blank, marks a wrong one with its key, and reads 0.2 as 0.20', async ({ page }) => {
+    await page.goto('/quiz?ids=masii-an-034&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const first = page.getByRole('textbox', { name: 'Blank 1' })
+    await expect(startQuiz.or(first).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    await first.fill('16')
+    await first.press('Enter')
+    await expect(page.getByRole('textbox', { name: 'Blank 2' })).toBeFocused()
+    await page.getByRole('textbox', { name: 'Blank 2' }).fill('0.2')
+    await page.getByRole('textbox', { name: 'Blank 3' }).fill('300')
+
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Incorrect$/ })).toBeAttached()
+    // The feedback folds the stem and lists each blank as an answer row.
+    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(2)
+    await expect(page.getByRole('img', { name: 'Your answer, incorrect' })).toHaveCount(1)
+    await expect(page.getByRole('img', { name: 'Correct answer', exact: true })).toHaveCount(1)
+
+  })
+
+  test('all blanks right is Correct', async ({ page }) => {
+    await page.goto('/quiz?ids=masii-an-035&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const first = page.getByRole('textbox', { name: 'Blank 1' })
+    await expect(startQuiz.or(first).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    const answers = ['61.4', '61.9', '60']
+    for (const [i, value] of answers.entries()) {
+      await page.getByRole('textbox', { name: `Blank ${i + 1}` }).fill(value)
+    }
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Correct$/ })).toBeAttached()
   })
 })

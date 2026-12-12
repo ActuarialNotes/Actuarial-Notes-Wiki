@@ -73,6 +73,8 @@ def question_format(qtype: str, body: str) -> str:
         return "single-best-answer"
     if qtype == "multiple-select":
         return "multiple-selection"
+    if qtype == "fill-in":
+        return "fill-in-the-blank"
     if qtype == "free-entry":
         if re.search(r"^- \([A-F]\)", body, re.M):
             return "ordering"
@@ -141,7 +143,7 @@ def audit_file(path: Path) -> tuple[dict | None, list[str]]:
         unnamed = [k for k in options if not re.search(rf"\*\*{k}\*\*|\({k}\)", explanation)]
         if unnamed:
             issues.append(f"explanation never says whether {', '.join(unnamed)} applies")
-    elif qtype == "free-entry":
+    elif qtype in ("free-entry", "fill-in"):
         if not re.search(r"wrong|mistake|instead|not ", explanation, re.I):
             issues.append("explanation names no likely wrong entry")
 

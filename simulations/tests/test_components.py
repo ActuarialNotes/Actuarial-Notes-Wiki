@@ -443,3 +443,34 @@ Because.
         self.assertEqual(grader.grade(q.source_id, "q1", "C, E, A").parts[0].verdict, "correct")
         self.assertEqual(grader.grade(q.source_id, "q1", "A, C").parts[0].verdict, "incorrect")
         self.assertEqual(grader.grade(q.source_id, "q1", "A, B, C, E").parts[0].verdict, "incorrect")
+
+
+class FillInTests(unittest.TestCase):
+    """Fill in the blank: one key a blank, separated by |, marked all or nothing."""
+
+    TEXT = """---
+id: t-an-002
+exam: Exam MAS-I
+type: fill-in
+difficulty: easy
+answer: "3.6|1,250"
+points: 1
+wiki_link:
+  - Concepts/Test
+---
+The trend is {{1}}% and the premium \\${{2}}.
+
+## Explanation
+Because.
+"""
+
+    def test_key_and_marking(self):
+        from learner_sim.grader import blank_entries
+        from learner_sim.vault_parse import is_gradable, parse_question_text
+        q = parse_question_text(self.TEXT, "questions/exam-mas-i/t-an-002.md", "exam-mas-i")
+        self.assertEqual(q.answer, "3.6|1,250")
+        self.assertTrue(is_gradable(q))
+        self.assertIsNone(blank_entries("3.6, 1,250", 2))
+        grader = Grader({q.source_id: q})
+        self.assertEqual(grader.grade(q.source_id, "q1", "3.6% | $1250").parts[0].verdict, "correct")
+        self.assertEqual(grader.grade(q.source_id, "q1", ["3.6", "1,251"]).parts[0].verdict, "incorrect")

@@ -41,6 +41,9 @@ function isImageLine(line: string): boolean {
   return line.startsWith('![')
 }
 
+/** A fill-in blank in a preview: a line to write on, safe as markdown and as plain text. */
+export const BLANK_LINE = '▁▁▁'
+
 /** Strips the markup that only means something in a block layout. */
 function readableLine(line: string): string {
   return line
@@ -53,6 +56,8 @@ function readableLine(line: string): string {
     // bold/italic wrappers, which would otherwise show as literal asterisks
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/__([^_]+)__/g, '$1')
+    // a fill-in blank, `{{1}}`, as the line a reader would write on
+    .replace(/\{\{\d+\}\}/g, BLANK_LINE)
     .trim()
 }
 

@@ -27,7 +27,7 @@ import { mentionWalk } from '@/lib/conceptMentions'
 import { loadConceptLinks, parseConceptLinksParam } from '@/lib/quizConceptLinks'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { isAnswerCorrect, isMultiPartAnswerComplete, toggleSelection } from '@/lib/parser'
+import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, toggleSelection } from '@/lib/parser'
 import { partResponses, ungradedWrittenParts, writtenParts } from '@/lib/writtenAnswer'
 import { pendingAnswerFor, tagPendingAnswer } from '@/lib/pendingAnswer'
 import { resumesQuiz } from '@/lib/quizResume'
@@ -529,6 +529,12 @@ export default function Quiz() {
     // ticked is no answer yet, so Check isn't offered.
     if (currentQuestion?.type === 'multiple-select') {
       setPending(tagPendingAnswer(currentQuestion, key || null))
+      return
+    }
+    // Fill in the blank arrives as every blank's entry; it waits for Check,
+    // and with every blank empty there is no answer yet.
+    if (currentQuestion?.type === 'fill-in') {
+      setPending(tagPendingAnswer(currentQuestion, anyBlankFilled(key) ? key : null))
       return
     }
     if (key === pendingAnswer) {

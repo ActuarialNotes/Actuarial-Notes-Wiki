@@ -14,6 +14,7 @@ import { ATTEMPT_DOT_LABEL, attemptDot, questionMetaLine, type QuestionResult } 
 import type { Question } from '@/lib/parser'
 import { matchedRun, questionPreview } from '@/lib/questionPreview'
 import { cn } from '@/lib/utils'
+import { stemWithLines } from '@/lib/fillBlanks'
 
 export const ROW_FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 /** A row shows two lines of a question, so the preview is cut to about that much. */
@@ -84,13 +85,13 @@ export function FullQuestion({ question }: { question: Question }) {
   )
   return (
     <div className="flex flex-col gap-3 pb-4 pl-9 pr-1 text-[15px] leading-relaxed" data-testid="search-question-full">
-      {question.stem.trim() && <MarkdownText className="min-w-0">{question.stem}</MarkdownText>}
+      {question.stem.trim() && <MarkdownText className="min-w-0">{stemWithLines(question.stem)}</MarkdownText>}
       {options(question.options)}
       {(question.parts ?? []).map(part => (
         <div key={part.label} className="flex gap-2">
           <span className="shrink-0 font-semibold">{part.label})</span>
           <div className="min-w-0 flex-1">
-            <MarkdownText className="min-w-0">{part.stem}</MarkdownText>
+            <MarkdownText className="min-w-0">{stemWithLines(part.stem)}</MarkdownText>
             {options(part.options)}
           </div>
         </div>

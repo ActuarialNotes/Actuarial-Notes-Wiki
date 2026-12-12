@@ -1,6 +1,6 @@
 # Question formats
 
-The app understands four `type`s (`quiz/src/lib/parser.ts`); every format below
+The app understands five `type`s (`quiz/src/lib/parser.ts`); every format below
 is one of them. Pick the format that fits the **Bloom level** and the **fork** —
 not the other way round — and vary formats across a batch.
 
@@ -11,6 +11,7 @@ not the other way round — and vary formats across a batch.
 | [Multiple true-false (I/II/III)](#multiple-true-false-iiiiii) | `multiple-choice` | Exact letter | Understand, Analyze |
 | [True / false](#true--false) | `multiple-choice` | Exact letter | Remember, Understand (one-step misconceptions) |
 | [Multiple selection](#multiple-selection) | `multiple-select` | Every right letter and no other: all or nothing | Understand, Analyze, Evaluate |
+| [Fill in the blank](#fill-in-the-blank) | `fill-in` | Every blank by the short-answer rule: all or nothing | Apply, Analyze |
 | [Matching](#matching) | `multi-part` | Each part's letter, partial credit per part | Remember → Analyze |
 | [Ordering](#ordering) | `free-entry` | Letters, case-insensitive | Understand, Analyze, Create |
 | [Short answer — numeric](#short-answer--numeric) | `free-entry` | Number after stripping `$ , €` and rounding to 4 dp | Apply |
@@ -183,6 +184,62 @@ A distribution is in the exponential family when its density can be written $f(y
 - **C** applies: the gamma is the GLM's usual severity distribution.
 - **D** does not: with the degrees of freedom unknown, the $t$ density cannot be put in that form.
 - **E** applies: the inverse Gaussian is the third standard continuous member, beside the normal and the gamma.
+```
+
+## Fill in the blank
+
+The CAS's **Fill in the Blank** item with two or more blanks: a box sits in the
+text where each `{{1}}`, `{{2}}`, … is written, and the key is each blank's
+answer in order, separated by `|`. Each blank is compared as a short answer is
+(`$ , € £` and a trailing `%` ignored, numbers to four decimals, text without
+case), and the question is marked all or nothing. One blank is a short answer
+(`free-entry`), not this. `validate_content.py` fails blanks not numbered 1 to n
+each once, a key count that doesn't match, and a blank inside math or code (the
+app can't draw a box there); put the blank beside the math: `\${{2}}`.
+
+Use it for a calculation with a few figures on the way, each a check on one step
+(the trend period, then the factor, then the trended losses), or a sentence
+whose gaps are the facts that matter. Say in the text what to type and how far
+to round, at the blank ("{{1}} years, to one decimal place"). The explanation
+works every blank and names the likely wrong entry for each.
+
+A part of a `multi-part` question can be one too: blanks in the part's text and
+its `### Answer` the keys separated by `|`.
+
+```markdown
+---
+id: "cas5-an-901"
+exam: "Exam 5"
+topic: "Loss Trend"
+learning_objective: "Ratemaking"
+difficulty: medium
+type: fill-in
+bloom: apply
+wiki_link:
+  - Concepts/Loss+Trend
+answer: "3.5|1.1471"
+points: 1
+---
+
+Accident Year 2023 losses are trended at 4% a year to the period of annual policies written from January 1, 2026 to December 31, 2026, with losses and writings uniform.
+
+The trend period is {{1}} years, to one decimal place, and the trend factor is {{2}}, to four decimal places.
+
+## Explanation
+
+The experience period's average loss date is July 1, 2023. Policies are written through 2026 and each covers a year, so the forecast period's average loss date is January 1, 2027.
+
+$$
+\begin{align*}
+\text{Trend period} &= \mathbf{3.5} \text{ years} \\
+\text{Trend factor} &= 1.04^{3.5} = \mathbf{1.1471}
+\end{align*}
+$$
+
+**Common wrong entries**
+
+- **3.0** measures to the average written date, July 1, 2026, instead of the average loss date.
+- **1.1249** is $1.04^{3}$, the factor for that wrong period.
 ```
 
 ## Matching

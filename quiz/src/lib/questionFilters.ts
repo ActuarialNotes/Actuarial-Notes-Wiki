@@ -43,6 +43,7 @@ const DIFFICULTY_ORDER = ['easy', 'medium', 'hard']
 export const QUESTION_TYPE_LABELS: Readonly<Record<QuestionType, string>> = {
   'multiple-choice': 'Multiple choice',
   'multiple-select': 'Multiple selection',
+  'fill-in': 'Fill in the blank',
   'free-entry': 'Short answer',
   'multi-part': 'Written answer',
 }

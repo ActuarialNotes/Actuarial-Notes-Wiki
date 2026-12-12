@@ -41,7 +41,7 @@ import { examDisplayName, wikiRoute } from './wikiRoutes'
 import { isResourcePage } from './resourceFolders'
 
 /** Bumped whenever the shape below changes; the connector refuses a version it doesn't know. */
-export const KNOWLEDGE_BASE_VERSION = 3
+export const KNOWLEDGE_BASE_VERSION = 4
 
 /** Where the build emits the export, relative to the site root. */
 export const KNOWLEDGE_BASE_ASSET = 'ai/knowledge-base.json'

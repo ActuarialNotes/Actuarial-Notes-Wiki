@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url'
 // The connector's tools, resources and prompts (quiz/api/_mcp/server.js) over
 // a knowledge base built by the real exporter (./knowledgeBase.ts) — which is
 // what pins the export's shape to what the endpoint reads.
-import { TOOLS, DEFAULT_SITE_URL, createActuarialNotesServer, normalizeAnswerText as mcpNormalizeAnswer, optionLetter, selectionLetters } from '../../api/_mcp/server.js'
+import { TOOLS, DEFAULT_SITE_URL, createActuarialNotesServer, normalizeAnswerText as mcpNormalizeAnswer, optionLetter, selectionLetters, blankEntries, markBlanks } from '../../api/_mcp/server.js'
 import { selectionKey } from './parser'
 import { indexKnowledgeBase, normalizeTerm as mcpNormalizeTerm, objectiveKey as mcpObjectiveKey, examLookupKey } from '../../api/_mcp/knowledgeBase.js'
 import { KNOWLEDGE_BASE_PATH } from '../../api/_mcp/load.js'
@@ -263,6 +263,16 @@ describe('check_answer', () => {
       expect(optionLetter(given, options), given).toBe('C')
     }
     for (const given of ['A sum of squares', 'F', '', 'the second one']) expect(optionLetter(given, options), given).toBeNull()
+  })
+
+  it('reads a fill-in answer one entry a blank, never splitting on a comma', () => {
+    expect(blankEntries('3.6 | 1,250', 2)).toEqual(['3.6', '1,250'])
+    expect(blankEntries('1) 3.6 2) 1,250', 2)).toEqual(['3.6', '1,250'])
+    expect(blankEntries('{{1}} 3.6 {{2}} 1250', 2)).toEqual(['3.6', '1250'])
+    expect(blankEntries('["3.6", "1250"]', 2)).toEqual(['3.6', '1250'])
+    expect(blankEntries('3.6, 1,250', 2)).toBeNull()
+    expect(markBlanks('3.6|1,250', '3.6% | $1250').correct).toBe(true)
+    expect(markBlanks('3.6|1,250', '3.6 | 1,251').verdicts).toEqual(['correct', 'close'])
   })
 
   it('reads a multiple selection as the parser stores it', () => {

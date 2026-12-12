@@ -6,7 +6,8 @@
 
 import fm from 'front-matter'
 import { verificationFromAttributes } from './verification'
-import { selectionKey, type AnswerOption, type Difficulty, type Part, type PartType, type Question, type QuestionType } from './parser'
+import { blankKeys, selectionKey, type AnswerOption, type Difficulty, type Part, type PartType, type Question, type QuestionType } from './parser'
+import { blankCount, blankNumbers } from './fillBlanks'
 
 interface QuestionFrontmatter {
   id?: unknown
@@ -33,8 +34,10 @@ const OPTION_REGEX = /^- ([A-E])\)\s+(.+)/
 // selection: inside a multi-part question that is how a part says it is one.
 const SELECTION_KEY_RE = /^[A-E](?:\s*,?\s*[A-E])+$/i
 
-/** What a part with these options and this key is. */
-function partType(options: AnswerOption[], answer: string): PartType {
+/** What a part with these options, this key and this stem is. */
+function partType(options: AnswerOption[], answer: string, stem = ''): PartType {
+  // A part whose stem holds `{{1}}` blanks is fill in the blank.
+  if (options.length === 0 && blankNumbers(stem).length > 0) return 'fill-in'
   if (options.length === 0) return 'free-entry'
   return SELECTION_KEY_RE.test(answer.trim()) ? 'multiple-select' : 'multiple-choice'
 }
@@ -46,7 +49,7 @@ function partKey(type: PartType, answer: string): string {
 
 /** Whether every letter of the key is one of the options. */
 function keyInOptions(type: PartType, answer: string, options: AnswerOption[]): boolean {
-  if (type === 'free-entry' || !answer) return true
+  if (type === 'free-entry' || type === 'fill-in' || !answer) return true
   const letters = type === 'multiple-select' ? [...selectionKey(answer)] : [answer]
   return letters.every(k => options.some(o => o.key === k))
 }
@@ -127,11 +130,13 @@ function parseMultiPartBody(body: string): Part[] | null {
     const partContent = body.slice(startIdx, endIdx).trim()
 
     const { stem, answer: rawAnswer, explanation, examiner_report, options } = parsePartSections(partContent)
-    const type = partType(options, rawAnswer)
+    const type = partType(options, rawAnswer, stem)
     const answer = partKey(type, rawAnswer)
 
-    // Skip malformed parts whose answer key names a letter that isn't an option
+    // Skip malformed parts whose answer key names a letter that isn't an option,
+    // or whose blanks don't match their key one for one.
     if (!keyInOptions(type, answer, options)) continue
+    if (type === 'fill-in' && blankCount(stem, blankKeys(answer).length) === 0) continue
 
     parts.push({ label, points, stem, type, options, answer, explanation, examiner_report })
   }
@@ -232,6 +237,14 @@ export function parseQuestion(raw: string): Question | null {
       if (bodyExParts.length > 1) {
         examiner_report = bodyExParts[1].split(/^## /m)[0].trim() || undefined
       }
+    }
+
+    // ── fill in the blank: `{{n}}` blanks, keys separated by `|` ───────────
+    if (type === 'fill-in') {
+      const stemContent = bodyBeforeExplanation.split(/^## Examiner Report\s*$/m)[0].trim()
+      const answer = String(data.answer)
+      if (blankCount(stemContent, blankKeys(answer).length) === 0) return null
+      return { ...base, stem: stemContent, options: [], answer, explanation, examiner_report }
     }
 
     // ── free-entry ──────────────────────────────────────────────────────────

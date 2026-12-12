@@ -4,14 +4,14 @@
 import { hasCriticalFinding, type Verification } from './verification'
 
 export type Difficulty = 'easy' | 'medium' | 'hard'
-export type QuestionType = 'multiple-choice' | 'multiple-select' | 'free-entry' | 'multi-part'
+export type QuestionType = 'multiple-choice' | 'multiple-select' | 'fill-in' | 'free-entry' | 'multi-part'
 /**
  * What one part of a multi-part question is. A part with options is multiple
  * choice when its key is one letter and multiple selection when it is two or
  * more (`questionParser.ts`); a part with none is free entry, or written when
- * its key is empty.
+ * its key is empty, or fill in the blank when its stem holds `{{1}}` blanks.
  */
-export type PartType = 'multiple-choice' | 'multiple-select' | 'free-entry'
+export type PartType = 'multiple-choice' | 'multiple-select' | 'fill-in' | 'free-entry'
 export type QuizMode = 'quiz' | 'mock-exam'
 
 export interface AnswerOption {
@@ -156,6 +156,58 @@ export function toggleSelection(current: string | null | undefined, key: string)
   return selectionKey([...letters].join(''))
 }
 
+// ── Fill in the blank (docs/question-formats.md §3.2) ───────────────────────
+// A blank is `{{n}}` in the stem; the key is each blank's answer in order,
+// separated by `|` ("3.6|1,250"); what the reader typed is a JSON array of
+// strings, one a blank, like a multi-part answer's JSON object.
+
+/** Each blank's key, in blank order. */
+export function blankKeys(answer: string): string[] {
+  return answer.split('|').map(k => k.trim())
+}
+
+/** What was typed in each blank; [] for anything that isn't an array. */
+export function readBlanks(chosen: string | null | undefined): string[] {
+  try {
+    const value: unknown = JSON.parse(chosen ?? '')
+    return Array.isArray(value) ? value.map(v => (typeof v === 'string' ? v : v == null ? '' : String(v))) : []
+  } catch {
+    return []
+  }
+}
+
+export function writeBlanks(values: readonly string[]): string {
+  return JSON.stringify(values)
+}
+
+/** The blanks' entries with one changed, for `count` blanks. */
+export function withBlank(chosen: string | null | undefined, count: number, index: number, value: string): string {
+  const values = readBlanks(chosen)
+  const next = Array.from({ length: count }, (_, i) => values[i] ?? '')
+  next[index] = value
+  return writeBlanks(next)
+}
+
+/** Whether every blank has something typed in it. */
+export function blanksFilled(chosen: string | null | undefined, count: number): boolean {
+  const values = readBlanks(chosen)
+  return count > 0 && Array.from({ length: count }, (_, i) => (values[i] ?? '').trim() !== '').every(Boolean)
+}
+
+/** Whether any blank has something typed in it. */
+export function anyBlankFilled(chosen: string | null | undefined): boolean {
+  return readBlanks(chosen).some(v => v.trim() !== '')
+}
+
+/** Each blank, right or not, by the free-entry rule (`normalizeAnswerText`). */
+export function blanksMarked(key: string, chosen: string | null | undefined): boolean[] {
+  const values = readBlanks(chosen)
+  return blankKeys(key).map((k, i) => {
+    const typed = values[i] ?? ''
+    return typed.trim() !== '' && normalizeAnswerText(typed) === normalizeAnswerText(k)
+  })
+}
+
 /**
  * Whether a keyed answer is right: one letter for multiple choice, the whole
  * set for multiple selection (the CAS marks it "all or nothing": every right
@@ -164,12 +216,17 @@ export function toggleSelection(current: string | null | undefined, key: string)
 export function keyedAnswerIsRight(type: PartType, key: string, chosen: string): boolean {
   if (type === 'multiple-choice') return chosen === key
   if (type === 'multiple-select') return chosen !== '' && selectionKey(chosen) === selectionKey(key)
+  // Every blank or nothing, the CAS's rule for its auto-graded items (D43).
+  if (type === 'fill-in') {
+    const marks = blanksMarked(key, chosen)
+    return marks.length > 0 && marks.every(Boolean)
+  }
   return normalizeAnswerText(chosen) === normalizeAnswerText(key)
 }
 
 // Single grading function that works for all question types.
 export function isAnswerCorrect(question: Question, chosen: string): boolean {
-  if (question.type === 'multiple-choice' || question.type === 'multiple-select') {
+  if (question.type === 'multiple-choice' || question.type === 'multiple-select' || question.type === 'fill-in') {
     return keyedAnswerIsRight(question.type, question.answer, chosen)
   }
   if (question.type === 'free-entry') {
@@ -209,7 +266,7 @@ export function questionCredit(
   manualGrades: Record<string, SelfGrade> = {},
 ): number {
   if (chosen == null) return 0
-  if (question.type === 'multiple-choice' || question.type === 'multiple-select') {
+  if (question.type === 'multiple-choice' || question.type === 'multiple-select' || question.type === 'fill-in') {
     return isAnswerCorrect(question, chosen) ? 1 : 0
   }
   if (question.type === 'free-entry') {
@@ -270,7 +327,10 @@ export function isMultiPartAnswerComplete(question: Question, chosen: string): b
   if (parts.length === 0) return true
   try {
     const chosenParts = JSON.parse(chosen) as Record<string, string>
-    return parts.every(p => p.answer === '' || (chosenParts[p.label] ?? '').trim() !== '')
+    return parts.every(p => p.answer === ''
+      || (p.type === 'fill-in'
+        ? blanksFilled(chosenParts[p.label], blankKeys(p.answer).length)
+        : (chosenParts[p.label] ?? '').trim() !== ''))
   } catch {
     return false
   }

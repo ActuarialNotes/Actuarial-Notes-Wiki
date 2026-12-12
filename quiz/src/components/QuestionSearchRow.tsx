@@ -9,6 +9,7 @@ import { MarkdownText, MARKDOWN_LIST_CLASS } from '@/components/MarkdownText'
 import { QuestionAnswerReveal } from '@/components/QuestionAnswerReveal'
 import { QuestionAttemptBadge } from '@/components/QuestionAttemptBadge'
 import { QuestionInfoButton } from '@/components/QuestionInfoButton'
+import { stemWithLines } from '@/lib/fillBlanks'
 
 // Renders question markdown (GFM tables + LaTeX) with the same table styling the
 // quiz uses, so data-heavy stems (development triangles, etc.) render as tables
@@ -145,7 +146,7 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
           the next row off screen. Expanded: the whole thing. */}
       <div className="text-sm text-muted-foreground leading-relaxed">
         {expanded ? (
-          <MarkdownText className={STEM_MD_CLASS}>{question.stem}</MarkdownText>
+          <MarkdownText className={STEM_MD_CLASS}>{stemWithLines(question.stem)}</MarkdownText>
         ) : (
           <span className="line-clamp-3">
             <StemPreview question={question} query={query} />

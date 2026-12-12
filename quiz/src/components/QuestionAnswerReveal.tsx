@@ -1,7 +1,22 @@
-import type { Question, Part } from '@/lib/parser'
+import { blankKeys, type Question, type Part } from '@/lib/parser'
 import { MarkdownText, QUESTION_MD_CLASS } from '@/components/MarkdownText'
 import { ExplanationPanel } from '@/components/ExplanationPanel'
 import { WikiContent } from '@/components/WikiContent'
+import { stemWithLines } from '@/lib/fillBlanks'
+
+// A fill-in question's answers, one a blank, in order.
+function BlankAnswers({ answerKey }: { answerKey: string }) {
+  return (
+    <div className="rounded-lg bg-green-50 dark:bg-green-950 px-4 py-3 text-sm">
+      <span className="text-muted-foreground">Correct answers: </span>
+      {blankKeys(answerKey).map((key, i) => (
+        <span key={i} className="mr-3 font-semibold text-foreground">
+          <span className="text-muted-foreground font-normal">{i + 1}.</span> {key}
+        </span>
+      ))}
+    </div>
+  )
+}
 
 // One part of a multi-part question, rendered read-only with its correct answer.
 function PartReveal({ part }: { part: Part }) {
@@ -15,9 +30,11 @@ function PartReveal({ part }: { part: Part }) {
         )}
       </p>
 
-      {part.stem && <MarkdownText className={QUESTION_MD_CLASS}>{part.stem}</MarkdownText>}
+      {part.stem && <MarkdownText className={QUESTION_MD_CLASS}>{stemWithLines(part.stem)}</MarkdownText>}
 
-      {part.type !== 'free-entry' ? (
+      {part.type === 'fill-in' ? (
+        <BlankAnswers answerKey={part.answer} />
+      ) : part.type !== 'free-entry' ? (
         <div className="space-y-1">
           {part.options.map(opt => {
             // A multiple selection's key is every right letter ("ACE").
@@ -87,6 +104,22 @@ export function QuestionAnswerReveal({ question }: { question: Question }) {
             ))}
           </div>
         )}
+      </div>
+    )
+  }
+
+  // ── fill in the blank ─────────────────────────────────────────────────────
+  if (question.type === 'fill-in') {
+    return (
+      <div className="mt-4 space-y-2">
+        <BlankAnswers answerKey={question.answer} />
+        <ExplanationPanel
+          explanation={question.explanation}
+          wikiLinks={question.wiki_link}
+          verification={question.verification}
+          questionId={question.id}
+          examinerReport={question.examiner_report}
+        />
       </div>
     )
   }

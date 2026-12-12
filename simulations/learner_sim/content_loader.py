@@ -29,7 +29,7 @@ from vault_links import Vault, canonical_page, is_syllabus_page, iter_links, lin
 from . import REPO_ROOT
 from .exams import ExamSpec
 from .textmatch import shingles, tokens, word_count
-from .vault_parse import RawQuestion, is_selection, split_frontmatter
+from .vault_parse import BLANK_RE, RawQuestion, is_selection, split_frontmatter
 
 # ── what the learner gets ──────────────────────────────────────────────────
 
@@ -72,7 +72,7 @@ class LearnerQuestion:
     exam_title: str
     sitting: str | None
     points: float
-    kind: str                   # multiple-choice | multiple-select | written | multi-part
+    kind: str                   # multiple-choice | multiple-select | fill-in | written | multi-part
     stem: str
     option_keys: tuple[str, ...]
     parts: tuple[LearnerPart, ...]
@@ -91,6 +91,10 @@ class LearnerQuestion:
         out.append("")
         if self.kind == "multiple-choice":
             out.append(f"Answer with one letter: {', '.join(self.option_keys)}.")
+        elif self.kind == "fill-in":
+            n = len(BLANK_RE.findall(self.stem))
+            out.append(f"Fill in the {n} blanks, {{{{1}}}} to {{{{{n}}}}}: give each blank's entry in order,"
+                       " separated by | (all or nothing).")
         elif self.kind == "multiple-select":
             out.append(f"Answer with every letter that applies, from {', '.join(self.option_keys)}"
                        " (more than one is right; all or nothing).")
@@ -397,7 +401,7 @@ class ContentLoader:
         parts = tuple(LearnerPart(label=p.label, points=p.points, stem=scrub(p.stem), option_keys=p.option_keys,
                                   select_all=bool(p.option_keys) and is_selection(p.answer))
                       for p in raw.parts)
-        if raw.type in ("multiple-choice", "multiple-select"):
+        if raw.type in ("multiple-choice", "multiple-select", "fill-in"):
             kind = raw.type
         elif parts:
             kind = "multi-part"

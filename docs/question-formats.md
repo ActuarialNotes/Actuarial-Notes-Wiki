@@ -2,7 +2,7 @@
 
 Roadmap **L37** (proposed and approved 2026-12-12). This document reviews the question formats
 the SOA and the CAS set today, sets them against what the quiz app can serve, and plans the
-formats still missing. Phases 0 and 1 are built; until a later phase lands,
+formats still missing. Phases 0 to 2 are built; until a later phase lands,
 `.claude/skills/question-writer/references/formats.md` describes what the app does.
 
 A clickable demo of the four formats, each with its question file, was published for review
@@ -300,8 +300,28 @@ section for MAS-I and MAS-II with the question-writer skill, so every practice e
   next batch.
 
 **Phase 2: Fill in the Blank with several blanks.** The SOBE's definition allows "one or more
-blank sections" inside a statement. Today the vault can only write that as a stack of
+blank sections" inside a statement. Until now the vault could only write that as a stack of
 free-entry parts.
+✅ Built 2026-12-12:
+- `type: fill-in`. A blank is `{{n}}` in the stem, numbered 1 to n, each once; the key is each
+  blank's answer in order, separated by `|` (`"3.5|1.1471|2,294,200"`). A part with blanks in its
+  prompt and `|`-separated keys in its `### Answer` is one too. A blank inside math or code is
+  not a blank. Each blank is compared like a free entry (`normalizeAnswerText`: currency,
+  commas and a trailing % ignored, numbers to 4 decimals), and the set is marked all or nothing.
+  The reader's answer is stored as a JSON array, one string a blank (`writeBlanks` / `readBlanks`
+  in `lib/parser.ts`; the stem's blanks are `lib/fillBlanks.ts`).
+- A box stands where each blank is in the stem (`components/quiz/FillInStem.tsx`, through
+  `MarkdownText`'s `blank` and the `rehypeBlanks` plugin); Enter moves to the next. After Check
+  the feedback lists each blank as an answer row, a wrong one beside its key. A preview, a search
+  row and the question's static page draw a blank as a line (`stemWithLines`).
+- In the connector, `check_answer` takes the blanks as a list, a JSON array, or text separated by
+  `|`, `;` or new lines, or numbered (`1) … 2) …`); it never splits on a comma, which a number may
+  hold. The knowledge base is version 4.
+- A Practice Exam on any CAS exam may draw one; the Tutor skips them. `validate_content.py` fails
+  a question with fewer than 2 blanks, blanks not numbered 1 to n, a key count that doesn't match
+  or a blank inside math; the learner simulation and the question-writer skill know the type.
+- 6 questions written (`masi-an-179`–`180`, `masii-an-034`–`035`, `cas5-an-008`–`009`),
+  unverified, awaiting review.
 
 **Phase 3: Matching.** The new type, the move of the 7 faked CAS questions (§3.3), then new
 questions for MAS-II first (matching has been on it since 2023).

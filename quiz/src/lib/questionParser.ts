@@ -6,7 +6,7 @@
 
 import fm from 'front-matter'
 import { verificationFromAttributes } from './verification'
-import { type AnswerOption, type Difficulty, type Part, type Question, type QuestionType } from './parser'
+import { selectionKey, type AnswerOption, type Difficulty, type Part, type PartType, type Question, type QuestionType } from './parser'
 
 interface QuestionFrontmatter {
   id?: unknown
@@ -28,6 +28,28 @@ interface QuestionFrontmatter {
 }
 
 const OPTION_REGEX = /^- ([A-E])\)\s+(.+)/
+
+// A key naming two or more options — "ACE", "A, C, E" — is a multiple
+// selection: inside a multi-part question that is how a part says it is one.
+const SELECTION_KEY_RE = /^[A-E](?:\s*,?\s*[A-E])+$/i
+
+/** What a part with these options and this key is. */
+function partType(options: AnswerOption[], answer: string): PartType {
+  if (options.length === 0) return 'free-entry'
+  return SELECTION_KEY_RE.test(answer.trim()) ? 'multiple-select' : 'multiple-choice'
+}
+
+/** The key as stored: a multiple selection's letters in canonical order. */
+function partKey(type: PartType, answer: string): string {
+  return type === 'multiple-select' ? selectionKey(answer) : answer
+}
+
+/** Whether every letter of the key is one of the options. */
+function keyInOptions(type: PartType, answer: string, options: AnswerOption[]): boolean {
+  if (type === 'free-entry' || !answer) return true
+  const letters = type === 'multiple-select' ? [...selectionKey(answer)] : [answer]
+  return letters.every(k => options.some(o => o.key === k))
+}
 
 // Parse the content within a single Part block into its sub-sections.
 function parsePartSections(content: string): {
@@ -104,13 +126,12 @@ function parseMultiPartBody(body: string): Part[] | null {
     const endIdx = i + 1 < matches.length ? matches[i + 1].index! : body.length
     const partContent = body.slice(startIdx, endIdx).trim()
 
-    const { stem, answer, explanation, examiner_report, options } = parsePartSections(partContent)
-    const type: 'multiple-choice' | 'free-entry' = options.length > 0 ? 'multiple-choice' : 'free-entry'
+    const { stem, answer: rawAnswer, explanation, examiner_report, options } = parsePartSections(partContent)
+    const type = partType(options, rawAnswer)
+    const answer = partKey(type, rawAnswer)
 
-    // Skip malformed MC parts where the answer key has no matching option
-    if (type === 'multiple-choice' && answer && !options.some(o => o.key === answer)) {
-      continue
-    }
+    // Skip malformed parts whose answer key names a letter that isn't an option
+    if (!keyInOptions(type, answer, options)) continue
 
     parts.push({ label, points, stem, type, options, answer, explanation, examiner_report })
   }
@@ -172,13 +193,14 @@ export function parseQuestion(raw: string): Question | null {
       // but no part split, so they parse instead of being silently dropped.
       const sec = parsePartSections(content)
       if (!sec.answer && !sec.explanation) return null
+      const singleType = partType(sec.options, sec.answer)
       const singlePart: Part = {
         label: 'a',
         points: base.points,
         stem: '',
-        type: sec.options.length > 0 ? 'multiple-choice' : 'free-entry',
+        type: singleType,
         options: sec.options,
-        answer: sec.answer,
+        answer: partKey(singleType, sec.answer),
         explanation: sec.explanation,
         examiner_report: sec.examiner_report,
       }
@@ -228,7 +250,7 @@ export function parseQuestion(raw: string): Question | null {
       }
     }
 
-    // ── multiple-choice ─────────────────────────────────────────────────────
+    // ── multiple-choice and multiple-select ─────────────────────────────────
     const lines = bodyBeforeExplanation.trim().split('\n')
     const optionStartIdx = lines.findIndex(l => OPTION_REGEX.test(l))
 
@@ -246,8 +268,10 @@ export function parseQuestion(raw: string): Question | null {
           })
       : []
 
-    const answerKey = String(data.answer)
-    if (options.length === 0 || !options.some(o => o.key === answerKey)) {
+    // A multiple selection's key is its letters in canonical order ("ACE"),
+    // and every one must be an option.
+    const answerKey = type === 'multiple-select' ? selectionKey(String(data.answer)) : String(data.answer)
+    if (options.length === 0 || answerKey === '' || !keyInOptions(type === 'multiple-select' ? 'multiple-select' : 'multiple-choice', answerKey, options)) {
       return null
     }
 

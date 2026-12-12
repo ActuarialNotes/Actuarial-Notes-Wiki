@@ -404,3 +404,42 @@ class ControlLearnerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MultipleSelectionTests(unittest.TestCase):
+    """A Multiple Selection item: the key is its letters, marked all or nothing."""
+
+    TEXT = """---
+id: t-an-001
+exam: Exam MAS-I
+type: multiple-select
+difficulty: easy
+answer: "E, A, C"
+points: 1
+wiki_link:
+  - Concepts/Test
+---
+Which apply?
+
+- A) one
+- B) two
+- C) three
+- D) four
+- E) five
+
+## Explanation
+Because.
+"""
+
+    def test_key_and_marking(self):
+        from learner_sim.vault_parse import is_gradable, is_selection, parse_question_text, selection_key
+        q = parse_question_text(self.TEXT, "questions/exam-mas-i/t-an-001.md", "exam-mas-i")
+        self.assertEqual(q.answer, "ACE")
+        self.assertTrue(is_gradable(q))
+        self.assertEqual(selection_key("A, C and E"), "ACE")
+        self.assertTrue(is_selection("B, D"))
+        self.assertFalse(is_selection("B, a ratio"))
+        grader = Grader({q.source_id: q})
+        self.assertEqual(grader.grade(q.source_id, "q1", "C, E, A").parts[0].verdict, "correct")
+        self.assertEqual(grader.grade(q.source_id, "q1", "A, C").parts[0].verdict, "incorrect")
+        self.assertEqual(grader.grade(q.source_id, "q1", "A, B, C, E").parts[0].verdict, "incorrect")

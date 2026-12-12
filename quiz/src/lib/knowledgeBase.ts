@@ -25,7 +25,7 @@
 // into its own Node graph, which doesn't resolve the alias.
 
 import fm from 'front-matter'
-import { type AnswerOption, type Difficulty, type QuestionType } from './parser'
+import { type AnswerOption, type Difficulty, type PartType, type QuestionType } from './parser'
 import { parseQuestion } from './questionParser'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './wikiParser'
 import { extractSourceMaterial } from './sourceMaterial'
@@ -41,7 +41,7 @@ import { examDisplayName, wikiRoute } from './wikiRoutes'
 import { isResourcePage } from './resourceFolders'
 
 /** Bumped whenever the shape below changes; the connector refuses a version it doesn't know. */
-export const KNOWLEDGE_BASE_VERSION = 2
+export const KNOWLEDGE_BASE_VERSION = 3
 
 /** Where the build emits the export, relative to the site root. */
 export const KNOWLEDGE_BASE_ASSET = 'ai/knowledge-base.json'
@@ -164,7 +164,7 @@ export interface KbQuestionPart {
   label: string
   points: number
   stem: string
-  type: 'multiple-choice' | 'free-entry'
+  type: PartType
   options: AnswerOption[]
   /** '' for an essay part, which has a model answer but no key. */
   answer: string

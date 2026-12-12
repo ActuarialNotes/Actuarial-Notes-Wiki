@@ -5,7 +5,8 @@ import { fileURLToPath } from 'url'
 // The connector's tools, resources and prompts (quiz/api/_mcp/server.js) over
 // a knowledge base built by the real exporter (./knowledgeBase.ts) — which is
 // what pins the export's shape to what the endpoint reads.
-import { TOOLS, DEFAULT_SITE_URL, createActuarialNotesServer, normalizeAnswerText as mcpNormalizeAnswer, optionLetter } from '../../api/_mcp/server.js'
+import { TOOLS, DEFAULT_SITE_URL, createActuarialNotesServer, normalizeAnswerText as mcpNormalizeAnswer, optionLetter, selectionLetters } from '../../api/_mcp/server.js'
+import { selectionKey } from './parser'
 import { indexKnowledgeBase, normalizeTerm as mcpNormalizeTerm, objectiveKey as mcpObjectiveKey, examLookupKey } from '../../api/_mcp/knowledgeBase.js'
 import { KNOWLEDGE_BASE_PATH } from '../../api/_mcp/load.js'
 import { ErrorCode } from '../../api/_mcp/protocol.js'
@@ -262,6 +263,15 @@ describe('check_answer', () => {
       expect(optionLetter(given, options), given).toBe('C')
     }
     for (const given of ['A sum of squares', 'F', '', 'the second one']) expect(optionLetter(given, options), given).toBeNull()
+  })
+
+  it('reads a multiple selection as the parser stores it', () => {
+    const options = ['A', 'B', 'C', 'D', 'E'].map(key => ({ key, text: `option ${key}` }))
+    for (const given of ['A, C and E', 'ace', 'E A C', '(A), (C), (E)', 'A,C,E,C']) {
+      expect(selectionLetters(given, options), given).toBe('ACE')
+      expect(selectionLetters(given, options), given).toBe(selectionKey(given))
+    }
+    for (const given of ['', 'none of them', 'A, F']) expect(selectionLetters(given, options), given).toBeNull()
   })
 
   it('marks a multiple-choice answer and then shows the solution', async () => {

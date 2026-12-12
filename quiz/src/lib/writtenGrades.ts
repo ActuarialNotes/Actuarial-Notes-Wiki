@@ -112,7 +112,7 @@ export function writtenGradeDrafts(
     if (q.type === 'multi-part') {
       const answers = chosenParts(chosen)
       for (const part of q.parts ?? []) {
-        if (part.type === 'multiple-choice') continue
+        if (part.type !== 'free-entry') continue
         const grade = manualGrades[`${q.id}__${part.label}`]
         if (!grade) continue
         // An unlettered question parses as one part 'a' with an empty stem.

@@ -71,6 +71,8 @@ def question_format(qtype: str, body: str) -> str:
         if options and all(re.match(r"^(less than|at least)", o, re.I) for o in options):
             return "numeric-ranges"
         return "single-best-answer"
+    if qtype == "multiple-select":
+        return "multiple-selection"
     if qtype == "free-entry":
         if re.search(r"^- \([A-F]\)", body, re.M):
             return "ordering"
@@ -133,6 +135,12 @@ def audit_file(path: Path) -> tuple[dict | None, list[str]]:
         unnamed = [k for k in wrong if not re.search(rf"\*\*{k}\*\*|\({k}\)", explanation)]
         if fmt not in ("true-false",) and unnamed:
             issues.append(f"explanation never says why {', '.join(unnamed)} is wrong")
+    elif qtype == "multiple-select":
+        stem_and_options = re.split(r"^## Explanation\s*$", body, flags=re.M)[0]
+        options = dict(OPTION_RE.findall(stem_and_options))
+        unnamed = [k for k in options if not re.search(rf"\*\*{k}\*\*|\({k}\)", explanation)]
+        if unnamed:
+            issues.append(f"explanation never says whether {', '.join(unnamed)} applies")
     elif qtype == "free-entry":
         if not re.search(r"wrong|mistake|instead|not ", explanation, re.I):
             issues.append("explanation names no likely wrong entry")

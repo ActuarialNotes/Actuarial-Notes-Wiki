@@ -244,7 +244,7 @@ def parse_question_text(text: str, path: str = "", bank: str = "") -> RawQuestio
         objective=str(fm.get("learning_objective") or ""),
         difficulty=str(fm.get("difficulty") or ""),
         concepts=_concepts(fm.get("wiki_link")),
-        answer=str(fm.get("answer") or "").strip().upper() if fm.get("type") == "multiple-choice" else "",
+        answer=_choice_key(fm),
         points=points,
         year=year,
         session=str(fm["session"]) if fm.get("session") else None,
@@ -275,10 +275,41 @@ def load_bank(root: str, bank: str) -> dict[str, RawQuestion]:
     return out
 
 
+def selection_key(response) -> str:
+    """The letters of a multiple-selection answer, sorted: "E, A, C" → "ACE".
+    The app's `selectionKey` (quiz/src/lib/parser.ts): an all-letters string is
+    its letters, anything else the letters standing alone ("A, C and E")."""
+    s = str(response or "").strip().upper()
+    letters = list(s) if re.fullmatch(r"[A-Z]*", s) else re.findall(r"\b([A-Z])\b", s)
+    return "".join(sorted(set(letters)))
+
+
+SELECTION_KEY_RE = re.compile(r"^[A-E](?:\s*,?\s*[A-E])+$", re.I)
+
+
+def is_selection(key: str) -> bool:
+    """Whether an answer key names more than one option (a Multiple Selection
+    item): letters alone, as the app's `SELECTION_KEY_RE` reads a part's key."""
+    return bool(SELECTION_KEY_RE.match(str(key or "").strip()))
+
+
+def _choice_key(fm: dict) -> str:
+    """A choice question's key: one letter, or a Multiple Selection item's
+    letters sorted ("E, A, C" → "ACE", as the app stores it)."""
+    raw = str(fm.get("answer") or "").strip().upper()
+    if fm.get("type") == "multiple-choice":
+        return raw
+    if fm.get("type") == "multiple-select":
+        return selection_key(raw)
+    return ""
+
+
 def is_gradable(q: RawQuestion) -> bool:
     """Whether a question can be put in front of the learner and marked."""
     if q.type == "multiple-choice":
         return bool(q.answer) and q.answer in q.option_keys
+    if q.type == "multiple-select":
+        return len(q.answer) > 1 and all(k in q.option_keys for k in q.answer)
     if q.type == "multi-part":
         if q.parts:
             return all(p.explanation or p.answer for p in q.parts)

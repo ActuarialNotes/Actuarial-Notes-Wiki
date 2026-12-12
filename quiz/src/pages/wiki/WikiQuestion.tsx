@@ -253,8 +253,11 @@ function QuestionPractice({ question, next, nextName, concept, examPage }: {
 
   function handleAnswer(answer: string) {
     if (done) return
+    // A multiple selection arrives as the whole set ticked; nothing ticked is
+    // no answer. Like a multi-part answer, it waits for Confirm Answer.
+    if (question.type === 'multiple-select') setPending(tagPendingAnswer(question, answer || null))
     // A multi-part answer arrives part by part; it waits for Confirm Answer.
-    if (!isMultiPart && answer === pendingAnswer) commit(answer)
+    else if (!isMultiPart && answer === pendingAnswer) commit(answer)
     else setPending(tagPendingAnswer(question, answer))
   }
 

@@ -17,10 +17,11 @@ function PartReveal({ part }: { part: Part }) {
 
       {part.stem && <MarkdownText className={QUESTION_MD_CLASS}>{part.stem}</MarkdownText>}
 
-      {part.type === 'multiple-choice' ? (
+      {part.type !== 'free-entry' ? (
         <div className="space-y-1">
           {part.options.map(opt => {
-            const isCorrect = opt.key === part.answer
+            // A multiple selection's key is every right letter ("ACE").
+            const isCorrect = part.type === 'multiple-select' ? part.answer.includes(opt.key) : opt.key === part.answer
             return (
               <div
                 key={opt.key}

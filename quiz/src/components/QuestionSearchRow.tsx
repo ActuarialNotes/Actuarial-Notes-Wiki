@@ -156,7 +156,7 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
       {expanded && (
         <div className="pt-1 space-y-1" onClick={e => e.stopPropagation()}>
           {question.options.map(opt => {
-            const isCorrect = showAnswer && opt.key === question.answer
+            const isCorrect = showAnswer && (question.type === 'multiple-select' ? question.answer.includes(opt.key) : opt.key === question.answer)
             return (
               <div
                 key={opt.key}

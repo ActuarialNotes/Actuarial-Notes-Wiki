@@ -27,7 +27,7 @@ import { mentionWalk } from '@/lib/conceptMentions'
 import { loadConceptLinks, parseConceptLinksParam } from '@/lib/quizConceptLinks'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { isAnswerCorrect, isMultiPartAnswerComplete } from '@/lib/parser'
+import { isAnswerCorrect, isMultiPartAnswerComplete, toggleSelection } from '@/lib/parser'
 import { partResponses, ungradedWrittenParts, writtenParts } from '@/lib/writtenAnswer'
 import { pendingAnswerFor, tagPendingAnswer } from '@/lib/pendingAnswer'
 import { resumesQuiz } from '@/lib/quizResume'
@@ -467,7 +467,8 @@ export default function Quiz() {
       // Picking with the number keys should sound like picking with the mouse;
       // the delegated listener only sees pointer/Enter activations.
       playSound('select')
-      handleSelectAnswer(option.key)
+      // A multiple selection's number keys tick and untick, as a tap does.
+      handleSelectAnswer(currentQuestion.type === 'multiple-select' ? toggleSelection(pendingAnswer, option.key) : option.key)
     }
   }
 
@@ -476,6 +477,7 @@ export default function Quiz() {
     '2': () => selectAnswerByIndex(1),
     '3': () => selectAnswerByIndex(2),
     '4': () => selectAnswerByIndex(3),
+    '5': () => selectAnswerByIndex(4),
     'Enter': () => {
       if (isLocked) handleNextFromAnswer()
       else if (pendingAnswer !== null) {
@@ -523,6 +525,12 @@ export default function Quiz() {
   }
 
   function handleSelectAnswer(key: string) {
+    // A multiple selection arrives as the whole set ticked ("AC"); nothing
+    // ticked is no answer yet, so Check isn't offered.
+    if (currentQuestion?.type === 'multiple-select') {
+      setPending(tagPendingAnswer(currentQuestion, key || null))
+      return
+    }
     if (key === pendingAnswer) {
       // Second tap on already-selected answer confirms it
       handleConfirmAnswer()

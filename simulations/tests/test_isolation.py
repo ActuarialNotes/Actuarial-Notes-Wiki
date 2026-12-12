@@ -50,7 +50,7 @@ FIXTURE = os.path.join(os.path.dirname(__file__), "fixtures", "adversarial.md")
 
 EXPECTED_QUESTION_FIELDS = {"qid", "exam_title", "sitting", "points", "kind", "stem", "option_keys", "parts",
                             "has_figure"}
-EXPECTED_PART_FIELDS = {"label", "points", "stem", "option_keys"}
+EXPECTED_PART_FIELDS = {"label", "points", "stem", "option_keys", "select_all"}
 
 _FM_LOADER: ContentLoader | None = None
 

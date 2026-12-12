@@ -17,7 +17,7 @@ const QUIZ_SHORTCUTS: ShortcutGroup[] = [
   {
     title: 'Answering',
     rows: [
-      { keys: ['1', '2', '3', '4'], description: 'Pick answer A–D' },
+      { keys: ['1', '2', '3', '4', '5'], description: 'Pick answer A–E, or tick it on a select-all question' },
       { keys: ['Enter'], description: 'Confirm, then next' },
       { keys: ['→'], description: 'Next question' },
       { keys: ['←'], description: 'Previous question' },

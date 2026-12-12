@@ -4,7 +4,14 @@
 import { hasCriticalFinding, type Verification } from './verification'
 
 export type Difficulty = 'easy' | 'medium' | 'hard'
-export type QuestionType = 'multiple-choice' | 'free-entry' | 'multi-part'
+export type QuestionType = 'multiple-choice' | 'multiple-select' | 'free-entry' | 'multi-part'
+/**
+ * What one part of a multi-part question is. A part with options is multiple
+ * choice when its key is one letter and multiple selection when it is two or
+ * more (`questionParser.ts`); a part with none is free entry, or written when
+ * its key is empty.
+ */
+export type PartType = 'multiple-choice' | 'multiple-select' | 'free-entry'
 export type QuizMode = 'quiz' | 'mock-exam'
 
 export interface AnswerOption {
@@ -16,7 +23,7 @@ export interface Part {
   label: string              // "a", "b", "c", "d", "e"
   points: number
   stem: string
-  type: 'multiple-choice' | 'free-entry'
+  type: PartType
   options: AnswerOption[]    // empty for free-entry
   answer: string             // correct answer value
   explanation: string
@@ -127,10 +134,43 @@ export function normalizeAnswerText(s: string): string {
   return trimmed.toLowerCase()
 }
 
+/**
+ * A multiple-selection answer as one canonical string: the option letters
+ * ticked, upper case, each once, in order — "ACE". The key in a question file
+ * and what a reader ticked are both stored this way, so marking is one
+ * comparison (docs/question-formats.md §3.1).
+ */
+export function selectionKey(s: string | null | undefined): string {
+  // "ACE" is three letters; "A, C and E" is the letters standing alone.
+  const t = (s ?? '').trim().toUpperCase()
+  const letters = /^[A-Z]*$/.test(t) ? [...t] : t.match(/\b[A-Z]\b/g) ?? []
+  return [...new Set(letters)].sort().join('')
+}
+
+/** `current` with `key` ticked if it wasn't and unticked if it was. */
+export function toggleSelection(current: string | null | undefined, key: string): string {
+  const letters = new Set(selectionKey(current))
+  const k = key.toUpperCase()
+  if (letters.has(k)) letters.delete(k)
+  else letters.add(k)
+  return selectionKey([...letters].join(''))
+}
+
+/**
+ * Whether a keyed answer is right: one letter for multiple choice, the whole
+ * set for multiple selection (the CAS marks it "all or nothing": every right
+ * option ticked and no other — D43), the normalized text for free entry.
+ */
+export function keyedAnswerIsRight(type: PartType, key: string, chosen: string): boolean {
+  if (type === 'multiple-choice') return chosen === key
+  if (type === 'multiple-select') return chosen !== '' && selectionKey(chosen) === selectionKey(key)
+  return normalizeAnswerText(chosen) === normalizeAnswerText(key)
+}
+
 // Single grading function that works for all question types.
 export function isAnswerCorrect(question: Question, chosen: string): boolean {
-  if (question.type === 'multiple-choice') {
-    return chosen === question.answer
+  if (question.type === 'multiple-choice' || question.type === 'multiple-select') {
+    return keyedAnswerIsRight(question.type, question.answer, chosen)
   }
   if (question.type === 'free-entry') {
     return normalizeAnswerText(chosen) === normalizeAnswerText(question.answer)
@@ -146,9 +186,7 @@ export function isAnswerCorrect(question: Question, chosen: string): boolean {
       const gradedParts = parts.filter(p => p.answer !== '')
       if (gradedParts.length === 0) return false
       return gradedParts.every(part => {
-        const partChosen = chosenParts[part.label] ?? ''
-        if (part.type === 'multiple-choice') return partChosen === part.answer
-        return normalizeAnswerText(partChosen) === normalizeAnswerText(part.answer)
+        return keyedAnswerIsRight(part.type, part.answer, chosenParts[part.label] ?? '')
       })
     } catch {
       return false
@@ -171,7 +209,7 @@ export function questionCredit(
   manualGrades: Record<string, SelfGrade> = {},
 ): number {
   if (chosen == null) return 0
-  if (question.type === 'multiple-choice') {
+  if (question.type === 'multiple-choice' || question.type === 'multiple-select') {
     return isAnswerCorrect(question, chosen) ? 1 : 0
   }
   if (question.type === 'free-entry') {
@@ -201,11 +239,7 @@ export function questionCredit(
         // self-graded it; left ungraded, it is out of the tally.
         if (part.answer === '') continue
         graded += weight
-        const partChosen = chosenParts[part.label] ?? ''
-        const right = part.type === 'multiple-choice'
-          ? partChosen === part.answer
-          : normalizeAnswerText(partChosen) === normalizeAnswerText(part.answer)
-        earned += right ? weight : 0
+        earned += keyedAnswerIsRight(part.type, part.answer, chosenParts[part.label] ?? '') ? weight : 0
       }
       // Nothing graded (all written parts, none self-graded) earns nothing.
       return graded > 0 ? earned / graded : 0

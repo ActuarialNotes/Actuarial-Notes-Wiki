@@ -13,7 +13,7 @@ import { SpreadsheetPartButton } from '@/components/quiz/SpreadsheetButton'
 import { cn } from '@/lib/utils'
 import { ANSWER_TEXT } from '@/lib/answerState'
 import { AnswerRow, ConceptRows, FoldedQuestion, Solution } from '@/components/session/AnswerFeedback'
-import { isAnswerCorrect, normalizeAnswerText, estimateEssayScore } from '@/lib/parser'
+import { isAnswerCorrect, keyedAnswerIsRight, normalizeAnswerText, selectionKey, toggleSelection, estimateEssayScore } from '@/lib/parser'
 import { useAnswerChecks } from '@/hooks/useAnswerChecks'
 import { RUBRIC } from '@/lib/checklistKeys'
 import { checklistKey, useChecklistStore, usePartTicks } from '@/stores/checklistStore'
@@ -265,11 +265,7 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
   }, [isLocked, ticksKey, clearTicks])
   const isEssay = part.answer === ''
   const isAnswered = isLocked && (isEssay || partAnswer !== '')
-  const autoIsRight = !isEssay && isAnswered && (
-    part.type === 'multiple-choice'
-      ? partAnswer === part.answer
-      : normalizeAnswerText(partAnswer) === normalizeAnswerText(part.answer)
-  )
+  const autoIsRight = !isEssay && isAnswered && keyedAnswerIsRight(part.type, part.answer, partAnswer)
 
   const [internalSelfGrade, setInternalSelfGrade] = useState<SelfGrade | null>(null)
   const responseRef = useRef<HTMLTextAreaElement>(null)
@@ -420,6 +416,22 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
             />
           ))}
         </AnswerList>
+      ) : part.type === 'multiple-select' ? (
+        <AnswerList role="group" aria-label="Options: select all that apply">
+          {part.options.map(option => (
+            <AnswerOption
+              key={option.key}
+              multiple
+              optionKey={option.key}
+              text={option.text}
+              isSelected={selectionKey(partAnswer).includes(option.key)}
+              isCorrect={part.answer.includes(option.key)}
+              isDisabled={isLocked}
+              revealAnswer={showExplanation && isAnswered}
+              onClick={key => !isLocked && onPartAnswer(part.label, toggleSelection(partAnswer, key))}
+            />
+          ))}
+        </AnswerList>
       ) : (
         <FreeEntryInput
           answer={partAnswer}
@@ -437,9 +449,9 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
         />
       )}
 
-      {showExplanation && isAnswered && part.type === 'multiple-choice' && !autoIsRight && part.answer && (
+      {showExplanation && isAnswered && part.type !== 'free-entry' && !autoIsRight && part.answer && (
         <p className="text-base">
-          Correct answer: <span className="font-semibold">{part.answer}</span>
+          {part.type === 'multiple-select' ? 'Correct answers' : 'Correct answer'}: <span className="font-semibold">{letterList(part.answer)}</span>
         </p>
       )}
       {showExplanation && isAnswered && part.explanation && <Solution markdown={part.explanation} />}
@@ -448,6 +460,12 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
       )}
     </div>
   )
+}
+
+/** A key's letters as words: "A", "A and C", "A, C and E". */
+function letterList(key: string): string {
+  const letters = [...key]
+  return letters.length < 2 ? key : `${letters.slice(0, -1).join(', ')} and ${letters[letters.length - 1]}`
 }
 
 // ── Main QuestionCard ────────────────────────────────────────────────────────
@@ -522,6 +540,90 @@ export function QuestionCard({
       {onOpenConcept && <ConceptRows links={question.wiki_link} onOpen={onOpenConcept} />}
     </>
   )
+
+  // ── multiple-select ──────────────────────────────────────────────────────
+  // The options as checkboxes: a tap ticks or unticks one, and Check marks the
+  // set all or nothing (docs/question-formats.md §3.1).
+  if (question.type === 'multiple-select') {
+    const ticked = selectionKey(selectedAnswer)
+    const options = (
+      <AnswerList data-tour="answer-options" role="group" aria-label="Options: select all that apply">
+        {question.options.map((option, idx) => (
+          <AnswerOption
+            key={option.key}
+            multiple
+            optionKey={option.key}
+            text={option.text}
+            isSelected={ticked.includes(option.key)}
+            isCorrect={question.answer.includes(option.key)}
+            isDisabled={isLocked}
+            revealAnswer={showExplanation}
+            onClick={key => onAnswer(toggleSelection(selectedAnswer, key))}
+            keyHint={String(idx + 1)}
+          />
+        ))}
+      </AnswerList>
+    )
+    const correct = selectedAnswer !== null && isAnswerCorrect(question, selectedAnswer)
+
+    if (feedback && showExplanation) {
+      // Folded, a row for each option that was ticked or should have been.
+      const shown = question.options.filter(o => ticked.includes(o.key) || question.answer.includes(o.key))
+      return (
+        <div className="w-full space-y-[26px]">
+          <div className="space-y-3.5">
+            <p role="status" className="sr-only">{correct ? 'Correct' : ticked ? 'Incorrect' : 'Unanswered'}</p>
+            <FoldedQuestion
+              question={question}
+              folded={(
+                <div className="flex flex-col gap-2">
+                  {shown.map(o => {
+                    const mine = ticked.includes(o.key)
+                    const right = question.answer.includes(o.key)
+                    return (
+                      <AnswerRow key={o.key} state={right ? 'correct' : 'incorrect'} solid={right} yours={mine} letter={o.key}>
+                        <MarkdownText inline className="[&_p]:my-0">{o.text}</MarkdownText>
+                      </AnswerRow>
+                    )
+                  })}
+                </div>
+              )}
+            >
+              <div className="space-y-6">
+                <div>{meta}{stem}</div>
+                {options}
+              </div>
+            </FoldedQuestion>
+          </div>
+          {lesson}
+        </div>
+      )
+    }
+
+    return (
+      <div className="w-full">
+        <div className="pb-6">
+          {meta}
+          {stem}
+        </div>
+
+        <div className="space-y-3">
+          {options}
+
+          {showExplanation && selectedAnswer !== null && (
+            <ExplanationPanel
+              explanation={question.explanation}
+              wikiLinks={question.wiki_link}
+              verification={question.verification}
+              questionId={question.id}
+              isCorrect={correct}
+              examinerReport={question.examiner_report}
+            />
+          )}
+        </div>
+      </div>
+    )
+  }
 
   // ── multiple-choice ──────────────────────────────────────────────────────
   if (question.type === 'multiple-choice') {
@@ -720,7 +822,7 @@ export function QuestionCard({
             isOnlyPart={parts.length === 1}
             conceptNames={conceptNames}
             questionId={question.id}
-            wantsSheet={spreadsheet && part.type !== 'multiple-choice' && partWantsSheet(part.stem, question.stem)}
+            wantsSheet={spreadsheet && part.type === 'free-entry' && partWantsSheet(part.stem, question.stem)}
             sheetLocked={spreadsheetLocked}
           />
         ))}

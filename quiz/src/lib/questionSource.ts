@@ -162,6 +162,7 @@ export interface QuestionFigure {
 
 const FORMAT_FIGURE: Record<Question['type'], { value: string; label: string }> = {
   'multiple-choice': { value: 'Multiple', label: 'choice' },
+  'multiple-select': { value: 'Multiple', label: 'selection' },
   'free-entry': { value: 'Short', label: 'answer' },
   'multi-part': { value: 'Written', label: 'answer' },
 }

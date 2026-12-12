@@ -12,7 +12,8 @@ What it enforces (ERRORS — non-zero exit):
   * A parseable YAML frontmatter block.
   * Required keys present and non-empty: id, exam, topic, learning_objective,
     difficulty, type, points, wiki_link.
-  * `answer` present for the answerable types (multiple-choice, free-entry).
+  * `answer` present for the answerable types (multiple-choice, multiple-select,
+    free-entry).
   * difficulty in {easy, medium, hard}.
   * type in the known set.
   * points is a positive number, or 0 where the publisher prints no point value
@@ -20,7 +21,8 @@ What it enforces (ERRORS — non-zero exit):
   * exam label matches the bank directory it lives in.
   * id is unique across the whole bank.
   * multiple-choice: the answer key matches one of the `- X)` options in the body.
-  * multiple-choice / free-entry carry an `## Explanation` section.
+  * multiple-select: at least 4 options, and the key names 2 or 3 of them.
+  * multiple-choice / multiple-select / free-entry carry an `## Explanation` section.
   * orphan wiki_link (target Concepts/*.md page does not exist) — an error in the
     mature banks, a warning in banks still missing concept pages (see
     ORPHAN_WARN_ONLY).
@@ -55,13 +57,13 @@ REQUIRED_KEYS = [
 ]
 VALID_DIFFICULTY = {"easy", "medium", "hard"}
 # Types the app parser (parser.ts) understands and renders.
-RENDERABLE_TYPES = {"multiple-choice", "free-entry", "multi-part"}
+RENDERABLE_TYPES = {"multiple-choice", "multiple-select", "free-entry", "multi-part"}
 # Additional types authored in the bank (free-response CAS questions). These are
 # accepted by the validator but the app can't render them yet (see warning).
 OTHER_KNOWN_TYPES = {"calculation", "essay", "written-answer"}
 VALID_TYPES = RENDERABLE_TYPES | OTHER_KNOWN_TYPES
 # Types for which a single frontmatter `answer` is required.
-ANSWER_REQUIRED_TYPES = {"multiple-choice", "free-entry"}
+ANSWER_REQUIRED_TYPES = {"multiple-choice", "multiple-select", "free-entry"}
 
 # Bank directory → the exam label every question in it must carry.
 EXAM_LABEL_BY_DIR = {
@@ -237,7 +239,7 @@ def validate_question(path: Path, concepts: set[str], report: Report) -> str | N
     if qtype in ANSWER_REQUIRED_TYPES and (answer is None or answer == ""):
         report.error(path, f"type '{qtype}' requires an 'answer'")
 
-    if qtype in ("multiple-choice", "free-entry") and body is not None:
+    if qtype in ("multiple-choice", "multiple-select", "free-entry") and body is not None:
         if not re.search(r"^## Explanation\s*$", body, re.MULTILINE):
             report.error(path, "missing '## Explanation' section")
 
@@ -247,6 +249,21 @@ def validate_question(path: Path, concepts: set[str], report: Report) -> str | N
             report.error(path, "multiple-choice question has no '- X)' answer options")
         elif answer not in option_keys:
             report.error(path, f"answer '{answer}' is not among the options {sorted(option_keys)}")
+
+    if qtype == "multiple-select" and body is not None and answer:
+        # The CAS's Multiple Selection item: 2 or 3 right answers, scored all or
+        # nothing (docs/question-formats.md). The key is its letters, "ACE" or "A, C, E".
+        option_keys = set(OPTION_RE.findall(body))
+        text = str(answer).strip().upper()
+        letters = list(text) if re.fullmatch(r"[A-Z]+", text) else re.findall(r"\b[A-Z]\b", text)
+        keyed = set(letters)
+        if len(option_keys) < 4:
+            report.error(path, f"multiple-select question needs at least 4 options, has {len(option_keys)}")
+        missing = sorted(keyed - option_keys)
+        if missing:
+            report.error(path, f"answer letters {missing} are not among the options {sorted(option_keys)}")
+        if not 2 <= len(keyed) <= 3:
+            report.error(path, f"multiple-select answer '{answer}' should name 2 or 3 options")
 
     # orphan wiki_link detection.
     wl = data.get("wiki_link")

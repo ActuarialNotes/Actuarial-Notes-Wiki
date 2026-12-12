@@ -62,7 +62,7 @@ def build_pool(bank: dict[str, RawQuestion], loader: ContentLoader, written: boo
             excluded[sid] = "off syllabus"
         elif q.open_critical:
             excluded[sid] = "open critical fact-check finding"
-        elif not written and q.type != "multiple-choice":
+        elif not written and q.type not in ("multiple-choice", "multiple-select"):
             excluded[sid] = "written (excluded by --mc-only)"
         elif loader.learner_question(q, "x").has_figure:
             excluded[sid] = "needs a figure the learner can't see"

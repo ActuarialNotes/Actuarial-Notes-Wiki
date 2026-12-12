@@ -2,7 +2,7 @@
 
 Roadmap **L37** (proposed and approved 2026-12-12). This document reviews the question formats
 the SOA and the CAS set today, sets them against what the quiz app can serve, and plans the
-formats still missing. Phase 0 is built; until a later phase lands,
+formats still missing. Phases 0 and 1 are built; until a later phase lands,
 `.claude/skills/question-writer/references/formats.md` describes what the app does.
 
 A clickable demo of the four formats, each with its question file, was published for review
@@ -283,6 +283,21 @@ Ordered by how many exams a format is on, and by cost.
 **Phase 1: Multiple Selection.** On every CAS exam the bank serves, PCPA's included. The cheapest
 new type (the options are the ones multiple choice already draws). Then write 3 per syllabus
 section for MAS-I and MAS-II with the question-writer skill, so every practice exam can draw one.
+✅ Built 2026-12-12:
+- `type: multiple-select`, its key the letters (`"A, C, E"`, stored as `ACE` by `selectionKey`
+  in `lib/parser.ts`); a part whose `### Answer` is letters alone (`B, D`) is one too. Marked all
+  or nothing (`keyedAnswerIsRight`), in a quiz, on a question's page and in the connector
+  (`check_answer` reads "A, C" or "AC"; the prompt says to select every option that applies).
+- The options are checkboxes (`AnswerOption`'s `multiple`, keys 1 to 5 tick and untick); after
+  Check, an option that should have been ticked is outlined green and labelled Missed.
+- A Practice Exam on any CAS exam may draw one (`lib/practiceExam.ts`). The Tutor skips them: its
+  practice card takes one letter (`lib/tutor/items.ts`).
+- `validate_content.py` fails a key naming fewer than 2 or more than 3 options, or a letter that
+  isn't an option, and a question with fewer than 4 options; the learner simulation and the
+  question-writer skill (its template and audit) know the type. The knowledge base is version 3.
+- 14 questions written, **2 per syllabus section** rather than 3 (`masi-an-173`–`178`,
+  `masii-an-026`–`033`), unverified, awaiting review. The third per section is left for the
+  next batch.
 
 **Phase 2: Fill in the Blank with several blanks.** The SOBE's definition allows "one or more
 blank sections" inside a statement. Today the vault can only write that as a stack of

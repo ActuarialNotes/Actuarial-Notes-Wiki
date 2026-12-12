@@ -1,6 +1,6 @@
 # Question formats
 
-The app understands three `type`s (`quiz/src/lib/parser.ts`); every format below
+The app understands four `type`s (`quiz/src/lib/parser.ts`); every format below
 is one of them. Pick the format that fits the **Bloom level** and the **fork** —
 not the other way round — and vary formats across a batch.
 
@@ -10,6 +10,7 @@ not the other way round — and vary formats across a batch.
 | [Numeric ranges (CAS style)](#numeric-ranges) | `multiple-choice` | Exact letter | Apply, Analyze |
 | [Multiple true-false (I/II/III)](#multiple-true-false-iiiiii) | `multiple-choice` | Exact letter | Understand, Analyze |
 | [True / false](#true--false) | `multiple-choice` | Exact letter | Remember, Understand (one-step misconceptions) |
+| [Multiple selection](#multiple-selection) | `multiple-select` | Every right letter and no other: all or nothing | Understand, Analyze, Evaluate |
 | [Matching](#matching) | `multi-part` | Each part's letter, partial credit per part | Remember → Analyze |
 | [Ordering](#ordering) | `free-entry` | Letters, case-insensitive | Understand, Analyze, Create |
 | [Short answer — numeric](#short-answer--numeric) | `free-entry` | Number after stripping `$ , €` and rounding to 4 dp | Apply |
@@ -126,6 +127,62 @@ True or false: for a Pareto severity with $\alpha = 2.5$, the variance is finite
 
 - A) True
 - B) False
+```
+
+## Multiple selection
+
+The CAS's **Multiple Selection** item (on its exams since the Fall 2023 sitting):
+five options, **two or three** of them right, and the stem says so ("Select
+every option that applies"). The app draws checkboxes and marks the question
+all or nothing, so a reader who ticks one right letter too few, or one wrong
+letter too many, scores nothing. The key is the letters, sorted or not, with or
+without commas (`"A, C, E"` is stored as `ACE`); `validate_content.py` fails a
+key naming fewer than two or more than three options, a letter that isn't an
+option, or fewer than four options.
+
+Use it for a fork that is a *set* of judgments: which conditions hold, which
+statements are true, which changes would move a figure. Every option is its own
+misconception check, so the explanation says of **each** letter whether it
+applies and why (`audit_questions.py` flags a letter the explanation never
+names). Don't write one where a single best answer would do, and don't key all
+five or one: the CAS's own items have two or three. Use a part of a
+`multi-part` question for a selection inside a longer problem: a part whose
+`### Answer` is two or three letters (`B, D`) is read the same way.
+
+```markdown
+---
+id: "masi-an-101"
+exam: "Exam MAS-I"
+topic: "Exponential Family"
+learning_objective: "Extended Linear Models"
+difficulty: easy
+type: multiple-select
+bloom: understand
+wiki_link:
+  - Concepts/Exponential+Family
+answer: "A, C, E"
+points: 1
+---
+
+A GLM's response distribution must belong to the exponential family. Which of the following distributions, each with its usual parameters unknown, are members of it?
+
+Select every option that applies.
+
+- A) Poisson
+- B) Uniform on $(0, \theta)$
+- C) Gamma
+- D) Student's $t$ with unknown degrees of freedom
+- E) Inverse Gaussian
+
+## Explanation
+
+A distribution is in the exponential family when its density can be written $f(y) = \exp\{[y\theta - b(\theta)]/\phi + c(y,\phi)\}$, with a support that does not depend on the parameters. The answer is **A, C and E**.
+
+- **A** applies: the Poisson has $\theta = \ln\lambda$ and $b(\theta) = e^\theta$.
+- **B** does not: the support $(0, \theta)$ moves with the parameter, so no such form exists.
+- **C** applies: the gamma is the GLM's usual severity distribution.
+- **D** does not: with the degrees of freedom unknown, the $t$ density cannot be put in that form.
+- **E** applies: the inverse Gaussian is the third standard continuous member, beside the normal and the gamma.
 ```
 
 ## Matching

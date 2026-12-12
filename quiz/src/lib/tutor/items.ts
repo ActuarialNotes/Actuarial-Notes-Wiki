@@ -200,6 +200,9 @@ function itemMinutes(points: number, exam: TutorExam): number {
 export function itemsForQuestion(question: Question, exam: TutorExam): TutorItem[] {
   const tagged = questionConcepts(question)
   if (tagged.length === 0) return []
+  // The Tutor's practice card takes one letter; a multiple selection
+  // (docs/question-formats.md §3.1) isn't served by it yet.
+  if (question.type === 'multiple-select') return []
   const base = {
     questionId: question.id,
     exam: question.exam,
@@ -231,7 +234,7 @@ export function itemsForQuestion(question: Question, exam: TutorExam): TutorItem
   // An unlettered question parses as one implicit part with an empty stem:
   // its prompt is the preamble, and it is served whole under the question's id.
   const whole = parts.length === 1 && parts[0].stem === ''
-  return parts.map(part => {
+  return parts.filter(part => part.type !== 'multiple-select').map(part => {
     const prompt = whole ? question.stem : part.stem
     return {
       ...base,

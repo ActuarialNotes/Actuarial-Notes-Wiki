@@ -279,16 +279,25 @@ function optionLines(options) {
   return options.map(o => `- ${o.key}) ${o.text}`)
 }
 
+// A multiple-selection question or part says so under its options, so an
+// assistant asks for every letter rather than one.
+const SELECT_ALL = '(Select every option that applies.)'
+// A stem that already says so ("Select every option that applies.") isn't told twice.
+const SAYS_SELECT_ALL = /\b(every|all) (options? )?that appl(y|ies)\b/i
+const selectAllNote = (stem) => (SAYS_SELECT_ALL.test(stem ?? '') ? [] : ['', SELECT_ALL])
+
 /** The question as a student sees it: no answer, no solution. */
 function questionPrompt(ix, q) {
   const lines = [questionHeading(ix, q), '', q.stem]
   if (q.options.length) lines.push('', ...optionLines(q.options))
+  if (q.type === 'multiple-select') lines.push(...selectAllNote(q.stem))
   for (const part of q.parts ?? []) {
     // A question with no lettered parts is parsed as one implicit part with no
     // stem of its own: its points are already in the heading.
     const implicit = q.parts.length === 1 && !part.stem
     if (!implicit) lines.push('', `**(${part.label})** ${part.points ? `[${part.points} point${part.points === 1 ? '' : 's'}] ` : ''}${part.stem}`.trim())
     if (part.options.length) lines.push('', ...optionLines(part.options))
+    if (part.type === 'multiple-select') lines.push(...selectAllNote(`${q.stem}\n${part.stem}`))
   }
   if (q.factCheck.status !== 'unverified' || q.factCheck.openFindings > 0) lines.push('', `Fact check: ${q.factCheck.label} — ${q.factCheck.detail}`)
   return lines.join('\n')
@@ -313,7 +322,12 @@ function solutionLines(q) {
 
 function answerText(answer, options) {
   const option = options?.find(o => o.key === answer)
-  return option ? `${option.key}) ${option.text}` : answer
+  if (option) return `${option.key}) ${option.text}`
+  // A multiple selection's key is several letters: each option on its own.
+  const many = /^[A-E]{2,}$/.test(String(answer ?? '')) && options?.length
+    ? [...answer].map(k => options.find(o => o.key === k)).filter(Boolean)
+    : []
+  return many.length === answer.length ? many.map(o => `${o.key}) ${o.text}`).join('; ') : answer
 }
 
 function questionFull(ix, q) {
@@ -360,6 +374,26 @@ export function optionLetter(raw, options) {
 export function markChoice(q, raw) {
   const letter = optionLetter(raw, q.options)
   return { letter, correct: letter !== null && letter === q.answer }
+}
+
+/**
+ * The options a student means for a multiple-selection question — "A, C and E",
+ * "ACE", "a c e" — as the key is stored (letters in order, each once), or null
+ * when no option letter can be read or one names no option. Mirrors
+ * `selectionKey` in src/lib/parser.ts.
+ */
+export function selectionLetters(raw, options) {
+  const s = String(raw ?? '').trim().toUpperCase()
+  const keys = new Set(options.map(o => o.key))
+  const tokens = /^[A-Z]+$/.test(s) ? [...s] : s.match(/\b[A-Z]\b/g) ?? []
+  if (tokens.length === 0 || tokens.some(k => !keys.has(k))) return null
+  return [...new Set(tokens)].sort().join('')
+}
+
+/** check_answer's marking of a multiple selection: all or nothing, as the CAS marks it. */
+export function markSelection(q, raw) {
+  const letters = selectionLetters(raw, q.options)
+  return { letters, correct: letters !== null && letters === q.answer }
 }
 
 function numeric(value) {
@@ -592,7 +626,7 @@ export const TOOLS = [
       type: 'object',
       properties: {
         question_id: { type: 'string', description: 'The question id, e.g. "p-004" or "cas5-2013f-q1".' },
-        answer: { type: 'string', description: "The student's answer: an option letter (\"C\"), a number, or their written response." },
+        answer: { type: 'string', description: "The student's answer: an option letter (\"C\"), every letter they select for a select-all question (\"A, C\"), a number, or their written response." },
         parts: {
           type: 'object',
           additionalProperties: { type: 'string' },
@@ -805,6 +839,9 @@ function markQuestion(ix, q, answer, parts) {
       if (response === undefined) continue
       if (!part.answer) {
         lines.push('', `${label}: written answer — grade it against the model answer and examiner's report below.`, `Student wrote: ${response}`)
+      } else if (part.type === 'multiple-select') {
+        const letters = selectionLetters(response, part.options)
+        lines.push('', `${label}: ${letters === null ? `couldn't read the option letters from "${response}"` : VERDICT[letters === part.answer ? 'correct' : 'incorrect']} — student chose ${letters ?? response}, key ${part.answer} (every right option and no other)`)
       } else if (part.type === 'multiple-choice') {
         const letter = optionLetter(response, part.options)
         lines.push('', `${label}: ${letter === null ? `couldn't read an option letter from "${response}"` : VERDICT[letter === part.answer ? 'correct' : 'incorrect']} — student said ${letter ?? response}, key ${answerText(part.answer, part.options)}`)
@@ -822,6 +859,15 @@ function markQuestion(ix, q, answer, parts) {
         }
       }
       lines.push('', `${VERDICT[correct ? 'correct' : 'incorrect']} — the student chose ${answerText(letter, q.options)}.`)
+    } else if (q.type === 'multiple-select') {
+      const { letters, correct } = markSelection(q, answer)
+      if (letters === null) {
+        return {
+          unreadable: true,
+          text: `Couldn't read the option letters from "${answer}". Ask the student which options (${q.options.map(o => o.key).join(', ')}) they select, then call check_answer again. The answer has not been revealed.`,
+        }
+      }
+      lines.push('', `${VERDICT[correct ? 'correct' : 'incorrect']} — the student selected ${answerText(letters, q.options)}. Marked all or nothing: every right option and no other.`)
     } else {
       lines.push('', `${VERDICT[markFreeEntry(answer, q.answer)]} — the student answered ${answer}.`)
     }

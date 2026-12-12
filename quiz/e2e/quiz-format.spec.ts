@@ -227,3 +227,38 @@ test.describe('a concept read in a quiz', () => {
     await expect(page.getByText('Describe the concept of materiality.')).toBeVisible()
   })
 })
+
+// A Multiple Selection item (docs/question-formats.md §3.1): the options are
+// checkboxes, a second tap unticks, and Check marks the set all or nothing.
+// masi-an-177's key is A, C and D; masi-an-175's is A, B and D.
+test.describe('multiple selection', () => {
+  test('ticks and unticks, and marks one letter short as wrong', async ({ page }) => {
+    await page.goto('/quiz?ids=masi-an-177,masi-an-175&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const options = page.getByRole('group', { name: 'Options: select all that apply' })
+    await expect(startQuiz.or(options).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    const a = options.getByRole('checkbox', { name: 'Option A' })
+    const b = options.getByRole('checkbox', { name: 'Option B' })
+    await a.click()
+    await b.click()
+    await expect(b).toHaveAttribute('aria-checked', 'true')
+    await b.click()
+    await expect(b).toHaveAttribute('aria-checked', 'false')
+    await options.getByRole('checkbox', { name: 'Option C' }).click()
+
+    // A and C, without D: no credit.
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Incorrect$/ })).toBeAttached()
+    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(2)
+    await expect(page.getByRole('img', { name: 'Correct answer', exact: true })).toHaveCount(1)
+
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    const next = page.getByRole('group', { name: 'Options: select all that apply' })
+    for (const key of ['D', 'A', 'B']) await next.getByRole('checkbox', { name: `Option ${key}` }).click()
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Correct$/ })).toBeAttached()
+    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(3)
+  })
+})

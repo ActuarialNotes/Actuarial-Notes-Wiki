@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 
 from .backends import OneShot, extract_json
 from .content_loader import scrub
-from .vault_parse import RawPart, RawQuestion, _first_line
+from .vault_parse import RawPart, RawQuestion, _first_line, is_selection, selection_key
 
 FEEDBACK_MODES = ("score", "solution")
 
@@ -75,6 +75,13 @@ class Feedback:
         if self.solution:
             out += ["", "Official solution:", self.solution]
         return "\n".join(out)
+
+
+def choice_matches(key: str, response) -> bool:
+    """One letter, or every right letter and no other (all or nothing)."""
+    if is_selection(key):
+        return selection_key(response) == selection_key(key)
+    return normalize_choice(response) == key.strip().upper()
 
 
 def normalize_choice(response) -> str:
@@ -135,7 +142,7 @@ class Grader:
 
     def solution_text(self, q: RawQuestion) -> str:
         out = []
-        if q.type == "multiple-choice":
+        if q.type in ("multiple-choice", "multiple-select"):
             out.append(f"Answer key: {q.answer}")
         if q.answer_text:
             out.append(f"Answer: {scrub(q.answer_text)}")
@@ -159,8 +166,8 @@ class Grader:
 
     def grade(self, source_id: str, qid: str, response) -> Feedback:
         q = self._questions[source_id]
-        if q.type == "multiple-choice":
-            ok = normalize_choice(response) == q.answer
+        if q.type in ("multiple-choice", "multiple-select"):
+            ok = choice_matches(q.answer, response)
             pts = q.points or 1.0
             parts = (PartResult("", pts, pts if ok else 0.0, "correct" if ok else "incorrect"),)
         elif q.parts:
@@ -187,7 +194,7 @@ class Grader:
             if not resp:
                 results[p.label] = PartResult(p.label, pts, 0.0, "incorrect", "no answer given")
             elif p.option_keys and p.answer:
-                ok = normalize_choice(resp) == p.answer.strip().upper()
+                ok = choice_matches(p.answer, resp)
                 results[p.label] = PartResult(p.label, pts, pts if ok else 0.0, "correct" if ok else "incorrect")
             elif p.answer and numeric_match(p.answer, resp):
                 results[p.label] = PartResult(p.label, pts, pts, "correct", "matches the answer key")

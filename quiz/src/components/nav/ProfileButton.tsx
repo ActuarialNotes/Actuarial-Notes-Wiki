@@ -119,9 +119,10 @@ export function ProfileButton({ className }: { className?: string }) {
         aria-expanded={open}
         aria-label={signedIn ? `${name}, account` : 'Account'}
         data-testid="profile-button"
-        className="relative block shrink-0 rounded-full outline-none transition-transform duration-150 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring"
+        // A 44px target around a 36px ring, so the ring sits inside the top row with room above and below it.
+        className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full outline-none transition-transform duration-150 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <ProfileRing size={44} />
+        <ProfileRing size={36} />
       </button>
       {open && place && (
         <OverlayPortal>

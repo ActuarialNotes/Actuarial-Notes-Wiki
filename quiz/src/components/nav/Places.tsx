@@ -8,19 +8,21 @@
 
 import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ChevronDown, Plus } from 'lucide-react'
+import { ChevronDown, ChevronLeft, Plus } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
 import { ProBadge, NAME_PILL } from '@/components/ProBadge'
 import { ProfileButton, ProfileRing, useProfileName } from '@/components/nav/ProfileButton'
 import { RailSearch, SearchButton } from '@/components/nav/HeaderSearch'
 import { useAuth } from '@/hooks/useAuth'
+import { backLabel, type Back } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { parseBanner, DESIGNATION_BANNERS } from '@/lib/banners'
 import { awardById } from '@/lib/awards'
 import { PLACES, isSessionRoute, learnTarget, showsPlaceBar, type PlaceId } from '@/lib/places'
+import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { placeShown } from '@/lib/searchContext'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { YOU_PATH } from '@/lib/you'
@@ -95,13 +97,43 @@ function Wordmark({ className }: { className?: string }) {
 }
 
 /**
+ * The way back, as the first thing in a top row. Every back arrow on a page
+ * with the app's top row stands here, never in a row of its own under it.
+ */
+export function HeaderBack({ back, label, restoreScroll = false, testId }: {
+  back: Back
+  /** The accessible name; `backLabel(back)` when left out. */
+  label?: string
+  /** Return to where the page was last left (an up-link, lib/routeScrollMemory.ts). */
+  restoreScroll?: boolean
+  testId?: string
+}) {
+  const name = label ?? backLabel(back)
+  return (
+    <Link
+      to={back.to}
+      state={restoreScroll ? RESTORE_SCROLL : undefined}
+      onClick={back.onLinkClick}
+      aria-label={name}
+      title={name}
+      data-testid={testId}
+      className={cn('-ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground', FOCUS)}
+    >
+      <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
+    </Link>
+  )
+}
+
+/**
  * The top row of a place on a phone: the exam showing at the left (the
  * switcher), the profile button at the right, and whatever the page adds
  * before it. With no exam to name, the app's name stands at the left.
  */
 export function PlaceTopRow({
-  examKey, label, visiting = null, testId, desk = false, profile = true, search = profile, className, children, lead,
+  examKey, label, visiting = null, testId, desk = false, profile = true, search = profile, className, children, lead, back,
 }: {
+  /** The way back (`HeaderBack`), before the exam. Drawn at every width. */
+  back?: ReactNode
   /** Stands in for the exam at the left: a page's own exam control (Learn's exam page). */
   lead?: ReactNode
   /** The exam the page shows (its exam_progress key), or null when it shows none. */
@@ -119,7 +151,8 @@ export function PlaceTopRow({
   children?: ReactNode
 }) {
   return (
-    <div className={cn('flex items-center gap-2', !desk && !children && 'lg:hidden', className)}>
+    <div className={cn('flex items-center gap-2', !desk && !children && !back && 'lg:hidden', className)}>
+      {back}
       {/* One element carries the name whatever stands in it. A page often
           learns what to show here a frame after it mounts, and a named element
           that is replaced while a move is drawing ends the move on the spot. */}
@@ -143,8 +176,10 @@ export function PlaceTopRow({
  * (`drawsOwnTopRow` in lib/places.ts): the exam in focus and the profile
  * button. The sign-in screens get the app's name alone.
  */
-export function PlaceHeader({ lead, search = true }: {
+export function PlaceHeader({ lead, back, search = true }: {
   lead?: ReactNode
+  /** The page's way back (`HeaderBack`), at the left of the row. */
+  back?: ReactNode
   /** The search in the header; off where the page's own field sits right under it (Learn). */
   search?: boolean
 } = {}) {
@@ -158,7 +193,9 @@ export function PlaceHeader({ lead, search = true }: {
       profile={!signingIn}
       search={search && !signingIn}
       lead={lead}
-      className="px-5 py-1.5"
+      back={back}
+      // pt-3: where Today and Practice draw theirs, inside a column with pt-3.
+      className="px-5 pb-1.5 pt-3"
     />
   )
 }

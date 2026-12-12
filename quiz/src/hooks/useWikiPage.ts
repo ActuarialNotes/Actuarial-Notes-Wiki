@@ -1,4 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react'
+import type { Back } from '@/hooks/useBack'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 
 // What a Study Guides page tells the layout around it (components/wiki/
@@ -18,6 +19,8 @@ export interface WikiPageContextValue {
   setPageIcon: (icon: ReactNode) => void
   setPageTitleBadge: (badge: ReactNode) => void
   setBackLink: (link: ReactNode) => void
+  /** The page's way back, drawn at the left of the phone's top row (`HeaderBack`). */
+  setHeaderBack: (back: Back | null) => void
   setIsInDevelopment: (v: boolean) => void
   setIsBeta: (v: boolean) => void
   /** A redesigned page (the exam page, a concept page) sits on the one ground. */

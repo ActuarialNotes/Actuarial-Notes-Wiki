@@ -4,6 +4,7 @@ import { remembersWikiPlace, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { WikiFloatingSearch } from '@/components/wiki/WikiFloatingSearch'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
+import type { Back } from '@/hooks/useBack'
 import { WikiPageContext } from '@/hooks/useWikiPage'
 import wikiBundle from 'virtual:wiki-content'
 import { installWikiBundle } from '@/lib/wikiBundle'
@@ -17,6 +18,7 @@ export function WikiLayout({ children }: { children: ReactNode }) {
   const [pageIcon, setPageIconState] = useState<ReactNode>(null)
   const [pageTitleBadge, setPageTitleBadgeState] = useState<ReactNode>(null)
   const [backLink, setBackLinkState] = useState<ReactNode>(null)
+  const [headerBack, setHeaderBackState] = useState<Back | null>(null)
   const [isInDevelopment, setIsInDevelopmentState] = useState(false)
   const [isBeta, setIsBetaState] = useState(false)
   const [ground, setGroundState] = useState(false)
@@ -30,6 +32,7 @@ export function WikiLayout({ children }: { children: ReactNode }) {
   const setPageIcon = useCallback((icon: ReactNode) => setPageIconState(icon), [])
   const setPageTitleBadge = useCallback((badge: ReactNode) => setPageTitleBadgeState(badge), [])
   const setBackLink = useCallback((link: ReactNode) => setBackLinkState(link), [])
+  const setHeaderBack = useCallback((back: Back | null) => setHeaderBackState(back), [])
   const setIsInDevelopment = useCallback((v: boolean) => setIsInDevelopmentState(v), [])
   const setIsBeta = useCallback((v: boolean) => setIsBetaState(v), [])
   const setGround = useCallback((v: boolean) => setGroundState(v), [])
@@ -61,6 +64,7 @@ export function WikiLayout({ children }: { children: ReactNode }) {
     setPageIconState(null)
     setPageTitleBadgeState(null)
     setBackLinkState(null)
+    setHeaderBackState(null)
     setIsInDevelopmentState(false)
     setIsBetaState(false)
     setGroundState(false)
@@ -74,7 +78,7 @@ export function WikiLayout({ children }: { children: ReactNode }) {
   }, [location.pathname, location.search, location.state, closeOnNavigation])
 
   return (
-    <WikiPageContext.Provider value={{ setPageRefs, setExamId, setPageTitle, setPageIcon, setPageTitleBadge, setBackLink, setIsInDevelopment, setIsBeta, setGround }}>
+    <WikiPageContext.Provider value={{ setPageRefs, setExamId, setPageTitle, setPageIcon, setPageTitleBadge, setBackLink, setHeaderBack, setIsInDevelopment, setIsBeta, setGround }}>
       <div className={`min-h-screen flex flex-col ${ground ? 'bg-ground' : ''}`}>
         <WikiFloatingSearch
           pageRefs={pageRefs}
@@ -82,6 +86,7 @@ export function WikiLayout({ children }: { children: ReactNode }) {
           pageIcon={pageIcon}
           pageTitleBadge={pageTitleBadge}
           backLink={backLink}
+          headerBack={headerBack}
           isInDevelopment={isInDevelopment}
           isBeta={isBeta}
         />

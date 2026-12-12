@@ -21,9 +21,11 @@ import { useActionBarHeight } from '@/hooks/useActionBarHeight'
 export default function WikiResource() {
   const { slug = '' } = useParams()
   const resourceName = fromSlug(slug)
-  const { setPageRefs, setExamId } = useWikiPage()
+  const { setPageRefs, setExamId, setHeaderBack } = useWikiPage()
   const navigate = useNavigate()
   const back = useBack({ to: RESOURCES_ROUTE, label: 'All resources' })
+  // On a phone it stands in the top row; on a wide screen, above the title.
+  useEffect(() => { setHeaderBack(back) }, [back, setHeaderBack])
   const [content, setContent] = useState<string | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   useWikiPageHead('resource', resourceName, status === 'error')
@@ -91,7 +93,7 @@ export default function WikiResource() {
           state={RESTORE_SCROLL}
           onClick={back.onLinkClick}
           aria-label={backLabel(back)}
-          className="inline-flex h-11 min-w-0 items-center gap-1 rounded-full pl-1 pr-2 text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex h-11 min-w-0 items-center gap-1 rounded-full pl-1 pr-2 text-base font-semibold max-lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ChevronLeft className="h-[22px] w-[22px] shrink-0" strokeWidth={2.5} aria-hidden="true" />
           <span className="truncate">{back.label}</span>

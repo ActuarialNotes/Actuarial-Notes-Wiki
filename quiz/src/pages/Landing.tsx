@@ -55,14 +55,12 @@ import { sessionQuizSteps, storeQuizSteps } from '@/lib/sessionSteps'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { AddExamPanel, examScopeFrom } from '@/components/switcher/ExamScope'
-import { SearchButton } from '@/components/nav/HeaderSearch'
 import { useBuilderPool } from '@/hooks/useBuilderPool'
 import { useTodaysPlanQuiz } from '@/hooks/useTodaysPlanQuiz'
 import { QuizGamesPanel } from '@/components/landing/QuizGamesPanel'
 import { GAMES_ENABLED } from '@/lib/featureFlags'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
-import { ProfileButton } from '@/components/nav/ProfileButton'
-import { PracticeHeader } from '@/components/practice/PracticeHeader'
+import { PracticeBack, PracticeHeader } from '@/components/practice/PracticeHeader'
 import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
 import { GROUND } from '@/components/ui/OutlineCard'
@@ -122,15 +120,6 @@ function RowBody({ title, detail, tag }: { title: string; detail?: string; tag?:
  * row, in the same order and spacing as every other page's top row, so the
  * search doesn't move between pages. A wide screen has both on the rail.
  */
-function HeaderEnd() {
-  return (
-    <span className="flex items-center gap-2 lg:hidden">
-      <SearchButton />
-      <ProfileButton />
-    </span>
-  )
-}
-
 export default function Landing() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -507,7 +496,7 @@ export default function Landing() {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-all-exams">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          <PracticeHeader title="All exams" className={TOP_ROW_EDGES}><HeaderEnd /></PracticeHeader>
+          <PracticeHeader title="All exams" />
           <div className="mt-6">
             <Suspense fallback={null}>
               <AllExamsList target="practice" />
@@ -530,14 +519,19 @@ export default function Landing() {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-empty">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          <PlaceTopRow
-            className={TOP_ROW_EDGES}
-            examKey={focusWithoutBank ? wikiExamIdToProgressKey(focusWithoutBank.examId) : null}
-            label={focusWithoutBank?.examLabel}
-            testId="practice-exam"
-            desk={!!focusWithoutBank}
+          <PracticeHeader
+            title="Quiz"
+            topRow={
+              <PlaceTopRow
+                back={<PracticeBack />}
+                className={TOP_ROW_EDGES}
+                examKey={focusWithoutBank ? wikiExamIdToProgressKey(focusWithoutBank.examId) : null}
+                label={focusWithoutBank?.examLabel}
+                testId="practice-exam"
+                desk={!!focusWithoutBank}
+              />
+            }
           />
-          <PracticeHeader title="Quiz" className="mt-5" />
           {focusWithoutBank ? (
             <div className="mt-6 flex flex-col items-start gap-4" data-testid="quiz-no-bank">
               <p className="text-[17px] leading-normal">{focusWithoutBank.examLabel} has no practice questions yet.</p>
@@ -573,7 +567,8 @@ export default function Landing() {
               with the bank's info; then the way back to Practice and the
               screen's name. The exam stays on a wide screen too: on a visit it
               isn't the exam the rail names. */}
-          <PlaceTopRow
+          <PracticeHeader title="Quiz" topRow={<PlaceTopRow
+            back={<PracticeBack />}
             examKey={currentExam?.progressKey ?? ''}
             label={examLabel}
             visiting={visitingPageId}
@@ -590,8 +585,7 @@ export default function Landing() {
                 questions={examBank}
               />
             )}
-          </PlaceTopRow>
-          <PracticeHeader title="Quiz" className="mt-5" />
+          </PlaceTopRow>} />
 
           {status !== 'ready' && (
             <Notice

@@ -135,6 +135,9 @@ function ResourceShelfRow({
 function ResourcesBack() {
   const back = useBack({ to: '/wiki', label: 'Study Guides' })
   const label = back.fromTrail ? backLabel(back) : 'Back to Study Guides'
+  // On a phone it stands in the top row; on a wide screen, beside the title.
+  const { setHeaderBack } = useWikiPage()
+  useEffect(() => { setHeaderBack(back) }, [back, setHeaderBack])
   return (
     <Link
       to={back.to}
@@ -142,7 +145,7 @@ function ResourcesBack() {
       aria-label={label}
       title={label}
       data-testid="resources-back"
-      className="-ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="-ml-3 flex max-lg:hidden h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
     </Link>

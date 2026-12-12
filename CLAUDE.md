@@ -1802,6 +1802,12 @@ Other important `lib/` modules:
   a checklist. The checker is a popup (`components/credits/CreditChecker.tsx`, `stores/creditChecker.ts`,
   mounted once by `CreditCheckerHost`) opened from the Credential Path page (`%%credit-checker%%`), a
   VEE's or ACIA requirement's page (*Ways to get credit*), Your credits in Settings and Add an exam.
+  **The checker is a route finder** (`lib/routeFinder.ts`): one question a screen (where the reader
+  starts, whose exams, which passed, the field, where, an accredited program only for Canada), then
+  the suggested route with a second option, or every pathway listed (`allPathways`); only Canada
+  brings in the CIA's pathways, and `savedRoute` is You's *Your route* row. Retired exams are
+  `data/retiredExams.ts`, the SOA's and CAS's transition tables transcribed with their sources
+  (`retiredCredits`: an id once, under the first row of the table that grants it).
   Pure and tested; `e2e/credits.spec.ts`.
 - `analyticsSummary.ts` — the Analytics figures' helpers (`dailyColumns`, `formatMarks`, accuracy
   by difficulty) that Today's Analytics overlay draws through `lib/todayAnalytics.ts`. Pure and tested.

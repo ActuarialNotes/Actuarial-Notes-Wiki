@@ -470,7 +470,15 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   heading; *By credit* on the route says, when tapped, which rule gave it. A credit is saved as
   `completed` in `exam_progress` and recorded, with its rule and the checker's answers, in
   `user_metadata.exam_credits` (`lib/examCreditClaims.ts`, `hooks/useExamCredits.ts`), so no
-  migration. Still open: cross-body exam credit and transition rules.
+  migration. **Reworked as a route finder (2026-12-12)**, after the maintainer's review: the
+  checker walks the reader one question at a time (where they start; whose exams, both if they
+  hold some of each; which they passed, **retired exams** included; the field they want to work
+  in; where; an accredited program only for Canada) and suggests the shortest route for their
+  field, with a second option when another fits, or lists **every pathway** without answering
+  (`lib/routeFinder.ts`). Only Canada brings in the CIA's pathways. The retired exams are the
+  SOA's and the CAS's transition tables, transcribed with their sources (`data/retiredExams.ts`:
+  MLC, C, MFE, STAM, LTAM, IFM, the old FSA exams, Exam S, Exam 4 and the rest); one saves as a
+  credit under its row's rule. You has a *Your route* row. Still open: cross-body exam credit.
 
 - **L35: quiz history (asked for and built 2026-12-09, Pro).** Every quiz the reader finishes, in a
   table on a wide screen and by day on a phone: kind (Today's session, Quiz, Practice Exam), exam,

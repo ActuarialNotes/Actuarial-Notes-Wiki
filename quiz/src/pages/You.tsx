@@ -7,7 +7,7 @@
 // screen works without an account; what an account holds (a name, the Pro
 // tag, gems, the league) is replaced by Sign in.
 
-import { useState } from 'react'
+import { useContext, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, Flame, Gem, Pencil } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
@@ -22,6 +22,10 @@ import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { useExamCredits } from '@/hooks/useExamCredits'
+import { ExamProgressContext } from '@/contexts/examProgress'
+import { useCreditChecker } from '@/stores/creditChecker'
+import { savedRoute, stepsLeft } from '@/lib/routeFinder'
 import { usePageLabel } from '@/hooks/useBack'
 import { LEAGUES_ENABLED, LEAGUES_OPEN, STICKERS_ENABLED, STREAK_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
 import { serializeAvatar } from '@/lib/avatar'
@@ -51,6 +55,14 @@ export default function You() {
   const league = useLeague(user && LEAGUES_ENABLED && LEAGUES_OPEN ? exam.activeKey : null)
   const showCommunity = useCommunityAccess()
   const stickers = useStickers()
+  // Your route to a credential: the checker's first suggestion for the saved answers.
+  const credits = useExamCredits()
+  const progressCtx = useContext(ExamProgressContext)
+  const showChecker = useCreditChecker(s => s.show)
+  const route = useMemo(
+    () => savedRoute(credits.record, progressCtx?.progress ?? {}),
+    [credits.record, progressCtx],
+  )
   const { updateProfile } = useSettings()
 
   const [sheet, setSheet] = useState<'goal' | 'help' | 'character' | 'name' | null>(null)
@@ -199,6 +211,13 @@ export default function You() {
             render={({ to, onOpen, tag }) => (
               <Row label="Quiz history" tag={tag} to={to} onClick={onOpen} testId="you-quiz-history" />
             )}
+          />
+          {/* Your route to a credential (the credit checker, docs: roadmap L36). */}
+          <Row
+            label="Your route"
+            value={route ? `${route.designation} · ${stepsLeft(route.left)}` : 'Find yours'}
+            onClick={showChecker}
+            testId="you-route"
           />
           <Row label="Settings" to={SETTINGS_PATH} testId="you-settings" />
           <Row label="Store" to="/store" testId="you-store" />

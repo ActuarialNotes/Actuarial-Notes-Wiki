@@ -1,38 +1,43 @@
 import { expect, test } from './test'
 
-// Exam credits (roadmap L36): the credit checker, opened from the Credential
-// Path page, a VEE's page, Settings and Add an exam; the ways to get credit at
+// Exam credits (roadmap L36): the route finder, opened from the Credential
+// Path page, a VEE's page, Settings, You and Add an exam; the ways to get credit at
 // the foot of a VEE's page; Your credits in Settings; By credit on the route.
 // Signed out, so the record and the exams are the browser's.
 
 test.describe('Exam credits', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  test('an ACAS sees Pathway 2 pinned, saves once and finds the credit everywhere', async ({ page }) => {
+  test('an ACAS in Canada is shown Pathway 2, saves once and finds the credit everywhere', async ({ page }) => {
     await page.goto('/wiki/concept/Credential+Path')
     await page.getByTestId('open-credit-checker').click({ timeout: 30_000 })
     const checker = page.getByRole('dialog')
-    const summary = checker.getByTestId('credit-summary')
-    await expect(summary).toHaveText('Answer below to see your CIA pathway')
-
+    await checker.getByTestId('start-designation').click()
     await checker.getByRole('button', { name: 'ACAS', exact: true }).click()
-    await expect(summary).toHaveText('Pathway 2: 2 steps left to the ACIA')
-    // With a designation, the candidate's questions aren't asked.
-    await expect(checker.getByText('Whose exams are you taking?')).toHaveCount(0)
-    const card = checker.getByTestId('pathway-match').first()
-    await expect(card).toContainText('Skips ACIA Module 1 and ACIA Capstone Exam')
+    await checker.getByTestId('finder-next').click()
+    await checker.getByTestId('region-canada').click()
+    await checker.getByTestId('finder-next').click()
+    await expect(checker.getByTestId('route-best-title')).toHaveText('ACIA by CIA Pathway 2')
+    await expect(checker.getByTestId('route-best-left')).toHaveText('2 steps left')
+    // The next designation of the reader's own society is the second option.
+    await expect(checker.getByTestId('route-second-title')).toHaveText('FCAS')
 
     await checker.getByTestId('save-credits').click()
     await expect(page.getByRole('dialog')).toHaveCount(0)
 
-    // Settings lists the credit the pathway gave, and opens the checker again.
+    // Settings lists the credit the pathway gave, and opens the checker on the route.
     await page.goto('/settings')
     await page.getByTestId('settings-credits').click({ timeout: 30_000 })
     const list = page.getByTestId('credits-list')
     await expect(list).toContainText('CIA Pathway 2')
     await expect(list.getByRole('button', { name: 'Remove' })).toHaveCount(2)
     await page.getByTestId('add-credit').click()
-    await expect(page.getByTestId('credit-summary')).toHaveText('Pathway 2: 2 steps left to the ACIA')
+    await expect(page.getByTestId('route-best-title')).toHaveText('ACIA by CIA Pathway 2')
+
+    // You shows the route, and opens the checker on it.
+    await page.goto('/you')
+    const row = page.getByTestId('you-route')
+    await expect(row).toContainText('ACIA · 2 steps left', { timeout: 30_000 })
 
     // The ACIA's route marks the credited module, and says by what.
     await page.goto('/wiki/concept/Associate+of+the+Canadian+Institute+of+Actuaries+(ACIA)')
@@ -41,26 +46,59 @@ test.describe('Exam credits', () => {
     await expect(page.getByTestId('by-credit-rule').first()).toContainText('CIA Pathway 2')
   })
 
-  test('a CAS candidate answers the questions that matter to them', async ({ page }) => {
+  test('a reader with exams from both societies, retired ones too, is walked to a route', async ({ page }) => {
     await page.goto('/wiki/concept/Credential+Path')
     await page.getByTestId('open-credit-checker').click({ timeout: 30_000 })
     const checker = page.getByRole('dialog')
-    await checker.getByRole('button', { name: 'The CAS\'s' }).click()
-    // Only what the CIA lists for CAS candidates.
+    await checker.getByTestId('start-passed').click()
+    await checker.getByTestId('society-SOA').click()
+    await checker.getByTestId('society-CAS').click()
+    await checker.getByTestId('finder-next').click()
+    // Both societies' exams are offered.
     await expect(checker.getByTestId('held-MAS-I')).toBeVisible()
-    await expect(checker.getByTestId('held-FAM')).toHaveCount(0)
-    await expect(checker.getByTestId('no-pathway')).toBeVisible()
-    // VEE Mathematical Statistics isn't one the CAS asks for.
-    await expect(checker.getByTestId('vee-VEE-MS')).toHaveCount(0)
+    await expect(checker.getByTestId('held-FAM')).toBeVisible()
+    await checker.getByTestId('held-P').click()
+    await checker.getByTestId('held-FM').click()
+
+    // A retired exam says what it counts for today.
+    await checker.getByTestId('open-retired').click()
+    await checker.getByTestId('retired-cas-exam-s').click()
+    await expect(checker.getByTestId('retired-cas-exam-s')).toContainText('MAS-I')
+    await checker.getByTestId('finder-next').click()
+    await expect(checker.getByTestId('open-retired')).toContainText('Exam S')
+
+    await checker.getByTestId('finder-next').click()
+    await checker.getByTestId('field-pc').click()
+    await checker.getByTestId('finder-next').click()
+    // Outside Canada no CIA pathway is suggested, and the accredited question isn't asked.
+    await checker.getByTestId('region-us').click()
+    await checker.getByTestId('finder-next').click()
+    await expect(checker.getByTestId('route-best-title')).toHaveText('ACAS')
+    await expect(checker.getByTestId('route-second-title')).toHaveText('ASA')
+    await expect(checker.getByText(/CIA Pathway/)).toHaveCount(0)
     await checker.getByTestId('vee-VEE-ECON').getByRole('button').click()
     await expect(checker.getByTestId('credit-route').first()).toBeVisible()
 
-    // A student of an accredited program is on Pathway 1, and ticks courses.
+    // Back to Where, Canada: a student of an accredited program is on Pathway 1, and ticks courses.
+    await checker.getByTestId('finder-back').click()
+    await checker.getByTestId('region-canada').click()
+    await checker.getByTestId('finder-next').click()
     await checker.getByRole('button', { name: 'Yes', exact: true }).click()
     await checker.getByTestId('university-list').getByRole('button', { name: 'University of Toronto' }).click()
     await checker.getByTestId('course-checklist').getByRole('checkbox').first().click()
+    await checker.getByTestId('finder-next').click()
+    await expect(checker.getByTestId('route-best-title')).toHaveText('ACIA by CIA Pathway 1')
+    // The route's degree step counts the courses ticked.
     await expect(checker.getByTestId('course-tally')).toContainText(/^1 of \d+ mandatory courses ticked$/)
-    await expect(checker.getByTestId('credit-summary')).toHaveText(/^Pathway 1: \d+ steps left to the ACIA$/)
+  })
+
+  test('every pathway can be browsed without answering', async ({ page }) => {
+    await page.goto('/wiki/concept/Credential+Path')
+    await page.getByTestId('open-credit-checker').click({ timeout: 30_000 })
+    const checker = page.getByRole('dialog')
+    await checker.getByTestId('browse-pathways').click()
+    await checker.getByRole('button', { name: 'CIA', exact: true }).click()
+    await expect(checker.getByTestId('pathway-listing').first()).toBeVisible()
   })
 
   test('a VEE’s page lists the ways to get its credit and opens the checker', async ({ page }) => {
@@ -72,13 +110,13 @@ test.describe('Exam credits', () => {
     await route.getByRole('button').click()
     await expect(route).toContainText('VEE Directory')
     await ways.getByTestId('check-what-you-hold').click()
-    await expect(page.getByTestId('credit-summary')).toBeVisible()
+    await expect(page.getByTestId('finder-start')).toBeVisible()
   })
 
   test('Add an exam asks about credit', async ({ page }) => {
     await page.goto('/dashboard')
     await page.getByRole('button', { name: 'Add an exam' }).first().click({ timeout: 30_000 })
     await page.getByTestId('add-exam-credit').click()
-    await expect(page.getByTestId('credit-summary')).toBeVisible()
+    await expect(page.getByTestId('finder-start')).toBeVisible()
   })
 })

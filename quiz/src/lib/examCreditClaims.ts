@@ -11,6 +11,7 @@
 
 import { TRACKS } from '../data/tracks'
 import { PATHWAY_RULES, VEE_ROUTES, type Designation } from '../data/examCredits'
+import { RETIRED_COMBOS, RETIRED_EXAMS, RETIRED_RULE_IDS } from '../data/retiredExams'
 
 /** One requirement held by credit. */
 export interface CreditClaim {
@@ -22,9 +23,29 @@ export interface CreditClaim {
   at: string
 }
 
+export type Society = 'SOA' | 'CAS'
+/** Where the route finder started: from nothing, from exams passed, or from a designation held. */
+export type StartMode = 'new' | 'passed' | 'designation'
+/** The field the reader wants to work in (`FIELDS` in `lib/routeFinder.ts`). */
+export type FieldId = 'pc' | 'life' | 'health' | 'retirement' | 'investment' | 'unsure'
+/** Where the reader wants to work. Only Canada brings in the CIA's pathways. */
+export type Region = 'us' | 'canada' | 'elsewhere' | 'unsure'
+
+export const START_MODES: readonly StartMode[] = ['new', 'passed', 'designation']
+export const FIELD_IDS: readonly FieldId[] = ['pc', 'life', 'health', 'retirement', 'investment', 'unsure']
+export const REGION_IDS: readonly Region[] = ['us', 'canada', 'elsewhere', 'unsure']
+
 /** The checker's answers, kept so it opens where the reader left it. */
 export interface CreditAnswers {
-  /** Without a designation: whose exams the reader is taking. */
+  /** The route finder's first answer. Null until it has been saved once. */
+  start: StartMode | null
+  /** Whose exams the reader has taken: one society, or both. */
+  societies: Society[]
+  field: FieldId | null
+  region: Region | null
+  /** Retired exams the reader passed (`data/retiredExams.ts`). */
+  retired: string[]
+  /** Whose exams the reader is taking, when it is one society. Kept for records saved before `societies`. */
   candidateOf: 'SOA' | 'CAS' | null
   /** Studies at, or graduated from, a CIA-accredited program. Null until asked. */
   accredited: boolean | null
@@ -40,7 +61,8 @@ export interface CreditRecord extends CreditAnswers {
 }
 
 export const EMPTY_RECORD: CreditRecord = {
-  credits: [], designations: [], candidateOf: null, accredited: null, university: null, courses: [],
+  credits: [], designations: [], start: null, societies: [], field: null, region: null, retired: [],
+  candidateOf: null, accredited: null, university: null, courses: [],
 }
 
 /** The designations the checker offers, in the order it lists them. */
@@ -49,7 +71,8 @@ export const DESIGNATIONS: readonly Designation[] = [
 ]
 
 const TRACK_IDS: ReadonlySet<string> = new Set(TRACKS.flatMap(t => t.sections.flatMap(s => s.items.map(i => i.id))))
-const RULE_IDS: ReadonlySet<string> = new Set(['own', ...VEE_ROUTES.map(r => r.id), ...PATHWAY_RULES.map(r => r.id)])
+const RULE_IDS: ReadonlySet<string> = new Set(['own', ...VEE_ROUTES.map(r => r.id), ...PATHWAY_RULES.map(r => r.id), ...RETIRED_RULE_IDS])
+const RETIRED_IDS: ReadonlySet<string> = new Set(RETIRED_EXAMS.map(r => r.id))
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 
 /** A record read from storage or the account, field by field; anything unknown is dropped. */
@@ -78,7 +101,16 @@ export function parseCreditRecord(raw: unknown): CreditRecord {
   const courses = Array.isArray(value.courses)
     ? [...new Set(value.courses.filter((c): c is string => typeof c === 'string' && c.length <= 200))]
     : []
-  return { credits, designations, candidateOf, accredited, university, courses }
+  const start = START_MODES.find(m => m === value.start) ?? null
+  const fromList = (Array.isArray(value.societies) ? value.societies : []) as unknown[]
+  // A record saved before `societies` named one society as `candidateOf`.
+  const societies = (['SOA', 'CAS'] as const).filter(b => fromList.includes(b) || (fromList.length === 0 && candidateOf === b))
+  const field = FIELD_IDS.find(f => f === value.field) ?? null
+  const region = REGION_IDS.find(r => r === value.region) ?? null
+  const retired = Array.isArray(value.retired)
+    ? [...new Set(value.retired.filter((r): r is string => typeof r === 'string' && RETIRED_IDS.has(r)))]
+    : []
+  return { credits, designations, start, societies, field, region, retired, candidateOf, accredited, university, courses }
 }
 
 export function isEmptyRecord(record: CreditRecord): boolean {
@@ -113,9 +145,14 @@ export function withDesignation(record: CreditRecord, designation: Designation, 
 export function mergeCreditRecords(account: CreditRecord, local: CreditRecord): CreditRecord {
   const ids = new Set(account.credits.map(c => c.id))
   // The answers are the account's where it has given them.
-  const answers = account.accredited !== null || account.candidateOf !== null || account.university !== null
+  const answers = account.start !== null || account.accredited !== null || account.candidateOf !== null || account.university !== null
     ? account : local
   return {
+    start: answers.start,
+    societies: answers.societies,
+    field: answers.field,
+    region: answers.region,
+    retired: answers.retired,
     candidateOf: answers.candidateOf,
     accredited: answers.accredited,
     university: answers.university,
@@ -144,6 +181,10 @@ export function ruleLabel(rule: string): string {
   }
   const pathway = PATHWAY_RULES.find(r => r.id === rule)
   if (pathway) return `CIA Pathway ${pathway.pathway}`
+  const retired = RETIRED_EXAMS.find(r => r.id === rule)
+  if (retired) return `Transition from ${retired.code} (${retired.body})`
+  const combo = RETIRED_COMBOS.find(c => c.id === rule)
+  if (combo) return combo.id === 'soa-fam-halves' ? 'Transition from FAM-L and FAM-S (SOA)' : 'Transition from GIINT and GIFREU (SOA)'
   return 'Credit'
 }
 

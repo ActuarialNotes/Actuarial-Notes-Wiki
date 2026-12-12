@@ -9,8 +9,8 @@ export default function CreditCheckerRow() {
   return (
     <ListPanel className="not-prose my-6">
       <ListRow
-        title="What your credit counts for"
-        subtitle="A few questions, then your CIA pathway"
+        title="Find your route to a credential"
+        subtitle="A few questions, retired exams counted"
         onClick={show}
         data-testid="open-credit-checker"
       />

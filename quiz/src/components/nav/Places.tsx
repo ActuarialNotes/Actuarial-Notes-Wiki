@@ -158,7 +158,7 @@ export function PlaceHeader({ lead, search = true }: {
       profile={!signingIn}
       search={search && !signingIn}
       lead={lead}
-      className="px-5 pt-3"
+      className="px-5 py-1.5"
     />
   )
 }

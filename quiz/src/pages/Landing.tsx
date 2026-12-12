@@ -530,15 +530,14 @@ export default function Landing() {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-empty">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          <PracticeHeader title="Quiz" className={TOP_ROW_EDGES}><HeaderEnd /></PracticeHeader>
           <PlaceTopRow
-            profile={false}
-            className="mt-3"
+            className={TOP_ROW_EDGES}
             examKey={focusWithoutBank ? wikiExamIdToProgressKey(focusWithoutBank.examId) : null}
             label={focusWithoutBank?.examLabel}
             testId="practice-exam"
             desk={!!focusWithoutBank}
           />
+          <PracticeHeader title="Quiz" className="mt-5" />
           {focusWithoutBank ? (
             <div className="mt-6 flex flex-col items-start gap-4" data-testid="quiz-no-bank">
               <p className="text-[17px] leading-normal">{focusWithoutBank.examLabel} has no practice questions yet.</p>
@@ -570,10 +569,18 @@ export default function Landing() {
     <>
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          {/* The way back to Practice and the bank's info, then the exam
-              showing. The exam stays on a wide screen too: on a visit it isn't
-              the exam the rail names. */}
-          <PracticeHeader title="Quiz" className={TOP_ROW_EDGES}>
+          {/* The exam showing, where it stands on Practice's home and Today,
+              with the bank's info; then the way back to Practice and the
+              screen's name. The exam stays on a wide screen too: on a visit it
+              isn't the exam the rail names. */}
+          <PlaceTopRow
+            examKey={currentExam?.progressKey ?? ''}
+            label={examLabel}
+            visiting={visitingPageId}
+            testId="practice-exam"
+            className={TOP_ROW_EDGES}
+            desk
+          >
             {currentExam && (
               <QuizExamInfoButton
                 exam={currentExam.value}
@@ -583,17 +590,8 @@ export default function Landing() {
                 questions={examBank}
               />
             )}
-            <HeaderEnd />
-          </PracticeHeader>
-          <PlaceTopRow
-            examKey={currentExam?.progressKey ?? ''}
-            label={examLabel}
-            visiting={visitingPageId}
-            testId="practice-exam"
-            profile={false}
-            className="mt-3"
-            desk
-          />
+          </PlaceTopRow>
+          <PracticeHeader title="Quiz" className="mt-5" />
 
           {status !== 'ready' && (
             <Notice

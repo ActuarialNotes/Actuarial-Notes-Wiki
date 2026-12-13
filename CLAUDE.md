@@ -529,7 +529,8 @@ before touching that area**:
   into: **Projects** (the exam in focus's briefs and the attempt in progress; for an exam with no
   project yet, a card marked *Coming soon* whose popup previews the projects being built, with
   Upgrade to Pro — `components/practice/ProjectPreview.tsx`, `lib/projectPreview.ts`, roadmap
-  X13; Projects moved to Practice with X12 and back the same day), **Tools** (how many the exam in focus covers, or the
+  X13; its four steps are a demo case played a step at a time, each step a button —
+  `ProjectDemo.tsx`, `lib/projectDemo.ts`; Projects moved to Practice with X12 and back the same day), **Tools** (how many the exam in focus covers, or the
   whole catalogue's count when it covers none, and the reader's recent tools as pills with the
   level square of each tool's concept) and **Workflows** (how many are saved and the latest;
   only for accounts that can use Workflows). What each card says is `lib/apply.ts`; a card never

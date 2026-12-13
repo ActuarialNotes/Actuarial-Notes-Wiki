@@ -3,7 +3,8 @@
 // menu and from a row on You. Every sentence is a claim about the app or the
 // vault, checked against the code and the docs it names (the levels against
 // lib/mastery.ts, Fact Check against docs/verification.md, the question bank
-// against docs/pdf-question-pipeline.md). No list of exams or counts is typed
+// against docs/pdf-question-pipeline.md, the fact-check agent against
+// docs/validation-agent.md). No list of exams or counts is typed
 // here: they go stale (docs/writing-style.md, rule 2).
 
 import type { ReactElement, ReactNode } from 'react'
@@ -40,8 +41,8 @@ function What() {
         worked solutions.
       </P>
       <P>
-        It is written for candidates working through the exams, and for actuaries who want a
-        sourced reference to material they last studied years ago.
+        It is written for candidates studying for exams, and for actuaries who want a sourced
+        reference for actuarial concepts.
       </P>
     </>
   )
@@ -50,7 +51,6 @@ function What() {
 function HowItWorks() {
   return (
     <>
-      <P>The app has four places, in the order you study:</P>
       <dl className="flex flex-col gap-3">
         {PLACES.map(p => (
           <div key={p.name}>
@@ -87,7 +87,7 @@ function HowItsMade() {
     <>
       <P>
         Actuarial Notes is built by one developer. AI is used to write code, organise the notes
-        and review pages, and no page is published 100% AI-written without a person reviewing it.
+        and review pages.
       </P>
       <P>
         The notes are markdown files in a{' '}
@@ -108,12 +108,13 @@ function HowItsChecked() {
   return (
     <>
       <P>
-        Every page and question has a Fact Check. It reads Fact checked only once the content has
-        been checked against a source you can look up: the official exam material first, then the
-        syllabus reading. An AI’s reasoning can find a mistake, but it can’t mark a page checked.
+        Every page and question has a Fact Check. A page or question is labelled “Fact checked”
+        only once the content has been checked against a source you can look up: the official exam
+        material first, then the syllabus reading.
       </P>
       <P>
-        A check covers the page as it was. Any edit sends it back to be checked again. A question
+        A check covers the page as it was. Any edit marks it “Re-check needed” until it is checked
+        again. A question
         with a serious open issue is kept out of quizzes until the issue is fixed.
       </P>
       <P>
@@ -128,11 +129,51 @@ function HowItsChecked() {
   )
 }
 
+function FactCheckAgent() {
+  return (
+    <>
+      <P>
+        Fact checks are run by an AI agent. It is started by hand, on one batch of pages at a time,
+        and never runs on a schedule.
+      </P>
+      <P>
+        It starts with what is known to be wrong, then pages edited since they were checked, then
+        pages never checked, then checks more than six months old. Within each group, the pages
+        that cover more of the syllabus go first.
+      </P>
+      <P>
+        For each page it reads the page, its whole fact-check record and any notes people have left
+        on it. A person’s note outranks the agent’s own reading. It also reads the other questions
+        converted from the same PDF, since a mistake made in one conversion is often repeated across
+        it. Then it goes to the source: the official exam material, then the syllabus reading.
+      </P>
+      <P>
+        For a question with a numerical answer, it works the answer out from scratch before it looks
+        at the official solution, then compares the two. Agreeing with the page proves nothing on its
+        own: the agent could have made the same mistake.
+      </P>
+      <P>
+        It may make a page say what its source says: correct a number that differs from the official
+        PDF, a broken link, a formula that doesn’t display, a typo. It doesn’t decide what is true.
+        Where sources disagree, or the right answer is in doubt, it records an issue and leaves the
+        page as it is.
+      </P>
+      <P>
+        Everything it finds is added to the page’s record, which is only ever added to. The script
+        that writes the record won’t mark a page Fact checked without a cited source, or while a
+        serious issue is open. Each run’s changes go in as a pull request on GitHub, never straight
+        into the app, and the record is checked again there before they are merged.
+      </P>
+    </>
+  )
+}
+
 const BODIES: Record<AboutSectionId, () => ReactElement> = {
   'what': What,
   'how-it-works': HowItWorks,
   'how-its-made': HowItsMade,
   'how-its-checked': HowItsChecked,
+  'fact-check-agent': FactCheckAgent,
 }
 
 function AboutIndex() {
@@ -145,10 +186,6 @@ function AboutIndex() {
             <Row key={s.id} label={s.title} to={aboutPath(s.id)} testId={`about-${s.id}`} />
           ))}
         </nav>
-        <P>
-          This is study material, not professional actuarial advice. The official syllabus and its
-          readings have the final say.
-        </P>
       </div>
     </YouScreen>
   )

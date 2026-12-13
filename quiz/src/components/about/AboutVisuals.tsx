@@ -110,12 +110,12 @@ function HowItWorksVisual() {
   )
 }
 
-/** Three lines of work: the notes into the app, a PDF into questions, a draft into a published page. */
+/** Three lines of work: the notes into the app, a PDF into questions, code into the app. */
 function HowItsMadeVisual() {
   const rows: [string, string, string][] = [
     ['Markdown notes', 'GitHub', 'The app'],
     ['SOA, CAS PDFs', 'Script', 'Questions'],
-    ['Draft with AI', 'A person reviews', 'Published'],
+    ['Code with AI', 'Tests', 'Deployed'],
   ]
   return (
     <Figure viewBox="0 0 350 196">
@@ -123,7 +123,7 @@ function HowItsMadeVisual() {
         <g key={r}>
           {row.map((label, c) => (
             <g key={label}>
-              <Box x={c * 120} y={4 + r * 68} w={110} h={40} label={label} solid={r === 2 && c === 1} />
+              <Box x={c * 120} y={4 + r * 68} w={110} h={40} label={label} />
               {c < 2 && <Arrow d={`M${c * 120 + 111} ${24 + r * 68}h8`} />}
             </g>
           ))}
@@ -133,7 +133,7 @@ function HowItsMadeVisual() {
   )
 }
 
-/** A page checked against its source is fact checked; an edit sends it back to be checked again. */
+/** A page checked against its source is fact checked; an edit marks it for a re-check. */
 function HowItsCheckedVisual() {
   return (
     <Figure viewBox="0 0 350 236">
@@ -147,11 +147,32 @@ function HowItsCheckedVisual() {
         <path d="M30 164l3 3 5-6" strokeWidth={2} />
         <text x={96} y={164} {...LABEL} stroke="none" className="fill-ground">Fact checked</text>
       </g>
-      <Box x={190} y={146} w={150} h={36} label="Not fact checked" dashed />
+      <Box x={190} y={146} w={150} h={36} label="Re-check needed" dashed />
       <Arrow d="M110 144Q175 112 240 144" />
       <text x={175} y={118} {...SMALL} stroke="none">Any edit</text>
       <Arrow d="M240 184Q175 216 110 184" />
       <text x={175} y={222} {...SMALL} stroke="none">Checked again</text>
+    </Figure>
+  )
+}
+
+/** One run of the fact-check agent, top to bottom, with the two checks beside it. */
+function FactCheckAgentVisual() {
+  const steps = ['Pick the batch', 'Read the page and record', 'Check against the source', 'Fix, or record an issue', 'Pull request']
+  return (
+    <Figure viewBox="0 0 350 300">
+      {steps.map((label, i) => (
+        <g key={label}>
+          <circle cx={18} cy={22 + i * 62} r={14} fill={i === 4 ? INK : 'none'} />
+          <text x={18} y={22 + i * 62} {...LABEL} stroke="none" className={i === 4 ? 'fill-ground' : undefined}>{i + 1}</text>
+          <Box x={42} y={4 + i * 62} w={186} h={36} label={label} solid={i === 4} />
+          {i < 4 && <Arrow d={`M135 ${40 + i * 62}V${64 + i * 62}`} />}
+        </g>
+      ))}
+      <path d="M228 146H250" strokeDasharray="3 3" />
+      <Box x={250} y={132} w={96} h={28} label="Solve it first" dashed />
+      <path d="M228 270H250" strokeDasharray="3 3" />
+      <Box x={250} y={256} w={96} h={28} label="Checked again" dashed />
     </Figure>
   )
 }
@@ -161,6 +182,7 @@ const VISUALS: Record<AboutSectionId, () => ReactElement> = {
   'how-it-works': HowItWorksVisual,
   'how-its-made': HowItsMadeVisual,
   'how-its-checked': HowItsCheckedVisual,
+  'fact-check-agent': FactCheckAgentVisual,
 }
 
 export function AboutVisual({ id }: { id: AboutSectionId }) {

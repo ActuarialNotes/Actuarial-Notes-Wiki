@@ -17,7 +17,8 @@ describe('about', () => {
 
   it('walks the pages in order and stops at the last', () => {
     expect(nextAboutSection('what')?.id).toBe('how-it-works')
-    expect(nextAboutSection('how-its-checked')).toBeNull()
+    expect(nextAboutSection('how-its-checked')?.id).toBe('fact-check-agent')
+    expect(nextAboutSection('fact-check-agent')).toBeNull()
   })
 
   it('treats every page as one of You’s screens, a sheet over the index', () => {

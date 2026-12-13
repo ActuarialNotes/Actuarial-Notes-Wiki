@@ -1,13 +1,13 @@
 /**
- * About (`/you/about`): what Actuarial Notes is, how it works, how it is made
- * and how it is checked, each a page of its own under the index. The pages'
+ * About (`/you/about`): what Actuarial Notes is, how it works, how it is made,
+ * how it is checked and how the fact-check agent works, each a page of its own under the index. The pages'
  * words are `pages/About.tsx`; their pictures `components/about/AboutVisuals.tsx`.
  * Pure and tested.
  */
 
 import { ABOUT_PATH } from './you'
 
-export type AboutSectionId = 'what' | 'how-it-works' | 'how-its-made' | 'how-its-checked'
+export type AboutSectionId = 'what' | 'how-it-works' | 'how-its-made' | 'how-its-checked' | 'fact-check-agent'
 
 export interface AboutSection {
   id: AboutSectionId
@@ -20,6 +20,7 @@ export const ABOUT_SECTIONS: readonly AboutSection[] = [
   { id: 'how-it-works', title: 'How it works' },
   { id: 'how-its-made', title: 'How it’s made' },
   { id: 'how-its-checked', title: 'How it’s checked' },
+  { id: 'fact-check-agent', title: 'How the fact-check agent works' },
 ]
 
 /** One page's address, or the index's with none. */

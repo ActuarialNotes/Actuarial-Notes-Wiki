@@ -292,6 +292,97 @@ class RelocateTests(unittest.TestCase):
         self.assertEqual(self.by_item(), {})
 
 
+class GuardTests(unittest.TestCase):
+    """The quote guard: a change may reword a page only if every item a quote held before is held after."""
+
+    def setUp(self):
+        self.v = Vault()
+        text = (self.v.root / "questions/exam-t/t-1.md").read_text(encoding="utf-8")
+        self.record = al.new_record(self.v.exam)
+        self.record["questions"]["t-1"] = {
+            "path": "questions/exam-t/t-1.md", "run": "test", "input_hash": al.input_hash(text),
+            "verdict": "answerable", "requirements": [
+                requirement("r1", "linked", [("Buhlmann Credibility", "is the ratio EPV / VHM")]),
+                requirement("r2", "tagged", [("Credibility Weight", "A credibility weight is $Z"),
+                                             ("Buhlmann Credibility", "is the ratio EPV / VHM")]),
+                requirement("r3", "linked", [("Buhlmann Credibility", "is the ratio EPV / VHM")],
+                            resolution={"kind": "not-required", "note": "given", "date": "2026-12-13"}),
+                requirement("r4", "linked", [("Buhlmann Credibility", "a passage that was never there")]),
+            ]}
+        self.rel = "Concepts/Buhlmann Credibility.md"
+        self.old = (self.v.root / self.rel).read_text(encoding="utf-8")
+
+    def tearDown(self):
+        self.v.close()
+
+    def run_guard(self, new):
+        (self.v.root / self.rel).write_text(new, encoding="utf-8")
+        change = al.Change({self.rel, "scripts/other.py"}, lambda rel: self.old if rel == self.rel else None)
+        return al.guard_bank(self.v.exam, self.record, change, self.v.root)
+
+    def test_a_lost_quote_fails_only_where_nothing_else_holds_the_item(self):
+        lost = self.run_guard("The Bühlmann k is how much the risks differ.\n")
+        self.assertEqual([q.item for q in lost], ["t-1:r1"],
+                         "r2 is still held on another page, r3 isn't required, r4 never held")
+        self.assertEqual(lost[0].page, "Buhlmann Credibility")
+
+    def test_a_reworded_page_with_its_quotes_passes(self):
+        self.assertEqual(self.run_guard("The **Bühlmann k** is the ratio EPV / VHM, for the risks.\n"), [])
+
+    def test_relocating_or_resolving_in_the_same_change_clears_it(self):
+        new = "The Bühlmann k is the ratio of EPV to VHM.\n"
+        self.assertTrue(self.run_guard(new))
+        req = al.find_requirement(self.record, "t-1:r1")
+        req["places"].append({"page": "Buhlmann Credibility", "quote": "the ratio of EPV to VHM"})
+        self.assertEqual(self.run_guard(new), [])
+
+    def test_a_deleted_page_loses_its_quotes(self):
+        (self.v.root / self.rel).unlink()
+        change = al.Change({self.rel}, lambda rel: self.old)
+        self.assertEqual([q.item for q in al.guard_bank(self.v.exam, self.record, change, self.v.root)],
+                         ["t-1:r1"])
+
+    def test_a_question_changed_since_its_check_is_left_to_the_gate(self):
+        self.record["questions"]["t-1"]["input_hash"] = "sha256:stale"
+        self.assertEqual(self.run_guard("Nothing left.\n"), [])
+
+    def test_a_quote_taken_off_on_purpose_is_recorded_and_stays_open(self):
+        self.run_guard("Nothing left.\n")
+        with self.assertRaises(ValueError):
+            al.lose(self.record, self.v.exam, "t-1:r1", page="Buhlmann Credibility", note=" ", root=self.v.root)
+        added = al.lose(self.record, self.v.exam, "t-1:r1", page="Buhlmann Credibility",
+                        note="the page no longer teaches it; told the maintainer", root=self.v.root,
+                        today="2026-12-13")
+        self.assertEqual(len(added), 1)
+        self.assertEqual(self.run_guard("Nothing left.\n"), [])
+        states = {i["item"]: i["state"] for i in al.assess_bank(self.v.exam, self.v.root, self.record)["open"]}
+        self.assertEqual(states.get("t-1:r1"), "gone", "G8 still counts it")
+        (self.v.root / self.rel).write_text(self.old, encoding="utf-8")
+        with self.assertRaises(ValueError, msg="a quote still on the page can't be recorded as lost"):
+            al.lose(self.record, self.v.exam, "t-1:r2", page="Buhlmann Credibility", note="x", root=self.v.root)
+
+    def test_only_study_pages_in_this_exams_view_count(self):
+        self.assertEqual(al._page_title("Concepts/A.md", "Exam T (CAS)"), "A")
+        self.assertEqual(al._page_title("Guides/Exam T (CAS)/Scoring.md", "Exam T (CAS)"), "Scoring")
+        self.assertIsNone(al._page_title("Guides/Exam S (CAS)/Scoring.md", "Exam T (CAS)"))
+        self.assertEqual(al._page_title("Exam T (CAS).md", "Exam T (CAS)"), "Exam T (CAS)")
+        self.assertIsNone(al._page_title("Resources/Books/A.md", "Exam T (CAS)"))
+        self.assertIsNone(al._page_title("README.md", "Exam T (CAS)"))
+
+    def test_git_change_reads_the_merge_base(self):
+        import subprocess
+        def git(*a):
+            subprocess.run(["git", "-C", str(self.v.root), *a], check=True, capture_output=True)
+        git("init", "-q", "-b", "main")
+        git("-c", "user.email=t@t", "-c", "user.name=t", "add", "-A")
+        git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "base")
+        (self.v.root / self.rel).write_text("Rewritten.\n", encoding="utf-8")
+        change = al.git_change("main", self.v.root)
+        self.assertEqual(change.paths, {self.rel})
+        self.assertEqual(change.before(self.rel), self.old)
+        self.assertIsNone(change.before("Concepts/Nope.md"))
+
+
 class ImportReportTests(unittest.TestCase):
     REPORT = """# Answerability: Exam T
 

@@ -143,8 +143,15 @@ It gates on what has been **done about** each item, which the vault can show (D2
   exam is promoted again. A PR that costs P or Exam 7 a structural gate only prints a warning.
 - **What `--hold` missed.** The twelve ready exams lost G4 and G8 to page edits between 6 Nov and
   7 Dec and CI printed only warnings, which no one read. A fact check going `stale` is meant to be
-  repaired, not blocked, but a quote taken off its page is a fact about the pages, like a link: a
-  quote guard for ready exams is Phase R, step 2.
+  repaired, not blocked, but a quote taken off its page is a fact about the pages, like a link.
+- **The quote guard** (Phase R, step 2, built 13 Dec) blocks it now: `answerability_lib.py guard
+  --base <ref>`, a step in `content-validation.yml`, reads every study page a PR changes as it was
+  at the merge-base and as it is now, and fails on any requirement of a question G8 reads (served,
+  unchanged since checked) that a quote held before the change and no quote holds after it. It
+  covers every bank with a record, not only ready exams, so the recovery can't be undone the way
+  the rewrites undid the Oct campaigns. The record as the PR leaves it is what it reads, so
+  `relocate --apply`, `resolve` and `not-required` in the same PR clear it, and `lost` records a
+  quote taken off on purpose (the page no longer teaches it): the item stays open for G8.
 
 ### 1.2 Rules every campaign keeps
 
@@ -195,7 +202,9 @@ Adopted during the DISC, MAS-I and Exam 7 campaigns (Appendix A), and binding on
 13. **A page edit re-finds its quotes in the same PR.** Run `answerability_lib.py relocate --exam
     <exam> --apply` for every bank that quotes the page, `resolve` what it lists for review, and
     report to the maintainer any requirement the page no longer teaches. The short-shape rewrites of
-    Nov 2026 left this for later, and 2,536 quotes and twelve ready exams went with it (§2, §3.3a).
+    Nov 2026 left this for later, and 2,536 quotes and twelve ready exams went with it (§2, §3.3a). Since 13 Dec CI holds it: the quote guard fails a PR that
+    takes a quote off a page with nothing left holding its item; `lost` records one taken off on
+    purpose, after the maintainer is told.
 
 
 ---
@@ -253,10 +262,9 @@ bank of 372 served questions, 128 verified (§3.5, C22).
 
 No open critical finding; `verify_check.py` 0 errors, 1 warning (*Call Premium*'s hash).
 
-**CI, 13 Dec:** `syllabus_lint.py` fails on one error (`ATPA (SOA).md:79` links
-`[[Train-test-validate Set]]`, which has no page), and the script tests `verify-check.yml` runs fail
-16 times on one cause: `Concepts/Stakeholder.md` was written, and 16 syllabus pages leave
-"stakeholder(s)" neither linked nor recorded plain (`syllabus_plain.py`). Both are Phase R, step 1.
+**CI, 13 Dec:** green. `syllabus_lint.py` reports 0 errors and the script tests pass (592), after
+`7795b66a` fixed ATPA's `[[Train-test-validate Set]]` link and the 16 syllabus pages that left
+"stakeholder(s)" neither linked nor recorded plain (Phase R, step 1).
 
 ### 2.1 The question banks (2026-12-13)
 
@@ -754,8 +762,8 @@ only by a decision in §6; a quote guard runs in CI (step 2); `verify_check.py` 
 
 | Step | What | Tool | Ends with |
 |---|---|---|---|
-| 1 | CI green: link or record plain "stakeholder(s)" on the 16 pages (`syllabus_plain.py record`, or a re-render), and give ATPA's `[[Train-test-validate Set]]` a page it lands on | `syllabus_lint.py`, the script tests | Both green on `main` |
-| 2 | **A quote guard.** Whether a quote is still on its page is a fact the vault shows, so `--hold` (or a check of the PR's changed pages) fails a PR that takes a quoted passage off a page a ready exam reaches, unless the PR re-finds it. Then a page can't lose its quotes unseen again | `answerability_lib.py` | In `content-validation.yml` |
+| 1 | CI green: link or record plain "stakeholder(s)" on the 16 pages (`syllabus_plain.py record`, or a re-render), and give ATPA's `[[Train-test-validate Set]]` a page it lands on | `syllabus_lint.py`, the script tests | ✅ `7795b66a`: `syllabus_lint.py` 0 errors, the script tests green |
+| 2 | **A quote guard.** Whether a quote is still on its page is a fact the vault shows, so a check of the PR's changed pages fails a PR that takes a quoted passage off a page, unless the record still holds the item after it (`relocate --apply`, `resolve`, `not-required`, or `lost` for a quote removed on purpose). Then a page can't lose its quotes unseen again | `answerability_lib.py guard` | ✅ 13 Dec: in `content-validation.yml`, every bank with a record, tested (`GuardTests`) |
 | 3 | **FM**: *Call Premium* synced and fact checked | `verify_record.py` | FM ready, 8 / 8 |
 | 4 | **The quotes.** `relocate` is done (468). The 1,281 items with a passage to review are read and `resolve`d, bank by bank, by an agent comparing the passage with the requirement's statement, not the old quote. The 787 with nothing close go to a **locator-only run**: `check-answerable` with each item's recorded requirement, asking only where the pages teach it (the locator, on Haiku), which lists nothing afresh (D31). That mode is to be built | `relocate`, `resolve`, `check-answerable` | 0 items gone |
 | 5 | **The pages.** 703 stale pages checked again, by reading packet (`verify_route.py`), up the prerequisite chain: P, then MAS-I (whose pages also serve MAS-II, SRM and the ACIA Capstone), then Exam 5, FAM, the DISCs, SRM, MAS-II, Exams 7, 9 and 8. Most need a diff-only pass on wording; a diff since the last pass needs the bytes that were verified, which git holds (`verify_context.py` to show them: to be built) | `verify_route.py`, `verify_record.py` | G4 on all twelve |
@@ -1162,7 +1170,9 @@ The roadmap's §0.4, as it applies to a vault change:
   passage; the question isn't re-run (D31). A reworded question is.
 - A page edited for any reason re-finds its quotes in the same PR (§1.2 rule 13): `relocate
   --apply` for every bank that quotes it, `resolve` for what it lists for review, and
-  `answerability_lib.py status --exam <exam>` showing no item `gone` on that page.
+  `answerability_lib.py status --exam <exam>` showing no item `gone` on that page. CI's quote
+  guard (`answerability_lib.py guard --base origin/main`, which runs the same locally) fails a PR
+  that leaves one behind.
 - Nothing written by a model ships as `verified` on its writer's say-so: a different agent checks
   it against a cited source, and the README's rule holds — no page is published 100% AI-written
   without human review.

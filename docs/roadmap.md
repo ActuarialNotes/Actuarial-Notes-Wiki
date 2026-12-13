@@ -275,7 +275,9 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    quotes, the 703 stale pages, then each exam's leftovers), and adds rule 13: a page edit re-finds
    its quotes in the same PR. `answerability_lib.py relocate` (built the same day) re-found 468 of
    the 2,536 lost quotes without a model; 1,281 more have a close passage to review and 787 need the
-   locator again.
+   locator again. Steps 1 and 2 are done: CI is green (`7795b66a`) and the **quote guard**
+   (`answerability_lib.py guard`, in `content-validation.yml`) fails a PR that takes a quote off a
+   page with nothing left holding its item.
 0. **Content plan, Phase 2: every beta exam to `ready`.** The lane's focus from 2026-10-25 (the
    maintainer's priority). Phase Q's claim was re-checked file by file: 3,639 of 3,639 served
    questions are verified with current hashes. So G7 passes on all nine beta exams with a bank,

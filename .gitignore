@@ -44,3 +44,4 @@ usage-reports/
 # D-OSFI-2 settles where the data lives.
 .osfi/**/*.labels.json
 .osfi/**/*.values.json
+sweep-report/

@@ -289,6 +289,16 @@ before touching that area**:
   how a sweep picks its batch, what context it loads (the *complete* prior log — that is the
   compounding mechanism), and the line between what it may auto-fix and what it must only
   open a finding about.
+- `docs/bug-sweep.md` — **the bug sweep** (roadmap E13): the bug-fix agent
+  (`.claude/agents/bugfix.md`, `/bugfix`, run weekly by a Claude Code scheduled task) and the
+  nightly **route sweep** (`quiz/sweep/`, `npm run sweep`, `.github/workflows/bug-sweep.yml`):
+  every screen and a seeded sample of the vault's pages at phone and desktop width, checked for
+  uncaught errors, console errors, failed requests, the crash screen, a 404, overflow and a blank
+  page. A run starts from evidence — real readers' errors from GA4 (`scripts/real_errors.py`), the
+  sweep's report, the commits since the last run, one area in rotation — fixes at most five bugs,
+  each with a test that failed first, never edits vault content, and opens one PR. What each run
+  did is `docs/bug-sweep-log.md`, append-only. Add a route to `SCREENS` in `quiz/sweep/routes.ts`
+  when `App.tsx` gains one.
 - `docs/verification-plan.md` — **how fact checking is batched**: by the source document each
   file is checked against rather than by folder — past papers as packets (keyed by paper, so
   Exam 9's moved questions ride with their Exam 7/8 paper), readings as packets (concept →

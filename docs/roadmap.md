@@ -1181,6 +1181,7 @@ capture (`lib/errorMonitoring.ts`), typed analytics (`lib/analytics.ts`, 31 even
 | E10 | Cruft | ✅ | **Now** | Done: the stray check is in `exam-fm`; the `+` encoding and the one-level `questions/<bank>/` rule are in `CLAUDE.md`; lint at 0 warnings (2026-10-17). The 4 stranded question files moved (V9, 2026-10-25). |
 | E11 | `supabase/tests/run.sh` in CI | ⬜ | Later | Today it is run by hand; its one test, `drop_actuaria.sql`, checks that the Actuaria migrations are dropped cleanly. |
 | E12 | PWA and offline | ⬜ | Later | E3 is done, so nothing blocks it now. Was P1.6. |
+| E13 | The bug sweep | ✅ built 2026-12-13 | — | `bug-sweep.md`. The bug-fix agent (`/bugfix`, weekly as a Claude Code scheduled task, one PR a run, at most five fixes each with a failing test first) and the nightly route sweep (`bug-sweep.yml`, every screen at phone and desktop width). Left for the maintainer: register `description` and `fatal` as GA4 custom dimensions so `scripts/real_errors.py` reports what failed. |
 
 ### 4.2 L: The learning engine (Study Mode)
 

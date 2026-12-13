@@ -1,0 +1,71 @@
+name: Bug sweep (routes)
+
+# The route sweep (docs/bug-sweep.md): every screen of the app and a sample of
+# the vault's pages, opened at a phone's width and a desktop's, checked for
+# uncaught errors, console errors, failed requests, the crash screen, a 404,
+# a page wider than the screen and a blank page. No model, no secrets.
+#
+# Red means it found something; the report is the `sweep-report` artifact.
+# The weekly bug-fix agent (.claude/agents/bugfix.md, a Claude Code scheduled
+# task) runs the sweep itself and fixes what it can.
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: 'Sample seed (blank = the date)'
+        required: false
+        default: ''
+      sample:
+        description: 'Vault pages sampled per kind'
+        required: false
+        default: '6'
+
+concurrency:
+  group: bug-sweep
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    name: route sweep
+    # Pinned for the same reason as ci.yml's e2e job (Playwright 1.56 and Ubuntu 26.04).
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: quiz
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: quiz/package-lock.json
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Sweep every route
+        env:
+          SWEEP_SEED: ${{ inputs.seed }}
+          SWEEP_SAMPLE: ${{ inputs.sample || '6' }}
+        run: |
+          [ -n "$SWEEP_SEED" ] || unset SWEEP_SEED
+          npm run sweep
+
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: '[ -f sweep-report/report.md ] && cat sweep-report/report.md >> "$GITHUB_STEP_SUMMARY" || true'
+
+      - name: Upload the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: sweep-report
+          path: quiz/sweep-report/
+          retention-days: 14

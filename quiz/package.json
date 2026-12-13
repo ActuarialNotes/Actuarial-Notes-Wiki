@@ -13,7 +13,8 @@
     "lint": "eslint src",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "sweep": "rm -rf sweep-report && playwright test -c playwright.sweep.config.ts --trace off; node scripts/sweep-summary.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.1",

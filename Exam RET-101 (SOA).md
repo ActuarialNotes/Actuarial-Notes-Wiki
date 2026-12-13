@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0bf4d7fd0c3e607dbfd021f1ce3a3cc08699dc3ca052b15b9274111d5874304b
+  content_hash: sha256:2f7bf890441af24f80d3cf2bccab47d0d8cfd8848a64fe2f1f6e6d4dd8539890
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for RET-101, all pages, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
@@ -158,7 +158,7 @@ verification:
 > 8. Evaluate the pros and cons from both a sponsor and employee perspective of introducing options that impact the labor force demographics
 > 9. Recommend a method to integrate benefits provided by [[Social Insurance|social insurance]] with retirement [[Plan Design|plan designs]] in order to meet the plan sponsor’s particular goals and defend the recommendation
 > 10. Recommend an appropriate plan type and [[Plan Design|plan design]] features for providing retirement benefits and defend the recommendations
-> 11. Assess the potential effects, including tax implications, of various investments and [[Investment Policy Statement|investment policies]] on all of the stakeholders
+> 11. Assess the potential effects, including tax implications, of various investments and [[Investment Policy Statement|investment policies]] on all of the [[Stakeholder|stakeholders]]
 > 12. Identify and assess the sources of [[Market Risk|investment risk]] applicable to retirement fund assets
 > 13. Explain and apply restrictions on [[Plan Design|plan design]] features to a proposed plan design, taking into accounting the use of [[Tax Treatment of Retirement Plans|tax incentives]] and understanding conflicts between regulations and design objectives
 > 14. Identify changes that could reduce [[Plan Sponsor Risk|sponsor risk]].

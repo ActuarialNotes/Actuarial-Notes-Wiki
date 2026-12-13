@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:83c4b4ced70208efaef5a67556e73afc5a90bbc37603da94fecf5d4ecd2b2614
+  content_hash: sha256:09813ba6d2ebfc695317cc8d3577acd9b82351bd4d2675bc2b9eaf344b07202b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -124,7 +124,7 @@ verification:
 > 1. Understand the various types of (public, private, or both) [[Health Care System|health-care models]]: (B2)
 >    - a. Other countries of interest (such as the United Kingdom and China).
 >    - b. Developing country for health-care models (such as India)
-> 2. Compare and contrast the role of various stakeholders in these systems ([[Preferred Provider Network|networks]], employers, insurers, actuaries). (D5)
+> 2. Compare and contrast the role of various [[Stakeholder|stakeholders]] in these systems ([[Preferred Provider Network|networks]], employers, insurers, actuaries). (D5)
 
 ## Source Material
 > [!answer]- Source Material

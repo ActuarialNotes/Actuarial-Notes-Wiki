@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:03ed47cdaf26df0344da2bb369660d6f80c919a1f0339b52fcccde7972b55033
+  content_hash: sha256:53429422db92651e9964731597ba473c7fb1e124d7fd14450c43b9e49c83e180
   sources: []
   open_findings: 0
   open_critical: 0
@@ -81,7 +81,7 @@ verification:
 > 1. Assess the different types and combinations of [[Investment Vehicle|investment vehicles]] for providing retirement benefits given the particulars of a stakeholder’s financial circumstances, philosophy, industry, workforce, and benefit package. (C5)
 > 2. Distinguish the various [[Investment Strategy|strategies]], approaches, and techniques used to manage retirement fund assets. (C5)
 > 3. Assess a [[Investment Policy Statement|statement of investment policy]] including how [[ESG|environmental, social, and governance]] (ESG) factors should be integrated in the [[Investment Process|investment process]]. (C5)
-> 4. Assess the potential effects of various investments and [[Investment Policy Statement|investment policies]] on stakeholders, including tax implications. (C5)
+> 4. Assess the potential effects of various investments and [[Investment Policy Statement|investment policies]] on [[Stakeholder|stakeholders]], including tax implications. (C5)
 > 5. Describe the [[Pension Investment Rules|regulatory restrictions]] on, and guidelines for, retirement plan assets. (B2)
 > 6. Solve for a measure of [[Performance Measurement|investment performance]] relevant to a given benchmark. (C5)
 

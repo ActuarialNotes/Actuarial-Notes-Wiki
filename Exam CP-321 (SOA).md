@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:56f70eeb6539b85eff159c9dd7560fa19abbdde2d29082c114c455d2db3d6ccd
+  content_hash: sha256:b4d28774ce90ab00e93bf4994a730c90e682c0bfd7598cef52e0d5990bd1f60c
   sources:
     - "SOA, Nov 2026/Jul 2027 syllabus PDF for CP-321, all pages, sha256:36804e53afb3a76a5987d8be2aaa263a3da3b595c7ec0b07960c335ab4cf5048 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-321/2026-2027-cp-321-syllabus.pdf"
   open_findings: 0
@@ -103,7 +103,7 @@ verification:
 >
 > 1. Compare valuation standards under [[IFRS 17]], [[GAAP|US GAAP]], and [[Statutory Accounting Principles|Statutory Accounting]]
 > 2. Prepare [[Financial Statements|financial statements]] in accordance with Generally Accepted Accounting Principles ([[GAAP]]) and [[IFRS 17]]
-> 3. Interpret the results of both [[Statutory Accounting Principles|statutory]] and [[GAAP|GAAP statements]] from the viewpoint of stakeholders, including regulators, senior management, and investors
+> 3. Interpret the results of both [[Statutory Accounting Principles|statutory]] and [[GAAP|GAAP statements]] from the viewpoint of [[Stakeholder|stakeholders]], including regulators, senior management, and investors
 > 4. Project financial outcomes and recommend a strategy
 > 5. Apply applicable best practices
 >

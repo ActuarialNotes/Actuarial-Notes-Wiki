@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 16d5e74841e90fdb61402248cb585dc8d7a3ceedbf678341478145a9e2fb4410
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-11-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bef49249b15bf54be3ff7479fb023981454b826b1772e1c6a85180b0d6622c22
+  content_hash: sha256:b56aa5e46974306ca87682271bbc0613d4b19c8ffc7af978cf3497c78ed5dfce
   sources:
     - "SOA, current syllabus PDF for ATPA, all pages, sha256:16d5e74841e90fdb61402248cb585dc8d7a3ceedbf678341478145a9e2fb4410 — https://www.soa.org/globalassets/assets/files/edu/2022/2022-01-atpa-learning-objectives.pdf"
   open_findings: 0
@@ -76,7 +76,7 @@ The Advanced Topics in Predictive Analytics course provides candidates with the 
 > 6. Select and justify a modeling approach based on accuracy, [[Explainability|explainability]], stability, analytical effort, computational efficiency, and [[Table Importability|table importability]], taking into account the business context of the problem.
 > 7. Recognize and mitigate the effect of:
 >    - Starting with [[Variable Selection|too many variables]]
->    - Repeated use of [[Train-test-validate Set|train/test/validate sets]]
+>    - Repeated use of [[Train-Test Split|train/test/validate sets]]
 >    - Model [[Bias|bias]], including fairness concepts and [[Proxy Discrimination|proxy discrimination]].
 
 > [!example]- Model Explainability and Communication {25–35%}

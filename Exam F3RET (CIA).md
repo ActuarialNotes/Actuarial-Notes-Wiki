@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a826232147db14b27e5590ade7f41a88f249f01c056759c103cf99dfa03f25d9
+  content_hash: sha256:a29d07a5967e25dca6638ef986ca52a6288f89bc04463eb0a3bff1399057e7b0
   sources: []
   open_findings: 0
   open_critical: 0
@@ -98,12 +98,12 @@ verification:
 
 > [!example]- Risk management and financial economics {10%}
 >
-> 1. Compare and analyze the interests of [[Plan Sponsor|plan sponsors]], employees, shareholders, taxpayers, and other stakeholders related to the financial management of a [[Retirement Plan|retirement plan]]. (C4)
+> 1. Compare and analyze the interests of [[Plan Sponsor|plan sponsors]], employees, shareholders, taxpayers, and other [[Stakeholder|stakeholders]] related to the financial management of a [[Retirement Plan|retirement plan]]. (C4)
 > 2. Analyze how the retirement plan’s financial and design risks integrate with the sponsor’s [[Risk Management|risk management strategy]]. (C4)
 > 3. Analyze how the retirement plan integrates with the sponsor’s overall financial position. (C4)
 > 4. Understand and apply the principles of [[Financial Economics|financial economics]] with respect to pension plan investing. (C3)
-> 5. Provide advice and analysis to stakeholders regarding the [[Actuarial Assumptions|economic assumptions]] used in the [[Valuation|valuation]] of their retirement plans. (B6)
-> 6. Provide advice and analysis to various stakeholders regarding the mitigation of [[Pension Plan Risk|pension plan risks]]. (B6)
+> 5. Provide advice and analysis to [[Stakeholder|stakeholders]] regarding the [[Actuarial Assumptions|economic assumptions]] used in the [[Valuation|valuation]] of their retirement plans. (B6)
+> 6. Provide advice and analysis to various [[Stakeholder|stakeholders]] regarding the mitigation of [[Pension Plan Risk|pension plan risks]]. (B6)
 
 > [!example]- Mathematics of financial risks {10%}
 >

@@ -40,10 +40,11 @@ class MassFig(Fig):
         arrow's line at one weight whatever width was asked for."""
         mid = self._marker(colour)
         w = max(float(width), MIN_STROKE)
+        dashes = ' stroke-dasharray="4 3"' if dash else ''
         self.raw(
             f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" fill="none" '
             f'stroke="{colour}" stroke-width="{w:g}" stroke-linecap="round"'
-            f'{" stroke-dasharray=\"4 3\"" if dash else ""} marker-end="url(#{mid})"/>'
+            f'{dashes} marker-end="url(#{mid})"/>'
         )
 
     def svg(self) -> str:

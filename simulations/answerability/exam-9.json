@@ -792,6 +792,16 @@
       {
        "page": "Insurance Market Imperfections",
        "quote": "Policyholders — customers who, unlike investors, find it costly to diversify their insurer's default risk — pay less for, or buy less from, a weaker insurer"
+      },
+      {
+       "page": "Insurance Market Imperfections",
+       "quote": "**Financial distress.** Policyholders are customers who, unlike investors, find it costly to diversify their insurer's default risk. They pay less for, or buy less from, a weaker insurer.",
+       "relocated": {
+        "from": "Policyholders — customers who, unlike investors, find it costly to diversify their insurer's default risk — pay less for, or buy less from, a weaker insurer",
+        "similarity": 0.909,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -901,6 +911,16 @@
       {
        "page": "Risk Taxonomies",
        "quote": "**[[Operational Risk|Operational risk]]** — failed processes, people and systems, and external events."
+      },
+      {
+       "page": "Operational Risk",
+       "quote": "**Operational Risk** is the risk of loss resulting from inadequate or failed internal processes, people and systems, or from external events. This is the Basel Committee's definition, used almost word for word in [[Solvency II]].",
+       "relocated": {
+        "from": "**Operational Risk** is the risk of loss resulting from inadequate or failed internal processes, people and systems, or from external events — the Basel Committee's definition, used almost word for word in [[Solvency II]].",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1754,7 +1774,18 @@
      "statement": "The standardized approach assigns different β factors (12%, 15%, 18%) to different business lines, such as retail banking at 12% and commercial banking at 15%, so capital depends on the firm's mix of business, whereas the basic indicator approach uses one α for the whole firm and ignores business mix.",
      "concept": "Basel II Standardized Approach",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Operational Risk",
+       "quote": "One $\\alpha$ applies to the whole firm, so the mix of business has no effect.",
+       "relocated": {
+        "from": "One $\\alpha$ for the whole firm, so the mix of business has no effect",
+        "similarity": 0.918,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Operational Risk",
@@ -1985,6 +2016,16 @@
       {
        "page": "Market Risk Margin",
        "quote": "**Interest rate risk** is measured on the **mismatch**, not on the assets alone. An insurer whose asset [[Duration|duration]] matches its liability duration is largely immunised; one whose assets are much longer or shorter is exposed, and the margin reflects that gap."
+      },
+      {
+       "page": "Market Risk Margin",
+       "quote": "**Interest rate risk** is measured on the mismatch, not on the assets alone. An insurer whose asset [[Duration|duration]] matches its liability duration is largely immunised. One whose assets are much longer or shorter is exposed, and the margin reflects that gap.",
+       "relocated": {
+        "from": "**Interest rate risk** is measured on the **mismatch**, not on the assets alone. An insurer whose asset [[Duration|duration]] matches its liability duration is largely immunised; one whose assets are much longer or shorter is exposed, and the margin reflects that gap.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2027,6 +2068,16 @@
       {
        "page": "Reinsurance Credit Risk",
        "quote": "It turns part of the insurance risk a cedant has shed back into [[Credit Risk|credit risk]] against its reinsurers."
+      },
+      {
+       "page": "Credit Risk",
+       "quote": "A deterioration in credit standing widens a bond's credit spread over the risk-free curve and lowers its value before any default (*spread risk*).",
+       "relocated": {
+        "from": "**Loss before default.** A deterioration in credit standing widens a bond's credit spread over the risk-free curve and lowers its value before any default (*spread risk*).",
+        "similarity": 0.933,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2635,7 +2686,18 @@
      "statement": "A bridging model projects loss ratios for recent, immature years by starting from mature older-year loss ratios and adjusting them for loss cost trend and rate level changes, using them as expected loss ratios (e.g., in a Bornhuetter-Ferguson method).",
      "concept": "Loss Ratio Planning Bridging Model",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Business Risk",
+       "quote": "In the **bridging model**, the plan loss ratio for the coming year and the expected loss ratios of recent immature years are projected from the loss ratios of older, mature years, adjusted for loss cost trend and rate level changes since.",
+       "relocated": {
+        "from": "Plan loss ratios for the coming year, and expected loss ratios for recent immature years, are projected from the loss ratios of older, mature years, adjusted for loss cost trend and rate level changes since",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Business Risk",
@@ -3065,6 +3127,16 @@
       {
        "page": "Credit Risk Margin",
        "quote": "so the net capital benefit of reinsurance is the reduction in the [[Insurance Risk Margin|insurance risk margin]] **less** the credit charge it creates."
+      },
+      {
+       "page": "Credit Risk Margin",
+       "quote": "The net capital benefit of reinsurance is the reduction in the [[Insurance Risk Margin|insurance risk margin]] **less** the credit charge it creates.",
+       "relocated": {
+        "from": "so the net capital benefit of reinsurance is the reduction in the [[Insurance Risk Margin|insurance risk margin]] **less** the credit charge it creates.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3275,6 +3347,16 @@
       {
        "page": "Parameter Risk",
        "quote": "*Parameter selection error* is internal systemic risk, also called model specification risk (a [[Model Risk|model risk]]), and is potentially common across claim groups (see [[Risk Margin]])."
+      },
+      {
+       "page": "Model Risk",
+       "quote": "**Model error.** The model is a wrong representation: an omitted variable, an inappropriate distribution, development factors borrowed from a different line.",
+       "relocated": {
+        "from": "**Model error** — the model is a wrong representation: an omitted variable, an inappropriate distribution, development factors borrowed from a different line.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3288,6 +3370,16 @@
       {
        "page": "Parameter Risk",
        "quote": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data."
+      },
+      {
+       "page": "Parameter Risk",
+       "quote": "**Parameter Risk** is the uncertainty in a reserve that comes from not knowing the model's parameters. Development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+       "relocated": {
+        "from": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3884,6 +3976,16 @@
       {
        "page": "Business Risk",
        "quote": "For a P&C insurer the underwriting cycle is the classic case — rates soften under competition until business written in the soft market proves inadequate."
+      },
+      {
+       "page": "Business Risk",
+       "quote": "For a P&C insurer the underwriting cycle is the classic case: rates soften under competition until business written in the soft market proves inadequate.",
+       "relocated": {
+        "from": "For a P&C insurer the underwriting cycle is the classic case — rates soften under competition until business written in the soft market proves inadequate.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -3926,6 +4028,16 @@
       {
        "page": "Concentration Risk",
        "quote": "**Concentration Risk** is the risk that exposures which appear separate turn out to be a single exposure — many policies struck by one event, many recoverables owed by one reinsurer, many risks depending on one regulator's decision."
+      },
+      {
+       "page": "Concentration Risk",
+       "quote": "**Concentration Risk** is the risk that exposures which appear separate turn out to be a single exposure: many policies struck by one event, many recoverables owed by one reinsurer, many risks depending on one regulator's decision.",
+       "relocated": {
+        "from": "**Concentration Risk** is the risk that exposures which appear separate turn out to be a single exposure — many policies struck by one event, many recoverables owed by one reinsurer, many risks depending on one regulator's decision.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4157,7 +4269,18 @@
      "statement": "Tax-exempt bonds have lower pre-tax yields than taxable bonds but reduce tax on investment income, making them more valuable when the insurer has taxable profits (e.g., underwriting profit in a hard market).",
      "concept": "Investment Portfolio Taxation",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Business Risk",
+       "quote": "Tax-exempt municipal bonds pay lower interest than comparable taxable securities because their interest is excluded from federal gross income, so they are worth most to an insurer with hard-market underwriting profit to shelter.",
+       "relocated": {
+        "from": "Tax-exempt municipal bonds pay lower interest than comparable taxable securities because their interest is excluded from federal gross income, so they are worth most to an insurer with taxable profits to shelter",
+        "similarity": 0.934,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Business Risk",
@@ -4339,7 +4462,18 @@
      "statement": "Weighted (transformed-probability) TVaR is suitable for portfolios with heavy-tailed, skewed losses (e.g., catastrophe property, excess casualty) because it counts a loss twice as large as more than twice as bad.",
      "concept": "Transformed Probabilities Risk Measures",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Risk Measure",
+       "quote": "A loss twice as large then counts as more than twice as bad, which suits a portfolio with heavy-tailed, skewed losses.",
+       "relocated": {
+        "from": "a loss twice as large counts as more than twice as bad, which suits a portfolio with heavy-tailed, skewed losses",
+        "similarity": 0.974,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Risk Measure",
@@ -4822,6 +4956,16 @@
       {
        "page": "Risk Transfer",
        "quote": "**Risk Transfer** is the shifting of the financial consequences of uncertain events from one party to another — from policyholder to insurer, from insurer to [[Reinsurance|reinsurer]], or from either to the capital markets."
+      },
+      {
+       "page": "Risk Transfer",
+       "quote": "**Risk Transfer** is the shifting of the financial consequences of uncertain events from one party to another, such as from policyholder to insurer, from insurer to [[Reinsurance|reinsurer]], or from either to the capital markets.",
+       "relocated": {
+        "from": "**Risk Transfer** is the shifting of the financial consequences of uncertain events from one party to another — from policyholder to insurer, from insurer to [[Reinsurance|reinsurer]], or from either to the capital markets.",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4839,6 +4983,16 @@
       {
        "page": "Risk Treatment",
        "quote": "**Retention:** The organization pays its own losses, from current funds, a deductible or a formal self-insurance plan."
+      },
+      {
+       "page": "Risk Mitigation",
+       "quote": "*Retain*: keep the risk and hold [[Risk Capital|capital]]. Retention is right when the risk is the business the firm is paid for, or when transfer costs more than the capital it saves.",
+       "relocated": {
+        "from": "*Retain* — keep the risk and hold [[Risk Capital|capital]]: right when the risk is the business the firm is paid for, or when transfer costs more than the capital it saves.",
+        "similarity": 0.949,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4881,6 +5035,16 @@
       {
        "page": "Parameter Risk",
        "quote": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data."
+      },
+      {
+       "page": "Parameter Risk",
+       "quote": "**Parameter Risk** is the uncertainty in a reserve that comes from not knowing the model's parameters. Development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+       "relocated": {
+        "from": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4932,6 +5096,16 @@
       {
        "page": "Parameter Risk",
        "quote": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data."
+      },
+      {
+       "page": "Parameter Risk",
+       "quote": "**Parameter Risk** is the uncertainty in a reserve that comes from not knowing the model's parameters. Development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+       "relocated": {
+        "from": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4979,6 +5153,16 @@
       {
        "page": "Parameter Risk",
        "quote": "*Parameter selection error* is internal systemic risk, also called model specification risk (a [[Model Risk|model risk]]), and is potentially common across claim groups (see [[Risk Margin]])."
+      },
+      {
+       "page": "Model Risk",
+       "quote": "**Model error.** The model is a wrong representation: an omitted variable, an inappropriate distribution, development factors borrowed from a different line.",
+       "relocated": {
+        "from": "**Model error** — the model is a wrong representation: an omitted variable, an inappropriate distribution, development factors borrowed from a different line.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4996,6 +5180,16 @@
       {
        "page": "Insurance Risk",
        "quote": "Volume diversifies process risk, not parameter risk."
+      },
+      {
+       "page": "Parameter Risk",
+       "quote": "The random part of parameter risk falls with volume, and selection error does not. In Marshall et al.'s framework, the random component of parameter risk is *independent risk*, which the law of large numbers makes smaller as the portfolio grows.",
+       "relocated": {
+        "from": "**Its random part falls with volume; selection error does not.** In Marshall et al.'s framework, the random component of parameter risk is *independent risk*, which the law of large numbers makes smaller as the portfolio grows.",
+        "similarity": 0.94,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5521,6 +5715,16 @@
       {
        "page": "Risk Capital",
        "quote": "**Proportional** to standalone capital, or to a regulatory [[Risk-Based Capital]] formula — simple, but blind to how each unit diversifies the rest."
+      },
+      {
+       "page": "Risk Capital",
+       "quote": "*Proportional* to standalone capital or to a regulatory [[Risk-Based Capital]] formula. It is simple, but blind to how each unit diversifies the rest.",
+       "relocated": {
+        "from": "**Proportional** to standalone capital, or to a regulatory [[Risk-Based Capital]] formula — simple, but blind to how each unit diversifies the rest.",
+        "similarity": 0.966,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5859,6 +6063,16 @@
       {
        "page": "Empirical Distribution",
        "quote": "The **Empirical Distribution** of a sample $x_1, \\ldots, x_n$ is the discrete distribution that puts probability $1/n$ on each observation."
+      },
+      {
+       "page": "Empirical Distribution",
+       "quote": "An **Empirical Distribution** of a sample $x_1, \\ldots, x_n$ is the discrete distribution that puts probability $1/n$ on each observation.",
+       "relocated": {
+        "from": "The **Empirical Distribution** of a sample $x_1, \\ldots, x_n$ is the discrete distribution that puts probability $1/n$ on each observation.",
+        "similarity": 0.981,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6006,7 +6220,18 @@
      "statement": "The Normal copula extends easily to more than two lines of business (via a correlation matrix) and is easy to simulate from and invert, whereas the HRT copula is harder to generalize beyond two variables.",
      "concept": "Normal Copula",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Copula",
+       "quote": "It is easy to simulate and extends to many variables through a correlation matrix.",
+       "relocated": {
+        "from": "Easy to simulate, and it extends to many variables through a correlation matrix.",
+        "similarity": 0.938,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Copula",
@@ -6087,6 +6312,16 @@
       {
        "page": "Insurance Market Imperfections",
        "quote": "The market is very competitive, and competing classification plans make the winning quote biased low (the winner's curse), which justifies a margin over expected loss even when the estimates are unbiased."
+      },
+      {
+       "page": "Insurance Market Imperfections",
+       "quote": "**Competition.** The market is very competitive, and competing classification plans make the winning quote biased low (the winner's curse). That justifies a margin over expected loss even when the estimates are unbiased.",
+       "relocated": {
+        "from": "The market is very competitive, and competing classification plans make the winning quote biased low (the winner's curse), which justifies a margin over expected loss even when the estimates are unbiased.",
+        "similarity": 0.948,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6200,7 +6435,18 @@
      "statement": "Scale independence is less appropriate for commercial property than for homeowners, because commercial risks are heterogeneous in construction and occupancy across sizes, whereas homeowner risks are fairly homogeneous.",
      "concept": "Exposure Curves",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Exposure Curves",
+       "quote": "Clark says this may be appropriate for homeowners business, for which the technique was first developed, but may be a serious problem for large commercial risks.",
+       "relocated": {
+        "from": "Clark says this assumption may be appropriate for homeowners business, for which the technique was first developed, but may be a serious problem when applied to large commercial risks.",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Exposure Curves",
@@ -6396,6 +6642,16 @@
       {
        "page": "Severity Distribution",
        "quote": "$G(d)$ is then the share of expected loss kept below a deductible of $d$."
+      },
+      {
+       "page": "Exposure Curves",
+       "quote": "An **Exposure Curve** gives, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+       "relocated": {
+        "from": "**Exposure Curves** give, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6581,6 +6837,16 @@
       {
        "page": "Severity Distribution",
        "quote": "$G(d)$ is then the share of expected loss kept below a deductible of $d$."
+      },
+      {
+       "page": "Exposure Curves",
+       "quote": "An **Exposure Curve** gives, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+       "relocated": {
+        "from": "**Exposure Curves** give, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6649,6 +6915,16 @@
       {
        "page": "Reinstatements",
        "quote": "**Reinstatements** restore the limit of an [[Excess of Loss|excess of loss]] layer, typically a property catastrophe cover, after a loss has used it up, so the layer is available again for a later event in the same period."
+      },
+      {
+       "page": "Reinstatements",
+       "quote": "A **Reinstatement** restores the limit of an [[Excess of Loss|excess of loss]] layer, typically a property catastrophe cover, after a loss has used it up, so the layer is available again for a later event in the same period.",
+       "relocated": {
+        "from": "**Reinstatements** restore the limit of an [[Excess of Loss|excess of loss]] layer, typically a property catastrophe cover, after a loss has used it up, so the layer is available again for a later event in the same period.",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6730,6 +7006,16 @@
       {
        "page": "Severity Distribution",
        "quote": "$G(d)$ is then the share of expected loss kept below a deductible of $d$."
+      },
+      {
+       "page": "Exposure Curves",
+       "quote": "An **Exposure Curve** gives, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+       "relocated": {
+        "from": "**Exposure Curves** give, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6970,6 +7256,16 @@
       {
        "page": "Quota Share",
        "quote": "Ceded catastrophe loss at $40\\%$ is $0, 4, 12, 24$ (in \\$ millions) before the cap, and $0, 4, 8, 8$ after it:"
+      },
+      {
+       "page": "Quota Share",
+       "quote": "Ceded catastrophe loss at $40\\%$ is $0, 4, 12, 24$ (in \\$ millions) before the cap, and $0, 4, 8, 8$ after it.",
+       "relocated": {
+        "from": "Ceded catastrophe loss at $40\\%$ is $0, 4, 12, 24$ (in \\$ millions) before the cap, and $0, 4, 8, 8$ after it:",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7090,6 +7386,16 @@
       {
        "page": "Panjer Recursion",
        "quote": "**Panjer Recursion** computes the distribution of aggregate claims $S = X_1 + \\cdots + X_N$ one value at a time, when the claim count $N$ is in the (a,b,0) or (a,b,1) class of [[Frequency Distribution|frequency distributions]] and the severity $X$ is arithmetic, on the integers $0, 1, 2, \\ldots$ in some monetary unit."
+      },
+      {
+       "page": "Panjer Recursion",
+       "quote": "**Panjer Recursion** is a method that computes the distribution of aggregate claims $S = X_1 + \\cdots + X_N$ one value at a time, when the claim count $N$ is in the (a,b,0) or (a,b,1) class of [[Frequency Distribution|frequency distributions]] and the severity $X$ is arithmetic, on the integers $0, 1, 2, \\ldots$ in some monetary unit.",
+       "relocated": {
+        "from": "**Panjer Recursion** computes the distribution of aggregate claims $S = X_1 + \\cdots + X_N$ one value at a time, when the claim count $N$ is in the (a,b,0) or (a,b,1) class of [[Frequency Distribution|frequency distributions]] and the severity $X$ is arithmetic, on the integers $0, 1, 2, \\ldots$ in some monetary unit.",
+        "similarity": 0.974,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7221,7 +7527,18 @@
      "statement": "Policy limits and attachment points drift upward over time, so applying current limits and attachment points to historical losses misstates the ground-up loss implied by a historical layer payment, because past attachment points were lower.",
      "concept": "Limit and Attachment Point Drift",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Excess of Loss",
+       "quote": "Underlying limits and attachment points rise over time as well, so an old excess payment came from a ground-up loss above the attachment then in force.",
+       "relocated": {
+        "from": "Underlying limits and attachment points rise over time as well, so an old excess payment came from a ground-up loss above the attachment *then in force*.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Excess of Loss",
@@ -7291,7 +7608,18 @@
      "statement": "Ranking of umbrella cost by ALAE treatment: ALAE inside underlying and outside umbrella is most expensive; ALAE outside both is least expensive; ALAE inside both is in between, since lowered attachment outweighs uncapped ALAE above the umbrella limit when most expected loss lies in lower portions of the layer.",
      "concept": "Treatment of ALAE in Increased Limits and Umbrella Pricing",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Excess of Loss",
+       "quote": "For an excess layer, ALAE inside the underlying limit and outside its own costs the most, and ALAE outside both the least.",
+       "relocated": {
+        "from": "For an excess layer, ALAE inside the underlying limit and outside its own costs the most (both effects raise it) and ALAE outside both the least",
+        "similarity": 0.902,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Excess of Loss",
@@ -7549,7 +7877,18 @@
      "statement": "An aggregate loss distribution model should reflect the true volatility and potential loss cost of the underlying business, so contract smoothing features like carryforwards are generally not built into it, partly because renewal or cancellation of the treaty in later years is uncertain.",
      "concept": "Aggregate Loss Distribution",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Sliding Scale Commissions",
+       "quote": "Leaving it out keeps the full volatility of the underlying business. Reducing the variance assumes the treaty will be renewed, which is uncertain.",
+       "relocated": {
+        "from": "Leaving it out keeps the full volatility of the underlying business in the distribution; reducing its variance assumes the treaty will be renewed, which is uncertain.",
+        "similarity": 0.917,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Sliding Scale Commissions",
@@ -7848,6 +8187,16 @@
       {
        "page": "Severity Distribution",
        "quote": "$G(d)$ is then the share of expected loss kept below a deductible of $d$."
+      },
+      {
+       "page": "Exposure Curves",
+       "quote": "An **Exposure Curve** gives, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+       "relocated": {
+        "from": "**Exposure Curves** give, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -8308,6 +8657,16 @@
       {
        "page": "Underwriting Profit",
        "quote": "$$\\text{UW Profit} = \\text{EP} - \\text{Losses} - \\text{LAE} - \\text{UW Expenses}$$"
+      },
+      {
+       "page": "Return on Capital",
+       "quote": "**Return on Capital**, Mildenhall and Major's $\\iota$, is the expected margin earned per unit of capital.",
+       "relocated": {
+        "from": "**Return on Capital** — Mildenhall and Major's $\\iota$ — is the expected margin earned per unit of capital.",
+        "similarity": 0.971,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8601,7 +8960,18 @@
      "statement": "To build an exposure curve from an exposure distribution by loss-as-percent-of-MPL, restate it as a distribution of loss sizes among exposures with positive loss (divide each probability by 1 minus the probability of zero loss) to get the conditional loss distribution.",
      "concept": "Exposure Curves",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Exposure Curves",
+       "quote": "An exposure distribution that includes risks with no loss is restated first: each positive loss degree's probability is divided by $1 - P(\\text{no loss})$.",
+       "relocated": {
+        "from": "An exposure distribution that includes risks with no loss is restated first: divide each positive loss degree's probability by $1 - P(\\text{no loss})$.",
+        "similarity": 0.941,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Exposure Curves",
@@ -8791,6 +9161,16 @@
       {
        "page": "Empirical Distribution",
        "quote": "ten claims pin down $F(500)$ only roughly."
+      },
+      {
+       "page": "Reinsurance Contract Provisions",
+       "quote": "Historical adjusted loss ratios are only a reasonability check, because they are distorted by past catastrophes and low-volume years and leave out many possible outcomes.",
+       "relocated": {
+        "from": "Historical adjusted loss ratios are a reasonability check only: they are distorted by past catastrophes and low-volume years, and they leave out many possible outcomes.",
+        "similarity": 0.929,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8964,6 +9344,16 @@
       {
        "page": "Chi-Square Goodness-of-Fit Test",
        "quote": "$$Q = \\sum_{j=1}^{k} \\frac{(O_j - E_j)^2}{E_j}$$"
+      },
+      {
+       "page": "Chi-Square Goodness-of-Fit Test",
+       "quote": "$$Q = \\sum_{j=1}^{k} \\frac{(O_j - n p_j)^2}{n p_j}$$",
+       "relocated": {
+        "from": "$$Q = \\sum_{j=1}^{k} \\frac{(O_j - E_j)^2}{E_j}$$",
+        "similarity": 0.92,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -9574,6 +9964,16 @@
       {
        "page": "Excess of Loss",
        "quote": "For property, use an [[Exposure Curves|exposure curve]]: $G\\big((R+L)/IV\\big) - G\\big(R/IV\\big)$ by insured-value band."
+      },
+      {
+       "page": "Exposure Curves",
+       "quote": "An **Exposure Curve** gives, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+       "relocated": {
+        "from": "**Exposure Curves** give, for a class of property risks, the share of expected loss that falls below a retention expressed as a fraction $d$ of each risk's maximum possible loss.",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9792,6 +10192,16 @@
       {
        "page": "Catastrophe Expected Loss Cost",
        "quote": "Catastrophe business also consumes a great deal of capital, so a separate [[Risk Loads|risk load]] is added — commonly tied to the modelled volatility or to the capital (the [[Probable Maximum Loss|PML]] or tail measure) the exposure draws on."
+      },
+      {
+       "page": "Catastrophe Expected Loss Cost",
+       "quote": "Catastrophe business also consumes a great deal of capital, so a separate [[Risk Loads|risk load]] is added, commonly tied to the modelled volatility or to the capital (the [[Probable Maximum Loss|PML]] or tail measure) the exposure draws on.",
+       "relocated": {
+        "from": "Catastrophe business also consumes a great deal of capital, so a separate [[Risk Loads|risk load]] is added — commonly tied to the modelled volatility or to the capital (the [[Probable Maximum Loss|PML]] or tail measure) the exposure draws on.",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -9907,7 +10317,18 @@
      "statement": "A catastrophe risk swap is an unfunded agreement to pay on a covered event, so each party is exposed to counterparty default risk that can be reduced by choosing a financially strong counterparty.",
      "concept": "Catastrophe Risk Swaps",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Insurance-Linked Securities",
+       "quote": "A swap is not prefunded. It is only an agreement to pay if the covered event occurs, so each party carries counterparty default risk, reduced by choosing a financially strong counterparty.",
+       "relocated": {
+        "from": "A swap is not prefunded: it is only an agreement to pay if the covered event occurs, so each party carries counterparty default risk, reduced by choosing a financially strong counterparty",
+        "similarity": 0.992,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Insurance-Linked Securities",
@@ -10108,6 +10529,16 @@
       {
        "page": "Economic Value",
        "quote": "**Two equivalent views.** The *policy* view values premium less expenses less losses, all in [[Present Value|present value]], and compares the result with the margin the capital requires."
+      },
+      {
+       "page": "Economic Value",
+       "quote": "The *policy* view values premium less expenses less losses, all in [[Present Value|present value]], and compares the result with the margin the capital requires.",
+       "relocated": {
+        "from": "**Two equivalent views.** The *policy* view values premium less expenses less losses, all in [[Present Value|present value]], and compares the result with the margin the capital requires.",
+        "similarity": 0.936,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10171,6 +10602,16 @@
       {
        "page": "Cost of Capital",
        "quote": "After tax, the capital earns $5\\% \\times (1 - 0.21) = 3.95\\%$ while held. Underwriting must supply the rest:"
+      },
+      {
+       "page": "Cost of Capital",
+       "quote": "After tax, the capital earns $5\\% \\times (1 - 0.21) = 3.95\\%$ while held. Underwriting must supply the rest.",
+       "relocated": {
+        "from": "After tax, the capital earns $5\\% \\times (1 - 0.21) = 3.95\\%$ while held. Underwriting must supply the rest:",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -10217,7 +10658,18 @@
      "statement": "Duration of franchise value D_F = (a − b + 1) / [(1 + y)(a + b·y − y)] + 1 / (1 + y − c·r), measuring the sensitivity of franchise value to changes in interest rates.",
      "concept": "Duration of Franchise Value",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Franchise Value",
+       "quote": "$$D_F = \\frac{a - b + 1}{(1+y)(a + b\\,y - y)} + \\frac{1}{1 + y - cr}$$",
+       "relocated": {
+        "from": "is $D_F = \\dfrac{a - b + 1}{(1+y)(a + b\\,y - y)} + \\dfrac{1}{1 + y - cr}$",
+        "similarity": 0.951,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Franchise Value",
@@ -10521,6 +10973,16 @@
       {
        "page": "CAT Bonds",
        "quote": "**CAT Bonds** (catastrophe bonds) are fully collateralised securities through which an insurer or reinsurer — the **sponsor** — buys multi-year catastrophe protection from capital-market investors. Investors earn a floating collateral yield plus a risk spread, and forfeit part or all of their principal if a defined catastrophe **trigger** is hit."
+      },
+      {
+       "page": "CAT Bonds",
+       "quote": "A **CAT Bond** (catastrophe bond) is a fully collateralised security through which an insurer or reinsurer, the **sponsor**, buys multi-year catastrophe protection from capital-market investors. Investors earn a floating collateral yield plus a risk spread, and forfeit part or all of their principal if a defined catastrophe **trigger** is hit.",
+       "relocated": {
+        "from": "**CAT Bonds** (catastrophe bonds) are fully collateralised securities through which an insurer or reinsurer — the **sponsor** — buys multi-year catastrophe protection from capital-market investors. Investors earn a floating collateral yield plus a risk spread, and forfeit part or all of their principal if a defined catastrophe **trigger** is hit.",
+        "similarity": 0.972,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10534,6 +10996,16 @@
       {
        "page": "CAT Bonds",
        "quote": "The sponsor enters a reinsurance (or derivative) contract with a single-purpose reinsurer, usually offshore, and pays it premium. The SPV issues the notes, commonly for about three years, and places the proceeds in a **collateral trust**."
+      },
+      {
+       "page": "CAT Bonds",
+       "quote": "The sponsor enters a reinsurance (or derivative) contract with a single-purpose reinsurer, a special purpose vehicle (SPV) usually set up offshore, and pays it premium. The SPV issues the notes, commonly for about three years, and places the proceeds in a **collateral trust**.",
+       "relocated": {
+        "from": "The sponsor enters a reinsurance (or derivative) contract with a single-purpose reinsurer, usually offshore, and pays it premium. The SPV issues the notes, commonly for about three years, and places the proceeds in a **collateral trust**.",
+        "similarity": 0.923,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10547,6 +11019,16 @@
       {
        "page": "Structured Finance",
        "quote": "the pooling of credit-sensitive assets — loans, bonds, mortgages — in a special purpose vehicle, followed by the issue against that pool of a **prioritised capital structure of claims (tranches)**, so that losses hit the junior tranches first and the senior tranches can be far safer than the average asset in the pool."
+      },
+      {
+       "page": "Structured Finance",
+       "quote": "**Structured Finance** is the pooling of credit-sensitive assets (loans, bonds, mortgages) in a special purpose vehicle, followed by the issue against that pool of a **prioritised capital structure of claims (tranches)**, so that losses hit the junior tranches first and the senior tranches can be far safer than the average asset in the pool.",
+       "relocated": {
+        "from": "the pooling of credit-sensitive assets — loans, bonds, mortgages — in a special purpose vehicle, followed by the issue against that pool of a **prioritised capital structure of claims (tranches)**, so that losses hit the junior tranches first and the senior tranches can be far safer than the average asset in the pool.",
+        "similarity": 0.957,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10666,6 +11148,16 @@
       {
        "page": "Underwriting Profit",
        "quote": "Total profit is underwriting profit plus investment income"
+      },
+      {
+       "page": "Risk-Adjusted Performance",
+       "quote": "$\\text{NOI}_i$ is the unit's net operating income (pre- or after-tax, with the hurdle on the same basis): underwriting result plus investment income on the funds it generates.",
+       "relocated": {
+        "from": "$\\text{NOI}_i$ is the unit's net operating income (pre- or after-tax, with the hurdle on the same basis) — underwriting result plus investment income on the funds it generates",
+        "similarity": 0.989,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10692,6 +11184,16 @@
       {
        "page": "Risk-Adjusted Performance",
        "quote": "RAROC is a ratio; EVA is in dollars and adds across units (when the allocation is complete), which is the advantage of a profitability measure denominated in dollars."
+      },
+      {
+       "page": "Risk-Adjusted Performance",
+       "quote": "RAROC is a ratio and ranks units. EVA is in dollars and adds across units (when the allocation is complete), which is the advantage of a profitability measure denominated in dollars.",
+       "relocated": {
+        "from": "RAROC is a ratio; EVA is in dollars and adds across units (when the allocation is complete), which is the advantage of a profitability measure denominated in dollars.",
+        "similarity": 0.948,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10927,7 +11429,18 @@
      "statement": "Duration of franchise value under variable target return pricing is D_f = (a-b+1)/(1+y)/(a+b·y-y) + 1/(1+y-cr).",
      "concept": "Duration of Franchise Value",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Franchise Value",
+       "quote": "$$D_F = \\frac{a - b + 1}{(1+y)(a + b\\,y - y)} + \\frac{1}{1 + y - cr}$$",
+       "relocated": {
+        "from": "is $D_F = \\dfrac{a - b + 1}{(1+y)(a + b\\,y - y)} + \\dfrac{1}{1 + y - cr}$",
+        "similarity": 0.951,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Franchise Value",
@@ -11317,6 +11830,16 @@
       {
        "page": "Risk-Adjusted Performance",
        "quote": "$\\text{NOI}_i$ is the unit's net operating income (pre- or after-tax, with the hurdle on the same basis) — underwriting result plus investment income on the funds it generates"
+      },
+      {
+       "page": "Risk-Adjusted Performance",
+       "quote": "$\\text{NOI}_i$ is the unit's net operating income (pre- or after-tax, with the hurdle on the same basis): underwriting result plus investment income on the funds it generates.",
+       "relocated": {
+        "from": "$\\text{NOI}_i$ is the unit's net operating income (pre- or after-tax, with the hurdle on the same basis) — underwriting result plus investment income on the funds it generates",
+        "similarity": 0.989,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11453,6 +11976,16 @@
       {
        "page": "Interest Rate Risk",
        "quote": "It has a long duration, especially when renewal premiums are priced to a fixed target return: a rate rise then shrinks both the discount factor and the premiums themselves."
+      },
+      {
+       "page": "Interest Rate Risk",
+       "quote": "Franchise value has a long duration, especially when renewal premiums are priced to a fixed target return, because a rate rise then shrinks both the discount factor and the premiums themselves.",
+       "relocated": {
+        "from": "It has a long duration, especially when renewal premiums are priced to a fixed target return: a rate rise then shrinks both the discount factor and the premiums themselves.",
+        "similarity": 0.932,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11466,6 +11999,16 @@
       {
        "page": "Interest Rate Risk",
        "quote": "Hedging it with asset duration alone may require a zero or negative asset duration — infeasible, and alarming to regulators and rating agencies who see only the accounting numbers."
+      },
+      {
+       "page": "Interest Rate Risk",
+       "quote": "Hedging it with asset duration alone may require a zero or negative asset duration. That is infeasible, and it alarms regulators and rating agencies who see only the accounting numbers.",
+       "relocated": {
+        "from": "Hedging it with asset duration alone may require a zero or negative asset duration — infeasible, and alarming to regulators and rating agencies who see only the accounting numbers.",
+        "similarity": 0.948,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11479,6 +12022,16 @@
       {
        "page": "Interest Rate Risk",
        "quote": "Panning shows that changing the pricing rule so that the target return moves one-for-one with the risk-free rate cuts the franchise value's duration to $7.62$ and the firm's to $3.27$ — without any asset position a regulator would question."
+      },
+      {
+       "page": "Interest Rate Risk",
+       "quote": "Panning shows that pricing so that the target return moves one-for-one with the risk-free rate cuts the franchise value's duration to $7.62$ and the firm's to $3.27$, without any asset position a regulator would question.",
+       "relocated": {
+        "from": "Panning shows that changing the pricing rule so that the target return moves one-for-one with the risk-free rate cuts the franchise value's duration to $7.62$ and the firm's to $3.27$ — without any asset position a regulator would question.",
+        "similarity": 0.954,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -11500,6 +12053,16 @@
       {
        "page": "Structured Finance",
        "quote": "**Structured Finance** is the pooling of credit-sensitive assets — loans, bonds, mortgages — in a special purpose vehicle, followed by the issue against that pool of a **prioritised capital structure of claims (tranches)**, so that losses hit the junior tranches first and the senior tranches can be far safer than the average asset in the pool."
+      },
+      {
+       "page": "Structured Finance",
+       "quote": "**Structured Finance** is the pooling of credit-sensitive assets (loans, bonds, mortgages) in a special purpose vehicle, followed by the issue against that pool of a **prioritised capital structure of claims (tranches)**, so that losses hit the junior tranches first and the senior tranches can be far safer than the average asset in the pool.",
+       "relocated": {
+        "from": "**Structured Finance** is the pooling of credit-sensitive assets — loans, bonds, mortgages — in a special purpose vehicle, followed by the issue against that pool of a **prioritised capital structure of claims (tranches)**, so that losses hit the junior tranches first and the senior tranches can be far safer than the average asset in the pool.",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11526,7 +12089,18 @@
      "statement": "Catastrophe bonds exposed to different perils (e.g., hurricane and earthquake) are essentially uncorrelated, so a CDO pool mixing perils is more diversified than separate single-peril pools.",
      "concept": "Catastrophe Bonds",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Structured Finance",
+       "quote": "A senior tranche's rating needs the probability that *many* assets default together, so it is acutely sensitive to **default [[Correlation|correlation]]** and to errors in default probabilities and recoveries.",
+       "relocated": {
+        "from": "a senior tranche's needs the probability that *many* assets default together, so it is acutely sensitive to **default [[Correlation|correlation]]** and to errors in default probabilities and recoveries.",
+        "similarity": 0.983,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Structured Finance",
@@ -11750,6 +12324,16 @@
       {
        "page": "Financial Risk Management",
        "quote": "**Execution** runs as a loop: allocate capital → set [[Risk-Adjusted Pricing|risk-adjusted prices]] → measure [[Risk-Adjusted Performance]] (RAROC, EVA)"
+      },
+      {
+       "page": "Risk-Adjusted Performance",
+       "quote": "A unit below its hurdle can be repriced, reinsured (lowering its capital), re-underwritten or shrunk. One comfortably above it is a candidate for growth.",
+       "relocated": {
+        "from": "A unit below its hurdle can be repriced, reinsured (lowering its capital), re-underwritten or shrunk; one comfortably above it is a candidate for growth.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11759,7 +12343,18 @@
      "statement": "Using the exceedance probability curve at a chosen exceedance probability, read off the ratio of (expected loss plus capital) to expected loss for each line, and solve for the line's allocated capital C.",
      "concept": "VaR Exceedance Probability Curves",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Risk Capital",
+       "quote": "*VaR or EPD by line*: each line sized to the firm's ruin probability or EPD ratio as if it stood alone.",
+       "relocated": {
+        "from": "**VaR or EPD by line** — size each line to the firm's ruin probability or EPD ratio as if it stood alone.",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Risk Capital",
@@ -11821,6 +12416,16 @@
       {
        "page": "CAT Bonds",
        "quote": "**Parametric** — the physical event itself: magnitude and location, or wind speed in a defined box. Fastest and most transparent, with the most basis risk."
+      },
+      {
+       "page": "CAT Bonds",
+       "quote": "**Parametric**: the physical event itself, such as magnitude and location, or wind speed in a defined box. It is the fastest and most transparent, with the most basis risk.",
+       "relocated": {
+        "from": "**Parametric** — the physical event itself: magnitude and location, or wind speed in a defined box. Fastest and most transparent, with the most basis risk.",
+        "similarity": 0.928,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11847,6 +12452,16 @@
       {
        "page": "CAT Bonds",
        "quote": "**Industry index** — an industry loss estimate (PCS in the U.S.). Transparent and quick; basis risk wherever the sponsor's book differs from the industry's."
+      },
+      {
+       "page": "CAT Bonds",
+       "quote": "**Industry index**: an industry loss estimate, such as PCS in the U.S. It is transparent and quick, with basis risk wherever the sponsor's book differs from the industry's.",
+       "relocated": {
+        "from": "**Industry index** — an industry loss estimate (PCS in the U.S.). Transparent and quick; basis risk wherever the sponsor's book differs from the industry's.",
+        "similarity": 0.912,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12147,6 +12762,16 @@
       {
        "page": "Interest Rate Risk",
        "quote": "Panning shows that changing the pricing rule so that the target return moves one-for-one with the risk-free rate cuts the franchise value's duration to $7.62$ and the firm's to $3.27$ — without any asset position a regulator would question."
+      },
+      {
+       "page": "Interest Rate Risk",
+       "quote": "Panning shows that pricing so that the target return moves one-for-one with the risk-free rate cuts the franchise value's duration to $7.62$ and the firm's to $3.27$, without any asset position a regulator would question.",
+       "relocated": {
+        "from": "Panning shows that changing the pricing rule so that the target return moves one-for-one with the risk-free rate cuts the franchise value's duration to $7.62$ and the firm's to $3.27$ — without any asset position a regulator would question.",
+        "similarity": 0.954,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12189,6 +12814,16 @@
       {
        "page": "Interest Rate Risk",
        "quote": "Panning's simplified insurer holds assets of $126.19$ against losses with present value $71.43$, both treated as having duration $1$, so its current economic value is $C = 54.76$ with duration $1$."
+      },
+      {
+       "page": "Interest Rate Risk",
+       "quote": "Panning's simplified insurer holds assets of $126.19$ against losses with present value $71.43$, both with duration $1$, so its current economic value is $C = 54.76$ with duration $1$.",
+       "relocated": {
+        "from": "Panning's simplified insurer holds assets of $126.19$ against losses with present value $71.43$, both treated as having duration $1$, so its current economic value is $C = 54.76$ with duration $1$.",
+        "similarity": 0.955,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12198,7 +12833,18 @@
      "statement": "Duration of franchise value is D_F = (a − b + 1)/[(1+y)(a + b·y − y)] + 1/(1+y−cr).",
      "concept": "Duration of Franchise Value",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Franchise Value",
+       "quote": "$$D_F = \\frac{a - b + 1}{(1+y)(a + b\\,y - y)} + \\frac{1}{1 + y - cr}$$",
+       "relocated": {
+        "from": "is $D_F = \\dfrac{a - b + 1}{(1+y)(a + b\\,y - y)} + \\dfrac{1}{1 + y - cr}$",
+        "similarity": 0.951,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Franchise Value",
@@ -12383,7 +13029,18 @@
      "statement": "A catastrophe model provision already stated at the future policy period's cost level must not be developed or trended again.",
      "concept": "Catastrophe Model Loss Provision",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Catastrophe Expected Loss Cost",
+       "quote": "Add that provision to non-catastrophe losses that have already been trended and developed to ultimate. Adding it first and then trending and developing the sum over-adjusts the expected catastrophe losses (Werner & Modlin).",
+       "relocated": {
+        "from": "That provision is added to non-catastrophe losses that have already been trended and developed to ultimate; adding it first and then trending and developing the sum over-adjusts the expected catastrophe losses (Werner & Modlin).",
+        "similarity": 0.967,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Catastrophe Expected Loss Cost",
@@ -12449,6 +13106,16 @@
       {
        "page": "Risk-Adjusted Pricing",
        "quote": "$Q = a - P$ the capital investors supply"
+      },
+      {
+       "page": "Risk-Adjusted Pricing",
+       "quote": "$Q = a - P$ is the capital investors supply.",
+       "relocated": {
+        "from": "$Q = a - P$ the capital investors supply",
+        "similarity": 0.952,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12533,6 +13200,16 @@
       {
        "page": "Insurance Profitability",
        "quote": "Return equals margin ratio times premium-to-capital leverage, and the margin ratio is one minus the [[Loss Ratio|loss ratio]]."
+      },
+      {
+       "page": "Insurance Profitability",
+       "quote": "Return equals margin ratio times premium-to-capital leverage, and the margin ratio, one minus the [[Loss Ratio|loss ratio]], is",
+       "relocated": {
+        "from": "Return equals margin ratio times premium-to-capital leverage, and the margin ratio is one minus the [[Loss Ratio|loss ratio]].",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12630,6 +13307,16 @@
       {
        "page": "Insurance Profitability",
        "quote": "Return equals margin ratio times premium-to-capital leverage, and the margin ratio is one minus the [[Loss Ratio|loss ratio]]."
+      },
+      {
+       "page": "Insurance Profitability",
+       "quote": "Return equals margin ratio times premium-to-capital leverage, and the margin ratio, one minus the [[Loss Ratio|loss ratio]], is",
+       "relocated": {
+        "from": "Return equals margin ratio times premium-to-capital leverage, and the margin ratio is one minus the [[Loss Ratio|loss ratio]].",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12647,6 +13334,16 @@
       {
        "page": "Insurance Margin",
        "quote": "$$M = \\iota\\, Q = \\delta\\,(a - L)$$"
+      },
+      {
+       "page": "Return on Capital",
+       "quote": "**Return on Capital**, Mildenhall and Major's $\\iota$, is the expected margin earned per unit of capital.",
+       "relocated": {
+        "from": "**Return on Capital** — Mildenhall and Major's $\\iota$ — is the expected margin earned per unit of capital.",
+        "similarity": 0.971,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },

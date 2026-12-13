@@ -220,6 +220,78 @@ class GateTests(unittest.TestCase):
                                                                "quote": "losses divided by exposure units"}])
 
 
+class RelocateTests(unittest.TestCase):
+    """A page rewritten in another shape: `relocate` finds each lost quote's passage again, records only the
+    ones that can stand in unread, and changes nothing else in the record."""
+
+    BUHLMANN = ("The **Bühlmann k** is the ratio EPV / VHM of the risks.\n\n"
+                "Credibility grows with the number of years, $n$, observed.\n")
+
+    def setUp(self):
+        self.v = Vault()
+        text = (self.v.root / "questions/exam-t/t-1.md").read_text(encoding="utf-8")
+        self.record = al.new_record(self.v.exam)
+        self.record["questions"]["t-1"] = {
+            "path": "questions/exam-t/t-1.md", "run": "test", "input_hash": al.input_hash(text),
+            "verdict": "answerable", "requirements": [
+                requirement("r1", "linked", [("Buhlmann Credibility", "The Bühlmann k is the ratio EPV / VHM of the risks.")]),
+                requirement("r2", "linked", [("Buhlmann Credibility", "Credibility grows with the number of years, $n$, observed.")],
+                            resolution={"kind": "taught", "page": "Buhlmann Credibility", "note": "written by hand",
+                                        "quote": "Credibility grows with the number of years, $n$, observed.",
+                                        "date": "2026-10-30"}),
+                requirement("r3", "linked", [("Buhlmann Credibility", "Credibility grows with the number of years, $n$, observed.")]),
+            ]}
+
+    def tearDown(self):
+        self.v.close()
+
+    def rewrite(self, body):
+        (self.v.root / "Concepts/Buhlmann Credibility.md").write_text(body, encoding="utf-8")
+
+    def by_item(self):
+        return {r.item: r for r in al.relocate_bank(self.v.exam, self.v.root, self.record)}
+
+    def test_a_reworded_sentence_is_safe_and_recorded_as_one_more_place(self):
+        self.rewrite("The **Bühlmann k** is the ratio EPV / VHM of the risk classes.\n\n"
+                     "Credibility grows with the number of years, $n$, that are observed.\n")
+        rels = self.by_item()
+        self.assertEqual(set(rels), {"t-1:r1", "t-1:r2", "t-1:r3"})
+        self.assertTrue(all(r.safe for r in rels.values()), {k: r.score for k, r in rels.items()})
+        before = copy.deepcopy(self.record)
+        self.assertEqual(al.apply_relocations(self.record, list(rels.values()), run="t", today="2026-12-13"), 3)
+        r2 = self.record["questions"]["t-1"]["requirements"][1]
+        self.assertEqual(r2["resolution"], before["questions"]["t-1"]["requirements"][1]["resolution"],
+                         "a hand-written resolution is never replaced")
+        self.assertEqual(r2["places"][:1], before["questions"]["t-1"]["requirements"][1]["places"])
+        self.assertEqual(r2["places"][1]["relocated"]["from"], "Credibility grows with the number of years, $n$, observed.")
+        self.assertEqual(al.assess_bank(self.v.exam, self.v.root, self.record)["open"], [])
+
+    def test_a_flipped_number_or_negation_is_only_proposed(self):
+        self.rewrite("The **Bühlmann k** is not the ratio EPV / VHM of the risks.\n\n"
+                     "Credibility grows with the number of years, $n + 1$, observed.\n")
+        rels = self.by_item()
+        self.assertFalse(rels["t-1:r1"].safe, "a negation appeared")
+        self.assertFalse(rels["t-1:r3"].safe, "a number appeared")
+        self.assertIsNotNone(rels["t-1:r1"].new)
+        self.assertEqual(al.apply_relocations(self.record, list(rels.values())), 0)
+
+    def test_a_cut_sentence_and_a_lost_abbreviation_are_not_safe(self):
+        self.assertFalse(al.same_claims("Table M expresses aggregate loss as an entry ratio $r = L/E[L]$.",
+                                        "Table M expresses aggregate loss as an entry ratio,"))
+        self.assertFalse(al.same_claims("The CDF and the moments mix with the same weights.",
+                                        "The density and the moments mix with the same weights."))
+        self.assertFalse(al.same_claims("Three years give $X = 50$.…$Z = n/(n+k)$", "Three years give $X = 50$."))
+        self.assertTrue(al.same_claims("$A^c \\cap B$ is the part of $B$ that does not overlap $A$:",
+                                       "$E^c \\cap F$ is the part of $F$ that does not overlap $E$."))
+
+    def test_nothing_close_proposes_nothing_and_a_quote_still_found_is_left_alone(self):
+        self.rewrite("Rewritten entirely about something else.\n")
+        rels = self.by_item()
+        self.assertEqual({r.new for r in rels.values()}, {None})
+        self.rewrite(self.BUHLMANN)
+        self.assertEqual(self.by_item(), {})
+
+
 class ImportReportTests(unittest.TestCase):
     REPORT = """# Answerability: Exam T
 

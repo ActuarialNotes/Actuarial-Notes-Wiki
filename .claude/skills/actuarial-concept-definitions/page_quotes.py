@@ -5,8 +5,9 @@
 
 For every requirement in simulations/answerability/<bank>.json whose place is
 one of the named pages, prints OK (the quote is still on the page) or GONE (it
-isn't — re-quote it with `scripts/answerability_lib.py resolve` once the page
-is approved, or report that the page no longer teaches it). Read-only.
+isn't — `scripts/answerability_lib.py relocate --exam <exam> --apply` re-finds a
+reworded one, `resolve` quotes the rest, or report that the page no longer
+teaches it). Read-only.
 """
 import json
 import sys
@@ -28,12 +29,20 @@ def main(pages: list[str]) -> int:
         data = json.loads(record.read_text(encoding="utf-8"))
         for qid, question in sorted(data.get("questions", {}).items()):
             for req in question.get("requirements", []):
-                for place in req.get("places") or []:
+                # One line per requirement and page: OK if any of its quotes there is still on the page
+                # (a re-found quote is recorded beside the one it replaces).
+                found: dict[str, bool] = {}
+                places = list(req.get("places") or [])
+                res = req.get("resolution") or {}
+                if res.get("kind") == "taught":
+                    places.append({"page": res.get("page"), "quote": res.get("quote")})
+                for place in places:
                     page = place.get("page")
                     if page not in bodies:
                         continue
                     body = bodies[page]
-                    ok = body is not None and place.get("quote", "") in body
+                    found[page] = found.get(page, False) or (body is not None and place.get("quote", "") in body)
+                for page, ok in found.items():
                     gone += not ok
                     print(f"{'OK  ' if ok else 'GONE'} {data.get('bank')} {qid}:{req.get('id')} "
                           f"[{page}] {req.get('statement', '')[:110]}")

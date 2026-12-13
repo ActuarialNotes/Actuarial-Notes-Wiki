@@ -183,6 +183,16 @@
       {
        "page": "Insurable Interest",
        "quote": "**Insurable interest** is a relationship to the subject of insurance — a property, a liability exposure, a person's life — such that the policyholder would suffer a genuine financial loss if the insured event occurred."
+      },
+      {
+       "page": "Insurable Interest",
+       "quote": "**Insurable Interest** is a relationship to the subject of insurance, such as a property, a liability exposure or a person's life, such that the policyholder would suffer a genuine financial loss if the insured event occurred.",
+       "relocated": {
+        "from": "**Insurable interest** is a relationship to the subject of insurance — a property, a liability exposure, a person's life — such that the policyholder would suffer a genuine financial loss if the insured event occurred.",
+        "similarity": 0.963,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -218,7 +228,18 @@
      "statement": "A mere expectation of a future benefit (such as an expected inheritance) or an intention to buy property, with no ownership right or contract, is not an insurable interest.",
      "concept": "Insurable Interest",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Insurable Interest",
+       "quote": "A mere expectancy is not insurable. A hope of inheriting property, or an intention to buy it, with no right to the property and no contract for it, gives the holder nothing a loss can take away.",
+       "relocated": {
+        "from": "A mere expectancy is not insurable: a hope of inheriting property, or an intention to buy it, with no right to the property and no contract for it, gives the holder nothing a loss can take away.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Insurable Interest",
@@ -300,6 +321,16 @@
       {
        "page": "Plan Sponsor",
        "quote": "in DB the sponsor bears investment, interest-rate, [[Mortality|longevity]] and salary risk, which surface as contribution volatility, balance-sheet liabilities under accounting standards, and cash demands in bad years."
+      },
+      {
+       "page": "Retirement Plan",
+       "quote": "In a DB plan, investment, [[Mortality|longevity]] and inflation risk sit with the sponsor. In a DC plan they sit with the member.",
+       "relocated": {
+        "from": "in DB, investment, [[Mortality|longevity]] and inflation risk sit with the sponsor; in DC they sit with the member.",
+        "similarity": 0.934,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -317,6 +348,16 @@
       {
        "page": "Defined Contribution Plan",
        "quote": "**The member bears the risks** a [[Defined Benefit Plan]] leaves with the [[Plan Sponsor]]: investment returns before retirement, annuity prices (interest rates and [[Mortality|longevity]]) at retirement, and — if no annuity is bought — outliving the account."
+      },
+      {
+       "page": "Defined Contribution Plan",
+       "quote": "The member bears the risks a [[Defined Benefit Plan|defined benefit plan]] leaves with the [[Plan Sponsor|plan sponsor]]: investment returns before retirement, annuity prices (interest rates and [[Mortality|longevity]]) at retirement, and, if no annuity is bought, outliving the account.",
+       "relocated": {
+        "from": "**The member bears the risks** a [[Defined Benefit Plan]] leaves with the [[Plan Sponsor]]: investment returns before retirement, annuity prices (interest rates and [[Mortality|longevity]]) at retirement, and — if no annuity is bought — outliving the account.",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -359,6 +400,16 @@
       {
        "page": "Retirement Plan",
        "quote": "a [[Defined Contribution Plan]] when the *contribution* is promised and the benefit is whatever the account buys,"
+      },
+      {
+       "page": "Defined Contribution Plan",
+       "quote": "The contribution is promised and the benefit is not.",
+       "relocated": {
+        "from": "The contribution is promised; the benefit is not.",
+        "similarity": 0.95,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3292,6 +3343,16 @@
       {
        "page": "Pure Endowment",
        "quote": "- **Symbols:** $Z = v^n I$, where $I$ indicates survival of $(x)$ to age $x+n$ and is a Bernoulli variable with probability ${}_np_x$."
+      },
+      {
+       "page": "Pure Endowment",
+       "quote": "So $Z = v^n I$, where $I$ indicates survival of $(x)$ to age $x+n$ and is a Bernoulli variable with probability ${}_np_x$.",
+       "relocated": {
+        "from": "- **Symbols:** $Z = v^n I$, where $I$ indicates survival of $(x)$ to age $x+n$ and is a Bernoulli variable with probability ${}_np_x$.",
+        "similarity": 0.968,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3368,6 +3429,16 @@
       {
        "page": "Standard Actuarial Notation",
        "quote": "Without a bar, $A_x = E[v^{K_x+1}]$ pays at the end of the year of death."
+      },
+      {
+       "page": "Whole Life Insurance",
+       "quote": "$$A_x = \\sum_{k=0}^{\\infty} v^{k+1}\\,{}_kp_x\\,q_{x+k}$$",
+       "relocated": {
+        "from": "$$A_x = \\sum_{k=0}^{\\infty} v^{k+1}\\,{_k}p_x\\,q_{x+k}$$",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3993,6 +4064,16 @@
       {
        "page": "Standard Actuarial Notation",
        "quote": "$A^1_{x:\\overline{n}|}$ is [[Term Life Insurance|term]] (the 1 over $x$ says the benefit is paid only if $x$ fails first, before $n$ ends)"
+      },
+      {
+       "page": "Standard Actuarial Notation",
+       "quote": "$A^1_{x:\\overline{n}|}$ is [[Term Life Insurance|term]] insurance (the 1 over $x$ says the benefit is paid only if $x$ fails first, before $n$ ends).",
+       "relocated": {
+        "from": "$A^1_{x:\\overline{n}|}$ is [[Term Life Insurance|term]] (the 1 over $x$ says the benefit is paid only if $x$ fails first, before $n$ ends)",
+        "similarity": 0.962,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4197,7 +4278,18 @@
      "statement": "If a random variable Y is a decreasing function of T, the p-th percentile of Y equals the function evaluated at the (1−p)-th percentile of T, so the 90th percentile of Y corresponds to the 10th percentile of T.",
      "concept": "Percentiles of Transformed Random Variables",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Future Lifetime Random Variable",
+       "quote": "If $Y = g(T_x)$ with $g$ decreasing, a large value of $Y$ comes from an early death. So the $p$-th percentile of $Y$ is $g(t)$ at the $t$ with ${}_tp_x = p$, which is the $(1-p)$-th percentile of $T_x$.",
+       "relocated": {
+        "from": "If $Y = g(T_x)$ with $g$ decreasing, a large value of $Y$ comes from an early death. So the $p$-th percentile of $Y$ is $g(t)$ at the $t$ with $\\Pr(T_x > t) = {}_tp_x = p$, which is the $(1-p)$-th percentile of $T_x$.",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Future Lifetime Random Variable",
@@ -5606,6 +5698,16 @@
       {
        "page": "Life Annuity",
        "quote": "$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - v^n\\,{_n}p_x\\,\\ddot{a}_{x+n}$"
+      },
+      {
+       "page": "Life Annuity",
+       "quote": "$$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - {}_nE_x\\,\\ddot{a}_{x+n}$$",
+       "relocated": {
+        "from": "$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - v^n\\,{_n}p_x\\,\\ddot{a}_{x+n}$",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5779,6 +5881,16 @@
       {
        "page": "Life Annuity",
        "quote": "$$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{_k}p_x$$"
+      },
+      {
+       "page": "Life Annuity",
+       "quote": "$$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{}_kp_x$$",
+       "relocated": {
+        "from": "$$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{_k}p_x$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5909,6 +6021,16 @@
       {
        "page": "Pure Endowment",
        "quote": "Dividing by ${}_nE_x$ accumulates instead, so the actuarial accumulated value of an annuity is $\\ddot{s}_{x:\\overline{n}|} = \\ddot{a}_{x:\\overline{n}|}/{}_nE_x$."
+      },
+      {
+       "page": "Pure Endowment",
+       "quote": "Dividing by ${}_nE_x$ accumulates with interest and survivorship instead, so the actuarial accumulated value of an annuity is $\\ddot{s}_{x:\\overline{n}|} = \\ddot{a}_{x:\\overline{n}|}/{}_nE_x$.",
+       "relocated": {
+        "from": "Dividing by ${}_nE_x$ accumulates instead, so the actuarial accumulated value of an annuity is $\\ddot{s}_{x:\\overline{n}|} = \\ddot{a}_{x:\\overline{n}|}/{}_nE_x$.",
+        "similarity": 0.912,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6035,6 +6157,16 @@
       {
        "page": "Linear Combinations of Random Variables",
        "quote": "The variance formula holds in general too; the [[Covariance]] terms drop out whenever the $X_i$ are pairwise uncorrelated. [[Independent Random Variables|Independent]] variables are always uncorrelated, but zero covariance does not by itself imply independence."
+      },
+      {
+       "page": "Portfolio Percentile Principle",
+       "quote": "The losses are independent and identically distributed, so $E[L] = N\\,E[L_0]$ and $\\text{SD}(L) = \\sqrt{N}\\,\\text{SD}(L_0)$.",
+       "relocated": {
+        "from": "and the losses are independent and identically distributed, so $E[L] = N\\,E[L_0]$ and $\\text{SD}(L) = \\sqrt{N}\\,\\text{SD}(L_0)$.",
+        "similarity": 0.984,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6098,6 +6230,16 @@
       {
        "page": "Life Annuity",
        "quote": "$$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{_k}p_x$$"
+      },
+      {
+       "page": "Life Annuity",
+       "quote": "$$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{}_kp_x$$",
+       "relocated": {
+        "from": "$$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{_k}p_x$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6343,7 +6485,18 @@
      "statement": "Equation of value at time n: if premium accumulations at the valuation interest rate fund the return-of-premium death benefits, then the premiums of survivors accumulated to the end of the term must fund the endowment benefit, so π·s¨_{n|} = endowment amount.",
      "concept": "Equation of Value",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Equivalence Principle",
+       "quote": "These death benefits fund themselves, so for an $n$-year endowment insurance with this death benefit and an endowment of $E$, the equation of value reduces to $P\\,\\ddot{s}_{\\overline{n}|} = E$, and mortality drops out.",
+       "relocated": {
+        "from": "These death benefits are self-funding, so for an $n$-year endowment insurance with this death benefit and an endowment of $E$, the equation of value reduces to $P\\,\\ddot{s}_{\\overline{n}|} = E$, and mortality drops out.",
+        "similarity": 0.947,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Equivalence Principle",
@@ -6550,6 +6703,16 @@
       {
        "page": "Life Annuity",
        "quote": "$$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{_k}p_x$$"
+      },
+      {
+       "page": "Life Annuity",
+       "quote": "$$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{}_kp_x$$",
+       "relocated": {
+        "from": "$$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{_k}p_x$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6850,6 +7013,16 @@
       {
        "page": "Life Annuity",
        "quote": "$\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^k\\,{_k}p_x$"
+      },
+      {
+       "page": "Whole Life Insurance",
+       "quote": "$$A_x = \\sum_{k=0}^{\\infty} v^{k+1}\\,{}_kp_x\\,q_{x+k}$$",
+       "relocated": {
+        "from": "$A_x = \\sum_{k=0}^{\\infty} v^{k+1}\\,{_k}p_x\\,q_{x+k}$",
+        "similarity": 0.963,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7156,6 +7329,16 @@
       {
        "page": "Standard Actuarial Notation",
        "quote": "$A^1_{x:\\overline{n}|}$ is [[Term Life Insurance|term]] (the 1 over $x$ says the benefit is paid only if $x$ fails first, before $n$ ends)"
+      },
+      {
+       "page": "Standard Actuarial Notation",
+       "quote": "$A^1_{x:\\overline{n}|}$ is [[Term Life Insurance|term]] insurance (the 1 over $x$ says the benefit is paid only if $x$ fails first, before $n$ ends).",
+       "relocated": {
+        "from": "$A^1_{x:\\overline{n}|}$ is [[Term Life Insurance|term]] (the 1 over $x$ says the benefit is paid only if $x$ fails first, before $n$ ends)",
+        "similarity": 0.962,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7492,6 +7675,16 @@
       {
        "page": "Term Life Insurance",
        "quote": "A FAM question can require $A^{1}_{x:\\overline{n}|}$ to be built from whole life and pure endowment values, as in the first example, because the SULT tabulates $A_x$, ${}^2A_x$ and ${}_nE_x$ rather than term insurance values."
+      },
+      {
+       "page": "Term Life Insurance",
+       "quote": "A FAM question can require $A^{1}_{x:\\overline{n}|}$ to be built from whole life and pure endowment values, because the SULT tabulates $A_x$, ${}^2A_x$ and ${}_nE_x$ rather than term insurance values.",
+       "relocated": {
+        "from": "A FAM question can require $A^{1}_{x:\\overline{n}|}$ to be built from whole life and pure endowment values, as in the first example, because the SULT tabulates $A_x$, ${}^2A_x$ and ${}_nE_x$ rather than term insurance values.",
+        "similarity": 0.941,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -7908,6 +8101,16 @@
       {
        "page": "Term Life Insurance",
        "quote": "where ${}_nE_x = v^n\\,{}_np_x$ is the [[Pure Endowment|pure endowment]] factor."
+      },
+      {
+       "page": "Term Life Insurance",
+       "quote": "${}_nE_x = v^n\\,{}_np_x$ is the [[Pure Endowment|pure endowment]] factor.",
+       "relocated": {
+        "from": "where ${}_nE_x = v^n\\,{}_np_x$ is the [[Pure Endowment|pure endowment]] factor.",
+        "similarity": 0.961,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7963,6 +8166,16 @@
       {
        "page": "Life Annuity",
        "quote": "$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - v^n\\,{_n}p_x\\,\\ddot{a}_{x+n}$"
+      },
+      {
+       "page": "Life Annuity",
+       "quote": "$$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - {}_nE_x\\,\\ddot{a}_{x+n}$$",
+       "relocated": {
+        "from": "$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - v^n\\,{_n}p_x\\,\\ddot{a}_{x+n}$",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7993,6 +8206,16 @@
       {
        "page": "Term Life Insurance",
        "quote": "where ${}_nE_x = v^n\\,{}_np_x$ is the [[Pure Endowment|pure endowment]] factor."
+      },
+      {
+       "page": "Term Life Insurance",
+       "quote": "${}_nE_x = v^n\\,{}_np_x$ is the [[Pure Endowment|pure endowment]] factor.",
+       "relocated": {
+        "from": "where ${}_nE_x = v^n\\,{}_np_x$ is the [[Pure Endowment|pure endowment]] factor.",
+        "similarity": 0.961,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8419,6 +8642,16 @@
       {
        "page": "Pure Endowment",
        "quote": "**Symbols:** $Z = v^n I$, where $I$ indicates survival of $(x)$ to age $x+n$ and is a Bernoulli variable with probability ${}_np_x$."
+      },
+      {
+       "page": "Pure Endowment",
+       "quote": "So $Z = v^n I$, where $I$ indicates survival of $(x)$ to age $x+n$ and is a Bernoulli variable with probability ${}_np_x$.",
+       "relocated": {
+        "from": "**Symbols:** $Z = v^n I$, where $I$ indicates survival of $(x)$ to age $x+n$ and is a Bernoulli variable with probability ${}_np_x$.",
+        "similarity": 0.976,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8538,6 +8771,16 @@
       {
        "page": "Life Insurance",
        "quote": "Actuarially it is valued through its present value [[Random Variable|random variable]] $Z$, whose [[Expected Value|expected value]] is the expected present value (EPV) written $A$ in standard actuarial notation."
+      },
+      {
+       "page": "Life Insurance",
+       "quote": "It is valued through its present value [[Random Variable|random variable]] $Z$, whose [[Expected Value|expected value]] is the expected present value (EPV) written $A$ in standard actuarial notation.",
+       "relocated": {
+        "from": "Actuarially it is valued through its present value [[Random Variable|random variable]] $Z$, whose [[Expected Value|expected value]] is the expected present value (EPV) written $A$ in standard actuarial notation.",
+        "similarity": 0.971,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8886,6 +9129,16 @@
       {
        "page": "Pure Endowment",
        "quote": "A UDD factor such as $i/\\delta$ applies only to death benefits."
+      },
+      {
+       "page": "Endowment Insurance",
+       "quote": "$$\\bar{A}_{x:\\overline{n}|} = \\frac{i}{\\delta}A^{1}_{x:\\overline{n}|} + {}_nE_x$$",
+       "relocated": {
+        "from": "$\\bar{A}_{x:\\overline{n}|} = \\frac{i}{\\delta}A^{1}_{x:\\overline{n}|} + {}_nE_x$.",
+        "similarity": 0.981,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -9345,7 +9598,18 @@
      "statement": "When the loss L is a monotone decreasing function of T, the p-th percentile of L equals L evaluated at the (1-p) quantile of T, i.e. at the t with Pr(T > t) = 1-p.",
      "concept": "Percentiles of a Loss Random Variable",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Future Lifetime Random Variable",
+       "quote": "If $Y = g(T_x)$ with $g$ decreasing, a large value of $Y$ comes from an early death. So the $p$-th percentile of $Y$ is $g(t)$ at the $t$ with ${}_tp_x = p$, which is the $(1-p)$-th percentile of $T_x$.",
+       "relocated": {
+        "from": "If $Y = g(T_x)$ with $g$ decreasing, a large value of $Y$ comes from an early death. So the $p$-th percentile of $Y$ is $g(t)$ at the $t$ with $\\Pr(T_x > t) = {}_tp_x = p$, which is the $(1-p)$-th percentile of $T_x$.",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Future Lifetime Random Variable",
@@ -10153,6 +10417,16 @@
       {
        "page": "Life Annuity",
        "quote": "$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - v^n\\,{_n}p_x\\,\\ddot{a}_{x+n}$"
+      },
+      {
+       "page": "Life Annuity",
+       "quote": "$$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - {}_nE_x\\,\\ddot{a}_{x+n}$$",
+       "relocated": {
+        "from": "$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - v^n\\,{_n}p_x\\,\\ddot{a}_{x+n}$",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10584,6 +10858,16 @@
       {
        "page": "Policy Value",
        "quote": "${}_{t+s}V = v^{1-s}[{}_{1-s}q_{x+t+s}(S_{t+1} + E_{t+1}) + {}_{1-s}p_{x+t+s}\\,{}_{t+1}V]$"
+      },
+      {
+       "page": "Policy Value",
+       "quote": "$${}_{t+s}V = v^{1-s}\\left[{}_{1-s}q_{x+t+s}(S_{t+1} + E_{t+1}) + {}_{1-s}p_{x+t+s}\\,{}_{t+1}V\\right]$$",
+       "relocated": {
+        "from": "${}_{t+s}V = v^{1-s}[{}_{1-s}q_{x+t+s}(S_{t+1} + E_{t+1}) + {}_{1-s}p_{x+t+s}\\,{}_{t+1}V]$",
+        "similarity": 0.933,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11438,6 +11722,16 @@
       {
        "page": "Term Life Insurance",
        "quote": "\\ddot{a}_{50:\\overline{10}|} &= 17.0245 - 0.60182(14.9041)"
+      },
+      {
+       "page": "Life Annuity",
+       "quote": "$$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - {}_nE_x\\,\\ddot{a}_{x+n}$$",
+       "relocated": {
+        "from": "$\\ddot{a}_{x:\\overline{n}|} = \\ddot{a}_x - v^n\\,{_n}p_x\\,\\ddot{a}_{x+n}$",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -11705,6 +11999,16 @@
       {
        "page": "Variance",
        "quote": "\\text{Var}(aX + b) = a^2 \\text{Var}(X)"
+      },
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$",
+       "relocated": {
+        "from": "\\text{Var}(aX + b) = a^2 \\text{Var}(X)",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12035,6 +12339,16 @@
       {
        "page": "Term Life Insurance",
        "quote": "where ${}_nE_x = v^n\\,{}_np_x$ is the [[Pure Endowment|pure endowment]] factor."
+      },
+      {
+       "page": "Term Life Insurance",
+       "quote": "${}_nE_x = v^n\\,{}_np_x$ is the [[Pure Endowment|pure endowment]] factor.",
+       "relocated": {
+        "from": "where ${}_nE_x = v^n\\,{}_np_x$ is the [[Pure Endowment|pure endowment]] factor.",
+        "similarity": 0.961,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12873,6 +13187,16 @@
       {
        "page": "Life Insurance",
        "quote": "Actuarially it is valued through its present value [[Random Variable|random variable]] $Z$, whose [[Expected Value|expected value]] is the expected present value (EPV) written $A$ in standard actuarial notation."
+      },
+      {
+       "page": "Life Insurance",
+       "quote": "It is valued through its present value [[Random Variable|random variable]] $Z$, whose [[Expected Value|expected value]] is the expected present value (EPV) written $A$ in standard actuarial notation.",
+       "relocated": {
+        "from": "Actuarially it is valued through its present value [[Random Variable|random variable]] $Z$, whose [[Expected Value|expected value]] is the expected present value (EPV) written $A$ in standard actuarial notation.",
+        "similarity": 0.971,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13210,6 +13534,16 @@
       {
        "page": "Policy Value",
        "quote": "${}_{t+s}V = v^{1-s}[{}_{1-s}q_{x+t+s}(S_{t+1} + E_{t+1}) + {}_{1-s}p_{x+t+s}\\,{}_{t+1}V]$"
+      },
+      {
+       "page": "Policy Value",
+       "quote": "$${}_{t+s}V = v^{1-s}\\left[{}_{1-s}q_{x+t+s}(S_{t+1} + E_{t+1}) + {}_{1-s}p_{x+t+s}\\,{}_{t+1}V\\right]$$",
+       "relocated": {
+        "from": "${}_{t+s}V = v^{1-s}[{}_{1-s}q_{x+t+s}(S_{t+1} + E_{t+1}) + {}_{1-s}p_{x+t+s}\\,{}_{t+1}V]$",
+        "similarity": 0.933,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -13471,6 +13805,16 @@
       {
        "page": "Expense Provisions",
        "quote": "[[Variable Expenses]] move proportionally with premium — premium taxes and commissions are Werner's examples."
+      },
+      {
+       "page": "Expenses",
+       "quote": "$\\text{TM}$ is the tax multiplier. It carries premium taxes and assessments, which are levied on whatever premium is finally charged.",
+       "relocated": {
+        "from": "The tax multiplier carries premium taxes and assessments, which are levied on whatever premium is finally charged.",
+        "similarity": 0.923,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -14369,6 +14713,16 @@
       {
        "page": "Truncation",
        "quote": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$"
+      },
+      {
+       "page": "Truncation",
+       "quote": "Setting $l'(\\theta) = -2/\\theta + 3/\\theta^2$ to 0 gives $\\hat{\\theta} = 3/2 = 1.5$.",
+       "relocated": {
+        "from": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$",
+        "similarity": 0.911,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -14724,6 +15078,16 @@
       {
        "page": "Maximum Likelihood Estimation",
        "quote": "$$L(\\theta) = \\prod_{i=1}^n f(x_i \\mid \\theta)$$"
+      },
+      {
+       "page": "Maximum Likelihood Estimation",
+       "quote": "$$L(\\theta) = \\prod_{i=1}^{n} f(x_i \\mid \\theta)$$",
+       "relocated": {
+        "from": "$$L(\\theta) = \\prod_{i=1}^n f(x_i \\mid \\theta)$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -14782,6 +15146,16 @@
       {
        "page": "Pareto Distribution",
        "quote": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$"
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "$$E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{u + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+       "relocated": {
+        "from": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -15083,6 +15457,16 @@
       {
        "page": "Compound Poisson Process",
        "quote": "this falls out of the compound-variance formula $\\text{Var}(S) = E[N]\\text{Var}(X) + \\text{Var}(N)E[X]^2$ with $E[N] = \\text{Var}(N) = \\lambda t$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15317,6 +15701,16 @@
       {
        "page": "Compound Poisson Process",
        "quote": "this falls out of the compound-variance formula $\\text{Var}(S) = E[N]\\text{Var}(X) + \\text{Var}(N)E[X]^2$ with $E[N] = \\text{Var}(N) = \\lambda t$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15444,6 +15838,16 @@
       {
        "page": "Inflation",
        "quote": "inflating losses against a fixed deductible $d$ is equivalent to holding losses fixed and **lowering the deductible** to $d/(1+r)$."
+      },
+      {
+       "page": "Inflation",
+       "quote": "$$E[(X' - d)_+] = (1 + r)\\,E\\!\\left[\\left(X - \\tfrac{d}{1 + r}\\right)_+\\right]$$",
+       "relocated": {
+        "from": "$$E[(X' - d)_+] = (1+r)\\,E\\!\\left[\\left(X - \\tfrac{d}{1+r}\\right)_+\\right]$$",
+        "similarity": 0.974,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15559,6 +15963,16 @@
       {
        "page": "Aggregate Loss Model",
        "quote": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15826,6 +16240,16 @@
       {
        "page": "Aggregate Loss Model",
        "quote": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -16142,6 +16566,16 @@
       {
        "page": "Aggregate Loss Model",
        "quote": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -16201,6 +16635,16 @@
       {
        "page": "Limited Expected Value",
        "quote": "\\dfrac{\\theta}{\\alpha-1}\\!\\left[1 - \\left(\\dfrac{\\theta}{\\theta+u}\\right)^{\\alpha-1}\\right]"
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "$$E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{u + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+       "relocated": {
+        "from": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -16289,6 +16733,16 @@
       {
        "page": "Aggregate Loss Model",
        "quote": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -16413,6 +16867,16 @@
       {
        "page": "Pareto Distribution",
        "quote": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$"
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "$$E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{u + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+       "relocated": {
+        "from": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -16517,6 +16981,16 @@
       {
        "page": "Pareto Distribution",
        "quote": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$"
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "$$E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{u + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+       "relocated": {
+        "from": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -16555,6 +17029,16 @@
       {
        "page": "Maximum Likelihood Estimation",
        "quote": "$$L(\\theta) = \\prod_{i=1}^n f(x_i \\mid \\theta)$$"
+      },
+      {
+       "page": "Maximum Likelihood Estimation",
+       "quote": "$$L(\\theta) = \\prod_{i=1}^{n} f(x_i \\mid \\theta)$$",
+       "relocated": {
+        "from": "$$L(\\theta) = \\prod_{i=1}^n f(x_i \\mid \\theta)$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -16572,6 +17056,16 @@
       {
        "page": "Truncation",
        "quote": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$."
+      },
+      {
+       "page": "Truncation",
+       "quote": "Setting $l'(\\theta) = -2/\\theta + 3/\\theta^2$ to 0 gives $\\hat{\\theta} = 3/2 = 1.5$.",
+       "relocated": {
+        "from": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$.",
+        "similarity": 0.918,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -16745,6 +17239,16 @@
       {
        "page": "Truncation",
        "quote": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$."
+      },
+      {
+       "page": "Truncation",
+       "quote": "Setting $l'(\\theta) = -2/\\theta + 3/\\theta^2$ to 0 gives $\\hat{\\theta} = 3/2 = 1.5$.",
+       "relocated": {
+        "from": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$.",
+        "similarity": 0.918,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -16800,6 +17304,16 @@
       {
        "page": "Truncation",
        "quote": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$."
+      },
+      {
+       "page": "Truncation",
+       "quote": "Setting $l'(\\theta) = -2/\\theta + 3/\\theta^2$ to 0 gives $\\hat{\\theta} = 3/2 = 1.5$.",
+       "relocated": {
+        "from": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$.",
+        "similarity": 0.918,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -17075,6 +17589,16 @@
       {
        "page": "Aggregate Loss Model",
        "quote": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -17477,6 +18001,16 @@
       {
        "page": "Censoring",
        "quote": "An observation that is **not** censored (the exact value is known) contributes $f(x|\\theta)$ to the likelihood"
+      },
+      {
+       "page": "Maximum Likelihood Estimation",
+       "quote": "$$L(\\theta) = \\prod_{i=1}^{n} f(x_i \\mid \\theta)$$",
+       "relocated": {
+        "from": "$$L(\\theta) = \\prod_{i=1}^n f(x_i \\mid \\theta)$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -17545,6 +18079,16 @@
       {
        "page": "Limited Expected Value",
        "quote": "| Pareto$(\\alpha, \\theta)$, $\\alpha \\neq 1$ | $\\dfrac{\\theta}{\\alpha-1}\\!\\left[1 - \\left(\\dfrac{\\theta}{\\theta+u}\\right)^{\\alpha-1}\\right]$ |"
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "$$E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{u + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+       "relocated": {
+        "from": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -17603,6 +18147,16 @@
       {
        "page": "Scale and Shape Parameters",
        "quote": "With a fixed deductible $d$, either inflate $\\theta$ to $(1+r)\\theta$ or keep $\\theta$ and deflate the deductible to $d/(1+r)$, then multiply by $1 + r$."
+      },
+      {
+       "page": "Scale and Shape Parameters",
+       "quote": "With a fixed deductible $d$, either inflate $\\theta$ to $(1+r)\\theta$, or keep $\\theta$, deflate the deductible to $d/(1+r)$ and multiply the result by $1 + r$.",
+       "relocated": {
+        "from": "With a fixed deductible $d$, either inflate $\\theta$ to $(1+r)\\theta$ or keep $\\theta$ and deflate the deductible to $d/(1+r)$, then multiply by $1 + r$.",
+        "similarity": 0.927,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -17908,6 +18462,16 @@
       {
        "page": "Truncation",
        "quote": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$."
+      },
+      {
+       "page": "Truncation",
+       "quote": "Setting $l'(\\theta) = -2/\\theta + 3/\\theta^2$ to 0 gives $\\hat{\\theta} = 3/2 = 1.5$.",
+       "relocated": {
+        "from": "Solving $\\ell'(\\theta) = -2/\\theta + 3/\\theta^2 = 0$ gives $\\hat{\\theta} = 3/2 = 1.5$.",
+        "similarity": 0.918,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -18179,6 +18743,16 @@
       {
        "page": "Compound Poisson Process",
        "quote": "$\\text{Var}(S) = E[N]\\text{Var}(X) + \\text{Var}(N)E[X]^2$ with $E[N] = \\text{Var}(N) = \\lambda t$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -18240,6 +18814,16 @@
       {
        "page": "Deductible",
        "quote": "E[X \\wedge d] = \\sum_{x < d} x\\,p(x) + d\\,P(X \\geq d)"
+      },
+      {
+       "page": "Deductible",
+       "quote": "$$E[X \\wedge d] = \\sum_{x < d} x\\,f(x) + d\\,P(X \\geq d)$$",
+       "relocated": {
+        "from": "E[X \\wedge d] = \\sum_{x < d} x\\,p(x) + d\\,P(X \\geq d)",
+        "similarity": 0.945,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -18308,6 +18892,16 @@
       {
        "page": "Limited Expected Value",
        "quote": "| Pareto$(\\alpha, \\theta)$, $\\alpha \\neq 1$ | $\\dfrac{\\theta}{\\alpha-1}\\!\\left[1 - \\left(\\dfrac{\\theta}{\\theta+u}\\right)^{\\alpha-1}\\right]$ |"
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "$$E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{u + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+       "relocated": {
+        "from": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -18439,6 +19033,16 @@
       {
        "page": "Aggregate Loss Model",
        "quote": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -20092,6 +20696,16 @@
       {
        "page": "Aggregate Loss Model",
        "quote": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -20411,6 +21025,16 @@
       {
        "page": "Grouped Data",
        "quote": "With only two groups, the maximum sets $F(c_1 \\mid \\theta) = n_1/n$ for any one-parameter model."
+      },
+      {
+       "page": "Grouped Data",
+       "quote": "With only two groups, the maximum sets $F(c_1 \\mid \\theta) = n_1/n$ for any one-parameter model that can reach it.",
+       "relocated": {
+        "from": "With only two groups, the maximum sets $F(c_1 \\mid \\theta) = n_1/n$ for any one-parameter model.",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -20583,6 +21207,16 @@
       {
        "page": "Moment",
        "quote": "$$\\mu_n' = E[X^n] = \\int_{-\\infty}^{\\infty} x^n f(x)\\,dx$$"
+      },
+      {
+       "page": "Moment",
+       "quote": "$$E[X^n] = \\int_{-\\infty}^{\\infty} x^n f(x)\\,dx$$",
+       "relocated": {
+        "from": "$$\\mu_n' = E[X^n] = \\int_{-\\infty}^{\\infty} x^n f(x)\\,dx$$",
+        "similarity": 0.916,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -21536,6 +22170,16 @@
       {
        "page": "Variance and Standard Deviation",
        "quote": "$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$ and $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$ — a shift $b$ moves the distribution without changing its spread."
+      },
+      {
+       "page": "Risk Measure",
+       "quote": "The standard deviation principle fails monotonicity: with $k = 2$, a 50/50 chance of $0$ or $10$ scores $15$, more than a certain loss of $10$.",
+       "relocated": {
+        "from": "The standard deviation principle fails monotonicity (with $k = 2$, a 50/50 chance of $0$ or $10$ scores $15$ — more than a certain loss of $10$)",
+        "similarity": 0.976,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -21591,6 +22235,16 @@
       {
        "page": "Risk-Neutral Valuation",
        "quote": "Terminal prices are $S_{uu} = 66.125$, $S_{ud} = 51.75$, $S_{dd} = 40.50$, with put payoffs $0$, $2.25$ and $13.50$."
+      },
+      {
+       "page": "Risk-Neutral Valuation",
+       "quote": "The terminal prices are $S_{uu} = 66.125$, $S_{ud} = 51.75$ and $S_{dd} = 40.50$, with put payoffs $0$, $2.25$ and $13.50$.",
+       "relocated": {
+        "from": "Terminal prices are $S_{uu} = 66.125$, $S_{ud} = 51.75$, $S_{dd} = 40.50$, with put payoffs $0$, $2.25$ and $13.50$.",
+        "similarity": 0.962,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -21655,7 +22309,18 @@
      "statement": "For a lognormal stock price model with parameters mu and sigma per year, the log-return over t years has mean mu*t and variance sigma^2*t (parameters scale linearly in time for mean and variance).",
      "concept": "Lognormal Distribution",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Black-Scholes Model",
+       "quote": "A stock or fund said to follow a lognormal distribution with parameters $\\mu$ and $\\sigma$ per year has $\\ln(S_t/S_0) \\sim N(\\mu t, \\sigma^2 t)$. The mean and the variance of the log return both grow in proportion to $t$, so its standard deviation grows with $\\sqrt t$.",
+       "relocated": {
+        "from": "A stock or fund said to follow a lognormal distribution with parameters $\\mu$ and $\\sigma$ per year has $\\ln(S_t/S_0) \\sim N(\\mu t, \\sigma^2 t)$: the mean and the variance of the log return both grow in proportion to $t$, so its standard deviation grows with $\\sqrt t$.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Black-Scholes Model",

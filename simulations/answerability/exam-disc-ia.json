@@ -888,6 +888,16 @@
       {
        "page": "Premium Accounting",
        "quote": "A flat service charge for paying in installments is not premium; it is reported as other income."
+      },
+      {
+       "page": "Premium Accounting",
+       "quote": "A flat service charge for paying in installments is not premium. It is reported as other income.",
+       "relocated": {
+        "from": "A flat service charge for paying in installments is not premium; it is reported as other income.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -1126,6 +1136,16 @@
       {
        "page": "Accounting Standards",
        "quote": "**Recognition (timing).** SAP expenses acquisition costs as incurred; GAAP defers them as DAC;"
+      },
+      {
+       "page": "GAAP",
+       "quote": "GAAP capitalises the incremental costs of *successfully* acquiring contracts, such as commissions and premium taxes, and amortises them in proportion to premium earned. SAP expenses them as incurred.",
+       "relocated": {
+        "from": "GAAP capitalises the incremental costs of *successfully* acquiring contracts — commissions, premium taxes — and amortises them in proportion to premium earned; SAP expenses them as incurred.",
+        "similarity": 0.951,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -1332,6 +1352,16 @@
       {
        "page": "Unearned Premium",
        "quote": "Under SSAP No. 53 the full written premium is recorded on the policy's effective date and placed in the unearned premium reserve at once"
+      },
+      {
+       "page": "Unearned Premium",
+       "quote": "Under SSAP No. 53, the full written premium is recorded on the policy's effective date and placed in the unearned premium reserve at once.",
+       "relocated": {
+        "from": "Under SSAP No. 53 the full written premium is recorded on the policy's effective date and placed in the unearned premium reserve at once",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1349,6 +1379,16 @@
       {
        "page": "Written Premium",
        "quote": "**Advance premium is not written:** Premium paid before the policy's effective date is a liability, not written premium, until coverage begins."
+      },
+      {
+       "page": "Premium Accounting",
+       "quote": "Premium paid before the policy's effective date is a liability, not written premium and not part of the unearned premium reserve, until coverage begins.",
+       "relocated": {
+        "from": "**Advance premium:** Premium paid before the policy's effective date is a liability, not written premium and not part of the unearned premium reserve, until coverage begins.",
+        "similarity": 0.947,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1362,6 +1402,16 @@
       {
        "page": "Premium Accounting",
        "quote": "A flat service charge for paying in installments is not premium; it is reported as other income."
+      },
+      {
+       "page": "Premium Accounting",
+       "quote": "A flat service charge for paying in installments is not premium. It is reported as other income.",
+       "relocated": {
+        "from": "A flat service charge for paying in installments is not premium; it is reported as other income.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2065,6 +2115,16 @@
       {
        "page": "Insurance Contract Characteristics",
        "quote": "The insurer drafts the policy and offers it whole; the buyer accepts or rejects it without bargaining over the wording."
+      },
+      {
+       "page": "Insurance Contract Characteristics",
+       "quote": "The insurer drafts the policy and offers it whole. The buyer accepts or rejects it without bargaining over the wording.",
+       "relocated": {
+        "from": "The insurer drafts the policy and offers it whole; the buyer accepts or rejects it without bargaining over the wording.",
+        "similarity": 0.992,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2562,6 +2622,16 @@
       {
        "page": "Policy Provisions",
        "quote": "Conditions qualify the insurer's promise. The insured must pay the premium, report a loss promptly, protect property from further damage, cooperate and submit proof of loss, and the insurer is relieved of its obligation if the insured fails to comply in a way that matters."
+      },
+      {
+       "page": "Policy Provisions",
+       "quote": "The insured must pay the premium, report a loss promptly, protect property from further damage, cooperate and submit proof of loss, and the insurer is relieved of its obligation if the insured fails to comply in a way that matters.",
+       "relocated": {
+        "from": "Conditions qualify the insurer's promise. The insured must pay the premium, report a loss promptly, protect property from further damage, cooperate and submit proof of loss, and the insurer is relieved of its obligation if the insured fails to comply in a way that matters.",
+        "similarity": 0.917,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2724,6 +2794,16 @@
       {
        "page": "Replacement Cost",
        "quote": "The requirement is $0.80 \\times 400{,}000 = 320{,}000$, and the insured carries only \\$280,000."
+      },
+      {
+       "page": "Replacement Cost",
+       "quote": "The requirement is $0.80 \\times 400{,}000 = \\$320{,}000$, and the insured carries only \\$280,000.",
+       "relocated": {
+        "from": "The requirement is $0.80 \\times 400{,}000 = 320{,}000$, and the insured carries only \\$280,000.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2834,6 +2914,16 @@
       {
        "page": "Loss Settlement Provisions",
        "quote": "This is the property's value on the insured's accounting records, its cost less accumulated accounting depreciation."
+      },
+      {
+       "page": "Loss Settlement Provisions",
+       "quote": "**Book value** is the property's value on the insured's accounting records, its cost less accumulated accounting depreciation.",
+       "relocated": {
+        "from": "This is the property's value on the insured's accounting records, its cost less accumulated accounting depreciation.",
+        "similarity": 0.941,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4076,6 +4166,16 @@
       {
        "page": "Types of Annuities",
        "quote": "$g$ the minimum guaranteed rate stated in the contract"
+      },
+      {
+       "page": "Types of Annuities",
+       "quote": "$g$ is the minimum guaranteed rate stated in the contract.",
+       "relocated": {
+        "from": "$g$ the minimum guaranteed rate stated in the contract",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4783,6 +4883,16 @@
       {
        "page": "Directors and Officers Liability Insurance",
        "quote": "**Side B, corporate reimbursement:** Side B reimburses the organization for what it pays to indemnify its directors and officers under its bylaws or by contract. The organization bears the retention, so in practice Side B acts as balance sheet protection for the company."
+      },
+      {
+       "page": "Directors and Officers Liability Insurance",
+       "quote": "**Side B, corporate reimbursement.** Side B reimburses the organization for what it pays to indemnify its directors and officers under its bylaws or by contract. The organization bears a retention, so in practice Side B protects the company's balance sheet.",
+       "relocated": {
+        "from": "**Side B, corporate reimbursement:** Side B reimburses the organization for what it pays to indemnify its directors and officers under its bylaws or by contract. The organization bears the retention, so in practice Side B acts as balance sheet protection for the company.",
+        "similarity": 0.904,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4843,6 +4953,16 @@
       {
        "page": "Employment Practices Liability Insurance",
        "quote": "A claim usually includes an administrative charge before a government agency, such as a charge of discrimination, as well as a lawsuit or a written demand."
+      },
+      {
+       "page": "Employment Practices Liability Insurance",
+       "quote": "A claim usually includes an administrative charge filed with a government agency, such as a charge of discrimination, as well as a lawsuit or a written demand.",
+       "relocated": {
+        "from": "A claim usually includes an administrative charge before a government agency, such as a charge of discrimination, as well as a lawsuit or a written demand.",
+        "similarity": 0.955,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4886,6 +5006,16 @@
       {
        "page": "Employment Practices Liability Insurance",
        "quote": "Wage and hour claims, such as unpaid overtime, are usually excluded or covered only for defense under a sublimit."
+      },
+      {
+       "page": "Employment Practices Liability Insurance",
+       "quote": "Wage and hour claims, such as unpaid overtime, are usually excluded or covered only for defense costs under a sublimit.",
+       "relocated": {
+        "from": "Wage and hour claims, such as unpaid overtime, are usually excluded or covered only for defense under a sublimit.",
+        "similarity": 0.974,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -5032,6 +5162,16 @@
       {
        "page": "Environmental Insurance",
        "quote": "because the risk is the uncertainty in how much contamination there is and how long it takes to remove, not whether a loss occurs."
+      },
+      {
+       "page": "Environmental Insurance",
+       "quote": "The risk it covers is the uncertainty in how much contamination there is and how long it takes to remove, not whether a loss occurs.",
+       "relocated": {
+        "from": "because the risk is the uncertainty in how much contamination there is and how long it takes to remove, not whether a loss occurs.",
+        "similarity": 0.931,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -5238,6 +5378,16 @@
       {
        "page": "International Insurance",
        "quote": "A global program has a master policy issued to the parent in its home country and local admitted policies in each country, written by the lead insurer's own offices or network partners."
+      },
+      {
+       "page": "International Insurance",
+       "quote": "A controlled master program, or global program, has a master policy issued to the parent in its home country and local admitted policies in each country, written by the lead insurer's own offices or network partners.",
+       "relocated": {
+        "from": "A global program has a master policy issued to the parent in its home country and local admitted policies in each country, written by the lead insurer's own offices or network partners.",
+        "similarity": 0.923,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6626,6 +6776,16 @@
       {
        "page": "State and Federal Insurance Regulation",
        "quote": "The **domiciliary** state carries the solvency load — financial examinations, [[Risk-Based Capital]], holding-company filings, receivership — and other states rely on its work, which is what the NAIC **accreditation** program exists to make safe ([[Solvency Monitoring]])."
+      },
+      {
+       "page": "State and Federal Insurance Regulation",
+       "quote": "The **domiciliary** state carries the solvency load: financial examinations, [[Risk-Based Capital]], holding-company filings and receivership. Other states rely on its work, which is what the NAIC **accreditation** program exists to make safe ([[Solvency Monitoring]]).",
+       "relocated": {
+        "from": "The **domiciliary** state carries the solvency load — financial examinations, [[Risk-Based Capital]], holding-company filings, receivership — and other states rely on its work, which is what the NAIC **accreditation** program exists to make safe ([[Solvency Monitoring]]).",
+        "similarity": 0.971,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7071,6 +7231,16 @@
       {
        "page": "Solvency Monitoring",
        "quote": "Regulators usually act on a finding of **hazardous financial condition** — adverse analysis or exam results, a failing reinsurer, unfit management, missing information — often well before RBC is breached. RBC adds automatic authority with limited court involvement."
+      },
+      {
+       "page": "Solvency Monitoring",
+       "quote": "Regulators usually act on a finding of **hazardous financial condition**, such as adverse analysis or exam results, a failing reinsurer, unfit management or missing information, often well before RBC is breached. RBC adds automatic authority with limited court involvement.",
+       "relocated": {
+        "from": "Regulators usually act on a finding of **hazardous financial condition** — adverse analysis or exam results, a failing reinsurer, unfit management, missing information — often well before RBC is breached. RBC adds automatic authority with limited court involvement.",
+        "similarity": 0.97,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7097,6 +7267,16 @@
       {
        "page": "Solvency Monitoring",
        "quote": "**Off-site analysis.** The domiciliary state reviews each domestic insurer quarterly using the NAIC *Financial Analysis Handbook*'s stair-step approach — deeper work for weaker or more complex insurers."
+      },
+      {
+       "page": "Solvency Monitoring",
+       "quote": "The domiciliary state reviews each domestic insurer quarterly using the NAIC *Financial Analysis Handbook*'s stair-step approach, with deeper work for weaker or more complex insurers.",
+       "relocated": {
+        "from": "**Off-site analysis.** The domiciliary state reviews each domestic insurer quarterly using the NAIC *Financial Analysis Handbook*'s stair-step approach — deeper work for weaker or more complex insurers.",
+        "similarity": 0.934,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7140,6 +7320,16 @@
       {
        "page": "Solvency Monitoring",
        "quote": "A full-scope financial exam at least every five years (three in some states), under the *Financial Condition Examiners Handbook*."
+      },
+      {
+       "page": "Solvency Monitoring",
+       "quote": "A full-scope financial exam is held at least every five years (three in some states), under the *Financial Condition Examiners Handbook*.",
+       "relocated": {
+        "from": "A full-scope financial exam at least every five years (three in some states), under the *Financial Condition Examiners Handbook*.",
+        "similarity": 0.97,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7174,6 +7364,16 @@
       {
        "page": "State Rating Laws",
        "quote": "**Flex rating:** Prior approval is required only for a change of more than a set percentage above, and sometimes below, the rates on file."
+      },
+      {
+       "page": "State Rating Laws",
+       "quote": "Under flex rating, prior approval is required only for a change of more than a set percentage above, and sometimes below, the rates on file.",
+       "relocated": {
+        "from": "**Flex rating:** Prior approval is required only for a change of more than a set percentage above, and sometimes below, the rates on file.",
+        "similarity": 0.971,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7263,6 +7463,16 @@
       {
        "page": "State Rating Laws",
        "quote": "in a noncompetitive market it is excessive if it is likely to produce a profit unreasonably high for the insurance provided or if expenses are unreasonably high for the services rendered."
+      },
+      {
+       "page": "State Rating Laws",
+       "quote": "In a noncompetitive market it is excessive if it is likely to produce a profit unreasonably high for the insurance provided, or if expenses are unreasonably high for the services rendered.",
+       "relocated": {
+        "from": "in a noncompetitive market it is excessive if it is likely to produce a profit unreasonably high for the insurance provided or if expenses are unreasonably high for the services rendered.",
+        "similarity": 0.997,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7408,6 +7618,16 @@
       {
        "page": "Insurance Contract Characteristics",
        "quote": "The insurer drafts the policy and offers it whole; the buyer accepts or rejects it without bargaining over the wording."
+      },
+      {
+       "page": "Insurance Contract Characteristics",
+       "quote": "The insurer drafts the policy and offers it whole. The buyer accepts or rejects it without bargaining over the wording.",
+       "relocated": {
+        "from": "The insurer drafts the policy and offers it whole; the buyer accepts or rejects it without bargaining over the wording.",
+        "similarity": 0.992,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7595,6 +7815,16 @@
       {
        "page": "State Market Conduct Regulation",
        "quote": "Any illustration, sales presentation, omission or comparison that misrepresents a policy's benefits, terms or dividends, misrepresents an insurer's financial condition, or misrepresents in order to induce someone to buy, lapse, forfeit, exchange, convert or surrender a policy is prohibited."
+      },
+      {
+       "page": "State Market Conduct Regulation",
+       "quote": "| Misrepresentation | Any illustration, sales presentation, omission or comparison that misrepresents a policy's benefits, terms or dividends, misrepresents an insurer's financial condition, or misrepresents in order to induce someone to buy, lapse, forfeit, exchange, convert or surrender a policy |",
+       "relocated": {
+        "from": "Any illustration, sales presentation, omission or comparison that misrepresents a policy's benefits, terms or dividends, misrepresents an insurer's financial condition, or misrepresents in order to induce someone to buy, lapse, forfeit, exchange, convert or surrender a policy is prohibited.",
+        "similarity": 0.937,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7666,6 +7896,16 @@
       {
        "page": "State and Federal Insurance Regulation",
        "quote": "The Federal Arbitration Act is a statute of general application — it does not specifically relate to the business of insurance."
+      },
+      {
+       "page": "State and Federal Insurance Regulation",
+       "quote": "The Federal Arbitration Act is a statute of general application, because it does not specifically relate to the business of insurance.",
+       "relocated": {
+        "from": "The Federal Arbitration Act is a statute of general application — it does not specifically relate to the business of insurance.",
+        "similarity": 0.966,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7696,6 +7936,16 @@
       {
        "page": "History of Insurance Regulation",
        "quote": "In *United States v. South-Eastern Underwriters Association* the Justice Department prosecuted a fire-insurance rating bureau for price-fixing and boycotting; the Court held that insurance conducted across state lines **is** interstate commerce, subject to the Sherman Act."
+      },
+      {
+       "page": "History of Insurance Regulation",
+       "quote": "South-Eastern Underwriters Association* the Justice Department prosecuted a fire-insurance rating bureau for price-fixing and boycotting. The Court held that insurance conducted across state lines **is** interstate commerce, subject to the Sherman Act.",
+       "relocated": {
+        "from": "In *United States v. South-Eastern Underwriters Association* the Justice Department prosecuted a fire-insurance rating bureau for price-fixing and boycotting; the Court held that insurance conducted across state lines **is** interstate commerce, subject to the Sherman Act.",
+        "similarity": 0.956,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -7841,6 +8091,16 @@
       {
        "page": "State Market Conduct Regulation",
        "quote": "Any illustration, sales presentation, omission or comparison that misrepresents a policy's benefits, terms or dividends, misrepresents an insurer's financial condition, or misrepresents in order to induce someone to buy, lapse, forfeit, exchange, convert or surrender a policy is prohibited."
+      },
+      {
+       "page": "State Market Conduct Regulation",
+       "quote": "| Misrepresentation | Any illustration, sales presentation, omission or comparison that misrepresents a policy's benefits, terms or dividends, misrepresents an insurer's financial condition, or misrepresents in order to induce someone to buy, lapse, forfeit, exchange, convert or surrender a policy |",
+       "relocated": {
+        "from": "Any illustration, sales presentation, omission or comparison that misrepresents a policy's benefits, terms or dividends, misrepresents an insurer's financial condition, or misrepresents in order to induce someone to buy, lapse, forfeit, exchange, convert or surrender a policy is prohibited.",
+        "similarity": 0.937,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -7999,6 +8259,16 @@
       {
        "page": "Personal Auto Policy",
        "quote": "a \"family member\" is a resident of the household related by blood, marriage or adoption."
+      },
+      {
+       "page": "PAP Liability Coverage",
+       "quote": "**\"Family member\"** is a resident of the household related by blood, marriage or adoption, including a ward or foster child.",
+       "relocated": {
+        "from": "A \"family member\" is a resident of the household related by blood, marriage or adoption, including a ward or foster child.",
+        "similarity": 0.992,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8101,6 +8371,16 @@
       {
        "page": "Personal Auto Policy",
        "quote": "Liability insurance follows the car first, so the owner's policy is primary, and the insured's PAP is excess over it for an auto the insured doesn't own."
+      },
+      {
+       "page": "PAP Liability Coverage",
+       "quote": "For a vehicle the named insured does not own, including a temporary substitute, Part A is excess over any other collectible insurance.",
+       "relocated": {
+        "from": "For a vehicle the named insured does not own, including a temporary substitute, it is excess over any other collectible insurance.",
+        "similarity": 0.977,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8237,6 +8517,16 @@
       {
        "page": "Uninsured Motorists Coverage",
        "quote": "When similar coverage applies under other policies, the insured's total recovery may not exceed the highest applicable limit for any one vehicle."
+      },
+      {
+       "page": "Uninsured Motorists Coverage",
+       "quote": "When similar coverage applies under other policies, the insured's total recovery may not exceed the highest applicable limit for any one vehicle, primary or excess.",
+       "relocated": {
+        "from": "When similar coverage applies under other policies, the insured's total recovery may not exceed the highest applicable limit for any one vehicle.",
+        "similarity": 0.939,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8330,6 +8620,16 @@
       {
        "page": "Personal Auto Policy",
        "quote": "The insureds are the named insured and family members in any motor vehicle or as pedestrians struck by one, and anyone occupying the covered auto."
+      },
+      {
+       "page": "Medical Payments Coverage",
+       "quote": "The named insured and family members, while occupying any motor vehicle designed mainly for use on public roads, or a trailer, and while a pedestrian struck by one.",
+       "relocated": {
+        "from": "The named insured and family members are covered while occupying any motor vehicle designed mainly for use on public roads, or a trailer, and while a pedestrian struck by one.",
+        "similarity": 0.962,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8347,6 +8647,16 @@
       {
        "page": "Personal Auto Policy",
        "quote": "The insureds are the named insured and family members in any motor vehicle or as pedestrians struck by one, and anyone occupying the covered auto."
+      },
+      {
+       "page": "Medical Payments Coverage",
+       "quote": "Any other person, only while occupying the named insured's covered auto.",
+       "relocated": {
+        "from": "Any other person is covered only while occupying the named insured's covered auto.",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8895,6 +9205,16 @@
       {
        "page": "Auto Physical Damage Coverage",
        "quote": "Within that, the most paid is \\$1,500 for a non-owned trailer, \\$1,000 for electronic equipment permanently installed where the manufacturer doesn't install such equipment, and \\$1,500 for \"custom equipment\" such as special paint, custom wheels or a height-extending roof."
+      },
+      {
+       "page": "Auto Physical Damage Coverage",
+       "quote": "Within the lesser of ACV and repair cost, the most paid is \\$1,500 for a non-owned trailer, \\$1,000 for electronic equipment permanently installed where the manufacturer doesn't install such equipment, and \\$1,500 for \"custom equipment\" such as special paint, custom wheels or a height-extending roof.",
+       "relocated": {
+        "from": "Within that, the most paid is \\$1,500 for a non-owned trailer, \\$1,000 for electronic equipment permanently installed where the manufacturer doesn't install such equipment, and \\$1,500 for \"custom equipment\" such as special paint, custom wheels or a height-extending roof.",
+        "similarity": 0.949,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9073,6 +9393,16 @@
       {
        "page": "HO-3 Property Coverages",
        "quote": "\\$1,500 for *theft* of jewelry, watches, furs and precious stones;"
+      },
+      {
+       "page": "HO-3 Property Coverages",
+       "quote": "\\$1,500 for *theft* of jewelry, watches, furs and precious stones.",
+       "relocated": {
+        "from": "\\$1,500 for *theft* of jewelry, watches, furs and precious stones;",
+        "similarity": 0.985,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9086,6 +9416,16 @@
       {
        "page": "HO-3 Property Coverages",
        "quote": "\\$2,500 for *theft* of firearms;"
+      },
+      {
+       "page": "HO-3 Property Coverages",
+       "quote": "\\$2,500 for *theft* of firearms.",
+       "relocated": {
+        "from": "\\$2,500 for *theft* of firearms;",
+        "similarity": 0.969,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10015,6 +10355,16 @@
       {
        "page": "HO-3 Liability Exclusions",
        "quote": "has an inboard or inboard-outdrive engine (including a water jet pump) of 50 horsepower or less not owned by an insured, or more than 50 not owned by or rented to an insured;"
+      },
+      {
+       "page": "HO-3 Liability Exclusions",
+       "quote": "Has an inboard or inboard-outdrive engine (including a water jet pump) of 50 horsepower or less not owned by an insured, or more than 50 not owned by or rented to an insured.",
+       "relocated": {
+        "from": "has an inboard or inboard-outdrive engine (including a water jet pump) of 50 horsepower or less not owned by an insured, or more than 50 not owned by or rented to an insured;",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10041,6 +10391,16 @@
       {
        "page": "HO-3 Liability Exclusions",
        "quote": "is a sailboat under 26 feet, or 26 feet or more and not owned by or rented to an insured;"
+      },
+      {
+       "page": "HO-3 Liability Exclusions",
+       "quote": "Is a sailboat under 26 feet, or 26 feet or more and not owned by or rented to an insured.",
+       "relocated": {
+        "from": "is a sailboat under 26 feet, or 26 feet or more and not owned by or rented to an insured;",
+        "similarity": 0.989,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10054,6 +10414,16 @@
       {
        "page": "HO-3 Liability Exclusions",
        "quote": "has an inboard or inboard-outdrive engine (including a water jet pump) of 50 horsepower or less not owned by an insured, or more than 50 not owned by or rented to an insured;"
+      },
+      {
+       "page": "HO-3 Liability Exclusions",
+       "quote": "Has an inboard or inboard-outdrive engine (including a water jet pump) of 50 horsepower or less not owned by an insured, or more than 50 not owned by or rented to an insured.",
+       "relocated": {
+        "from": "has an inboard or inboard-outdrive engine (including a water jet pump) of 50 horsepower or less not owned by an insured, or more than 50 not owned by or rented to an insured;",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -10199,6 +10569,16 @@
       {
        "page": "HO-3 Coverage Conditions",
        "quote": "after 60 days, or at any time on a renewal, only for a material misrepresentation of fact that would have stopped the insurer issuing the policy, or for a substantial change in the risk since issue, with 30 days' notice;"
+      },
+      {
+       "page": "HO-3 Coverage Conditions",
+       "quote": "| After 60 days, or any time on a renewal | A material misrepresentation of fact that would have stopped the insurer issuing the policy, or a substantial change in the risk since issue | At least 30 days |",
+       "relocated": {
+        "from": "after 60 days, or at any time on a renewal, only for a material misrepresentation of fact that would have stopped the insurer issuing the policy, or for a substantial change in the risk since issue, with 30 days' notice;",
+        "similarity": 0.904,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10212,6 +10592,16 @@
       {
        "page": "HO-3 Coverage Conditions",
        "quote": "after 60 days, or at any time on a renewal, only for a material misrepresentation of fact that would have stopped the insurer issuing the policy, or for a substantial change in the risk since issue, with 30 days' notice;"
+      },
+      {
+       "page": "HO-3 Coverage Conditions",
+       "quote": "| After 60 days, or any time on a renewal | A material misrepresentation of fact that would have stopped the insurer issuing the policy, or a substantial change in the risk since issue | At least 30 days |",
+       "relocated": {
+        "from": "after 60 days, or at any time on a renewal, only for a material misrepresentation of fact that would have stopped the insurer issuing the policy, or for a substantial change in the risk since issue, with 30 days' notice;",
+        "similarity": 0.904,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10314,6 +10704,16 @@
       {
        "page": "HO-3 Coverage Conditions",
        "quote": "**Suit against us:** No action can be brought against the insurer unless Section II has been fully complied with. No one may join the insurer as a party to an action against an insured, and no action under Coverage E can be brought until the insured's obligation has been decided by final judgment or by an agreement the insurer signs."
+      },
+      {
+       "page": "HO-3 Coverage Conditions",
+       "quote": "No action can be brought against the insurer unless Section II has been fully complied with. No one may join the insurer as a party to an action against an insured, and no action under Coverage E can be brought until the insured's obligation has been decided by final judgment or by an agreement the insurer signs.",
+       "relocated": {
+        "from": "**Suit against us:** No action can be brought against the insurer unless Section II has been fully complied with. No one may join the insurer as a party to an action against an insured, and no action under Coverage E can be brought until the insured's obligation has been decided by final judgment or by an agreement the insurer signs.",
+        "similarity": 0.974,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10327,6 +10727,16 @@
       {
        "page": "HO-3 Coverage Conditions",
        "quote": "The insurance applies separately to each insured, so an exclusion that applies to one insured does not by itself remove coverage for another, but it does not increase the limit for one occurrence."
+      },
+      {
+       "page": "HO-3 Coverage Conditions",
+       "quote": "The insurance applies separately to each insured, so an exclusion that applies to one insured does not by itself remove coverage for another. Severability does not increase the limit for one occurrence.",
+       "relocated": {
+        "from": "The insurance applies separately to each insured, so an exclusion that applies to one insured does not by itself remove coverage for another, but it does not increase the limit for one occurrence.",
+        "similarity": 0.965,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10468,6 +10878,16 @@
       {
        "page": "Homeowners Endorsements",
        "quote": "Specified additional amount of insurance for Coverage A (HO 04 20) adds a scheduled percentage of the Coverage A limit as extra dwelling insurance, useful when improvements outrun the limit;"
+      },
+      {
+       "page": "Homeowners Endorsements",
+       "quote": "Specified additional amount of insurance for Coverage A (HO 04 20) adds a scheduled percentage of the Coverage A limit as extra dwelling insurance, useful when improvements outrun the limit.",
+       "relocated": {
+        "from": "Specified additional amount of insurance for Coverage A (HO 04 20) adds a scheduled percentage of the Coverage A limit as extra dwelling insurance, useful when improvements outrun the limit;",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -10851,6 +11271,16 @@
       {
        "page": "BPP Covered Property",
        "quote": "- **Improvements and betterments:** These are fixtures, alterations, installations or additions made part of a building the insured occupies but does not own, which the insured acquired or made at its own expense but cannot legally remove."
+      },
+      {
+       "page": "BPP Covered Property",
+       "quote": "These are fixtures, alterations, installations or additions made part of a building the insured occupies but does not own, which the insured acquired or made at its own expense but cannot legally remove.",
+       "relocated": {
+        "from": "- **Improvements and betterments:** These are fixtures, alterations, installations or additions made part of a building the insured occupies but does not own, which the insured acquired or made at its own expense but cannot legally remove.",
+        "similarity": 0.927,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10864,6 +11294,16 @@
       {
        "page": "BPP Covered Property",
        "quote": "- **Your Business Personal Property:** Property located in or on the described building, or in the open or in a vehicle within the 100-foot zone, consisting of furniture and fixtures; machinery and equipment; \"stock\" (merchandise held for sale or storage, raw materials and goods in process or finished, including packing and shipping supplies); all other personal property owned by the insured and used in its business; labor, materials or services the insured furnished on personal property of others; the tenant's use interest in improvements and betterments; and leased personal property the insured has a contractual responsibility to insure."
+      },
+      {
+       "page": "BPP Covered Property",
+       "quote": "**Your Business Personal Property:** Property located in or on the described building, or in the open or in a vehicle within the 100-foot zone, consisting of furniture and fixtures; machinery and equipment; \"stock\" (merchandise held for sale or storage, raw materials and goods in process or finished, including packing and shipping supplies); all other personal property owned by the insured and used in its business; labor, materials or services the insured furnished on personal property of others; the tenant's use interest in improvements and betterments; and leased personal property the insured has a contractual responsibility to insure.",
+       "relocated": {
+        "from": "- **Your Business Personal Property:** Property located in or on the described building, or in the open or in a vehicle within the 100-foot zone, consisting of furniture and fixtures; machinery and equipment; \"stock\" (merchandise held for sale or storage, raw materials and goods in process or finished, including packing and shipping supplies); all other personal property owned by the insured and used in its business; labor, materials or services the insured furnished on personal property of others; the tenant's use interest in improvements and betterments; and leased personal property the insured has a contractual responsibility to insure.",
+        "similarity": 0.998,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10890,6 +11330,16 @@
       {
        "page": "BPP Covered Property",
        "quote": "- **Personal Property of Others:** Property of others in the insured's care, custody or control and within the same 100-foot zone. The insurer pays for it only for the account of the owner."
+      },
+      {
+       "page": "BPP Covered Property",
+       "quote": "**Personal Property of Others:** Property of others in the insured's care, custody or control and within the same 100-foot zone. The insurer pays for it only for the account of the owner.",
+       "relocated": {
+        "from": "- **Personal Property of Others:** Property of others in the insured's care, custody or control and within the same 100-foot zone. The insurer pays for it only for the account of the owner.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -11226,6 +11676,16 @@
       {
        "page": "BPP Additional Coverages and Coverage Extensions",
        "quote": "*Outdoor property:* fences, antennas and satellite dishes, trees, shrubs and plants, including debris removal, but only against fire, lightning, explosion, riot or civil commotion and aircraft."
+      },
+      {
+       "page": "BPP Additional Coverages and Coverage Extensions",
+       "quote": "**Outdoor property:** fences, antennas and satellite dishes, trees, shrubs and plants, including debris removal, but only against fire, lightning, explosion, riot or civil commotion and aircraft.",
+       "relocated": {
+        "from": "*Outdoor property:* fences, antennas and satellite dishes, trees, shrubs and plants, including debris removal, but only against fire, lightning, explosion, riot or civil commotion and aircraft.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11336,6 +11796,16 @@
       {
        "page": "Causes of Loss",
        "quote": "The broad form adds falling objects, the weight of snow, ice or sleet, and water damage from the accidental discharge of water or steam from a plumbing, heating or air conditioning system or appliance."
+      },
+      {
+       "page": "Causes of Loss Basic and Broad Forms",
+       "quote": "Water damage, meaning accidental discharge or leakage of water or steam as the direct result of a plumbing, heating, air conditioning or other system or appliance on the premises breaking apart or cracking.",
+       "relocated": {
+        "from": "*Water damage*, meaning accidental discharge or leakage of water or steam as the direct result of a plumbing, heating, air conditioning or other system or appliance on the premises breaking apart or cracking.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11408,6 +11878,16 @@
       {
        "page": "Causes of Loss Basic and Broad Forms",
        "quote": "*Aircraft or vehicles* means physical contact with the property or the building containing it, including objects falling from aircraft, but not vehicles the insured owns or that are operated in the course of its business."
+      },
+      {
+       "page": "Causes of Loss Basic and Broad Forms",
+       "quote": "Aircraft or vehicles, meaning physical contact with the property or the building containing it, including objects falling from aircraft, but not vehicles the insured owns or that are operated in the course of its business.",
+       "relocated": {
+        "from": "*Aircraft or vehicles* means physical contact with the property or the building containing it, including objects falling from aircraft, but not vehicles the insured owns or that are operated in the course of its business.",
+        "similarity": 0.984,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11421,6 +11901,16 @@
       {
        "page": "Causes of Loss Basic and Broad Forms",
        "quote": "*Aircraft or vehicles* means physical contact with the property or the building containing it, including objects falling from aircraft, but not vehicles the insured owns or that are operated in the course of its business."
+      },
+      {
+       "page": "Causes of Loss Basic and Broad Forms",
+       "quote": "Aircraft or vehicles, meaning physical contact with the property or the building containing it, including objects falling from aircraft, but not vehicles the insured owns or that are operated in the course of its business.",
+       "relocated": {
+        "from": "*Aircraft or vehicles* means physical contact with the property or the building containing it, including objects falling from aircraft, but not vehicles the insured owns or that are operated in the course of its business.",
+        "similarity": 0.984,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11438,6 +11928,16 @@
       {
        "page": "Causes of Loss",
        "quote": "The basic form covers fire, lightning, explosion, windstorm or hail, smoke, aircraft or vehicles, riot or civil commotion, vandalism, sprinkler leakage, sinkhole collapse and volcanic action."
+      },
+      {
+       "page": "Causes of Loss Basic and Broad Forms",
+       "quote": "The insured has to show that a named peril caused the loss. Anything not on the list, such as theft, is not covered.",
+       "relocated": {
+        "from": "The insured has to show that a named peril caused the loss; anything not on the list, such as theft, is not covered.",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11528,6 +12028,16 @@
       {
        "page": "Causes of Loss Basic and Broad Forms",
        "quote": "*Windstorm or hail* does not include frost or cold weather; ice (other than hail), snow or sleet; damage to the interior or contents by rain, snow, sand or dust unless wind or hail first damages the roof or walls and it enters through the opening; or hail damage to a vegetated roof."
+      },
+      {
+       "page": "Causes of Loss Basic and Broad Forms",
+       "quote": "Windstorm or hail, but not frost or cold weather; ice (other than hail), snow or sleet; damage to the interior or contents by rain, snow, sand or dust unless wind or hail first damages the roof or walls and it enters through the opening; or hail damage to a vegetated roof.",
+       "relocated": {
+        "from": "*Windstorm or hail* does not include frost or cold weather; ice (other than hail), snow or sleet; damage to the interior or contents by rain, snow, sand or dust unless wind or hail first damages the roof or walls and it enters through the opening; or hail damage to a vegetated roof.",
+        "similarity": 0.968,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11541,6 +12051,16 @@
       {
        "page": "Causes of Loss Basic and Broad Forms",
        "quote": "*Weight of snow, ice or sleet*, but not personal property outside buildings or a vegetated roof."
+      },
+      {
+       "page": "Causes of Loss Basic and Broad Forms",
+       "quote": "Weight of snow, ice or sleet, but not personal property outside buildings or a vegetated roof.",
+       "relocated": {
+        "from": "*Weight of snow, ice or sleet*, but not personal property outside buildings or a vegetated roof.",
+        "similarity": 0.989,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11720,6 +12240,16 @@
       {
        "page": "Causes of Loss",
        "quote": "It adds exclusions for causes that are gradual or within the insured's control, such as wear and tear, rust, settling, mechanical breakdown, insects, and dishonest acts of the insured or its employees."
+      },
+      {
+       "page": "Causes of Loss",
+       "quote": "The special form adds exclusions for causes that are gradual or within the insured's control, such as wear and tear, rust, settling, mechanical breakdown, faulty workmanship, insects, and dishonest acts of the insured or its employees.",
+       "relocated": {
+        "from": "It adds exclusions for causes that are gradual or within the insured's control, such as wear and tear, rust, settling, mechanical breakdown, insects, and dishonest acts of the insured or its employees.",
+        "similarity": 0.917,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12167,6 +12697,16 @@
       {
        "page": "BPP Loss Conditions and Additional Conditions",
        "quote": "An owner's or general lessee's building is vacant unless at least 31% of its total square footage is rented and used by tenants for their customary operations or used by the owner for its own."
+      },
+      {
+       "page": "BPP Loss Conditions and Additional Conditions",
+       "quote": "An owner's or general lessee's building is vacant unless at least 31% of its total square footage is rented and used by tenants for their customary operations, or used by the owner for its own.",
+       "relocated": {
+        "from": "An owner's or general lessee's building is vacant unless at least 31% of its total square footage is rented and used by tenants for their customary operations or used by the owner for its own.",
+        "similarity": 0.997,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12337,6 +12877,16 @@
       {
        "page": "BPP Loss Conditions and Additional Conditions",
        "quote": "Each party pays its own appraiser and they share the umpire's and other costs equally."
+      },
+      {
+       "page": "BPP Loss Conditions and Additional Conditions",
+       "quote": "Each party pays its own appraiser, and they share the umpire's and other costs equally.",
+       "relocated": {
+        "from": "Each party pays its own appraiser and they share the umpire's and other costs equally.",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12350,6 +12900,16 @@
       {
        "page": "BPP Loss Conditions and Additional Conditions",
        "quote": "Appraisal settles the amount only: the insurer keeps its right to deny the claim."
+      },
+      {
+       "page": "BPP Loss Conditions and Additional Conditions",
+       "quote": "Appraisal settles the amount only, and the insurer keeps its right to deny the claim.",
+       "relocated": {
+        "from": "Appraisal settles the amount only: the insurer keeps its right to deny the claim.",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -12388,6 +12948,16 @@
       {
        "page": "BPP Loss Conditions and Additional Conditions",
        "quote": "a tenant's improvements and betterments at actual cash value if repaired promptly, at a proportion of original cost if not, and at nothing if others pay for the repair."
+      },
+      {
+       "page": "BPP Loss Conditions and Additional Conditions",
+       "quote": "A tenant's improvements and betterments are valued at actual cash value if repaired promptly, at a proportion of original cost if not, and at nothing if others pay for the repair.",
+       "relocated": {
+        "from": "a tenant's improvements and betterments at actual cash value if repaired promptly, at a proportion of original cost if not, and at nothing if others pay for the repair.",
+        "similarity": 0.968,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12536,6 +13106,16 @@
       {
        "page": "BPP Optional Coverages",
        "quote": "It does not apply to personal property of others, contents of a residence, works of art, antiques or rare articles, or stock unless the declarations show \"Including Stock\";"
+      },
+      {
+       "page": "BPP Optional Coverages",
+       "quote": "It does not apply to personal property of others, contents of a residence, works of art, antiques or rare articles, or stock unless the declarations show \"Including Stock\".",
+       "relocated": {
+        "from": "It does not apply to personal property of others, contents of a residence, works of art, antiques or rare articles, or stock unless the declarations show \"Including Stock\";",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -13120,6 +13700,16 @@
       {
        "page": "Causes of Loss Basic and Broad Forms",
        "quote": "The insured has to show that a named peril caused the loss; anything not on the list, such as theft, is not covered."
+      },
+      {
+       "page": "Causes of Loss Basic and Broad Forms",
+       "quote": "The insured has to show that a named peril caused the loss. Anything not on the list, such as theft, is not covered.",
+       "relocated": {
+        "from": "The insured has to show that a named peril caused the loss; anything not on the list, such as theft, is not covered.",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13158,6 +13748,16 @@
       {
        "page": "Causes of Loss Basic and Broad Forms",
        "quote": "water, meaning flood, mudslide, sewer or sump backup and underground water, with ensuing fire, explosion or sprinkler leakage covered; and fungus, wet or dry rot and bacteria."
+      },
+      {
+       "page": "Causes of Loss Special Form",
+       "quote": "**Exclusions B.1 (regardless of any other cause).** The same as the named perils forms: ordinance or law, earth movement, governmental action, nuclear hazard, utility services, war and military action, water, and fungus, wet rot, dry rot and bacteria.",
+       "relocated": {
+        "from": "Exclusions B.1 (regardless of any other cause): The same as the named perils forms: ordinance or law, earth movement, governmental action, nuclear hazard, utility services, war and military action, water, and fungus, wet rot, dry rot and bacteria.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13323,6 +13923,16 @@
       {
        "page": "CGL Coverage A Insuring Agreement",
        "quote": "Knowledge by an ordinary employee does not defeat coverage unless that employee was authorized to give or receive notice of occurrences or claims."
+      },
+      {
+       "page": "CGL Coverage A Insuring Agreement",
+       "quote": "Knowledge by an ordinary employee does not count unless that employee was authorized to give or receive notice of occurrences or claims.",
+       "relocated": {
+        "from": "Knowledge by an ordinary employee does not defeat coverage unless that employee was authorized to give or receive notice of occurrences or claims.",
+        "similarity": 0.943,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13417,6 +14027,16 @@
       {
        "page": "CGL Coverage A Insuring Agreement",
        "quote": "\"Property damage\" is physical injury to tangible property, including all resulting loss of use (deemed to occur when the physical injury did), or loss of use of tangible property that is not physically injured (deemed to occur when the occurrence did); electronic data is not tangible property."
+      },
+      {
+       "page": "CGL Coverage A Insuring Agreement",
+       "quote": "**\"Property damage\"** is physical injury to tangible property, including all resulting loss of use, deemed to occur when the physical injury did. It is also loss of use of tangible property that is not physically injured, deemed to occur when the occurrence that caused it did. Electronic data is not tangible property.",
+       "relocated": {
+        "from": "\"Property damage\" is physical injury to tangible property, including all resulting loss of use (deemed to occur when the physical injury did), or loss of use of tangible property that is not physically injured (deemed to occur when the occurrence did); electronic data is not tangible property.",
+        "similarity": 0.943,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13443,6 +14063,16 @@
       {
        "page": "CGL Coverage A Insuring Agreement",
        "quote": "Coverage A of CG 00 01 is triggered by injury or damage during the policy period, not by when the claim is made, which is what makes it an [[Occurrence Coverage|occurrence]] form."
+      },
+      {
+       "page": "CGL Coverage A Insuring Agreement",
+       "quote": "Coverage A of CG 00 01 is triggered by injury or damage during the policy period, not by when the negligent act happened or when the claim is made, which is what makes it an [[Occurrence Coverage|occurrence]] form.",
+       "relocated": {
+        "from": "Coverage A of CG 00 01 is triggered by injury or damage during the policy period, not by when the claim is made, which is what makes it an [[Occurrence Coverage|occurrence]] form.",
+        "similarity": 0.911,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13541,6 +14171,16 @@
       {
        "page": "Commercial General Liability",
        "quote": "**The insured's own work:** Damage to the insured's own completed work is excluded as a business risk."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "The furniture is the owner's property, not the contractor's work, so exclusion l does not reach it. It is covered.",
+       "relocated": {
+        "from": "**Furniture:** It is the owner's property, not the contractor's work, so exclusion l does not reach it. Covered.",
+        "similarity": 0.937,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -13592,6 +14232,16 @@
       {
        "page": "CGL Coverage A Exclusions",
        "quote": "Exceptions: (1), (3) and (4) do not apply to damage, other than by fire, to premises rented for seven or fewer consecutive days;"
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "Items (1), (3) and (4) do not apply to damage, other than by fire, to premises rented for seven or fewer consecutive days.",
+       "relocated": {
+        "from": "Exceptions: (1), (3) and (4) do not apply to damage, other than by fire, to premises rented for seven or fewer consecutive days;",
+        "similarity": 0.944,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13634,6 +14284,16 @@
       {
        "page": "Specialty General Liability Forms",
        "quote": "The CGL's liquor liability exclusion removes injury an insured is liable for by causing intoxication, furnishing alcohol to a minor or an intoxicated person, or violating a liquor law, but only if the named insured is in the business of manufacturing, distributing, selling, serving or furnishing alcoholic beverages."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "The exclusion applies only if the named insured is in the business of manufacturing, distributing, selling, serving or furnishing alcoholic beverages. Letting people bring their own alcohol onto the premises is not by itself that business.",
+       "relocated": {
+        "from": "The exclusion applies only if the named insured is in the business of manufacturing, distributing, selling, serving or furnishing alcoholic beverages; letting people bring their own alcohol onto the premises is not by itself that business.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13664,6 +14324,16 @@
       {
        "page": "CGL Coverage A Exclusions",
        "quote": "The exclusion applies only if the named insured is in the business of manufacturing, distributing, selling, serving or furnishing alcoholic beverages; letting people bring their own alcohol onto the premises is not by itself that business."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "The exclusion applies only if the named insured is in the business of manufacturing, distributing, selling, serving or furnishing alcoholic beverages. Letting people bring their own alcohol onto the premises is not by itself that business.",
+       "relocated": {
+        "from": "The exclusion applies only if the named insured is in the business of manufacturing, distributing, selling, serving or furnishing alcoholic beverages; letting people bring their own alcohol onto the premises is not by itself that business.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -13685,6 +14355,16 @@
       {
        "page": "CGL Coverage A Exclusions",
        "quote": "Property damage to \"impaired property\", or to property not physically injured, arising out of a defect or dangerous condition in the insured's product or work, or out of a delay or failure to perform a contract, is excluded."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "Exclusion m removes property damage to impaired property, or to property not physically injured, arising out of a defect or dangerous condition in the insured's product or work, or out of a delay or failure to perform a contract.",
+       "relocated": {
+        "from": "Property damage to \"impaired property\", or to property not physically injured, arising out of a defect or dangerous condition in the insured's product or work, or out of a delay or failure to perform a contract, is excluded.",
+        "similarity": 0.923,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13698,6 +14378,16 @@
       {
        "page": "CGL Coverage A Exclusions",
        "quote": "Impaired property is tangible property, other than the insured's product or work, that can't be used or is less useful because it incorporates the insured's defective product or work, or because the insured failed to perform a contract, and that can be restored by fixing or removing the product or work or by performing the contract."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "**\"Impaired property\"** is tangible property, other than the insured's product or work, that can't be used or is less useful because it incorporates the insured's defective product or work, or because the insured failed to perform a contract, and that can be restored by fixing or removing the product or work or by performing the contract.",
+       "relocated": {
+        "from": "Impaired property is tangible property, other than the insured's product or work, that can't be used or is less useful because it incorporates the insured's defective product or work, or because the insured failed to perform a contract, and that can be restored by fixing or removing the product or work or by performing the contract.",
+        "similarity": 0.997,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13711,6 +14401,16 @@
       {
        "page": "CGL Coverage A Exclusions",
        "quote": "The cost of loss of use, withdrawal, recall, inspection, repair, replacement or disposal of the insured's product, work or impaired property, when it is withdrawn from the market or from use because of a known or suspected defect, is excluded."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "Exclusion n removes the cost of loss of use, withdrawal, recall, inspection, repair, replacement or disposal of the insured's product, work or impaired property, when it is withdrawn from the market or from use because of a known or suspected defect.",
+       "relocated": {
+        "from": "The cost of loss of use, withdrawal, recall, inspection, repair, replacement or disposal of the insured's product, work or impaired property, when it is withdrawn from the market or from use because of a known or suspected defect, is excluded.",
+        "similarity": 0.933,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13745,6 +14445,16 @@
       {
        "page": "CGL Coverage A Exclusions",
        "quote": "Injury from the ownership, maintenance, use (including loading or unloading) or entrustment to others of any aircraft, \"auto\" or watercraft owned or operated by, or rented or loaned to, any insured is excluded, even if the claim alleges negligent supervision or hiring."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "Exclusion g removes injury from the ownership, maintenance, use (including loading or unloading) or entrustment to others of any aircraft, \"auto\" or watercraft owned or operated by, or rented or loaned to, any insured. It applies even if the claim alleges negligent supervision or hiring.",
+       "relocated": {
+        "from": "Injury from the ownership, maintenance, use (including loading or unloading) or entrustment to others of any aircraft, \"auto\" or watercraft owned or operated by, or rented or loaned to, any insured is excluded, even if the claim alleges negligent supervision or hiring.",
+        "similarity": 0.93,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13856,6 +14566,16 @@
       {
        "page": "CGL Coverage B",
        "quote": "(f) from a breach of contract, except an implied contract to use another's advertising idea in the insured's advertisement;"
+      },
+      {
+       "page": "CGL Coverage B",
+       "quote": "| f | Injury from a breach of contract, except an implied contract to use another's advertising idea in the insured's advertisement |",
+       "relocated": {
+        "from": "(f) from a breach of contract, except an implied contract to use another's advertising idea in the insured's advertisement;",
+        "similarity": 0.938,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13869,6 +14589,16 @@
       {
        "page": "CGL Coverage B",
        "quote": "(g) from goods, products or services failing to conform to a statement of quality or performance in the insured's advertisement"
+      },
+      {
+       "page": "CGL Coverage B",
+       "quote": "| g | Injury from goods, products or services failing to conform to a statement of quality or performance in the insured's advertisement |",
+       "relocated": {
+        "from": "(g) from goods, products or services failing to conform to a statement of quality or performance in the insured's advertisement",
+        "similarity": 0.943,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -14276,6 +15006,16 @@
       {
        "page": "CGL Supplementary Payments",
        "quote": "All reasonable expenses the insured incurs at the insurer's request to assist in investigating or defending the claim or suit, including actual loss of earnings up to \\$250 a day because of time off from work."
+      },
+      {
+       "page": "CGL Supplementary Payments",
+       "quote": "(d) All reasonable expenses the insured incurs at the insurer's request to assist in investigating or defending the claim or suit, including actual loss of earnings up to $\\$250$ a day because of time off from work.",
+       "relocated": {
+        "from": "All reasonable expenses the insured incurs at the insurer's request to assist in investigating or defending the claim or suit, including actual loss of earnings up to \\$250 a day because of time off from work.",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -14314,6 +15054,16 @@
       {
        "page": "CGL Coverage A Exclusions",
        "quote": "and the part of any other business contract in which the insured assumes another party's tort liability to third persons."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "The part of any other business contract in which the insured assumes another party's tort liability to third persons.",
+       "relocated": {
+        "from": "and the part of any other business contract in which the insured assumes another party's tort liability to third persons.",
+        "similarity": 0.983,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -14327,6 +15077,16 @@
       {
        "page": "CGL Supplementary Payments",
        "quote": "(d) no conflict appears between the interests of the insured and the indemnitee;"
+      },
+      {
+       "page": "CGL Supplementary Payments",
+       "quote": "No conflict appears between the interests of the insured and the indemnitee.",
+       "relocated": {
+        "from": "(d) no conflict appears between the interests of the insured and the indemnitee;",
+        "similarity": 0.962,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -14489,6 +15249,16 @@
       {
        "page": "CGL Who Is an Insured",
        "quote": "\"Volunteer workers\" are insureds only while performing duties related to the business"
+      },
+      {
+       "page": "CGL Who Is an Insured",
+       "quote": "\"Volunteer workers\" are insureds only while performing duties related to the conduct of the business.",
+       "relocated": {
+        "from": "\"Volunteer workers\" are insureds only while performing duties related to the business",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15020,6 +15790,16 @@
       {
        "page": "Claims Made Coverage",
        "quote": "Two conditions must hold together. The **retroactive date** caps how far back an accident may have occurred; the **policy period** fixes when the claim must be reported. A claim failing either test is not covered."
+      },
+      {
+       "page": "CGL Endorsements",
+       "quote": "The retroactive date applies to the date of the injury or damage, not to the date of the act that caused it. It stops an insured from buying coverage for injury that has already happened.",
+       "relocated": {
+        "from": "The retroactive date applies to the date of the injury or damage, not to the date of the act that caused it, and it stops an insured from buying coverage for injury that has already happened.",
+        "similarity": 0.984,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15033,6 +15813,16 @@
       {
        "page": "CGL Endorsements",
        "quote": "**Basic extended reporting period:** If a claims-made CGL is cancelled or not renewed, replaced with an occurrence policy, or renewed with a later retroactive date, a basic extended reporting period applies automatically at no charge."
+      },
+      {
+       "page": "CGL Endorsements",
+       "quote": "If a claims-made CGL is cancelled or not renewed, replaced with an occurrence policy, or renewed with a later retroactive date, a basic extended reporting period applies automatically at no charge.",
+       "relocated": {
+        "from": "**Basic extended reporting period:** If a claims-made CGL is cancelled or not renewed, replaced with an occurrence policy, or renewed with a later retroactive date, a basic extended reporting period applies automatically at no charge.",
+        "similarity": 0.923,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15046,6 +15836,16 @@
       {
        "page": "CGL Endorsements",
        "quote": "A claim from an occurrence reported to the insurer no later than 60 days after the policy ends is covered if made within five years after the end of the policy; a claim from an unreported occurrence is covered only if made within 60 days after the policy ends."
+      },
+      {
+       "page": "CGL Endorsements",
+       "quote": "A claim from an occurrence reported to the insurer no later than 60 days after the policy ends is covered if made within five years after the end of the policy. A claim from an unreported occurrence is covered only if made within 60 days after the policy ends.",
+       "relocated": {
+        "from": "A claim from an occurrence reported to the insurer no later than 60 days after the policy ends is covered if made within five years after the end of the policy; a claim from an unreported occurrence is covered only if made within 60 days after the policy ends.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15187,6 +15987,16 @@
       {
        "page": "CGL Endorsements",
        "quote": "the insurer waives its right to recover from the scheduled person or organization for payments arising out of the named insured's ongoing operations or its work done under a contract with that party and included in the products-completed operations hazard."
+      },
+      {
+       "page": "CGL Endorsements",
+       "quote": "The insurer waives its right to recover from the scheduled person or organization for payments arising out of the named insured's ongoing operations, or its work done under a contract with that party and included in the products-completed operations hazard.",
+       "relocated": {
+        "from": "the insurer waives its right to recover from the scheduled person or organization for payments arising out of the named insured's ongoing operations or its work done under a contract with that party and included in the products-completed operations hazard.",
+        "similarity": 0.998,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15247,6 +16057,16 @@
       {
        "page": "Specialty General Liability Forms",
        "quote": "The railroad is the named insured; the contractor is named on the declarations but is not an insured."
+      },
+      {
+       "page": "Specialty General Liability Forms",
+       "quote": "The railroad is the named insured. The contractor is named on the declarations but is not an insured.",
+       "relocated": {
+        "from": "The railroad is the named insured; the contractor is named on the declarations but is not an insured.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15260,6 +16080,16 @@
       {
        "page": "Specialty General Liability Forms",
        "quote": "The \"designated contractor\" named in the policy buys it for the party it works for but is not itself an insured under it, so the contractor still needs its own CGL."
+      },
+      {
+       "page": "Specialty General Liability Forms",
+       "quote": "The \"designated contractor\" named in the policy buys it for the party it works for but is not itself an insured under it. The contractor still needs its own CGL for its own liability.",
+       "relocated": {
+        "from": "The \"designated contractor\" named in the policy buys it for the party it works for but is not itself an insured under it, so the contractor still needs its own CGL.",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15286,6 +16116,16 @@
       {
        "page": "Specialty General Liability Forms",
        "quote": "These forms insure the [[Products and Completed Operations Liability|products-completed operations hazard]] (bodily injury and property damage away from the insured's premises from its products or completed work) on its own."
+      },
+      {
+       "page": "Specialty General Liability Forms",
+       "quote": "These forms insure the [[Products and Completed Operations Liability|products-completed operations hazard]] on its own: bodily injury and property damage away from the insured's premises from its products or completed work.",
+       "relocated": {
+        "from": "These forms insure the [[Products and Completed Operations Liability|products-completed operations hazard]] (bodily injury and property damage away from the insured's premises from its products or completed work) on its own.",
+        "similarity": 0.944,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -15320,6 +16160,16 @@
       {
        "page": "Specialty General Liability Forms",
        "quote": "The contractor buys it to cover the vicarious liability the project owner incurs from the contractor's acts or omissions on the project, and it also responds to the owner's own acts or omissions in its general supervision of the contractor's work."
+      },
+      {
+       "page": "Specialty General Liability Forms",
+       "quote": "The contractor buys it to cover the vicarious liability the project owner incurs from the contractor's acts or omissions on the project. It also responds to the owner's own acts or omissions in its general supervision of the contractor's work.",
+       "relocated": {
+        "from": "The contractor buys it to cover the vicarious liability the project owner incurs from the contractor's acts or omissions on the project, and it also responds to the owner's own acts or omissions in its general supervision of the contractor's work.",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15333,6 +16183,16 @@
       {
        "page": "Specialty General Liability Forms",
        "quote": "The \"designated contractor\" named in the policy buys it for the party it works for but is not itself an insured under it, so the contractor still needs its own CGL."
+      },
+      {
+       "page": "Specialty General Liability Forms",
+       "quote": "The \"designated contractor\" named in the policy buys it for the party it works for but is not itself an insured under it. The contractor still needs its own CGL for its own liability.",
+       "relocated": {
+        "from": "The \"designated contractor\" named in the policy buys it for the party it works for but is not itself an insured under it, so the contractor still needs its own CGL.",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15578,6 +16438,16 @@
       {
        "page": "Coverage Analysis",
        "quote": "**Declarations:** The first step confirms that the policy was in force on the date of loss, that the person making the claim is an insured, and that the property or location is the one described."
+      },
+      {
+       "page": "Coverage Analysis",
+       "quote": "**Declarations.** The first step confirms that the policy was in force on the date of loss, that the person making the claim is an insured, and that the property or location is the one described.",
+       "relocated": {
+        "from": "**Declarations:** The first step confirms that the policy was in force on the date of loss, that the person making the claim is an insured, and that the property or location is the one described.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15697,6 +16567,16 @@
       {
        "page": "CGL Coverage A Exclusions",
        "quote": "**l. Damage to your work:** Property damage to \"your work\" arising out of it and within the products-completed operations hazard is excluded. The exception restores coverage when the damaged work, or the work that caused the damage, was performed for the named insured by a subcontractor."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "Exclusion l removes property damage to \"your work\" arising out of it and within the products-completed operations hazard. The exception restores coverage when the damaged work, or the work that caused the damage, was performed for the named insured by a subcontractor.",
+       "relocated": {
+        "from": "**l. Damage to your work:** Property damage to \"your work\" arising out of it and within the products-completed operations hazard is excluded. The exception restores coverage when the damaged work, or the work that caused the damage, was performed for the named insured by a subcontractor.",
+        "similarity": 0.917,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15881,6 +16761,16 @@
       {
        "page": "Personal Auto Insurance Laws",
        "quote": "About a dozen states have \"no pay, no play\" laws that bar uninsured drivers from suing for noneconomic damages such as pain and suffering."
+      },
+      {
+       "page": "Personal Auto Insurance Laws",
+       "quote": "About a dozen states have **no pay, no play** laws, which bar uninsured drivers from suing for noneconomic damages such as pain and suffering.",
+       "relocated": {
+        "from": "About a dozen states have \"no pay, no play\" laws that bar uninsured drivers from suing for noneconomic damages such as pain and suffering.",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -15923,6 +16813,16 @@
       {
        "page": "No-Fault Insurance",
        "quote": "Under tort, the insurer defends against a stranger's claim; under no-fault it adjudicates its own policyholder's claim, which is a [[Duty of Good Faith|good faith]] and [[Market Conduct Regulation|conduct]] relationship rather than an adversarial one."
+      },
+      {
+       "page": "No-Fault Insurance",
+       "quote": "Under tort, the insurer defends against a stranger's claim. Under no-fault, it adjudicates its own policyholder's claim, which is a [[Duty of Good Faith|good faith]] and [[Market Conduct Regulation|conduct]] relationship rather than an adversarial one.",
+       "relocated": {
+        "from": "Under tort, the insurer defends against a stranger's claim; under no-fault it adjudicates its own policyholder's claim, which is a [[Duty of Good Faith|good faith]] and [[Market Conduct Regulation|conduct]] relationship rather than an adversarial one.",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15995,6 +16895,16 @@
       {
        "page": "Personal Auto Insurance Laws",
        "quote": "Maryland's Automobile Insurance Fund has an Uninsured Division that pays Maryland residents injured in Maryland by uninsured or unidentified drivers when no other insurance recovery is available"
+      },
+      {
+       "page": "Personal Auto Insurance Laws",
+       "quote": "Maryland's Automobile Insurance Fund has an Uninsured Division. It pays Maryland residents injured in Maryland by uninsured or unidentified drivers when no other insurance recovery is available.",
+       "relocated": {
+        "from": "Maryland's Automobile Insurance Fund has an Uninsured Division that pays Maryland residents injured in Maryland by uninsured or unidentified drivers when no other insurance recovery is available",
+        "similarity": 0.985,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },

@@ -342,8 +342,16 @@ bullets answer it, each a claim with its reason.
    ```
 
    If you added or renamed a file, also `cd quiz && npm run build && npm test`.
-7. **Re-quote the answerability record** once the maintainer has approved the
-   page: for each requirement `page_quotes.py` lists as `GONE` that the new page
+7. **Re-quote the answerability record in the same change** (content plan §1.2
+   rule 13; leaving it for later cost twelve exams their `ready` in Nov 2026).
+   For each bank `page_quotes.py` names:
+
+   ```bash
+   python3 scripts/answerability_lib.py relocate --exam <exam> --apply --run <run>
+   ```
+
+   records the reworded sentences it can place safely and lists the rest with
+   the closest passage. For each requirement still `GONE` that the new page
    teaches, `python3 scripts/answerability_lib.py resolve …` with a quote from
    the new page (it refuses a quote that isn't on the page). A requirement the
    page no longer teaches is reported to the maintainer, not silently dropped.
@@ -389,7 +397,7 @@ Every sentence a reader sees follows `docs/writing-style.md`: true to its source
 - [ ] All `[[links]]` resolve, to the right namesake
 - [ ] Frontmatter holds only `aliases:` (if needed) and the synced `verification:`
 - [ ] `validate_links.py`, `verify_check.py --sync` and `validate_content.py` pass
-- [ ] Answerability requirements on the page checked (`page_quotes.py`), re-quoted after approval
+- [ ] Answerability requirements on the page checked (`page_quotes.py`) and re-quoted (`relocate`, then `resolve`)
 
 ## After bulk additions
 

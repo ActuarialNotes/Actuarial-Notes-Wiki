@@ -196,6 +196,16 @@
       {
        "page": "Sample Variance",
        "quote": "$$S^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(X_i - \\bar{X})^2$$"
+      },
+      {
+       "page": "Sample Variance",
+       "quote": "$$S^2 = \\frac{1}{n-1}\\sum_{i=1}^{n} \\left(X_i - \\bar{X}\\right)^2$$",
+       "relocated": {
+        "from": "$$S^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(X_i - \\bar{X})^2$$",
+        "similarity": 0.9,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -271,6 +281,16 @@
       {
        "page": "Loading Vector",
        "quote": "It is the direction in predictor space along which the data vary most (subject to being orthogonal to the earlier components), and its entries say how each variable contributes."
+      },
+      {
+       "page": "Principal Components Regression",
+       "quote": "The first principal component is the direction along which the observations vary the most.",
+       "relocated": {
+        "from": "The first component is the direction along which the observations vary the most.",
+        "similarity": 0.941,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -601,6 +621,16 @@
       {
        "page": "Entropy",
        "quote": "The split that **maximizes information gain** (minimizes child entropy) is chosen"
+      },
+      {
+       "page": "Node Impurity",
+       "quote": "A tree grows by choosing, at each step, the split that reduces it most.",
+       "relocated": {
+        "from": "The tree grows by choosing, at each step, the split that reduces it most.",
+        "similarity": 0.972,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -855,6 +885,16 @@
       {
        "page": "Prediction Interval",
        "quote": "A prediction interval must also allow for the random shock the new observation will carry, so it is always wider."
+      },
+      {
+       "page": "Prediction Interval",
+       "quote": "A prediction interval must also allow for the random error the new observation will carry, so it is always at least as wide.",
+       "relocated": {
+        "from": "A prediction interval must also allow for the random shock the new observation will carry, so it is always wider.",
+        "similarity": 0.911,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1736,7 +1776,18 @@
      "statement": "Decision trees can be displayed graphically as a tree diagram, which makes them easy to read even for non-experts.",
      "concept": "Decision Trees",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Decision Tree",
+       "quote": "They can be displayed graphically and are easily interpreted even by a non-expert, especially when small.",
+       "relocated": {
+        "from": "they can be displayed graphically as a tree diagram and are easily interpreted even by a non-expert, especially when small",
+        "similarity": 0.916,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Decision Tree",
@@ -2432,6 +2483,16 @@
       {
        "page": "Hyperparameter",
        "quote": "random forests — $B$ and $m$, typically $m \\approx \\sqrt{p}$ ($m = p$ is bagging)"
+      },
+      {
+       "page": "Hyperparameter",
+       "quote": "| [[Random Forest]] | $B$ and $m$, typically $m \\approx \\sqrt{p}$ ($m = p$ is bagging) |",
+       "relocated": {
+        "from": "random forests — $B$ and $m$, typically $m \\approx \\sqrt{p}$ ($m = p$ is bagging)",
+        "similarity": 0.935,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2679,6 +2740,16 @@
       {
        "page": "Design Matrix",
        "quote": "an [[Interaction]] contributes the product of its columns; a quadratic term contributes a column of $x^2$"
+      },
+      {
+       "page": "Generalized Linear Model",
+       "quote": "$$\\eta_i = \\beta_0 + \\beta_1 x_{i1} + \\cdots + \\beta_p x_{ip}$$",
+       "relocated": {
+        "from": "$$= \\beta_0 + \\beta_1 x_{i1} + \\cdots + \\beta_p x_{ip}$$",
+        "similarity": 0.941,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -2909,6 +2980,16 @@
       {
        "page": "Prediction Interval",
        "quote": "A prediction interval must also allow for the random shock the new observation will carry, so it is always wider."
+      },
+      {
+       "page": "Prediction Interval",
+       "quote": "A prediction interval must also allow for the random error the new observation will carry, so it is always at least as wide.",
+       "relocated": {
+        "from": "A prediction interval must also allow for the random shock the new observation will carry, so it is always wider.",
+        "similarity": 0.911,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -3792,6 +3873,16 @@
       {
        "page": "Decision Tree",
        "quote": "**Regression tree prediction:** $\\hat{y} = \\frac{1}{|R_m|}\\sum_{i \\in R_m} y_i$ for region $R_m$"
+      },
+      {
+       "page": "Regression Tree",
+       "quote": "A **Regression Tree** is a [[Decision Tree|decision tree]] for a quantitative [[Response Variable|response]]. Recursive binary splitting divides the predictor space into regions $R_1, \\ldots, R_J$, and every observation that falls in region $R_j$ is predicted by the mean response $\\hat{y}_{R_j}$ of the training observations in that region.",
+       "relocated": {
+        "from": "A **regression tree** is a [[Decision Tree|decision tree]] for a quantitative [[Response Variable|response]]: recursive binary splitting divides the predictor space into regions $R_1, \\ldots, R_J$, and every observation that falls in region $R_j$ is predicted by the mean response $\\hat{y}_{R_j}$ of the training observations in that region.",
+        "similarity": 0.997,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -3868,6 +3959,16 @@
       {
        "page": "Regression Tree",
        "quote": "The boundary:** ISLR sends $X_j < s$ to the left. An observation exactly at the cutpoint goes to the branch for $X_j \\geq s$ unless the tree states otherwise."
+      },
+      {
+       "page": "Regression Tree",
+       "quote": "ISLR sends $X_j < s$ to the left. An observation exactly at the cutpoint goes to the branch for $X_j \\geq s$ unless the tree states otherwise.",
+       "relocated": {
+        "from": "The boundary:** ISLR sends $X_j < s$ to the left. An observation exactly at the cutpoint goes to the branch for $X_j \\geq s$ unless the tree states otherwise.",
+        "similarity": 0.953,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4304,6 +4405,16 @@
       {
        "page": "Regression Tree",
        "quote": "ISLR's Algorithm 8.1 grows a large tree $T_0$, uses cost-complexity pruning (the third block) to obtain the best subtree for each $\\alpha$, chooses $\\alpha$ by $K$-fold cross-validation, and returns the subtree for that $\\alpha$."
+      },
+      {
+       "page": "Regression Tree",
+       "quote": "ISLR's Algorithm 8.1 grows a large tree $T_0$, uses cost-complexity pruning to obtain the best subtree for each $\\alpha$, chooses $\\alpha$ by $K$-fold [[Cross-Validation|cross-validation]], and returns the subtree for that $\\alpha$.",
+       "relocated": {
+        "from": "ISLR's Algorithm 8.1 grows a large tree $T_0$, uses cost-complexity pruning (the third block) to obtain the best subtree for each $\\alpha$, chooses $\\alpha$ by $K$-fold cross-validation, and returns the subtree for that $\\alpha$.",
+        "similarity": 0.915,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },

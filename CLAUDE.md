@@ -449,7 +449,9 @@ before touching that area**:
   on a prerequisite exam's page (the exam page's *Prerequisite knowledge* callout), or the item
   recorded `not-required`. Items are closed with its `resolve` /
   `not-required` commands, which refuse a quote that isn't on the page; `status --exam` lists
-  what is open.
+  what is open, and `relocate --exam` re-finds the quotes a page edit reworded (no model; `--apply`
+  records only the safe ones, beside the quote they replace). A page edit re-finds its quotes in
+  the same PR (content plan §1.2 rule 13).
 - `docs/analytics-and-monitoring.md` — **Google Analytics** and error capture. GA is not in
   `index.html`: `initAnalytics()` (`lib/analytics.ts`, from `main.tsx`) loads it only on a
   measured visit — the production host, not automation (`navigator.webdriver`, bot user

@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 import {
   EMPTY_RECORD,
   CHECKER_REQUIREMENTS,
-  addableRequirements,
   completedItems,
   completedName,
-  completedValue,
+  credentialLabel,
+  credentialSteps,
+  doneSet,
+  pathValue,
   requirementOrder,
   hasCreditWays,
   claimFor,
@@ -162,10 +164,6 @@ describe('screens', () => {
     expect(hasCreditWays('P')).toBe(false)
   })
 
-  it('counts what is done for the Settings row', () => {
-    expect(completedValue(0)).toBeNull()
-    expect(completedValue(6)).toBe('6')
-  })
 })
 
 describe('completed', () => {
@@ -195,13 +193,24 @@ describe('completed', () => {
     expect(acas.indexOf('MAS-I')).toBeLessThan(acas.indexOf('FAM'))
   })
 
-  it('offers only what is not done yet', () => {
-    const sections = addableRequirements(null, new Set(['P']))
-    const ids = sections.flatMap(s => s.items.map(i => i.id))
-    expect(ids).not.toContain('P')
-    expect(ids).toContain('FM')
-    // The other tracks' requirements follow, once each.
-    expect(ids).toContain('VEE-MS')
-    expect(new Set(ids).size).toBe(ids.length)
+  it('counts a credential by its steps, an or pair as one', () => {
+    const done = doneSet({ P: 'completed', FM: 'completed', ASTAM: 'in_progress' }, [{ id: 'ALTAM', rule: 'soa-ltam', at: '2026-12-01' }])
+    const asa = credentialSteps('ASA', done)
+    const pair = asa.find(s => s.ids.includes('ALTAM'))!
+    expect(pair.ids).toEqual(['ALTAM', 'ASTAM'])
+    expect(pair.done).toBe(true)
+    expect(asa.filter(s => s.done).map(s => s.key)).toEqual(['P', 'FM', 'ALTAM'])
+    expect(pathValue('ASA', asa)).toBe(`ASA · 3 of ${asa.length}`)
+  })
+
+  it("counts a fellowship's electives as one step, never done", () => {
+    const fsa = credentialSteps('FSA', new Set())
+    expect(fsa.filter(s => s.key === 'electives')).toHaveLength(1)
+    expect(fsa.find(s => s.key === 'electives')!.done).toBe(false)
+  })
+
+  it('names the track of every exam All exams', () => {
+    expect(credentialLabel('DEFAULT')).toBe('All exams')
+    expect(credentialLabel('ACAS')).toBe('ACAS')
   })
 })

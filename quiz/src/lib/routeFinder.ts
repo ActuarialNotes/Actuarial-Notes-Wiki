@@ -23,14 +23,12 @@ import {
   type Held,
   type PathwayRule,
 } from '../data/examCredits'
-import { RETIRED_EXAMS, type RetiredExam } from '../data/retiredExams'
-import { heldFrom, requirementName, type CreditRecord, type FieldId, type Region, type Society, type StartMode } from './examCreditClaims'
+import type { RetiredExam } from '../data/retiredExams'
+import { requirementName, type FieldId, type Region, type Society, type StartMode } from './examCreditClaims'
 
 // ── The questions ───────────────────────────────────────────────────────────
 
-export type FinderStep =
-  | 'start' | 'society' | 'passed' | 'retired' | 'field' | 'region' | 'accredited' | 'designation'
-  | 'result' | 'all'
+export type FinderStep = 'field' | 'region' | 'accredited' | 'result' | 'all'
 
 export interface FinderAnswers {
   start: StartMode | null
@@ -41,24 +39,31 @@ export interface FinderAnswers {
   designations: readonly Designation[]
 }
 
-/** The questions a start asks, in order, before the result. */
+/**
+ * The questions the finder asks, in order, before the result. It reads where
+ * the reader starts from Your path (`finderStart`), so it asks only what that
+ * can't say: the field, unless a designation is held, and where.
+ */
 export function questionSteps(start: StartMode, region: Region | null): FinderStep[] {
-  const accredited: FinderStep[] = region === 'canada' ? ['accredited'] : []
-  if (start === 'new') return ['field', 'region', ...accredited]
-  if (start === 'passed') return ['society', 'passed', 'field', 'region', ...accredited]
-  return ['designation', 'region']
+  const accredited: FinderStep[] = region === 'canada' && start !== 'designation' ? ['accredited'] : []
+  if (start === 'designation') return ['region']
+  return ['field', 'region', ...accredited]
 }
 
-export const START_OPTIONS: { id: StartMode; title: string; sub: string }[] = [
-  { id: 'new', title: "I'm just starting out", sub: 'No exams passed yet' },
-  { id: 'passed', title: "I've passed some exams", sub: 'SOA, CAS or both, retired exams too' },
-  { id: 'designation', title: 'I hold a designation', sub: 'ASA, ACAS, FSA, FCAS, ACIA or another society’s' },
-]
-
-export const SOCIETY_OPTIONS: { id: Society; title: string; sub: string }[] = [
-  { id: 'SOA', title: 'The SOA’s', sub: 'Life, health, retirement, investment and general insurance' },
-  { id: 'CAS', title: 'The CAS’s', sub: 'Property and casualty' },
-]
+/**
+ * Where the reader starts, read off what is done: from a designation held,
+ * from the exams of one society or both (P and FM, which both ask for, say
+ * neither), or from nothing.
+ */
+export function finderStart(
+  done: ReadonlySet<string>,
+  designations: readonly Designation[],
+): { start: StartMode; societies: Society[] } {
+  if (designations.length > 0) return { start: 'designation', societies: [] }
+  const societies = (['SOA', 'CAS'] as const).filter(s =>
+    associateRequirements(s).some(id => !SHARED_REQUIREMENTS.includes(id) && done.has(id)))
+  return societies.length > 0 ? { start: 'passed', societies } : { start: 'new', societies: [] }
+}
 
 export interface Field {
   id: FieldId
@@ -89,7 +94,7 @@ export function fieldOf(id: FieldId | null): Field | null {
   return FIELDS.find(f => f.id === id) ?? null
 }
 
-// ── What the passed question offers ─────────────────────────────────────────
+// ── The associateships ──────────────────────────────────────────────────────
 
 const track = (key: string): Track => {
   const found = TRACKS.find(t => t.key === key)
@@ -105,43 +110,8 @@ export function associateRequirements(society: Society): string[] {
   return track(ASSOCIATE[society]).sections.flatMap(s => s.items.map(i => i.id))
 }
 
-/** What both associateships ask for: offered once, under "Both societies". */
+/** What both associateships ask for, which says nothing about whose exams a reader takes. */
 export const SHARED_REQUIREMENTS: readonly string[] = associateRequirements('SOA').filter(id => associateRequirements('CAS').includes(id))
-
-/** The passed question's groups: what both societies share, then each chosen society's own. */
-export function passedGroups(societies: readonly Society[]): { label: string; ids: string[] }[] {
-  const chosen = (['SOA', 'CAS'] as const).filter(s => societies.includes(s))
-  if (chosen.length === 0) return []
-  return [
-    { label: 'Both societies', ids: [...SHARED_REQUIREMENTS] },
-    ...chosen.map(s => ({
-      label: s === 'SOA' ? 'The SOA’s' : 'The CAS’s',
-      ids: associateRequirements(s).filter(id => !SHARED_REQUIREMENTS.includes(id)),
-    })),
-  ]
-}
-
-/**
- * The retired exams the reader may have passed, grouped by the table the page
- * prints them in: the SOA's by table, the CAS's as one. The chosen societies
- * only (both when none is chosen).
- */
-export function retiredGroups(societies: readonly Society[]): { label: string; rows: RetiredExam[]; source: CreditSource }[] {
-  const bodies = societies.length > 0 ? (['SOA', 'CAS'] as const).filter(s => societies.includes(s)) : (['SOA', 'CAS'] as const)
-  const groups: { label: string; rows: RetiredExam[]; source: CreditSource }[] = []
-  for (const body of bodies) {
-    const rows = RETIRED_EXAMS.filter(r => r.body === body)
-    if (body === 'CAS') {
-      groups.push({ label: 'CAS exams', rows, source: rows[0].source })
-      continue
-    }
-    for (const table of [...new Set(rows.map(r => r.table))]) {
-      const these = rows.filter(r => r.table === table)
-      groups.push({ label: `SOA: ${table}`, rows: these, source: these[0].source })
-    }
-  }
-  return groups
-}
 
 /** What a retired exam counts for, short, for its row: the current requirements, or the page's words when it names none. */
 export function retiredOutcome(row: RetiredExam): string {
@@ -401,24 +371,4 @@ export function allPathways(held: Held): PathwayListing[] {
     })
   }
   return list
-}
-
-/**
- * The route the reader's saved answers suggest, for You's Your route row: null
- * until they have answered. Designations count only when the reader started
- * from one, and an accredited program only in Canada, as in the checker.
- */
-export function savedRoute(
-  record: CreditRecord,
-  progress: Record<string, string | undefined>,
-): Route | null {
-  const { start, societies, field, region, accredited, designations } = record
-  if (!start) return null
-  const byDesignation = start === 'designation'
-  const held = heldFrom(progress, {
-    credits: record.credits,
-    designations: byDesignation ? designations : [],
-    accredited: !byDesignation && region === 'canada' && accredited === true,
-  })
-  return suggestRoutes({ start, societies, field, region, accredited, designations }, held)[0] ?? null
 }

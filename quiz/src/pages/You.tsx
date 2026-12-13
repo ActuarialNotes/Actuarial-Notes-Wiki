@@ -24,8 +24,8 @@ import { useSubscription } from '@/hooks/useSubscription'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { ExamProgressContext } from '@/contexts/examProgress'
-import { useCreditChecker } from '@/stores/creditChecker'
-import { savedRoute, stepsLeft } from '@/lib/routeFinder'
+import { useYourPath } from '@/stores/yourPath'
+import { credentialSteps, doneSet, pathValue } from '@/lib/examCreditClaims'
 import { usePageLabel } from '@/hooks/useBack'
 import { LEAGUES_ENABLED, LEAGUES_OPEN, STICKERS_ENABLED, STREAK_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
 import { serializeAvatar } from '@/lib/avatar'
@@ -55,13 +55,14 @@ export default function You() {
   const league = useLeague(user && LEAGUES_ENABLED && LEAGUES_OPEN ? exam.activeKey : null)
   const showCommunity = useCommunityAccess()
   const stickers = useStickers()
-  // Your route to a credential: the checker's first suggestion for the saved answers.
+  // Your path: the credential, and how much of it is done (passed or by credit).
   const credits = useExamCredits()
   const progressCtx = useContext(ExamProgressContext)
-  const showChecker = useCreditChecker(s => s.show)
-  const route = useMemo(
-    () => savedRoute(credits.record, progressCtx?.progress ?? {}),
-    [credits.record, progressCtx],
+  const showPath = useYourPath(s => s.show)
+  const trackKey = progressCtx?.selectedTrack ?? 'DEFAULT'
+  const pathRow = useMemo(
+    () => pathValue(trackKey, credentialSteps(trackKey, doneSet(progressCtx?.progress ?? {}, credits.record.credits))),
+    [trackKey, credits.record.credits, progressCtx],
   )
   const { updateProfile } = useSettings()
 
@@ -212,13 +213,8 @@ export default function You() {
               <Row label="Quiz history" tag={tag} to={to} onClick={onOpen} testId="you-quiz-history" />
             )}
           />
-          {/* Your route to a credential (the credit checker, docs: roadmap L36). */}
-          <Row
-            label="Your route"
-            value={route ? `${route.designation} · ${stepsLeft(route.left)}` : 'Find yours'}
-            onClick={showChecker}
-            testId="you-route"
-          />
+          {/* Your path: the credential, what is done and what is left (roadmap L36). */}
+          <Row label="Your path" value={pathRow} onClick={() => showPath()} testId="you-path" />
           <Row label="Settings" to={SETTINGS_PATH} testId="you-settings" />
           <Row label="Store" to="/store" testId="you-store" />
           {/* Preview, approved accounts (docs/community.md). */}

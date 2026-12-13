@@ -874,15 +874,15 @@ decided while building it, the first three with the maintainer:
 - **Every Settings row is edited in place or in a popup**; nothing opens a second screen. In
   place: Theme and Usage analytics. A popup each: an exam (its date, Mark as passed, Remove from
   my exams), Session length (Today's sheet, kept for every day, without the dots), Daily goal,
-  Daily email, Credential, Completed, Sound, AI assistants, Name, Email, Password, Pro, Export, Reset
+  Daily email, Your path, Sound, AI assistants, Name, Email, Password, Pro, Export, Reset
   study history and Delete account (which still asks for DELETE to be typed). Sign out signs out
   at once.
 - **Volume stays in Settings**: the Sound row shows the volume, or Off, and opens a popup with
   the switch and the slider. The canvas draws a switch in place.
 - **Not on the canvas:** *Add an exam* (the exam switcher's screen, since Phase E) and
-  *Credential track* are rows of Studying. Since 2026-12-13 *Credential* (the designation alone,
-  "ACIA") and *Completed* (passed and credited requirements, one list) are a group of their own,
-  *Your path*, after Studying. A subscriber's Pro row opens a popup with the renewal
+  *Credential track* are rows of Studying. Since 2026-12-13 the group *Your path*, after
+  Studying, is one row of that name ("ACAS · 3 of 13"), opening the credential, the requirements
+  passed or credited, Add and what is left in one popup (You has the same row). A subscriber's Pro row opens a popup with the renewal
   date and **Manage subscription**, so a billing page that fails to open has somewhere to say so;
   a free account's row reads **Get Pro** and goes to Upgrade; a beta tester's reads "Beta tester"
   and doesn't press. An account that signs in with Google shows "Google" on its Password row,

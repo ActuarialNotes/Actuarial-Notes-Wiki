@@ -3,19 +3,16 @@ import type { Designation, Held } from '@/data/examCredits'
 import {
   allPathways,
   buildRoutes,
-  passedGroups,
+  finderStart,
   questionSteps,
   rankRoutes,
-  retiredGroups,
   retiredOutcome,
   routeReason,
-  savedRoute,
   stepsLeft,
   suggestRoutes,
   SHARED_REQUIREMENTS,
   type FinderAnswers,
 } from './routeFinder'
-import { EMPTY_RECORD } from './examCreditClaims'
 import { RETIRED_EXAMS } from '@/data/retiredExams'
 
 function held(credits: string[], designations: Designation[] = [], accreditedProgram = false): Held {
@@ -30,35 +27,27 @@ const answers = (over: Partial<FinderAnswers>): FinderAnswers => ({
 const MIXED = ['P', 'FM', 'SRM', 'MAS-I', 'MAS-II', 'VEE-ECON', 'VEE-AF']
 
 describe('questionSteps', () => {
-  it('asks only what a start needs, and about an accredited program only for Canada', () => {
+  it('asks only what Your path cannot say, and about an accredited program only for Canada', () => {
     expect(questionSteps('new', null)).toEqual(['field', 'region'])
-    expect(questionSteps('passed', 'unsure')).toEqual(['society', 'passed', 'field', 'region'])
-    expect(questionSteps('passed', 'canada')).toEqual(['society', 'passed', 'field', 'region', 'accredited'])
-    expect(questionSteps('designation', 'canada')).toEqual(['designation', 'region'])
+    expect(questionSteps('passed', 'unsure')).toEqual(['field', 'region'])
+    expect(questionSteps('passed', 'canada')).toEqual(['field', 'region', 'accredited'])
+    expect(questionSteps('designation', 'canada')).toEqual(['region'])
   })
 })
 
-describe('passedGroups', () => {
-  it('offers what both societies share once, then each chosen society’s own', () => {
+describe('finderStart', () => {
+  it('reads where the reader starts off what is done', () => {
     expect(SHARED_REQUIREMENTS).toEqual(['P', 'FM', 'VEE-ECON', 'VEE-AF'])
-    const both = passedGroups(['SOA', 'CAS'])
-    expect(both.map(g => g.label)).toEqual(['Both societies', 'The SOA’s', 'The CAS’s'])
-    const all = both.flatMap(g => g.ids)
-    expect(new Set(all).size).toBe(all.length)
-    expect(both[1].ids).toContain('SRM')
-    expect(both[2].ids).toContain('MAS-I')
-    expect(passedGroups(['CAS']).flatMap(g => g.ids)).not.toContain('FAM')
-    expect(passedGroups([])).toEqual([])
+    expect(finderStart(new Set(), [])).toEqual({ start: 'new', societies: [] })
+    // P and FM are both societies', so they say nothing about which.
+    expect(finderStart(new Set(['P', 'FM']), [])).toEqual({ start: 'new', societies: [] })
+    expect(finderStart(new Set(['P', 'MAS-I']), [])).toEqual({ start: 'passed', societies: ['CAS'] })
+    expect(finderStart(new Set(MIXED), [])).toEqual({ start: 'passed', societies: ['SOA', 'CAS'] })
+    expect(finderStart(new Set(MIXED), ['ASA'])).toEqual({ start: 'designation', societies: [] })
   })
 })
 
 describe('retired exams', () => {
-  it('groups the chosen societies’ rows, every row once', () => {
-    const rows = retiredGroups(['SOA', 'CAS']).flatMap(g => g.rows)
-    expect(rows.length).toBe(RETIRED_EXAMS.length)
-    expect(retiredGroups(['CAS']).map(g => g.label)).toEqual(['CAS exams'])
-  })
-
   it('says what a row counts for', () => {
     const row = (id: string) => RETIRED_EXAMS.find(r => r.id === id)!
     expect(retiredOutcome(row('cas-exam-s'))).toBe('Exam MAS-I')
@@ -181,23 +170,5 @@ describe('allPathways', () => {
     expect(list.find(p => p.id === 'cia-p2-acia-designation')?.fits).toBe(true)
     expect(list.find(p => p.id === 'fellow-CAS')?.fits).toBe(true)
     expect(list.find(p => p.id === 'cia-p3a-fcia')?.fits).toBe(false)
-  })
-})
-
-describe('savedRoute', () => {
-  const done = Object.fromEntries(MIXED.map(id => [id, 'completed']))
-  it('is null until the reader has answered', () => {
-    expect(savedRoute(EMPTY_RECORD, done)).toBeNull()
-  })
-  it('is the checker’s first suggestion for the saved answers', () => {
-    const record = { ...EMPTY_RECORD, start: 'passed' as const, societies: ['CAS' as const], field: 'pc' as const, region: 'us' as const }
-    const route = savedRoute(record, done)
-    expect(route?.designation).toBe('ACAS')
-    expect(route?.left).toBe(7)
-  })
-  it('counts a designation only for a reader who started from one', () => {
-    const base = { ...EMPTY_RECORD, designations: ['ACAS' as const], region: 'us' as const, field: 'pc' as const }
-    expect(savedRoute({ ...base, start: 'designation' }, {})?.designation).toBe('FCAS')
-    expect(savedRoute({ ...base, start: 'new' }, {})?.designation).not.toBe('FCAS')
   })
 })

@@ -1,17 +1,18 @@
-// The Credential Path page's `%%credit-checker%%` line: one row that opens the
-// credit checker over the page (`stores/creditChecker.ts`).
+// The Credential Path page's `%%credit-checker%%` line: one row that opens
+// Your path at its credential, where each credential shows how much of it the
+// reader has and Help me choose suggests one (`stores/yourPath.ts`).
 
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
-import { useCreditChecker } from '@/stores/creditChecker'
+import { useYourPath } from '@/stores/yourPath'
 
 export default function CreditCheckerRow() {
-  const show = useCreditChecker(s => s.show)
+  const show = useYourPath(s => s.show)
   return (
     <ListPanel className="not-prose my-6">
       <ListRow
-        title="Find your route to a credential"
-        subtitle="A few questions, retired exams counted"
-        onClick={show}
+        title="Choose your credential"
+        subtitle="See how much of each you have, retired exams counted"
+        onClick={() => show({ kind: 'credential' })}
         data-testid="open-credit-checker"
       />
     </ListPanel>

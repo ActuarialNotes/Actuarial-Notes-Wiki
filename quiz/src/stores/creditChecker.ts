@@ -1,6 +1,6 @@
-// The credit checker's open state (roadmap L36). Opened from the Credential
-// Path page, a requirement's page, Completed (Settings) and Add an exam;
-// mounted once, at the app root (components/credits/CreditCheckerHost.tsx).
+// Help me choose's open state, the route finder (roadmap L36). Opened from
+// Your path's credential view and a requirement's ways; mounted once, at the
+// app root (components/credits/CreditCheckerHost.tsx).
 
 import { create } from 'zustand'
 

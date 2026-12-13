@@ -2,7 +2,7 @@
 // reader's exams, each with its logo, the days left and its syllabus bar, the
 // one in focus checked. Tapping one puts it in focus everywhere and closes the
 // sheet. Edit holds change date, mark as passed and remove (R10), and a row to
-// Completed (components/credits/CompletedSheet.tsx), where a pass marked by
+// Your path (components/credits/YourPathSheet.tsx), where a pass marked by
 // mistake is put back. Add an exam
 // and the date question are popups of their own (AddExamFlow.tsx), each with
 // a Close button, over the page they were opened on.
@@ -26,7 +26,7 @@ import { cn } from '@/lib/utils'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { useExamSwitcher } from '@/stores/examSwitcher'
-import { useCompletedSheet } from '@/stores/completedSheet'
+import { useYourPath } from '@/stores/yourPath'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { completedItems } from '@/lib/examCreditClaims'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
@@ -120,10 +120,10 @@ export default function ExamSwitcherSheet() {
     return examChoiceFor(page)
   }, [visiting, exams, syllabi])
 
-  // Passed and credited: one row to the Completed sheet, where a pass marked by
-  // mistake is put back.
+  // Passed and credited: one row to Your path, where a pass marked by mistake
+  // is put back.
   const { record } = useExamCredits()
-  const showCompleted = useCompletedSheet(st => st.show)
+  const showPath = useYourPath(st => st.show)
   const completed = useMemo(
     () => completedItems(progress, record.credits, []).length,
     [progress, record.credits],
@@ -230,7 +230,7 @@ export default function ExamSwitcherSheet() {
               <button
                 type="button"
                 aria-haspopup="dialog"
-                onClick={() => { close(); showCompleted() }}
+                onClick={() => { close(); showPath() }}
                 data-testid="exam-switcher-completed"
                 className={cn('flex min-h-14 w-full items-center gap-3.5 rounded-[18px] border-[1.5px] border-border px-4 text-left hover:border-foreground', FOCUS_RING)}
               >

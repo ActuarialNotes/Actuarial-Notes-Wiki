@@ -1,21 +1,21 @@
-// The credit checker, drawn as the route finder (roadmap L36): a popup opened
-// from wherever credit comes up (the Credential Path page, a requirement's
-// page, Completed in Settings, Add an exam and Your route on You;
-// `stores/creditChecker.ts`). It asks one question a screen: where the reader
-// is starting, whose exams they have taken (one society or both) and which
-// they have passed, retired exams too, the field they want to work in and
-// where, and ends on a suggested route with a second option. Every pathway is
-// a screen of its own, for a reader who would rather read them all.
+// Help me choose, the route finder (roadmap L36): a popup opened from Your
+// path's credential view (`stores/creditChecker.ts`). It reads where the reader
+// starts from Your path: every requirement completed or held by credit, and the
+// designations held (`finderStart`). So it asks only what that can't say: the
+// field they want to work in (unless they hold a designation), where, and for
+// Canada whether they are at a CIA-accredited university. It ends on a
+// suggested route with a second option; choosing one makes its designation the
+// reader's credential. Every pathway is a screen of its own, for a reader who
+// would rather read them all.
 //
-// It starts from what the app already knows: every requirement completed in
-// `exam_progress`, every credit recorded and the answers given last time
-// (`hooks/useExamCredits.ts`); with answers saved it opens on the result. The
-// questions, routes and ranking are `lib/routeFinder.ts`; every rule is
-// `data/examCredits.ts` and `data/retiredExams.ts`, in the societies' words,
-// with its source. One button on the result saves everything.
+// Recording what the reader has done is Your path's job, not this one's. The
+// only credit it saves is a CIA pathway's, when that pathway is the route
+// chosen: the pathway is what leaves those requirements out. The questions,
+// routes and ranking are `lib/routeFinder.ts`; every rule is
+// `data/examCredits.ts`, in the CIA's words, with its source.
 
 import { useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
+import { ChevronDown, ChevronLeft, Search, X } from 'lucide-react'
 import { Popup } from '@/components/ui/Popup'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
@@ -23,32 +23,25 @@ import { inkChip } from '@/components/ui/ink'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { useExamCredits } from '@/hooks/useExamCredits'
-import { useExamSwitcher } from '@/stores/examSwitcher'
-import { pathwayMatches, type Designation, type VeeId } from '@/data/examCredits'
-import { RETIRED_EXAMS, retiredCredits } from '@/data/retiredExams'
+import { useYourPath } from '@/stores/yourPath'
+import { TRACKS } from '@/data/tracks'
+import { pathwayMatches, type VeeId } from '@/data/examCredits'
 import {
-  claimFor,
+  doneSet,
   heldFrom,
   requirementName,
-  ruleLabel,
   VEE_IDS,
   type FieldId,
   type Region,
-  type Society,
-  type StartMode,
 } from '@/lib/examCreditClaims'
-import { checklist, checklistTally, isVee, MAIN_DESIGNATIONS, OTHER_DESIGNATIONS, pathwayClaim } from '@/lib/creditGuide'
+import { checklist, checklistTally, pathwayClaim } from '@/lib/creditGuide'
 import {
   allPathways,
   FIELDS,
-  passedGroups,
+  finderStart,
   questionSteps,
   REGIONS,
-  retiredGroups,
-  retiredOutcome,
   routeReason,
-  SOCIETY_OPTIONS,
-  START_OPTIONS,
   stepsLeft,
   suggestRoutes,
   type FinderStep,
@@ -238,35 +231,36 @@ function CourseChecklist({
   )
 }
 
-const QUESTION_STEPS: readonly FinderStep[] = ['society', 'passed', 'field', 'region', 'accredited', 'designation']
+const QUESTION_STEPS: readonly FinderStep[] = ['field', 'region', 'accredited']
 
 export default function CreditChecker({ onClose }: { onClose: () => void }) {
   const titleId = useId()
   const progressCtx = useContext(ExamProgressContext)
-  const { record, save, unclaim } = useExamCredits()
-  const openSwitcher = useExamSwitcher(s => s.open)
+  const { record, save } = useExamCredits()
+  const showPath = useYourPath(s => s.show)
   const progress = useMemo(() => progressCtx?.progress ?? {}, [progressCtx])
 
-  // The answers, as drafts until saved.
-  const [start, setStart] = useState<StartMode | null>(record.start)
-  const [societies, setSocieties] = useState<Society[]>(record.societies)
+  // Where the reader starts is Your path's: what is done, and the designations held.
+  const { start, societies } = useMemo(
+    () => finderStart(doneSet(progress, record.credits), record.designations),
+    [progress, record.credits, record.designations],
+  )
+  const designations = record.designations
+
+  // The answers, as drafts until a route is chosen.
   const [field, setField] = useState<FieldId | null>(record.field)
   const [region, setRegion] = useState<Region | null>(record.region)
-  const [designations, setDesignations] = useState<Designation[]>(record.designations)
-  const [otherOpen, setOtherOpen] = useState(() => record.designations.some(d => OTHER_DESIGNATIONS.includes(d)))
   const [accredited, setAccredited] = useState(record.accredited)
   const [universityName, setUniversityName] = useState(record.university)
   const [courses, setCourses] = useState(record.courses)
-  const [retired, setRetired] = useState<string[]>(record.retired)
-  const [passed, setPassed] = useState<ReadonlySet<string>>(new Set())
-  const [note, setNote] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Where the reader is: answers saved before open on the result, Back walking the questions.
-  const [step, setStep] = useState<FinderStep>(record.start ? 'result' : 'start')
-  const [history, setHistory] = useState<FinderStep[]>(() =>
-    record.start ? ['start', ...questionSteps(record.start, record.region)] : [])
+  // Answers given before open on the result, Back walking the questions.
+  const answeredBefore = questionSteps(start, record.region).every(q =>
+    q === 'field' ? record.field !== null : q === 'region' ? record.region !== null : record.accredited !== null)
+  const [step, setStep] = useState<FinderStep>(answeredBefore ? 'result' : questionSteps(start, record.region)[0])
+  const [history, setHistory] = useState<FinderStep[]>(() => (answeredBefore ? questionSteps(start, record.region) : []))
   const [secondOpen, setSecondOpen] = useState(false)
   const [openPathway, setOpenPathway] = useState<string | null>(null)
   const [filter, setFilter] = useState<'All' | 'SOA' | 'CAS' | 'CIA'>('All')
@@ -284,116 +278,76 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
 
   const byDesignation = start === 'designation'
   const canada = region === 'canada'
-  // A designation counts only when the reader starts from one; otherwise it is kept as it was.
-  const saved = useMemo(
+  const held = useMemo(
     () => heldFrom(progress, { credits: record.credits, designations: byDesignation ? designations : [], accredited: !byDesignation && canada && accredited === true }),
     [progress, record.credits, designations, accredited, byDesignation, canada],
   )
-  const fromRetired = useMemo(() => retiredCredits(start === 'passed' ? retired : []), [retired, start])
-  const held = useMemo(
-    () => ({ ...saved, credits: new Set([...saved.credits, ...passed, ...fromRetired.map(c => c.id)]) }),
-    [saved, passed, fromRetired],
-  )
   const routes = useMemo(
-    () => (start ? suggestRoutes({ start, societies, field, region, accredited, designations }, held) : []),
+    () => suggestRoutes({ start, societies, field, region, accredited, designations }, held),
     [start, societies, field, region, accredited, designations, held],
   )
   const [best, second, ...others] = routes
   const claim = canada ? pathwayClaim(pathwayMatches(held), held.credits) : null
   const tally = university && accredited ? checklistTally(university, courses) : null
 
-  const flow = start ? questionSteps(start, region) : []
+  const flow = questionSteps(start, region)
   const canNext: Partial<Record<FinderStep, boolean>> = {
-    society: societies.length > 0,
-    passed: true,
-    retired: true,
     field: field !== null,
     region: region !== null,
     accredited: accredited !== null,
-    designation: designations.length > 0,
   }
 
   function go(next: FinderStep) {
     setHistory(h => [...h, step])
     setStep(next)
-    setNote(null)
   }
   function back() {
     setHistory(h => h.slice(0, -1))
-    setStep(history[history.length - 1] ?? 'start')
-    setNote(null)
+    setStep(history[history.length - 1] ?? flow[0])
   }
   function next() {
-    if (step === 'retired') return back()
     if (!canNext[step]) return
     const i = flow.indexOf(step)
     go(i >= 0 && i < flow.length - 1 ? flow[i + 1] : 'result')
   }
-  function begin(mode: StartMode) {
-    setStart(mode)
-    setHistory(['start'])
-    setStep(questionSteps(mode, region)[0])
-    setSecondOpen(false)
-  }
 
-  function toggle<T>(list: T[], value: T): T[] {
-    return list.includes(value) ? list.filter(x => x !== value) : [...list, value]
-  }
-
-  function tapRequirement(id: string) {
-    if (saved.credits.has(id)) {
-      setNote(n => (n === id ? null : id))
-      return
-    }
-    setPassed(prev => {
-      const out = new Set(prev)
-      if (out.has(id)) out.delete(id)
-      else out.add(id)
-      return out
-    })
-  }
-
-  async function onSave() {
+  /** Choose a route: its designation becomes the credential, and a CIA pathway's credit is recorded. */
+  async function choose(route: Route) {
     setBusy(true)
     setError(null)
-    const offered = new Set(passedGroups(societies).flatMap(g => g.ids))
-    const ticked = start === 'passed' ? [...passed].filter(id => offered.has(id)) : []
-    const fresh = fromRetired.filter(c => !saved.credits.has(c.id) && !ticked.includes(c.id))
-    const rules = [...new Set(fresh.map(c => c.rule))]
     const ok = await save({
       answers: {
         start, societies, field, region,
-        retired: start === 'passed' ? retired : record.retired,
+        retired: record.retired,
         candidateOf: societies.length === 1 ? societies[0] : null,
         accredited, university: universityName, courses,
       },
-      designations: byDesignation ? designations : record.designations,
-      passed: ticked.filter(id => !isVee(id)),
-      claims: [
-        { ids: ticked.filter(isVee), rule: 'own' },
-        ...rules.map(rule => ({ ids: fresh.filter(c => c.rule === rule).map(c => c.id), rule })),
-        ...(claim ? [{ ids: claim.ids, rule: claim.rule }] : []),
-      ],
+      designations,
+      passed: [],
+      claims: route.kind === 'cia' && claim ? [{ ids: claim.ids, rule: claim.rule }] : [],
     })
     setBusy(false)
-    if (ok) onClose()
-    else setError("That wasn't saved. Check your connection and try again.")
+    if (!ok) {
+      setError("That wasn't saved. Check your connection and try again.")
+      return
+    }
+    if (TRACKS.some(t => t.key === route.designation)) progressCtx?.setSelectedTrack(route.designation)
+    onClose()
+    showPath()
   }
 
-  const noteClaim = note ? claimFor(record, note) : undefined
-  const bars = step === 'start' || step === 'all' || !start ? [] : [...flow, 'result' as const]
-  const at = step === 'retired' ? bars.indexOf('passed') : bars.indexOf(step)
+  const bars = step === 'all' ? [] : [...flow, 'result' as const]
+  const at = bars.indexOf(step)
   const openVees = best ? best.steps.filter(s => !s.done && s.id && VEE_IDS.includes(s.id)).map(s => s.id as VeeId) : []
   const lastQuestion = flow[flow.length - 1] === step
-  const footLabel = step === 'result' ? 'Save to my route' : step === 'retired' ? 'Done' : lastQuestion ? 'Show my route' : 'Next'
-  const showFoot = step === 'result' ? routes.length > 0 || start !== null : QUESTION_STEPS.includes(step) || step === 'retired'
-  const retiredTicked = RETIRED_EXAMS.filter(r => retired.includes(r.id))
+  const footLabel = step === 'result' && best ? `Make ${best.designation} my credential` : lastQuestion ? 'Show my route' : 'Next'
+  const showFoot = step === 'result' ? !!best : QUESTION_STEPS.includes(step)
   const pathways = useMemo(() => allPathways(held), [held])
 
   return (
     <Popup onClose={onClose} labelledBy={titleId} full className="sm:max-w-xl">
       <div ref={topRef} className="-mt-1 flex items-center gap-3" data-testid="credit-checker">
-        {step !== 'start' ? (
+        {history.length > 0 ? (
           <button type="button" onClick={back} aria-label="Back" className={cn('-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full', FOCUS)} data-testid="finder-back">
             <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
           </button>
@@ -409,156 +363,12 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
       </div>
 
       <div className="flex flex-col gap-5" data-testid={`finder-${step}`}>
-        {step === 'start' && (
-          <>
-            <Heading
-              id={titleId}
-              title="Find your route to a credential"
-              sub="A few questions, one at a time. We count what you have passed, retired exams too, and suggest the shortest way to an SOA, CAS or CIA designation."
-            />
-            <Question title="Where are you starting?">
-              {START_OPTIONS.map(o => (
-                <button key={o.id} type="button" onClick={() => begin(o.id)} className={optionRow(false)} data-testid={`start-${o.id}`}>
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="text-base font-semibold">{o.title}</span>
-                    <span className="text-sm text-muted-foreground">{o.sub}</span>
-                  </span>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                </button>
-              ))}
-            </Question>
-            <button type="button" onClick={() => go('all')} className={cn('self-start py-2 text-[15px] font-semibold underline underline-offset-4', FOCUS)} data-testid="browse-pathways">
-              Browse every pathway instead
-            </button>
-          </>
-        )}
-
-        {step === 'society' && (
-          <>
-            <Heading id={titleId} title="Whose exams have you taken?" sub="Pick both if you have some of each." />
-            <div className="flex flex-col gap-2.5">
-              {SOCIETY_OPTIONS.map(o => {
-                const on = societies.includes(o.id)
-                return (
-                  <button key={o.id} type="button" aria-pressed={on} onClick={() => setSocieties(s => toggle(s, o.id))} className={optionRow(on)} data-testid={`society-${o.id}`}>
-                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="text-base font-semibold">{o.title}</span>
-                      <span className={cn('text-sm', on ? 'opacity-80' : 'text-muted-foreground')}>{o.sub}</span>
-                    </span>
-                    {on && <CheckMark className="h-5 w-5 shrink-0" />}
-                  </button>
-                )
-              })}
-            </div>
-          </>
-        )}
-
-        {step === 'passed' && (
-          <>
-            <Heading id={titleId} title="Which have you passed?" sub="Tick everything you have passed or hold credit for." />
-            {passedGroups(societies).map(group => (
-              <section key={group.label} className="flex flex-col gap-2.5">
-                <h3 className={cn(LABEL, 'text-muted-foreground')}>{group.label}</h3>
-                <div className="flex flex-wrap gap-1.5">
-                  {group.ids.map(id => {
-                    const done = saved.credits.has(id)
-                    const on = done || passed.has(id)
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        aria-pressed={on}
-                        aria-expanded={done ? note === id : undefined}
-                        className={chip(on)}
-                        onClick={() => tapRequirement(id)}
-                        data-testid={`held-${id}`}
-                      >
-                        {on && <CheckMark className="h-3.5 w-3.5" />}
-                        {requirementName(id)}
-                      </button>
-                    )
-                  })}
-                </div>
-              </section>
-            ))}
-            {note && (
-              <div className={cn(OUTLINE_TILE, 'flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5')} data-testid="held-note">
-                <span className="min-w-0 flex-1 text-[15px]">
-                  {noteClaim ? `${requirementName(note)}: by credit, ${ruleLabel(noteClaim.rule)}.` : `${requirementName(note)}: passed.`}
-                </span>
-                {noteClaim ? (
-                  <button type="button" className={cn('text-[15px] font-semibold underline underline-offset-2', FOCUS)} onClick={() => { void unclaim(note); setNote(null) }}>
-                    Remove credit
-                  </button>
-                ) : (
-                  <button type="button" className={cn('text-[15px] font-semibold underline underline-offset-2', FOCUS)} onClick={() => { onClose(); openSwitcher() }}>
-                    Change in Your exams
-                  </button>
-                )}
-              </div>
-            )}
-            <button type="button" onClick={() => go('retired')} className={cn(optionRow(false), 'border-dashed')} data-testid="open-retired">
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-[15px] font-semibold">Passed an exam that's been retired?</span>
-                <span className="text-sm text-muted-foreground">
-                  {retiredTicked.length > 0
-                    ? retiredTicked.map(r => `${r.code}: ${retiredOutcome(r)}`).join('; ')
-                    : 'MLC, C, Exam S, Exam 4, GIRR and the other exams the societies have replaced'}
-                </span>
-              </span>
-              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            </button>
-          </>
-        )}
-
-        {step === 'retired' && (
-          <>
-            <Heading id={titleId} title="Retired exams" sub="Tick the ones you passed. Each says what it counts for today, by the society's transition rules." />
-            {retiredGroups(societies).map(group => (
-              <section key={group.label} className="flex flex-col gap-2">
-                <h3 className="text-[15px] font-bold">{group.label}</h3>
-                <ul className={cn(OUTLINE_TILE, 'flex flex-col px-4')}>
-                  {group.rows.map(row => {
-                    const on = retired.includes(row.id)
-                    return (
-                      <li key={row.id} className="border-t border-border first:border-t-0">
-                        <button
-                          type="button"
-                          role="checkbox"
-                          aria-checked={on}
-                          onClick={() => setRetired(r => toggle(r, row.id))}
-                          className={cn('flex min-h-14 w-full items-center gap-3 py-2 text-left', FOCUS)}
-                          data-testid={`retired-${row.id}`}
-                        >
-                          {on ? <CheckMark className="h-5 w-5 shrink-0" /> : <span className="h-5 w-5 shrink-0 rounded-md border-[1.5px] border-foreground" aria-hidden="true" />}
-                          <span className="flex min-w-0 flex-1 flex-col">
-                            <span className="text-[15px] font-semibold">{row.code}</span>
-                            {row.name !== row.code && <span className="text-sm text-muted-foreground">{row.name}</span>}
-                          </span>
-                          <span className={cn('max-w-[45%] text-right text-sm font-semibold', !on && 'text-muted-foreground')}>{retiredOutcome(row)}</span>
-                        </button>
-                        {on && (
-                          <div className="flex flex-col gap-1.5 pb-3 pl-8 text-sm leading-snug" data-testid="retired-note">
-                            <p>{row.current}</p>
-                            {row.notes?.map(n => <p key={n} className="text-muted-foreground">{n}</p>)}
-                          </div>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ul>
-                <SourceLine source={group.source} />
-              </section>
-            ))}
-          </>
-        )}
-
         {step === 'field' && (
           <>
             <Heading
               id={titleId}
               title="What field do you want to work in?"
-              sub="The CAS's exams are for property and casualty work. The SOA's cover the other fields, and general insurance too."
+              sub="What you've done comes from Your path. The CAS's exams are for property and casualty work; the SOA's cover the other fields, and general insurance too."
             />
             <div className="flex flex-col gap-2.5">
               {FIELDS.map(f => (
@@ -608,32 +418,6 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
           </>
         )}
 
-        {step === 'designation' && (
-          <>
-            <Heading id={titleId} title="Which designations do you hold?" />
-            <div className="flex flex-wrap gap-1.5">
-              {MAIN_DESIGNATIONS.map(d => (
-                <button key={d} type="button" aria-pressed={designations.includes(d)} className={chip(designations.includes(d))} onClick={() => setDesignations(x => toggle(x, d))}>
-                  {d}
-                </button>
-              ))}
-              <button type="button" aria-expanded={otherOpen} className={chip(false)} onClick={() => setOtherOpen(o => !o)}>
-                Another society's
-                <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', otherOpen && 'rotate-180')} aria-hidden="true" />
-              </button>
-            </div>
-            {otherOpen && (
-              <div className="flex flex-wrap gap-1.5">
-                {OTHER_DESIGNATIONS.map(d => (
-                  <button key={d} type="button" aria-pressed={designations.includes(d)} className={chip(designations.includes(d))} onClick={() => setDesignations(x => toggle(x, d))}>
-                    {d}
-                  </button>
-                ))}
-              </div>
-            )}
-          </>
-        )}
-
         {step === 'result' && (
           best ? (
             <>
@@ -672,6 +456,9 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
                       </span>
                     </button>
                     {secondOpen && <div className="mt-2"><StepList route={second} courses={second.rule?.id === 'p1-acia' ? tally : null} /></div>}
+                    <Button variant="outline" size="main" className="mt-3 w-full" disabled={busy} onClick={() => void choose(second)} data-testid="route-second-choose">
+                      Make {second.designation} my credential
+                    </Button>
                   </div>
                 </section>
               )}
@@ -722,9 +509,15 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
           )
         )}
 
+        {history.length === 0 && step !== 'all' && step !== 'result' && (
+          <button type="button" onClick={() => go('all')} className={cn('self-start py-2 text-[15px] font-semibold underline underline-offset-4', FOCUS)} data-testid="browse-pathways">
+            Browse every pathway instead
+          </button>
+        )}
+
         {step === 'all' && (
           <>
-            <Heading id={titleId} title="Every pathway" sub={start ? 'Fits you is from your answers. Tap one for what it still needs.' : 'Every route to an SOA, CAS or CIA designation.'} />
+            <Heading id={titleId} title="Every pathway" sub="Fits you is from Your path and your answers. Tap one for what it still needs." />
             <div className="flex flex-wrap gap-1.5">
               {(['All', 'SOA', 'CAS', 'CIA'] as const).map(f => (
                 <button key={f} type="button" aria-pressed={filter === f} className={chip(filter === f)} onClick={() => setFilter(f)}>{f}</button>
@@ -770,7 +563,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
             size="main"
             className="w-full"
             disabled={step === 'result' ? busy : !canNext[step]}
-            onClick={() => (step === 'result' ? void onSave() : next())}
+            onClick={() => (step === 'result' && best ? void choose(best) : next())}
             data-testid={step === 'result' ? 'save-credits' : 'finder-next'}
           >
             {footLabel}

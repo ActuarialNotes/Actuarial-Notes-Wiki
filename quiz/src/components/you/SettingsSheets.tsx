@@ -3,7 +3,6 @@
 
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Copy, Download } from 'lucide-react'
-import { TRACKS } from '@/data/tracks'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { SKILL_ASSET, connectorUrl } from '@/lib/aiConnector'
 import { EXAM_ID_TO_LABEL, RESETTABLE_EXAMS } from '@/lib/examIds'
@@ -18,7 +17,6 @@ import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
 
 const FIELD = 'h-12 w-full rounded-[14px] border-[1.5px] border-border bg-ground px-3.5 text-base text-foreground focus-visible:border-foreground focus-visible:outline-none disabled:opacity-50'
-const PICK_ROW = 'flex min-h-[56px] w-full items-center gap-3.5 rounded-[18px] px-[18px] py-2.5 text-left text-[17px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
 function Field({ label, children }: { label: string; children: (id: string) => ReactNode }) {
   const id = useId()
@@ -98,34 +96,6 @@ export function ExamSettingsSheet({
         <Button variant="edge" size="lg" className="w-full" disabled={busy} onClick={() => void run(onRemove)}>
           Remove from my exams
         </Button>
-      </div>
-    </Popup>
-  )
-}
-
-/** The credential the reader is working towards. Picking one keeps it. */
-export function TrackSheet({ selected, onPick, onClose }: { selected: string; onPick: (key: string) => void; onClose: () => void }) {
-  const titleId = useId()
-  return (
-    <Popup onClose={onClose} labelledBy={titleId}>
-      <PopupTitle id={titleId}>Credential</PopupTitle>
-      <div role="radiogroup" aria-label="Credential" className="flex flex-col gap-2.5">
-        {TRACKS.map(track => {
-          const on = track.key === selected
-          return (
-            <button
-              key={track.key}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              onClick={() => { onPick(track.key); onClose() }}
-              className={cn(PICK_ROW, on ? 'border-2 border-foreground' : 'border-[1.5px] border-border hover:border-foreground')}
-            >
-              <span className="min-w-0 flex-1">{track.name}</span>
-              {on && <CheckMark className="h-7 w-7 shrink-0 text-foreground" />}
-            </button>
-          )
-        })}
       </div>
     </Popup>
   )

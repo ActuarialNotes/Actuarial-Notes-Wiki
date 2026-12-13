@@ -266,8 +266,86 @@ export function hasCreditWays(id: string): boolean {
   return VEE_IDS.includes(id) || ACIA_TRACKED.includes(id)
 }
 
-/** What the Settings row says: how many credits, or nothing. */
-export function creditsValue(count: number): string | null {
-  if (count === 0) return null
-  return count === 1 ? '1 credit' : `${count} credits`
+// ── Completed ───────────────────────────────────────────────────────────────
+
+/**
+ * One requirement the reader is done with, as Completed lists it: passed, or
+ * held by credit with the rule it came by. Both are saved as `completed` in
+ * `exam_progress`; a claim in the credit record is what makes one a credit.
+ */
+export interface CompletedItem {
+  id: string
+  name: string
+  how: 'passed' | 'credit'
+  /** The credit's rule, as `ruleLabel` names it; null for a pass. */
+  rule: string | null
+}
+
+/** A requirement's name as Completed shows it: "Exam P", not "Exam P-1". */
+export function completedName(id: string): string {
+  return requirementName(id).replace(/^(Exam [A-Z]+)-\d$/, '$1')
+}
+
+/** Every requirement the tracks list, in route order, the given track's first. */
+export function requirementOrder(trackKey: string | null): string[] {
+  const order: string[] = []
+  const seen = new Set<string>()
+  const first = TRACKS.find(t => t.key === trackKey)
+  for (const track of first ? [first, ...TRACKS.filter(t => t !== first)] : TRACKS) {
+    for (const section of track.sections) {
+      for (const item of section.items) {
+        if (!seen.has(item.id)) { seen.add(item.id); order.push(item.id) }
+      }
+    }
+  }
+  return order
+}
+
+/**
+ * The Completed list: every requirement saved as completed, and every credit
+ * (a claim is completed too, but is listed even before progress has loaded),
+ * in route order. A requirement no track names goes last.
+ */
+export function completedItems(
+  progress: Readonly<Record<string, string>>,
+  credits: readonly CreditClaim[],
+  order: readonly string[],
+): CompletedItem[] {
+  const ids = new Set<string>(credits.map(c => c.id))
+  for (const [id, status] of Object.entries(progress)) if (status === 'completed') ids.add(id)
+  const rank = (id: string) => { const i = order.indexOf(id); return i === -1 ? Infinity : i }
+  return [...ids]
+    .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
+    .map(id => {
+      const claim = credits.find(c => c.id === id)
+      return { id, name: completedName(id), how: claim ? 'credit' : 'passed', rule: claim ? ruleLabel(claim.rule) : null }
+    })
+}
+
+/**
+ * The requirements Add offers, less what is already done: the reader's track
+ * by its sections, then whatever the other tracks add (the VEEs, the modules,
+ * the CIA's requirements), under each track's designation.
+ */
+export function addableRequirements(
+  trackKey: string | null,
+  done: ReadonlySet<string>,
+): { label: string; items: { id: string; name: string }[] }[] {
+  const track = TRACKS.find(t => t.key === trackKey) ?? TRACKS[0]
+  const seen = new Set<string>(track.sections.flatMap(s => s.items.map(i => i.id)))
+  const sections = track.sections.map(s => ({ label: s.label, ids: s.items.map(i => i.id) }))
+  for (const other of TRACKS) {
+    if (other === track) continue
+    const ids = other.sections.flatMap(s => s.items.map(i => i.id)).filter(id => !seen.has(id))
+    ids.forEach(id => seen.add(id))
+    if (ids.length > 0) sections.push({ label: other.label, ids })
+  }
+  return sections
+    .map(s => ({ label: s.label, items: s.ids.filter(id => !done.has(id)).map(id => ({ id, name: completedName(id) })) }))
+    .filter(s => s.items.length > 0)
+}
+
+/** What the Settings row says: how many requirements are done, or nothing. */
+export function completedValue(count: number): string | null {
+  return count === 0 ? null : String(count)
 }

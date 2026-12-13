@@ -23,6 +23,7 @@ import PdfReaderHost from '@/components/PdfReaderHost'
 import { ConceptPopupHost } from '@/components/ConceptPopupHost'
 import { ExamSwitcherHost } from '@/components/switcher/ExamSwitcherHost'
 import { CreditCheckerHost } from '@/components/credits/CreditCheckerHost'
+import { CompletedSheetHost } from '@/components/credits/CompletedSheetHost'
 import { PracticeOverlayHost } from '@/components/practice/PracticeOverlayHost'
 import FlashcardSync from '@/components/FlashcardSync'
 import { StickerSync } from '@/components/stickers/StickerSync'
@@ -693,6 +694,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             <ExamSwitcherHost />
             {/* The credit checker (roadmap L36), opened from wherever credit comes up. */}
             <ErrorBoundary fallback={null}><CreditCheckerHost /></ErrorBoundary>
+            {/* Completed: what the reader has passed or holds by credit. */}
+            <ErrorBoundary fallback={null}><CompletedSheetHost /></ErrorBoundary>
             {/* Today's plan in the exam in focus's colour, on every screen. */}
             <PlanTint />
             <PracticeOverlayHost />

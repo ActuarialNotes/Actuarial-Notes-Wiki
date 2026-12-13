@@ -125,10 +125,10 @@ test.describe('You, on a phone', () => {
     await expect(page).toHaveURL(/\/settings$/)
     const settings = page.getByTestId('settings')
     await expect(settings.getByRole('heading', { name: 'Settings' })).toBeVisible()
-    for (const group of ['Studying', 'App', 'Account', 'Your data']) {
+    for (const group of ['Studying', 'Your path', 'App', 'Account', 'Your data']) {
       await expect(settings.getByRole('region', { name: group })).toBeVisible()
     }
-    await expect(settings.getByRole('heading', { level: 2 })).toHaveCount(4)
+    await expect(settings.getByRole('heading', { level: 2 })).toHaveCount(5)
     await expect(settings.getByText(/Timed|Show answers|Tap concepts/)).toHaveCount(0)
 
     await expect(settings.getByTestId('settings-exam-P')).toContainText('Jan 14, 2027')

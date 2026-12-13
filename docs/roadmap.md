@@ -477,7 +477,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   table and Pathway 3B's fast-track exams); a credit checker on the Credential Path page; "Ways to
   get credit" on each requirement's page; a **Credited** progress state that the route, Today and
   Add an exam treat as done, tagged *By credit*; one question in Add an exam and a *Your credits*
-  row in Settings. The maintainer's choices: v1 is the VEEs and the CIA pathways (cross-body exam
+  row in Settings (since 2026-12-13 **Completed**, one list of passed and credited requirements). The maintainer's choices: v1 is the VEEs and the CIA pathways (cross-body exam
   credit and transition rules after); a reader's course is **searched inside the app**, so the SOA's
   VEE directory and the CIA's accredited programs' mandatory courses are imported by a script,
   hashed and dated, and re-run each term; Credited counts as done. **Blocked on the SOA's
@@ -490,7 +490,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   `lib/ciaCourses.ts` searches them by code, title or university. **The screens are built**
   (2026-12-11), reworked the same day after a UX review: the credit checker is a popup
   (`components/credits/CreditChecker.tsx`, `stores/creditChecker.ts`) opened from the Credential
-  Path page (`%%credit-checker%%` draws its row), a requirement's page, Your credits in Settings and
+  Path page (`%%credit-checker%%` draws its row), a requirement's page, Completed in Settings and
   Add an exam. It asks only what the answers so far make matter (designations; without one, whose
   exams and which of the CIA's listed ones are passed; a CIA-accredited university, then its
   mandatory courses as a checklist), keeps the answer pinned at the top ("Pathway 2: 2 steps left

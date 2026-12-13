@@ -2,7 +2,7 @@ import { expect, test } from './test'
 
 // Exam credits (roadmap L36): the route finder, opened from the Credential
 // Path page, a VEE's page, Settings, You and Add an exam; the ways to get credit at
-// the foot of a VEE's page; Your credits in Settings; By credit on the route.
+// the foot of a VEE's page; Completed in Settings; By credit on the route.
 // Signed out, so the record and the exams are the browser's.
 
 test.describe('Exam credits', () => {
@@ -25,13 +25,17 @@ test.describe('Exam credits', () => {
     await checker.getByTestId('save-credits').click()
     await expect(page.getByRole('dialog')).toHaveCount(0)
 
-    // Settings lists the credit the pathway gave, and opens the checker on the route.
+    // Completed, in Settings, lists the credits the pathway gave beside what was
+    // passed, and Add → By credit opens the checker on the route.
     await page.goto('/settings')
-    await page.getByTestId('settings-credits').click({ timeout: 30_000 })
-    const list = page.getByTestId('credits-list')
+    await page.getByTestId('settings-completed').click({ timeout: 30_000 })
+    const list = page.getByTestId('completed-list')
     await expect(list).toContainText('CIA Pathway 2')
-    await expect(list.getByRole('button', { name: 'Remove' })).toHaveCount(2)
-    await page.getByTestId('add-credit').click()
+    await expect(list.getByRole('button', { name: /by credit$/ })).toHaveCount(2)
+    await page.getByTestId('completed-add').click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Exam SRM', exact: true }).click()
+    await page.getByTestId('completed-how-credit').click()
+    await page.getByTestId('completed-save').click()
     await expect(page.getByTestId('route-best-title')).toHaveText('ACIA by CIA Pathway 2')
 
     // You shows the route, and opens the checker on it.

@@ -1,14 +1,15 @@
 // The exam switcher (docs/redesign-spec.md §6; canvas `Switcher`): the
 // reader's exams, each with its logo, the days left and its syllabus bar, the
 // one in focus checked. Tapping one puts it in focus everywhere and closes the
-// sheet. Edit holds change date, mark as passed and remove (R10), and lists
-// the exams marked as passed, each with Not passed to put it back. Add an exam
+// sheet. Edit holds change date, mark as passed and remove (R10), and a row to
+// Completed (components/credits/CompletedSheet.tsx), where a pass marked by
+// mistake is put back. Add an exam
 // and the date question are popups of their own (AddExamFlow.tsx), each with
 // a Close button, over the page they were opened on.
 
 import { useId, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { LayoutGrid, Plus } from 'lucide-react'
+import { ChevronRight, LayoutGrid, Plus } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { AddExamFlow, ExamDateStep, examChoiceFor, examRowName, type ExamChoice } from '@/components/switcher/AddExamFlow'
@@ -17,7 +18,7 @@ import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
-import { daysLeftLabel, passedExams, switchDestination, switcherRows, type SwitcherRow } from '@/lib/examFocus'
+import { daysLeftLabel, switchDestination, switcherRows, type SwitcherRow } from '@/lib/examFocus'
 import { isExamInDevelopment } from '@/lib/examStatus'
 import { computeExamReadiness } from '@/lib/readiness'
 import { loadStudyPlanConfig, saveStudyPlanConfig } from '@/lib/studyPlan'
@@ -25,6 +26,9 @@ import { cn } from '@/lib/utils'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { useExamSwitcher } from '@/stores/examSwitcher'
+import { useCompletedSheet } from '@/stores/completedSheet'
+import { useExamCredits } from '@/hooks/useExamCredits'
+import { completedItems } from '@/lib/examCreditClaims'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 import { holdFollowUps } from '@/lib/soundEngine'
 import { placeOf } from '@/lib/places'
@@ -66,7 +70,7 @@ export default function ExamSwitcherSheet() {
   const adding = useExamSwitcher(s => s.adding)
   const close = useExamSwitcher(s => s.close)
   const { exams, active, select, syllabi } = useExamInFocus()
-  const { targetDates, saveExamRows, updateTargetDate, updateStudyPlanConfig, progress, examVariants } = useExamProgress()
+  const { targetDates, saveExamRows, updateTargetDate, updateStudyPlanConfig, progress } = useExamProgress()
   const { records } = useConceptMastery()
   const navigate = useNavigate()
   const location = useLocation()
@@ -116,15 +120,14 @@ export default function ExamSwitcherSheet() {
     return examChoiceFor(page)
   }, [visiting, exams, syllabi])
 
-  // Marked as passed: listed under Edit, so a mistake can be put back.
-  const passed = useMemo(() => passedExams(syllabi, progress, examVariants), [syllabi, progress, examVariants])
-
-  async function unpass(page: (typeof passed)[number]) {
-    setError(null)
-    const key = wikiExamIdToProgressKey(page.examId)
-    const ok = await saveExamRows([{ exam_id: key, status: 'in_progress', target_date: targetDates[key] ?? null }])
-    if (!ok) setError(`${examRowName(page)} wasn't changed. Check your connection and try again.`)
-  }
+  // Passed and credited: one row to the Completed sheet, where a pass marked by
+  // mistake is put back.
+  const { record } = useExamCredits()
+  const showCompleted = useCompletedSheet(st => st.show)
+  const completed = useMemo(
+    () => completedItems(progress, record.credits, []).length,
+    [progress, record.credits],
+  )
 
   const nameOf = (row: SwitcherRow) => {
     const page = exams.find(e => e.examId === row.examId)
@@ -222,29 +225,19 @@ export default function ExamSwitcherSheet() {
               </div>
             </li>
           ))}
-          {passed.length > 0 && (
-            <li className="mt-3 flex flex-col gap-2.5">
-              <h3 className="text-[15px] font-semibold">Passed</h3>
-              <ul className="flex flex-col gap-2.5" data-testid="exam-switcher-passed">
-                {passed.map(page => {
-                  const key = wikiExamIdToProgressKey(page.examId)
-                  const name = examRowName(page)
-                  return (
-                    <li
-                      key={page.examId}
-                      role="group"
-                      aria-label={`${name}, passed`}
-                      className="grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-3.5 rounded-[18px] border-[1.5px] border-border p-4"
-                    >
-                      <ExamLogo examKey={key} size="md" />
-                      <span className="truncate text-[17px] font-bold">{name}</span>
-                      <button type="button" className={EDIT_ACTION} onClick={() => unpass(page)}>
-                        Not passed
-                      </button>
-                    </li>
-                  )
-                })}
-              </ul>
+          {completed > 0 && (
+            <li className="mt-3">
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => { close(); showCompleted() }}
+                data-testid="exam-switcher-completed"
+                className={cn('flex min-h-14 w-full items-center gap-3.5 rounded-[18px] border-[1.5px] border-border px-4 text-left hover:border-foreground', FOCUS_RING)}
+              >
+                <span className="flex-1 text-[17px] font-semibold">Completed</span>
+                <span className="text-[15px]">{completed}</span>
+                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              </button>
             </li>
           )}
         </ul>

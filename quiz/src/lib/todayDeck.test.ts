@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { gotCount, gotFromRaw, gotToRaw, openingDeck, todayDeckDone, todayDeckFromRaw, todayDeckKey } from './todayDeck'
+import { gotCount, gotFromRaw, gotToRaw, openingDeck, todayDeckDone, todayDeckFromRaw, todayDeckKey, todayDeckLabel } from './todayDeck'
 
 describe('todayDeckFromRaw', () => {
   const kept = JSON.stringify({
@@ -48,5 +48,17 @@ describe('openingDeck', () => {
     expect(openingDeck({ learn: ['A'], review: [] }, false)).toBe('today')
     expect(openingDeck({ learn: [], review: [] }, false)).toBe('mine')
     expect(openingDeck({ learn: ['A'], review: [] }, true)).toBe('mine')
+  })
+})
+
+describe('todayDeckLabel', () => {
+  const deck = { learn: ['A', 'B'], review: ['C'] }
+  it('counts the cards marked Got it today', () => {
+    expect(todayDeckLabel(deck, new Set())).toBe('Today · 0 of 3')
+    expect(todayDeckLabel(deck, new Set(['b']))).toBe('Today · 1 of 3')
+  })
+  it('says Done once every card is marked, and nothing for an empty day', () => {
+    expect(todayDeckLabel(deck, new Set(['a', 'b', 'c']))).toBe('Today · Done')
+    expect(todayDeckLabel({ learn: [], review: [] }, new Set())).toBe('Today')
   })
 })

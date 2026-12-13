@@ -23,6 +23,7 @@ import { usePageLabel } from '@/hooks/useBack'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlashcards } from '@/hooks/useFlashcards'
+import { useAuth } from '@/hooks/useAuth'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { ANSWER_SOLID } from '@/lib/answerState'
 import { deckCountLabel, readLastCard } from '@/lib/flashcardDeck'
@@ -32,6 +33,9 @@ import { quizExamFor } from '@/lib/quizBuilder'
 import { finalSegments } from '@/lib/sessionProgress'
 import { readLastSession } from '@/stores/quizStore'
 import { cn } from '@/lib/utils'
+import { localDayKey } from '@/lib/streak'
+import { readTodayDeck, readTodayGot, todayDeckLabel } from '@/lib/todayDeck'
+import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 
 function QuizCard({ topic, count }: { topic: string; count: number }) {
   // The last quiz finished on this exam's bank, as the results bar draws it.
@@ -74,9 +78,34 @@ function FlashcardsCard({ examId }: { examId: string | null }) {
   const planned = useMemo(() => new Set(deck.flatMap((c, i) => (inPlan(c.name) ? [i] : []))), [deck, inPlan])
   const last = lastName ? deck.find(c => c.name.toLowerCase() === lastName.toLowerCase()) : undefined
 
+  // Today's deck (lib/todayDeck.ts): the Flashcards screen opens on it while
+  // today's session has cards, so the card shows it then, as that screen's
+  // switch counts it. Otherwise My deck, the exam in focus's cards.
+  const { user } = useAuth()
+  const examKey = examId ? wikiExamIdToProgressKey(examId) : null
+  const day = localDayKey(new Date())
+  const todayNames = useMemo(
+    () => (examKey ? readTodayDeck(user?.id ?? null, examKey, day) : { learn: [], review: [] }),
+    [user?.id, examKey, day],
+  )
+  const todayAll = [...todayNames.learn, ...todayNames.review]
+  const showToday = todayAll.length > 0
+  const todayGot = useMemo(
+    () => (examKey ? readTodayGot(user?.id ?? null, examKey, day) : new Set<string>()),
+    [user?.id, examKey, day],
+  )
+  const count = showToday ? todayDeckLabel(todayNames, todayGot) : deckCountLabel(deck.length)
+
   return (
-    <PlaceCard to="/flashcards" icon={Copy} title="Flashcards" count={deckCountLabel(deck.length)} testId="practice-flashcards">
-      {deck.length > 0 && (
+    <PlaceCard to="/flashcards" icon={Copy} title="Flashcards" count={count} testId="practice-flashcards">
+      {showToday ? (
+        <LevelSquares
+          states={todayAll.map(name => levelOf(name))}
+          today={new Set(todayAll.map((_, i) => i))}
+          size="sm"
+          className="gap-1"
+        />
+      ) : deck.length > 0 && (
         <div className="flex flex-col gap-2.5">
           <LevelSquares states={deck.map(c => levelOf(c.name))} today={planned} size="sm" className="gap-1" />
           {last && (

@@ -618,6 +618,8 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   `cas6u-2019f-q1`–`q27`, Q1 `off_syllabus`, unverified), and Spring 2019 (24 questions,
   `cas6u-2019s-q1`–`q24`, Q1 `off_syllabus`, unverified) and Fall 2018 (26 questions,
   `cas6u-2018f-q1`–`q26`) and Spring 2018 (27 questions, `cas6u-2018s-q1`–`q27`, unverified).
+  Step 3's GI 101 pilot started 13 Dec: the `exam-gi-101` bank, the extractor's curated layout,
+  and five of its 107 questions (`gi101-girr-<year><s|f>-q<n>`, unverified) awaiting review.
   Fall 2019 and Fall 2018 are fact checked (47 verified; the rest resolved and stale until
   re-read). Fall 2017 is converted (28 questions, `cas6u-2017f-q1`–`q28`, Q2 `off_syllabus`,
   unverified), and Fall 2016 (26) and Spring 2016 (27), unverified; then Fall 2015 (26), Spring 2015 (26), Fall 2014 (25) and Spring 2014 (27), unverified, then Fall 2013 (29) and Fall 2012 (31): all fourteen papers, 376 questions. Their fact checks are next.

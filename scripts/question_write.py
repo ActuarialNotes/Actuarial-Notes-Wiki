@@ -87,7 +87,9 @@ def frontmatter(record: dict, judgment: dict) -> str:
     values: dict[str, object] = {
         "id": record["id"],
         "exam": EXAM_LABEL_BY_DIR.get(bank, bank),
-        "originally_exam": (
+        # A record may name the paper itself: an FSA course's curated item was
+        # sat on an old exam (`Exam GIRR`) that has no bank of its own.
+        "originally_exam": record.get("originally_exam") or (
             EXAM_LABEL_BY_DIR.get(paper_bank, paper_bank) if bank != paper_bank else None
         ),
         "topic": judgment.get("topic", ""),

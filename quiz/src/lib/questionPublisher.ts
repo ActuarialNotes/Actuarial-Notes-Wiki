@@ -46,6 +46,7 @@ export const EXAM_BODIES: Readonly<Record<string, ExamBody>> = {
   'ATPA': 'SOA',
   'ASTAM': 'SOA',
   'ALTAM': 'SOA',
+  'FSA-GI101': 'SOA',
   'MAS-I': 'CAS',
   'MAS-II': 'CAS',
   'CAS-DA': 'CAS',
@@ -56,6 +57,14 @@ export const EXAM_BODIES: Readonly<Record<string, ExamBody>> = {
   'CAS-7': 'CAS',
   'CAS-8': 'CAS',
   'CAS-9': 'CAS',
+}
+
+/**
+ * Retired exams whose papers a bank still holds, by the label a question's
+ * `originally_exam` names them with: GI 101's curated items are GIRR's.
+ */
+export const RETIRED_PAPER_BODIES: Readonly<Record<string, ExamBody>> = {
+  'Exam GIRR': 'SOA',
 }
 
 /**
@@ -85,5 +94,5 @@ export function questionPublisher(
   if (isVaultQuestionId(q.id)) return 'Actuarial Notes'
   const paperExam = q.originally_exam?.trim() || q.exam
   const examId = EXAM_LABEL_TO_ID[paperExam]
-  return (examId && EXAM_BODIES[examId]) || null
+  return (examId && EXAM_BODIES[examId]) || RETIRED_PAPER_BODIES[paperExam] || null
 }

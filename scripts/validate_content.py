@@ -87,10 +87,13 @@ EXAM_LABEL_BY_DIR = {
     "exam-7": "Exam 7",
     "exam-8": "Exam 8",
     "exam-9": "Exam 9",
+    # The FSA courses' banks: the SOA's curated past exam items, one file a
+    # question, each keeping the old exam it was sat on as `originally_exam`.
+    "exam-gi-101": "Exam GI 101",
 }
 # Banks whose concept pages are not fully authored yet: an orphan wiki_link there
 # is a warning, not an error, so their questions can link ahead of page creation.
-ORPHAN_WARN_ONLY = {"exam-5", "exam-6c", "exam-6u", "exam-7", "exam-8", "exam-9"}
+ORPHAN_WARN_ONLY = {"exam-5", "exam-6c", "exam-6u", "exam-7", "exam-8", "exam-9", "exam-gi-101"}
 
 OPTION_RE = re.compile(r"^- ([A-E])\)\s+.+", re.MULTILINE)
 # A fill-in blank, and the math and code a blank may not sit in (quiz/src/lib/fillBlanks.ts).

@@ -281,6 +281,21 @@ Order: **GI 101 first** as the pilot (the largest set, 146 placements, and the v
 pages and tools are strongest in general insurance), then GI 301, 302 and 201, then the tracks
 by how many concept pages each already has, which `publication_readiness.py` reports.
 
+**GI 101 pilot, started 13 Dec 2026.** The bank is `exam-gi-101` (label `Exam GI 101`,
+progress key `FSA-GI101`, still `development`), and `pdf_extract.py --exam gi-101 --questions
+soa-gi-101-curated-questions --solutions soa-gi-101-curated-solutions` reads the curated layout
+(`docs/pdf-question-pipeline.md`, "The FSA courses' curated sets"). The set's 147 placements are
+**107 questions** (430 parts, 548 points), every one with a model solution; all were sat on GIRR,
+Fall 2020 to Fall 2024, so each carries `originally_exam: Exam GIRR`, and `data/examPdfLinks.ts`
+links each GIRR sitting to the curated solutions. 86 of the 107 have at least one part answered
+in the workbook on the exam, but the PDF prints the data and the model answer for all of them
+except one question that mentions a spreadsheet beyond where the answer goes (Spring 2021 Q14),
+so the first point below is mostly settled: the solutions PDF is enough. Five questions are
+written for review, one or two per objective group: `gi101-girr-2022f-q7`, `-2020f-q7`,
+`-2021s-q4`, `-2023f-q6` and `-2024s-q6`. Left for the other 102: a topic for each (the
+classifier ranks the generic *Claim* page first, so this is a person's choice), and the 68
+questions whose solutions have a table that came out as columns of bare numbers, to read against the page.
+
 Two things the pilot has to settle before the other 22 start:
 
 - How much of a solution lives only in the solutions workbook. If most of a calculation

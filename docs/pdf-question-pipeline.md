@@ -212,6 +212,33 @@ schema is in the module docstring). What it does that is worth knowing:
   marked `ocr` and the report asks for a spot-check, because OCR is fallible in
   a way a text layer is not.
 
+#### The FSA courses' curated sets
+
+`--exam gi-101` (any course in `SOA_CURATED`) reads the SOA's "Curated Past Exam
+Items" instead of a sitting. The layout: a `GI 101 – LEARNING OBJECTIVE n`
+heading over every item filed under it; each item a heading line (`GIRR Fall
+2020 Question 15 (LOs 1d, …)`) then *Learning Outcomes*, *Source References*
+and *Question*; a question opening with its number and total points; parts as
+`(a)` over `(0.5 points)`, each ending at an `ANSWER:` line or the line saying
+the workbook takes it. The solutions PDF restates each part's prompt and puts a
+*Commentary on Question* above the solution or inside a part. What it does:
+
+- **One file per question.** A question filed under several objectives is
+  printed once under each, and the printings can differ (Spring 2022 Q2's list
+  runs (iii), (iv) once where the others print (i), (ii)). The file is built
+  from the printing most of them agree on, and the record keeps every objective
+  (`curated_objectives`) and learning outcome for the classifier.
+- **Setup goes with the part it introduces.** Text after a part's answer line
+  ("You are subsequently given…") is printed before the next part's letter and
+  leads that part's prompt; the blank `(i)` `(ii)` lines left to write in are
+  dropped.
+- **The restatement is dropped** from each answer by matching its words in
+  order from the start of the prompt, with letters run together so a word the
+  text layer broke at a hyphen still matches.
+- **The solutions are read twice**, with and without the table finder, and the
+  table reading is kept only where it loses no word of the plain one: the table
+  finder can swallow a part's `(b)` and its answer.
+
 `report.md` says how many questions were segmented, how many have an answer
 letter and a solution, which need vision, which came from OCR, and every
 warning — plus the token estimate below. **Read it before going further**: it is

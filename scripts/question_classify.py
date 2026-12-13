@@ -76,6 +76,7 @@ EXAM_PAGE_BY_BANK = {
     "exam-7": "Exam 7 (CAS).md",
     "exam-8": "Exam 8 (CAS).md",
     "exam-9": "Exam 9 (CAS).md",
+    "exam-gi-101": "Exam GI-101 (SOA).md",
 }
 
 # Banks a paper's questions may be *filed* in besides its own. The CAS moved
@@ -159,6 +160,78 @@ def syllabus_objectives(bank: str, root: Path | None = None) -> dict[str, str]:
         for target in WIKILINK_RE.findall(line):
             objectives.setdefault(target.strip().lower(), current)
     return objectives
+
+
+NUMBERED_LINE_RE = re.compile(r"^>\s*(\d+)\.\s+(.*\S)\s*$")
+LINK_TEXT_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]")
+
+
+def numbered_objectives(bank: str, root: Path | None = None) -> list[dict]:
+    """The exam page's objectives in order, each with its numbered lines.
+
+    An SOA syllabus numbers its outcomes within an objective (`1d` is the
+    fourth line of the first), and the exam page keeps that numbering, so an
+    outcome a publisher cites can be found on the page. Each line carries its
+    words with the links read as text, and the concepts it links — its own and
+    those on a `Key concepts` line under it.
+    """
+    root = root or REPO_ROOT
+    page = EXAM_PAGE_BY_BANK.get(bank)
+    if not page or not (root / page).is_file():
+        return []
+    out: list[dict] = []
+    for line in (root / page).read_text(encoding="utf-8").splitlines():
+        callout = CALLOUT_RE.match(line)
+        if callout:
+            out.append({"title": callout.group(1).strip(), "lines": []})
+            continue
+        if not out or not line.startswith(">"):
+            continue
+        numbered = NUMBERED_LINE_RE.match(line)
+        if numbered:
+            text = LINK_TEXT_RE.sub(lambda m: m.group(2) or m.group(1), numbered.group(2))
+            out[-1]["lines"].append({"text": text, "concepts": []})
+        elif not out[-1]["lines"]:
+            continue
+        out[-1]["lines"][-1]["concepts"] += [
+            t.strip() for t in WIKILINK_RE.findall(line)
+            if t.strip() not in out[-1]["lines"][-1]["concepts"]
+        ]
+    return out
+
+
+def _plain_words(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def curated_hints(record: dict, objectives: list[dict]) -> tuple[str, list[str]]:
+    """The objective a curated item is filed under, and the concepts its outcomes link.
+
+    An FSA course's curated set files each question under the course's own
+    objectives and names its learning outcomes (`1d`), so neither is a
+    judgment: the objective is the page's callout of that number, and each
+    outcome is found on the page by its words (by its letter only where the
+    words have changed since).
+    """
+    numbers = record.get("curated_objectives") or []
+    title = ""
+    if numbers and 0 < numbers[0] <= len(objectives):
+        title = objectives[numbers[0] - 1]["title"]
+    concepts: list[str] = []
+    for outcome in record.get("learning_outcomes") or []:
+        m = re.fullmatch(r"(\d+)([a-z])", outcome.get("code", ""))
+        if not m or not 0 < int(m.group(1)) <= len(objectives):
+            continue
+        lines = objectives[int(m.group(1)) - 1]["lines"]
+        want = _plain_words(outcome.get("text", ""))
+        line = next((ln for ln in lines if want and _plain_words(ln["text"]) == want), None)
+        if line is None:
+            index = ord(m.group(2)) - ord("a")
+            line = lines[index] if index < len(lines) else None
+        for concept in (line or {}).get("concepts", []):
+            if concept not in concepts:
+                concepts.append(concept)
+    return title, concepts
 
 
 def bank_objectives(bank: str) -> dict[str, str]:
@@ -349,7 +422,8 @@ RRF_K = 60
 
 
 def rank_candidates(
-    hits: list[tuple[str, float]], neighbours: list[tuple[float, dict]]
+    hits: list[tuple[str, float]], neighbours: list[tuple[float, dict]],
+    outcomes: list[str] | None = None,
 ) -> list[str]:
     """Fuse the two topic rankings into one candidate list.
 
@@ -371,7 +445,9 @@ def rank_candidates(
     neighbour_order = sorted(by_similarity, key=lambda t: -by_similarity[t])
 
     scores: dict[str, float] = {}
-    for ranking in (neighbour_order, [concept for concept, _score in hits]):
+    # A curated item's learning outcomes link the concepts the publisher says
+    # it tests: a third ranking, fused the same way.
+    for ranking in (neighbour_order, [concept for concept, _score in hits], outcomes or []):
         for rank, topic in enumerate(ranking):
             scores[topic] = scores.get(topic, 0.0) + 1.0 / (RRF_K + rank + 1)
     return sorted(scores, key=lambda t: (-scores[t], t))
@@ -484,6 +560,7 @@ def classify(
     index: dict[str, str],
     objectives: dict[str, str] | None = None,
     bank_index: "BankIndex | None" = None,
+    numbered: list[dict] | None = None,
 ) -> dict:
     """Judgment fields for one extraction record, with a review flag.
 
@@ -522,6 +599,14 @@ def classify(
             objective = objectives.get(concept.lower(), "")
             if objective:
                 break
+    outcome_concepts: list[str] = []
+    if record.get("curated_objectives"):
+        # The publisher filed it: its objective and outcomes are read, not voted.
+        if numbered is None:
+            numbered = numbered_objectives(bank)
+        filed_under, outcome_concepts = curated_hints(record, numbered)
+        if filed_under:
+            objective, lo_share = filed_under, 1.0
     objective = canonical_objective(
         objective,
         tuple(label for b in (bank, *FILED_ELSEWHERE.get(bank, ())) for label in bank_labels(b)),
@@ -532,7 +617,7 @@ def classify(
     phrase_topic = hits[0][0] if hits else ""
     phrase_score = hits[0][1] if hits else 0.0
 
-    candidates = rank_candidates(hits, neighbours)
+    candidates = rank_candidates(hits, neighbours, outcome_concepts)
     agreed = bool(neighbour_topic) and neighbour_topic == phrase_topic
     topic = candidates[0] if candidates else ""
 
@@ -549,7 +634,7 @@ def classify(
         reasons.append(f"filed under {filed}: '{objective}' is on that syllabus now")
 
     links: list[str] = []
-    for name in [topic, *(c for c, _ in hits)]:
+    for name in [topic, *outcome_concepts, *(c for c, _ in hits)]:
         link = f"Concepts/{name.replace(' ', '+')}"
         if name and link not in links:
             links.append(link)
@@ -730,12 +815,14 @@ def main(argv: list[str] | None = None) -> int:
     records = load_records(args.records)
     index = concept_index()
     per_bank: dict[str, dict[str, str]] = {}
+    per_bank_numbered: dict[str, list[dict]] = {}
     judgments = []
     for record in records:
         bank = record.get("bank", "")
         if bank not in per_bank:
             per_bank[bank] = bank_objectives(bank)
-        judgments.append(classify(record, index, per_bank[bank]))
+            per_bank_numbered[bank] = numbered_objectives(bank)
+        judgments.append(classify(record, index, per_bank[bank], numbered=per_bank_numbered[bank]))
 
     sheet = review_sheet(judgments)
     if args.review_only:

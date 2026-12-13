@@ -54,6 +54,7 @@ export const QUIZ_EXAMS: readonly QuizExam[] = [
   { value: 'Exam ALTAM', label: 'Exam ALTAM', tracks: ['ASA'], progressKey: 'ALTAM' },
   { value: 'Exam ASTAM', label: 'Exam ASTAM', tracks: ['ASA'], progressKey: 'ASTAM' },
   { value: 'Exam ATPA', label: 'ATPA', tracks: ['ASA'], progressKey: 'ATPA' },
+  { value: 'Exam GI 101', label: 'GI 101', tracks: ['FSA'], progressKey: 'FSA-GI101' },
   { value: 'Exam MAS-I', label: 'Exam MAS-I', tracks: ['ACAS'], progressKey: 'MAS-I' },
   { value: 'Exam MAS-II', label: 'Exam MAS-II', tracks: ['ACAS'], progressKey: 'MAS-II' },
   { value: 'Exam DISC-DA', label: 'DISC-DA', tracks: ['ACAS'], progressKey: 'CAS-DA' },

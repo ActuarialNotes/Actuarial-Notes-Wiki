@@ -36,6 +36,10 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   // ATPA sample assessment, so each bank is the vault's own questions on the
   // syllabus concepts (`pa-an-001`, `atpa-an-001`, …).
   'Exam PA': 'PA',
+  // GI 101's bank is the SOA's curated past exam items: questions from the
+  // retired GIRR exam's sittings (`gi101-girr-<year><s|f>-q<n>`), each carrying
+  // `originally_exam: Exam GIRR`, filed under the course's objectives.
+  'Exam GI 101': 'FSA-GI101',
   'Exam ATPA': 'ATPA',
   'Exam MAS-I': 'MAS-I',
   'Exam MAS-II': 'MAS-II',

@@ -27,7 +27,7 @@
     { "page": "Exam GH-201C (SOA).md", "exam_id": "GH-201C", "wiki_id": "gh-201c", "progress_key": "FSA-GH201", "body": "SOA", "bank": null, "status": "development" },
     { "page": "Exam GH-201U (SOA).md", "exam_id": "GH-201U", "wiki_id": "gh-201u", "progress_key": "FSA-GH201", "body": "SOA", "bank": null, "status": "development" },
     { "page": "Exam GH-301 (SOA).md", "exam_id": "GH-301", "wiki_id": "gh-301", "progress_key": "FSA-GH301", "body": "SOA", "bank": null, "status": "development" },
-    { "page": "Exam GI-101 (SOA).md", "exam_id": "GI-101", "wiki_id": "gi-101", "progress_key": "FSA-GI101", "body": "SOA", "bank": null, "status": "development" },
+    { "page": "Exam GI-101 (SOA).md", "exam_id": "GI-101", "wiki_id": "gi-101", "progress_key": "FSA-GI101", "body": "SOA", "bank": "exam-gi-101", "status": "development" },
     { "page": "Exam GI-201 (SOA).md", "exam_id": "GI-201", "wiki_id": "gi-201", "progress_key": "FSA-GI201", "body": "SOA", "bank": null, "status": "development" },
     { "page": "Exam GI-301 (SOA).md", "exam_id": "GI-301", "wiki_id": "gi-301", "progress_key": "FSA-GI301", "body": "SOA", "bank": null, "status": "development" },
     { "page": "Exam GI-302 (SOA).md", "exam_id": "GI-302", "wiki_id": "gi-302", "progress_key": "FSA-GI302", "body": "SOA", "bank": null, "status": "development" },

@@ -44,6 +44,16 @@ the design doc — the fix is a pattern in `QUESTION_PATTERNS` or
 Questions already in the bank are not skipped by the extractor; stage 3 skips
 them (it will not overwrite without `--force`).
 
+**An FSA course's curated set** (`--exam gi-101`; `SOA_CURATED` in
+`pdf_extract.py` lists the courses wired so far) needs both PDFs, given as
+manifest ids: `--questions soa-gi-101-curated-questions --solutions
+soa-gi-101-curated-solutions`. Each question becomes one written-answer file
+(`gi101-girr-2021s-q4`) carrying `originally_exam` (the retired exam it was sat
+on) and the objectives the set files it under, which the classifier uses as the
+learning objective outright. A new course needs its row in `SOA_CURATED`, its
+bank in `exam_catalog.json` and the app's tables (see the GI 101 commit), and its
+page in `EXAM_PAGE_BY_BANK` in `question_classify.py`.
+
 ## 2. Classify
 
 ```bash

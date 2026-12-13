@@ -327,6 +327,50 @@ const SITTING_PDF_LINKS: Record<string, ExamPdfLink> = {
     label: "Examiner's Report",
   },
 
+  // ── SOA Exam GIRR — the questions GI 101's curated set reuses ──────────────
+  // GI 101's bank is the SOA's "Curated Past Exam Items" (questions and
+  // solutions, linked from soa.org's GI 101 page, read 2026-11-28; the URL is
+  // `soa-gi-101-curated-solutions` in scripts/question_sources.json). Every
+  // question in it was sat on GIRR, Fall 2020 to Fall 2024, and the curated
+  // solutions are what each was transcribed from and is checked against, so
+  // each sitting links that one document.
+  'Exam GIRR|2020|fall': {
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf',
+    label: 'GI 101 Curated Solutions',
+  },
+  'Exam GIRR|2021|spring': {
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf',
+    label: 'GI 101 Curated Solutions',
+  },
+  'Exam GIRR|2021|fall': {
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf',
+    label: 'GI 101 Curated Solutions',
+  },
+  'Exam GIRR|2022|spring': {
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf',
+    label: 'GI 101 Curated Solutions',
+  },
+  'Exam GIRR|2022|fall': {
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf',
+    label: 'GI 101 Curated Solutions',
+  },
+  'Exam GIRR|2023|spring': {
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf',
+    label: 'GI 101 Curated Solutions',
+  },
+  'Exam GIRR|2023|fall': {
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf',
+    label: 'GI 101 Curated Solutions',
+  },
+  'Exam GIRR|2024|spring': {
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf',
+    label: 'GI 101 Curated Solutions',
+  },
+  'Exam GIRR|2024|fall': {
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf',
+    label: 'GI 101 Curated Solutions',
+  },
+
   // ── SOA Exam ASTAM — the paper and its model solutions are separate PDFs ──
   // Transcribed from soa.org's Past Exams and Solutions page (read
   // 2026-10-19). The solutions are the document a question is checked

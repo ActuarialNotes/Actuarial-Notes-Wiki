@@ -91,8 +91,9 @@ describe('the exams', () => {
 
   it("groups one body's exams under its tracks, dropping a track with none", () => {
     const soa = quizTrackGroups('SOA')
-    expect(soa.map(g => g.key)).toEqual(['ASA'])
+    expect(soa.map(g => g.key)).toEqual(['ASA', 'FSA'])
     expect(soa[0].exams.map(e => e.value)).toEqual(['Probability', 'Financial Mathematics', 'Exam FAM', 'Exam SRM', 'Exam PA', 'Exam ALTAM', 'Exam ASTAM', 'Exam ATPA'])
+    expect(soa[1].exams.map(e => e.value)).toEqual(['Exam GI 101'])
     const cas = quizTrackGroups('CAS')
     expect(cas.map(g => g.key)).toEqual(['ACAS', 'FCAS'])
     expect(cas[0].exams.map(e => e.value)).toContain('Probability')

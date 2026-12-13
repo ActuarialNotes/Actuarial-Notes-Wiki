@@ -112,6 +112,7 @@ export const EMAIL_BANK_LABELS: Record<string, string> = {
   'FAM': 'Exam FAM',
   'ASTAM': 'Exam ASTAM',
   'ALTAM': 'Exam ALTAM',
+  'FSA-GI101': 'Exam GI 101',
   'MAS-I': 'Exam MAS-I',
   'MAS-II': 'Exam MAS-II',
   'CAS-DA': 'Exam DISC-DA',

@@ -1870,6 +1870,412 @@ def soa_records(
     return records
 
 
+# ─── The FSA courses' curated past exam items ────────────────────────────────
+#
+# Each FSA course page links a *Curated Past Exam Items* set: old FSA
+# written-answer questions (Fall 2020 on) that the SOA sorted under the new
+# course's learning objectives, as a Questions PDF and a Solutions PDF
+# (`docs/question-sources.md`, Step 3 and Appendix B §3.2). Both are laid out
+# the same way, one item to a heading:
+#
+#     GI 101 – LEARNING OBJECTIVE 1
+#     GIRR Fall 2020 Question 15 (LOs 1d, 1i, 4b, 4c)
+#     Learning Outcomes: (1d) … Source References: …
+#     Question: 15. (4 points) … (a) (0.5 points) … ANSWER:
+#
+# and in the solutions, `Commentary on Question:` then `Solution:` with each
+# part's prompt restated above its answer. A question filed under two
+# objectives is printed in full under each, so the items are deduplicated on
+# the sitting and number: one question is one file (D33). The heading names
+# the old exam the question was sat on, which the file keeps as
+# `originally_exam`, with the sitting as its `year` and `session`.
+
+# Course → id prefix and bank. The old exam's code joins the prefix in the id
+# (`gi101-girr-2020f-q15`), since one course draws on several old exams.
+SOA_CURATED = {
+    "gi-101": {"prefix": "gi101", "bank": "exam-gi-101"},
+}
+
+CURATED_OBJECTIVE_RE = re.compile(
+    r"(?m)^[ \t]*[A-Z]{2,4}[ \t]+\d{3}[A-Z]?[ \t]*[–—-][ \t]*LEARNING OBJECTIVE[ \t]+(\d+)[ \t]*$"
+)
+# The `$` keeps out the contents page, whose entries run on into dot leaders.
+CURATED_ITEM_RE = re.compile(
+    r"(?m)^[ \t]*(?P<src>[A-Z][A-Z0-9]*(?:[ /-][A-Z0-9]+)*?)[ \t]+(?P<season>Spring|Fall)[ \t]+"
+    r"(?P<year>\d{4})[ \t]+Question[ \t]+(?P<num>\d+)[ \t]*\((?P<los>LOs?[^)]*)\)[ \t]*$"
+)
+CURATED_VERSION_RE = re.compile(r"(?m)^[ \t]*Version \d{4}-\d+[ \t]*\n?")
+CURATED_OUTCOME_RE = re.compile(r"(?m)^[ \t]*\((\d+[a-z])\)[ \t]*$")
+# Spring 2022 Q18's (b) prints it `WER:`.
+CURATED_ANSWER_RE = re.compile(r"(?m)^[ \t]*(?:ANS)?WER:[ \t]*\n?")
+# The lines the booklet leaves to write each item of a list in, `(i)` alone.
+CURATED_SLOT_RE = re.compile(r"^(?:\s*\((?:[ivx]+|[a-h])\)[ \t]*\n?)+\s*")
+# `15.` over `(4 points)`: the question's number and total, already frontmatter.
+# A question answered whole in the workbook says so between the two, and that
+# line is the publisher's and stays (`instruction`).
+CURATED_TOTAL_RE = re.compile(
+    r"^\s*\d+\.\s*\n?(?P<instruction>\s*Provide the response[^\n]*\n)?\s*\((?P<total>\d+(?:\.\d+)?)\s*points?\)[ \t]*",
+    re.I,
+)
+# `(a)` over `(0.5 points)` in the questions; a bare `(a)` line in the solutions.
+CURATED_PROMPT_PART_RE = re.compile(
+    r"(?m)^[ \t]*\(([a-h])\)[ \t]*\n?[ \t]*\((\d+(?:\.\d+)?)[ \t]*points?\)[ \t]*"
+)
+CURATED_SOLUTION_PART_RE = re.compile(r"(?m)^[ \t]*\(([a-h])\)[ \t]*$")
+CURATED_COMMENTARY_RE = re.compile(r"(?m)^[ \t]*Commentary on Question:[ \t]*\n?")
+CURATED_SOLUTION_RE = re.compile(r"(?m)^[ \t]*Solution:[ \t]*\n?")
+# What the exam asked to be answered in its workbook. Said of a part whose
+# data is printed in the PDF it is only where the answer went; anything else
+# about a spreadsheet may mean data the PDF does not carry.
+CURATED_EXCEL_ANSWER_RE = re.compile(
+    r"(?i)(?:The response for (?:part \([a-h]\)|this part|parts? [^.]*?) is to be provided in the Excel spreadsheet"
+    r"|Provide the response for this (?:part|question) in the Excel spreadsheet)\."
+)
+
+
+def _between(text: str, start_re: re.Pattern[str], stops: list[re.Pattern[str]]) -> str:
+    """The text after `start_re`'s first match, up to the earliest of `stops`."""
+    m = start_re.search(text)
+    if not m:
+        return ""
+    end = len(text)
+    for stop in stops:
+        s = stop.search(text, m.end())
+        if s:
+            end = min(end, s.start())
+    return text[m.end() : end].strip()
+
+
+def _ordered_parts(pattern: re.Pattern[str], text: str) -> list[re.Match[str]]:
+    """Lettered part markers in alphabetical order; a later `(b)` that does not
+    advance the run is a line further down the page, not the next part."""
+    kept: list[re.Match[str]] = []
+    for m in pattern.finditer(text):
+        if kept and m.group(1) <= kept[-1].group(1):
+            continue
+        kept.append(m)
+    return kept
+
+
+def _words_of(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def _letters_of(text: str) -> str:
+    """Letters and digits run together: a word the text layer broke at a hyphen
+    ("frequencyseverity", "paid-topaid") still matches its whole spelling."""
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def _drop_restated(chunk: str, prompt: str) -> str:
+    """A curated solution restates each part's prompt before answering it.
+
+    The restatement is the prompt from its start, re-wrapped: leading
+    paragraphs are dropped while each one's words follow on, in order, from
+    the beginning of the prompt's. The first that does not is where the
+    answer starts — so a heading the answer shares with the setup ("Line of
+    Business A:") is kept.
+    """
+    want = _letters_of(prompt)
+    paras = re.split(r"\n[ \t]*\n", chunk.strip())
+    at = 0
+    while paras and want:
+        words = _letters_of(paras[0])
+        found = want.find(words, at) if words else -1
+        if found < 0 or (at == 0 and found != 0):
+            break
+        at = found + len(words)
+        paras.pop(0)
+    return "\n\n".join(paras).strip()
+
+
+def _split_commentary(chunk: str) -> tuple[str, str]:
+    """A part's own `Commentary on Question:` and the answer around it.
+
+    The commentary is the paragraph under the heading; the rest is the answer.
+    """
+    m = CURATED_COMMENTARY_RE.search(chunk)
+    if not m:
+        return chunk.strip(), ""
+    rest = chunk[m.end() :].lstrip("\n")
+    para = re.split(r"\n[ \t]*\n", rest, maxsplit=1)
+    report = para[0].strip()
+    after = para[1] if len(para) > 1 else ""
+    return (chunk[: m.start()].rstrip() + "\n\n" + after).strip(), report
+
+
+def _curated_solution(
+    s_block: str, prompts: dict[str, dict], stem: str
+) -> tuple[str, str, list[dict], list[str]]:
+    """One item of a curated Solutions PDF: commentary, whole solution, parts, warnings."""
+    warnings: list[str] = []
+    # The question's own commentary sits above `Solution:`; a part's
+    # commentary, inside the part, belongs to that part.
+    solution_at = CURATED_SOLUTION_RE.search(s_block)
+    head = s_block[: solution_at.start()] if solution_at else ""
+    body = s_block[solution_at.end() :] if solution_at else s_block
+    commentary = _between(head, CURATED_COMMENTARY_RE, []) if head else ""
+    if not solution_at:
+        warnings.append("no `Solution:` heading — the solution is read from the whole item")
+        at = CURATED_COMMENTARY_RE.search(body)
+        if at and not CURATED_SOLUTION_PART_RE.search(body, 0, at.start()):
+            body, commentary = _split_commentary(body[at.start() :])
+    s_marks = _ordered_parts(CURATED_SOLUTION_PART_RE, body)
+    answers: dict[str, tuple[str, str]] = {}
+    for i, m in enumerate(s_marks):
+        stop = s_marks[i + 1].start() if i + 1 < len(s_marks) else len(body)
+        asked = prompts.get(m.group(1)) or {}
+        chunk = _drop_restated(body[m.end() : stop], asked.get("asks", asked.get("prompt", "")))
+        answers[m.group(1)] = _split_commentary(chunk)
+    # A question with no parts restates only what it asks: the stem's last paragraph.
+    asks = re.split(r"\n[ \t]*\n", stem.strip())[-1] if stem.strip() else ""
+    solution = _drop_restated(body, asks) if not prompts else ""
+    parts: list[dict] = []
+    for label in sorted(set(prompts) | set(answers)):
+        prompt = prompts.get(label)
+        answer, report = answers.get(label, ("", ""))
+        if prompt is None:
+            warnings.append(f"part {label} is answered but not asked — check the booklet")
+        if not answer:
+            warnings.append(f"no solution found for part {label}")
+        parts.append({
+            "label": label,
+            "points": prompt["points"] if prompt else None,
+            "prompt": prompt["prompt"] if prompt else "",
+            "samples": [mdmath.normalize_markdown(answer).strip()] if answer else [],
+            "report": mdmath.normalize_markdown(report).strip(),
+        })
+    return commentary, solution, parts, warnings
+
+
+def _reading_words(reading: tuple[str, str, list[dict], list[str]]) -> Counter:
+    commentary, solution, parts, _ = reading
+    text = " ".join([commentary, solution] + [s for p in parts for s in p["samples"]]
+                    + [p["report"] for p in parts])
+    return Counter(re.findall(r"[A-Za-z]{2,}", text))
+
+
+def _keeps_everything(reading, fallback) -> bool:
+    """Whether the table reading answers every part and drops no word of the plain one."""
+    if any(not p["samples"] for p in reading[2]):
+        return False
+    return not (_reading_words(fallback) - _reading_words(reading))
+
+
+def curated_items(text: str) -> list[dict]:
+    """Every item under its heading, in order, with the objective it is filed under."""
+    objectives = [(m.start(), int(m.group(1))) for m in CURATED_OBJECTIVE_RE.finditer(text)]
+    heads = list(CURATED_ITEM_RE.finditer(text))
+    items = []
+    for i, m in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        nxt = next((pos for pos, _ in objectives if m.end() <= pos < end), None)
+        if nxt is not None:
+            end = nxt
+        block = text[m.end() : end]
+        if not block.strip():
+            continue  # the heading printed twice running: the second carries it
+        objective = next((n for pos, n in reversed(objectives) if pos < m.start()), None)
+        items.append({
+            "src": re.sub(r"\s+", " ", m.group("src")),
+            "season": m.group("season"),
+            "year": int(m.group("year")),
+            "num": int(m.group("num")),
+            "objective": objective,
+            "start": m.end(),
+            "end": end,
+            "block": block,
+        })
+    return items
+
+
+def _curated_key(item: dict) -> tuple[str, int, str, int]:
+    return (item["src"].replace("-", " "), item["year"], item["season"], item["num"])
+
+
+def _curated_outcomes(block: str) -> list[dict]:
+    section = _between(block, re.compile(r"(?m)^[ \t]*Learning Outcomes:[ \t]*\n?"),
+                       [re.compile(r"(?m)^[ \t]*Source References:")])
+    marks = list(CURATED_OUTCOME_RE.finditer(section))
+    out = []
+    for i, m in enumerate(marks):
+        stop = marks[i + 1].start() if i + 1 < len(marks) else len(section)
+        out.append({"code": m.group(1), "text": " ".join(section[m.end() : stop].split())})
+    return out
+
+
+def curated_records(
+    exam: str,
+    question_pages: list[Page],
+    solution_pages: list[Page],
+    plain_solution_pages: list[Page] | None = None,
+) -> list[dict]:
+    """Build records for one FSA course's curated past exam items.
+
+    The prompt, every part's prompt and points, the model solution and the
+    SOA's commentary are cut out of the two PDFs as printed. What the set
+    says about each question — the objectives it is filed under and its
+    learning outcomes — rides on the record for `question_classify.py`,
+    which names the objective from the course's exam page rather than voting.
+    """
+    spec = SOA_CURATED[exam]
+    q_text, q_index = _joined(question_pages)
+    s_text, table_index = _joined(solution_pages)
+    plain_solutions: dict[tuple, dict] | None = None
+    plain_index: list[int] = []
+    if plain_solution_pages is not None:
+        p_text, plain_index = _joined(plain_solution_pages)
+        plain_solutions = {}
+        for item in curated_items(p_text):
+            plain_solutions.setdefault(_curated_key(item), item)
+
+    def clean(text: str) -> str:
+        return CURATED_VERSION_RE.sub("", text)
+
+    solutions: dict[tuple, dict] = {}
+    s_index = table_index
+    for item in curated_items(s_text):
+        solutions.setdefault(_curated_key(item), item)
+
+    grouped: dict[tuple, list[dict]] = {}
+    for item in curated_items(q_text):
+        grouped.setdefault(_curated_key(item), []).append(item)
+
+    records: list[dict] = []
+    for num, (key, placements) in enumerate(grouped.items(), 1):
+        # A question filed under several objectives is printed once under
+        # each, and the printings can differ: a table left out, or a list
+        # renumbered (Spring 2022 Q2's (d) runs (iii), (iv) once, where the
+        # solution answers (i), (ii)). The file is built from the printing
+        # most of them agree on, the fullest of those.
+        def asked(p: dict) -> str:
+            return _words_of(_between(clean(p["block"]), re.compile(r"(?m)^[ \t]*Question:[ \t]*\n?"), []))
+        agree = Counter(asked(p) for p in placements)
+        first = max(placements, key=lambda p: (agree[asked(p)], len(asked(p))))
+        block = clean(first["block"])
+        warnings: list[str] = []
+        if len(agree) > 1:
+            warnings.append("printed differently under another objective — built from the printing most agree on; "
+                            "check none adds what it lacks")
+
+        outcomes = _curated_outcomes(block)
+        seen = {o["code"] for o in outcomes}
+        for p in placements[1:]:
+            for o in _curated_outcomes(clean(p["block"])):
+                if o["code"] not in seen:
+                    outcomes.append(o)
+                    seen.add(o["code"])
+        sources = " ".join(_between(block, re.compile(r"(?m)^[ \t]*Source References:[ \t]*\n?"),
+                                    [re.compile(r"(?m)^[ \t]*Question:")]).split())
+
+        question = _between(block, re.compile(r"(?m)^[ \t]*Question:[ \t]*\n?"), [])
+        total_m = CURATED_TOTAL_RE.match(question)
+        total = float(total_m.group("total")) if total_m else None
+        if total_m:
+            question = (total_m.group("instruction") or "").strip() + "\n\n" + question[total_m.end() :]
+        else:
+            warnings.append("no total point value found after the question number")
+        marks = _ordered_parts(CURATED_PROMPT_PART_RE, question)
+        stem = CURATED_ANSWER_RE.sub("", question[: marks[0].start()] if marks else question).strip()
+        # A part ends where its answer goes (an `ANSWER:` line, or the line
+        # saying the workbook takes it). What follows is the next part's
+        # setup ("You are subsequently given…"), printed before that part's
+        # letter, and leads its prompt.
+        prompts = {}
+        lead = ""
+        for i, m in enumerate(marks):
+            stop = marks[i + 1].start() if i + 1 < len(marks) else len(question)
+            raw = question[m.end() : stop]
+            ends = [x.end() for x in CURATED_ANSWER_RE.finditer(raw)] + \
+                   [x.end() for x in CURATED_EXCEL_ANSWER_RE.finditer(raw)]
+            cut = max(ends) if ends else len(raw)
+            own = CURATED_ANSWER_RE.sub("", raw[:cut]).strip()
+            asks = CURATED_EXCEL_ANSWER_RE.sub("", own).strip()
+            prompts[m.group(1)] = {"points": float(m.group(2)),
+                                   "prompt": (lead + "\n\n" + own).strip(), "asks": asks}
+            lead = CURATED_SLOT_RE.sub("", CURATED_ANSWER_RE.sub("", raw[cut:])).strip()
+            if lead and i + 1 == len(marks):
+                warnings.append("text after the last part's answer line was left out — check it "
+                                "belongs to another item")
+
+        sol = solutions.get(key)
+        plain = plain_solutions.get(key) if plain_solutions is not None else None
+        commentary, solution, parts = "", "", []
+        sol_pages: list[int] = []
+        if sol is None and plain is None:
+            warnings.append("no solution found under the same heading")
+        else:
+            reading = _curated_solution(clean(sol["block"]), prompts, stem) if sol else None
+            if plain is not None:
+                # The table reader keeps a table's columns but can swallow the
+                # text around it: a part's `(b)` and its answer, gone. Its
+                # reading is used only where it keeps every word of the plain
+                # one and answers every part; otherwise the plain text, whose
+                # tables are columns of bare numbers, read against the page.
+                fallback = _curated_solution(clean(plain["block"]), prompts, stem)
+                if reading is None or not _keeps_everything(reading, fallback):
+                    reading = fallback
+                    sol = plain
+                    s_index = plain_index
+                else:
+                    s_index = table_index
+            commentary, solution, parts, notes = reading
+            warnings += notes
+            sol_pages = sorted({s_index[i] for i in range(sol["start"], min(sol["end"], len(s_index)))})
+
+        if total is not None and parts and all(p["points"] is not None for p in parts):
+            found = sum(p["points"] for p in parts)
+            if abs(found - total) > POINT_EPS:
+                warnings.append(f"part points {points_label(found)} != question total {points_label(total)}")
+        everything = " ".join([stem] + [p["prompt"] for p in parts])
+        excel = CURATED_EXCEL_ANSWER_RE.findall(everything)
+        if excel:
+            warnings.append(f"{len(excel)} part(s) answered in the Excel workbook on the exam — "
+                            "check the PDF prints all the data they use")
+        if re.search(r"(?i)\b(excel|spreadsheet|workbook)\b", CURATED_EXCEL_ANSWER_RE.sub("", everything)):
+            warnings.append("mentions a spreadsheet beyond where the answer goes — the data may be in the workbook only")
+        if any("|---" in p.get("samples", [""])[0] for p in parts if p.get("samples")):
+            warnings.append("a solution carries a table — read it against the page, "
+                            "the solutions' tables can merge columns")
+
+        pages = sorted({q_index[i] for i in range(first["start"], min(first["end"], len(q_index)))})
+        src = key[0]
+        session = key[2]
+        record_id = f"{spec['prefix']}-{src.lower().replace(' ', '').replace('/', '')}-{key[1]}{'s' if session == 'Spring' else 'f'}-q{key[3]}"
+        debris = equation_debris(stem) or any(equation_debris(p["prompt"]) for p in parts)
+        if debris:
+            warnings.append("equations scrambled in the text layer — transcribe the prompt from the page")
+        record = {
+            "num": num,
+            "id": record_id,
+            "file": record_id,
+            "bank": spec["bank"],
+            "type": "multi-part",
+            "body": mdmath.normalize_markdown(stem).strip(),
+            "options": {},
+            "answer": None,
+            "points": total,
+            "year": key[1],
+            "session": session,
+            "originally_exam": f"Exam {src}",
+            "parts": [dict(p, prompt=mdmath.normalize_markdown(p["prompt"]).strip()) for p in parts],
+            "solution": mdmath.normalize_markdown(solution).strip(),
+            "alternatives": [],
+            "examiner_report": mdmath.normalize_markdown(commentary).strip(),
+            "curated_objectives": sorted({p["objective"] for p in placements if p["objective"]}),
+            "learning_outcomes": outcomes,
+            "source_references": sources,
+            "pages": {"question": pages, "solution": sol_pages},
+            "needs_vision": debris,
+            "ocr": False,
+            "prompt_source": "curated",
+            "warnings": warnings,
+        }
+        record["rewrite_flags"] = rewrite_flags(record)
+        records.append(record)
+    return records
+
+
 END_OF_EXAM_RE = re.compile(r"(?m)^[ \t]*END OF EXAMINATION[ \t]*$")
 
 
@@ -3008,7 +3414,9 @@ def _ranges(nums: list[int]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("--exam", required=True, help="p | fm | mas-i | mas-ii | srm | fam-s | fam-l | 5 | 6 | 7 …")
+    ap.add_argument("--exam", required=True,
+                    help="p | fm | mas-i | mas-ii | srm | fam-s | fam-l | 5 | 6 | 7 … | "
+                         "an FSA course's curated set: gi-101")
     ap.add_argument("--questions", help="question booklet PDF")
     ap.add_argument("--solutions", help="solutions / examiner's report PDF")
     ap.add_argument("--pdf", help="one combined PDF (CAS booklet + report)")
@@ -3031,6 +3439,17 @@ def main(argv: list[str] | None = None) -> int:
                          "instead of leaving them for vision")
     args = ap.parse_args(argv)
 
+    # `--questions` and `--solutions` take a manifest id as well as a path: a
+    # curated set is two documents, and neither address is typed twice.
+    for attr in ("questions", "solutions"):
+        value = getattr(args, attr)
+        if value and not Path(value).exists():
+            import question_sources
+            entry = question_sources.find(question_sources.load(), value)
+            if entry is None:
+                ap.error(f"--{attr} {value!r} is neither a file nor an id in scripts/question_sources.json")
+            setattr(args, attr, str(question_sources.cached_path(entry)))
+
     if args.source:
         import question_sources  # the manifest; no address is typed twice
         entry = question_sources.find(question_sources.load(), args.source)
@@ -3040,7 +3459,8 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out)
     (out / "pages").mkdir(parents=True, exist_ok=True)
     want_tables = not args.no_tables
-    cas = args.exam.lower() not in SOA_PREFIX
+    curated = args.exam.lower() in SOA_CURATED
+    cas = args.exam.lower() not in SOA_PREFIX and not curated
 
     if args.ocr and not ocr_available():
         print("--ocr asked for but tesseract is not on PATH; "
@@ -3082,7 +3502,14 @@ def main(argv: list[str] | None = None) -> int:
         furniture = None  # two documents, each with its own furniture
         split_info = SplitInfo(len(booklet) + len(report), len(booklet), combined=False)
 
-    if cas:
+    if curated:
+        if not (args.questions and args.solutions):
+            ap.error("a curated set is two PDFs: --questions and --solutions")
+        # The solutions are read twice, with and without table detection,
+        # and each question takes whichever reading loses nothing.
+        plain = read_pages(args.solutions, False, args.ocr) if want_tables else None
+        records = curated_records(args.exam.lower(), booklet, report, plain)
+    elif cas:
         if not args.year:
             ap.error("--year is required for CAS exams (the sitting year)")
         records = cas_records(args.exam, args.year, args.session, booklet, report, furniture,

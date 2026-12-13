@@ -2226,6 +2226,102 @@ class ReportGapsTest(unittest.TestCase):
         self.assertIsNone(rg.insert_overall("## Explanation\n\nNo report.", self.OVERALL))
 
 
+def _curated_item(objective: int, first: str, second: str) -> str:
+    return f"""GI 101 – LEARNING OBJECTIVE {objective}
+GIRR Spring 2022 Question 2 (LOs 1d, 3c)
+Learning Outcomes:
+(1d)
+Understand the components of ultimate values.
+(3c)
+Identify the types of development triangles that can be used for investigative testing.
+Source References:
+Friedland, Chapters 6 and 7
+Question:
+2.
+(2 points)  You are given reported claims for a commercial line.
+(a)
+(0.5 points)  Determine case reserves for accident year 2021 only.
+The response for this part is to be provided in the Excel spreadsheet.
+You are subsequently given corrected triangles.
+(b)
+(1.5 points)  Describe the tests you would recommend for the following situations:
+{first}
+The claim department changed its definition of a claim.
+{second}
+The claim department made more partial settlements.
+WER:
+(i)
+(ii)
+"""
+
+
+CURATED_SOLUTIONS = """GI 101 – LEARNING OBJECTIVE 1
+GIRR Spring 2022 Question 2 (LOs 1d, 3c)
+Learning Outcomes:
+(1d)
+Understand the components of ultimate values.
+Solution:
+(a)
+Determine case reserves for accident year 2021 only.
+
+Case reserves = 1,451 – 800 = 651
+(b)
+Describe the tests you would recommend for the following situations:
+
+Commentary on Question:
+Most candidates did well.
+
+(i)
+Ratios of closed no pay counts to closed counts
+"""
+
+
+class TestCuratedItems(unittest.TestCase):
+    """The FSA courses' curated past exam items (GI 101's layout)."""
+
+    def records(self):
+        # One page: lines repeated on every page are dropped as running heads.
+        questions = [_page(1, _curated_item(1, "(i)", "(ii)") + _curated_item(3, "(iii)", "(iv)")
+                           + _curated_item(5, "(i)", "(ii)"))]
+        return px.curated_records("gi-101", questions, [_page(1, CURATED_SOLUTIONS)])
+
+    def test_one_file_per_question_filed_under_every_objective(self):
+        (record,) = self.records()
+        self.assertEqual(record["id"], "gi101-girr-2022s-q2")
+        self.assertEqual(record["originally_exam"], "Exam GIRR")
+        self.assertEqual(record["curated_objectives"], [1, 3, 5])
+        self.assertEqual([o["code"] for o in record["learning_outcomes"]], ["1d", "3c"])
+        self.assertEqual(record["points"], 2.0)
+
+    def test_the_printing_most_agree_on_is_used(self):
+        (record,) = self.records()
+        b = record["parts"][1]["prompt"]
+        self.assertIn("(i)", b)
+        self.assertNotIn("(iii)", b)
+        self.assertTrue(any("printed differently" in w for w in record["warnings"]))
+
+    def test_setup_after_an_answer_line_leads_the_next_part(self):
+        a, b = self.records()[0]["parts"]
+        self.assertNotIn("subsequently", a["prompt"])
+        self.assertTrue(b["prompt"].startswith("You are subsequently given corrected triangles."))
+        self.assertNotIn("WER:", b["prompt"])
+        self.assertFalse(b["prompt"].rstrip().endswith("(ii)\n\n(i)"))
+        self.assertTrue(b["prompt"].rstrip().endswith("partial settlements."))
+
+    def test_the_restated_prompt_is_dropped_and_commentary_kept_apart(self):
+        a, b = self.records()[0]["parts"]
+        self.assertEqual(a["samples"], ["Case reserves = 1,451 – 800 = 651"])
+        self.assertTrue(b["samples"][0].startswith("(i)"))
+        self.assertEqual(b["report"], "Most candidates did well.")
+
+    def test_a_word_broken_at_its_hyphen_still_matches(self):
+        self.assertEqual(
+            px._drop_restated("Use the frequencyseverity method.\n\nThe answer.",
+                              "Use the frequency-severity method."),
+            "The answer.",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
 

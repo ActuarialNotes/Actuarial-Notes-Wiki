@@ -10,7 +10,7 @@
 // (`user_metadata.exam_credits`, `hooks/useExamCredits.ts`). Pure and tested.
 
 import { TRACKS } from '../data/tracks'
-import { PATHWAY_RULES, VEE_ROUTES, type Designation } from '../data/examCredits'
+import { PATHWAY_RULES, VEE_ROUTES, type Designation, type PathwayRule } from '../data/examCredits'
 import { RETIRED_COMBOS, RETIRED_EXAMS, RETIRED_RULE_IDS } from '../data/retiredExams'
 
 /** One requirement held by credit. */
@@ -53,6 +53,8 @@ export interface CreditAnswers {
   university: string | null
   /** Its mandatory courses ticked done, by `courseKey`. */
   courses: string[]
+  /** The CIA pathway the reader takes to the ACIA (an ACIA rule's id in `PATHWAY_RULES`). Null until chosen. */
+  pathway: string | null
 }
 
 export interface CreditRecord extends CreditAnswers {
@@ -62,7 +64,7 @@ export interface CreditRecord extends CreditAnswers {
 
 export const EMPTY_RECORD: CreditRecord = {
   credits: [], designations: [], start: null, societies: [], field: null, region: null, retired: [],
-  candidateOf: null, accredited: null, university: null, courses: [],
+  candidateOf: null, accredited: null, university: null, courses: [], pathway: null,
 }
 
 /** The designations the checker offers, in the order it lists them. */
@@ -110,13 +112,14 @@ export function parseCreditRecord(raw: unknown): CreditRecord {
   const retired = Array.isArray(value.retired)
     ? [...new Set(value.retired.filter((r): r is string => typeof r === 'string' && RETIRED_IDS.has(r)))]
     : []
-  return { credits, designations, start, societies, field, region, retired, candidateOf, accredited, university, courses }
+  const pathway = ACIA_PATHWAYS.some(r => r.id === value.pathway) ? value.pathway as string : null
+  return { credits, designations, start, societies, field, region, retired, candidateOf, accredited, university, courses, pathway }
 }
 
 /** The checker's answers on their own, for a save that keeps them as they are. */
 export function answersOf(record: CreditRecord): CreditAnswers {
-  const { start, societies, field, region, retired, candidateOf, accredited, university, courses } = record
-  return { start, societies, field, region, retired, candidateOf, accredited, university, courses }
+  const { start, societies, field, region, retired, candidateOf, accredited, university, courses, pathway } = record
+  return { start, societies, field, region, retired, candidateOf, accredited, university, courses, pathway }
 }
 
 export function isEmptyRecord(record: CreditRecord): boolean {
@@ -163,6 +166,7 @@ export function mergeCreditRecords(account: CreditRecord, local: CreditRecord): 
     accredited: answers.accredited,
     university: answers.university,
     courses: answers.courses,
+    pathway: account.pathway ?? local.pathway,
     credits: [...account.credits, ...local.credits.filter(c => !ids.has(c.id))],
     designations: DESIGNATIONS.filter(d => account.designations.includes(d) || local.designations.includes(d)),
   }
@@ -346,8 +350,10 @@ export interface CredentialStep {
  * its sections (an `or` pair as one), and a fellowship's practice-area
  * electives as one step, which the app does not count done.
  */
-export function credentialSteps(trackKey: string | null, done: ReadonlySet<string>): CredentialStep[] {
+export function credentialSteps(trackKey: string | null, done: ReadonlySet<string>, path?: PathChoice): CredentialStep[] {
   const track = TRACKS.find(t => t.key === trackKey) ?? TRACKS[0]
+  const rule = track.key === 'ACIA' ? aciaPathway(path?.pathway) : undefined
+  if (rule) return pathwaySteps(rule, done, path?.designations ?? [])
   const steps: CredentialStep[] = []
   const seen = new Set<string>()
   let electives = false
@@ -370,6 +376,81 @@ export function credentialSteps(trackKey: string | null, done: ReadonlySet<strin
   }
   if (electives) steps.push({ key: 'electives', ids: [], name: 'One practice-area pathway', group: 'Electives', done: false })
   return steps
+}
+
+// ── The ACIA's pathways ─────────────────────────────────────────────────────
+
+/** The CIA's pathways to the ACIA, one of which the reader takes. */
+export const ACIA_PATHWAYS: readonly PathwayRule[] = PATHWAY_RULES.filter(r => r.designation === 'ACIA')
+
+/** Who each pathway is for, in a few words: the card's line under "Pathway 2". */
+const PATHWAY_WHO: Record<string, string> = {
+  'p1-acia': 'From a CIA-accredited program',
+  'p2-acia-designation': 'With an associate designation',
+  'p2-acia-cas-candidate': 'As a CAS candidate',
+  'p2-acia-soa-candidate': 'As an SOA candidate',
+  'p2-acia-iaa-unrecognized': 'As an actuary from another IAA member',
+}
+
+export function pathwayWho(rule: PathwayRule): string {
+  return PATHWAY_WHO[rule.id] ?? rule.eligible
+}
+
+/** What Your path needs to count a credential by the reader's pathway. */
+export interface PathChoice {
+  pathway: string | null
+  designations: readonly Designation[]
+}
+
+export function aciaPathway(id: string | null | undefined): PathwayRule | undefined {
+  return id ? ACIA_PATHWAYS.find(r => r.id === id) : undefined
+}
+
+/**
+ * The ACIA by one pathway, as steps: what the pathway asks the reader to hold
+ * to take it (a designation, or a society's exams), then the ACIA requirements
+ * it still lists. What the app tracks no id for (the workshop, a degree) is
+ * `pathwayNotes`, not a step.
+ */
+export function pathwaySteps(rule: PathwayRule, done: ReadonlySet<string>, designations: readonly Designation[]): CredentialStep[] {
+  const steps: CredentialStep[] = []
+  const held = withImplied(designations)
+  const named = rule.holds?.designationAnyOf
+  if (named) {
+    steps.push({
+      key: 'designation',
+      ids: [],
+      name: 'An associate designation the CIA recognizes',
+      group: 'To take this pathway',
+      done: named.some(d => held.has(d)),
+    })
+  }
+  for (const group of rule.holds?.allOf ?? []) {
+    steps.push({
+      key: group[0],
+      ids: [...group],
+      name: group.map(completedName).join(' or '),
+      group: 'To take this pathway',
+      done: group.some(id => done.has(id)),
+    })
+  }
+  for (const req of rule.requires) {
+    if (!req.id) continue
+    steps.push({
+      key: req.id,
+      ids: [req.id],
+      name: completedName(req.id),
+      group: 'ACIA',
+      done: done.has(req.id) || (!!req.orCreditFor && req.orCreditFor.every(id => done.has(id))),
+    })
+  }
+  return steps
+}
+
+/** What a pathway also requires that the app has no requirement for: the workshop, a degree, an orientation module. */
+export function pathwayNotes(trackKey: string | null, pathway: string | null): string[] {
+  const rule = trackKey === 'ACIA' ? aciaPathway(pathway) : undefined
+  return rule ? rule.requires.filter(r => !r.id).map(r => r.name) : []
 }
 
 /** Every requirement saved as completed or held by credit. */

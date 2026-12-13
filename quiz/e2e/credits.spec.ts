@@ -91,17 +91,41 @@ test.describe('Exam credits', () => {
     await expect(checker.getByTestId('route-second-title')).toHaveText('FCAS')
     await checker.getByTestId('save-credits').click()
 
-    // Your path opens on the new credential, the pathway's credit beside it.
+    // Your path opens on the new credential, counted by the pathway chosen:
+    // the designation held, then Module 2 and the workshop left.
     const path = page.getByRole('dialog', { name: 'Your path' })
     await expect(page.getByTestId('path-credential')).toContainText('ACIA')
-    const list = path.getByTestId('completed-list')
-    await expect(list).toContainText('CIA Pathway 2')
-    await expect(list.getByRole('button', { name: /by credit$/ })).toHaveCount(2)
+    await expect(path.getByTestId('path-pathway')).toContainText('Pathway 2')
+    await expect(page.getByTestId('path-count')).toHaveText('1 of 2 done')
+    await expect(path.getByTestId('path-left-CIA-ACIA-M2')).toBeVisible()
+    await expect(path.getByTestId('path-left-CIA-ACIA-M1')).toHaveCount(0)
+    await expect(path.getByTestId('path-left-CIA-ACIA-CAPSTONE')).toHaveCount(0)
+    await expect(path.getByTestId('path-left')).toContainText('CIA Professionalism Workshop')
+  })
 
-    // The ACIA's route marks the credited module, and says by what.
-    await page.goto('/wiki/concept/Associate+of+the+Canadian+Institute+of+Actuaries+(ACIA)')
-    await page.getByTestId('by-credit').first().click({ timeout: 30_000 })
-    await expect(page.getByTestId('by-credit-rule').first()).toContainText('CIA Pathway 2')
+  test('choosing the ACIA asks for the pathway, which decides what is left', async ({ page }) => {
+    const path = await openPath(page)
+    await add(page, 'Exam P', 'req:P')
+    await page.getByTestId('path-save').click()
+    await chooseCredential(page, 'ACIA')
+
+    // The ACIA goes straight on to its pathway.
+    await expect(page.getByRole('dialog', { name: 'Your ACIA pathway' })).toBeVisible()
+    await page.getByTestId('pathway-p2-acia-cas-candidate').click()
+
+    await expect(path.getByTestId('path-pathway')).toContainText('As a CAS candidate')
+    // The CAS's exams are on the path, Exam P among them, and only Module 2 of the ACIA's own.
+    await expect(path.getByTestId('completed-list')).toContainText('Exam P')
+    await expect(path.getByTestId('path-left-MAS-I')).toBeVisible()
+    await expect(path.getByTestId('path-left-CIA-ACIA-M2')).toBeVisible()
+    await expect(path.getByTestId('path-left-CIA-ACIA-M1')).toHaveCount(0)
+    await expect(path.getByTestId('path-left-CIA-ACIA-CAPSTONE')).toHaveCount(0)
+
+    // Another pathway can be chosen from the row.
+    await path.getByTestId('path-pathway').click()
+    await page.getByTestId('pathway-p1-acia').click()
+    await expect(path.getByTestId('path-left-CIA-ACIA-CAPSTONE')).toBeVisible()
+    await expect(path.getByTestId('path-left-MAS-I')).toHaveCount(0)
   })
 
   test('Help me choose reads what is done and asks only the field and where', async ({ page }) => {

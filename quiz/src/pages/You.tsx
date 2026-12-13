@@ -61,8 +61,8 @@ export default function You() {
   const showPath = useYourPath(s => s.show)
   const trackKey = progressCtx?.selectedTrack ?? 'DEFAULT'
   const pathRow = useMemo(
-    () => pathValue(trackKey, credentialSteps(trackKey, doneSet(progressCtx?.progress ?? {}, credits.record.credits))),
-    [trackKey, credits.record.credits, progressCtx],
+    () => pathValue(trackKey, credentialSteps(trackKey, doneSet(progressCtx?.progress ?? {}, credits.record.credits), credits.record)),
+    [trackKey, credits.record, progressCtx],
   )
   const { updateProfile } = useSettings()
 

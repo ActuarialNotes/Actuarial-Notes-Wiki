@@ -24,14 +24,20 @@ import { CheckMark } from '@/components/CheckMark'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { TRACKS } from '@/data/tracks'
-import type { Designation } from '@/data/examCredits'
+import { holdsMet, type Designation } from '@/data/examCredits'
 import {
+  ACIA_PATHWAYS,
+  aciaPathway,
   answersOf,
   completedItems,
   completedName,
   credentialLabel,
   credentialSteps,
   doneSet,
+  heldFrom,
+  pathwayNotes,
+  pathwaySteps,
+  pathwayWho,
   requirementOrder,
   type CompletedItem,
   type CredentialStep,
@@ -123,7 +129,8 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
     () => completedItems(progress, record.credits, requirementOrder(selectedTrack)),
     [progress, record.credits, selectedTrack],
   )
-  const steps = useMemo(() => credentialSteps(selectedTrack, done), [selectedTrack, done])
+  const path = useMemo(() => ({ pathway: record.pathway, designations: record.designations }), [record.pathway, record.designations])
+  const steps = useMemo(() => credentialSteps(selectedTrack, done, path), [selectedTrack, done, path])
   const onCredential = useMemo(() => new Set(steps.flatMap(s => s.ids)), [steps])
   const credential = credentialLabel(selectedTrack)
   const track = TRACKS.find(t => t.key === selectedTrack) ?? TRACKS[0]
@@ -154,7 +161,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
   const where = (id: string) => (onCredential.has(id) ? `On ${credential}` : `Not on ${credential}`)
 
   const header = (title: string) => (
-    <div ref={topRef} className="flex items-center gap-2">
+    <div ref={topRef} className="flex scroll-mt-8 items-center gap-2">
       {view.kind !== 'path' && (
         <button type="button" onClick={back} aria-label="Back" className={cn('-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full', FOCUS)} data-testid="path-back">
           <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
@@ -439,11 +446,64 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
                     </li>
                   ))}
                 </ul>
-                <Button variant="outline" size="main" className="w-full" onClick={openChecker}>See which pathway fits you</Button>
+                <Button variant="outline" size="main" className="w-full" onClick={() => go({ kind: 'pathway' })}>Choose your pathway</Button>
               </Group>
             )}
           </>
         )}
+      </Popup>
+    )
+  }
+
+  // ── The ACIA's pathway ──
+  if (view.kind === 'pathway') {
+    const held = heldFrom(progress, record)
+    const choosePathway = (id: string) => run('Your pathway', async () => {
+      const ok = await save({ answers: { ...answersOf(record), pathway: id }, designations: record.designations, passed: [], claims: [] })
+      if (ok) setSelectedTrack('ACIA')
+      return ok
+    })
+    return (
+      <Popup onClose={onClose} labelledBy={titleId}>
+        {header('Your ACIA pathway')}
+        <p className="text-[15px] leading-snug">The CIA asks for less when you come with exams or a designation. Each shows how much of it you have already.</p>
+        {failure}
+        <div role="radiogroup" aria-label="Pathway" className="flex flex-col gap-2.5">
+          {ACIA_PATHWAYS.map(rule => {
+            const on = rule.id === record.pathway
+            const these = pathwaySteps(rule, done, record.designations)
+            const fits = holdsMet(rule.holds, held)
+            return (
+              <div
+                key={rule.id}
+                className={cn('flex flex-col gap-1.5 rounded-[18px] px-4 py-3',
+                  on ? 'border-2 border-foreground' : 'border-[1.5px] border-border')}
+              >
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  disabled={busy}
+                  onClick={() => void choosePathway(rule.id)}
+                  className={cn('flex w-full flex-col gap-1.5 text-left', FOCUS)}
+                  data-testid={`pathway-${rule.id}`}
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="flex-1 text-[19px] font-extrabold">Pathway {rule.pathway}</span>
+                    {fits && !on && <span className={TAG}>Fits you</span>}
+                    {on && <CheckMark className="h-6 w-6 shrink-0" />}
+                  </span>
+                  <span className="text-[17px] font-medium">{pathwayWho(rule)}</span>
+                  <span className="text-[15px] leading-snug">{rule.eligible}</span>
+                  <Squares steps={these} />
+                  <span className="text-[15px] font-semibold">{these.filter(s => s.done).length} of {these.length} done</span>
+                </button>
+                <SourceLine source={rule.source} />
+              </div>
+            )
+          })}
+        </div>
+        <Button variant="outline" size="main" className="w-full" onClick={openChecker}>Help me choose</Button>
       </Popup>
     )
   }
@@ -458,14 +518,18 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
         <div role="radiogroup" aria-label="Credential" className="flex flex-col gap-2.5">
           {order.map(t => {
             const on = t.key === track.key
-            const these = credentialSteps(t.key, done)
+            const these = credentialSteps(t.key, done, path)
             return (
               <button
                 key={t.key}
                 type="button"
                 role="radio"
                 aria-checked={on}
-                onClick={() => { setSelectedTrack(t.key); home() }}
+                onClick={() => {
+                  setSelectedTrack(t.key)
+                  // The ACIA is counted by a pathway: choose it next, the first time.
+                  if (t.key === 'ACIA' && !aciaPathway(record.pathway)) { setStack([]); setView({ kind: 'pathway' }) } else home()
+                }}
                 className={cn('flex w-full flex-col gap-1.5 rounded-[18px] px-4 py-3 text-left', FOCUS,
                   on ? 'border-2 border-foreground' : 'border-[1.5px] border-border hover:border-foreground')}
                 data-testid={`credential-${t.key}`}
@@ -490,6 +554,8 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
   const onIt = items.filter(i => onCredential.has(i.id))
   const also = items.filter(i => !onCredential.has(i.id))
   const left = steps.filter(s => !s.done)
+  const pathway = track.key === 'ACIA' ? aciaPathway(record.pathway) : undefined
+  const notes = pathwayNotes(track.key, record.pathway)
   const doneRow = (item: CompletedItem) => (
     <li key={item.id}>
       <button
@@ -524,6 +590,26 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
         <Squares steps={steps} />
         <span className="text-[15px] font-semibold" data-testid="path-count">{steps.filter(s => s.done).length} of {steps.length} done</span>
       </button>
+
+      {track.key === 'ACIA' && (
+        <ul className={LIST}>
+          <li>
+            <button type="button" className={ROW} onClick={() => go({ kind: 'pathway' })} data-testid="path-pathway">
+              <span className="min-w-0 flex-1">
+                {pathway ? (
+                  <>
+                    <span className="block text-[17px] font-medium">Pathway {pathway.pathway}</span>
+                    <span className="block truncate text-[15px]">{pathwayWho(pathway)}</span>
+                  </>
+                ) : (
+                  <span className="block text-[17px] font-medium">Choose your pathway</span>
+                )}
+              </span>
+              <Chevron />
+            </button>
+          </li>
+        </ul>
+      )}
 
       {record.designations.length > 0 && (
         <Group title="Designations you hold">
@@ -561,8 +647,8 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
         Add
       </Button>
 
-      {left.length > 0 && (
-        <Group title="What's left" count={left.length} testId="path-left">
+      {(left.length > 0 || notes.length > 0) && (
+        <Group title="What's left" count={left.length + notes.length} testId="path-left">
           <ul className={LIST}>
             {left.map(s => s.ids.length === 0 ? (
               <li key={s.key} className="flex min-h-14 items-center py-2 text-[17px] font-medium">{s.name}</li>
@@ -574,6 +660,9 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
                   <Chevron />
                 </button>
               </li>
+            ))}
+            {notes.map(n => (
+              <li key={n} className="flex min-h-14 items-center py-2 text-[17px] font-medium">{n}</li>
             ))}
           </ul>
         </Group>

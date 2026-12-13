@@ -128,7 +128,8 @@ test.describe('You, on a phone', () => {
     for (const group of ['Studying', 'Your path', 'App', 'Account', 'Your data']) {
       await expect(settings.getByRole('region', { name: group })).toBeVisible()
     }
-    await expect(settings.getByRole('heading', { level: 2 })).toHaveCount(5)
+    // Your path is one row that names itself, with no heading over it.
+    await expect(settings.getByRole('heading', { level: 2 })).toHaveCount(4)
     await expect(settings.getByText(/Timed|Show answers|Tap concepts/)).toHaveCount(0)
 
     await expect(settings.getByTestId('settings-exam-P')).toContainText('Jan 14, 2027')

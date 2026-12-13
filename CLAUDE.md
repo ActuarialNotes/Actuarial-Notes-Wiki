@@ -1822,7 +1822,11 @@ Other important `lib/` modules:
   and asks only the field (not for a designation holder), where, and for Canada an accredited program,
   then suggests a route with a second option, or lists every pathway (`allPathways`); only Canada
   brings in the CIA's pathways. Choosing a route makes its designation the credential and records
-  nothing but a chosen CIA pathway's credit. Retired exams are `data/retiredExams.ts`, the SOA's and
+  nothing else. **The ACIA is counted by a pathway** (`CreditAnswers.pathway`, an ACIA rule's id): choosing
+  the ACIA asks for it next, a row under the credential card changes it, and Your path then lists what
+  the pathway asks the reader to hold (a designation, or a society's exams) and the ACIA requirements it
+  still names (`pathwaySteps`; the workshop and the like are `pathwayNotes`, listed under What's left but
+  not counted). A CIA route chosen in Help me choose sets it. Retired exams are `data/retiredExams.ts`, the SOA's and
   CAS's transition tables transcribed with their sources (`retiredCredits`: an id once, under the
   first row of the table that grants it).
   Pure and tested; `e2e/credits.spec.ts`.

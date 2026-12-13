@@ -25,7 +25,7 @@ import { ExamProgressContext } from '@/contexts/examProgress'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { useYourPath } from '@/stores/yourPath'
 import { TRACKS } from '@/data/tracks'
-import { pathwayMatches, type VeeId } from '@/data/examCredits'
+import type { VeeId } from '@/data/examCredits'
 import {
   doneSet,
   heldFrom,
@@ -34,7 +34,7 @@ import {
   type FieldId,
   type Region,
 } from '@/lib/examCreditClaims'
-import { checklist, checklistTally, pathwayClaim } from '@/lib/creditGuide'
+import { checklist, checklistTally } from '@/lib/creditGuide'
 import {
   allPathways,
   FIELDS,
@@ -287,7 +287,6 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
     [start, societies, field, region, accredited, designations, held],
   )
   const [best, second, ...others] = routes
-  const claim = canada ? pathwayClaim(pathwayMatches(held), held.credits) : null
   const tally = university && accredited ? checklistTally(university, courses) : null
 
   const flow = questionSteps(start, region)
@@ -311,7 +310,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
     go(i >= 0 && i < flow.length - 1 ? flow[i + 1] : 'result')
   }
 
-  /** Choose a route: its designation becomes the credential, and a CIA pathway's credit is recorded. */
+  /** Choose a route: its designation becomes the credential, and a CIA pathway to the ACIA becomes the pathway it is counted by. */
   async function choose(route: Route) {
     setBusy(true)
     setError(null)
@@ -321,10 +320,12 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
         retired: record.retired,
         candidateOf: societies.length === 1 ? societies[0] : null,
         accredited, university: universityName, courses,
+        // A CIA pathway to the ACIA is the pathway Your path counts the ACIA by.
+        pathway: route.kind === 'cia' && route.rule?.designation === 'ACIA' ? route.rule.id : record.pathway,
       },
       designations,
       passed: [],
-      claims: route.kind === 'cia' && claim ? [{ ids: claim.ids, rule: claim.rule }] : [],
+      claims: [],
     })
     setBusy(false)
     if (!ok) {

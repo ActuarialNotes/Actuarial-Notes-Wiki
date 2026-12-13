@@ -24,7 +24,6 @@ export type { SyllabusObjective }
 interface SyllabusProps {
   pct: number
   gain: number
-  tick: number | null
   /** Today's study plan's share of the bar. */
   plan?: PlanShare | null
   objectives: readonly SyllabusObjective[]
@@ -54,12 +53,12 @@ function Objectives({
   )
 }
 
-function barLabel(pct: number, tick: number | null): string {
-  return `Syllabus: ${pct}% covered${tick !== null ? `, your plan has you at ${tick}% by today` : ''}`
+function barLabel(pct: number): string {
+  return `Syllabus: ${pct}% covered`
 }
 
 export function SyllabusPanel({
-  pct, gain, tick, plan, objectives, onConcept, current, onOpen, className,
+  pct, gain, plan, objectives, onConcept, current, onOpen, className,
 }: SyllabusProps & {
   /** Opens the syllabus overlay. */
   onOpen: () => void
@@ -71,12 +70,12 @@ export function SyllabusPanel({
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
-        aria-label={barLabel(pct, tick)}
+        aria-label={barLabel(pct)}
         data-testid="today-syllabus"
         className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <h2 className="text-xl font-bold">Syllabus</h2>
-        <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} labelTick thick />
+        <SyllabusBar pct={pct} gain={gain} plan={plan} thick />
         <span className="flex items-baseline gap-2 text-xl font-bold tabular-nums">
           <span><AnimatedNumber value={pct} />%</span>
           <GainMark gain={gain} className="text-sm" />
@@ -93,7 +92,7 @@ export function SyllabusPanel({
  * study guide.
  */
 export function SyllabusOverlay({
-  pct, gain, tick, plan, objectives, onConcept, current, examLabel, guideTo, onClose, accent,
+  pct, gain, plan, objectives, onConcept, current, examLabel, guideTo, onClose, accent,
 }: SyllabusProps & {
   examLabel: string
   /** The exam's `examAccentStyle`: the popup portals out of Today's scope. */
@@ -130,8 +129,8 @@ export function SyllabusOverlay({
           </span>
           <CloseButton onClose={onClose} />
         </div>
-        <span role="img" aria-label={barLabel(pct, tick)} className={cn('flex h-4 items-center', tick !== null && 'mb-3')}>
-          <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} labelTick thick className="flex-1" />
+        <span role="img" aria-label={barLabel(pct)} className="flex h-4 items-center">
+          <SyllabusBar pct={pct} gain={gain} plan={plan} thick className="flex-1" />
         </span>
         <Objectives objectives={objectives} onConcept={onConcept} current={current} size="lg" />
         <Link to={guideTo} className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'h-[52px] w-full gap-1.5 text-base')}>

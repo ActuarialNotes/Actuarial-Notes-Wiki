@@ -207,11 +207,14 @@ Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first. An entry not yet reviewed by the maintainer says so; it
 stands until they decide.
 
-By screen: **About** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **About** 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-13 · Today, exam outcome · The maintainer asked for the pass to be celebrated: "Congratulations
+  on passing Exam P!", with confetti and a popping party popper. → A passed exam is the one place an
+  exclamation mark is allowed. Every other line of the notice keeps the plain rules.
 - 2026-12-13 · About · The maintainer cut "no page is published 100% AI-written without a person
   reviewing it" (not every page is reviewed individually by a person), "An AI's reasoning can find a
   mistake, but it can't mark a page checked", the page's "study material, not professional advice"

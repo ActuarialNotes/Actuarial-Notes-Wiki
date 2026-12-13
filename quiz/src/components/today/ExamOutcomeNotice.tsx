@@ -5,8 +5,11 @@
 // passed, and a reader sitting it again picks the next date. The rule is
 // lib/examOutcome.ts; the record is hooks/useExamOutcomes.ts.
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode, type SVGProps } from 'react'
+import { PartyPopper } from 'lucide-react'
 import { Notice, NOTICE_ACTION } from '@/components/ui/Notice'
+import { useSoundOnMount } from '@/hooks/useSoundEffects'
+import { cn } from '@/lib/utils'
 import { EXAM_SITTINGS } from '@/data/examSittings'
 import { sittingDetailsFor } from '@/data/examSittingDetails'
 import { useExamOutcomes } from '@/hooks/useExamOutcomes'
@@ -59,10 +62,11 @@ export function ExamOutcomeNotice({
     const name = nameOf(after.q.examId)
     if (after.outcome === 'passed') {
       return (
+        <PassCelebration className={className}>
         <Notice
-          className={className}
           testId="exam-outcome-passed"
-          title={`Congratulations on passing ${name}.`}
+          title={`Congratulations on passing ${name}!`}
+          icon={PoppingParty}
           onDismiss={() => setAfter(null)}
           actions={
             <button
@@ -82,6 +86,7 @@ export function ExamOutcomeNotice({
             ? `${name} wasn't changed. Check your connection and try again.`
             : 'Marked as passed, it moves from Your exams to Completed.'}
         </Notice>
+        </PassCelebration>
       )
     }
     return (
@@ -128,5 +133,50 @@ export function ExamOutcomeNotice({
         ? 'Your answer is private. It is only counted together with other readers’ answers, to check whether the app helps people pass.'
         : 'Your answer stays in this browser.'}
     </Notice>
+  )
+}
+
+// ── A pass, celebrated ────────────────────────────────────────────────────────
+// The one notice on Today allowed an exclamation mark (the maintainer asked for
+// it, 2026-12-13): confetti falls through the card, the party popper pops in,
+// and the level-up cue plays once. The pieces are the Pro welcome's
+// (`battle-confetti`, `pro-celebrate-chip` keyframes in index.css), so the
+// celebration looks like the app's others; reduced motion keeps the words and
+// the icon and drops the movement.
+
+const CONFETTI = Array.from({ length: 26 }, (_, i) => ({
+  left: (i * 37 + 4) % 100,
+  delay: 80 + (i % 9) * 70,
+  drift: ((i * 53) % 60) - 30,
+  spin: ((i * 97) % 540) + 180,
+  wide: i % 2 === 0,
+}))
+
+function PoppingParty(props: SVGProps<SVGSVGElement>) {
+  return <PartyPopper {...props} className={cn(props.className, 'exam-pass-pop')} />
+}
+
+function PassCelebration({ className, children }: { className?: string; children: ReactNode }) {
+  useSoundOnMount('levelUp')
+  return (
+    <div className={cn('relative overflow-hidden rounded-[18px]', className)}>
+      {children}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-0 overflow-visible">
+        {CONFETTI.map((p, i) => (
+          <span
+            key={i}
+            className="battle-confetti absolute top-0 block rounded-[1px] bg-foreground"
+            style={{
+              left: `${p.left}%`,
+              width: p.wide ? 8 : 5,
+              height: p.wide ? 5 : 9,
+              animationDelay: `${p.delay}ms`,
+              ['--drift' as string]: `${p.drift}px`,
+              ['--spin' as string]: `${p.spin}deg`,
+            }}
+          />
+        ))}
+      </div>
+    </div>
   )
 }

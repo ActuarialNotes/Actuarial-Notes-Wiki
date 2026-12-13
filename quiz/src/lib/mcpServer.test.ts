@@ -5,7 +5,8 @@ import { fileURLToPath } from 'url'
 // The connector's tools, resources and prompts (quiz/api/_mcp/server.js) over
 // a knowledge base built by the real exporter (./knowledgeBase.ts) — which is
 // what pins the export's shape to what the endpoint reads.
-import { TOOLS, DEFAULT_SITE_URL, createActuarialNotesServer, normalizeAnswerText as mcpNormalizeAnswer, optionLetter } from '../../api/_mcp/server.js'
+import { TOOLS, DEFAULT_SITE_URL, createActuarialNotesServer, normalizeAnswerText as mcpNormalizeAnswer, optionLetter, selectionLetters, blankEntries, markBlanks, matchEntries, markMatches } from '../../api/_mcp/server.js'
+import { matchKey, selectionKey } from './parser'
 import { indexKnowledgeBase, normalizeTerm as mcpNormalizeTerm, objectiveKey as mcpObjectiveKey, examLookupKey } from '../../api/_mcp/knowledgeBase.js'
 import { KNOWLEDGE_BASE_PATH } from '../../api/_mcp/load.js'
 import { ErrorCode } from '../../api/_mcp/protocol.js'
@@ -264,6 +265,39 @@ describe('check_answer', () => {
     for (const given of ['A sum of squares', 'F', '', 'the second one']) expect(optionLetter(given, options), given).toBeNull()
   })
 
+  it('reads a fill-in answer one entry a blank, never splitting on a comma', () => {
+    expect(blankEntries('3.6 | 1,250', 2)).toEqual(['3.6', '1,250'])
+    expect(blankEntries('1) 3.6 2) 1,250', 2)).toEqual(['3.6', '1,250'])
+    expect(blankEntries('{{1}} 3.6 {{2}} 1250', 2)).toEqual(['3.6', '1250'])
+    expect(blankEntries('["3.6", "1250"]', 2)).toEqual(['3.6', '1250'])
+    expect(blankEntries('3.6, 1,250', 2)).toBeNull()
+    expect(markBlanks('3.6|1,250', '3.6% | $1250').correct).toBe(true)
+    expect(markBlanks('3.6|1,250', '3.6 | 1,251').verdicts).toEqual(['correct', 'close'])
+  })
+
+  it('reads a matching answer as item and letter, and marks it every item or nothing', () => {
+    const options = ['A', 'B', 'C', 'D'].map(key => ({ key, text: `match ${key}` }))
+    for (const given of ['1C 2A 3C', '1-C, 2-A, 3-C', '1: C; 2: A; 3: C', 'item 1 is C, item 2 is A, item 3 is C', 'C, A, C', '["C","A","C"]', '{"1":"C","2":"A","3":"C"}']) {
+      expect(matchEntries(given, 3, options), given).toEqual(['C', 'A', 'C'])
+    }
+    expect(matchEntries('1C 3A', 3, options)).toEqual(['C', null, 'A'])
+    for (const given of ['', 'no idea', '1C 2F 3A']) expect(matchEntries(given, 3, options), given).toBeNull()
+    const q = { items: ['one', 'two', 'three'], options, answer: '1C 2A 3C' }
+    expect(markMatches(q, '3C 1C 2A').correct).toBe(true)
+    expect(markMatches(q, '1C 2A 3B')).toMatchObject({ correct: false, marks: [true, true, false] })
+    // The connector reads the key as the app stores it.
+    expect(matchKey('1-C, 2-A, 3-C')).toBe('1C 2A 3C')
+  })
+
+  it('reads a multiple selection as the parser stores it', () => {
+    const options = ['A', 'B', 'C', 'D', 'E'].map(key => ({ key, text: `option ${key}` }))
+    for (const given of ['A, C and E', 'ace', 'E A C', '(A), (C), (E)', 'A,C,E,C']) {
+      expect(selectionLetters(given, options), given).toBe('ACE')
+      expect(selectionLetters(given, options), given).toBe(selectionKey(given))
+    }
+    for (const given of ['', 'none of them', 'A, F']) expect(selectionLetters(given, options), given).toBeNull()
+  })
+
   it('marks a multiple-choice answer and then shows the solution', async () => {
     const right = (await tool('check_answer', { question_id: 'p-001', answer: 'c' })).text
     expect(right).toContain('✅ Correct — the student chose C) 0.46.')
@@ -391,7 +425,7 @@ describe('what the endpoint mirrors from the app', () => {
   })
 
   it('normalises answers and objectives exactly as parser.ts does', () => {
-    for (const s of ['$3,400', '3400.00001', '3.670', ' Payroll ', '€1,000', 'abc']) expect(mcpNormalizeAnswer(s), s).toBe(normalizeAnswerText(s))
+    for (const s of ['$3,400', '3400.00001', '3.670', ' Payroll ', '€1,000', 'abc', '3.6%', '+4.477 %', '% change']) expect(mcpNormalizeAnswer(s), s).toBe(normalizeAnswerText(s))
     for (const s of ['A. Ratemaking', 'ratemaking', '  B.  Estimating   Claim Liabilities ']) expect(mcpObjectiveKey(s), s).toBe(objectiveKey(s))
   })
 

@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 
 from .backends import OneShot, extract_json
 from .content_loader import scrub
-from .vault_parse import RawPart, RawQuestion, _first_line
+from .vault_parse import RawPart, RawQuestion, _first_line, blank_keys, is_matching, is_selection, read_matches, selection_key
 
 FEEDBACK_MODES = ("score", "solution")
 
@@ -75,6 +75,55 @@ class Feedback:
         if self.solution:
             out += ["", "Official solution:", self.solution]
         return "\n".join(out)
+
+
+def choice_matches(key: str, response) -> bool:
+    """One letter, every right letter and no other, or every item's letter
+    (all or nothing)."""
+    if is_matching(key):
+        if isinstance(response, dict):
+            given = {int(k): str(v).strip().upper() for k, v in response.items() if str(k).strip().isdigit()}
+        elif isinstance(response, list):
+            given = {i + 1: str(v).strip().upper() for i, v in enumerate(response)}
+        else:
+            given = read_matches(response)
+        return given == read_matches(key)
+    if is_selection(key):
+        return selection_key(response) == selection_key(key)
+    return normalize_choice(response) == key.strip().upper()
+
+
+def blank_entries(response, count: int) -> list[str] | None:
+    """A fill-in answer, one entry a blank: a list, a JSON list, or entries
+    separated by |, ; or new lines. Never split on a comma: "1,250" is one
+    number. None when the count doesn't come out right."""
+    if isinstance(response, list):
+        entries = [str(v) for v in response]
+    else:
+        s = str(response or "").strip()
+        entries = None
+        if s.startswith("["):
+            try:
+                v = json.loads(s)
+                entries = [str(x) for x in v] if isinstance(v, list) else None
+            except ValueError:
+                entries = None
+        if entries is None:
+            entries = [x for x in re.split(r"\s*[|;\n]\s*", s) if x != ""]
+    return [e.strip() for e in entries] if len(entries) == count else None
+
+
+def entry_matches(key: str, entry: str) -> bool:
+    """One blank, by the app's free-entry rule: $ , € £ and a trailing % ignored,
+    a number to four decimals, text without case (`normalizeAnswerText`)."""
+    def norm(s: str) -> str:
+        t = s.strip()
+        stripped = re.sub(r"\s*%$", "", re.sub(r"[$€£,]", "", t))
+        try:
+            return str(round(float(stripped), 4)) if stripped else ""
+        except ValueError:
+            return t.lower()
+    return entry.strip() != "" and norm(entry) == norm(key)
 
 
 def normalize_choice(response) -> str:
@@ -135,8 +184,10 @@ class Grader:
 
     def solution_text(self, q: RawQuestion) -> str:
         out = []
-        if q.type == "multiple-choice":
+        if q.type in ("multiple-choice", "multiple-select", "matching"):
             out.append(f"Answer key: {q.answer}")
+        if q.type == "fill-in":
+            out.append("Answer key: " + "; ".join(f"blank {i + 1}: {k}" for i, k in enumerate(blank_keys(q.answer))))
         if q.answer_text:
             out.append(f"Answer: {scrub(q.answer_text)}")
         if q.explanation:
@@ -159,8 +210,15 @@ class Grader:
 
     def grade(self, source_id: str, qid: str, response) -> Feedback:
         q = self._questions[source_id]
-        if q.type == "multiple-choice":
-            ok = normalize_choice(response) == q.answer
+        if q.type == "fill-in":
+            # Every blank or nothing, as the CAS marks it.
+            keys = blank_keys(q.answer)
+            entries = blank_entries(response, len(keys))
+            ok = entries is not None and all(entry_matches(k, e) for k, e in zip(keys, entries))
+            pts = q.points or 1.0
+            return self._feedback(q, qid, (PartResult("", pts, pts if ok else 0.0, "correct" if ok else "incorrect"),))
+        if q.type in ("multiple-choice", "multiple-select", "matching"):
+            ok = choice_matches(q.answer, response)
             pts = q.points or 1.0
             parts = (PartResult("", pts, pts if ok else 0.0, "correct" if ok else "incorrect"),)
         elif q.parts:
@@ -187,7 +245,7 @@ class Grader:
             if not resp:
                 results[p.label] = PartResult(p.label, pts, 0.0, "incorrect", "no answer given")
             elif p.option_keys and p.answer:
-                ok = normalize_choice(resp) == p.answer.strip().upper()
+                ok = choice_matches(p.answer, resp)
                 results[p.label] = PartResult(p.label, pts, pts if ok else 0.0, "correct" if ok else "incorrect")
             elif p.answer and numeric_match(p.answer, resp):
                 results[p.label] = PartResult(p.label, pts, pts, "correct", "matches the answer key")

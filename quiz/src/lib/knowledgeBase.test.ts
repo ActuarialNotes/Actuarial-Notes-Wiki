@@ -202,7 +202,7 @@ describe('buildKnowledgeBase', () => {
   })
 
   it('stamps the build', () => {
-    expect(kb).toMatchObject({ version: 2, commit: 'abc123', site: SITE.url, counts: { exams: 1, concepts: 4, resources: 1, guides: 3, questions: 2, withheld: 1 } })
+    expect(kb).toMatchObject({ version: 5, commit: 'abc123', site: SITE.url, counts: { exams: 1, concepts: 4, resources: 1, guides: 3, questions: 2, withheld: 1 } })
   })
 
   it('writes an llms.txt that points at the connector', () => {

@@ -29,7 +29,7 @@ from vault_links import Vault, canonical_page, is_syllabus_page, iter_links, lin
 from . import REPO_ROOT
 from .exams import ExamSpec
 from .textmatch import shingles, tokens, word_count
-from .vault_parse import RawQuestion, split_frontmatter
+from .vault_parse import BLANK_RE, RawQuestion, is_matching, is_selection, split_frontmatter
 
 # ── what the learner gets ──────────────────────────────────────────────────
 
@@ -59,6 +59,8 @@ class LearnerPart:
     points: float
     stem: str
     option_keys: tuple[str, ...]
+    select_all: bool = False    # a Multiple Selection part: every letter that applies
+    matching: bool = False      # a Matching part: each item's number and letter
 
     @property
     def response(self) -> str:
@@ -71,7 +73,7 @@ class LearnerQuestion:
     exam_title: str
     sitting: str | None
     points: float
-    kind: str                   # multiple-choice | written | multi-part
+    kind: str                   # multiple-choice | multiple-select | fill-in | matching | written | multi-part
     stem: str
     option_keys: tuple[str, ...]
     parts: tuple[LearnerPart, ...]
@@ -90,10 +92,22 @@ class LearnerQuestion:
         out.append("")
         if self.kind == "multiple-choice":
             out.append(f"Answer with one letter: {', '.join(self.option_keys)}.")
+        elif self.kind == "fill-in":
+            n = len(BLANK_RE.findall(self.stem))
+            out.append(f"Fill in the {n} blanks, {{{{1}}}} to {{{{{n}}}}}: give each blank's entry in order,"
+                       " separated by | (all or nothing).")
+        elif self.kind == "matching":
+            out.append(f"Match every item to one of {', '.join(self.option_keys)}: give each item's number and"
+                       " letter, such as 1C 2A (all or nothing).")
+        elif self.kind == "multiple-select":
+            out.append(f"Answer with every letter that applies, from {', '.join(self.option_keys)}"
+                       " (more than one is right; all or nothing).")
         elif self.kind == "written":
             out.append("Write your answer as you would on the exam (a single written answer).")
         else:
-            fmt = ", ".join(f'"{p.label}": ' + ("a letter" if p.option_keys else "your written answer")
+            fmt = ", ".join(f'"{p.label}": ' + ("each item's number and letter, such as 1C 2A" if p.matching
+                                                 else "every letter that applies" if p.select_all
+                                                 else "a letter" if p.option_keys else "your written answer")
                             for p in self.parts)
             out.append(f"Answer every part, as an object: {{{fmt}}}.")
         return "\n".join(out).strip()
@@ -389,10 +403,12 @@ class ContentLoader:
 
     def learner_question(self, raw: RawQuestion, qid: str) -> LearnerQuestion:
         """Copy the allowlisted fields of a question; nothing else crosses."""
-        parts = tuple(LearnerPart(label=p.label, points=p.points, stem=scrub(p.stem), option_keys=p.option_keys)
+        parts = tuple(LearnerPart(label=p.label, points=p.points, stem=scrub(p.stem), option_keys=p.option_keys,
+                                  select_all=bool(p.option_keys) and is_selection(p.answer),
+                                  matching=bool(p.option_keys) and is_matching(p.answer))
                       for p in raw.parts)
-        if raw.type == "multiple-choice":
-            kind = "multiple-choice"
+        if raw.type in ("multiple-choice", "multiple-select", "fill-in", "matching"):
+            kind = raw.type
         elif parts:
             kind = "multi-part"
         else:
@@ -401,7 +417,7 @@ class ContentLoader:
         has_figure = any(EMBED_RE.search(s) or MD_IMAGE_RE.search(s) for s in stems)
         return LearnerQuestion(
             qid=qid, exam_title=self.exam.title, sitting=raw.sitting, points=raw.points, kind=kind,
-            stem=scrub(raw.stem), option_keys=raw.option_keys if kind == "multiple-choice" else (),
+            stem=scrub(raw.stem), option_keys=raw.option_keys if kind in ("multiple-choice", "multiple-select", "matching") else (),
             parts=parts, has_figure=bool(has_figure),
         )
 

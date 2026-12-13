@@ -27,7 +27,7 @@ import { mentionWalk } from '@/lib/conceptMentions'
 import { loadConceptLinks, parseConceptLinksParam } from '@/lib/quizConceptLinks'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { isAnswerCorrect, isMultiPartAnswerComplete } from '@/lib/parser'
+import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, toggleSelection } from '@/lib/parser'
 import { partResponses, ungradedWrittenParts, writtenParts } from '@/lib/writtenAnswer'
 import { pendingAnswerFor, tagPendingAnswer } from '@/lib/pendingAnswer'
 import { resumesQuiz } from '@/lib/quizResume'
@@ -461,13 +461,15 @@ export default function Quiz() {
   // Select an MC answer by its 0-based index in the options array
   function selectAnswerByIndex(i: number) {
     if (!currentQuestion || isLocked) return
-    if (currentQuestion.type === 'multi-part' || !currentQuestion.options?.length) return
+    // A matching's letters are picked item by item, on the card.
+    if (currentQuestion.type === 'multi-part' || currentQuestion.type === 'matching' || !currentQuestion.options?.length) return
     const option = currentQuestion.options[i]
     if (option) {
       // Picking with the number keys should sound like picking with the mouse;
       // the delegated listener only sees pointer/Enter activations.
       playSound('select')
-      handleSelectAnswer(option.key)
+      // A multiple selection's number keys tick and untick, as a tap does.
+      handleSelectAnswer(currentQuestion.type === 'multiple-select' ? toggleSelection(pendingAnswer, option.key) : option.key)
     }
   }
 
@@ -476,6 +478,7 @@ export default function Quiz() {
     '2': () => selectAnswerByIndex(1),
     '3': () => selectAnswerByIndex(2),
     '4': () => selectAnswerByIndex(3),
+    '5': () => selectAnswerByIndex(4),
     'Enter': () => {
       if (isLocked) handleNextFromAnswer()
       else if (pendingAnswer !== null) {
@@ -523,6 +526,19 @@ export default function Quiz() {
   }
 
   function handleSelectAnswer(key: string) {
+    // A multiple selection arrives as the whole set ticked ("AC"); nothing
+    // ticked is no answer yet, so Check isn't offered.
+    // A matching arrives the same way, every item's letter ("1C 2A").
+    if (currentQuestion?.type === 'multiple-select' || currentQuestion?.type === 'matching') {
+      setPending(tagPendingAnswer(currentQuestion, key || null))
+      return
+    }
+    // Fill in the blank arrives as every blank's entry; it waits for Check,
+    // and with every blank empty there is no answer yet.
+    if (currentQuestion?.type === 'fill-in') {
+      setPending(tagPendingAnswer(currentQuestion, anyBlankFilled(key) ? key : null))
+      return
+    }
     if (key === pendingAnswer) {
       // Second tap on already-selected answer confirms it
       handleConfirmAnswer()

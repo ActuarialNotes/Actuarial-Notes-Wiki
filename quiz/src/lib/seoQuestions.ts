@@ -27,6 +27,7 @@ import { EXAM_LABEL_TO_ID } from './examIds'
 import { questionPreview } from './questionPreview'
 import { clampText, composeTitle, inlineMarkdownToText, type SeoCrumb, type SeoPage } from './seo'
 import type { Question } from './parser'
+import { readingStem } from './fillBlanks'
 
 export const QUESTION_ROUTE_PREFIX = '/wiki/question/'
 
@@ -244,12 +245,12 @@ function optionLines(options: Question['options']): string {
  */
 export function questionMarkdown(q: Question): string {
   const blocks: string[] = []
-  if (q.stem.trim()) blocks.push(q.stem.trim())
+  if (q.stem.trim() || q.items?.length) blocks.push(readingStem(q.stem.trim(), q.items))
   if (q.options.length) blocks.push(optionLines(q.options))
   for (const part of q.parts ?? []) {
     const points = part.points ? ` (${part.points} point${part.points === 1 ? '' : 's'})` : ''
     blocks.push(`## Part ${part.label}${points}`)
-    if (part.stem.trim()) blocks.push(part.stem.trim())
+    if (part.stem.trim() || part.items?.length) blocks.push(readingStem(part.stem.trim(), part.items))
     if (part.options.length) blocks.push(optionLines(part.options))
   }
   if (q.off_syllabus) blocks.push('*No current syllabus covers this question; it is kept for the record.*')

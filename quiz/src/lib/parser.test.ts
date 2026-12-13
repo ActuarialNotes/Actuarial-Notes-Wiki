@@ -18,6 +18,16 @@ describe('normalizeAnswerText', () => {
   it('lowercases non-numeric strings', () => {
     expect(normalizeAnswerText('Yes')).toBe('yes')
   })
+
+  it('ignores a trailing percent sign on a number', () => {
+    expect(normalizeAnswerText('3.6%')).toBe(normalizeAnswerText('3.6'))
+    expect(normalizeAnswerText('+4.477 %')).toBe(normalizeAnswerText('4.477'))
+    expect(normalizeAnswerText('0.036')).not.toBe(normalizeAnswerText('3.6%'))
+  })
+
+  it('keeps a percent sign that is not on a number', () => {
+    expect(normalizeAnswerText('% change')).toBe('% change')
+  })
 })
 
 // ── multiple-choice (backward compat) ────────────────────────────────────────

@@ -49,14 +49,16 @@ export interface PracticeExamBlueprint {
 const MULTIPLE_CHOICE: readonly QuestionType[] = ['multiple-choice']
 // CAS's MAS content outlines (`data/examSittingDetails.ts`): "Multiple choice,
 // multiple selection, point and click, fill in the blank, matching" — a
-// fill-in-the-blank is the bank's free entry; a multi-step written question
-// is none of them.
-const CAS_MAS_ITEMS: readonly QuestionType[] = ['multiple-choice', 'free-entry']
+// fill-in-the-blank with one blank is the bank's free entry, with several its
+// fill-in; a multi-step written question is none of them. Point and click isn't served yet
+// (docs/question-formats.md).
+const CAS_MAS_ITEMS: readonly QuestionType[] = ['multiple-choice', 'multiple-select', 'fill-in', 'matching', 'free-entry']
 
 // CAS's upper-level content outlines: "Constructed response and spreadsheet,
 // with multiple choice, multiple selection, point and click, fill in the blank
-// and matching" — the bank's written parts, multiple choice and free entry.
-const CAS_UPPER_ITEMS: readonly QuestionType[] = ['multi-part', 'multiple-choice', 'free-entry']
+// and matching" — the bank's written parts, multiple choice and selection,
+// fill-in, matching and free entry.
+const CAS_UPPER_ITEMS: readonly QuestionType[] = ['multi-part', 'multiple-choice', 'multiple-select', 'fill-in', 'matching', 'free-entry']
 // The SOA's ASTAM and ALTAM syllabi: six written-answer questions.
 const WRITTEN_ANSWER: readonly QuestionType[] = ['multi-part']
 

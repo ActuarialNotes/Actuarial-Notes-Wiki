@@ -404,3 +404,120 @@ class ControlLearnerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MultipleSelectionTests(unittest.TestCase):
+    """A Multiple Selection item: the key is its letters, marked all or nothing."""
+
+    TEXT = """---
+id: t-an-001
+exam: Exam MAS-I
+type: multiple-select
+difficulty: easy
+answer: "E, A, C"
+points: 1
+wiki_link:
+  - Concepts/Test
+---
+Which apply?
+
+- A) one
+- B) two
+- C) three
+- D) four
+- E) five
+
+## Explanation
+Because.
+"""
+
+    def test_key_and_marking(self):
+        from learner_sim.vault_parse import is_gradable, is_selection, parse_question_text, selection_key
+        q = parse_question_text(self.TEXT, "questions/exam-mas-i/t-an-001.md", "exam-mas-i")
+        self.assertEqual(q.answer, "ACE")
+        self.assertTrue(is_gradable(q))
+        self.assertEqual(selection_key("A, C and E"), "ACE")
+        self.assertTrue(is_selection("B, D"))
+        self.assertFalse(is_selection("B, a ratio"))
+        grader = Grader({q.source_id: q})
+        self.assertEqual(grader.grade(q.source_id, "q1", "C, E, A").parts[0].verdict, "correct")
+        self.assertEqual(grader.grade(q.source_id, "q1", "A, C").parts[0].verdict, "incorrect")
+        self.assertEqual(grader.grade(q.source_id, "q1", "A, B, C, E").parts[0].verdict, "incorrect")
+
+
+class FillInTests(unittest.TestCase):
+    """Fill in the blank: one key a blank, separated by |, marked all or nothing."""
+
+    TEXT = """---
+id: t-an-002
+exam: Exam MAS-I
+type: fill-in
+difficulty: easy
+answer: "3.6|1,250"
+points: 1
+wiki_link:
+  - Concepts/Test
+---
+The trend is {{1}}% and the premium \\${{2}}.
+
+## Explanation
+Because.
+"""
+
+    def test_key_and_marking(self):
+        from learner_sim.grader import blank_entries
+        from learner_sim.vault_parse import is_gradable, parse_question_text
+        q = parse_question_text(self.TEXT, "questions/exam-mas-i/t-an-002.md", "exam-mas-i")
+        self.assertEqual(q.answer, "3.6|1,250")
+        self.assertTrue(is_gradable(q))
+        self.assertIsNone(blank_entries("3.6, 1,250", 2))
+        grader = Grader({q.source_id: q})
+        self.assertEqual(grader.grade(q.source_id, "q1", "3.6% | $1250").parts[0].verdict, "correct")
+        self.assertEqual(grader.grade(q.source_id, "q1", ["3.6", "1,251"]).parts[0].verdict, "incorrect")
+
+
+class MatchingTests(unittest.TestCase):
+    """Matching: items under ## Items, matches under ## Matches, the key each
+    item's number and letter, marked all or nothing."""
+
+    TEXT = """---
+id: t-an-003
+exam: Exam MAS-I
+type: matching
+difficulty: easy
+answer: "1-C, 2-A"
+points: 2
+wiki_link:
+  - Concepts/Test
+---
+Match each quantity to its distribution.
+
+## Items
+1. The time until the fourth claim.
+2. The number of claims in a year.
+
+## Matches
+- A) Poisson
+- B) Exponential
+- C) Gamma
+
+## Explanation
+Because.
+"""
+
+    def test_key_render_and_marking(self):
+        from learner_sim.content_loader import LearnerQuestion
+        from learner_sim.vault_parse import is_gradable, parse_question_text
+        q = parse_question_text(self.TEXT, "questions/exam-mas-i/t-an-003.md", "exam-mas-i")
+        self.assertEqual(q.answer, "1C 2A")
+        self.assertEqual(q.option_keys, ("A", "B", "C"))
+        self.assertTrue(is_gradable(q))
+        shown = LearnerQuestion(qid="Q1", exam_title="Exam MAS-I", sitting=None, points=2, kind="matching",
+                                stem=q.stem, option_keys=q.option_keys, parts=(), has_figure=False).render()
+        self.assertIn("1. The time until the fourth claim.", shown)
+        self.assertIn("such as 1C 2A", shown)
+        grader = Grader({q.source_id: q})
+        for given in ("1C 2A", "2: A, 1: C", {"1": "C", "2": "A"}, ["C", "A"]):
+            self.assertEqual(grader.grade(q.source_id, "q1", given).parts[0].verdict, "correct", given)
+        self.assertEqual(grader.grade(q.source_id, "q1", "1C 2B").parts[0].verdict, "incorrect")
+        self.assertEqual(grader.grade(q.source_id, "q1", "1C").parts[0].verdict, "incorrect")

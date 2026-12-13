@@ -12,6 +12,13 @@ interface AnswerOptionProps {
   revealAnswer: boolean
   onClick: (key: string) => void
   keyHint?: string     // keyboard shortcut hint, e.g. "1"
+  /**
+   * One of several the reader may tick (a multiple-selection question): drawn
+   * with a checkbox, and marked per row once revealed — a ticked right option
+   * filled green, a ticked wrong one outlined red and struck, a right one left
+   * unticked outlined green and labelled Missed (docs/question-formats.md §3.1).
+   */
+  multiple?: boolean
 }
 
 export function AnswerOption({
@@ -23,6 +30,7 @@ export function AnswerOption({
   revealAnswer,
   onClick,
   keyHint,
+  multiple = false,
 }: AnswerOptionProps) {
   // Prevent accidental selection when the user is scrolling over an option.
   // We track movement either way: if the pointer/touch moves more than 8px
@@ -39,7 +47,10 @@ export function AnswerOption({
   const baseClasses =
     'w-full text-left px-4 py-3 min-h-[54px] text-[17px] sm:text-lg transition-colors flex items-center gap-3.5 rounded-[14px] border-[1.5px]'
 
-  const revealedRight = isDisabled && revealAnswer && isCorrect
+  // A multiple selection fills only the right options the reader ticked: a
+  // right one they left is outlined instead, so the two read apart.
+  const revealedRight = isDisabled && revealAnswer && isCorrect && (!multiple || isSelected)
+  const revealedMissed = multiple && isDisabled && revealAnswer && isCorrect && !isSelected
   const revealedWrong = isDisabled && revealAnswer && isSelected && !isCorrect
   // Chosen and not (yet) marked: before Check, or locked in with the answers
   // held back for the end.
@@ -50,7 +61,8 @@ export function AnswerOption({
     'border-border hover:border-foreground cursor-pointer': !isDisabled && !isSelected,
     [`border-transparent font-bold ${ANSWER_SOLID.correct}`]: revealedRight,
     'border-answer-incorrect': revealedWrong,
-    'border-border': isDisabled && !picked && !revealedRight && !revealedWrong,
+    'border-answer-correct': revealedMissed,
+    'border-border': isDisabled && !picked && !revealedRight && !revealedWrong && !revealedMissed,
     'cursor-pointer': !isDisabled,
     'cursor-default': isDisabled,
   })
@@ -77,11 +89,12 @@ export function AnswerOption({
   return (
     // div+role instead of button so block-level markdown (tables, paragraphs) is valid HTML
     <div
-      role="button"
+      role={multiple ? 'checkbox' : 'button'}
       tabIndex={isDisabled ? -1 : 0}
       aria-disabled={isDisabled}
-      aria-pressed={isSelected}
-      aria-label={`Option ${optionKey}`}
+      aria-pressed={multiple ? undefined : isSelected}
+      aria-checked={multiple ? isSelected : undefined}
+      aria-label={`Option ${optionKey}${revealedMissed ? ', missed' : ''}`}
       data-sound="select"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -94,6 +107,13 @@ export function AnswerOption({
       }}
       className={cn(baseClasses, stateClasses)}
     >
+      {multiple && (
+        <span aria-hidden="true" className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[6px] border-[1.5px] border-current">
+          {isSelected && (
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
+          )}
+        </span>
+      )}
       <span aria-hidden="true" className={letterClasses}>
         {optionKey}
       </span>
@@ -109,6 +129,9 @@ export function AnswerOption({
       >
         {text}
       </MarkdownText>
+      {revealedMissed && (
+        <span aria-hidden="true" className="shrink-0 text-sm font-bold text-answer-correct">Missed</span>
+      )}
       {keyHint && !isDisabled && (
         <kbd
           aria-hidden="true"

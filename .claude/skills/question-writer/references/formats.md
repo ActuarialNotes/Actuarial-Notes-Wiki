@@ -1,6 +1,6 @@
 # Question formats
 
-The app understands three `type`s (`quiz/src/lib/parser.ts`); every format below
+The app understands six `type`s (`quiz/src/lib/parser.ts`); every format below
 is one of them. Pick the format that fits the **Bloom level** and the **fork** —
 not the other way round — and vary formats across a batch.
 
@@ -10,7 +10,9 @@ not the other way round — and vary formats across a batch.
 | [Numeric ranges (CAS style)](#numeric-ranges) | `multiple-choice` | Exact letter | Apply, Analyze |
 | [Multiple true-false (I/II/III)](#multiple-true-false-iiiiii) | `multiple-choice` | Exact letter | Understand, Analyze |
 | [True / false](#true--false) | `multiple-choice` | Exact letter | Remember, Understand (one-step misconceptions) |
-| [Matching](#matching) | `multi-part` | Each part's letter, partial credit per part | Remember → Analyze |
+| [Multiple selection](#multiple-selection) | `multiple-select` | Every right letter and no other: all or nothing | Understand, Analyze, Evaluate |
+| [Fill in the blank](#fill-in-the-blank) | `fill-in` | Every blank by the short-answer rule: all or nothing | Apply, Analyze |
+| [Matching](#matching) | `matching` | Every item's letter: all or nothing | Remember → Analyze |
 | [Ordering](#ordering) | `free-entry` | Letters, case-insensitive | Understand, Analyze, Create |
 | [Short answer — numeric](#short-answer--numeric) | `free-entry` | Number after stripping `$ , €` and rounding to 4 dp | Apply |
 | [Short answer — one token](#short-answer--one-token) | `free-entry` | Case-insensitive text | Remember, Understand, Analyze |
@@ -128,13 +130,130 @@ True or false: for a Pareto severity with $\alpha = 2.5$, the variance is finite
 - B) False
 ```
 
+## Multiple selection
+
+The CAS's **Multiple Selection** item (on its exams since the Fall 2023 sitting):
+five options, **two or three** of them right, and the stem says so ("Select
+every option that applies"). The app draws checkboxes and marks the question
+all or nothing, so a reader who ticks one right letter too few, or one wrong
+letter too many, scores nothing. The key is the letters, sorted or not, with or
+without commas (`"A, C, E"` is stored as `ACE`); `validate_content.py` fails a
+key naming fewer than two or more than three options, a letter that isn't an
+option, or fewer than four options.
+
+Use it for a fork that is a *set* of judgments: which conditions hold, which
+statements are true, which changes would move a figure. Every option is its own
+misconception check, so the explanation says of **each** letter whether it
+applies and why (`audit_questions.py` flags a letter the explanation never
+names). Don't write one where a single best answer would do, and don't key all
+five or one: the CAS's own items have two or three. Use a part of a
+`multi-part` question for a selection inside a longer problem: a part whose
+`### Answer` is two or three letters (`B, D`) is read the same way.
+
+```markdown
+---
+id: "masi-an-101"
+exam: "Exam MAS-I"
+topic: "Exponential Family"
+learning_objective: "Extended Linear Models"
+difficulty: easy
+type: multiple-select
+bloom: understand
+wiki_link:
+  - Concepts/Exponential+Family
+answer: "A, C, E"
+points: 1
+---
+
+A GLM's response distribution must belong to the exponential family. Which of the following distributions, each with its usual parameters unknown, are members of it?
+
+Select every option that applies.
+
+- A) Poisson
+- B) Uniform on $(0, \theta)$
+- C) Gamma
+- D) Student's $t$ with unknown degrees of freedom
+- E) Inverse Gaussian
+
+## Explanation
+
+A distribution is in the exponential family when its density can be written $f(y) = \exp\{[y\theta - b(\theta)]/\phi + c(y,\phi)\}$, with a support that does not depend on the parameters. The answer is **A, C and E**.
+
+- **A** applies: the Poisson has $\theta = \ln\lambda$ and $b(\theta) = e^\theta$.
+- **B** does not: the support $(0, \theta)$ moves with the parameter, so no such form exists.
+- **C** applies: the gamma is the GLM's usual severity distribution.
+- **D** does not: with the degrees of freedom unknown, the $t$ density cannot be put in that form.
+- **E** applies: the inverse Gaussian is the third standard continuous member, beside the normal and the gamma.
+```
+
+## Fill in the blank
+
+The CAS's **Fill in the Blank** item with two or more blanks: a box sits in the
+text where each `{{1}}`, `{{2}}`, … is written, and the key is each blank's
+answer in order, separated by `|`. Each blank is compared as a short answer is
+(`$ , € £` and a trailing `%` ignored, numbers to four decimals, text without
+case), and the question is marked all or nothing. One blank is a short answer
+(`free-entry`), not this. `validate_content.py` fails blanks not numbered 1 to n
+each once, a key count that doesn't match, and a blank inside math or code (the
+app can't draw a box there); put the blank beside the math: `\${{2}}`.
+
+Use it for a calculation with a few figures on the way, each a check on one step
+(the trend period, then the factor, then the trended losses), or a sentence
+whose gaps are the facts that matter. Say in the text what to type and how far
+to round, at the blank ("{{1}} years, to one decimal place"). The explanation
+works every blank and names the likely wrong entry for each.
+
+A part of a `multi-part` question can be one too: blanks in the part's text and
+its `### Answer` the keys separated by `|`.
+
+```markdown
+---
+id: "cas5-an-901"
+exam: "Exam 5"
+topic: "Loss Trend"
+learning_objective: "Ratemaking"
+difficulty: medium
+type: fill-in
+bloom: apply
+wiki_link:
+  - Concepts/Loss+Trend
+answer: "3.5|1.1471"
+points: 1
+---
+
+Accident Year 2023 losses are trended at 4% a year to the period of annual policies written from January 1, 2026 to December 31, 2026, with losses and writings uniform.
+
+The trend period is {{1}} years, to one decimal place, and the trend factor is {{2}}, to four decimal places.
+
+## Explanation
+
+The experience period's average loss date is July 1, 2023. Policies are written through 2026 and each covers a year, so the forecast period's average loss date is January 1, 2027.
+
+$$
+\begin{align*}
+\text{Trend period} &= \mathbf{3.5} \text{ years} \\
+\text{Trend factor} &= 1.04^{3.5} = \mathbf{1.1471}
+\end{align*}
+$$
+
+**Common wrong entries**
+
+- **3.0** measures to the average written date, July 1, 2026, instead of the average loss date.
+- **1.1249** is $1.04^{3}$, the factor for that wrong period.
+```
+
 ## Matching
 
-A `multi-part` question: the items to match are the parts, and **each part
-repeats the same option list** so the reader clicks a letter per item. Keep the
-option list short (four or five, labels of a few words), one option may be used
-twice or not at all (say so in the stem), and order parts so that the key isn't
-A, B, C, D in sequence.
+`type: matching`, the CAS's Matching item (`docs/question-formats.md` §3.3):
+numbered items under `## Items`, lettered matches under `## Matches`, and the
+key each item's number and its letter, space-separated. The reader picks a
+letter for every item, and the question is right only if every item is
+(all or nothing, D43). Keep the matches short (four or five, labels of a few
+words), each item one line, and order the items so the key doesn't run
+A, B, C, D. If a match may be used twice, the stem says so ("An option may be
+used more than once or not at all"): the validator fails a key that reuses a
+match without it. The explanation is one paragraph an item, each led by
+`**Item n: X.**`, saying why that match and why the tempting other is wrong.
 
 ```markdown
 ---
@@ -143,45 +262,44 @@ exam: "Exam MAS-I"
 topic: "Added Variable Plot"
 learning_objective: "Extended Linear Models"
 difficulty: medium
-type: multi-part
+type: matching
 bloom: analyze
 wiki_link:
   - Concepts/Added+Variable+Plot
   - Concepts/QQ+Plot
   - Concepts/Marginal+Model+Plot
+answer: "1A 2C 3B"
 points: 3
 ---
 
 Match each finding to the diagnostic plot that would reveal it. An option may be used more than once or not at all.
 
-## Part a (1 point)
-The deviance residuals have a heavier right tail than the model assumes.
+## Items
+1. The deviance residuals have a heavier right tail than the model assumes.
+2. The fitted mean misses a curve in the response against one predictor.
+3. A new predictor would explain variation the current model leaves in the residuals.
 
+## Matches
 - A) QQ plot of residuals
 - B) Added variable plot
 - C) Marginal model plot
 - D) Box plot of the response
 
-### Answer
-A
+## Explanation
+**Item 1: A.** A QQ plot compares residual quantiles with the model's; a heavy right tail bends the upper points above the line. **B** and **C** look at one predictor's relationship with the response, not the residuals' distribution.
 
-### Explanation
-A QQ plot compares residual quantiles with the model's; a heavy right tail bends the upper points above the line. **B** and **C** look at one predictor's relationship with the response, not the residuals' distribution.
+**Item 2: C.** …
 
-## Part b (1 point)
-A new predictor would explain variation the current model leaves in the residuals.
-
-- A) QQ plot of residuals
-- B) Added variable plot
-- C) Marginal model plot
-- D) Box plot of the response
-
-### Answer
-B
-
-### Explanation
-…
+**Item 3: B.** …
 ```
+
+A part of a `multi-part` question can be a matching too: its prompt ends in
+the numbered items, its options are the matches, and its `### Answer` is the
+key (`1A 2B`).
+
+Use it for the CAS banks, which set Matching. The SOA sets none, so ATPA's and
+PA's matching questions stay `multi-part`, one part an item with the option
+list repeated (D44).
 
 ## Ordering
 
@@ -189,6 +307,12 @@ B
 (the steps of a test, the stages of a model build) or a ranking. State the entry
 format with an example that is **not** the answer, and keep it to four to six
 items so a typo isn't the likely error.
+
+**On a CAS bank, write a ranking as [Matching](#matching) instead.** The CAS sets
+ordering as Enhanced Matching: the things to rank are the items and the ranks
+are the matches (`A) 1 (lowest)` … `E) 5 (highest)`), each used once, as in the
+Exam 5 prep booklet's Item 9 (`docs/question-formats.md` §1.4). Keep the typed
+letters for an SOA bank, where no exam sets either.
 
 ```markdown
 ---

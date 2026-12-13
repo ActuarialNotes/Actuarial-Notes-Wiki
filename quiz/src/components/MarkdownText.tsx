@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import type { Components } from 'react-markdown'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -14,6 +14,7 @@ import { ownMediaUrl } from '@/lib/vaultAssets'
 import { IMAGE_TONE_CLASS, questionImageTone } from '@/lib/questionImageTone'
 import { useTheme } from '@/hooks/useTheme'
 import { rehypeConceptMentions } from '@/lib/conceptMentions'
+import { BLANK_TAG, rehypeBlanks } from '@/lib/fillBlanks'
 
 interface Props {
   children: string
@@ -26,6 +27,11 @@ interface Props {
    * question's own tags (lib/conceptMentions.ts). The host handles the click.
    */
   conceptNames?: readonly string[]
+  /**
+   * Draws a fill-in blank, `{{n}}`, given its number from 1
+   * (lib/fillBlanks.ts). Without it, the blanks are left as written.
+   */
+  blank?: (n: number) => ReactNode
 }
 
 // Lists, for markdown that doesn't render through `prose`. Tailwind's preflight
@@ -118,12 +124,33 @@ const blockComponents: Components = {
   a: ({ node: _node, ...props }) => <ProseLink {...props} />,
 }
 
-export function MarkdownText({ children, className, inline, conceptNames }: Props) {
+// A blank's renderer arrives through context, so the component drawn for a
+// `fill-blank` element is one function for the page's life: a new one per
+// render would remount the box being typed in, and drop its focus.
+const BlankContext = createContext<((n: number) => ReactNode) | null>(null)
+
+function BlankSlot({ node }: { node?: { properties?: Record<string, unknown> } }) {
+  const draw = useContext(BlankContext)
+  return draw ? <>{draw(Number(node?.properties?.dataBlank ?? 0))}</> : null
+}
+
+const inlineBlankComponents = { ...inlineComponents, [BLANK_TAG]: BlankSlot } as Components
+const blockBlankComponents = { ...blockComponents, [BLANK_TAG]: BlankSlot } as Components
+
+export function MarkdownText({ children, className, inline, conceptNames, blank }: Props) {
   const namesKey = conceptNames?.join('\u0000') ?? ''
+  const hasBlanks = !!blank
   const rehypePlugins = useMemo(
-    () => (namesKey ? [rehypeKatex, rehypeConceptMentions(namesKey.split('\u0000'))] : [rehypeKatex]),
-    [namesKey],
+    () => [
+      rehypeKatex,
+      ...(hasBlanks ? [rehypeBlanks] : []),
+      ...(namesKey ? [rehypeConceptMentions(namesKey.split('\u0000'))] : []),
+    ],
+    [namesKey, hasBlanks],
   )
+  const components = hasBlanks
+    ? (inline ? inlineBlankComponents : blockBlankComponents)
+    : (inline ? inlineComponents : blockComponents)
   // Inline mode wraps in a span, not a div: its callers are phrasing-level
   // contexts (answer option buttons, spans in reveal/search rows) where a div
   // is invalid HTML. Flex sizing classes still apply — flex items are
@@ -135,13 +162,15 @@ export function MarkdownText({ children, className, inline, conceptNames }: Prop
     // data-image-scope: likewise its figures, in the image viewer
     // (see lib/imageFocus.ts).
     <Wrapper className={className} data-math-scope="" data-image-scope="">
+      <BlankContext.Provider value={blank ?? null}>
       <ReactMarkdown
         remarkPlugins={inline ? INLINE_REMARK_PLUGINS : BLOCK_REMARK_PLUGINS}
         rehypePlugins={rehypePlugins}
-        components={inline ? inlineComponents : blockComponents}
+        components={components}
       >
         {normalizeVaultMath(children)}
       </ReactMarkdown>
+      </BlankContext.Provider>
     </Wrapper>
   )
 }

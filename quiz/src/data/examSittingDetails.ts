@@ -137,6 +137,12 @@ const CAS_UPPER_ITEMS = {
   label: 'Question types',
   value: 'Constructed response and spreadsheet, with multiple choice, multiple selection, point and click, fill in the blank and matching',
 }
+// The outlines for the April/May 2027 sitting of Exams 5, 7 and 9 (released
+// December 2026) rename matching "Enhanced Matching" without saying what changed.
+const CAS_UPPER_ITEMS_2027 = {
+  label: 'Question types',
+  value: 'Constructed response and spreadsheet, with multiple choice, multiple selection, point and click, fill in the blank and enhanced matching',
+}
 // The fees are `data/examFees.ts`'s — one table, read by this panel and the
 // Store's registration aisle alike.
 const CAS_UPPER_FEE = feeFact('CAS-5')
@@ -215,16 +221,16 @@ export const EXAM_ABOUT: Record<string, ExamAbout> = {
     factSources: [casOutline('MAS-II', 'https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf'), CAS_FEES],
   },
   'CAS-5': {
-    facts: [CAS_LENGTH, CAS_DELIVERY, CAS_UPPER_ITEMS, CAS_UPPER_FEE],
+    facts: [CAS_LENGTH, CAS_DELIVERY, CAS_UPPER_ITEMS_2027, CAS_UPPER_FEE],
     source: { label: 'CAS — Exam 5', url: `${CAS_EXAM}exam-5-basic-ratemaking-and-est-claim-liabilities` },
-    factSources: [casOutline('Exam 5', 'https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf'), CAS_FEES],
+    factSources: [casOutline('Exam 5', 'https://www.casact.org/sites/default/files/2026-12/Exam-5-COE_v.1.pdf'), CAS_FEES],
   },
   // Exam 6 is one exam key with a syllabus per nation, and CAS a page per
   // syllabus — so these two are keyed by the study guide (`GUIDE_ABOUT`).
   'CAS-7': {
-    facts: [CAS_LENGTH, CAS_DELIVERY, CAS_UPPER_ITEMS, CAS_UPPER_FEE],
+    facts: [CAS_LENGTH, CAS_DELIVERY, CAS_UPPER_ITEMS_2027, CAS_UPPER_FEE],
     source: { label: 'CAS — Exam 7', url: `${CAS_EXAM}exam-7-advanced-estimation-claims-liabilities` },
-    factSources: [casOutline('Exam 7', 'https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf'), CAS_FEES],
+    factSources: [casOutline('Exam 7', 'https://www.casact.org/sites/default/files/2026-12/Exam-7-COE-v.1.pdf'), CAS_FEES],
   },
   'CAS-8': {
     facts: [CAS_LENGTH, CAS_DELIVERY, CAS_UPPER_ITEMS, CAS_UPPER_FEE],
@@ -232,9 +238,9 @@ export const EXAM_ABOUT: Record<string, ExamAbout> = {
     factSources: [casOutline('Exam 8', 'https://www.casact.org/sites/default/files/2026-03/Exam_8_CO_2026_Fall.pdf'), CAS_FEES],
   },
   'CAS-9': {
-    facts: [CAS_LENGTH, CAS_DELIVERY, CAS_UPPER_ITEMS, CAS_UPPER_FEE],
+    facts: [CAS_LENGTH, CAS_DELIVERY, CAS_UPPER_ITEMS_2027, CAS_UPPER_FEE],
     source: { label: 'CAS — Exam 9', url: `${CAS_EXAM}exam-9-risk-management-actuaries` },
-    factSources: [casOutline('Exam 9', 'https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf'), CAS_FEES],
+    factSources: [casOutline('Exam 9', 'https://www.casact.org/sites/default/files/2026-12/Exam-9-COE_v.1.pdf'), CAS_FEES],
   },
   // PCPA is two parts, and the sittings are the project's: the exam is sat on
   // demand ("available continuously year-round"), and gates the project.
@@ -243,6 +249,7 @@ export const EXAM_ABOUT: Record<string, ExamAbout> = {
       { label: 'Exam', value: '2 hours (2.5-hour appointment), 40 questions' },
       { label: 'Exam delivery', value: 'On demand, year-round, at Pearson VUE' },
       { label: 'Exam result', value: 'On screen at the test centre; final in the CAS portal 15 days later' },
+      { label: 'Exam question types', value: 'Multiple choice, multiple select, fill in the blank, enhanced matching' },
       { label: 'Project', value: 'Remote, through the project portal; report of at most 1,250 words' },
       feeFact('CAS-PCPA'),
     ],

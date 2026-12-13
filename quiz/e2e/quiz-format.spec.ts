@@ -227,3 +227,133 @@ test.describe('a concept read in a quiz', () => {
     await expect(page.getByText('Describe the concept of materiality.')).toBeVisible()
   })
 })
+
+// A Multiple Selection item (docs/question-formats.md §3.1): the options are
+// checkboxes, a second tap unticks, and Check marks the set all or nothing.
+// masi-an-177's key is A, C and D; masi-an-175's is A, B and D.
+test.describe('multiple selection', () => {
+  test('ticks and unticks, and marks one letter short as wrong', async ({ page }) => {
+    await page.goto('/quiz?ids=masi-an-177&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const options = page.getByRole('group', { name: 'Options: select all that apply' })
+    await expect(startQuiz.or(options).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    const a = options.getByRole('checkbox', { name: 'Option A' })
+    const b = options.getByRole('checkbox', { name: 'Option B' })
+    await a.click()
+    await b.click()
+    await expect(b).toHaveAttribute('aria-checked', 'true')
+    await b.click()
+    await expect(b).toHaveAttribute('aria-checked', 'false')
+    await options.getByRole('checkbox', { name: 'Option C' }).click()
+
+    // A and C, without D: no credit.
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Incorrect$/ })).toBeAttached()
+    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(2)
+    await expect(page.getByRole('img', { name: 'Correct answer', exact: true })).toHaveCount(1)
+
+  })
+
+  // A pinned id list is shuffled, so each question gets a quiz of its own.
+  test('the whole set is Correct', async ({ page }) => {
+    await page.goto('/quiz?ids=masi-an-175&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const next = page.getByRole('group', { name: 'Options: select all that apply' })
+    await expect(startQuiz.or(next).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+    for (const key of ['D', 'A', 'B']) await next.getByRole('checkbox', { name: `Option ${key}` }).click()
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Correct$/ })).toBeAttached()
+    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(3)
+  })
+})
+
+// A Fill in the Blank item (docs/question-formats.md §3.2): a box where each
+// blank stands in the stem, Enter moves to the next, and Check marks every
+// blank, the set all or nothing, a wrong blank shown beside its key. masii-an-034's key is 16, 0.20 and 324;
+// masii-an-035's is 61.4, 61.9 and 60.
+test.describe('fill in the blank', () => {
+  test('types into each blank, marks a wrong one with its key, and reads 0.2 as 0.20', async ({ page }) => {
+    await page.goto('/quiz?ids=masii-an-034&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const first = page.getByRole('textbox', { name: 'Blank 1' })
+    await expect(startQuiz.or(first).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    await first.fill('16')
+    await first.press('Enter')
+    await expect(page.getByRole('textbox', { name: 'Blank 2' })).toBeFocused()
+    await page.getByRole('textbox', { name: 'Blank 2' }).fill('0.2')
+    await page.getByRole('textbox', { name: 'Blank 3' }).fill('300')
+
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Incorrect$/ })).toBeAttached()
+    // The feedback folds the stem and lists each blank as an answer row.
+    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(2)
+    await expect(page.getByRole('img', { name: 'Your answer, incorrect' })).toHaveCount(1)
+    await expect(page.getByRole('img', { name: 'Correct answer', exact: true })).toHaveCount(1)
+
+  })
+
+  test('all blanks right is Correct', async ({ page }) => {
+    await page.goto('/quiz?ids=masii-an-035&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const first = page.getByRole('textbox', { name: 'Blank 1' })
+    await expect(startQuiz.or(first).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    const answers = ['61.4', '61.9', '60']
+    for (const [i, value] of answers.entries()) {
+      await page.getByRole('textbox', { name: `Blank ${i + 1}` }).fill(value)
+    }
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Correct$/ })).toBeAttached()
+  })
+})
+
+// A Matching item (docs/question-formats.md §3.3): each item picks one
+// lettered match, a second tap clears it, and Check marks every item or
+// nothing. cas5-an-005's key is 1A 2C 3D 4B.
+test.describe('matching', () => {
+  test('picks a letter per item, a letter used once moving, and marks wrong items', async ({ page }) => {
+    await page.goto('/quiz?ids=cas5-an-005&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const item = (n: number) => page.getByRole('radiogroup', { name: `Item ${n}` })
+    await expect(startQuiz.or(item(1)).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    await item(1).getByRole('radio', { name: 'B' }).click()
+    await item(1).getByRole('radio', { name: 'B' }).click()
+    await expect(item(1).getByRole('radio', { name: 'B' })).toHaveAttribute('aria-checked', 'false')
+    for (const [n, letter] of [[1, 'A'], [2, 'C'], [3, 'D'], [4, 'A']] as const) {
+      await item(n).getByRole('radio', { name: letter }).click()
+    }
+    // Each letter is used once, so A moved from item 1 to item 4.
+    await expect(item(4).getByRole('radio', { name: 'A' })).toHaveAttribute('aria-checked', 'true')
+    await expect(item(1).getByRole('radio', { name: 'A' })).toHaveAttribute('aria-checked', 'false')
+    await item(1).getByRole('radio', { name: 'B' }).click()
+
+    // The key is 1A 2C 3D 4B: no credit.
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Incorrect$/ })).toBeAttached()
+    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(2)
+    await expect(page.getByRole('img', { name: 'Your answer, incorrect' })).toHaveCount(2)
+    await expect(page.getByRole('img', { name: 'Correct answer', exact: true })).toHaveCount(2)
+  })
+
+  test('every item right is Correct', async ({ page }) => {
+    await page.goto('/quiz?ids=cas6c-an-021&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const item = (n: number) => page.getByRole('radiogroup', { name: `Item ${n}` })
+    await expect(startQuiz.or(item(1)).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    for (const [n, letter] of [[1, 'C'], [2, 'A'], [3, 'D'], [4, 'B']] as const) {
+      await item(n).getByRole('radio', { name: letter }).click()
+    }
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Correct$/ })).toBeAttached()
+  })
+})

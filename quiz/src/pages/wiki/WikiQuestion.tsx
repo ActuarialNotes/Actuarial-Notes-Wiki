@@ -3,7 +3,7 @@ import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
-import { isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
+import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
 import { pendingAnswerFor, tagPendingAnswer, type PendingAnswer } from '@/lib/pendingAnswer'
 import { examDisplayName, wikiRoute } from '@/lib/wikiRoutes'
 import { bankLabelFor } from '@/lib/examIds'
@@ -255,8 +255,13 @@ function QuestionPractice({ question, next, nextName, concept, examPage }: {
 
   function handleAnswer(answer: string) {
     if (done) return
+    // A multiple selection arrives as the whole set ticked; nothing ticked is
+    // no answer. Like a multi-part answer, it waits for Confirm Answer.
+    if (question.type === 'multiple-select' || question.type === 'matching') setPending(tagPendingAnswer(question, answer || null))
+    // Fill in the blank waits for Confirm Answer too; every blank empty is no answer.
+    else if (question.type === 'fill-in') setPending(tagPendingAnswer(question, anyBlankFilled(answer) ? answer : null))
     // A multi-part answer arrives part by part; it waits for Confirm Answer.
-    if (!isMultiPart && answer === pendingAnswer) commit(answer)
+    else if (!isMultiPart && answer === pendingAnswer) commit(answer)
     else setPending(tagPendingAnswer(question, answer))
   }
 

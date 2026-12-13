@@ -1,6 +1,6 @@
 ---
 name: question-writer
-description: Write original practice questions for any concept in Actuarial Notes — pedagogically sound, aligned to the exam's learning objectives, and deliberately spread across Bloom's taxonomy (Remember → Understand → Apply → Analyze → Evaluate → Create). Writes any question format the quiz app can serve — single-best-answer multiple choice, CAS-style I/II/III multiple true-false, true/false, matching, ordering, numeric or one-word short answer, multi-step calculations and self-graded written answers — as `questions/<exam-id>/<prefix>-an-<nnn>.md` files. Use whenever the user asks to write, generate, draft or add practice questions, quiz questions, exam-style questions or a question set for a concept, a learning objective or an exam ("write questions on the Kolmogorov-Smirnov test", "add MAS-I questions for the concepts with none", "make a Bloom's-ladder set for Tweedie", "fill the coverage gaps in Exam 5"), including when they name a format ("a matching question on GLM link functions", "short-answer questions on QQ plots"). Not for importing questions from a past paper or sample PDF — that is soa-exam-converter / cas-exam-converter, which never write a question themselves — and not for the parked flashcard comprehension checks (flashcard-comprehension-check).
+description: Write original practice questions for any concept in Actuarial Notes — pedagogically sound, aligned to the exam's learning objectives, and deliberately spread across Bloom's taxonomy (Remember → Understand → Apply → Analyze → Evaluate → Create). Writes any question format the quiz app can serve — single-best-answer multiple choice, CAS-style I/II/III multiple true-false, true/false, multiple selection (select all that apply), fill in the blank, matching, ordering, numeric or one-word short answer, multi-step calculations and self-graded written answers — as `questions/<exam-id>/<prefix>-an-<nnn>.md` files. Use whenever the user asks to write, generate, draft or add practice questions, quiz questions, exam-style questions or a question set for a concept, a learning objective or an exam ("write questions on the Kolmogorov-Smirnov test", "add MAS-I questions for the concepts with none", "make a Bloom's-ladder set for Tweedie", "fill the coverage gaps in Exam 5"), including when they name a format ("a matching question on GLM link functions", "short-answer questions on QQ plots"). Not for importing questions from a past paper or sample PDF — that is soa-exam-converter / cas-exam-converter, which never write a question themselves — and not for the parked flashcard comprehension checks (flashcard-comprehension-check).
 ---
 
 # Question Writer
@@ -98,7 +98,7 @@ exam: "Exam MAS-I"
 topic: "Kolmogorov-Smirnov Test"          # the concept under test, as its page is named
 learning_objective: "Statistics"          # the exam's domain, as the bank already spells it
 difficulty: medium                        # easy | medium | hard
-type: multiple-choice                     # multiple-choice | free-entry | multi-part
+type: multiple-choice                     # multiple-choice | multiple-select | fill-in | matching | free-entry | multi-part
 bloom: analyze                            # remember | understand | apply | analyze | evaluate | create
 wiki_link:
   - Concepts/Kolmogorov-Smirnov+Test      # the concept under test first

@@ -1,7 +1,36 @@
-import type { Question, Part } from '@/lib/parser'
+import { blankKeys, readMatches, type Question, type Part } from '@/lib/parser'
 import { MarkdownText, QUESTION_MD_CLASS } from '@/components/MarkdownText'
 import { ExplanationPanel } from '@/components/ExplanationPanel'
 import { WikiContent } from '@/components/WikiContent'
+import { readingStem } from '@/lib/fillBlanks'
+
+// A fill-in question's answers, one a blank, in order.
+function BlankAnswers({ answerKey }: { answerKey: string }) {
+  return (
+    <div className="rounded-lg bg-green-50 dark:bg-green-950 px-4 py-3 text-sm">
+      <span className="text-muted-foreground">Correct answers: </span>
+      {blankKeys(answerKey).map((key, i) => (
+        <span key={i} className="mr-3 font-semibold text-foreground">
+          <span className="text-muted-foreground font-normal">{i + 1}.</span> {key}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+// A matching's answer, each item's letter in item order.
+function MatchAnswers({ answerKey }: { answerKey: string }) {
+  return (
+    <div className="rounded-lg bg-green-50 dark:bg-green-950 px-4 py-3 text-sm">
+      <span className="text-muted-foreground">Correct matches: </span>
+      {Object.entries(readMatches(answerKey)).map(([n, letter]) => (
+        <span key={n} className="mr-3 font-semibold text-foreground">
+          <span className="text-muted-foreground font-normal">{n}.</span> {letter}
+        </span>
+      ))}
+    </div>
+  )
+}
 
 // One part of a multi-part question, rendered read-only with its correct answer.
 function PartReveal({ part }: { part: Part }) {
@@ -15,12 +44,27 @@ function PartReveal({ part }: { part: Part }) {
         )}
       </p>
 
-      {part.stem && <MarkdownText className={QUESTION_MD_CLASS}>{part.stem}</MarkdownText>}
+      {part.stem && <MarkdownText className={QUESTION_MD_CLASS}>{readingStem(part.stem, part.items)}</MarkdownText>}
 
-      {part.type === 'multiple-choice' ? (
+      {part.type === 'fill-in' ? (
+        <BlankAnswers answerKey={part.answer} />
+      ) : part.type === 'matching' ? (
+        <>
+          <div className="space-y-1">
+            {part.options.map(opt => (
+              <div key={opt.key} className="flex gap-2 text-sm px-2 py-1">
+                <span className="font-medium text-muted-foreground shrink-0">{opt.key})</span>
+                <span><MarkdownText inline>{opt.text}</MarkdownText></span>
+              </div>
+            ))}
+          </div>
+          <MatchAnswers answerKey={part.answer} />
+        </>
+      ) : part.type !== 'free-entry' ? (
         <div className="space-y-1">
           {part.options.map(opt => {
-            const isCorrect = opt.key === part.answer
+            // A multiple selection's key is every right letter ("ACE").
+            const isCorrect = part.type === 'multiple-select' ? part.answer.includes(opt.key) : opt.key === part.answer
             return (
               <div
                 key={opt.key}
@@ -86,6 +130,22 @@ export function QuestionAnswerReveal({ question }: { question: Question }) {
             ))}
           </div>
         )}
+      </div>
+    )
+  }
+
+  // ── fill in the blank, and matching ───────────────────────────────────────
+  if (question.type === 'fill-in' || question.type === 'matching') {
+    return (
+      <div className="mt-4 space-y-2">
+        {question.type === 'fill-in' ? <BlankAnswers answerKey={question.answer} /> : <MatchAnswers answerKey={question.answer} />}
+        <ExplanationPanel
+          explanation={question.explanation}
+          wikiLinks={question.wiki_link}
+          verification={question.verification}
+          questionId={question.id}
+          examinerReport={question.examiner_report}
+        />
       </div>
     )
   }

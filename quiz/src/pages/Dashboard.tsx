@@ -68,7 +68,7 @@ import { addDays, daysBetween, todayISO, type StudyPlan } from '@/lib/studyPlan'
 import { vacationTester } from '@/lib/studyVacation'
 import { supabase } from '@/lib/supabase'
 import { planShare, syllabusObjectives } from '@/lib/syllabusObjectives'
-import { dayNote, dayPractice, dayTitle, planDayView, planTickPct, sessionConceptKeys, sessionPlanItems, sessionWalk, weeksAround } from '@/lib/todaySession'
+import { dayNote, dayPractice, dayTitle, planDayView, sessionConceptKeys, sessionPlanItems, sessionWalk, weeksAround } from '@/lib/todaySession'
 import { cn } from '@/lib/utils'
 import { examAccentStyle } from '@/lib/examColors'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
@@ -299,7 +299,6 @@ export default function Dashboard() {
     activeKey,
     readiness && !masteryLoading && readiness.counts.total > 0 ? readiness.overallPct : null,
   ))
-  const tick = planTickPct(plan)
   const todayKeys = useMemo(() => sessionConceptKeys(session.view), [session.view])
   const objectives = useMemo<SyllabusObjective[]>(
     () => (activeSyllabus && readiness
@@ -619,7 +618,6 @@ export default function Dashboard() {
                   <SyllabusPanel
                     pct={syllabusPct}
                     gain={gain}
-                    tick={tick}
                     plan={planPart}
                     objectives={objectives}
                     onConcept={openSyllabusConcept}
@@ -669,7 +667,7 @@ export default function Dashboard() {
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
               <div className="pt-4">{sessionCard}{classRow}</div>
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
-                <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} tick={tick} plan={planPart} />
+                <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}
               </div>
               <div className={cn('mt-2.5', dim)}>{historyCard('tile')}</div>
@@ -689,7 +687,6 @@ export default function Dashboard() {
         accent={activeKey ? examAccentStyle(activeKey) : undefined}
         pct={syllabusPct}
         gain={gain}
-        tick={tick}
         plan={planPart}
         objectives={objectives}
         onConcept={openSyllabusConcept}

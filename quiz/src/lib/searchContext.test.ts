@@ -1,3 +1,4 @@
+import { TOOLS_LISTED } from './featureFlags'
 import { describe, expect, it } from 'vitest'
 import {
   SEARCH_NO_FOCUS,
@@ -90,7 +91,7 @@ describe('headerSearchHref', () => {
     expect(headerSearchHref('/wiki/resources?exam=all', null, 'Exam P-1')).toBe('/search?tab=resources&from=%2Fwiki%2Fresources%3Fexam%3Dall')
   })
   it('opens on tools from Apply', () => {
-    expect(headerSearchHref('/apply', null)).toBe('/search?tab=tools&from=%2Fapply')
+    expect(headerSearchHref('/apply', null)).toBe(TOOLS_LISTED ? '/search?tab=tools&from=%2Fapply' : '/search?from=%2Fapply')
   })
   it('opens on All anywhere else', () => {
     expect(headerSearchHref('/dashboard', 'Exam P')).toBe('/search?from=%2Fdashboard')

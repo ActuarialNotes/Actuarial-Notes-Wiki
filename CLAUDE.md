@@ -1785,6 +1785,13 @@ Other important `lib/` modules:
   only exams with a bank) as a visit, never adding it. `ExamScopeSwitch` is still Flashcards',
   Resources' and Add cards' this-exam / all switch. A reader with no exams sees one **Add an exam** row
   (`AddExamPanel`, opening the switcher) on Today, Study Guides and Practice, never the inline flow.
+- `examOutcome.ts` — **How did the exam go?** (roadmap L18, D34): once an exam date the reader set
+  has gone by (from the published results date where `examSittingDetails.ts` transcribes one, never
+  a guessed one), Today shows one notice (`components/today/ExamOutcomeNotice.tsx`): Passed, Didn't
+  pass, Didn't sit, Waiting for results (asked again in 14 days or on the results date) or Rather not
+  say; no score. Once per exam and date (`outcomeToAsk`), kept in the browser and, for an account,
+  in `exam_outcomes` (`hooks/useExamOutcomes.ts`; private rows, read only in aggregate). A pass
+  offers Mark as passed; a resit, the date question. Pure and tested.
 - `writtenGrades.ts` / `writtenFeedback.ts` — **written-answer feedback across attempts** (Pro,
   Exams 5 to 9; `docs/answer-checking.md`, "Feedback across attempts"). `writtenGrades.ts` turns a
   quiz's `manualGrades` into `written_part_grades` rows (one per self-graded part, with the grade

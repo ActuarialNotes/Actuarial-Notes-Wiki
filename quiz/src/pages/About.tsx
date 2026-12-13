@@ -82,6 +82,19 @@ function HowItWorks() {
   )
 }
 
+/** One numbered step of a page, its number drawn as the picture draws it. */
+function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-[14px] font-semibold">{n}</span>
+      <div className="flex min-w-0 flex-col gap-1">
+        <h2 className="text-[16px] font-bold">{title}</h2>
+        <p className="text-[16px] leading-relaxed">{children}</p>
+      </div>
+    </li>
+  )
+}
+
 function HowItsMade() {
   return (
     <>
@@ -89,17 +102,23 @@ function HowItsMade() {
         Actuarial Notes is built by one developer. AI is used to write code, organise the notes
         and review pages.
       </P>
-      <P>
-        The notes are markdown files in a{' '}
-        <a href={VAULT_REPO_URL} target="_blank" rel="noopener noreferrer" className={LINK}>public repository on GitHub</a>,
-        and the app is built from them. You can read every page there, and see every change
-        made to it.
-      </P>
-      <P>
-        Questions from past papers and sample sets are read off the SOA’s and CAS’s own PDFs by
-        script, never retyped. Questions whose source is Actuarial Notes are the app’s own, each
-        written to a learning objective.
-      </P>
+      <ol className="flex flex-col gap-4">
+        <Step n={1} title="Official PDFs">
+          Questions from past papers and sample sets are read off the SOA’s and CAS’s own PDFs by a
+          script, never retyped. Questions whose source is Actuarial Notes are the app’s own, each
+          written to a learning objective.
+        </Step>
+        <Step n={2} title="The notes on GitHub">
+          Every concept page, reading page and question is a markdown file in a{' '}
+          <a href={VAULT_REPO_URL} target="_blank" rel="noopener noreferrer" className={LINK}>public repository on GitHub</a>.
+          AI helps write them, and the fact-check agent reviews them against their sources. You can
+          read every page there and see every change made to it.
+        </Step>
+        <Step n={3} title="The app">
+          The app is built from the notes. Its own code is written with AI too, and its tests run on
+          every change to it.
+        </Step>
+      </ol>
     </>
   )
 }

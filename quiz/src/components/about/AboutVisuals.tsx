@@ -14,7 +14,7 @@ function Figure({ viewBox, children }: { viewBox: string; children: ReactNode })
   return (
     <svg viewBox={viewBox} width="100%" fill="none" stroke={INK} strokeWidth={1.5} aria-hidden="true" className="block text-foreground">
       <defs>
-        <marker id="about-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id="about-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L10 5L0 10z" fill={INK} stroke="none" />
         </marker>
       </defs>
@@ -36,7 +36,7 @@ function Box({ x, y, w, h, label, solid = false, dashed = false }: {
 }
 
 function Arrow({ d, dashed = false }: { d: string; dashed?: boolean }) {
-  return <path d={d} markerEnd="url(#about-arrow)" strokeDasharray={dashed ? '4 3' : undefined} />
+  return <path d={d} markerEnd="url(#about-arrow)" strokeWidth={2} strokeDasharray={dashed ? '4 3' : undefined} />
 }
 
 /** A page with a folded corner, its label inside. */
@@ -110,23 +110,36 @@ function HowItWorksVisual() {
   )
 }
 
-/** Three lines of work: the notes into the app, a PDF into questions, code into the app. */
+/**
+ * How it's made, as one flow down the page: the official PDFs read into the
+ * notes, the notes built into the app. Beside each step, what else goes into
+ * it. The numbers are the page's own numbered steps.
+ */
 function HowItsMadeVisual() {
-  const rows: [string, string, string][] = [
-    ['Markdown notes', 'GitHub', 'The app'],
-    ['SOA, CAS PDFs', 'Script', 'Questions'],
-    ['Code with AI', 'Tests', 'Deployed'],
+  const steps = ['Official PDFs', 'The notes on GitHub', 'The app']
+  const sides: { y: number; label: string; to: number }[] = [
+    { y: 104, label: 'Written with AI', to: 136 },
+    { y: 152, label: 'An agent reviews', to: 154 },
+    { y: 250, label: 'Tests run', to: 264 },
   ]
+  const arrowLabel = { ...SMALL, textAnchor: 'start' as const }
   return (
-    <Figure viewBox="0 0 350 196">
-      {rows.map((row, r) => (
-        <g key={r}>
-          {row.map((label, c) => (
-            <g key={label}>
-              <Box x={c * 120} y={4 + r * 68} w={110} h={40} label={label} />
-              {c < 2 && <Arrow d={`M${c * 120 + 111} ${24 + r * 68}h8`} />}
-            </g>
-          ))}
+    <Figure viewBox="0 0 350 290">
+      {steps.map((label, i) => (
+        <g key={label}>
+          <circle cx={18} cy={24 + i * 120} r={14} fill={i === 2 ? INK : 'none'} />
+          <text x={18} y={24 + i * 120} {...LABEL} stroke="none" className={i === 2 ? 'fill-ground' : undefined}>{i + 1}</text>
+          <Box x={42} y={4 + i * 120} w={170} h={40} label={label} solid={i === 2} />
+        </g>
+      ))}
+      <Arrow d="M127 44V120" />
+      <text x={136} y={82} {...arrowLabel} stroke="none">Read by a script</text>
+      <Arrow d="M127 164V240" />
+      <text x={136} y={208} {...arrowLabel} stroke="none">Built from the notes</text>
+      {sides.map(side => (
+        <g key={side.label}>
+          <Box x={236} y={side.y} w={110} h={32} label={side.label} dashed />
+          <Arrow d={`M236 ${side.y + 16}L216 ${side.to}`} dashed />
         </g>
       ))}
     </Figure>

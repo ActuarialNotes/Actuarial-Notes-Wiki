@@ -350,6 +350,14 @@ export default function Search() {
     navigate(`${url.pathname}${url.search}`)
   }
 
+  const [ownWalk, setOwnWalk] = useState<WikiEntryRef[] | null>(null)
+  // The row being read in the reader, while the reader walks this search's results.
+  const readerOpen = useConceptPopup(s => s.open)
+  const readerList = useConceptPopup(s => s.list)
+  const readerIndex = useConceptPopup(s => s.index)
+  const reading = readerOpen && ownWalk !== null && readerList === ownWalk ? readerList[readerIndex] : undefined
+  const openKey = reading ? refKey(reading) : null
+
   const conceptRow = (c: ConceptResult) => {
     const ref = conceptRef(c)
     return (
@@ -436,19 +444,12 @@ export default function Search() {
       : [],
     )
   }, [tab, results.concepts, results.resources, order, concepts.shown, resources.shown])
-  const [ownWalk, setOwnWalk] = useState<WikiEntryRef[] | null>(null)
   const openInReader = (ref: WikiEntryRef) => {
     const key = refKey(ref)
     const list = walk.some(r => refKey(r) === key) ? walk : [ref]
     setOwnWalk(list)
     useConceptPopup.getState().openAt(list, list.findIndex(r => refKey(r) === key), null, null, null, { walk: 'corpus' })
   }
-  // The row being read in the reader, while the reader walks this search's results.
-  const readerOpen = useConceptPopup(s => s.open)
-  const readerList = useConceptPopup(s => s.list)
-  const readerIndex = useConceptPopup(s => s.index)
-  const reading = readerOpen && ownWalk !== null && readerList === ownWalk ? readerList[readerIndex] : undefined
-  const openKey = reading ? refKey(reading) : null
 
   // A walk past the rows drawn so far draws the next page of them.
   const { shown: conceptsShown, remaining: conceptsLeft, showMore: moreConcepts } = pagedConcepts

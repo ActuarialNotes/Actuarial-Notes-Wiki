@@ -225,6 +225,11 @@ validates L11's forecast, gives a candidate who didn't pass a way into the comeb
 (Pro proposal), and turns §7 into a measure of the goal. **This is the cheapest item here
 and the one to start first**, because its data takes longest to accumulate.
 
+**Built 2026-12-13** (`lib/examOutcome.ts`, `components/today/ExamOutcomeNotice.tsx`,
+`exam_outcomes`): a notice on Today, with "Waiting for results" in place of the score. A
+results date is used only where one is transcribed; otherwise the question comes the day
+after the exam date.
+
 ---
 
 ## 4. Smaller observations

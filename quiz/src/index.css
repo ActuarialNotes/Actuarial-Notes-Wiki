@@ -1616,6 +1616,14 @@ summary .katex-display,
 .pro-celebrate-star {
   animation: pro-celebrate-star 760ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
+.exam-pass-pop {
+  /* A passed exam's notice (components/today/ExamOutcomeNotice.tsx): the
+     party popper drops in once, on the Pro chip's curve. */
+  animation: pro-celebrate-chip 640ms 120ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exam-pass-pop { animation: none; }
+}
 @keyframes pro-celebrate-sparkle {
   0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
   50%      { opacity: 0.55; transform: scale(0.7) rotate(20deg); }

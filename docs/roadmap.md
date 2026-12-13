@@ -1025,7 +1025,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   per concept on any difficulty, repeats included, with no timed paper. Its proposals, in the
   order it recommends:
   1. **L18, ask how the exam went** (S). After a sitting's results date, once, opt-in
-     (D34). The app has no record of whether anyone passed, so nothing below can be checked.
+     (D34). *(Built 2026-12-13.)* The app has no record of whether anyone passed, so nothing below can be checked.
      Its data takes longest to accumulate, so it starts first.
   2. **L12, count new questions, not remembered ones** (M). Weight mastery evidence by
      novelty (a first attempt counts fully, a spaced repeat less), unseen-first draws from
@@ -1229,7 +1229,7 @@ Shipped:
 | L15 | Pacing report, triage, fluency sets | ⬜ | Proposed | `learning-review.md` §3.5. The data is already in `quiz_sessions`. |
 | L16 | Completion problems (faded worked examples) | ⬜ | Proposed | `learning-review.md` §3.7. |
 | L17 | Placement check when an exam is added | ⬜ | Proposed | `learning-review.md` §3.7. |
-| L18 | Ask how the exam went | ⬜ | Proposed | `learning-review.md` §3.8; D34. The outcome metric in §7. |
+| L18 | Ask how the exam went | 🟢 | — | Built 2026-12-13; the migration `20261213_exam_outcomes.sql` is to be applied (until then answers stay in the browser only) with D34's default: a notice on Today (`components/today/ExamOutcomeNotice.tsx`) once an exam date the reader set has gone by, from the published results date where `examSittingDetails.ts` has one (`lib/examOutcome.ts`). Passed / Didn't pass / Didn't sit / Waiting for results (asks again in 14 days, or on the results date) / Rather not say; ✕ asks again in a week. Kept in the browser and `exam_outcomes` (own rows only). A pass is celebrated and offers Mark as passed; Didn't sit offers the date question; Didn't pass asks nothing more. Reading the answers in aggregate is still to do (the §7 outcome row). |
 | L22 | How often a concept is tested | ✅ 2026-11-28 | Built | §3.4. `lib/conceptPapers.ts`, `hooks/usePastPapers.tsx`: **On past papers**, a row of the concept's More menu opening an overlay, for the exam being read for. Not on the objective's card. |
 | L23 | What the examiners said, on the concept page | ✅ 2026-11-28 | Built | §3.4. **Where candidates lost credit**, in the same overlay: `lossPassages`, verbatim, only sentences whose part or own words name the concept, each linked to its question. |
 | L24 | Why I missed it | ⬜ | Proposed | §3.4. One tap after a miss; a column on `question_responses`. |
@@ -1487,7 +1487,7 @@ Where a default is given, sessions build with it until the decision is made.
 | Learning | Per-concept retention: correct on revisit after the decay window | Instrumented (`concept_retention`, L1) |
 | Re-engagement | Daily email → session conversion | Instrumented (`reminder_opened` → `reminder_session`, L1); needs G1 live |
 | Calibration | The gap between confidence and accuracy | ⬜ L2 |
-| **Outcome** | Pass rate of readers who sat; forecast (L11) against result | ⬜ L18. The goal itself; every other row is a proxy for it |
+| **Outcome** | Pass rate of readers who sat; forecast (L11) against result | 🟡 L18's question is built (2026-12-13) and answers collect in `exam_outcomes`; nothing reads them yet. The goal itself; every other row is a proxy for it |
 | Economy | Gems earned vs spent; stickers unlocked | 🟡 `sticker_unlocked`, and every payment a row of `gem_awards` (`gem-economy.md`) |
 | Social | League retention by final rank | ⬜ needs a rollover query |
 | Content trust | % of files verified (48.6%); open critical findings (2); stale files (21) | Measured (`Validation Status.md`) |

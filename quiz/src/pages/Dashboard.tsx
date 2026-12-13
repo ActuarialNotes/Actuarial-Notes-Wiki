@@ -74,6 +74,8 @@ import { examAccentStyle } from '@/lib/examColors'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
+import { ExamOutcomeNotice } from '@/components/today/ExamOutcomeNotice'
+import { examRowName } from '@/components/switcher/AddExamFlow'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
 import { upgradePath } from '@/lib/upgradeBenefits'
@@ -103,7 +105,7 @@ export default function Dashboard() {
   const location = useLocation()
   const { user, loading: authLoading } = useAuth()
   const { sessions } = useProgress()
-  const { targetDates, progress: examProgress, updateTargetDate } = useExamProgress()
+  const { targetDates, progress: examProgress, updateTargetDate, examRows, saveExamRows } = useExamProgress()
   const { records: masteryRecords, loading: masteryLoading, refresh: refreshMastery } = useConceptMastery()
   const { isPro, loading: subscriptionLoading, refresh: refreshSubscription } = useSubscription()
   const { questions: allQuestions, loading: questionsLoading } = useAllQuestions()
@@ -567,6 +569,23 @@ export default function Dashboard() {
   }
 
   // The exam's class with Ami (docs/classes.md): one per exam, on demand, under the podcast.
+  // How did the exam go (roadmap L18): asked once an exam date has gone by.
+  const examPageFor = (key: string) => exam.exams.find(e => wikiExamIdToProgressKey(e.examId) === key)
+  const outcomeNotice = (
+    <ExamOutcomeNotice
+      userId={user?.id ?? null}
+      rows={examRows}
+      today={today}
+      nameOf={key => { const page = examPageFor(key); return page ? examRowName(page) : (EXAM_ID_TO_TRACK_NAME[key] ?? key) }}
+      onMarkPassed={key => saveExamRows([{ exam_id: key, status: 'completed', target_date: null }])}
+      onNewDate={key => {
+        const page = examPageFor(key)
+        if (key !== activeKey && page) exam.select(page.examId)
+        openPlanStep('date', false)
+      }}
+      className={cn('mb-2.5', dim)}
+    />
+  )
   const classRow = CLASSES_ENABLED && canUseClasses({ signedIn: !!user, email: user?.email }, CLASSES_OPEN_TO_ALL) && !subscriptionLoading && activeSyllabus && activeKey ? (
     <Suspense fallback={null}>
       <ClassTodayRow syllabus={activeSyllabus} examKey={activeKey} pro={isPro} className={cn('mt-2.5', dim)} />
@@ -610,7 +629,7 @@ export default function Dashboard() {
             // Desktop: the session on the left with its concepts listed, where
             // the reader stands on the right.
             <div className="flex items-start gap-10">
-              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{sessionCard}{classRow}</div>
+              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{outcomeNotice}{sessionCard}{classRow}</div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
                 <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} />
@@ -665,7 +684,7 @@ export default function Dashboard() {
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
-              <div className="pt-4">{sessionCard}{classRow}</div>
+              <div className="pt-4">{outcomeNotice}{sessionCard}{classRow}</div>
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}

@@ -236,23 +236,18 @@ function WeekStep({ label, disabled, onClick, children }: { label: string; disab
  * The one bar the syllabus percentage is drawn as, in the text colour. `plan`
  * is today's study plan's share of it, the one part in the exam's colour (the
  * tint): outlined for what is still to do, filled as it is done. Without a
- * plan, `gain` (today's movement, in points) is drawn as a raised end. `tick`
- * is where a paced plan expects the reader to be today.
+ * plan, `gain` (today's movement, in points) is drawn as a raised end.
  */
 export function SyllabusBar({
   pct,
   gain = 0,
   plan = null,
-  tick = null,
-  labelTick = false,
   thick = false,
   className,
 }: {
   pct: number
   gain?: number
   plan?: PlanShare | null
-  tick?: number | null
-  labelTick?: boolean
   thick?: boolean
   className?: string
 }) {
@@ -284,27 +279,8 @@ export function SyllabusBar({
           )}
         </span>
       )}
-      {tick !== null && (
-        <span className="absolute -inset-y-1 w-0.5 bg-tint" style={{ left: `min(${tick}%, calc(100% - 2px))` }} />
-      )}
-      {tick !== null && labelTick && (
-        <span
-          data-testid="syllabus-bar-tick-label"
-          className="absolute top-full mt-1.5 whitespace-nowrap text-xs font-semibold leading-none tabular-nums text-tint"
-          style={{ left: `${tick}%`, transform: `translateX(${tickLabelShift(tick)})` }}
-        >
-          Plan {tick}%
-        </span>
-      )}
     </span>
   )
-}
-
-/** Keeps the tick's label inside the bar: centred on the tick, or held to the end it is near. */
-function tickLabelShift(tick: number): string {
-  if (tick < 12) return '0%'
-  if (tick > 88) return '-100%'
-  return '-50%'
 }
 
 /** "▲ 2": today's movement, up. A fall is shown by the bar alone. */
@@ -332,19 +308,17 @@ function TileHead({ children, aside }: { children: ReactNode; aside?: ReactNode 
 }
 
 export function SyllabusTile({
-  onOpen, pct, gain, tick, plan,
+  onOpen, pct, gain, plan,
 }: {
   /** Opens the syllabus overlay. */
   onOpen: () => void
   pct: number
   gain: number
-  tick: number | null
   plan?: PlanShare | null
 }) {
   const label = [
     `Syllabus: ${pct > 0 ? `${pct}% covered` : 'nothing covered yet'}`,
     gain > 0 ? `up ${gain} today` : null,
-    tick !== null ? `your plan has you at ${tick}% by today` : null,
   ].filter(Boolean).join(', ')
   return (
     <button type="button" onClick={onOpen} aria-haspopup="dialog" aria-label={label} data-testid="today-syllabus" className={TILE}>
@@ -354,7 +328,7 @@ export function SyllabusTile({
         <GainMark gain={gain} className="text-sm" />
       </span>
       <span className="flex h-4 items-center">
-        <SyllabusBar pct={pct} gain={gain} plan={plan} tick={tick} className="flex-1" />
+        <SyllabusBar pct={pct} gain={gain} plan={plan} className="flex-1" />
       </span>
     </button>
   )

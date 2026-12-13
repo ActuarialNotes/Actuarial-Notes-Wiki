@@ -20,7 +20,6 @@ import { useConceptPopup, type OccurrenceRef } from '@/hooks/useConceptPopup'
 import { useConceptHighlight } from '@/hooks/useConceptHighlight'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
-import { useSubscription } from '@/hooks/useSubscription'
 import { storedSessionConcepts } from '@/hooks/useTodaySession'
 import { examAccentVivid } from '@/lib/examColors'
 import { countQuestions, practiceSettings, useQuestionBank } from '@/hooks/usePractice'
@@ -39,7 +38,7 @@ import { daysBetween, todayISO } from '@/lib/studyPlan'
 import CreditWays from '@/components/credits/CreditWays'
 import { hasCreditWays } from '@/lib/examCreditClaims'
 import { useCreditChecker } from '@/stores/creditChecker'
-import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic, todaysPlanConcepts } from '@/lib/examMenu'
+import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
 import { examFootNotes, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
 import { examStatus } from '@/lib/examStatus'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
@@ -52,7 +51,6 @@ import { examPillLabel } from '@/lib/resourceExams'
 import { buildObjectiveIndex, isSyllabusConcept } from '@/lib/syllabusChapters'
 import { syllabusObjectives } from '@/lib/syllabusObjectives'
 import { documentPathsByName, extractSourceMaterial, parseSyllabusObjectives, sourceEntryRef } from '@/lib/sourceMaterial'
-import { planTickPct } from '@/lib/todaySession'
 import { factCheckBadge } from '@/lib/verification'
 import { parseVerification } from '@/lib/verificationParse'
 import { buildWikiIndex, isInWikiIndex } from '@/lib/wikiIndex'
@@ -142,8 +140,7 @@ function WikiExamPage() {
   const progressKey = useMemo(() => examProgressKeyFromFile(examFileName), [examFileName])
   const showCreditChecker = useCreditChecker(s => s.show)
   const { user } = useAuth()
-  const { isPro } = useSubscription()
-  const { examRows, progress, targetDates, focusId, setFocusId } = useExamProgress()
+  const { progress, targetDates, focusId, setFocusId } = useExamProgress()
   // The page's own id (`P-1`, `6C`). An address that names one of the reader's
   // exams puts it in focus; any other exam is a visit, and the focus stays
   // where it was (lib/examFocus.ts).
@@ -205,15 +202,6 @@ function WikiExamPage() {
     () => (syllabus && readiness ? syllabusObjectives(syllabus, readiness, examRecords, todayKeys, now) : null),
     [syllabus, readiness, examRecords, todayKeys, now],
   )
-
-  // A paced plan's place on the bar (Pro), from today's cached plan.
-  const tick = useMemo(() => {
-    const cache = examRows.find(r => r.exam_id === progressKey)?.study_plan_cache
-    if (!isPro || !cache || !todaysPlanConcepts(cache, today)) return null
-    // A plan built for another exam date is on a line that has since started again.
-    if (cache.examDate !== undefined && cache.examDate !== (targetDates[progressKey] ?? null)) return null
-    return planTickPct(cache)
-  }, [examRows, progressKey, isPro, today, targetDates])
 
   const examState = progress[progressKey] ?? 'not_started'
   const examDate = examState === 'in_progress' ? targetDates[progressKey] : null
@@ -542,14 +530,13 @@ function WikiExamPage() {
               role="img"
               aria-label={[
                 `${syllabusPct}% of the syllabus covered`,
-                tick !== null ? `your plan has you at ${tick}% by today` : null,
                 examState === 'completed' ? 'passed' : daysLeft !== null && daysLeft >= 0 ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left` : null,
               ].filter(Boolean).join(', ')}
               data-testid="exam-syllabus"
-              className={cn('grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5', tick !== null && 'pb-3')}
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5"
             >
               <span className="text-2xl font-bold tabular-nums"><AnimatedNumber value={syllabusPct} />%</span>
-              <SyllabusBar pct={syllabusPct} tick={tick} labelTick thick />
+              <SyllabusBar pct={syllabusPct} thick />
               <span className="text-[15px] tabular-nums">
                 {examState === 'completed'
                   ? 'Passed'

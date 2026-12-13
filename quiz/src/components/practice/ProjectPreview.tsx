@@ -1,5 +1,6 @@
 // The Projects card's popup for an exam with no project yet (roadmap X13,
-// docs/exam-projects.md): what a project is, the four steps it is played in,
+// docs/exam-projects.md): what a project is, shown as a demo case played
+// through the four steps (ProjectDemo, each step a button),
 // the kind planned for this exam and where it will be worked, and the way to
 // Pro, which working a project is part of. What it says is lib/projectPreview.ts.
 
@@ -8,7 +9,8 @@ import { Link } from 'react-router-dom'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { upgradePath } from '@/lib/upgradeBenefits'
-import { PROJECT_LOOP, projectPreview } from '@/lib/projectPreview'
+import { projectPreview } from '@/lib/projectPreview'
+import { ProjectDemo } from '@/components/practice/ProjectDemo'
 import { cn } from '@/lib/utils'
 
 export function ComingSoonTag({ className }: { className?: string }) {
@@ -39,24 +41,9 @@ export function ProjectPreview({
       <div className="flex flex-col gap-2" data-testid="project-preview">
         <ComingSoonTag className="self-start" />
         <PopupTitle id={titleId}>{examLabel ? `Projects for ${examLabel}` : 'Projects'}</PopupTitle>
-        <p className="text-[15px] leading-relaxed">
-          A project is a case to work from start to finish: a brief from someone who needs an answer,
-          a data set drawn from a model we know, and a result graded against the truth behind the data.
-        </p>
       </div>
 
-      <ol className="flex flex-col gap-2.5" aria-label="How a project is played">
-        {PROJECT_LOOP.map((step, i) => (
-          <li key={step.title} className="flex gap-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-sm font-bold tabular-nums">
-              {i + 1}
-            </span>
-            <span className="text-[15px] leading-snug">
-              <span className="font-semibold">{step.title}.</span> {step.body}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <ProjectDemo />
 
       {preview && <section className="flex flex-col gap-2 rounded-[18px] border-[1.5px] border-border p-4" data-testid="project-preview-exam">
         <h3 className="text-base font-bold">On {examLabel}</h3>

@@ -689,7 +689,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
     exam shows the card marked *Coming soon*, whose popup previews the projects being built
     (X13): the four steps, the kind planned for that exam and its workspaces, and Upgrade to
     Pro for a reader without it (`components/practice/ProjectPreview.tsx`,
-    `lib/projectPreview.ts`).
+    `lib/projectPreview.ts`). Since 2026-12-13 the four steps are a **demo**: an invented
+    reserving case played through them, a step every 3 seconds, each step a button that plays
+    it (`components/practice/ProjectDemo.tsx`, `lib/projectDemo.ts`, whose triangle's
+    selections and factor to ultimate are worked out, not typed; still with reduced motion).
   - **Built with it: Flashcards follows the exam in focus** (decided with the maintainer): a
     switch between that exam's cards and all of them; the Deck popup grouped by learning
     objective (or by the reader's exams, then *Not on your exams*), each card's level square

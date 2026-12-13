@@ -75,6 +75,21 @@ test.describe('projects, on Apply', () => {
     await expect(page).toHaveURL(/\/upgrade\?for=project$/)
   })
 
+  test('plays a demo case through the four steps, and a step plays when pressed', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/apply')
+    await page.getByTestId('apply-projects-soon-open').click()
+    const scene = page.getByTestId('project-demo-scene')
+    await expect(scene).toHaveAttribute('data-step', 'Brief')
+    await expect(page.getByTestId('project-demo-step-1')).toHaveAttribute('aria-current', 'step')
+    await expect(scene).toHaveAttribute('data-step', 'Work', { timeout: 5000 })
+    await page.getByTestId('project-demo-step-4').click()
+    await expect(scene).toHaveAttribute('data-step', 'Results')
+    await expect(page.getByTestId('project-demo-step-4')).toHaveAttribute('aria-current', 'step')
+    await page.getByTestId('project-demo-step-2').click()
+    await expect(scene).toContainText('=PRODUCT(B6:F6) → 2.51')
+  })
+
   test('tells a Pro reader the preview is theirs when it opens', async ({ page }) => {
     await signIn(page, { pro: true, examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
     await page.goto('/apply')

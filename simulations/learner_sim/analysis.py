@@ -100,7 +100,7 @@ def analyze(run_dir: str, bank: dict[str, RawQuestion], loader: ContentLoader, p
                                      "seen_in_guide")},
             "verdict": g.get("verdict"), "score": g.get("score", 0.0), "parts": g.get("parts", []),
             "concepts": list(q.concepts), "topic": q.topic, "objective": q.objective,
-            "difficulty": q.difficulty, "kind": "multiple-choice" if q.type in ("multiple-choice", "multiple-select", "fill-in") else "written",
+            "difficulty": q.difficulty, "kind": "multiple-choice" if q.type in ("multiple-choice", "multiple-select", "fill-in", "matching") else "written",
             "path": q.path, "in_character": au.get("in_character", True),
             "audit_flags": (au.get("deterministic") or []) + [v.get("claim", "") for v in au.get("violations") or []],
         }

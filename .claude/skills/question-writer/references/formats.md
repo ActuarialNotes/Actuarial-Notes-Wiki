@@ -1,6 +1,6 @@
 # Question formats
 
-The app understands five `type`s (`quiz/src/lib/parser.ts`); every format below
+The app understands six `type`s (`quiz/src/lib/parser.ts`); every format below
 is one of them. Pick the format that fits the **Bloom level** and the **fork** —
 not the other way round — and vary formats across a batch.
 
@@ -12,7 +12,7 @@ not the other way round — and vary formats across a batch.
 | [True / false](#true--false) | `multiple-choice` | Exact letter | Remember, Understand (one-step misconceptions) |
 | [Multiple selection](#multiple-selection) | `multiple-select` | Every right letter and no other: all or nothing | Understand, Analyze, Evaluate |
 | [Fill in the blank](#fill-in-the-blank) | `fill-in` | Every blank by the short-answer rule: all or nothing | Apply, Analyze |
-| [Matching](#matching) | `multi-part` | Each part's letter, partial credit per part | Remember → Analyze |
+| [Matching](#matching) | `matching` | Every item's letter: all or nothing | Remember → Analyze |
 | [Ordering](#ordering) | `free-entry` | Letters, case-insensitive | Understand, Analyze, Create |
 | [Short answer — numeric](#short-answer--numeric) | `free-entry` | Number after stripping `$ , €` and rounding to 4 dp | Apply |
 | [Short answer — one token](#short-answer--one-token) | `free-entry` | Case-insensitive text | Remember, Understand, Analyze |
@@ -244,11 +244,16 @@ $$
 
 ## Matching
 
-A `multi-part` question: the items to match are the parts, and **each part
-repeats the same option list** so the reader clicks a letter per item. Keep the
-option list short (four or five, labels of a few words), one option may be used
-twice or not at all (say so in the stem), and order parts so that the key isn't
-A, B, C, D in sequence.
+`type: matching`, the CAS's Matching item (`docs/question-formats.md` §3.3):
+numbered items under `## Items`, lettered matches under `## Matches`, and the
+key each item's number and its letter, space-separated. The reader picks a
+letter for every item, and the question is right only if every item is
+(all or nothing, D43). Keep the matches short (four or five, labels of a few
+words), each item one line, and order the items so the key doesn't run
+A, B, C, D. If a match may be used twice, the stem says so ("An option may be
+used more than once or not at all"): the validator fails a key that reuses a
+match without it. The explanation is one paragraph an item, each led by
+`**Item n: X.**`, saying why that match and why the tempting other is wrong.
 
 ```markdown
 ---
@@ -257,45 +262,44 @@ exam: "Exam MAS-I"
 topic: "Added Variable Plot"
 learning_objective: "Extended Linear Models"
 difficulty: medium
-type: multi-part
+type: matching
 bloom: analyze
 wiki_link:
   - Concepts/Added+Variable+Plot
   - Concepts/QQ+Plot
   - Concepts/Marginal+Model+Plot
+answer: "1A 2C 3B"
 points: 3
 ---
 
 Match each finding to the diagnostic plot that would reveal it. An option may be used more than once or not at all.
 
-## Part a (1 point)
-The deviance residuals have a heavier right tail than the model assumes.
+## Items
+1. The deviance residuals have a heavier right tail than the model assumes.
+2. The fitted mean misses a curve in the response against one predictor.
+3. A new predictor would explain variation the current model leaves in the residuals.
 
+## Matches
 - A) QQ plot of residuals
 - B) Added variable plot
 - C) Marginal model plot
 - D) Box plot of the response
 
-### Answer
-A
+## Explanation
+**Item 1: A.** A QQ plot compares residual quantiles with the model's; a heavy right tail bends the upper points above the line. **B** and **C** look at one predictor's relationship with the response, not the residuals' distribution.
 
-### Explanation
-A QQ plot compares residual quantiles with the model's; a heavy right tail bends the upper points above the line. **B** and **C** look at one predictor's relationship with the response, not the residuals' distribution.
+**Item 2: C.** …
 
-## Part b (1 point)
-A new predictor would explain variation the current model leaves in the residuals.
-
-- A) QQ plot of residuals
-- B) Added variable plot
-- C) Marginal model plot
-- D) Box plot of the response
-
-### Answer
-B
-
-### Explanation
-…
+**Item 3: B.** …
 ```
+
+A part of a `multi-part` question can be a matching too: its prompt ends in
+the numbered items, its options are the matches, and its `### Answer` is the
+key (`1A 2B`).
+
+Use it for the CAS banks, which set Matching. The SOA sets none, so ATPA's and
+PA's matching questions stay `multi-part`, one part an item with the option
+list repeated (D44).
 
 ## Ordering
 

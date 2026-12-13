@@ -474,3 +474,50 @@ Because.
         grader = Grader({q.source_id: q})
         self.assertEqual(grader.grade(q.source_id, "q1", "3.6% | $1250").parts[0].verdict, "correct")
         self.assertEqual(grader.grade(q.source_id, "q1", ["3.6", "1,251"]).parts[0].verdict, "incorrect")
+
+
+class MatchingTests(unittest.TestCase):
+    """Matching: items under ## Items, matches under ## Matches, the key each
+    item's number and letter, marked all or nothing."""
+
+    TEXT = """---
+id: t-an-003
+exam: Exam MAS-I
+type: matching
+difficulty: easy
+answer: "1-C, 2-A"
+points: 2
+wiki_link:
+  - Concepts/Test
+---
+Match each quantity to its distribution.
+
+## Items
+1. The time until the fourth claim.
+2. The number of claims in a year.
+
+## Matches
+- A) Poisson
+- B) Exponential
+- C) Gamma
+
+## Explanation
+Because.
+"""
+
+    def test_key_render_and_marking(self):
+        from learner_sim.content_loader import LearnerQuestion
+        from learner_sim.vault_parse import is_gradable, parse_question_text
+        q = parse_question_text(self.TEXT, "questions/exam-mas-i/t-an-003.md", "exam-mas-i")
+        self.assertEqual(q.answer, "1C 2A")
+        self.assertEqual(q.option_keys, ("A", "B", "C"))
+        self.assertTrue(is_gradable(q))
+        shown = LearnerQuestion(qid="Q1", exam_title="Exam MAS-I", sitting=None, points=2, kind="matching",
+                                stem=q.stem, option_keys=q.option_keys, parts=(), has_figure=False).render()
+        self.assertIn("1. The time until the fourth claim.", shown)
+        self.assertIn("such as 1C 2A", shown)
+        grader = Grader({q.source_id: q})
+        for given in ("1C 2A", "2: A, 1: C", {"1": "C", "2": "A"}, ["C", "A"]):
+            self.assertEqual(grader.grade(q.source_id, "q1", given).parts[0].verdict, "correct", given)
+        self.assertEqual(grader.grade(q.source_id, "q1", "1C 2B").parts[0].verdict, "incorrect")
+        self.assertEqual(grader.grade(q.source_id, "q1", "1C").parts[0].verdict, "incorrect")

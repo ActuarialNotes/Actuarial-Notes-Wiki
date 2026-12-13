@@ -13,8 +13,9 @@ import { SpreadsheetPartButton } from '@/components/quiz/SpreadsheetButton'
 import { cn } from '@/lib/utils'
 import { ANSWER_TEXT } from '@/lib/answerState'
 import { AnswerRow, ConceptRows, FoldedQuestion, Solution } from '@/components/session/AnswerFeedback'
-import { anyBlankFilled, blankKeys, blanksMarked, isAnswerCorrect, keyedAnswerIsRight, normalizeAnswerText, readBlanks, selectionKey, toggleSelection, estimateEssayScore } from '@/lib/parser'
+import { anyBlankFilled, blankKeys, blanksMarked, isAnswerCorrect, keyedAnswerIsRight, matchesMarked, normalizeAnswerText, readBlanks, readMatches, selectionKey, toggleSelection, estimateEssayScore } from '@/lib/parser'
 import { FillInStem } from '@/components/quiz/FillInStem'
+import { MatchingItems } from '@/components/quiz/MatchingItems'
 import { useAnswerChecks } from '@/hooks/useAnswerChecks'
 import { RUBRIC } from '@/lib/checklistKeys'
 import { checklistKey, useChecklistStore, usePartTicks } from '@/stores/checklistStore'
@@ -413,7 +414,18 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
         />
       ) : part.stem && <MarkdownText className={cn(PART_STEM_CLASS, 'font-semibold')} conceptNames={conceptNames}>{part.stem}</MarkdownText>}
 
-      {part.type === 'fill-in' ? null : part.type === 'multiple-choice' ? (
+      {part.type === 'fill-in' ? null : part.type === 'matching' ? (
+        <MatchingItems
+          items={part.items ?? []}
+          options={part.options}
+          answerKey={part.answer}
+          value={partAnswer || null}
+          onChange={val => !isLocked && onPartAnswer(part.label, val)}
+          isLocked={isLocked}
+          reveal={showExplanation && isAnswered}
+          conceptNames={conceptNames}
+        />
+      ) : part.type === 'multiple-choice' ? (
         <AnswerList>
           {part.options.map(option => (
             <AnswerOption
@@ -625,6 +637,90 @@ export function QuestionCard({
             examinerReport={question.examiner_report}
           />
         )}
+      </div>
+    )
+  }
+
+  // ── matching ─────────────────────────────────────────────────────────────
+  // Each item picks one lettered match; Check marks every item or nothing
+  // (docs/question-formats.md §3.3).
+  if (question.type === 'matching') {
+    const items = question.items ?? []
+    const correct = selectedAnswer !== null && isAnswerCorrect(question, selectedAnswer)
+    const grid = (
+      <MatchingItems
+        items={items}
+        options={question.options}
+        answerKey={question.answer}
+        value={selectedAnswer}
+        onChange={onAnswer}
+        isLocked={isLocked}
+        reveal={showExplanation}
+        conceptNames={conceptNames}
+      />
+    )
+
+    if (feedback && isLocked && showExplanation) {
+      // Folded, a row for each item: the match picked, and the right one under a wrong one.
+      const picked = readMatches(selectedAnswer)
+      const keyed = readMatches(question.answer)
+      const marks = matchesMarked(question.answer, selectedAnswer)
+      const matchText = (letter: string) => {
+        const option = question.options.find(o => o.key === letter)
+        return <MarkdownText inline className="[&_p]:my-0">{`${letter}. ${option?.text ?? ''}`}</MarkdownText>
+      }
+      return (
+        <div className="w-full space-y-[26px]">
+          <div className="space-y-3.5">
+            <p role="status" className="sr-only">{correct ? 'Correct' : Object.keys(picked).length > 0 ? 'Incorrect' : 'Unanswered'}</p>
+            <FoldedQuestion
+              question={question}
+              folded={(
+                <div className="flex flex-col gap-2">
+                  {items.map((_, i) => {
+                    const n = i + 1
+                    return marks[i] ? (
+                      <AnswerRow key={n} state="correct" solid yours letter={String(n)}>{matchText(picked[n])}</AnswerRow>
+                    ) : (
+                      <div key={n} className="flex flex-col gap-2">
+                        {picked[n] && <AnswerRow state="incorrect" solid={false} yours letter={String(n)}>{matchText(picked[n])}</AnswerRow>}
+                        <AnswerRow state="correct" solid letter={String(n)}>{matchText(keyed[n])}</AnswerRow>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            >
+              <div className="space-y-6">
+                <div>{meta}{stem}</div>
+                {grid}
+              </div>
+            </FoldedQuestion>
+          </div>
+          {lesson}
+        </div>
+      )
+    }
+
+    return (
+      <div className="w-full">
+        <div className="pb-6">
+          {meta}
+          {stem}
+        </div>
+        <div className="space-y-3">
+          {grid}
+          {isLocked && showExplanation && selectedAnswer !== null && (
+            <ExplanationPanel
+              explanation={question.explanation}
+              wikiLinks={question.wiki_link}
+              verification={question.verification}
+              questionId={question.id}
+              isCorrect={correct}
+              examinerReport={question.examiner_report}
+            />
+          )}
+        </div>
       </div>
     )
   }

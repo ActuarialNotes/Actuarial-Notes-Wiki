@@ -41,7 +41,7 @@ import { examDisplayName, wikiRoute } from './wikiRoutes'
 import { isResourcePage } from './resourceFolders'
 
 /** Bumped whenever the shape below changes; the connector refuses a version it doesn't know. */
-export const KNOWLEDGE_BASE_VERSION = 4
+export const KNOWLEDGE_BASE_VERSION = 5
 
 /** Where the build emits the export, relative to the site root. */
 export const KNOWLEDGE_BASE_ASSET = 'ai/knowledge-base.json'
@@ -166,6 +166,8 @@ export interface KbQuestionPart {
   stem: string
   type: PartType
   options: AnswerOption[]
+  /** A matching part's items, item 1 first; null for any other part. */
+  items: string[] | null
   /** '' for an essay part, which has a model answer but no key. */
   answer: string
   explanation: string
@@ -193,6 +195,8 @@ export interface KbQuestion {
   offSyllabus: boolean
   stem: string
   options: AnswerOption[]
+  /** A matching's items, item 1 first (its matches are `options`); null otherwise. */
+  items: string[] | null
   answer: string
   explanation: string
   examinerReport: string | null
@@ -702,6 +706,7 @@ export function buildKnowledgeBase(sources: KnowledgeBaseSources): KnowledgeBase
       offSyllabus: q.off_syllabus === true,
       stem: q.stem,
       options: q.options,
+      items: q.items ?? null,
       answer: q.answer,
       explanation: q.explanation,
       examinerReport: q.examiner_report ?? null,
@@ -711,6 +716,7 @@ export function buildKnowledgeBase(sources: KnowledgeBaseSources): KnowledgeBase
         stem: p.stem,
         type: p.type,
         options: p.options,
+        items: p.items ?? null,
         answer: p.answer,
         explanation: p.explanation,
         examinerReport: p.examiner_report ?? null,

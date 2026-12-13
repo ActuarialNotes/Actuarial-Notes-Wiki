@@ -292,6 +292,33 @@ def blank_keys(key: str) -> list[str]:
     return [k.strip() for k in str(key or "").split("|")] if key else []
 
 
+MATCH_PAIR_RE = re.compile(r"(\d+)\s*[-:=.)]?\s*([A-Za-z])(?![A-Za-z])")
+MATCH_KEY_RE = re.compile(r"^\d+\s*[-:=.)]?\s*[A-E](?:\s*[,;]?\s*\d+\s*[-:=.)]?\s*[A-E])*$", re.I)
+
+
+def read_matches(s) -> dict[int, str]:
+    """A matching answer as each item's letter: "1C 2A" → {1: "C", 2: "A"}.
+    The app's `readMatches` (quiz/src/lib/parser.ts)."""
+    return {int(n): letter.upper() for n, letter in MATCH_PAIR_RE.findall(str(s or ""))}
+
+
+def match_key(s) -> str:
+    """A matching answer as the app stores it: "1C 2A", in item order."""
+    return " ".join(f"{n}{letter}" for n, letter in sorted(read_matches(s).items()))
+
+
+def is_matching(key: str) -> bool:
+    """Whether a key pairs item numbers with letters (a Matching item), as the
+    app's `MATCH_KEY_RE` reads a part's key."""
+    return bool(MATCH_KEY_RE.match(str(key or "").strip()))
+
+
+def matching_items(stem: str) -> int:
+    """How many numbered items a matching question lists under `## Items`."""
+    m = re.search(r"^## Items\s*$(.*?)^## Matches\s*$", stem, re.M | re.S)
+    return len(re.findall(r"^\d+\.\s+\S", m.group(1), re.M)) if m else 0
+
+
 SELECTION_KEY_RE = re.compile(r"^[A-E](?:\s*,?\s*[A-E])+$", re.I)
 
 
@@ -309,6 +336,8 @@ def _choice_key(fm: dict) -> str:
         return raw
     if fm.get("type") == "multiple-select":
         return selection_key(raw)
+    if fm.get("type") == "matching":
+        return match_key(raw)
     if fm.get("type") == "fill-in":
         # Fill in the blank: each blank's key in order, "3.6|1,250" (kept as written).
         return str(fm.get("answer") or "").strip()
@@ -321,6 +350,10 @@ def is_gradable(q: RawQuestion) -> bool:
         return bool(q.answer) and q.answer in q.option_keys
     if q.type == "multiple-select":
         return len(q.answer) > 1 and all(k in q.option_keys for k in q.answer)
+    if q.type == "matching":
+        key = read_matches(q.answer)
+        n = matching_items(q.stem)
+        return n > 0 and sorted(key) == list(range(1, n + 1)) and all(k in q.option_keys for k in key.values())
     if q.type == "fill-in":
         keys = blank_keys(q.answer)
         return bool(keys) and all(keys) and len(BLANK_RE.findall(q.stem)) == len(keys)

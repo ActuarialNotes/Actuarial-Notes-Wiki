@@ -201,9 +201,9 @@ export function itemsForQuestion(question: Question, exam: TutorExam): TutorItem
   const tagged = questionConcepts(question)
   if (tagged.length === 0) return []
   // The Tutor's practice card takes one letter or one written answer; a
-  // multiple selection or a fill-in with several blanks
-  // (docs/question-formats.md §3.1, §3.2) isn't served by it yet.
-  if (question.type === 'multiple-select' || question.type === 'fill-in') return []
+  // multiple selection, a fill-in with several blanks or a matching
+  // (docs/question-formats.md §3.1 to §3.3) isn't served by it yet.
+  if (question.type === 'multiple-select' || question.type === 'fill-in' || question.type === 'matching') return []
   const base = {
     questionId: question.id,
     exam: question.exam,
@@ -235,7 +235,7 @@ export function itemsForQuestion(question: Question, exam: TutorExam): TutorItem
   // An unlettered question parses as one implicit part with an empty stem:
   // its prompt is the preamble, and it is served whole under the question's id.
   const whole = parts.length === 1 && parts[0].stem === ''
-  return parts.filter(part => part.type !== 'multiple-select' && part.type !== 'fill-in').map(part => {
+  return parts.filter(part => part.type !== 'multiple-select' && part.type !== 'fill-in' && part.type !== 'matching').map(part => {
     const prompt = whole ? question.stem : part.stem
     return {
       ...base,

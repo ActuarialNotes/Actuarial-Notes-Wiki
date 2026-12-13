@@ -13,7 +13,7 @@ What it enforces (ERRORS — non-zero exit):
   * Required keys present and non-empty: id, exam, topic, learning_objective,
     difficulty, type, points, wiki_link.
   * `answer` present for the answerable types (multiple-choice, multiple-select,
-    fill-in, free-entry).
+    fill-in, matching, free-entry).
   * difficulty in {easy, medium, hard}.
   * type in the known set.
   * points is a positive number, or 0 where the publisher prints no point value
@@ -23,7 +23,10 @@ What it enforces (ERRORS — non-zero exit):
   * multiple-choice: the answer key matches one of the `- X)` options in the body.
   * multiple-select: at least 4 options, and the key names 2 or 3 of them.
   * fill-in: blanks {{1}} to {{n}} (n >= 2) outside math, one `|`-separated key each.
-  * multiple-choice / multiple-select / fill-in / free-entry carry an `## Explanation` section.
+  * matching: `## Items` numbered 1 to n (n >= 2), `## Matches` lettered, and a key
+    ("1C 2A") matching every item to one of the matches; a match used twice needs
+    the stem to say a match may be used more than once.
+  * multiple-choice / multiple-select / fill-in / matching / free-entry carry an `## Explanation` section.
   * orphan wiki_link (target Concepts/*.md page does not exist) — an error in the
     mature banks, a warning in banks still missing concept pages (see
     ORPHAN_WARN_ONLY).
@@ -58,13 +61,13 @@ REQUIRED_KEYS = [
 ]
 VALID_DIFFICULTY = {"easy", "medium", "hard"}
 # Types the app parser (parser.ts) understands and renders.
-RENDERABLE_TYPES = {"multiple-choice", "multiple-select", "fill-in", "free-entry", "multi-part"}
+RENDERABLE_TYPES = {"multiple-choice", "multiple-select", "fill-in", "matching", "free-entry", "multi-part"}
 # Additional types authored in the bank (free-response CAS questions). These are
 # accepted by the validator but the app can't render them yet (see warning).
 OTHER_KNOWN_TYPES = {"calculation", "essay", "written-answer"}
 VALID_TYPES = RENDERABLE_TYPES | OTHER_KNOWN_TYPES
 # Types for which a single frontmatter `answer` is required.
-ANSWER_REQUIRED_TYPES = {"multiple-choice", "multiple-select", "fill-in", "free-entry"}
+ANSWER_REQUIRED_TYPES = {"multiple-choice", "multiple-select", "fill-in", "matching", "free-entry"}
 
 # Bank directory → the exam label every question in it must carry.
 EXAM_LABEL_BY_DIR = {
@@ -243,7 +246,7 @@ def validate_question(path: Path, concepts: set[str], report: Report) -> str | N
     if qtype in ANSWER_REQUIRED_TYPES and (answer is None or answer == ""):
         report.error(path, f"type '{qtype}' requires an 'answer'")
 
-    if qtype in ("multiple-choice", "multiple-select", "fill-in", "free-entry") and body is not None:
+    if qtype in ("multiple-choice", "multiple-select", "fill-in", "matching", "free-entry") and body is not None:
         if not re.search(r"^## Explanation\s*$", body, re.MULTILINE):
             report.error(path, "missing '## Explanation' section")
 
@@ -272,6 +275,36 @@ def validate_question(path: Path, concepts: set[str], report: Report) -> str | N
             report.error(path, "fill-in answer has an empty key")
         if len(BLANK_RE.findall(stem)) != len(numbers):
             report.error(path, "a fill-in blank sits inside math or code, where it can't be drawn")
+
+    if qtype == "matching" and body is not None and answer:
+        # Matching (docs/question-formats.md §3.3): numbered items under
+        # "## Items", lettered matches under "## Matches", and a key pairing
+        # each item with one match. The app drops a matching whose key and
+        # items disagree.
+        stem = re.split(r"^## Explanation\s*$", body, flags=re.MULTILINE)[0]
+        items_at = re.search(r"^## Items\s*$", stem, re.MULTILINE)
+        matches_at = re.search(r"^## Matches\s*$", stem, re.MULTILINE)
+        if not items_at or not matches_at or matches_at.start() < items_at.start():
+            report.error(path, "matching question needs '## Items' then '## Matches'")
+        else:
+            numbers = [int(n) for n in re.findall(r"^(\d+)\.\s+\S", stem[items_at.end():matches_at.start()], re.MULTILINE)]
+            option_keys = set(OPTION_RE.findall(stem[matches_at.end():]))
+            pairs = re.findall(r"(\d+)\s*[-:=.)]?\s*([A-Za-z])(?![A-Za-z])", str(answer))
+            keyed = {int(n): letter.upper() for n, letter in pairs}
+            if len(numbers) < 2:
+                report.error(path, f"matching question needs at least 2 items, has {len(numbers)}")
+            elif numbers != list(range(1, len(numbers) + 1)):
+                report.error(path, f"matching items should be numbered 1 to {len(numbers)} in order: {numbers}")
+            if len(option_keys) < 2:
+                report.error(path, f"matching question needs at least 2 matches, has {len(option_keys)}")
+            if sorted(keyed) != list(range(1, len(numbers) + 1)) or len(pairs) != len(keyed):
+                report.error(path, f"matching answer '{answer}' should match each item, 1 to {len(numbers)}, once")
+            stray = sorted(set(keyed.values()) - option_keys)
+            if stray:
+                report.error(path, f"answer letters {stray} are not among the matches {sorted(option_keys)}")
+            reused = len(set(keyed.values())) < len(keyed)
+            if reused and not re.search(r"more than once", stem[:items_at.start()], re.IGNORECASE):
+                report.error(path, "the key uses a match more than once, but the stem doesn't say a match may be")
 
     if qtype == "multiple-select" and body is not None and answer:
         # The CAS's Multiple Selection item: 2 or 3 right answers, scored all or

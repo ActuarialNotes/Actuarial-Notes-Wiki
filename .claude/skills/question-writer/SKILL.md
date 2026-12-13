@@ -98,7 +98,7 @@ exam: "Exam MAS-I"
 topic: "Kolmogorov-Smirnov Test"          # the concept under test, as its page is named
 learning_objective: "Statistics"          # the exam's domain, as the bank already spells it
 difficulty: medium                        # easy | medium | hard
-type: multiple-choice                     # multiple-choice | multiple-select | fill-in | free-entry | multi-part
+type: multiple-choice                     # multiple-choice | multiple-select | fill-in | matching | free-entry | multi-part
 bloom: analyze                            # remember | understand | apply | analyze | evaluate | create
 wiki_link:
   - Concepts/Kolmogorov-Smirnov+Test      # the concept under test first

@@ -4,7 +4,7 @@ exam: "Exam MAS-I"
 topic: "Severity Distribution"
 learning_objective: "Statistics"
 difficulty: medium
-type: multi-part
+type: matching
 bloom: analyze
 wiki_link:
   - Concepts/Severity+Distribution
@@ -14,13 +14,14 @@ wiki_link:
   - Concepts/Gamma
   - Concepts/Weibull+Distribution
   - Concepts/Pareto+Distribution
+answer: "1D 2C 3A 4B"
 points: 4
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:385fd2f9f959834cbef7d3d4c8319927aa886d068c07c3050c2eadfa6bda45be
+  content_hash: sha256:24e2c9dd52cae7f1b01a2dbb1a7696ec046bd5f3b264f206de9cf349b68e4fbf
   sources:
     - "Brunner, \"Exploring the hazard function of the gamma distribution\", STA312 F23 lecture notes (U. Toronto, CC BY-SA), p.1 (alpha=1: exponential, hazard constant at lambda); p.12 (alpha > 1: h(t) increasing and bounded above by lambda; alpha < 1: decreasing), rate lambda = 1/theta, sha256:af161497b7e389ccd381754c64741ddf7ef2209e9702094ce9c08906a6572428 — https://utstat.utoronto.ca/~brunner/oldclass/312f23/lectures/312f23Hazardplots.pdf"
     - "\"Some Ageing Properties of Dynamic Additive Mean Residual Life Model\" (arXiv:1705.10238), p.5 proof: \"since X is IFR, it is also DMRL, so that m_X(t) is decreasing in t\" (increasing failure rate implies decreasing mean residual life), sha256:8bd0d6953690e43efe9ac7b128dd543bb801ff3c0e8ae036aec408dffdf04205 — https://arxiv.org/pdf/1705.10238"
@@ -36,62 +37,24 @@ verification:
 
 An actuary examines four large samples of claim sizes, one from each of four lines of business. For each, match what the data show to the severity family that best explains it. An option may be used more than once or not at all.
 
-## Part a (1 point)
-The empirical mean excess loss rises in a straight line as the threshold increases, by about 0.5 for each unit increase in the threshold.
+## Items
+1. The empirical mean excess loss rises in a straight line as the threshold increases, by about 0.5 for each unit increase in the threshold.
+2. A plot of $\ln\big[-\ln S_n(x)\big]$ against $\ln x$, where $S_n$ is the empirical survival function, is close to a straight line with slope 0.6.
+3. The empirical mean excess loss is roughly the same at every threshold.
+4. The empirical hazard rate rises with claim size and then levels off, and the mean excess loss falls toward a constant as the threshold grows.
 
+## Matches
 - A) Exponential
 - B) Gamma with shape greater than 1
 - C) Weibull with shape less than 1
 - D) Pareto
 - E) Lognormal
 
-### Answer
-D
+## Explanation
+**Item 1: D.** The Pareto's mean excess loss is $e(d) = (d + \theta)/(\alpha - 1)$, linear in $d$; a slope of 0.5 points to $\alpha = 3$. The Weibull with shape below 1 and the lognormal also have rising mean excess losses, but they rise more slowly than linearly; the exponential's is flat and the gamma's (shape above 1) falls.
 
-### Explanation
-The Pareto's mean excess loss is $e(d) = (d + \theta)/(\alpha - 1)$, linear in $d$; a slope of 0.5 points to $\alpha = 3$. The Weibull with shape below 1 and the lognormal also have rising mean excess losses, but they rise more slowly than linearly; the exponential's is flat and the gamma's (shape above 1) falls.
+**Item 2: C.** For a Weibull, $S(x) = e^{-(x/\theta)^{\tau}}$, so $\ln[-\ln S(x)] = \tau\ln x - \tau\ln\theta$: a straight line with slope $\tau$. Slope 0.6 means $\tau = 0.6 < 1$. An exponential is the Weibull with $\tau = 1$, so it would give slope 1 (**A** is wrong); the other families give curved plots.
 
-## Part b (1 point)
-A plot of $\ln\big[-\ln S_n(x)\big]$ against $\ln x$, where $S_n$ is the empirical survival function, is close to a straight line with slope 0.6.
+**Item 3: A.** A constant mean excess loss is memorylessness: the exponential's excess over any threshold is exponential with the same mean. **B** has a falling mean excess, **C**, **D** and **E** rising ones.
 
-- A) Exponential
-- B) Gamma with shape greater than 1
-- C) Weibull with shape less than 1
-- D) Pareto
-- E) Lognormal
-
-### Answer
-C
-
-### Explanation
-For a Weibull, $S(x) = e^{-(x/\theta)^{\tau}}$, so $\ln[-\ln S(x)] = \tau\ln x - \tau\ln\theta$: a straight line with slope $\tau$. Slope 0.6 means $\tau = 0.6 < 1$. An exponential is the Weibull with $\tau = 1$, so it would give slope 1 (**A** is wrong); the other families give curved plots.
-
-## Part c (1 point)
-The empirical mean excess loss is roughly the same at every threshold.
-
-- A) Exponential
-- B) Gamma with shape greater than 1
-- C) Weibull with shape less than 1
-- D) Pareto
-- E) Lognormal
-
-### Answer
-A
-
-### Explanation
-A constant mean excess loss is memorylessness: the exponential's excess over any threshold is exponential with the same mean. **B** has a falling mean excess, **C**, **D** and **E** rising ones.
-
-## Part d (1 point)
-The empirical hazard rate rises with claim size and then levels off, and the mean excess loss falls toward a constant as the threshold grows.
-
-- A) Exponential
-- B) Gamma with shape greater than 1
-- C) Weibull with shape less than 1
-- D) Pareto
-- E) Lognormal
-
-### Answer
-B
-
-### Explanation
-A gamma with shape $\alpha > 1$ has an increasing hazard rate, bounded above by $\theta^{-1}$, and an increasing hazard rate makes the mean excess loss decrease. A Weibull with shape above 1 also has a rising hazard, but it keeps rising without limit — and that option is not offered. **A** has a constant hazard from the start; **C** and **D** have falling hazards, and **E**'s mean excess keeps rising.
+**Item 4: B.** A gamma with shape $\alpha > 1$ has an increasing hazard rate, bounded above by $\theta^{-1}$, and an increasing hazard rate makes the mean excess loss decrease. A Weibull with shape above 1 also has a rising hazard, but it keeps rising without limit — and that option is not offered. **A** has a constant hazard from the start; **C** and **D** have falling hazards, and **E**'s mean excess keeps rising.

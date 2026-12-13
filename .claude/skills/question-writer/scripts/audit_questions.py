@@ -75,6 +75,8 @@ def question_format(qtype: str, body: str) -> str:
         return "multiple-selection"
     if qtype == "fill-in":
         return "fill-in-the-blank"
+    if qtype == "matching":
+        return "matching"
     if qtype == "free-entry":
         if re.search(r"^- \([A-F]\)", body, re.M):
             return "ordering"
@@ -143,6 +145,14 @@ def audit_file(path: Path) -> tuple[dict | None, list[str]]:
         unnamed = [k for k in options if not re.search(rf"\*\*{k}\*\*|\({k}\)", explanation)]
         if unnamed:
             issues.append(f"explanation never says whether {', '.join(unnamed)} applies")
+    elif qtype == "matching":
+        items = re.findall(r"^(\d+)\.\s", re.split(r"^## Matches\s*$", body, flags=re.M)[0].split("## Items")[-1], re.M)
+        unexplained = [n for n in items if not re.search(rf"\*\*Item {n}\b", explanation)]
+        if unexplained:
+            issues.append(f"explanation has no **Item n** paragraph for item {', '.join(unexplained)}")
+        letters = [l for _, l in re.findall(r"(\d+)\s*([A-Z])", str(data.get("answer", "")))]
+        if len(letters) > 2 and letters == sorted(letters) and len(set(letters)) == len(letters):
+            issues.append(f"the key runs in letter order ({' '.join(letters)}): reorder the items")
     elif qtype in ("free-entry", "fill-in"):
         if not re.search(r"wrong|mistake|instead|not ", explanation, re.I):
             issues.append("explanation names no likely wrong entry")

@@ -312,3 +312,45 @@ test.describe('fill in the blank', () => {
     await expect(page.getByRole('status').filter({ hasText: /^Correct$/ })).toBeAttached()
   })
 })
+
+// A Matching item (docs/question-formats.md §3.3): each item picks one
+// lettered match, a second tap clears it, and Check marks every item or
+// nothing. cas5-an-005's key is 1A 2C 3D 4B.
+test.describe('matching', () => {
+  test('picks a letter per item, and marks one wrong item as wrong', async ({ page }) => {
+    await page.goto('/quiz?ids=cas5-an-005&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const item = (n: number) => page.getByRole('radiogroup', { name: `Item ${n}` })
+    await expect(startQuiz.or(item(1)).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    await item(1).getByRole('radio', { name: 'B' }).click()
+    await item(1).getByRole('radio', { name: 'B' }).click()
+    await expect(item(1).getByRole('radio', { name: 'B' })).toHaveAttribute('aria-checked', 'false')
+    for (const [n, letter] of [[1, 'A'], [2, 'C'], [3, 'D'], [4, 'A']] as const) {
+      await item(n).getByRole('radio', { name: letter }).click()
+    }
+    await expect(item(4).getByRole('radio', { name: 'A' })).toHaveAttribute('aria-checked', 'true')
+
+    // Item 4 is B: no credit.
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Incorrect$/ })).toBeAttached()
+    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(3)
+    await expect(page.getByRole('img', { name: 'Your answer, incorrect' })).toHaveCount(1)
+    await expect(page.getByRole('img', { name: 'Correct answer', exact: true })).toHaveCount(1)
+  })
+
+  test('every item right is Correct', async ({ page }) => {
+    await page.goto('/quiz?ids=cas6c-an-021&reveal=during')
+    const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
+    const item = (n: number) => page.getByRole('radiogroup', { name: `Item ${n}` })
+    await expect(startQuiz.or(item(1)).first()).toBeVisible()
+    if (await startQuiz.isVisible()) await startQuiz.click()
+
+    for (const [n, letter] of [[1, 'C'], [2, 'A'], [3, 'D'], [4, 'B']] as const) {
+      await item(n).getByRole('radio', { name: letter }).click()
+    }
+    await page.getByRole('button', { name: 'Check' }).click()
+    await expect(page.getByRole('status').filter({ hasText: /^Correct$/ })).toBeAttached()
+  })
+})

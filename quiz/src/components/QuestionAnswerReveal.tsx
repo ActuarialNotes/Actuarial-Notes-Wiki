@@ -1,8 +1,8 @@
-import { blankKeys, type Question, type Part } from '@/lib/parser'
+import { blankKeys, readMatches, type Question, type Part } from '@/lib/parser'
 import { MarkdownText, QUESTION_MD_CLASS } from '@/components/MarkdownText'
 import { ExplanationPanel } from '@/components/ExplanationPanel'
 import { WikiContent } from '@/components/WikiContent'
-import { stemWithLines } from '@/lib/fillBlanks'
+import { readingStem } from '@/lib/fillBlanks'
 
 // A fill-in question's answers, one a blank, in order.
 function BlankAnswers({ answerKey }: { answerKey: string }) {
@@ -12,6 +12,20 @@ function BlankAnswers({ answerKey }: { answerKey: string }) {
       {blankKeys(answerKey).map((key, i) => (
         <span key={i} className="mr-3 font-semibold text-foreground">
           <span className="text-muted-foreground font-normal">{i + 1}.</span> {key}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+// A matching's answer, each item's letter in item order.
+function MatchAnswers({ answerKey }: { answerKey: string }) {
+  return (
+    <div className="rounded-lg bg-green-50 dark:bg-green-950 px-4 py-3 text-sm">
+      <span className="text-muted-foreground">Correct matches: </span>
+      {Object.entries(readMatches(answerKey)).map(([n, letter]) => (
+        <span key={n} className="mr-3 font-semibold text-foreground">
+          <span className="text-muted-foreground font-normal">{n}.</span> {letter}
         </span>
       ))}
     </div>
@@ -30,10 +44,22 @@ function PartReveal({ part }: { part: Part }) {
         )}
       </p>
 
-      {part.stem && <MarkdownText className={QUESTION_MD_CLASS}>{stemWithLines(part.stem)}</MarkdownText>}
+      {part.stem && <MarkdownText className={QUESTION_MD_CLASS}>{readingStem(part.stem, part.items)}</MarkdownText>}
 
       {part.type === 'fill-in' ? (
         <BlankAnswers answerKey={part.answer} />
+      ) : part.type === 'matching' ? (
+        <>
+          <div className="space-y-1">
+            {part.options.map(opt => (
+              <div key={opt.key} className="flex gap-2 text-sm px-2 py-1">
+                <span className="font-medium text-muted-foreground shrink-0">{opt.key})</span>
+                <span><MarkdownText inline>{opt.text}</MarkdownText></span>
+              </div>
+            ))}
+          </div>
+          <MatchAnswers answerKey={part.answer} />
+        </>
       ) : part.type !== 'free-entry' ? (
         <div className="space-y-1">
           {part.options.map(opt => {
@@ -108,11 +134,11 @@ export function QuestionAnswerReveal({ question }: { question: Question }) {
     )
   }
 
-  // ── fill in the blank ─────────────────────────────────────────────────────
-  if (question.type === 'fill-in') {
+  // ── fill in the blank, and matching ───────────────────────────────────────
+  if (question.type === 'fill-in' || question.type === 'matching') {
     return (
       <div className="mt-4 space-y-2">
-        <BlankAnswers answerKey={question.answer} />
+        {question.type === 'fill-in' ? <BlankAnswers answerKey={question.answer} /> : <MatchAnswers answerKey={question.answer} />}
         <ExplanationPanel
           explanation={question.explanation}
           wikiLinks={question.wiki_link}

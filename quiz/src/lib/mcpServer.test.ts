@@ -5,8 +5,8 @@ import { fileURLToPath } from 'url'
 // The connector's tools, resources and prompts (quiz/api/_mcp/server.js) over
 // a knowledge base built by the real exporter (./knowledgeBase.ts) — which is
 // what pins the export's shape to what the endpoint reads.
-import { TOOLS, DEFAULT_SITE_URL, createActuarialNotesServer, normalizeAnswerText as mcpNormalizeAnswer, optionLetter, selectionLetters, blankEntries, markBlanks } from '../../api/_mcp/server.js'
-import { selectionKey } from './parser'
+import { TOOLS, DEFAULT_SITE_URL, createActuarialNotesServer, normalizeAnswerText as mcpNormalizeAnswer, optionLetter, selectionLetters, blankEntries, markBlanks, matchEntries, markMatches } from '../../api/_mcp/server.js'
+import { matchKey, selectionKey } from './parser'
 import { indexKnowledgeBase, normalizeTerm as mcpNormalizeTerm, objectiveKey as mcpObjectiveKey, examLookupKey } from '../../api/_mcp/knowledgeBase.js'
 import { KNOWLEDGE_BASE_PATH } from '../../api/_mcp/load.js'
 import { ErrorCode } from '../../api/_mcp/protocol.js'
@@ -273,6 +273,20 @@ describe('check_answer', () => {
     expect(blankEntries('3.6, 1,250', 2)).toBeNull()
     expect(markBlanks('3.6|1,250', '3.6% | $1250').correct).toBe(true)
     expect(markBlanks('3.6|1,250', '3.6 | 1,251').verdicts).toEqual(['correct', 'close'])
+  })
+
+  it('reads a matching answer as item and letter, and marks it every item or nothing', () => {
+    const options = ['A', 'B', 'C', 'D'].map(key => ({ key, text: `match ${key}` }))
+    for (const given of ['1C 2A 3C', '1-C, 2-A, 3-C', '1: C; 2: A; 3: C', 'item 1 is C, item 2 is A, item 3 is C', 'C, A, C', '["C","A","C"]', '{"1":"C","2":"A","3":"C"}']) {
+      expect(matchEntries(given, 3, options), given).toEqual(['C', 'A', 'C'])
+    }
+    expect(matchEntries('1C 3A', 3, options)).toEqual(['C', null, 'A'])
+    for (const given of ['', 'no idea', '1C 2F 3A']) expect(matchEntries(given, 3, options), given).toBeNull()
+    const q = { items: ['one', 'two', 'three'], options, answer: '1C 2A 3C' }
+    expect(markMatches(q, '3C 1C 2A').correct).toBe(true)
+    expect(markMatches(q, '1C 2A 3B')).toMatchObject({ correct: false, marks: [true, true, false] })
+    // The connector reads the key as the app stores it.
+    expect(matchKey('1-C, 2-A, 3-C')).toBe('1C 2A 3C')
   })
 
   it('reads a multiple selection as the parser stores it', () => {

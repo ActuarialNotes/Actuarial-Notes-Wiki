@@ -82,3 +82,15 @@ function walk(parent: Root | Element): void {
 export function rehypeBlanks() {
   return (tree: Root) => walk(tree)
 }
+
+/**
+ * A stem as a read-only surface prints it: each blank a line, and a matching's
+ * items under it as the numbered list they were written as (its matches are
+ * its options, which those surfaces print already).
+ */
+export function readingStem(stem: string, items?: readonly string[]): string {
+  const text = stemWithLines(stem)
+  if (!items?.length) return text
+  const list = items.map((item, i) => `${i + 1}. ${item}`).join('\n')
+  return text.trim() ? `${text}\n\n${list}` : list
+}

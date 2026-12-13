@@ -255,7 +255,7 @@ function QuestionPractice({ question, next, nextName, concept, examPage }: {
     if (done) return
     // A multiple selection arrives as the whole set ticked; nothing ticked is
     // no answer. Like a multi-part answer, it waits for Confirm Answer.
-    if (question.type === 'multiple-select') setPending(tagPendingAnswer(question, answer || null))
+    if (question.type === 'multiple-select' || question.type === 'matching') setPending(tagPendingAnswer(question, answer || null))
     // Fill in the blank waits for Confirm Answer too; every blank empty is no answer.
     else if (question.type === 'fill-in') setPending(tagPendingAnswer(question, anyBlankFilled(answer) ? answer : null))
     // A multi-part answer arrives part by part; it waits for Confirm Answer.

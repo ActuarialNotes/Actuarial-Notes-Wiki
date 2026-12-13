@@ -4,7 +4,7 @@ exam: "Exam MAS-I"
 topic: "Exploratory Data Analysis"
 learning_objective: "Extended Linear Models"
 difficulty: easy
-type: multi-part
+type: matching
 bloom: understand
 wiki_link:
   - Concepts/Exploratory+Data+Analysis
@@ -14,13 +14,14 @@ wiki_link:
   - Concepts/Correlation
   - Concepts/Univariate+Plot
   - Concepts/Categorical+Predictor
+answer: "1C 2B 3E 4A 5D"
 points: 5
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:beefb3146dd9b0d8f768ce7ef89e1bcbf7006d6186f209b7d139c56250f1660f
+  content_hash: sha256:61b3c7e1d39b64a6239a084f2cf1462c2f9e9e62edc190ec1400733c4dee1e31
   sources:
     - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.26 Scatter Plot: Y vs X; linear or non-linear relationship, variation in Y changing with X, outliers, sha256:e5847cce6c0469fb68a2ad3ad38688f0753b680a308e09cf4c798f23b6bf57ac — https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm"
     - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.14 Histogram: shape of the distribution; relative histogram normalized as a density, sha256:8505d865ba5c787e3179e903ad98276d05386fab18449eb3b554d12b271b58d5 — https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm"
@@ -34,77 +35,27 @@ verification:
 
 Before fitting a severity GLM to a personal auto data set, an actuary plans one exploratory display for each task below. Match each task to the display that answers it most directly. An option may be used more than once or not at all.
 
-## Part a (1 point)
-Insured value (continuous): see whether claim severity changes with it in a straight-line way or along a curve.
+## Items
+1. Insured value (continuous): see whether claim severity changes with it in a straight-line way or along a curve.
+2. Territory (40 levels): find levels with too little data to support their own coefficient.
+3. Five continuous predictors: screen for pairs that move together closely enough to cause trouble in the fit.
+4. Claim severity (positive, heavily right-skewed): see the shape of its distribution clearly.
+5. Vehicle class (6 levels): see whether claim severity differs by class.
 
+## Matches
 - A) Histogram of the log of the variable
 - B) Bar chart of exposure by level
 - C) Scatter plot against the response
 - D) Side-by-side box plots of the response by level
 - E) Correlation matrix
 
-### Answer
-C
+## Explanation
+**Item 1: C.** Relating two continuous variables is a scatter plot's job: its form (straight or curved), direction and spread are read straight off it. A histogram (**A**) shows one variable alone, and a correlation (**E**) summarises only the *linear* part of a relationship, so it can miss a curve.
 
-### Explanation
-Relating two continuous variables is a scatter plot's job: its form (straight or curved), direction and spread are read straight off it. A histogram (**A**) shows one variable alone, and a correlation (**E**) summarises only the *linear* part of a relationship, so it can miss a curve.
+**Item 2: B.** The question is about the variable itself, one level at a time: how much exposure each level has. A bar chart of exposure by level is the univariate plot of a categorical variable and shows thin levels at a glance. Box plots of the response (**D**) show how the response differs by level, not how much data stands behind each box.
 
-## Part b (1 point)
-Territory (40 levels): find levels with too little data to support their own coefficient.
+**Item 3: E.** A correlation matrix gives every pair's correlation in one table, the standard screen for pairs of strongly linearly related predictors. It looks only at pairs, so collinearity among three or more predictors needs another check, but it answers this task.
 
-- A) Histogram of the log of the variable
-- B) Bar chart of exposure by level
-- C) Scatter plot against the response
-- D) Side-by-side box plots of the response by level
-- E) Correlation matrix
+**Item 4: A.** Shape is a histogram's job; on the raw scale a heavily skewed variable is one tall bar and a long, nearly empty tail, so taking logs first spreads the bulk of the data out. A box plot (**D**) shows quartiles and outliers but cannot show the shape between them, such as a second mode.
 
-### Answer
-B
-
-### Explanation
-The question is about the variable itself, one level at a time: how much exposure each level has. A bar chart of exposure by level is the univariate plot of a categorical variable and shows thin levels at a glance. Box plots of the response (**D**) show how the response differs by level, not how much data stands behind each box.
-
-## Part c (1 point)
-Five continuous predictors: screen for pairs that move together closely enough to cause trouble in the fit.
-
-- A) Histogram of the log of the variable
-- B) Bar chart of exposure by level
-- C) Scatter plot against the response
-- D) Side-by-side box plots of the response by level
-- E) Correlation matrix
-
-### Answer
-E
-
-### Explanation
-A correlation matrix gives every pair's correlation in one table, the standard screen for pairs of strongly linearly related predictors. It looks only at pairs, so collinearity among three or more predictors needs another check, but it answers this task.
-
-## Part d (1 point)
-Claim severity (positive, heavily right-skewed): see the shape of its distribution clearly.
-
-- A) Histogram of the log of the variable
-- B) Bar chart of exposure by level
-- C) Scatter plot against the response
-- D) Side-by-side box plots of the response by level
-- E) Correlation matrix
-
-### Answer
-A
-
-### Explanation
-Shape is a histogram's job; on the raw scale a heavily skewed variable is one tall bar and a long, nearly empty tail, so taking logs first spreads the bulk of the data out. A box plot (**D**) shows quartiles and outliers but cannot show the shape between them, such as a second mode.
-
-## Part e (1 point)
-Vehicle class (6 levels): see whether claim severity differs by class.
-
-- A) Histogram of the log of the variable
-- B) Bar chart of exposure by level
-- C) Scatter plot against the response
-- D) Side-by-side box plots of the response by level
-- E) Correlation matrix
-
-### Answer
-D
-
-### Explanation
-Comparing one continuous response across the levels of a categorical variable is what side-by-side box plots are for: one box per class shows each class's median, spread and outliers on the same scale. A bar chart of exposure (**B**) says how much data each class has, not whether severity differs.
+**Item 5: D.** Comparing one continuous response across the levels of a categorical variable is what side-by-side box plots are for: one box per class shows each class's median, spread and outliers on the same scale. A bar chart of exposure (**B**) says how much data each class has, not whether severity differs.

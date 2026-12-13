@@ -4,14 +4,16 @@
 import { hasCriticalFinding, type Verification } from './verification'
 
 export type Difficulty = 'easy' | 'medium' | 'hard'
-export type QuestionType = 'multiple-choice' | 'multiple-select' | 'fill-in' | 'free-entry' | 'multi-part'
+export type QuestionType = 'multiple-choice' | 'multiple-select' | 'fill-in' | 'matching' | 'free-entry' | 'multi-part'
 /**
  * What one part of a multi-part question is. A part with options is multiple
  * choice when its key is one letter and multiple selection when it is two or
  * more (`questionParser.ts`); a part with none is free entry, or written when
  * its key is empty, or fill in the blank when its stem holds `{{1}}` blanks.
+ * A part whose key pairs numbers with letters ("1C 2A") is matching: its
+ * numbered list is the items, its options the matches.
  */
-export type PartType = 'multiple-choice' | 'multiple-select' | 'fill-in' | 'free-entry'
+export type PartType = 'multiple-choice' | 'multiple-select' | 'fill-in' | 'matching' | 'free-entry'
 export type QuizMode = 'quiz' | 'mock-exam'
 
 export interface AnswerOption {
@@ -24,7 +26,9 @@ export interface Part {
   points: number
   stem: string
   type: PartType
-  options: AnswerOption[]    // empty for free-entry
+  options: AnswerOption[]    // empty for free-entry; a matching part's matches
+  /** A matching part's items, item 1 first. */
+  items?: string[]
   answer: string             // correct answer value
   explanation: string
   examiner_report?: string
@@ -42,7 +46,9 @@ export interface Question {
   explanation: string  // '' for multi-part
   points: number
   stem: string         // question body text; shared preamble for multi-part
-  options: AnswerOption[]  // [] for free-entry and multi-part
+  options: AnswerOption[]  // [] for free-entry and multi-part; a matching question's matches
+  /** A matching question's items (`## Items`), item 1 first. */
+  items?: string[]
   parts?: Part[]           // populated for multi-part questions
   examiner_report?: string // examiner's notes for single-part question types
   author?: string
@@ -208,6 +214,55 @@ export function blanksMarked(key: string, chosen: string | null | undefined): bo
   })
 }
 
+// ── Matching (docs/question-formats.md §3.3) ────────────────────────────────
+// Each numbered item is matched to one lettered match. The key and what the
+// reader chose are one string, each item's number and its letter in item
+// order, space-separated ("1C 2A 3C"); an item left unmatched is left out.
+
+/** Each item's letter, by item number. Reads "1C 2A", "1-C, 2-A", "1: C". */
+export function readMatches(s: string | null | undefined): Record<number, string> {
+  const out: Record<number, string> = {}
+  for (const m of (s ?? '').matchAll(/(\d+)\s*[-:=.)]?\s*([A-Za-z])(?![A-Za-z])/g)) {
+    out[Number(m[1])] = m[2].toUpperCase()
+  }
+  return out
+}
+
+/** A matching answer as one canonical string: "1C 2A 3C", in item order. */
+export function matchKey(s: string | null | undefined): string {
+  return writeMatches(readMatches(s))
+}
+
+export function writeMatches(matches: Record<number, string>): string {
+  return Object.entries(matches)
+    .filter(([, letter]) => letter)
+    .map(([n, letter]) => [Number(n), letter] as const)
+    .sort((a, b) => a[0] - b[0])
+    .map(([n, letter]) => `${n}${letter}`)
+    .join(' ')
+}
+
+/** The matches with item `item` set to `letter`, or cleared when it already was. */
+export function withMatch(chosen: string | null | undefined, item: number, letter: string): string {
+  const matches = readMatches(chosen)
+  if (matches[item] === letter.toUpperCase()) delete matches[item]
+  else matches[item] = letter.toUpperCase()
+  return writeMatches(matches)
+}
+
+/** Whether every one of `count` items has a match. */
+export function matchesFilled(chosen: string | null | undefined, count: number): boolean {
+  const matches = readMatches(chosen)
+  return count > 0 && Array.from({ length: count }, (_, i) => !!matches[i + 1]).every(Boolean)
+}
+
+/** Each item of the key, item 1 first, right or not. */
+export function matchesMarked(key: string, chosen: string | null | undefined): boolean[] {
+  const keyed = readMatches(key)
+  const mine = readMatches(chosen)
+  return Object.keys(keyed).map(Number).sort((a, b) => a - b).map(n => mine[n] === keyed[n])
+}
+
 /**
  * Whether a keyed answer is right: one letter for multiple choice, the whole
  * set for multiple selection (the CAS marks it "all or nothing": every right
@@ -221,12 +276,17 @@ export function keyedAnswerIsRight(type: PartType, key: string, chosen: string):
     const marks = blanksMarked(key, chosen)
     return marks.length > 0 && marks.every(Boolean)
   }
+  // Every item or nothing, likewise.
+  if (type === 'matching') {
+    const marks = matchesMarked(key, chosen)
+    return marks.length > 0 && marks.every(Boolean)
+  }
   return normalizeAnswerText(chosen) === normalizeAnswerText(key)
 }
 
 // Single grading function that works for all question types.
 export function isAnswerCorrect(question: Question, chosen: string): boolean {
-  if (question.type === 'multiple-choice' || question.type === 'multiple-select' || question.type === 'fill-in') {
+  if (question.type === 'multiple-choice' || question.type === 'multiple-select' || question.type === 'fill-in' || question.type === 'matching') {
     return keyedAnswerIsRight(question.type, question.answer, chosen)
   }
   if (question.type === 'free-entry') {
@@ -266,7 +326,7 @@ export function questionCredit(
   manualGrades: Record<string, SelfGrade> = {},
 ): number {
   if (chosen == null) return 0
-  if (question.type === 'multiple-choice' || question.type === 'multiple-select' || question.type === 'fill-in') {
+  if (question.type === 'multiple-choice' || question.type === 'multiple-select' || question.type === 'fill-in' || question.type === 'matching') {
     return isAnswerCorrect(question, chosen) ? 1 : 0
   }
   if (question.type === 'free-entry') {
@@ -330,6 +390,8 @@ export function isMultiPartAnswerComplete(question: Question, chosen: string): b
     return parts.every(p => p.answer === ''
       || (p.type === 'fill-in'
         ? blanksFilled(chosenParts[p.label], blankKeys(p.answer).length)
+        : p.type === 'matching'
+        ? matchesFilled(chosenParts[p.label], p.items?.length ?? 0)
         : (chosenParts[p.label] ?? '').trim() !== ''))
   } catch {
     return false

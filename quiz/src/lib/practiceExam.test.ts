@@ -35,13 +35,13 @@ describe('practiceExamBlueprint', () => {
 
   it('draws a written paper to its points, in every format', () => {
     expect(practiceExamBlueprint('Exam 5')).toMatchObject({
-      questions: 25, points: 55, types: ['multi-part', 'multiple-choice', 'multiple-select', 'fill-in', 'free-entry'],
+      questions: 25, points: 55, types: ['multi-part', 'multiple-choice', 'multiple-select', 'fill-in', 'matching', 'free-entry'],
     })
     expect(practiceExamBlueprint('Exam ASTAM')).toMatchObject({ points: 60, unprintedPoints: 10 })
   })
 
-  it('admits a MAS paper’s fill-in-the-blank and multiple selection but not a multi-step written question', () => {
-    expect(practiceExamBlueprint('Exam MAS-I').types).toEqual(['multiple-choice', 'multiple-select', 'fill-in', 'free-entry'])
+  it('admits a MAS paper’s fill-in-the-blank, multiple selection and matching but not a multi-step written question', () => {
+    expect(practiceExamBlueprint('Exam MAS-I').types).toEqual(['multiple-choice', 'multiple-select', 'fill-in', 'matching', 'free-entry'])
   })
 })
 

@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 
 from .backends import OneShot, extract_json
 from .content_loader import scrub
-from .vault_parse import RawPart, RawQuestion, _first_line, blank_keys, is_selection, selection_key
+from .vault_parse import RawPart, RawQuestion, _first_line, blank_keys, is_matching, is_selection, read_matches, selection_key
 
 FEEDBACK_MODES = ("score", "solution")
 
@@ -78,7 +78,16 @@ class Feedback:
 
 
 def choice_matches(key: str, response) -> bool:
-    """One letter, or every right letter and no other (all or nothing)."""
+    """One letter, every right letter and no other, or every item's letter
+    (all or nothing)."""
+    if is_matching(key):
+        if isinstance(response, dict):
+            given = {int(k): str(v).strip().upper() for k, v in response.items() if str(k).strip().isdigit()}
+        elif isinstance(response, list):
+            given = {i + 1: str(v).strip().upper() for i, v in enumerate(response)}
+        else:
+            given = read_matches(response)
+        return given == read_matches(key)
     if is_selection(key):
         return selection_key(response) == selection_key(key)
     return normalize_choice(response) == key.strip().upper()
@@ -175,7 +184,7 @@ class Grader:
 
     def solution_text(self, q: RawQuestion) -> str:
         out = []
-        if q.type in ("multiple-choice", "multiple-select"):
+        if q.type in ("multiple-choice", "multiple-select", "matching"):
             out.append(f"Answer key: {q.answer}")
         if q.type == "fill-in":
             out.append("Answer key: " + "; ".join(f"blank {i + 1}: {k}" for i, k in enumerate(blank_keys(q.answer))))
@@ -208,7 +217,7 @@ class Grader:
             ok = entries is not None and all(entry_matches(k, e) for k, e in zip(keys, entries))
             pts = q.points or 1.0
             return self._feedback(q, qid, (PartResult("", pts, pts if ok else 0.0, "correct" if ok else "incorrect"),))
-        if q.type in ("multiple-choice", "multiple-select"):
+        if q.type in ("multiple-choice", "multiple-select", "matching"):
             ok = choice_matches(q.answer, response)
             pts = q.points or 1.0
             parts = (PartResult("", pts, pts if ok else 0.0, "correct" if ok else "incorrect"),)

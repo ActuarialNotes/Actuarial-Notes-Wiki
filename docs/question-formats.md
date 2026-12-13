@@ -2,7 +2,7 @@
 
 Roadmap **L37** (proposed and approved 2026-12-12). This document reviews the question formats
 the SOA and the CAS set today, sets them against what the quiz app can serve, and plans the
-formats still missing. Phases 0 to 2 are built; until a later phase lands,
+formats still missing. Phases 0 to 3 are built; until a later phase lands,
 `.claude/skills/question-writer/references/formats.md` describes what the app does.
 
 A clickable demo of the four formats, each with its question file, was published for review
@@ -325,6 +325,34 @@ free-entry parts.
 
 **Phase 3: Matching.** The new type, the move of the 7 faked CAS questions (§3.3), then new
 questions for MAS-II first (matching has been on it since 2023).
+✅ Built 2026-12-13:
+- `type: matching`: numbered items under `## Items`, lettered matches under `## Matches`, the
+  key each item's number and letter (`"1C 2A 3C"`, stored in item order by `matchKey` in
+  `lib/parser.ts`; what the reader picked is the same string, an unmatched item left out). A
+  part whose prompt ends in numbered items and whose `### Answer` pairs numbers with letters
+  (`1A 2B`) is one too. Marked all or nothing, in a quiz, on a question's page and in the
+  connector (`check_answer` reads `1C 2A`, `1-C, 2-A`, an object, or one letter an item).
+- On screen (`components/quiz/MatchingItems.tsx`) the matches are listed once, and each item has
+  the letters as a row of buttons, a second tap clearing the pick: one control at every width.
+  The drag to a column the design proposed was left out, since the row of letters works the
+  same with a mouse and a finger. After Check a wrong pick is struck through in red beside the
+  right letter, and the feedback lists each item as an answer row. Read-only surfaces print the
+  items under the stem (`readingStem` in `lib/fillBlanks.ts`).
+- A Practice Exam on any CAS exam may draw one; the Tutor skips them. The knowledge base is
+  version 5 (questions and parts carry `items`). `validate_content.py` fails a matching without
+  `## Items` then `## Matches`, items not numbered 1 to n (n ≥ 2), a key that doesn't match each
+  item once to one of the matches, and a key using a match twice when the stem doesn't say a
+  match may be used more than once. The learner simulation and the question-writer skill (its
+  template, and an audit for an explanation missing an item and a key in letter order) know it.
+- **11 questions moved** rather than 7: every vault question on a CAS bank written as a
+  `multi-part` whose parts repeat one option list (MAS-I `masi-an-001`, `038`, `072`, `093`,
+  `124`, `129`, `138`, `157`, `167`; `cas5-an-005`; `cas6c-an-021`). The first count of §2 missed
+  the four whose stems say "for each … choose" or "say which" rather than "match". Each part's
+  explanation became an `**Item n: X.**` paragraph, and a reference to a part ("Part c") became
+  one to its item. Their points are unchanged, now earned all or nothing. Their fact checks are
+  `stale`, as D44 expected. ATPA's 4 and PA's 2 stay `multi-part`.
+- Not done in this phase: new matching questions for MAS-II, and reading Pearson VUE's demos of
+  the item type (§7), which could still change how it is drawn.
 
 **Phase 4: Point and Click on a table.** The target is a markdown table, so the bank's exhibits
 can carry it with no new art.

@@ -6,7 +6,7 @@
 
 import fm from 'front-matter'
 import { verificationFromAttributes } from './verification'
-import { blankKeys, selectionKey, type AnswerOption, type Difficulty, type Part, type PartType, type Question, type QuestionType } from './parser'
+import { blankKeys, matchKey, readMatches, selectionKey, type AnswerOption, type Difficulty, type Part, type PartType, type Question, type QuestionType } from './parser'
 import { blankCount, blankNumbers } from './fillBlanks'
 
 interface QuestionFrontmatter {
@@ -34,22 +34,70 @@ const OPTION_REGEX = /^- ([A-E])\)\s+(.+)/
 // selection: inside a multi-part question that is how a part says it is one.
 const SELECTION_KEY_RE = /^[A-E](?:\s*,?\s*[A-E])+$/i
 
+// A key pairing item numbers with letters — "1C 2A 3C", "1-C, 2-A" — is a
+// matching: inside a multi-part question that is how a part says it is one.
+const MATCH_KEY_RE = /^\d+\s*[-:=.)]?\s*[A-E](?:\s*[,;]?\s*\d+\s*[-:=.)]?\s*[A-E])*$/i
+
+// An item of a matching: a numbered line, "1. The time until the fourth claim."
+const ITEM_RE = /^(\d+)\.\s+(.+)/
+
+/**
+ * A matching's items, from the numbered lines given, or null unless they are
+ * numbered 1 to n in order. Each item is one line, like an option.
+ */
+function readItems(lines: string[]): string[] | null {
+  const items: string[] = []
+  for (const line of lines) {
+    const m = line.match(ITEM_RE)
+    if (!m) continue
+    if (Number(m[1]) !== items.length + 1) return null
+    items.push(m[2].trim())
+  }
+  return items.length > 0 ? items : null
+}
+
+/**
+ * Whether a matching's key matches each of its items, 1 to n, to one of the
+ * options, and names no other item.
+ */
+function matchingValid(items: string[], options: AnswerOption[], answer: string): boolean {
+  const key = readMatches(answer)
+  const numbers = Object.keys(key).map(Number)
+  if (numbers.length !== items.length || options.length === 0) return false
+  return items.every((_, i) => options.some(o => o.key === key[i + 1]))
+}
+
+/**
+ * A matching part's prompt split from its items: the numbered lines at the
+ * end of the prompt are the items, what comes before them the prompt.
+ */
+function splitItems(stem: string): { stem: string; items: string[] } | null {
+  const lines = stem.split('\n')
+  let start = lines.length
+  while (start > 0 && (ITEM_RE.test(lines[start - 1]) || lines[start - 1].trim() === '')) start--
+  const items = readItems(lines.slice(start))
+  return items ? { stem: lines.slice(0, start).join('\n').trim(), items } : null
+}
+
 /** What a part with these options, this key and this stem is. */
 function partType(options: AnswerOption[], answer: string, stem = ''): PartType {
   // A part whose stem holds `{{1}}` blanks is fill in the blank.
   if (options.length === 0 && blankNumbers(stem).length > 0) return 'fill-in'
   if (options.length === 0) return 'free-entry'
+  if (MATCH_KEY_RE.test(answer.trim())) return 'matching'
   return SELECTION_KEY_RE.test(answer.trim()) ? 'multiple-select' : 'multiple-choice'
 }
 
 /** The key as stored: a multiple selection's letters in canonical order. */
 function partKey(type: PartType, answer: string): string {
-  return type === 'multiple-select' ? selectionKey(answer) : answer
+  if (type === 'multiple-select') return selectionKey(answer)
+  return type === 'matching' ? matchKey(answer) : answer
 }
 
 /** Whether every letter of the key is one of the options. */
 function keyInOptions(type: PartType, answer: string, options: AnswerOption[]): boolean {
-  if (type === 'free-entry' || type === 'fill-in' || !answer) return true
+  // A matching is checked against its items as well (`matchingValid`).
+  if (type === 'free-entry' || type === 'fill-in' || type === 'matching' || !answer) return true
   const letters = type === 'multiple-select' ? [...selectionKey(answer)] : [answer]
   return letters.every(k => options.some(o => o.key === k))
 }
@@ -129,16 +177,26 @@ function parseMultiPartBody(body: string): Part[] | null {
     const endIdx = i + 1 < matches.length ? matches[i + 1].index! : body.length
     const partContent = body.slice(startIdx, endIdx).trim()
 
-    const { stem, answer: rawAnswer, explanation, examiner_report, options } = parsePartSections(partContent)
-    const type = partType(options, rawAnswer, stem)
+    const sections = parsePartSections(partContent)
+    const { answer: rawAnswer, explanation, examiner_report, options } = sections
+    const type = partType(options, rawAnswer, sections.stem)
     const answer = partKey(type, rawAnswer)
+    let stem = sections.stem
+    let items: string[] | undefined
+    if (type === 'matching') {
+      // Skip a matching part whose items and key don't agree.
+      const split = splitItems(stem)
+      if (!split || !matchingValid(split.items, options, answer)) continue
+      stem = split.stem
+      items = split.items
+    }
 
     // Skip malformed parts whose answer key names a letter that isn't an option,
     // or whose blanks don't match their key one for one.
     if (!keyInOptions(type, answer, options)) continue
     if (type === 'fill-in' && blankCount(stem, blankKeys(answer).length) === 0) continue
 
-    parts.push({ label, points, stem, type, options, answer, explanation, examiner_report })
+    parts.push({ label, points, stem, type, options, ...(items ? { items } : {}), answer, explanation, examiner_report })
   }
 
   return parts.length > 0 ? parts : null
@@ -199,6 +257,8 @@ export function parseQuestion(raw: string): Question | null {
       const sec = parsePartSections(content)
       if (!sec.answer && !sec.explanation) return null
       const singleType = partType(sec.options, sec.answer)
+      // A matching needs its items under part headings; read as nothing here.
+      if (singleType === 'matching') return null
       const singlePart: Part = {
         label: 'a',
         points: base.points,
@@ -245,6 +305,24 @@ export function parseQuestion(raw: string): Question | null {
       const answer = String(data.answer)
       if (blankCount(stemContent, blankKeys(answer).length) === 0) return null
       return { ...base, stem: stemContent, options: [], answer, explanation, examiner_report }
+    }
+
+    // ── matching: `## Items` numbered, `## Matches` lettered ──────────────
+    if (type === 'matching') {
+      const body = bodyBeforeExplanation.split(/^## Examiner Report\s*$/m)[0]
+      const itemsAt = body.search(/^## Items\s*$/m)
+      const matchesAt = body.search(/^## Matches\s*$/m)
+      if (itemsAt < 0 || matchesAt < itemsAt) return null
+      const items = readItems(body.slice(itemsAt, matchesAt).split('\n'))
+      const options: AnswerOption[] = body.slice(matchesAt).split('\n')
+        .filter(l => OPTION_REGEX.test(l))
+        .map(l => {
+          const match = l.match(OPTION_REGEX)!
+          return { key: match[1], text: match[2].trim() }
+        })
+      const answer = matchKey(String(data.answer))
+      if (!items || !matchingValid(items, options, answer)) return null
+      return { ...base, stem: body.slice(0, itemsAt).trim(), options, items, answer, explanation, examiner_report }
     }
 
     // ── free-entry ──────────────────────────────────────────────────────────

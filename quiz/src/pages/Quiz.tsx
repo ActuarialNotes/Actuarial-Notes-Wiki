@@ -461,7 +461,8 @@ export default function Quiz() {
   // Select an MC answer by its 0-based index in the options array
   function selectAnswerByIndex(i: number) {
     if (!currentQuestion || isLocked) return
-    if (currentQuestion.type === 'multi-part' || !currentQuestion.options?.length) return
+    // A matching's letters are picked item by item, on the card.
+    if (currentQuestion.type === 'multi-part' || currentQuestion.type === 'matching' || !currentQuestion.options?.length) return
     const option = currentQuestion.options[i]
     if (option) {
       // Picking with the number keys should sound like picking with the mouse;
@@ -527,7 +528,8 @@ export default function Quiz() {
   function handleSelectAnswer(key: string) {
     // A multiple selection arrives as the whole set ticked ("AC"); nothing
     // ticked is no answer yet, so Check isn't offered.
-    if (currentQuestion?.type === 'multiple-select') {
+    // A matching arrives the same way, every item's letter ("1C 2A").
+    if (currentQuestion?.type === 'multiple-select' || currentQuestion?.type === 'matching') {
       setPending(tagPendingAnswer(currentQuestion, key || null))
       return
     }

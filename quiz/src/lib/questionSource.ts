@@ -164,6 +164,7 @@ const FORMAT_FIGURE: Record<Question['type'], { value: string; label: string }> 
   'multiple-choice': { value: 'Multiple', label: 'choice' },
   'multiple-select': { value: 'Multiple', label: 'selection' },
   'fill-in': { value: 'Fill', label: 'in the blank' },
+  matching: { value: 'Matching', label: '' },
   'free-entry': { value: 'Short', label: 'answer' },
   'multi-part': { value: 'Written', label: 'answer' },
 }

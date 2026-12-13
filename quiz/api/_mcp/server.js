@@ -291,10 +291,16 @@ const blanksNote = (key) => {
   return ['', `(Fill in the ${n} blanks, {{1}} to {{${n}}}. Give the answers in order, separated by |.)`]
 }
 
+// A matching's items are numbered under its stem, and its options are the matches.
+const itemLines = (items) => items.map((item, i) => `${i + 1}. ${item}`)
+const matchingNote = (items) => ['', `(Match each of the ${items.length} items to one lettered option. Give the answers as each item's number and letter, such as 1C 2A.)`]
+
 /** The question as a student sees it: no answer, no solution. */
 function questionPrompt(ix, q) {
   const lines = [questionHeading(ix, q), '', q.stem]
+  if (q.items?.length) lines.push('', 'Items:', ...itemLines(q.items), '', 'Options:')
   if (q.options.length) lines.push('', ...optionLines(q.options))
+  if (q.type === 'matching' && q.items?.length) lines.push(...matchingNote(q.items))
   if (q.type === 'multiple-select') lines.push(...selectAllNote(q.stem))
   if (q.type === 'fill-in') lines.push(...blanksNote(q.answer))
   for (const part of q.parts ?? []) {
@@ -302,7 +308,9 @@ function questionPrompt(ix, q) {
     // stem of its own: its points are already in the heading.
     const implicit = q.parts.length === 1 && !part.stem
     if (!implicit) lines.push('', `**(${part.label})** ${part.points ? `[${part.points} point${part.points === 1 ? '' : 's'}] ` : ''}${part.stem}`.trim())
+    if (part.items?.length) lines.push('', 'Items:', ...itemLines(part.items), '', 'Options:')
     if (part.options.length) lines.push('', ...optionLines(part.options))
+    if (part.type === 'matching' && part.items?.length) lines.push(...matchingNote(part.items))
     if (part.type === 'multiple-select') lines.push(...selectAllNote(`${q.stem}\n${part.stem}`))
     if (part.type === 'fill-in') lines.push(...blanksNote(part.answer))
   }
@@ -315,16 +323,87 @@ function solutionLines(q) {
   if (q.parts?.length) {
     for (const part of q.parts) {
       const label = q.parts.length === 1 ? '' : ` (${part.label})`
-      if (part.answer) lines.push('', `### Answer${label}: ${part.type === 'fill-in' ? blanksText(part.answer) : answerText(part.answer, part.options)}`)
+      if (part.answer) lines.push('', `### Answer${label}: ${keyText(part)}`)
       if (part.explanation) lines.push('', `### ${part.answer ? 'Solution' : 'Model answer'}${label}`, part.explanation)
       if (part.examinerReport) lines.push('', `### Examiner's report${label}`, part.examinerReport)
     }
   } else {
-    lines.push('', `### Answer: ${q.type === 'fill-in' ? blanksText(q.answer) : answerText(q.answer, q.options)}`)
+    lines.push('', `### Answer: ${keyText(q)}`)
     if (q.explanation) lines.push('', '### Solution', q.explanation)
     if (q.examinerReport) lines.push('', "### Examiner's report", q.examinerReport)
   }
   return lines
+}
+
+/** A question's or part's key, written out for the solution. */
+function keyText(q) {
+  if (q.type === 'fill-in') return blanksText(q.answer)
+  if (q.type === 'matching') return matchesText(q.answer, q.options)
+  return answerText(q.answer, q.options)
+}
+
+/** A matching key, "1C 2A", as each item's match: "1 → C) Gamma; 2 → A) Poisson". */
+function matchesText(key, options) {
+  return Object.entries(readMatchKey(key))
+    .map(([n, letter]) => {
+      const option = options?.find(o => o.key === letter)
+      return `${n} → ${option ? `${option.key}) ${option.text}` : letter}`
+    })
+    .join('; ')
+}
+
+/** Mirrors `readMatches` in src/lib/parser.ts: "1C 2A", "1-C, 2-A", "1: C". */
+function readMatchKey(s) {
+  const out = {}
+  for (const m of String(s ?? '').matchAll(/(\d+)\s*[-:=.)]?\s*([A-Za-z])(?![A-Za-z])/g)) out[Number(m[1])] = m[2].toUpperCase()
+  return out
+}
+
+/**
+ * The letter a student matched to each of `count` items, item 1 first: pairs
+ * ("1C 2A", "1-C, 2: A", "item 1 is C"), an object ({ "1": "C" }), an array
+ * or JSON array of letters, or exactly `count` letters ("C, A, C"). Null when
+ * nothing can be read or a letter names no option; an item left out is null.
+ */
+export function matchEntries(raw, count, options) {
+  const keys = new Set(options.map(o => o.key))
+  let letters = null
+  let value = raw
+  if (typeof raw === 'string') {
+    try { value = JSON.parse(raw) } catch { value = raw }
+  }
+  if (Array.isArray(value)) letters = value.map(v => String(v ?? '').trim().toUpperCase())
+  else if (value && typeof value === 'object') {
+    letters = Array.from({ length: count }, (_, i) => String(value[i + 1] ?? value[String(i + 1)] ?? '').trim().toUpperCase())
+  } else {
+    const s = String(raw ?? '')
+    const pairs = [...s.matchAll(/(\d+)\s*(?:[-:=.)→]|is|=>)?\s*\(?([A-Za-z])\)?(?![A-Za-z])/gi)]
+    if (pairs.length > 0) {
+      letters = Array.from({ length: count }, () => '')
+      for (const [, n, letter] of pairs) if (Number(n) >= 1 && Number(n) <= count) letters[Number(n) - 1] = letter.toUpperCase()
+    } else {
+      const bare = s.toUpperCase().match(/\b[A-Z]\b/g) ?? (/^[A-Z]+$/i.test(s.trim()) ? [...s.trim().toUpperCase()] : [])
+      if (bare.length === count) letters = bare
+    }
+  }
+  if (!letters || letters.every(l => l === '')) return null
+  const filled = Array.from({ length: count }, (_, i) => letters[i] || null)
+  return filled.some(l => l !== null && !keys.has(l)) ? null : filled
+}
+
+/** check_answer's marking of a matching: every item or nothing, as the CAS marks it. */
+export function markMatches(q, raw) {
+  const count = q.items?.length ?? 0
+  const entries = matchEntries(raw, count, q.options)
+  if (!entries) return { entries: null, correct: false, marks: [] }
+  const key = readMatchKey(q.answer)
+  const marks = entries.map((letter, i) => letter === key[i + 1])
+  return { entries, correct: marks.length > 0 && marks.every(Boolean), marks }
+}
+
+function matchLines(q, marked) {
+  const key = readMatchKey(q.answer)
+  return marked.entries.map((letter, i) => `- ${i + 1}: ${marked.marks[i] ? 'right' : 'wrong'} — student matched ${letter ?? 'nothing'}, key ${key[i + 1]}`)
 }
 
 /** A fill-in key, "3.6|1,250", as each blank's answer: "{{1}} 3.6; {{2}} 1,250". */
@@ -682,7 +761,7 @@ export const TOOLS = [
       type: 'object',
       properties: {
         question_id: { type: 'string', description: 'The question id, e.g. "p-004" or "cas5-2013f-q1".' },
-        answer: { type: 'string', description: "The student's answer: an option letter (\"C\"), every letter they select for a select-all question (\"A, C\"), each blank's entry in order separated by | for a fill-in (\"3.6 | 1,250\"), a number, or their written response." },
+        answer: { type: 'string', description: "The student's answer: an option letter (\"C\"), every letter they select for a select-all question (\"A, C\"), each blank's entry in order separated by | for a fill-in (\"3.6 | 1,250\"), each item's number and letter for a matching (\"1C 2A 3C\"), a number, or their written response." },
         parts: {
           type: 'object',
           additionalProperties: { type: 'string' },
@@ -899,6 +978,10 @@ function markQuestion(ix, q, answer, parts) {
         const marked = markBlanks(part.answer, response)
         if (!marked.entries) lines.push('', `${label}: couldn't read one entry per blank from "${response}" — give them in order, separated by |`)
         else lines.push('', `${label}: ${VERDICT[marked.correct ? 'correct' : 'incorrect']} (every blank or nothing)`, ...blankLines(part.answer, marked))
+      } else if (part.type === 'matching') {
+        const marked = markMatches(part, response)
+        if (!marked.entries) lines.push('', `${label}: couldn't read a letter for each item from "${response}" — give them as item and letter, such as 1C 2A`)
+        else lines.push('', `${label}: ${VERDICT[marked.correct ? 'correct' : 'incorrect']} (every item or nothing)`, ...matchLines(part, marked))
       } else if (part.type === 'multiple-select') {
         const letters = selectionLetters(response, part.options)
         lines.push('', `${label}: ${letters === null ? `couldn't read the option letters from "${response}"` : VERDICT[letters === part.answer ? 'correct' : 'incorrect']} — student chose ${letters ?? response}, key ${part.answer} (every right option and no other)`)
@@ -929,6 +1012,15 @@ function markQuestion(ix, q, answer, parts) {
         }
       }
       lines.push('', `${VERDICT[marked.correct ? 'correct' : 'incorrect']} — marked all or nothing: every blank must be right.`, ...blankLines(q.answer, marked))
+    } else if (q.type === 'matching') {
+      const marked = markMatches(q, answer)
+      if (!marked.entries) {
+        return {
+          unreadable: true,
+          text: `Couldn't read a letter for each item from "${answer}". Ask the student which option (${q.options.map(o => o.key).join(', ')}) they match to each item, 1 to ${q.items?.length ?? 0}, and send them as item and letter, such as 1C 2A. The answer has not been revealed.`,
+        }
+      }
+      lines.push('', `${VERDICT[marked.correct ? 'correct' : 'incorrect']} — marked all or nothing: every item must be matched right.`, ...matchLines(q, marked))
     } else if (q.type === 'multiple-select') {
       const { letters, correct } = markSelection(q, answer)
       if (letters === null) {

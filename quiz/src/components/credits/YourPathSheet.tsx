@@ -642,7 +642,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
         </Group>
       )}
 
-      <Button size="main" className="w-full" onClick={() => { setQuery(''); go({ kind: 'add' }) }} data-testid="completed-add">
+      <Button size="main" className="my-3 w-full" onClick={() => { setQuery(''); go({ kind: 'add' }) }} data-testid="completed-add">
         <Plus className="h-5 w-5" aria-hidden="true" />
         Add
       </Button>

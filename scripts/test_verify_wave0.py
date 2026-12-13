@@ -143,6 +143,12 @@ class PaperTests(unittest.TestCase):
             ("Exam MAS-II", "2018", "fall"): "https://www.casact.org/masii.pdf",
         })
 
+    def test_a_cia_paper_comes_from_the_manifest(self) -> None:
+        papers = P.manifest_papers()
+        self.assertIn(("Exam F1PC", "2025", "spring"), papers)
+        self.assertIn(("Exam F1PC", "2024", "fall"), papers)
+        self.assertTrue(all(k[0].startswith("Exam ") for k in papers))
+
     def test_every_dated_question_in_the_vault_has_a_paper(self) -> None:
         """A packet is keyed by paper; a dated question with no paper in the app's
         table, or no number in its id, could never be put in one."""

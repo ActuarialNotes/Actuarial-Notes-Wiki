@@ -13,7 +13,7 @@ import {
   type ExamPdfLink,
 } from '@/data/examPdfLinks'
 import { matchesSelectedVariant } from '@/data/examSittings'
-import type { ExamBody } from '@/lib/bodyFilter'
+import type { GuideBody } from '@/lib/bodyFilter'
 import { decayIfStale, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { filterQuestions, type Question, type QuestionFilter, type QuizMode } from '@/lib/parser'
 import { planConceptsToday } from '@/lib/planCompletion'
@@ -25,7 +25,7 @@ import type { WikiExamSyllabus } from '@/lib/wikiParser'
 
 // ─── The exams ────────────────────────────────────────────────────────────────
 
-export type QuizTrack = 'ASA' | 'ACAS' | 'FCAS' | 'FSA'
+export type QuizTrack = 'ASA' | 'ACAS' | 'FCAS' | 'FSA' | 'FCIA'
 
 export interface QuizExam {
   /** The bank label a question's `exam` carries — what `?topic=` holds. */
@@ -67,12 +67,13 @@ export const QUIZ_EXAMS: readonly QuizExam[] = [
   { value: 'Exam 7', label: 'Exam 7', tracks: ['FCAS'], progressKey: 'CAS-7' },
   { value: 'Exam 8', label: 'Exam 8', tracks: ['FCAS'], progressKey: 'CAS-8' },
   { value: 'Exam 9', label: 'Exam 9', tracks: ['FCAS'], progressKey: 'CAS-9' },
+  { value: 'Exam F1PC', label: 'Exam F1PC', tracks: ['FCIA'], progressKey: 'CIA-F1PC' },
 ]
 
 export interface QuizTrackGroup {
   key: QuizTrack
   name: string
-  org: ExamBody
+  org: GuideBody
 }
 
 /** The exam list's headings, in the order the list draws them. */
@@ -81,11 +82,12 @@ export const QUIZ_TRACK_GROUPS: readonly QuizTrackGroup[] = [
   { key: 'FCAS', name: 'FCAS | Fellow of the Casualty Actuarial Society', org: 'CAS' },
   { key: 'ASA',  name: 'ASA | Associate of the Society of Actuaries', org: 'SOA' },
   { key: 'FSA',  name: 'FSA | Fellow of the Society of Actuaries', org: 'SOA' },
+  { key: 'FCIA', name: 'FCIA | Fellow of the Canadian Institute of Actuaries', org: 'CIA' },
 ]
 
 /** One body's tracks, each with its exams; a track with none is left out. */
 export function quizTrackGroups(
-  body: ExamBody,
+  body: GuideBody,
   exams: readonly QuizExam[] = QUIZ_EXAMS,
 ): (QuizTrackGroup & { exams: QuizExam[] })[] {
   return QUIZ_TRACK_GROUPS

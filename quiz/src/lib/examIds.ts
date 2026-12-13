@@ -61,6 +61,9 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   // Exam 9) and the reinsurance and catastrophe questions of the 2012–2019
   // Exam 8 papers, each carrying `originally_exam`.
   'Exam 9': 'CAS-9',
+  // The CIA's FCIA exams, from the papers the CIA publishes with its
+  // participants' sample solutions (`cia-f1pc-2025s-q1`, …).
+  'Exam F1PC': 'CIA-F1PC',
 }
 
 export const EXAM_ID_TO_LABEL: Record<string, string> = Object.fromEntries(

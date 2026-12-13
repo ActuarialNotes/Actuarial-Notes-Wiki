@@ -422,6 +422,17 @@ const SITTING_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-19.pdf',
     label: 'Exam & Answer Key',
   },
+
+  // ── CIA Exam F1PC — FCIA Exam 1, property and casualty ────────────────────
+  // From scripts/question_sources.json (docs/question-sources.md, Appendix C),
+  // transcribed from the paper's cia-ica.ca publication page. The October 2024
+  // paper is a PDF of the questions alone. June 2025 is a zip of the paper, its
+  // workbooks and the sample solutions, which the reader can't open, so it has
+  // no entry here (scripts/verify_paper.py finds it in the manifest).
+  'Exam F1PC|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616994&fid=616995',
+    label: 'Exam',
+  },
 }
 
 // Exam-level source PDFs, for exams with no dated papers to browse: the SOA

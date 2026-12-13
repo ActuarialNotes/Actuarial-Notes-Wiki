@@ -102,12 +102,42 @@ def question_meta(path: Path) -> dict:
 # ─── The paper table ──────────────────────────────────────────────────────────
 
 def paper_links(text: str | None = None) -> dict[tuple[str, str, str], str]:
-    """`('Exam 5', '2019', 'fall')` → the paper's URL, from the app's table."""
+    """`('Exam 5', '2019', 'fall')` → the paper's URL, from the app's table.
+
+    Read from the vault (no `text`), a CIA paper the app's table can't hold, a
+    zip of the paper, its workbooks and the sample solutions, comes from the
+    source manifest instead (`manifest_papers`)."""
+    out: dict[tuple[str, str, str], str] = {}
     if text is None:
         text = PDF_LINKS.read_text(encoding="utf-8") if PDF_LINKS.is_file() else ""
-    out: dict[tuple[str, str, str], str] = {}
+        out.update(manifest_papers())
     for m in re.finditer(r"'(Exam [^|']+)\|(\d{4})\|(\w+)':\s*\{\s*url:\s*'([^']+)'", text):
         out[(m.group(1), m.group(2), m.group(3).lower())] = m.group(4)
+    return out
+
+
+MONTHS = ("january february march april may june july august september october "
+          "november december").split()
+
+
+def manifest_papers(path: Path | None = None) -> dict[tuple[str, str, str], str]:
+    """The CIA's papers in scripts/question_sources.json, keyed as the bank files
+    them: `June 2025` → ('Exam F1PC', '2025', 'spring'), a sitting from August on
+    `fall` (scripts/cia_extract.py's `--session`)."""
+    path = path or REPO_ROOT / "scripts" / "question_sources.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    docs = data["documents"] if isinstance(data, dict) else data
+    out: dict[tuple[str, str, str], str] = {}
+    for d in docs:
+        if d.get("body") != "CIA" or not d.get("id", "").endswith("-paper"):
+            continue
+        m = re.fullmatch(r"(\w+) (\d{4})", d.get("sitting", "").strip())
+        if not m or m.group(1).lower() not in MONTHS:
+            continue
+        session = "spring" if MONTHS.index(m.group(1).lower()) < 7 else "fall"
+        out.setdefault((f"Exam {d['exam']}", m.group(2), session), d["url"])
     return out
 
 

@@ -61,7 +61,7 @@
     {"page": "Exam ACIA-CAPSTONE (CIA).md", "exam_id": "ACIA-CAPSTONE", "wiki_id": "acia-capstone", "progress_key": "CIA-ACIA-CAPSTONE", "body": "CIA", "bank": null, "status": "development", "weighted": false},
     {"page": "PC-M1 (CIA).md", "exam_id": "PC-M1", "wiki_id": "pc-m1", "progress_key": "CIA-PC-M1", "body": "CIA", "bank": null, "status": "development", "weighted": false},
     {"page": "PC-M2 (CIA).md", "exam_id": "PC-M2", "wiki_id": "pc-m2", "progress_key": "CIA-PC-M2", "body": "CIA", "bank": null, "status": "development", "weighted": false},
-    {"page": "Exam F1PC (CIA).md", "exam_id": "F1PC", "wiki_id": "f1pc-1", "progress_key": "CIA-F1PC", "body": "CIA", "bank": null, "status": "development"},
+    {"page": "Exam F1PC (CIA).md", "exam_id": "F1PC", "wiki_id": "f1pc-1", "progress_key": "CIA-F1PC", "body": "CIA", "bank": "exam-f1pc", "status": "development"},
     {"page": "Exam F2PC (CIA).md", "exam_id": "F2PC", "wiki_id": "f2pc-1", "progress_key": "CIA-F2PC", "body": "CIA", "bank": null, "status": "development"},
     {"page": "Exam F3PC (CIA).md", "exam_id": "F3PC", "wiki_id": "f3pc-1", "progress_key": "CIA-F3PC", "body": "CIA", "bank": null, "status": "development"},
     {"page": "ILA-M1 (CIA).md", "exam_id": "ILA-M1", "wiki_id": "ila-m1", "progress_key": "CIA-ILA-M1", "body": "CIA", "bank": null, "status": "development", "weighted": false},

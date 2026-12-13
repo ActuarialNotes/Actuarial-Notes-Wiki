@@ -300,6 +300,35 @@ each track's F1, F2 and F3, property and casualty first. Ids `cia-<exam>-<year><
 zips' contents were not read (only F3PC's file list was), so the first task is opening all of
 them and recording which questions have a sample solution.
 
+**Opened, 13 Dec 2026.** All 36 manifest documents were fetched and matched their sha256. Fifteen
+papers come with the CIA's sample solutions: the May 2025 Capstone, F1FIE Spring 2025 (the
+"June 2025" FIE zip is the same paper with no solutions), F2FIE Fall 2025, and for GB, ILA, PC
+and RET the June 2025 F1, the Fall 2025 F2 and the April 2025 F3. Every 2024 sitting (the
+September 2024 Capstone and the F1/F2 papers, F2's with Excel answer sheets) and F3FIE May 2025
+are questions alone, and stay out of the bank until a solution is published (D34). The May 2025
+Capstone's R data set is not published, so its data questions can't be sat as printed.
+
+**The converter**, `scripts/cia_extract.py` (tests `scripts/test_cia_extract.py`). The other
+converters read one PDF; a CIA paper is a zip of the paper (English, then French), the sample
+solutions PDF, a blank candidate answer workbook and a solutions workbook. It reads the English
+half of the paper through `pdf_extract.py`'s page reader, splits it into questions, lettered parts
+and `i.`/`ii.` sub-parts (a sub-part stays inside its lettered part, the parser's unit), and
+takes each part's printed solution. A solution that says "Please see the … tab" is filled with
+that tab's cells as Excel shows them (number formats kept, nothing computed), only the cells
+below the yellow answer marker that differ from the blank sheet. A table the paper leaves to the
+answer workbook (F1PC Q7's claims, Q8's industry loss distribution) is placed where the paper
+names its tab. Each explanation opens with the CIA's own caveat that participants' answers are
+unedited, in their original language (many are in French), and may be wrong; a part with none
+says "No solutions deemed sufficient were available.", the CIA's words. Only the topic, the
+learning objective, the difficulty and the concepts are judged, in a decisions file per paper
+(`scripts/cia_decisions/<manifest id>.json`).
+
+**Converted:** F1PC June 2025 (`questions/exam-f1pc`, `cia-f1pc-2025s-q1`…`q10`, 80 points;
+nine parts have no published solution). The bank is wired into the app as `Exam F1PC`
+(`CIA-F1PC`, the FCIA track in the quiz builder, the CIA as a Source), and the exam stays in
+development. Next: the fourteen other solved papers, PC's first (F2PC Fall 2025, F3PC April
+2025). D36 (the CIA as a publisher on screen) and D37 (the order) are still open.
+
 ### Step 5. What stays vault-written
 
 PCPA (already Phase 2's), and question sets on the concepts of the requirements that have no

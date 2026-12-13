@@ -45,7 +45,7 @@ import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { bankLabelFor } from '@/lib/examIds'
 import { SEARCH_FIELD_ID } from '@/components/nav/HeaderSearch'
 import type { AppPage } from '@/lib/appPages'
-import { TOOLS_ENABLED } from '@/lib/featureFlags'
+import { TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
 import { PLACES } from '@/lib/places'
 import { kindOrder, opensWithoutFocus, searchContextOf, type SearchContext, type SearchKind } from '@/lib/searchContext'
 import { AREAS, TOOLS, toolPath, toolSearchText } from '@/lib/tools'
@@ -126,8 +126,12 @@ function useSearchFocus(context: SearchContext): { focus: SearchFocus; syllabus:
   }, [active, syllabi, context.examFile, context.bank])
 }
 
-/** Every tool, as the search reads it. None while the Tools page is off. */
-const SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED
+/**
+ * Every tool, as the search reads it. None while the Tools page is off, or
+ * while the tools are kept off the app's lists (`TOOLS_LISTED`): the search
+ * then has no Tools tab and finds no tool.
+ */
+const SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED && TOOLS_LISTED
   ? TOOLS.map(t => ({
       id: t.id,
       name: t.name,
@@ -165,7 +169,9 @@ export default function Search() {
   const entryStateRef = useRef(entryState)
   entryStateRef.current = entryState
   const state = useMemo(() => searchStateFromParams(searchParams), [searchParams])
-  const { tab, facets, onExams } = state
+  const { facets, onExams } = state
+  // An old `?tab=tools` link lands on All while the tools are hidden.
+  const tab = state.tab === 'tools' && SEARCH_TOOLS.length === 0 ? 'all' : state.tab
   const from = state.from
   // The page the search was opened from (lib/searchContext.ts).
   const context = useMemo(() => searchContextOf(from), [from])

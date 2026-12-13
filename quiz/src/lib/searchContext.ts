@@ -17,6 +17,7 @@
  */
 
 import { foldText } from './appSearch'
+import { TOOLS_LISTED } from './featureFlags'
 import { placeOf, type PlaceId } from './places'
 import { RESOURCES_ROUTE, examDisplayName } from './wikiRoutes'
 
@@ -148,14 +149,14 @@ export function placeShown(pathname: string, search: string): PlaceId | null {
  *   - Resources (the shelf or a resource's page): resources, on the shelf's
  *     exam (`?exam=`, else `focusExam`, "Exam P-1"; none for `?exam=all`).
  *   - Anywhere else in Learn: concepts.
- *   - Apply: tools.
+ *   - Apply: tools (All while the tools are hidden, `TOOLS_LISTED`).
  *   - Anywhere else: All, with the page's own exam leading.
  */
 export function headerSearchHref(from: string, bank: string | null, focusExam: string | null = null): string {
   const [path = '/', query = ''] = from.split('#')[0]!.split('?')
   const place = placeOf(path)
   if (place === 'practice') return searchHref(from, '', { tab: 'questions', exam: bank })
-  if (place === 'apply') return searchHref(from, '', { tab: 'tools' })
+  if (place === 'apply') return TOOLS_LISTED ? searchHref(from, '', { tab: 'tools' }) : searchHref(from)
   if (place !== 'learn') return searchHref(from)
   const params = new URLSearchParams(query)
   if (path === RESOURCES_ROUTE || path.startsWith('/wiki/resource/')) {

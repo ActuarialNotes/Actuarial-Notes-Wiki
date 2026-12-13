@@ -6,6 +6,9 @@
 // exam leads, which kind comes first under All and what is offered before
 // anything is typed (lib/searchContext.ts). This page draws them.
 //
+// A concept or resource opens in the reader over the search, its row marked
+// while it is read; Previous and Next walk the tab's concepts and resources.
+//
 // Four tabs with counts. All shows each kind's first few results and a row for
 // the rest; Questions adds the question filters, a box on every question to
 // pick it, and ends in the screen's one filled button: the picked questions,
@@ -13,7 +16,7 @@
 // Practice button opens this tab on the concept's questions.
 
 import { PRACTICE_EXAM_KEY } from '@/lib/practiceHome'
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Calculator, ChevronRight, GraduationCap, History, LayoutGrid, Play, Search as SearchIcon, X } from 'lucide-react'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
@@ -31,6 +34,7 @@ import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useActionBarHeight } from '@/hooks/useActionBarHeight'
 import { useAllQuestions } from '@/hooks/useAllQuestions'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
+import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { usePagedList } from '@/hooks/usePagedList'
 import { useQuestionAttempts } from '@/hooks/useQuestionAttempts'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
@@ -81,7 +85,7 @@ import { cn } from '@/lib/utils'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { buildWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
-import { FROM_SEARCH, examDisplayName, pathToEntryRef, wikiRoute } from '@/lib/wikiRoutes'
+import { FROM_SEARCH, examDisplayName, pathToEntryRef, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 
 /** The filters the Questions tab offers. Results span exams, so Exam is one of them. */
 const QUESTION_FACETS_SHOWN: readonly QuestionFacet[] = ['difficulty', 'type', 'source', 'exam', 'sitting']
@@ -135,6 +139,23 @@ const SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED
 
 /** How long the field is left alone before what it holds is written to the address. */
 const ADDRESS_SETTLE_MS = 200
+
+/** What a concept or resource row opens in the reader. */
+function conceptRef(c: ConceptResult): WikiEntryRef {
+  return pathToEntryRef(c.item.path) ?? { kind: 'concept', name: c.item.name }
+}
+function resourceRef(r: ResourceResult): WikiEntryRef {
+  return pathToEntryRef(r.item.path) ?? { kind: 'resource', name: r.item.name }
+}
+/** One key per page, for finding a row from the reader's walk. */
+function refKey(ref: WikiEntryRef): string {
+  return `${ref.kind}:${ref.name.toLowerCase()}`
+}
+
+/** A plain left click opens the reader; a modified or middle click keeps the link (a new tab). */
+function opensHere(e: MouseEvent): boolean {
+  return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
+}
 
 export default function Search() {
   const navigate = useNavigate()
@@ -329,10 +350,25 @@ export default function Search() {
     navigate(`${url.pathname}${url.search}`)
   }
 
-  const conceptRow = (c: ConceptResult) => (
-    <ConceptRow key={c.item.path} result={c} query={query} level={levelOf(c.item.name)} />
-  )
-  const resourceRow = (r: ResourceResult) => <ResourceRow key={r.item.path} result={r} query={query} />
+  const conceptRow = (c: ConceptResult) => {
+    const ref = conceptRef(c)
+    return (
+      <ConceptRow
+        key={c.item.path}
+        result={c}
+        query={query}
+        level={levelOf(c.item.name)}
+        open={openKey === refKey(ref)}
+        onOpen={() => openInReader(ref)}
+      />
+    )
+  }
+  const resourceRow = (r: ResourceResult) => {
+    const ref = resourceRef(r)
+    return (
+      <ResourceRow key={r.item.path} result={r} query={query} open={openKey === refKey(ref)} onOpen={() => openInReader(ref)} />
+    )
+  }
   const toolRow = (t: ToolResult) => <ToolRow key={t.tool.id} result={t} query={query} />
   const questionRow = (r: QuestionResult) => (
     <QuestionRow
@@ -388,6 +424,49 @@ export default function Search() {
   }
   const order = kindOrder(context, query, results.pages)
 
+  // A concept or resource opens in the reader over the search, and Previous
+  // and Next walk the concepts and resources the tab shows, in its order.
+  const walk = useMemo((): WikiEntryRef[] => {
+    if (tab === 'concepts') return results.concepts.map(conceptRef)
+    if (tab === 'resources') return results.resources.map(resourceRef)
+    if (tab !== 'all') return []
+    return order.flatMap(kind =>
+      kind === 'concepts' ? concepts.shown.map(conceptRef)
+      : kind === 'resources' ? resources.shown.map(resourceRef)
+      : [],
+    )
+  }, [tab, results.concepts, results.resources, order, concepts.shown, resources.shown])
+  const [ownWalk, setOwnWalk] = useState<WikiEntryRef[] | null>(null)
+  const openInReader = (ref: WikiEntryRef) => {
+    const key = refKey(ref)
+    const list = walk.some(r => refKey(r) === key) ? walk : [ref]
+    setOwnWalk(list)
+    useConceptPopup.getState().openAt(list, list.findIndex(r => refKey(r) === key), null, null, null, { walk: 'corpus' })
+  }
+  // The row being read in the reader, while the reader walks this search's results.
+  const readerOpen = useConceptPopup(s => s.open)
+  const readerList = useConceptPopup(s => s.list)
+  const readerIndex = useConceptPopup(s => s.index)
+  const reading = readerOpen && ownWalk !== null && readerList === ownWalk ? readerList[readerIndex] : undefined
+  const openKey = reading ? refKey(reading) : null
+
+  // A walk past the rows drawn so far draws the next page of them.
+  const { shown: conceptsShown, remaining: conceptsLeft, showMore: moreConcepts } = pagedConcepts
+  const { shown: resourcesShown, remaining: resourcesLeft, showMore: moreResources } = pagedResources
+  useEffect(() => {
+    if (!openKey) return
+    if (tab === 'concepts' && conceptsLeft > 0 && !conceptsShown.some(c => refKey(conceptRef(c)) === openKey)) moreConcepts()
+    if (tab === 'resources' && resourcesLeft > 0 && !resourcesShown.some(r => refKey(resourceRef(r)) === openKey)) moreResources()
+  }, [openKey, tab, conceptsShown, conceptsLeft, moreConcepts, resourcesShown, resourcesLeft, moreResources])
+  // And the row being read is kept in sight above the reader.
+  useEffect(() => {
+    if (!openKey) return
+    const frame = requestAnimationFrame(() => {
+      resultsRef.current?.querySelector<HTMLElement>('[data-search-open="true"]')?.scrollIntoView({ block: 'nearest' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [openKey, conceptsShown, resourcesShown, resultsRef])
+
   // Offered before anything is typed: what the page it was opened from is about.
   const suggestions = useMemo(() => {
     const rows: { key: string; label: string; next: Partial<SearchState> }[] = []
@@ -441,7 +520,11 @@ export default function Search() {
       className={cn(GROUND, 'min-h-screen')}
       onKeyDown={e => handleResultKeys(e, inputRef.current, { enterOpens: tab !== 'questions', onEnter: remember })}
     >
-      <div className={cn('mx-auto w-full max-w-xl px-5', showPractice ? 'pb-36' : 'pb-16')}>
+      <div
+        className={cn('mx-auto w-full max-w-xl px-5', showPractice ? 'pb-36' : 'pb-16')}
+        // The last rows can still be scrolled up above the reader.
+        style={readerOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
+      >
         {/* The field and the tabs stay in reach however far the results run. */}
         <div className="sticky top-0 z-30 -mx-5 bg-ground px-5 pb-2 pt-3">
           <div className="flex items-center gap-2">
@@ -734,13 +817,26 @@ function Section({
   )
 }
 
+/** The row being read in the reader, marked like the exam page's open pill. */
+const OPEN_ROW = 'bg-foreground/10'
+/** Kept clear of the reader below it when scrolled into sight. */
+const OPEN_SCROLL = { scrollMarginBottom: 'calc(var(--concept-split-height, 0px) + 1rem)' }
+
 /**
- * A concept among the results. It opens on its exam's study guide, where the
- * page scrolls to it, lights its pill and opens it in the reader
- * (pages/wiki/WikiExam.tsx, `?concept=`); a concept on no syllabus opens on
- * its own page.
+ * A concept among the results. Pressed, it opens in the reader over the
+ * search, and Previous and Next walk the results. Its link (a new tab) is its
+ * exam's study guide, where the page scrolls to it, lights its pill and opens
+ * it in the reader (pages/wiki/WikiExam.tsx, `?concept=`); a concept on no
+ * syllabus links to its own page.
  */
-function ConceptRow({ result, query, level }: { result: ConceptResult; query: string; level: MasteryState }) {
+function ConceptRow({ result, query, level, open, onOpen }: {
+  result: ConceptResult
+  query: string
+  level: MasteryState
+  /** Being read in the reader: the row is marked. */
+  open: boolean
+  onOpen: () => void
+}) {
   const place = conceptPlaceLine(result)
   const inPlan = useInTodaysPlan()
   const ref = pathToEntryRef(result.item.path) ?? { kind: 'concept' as const, name: result.item.name }
@@ -753,7 +849,11 @@ function ConceptRow({ result, query, level }: { result: ConceptResult; query: st
         to={href}
         state={FROM_SEARCH}
         data-result
-        className={cn('flex min-h-14 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}
+        data-search-open={open || undefined}
+        aria-current={open || undefined}
+        onClick={e => { if (opensHere(e)) { e.preventDefault(); onOpen() } }}
+        style={open ? OPEN_SCROLL : undefined}
+        className={cn('-mx-2 flex min-h-14 items-center gap-3 rounded-lg px-2 py-1.5 transition-colors', open && OPEN_ROW, ROW_FOCUS, ROW_SCROLL)}
       >
         <LevelSquare state={level} size="sm" today={inPlan(result.item.name)} />
         <span className="flex min-w-0 flex-1 flex-col">
@@ -789,13 +889,22 @@ function ExamRow({ result, query }: { result: ExamResult; query: string }) {
   )
 }
 
-function ResourceRow({ result, query }: { result: ResourceResult; query: string }) {
+function ResourceRow({ result, query, open, onOpen }: { result: ResourceResult; query: string; open: boolean; onOpen: () => void }) {
   const { item } = result
   const ref = pathToEntryRef(item.path) ?? { kind: 'resource' as const, name: item.name }
   const meta = resourceMetaLine(result)
   return (
     <li className={ROW_RULE} data-flip={`resource:${item.path}`}>
-      <Link to={wikiRoute(ref)} state={FROM_SEARCH} data-result className={cn('flex min-h-16 items-center gap-3 rounded-lg py-2', ROW_FOCUS, ROW_SCROLL)}>
+      <Link
+        to={wikiRoute(ref)}
+        state={FROM_SEARCH}
+        data-result
+        data-search-open={open || undefined}
+        aria-current={open || undefined}
+        onClick={e => { if (opensHere(e)) { e.preventDefault(); onOpen() } }}
+        style={open ? OPEN_SCROLL : undefined}
+        className={cn('-mx-2 flex min-h-16 items-center gap-3 rounded-lg px-2 py-2 transition-colors', open && OPEN_ROW, ROW_FOCUS, ROW_SCROLL)}
+      >
         {item.coverImage ? (
           <img
             src={item.coverImage}

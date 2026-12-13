@@ -64,7 +64,7 @@ test.describe('search', () => {
     await expect(page.getByRole('tab', { name: /^Concepts/ })).toHaveAttribute('aria-selected', 'true')
   })
 
-  test('a result is not where Learn opens, and a concept opens on its study guide', async ({ page }) => {
+  test('a result is not where Learn opens, and a concept opens in the reader over the search', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/search?q=p-004&tab=questions')
     const studyGuides = page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' })
@@ -81,12 +81,21 @@ test.describe('search', () => {
     await studyGuides.click()
     await expect(page).toHaveURL(/\/wiki$/)
 
-    // A concept opens on its exam's study guide, lit there and in the reader.
-    await page.goto('/search?q=bayes+theorem&tab=concepts')
-    await page.locator('main a[data-result]').first().click()
-    await expect(page).toHaveURL(/\/wiki\/exam\/.*concept=Bayes/)
-    await expect(page.locator('[data-pill="Bayes Theorem"]')).toHaveAttribute('aria-current', 'true', { timeout: 30_000 })
-    await expect(page.getByTestId('practice-button')).toBeVisible()
+    // A concept opens in the reader over the search, its row marked; Next walks the results.
+    await page.goto('/search?q=probability&tab=concepts')
+    const rows = page.locator('#search-results a[data-result]')
+    await rows.first().click()
+    await expect(page).toHaveURL(/\/search\?/)
+    const reader = page.getByRole('complementary', { name: /^Concept:/ })
+    await expect(reader).toBeVisible({ timeout: 30_000 })
+    await expect(rows.first()).toHaveAttribute('aria-current', 'true')
+    await reader.getByRole('button', { name: 'Next' }).click()
+    await expect(rows.nth(1)).toHaveAttribute('aria-current', 'true')
+    await expect(rows.first()).not.toHaveAttribute('aria-current', 'true')
+    await page.keyboard.press('ArrowLeft')
+    await expect(rows.first()).toHaveAttribute('aria-current', 'true')
+    // Its link is still the study guide, for a new tab.
+    await expect(rows.first()).toHaveAttribute('href', /\/wiki\//)
   })
 
   test('the tabs count what the query found, and All shows each kind', async ({ page }) => {

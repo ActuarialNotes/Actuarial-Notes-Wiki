@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, ChevronRight, Lock, Maximize2, Minimize2 } from 'lucide-react'
 import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
-import { useConceptPopup, useConceptPopupMounts } from '@/hooks/useConceptPopup'
+import { newConceptPopupMountId, useConceptPopup, useConceptPopupMounts } from '@/hooks/useConceptPopup'
 import { SPLIT_MIN_PX, useSplitHeight } from '@/hooks/useSplitHeight'
 import { useDragToClose } from '@/hooks/useDragToClose'
 import { PANE_SHELL, SheetHandle } from '@/components/ui/SheetHandle'
@@ -63,9 +63,14 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
   noPractice?: boolean
 } = {}) {
   const mount = useConceptPopupMounts(s => s.mount)
-  useEffect(() => (fallback ? undefined : mount()), [fallback, mount])
+  const [mountId] = useState(newConceptPopupMountId)
+  useEffect(() => (fallback ? undefined : mount(mountId)), [fallback, mount, mountId])
+  // Another page's reader mounted after this one (the search, laid over this
+  // page) is the one on screen: this one stands down.
+  const covered = useConceptPopupMounts(s => !fallback && s.top !== null && s.top !== mountId)
   const raised = useConceptPopup(s => s.raised)
-  const { open, list, index, pages, pageIndex, occurrences, occurrenceIndex, objectives, walkKind, navigate, pushPage, focusPage, closePage, close, dashboardContext, setDashboardFilter } = useConceptPopup()
+  const { open: storeOpen, list, index, pages, pageIndex, occurrences, occurrenceIndex, objectives, walkKind, navigate, pushPage, focusPage, closePage, close, dashboardContext, setDashboardFilter } = useConceptPopup()
+  const open = storeOpen && !covered
   const current: WikiEntryRef | undefined = list[index]
   const activePage: StackPageRef | undefined = pages[pageIndex]
   const { height, resize } = useSplitHeight()
@@ -225,6 +230,8 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
   // Publish the pane's height to the layout so it can reserve space below
   // the main column. Cleaned up on close.
   useEffect(() => {
+    // A reader stood down leaves the layout to the one on screen.
+    if (covered) return
     const root = document.documentElement
     if (open) {
       root.style.setProperty('--concept-split-height', `${height}px`)
@@ -237,7 +244,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
       root.style.removeProperty('--concept-split-height')
       delete root.dataset.conceptSplitOpen
     }
-  }, [open, height])
+  }, [open, height, covered])
 
   // Focus mode covers the whole viewport, so lock the page behind it the same
   // way the Flashcards focus mode does.
@@ -250,12 +257,12 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
   // Reset focus view when popup closes, and forget where each page was read up
   // to — the trail is gone with it, so those offsets belong to nothing.
   useEffect(() => {
-    if (!open) {
+    if (!storeOpen) {
       setFocusMode(false)
       clearPageScrollMemory()
       setListenReading(false)
     }
-  }, [open])
+  }, [storeOpen])
 
   // The syllabus's chapters for the footer's bar, built from whatever sequence
   // it is walking — the deduped concept list, or the document-ordered mentions

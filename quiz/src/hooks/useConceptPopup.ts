@@ -353,17 +353,33 @@ export function openConceptOverlay(names: string[], index = 0, options: { raised
 }
 
 /**
- * How many pages have a reader of their own on screen. The app's root keeps
- * one for every page that has none (`components/ConceptPopupHost.tsx`), so a
- * concept can be opened from anywhere.
+ * The readers pages have on screen, in the order they were mounted. The app's
+ * root keeps one for every page that has none (`components/ConceptPopupHost.tsx`),
+ * so a concept can be opened from anywhere. Only the newest draws: the search,
+ * laid over a page with a reader of its own, opens concepts in its reader, and
+ * the one beneath must not draw a second pane or answer the arrows too.
  */
-export const useConceptPopupMounts = create<{ count: number; mount: () => () => void }>(set => ({
+let nextMountId = 1
+export const useConceptPopupMounts = create<{ count: number; top: number | null; ids: number[]; mount: (id: number) => () => void }>(set => ({
   count: 0,
-  mount: () => {
-    set(s => ({ count: s.count + 1 }))
-    return () => set(s => ({ count: s.count - 1 }))
+  top: null,
+  ids: [],
+  mount: id => {
+    set(s => {
+      const ids = [...s.ids, id]
+      return { ids, count: ids.length, top: id }
+    })
+    return () => set(s => {
+      const ids = s.ids.filter(i => i !== id)
+      return { ids, count: ids.length, top: ids.length ? ids[ids.length - 1]! : null }
+    })
   },
 }))
+
+/** A reader's own id, for `useConceptPopupMounts`. */
+export function newConceptPopupMountId(): number {
+  return nextMountId++
+}
 
 /**
  * A full-screen dialog that would cover the reader (the concept's questions,

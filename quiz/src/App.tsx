@@ -162,7 +162,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/you') return loadYou()
   if (route === '/you/league') return loadLeague()
   if (route === '/you/stickers') return loadStickers()
-  if (route === '/you/about') return loadAbout()
+  if (route === '/you/about' || route.startsWith('/you/about/')) return loadAbout()
   if (route === '/search') return loadSearch()
   if (route === '/papers') return loadPastPapers()
   if (route === '/practice/history') return loadQuizHistory()
@@ -595,6 +595,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/you/league" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><League /></Suspense></ErrorBoundary>} />
                 <Route path="/you/stickers" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Stickers /></Suspense></ErrorBoundary>} />
                 <Route path="/you/about" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
+                <Route path="/you/about/:section" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
                 <Route path="/upgrade" element={<Suspense fallback={<WikiFallback />}><Upgrade /></Suspense>} />
                 {/* The Store: real products, each bought on its seller's own
                     page. The gem shop is a corner of it. */}

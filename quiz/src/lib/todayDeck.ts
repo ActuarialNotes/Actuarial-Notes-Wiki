@@ -105,3 +105,11 @@ export function openingDeck(deck: TodayDeckNames, mineAsked: boolean): 'today' |
   if (mineAsked) return 'mine'
   return deck.learn.length + deck.review.length > 0 ? 'today' : 'mine'
 }
+
+/** Today's deck's size in words: "Today", "Today · 1 of 3", "Today · Done". */
+export function todayDeckLabel(deck: TodayDeckNames, got: ReadonlySet<string>): string {
+  const all = [...deck.learn, ...deck.review]
+  if (all.length === 0) return 'Today'
+  if (todayDeckDone(deck, got)) return 'Today · Done'
+  return `Today · ${gotCount(all, got)} of ${all.length}`
+}

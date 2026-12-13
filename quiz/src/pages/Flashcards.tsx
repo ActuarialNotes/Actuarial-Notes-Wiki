@@ -50,6 +50,7 @@ import {
   gotCount,
   openingDeck,
   readTodayDeck,
+  todayDeckLabel,
   readTodayGot,
   saveTodayGot,
   todayDeckDone,
@@ -1097,7 +1098,7 @@ function FlashcardsDeck() {
     <DeckSwitch
       value={deck}
       onChange={next => { setDeckPick(next); resetActiveIndex() }}
-      todayLabel={todayTotal === 0 ? 'Today' : todayIsDone ? 'Today · Done' : `Today · ${todayGotN} of ${todayTotal}`}
+      todayLabel={todayDeckLabel(todayNames, todayGot)}
       // The count of the deck in view, as Practice's Flashcards card counts it:
       // the exam in focus's cards, or every card when All exams is chosen.
       mineLabel={`My deck · ${viewScope === 'exam' && focusExam ? examCardCount : cards.length}`}

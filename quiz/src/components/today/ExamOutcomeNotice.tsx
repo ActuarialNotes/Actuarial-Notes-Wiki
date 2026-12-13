@@ -1,8 +1,10 @@
 // "How did Exam P go?" (roadmap L18, decision D34): a notice on Today, once an
 // exam date the reader set has gone by (from the published results date where
 // there is one). Asked once per exam date; the answer is private, and no score
-// is asked for. What comes after follows the answer: a pass can be marked as
-// passed, and a reader sitting it again picks the next date. The rule is
+// is asked for. What comes after follows the answer: a pass is celebrated and
+// can be marked as passed, and a reader who didn't sit can pick a new date. A
+// reader who didn't pass is asked nothing more (the maintainer, 2026-12-13:
+// asking when they'll sit again presumes they will). The rule is
 // lib/examOutcome.ts; the record is hooks/useExamOutcomes.ts.
 
 import { useMemo, useState, type ReactNode, type SVGProps } from 'react'
@@ -82,9 +84,7 @@ export function ExamOutcomeNotice({
             </button>
           }
         >
-          {error
-            ? `${name} wasn't changed. Check your connection and try again.`
-            : 'Marked as passed, it moves from Your exams to Completed.'}
+          {error ? `${name} wasn't changed. Check your connection and try again.` : null}
         </Notice>
         </PassCelebration>
       )
@@ -93,7 +93,7 @@ export function ExamOutcomeNotice({
       <Notice
         className={className}
         testId="exam-outcome-next"
-        title={after.outcome === 'did-not-sit' ? `When will you sit ${name}?` : `When will you sit ${name} again?`}
+        title={`When will you sit ${name}?`}
         onDismiss={() => setAfter(null)}
         actions={
           <button
@@ -112,7 +112,7 @@ export function ExamOutcomeNotice({
   const name = nameOf(question.examId)
   const choose = (outcome: ExamOutcome | 'waiting') => {
     answer(question, outcome, results(question.examId, question.examDate))
-    if (outcome === 'passed' || outcome === 'not-passed' || outcome === 'did-not-sit') setAfter({ q: question, outcome })
+    if (outcome === 'passed' || outcome === 'did-not-sit') setAfter({ q: question, outcome })
   }
 
   return (

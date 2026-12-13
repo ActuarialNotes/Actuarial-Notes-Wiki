@@ -37,7 +37,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { daysBetween, todayISO } from '@/lib/studyPlan'
 import CreditWays from '@/components/credits/CreditWays'
 import { hasCreditWays } from '@/lib/examCreditClaims'
-import { useCreditChecker } from '@/stores/creditChecker'
+import { useYourPath } from '@/stores/yourPath'
 import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
 import { examFootNotes, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
 import { examStatus } from '@/lib/examStatus'
@@ -138,7 +138,7 @@ function WikiExamPage() {
   // where the page was left (lib/routeScrollMemory.ts).
 
   const progressKey = useMemo(() => examProgressKeyFromFile(examFileName), [examFileName])
-  const showCreditChecker = useCreditChecker(s => s.show)
+  const showPath = useYourPath(s => s.show)
   const { user } = useAuth()
   const { progress, targetDates, focusId, setFocusId } = useExamProgress()
   // The page's own id (`P-1`, `6C`). An address that names one of the reader's
@@ -609,8 +609,8 @@ function WikiExamPage() {
               <FootRow label="Ways to get credit" open={openRow === 'Ways to get credit'} onToggle={() => toggleRow('Ways to get credit')}>
                 <div className="pb-4" data-testid="credit-ways">
                   <CreditWays id={progressKey} />
-                  <button type="button" onClick={showCreditChecker} className="mt-3 text-[15px] font-semibold underline underline-offset-2" data-testid="check-what-you-hold">
-                    Check what you hold
+                  <button type="button" onClick={() => showPath({ kind: 'ways', id: progressKey })} className="mt-3 text-[15px] font-semibold underline underline-offset-2" data-testid="check-what-you-hold">
+                    Have it? Add it to Your path
                   </button>
                 </div>
               </FootRow>

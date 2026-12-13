@@ -503,7 +503,12 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   (`lib/routeFinder.ts`). Only Canada brings in the CIA's pathways. The retired exams are the
   SOA's and the CAS's transition tables, transcribed with their sources (`data/retiredExams.ts`:
   MLC, C, MFE, STAM, LTAM, IFM, the old FSA exams, Exam S, Exam 4 and the rest); one saves as a
-  credit under its row's rule. You has a *Your route* row. Still open: cross-body exam credit.
+  credit under its row's rule. **One connected Your path (2026-12-13)**, after the maintainer's
+  review: Settings' and You's *Your path* row open the credential, Completed, Add and What's left in
+  one popup; Add starts from what the reader did (a retired exam is found by its code and says what
+  it counts for, `lib/creditSearch.ts`), each requirement lists its ways, and the route finder is
+  *Help me choose* on the credential view, reading what is done instead of asking. Still open:
+  cross-body exam credit.
 
 - **L35: quiz history (asked for and built 2026-12-09, Pro).** Every quiz the reader finishes, in a
   table on a wide screen and by day on a phone: kind (Today's session, Quiz, Practice Exam), exam,

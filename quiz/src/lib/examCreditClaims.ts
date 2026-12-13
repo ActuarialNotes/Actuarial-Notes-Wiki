@@ -113,6 +113,12 @@ export function parseCreditRecord(raw: unknown): CreditRecord {
   return { credits, designations, start, societies, field, region, retired, candidateOf, accredited, university, courses }
 }
 
+/** The checker's answers on their own, for a save that keeps them as they are. */
+export function answersOf(record: CreditRecord): CreditAnswers {
+  const { start, societies, field, region, retired, candidateOf, accredited, university, courses } = record
+  return { start, societies, field, region, retired, candidateOf, accredited, university, courses }
+}
+
 export function isEmptyRecord(record: CreditRecord): boolean {
   return sameRecord(record, EMPTY_RECORD)
 }
@@ -322,30 +328,64 @@ export function completedItems(
     })
 }
 
-/**
- * The requirements Add offers, less what is already done: the reader's track
- * by its sections, then whatever the other tracks add (the VEEs, the modules,
- * the CIA's requirements), under each track's designation.
- */
-export function addableRequirements(
-  trackKey: string | null,
-  done: ReadonlySet<string>,
-): { label: string; items: { id: string; name: string }[] }[] {
-  const track = TRACKS.find(t => t.key === trackKey) ?? TRACKS[0]
-  const seen = new Set<string>(track.sections.flatMap(s => s.items.map(i => i.id)))
-  const sections = track.sections.map(s => ({ label: s.label, ids: s.items.map(i => i.id) }))
-  for (const other of TRACKS) {
-    if (other === track) continue
-    const ids = other.sections.flatMap(s => s.items.map(i => i.id)).filter(id => !seen.has(id))
-    ids.forEach(id => seen.add(id))
-    if (ids.length > 0) sections.push({ label: other.label, ids })
-  }
-  return sections
-    .map(s => ({ label: s.label, items: s.ids.filter(id => !done.has(id)).map(id => ({ id, name: completedName(id) })) }))
-    .filter(s => s.items.length > 0)
+// ── Your path ───────────────────────────────────────────────────────────────
+
+/** One step of a credential: a requirement, or a pair either of which meets it. */
+export interface CredentialStep {
+  key: string
+  /** The requirements that meet it: one, or an `or` pair. Empty for the electives, which no one id meets. */
+  ids: string[]
+  name: string
+  /** The track section it is listed under. */
+  group: string
+  done: boolean
 }
 
-/** What the Settings row says: how many requirements are done, or nothing. */
-export function completedValue(count: number): string | null {
-  return count === 0 ? null : String(count)
+/**
+ * A credential's requirements as Your path counts them: every requirement of
+ * its sections (an `or` pair as one), and a fellowship's practice-area
+ * electives as one step, which the app does not count done.
+ */
+export function credentialSteps(trackKey: string | null, done: ReadonlySet<string>): CredentialStep[] {
+  const track = TRACKS.find(t => t.key === trackKey) ?? TRACKS[0]
+  const steps: CredentialStep[] = []
+  const seen = new Set<string>()
+  let electives = false
+  for (const section of track.sections) {
+    if (section.elective) { electives = true; continue }
+    for (const item of section.items) {
+      if (seen.has(item.id)) continue
+      seen.add(item.id)
+      const partner = item.or ? section.items.find(i => i.id === item.or) : undefined
+      if (partner) seen.add(partner.id)
+      const ids = partner ? [item.id, partner.id] : [item.id]
+      steps.push({
+        key: item.id,
+        ids,
+        name: ids.map(completedName).join(' or '),
+        group: section.label,
+        done: ids.some(id => done.has(id)),
+      })
+    }
+  }
+  if (electives) steps.push({ key: 'electives', ids: [], name: 'One practice-area pathway', group: 'Electives', done: false })
+  return steps
+}
+
+/** Every requirement saved as completed or held by credit. */
+export function doneSet(progress: Readonly<Record<string, string>>, credits: readonly CreditClaim[]): Set<string> {
+  const ids = new Set<string>(credits.map(c => c.id))
+  for (const [id, status] of Object.entries(progress)) if (status === 'completed') ids.add(id)
+  return ids
+}
+
+/** A credential's name on Your path: its designation, or "All exams" for the track of every exam. */
+export function credentialLabel(trackKey: string | null): string {
+  const track = TRACKS.find(t => t.key === trackKey) ?? TRACKS[0]
+  return track.key === 'DEFAULT' ? 'All exams' : track.label
+}
+
+/** What the Your path row says: the credential, and how much of it is done. */
+export function pathValue(trackKey: string | null, steps: readonly CredentialStep[]): string {
+  return `${credentialLabel(trackKey)} · ${steps.filter(s => s.done).length} of ${steps.length}`
 }

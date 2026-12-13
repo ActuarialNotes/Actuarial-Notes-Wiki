@@ -22,7 +22,6 @@ import { useExamSwitcher } from '@/stores/examSwitcher'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { readLength, saveSessionLength } from '@/hooks/useTodaySession'
 import { useExamProgress } from '@/contexts/examProgress'
-import { TRACKS } from '@/data/tracks'
 import { isAnalyticsOptedOut, setAnalyticsOptOut } from '@/lib/analytics'
 import { DAILY_PLAN_EMAIL_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
 import { openBillingPage } from '@/lib/billing'
@@ -47,16 +46,15 @@ import {
   SoundSheet,
   TextFieldSheet,
   ThemeRow,
-  TrackSheet,
 } from '@/components/you/SettingsSheets'
 import { Row, RowGroup, SwitchRow, YouScreen } from '@/components/you/rows'
-import { completedItems, completedValue, requirementOrder } from '@/lib/examCreditClaims'
-import { useCompletedSheet } from '@/stores/completedSheet'
+import { credentialSteps, doneSet, pathValue } from '@/lib/examCreditClaims'
+import { useYourPath } from '@/stores/yourPath'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { cn } from '@/lib/utils'
 
 type Sheet =
-  | 'length' | 'goal' | 'email-daily' | 'track'
+  | 'length' | 'goal' | 'email-daily'
   | 'sound' | 'ai'
   | 'name' | 'email' | 'password' | 'pro'
   | 'export' | 'reset' | 'delete'
@@ -70,11 +68,11 @@ export default function Settings() {
   const { isPro, isBetaTester, hasBilling, paymentDue, endsAtPeriodEnd, currentPeriodEnd, loading: subLoading } = useSubscription()
   const emailPrefs = useEmailPrefs()
   const { changePassword, updateProfile, resetHistory, deleteAccount, accountState } = useSettings()
-  const { examRows, progress, targetDates, selectedTrack, setSelectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
+  const { examRows, progress, targetDates, selectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
   const { exams } = useExamInFocus()
   const openAddExam = useExamSwitcher(s => s.openAdd)
   const credits = useExamCredits()
-  const showCompleted = useCompletedSheet(s => s.show)
+  const showPath = useYourPath(s => s.show)
 
   // `/settings#ai` opens AI assistants: Workflows' Run in Claude links to it.
   const { hash } = useLocation()
@@ -97,7 +95,6 @@ export default function Settings() {
   const now = new Date()
   const name = readerName(user)
   const provider = signInProvider(user)
-  const track = TRACKS.find(t => t.key === selectedTrack) ?? TRACKS[0]
   const proValue = proRowValue({ isPro, isBetaTester, hasBilling, paymentDue })
   const openExam = exams.find(s => wikiExamIdToProgressKey(s.examId) === examKey) ?? null
 
@@ -166,12 +163,11 @@ export default function Settings() {
         </RowGroup>
 
         <RowGroup title="Your path">
-          {user && <Row label="Credential" value={track.key === 'DEFAULT' ? 'All exams' : track.label} onClick={() => setSheet('track')} testId="settings-track" />}
           <Row
-            label="Completed"
-            value={completedValue(completedItems(progress, credits.record.credits, requirementOrder(selectedTrack)).length)}
-            onClick={showCompleted}
-            testId="settings-completed"
+            label="Your path"
+            value={pathValue(selectedTrack, credentialSteps(selectedTrack, doneSet(progress, credits.record.credits)))}
+            onClick={() => showPath()}
+            testId="settings-path"
           />
         </RowGroup>
 
@@ -254,7 +250,6 @@ export default function Settings() {
       {sheet === 'email-daily' && user && (
         <DailyEmailSheet email={user.email ?? ''} isPro={isPro} subscriptionLoading={subLoading} onClose={close} />
       )}
-      {sheet === 'track' && <TrackSheet selected={track.key} onPick={setSelectedTrack} onClose={close} />}
       {sheet === 'sound' && <SoundSheet onClose={close} />}
       {sheet === 'ai' && <AiAssistantsSheet onClose={close} />}
       {sheet === 'name' && user && (

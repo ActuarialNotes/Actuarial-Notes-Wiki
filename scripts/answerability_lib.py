@@ -43,6 +43,8 @@ Usage:
       --note "arithmetic: the question gives both exposures"
   python3 scripts/answerability_lib.py import-report --exam MAS-II simulations/runs/<run>/report.md
   python3 scripts/answerability_lib.py relocate --exam MAS-II [--apply --run <run>] [--json out.json]
+  python3 scripts/answerability_lib.py guard --base origin/main          # CI: no quote lost unseen
+  python3 scripts/answerability_lib.py lost --exam P --item p-12:r2 --page "Probability" --note "…"
 
 Standard library only: `publication_readiness.py --hold` runs it in CI.
 """
@@ -58,6 +60,7 @@ import re
 import sys
 from bisect import bisect_right
 from dataclasses import dataclass, field
+from typing import Callable
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -746,6 +749,191 @@ def apply_relocations(record: dict, relocations: list[Relocation], *, run: str |
     return n
 
 
+# ── the quote guard ────────────────────────────────────────────────────────
+#
+# G8 is re-read in code, but `--hold` prints it as a warning, so a page edit that takes a quoted passage off
+# its page passed CI unseen (2026-11: 2,536 quotes and twelve ready exams). The guard is §1.2 rule 13 as a
+# check: for the study pages a change touches, every requirement that some quote held before the change must
+# be held by a quote after it. What clears it is what the rule asks for — `relocate --apply`, `resolve` to the
+# passage as it reads now, or `not-required` — each an edit to the record in the same PR, which the guard reads
+# as it stands after the change. `lost` records a quote taken off on purpose (the page no longer teaches it);
+# the item stays open for G8, so the gate still counts it.
+
+
+def _page_title(rel: str, exam_title: str) -> str | None:
+    """The title a path is in one exam's view of the vault (`Pages`), or None for any other file."""
+    parts = rel.split("/")
+    if not rel.endswith(".md"):
+        return None
+    if len(parts) == 1:
+        return rel[:-3] if VL.is_syllabus_page(rel) else None
+    if len(parts) == 2 and parts[0] in ("Concepts", "Guides"):
+        return parts[1][:-3]
+    if len(parts) == 3 and parts[0] == "Guides" and parts[1] == exam_title:
+        return parts[2][:-3]
+    return None
+
+
+def _git(root: Path, *args: str) -> str:
+    import subprocess
+    return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True,
+                          text=True, encoding="utf-8").stdout
+
+
+@dataclass
+class Change:
+    """What a change did to the vault's files: the paths it touched, and each one's text before it."""
+    paths: set[str]
+    before: Callable[[str], str | None]
+
+
+def git_change(base: str, root: Path = REPO_ROOT) -> Change:
+    """Everything that differs between `base`'s merge-base with HEAD and the working tree."""
+    mb = _git(root, "merge-base", base, "HEAD").strip()
+    paths = {p for p in _git(root, "diff", "--name-only", "--no-renames", mb).splitlines() if p}
+
+    def before(rel: str) -> str | None:
+        try:
+            return _git(root, "show", f"{mb}:{rel}")
+        except Exception:
+            return None
+    return Change(paths, before)
+
+
+@dataclass
+class LostQuote:
+    bank: str
+    item: str
+    statement: str
+    page: str
+    quote: str
+
+
+def _acknowledged(req: dict, page: str, quote: str) -> bool:
+    return any(l.get("page") == page and l.get("quote") == quote for l in req.get("lost") or [])
+
+
+def guard_bank(exam: dict, record: dict, change: Change, root: Path = REPO_ROOT) -> list[LostQuote]:
+    """Every quote a change took off a page, of a requirement no quote holds after it. Only the questions G8
+    reads (served, unchanged since checked) and only requirements a quote held before the change."""
+    pages = Pages(exam, root)
+    changed: dict[str, str] = {}
+    for rel in sorted(change.paths):
+        title = _page_title(rel, pages.exam_title)
+        # A title two folders share is the one `Pages` opens; a deleted page is whichever path it had.
+        if title and (pages.paths.get(title, rel) == rel):
+            changed.setdefault(title, rel)
+    if not changed:
+        return []
+    cache: dict[tuple[str, bool], PageIndex | None] = {}
+
+    def index(title: str, after: bool) -> PageIndex | None:
+        key = (title, after)
+        if key not in cache:
+            if title in changed and not after:
+                text = change.before(changed[title])
+            elif title in pages.paths and (Path(root) / pages.paths[title]).exists():
+                text = pages.text(title)
+            else:
+                text = None
+            cache[key] = PageIndex.build(text) if text is not None else None
+        return cache[key]
+
+    def held(place: dict, after: bool) -> bool:
+        idx = index(place.get("page") or "", after)
+        return bool(idx and idx.find(place.get("quote") or "")[0])
+
+    out: list[LostQuote] = []
+    for sid, entry in sorted(record["questions"].items()):
+        places_on = [(req, p) for req in entry.get("requirements") or [] for p in _places(req)
+                     if p.get("page") in changed]
+        if not places_on:
+            continue
+        path = Path(root) / (entry.get("path") or "")
+        if not entry.get("path") or not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        if not is_served(text) or entry.get("input_hash") != input_hash(text):
+            continue
+        for req in entry.get("requirements") or []:
+            if (req.get("resolution") or {}).get("kind") == "not-required":
+                continue
+            places = _places(req)
+            if not any(p.get("page") in changed for p in places):
+                continue
+            if any(held(p, True) for p in places):
+                continue
+            for p in places:
+                if p.get("page") in changed and held(p, False) and not _acknowledged(req, p["page"], p["quote"]):
+                    out.append(LostQuote(record["bank"], f"{sid}:{req['id']}", req.get("statement", ""),
+                                         p["page"], p["quote"]))
+    return out
+
+
+def _places(req: dict) -> list[dict]:
+    places = [p for p in req.get("places") or [] if p.get("page") and p.get("quote")]
+    res = req.get("resolution") or {}
+    if res.get("kind") == "taught" and res.get("page") and res.get("quote"):
+        places.append({"page": res["page"], "quote": res["quote"]})
+    return places
+
+
+def guard(change: Change, root: Path = REPO_ROOT, records: dict[str, dict] | None = None) -> list[LostQuote]:
+    """The guard over every bank with a record."""
+    catalog = VL.load_catalog()
+    if records is None:
+        records = {}
+        for path in sorted(RECORD_DIR.glob("*.json")):
+            with open(path, encoding="utf-8") as fh:
+                rec = json.load(fh)
+            records[rec["bank"]] = rec
+    out: list[LostQuote] = []
+    for bank, record in sorted(records.items()):
+        exam = next((e for e in catalog if e.get("bank") == bank), None)
+        if exam:
+            out.extend(guard_bank(exam, record, change, root))
+    return out
+
+
+def lose(record: dict, exam: dict, item: str, *, page: str, note: str, run: str | None = None,
+         root: Path = REPO_ROOT, today: str | None = None) -> list[dict]:
+    """Record that an edit took a requirement's quotes off `page` on purpose. Refused for a quote still on the
+    page. The requirement keeps its places, so G8 still reads it as open until something closes it."""
+    if not note or not note.strip():
+        raise ValueError("--note: why the page no longer teaches it, and who was told")
+    req = find_requirement(record, item)
+    pages = Pages(exam, root)
+    title = pages.resolve_link(page) or page
+    gone = [p for p in _places(req) if p["page"] == title
+            and not (title in pages.paths and pages.index(title).find(p["quote"])[0])]
+    if not gone:
+        raise ValueError(f"{item} has no quote on {title!r} that is off the page")
+    stamp = {"note": note.strip(), "date": today or dt.date.today().isoformat()}
+    if run:
+        stamp["run"] = run
+    added = []
+    for p in gone:
+        if not _acknowledged(req, title, p["quote"]):
+            entry = {"page": title, "quote": p["quote"], **stamp}
+            req.setdefault("lost", []).append(entry)
+            added.append(entry)
+    return added
+
+
+def describe_lost(lost: list[LostQuote]) -> list[str]:
+    by: dict[str, list[LostQuote]] = {}
+    for q in lost:
+        by.setdefault(q.page, []).append(q)
+    out: list[str] = []
+    for page, items in sorted(by.items()):
+        banks = sorted({q.bank for q in items})
+        out.append(f"\n{page}: {len(items)} quote(s) gone ({', '.join(banks)})")
+        for q in items:
+            out.append(f"  - `{q.item}` ({q.bank}): {q.statement[:160]}")
+            out.append(f"      was: {q.quote[:200]}")
+    return out
+
+
 # ── rebuilding a record from a committed report ────────────────────────────
 
 
@@ -845,8 +1033,45 @@ def main(argv: list[str] | None = None) -> int:
                     f"(default {RELOCATE_APPLY}; never below {RELOCATE_SHOW + 0.2:.1f})")
     rl.add_argument("--run", help="the run (agent, PR) that did it")
     rl.add_argument("--json", metavar="PATH", help="write every proposal as JSON, for a reviewer or a locator")
+    gd = sub.add_parser("guard", help="fail when a change takes a quote off a page and nothing holds its item now")
+    gd.add_argument("--base", required=True, help="the ref the change is measured from (its merge-base with HEAD)")
+    lo = sub.add_parser("lost", help="record that an edit took an item's quotes off a page on purpose")
+    lo.add_argument("--exam", required=True)
+    lo.add_argument("--item", required=True)
+    lo.add_argument("--page", required=True)
+    lo.add_argument("--note", required=True)
+    lo.add_argument("--run")
     args = ap.parse_args(argv)
+
+    if args.cmd == "guard":
+        lost = guard(git_change(args.base))
+        if not lost:
+            print(f"quote guard: every quote the change touched still holds its item (against {args.base})")
+            return 0
+        print(f"quote guard: {len(lost)} quote(s) taken off their page, with nothing holding the item now")
+        print("\n".join(describe_lost(lost)))
+        print("\nRe-find them in this PR (docs/content-plan.md §1.2 rule 13):\n"
+              "  answerability_lib.py relocate --exam <exam> --apply     the passage reworded, same claims\n"
+              "  answerability_lib.py resolve --exam <exam> --item … --page … --quote … --note …\n"
+              "  answerability_lib.py not-required --exam <exam> --item … --note …\n"
+              "  answerability_lib.py lost --exam <exam> --item … --page … --note …   taken off on purpose "
+              "(stays open for G8)")
+        return 1
+
     exam = _exam(args.exam)
+
+    if args.cmd == "lost":
+        record = load_record(exam["bank"])
+        if record is None:
+            raise SystemExit(f"no record for {exam['bank']}")
+        try:
+            added = lose(record, exam, args.item, page=args.page, note=args.note, run=args.run)
+        except ValueError as e:
+            print(f"refused: {e}", file=sys.stderr)
+            return 2
+        save_record(record)
+        print(f"{args.item}: {len(added)} quote(s) on {args.page} recorded as taken off; G8 still reads it as open")
+        return 0
 
     if args.cmd == "relocate":
         threshold = max(args.min, RELOCATE_SHOW + 0.2)

@@ -450,7 +450,9 @@ before touching that area**:
   recorded `not-required`. Items are closed with its `resolve` /
   `not-required` commands, which refuse a quote that isn't on the page; `status --exam` lists
   what is open, and `relocate --exam` re-finds the quotes a page edit reworded (no model; `--apply`
-  records only the safe ones, beside the quote they replace). A page edit re-finds its quotes in
+  records only the safe ones, beside the quote they replace). CI's **quote guard** (`guard --base <ref>`, in
+  `content-validation.yml`) fails a PR that takes a quote off a page with nothing left holding its
+  item; `lost` records one taken off on purpose, which G8 still counts open. A page edit re-finds its quotes in
   the same PR (content plan §1.2 rule 13).
 - `docs/analytics-and-monitoring.md` — **Google Analytics** and error capture. GA is not in
   `index.html`: `initAnalytics()` (`lib/analytics.ts`, from `main.tsx`) loads it only on a

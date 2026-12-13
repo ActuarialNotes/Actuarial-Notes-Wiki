@@ -40,6 +40,16 @@
       {
        "page": "Predictive Analytics",
        "quote": "**Predictive Analytics** is the practice of fitting a statistical model to historical data so that it can predict an outcome for cases it has not seen — the expected loss cost of a policy being quoted, the chance a claim turns litigated, the probability a customer renews."
+      },
+      {
+       "page": "Predictive Analytics",
+       "quote": "**Predictive Analytics** is the practice of fitting a statistical model to historical data so that it can predict an outcome for cases it has not seen. The outcome may be the expected loss cost of a policy being quoted, the probability a claim turns litigated or the probability a customer renews.",
+       "relocated": {
+        "from": "**Predictive Analytics** is the practice of fitting a statistical model to historical data so that it can predict an outcome for cases it has not seen — the expected loss cost of a policy being quoted, the chance a claim turns litigated, the probability a customer renews.",
+        "similarity": 0.93,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -722,6 +732,16 @@
       {
        "page": "Statistical Plan",
        "quote": "An advisory organization such as ISO uses the pooled data to develop loss costs and rating factors that member insurers can adopt or adjust."
+      },
+      {
+       "page": "Statistical Plan",
+       "quote": "An advisory organization such as ISO uses the pooled data to develop loss costs and rating factors by class and territory that member insurers can adopt or adjust.",
+       "relocated": {
+        "from": "An advisory organization such as ISO uses the pooled data to develop loss costs and rating factors that member insurers can adopt or adjust.",
+        "similarity": 0.924,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1861,6 +1881,16 @@
       {
        "page": "Data Validation",
        "quote": "**Consistency checks:** Fields within a record must agree with one another. A claim cannot be reported before its accident date, an accident date must fall within the policy term, and a policy cannot expire before it takes effect."
+      },
+      {
+       "page": "Data Validation",
+       "quote": "Fields within a record must agree with one another. A claim cannot be reported before its accident date, an accident date must fall within the policy term, and a policy cannot expire before it takes effect.",
+       "relocated": {
+        "from": "**Consistency checks:** Fields within a record must agree with one another. A claim cannot be reported before its accident date, an accident date must fall within the policy term, and a policy cannot expire before it takes effect.",
+        "similarity": 0.954,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1874,6 +1904,16 @@
       {
        "page": "Data Validation",
        "quote": "**Range checks:** Values must lie in a plausible range, such as an exposure between 0 and the policy's written exposure, a driver age between 16 and 100, or a deductible from the filed list."
+      },
+      {
+       "page": "Data Validation",
+       "quote": "Values must lie in a plausible range, such as an exposure between 0 and the policy's written exposure, a driver age between 16 and 100, or a deductible from the filed list.",
+       "relocated": {
+        "from": "**Range checks:** Values must lie in a plausible range, such as an exposure between 0 and the policy's written exposure, a driver age between 16 and 100, or a deductible from the filed list.",
+        "similarity": 0.961,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1887,6 +1927,16 @@
       {
        "page": "Data Validation",
        "quote": "**Completeness checks:** These count missing values field by field and compare record counts with the expected volume, such as policies per month."
+      },
+      {
+       "page": "Data Validation",
+       "quote": "Completeness checks count missing values field by field and compare record counts with the expected volume, such as policies per month.",
+       "relocated": {
+        "from": "**Completeness checks:** These count missing values field by field and compare record counts with the expected volume, such as policies per month.",
+        "similarity": 0.975,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2036,6 +2086,16 @@
       {
        "page": "Unstructured Data",
        "quote": "Every unstructured source ends as one or more columns of a structured table: that conversion is the work."
+      },
+      {
+       "page": "Unstructured Data",
+       "quote": "Every unstructured source ends as one or more columns of a structured table, and that conversion is the work.",
+       "relocated": {
+        "from": "Every unstructured source ends as one or more columns of a structured table: that conversion is the work.",
+        "similarity": 0.972,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2369,6 +2429,16 @@
       {
        "page": "Summary Statistics",
        "quote": "each level's figure is confounded with everything correlated with it — the reason final relativities come from a multivariate model"
+      },
+      {
+       "page": "Summary Statistics",
+       "quote": "Each level's figure is confounded with everything correlated with it, which is why final relativities come from a multivariate model.",
+       "relocated": {
+        "from": "each level's figure is confounded with everything correlated with it — the reason final relativities come from a multivariate model",
+        "similarity": 0.917,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2935,6 +3005,16 @@
       {
        "page": "Visualization Design Principles",
        "quote": "The message comes from the [[Presentation Visualization]] and the chart type from [[Chart Selection]]; these principles are the last step."
+      },
+      {
+       "page": "Visualization Design Principles",
+       "quote": "The message comes from the [[Presentation Visualization]] and the chart type from [[Chart Selection]]. These principles are the last step.",
+       "relocated": {
+        "from": "The message comes from the [[Presentation Visualization]] and the chart type from [[Chart Selection]]; these principles are the last step.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3212,6 +3292,16 @@
       {
        "page": "Visualization Design Principles",
        "quote": "Only position and length encode quantities accurately; hue distinguishes categories."
+      },
+      {
+       "page": "Visualization Design Principles",
+       "quote": "Only position and length encode quantities accurately. Hue distinguishes categories.",
+       "relocated": {
+        "from": "Only position and length encode quantities accurately; hue distinguishes categories.",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -3389,6 +3479,16 @@
       {
        "page": "Presentation Visualization",
        "quote": "**Focus:** Draw Territory 7 in one strong color and the other 11 lines in light gray. The gray lines keep the context that the rest are flat, and the reader's eye goes straight to the highlighted line."
+      },
+      {
+       "page": "Presentation Visualization",
+       "quote": "Draw Territory 7 in one strong color and the other 11 lines in light gray. The gray lines keep the context that the rest are flat, and the reader's eye goes straight to the highlighted line.",
+       "relocated": {
+        "from": "**Focus:** Draw Territory 7 in one strong color and the other 11 lines in light gray. The gray lines keep the context that the rest are flat, and the reader's eye goes straight to the highlighted line.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3547,6 +3647,16 @@
       {
        "page": "Similarity and Distance Measures",
        "quote": "The choice of scaling, not the metric, changed the neighbor."
+      },
+      {
+       "page": "Similarity and Distance Measures",
+       "quote": "The scaling, not the metric, changed the neighbor.",
+       "relocated": {
+        "from": "The choice of scaling, not the metric, changed the neighbor.",
+        "similarity": 0.909,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -3678,6 +3788,16 @@
       {
        "page": "Model Training and Evaluation",
        "quote": "Precision divides by everything *flagged* ($TP + FP$); recall divides by everything *actually positive* ($TP + FN$)."
+      },
+      {
+       "page": "Model Training and Evaluation",
+       "quote": "Precision divides by everything *flagged* ($TP + FP$). Recall divides by everything *actually positive* ($TP + FN$).",
+       "relocated": {
+        "from": "Precision divides by everything *flagged* ($TP + FP$); recall divides by everything *actually positive* ($TP + FN$).",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3695,6 +3815,16 @@
       {
        "page": "Model Training and Evaluation",
        "quote": "Precision divides by everything *flagged* ($TP + FP$); recall divides by everything *actually positive* ($TP + FN$)."
+      },
+      {
+       "page": "Model Training and Evaluation",
+       "quote": "Precision divides by everything *flagged* ($TP + FP$). Recall divides by everything *actually positive* ($TP + FN$).",
+       "relocated": {
+        "from": "Precision divides by everything *flagged* ($TP + FP$); recall divides by everything *actually positive* ($TP + FN$).",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4549,6 +4679,16 @@
       {
        "page": "Data Ethics Checklist",
        "quote": "**E. Deployment:** monitoring and evaluation after release, including drift; a plan for redress if people are harmed; a way to turn the model off or roll it back; and preventing unintended use."
+      },
+      {
+       "page": "Data Ethics Checklist",
+       "quote": "| **C. Analysis** | Missing perspectives (engaging affected communities and subject matter experts); dataset bias (stereotypes, confirmation bias, imbalanced classes, omitted confounders); honest representation in visualizations, summary statistics and reports; privacy in analysis; and auditability, meaning the analysis is documented and reproducible. |",
+       "relocated": {
+        "from": "**C. Analysis:** missing perspectives (engaging affected communities and subject matter experts); dataset bias (stereotypes, confirmation bias, imbalanced classes, omitted confounders); honest representation in visualizations, summary statistics and reports; privacy in analysis; and auditability, meaning the analysis is documented and reproducible.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -5343,6 +5483,16 @@
       {
        "page": "Professional Responsibilities of the Actuary",
        "quote": "ASOP 12 (*Risk Classification*: risk characteristics must be related to expected outcomes, though a cause-and-effect relationship need not be shown, and applicable law can limit the choice)"
+      },
+      {
+       "page": "Professional Responsibilities of the Actuary",
+       "quote": "**ASOP 12** (*Risk Classification*): risk characteristics must be related to expected outcomes, though a cause-and-effect relationship need not be shown, and applicable law can limit the choice.",
+       "relocated": {
+        "from": "ASOP 12 (*Risk Classification*: risk characteristics must be related to expected outcomes, though a cause-and-effect relationship need not be shown, and applicable law can limit the choice)",
+        "similarity": 0.992,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5720,6 +5870,16 @@
       {
        "page": "Holdout Sample",
        "quote": "Training error always falls as terms are added; holdout error falls, then **rises** once the model starts fitting noise."
+      },
+      {
+       "page": "Holdout Sample",
+       "quote": "Training error always falls as terms are added. Holdout error falls, then **rises** once the model starts fitting noise.",
+       "relocated": {
+        "from": "Training error always falls as terms are added; holdout error falls, then **rises** once the model starts fitting noise.",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5804,6 +5964,16 @@
       {
        "page": "Underwriting Modeling Dataset",
        "quote": "For a rating plan the target is usually frequency, severity or pure premium; loss ratio suits a search for deficiencies in an existing plan"
+      },
+      {
+       "page": "Predictive Analytics",
+       "quote": "The **target**, because \"worst\" could mean the highest loss ratio, the highest claim frequency or the largest single loss, and each gives a different model.",
+       "relocated": {
+        "from": "The **target** — \"worst\" could mean highest loss ratio, highest claim frequency, or largest single loss, and each gives a different model.",
+        "similarity": 0.923,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },

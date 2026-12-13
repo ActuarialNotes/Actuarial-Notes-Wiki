@@ -715,7 +715,18 @@
      "statement": "The event that a woman has both A and B is the union of two disjoint events: having exactly A and B only, and having all three A, B and C, so P[A∩B] = P[exactly A and B] + P[A∩B∩C].",
      "concept": "Venn Diagrams and Disjoint Event Partitions",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Set Operations",
+       "quote": "$E^c \\cap F$ is the part of $F$ that does not overlap $E$.",
+       "relocated": {
+        "from": "$A^c \\cap B$ is the part of $B$ that does not overlap $A$:",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Set Operations",
@@ -6602,6 +6613,16 @@
       {
        "page": "Linear Combinations of Random Variables",
        "quote": "$$\\text{Var}(L) = \\sum_{i=1}^{n} c_i^2\\,\\text{Var}(X_i) + 2\\sum_{i < j} c_i c_j\\,\\text{Cov}(X_i, X_j)$$"
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "$$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y) + 2\\,\\text{Cov}(X,Y)$$",
+       "relocated": {
+        "from": "For a sum, $\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y) + 2\\,\\text{Cov}(X,Y)$",
+        "similarity": 0.917,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7841,6 +7862,16 @@
       {
        "page": "Set Operations",
        "quote": "$A^c \\cap B$ is the part of $B$ that does not overlap $A$:"
+      },
+      {
+       "page": "Set Operations",
+       "quote": "$E^c \\cap F$ is the part of $F$ that does not overlap $E$.",
+       "relocated": {
+        "from": "$A^c \\cap B$ is the part of $B$ that does not overlap $A$:",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -12927,6 +12958,16 @@
       {
        "page": "Mutually Exclusive Events",
        "quote": "The addition rule simplification extends to any finite collection: if $A_1, A_2, \\ldots, A_n$ are pairwise mutually exclusive, then $P\\!\\left(\\bigcup_{i=1}^n A_i\\right) = \\sum_{i=1}^n P(A_i)$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E^c) = 1 - P(E)$$",
+       "relocated": {
+        "from": "$$P(A^c) = 1 - P(A)$$",
+        "similarity": 0.905,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -30924,6 +30965,16 @@
       {
        "page": "Axioms of Probability",
        "quote": "Therefore $P(A^c) = 1 - P(A)$."
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E^c) = 1 - P(E)$$",
+       "relocated": {
+        "from": "$$P(A^c) = 1 - P(A)$$",
+        "similarity": 0.905,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -37993,7 +38044,18 @@
      "statement": "Organize two overlapping events into a two-by-two table of joint probabilities, filling in the given marginals and overlap and obtaining the remaining cells by subtraction from row and column totals.",
      "concept": "Two-Way Probability Table",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Set Operations",
+       "quote": "$E^c \\cap F$ is the part of $F$ that does not overlap $E$.",
+       "relocated": {
+        "from": "$A^c \\cap B$ is the part of $B$ that does not overlap $A$:",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Set Operations",
@@ -41146,7 +41208,18 @@
      "statement": "To minimize a variance that is a function of an allocation variable, express the total as a function of one variable (using the budget constraint), differentiate, set the derivative to zero, and solve.",
      "concept": "Optimization of a Single-Variable Function",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Calculus",
+       "quote": "With a constraint, such as a fixed total, substitute it first so the objective is a function of one variable, then differentiate.",
+       "relocated": {
+        "from": "With a constraint, such as a budget or a fixed total, substitute it first, so the objective is a function of one variable, then differentiate.",
+        "similarity": 0.952,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
@@ -43903,6 +43976,16 @@
       {
        "page": "Set Operations",
        "quote": "$A^c \\cap B$ is the part of $B$ that does not overlap $A$:"
+      },
+      {
+       "page": "Set Operations",
+       "quote": "$E^c \\cap F$ is the part of $F$ that does not overlap $E$.",
+       "relocated": {
+        "from": "$A^c \\cap B$ is the part of $B$ that does not overlap $A$:",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -47490,6 +47573,16 @@
       {
        "page": "Set Operations",
        "quote": "$A^c \\cap B$ is the part of $B$ that does not overlap $A$:"
+      },
+      {
+       "page": "Set Operations",
+       "quote": "$E^c \\cap F$ is the part of $F$ that does not overlap $E$.",
+       "relocated": {
+        "from": "$A^c \\cap B$ is the part of $B$ that does not overlap $A$:",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -49298,6 +49391,16 @@
       {
        "page": "Variance",
        "quote": "$\\text{Var}(aX + b) = a^2 \\text{Var}(X)$ — scaling changes variance, shifts do not"
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "Adding $b$ moves the distribution without changing its spread.",
+       "relocated": {
+        "from": "a shift $b$ moves the distribution without changing its spread.",
+        "similarity": 0.928,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -59266,6 +59369,16 @@
       {
        "page": "Axioms of Probability",
        "quote": "Therefore $P(A^c) = 1 - P(A)$. $\\square$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E^c) = 1 - P(E)$$",
+       "relocated": {
+        "from": "$$P(A^c) = 1 - P(A)$$",
+        "similarity": 0.905,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },

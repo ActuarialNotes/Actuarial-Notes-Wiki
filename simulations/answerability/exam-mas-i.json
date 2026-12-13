@@ -407,6 +407,16 @@
       {
        "page": "Whole Life Insurance",
        "quote": "$$A_x = \\sum_{k=0}^{\\infty} v^{k+1}\\,{_k}p_x\\,q_{x+k}$$"
+      },
+      {
+       "page": "Whole Life Insurance",
+       "quote": "$$A_x = \\sum_{k=0}^{\\infty} v^{k+1}\\,{}_kp_x\\,q_{x+k}$$",
+       "relocated": {
+        "from": "$$A_x = \\sum_{k=0}^{\\infty} v^{k+1}\\,{_k}p_x\\,q_{x+k}$$",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8445,6 +8455,16 @@
       {
        "page": "Policy Limit",
        "quote": "**Censoring:** A limit right-censors the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$ (see [[Censoring]])."
+      },
+      {
+       "page": "Policy Limit",
+       "quote": "A limit right-censors the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$ (see [[Censoring]]).",
+       "relocated": {
+        "from": "**Censoring:** A limit right-censors the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$ (see [[Censoring]]).",
+        "similarity": 0.978,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10016,6 +10036,16 @@
       {
        "page": "Residual",
        "quote": "where $p$ is the number of predictors ($p + 1$ coefficients with the intercept)"
+      },
+      {
+       "page": "Outlier",
+       "quote": "$p$ is the number of coefficients, including the intercept.",
+       "relocated": {
+        "from": "with $p$ the number of coefficients including the intercept",
+        "similarity": 0.915,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -18009,6 +18039,16 @@
       {
        "page": "Estimator",
        "quote": "\\text{MSE} &= \\left(\\tfrac{5}{4}\\right)^2 (0.02667\\,\\theta^2)"
+      },
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$",
+       "relocated": {
+        "from": "\\text{Var}(aX + b) = a^2 \\text{Var}(X)",
+        "similarity": 0.914,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {

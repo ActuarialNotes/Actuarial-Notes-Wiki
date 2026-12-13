@@ -1,27 +1,31 @@
 # Content Plan
 
-_Measured **2026-10-25** against `main` @ `99a856a` with the commands in §7, after Phase Q closed · Re-measure at every
+_Measured **2026-12-13** against `main` @ `dddbd229` with the commands in §7 · Re-measure at every
 roadmap review_
 
-> **Now: every beta exam to `ready` (Phase 2, §4)** — the maintainer's first priority (25 Oct).
-> Phase Q closed the question side: every served question file is verified, 3,639 of 3,639, and
-> 291 of the 293 off-syllabus ones (§2.1), re-confirmed file by file for this revision. G7 now
-> passes on all nine beta exams with a bank and G6 on all but PCPA. What stands between the ten
-> beta exams and `ready` is the fact check of their **concept pages (G4) and readings (G5)** —
-> 292 concept pages and 95 readings once shared ones are counted once — plus PCPA's bank and
-> 6C's page. Two of the ten, Exam 8 and Exam 6C, also rest on readings only the CAS study kit
-> holds, and those stay unverified until the kit itself is read (D28, settled 25 Oct). Phase Q's
-> rule stays: no bank grows by unverified files.
+> **Now: Phase R, the recovery (§4).** No exam is `ready`. On 2026-12-07 `publication_readiness.py`
+> found all twelve ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7 and 9)
+> failing G4 and G8, and the maintainer moved them back to `beta`. The concept pages rewritten in
+> the short shape since 2026-11-06 (§3.3a) were edited, so their fact checks went `stale` (P4),
+> and the sentences the answerability records quote were reworded off the pages. Nothing in CI
+> said so, because `--hold` guards only the structural gates (§1.1).
 >
-> **G8, answerability, joined the gates on 25 Oct (D29):** every served question must be
-> answerable from the pages within its reach. Only MAS-II's bank has been checked (74 of 141
-> answerable). P, FM, MAS-I, the three DISCs and Exam 7 had passed every gate there was; the
-> maintainer moved them back to `beta` the same day, because their banks had not been checked
-> against G8. Each comes back to `ready` once its bank is run and its items are closed (steps 0
-> and 10). **Exams P and FM are `ready` again (30 Oct)**, and **MAS-I, the three DISCs and Exam 7 (31 Oct)**,
-> 8 / 8: all seven moved back on 25 Oct are ready again. **MAS-II is `ready` (31 Oct)**, the first of the
-> ten beta exams in Phase 2 to pass all eight (step 1), and **Exam 9 is `ready` (31 Oct)** (step 2),
-> and **Exam 5 (31 Oct)** (step 4); the other seven follow.
+> What stands between those twelve and `ready` again, measured today (§2):
+>
+> - **G4: 703 concept pages to fact check again**, counted once across the twelve: 702 `stale`,
+>   1 `in_review`. Most rewrites kept their facts and changed their wording and layout.
+> - **G8: 2,068 answerability items whose quote is gone**, after `answerability_lib.py relocate`
+>   re-found 468 of 2,536 on 13 Dec (§2.2). Of the rest, 1,281 have a close passage to review and
+>   787 have nothing close on the page. Also open: 153 items out of reach, 32 questions reworded since
+>   their check, 20 never checked.
+> - **G6** fails on P, FAM, MAS-II and Exams 5, 7 and 9 (1 to 3 concepts each). It counts lead
+>   sentences' links since 2026-12-07 (§1).
+> - **G7**: MAS-I has 17 served questions unverified or stale, MAS-II 10 (`masii-an-026`–`035`),
+>   Exam 5 3.
+>
+> **Exam FM is nearest:** it fails only G4, on one page (*Call Premium*, `in_review`, and changed
+> since its log was last synced). The rules of the Oct campaigns still hold (§1.2), and one more is
+> added: a page edit re-finds its quotes in the same PR (rule 13).
 
 This is the **one plan for the vault's content**: the exam pages, concept pages, resource pages
 and question banks, the fact check that stands behind them, and the generated figures and
@@ -135,8 +139,12 @@ It gates on what has been **done about** each item, which the vault can show (D2
   beta exam below the beta bar print as warnings: the first is a re-check the exam is owed, the
   second its worklist. **G8** prints as a warning on a ready exam too, since a reworded question
   re-opens it until the model check runs on it again, which a PR can't do in CI.
-- **Since 25 Oct no exam is `ready`**, so `--hold` raises no error. It holds nothing until an
+- **Since 7 Dec no exam is `ready`**, so `--hold` raises no error. It holds nothing until an
   exam is promoted again. A PR that costs P or Exam 7 a structural gate only prints a warning.
+- **What `--hold` missed.** The twelve ready exams lost G4 and G8 to page edits between 6 Nov and
+  7 Dec and CI printed only warnings, which no one read. A fact check going `stale` is meant to be
+  repaired, not blocked, but a quote taken off its page is a fact about the pages, like a link: a
+  quote guard for ready exams is Phase R, step 2.
 
 ### 1.2 Rules every campaign keeps
 
@@ -184,198 +192,145 @@ Adopted during the DISC, MAS-I and Exam 7 campaigns (Appendix A), and binding on
     first, since a fix on their pages also closes items in MAS-I and MAS-II, which reach them;
     and run a bank's check *after* the pages it reaches are fixed, so it doesn't open items that
     are already closed.
+13. **A page edit re-finds its quotes in the same PR.** Run `answerability_lib.py relocate --exam
+    <exam> --apply` for every bank that quotes the page, `resolve` what it lists for review, and
+    report to the maintainer any requirement the page no longer teaches. The short-shape rewrites of
+    Nov 2026 left this for later, and 2,536 quotes and twelve ready exams went with it (§2, §3.3a).
+
 
 ---
 
-## 2. Where each exam stands (2026-10-25)
+## 2. Where each exam stands (2026-12-13)
 
-From `python3 scripts/publication_readiness.py --body all` and `--hold`, after Phase Q closed,
-re-measured with G8 the same day.
-84 exam pages: **12 ready, 5 beta, 67 in development** (Exams P and FM promoted 30 Oct, MAS-I, the three DISCs, Exam 7, MAS-II, Exam 9, Exam 5, SRM and FAM 31 Oct).
+From `python3 scripts/publication_readiness.py --body all --json`, `answerability_lib.py status` and
+`relocate` on every bank, and the `verification:` blocks read file by file.
+84 exam pages: **0 ready, 19 beta, 65 in development.** Where they stood on 25–31 Oct, when twelve
+were ready, is Appendix A.8.
 
-**Ready (12).** The seven exams that were ready on 25 Oct went back to beta that day, when G8 joined
-the gates (D29). **Exam P** is ready again since 30 Oct: page verified, 68 concepts verified, 6 / 6
-readings verified, every concept with a question, 719 / 719 served questions verified, and 719 / 719
-answerable (G8: 683 items closed — 254 passages the check missed, 19 by retagging 15 questions, 220
-by passages written onto 43 concept pages and fact checked, 190 not required). Phase 2 step 10.
-**Exam FM** is ready again since 30 Oct: page verified, 90 concepts verified, 6 / 6 readings
-verified, every concept with a question, 460 / 460 served questions verified, and 460 / 460
-answerable (G8: 300 items closed — 80 passages the check missed, 15 by retagging 14 questions, 70
-by passages written onto 13 concept pages from Finan and fact checked, 135 not required).
-**MAS-I** is ready again since 31 Oct: page verified, 176 concepts verified, 8 / 8 readings
-verified, every concept with a question, 281 / 281 served questions verified, and 281 / 281
-answerable (G8: 92 items closed — 17 passages the check missed, 9 by retagging 8 questions, 41 by
-passages written onto 29 concept pages from open texts and fact checked, 25 not required).
-**DISC-DA** is ready again since 31 Oct: 70 / 70 served questions answerable (G8: the last 11
-checked, run `answerability-20261031-disc-da`; 17 items closed — 11 passages the check missed, 4 not
-required, 2 by a sentence written onto *Insurance Data Regulation* from SB21-169 §(6) and fact
-checked by a different agent, run `g8-discda-chk`).
-**DISC-IA** is ready again since 31 Oct: 221 / 221 served questions answerable (G8: the last 159
-checked, run `answerability-20261031-disc-ia`; 23 items closed — 10 passages the check missed, 1
-by retagging `discia-an-025` with *Excess of Loss* (re-passed), 9 not required, 3 by passages written
-onto *Intentional Tort* (Restatement §652D/E via Lake v. Wal-Mart) and *BPP Loss Conditions*
-(CP 00 10 §E.7.e(2)) and fact checked by a different agent, run `g8-discia-chk`).
-**DISC-RM** is ready again since 31 Oct: 144 / 144 served questions answerable (G8: the last 84
-checked, run `answerability-20261031-disc-rm`; 23 items closed — 9 passages the check missed, 11 not
-required, 3 by passages written onto *Insurance Producer* (NAIC, IRMI, RIEA) and *Risk
-Identification* (OpenStax, Saylor, RAND on groupthink and Delphi) and fact checked by a different
-agent, run `g8-discrm-chk`).
-**Exam 7** is ready again since 31 Oct: 124 / 124 served questions answerable (G8: the last 83
-checked, run `answerability-20261031-7`; 87 items closed — passages the check missed, 7 questions
-retagged and re-passed, items not required, and passages written onto 13 pages from Friedland 2022,
-Shapland, Mack, Venter, Verrall, Teng & Perkins, Feldblum, Hürlimann, Goldfarb and, for the facts
-its served questions still take from it, Patrik's chapter, labelled as the earlier reading (the
-maintainer's call, 31 Oct); each fact checked by a different agent from its writer). D10 re-applied
-on the evidence that Friedland doesn't teach Patrik's material: 2017 Q15 is `off_syllabus` (58% of
-its points on Patrik), the other ten Patrik-era questions stay served (§6).
-**Exam 9** is ready since 31 Oct (Phase 2 step 2, C2): 8 / 8, its G8 at 101 / 101 (roadmap C2).
-**Exam 5** is ready since 31 Oct (Phase 2 step 4, C3), 8 / 8: page verified, 61 concepts verified,
-6 / 6 readings verified (Friedland, ASOP 13 and 43 and CAS's 1988 ratemaking principles in seven
-reading packets, runs `eaf1`, `3355`, `275d`, `75be`, `1f80`, `0351`, `d6ef`), every concept with a
-question, 357 / 357 served questions verified, and 357 / 357 answerable (G8, run
-`answerability-20261031-5`, $44: 202 answerable at first; 314 items closed — 88 passages the check
-missed, 49 not required, about 160 by passages written onto 42 pages from Werner & Modlin and
-Friedland by five writers and fact checked by five other agents, and about 20 by links). Details in
-§4, step 4.
-**SRM** is ready since 31 Oct (Phase 2 step 3, C9), 8 / 8: page verified (against the January 2027
-syllabus, the newest the SOA posts), 41 concepts verified (the last six — *ARCH Model*, *Hyperparameter*,
-*Model Validation*, *Train-Test Split*, *Variable Transformation*, *Overfitting* — at medium on ISLR,
-Monograph 5, ASOP 56 and open notes, run `b6f9`), Frees 2010's page verified at medium on Cambridge's
-printed contents (D7, D27), every concept with a question, 77 / 77 served questions verified, and
-77 / 77 answerable (G8, run `answerability-20261031-srm`, $5.56: 38 items — 9 not required, 6 by
-retagging 5 questions, 23 by passages written onto 13 pages from ISLR, FPP3, Rodríguez, Penn State
-STAT 501 and Frees's posted R scripts, each fact checked by a different agent, runs `e10e`, `23c2`).
-Twelve of the 13 pages are shared with MAS-I, MAS-II or DISC-DA, and those passes were their re-check;
-all three still pass G8. One Exam 5 item quoted a *Trend* bullet the FAM packet restated (run `3416`)
-and was re-quoted on the restated bullet.
-**FAM** is ready since 31 Oct (Phase 2 step 5, C9), 8 / 8: page verified (against the February 2027
-syllabus, which the page now cites; its content is October 2026's word for word), 80 concepts
-verified (the last 37 in six reading packets at medium on open texts — Loss Data Analytics, the SOA's
-FAM-S / FAM-L solutions and tables, Valdez, Hartman, Slud, Werner & Modlin, named-author notes —
-runs `3d3b`, `3416`, `0c7d`, `182f`, `f179`), Klugman's, Brown & Lennox's and AMLCR's pages verified
-at medium on the publishers' contents, errata and the syllabi (D7, D27), every concept with a
-question, 274 / 274 served questions verified, and 274 / 274 answerable (G8, run
-`answerability-20261031-fam` and three re-runs, $24: 170 answerable at first; 139 items — 30 not
-required, 36 resolved on passages the check missed, 26 by retagging 23 questions, 48 by passages
-written onto 10 pages by two writers and fact checked by three other agents, runs `7c08`, `7d25`,
-`cd9b`). *Stop-Loss Reinsurance*'s interpolation between span points, in no open source, was cut
-(D27). For the maintainer: three Policy Value items (`faml-7-10:r5`, `faml-7-31:r3`, `faml-7-36:r3`)
-and three Future Lifetime / Equivalence Principle items rest on SOA solutions that apply the
-general result to their own numbers rather than state it (AMLCR, which states them, is commercial);
-and *Equivalence Principle*'s F-001 (minor, open): its return-of-premium example's ä₄₀ = 18.516 is a
-recomputation on Valdez's published data, which prints no answer.
+**Beta (19)**, the twelve that were ready first:
 
-
-`--hold` (31 Oct): 12 ready exams, 0 errors, 1 warning (PCPA's G6).
-
-**Beta (5)**, in Phase 2's order:
-
-| Exam | Page | Concepts | Unverified concepts | Readings unverified | No question | Bank verified | Answerable | Gates | Fails |
+| Exam | Page | Concepts | Concepts not verified | Readings not verified | No question | Bank verified | Answerable | Gates | Fails |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| MAS-II | verified | 98 | 2 | 1 / 6 | 0 | 141 / 141 | 74 / 141 | 5 / 8 | G4, G5, G8 |
-| ASTAM | verified | 56 | 22 | 4 / 4 | 0 | 62 / 62 | not run | 5 / 8 | G4, G5, G8 |
-| ALTAM | verified | 61 | 50 | 2 / 2 | 0 | 94 / 94 | not run | 5 / 8 | G4, G5, G8 |
-| PCPA | verified | 29 | 5 | 12 / 13 | 29 | no bank | no bank | 5 / 8 | G4, G5, G6 |
-| Exam 6C | in review | 151 | 137 | 67 / 67 | 0 | 340 / 340 | not run | 4 / 8 | G1, G4, G5, G8 |
-| Exam 8 | verified | 39 | 0 | 1 / 12 | 0 | 143 / 143 | not run | 6 / 8 | G5 (D20), G8 |
+| FM | verified | 90 | 1 (`in_review`) | 0 / 6 | 0 | 460 / 460 | 460 / 460 | 7 / 8 | G4 |
+| SRM | verified | 41 | 41 | 0 / 2 | 0 | 77 / 77 | 8 / 77 | 6 / 8 | G4, G8 |
+| P | verified | 68 | 67 | 0 / 6 | 1 | 719 / 719 | 615 / 719 | 5 / 8 | G4, G6, G8 |
+| FAM | verified | 80 | 75 | 0 / 3 | 2 | 274 / 274 | 75 / 274 | 5 / 8 | G4, G6, G8 |
+| MAS-I | verified | 176 | 175 | 0 / 8 | 0 | 272 / 289 | 259 / 289 | 5 / 8 | G4, G7, G8 |
+| DISC-DA | verified | 42 | 42 | 1 / 1 (`stale`) | 0 | 70 / 70 | 34 / 70 | 5 / 8 | G4, G5, G8 |
+| DISC-RM | verified | 65 | 65 | 1 / 1 (`stale`) | 0 | 144 / 144 | 94 / 144 | 5 / 8 | G4, G5, G8 |
+| DISC-IA | verified | 97 | 97 | 1 / 1 (`stale`) | 0 | 221 / 221 | 116 / 221 | 5 / 8 | G4, G5, G8 |
+| Exam 7 | verified | 25 | 25 | 0 / 15 | 3 | 124 / 124 | 49 / 124 | 5 / 8 | G4, G6, G8 |
+| Exam 9 | verified | 60 | 58 | 0 / 9 | 1 | 101 / 101 | 28 / 101 | 5 / 8 | G4, G6, G8 |
+| MAS-II | verified | 98 | 98 | 0 / 6 | 2 | 124 / 134 | 6 / 134 | 4 / 8 | G4, G6, G7, G8 |
+| Exam 5 | verified | 136 | 135 | 0 / 6 | 2 | 356 / 359 | 283 / 359 | 4 / 8 | G4, G6, G7, G8 |
+| Exam 8 | verified | 39 | 39 | 1 / 12 (ISO plan, D28) | 0 | 136 / 136 | 35 / 136 | 5 / 8 | G4, G5, G8 |
+| PCPA | verified | 29 | 29 | 12 / 13 | 30 | no bank | no bank | 5 / 8 | G4, G5, G6 |
+| ALTAM | verified | 61 | 58 | 1 / 2 | 2 | 94 / 94 | not run | 4 / 8 | G4, G5, G6, G8 |
+| ASTAM | verified | 56 | 55 | 2 / 4 | 2 | 62 / 62 | not run | 4 / 8 | G4, G5, G6, G8 |
+| PA | verified | 23 | 23 | 2 / 4 | 4 | 0 / 37 | not run | 3 / 8 | G4–G8 |
+| ATPA | verified | 30 | 30 | 1 / 1 | 1 | 0 / 51 | not run | 3 / 8 | G4–G8 |
+| Exam 6C | in review | 151 | 151 | 67 / 67 | 0 | 339 / 340 | not run | 3 / 8 | G1, G4, G5, G7, G8 |
 
-G8 passes with no bank, as G7 does: PCPA's is G6's to fail. Its bank is written and checked under
-G8 like any other.
+Every concept page above that isn't verified is `stale` (edited since its check), except on the
+exams that were never ready: ALTAM 37, ASTAM 14, ATPA 14, PA 4, PCPA 3 and Exam 6C 115 pages have
+never been checked. Counted once each, the twelve need **703** pages checked again and the
+nineteen need **933**.
 
-Of the ten exams that were beta before 25 Oct, G7 has gone from passing on one to all nine with a
-bank since 18 Oct, and G1 from seven to nine. Counted once each, those ten need **292 concept pages** checked (267 unverified, 25
-in review; 26 of them shared by two or three exams) and **95 readings** (90 unverified, 3 in
-review, ISLR stale). Four readings are shared: Klugman and Brown & Lennox (FAM, ASTAM), AMLCR
-(FAM, ALTAM) and ISLR (MAS-I, MAS-II, SRM).
+**Development (65):** the 23 FSA modules and the SOA's nine non-exam requirements; the CAS's Exam
+6U, 6I, 6T and the Course on Professionalism; the CIA's 29 pages. 24 FSA exam pages are `stale`:
+they were `verified` against their syllabus PDFs and have been edited since. Exam 6U has a converted
+bank of 372 served questions, 128 verified (§3.5, C22).
 
-**Development (67):**
+**Across the vault:** 6,733 content files, **62.9% verified** (4,236). By folder:
 
-- **SOA, 32:** the 23 FSA modules (3–4 / 8), and nine non-exam
-  requirements: the three VEEs, PAF, ASF, FAP, APC, DMAC and FAC (3–5 / 8, pages unverified).
-- **CAS, 4:** Exam 6U (4 / 8; 45 readings unverified, no bank), Exam 6I (3 / 8; 27 missing or stub
-  concepts), Exam 6T and the Course on Professionalism (3 / 8).
-- **CIA, 29** (19 Oct): ACIA Modules 1–2 and the Capstone, and each FCIA track's two modules and
-  three exams (2–3 / 8; no page verified; the FCIA syllabi list no readings, so each page's one
-  source is its syllabus document).
+| Folder | Verified | Stale | Unverified | In review |
+|---|---:|---:|---:|---:|
+| `Concepts/` (1,403) | 100 | 790 | 512 | 1 |
+| `questions/` (4,416) | 4,050 | 11 | 353 | 2 |
+| `Resources/` (827) | 68 | 3 | 754 | 2 |
+| Syllabus pages (84) | 18 | 24 | 41 | 1 |
+| `Assumptions/` (3) | 0 | 0 | 3 | 0 |
 
-Every SOA exam page past FM is `verified` against its syllabus PDF. None of the development exams
-has a bank, so each passes G8 (and G7) with nothing to check; the counts above include it.
+No open critical finding; `verify_check.py` 0 errors, 1 warning (*Call Premium*'s hash).
 
-**Across the vault:** 6,214 content files, **76.9% verified** (4,776; it was 54.8% on 18 Oct);
-34 in review; 2 stale (ISLR and Dobson, above); 0 disputed; **no open critical finding**;
-`verify_check.py` 0 errors.
+**CI, 13 Dec:** `syllabus_lint.py` fails on one error (`ATPA (SOA).md:79` links
+`[[Train-test-validate Set]]`, which has no page), and the script tests `verify-check.yml` runs fail
+16 times on one cause: `Concepts/Stakeholder.md` was written, and 16 syllabus pages leave
+"stakeholder(s)" neither linked nor recorded plain (`syllabus_plain.py`). Both are Phase R, step 1.
 
-### 2.1 The question banks (2026-10-25)
+### 2.1 The question banks (2026-12-13)
 
-From the *Question banks* table that `generate_validation_status.py` writes into
-`Validation Status.md`, re-measured after waves Q1–Q5 (25 Oct; it opened at 2,826 / 3,643 and 58 / 290).
-The totals moved with Q5's scope calls: four questions flagged off-syllabus, four nested seed
-questions rehomed into their banks, and fm-231 withdrawn. A **served** question is one the quiz can draw. An **off-syllabus** one
-(`off_syllabus: true`) is kept for the record and out of draws.
+Read from each question file's `verification:` block. A **served** question is one the quiz can
+draw; an **off-syllabus** one (`off_syllabus: true`) is kept for the record and out of draws.
 
-| Bank | Served verified / served | Off-syllabus verified / off | What is left |
+| Bank | Served verified / served | Off-syllabus verified / off | Not verified |
 |---|---:|---:|---|
-| exam-6c | 340 / 340 | 76 / 76 | ✅ Q2; Q5 flagged three pre-IFRS 17 questions off-syllabus |
-| exam-fam | 274 / 274 | — | ✅ Q1, Q5 (`fams-109` keeps the SOA's key) |
-| exam-altam | 94 / 94 | — | ✅ Q1, Q5 (`altam-061` and Spring 2024 Q3 carry editor's notes) |
-| exam-srm | 77 / 77 | — | ✅ Q1 |
-| exam-astam | 62 / 62 | — | ✅ Q1, Q5 (`astam-017`, `-025` carry editor's notes) |
-| exam-9 | 131 / 131 | 149 / 149 | ✅ Q4, Q3 |
-| exam-8 | 143 / 143 | 7 / 7 | ✅ Q4, Q3 |
-| exam-5 | 357 / 357 | — | ✅ Q5 (Fall 2017 Q19) |
-| exam-mas-ii | 141 / 141 | 30 / 30 | ✅ Q5 (Fall 2019 Q35) |
-| exam-fm | 460 / 460 | 1 / 1 | ✅ Q5 (fm-231 withdrawn; four retags; `fm-an-001` rehomed) |
-| exam-disc-rm | 144 / 144 | 0 / 2 | ✅ served. The two retired questions stay `in_review`: their one source is unreachable and no second was found |
-| exam-7 | 125 / 125 | 19 / 19 | ✅ Q3, Q5 (D10: 2012 Q9 off-syllabus) |
-| exam-p | 719 / 719 | 9 / 9 | ✅ Q5 (re-cited to the re-issued sample PDFs; `p-an-010`–`012` rehomed) |
-| exam-mas-i, the three DISCs | 572 / 572 | — | — |
-| **All banks** | **3,639 / 3,639** | **291 / 293** | **None served; the two DISC-RM questions off-syllabus** |
+| exam-p | 719 / 719 | 9 / 9 | — |
+| exam-fm | 460 / 460 | 1 / 1 | — |
+| exam-fam | 274 / 274 | — | — |
+| exam-srm | 77 / 77 | — | — |
+| exam-altam | 94 / 94 | — | — |
+| exam-astam | 62 / 62 | — | — |
+| exam-mas-i | 272 / 289 | — | 8 unverified, 9 stale (Phase R) |
+| exam-mas-ii | 124 / 134 | 47 / 47 | `masii-an-026`–`035`, unverified (Phase R) |
+| exam-disc-da, -rm, -ia | 435 / 435 | 0 / 2 | DISC-RM's two retired questions, `in_review` (§3.2) |
+| exam-5 | 356 / 359 | — | 2 unverified, 1 stale (Phase R) |
+| exam-6c | 339 / 340 | 76 / 76 | 1 stale |
+| exam-7 | 124 / 124 | 20 / 20 | — |
+| exam-8 | 136 / 136 | 14 / 14 | — |
+| exam-9 | 101 / 101 | 179 / 179 | — |
+| exam-pa, exam-atpa | 0 / 88 | — | the vault's own questions, beta since 24 Nov before their check |
+| exam-6u | 128 / 372 | 3 / 4 | twelve of fourteen papers to check (C22) |
+| **All banks** | **3,701 / 4,064** | **349 / 352** | |
 
-**Re-confirmed for this revision (25 Oct)**, without the generated table: every question file's
-`verification.status` read directly (3,639 served, all `verified`; 291 off-syllabus `verified`, 2
-`in_review`), `verify_check.py --sync` moved no hash (no file edited since its check), and no
-question carries an open critical finding. The claim holds.
+Phase Q's rule, that no bank grows by unverified files, was broken four times since 25 Oct: PA's
+and ATPA's banks (at the maintainer's choice, 24 Nov), Exam 6U's conversions, and 25 vault-written
+questions added to MAS-I, MAS-II and Exam 5. Phase R checks the last; the first three are Phase 2's
+and Phase 4's.
 
-### 2.2 Answerability (2026-10-25)
+### 2.2 Answerability (2026-12-13)
 
-From `simulations/check-answerable --exam MAS-II`, run `answerability-20261025-mas-ii` (its
-`report.md` is committed). It used Sonnet for both calls and cost $31 for 141 questions, about
-$0.22 a question. No other bank has been run.
+Thirteen banks have a record (`simulations/answerability/<bank>.json`); ALTAM's, ASTAM's, PA's,
+ATPA's and 6C's have none. Today's G8 items by bank, after `relocate` (below):
 
-The run predates the record, so its `results.jsonl` (never committed) was gone. MAS-II's record,
-`simulations/answerability/exam-mas-ii.json`, was rebuilt from the report with
-`answerability_lib.py import-report`. Every quote the report printed is still on its page, and no
-question has changed since the run. Read under G8, the same run gives:
+| Bank | Never checked | Reworded since checked | Quote gone (a passage to review / nothing close) | Out of reach |
+|---|---:|---:|---|---:|
+| exam-fm | 0 | 0 | 0 | 0 |
+| exam-p | 0 | 0 | 139 (96 / 43) | 0 |
+| exam-mas-i | 8 | 9 | 19 (17 / 2) | 2 |
+| exam-mas-ii | 10 | 0 | 426 (186 / 240) | 9 |
+| exam-srm | 0 | 0 | 201 (98 / 103) | 5 |
+| exam-fam | 0 | 0 | 379 (252 / 127) | 35 |
+| exam-disc-da | 0 | 0 | 78 (51 / 27) | 2 |
+| exam-disc-rm | 0 | 0 | 64 (51 / 13) | 9 |
+| exam-disc-ia | 0 | 0 | 151 (125 / 26) | 14 |
+| exam-5 | 2 | 19 | 87 (41 / 46) | 20 |
+| exam-7 | 0 | 3 | 120 (93 / 27) | 8 |
+| exam-8 | 0 | 0 | 248 (157 / 91) | 30 |
+| exam-9 | 0 | 1 | 156 (114 / 42) | 19 |
+| **Total** | **20** | **32** | **2,068 (1,281 / 787)** | **153** |
 
-| Bank | Served | Answerable | Untagged only | Gap | Open items: missing / out of reach |
-|---|---:|---:|---:|---:|---|
-| exam-mas-ii | 141 | 74 (52%) | 13 | 54 | 113 / 28 |
+No item is `missing` (taught on no page): every item the Oct campaigns closed still has its page.
+What went is the sentence.
 
-Twelve more questions are answerable than the report counts because **26 of its 54 "elsewhere"
-items are taught on MAS-I pages**. MAS-II's *Prerequisite knowledge* callout names MAS-I, so under
-G8 those pages are in reach. The report's figures are below.
+**`relocate`** (`answerability_lib.py relocate --exam <exam>`, built 13 Dec) re-finds a lost quote
+without a model. For each item whose quotes are all gone, it finds the closest passage on the same
+pages, now (a sentence, two sentences together, or a whole line), and sorts it into one of three:
 
-| Bank | Served | Answerable | Untagged | Gap | Requirements: tagged / linked / elsewhere / missing |
-|---|---:|---:|---:|---:|---|
-| exam-mas-ii | 141 | 62 (44%) | 25 (18%) | 54 (38%) | 444 / 40 / 54 / 113 of 651 |
+- **Safe**: at least 90% similar, in the question's reach, with the same numbers, negations and
+  abbreviations, a whole quote (not one piece of a "…"-joined one) and a sentence that doesn't stop
+  where the old one went on. `--apply` records each as one more place on the requirement, keeping
+  the quote it replaces; it never touches the check's own places or a resolution.
+- **Review**: a closest passage, shown beside the lost quote, for a reviewer to `resolve` or leave.
+- **Nothing close**: the locator's work (Phase R, step 4), or a writer's.
 
-*Answerable*: every item the solution uses is taught on a page the question is tagged with, or
-one link away. *Untagged*: everything is in the vault, but some of it sits on a page the
-question isn't tagged with or linked to. *Gap*: some item is taught on no page.
-
-By sitting, the **Fall 2018 paper is 70% gaps** (33 of 47). The 2019 papers are 24–34% and the
-undated questions 8%. Sixteen of Fall 2018's gaps turn on McElreath's Bayesian computation (MCMC,
-Gibbs and Hamiltonian sampling, WAIC, Gelman-Rubin), filed under *Introduction to Credibility*.
-That is D24's case. D24 was applied only to the 2019 papers, because its packets listed only
-theirs.
-
-The check is lenient in one direction and strict in the other. A quote it accepts is really on
-the page, but a passage can teach an item loosely and still count. Its misses are the likelier
-error: the locator overlooks a passage it finds on another run, so an item with nothing found
-gets a second look before it is called missing. The spot checks held: *Hierarchical Model* never
-writes out the level 1 and level 2 equations; *Bühlmann-Straub Credibility*'s weighted mean is one
-risk's, not the cross-risk μ̂ an empirical Bayes solution needs. Read a single gap as a strong
-lead, not a finding. It becomes a finding once a checker reads the page.
+It asks no model and lists no requirement afresh, so it opens no new item (D31). On 13 Dec it
+recorded 468 safe re-quotes across twelve banks (run `relocate-20261213`), after two samples of the
+safe band were read: the guards against a cut sentence ("…an entry ratio,", its formula moved to the
+next line) and a lost abbreviation (CDF → "density") came from them. **What it carries forward is the
+check's own judgment.** The samples also found quotes the check accepted that teach their item
+loosely (`p-087:r5`'s quote names the parts of $B$, the item needs $P(H) = P(H \cap A) + P(H \cap A^c)$),
+and a re-quote of such a quote is as loose as the quote was.
 
 ---
 
@@ -535,10 +490,55 @@ study guides resolves but one. Left (C11):
 ### 3.3a Concept pages in the standard shape (C21)
 
 A page can be `verified` and still not be in the shape the `actuarial-concept-definitions` skill
-sets: the fact check reads what a page says, not how it is laid out. An audit on 2026-11-04 of
-the 1,298 concept pages an exam page links (each body checked for: a bold-term definition first,
-`> [!idea] The idea`, a collapsed example, `> [!tip]- How it appears on the exam`,
-`> [!warning]- Exam traps`) found:
+sets: the fact check reads what a page says, not how it is laid out.
+
+**The shape changed on 2026-11-06.** The maintainer set a short, open shape from three Exam P pages
+they wrote (*Probability*, *Combinatorics*, *Permutation*; the skill's *The shape of every page*):
+figure, `A **Term** is …`, the formula in a box, one bullet per term the words before it didn't
+define, a folded worked example right under each formula, `##` sections for the variations, then
+an optional *The idea* card and at most one trap card. No running example, *Try it*, *How it
+appears on the exam* or *Exam traps* fold. The audit of 2026-11-04 below measured the shape before
+it. **Exam P, MAS-I and Exam 5 are converted**; the other exams' pages are still in the older shape,
+converted only when asked.
+
+**What the conversion cost the gates.** Every converted page was edited, so it went `stale` (P4),
+and its sentences were reworded and moved, so the answerability quotes on it went with them. The
+skill's workflow already said to re-quote the record (its step 7), but only once the maintainer had
+approved the page, so the re-quotes waited while the pages piled up. By 2026-12-07 every ready
+exam failed G4 and G8 (§2). Two things change:
+
+- **Rule 13 (§1.2): a page edit re-finds its quotes in the same PR.** Run `answerability_lib.py
+  relocate --exam <exam> --apply` for every exam whose bank quotes the page (`page_quotes.py` names
+  them), then `resolve` the items it lists for review by hand, and report what the page no longer
+  teaches to the maintainer. A rewritten page is reviewed with its quotes, not after them.
+- **A converted page goes back to `verified` in the same PR** where it can: the checker's diff-only
+  pass (rule 2 below) costs least while the writer's handoff note is fresh.
+
+**The rules a batch keeps:**
+
+1. **Answerability quotes are re-found, not kept frozen.** G8 re-reads every quote in
+   `simulations/answerability/<bank>.json` against the page; the match ignores case, extra
+   whitespace and bold. The Nov 4 batch kept every quoted sentence word for word, which stopped
+   pages reading well; the Nov 6 shape rewords them. Either is fine as long as the record follows
+   the page: `relocate` re-finds what was only reworded, and a reviewer quotes the rest. A
+   requirement the page no longer teaches goes to the maintainer, never dropped silently.
+2. **Writer and checker are different agents.** The writer leaves a handoff note per page (every
+   new claim and where it can be checked); the checker runs a diff-only pass (like Sample Space's
+   C-003) against sources it reads that session. New claims are standard textbook facts; a bank
+   count in a page's text is checked against the bank by grep, as consistency, not truth.
+3. **One PR per exam, the edit and its fact check together.** Every edit makes the page `stale`,
+   which turns a ready exam's G4 red until the pass lands.
+4. **Write to the sentence rules** in the skill's *How every sentence is written*: the page's own
+   terms (*probability*, never "chance"; *hypothesis*, never "explanation"), one main clause per
+   sentence, the concept named as the subject, the problem before the concept.
+5. **A pass carries the page's whole source list.** `verify_record.py pass` replaces the
+   frontmatter `sources:`; a diff-only pass that cites only what it read that session drops every
+   earlier citation (it happened to 13 pages on 2026-11-04 and was restored the same day). Cite
+   the earlier list as well as the new sources.
+
+**The audit of 2026-11-04, in the shape before Nov 6.** Of the 1,298 concept pages an exam page
+links, each body checked for a bold-term definition first, `> [!idea] The idea`, a collapsed
+example, `> [!tip]- How it appears on the exam` and `> [!warning]- Exam traps`:
 
 | | Pages |
 |---|---|
@@ -549,31 +549,7 @@ the 1,298 concept pages an exam page links (each body checked for: a bold-term d
 | Broken: empty, a stub, no opening definition or no example | 14 — *Probability Distributions*, *Credit* and *Pension* (empty), *Capital*, *Climate Change*, *Constraint*, *Agent*, *Decision-Making*, *Catastrophe Modelling*, *Prepayment Risk*, *Risk*; the ACAS / ASA / FSA credential pages are different by design |
 
 **Headings stay.** A page may keep its `##` / `###` sections (the maintainer finds them more
-readable, 2026-11-04); the standard's order applies to the opening and the closing sections.
-
-**The rules a batch keeps:**
-
-1. **Answerability quotes are verbatim.** G8 re-reads every quote in
-   `simulations/answerability/<bank>.json` against the page. The match ignores case, extra
-   whitespace and bold, so a sentence may move; it may not be reworded, lose its punctuation
-   (*"…= 1:"* is quoted with its colon) or move into a collapsed callout. Check every page before
-   it is committed: each quote still found, and none newly hidden in a fold. A formula line that
-   is quoted stays as it is, even where the standard would split it.
-2. **Writer and checker are different agents.** The writer leaves a handoff note per page (every
-   new claim and where it can be checked); the checker runs a diff-only pass (like Sample Space's
-   C-003) against sources it reads that session. New claims are standard textbook facts; a bank
-   count in *How it appears* is checked against the bank by grep, as consistency, not truth.
-3. **One PR per exam, the edit and its fact check together.** Every edit makes the page `stale`,
-   which turns a ready exam's G4 red until the pass lands.
-4. **Write to the sentence rules** in the skill's *How every sentence is written*: the page's own
-   terms (*probability*, never "chance"; *hypothesis*, never "explanation"), one main clause per
-   sentence, the concept named as the subject, the problem before the concept. They apply to
-   every sentence a batch may change; a quoted sentence that breaks them stays as it is.
-5. **A pass carries the page's whole source list.** `verify_record.py pass` replaces the
-   frontmatter `sources:`; a diff-only pass that cites only what it read that session drops every
-   earlier citation (it happened to 13 pages on 2026-11-04 and was restored the same day). Cite
-   the earlier list as well as the new sources.
-
+readable, 2026-11-04).
 **Done — Exam P, the worst 24 (2026-11-04).** *Bayes Theorem, Benefit Limit, Calculus,
 Combination, Combinatorics, Conditional Probability, Continuous Univariate Distributions,
 Deductible, Discrete Univariate Distributions, Expected Value, Hypergeometric Distribution,
@@ -597,13 +573,11 @@ three new minor findings on reworded sentences were fixed and re-checked. Senten
 answerability record quotes were left as they are even where they break a rule, and *Deductible*
 now says "insured" where its quoted definition says "policyholder".
 
-**Next, in order:** the other 49 Exam P pages (no headings to keep; they need the opening order
-checked and the three sections), FM (~90 pages), the 14 broken pages (a full write and a first
-full fact check each — the most expensive per page), then Exams 5, 7 and 9, whose pages are long
-and carry the most quotes (*Retrospective Rating* 33 distinct sentences, *Expense Provisions*
-32). At the Exam P rate the rest of the 798 is roughly 50M tokens; batching by source document
-(`verification-plan.md`) is what keeps it near that.
-
+**Next.** Phase R (§4) first: the converted exams' pages back to `verified` and their quotes
+re-found, before another page changes shape. Then, when asked, the other exams' pages, each under
+rule 13. The 14 broken pages each need a full write and a first full fact check, the most expensive
+per page. Exams 7 and 9's pages are long and carry the most quotes (*Retrospective Rating* 33
+distinct sentences, *Expense Provisions* 32), so they are converted last.
 ### 3.4 The syllabus pipeline
 
 From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and V3's findings:
@@ -754,6 +728,11 @@ below is a G8 item: it closes only through `answerability_lib.py` (§1), and
   (`home_page`), so a few still land under "no page for …" when a page exists under another name.
   A rebuilt record (`import-report`) carries the concept only for a gap the report listed under its
   page; one cut short in the report keeps the report's first 140 characters.
+- **After a page is rewritten** (13 Dec): `answerability_lib.py relocate` re-finds a lost quote's
+  passage on the same page without a model, and `--apply` records only the safe ones as one more
+  place (§2.2). Its first run re-found 468 of 2,536. A **locator-only mode** for `check-answerable`,
+  which looks for each recorded requirement again without listing requirements afresh, is to be
+  built for what `relocate` can't place (Phase R, step 4).
 
 ---
 
@@ -763,6 +742,29 @@ A phase ends when its exit test passes, measured by script, not judged. The rank
 roadmap's (§0.3): an unbacked promise first, then what unblocks the most, then learner impact
 divided by cost — weighted by how many candidates sit the exam.
 
+### Phase R — Recovery: the twelve back to ready (now)
+
+**Why first.** Twelve exams were `ready` on 31 Oct and none is now (§2). Each is a promise that was
+kept and stopped being kept, by edits to pages a reader can open. Under the roadmap's ranking
+(§0.3) an unbacked promise comes before any new exam, so this goes ahead of Phase 2's steps 6–9.
+The work is mostly re-checking: the facts were verified once, and most rewrites kept them.
+
+**Exit test.** `publication_readiness.py --check` passes on each of the twelve, or the exam is held
+only by a decision in §6; a quote guard runs in CI (step 2); `verify_check.py` 0 errors.
+
+| Step | What | Tool | Ends with |
+|---|---|---|---|
+| 1 | CI green: link or record plain "stakeholder(s)" on the 16 pages (`syllabus_plain.py record`, or a re-render), and give ATPA's `[[Train-test-validate Set]]` a page it lands on | `syllabus_lint.py`, the script tests | Both green on `main` |
+| 2 | **A quote guard.** Whether a quote is still on its page is a fact the vault shows, so `--hold` (or a check of the PR's changed pages) fails a PR that takes a quoted passage off a page a ready exam reaches, unless the PR re-finds it. Then a page can't lose its quotes unseen again | `answerability_lib.py` | In `content-validation.yml` |
+| 3 | **FM**: *Call Premium* synced and fact checked | `verify_record.py` | FM ready, 8 / 8 |
+| 4 | **The quotes.** `relocate` is done (468). The 1,281 items with a passage to review are read and `resolve`d, bank by bank, by an agent comparing the passage with the requirement's statement, not the old quote. The 787 with nothing close go to a **locator-only run**: `check-answerable` with each item's recorded requirement, asking only where the pages teach it (the locator, on Haiku), which lists nothing afresh (D31). That mode is to be built | `relocate`, `resolve`, `check-answerable` | 0 items gone |
+| 5 | **The pages.** 703 stale pages checked again, by reading packet (`verify_route.py`), up the prerequisite chain: P, then MAS-I (whose pages also serve MAS-II, SRM and the ACIA Capstone), then Exam 5, FAM, the DISCs, SRM, MAS-II, Exams 7, 9 and 8. Most need a diff-only pass on wording; a diff since the last pass needs the bytes that were verified, which git holds (`verify_context.py` to show them: to be built) | `verify_route.py`, `verify_record.py` | G4 on all twelve |
+| 6 | **The rest of each exam**: G6's 1 to 3 concepts each (a vault-written question, checked by another agent), the 25 unverified MAS-I, MAS-II and Exam 5 questions checked and run through `check-answerable --ids`, the 32 reworded questions re-run, the 153 out-of-reach items retagged or linked, the DISCs' three Institutes pages re-checked | `question-writer`, `check-answerable --ids` | Each exam promoted, one PR each, citing `--check` |
+
+**Sizing.** Step 5 is about 10M tokens at Phase 2's 15k a page, up to 21M at §3.3a's measured 30k;
+a diff-only pass is the lower end. Step 4's review is about 2k tokens an item (~2.5M); the
+locator-only run is on the order of $50 (Haiku, one turn an item, pages in context). Step 6 is
+small. Exams whose pages the others reach go first (rule 12), so a page is checked once.
 ### Phase 1 — Ready means ready
 
 **Why first:** two `ready` exams fail their own gates, and two critical findings stand on pages a
@@ -846,7 +848,10 @@ Q2.
 | Q3 and Q4 (24 Oct) | Exam 9: `e281`+`d1c5` S13, `fb1d` S14, `0d74` S15, `41ad` S16, `29c0` S17, `e162` S18, `062c` S19. Exam 8: `a890` F12, `a8d4` F13, `d43f` F14, `9418` F15, `0534` F16, `f375` F17, `b804` F18, `834e` F19. Exam 7: `4f56` 12, `e32b` 13, `f41e` 14, `4960` 15, `dda0` 16, `0358` 17, `1be1` 18, `502d` 19 | **Q4: all 156 off-syllabus questions verified** (Exam 9's 149, Exam 8's 7), each against CAS's answer for its sitting; every stem on its own booklet, every keyed calculation reproducing under CAS's conventions. **Q3: every report and explanation on Exams 7, 8 and 9 re-read against the printed paper** (23 papers, 545 questions, the moved Exam 7 and 8 questions in `exam-9` included) — and the questions the 11–18 Oct campaigns verified turned out to carry the same defect as 6C's: **almost no explanation was CAS's text.** Model-written walk-throughs, glosses, merged or condensed samples and "light copy-edits" stood where CAS printed sample answers, and the converter's two-per-part limit had dropped the rest (Exam 7 2018 Q2a kept 4 of 20). Every figure in them matched CAS; the wording didn't. All are now CAS's samples in CAS's order. About 225 more report opening paragraphs restored that `report_gaps.py` scored present or paraphrased (the 2019 papers print it after the last sample, so the extractor never had them); several reports moved to the part they belong to; transcriber corrections of CAS restored as printed, including figures the 11 Oct Exam 7 campaign had "corrected" as findings (2016 Q1, Q19; 2012 Q10, Q15) and one an Exam 8 pass had "fixed" away (2018 Q3's 29,601). Exam 8's open printed-slip findings closed. No critical or major finding in either wave. **For the maintainer:** Exam 9 2019 Q10 F-003 (CAS's third sample prices the CDO² tranche on a 1,000 notional; the stem gives 500); 2017 Q21 (the report says the rate "would decrease", every sample increases it); 2013 Q8 (equal dollars or one bond each — the stem reads both ways); Exam 7's Patrik and Brehm questions (2012 Q9, Q10; 2013 Q10; 2015 Q13; 2016 Q16, Q17; 2017 Q16; 2018 Q1, Q14, Q16; 2019 Q1, Q13 — keep, split or `off_syllabus`, D10); 2013 Q21, whose correct Basel II table was composed prose and is now only in its log (a writer); Exam 8 2015 Q16's undivided report, split across its parts. About 25 printed charts and diagrams are described, not shown — each wants a crop into `Media/Attachments` (an open nit or minor on its file). Loose topic tags noted in the passes (*Cost of Capital* on CAPM questions, *Loans* on a swap), none retagged. Two agents hit the session limit and were resumed; one corrupted its files with a non-Unicode `sed` and restored them from git before recording. About 8M tokens across 23 agents |
 | Q5 (25 Oct) | `7482` Exam P mechanical re-cite (523); `42ff`, `980f` Exam P residue (134); `4e27` Exam P wording; `505d` SOA residue; `fb9f` CAS resolutions; `c546` 6C and D10 scope; `0282`, `8312` writer; `a780` checker (+ its follow-up); `425a` figures (Exam 7, 9, ASTAM); `4ef2` figures (Exam 8, 5) | **Phase Q's exit test holds: 3,639 of 3,639 served questions verified, 291 of 293 off-syllabus, no open critical, `verify_check` 0 errors.** Exam P: the SOA had replaced both 2026-05 files at the same URLs; 523 questions whose stem, options, key and points matched the new files mechanically were re-cited by batch, the other 134 read against the pages (the re-issue added "using the Central Limit Theorem" to Q241; nothing else changed), and eight stems that paraphrased or renumbered the SOA restored to its wording (Q271's "0,8" as printed). **The held questions:** the SOA's and CAS's text, keys and figures stay as printed, with a marked `> [!note] Editor's note` beside the error — ASTAM 17(e) (interval (467.4, 775.1)), 25(d) (the delta-method square), ALTAM 61(c)(ii) (the reset assumption), ALTAM Spring 2024 Q3 (b₂ = 7.58e-5, as the SOA's own note says; the stem's figure gives about 161,460), Exam 7 2013 Q21 (Basel II's betas), Exam 8 2018 Q6 (F = 35); written by one agent, re-derived and passed by another. Exam 5 Fall 2017 Q19 now carries CAS's sample answers verbatim (CAS's sample 1 does credit case strengthening, so its F-002 was overstated); MAS-II Fall 2019 Q35, for which CAS printed only the key, has its wrong explanation replaced by marked steps. `fams-109` keeps the SOA's key. **Scope:** 6C's three pre-IFRS 17 questions and Exam 7 2012 Q9 off-syllabus; Exam 7 keeps all seven gates. **Points:** ASTAM's 23 sample questions and ALTAM sample Q55, Q56, Q61 carry `points: 0`, the SOA printing none; a timed quiz and a practice exam count such a question as the paper's points per question (`pointsForPace`), and the validators accept 0. **Figures:** 62 printed charts, plots and diagrams cropped from 37 questions' pages at 200 dpi, each the old prose description, corrected against the image, as its alt text. fm-231 (deleted by the SOA) withdrawn; the four nested seed questions rehomed as `p-an-010`–`012` and `fm-an-001` (V9). Left: DISC-RM's two retired questions `in_review` (one rank-3 source, HTTP 503). About 3M tokens across 12 agents |
 
-### Phase 2 — Every beta exam to ready (now)
+### Phase 2 — Every beta exam to ready
+
+*Steps 1–5 and 10 were done by 31 Oct and are undone by the rewrites; Phase R restores them. Steps
+6–9 (ASTAM, ALTAM, PCPA, 6C) and Exam 8 resume after it, as written below.*
 
 **Why now.** The maintainer set it as the first priority on 25 Oct. Seventeen exams are `beta`,
 and candidates already study all of them: ten that have never been ready, and the seven that were
@@ -1155,6 +1160,9 @@ The roadmap's §0.4, as it applies to a vault change:
   (§2.2), which aren't a gate under D29's default.
 - A page edited to close an answerability gap closes the item with `resolve`, quoting the new
   passage; the question isn't re-run (D31). A reworded question is.
+- A page edited for any reason re-finds its quotes in the same PR (§1.2 rule 13): `relocate
+  --apply` for every bank that quotes it, `resolve` for what it lists for review, and
+  `answerability_lib.py status --exam <exam>` showing no item `gone` on that page.
 - Nothing written by a model ships as `verified` on its writer's say-so: a different agent checks
   it against a cited source, and the README's rule holds — no page is published 100% AI-written
   without human review.
@@ -1218,6 +1226,8 @@ grep -rl 'open_critical: [1-9]' Concepts questions Resources Exam*.md
 python3 scripts/answerability_lib.py status --exam <id>  # G8: what is still open, re-read against the vault, free
 python3 scripts/answerability_lib.py resolve --exam <id> --item <qid>:<rid> --page <page> --quote <passage> --note <what>
 python3 scripts/answerability_lib.py not-required --exam <id> --item <qid>:<rid> --note <why>
+python3 scripts/answerability_lib.py relocate --exam <id> [--json out.json]   # re-find quotes an edit moved; free
+python3 scripts/answerability_lib.py relocate --exam <id> --apply --run <run> # record the safe ones (≥ 0.90, same numbers, negations, abbreviations)
 ```
 
 ---
@@ -1795,6 +1805,199 @@ also be in the original.
 - **Two slips that touch what a student computes:**
   - 2024s Q3's stem b₂ = 7.85e-5 (the SOA's note says 7.58e-5 was meant). Trusting the stem gives 161,467, not the stated 162,300. The stem carries the marker and the explanation carries the SOA's note. A stem-level editorial note would be new prose, so it is the maintainer's call.
   - Sample Q16(b)(ii): see the correction in *Sample 15-28* above.
+
+### A.8 Where each exam stood, 25–31 Oct 2026 (was §2)
+
+§2 as it stood when the twelve were promoted, kept as the record of what each promotion rested on.
+Section numbers inside it are this plan's; "now" means 25–31 Oct.
+
+From `python3 scripts/publication_readiness.py --body all` and `--hold`, after Phase Q closed,
+re-measured with G8 the same day.
+84 exam pages: **12 ready, 5 beta, 67 in development** (Exams P and FM promoted 30 Oct, MAS-I, the three DISCs, Exam 7, MAS-II, Exam 9, Exam 5, SRM and FAM 31 Oct).
+
+**Ready (12).** The seven exams that were ready on 25 Oct went back to beta that day, when G8 joined
+the gates (D29). **Exam P** is ready again since 30 Oct: page verified, 68 concepts verified, 6 / 6
+readings verified, every concept with a question, 719 / 719 served questions verified, and 719 / 719
+answerable (G8: 683 items closed — 254 passages the check missed, 19 by retagging 15 questions, 220
+by passages written onto 43 concept pages and fact checked, 190 not required). Phase 2 step 10.
+**Exam FM** is ready again since 30 Oct: page verified, 90 concepts verified, 6 / 6 readings
+verified, every concept with a question, 460 / 460 served questions verified, and 460 / 460
+answerable (G8: 300 items closed — 80 passages the check missed, 15 by retagging 14 questions, 70
+by passages written onto 13 concept pages from Finan and fact checked, 135 not required).
+**MAS-I** is ready again since 31 Oct: page verified, 176 concepts verified, 8 / 8 readings
+verified, every concept with a question, 281 / 281 served questions verified, and 281 / 281
+answerable (G8: 92 items closed — 17 passages the check missed, 9 by retagging 8 questions, 41 by
+passages written onto 29 concept pages from open texts and fact checked, 25 not required).
+**DISC-DA** is ready again since 31 Oct: 70 / 70 served questions answerable (G8: the last 11
+checked, run `answerability-20261031-disc-da`; 17 items closed — 11 passages the check missed, 4 not
+required, 2 by a sentence written onto *Insurance Data Regulation* from SB21-169 §(6) and fact
+checked by a different agent, run `g8-discda-chk`).
+**DISC-IA** is ready again since 31 Oct: 221 / 221 served questions answerable (G8: the last 159
+checked, run `answerability-20261031-disc-ia`; 23 items closed — 10 passages the check missed, 1
+by retagging `discia-an-025` with *Excess of Loss* (re-passed), 9 not required, 3 by passages written
+onto *Intentional Tort* (Restatement §652D/E via Lake v. Wal-Mart) and *BPP Loss Conditions*
+(CP 00 10 §E.7.e(2)) and fact checked by a different agent, run `g8-discia-chk`).
+**DISC-RM** is ready again since 31 Oct: 144 / 144 served questions answerable (G8: the last 84
+checked, run `answerability-20261031-disc-rm`; 23 items closed — 9 passages the check missed, 11 not
+required, 3 by passages written onto *Insurance Producer* (NAIC, IRMI, RIEA) and *Risk
+Identification* (OpenStax, Saylor, RAND on groupthink and Delphi) and fact checked by a different
+agent, run `g8-discrm-chk`).
+**Exam 7** is ready again since 31 Oct: 124 / 124 served questions answerable (G8: the last 83
+checked, run `answerability-20261031-7`; 87 items closed — passages the check missed, 7 questions
+retagged and re-passed, items not required, and passages written onto 13 pages from Friedland 2022,
+Shapland, Mack, Venter, Verrall, Teng & Perkins, Feldblum, Hürlimann, Goldfarb and, for the facts
+its served questions still take from it, Patrik's chapter, labelled as the earlier reading (the
+maintainer's call, 31 Oct); each fact checked by a different agent from its writer). D10 re-applied
+on the evidence that Friedland doesn't teach Patrik's material: 2017 Q15 is `off_syllabus` (58% of
+its points on Patrik), the other ten Patrik-era questions stay served (§6).
+**Exam 9** is ready since 31 Oct (Phase 2 step 2, C2): 8 / 8, its G8 at 101 / 101 (roadmap C2).
+**Exam 5** is ready since 31 Oct (Phase 2 step 4, C3), 8 / 8: page verified, 61 concepts verified,
+6 / 6 readings verified (Friedland, ASOP 13 and 43 and CAS's 1988 ratemaking principles in seven
+reading packets, runs `eaf1`, `3355`, `275d`, `75be`, `1f80`, `0351`, `d6ef`), every concept with a
+question, 357 / 357 served questions verified, and 357 / 357 answerable (G8, run
+`answerability-20261031-5`, $44: 202 answerable at first; 314 items closed — 88 passages the check
+missed, 49 not required, about 160 by passages written onto 42 pages from Werner & Modlin and
+Friedland by five writers and fact checked by five other agents, and about 20 by links). Details in
+§4, step 4.
+**SRM** is ready since 31 Oct (Phase 2 step 3, C9), 8 / 8: page verified (against the January 2027
+syllabus, the newest the SOA posts), 41 concepts verified (the last six — *ARCH Model*, *Hyperparameter*,
+*Model Validation*, *Train-Test Split*, *Variable Transformation*, *Overfitting* — at medium on ISLR,
+Monograph 5, ASOP 56 and open notes, run `b6f9`), Frees 2010's page verified at medium on Cambridge's
+printed contents (D7, D27), every concept with a question, 77 / 77 served questions verified, and
+77 / 77 answerable (G8, run `answerability-20261031-srm`, $5.56: 38 items — 9 not required, 6 by
+retagging 5 questions, 23 by passages written onto 13 pages from ISLR, FPP3, Rodríguez, Penn State
+STAT 501 and Frees's posted R scripts, each fact checked by a different agent, runs `e10e`, `23c2`).
+Twelve of the 13 pages are shared with MAS-I, MAS-II or DISC-DA, and those passes were their re-check;
+all three still pass G8. One Exam 5 item quoted a *Trend* bullet the FAM packet restated (run `3416`)
+and was re-quoted on the restated bullet.
+**FAM** is ready since 31 Oct (Phase 2 step 5, C9), 8 / 8: page verified (against the February 2027
+syllabus, which the page now cites; its content is October 2026's word for word), 80 concepts
+verified (the last 37 in six reading packets at medium on open texts — Loss Data Analytics, the SOA's
+FAM-S / FAM-L solutions and tables, Valdez, Hartman, Slud, Werner & Modlin, named-author notes —
+runs `3d3b`, `3416`, `0c7d`, `182f`, `f179`), Klugman's, Brown & Lennox's and AMLCR's pages verified
+at medium on the publishers' contents, errata and the syllabi (D7, D27), every concept with a
+question, 274 / 274 served questions verified, and 274 / 274 answerable (G8, run
+`answerability-20261031-fam` and three re-runs, $24: 170 answerable at first; 139 items — 30 not
+required, 36 resolved on passages the check missed, 26 by retagging 23 questions, 48 by passages
+written onto 10 pages by two writers and fact checked by three other agents, runs `7c08`, `7d25`,
+`cd9b`). *Stop-Loss Reinsurance*'s interpolation between span points, in no open source, was cut
+(D27). For the maintainer: three Policy Value items (`faml-7-10:r5`, `faml-7-31:r3`, `faml-7-36:r3`)
+and three Future Lifetime / Equivalence Principle items rest on SOA solutions that apply the
+general result to their own numbers rather than state it (AMLCR, which states them, is commercial);
+and *Equivalence Principle*'s F-001 (minor, open): its return-of-premium example's ä₄₀ = 18.516 is a
+recomputation on Valdez's published data, which prints no answer.
+
+
+`--hold` (31 Oct): 12 ready exams, 0 errors, 1 warning (PCPA's G6).
+
+**Beta (5)**, in Phase 2's order:
+
+| Exam | Page | Concepts | Unverified concepts | Readings unverified | No question | Bank verified | Answerable | Gates | Fails |
+|---|---|---:|---:|---:|---:|---|---|---:|---|
+| MAS-II | verified | 98 | 2 | 1 / 6 | 0 | 141 / 141 | 74 / 141 | 5 / 8 | G4, G5, G8 |
+| ASTAM | verified | 56 | 22 | 4 / 4 | 0 | 62 / 62 | not run | 5 / 8 | G4, G5, G8 |
+| ALTAM | verified | 61 | 50 | 2 / 2 | 0 | 94 / 94 | not run | 5 / 8 | G4, G5, G8 |
+| PCPA | verified | 29 | 5 | 12 / 13 | 29 | no bank | no bank | 5 / 8 | G4, G5, G6 |
+| Exam 6C | in review | 151 | 137 | 67 / 67 | 0 | 340 / 340 | not run | 4 / 8 | G1, G4, G5, G8 |
+| Exam 8 | verified | 39 | 0 | 1 / 12 | 0 | 143 / 143 | not run | 6 / 8 | G5 (D20), G8 |
+
+G8 passes with no bank, as G7 does: PCPA's is G6's to fail. Its bank is written and checked under
+G8 like any other.
+
+Of the ten exams that were beta before 25 Oct, G7 has gone from passing on one to all nine with a
+bank since 18 Oct, and G1 from seven to nine. Counted once each, those ten need **292 concept pages** checked (267 unverified, 25
+in review; 26 of them shared by two or three exams) and **95 readings** (90 unverified, 3 in
+review, ISLR stale). Four readings are shared: Klugman and Brown & Lennox (FAM, ASTAM), AMLCR
+(FAM, ALTAM) and ISLR (MAS-I, MAS-II, SRM).
+
+**Development (67):**
+
+- **SOA, 32:** the 23 FSA modules (3–4 / 8), and nine non-exam
+  requirements: the three VEEs, PAF, ASF, FAP, APC, DMAC and FAC (3–5 / 8, pages unverified).
+- **CAS, 4:** Exam 6U (4 / 8; 45 readings unverified, no bank), Exam 6I (3 / 8; 27 missing or stub
+  concepts), Exam 6T and the Course on Professionalism (3 / 8).
+- **CIA, 29** (19 Oct): ACIA Modules 1–2 and the Capstone, and each FCIA track's two modules and
+  three exams (2–3 / 8; no page verified; the FCIA syllabi list no readings, so each page's one
+  source is its syllabus document).
+
+Every SOA exam page past FM is `verified` against its syllabus PDF. None of the development exams
+has a bank, so each passes G8 (and G7) with nothing to check; the counts above include it.
+
+**Across the vault:** 6,214 content files, **76.9% verified** (4,776; it was 54.8% on 18 Oct);
+34 in review; 2 stale (ISLR and Dobson, above); 0 disputed; **no open critical finding**;
+`verify_check.py` 0 errors.
+
+#### A.8.1 The question banks (2026-10-25)
+
+From the *Question banks* table that `generate_validation_status.py` writes into
+`Validation Status.md`, re-measured after waves Q1–Q5 (25 Oct; it opened at 2,826 / 3,643 and 58 / 290).
+The totals moved with Q5's scope calls: four questions flagged off-syllabus, four nested seed
+questions rehomed into their banks, and fm-231 withdrawn. A **served** question is one the quiz can draw. An **off-syllabus** one
+(`off_syllabus: true`) is kept for the record and out of draws.
+
+| Bank | Served verified / served | Off-syllabus verified / off | What is left |
+|---|---:|---:|---|
+| exam-6c | 340 / 340 | 76 / 76 | ✅ Q2; Q5 flagged three pre-IFRS 17 questions off-syllabus |
+| exam-fam | 274 / 274 | — | ✅ Q1, Q5 (`fams-109` keeps the SOA's key) |
+| exam-altam | 94 / 94 | — | ✅ Q1, Q5 (`altam-061` and Spring 2024 Q3 carry editor's notes) |
+| exam-srm | 77 / 77 | — | ✅ Q1 |
+| exam-astam | 62 / 62 | — | ✅ Q1, Q5 (`astam-017`, `-025` carry editor's notes) |
+| exam-9 | 131 / 131 | 149 / 149 | ✅ Q4, Q3 |
+| exam-8 | 143 / 143 | 7 / 7 | ✅ Q4, Q3 |
+| exam-5 | 357 / 357 | — | ✅ Q5 (Fall 2017 Q19) |
+| exam-mas-ii | 141 / 141 | 30 / 30 | ✅ Q5 (Fall 2019 Q35) |
+| exam-fm | 460 / 460 | 1 / 1 | ✅ Q5 (fm-231 withdrawn; four retags; `fm-an-001` rehomed) |
+| exam-disc-rm | 144 / 144 | 0 / 2 | ✅ served. The two retired questions stay `in_review`: their one source is unreachable and no second was found |
+| exam-7 | 125 / 125 | 19 / 19 | ✅ Q3, Q5 (D10: 2012 Q9 off-syllabus) |
+| exam-p | 719 / 719 | 9 / 9 | ✅ Q5 (re-cited to the re-issued sample PDFs; `p-an-010`–`012` rehomed) |
+| exam-mas-i, the three DISCs | 572 / 572 | — | — |
+| **All banks** | **3,639 / 3,639** | **291 / 293** | **None served; the two DISC-RM questions off-syllabus** |
+
+**Re-confirmed for this revision (25 Oct)**, without the generated table: every question file's
+`verification.status` read directly (3,639 served, all `verified`; 291 off-syllabus `verified`, 2
+`in_review`), `verify_check.py --sync` moved no hash (no file edited since its check), and no
+question carries an open critical finding. The claim holds.
+
+#### A.8.2 Answerability (2026-10-25)
+
+From `simulations/check-answerable --exam MAS-II`, run `answerability-20261025-mas-ii` (its
+`report.md` is committed). It used Sonnet for both calls and cost $31 for 141 questions, about
+$0.22 a question. No other bank has been run.
+
+The run predates the record, so its `results.jsonl` (never committed) was gone. MAS-II's record,
+`simulations/answerability/exam-mas-ii.json`, was rebuilt from the report with
+`answerability_lib.py import-report`. Every quote the report printed is still on its page, and no
+question has changed since the run. Read under G8, the same run gives:
+
+| Bank | Served | Answerable | Untagged only | Gap | Open items: missing / out of reach |
+|---|---:|---:|---:|---:|---|
+| exam-mas-ii | 141 | 74 (52%) | 13 | 54 | 113 / 28 |
+
+Twelve more questions are answerable than the report counts because **26 of its 54 "elsewhere"
+items are taught on MAS-I pages**. MAS-II's *Prerequisite knowledge* callout names MAS-I, so under
+G8 those pages are in reach. The report's figures are below.
+
+| Bank | Served | Answerable | Untagged | Gap | Requirements: tagged / linked / elsewhere / missing |
+|---|---:|---:|---:|---:|---|
+| exam-mas-ii | 141 | 62 (44%) | 25 (18%) | 54 (38%) | 444 / 40 / 54 / 113 of 651 |
+
+*Answerable*: every item the solution uses is taught on a page the question is tagged with, or
+one link away. *Untagged*: everything is in the vault, but some of it sits on a page the
+question isn't tagged with or linked to. *Gap*: some item is taught on no page.
+
+By sitting, the **Fall 2018 paper is 70% gaps** (33 of 47). The 2019 papers are 24–34% and the
+undated questions 8%. Sixteen of Fall 2018's gaps turn on McElreath's Bayesian computation (MCMC,
+Gibbs and Hamiltonian sampling, WAIC, Gelman-Rubin), filed under *Introduction to Credibility*.
+That is D24's case. D24 was applied only to the 2019 papers, because its packets listed only
+theirs.
+
+The check is lenient in one direction and strict in the other. A quote it accepts is really on
+the page, but a passage can teach an item loosely and still count. Its misses are the likelier
+error: the locator overlooks a passage it finds on another run, so an item with nothing found
+gets a second look before it is called missing. The spot checks held: *Hierarchical Model* never
+writes out the level 1 and level 2 equations; *Bühlmann-Straub Credibility*'s weighted mean is one
+risk's, not the cross-risk μ̂ an empirical Bayes solution needs. Read a single gap as a strong
+lead, not a finding. It becomes a finding once a checker reads the page.
 
 ## Appendix B — Fact-check wave records
 

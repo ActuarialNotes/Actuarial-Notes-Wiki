@@ -13708,6 +13708,16 @@
       {
        "page": "Credibility",
        "quote": "Partial credibility uses the **square root rule**, $Z = \\sqrt{n / n_{\\text{full}}}$, capped at $1$ — a class with a quarter of the required claims gets $Z = 0.50$."
+      },
+      {
+       "page": "Complement of Credibility",
+       "quote": "When $Z$ is low (a small class, a new territory, an excess layer) the complement, not the data, determines the answer.",
+       "relocated": {
+        "from": "When $Z$ is low — a small class, a new territory, an excess layer — the complement, not the data, determines the answer.",
+        "similarity": 0.975,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -13927,6 +13937,16 @@
       {
        "page": "Complement of Credibility",
        "quote": "**Loss costs of a larger group that includes the group being rated** — e.g. all states in the region for the state under review. It can be built to include or exclude the subject experience; if included, the subject must not dominate the group."
+      },
+      {
+       "page": "Complement of Credibility",
+       "quote": "**Loss costs of a larger group that includes the group being rated**, such as all states in the region for the state under review. It can be built to include or exclude the subject experience. If included, the subject must not dominate the group.",
+       "relocated": {
+        "from": "**Loss costs of a larger group that includes the group being rated** — e.g. all states in the region for the state under review. It can be built to include or exclude the subject experience; if included, the subject must not dominate the group.",
+        "similarity": 0.971,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -16955,6 +16975,16 @@
       {
        "page": "Credibility Theory",
        "quote": "$Z \\in [0, 1]$ is the **credibility factor**, $\\bar{X}$ is the observed experience, and $\\mu_0$ is the **complement of credibility** (a class mean, industry data, or manual rate)"
+      },
+      {
+       "page": "Complement of Credibility",
+       "quote": "A **Complement of Credibility** is the estimate that receives the weight $1 - Z$ when observed experience receives [[Credibility|credibility]] $Z$.",
+       "relocated": {
+        "from": "**Complement of Credibility** is the estimate that receives the weight $(1-Z)$ when observed experience receives [[Credibility|credibility]] $Z$.",
+        "similarity": 0.979,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -16997,6 +17027,16 @@
       {
        "page": "Complement of Credibility",
        "quote": "**Loss costs of a larger related group** — a *separate* but similar group, e.g. owners-form contents experience for the condo form. It is generally biased, but because it does not contain the subject experience it may be a better choice than method 1 on independence."
+      },
+      {
+       "page": "Complement of Credibility",
+       "quote": "**Loss costs of a larger related group**, a *separate* but similar group, such as owners-form contents experience for the condo form. It is generally biased, but because it does not contain the subject experience it may be a better choice than method 1 on independence.",
+       "relocated": {
+        "from": "**Loss costs of a larger related group** — a *separate* but similar group, e.g. owners-form contents experience for the condo form. It is generally biased, but because it does not contain the subject experience it may be a better choice than method 1 on independence.",
+        "similarity": 0.973,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -18181,6 +18221,16 @@
       {
        "page": "Complement of Credibility",
        "quote": "**Trended present rates** — the current rate adjusted to what was last *indicated* rather than implemented, and trended from the original target effective date of the current rates to that of the new rates."
+      },
+      {
+       "page": "Complement of Credibility",
+       "quote": "**Trended present rates**: the current rate adjusted to what was last *indicated* rather than implemented, and trended from the original target effective date of the current rates to that of the new rates.",
+       "relocated": {
+        "from": "**Trended present rates** — the current rate adjusted to what was last *indicated* rather than implemented, and trended from the original target effective date of the current rates to that of the new rates.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -18239,6 +18289,16 @@
       {
        "page": "Adverse Selection",
        "quote": "**The death spiral.** Price at the population average; low risks find the price poor value and leave; the remaining pool is worse, so the price rises; more of the remaining low risks leave; repeat."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "In a competitive market an insurer that charges one average rate to a heterogeneous group loses the better risks to competitors that price them properly, and retains the worse ones. This is the **adverse selection spiral**.",
+       "relocated": {
+        "from": "In a competitive market an insurer that charges one average rate to a heterogeneous group loses the better risks to competitors that price them properly, and retains the worse ones — the **adverse selection spiral**.",
+        "similarity": 0.979,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -23535,6 +23595,16 @@
       {
        "page": "Development Triangle",
        "quote": "$$f_{k \\to k+1} = \\frac{\\sum_{\\text{AY}} C_{\\text{AY},\\,k+1}}{\\sum_{\\text{AY}} C_{\\text{AY},\\,k}}$$"
+      },
+      {
+       "page": "Development Triangle",
+       "quote": "$$f_{n \\to n+1} = \\frac{\\sum_{\\text{AY}} C_{\\text{AY},\\,n+1}}{\\sum_{\\text{AY}} C_{\\text{AY},\\,n}}$$",
+       "relocated": {
+        "from": "$$f_{k \\to k+1} = \\frac{\\sum_{\\text{AY}} C_{\\text{AY},\\,k+1}}{\\sum_{\\text{AY}} C_{\\text{AY},\\,k}}$$",
+        "similarity": 0.96,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -32892,6 +32962,16 @@
       {
        "page": "Layer of Insurance",
        "quote": "Expected cost per dollar of limit falls as the layer rises (the consistency test)."
+      },
+      {
+       "page": "Increased Limits",
+       "quote": "The *marginal* indemnity cost per dollar of additional limit must therefore not increase as the limit rises. An indemnity ILF table whose marginal cost increases is not consistent with any size-of-loss distribution.",
+       "relocated": {
+        "from": "So the *marginal* indemnity cost per dollar of additional limit must not increase as the limit rises; an indemnity ILF table whose marginal cost increases is not consistent with any size-of-loss distribution.",
+        "similarity": 0.965,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -36462,6 +36542,16 @@
       {
        "page": "Rating Variable",
        "quote": "**Social:** it passes. The variable is controllable by the insured, causally intuitive and not a proxy for a protected class."
+      },
+      {
+       "page": "Rating Variable",
+       "quote": "It passes the social test. It is controllable by the insured, causally intuitive and not a proxy for a protected class.",
+       "relocated": {
+        "from": "**Social:** it passes. The variable is controllable by the insured, causally intuitive and not a proxy for a protected class.",
+        "similarity": 0.9,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -37188,6 +37278,16 @@
       {
        "page": "Layer of Insurance",
        "quote": "Expected cost per dollar of limit falls as the layer rises (the consistency test)."
+      },
+      {
+       "page": "Increased Limits",
+       "quote": "Each successive layer is cheaper per dollar of limit, which is the consistency property.",
+       "relocated": {
+        "from": "Each successive layer is cheaper per dollar of limit — which is exactly the consistency property.",
+        "similarity": 0.941,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -37380,6 +37480,16 @@
       {
        "page": "Solvency",
        "quote": "**Why insurers fail.** [[PACICC]]'s research is consistent: **inadequate pricing and deficient reserves** dominate, followed by rapid growth into unfamiliar lines, reinsurance failure or dispute, catastrophe exposure, and fraud."
+      },
+      {
+       "page": "Solvency",
+       "quote": "[[PACICC]]'s research is consistent: **inadequate pricing and deficient reserves** dominate, followed by rapid growth into unfamiliar lines, reinsurance failure or dispute, catastrophe exposure, and fraud.",
+       "relocated": {
+        "from": "**Why insurers fail.** [[PACICC]]'s research is consistent: **inadequate pricing and deficient reserves** dominate, followed by rapid growth into unfamiliar lines, reinsurance failure or dispute, catastrophe exposure, and fraud.",
+        "similarity": 0.955,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -40855,6 +40965,16 @@
       {
        "page": "Insurance to Value",
        "quote": "**Total losses:** The clause cannot raise the payment above the limit, and on a total loss the insurer pays the full limit whether or not the requirement is met. The penalty therefore matters only for partial losses."
+      },
+      {
+       "page": "Insurance to Value",
+       "quote": "The clause cannot raise the payment above the limit, and on a total loss the insurer pays the full limit whether or not the requirement is met. The penalty therefore matters only for partial losses.",
+       "relocated": {
+        "from": "**Total losses:** The clause cannot raise the payment above the limit, and on a total loss the insurer pays the full limit whether or not the requirement is met. The penalty therefore matters only for partial losses.",
+        "similarity": 0.966,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -41193,6 +41313,16 @@
       {
        "page": "Development Triangle",
        "quote": "$$f_{k \\to k+1} = \\frac{\\sum_{\\text{AY}} C_{\\text{AY},\\,k+1}}{\\sum_{\\text{AY}} C_{\\text{AY},\\,k}}$$"
+      },
+      {
+       "page": "Development Triangle",
+       "quote": "$$f_{n \\to n+1} = \\frac{\\sum_{\\text{AY}} C_{\\text{AY},\\,n+1}}{\\sum_{\\text{AY}} C_{\\text{AY},\\,n}}$$",
+       "relocated": {
+        "from": "$$f_{k \\to k+1} = \\frac{\\sum_{\\text{AY}} C_{\\text{AY},\\,k+1}}{\\sum_{\\text{AY}} C_{\\text{AY},\\,k}}$$",
+        "similarity": 0.96,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -46725,6 +46855,16 @@
       {
        "page": "Homogeneity",
        "quote": "In **ratemaking**, a non-homogeneous class means systematic cross-subsidy: the better risks in the class are overcharged and leave (see [[Classification Ratemaking]]), while the worse risks stay — the adverse selection spiral that risk classification exists to prevent."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "In a competitive market an insurer that charges one average rate to a heterogeneous group loses the better risks to competitors that price them properly, and retains the worse ones. This is the **adverse selection spiral**.",
+       "relocated": {
+        "from": "In a competitive market an insurer that charges one average rate to a heterogeneous group loses the better risks to competitors that price them properly, and retains the worse ones — the **adverse selection spiral**.",
+        "similarity": 0.979,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -47319,6 +47459,16 @@
       {
        "page": "Complement of Credibility",
        "quote": "**Harwayne's method** — other states' data adjusted to remove the overall differences between states before it is used, so that a state with a higher cost level does not import that level into the class complement."
+      },
+      {
+       "page": "Complement of Credibility",
+       "quote": "**Harwayne's method**: other states' data adjusted to remove the overall differences between states before it is used, so that a state with a higher cost level does not import that level into the class complement.",
+       "relocated": {
+        "from": "**Harwayne's method** — other states' data adjusted to remove the overall differences between states before it is used, so that a state with a higher cost level does not import that level into the class complement.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -47434,6 +47584,16 @@
       {
        "page": "Complement of Credibility",
        "quote": "**easy to compute** — easy to perform and understand, which matters most when the actuary must justify it to a third party such as a regulator"
+      },
+      {
+       "page": "Complement of Credibility",
+       "quote": "**Easy to compute**: easy to perform and understand, which matters most when the actuary must justify it to a third party such as a regulator.",
+       "relocated": {
+        "from": "**easy to compute** — easy to perform and understand, which matters most when the actuary must justify it to a third party such as a regulator",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -47501,6 +47661,16 @@
       {
        "page": "Policy Limit",
        "quote": "**Censoring:** A limit right-censors the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$ (see [[Censoring]])."
+      },
+      {
+       "page": "Policy Limit",
+       "quote": "A limit right-censors the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$ (see [[Censoring]]).",
+       "relocated": {
+        "from": "**Censoring:** A limit right-censors the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$ (see [[Censoring]]).",
+        "similarity": 0.978,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -47514,6 +47684,16 @@
       {
        "page": "Layer of Insurance",
        "quote": "Cap each claim at $750$ and at $250$, then difference the totals:"
+      },
+      {
+       "page": "Layer of Insurance",
+       "quote": "Cap each claim at $750$ and at $250$, then difference the totals.",
+       "relocated": {
+        "from": "Cap each claim at $750$ and at $250$, then difference the totals:",
+        "similarity": 0.985,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -49654,6 +49834,16 @@
       {
        "page": "Complement of Credibility",
        "quote": "**Trended present rates** — the current rate adjusted to what was last *indicated* rather than implemented, and trended from the original target effective date of the current rates to that of the new rates."
+      },
+      {
+       "page": "Complement of Credibility",
+       "quote": "**Trended present rates**: the current rate adjusted to what was last *indicated* rather than implemented, and trended from the original target effective date of the current rates to that of the new rates.",
+       "relocated": {
+        "from": "**Trended present rates** — the current rate adjusted to what was last *indicated* rather than implemented, and trended from the original target effective date of the current rates to that of the new rates.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -50674,6 +50864,16 @@
       {
        "page": "Territorial Rating",
        "quote": "**Why it is hard to estimate:** location is heavily correlated with other rating variables, so a univariate analysis of territory is distorted, and the data in each small geographic unit is sparse (Werner & Modlin Ch.11)."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "**Credibility** — risk classes should be large enough to allow credible statistical inferences about expected outcomes. Where the data are not sufficient, the actuary balances predictability against homogeneity.",
+       "relocated": {
+        "from": "- **Credibility** — risk classes should be large enough to allow credible statistical inferences about expected outcomes; where the data are not sufficient, the actuary balances predictability against homogeneity.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }

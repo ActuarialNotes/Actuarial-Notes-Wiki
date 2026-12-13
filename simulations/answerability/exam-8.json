@@ -66,6 +66,16 @@
       {
        "page": "Individual Risk Rating",
        "quote": "As the study note requires, $Z$ lies between 0 and 1 and never falls as $E$ grows, while $Z/E$ falls — so a loss of a given size moves a large risk's mod less than a small one's."
+      },
+      {
+       "page": "Individual Risk Rating",
+       "quote": "As the study note requires, $Z$ lies between 0 and 1 and never falls as $E$ grows, while $Z/E$ falls. A loss of a given size therefore moves a large risk's mod less than a small one's.",
+       "relocated": {
+        "from": "As the study note requires, $Z$ lies between 0 and 1 and never falls as $E$ grows, while $Z/E$ falls — so a loss of a given size moves a large risk's mod less than a small one's.",
+        "similarity": 0.956,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -289,6 +299,16 @@
       {
        "page": "Individual Risk Rating",
        "quote": "As the study note requires, $Z$ lies between 0 and 1 and never falls as $E$ grows, while $Z/E$ falls — so a loss of a given size moves a large risk's mod less than a small one's."
+      },
+      {
+       "page": "Individual Risk Rating",
+       "quote": "As the study note requires, $Z$ lies between 0 and 1 and never falls as $E$ grows, while $Z/E$ falls. A loss of a given size therefore moves a large risk's mod less than a small one's.",
+       "relocated": {
+        "from": "As the study note requires, $Z$ lies between 0 and 1 and never falls as $E$ grows, while $Z/E$ falls — so a loss of a given size moves a large risk's mod less than a small one's.",
+        "similarity": 0.956,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -625,6 +645,16 @@
       {
        "page": "Rating Plan",
        "quote": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little."
+      },
+      {
+       "page": "Rating Plan",
+       "quote": "Standard loss ratios falling as the mod rises mean too much credibility. Rising means too little.",
+       "relocated": {
+        "from": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1513,6 +1543,16 @@
       {
        "page": "Chi-Square Goodness-of-Fit Test",
        "quote": "$$E_j = n\\,p_j = n\\left[F(c_j) - F(c_{j-1})\\right]$$"
+      },
+      {
+       "page": "Statistical Significance",
+       "quote": "The overall frequency is $500 / 10{,}000 = 0.05$, so the expected counts are $200$, $150$ and $150$.",
+       "relocated": {
+        "from": "The overall frequency is $500 / 10{,}000 = 0.05$, so the expected counts are $200$, $150$ and $150$:",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1775,6 +1815,16 @@
       {
        "page": "Layer of Insurance",
        "quote": "Layer loss cost $= \\text{overall loss cost} \\times \\dfrac{E[X \\wedge b] - E[X \\wedge a]}{E[X]}$"
+      },
+      {
+       "page": "Layer of Insurance",
+       "quote": "$$\\text{Layer loss cost} = \\text{overall loss cost} \\times \\frac{E[X \\wedge b] - E[X \\wedge a]}{E[X]}$$",
+       "relocated": {
+        "from": "Layer loss cost $= \\text{overall loss cost} \\times \\dfrac{E[X \\wedge b] - E[X \\wedge a]}{E[X]}$",
+        "similarity": 0.939,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -1840,6 +1890,16 @@
       {
        "page": "Rating Plan",
        "quote": "A loss ratio chart sorts policies by predicted loss cost divided by current premium; if the current plan were perfect, every bucket would have the same loss ratio."
+      },
+      {
+       "page": "Rating Plan",
+       "quote": "A loss ratio chart sorts policies by predicted loss cost divided by current premium. If the current plan were perfect, every bucket would have the same loss ratio.",
+       "relocated": {
+        "from": "A loss ratio chart sorts policies by predicted loss cost divided by current premium; if the current plan were perfect, every bucket would have the same loss ratio.",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1948,6 +2008,16 @@
       {
        "page": "Cost of Capital",
        "quote": "**Allocating the cost.** $C_i$ is the capital allocated to unit $i$, so the allocation method (see [[Risk Capital]]) decides each unit's charge."
+      },
+      {
+       "page": "Flood Insurance",
+       "quote": "Flood loss distributions are extremely heavy-tailed and correlated, so pricing depends on catastrophe models rather than experience. The [[Probable Maximum Loss|PML]] drives reinsurance and capital, and [[OSFI]] treats flood accumulation as a [[Concentration Risk|concentration]] and [[Climate Risk|climate]] issue.",
+       "relocated": {
+        "from": "**Actuarial features:** loss distributions are extremely heavy-tailed and correlated, so pricing depends on catastrophe models rather than experience; the [[Probable Maximum Loss|PML]] drives reinsurance and capital, and [[OSFI]] treats flood accumulation as a [[Concentration Risk|concentration]] and [[Climate Risk|climate]] issue.",
+        "similarity": 0.963,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2063,6 +2133,16 @@
       {
        "page": "Rating Plan",
        "quote": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little."
+      },
+      {
+       "page": "Rating Plan",
+       "quote": "Standard loss ratios falling as the mod rises mean too much credibility. Rising means too little.",
+       "relocated": {
+        "from": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2300,6 +2380,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "[[Table M]] is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+       "relocated": {
+        "from": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -2381,6 +2471,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Setting $\\mathrm{E}[R]/T = e + E$ gives the basic premium $B$ above."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "Setting $\\mathrm{E}[R]/T = e + E$ gives the basic premium",
+       "relocated": {
+        "from": "Setting $\\mathrm{E}[R]/T = e + E$ gives the basic premium $B$ above.",
+        "similarity": 0.912,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -2431,6 +2531,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L)."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge ([[Table L]]).",
+       "relocated": {
+        "from": "The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L).",
+        "similarity": 0.983,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2498,6 +2608,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "[[Table M]] is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+       "relocated": {
+        "from": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -2549,6 +2669,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "[[Table M]] is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+       "relocated": {
+        "from": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2575,6 +2705,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "[[Table M]] is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+       "relocated": {
+        "from": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2604,6 +2744,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L)."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge ([[Table L]]).",
+       "relocated": {
+        "from": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L).",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2617,6 +2767,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L)."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge ([[Table L]]).",
+       "relocated": {
+        "from": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L).",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -3491,6 +3651,16 @@
       {
        "page": "Rating Plan",
        "quote": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little."
+      },
+      {
+       "page": "Rating Plan",
+       "quote": "Standard loss ratios falling as the mod rises mean too much credibility. Rising means too little.",
+       "relocated": {
+        "from": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4292,7 +4462,18 @@
      "statement": "When expected loss size ranges are inflated, a risk's expected loss may fall in a different (higher-numbered) ELG, which changes the insurance charge and savings used; failing to update ranges therefore misstates retro premium.",
      "concept": "Expected Loss Groups and Table of Insurance Charges",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Table M",
+       "quote": "The ELG table's dollar ranges change over time with inflation, and grouping by expected claim count is less subject to inflation. If the ranges are not updated, an inflated expected loss falls in a larger ELG than the risk's claim count warrants, and the risk is given the charge of a larger risk.",
+       "relocated": {
+        "from": "The ELG table's dollar ranges change over time with inflation (grouping by expected claim count is less subject to inflation). If the ranges are not updated, an inflated expected loss falls in a larger ELG than the risk's claim count warrants, and the risk is given the charge of a larger risk.",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Table M",
@@ -4420,6 +4601,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "[[Table M]] is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+       "relocated": {
+        "from": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4454,6 +4645,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Setting $\\mathrm{E}[R]/T = e + E$ gives the basic premium $B$ above."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "Setting $\\mathrm{E}[R]/T = e + E$ gives the basic premium",
+       "relocated": {
+        "from": "Setting $\\mathrm{E}[R]/T = e + E$ gives the basic premium $B$ above.",
+        "similarity": 0.912,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4579,6 +4780,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Setting $\\mathrm{E}[R]/T = e + E$ gives the basic premium $B$ above."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "Setting $\\mathrm{E}[R]/T = e + E$ gives the basic premium",
+       "relocated": {
+        "from": "Setting $\\mathrm{E}[R]/T = e + E$ gives the basic premium $B$ above.",
+        "similarity": 0.912,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5035,6 +5246,16 @@
       {
        "page": "High Dimensional Variables",
        "quote": "**Borrow strength across outcomes.** Couret and Venter estimate each WC class's vector of claim frequencies by injury type with multi-dimensional credibility, so each injury type's estimate draws on the class's other injury counts."
+      },
+      {
+       "page": "Workers Compensation Classification",
+       "quote": "Use multi-dimensional credibility across injury types, estimating a class's rare serious-injury frequencies from its correlated, more common types (Couret and Venter).",
+       "relocated": {
+        "from": "Use *multi-dimensional credibility* across injury types, estimating a class's rare serious-injury frequencies from its correlated, more common types (Couret and Venter).",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -5100,7 +5321,18 @@
      "statement": "The merit rating modification factor for a group equals the group's claim frequency divided by the overall (total) claim frequency.",
      "concept": "Merit Rating Plans",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Merit Rating",
+       "quote": "The modification is the group's relative claim frequency, its claim frequency divided by the claim frequency of all risks.",
+       "relocated": {
+        "from": "The modification is the group's relative claim frequency: the group's claim frequency divided by the claim frequency of all risks.",
+        "similarity": 0.952,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Merit Rating",
@@ -5239,6 +5471,16 @@
       {
        "page": "Loss Elimination Ratio",
        "quote": "The $600$ claims above $\\$500$ each contribute exactly $\\$500$: $600 \\times \\$500 = \\$300{,}000$."
+      },
+      {
+       "page": "Layer of Insurance",
+       "quote": "Cap each claim at $750$ and at $250$, then difference the totals.",
+       "relocated": {
+        "from": "Cap each claim at $750$ and at $250$, then difference the totals:",
+        "similarity": 0.985,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -5395,6 +5637,16 @@
       {
        "page": "Risk Experience",
        "quote": "Put both at the same maturity, or complete the actual losses with the expected unreported:"
+      },
+      {
+       "page": "Risk Experience",
+       "quote": "Put both at the same maturity, or complete the actual losses with the expected unreported.",
+       "relocated": {
+        "from": "Put both at the same maturity, or complete the actual losses with the expected unreported:",
+        "similarity": 0.989,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5556,7 +5808,18 @@
      "statement": "Using car-years as the exposure base in a merit rating plan can create maldistribution, because risks in different classes or territories have different claim frequencies, so merit-rating groups reflect those non-merit differences.",
      "concept": "Merit Rating Plans",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Merit Rating",
+       "quote": "With car years as the base, the X, Y and B classes would be concentrated in the high-frequency territories, and their claim frequencies would differ from the A class's partly because of territory, not merit alone.",
+       "relocated": {
+        "from": "With car years as the base, the X, Y and B classes would be concentrated in the high-frequency territories. Their claim frequencies would then differ from the A class's partly because of territory, not merit alone.",
+        "similarity": 0.974,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Merit Rating",
@@ -5822,6 +6085,16 @@
       {
        "page": "Rating Plan",
        "quote": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little."
+      },
+      {
+       "page": "Rating Plan",
+       "quote": "Standard loss ratios falling as the mod rises mean too much credibility. Rising means too little.",
+       "relocated": {
+        "from": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5975,6 +6248,16 @@
       {
        "page": "Self-Insured Retention",
        "quote": "Under a large [[Deductible|deductible]] policy the insurer may instead pay the whole claim and seek reimbursement below the deductible from the insured"
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "| Large deductible | The insurer pays every claim and bills the deductible back.",
+       "relocated": {
+        "from": "*Large deductible:* the insurer pays every claim and bills the deductible back.",
+        "similarity": 0.956,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6152,6 +6435,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "*Large deductible:* the insurer pays every claim and bills the deductible back."
+      },
+      {
+       "page": "Large Deductible Policy",
+       "quote": "Many programs also cap the insured's total reimbursements with an **aggregate limit**. The insurer's expected payments above it are an additional insurance charge, much like the charge for a [[Retrospective Rating|retrospective rating]] maximum.",
+       "relocated": {
+        "from": "Many programs also cap the insured's total reimbursements with an **aggregate limit**; the insurer's expected payments above it are an additional insurance charge, much like the charge for a [[Retrospective Rating|retro]] maximum.",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6219,7 +6512,18 @@
      "statement": "If the limited loss distribution changes but the unlimited distribution does not, any increase in the insurance charge area is offset by an equal decrease in the excess loss area, so total loss cost and hence the LDD premium are unchanged.",
      "concept": "Large Dollar Deductible Policy Pricing",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Lee Diagram",
+       "quote": "If the limited distribution changes while the unlimited one does not, and the change lies above the aggregate line, the insured's retained area is unchanged. Any increase in the aggregate excess area is then matched by an equal decrease in the area between the curves. The total loss cost the insurer bears, the per-occurrence excess plus the aggregate excess, is 1 minus the insured's retained area and is unchanged.",
+       "relocated": {
+        "from": "If the limited distribution changes while the unlimited one does not, and the change lies above the aggregate line (so the insured's retained area under both the lower curve and the line is unchanged), any increase in the aggregate excess area is matched by an equal decrease in the area between the curves. The total loss cost the insurer bears — per-occurrence excess plus aggregate excess, $1$ minus the insured's retained area — is unchanged.",
+        "similarity": 0.918,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Lee Diagram",
@@ -6687,6 +6991,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "*Large deductible:* the insurer pays every claim and bills the deductible back."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "| Large deductible | The insurer pays every claim and bills the deductible back.",
+       "relocated": {
+        "from": "*Large deductible:* the insurer pays every claim and bills the deductible back.",
+        "similarity": 0.956,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7001,6 +7315,16 @@
       {
        "page": "Hypothesis Testing",
        "quote": "Reject $H_0$ if the test statistic falls in the **rejection region** (critical region); otherwise, fail to reject $H_0$."
+      },
+      {
+       "page": "Risk Experience",
+       "quote": "A value above the critical value rejects the hypothesis that the mean is the same over time, in favour of shifting risk parameters. A value below it does not reject it.",
+       "relocated": {
+        "from": "A value above the critical value rejects the hypothesis that the mean is the same over time, in favour of shifting risk parameters; a value below it does not reject it.",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -7200,6 +7524,16 @@
       {
        "page": "Layer of Insurance",
        "quote": "Expected cost per dollar of limit falls as the layer rises (the consistency test)."
+      },
+      {
+       "page": "Increased Limits",
+       "quote": "Each additional dollar of limit at $x$ adds $S(x)$, the probability a loss exceeds $x$, which cannot rise as $x$ rises. The *marginal* indemnity cost per dollar of additional limit must therefore not increase as the limit rises.",
+       "relocated": {
+        "from": "each additional dollar of limit at $x$ adds $S(x)$ — the probability a loss exceeds $x$ — which cannot rise as $x$ rises. So the *marginal* indemnity cost per dollar of additional limit must not increase as the limit rises;",
+        "similarity": 0.953,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7726,6 +8060,16 @@
       {
        "page": "Rating Plan",
        "quote": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little."
+      },
+      {
+       "page": "Rating Plan",
+       "quote": "Standard loss ratios falling as the mod rises mean too much credibility. Rising means too little.",
+       "relocated": {
+        "from": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7855,6 +8199,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "[[Table M]] is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+       "relocated": {
+        "from": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7868,6 +8222,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "[[Table M]] is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+       "relocated": {
+        "from": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -8064,6 +8428,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L)."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge ([[Table L]]).",
+       "relocated": {
+        "from": "The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L).",
+        "similarity": 0.983,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8232,6 +8606,16 @@
       {
        "page": "Excess and Deductible Rating",
        "quote": "\\text{Premium} &= \\frac{260{,}000 + 80{,}000 + 60{,}000 + 25{,}000}{1 - 0.03} \\\\"
+      },
+      {
+       "page": "Large Deductible Policy",
+       "quote": "$$\\text{Premium} = \\frac{\\text{Excess Losses} + \\text{ALAE} + F + \\text{CR} + \\text{RM}}{1 - V - Q_T}$$",
+       "relocated": {
+        "from": "$$\\text{Premium} = \\frac{\\text{Excess Losses} + \\text{ALAE} + F + \\text{CR} + \\text{RM}}{1 - V - Q}$$",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8275,6 +8659,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "The **Table M charge** $\\phi(r) = \\mathrm{E}[\\max(A/E - r,\\,0)]$ is the expected loss above $rE$ per unit of $E$"
+      },
+      {
+       "page": "Large Deductible Policy",
+       "quote": "Many programs also cap the insured's total reimbursements with an **aggregate limit**. The insurer's expected payments above it are an additional insurance charge, much like the charge for a [[Retrospective Rating|retrospective rating]] maximum.",
+       "relocated": {
+        "from": "Many programs also cap the insured's total reimbursements with an **aggregate limit**; the insurer's expected payments above it are an additional insurance charge, much like the charge for a [[Retrospective Rating|retro]] maximum.",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8493,6 +8887,16 @@
       {
        "page": "Workers Compensation Classification",
        "quote": "*[[Clustering|Cluster]]* classes with similar loss characteristics into a few groups, as NCCI's hazard groups do."
+      },
+      {
+       "page": "Workers Compensation Classification",
+       "quote": "[[Clustering|Cluster]] classes with similar loss characteristics into a few groups, as NCCI's hazard groups do.",
+       "relocated": {
+        "from": "*[[Clustering|Cluster]]* classes with similar loss characteristics into a few groups, as NCCI's hazard groups do.",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8583,6 +8987,16 @@
       {
        "page": "Risk Classification Restrictions",
        "quote": "**Standard criteria** for whether a classification variable is acceptable: actuarial (statistically significant, homogeneous, credible), operational (objective, cheap to verify, not manipulable), social (privacy, causality, affordability, controllability) and legal (permitted in the jurisdiction)."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "**Statistical** — statistical significance, [[Homogeneity|homogeneity]] within levels, and [[Credibility|credibility]].",
+       "relocated": {
+        "from": "- **Statistical** — statistical significance, [[Homogeneity|homogeneity]] within levels, and [[Credibility|credibility]].",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8724,6 +9138,16 @@
       {
        "page": "Rating Variable",
        "quote": "**Coverage options** (deductible, limit) are variables the insured *chooses*. Their factors belong outside the fitted model, set by loss elimination and entered as offsets, so that selection effects do not leak into them."
+      },
+      {
+       "page": "Rating Factors",
+       "quote": "A factor fitted in the GLM for an option the insured chose picks up selection effects, and a higher deductible can even come out as a surcharge.",
+       "relocated": {
+        "from": "A factor fitted in the GLM for an option the insured chose picks up selection effects: a higher deductible can even come out as a surcharge.",
+        "similarity": 0.979,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8805,6 +9229,16 @@
       {
        "page": "Excess and Deductible Rating",
        "quote": "**Selection.** Insureds choose their limits and deductibles knowing their own risk. The GLM monograph therefore estimates coverage-option factors outside the model, by loss elimination and ILF methods, and enters them as an [[Offset Variable|offset]]."
+      },
+      {
+       "page": "Rating Factors",
+       "quote": "A factor fitted in the GLM for an option the insured chose picks up selection effects, and a higher deductible can even come out as a surcharge.",
+       "relocated": {
+        "from": "A factor fitted in the GLM for an option the insured chose picks up selection effects: a higher deductible can even come out as a surcharge.",
+        "similarity": 0.979,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8839,6 +9273,16 @@
       {
        "page": "Territorial Rating",
        "quote": "the last term is the **offset**: a predictor whose coefficient is fixed at 1, logged to put it on the scale of the linear predictor (Goldburd et al. §2.6)"
+      },
+      {
+       "page": "Territorial Rating",
+       "quote": "The last term is the offset, a predictor whose coefficient is fixed at 1, logged to put it on the scale of the linear predictor (Goldburd et al. §2.6).",
+       "relocated": {
+        "from": "the last term is the **offset**: a predictor whose coefficient is fixed at 1, logged to put it on the scale of the linear predictor (Goldburd et al. §2.6)",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -8860,6 +9304,16 @@
       {
        "page": "Gini Index",
        "quote": "Sort the holdout data by predicted loss cost, **lowest first**, and plot the cumulative share of exposure ($x$) against the cumulative share of actual losses, $L(x)$."
+      },
+      {
+       "page": "Gini Index",
+       "quote": "Sort the holdout data by predicted loss cost, lowest first, and plot the cumulative share of exposure $x$ against the cumulative share of actual losses $L(x)$.",
+       "relocated": {
+        "from": "Sort the holdout data by predicted loss cost, **lowest first**, and plot the cumulative share of exposure ($x$) against the cumulative share of actual losses, $L(x)$.",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8975,6 +9429,16 @@
       {
        "page": "Territorial Rating",
        "quote": "the last term is the **offset**: a predictor whose coefficient is fixed at 1, logged to put it on the scale of the linear predictor (Goldburd et al. §2.6)."
+      },
+      {
+       "page": "Territorial Rating",
+       "quote": "The last term is the offset, a predictor whose coefficient is fixed at 1, logged to put it on the scale of the linear predictor (Goldburd et al. §2.6).",
+       "relocated": {
+        "from": "the last term is the **offset**: a predictor whose coefficient is fixed at 1, logged to put it on the scale of the linear predictor (Goldburd et al. §2.6).",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8992,6 +9456,16 @@
       {
        "page": "Territorial Rating",
        "quote": "The GLM still has to account for it, so each policy record is populated with its indicated territory loss cost from the standalone model, entered as an offset."
+      },
+      {
+       "page": "Territorial Rating",
+       "quote": "The GLM still has to account for it, so each policy record is populated with its indicated territory loss cost from the standalone model, entered as an [[Offset Variable|offset]].",
+       "relocated": {
+        "from": "The GLM still has to account for it, so each policy record is populated with its indicated territory loss cost from the standalone model, entered as an offset.",
+        "similarity": 0.941,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9303,6 +9777,16 @@
       {
        "page": "Individual Risk Rating",
        "quote": "If the mods actually written average below $1.00$, manual rates must be loaded by an off-balance factor."
+      },
+      {
+       "page": "Experience Rating",
+       "quote": "A small risk's mod stays near $1.0$ however good or bad its recent record, because a few claims say little. A large risk approaches $Z = 1$ and effectively self-rates.",
+       "relocated": {
+        "from": "A small risk's mod stays near $1.0$ however good or bad its recent record, because a few claims say little; a large risk approaches $Z = 1$ and effectively self-rates.",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9858,6 +10342,16 @@
       {
        "page": "Increased Limits",
        "quote": "So the *marginal* indemnity cost per dollar of additional limit must not increase as the limit rises; an indemnity ILF table whose marginal cost increases is not consistent with any size-of-loss distribution."
+      },
+      {
+       "page": "Increased Limits",
+       "quote": "The *marginal* indemnity cost per dollar of additional limit must therefore not increase as the limit rises. An indemnity ILF table whose marginal cost increases is not consistent with any size-of-loss distribution.",
+       "relocated": {
+        "from": "So the *marginal* indemnity cost per dollar of additional limit must not increase as the limit rises; an indemnity ILF table whose marginal cost increases is not consistent with any size-of-loss distribution.",
+        "similarity": 0.965,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9973,6 +10467,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "[[Table M]] is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+       "relocated": {
+        "from": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -10189,6 +10693,16 @@
       {
        "page": "Large Deductible Policy",
        "quote": "and the insured keeps the cash for its retained losses until they are paid."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "| Large deductible | The insurer pays every claim and bills the deductible back. It must have a per-occurrence limit, may have an aggregate, and has no minimum.",
+       "relocated": {
+        "from": "*Large deductible:* the insurer pays every claim and bills the deductible back. It must have a per-occurrence limit, may have an aggregate, and has no minimum.",
+        "similarity": 0.978,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10202,6 +10716,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "**Analysing a plan** means looking at [[Credit Risk|credit risk]] on future premium or reimbursements (managed with collateral, loss development factors and holdbacks)."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "Analysing a plan means looking at [[Credit Risk|credit risk]] on future premium or reimbursements, which is managed with collateral, loss development factors and holdbacks.",
+       "relocated": {
+        "from": "**Analysing a plan** means looking at [[Credit Risk|credit risk]] on future premium or reimbursements (managed with collateral, loss development factors and holdbacks).",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -10434,7 +10958,18 @@
      "statement": "A per-occurrence limit reduces the variance of the severity and aggregate loss distributions, which is equivalent to a policy with larger expected losses (lower relative variance); hence the ICRLL uses a larger adjusted expected loss to select the Table M column (loss group).",
      "concept": "Insurance Charge Reflecting Loss Limitation (ICRLL)",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Insurance Charge Reflecting Loss Limitation (ICRLL)",
+       "quote": "A per-occurrence limit reduces the variance of the severity distribution, much of which comes from the few largest losses, and so the variance of the limited aggregate loss. Less variance means a lower charge at entry ratios above 1, just as a larger risk (more expected claims) has a lower charge.",
+       "relocated": {
+        "from": "A per-occurrence limit reduces the variance of the severity distribution — much of it comes from the few largest losses — and so the variance of the limited aggregate loss. Less variance means a lower charge at entry ratios above 1, just as a larger risk (more expected claims) has a lower charge.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Insurance Charge Reflecting Loss Limitation (ICRLL)",
@@ -11039,6 +11574,16 @@
       {
        "page": "Inflation",
        "quote": "$$E[(X' - d)_+] = (1+r)\\,E\\!\\left[\\left(X - \\tfrac{d}{1+r}\\right)_+\\right]$$"
+      },
+      {
+       "page": "Inflation",
+       "quote": "$$E[(X' - d)_+] = (1 + r)\\,E\\!\\left[\\left(X - \\tfrac{d}{1 + r}\\right)_+\\right]$$",
+       "relocated": {
+        "from": "$$E[(X' - d)_+] = (1+r)\\,E\\!\\left[\\left(X - \\tfrac{d}{1+r}\\right)_+\\right]$$",
+        "similarity": 0.974,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11484,6 +12029,16 @@
       {
        "page": "Excess and Deductible Rating",
        "quote": "The insurer's expected loss is the per-occurrence excess plus the aggregate excess:"
+      },
+      {
+       "page": "Large Deductible Policy",
+       "quote": "$$\\text{Premium} = \\frac{\\text{Excess Losses} + \\text{ALAE} + F + \\text{CR} + \\text{RM}}{1 - V - Q_T}$$",
+       "relocated": {
+        "from": "$$\\text{Premium} = \\frac{\\text{Excess Losses} + \\text{ALAE} + F + \\text{CR} + \\text{RM}}{1 - V - Q}$$",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11649,6 +12204,16 @@
       {
        "page": "Inflation",
        "quote": "$$E[(X' - d)_+] = (1+r)\\,E\\!\\left[\\left(X - \\tfrac{d}{1+r}\\right)_+\\right]$$"
+      },
+      {
+       "page": "Inflation",
+       "quote": "$$E[(X' - d)_+] = (1 + r)\\,E\\!\\left[\\left(X - \\tfrac{d}{1 + r}\\right)_+\\right]$$",
+       "relocated": {
+        "from": "$$E[(X' - d)_+] = (1+r)\\,E\\!\\left[\\left(X - \\tfrac{d}{1+r}\\right)_+\\right]$$",
+        "similarity": 0.974,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11948,6 +12513,16 @@
       {
        "page": "Large Deductible Policy",
        "quote": "In exchange it takes on the volatility of $\\$1.8$ million of its own losses."
+      },
+      {
+       "page": "Risk Capital",
+       "quote": "**Risk Capital** is the capital an insurer holds to absorb unexpected losses, the outcomes worse than those funded by premium and reserves, sized by a [[Risk Measure|risk measure]] at a chosen tolerance.",
+       "relocated": {
+        "from": "**Risk Capital** is the capital an insurer holds to absorb unexpected losses — outcomes worse than those funded by premium and reserves — sized by a [[Risk Measure]] at a chosen tolerance.",
+        "similarity": 0.945,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -11978,6 +12553,16 @@
       {
        "page": "Aggregate Loss Model",
        "quote": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$",
+       "relocated": {
+        "from": "$$\\text{Var}(S) = E[N]\\cdot\\text{Var}(X) + \\text{Var}(N)\\cdot(E[X])^2$$",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -12287,6 +12872,16 @@
       {
        "page": "Model Fit",
        "quote": "$$D^* = 2\\left[\\ell_{\\text{saturated}} - \\ell_{\\text{model}}\\right]$$"
+      },
+      {
+       "page": "Model Fit",
+       "quote": "$$D^* = 2\\left[l_{\\text{sat}} - l_{\\text{model}}\\right]$$",
+       "relocated": {
+        "from": "$$D^* = 2\\left[\\ell_{\\text{saturated}} - \\ell_{\\text{model}}\\right]$$",
+        "similarity": 0.905,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12401,6 +12996,16 @@
       {
        "page": "Territorial Rating",
        "quote": "the last term is the **offset**: a predictor whose coefficient is fixed at 1, logged to put it on the scale of the linear predictor (Goldburd et al. §2.6)."
+      },
+      {
+       "page": "Territorial Rating",
+       "quote": "The last term is the offset, a predictor whose coefficient is fixed at 1, logged to put it on the scale of the linear predictor (Goldburd et al. §2.6).",
+       "relocated": {
+        "from": "the last term is the **offset**: a predictor whose coefficient is fixed at 1, logged to put it on the scale of the linear predictor (Goldburd et al. §2.6).",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12670,6 +13275,16 @@
       {
        "page": "Rating Plan",
        "quote": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little."
+      },
+      {
+       "page": "Rating Plan",
+       "quote": "Standard loss ratios falling as the mod rises mean too much credibility. Rising means too little.",
+       "relocated": {
+        "from": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12683,6 +13298,16 @@
       {
        "page": "Rating Plan",
        "quote": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little."
+      },
+      {
+       "page": "Rating Plan",
+       "quote": "Standard loss ratios falling as the mod rises mean too much credibility. Rising means too little.",
+       "relocated": {
+        "from": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12847,6 +13472,16 @@
       {
        "page": "Rating Plan",
        "quote": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little."
+      },
+      {
+       "page": "Rating Plan",
+       "quote": "Standard loss ratios falling as the mod rises mean too much credibility. Rising means too little.",
+       "relocated": {
+        "from": "Standard loss ratios falling as the mod rises mean too much credibility; rising means too little.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13072,6 +13707,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "[[Table M]] is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+       "relocated": {
+        "from": "Table M is entered by risk size, because small risks have volatile entry ratios and therefore larger charges.",
+        "similarity": 0.982,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13089,6 +13734,16 @@
       {
        "page": "Large Deductible Policy",
        "quote": "An insured's own losses above a high $d$ are too sparse to price from, so excess ratios come from size-of-loss distributions or fitted curves"
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge ([[Table L]]).",
+       "relocated": {
+        "from": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L).",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -13240,6 +13895,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L)."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge ([[Table L]]).",
+       "relocated": {
+        "from": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L).",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13269,6 +13934,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L)."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge ([[Table L]]).",
+       "relocated": {
+        "from": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L).",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -13475,6 +14150,16 @@
       {
        "page": "Loss Sensitive Rating",
        "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L)."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge ([[Table L]]).",
+       "relocated": {
+        "from": "A loss limit adds an excess-loss charge. The aggregate charge is then computed on *limited* losses (Table M$_D$), or both are combined in one charge (Table L).",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13484,7 +14169,18 @@
      "statement": "A guaranteed cost policy has a fixed premium known at inception, giving stable cash flow, but it does not adjust for good loss experience and typically costs more upfront because the insurer bears all loss variability.",
      "concept": "Guaranteed Cost Plan",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "Under a guaranteed-cost policy the premium is fixed up front, and the insured does not share in its own risk, except perhaps through a small deductible. Its cost is certain and its cash flow stable, but good loss experience is not reflected, and the insurer bears all of the variability.",
+       "relocated": {
+        "from": "Under a guaranteed-cost policy the premium is fixed up front and the insured does not share in its own risk, except perhaps through a small deductible: its cost is certain and its cash flow stable, but good loss experience is not reflected, and the insurer bears all of the variability.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Loss Sensitive Rating",
@@ -13508,6 +14204,16 @@
       {
        "page": "Large Deductible Policy",
        "quote": "in this model, variable expense and profit are no longer loaded on the retained layer, which outweighs the processing, credit and risk charges, and the insured keeps the cash for its retained losses until they are paid."
+      },
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "| Large deductible | The insurer pays every claim and bills the deductible back. It must have a per-occurrence limit, may have an aggregate, and has no minimum. Reimbursements are not premium, so they escape premium tax. |",
+       "relocated": {
+        "from": "*Large deductible:* the insurer pays every claim and bills the deductible back. It must have a per-occurrence limit, may have an aggregate, and has no minimum. Reimbursements are not premium, so they escape premium tax.",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13896,6 +14602,16 @@
       {
        "page": "Design Matrix",
        "quote": "A [[Categorical Predictor|categorical predictor]] with $k$ levels contributes $k - 1$ indicator columns (the omitted level is the base, absorbed into the intercept); an [[Interaction]] contributes the product of its columns; a quadratic term contributes a column of $x^2$"
+      },
+      {
+       "page": "Interaction",
+       "quote": "For a sports car, $x_2 = 1$, so one more year changes $\\hat{\\eta}$ by $\\hat{\\beta}_1 + \\hat{\\beta}_3 = -0.02 + 0.03 = 0.01$.",
+       "relocated": {
+        "from": "For sports cars ($x_2 = 1$), one more year of age changes $\\eta$ by $\\hat{\\beta}_1 + \\hat{\\beta}_3 = -0.02 + 0.03 = 0.01$.",
+        "similarity": 0.911,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13978,6 +14694,16 @@
       {
        "page": "Pareto Distribution",
        "quote": "E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]"
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "$$E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{u + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+       "relocated": {
+        "from": "E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]",
+        "similarity": 0.964,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -14004,6 +14730,16 @@
       {
        "page": "Risk Experience",
        "quote": "Put both at the same maturity, or complete the actual losses with the expected unreported:"
+      },
+      {
+       "page": "Risk Experience",
+       "quote": "Put both at the same maturity, or complete the actual losses with the expected unreported.",
+       "relocated": {
+        "from": "Put both at the same maturity, or complete the actual losses with the expected unreported:",
+        "similarity": 0.989,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -14300,6 +15036,16 @@
       {
        "page": "Credibility",
        "quote": "Credibility rises when risks genuinely differ from one another (large VHM) and falls when individual results are noisy (large EPV)."
+      },
+      {
+       "page": "Credibility",
+       "quote": "Credibility rises when risks genuinely differ from one another (large VHM) and falls when each risk's own results are noisy (large EPV).",
+       "relocated": {
+        "from": "Credibility rises when risks genuinely differ from one another (large VHM) and falls when individual results are noisy (large EPV).",
+        "similarity": 0.921,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15115,6 +15861,16 @@
       {
        "page": "Layer of Insurance",
        "quote": "Expected cost per dollar of limit falls as the layer rises (the consistency test)."
+      },
+      {
+       "page": "Increased Limits",
+       "quote": "The *marginal* indemnity cost per dollar of additional limit must therefore not increase as the limit rises. An indemnity ILF table whose marginal cost increases is not consistent with any size-of-loss distribution.",
+       "relocated": {
+        "from": "So the *marginal* indemnity cost per dollar of additional limit must not increase as the limit rises; an indemnity ILF table whose marginal cost increases is not consistent with any size-of-loss distribution.",
+        "similarity": 0.965,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -15195,7 +15951,18 @@
      "statement": "To check consistency of assumptions in a loss-sensitive pricing model, add the predicted primary, per-occurrence excess and aggregate excess losses across the plans and accounts the plan might write and compare the sum with the predicted total losses; if they do not compare reasonably, investigate the assumptions behind the excess estimates.",
      "concept": "Loss-Sensitive Rating Plan Consistency of Assumptions",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Loss Sensitive Rating",
+       "quote": "The sum of the predicted primary, per-occurrence excess and aggregate excess losses should compare reasonably with the predicted total losses, for the various plans that might be written on various accounts. If it does not, the assumptions behind the excess estimates need investigating.",
+       "relocated": {
+        "from": "The sum of the predicted primary, per-occurrence excess and aggregate excess losses should compare reasonably with the predicted total losses, for the various plans that might be written on various accounts; if it does not, the assumptions behind the excess estimates need investigating.",
+        "similarity": 0.997,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Loss Sensitive Rating",

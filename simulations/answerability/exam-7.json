@@ -695,6 +695,16 @@
       {
        "page": "Least Squares Development Method",
        "quote": "**Least squares development** estimates a later value $y$ of an accident year's losses from its current value $x$ with a straight line $L(x) = a + bx$, fitted by least squares to the $(x, y)$ pairs of earlier accident years."
+      },
+      {
+       "page": "Least Squares Development Method",
+       "quote": "The **Least Squares Development Method** estimates a later value $y$ of an accident year's losses from its current value $x$ with a straight line $L(x) = a + bx$, fitted by least squares to the $(x, y)$ pairs of earlier accident years.",
+       "relocated": {
+        "from": "**Least squares development** estimates a later value $y$ of an accident year's losses from its current value $x$ with a straight line $L(x) = a + bx$, fitted by least squares to the $(x, y)$ pairs of earlier accident years.",
+        "similarity": 0.976,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -910,6 +920,16 @@
       {
        "page": "Excess Loss Development Factor",
        "quote": "The weights in the balance equation are the relativities at the **starting** age $t$."
+      },
+      {
+       "page": "Excess Loss Development Factor",
+       "quote": "The weights in this balance are the relativities at the **starting** age $t$.",
+       "relocated": {
+        "from": "The weights in the balance equation are the relativities at the **starting** age $t$.",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -1868,6 +1888,16 @@
       {
        "page": "Exponential Distribution",
        "quote": "$E[\\min(X,u)] = \\theta\\left(1 - e^{-u/\\theta}\\right)$"
+      },
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$E[\\min(X, u)] = \\theta\\left(1 - e^{-u/\\theta}\\right)$$",
+       "relocated": {
+        "from": "$E[\\min(X,u)] = \\theta\\left(1 - e^{-u/\\theta}\\right)$",
+        "similarity": 0.972,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2189,6 +2219,16 @@
       {
        "page": "Internal Systemic Risk",
        "quote": "With nil correlation the CoV would be $\\sqrt{0.003492} = 5.91\\%$; with full correlation, $5.4\\% + 2.4\\% = 7.8\\%$."
+      },
+      {
+       "page": "Internal Systemic Risk",
+       "quote": "With nil correlation the CoV would be $\\sqrt{0.003492} = 5.91\\%$. With full correlation it would be $5.4\\% + 2.4\\% = 7.8\\%$.",
+       "relocated": {
+        "from": "With nil correlation the CoV would be $\\sqrt{0.003492} = 5.91\\%$; with full correlation, $5.4\\% + 2.4\\% = 7.8\\%$.",
+        "similarity": 0.937,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2249,6 +2289,16 @@
       {
        "page": "Risk Diversification",
        "quote": "A copula joins the marginal distributions and can give the tails more dependence than the body."
+      },
+      {
+       "page": "Risk Diversification",
+       "quote": "A [[Copula|copula]] joins the marginal distributions and can give the tails more dependence than the body.",
+       "relocated": {
+        "from": "A copula joins the marginal distributions and can give the tails more dependence than the body.",
+        "similarity": 0.945,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ],
      "resolution": {
@@ -2452,6 +2502,16 @@
       {
        "page": "Least Squares Development Method",
        "quote": "Before it, ultimate losses of $\\$50$M were expected; pricing expects a $30\\%$ saving, so $E(Y) = \\$35$M with $\\sigma(Y) = \\$7$M."
+      },
+      {
+       "page": "Least Squares Development Method",
+       "quote": "Before it, ultimate losses of $\\$50$M were expected. Pricing expects a $30\\%$ saving, so $E(Y) = \\$35$M with $\\sigma(Y) = \\$7$M.",
+       "relocated": {
+        "from": "Before it, ultimate losses of $\\$50$M were expected; pricing expects a $30\\%$ saving, so $E(Y) = \\$35$M with $\\sigma(Y) = \\$7$M.",
+        "similarity": 0.992,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2656,6 +2716,16 @@
       {
        "page": "Latent Liability",
        "quote": "repeated adverse development and reserve strengthening, straining surplus, ratings and sometimes solvency;"
+      },
+      {
+       "page": "Latent Liability",
+       "quote": "Repeated adverse development and reserve strengthening, straining surplus, ratings and sometimes solvency.",
+       "relocated": {
+        "from": "repeated adverse development and reserve strengthening, straining surplus, ratings and sometimes solvency;",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -3005,6 +3075,16 @@
       {
        "page": "Chain Ladder Assumptions",
        "quote": "The first says expected emergence is proportional to losses emerged to date: a line through the origin, with the same factor for every accident year."
+      },
+      {
+       "page": "Chain Ladder Assumptions",
+       "quote": "**Proportionality.** Expected emergence is proportional to losses emerged to date: a line through the origin, with the same factor for every accident year.",
+       "relocated": {
+        "from": "The first says expected emergence is proportional to losses emerged to date: a line through the origin, with the same factor for every accident year.",
+        "similarity": 0.927,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3442,6 +3522,16 @@
       {
        "page": "Excess Loss Development Factor",
        "quote": "The weights in the balance equation are the relativities at the **starting** age $t$."
+      },
+      {
+       "page": "Excess Loss Development Factor",
+       "quote": "The weights in this balance are the relativities at the **starting** age $t$.",
+       "relocated": {
+        "from": "The weights in the balance equation are the relativities at the **starting** age $t$.",
+        "similarity": 0.922,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3543,6 +3633,16 @@
       {
        "page": "Heteroscedasticity",
        "quote": "In a reserving model it usually means the residuals of some development periods are more variable than those of others."
+      },
+      {
+       "page": "Heteroscedasticity",
+       "quote": "In a reserving model, heteroscedasticity usually means that the residuals of some development periods are more variable than those of others.",
+       "relocated": {
+        "from": "In a reserving model it usually means the residuals of some development periods are more variable than those of others.",
+        "similarity": 0.915,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4020,6 +4120,16 @@
       {
        "page": "Residual Plot",
        "quote": "| Random scatter around zero | Model is adequate |"
+      },
+      {
+       "page": "Heteroscedasticity",
+       "quote": "A [[Residual Plot|residual graph]] by development period shows it: the residuals in some periods spread wider around zero than in others.",
+       "relocated": {
+        "from": "A [[Residual Plot|residual graph]] by development period shows it: the residuals in some periods spread wider than in others.",
+        "similarity": 0.954,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4673,6 +4783,16 @@
       {
        "page": "Process Risk",
        "quote": "He notes that the Cape Cod method may carry somewhat more process variance than the LDF method but much less estimation error."
+      },
+      {
+       "page": "Process Risk",
+       "quote": "He notes that the Cape Cod method may carry somewhat more process variance than the LDF method, but much less estimation error.",
+       "relocated": {
+        "from": "He notes that the Cape Cod method may carry somewhat more process variance than the LDF method but much less estimation error.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -5569,6 +5689,16 @@
       {
        "page": "Internal Systemic Risk",
        "quote": "**Internal systemic risk** is the uncertainty that arises because the actuarial valuation models are an imperfect representation of the insurance process: risk internal to the valuation process itself, also called model specification risk."
+      },
+      {
+       "page": "Internal Systemic Risk",
+       "quote": "**Internal Systemic Risk** is the uncertainty that arises because the actuarial valuation models are an imperfect representation of the insurance process. It is risk internal to the valuation process itself, also called model specification risk.",
+       "relocated": {
+        "from": "**Internal systemic risk** is the uncertainty that arises because the actuarial valuation models are an imperfect representation of the insurance process: risk internal to the valuation process itself, also called model specification risk.",
+        "similarity": 0.983,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5965,6 +6095,16 @@
       {
        "page": "ODP Bootstrap Model",
        "quote": "*Fit.* Compute volume-weighted factors and divide the latest diagonal backwards to get the fitted incremental values."
+      },
+      {
+       "page": "ODP Bootstrap Model",
+       "quote": "**Fit.** Compute volume-weighted factors and divide the latest diagonal backwards to get the fitted incremental values.",
+       "relocated": {
+        "from": "*Fit.* Compute volume-weighted factors and divide the latest diagonal backwards to get the fitted incremental values.",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6185,6 +6325,16 @@
       {
        "page": "Bornhuetter-Ferguson Method",
        "quote": "$C$ is reported (or paid) losses to date, $U_0 = \\text{ELR} \\times \\text{EP}$ the a priori expectation, and $1 - 1/\\text{CDF}$ the percentage unreported from the [[Development Triangle|development pattern]]."
+      },
+      {
+       "page": "Reinsurance Reserving",
+       "quote": "The selected development pattern has $12\\%$ reported (a CDF to ultimate of $1/0.12 = 8.333$).",
+       "relocated": {
+        "from": "and a selected development pattern with $12\\%$ reported (a CDF to ultimate of $1/0.12 = 8.333$)",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6422,6 +6572,16 @@
       {
        "page": "Least Squares Development Method",
        "quote": "**Least squares development** estimates a later value $y$ of an accident year's losses from its current value $x$ with a straight line $L(x) = a + bx$, fitted by least squares to the $(x, y)$ pairs of earlier accident years."
+      },
+      {
+       "page": "Least Squares Development Method",
+       "quote": "The **Least Squares Development Method** estimates a later value $y$ of an accident year's losses from its current value $x$ with a straight line $L(x) = a + bx$, fitted by least squares to the $(x, y)$ pairs of earlier accident years.",
+       "relocated": {
+        "from": "**Least squares development** estimates a later value $y$ of an accident year's losses from its current value $x$ with a straight line $L(x) = a + bx$, fitted by least squares to the $(x, y)$ pairs of earlier accident years.",
+        "similarity": 0.976,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6512,6 +6672,16 @@
       {
        "page": "Least Squares Development Method",
        "quote": "Before it, ultimate losses of $\\$50$M were expected; pricing expects a $30\\%$ saving, so $E(Y) = \\$35$M with $\\sigma(Y) = \\$7$M."
+      },
+      {
+       "page": "Least Squares Development Method",
+       "quote": "Before it, ultimate losses of $\\$50$M were expected. Pricing expects a $30\\%$ saving, so $E(Y) = \\$35$M with $\\sigma(Y) = \\$7$M.",
+       "relocated": {
+        "from": "Before it, ultimate losses of $\\$50$M were expected; pricing expects a $30\\%$ saving, so $E(Y) = \\$35$M with $\\sigma(Y) = \\$7$M.",
+        "similarity": 0.992,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -6913,6 +7083,16 @@
       {
        "page": "Development Factor Correlation Test",
        "quote": "**Development Factor Correlation Test** checks whether a triangle's development factors are correlated across ages, that is, whether a year with a high factor at one age tends to have a low (or high) factor at the next."
+      },
+      {
+       "page": "Development Factor Correlation Test",
+       "quote": "A **Development Factor Correlation Test** checks whether a triangle's [[Development Factor|development factors]] are correlated across ages, that is, whether a year with a high factor at one age tends to have a low (or high) factor at the next.",
+       "relocated": {
+        "from": "**Development Factor Correlation Test** checks whether a triangle's development factors are correlated across ages, that is, whether a year with a high factor at one age tends to have a low (or high) factor at the next.",
+        "similarity": 0.945,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7502,6 +7682,16 @@
       {
        "page": "Data Diagnostic Analysis",
        "quote": "- Where residual variance differs by development group, rescale with a **hetero-adjustment** factor $h_i = \\mathrm{sd}(\\text{all } r)/\\mathrm{sd}(r \\in \\text{group } i)$."
+      },
+      {
+       "page": "Heteroscedasticity",
+       "quote": "A [[Residual Plot|residual graph]] by development period shows it: the residuals in some periods spread wider around zero than in others.",
+       "relocated": {
+        "from": "**Detecting it.** A [[Residual Plot|residual graph]] by development period shows it: the residuals in some periods spread wider than in others.",
+        "similarity": 0.906,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8353,6 +8543,16 @@
       {
        "page": "Least Squares Development Method",
        "quote": "**Least squares development** estimates a later value $y$ of an accident year's losses from its current value $x$ with a straight line $L(x) = a + bx$, fitted by least squares to the $(x, y)$ pairs of earlier accident years."
+      },
+      {
+       "page": "Least Squares Development Method",
+       "quote": "The **Least Squares Development Method** estimates a later value $y$ of an accident year's losses from its current value $x$ with a straight line $L(x) = a + bx$, fitted by least squares to the $(x, y)$ pairs of earlier accident years.",
+       "relocated": {
+        "from": "**Least squares development** estimates a later value $y$ of an accident year's losses from its current value $x$ with a straight line $L(x) = a + bx$, fitted by least squares to the $(x, y)$ pairs of earlier accident years.",
+        "similarity": 0.976,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8434,6 +8634,16 @@
       {
        "page": "Least Squares Development Method",
        "quote": "**In a triangle**, Brosius develops the most mature years first. He then uses their projected ultimates as the $y$ values for fitting successively less mature years, so $Z$ rises and $a$ falls as the years mature."
+      },
+      {
+       "page": "Least Squares Development Method",
+       "quote": "Brosius develops the most mature years first. He then uses their projected ultimates as the $y$ values for fitting successively less mature years, so $Z$ rises and $a$ falls as the years mature.",
+       "relocated": {
+        "from": "**In a triangle**, Brosius develops the most mature years first. He then uses their projected ultimates as the $y$ values for fitting successively less mature years, so $Z$ rises and $a$ falls as the years mature.",
+        "similarity": 0.963,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -9287,7 +9497,18 @@
      "statement": "To value an acquisition target with transaction multiples, select comparable transactions with similar ROE, growth rate and discount rate, then multiply the target's book value (assets less liabilities, excluding intangible assets) by their price-to-book multiples to get a range of values.",
      "concept": "Price-to-Book Value Transaction Multiples",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Cost of Capital",
+       "quote": "A shortcut valuation applies the P-BV multiples of such comparable firms, or of comparable past acquisitions and IPOs (**transaction multiples**), to the firm's book value or tangible book value, giving a range of values. Book value is the reported book value of the firm's equity, resting on the asset and liability values its balance sheet reports; tangible book value is that reported book value adjusted to remove the impact of intangible assets such as goodwill.",
+       "relocated": {
+        "from": "A shortcut valuation applies the P-BV multiples of such comparable firms, or of comparable past acquisitions and IPOs (**transaction multiples**), to the firm's book value (or tangible book value), giving a range of values. Book value is the reported book value of the firm's equity, resting on the asset and liability values its balance sheet reports; tangible book value is that reported book value adjusted to remove the impact of intangible assets such as goodwill.",
+        "similarity": 0.998,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Cost of Capital",
@@ -9400,6 +9621,16 @@
       {
        "page": "Parameter Risk",
        "quote": "*Parameter selection error* is internal systemic risk, also called model specification risk (a [[Model Risk|model risk]]), and is potentially common across claim groups (see [[Risk Margin]])."
+      },
+      {
+       "page": "Parameter Risk",
+       "quote": "*Parameter selection error* is internal systemic risk, also called model specification risk (a [[Model Risk|model risk]]), and is potentially common across claim groups.",
+       "relocated": {
+        "from": "*Parameter selection error* is internal systemic risk, also called model specification risk (a [[Model Risk|model risk]]), and is potentially common across claim groups (see [[Risk Margin]]).",
+        "similarity": 0.939,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -9472,6 +9703,16 @@
       {
        "page": "Chain Ladder Method",
        "quote": "Future development is proportional to what has emerged."
+      },
+      {
+       "page": "Chain Ladder Assumptions",
+       "quote": "**Proportionality.** Expected emergence is proportional to losses emerged to date: a line through the origin, with the same factor for every accident year.",
+       "relocated": {
+        "from": "The first says expected emergence is proportional to losses emerged to date: a line through the origin, with the same factor for every accident year.",
+        "similarity": 0.927,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9678,6 +9919,16 @@
       {
        "page": "Over-Dispersed Poisson Model",
        "quote": "That needs a parameter for every accident and every development period, a common $\\phi$, and positive column sums; a negative column total makes the GLM fail."
+      },
+      {
+       "page": "ODP Bootstrap Model",
+       "quote": "Negative incremental values use $\\sqrt{|m|}$ in the pseudo value. A negative future mean is simulated as $-\\mathrm{Gamma}$ or as $\\mathrm{Gamma} + 2m$.",
+       "relocated": {
+        "from": "Negative incremental values use $\\sqrt{|m|}$, and a negative future mean is simulated as $-\\mathrm{Gamma}$ or as $\\mathrm{Gamma} + 2m$.",
+        "similarity": 0.923,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10900,6 +11151,16 @@
       {
        "page": "Parameter Risk",
        "quote": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data."
+      },
+      {
+       "page": "Parameter Risk",
+       "quote": "**Parameter Risk** is the uncertainty in a reserve that comes from not knowing the model's parameters. Development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+       "relocated": {
+        "from": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10913,6 +11174,16 @@
       {
        "page": "Parameter Risk",
        "quote": "Replacing the ultimates with one Cape Cod ELR leaves 3 parameters, and the parameter standard deviation of the total reserve falls from $4{,}688{,}826$ to $3{,}143{,}967$; the total variance is cut in half."
+      },
+      {
+       "page": "Parameter Risk",
+       "quote": "Replacing the ultimates with one Cape Cod ELR leaves 3 parameters, and the parameter standard deviation of the total reserve falls from $4{,}688{,}826$ to $3{,}143{,}967$. The total variance is cut in half.",
+       "relocated": {
+        "from": "Replacing the ultimates with one Cape Cod ELR leaves 3 parameters, and the parameter standard deviation of the total reserve falls from $4{,}688{,}826$ to $3{,}143{,}967$; the total variance is cut in half.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -11404,6 +11675,16 @@
       {
        "page": "Parameter Risk",
        "quote": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data."
+      },
+      {
+       "page": "Parameter Risk",
+       "quote": "**Parameter Risk** is the uncertainty in a reserve that comes from not knowing the model's parameters. Development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+       "relocated": {
+        "from": "**Parameter risk** is the uncertainty in a reserve that comes from not knowing the model's parameters: development factors, an expected loss ratio or growth-curve parameters are estimated from limited, noisy data.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -12117,7 +12398,18 @@
      "statement": "Greater uncertainty in reinsurance reserves gives reinsurers a higher reserve-to-surplus ratio than primary insurers, so management may be reluctant to accept the higher indicated reserves and must be convinced.",
      "concept": "Reinsurance Loss Reserving",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Reinsurance Reserving",
+       "quote": "An adequate loss reserve is larger relative to surplus for a reinsurer, and the other problems make it both larger and more uncertain.",
+       "relocated": {
+        "from": "**Reserve to surplus.** An adequate loss reserve is larger relative to surplus for a reinsurer, and the other problems make it both larger and more uncertain.",
+        "similarity": 0.931,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Reinsurance Reserving",
@@ -12345,6 +12637,16 @@
       {
        "page": "Credible Loss Ratio Reserve",
        "quote": "Hürlimann's optimal weight minimizes both the mean squared error and the variance of $R_i^c$ when $\\mathrm{Var}[U_i] = \\mathrm{Var}[U_i^{BC}]$:"
+      },
+      {
+       "page": "Credible Loss Ratio Reserve",
+       "quote": "Hürlimann's optimal weight minimizes both the mean squared error and the variance of $R_i^c$ when $\\mathrm{Var}[U_i] = \\mathrm{Var}[U_i^{BC}]$, and it is",
+       "relocated": {
+        "from": "Hürlimann's optimal weight minimizes both the mean squared error and the variance of $R_i^c$ when $\\mathrm{Var}[U_i] = \\mathrm{Var}[U_i^{BC}]$:",
+        "similarity": 0.959,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13028,6 +13330,16 @@
       {
        "page": "Parameter Risk",
        "quote": "Replacing the ultimates with one Cape Cod ELR leaves 3 parameters, and the parameter standard deviation of the total reserve falls from $4{,}688{,}826$ to $3{,}143{,}967$; the total variance is cut in half."
+      },
+      {
+       "page": "Parameter Risk",
+       "quote": "Replacing the ultimates with one Cape Cod ELR leaves 3 parameters, and the parameter standard deviation of the total reserve falls from $4{,}688{,}826$ to $3{,}143{,}967$. The total variance is cut in half.",
+       "relocated": {
+        "from": "Replacing the ultimates with one Cape Cod ELR leaves 3 parameters, and the parameter standard deviation of the total reserve falls from $4{,}688{,}826$ to $3{,}143{,}967$; the total variance is cut in half.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -13173,7 +13485,18 @@
      "statement": "Loss emerging after the last allowable retro adjustment generates no additional premium, so it is included in the CPDLD denominator with a PDLD ratio of zero.",
      "concept": "Retrospective Rating PDLD Method",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Retrospective Premium Reserve",
+       "quote": "Loss that emerges after the last retro adjustment brings in no premium, so its PDLD is zero. It stays in the denominator's loss emergence but adds nothing to the numerator, which pulls every CPDLD down.",
+       "relocated": {
+        "from": "Loss that emerges after the last retro adjustment brings in no premium, so its PDLD is zero: it stays in the denominator's loss emergence but adds nothing to the numerator, which pulls every CPDLD down.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Retrospective Premium Reserve",
@@ -13705,6 +14028,16 @@
       {
        "page": "Ceded Loss Reserve",
        "quote": "**Order matters.** Covers inure in a stated sequence. Typically per-occurrence excess comes off first, then the quota share applies to what remains, and the stop-loss applies last to protect the final net result."
+      },
+      {
+       "page": "Ceded Loss Reserve",
+       "quote": "Covers inure in a stated sequence. Typically per-occurrence excess comes off first, then the quota share applies to what remains, and the stop-loss applies last to protect the final net result.",
+       "relocated": {
+        "from": "**Order matters.** Covers inure in a stated sequence. Typically per-occurrence excess comes off first, then the quota share applies to what remains, and the stop-loss applies last to protect the final net result.",
+        "similarity": 0.963,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }

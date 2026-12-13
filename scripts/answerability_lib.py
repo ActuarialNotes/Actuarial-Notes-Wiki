@@ -42,6 +42,7 @@ Usage:
   python3 scripts/answerability_lib.py not-required --exam MAS-II --item masii-2019s-q4:r3 \
       --note "arithmetic: the question gives both exposures"
   python3 scripts/answerability_lib.py import-report --exam MAS-II simulations/runs/<run>/report.md
+  python3 scripts/answerability_lib.py relocate --exam MAS-II [--apply --run <run>] [--json out.json]
 
 Standard library only: `publication_readiness.py --hold` runs it in CI.
 """
@@ -575,6 +576,176 @@ def resolve(record: dict, exam: dict, item: str, *, note: str, page: str | None 
     return req
 
 
+# ── re-finding a quote on an edited page ───────────────────────────────────
+#
+# A page rewritten in another shape keeps most of what it taught, reworded or moved, and every quote the
+# record holds on it stops matching (2026-12: 2,609 items across thirteen banks). `relocate` proposes, for
+# each such item, the passage on the same page closest to the lost quote. It never changes what an item
+# requires and asks no model, so it opens nothing new (D31): a proposal is a candidate for `resolve`, and
+# `--apply` records only those close enough to be the same sentence (the same numbers, negations and
+# abbreviations, a whole quote, in reach) as one more place, which keeps the quote it replaces. It carries
+# the check's judgment forward unchanged: a quote that taught its item loosely still does, reworded.
+
+RELOCATE_APPLY = 0.9          # the least similarity `--apply` records
+RELOCATE_SHOW = 0.6           # below this a page has nothing worth proposing
+_NEGATIONS = re.compile(r"\b(?:not|no|never|none|neither|nor|cannot|without)\b|n't\b")
+_NUMBERS = re.compile(r"(?<![a-z])\d+(?:[.,]\d+)*")
+_ACRONYMS = re.compile(r"\b[A-Z][A-Z0-9]{1,}s?\b")   # CDF, ALAE, MLE, AR(2)'s AR: the terms a rewording can drop
+_SENTENCE_END = re.compile(r"(?<=[.!?:;])\s+(?=[\[$*(\"“A-Z0-9])")
+
+
+def _candidates(markdown: str) -> list[str]:
+    """Every passage of a page a quote can be: each sentence of each line (callout markers and a callout's
+    heading taken off, as `PageIndex` does), each two sentences running together, and the whole line."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in body_of(_scrub_comments(markdown)).split("\n"):
+        depth, line = _strip_markers(raw)
+        m = _CALLOUT_HEAD.match(line) if depth else None
+        if m:
+            line = line[m.end():]
+        line = re.sub(r"^(?:[-*+]|\d+[.)])\s+", "", line.strip())
+        line = re.sub(r"\s*\{Example\}\s*$", "", line)
+        if len(line) < MIN_QUOTE_CHARS:
+            continue
+        sentences = [s for s in _SENTENCE_END.split(line) if s.strip()]
+        pieces = sentences + [" ".join(sentences[i:i + 2]) for i in range(len(sentences) - 1)] + [line]
+        for p in pieces:
+            p = p.strip()
+            if len(p) >= MIN_QUOTE_CHARS and p not in seen:
+                seen.add(p)
+                out.append(p)
+    return out
+
+
+def _scrub_comments(md: str) -> str:
+    return re.sub(r"<!--.*?-->", "", md, flags=re.S)
+
+
+def _similarity(a: str, b: str) -> float:
+    from difflib import SequenceMatcher
+    if not a or not b or min(len(a), len(b)) / max(len(a), len(b)) < 0.4:
+        return 0.0
+    sm = SequenceMatcher(None, a, b, autojunk=False)
+    return sm.ratio() if sm.real_quick_ratio() >= RELOCATE_SHOW and sm.quick_ratio() >= RELOCATE_SHOW else 0.0
+
+
+def _plain(text: str) -> str:
+    """Prose only: math and link targets out, so $A^c$ → $E^c$ or a renamed link isn't read as a lost term."""
+    text = re.sub(r"\$\$.*?\$\$|\$[^$]*\$", " ", text)
+    return re.sub(r"\[\[[^\]|]*\|([^\]]*)\]\]", r"\1", text)
+
+
+def same_claims(old: str, new: str) -> bool:
+    """Whether a passage can stand in for a lost quote unread: the same numbers and the same negations (what
+    a reworded sentence can flip while staying 90% similar — "is" → "is not", 1.5 → 1.15), a whole quote
+    rather than one piece of a "…"-joined one, every abbreviation it named (CDF must not become "density"), and a sentence that doesn't stop where the old one went on
+    (a formula moved to the next line leaves "…an entry ratio," behind)."""
+    o, n = _norm(old), _norm(new)
+    if "…" in old or "..." in old:
+        return False
+    if re.search(r"[,:;—–-]$", n) and not re.search(r"[,:;—–-]$", o):
+        return False
+    if len(n) < 0.8 * len(o):
+        return False
+    if not set(_ACRONYMS.findall(_plain(old))) <= set(_ACRONYMS.findall(_plain(new))):
+        return False
+    return (sorted(_NUMBERS.findall(o)) == sorted(_NUMBERS.findall(n))
+            and sorted(_NEGATIONS.findall(o)) == sorted(_NEGATIONS.findall(n)))
+
+
+@dataclass
+class Relocation:
+    item: str
+    statement: str
+    page: str
+    old: str
+    new: str | None
+    score: float
+    tier: str
+    safe: bool          # close enough, same numbers and negations: `--apply` records it
+
+    def as_dict(self) -> dict:
+        return {"item": self.item, "statement": self.statement, "page": self.page, "old_quote": self.old,
+                "new_quote": self.new, "similarity": round(self.score, 3), "tier": self.tier, "safe": self.safe}
+
+
+def relocate_bank(exam: dict, root: Path = REPO_ROOT, record: dict | None = None,
+                  threshold: float = RELOCATE_APPLY) -> list[Relocation]:
+    """For every requirement of a current, served question whose quotes are all gone from their pages
+    (`gone`), the closest passage on those same pages now. One per item: the best score, an in-reach page
+    preferred on a tie. A page deleted or out of the vault proposes nothing."""
+    bank = exam.get("bank")
+    record = record if record is not None else (load_record(bank) if bank else None)
+    if not record:
+        return []
+    pages = Pages(exam, root)
+    prereq = pages.prerequisite_pages()
+    syllabus = set(pages.objective_concepts(pages.exam_title))
+    cands: dict[str, list[tuple[str, str]]] = {}
+    out: list[Relocation] = []
+    for path in sorted((Path(root) / "questions" / bank).glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        sid = question_id(text)
+        entry = record["questions"].get(sid or "")
+        if not entry or not is_served(text) or entry.get("input_hash") != input_hash(text):
+            continue
+        where = reach(pages, question_tags(text), prereq, syllabus)
+        for req in entry.get("requirements") or []:
+            if requirement_state(req, pages, where)[0] != "gone":
+                continue
+            places = list(req.get("places") or [])
+            res = req.get("resolution") or {}
+            if res.get("kind") == "taught":
+                places.append({"page": res.get("page"), "quote": res.get("quote")})
+            best: Relocation | None = None
+            for p in places:
+                title = p.get("page")
+                if title not in pages.paths or pages.kind[title] == "exam":
+                    continue
+                if title not in cands:
+                    cands[title] = [(c, _norm(c)) for c in _candidates(pages.text(title))]
+                old = p.get("quote") or ""
+                old_n = _norm(old.replace("…", " "))
+                tier = where.tier(title)
+                for cand, cand_n in cands[title]:
+                    s = _similarity(old_n, cand_n)
+                    if s < RELOCATE_SHOW:
+                        continue
+                    rank = (s, TIERS.index(tier) * -1)
+                    if best is None or rank > (best.score, TIERS.index(best.tier) * -1):
+                        best = Relocation(f"{sid}:{req['id']}", req.get("statement", ""), title, old, cand, s,
+                                          tier, False)
+            if best is None:
+                first = next((p for p in places if p.get("page") in pages.paths), places[0] if places else {})
+                best = Relocation(f"{sid}:{req['id']}", req.get("statement", ""), first.get("page") or "",
+                                  first.get("quote") or "", None, 0.0, "missing", False)
+            else:
+                best.safe = (best.score >= threshold and best.tier in IN_REACH and same_claims(best.old, best.new)
+                             and pages.index(best.page).find(best.new)[0])
+            out.append(best)
+    return out
+
+
+def apply_relocations(record: dict, relocations: list[Relocation], *, run: str | None = None,
+                      today: str | None = None) -> int:
+    """Record every safe relocation as one more place for its requirement: the page, the passage as it reads
+    now, and what it replaces. Nothing already in the record changes: the check's places and any resolution,
+    with its note, stay as they were, so the record still shows what was found and when."""
+    n = 0
+    for r in relocations:
+        if not r.safe:
+            continue
+        req = find_requirement(record, r.item)
+        place = {"page": r.page, "quote": r.new, "relocated": {
+            "from": r.old, "similarity": round(r.score, 3), "date": today or dt.date.today().isoformat()}}
+        if run:
+            place["relocated"]["run"] = run
+        req.setdefault("places", []).append(place)
+        n += 1
+    return n
+
+
 # ── rebuilding a record from a committed report ────────────────────────────
 
 
@@ -666,8 +837,44 @@ def main(argv: list[str] | None = None) -> int:
     im = sub.add_parser("import-report", help="rebuild a bank's record from a run's committed report.md")
     im.add_argument("--exam", required=True)
     im.add_argument("report")
+    rl = sub.add_parser("relocate", help="propose a new quote for every item whose passage an edit moved")
+    rl.add_argument("--exam", required=True)
+    rl.add_argument("--apply", action="store_true",
+                    help="record the safe proposals (similarity ≥ --min, in reach, same numbers and negations)")
+    rl.add_argument("--min", type=float, default=RELOCATE_APPLY, help=f"least similarity --apply records "
+                    f"(default {RELOCATE_APPLY}; never below {RELOCATE_SHOW + 0.2:.1f})")
+    rl.add_argument("--run", help="the run (agent, PR) that did it")
+    rl.add_argument("--json", metavar="PATH", help="write every proposal as JSON, for a reviewer or a locator")
     args = ap.parse_args(argv)
     exam = _exam(args.exam)
+
+    if args.cmd == "relocate":
+        threshold = max(args.min, RELOCATE_SHOW + 0.2)
+        record = load_record(exam["bank"])
+        if record is None:
+            raise SystemExit(f"no record for {exam['bank']}: run simulations/check-answerable first")
+        rels = relocate_bank(exam, record=record, threshold=threshold)
+        if args.json:
+            Path(args.json).write_text(json.dumps([r.as_dict() for r in rels], ensure_ascii=False, indent=1) + "\n",
+                                       encoding="utf-8")
+        bands = {"safe": [r for r in rels if r.safe],
+                 "review": [r for r in rels if not r.safe and r.new],
+                 "none": [r for r in rels if not r.new]}
+        print(f"# relocate — {exam['page'][:-3]}: {len(rels)} item(s) whose quote is gone")
+        print(f"- {len(bands['safe'])} safe (similarity ≥ {threshold:.2f}, in reach, same numbers and negations)")
+        print(f"- {len(bands['review'])} with a closest passage to review (resolve it, or leave it for the locator)")
+        print(f"- {len(bands['none'])} with nothing close on the page (the locator, or a writer)")
+        for label, items in (("safe", bands["safe"]), ("review", bands["review"])):
+            for r in sorted(items, key=lambda r: -r.score):
+                print(f"\n[{label} {r.score:.2f}] `{r.item}` on {r.page} ({r.tier})")
+                print(f"  was: {r.old[:220]}")
+                print(f"  now: {r.new[:220]}")
+        if args.apply:
+            n = apply_relocations(record, rels, run=args.run)
+            if n:
+                save_record(record)
+            print(f"\napplied {n}; `status --exam {args.exam}` re-reads the gate")
+        return 0
 
     if args.cmd == "status":
         r = assess_bank(exam)

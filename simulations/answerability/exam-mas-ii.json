@@ -1387,7 +1387,18 @@
      "statement": "Type I (sequential) and Type III (conditional) F-tests can be used to test linear hypotheses involving multiple fixed effects in a Linear Mixed Model.",
      "concept": "Linear Mixed Model",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Linear Mixed Model",
+       "quote": "A linear hypothesis on several fixed effects (rank of $\\mathbf{L}$ above 1) is tested with an $F$ statistic, built from Type 1 (sequential) or Type 3 (partial) $\\mathbf{L}$ matrices.",
+       "relocated": {
+        "from": "a linear hypothesis on several fixed effects (rank of $\\mathbf{L}$ above 1) with an $F$ statistic, built from Type 1 (sequential) or Type 3 (partial) $\\mathbf{L}$ matrices.",
+        "similarity": 0.972,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Linear Mixed Model",
@@ -1524,7 +1535,18 @@
      "statement": "In a linear mixed model with repeated measures per subject, a random coefficient on a covariate can only be identified if that covariate varies within a subject; a covariate constant within a subject has a random effect confounded with the random intercept.",
      "concept": "Linear Mixed Model",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Random Intercept and Slope",
+       "quote": "A random slope needs its predictor to vary within the cluster.",
+       "relocated": {
+        "from": "A random slope needs its predictor to vary within the group.",
+        "similarity": 0.918,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Random Intercept and Slope",
@@ -1553,7 +1575,18 @@
      "statement": "A time-invariant subject characteristic such as sex can enter a linear mixed model as a fixed effect but not as a random effect when each subject is observed repeatedly.",
      "concept": "Linear Mixed Model",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Random Intercept and Slope",
+       "quote": "A characteristic that is constant for each subject, a between-subject variable such as a policyholder's territory, can enter as a fixed effect but not with a by-subject random slope.",
+       "relocated": {
+        "from": "A characteristic that is constant for each subject (a between-subject variable, such as a policyholder's territory) can enter as a fixed effect but not with a by-subject random slope",
+        "similarity": 0.984,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Random Intercept and Slope",
@@ -2864,6 +2897,16 @@
       {
        "page": "Posterior Distribution",
        "quote": "The denominator is the marginal probability of the data; it only normalises."
+      },
+      {
+       "page": "Posterior Distribution",
+       "quote": "The denominator is the marginal probability of the data. It only normalises.",
+       "relocated": {
+        "from": "The denominator is the marginal probability of the data; it only normalises.",
+        "similarity": 0.987,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -3543,6 +3586,16 @@
       {
        "page": "Loading Vector",
        "quote": "$$z_{im} = \\phi_{1m}x_{i1} + \\phi_{2m}x_{i2} + \\cdots + \\phi_{pm}x_{ip}$$"
+      },
+      {
+       "page": "Loading Vector",
+       "quote": "$$z_{im} = \\phi_{1m} x_{i1} + \\phi_{2m} x_{i2} + \\cdots + \\phi_{pm} x_{ip}$$",
+       "relocated": {
+        "from": "$$z_{im} = \\phi_{1m}x_{i1} + \\phi_{2m}x_{i2} + \\cdots + \\phi_{pm}x_{ip}$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4135,6 +4188,16 @@
       {
        "page": "Covariance Structure",
        "quote": "$$\\mathbf{V}_i = \\mathbf{Z}_i\\mathbf{D}\\mathbf{Z}_i^{\\top} + \\mathbf{R}_i$$"
+      },
+      {
+       "page": "Covariance Structure",
+       "quote": "$$\\mathbf{V}_i = \\mathbf{Z}_i\\mathbf{D}\\mathbf{Z}_i^T + \\mathbf{R}_i$$",
+       "relocated": {
+        "from": "$$\\mathbf{V}_i = \\mathbf{Z}_i\\mathbf{D}\\mathbf{Z}_i^{\\top} + \\mathbf{R}_i$$",
+        "similarity": 0.966,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5419,7 +5482,18 @@
      "statement": "A variable that is nearly uncorrelated with the other variables is captured by its own principal component with an eigenvalue near 1 (for standardized variables), while a group of highly correlated variables is absorbed mostly into a single dominant component.",
      "concept": "Principal Components Analysis",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Scree Plot",
+       "quote": "A group of highly correlated variables loads together on one dominant component. A variable nearly uncorrelated with the rest is left largely to a component of its own.",
+       "relocated": {
+        "from": "A group of highly correlated variables loads together on one dominant component, while a variable nearly uncorrelated with the rest is left largely to a component of its own",
+        "similarity": 0.974,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Scree Plot",
@@ -5594,6 +5668,16 @@
       {
        "page": "Loading Vector",
        "quote": "$$z_{im} = \\phi_{1m}x_{i1} + \\phi_{2m}x_{i2} + \\cdots + \\phi_{pm}x_{ip}$$"
+      },
+      {
+       "page": "Loading Vector",
+       "quote": "$$z_{im} = \\phi_{1m} x_{i1} + \\phi_{2m} x_{i2} + \\cdots + \\phi_{pm} x_{ip}$$",
+       "relocated": {
+        "from": "$$z_{im} = \\phi_{1m}x_{i1} + \\phi_{2m}x_{i2} + \\cdots + \\phi_{pm}x_{ip}$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5732,6 +5816,16 @@
       {
        "page": "Empirical Bayes Credibility",
        "quote": "$$\\hat{v} = \\frac{1}{r(n-1)}\\sum_{i=1}^{r}\\sum_{j=1}^{n}\\left(X_{ij} - \\bar{X}_i\\right)^{2}$$"
+      },
+      {
+       "page": "Empirical Bayes Credibility",
+       "quote": "$$\\hat{v} = \\frac{1}{r(n - 1)}\\sum_{i=1}^{r}\\sum_{j=1}^{n}\\left(X_{ij} - \\bar{X}_i\\right)^2$$",
+       "relocated": {
+        "from": "$$\\hat{v} = \\frac{1}{r(n-1)}\\sum_{i=1}^{r}\\sum_{j=1}^{n}\\left(X_{ij} - \\bar{X}_i\\right)^{2}$$",
+        "similarity": 0.978,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5745,6 +5839,16 @@
       {
        "page": "Empirical Bayes Credibility",
        "quote": "$$\\hat{a} = \\frac{1}{r-1}\\sum_{i=1}^{r}\\left(\\bar{X}_i - \\bar{X}\\right)^{2} - \\frac{\\hat{v}}{n}$$"
+      },
+      {
+       "page": "Empirical Bayes Credibility",
+       "quote": "$$\\hat{a} = \\frac{1}{r - 1}\\sum_{i=1}^{r}\\left(\\bar{X}_i - \\bar{X}\\right)^2 - \\frac{\\hat{v}}{n}$$",
+       "relocated": {
+        "from": "$$\\hat{a} = \\frac{1}{r-1}\\sum_{i=1}^{r}\\left(\\bar{X}_i - \\bar{X}\\right)^{2} - \\frac{\\hat{v}}{n}$$",
+        "similarity": 0.979,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5758,6 +5862,16 @@
       {
        "page": "Empirical Bayes Credibility",
        "quote": "$\\bar{X}_1 = 5$, $\\bar{X}_2 = 11$, $\\bar{X} = 8$."
+      },
+      {
+       "page": "Empirical Bayes Credibility",
+       "quote": "$\\bar{X}_1 = 5$, $\\bar{X}_2 = 11$ and $\\bar{X} = 8$.",
+       "relocated": {
+        "from": "$\\bar{X}_1 = 5$, $\\bar{X}_2 = 11$, $\\bar{X} = 8$.",
+        "similarity": 0.95,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -5922,6 +6036,16 @@
       {
        "page": "Random Intercept and Slope",
        "quote": "$$y_{ij} = (\\beta_0 + b_{0i}) + (\\beta_1 + b_{1i})x_{ij} + \\varepsilon_{ij}$$"
+      },
+      {
+       "page": "Random Intercept and Slope",
+       "quote": "$$Y_{ti} = (\\beta_0 + u_{0i}) + (\\beta_1 + u_{1i})x_{ti} + \\varepsilon_{ti}$$",
+       "relocated": {
+        "from": "$$y_{ij} = (\\beta_0 + b_{0i}) + (\\beta_1 + b_{1i})x_{ij} + \\varepsilon_{ij}$$",
+        "similarity": 0.935,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6046,6 +6170,16 @@
       {
        "page": "Linear Mixed Model",
        "quote": "$$\\mathbf{y} = \\mathbf{X}\\boldsymbol{\\beta} + \\mathbf{Z}\\mathbf{u} + \\boldsymbol{\\varepsilon}$$"
+      },
+      {
+       "page": "Linear Mixed Model",
+       "quote": "$$\\mathbf{Y}_i = \\mathbf{X}_i\\boldsymbol{\\beta} + \\mathbf{Z}_i\\mathbf{u}_i + \\boldsymbol{\\varepsilon}_i$$",
+       "relocated": {
+        "from": "$$\\mathbf{y} = \\mathbf{X}\\boldsymbol{\\beta} + \\mathbf{Z}\\mathbf{u} + \\boldsymbol{\\varepsilon}$$",
+        "similarity": 0.95,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6418,6 +6552,16 @@
       {
        "page": "Covariance Structure",
        "quote": "$$\\mathbf{V}_i = \\mathbf{Z}_i\\mathbf{D}\\mathbf{Z}_i^{\\top} + \\mathbf{R}_i$$"
+      },
+      {
+       "page": "Covariance Structure",
+       "quote": "$$\\mathbf{V}_i = \\mathbf{Z}_i\\mathbf{D}\\mathbf{Z}_i^T + \\mathbf{R}_i$$",
+       "relocated": {
+        "from": "$$\\mathbf{V}_i = \\mathbf{Z}_i\\mathbf{D}\\mathbf{Z}_i^{\\top} + \\mathbf{R}_i$$",
+        "similarity": 0.966,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6614,6 +6758,16 @@
       {
        "page": "Maximum Likelihood Estimation",
        "quote": "$$L(\\theta) = \\prod_{i=1}^n f(x_i \\mid \\theta)$$"
+      },
+      {
+       "page": "Maximum Likelihood Estimation",
+       "quote": "$$L(\\theta) = \\prod_{i=1}^{n} f(x_i \\mid \\theta)$$",
+       "relocated": {
+        "from": "$$L(\\theta) = \\prod_{i=1}^n f(x_i \\mid \\theta)$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6689,6 +6843,16 @@
       {
        "page": "Beta",
        "quote": "$$f(x) = \\frac{x^{\\alpha - 1}(1-x)^{\\beta - 1}}{B(\\alpha,\\, \\beta)}$$"
+      },
+      {
+       "page": "Beta",
+       "quote": "$$f(x) = \\frac{x^{\\alpha-1}(1-x)^{\\beta-1}}{B(\\alpha, \\beta)}$$",
+       "relocated": {
+        "from": "$$f(x) = \\frac{x^{\\alpha - 1}(1-x)^{\\beta - 1}}{B(\\alpha,\\, \\beta)}$$",
+        "similarity": 0.955,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6863,6 +7027,16 @@
       {
        "page": "Beta",
        "quote": "$$f(x) = \\frac{x^{\\alpha - 1}(1-x)^{\\beta - 1}}{B(\\alpha,\\, \\beta)}$$"
+      },
+      {
+       "page": "Beta",
+       "quote": "$$f(x) = \\frac{x^{\\alpha-1}(1-x)^{\\beta-1}}{B(\\alpha, \\beta)}$$",
+       "relocated": {
+        "from": "$$f(x) = \\frac{x^{\\alpha - 1}(1-x)^{\\beta - 1}}{B(\\alpha,\\, \\beta)}$$",
+        "similarity": 0.955,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -7081,6 +7255,16 @@
       {
        "page": "Beta",
        "quote": "$$f(x) = \\frac{x^{\\alpha - 1}(1-x)^{\\beta - 1}}{B(\\alpha,\\, \\beta)}$$"
+      },
+      {
+       "page": "Beta",
+       "quote": "$$f(x) = \\frac{x^{\\alpha-1}(1-x)^{\\beta-1}}{B(\\alpha, \\beta)}$$",
+       "relocated": {
+        "from": "$$f(x) = \\frac{x^{\\alpha - 1}(1-x)^{\\beta - 1}}{B(\\alpha,\\, \\beta)}$$",
+        "similarity": 0.955,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7437,6 +7621,16 @@
       {
        "page": "Empirical Bayes Credibility",
        "quote": "$$\\hat{v} = \\frac{1}{r(n-1)}\\sum_{i=1}^{r}\\sum_{j=1}^{n}\\left(X_{ij} - \\bar{X}_i\\right)^{2}$$"
+      },
+      {
+       "page": "Empirical Bayes Credibility",
+       "quote": "$$\\hat{v} = \\frac{1}{r(n - 1)}\\sum_{i=1}^{r}\\sum_{j=1}^{n}\\left(X_{ij} - \\bar{X}_i\\right)^2$$",
+       "relocated": {
+        "from": "$$\\hat{v} = \\frac{1}{r(n-1)}\\sum_{i=1}^{r}\\sum_{j=1}^{n}\\left(X_{ij} - \\bar{X}_i\\right)^{2}$$",
+        "similarity": 0.978,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7556,7 +7750,18 @@
      "statement": "PCA is performed on centered data, so a biplot score shows an observation's deviation from each variable's mean; it shows whether a value is above or below average but not whether the raw value is positive or negative.",
      "concept": "Principal Components Analysis",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Loading Vector",
+       "quote": "A point far out along a variable's arrow is well above that variable's average, and a point near the origin is near average on both components. The plot cannot say whether the raw value itself is positive or negative.",
+       "relocated": {
+        "from": "A point far out along a variable's arrow is well above that variable's average, and a point near the origin is near average on both components; the plot cannot say whether the raw value itself is positive or negative",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Loading Vector",
@@ -7653,6 +7858,16 @@
       {
        "page": "Loading Vector",
        "quote": "$$z_{im} = \\phi_{1m}x_{i1} + \\phi_{2m}x_{i2} + \\cdots + \\phi_{pm}x_{ip}$$"
+      },
+      {
+       "page": "Loading Vector",
+       "quote": "$$z_{im} = \\phi_{1m} x_{i1} + \\phi_{2m} x_{i2} + \\cdots + \\phi_{pm} x_{ip}$$",
+       "relocated": {
+        "from": "$$z_{im} = \\phi_{1m}x_{i1} + \\phi_{2m}x_{i2} + \\cdots + \\phi_{pm}x_{ip}$$",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -8458,6 +8673,16 @@
       {
        "page": "Correlogram",
        "quote": "The bounds are pointwise $95\\%$ limits, so about $1$ lag in $20$ crosses them by chance. A marginal"
+      },
+      {
+       "page": "Correlogram",
+       "quote": "The bounds are pointwise 95% limits, so about 1 lag in 20 crosses them by chance.",
+       "relocated": {
+        "from": "The bounds are pointwise $95\\%$ limits, so about $1$ lag in $20$ crosses them by chance. A marginal",
+        "similarity": 0.9,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9011,6 +9236,16 @@
       {
        "page": "Hidden Layer",
        "quote": "The layer is \"hidden\" because the $A_k$ are never observed: they are neither in the data nor target"
+      },
+      {
+       "page": "Hidden Layer",
+       "quote": "The layer is hidden because the activations $A_k$ are never observed: they are neither in the data nor targets.",
+       "relocated": {
+        "from": "The layer is \"hidden\" because the $A_k$ are never observed: they are neither in the data nor target",
+        "similarity": 0.924,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -9670,6 +9905,16 @@
       {
        "page": "Partial Autocorrelation Function",
        "quote": "| AR($p$) | tails off | **cuts off after $p$** |"
+      },
+      {
+       "page": "Partial Autocorrelation Function",
+       "quote": "| AR($p$) | tails off | cuts off after lag $p$ |",
+       "relocated": {
+        "from": "| AR($p$) | tails off | **cuts off after $p$** |",
+        "similarity": 0.957,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },

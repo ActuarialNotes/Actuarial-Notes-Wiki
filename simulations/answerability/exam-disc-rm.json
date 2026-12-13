@@ -156,6 +156,16 @@
       {
        "page": "Risk Management Objectives",
        "quote": "**Economy:** Before a loss, the organization should prepare for potential losses in the most economical way. That means comparing the cost of safety programs, insurance premiums and the other techniques for handling losses, rather than buying every protection available."
+      },
+      {
+       "page": "Risk Management Objectives",
+       "quote": "**Economy.** Before a loss, the organization should prepare for potential losses in the most economical way. That means comparing the cost of safety programs, insurance premiums and the other techniques for handling losses, rather than buying every protection available.",
+       "relocated": {
+        "from": "**Economy:** Before a loss, the organization should prepare for potential losses in the most economical way. That means comparing the cost of safety programs, insurance premiums and the other techniques for handling losses, rather than buying every protection available.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -208,6 +218,16 @@
       {
        "page": "Risk Management Objectives",
        "quote": "**Externally imposed obligations:** Laws and regulations impose obligations that must be met whatever they cost, such as installing safety devices to protect workers, disposing of hazardous materials properly and labeling consumer products."
+      },
+      {
+       "page": "Risk Management Objectives",
+       "quote": "**Externally imposed obligations.** Laws and regulations impose obligations that must be met whatever they cost, such as installing safety devices to protect workers, disposing of hazardous materials properly and labeling consumer products.",
+       "relocated": {
+        "from": "**Externally imposed obligations:** Laws and regulations impose obligations that must be met whatever they cost, such as installing safety devices to protect workers, disposing of hazardous materials properly and labeling consumer products.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -272,6 +292,16 @@
       {
        "page": "Risk Management Process",
        "quote": "**assess and prioritize** them by their contribution to that profile"
+      },
+      {
+       "page": "Risk Management Process",
+       "quote": "**Assess and prioritize risks** by their contribution to that profile.",
+       "relocated": {
+        "from": "**assess and prioritize** them by their contribution to that profile",
+        "similarity": 0.923,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -383,6 +413,16 @@
       {
        "page": "Risk Management Process",
        "quote": "**Context comes first:** The process starts by establishing the organization's objectives, stakeholders and risk criteria, not by listing risks."
+      },
+      {
+       "page": "Risk Management Process",
+       "quote": "The process starts by establishing the organization's objectives, stakeholders and risk criteria, not by listing risks.",
+       "relocated": {
+        "from": "**Context comes first:** The process starts by establishing the organization's objectives, stakeholders and risk criteria, not by listing risks.",
+        "similarity": 0.919,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -634,6 +674,16 @@
       {
        "page": "Business Continuity Plan",
        "quote": "A tabletop exercise is a discussion in which a facilitator presents a scenario and participants talk through their roles; no equipment is deployed."
+      },
+      {
+       "page": "Business Continuity Plan",
+       "quote": "A tabletop exercise is a discussion in which a facilitator presents a scenario and participants talk through their roles, and no equipment is deployed.",
+       "relocated": {
+        "from": "A tabletop exercise is a discussion in which a facilitator presents a scenario and participants talk through their roles; no equipment is deployed.",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1397,6 +1447,16 @@
       {
        "page": "Property-Casualty Insurance Marketplace",
        "quote": "Reinsurance is an arrangement by which an insurer, the ceding insurer, transfers all or part of its risk to another company, the assuming reinsurer."
+      },
+      {
+       "page": "Property-Casualty Insurance Marketplace",
+       "quote": "[[Reinsurance]] is an arrangement by which an insurer, the ceding insurer, transfers all or part of its risk to another company, the assuming reinsurer.",
+       "relocated": {
+        "from": "Reinsurance is an arrangement by which an insurer, the ceding insurer, transfers all or part of its risk to another company, the assuming reinsurer.",
+        "similarity": 0.987,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1435,6 +1495,16 @@
       {
        "page": "Rate Regulation",
        "quote": "**File-and-use** — the insurer files and may use the rates immediately, subject to later disapproval."
+      },
+      {
+       "page": "Property-Casualty Insurance Marketplace",
+       "quote": "Under prior approval, a rate must be approved before it is used. Under file-and-use, an insurer may use a new rate as soon as it is filed.",
+       "relocated": {
+        "from": "Under prior approval, a rate must be approved before it is used; under file-and-use, an insurer may use a new rate as soon as it is filed.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1452,6 +1522,16 @@
       {
        "page": "Rate Regulation",
        "quote": "**Prior approval / file-and-approve** — rates may not be used until the regulator approves."
+      },
+      {
+       "page": "Property-Casualty Insurance Marketplace",
+       "quote": "Under prior approval, a rate must be approved before it is used. Under file-and-use, an insurer may use a new rate as soon as it is filed.",
+       "relocated": {
+        "from": "Under prior approval, a rate must be approved before it is used; under file-and-use, an insurer may use a new rate as soon as it is filed.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1622,6 +1702,16 @@
       {
        "page": "Corporate Governance",
        "quote": "approve the business strategy and the [[Risk Appetite|risk appetite framework]]; oversee senior management; ensure the **oversight functions** (risk management, compliance, internal audit, and the actuarial function) are independent, resourced and heard; approve the [[ORSA]] and the [[Internal Target Capital Ratio|internal capital target]]; and review the [[FCT]] report."
+      },
+      {
+       "page": "Enterprise Risk Management",
+       "quote": "ERM is anchored by [[Risk Appetite|risk appetite]] and expressed through [[Risk Measure|risk measures]] (VaR, TVaR, expected policyholder deficit) that turn the model's output into capital targets and limits.",
+       "relocated": {
+        "from": "**It is anchored by [[Risk Appetite|risk appetite]]** and expressed through [[Risk Measure|risk measures]] (VaR, TVaR, expected policyholder deficit) that turn the model's output into capital targets and limits.",
+        "similarity": 0.988,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -1697,6 +1787,16 @@
       {
        "page": "Risk Measure",
        "quote": "The CAS's 2003 ERM overview splits ERM measures into *solvency-related* measures, which look at the adverse tail (probability of ruin, shortfall risk, VaR, EPD, TVaR) and concern customers and their proxies, regulators and rating agencies; and *performance-related* measures, which look at volatility near the mean (variance, standard deviation, semi-variance, below-target risk) and concern owners and their proxies, such as stock analysts."
+      },
+      {
+       "page": "Basic Risk Measures",
+       "quote": "*Solvency-related* measures look at the adverse tail of the distribution, such as the probability of ruin (the chance that capital is exhausted) and shortfall risk (the chance of falling below a threshold). They concern customers and their proxies, such as regulators and rating agencies.",
+       "relocated": {
+        "from": "*Solvency-related* measures look at the adverse tail of the distribution, such as the probability of ruin (the chance that capital is exhausted) and shortfall risk (the chance of falling below a threshold), and they concern customers and their proxies, such as regulators and rating agencies.",
+        "similarity": 0.99,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -1731,6 +1831,16 @@
       {
        "page": "Risk Measure",
        "quote": "and concern customers and their proxies, regulators and rating agencies; and *performance-related* measures, which look at volatility near the mean (variance, standard deviation, semi-variance, below-target risk) and concern owners and their proxies, such as stock analysts."
+      },
+      {
+       "page": "Basic Risk Measures",
+       "quote": "*Performance-related* measures look at the region near the mean, such as the variance, the standard deviation and the semivariance, which counts only unfavourable deviations. They concern owners and their proxies, such as stock analysts.",
+       "relocated": {
+        "from": "*Performance-related* measures look at the region near the mean, such as the variance, the standard deviation and the semivariance, which counts only unfavourable deviations, and they concern owners and their proxies, such as stock analysts.",
+        "similarity": 0.987,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2069,6 +2179,16 @@
       {
        "page": "Reinsurance Credit Risk",
        "quote": "Recoverables can be concentrated with one reinsurer ([[Concentration Risk]]), which is why cedants limit their exposure to each."
+      },
+      {
+       "page": "Reinsurance Credit Risk",
+       "quote": "Recoverables can be concentrated with one reinsurer ([[Concentration Risk|concentration risk]]), which is why cedants limit their exposure to each.",
+       "relocated": {
+        "from": "Recoverables can be concentrated with one reinsurer ([[Concentration Risk]]), which is why cedants limit their exposure to each.",
+        "similarity": 0.931,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2103,6 +2223,16 @@
       {
        "page": "Non-Financial Risk",
        "quote": "Reputational risk is loss of trust among customers, investors or regulators, and usually follows another event rather than arising alone."
+      },
+      {
+       "page": "Risk Classifications",
+       "quote": "| **Strategic** | Reputational damage, competition, customer wants, demographic and social trends, technological innovation, capital availability, and regulatory and political trends |",
+       "relocated": {
+        "from": "**Strategic** risks come from reputational damage, competition, customer wants, demographic and social trends, technological innovation, capital availability, and regulatory and political trends.",
+        "similarity": 0.943,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -2413,6 +2543,16 @@
       {
        "page": "Organizational Resilience",
        "quote": "**Adapt:** The organization changes how it works to fit the new conditions, by rerouting supply, changing products, moving staff or redesigning processes."
+      },
+      {
+       "page": "Organizational Resilience",
+       "quote": "**Adapt.** The organization changes how it works to fit the new conditions, by rerouting supply, changing products, moving staff or redesigning processes.",
+       "relocated": {
+        "from": "**Adapt:** The organization changes how it works to fit the new conditions, by rerouting supply, changing products, moving staff or redesigning processes.",
+        "similarity": 0.993,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2426,6 +2566,16 @@
       {
        "page": "Organizational Resilience",
        "quote": "**Recover:** Plans and resources bring operations back to normal, or to a better new normal."
+      },
+      {
+       "page": "Organizational Resilience",
+       "quote": "**Recover.** Plans and resources bring operations back to normal, or to a better new normal.",
+       "relocated": {
+        "from": "**Recover:** Plans and resources bring operations back to normal, or to a better new normal.",
+        "similarity": 0.989,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -2498,6 +2648,16 @@
       {
        "page": "Business Continuity Management",
        "quote": "The business impact analysis measures the consequences of losing an activity, whatever causes it."
+      },
+      {
+       "page": "Business Continuity Management",
+       "quote": "The business impact analysis (BIA) lists the organization's activities, the resources each depends on (people, premises, systems, data and suppliers), and how the impact of losing each grows over time.",
+       "relocated": {
+        "from": "The BIA lists the organization's activities, the resources each depends on (people, premises, systems, data and suppliers), and how the impact of losing each grows over time.",
+        "similarity": 0.928,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2545,6 +2705,16 @@
       {
        "page": "Business Continuity Plan",
        "quote": "A tabletop exercise is a discussion in which a facilitator presents a scenario and participants talk through their roles; no equipment is deployed."
+      },
+      {
+       "page": "Business Continuity Plan",
+       "quote": "A tabletop exercise is a discussion in which a facilitator presents a scenario and participants talk through their roles, and no equipment is deployed.",
+       "relocated": {
+        "from": "A tabletop exercise is a discussion in which a facilitator presents a scenario and participants talk through their roles; no equipment is deployed.",
+        "similarity": 0.98,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2617,6 +2787,16 @@
       {
        "page": "Business Continuity Management",
        "quote": "The RTO must be shorter than the MTPD, because detecting the incident and invoking the plan take time."
+      },
+      {
+       "page": "Business Continuity Management",
+       "quote": "It is set inside the MTPD, leaving a margin for detecting the problem, deciding to invoke the plan and checking that recovery worked, so",
+       "relocated": {
+        "from": "It is set inside the MTPD, leaving a margin for detecting the problem, deciding to invoke the plan and checking that recovery worked.",
+        "similarity": 0.981,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -2739,6 +2919,16 @@
       {
        "page": "Risk Transfer",
        "quote": "negotiating coverage takes time and effort; and an insured may take less care over loss control ([[Moral Hazard]])"
+      },
+      {
+       "page": "Risk Transfer",
+       "quote": "Negotiating coverage takes time and effort, and an insured may take less care over loss control ([[Moral Hazard|moral hazard]]).",
+       "relocated": {
+        "from": "negotiating coverage takes time and effort; and an insured may take less care over loss control ([[Moral Hazard]])",
+        "similarity": 0.934,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -2756,6 +2946,16 @@
       {
        "page": "Risk Transfer",
        "quote": "After a loss the firm is indemnified and can keep operating; uncertainty and worry are reduced; insurers provide services such as loss control and claims adjusting; and premiums are deductible as a business expense."
+      },
+      {
+       "page": "Risk Transfer",
+       "quote": "After a loss the firm is indemnified and can keep operating. Uncertainty and worry are reduced, insurers provide services such as loss control and claims adjusting, and premiums are deductible as a business expense.",
+       "relocated": {
+        "from": "After a loss the firm is indemnified and can keep operating; uncertainty and worry are reduced; insurers provide services such as loss control and claims adjusting; and premiums are deductible as a business expense.",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -4496,6 +4696,16 @@
       {
        "page": "Underwriting Authority",
        "quote": "C is within line authority on value, yet its class is borderline, so a senior underwriter must review it."
+      },
+      {
+       "page": "Underwriting Authority",
+       "quote": "It is within line authority on value, yet its class is borderline, so a senior underwriter must review it.",
+       "relocated": {
+        "from": "C is within line authority on value, yet its class is borderline, so a senior underwriter must review it.",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4513,6 +4723,16 @@
       {
        "page": "Underwriting Authority",
        "quote": "B is small enough for the producer, but the recent loss sends it to a line underwriter."
+      },
+      {
+       "page": "Underwriting Authority",
+       "quote": "It is small enough for the producer, but the recent loss sends it to a line underwriter.",
+       "relocated": {
+        "from": "B is small enough for the producer, but the recent loss sends it to a line underwriter.",
+        "similarity": 0.983,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4526,6 +4746,16 @@
       {
        "page": "Underwriting Authority",
        "quote": "**Level 4, home office:** anything larger, exceptions to prohibited classes, and any account needing facultative reinsurance."
+      },
+      {
+       "page": "Underwriting Authority",
+       "quote": "| 4, home office | Anything larger, exceptions to prohibited classes, and any account needing facultative reinsurance | | |",
+       "relocated": {
+        "from": "**Level 4, home office:** anything larger, exceptions to prohibited classes, and any account needing facultative reinsurance.",
+        "similarity": 0.934,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -4602,6 +4832,16 @@
       {
        "page": "Underwriting Guidelines",
        "quote": "Texas requires personal auto and residential property insurers to file their guidelines with the Department of Insurance and to update the filing each time they change."
+      },
+      {
+       "page": "Underwriting Guidelines",
+       "quote": "Personal auto and residential property insurers must file their guidelines with the Department of Insurance and update the filing each time they change.",
+       "relocated": {
+        "from": "Texas requires personal auto and residential property insurers to file their guidelines with the Department of Insurance and to update the filing each time they change.",
+        "similarity": 0.931,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4615,6 +4855,16 @@
       {
        "page": "Underwriting Guidelines",
        "quote": "Texas requires personal auto and residential property insurers to file their guidelines with the Department of Insurance and to update the filing each time they change."
+      },
+      {
+       "page": "Underwriting Guidelines",
+       "quote": "Personal auto and residential property insurers must file their guidelines with the Department of Insurance and update the filing each time they change.",
+       "relocated": {
+        "from": "Texas requires personal auto and residential property insurers to file their guidelines with the Department of Insurance and to update the filing each time they change.",
+        "similarity": 0.931,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -4658,6 +4908,16 @@
       {
        "page": "Underwriting Guidelines",
        "quote": "Guidelines for other lines are confidential in Texas but available to the department on request."
+      },
+      {
+       "page": "Underwriting Guidelines",
+       "quote": "Guidelines for other lines are confidential but available to the department on request.",
+       "relocated": {
+        "from": "Guidelines for other lines are confidential in Texas but available to the department on request.",
+        "similarity": 0.951,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -5911,6 +6171,16 @@
       {
        "page": "Insurance to Value",
        "quote": "Business income coverage applies coinsurance to income rather than property: the limit is compared with the coinsurance percentage times the net income and operating expenses expected in the 12 months after the policy's inception or anniversary."
+      },
+      {
+       "page": "Insurance to Value",
+       "quote": "[[Business Income Coverage|Business income coverage]] applies coinsurance to income rather than property. The limit is compared with the coinsurance percentage times the net income and operating expenses expected in the 12 months after the policy's inception or anniversary.",
+       "relocated": {
+        "from": "Business income coverage applies coinsurance to income rather than property: the limit is compared with the coinsurance percentage times the net income and operating expenses expected in the 12 months after the policy's inception or anniversary.",
+        "similarity": 0.94,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6344,6 +6614,16 @@
       {
        "page": "Business Auto Coverage",
        "quote": "The underwriter looks at vehicle type and weight, since a heavy truck causes far more severe injuries than a car,"
+      },
+      {
+       "page": "Business Auto Coverage",
+       "quote": "The underwriter looks at vehicle type and weight, since a heavy truck causes far more severe injuries than a car.",
+       "relocated": {
+        "from": "The underwriter looks at vehicle type and weight, since a heavy truck causes far more severe injuries than a car,",
+        "similarity": 0.991,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6417,6 +6697,16 @@
       {
        "page": "Business Auto Coverage",
        "quote": "A business with autos faces liability for accidents its drivers cause, including vicarious liability for employees and liability for negligently entrusting a vehicle to an unfit driver."
+      },
+      {
+       "page": "Business Auto Coverage",
+       "quote": "A business with autos faces liability for accidents its drivers cause, including [[Vicarious Liability|vicarious liability]] for employees and liability for negligently entrusting a vehicle to an unfit driver.",
+       "relocated": {
+        "from": "A business with autos faces liability for accidents its drivers cause, including vicarious liability for employees and liability for negligently entrusting a vehicle to an unfit driver.",
+        "similarity": 0.939,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6849,6 +7139,16 @@
       {
        "page": "Premium Audit",
        "quote": "is the post-expiration verification of a policy's actual exposure, used on commercial lines whose [[Exposure Base|exposure base]] cannot be known in advance — workers compensation (payroll), general liability (sales or receipts), commercial auto (mileage or units)."
+      },
+      {
+       "page": "Workers Compensation Underwriting",
+       "quote": "The premium on the information page uses estimated payroll. The final premium uses the audited payroll, the proper classes and the rates that apply (Part Five E), so the audit adjustment is",
+       "relocated": {
+        "from": "The premium on the information page uses estimated payroll, and the final premium uses the audited payroll, the proper classes and the rates that apply (Part Five E).",
+        "similarity": 0.901,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -6896,7 +7196,18 @@
      "statement": "An insurer benefits from providing risk control because improving the accounts it writes lowers their losses, supporting profitability and helping it retain good accounts.",
      "concept": "Risk Control",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Insurance Operations",
+       "quote": "[[Risk Control|Risk control]] representatives inspect accounts and recommend loss-reducing measures, which lowers expected losses.",
+       "relocated": {
+        "from": "Risk control representatives inspect accounts and recommend loss-reducing measures, which lowers expected losses.",
+        "similarity": 0.93,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Insurance Operations",
@@ -7367,6 +7678,16 @@
       {
        "page": "Unfair Claims Settlement Practices",
        "quote": "If the insurer needs more time, it must say why within 21 days of the proof of loss, and then every 45 days while the investigation continues."
+      },
+      {
+       "page": "Unfair Claims Settlement Practices",
+       "quote": "If the insurer needs more time to decide, it must say why within 21 days of the proof of loss, and then every 45 days while the investigation continues.",
+       "relocated": {
+        "from": "If the insurer needs more time, it must say why within 21 days of the proof of loss, and then every 45 days while the investigation continues.",
+        "similarity": 0.966,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -7765,6 +8086,16 @@
       {
        "page": "CGL Coverage A Exclusions",
        "quote": "**Read the exception:** The subcontractor exception to exclusion l, the reasonable force exception to exclusion a, and the insured contract exception to exclusion b each restore coverage. Stopping at the first sentence of an exclusion denies covered losses."
+      },
+      {
+       "page": "CGL Coverage A Exclusions",
+       "quote": "The subcontractor exception to exclusion l, the reasonable force exception to exclusion a and the insured contract exception to exclusion b each restore coverage. Reading only the first sentence of an exclusion denies covered losses.",
+       "relocated": {
+        "from": "**Read the exception:** The subcontractor exception to exclusion l, the reasonable force exception to exclusion a, and the insured contract exception to exclusion b each restore coverage. Stopping at the first sentence of an exclusion denies covered losses.",
+        "similarity": 0.926,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8093,6 +8424,16 @@
       {
        "page": "Facultative Reinsurance",
        "quote": "- **Uses.** Individual risks that the cedant's treaties do not cover, or do not cover adequately — typically high-value or unusual risks that do not fit the treaties."
+      },
+      {
+       "page": "Facultative Reinsurance",
+       "quote": "Facultative reinsurance covers individual risks that the cedant's treaties do not cover, or do not cover adequately, typically high-value or unusual risks that do not fit the treaties.",
+       "relocated": {
+        "from": "- **Uses.** Individual risks that the cedant's treaties do not cover, or do not cover adequately — typically high-value or unusual risks that do not fit the treaties.",
+        "similarity": 0.902,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8338,6 +8679,16 @@
       {
        "page": "Reinsurance",
        "quote": "- **Per-risk XOL** — responds to a single large claim above retention $R$, up to limit $L$."
+      },
+      {
+       "page": "Excess of Loss",
+       "quote": "**Excess of Loss** (XS or XOL) is non-proportional reinsurance in which the reinsurer pays the part of each loss, per risk or per occurrence, above the cedant's retention $R$ (the attachment point), up to a limit $L$.",
+       "relocated": {
+        "from": "**Excess of Loss** (XS or XOL) is non-proportional reinsurance in which the reinsurer pays the part of each loss — per risk or per occurrence — above the cedant's retention $R$ (the attachment point), up to a limit $L$.",
+        "similarity": 0.986,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8470,6 +8821,16 @@
       {
        "page": "CAT Bonds",
        "quote": "Transparent and quick; basis risk wherever the sponsor's book differs from the industry's."
+      },
+      {
+       "page": "Insurance-Linked Securities",
+       "quote": "An ILW is standardised protection against a *market-wide* event, with relatively low transaction costs.",
+       "relocated": {
+        "from": "The ILW is standardised protection against a *market-wide* event, with relatively low transaction costs.",
+        "similarity": 0.976,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -8953,6 +9314,16 @@
       {
        "page": "Investment Income",
        "quote": "In P&C pricing: Investment income on the [[Unearned Premium|unearned premium]] and loss reserves lets a line accept a lower underwriting profit and still earn its target return."
+      },
+      {
+       "page": "Underwriting Cycle",
+       "quote": "Interest rates matter as well. When investment yields are high, insurers accept higher combined ratios because investment income covers the underwriting loss, a practice called cash flow underwriting, and that prolongs a soft market.",
+       "relocated": {
+        "from": "Interest rates matter as well: when investment yields are high, insurers accept higher combined ratios because investment income covers the underwriting loss, a practice called cash flow underwriting, and that prolongs a soft market.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -8966,6 +9337,16 @@
       {
        "page": "Underwriting Cycle",
        "quote": "Interest rates matter as well: when investment yields are high, insurers accept higher combined ratios because investment income covers the underwriting loss, a practice called cash flow underwriting, and that prolongs a soft market."
+      },
+      {
+       "page": "Underwriting Cycle",
+       "quote": "Interest rates matter as well. When investment yields are high, insurers accept higher combined ratios because investment income covers the underwriting loss, a practice called cash flow underwriting, and that prolongs a soft market.",
+       "relocated": {
+        "from": "Interest rates matter as well: when investment yields are high, insurers accept higher combined ratios because investment income covers the underwriting loss, a practice called cash flow underwriting, and that prolongs a soft market.",
+        "similarity": 0.996,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9235,6 +9616,16 @@
       {
        "page": "Workers Compensation Underwriting",
        "quote": "It includes the pay of everyone engaged in covered work, and of anyone else whose injury could make the insurer liable under Part One, such as an uninsured subcontractor's workers."
+      },
+      {
+       "page": "Workers Compensation Underwriting",
+       "quote": "The premium base includes the pay of everyone engaged in covered work, and of anyone else whose injury could make the insurer liable under Part One, such as an uninsured subcontractor's workers.",
+       "relocated": {
+        "from": "It includes the pay of everyone engaged in covered work, and of anyone else whose injury could make the insurer liable under Part One, such as an uninsured subcontractor's workers.",
+        "similarity": 0.957,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9468,6 +9859,16 @@
       {
        "page": "General Liability Classification",
        "quote": "*Area* is the outside horizontal dimensions times the number of floors, basement included, but leaves out floor openings and any basement or floor at least half used for storage, building maintenance, heating, power or air conditioning."
+      },
+      {
+       "page": "General Liability Classification",
+       "quote": "**Area** is the outside horizontal dimensions times the number of floors, basement included. It leaves out floor openings and any basement or floor at least half used for storage, building maintenance, heating, power or air conditioning.",
+       "relocated": {
+        "from": "*Area* is the outside horizontal dimensions times the number of floors, basement included, but leaves out floor openings and any basement or floor at least half used for storage, building maintenance, heating, power or air conditioning.",
+        "similarity": 0.985,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9481,6 +9882,16 @@
       {
        "page": "General Liability Classification",
        "quote": "*Area* is the outside horizontal dimensions times the number of floors, basement included, but leaves out floor openings and any basement or floor at least half used for storage, building maintenance, heating, power or air conditioning."
+      },
+      {
+       "page": "General Liability Classification",
+       "quote": "**Area** is the outside horizontal dimensions times the number of floors, basement included. It leaves out floor openings and any basement or floor at least half used for storage, building maintenance, heating, power or air conditioning.",
+       "relocated": {
+        "from": "*Area* is the outside horizontal dimensions times the number of floors, basement included, but leaves out floor openings and any basement or floor at least half used for storage, building maintenance, heating, power or air conditioning.",
+        "similarity": 0.985,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     }
@@ -9532,6 +9943,16 @@
       {
        "page": "General Liability Classification",
        "quote": "**Misclassification found at audit:** Most CGL policies are subject to [[Premium Audit|premium audit]], and the insurer computes all premiums by its rules and rates (CG 00 01 Section IV, condition 5). At audit it can correct a classification or add one for an operation begun during the policy period, charging on that operation's exposure from the date it began."
+      },
+      {
+       "page": "General Liability Classification",
+       "quote": "Most CGL policies are subject to [[Premium Audit|premium audit]], and the insurer computes all premiums by its rules and rates (CG 00 01 Section IV, condition 5). At audit it can correct a classification, or add one for an operation begun during the policy period and charge that operation's exposure from the date it began.",
+       "relocated": {
+        "from": "**Misclassification found at audit:** Most CGL policies are subject to [[Premium Audit|premium audit]], and the insurer computes all premiums by its rules and rates (CG 00 01 Section IV, condition 5). At audit it can correct a classification or add one for an operation begun during the policy period, charging on that operation's exposure from the date it began.",
+        "similarity": 0.931,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9549,6 +9970,16 @@
       {
        "page": "General Liability Classification",
        "quote": "but the outlet's premium is charged from the day it opened."
+      },
+      {
+       "page": "General Liability Classification",
+       "quote": "At audit it can correct a classification, or add one for an operation begun during the policy period and charge that operation's exposure from the date it began.",
+       "relocated": {
+        "from": "At audit it can correct a classification or add one for an operation begun during the policy period, charging on that operation's exposure from the date it began.",
+        "similarity": 0.96,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9834,6 +10265,16 @@
       {
        "page": "Levels of Strategy",
        "quote": "Forward vertical integration moves toward the customer, into a buyer's business; backward integration moves toward the inputs, into a supplier's business."
+      },
+      {
+       "page": "Levels of Strategy",
+       "quote": "Forward vertical integration moves toward the customer, into a buyer's business. Backward integration moves toward the inputs, into a supplier's business.",
+       "relocated": {
+        "from": "Forward vertical integration moves toward the customer, into a buyer's business; backward integration moves toward the inputs, into a supplier's business.",
+        "similarity": 0.994,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9919,6 +10360,16 @@
       {
        "page": "Business-Level Strategy",
        "quote": "**Cost leadership:** The firm sells a standard, acceptable product to a broad market at the lowest cost, through scale, a lean value chain and simple products."
+      },
+      {
+       "page": "Business-Level Strategy",
+       "quote": "The firm sells a standard, acceptable product to a broad market at the lowest cost, through scale, a lean value chain and simple products.",
+       "relocated": {
+        "from": "**Cost leadership:** The firm sells a standard, acceptable product to a broad market at the lowest cost, through scale, a lean value chain and simple products.",
+        "similarity": 0.942,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -9991,6 +10442,16 @@
       {
        "page": "Severity",
        "quote": "**Severity** is the average cost per claim — total losses divided by claim count — as distinct from [[Frequency|how often claims occur]]."
+      },
+      {
+       "page": "Basic Risk Measures",
+       "quote": "[[Severity]] is the size of a loss, measured as the average loss per claim, which is",
+       "relocated": {
+        "from": "Severity is the size of a loss, measured as the average loss per claim.",
+        "similarity": 0.903,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },
@@ -10173,6 +10634,16 @@
       {
        "page": "Risk Classifications",
        "quote": "Subjective risk is what a person perceives the chance of an unwanted event to be, shaped by experience and by subjective probability; someone who was in a bad accident may drive more carefully than someone who never was."
+      },
+      {
+       "page": "Risk Classifications",
+       "quote": "Subjective risk is what a person perceives the chance of an unwanted event to be, shaped by experience and by subjective probability. Someone who was in a bad accident may drive more carefully than someone who never was.",
+       "relocated": {
+        "from": "Subjective risk is what a person perceives the chance of an unwanted event to be, shaped by experience and by subjective probability; someone who was in a bad accident may drive more carefully than someone who never was.",
+        "similarity": 0.995,
+        "date": "2026-12-13",
+        "run": "relocate-20261213"
+       }
       }
      ]
     },

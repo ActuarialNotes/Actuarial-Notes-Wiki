@@ -1,6 +1,6 @@
 // The credit checker, drawn as the route finder (roadmap L36): a popup opened
 // from wherever credit comes up (the Credential Path page, a requirement's
-// page, Your credits in Settings, Add an exam and Your route on You;
+// page, Completed in Settings, Add an exam and Your route on You;
 // `stores/creditChecker.ts`). It asks one question a screen: where the reader
 // is starting, whose exams they have taken (one society or both) and which
 // they have passed, retired exams too, the field they want to work in and

@@ -558,8 +558,8 @@ before touching that area**:
   `docs/stickers.md`). The league,
   `/you/league` (`pages/League.tsx`): one exam's table for the week, the reader's row filled,
   lines labelled Promoted and Relegated, the days left, Leave at the foot, and for a reader not
-  in it the way to join. Settings, `/settings` (`pages/Settings.tsx`): one screen in four groups
-  (Studying, App, Account, Your data) with every value on its row, each row edited in place or in
+  in it the way to join. Settings, `/settings` (`pages/Settings.tsx`): one screen in five groups
+  (Studying, Your path, App, Account, Your data) with every value on its row, each row edited in place or in
   a popup (`components/you/SettingsSheets.tsx`), then Sign out and Delete account as plain red
   text; it holds no quiz settings (R3). `lib/you.ts` is what each row says and the league's table
   (`leagueTable`); `components/you/rows.tsx` the shared row, group, switch and top row. A visitor
@@ -1802,7 +1802,14 @@ Other important `lib/` modules:
   the credit one save records (`pathwayClaim`), VEE route headings and an accredited program's courses as
   a checklist. The checker is a popup (`components/credits/CreditChecker.tsx`, `stores/creditChecker.ts`,
   mounted once by `CreditCheckerHost`) opened from the Credential Path page (`%%credit-checker%%`), a
-  VEE's or ACIA requirement's page (*Ways to get credit*), Your credits in Settings and Add an exam.
+  VEE's or ACIA requirement's page (*Ways to get credit*), Completed's *Add → By credit* and Add an exam.
+  **Completed** (`components/credits/CompletedSheet.tsx`, `stores/completedSheet.ts`, mounted once by
+  `CompletedSheetHost`; 2026-12-13) is one list of what the reader is done with, passed or by credit
+  (`completedItems`: every `completed` requirement joined with the claims, in route order, a credit
+  tagged *By credit* with its rule), opened from Settings' *Your path* group (beside **Credential**,
+  which shows the designation alone, `track.label`) and the exam switcher's Edit. It replaced *Your
+  credits* and the switcher's Passed list; a row's popup takes a pass back (*Not passed*) or a credit
+  (*Remove credit*), and **Add** picks a requirement (`addableRequirements`) and asks how.
   **The checker is a route finder** (`lib/routeFinder.ts`): one question a screen (where the reader
   starts, whose exams, which passed, the field, where, an accredited program only for Canada), then
   the suggested route with a second option, or every pathway listed (`allPathways`); only Canada

@@ -50,8 +50,8 @@ import {
   TrackSheet,
 } from '@/components/you/SettingsSheets'
 import { Row, RowGroup, SwitchRow, YouScreen } from '@/components/you/rows'
-import CreditsSheet from '@/components/credits/CreditsSheet'
-import { creditsValue } from '@/lib/examCreditClaims'
+import { completedItems, completedValue, requirementOrder } from '@/lib/examCreditClaims'
+import { useCompletedSheet } from '@/stores/completedSheet'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { cn } from '@/lib/utils'
 
@@ -59,7 +59,7 @@ type Sheet =
   | 'length' | 'goal' | 'email-daily' | 'track'
   | 'sound' | 'ai'
   | 'name' | 'email' | 'password' | 'pro'
-  | 'export' | 'reset' | 'delete' | 'credits'
+  | 'export' | 'reset' | 'delete'
 
 export default function Settings() {
   const navigate = useNavigate()
@@ -70,10 +70,11 @@ export default function Settings() {
   const { isPro, isBetaTester, hasBilling, paymentDue, endsAtPeriodEnd, currentPeriodEnd, loading: subLoading } = useSubscription()
   const emailPrefs = useEmailPrefs()
   const { changePassword, updateProfile, resetHistory, deleteAccount, accountState } = useSettings()
-  const { examRows, targetDates, selectedTrack, setSelectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
+  const { examRows, progress, targetDates, selectedTrack, setSelectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
   const { exams } = useExamInFocus()
   const openAddExam = useExamSwitcher(s => s.openAdd)
   const credits = useExamCredits()
+  const showCompleted = useCompletedSheet(s => s.show)
 
   // `/settings#ai` opens AI assistants: Workflows' Run in Claude links to it.
   const { hash } = useLocation()
@@ -162,8 +163,16 @@ export default function Settings() {
               testId="settings-daily-email"
             />
           )}
-          <Row label="Your credits" value={creditsValue(credits.record.credits.length)} onClick={() => setSheet('credits')} testId="settings-credits" />
-          {user && <Row label="Credential track" value={track.name} onClick={() => setSheet('track')} testId="settings-track" />}
+        </RowGroup>
+
+        <RowGroup title="Your path">
+          {user && <Row label="Credential" value={track.key === 'DEFAULT' ? 'All exams' : track.label} onClick={() => setSheet('track')} testId="settings-track" />}
+          <Row
+            label="Completed"
+            value={completedValue(completedItems(progress, credits.record.credits, requirementOrder(selectedTrack)).length)}
+            onClick={showCompleted}
+            testId="settings-completed"
+          />
         </RowGroup>
 
         <RowGroup title="App">
@@ -248,7 +257,6 @@ export default function Settings() {
       {sheet === 'track' && <TrackSheet selected={track.key} onPick={setSelectedTrack} onClose={close} />}
       {sheet === 'sound' && <SoundSheet onClose={close} />}
       {sheet === 'ai' && <AiAssistantsSheet onClose={close} />}
-      {sheet === 'credits' && <CreditsSheet onClose={close} />}
       {sheet === 'name' && user && (
         <TextFieldSheet
           title="Name"

@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   EMPTY_RECORD,
   CHECKER_REQUIREMENTS,
-  creditsValue,
+  addableRequirements,
+  completedItems,
+  completedName,
+  completedValue,
+  requirementOrder,
   hasCreditWays,
   claimFor,
   heldFrom,
@@ -158,9 +162,46 @@ describe('screens', () => {
     expect(hasCreditWays('P')).toBe(false)
   })
 
-  it('counts credits for the Settings row', () => {
-    expect(creditsValue(0)).toBeNull()
-    expect(creditsValue(1)).toBe('1 credit')
-    expect(creditsValue(3)).toBe('3 credits')
+  it('counts what is done for the Settings row', () => {
+    expect(completedValue(0)).toBeNull()
+    expect(completedValue(6)).toBe('6')
+  })
+})
+
+describe('completed', () => {
+  const order = requirementOrder(null)
+
+  it('lists passed exams and credits together, in route order', () => {
+    const items = completedItems(
+      { FM: 'completed', P: 'completed', SRM: 'in_progress', 'VEE-MS': 'completed' },
+      [{ id: 'VEE-MS', rule: 'own', at: '2026-12-01' }],
+      order,
+    )
+    expect(items.map(i => [i.name, i.how])).toEqual([
+      ['Exam P', 'passed'],
+      ['Exam FM', 'passed'],
+      [completedName('VEE-MS'), 'credit'],
+    ])
+    expect(items[0].rule).toBeNull()
+    expect(items[2].rule).toBe('Credit')
+  })
+
+  it('lists a credit before progress has loaded', () => {
+    expect(completedItems({}, [{ id: 'P', rule: 'own', at: '2026-12-01' }], order)).toHaveLength(1)
+  })
+
+  it("puts the reader's track first", () => {
+    const acas = requirementOrder('ACAS')
+    expect(acas.indexOf('MAS-I')).toBeLessThan(acas.indexOf('FAM'))
+  })
+
+  it('offers only what is not done yet', () => {
+    const sections = addableRequirements(null, new Set(['P']))
+    const ids = sections.flatMap(s => s.items.map(i => i.id))
+    expect(ids).not.toContain('P')
+    expect(ids).toContain('FM')
+    // The other tracks' requirements follow, once each.
+    expect(ids).toContain('VEE-MS')
+    expect(new Set(ids).size).toBe(ids.length)
   })
 })

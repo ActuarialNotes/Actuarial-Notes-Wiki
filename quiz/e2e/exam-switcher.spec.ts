@@ -172,10 +172,16 @@ test('the sheet switches the exam in focus, and Edit changes, passes and removes
   await sheet.getByRole('group', { name: 'Exam FM' }).getByRole('button', { name: 'Mark as passed' }).click()
   await expect(sheet.getByRole('group', { name: 'Exam FM', exact: true })).toHaveCount(0)
 
-  // A pass marked by mistake is listed under Passed and can be put back.
-  await sheet.getByRole('group', { name: 'Exam FM, passed' }).getByRole('button', { name: 'Not passed' }).click()
+  // A pass marked by mistake is listed under Completed and can be put back.
+  await sheet.getByTestId('exam-switcher-completed').click()
+  const completed = page.getByRole('dialog', { name: 'Completed' })
+  await completed.getByRole('button', { name: 'Exam FM, passed' }).click()
+  await page.getByTestId('completed-remove').click()
+  await expect(completed.getByRole('button', { name: 'Exam FM, passed' })).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await control.click()
+  await sheet.getByRole('button', { name: 'Edit' }).click()
   await expect(sheet.getByRole('group', { name: 'Exam FM', exact: true })).toBeVisible()
-  await expect(sheet.getByRole('group', { name: 'Exam FM, passed' })).toHaveCount(0)
   await sheet.getByRole('group', { name: 'Exam FM', exact: true }).getByRole('button', { name: 'Mark as passed' }).click()
   await expect(sheet.getByRole('group', { name: 'Exam FM', exact: true })).toHaveCount(0)
   await sheet.getByRole('button', { name: 'Done' }).click()

@@ -108,8 +108,8 @@ export function TrackSheet({ selected, onPick, onClose }: { selected: string; on
   const titleId = useId()
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
-      <PopupTitle id={titleId}>Credential track</PopupTitle>
-      <div role="radiogroup" aria-label="Credential track" className="flex flex-col gap-2.5">
+      <PopupTitle id={titleId}>Credential</PopupTitle>
+      <div role="radiogroup" aria-label="Credential" className="flex flex-col gap-2.5">
         {TRACKS.map(track => {
           const on = track.key === selected
           return (

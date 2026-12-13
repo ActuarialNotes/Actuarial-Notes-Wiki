@@ -41,8 +41,8 @@ function What() {
         worked solutions.
       </P>
       <P>
-        It is written for candidates studying for exams, and for actuaries who want a sourced
-        reference for actuarial concepts.
+        It is written for candidates studying for exams, and for working actuaries who want a
+        sourced reference for actuarial concepts.
       </P>
     </>
   )

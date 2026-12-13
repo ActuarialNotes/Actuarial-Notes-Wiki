@@ -317,7 +317,7 @@ test.describe('fill in the blank', () => {
 // lettered match, a second tap clears it, and Check marks every item or
 // nothing. cas5-an-005's key is 1A 2C 3D 4B.
 test.describe('matching', () => {
-  test('picks a letter per item, and marks one wrong item as wrong', async ({ page }) => {
+  test('picks a letter per item, a letter used once moving, and marks wrong items', async ({ page }) => {
     await page.goto('/quiz?ids=cas5-an-005&reveal=during')
     const startQuiz = page.getByRole('button', { name: 'Start Quiz' })
     const item = (n: number) => page.getByRole('radiogroup', { name: `Item ${n}` })
@@ -330,14 +330,17 @@ test.describe('matching', () => {
     for (const [n, letter] of [[1, 'A'], [2, 'C'], [3, 'D'], [4, 'A']] as const) {
       await item(n).getByRole('radio', { name: letter }).click()
     }
+    // Each letter is used once, so A moved from item 1 to item 4.
     await expect(item(4).getByRole('radio', { name: 'A' })).toHaveAttribute('aria-checked', 'true')
+    await expect(item(1).getByRole('radio', { name: 'A' })).toHaveAttribute('aria-checked', 'false')
+    await item(1).getByRole('radio', { name: 'B' }).click()
 
-    // Item 4 is B: no credit.
+    // The key is 1A 2C 3D 4B: no credit.
     await page.getByRole('button', { name: 'Check' }).click()
     await expect(page.getByRole('status').filter({ hasText: /^Incorrect$/ })).toBeAttached()
-    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(3)
-    await expect(page.getByRole('img', { name: 'Your answer, incorrect' })).toHaveCount(1)
-    await expect(page.getByRole('img', { name: 'Correct answer', exact: true })).toHaveCount(1)
+    await expect(page.getByRole('img', { name: 'Your answer, correct' })).toHaveCount(2)
+    await expect(page.getByRole('img', { name: 'Your answer, incorrect' })).toHaveCount(2)
+    await expect(page.getByRole('img', { name: 'Correct answer', exact: true })).toHaveCount(2)
   })
 
   test('every item right is Correct', async ({ page }) => {

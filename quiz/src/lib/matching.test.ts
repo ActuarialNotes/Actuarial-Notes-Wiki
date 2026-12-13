@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   isAnswerCorrect, isMultiPartAnswerComplete, matchKey, matchesFilled, matchesMarked, questionCredit,
-  readMatches, withMatch, writeMatches,
+  matchesOneToOne, readMatches, withMatch, writeMatches,
 } from './parser'
 import { parseQuestion } from './questionParser'
 import { readingStem } from './fillBlanks'
@@ -124,6 +124,14 @@ describe('marking a matching', () => {
     expect(withMatch(chosen, 2, 'A')).toBe('1C 2A')
     expect(matchesFilled('1C 2B', 3)).toBe(false)
     expect(matchesFilled('1C 2B 3D', 3)).toBe(true)
+  })
+
+  it('moves a single-use letter from the item that held it', () => {
+    expect(withMatch('1C 2B', 3, 'C', true)).toBe('2B 3C')
+    expect(withMatch('1C 2B', 3, 'C')).toBe('1C 2B 3C')
+    expect(withMatch('1C 2B', 1, 'C', true)).toBe('2B')
+    expect(matchesOneToOne('1C 2A 3D 4B')).toBe(true)
+    expect(matchesOneToOne('1C 2A 3C')).toBe(false)
   })
 
   it('reads a key however it is written, and writes it one way', () => {

@@ -308,6 +308,12 @@ list repeated (D44).
 format with an example that is **not** the answer, and keep it to four to six
 items so a typo isn't the likely error.
 
+**On a CAS bank, write a ranking as [Matching](#matching) instead.** The CAS sets
+ordering as Enhanced Matching: the things to rank are the items and the ranks
+are the matches (`A) 1 (lowest)` … `E) 5 (highest)`), each used once, as in the
+Exam 5 prep booklet's Item 9 (`docs/question-formats.md` §1.4). Keep the typed
+letters for an SOA bank, where no exam sets either.
+
 ```markdown
 ---
 type: free-entry

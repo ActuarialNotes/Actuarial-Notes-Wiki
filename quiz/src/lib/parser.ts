@@ -242,12 +242,26 @@ export function writeMatches(matches: Record<number, string>): string {
     .join(' ')
 }
 
-/** The matches with item `item` set to `letter`, or cleared when it already was. */
-export function withMatch(chosen: string | null | undefined, item: number, letter: string): string {
+/**
+ * The matches with item `item` set to `letter`, or cleared when it already was. With `singleUse`
+ * a letter is one token, as in Pearson VUE's Enhanced Matching: setting it on one item takes it
+ * off any other.
+ */
+export function withMatch(chosen: string | null | undefined, item: number, letter: string, singleUse = false): string {
   const matches = readMatches(chosen)
-  if (matches[item] === letter.toUpperCase()) delete matches[item]
-  else matches[item] = letter.toUpperCase()
+  const l = letter.toUpperCase()
+  if (matches[item] === l) delete matches[item]
+  else {
+    if (singleUse) for (const n of Object.keys(matches)) if (matches[Number(n)] === l) delete matches[Number(n)]
+    matches[item] = l
+  }
   return writeMatches(matches)
+}
+
+/** Whether a key uses each letter at most once, so every letter is a single-use token. */
+export function matchesOneToOne(key: string | null | undefined): boolean {
+  const letters = Object.values(readMatches(key))
+  return new Set(letters).size === letters.length
 }
 
 /** Whether every one of `count` items has a match. */

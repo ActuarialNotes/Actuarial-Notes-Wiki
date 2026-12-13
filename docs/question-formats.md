@@ -22,7 +22,7 @@ The *Syllabus of Basic Education 2026* defines seven item types:
 | Multiple Selection | "Multiple answer choices are presented after a problem with more than one correct answer." | Click several |
 | Point and Click | "An image is presented after a problem where the candidate must identify the correct area of the image by clicking on the correct location in the image." | Click a place on an image |
 | Fill in the Blank | "One or more blank sections are presented after the problem or within a statement where the candidate must input the correct response(s)." | Type a value in each blank |
-| Matching | "Content columns presented after a problem where the candidate must correctly match content from one column to another." The outlines effective April/May 2027 call it **Enhanced Matching** and do not say what changed. | Pair each item in one column with one in the other |
+| Matching | "Content columns presented after a problem where the candidate must correctly match content from one column to another." The outlines effective April/May 2027 call it **Enhanced Matching** and do not say what changed; the CAS's practice items show it (§1.4). | Pair each item in one column with one in the other |
 | Constructed Response | "Items without any Answer Option… These open-ended questions require candidates to construct and develop their own answer." | Type an answer |
 | Spreadsheet | "displayed to the candidate in a spreadsheet format and candidates can make use of most spreadsheet functions." | Work in Pearson VUE's grid |
 
@@ -70,11 +70,37 @@ The CIA's ACIA modules are assessed by "tests, quizzes and assignments", and its
 exams are open book, online, with Excel and RStudio. No source we read describes their item
 formats. The CIA's requirements are all in development here, so they are left out of this plan.
 
-### 1.3 Neither body sets ordering or true/false
+### 1.3 Neither body lists ordering or true/false as a type
 
-No SOA or CAS source lists an ordering (put these in sequence) or a true/false item. The
-question-writer skill writes both, ordering as typed letters (`free-entry`) and true/false as a
-two-option multiple choice. They are vault formats, not exam formats.
+No SOA or CAS source lists an ordering (put these in sequence) or a true/false item as an item
+type. The CAS does set an ordering question, though, **as Enhanced Matching**: the Exam 5 prep
+booklet's Item 9 asks for five estimates of ultimate claims "from low (1) to high (5)", and the
+ranks are the tokens dragged beside the estimates (§1.4). True/false is a vault format only; the
+question-writer skill writes it as a two-option multiple choice.
+
+### 1.4 Enhanced Matching as Pearson VUE draws it
+
+Read 2026-12-13 from the CAS's practice-item workbooks (§7), whose answer sheets name the item
+type, and the pictures of Pearson VUE's screens they carry:
+
+- Three columns: one holds the **tokens**, one the drop places ("Drag option from the left
+  here."), one the fixed rows. On Exam 9's Item 5 the tokens are five descriptions and the rows
+  the terms A to E (Industry Loss Warranty, Catastrophic Equity Put…); on Exam 5's Item 9 the
+  rows are the five methods, A to E, and the tokens the ranks 1 (lowest) to 5 (highest).
+- **A token is used once.** The stems say "Each option in the left column may be used once", and
+  Pearson VUE's item editor shows a *Single Use Tokens* switch. Every enhanced matching item read
+  has as many tokens as rows.
+- **All or nothing**: "Candidates receive full credit if all items are matched" (Exam 7, Item 3,
+  1 point); "all correct or no credit" (Exam 9, Item 5, 1.25 points). The same rule as D43.
+- Plain Matching, in the 2024 sample solutions (Item 6), keys an item to an option with more
+  options than items ("C1 – Interval 2 / P1 – Interval 1"), so a plain matching option may be
+  left unused.
+- Sorting items into a few categories, each used many times, is not matching on the CAS's
+  papers: Exam 9's Item 6a ("Identify each of the risks as 1 of the following…") is a
+  spreadsheet item, 0.25 a risk.
+
+Pearson VUE's own interactive demo (linked from its CAS page) was not opened: it needs a browser
+session the fetch can't run. The workbook pictures are the demo's screens.
 
 ## 2. What the app serves today
 
@@ -197,8 +223,8 @@ Match each finding to the diagnostic plot that would reveal it. An option may be
 - On screen: one row per item with the matches as a picker on the row; on a wide screen the
   matches also stand as a column a row can be dragged to. One control for both sizes, so there
   is nothing to learn twice.
-- **Enhanced Matching** is built as plain matching until the CAS's own samples show what it adds
-  (D46).
+- **Enhanced Matching** is matching with single-use tokens (§1.4). A question whose key uses
+  each letter once is drawn that way: picking a letter another item holds moves it (D46).
 - The 12 faked matching questions are moved to the new type where the exam lists matching
   (MAS-I's 5, Exam 5's, 6C's), each a copy under its old id, so its fact check goes `stale` and is
   re-checked (P4). ATPA's 4 and PA's 1 stay as they are: the SOA sets no matching (D44).
@@ -351,8 +377,14 @@ questions for MAS-II first (matching has been on it since 2023).
   explanation became an `**Item n: X.**` paragraph, and a reference to a part ("Part c") became
   one to its item. Their points are unchanged, now earned all or nothing. Their fact checks are
   `stale`, as D44 expected. ATPA's 4 and PA's 2 stay `multi-part`.
-- Not done in this phase: new matching questions for MAS-II, and reading Pearson VUE's demos of
-  the item type (§7), which could still change how it is drawn.
+- Checked against the CAS's practice items on 2026-12-13 (§1.4): the scoring and the key's
+  shape agree. One change followed: when a key uses each letter once, a letter is a single-use
+  token (`withMatch(…, singleUse)`, `matchesOneToOne` in `lib/parser.ts`), so picking a letter
+  another item holds moves it there and a held letter is drawn dashed, as dragging a token does
+  in Pearson VUE. Pearson VUE drags the token into a slot beside the row; the row of letters
+  stays, since it does the same with a finger and is read the same by a screen reader.
+- Not done in this phase: new matching questions for MAS-II, and ordering questions for Exam 5
+  set as matching, ranks as the matches (D45 revisited).
 
 **Phase 4: Point and Click on a table.** The target is a markdown table, so the bank's exhibits
 can carry it with no new art.
@@ -364,8 +396,9 @@ questions over the figures.
 the `cas-exam-converter` pipeline (manifest entries in `scripts/question_sources.json` first, by
 `question_sources.py`), so a candidate practises on the examiners' own examples.
 
-**Not planned:** an ordering type (neither body sets one; existing ordering questions stay
-typed letters, D45 asks whether to stop writing them for CAS and SOA banks), and anything for the
+**Not planned:** an ordering type. The CAS sets ordering as Enhanced Matching (§1.3, §1.4), so a
+new ordering question for a CAS bank is written as matching, ranks as the matches; the existing
+typed-letter ones stay, and anything for the
 SOA's multiple-choice exams until the SOA announces a change. A check of the SOA's syllabi for
 item types goes into each sitting's syllabus refresh (`docs/syllabus-pipeline.md`).
 
@@ -377,8 +410,8 @@ Settled by the maintainer on 2026-12-12: every default below was accepted.
 |---|---|---|
 | D43 | How the app scores the new types: all or nothing (the FAQ's rule for Multiple Selection, the MAS summaries' for every item), or partial credit by piece on Exams 5 to 9, where no source says | All or nothing in the score; each piece marked right or wrong in the feedback |
 | D44 | Move the vault's faked matching questions to the new type, which stales their fact check | Yes for the CAS banks that list matching (7 questions); no for ATPA and PA |
-| D45 | Accept a percentage typed as a decimal ("0.036" for "3.6%")? And keep writing ordering questions for SOA and CAS banks? | No, and no (existing ones stay) |
-| D46 | Build Enhanced Matching as plain matching until the CAS's samples show the difference | Yes |
+| D45 | Accept a percentage typed as a decimal ("0.036" for "3.6%")? And keep writing ordering questions for SOA and CAS banks? | No, and no (existing ones stay). Amended 2026-12-13: on a CAS bank a ranking is written as matching, which is how the CAS sets one (§1.4) |
+| D46 | Build Enhanced Matching as plain matching until the CAS's samples show the difference | Yes. Read 2026-12-13 (§1.4): the difference is single-use tokens, now built |
 
 ## 7. Sources
 
@@ -418,6 +451,23 @@ Read 2026-12-12.
   https://www.soa.org/education/exam-req/edu-module-fap-detail/fap-faqs/
 - CIA, ACIA modules and Capstone: https://www.cia-ica.ca/becoming-a-member/becoming-an-associate/acia-modules-and-capstone-exam/
 
-Not read: Pearson VUE's CAS page and its item-type demos, the Exam 6I and 6T outlines, the CAS's
-*Know Before You Go*, and the FSA exams' individual syllabi. Read the Pearson VUE demos before
-Phase 3 (how matching is drawn) and Phase 4 (how a place is marked).
+Read 2026-12-13, for §1.4:
+
+- CAS practice-item workbooks, the item type on each answer sheet:
+  Exam 5 https://www.casact.org/sites/default/files/2025-09/Exam_5_Prep_Booklet_2025.xlsx
+  (sha256 `969057c808ad614cef7d6f1efa97f8949cdc7b1cd027daa008cd2eb981b634da`),
+  6C https://www.casact.org/sites/default/files/2026-03/Exam6c_PracticeItems_SP26.xlsx,
+  7 https://www.casact.org/sites/default/files/2026-05/Exam7_PracticeItems_SP26.xlsx
+  (sha256 `58619b087358ad8fd692d9ee5249c8d673f4a0e81b68ae009eb7f611d0d7cdc1`),
+  8 https://www.casact.org/sites/default/files/2026-08/Exam8_PracticeItems_2026.xlsx,
+  9 https://www.casact.org/sites/default/files/2026-08/Exam9_PracticeItems_2026.xlsx
+  (sha256 `9cf61c6c2597a9a1a6d2d548d83f78a1a56e73778226176ab30308aa85f615fb`)
+- CAS, *New Item Types FAQ* (March 2024): https://www.casact.org/sites/default/files/2024-03/CAS_Exam_New_Item_Types_FAQ_03_2024.pdf;
+  MAS practice exam FAQ: https://www.casact.org/sites/default/files/2023-10/MAS-practice_exam_FAQ.pdf
+- Coaching Actuaries, "New CAS item type questions are here" (a seller's summary, October 2023):
+  https://www.coachingactuaries.com/blog/announcements/new-cas-item-type-questions-are-here
+
+Not read: Pearson VUE's interactive item-type demo (https://www.pearsonvue.com/us/en/cas.html
+links it), the Exam 6I and 6T outlines, the CAS's
+*Know Before You Go*, and the FSA exams' individual syllabi. Before Phase 4 (how a place is
+marked), look for a point-and-click item in the practice workbooks: none of the five read has one.

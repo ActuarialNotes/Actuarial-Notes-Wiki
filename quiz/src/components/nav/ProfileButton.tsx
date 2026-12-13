@@ -1,7 +1,7 @@
 // The profile button (docs/redesign-spec.md R2, §7b): the reader's character in
 // a ring, at the top right of a place on a phone. It opens the account menu:
-// You (or Sign in, for a visitor), Settings, the Store, light or dark, and
-// Sign out. On a wide screen the rail's foot carries the way to You
+// You (or Sign in, for a visitor), Settings, the Store, About, light or
+// dark, and Sign out. On a wide screen the rail's foot carries the way to You
 // (`PlaceRail`). A visitor, who has no character yet, gets an empty ring.
 //
 // It is the same control on every page, in the same place (20px in from the
@@ -15,7 +15,7 @@ import { toggleTheme, useTheme, type Theme } from '@/hooks/useTheme'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { INK_MENU, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
-import { YOU_PATH } from '@/lib/you'
+import { ABOUT_PATH, YOU_PATH } from '@/lib/you'
 import { cn } from '@/lib/utils'
 
 /** The name You is opened under: the account's, or "You" for a visitor. */
@@ -163,6 +163,9 @@ export function ProfileButton({ className }: { className?: string }) {
             </button>
             <button type="button" role="menuitem" onClick={() => go('/store')} className={inkMenuItem(false)}>
               <span className="flex-1">Store</span>
+            </button>
+            <button type="button" role="menuitem" onClick={() => go(ABOUT_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-about">
+              <span className="flex-1">About</span>
             </button>
             <div className="flex items-center gap-3 px-4 py-2.5">
               <span className="flex-1 text-[17px] font-semibold">Theme</span>

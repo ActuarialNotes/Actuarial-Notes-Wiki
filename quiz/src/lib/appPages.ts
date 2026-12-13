@@ -36,6 +36,7 @@ const ALL_PAGES: readonly (AppPage & { shown?: boolean })[] = [
   { label: 'You', to: '/you', place: null, aka: ['profile', 'account', 'streak'] },
   { label: 'League', to: '/you/league', place: null, aka: ['leaderboard'] },
   { label: 'Stickers', to: '/you/stickers', place: null, aka: ['achievements', 'badges', 'sticker book'], shown: STICKERS_ENABLED },
+  { label: 'About', to: '/you/about', place: null, aka: ['about actuarial notes', 'how it works', 'fact check', 'who makes this'] },
   { label: 'Settings', to: '/settings', place: null, aka: ['preferences', 'theme', 'dark mode', 'sound', 'daily email', 'sign out'] },
   { label: 'Store', to: '/store', place: null, aka: ['registration', 'study materials', 'calculators', 'buy'] },
   { label: 'Gem Shop', to: '/store/gems', place: null, aka: ['gems', 'avatar', 'cosmetics'] },

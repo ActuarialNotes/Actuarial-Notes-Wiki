@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ef858bd9d2eea8da6a4775966e78f9ee249c6ce10fffd8eec8c2c627ea3e8077
+  content_hash: sha256:e93a697bcf143d5b7295dade2cc2a46a69757a69e1f61f024c919e9d088d1081
   sources: []
   open_findings: 0
   open_critical: 0
@@ -71,7 +71,7 @@ verification:
 >
 > 1. Describe the purpose of estimating [[Unpaid Claims|unpaid claims]] for P&C insurers, including:
 >    - a. The reasons for calculating estimates of [[Unpaid Claims|unpaid claims]] and how these might influence the approach (such as financial reporting, financial planning and analysis, and pricing) (A2); and
->    - b. The key stakeholders and their interests in the results of estimates of [[Unpaid Claims|unpaid claims]]. (A2)
+>    - b. The key [[Stakeholder|stakeholders]] and their interests in the results of estimates of [[Unpaid Claims|unpaid claims]]. (A2)
 > 2. Use [[Development Triangle|development triangles]] (including claims, [[Allocated Loss Adjustment Expense|allocated loss-adjustment expense]], counts, ratios, and average values) as a [[Data Diagnostic Analysis|diagnostic tool]]. (D4)
 > 3. Analyze the range of general issues that can affect estimation of [[Unpaid Claims|unpaid claims]] using triangle-based techniques and identify how to deal with such issues. (D4)
 > 4. Calculate and evaluate estimates of [[Unpaid Claims|unpaid claims]] using the following techniques: (C5)

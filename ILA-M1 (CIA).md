@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1e9745c711bddb0de621b9de31eba8c23a2a86019831928644ce51ae3410a331
+  content_hash: sha256:772ceaa0db1a14bdc891561e7020985cddda21eabf24da38126ff3e261cccf08
   sources: []
   open_findings: 0
   open_critical: 0
@@ -108,7 +108,7 @@ verification:
 >    - d. [[Policy Condition|Policy conditions]].
 >    - e. [[Signature Clause|Signature clause]].
 > 4. Describe the process and requirements for assigning, terminating, and renewing an [[Insurance Contract|insurance contract]].
-> 5. Identify the stakeholders in an insurance policy ([[Policyholder|policyholder]], [[Insured Person|insureds]], including employees and dependents, etc.).
+> 5. Identify the [[Stakeholder|stakeholders]] in an insurance policy ([[Policyholder|policyholder]], [[Insured Person|insureds]], including employees and dependents, etc.).
 > 6. Describe insurance documentation and processes.
 
 > [!example]- The insurance marketplace
@@ -160,7 +160,7 @@ verification:
 >    - g. Regulatory issues;
 >    - h. Choice of model; and
 >    - i. Implementing and monitoring the experience of the product.
-> 4. Describe and explain interaction of the actuary with other stakeholders within the [[Product Development|product development process]].
+> 4. Describe and explain interaction of the actuary with other [[Stakeholder|stakeholders]] within the [[Product Development|product development process]].
 
 > [!example]- Actuarial models
 >

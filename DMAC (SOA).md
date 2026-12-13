@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ca5bbfb482332ad6f9739c5ebd1e5f489ade3b51873303e3f6a77a8adc581035
+  content_hash: sha256:ffa3595e2aa15efd3f662e4696d9490aece8f438bdee2e25af695c4b0f5edbea
   sources: []
   open_findings: 0
   open_critical: 0
@@ -90,7 +90,7 @@ Welcome to the Decision Making and Communication (DMAC) module and congratulatio
 >     - *Key concepts:* [[Emotional Intelligence]]
 
 > [!example]- Make Decision
-> In this section, Make Decision, you will learn about the Make Decision stage of the [[Integrated Decision-Making Process]]. This section will explain a process for making the decision. Completing this stage is a milestone. By reaching and confirming a shared decision that will best meet the needs of all stakeholders, the steps and activities in the Make Decision stage lead to the team’s ultimate goal of implementing an effective decision.
+> In this section, Make Decision, you will learn about the Make Decision stage of the [[Integrated Decision-Making Process]]. This section will explain a process for making the decision. Completing this stage is a milestone. By reaching and confirming a shared decision that will best meet the needs of all [[Stakeholder|stakeholders]], the steps and activities in the Make Decision stage lead to the team’s ultimate goal of implementing an effective decision.
 >
 > 1. Explain the key concepts of the Make Decision stage in the [[Integrated Decision-Making Process]].
 > 2. Explain how to write down choices that support shared hopes within the [[Integrated Decision-Making Process|decision-making process]].

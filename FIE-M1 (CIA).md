@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b7baff432f8ae315653ff566a6c327ba3863d2d70bd2b0462d76ea11673662d9
+  content_hash: sha256:c3e9e6d228b703c8462ecf2133e1d9a1e0546d23049d0f2cbbb1845cfc2edaf3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -108,7 +108,7 @@ verification:
 >    - d. [[Policy Condition|Policy conditions]].
 >    - e. [[Signature Clause|Signature clause]].
 > 4. Describe the process and requirements for assigning, terminating, and renewing an [[Insurance Contract|insurance contract]].
-> 5. Identify the stakeholders in an insurance policy ([[Policyholder|policyholder]], [[Insured Person|insureds]], including employees and dependents, etc.).
+> 5. Identify the [[Stakeholder|stakeholders]] in an insurance policy ([[Policyholder|policyholder]], [[Insured Person|insureds]], including employees and dependents, etc.).
 > 6. Describe insurance documentation and processes.
 
 > [!example]- The insurance marketplace

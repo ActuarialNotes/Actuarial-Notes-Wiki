@@ -102,7 +102,7 @@ class LoaderTests(unittest.TestCase):
                            ("5", "Exam 5 (CAS)"), ("mas-i", "Exam MAS-I (CAS)"), ("Exam 9", "Exam 9 (CAS)")):
             self.assertEqual(resolve_exam(key).title, title)
         with self.assertRaises(SystemExit):
-            resolve_exam("PA")
+            resolve_exam("VEE-MS")  # a requirement with no question bank
 
     def test_skim_folds_collapsed_callouts(self):
         text = "First sentence here is long enough. Second sentence.\n\n> [!example]- Worked\n> body\n> > [!answer]-\n> > 42\n\nAfter."

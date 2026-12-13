@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ceaf8072a10df842b6342bf70e196fe5d4a230c93c20f357ebbaefe9e309d900
+  content_hash: sha256:5ab0330b1e0c653a656c5d80e380ea03c15efd81c60a2cab8d57e14d56a80d1e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -68,7 +68,7 @@ verification:
 >
 > 1. Analyze the purpose of reserving for life insurers, including: (A4)
 >    - a. The reasons for calculating [[Reserve|reserves]] and how these might influence the approach (such as [[Financial Reporting|financial reporting]], financial planning and analysis, and pricing); and
->    - b. The key stakeholders and their interests in the reserves held and reported.
+>    - b. The key [[Stakeholder|stakeholders]] and their interests in the reserves held and reported.
 > 2. Calculate and evaluate [[Reserve|reserves]] using appropriate methods. (C5)
 > 3. For methods in 2.:
 >    - a. Generate the assumptions and mechanics. (C6)

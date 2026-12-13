@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:17e264159a771a2f258e8297a23aa407787c3cbe050a7159a6bbe27e6a9fa275
+  content_hash: sha256:b3c7522a76373375ea024ac8bfa0ee88236fdd67033c689c44e8ef55b20ed618
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,7 +37,7 @@ verification:
 
 > [!example]- Investment policy and governance {10%}
 >
-> 1. Compare and differentiate the interests of key stakeholders. (B4)
+> 1. Compare and differentiate the interests of key [[Stakeholder|stakeholders]]. (B4)
 > 2. Identify and analyze [[Agency Theory|principal versus agent conflict]]. (B4)
 > 3. Describe and analyze sources of unethical conduct and explain the role of a [[Fiduciary Duty|fiduciary]]. (B4)
 > 4. Describe and evaluate [[Corporate Governance|governance mechanisms]] that attempt to address these conflicts. (B5)

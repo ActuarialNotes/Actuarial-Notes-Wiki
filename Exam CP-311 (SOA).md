@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2ef599875b4a97dcdf96369fe4084a783f56e20d2b2187e57f415fff3ac373a3
+  content_hash: sha256:d8d90dbe6795a7f19865a50b253a9fb95262fdf02da6b288304f8adc20223d8f
   sources:
     - "SOA, Nov 2026/Mar 2027 syllabus PDF for CP-311, all pages, sha256:7dedee1b904e4a1b0614847f5810a87cd25c7f59181beb010e168cfc827ff701 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-311/2026-2027-cp-311-syllabus.pdf"
   open_findings: 0
@@ -64,7 +64,7 @@ verification:
 > 2. Assess how effective [[Strategic Budgeting|strategic budgeting]] and [[Financial Forecasting|forecasting]] are in tracking progress of an organization’s initiatives
 > 3. Demonstrate how an organization’s strategic goals can be effectively incorporated into the [[Strategic Budgeting|financial budgeting]] and [[Financial Forecasting|forecasting]] decision making process
 > 4. Evaluate and recommend appropriate [[Value Measure|value measures]] for an organization
-> 5. Assess the impact of [[Performance Evaluation|performance measures]] and [[Incentive Compensation|incentives]] on key business decisions and stakeholder value
+> 5. Assess the impact of [[Performance Evaluation|performance measures]] and [[Incentive Compensation|incentives]] on key business decisions and [[Stakeholder|stakeholder]] value
 > 6. Assess an organization’s ability to create value and recommend actions to improve [[Value Creation|value creation]]
 >
 > **Readings:**

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a41c16bc857fbb8fe93b26c0306b863a2a43c789e85974029fc3f66204452119
+  content_hash: sha256:aa4036c09c23283d5386dc60f140758e540a125cc3d638f006ca27655b41bcaa
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-201U, all pages, sha256:dacc1adf422384f1af37f21851c9d3187859d822b4db37293adc8b63de9b844e — https://www.soa.org/globalassets/assets/files/edu/2026/gh-201u/2026-2027-gh-201u-syllabus.pdf"
   open_findings: 0
@@ -55,7 +55,7 @@ verification:
 > The candidate will understand how to prepare and interpret insurance company [[Financial Statements|financial statements]] in accordance with [[Statutory Accounting Principles|Statutory Accounting Standards]] and [[GAAP]].
 >
 > 1. Prepare a [[Financial Statements|financial statement]] in accordance with Generally Accepted Accounting Principles ([[GAAP]])
-> 2. Interpret the results of both [[Statutory Accounting Principles|statutory]] and [[GAAP|GAAP statements]] from the viewpoint of stakeholders, including regulators, senior management, and investors
+> 2. Interpret the results of both [[Statutory Accounting Principles|statutory]] and [[GAAP|GAAP statements]] from the viewpoint of [[Stakeholder|stakeholders]], including regulators, senior management, and investors
 > 3. Project financial outcomes and recommend strategy
 > 4. Evaluate [[Regulatory Capital|capital needs]] using [[Risk-Based Capital|RBC]] and the use of [[Reinsurance|reinsurance]] to mitigate capital strain
 > 5. Apply applicable best practices related to [[Financial Statements|financial statements]]

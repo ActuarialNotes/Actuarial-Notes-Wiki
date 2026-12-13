@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3a791d44a89fb32b3d56d50ad6065c9ec202e1e07e6d3b711a273d09a7bc87c0
+  content_hash: sha256:f8ac812f981406f3fa9aef018d13ed5ef420c189dcc0c2c3ba5c3ba9001dea59
   sources: []
   open_findings: 0
   open_critical: 0
@@ -180,7 +180,7 @@ FAP encompasses real-world applications and uses examples to demonstrate actuari
 > 23. Go back and forth between the Define the Model and Build the Model stages.
 
 > [!example]- Selection of Initial Assumptions
-> From your studies, you have learned quite a bit about [[Actuarial Assumptions|assumptions]]. The definition of an assumption is “any non-factual, non-verifiable item that the actuary relies on in a model.” Assumptions may involve filling in a missing piece of data, projecting a future expectation, or hypothesizing about the relationship between two variables. The major types of assumptions are economic, demographic, and experience-based. Assumptions are important to actuaries and their stakeholders. How does an actuary select assumptions? What is the set of assumptions that are material to the business problem, solution, and model? What constraints or other determinants should be considered when selecting them? What methods and tools are available to actuaries when they need to quantify assumptions? These are the questions that will be answered in this module.
+> From your studies, you have learned quite a bit about [[Actuarial Assumptions|assumptions]]. The definition of an assumption is “any non-factual, non-verifiable item that the actuary relies on in a model.” Assumptions may involve filling in a missing piece of data, projecting a future expectation, or hypothesizing about the relationship between two variables. The major types of assumptions are economic, demographic, and experience-based. Assumptions are important to actuaries and their [[Stakeholder|stakeholders]]. How does an actuary select assumptions? What is the set of assumptions that are material to the business problem, solution, and model? What constraints or other determinants should be considered when selecting them? What methods and tools are available to actuaries when they need to quantify assumptions? These are the questions that will be answered in this module.
 >
 > **Section 1: Module Overview**
 >

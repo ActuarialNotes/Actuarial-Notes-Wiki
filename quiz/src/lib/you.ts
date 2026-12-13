@@ -9,6 +9,7 @@ export const YOU_PATH = '/you'
 export const LEAGUE_PATH = '/you/league'
 export const STICKERS_PATH = '/you/stickers'
 export const SETTINGS_PATH = '/settings'
+export const ABOUT_PATH = '/you/about'
 
 /** The league's address for one exam (an exam_progress key). */
 export function leaguePath(examKey?: string | null): string {
@@ -23,6 +24,7 @@ export function stickerPath(id?: string | null): string {
 /** Whether a path is one of You's screens, which draw their own top row. */
 export function isYouRoute(pathname: string): boolean {
   return pathname === YOU_PATH || pathname === LEAGUE_PATH || pathname === STICKERS_PATH || pathname === SETTINGS_PATH
+    || pathname === ABOUT_PATH
 }
 
 /** 1st, 2nd, 3rd, 4th … 11th, 12th, 13th … 21st. */

@@ -31,7 +31,7 @@ import { LEAGUES_ENABLED, LEAGUES_OPEN, STICKERS_ENABLED, STREAK_ENABLED, XP_ENA
 import { serializeAvatar } from '@/lib/avatar'
 import { STICKERS } from '@/data/stickers'
 import { unlockedCount } from '@/lib/stickers'
-import { SETTINGS_PATH, STICKERS_PATH, leaguePath, leagueRowValue, readerName } from '@/lib/you'
+import { ABOUT_PATH, SETTINGS_PATH, STICKERS_PATH, leaguePath, leagueRowValue, readerName } from '@/lib/you'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { CharacterSkinSelector } from '@/components/MascotWidget'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -224,6 +224,7 @@ export default function You() {
           {/* Preview, approved accounts (docs/community.md). */}
           {showCommunity && <Row label="Community" to="/community" testId="you-community" />}
           <Row label="Help" onClick={() => setSheet('help')} testId="you-help" />
+          <Row label="About" to={ABOUT_PATH} testId="you-about" />
         </div>
       </div>
 

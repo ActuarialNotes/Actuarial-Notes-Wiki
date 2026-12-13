@@ -237,6 +237,30 @@ class ErrorsNoteTest(unittest.TestCase):
 
 
 class CellsTest(unittest.TestCase):
+    def test_a_long_heading_stays_with_its_column(self):
+        head = "Reported claims + loss adjustment expenses (LAE)"
+        cells = {(1, 1): "Year", (1, 2): head, (2, 1): "2019", (2, 2): "$181,382,000"}
+        self.assertIn(f"| Year | {head} |", ce.render_cells(cells))
+        note = "Assuming the ULAE ratio of 10% is determined on losses including ALAE"
+        out = ce.render_cells({(1, 1): "Total", (1, 2): "5", (1, 3): note})
+        self.assertTrue(out.endswith(note))
+        self.assertNotIn(f"| {note}", out)
+
+    def test_figures_set_far_from_their_labels_join_them(self):
+        # Q8c's "Other relevant information": labels in C, figures in G, the
+        # last label long enough to read as a note.
+        ulae = "Unallocated loss adjustment expenses (as a % of ground-up losses)"
+        cells = {(60, 3): "Other relevant information", (61, 3): "Expenses (as a % of the premium)",
+                 (61, 7): "15%", (62, 3): "Profit and contingencies factor", (62, 7): "5%",
+                 (63, 3): ulae, (63, 7): "5%"}
+        self.assertEqual(ce.render_cells(cells).splitlines()[-1], f"| {ulae} | 5% |")
+        # A lone year beside another is no label and value.
+        self.assertEqual(len(ce._components({(1, 1): "2022", (1, 5): "2023"})), 2)
+
+    def test_dollars_are_money(self):
+        self.assertEqual(ce.money("between $1,000,000 and $2,000,000 or \\$5"),
+                         "between \\$1,000,000 and \\$2,000,000 or \\$5")
+
     def test_blocks_split_on_gaps(self):
         cells = {(1, 1): "Year", (1, 2): "Losses", (2, 1): "2024", (2, 2): "100",
                  (10, 1): "Note", (10, 2): "x"}

@@ -1,6 +1,6 @@
 {
  "q2c": {
-  "source_sha256": "8aafc4460b8f9969ad44d54258c5463eb31f7c0fcee8995dc421d5363e00a195",
+  "source_sha256": "53c27ef43c4f7348d2ae8d61bd839613ddece48ba2101f51f9b89949c9515e5e",
   "reviewed": false,
   "errors": [
    "The trend is the one-year change from 2022 to 2023 (6.2%), so trending 2022 and 2023 with it gives the same pure premium by construction (724.73 for each). Averaging the two adds nothing, and one year's change is a thin basis for a trend.",

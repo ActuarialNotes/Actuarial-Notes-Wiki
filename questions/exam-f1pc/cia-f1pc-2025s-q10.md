@@ -16,12 +16,16 @@ wiki_link:
   - Concepts/Neural+Network
 points: 8
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0ca31572ab7885c7959d8b6b84d9b646d3a6f3fbc6c27f688bd86ce041ff5a6a
-  sources: []
+  last_checked: 2026-12-13
+  last_checked_by: agent:validate
+  content_hash: sha256:9509230b63c2baad6b423ff148ea8eb003006162a2b36e456e9eade0ba233f72
+  sources:
+    - "CIA Exam F1PC Spring 2025 paper, Q10, pp. 17-18, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC Spring 2025 sample solutions, Q10, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC Spring 2025 answer workbook, Q10 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx"
+    - "CIA Exam F1PC Spring 2025 sample solutions workbook, Q10 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q10.md
@@ -39,7 +43,7 @@ Model: Three-factor Tweedie distribution with a log link function
 
 For 2025, you also have the following information:
 
-- Fixed expenses: $30 per dog, $20 per cat
+- Fixed expenses: \$30 per dog, \$20 per cat
 
 - Unallocated loss adjustment expenses (ULAE), as a percentage of losses: 10%
 
@@ -84,7 +88,7 @@ Using log link calculate average rate for all groups
 
 | Weight by expected exposurtes |  |
 |---|---|
-| Expected Total Earned Premiums | $5,617,794.71 |
+| Expected Total Earned Premiums | \$5,617,794.71 |
 
 ## Part b (2 points)
 
@@ -113,7 +117,7 @@ A few years later, all competitors, including Simpleco, match Fluffco's risk seg
 |---|---|---|
 | Good genetic pet | 0.85 | 75% |
 | Poor genetic pet | 1.45 | 25% |
-| Average cost per earned exposure | $40 |  |
+| Average cost per earned exposure | \$40 |  |
 
 Describe the expected impact of adopting this new machine-learning technology on Fluffco's profitability and overall sales. Please use the textbox in Brightspace to provide your answer.
 

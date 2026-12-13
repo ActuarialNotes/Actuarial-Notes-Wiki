@@ -319,7 +319,8 @@ def locate(stem: str, pages: dict[int, str], max_span: int = 3, num: int | None 
     else:
         verdict = "diverges"
     return {"pages": run, "missing_numbers": missing_n, "word_recall": round(recall, 3),
-            "missing_words": missing_w[:25], "verdict": verdict, "stem_numbers": total_n}
+            "missing_words": missing_w[:25], "verdict": verdict, "stem_numbers": total_n,
+            "stem_words": total_w, "all_missing_words": missing_w}
 
 
 # ─── The reverse diff: every booklet line in some stem ────────────────────────
@@ -350,6 +351,9 @@ BOOKLET_FURNITURE_RE = re.compile(
     r"|END\s+OF\s+EXAMINATION)\s*$"
 )
 POINTS_TAIL_RE = re.compile(r"(?i)points?\W*\)?\s*\S{0,6}$")
+# A part's lead as a paper prints it, "(a) (2 points) Outline four…": the vault
+# writes it as a "## Part a (2 points)" heading, so only the words after it compare.
+PART_LEAD_RE = re.compile(r"^\(?[a-z]{1,4}\)\s*\(\d+(?:\.\d+)?\s*points?\)\s*", re.I)
 LINE_TOKEN_RE = re.compile(r"[A-Za-z0-9%$.,'()=+/-]+")
 
 
@@ -453,7 +457,7 @@ def missing_booklet_lines(pages: dict[int, str], stems: list[str], check: list[i
                 continue
             if re.sub(r"[^a-z]", "", line.lower()) in repeated:
                 continue
-            toks = line_tokens(re.sub(r"^\s*[o\u2022]\s+", "", line))
+            toks = line_tokens(PART_LEAD_RE.sub("", re.sub(r"^\s*[o\u2022]\s+", "", line)))
             if len(toks) < MIN_LINE_TOKENS:
                 continue
             share = index.share(toks)
@@ -560,6 +564,120 @@ def cas_records(exam: str, year: str, session: str, url: str) -> list[dict]:
     return [json.loads(l) for l in records.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
+def cia_records(exam: str, year: str, session: str, zip_url: str) -> list[dict]:
+    """A CIA sitting's questions and printed solutions, read by `cia_extract.py`.
+
+    The paper and its sample solutions are two files of one zip; the converter's
+    own records are turned into this script's shape, each part's solution its
+    one sample answer. Cached beside the zip.
+    """
+    import cia_extract  # noqa: PLC0415
+    import question_sources  # noqa: PLC0415
+
+    entry = question_sources.by_url(zip_url)
+    if entry is None:
+        raise SystemExit(f"{zip_url}: not in scripts/question_sources.json")
+    out = S.source_dir(zip_url) / "extract"
+    path = out / "cia-records.json"
+    if not path.is_file():
+        out.mkdir(parents=True, exist_ok=True)
+        code = exam.replace("Exam", "").strip()
+        sink = io.StringIO()
+        with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+            cia_extract.main(["--source", entry["id"], "--code", code, "--exam", exam,
+                              "--prefix", "x", "--year", year, "--session", session.title(),
+                              "--records", str(path), "--dry-run"])
+    data = json.loads(path.read_text(encoding="utf-8"))
+    sols = data["solutions"]
+    return [{"num": q["num"], "body": q["stem"], "points": q["points"],
+             "parts": [{"label": p["label"], "points": p["points"], "prompt": p["prompt"],
+                        "samples": [sols.get(str(q["num"]), {}).get(p["label"], "")]}
+                       for p in q["parts"]]}
+            for q in data["paper"]]
+
+
+WORKBOOK_PAGE = 1000
+
+
+def with_extra(loc: dict, extra_pages: dict[int, str]) -> dict:
+    """`loc` with the figures and words found on the extra pages taken out of
+    its missing lists, the pages that held them named, and the verdict redone."""
+    if not extra_pages or not (loc.get("missing_numbers") or loc.get("all_missing_words")):
+        return loc
+    nums = {n: Counter(numbers(t)) for n, t in extra_pages.items()}
+    wds = {n: Counter(words(t)) for n, t in extra_pages.items()}
+    left_n, left_w, used = [], [], set()
+    for kind, missing, pool in (("n", loc["missing_numbers"], nums), ("w", loc["all_missing_words"], wds)):
+        for tok in missing:
+            page = next((n for n, c in pool.items() if c[tok] > 0), None)
+            if page is None:
+                (left_n if kind == "n" else left_w).append(tok)
+            else:
+                pool[page][tok] -= 1
+                used.add(page)
+    total_w = loc.get("stem_words") or 0
+    recall = 1.0 if not total_w else (total_w - len(left_w)) / total_w
+    verdict = ("clean" if not left_n and recall >= 0.95
+               else "check" if len(left_n) <= 2 and recall >= 0.85 else "diverges")
+    return {**loc, "missing_numbers": left_n, "missing_words": left_w[:25], "all_missing_words": left_w,
+            "word_recall": round(recall, 3), "verdict": verdict, "extra_pages": sorted(used)}
+
+
+def cia_workbook_pages(workbook_url: str) -> dict[int, str]:
+    """The answer workbook's sheets as pages `WORKBOOK_PAGE`+1…, each as Excel shows it."""
+    return {WORKBOOK_PAGE + n: text for n, text in S.read_pages(workbook_url)}
+
+
+SHEET_QUESTION_RE = re.compile(r"^##\s.*?\bQ(\d+)", re.M)
+
+
+def workbook_gaps(extra_pages: dict[int, str], texts: dict[int, str]) -> dict[int, list[dict]]:
+    """The workbook's data lines no question holds, by the question its sheet is for.
+
+    The reverse diff of the booklet's, for what the paper leaves to its
+    workbook: a sheet's line carrying a figure (a table row, "Expenses (as a %
+    of the premium) | 15%") that the question it belongs to doesn't print was
+    dropped in conversion. `texts` is each question's whole text (stem and
+    parts), by number. A part's own prompt and a line the sheets repeat are
+    skipped; spacing round a dash ("12 - Ult") is read as the vault writes it.
+    """
+    out: dict[int, list[dict]] = defaultdict(list)
+    seen: set[tuple[int, str]] = set()
+    for page, text in sorted(extra_pages.items()):
+        m = SHEET_QUESTION_RE.search(text)
+        if not m or int(m.group(1)) not in texts:
+            continue
+        num = int(m.group(1))
+        index = StemIndex([diffable(texts[num])])
+        for raw in text.splitlines():
+            line = re.sub(r"\s+-\s+(?=[A-Za-z])", "-", raw.strip(" |"))
+            if (not re.search(r"\d", line) or PART_LEAD_RE.match(line) or line.startswith("##")
+                    or re.match(r"\S+ Question \d+ \(\d+(?:\.\d+)? points?\)$", line)
+                    or (num, line) in seen):
+                continue
+            toks = line_tokens(line.replace("|", " "))
+            if len(toks) < MIN_LINE_TOKENS:
+                continue
+            seen.add((num, line))
+            share = index.share(toks)
+            if share < LINE_PRESENT_SHARE:
+                out[num].append({"page": page, "line": line, "share": round(share, 2)})
+    return out
+
+
+def cia_paper_pages(paper_url: str) -> list[int]:
+    """The English questions of a CIA paper: after the cover, before the French half."""
+    import cia_extract  # noqa: PLC0415
+
+    pages = []
+    for n, text in S.read_pages(paper_url):
+        if cia_extract.FRENCH_COVER_RE.search(text):
+            break
+        if n > 1 and not cia_extract.BACK_COVER_RE.search(text):
+            pages.append(n)
+    return pages
+
+
 def soa_records(code: str, q_url: str, s_url: str) -> list[dict]:
     q_pdf, s_pdf = S.source_file(q_url), S.source_file(s_url)
     out = S.source_dir(q_url) / f"extract-{S.cache_key(s_url)}"
@@ -634,7 +752,11 @@ def reverse_diff(members: list[dict], paper: list[dict], booklet: dict[int, str]
 
 def build_packet(members: list[dict], records: list[dict], urls: list[str], label: str,
                  booklet_url: str, booklet_pages: list[int], out: Path,
-                 titles: list[str] | None = None, paper: list[dict] | None = None) -> dict:
+                 titles: list[str] | None = None, paper: list[dict] | None = None,
+                 extra_pages: dict[int, str] | None = None) -> dict:
+    """`extra_pages`: where the paper puts what its pages don't print (a CIA
+    answer workbook's sheets, numbered `WORKBOOK_PAGE`+1…). A stem's figures and
+    words missing from its booklet pages are looked for there (`with_extra`)."""
     by_num = {r["num"]: r for r in records}
     meta = S.fetch(booklet_url)
     texts = dict(S.read_pages(booklet_url))
@@ -652,12 +774,16 @@ def build_packet(members: list[dict], records: list[dict], urls: list[str], labe
     dropped = reverse_diff(members, paper, booklet,
                            {n: loc["pages"] for n, loc in located.items()}, stems)
 
+    gaps = workbook_gaps(extra_pages or {}, {q["num"]: bodies[q["path"]][1] for q in paper
+                                             if q["num"] is not None})
+
     rows = []
     for m in sorted(members, key=lambda m: (m["num"] or 0, m["path"])):
         body, stem = bodies[m["path"]]
         record = by_num.get(m["num"])
-        loc = dict(located.get(m["num"]) or locate(stems[m["path"]], booklet, num=m["num"]))
-        missing_lines = dropped.get(m["num"], [])
+        loc = with_extra(dict(located.get(m["num"]) or locate(stems[m["path"]], booklet, num=m["num"])),
+                         extra_pages or {})
+        missing_lines = dropped.get(m["num"], []) + gaps.get(m["num"], [])
         if missing_lines and loc["verdict"] == "clean":
             loc["verdict"] = "check"
         checks = mechanical_checks(m, body, record)
@@ -671,14 +797,16 @@ def build_packet(members: list[dict], records: list[dict], urls: list[str], labe
 
         pages = S.ranges(loc["pages"]) if loc["pages"] else "?"
         diff_lines = [f"- booklet page(s): {pages}"
-                      + (f" (OCR'd: {S.ranges(ocr_hit)})" if ocr_hit else ""),
+                      + (f" (OCR'd: {S.ranges(ocr_hit)})" if ocr_hit else "")
+                      + (f"; the rest on page(s) {S.ranges(loc['extra_pages'])}" if loc.get("extra_pages") else ""),
                       f"- verdict: **{loc['verdict']}** — word recall {loc['word_recall']:.0%}"]
         if loc["missing_numbers"]:
             diff_lines.append("- stem numbers not on those pages: " + ", ".join(loc["missing_numbers"]))
         if loc["missing_words"]:
             diff_lines.append("- stem words not on those pages: " + ", ".join(loc["missing_words"]))
         for item in missing_lines:
-            diff_lines.append(f"- booklet line not in any stem (p.{item['page']}, "
+            where = "workbook line not in the question" if item["page"] > WORKBOOK_PAGE else "booklet line not in any stem"
+            diff_lines.append(f"- {where} (p.{item['page']}, "
                               f"{item['share']:.0%} found): {_clip(item['line'], 120)}")
         if loc["verdict"] != "clean" and loc["pages"]:
             diff_lines.append(f"- read it: `python3 scripts/verify_sources.py render "
@@ -706,6 +834,8 @@ def build_packet(members: list[dict], records: list[dict], urls: list[str], labe
         f"{sum(len(r['missing_lines']) for r in rows)} booklet line(s) in no stem\n",
         "## Source\n",
         *[f"- {c}" for c in citations],
+        *([f"- pages {WORKBOOK_PAGE + 1}+ are the answer workbook's sheets, in its order "
+             "(the tables the paper leaves to it)"] if extra_pages else []),
         f"- booklet pages {S.ranges(booklet_pages)}"
         + (f"; OCR'd {S.ranges(meta.get('ocr_pages') or [])}" if meta.get("ocr_pages") else "")
         + (f"; image-only {S.ranges(meta.get('image_pages') or [])}" if meta.get("image_pages") else ""),
@@ -807,6 +937,26 @@ def cmd_build(args: argparse.Namespace) -> int:
             raise SystemExit(f"no paper for {key} in {V.rel_path(PDF_LINKS)}; pass --url")
         paper = [q for q in all_questions() if paper_key(q) == key]
         members = _select(paper, args.all)
+        zipped = S.zip_members(url)
+        if zipped:
+            # A CIA sitting: the paper and its sample solutions are files of one zip.
+            pick = lambda pat, bad=None: next(  # noqa: E731
+                m for m in zipped if re.search(pat, m, re.I) and not (bad and re.search(bad, m, re.I)))
+            paper_url = pick(r"\.pdf$", r"solution")
+            solutions_url = pick(r"solution.*\.pdf$")
+            workbook_url = next((m for m in zipped if re.search(r"(answer|memberid).*\.xlsx$", m, re.I)), None)
+            if not members:
+                print("nothing to check: every question on this paper is verified (pass --all to include them)")
+                return 0
+            records = cia_records(args.exam, str(args.year), args.session, url)
+            label = f"{args.exam} {args.session.title()} {args.year}"
+            out = packet_dir(args.out, packet_slug(exam=args.exam, year=str(args.year), session=args.session))
+            packet = build_packet(members, records, [paper_url, solutions_url], label, paper_url,
+                                  cia_paper_pages(paper_url), out,
+                                  [f"CIA {label} paper", f"CIA {label} sample solutions"], paper=paper,
+                                  extra_pages=cia_workbook_pages(workbook_url) if workbook_url else None)
+            print(f"{out / 'packet.md'} — {len(packet['questions'])} question(s)")
+            return 0
         records = cas_records(args.exam, str(args.year), args.session, url)
         report_start = min((p for r in records for p in r.get("pages", {}).get("solution") or []),
                            default=S.fetch(url)["pages"] + 1)

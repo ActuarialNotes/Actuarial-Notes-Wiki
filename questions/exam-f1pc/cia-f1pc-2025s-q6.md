@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Proxy+Discrimination
 points: 9
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8343b8add76fa86ab961700007770df538f2669211e5dc0d054cd2dd5de59af2
-  sources: []
+  last_checked: 2026-12-13
+  last_checked_by: agent:validate
+  content_hash: sha256:23138e90a725c597b217a626a6e9d4af2012e4bb0a95fc971ff3884b491098bd
+  sources:
+    - "CIA Exam F1PC Spring 2025 paper, Q6, pp. 12, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC Spring 2025 sample solutions, Q6, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC Spring 2025 answer workbook, Q6 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx"
+    - "CIA Exam F1PC Spring 2025 sample solutions workbook, Q6 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q6.md
@@ -37,6 +41,31 @@ Outline six auto insurance rating variables that are prohibited in Ontario auto 
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+Ontario prohibits rating and underwriting on a person's social or economic status, and on grounds protected by human rights law. Six examples:
+
+1. **Credit history and credit rating.** Ontario does not allow credit information in auto rating or underwriting.
+2. **Bankruptcy status.**
+3. **Possession of a credit card.**
+4. **Level of income.**
+5. **Occupation, profession or employment status, and employment stability.**
+6. **Residence stability** (how long the insured has lived at an address).
+
+Grounds such as race, religion, nationality or ethnicity, and physical or mental disability, are also prohibited.
+
+**Why regulators consider them unfair.** Ontario's statute requires a risk classification system to be just and reasonable as well as predictive, so a variable can be statistically valid and still be refused. The regulator asks whether a variable:
+
+- is directly linked to driving behaviour or to insurance fraud,
+- is under the insured's control,
+- encourages better driving,
+- is one a consumer would intuitively connect with their rate, and
+- stands in for another prohibited factor.
+
+The financial and "lifestyle" variables fail these tests. They measure social and economic status rather than how a person drives, and an insured can do little to change them. They would charge more to the people least able to pay for compulsory coverage. They can also act as proxies for grounds protected by the Human Rights Code, which the Ontario Human Rights Commission said those lifestyle variables could contravene.
+
+Sources: [FSCO Bulletin No. A-1/01, Automobile Insurance Underwriting Rules and Risk Classification Variables](https://www.fsrao.ca/media/6941/download), pp. 1-4; [Bias and Fairness in Pricing and Underwriting of Property and Casualty (P&C) Risks (CIA, 2023)](https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36259&fid=17085), s. 3.5.
 
 ## Part b (0.5 points)
 
@@ -93,6 +122,17 @@ Identify four unintended biases, and explain how they can be included in a compa
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+Unintended bias can enter the price outside the model itself, wherever a rule or a judgment is applied on top of the model's result. Four examples:
+
+1. **Underwriting rules and tier placement.** A rule that declines a risk, or places it in a higher tier, for a lapse in coverage or for being new to Canada falls more heavily on newcomers and on people who could not afford coverage for a time, whatever their driving.
+2. **Discounts and surcharges.** A discount that needs something only some insureds have, such as a home policy for a multi-line discount or online purchase for an e-discount, raises the price for renters, lower-income and older insureds relative to everyone else.
+3. **Retention-based pricing.** Raising renewal prices most for the insureds least likely to shop (price optimization) charges more to groups such as older or less-connected customers for the same risk.
+4. **Judgmental selections and historical data.** Territory boundaries drawn by judgment, caps on rate changes, and loss data shaped by past practices (where claims were investigated, or where insurers declined to write) carry past inequities into today's rates. The CIA paper calls this the data-generation source of bias: the data may reflect historical inequalities.
+
+Sources: [Bias and Fairness in Pricing and Underwriting of Property and Casualty (P&C) Risks (CIA, 2023)](https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36259&fid=17085), s. 4.2.1; [FSCO Bulletin No. A-1/01, Automobile Insurance Underwriting Rules and Risk Classification Variables](https://www.fsrao.ca/media/6941/download), p. 3.
+
 ## Part f (3 points)
 
 The CFO still wishes to identify and mitigate as much unintended bias in the company's pricing as possible.
@@ -102,3 +142,19 @@ Write your CFO a memo of approximately 150 words to recommend four specific ways
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+**Memo**
+
+To: CFO
+Subject: Identifying and reducing unintended bias in our pricing
+
+I recommend four steps, in order of priority.
+
+1. **Set up a bias and fairness framework.** Define the vulnerable and protected groups, the measures we will use, the threshold at which a difference is materially unfair, and who signs off. Without it, no later step has a standard to meet.
+2. **Measure bias on outcomes, not inputs.** Removing protected characteristics does not remove their effect, since other variables can act as proxies. Compare average premiums, ratios of premiums and loss ratios across groups. Cover the whole price: the model, underwriting rules, tiers, discounts and caps.
+3. **Remediate what exceeds the threshold.** Remove or constrain proxy variables, correct the data, have the findings peer reviewed, and escalate to senior management or the regulator where the bias is material.
+4. **Monitor and document.** Reassess at every model change and rate filing, and keep a record of what was found, what was done and when.
+
+Sources: [Bias and Fairness in Pricing and Underwriting of Property and Casualty (P&C) Risks (CIA, 2023)](https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36259&fid=17085), ss. 4.2 and 5.1.

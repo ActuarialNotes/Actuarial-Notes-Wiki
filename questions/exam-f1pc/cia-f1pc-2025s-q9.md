@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Rating+Variable
 points: 6
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:aed4c6f3a7f4329effd57c47fe7fe3684e34a92bd26c80288240e90be6c7d2ed
-  sources: []
+  last_checked: 2026-12-13
+  last_checked_by: agent:validate
+  content_hash: sha256:c6e85b67e3eec17711781bee5f41794657e071f99af4ad8226cf02ae52899552
+  sources:
+    - "CIA Exam F1PC Spring 2025 paper, Q9, pp. 16, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC Spring 2025 sample solutions, Q9, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q9.md
@@ -35,6 +37,19 @@ Briefly describe four potential concerns that should be discussed with the legal
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+Four concerns to raise with the legal team:
+
+1. **Consent and the purpose of the collection.** Personal information may be collected only with the individual's knowledge and consent, for purposes identified at or before collection. The questionnaire must say why gender, marital status and income are collected. Tying a 10% discount to the answers may make the consent less than freely given, and those who decline pay more.
+2. **Limiting collection to what is needed.** Collection must be limited to what the identified purpose needs. If the data is not used in the premium, legal should confirm what it is needed for.
+3. **Limiting use, and the guarantee itself.** Information may be used only for the purposes it was collected for, unless the individual consents otherwise. FMRC's promise that the answers won't affect premiums must hold in practice: the data kept apart from pricing and underwriting, with no indirect use through a discount, a tier or a model. Any later use would need new consent.
+4. **Human rights and rating rules.** Gender and marital status are protected grounds under human rights law, and in Ontario auto insurance, level of income is a prohibited underwriting factor. Collecting them for an insurance product invites the question of whether they affect who gets what price. The privacy regulator also considers profiling that leads to discriminatory treatment an inappropriate purpose. The discount itself may need to be filed with the rate regulator.
+
+Legal should also confirm safeguards for sensitive data and how long it is kept.
+
+Sources: [PIPEDA fair information principles (Office of the Privacy Commissioner of Canada)](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/), Principles 2 to 5 and 7; [FSCO Bulletin No. A-1/01, Automobile Insurance Underwriting Rules and Risk Classification Variables](https://www.fsrao.ca/media/6941/download), p. 3.
 
 ## Part b (2 points)
 

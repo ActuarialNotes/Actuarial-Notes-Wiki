@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Catastrophe+Loss
 points: 8
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3f50d1f1b76870d72f50a8d4dce2a701e3f024816a181f67bd6efb9607f2fd9c
-  sources: []
+  last_checked: 2026-12-13
+  last_checked_by: agent:validate
+  content_hash: sha256:184d6eb07706e79eda9be6c759199421f0146d089280ce07a090290a5be3fdaa
+  sources:
+    - "CIA Exam F1PC Spring 2025 paper, Q5, pp. 9-11, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC Spring 2025 sample solutions, Q5, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC Spring 2025 answer workbook, Q5 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx"
+    - "CIA Exam F1PC Spring 2025 sample solutions workbook, Q5 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q5.md
@@ -38,7 +42,7 @@ You are given the following information about Candles & Curtains (C&C), a region
 
 - The company has not implemented any rate change in the past five years.
 
-- C&C estimates that the ultimate loss and ALAE for 2024 is $24,591,400.
+- C&C estimates that the ultimate loss and ALAE for 2024 is \$24,591,400.
 
 - Management at C&C has settled on a loss trend of 2.5% per quarter, and no premium or exposure trend.
 
@@ -67,7 +71,7 @@ The following are the numbers of policies written between 2023 and 2024. Assume 
 | 2023 | Nov | 1,932 | 2024 | Nov | 2,029 |
 | 2023 | Dec | 1,320 | 2024 | Dec | 1,101 |
 
-The following are selected items from C&C's 2024 statement of operations (in $):
+The following are selected items from C&C's 2024 statement of operations (in \$):
 
 | Premiums written – Gross | 56,359,200 |
 |---|---|
@@ -89,35 +93,35 @@ Please use the "F1PC Q5a" tab in the Excel sheet to provide your answer.
 
 | Year | Month | Number of written policies | Earned in 2024 | Earned Exposures 2024 |
 |---|---|---|---|---|
-| 2023 | Jan | 2,335 | 0.0000 | $0 |
-| 2023 | Feb | 2,417 | 0.0833 | $201 |
-| 2023 | Mar | 1,187 | 0.1667 | $198 |
-| 2023 | Apr | 1,906 | 0.2500 | $476 |
-| 2023 | May | 1,004 | 0.3333 | $335 |
-| 2023 | Jun | 1,217 | 0.4167 | $507 |
-| 2023 | Jul | 1,459 | 0.5000 | $729 |
-| 2023 | Aug | 1,102 | 0.5833 | $643 |
-| 2023 | Sep | 1,114 | 0.6667 | $743 |
-| 2023 | Oct | 1,188 | 0.7500 | $891 |
-| 2023 | Nov | 1,932 | 0.8333 | $1,610 |
-| 2023 | Dec | 1,320 | 0.9167 | $1,210 |
-| 2024 | Jan | 1,928 | 1.0000 | $1,928 |
-| 2024 | Feb | 1,732 | 0.9167 | $1,588 |
-| 2024 | Mar | 1,942 | 0.8333 | $1,618 |
-| 2024 | Apr | 2,008 | 0.7500 | $1,506 |
-| 2024 | May | 2,235 | 0.6667 | $1,490 |
-| 2024 | Jun | 2,697 | 0.5833 | $1,573 |
-| 2024 | Jul | 1,180 | 0.5000 | $590 |
-| 2024 | Aug | 2,335 | 0.4167 | $973 |
-| 2024 | Sep | 2,151 | 0.3333 | $717 |
-| 2024 | Oct | 2,145 | 0.2500 | $536 |
-| 2024 | Nov | 2,029 | 0.1667 | $338 |
-| 2024 | Dec | 1,101 | 0.0833 | $92 |
-|  |  |  |  | $20,493 |
+| 2023 | Jan | 2,335 | 0.0000 | \$0 |
+| 2023 | Feb | 2,417 | 0.0833 | \$201 |
+| 2023 | Mar | 1,187 | 0.1667 | \$198 |
+| 2023 | Apr | 1,906 | 0.2500 | \$476 |
+| 2023 | May | 1,004 | 0.3333 | \$335 |
+| 2023 | Jun | 1,217 | 0.4167 | \$507 |
+| 2023 | Jul | 1,459 | 0.5000 | \$729 |
+| 2023 | Aug | 1,102 | 0.5833 | \$643 |
+| 2023 | Sep | 1,114 | 0.6667 | \$743 |
+| 2023 | Oct | 1,188 | 0.7500 | \$891 |
+| 2023 | Nov | 1,932 | 0.8333 | \$1,610 |
+| 2023 | Dec | 1,320 | 0.9167 | \$1,210 |
+| 2024 | Jan | 1,928 | 1.0000 | \$1,928 |
+| 2024 | Feb | 1,732 | 0.9167 | \$1,588 |
+| 2024 | Mar | 1,942 | 0.8333 | \$1,618 |
+| 2024 | Apr | 2,008 | 0.7500 | \$1,506 |
+| 2024 | May | 2,235 | 0.6667 | \$1,490 |
+| 2024 | Jun | 2,697 | 0.5833 | \$1,573 |
+| 2024 | Jul | 1,180 | 0.5000 | \$590 |
+| 2024 | Aug | 2,335 | 0.4167 | \$973 |
+| 2024 | Sep | 2,151 | 0.3333 | \$717 |
+| 2024 | Oct | 2,145 | 0.2500 | \$536 |
+| 2024 | Nov | 2,029 | 0.1667 | \$338 |
+| 2024 | Dec | 1,101 | 0.0833 | \$92 |
+|  |  |  |  | \$20,493 |
 
 | Earned Premium 2024 | 49,182,800 |
 |---|---|
-| Avg Current Rate | $2,400 |
+| Avg Current Rate | \$2,400 |
 
 ## Part b (0.5 points)
 
@@ -168,22 +172,22 @@ Assuming they are incurred at the start of the policy
 Now consider C&C's reinsurance information for question (d):
 
 - The company entered into a catastrophe excess of loss (Cat XOL) reinsurance contract that covers losses that occurred in 2024.
-- The Cat XOL contract covers aggregate losses in excess of $3 million with a peroccurrence limit of $10 million in a given catastrophe. The policy has an annual limit of $50 million.
-- The Cat XOL contract has an annual aggregate deductible of $10 million.
+- The Cat XOL contract covers aggregate losses in excess of \$3 million with a per-occurrence limit of \$10 million in a given catastrophe. The policy has an annual limit of \$50 million.
+- The Cat XOL contract has an annual aggregate deductible of \$10 million.
 - There was no reinstatement during the year.
-- The premium for the reinsurance contract was $5,000,000.
+- The premium for the reinsurance contract was \$5,000,000.
 - The premium for the reinsurance contract was due on January 1, 2024.
 
 The following catastrophes were declared in 2024:
 
 | Cat ID | Month | Cause of loss | Amount |
 |---|---|---|---|
-| 1 | May | Hail | $913,964 |
-| 2 | June | Convective storm | $4,095,782 |
-| 3 | July | Convective storm | $3,039,260 |
-| 4 | July | Hail | $4,572,413 |
-| 5 | Aug | Fire | $1,669,328 |
-| Total |  |  | $14,290,747 |
+| 1 | May | Hail | \$913,964 |
+| 2 | June | Convective storm | \$4,095,782 |
+| 3 | July | Convective storm | \$3,039,260 |
+| 4 | July | Hail | \$4,572,413 |
+| 5 | Aug | Fire | \$1,669,328 |
+| Total |  |  | \$14,290,747 |
 
 Calculate the indicated premium after including the impact of reinsurance, using the pure premium approach. Briefly document all assumptions used in the calculation. Please use the "F1Q5d" tab in the Excel sheet to provide your answer.
 
@@ -193,12 +197,12 @@ Calculate the indicated premium after including the impact of reinsurance, using
 
 | Cat ID | Month | Cause of loss | Amount | Ceded | Retained |
 |---|---|---|---|---|---|
-| 1 | May | Hail | $913,964 | 0 | $913,964 |
-| 2 | June | Convective storm | $4,095,782 | 1,095,782 | $3,000,000 |
-| 3 | July | Convective storm | $3,039,260 | 39,260 | $3,000,000 |
-| 4 | July | Hail | $4,572,413 | 1,572,413 | $3,000,000 |
-| 5 | Aug | Fire | $1,669,328 | 0 | $1,669,328 |
-| Total |  |  | $14,290,747 | 2,707,455 | 11,583,292 |
+| 1 | May | Hail | \$913,964 | 0 | \$913,964 |
+| 2 | June | Convective storm | \$4,095,782 | 1,095,782 | \$3,000,000 |
+| 3 | July | Convective storm | \$3,039,260 | 39,260 | \$3,000,000 |
+| 4 | July | Hail | \$4,572,413 | 1,572,413 | \$3,000,000 |
+| 5 | Aug | Fire | \$1,669,328 | 0 | \$1,669,328 |
+| Total |  |  | \$14,290,747 | 2,707,455 | 11,583,292 |
 
 Annual aggregate deductible not reached
 

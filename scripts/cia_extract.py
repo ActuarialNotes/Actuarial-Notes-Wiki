@@ -317,21 +317,62 @@ def _components(cells: dict[tuple[int, int], str]) -> list[dict]:
         while stack:
             r, c = stack.pop()
             block[(r, c)] = cells[(r, c)]
-            if _prose(cells[(r, c)]):
+            if _note_at(cells, (r, c)):
                 continue
             for dr in (-1, 0, 1):
                 for dc in (-2, -1, 0, 1, 2):
                     n = (r + dr, c + dc)
-                    if n in cells and n not in seen and not _prose(cells[n]):
+                    if n in cells and n not in seen and not _note_at(cells, n):
                         seen.add(n)
                         stack.append(n)
         blocks.append(block)
-    return sorted(blocks, key=lambda b: (min(r for r, _ in b), min(c for _, c in b)))
+    return sorted(_pair_values(blocks), key=lambda b: (min(r for r, _ in b), min(c for _, c in b)))
+
+
+FIGURE_CELL_RE = re.compile(r"[-−(\s$]*\d[\d,. ]*%?\)?")
+
+
+def _pair_values(blocks: list[dict]) -> list[dict]:
+    """A column of figures set well to the right of its labels ("Expenses (as a %
+    of the premium) … 15%") joins the labels: one column of words, a label on
+    every row the figures are on, the labels' own blocks (a long label reads as
+    a lone note) gathered with them."""
+    out = list(blocks)
+    for vals in blocks:
+        cols = {c for _, c in vals}
+        if len(vals) < 2 or len(cols) != 1 or not all(FIGURE_CELL_RE.fullmatch(v) for v in vals.values()):
+            continue
+        rows, col = {r for r, _ in vals}, min(cols)
+        labels = [b for b in out if b is not vals and len({c for _, c in b}) == 1
+                  and min(c for _, c in b) < col
+                  and not any(FIGURE_CELL_RE.fullmatch(v) for v in b.values())]
+        for c0 in sorted({min(c for _, c in b) for b in labels}, reverse=True):
+            mine = [b for b in labels if min(c for _, c in b) == c0]
+            held = {r for b in mine for r, _ in b}
+            if not rows <= held:
+                continue
+            group = [b for b in mine if {r for r, _ in b} & rows]
+            span = range(min(min(r for r, _ in b) for b in group), max(rows) + 1)
+            group = [b for b in mine if all(r in span for r, _ in b)]
+            merged = {k: v for b in group for k, v in b.items()} | vals
+            out = [b for b in out if b is not vals and not any(b is g for g in group)] + [merged]
+            break
+    return out
 
 
 def _prose(text: str) -> bool:
     """A note typed into a cell: a sentence, not a label or a figure."""
     return len(text) > 50 and len(re.findall(r"[A-Za-zÀ-ÿ]", text)) > 0.6 * len(text)
+
+
+def _note_at(cells: dict[tuple[int, int], str], pos: tuple[int, int]) -> bool:
+    """A note set apart from the tables: prose in a cell, unless a figure sits
+    right under it, which makes it a long column heading ("Reported claims +
+    loss adjustment expenses (LAE)") that stays with its column."""
+    if not _prose(cells[pos]):
+        return False
+    below = cells.get((pos[0] + 1, pos[1]), "")
+    return not FIGURE_CELL_RE.fullmatch(below)
 
 
 def _table(block: dict) -> str:
@@ -372,17 +413,25 @@ def _numbers(text: str) -> set[str]:
     return {re.sub(r"[,$]", "", n).rstrip("0").rstrip(".") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
 
 
+def _words(text: str) -> set[str]:
+    return {w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", text)}
+
+
 def exhibit_blocks(ws, paper_text: str) -> list[str]:
     """Tables on the answer sheet, above its marker, whose figures the paper does not print."""
     cells, mark = sheet_split(ws)
     above = {k: v for k, v in cells.items() if mark is None or k[0] < mark}
     printed = _numbers(paper_text)
+    paper_words = _words(paper_text)
     blocks = _components(above)
     out = []
     for i, block in enumerate(blocks):
         rows = {r for r, _ in block}
         figures = _numbers(" ".join(block.values()))
-        if len(rows) < 2 or not figures or figures <= printed:
+        # Printed already: its figures and its words both in the paper. A label
+        # beside small figures (15%, 5%) can't lean on the figures alone.
+        words = _words(" ".join(block.values()))
+        if len(rows) < 2 or not figures or (figures <= printed and words <= paper_words):
             continue
         # A lone line just above the table is its title, as on the sheet.
         top = min(rows)
@@ -536,12 +585,23 @@ def points_label(p: float) -> str:
     return f"{n} point" if n == 1 else f"{n} points"
 
 
+def money(text: str) -> str:
+    """The CIA's text carries no LaTeX, so every `$` is a dollar sign: escaped,
+    or the app's markdown pairs `$1,000,000 … $2,000,000` into one span of math
+    (pdf_extract.normalize_text_layer, for the other converters)."""
+    from pdf_extract import UNESCAPED_DOLLAR_RE
+
+    return UNESCAPED_DOLLAR_RE.sub(r"\\$", text)
+
+
 def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
                     sols: dict[str, str], paper_text: str, warnings: list[str],
                     translations: dict | None = None, untranslated: dict | None = None,
-                    notes: dict | None = None, hashes: dict | None = None) -> str:
+                    notes: dict | None = None, hashes: dict | None = None,
+                    written: dict | None = None) -> str:
     translations = translations or {}
     notes = notes or {}
+    written = written or {}
     qid = f"{args.prefix}-{args.year}{args.session[0].lower()}-q{q.num}"
     stem = q.stem
     parts = [Part(p.label, p.points, p.prompt) for p in q.parts]
@@ -549,7 +609,10 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
     for key, ws in sorted(answer_tabs.items()):
         if not key.startswith(f"Q{q.num}") or re.match(rf"Q{q.num}\d", key):
             continue
-        for block in exhibit_blocks(ws, paper_text):
+        # Held to this question's own words: another question's text says "profit and
+        # contingencies" too.
+        own = "\n".join([q.stem, *(p.prompt for p in q.parts)])
+        for block in exhibit_blocks(ws, own):
             # Two tabs often carry one table: the question shows it once, where first named.
             if block in stem or any(block in p.prompt for p in parts):
                 continue
@@ -573,7 +636,7 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
         f"points: {int(q.points) if q.points.is_integer() else q.points}",
         "---",
         "",
-        stem.strip(),
+        money(stem.strip()),
         "",
     ]
     for p in parts:
@@ -588,15 +651,22 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
         if hashes is not None and answer != NO_SOLUTION:
             hashes[key] = text_hash(answer)
         note = errors_note(notes.get(key), answer, key, warnings)
-        answer = with_translation(answer, translations.get(key), key, warnings, note)
+        answer = money(with_translation(answer, translations.get(key), key, warnings, note))
+        if answer.strip() == NO_SOLUTION and key in written:
+            # Our own, under the CIA's line: the solver reads the question as it is
+            # written here, its tables included (scripts/cia_solve.py).
+            import cia_solve
+            own = cia_solve.render(written[key], "\n\n".join([stem, *(x.prompt for x in parts)]), key, warnings)
+            if own:
+                answer = f"{NO_SOLUTION}\n\n{own}"
         lines += [
             f"## Part {p.label} ({points_label(p.points)})",
             "",
-            p.prompt.strip(),
+            money(p.prompt.strip()),
             "",
             "### Explanation",
             "",
-            answer if answer.strip() == NO_SOLUTION else f"{CIA_NOTE}\n\n{answer}",
+            answer if answer.startswith(NO_SOLUTION) else f"{CIA_NOTE}\n\n{answer}",
             "",
         ]
     total = sum(p.points for p in parts)
@@ -647,6 +717,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--translations", type=Path,
                     help="the sidecar of English translations (default scripts/cia_translations/<source>.json)")
+    ap.add_argument("--solutions", type=Path,
+                    help="Actuarial Notes' own solutions to the parts the CIA has no answer for "
+                         "(default scripts/cia_solutions/<source>.json; scripts/cia_solve.py)")
     ap.add_argument("--notes", type=Path,
                     help="the sidecar of errors found in the answers (default scripts/cia_notes/<source>.json)")
     ap.add_argument("--answer-hashes", action="store_true",
@@ -690,6 +763,8 @@ def main(argv: list[str] | None = None) -> int:
     translations = json.loads(tr_path.read_text(encoding="utf-8")) if tr_path.is_file() else {}
     notes_path = args.notes or HERE / "cia_notes" / f"{args.source}.json"
     notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.is_file() else {}
+    written_path = args.solutions or HERE / "cia_solutions" / f"{args.source}.json"
+    own_solutions = json.loads(written_path.read_text(encoding="utf-8")) if written_path.is_file() else {}
     untranslated: dict = {}
     hashes: dict | None = {} if args.answer_hashes else None
     warnings: list[str] = []
@@ -700,7 +775,8 @@ def main(argv: list[str] | None = None) -> int:
             warnings.append(f"Q{q.num}: no decisions entry; not written")
             continue
         text = render_question(q, meta, args, solution_tabs, answer_tabs,
-                               solutions.get(q.num, {}), paper_md, warnings, translations, untranslated, notes, hashes)
+                               solutions.get(q.num, {}), paper_md, warnings, translations, untranslated, notes, hashes,
+                               own_solutions)
         qid = f"{args.prefix}-{args.year}{args.session[0].lower()}-q{q.num}"
         if args.dry_run or not args.out:
             print(f"===== {qid}.md\n{text}")

@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Rate+Change
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a4707e5624ee92af012edeaeacc862c181297863a8c609fda43383b1ce52fdcf
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-13
+  last_checked_by: agent:validate
+  content_hash: sha256:53b958869df46ec94d4696b10a1f05636bea90ed5721e16bedd5398adca30d3d
+  sources:
+    - "CIA Exam F1PC Spring 2025 paper, Q3, pp. 5-6, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC Spring 2025 sample solutions, Q3, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC Spring 2025 answer workbook, Q3 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx"
+    - "CIA Exam F1PC Spring 2025 sample solutions workbook, Q3 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q3.md
@@ -45,9 +49,9 @@ You are given the following information regarding Accurco Insurance Company, whi
 
 | Calendar/ accident year | Earned premiums | Incurred losses and allocated loss adjustment expenses |
 |---|---|---|
-| 2022 | $1,000,000 | $400,000 |
-| 2023 | $1,200,000 | $550,000 |
-| 2024 | $1,300,000 | $650,000 |
+| 2022 | \$1,000,000 | \$400,000 |
+| 2023 | \$1,200,000 | \$550,000 |
+| 2024 | \$1,300,000 | \$650,000 |
 
 - Selected loss development factors (LDFs) are as follows:
 
@@ -120,9 +124,9 @@ B
 
 | Calendar/accident year | On-level factor | On-level earned premiums |
 |---|---|---|
-| 2022 | 1.0080 | $1,008,000 |
-| 2023 | 1.0131 | $1,215,678 |
-| 2024 | 1.0429 | $1,355,820 |
+| 2022 | 1.0080 | \$1,008,000 |
+| 2023 | 1.0131 | \$1,215,678 |
+| 2024 | 1.0429 | \$1,355,820 |
 
 **(ii)**
 
@@ -142,9 +146,9 @@ Calculate the indicated rate change, clearly showing all steps, and briefly docu
 
 | AY | cdf | ult losses incl ALAE | trending period | trended losses incl ALAE | onlvl EP | trended onlvl EP | LR | weight |
 |---|---|---|---|---|---|---|---|---|
-| 2022 | 1.050 | 420,000.00 | 51 | 534578.0 | 1,008,000 | 1,051,541 | $0.51 | 20% |
-| 2023 | 1.100 | 605,000.00 | 39 | 727557.5 | 1,215,678 | 1,255,634 | $0.58 | 35% |
-| 2024 | 1.200 | 780,000.00 | 27 | 886251.0 | 1,355,820 | 1,386,517 | $0.64 | 45% |
+| 2022 | 1.050 | 420,000.00 | 51 | 534578.0 | 1,008,000 | 1,051,541 | \$0.51 | 20% |
+| 2023 | 1.100 | 605,000.00 | 39 | 727557.5 | 1,215,678 | 1,255,634 | \$0.58 | 35% |
+| 2024 | 1.200 | 780,000.00 | 27 | 886251.0 | 1,355,820 | 1,386,517 | \$0.64 | 45% |
 
 | trending period from 7/1/20XX to 10/1/2026 (avg acc dates) |  |
 |---|---|

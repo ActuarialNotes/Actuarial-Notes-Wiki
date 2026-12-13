@@ -18,6 +18,12 @@ Usage:
   python3 scripts/verify_sources.py render <url> --pages 3-4 [--dpi 150]
   python3 scripts/verify_sources.py cite <url> --locator "Q12, p.4" [--title "…"]
 
+A file inside a zip is addressed as the zip's URL with `#member=<name>` (the
+name URL-quoted): the zip is fetched once, and the member is cached, hashed and
+cited as a document of its own, its meta naming the zip and the zip's sha256.
+The CIA publishes each sitting as one zip of the paper, its sample solutions
+and two workbooks; `zip_members` lists the addresses.
+
 Wherever a command takes a URL it also takes an id from the question-source
 manifest (`scripts/question_sources.json`, e.g. `cas-6u-spring-2017-paper`),
 so a past paper's address is never typed twice; and a fetched file whose
@@ -45,6 +51,7 @@ import re
 import sys
 import tempfile
 import urllib.parse
+import zipfile
 from datetime import date
 from pathlib import Path
 
@@ -72,6 +79,22 @@ def cache_key(url: str) -> str:
 
 def source_dir(url: str, root: Path | None = None) -> Path:
     return (root or cache_root()) / cache_key(url)
+
+
+MEMBER_PREFIX = "member="
+
+
+def split_member(url: str) -> tuple[str, str | None]:
+    """`<zip url>#member=<name>` → (the zip's URL, the member's name); a plain URL → (url, None)."""
+    base, sep, fragment = url.partition("#")
+    if sep and fragment.startswith(MEMBER_PREFIX):
+        return base, urllib.parse.unquote(fragment[len(MEMBER_PREFIX):])
+    return url, None
+
+
+def member_url(zip_url: str, name: str) -> str:
+    """The address of one file inside a zip, the inverse of `split_member`."""
+    return f"{zip_url}#{MEMBER_PREFIX}{urllib.parse.quote(name)}"
 
 
 def page_spec(spec: str | None, n: int) -> list[int]:
@@ -188,6 +211,28 @@ def _extract_pdf(path: Path, ocr: bool) -> dict:
     return {"texts": texts, **info}
 
 
+def _extract_xlsx(path: Path) -> dict:
+    """One page per sheet: each row's cells as Excel shows them (the values a
+    formula left, in the cell's number format), `|`-separated."""
+    import openpyxl  # noqa: PLC0415
+
+    from cia_extract import excel_display  # noqa: PLC0415 — the converter's one reading of a cell
+
+    wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+    texts = []
+    for ws in wb.worksheets:
+        lines = [f"## {ws.title}"]
+        for row in ws.iter_rows():
+            cells = [excel_display(c.value, getattr(c, "number_format", None) or "General") for c in row]
+            while cells and not cells[-1]:
+                cells.pop()
+            if cells:
+                lines.append(" | ".join(cells))
+        texts.append("\n".join(lines) + "\n")
+    return {"texts": texts, "title": "", "pages": len(texts), "outline": [],
+            "sheets": wb.sheetnames, "ocr_pages": [], "image_pages": [], "ocr": False}
+
+
 def _extract_html(data: bytes, url: str) -> dict:
     parser = RE._Html(url)
     parser.feed(data.decode("utf-8", errors="replace"))
@@ -221,16 +266,26 @@ def fetch(url: str, ocr: bool = True, refresh: bool = False, root: Path | None =
         data, final, kind = original.read_bytes(), meta["final_url"], meta["kind"]
         fetched = meta["fetched"]
     else:
-        data, ctype, final = RE.fetch(url)
-        kind = RE.kind_of(data, ctype, urllib.parse.urlparse(final).path)
+        base, member = split_member(url)
+        if member is None:
+            data, ctype, final = RE.fetch(url)
+            kind = RE.kind_of(data, ctype, urllib.parse.urlparse(final).path)
+        else:
+            container = fetch(base, ocr=False, refresh=refresh, root=root)
+            with zipfile.ZipFile(source_dir(base, root) / container["file"]) as z:
+                data = z.read(member)
+            final = url
+            kind = RE.kind_of(data, "", member)
         folder.mkdir(parents=True, exist_ok=True)
-        ext = {"pdf": ".pdf", "html": ".html"}.get(kind, ".bin")
+        ext = {"pdf": ".pdf", "html": ".html", "xlsx": ".xlsx"}.get(kind, ".bin")
         original = folder / f"source{ext}"
         original.write_bytes(data)
         fetched = date.today().isoformat()
 
     if kind == "pdf":
         info = _extract_pdf(original, ocr)
+    elif kind == "xlsx":
+        info = _extract_xlsx(original)
     elif kind == "html":
         info = _extract_html(data, final)
     else:
@@ -254,6 +309,10 @@ def fetch(url: str, ocr: bool = True, refresh: bool = False, root: Path | None =
         "fetched": fetched,
         **info,
     }
+    base, member = split_member(url)
+    if member is not None:
+        container = json.loads((source_dir(base, root) / "meta.json").read_text(encoding="utf-8"))
+        meta |= {"container": base, "container_sha256": container["sha256"], "member": member}
     meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     return meta
 
@@ -265,6 +324,16 @@ def wants_ocr(meta: dict) -> bool:
         return False
     tools = _ocr_tools()
     return bool(tools and tools[0]())
+
+
+def zip_members(url: str, root: Path | None = None) -> list[str]:
+    """The address of every file in a zip source (none for any other source)."""
+    meta = fetch(url, ocr=False, root=root)
+    path = source_dir(url, root) / meta["file"]
+    if not zipfile.is_zipfile(path):
+        return []
+    with zipfile.ZipFile(path) as z:
+        return [member_url(url, n) for n in z.namelist() if not n.endswith("/")]
 
 
 def source_file(url: str, root: Path | None = None) -> Path:
@@ -365,6 +434,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-ocr", action="store_true")
     p.add_argument("--refresh", action="store_true", help="re-download even if cached")
 
+    p = sub.add_parser("members", help="the address of every file in a zip source")
+    p.add_argument("url")
+
     p = sub.add_parser("meta", help="print a cached source's meta.json")
     p.add_argument("url")
 
@@ -396,6 +468,9 @@ def main(argv: list[str] | None = None) -> int:
             warning = manifest_check(meta)
             if warning:
                 print(warning)
+    elif args.command == "members":
+        for address in zip_members(args.url):
+            print(address)
     elif args.command == "meta":
         print(json.dumps(fetch(args.url), indent=1, ensure_ascii=False))
     elif args.command == "text":

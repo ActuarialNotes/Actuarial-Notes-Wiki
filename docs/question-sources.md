@@ -349,8 +349,36 @@ F1PC June 2025 has notes on seven parts: 2(c), 4(b), 5(c), 5(d), 8(c), 9(c) and 
 trend factor is the largest: 2.617 where 1.025^11 = 1.312, which turns an indication of about
 +16% into +103.86%.
 
+**Solutions to the parts with none.** Where the CIA prints "No solutions deemed sufficient were
+available.", the maintainer asked (13 Dec 2026) for Actuarial Notes to write one. They are a third
+sidecar, `scripts/cia_solutions/<manifest id>.json` (`reviewed`, `md`, `sources`, and for a
+calculation a `solver`), drawn under the CIA's sentence with the note "Solution by Actuarial
+Notes (not yet checked by a person)". `scripts/cia_solve.py` keeps them to the pipeline's rule:
+a calculation part has a solver that reads the question's own tables (the cells `cia_extract.py`
+moved from the workbook) and computes every figure, the `md` is a template whose figures are
+placeholders, the last pricing step runs through the app's calculator engine
+(`quiz/api/_tools/engine.js`) and links that run, and `stray_figures` refuses a template that
+types a number neither the question nor a cited source prints. A written part cites the documents
+it rests on, each one `verify_sources.py` can fetch. F1PC June 2025's eight such parts all have
+one: 7(a), 7(c), 8(b) and 8(d) computed, and 6(a), 6(e), 6(f) and 9(a) written from FSCO
+Bulletin A-1/01 (Ontario's prohibited rating and underwriting factors), the CIA's *Bias and
+Fairness in Pricing and Underwriting of P&C Risks* (2023) and the Privacy Commissioner's page on
+PIPEDA's fair information principles. 8(d)'s base severity (36,510.10) is the 8(c) participant's.
+
+**Fact checking.** `verify_sources.py` addresses a file inside a zip as
+`<zip url>#member=<name>` (`members` lists them) and reads a workbook as one page a sheet, as
+Excel shows it. `verify_paper.py build` takes a CIA paper from its zip: the English booklet
+pages, the participants' answers and the answer workbook's sheets (pages 1001…), where a stem's
+figures the booklet leaves to the workbook are found, and a sheet's data line the question
+doesn't hold is listed as a lead (`workbook_gaps`). That diff found the one conversion error:
+Q8(c)'s *Other relevant information* (expenses, profit, ULAE), dropped by `cia_extract.py`.
+`cia_extract.py` now escapes every `$` in the CIA's text (`money`), which the app's markdown
+otherwise read as maths. The ten F1PC questions are recorded: Q3, the CIA's text alone, is
+`verified`; the nine carrying a translation, an error note or a solution stay `in_review` until a
+person has read those.
+
 **Converted:** F1PC June 2025 (`questions/exam-f1pc`, `cia-f1pc-2025s-q1`…`q10`, 80 points;
-nine parts have no published solution). The bank is wired into the app as `Exam F1PC`
+eight parts have no published solution, each answered by Actuarial Notes). The bank is wired into the app as `Exam F1PC`
 (`CIA-F1PC`, the FCIA track in the quiz builder, the CIA as a Source, D36), and the exam stays in
 development. Its sixteen French answers are translated and no translation or error note has been
 checked by a person yet. Next: the fourteen other solved papers, PC's first (F2PC Fall 2025, F3PC

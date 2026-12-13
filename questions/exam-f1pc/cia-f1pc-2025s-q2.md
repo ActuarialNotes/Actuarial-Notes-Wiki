@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Data+Issues
 points: 7
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:82221f5b6a2089a22c4629315dc1aa6234c5255ee9a67dfdec3b47fea9e0d6e2
-  sources: []
+  last_checked: 2026-12-13
+  last_checked_by: agent:validate
+  content_hash: sha256:ab2a9a6e6dacedc06b996c85e9aa42b21189b201595bac3cfbc25f077e911ba0
+  sources:
+    - "CIA Exam F1PC Spring 2025 paper, Q2, pp. 4, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC Spring 2025 sample solutions, Q2, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC Spring 2025 answer workbook, Q2 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx"
+    - "CIA Exam F1PC Spring 2025 sample solutions workbook, Q2 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q2.md
@@ -30,11 +34,11 @@ Summary ratemaking data was prepared, which is provided in the Excel file attach
 
 | Calendar/ accident year | Earned exposures | Average earned premium | Reported losses + loss adjustment expense (LAE) | In-force exposures |
 |---|---|---|---|---|
-| 2019 | 366,000 | $640 | $181,382,000 | 330,000 |
-| 2020 | 301,000 | $690 | $134,052,000 | 295,000 |
-| 2021 | 295,000 | $750 | $129,788,000 | 286,000 |
-| 2022 | 290,000 | $810 | $160,425,000 | 296,000 |
-| 2023 | 298,000 | $840 | $175,048,000 | 300,000 |
+| 2019 | 366,000 | \$640 | \$181,382,000 | 330,000 |
+| 2020 | 301,000 | \$690 | \$134,052,000 | 295,000 |
+| 2021 | 295,000 | \$750 | \$129,788,000 | 286,000 |
+| 2022 | 290,000 | \$810 | \$160,425,000 | 296,000 |
+| 2023 | 298,000 | \$840 | \$175,048,000 | 300,000 |
 
 Please use the textbox in Brightspace to provide your answers to (a) and (b).
 
@@ -106,25 +110,23 @@ Calculate the projected pure premium, clearly showing all steps. Briefly documen
 
 *English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
-| Calendar/accident year | Earned units |  | Experience pure premium | Annual change in pure premium |
+| Calendar/accident year | Earned units | Reported claims + loss adjustment expenses (LAE) | Experience pure premium | Annual change in pure premium |
 |---|---|---|---|---|
-| 2019 | 366,000 | $181,382,000 | $495.58 |  |
-| 2020 | 301,000 | $134,052,000 | $445.36 | -10.1% |
-| 2021 | 295,000 | $129,788,000 | $439.96 | -1.2% |
-| 2022 | 290,000 | $160,425,000 | $553.19 | 25.7% |
-| 2023 | 298,000 | $175,048,000 | $587.41 | 6.2% |
-
-Reported claims + loss adjustment expenses (LAE)
+| 2019 | 366,000 | \$181,382,000 | \$495.58 |  |
+| 2020 | 301,000 | \$134,052,000 | \$445.36 | -10.1% |
+| 2021 | 295,000 | \$129,788,000 | \$439.96 | -1.2% |
+| 2022 | 290,000 | \$160,425,000 | \$553.19 | 25.7% |
+| 2023 | 298,000 | \$175,048,000 | \$587.41 | 6.2% |
 
 very volatile change; we use only the latest year because we want to be as representative of the future as possible
 
 | Calendar/accident year | Trend period | Trend factor | Projected pure premium |
 |---|---|---|---|
-| 2019 | 7.5 | 1.568560565 | $777.35 |
-| 2020 | 6.5 | 1.477183518 | $657.87 |
-| 2021 | 5.5 | 1.391129673 | $612.04 |
-| 2022 | 4.5 | 1.310088925 | $724.73 |
-| 2023 | 3.5 | 1.233769235 | $724.73 |
+| 2019 | 7.5 | 1.568560565 | \$777.35 |
+| 2020 | 6.5 | 1.477183518 | \$657.87 |
+| 2021 | 5.5 | 1.391129673 | \$612.04 |
+| 2022 | 4.5 | 1.310088925 | \$724.73 |
+| 2023 | 3.5 | 1.233769235 | \$724.73 |
 
 average accident date, historical period
 
@@ -140,7 +142,7 @@ January 1 2027
 
 average of the last 2 years, because the first 3 have rather different results
 
-$724.73
+\$724.73
 
 no information for a complement of credibility, so full credibility is given to ABC; no information on development factors
 
@@ -153,25 +155,23 @@ no information for a complement of credibility, so full credibility is given to 
 
 > [!quote]- Original answer (French)
 >
-> | Année civile/de survenance | Unités acquises |  | Prime pure expérience | changement annuel prime pure |
+> | Année civile/de survenance | Unités acquises | Réclamations déclarées + frais de règlement de sinistres (FRS) | Prime pure expérience | changement annuel prime pure |
 > |---|---|---|---|---|
-> | 2019 | 366,000 | $181,382,000 | $495.58 |  |
-> | 2020 | 301,000 | $134,052,000 | $445.36 | -10.1% |
-> | 2021 | 295,000 | $129,788,000 | $439.96 | -1.2% |
-> | 2022 | 290,000 | $160,425,000 | $553.19 | 25.7% |
-> | 2023 | 298,000 | $175,048,000 | $587.41 | 6.2% |
->
-> Réclamations déclarées + frais de règlement de sinistres (FRS)
+> | 2019 | 366,000 | \$181,382,000 | \$495.58 |  |
+> | 2020 | 301,000 | \$134,052,000 | \$445.36 | -10.1% |
+> | 2021 | 295,000 | \$129,788,000 | \$439.96 | -1.2% |
+> | 2022 | 290,000 | \$160,425,000 | \$553.19 | 25.7% |
+> | 2023 | 298,000 | \$175,048,000 | \$587.41 | 6.2% |
 >
 > changement très volatile, on utilise seulement la dernière année puisqu'on veut être le plus représentatif du futur
 >
 > | Année civile/de survenance | période de tendance | facteur de tendance | prime pure projetée |
 > |---|---|---|---|
-> | 2019 | 7.5 | 1.568560565 | $777.35 |
-> | 2020 | 6.5 | 1.477183518 | $657.87 |
-> | 2021 | 5.5 | 1.391129673 | $612.04 |
-> | 2022 | 4.5 | 1.310088925 | $724.73 |
-> | 2023 | 3.5 | 1.233769235 | $724.73 |
+> | 2019 | 7.5 | 1.568560565 | \$777.35 |
+> | 2020 | 6.5 | 1.477183518 | \$657.87 |
+> | 2021 | 5.5 | 1.391129673 | \$612.04 |
+> | 2022 | 4.5 | 1.310088925 | \$724.73 |
+> | 2023 | 3.5 | 1.233769235 | \$724.73 |
 >
 > date accident moyenne période historique
 >
@@ -187,6 +187,6 @@ no information for a complement of credibility, so full credibility is given to 
 >
 > moyenne des 2 dernières années, car les 3 premières ont des résultats assez différents
 >
-> $724.73
+> \$724.73
 >
 > aucune information pour un complément de crédibilité donc crédibilité complète est accordée à ABC, aucune information sur les facteurs de développement

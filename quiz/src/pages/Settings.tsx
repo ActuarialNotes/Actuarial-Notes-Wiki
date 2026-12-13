@@ -162,10 +162,10 @@ export default function Settings() {
           )}
         </RowGroup>
 
-        <RowGroup title="Your path">
+        <RowGroup label="Your path">
           <Row
             label="Your path"
-            value={pathValue(selectedTrack, credentialSteps(selectedTrack, doneSet(progress, credits.record.credits)))}
+            value={pathValue(selectedTrack, credentialSteps(selectedTrack, doneSet(progress, credits.record.credits), credits.record))}
             onClick={() => showPath()}
             testId="settings-path"
           />

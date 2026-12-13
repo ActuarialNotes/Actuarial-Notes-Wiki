@@ -51,10 +51,11 @@ export function YouScreen({
 }
 
 /** A titled group: its rows in one outlined card, hairlines between them. */
-export function RowGroup({ title, children }: { title: string; children: ReactNode }) {
+/** A group of rows under a heading; `label` alone for a group whose one row already names it. */
+export function RowGroup({ title, label, children }: { title?: string; label?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col" aria-label={title}>
-      <h2 className="mb-1 text-[15px] font-bold">{title}</h2>
+    <section className="flex flex-col" aria-label={title ?? label}>
+      {title && <h2 className="mb-1 text-[15px] font-bold">{title}</h2>}
       <div className={cn(OUTLINE_TILE, 'flex flex-col divide-y divide-border px-4')}>{children}</div>
     </section>
   )

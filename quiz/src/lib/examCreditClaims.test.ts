@@ -6,6 +6,7 @@ import {
   completedName,
   credentialLabel,
   credentialSteps,
+  pathwayNotes,
   doneSet,
   pathValue,
   requirementOrder,
@@ -207,6 +208,32 @@ describe('completed', () => {
     const fsa = credentialSteps('FSA', new Set())
     expect(fsa.filter(s => s.key === 'electives')).toHaveLength(1)
     expect(fsa.find(s => s.key === 'electives')!.done).toBe(false)
+  })
+
+  it('counts the ACIA by the pathway chosen', () => {
+    const done = doneSet({ P: 'completed', FM: 'completed' }, [])
+    const cas = credentialSteps('ACIA', done, { pathway: 'p2-acia-cas-candidate', designations: [] })
+    expect(cas.map(s => s.key)).toEqual(['VEE-AF', 'VEE-ECON', 'P', 'FM', 'MAS-I', 'MAS-II', 'CAS-RM', 'CAS-IA', 'CAS-DA', 'CIA-ACIA-M2'])
+    expect(cas.filter(s => s.done).map(s => s.key)).toEqual(['P', 'FM'])
+    expect(pathwayNotes('ACIA', 'p2-acia-cas-candidate')).toEqual(['CIA Professionalism Workshop'])
+
+    // A designation held: one step for it, and Module 2.
+    const acas = credentialSteps('ACIA', done, { pathway: 'p2-acia-designation', designations: ['FCAS'] })
+    expect(acas.map(s => [s.key, s.done])).toEqual([['designation', true], ['CIA-ACIA-M2', false]])
+
+    // Module 1 by its credit for PAF and ASF.
+    const soa = credentialSteps('ACIA', doneSet({ PAF: 'completed', ASF: 'completed' }, []), { pathway: 'p2-acia-soa-candidate', designations: [] })
+    expect(soa.find(s => s.key === 'CIA-ACIA-M1')!.done).toBe(true)
+
+    // No pathway chosen, or another credential: the track's own requirements.
+    expect(credentialSteps('ACIA', done, { pathway: null, designations: [] }).map(s => s.key)).toEqual(credentialSteps('ACIA', done).map(s => s.key))
+    expect(pathwayNotes('ACAS', 'p2-acia-cas-candidate')).toEqual([])
+  })
+
+  it('keeps a known ACIA pathway and drops anything else', () => {
+    expect(parseCreditRecord({ pathway: 'p2-acia-cas-candidate' }).pathway).toBe('p2-acia-cas-candidate')
+    expect(parseCreditRecord({ pathway: 'p1-fcia' }).pathway).toBeNull()
+    expect(parseCreditRecord({ pathway: 7 }).pathway).toBeNull()
   })
 
   it('names the track of every exam All exams', () => {

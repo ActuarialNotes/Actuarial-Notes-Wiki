@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:20f57ed4f742acf3d6d4879db9effe3187d7eff66d7ebbee5b54ed4bf989b6f5
+  content_hash: sha256:3f50d1f1b76870d72f50a8d4dce2a701e3f024816a181f67bd6efb9607f2fd9c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -156,6 +156,13 @@ Assuming ULAE ratio of 10% is determined on losses including ALAE
 
 Assuming they are incurred at the start of the policy
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The trend factor is wrong. 2.5% a quarter over 2.75 years (11 quarters, 1 July 2024 to 1 April 2027) is 1.025^11 = 1.3121, the 10.4% a year the answer states. Its trended losses of 64,358,559 put a factor of 2.617 on the 24,591,400 of ultimate loss and ALAE.
+> - With 1.3121, the trended ultimate loss and LAE is 24,591,400 × 1.3121 × 1.10 = 35,492,653, a ratio of 72.2% to the 49,182,800 of earned premium. With fixed expenses of 2,817,960 (5.7% of earned premium) and a permissible loss ratio of 67% (1 - 20% - 5% - 10% + 2%), the indicated rate change is about +16%, not +103.86%.
+
 ## Part d (3 points)
 
 Now consider C&C's reinsurance information for question (d):
@@ -207,3 +214,10 @@ Assuming ULAE ratio of 10% is determined on losses including ALAE
 | Indicated Rate | 4,741 |
 |---|---|
 | Indicated Rate Change | 97.53% |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer says the 10 million annual aggregate deductible is not reached, yet cedes 2,707,455. The losses in the layer above 3 million an occurrence add to 2,707,455, below the aggregate deductible, so the treaty recovers nothing for 2024 and no losses should be taken out as ceded.
+> - It carries the trend error from part (c). With a trend of 1.025^11 and no recovery, the pure premium is 35,492,653 ÷ 20,493 = 1,732 and the indicated rate (1,732 + 244 + 138) ÷ 0.67 = 3,154, a change of about +31% on the current rate of 2,400.

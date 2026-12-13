@@ -209,7 +209,11 @@ const LIST_MARKER = /^\s*(?:\d+|[ivx]+|[a-h])[.)]\s+/i
 
 function sampleFinals(explanation: string): ParsedNumber[] {
   if (!explanation.trim()) return []
-  return splitSampleAnswers(explanation).samples.flatMap(finalFigures)
+  // A callout beside a sample is about it (a note on its errors, the answer in
+  // the language it was written in), never where the sample ends.
+  return splitSampleAnswers(explanation).samples
+    .map(sample => sample.split('\n').filter(line => !line.trimStart().startsWith('>')).join('\n'))
+    .flatMap(finalFigures)
 }
 
 // ── Comparing ───────────────────────────────────────────────────────────────

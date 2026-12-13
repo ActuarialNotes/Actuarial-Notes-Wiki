@@ -1,0 +1,82 @@
+{
+ "q1a": {
+  "source_sha256": "8fe7c853a14e96dcf641cf31036f8b525a78d4735194a83de68f92945a31c93a",
+  "reviewed": false,
+  "en": "Do the data include expenses or not?\n\nDo the data include catastrophes or not?\n\nDo the data include large losses?\n\nAre the data at the same level of development / the same evaluation date?"
+ },
+ "q1b": {
+  "source_sha256": "1d6b6593ea64a6d38542b50cb8604e73702aec2d1637e7e6c26068f939a0e11e",
+  "reviewed": false,
+  "en": "| GOOD | Vehicle use | Location | Average premium | Freq | Severity | Exposure distribution |\n|---|---|---|---|---|---|---|\n|  | Pleasure | Urban | $875 | 8.40% | $6,345 | 55.6% |\n|  | Pleasure | Rural | $831 | 8.13% | $6,199 | 29.5% |\n|  | Business | Urban | $940 | 9.08% | $6,542 | 12.3% |\n|  | Business | Rural | $893 | 8.55% | $5,968 | 2.6% |\n|  |  | Total | $870 | 8.41% | $6,319 |  |\n\n1.781388061\n\n| N&N | Vehicle use | Location | Average premium | Freq | Severity |  |\n|---|---|---|---|---|---|---|\n|  | Pleasure | Urban | $943 | 8.40% | $7,141 | 50.0% |\n|  | Pleasure | Rural | $885 | 8.13% | $6,808 | 34.5% |\n|  | Business | Urban | $914 | 9.07% | $7,477 | 13.1% |\n|  | Business | Rural | $922 | 8.55% | $6,270 | 2.5% |\n|  |  | Total | $918 | 8.40% | $7,055 |  |\n\n| Comparison | Vehicle use | Location |  |  |  |\n|---|---|---|---|---|---|\n|  | Pleasure | Urban | 7.8% | -0.0% | 12.5% |\n|  | Pleasure | Rural | 6.5% | -0.0% | 9.8% |\n|  | Business | Urban | -2.8% | -0.1% | 14.3% |\n|  | Business | Rural | 3.2% | -0.1% | 5.1% |\n|  |  | Total | 5.5% | -0.1% | 11.6% |\n\nFirst, the average severity of N&N's exposures is higher (about 12% in total), and this holds for almost every segment. N&N's type of risk may be riskier than GOOD's.\n\nThe distribution across the segments is different. N&N has more rural pleasure use and less urban pleasure use, which changes the average premium.\n\nLast point: since N&N's portfolio is larger (almost double), it will outweigh GOOD's portfolio. If we use GOOD's rating, it is the less credible one for these risks."
+ },
+ "q1c": {
+  "source_sha256": "13c089021dd9c232efb3c423842fe78f0b52b9e6a84bb9e792204cfbbd4a799c",
+  "reviewed": false,
+  "en": "**(i)**\n\nI recommend a quota share treaty.\n\nSince the new portfolio is much larger, it will require more capital. Buying quota share reinsurance will reduce the capital requirements.\nGiven the direct link between the insurer's and the reinsurer's results, the reinsurer can help with recommendations on optimizing premiums and rates. Finally, through the ceding commission, it can help the insurer make a profit if its management is better than the premiums received by the reinsurers.\n\n**(ii)**\n\nLosses and premium will be reduced proportionally on both sides.\n\n**(iii)**\n\nBecause the treatment of adding reinsurance can add costs for a company, the premium charged will be higher because it takes into consideration the price of reinsurance."
+ },
+ "q2a": {
+  "source_sha256": "cb9f85e35d487f516a55dd2cb8624e044f0f266c5ece4c73330b22067f288010",
+  "reviewed": false,
+  "en": "**(i)**\n\n1-Decrease in in-force units from 2019 to 2021\n2-steady increase in the average earned premium\n\n**(ii)**\n\n1-we should be careful about the weights given to each experience year\n2-trend factors will probably be needed for the premiums and/or the exposure units"
+ },
+ "q2b": {
+  "source_sha256": "bf1ab6b1bd718d9d77fc4768996423c60423eaa4a897e635869f4b5868ed1c36",
+  "reviewed": false,
+  "en": "Underwriting team: I would like more detail on expenses, for example the historical expense ratios, what percentages of expenses are fixed and variable, etc.\n\nReserving team: have the claims been adjusted for large losses and catastrophe losses? (are catastrophe losses included or not, are the claims capped or not)"
+ },
+ "q2c": {
+  "source_sha256": "8aafc4460b8f9969ad44d54258c5463eb31f7c0fcee8995dc421d5363e00a195",
+  "reviewed": false,
+  "en": "| Calendar/accident year | Earned units |  | Experience pure premium | Annual change in pure premium |\n|---|---|---|---|---|\n| 2019 | 366,000 | $181,382,000 | $495.58 |  |\n| 2020 | 301,000 | $134,052,000 | $445.36 | -10.1% |\n| 2021 | 295,000 | $129,788,000 | $439.96 | -1.2% |\n| 2022 | 290,000 | $160,425,000 | $553.19 | 25.7% |\n| 2023 | 298,000 | $175,048,000 | $587.41 | 6.2% |\n\nReported claims + loss adjustment expenses (LAE)\n\nvery volatile change; we use only the latest year because we want to be as representative of the future as possible\n\n| Calendar/accident year | Trend period | Trend factor | Projected pure premium |\n|---|---|---|---|\n| 2019 | 7.5 | 1.568560565 | $777.35 |\n| 2020 | 6.5 | 1.477183518 | $657.87 |\n| 2021 | 5.5 | 1.391129673 | $612.04 |\n| 2022 | 4.5 | 1.310088925 | $724.73 |\n| 2023 | 3.5 | 1.233769235 | $724.73 |\n\naverage accident date, historical period\n\nJuly 1\n\naverage written date, forecast period\n\nJuly 1 2026\n\naverage accident date, forecast period\n\nJanuary 1 2027\n\naverage of the last 2 years, because the first 3 have rather different results\n\n$724.73\n\nno information for a complement of credibility, so full credibility is given to ABC; no information on development factors"
+ },
+ "q4a": {
+  "source_sha256": "e03a8b1adbe9a75ac964a25b01ac851ab7d70645d3be9419173d9fca9eb24766",
+  "reviewed": false,
+  "en": "Hello,\n\nThis email follows up on the plan to add rating variables to the company's homeowners insurance rating model (WIC).\n\nTo make sure we are on the same page, let me set out the objectives behind this analysis and why they matter.\n\nIt is important to have a good rating model for the following reasons:\n\n1. This exercise offers a degree of individual equity to policyholders,\n\n2. it also lets the insurer understand the insured risks better and make informed decisions, have adequate prices and stay financially sound\n\n3. it also protects against adverse selection.\n\n4. It helps guarantee the company's solvency\n\n5. It assures policyholders that insurers will meet their obligations\n\nAlso, to comply with the CIA's Standards of Practice, as a reminder sections 1400\n(The work), 1500 (Assumptions), 1600 (Reporting), 1700 (Appointed actuary's opinion) and 2600 (Pricing – P&C insurance), it is important to have a rating model for which the data used have been judged sufficient and reliable, the assumptions are appropriate and clearly justified, and the model is consistent with the purpose of the work. A complete report has also been prepared, as the standards require, including the documentation, methods, results and relevant limitations.\n\nI hope this clarifies things.\n\nKind regards"
+ },
+ "q4c": {
+  "source_sha256": "bda7d80d29a9c5620648bf5399ad9c6e61acdd27d85c295a0727aecd81da9bc4",
+  "reviewed": false,
+  "en": "**(i)**\n\nGLMs give the data full credibility, so there is no way to blend in complementary experience to increase our confidence in the data and the model's outputs.\n\nGLMs assume that the random component of the response variable's outcome is independent of the other records in the training data. If an area highly exposed to theft has many policyholders, those records will not be independent.\n\nWhen explanatory variables are highly correlated, the coefficients can behave erratically.\n\nGLMs can give poor predictions if the linearity assumption is not appropriate for the data. Since they are linear models, if the theft peril turns out not to be linear, GLMs may have trouble making good predictions.\n\n**(ii)**\n\nFor credibility, I recommend a generalized linear mixed model (GLMM), because it introduces a form of credibility weighting automatically by adding random effects.\n\nFor the independence of records, I suggest a hierarchical Bayesian model, because it naturally captures the dependence between observations through nested hierarchical structures.\n\nTo avoid high correlation between explanatory variables, I suggest preprocessing the data with principal component analysis, which creates new variables with little or no correlation between them from groups of correlated explanatory variables.\n\nTo counter the limits of the linearity assumption, I suggest adding polynomials, piecewise linear functions or interactions to capture possible non-linearities."
+ },
+ "q4d": {
+  "source_sha256": "857ad50fc4bdb95082542befc535104954e5b8b6ed9817787a8b61e3eb1686ff",
+  "reviewed": false,
+  "en": "Memo to the CEO\n\nI strongly suggest releasing the available resources and budget to implement the new rating variables, since they will let us classify our risks better and so avoid adverse selection that could endanger the financial viability of our insurance system.\n\nIf we are unable to classify our risks better, the company may be exposed to adverse selection if competitors segment that same variable properly. Competitors will offer lower rates to \"good risks\", those whose expected costs are lower, and higher rates to \"bad risks\", those whose expected costs are higher. Over the years, the good risks are likely to leave our company gradually to get a quote from the competitor, while the bad risks will gradually leave the competitor to get a quote from us\n\n(since our rates are more favourable for them). This dynamic can gradually erode our financial results from year to year if it is not corrected."
+ },
+ "q4e": {
+  "source_sha256": "c5e0d17f7d6b49371b3de829aebbcf4bcd3429db31a642f08f317c37073aec1e",
+  "reviewed": false,
+  "en": "I recommend keeping the owner's age variable, since it is objective and generally easy for insurers to obtain. Policyholders usually give their date of birth when they take out insurance, so the insurer can easily derive the age. It also has some intuitive appeal, in that someone in their thirties is likely to maintain their house better than someone aged 85 who probably has more difficulty getting around.\n\nI also recommend keeping the size of the house. It is easy to add a question to our application forms to collect the information. It also has a causal link with frequency, in that large houses (wealthier houses, probably holding more valuable items) are probably more exposed to theft.\n\nI recommend not adding household income, because this variable is easy to manipulate and hard to verify. To verify it, the insurer would have to ask for proof of salary, which can contain a lot of personal information that policyholders may be reluctant to provide. Although it is not prohibited in home insurance, this variable is prohibited for auto insurance in Ontario, which shows how sensitive it is.\n\nAs for the credit score, this variable is normally very predictive, so I recommend keeping it in the model. It is easy to verify with third parties such as Equifax. However, we must make sure the customer authorizes us to use it and that we do not share this information with other parties the customer has not authorized."
+ },
+ "q6b": {
+  "source_sha256": "16a66ffa43102a8c2376a19c6cefd8a1a473cee5f2ec95453b615dd014af7612",
+  "reviewed": false,
+  "en": "If some of these prohibited characteristics could be used to classify risks, then for a certain income, or a certain number of minor accidents, the premium could become prohibitive, or the risk could simply be declined. People with these characteristics might then be unable to get insurance."
+ },
+ "q6c": {
+  "source_sha256": "ffb042f6c3528e8ff7360f56e62767361ce94c2677d16805428fb4ab87f294bc",
+  "reviewed": false,
+  "en": "The CFO's concern for fairness aims to make sure that every policyholder has a premium that exactly reflects their characteristics (and therefore their risk), which is commendable. However, for many characteristics, the policyholder is not fully in control of them. So it is for the regulator to make sure that everyone can get automobile insurance at a reasonable price and without discrimination, another form of fairness."
+ },
+ "q8a": {
+  "source_sha256": "604e2553de21fe104c5e028ea0d770daf64c275cee25868a5644c4d6a0a857b8",
+  "reviewed": false,
+  "en": "the probability is (e^mu)/(1+e^mu), with mu equal to the sum of the coefficients and the intercept term\n\n| so mu=-4,01+0,98+0,03= | -3 |\n|---|---|\n| and so the probability is (e^-3)/(1+e^-3)= | 0.04742587318 |"
+ },
+ "q8c": {
+  "source_sha256": "0b5acbcbff555d092a2349867db91c268983a0a76826d8ae44aefa8827337f70",
+  "reviewed": false,
+  "en": "| mu=0,03+0,98-3,786= | -2.776856449 |\n|---|---|\n| Probability of loss= | 0.05858769828 |\n\nseverity= sum of claims of 1000000 + 1000000* claims over 1000000/number of claims (including expenses)\n\n| amounts | Limited claims + expenses | Counts |\n|---|---|---|\n| 1000000 and below | $3,091,167,413 | 90254 |\n| 1000001 and above | $210,477,558 | 177 |\n| total | $3,301,644,971 | 90,431 |\n|  | limited severity= | 36510.10131 |\n| PP= freq * sev = 0,0586* 36510= | 2139.0428 |  |\n\nIndicated premium = (PP+F)/(1-V-Q)=(2139+0)/(1-0,15-0,05)=\n\n2673.8035"
+ },
+ "q9b": {
+  "source_sha256": "01d74b45fd963e3f017b9dc57d7d27ee559d4c3cda9ce89e19070891a05f067c",
+  "reviewed": false,
+  "en": "I suggest a generalized linear model (far better than a one-way analysis, for example)\n\nThings to consider:\n\n1-make sure that no factor or variable we choose is prohibited by regulation or could contribute to indirect rating.\n\n2-make sure we have enough data and credibility to fit a GLM, and that the cost of such a method is worth it.\n\n3-Adverse selection (we need to analyse the customers who come only for the discounts) and the impact on retention (we want loyalty: is the discount effective and relevant?)."
+ },
+ "q9c": {
+  "source_sha256": "2edfe8c1d37a437e0e8bf10664cb66998ae5897de9606c1e491c3c2f128a2517",
+  "reviewed": false,
+  "en": "1-run a retention analysis: this form could give us more information on the kind of customer we usually keep and lose.\n\n2-segmentation: we could refine our segmentation and understand each segment better, for pricing but also from an underwriting or marketing point of view.\n\n3-developing and improving our products: we could adapt our products, our coverages and our endorsements with the information we could receive."
+ }
+}

@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4747249c8dc151ee817d3e1f1724c9acf9e05fea55b44539d975654dce53a157
+  content_hash: sha256:4ca7fd5c6695c0518e1524aa2781ba61a42f264a50cd40cab240ab1a831f547a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -59,13 +59,25 @@ Outline four questions regarding the loss-amount data provided that should be fo
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-Est-ce que les données inclus les frais ou non?
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
-Est-ce que les données inclus ou non les catastrophes?
+Do the data include expenses or not?
 
-Est-ce que les données inclus des pertes majeures?
+Do the data include catastrophes or not?
 
-Est-ce que les données sont vu avec le même niveau de développement / à la même date d'évaluation?
+Do the data include large losses?
+
+Are the data at the same level of development / the same evaluation date?
+
+> [!quote]- Original answer (French)
+>
+> Est-ce que les données inclus les frais ou non?
+>
+> Est-ce que les données inclus ou non les catastrophes?
+>
+> Est-ce que les données inclus des pertes majeures?
+>
+> Est-ce que les données sont vu avec le même niveau de développement / à la même date d'évaluation?
 
 ## Part b (3 points)
 
@@ -75,37 +87,73 @@ Briefly describe three ratemaking considerations when adding N&N's exposures to 
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-| GOOD | Usage du véhicule | Emplacement | Prime Moyenne | Freq | Severite | Distribution des exposition |
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+| GOOD | Vehicle use | Location | Average premium | Freq | Severity | Exposure distribution |
 |---|---|---|---|---|---|---|
-|  | Promenade | Urbain | $875 | 8.40% | $6,345 | 55.6% |
-|  | Promenade | Rural | $831 | 8.13% | $6,199 | 29.5% |
-|  | Affaires | Urbain | $940 | 9.08% | $6,542 | 12.3% |
-|  | Affaires | Rural | $893 | 8.55% | $5,968 | 2.6% |
+|  | Pleasure | Urban | $875 | 8.40% | $6,345 | 55.6% |
+|  | Pleasure | Rural | $831 | 8.13% | $6,199 | 29.5% |
+|  | Business | Urban | $940 | 9.08% | $6,542 | 12.3% |
+|  | Business | Rural | $893 | 8.55% | $5,968 | 2.6% |
 |  |  | Total | $870 | 8.41% | $6,319 |  |
 
 1.781388061
 
-| N&N | Usage du véhicule | Emplacement | Prime Moyenne | Freq | Severite |  |
+| N&N | Vehicle use | Location | Average premium | Freq | Severity |  |
 |---|---|---|---|---|---|---|
-|  | Promenade | Urbain | $943 | 8.40% | $7,141 | 50.0% |
-|  | Promenade | Rural | $885 | 8.13% | $6,808 | 34.5% |
-|  | Affaires | Urbain | $914 | 9.07% | $7,477 | 13.1% |
-|  | Affaires | Rural | $922 | 8.55% | $6,270 | 2.5% |
+|  | Pleasure | Urban | $943 | 8.40% | $7,141 | 50.0% |
+|  | Pleasure | Rural | $885 | 8.13% | $6,808 | 34.5% |
+|  | Business | Urban | $914 | 9.07% | $7,477 | 13.1% |
+|  | Business | Rural | $922 | 8.55% | $6,270 | 2.5% |
 |  |  | Total | $918 | 8.40% | $7,055 |  |
 
-| Comparaison | Usage du véhicule | Emplacement |  |  |  |
+| Comparison | Vehicle use | Location |  |  |  |
 |---|---|---|---|---|---|
-|  | Promenade | Urbain | 7.8% | -0.0% | 12.5% |
-|  | Promenade | Rural | 6.5% | -0.0% | 9.8% |
-|  | Affaires | Urbain | -2.8% | -0.1% | 14.3% |
-|  | Affaires | Rural | 3.2% | -0.1% | 5.1% |
+|  | Pleasure | Urban | 7.8% | -0.0% | 12.5% |
+|  | Pleasure | Rural | 6.5% | -0.0% | 9.8% |
+|  | Business | Urban | -2.8% | -0.1% | 14.3% |
+|  | Business | Rural | 3.2% | -0.1% | 5.1% |
 |  |  | Total | 5.5% | -0.1% | 11.6% |
 
-Tout d'abord, la sévérité moyenne des exposition pour N&N est plus élevé (environ 12% au total) et ce, pour presque tous les segments. Il se peut que le type de risque soit plus risqué chez N&N que GOOD.
+First, the average severity of N&N's exposures is higher (about 12% in total), and this holds for almost every segment. N&N's type of risk may be riskier than GOOD's.
 
-La distribution entre les différents segments est différente. Pour N&N, il y a plus de promenades rural et moins de promenades urbain, ce qui fait un changmeent au niveau de la prime moyenne
+The distribution across the segments is different. N&N has more rural pleasure use and less urban pleasure use, which changes the average premium.
 
-Dernier point, Étant donnée que le portefeuille de N&N est plus gros (presque le double), il va prendre le dessus sur le portefuille de GOOD. Si on prend la tarification de GOOD, elle est la moins crédible pour ces risques.
+Last point: since N&N's portfolio is larger (almost double), it will outweigh GOOD's portfolio. If we use GOOD's rating, it is the less credible one for these risks.
+
+> [!quote]- Original answer (French)
+>
+> | GOOD | Usage du véhicule | Emplacement | Prime Moyenne | Freq | Severite | Distribution des exposition |
+> |---|---|---|---|---|---|---|
+> |  | Promenade | Urbain | $875 | 8.40% | $6,345 | 55.6% |
+> |  | Promenade | Rural | $831 | 8.13% | $6,199 | 29.5% |
+> |  | Affaires | Urbain | $940 | 9.08% | $6,542 | 12.3% |
+> |  | Affaires | Rural | $893 | 8.55% | $5,968 | 2.6% |
+> |  |  | Total | $870 | 8.41% | $6,319 |  |
+>
+> 1.781388061
+>
+> | N&N | Usage du véhicule | Emplacement | Prime Moyenne | Freq | Severite |  |
+> |---|---|---|---|---|---|---|
+> |  | Promenade | Urbain | $943 | 8.40% | $7,141 | 50.0% |
+> |  | Promenade | Rural | $885 | 8.13% | $6,808 | 34.5% |
+> |  | Affaires | Urbain | $914 | 9.07% | $7,477 | 13.1% |
+> |  | Affaires | Rural | $922 | 8.55% | $6,270 | 2.5% |
+> |  |  | Total | $918 | 8.40% | $7,055 |  |
+>
+> | Comparaison | Usage du véhicule | Emplacement |  |  |  |
+> |---|---|---|---|---|---|
+> |  | Promenade | Urbain | 7.8% | -0.0% | 12.5% |
+> |  | Promenade | Rural | 6.5% | -0.0% | 9.8% |
+> |  | Affaires | Urbain | -2.8% | -0.1% | 14.3% |
+> |  | Affaires | Rural | 3.2% | -0.1% | 5.1% |
+> |  |  | Total | 5.5% | -0.1% | 11.6% |
+>
+> Tout d'abord, la sévérité moyenne des exposition pour N&N est plus élevé (environ 12% au total) et ce, pour presque tous les segments. Il se peut que le type de risque soit plus risqué chez N&N que GOOD.
+>
+> La distribution entre les différents segments est différente. Pour N&N, il y a plus de promenades rural et moins de promenades urbain, ce qui fait un changmeent au niveau de la prime moyenne
+>
+> Dernier point, Étant donnée que le portefeuille de N&N est plus gros (presque le double), il va prendre le dessus sur le portefuille de GOOD. Si on prend la tarification de GOOD, elle est la moins crédible pour ces risques.
 
 ## Part c (3 points)
 
@@ -121,20 +169,39 @@ Please use the textbox in Brightspace to provide your answers to (c) and (d).
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
 **(i)**
 
-Je recommande un traité de type quote-part.
+I recommend a quota share treaty.
 
-Étant donnée que le nouveau portefeuille est beaucoup plus gros, cela va exiger une augmentation des capitaux. En achetant de la réassurance QP, cela va réduire les exigences en matière de capital.
-Étant donnée le lien direct entre les résultats de l'assureur et du réassueur, ce dernier peut fournir de l'aide pour des recommandations sur l'optimisation des primes et des taux. Pour finir, grâce aux frais de courtage, cela peut aider l'assureur `dégager du profit si la gestion est meilleure que les primes récus par le réassureurs.
+Since the new portfolio is much larger, it will require more capital. Buying quota share reinsurance will reduce the capital requirements.
+Given the direct link between the insurer's and the reinsurer's results, the reinsurer can help with recommendations on optimizing premiums and rates. Finally, through the ceding commission, it can help the insurer make a profit if its management is better than the premiums received by the reinsurers.
 
 **(ii)**
 
-Le traitementdes pertes et de la rpime sera une réduction proportionelle pour les deux côtés.
+Losses and premium will be reduced proportionally on both sides.
 
 **(iii)**
 
 Because the treatment of adding reinsurance can add costs for a company, the premium charged will be higher because it takes into consideration the price of reinsurance.
+
+> [!quote]- Original answer (French)
+>
+> **(i)**
+>
+> Je recommande un traité de type quote-part.
+>
+> Étant donnée que le nouveau portefeuille est beaucoup plus gros, cela va exiger une augmentation des capitaux. En achetant de la réassurance QP, cela va réduire les exigences en matière de capital.
+> Étant donnée le lien direct entre les résultats de l'assureur et du réassueur, ce dernier peut fournir de l'aide pour des recommandations sur l'optimisation des primes et des taux. Pour finir, grâce aux frais de courtage, cela peut aider l'assureur `dégager du profit si la gestion est meilleure que les primes récus par le réassureurs.
+>
+> **(ii)**
+>
+> Le traitementdes pertes et de la rpime sera une réduction proportionelle pour les deux côtés.
+>
+> **(iii)**
+>
+> Because the treatment of adding reinsurance can add costs for a company, the premium charged will be higher because it takes into consideration the price of reinsurance.
 
 ## Part d (1 point)
 

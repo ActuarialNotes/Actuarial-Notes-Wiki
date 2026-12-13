@@ -430,6 +430,103 @@ def fill_tabs(text: str, solution_tabs: dict, answer_tabs: dict, warnings: list[
     return SEE_TAB_RE.sub(swap, text)
 
 
+# ─── Translations ─────────────────────────────────────────────────────────────
+#
+# The CIA publishes each participant's answer in the language it was written
+# in, and many are in French. The bank shows an English translation first and
+# keeps the published French below it, folded. A translation is written by
+# hand (or drafted by a model and marked unchecked) into a sidecar,
+# `scripts/cia_translations/<manifest id>.json`, keyed `q<n><part>`, carrying
+# the sha256 of the French it translates: a re-run that reads different French
+# drops the stale translation rather than pairing it with the wrong answer, and
+# a translation that loses or changes a figure is refused.
+
+FR_WORDS = set("le la les des du de un une est sont pour que qui dans avec sur au aux nous "
+               "il elle ce cette ces leur leurs pas plus mais ou donc car sera être avoir "
+               "fait faire peut aussi entre très".split())
+EN_WORDS = set("the a an of to and is are for that which in with on we it this these their "
+               "not more but or so be have has can also between very would should".split())
+NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def is_french(text: str) -> bool:
+    """More French function words than English ones, and a few of them."""
+    words = re.findall(r"[a-zàâçéèêëîïôûùüÿœ']+", text.lower())
+    fr = sum(w in FR_WORDS for w in words)
+    en = sum(w in EN_WORDS for w in words)
+    return fr >= 3 and fr > en
+
+
+def text_hash(text: str) -> str:
+    import hashlib
+    return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
+
+
+def same_figures(original: str, translation: str) -> bool:
+    """Every figure of the original, as many times, and no other."""
+    from collections import Counter
+    return Counter(NUMBER_RE.findall(original)) == Counter(NUMBER_RE.findall(translation))
+
+
+def translated_note(reviewed: bool) -> str:
+    who = "checked by a person" if reviewed else "not yet checked by a person"
+    return (f"*English translation by Actuarial Notes ({who}). The participant wrote in "
+            "French; their answer as the CIA published it is below.*")
+
+
+# ─── Errors in an answer ──────────────────────────────────────────────────────
+#
+# The CIA prints its participants' answers unedited and warns that some hold
+# inaccurate calculations or content, without saying which. What a reviewer
+# finds wrong is kept in a second sidecar, `scripts/cia_notes/<manifest id>.json`,
+# keyed `q<n><part>` like the translations and bound the same way to the sha256
+# of the answer as published: `{"source_sha256", "reviewed", "errors": [...]}`.
+# The note is drawn under the answer (under its English, for a French one) as a
+# warning callout, so a student reads it before relying on the answer.
+
+def errors_note(entry: dict | None, published: str, key: str, warnings: list[str]) -> str | None:
+    """The callout listing what is wrong with an answer; None when nothing is recorded or the answer changed."""
+    if entry is None:
+        return None
+    if entry.get("source_sha256") != text_hash(published):
+        warnings.append(f"{key}: the error note is about a different answer; left out")
+        return None
+    errors = [e.strip() for e in entry.get("errors", []) if e.strip()]
+    if not errors:
+        return None
+    who = "checked by a person" if entry.get("reviewed") else "not yet checked by a person"
+    lines = ["> [!warning] Errors in this answer", ">",
+             f"> *Found by Actuarial Notes ({who}). The answer above is printed as the CIA published it.*", ">"]
+    lines += [f"> - {e}" for e in errors]
+    return "\n".join(lines)
+
+
+def with_translation(answer: str, entry: dict | None, key: str, warnings: list[str],
+                     note: str | None = None) -> str:
+    """A French answer with its English translation first, or as published when there is none.
+
+    `note`, a callout about the answer's errors, goes after the answer a
+    student reads: after the English, before the folded French.
+    """
+    plain = answer if note is None else f"{answer.rstrip()}\n\n{note}"
+    if not is_french(answer):
+        return plain
+    if entry is None:
+        warnings.append(f"{key}: French answer with no translation")
+        return plain
+    if entry.get("source_sha256") != text_hash(answer):
+        warnings.append(f"{key}: the translation is of different French; left out")
+        return plain
+    english = entry.get("en", "").strip()
+    if not english or not same_figures(answer, english):
+        warnings.append(f"{key}: the translation changes a figure; left out")
+        return plain
+    original = "\n".join(f"> {line}".rstrip() for line in answer.strip().split("\n"))
+    middle = "" if note is None else f"{note}\n\n"
+    return (f"{translated_note(bool(entry.get('reviewed')))}\n\n{english}\n\n{middle}"
+            f"> [!quote]- Original answer (French)\n>\n{original}")
+
+
 def yaml_str(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
@@ -440,7 +537,11 @@ def points_label(p: float) -> str:
 
 
 def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
-                    sols: dict[str, str], paper_text: str, warnings: list[str]) -> str:
+                    sols: dict[str, str], paper_text: str, warnings: list[str],
+                    translations: dict | None = None, untranslated: dict | None = None,
+                    notes: dict | None = None, hashes: dict | None = None) -> str:
+    translations = translations or {}
+    notes = notes or {}
     qid = f"{args.prefix}-{args.year}{args.session[0].lower()}-q{q.num}"
     stem = q.stem
     parts = [Part(p.label, p.points, p.prompt) for p in q.parts]
@@ -481,6 +582,13 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
             warnings.append(f"Q{q.num}({p.label}): no sample solution printed")
             answer = NO_SOLUTION
         answer = fill_tabs(answer, solution_tabs, answer_tabs, warnings)
+        key = f"q{q.num}{p.label}"
+        if is_french(answer) and untranslated is not None and key not in translations:
+            untranslated[key] = {"source_sha256": text_hash(answer), "fr": answer.strip()}
+        if hashes is not None and answer != NO_SOLUTION:
+            hashes[key] = text_hash(answer)
+        note = errors_note(notes.get(key), answer, key, warnings)
+        answer = with_translation(answer, translations.get(key), key, warnings, note)
         lines += [
             f"## Part {p.label} ({points_label(p.points)})",
             "",
@@ -537,6 +645,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--records", type=Path, help="write the parsed paper and solutions as JSON")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--translations", type=Path,
+                    help="the sidecar of English translations (default scripts/cia_translations/<source>.json)")
+    ap.add_argument("--notes", type=Path,
+                    help="the sidecar of errors found in the answers (default scripts/cia_notes/<source>.json)")
+    ap.add_argument("--answer-hashes", action="store_true",
+                    help="print each part's key and the sha256 of its answer as published, to key a note")
+    ap.add_argument("--untranslated", type=Path,
+                    help="write the French answers that have no translation yet, to translate")
     args = ap.parse_args(argv)
 
     files = source_files(args.source)
@@ -570,6 +686,12 @@ def main(argv: list[str] | None = None) -> int:
         }, indent=1, ensure_ascii=False, default=str))
 
     decisions = json.loads(args.decisions.read_text()) if args.decisions else {}
+    tr_path = args.translations or HERE / "cia_translations" / f"{args.source}.json"
+    translations = json.loads(tr_path.read_text(encoding="utf-8")) if tr_path.is_file() else {}
+    notes_path = args.notes or HERE / "cia_notes" / f"{args.source}.json"
+    notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.is_file() else {}
+    untranslated: dict = {}
+    hashes: dict | None = {} if args.answer_hashes else None
     warnings: list[str] = []
     written = 0
     for q in questions:
@@ -578,7 +700,7 @@ def main(argv: list[str] | None = None) -> int:
             warnings.append(f"Q{q.num}: no decisions entry; not written")
             continue
         text = render_question(q, meta, args, solution_tabs, answer_tabs,
-                               solutions.get(q.num, {}), paper_md, warnings)
+                               solutions.get(q.num, {}), paper_md, warnings, translations, untranslated, notes, hashes)
         qid = f"{args.prefix}-{args.year}{args.session[0].lower()}-q{q.num}"
         if args.dry_run or not args.out:
             print(f"===== {qid}.md\n{text}")
@@ -586,6 +708,10 @@ def main(argv: list[str] | None = None) -> int:
             args.out.mkdir(parents=True, exist_ok=True)
             (args.out / f"{qid}.md").write_text(text, encoding="utf-8")
             written += 1
+    if hashes is not None:
+        print(json.dumps(hashes, indent=1))
+    if args.untranslated:
+        args.untranslated.write_text(json.dumps(untranslated, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(questions)} questions read, {written} written", file=sys.stderr)
     for w in warnings:
         print(f"warning: {w}", file=sys.stderr)

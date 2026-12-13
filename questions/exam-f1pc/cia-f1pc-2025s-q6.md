@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9306b90d49654bcf3ac3af736306c1e61fd5b02d5a44a1a76a8669b944b1271b
+  content_hash: sha256:8343b8add76fa86ab961700007770df538f2669211e5dc0d054cd2dd5de59af2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -48,7 +48,13 @@ Illustrate how insufficient regulation of auto insurance in Ontario could lead t
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-S'il était permis d'utiliser certaines de ces caractéristiques proscrites pour faire le classement des risques, il serait possible que, pour un certain revenu ou un certain nombre d'accidents mineurs, la prime devienne prohibitive, ou le risque soit tout bonnement refusé. Des personnes avec ces caractéristiques pourraient alors ne pas pouvoir obtenir d'assurance
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+If some of these prohibited characteristics could be used to classify risks, then for a certain income, or a certain number of minor accidents, the premium could become prohibitive, or the risk could simply be declined. People with these characteristics might then be unable to get insurance.
+
+> [!quote]- Original answer (French)
+>
+> S'il était permis d'utiliser certaines de ces caractéristiques proscrites pour faire le classement des risques, il serait possible que, pour un certain revenu ou un certain nombre d'accidents mineurs, la prime devienne prohibitive, ou le risque soit tout bonnement refusé. Des personnes avec ces caractéristiques pourraient alors ne pas pouvoir obtenir d'assurance
 
 ## Part c (0.5 points)
 
@@ -58,7 +64,13 @@ Contrast fairness as defined in your CFO's objective compared to fairness for a 
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-Le soucis d'équité du directeur financier vise à s'assurer que tout les assurés est une prime réflétant exactement leur caractéristiques (et donc leur risque), ce qui est louable. Cependant, pour bien des caractéristiques, l'assuré n'est pas pleinement en contrôle de celles-ci. Il convient donc, pour le régulateur, de s'assurer que tous puissent avoir accès à de l'assurance automobile à un prix raisonnable et sans discrimination, une autre forme d'équité.
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+The CFO's concern for fairness aims to make sure that every policyholder has a premium that exactly reflects their characteristics (and therefore their risk), which is commendable. However, for many characteristics, the policyholder is not fully in control of them. So it is for the regulator to make sure that everyone can get automobile insurance at a reasonable price and without discrimination, another form of fairness.
+
+> [!quote]- Original answer (French)
+>
+> Le soucis d'équité du directeur financier vise à s'assurer que tout les assurés est une prime réflétant exactement leur caractéristiques (et donc leur risque), ce qui est louable. Cependant, pour bien des caractéristiques, l'assuré n'est pas pleinement en contrôle de celles-ci. Il convient donc, pour le régulateur, de s'assurer que tous puissent avoir accès à de l'assurance automobile à un prix raisonnable et sans discrimination, une autre forme d'équité.
 
 ## Part d (1 point)
 

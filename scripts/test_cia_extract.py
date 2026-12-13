@@ -172,6 +172,70 @@ class SplitSolutionsTest(unittest.TestCase):
         self.assertTrue(ce.SEE_TAB_RE.search(self.sols[2]["a"]))
 
 
+class TranslationTest(unittest.TestCase):
+    FR = "Le taux est de 0,03 et la prime est de 2 400 $ pour les assurés dans cette région."
+    EN = "The rate is 0,03 and the premium is 2 400 $ for the insureds in this area."
+
+    def entry(self, **kw):
+        return {"source_sha256": ce.text_hash(self.FR), "reviewed": False, "en": self.EN} | kw
+
+    def test_french_is_told_from_english(self):
+        self.assertTrue(ce.is_french(self.FR))
+        self.assertFalse(ce.is_french(self.EN))
+        self.assertFalse(ce.is_french("Le"))
+
+    def test_figures_must_survive(self):
+        self.assertTrue(ce.same_figures(self.FR, self.EN))
+        self.assertFalse(ce.same_figures(self.FR, self.EN.replace("0,03", "0.03")))
+
+    def test_english_first_the_french_folded(self):
+        warnings: list[str] = []
+        out = ce.with_translation(self.FR, self.entry(), "q1a", warnings)
+        self.assertEqual(warnings, [])
+        self.assertTrue(out.startswith("*English translation by Actuarial Notes (not yet checked"))
+        self.assertIn(self.EN, out)
+        self.assertIn("> [!quote]- Original answer (French)\n>\n> " + self.FR, out)
+
+    def test_a_stale_or_changed_translation_is_left_out(self):
+        for entry in (self.entry(source_sha256="0" * 64), self.entry(en=self.EN.replace("0,03", "0,3"))):
+            warnings: list[str] = []
+            self.assertEqual(ce.with_translation(self.FR, entry, "q1a", warnings), self.FR)
+            self.assertEqual(len(warnings), 1)
+
+    def test_english_is_left_alone(self):
+        self.assertEqual(ce.with_translation(self.EN, None, "q1a", []), self.EN)
+
+
+class ErrorsNoteTest(unittest.TestCase):
+    ANSWER = "Indicated rate change = 103.86%"
+
+    def entry(self, **kw):
+        return {"source_sha256": ce.text_hash(self.ANSWER), "reviewed": False,
+                "errors": ["The trend factor is wrong."]} | kw
+
+    def test_the_note_is_a_warning_callout(self):
+        note = ce.errors_note(self.entry(), self.ANSWER, "q5c", [])
+        self.assertTrue(note.startswith("> [!warning] Errors in this answer\n"))
+        self.assertIn("not yet checked by a person", note)
+        self.assertIn("> - The trend factor is wrong.", note)
+        self.assertIn("(checked by a person)", ce.errors_note(self.entry(reviewed=True), self.ANSWER, "q5c", []))
+
+    def test_a_note_about_another_answer_is_left_out(self):
+        warnings: list[str] = []
+        self.assertIsNone(ce.errors_note(self.entry(), self.ANSWER + " (edited)", "q5c", warnings))
+        self.assertEqual(len(warnings), 1)
+        self.assertIsNone(ce.errors_note(None, self.ANSWER, "q5c", []))
+        self.assertIsNone(ce.errors_note(self.entry(errors=[]), self.ANSWER, "q5c", []))
+
+    def test_the_note_follows_the_answer_a_student_reads(self):
+        note = ce.errors_note(self.entry(), self.ANSWER, "q5c", [])
+        self.assertEqual(ce.with_translation(self.ANSWER, None, "q5c", [], note), f"{self.ANSWER}\n\n{note}")
+        fr, en = TranslationTest.FR, TranslationTest.EN
+        out = ce.with_translation(fr, {"source_sha256": ce.text_hash(fr), "en": en}, "q5c", [], note)
+        self.assertLess(out.index(en), out.index(note))
+        self.assertLess(out.index(note), out.index("Original answer (French)"))
+
+
 class CellsTest(unittest.TestCase):
     def test_blocks_split_on_gaps(self):
         cells = {(1, 1): "Year", (1, 2): "Losses", (2, 1): "2024", (2, 2): "100",

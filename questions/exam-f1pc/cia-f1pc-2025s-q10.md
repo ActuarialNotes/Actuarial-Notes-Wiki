@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f6655e5ed799c47648ca2526fff2e37b5fc2a3a4b2dd0b40d491571df8392903
+  content_hash: sha256:0ca31572ab7885c7959d8b6b84d9b646d3a6f3fbc6c27f688bd86ce041ff5a6a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -97,6 +97,13 @@ Explain the effect of Simpleco's entrance into the market on Fluffco's and Simpl
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 Since the new insurer will be causing adverse selection, no pet owner with a good pet will go to the new insurer and will come to us and vice-versa. On a short term horizon, maybe our average premium will be lower because all the "bad risk" with higher premium will go to the new insurer, but our profitability will be good because we will have the good risks with us. Our sales volume over the years will go up as the new insurer will increase rate to keep up with the adverse selection.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The question asks about the short term. Simpleco's single rate is lower than Fluffco's rates for its higher-risk pets, so in the short term those customers leave and Fluffco's sales volume falls. The rise the answer describes comes later, once Simpleco raises its rate to cover its worse risks.
+> - Fluffco's rates already match each group's expected costs, so losing the higher-risk pets lowers its premium volume rather than raising its margin. It is Simpleco whose results get worse.
 
 ## Part c (1 point)
 

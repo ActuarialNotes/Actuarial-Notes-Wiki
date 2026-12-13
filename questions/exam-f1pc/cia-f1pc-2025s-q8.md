@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:be136f78c379b0e8dfa2d8b4bdfae3a47b9222d785e98219081fd35b584adb27
+  content_hash: sha256:c041ecdcf87ba1f3e1e7286991a7e676aadbd353a72e2951b7860e3ce150f0ab
   sources: []
   open_findings: 0
   open_critical: 0
@@ -54,11 +54,21 @@ Calculate the probability of a claim for a house in location A built with constr
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-la probabilité est (e^mu)/(1+e^mu), avec mu égale à la somme des coefficient et terme d'intersection
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
-| donc mu=-4,01+0,98+0,03= | -3 |
+the probability is (e^mu)/(1+e^mu), with mu equal to the sum of the coefficients and the intercept term
+
+| so mu=-4,01+0,98+0,03= | -3 |
 |---|---|
-| et ainsi, la probabilité est (e^-3)/(1+e^-3)= | 0.04742587318 |
+| and so the probability is (e^-3)/(1+e^-3)= | 0.04742587318 |
+
+> [!quote]- Original answer (French)
+>
+> la probabilité est (e^mu)/(1+e^mu), avec mu égale à la somme des coefficient et terme d'intersection
+>
+> | donc mu=-4,01+0,98+0,03= | -3 |
+> |---|---|
+> | et ainsi, la probabilité est (e^-3)/(1+e^-3)= | 0.04742587318 |
 
 ## Part b (1.5 points)
 
@@ -116,23 +126,51 @@ Calculate the indicated premium for a $1,000,000 house located in location A and
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
 | mu=0,03+0,98-3,786= | -2.776856449 |
 |---|---|
-| Probabilité de pertes= | 0.05858769828 |
+| Probability of loss= | 0.05858769828 |
 
-sévérité= somme des sinistres de 1000000 + 1000000* sinistres de plus de 1000000/nombre de sinistres (en incluant les frais)
+severity= sum of claims of 1000000 + 1000000* claims over 1000000/number of claims (including expenses)
 
-| montants | Claims limitées + frais | Counts |
+| amounts | Limited claims + expenses | Counts |
 |---|---|---|
-| 1000000 et moins | $3,091,167,413 | 90254 |
-| 1000001 et plus | $210,477,558 | 177 |
+| 1000000 and below | $3,091,167,413 | 90254 |
+| 1000001 and above | $210,477,558 | 177 |
 | total | $3,301,644,971 | 90,431 |
-|  | sévérité limitée= | 36510.10131 |
+|  | limited severity= | 36510.10131 |
 | PP= freq * sev = 0,0586* 36510= | 2139.0428 |  |
 
-Prime indiquée = (PP+F)/(1-V-Q)=(2139+0)/(1-0,15-0,05)=
+Indicated premium = (PP+F)/(1-V-Q)=(2139+0)/(1-0,15-0,05)=
 
 2673.8035
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Adding ln(1.25) to the intercept multiplies the odds of a claim by 1.25, not the probability. The question asks for a probability 25% higher: 1.25 × 0.04743 = 0.05928, where the answer has 0.05859. With 0.05928 the indicated premium is about 2,705 rather than 2,673.80.
+
+> [!quote]- Original answer (French)
+>
+> | mu=0,03+0,98-3,786= | -2.776856449 |
+> |---|---|
+> | Probabilité de pertes= | 0.05858769828 |
+>
+> sévérité= somme des sinistres de 1000000 + 1000000* sinistres de plus de 1000000/nombre de sinistres (en incluant les frais)
+>
+> | montants | Claims limitées + frais | Counts |
+> |---|---|---|
+> | 1000000 et moins | $3,091,167,413 | 90254 |
+> | 1000001 et plus | $210,477,558 | 177 |
+> | total | $3,301,644,971 | 90,431 |
+> |  | sévérité limitée= | 36510.10131 |
+> | PP= freq * sev = 0,0586* 36510= | 2139.0428 |  |
+>
+> Prime indiquée = (PP+F)/(1-V-Q)=(2139+0)/(1-0,15-0,05)=
+>
+> 2673.8035
 
 ## Part d (1 point)
 

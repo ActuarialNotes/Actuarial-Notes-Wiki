@@ -2324,7 +2324,9 @@ compile — don't "clean up" the flagged code as dead.
   Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; Spring 2017 converted as the pilot, the other
   thirteen to follow — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-f1pc`
   (the CIA's June 2025 FCIA Exam 1-PC paper with its participants' sample solutions, `cia-f1pc-2025s-q<n>`,
-  converted by `scripts/cia_extract.py` — Step 4 there; F1PC is still `development`) and `exam-7` /
+  converted by `scripts/cia_extract.py` — Step 4 there; a French answer is shown in English first with the
+  published French folded below, and an answer's errors in a `[!warning] Errors in this answer` callout, both from
+  sidecars, `scripts/cia_translations/` and `scripts/cia_notes/`, bound to the answer's sha256; F1PC is still `development`) and `exam-7` /
   `exam-8` / `exam-9` — the 2012–2019 Exam 7 and Exam 8 papers: reserving in `exam-7`,
   classification and individual risk rating in `exam-8`, and in `exam-9` with
   `originally_exam:` Exam 7's ERM questions (CAS moved Brehm's ERM there) and Exam 8's

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ad7245af30a9502456d75782547c5cd9f777ef3e23f0c258772f09e006967e33
+  content_hash: sha256:82221f5b6a2089a22c4629315dc1aa6234c5255ee9a67dfdec3b47fea9e0d6e2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -50,15 +50,29 @@ Based on the data table above:
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
 **(i)**
 
-1-Diminution des unités en vigueur de 2019 à 2021
-2-augmentation constante dans la prime moyenne acquise
+1-Decrease in in-force units from 2019 to 2021
+2-steady increase in the average earned premium
 
 **(ii)**
 
-1-il faudrait faire attention aux poids accordés à chaque année d'expérience
-2-des facteurs de tendance seront sûrement nécessaires pour les primes et/ou les unités d'exposition
+1-we should be careful about the weights given to each experience year
+2-trend factors will probably be needed for the premiums and/or the exposure units
+
+> [!quote]- Original answer (French)
+>
+> **(i)**
+>
+> 1-Diminution des unités en vigueur de 2019 à 2021
+> 2-augmentation constante dans la prime moyenne acquise
+>
+> **(ii)**
+>
+> 1-il faudrait faire attention aux poids accordés à chaque année d'expérience
+> 2-des facteurs de tendance seront sûrement nécessaires pour les primes et/ou les unités d'exposition
 
 ## Part b (1 point)
 
@@ -68,9 +82,17 @@ Suggest and briefly describe two follow-up questions that you would like to expl
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-Équipe souscription : j'aimerais avoir plus de détails concernant les frais, par exemple les ratios de frais historiques, quels pourcentages des frais sont fixes et variables, etc.
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
-Équipe établissement des réserves : est-ce que les sinistres ont été ajustés pour les pertes majeures et les pertes catastrophiques? (est-ce que les pertes catastrophiques sont incluses ou non, est-ce que les sinistres sont limités ou non)
+Underwriting team: I would like more detail on expenses, for example the historical expense ratios, what percentages of expenses are fixed and variable, etc.
+
+Reserving team: have the claims been adjusted for large losses and catastrophe losses? (are catastrophe losses included or not, are the claims capped or not)
+
+> [!quote]- Original answer (French)
+>
+> Équipe souscription : j'aimerais avoir plus de détails concernant les frais, par exemple les ratios de frais historiques, quels pourcentages des frais sont fixes et variables, etc.
+>
+> Équipe établissement des réserves : est-ce que les sinistres ont été ajustés pour les pertes majeures et les pertes catastrophiques? (est-ce que les pertes catastrophiques sont incluses ou non, est-ce que les sinistres sont limités ou non)
 
 ## Part c (4 points)
 
@@ -82,7 +104,9 @@ Calculate the projected pure premium, clearly showing all steps. Briefly documen
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-| Année civile/de survenance | Unités acquises |  | Prime pure expérience | changement annuel prime pure |
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+| Calendar/accident year | Earned units |  | Experience pure premium | Annual change in pure premium |
 |---|---|---|---|---|
 | 2019 | 366,000 | $181,382,000 | $495.58 |  |
 | 2020 | 301,000 | $134,052,000 | $445.36 | -10.1% |
@@ -90,11 +114,11 @@ Calculate the projected pure premium, clearly showing all steps. Briefly documen
 | 2022 | 290,000 | $160,425,000 | $553.19 | 25.7% |
 | 2023 | 298,000 | $175,048,000 | $587.41 | 6.2% |
 
-Réclamations déclarées + frais de règlement de sinistres (FRS)
+Reported claims + loss adjustment expenses (LAE)
 
-changement très volatile, on utilise seulement la dernière année puisqu'on veut être le plus représentatif du futur
+very volatile change; we use only the latest year because we want to be as representative of the future as possible
 
-| Année civile/de survenance | période de tendance | facteur de tendance | prime pure projetée |
+| Calendar/accident year | Trend period | Trend factor | Projected pure premium |
 |---|---|---|---|
 | 2019 | 7.5 | 1.568560565 | $777.35 |
 | 2020 | 6.5 | 1.477183518 | $657.87 |
@@ -102,20 +126,67 @@ changement très volatile, on utilise seulement la dernière année puisqu'on ve
 | 2022 | 4.5 | 1.310088925 | $724.73 |
 | 2023 | 3.5 | 1.233769235 | $724.73 |
 
-date accident moyenne période historique
+average accident date, historical period
 
-1er juillet
+July 1
 
-date moyenne souscrite forecast period
+average written date, forecast period
 
-1er juillet 2026
+July 1 2026
 
-date moyenne accident forecast period
+average accident date, forecast period
 
-1er janvier 2027
+January 1 2027
 
-moyenne des 2 dernières années, car les 3 premières ont des résultats assez différents
+average of the last 2 years, because the first 3 have rather different results
 
 $724.73
 
-aucune information pour un complément de crédibilité donc crédibilité complète est accordée à ABC, aucune information sur les facteurs de développement
+no information for a complement of credibility, so full credibility is given to ABC; no information on development factors
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The trend is the one-year change from 2022 to 2023 (6.2%), so trending 2022 and 2023 with it gives the same pure premium by construction (724.73 for each). Averaging the two adds nothing, and one year's change is a thin basis for a trend.
+> - The answer says it uses only the latest year, then selects the average of the last two.
+
+> [!quote]- Original answer (French)
+>
+> | Année civile/de survenance | Unités acquises |  | Prime pure expérience | changement annuel prime pure |
+> |---|---|---|---|---|
+> | 2019 | 366,000 | $181,382,000 | $495.58 |  |
+> | 2020 | 301,000 | $134,052,000 | $445.36 | -10.1% |
+> | 2021 | 295,000 | $129,788,000 | $439.96 | -1.2% |
+> | 2022 | 290,000 | $160,425,000 | $553.19 | 25.7% |
+> | 2023 | 298,000 | $175,048,000 | $587.41 | 6.2% |
+>
+> Réclamations déclarées + frais de règlement de sinistres (FRS)
+>
+> changement très volatile, on utilise seulement la dernière année puisqu'on veut être le plus représentatif du futur
+>
+> | Année civile/de survenance | période de tendance | facteur de tendance | prime pure projetée |
+> |---|---|---|---|
+> | 2019 | 7.5 | 1.568560565 | $777.35 |
+> | 2020 | 6.5 | 1.477183518 | $657.87 |
+> | 2021 | 5.5 | 1.391129673 | $612.04 |
+> | 2022 | 4.5 | 1.310088925 | $724.73 |
+> | 2023 | 3.5 | 1.233769235 | $724.73 |
+>
+> date accident moyenne période historique
+>
+> 1er juillet
+>
+> date moyenne souscrite forecast period
+>
+> 1er juillet 2026
+>
+> date moyenne accident forecast period
+>
+> 1er janvier 2027
+>
+> moyenne des 2 dernières années, car les 3 premières ont des résultats assez différents
+>
+> $724.73
+>
+> aucune information pour un complément de crédibilité donc crédibilité complète est accordée à ABC, aucune information sur les facteurs de développement

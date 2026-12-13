@@ -323,11 +323,38 @@ says "No solutions deemed sufficient were available.", the CIA's words. Only the
 learning objective, the difficulty and the concepts are judged, in a decisions file per paper
 (`scripts/cia_decisions/<manifest id>.json`).
 
+**Translations.** Many participants answered in French. The maintainer decided (13 Dec 2026)
+that each French answer is shown in English first, marked as a translation by Actuarial Notes,
+with the French the CIA published kept below it in a folded *Original answer (French)* box. The
+translations are kept in a sidecar, `scripts/cia_translations/<manifest id>.json`, keyed
+`q<n><part>`. Each entry carries the sha256 of the French it translates and a `reviewed` flag:
+the note reads "not yet checked by a person" until someone who reads French has checked it and
+set the flag. A translation is dropped, with a warning, if the French it was written from
+changes, or if it loses or changes a figure (every number must appear as often as in the
+original, decimal commas included). This is not D35's case: the paper itself is the CIA's
+English, and only the participants' answers are translated, the original beside each.
+`--untranslated <file>` writes the French answers that have none yet.
+
+**Errors in the answers.** The CIA warns that some answers hold inaccurate calculations or
+content, without saying which. The maintainer asked (13 Dec 2026) for the errors to be found and
+shown to students. They are kept in a second sidecar, `scripts/cia_notes/<manifest id>.json`, in
+the same shape (`source_sha256` of the answer as published, `reviewed`, `errors`: one sentence a
+bullet), and drawn under the answer, after its English and before the folded French, as a
+`[!warning] Errors in this answer` callout saying who found them and whether a person has checked
+them. Each error is reworked from the paper's own figures. `--answer-hashes` prints the hash of
+every part's answer, to key a new note. The app reads neither callout as part of the answer: the
+suggested grade reads where the answer ends above them (`numericCheck.ts`), and the essay
+checklist never makes a callout or the italic notes a point (`essayChecklist.ts`).
+F1PC June 2025 has notes on seven parts: 2(c), 4(b), 5(c), 5(d), 8(c), 9(c) and 10(b). Q5(c)'s
+trend factor is the largest: 2.617 where 1.025^11 = 1.312, which turns an indication of about
++16% into +103.86%.
+
 **Converted:** F1PC June 2025 (`questions/exam-f1pc`, `cia-f1pc-2025s-q1`…`q10`, 80 points;
 nine parts have no published solution). The bank is wired into the app as `Exam F1PC`
-(`CIA-F1PC`, the FCIA track in the quiz builder, the CIA as a Source), and the exam stays in
-development. Next: the fourteen other solved papers, PC's first (F2PC Fall 2025, F3PC April
-2025). D36 (the CIA as a publisher on screen) and D37 (the order) are still open.
+(`CIA-F1PC`, the FCIA track in the quiz builder, the CIA as a Source, D36), and the exam stays in
+development. Its sixteen French answers are translated and no translation or error note has been
+checked by a person yet. Next: the fourteen other solved papers, PC's first (F2PC Fall 2025, F3PC
+April 2025).
 
 ### Step 5. What stays vault-written
 
@@ -345,7 +372,7 @@ Numbered on from the content plan's §6. Each has a default the plan above is wr
 | D33 | The FSA banks: the SOA's curated sets, or the original Fall 2022 to Spring 2025 papers? The curated sets are sorted, pruned and updated by the SOA and reach two years further back; the papers are the questions as sat | **The curated sets.** The original papers are not converted separately; the new-code sittings are |
 | D34 | The CIA publishes no model solution, only candidates' passing answers, "unedited", which it says may be inaccurate. Serve a question with one as its sample answer? | **Yes, labelled as a candidate's answer in the CIA's words**, and a question with no published solution is kept out of draws. The other choice is questions only, which a reader cannot grade |
 | D35 | Use another body's papers: India's SP7 / SP8 / SA3 for Exam 6I, Taipei's 6GA3 / 6GB3 for 6T? | **No.** India's papers are set on another syllabus, so each question would need a judgment the pipeline exists to avoid. Taipei's are in Chinese, and a translation is a model retyping the paper |
-| D36 | No body grants a licence to reproduce its exams; each file carries a plain copyright line. The vault already serves SOA and CAS questions on that footing. The CIA would be a third publisher | **Proceed as with the SOA and CAS**, every question linked to the publisher's own file. Worth a decision because it is a new body |
+| D36 | No body grants a licence to reproduce its exams; each file carries a plain copyright line. The vault already serves SOA and CAS questions on that footing. The CIA would be a third publisher | **Proceed as with the SOA and CAS**, every question linked to the publisher's own file. Worth a decision because it is a new body. Confirmed 13 Dec 2026: the CIA appears as a publisher (the Source filter) |
 | D37 | Order: 6U, then the CAS workbooks, then the FSA courses, then the CIA | **As written.** 6U is the nearest to the pipeline as it stands and the only one that needs no new tooling |
 
 ## 5. Not confirmed

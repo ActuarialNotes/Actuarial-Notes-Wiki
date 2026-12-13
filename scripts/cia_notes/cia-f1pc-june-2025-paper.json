@@ -1,0 +1,56 @@
+{
+ "q2c": {
+  "source_sha256": "8aafc4460b8f9969ad44d54258c5463eb31f7c0fcee8995dc421d5363e00a195",
+  "reviewed": false,
+  "errors": [
+   "The trend is the one-year change from 2022 to 2023 (6.2%), so trending 2022 and 2023 with it gives the same pure premium by construction (724.73 for each). Averaging the two adds nothing, and one year's change is a thin basis for a trend.",
+   "The answer says it uses only the latest year, then selects the average of the last two."
+  ]
+ },
+ "q4b": {
+  "source_sha256": "34025ac59f1fa02a42aeb06dbe37561cba75cf2a2146bcc4710871fea66ff833",
+  "reviewed": false,
+  "errors": [
+   "A p-value measures the evidence that an effect is real, not its size. The lowest p-value doesn't make the number of occupants the strongest effect; the coefficients give the size of each effect.",
+   "The type of house has a p-value of 0.05, at the usual 5% threshold rather than below it, so it is borderline rather than clearly significant."
+  ]
+ },
+ "q5c": {
+  "source_sha256": "0c99ad159479b75e434721be01291a3d95b14bd8c918dd51bad7a31303ed9081",
+  "reviewed": false,
+  "errors": [
+   "The trend factor is wrong. 2.5% a quarter over 2.75 years (11 quarters, 1 July 2024 to 1 April 2027) is 1.025^11 = 1.3121, the 10.4% a year the answer states. Its trended losses of 64,358,559 put a factor of 2.617 on the 24,591,400 of ultimate loss and ALAE.",
+   "With 1.3121, the trended ultimate loss and LAE is 24,591,400 × 1.3121 × 1.10 = 35,492,653, a ratio of 72.2% to the 49,182,800 of earned premium. With fixed expenses of 2,817,960 (5.7% of earned premium) and a permissible loss ratio of 67% (1 − 20% − 5% − 10% + 2%), the indicated rate change is about +16%, not +103.86%."
+  ]
+ },
+ "q5d": {
+  "source_sha256": "e25d65aba7e1fff371907796b44842ae57b55af565b2e8ddaa255dff9463b3c8",
+  "reviewed": false,
+  "errors": [
+   "The answer says the 10 million annual aggregate deductible is not reached, yet cedes 2,707,455. The losses in the layer above 3 million an occurrence add to 2,707,455, below the aggregate deductible, so the treaty recovers nothing for 2024 and no losses should be taken out as ceded.",
+   "It carries the trend error from part (c). With a trend of 1.025^11 and no recovery, the pure premium is 35,492,653 ÷ 20,493 = 1,732 and the indicated rate (1,732 + 244 + 138) ÷ 0.67 = 3,154, a change of about +31% on the current rate of 2,400."
+  ]
+ },
+ "q8c": {
+  "source_sha256": "0b5acbcbff555d092a2349867db91c268983a0a76826d8ae44aefa8827337f70",
+  "reviewed": false,
+  "errors": [
+   "Adding ln(1.25) to the intercept multiplies the odds of a claim by 1.25, not the probability. The question asks for a probability 25% higher: 1.25 × 0.04743 = 0.05928, where the answer has 0.05859. With 0.05928 the indicated premium is about 2,705 rather than 2,673.80."
+  ]
+ },
+ "q9c": {
+  "source_sha256": "2edfe8c1d37a437e0e8bf10664cb66998ae5897de9606c1e491c3c2f128a2517",
+  "reviewed": false,
+  "errors": [
+   "FMRC guarantees participants that the questionnaire won't be used to calculate their premium, so using the answers to refine segmentation for pricing (the second use) would break that promise. Segmentation from these answers can only serve uses outside pricing, such as marketing or product design."
+  ]
+ },
+ "q10b": {
+  "source_sha256": "bcaa1b64ac926186efcea204ea2de9dcf0aa11b0152ad2a584879de1f2362a7e",
+  "reviewed": false,
+  "errors": [
+   "The question asks about the short term. Simpleco's single rate is lower than Fluffco's rates for its higher-risk pets, so in the short term those customers leave and Fluffco's sales volume falls. The rise the answer describes comes later, once Simpleco raises its rate to cover its worse risks.",
+   "Fluffco's rates already match each group's expected costs, so losing the higher-risk pets lowers its premium volume rather than raising its margin. It is Simpleco whose results get worse."
+  ]
+ }
+}

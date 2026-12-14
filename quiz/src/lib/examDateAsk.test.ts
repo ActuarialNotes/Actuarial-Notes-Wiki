@@ -63,3 +63,31 @@ describe('the "Not now" record', () => {
     expect(() => saveSkipped('P', null)).not.toThrow()
   })
 })
+
+describe("Today's Not sure yet", () => {
+  it('puts the question off for the day it was said, and no longer', async () => {
+    const { loadSkippedToday, saveSkippedToday } = await import('./examDateAsk')
+    const store = memoryStore()
+    saveSkippedToday('CAS-5', '2026-12-14', store)
+    expect(loadSkippedToday('2026-12-14', store)).toEqual(['CAS-5'])
+    expect(loadSkippedToday('2026-12-15', store)).toEqual([])
+    expect(shouldAskExamDate({ ...base, status: 'in_progress', skipped: loadSkippedToday('2026-12-15', store) })).toBe(true)
+  })
+
+  it('keeps one day per exam, the latest', async () => {
+    const { EXAM_DATE_TODAY_SKIPPED_KEY, loadSkippedToday, saveSkippedToday } = await import('./examDateAsk')
+    const store = memoryStore()
+    saveSkippedToday('P', '2026-12-13', store)
+    saveSkippedToday('P', '2026-12-14', store)
+    saveSkippedToday('FM', '2026-12-14', store)
+    expect(JSON.parse(store.data.get(EXAM_DATE_TODAY_SKIPPED_KEY)!)).toEqual({ P: '2026-12-14', FM: '2026-12-14' })
+    expect(loadSkippedToday('2026-12-14', store).sort()).toEqual(['FM', 'P'])
+  })
+
+  it('reads anything unreadable as nothing put off', async () => {
+    const { parseSkippedDays } = await import('./examDateAsk')
+    expect(parseSkippedDays('not json')).toEqual({})
+    expect(parseSkippedDays('["P"]')).toEqual({})
+    expect(parseSkippedDays('{"P":3,"FM":"2026-12-14"}')).toEqual({ FM: '2026-12-14' })
+  })
+})

@@ -98,6 +98,7 @@ const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen')
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
 const ClassTodayRow = lazy(() => import('@/components/today/ClassTodayRow').then(m => ({ default: m.ClassTodayRow })))
 const SessionIntro = lazy(() => import('@/components/today/SessionIntro'))
+const ExamDateAsk = lazy(() => import('@/components/question/ExamDateAsk'))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
 
 /** The span the Analytics tile's figure covers, in days. */
@@ -399,6 +400,11 @@ export default function Dashboard() {
 
   // ── Days left ─────────────────────────────────────────────────────────────
   const daysLeft = targetDate ? daysBetween(today, targetDate) : null
+  const [dateAskFor, setDateAskFor] = useState<string | null>(null)
+  useEffect(() => {
+    if (exam.loading || !activeKey || targetDate || examProgress[activeKey] === 'completed') return
+    setDateAskFor(activeKey)
+  }, [exam.loading, activeKey, targetDate, examProgress])
   const examDay = targetDate ? new Date(`${targetDate}T00:00:00`) : null
   const dateLabel = examDay ? examDay.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : null
   const shortDate = examDay ? examDay.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null
@@ -590,6 +596,16 @@ export default function Dashboard() {
     )
   }
 
+  // When is your exam (lib/examDateAsk.ts): asked above the session while the
+  // exam in focus has no date, each day until it has one. Remembered by exam
+  // once asked, so saving the date doesn't take the card away before it says
+  // what it saved.
+  const dateAsk = dateAskFor && dateAskFor === activeKey && activeSyllabus ? (
+    <Suspense fallback={null}>
+      <ExamDateAsk key={activeKey} page={activeSyllabus} surface="today" className={cn('mb-2.5', dim)} />
+    </Suspense>
+  ) : null
+
   // The exam's class with Ami (docs/classes.md): one per exam, on demand, under the podcast.
   // How did the exam go (roadmap L18): asked once an exam date has gone by.
   const examPageFor = (key: string) => exam.exams.find(e => wikiExamIdToProgressKey(e.examId) === key)
@@ -653,7 +669,7 @@ export default function Dashboard() {
             <div className="flex items-start gap-10">
               <div className="w-full max-w-[460px] flex-1 basis-[380px]">
                 {debrief && <div className="mb-2.5">{debrief}</div>}
-                {outcomeNotice}{sessionCard}
+                {outcomeNotice}{dateAsk}{sessionCard}
                 <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('pt-4', dim)} />
                 {classRow}
               </div>
@@ -710,7 +726,7 @@ export default function Dashboard() {
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
               {debrief && <div className="pt-4">{debrief}</div>}
-              <div className="pt-4">{outcomeNotice}{sessionCard}</div>
+              <div className="pt-4">{outcomeNotice}{dateAsk}{sessionCard}</div>
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
               {classRow}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>

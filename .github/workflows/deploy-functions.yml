@@ -48,6 +48,8 @@ jobs:
           deploy delete-account
           deploy redeem-beta-code
           deploy research-ingest-url
+          # Listen's Pro voice. Needs the GOOGLE_CLOUD_TTS_API_KEY secret.
+          deploy google-cloud-tts
           # Called by pg_cron, which sends no user JWT: the function checks its own
           # x-cron-secret header instead, so the gateway's JWT check must be off.
           deploy daily-plan-email --no-verify-jwt

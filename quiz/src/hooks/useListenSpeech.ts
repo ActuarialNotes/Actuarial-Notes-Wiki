@@ -13,6 +13,8 @@ export interface ListenSpeech {
   status: ListenStatus
   activeIndex: number | null
   engine: ListenEngine
+  /** A Pro reader's voice couldn't be reached, so the browser's is reading. */
+  proUnavailable: boolean
   play: () => void
   pause: () => void
   resume: () => void
@@ -82,6 +84,7 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
   const [status, setStatus] = useState<ListenStatus>('idle')
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [engine, setEngine] = useState<ListenEngine>('browser')
+  const [proUnavailable, setProUnavailable] = useState(false)
 
   // Mutable refs so async callbacks always see current values without re-binding.
   const segmentsRef = useRef(segments)
@@ -278,6 +281,7 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
     } catch (err) {
       console.warn('Listen: cloud TTS failed, falling back to browser voice:', err)
       if (runId !== runIdRef.current) return
+      setProUnavailable(true)
       teardownAudio()
       startBrowser(runId, queue)
     }
@@ -412,5 +416,5 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
   // Stop any audio when the hook unmounts (popup close / mode exit / navigation).
   useEffect(() => () => { hardStop() }, [hardStop])
 
-  return { status, activeIndex, engine, play, pause, resume, stop, rewind, applyRate, skipForward, jumpTo }
+  return { status, activeIndex, engine, proUnavailable, play, pause, resume, stop, rewind, applyRate, skipForward, jumpTo }
 }

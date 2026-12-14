@@ -208,8 +208,12 @@ export const DESK_RECIPES = {
   examSealed: cue([paper(0, 0.15, 0.2, 2500, 1000), N(0.15, 0.18, 700, 500, 1, 0.22, 0.5, 'lowpass')]),
   /** Estimated grade shown: The envelope torn open. The debrief's grade. */
   gradeReveal: cue([...crackle(0, 0.3, 30, 0.22, 1500, 4500), ...bar('D4', 0.3, 0.5, 0.3)]),
-  /** New concepts listed: Cards dealt onto the desk. Before a quiz, each New concept. */
-  conceptDeal: cue([paper(0, 0.06, 0.18, 1200, 2600), knock(0.06, 0.2, 700), paper(0.12, 0.06, 0.16, 1200, 2600), knock(0.18, 0.18, 700)]),
+  /**
+   * New concepts listed: One card dealt onto the desk per New concept before a
+   * quiz. One card a play, unthrottled, so the run is as long as the list
+   * (`drawSchedule` paces it).
+   */
+  conceptDeal: cue([paper(0, 0.05, 0.18, 1200, 2600), knock(0.045, 0.2, 700)], { throttleMs: 0 }),
   /** Concept tapped in a question: An index tab lifted. A concept-mention button. */
   mentionTab: cue([N(0, 0.05, 1600, 2600, 1.2, 0.18, 0.3)]),
   /** Question info: A library card pulled from its pocket. Question info sheet. */

@@ -11,7 +11,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3940aa17687758037040143518bf366d64b0f5538898b3527c0f0c0dbb7587e2
+  content_hash: sha256:a73dbaaa74616c46755c6e0d96939e4db251ef80cff4ffc8daffaa6ac8917246
   sources: []
   open_findings: 0
   open_critical: 0
@@ -99,7 +99,12 @@ The fourth annual progress report on Hamilton's Climate Action Strategy, from th
 ## Priority Focus Area: Climate Justice
 - Co-Designing a Climate Justice Framework for Hamilton
     - Flooding damages homes, infrastructure and ecosystems; lower-income households and marginalized communities are hit hardest.
-    - Partnership agreements with 13 local organizations; all 13 submitted summary reports early in 2026, and the analysis is under way.
+    - In 2025 the OCCI finalized partnership agreements with 13 local organizations ('Partners') that support frontline populations, to engage them in co-designing a Climate Justice Framework for the equitable implementation of the Climate Action Strategy and other climate work.
+    - The engagement sessions aimed to understand how climate change affects each community and what it needs, identify barriers to taking part in climate programs, identify the core values that will inform the framework's guiding principles, and find the best ways for the City to engage and build trust.
+    - Partners chose their own methods: focus groups, tabling at events, webinars, surveys, and artmaking and gardening sessions.
+    - All 13 submitted summary reports early in 2026, and the analysis is under way; the Partners meet as a Community of Practice as the co-design goes on. The framework itself is not yet published.
+    - The OCCI works closely with the Hamilton Regional Indian Centre; the report treats Indigenous Peoples as Rights Holders distinct from other partners, and climate justice as tied to Indigenous justice.
+    - The Partners: YWCA, The ENRICH Project, Afro-Canadian Caribbean Association, ACORN Hamilton, Disability Justice Network of Ontario, Mishka Social Services, Hamilton Council on Aging (Age-Friendly Hamilton), Hamilton Community Legal Clinic, Hamilton Roundtable for Poverty Reduction, Immigrants Working Centre, Neighbour to Neighbour Food Centre, Niwasa Kendaaswin Teg, and the Hamilton Regional Indian Centre.
 - Hamilton's Light Rail Transit Project
     - Six new non-voting members from groups supporting frontline populations recruited to the LRT Sub-Committee.
 
@@ -159,4 +164,5 @@ The fourth annual progress report on Hamilton's Climate Action Strategy, from th
 - The next step is Council's direction to review and update the strategy and accelerate the net-zero by 2050 target.
 
 ## Sources
-- [Hamilton's Climate Action Strategy (City of Hamilton)](https://www.hamilton.ca/climatechange) — the City's page for the strategy, the address the report gives for its progress (page 25). The report itself was read from a copy of the PDF on 2026-12-14, all 67 pages (title page, table of contents, every section's text and Tables 1–6); its page headers name it Appendix A to Report PED26086. It is not the CCIAP implementation update (Appendix B), and no public link to this appendix was confirmed
+- [Hamilton's Climate Action Strategy (City of Hamilton)](https://www.hamilton.ca/climatechange) — the City's page for the strategy, the address the report gives for its progress (page 25). The report itself was read from a copy of the PDF on 2026-12-14, all 67 pages (title page, table of contents, every section's text and Tables 1–6); its page headers name it Appendix A to Report PED26086. It is not the CCIAP implementation update (Appendix B). The public copy is the eScribe document below
+- [Appendix A to Report PED26086 (City of Hamilton eScribe)](https://pub-hamilton.escribemeetings.com/filestream.ashx?DocumentId=503336) — the eScribe document the CARE project agreements link as the Climate Justice Framework. A copy saved from it on 2026-12-14 (sha256 4adfb068030f40c633db49cb0f1a9cc56129202dae6514bffd7c145044b161c7, 67 pages) is this report, Appendix A to Report PED26086; its Climate Justice section (pages 28–31) was read in full

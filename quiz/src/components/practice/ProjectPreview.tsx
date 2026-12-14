@@ -43,7 +43,7 @@ export function ProjectPreview({
         <PopupTitle id={titleId}>{examLabel ? `Projects for ${examLabel}` : 'Projects'}</PopupTitle>
       </div>
 
-      <ProjectDemo />
+      <ProjectDemo key={examKey ?? "none"} examKey={examKey} />
 
       {preview && <section className="flex flex-col gap-2 rounded-[18px] border-[1.5px] border-border p-4" data-testid="project-preview-exam">
         <h3 className="text-base font-bold">On {examLabel}</h3>

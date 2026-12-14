@@ -1,33 +1,32 @@
-// The Projects preview's demo (lib/projectDemo.ts): one invented reserving
-// case played through the four steps a project is worked in. Each step plays
-// for a few seconds and the next follows; the steps under the picture are
-// buttons, and pressing one plays that step from its start. With reduced
-// motion nothing moves or advances on its own: each step is a still picture,
-// shown when its button is pressed.
+// The Projects preview's demo (lib/projectDemo.ts): one invented case for the
+// exam in focus, played through the four steps a project is worked in. Each
+// step plays for a few seconds and the next follows; the steps under the
+// picture are buttons, and pressing one plays that step from its start. With
+// reduced motion nothing moves or advances on its own: each step is a still
+// picture, shown when its button is pressed.
 
 import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { PROJECT_LOOP } from '@/lib/projectPreview'
 import {
-  DEMO_AGES,
-  DEMO_SCENES,
-  DEMO_TRIANGLE,
   PROJECT_DEMO_STEP_MS,
+  demoCase,
+  demoScenes,
   demoSegment,
-  demoSelectionRange,
-  demoSelections,
-  demoUltimateFactor,
   nextDemoStep,
+  type DemoCase,
+  type DemoTable,
 } from '@/lib/projectDemo'
 import { cn } from '@/lib/utils'
 
 const at = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}s` })
-const fmt = (x: number) => x.toFixed(2)
 
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
 
-export function ProjectDemo() {
+export function ProjectDemo({ examKey }: { examKey: string | null }) {
+  const demo = useMemo(() => demoCase(examKey), [examKey])
+  const scenes = useMemo(() => demoScenes(demo), [demo])
   const still = useMemo(prefersReducedMotion, [])
   const [step, setStep] = useState(0)
   // Bumped on every move, so the scene and its piece of the bar start again
@@ -52,14 +51,14 @@ export function ProjectDemo() {
     <div className={cn('flex flex-col gap-3', still && 'project-demo-still')} data-testid="project-demo">
       <div
         role="img"
-        aria-label={DEMO_SCENES[step]}
+        aria-label={scenes[step]}
         className="relative h-[262px] overflow-hidden rounded-[18px] border-[1.5px] border-foreground"
       >
         <div key={play} className="project-demo-in absolute inset-0 p-[18px]" data-testid="project-demo-scene" data-step={PROJECT_LOOP[step].title}>
-          {step === 0 && <BriefScene />}
-          {step === 1 && <WorkScene />}
-          {step === 2 && <SubmitScene />}
-          {step === 3 && <ResultsScene />}
+          {step === 0 && <BriefScene brief={demo.brief} />}
+          {step === 1 && <WorkScene demo={demo} />}
+          {step === 2 && <SubmitScene submit={demo.submit} />}
+          {step === 3 && <ResultsScene results={demo.results} />}
         </div>
         <div className="absolute inset-x-[18px] bottom-2.5 flex gap-1" aria-hidden="true">
           {PROJECT_LOOP.map((s, i) => {
@@ -126,20 +125,20 @@ function Lines({ widths, className }: { widths: string[]; className?: string }) 
   )
 }
 
-function BriefScene() {
+function BriefScene({ brief }: { brief: DemoCase['brief'] }) {
   return (
     <>
       <div className="project-demo-rise mx-auto mt-1.5 flex w-60 flex-col gap-[7px] rounded-[10px] bg-foreground px-4 py-3.5 text-background" style={at(0.1)}>
         <div className="text-[13px] font-extrabold tracking-[0.12em]">MEMO</div>
-        <div className="text-[13px]">From: Head of Reserving</div>
-        <div className="text-sm font-bold leading-tight">Are our reserves for auto liability enough?</div>
+        <div className="text-[13px]">From: {brief.from}</div>
+        <div className="text-sm font-bold leading-tight">{brief.ask}</div>
         <Lines widths={['100%', '82%', '64%']} className="bg-background/25" />
       </div>
       <div className="project-demo-clip absolute bottom-[30px] right-[42px] flex items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-ground px-3 py-1 text-[13px] font-semibold" style={at(0.8)}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.3 3.3 0 014.7 4.7L10 18.3a1.7 1.7 0 01-2.3-2.3L15.5 8" />
         </svg>
-        claims.csv
+        {brief.file}
       </div>
     </>
   )
@@ -158,60 +157,82 @@ function Pill({ on, children }: { on?: boolean; children: ReactNode }) {
   )
 }
 
-function WorkScene() {
-  const selections = demoSelections()
-  const head = 'py-[2px] text-[13px] font-semibold'
-  // The triangle fills a cell at a time, then the selections under it.
-  let cell = 0
+function WorkScene({ demo }: { demo: DemoCase }) {
+  const { work } = demo
   return (
     <>
       <div className="mb-2 flex gap-1.5">
-        <Pill on>Spreadsheet</Pill>
-        <Pill>R</Pill>
-        <Pill>Python</Pill>
+        {demo.workspaces.map((w, i) => <Pill key={w} on={i === 0}>{w}</Pill>)}
       </div>
-      <div className="grid grid-cols-[62px_repeat(5,minmax(0,1fr))] gap-[3px] text-[13px] leading-[17px] tabular-nums">
+      {work.kind === 'table' ? <TableWork table={work.table} /> : <NotesWork heading={work.heading} points={work.points} />}
+    </>
+  )
+}
+
+function TableWork({ table }: { table: DemoTable }) {
+  const head = 'py-[2px] text-[13px] font-semibold'
+  const columns = { gridTemplateColumns: `max-content repeat(${table.columns.length}, minmax(0, 1fr))` }
+  // The table fills a cell at a time, then the result row under it.
+  let cell = 0
+  const done = 0.1 * table.rows.reduce((n, r) => n + r.cells.filter(c => c !== null).length, 0)
+  const selectAt = Math.min(1.3, done + 0.2)
+  return (
+    <>
+      <div className="grid gap-[3px] text-[13px] leading-[17px] tabular-nums" style={columns}>
         <div />
-        {[...DEMO_AGES, 'Tail'].map(a => <div key={a} className={cn(head, 'text-center')}>{a}</div>)}
-        {DEMO_TRIANGLE.map(row => (
-          <Row key={row.year} label={`AY ${row.year}`}>
-            {DEMO_AGES.map((_, age) =>
-              age < row.factors.length
-                ? <div key={age} className="project-demo-cell rounded-[3px] py-[2px] text-center" style={at(0.1 * ++cell)}>{fmt(row.factors[age])}</div>
-                : <div key={age} />,
+        {table.columns.map(a => <div key={a} className={cn(head, 'truncate text-center')}>{a}</div>)}
+        {table.rows.map(row => (
+          <Row key={row.label} label={row.label}>
+            {row.cells.map((c, i) =>
+              c === null
+                ? <div key={i} />
+                : <div key={i} className="project-demo-cell truncate rounded-[3px] py-[2px] text-center" style={at(0.1 * ++cell)}>{c}</div>,
             )}
-            <div />
           </Row>
         ))}
-        <Row label="Selected" strong>
-          {selections.map((f, i) => (
-            <div key={i} className="project-demo-select rounded-[3px] py-[2px] text-center font-bold" style={at(1.3 + i * 0.12)}>{fmt(f)}</div>
+        <Row label={table.result.label} strong>
+          {table.result.cells.map((c, i) => (
+            <div key={i} className="project-demo-select truncate rounded-[3px] py-[2px] text-center font-bold" style={at(selectAt + i * 0.12)}>{c}</div>
           ))}
         </Row>
       </div>
       <div className="project-demo-pop mt-2 rounded-lg border-[1.5px] border-foreground px-2.5 py-1 font-mono text-[13px] leading-[17px]" style={at(2.1)}>
-        12 to ultimate: =PRODUCT({demoSelectionRange()}) → {fmt(demoUltimateFactor(selections))}
+        {table.formula}
       </div>
     </>
+  )
+}
+
+function NotesWork({ heading, points }: { heading: string; points: string[] }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="text-[13px] font-bold">{heading}</div>
+      {points.map((p, i) => (
+        <div key={p} className="project-demo-rise flex items-start gap-2 text-[13px] leading-snug" style={at(0.2 + i * 0.45)}>
+          <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-foreground" />
+          {p}
+        </div>
+      ))}
+    </div>
   )
 }
 
 function Row({ label, strong, children }: { label: string; strong?: boolean; children: ReactNode }) {
   return (
     <>
-      <div className={cn('whitespace-nowrap py-[2px] text-[13px]', strong ? 'font-bold' : 'font-medium')}>{label}</div>
+      <div className={cn('whitespace-nowrap py-[2px] pr-1 text-[13px]', strong ? 'font-bold' : 'font-medium')}>{label}</div>
       {children}
     </>
   )
 }
 
-function SubmitScene() {
+function SubmitScene({ submit }: { submit: DemoCase['submit'] }) {
   return (
     <div className="flex flex-col items-center">
       <div className="project-demo-send flex w-[170px] flex-col gap-1.5 rounded-lg bg-foreground p-3 text-background">
-        <div className="text-[13px] font-extrabold">Reserve review</div>
+        <div className="text-[13px] font-extrabold">{submit.title}</div>
         <div className="flex items-center gap-2 rounded-md border-[1.5px] border-background px-1.5 py-1 text-[13px] font-semibold">
-          Indicated reserve
+          {submit.figure}
           <span className="h-1.5 flex-1 rounded-full bg-background/40" />
         </div>
         <Lines widths={['100%', '86%', '70%']} className="bg-background/25" />
@@ -237,16 +258,18 @@ function Mark({ tone, delay, children }: { tone: 'correct' | 'partial'; delay: n
   )
 }
 
-function ResultsScene() {
+function ResultsScene({ results }: { results: DemoCase['results'] }) {
   const row = 'flex items-center gap-2.5 text-sm'
   return (
     <div className="flex flex-col gap-[9px]">
       <div className="text-[13px] font-bold">Results</div>
-      <div className={row}><Mark tone="correct" delay={0.4}>✓</Mark>Development factors</div>
-      <div className={row}><Mark tone="correct" delay={0.8}>✓</Mark>Indicated reserve</div>
-      <div className={row}><Mark tone="partial" delay={1.2}>½</Mark>Report</div>
-      <div className="project-demo-pop mt-1 rounded-xl border-[1.5px] border-foreground px-3 py-2.5 text-[13px] leading-snug" style={at(1.7)}>
-        <span className="font-bold">Examiner’s notes.</span> The data hid a change in case reserving in 2021. You found it.
+      {results.checks.map((c, i) => (
+        <div key={c.label} className={row}>
+          <Mark tone={c.mark} delay={0.4 * (i + 1)}>{c.mark === 'correct' ? '✓' : '½'}</Mark>{c.label}
+        </div>
+      ))}
+      <div className="project-demo-pop mt-1 rounded-xl border-[1.5px] border-foreground px-3 py-2.5 text-[13px] leading-snug" style={at(0.4 * results.checks.length + 0.5)}>
+        <span className="font-bold">Examiner’s notes.</span> {results.note}
       </div>
     </div>
   )

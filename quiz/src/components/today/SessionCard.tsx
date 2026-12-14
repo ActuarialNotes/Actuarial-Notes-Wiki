@@ -72,6 +72,8 @@ export interface SessionCardProps {
   pace?: { to: string; dateLabel: string | null }
   /** The daily podcast's button, the secondary action under Start. Not on another day's plan. */
   listen?: ReactNode
+  /** The week row, drawn under the card's title: the days to pick a plan from. */
+  week?: ReactNode
   /**
    * Ticks new since Today was last on screen (`hooks/useDoneReveal.ts`), each
    * key's place in the run: `<step kind>:<item key>`, and `session` for the
@@ -91,7 +93,7 @@ export interface SessionReading {
 
 export function SessionCard({
   view, onLength, onStart, onWrapUp, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, reveal, className,
+  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, week, reveal, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
@@ -131,6 +133,8 @@ export function SessionCard({
           </Button>
         )}
       </div>
+
+      {week}
 
       {/* One bar for the whole session, filling as its items are got right. */}
       <div aria-hidden="true" className={cn('h-2 overflow-hidden rounded bg-border transition-opacity', dim && 'opacity-30')}>
@@ -276,8 +280,8 @@ function BackToToday({ onToday, className }: { onToday: () => void; className?: 
  * what fills a day before it comes (`upgradeTo`).
  */
 export function DayNoteCard({
-  title, note, onToday, upgradeTo, className,
-}: { title: string; note: string; onToday: () => void; upgradeTo?: string; className?: string }) {
+  title, note, onToday, upgradeTo, week, className,
+}: { title: string; note: string; onToday: () => void; upgradeTo?: string; week?: ReactNode; className?: string }) {
   return (
     <section
       aria-label={title}
@@ -285,6 +289,7 @@ export function DayNoteCard({
       className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
     >
       <h1 className="flex min-h-9 items-center text-xl font-bold lg:min-h-10 lg:text-[26px]">{title}</h1>
+      {week}
       <p className="text-[17px] leading-normal">{note}</p>
       {upgradeTo && (
         <Link to={upgradeTo} data-testid="today-plan-ahead" className={cn(buttonVariants({ size: 'main' }), 'w-full')}>

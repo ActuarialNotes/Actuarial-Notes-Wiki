@@ -1,121 +1,228 @@
-// The pictures on About's pages (lib/about.ts). One visual language for all
-// of them: a few large shapes, solid ink for the thing the page is about, a
-// thick outline for what sits behind or beside it, the level shades only where
-// a level is meant (style guide §13.2). No thin lines, arrows or words: the
-// page beside each picture says what it shows, so every picture is decorative
-// and hidden from a screen reader. Cut-outs are masks, never a fill in the
-// ground colour, so a picture reads on any surface.
+// The pictures on About's pages (lib/about.ts): a flowchart over each page,
+// and on How it works a small symbol beside each section (below). Ink and ground
+// only, as every figure in the app is drawn; the level squares wear the
+// levels' own shades (style guide §13.2). Each picture is decorative: its page
+// says everything it shows, so it is hidden from a screen reader.
 
-import type { CSSProperties, ReactElement, ReactNode } from 'react'
-import type { AboutSectionId } from '@/lib/about'
+import type { ReactElement, ReactNode } from 'react'
 import type { PlaceId } from '@/lib/places'
 import { PlaceIcon } from '@/components/nav/Places'
 import { ProfileRing } from '@/components/nav/ProfileButton'
 import { LevelSquare } from '@/components/LevelSquare'
+import { BookOpen, FileSearch, GitPullRequest, Layers, Wrench, type LucideIcon } from 'lucide-react'
+import type { AboutSectionId } from '@/lib/about'
 
 const INK = 'currentColor'
-/** The outline weight every picture shares, in its own viewBox units. */
-const RULE = 6
+const LABEL = { fontSize: 12, fontWeight: 600, fill: INK, textAnchor: 'middle' as const, dominantBaseline: 'central' as const }
+const SMALL = { ...LABEL, fontSize: 11, fontWeight: 500 }
 
-/** A page's picture: a strip across the top of the page, never taller than a phone's thumb reach. */
-function Figure({ children }: { children: ReactNode }) {
+function Figure({ viewBox, children }: { viewBox: string; children: ReactNode }) {
   return (
-    <svg viewBox="0 0 320 112" width="100%" fill={INK} stroke="none" aria-hidden="true" className="block max-h-[132px] text-foreground">
+    <svg viewBox={viewBox} width="100%" fill="none" stroke={INK} strokeWidth={1.5} aria-hidden="true" className="block text-foreground">
+      <defs>
+        <marker id="about-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill={INK} stroke="none" />
+        </marker>
+      </defs>
       {children}
     </svg>
   )
 }
 
-/** A page with its corner turned, as Learn's picture draws it, `w` wide. */
-function Page({ x, y, w, h, outline = false, style }: {
-  x: number; y: number; w: number; h: number; outline?: boolean; style?: CSSProperties
+/** The size of an icon inside a box, and the room it takes on the box's left. */
+const ICON = 14
+const ICON_ROOM = 34
+
+/**
+ * A rounded box with its label in the middle; `solid` fills it with ink. An
+ * `icon` sits at the box's left and the label is centred in the room after it.
+ */
+function Box({ x, y, w, h, label, solid = false, dashed = false, icon: Icon }: {
+  x: number; y: number; w: number; h: number; label: string; solid?: boolean; dashed?: boolean; icon?: LucideIcon
 }) {
-  const fold = w * 0.3
-  const notch = fold + w * 0.08
-  const body = `M${x} ${y}H${x + w - notch}V${y + notch}H${x + w}V${y + h}H${x}z`
-  const corner = `M${x + w - fold} ${y}L${x + w} ${y + fold}H${x + w - fold}z`
-  if (outline) {
-    const i = RULE / 2
-    return <path d={`M${x + i} ${y + i}H${x + w - fold}L${x + w - i} ${y + fold}V${y + h - i}H${x + i}z`} fill="none" stroke={INK} strokeWidth={RULE} strokeLinejoin="round" style={style} />
-  }
-  return <g style={style}><path d={body} /><path d={corner} /></g>
-}
-
-/** A solid chevron pointing right: the one way a picture says "then". */
-function Then({ x, y }: { x: number; y: number }) {
-  return <path d={`M${x} ${y - 14}L${x + 10} ${y - 14}L${x + 22} ${y}L${x + 10} ${y + 14}L${x} ${y + 14}L${x + 12} ${y}z`} />
-}
-
-/** What: a syllabus, its objectives, their concepts. */
-function WhatVisual() {
+  const textX = Icon ? x + (ICON_ROOM + w - 10) / 2 : x + w / 2
   return (
-    <Figure>
-      <rect x={40} y={0} width={240} height={28} rx={14} />
-      <rect x={40} y={40} width={112} height={24} rx={12} />
-      <rect x={168} y={40} width={112} height={24} rx={12} />
-      {[40, 104, 168, 232].map(x => (
-        <rect key={x} x={x + RULE / 2} y={76 + RULE / 2} width={48 - RULE} height={36 - RULE} rx={8} fill="none" stroke={INK} strokeWidth={RULE} />
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={h / 2.5} fill={solid ? INK : 'none'} strokeDasharray={dashed ? '4 3' : undefined} />
+      {Icon && (
+        <Icon
+          x={x + 14}
+          y={y + (h - ICON) / 2}
+          width={ICON}
+          height={ICON}
+          strokeWidth={2}
+          className={solid ? 'text-ground' : 'text-foreground'}
+        />
+      )}
+      <text x={textX} y={y + h / 2} {...LABEL} stroke="none" className={solid ? 'fill-ground' : undefined}>{label}</text>
+    </g>
+  )
+}
+
+function Arrow({ d, dashed = false }: { d: string; dashed?: boolean }) {
+  return <path d={d} markerEnd="url(#about-arrow)" strokeWidth={2} strokeDasharray={dashed ? '4 3' : undefined} />
+}
+
+/** A page with a folded corner, its label inside. */
+function Doc({ x, y, label }: { x: number; y: number; label: string }) {
+  return (
+    <g>
+      <path d={`M${x} ${y}h56l18 18v76h-74z`} />
+      <path d={`M${x + 56} ${y}v18h18`} />
+      {[34, 46, 58].map(dy => <path key={dy} d={`M${x + 12} ${y + dy}h50`} strokeWidth={1} />)}
+      <text x={x + 37} y={y + 80} {...LABEL} stroke="none">{label}</text>
+    </g>
+  )
+}
+
+/** The notes, linked: a syllabus, its objectives, their concepts, and what each concept leads to. */
+function WhatVisual() {
+  const concepts = [52, 138, 212, 298]
+  return (
+    <Figure viewBox="0 0 350 232">
+      <Box x={105} y={4} w={140} h={34} label="Exam syllabus" solid />
+      <Arrow d="M175 38L95 72" />
+      <Arrow d="M175 38L255 72" />
+      <Box x={40} y={74} w={110} h={30} label="Objective" />
+      <Box x={200} y={74} w={110} h={30} label="Objective" />
+      {concepts.map((cx, i) => (
+        <g key={cx}>
+          <Arrow d={`M${i < 2 ? 95 : 255} 104L${cx} 138`} />
+          <Box x={cx - 32} y={140} w={64} h={26} label="Concept" />
+          <Arrow d={`M${cx} 166V194`} dashed />
+        </g>
+      ))}
+      <Box x={10} y={196} w={330} h={32} label="Readings and practice questions" />
+    </Figure>
+  )
+}
+
+/** The four places, then a concept's level going up on right answers and back down with time. */
+function HowItWorksVisual() {
+  const places = ['Today', 'Learn', 'Practice', 'Apply']
+  // Forgotten, New, Level 1, Level 2, Level 3, left to right.
+  const xs = [10, 75, 140, 205, 270]
+  const names = ['Forgotten', 'New', 'Level 1', 'Level 2', 'Level 3']
+  const mid = (i: number) => xs[i]! + 20
+  const up = (a: number, b: number) => `M${mid(a) + 6} 118Q${(mid(a) + mid(b)) / 2} 96 ${mid(b) - 6} 118`
+  const down = (a: number, b: number, depth: number) => `M${mid(a)} 192Q${(mid(a) + mid(b)) / 2} ${192 + depth} ${mid(b)} 192`
+  return (
+    <Figure viewBox="0 0 350 244">
+      {places.map((p, i) => (
+        <g key={p}>
+          <Box x={i * 89} y={4} w={78} h={34} label={p} solid={i === 0} />
+          {i < 3 && <Arrow d={`M${i * 89 + 79} 21h8`} />}
+        </g>
+      ))}
+      <text x={175} y={82} {...SMALL} stroke="none">Right answer: up a level</text>
+      <Arrow d={up(1, 2)} />
+      <Arrow d={up(2, 3)} />
+      <Arrow d={up(3, 4)} />
+      <rect x={xs[0]} y={122} width={40} height={40} rx={6} strokeDasharray="4 3" />
+      <rect x={xs[1]} y={122} width={40} height={40} rx={6} style={{ stroke: 'hsl(var(--border))' }} />
+      <rect x={xs[2]} y={122} width={40} height={40} rx={6} stroke="none" style={{ fill: 'hsl(var(--level-1))' }} />
+      <rect x={xs[3]} y={122} width={40} height={40} rx={6} stroke="none" style={{ fill: 'hsl(var(--level-2))' }} />
+      <rect x={xs[4]} y={122} width={40} height={40} rx={6} fill={INK} stroke="none" />
+      {names.map((n, i) => <text key={n} x={mid(i)} y={178} {...SMALL} stroke="none">{n}</text>)}
+      <Arrow d={down(4, 3, 26)} dashed />
+      <Arrow d={down(3, 2, 26)} dashed />
+      <Arrow d={down(2, 0, 50)} dashed />
+      <text x={(mid(4) + mid(3)) / 2} y={220} {...SMALL} stroke="none">30 days</text>
+      <text x={(mid(3) + mid(2)) / 2} y={220} {...SMALL} stroke="none">14 days</text>
+      <text x={(mid(2) + mid(0)) / 2} y={232} {...SMALL} stroke="none">7 days</text>
+    </Figure>
+  )
+}
+
+/**
+ * How it's made, as one flow down the page: the official PDFs read into the
+ * notes, the notes built into the app. Beside each step, what else goes into
+ * it. The numbers are the page's own numbered steps.
+ */
+function HowItsMadeVisual() {
+  const steps = ['Official PDFs', 'The notes on GitHub', 'The app']
+  const sides: { y: number; label: string; to: number }[] = [
+    { y: 104, label: 'Written with AI', to: 136 },
+    { y: 152, label: 'An agent reviews', to: 154 },
+    { y: 250, label: 'Tests run', to: 264 },
+  ]
+  const arrowLabel = { ...SMALL, textAnchor: 'start' as const }
+  return (
+    <Figure viewBox="0 0 350 290">
+      {steps.map((label, i) => (
+        <g key={label}>
+          <circle cx={18} cy={24 + i * 120} r={14} fill={i === 2 ? INK : 'none'} />
+          <text x={18} y={24 + i * 120} {...LABEL} stroke="none" className={i === 2 ? 'fill-ground' : undefined}>{i + 1}</text>
+          <Box x={42} y={4 + i * 120} w={170} h={40} label={label} solid={i === 2} />
+        </g>
+      ))}
+      <Arrow d="M127 44V120" />
+      <text x={136} y={82} {...arrowLabel} stroke="none">Read by a script</text>
+      <Arrow d="M127 164V240" />
+      <text x={136} y={208} {...arrowLabel} stroke="none">Built from the notes</text>
+      {sides.map(side => (
+        <g key={side.label}>
+          <Box x={236} y={side.y} w={110} h={32} label={side.label} dashed />
+          <Arrow d={`M236 ${side.y + 16}L216 ${side.to}`} dashed />
+        </g>
       ))}
     </Figure>
   )
 }
 
-/** How it's made: the official PDF, then the notes, then the app. */
-function HowItsMadeVisual() {
-  return (
-    <Figure>
-      <Page x={24} y={12} w={64} h={88} />
-      <Then x={104} y={56} />
-      <Page x={140} y={12} w={56} h={76} style={{ fill: 'hsl(var(--level-1))' }} />
-      <Page x={150} y={18} w={56} h={76} style={{ fill: 'hsl(var(--level-2))' }} />
-      <Page x={160} y={24} w={56} h={76} />
-      <Then x={232} y={56} />
-      <mask id="about-made-phone">
-        <rect x={262} y={8} width={52} height={96} rx={12} fill="white" />
-        <rect x={278} y={90} width={20} height={5} rx={2.5} fill="black" />
-      </mask>
-      <rect x={262} y={8} width={52} height={96} rx={12} mask="url(#about-made-phone)" />
-    </Figure>
-  )
-}
-
-/** How it's checked: the page held to its source, and fact checked. */
+/** A page checked against its source is fact checked; an edit marks it for a re-check. */
 function HowItsCheckedVisual() {
   return (
-    <Figure>
-      <Page x={20} y={12} w={64} h={88} />
-      <rect x={104} y={44} width={36} height={8} rx={4} />
-      <rect x={104} y={60} width={36} height={8} rx={4} />
-      <Page x={160} y={12} w={64} h={88} outline />
-      <mask id="about-checked-tick">
-        <circle cx={272} cy={56} r={36} fill="white" />
-        <path d="M256 57l11 11 21-23" fill="none" stroke="black" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
-      </mask>
-      <circle cx={272} cy={56} r={36} mask="url(#about-checked-tick)" />
+    <Figure viewBox="0 0 350 236">
+      <Doc x={24} y={4} label="Page" />
+      <Doc x={252} y={4} label="Source" />
+      <path d="M108 50H242" markerEnd="url(#about-arrow)" markerStart="url(#about-arrow)" />
+      <text x={175} y={38} {...SMALL} stroke="none">Checked against</text>
+      <g>
+        <rect x={10} y={146} width={150} height={36} rx={18} fill={INK} />
+        <circle cx={34} cy={164} r={8} className="fill-ground" stroke="none" />
+        <path d="M30 164l3 3 5-6" strokeWidth={2} />
+        <text x={96} y={164} {...LABEL} stroke="none" className="fill-ground">Fact checked</text>
+      </g>
+      <Box x={190} y={146} w={150} h={36} label="Re-check needed" dashed />
+      <Arrow d="M110 144Q175 112 240 144" />
+      <text x={175} y={118} {...SMALL} stroke="none">Any edit</text>
+      <Arrow d="M240 184Q175 216 110 184" />
+      <text x={175} y={222} {...SMALL} stroke="none">Checked again</text>
     </Figure>
   )
 }
 
-/** The fact-check agent: a page under the glass, the source read beside it. */
+/** One run of the fact-check agent, top to bottom, with the two checks beside it. */
 function FactCheckAgentVisual() {
+  const steps: [string, LucideIcon][] = [
+    ['Pick the batch', Layers],
+    ['Read the page and record', BookOpen],
+    ['Check against the source', FileSearch],
+    ['Fix, or record an issue', Wrench],
+    ['Pull request', GitPullRequest],
+  ]
   return (
-    <Figure>
-      <mask id="about-agent-page">
-        <rect x={0} y={0} width={320} height={112} fill="white" />
-        <circle cx={104} cy={62} r={34} fill="black" />
-      </mask>
-      <g mask="url(#about-agent-page)"><Page x={52} y={8} w={72} h={96} /></g>
-      <circle cx={104} cy={62} r={26} fill="none" stroke={INK} strokeWidth={RULE + 2} />
-      <rect x={122} y={80} width={34} height={14} rx={7} transform="rotate(45 122 80)" />
-      <Page x={200} y={8} w={72} h={96} outline />
+    <Figure viewBox="0 0 352 300">
+      {steps.map(([label, icon], i) => (
+        <g key={label}>
+          <circle cx={18} cy={22 + i * 62} r={14} fill={i === 4 ? INK : 'none'} />
+          <text x={18} y={22 + i * 62} {...LABEL} stroke="none" className={i === 4 ? 'fill-ground' : undefined}>{i + 1}</text>
+          <Box x={42} y={4 + i * 62} w={196} h={36} label={label} icon={icon} solid={i === 4} />
+          {i < 4 && <Arrow d={`M140 ${40 + i * 62}V${64 + i * 62}`} />}
+        </g>
+      ))}
+      <path d="M238 146H252" strokeDasharray="3 3" />
+      <Box x={252} y={132} w={98} h={28} label="Solve it first" dashed />
+      <path d="M238 270H252" strokeDasharray="3 3" />
+      <Box x={252} y={256} w={98} h={28} label="Checked again" dashed />
     </Figure>
   )
 }
 
-// How it works draws no picture over the page: each of its sections has a
-// small one beside it (`HowItWorksIcon`, below), in the same language.
-const VISUALS: Partial<Record<AboutSectionId, () => ReactElement>> = {
+const VISUALS: Record<AboutSectionId, () => ReactElement> = {
   'what': WhatVisual,
+  'how-it-works': HowItWorksVisual,
   'how-its-made': HowItsMadeVisual,
   'how-its-checked': HowItsCheckedVisual,
   'fact-check-agent': FactCheckAgentVisual,
@@ -123,7 +230,7 @@ const VISUALS: Partial<Record<AboutSectionId, () => ReactElement>> = {
 
 export function AboutVisual({ id }: { id: AboutSectionId }) {
   const Visual = VISUALS[id]
-  return Visual ? <Visual /> : null
+  return <Visual />
 }
 
 // ── How it works: the app's own symbols ─────────────────────────────────────

@@ -9,6 +9,7 @@ import { ArrowUpDown, ChevronRight, Columns3 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CheckMark } from '@/components/CheckMark'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { PriceTag } from '@/components/store/StoreCards'
 import { STORE_SELLERS } from '@/data/storeCatalog'
 import { STUDY_KIND_LABEL, formatPrice, type StoreItem, type StudyKind } from '@/lib/store'
 import {
@@ -72,7 +73,7 @@ export function KitChooser({
       <div data-testid="store-kit-chooser" className="contents">
         <div className="space-y-1">
           <PopupTitle id={titleId}>{title}</PopupTitle>
-          <p className="text-sm text-foreground">
+          <p className="text-[15px]">
             {id === 'calculator' ? `${n} allowed in the exam room. Which one will you use?` : `${n} ${n === 1 ? 'option' : 'options'}. Which one will you use?`}
           </p>
         </div>
@@ -92,7 +93,7 @@ export function KitChooser({
               onClick={() => setSort(sort === 'price' ? 'shelf' : 'price')}
               aria-pressed={sort === 'price'}
               data-sound="select"
-              className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-full px-2 text-[15px] font-semibold transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowUpDown className="h-3.5 w-3.5" aria-hidden />
               {sort === 'price' ? 'Lowest price first' : 'By kind'}
@@ -126,8 +127,8 @@ export function KitChooser({
                 picked={pending === item.id}
                 label={item.name}
                 onPick={() => setPending(item.id)}
-                kind={item.type === 'study' ? STUDY_KIND_LABEL[item.study.kind] : undefined}
                 price={range}
+                priceIsTag={!!span}
                 detail={seller?.name}
                 bar={scale ? bar : undefined}
                 onOpen={() => onOpen(item)}
@@ -136,7 +137,7 @@ export function KitChooser({
             )
           })}
           {other && <Option picked={pending === KIT_OWN} label={other} onPick={() => setPending(KIT_OWN)} />}
-          {items.length === 0 && <p className="py-4 text-center text-sm text-foreground">Nothing of this kind for this exam.</p>}
+          {items.length === 0 && <p className="py-4 text-center text-[15px]">Nothing of this kind for this exam.</p>}
         </div>
 
         <div className="sticky -bottom-7 -mx-5 flex flex-wrap items-center gap-2 border-t border-border bg-ground px-5 pb-7 pt-3 sm:-bottom-6 sm:-mx-6 sm:px-6 sm:pb-6">
@@ -145,7 +146,7 @@ export function KitChooser({
               type="button"
               onClick={() => onCompare(compare, title)}
               data-testid={id === 'learn' ? 'store-compare' : `store-compare-${id}`}
-              className="inline-flex h-12 items-center gap-2 rounded-full border-[1.5px] border-foreground px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Columns3 className="h-4 w-4" aria-hidden />
               Compare {n}
@@ -155,7 +156,7 @@ export function KitChooser({
             <button
               type="button"
               onClick={() => onPick(null)}
-              className="inline-flex h-12 items-center px-3 text-sm font-semibold text-foreground transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-12 items-center px-3 text-[15px] font-semibold transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Clear choice
             </button>
@@ -165,7 +166,7 @@ export function KitChooser({
             onClick={confirm}
             disabled={!changed || pending === null}
             data-testid="store-kit-choose"
-            className="ml-auto inline-flex h-12 min-w-[9rem] flex-1 items-center justify-center rounded-full bg-foreground px-5 text-base font-semibold text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
+            className="ml-auto inline-flex h-12 min-w-[9rem] flex-1 items-center justify-center rounded-full bg-foreground px-5 text-base font-semibold text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground"
           >
             {changed ? 'Use this one' : pending === null ? 'Pick one above' : 'Chosen'}
           </button>
@@ -188,7 +189,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       data-sound="select"
       className={cn(
         'inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        on ? 'border-[1.5px] border-foreground bg-foreground text-ground' : 'border-[1.5px] border-foreground text-foreground hover:bg-foreground/10',
+        on ? 'bg-pick text-pick-foreground' : 'border border-border hover:bg-accent',
       )}
     >
       {children}
@@ -201,8 +202,8 @@ function Option({
   picked,
   label,
   onPick,
-  kind,
   price,
+  priceIsTag = true,
   detail,
   bar,
   onOpen,
@@ -211,8 +212,9 @@ function Option({
   picked: boolean
   label: string
   onPick: () => void
-  kind?: string
   price?: string
+  /** A price, drawn as a tag; false for words in its place ("Discontinued"). */
+  priceIsTag?: boolean
   detail?: ReactNode
   bar?: { left: number; width: number } | null
   onOpen?: () => void
@@ -232,17 +234,14 @@ function Option({
         {picked ? (
           <CheckMark className="mt-0.5 h-5 w-5 shrink-0 text-foreground" />
         ) : (
-          <span aria-hidden className="mt-0.5 h-5 w-5 shrink-0 rounded-full border-[1.5px] border-foreground" />
+          <span aria-hidden className="mt-0.5 h-5 w-5 shrink-0 rounded-full border-[1.5px] border-border" />
         )}
         <span className="min-w-0 flex-1 space-y-1">
-          {kind && <span className="block text-[13px] font-semibold uppercase tracking-wider">{kind}</span>}
-          <span className="block text-sm font-semibold leading-snug">{label}</span>
-          {(detail || price) && (
-            <span className="flex flex-wrap justify-between gap-x-3 text-[13px]">
-              <span>{detail}</span>
-              {price && <span className="font-semibold tabular-nums">{price}</span>}
-            </span>
-          )}
+          <span className="flex items-start justify-between gap-3">
+            <span className="text-[15px] font-semibold leading-snug">{label}</span>
+            {price && (priceIsTag ? <PriceTag>{price}</PriceTag> : <span className="shrink-0 text-[13px] font-semibold">{price}</span>)}
+          </span>
+          {detail && <span className="block text-[13px]">{detail}</span>}
           {bar !== undefined && (
             <span className="relative block h-1 rounded-full bg-border" aria-hidden>
               {bar && (
@@ -258,7 +257,7 @@ function Option({
           onClick={onOpen}
           aria-label={`What the seller says about ${label}`}
           data-testid={testId}
-          className="flex w-11 shrink-0 items-center justify-center rounded-r-2xl text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="flex w-11 shrink-0 items-center justify-center rounded-r-2xl transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <ChevronRight className="h-4 w-4" aria-hidden />
         </button>

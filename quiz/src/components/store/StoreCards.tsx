@@ -1,31 +1,30 @@
-// The Store's cards — one shape per aisle, so a shelf reads at a glance:
+// The Store's cards — one shape per aisle, so a shelf reads at a glance, all
+// of them outlined tiles on the one ground (style guide §13.1):
 //
-//   • a registration is a **ticket**: the exam's logo, the fee, and a stub
-//     torn off along a perforation saying when the window is and how long is
-//     left to register;
-//   • a study material or a calculator is a **product card**: its picture on
-//     the exam's wash, its name, who sells it, and its price;
+//   • a registration is a **row**: the exam's logo, its name, the fee and one
+//     line saying where registration stands;
+//   • a study material or a calculator is a **product card**: its picture,
+//     its name, who sells it, and its price;
 //   • a textbook is its **cover**, from the vault's own resource page, bound
 //     into a book.
 //
-// The whole card is the target — it opens the product sheet, where everything
-// the seller says about it is laid out — and nothing on a card is a second
-// control. Facts are text, not pills (style guide §7.2a), except the exam
-// tiles, which are the ladder's own colour chips.
+// A card says only what a reader picks by — the name, the seller, the price.
+// The rest (the kind, the reviews, the sitting's dates, an edition) is on the
+// product sheet the whole card opens: nothing on a card is a second control.
+// The price is a **tag** (`PriceTag`), the one thing on a card with a
+// highlight behind it, so a shelf can be read down its prices. Facts are text, not pills (style guide §7.2a), except the exam
+// logos, the one place an exam's colour shows.
 
-import { CalendarDays, Hourglass, MessageSquareQuote } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { CheckMark } from '@/components/CheckMark'
+import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 import { ArtStage, CalculatorPicture, StudyArt, TextbookArt } from '@/components/store/ProductArt'
 import { SellerLogo } from '@/components/store/SellerLogo'
-import { formatSittingDate } from '@/data/examSittings'
 import { STORE_SELLERS } from '@/data/storeCatalog'
 import {
   STUDY_KIND_LABEL,
-  artAccentStyle,
   dayLabel,
   formatPrice,
-  inDays,
   priceSummary,
   registrationStatus,
   storeExam,
@@ -33,15 +32,16 @@ import {
   type StoreItem,
 } from '@/lib/store'
 import { cn } from '@/lib/utils'
-import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 
-/** The number of days left at which a registration deadline turns amber — due soon (§4.1). */
+/** The number of days left at which a registration deadline is printed in bold — due soon. */
 export const DEADLINE_SOON_DAYS = 14
 
-/** Every card is an outlined tile on the one ground (style guide §13.1); the whole tile is the target. */
 const CARD = cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'group relative w-full overflow-hidden text-left')
 
-/** The exams a product is for, as a row of the ladder's own tiles. */
+/** The picture's place on a card: a column on a phone, the top of the card from `sm`. */
+const STAGE = 'w-28 shrink-0 self-stretch border-r border-border sm:aspect-[16/10] sm:w-full sm:border-b sm:border-r-0'
+
+/** The exams a product is for, as a row of the ladder's own logos. */
 export function ExamChips({ exams, max = 4, size = 'xs', className }: { exams: readonly string[]; max?: number; size?: 'xs' | 'sm'; className?: string }) {
   if (exams.length === 0) return null
   const shown = exams.slice(0, max)
@@ -51,39 +51,54 @@ export function ExamChips({ exams, max = 4, size = 'xs', className }: { exams: r
       {shown.map(key => (
         <ExamLogo key={key} examKey={key} size={size} />
       ))}
-      {more > 0 && <span className="text-[13px] font-medium text-foreground">+{more}</span>}
+      {more > 0 && <span className="text-[13px] font-medium">+{more}</span>}
       <span className="sr-only">For {exams.map(key => storeExam(key)?.name ?? key).join(', ')}</span>
     </span>
   )
 }
 
-/** The price a card prints: "$199", or "From $149" over several — or a fee paid in parts, part by part. */
+/**
+ * A price as a tag: large and bold on a light highlight, so it reads first.
+ * `from` puts a small "from" before it, for a product sold at several prices.
+ */
+export function PriceTag({ children, from, className }: { children: React.ReactNode; from?: boolean; className?: string }) {
+  return (
+    <span
+      className={cn(
+        'inline-flex shrink-0 items-baseline gap-1 whitespace-nowrap rounded-full bg-foreground/[0.1] px-3 py-1 text-[17px] font-bold leading-none tabular-nums',
+        className,
+      )}
+    >
+      {from && <span className="text-[13px] font-semibold">from</span>}
+      {children}
+    </span>
+  )
+}
+
+/** The price a card prints: "$199", or "from $149" over several — or a fee paid in parts, part by part. */
 export function CardPrice({ item, className }: { item: StoreItem; className?: string }) {
   // PCPA's exam and project are paid for separately, months apart: "$300 +
   // $700" says so where a $1,000 total would read as one payment.
   if (item.type === 'registration' && item.registration.fee.parts.length > 1) {
     return (
-      <span className={cn('whitespace-nowrap text-sm font-bold tabular-nums tracking-tight', className)}>
+      <PriceTag className={className}>
         {item.registration.fee.parts.map(p => formatPrice({ amount: p.amount, currency: 'USD' })).join(' + ')}
-      </span>
+      </PriceTag>
     )
   }
   const summary = priceSummary(item.prices)
   if (!summary) return null
   return (
-    <span className={cn('flex items-baseline gap-1 whitespace-nowrap', className)}>
-      {summary.from && <span className="text-[13px] font-medium text-foreground">From</span>}
-      <span className="text-base font-bold tabular-nums tracking-tight">
-        {formatPrice(summary.price)}
-      </span>
-    </span>
+    <PriceTag from={summary.from} className={className}>
+      {formatPrice(summary.price)}
+    </PriceTag>
   )
 }
 
-/** The bodies whose lists allow a calculator, each with its verdict mark. */
-function Allowed({ bodies, plate }: { bodies: readonly ExamBody[]; plate?: boolean }) {
+/** The bodies whose lists allow a calculator, each with its tick. */
+function Allowed({ bodies }: { bodies: readonly ExamBody[] }) {
   return (
-    <span className={cn('flex items-center gap-2 text-[13px] font-medium', plate && 'rounded-full border border-border bg-ground px-2 py-0.5 text-foreground')}>
+    <span className="flex items-center gap-2 text-[13px] font-semibold">
       {(['SOA', 'CAS'] as const).filter(b => bodies.includes(b)).map(body => (
         <span key={body} className="inline-flex items-center gap-1">
           <CheckMark className="h-3.5 w-3.5 text-foreground" />
@@ -94,21 +109,13 @@ function Allowed({ bodies, plate }: { bodies: readonly ExamBody[]; plate?: boole
   )
 }
 
-/** "For Exam P, Exam FM" — what the exam tiles say, for a screen reader (the picture they sit on is hidden). */
+/** "For Exam P, Exam FM" — what the exam logos say, for a screen reader (the picture they sit on is hidden). */
 function forExams(exams: readonly string[]): string {
   return exams.length ? `For ${exams.map(key => storeExam(key)?.name ?? key).join(', ')}` : ''
 }
 
-/**
- * What sits in the picture's top-left corner: the exams it is for, as the
- * ladder's tiles — or, for a calculator, which bodies' lists carry it.
- */
-function CornerTags({ children }: { children: React.ReactNode }) {
-  return <span className="absolute left-2 top-2 flex items-center gap-1">{children}</span>
-}
-
 /** A study material or a calculator. */
-export function ProductCard({ item, onOpen, reviewCount = 0 }: { item: StoreItem; onOpen: () => void; reviewCount?: number }) {
+export function ProductCard({ item, onOpen }: { item: StoreItem; onOpen: () => void }) {
   const seller = item.sellerId ? STORE_SELLERS[item.sellerId] : undefined
   const examKey = item.exams[0]
 
@@ -132,37 +139,31 @@ export function ProductCard({ item, onOpen, reviewCount = 0 }: { item: StoreItem
     >
       <ArtStage
         examKey={item.type === 'calculator' ? undefined : examKey}
-        neutral={item.type === 'calculator'}
-        className="w-28 shrink-0 self-stretch sm:aspect-[16/10] sm:w-full"
+        className={STAGE}
         overlay={
-          <>
-            <CornerTags>
-              {item.type === 'calculator' ? <Allowed bodies={item.calculator.approvedBy} plate /> : <ExamChips exams={item.exams} max={3} size="sm" />}
-            </CornerTags>
-            {isFree(item) && <FreeSticker label="Free" />}
-          </>
+          <span className="absolute left-2 top-2">
+            {item.type === 'calculator' ? <Allowed bodies={item.calculator.approvedBy} /> : <ExamChips exams={item.exams} max={3} size="sm" />}
+          </span>
         }
       >
         {art}
       </ArtStage>
-      <span className="flex min-w-0 flex-1 flex-col gap-1 p-3 sm:p-4">
-        <span className="flex items-center justify-between gap-2 text-[13px] font-semibold uppercase tracking-wider text-foreground">
-          <span className="truncate">{kind}</span>
-          {reviewCount > 0 && <ReviewCount count={reviewCount} />}
+      <span className="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:p-4">
+        <span className="line-clamp-2 text-[15px] font-semibold leading-snug">{item.name}</span>
+        <span className="sr-only">
+          {kind}. {item.type === 'calculator' ? `Allowed by ${item.calculator.approvedBy.join(' and ')}` : forExams(item.exams)}
         </span>
-        <span className="line-clamp-2 text-sm font-semibold leading-snug">{item.name}</span>
-        <span className="sr-only">{item.type === 'calculator' ? `Allowed by ${item.calculator.approvedBy.join(' and ')}` : forExams(item.exams)}</span>
-        <span className="mt-auto flex min-w-0 items-center justify-between gap-2 pt-1">
+        <span className="mt-auto flex min-w-0 items-center justify-between gap-2">
           {seller ? (
-            <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-foreground">
+            <span className="flex min-w-0 items-center gap-1.5 text-[13px]">
               <SellerLogo seller={seller} size="xs" />
               <span className="truncate">{seller.name}</span>
             </span>
           ) : <span />}
           {item.type === 'calculator' && item.calculator.discontinued ? (
-            <span className="shrink-0 text-[13px] font-medium text-foreground">Discontinued</span>
+            <span className="shrink-0 text-[13px] font-semibold">Discontinued</span>
           ) : (
-            <CardPrice item={item} className="shrink-0" />
+            <CardPrice item={item} />
           )}
         </span>
       </span>
@@ -170,21 +171,9 @@ export function ProductCard({ item, onOpen, reviewCount = 0 }: { item: StoreItem
   )
 }
 
-/** A small speech-bubble count of a product's reviews, beside its kind. */
-function ReviewCount({ count }: { count: number }) {
-  return (
-    <span className="inline-flex shrink-0 items-center gap-1 normal-case tracking-normal" title={`${count} review${count === 1 ? '' : 's'}`}>
-      <MessageSquareQuote className="h-3.5 w-3.5" aria-hidden />
-      <span className="tabular-nums">{count}</span>
-      <span className="sr-only">{count === 1 ? 'review' : 'reviews'}</span>
-    </span>
-  )
-}
-
 /** A textbook: its cover, from the vault. */
 export function BookCard({ item, onOpen }: { item: Extract<StoreItem, { type: 'book' }>; onOpen: () => void }) {
   const { book } = item
-  const facts = [book.edition && `${book.edition} ed.`, book.year].filter(Boolean).join(' · ')
   return (
     <button
       type="button"
@@ -194,108 +183,68 @@ export function BookCard({ item, onOpen }: { item: Extract<StoreItem, { type: 'b
       className={cn(CARD, 'flex flex-row sm:flex-col')}
     >
       <ArtStage
-        neutral
-        className="w-28 shrink-0 self-stretch sm:aspect-[16/10] sm:w-full"
+        className={STAGE}
         overlay={
-          <>
-            <CornerTags>
-              <ExamChips exams={item.exams} max={3} size="sm" />
-            </CornerTags>
-            {book.freeUrl && <FreeSticker label="Free online" />}
-          </>
+          <span className="absolute left-2 top-2">
+            <ExamChips exams={item.exams} max={3} size="sm" />
+          </span>
         }
       >
         <TextbookArt book={book} examKey={item.exams[0]} />
       </ArtStage>
-      <span className="flex min-w-0 flex-1 flex-col gap-1 p-3 sm:p-4">
-        <span className="text-[13px] font-semibold uppercase tracking-wider text-foreground">{book.type}</span>
-        <span className="line-clamp-2 text-sm font-semibold leading-snug">{book.title}</span>
+      <span className="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:p-4">
+        <span className="line-clamp-2 text-[15px] font-semibold leading-snug">{book.title}</span>
         <span className="sr-only">{forExams(item.exams)}</span>
-        <span className="mt-auto flex min-w-0 items-center justify-between gap-2 pt-1 text-[13px] text-foreground">
-          <span className="line-clamp-1">{book.authors}</span>
-          {facts && <span className="shrink-0 tabular-nums">{facts}</span>}
+        <span className="mt-auto flex min-w-0 items-center justify-between gap-2 text-[13px]">
+          <span className="truncate">{book.authors}</span>
+          {book.freeUrl && <PriceTag>Free online</PriceTag>}
         </span>
       </span>
     </button>
   )
 }
 
-/** Every price it is offered at is nothing. */
-function isFree(item: StoreItem): boolean {
-  return item.prices.length > 0 && item.prices.every(p => p.amount === 0)
-}
-
 /**
- * A label on something given away — a course its seller made free, a textbook
- * its publisher puts online: an outlined pill in the text colour, since hue is
- * kept for answers (style guide §13.3).
- */
-function FreeSticker({ label }: { label: string }) {
-  return (
-    <span className="absolute right-2 top-2 rounded-full border-[1.5px] border-foreground bg-ground px-2 py-0.5 text-[13px] font-bold text-foreground">
-      {label}
-    </span>
-  )
-}
-
-/**
- * Where an exam's registration stands, as one line: "Register by Dec 15 · in
- * 74 days" (in bold in the last fortnight), "Registration closed Sep 29", or
- * that the next sitting — or its registration dates — isn't published.
+ * Where an exam's registration stands, in a few words: "Register by Dec 15"
+ * (bold in the last fortnight), "Opens Jan 3", "Closed", or that the next
+ * sitting — or its registration dates — isn't published.
  */
 export function RegistrationLine({ examKey, today, className }: { examKey: string; today: string; className?: string }) {
   const status = registrationStatus(examKey, today)
+  const line = cn('text-[13px]', className)
   if (status.state === 'unscheduled') {
-    return (
-      <span className={cn('text-[13px] text-foreground', className)}>
-        {status.sitting ? 'Registration dates not out yet' : 'Next sitting not published yet'}
-      </span>
-    )
+    return <span className={line}>{status.sitting ? 'Dates not out yet' : 'No sitting published'}</span>
   }
   if (status.state === 'opens') {
     // "Registration opens week of October 26" is how the SOA dates it: a week, not a day.
     return (
-      <span className={cn('text-[13px] text-foreground', className)}>
-        Registration opens {status.opensWeekOf ? 'the week of ' : ''}
+      <span className={line}>
+        Opens {status.opensWeekOf ? 'the week of ' : ''}
         {dayLabel(status.opens!, today)}
       </span>
     )
   }
   if (status.state === 'closed') {
-    return (
-      <span className={cn('text-[13px] text-foreground', className)}>
-        Registration closed{status.deadline ? ` ${dayLabel(status.deadline, today)}` : ''}
-      </span>
-    )
+    return <span className={line}>Closed</span>
   }
   const soon = status.daysLeft !== undefined && status.daysLeft <= DEADLINE_SOON_DAYS
   return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-1 text-[13px] font-medium',
-        // Due soon is set in bold: hue is kept for answers (style guide §13.3).
-        soon ? 'font-bold text-foreground' : 'text-foreground',
-        className,
-      )}
-    >
-      <Hourglass className="h-3.5 w-3.5 shrink-0" aria-hidden />
-      Register by {dayLabel(status.deadline!, today)}
-      {status.daysLeft !== undefined && <span className="font-normal">· {inDays(status.daysLeft)}</span>}
+    <span className={cn(line, soon && 'font-bold')}>
+      {/* Within the year ahead the month and day say it; the year is noise. */}
+      Register by {dayLabel(status.deadline!, (status.daysLeft ?? 999) < 300 ? status.deadline! : today)}
     </span>
   )
 }
 
 /**
- * A registration, as an admission ticket: the exam and its fee above the
- * perforation, the window and the deadline on the stub below it. A course
- * that includes its exam (a DISC) is sold the same way, by its own seller.
+ * A registration: the exam, where registration stands, and the fee. The
+ * sitting's dates are on its sheet. A course that includes its exam (a DISC)
+ * is sold the same way, under its seller's name.
  */
 export function RegistrationTicket({ item, today, onOpen }: { item: StoreItem; today: string; onOpen: () => void }) {
   const examKey = item.exams[0]!
   const exam = storeExam(examKey)
   const seller = item.sellerId ? STORE_SELLERS[item.sellerId] : undefined
-  const status = item.type === 'registration' ? registrationStatus(examKey, today) : null
-  const sitting = status?.sitting
 
   return (
     <button
@@ -303,51 +252,18 @@ export function RegistrationTicket({ item, today, onOpen }: { item: StoreItem; t
       onClick={onOpen}
       data-testid={`store-item-${item.id}`}
       data-flip={`store:${item.id}`}
-      style={artAccentStyle(examKey)}
-      className={cn(CARD, 'flex flex-col')}
+      className={cn(CARD, 'flex items-center gap-3 p-4')}
     >
-      <span className="flex items-center gap-3 px-4 py-3.5">
-        <ExamLogo examKey={examKey} size="lg" />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-base font-semibold leading-snug">{exam?.name ?? examKey}</span>
-          <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-foreground">
-            {seller && <SellerLogo seller={seller} size="xs" />}
-            <span className="truncate">{item.type === 'registration' ? `${seller?.short ?? ''} registration` : seller?.name}</span>
-          </span>
-        </span>
-        <CardPrice item={item} className="self-start" />
-      </span>
-
-      {/* The perforation: a dashed tear line, notched at both ends. */}
-      <span aria-hidden className="relative block h-0">
-        <span className="absolute inset-x-4 top-0 border-t-2 border-dashed border-border" />
-        <span className="absolute -left-2 -top-2 h-4 w-4 rounded-full border border-border bg-ground" />
-        <span className="absolute -right-2 -top-2 h-4 w-4 rounded-full border border-border bg-ground" />
-      </span>
-
-      <span className="flex min-h-[3.25rem] flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
+      <ExamLogo examKey={examKey} size="lg" />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[17px] font-semibold leading-snug">{exam?.name ?? examKey}</span>
         {item.type === 'registration' ? (
-          <>
-            {sitting && (
-              <span className="inline-flex items-center gap-1 text-[13px] text-foreground">
-                <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                {formatSittingDate(sitting)}
-              </span>
-            )}
-            <RegistrationLine examKey={examKey} today={today} />
-          </>
-        ) : item.type === 'study' ? (
-          <>
-            {item.study.windows?.[0] && (
-              <span className="inline-flex items-center gap-1 text-[13px] text-foreground">
-                <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                {item.study.windows[0]}
-              </span>
-            )}
-            <span className="text-[13px] font-medium text-foreground">{STUDY_KIND_LABEL[item.study.kind]} with one exam attempt</span>
-          </>
-        ) : null}
+          <RegistrationLine examKey={examKey} today={today} className="block truncate" />
+        ) : (
+          <span className="block truncate text-[13px]">{seller?.name}</span>
+        )}
       </span>
+      <CardPrice item={item} />
     </button>
   )
 }

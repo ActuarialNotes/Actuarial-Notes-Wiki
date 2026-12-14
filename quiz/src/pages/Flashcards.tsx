@@ -55,7 +55,7 @@ import {
   saveTodayGot,
   todayDeckDone,
 } from '@/lib/todayDeck'
-import { DeckSwitch, ScopeChip, TodayDeckDone, TodayDeckPopup, type DeckChoice } from '@/components/flashcards/TodayDeck'
+import { DeckMenu, TodayDeckDone, TodayDeckPopup, type DeckChoice, type DeckView } from '@/components/flashcards/TodayDeck'
 import { ExamScopeSwitch } from '@/components/switcher/ExamScope'
 import { ExamLogo } from '@/components/ExamLogo'
 import { AddCardsSheet } from '@/components/flashcards/AddCardsSheet'
@@ -69,7 +69,7 @@ import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { DeckPopup } from '@/components/flashcards/DeckPopup'
 import { FlashcardsMoreMenu } from '@/components/flashcards/FlashcardsMoreMenu'
 import { usePracticeOverlay } from '@/stores/practiceOverlay'
-import { PRACTICE_HEADER_BUTTON, PracticeHeader } from '@/components/practice/PracticeHeader'
+import { PRACTICE_HEADER_BUTTON, PracticeTopRow } from '@/components/practice/PracticeHeader'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
@@ -542,52 +542,45 @@ export default function Flashcards() {
 }
 
 /**
- * Which exam the card on screen is from, above it: the exam in focus's logo
- * and the learning objective it sits under, or with all exams, the reader's
- * exams it is on (or, on none of them, the exam it is from in plain text).
+ * Where the card on screen sits, in one muted line under the bar: on the exam
+ * in focus, its session step and learning objective (the top row already
+ * names the exam); with all exams, the reader's exams it is on (or, on none of
+ * them, the exam it is from).
  */
 function CardContext({
-  card, viewScope, focusExamId, yourExams, index, quiet = false, step,
+  card, viewScope, focusExamId, yourExams, index, step,
 }: {
   card: FlashCard
   viewScope: DeckScope
   focusExamId: string | null
   yourExams: readonly WikiExamSyllabus[]
   index: ConceptExamIndex
-  quiet?: boolean
   /** On Today's deck: the session step the card is from. */
   step?: 'Learn' | 'Review'
 }) {
   const places = index.get(card.name.toLowerCase()) ?? []
-  const focusPlace = focusExamId ? places.find(p => p.examId === focusExamId) : undefined
-  let body: ReactNode = null
+  let text: string
   if (viewScope === 'exam' && focusExamId) {
-    body = (
-      <>
-        <ExamLogo examKey={wikiExamIdToProgressKey(focusExamId)} size="xs" />
-        {step && <span className="shrink-0">{step}</span>}
-        {step && focusPlace && <span aria-hidden="true">·</span>}
-        {focusPlace && <span className="min-w-0 truncate">{focusPlace.objective}</span>}
-      </>
-    )
+    const objective = places.find(p => p.examId === focusExamId)?.objective
+    text = [step, objective].filter(Boolean).join(' · ')
   } else {
     const mine = yourExamsFor(card, yourExams, index)
-    body = mine.length > 0 ? (
-      <>
-        {mine.map(e => <ExamLogo key={e.examId} examKey={wikiExamIdToProgressKey(e.examId)} size="xs" />)}
-        <span className="min-w-0 truncate">{mine.map(e => e.examLabel).join(', ')}</span>
-      </>
-    ) : <span className="min-w-0 truncate">{otherExamsLabel(card, index)}</span>
+    text = mine.length > 0 ? mine.map(e => e.examLabel).join(', ') : otherExamsLabel(card, index)
   }
   return (
-    <div className={cn('mb-3 flex min-h-5 items-center gap-2 text-[13px] font-semibold', quiet && 'opacity-25 transition-opacity duration-300')} data-testid="flashcard-exam">
-      {body}
-    </div>
+    <p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-muted-foreground" data-testid="flashcard-exam">
+      {text}
+    </p>
   )
 }
 
 // The most cards the bar draws as a segment each; past it, one plain bar.
 const MAX_CARD_SEGMENTS = 24
+
+// The title row's + and More: icons alone, so the row reads as one title.
+const QUIET_BUTTON =
+  'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/10 ' +
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 const FOOT_ARROW =
   'flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-foreground ' +
@@ -1085,37 +1078,43 @@ function FlashcardsDeck() {
     />
   ) : null
 
-  // My deck's exam, a chip under the switch: the exam in focus's cards or all of them.
+  // The views the deck menu offers, the screen's title: Today, then My deck
+  // for the exam in focus or for every exam. Without an exam in focus, My
+  // deck alone.
   const examCardCount = focusExam ? scopeCards(cards, 'exam', focusExam.examId, examIndex).length : 0
-  const scopeChip = !isToday && focusExam && cards.length > 0 ? (
-    <ScopeChip
-      label={viewScope === 'exam'
-        ? <><ExamLogo examKey={wikiExamIdToProgressKey(focusExam.examId)} size="xs" /><span className="truncate">{focusExam.examLabel} · {examCardCount}</span></>
-        : <span className="truncate">All exams · {cards.length}</span>}
-      options={[
-        {
-          id: 'exam',
-          label: <><ExamLogo examKey={wikiExamIdToProgressKey(focusExam.examId)} size="xs" /><span className="truncate">{focusExam.examLabel} · {examCardCount}</span></>,
-          picked: viewScope === 'exam',
-        },
-        { id: 'all', label: <span>All exams · {cards.length}</span>, picked: viewScope === 'all' },
-      ]}
-      onPick={id => { setScope(id === 'all' ? 'all' : 'exam'); resetActiveIndex() }}
-    />
-  ) : null
-
   const todayGotN = gotCount(todayAll, todayGot)
   const todayIsDone = todayDeckDone(todayNames, todayGot)
-  const deckSwitch = focusExam ? (
-    <DeckSwitch
-      value={deck}
-      onChange={next => { setDeckPick(next); resetActiveIndex() }}
-      todayLabel={todayDeckLabel(todayNames, todayGot)}
-      // The count of the deck in view, as Practice's Flashcards card counts it:
-      // the exam in focus's cards, or every card when All exams is chosen.
-      mineLabel={`My deck · ${viewScope === 'exam' && focusExam ? examCardCount : cards.length}`}
+  const deckViews: DeckView[] = focusExam
+    ? [
+      { id: 'today', label: todayDeckLabel(todayNames, todayGot), picked: isToday, testId: 'deck-switch-today' },
+      {
+        id: 'exam',
+        mine: true,
+        label: <><ExamLogo examKey={wikiExamIdToProgressKey(focusExam.examId)} size="xs" /><span className="truncate">{focusExam.examLabel} · {examCardCount}</span></>,
+        title: `My deck · ${examCardCount}`,
+        picked: !isToday && viewScope === 'exam',
+        testId: 'deck-switch-mine',
+      },
+      {
+        id: 'all',
+        mine: true,
+        label: `All exams · ${cards.length}`,
+        title: `My deck · All exams · ${cards.length}`,
+        picked: !isToday && viewScope === 'all',
+        testId: 'deck-scope-all',
+      },
+    ]
+    : [{ id: 'all', label: `My deck · ${cards.length}`, picked: true }]
+  const deckMenu = (
+    <DeckMenu
+      views={deckViews}
+      onPick={id => {
+        if (id === 'today') setDeckPick('today')
+        else { setDeckPick('mine'); setScope(id === 'all' ? 'all' : 'exam') }
+        resetActiveIndex()
+      }}
     />
-  ) : null
+  )
 
   const levelOf = (name: string): MasteryState => conceptMasteryMap.get(name.toLowerCase()) ?? 'new'
 
@@ -1138,8 +1137,8 @@ function FlashcardsDeck() {
       <>
         <div className={cn(GROUND, 'min-h-dvh')}>
           <div className="mx-auto w-full max-w-xl px-5 pb-16 pt-3">
-            <PracticeHeader title="Flashcards" />
-            {deckSwitch}
+            <PracticeTopRow />
+            <div className="mt-4 flex items-center gap-2">{deckMenu}</div>
             {isToday && todayIsDone ? (
               <TodayDeckDone
                 names={todayAll}
@@ -1160,7 +1159,6 @@ function FlashcardsDeck() {
               </div>
             ) : (
               <>
-                {scopeChip}
                 <div className="flex flex-col items-center gap-6 pt-24 text-center">
                   <p className="text-[17px]">
                     {cards.length === 0 || !focusExam ? 'Your deck is empty.' : `No ${focusExam.examLabel} cards in your deck yet.`}
@@ -1249,46 +1247,35 @@ function FlashcardsDeck() {
       {/* The top row and the bar under it. Focus mode covers both. */}
       {!focusMode && (
         <div className="mx-auto w-full max-w-xl px-5 pt-3">
-          <PracticeHeader title="Flashcards">
-            <div className="flex shrink-0 items-center gap-2">
+          <PracticeTopRow />
+          {/* One row: which cards are showing (the title, a menu), then + and More. */}
+          <div className="mt-4 flex items-center gap-1">
+            {deckMenu}
+            {!isToday && (
               <button
                 type="button"
-                data-testid="flashcards-deck"
-                aria-haspopup="dialog"
-                aria-label={isToday ? `Deck, ${deckCountLabel(orderedCards.length)} today` : `Deck, ${deckCountLabel(orderedCards.length)}`}
-                onClick={() => (isToday ? setTodayListOpen(true) : setDeckOpen(true))}
-                className={cn(PRACTICE_HEADER_BUTTON, 'w-auto px-4 text-[15px] font-semibold')}
+                data-tour="add-flashcards-btn"
+                aria-label="Add cards"
+                title="Add cards"
+                onClick={openSheet}
+                className={QUIET_BUTTON}
               >
-                Deck
+                <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
               </button>
-              {!isToday && (
-                <button
-                  type="button"
-                  data-tour="add-flashcards-btn"
-                  aria-label="Add cards"
-                  title="Add cards"
-                  onClick={openSheet}
-                  className={PRACTICE_HEADER_BUTTON}
-                >
-                  <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
-                </button>
-              )}
-              <button
-                type="button"
-                aria-label="More"
-                title="More"
-                aria-haspopup="dialog"
-                onClick={() => setMoreOpen(true)}
-                className={PRACTICE_HEADER_BUTTON}
-              >
-                <MoreHorizontal className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
-              </button>
-            </div>
-          </PracticeHeader>
-          {deckSwitch}
-          {scopeChip}
+            )}
+            <button
+              type="button"
+              aria-label="More"
+              title="More"
+              aria-haspopup="dialog"
+              onClick={() => setMoreOpen(true)}
+              className={QUIET_BUTTON}
+            >
+              <MoreHorizontal className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+            </button>
+          </div>
           <NavProgressBar
-            className="mt-[18px]"
+            className="mt-2"
             current={activeIndex + 1}
             total={orderedCards.length}
             label={`Card ${position}`}
@@ -1299,6 +1286,22 @@ function FlashcardsDeck() {
             fillClassName={isToday ? 'rounded-full bg-tint' : 'rounded-full bg-foreground dark:bg-foreground'}
             segmentClassName="rounded-full bg-border"
           />
+          {/* Under the bar: where the card sits, and its place in the deck,
+              which opens the deck's list (what the Deck button did). */}
+          <div className="mt-1.5 flex min-h-8 items-center gap-3">
+            <CardContext card={activeCard} viewScope={isToday ? 'exam' : viewScope} focusExamId={focusExamId} yourExams={yourExams} index={examIndex} step={activeStep} />
+            <button
+              type="button"
+              data-testid="flashcards-deck"
+              aria-haspopup="dialog"
+              aria-label={isToday ? `Deck, ${deckCountLabel(orderedCards.length)} today` : `Deck, ${deckCountLabel(orderedCards.length)}`}
+              onClick={() => (isToday ? setTodayListOpen(true) : setDeckOpen(true))}
+              className="-mr-2 flex h-8 shrink-0 items-center gap-1 rounded-full px-2 text-[13px] font-semibold tabular-nums hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {position}
+              <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       )}
 
@@ -1334,11 +1337,10 @@ function FlashcardsDeck() {
         onClick={focusMode ? closeFocusFromBackdrop : undefined}
       >
         <div
-          className={cn('mx-auto w-full max-w-xl px-5', cardFlipped ? 'pb-60' : 'pb-40', focusMode ? 'pt-[68px]' : 'pt-[18px]')}
+          className={cn('mx-auto w-full max-w-xl px-5', cardFlipped ? 'pb-60' : 'pb-40', focusMode ? 'pt-[68px]' : 'pt-2')}
           style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
           onClick={focusMode ? closeFocusFromBackdrop : undefined}
         >
-          <CardContext card={activeCard} viewScope={isToday ? 'exam' : viewScope} focusExamId={focusExamId} yourExams={yourExams} index={examIndex} quiet={focusMode} step={activeStep} />
           <FlashcardStudyArea
             ref={studyAreaRef}
             cards={orderedCards}

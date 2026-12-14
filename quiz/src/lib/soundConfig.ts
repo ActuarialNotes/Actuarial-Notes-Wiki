@@ -112,6 +112,8 @@ export type SoundEvent =
   | 'shuffle'
   /** A finished card sliding off the deck during "Clear Completed Flashcards". */
   | 'fileAway'
+  /** One question dealt off the deck by Shuffle: one per question drawn. */
+  | 'draw'
   // — reward —
   /** The friendly two-note arpeggio: a right answer, anywhere. */
   | 'correct'
@@ -1197,6 +1199,21 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.095, dur: 0.018, from: 3200, to: 2300, type: 'bandpass', q: 1.2, gain: 0.17, swell: 0 },
       { at: 0.118, dur: 0.016, from: 3000, to: 2200, type: 'bandpass', q: 1.2, gain: 0.13, swell: 0 },
       { at: 0.16, dur: 0.04, from: 700, type: 'lowpass', gain: 0.3, swell: 0 },
+    ],
+  },
+  draw: {
+    // One question dealt off the riffled deck onto the quiz card. Shuffle
+    // plays one per question drawn, so the run is as long as the draw: a short
+    // flick of paper and a soft knock, no note (sixty of them would be a tune
+    // that means nothing), and quieter than `deal` because it comes in runs.
+    gain: 0.2,
+    // Unthrottled: the run's own schedule paces it (`lib/drawRun.ts`), and a
+    // dropped play would make the run shorter than the draw.
+    throttleMs: 0,
+    lowpass: 4200,
+    noise: [
+      { at: 0, dur: 0.035, from: 1300, to: 2600, type: 'bandpass', q: 0.9, gain: 0.2, swell: 0.3 },
+      { at: 0.03, dur: 0.015, from: 900, to: 600, type: 'bandpass', q: 2, gain: 0.28, swell: 0 },
     ],
   },
   fileAway: {

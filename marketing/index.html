@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actuarial Notes film</title>
-<meta name="claude:search" content="A long-form marketing animation for the Actuarial Notes study app, played in nine parts on a 16:9 stage. It follows one concept through Learn, Practice, the next day's session and the syllabus figure, then Fact Check and the Claude and ChatGPT connector, with a review of what changed in version 2 and a line-by-line copy review of suggested rewrites. Below the player, the plan lists each part with its timing, what is on screen and a voiceover line. Like a product explainer video or a launch trailer.">
+<meta name="claude:search" content="A long-form marketing animation for the Actuarial Notes study app, played in nine parts on a 16:9 stage. It follows one concept through Learn, Practice, the next day's session and the syllabus figure, then Fact Check and the Claude and ChatGPT connector, with a review of what changed in version 2, a line-by-line copy review, and a visual and motion review with live demos of easing and scene transitions. Below the player, the plan lists each part with its timing, what is on screen and a voiceover line. Like a product explainer video or a launch trailer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -52,6 +52,19 @@ h2.sec{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:8px 0 6px;letter-sp
 .cr .y{color:var(--mute)}
 .cr em{font-style:normal;font-weight:700;font-size:12px;border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 @media(max-width:800px){.cr>div{grid-template-columns:minmax(0,1fr);gap:4px}.cr>div.h{display:none}.cr .o:before{content:"Now: "}.cr .n:before{content:"Suggested: ";color:var(--mute)}}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin:4px 0 26px}
+.demo b{font-size:17px}.demo p{margin:4px 0 12px;font-size:15px;color:var(--mute)}
+.trk{position:relative;height:44px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.trk i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:7px;background:var(--ink)}
+.trk span{position:absolute;right:0;top:12px;font-size:13px;color:var(--mute)}
+.frs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fr{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.sh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#0b0b0b;background:#fff}
+.sh.a{background:repeating-linear-gradient(#fff 0 18px,#ececec 18px 20px)}
+.sh.b{background:#fff;border-left:1px solid #ddd}
+.vr>div{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr)}
+.pri{font-weight:700;font-size:12px;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap;border:1.5px solid var(--ink)}
+.pri.h{background:var(--ink);color:var(--bg)}
 .ladder{display:flex;height:6px;margin-top:22px;border-radius:3px;overflow:hidden}
 .ladder i{flex:1}
 @media(max-width:700px){.parts button{grid-template-columns:minmax(0,1fr)}.time{min-width:0}}
@@ -363,6 +376,18 @@ body.rec .wrap{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;a
 <div class="cr" id="cr"></div>
 </div></section>
 
+<section class="band chrome" style="padding-top:8px" id="motion-review"><div class="in">
+<h2 class="sec">Visual and motion review</h2>
+<p class="lead">The film read against the style guide (§1 principles, §9 motion, §13 the redesign's base) and the classic animation principles: timing, staging, slow in and out, follow-through. Eighteen findings, the three that change the film most first, and two things to keep. Nothing has changed in the film yet.</p>
+<div class="demo">
+ <div><b>The move: the film's curve against the app's</b><p>Top: the film now, an ease-out over 800 ms. Bottom: the app's smear cut over 400 ms. It eases off its place, skips the middle of the journey in one frame and eases in.</p>
+  <div class="trk"><i id="dA"></i><span>Film, 800 ms</span></div><div class="trk"><i id="dB"></i><span>Smear cut, 400 ms</span></div></div>
+ <div><b>The change of scene: through white against a sheet laid over</b><p>Left: the film now, fading out to white and back in. Right: the app's push, where the new sheet comes in from the right with a shadowed edge and the one it covers slips left and shades.</p>
+  <div class="frs"><div class="fr" id="fA"><div class="sh a">Learn</div><div class="sh b">Practice</div></div><div class="fr" id="fB"><div class="sh a">Learn</div><div class="sh b">Practice</div></div></div></div>
+</div>
+<div class="cr vr" id="vr"></div>
+</div></section>
+
 <section class="band chrome" style="padding-top:8px"><div class="in">
 <h2 class="sec">Version 2: what changed and why</h2>
 <p class="lead">Version 1 showed the app's features one after another. A marketing film works when the viewer sees themselves in the first seconds, follows one thread and is told what to do at the end. These are the changes, each against what it fixes.</p>
@@ -573,6 +598,52 @@ const CR=[
  ['Voiceover, Part 7','And every page shows how it was checked: against which source, when, and anything still open.','Turn on Fact Check, and a page shows which sentences were checked against the source.','The same overclaim and rule of three as the caption.'],
 ];
 $('#cr').innerHTML='<div class="h"><span>Where</span><span>Now</span><span>Suggested</span><span>Why</span></div>'+CR.map(([w,o,n,y,c])=>`<div><span class="w">${w}${c?'<em>Your call</em>':''}</span><span class="o">${o}</span><span class="n">${n}</span><span class="y">${y}</span></div>`).join('');
+const VR=[
+ ['h','Scene changes','Every part fades out to white and back in, 0.7 s each time, eight times. The frame at each change is blank.','Draw each change as one of the app\'s moves. Hook to exam: a match cut, the gathered stack becoming the study guide sheet. Exam to Learn: push. Learn to Practice: next, the desk sliding a place right. Practice\'s question to its results: push. Practice to Today: prev, two places left. Fact Check: push over Learn. The connector and the end card: push.','§9.1 "Nothing cuts: a change of state is a sheet moving"'],
+ ['h','One curve','Ease-out cubic for arrivals and ease-in-out cubic for the cursor, over 500 to 900 ms. Soft and floaty, unlike the app.','Run everything that travels on the smear cut (lib/motion.ts, smearAt): cards, sheets, the popup, the feedback panel, bar fills and counts. Keep the overshoot curve only for the celebration moments: the level square stepping up, the card collected. See the demo above.','§9 "One curve, one pace"'],
+ ['h','Build-ins','Each screen assembles itself piece by piece: options fade in one by one, pills pop in, the week\'s days pop, steps stagger, the legend fades. That is the film performing, and the app never builds a page that way.','A screen arrives whole, as one sheet. Then only the state changes the viewer should notice move: the tap, Check, the level up, the count, the tick. The stagger stays only where it is the story: the ladder\'s tiles and the documents gathering.','§1.5 "Motion confirms, it doesn\'t perform"; §9.1 "Everything on a sheet travels with its sheet"'],
+ ['m','Timing','Moves take 500 to 900 ms; the feedback panel 700 ms, the popup 900 ms.','A move takes 400 ms, as the app\'s do; feedback 120 to 320 ms; a celebration 400 to 700 ms. Give the time saved to holds, so a caption is read with nothing moving.','§9 "Purposeful and brief", --paper-duration'],
+ ['m','Staging, one thing at a time','The caption fades in at the same moment as the screen slides up, so the eye has two places to go.','Screen first; its caption 300 ms after it lands. When the caption changes inside a part (Parts 2 and 4), nothing else moves while it does.','Animation principle: staging'],
+ ['m','Legibility on a phone','In-app text is drawn at 17 to 22 px on a 1600 px stage. In a feed on a phone that is 7 to 9 px, too small to read the stem or the formula.','Push the camera in on the action: 1.0 to 1.2 toward the pill tapped, the answer checked, the square stepping up, on the smear cut, and back out before the next move.','§13.4 "Nothing is set under 13px"'],
+ ['m','One device','Today is drawn as a phone card, every other screen as a wide desktop card, and the pointer is a mouse-like dot.','Pick one. A phone frame throughout, with a touch ring where a finger lands, matches how most readers study and reads in a vertical cut too.','Animation principle: continuity of staging'],
+ ['m','Card outlines','Every card and screen has a 2 px black outline.','Cards and tiles take the line colour (a hairline grey), 22 px corners; the text colour outline is kept for the popup and for an outlined control.','§13.1 One ground, outlined cards; §13.5 The popup'],
+ ['m','Grey text','Captions and in-app labels use three greys (#4a4a4a, #666, #6b6b6b) for hierarchy.','Inside the app\'s screens, one text colour; hierarchy by size and weight. The film\'s own captions may keep one grey for the body line.','§13.1 "Hierarchy is size and weight, never text-muted-foreground"'],
+ ['m','The right answer','B turns pale green with a green outline, and its letter becomes a typed ✓.','The right answer is filled solid green with its words in white (ANSWER_SOLID), the mark the app\'s CheckMark: a disc with the tick cut out.','§13.3 Answer states; §10.1 The checkmark'],
+ ['m','The exam\'s colour','The Syllabus part fills its whole bar in Exam 5\'s purple.','The bar fills in the text colour. Only today\'s plan\'s share of it wears the exam\'s tint; the purple stays on the exam logo.','§13.1 "The exam\'s hue appears on its ExamLogo"; the plan tint'],
+ ['m','New squares','An empty square has a 2 px black outline.','New is empty with a 1.5 px outline in the line colour; level squares inside a pill are 10 px, not 16.','§13.2 The level square'],
+ ['l','Shadows','The documents, the concept popup and the Fact Check record cast drop shadows.','No shadows on a redesigned screen. A popup sits over the page dimmed to about a third; the push\'s shadowed edge is the one shadow, and it belongs to the move.','§13.5 The popup'],
+ ['l','The press','A pressed button scales to 0.96 for 300 to 350 ms.','0.975, at once: the app\'s press answers under the finger.','§9.2 "A press answers at once"'],
+ ['l','Follow-through','A square stepping up jumps to 1.4 and snaps back to 1 with no settle.','Use the celebration pop, cubic-bezier(0.34, 1.56, 0.64, 1), so it overshoots a little and settles.','§9; animation principle: follow-through'],
+ ['l','Loops','The current progress segment pulses and the tool call spins.','Drop the pulse (the current segment is simply not reached yet, in the line colour). Keep one short spin, or none.','§13.3 "Not reached yet is not unanswered"; §1.5'],
+ ['l','Arcs','The pointer travels in straight lines between eased stops.','With touch rings in place of the pointer, there is no travel to draw. If the pointer stays, move it on slight arcs.','Animation principle: arcs'],
+ ['l','The question screen','The progress bar\'s current piece is dark grey, and there\'s no More button in the top row.','Draw the row the app draws: leave, the bar, the timer, More. The current piece is the line colour like the rest not yet reached.','§13.6 The session'],
+ ['keep','Kept','The exam ladder\'s colours as the one burst of colour, in Part 2 and the end card; the collected card\'s traced outline; counts in tabular figures; captions always on the same side.','Keep all four. They are the style guide\'s own patterns: colour by exception, the collect ceremony\'s trace, tabular-nums, one layout.','§1.1; §13.6; §9.2'],
+ ['keep','Kept','Reduced motion: the page pauses and shows one still frame.','Keep, and make that frame the end card rather than Part 2\'s last frame.','§9 "prefers-reduced-motion is mandatory"'],
+];
+const PL={h:'High',m:'Medium',l:'Low',keep:'Keep'};
+$('#vr').innerHTML='<div class="h"><span>Where</span><span>The film now</span><span>Suggested</span><span>Rule</span></div>'+VR.map(([p,w,o,n,r])=>`<div><span class="w">${w}<span class="pri ${p=='h'?'h':''}">${PL[p]}</span></span><span>${o}</span><span class="n">${n}</span><span class="y">${r}</span></div>`).join('');
+{
+ const cb=([x1,y1,x2,y2],x)=>{if(x<=0)return 0;if(x>=1)return 1;const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;let lo=0,hi=1,u=x;for(let i=0;i<40;i++){const v=((ax*u+bx)*u+cx)*u;if(Math.abs(v-x)<1e-7)break;v<x?lo=u:hi=u;u=(lo+hi)/2}return((ay*u+by)*u+cy)*u};
+ const smear=t=>t<=0?0:t>=1?1:t<.4?.2*cb([.6,0,1,.6],t/.4):.78+.22*cb([0,.6,.35,1],(t-.4)/.6);
+ const dA=$('#dA'),dB=$('#dB'),fA=$$('#fA .sh'),fB=$$('#fB .sh');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const tick=now=>{
+  const w=dA.parentElement.clientWidth-150,c=(now/1000)%3;
+  const pa=ease(cl(c/.8)),pb=smear(cl(c/.4));
+  dA.style.transform=`translateX(${(c<1.5?pa:1-ease(cl((c-1.5)/.8)))*w}px)`;
+  dB.style.transform=`translateX(${(c<1.5?pb:1-smear(cl((c-1.5)/.4)))*w}px)`;
+  const f=(now/1000)%4,on=f>=2;
+  const fo=f<1.2?0:f<1.55?k(f,1.2,1.55):f<1.9?1-k(f,1.55,1.9):0;
+  fA[0].style.opacity=f<1.55?1-fo:0;fA[1].style.opacity=f<1.55?0:1-fo;
+  if(f>=3.6){fA[0].style.opacity=1;fA[1].style.opacity=0}
+  const p=f<1.2?0:f<3.6?smear(cl((f-1.2)/.4)):0;
+  fB[1].style.transform=`translateX(${(1-p)*100}%)`;fB[1].style.boxShadow=p>0&&p<1?'-6px 0 24px rgba(0,0,0,.18)':'none';
+  fB[0].style.transform=`translateX(${-p*20}%)`;fB[0].style.opacity=1-.25*p;
+  if(!still)requestAnimationFrame(tick);
+ };
+ fB[1].style.transform='translateX(100%)';fA[1].style.opacity=0;
+ if(!still)requestAnimationFrame(tick);
+}
 const sbs=$$('#scrub i b'),pbtn=$$('#parts button');
 
 let T=0,playing=true,last=null,cur=-1;

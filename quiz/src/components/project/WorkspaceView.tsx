@@ -57,7 +57,12 @@ function loadSplit(): number {
   return Number.isFinite(n) && n > 0.2 && n < 0.85 ? n : 0.6
 }
 
-export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
+export function WorkspaceView({ attempt, onUpload }: {
+  /** What the workspace needs of its owner: an id for its open tabs, and the console's first language. */
+  attempt: Pick<ProjectAttempt, 'id' | 'language'>
+  /** Replaces the file tree's own import: a team workspace asks where data came from first. */
+  onUpload?: (list: FileList) => void
+}) {
   const filesMap = usePcpaWorkspace(s => s.files)
   const write = usePcpaWorkspace(s => s.write)
   const remove = usePcpaWorkspace(s => s.remove)
@@ -308,7 +313,7 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
       activePath={tabs.active}
       onOpen={open}
       onNew={kind => openDialog({ mode: 'new', kind })}
-      onUpload={list => void upload(list)}
+      onUpload={list => (onUpload ? onUpload(list) : void upload(list))}
       onRename={path => openDialog({ mode: 'rename', path })}
       onDelete={path => openDialog({ mode: 'delete', path })}
       onDownload={path => filesMap[path] && downloadWorkspaceFile(filesMap[path])}

@@ -43,6 +43,8 @@ const buildEnv = {
   VITE_TOOLS_PREVIEW: 'on',
   // Classes with Ami are open to one approved account; the suite opens them (`CLASSES_OPEN_TO_ALL`).
   VITE_CLASSES_PREVIEW: 'on',
+  // Team projects wait for their migration and seed in production; the suite turns them on.
+  VITE_TEAM_PROJECTS_PREVIEW: 'on',
 }
 
 export default defineConfig({

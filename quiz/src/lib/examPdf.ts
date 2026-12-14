@@ -61,6 +61,8 @@ export const EXAM_PDF_HOSTS = [
   // The Municipal Natural Assets Initiative's reports.
   'naturalassetsinitiative.ca',
   'www.naturalassetsinitiative.ca',
+  // IPCC report chapters and annexes.
+  'www.ipcc.ch',
 ]
 
 /**

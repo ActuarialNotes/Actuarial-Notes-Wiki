@@ -1,6 +1,6 @@
 # Sound ideas
 
-A backlog of one hundred cues, none built, each an object on the desk and held to the rules in [sound-design.md](sound-design.md): mistakes stay silent, every note is from C major's pentatonic, metal only for what is rare. The first built from this list is `fix`, a past mistake scribbled out before `correct` ticks the new answer (sound-design.md, The catalogue).
+A backlog of one hundred cues, none built, each an object on the desk and held to the rules in [sound-design.md](sound-design.md): mistakes stay silent, every note is from C major's pentatonic, metal only for what is rare. Already built alongside it: `fix`, a past mistake scribbled out before `correct` ticks the new answer (sound-design.md, The catalogue).
 
 ## Fixing mistakes
 

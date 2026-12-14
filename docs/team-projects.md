@@ -1,6 +1,7 @@
-# Team projects
+# Community Projects
 
-Student teams working a partner's real project inside **Apply**: a program
+**Community Projects** is the name on screen (2026-12-14); the code keeps its
+`team*` names. Student teams working a partner's real project inside **Apply**: a program
 (CARE, the Community Actuarial Real-World Experience), its cohorts (Winter
 2027), and each cohort's projects, one team each. Phase 1, the hub with the
 team's shared code, and Phase 2, the team's edits from the app, are built. The first project is Hamilton Flood Insurance
@@ -44,6 +45,18 @@ reads every project's progress. Row-level security enforces all of it
   reviewed* or *releasable*, and the trigger records who and when.
 - Joining is `redeem_team_invite`, never an insert. The lead mentor then puts a
   student on a project.
+
+## Community Projects admins
+
+An admin of the whole feature is a **program admin in every cohort**, so every
+rule above already applies to them. `team_admins` lists them by email (service
+role only; today `jordan@actuarialnotes.com`). The app calls `claim_team_admin()`
+before it loads (`fetchTeamData` in `hooks/useTeamProjects.ts`), which gives a
+listed account its program-admin membership in each cohort, and a new cohort
+gives every listed admin theirs at once (a trigger). Another admin is one row:
+`INSERT INTO team_admins (email) VALUES ('<lower-case email>')`.
+`supabase/migrations/20261217_community_projects_admins.sql`, tested in
+`supabase/tests/team_projects.sql`.
 
 ## The team's edits (Phase 2)
 

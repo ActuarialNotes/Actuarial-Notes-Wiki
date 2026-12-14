@@ -50,6 +50,9 @@ async function rows(table: string, column: string, values: string[]): Promise<Ro
 }
 
 async function fetchTeamData(userId: string): Promise<TeamData> {
+  // A Community Projects admin is made a program admin in every cohort
+  // (20261217_community_projects_admins.sql); for anyone else this does nothing.
+  try { await supabase.rpc('claim_team_admin') } catch { /* offline: memberships as they are */ }
   const { data: mine, error } = await supabase.from('team_memberships').select('cohort_id').eq('user_id', userId)
   if (error || !Array.isArray(mine) || mine.length === 0) return EMPTY
   const cohortIds = [...new Set((mine as Row[]).map(r => s(r.cohort_id)).filter(Boolean))]

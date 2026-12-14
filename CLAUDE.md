@@ -897,7 +897,7 @@ before touching that area**:
   its exam weighting), the bands and the insight line. `computeExamReadiness` is the *one* readiness
   number — the exam-page card, the Dashboard radial, the exam grid and the readiness
   projection all call it. Read before changing `lib/readiness.ts` or any readiness readout.
-- `docs/team-projects.md` — **Team projects** (`TEAM_PROJECTS_ENABLED`, Phases 1 and 2): student teams
+- `docs/team-projects.md` — **Community Projects** (the code's *team projects*; `TEAM_PROJECTS_ENABLED`, Phases 1 and 2; feature-wide admins are `team_admins`, made program admin in every cohort by `claim_team_admin()`): student teams
   working a partner's real project in Apply (CARE: program → cohort → project). Access is cohort
   membership, joined by invite code (`redeem_team_invite`), never Pro; a non-member sees nothing.
   `/apply/team/<cohort>` and `/apply/team/<cohort>/<project>?view=…` (`pages/Team/`), rules in

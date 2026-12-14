@@ -1,10 +1,10 @@
 // The **from chip** every input of the tool template carries
 // (docs/tool-template-v2.md §3.4): where its value came from, in one shape for
 // every origin — `● Default`, `● Yours`, `▤ AIRB, Alberta` (with *Not fact
-// checked* in amber beside it until it is) and `↳ Trend Fit`, and a value filed with OSFI (`OSFI · Intact Insurance
+// checked* beside it until it is) and `↳ Trend Fit`, and a value filed with OSFI (`OSFI · Intact Insurance
 // Company, Q2 2026 · line 50`, a landmark for its mark). Colour belongs
-// to the exam a tool is in, so a chip is told by its mark and its words; only
-// "Not fact checked" keeps its amber, because it is a warning.
+// to the exam a tool is in, so a chip is told by its mark and its words, and
+// "Not fact checked" by a dashed edge (style guide §13.1: no hue but an answer's).
 //
 // Given `onClick`, the chip is a button: a published or linked chip opens its
 // explanation in place, Default and Yours open the edit sheet.
@@ -13,8 +13,8 @@ import { BookOpen, ChevronDown, CornerDownRight, Landmark } from 'lucide-react'
 import type { ValueSource } from '@/lib/toolTemplate'
 import { cn } from '@/lib/utils'
 
-const TAG = 'inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium leading-4 whitespace-nowrap'
-const CHIP = `${TAG} ring-1 ring-inset ring-border`
+const TAG = 'inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-medium leading-4 whitespace-nowrap'
+const CHIP = `${TAG} border border-border`
 
 function ChipFace({ source }: { source: ValueSource }) {
   switch (source.kind) {
@@ -48,12 +48,12 @@ export function SourceTag({ source, className, onClick, open }: {
   open?: boolean
 }) {
   const muted = source.kind === 'default'
-  const cls = cn(CHIP, muted ? 'text-muted-foreground' : 'text-foreground', className)
+  const cls = cn(CHIP, muted ? 'font-normal text-foreground' : 'text-foreground', className)
   const chip = onClick ? (
     <button
       type="button"
       onClick={onClick}
-      className={cn(cls, 'transition-colors hover:bg-muted')}
+      className={cn(cls, 'transition-colors hover:border-foreground')}
       data-source={source.kind}
       title={source.kind === 'filed' ? source.title : TITLES[source.kind]}
       aria-expanded={open}
@@ -77,7 +77,7 @@ export function SourceTag({ source, className, onClick, open }: {
 
 export function UncheckedTag({ className }: { className?: string }) {
   return (
-    <span className={cn(TAG, 'bg-amber-500/15 text-amber-700 dark:text-amber-400', className)} data-testid="tool-unchecked">
+    <span className={cn(TAG, 'border border-dashed border-foreground font-semibold text-foreground', className)} data-testid="tool-unchecked">
       Not fact checked
     </span>
   )

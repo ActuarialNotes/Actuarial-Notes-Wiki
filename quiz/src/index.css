@@ -2829,3 +2829,15 @@ summary .katex-display,
 .dark .fc-issue { background: rgb(239 68 68 / 0.34); }
 div.fc-mark { display: block; padding: 0.25em 0; }
 .fc-swatch { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 3px; }
+/* One colour picked in the legend: the others go quiet, and the paragraph the
+   arrows are on is outlined. */
+[data-fc-show="checked"] .fc-mark:not(.fc-checked),
+[data-fc-show="changed"] .fc-mark:not(.fc-changed),
+[data-fc-show="issue"] .fc-mark:not(.fc-issue) { background: transparent; text-decoration: none; }
+.fc-current {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 4px;
+  border-radius: 4px;
+  scroll-margin: 6rem;
+}
+tr.fc-current { outline-offset: -2px; }

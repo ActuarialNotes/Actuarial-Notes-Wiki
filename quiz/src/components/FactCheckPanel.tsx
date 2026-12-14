@@ -328,7 +328,8 @@ export function RecordSections({ summary }: { summary: LogSummary }) {
           title="Fixed"
           count={summary.resolved.length}
           tone="green"
-          icon={<CheckMark className="h-5 w-5" />}
+          bare
+          icon={<CheckMark className="text-answer-correct" />}
         >
           <EntryList groups={summary.resolved} />
         </FactCheckSection>
@@ -450,7 +451,7 @@ function EntryRow({ group }: { group: LogEntryGroup }) {
         data-sound="click"
         className={cn('flex w-full items-start gap-2.5 px-3 py-3 text-left transition-colors hover:bg-foreground/10', ROW_FOCUS)}
       >
-        {applied && <CheckMark className="mt-0.5 h-4 w-4" />}
+        {applied && <CheckMark className="mt-0.5 h-4 w-4 text-answer-correct" />}
         <span className={cn('min-w-0 flex-1 break-words text-sm', open && 'font-medium')}>
           {entry.title || entry.id}
           {applied && <span className="sr-only">, already corrected on the page</span>}
@@ -605,7 +606,7 @@ function Outcome({ outcome }: { outcome: FindingOutcome }) {
   return (
     <div className="flex gap-2.5">
       {done
-        ? <CheckMark className="mt-0.5 h-4 w-4" />
+        ? <CheckMark className="mt-0.5 h-4 w-4 text-answer-correct" />
         : <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />}
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium leading-5">

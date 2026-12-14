@@ -26,12 +26,13 @@ describe('QuestionAttemptBadge', () => {
   it('shows the correct count alone when every attempt succeeded', () => {
     const html = render({ attempt_count: 3, correct_count: 3 })
     expect(html).toContain('Attempted 3 times — all correct')
-    expect(html).toContain('text-green-700')
+    expect(html).toContain('text-answer-correct')
+    expect(html).not.toMatch(/bg-(green|red)-/)
   })
 
   it('shows the failure count alone when no attempt succeeded', () => {
     const html = render({ attempt_count: 2, correct_count: 0 })
     expect(html).toContain('Attempted 2 times — never correct')
-    expect(html).toContain('text-red-700')
+    expect(html).toContain('text-answer-incorrect')
   })
 })

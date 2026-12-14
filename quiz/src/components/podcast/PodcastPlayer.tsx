@@ -58,18 +58,18 @@ function Pill({
   const chapter = episode.chapters[chapterIndexAt(episode.chapters, time)]
 
   return (
-    <div className="inline-flex h-14 items-center gap-1 rounded-full border border-border bg-card pl-2 pr-1.5 text-[15px] font-medium text-foreground shadow-lg">
-      <PlayButton size="sm" />
+    <div className="inline-flex h-14 items-center gap-1 rounded-full border-[1.5px] border-foreground bg-ground pl-1.5 pr-1.5 text-[15px] font-medium text-foreground">
+      <PlayButton size="sm" outline />
       <button
         type="button"
         onClick={onOpen}
         aria-expanded={expanded}
         aria-haspopup="dialog"
         aria-controls={expanded ? controls : undefined}
-        className="flex h-11 min-w-0 max-w-[16rem] items-center gap-3 rounded-full px-3.5 hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex h-11 min-w-0 max-w-[16rem] items-center gap-3 rounded-full px-3.5 hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="truncate">{status === 'error' ? "Couldn't load the episode" : chapter ? chapterLabel(chapter) : "Today's episode"}</span>
-        <span className="shrink-0 tabular-nums text-muted-foreground">{clockLabel(episode.seconds - time)}</span>
+        <span className="shrink-0 tabular-nums">{clockLabel(episode.seconds - time)}</span>
       </button>
     </div>
   )
@@ -106,13 +106,13 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
           </div>
           <div className="min-w-0 flex-1 pt-0.5">
             <h2 id={headingId} className="text-lg font-bold leading-snug">Today's episode · {episode.examLabel}</h2>
-            {episode.facts.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{episode.facts.join(' · ')}</p>}
+            {episode.facts.length > 0 && <p className="mt-1 text-[15px] text-foreground">{episode.facts.join(' · ')}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Minimise the player"
-            className="-mr-2 -mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-muted"
+            className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/5"
           >
             <ChevronDown className="h-5 w-5" aria-hidden />
           </button>
@@ -129,9 +129,9 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
             disabled={!ready}
             aria-label="Position"
             aria-valuetext={`${clockLabel(time)} of ${clockLabel(episode.seconds)}`}
-            className="h-6 w-full accent-primary"
+            className="h-6 w-full accent-foreground"
           />
-          <div className="mt-1 flex justify-between text-sm tabular-nums text-muted-foreground">
+          <div className="mt-1 flex justify-between text-[15px] tabular-nums text-foreground">
             <span>{clockLabel(time)}</span>
             <span>{clockLabel(episode.seconds)}</span>
           </div>
@@ -141,7 +141,7 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
           <button
             type="button"
             onClick={() => setRate(nextRate)}
-            className="flex h-12 w-14 items-center justify-center rounded-full text-sm font-semibold tabular-nums hover:bg-muted"
+            className="flex h-12 w-14 items-center justify-center rounded-full text-[15px] font-semibold tabular-nums hover:bg-foreground/5"
             aria-label={`Speed ${rate}×. Change speed`}
           >
             {rate}×
@@ -153,14 +153,14 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
         </div>
 
         {status === 'error' && (
-          <p className="text-sm text-destructive">The episode didn't load. Check your connection and try again from Today.</p>
+          <p className="text-[15px] text-foreground" role="alert">The episode didn't load. Check your connection and try again from Today.</p>
         )}
 
         <button
           type="button"
           onClick={openReadAlong}
           disabled={!ready}
-          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] border-foreground text-base font-semibold hover:bg-muted disabled:opacity-40"
+          className="flex h-12 w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] border-foreground text-base font-semibold hover:bg-foreground/5 disabled:opacity-40"
         >
           <BookOpenText className="h-5 w-5" aria-hidden />
           Read along
@@ -168,7 +168,7 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
 
         <ol className="-mx-2 max-h-[40dvh] overflow-y-auto border-t border-border pt-3" aria-label="Chapters">
           {episode.chapters.map((c, i) => (
-            <li key={`${c.kind}-${c.name}`} className={cn('flex min-h-12 items-center gap-1 rounded-xl', i === current && 'bg-muted')}>
+            <li key={`${c.kind}-${c.name}`} className={cn('flex min-h-12 items-center gap-1 rounded-[14px] border-[1.5px] border-transparent', i === current && 'border-foreground font-semibold')}>
               <button
                 type="button"
                 // The tape run forward (or back) to another clip.
@@ -178,18 +178,17 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
                 aria-current={i === current ? 'true' : undefined}
                 className={cn(
                   'flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left text-base',
-                  c.kind === 'bridge' && 'text-muted-foreground',
                   c.kind === 'refresher' && 'pl-6',
                 )}
               >
                 <span className="min-w-0 flex-1 truncate">{chapterLabel(c)}</span>
-                <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{clockLabel(c.start)}</span>
+                <span className="shrink-0 text-[15px] tabular-nums">{clockLabel(c.start)}</span>
               </button>
               {c.kind !== 'bridge' && (
                 <Link
                   to={wikiRoute({ kind: 'concept', name: c.name })}
                   onClick={e => readConcept(e, c.name)}
-                  className="mr-1.5 shrink-0 rounded-full px-3 py-2 text-sm font-semibold hover:bg-background"
+                  className="mr-1.5 shrink-0 rounded-full border-[1.5px] border-foreground px-3 py-1.5 text-[15px] font-semibold hover:bg-foreground/5"
                 >
                   Read
                 </Link>
@@ -199,12 +198,12 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
         </ol>
 
         {episode.unread.length > 0 && (
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="text-[15px] leading-relaxed text-foreground">
             <span>Not in this episode: </span>
             {episode.unread.map((name, i) => (
               <span key={name}>
                 {i > 0 && ', '}
-                <Link to={wikiRoute({ kind: 'concept', name })} onClick={e => readConcept(e, name)} className="text-foreground underline-offset-2 hover:underline">{name}</Link>
+                <Link to={wikiRoute({ kind: 'concept', name })} onClick={e => readConcept(e, name)} className="font-semibold text-foreground underline-offset-2 hover:underline">{name}</Link>
               </span>
             ))}
           </p>
@@ -213,7 +212,7 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
         <button
           type="button"
           onClick={stop}
-          className="self-center rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="self-center min-h-11 rounded-full px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5"
         >
           End episode
         </button>

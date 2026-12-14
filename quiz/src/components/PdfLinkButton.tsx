@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { FileText } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -73,6 +74,12 @@ interface PdfLinkButtonProps {
    */
   shortLabel?: string
   /**
+   * What a `row` draws in place of its label, when the row says more than the
+   * document's name — the Question info sheet's **Source** row, whose words
+   * are where the question came from and whose tap opens that paper.
+   */
+  rowText?: ReactNode
+  /**
    * `row` draws it as a row of an info popup's grouped list (`InfoSheet`): a
    * small tile, the label, "PDF" and a chevron, the row's full width.
    */
@@ -117,6 +124,7 @@ export function PdfLinkButton({
   className,
   shortLabel,
   variant = 'button',
+  rowText,
   sound,
 }: PdfLinkButtonProps) {
   // Whether *a* plain click would open here, for the label a screen reader
@@ -144,7 +152,7 @@ export function PdfLinkButton({
       {variant === 'row' ? (
         <>
           <RowTile><Icon /></RowTile>
-          <span className="min-w-0 flex-1">{shortLabel ?? label}</span>
+          <span className="min-w-0 flex-1">{rowText ?? shortLabel ?? label}</span>
           {chip && <span className="shrink-0 text-xs text-muted-foreground">PDF</span>}
           <RowChevron />
         </>

@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 
 interface TopicBadgeProps {
@@ -6,33 +5,18 @@ interface TopicBadgeProps {
   variant?: 'topic' | 'tag' | 'difficulty'
 }
 
-const difficultyClasses: Record<string, string> = {
-  easy: 'bg-green-100 text-green-800 border-green-200 hover:bg-green-100 dark:bg-green-950 dark:text-green-300 dark:border-green-800 dark:hover:bg-green-950',
-  medium: 'bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100 dark:bg-yellow-950 dark:text-yellow-300 dark:border-yellow-800 dark:hover:bg-yellow-950',
-  hard: 'bg-red-100 text-red-800 border-red-200 hover:bg-red-100 dark:bg-red-950 dark:text-red-300 dark:border-red-800 dark:hover:bg-red-950',
-}
+/**
+ * A tag on a question: its exam, topic, difficulty or provenance. Every kind is
+ * the same outlined pill in the text colour (style guide §13.1): a difficulty
+ * carries no hue, since green and red on a redesigned screen mean an answer's
+ * state (§13.3), and "hard" in red read as "wrong".
+ */
+const PILL = 'inline-flex items-center rounded-full border border-border bg-ground px-2.5 py-0.5 text-[13px] font-semibold text-foreground'
 
 export function TopicBadge({ label, variant = 'topic' }: TopicBadgeProps) {
-  if (variant === 'difficulty') {
-    const classes = difficultyClasses[label.toLowerCase()] ?? difficultyClasses.medium
-    return (
-      <Badge className={cn('capitalize', classes)}>
-        {label}
-      </Badge>
-    )
-  }
-
-  if (variant === 'tag') {
-    return (
-      <Badge variant="secondary" className="text-xs">
-        {label}
-      </Badge>
-    )
-  }
-
   return (
-    <Badge variant="outline">
+    <span className={cn(PILL, variant === 'difficulty' && 'capitalize')} data-variant={variant}>
       {label}
-    </Badge>
+    </span>
   )
 }

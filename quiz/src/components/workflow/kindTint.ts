@@ -1,10 +1,15 @@
 import type { StepKind } from '@/lib/workflow'
 
-/** Each kind of step's colour: the stripe down a card's left edge on the board, and its block in a library card's drawing. */
+/**
+ * Each kind of step's mark: the stripe down a card's left edge on the board, and
+ * its block in a library card's drawing. Neutral, in the text colour at three
+ * strengths (style guide §13.1: hue is for answers only); the kind is also
+ * named in words and by its icon on every card.
+ */
 export const KIND_TINT: Record<StepKind, string> = {
-  source: 'hsl(160 70% 48%)',
-  data: 'hsl(199 89% 56%)',
-  tool: 'hsl(var(--primary))',
-  concept: 'hsl(38 92% 56%)',
-  workflow: 'hsl(262 83% 70%)',
+  source: 'hsl(var(--foreground) / 0.45)',
+  data: 'hsl(var(--foreground) / 0.45)',
+  tool: 'hsl(var(--foreground))',
+  concept: 'hsl(var(--foreground) / 0.7)',
+  workflow: 'hsl(var(--foreground) / 0.7)',
 }

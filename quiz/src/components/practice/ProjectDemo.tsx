@@ -129,12 +129,12 @@ function BriefScene({ brief }: { brief: DemoCase['brief'] }) {
   return (
     <>
       <div className="project-demo-rise mx-auto mt-1.5 flex w-60 flex-col gap-[7px] rounded-[10px] bg-foreground px-4 py-3.5 text-background" style={at(0.1)}>
-        <div className="text-[11px] font-extrabold tracking-[0.12em]">MEMO</div>
-        <div className="text-xs opacity-75">From: {brief.from}</div>
+        <div className="text-[13px] font-extrabold tracking-[0.12em]">MEMO</div>
+        <div className="text-[13px]">From: {brief.from}</div>
         <div className="text-sm font-bold leading-tight">{brief.ask}</div>
         <Lines widths={['100%', '82%', '64%']} className="bg-background/25" />
       </div>
-      <div className="project-demo-clip absolute bottom-[30px] right-[42px] flex items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background px-3 py-1 text-[13px] font-semibold" style={at(0.8)}>
+      <div className="project-demo-clip absolute bottom-[30px] right-[42px] flex items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-ground px-3 py-1 text-[13px] font-semibold" style={at(0.8)}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.3 3.3 0 014.7 4.7L10 18.3a1.7 1.7 0 01-2.3-2.3L15.5 8" />
         </svg>
@@ -148,8 +148,8 @@ function Pill({ on, children }: { on?: boolean; children: ReactNode }) {
   return (
     <span
       className={cn(
-        'rounded-full border-[1.5px] px-2.5 text-xs',
-        on ? 'border-foreground bg-foreground font-bold text-background' : 'border-border font-semibold text-muted-foreground',
+        'rounded-full border-[1.5px] px-2.5 text-[13px]',
+        on ? 'border-foreground bg-foreground font-bold text-background' : 'border-border font-semibold',
       )}
     >
       {children}
@@ -170,15 +170,15 @@ function WorkScene({ demo }: { demo: DemoCase }) {
 }
 
 function TableWork({ table }: { table: DemoTable }) {
-  const head = 'py-1 text-[10px] text-muted-foreground'
-  const columns = { gridTemplateColumns: `58px repeat(${table.columns.length}, minmax(0, 1fr))` }
+  const head = 'py-[2px] text-[13px] font-semibold'
+  const columns = { gridTemplateColumns: `max-content repeat(${table.columns.length}, minmax(0, 1fr))` }
   // The table fills a cell at a time, then the result row under it.
   let cell = 0
   const done = 0.1 * table.rows.reduce((n, r) => n + r.cells.filter(c => c !== null).length, 0)
   const selectAt = Math.min(1.3, done + 0.2)
   return (
     <>
-      <div className="grid gap-[3px] text-[11px] tabular-nums" style={columns}>
+      <div className="grid gap-[3px] text-[13px] leading-[17px] tabular-nums" style={columns}>
         <div />
         {table.columns.map(a => <div key={a} className={cn(head, 'truncate text-center')}>{a}</div>)}
         {table.rows.map(row => (
@@ -186,17 +186,17 @@ function TableWork({ table }: { table: DemoTable }) {
             {row.cells.map((c, i) =>
               c === null
                 ? <div key={i} />
-                : <div key={i} className="project-demo-cell truncate rounded-[3px] py-1 text-center" style={at(0.1 * ++cell)}>{c}</div>,
+                : <div key={i} className="project-demo-cell truncate rounded-[3px] py-[2px] text-center" style={at(0.1 * ++cell)}>{c}</div>,
             )}
           </Row>
         ))}
         <Row label={table.result.label} strong>
           {table.result.cells.map((c, i) => (
-            <div key={i} className="project-demo-select truncate rounded-[3px] py-1 text-center font-bold" style={at(selectAt + i * 0.12)}>{c}</div>
+            <div key={i} className="project-demo-select truncate rounded-[3px] py-[2px] text-center font-bold" style={at(selectAt + i * 0.12)}>{c}</div>
           ))}
         </Row>
       </div>
-      <div className="project-demo-pop mt-2 rounded-lg border-[1.5px] border-foreground px-2.5 py-1 font-mono text-xs" style={at(2.1)}>
+      <div className="project-demo-pop mt-2 rounded-lg border-[1.5px] border-foreground px-2.5 py-1 font-mono text-[13px] leading-[17px]" style={at(2.1)}>
         {table.formula}
       </div>
     </>
@@ -220,7 +220,7 @@ function NotesWork({ heading, points }: { heading: string; points: string[] }) {
 function Row({ label, strong, children }: { label: string; strong?: boolean; children: ReactNode }) {
   return (
     <>
-      <div className={cn('truncate py-1 text-[10px]', strong ? 'font-bold' : 'text-muted-foreground')}>{label}</div>
+      <div className={cn('whitespace-nowrap py-[2px] pr-1 text-[13px]', strong ? 'font-bold' : 'font-medium')}>{label}</div>
       {children}
     </>
   )
@@ -230,8 +230,8 @@ function SubmitScene({ submit }: { submit: DemoCase['submit'] }) {
   return (
     <div className="flex flex-col items-center">
       <div className="project-demo-send flex w-[170px] flex-col gap-1.5 rounded-lg bg-foreground p-3 text-background">
-        <div className="text-xs font-extrabold">{submit.title}</div>
-        <div className="flex items-center gap-2 rounded-md border-[1.5px] border-background px-1.5 py-1 text-[11px] font-semibold">
+        <div className="text-[13px] font-extrabold">{submit.title}</div>
+        <div className="flex items-center gap-2 rounded-md border-[1.5px] border-background px-1.5 py-1 text-[13px] font-semibold">
           {submit.figure}
           <span className="h-1.5 flex-1 rounded-full bg-background/40" />
         </div>
@@ -262,7 +262,7 @@ function ResultsScene({ results }: { results: DemoCase['results'] }) {
   const row = 'flex items-center gap-2.5 text-sm'
   return (
     <div className="flex flex-col gap-[9px]">
-      <div className="text-[13px] font-bold text-muted-foreground">Results</div>
+      <div className="text-[13px] font-bold">Results</div>
       {results.checks.map((c, i) => (
         <div key={c.label} className={row}>
           <Mark tone={c.mark} delay={0.4 * (i + 1)}>{c.mark === 'correct' ? '✓' : '½'}</Mark>{c.label}

@@ -86,11 +86,11 @@ export function BattleQueueButton() {
           id={panelId}
           role="dialog"
           aria-labelledby={headingId}
-          className="w-64 rounded-lg border border-border bg-popover text-popover-foreground p-4 shadow-md space-y-3"
+          className="w-64 rounded-[22px] border-[1.5px] border-foreground bg-ground text-foreground p-4 space-y-3"
         >
           <div className="space-y-0.5">
             <h2 id={headingId} className="text-sm font-semibold">Looking for an opponent</h2>
-            <p className="text-xs text-muted-foreground">You’ll be taken to the battle when you’re matched.</p>
+            <p className="text-[13px]">You’ll be taken to the battle when you’re matched.</p>
           </div>
           <div className="flex justify-end gap-2">
             <Button variant="outline" size="sm" onClick={handleLeave} className="text-destructive hover:text-destructive">
@@ -110,11 +110,11 @@ export function BattleQueueButton() {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-controls={open ? panelId : undefined}
-        className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm font-medium text-foreground shadow-lg transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
+        className="inline-flex h-11 items-center gap-2 rounded-full border-[1.5px] border-foreground bg-ground px-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
       >
         <Shuffle className="h-4 w-4 shrink-0 text-primary" aria-hidden />
         <span>Return to lobby</span>
-        <span role="timer" aria-label={`waiting ${clock}`} className="tabular-nums text-muted-foreground">
+        <span role="timer" aria-label={`waiting ${clock}`} className="tabular-nums">
           {clock}
         </span>
       </button>

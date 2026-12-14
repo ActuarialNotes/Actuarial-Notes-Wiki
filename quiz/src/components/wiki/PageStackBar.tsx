@@ -37,7 +37,7 @@ export function PageStackBar({ entry, onOpen, onClose, above }: PageStackBarProp
   const Icon = BAR_ICON[entry.kind] ?? FileText
   return (
     <div
-      className={`page-bar group flex h-10 shrink-0 items-center bg-background/60 transition-colors hover:bg-accent/60 ${above ? 'border-b' : 'border-t'}`}
+      className={`page-bar group flex h-10 shrink-0 items-center bg-ground transition-colors hover:bg-foreground/5 ${above ? 'border-b' : 'border-t'}`}
     >
       <button
         type="button"

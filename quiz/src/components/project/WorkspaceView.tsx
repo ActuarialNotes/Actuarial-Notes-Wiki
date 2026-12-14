@@ -19,6 +19,7 @@ import { emptySheetFile, fromCsv, parseSheetFile, sheetToCsv, SHEET_ROW_LIMIT, t
 import { downloadWorkbook } from '@/lib/xlsx'
 import { playSound } from '@/lib/soundEngine'
 import { LANGUAGE_LABEL, type RuntimeLanguage } from '@/lib/project/runtimeTypes'
+import { PICK } from '@/components/ui/ink'
 import { cn } from '@/lib/utils'
 
 const SpreadsheetEditor = lazy(() => import('./SpreadsheetEditor'))
@@ -229,21 +230,22 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
   }
 
   const editor = (
-    <div className="flex h-full min-h-0 flex-col bg-card">
+    <div className="flex h-full min-h-0 flex-col bg-ground">
       <div className="flex shrink-0 items-stretch overflow-x-auto border-b border-border" role="tablist" aria-label="Open files">
         {tabs.open.map(path => (
           <div
             key={path}
             className={cn(
-              'group flex shrink-0 items-center gap-1 border-r border-border pl-3 pr-1 text-xs',
-              tabs.active === path ? 'bg-background font-medium text-foreground' : 'text-muted-foreground hover:text-foreground',
+              'group flex shrink-0 items-center gap-1 border-r border-border pl-3 pr-1 text-[13px]',
+              // The open file's tab is underlined in the text colour; the rest are plain words.
+              tabs.active === path ? 'font-semibold shadow-[inset_0_-2px_0_hsl(var(--foreground))]' : 'hover:bg-foreground/5',
             )}
           >
             <button type="button" role="tab" aria-selected={tabs.active === path} onClick={() => setTabs(t => ({ ...t, active: path }))} className="py-2" title={path}>
               {path.split('/').pop()}
             </button>
-            <button type="button" aria-label={`Close ${path}`} onClick={() => close(path)} className="flex h-5 w-5 items-center justify-center rounded opacity-60 hover:bg-accent hover:opacity-100">
-              <X className="h-3 w-3" />
+            <button type="button" aria-label={`Close ${path}`} onClick={() => close(path)} className="flex h-6 w-6 items-center justify-center rounded-full opacity-60 hover:bg-foreground/10 hover:opacity-100">
+              <X className="h-3.5 w-3.5" />
             </button>
           </div>
         ))}
@@ -261,7 +263,7 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
           onExportSheet={() => exportSheet(active)}
         />
       ) : (
-        <div className="flex flex-1 items-center justify-center p-8 text-center text-sm text-muted-foreground">
+        <div className="flex flex-1 items-center justify-center p-8 text-center text-[15px]">
           Open a file from the list, or create one with New.
         </div>
       )}
@@ -269,7 +271,7 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
   )
 
   const consoleTabs = (
-    <div className="flex shrink-0 items-center gap-0.5 border-b border-border bg-muted/40 px-1 text-xs" role="tablist" aria-label="Session panes">
+    <div className="flex shrink-0 items-center gap-1 border-b border-border px-1.5 py-1 text-[13px]" role="tablist" aria-label="Session panes">
       {(['r', 'python'] as const).map(lang => (
         <button
           key={lang}
@@ -277,7 +279,7 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
           role="tab"
           aria-selected={bottom === 'console' && consoleLang === lang}
           onClick={() => { setBottom('console'); setConsoleLang(lang) }}
-          className={cn('flex items-center gap-1.5 rounded-md px-2.5 py-1.5', bottom === 'console' && consoleLang === lang ? 'bg-background font-medium shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+          className={cn('flex items-center gap-1.5 rounded-full px-3 py-1.5', bottom === 'console' && consoleLang === lang ? cn(PICK, 'font-semibold') : 'font-medium hover:bg-foreground/5')}
         >
           <StatusDot status={lang === 'r' ? rStatus : pyStatus} /> {LANGUAGE_LABEL[lang]} console
         </button>
@@ -289,7 +291,7 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
           role="tab"
           aria-selected={bottom === tab}
           onClick={() => setBottom(tab)}
-          className={cn('rounded-md px-2.5 py-1.5 capitalize', bottom === tab ? 'bg-background font-medium shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+          className={cn('rounded-full px-3 py-1.5 capitalize', bottom === tab ? cn(PICK, 'font-semibold') : 'font-medium hover:bg-foreground/5')}
         >
           {tab}{tab === 'plots' && plotCount ? ` (${plotCount})` : ''}
         </button>
@@ -334,17 +336,17 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
       )}
       <div className="flex min-h-0 flex-1">
         {(!narrow || pane === 'files') && (
-          <aside className={cn('flex min-h-0 flex-col border-r border-border bg-card', narrow ? 'w-full' : 'w-56 shrink-0')}>{tree}</aside>
+          <aside className={cn('flex min-h-0 flex-col border-r border-border bg-ground', narrow ? 'w-full' : 'w-56 shrink-0')}>{tree}</aside>
         )}
         {narrow ? (
           pane === 'editor' ? <section className="min-h-0 min-w-0 flex-1">{editor}</section>
             : pane === 'console' ? (
-              <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-card">
+              <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-ground">
                 {consoleTabs}
                 <div className="min-h-0 flex-1">{bottom === 'plots' ? <ConsolePanel language={consoleLang} /> : bottomBody}</div>
               </section>
             )
-              : pane === 'plots' ? <section className="min-h-0 min-w-0 flex-1 bg-card"><PlotsPanel /></section> : null
+              : pane === 'plots' ? <section className="min-h-0 min-w-0 flex-1 bg-ground"><PlotsPanel /></section> : null
         ) : (
           <section ref={center} className="flex min-h-0 min-w-0 flex-1 flex-col">
             <div style={{ height: `${split * 100}%` }} className="min-h-0">{editor}</div>
@@ -353,17 +355,17 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
               aria-orientation="horizontal"
               aria-label="Resize editor and console"
               onPointerDown={beginDrag}
-              className="h-1.5 shrink-0 cursor-row-resize bg-border/60 hover:bg-primary/30"
+              className="h-1.5 shrink-0 cursor-row-resize bg-border hover:bg-foreground/40"
             />
-            <div className="flex min-h-0 flex-1 flex-col bg-card">
+            <div className="flex min-h-0 flex-1 flex-col bg-ground">
               {consoleTabs}
               <div className="min-h-0 flex-1">{bottomBody}</div>
             </div>
           </section>
         )}
         {wide && (
-          <aside className="flex w-[24rem] shrink-0 flex-col border-l border-border bg-card">
-            <div className="flex shrink-0 items-center gap-0.5 border-b border-border bg-muted/40 px-1 text-xs" role="tablist" aria-label="Session views">
+          <aside className="flex w-[24rem] shrink-0 flex-col border-l border-border bg-ground">
+            <div className="flex shrink-0 items-center gap-1 border-b border-border px-1.5 py-1 text-[13px]" role="tablist" aria-label="Session views">
               {(['plots', 'variables'] as const).map(tab => (
                 <button
                   key={tab}
@@ -371,7 +373,7 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
                   role="tab"
                   aria-selected={side === tab}
                   onClick={() => setSide(tab)}
-                  className={cn('rounded-md px-2.5 py-1.5 capitalize', side === tab ? 'bg-background font-medium shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+                  className={cn('rounded-full px-3 py-1.5 capitalize', side === tab ? cn(PICK, 'font-semibold') : 'font-medium hover:bg-foreground/5')}
                 >
                   {tab === 'variables' ? `${LANGUAGE_LABEL[consoleLang]} variables` : `Plots${plotCount ? ` (${plotCount})` : ''}`}
                 </button>
@@ -387,18 +389,18 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
           title={dialog.mode === 'new' ? NEW_FILE[dialog.kind].label : dialog.mode === 'rename' ? 'Rename file' : 'Delete file?'}
           onClose={() => setDialog(null)}
           footer={<>
-            <Button variant="outline" size="sm" onClick={() => setDialog(null)}>Cancel</Button>
+            <Button variant="edge" size="sm" onClick={() => setDialog(null)}>Cancel</Button>
             <Button variant={dialog.mode === 'delete' ? 'destructive' : 'default'} size="sm" onClick={confirmDialog}>
               {dialog.mode === 'new' ? 'Create' : dialog.mode === 'rename' ? 'Rename' : 'Delete'}
             </Button>
           </>}
         >
           {dialog.mode === 'delete' ? (
-            <p className="text-sm text-muted-foreground"><span className="font-mono text-foreground">{dialog.path}</span> will be removed from the project. This can't be undone.</p>
+            <p className="text-[15px]"><span className="font-mono font-semibold">{dialog.path}</span> will be removed from the project. This can't be undone.</p>
           ) : (
             <form onSubmit={e => { e.preventDefault(); confirmDialog() }} className="space-y-2">
               <Input value={name} onChange={e => { setName(e.target.value); setNameError(null) }} autoFocus aria-label="File path" className="font-mono text-sm" />
-              {nameError && <p className="text-xs text-destructive">{nameError}</p>}
+              {nameError && <p role="alert" className="text-[13px] font-semibold">{nameError}</p>}
             </form>
           )}
         </ProjectDialog>
@@ -432,7 +434,7 @@ function FileEditor({
   const busy = language ? (language === 'r' ? rStatus : pyStatus) === 'busy' : false
   const text = kind === 'image' || kind === 'binary' ? '' : fileText(file)
 
-  const toolbarButton = 'flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium hover:bg-accent disabled:opacity-40'
+  const toolbarButton = 'flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium hover:bg-foreground/5 disabled:opacity-40'
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -462,7 +464,7 @@ function FileEditor({
             >
               <PlayCircle className="h-3.5 w-3.5" /> {language === 'r' ? 'Source' : 'Run file'}
             </button>
-            {busy && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" aria-label="Running" />}
+            {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-label="Running" />}
           </>
         )}
         {kind === 'csv' && (
@@ -480,8 +482,8 @@ function FileEditor({
             </button>
           </>
         )}
-        <span className="min-w-0 flex-1 truncate px-2 text-right font-mono text-xs text-muted-foreground">{file.path}{file.readOnly ? ' · read-only' : ''}</span>
-        <button type="button" aria-label="Download file" onClick={() => downloadWorkspaceFile(file)} className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
+        <span className="min-w-0 flex-1 truncate px-2 text-right font-mono text-[13px]">{file.path}{file.readOnly ? ' · read-only' : ''}</span>
+        <button type="button" aria-label="Download file" onClick={() => downloadWorkspaceFile(file)} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-foreground/5">
           <Download className="h-3.5 w-3.5" />
         </button>
       </div>
@@ -489,7 +491,7 @@ function FileEditor({
         {kind === 'csv' ? (
           <DataGrid text={text} label={file.path} />
         ) : kind === 'sheet' ? (
-          <Suspense fallback={<div className="flex items-center gap-2 p-6 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Loading the spreadsheet…</div>}>
+          <Suspense fallback={<div className="flex items-center gap-2 p-6 text-[15px]"><Loader2 className="h-4 w-4 animate-spin" /> Loading the spreadsheet…</div>}>
             <SpreadsheetEditor text={text} onChange={onChange} readOnly={file.readOnly} />
           </Suspense>
         ) : kind === 'image' ? (
@@ -497,7 +499,7 @@ function FileEditor({
             {url && <img src={url} alt={file.path} className="max-h-full max-w-full object-contain" data-zoomable="" />}
           </div>
         ) : kind === 'binary' ? (
-          <div className="p-6 text-sm text-muted-foreground">This file can't be shown here. Download it to open it elsewhere.</div>
+          <div className="p-6 text-[15px]">This file can't be shown here. Download it to open it elsewhere.</div>
         ) : (
           <CodeEditor
             value={text}

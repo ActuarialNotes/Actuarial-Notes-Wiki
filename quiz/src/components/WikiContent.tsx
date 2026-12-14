@@ -55,7 +55,7 @@ export function WikiContent({ link }: WikiContentProps) {
   }
 
   return (
-    <div className="rounded-md bg-background/60">
+    <div className="rounded-md border border-border">
       <button
         type="button"
         onClick={handleToggle}

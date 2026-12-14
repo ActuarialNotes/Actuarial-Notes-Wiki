@@ -26,18 +26,15 @@ export function LibraryPill({
       title={title}
       data-sound="select"
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
+        'inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-[15px] font-semibold transition-colors',
         active
-          ? 'border-transparent bg-foreground text-background'
-          : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+          ? 'border-foreground bg-foreground text-ground'
+          : 'border-foreground text-foreground hover:bg-foreground/5',
       )}
     >
       My Library
       <span
-        className={cn(
-          'rounded-full px-1.5 text-[10px] font-semibold leading-4 tabular-nums',
-          active ? 'bg-background/20' : 'bg-muted',
-        )}
+        className="text-[13px] font-normal tabular-nums"
       >
         {count}
       </span>

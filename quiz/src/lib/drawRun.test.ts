@@ -19,8 +19,19 @@ describe('drawSchedule', () => {
     expect(drawGap(500)).toBe(DRAW_MIN_GAP_MS)
   })
 
-  it('never deals faster than the cue lets itself be played', () => {
+  it('never deals faster than the cues let themselves be played', () => {
     expect(SOUND_RECIPES.draw.throttleMs ?? 60).toBeLessThan(DRAW_MIN_GAP_MS)
+    expect(SOUND_RECIPES.conceptDeal.throttleMs ?? 60).toBeLessThan(DRAW_MIN_GAP_MS)
+  })
+
+  it('deals a card per concept from any lead', () => {
+    expect(drawSchedule(9, 650)).toHaveLength(9)
+    expect(drawSchedule(9, 650)[0]).toBe(650)
+  })
+
+  it('makes each conceptDeal one card: one knock, not two', () => {
+    const knocks = (SOUND_RECIPES.conceptDeal.noise ?? []).filter(n => n.at > 0)
+    expect(knocks).toHaveLength(1)
   })
 })
 

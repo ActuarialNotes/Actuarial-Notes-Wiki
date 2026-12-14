@@ -592,7 +592,6 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
       >
         <span className="flex items-center gap-2">
           <span className="flex-1 text-[28px] font-extrabold leading-none tracking-[-0.01em]">{credential}</span>
-          <span className={cn(TAG, 'border-border')}>Change</span>
         </span>
         <span className="text-[15px]">{track.fullName ?? 'Every exam the app covers'}</span>
         <Squares steps={steps} />
@@ -650,11 +649,6 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
         </Group>
       )}
 
-      <Button size="main" className="my-3 w-full" onClick={() => { setQuery(''); go({ kind: 'add' }) }} data-testid="completed-add">
-        <Plus className="h-5 w-5" aria-hidden="true" />
-        Add
-      </Button>
-
       {(left.length > 0 || notes.length > 0) && (
         <Group title="What's left" count={left.length + notes.length} testId="path-left">
           <ul className={LIST}>
@@ -675,6 +669,17 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
           </ul>
         </Group>
       )}
+
+      {/* Add and Change path stay on screen while the lists scroll, clear of a phone's browser toolbar. */}
+      <div className="sticky -bottom-7 z-10 -mx-5 -mb-7 mt-auto flex flex-col gap-2 border-t border-border bg-ground px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-3 sm:-bottom-6 sm:-mx-6 sm:-mb-6 sm:px-6 sm:pb-6">
+        <Button size="main" className="w-full" onClick={() => { setQuery(''); go({ kind: 'add' }) }} data-testid="completed-add">
+          <Plus className="h-5 w-5" aria-hidden="true" />
+          Add
+        </Button>
+        <Button variant="edge" className="h-12 w-full text-base" onClick={() => go({ kind: 'credential' })} data-testid="path-change">
+          Change path
+        </Button>
+      </div>
     </Popup>
   )
 }

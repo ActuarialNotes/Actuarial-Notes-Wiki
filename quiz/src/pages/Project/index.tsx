@@ -27,7 +27,7 @@ export default function Project() {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 p-8 text-sm text-muted-foreground">
+      <div className="flex items-center gap-2 p-8 text-[15px]">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading…
       </div>
     )
@@ -53,7 +53,7 @@ function ProjectTab() {
   if (!attemptId) return <ProjectsHome canStart />
   if (!known && !heard) {
     return (
-      <div className="flex items-center gap-2 p-8 text-sm text-muted-foreground">
+      <div className="flex items-center gap-2 p-8 text-[15px]">
         <Loader2 className="h-4 w-4 animate-spin" /> Fetching your project…
       </div>
     )

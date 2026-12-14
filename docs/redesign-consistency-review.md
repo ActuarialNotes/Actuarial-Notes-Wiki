@@ -53,10 +53,10 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 | # | Opened from | What | Breaks |
 |---|---|---|---|
 | ~~2.1~~ | ~~Starting a quiz~~ | Done 2026-11-29: **New concepts** (`components/PreQuizConcepts.tsx`) is on the ground, the concepts one outlined list with an empty level square and a chevron a row (ringed for today's study plan), the question screen's ✕ to leave, and Start Quiz the one filled button at the foot | |
-| 2.2 | Practice | The **Games** row (`components/landing/`): a filled grey card with a gradient icon tile and a grey caption, under three hairline rows | Ground, Hue. Two systems on one screen |
+| ~~2.2~~ | ~~Practice~~ | Done before 2026-12-14: the **Games** row (`landing/QuizGamesPanel.tsx`) has no fill, gradient or grey caption | |
 | ~~2.3~~ | ~~Concept page → more~~ | Done 2026-11-29: `ConceptActionMenu` is drawn in the popup's shape (the ground, a 1.5px edge in the text colour, 22px corners), its rows 48px, 17px semibold, 20px icons, parted by hairlines; the level is a `LevelSquare`, Fact Check's verdict and Start Quiz's count are plain text at the row's end, and an added card shows the `CheckMark` with a **View** link. The same rows in the concept page, the reader and a standalone page | |
 | ~~2.4~~ | ~~Concept page~~ | Done 2026-11-29: every generated figure redrawn in black and white on the ground, an outlined card, no hue (`docs/image-refresh-plan.md`) | |
-| 2.5 | Quiz setup popup | Three solid difficulty buttons and solid checkboxes beside the solid Start | One filled button; a chosen option is a 2px outline (style guide §13.4) |
+| ~~2.5~~ | ~~Quiz setup popup~~ | Done 2026-12-14: a chosen difficulty is a 2px edge and the `CheckMark` (`SetupSheet.tsx`), so Start is the popup's one filled button. The topics' `TickBox` stays: it is the redesign's checkbox | |
 | ~~2.6~~ | ~~Results~~ | Done 2026-11-29: the popups after a quiz are the redesign's `Popup` with no hue: the level-up ceremony's traced cards, the streak's figure and week, one **Rewards** popup for quests and the plan bonus (`RewardsOverlay`, replacing `QuestCompleteOverlay` and `StudyPlanCompleteOverlay`) and the save prompt (style guide §13.6) | |
 | ~~2.7~~ | ~~Every dropdown and ⋯ / + menu~~ | Done 2026-11-30: the fourteen menus still on the grey Ink panel (question filters, the sitting picker, the reader's viewing menu, the spreadsheet's rules, a tool's More, the Projects file menus, Concept Craft's and Workflows' + menus, the workflow ⋯ menus, and the flag-gated Research menus) draw the concept More menu's shape, now `INK_MENU` / `inkMenuItem` in `ui/ink.ts` (style guide §7.0) | |
 | ~~2.8~~ | ~~Every hand-made dialog~~ | Done 2026-11-30: the overlays still drawn as a grey card with a heavy shadow, a blurred page behind and grey rows inside are the redesign's popup (the ground, a 1.5px edge in the text colour, 22px corners, the page dimmed with no blur), their rows outlined lists and one filled button: choosing a concept's study guide, a concept's questions, Report an issue, Grade your answer, Incomplete parts, the sign-in prompt, the Pro celebration, the character picker, Contact, Dashboard help, the Projects dialog, a tool's value sheet (its keypad keys outlined) and *From another tool*, and the Store's product and compare sheets. Most are built on `Popup`; the value sheet, the Store's two sheets and a concept's questions keep their own shell in the same shape (an exam accent, a fixed header and foot, an Info dialog that owns Escape). `ConceptDetailModal` and `ConceptSelectorPopup`, which nothing opened, are deleted. The flag-gated Research dialogs are left as they are | |
@@ -68,13 +68,13 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 | ~~3.1~~ | ~~**Study Guides home**~~ | Done 2026-11-29: `ListPanel` itself is an outline on the ground in the text colour, so every list drawn with it changed (the Store's and Games' too). The exam in focus and Your exams share one card, the date is bold rather than blue, the guide and Resources rows carry a 22px icon, Credentials is a 15px heading | |
 | ~~3.2~~ | ~~**Resources** and a resource page~~ | Done 2026-11-29: the shelf is one outlined list, a reading's facts one line of text; the header is Study Guides' scope switch; an edition's Added and Dropped wear the answer green and red (the maintainer's decision: a syllabus change reads like an answer's); a resource page opens on the reader's top row (back, More), *Read PDF* / *Get a copy* is its one filled button and Fact Check is a row of More, the same on the page and in the reader. Left: `ResourceMetaCard` (an exam's Source Material shelf, Fact Check's Checked against), and the edition dropdown's chosen state is solid (§4.3) | |
 | ~~3.3~~ | ~~**Store**~~ | Done 2026-12-14: every card an outlined tile on the ground (no shadow, no hover lift, no exam wash behind the picture), a registration an outlined row with no perforation, no green Free sticker (the price says Free), the aisle pills and filters Ink chips without icons, the headings plain text at 20px, Compare outlined, the kit's cards outlined with every word in the text colour at 13px or more, and Register the one filled button (`Button` `main`) | |
-| 3.4 | **Gem Shop** | Filled cards, a green "FREE" tag | Ground, Hue |
+| ~~3.4~~ | ~~**Gem Shop**~~ | Done before 2026-12-14: `OUTLINE_CARD`, `Popup`, `Notice`, no fills or hues | |
 | ~~3.5~~ | ~~**Upgrade**~~ | Done 2026-11-25: outlined cards on the ground, `CheckMark` in the text colour, the benefit pictures redrawn in outlines, a back arrow for a top row and one filled button, Get Pro, fixed to the foot with no place bar under it | |
-| 3.6 | **A tool's page** (`components/tools/ToolTemplate.tsx`) | Only the answer card was outlined, as Phase I decided. The chain strip, "Takes from" and the input groups are filled grey, and a chosen value is solid in the exam's colour | Ground, Hue. Needs a decision: Phase I kept the sheets' colour |
-| 3.7 | **Data Sources**, **Workflows** | Filled cards and grey captions; Workflows' own screens were left out of the design | Ground, One text colour |
-| 3.8 | **Projects' views** (workspace, report, results, submit) | Filled panels, much text under 13px | Ground, 13px |
+| ~~3.6~~ | ~~**A tool's page**~~ | Done 2026-12-14: input groups, Takes from / Gives to, grids, the chain strip, factor selection and the embedded `ToolCard` are outlines in the text colour, nothing under 13px, warnings without amber. Left: the exam's colour on a tool's sheets (§6) | |
+| ~~3.7~~ | ~~**Data Sources**, **Workflows**~~ | Done 2026-12-14: the catalogue, a publisher's page, an item's detail, the library, board cards and panels are outlines with one filled button; the publisher monogram and the step kinds lost their hues; Following, In My Library and Copied draw the `CheckMark` | |
+| ~~3.8~~ | ~~**Projects' views**~~ | Done 2026-12-14: workspace, runtime panels, report, submit, results and the top bar are outlines on the ground, no blur, nothing under 13px; a run's or a check's verdict uses the answer tokens. Left: `BriefTile`'s exam colour (§6) | |
 | ~~3.9~~ | ~~**Community**~~ | Done 2026-11-30: redesigned as three tabs (Events, Groups, Posts) on the ground, outlined lists and popups with one filled button, no topic hues, the gradient hero and the Live dot gone (`docs/community.md`, "The screen") | |
-| 3.10 | **Sign in** | A filled card | Ground |
+| ~~3.10~~ | ~~**Sign in**~~ | Done before 2026-12-14: `pages/Auth.tsx` is on `GROUND` with `Notice` | |
 | 3.11 | **Quiz Battle**, **Concept Craft** | Their own look by design (player colours, a dark board) | A decision, not a fix |
 
 ## 4. Patterns that disagree across screens
@@ -93,11 +93,11 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
 - **4.4 Back.** "‹ Exam P-1" as text; a small grey "‹ All resources" and "‹ Store"; a chevron
   beside a title; Battle's filled square button.
 - ~~**4.5 Names.**~~ Done with Phase F: the navigation reads Today, Learn, Practice, Apply.
-- **4.6 Small text.** About 750 uses of text under 13px remain, nearly all in the screens of
-  §3 (`StoreCards`, `WorkflowPanels`, the tool template).
-- **4.7 The check mark.** `CheckMark` defaults to the exam's colour, or green
-  (`CHECK_COLOR`). On a redesigned screen every caller has to pass `text-foreground`; the
-  default should be the text colour once the old screens are gone.
+- **4.6 Small text.** 131 uses of text under 13px remain (2026-12-14, down from about 750),
+  nearly all in Quiz Battle, Concept Craft (§3.11), the flag-gated Research timeline and the
+  parked onboarding tour.
+- ~~**4.7 The check mark.**~~ Done 2026-12-14: `CheckMark` defaults to the text colour
+  (`CHECK_COLOR`); a surface marking an answer passes `ANSWER_TEXT.correct`.
 - ~~**4.8 Notices.**~~ Done 2026-12-07: the registration notice (an amber fill, grey text and
   underlined links), the Beta strip (an amber band at 11px), the league result and the sign-in,
   Gem Shop and submit errors (three different outlines, two in red) are one piece,
@@ -111,3 +111,31 @@ Highest priority: the reader moves from black outline to grey fill in one tap.
    figures (§2.4), one chosen state (§4.3).
 4. ~~Phase F, with §4.1 and §4.5.~~ Built 2026-11-24. §4.2 and §4.4 are still open.
 5. §3.3 to §3.5, then the rest of §3.
+
+## 6. The second sweep (2026-12-14)
+
+A search of the code for the old look (fills, grey text, text under 13px, shadows, blur,
+raw hues, lucide's tick) found these, none of them listed above. All are done:
+
+- **Callouts** (`MarkdownCallout.tsx`): *The idea* was violet; info, tip, important, answer,
+  warning, danger and summary hung off a coloured rule; the FAQ question was a grey card.
+  Every kind is now an outline in the text colour, its icon telling the kinds apart.
+- **The toast** (`Toast.tsx`): a green pill with a shadow and lucide's tick, now an outline
+  with the `CheckMark`.
+- **Question tags** (`TopicBadge.tsx`): difficulty in green, yellow and red on Grade your
+  answers; now one outlined pill for every tag.
+- **A concept's question list** (`QuestionSearchRow`, `QuestionAttemptBadge`): tinted chips,
+  red difficulty dots and a green row; now outlines, the marks in the answer tokens.
+- **Help → Guide to Today** (`DashboardGuideModal`, `DashboardGuideSlides`): described the old
+  Dashboard. Rewritten (How It Works, Concept Levels, Today's Session, Today's Study Plan,
+  Syllabus) and redrawn; Projected Readiness and `HeatmapInfoPanel.tsx` removed.
+- **The PDF reader's chrome, the podcast player, the Tutor, the credential route and map,
+  Upgrade's ticks and benefit pictures, the spreadsheet keypad, `ResourceMetaCard`**: fills,
+  grey text, small text and exam colour removed.
+- **Shadows and blur**: the Return to quiz and battle queue pills, the sticker toast, the menu
+  panel (`INK_MENU`), the floating search bar and its backdrop, math focus, the grading screen.
+
+Left for the maintainer (each a decision, not a fix): Quiz Battle and Concept Craft's own look
+(§3.11); the quiz timer's amber and red, now Partial's and Incorrect's colours; the exam's
+colour on Projects' brief tiles and a tool's sheets, which the spec keeps for the logo; and
+the Store's drawn book covers (`ProductArt.tsx`, gradient shading).

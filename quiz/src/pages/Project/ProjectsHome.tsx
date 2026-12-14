@@ -200,7 +200,7 @@ function BriefsCatalogue() {
 
 function DeleteButton({ onDelete }: { onDelete: () => void }) {
   return (
-    <button type="button" aria-label="Delete attempt" onClick={onDelete} className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-md', FOCUS)}>
+    <button type="button" aria-label="Delete attempt" onClick={onDelete} className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5', FOCUS)}>
       <Trash2 className="h-[18px] w-[18px]" aria-hidden />
     </button>
   )
@@ -330,11 +330,11 @@ function AttemptsHome() {
           title="Delete this attempt?"
           onClose={() => setDeleting(null)}
           footer={<>
-            <Button variant="outline" size="sm" onClick={() => setDeleting(null)}>Cancel</Button>
+            <Button variant="edge" size="sm" onClick={() => setDeleting(null)}>Cancel</Button>
             <Button variant="destructive" size="sm" onClick={() => { void remove(deleting); setDeleting(null) }}>Delete</Button>
           </>}
         >
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px]">
             Its report, code and output files are removed {userId ? 'from your account and every device' : 'from this browser'}. This can't be undone.
           </p>
         </ProjectDialog>

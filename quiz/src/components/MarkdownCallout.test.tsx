@@ -52,11 +52,12 @@ describe('note cards', () => {
     )
   }
 
-  it('draws [!idea] as an always-open violet card, even when written foldable', () => {
+  it('draws [!idea] as an always-open outlined card, with no hue, even when written foldable', () => {
     const html = renderMd(['> [!idea]- The idea', '> Take what has emerged at face value.'].join('\n'))
     expect(html).not.toContain('[!idea]')
     expect(html).toContain('aria-label="The idea"')
-    expect(html).toContain('bg-violet-50')
+    expect(html).toContain('border-[1.5px] border-foreground bg-transparent')
+    expect(html).not.toContain('violet')
     expect(html).toContain('Take what has emerged at face value.')
     expect(html).not.toContain('data-callout-toggle')
     expect(html).not.toContain('data-callout-body')
@@ -162,5 +163,14 @@ describe('a formula under a callout header', () => {
     const html = renderMd('> [!example]- Find $a$\n> $$a = 1$$\n')
     const title = html.slice(0, html.indexOf('data-callout-body'))
     expect(title).not.toContain('a = 1')
+  })
+
+  it('draws every other callout kind as an outline with no hue', () => {
+    for (const kind of ['info', 'tip', 'important', 'success', 'warning', 'danger', 'summary', 'question', 'note']) {
+      const html = renderMd([`> [!${kind}]- Title`, '> Body.'].join('\n'))
+      expect(html, kind).toMatch(/border border-border bg-transparent/)
+      expect(html, kind).not.toMatch(/(sky|teal|emerald|amber|red|violet|cyan)-\d/)
+      expect(html, kind).not.toMatch(/bg-(muted|card)\b/)
+    }
   })
 })

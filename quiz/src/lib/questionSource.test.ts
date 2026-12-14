@@ -50,7 +50,13 @@ describe('questionSource', () => {
     expect(source.label).toBe('Exam P')
     expect(source.detail).toBe('From the SOA’s sample questions for Exam P. It isn’t from a past paper.')
     expect(source.origin).toBe('SOA sample questions for Exam P')
-    expect(source.document).toBeNull()
+    // The SOA's sample set the question is numbered in, its Source row's link.
+    expect(source.document?.label).toBe('Sample Questions')
+    expect(source.document?.url).toMatch(/^https:\/\/www\.soa\.org\/.*exam-p-sample-quest\.pdf$/)
+  })
+
+  it('offers no exam-level paper for a question of the vault’s own', () => {
+    expect(questionSource(q({ id: 'p-an-010', exam: 'Probability' })).document).toBeNull()
   })
 
   it('names the vault as the source of its own questions', () => {

@@ -96,13 +96,13 @@ export function QuizResumeButton() {
           id={panelId}
           role="dialog"
           aria-labelledby={headingId}
-          className="w-64 rounded-lg border border-border bg-popover text-popover-foreground p-4 shadow-md space-y-3"
+          className="w-64 rounded-[22px] border-[1.5px] border-foreground bg-ground text-foreground p-4 space-y-3"
         >
           <div className="space-y-0.5">
             <h2 id={headingId} className="text-sm font-semibold">
               {noun === 'exam' ? 'Practice Exam in progress' : 'Quiz in progress'}
             </h2>
-            {consequence && <p className="text-xs text-muted-foreground">{consequence}</p>}
+            {consequence && <p className="text-[13px]">{consequence}</p>}
           </div>
           <div className="flex justify-end gap-2">
             <Button
@@ -132,7 +132,7 @@ export function QuizResumeButton() {
         className={cn(
           // Ink (style guide §7.0): the one solid object on the page, in the
           // inverted fill of a committing action — the way back to the quiz.
-          'inline-flex h-12 items-center gap-2.5 rounded-full bg-primary pl-4 pr-2.5 text-[15px] font-semibold text-primary-foreground shadow-lg transition-colors hover:bg-primary/90',
+          'inline-flex h-12 items-center gap-2.5 rounded-full border-[1.5px] border-foreground bg-ground pl-4 pr-2.5 text-[15px] font-semibold text-foreground transition-colors hover:bg-foreground/5',
           'focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background',
           // Untimed, the count is the last thing in the pill; give it the
           // same breathing room the timer chip has.
@@ -149,7 +149,7 @@ export function QuizResumeButton() {
         {/* The timer keeps its own chip, on the page's ground, so its amber and
             red read in either theme rather than against the inverted fill. */}
         {timer && (
-          <span className="rounded-full bg-background">
+          <span className="rounded-full bg-ground">
             <QuizTimer startedAt={timer.startedAt} allowanceSeconds={timer.allowanceSeconds} />
           </span>
         )}

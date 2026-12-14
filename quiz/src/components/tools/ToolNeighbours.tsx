@@ -13,8 +13,12 @@ import { formatValue, runTool, toolPath, toolSlug, type NumberField, type ToolIn
 import { carried, type Neighbour } from '@/lib/toolTemplate'
 import { fieldQuantities, figureFor, quantityStep, stepBackground } from '@/lib/toolFigures'
 import { cn } from '@/lib/utils'
+import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 
-const LINE = 'flex w-full items-center gap-2 rounded-xl bg-card px-3.5 py-2.5 text-left text-sm'
+/** One line: an outlined tile on the ground, its label set lighter by weight, never by colour. */
+const LINE = 'flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-sm text-foreground'
+/** A line standing alone is its own outlined tile. */
+const LINE_TILE = cn(OUTLINE_TILE, LINE, OUTLINE_TILE_PRESSABLE)
 
 function Swatch({ step }: { step: ReturnType<typeof quantityStep> | null }) {
   if (!step) return <span className="h-2.5 w-2.5 shrink-0" aria-hidden />
@@ -33,33 +37,33 @@ export function TakesFrom({ neighbours, linked }: {
   if (list.length === 1) {
     const t = list[0].tool
     return (
-      <Link to={`/tools/${toolSlug(t)}`} className={cn(LINE, 'transition-colors hover:bg-muted/60')} data-testid="tool-takes-from">
-        <span className="text-muted-foreground">Takes from</span>
+      <Link to={`/tools/${toolSlug(t)}`} className={LINE_TILE} data-testid="tool-takes-from">
+        <span className="font-normal">Takes from</span>
         <b className="min-w-0 flex-1 truncate font-semibold">{t.name}</b>
-        <span className="text-muted-foreground">open</span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+        <span className="font-normal">open</span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
       </Link>
     )
   }
   return (
-    <div className="overflow-hidden rounded-xl bg-card" data-testid="tool-takes-from">
-      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className={cn(LINE, 'rounded-none hover:bg-muted/60')}>
-        <span className="text-muted-foreground">Takes from</span>
+    <div className={cn(OUTLINE_TILE, 'overflow-hidden')} data-testid="tool-takes-from">
+      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className={cn(LINE, 'transition-colors hover:bg-foreground/5')}>
+        <span className="font-normal">Takes from</span>
         <span className="min-w-0 flex-1 truncate">
-          <b className="font-semibold">{list[0].tool.name}</b> <span className="text-muted-foreground">+ {list.length - 1} more</span>
+          <b className="font-semibold">{list[0].tool.name}</b> <span className="font-normal">+ {list.length - 1} more</span>
         </span>
-        <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} aria-hidden />
+        <ChevronDown className={cn('h-4 w-4 shrink-0 text-foreground transition-transform', open && 'rotate-180')} aria-hidden />
       </button>
       {open && (
-        <ul className="divide-y divide-border/60 border-t border-border/60">
+        <ul className="divide-y divide-border border-t border-border">
           {list.map(n => (
             <li key={n.tool.id}>
-              <Link to={toolPath(n.tool)} className="flex items-center gap-2 px-3.5 py-2.5 text-sm transition-colors hover:bg-muted/60">
+              <Link to={toolPath(n.tool)} className="flex items-center gap-2 px-3.5 py-2.5 text-sm transition-colors hover:bg-foreground/5">
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{n.tool.name}</span>
-                  <span className="block truncate text-xs text-muted-foreground">{n.tool.answers}</span>
+                  <span className="block truncate text-[13px] font-normal text-foreground">{n.tool.answers}</span>
                 </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
               </Link>
             </li>
           ))}
@@ -114,24 +118,24 @@ export function GivesTo({ neighbours, build, onSend }: {
     const n = neighbours[0]
     const ready = build(n) !== null
     return (
-      <button type="button" onClick={() => onSend(n)} disabled={!ready} className={cn(LINE, 'transition-colors hover:bg-muted/60 disabled:opacity-50')} data-testid="tool-gives-to">
-        <span className="text-muted-foreground">Gives to</span>
+      <button type="button" onClick={() => onSend(n)} disabled={!ready} className={cn(LINE_TILE, 'disabled:opacity-50')} data-testid="tool-gives-to">
+        <span className="font-normal">Gives to</span>
         <b className="min-w-0 flex-1 truncate font-semibold">{n.tool.name}</b>
-        <span className="text-muted-foreground">open</span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+        <span className="font-normal">open</span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
       </button>
     )
   }
   return (
-    <div className="overflow-hidden rounded-xl bg-card" data-testid="tool-gives-to">
-      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className={cn(LINE, 'rounded-none hover:bg-muted/60')}>
-        <span className="text-muted-foreground">Gives to</span>
+    <div className={cn(OUTLINE_TILE, 'overflow-hidden')} data-testid="tool-gives-to">
+      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className={cn(LINE, 'transition-colors hover:bg-foreground/5')}>
+        <span className="font-normal">Gives to</span>
         <b className="min-w-0 flex-1 truncate font-semibold">{neighbours.length} tools</b>
-        <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} aria-hidden />
+        <ChevronDown className={cn('h-4 w-4 shrink-0 text-foreground transition-transform', open && 'rotate-180')} aria-hidden />
       </button>
       {open && (
         <>
-          <ul className="divide-y divide-border/60 border-t border-border/60">
+          <ul className="divide-y divide-border border-t border-border">
             {neighbours.map(n => {
               const ready = build(n) !== null
               return (
@@ -141,18 +145,18 @@ export function GivesTo({ neighbours, build, onSend }: {
                     onClick={() => onSend(n)}
                     disabled={!ready}
                     aria-label={`Open ${n.tool.name}`}
-                    className="block w-full px-3.5 py-2.5 text-left transition-colors hover:bg-muted/60 disabled:opacity-50"
+                    className="block w-full px-3.5 py-2.5 text-left transition-colors hover:bg-foreground/5 disabled:opacity-50"
                   >
                     <span className="flex items-center gap-2 text-sm">
                       <b className="min-w-0 flex-1 font-semibold">{n.tool.name}</b>
-                      <span className="text-muted-foreground">open</span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                      <span className="font-normal">open</span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
                     </span>
                     {(rows.get(n.tool.id) ?? []).map(r => (
-                      <span key={r.key} className="mt-1 flex items-center gap-2 text-xs" data-testid="carried-value">
+                      <span key={r.key} className="mt-1 flex items-center gap-2 text-[13px]" data-testid="carried-value">
                         <Swatch step={r.step} />
                         <span className="tabular-nums">{r.text}</span>
-                        <span className="text-muted-foreground">→ {r.label}</span>
+                        <span className="text-foreground">→ {r.label}</span>
                       </span>
                     ))}
                   </button>
@@ -160,7 +164,7 @@ export function GivesTo({ neighbours, build, onSend }: {
               )
             })}
           </ul>
-          <p className="border-t border-border/60 px-3.5 py-2 text-xs text-muted-foreground">Opening one carries its values. {neighbours.length === 2 ? 'The other is left as it is.' : 'The others are left as they are.'}</p>
+          <p className="border-t border-border px-3.5 py-2 text-[13px] text-foreground">Opening one carries its values. {neighbours.length === 2 ? 'The other is left as it is.' : 'The others are left as they are.'}</p>
         </>
       )}
     </div>

@@ -36,7 +36,7 @@ function MatchAnswers({ answerKey }: { answerKey: string }) {
 function PartReveal({ part }: { part: Part }) {
   const isEssay = part.answer === ''
   return (
-    <div className="rounded-md bg-background/60 p-3 space-y-2">
+    <div className="rounded-md border border-border p-3 space-y-2">
       <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         Part {part.label.toUpperCase()}
         {part.points > 0 && (

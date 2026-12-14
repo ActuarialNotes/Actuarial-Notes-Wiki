@@ -3,9 +3,10 @@ import { holdFollowUps, playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { factCheckBadge, factCheckOverview, formatCheckedDate, type Verification } from '@/lib/verification'
-import { FACT_CHECK_TONE_CLASSES, FACT_CHECK_ICONS } from '@/lib/factCheckTone'
+import { FACT_CHECK_TONE_CLASSES } from '@/lib/factCheckTone'
+import { FactCheckMark } from '@/components/FactCheckMark'
 import { useIsReadingPdf } from '@/hooks/usePdfReader'
-import { BannerTile, InfoBanner, InfoSheet, Stat } from '@/components/ui/InfoSheet'
+import { InfoBanner, InfoSheet, Stat } from '@/components/ui/InfoSheet'
 import { FactCheckPanel } from '@/components/FactCheckPanel'
 
 /**
@@ -50,7 +51,6 @@ export function FactCheckBadge({
   if (!FACT_CHECK_UI_ENABLED) return null
 
   const badge = factCheckBadge(verification)
-  const Icon = FACT_CHECK_ICONS[badge.kind]
 
   return (
     <>
@@ -67,7 +67,7 @@ export function FactCheckBadge({
           className,
         )}
       >
-        <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+        <FactCheckMark badge={badge} className="h-3.5 w-3.5" />
         {!compact && <span className="truncate">{undated ? undatedLabel(badge.label) : badge.label}</span>}
       </button>
 
@@ -139,7 +139,6 @@ function FactCheckSheet({
     playSound('verifiedSeal')
   }, [sealed])
   const overview = factCheckOverview(verification)
-  const VerdictIcon = FACT_CHECK_ICONS[badge.kind]
   const checked = badge.kind === 'checked' || badge.kind === 'checked-open' || badge.kind === 'issue'
   const date = formatCheckedDate(verification?.lastChecked ?? null)
   const sources = verification?.sources.length ?? 0
@@ -152,9 +151,7 @@ function FactCheckSheet({
     >
       <InfoBanner
         tile={(
-          <BannerTile className={FACT_CHECK_TONE_CLASSES[badge.tone]}>
-            <VerdictIcon className="h-5 w-5" />
-          </BannerTile>
+          <FactCheckMark badge={badge} className="h-10 w-10" />
         )}
         eyebrow={contentName ?? contentPath}
         title={badge.label.split(' · ')[0]}

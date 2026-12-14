@@ -32,7 +32,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { noteSticker } from '@/lib/stickerStore'
 import { STICKERS_ENABLED } from '@/lib/featureFlags'
 import { useNavigate } from 'react-router-dom'
-import { ChevronDown, ChevronRight, Landmark, RotateCcw, Undo2 } from 'lucide-react'
+import { ChevronDown, ChevronRight, Landmark, RotateCcw, AlertTriangle, Undo2 } from 'lucide-react'
 import {
   AREAS,
   checksFor,
@@ -77,6 +77,7 @@ import { cn } from '@/lib/utils'
 import { CheckMark } from '@/components/CheckMark'
 import { LevelSquare } from '@/components/LevelSquare'
 import { ApplyRow } from '@/components/apply/ApplyParts'
+import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import type { MasteryState } from '@/lib/mastery'
 import { FactorSelection } from './FactorSelection'
 import { FigureDetails, FigureLine, LinkDetails } from './FigureNote'
@@ -235,7 +236,7 @@ export function ToolTemplate({
       <Group label={label}>
         {fields.map(rowFor)}
         {fields.some(f => f.judgment) && (
-          <p className="px-3.5 py-2 text-xs text-muted-foreground" data-testid="judgment-legend">◆ marks a judgment: yours to choose.</p>
+          <p className="px-3.5 py-2 text-[13px] text-foreground" data-testid="judgment-legend">◆ marks a judgment: yours to choose.</p>
         )}
       </Group>
     ) : null
@@ -263,7 +264,7 @@ export function ToolTemplate({
       <section className="overflow-hidden rounded-[22px] border-[1.5px] border-foreground" data-testid="tool-answer">
         <header className="flex items-start gap-3 px-3.5 pt-3.5">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs text-foreground/75" data-testid="tool-eyebrow">
+            <p className="truncate text-[13px] text-foreground" data-testid="tool-eyebrow">
               {[area, reading].filter(Boolean).join(' · ')}
             </p>
             <h2 className="text-[17px] font-bold leading-tight">{spec.name}</h2>
@@ -273,7 +274,7 @@ export function ToolTemplate({
               <button
                 type="button"
                 onClick={m.undoReset}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-background/50 px-3 text-sm font-medium hover:bg-background/80"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-sm font-medium hover:bg-foreground/5"
                 data-testid="tool-undo-reset"
               >
                 <Undo2 className="h-4 w-4" aria-hidden /> Undo
@@ -284,7 +285,7 @@ export function ToolTemplate({
                 onClick={m.reset}
                 aria-label="Reset to the example"
                 title="Reset to the example"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/70 hover:bg-background/50 hover:text-foreground"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground hover:bg-foreground/5"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden />
               </button>
@@ -295,7 +296,7 @@ export function ToolTemplate({
 
         {solveField && (
           <div className="px-3.5 pt-3" data-testid="tool-solve-for">
-            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-foreground/75">Solve for</p>
+            <p className="mb-1.5 text-[13px] font-bold text-foreground">Solve for</p>
             <SegmentedControl
               size="sm"
               label="Solve for"
@@ -311,7 +312,7 @@ export function ToolTemplate({
         {m.result && lead && (
           <div ref={answerRef} className={cn('px-3.5 pb-1 pt-3', m.stale && 'opacity-50')}>
             {leadLabel(spec.name, lead) && (
-              <p className="text-xs text-foreground/75">
+              <p className="text-[13px] text-foreground">
                 <Sym className="font-semibold text-foreground">{lead.symbol}</Sym> {leadLabel(spec.name, lead)}
               </p>
             )}
@@ -320,8 +321,8 @@ export function ToolTemplate({
               {/* A span's length is drawn by the figure under it; it isn't said twice. */}
               {tiles.slice(1).filter(t => !(t.unit === 'years' && m.figure?.kind === 'span')).map(t => (
                 // Each figure beside the answer says what it is: its symbol and its words (v3 §2.6).
-                <p key={t.symbol + t.label} className="text-sm text-foreground/75">
-                  <Sym className="font-semibold text-foreground/90">{t.symbol}</Sym> {t.label}{' '}
+                <p key={t.symbol + t.label} className="text-sm text-foreground">
+                  <Sym className="font-semibold text-foreground">{t.symbol}</Sym> {t.label}{' '}
                   <b className="font-semibold tabular-nums text-foreground" data-testid="tool-tile">{formatValue(t.value, t.unit)}</b>
                 </p>
               ))}
@@ -337,7 +338,7 @@ export function ToolTemplate({
           <div className="h-3" />
         )}
         {fitting.length > 0 && (
-          <div className="border-t border-foreground/10 px-3.5 pb-2 pt-1" data-testid="tool-comparison">
+          <div className="border-t border-border px-3.5 pb-2 pt-1" data-testid="tool-comparison">
             {fitting.map(f => (
               <div key={f.id}>
                 <FigureLine figure={f} open={note?.key === `fit:${f.id}`} onToggle={() => toggle(`fit:${f.id}`, 'figure')} />
@@ -350,7 +351,11 @@ export function ToolTemplate({
 
       {m.looseError && <p role="alert" className="px-1 text-sm text-destructive">{m.looseError}</p>}
       {!m.stale && m.result?.warnings.filter(w => !m.shownUnderField.has(w)).map(w => (
-        <p key={w} className="px-1 text-sm text-amber-700 dark:text-amber-400">{w}</p>
+        // A warning is words, not a hue (style guide §13.3): the icon and the weight say it.
+        <p key={w} className="flex items-start gap-1.5 px-1 text-sm font-medium text-foreground">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <span className="min-w-0">{w}</span>
+        </p>
       ))}
 
       {m.result && !m.stale && <CapitalCard result={m.result} />}
@@ -433,13 +438,13 @@ export function ToolTemplate({
         />
       )}
 
-      <div className="divide-y divide-border/60 overflow-hidden rounded-xl bg-card">
+      <div className={cn(OUTLINE_TILE, 'divide-y divide-border overflow-hidden')}>
         {m.result && m.result.trace.length > 0 && <Working result={m.result} notation={notation} />}
         <ActionRow onClick={m.download} disabled={!m.result || m.stale}>Download .xlsx</ActionRow>
       </div>
 
       {tested > 0 && (
-        <p className="px-1 text-xs text-muted-foreground" data-testid="tool-fine-print">
+        <p className="px-1 text-[13px] text-foreground" data-testid="tool-fine-print">
           Tested against {tested === 1 ? 'a published example' : `${tested} published examples`}
         </p>
       )}
@@ -484,7 +489,7 @@ function FiledAnswerLine({ result }: { result: ToolResult }) {
   const filed = result.values.filed_answer as { value: number; unit: NumberUnit; agrees: boolean; name: string; period: string; line: string } | undefined
   if (!filed) return null
   return (
-    <p className="flex items-center gap-1.5 px-3.5 pb-1 text-sm text-foreground/80" data-testid="tool-filed-answer">
+    <p className="flex items-center gap-1.5 px-3.5 pb-1 text-sm text-foreground" data-testid="tool-filed-answer">
       <Landmark className="h-3.5 w-3.5 shrink-0" aria-hidden />
       <span className="min-w-0">
         Filed <b className="font-semibold tabular-nums text-foreground">{formatValue(filed.value, filed.unit)}</b> · {filed.name}, {periodLabel(filed.period)}
@@ -496,14 +501,14 @@ function FiledAnswerLine({ result }: { result: ToolResult }) {
 }
 
 function GroupLabel({ children }: { children: ReactNode }) {
-  return <h3 className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{children}</h3>
+  return <h3 className="px-1 text-[15px] font-bold text-foreground">{children}</h3>
 }
 
 function Group({ label, children }: { label?: string; children: ReactNode }) {
   return (
     <section className="space-y-1.5" aria-label={label}>
       {label && <GroupLabel>{label}</GroupLabel>}
-      <div className="divide-y divide-border/60 overflow-hidden rounded-xl bg-card">{children}</div>
+      <div className={cn(OUTLINE_TILE, 'divide-y divide-border overflow-hidden')}>{children}</div>
     </section>
   )
 }
@@ -514,10 +519,10 @@ function ActionRow({ onClick, disabled, children }: { onClick: () => void; disab
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left text-sm font-semibold transition-colors hover:bg-muted/60 disabled:opacity-40"
+      className="flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left text-sm font-semibold transition-colors hover:bg-foreground/5 disabled:opacity-40"
     >
       {children}
-      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+      <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
     </button>
   )
 }
@@ -525,18 +530,18 @@ function ActionRow({ onClick, disabled, children }: { onClick: () => void; disab
 function Working({ result, notation }: { result: ToolResult; notation: string | null }) {
   return (
     <details className="group">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3.5 py-3 text-sm font-semibold hover:bg-muted/60 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3.5 py-3 text-sm font-semibold hover:bg-foreground/5 [&::-webkit-details-marker]:hidden">
         Show working
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden />
+        <ChevronRight className="h-4 w-4 shrink-0 text-foreground transition-transform group-open:rotate-90" aria-hidden />
       </summary>
       <div className="space-y-1.5 px-3.5 pb-3" data-math-scope>
-        {notation && <p className="font-mono text-xs text-muted-foreground" data-testid="tool-notation">{notation}</p>}
+        {notation && <p className="font-mono text-[13px] text-foreground" data-testid="tool-notation">{notation}</p>}
         <ol className="space-y-1.5">
           {result.trace.map((step, k) => (
-            <li key={k} className="flex items-baseline justify-between gap-3 border-b border-border/50 pb-1.5 text-sm last:border-0">
+            <li key={k} className="flex items-baseline justify-between gap-3 border-b border-border pb-1.5 text-sm last:border-0">
               <span className="min-w-0">
                 <span className="block">{step.label}</span>
-                <span className="block truncate font-mono text-xs text-muted-foreground">{step.formula}</span>
+                <span className="block truncate font-mono text-[13px] text-foreground">{step.formula}</span>
               </span>
               <span className="shrink-0 font-semibold tabular-nums">{formatValue(step.result, step.unit)}</span>
             </li>
@@ -549,10 +554,10 @@ function Working({ result, notation }: { result: ToolResult; notation: string | 
 
 /** The value pill: what a row's value is drawn as, and the way into its edit sheet. Outlined while linked. */
 function ValuePill({ children, onClick, label, linked }: { children: ReactNode; onClick?: () => void; label?: string; linked?: boolean }) {
-  const cls = cn('inline-flex h-8 shrink-0 items-center rounded-full bg-muted px-3 text-sm font-bold tabular-nums', linked && 'ring-1 ring-inset ring-[var(--exam-accent,hsl(var(--foreground)/0.5))]')
+  const cls = cn('inline-flex h-8 shrink-0 items-center rounded-full border border-border px-3 text-sm font-bold tabular-nums', linked && 'ring-1 ring-inset ring-[var(--exam-accent,hsl(var(--foreground)/0.5))]')
   if (!onClick) return <span className={cls}>{children}</span>
   return (
-    <button type="button" onClick={onClick} aria-label={label} className={cn(cls, 'transition-colors hover:bg-muted-foreground/20')} data-testid="tool-value" data-linked={linked || undefined}>
+    <button type="button" onClick={onClick} aria-label={label} className={cn(cls, 'border-[1.5px] border-foreground transition-colors hover:bg-foreground/5')} data-testid="tool-value" data-linked={linked || undefined}>
       {children}
     </button>
   )
@@ -566,7 +571,7 @@ function Swatch({ step }: { step: QuantityStep | null }) {
 
 /** A judgment's mark beside its label. */
 function Judged({ on }: { on?: boolean }) {
-  return on ? <span className="ml-1 text-muted-foreground" title="A judgment: yours to choose" aria-label="a judgment">◆</span> : null
+  return on ? <span className="ml-1 text-foreground" title="A judgment: yours to choose" aria-label="a judgment">◆</span> : null
 }
 
 function InputRow({ model: m, field: f, open, onSlide, source, step, note, onToggle, onEdit, onOpenTool }: {
@@ -604,11 +609,11 @@ function InputRow({ model: m, field: f, open, onSlide, source, step, note, onTog
     const label = f.options.find(o => o.value === value)?.label ?? value
     return (
       <div data-field={f.key}>
-        <button type="button" onClick={onEdit} className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-muted/60" aria-label={`${f.label}: ${label}`}>
+        <button type="button" onClick={onEdit} className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-foreground/5" aria-label={`${f.label}: ${label}`}>
           {/* The label keeps its width; a long value (an insurer's name) wraps beside it, never under it. */}
           <span className="shrink-0 text-sm font-semibold">{f.label}<Judged on={f.judgment} /></span>
           <span className="line-clamp-2 min-w-0 flex-1 text-right text-sm font-semibold">{label}</span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+          <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
         </button>
         <div className="px-3.5 pb-1 empty:hidden">{chips}</div>
       </div>
@@ -685,10 +690,10 @@ function TakeFrom({ model: m, field: f, onOpenTool }: { model: ToolCardModel; fi
   const handoffs = m.neighbours.before.filter(n => fills(n, f.key))
   const extra = m.sourcesFor(f).filter(s => !handoffs.some(n => n.tool.name === s.label))
   if (!handoffs.length && !extra.length) return null
-  const chip = 'inline-flex max-w-full items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ring-border transition-colors hover:bg-muted'
+  const chip = 'inline-flex max-w-full items-center gap-1 rounded-full border-[1.5px] border-foreground px-2.5 py-1 text-[13px] font-medium transition-colors hover:bg-foreground/5'
   return (
     <div className="mt-1.5 flex flex-wrap items-center gap-1.5" data-testid="take-from">
-      <span className="text-xs text-muted-foreground">Or take it from</span>
+      <span className="text-[13px] text-foreground">Or take it from</span>
       {handoffs.map(n => {
         const v = handoffValue(n, f.key, lastRun(n.tool.id))
         return v != null ? (
@@ -738,10 +743,10 @@ function ChipLine({ model: m, field: f, source, note, onToggle, onEdit, onOpenTo
   const fromTool = source.kind === 'linked' && source.tool ? m.neighbours.before.find(n => n.tool.id === source.tool) : undefined
   return (
     <div className="mt-1 space-y-1.5" data-testid="chip-line">
-      <div className="flex items-center gap-1.5 text-xs">
+      <div className="flex items-center gap-1.5 text-[13px]">
         {own && (
           <>
-            <span className="text-muted-foreground">from</span>
+            <span className="text-foreground">from</span>
             <SourceTag
               source={source}
               onClick={chipClick}
@@ -755,7 +760,7 @@ function ChipLine({ model: m, field: f, source, note, onToggle, onEdit, onOpenTo
             type="button"
             onClick={() => onToggle('list')}
             aria-expanded={note === 'list'}
-            className="inline-flex items-center gap-0.5 rounded px-1 text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-0.5 rounded px-1 font-semibold text-foreground hover:bg-foreground/5"
             data-testid="published-count"
           >
             {others.length} published
@@ -806,7 +811,7 @@ function DateRow({ model: m, field: f, chips, error }: { model: ToolCardModel; f
           type="date"
           value={String(m.valueOf(f))}
           onChange={e => { if (e.target.value) m.set(f.key, e.target.value) }}
-          className="h-8 rounded-full bg-muted px-3 text-sm font-semibold tabular-nums"
+          className="h-8 rounded-full border-[1.5px] border-foreground bg-ground px-3 text-sm font-semibold tabular-nums"
         />
       </div>
       {chips}

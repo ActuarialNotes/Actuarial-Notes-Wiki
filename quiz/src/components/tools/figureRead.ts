@@ -25,4 +25,4 @@ export function readLabel(locator: string): string {
 }
 
 /** The ghost button's classes, shared by the figure notes and the edit sheet. */
-export const GHOST = 'inline-flex h-9 flex-1 items-center justify-center rounded-full px-3 text-sm font-semibold transition-colors ring-1 ring-inset ring-border hover:bg-muted'
+export const GHOST = 'inline-flex h-9 flex-1 items-center justify-center rounded-full px-3 text-sm font-semibold transition-colors border border-border hover:border-foreground'

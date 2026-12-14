@@ -10,12 +10,10 @@
 // whose tick is drawn, not subtracted).
 //
 // Colour comes from `currentColor`, so a surface sets it with a text class.
-// The default is the exam's own colour wherever an exam is in scope (an
-// ancestor spreads `examAccentStyle`, which sets `--exam-accent-vivid`), and
-// the semantic "done" green of docs/style-guide.md §4.1 everywhere else. A
-// check picked or finished inside one exam's screen is that exam's, the way
-// the edge under its topic group and its logo are; outside any exam it stays
-// the one green, so a check never has to be decoded.
+// The default is the text colour (style guide §13.4): on a redesigned screen
+// green means a correct answer and the exam's colour belongs on its logo, so a
+// tick that means "done" or "chosen" carries neither. A surface that marks an
+// answer passes `ANSWER_TEXT.correct` itself.
 //
 // Sizing is the caller's: pass `h-4 w-4` (row), `h-5 w-5` (group row) or
 // `h-7 w-7` (card corner). See `CompletionCornerBadge` for the corner overlay.
@@ -24,19 +22,31 @@ import { useId } from 'react'
 import { cn } from '@/lib/utils'
 
 export interface CheckMarkProps {
-  /** Size + colour classes. Colour defaults to the exam's accent in an exam's
-   *  scope, else the "done" green. */
+  /** Size + colour classes. Colour defaults to the text colour. */
   className?: string
   /** Thickness of the cut-out tick, in the 24-unit viewBox. */
   strokeWidth?: number
   /** Accessible name. Omitted — the default — renders the mark decorative. */
   label?: string
+  /** What is cut out of the disc: the tick (default), a cross for *wrong*, a
+   *  question mark for *in doubt* or a dash for *not yet*. */
+  glyph?: CheckGlyph
+}
+
+export type CheckGlyph = 'check' | 'cross' | 'question' | 'dash'
+
+const GLYPHS: Record<CheckGlyph, string> = {
+  check: 'M6.6 12.4 L10.3 16.1 L17.4 8.5',
+  cross: 'M8 8 L16 16 M16 8 L8 16',
+  // The hook, then a zero-length segment the round cap draws as the dot.
+  question: 'M9.3 9.4 A2.75 2.75 0 1 1 13.2 11.9 C12.4 12.3 12 12.9 12 13.7 M12 17.2 L12 17.2',
+  dash: 'M7.5 12 L16.5 12',
 }
 
 /** The exam's accent where one is in scope, else the "done" green. */
-export const CHECK_COLOR = 'text-[color:var(--exam-accent-vivid,theme(colors.green.500))]'
+export const CHECK_COLOR = 'text-foreground'
 
-export function CheckMark({ className, strokeWidth = 2.75, label }: CheckMarkProps) {
+export function CheckMark({ className, strokeWidth = 2.75, label, glyph = 'check' }: CheckMarkProps) {
   // One mask per instance: ids are document-global, and two marks with the
   // same id would share whichever definition rendered last.
   const maskId = `checkmark-void-${useId().replace(/:/g, '')}`
@@ -53,7 +63,7 @@ export function CheckMark({ className, strokeWidth = 2.75, label }: CheckMarkPro
         {/* White keeps the disc, black cuts the tick back out of it. */}
         <circle cx="12" cy="12" r="12" fill="white" />
         <path
-          d="M6.6 12.4 L10.3 16.1 L17.4 8.5"
+          d={GLYPHS[glyph]}
           fill="none"
           stroke="black"
           strokeWidth={strokeWidth}

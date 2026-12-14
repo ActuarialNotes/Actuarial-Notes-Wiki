@@ -576,7 +576,7 @@ export default function App({ initialSession }: { initialSession: Session | null
           >
             Skip to content
           </a>
-          <div className="min-h-screen bg-background text-foreground flex">
+          <div className="min-h-screen bg-ground text-foreground flex">
             <PlaceRail />
             <Main>
               <ShownRoutes>

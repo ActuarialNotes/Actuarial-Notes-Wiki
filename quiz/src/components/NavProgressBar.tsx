@@ -139,7 +139,7 @@ function Track({
 }) {
   if (segments.length === 0) {
     return (
-      <div className={cn('h-full w-full overflow-hidden bg-muted', trackClassName)}>
+      <div className={cn('h-full w-full overflow-hidden bg-border', trackClassName)}>
         <Fill percentage={percentage} fillClassName={fillClassName} />
       </div>
     )
@@ -155,7 +155,7 @@ function Track({
           style={{ flexGrow: segment.end - segment.start + 1, flexBasis: 0 }}
           className={cn(
             'h-full min-w-px overflow-hidden rounded-[1px] transition-colors duration-150',
-            highlight && highlight.start === segment.start ? 'bg-muted-foreground/30' : 'bg-muted',
+            highlight && highlight.start === segment.start ? 'bg-foreground/40' : 'bg-border',
             segmentClassName,
           )}
         >
@@ -205,7 +205,7 @@ export function NavProgressBar({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percentage)}
-        className={cn('h-1 w-full shrink-0 overflow-hidden', chapters.length === 0 && 'bg-muted', className)}
+        className={cn('h-1 w-full shrink-0 overflow-hidden', chapters.length === 0 && 'bg-border', className)}
       >
         <Track
           segments={chapters}
@@ -336,7 +336,7 @@ export function NavProgressBar({
       {preview !== null && (
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-popover px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-popover-foreground shadow-md"
+          className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-full border-[1.5px] border-foreground bg-ground px-2 py-0.5 text-[13px] font-semibold tabular-nums text-foreground"
           // Clamped away from both edges so the bubble can't hang off the panel
           // at either end of the drag.
           style={{ left: `clamp(2rem, ${navProgressPercent(preview, total)}%, calc(100% - 2rem))` }}

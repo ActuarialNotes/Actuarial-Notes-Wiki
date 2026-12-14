@@ -43,19 +43,19 @@ export function ProjectTopBar({
   const back = useBack({ to: backTo, label: backLabel })
   usePageLabel(title)
   return (
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background/95 px-2 backdrop-blur-sm sm:px-3">
+    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-ground px-2 text-foreground sm:px-3">
       {overviewTo ? (
-        <Link to={overviewTo} replace aria-label="Back to the overview" title="Back to the overview" data-testid="attempt-overview-link" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground">
-          <ChevronLeft className="h-5 w-5" />
+        <Link to={overviewTo} replace aria-label="Back to the overview" title="Back to the overview" data-testid="attempt-overview-link" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
         </Link>
       ) : (
-        <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabelOf(back)} title={backLabelOf(back)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground">
-          <ChevronLeft className="h-5 w-5" />
+        <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabelOf(back)} title={backLabelOf(back)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
         </Link>
       )}
       <div className={cn('min-w-0', children ? 'hidden flex-1 md:block' : 'flex-1')}>
-        <p className="truncate text-sm font-semibold leading-tight">{title}</p>
-        {subtitle && <p className="truncate text-xs leading-tight text-muted-foreground">{subtitle}</p>}
+        <p className="truncate text-[17px] font-semibold leading-tight">{title}</p>
+        {subtitle && <p className="truncate text-[13px] leading-tight">{subtitle}</p>}
       </div>
       {children && <div className="flex min-w-0 flex-1 justify-center md:flex-none">{children}</div>}
       {right && <div className="flex shrink-0 items-center gap-2">{right}</div>}
@@ -63,30 +63,34 @@ export function ProjectTopBar({
   )
 }
 
+// Time running out is told by the outline stepping up, not by a hue: amber
+// and red are an answer's (style guide §13.3).
 const URGENCY_CLASS = {
-  calm: 'bg-muted text-muted-foreground',
-  soon: 'bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200',
-  final: 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-200',
-  closed: 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-200',
+  calm: 'border border-border',
+  soon: 'border-[1.5px] border-foreground',
+  final: 'border-2 border-foreground font-bold',
+  closed: 'border-2 border-foreground font-bold',
 }
+
+const PILL = 'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium'
 
 /** The attempt's state in a pill: time left in the window, practice, closed or submitted. */
 export function WindowPill({ attempt, now, compact = false }: { attempt: ProjectAttempt; now: number; compact?: boolean }) {
   const phase = attemptPhase(attempt, now)
   if (phase === 'submitted') {
     return (
-      <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-muted px-3 text-xs font-medium">
-        <CheckMark className="h-3.5 w-3.5" /> Submitted
+      <span className={cn(PILL, 'border-[1.5px] border-foreground')}>
+        <CheckMark className="h-3.5 w-3.5 text-foreground" /> Submitted
       </span>
     )
   }
   if (attempt.deadline === null) {
-    return <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-muted px-3 text-xs font-medium text-muted-foreground" title="Practice, no deadline"><PenLine className="h-3.5 w-3.5" /> Practice</span>
+    return <span className={cn(PILL, 'border border-border')} title="Practice, no deadline"><PenLine className="h-3.5 w-3.5" /> Practice</span>
   }
   const left = timeLeft(attempt.deadline, now)
   return (
     <span
-      className={cn('inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium tabular-nums', URGENCY_CLASS[left.urgency])}
+      className={cn(PILL, 'tabular-nums', URGENCY_CLASS[left.urgency])}
       title={`Submissions close ${new Date(attempt.deadline).toLocaleString()}`}
     >
       <Clock className="h-3.5 w-3.5" />

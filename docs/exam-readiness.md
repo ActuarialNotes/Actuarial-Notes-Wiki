@@ -34,7 +34,7 @@ a readiness percentage calls it, so they can never disagree:
 | Dashboard **Study Guide** popup, opened by that square (the ring and the criterion bars — the breakdown of that one score) | `components/ReadinessCard.tsx` |
 | Study Guides exam list, an exam in progress ("NN% ready", text only — no bar) | `pages/wiki/WikiHome.tsx` → `components/ExamRow.tsx` |
 | The exam page's header (the syllabus bar) and each objective's card | `pages/wiki/WikiExam.tsx` → `lib/syllabusObjectives.ts`, the figures Today's Syllabus panel prints |
-| Readiness projection ("now → exam day") | `lib/masteryAnalytics.ts` → `components/HeatmapInfoPanel.tsx` |
+| The Help guide's **Syllabus** slide (the reader's own figure and the credit per level) | `components/DashboardGuideSlides.tsx` |
 
 `computeReadiness` (the weighted section score) is an *input* to it, not a second opinion.
 Nothing user-facing should print that function's `overallPct` on its own — it is what the
@@ -237,3 +237,7 @@ today means *something you had has slipped*, which is precisely what red means e
 in the app. It is a text-only state signal, so it uses the mid shades
 (`text-green-600 dark:text-green-400` / `text-red-600 dark:text-red-400`, `docs/style-guide.md`
 §4.1) rather than a tinted pill.
+
+The readiness projection (`projectReadiness` / `projectReadinessWithPlan` in
+`lib/masteryAnalytics.ts`) is drawn nowhere since its Help slide was removed on 2026-12-14:
+Today shows no projection. The functions and their tests are kept.

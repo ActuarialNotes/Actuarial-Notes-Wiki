@@ -20,10 +20,14 @@ export function drawGap(count: number): number {
   return Math.min(DRAW_MAX_GAP_MS, Math.max(DRAW_MIN_GAP_MS, Math.floor(DRAW_BUDGET_MS / (count - 1))))
 }
 
-/** When each card lands, in ms after the press: one entry per question drawn. */
-export function drawSchedule(count: number): number[] {
+/**
+ * When each card lands, in ms after the press: one entry per card. `lead` is
+ * when the first lands (Shuffle's riffle by default). The pre-quiz New
+ * concepts list deals its concepts on the same schedule, one card each.
+ */
+export function drawSchedule(count: number, lead = DRAW_LEAD_MS): number[] {
   const gap = drawGap(count)
-  return Array.from({ length: Math.max(0, count) }, (_, i) => DRAW_LEAD_MS + i * gap)
+  return Array.from({ length: Math.max(0, count) }, (_, i) => lead + i * gap)
 }
 
 /** How many cards have landed `elapsed` ms after the press. */

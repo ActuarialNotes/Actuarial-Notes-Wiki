@@ -17,6 +17,7 @@ import { TOUR_ENABLED } from '@/lib/featureFlags'
 import { supabase } from '@/lib/supabase'
 import { CheckMark } from '@/components/CheckMark'
 import { ContactDialog } from '@/components/ContactDialog'
+import { useFeedback } from '@/stores/feedback'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Row } from '@/components/you/rows'
@@ -106,6 +107,7 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
   const { user } = useAuth()
   const { isPro, loading: subLoading } = useSubscription()
   const restartTour = useOnboardingTour(s => s.restart)
+  const showFeedback = useFeedback(s => s.show)
   const [guide, setGuide] = useState(false)
   const [contact, setContact] = useState(false)
   const [restoring, setRestoring] = useState(false)
@@ -137,6 +139,7 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
       <div className="flex flex-col divide-y divide-border">
         {user && <Row label="How Today works" onClick={() => setGuide(true)} />}
         {TOUR_ENABLED && <Row label="Take the tour" onClick={() => { onClose(); restartTour() }} />}
+        <Row label="Send feedback" onClick={() => { onClose(); showFeedback() }} testId="help-feedback" />
         <Row label="Contact us" onClick={() => setContact(true)} />
         {user && !isPro && !subLoading && (
           <Row label="Restore purchase" value={restoring ? 'Checking…' : null} onClick={() => { if (!restoring) void restore() }} />

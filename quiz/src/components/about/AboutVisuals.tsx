@@ -4,6 +4,7 @@
 // says everything it shows, so it is hidden from a screen reader.
 
 import type { ReactElement, ReactNode } from 'react'
+import { BookOpen, FileSearch, GitPullRequest, Layers, Wrench, type LucideIcon } from 'lucide-react'
 import type { AboutSectionId } from '@/lib/about'
 
 const INK = 'currentColor'
@@ -23,14 +24,32 @@ function Figure({ viewBox, children }: { viewBox: string; children: ReactNode })
   )
 }
 
-/** A rounded box with its label in the middle; `solid` fills it with ink. */
-function Box({ x, y, w, h, label, solid = false, dashed = false }: {
-  x: number; y: number; w: number; h: number; label: string; solid?: boolean; dashed?: boolean
+/** The size of an icon inside a box, and the room it takes on the box's left. */
+const ICON = 14
+const ICON_ROOM = 34
+
+/**
+ * A rounded box with its label in the middle; `solid` fills it with ink. An
+ * `icon` sits at the box's left and the label is centred in the room after it.
+ */
+function Box({ x, y, w, h, label, solid = false, dashed = false, icon: Icon }: {
+  x: number; y: number; w: number; h: number; label: string; solid?: boolean; dashed?: boolean; icon?: LucideIcon
 }) {
+  const textX = Icon ? x + (ICON_ROOM + w - 10) / 2 : x + w / 2
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={h / 2.5} fill={solid ? INK : 'none'} strokeDasharray={dashed ? '4 3' : undefined} />
-      <text x={x + w / 2} y={y + h / 2} {...LABEL} stroke="none" className={solid ? 'fill-ground' : undefined}>{label}</text>
+      {Icon && (
+        <Icon
+          x={x + 14}
+          y={y + (h - ICON) / 2}
+          width={ICON}
+          height={ICON}
+          strokeWidth={2}
+          className={solid ? 'text-ground' : 'text-foreground'}
+        />
+      )}
+      <text x={textX} y={y + h / 2} {...LABEL} stroke="none" className={solid ? 'fill-ground' : undefined}>{label}</text>
     </g>
   )
 }
@@ -171,21 +190,27 @@ function HowItsCheckedVisual() {
 
 /** One run of the fact-check agent, top to bottom, with the two checks beside it. */
 function FactCheckAgentVisual() {
-  const steps = ['Pick the batch', 'Read the page and record', 'Check against the source', 'Fix, or record an issue', 'Pull request']
+  const steps: [string, LucideIcon][] = [
+    ['Pick the batch', Layers],
+    ['Read the page and record', BookOpen],
+    ['Check against the source', FileSearch],
+    ['Fix, or record an issue', Wrench],
+    ['Pull request', GitPullRequest],
+  ]
   return (
-    <Figure viewBox="0 0 350 300">
-      {steps.map((label, i) => (
+    <Figure viewBox="0 0 352 300">
+      {steps.map(([label, icon], i) => (
         <g key={label}>
           <circle cx={18} cy={22 + i * 62} r={14} fill={i === 4 ? INK : 'none'} />
           <text x={18} y={22 + i * 62} {...LABEL} stroke="none" className={i === 4 ? 'fill-ground' : undefined}>{i + 1}</text>
-          <Box x={42} y={4 + i * 62} w={186} h={36} label={label} solid={i === 4} />
-          {i < 4 && <Arrow d={`M135 ${40 + i * 62}V${64 + i * 62}`} />}
+          <Box x={42} y={4 + i * 62} w={196} h={36} label={label} icon={icon} solid={i === 4} />
+          {i < 4 && <Arrow d={`M140 ${40 + i * 62}V${64 + i * 62}`} />}
         </g>
       ))}
-      <path d="M228 146H250" strokeDasharray="3 3" />
-      <Box x={250} y={132} w={96} h={28} label="Solve it first" dashed />
-      <path d="M228 270H250" strokeDasharray="3 3" />
-      <Box x={250} y={256} w={96} h={28} label="Checked again" dashed />
+      <path d="M238 146H252" strokeDasharray="3 3" />
+      <Box x={252} y={132} w={98} h={28} label="Solve it first" dashed />
+      <path d="M238 270H252" strokeDasharray="3 3" />
+      <Box x={252} y={256} w={98} h={28} label="Checked again" dashed />
     </Figure>
   )
 }

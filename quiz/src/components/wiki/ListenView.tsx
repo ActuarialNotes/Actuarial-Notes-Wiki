@@ -30,7 +30,7 @@ export function ListenView({ markdown, recordingFor }: Props) {
   const [rate, setRate] = useState(listenRate)
   const [rateDraft, setRateDraft] = useState(listenRate)
   const recording = useListenRecording(recordingFor ? listenSlug(recordingFor) : undefined, segments)
-  const { status, activeIndex, engine, play, pause, resume, rewind, applyRate, skipForward, jumpTo } = useListenSpeech(
+  const { status, activeIndex, engine, proUnavailable, play, pause, resume, rewind, applyRate, skipForward, jumpTo } = useListenSpeech(
     segments,
     rate,
     recording.status === 'ready' ? recording : null,
@@ -118,7 +118,8 @@ export function ListenView({ markdown, recordingFor }: Props) {
   }
 
   const playing = status === 'playing' || status === 'loading'
-  const voice = engine === 'studio' ? 'Recorded voice' : engine === 'pro' ? 'Pro voice' : 'Browser voice'
+  const voice = engine === 'studio' ? 'Recorded voice' : engine === 'pro' ? 'Pro voice'
+    : proUnavailable ? 'Browser voice · Pro voice unavailable' : 'Browser voice'
 
   return (
     <div>

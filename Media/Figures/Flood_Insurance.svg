@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A riverbank in cross-section stepping down to the solid river, two flood levels dashed: homes high on the bank above both are insurable, one between the levels is priced high, and one at the water's edge, crossed out, is not</title>
+  <title>A riverbank in cross-section stepping down to the solid river, two flood levels dashed, a rare flood above and a frequent one below: homes high on the bank above both are insurable, one between the levels is priced high, and one at the water's edge, crossed out, is not</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -59,11 +59,13 @@ text {
     <text x="66.00" y="128.00" text-anchor="middle" class="bold" style="font-size:14.4px">insurable</text>
     <polygon points="179.32,247.56 179.32,267 206.68,267 206.68,247.56 193,232.44" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="189.76" y="256.2" width="6.48" height="10.8" fill="var(--s1)"/>
-    <text x="163.00" y="262.00" text-anchor="end" class="bold" style="font-size:14.4px">priced high</text>
     <polygon points="251.32,301.56 251.32,321 278.68,321 278.68,301.56 265,286.44" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="261.76" y="310.2" width="6.48" height="10.8" fill="var(--s1)"/>
     <line x1="249" y1="288" x2="281" y2="320" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/>
     <line x1="249" y1="320" x2="281" y2="288" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="214.00" y="242.00" text-anchor="start" class="bold" style="font-size:14.4px">priced high</text>
     <text x="235.00" y="316.00" text-anchor="end" class="bold" style="font-size:14.4px">uninsurable</text>
+    <text x="338.00" y="214.00" text-anchor="end" class="bold" style="font-size:14.4px">rare flood</text>
+    <text x="338.00" y="268.00" text-anchor="end" class="bold" style="font-size:14.4px">frequent flood</text>
   </g>
 </svg>

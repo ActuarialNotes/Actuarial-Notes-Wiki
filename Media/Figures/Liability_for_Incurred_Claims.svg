@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The running insurer's LIC on a broken scale: $486M of undiscounted claims with $66M of discount hatched off, then the LIC as one solid bar of the $420M present value and a $30M risk adjustment, with an empty dashed slot where a CSM would be</title>
+  <title>The running insurer's LIC on a broken scale: $486M of undiscounted claims with $66M of discount hatched off, then the LIC as one solid bar of the $420M present value and a $30M risk adjustment, bracketed as $450M, with an empty dashed slot where a CSM would be</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -67,7 +67,8 @@ text {
     <text x="228.00" y="183.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">RA 30</text>
     <rect x="186" y="120" width="84" height="36" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="228.00" y="143.00" text-anchor="middle" class="bold" style="font-size:13.2px">no CSM</text>
-    <text x="278.00" y="178.00" text-anchor="start" class="bold" style="font-size:15.6px">450</text>
+    <path d="M278.0,160.0 h6 V352.0 h-6" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="290.00" y="261.00" text-anchor="start" class="bold" style="font-size:15.6px">450</text>
     <text x="228.00" y="376.00" text-anchor="middle" class="bold" style="font-size:14.4px">LIC</text>
     <line x1="138" y1="196" x2="182" y2="196" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
     <line x1="36" y1="352" x2="318" y2="352" stroke="var(--s1)" stroke-width="2"/>

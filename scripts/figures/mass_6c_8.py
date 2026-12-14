@@ -372,7 +372,7 @@ def orsa():
     return f
 
 
-@mass("FCT", "The MCT ratio projected over a three-year forecast on a time axis: the "
+@mass("FCT", "The MCT ratio, so named, projected over a three-year forecast on a time axis: the "
       "base scenario as solid bars (178%, 172%, 169%) staying above the dashed 150% "
       "line, the worst adverse scenario as outline bars falling to 96%, under the "
       "dashed 100% line")
@@ -398,10 +398,15 @@ def fct():
     for x in (xs[0], xs[1] - off, xs[2] - off):
         _cut_dashes(f, [py(100), py(150)], x - w / 2, x + w / 2)
     x3 = xs[2]
-    label(f, x3 - off, py(169) - 28, "base", size=11)
     label(f, x3 - off, py(169) - 10, "169%", size=11)
-    label(f, x3 + off + 6, py(150) + 24, "adverse", size=11)
-    label(f, x3 + off + 6, py(150) + 44, "96%", size=11)
+    label(f, x3 + off, py(96) - 10, "96%", size=11)
+    # the year-2 pair names its two scenarios, along the bars
+    for x, name, ink in ((xs[1] - off, "base", True), (xs[1] + off, "adverse", False)):
+        yv = base - 50
+        f.raw(f'<g transform="rotate(-90 {x + 4.5:.1f} {yv:.1f})">')
+        label(f, x + 4.5, yv, name, size=11, on_ink=ink)
+        f.raw("</g>")
+    label(f, BX0 + 4, 86, "MCT ratio", anchor="start", size=12)
     baseline(f, 70, 330, base)
     for x, t in zip(xs, ("year 1", "year 2", "year 3")):
         f.line(x, base, x, base + 6, cls="", stroke=INK, stroke_width="2")

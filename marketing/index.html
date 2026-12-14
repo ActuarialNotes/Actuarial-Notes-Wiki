@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actuarial Notes film</title>
-<meta name="claude:search" content="A long-form marketing animation for the Actuarial Notes study app, version 3: one phone in the app's own moves, played in nine parts on a 16:9 stage. It follows Pure Premium through the study guide, Practice, the next day's session and the syllabus figure, then Fact Check and the Claude and ChatGPT connector. The page lists what changed in version 3, the copy review and the visual and motion review with every item applied, and the plan in parts with voiceover.">
+<meta name="claude:search" content="A long-form marketing animation for the Actuarial Notes study app, version 4: one phone in the app's own moves, 72 seconds cut to a 120 bpm score in the app's sound palette, played in nine parts on a 16:9 stage. It follows Pure Premium through the study guide, Practice, the next day's session and the syllabus figure, then Fact Check and the Claude and ChatGPT connector. The page lists what changed in versions 4 and 3, the copy review and the visual and motion review with every item applied, and the plan in parts with voiceover.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -229,8 +229,8 @@ body.rec .wrap{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;a
 </head>
 <body>
 <header class="band chrome"><div class="in">
-<h1>Actuarial Notes, the film <span style="color:var(--mute);font-weight:600">v3</span></h1>
-<p>A 100-second marketing animation in nine parts, about studying only. One phone, moving the way the app moves, follows one concept, Pure Premium, from the syllabus to a right answer, back the next day and into the syllabus figure. Every copy and motion suggestion from the reviews below is applied.</p>
+<h1>Actuarial Notes, the film <span style="color:var(--mute);font-weight:600">v4</span></h1>
+<p>A 72-second marketing animation in nine parts, cut to a 120 bpm score. One phone, moving the way the app moves, follows one concept, Pure Premium, from the syllabus to a right answer, back the next day and into the syllabus figure. Press Music to hear it with the film.</p>
 </div></header>
 
 <div class="band" style="padding-top:0"><div class="in">
@@ -383,10 +383,18 @@ body.rec .wrap{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;a
 <div class="ctl chrome">
  <button class="fill" id="play" aria-label="Pause">Pause</button>
  <button id="restart">Restart</button>
+ <button id="mus" aria-pressed="false">Music</button>
  <div class="scrub" id="scrub" role="slider" aria-label="Position in the film" tabindex="0"></div>
- <span class="time" id="time">0:00 / 1:40</span>
+ <span class="time" id="time">0:00 / 1:12</span>
 </div>
+<audio id="music" src="music.mp3" preload="auto" loop></audio>
 </div></div>
+
+<section class="band chrome" style="padding-top:8px"><div class="in">
+<h2 class="sec">Version 4: faster, with music</h2>
+<p class="lead">The same film, cut to a beat. These are the changes from Version 3.</p>
+<div class="rv" id="rv4"></div>
+</div></section>
 
 <section class="band chrome" style="padding-top:8px"><div class="in">
 <h2 class="sec">Version 3: what changed</h2>
@@ -394,9 +402,9 @@ body.rec .wrap{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;a
 <div class="rv" id="rv3"></div>
 <h3 style="font-size:20px;margin:28px 0 6px">Next, not built yet</h3>
 <ul class="nx">
-<li><b>A 30-second cut</b> for paid social: the hook, the study guide, Practice and the end card.</li>
+<li><b>A 30-second cut</b> for paid social: the hook, the study guide, Practice and the end card, 15 bars of the same score.</li>
 <li><b>A 9:16 vertical version</b> for Reels, Shorts and TikTok. With one phone throughout, it is the phone at full height and the captions above it.</li>
-<li><b>Sound</b>: the voiceover lines below over the app's own desk cues (a pencil tick on Check, the brass bell when the session ends).</li>
+<li><b>Voiceover</b>: the lines below, read over the music with the music ducked under the voice.</li>
 <li><b>Two hook lines to test</b> against each other: "For anyone studying for an actuarial exam" and "Sitting Exam 5 this spring?", one version per exam audience.</li>
 </ul>
 </div></section>
@@ -413,7 +421,7 @@ body.rec .wrap{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;a
 <div class="demo">
  <div><b>The move: Version 2's curve against the app's</b><p>Top: Version 2, an ease-out over 800 ms. Bottom: the app's smear cut over 400 ms. It eases off its place, skips the middle of the journey in one frame and eases in.</p>
   <div class="trk"><i id="dA"></i><span>Version 2, 800 ms</span></div><div class="trk"><i id="dB"></i><span>Smear cut, 400 ms</span></div></div>
- <div><b>The change of scene: through white against a sheet laid over</b><p>Left: Version 2, fading out to white and back in. Right: the app's push, which Version 3 uses, which Version 3 uses, where the new sheet comes in from the right with a shadowed edge and the one it covers slips left and shades.</p>
+ <div><b>The change of scene: through white against a sheet laid over</b><p>Left: Version 2, fading out to white and back in. Right: the app's push, which Version 3 uses, which Version 3 uses, which Version 3 uses, which Version 3 uses, where the new sheet comes in from the right with a shadowed edge and the one it covers slips left and shades.</p>
   <div class="frs"><div class="fr" id="fA"><div class="sh2 a">Learn</div><div class="sh2 b">Practice</div></div><div class="fr" id="fB"><div class="sh2 a">Learn</div><div class="sh2 b">Practice</div></div></div></div>
 </div>
 <div class="cr vr" id="vr"></div>
@@ -512,28 +520,28 @@ const markState=p=>{marks.forEach(m=>{const c=m.dataset.c=='g'?'147 60% 84%':'48
 
 /* ---------- the parts ---------- */
 const P=[
-{t:'For anyone studying for an actuarial exam',d:8,what:'The syllabus, readings and past papers lie scattered. They gather into one stack, and the stack becomes the phone.',vo:'Studying for an actuarial exam means a syllabus PDF, a shelf of readings and years of past papers. Actuarial Notes breaks each syllabus into its concepts, describes the readings and works through the past papers.',
+{t:'For anyone studying for an actuarial exam',src:8,d:6,what:'The syllabus, readings and past papers lie scattered. They gather into one stack, and the stack becomes the phone.',vo:'Studying for an actuarial exam means a syllabus PDF, a shelf of readings and years of past papers. Actuarial Notes breaks each syllabus into its concepts, describes the readings and works through the past papers.',
 draw(t){docsW.style.display='block';docs.forEach((d,i)=>{const p=mv(t,2.9+i*.06,.5),o=DP[i],tx=1220-100+((i%3)-1)*4,ty=450-129-i*2;d.style.transform=`translate(${lerp(o.x,tx,p)}px,${lerp(o.y-t*3,ty,p)}px) rotate(${lerp(o.r,0,p)}deg) scale(${lerp(1,.34,p)})`;d.style.opacity=1-fade(t,4.05,.25)});
  const q=mv(t,3.85);phone.style.opacity=q;phone.style.transform=`scale(${.94+.06*q})`;show($('#vLogo'));
  capA($('#c1a'),t,.3,2.7);capA($('#c1b'),t,4.55,7.6)}},
-{t:'One study guide per exam',d:10,what:'Add an exam lists the exams in the ladder\'s colours, the figures count up beside it, and Exam 5 is added.',vo:'There\'s a study guide for each exam, with its learning objectives and the concepts and readings they name. Add the exam you\'re sitting, and Today, the study guide and Practice open on it.',
+{t:'One study guide per exam',src:10,d:8,what:'Add an exam lists the exams in the ladder\'s colours, the figures count up beside it, and Exam 5 is added.',vo:'There\'s a study guide for each exam, with its learning objectives and the concepts and readings they name. Add the exam you\'re sitting, and Today, the study guide and Practice open on it.',
 draw(t){addState(t>=7.36);push($('#vLogo'),$('#vAdd'),mv(t,0),2);
  rows.forEach((r,i)=>{const q=mv(t,.45+i*.05);r.style.opacity=q;r.style.transform=`translateY(${(1-q)*14}px)`});
  capA($('#c2a'),t,.9,5);const s=$('#stats');s.style.opacity=mv(t,1.2)*(1-fade(t,5,.3));statB.forEach((b,j)=>b.textContent=fmt(STATS[j][0]*mv(t,1.3+j*.12,.7)));
  capA($('#c2b'),t,5.4,9.6);
  camera(t,[[6.4,1.3,add5],[8.7,1,null]]);taps(t,[[7.3,add5]])}},
-{t:'The syllabus, word for word',d:14,what:'Push to Exam 5\'s study guide. A tap on Pure Premium raises the reader over the guide, and a tap unfolds the worked example.',vo:'Each objective reads as the CAS wrote it. Tap a concept it names, and its definition, formula and a worked example open over the study guide.',
+{t:'The syllabus, word for word',src:14,d:10,what:'Push to Exam 5\'s study guide. A tap on Pure Premium raises the reader over the guide, and a tap unfolds the worked example.',vo:'Each objective reads as the CAS wrote it. Tap a concept it names, and its definition, formula and a worked example open over the study guide.',
 draw(t){addState(true);show($('#vAdd'));rows.forEach(r=>{r.style.opacity=1;r.style.transform='none'});guideState(t>=4.25);push($('#vAdd'),$('#vGuide'),mv(t,.1),2);
  rise($('#vReader'),mv(t,5));exState(mv(t,8.7,.4));
  capA($('#c3'),t,.8,13.5);
  camera(t,[[3.4,1.3,$('#ppPill')],[4.6,1,null],[7.8,1.25,$('#exh')],[12.4,1,null]]);taps(t,[[4.2,$('#ppPill')],[8.6,$('#exh')]])}},
-{t:'Check each answer as you go',d:15,what:'Practice from the reader: B is chosen and checked, filled green with the working under it. Then the results: 8 of 10, and three concepts levelled up.',vo:'Each answer is marked as you go, with the working beside it. Right answers move a concept from New to Level 1, 2 and 3, and the first one collects its flashcard.',
+{t:'Check each answer as you go',src:15,d:10,what:'Practice from the reader: B is chosen and checked, filled green with the working under it. Then the results: 8 of 10, and three concepts levelled up.',vo:'Each answer is marked as you go, with the working beside it. Right answers move a concept from New to Level 1, 2 and 3, and the first one collects its flashcard.',
 draw(t){guideState(true);exState(1);show($('#vGuide'),2);rise($('#vReader'),1);
  qState(t>=3.45,t>=4.3,mv(t,4.35,.3),t>=4.3);{const s=Math.max(0,72-Math.floor(Math.max(0,t-.6)));$('#qtm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}resState(t-10);
  push([$('#vGuide'),$('#vReader')],$('#vQ'),mv(t,.35),10);if(t>=7.75)push($('#vQ'),$('#vRes'),mv(t,7.75),11);
  capA($('#c4a'),t,1,7.2);capA($('#c4b'),t,8.5,14.6);
  camera(t,[[2.7,1.2,op1],[6.8,1,null],[9.4,1.25,$('#luBlk')],[12.9,1,null]]);taps(t,[[.2,$('#rPrac')],[3.4,op1],[4.2,qBtn],[7.6,qBtn]])}},
-{t:'Your misses come back tomorrow',d:14,what:'Today, the next day: the session length goes from 25 to 45 minutes and the steps recount. A glimpse of the session, then each step ticks: Fixed, Learned, Reviewed.',vo:'Tomorrow, the questions you missed come first. Today fits one session to the length you choose: Fix mistakes, then Learn, then Review.',
+{t:'Your misses come back tomorrow',src:14,d:10,what:'Today, the next day: the session length goes from 25 to 45 minutes and the steps recount. A glimpse of the session, then each step ticks: Fixed, Learned, Reviewed.',vo:'Tomorrow, the questions you missed come first. Today fits one session to the length you choose: Fix mistakes, then Learn, then Review.',
 draw(t){resState(5);const len=t>=5.65?1:0;
  todayState({len,cp:mv(t,5.7,.5),done:[0,1,2].map(i=>t>=10+i*.6?t-10-i*.6:-1),head:t>=11.9?t-11.9:-1,day:t>=12.4?t-12.4:-1});
  slide($('#vRes'),$('#vToday'),mv(t,.3),-1);
@@ -542,25 +550,25 @@ draw(t){resState(5);const len=t>=5.65?1:0;
  if(t>=7.3&&t<9.7){if(t<9.2)push($('#vToday'),$('#vGlim'),mv(t,7.35),10);else popOff($('#vGlim'),$('#vToday'),mv(t,9.2),10);gb.forEach((g,i)=>g.className=t>=7.9+i*.05?GB[i]:'')}
  capA($('#c5'),t,1,13.5);
  camera(t,[[2.6,1.3,$('#chip')],[6.3,1,null],[9.65,1.2,$('#ses')],[13,1,null]]);taps(t,[[.1,$('#bToday')],[3.2,$('#chip')],[4.8,$('#lr2')],[7.2,$('#bStart')]])}},
-{t:'See how much of the syllabus you\'ve covered',d:9,what:'Syllabus rises over Today. Six squares step up a level and the figure goes from 38% to 41%.',vo:'The Syllabus figure adds up your levels. 100% means every concept is at Level 3.',
+{t:'See how much of the syllabus you\'ve covered',src:9,d:6,what:'Syllabus rises over Today. Six squares step up a level and the figure goes from 38% to 41%.',vo:'The Syllabus figure adds up your levels. 100% means every concept is at Level 3.',
 draw(t){const done=[1,1,1];todayState({len:1,cp:1,done,head:1,day:1});show($('#vToday'),3);sylState(t-3.9);rise($('#vSyl'),mv(t,.65));
  capA($('#c6'),t,1.4,8.6);
  camera(t,[[3.2,1.2,$('#gA')],[7,1,null]]);taps(t,[[.5,$('#sylTile')]])}},
-{t:'Checked against the source',d:11,what:'Push to the Pure Premium page. More, then Fact Check: the sentences checked are marked green and the ones written since yellow, and ⓘ opens the record.',vo:'Turn on Fact Check, and a page shows which sentences were checked against the source.',
+{t:'Checked against the source',src:11,d:8,what:'Push to the Pure Premium page. More, then Fact Check: the sentences checked are marked green and the ones written since yellow, and ⓘ opens the record.',vo:'Turn on Fact Check, and a page shows which sentences were checked against the source.',
 draw(t){todayState({len:1,cp:1,done:[1,1,1],head:1,day:1});sylState(5);show($('#vToday'),3);rise($('#vSyl'),1);
  push([$('#vToday'),$('#vSyl')],$('#vPage'),mv(t,.1),12);
  const mn=$('#menu'),mo=t>=2.5&&t<3.4;mn.style.display=mo?'block':'none';if(mo){const q=mv(t,2.5,.2);mn.style.opacity=q;mn.style.transform=`scale(${.96+.04*q})`}
  markState(fade(t,3.55,.25));rise($('#vRec'),mv(t,7.45),14);
  capA($('#c7'),t,.9,10.5);
  camera(t,[[4.6,1.2,$('#ptxt')],[6.8,1,null]]);taps(t,[[2.4,$('#pMore')],[3.3,$('#mFC')],[7.3,$('#inf')]])}},
-{t:'In Claude and ChatGPT too',d:11,what:'A chat: the assistant draws a real Exam 5 question from the bank, without its answer, then marks the reply against the official solution.',vo:'Add Actuarial Notes as a connector, and Claude or ChatGPT can quiz you from the question bank and mark your answer against the official solution.',
+{t:'In Claude and ChatGPT too',src:11,d:8,what:'A chat: the assistant draws a real Exam 5 question from the bank, without its answer, then marks the reply against the official solution.',vo:'Add Actuarial Notes as a connector, and Claude or ChatGPT can quiz you from the question bank and mark your answer against the official solution.',
 draw(t){markState(1);show($('#vPage'),12);$('#menu').style.display='none';rise($('#vRec'),1,14);
  push([$('#vPage'),$('#vRec')],$('#vChat'),mv(t,.1),16);
  [['m1',1.4],['k1',2],['m2',3.1],['m3',5.6],['k2',6.1],['m4',7.1]].forEach(([id,a])=>{const e=$('#'+id),q=mv(t,a,.3);e.style.opacity=fade(t,a,.2);e.style.transform=`translateY(${(1-q)*10}px)`});
  $('#k1i').innerHTML=t>=2.9?CM:'<i class="spin"></i>';$('#k2i').innerHTML=t>=6.9?CM:'<i class="spin"></i>';
  capA($('#c8'),t,.9,10.5);
  camera(t,[[3.5,1.15,$('#m2')],[5.3,1,null],[7.4,1.2,$('#m4')],[9.8,1,null]])}},
-{t:'Today\'s session is free',d:8,what:'The end card is pushed over the whole frame: the name, the exam ladder, the address and the offer.',vo:'Actuarial Notes. Today\'s session is free, at quiz.actuarialnotes.com.',
+{t:'Today\'s session is free',src:8,d:6,what:'The end card is pushed over the whole frame: the name, the exam ladder, the address and the offer.',vo:'Actuarial Notes. Today\'s session is free, at quiz.actuarialnotes.com.',
 draw(t){P[7].draw(11);const p=mv(t,.2);endS.style.display='flex';endS.style.transform=`translateX(${(1-p)*100}%)`;endS.style.boxShadow=p>0&&p<1?'-6px 0 24px rgba(0,0,0,.18)':'none';
  cam.style.transform+=` translateX(${-320*p}px)`;
  ladI.forEach((l,i)=>l.style.transform=`scaleX(${mv(t,.8+i*.06)})`);$('#endS .u').style.opacity=fade(t,1.6,.3);$('#endS .pl').style.opacity=fade(t,2,.3)}},
@@ -572,6 +580,13 @@ let acc=0;P.forEach(p=>{p.s=acc;acc+=p.d});const TOTAL=acc;
 const m=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 $('#parts').innerHTML=P.map((p,i)=>`<button data-i="${i}"><span class="tm"><b>Part ${i+1}</b>${m(p.s)} to ${m(p.s+p.d)}</span><span><h3>${p.t}</h3><p class="what">${p.what}</p></span><p class="vo">${p.vo}</p></button>`).join('');
 $('#scrub').innerHTML=P.map(p=>`<i style="flex:${p.d}"><b></b></i>`).join('');
+const RV4=[
+ ['Faster','100 seconds, every part at its own pace.','72 seconds. Each part plays faster, by a third to a half, and is a whole number of bars long, so every change of part lands on a bar line.'],
+ ['Set to music','Silent.','A 120 bpm score in the app\'s own sound palette: wooden marimba strikes with a soft mallet, a low pad and bass, light drums. Every note is from C major pentatonic, the one key the app\'s sounds are in.'],
+ ['The film\'s moments, heard','Nothing marked a tap, a cut or a level.','The app\'s desk cues are scored into the track, on the frame: paper on each sheet move, a pencil tick and one wooden note on Check, a rising note per level and per square, and the brass desk bell when the end card lands.'],
+ ['Built to be muted','Most social video plays silent.','Every point is still a caption, so the film reads with the sound off; the music adds pace, never information.'],
+];
+$('#rv4').innerHTML=RV4.map(([a,b,c])=>`<div><b>${a}</b><p>${b}</p><p class="n">${c}</p></div>`).join('');
 const RV3=[
  ['Every copy suggestion','33 lines read against the writing style and the app-copy glossary.','All 33 are in: the statement hook, the glossary\'s names (study guide, resources, session length, Fixed, Learned, Reviewed), no rules of three, and the app\'s own words on screen.'],
  ['One phone, start to finish','Today was a phone card and every other part a wide desktop card.','One phone frame holds every screen, with a touch ring where a finger lands. It also crops cleanly to a 9:16 cut.'],
@@ -580,7 +595,6 @@ const RV3=[
  ['A camera','In-app text read at 7 to 9 px on a phone feed.','The camera pushes in, up to 1.3, on the pill tapped, the answer checked and the squares stepping up, then back out before the next move.'],
  ['The app\'s look','2 px black outlines, three greys, shadows, a pale green answer, a purple bar.','Hairline outlines with 22 px corners, one text colour, no shadows but the push\'s edge, the right answer solid green with the CheckMark, an ink syllabus bar with only the plan\'s share tinted.'],
  ['Real content','The connector showed a question written for the film.','The connector quizzes on cas5-an-003, a question from the Exam 5 bank, and marks the reply with its keyed answer and working.'],
- ['Shorter, with holds','104 seconds, with moves of 500 to 900 ms.','100 seconds. Moves take 400 ms, so each caption is read while nothing moves.'],
 ];
 $('#rv3').innerHTML=RV3.map(([a,b,c])=>`<div><b>${a}</b><p>${b}</p><p class="n">${c}</p></div>`).join('');
 const CR=[
@@ -669,20 +683,24 @@ const render=t=>{
   T=cl(t,0,TOTAL-.001);
   const i=P.findIndex(p=>T>=p.s&&T<p.s+p.d);
   if(i!==cur){pbtn.forEach((b,j)=>b.classList.toggle('on',j==i));cur=i}
-  reset();P[i].draw(T-P[i].s);
+  reset();P[i].draw((T-P[i].s)*P[i].src/P[i].d);
   P.forEach((q,j)=>sbs[j].style.width=cl((T-q.s)/q.d)*100+'%');
   $('#time').textContent=`${m(T)} / ${m(TOTAL)}`;
 };
-const loop=now=>{if(playing){if(last!=null){let t=T+(now-last)/1000;if(t>=TOTAL)t=0;render(t)}last=now}else last=null;requestAnimationFrame(loop)};
-const setPlay=v=>{playing=v;$('#play').textContent=v?'Pause':'Play';$('#play').setAttribute('aria-label',v?'Pause':'Play')};
+const au=$('#music');let music=false;
+const loop=now=>{if(playing){if(music&&!au.paused){render(au.currentTime%TOTAL)}else if(last!=null){let t=T+(now-last)/1000;if(t>=TOTAL)t=0;render(t)}last=now}else last=null;requestAnimationFrame(loop)};
+const syncAudio=()=>{if(!music)return au.pause();au.currentTime=T;playing?au.play().catch(()=>{}):au.pause()};
+const setPlay=v=>{playing=v;$('#play').textContent=v?'Pause':'Play';$('#play').setAttribute('aria-label',v?'Pause':'Play');syncAudio()};
+const seek=t=>{render(t);if(music)au.currentTime=T};
+$('#mus').onclick=()=>{music=!music;const b=$('#mus');b.classList.toggle('fill',music);b.setAttribute('aria-pressed',music);syncAudio()};
 $('#play').onclick=()=>setPlay(!playing);
-$('#restart').onclick=()=>{render(0);setPlay(true)};
-$('#parts').onclick=e=>{const b=e.target.closest('button');if(b){render(P[+b.dataset.i].s);setPlay(true);$('#wrap').scrollIntoView({behavior:'smooth',block:'center'})}};
+$('#restart').onclick=()=>{seek(0);setPlay(true)};
+$('#parts').onclick=e=>{const b=e.target.closest('button');if(b){seek(P[+b.dataset.i].s);setPlay(true);$('#wrap').scrollIntoView({behavior:'smooth',block:'center'})}};
 const sc=$('#scrub');
-const seekX=e=>{const r=sc.getBoundingClientRect();render(cl((e.clientX-r.left)/r.width)*TOTAL)};
+const seekX=e=>{const r=sc.getBoundingClientRect();seek(cl((e.clientX-r.left)/r.width)*TOTAL)};
 sc.onpointerdown=e=>{sc.setPointerCapture(e.pointerId);seekX(e);sc.onpointermove=seekX};
 sc.onpointerup=()=>sc.onpointermove=null;
-sc.onkeydown=e=>{if(e.key=='ArrowRight')render(T+5);if(e.key=='ArrowLeft')render(T-5)};
+sc.onkeydown=e=>{if(e.key=='ArrowRight')seek(T+5);if(e.key=='ArrowLeft')seek(T-5)};
 document.addEventListener('keydown',e=>{if(e.key==' '&&e.target==document.body){e.preventDefault();setPlay(!playing)}});
 const wrap=$('#wrap'),stage=$('#stage');
 const fit=()=>{const w=wrap.clientWidth,h=wrap.clientHeight,s=Math.min(w/1600,h/900);stage.style.transform=`translate(${(w-1600*s)/2}px,${(h-900*s)/2}px) scale(${s})`};

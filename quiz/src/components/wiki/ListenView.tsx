@@ -8,6 +8,7 @@ import { useListenRecording } from '@/hooks/useListenRecording'
 import { listenSlug } from '@/lib/listenNarration'
 import { listenRate, setListenRate, setListenReading } from '@/hooks/useListenCarry'
 import { unlockListen } from '@/lib/listenUnlock'
+import { NavProgressBar } from '@/components/NavProgressBar'
 
 interface Props {
   markdown: string
@@ -19,6 +20,8 @@ interface Props {
 const RATES = [0.75, 1, 1.25, 1.5, 1.75, 2]
 // Tapping through several speeds applies only the one it rests on.
 const RATE_SETTLE_MS = 250
+// A drag along the progress bar reads from where it rests, not every paragraph it passes.
+const SCRUB_SETTLE_MS = 300
 
 export function ListenView({ markdown, recordingFor }: Props) {
   const { blocks, tokens } = useMemo(() => buildListenContent(markdown), [markdown])
@@ -84,6 +87,14 @@ export function ListenView({ markdown, recordingFor }: Props) {
   const current = activeIndex == null
     ? (status === 'ended' ? segments.length : 0)
     : segmentOfToken.get(activeIndex) ?? 0
+  // The paragraph the progress bar is held on while it is being dragged (1-indexed).
+  const [scrubTo, setScrubTo] = useState<number | null>(null)
+  useEffect(() => {
+    if (scrubTo == null) return
+    const t = setTimeout(() => { jumpTo(scrubTo - 1); setScrubTo(null) }, SCRUB_SETTLE_MS)
+    return () => clearTimeout(t)
+  }, [scrubTo, jumpTo])
+  const position = scrubTo ?? Math.max(1, Math.min(current + 1, segments.length))
 
   // Every press is a tap, which is what lets Safari play (lib/listenUnlock.ts).
   const press = (action: () => void) => () => { unlockListen(); action() }
@@ -108,31 +119,26 @@ export function ListenView({ markdown, recordingFor }: Props) {
 
   const playing = status === 'playing' || status === 'loading'
   const voice = engine === 'studio' ? 'Recorded voice' : engine === 'pro' ? 'Pro voice' : 'Browser voice'
-  const shown = Math.min(current + 1, segments.length)
 
   return (
     <div>
       {/* Player */}
       <div className="not-prose sticky top-0 z-10 -mx-1 mb-4 border-b border-border bg-ground px-1 pb-3 pt-1">
-        {/* Where the voice is; a tap reads from that paragraph. */}
-        <button
-          type="button"
-          onClick={e => {
-            const box = e.currentTarget.getBoundingClientRect()
-            const at = Math.floor(((e.clientX - box.left) / box.width) * segments.length)
-            unlockListen()
-            jumpTo(Math.max(0, Math.min(segments.length - 1, at)))
-          }}
-          data-sound="none"
-          className="group relative block h-5 w-full"
-          aria-label="Read from a paragraph"
-        >
-          <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground/15" />
-          <span
-            className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground transition-[width] duration-300"
-            style={{ width: `${(Math.min(current, segments.length) / Math.max(1, segments.length)) * 100}%` }}
+        {/* Where the voice is. Pressed or dragged, it reads from that paragraph
+            once the finger settles, so a drag doesn't restart the voice at
+            every paragraph it passes. */}
+        <div onPointerDownCapture={unlockListen} onKeyDownCapture={unlockListen}>
+          <NavProgressBar
+            current={position}
+            total={segments.length}
+            onScrub={setScrubTo}
+            label="Paragraph"
+            formatValue={n => `Paragraph ${n} of ${segments.length}`}
+            trackClassName="rounded-full bg-foreground/15"
+            fillClassName="rounded-full"
+            showHandle
           />
-        </button>
+        </div>
         <div className="mt-1 flex items-center gap-1">
           <button
             type="button"
@@ -167,7 +173,7 @@ export function ListenView({ markdown, recordingFor }: Props) {
           </button>
           <div className="ml-2 min-w-0 flex-1 leading-tight">
             <div className="truncate text-[15px] font-semibold tabular-nums">
-              {status === 'ended' ? 'Finished' : `Paragraph ${shown} of ${segments.length}`}
+              {status === 'ended' && scrubTo == null ? 'Finished' : `${position} of ${segments.length}`}
             </div>
             <div className="truncate text-[13px] text-muted-foreground">{voice}</div>
           </div>

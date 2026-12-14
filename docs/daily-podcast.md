@@ -40,6 +40,17 @@ playing as the reader moves around the app, with controls on a phone's lock scre
 - **The email**: each exam's section gets *🎧 Listen to today's plan · 9 min*, linking to
   `/dashboard?episode=<exam key>` — the Dashboard switches to that exam and opens its episode.
 
+### Focus mode
+
+The popup's **Focus** button (right of the play controls, or F) lays the read-along alone over
+the whole screen in larger type (`components/podcast/PodcastFocus.tsx`), as Flashcards' focus
+mode lays a card: a line of progress, the chapter count, back 15, play and forward 15 and the
+time left at the foot, faded until pointed at or reached by keyboard, and an X at the top. Space
+plays and pauses, the arrows skip 15 seconds, and Esc, F or the X leave it. The popup stays
+mounted under it (`suspended`, so Esc is focus mode's) and the read-along moves across, so
+leaving lands back in the popup where the reader was. The desk lamp's `focusOn` / `focusOff`
+cues play on the way in and out.
+
 ## What an episode says
 
 Nothing is written by a model (the maintainer's decision, 2026-11-02): every word is the concept

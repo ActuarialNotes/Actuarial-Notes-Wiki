@@ -3,7 +3,8 @@
 // claim is one the cited reviews make; the last point is what the app itself
 // does over a break (lib/mastery.ts: Level 1 lasts 7 days without practice).
 
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Moon } from 'lucide-react'
+import { RowTile } from '@/components/ui/infoRows'
 import { DECAY_DAYS_LEVEL1 } from '@/lib/mastery'
 import { cn } from '@/lib/utils'
 
@@ -33,7 +34,8 @@ const POINTS: { title: string; body: string }[] = [
 export function RestAdvice({ className, open }: { className?: string; open?: boolean }) {
   return (
     <details className={cn('group rounded-[18px] border border-border px-4', className)} open={open} data-testid="rest-advice">
-      <summary className="flex min-h-[52px] cursor-pointer list-none items-center gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-[52px] cursor-pointer list-none items-center gap-3.5 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
+        <RowTile><Moon strokeWidth={2.25} /></RowTile>
         <span className="flex-1">Why plan days off</span>
         <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" strokeWidth={2.5} aria-hidden="true" />
       </summary>

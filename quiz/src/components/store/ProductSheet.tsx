@@ -103,8 +103,7 @@ export function ProductSheet({ item, today, onClose }: { item: StoreItem; today:
         >
           <ArtStage
             examKey={body.artExam}
-            neutral={body.neutralArt}
-            className="h-36 shrink-0 sm:h-44"
+            className="h-36 shrink-0 border-b border-border sm:h-44"
           >
             {body.art}
           </ArtStage>
@@ -144,7 +143,6 @@ interface SheetBody {
   kind: string
   art: ReactNode
   artExam?: string
-  neutralArt?: boolean
   byline?: ReactNode
   content: ReactNode
   footer?: ReactNode
@@ -162,7 +160,6 @@ function sheetBody(item: StoreItem, today: string, amazon: AmazonPrice | null): 
       return {
         kind: item.book.type,
         art: <TextbookArt book={item.book} examKey={item.exams[0]} />,
-        neutralArt: true,
         content: <BookContent item={item} amazon={amazon} />,
         footer: <BookFooter item={item} amazon={amazon} />,
       }
@@ -531,7 +528,6 @@ function calculatorBody(item: Extract<StoreItem, { type: 'calculator' }>): Sheet
   return {
     kind: 'Calculator',
     art: <CalculatorPicture calculator={calculator} />,
-    neutralArt: true,
     byline: <Byline seller={maker} />,
     content: (
       <>

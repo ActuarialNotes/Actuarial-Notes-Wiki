@@ -108,7 +108,7 @@ An aisle, a search, a refinement or **All** shows the shelves.
 
 | Aisle | Built from | What a card is |
 |---|---|---|
-| **Registration** | `data/examFees.ts` (the fee table, also the study guide info panel's "Fee" row) and the sittings tables (`data/examSittings.ts`, `data/examSittingDetails.ts`) — plus the DISC course packages, which include the exam | a **ticket**: the exam's logo and fee above a perforation, the window and the deadline on the stub |
+| **Registration** | `data/examFees.ts` (the fee table, also the study guide info panel's "Fee" row) and the sittings tables (`data/examSittings.ts`, `data/examSittingDetails.ts`) — plus the DISC course packages, which include the exam | an outlined row: the exam's logo, name and fee, then the sitting and where registration stands |
 | **Study materials** | `STUDY_PRODUCTS` in `data/storeCatalog.ts` | a product card: the drawing, the kind, the name, the seller, the price ("From" when the page offers choices) |
 | **Calculators** | `CALCULATORS` and `CALCULATOR_POLICIES` in `data/storeCatalog.ts` | a product card with the bodies whose lists carry it |
 | **Textbooks** | `virtual:store-books` (`lib/storeBooks.ts`) | the book's cover |
@@ -153,7 +153,7 @@ and team names, and `canonicalAuthors` joins "Weishaus" to "Abraham Weishaus" wh
 has exactly one such full name). OR within a filter, AND across them; with any refinement on,
 the aisles show every match rather than a preview.
 
-A card leads with its picture, the exam's tile in the picture's top-left corner (a
+Every card is an outlined tile on the ground (style guide §13.1): no shadow, no wash behind the picture, the exam's colour only on its logo and in the Store's own book. A card leads with its picture, the exam's tile in the picture's top-left corner (a
 calculator's SOA / CAS verdicts there instead), and ends on one line: the seller on the left,
 the price on the right.
 
@@ -248,7 +248,7 @@ each exam's assigned chapters. It is the study guides' own reading list, so a bo
 to an exam's sources is on the shelf at the next build. A book's sheet offers a library
 (WorldCat), The Actuarial Bookstore (for a book it stocks) and Amazon — the same places as
 the resource page's "Get a copy" menu — and links back to its page in the study guide. A book the publisher puts
-online free wears a **Free online** sticker.
+online free says **Free online** where a card prints its price.
 
 ## Files
 

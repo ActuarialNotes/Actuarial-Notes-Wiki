@@ -1189,7 +1189,9 @@ Other important `lib/` modules:
   focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions): `QuizCard`, the reader's quiz as an
   outline (the count between a minus and a plus, typed when pressed, the time it should take, two
   buttons — **Topics**, saying the topics picked, and **Settings**, marked with how many settings are
-  changed (`settingPills`; simplified 2026-12-14, which removed Shuffle) — and Start, the page's one filled
+  changed (`settingPills`; simplified 2026-12-14) — **Shuffle**, which draws the questions now at random
+  (`drawIdsAtRandom`), lists them and is what Start then sits (a stored-ids launch; any change to the card
+  clears the draw), and Start, the page's one filled
   button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
   **Sample questions**, a popup, for an exam with no released sittings). Each
   opens its own `StartPopup` (`SetupSheet.tsx`, a black popup): **Topics** the learning objectives as

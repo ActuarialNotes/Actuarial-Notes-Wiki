@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { debriefOf } from './todayDebrief'
+import { debriefDays, debriefOf } from './todayDebrief'
 import type { AccuracyTrend } from './accuracyTrend'
 
 const zero = { answered: 0, correct: 0 }
@@ -25,5 +25,14 @@ describe('debriefOf', () => {
       previous: { answered: 10, correct: 6 },
     }))
     expect(d).toEqual({ answered: 10, correct: 8, percent: 80, change: 20, daysStudied: 2 })
+  })
+})
+
+describe('debriefDays', () => {
+  it('lists the seven days ending today, marking the ones studied', () => {
+    const days = debriefDays({ days: [{ day: '2026-12-10', answered: 3, correct: 1 }] as AccuracyTrend['days'] }, '2026-12-14')
+    expect(days.map(d => d.day)).toEqual(['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14'])
+    expect(days.map(d => d.letter).join('')).toBe('TWTFSSM')
+    expect(days.map(d => d.studied)).toEqual([false, false, true, false, false, false, false])
   })
 })

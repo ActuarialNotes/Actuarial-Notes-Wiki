@@ -17,7 +17,12 @@ quiz's results and the free reader's popup).
   `lib/quizHistory.ts`): on a phone a tile under Syllabus and Analytics, the quiz count, the share
   of points kept and each quiz's score as a column, opening the history; on a wide screen a
   section of *Where you stand* under Analytics, the same figure and the last three quizzes, each
-  opening its results. A free reader gets one locked row to `/upgrade?for=history`
+  opening its results. **Both open over Today**, as Analytics does, never by navigating
+  (`components/today/QuizHistoryOverlay.tsx`, lazy): the history's own body
+  (`QuizHistoryBody` in `pages/QuizHistory.tsx`, its filters kept by the overlay rather than the
+  address) and a quiz's results in place over it (`PastQuizResults` in
+  `pages/QuizHistoryResult.tsx`, `Review`'s `past` mode with `onLeave`: no reader of its own, the
+  popup's foot), whose back arrow returns to the list. A free reader gets one locked row to `/upgrade?for=history`
   (`QuizHistoryLockedRow` in `components/today/TodayTiles.tsx`), and nothing is read for them.
 
 ## Who sees it

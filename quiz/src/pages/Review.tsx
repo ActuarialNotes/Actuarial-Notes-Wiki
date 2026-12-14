@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react'
 import { useBack } from '@/hooks/useBack'
@@ -55,6 +55,7 @@ import type { Question } from '@/lib/parser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
 import { StickyFoot } from '@/components/ui/StickyFoot'
+import { PopupFoot } from '@/components/ui/Popup'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 import { QUIZ_HISTORY_PATH } from '@/lib/quizHistory'
 import { FIX_PARAM } from '@/lib/sessionSteps'
@@ -144,6 +145,12 @@ export interface PastResultsView {
   detail: string
   /** Answers whose question is no longer in the bank. */
   missing: number
+  /**
+   * Drawn inside a popup on Today (Quiz history's overlay) rather than as a
+   * page: no reader of its own, the foot is the popup's, and the way back is
+   * this call rather than the browser's Back.
+   */
+  onLeave?: () => void
 }
 
 const ONLY_TODAY = {
@@ -188,6 +195,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   const openConceptAt = useConceptPopup(s => s.openAt)
   const [session, setSession] = useState<CompletedSession | null>(past?.session ?? null)
   const isPast = !!past
+  const embedded = !!past?.onLeave
   // Holds the streak and Rewards until the level-up ceremony (if any) has been
   // closed, so they play one after another rather than stacking.
   const [levelUpsDone, setLevelUpsDone] = useState(false)
@@ -401,12 +409,21 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   // the quiz was started.
   function leave() {
     // A past quiz leaves the last one's results where they are.
-    if (past) { historyBack.go(); return }
+    if (past) { if (past.onLeave) past.onLeave(); else historyBack.go(); return }
     resetQuiz()
     if (user) today.go()
     else back.go()
   }
   const leaveLabel = past ? 'Back to Quiz history' : user ? 'Back to Today' : `Back to ${back.label}`
+
+  // The foot: the page's held foot, or the popup's when drawn on Today.
+  const foot = (children: ReactNode) => embedded ? (
+    <PopupFoot className={cn(fixRows.length > 0 && 'mt-0')}><div data-testid="results-foot" className="contents">{children}</div></PopupFoot>
+  ) : (
+    <StickyFoot className={cn('-mx-5 -mb-6 px-5', fixRows.length > 0 && 'mt-0')} innerClassName="max-w-none" testId="results-foot">
+      {children}
+    </StickyFoot>
+  )
 
   const time = timeTaken(timeTakenSeconds)
   const scoreUnit = points.unitPoints ? '' : ' points'
@@ -455,10 +472,10 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
         onClose={closeGuestSavePrompt}
       />
     )}
-    <ConceptPopup />
+    {!embedded && <ConceptPopup />}
 
-    <div className={cn(GROUND, 'min-h-dvh')}>
-    <div className="mx-auto flex min-h-dvh w-full max-w-[680px] flex-col gap-6 px-5 pb-6 pt-3">
+    <div className={cn(!embedded && cn(GROUND, 'min-h-dvh'), embedded && 'contents')}>
+    <div className={cn('flex w-full flex-col gap-6', embedded ? 'flex-1' : 'mx-auto min-h-dvh max-w-[680px] px-5 pb-6 pt-3')}>
 
       <div className="flex items-center justify-between">
         <button
@@ -603,8 +620,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           {leaveLabel}
         </Button>
       )}
-      <StickyFoot className={cn('-mx-5 -mb-6 px-5', fixRows.length > 0 && 'mt-0')} innerClassName="max-w-none" testId="results-foot">
-        {fixRows.length > 0 ? (
+      {foot(fixRows.length > 0 ? (
           <Button size="main" className="w-full" onClick={() => handleTryAgain()}>
             Fix {retryIds.length === 1 ? 'this 1' : `these ${retryIds.length}`}
           </Button>
@@ -612,8 +628,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           <Button variant="edge" className="h-[52px] w-full text-base" onClick={leave}>
             {leaveLabel}
           </Button>
-        )}
-      </StickyFoot>
+        ))}
     </div>
     </div>
     </>

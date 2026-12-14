@@ -44,7 +44,7 @@ export function resolveTab(raw: string | null, last: unknown): CommunityTab {
  * `CAS-6`, and so does the topic. A requirement with no topic (a DISC, a VEE)
  * maps to none.
  */
-const EXAM_TOPIC: Readonly<Record<string, TopicId>> = {
+export const EXAM_TOPIC: Readonly<Record<string, TopicId>> = {
   P: 'exam-p',
   FM: 'exam-fm',
   FAM: 'exam-fam',

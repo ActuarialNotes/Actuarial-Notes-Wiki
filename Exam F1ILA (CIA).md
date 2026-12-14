@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5ab0330b1e0c653a656c5d80e380ea03c15efd81c60a2cab8d57e14d56a80d1e
+  content_hash: sha256:6e9e2de79bd9e6fdae300089bc4ccc82ee668e67b8c645623e01165c8d54dbc9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,21 +25,19 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main principles and techniques for estimating reserves and claims-related expenses (hereafter referred to simply as “claims”) that are relevant to life insurance.
->
 > 2. Apply these principles and techniques within the context of life insurance.
->
 > 3. Evaluate the considerations involved in selecting a best estimate reserve.
->
 > 4. Understand how estimating reserves links to wider business processes (e.g., business planning, pricing, financial reporting, and capital setting).
->
 > 5. Describe International Financial Reporting Standard 17 - Insurance Contracts (hereafter referred to as IFRS 17) and calculate actuarial values for financial reporting under IFRS 17.
->
 > 6. Create appropriate proposals and recommendations related to reserves and IFRS 17 financial reporting in the life insurance business.
->
 > 7. Evaluate hypothetical scenarios, including using judgment to assess the implications of possible actions.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA learning management system. The ranges of weights (in parentheses) attached to the examination topics further below apply to most of the administered exams. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 

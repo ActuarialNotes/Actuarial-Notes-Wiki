@@ -206,11 +206,17 @@ Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first. An entry not yet reviewed by the maintainer says so; it
 stands until they decide.
 
-By screen: **About** 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Marketing film** 2026-12-14 · **About** 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-14 · Marketing film (`marketing/index.html`) · The maintainer asked for every suggestion of
+  the film's copy review to be applied, both open calls included. The hook is a statement, "For anyone
+  studying for an actuarial exam", not a rhetorical question; the connector part shows a real bank
+  question (cas5-an-003) with its keyed answer. → Marketing copy keeps the same rules as the app: no
+  rhetorical questions, the glossary's names (study guide, resources, session length, Fixed / Learned /
+  Reviewed), and nothing on screen the product can't produce.
 - 2026-12-13 · Today, exam outcome · The maintainer asked for the pass to be celebrated: "Congratulations
   on passing Exam P!", with confetti and a popping party popper. → A passed exam is the one place an
   exclamation mark is allowed. Every other line of the notice keeps the plain rules.

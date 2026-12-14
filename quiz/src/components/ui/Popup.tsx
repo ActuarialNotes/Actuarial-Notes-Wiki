@@ -143,6 +143,27 @@ export function Popup({
   )
 }
 
+/**
+ * A popup's foot: its filled button (and an outlined one under it) held at the
+ * bottom of the sheet while the rest scrolls, flush with the sheet's edge and
+ * clear of a phone's home indicator. The last child of a `Popup`, or of the one
+ * column or form that holds everything in it.
+ */
+export function PopupFoot({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div
+      data-popup-foot
+      className={cn(
+        'sticky -bottom-7 z-10 -mx-5 -mb-7 mt-auto flex flex-col gap-2.5 bg-ground px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-3',
+        'sm:-bottom-6 sm:-mx-6 sm:-mb-6 sm:px-6 sm:pb-6',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
 /** A popup's title: 22px, bold. Pass its `id` to the popup's `labelledBy`. */
 export function PopupTitle({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
   return (

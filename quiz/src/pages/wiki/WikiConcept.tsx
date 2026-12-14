@@ -8,7 +8,7 @@
 // is being read for is `?from=`, else the first exam, in ladder order, whose
 // syllabus names it.
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Headphones, Loader2 } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
@@ -30,7 +30,7 @@ import { PracticeButton } from '@/components/learn/PracticeButton'
 import { usePastPapers } from '@/hooks/usePastPapers'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useStandalonePage } from '@/hooks/useStandalonePage'
-import { useActionBarHeight } from '@/hooks/useActionBarHeight'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { nextInObjective, parseExamPage, type ObjectivePill } from '@/lib/examPage'
@@ -163,9 +163,7 @@ export default function WikiConcept() {
     contentName: conceptName,
     className: 'sticky mt-4 border-t bottom-[var(--action-bar-height,0px)] bg-[hsl(var(--ground))]',
   })
-  const footRef = useRef<HTMLDivElement>(null)
   const hasFoot = !!questionCount
-  useActionBarHeight(footRef, hasFoot)
 
   return (
     <div className="flex w-full max-w-2xl flex-col text-foreground" data-testid="concept-page">
@@ -254,10 +252,7 @@ export default function WikiConcept() {
       {content !== null && next && guide && <NextConcept objective={next.objective} next={next.next} from={guide.id} />}
 
       {hasFoot && (
-        <div
-          ref={footRef}
-          className="sticky bottom-0 z-30 -mx-4 -mb-8 mt-6 border-t border-border bg-ground px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:mx-0 sm:px-0"
-        >
+        <StickyFoot className="-mx-4 -mb-8 mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none">
           <PracticeButton
             to={conceptPracticeUrl(conceptName)}
             concept={conceptName}
@@ -265,7 +260,7 @@ export default function WikiConcept() {
           >
             Practice
           </PracticeButton>
-        </div>
+        </StickyFoot>
       )}
     </div>
   )

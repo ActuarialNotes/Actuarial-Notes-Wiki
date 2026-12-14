@@ -1381,3 +1381,35 @@ Beside a page's own strip (the exam page's floating bar) the status is the same 
 scale, `ExamStatusBanner`: 13px in the text colour under a hairline, dashed while the exam is in
 development. The toasts that rise from the foot (`Toast`, the sticker toast, the kit's Undo) are
 a different piece and are not notices.
+
+### 13.12 The held foot
+
+A screen whose one filled button is what the reader came for holds it at the bottom while the
+rest scrolls, so it is never a scroll away (2026-12-14). Two pieces, one shape:
+
+- **On a page, `StickyFoot`** (`components/ui/StickyFoot.tsx`): a hairline on top, the ground
+  behind, 12px above and below the buttons (a phone's home indicator below where it is the
+  screen's last thing). It sits on the place bar where the bar is drawn and publishes its height
+  as `--action-bar-height`, so the resume dock, the toast and the Tutor ride above it. Pass the
+  page's padding as negative margins (`className`) so it bleeds to the page's edges, and the
+  buttons' width as `innerClassName`.
+- **In a popup, `PopupFoot`** (`components/ui/Popup.tsx`): the last child of the popup (or of the
+  one column or form holding everything in it), flush with the sheet's lower edge, no hairline.
+  `StartPopup` is the same shape.
+
+What goes in it: the filled button, then at most one outlined one under it (a source sheet's
+Cancel). Nothing else but a line of 13–15px text that belongs to the button
+(the Analytics "…first" line).
+
+Where it is used: the concept page, a tool's page and the exam page (**Practice**: on the exam
+page the open objective's questions, else the whole exam's on the Quiz screen); a resource page
+(*Read PDF* / *Get a copy*); the results (**Fix these N**, or the way back when there is nothing to fix); the league
+(**Join the league**); Search's *Practice these N*, Flashcards' walk, a brief, Projects and
+Upgrade; and the popups that end in Done, Send, Use these, Upgrade or a Practice over a list
+(Your plan, Study vacation, Session length, Daily goal, Daily email, Send feedback, a source
+sheet, the project preview, Analytics' views).
+
+Where it is not: a screen whose filled button is already in view on arrival and owns its card
+(Today's **Start**, the Quiz screen's **Start**), a destructive choice (Leave the league, Delete
+account, which stay at the end), a short popup that never scrolls, and a sheet whose actions are
+followed by their own provenance (a Data Sources row).

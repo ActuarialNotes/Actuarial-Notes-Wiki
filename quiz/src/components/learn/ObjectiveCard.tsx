@@ -2,12 +2,11 @@
 // with its name, the reader's percentage and its share of the exam. Folded, it
 // shows its concepts as level squares; opened, the squares stay (each one now
 // opens its concept, the one the reader is showing ringed), then the
-// syllabus's own sentences, each with the concepts it names as pills, ending in
-// the page's one filled button, Practice.
+// syllabus's own sentences, each with the concepts it names as pills. Its
+// Practice is the page's held foot (pages/wiki/WikiExam.tsx), not the card's.
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { usePresence } from '@/hooks/usePresence'
 import { Link } from 'react-router-dom'
 import { LevelSquare, LevelSquares } from '@/components/LevelSquare'
@@ -199,7 +198,6 @@ export function ObjectiveCard({
   pillState,
   from,
   onOpenPill,
-  practice,
 }: {
   objective: ExamObjective
   /** The reader's standing on it; null while the syllabus is loading. */
@@ -209,8 +207,6 @@ export function ObjectiveCard({
   pillState: (name: string) => PillState
   from: string
   onOpenPill: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void
-  /** The Practice button, when the bank has questions on this objective. */
-  practice: ReactNode
 }) {
   const Chevron = open ? ChevronUp : ChevronDown
   // The lines stay for a moment after the card is closed, so it folds shut rather than snapping.
@@ -254,7 +250,6 @@ export function ObjectiveCard({
               <Line key={i} line={line} first={i === 0} pillState={pillState} from={from} onOpen={onOpenPill} />
             ))}
           </div>
-          {practice}
         </div>
         </div>
       )}

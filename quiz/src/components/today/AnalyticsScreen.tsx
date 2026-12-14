@@ -32,7 +32,7 @@ import type { Question } from '@/lib/parser'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import { ExamLogo } from '@/components/ExamLogo'
 import { LoadingMark } from '@/components/LoadingMark'
-import { Popup } from '@/components/ui/Popup'
+import { Popup, PopupFoot } from '@/components/ui/Popup'
 import { CloseButton } from './SyllabusPanel'
 import { useNavigate } from 'react-router-dom'
 import { WrittenAnswersSection, WrittenGroupView, type WrittenGroup } from './WrittenAnswers'
@@ -272,9 +272,11 @@ function AnalyticsBody({
             <QuestionRow key={r.questionId} question={examQuestions.get(r.questionId)!} trailing={<TryDots tries={r.tries} />} />
           ))}
         </ul>
-        <Button size="main" className="w-full" onClick={() => practice(repeats.map(r => r.questionId))}>
-          Fix {repeats.length === 1 ? 'this one' : `these ${repeats.length}`}
-        </Button>
+        <PopupFoot>
+          <Button size="main" className="w-full" onClick={() => practice(repeats.map(r => r.questionId))}>
+            Fix {repeats.length === 1 ? 'this one' : `these ${repeats.length}`}
+          </Button>
+        </PopupFoot>
       </div>
     )
   }

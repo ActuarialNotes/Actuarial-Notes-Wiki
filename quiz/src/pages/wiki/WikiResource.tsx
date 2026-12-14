@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { ChevronLeft, Loader2 } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
@@ -16,7 +16,7 @@ import { backLabel, useBack } from '@/hooks/useBack'
 import { extractSyllabusAssignments, parseResourceMeta, RESOURCE_ARTICLE_CLASS, preprocessResourceMarkdown } from '@/lib/resourceMeta'
 import { ResourceAssumptionsCard } from '@/components/wiki/ResourceAssumptionsCard'
 import { ResourceCopyAction } from '@/components/wiki/ResourceMetaCard'
-import { useActionBarHeight } from '@/hooks/useActionBarHeight'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 
 export default function WikiResource() {
   const { slug = '' } = useParams()
@@ -77,9 +77,7 @@ export default function WikiResource() {
   }, [pageRefs, setExamId, setPageRefs])
 
   // The foot, as a concept page's Practice: the one way to get the document.
-  const footRef = useRef<HTMLDivElement>(null)
   const hasFoot = !!meta?.getCopyUrl
-  useActionBarHeight(footRef, hasFoot)
 
   return (
     <div className="space-y-4">
@@ -135,12 +133,9 @@ export default function WikiResource() {
       )}
 
       {hasFoot && meta && (
-        <div
-          ref={footRef}
-          className="sticky bottom-0 z-30 -mx-4 -mb-8 !mt-6 border-t border-border bg-ground px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:mx-0 sm:px-0"
-        >
+        <StickyFoot className="-mx-4 -mb-8 !mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none">
           <ResourceCopyAction meta={meta} main />
-        </div>
+        </StickyFoot>
       )}
     </div>
   )

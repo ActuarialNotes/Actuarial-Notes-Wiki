@@ -23,6 +23,7 @@ import type { Question } from '@/lib/parser'
 import type { WikiTopic } from '@/lib/wikiParser'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { PopupFoot } from '@/components/ui/Popup'
 import { LevelSquare } from '@/components/LevelSquare'
 import { levelSquareLabel } from '@/lib/levelSquare'
 import { MarkdownText } from '@/components/MarkdownText'
@@ -237,14 +238,14 @@ export function SectionView({
       </section>
 
       {practice.length > 0 && (
-        <div className="flex flex-col gap-2">
+        <PopupFoot className="gap-2">
           <Button size="main" className="w-full" onClick={() => onPractice(practice)}>
             {weakest.length > 0 ? `Practice the weakest ${practice.length}` : `Practice ${practice.length}`}
           </Button>
           {weakest.length > 0 && (
             <p className="text-center text-sm">{weakest.slice(0, 3).join(', ')} first</p>
           )}
-        </div>
+        </PopupFoot>
       )}
     </div>
   )
@@ -341,9 +342,11 @@ export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice, b
       {shown.length === 0 && <p className="text-[15px]">No misses this day.</p>}
 
       {missed.length > 0 && (
-        <Button size="main" className="w-full" onClick={() => onPractice(missed.map(q => q.questionId))}>
-          Retry {missed.length === 1 ? 'the miss' : `the ${missed.length} misses`}
-        </Button>
+        <PopupFoot>
+          <Button size="main" className="w-full" onClick={() => onPractice(missed.map(q => q.questionId))}>
+            Retry {missed.length === 1 ? 'the miss' : `the ${missed.length} misses`}
+          </Button>
+        </PopupFoot>
       )}
     </div>
   )
@@ -384,9 +387,11 @@ export function SlowView({ answers, allowed, per, questionsById, span, onBack, o
         ))}
       </ul>
       {answers.length > 0 && (
-        <Button size="main" className="w-full" onClick={() => onPractice(answers.map(a => a.questionId))}>
-          Practice these {answers.length}
-        </Button>
+        <PopupFoot>
+          <Button size="main" className="w-full" onClick={() => onPractice(answers.map(a => a.questionId))}>
+            Practice these {answers.length}
+          </Button>
+        </PopupFoot>
       )}
     </div>
   )

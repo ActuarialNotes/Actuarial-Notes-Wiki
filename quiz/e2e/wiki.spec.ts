@@ -269,10 +269,14 @@ test.describe('learn', () => {
     await expect(general.getByRole('link', { name: 'Sample Space, New' })).toBeVisible()
     // A concept is one pill in its objective, however often it is named.
     await expect(general.locator('[data-pill="Probability"]')).toHaveCount(1)
-    // Every line is on screen, with no fold; the objective ends in the page's one filled button.
+    // Every line is on screen, with no fold; the page's one filled button, held at its foot,
+    // practises the open objective.
     await expect(general.getByRole('link', { name: 'Bayes Theorem, New' })).toBeVisible()
-    await expect(general.getByRole('link', { name: 'Practice', exact: true }))
+    const practice = page.getByTestId('exam-foot').getByTestId('practice-button')
+    await expect(practice)
       .toHaveAttribute('href', /^\/quiz\?exam=Probability&.*concepts=.*&count=10$/, { timeout: 30_000 })
+    await expect(practice).toContainText(/Practice\s*\d+ questions/)
+    await expect(practice).toBeInViewport()
     await expect(page.getByTestId('practice-button')).toHaveCount(1)
 
     // One objective is open at a time.

@@ -10,6 +10,7 @@ import { ResourceReferenceCard } from '@/components/wiki/ResourceReferenceCard'
 import { openAncestorDetails } from '@/lib/resourceContents'
 import { extractSyllabusAssignments, parseResourceMeta, type ResourceMeta, RESOURCE_ARTICLE_CLASS, preprocessResourceMarkdown } from '@/lib/resourceMeta'
 import { ListenView } from '@/components/wiki/ListenView'
+import { unlockListen } from '@/lib/listenUnlock'
 import { listenCarriesOver, setListenReading } from '@/hooks/useListenCarry'
 import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
 import { ConceptImageBanner } from '@/components/wiki/ConceptImageBanner'
@@ -264,6 +265,7 @@ export function ConceptPagePanel({
                   pressed={listenView}
                   onClick={() => {
                     if (listenView) setListenReading(false)
+                    else unlockListen()
                     setListenView(!listenView)
                     close()
                   }}
@@ -299,6 +301,7 @@ export function ConceptPagePanel({
           type="button"
           onClick={() => {
             if (listenView) setListenReading(false)
+            else unlockListen()
             setListenView(!listenView)
           }}
           aria-pressed={listenView}

@@ -20,6 +20,7 @@ import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
 import { ListenView } from '@/components/wiki/ListenView'
+import { unlockListen } from '@/lib/listenUnlock'
 import { LevelSquare } from '@/components/LevelSquare'
 import { ConceptLevelButton, useConceptLevel } from '@/components/learn/ConceptLevelButton'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
@@ -178,7 +179,7 @@ export default function WikiConcept() {
               content={content}
               rows={close => (
                 <>
-                  <MoreRow icon={<Headphones />} pressed={listen} onClick={() => { setListen(v => !v); close() }}>
+                  <MoreRow icon={<Headphones />} pressed={listen} onClick={() => { if (!listen) unlockListen(); setListen(v => !v); close() }}>
                     {listen ? 'Stop listening' : 'Listen'}
                   </MoreRow>
                   {pastPapers.row(close)}

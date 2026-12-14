@@ -3,7 +3,7 @@ Title: "The Day the Rains Came"
 Authors: "Ron Scheckenberger"
 Publisher: "Canadian Consulting Engineer"
 Year: "2010"
-date: "2010-06-01"
+date: "2010"
 Type: "Paper"
 Available from: "[canadianconsultingengineer.com](https://canadianconsultingengineer.com/features/the-day-the-rains-came)"
 verification:
@@ -11,7 +11,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c27559ca703d2c8101677c59645f39ed2a41f7daf144907638d977c99e161bbe
+  content_hash: sha256:d87567a3ff1b34e9872ec081bc45e7701328358bf1652b3d3830bf0b1cb431c6
   sources: []
   open_findings: 0
   open_critical: 0

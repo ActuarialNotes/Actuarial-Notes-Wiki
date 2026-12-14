@@ -32,6 +32,7 @@ import {
   hasRefinement,
   isFreeItem,
   makerOptions,
+  priceOptions,
   parsePriceBands,
   priceBandOf,
   reviewTally,
@@ -447,6 +448,16 @@ describe('the filters', () => {
     expect(ids({ prices: ['under-100'] })).toEqual(['free-course', 'cheap'])
     expect(ids({ prices: ['100-299', '600-plus'] })).toEqual(['mid', 'dear'])
     expect(parsePriceBands(['600-plus', 'nonsense', 'under-100'])).toEqual(['under-100', '600-plus'])
+  })
+
+  it('offers Free and the bands as one Price filter, each counted under the other filters', () => {
+    const options = priceOptions(items, { exam: null, aisle: 'study', prices: ['600-plus'] })
+    expect(options.map(o => o.value)).toEqual(['free', 'under-100', '100-299', '300-599', '600-plus'])
+    // A band's count ignores the bands already chosen: it is what choosing it would show.
+    expect(options.map(o => o.count)).toEqual([
+      ids({ free: true }).length,
+      ...(['under-100', '100-299', '300-599', '600-plus'] as const).map(b => ids({ prices: [b] }).length),
+    ])
   })
 
   it('matches a publisher or an author, any of them', () => {

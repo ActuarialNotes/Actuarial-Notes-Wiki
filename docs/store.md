@@ -144,12 +144,13 @@ ones open now, soonest deadline first (`registrationUrgency`); the aisle itself 
 ladder order. Study materials stand exam by exam, and within an exam like with like —
 manuals, courses, practice, flashcards, bundles — cheapest first.
 
-Below the pills, folded behind one **Filters** button (open on arrival when the address already
-applies one, its count beside it), three **refinements** narrow every aisle at once, each in the URL too
-(`?free=1&price=under-100&by=ACTEX+Learning`, repeated for several): **Free** (every price
-nothing, or a textbook its publisher puts online), **Price** (bands on the lowest price an item
-is sold at — under $100, $100–$299, $300–$599, $600 and up; an item with no printed price is in
-none) and **Publisher / author** (the seller, the examining body or a book's publisher, and the
+Below the pills is the filter row every list in the app carries (Resources, the question
+search): two dropdowns, always on screen, that narrow every aisle at once, each choice in the URL
+too (`?free=1&price=under-100&by=ACTEX+Learning`, repeated for several). **Price** offers Free
+(every price nothing, or a textbook its publisher puts online) and then bands on the lowest price
+an item is sold at (under $100, $100–$299, $300–$599, $600+), each with how many items it would
+leave (`priceOptions`); an item with no printed price is in
+none of the bands. Then **Publisher / author** (the seller, the examining body or a book's publisher, and the
 people a product's "By" line or a book's Authors names — `splitPeople` drops credentials, roles
 and team names, and `canonicalAuthors` joins "Weishaus" to "Abraham Weishaus" when the shelf
 has exactly one such full name). OR within a filter, AND across them; with any refinement on,

@@ -813,7 +813,7 @@ export const PRICE_BANDS: readonly { id: PriceBand; label: string; min: number; 
   { id: 'under-100', label: 'Under $100', min: 0, max: 100 },
   { id: '100-299', label: '$100 – $299', min: 100, max: 300 },
   { id: '300-599', label: '$300 – $599', min: 300, max: 600 },
-  { id: '600-plus', label: '$600 and up', min: 600, max: Infinity },
+  { id: '600-plus', label: '$600+', min: 600, max: Infinity },
 ]
 
 export function parsePriceBands(values: readonly string[]): PriceBand[] {
@@ -824,6 +824,22 @@ export function priceBandOf(item: StoreItem): PriceBand | null {
   const low = lowestPrice(item)
   if (low === null) return null
   return PRICE_BANDS.find(b => low >= b.min && low < b.max)?.id ?? null
+}
+
+/** The Price filter's value for "costs nothing", beside the bands. */
+export const FREE_PRICE = 'free'
+
+/**
+ * The Price filter's options, Free first and then the bands, each with how many
+ * items choosing it would leave under the other filters (the count every
+ * filter dropdown shows beside an option, as `makerOptions` does for makers).
+ */
+export function priceOptions(items: readonly StoreItem[], filter: ShelfFilter): { value: string; label: string; count: number }[] {
+  const pool = items.filter(i => (!filter.aisle || i.aisle === filter.aisle) && itemMatchesFilter(i, { ...filter, free: false, prices: [] }))
+  return [
+    { value: FREE_PRICE, label: 'Free', count: pool.filter(isFreeItem).length },
+    ...PRICE_BANDS.map(b => ({ value: b.id, label: b.label, count: pool.filter(i => priceBandOf(i) === b.id).length })),
+  ]
 }
 
 // ── Publishers and authors ────────────────────────────────────────────────────

@@ -97,6 +97,9 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/project', tab: 3, depth: 1, below: 2 },
   { prefix: '/tools', tab: 3, depth: 1, below: 2 },
   { prefix: '/workflows', tab: 3, depth: 1, below: 2 },
+  // Team projects: the cohort a sheet over Apply, a project's workspace a
+  // sheet over the cohort (`teamDepth`, by the address's segments).
+  { prefix: '/apply/team', tab: 3, depth: 1, below: 2 },
   { prefix: '/data-sources', tab: 3, depth: 2, below: 3 },
   // You: the profile, with the league, Settings, the Store, Community and
   // Upgrade each a sheet laid over it.
@@ -118,6 +121,12 @@ function normalizePath(path: string): string {
   return trimmed || '/'
 }
 
+// `/apply/team/<cohort>` is two sheets down, `/apply/team/<cohort>/<project>`
+// three; the join screen sits where a cohort does.
+function teamDepth(p: string): number {
+  return p.split('/').filter(Boolean).length >= 4 ? 3 : 2
+}
+
 /** Where a path lies on the desk. */
 export function deskPlace(path: string): DeskPlace {
   const p = normalizePath(path)
@@ -133,6 +142,7 @@ export function deskPlace(path: string): DeskPlace {
     bestBelow = !exact
   }
   if (!best) return { tab: FAR_END, depth: 0 }
+  if (best.prefix === '/apply/team' && bestBelow) return { tab: best.tab, depth: teamDepth(p) }
   return { tab: best.tab, depth: bestBelow ? best.below ?? best.depth : best.depth }
 }
 

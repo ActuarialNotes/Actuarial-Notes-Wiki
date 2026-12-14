@@ -27,7 +27,11 @@
  *   • Nothing plays the same twice (`playVariation`).
  */
 
+import { DESK_RECIPES, type DeskSound } from './soundDesk'
+
 export type SoundEvent =
+  // — the desk's small sounds, one per moment (lib/soundDesk.ts) —
+  | DeskSound
   // — interface —
   /** Generic press: any button, link or menu item. Light — no low body. */
   | 'click'
@@ -1476,6 +1480,9 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
 
   // ---- Quiz Battle --------------------------------------------------------
   ...BATTLE_RECIPES,
+
+  // ---- the desk's small sounds (docs/sound-ideas.md) ----------------------
+  ...DESK_RECIPES,
 }
 
 /**

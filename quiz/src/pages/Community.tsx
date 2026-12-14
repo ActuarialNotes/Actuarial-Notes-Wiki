@@ -13,7 +13,7 @@
 // events followed and the meetings of the groups followed, with one row to
 // put them all on a calendar (lib/community/calendar.ts).
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowDownUp, CalendarPlus, ChevronDown, ChevronRight, ExternalLink, MapPin } from 'lucide-react'
 import { CitySheet } from '@/components/community/CitySheet'
@@ -260,7 +260,7 @@ export default function Community() {
                 </Group>
               )}
               {askCity}
-              {home && (
+              {home && (groups.near.length > 0 || groupFilter === 'all') && (
                 <Group title={nearHeading} count={groups.near.length}>
                   {groups.near.length ? <ListPanel>{groups.near.map(groupRow)}</ListPanel> : <Empty>No group within this distance. Change it from the city button.</Empty>}
                 </Group>
@@ -482,8 +482,18 @@ function ChipRow<V extends string>({
   onChoose: (v: V) => void
   testId?: string
 }) {
+  // The chosen chip is brought into view, so a filter opened from an address shows which it is.
+  const row = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const on = row.current?.querySelector<HTMLElement>('[aria-checked="true"]')
+    const box = row.current
+    if (!on || !box) return
+    const a = on.getBoundingClientRect()
+    const b = box.getBoundingClientRect()
+    box.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2)
+  }, [value])
   return (
-    <div role="radiogroup" aria-label={label} className="-mx-5 -mb-2 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-no-swipe data-testid={testId}>
+    <div ref={row} role="radiogroup" aria-label={label} className="-mx-5 -mb-2 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-no-swipe data-testid={testId}>
       {options.map(o => {
         const on = o.value === value
         return (

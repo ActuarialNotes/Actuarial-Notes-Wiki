@@ -170,6 +170,23 @@ test('a free account gets the same session, with one row to Upgrade', async ({ p
   await expect(page).toHaveURL(/\/quiz\?selection=stored/, { timeout: 30_000 })
 })
 
+test('a free account with its exam within 60 days sees the plan it would follow', async ({ page }) => {
+  await setUp(page, false)
+  // Nov 20 to Jan 14 is 55 days.
+  await page.clock.setFixedTime(new Date('2026-11-20T10:00:00'))
+  await page.goto('/dashboard')
+  await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
+  const preview = page.getByTestId('today-plan-preview')
+  await expect(preview).toBeVisible()
+  await expect(preview).toContainText(/new concepts? a day, ready by|review until your exam/)
+  await expect(preview.getByRole('list', { name: 'The next 7 days' }).getByRole('listitem')).toHaveCount(7)
+  await expect(page.getByRole('link', { name: /Pace my plan/ })).toHaveCount(0)
+  // The session is still the free one: the syllabus bar has no tick.
+  await expect(page.getByTestId('today-syllabus')).toHaveAccessibleName(/^Syllabus: [^,]+$/)
+  await page.getByTestId('plan-preview-upgrade').click()
+  await expect(page).toHaveURL(/\/upgrade\?for=plan/)
+})
+
 test('the Syllabus tile opens the squares by learning objective, and a square opens its concept', async ({ page }) => {
   await setUp(page, true)
   await page.goto('/dashboard')

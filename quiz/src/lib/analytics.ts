@@ -113,6 +113,13 @@ export interface AnalyticsEventMap {
   /** A Concept Craft medal won — its share of the board's score in its share of the pairs. */
   craft_medal_won: { medal: string; connections: number; concepts: number }
   upgrade_clicked: Record<string, never>
+  /**
+   * The preview of Today's Study Plan drawn on Today for a reader without Pro
+   * whose exam is close (lib/planPreview.ts), once per exam per page load;
+   * `plan_preview_clicked` is its way to Upgrade. `days_left` is to the exam.
+   */
+  plan_preview_shown: { exam: string; days_left: number }
+  plan_preview_clicked: { exam: string; days_left: number }
   /** A Store product's link to its seller — the Store sells nothing itself (docs/store.md). */
   store_outbound_clicked: { product: string; seller: string; aisle: string }
   login: { method: string }

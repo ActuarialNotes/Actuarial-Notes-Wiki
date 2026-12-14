@@ -86,6 +86,8 @@ export const PRACTICE_EXAM_TYPES: Readonly<Record<string, readonly QuestionType[
   'Exam 9': CAS_UPPER_ITEMS,
   'Exam ASTAM': WRITTEN_ANSWER,
   'Exam ALTAM': WRITTEN_ANSWER,
+  // The CIA's syllabus: "submission of written responses to specific questions".
+  'Exam F1PC': WRITTEN_ANSWER,
 }
 
 /** What a practice exam on `exam` (a bank label) is. */

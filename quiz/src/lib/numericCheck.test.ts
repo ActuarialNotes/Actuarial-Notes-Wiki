@@ -100,6 +100,11 @@ describe('answerTargets', () => {
     const t = answerTargets(part('Calculate the IBNR.', '', 'BF = 7,720\nBenktander = 8,764.44\n\nAlternatively:\n\nIBNR = 8,770'))
     expect(t).toEqual({ source: 'sample', targets: [expect.objectContaining({ value: 8764.44 }), expect.objectContaining({ value: 8770 })] })
   })
+
+  it('reads where a sample ends, not a callout written beside it', () => {
+    const sample = 'Indicated rate change = 103.86%\n\n> [!warning] Errors in this answer\n>\n> - The change should be about +16.3%'
+    expect(answerTargets(part('Calculate the indicated rate change.', '', sample))?.targets.map(n => n.value)).toEqual([1.0386])
+  })
 })
 
 describe('checkNumericAnswer', () => {

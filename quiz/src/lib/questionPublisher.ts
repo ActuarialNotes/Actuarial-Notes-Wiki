@@ -27,17 +27,20 @@ import type { Question } from './parser'
 //    P4) — the first Exam P set by a list, everything since by an `-an-` id.
 //    `questionPublisher.test.ts` holds both to the vault.
 
-export type QuestionPublisher = ExamBody | 'Actuarial Notes'
+/** The examining bodies whose papers are in the bank: the SOA, the CAS and the CIA. */
+export type PaperBody = ExamBody | 'CIA'
+
+export type QuestionPublisher = PaperBody | 'Actuarial Notes'
 
 /** The order the Source filter lists publishers in: up the ladder, then the vault's own. */
-export const PUBLISHER_ORDER: readonly QuestionPublisher[] = ['SOA', 'CAS', 'Actuarial Notes']
+export const PUBLISHER_ORDER: readonly QuestionPublisher[] = ['SOA', 'CAS', 'CIA', 'Actuarial Notes']
 
 /**
  * The body that sets each exam with a question bank, by progress key — the
  * `body` column of `scripts/exam_catalog.json`, which `examCatalog.test.ts`
  * holds this to.
  */
-export const EXAM_BODIES: Readonly<Record<string, ExamBody>> = {
+export const EXAM_BODIES: Readonly<Record<string, PaperBody>> = {
   'P': 'SOA',
   'FM': 'SOA',
   'FAM': 'SOA',
@@ -56,6 +59,7 @@ export const EXAM_BODIES: Readonly<Record<string, ExamBody>> = {
   'CAS-7': 'CAS',
   'CAS-8': 'CAS',
   'CAS-9': 'CAS',
+  'CIA-F1PC': 'CIA',
 }
 
 /**

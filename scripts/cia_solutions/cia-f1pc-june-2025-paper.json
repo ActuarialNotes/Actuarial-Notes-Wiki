@@ -1,0 +1,85 @@
+{
+ "q6a": {
+  "reviewed": false,
+  "md": "Ontario prohibits rating and underwriting on a person's social or economic status, and on grounds protected by human rights law. Six examples:\n\n1. **Credit history and credit rating.** Ontario does not allow credit information in auto rating or underwriting.\n2. **Bankruptcy status.**\n3. **Possession of a credit card.**\n4. **Level of income.**\n5. **Occupation, profession or employment status, and employment stability.**\n6. **Residence stability** (how long the insured has lived at an address).\n\nGrounds such as race, religion, nationality or ethnicity, and physical or mental disability, are also prohibited.\n\n**Why regulators consider them unfair.** Ontario's statute requires a risk classification system to be just and reasonable as well as predictive, so a variable can be statistically valid and still be refused. The regulator asks whether a variable:\n\n- is directly linked to driving behaviour or to insurance fraud,\n- is under the insured's control,\n- encourages better driving,\n- is one a consumer would intuitively connect with their rate, and\n- stands in for another prohibited factor.\n\nThe financial and \"lifestyle\" variables fail these tests. They measure social and economic status rather than how a person drives, and an insured can do little to change them. They would charge more to the people least able to pay for compulsory coverage. They can also act as proxies for grounds protected by the Human Rights Code, which the Ontario Human Rights Commission said those lifestyle variables could contravene.",
+  "sources": [
+   {
+    "title": "FSCO Bulletin No. A-1/01, Automobile Insurance Underwriting Rules and Risk Classification Variables",
+    "url": "https://www.fsrao.ca/media/6941/download",
+    "locator": "pp. 1-4"
+   },
+   {
+    "title": "Bias and Fairness in Pricing and Underwriting of Property and Casualty (P&C) Risks (CIA, 2023)",
+    "url": "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36259&fid=17085",
+    "locator": "s. 3.5"
+   }
+  ]
+ },
+ "q6e": {
+  "reviewed": false,
+  "md": "Unintended bias can enter the price outside the model itself, wherever a rule or a judgment is applied on top of the model's result. Four examples:\n\n1. **Underwriting rules and tier placement.** A rule that declines a risk, or places it in a higher tier, for a lapse in coverage or for being new to Canada falls more heavily on newcomers and on people who could not afford coverage for a time, whatever their driving.\n2. **Discounts and surcharges.** A discount that needs something only some insureds have, such as a home policy for a multi-line discount or online purchase for an e-discount, raises the price for renters, lower-income and older insureds relative to everyone else.\n3. **Retention-based pricing.** Raising renewal prices most for the insureds least likely to shop (price optimization) charges more to groups such as older or less-connected customers for the same risk.\n4. **Judgmental selections and historical data.** Territory boundaries drawn by judgment, caps on rate changes, and loss data shaped by past practices (where claims were investigated, or where insurers declined to write) carry past inequities into today's rates. The CIA paper calls this the data-generation source of bias: the data may reflect historical inequalities.",
+  "sources": [
+   {
+    "title": "Bias and Fairness in Pricing and Underwriting of Property and Casualty (P&C) Risks (CIA, 2023)",
+    "url": "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36259&fid=17085",
+    "locator": "s. 4.2.1"
+   },
+   {
+    "title": "FSCO Bulletin No. A-1/01, Automobile Insurance Underwriting Rules and Risk Classification Variables",
+    "url": "https://www.fsrao.ca/media/6941/download",
+    "locator": "p. 3"
+   }
+  ]
+ },
+ "q6f": {
+  "reviewed": false,
+  "md": "**Memo**\n\nTo: CFO\nSubject: Identifying and reducing unintended bias in our pricing\n\nI recommend four steps, in order of priority.\n\n1. **Set up a bias and fairness framework.** Define the vulnerable and protected groups, the measures we will use, the threshold at which a difference is materially unfair, and who signs off. Without it, no later step has a standard to meet.\n2. **Measure bias on outcomes, not inputs.** Removing protected characteristics does not remove their effect, since other variables can act as proxies. Compare average premiums, ratios of premiums and loss ratios across groups. Cover the whole price: the model, underwriting rules, tiers, discounts and caps.\n3. **Remediate what exceeds the threshold.** Remove or constrain proxy variables, correct the data, have the findings peer reviewed, and escalate to senior management or the regulator where the bias is material.\n4. **Monitor and document.** Reassess at every model change and rate filing, and keep a record of what was found, what was done and when.",
+  "sources": [
+   {
+    "title": "Bias and Fairness in Pricing and Underwriting of Property and Casualty (P&C) Risks (CIA, 2023)",
+    "url": "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36259&fid=17085",
+    "locator": "ss. 4.2 and 5.1"
+   }
+  ]
+ },
+ "q7a": {
+  "reviewed": false,
+  "solver": "f1pc_2025_q7a",
+  "md": "Fixit pays each claim's amount above the retention of {retention:,.0f}, plus ALAE.\n\n**Step 1: the excess losses by year.** The amounts are already in 2025 dollars, so no trend is needed. MTM doubled its facilities in January {doubled:.0f}, so each year before {doubled:.0f} is counted twice to bring it to today's exposure.\n\n{table}\n\nAverage annual excess loss at today's exposure: {excess:,.2f}, over the {n_years} years {first_year}–{last_year}.\n\n**Step 2: ALAE.** The policy covers ALAE at {alae:.0%} of ground-up losses. Fixit handles only the claims that exceed the retention, so this uses their ground-up losses: {alae:.0%} × {ground_up:,.2f} = {alae_cost:,.2f}. The expected cost to Fixit is {excess:,.2f} + {alae_cost:,.2f} = {loss_cost:,.2f}.\n\n**Step 3: the premium.** Other expenses are {variable:.0%} of premium and profit and contingencies {profit:.0%}, so\n\n> $$\\text{{Premium}} = \\frac{{\\text{{expected excess losses and ALAE}}}}{{1 - V - Q}}$$\n\nPremium = {loss_cost:,.2f} / {plr:.2f} = **{premium:,.2f}**. [Open this step in the Pure Premium Method tool]({run}).\n\nAssumptions: reported amounts are ultimate, each year from {first_year} is a full year of operations, and exposure was level within the years before and after the expansion. If ALAE is read as {alae:.0%} of all MTM's ground-up losses, the premium is {premium_all_alae:,.2f}.",
+  "sources": []
+ },
+ "q7c": {
+  "reviewed": false,
+  "solver": "f1pc_2025_q7c",
+  "md": "Claim costs rise {trend_pct:.0f}% a year, so every 2025 claim is {trend:.2f} times as large in 2026. The retention stays at {retention:,.0f}, so the steps of (a) are repeated on the trended claims, with each year before {doubled:.0f} still counted twice.\n\n{table}\n\nAverage annual excess loss: {excess:,.2f}, against {excess_2025:,.2f} in (a), a rise of {excess_change_pct:.1f}%. ALAE at {alae:.0%} of the ground-up losses of the claims above the retention is {alae_cost:,.2f}, for an expected cost of {loss_cost:,.2f}.\n\n2026 premium = {loss_cost:,.2f} / (1 − {variable:.2f} − {profit:.2f}) = **{premium:,.2f}**, {change_pct:.1f}% above the 2025 premium of {premium_2025:,.2f}. [Open this step in the Pure Premium Method tool]({run}).\n\nThe premium rises by more than {trend_pct:.0f}% because the retention is fixed: every claim already above it grows by {trend_pct:.0f}% in total but by more than that in the part above the retention, and some claims just below the retention move into the layer.",
+  "sources": []
+ },
+ "q8b": {
+  "reviewed": false,
+  "solver": "f1pc_2025_q8b",
+  "md": "Yes. The model predicts the probability of a hail claim from past years, and next year's probability is expected to be {up_pct:.0f}% higher for every exposure, so the model's predictions need to rise by that much. The increase is the same for every location and material, so their coefficients stay as they are and only the base level moves: the intercept.\n\nIn a logistic model the intercept moves the log-odds, not the probability:\n\n> $$\\ln\\frac{{p}}{{1-p}} = \\beta_0 + \\beta_{{\\text{{location}}}} + \\beta_{{\\text{{material}}}}$$\n\nAdding $\\ln {up:g} = {ln_up:.4f}$ to the intercept, from {intercept:.2f} to {shifted:.4f}, multiplies the **odds** $p/(1-p)$ by {up:g}. Because hail claims are rare, the odds are close to the probability, but the probability rises by a little less than {up_pct:.0f}%: for location A and material E it goes from {p_ae:.5f} to {approx_ae:.5f}, a rise of {approx_rise_pct:.1f}%.\n\nNo single intercept raises every probability by exactly {up_pct:.0f}%. For each cell the intercept that does is $\\operatorname{{logit}}({up:g}\\,p) - \\beta_{{\\text{{location}}}} - \\beta_{{\\text{{material}}}}$:\n\n{table}\n\nThe exact intercepts run from {b0_min:.4f} to {b0_max:.4f}. Either\n\n- keep the fitted model and multiply its predicted probability by {up:g} as an explicit adjustment (for A and E: {up:g} × {p_ae:.5f} = {target_ae:.5f}), or\n- change the intercept to about {b0_ae:.4f} (the value for the cell being priced), noting that it is exact only for that cell and slightly off for the others.\n\nThe first keeps the fitted model separate from a judgment about next year, and is easier to document and to reverse if storm activity changes.",
+  "sources": []
+ },
+ "q8d": {
+  "reviewed": false,
+  "solver": "f1pc_2025_q8d",
+  "md": "An increased limit factor (ILF) is the expected cost of a claim with the higher limit over its expected cost with the base limit, here a house value of \\$1,000,000:\n\n> $$\\text{{ILF}}(L) = \\frac{{\\text{{LAS}}(L) + \\text{{ALAE}} + \\text{{ULAE}}}}{{\\text{{LAS}}(1{{,}}000{{,}}000) + \\text{{ALAE}} + \\text{{ULAE}}}}$$\n\n- $\\text{{LAS}}(L)$ is the limited average severity: each claim's loss capped at $L$, averaged over all {n:,} claims. The industry data is uncensored and every range ends on a multiple of 100,000, so a range lies wholly below a limit or wholly above it: losses in the ranges below count in full and each claim above counts as $L$.\n- ALAE is not subject to the limit (as (c) states), so it is the same at every limit: {alae_avg:,.2f} per claim.\n- ULAE is {ulae_rate:.0%} of ground-up losses, which the limit doesn't change either: {ulae_rate:.0%} × {ground_up_avg:,.2f} per claim.\n\n{table}\n\nSo the ILFs are **1.0000** at \\$1,000,000, **{ilf_15m:.4f}** at \\$1,500,000 and **{ilf_2m:.4f}** at \\$2,000,000. The severity at the base limit, {las_1m:,.2f} + {lae_avg:,.2f}, is the one (c) prices with.\n\nThe loss adjustment expenses don't grow with the limit, so including them pulls the factors toward 1. Excluding them gives the right-hand column, which is what the factors would be if expenses were loaded separately. Few claims in the data exceed \\$1,000,000, so the factors rest on thin experience above the base limit.",
+  "sources": []
+ },
+ "q9a": {
+  "reviewed": false,
+  "md": "Four concerns to raise with the legal team:\n\n1. **Consent and the purpose of the collection.** Personal information may be collected only with the individual's knowledge and consent, for purposes identified at or before collection. The questionnaire must say why gender, marital status and income are collected. Tying a 10% discount to the answers may make the consent less than freely given, and those who decline pay more.\n2. **Limiting collection to what is needed.** Collection must be limited to what the identified purpose needs. If the data is not used in the premium, legal should confirm what it is needed for.\n3. **Limiting use, and the guarantee itself.** Information may be used only for the purposes it was collected for, unless the individual consents otherwise. FMRC's promise that the answers won't affect premiums must hold in practice: the data kept apart from pricing and underwriting, with no indirect use through a discount, a tier or a model. Any later use would need new consent.\n4. **Human rights and rating rules.** Gender and marital status are protected grounds under human rights law, and in Ontario auto insurance, level of income is a prohibited underwriting factor. Collecting them for an insurance product invites the question of whether they affect who gets what price. The privacy regulator also considers profiling that leads to discriminatory treatment an inappropriate purpose. The discount itself may need to be filed with the rate regulator.\n\nLegal should also confirm safeguards for sensitive data and how long it is kept.",
+  "sources": [
+   {
+    "title": "PIPEDA fair information principles (Office of the Privacy Commissioner of Canada)",
+    "url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/",
+    "locator": "Principles 2 to 5 and 7"
+   },
+   {
+    "title": "FSCO Bulletin No. A-1/01, Automobile Insurance Underwriting Rules and Risk Classification Variables",
+    "url": "https://www.fsrao.ca/media/6941/download",
+    "locator": "p. 3"
+   }
+  ]
+ }
+}

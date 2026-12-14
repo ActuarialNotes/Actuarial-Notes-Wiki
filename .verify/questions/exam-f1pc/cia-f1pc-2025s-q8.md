@@ -1,0 +1,38 @@
+---
+target: questions/exam-f1pc/cia-f1pc-2025s-q8.md
+created: 2026-12-13
+---
+
+## [F-001] Q8c's 'Other relevant information' missing from the question
+- entry_type: finding
+- author: agent:validate
+- run_id: 2026-12-13T21:23Z/61bb
+- date: 2026-12-13
+- severity: major
+- status: open
+- locus: Part c, the F1PC Q8c data
+- claim: Part c showed the loss distribution only: expenses 15% of premium, profit 5% and ULAE 5% of ground-up losses were not in the file.
+- evidence: The answer workbook's tab F1PC Q8c prints them under 'Other relevant information', below the loss distribution. cia_extract.py had split the labels from their figures (four columns apart) and read the block as printed already, since 15 and 5 appear elsewhere on the paper. Found by the new workbook-to-question diff in verify_paper.py.
+- source_rank: 1
+- proposed_action: Pair a column of figures with its labels and test a block's words as well as its figures against the question's own text; regenerate.
+- applied: true
+- fingerprint: fa58d2701860
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate
+- run_id: 2026-12-13T21:23Z/61bb
+- date: 2026-12-13
+- resolves: F-001
+- status: resolved
+- note: Fixed in cia_extract.py (labels and their figures paired; a block's words tested against the question's own text) and the file regenerated: Part c now prints the Other relevant information table.
+
+## [C-001] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate
+- run_id: 2026-12-13T21:23Z/61bb
+- date: 2026-12-13
+- status_set: in_review
+- checks_run: stem diffed both ways against the booklet's English pages and the answer workbook's tabs (verify_paper.py); published answers compared line by line with the sample solutions PDF and workbook; calculation solutions recomputed from the question's tables by scripts/cia_solve.py
+- sources_checked: CIA Exam F1PC Spring 2025 paper, Q8, pp. 13-15, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf; CIA Exam F1PC Spring 2025 sample solutions, Q8, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf; CIA Exam F1PC Spring 2025 answer workbook, Q8 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx; CIA Exam F1PC Spring 2025 sample solutions workbook, Q8 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx
+- note: Transcription checked against the CIA's own files: stem diffed both ways against the booklet's English pages and the answer workbook's tabs (verify_paper.py); published answers compared line by line with the sample solutions PDF and workbook; calculation solutions recomputed from the question's tables by scripts/cia_solve.py. The file also carries Actuarial Notes' additions (English translations, notes on errors in the published answers, or solutions to parts the CIA left unanswered), labelled in the file as not yet checked by a person; the status stays in_review until a person reviews them. The stem diff's remaining lead is the workbook's own wording, which differs from the booklet's; the stem follows the booklet.

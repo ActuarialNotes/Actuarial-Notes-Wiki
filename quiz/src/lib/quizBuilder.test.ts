@@ -97,6 +97,9 @@ describe('the exams', () => {
     expect(cas.map(g => g.key)).toEqual(['ACAS', 'FCAS'])
     expect(cas[0].exams.map(e => e.value)).toContain('Probability')
     expect(cas[1].exams.map(e => e.value)).toEqual(['Exam 7', 'Exam 8', 'Exam 9'])
+    const cia = quizTrackGroups('CIA')
+    expect(cia.map(g => g.key)).toEqual(['FCIA'])
+    expect(cia[0].exams.map(e => e.value)).toEqual(['Exam F1PC'])
   })
 
   it('finds an exam by its bank label', () => {

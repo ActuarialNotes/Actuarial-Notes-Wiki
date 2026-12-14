@@ -59,6 +59,10 @@ export const EXAM_PACE: Record<string, ExamPace> = {
   'Exam DISC-DA': { minutes: 100, per: 'question', units: 75 },
   'Exam DISC-RM': { minutes: 100, per: 'question', units: 75 },
   'Exam DISC-IA': { minutes: 100, per: 'question', units: 75 },
+  // The CIA's syllabus (`Exam F1PC (CIA).md`): "an open-book, four-hour exam".
+  // It gives no point total; the one released paper with sample solutions,
+  // June 2025, is 10 questions and 80 points (its question headings).
+  'Exam F1PC': { minutes: 240, per: 'point', units: 80, questions: 10 },
 }
 
 /** Seconds a pace allows per question (or per point). */

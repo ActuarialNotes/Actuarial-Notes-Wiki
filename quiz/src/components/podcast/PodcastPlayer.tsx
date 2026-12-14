@@ -1,7 +1,7 @@
 import { lazy, Suspense, useId, type MouseEvent } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link } from 'react-router-dom'
-import { BookOpenText, ChevronDown, Headphones } from 'lucide-react'
+import { BookOpenText, ChevronDown, Gem, Headphones } from 'lucide-react'
 import { PlayButton, SkipButton } from '@/components/podcast/PlayerControls'
 import { usePodcast, PODCAST_RATES, type PodcastEpisode } from '@/stores/podcastStore'
 import { chapterIndexAt, chapterLabel, clockLabel } from '@/lib/podcast'
@@ -83,6 +83,7 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
   const setRate = usePodcast(s => s.setRate)
   const goToChapter = usePodcast(s => s.goToChapter)
   const openReadAlong = usePodcast(s => s.openReadAlong)
+  const gems = usePodcast(s => s.gems)
   const stop = usePodcast(s => s.stop)
   // A concept is read over the page the player is on; the link's address is
   // its own page, for a new tab.
@@ -151,6 +152,13 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
           <SkipButton seconds={15} />
           <span className="w-14" aria-hidden />
         </div>
+
+        {gems != null && (
+          <p className="flex items-center justify-center gap-2 text-base font-semibold" role="status" data-testid="podcast-gems">
+            <Gem className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+            {gems} gems for hearing it to the end
+          </p>
+        )}
 
         {status === 'error' && (
           <p className="text-[15px] text-foreground" role="alert">The episode didn't load. Check your connection and try again from Today.</p>

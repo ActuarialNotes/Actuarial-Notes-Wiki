@@ -47,6 +47,14 @@ describe('community places', () => {
     }
     // An affiliate serves a territory, and says which.
     if (p.kind === 'regional-affiliate') expect(p.covers).toBeTruthy()
+    // A country is for a body with no city of its own.
+    if (p.country) {
+      expect(p.country).toMatch(/^[A-Z]{2}$/)
+      expect(p.location).toBeNull()
+    }
+    for (const fact of [p.audience, p.cost, p.cadence, p.join]) {
+      if (fact !== undefined) expect(fact.trim().length).toBeGreaterThan(1)
+    }
   })
 })
 

@@ -15,7 +15,19 @@
 
 import { topicsFor, type TopicId } from './topics'
 
-export type PlaceKind = 'forum' | 'social' | 'society' | 'regional-affiliate' | 'local-club' | 'student' | 'chat'
+export type PlaceKind =
+  | 'forum'
+  | 'social'
+  | 'society'
+  | 'regional-affiliate'
+  | 'local-club'
+  | 'student'
+  | 'chat'
+  | 'section'
+  | 'affinity'
+  | 'media'
+  | 'webinars'
+  | 'volunteer'
 
 export interface GeoPoint {
   lat: number
@@ -44,6 +56,19 @@ export interface CommunityPlace {
   covers: string | null
   /** One sentence of what its own page says it is. */
   description: string
+  /**
+   * For a body with no city of its own (a national society): the country it
+   * serves, ISO 3166 alpha-2. A reader whose city is in it finds it under Near.
+   */
+  country?: string
+  /** Who it is for, as its source says. */
+  audience?: string
+  /** What it costs to join, as its source says. */
+  cost?: string
+  /** How often it meets or publishes, as its source says. */
+  cadence?: string
+  /** How to join or attend, as its source says. */
+  join?: string
   /** Topics beyond the ones its name and description carry. */
   extraTopics?: readonly TopicId[]
   /** Its own logo, a local copy under `quiz/public/` (never a hotlink); the kind's icon when absent. */
@@ -81,6 +106,11 @@ export const PLACE_KIND_LABEL: Record<PlaceKind, string> = {
   'local-club': 'Local club',
   student: 'Student club',
   chat: 'Chat',
+  section: 'Section',
+  affinity: 'Affinity group',
+  media: 'Magazine or podcast',
+  webinars: 'Webinars',
+  volunteer: 'Volunteering',
 }
 
 /** What a kind of place is about by being that kind — a CAS affiliate is P&C, a club meets. */
@@ -88,6 +118,8 @@ const KIND_TOPICS: Partial<Record<PlaceKind, readonly TopicId[]>> = {
   'regional-affiliate': ['pc', 'events'],
   'local-club': ['events'],
   student: ['exams', 'careers'],
+  affinity: ['careers'],
+  volunteer: ['careers'],
 }
 
 function uniqueTopics(ids: readonly TopicId[]): TopicId[] {
@@ -227,6 +259,22 @@ export function homeCities(places: readonly CommunityPlace[], events: readonly C
   places.forEach(p => add(p.location))
   events.forEach(e => add(e.virtual ? null : e.location))
   return [...seen.values()].sort((a, b) => a.label.localeCompare(b.label))
+}
+
+/** "Germany" for "DE": the country's English name, or the code when the runtime has none. */
+export function countryName(code: string): string {
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? code
+  } catch {
+    return code
+  }
+}
+
+/** The national bodies with no city of their own that serve the reader's country. */
+export function servingCountry(places: readonly CommunityPlace[], home: Home | null): CommunityPlace[] {
+  const country = home?.country
+  if (!country) return []
+  return places.filter(p => !p.location && p.country === country)
 }
 
 export function cityLabel(loc: PlaceLocation): string {

@@ -26,10 +26,12 @@ interface Persisted {
   radiusKm: number | null
   tab: string | null
   topic: string | null
+  /** The Groups tab's kind filter, last chosen. */
+  kind: string | null
   follows: Follows
 }
 
-const EMPTY: Persisted = { home: null, radiusKm: 250, tab: null, topic: null, follows: NO_FOLLOWS }
+const EMPTY: Persisted = { home: null, radiusKm: 250, tab: null, topic: null, kind: null, follows: NO_FOLLOWS }
 
 function load(): Persisted {
   try {
@@ -41,6 +43,7 @@ function load(): Persisted {
       radiusKm: parsed.radiusKm === null || (typeof parsed.radiusKm === 'number' && parsed.radiusKm > 0) ? (parsed.radiusKm ?? null) : EMPTY.radiusKm,
       tab: typeof parsed.tab === 'string' ? parsed.tab : null,
       topic: typeof parsed.topic === 'string' ? parsed.topic : null,
+      kind: typeof parsed.kind === 'string' ? parsed.kind : null,
       follows: parseFollows(parsed.follows),
     }
   } catch {
@@ -59,6 +62,7 @@ interface CommunityState extends Persisted {
   setRadius: (km: number | null) => void
   setTab: (tab: string) => void
   setTopic: (topic: string) => void
+  setKind: (kind: string) => void
   /** Follow an event, or stop. */
   toggleEvent: (id: string) => void
   /** Follow a group, or stop. */
@@ -67,8 +71,8 @@ interface CommunityState extends Persisted {
 
 export const useCommunity = create<CommunityState>((set, get) => {
   const commit = (patch: Partial<Persisted>) => {
-    const { home, radiusKm, tab, topic, follows } = { ...get(), ...patch }
-    persist({ home, radiusKm, tab, topic, follows })
+    const { home, radiusKm, tab, topic, kind, follows } = { ...get(), ...patch }
+    persist({ home, radiusKm, tab, topic, kind, follows })
     set(patch)
   }
   return {
@@ -77,6 +81,7 @@ export const useCommunity = create<CommunityState>((set, get) => {
     setRadius: radiusKm => commit({ radiusKm }),
     setTab: tab => commit({ tab }),
     setTopic: topic => commit({ topic }),
+    setKind: kind => commit({ kind }),
     toggleEvent: id => {
       const { follows } = get()
       commit({ follows: { ...follows, events: toggled(follows.events, id) } })

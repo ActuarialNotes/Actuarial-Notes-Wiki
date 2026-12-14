@@ -157,6 +157,23 @@ test.describe('community', () => {
     await expect(page.getByRole('radio', { name: 'Exams', exact: true })).toHaveAttribute('aria-checked', 'true')
   })
 
+  test('filters Groups by kind and shows what a group costs and how to join', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=groups')
+    const kinds = page.getByTestId('community-group-filter')
+    await kinds.getByRole('radio', { name: /^Affinity groups/ }).click()
+    await expect(page).toHaveURL(/kind=affinity/)
+    await expect(page.getByTestId('community-group').filter({ hasText: 'Network of Actuarial Women and Allies' })).toBeVisible()
+    await expect(page.getByTestId('community-group').filter({ hasText: 'Actuarial Outpost' })).toHaveCount(0)
+
+    await kinds.getByRole('radio', { name: /^Local clubs/ }).click()
+    await page.getByRole('button', { name: /^In person/ }).click()
+    await page.getByTestId('community-group').filter({ hasText: 'Bristol Actuarial Society' }).click()
+    const popup = page.getByRole('dialog', { name: 'Bristol Actuarial Society' })
+    await expect(popup).toContainText('How often')
+    await expect(popup).toContainText('Free')
+  })
+
   test('follows an event and a group, and puts them on a calendar', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/community?tab=events')

@@ -26,6 +26,7 @@ import { downloadIcs } from '@/lib/community/downloadIcs'
 import { agoLabel, commentsLabel, FEED_SOURCES, type CommunityPost } from '@/lib/community/feed'
 import {
   cityLabel,
+  countryName,
   eventDateLabel,
   PLACE_KIND_LABEL,
   type CommunityEvent,
@@ -274,6 +275,11 @@ export function GroupPopup({
         <Fact label="Kind">{PLACE_KIND_LABEL[place.kind]}</Fact>
         {place.location && <Fact label="Meets in">{cityLabel(place.location)}</Fact>}
         {place.covers && <Fact label="Serves">{place.covers}</Fact>}
+        {!place.location && place.country && <Fact label="Country">{countryName(place.country)}</Fact>}
+        {place.audience && <Fact label="For">{place.audience}</Fact>}
+        {place.cadence && <Fact label="How often">{place.cadence}</Fact>}
+        {place.cost && <Fact label="Cost">{place.cost}</Fact>}
+        {place.join && <Fact label="How to join">{place.join}</Fact>}
         {next && (
           <FactButton label="Next meeting" onClick={onOpenNext} testId="community-group-next">
             {eventDateLabel(next.start, next.end)}

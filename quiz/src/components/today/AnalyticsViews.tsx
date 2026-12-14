@@ -45,10 +45,10 @@ function questionMeta(q: Question): string {
   return [firstConcept(q), DIFFICULTY_LABEL[q.difficulty]].filter(Boolean).join(' · ')
 }
 
-export function BackHeader({ title, onBack, trailing }: { title: string; onBack: () => void; trailing?: ReactNode }) {
+export function BackHeader({ title, onBack, trailing, backLabel = 'Back to Analytics' }: { title: string; onBack: () => void; trailing?: ReactNode; backLabel?: string }) {
   return (
     <div className="flex items-center gap-2">
-      <button type="button" onClick={onBack} aria-label="Back to Analytics" className="-ml-2 rounded-full p-2 hover:bg-muted">
+      <button type="button" onClick={onBack} aria-label={backLabel} className="-ml-2 rounded-full p-2 hover:bg-muted">
         <ChevronLeft aria-hidden="true" className="h-5 w-5" />
       </button>
       <h3 className="min-w-0 flex-1 text-xl font-bold">{title}</h3>
@@ -261,10 +261,12 @@ export interface DayViewProps {
   dayOf: (iso: string) => string
   onBack: () => void
   onPractice: (ids: string[]) => void
+  /** The back button's name; Analytics' by default. */
+  backLabel?: string
 }
 
 /** One day opened: its questions, right and wrong, with the misses to retry. */
-export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice }: DayViewProps) {
+export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice, backLabel }: DayViewProps) {
   const [tab, setTab] = useState<DayTab>('all')
   const questions = useMemo(() => dayQuestions(day).filter(q => questionsById.has(q.questionId)), [day, questionsById])
   const seconds = useMemo(() => {
@@ -291,7 +293,7 @@ export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice }:
 
   return (
     <div data-testid="analytics-day" className="flex flex-col gap-5">
-      <BackHeader title={dayHeading(day.day)} onBack={onBack} />
+      <BackHeader title={dayHeading(day.day)} onBack={onBack} backLabel={backLabel} />
       <div className="flex flex-col gap-2.5">
         <div className="flex items-baseline gap-2.5">
           <span className="text-[40px] font-bold leading-none tabular-nums">{day.correct} of {day.answered}</span>

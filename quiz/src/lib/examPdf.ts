@@ -63,6 +63,8 @@ export const EXAM_PDF_HOSTS = [
   'www.naturalassetsinitiative.ca',
   // IPCC report chapters and annexes.
   'www.ipcc.ch',
+  // The Institute for Catastrophic Loss Reduction's homeowner guides.
+  'www.iclr.org',
 ]
 
 /**

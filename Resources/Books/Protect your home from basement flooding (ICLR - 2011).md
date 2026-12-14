@@ -5,7 +5,17 @@ Publisher: "Institute for Catastrophic Loss Reduction"
 Year: "2011"
 date: "2011"
 Type: "Guide"
-ISBN: "978-0-9784841-8-7"
+Available from: "[iclr.org](https://www.iclr.org/wp-content/uploads/2025/10/protect-your-home-from-basement-flooding.pdf)"
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:48b58f58ddcaa2b5c891568ab8194100d29a2644ef4f5c0fe7e78c8036b98d59
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Resources/Books/Protect your home from basement flooding (ICLR - 2011).md
 ---
 ![[Protect your home from basement flooding (ICLR - 2011) - Cover.svg]]
 

@@ -85,6 +85,17 @@ mentor. `supabase/tests/team_projects.sql` tests each record both ways (who can
 write it and who can't); `e2e/team-projects.spec.ts` tests what each role is
 offered.
 
+## Status colours
+
+Every status in a project is drawn in one of five tones (`StatusTone` in `lib/teamProjects.ts`,
+the `--status-*` tokens in `index.css`): **to do** in ink, **under way** blue (a task in progress,
+a draft deliverable), **waiting on a review** amber (a milestone marked Ready for review, a
+deliverable reviewed by the mentor or the partner, data requested), **done** green (a task done, a
+milestone reviewed, a deliverable releasable, data received) and **late** red (a milestone still
+Upcoming after its day, or its week, has passed, whose pill then reads *Overdue*; data not in by
+its needed-by date). A dropped task and deleted data are to do: there is nothing left to act on.
+These are the only hues outside the answer states (style guide §13), and only on a project's views.
+
 ## The workspace (the Code view)
 
 The PCPA simulator's R, Python and spreadsheet workspace (`WorkspaceView`), one

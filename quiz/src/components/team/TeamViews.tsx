@@ -13,10 +13,10 @@ import { Button } from '@/components/ui/button'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
 import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import {
-  DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, MILESTONE_STATUS_LABEL, TASK_STATUS_LABEL,
-  canEditUpdate, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
+  DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
+  canEditUpdate, dataSourceTone, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
   objectiveProgress, overviewRows, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
-  type DataTier, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
+  type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
@@ -50,15 +50,32 @@ function RuleNote({ title, children, testId }: { title: string; children: ReactN
   )
 }
 
+/** Each tone's ink: the text, and a pill's outline and soft fill (`StatusTone`). */
+const TONE_TEXT: Record<StatusTone, string> = {
+  todo: 'text-foreground',
+  active: 'text-status-active',
+  review: 'text-status-review',
+  done: 'text-status-done',
+  late: 'text-status-late',
+}
+const TONE_PILL: Record<StatusTone, string> = {
+  todo: 'border-foreground',
+  active: 'border-status-active bg-status-active/10 text-status-active',
+  review: 'border-status-review bg-status-review/10 text-status-review',
+  done: 'border-status-done bg-status-done text-ground',
+  late: 'border-status-late bg-status-late/10 text-status-late',
+}
+
 function StatusDot({ status }: { status: TaskStatus }) {
-  if (status === 'done') return <CheckMark className="mt-0.5 h-[18px] w-[18px] shrink-0 text-foreground" />
+  if (status === 'done') return <CheckMark className={cn('mt-0.5 h-[18px] w-[18px] shrink-0', TONE_TEXT.done)} />
   return (
     <span
       role="img"
       aria-label={TASK_STATUS_LABEL[status]}
       className={cn(
-        'mt-0.5 box-border h-[18px] w-[18px] shrink-0 rounded-full border-2 border-foreground',
-        status === 'in-progress' && 'bg-[linear-gradient(90deg,hsl(var(--foreground))_50%,transparent_50%)]',
+        'mt-0.5 box-border h-[18px] w-[18px] shrink-0 rounded-full border-2',
+        status === 'in-progress' ? 'border-status-active bg-[linear-gradient(90deg,hsl(var(--status-active))_50%,transparent_50%)]' : 'border-foreground',
+        status === 'dropped' && 'opacity-50',
         status === 'dropped' && 'border-dashed',
       )}
     />
@@ -121,11 +138,12 @@ export function OverviewView({
           <ul className={cn(OUTLINE_CARD, 'px-4')}>
             {milestones.map(m => {
               const status = milestoneState(state, project.id, m.id)?.status ?? 'upcoming'
+              const pill = milestonePill(m, status, now)
               const inner = (
                 <>
                   <span className="w-24 shrink-0 text-[13px]">{milestoneDate(m)}</span>
                   <span className="min-w-0 flex-1 text-[15px]">{m.title}{m.tentative ? ' (tentative)' : ''}</span>
-                  <StatusPill filled={status === 'reviewed'}>{MILESTONE_STATUS_LABEL[status]}</StatusPill>
+                  <StatusPill tone={pill.tone}>{pill.label}</StatusPill>
                 </>
               )
               return (
@@ -155,9 +173,9 @@ export function OverviewView({
   )
 }
 
-function StatusPill({ children, filled }: { children: ReactNode; filled?: boolean }) {
+function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone }) {
   return (
-    <span className={cn('shrink-0 rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-xs font-bold', filled && 'bg-foreground text-ground')}>
+    <span className={cn('shrink-0 rounded-full border-[1.5px] px-2.5 py-0.5 text-xs font-bold', TONE_PILL[tone])} data-tone={tone}>
       {children}
     </span>
   )
@@ -194,7 +212,7 @@ export function TasksView({ project, state, names, editor }: { project: TeamProj
                     </span>
                   )}
                   <span className="flex flex-wrap items-center gap-1.5 pl-7 text-xs">
-                    <span>{TASK_STATUS_LABEL[status]}{who.length ? ` · ${who.join(', ')}` : ''}</span>
+                    <span><span className={cn('font-semibold', TONE_TEXT[TASK_TONE[status]])}>{TASK_STATUS_LABEL[status]}</span>{who.length ? ` · ${who.join(', ')}` : ''}</span>
                     {task.kind !== 'core' && (
                       <span className="rounded-full border-[1.5px] border-foreground px-2 py-px font-bold">{task.kind === 'stretch' ? 'Stretch' : 'Cut first'}</span>
                     )}
@@ -226,7 +244,7 @@ export function TasksView({ project, state, names, editor }: { project: TeamProj
 
 const TIER_ORDER: readonly DataTier[] = ['shared-agreement', 'city', 'public', 'to-confirm']
 
-export function DataView({ project, state, editor }: { project: TeamProject; state: TeamState; editor: TeamEditor | null }) {
+export function DataView({ project, state, editor, now }: { project: TeamProject; state: TeamState; editor: TeamEditor | null; now: number }) {
   const sources = project.brief.dataSources
   const [open, setOpen] = useState<TeamDataSource | null>(null)
   return (
@@ -254,7 +272,7 @@ export function DataView({ project, state, editor }: { project: TeamProject; sta
                         <span>{source.name}</span>
                         {source.owner && <span className="text-[13px]">{source.owner}</span>}
                       </span>
-                      <span className="shrink-0 text-[13px] font-semibold" data-testid="team-source-status">{dataSourceStatus(source, dataRequest(state, project.id, source.id))}</span>
+                      <SourceStatus source={source} request={dataRequest(state, project.id, source.id)} now={now} />
                       <Chevron />
                     </button>
                   ) : (
@@ -263,7 +281,7 @@ export function DataView({ project, state, editor }: { project: TeamProject; sta
                         <span>{source.name}</span>
                         {source.owner && <span className="text-[13px]">{source.owner}</span>}
                       </span>
-                      {tier !== 'public' && <span className="shrink-0 text-[13px] font-semibold" data-testid="team-source-status">{dataSourceStatus(source, dataRequest(state, project.id, source.id))}</span>}
+                      {tier !== 'public' && <SourceStatus source={source} request={dataRequest(state, project.id, source.id)} now={now} />}
                     </>
                   )}
                 </li>
@@ -276,6 +294,15 @@ export function DataView({ project, state, editor }: { project: TeamProject; sta
         <DataRequestSheet projectId={project.id} source={open} request={dataRequest(state, project.id, open.id)} onClose={() => setOpen(null)} />
       )}
     </div>
+  )
+}
+
+function SourceStatus({ source, request, now }: { source: TeamDataSource; request: ReturnType<typeof dataRequest>; now: number }) {
+  const tone = dataSourceTone(source, request, now)
+  return (
+    <span className={cn('shrink-0 text-[13px] font-semibold', TONE_TEXT[tone])} data-testid="team-source-status" data-tone={tone}>
+      {dataSourceStatus(source, request)}
+    </span>
   )
 }
 
@@ -307,7 +334,7 @@ export function DeliverablesView({ project, state, own, editor }: { project: Tea
                 ) : <span className="text-[15px] font-semibold">{d.title}</span>}
                 {meta && <span className="text-[13px]">{meta}</span>}
               </span>
-              <StatusPill filled={st?.status === 'releasable'}>{DELIVERABLE_STATUS_LABEL[st?.status ?? 'none']}</StatusPill>
+              <StatusPill tone={DELIVERABLE_TONE[st?.status ?? 'none']}>{DELIVERABLE_STATUS_LABEL[st?.status ?? 'none']}</StatusPill>
               {editor && (
                 <button
                   type="button"

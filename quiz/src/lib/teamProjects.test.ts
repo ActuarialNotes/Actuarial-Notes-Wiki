@@ -5,8 +5,8 @@ import {
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   isOwnProject, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
   overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView,
-  teamProjectRoute, termTimeline,
-  type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
+  teamProjectRoute, termTimeline, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
+  type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
 
 // A made-up cohort and project: no partner's brief is kept in the repository.
@@ -288,5 +288,36 @@ describe('what the viewer may change (Phase 2)', () => {
     expect(milestoneMoves('reviewed', true, false)).toEqual([])
     expect(milestoneMoves('upcoming', false, false)).toEqual([])
     expect(milestoneMoves('ready', true, true)).toEqual(['upcoming', 'reviewed'])
+  })
+})
+
+describe('status tones', () => {
+  const at = (day: string) => new Date(`${day}T12:00:00`).getTime()
+  const m = { date: '2027-03-05' }
+  const week = { date: '2027-01-11', week: true }
+
+  it('colours a milestone by where it stands', () => {
+    expect(milestonePill(m, 'upcoming', at('2027-03-05'))).toEqual({ tone: 'todo', label: 'Upcoming' })
+    expect(milestonePill(m, 'upcoming', at('2027-03-06'))).toEqual({ tone: 'late', label: 'Overdue' })
+    expect(milestonePill(m, 'ready', at('2027-04-01'))).toEqual({ tone: 'review', label: 'Ready for review' })
+    expect(milestonePill(m, 'reviewed', at('2027-04-01')).tone).toBe('done')
+  })
+
+  it('gives a week milestone until the end of its week', () => {
+    expect(milestoneTone(week, 'upcoming', at('2027-01-17'))).toBe('todo')
+    expect(milestoneTone(week, 'upcoming', at('2027-01-18'))).toBe('late')
+  })
+
+  it('colours tasks, deliverables and data', () => {
+    expect(TASK_TONE['in-progress']).toBe('active')
+    expect(TASK_TONE.done).toBe('done')
+    expect(DELIVERABLE_TONE['mentor-reviewed']).toBe('review')
+    expect(DELIVERABLE_TONE.releasable).toBe('done')
+    const source = { id: 's', name: 'S', tier: 'city', neededBy: '2027-02-01' } as TeamDataSource
+    const req = (status: 'requested' | 'received' | 'deleted') => ({ status }) as DataRequest
+    expect(dataSourceTone(source, null, at('2027-01-20'))).toBe('todo')
+    expect(dataSourceTone(source, req('requested'), at('2027-01-20'))).toBe('review')
+    expect(dataSourceTone(source, req('requested'), at('2027-02-02'))).toBe('late')
+    expect(dataSourceTone(source, req('received'), at('2027-02-02'))).toBe('done')
   })
 })

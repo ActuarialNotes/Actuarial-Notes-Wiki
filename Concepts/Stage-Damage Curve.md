@@ -8,7 +8,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:17f9a4d6a4b940c0bca3da5ead7f0c27dc1e8461e68f9bc7a264870e1432a779
+  content_hash: sha256:3bafec8a63d6d7020a988a7affefc2f0222b78759444abf67c7d4120e3803bbe
   sources: []
   open_findings: 0
   open_critical: 0
@@ -65,7 +65,7 @@ A curve gives one dollar value for one depth, so it leaves out flow velocity, de
 
 ## Expected annual damage
 
-Running the curves over every building for floods of several return periods gives the total damage $D$ of each flood. Plotted against the annual probability $p$ that the flood is exceeded, these points form a damage-frequency curve, and the expected annual damage is the area under it:
+Running the curves over every building for floods of several return periods gives the total damage $D$ of each flood. Plotted against the annual probability $p$ that the flood is exceeded, these points form a damage-frequency curve, and the [[Expected Annual Damage|expected annual damage]] is the area under it:
 
 > $$\text{EAD} = \int_0^1 D(p)\, dp$$
 

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fae0b28d4eb3513a338982fb2b388ab83c6c26eeb187209d2f2bd49a56fadc02
+  content_hash: sha256:1ea1ac17c4c9684a221b26de9de53519086dcdf233e6b114a07c39e569d4c565
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,19 +25,18 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main principles and techniques for estimating reserves and claims-related expenses that are relevant to group insurance.
->
 > 2. Apply these principles and techniques within the context of group insurance.
->
 > 3. Evaluate the considerations involved in selecting a best-estimate reserve.
->
 > 4. Understand how reserves link to wider business processes (e.g., business planning, pricing, financial reporting, and capital setting).
->
 > 5. Describe reporting requirements and calculate actuarial values for financial reporting.
->
 > 6. Evaluate hypothetical scenarios, including using judgment to assess the implications of possible actions.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA’s learning management system. The ranges of weights (expressed in parentheses) attached to the examination topics further below apply to most of exams administered. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 

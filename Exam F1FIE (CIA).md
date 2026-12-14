@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c4eec24d5ea3eff845d33e86a430efbdb73233ef3cb96b6e7ea28e527ff9bbf7
+  content_hash: sha256:6b60e1562fba2a9c9550adc7275bcc80d6386609971a40a170650db53571bf3c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,17 +25,17 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand different types of financial products and their uses.
->
 > 2. Understand the main principles and techniques of pricing that are relevant to investments.
->
 > 3. Apply these principles and techniques within the context of investing.
->
 > 4. Understand how pricing links to wider business processes (e.g., business planning and capital setting).
->
 > 5. Create and evaluate hypothetical scenarios, including using judgment to assess the implications of actions and to develop appropriate proposals or recommendations relating to investment products.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and written responses to specific questions. Candidates will complete the exam through the CIA learning management system.
 

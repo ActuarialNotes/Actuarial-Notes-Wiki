@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 2165c0dec2c26a810a100a504f6a38ac05f02348c1af26e4c8ad71b679eb56af
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a115570d6add8f28149739a3ca52b4c7e62741e744a6d2353999910911c6d15a
+  content_hash: sha256:989014690b1ab2cfb75d7fe29b348960f1c229f19788e1164c75d48c08d70632
   sources:
     - "SOA, January 2027 syllabus PDF for SRM, all pages, sha256:2165c0dec2c26a810a100a504f6a38ac05f02348c1af26e4c8ad71b679eb56af — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-srm-syllabus.pdf"
     - "SOA SRM exam study page (https://www.soa.org/education/exam-req/edu-exam-srm-detail/study/), read 2026-10-31: lists the September 2026 and January 2027 syllabi; January 2027 is the newest"
@@ -27,29 +27,39 @@ The Statistics for Risk Modeling exam is a three and one-half hour exam that con
 
 > [!question]- About the exam
 >
+> **Purpose**
+>
 > The goal of the syllabus for this examination is to provide an understanding of the basics of several important analytic methods. This exam is a prerequisite for the Predictive Analytics exam, which will go deeper into each of the covered techniques.
 >
+> **What it assumes**
+>
 > A thorough knowledge of calculus, probability (as covered in the P Exam) and mathematical statistics (as covered in the VEE Mathematical Statistics) is assumed.
+>
+> For this exam, ability to solve problems using the R programming language will not be assumed. However, questions may present R output for interpretation.
+>
+> **Calculators and tables**
 >
 > The following learning objectives are presented with the understanding that candidates are allowed to use specified calculators on the exam.
 >
 > A variety of tables is available below for the candidate and will be provided to the candidate at the examination. These include values for the standard normal distribution, t distribution and chi-square distribution. This information will be available as a pdf for the CBT exam candidates found under an Exhibit button during the exam. Paper/pencil candidates will receive a hard copy of the table(s). Since the table(s) will be included with the examination no matter which format is taken, candidates will not be allowed to bring copies of the tables into the examination room.
 >
-> Please check the Updates section on this exam's home page for any changes to the exam or syllabus.
+> **Weights**
 >
 > In the learning outcomes, weights have been provided to indicate the relative emphasis on different sections. The ranges of weights shown are intended to apply to the large majority of exams administered. On occasion, the weights of topics on an individual exam may fall outside the published range. Candidates should also recognize that some questions may cover multiple learning outcomes.
 >
-> For this exam, ability to solve problems using the R programming language will not be assumed. However, questions may present R output for interpretation.
+> **Questions and scoring**
 >
 > Each multiple-choice problem includes five answer choices identified by the letters A, B, C, D, and E, only one of which is correct. Answers for some questions have been rounded.
 >
 > As part of the computer-based testing process, a few pilot questions will be randomly placed in the exam (both paper and pencil and computer-based forms). These pilot questions are included to judge their effectiveness for future exams, but they will NOT be used in the scoring of this exam. All other questions will be considered in the scoring. All unanswered questions are scored incorrect. Therefore, candidates should answer every question on the exam. There is no set requirement for the distribution of correct answers for the multiple-choice preliminary examinations. It is possible that a particular answer choice could appear many times on an examination or not at all. Candidates are advised to answer each question to the best of their ability, independently from how they have answered other questions on the exam.
 >
-> Since the CBT exam will be offered over a period of a few days, each candidate will receive a test form composed of questions selected from a pool of questions. Statistical scaling methods are used to ensure within reasonable and practical limits that, during the same testing period of a few days, all forms of the test
->
-> are comparable in content and passing criteria. The methodology that has been adopted is used by many credentialing programs that give multiple forms of an exam.
+> Since the CBT exam will be offered over a period of a few days, each candidate will receive a test form composed of questions selected from a pool of questions. Statistical scaling methods are used to ensure within reasonable and practical limits that, during the same testing period of a few days, all forms of the test are comparable in content and passing criteria. The methodology that has been adopted is used by many credentialing programs that give multiple forms of an exam.
 >
 > Unofficial pass/fail results will be sent within one hour to the email address you used to schedule your appointment.
+>
+> **Updates**
+>
+> Please check the Updates section on this exam's home page for any changes to the exam or syllabus.
 
 ## Learning Objectives
 

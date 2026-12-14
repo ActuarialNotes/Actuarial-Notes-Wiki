@@ -1,8 +1,7 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useLayoutEffect, useRef, useState } from 'react'
 import { BookOpen, Code2, Database, FileCheck2, LayoutGrid, ListChecks, Users, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { scrollThumb } from '@/lib/scrollThumb'
-import { TEAM_VIEW_LABEL, teamViewGroupsFor, type TeamView } from '@/lib/teamProjects'
+import { TEAM_VIEW_LABEL, pageInView, teamViewStagesFor, type TeamView } from '@/lib/teamProjects'
 
 const VIEW_ICON: Record<TeamView, LucideIcon> = {
   overview: LayoutGrid,
@@ -16,10 +15,10 @@ const VIEW_ICON: Record<TeamView, LucideIcon> = {
 
 /**
  * A team project's views, as their own row under the top bar: each view a
- * large icon over its name, grouped Work and Project with a rule between. On a
- * phone the row scrolls sideways, edges fading where more is off screen, and a
- * thin bar under it says where along the row the reader is. The open view is
- * kept in sight.
+ * large icon over its name, in stages (Plan, then Work). On a phone each stage
+ * is a page of the row: a swipe brings the next stage with all its views, and
+ * the stages are named under the row, the one in view marked, each a tap away.
+ * On a wide screen the stages sit side by side with a rule between.
  */
 export function TeamViewNav({ value, onChange, canEdit }: {
   value: TeamView
@@ -27,29 +26,34 @@ export function TeamViewNav({ value, onChange, canEdit }: {
   canEdit: boolean
 }) {
   const scroller = useRef<HTMLDivElement>(null)
-  const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null)
-  const groups = teamViewGroupsFor(canEdit)
-  const order = groups.flatMap(g => g.views)
+  const stages = teamViewStagesFor(canEdit)
+  const order = stages.flatMap(g => g.views)
+  const stageOfValue = Math.max(0, stages.findIndex(g => g.views.includes(value)))
+  const [page, setPage] = useState(stageOfValue)
 
-  const measure = useCallback(() => {
+  const onScroll = () => {
     const el = scroller.current
-    if (el) setThumb(scrollThumb(el.scrollLeft, el.scrollWidth, el.clientWidth))
-  }, [])
+    if (el) setPage(pageInView(el.scrollLeft, el.clientWidth, stages.length))
+  }
 
+  // Open the stage that holds the open view (at once the first time, then sliding).
+  const first = useRef(true)
   useLayoutEffect(() => {
-    measure()
     const el = scroller.current
-    if (!el || typeof ResizeObserver === 'undefined') return
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [measure])
+    if (!el || el.scrollWidth <= el.clientWidth + 1) return
+    const smooth = !first.current && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    first.current = false
+    if (pageInView(el.scrollLeft, el.clientWidth, stages.length) !== stageOfValue) {
+      el.scrollTo({ left: stageOfValue * el.clientWidth, behavior: smooth ? 'smooth' : 'auto' })
+    }
+    setPage(stageOfValue)
+  }, [stageOfValue, stages.length])
 
-  // Keep the open view on screen, centred where the row allows it.
-  useEffect(() => {
-    const el = scroller.current?.querySelector<HTMLElement>(`[data-view="${value}"]`)
-    el?.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: 'smooth' })
-  }, [value])
+  const goToStage = (i: number) => {
+    const el = scroller.current
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' })
+    setPage(i)
+  }
 
   function onKeyDown(e: React.KeyboardEvent) {
     const delta = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
@@ -60,23 +64,25 @@ export function TeamViewNav({ value, onChange, canEdit }: {
     scroller.current?.querySelector<HTMLElement>(`[data-view="${next}"]`)?.focus()
   }
 
-  const fadeLeft = thumb && thumb.left > 0.5
-  const fadeRight = thumb && thumb.left + thumb.width < 99.5
-
   return (
-    <nav aria-label="Project view" className="relative shrink-0 border-b border-border bg-ground" data-testid="team-view-nav">
+    <nav aria-label="Project view" className="shrink-0 border-b border-border bg-ground" data-testid="team-view-nav">
       <div
         ref={scroller}
-        onScroll={measure}
+        onScroll={onScroll}
         onKeyDown={onKeyDown}
         data-no-swipe=""
-        className="flex snap-x snap-proximity items-stretch gap-1 overflow-x-auto px-2 py-1.5 [scrollbar-width:none] sm:justify-center [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:justify-center sm:gap-2 sm:px-2 [&::-webkit-scrollbar]:hidden"
       >
-        {groups.map((group, gi) => (
-          <Fragment key={group.name}>
-            {gi > 0 && <span aria-hidden className="mx-1 my-2 w-px shrink-0 bg-border" />}
-            <div role="group" aria-label={group.name} className="flex shrink-0 gap-1">
-              {group.views.map(view => {
+        {stages.map((stage, gi) => (
+          <Fragment key={stage.name}>
+            {gi > 0 && <span aria-hidden className="my-3 hidden w-px shrink-0 bg-border sm:block" />}
+            <div
+              role="group"
+              aria-label={stage.name}
+              data-stage={stage.name}
+              className="flex w-full shrink-0 snap-start gap-1 px-2 py-1.5 sm:w-auto sm:px-0"
+            >
+              {stage.views.map(view => {
                 const Icon = VIEW_ICON[view]
                 const active = view === value
                 return (
@@ -88,13 +94,13 @@ export function TeamViewNav({ value, onChange, canEdit }: {
                     tabIndex={active ? 0 : -1}
                     onClick={() => onChange(view)}
                     className={cn(
-                      'flex min-w-[68px] shrink-0 snap-center flex-col items-center justify-center gap-1 rounded-2xl px-3 py-1.5 transition-colors',
+                      'flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-1.5 transition-colors sm:min-w-[76px] sm:flex-none sm:px-3',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                       active ? 'bg-pick text-pick-foreground' : 'text-foreground hover:bg-foreground/5',
                     )}
                   >
-                    <Icon className="h-6 w-6" strokeWidth={active ? 2.25 : 1.75} aria-hidden />
-                    <span className={cn('text-[12px] leading-none', active ? 'font-semibold' : 'font-medium')}>
+                    <Icon className="h-6 w-6 shrink-0" strokeWidth={active ? 2.25 : 1.75} aria-hidden />
+                    <span className={cn('max-w-full truncate text-[12px] leading-none', active ? 'font-semibold' : 'font-medium')}>
                       {TEAM_VIEW_LABEL[view]}
                     </span>
                   </button>
@@ -104,11 +110,27 @@ export function TeamViewNav({ value, onChange, canEdit }: {
           </Fragment>
         ))}
       </div>
-      {fadeLeft && <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-ground to-transparent" />}
-      {fadeRight && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-ground to-transparent" />}
-      {thumb && (
-        <div aria-hidden className="absolute inset-x-3 bottom-0.5 h-[3px] overflow-hidden rounded-full bg-foreground/10">
-          <div className="absolute inset-y-0 rounded-full bg-foreground" style={{ left: `${thumb.left}%`, width: `${thumb.width}%` }} />
+      {stages.length > 1 && (
+        <div className="flex gap-2 px-3 pb-1.5 sm:hidden" data-testid="team-view-stages">
+          {stages.map((stage, i) => {
+            const shown = i === page
+            return (
+              <button
+                key={stage.name}
+                type="button"
+                aria-label={`${stage.name}: ${stage.views.map(v => TEAM_VIEW_LABEL[v]).join(', ')}`}
+                aria-pressed={shown}
+                data-pick-slide="none"
+                onClick={() => goToStage(i)}
+                className="flex flex-1 flex-col gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className={cn('text-[11px] leading-none', shown ? 'font-semibold text-foreground' : 'font-medium text-foreground/50')}>
+                  {stage.name}
+                </span>
+                <span className={cn('h-[3px] w-full rounded-full transition-colors', shown ? 'bg-foreground' : 'bg-foreground/15')} />
+              </button>
+            )
+          })}
         </div>
       )}
     </nav>

@@ -239,8 +239,8 @@ export function cohortRoute(cohortId: string): string {
 
 export type TeamView = 'overview' | 'tasks' | 'code' | 'data' | 'deliverables' | 'team' | 'brief'
 
-/** The project's views, in the switcher's order: the work first, the brief last. */
-export const TEAM_VIEWS: readonly TeamView[] = ['overview', 'tasks', 'code', 'data', 'deliverables', 'team', 'brief']
+/** The project's views, in the switcher's order: its stages', Plan then Work. */
+export const TEAM_VIEWS: readonly TeamView[] = ['overview', 'brief', 'team', 'tasks', 'data', 'code', 'deliverables']
 
 /**
  * The views a reader has. **Code**, the team's R, Python and spreadsheet
@@ -252,18 +252,28 @@ export function teamViewsFor(canEdit: boolean): TeamView[] {
 }
 
 /**
- * The views grouped for the switcher: the team's work, then what the project
- * is (its people and its brief). Each group keeps TEAM_VIEWS' order.
+ * Which page of a paged strip is in view: the nearest whole page to where it
+ * is scrolled, kept within the pages there are. Pure.
  */
-export const TEAM_VIEW_GROUPS: readonly { name: string; views: readonly TeamView[] }[] = [
-  { name: 'Work', views: ['overview', 'tasks', 'code', 'data', 'deliverables'] },
-  { name: 'Project', views: ['team', 'brief'] },
+export function pageInView(scrollLeft: number, pageWidth: number, pages: number): number {
+  if (pageWidth <= 0 || pages <= 0) return 0
+  return Math.min(pages - 1, Math.max(0, Math.round(scrollLeft / pageWidth)))
+}
+
+/**
+ * The views in stages, each a page of the switcher on a phone: **Plan** (where
+ * the project stands, what it asks, who is on it), then **Work** (the tasks,
+ * the data, the code and what is handed in).
+ */
+export const TEAM_VIEW_STAGES: readonly { name: string; views: readonly TeamView[] }[] = [
+  { name: 'Plan', views: ['overview', 'brief', 'team'] },
+  { name: 'Work', views: ['tasks', 'data', 'code', 'deliverables'] },
 ]
 
-/** The groups a reader sees, empty ones dropped. */
-export function teamViewGroupsFor(canEdit: boolean): { name: string; views: TeamView[] }[] {
+/** The stages a reader sees, empty ones dropped. */
+export function teamViewStagesFor(canEdit: boolean): { name: string; views: TeamView[] }[] {
   const shown = new Set(teamViewsFor(canEdit))
-  return TEAM_VIEW_GROUPS
+  return TEAM_VIEW_STAGES
     .map(g => ({ name: g.name, views: g.views.filter(v => shown.has(v)) }))
     .filter(g => g.views.length > 0)
 }

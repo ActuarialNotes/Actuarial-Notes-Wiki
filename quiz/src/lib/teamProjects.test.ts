@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   isOwnProject, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamViewGroupsFor,
+  overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamViewStagesFor, pageInView,
   teamProjectRoute, termTimeline, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -84,9 +84,19 @@ describe('routes', () => {
     expect(resolveTeamView('code', false)).toBe('overview')
   })
 
-  it('groups every view once, in the switcher order, and drops Code for a reader', () => {
-    expect(teamViewGroupsFor(true).flatMap(g => g.views)).toEqual([...TEAM_VIEWS])
-    expect(teamViewGroupsFor(false).flatMap(g => g.views)).not.toContain('code')
+  it('puts every view in one stage, in the switcher order, and drops Code for a reader', () => {
+    expect(teamViewStagesFor(true).flatMap(g => g.views)).toEqual([...TEAM_VIEWS])
+    expect(teamViewStagesFor(true).map(g => g.name)).toEqual(['Plan', 'Work'])
+    expect(teamViewStagesFor(false).flatMap(g => g.views)).not.toContain('code')
+  })
+
+  it('reads the page in view off the scroll', () => {
+    expect(pageInView(0, 360, 2)).toBe(0)
+    expect(pageInView(170, 360, 2)).toBe(0)
+    expect(pageInView(200, 360, 2)).toBe(1)
+    expect(pageInView(9999, 360, 2)).toBe(1)
+    expect(pageInView(-40, 360, 2)).toBe(0)
+    expect(pageInView(100, 0, 2)).toBe(0)
   })
 })
 

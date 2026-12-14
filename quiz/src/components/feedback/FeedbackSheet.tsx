@@ -56,9 +56,9 @@ export default function FeedbackSheet({ onClose }: { onClose: () => void }) {
   if (status === 'sent') {
     return (
       <Popup onClose={onClose} labelledBy={titleId}>
-        <PopupTitle id={titleId}>Thanks</PopupTitle>
+        <PopupTitle id={titleId}>Thank you</PopupTitle>
         <p className="text-[16px] leading-normal" data-testid="feedback-sent">
-          Your message is in. Every one is read{user || draft.email ? ', and we reply by email when there’s something to say' : ''}.
+          We received your message{user || draft.email ? ' and will reply by email' : ''}.
         </p>
         <Button size="main" className="w-full" onClick={onClose}>Done</Button>
       </Popup>

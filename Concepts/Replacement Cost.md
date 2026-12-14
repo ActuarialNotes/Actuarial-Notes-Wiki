@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:37e9ac2525e66f0bdccb059711686ae843ba0f5a02ab502fe57dc710b9054d70
+  content_hash: sha256:2e9363056ea784f98c2211e155614128360fc55d27adda2a127323aecc10fd8c
   sources:
     - "ISO HO 00 03 05 11, Homeowners 3 – Special Form (Maine Bureau of Insurance copy), Section I Conditions D.2.a-e (pp.14-15), B, sha256:ac539e500a5767946452d1e6ad4c4b7dcc395c6c65c48fc3a8ac92a7c330a1d4 — https://www.maine.gov/pfr/insurance/sites/maine.gov.pfr.insurance/files/inline-files/ho00-03-05-11-homeowners3-special-form.pdf"
     - "ISO CP 00 10 10 12, Building and Personal Property Coverage Form, E.7, G.3 (pp.12, 15), sha256:b46b0929e7effc6cfcfde0493f5a363dc32053b3afd56632776432f596a1e106 — https://www.propertyinsurancecoveragelaw.com/wp-content/uploads/2017/05/CP00101012-1.pdf"
@@ -70,3 +70,28 @@ Paying new for old leaves the insured better off than before the loss, which goe
 
 > [!trap] Depreciating the purchase price
 > ACV is today's replacement cost less depreciation. Depreciating the price paid 15 years ago understates the ACV whenever costs have risen.
+
+## Replacement cost of a natural asset
+
+In municipal asset management, replacement cost also values a [[Natural Asset|natural asset]], such as a wetland or a forest, that has no purchase price. [[O. Reg. 588-17 Asset Management Planning for Municipal Infrastructure (Ontario - 2017)|O. Reg. 588/17]] requires a replacement cost for the natural assets in a municipality's asset management plan. The [[Hamilton Natural Assets Asset Management Plan (City of Hamilton - 2024)|City of Hamilton's plan]] names two ways to set it:
+
+1. The cost to restore the asset from a degraded state, or to recreate it if it is lost.
+2. The cost of an engineered solution of similar capacity, which replaces the asset's services rather than the asset.
+
+The [[Grindstone Creek Natural Assets Management Project (MNAI - 2022)|Grindstone Creek project]] took the second way for stormwater. It modelled the stormwater ponds and low impact development measures that would reproduce the natural assets' peak flow and infiltration, and costed them from recent tenders. The figures are capital costs only, without operating, maintenance and renewal.
+
+> [!example]- What share of Grindstone Creek's stormwater value comes from its swamps? {Example}
+> MNAI's engineered replacement cost of the watershed's natural assets, by asset class, is:
+>
+> | Asset class | Area (ha) | Replacement cost ($) |
+> | :--- | ---: | ---: |
+> | Forest | 452.39 | 178,740,831 |
+> | Marsh | 53.65 | 156,165,533 |
+> | Swamp | 789.15 | 1,618,482,317 |
+> | Open water | 36.06 | 118,552,806 |
+>
+> > [!answer]-
+> > - The total is $178{,}740{,}831 + 156{,}165{,}533 + 1{,}618{,}482{,}317 + 118{,}552{,}806 = \$2{,}071{,}941{,}487$, the "more than $\$2$ billion" in Hamilton's plan.
+> > - The swamps' share is $1{,}618{,}482{,}317 / 2{,}071{,}941{,}487 = 78\%$.
+
+The Hamilton plan lists the method's limits: some natural features cannot be replaced, a replacement can take decades to reach the same service capacity, an asset can be culturally significant to Indigenous peoples, and the data behind the costs can be weak. The Grindstone Creek report adds that the cost of the engineered works is not an exact representation of what would happen if the assets were removed. The value of a natural asset's other services, its co-benefits, is set separately, as in [[Ecosystem Service|ecosystem service]] valuation.

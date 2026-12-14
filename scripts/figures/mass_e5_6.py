@@ -120,9 +120,10 @@ def _method_grid(f, labels=True):
 # The later reserving methods
 # ═══════════════════════════════════════════════════════════════════════════
 
-@mass("Cape Cod Method", "Earned premium stacked by accident year with its used-up share "
-      "solid, beside the five years' reported claims standing inside a dashed outline as "
-      "tall as the used-up premium, filling 66.2% of it: the one expected claim ratio")
+@mass("Cape Cod Method", "Earned premium stacked by accident year 2020 to 2024 with its "
+      "used-up share solid, beside the five years' reported claims standing inside a "
+      "dashed outline as tall as the used-up premium, filling 66.2% of it: reported over "
+      "used-up premium, the one expected claim ratio")
 def cape_cod_method():
     f = vcard()
     base, k, w = 372, 270 / sum(EP), 76
@@ -154,8 +155,15 @@ def cape_cod_method():
     f.line(xa + w / 2 + 4, base - hu, xb - w / 2 - 4, base - hu, cls="", stroke=INK,
            stroke_width="2", stroke_dasharray="5 4")
     label(f, xb, base - hr - (hu - hr) / 2 + 7, f"{sum(rpt) / sum(used):.1%}", size=15)
-    label(f, xb, base - hu - 10, "reported", size=12)
+    label(f, xb, base - hu - 10, "reported ÷ used up", size=12)
     baseline(f, xa - w / 2 - 14, xb + w / 2 + 14, base)
+    # each year's piece named beside both stacks
+    yu, yr = base, base
+    for ay, u_, r_ in zip(AYS, used, rpt):
+        label(f, xa - w / 2 - 6, yu - u_ * k / 2 + 5, ay, anchor="end", size=11, bold=False)
+        label(f, xb + w / 2 + 6, yr - r_ * k / 2 + 5, ay, anchor="start", size=11, bold=False)
+        yu -= u_ * k
+        yr -= r_ * k
     return f
 
 
@@ -320,19 +328,21 @@ def claims_processing_changes():
 
 
 @mass("Underwriting Changes", "The triangle with accident years 2022 to 2024 drawn as "
-      "smaller solid cells inside the dashed outline of the expected cell: a book "
-      "written under new guidelines runs at a lower claim level")
+      "smaller solid cells inside the solid outline of the expected cell, labelled new "
+      "guidelines: a book written under them runs at a lower claim level")
 def underwriting_changes():
     f = vcard()
 
     def draw(i, j, cx, cy):
         if i < 2 or not _reported(i, j):
             return False
-        _outline(f, cx, cy, dashed=True)
-        _sq(f, cx, cy, side=S * 0.68, fill=INK)
+        _outline(f, cx, cy)
+        _sq(f, cx, cy, side=S * 0.62, fill=INK)
         return True
 
     _grid(f, draw)
+    label(f, _c(4, 0)[0] - S / 2, GY0 + 5 * P + 16, "new guidelines", anchor="start",
+          size=12)
     return f
 
 
@@ -375,48 +385,61 @@ def case_adequacy():
     return f
 
 
-@mass("Settlement Rate", "The 12-month column of the triangle, each cell filled to its "
-      "share of claims closed: level near 35% for 2020 to 2022, then 47% and 52%, above "
-      "the old level dashed across the cells")
+@mass("Settlement Rate", "The 12-month column of the triangle drawn large, each cell "
+      "filled to its share of claims closed, printed in it: level near 35% for 2020 to "
+      "2022, then 47% and 52%, above the old level dashed across each cell")
 def settlement_rate():
     f = vcard()
     rates = [0.34, 0.35, 0.36, 0.47, 0.52]
-
-    def draw(i, j, cx, cy):
-        if j != 0:
-            return False
-        y1 = cy + S / 2
-        f.rect(cx - S / 2, y1 - S * rates[i], S, S * rates[i], fill=INK)
-        _outline(f, cx, cy)
-        return True
-
-    _grid(f, draw)
-    for i in range(5):
-        cx, cy = _c(i, 0)
-        y = cy + S / 2 - S * 0.35
-        f.line(cx - S / 2, y, cx + S / 2 + 10, y, cls="", stroke=INK,
+    old = 0.35
+    side, pitch = 54, 60
+    cx, y0 = 186, BY0 + 34
+    label(f, cx, y0 - 12, "closed at 12 months", size=12)
+    for i, r in enumerate(rates):
+        top = y0 + i * pitch
+        bot = top + side
+        f.rect(cx - side / 2, bot - side * r, side, side * r, fill=INK)
+        f.rect(cx - side / 2, top, side, side, fill="none", stroke=INK, stroke_width="2")
+        label(f, cx - side / 2 - 52, top + side / 2 + 5, AYS[i], anchor="end", size=11,
+              bold=False)
+        label(f, cx - side / 2 - 8, top + side / 2 + 5, f"{r:.0%}", anchor="end",
+              size=13 if r > 0.4 else 12, bold=r > 0.4)
+        # the old level, inside the cell: ground over the solid, ink above it
+        y = bot - side * old
+        f.line(cx - side / 2, y, cx + side / 2, y, cls="", stroke=SURF if r > old + 0.02 else INK,
                stroke_width="2", stroke_dasharray="4 3")
-    cx, _ = _c(0, 0)
-    label(f, cx, GY0 - 10, "closed", size=12)
+    yo = y0 + side - side * old
+    f.line(cx + side / 2 + 4, yo, cx + side / 2 + 16, yo, cls="", stroke=INK, stroke_width="2")
+    label(f, cx + side / 2 + 20, yo + 5, "old level", anchor="start", size=12)
     return f
 
 
 @mass("Mix of Business", "The triangle with each reported cell part solid, the share of "
-      "the 91% loss ratio territory: a fifth of the book for 2020 to 2022, then 30% and "
-      "40%, so the combined results move with no territory changing")
+      "the 91% loss ratio territory, marked as such: 20% of the book for 2020 to 2022, "
+      "then 30% and 40%, so the combined results move with no territory changing")
 def mix_of_business():
     f = vcard()
     share = [0.20, 0.20, 0.20, 0.30, 0.40]
 
     def draw(i, j, cx, cy):
         if not _reported(i, j):
-            return False
+            return True                  # the cells to come play no part here
         x0 = cx - S / 2
         f.rect(x0, cy - S / 2, S * share[i], S, fill=INK)
         _outline(f, cx, cy)
         return True
 
     _grid(f, draw)
+    # each row's share beside its last cell; row 2020 is full, so its share
+    # rides the name of the strip above it
+    for i in range(1, 5):
+        cx, cy = _c(i, 4 - i)
+        label(f, cx + S / 2 + 8, cy + 5, f"{share[i]:.0%}", anchor="start",
+              size=13 if i >= 3 else 12, bold=i >= 3)
+    sx, sy = _c(0, 0)
+    sx = sx - S / 2 + S * 0.1
+    f.line(sx, sy - S / 2 - 2, sx, GY0 - 8, cls="", stroke=INK, stroke_width="2")
+    label(f, sx - 2, GY0 - 14, "high-LR territory 20%", anchor="start", size=12)
     return f
 
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Seven claims cut by a 1,500 xs 500 excess-of-loss treaty: the cedant's 500 retention outlined beside an outline tower, the reinsured layer solid beside a solid tower, and what tops the 2,000 limit hatched</title>
+  <title>Seven claims cut by a 1,500 xs 500 excess-of-loss treaty: the cedant's 500 retention outlined beside an outline tower, the reinsured layer up to the 2,000 limit solid beside a solid tower, the reinsurer, and what tops the limit hatched</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -51,36 +51,39 @@ text {
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="31" y="333.17" width="22" height="18.83" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="64" y="299.69" width="22" height="52.31" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="64" y="287.14" width="22" height="12.55" fill="var(--s1)"/>
-    <rect x="97" y="320.62" width="22" height="31.38" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="130" y="299.69" width="22" height="52.31" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="130" y="205.54" width="22" height="94.15" fill="var(--s1)"/>
-    <rect x="163" y="299.69" width="22" height="52.31" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="163" y="142.77" width="22" height="156.92" fill="var(--s1)"/>
-    <rect x="163" y="80" width="22" height="62.77" fill="url(#hvars1454512)"/>
-    <rect x="163" y="80" width="22" height="62.77" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="196" y="326.89" width="22" height="25.11" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="229" y="299.69" width="22" height="52.31" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="229" y="257.85" width="22" height="41.85" fill="var(--s1)"/>
-    <line x1="26" y1="299.69" x2="334" y2="299.69" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <line x1="26" y1="142.77" x2="334" y2="142.77" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <line x1="26" y1="352" x2="334" y2="352" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="288" y="305.85" width="24" height="40" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="292.8" y="311.45" width="4.8" height="4.8" fill="var(--s1)"/>
-    <rect x="302.4" y="311.45" width="4.8" height="4.8" fill="var(--s1)"/>
-    <rect x="292.8" y="321.05" width="4.8" height="4.8" fill="var(--s1)"/>
-    <rect x="302.4" y="321.05" width="4.8" height="4.8" fill="var(--s1)"/>
-    <rect x="292.8" y="330.65" width="4.8" height="4.8" fill="var(--s1)"/>
-    <rect x="302.4" y="330.65" width="4.8" height="4.8" fill="var(--s1)"/>
-    <rect x="283.2" y="193.23" width="33.6" height="56" rx="2" fill="var(--s1)"/>
-    <rect x="289.92" y="201.07" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="303.36" y="201.07" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="289.92" y="214.51" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="303.36" y="214.51" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="289.92" y="227.95" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="303.36" y="227.95" width="6.72" height="6.72" fill="var(--surf)"/>
-    <text x="300.00" y="130.77" text-anchor="middle" class="bold" style="font-size:14.4px">1,500 xs 500</text>
+    <rect x="25" y="325.86" width="22" height="18.14" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="55" y="293.62" width="22" height="50.38" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="55" y="281.52" width="22" height="12.09" fill="var(--s1)"/>
+    <rect x="85" y="313.77" width="22" height="30.23" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="115" y="293.62" width="22" height="50.38" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="115" y="202.92" width="22" height="90.69" fill="var(--s1)"/>
+    <rect x="145" y="293.62" width="22" height="50.38" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="145" y="142.46" width="22" height="151.15" fill="var(--s1)"/>
+    <rect x="145" y="82" width="22" height="60.46" fill="url(#hvars1454512)"/>
+    <rect x="145" y="82" width="22" height="60.46" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="175" y="319.82" width="22" height="24.18" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="205" y="293.62" width="22" height="50.38" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="205" y="253.31" width="22" height="40.31" fill="var(--s1)"/>
+    <line x1="26" y1="293.62" x2="334" y2="293.62" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="26" y1="142.46" x2="334" y2="142.46" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="26" y1="344" x2="334" y2="344" stroke="var(--s1)" stroke-width="2"/>
+    <text x="336.00" y="284.62" text-anchor="end" class="bold" style="font-size:14.4px">retention 500</text>
+    <text x="336.00" y="133.46" text-anchor="end" class="bold" style="font-size:14.4px">limit 2,000</text>
+    <rect x="280" y="300.81" width="24" height="40" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="284.8" y="306.41" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="294.4" y="306.41" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="284.8" y="316.01" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="294.4" y="316.01" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="284.8" y="325.61" width="4.8" height="4.8" fill="var(--s1)"/>
+    <rect x="294.4" y="325.61" width="4.8" height="4.8" fill="var(--s1)"/>
+    <text x="292.00" y="370.00" text-anchor="middle" class="bold" style="font-size:14.4px">cedant</text>
+    <rect x="276.4" y="180.04" width="31.2" height="52" rx="2" fill="var(--s1)"/>
+    <rect x="282.64" y="187.32" width="6.24" height="6.24" fill="var(--surf)"/>
+    <rect x="295.12" y="187.32" width="6.24" height="6.24" fill="var(--surf)"/>
+    <rect x="282.64" y="199.8" width="6.24" height="6.24" fill="var(--surf)"/>
+    <rect x="295.12" y="199.8" width="6.24" height="6.24" fill="var(--surf)"/>
+    <rect x="282.64" y="212.28" width="6.24" height="6.24" fill="var(--surf)"/>
+    <rect x="295.12" y="212.28" width="6.24" height="6.24" fill="var(--surf)"/>
+    <text x="292.00" y="252.04" text-anchor="middle" class="bold" style="font-size:14.4px">reinsurer</text>
   </g>
 </svg>

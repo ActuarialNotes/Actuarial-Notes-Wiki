@@ -90,6 +90,16 @@ test.describe('projects, on Apply', () => {
     await expect(scene).toContainText('=PRODUCT(B6:F6) → 2.51')
   })
 
+  test('plays the case for the exam in focus', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'FM', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/apply')
+    await page.getByTestId('apply-projects-soon-open').click()
+    const scene = page.getByTestId('project-demo-scene')
+    await expect(scene).toContainText('loan_terms.pdf')
+    await page.getByTestId('project-demo-step-2').click()
+    await expect(scene).toContainText('=PMT(5%,4,-10000) → 2,820.12')
+  })
+
   test('tells a Pro reader the preview is theirs when it opens', async ({ page }) => {
     await signIn(page, { pro: true, examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
     await page.goto('/apply')

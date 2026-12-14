@@ -135,6 +135,15 @@ describe('SentReports', () => {
     expect(html).toContain('14 Dec 2026 · Anonymous')
   })
 
+  it('gives a waiting report an estimate and a bar, and a recorded one neither', () => {
+    const waiting = renderToStaticMarkup(
+      <SentReports reports={[report]} now={new Date('2026-12-16T07:35:00Z')} />)
+    expect(waiting).toContain('Estimated · About 5 days left')
+    expect(waiting).toContain('role="progressbar"')
+    const recorded = renderToStaticMarkup(<SentReports reports={[{ ...report, inLog: true }]} />)
+    expect(recorded).not.toContain('progressbar')
+  })
+
   it('says In the record once the report is in the log', () => {
     const html = renderToStaticMarkup(<SentReports reports={[{ ...report, inLog: true }]} />)
     expect(html).toContain('In the record')

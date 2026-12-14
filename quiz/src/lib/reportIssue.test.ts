@@ -9,7 +9,9 @@ import {
   isQuestionPath,
   reportCategoriesFor,
   reportCategory,
+  REPORT_REVIEW_DAYS,
   reportCreditName,
+  reportProgress,
   sentReportFromRow,
   sentReportStatus,
   withSentReport,
@@ -169,5 +171,23 @@ describe('sent reports', () => {
     const a = sentReportFromRow(row)
     const list = withSentReport(withSentReport([older], a), a)
     expect(list.map((r) => r.id)).toEqual(['r1', 'r0'])
+  })
+})
+
+describe('reportProgress', () => {
+  const sent = '2026-12-14T07:00:00Z'
+  const after = (days: number) => new Date(Date.parse(sent) + days * 86_400_000)
+
+  it('counts down the estimate from the moment it is sent', () => {
+    expect(reportProgress(sent, after(0)).label).toBe(`About ${REPORT_REVIEW_DAYS} days left`)
+    expect(reportProgress(sent, after(2)).label).toBe(`About ${REPORT_REVIEW_DAYS - 2} days left`)
+    expect(reportProgress(sent, after(REPORT_REVIEW_DAYS - 0.5)).label).toBe('Expected within a day')
+  })
+
+  it('never fills the bar while the report waits, and says when it is late', () => {
+    const late = reportProgress(sent, after(REPORT_REVIEW_DAYS + 3))
+    expect(late).toMatchObject({ late: true, label: 'Taking longer than usual' })
+    expect(late.fraction).toBeLessThan(1)
+    expect(reportProgress(sent, after(0)).fraction).toBeGreaterThan(0)
   })
 })

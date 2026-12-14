@@ -241,3 +241,36 @@ export function withSentReport(reports: readonly SentReport[], report: SentRepor
   return [report, ...reports.filter((r) => r.id !== report.id)]
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
+
+/**
+ * How long a report usually waits for the review that reads it — the estimate
+ * the panel prints, not a promise the code keeps. The sweep that syncs and
+ * reads reports runs by hand (roadmap D19); seven days is its old weekly
+ * cadence, the target it is run to. Change it here if that target changes.
+ */
+export const REPORT_REVIEW_DAYS = 7
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export interface ReportProgress {
+  /** Share of the estimate gone by, 0–1; held short of full while waiting. */
+  fraction: number
+  /** "About 5 days left", "Due today", "Taking longer than usual". */
+  label: string
+  late: boolean
+}
+
+/**
+ * Where a report waiting for review stands against the estimate. The bar never
+ * reads full while the report waits: full would say it is done.
+ */
+export function reportProgress(createdAt: string, now: Date = new Date()): ReportProgress {
+  const sent = Date.parse(createdAt)
+  const elapsed = Number.isFinite(sent) ? Math.max(0, now.getTime() - sent) : 0
+  const total = REPORT_REVIEW_DAYS * DAY_MS
+  const fraction = Math.min(0.95, Math.max(0.04, elapsed / total))
+  const daysLeft = Math.ceil((total - elapsed) / DAY_MS)
+  if (elapsed >= total) return { fraction, label: 'Taking longer than usual', late: true }
+  if (daysLeft <= 1) return { fraction, label: 'Expected within a day', late: false }
+  return { fraction, label: `About ${daysLeft} days left`, late: false }
+}

@@ -17,7 +17,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
 import { ReportIssueModal } from '@/components/ReportIssueModal'
 import { useSentReports } from '@/hooks/useContentReports'
-import { reportCategory, sentReportStatus, type SentReport } from '@/lib/reportIssue'
+import { reportCategory, reportProgress, sentReportStatus, type SentReport } from '@/lib/reportIssue'
 import { FactCheckSection } from '@/components/FactCheckSection'
 import { FactCheckSources } from '@/components/FactCheckSources'
 import { FactCheckEdits } from '@/components/FactCheckEdits'
@@ -219,7 +219,7 @@ export function FactCheckPanel({
  * with where it stands — *Being reviewed* until the sync copies it into the
  * page's log, *In the record* after. Only the reader sees their own.
  */
-export function SentReports({ reports }: { reports: SentReport[] }) {
+export function SentReports({ reports, now }: { reports: SentReport[]; now?: Date }) {
   if (reports.length === 0) return null
   const waiting = reports.filter((r) => !r.inLog).length
   return (
@@ -232,14 +232,15 @@ export function SentReports({ reports }: { reports: SentReport[] }) {
       defaultOpen
     >
       <ul className="divide-y divide-border">
-        {reports.map((report) => <SentReportRow key={report.id} report={report} />)}
+        {reports.map((report) => <SentReportRow key={report.id} report={report} now={now} />)}
       </ul>
     </FactCheckSection>
   )
 }
 
-function SentReportRow({ report }: { report: SentReport }) {
+function SentReportRow({ report, now }: { report: SentReport; now?: Date }) {
   const status = sentReportStatus(report)
+  const progress = report.inLog ? null : reportProgress(report.createdAt, now)
   const category = reportCategory(report.category)
   const date = formatCheckedDate(report.createdAt.slice(0, 10))
   return (
@@ -257,6 +258,27 @@ function SentReportRow({ report }: { report: SentReport }) {
       <p className="text-[13px] tabular-nums">
         {[date, report.reporterName ?? 'Anonymous'].filter(Boolean).join(' · ')}
       </p>
+      {progress && (
+        <div className="pt-1">
+          {/* The estimate as a bar: it grows in to the time gone by, and a
+              slow sheen runs along it while the report waits. */}
+          <div
+            role="progressbar"
+            aria-label="Estimated time to review"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress.fraction * 100)}
+            aria-valuetext={progress.label}
+            className="h-1 overflow-hidden rounded-full bg-foreground/10"
+          >
+            <div
+              className="report-progress-fill h-full rounded-full bg-amber-500/70 dark:bg-amber-400/70"
+              style={{ width: `${progress.fraction * 100}%` }}
+            />
+          </div>
+          <p className="mt-1.5 text-[13px] tabular-nums">Estimated · {progress.label}</p>
+        </div>
+      )}
     </li>
   )
 }

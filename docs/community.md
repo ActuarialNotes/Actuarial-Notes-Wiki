@@ -53,6 +53,7 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | The feed's client half: parse, tag, sort | `lib/community/feed.ts` (pure, tested) |
 | Places and events: upcoming, distance, affiliate territories, dates | `lib/community/places.ts` (pure, tested) |
 | The feed endpoint | `quiz/api/community-feed.js` (tested by `lib/communityFeedEndpoint.test.ts`) |
+| Group figures: the endpoint, and its client half | `quiz/api/community-stats.js` (tested by `lib/communityStatsEndpoint.test.ts`); `lib/community/stats.ts` (pure, tested), read by `hooks/useCommunityStats.ts` |
 | Catalogue | `data/communityPlaces.ts`, `data/communityEvents.ts` (held to their shape by `data/communityContent.test.ts`) |
 | Reader's state: city, radius, last tab and filter | `hooks/useCommunity.ts` (localStorage, `community.v1`) |
 | The map: cities, views, the move between them, marks | `lib/community/map.ts` (pure, tested) |
@@ -106,6 +107,28 @@ neither Reddit nor the archive sends CORS headers.
 - **When the archive can't be read.** The endpoint answers `{ posts: [] }`. The page then says
   plainly that the feed couldn't be read and links to the subreddit, rather than showing an
   empty feed as if nobody had posted.
+
+## Group figures
+
+A group's row ends with one figure, set off on the right: its **members**, or, for a group that
+doesn't count them, how long since its **last post**, or its **posts** (`groupHighlight`). Its
+popup shows every figure its source gives as a grid (Members, Online now, Active in the last 30
+days, Topics, Posts, Comments, Posts in the last 30 days), then the **last post** as a row that
+opens it, and the foot says where the figures were read and when.
+
+The figures come from `/api/community-stats`, an hour at the CDN, one public source a group:
+
+| Group | Source | Figures |
+|---|---|---|
+| GoActuary | its Discourse forum's `/about.json` and `/posts.json` | members, active in 30 days, topics, posts, posts in 30 days, last post |
+| Actuarial Outpost | its bbPress forum index (each forum's Topics and Posts, summed) and `/forums/feed/` | topics, posts, last post |
+| r/actuary | the Arctic Shift archive's subreddit record and newest post | members, posts, comments, last post |
+| Coaching Actuaries Discord | Discord's public invite, with counts | members, online now |
+
+SOA Engage, the CAS's community and the CIA publish no counts a server can read, so they show
+none. The rule holds: a figure is the source's, passed through or left out, never estimated. One
+source failing removes only its group's figures, and the screen never waits on them: until they
+arrive a row is drawn as it was.
 
 ## Near me
 

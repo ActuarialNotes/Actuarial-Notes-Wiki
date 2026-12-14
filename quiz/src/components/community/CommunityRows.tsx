@@ -16,10 +16,13 @@ function Row({
   title,
   detail,
   meta,
+  aside,
   onClick,
   testId,
 }: {
   leading?: ReactNode
+  /** One figure, set off at the end of the row. */
+  aside?: { value: string; label: string } | null
   title: string
   detail?: string | null
   meta: ReactNode
@@ -45,6 +48,12 @@ function Row({
         {detail && <span className="mt-0.5 line-clamp-2 text-[15px] leading-snug">{detail}</span>}
         <span className="mt-0.5 block text-sm font-medium tabular-nums">{meta}</span>
       </span>
+      {aside && (
+        <span className="flex shrink-0 flex-col items-end leading-tight" data-testid="community-group-highlight">
+          <span className="text-base font-bold tabular-nums">{aside.value}</span>
+          <span className="text-[13px] font-medium">{aside.label}</span>
+        </span>
+      )}
       <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
     </button>
   )
@@ -122,7 +131,20 @@ function groupLine(place: CommunityPlace, kind: string, km: number | null): stri
   return kind
 }
 
-export function GroupRow({ place, kind, km, onOpen }: { place: CommunityPlace; kind: string; km: number | null; onOpen: () => void }) {
+export function GroupRow({
+  place,
+  kind,
+  km,
+  highlight,
+  onOpen,
+}: {
+  place: CommunityPlace
+  kind: string
+  km: number | null
+  /** Its one figure (`groupHighlight`), when its source gives any. */
+  highlight?: { value: string; label: string } | null
+  onOpen: () => void
+}) {
   const Icon = KIND_ICON[place.kind]
   return (
     <Row
@@ -135,6 +157,7 @@ export function GroupRow({ place, kind, km, onOpen }: { place: CommunityPlace; k
       }
       title={place.name}
       meta={groupLine(place, kind, km)}
+      aside={highlight}
     />
   )
 }

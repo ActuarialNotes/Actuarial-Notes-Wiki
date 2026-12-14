@@ -99,13 +99,13 @@ test.describe('team projects', () => {
     // The project: overview, then tasks with their concepts.
     await cards.first().click()
     await expect(page.getByTestId('team-overview')).toBeVisible()
-    await page.getByRole('radio', { name: 'Tasks' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
     await expect(page).toHaveURL(/view=tasks/)
     await expect(page.getByTestId('team-task').first()).toHaveAttribute('data-status', 'done')
     await expect(page.getByTestId('team-concept').first()).toContainText('Pure Premium')
 
     // The team's code: a script comes straight in, data needs its public source.
-    await page.getByRole('radio', { name: 'Code' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Code', exact: true }).click()
     await expect(page.getByTestId('team-code')).toBeVisible()
     const files = page.getByRole('navigation', { name: 'Project files' })
     await expect(files.getByText('README.md')).toBeVisible()
@@ -139,14 +139,14 @@ test.describe('team projects', () => {
     await expect(page).toHaveURL(new RegExp(`/apply/team/${COHORT}$`))
     await page.getByTestId('team-project-card').nth(1).click()
     await expect(page.getByText('You\'re reading another team\'s project.')).toBeVisible()
-    await expect(page.getByRole('radio', { name: 'Code' })).toHaveCount(0)
-    await page.getByRole('radio', { name: 'Deliverables' }).click()
+    await expect(page.getByTestId('team-view-nav').getByRole('button', { name: 'Code', exact: true })).toHaveCount(0)
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Deliverables', exact: true }).click()
     await expect(page.getByTestId('team-deliverable')).toContainText('Briefing memo')
     await expect(page.getByTestId('team-deliverable').getByRole('link')).toHaveCount(0)
     await expect(page.getByTestId('team-deliverable-edit')).toHaveCount(0)
-    await page.getByRole('radio', { name: 'Tasks' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
     await expect(page.getByTestId('team-task-edit')).toHaveCount(0)
-    await page.getByRole('radio', { name: 'Team' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Team', exact: true }).click()
     await expect(page.getByTestId('team-update-open')).toHaveCount(0)
 
     // A link to its code opens the overview instead.
@@ -167,7 +167,7 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('team-overview')).toBeVisible()
 
     // A task: its status and who is on it.
-    await page.getByRole('radio', { name: 'Tasks' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
     await page.getByTestId('team-task-edit').nth(1).click()
     const task = page.getByTestId('team-task-sheet')
     await task.getByRole('radio', { name: 'In progress' }).click()
@@ -178,7 +178,7 @@ test.describe('team projects', () => {
     expect(sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'in-progress', assignees: [USER_ID] })
 
     // This week's update: posted once, then edited.
-    await page.getByRole('radio', { name: 'Team' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Team', exact: true }).click()
     await page.getByTestId('team-update-open').click()
     await expect(page.getByTestId('team-update-save')).toBeDisabled()
     await page.getByTestId('team-update-done').fill('Counted the floods.')
@@ -191,7 +191,7 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('team-update-open')).toHaveText('Edit this week\'s update')
 
     // A deliverable: a link, https only, and no status for a student to set.
-    await page.getByRole('radio', { name: 'Deliverables' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Deliverables', exact: true }).click()
     await page.getByTestId('team-deliverable-edit').click()
     const deliverable = page.getByTestId('team-deliverable-sheet')
     await expect(deliverable.getByRole('radiogroup', { name: 'Status' })).toHaveCount(0)
@@ -205,7 +205,7 @@ test.describe('team projects', () => {
     expect(sent('team_deliverables').at(-1)).toEqual({ project_id: 'flood', deliverable_id: 'memo', url: 'https://drive.example/memo' })
 
     // A shared source: the dates it was asked for and arrived, never the data.
-    await page.getByRole('radio', { name: 'Data' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Data', exact: true }).click()
     await page.getByTestId('team-source-edit').click()
     await expect(page.getByTestId('team-request-received')).toBeDisabled()
     await page.getByTestId('team-request-requested').fill(term(-5))
@@ -214,7 +214,7 @@ test.describe('team projects', () => {
     expect(sent('team_data_requests').at(-1)).toMatchObject({ source_id: 'calls', requested_on: term(-5), status: 'requested' })
 
     // A milestone: the team marks it ready; the review is the lead mentor's.
-    await page.getByRole('radio', { name: 'Overview' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Overview', exact: true }).click()
     await page.getByTestId('team-milestone').filter({ hasText: 'Steering Committee 2' }).getByRole('button').click()
     const milestone = page.getByTestId('team-milestone-sheet')
     await expect(milestone.getByTestId('team-milestone-record')).toHaveCount(0)
@@ -245,7 +245,7 @@ test.describe('team projects', () => {
 
     // The lead mentor moves a deliverable through review to release.
     await page.keyboard.press('Escape')
-    await page.getByRole('radio', { name: 'Deliverables' }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Deliverables', exact: true }).click()
     await page.getByTestId('team-deliverable-edit').click()
     const deliverable = page.getByTestId('team-deliverable-sheet')
     await deliverable.getByRole('radio', { name: 'Releasable' }).click()

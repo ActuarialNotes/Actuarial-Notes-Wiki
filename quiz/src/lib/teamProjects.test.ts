@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   isOwnProject, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView,
+  overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamViewGroupsFor,
   teamProjectRoute, termTimeline, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -82,6 +82,11 @@ describe('routes', () => {
     expect(resolveTeamView('data')).toBe('data')
     expect(resolveTeamView('code')).toBe('code')
     expect(resolveTeamView('code', false)).toBe('overview')
+  })
+
+  it('groups every view once, in the switcher order, and drops Code for a reader', () => {
+    expect(teamViewGroupsFor(true).flatMap(g => g.views)).toEqual([...TEAM_VIEWS])
+    expect(teamViewGroupsFor(false).flatMap(g => g.views)).not.toContain('code')
   })
 })
 

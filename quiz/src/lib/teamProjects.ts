@@ -251,6 +251,23 @@ export function teamViewsFor(canEdit: boolean): TeamView[] {
   return TEAM_VIEWS.filter(v => v !== 'code' || canEdit)
 }
 
+/**
+ * The views grouped for the switcher: the team's work, then what the project
+ * is (its people and its brief). Each group keeps TEAM_VIEWS' order.
+ */
+export const TEAM_VIEW_GROUPS: readonly { name: string; views: readonly TeamView[] }[] = [
+  { name: 'Work', views: ['overview', 'tasks', 'code', 'data', 'deliverables'] },
+  { name: 'Project', views: ['team', 'brief'] },
+]
+
+/** The groups a reader sees, empty ones dropped. */
+export function teamViewGroupsFor(canEdit: boolean): { name: string; views: TeamView[] }[] {
+  const shown = new Set(teamViewsFor(canEdit))
+  return TEAM_VIEW_GROUPS
+    .map(g => ({ name: g.name, views: g.views.filter(v => shown.has(v)) }))
+    .filter(g => g.views.length > 0)
+}
+
 export const TEAM_VIEW_LABEL: Record<TeamView, string> = {
   overview: 'Overview',
   tasks: 'Tasks',

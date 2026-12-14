@@ -175,7 +175,7 @@ function FootRow({ label, value, onOpen }: { label: string; value?: string; onOp
   )
 }
 
-const CELL_SHADE = ['bg-muted', 'bg-foreground/25', 'bg-foreground/50', 'bg-foreground/75', 'bg-foreground'] as const
+const CELL_SHADE = ['bg-border', 'bg-foreground/25', 'bg-foreground/50', 'bg-foreground/75', 'bg-foreground'] as const
 
 function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`
@@ -401,7 +401,7 @@ function AnalyticsBody({
                   aria-valuemin={0}
                   aria-valuemax={ENOUGH_ANSWERS}
                   aria-valuenow={answered}
-                  className="block h-1.5 overflow-hidden rounded-full bg-muted"
+                  className="block h-1.5 overflow-hidden rounded-full bg-border"
                 >
                   <span className="block h-full bg-foreground" style={{ width: `${gate.percent}%` }} />
                 </span>
@@ -448,7 +448,7 @@ function AnalyticsBody({
                           <span className="min-w-0 flex-1 text-[15px] font-semibold">
                             {sec.name}
                             {sec.startHere && (
-                              <span className="ml-2 inline-block whitespace-nowrap rounded-full border-[1.5px] border-foreground px-2 text-xs font-bold">
+                              <span className="ml-2 inline-block whitespace-nowrap rounded-full border-[1.5px] border-foreground px-2 text-[13px] font-bold">
                                 Start here
                               </span>
                             )}
@@ -484,7 +484,7 @@ function AnalyticsBody({
                   {clock(pace.median)} a {pace.per}. The exam allows {clock(pace.allowed)}.
                 </p>
                 <span aria-hidden="true" className="relative block h-7">
-                  <span className="absolute inset-x-0 top-3 h-1.5 rounded-full bg-muted" />
+                  <span className="absolute inset-x-0 top-3 h-1.5 rounded-full bg-border" />
                   <span className="absolute top-0.5 h-[26px] border-l-2 border-dashed border-foreground/50" style={{ left: `${pace.line.tick}%` }} />
                   <span className="absolute top-1.5 h-[18px] w-1 -translate-x-1/2 rounded-full bg-foreground" style={{ left: `${pace.line.dot}%` }} />
                 </span>

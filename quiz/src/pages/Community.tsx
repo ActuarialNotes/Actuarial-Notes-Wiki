@@ -8,10 +8,14 @@
 // opens a popup (components/community/CommunityPopups.tsx) whose one filled
 // button goes out to where the thing lives. What each tab lists is
 // lib/community/screen.ts.
+//
+// What the reader follows leads Events and Groups under **Following**: the
+// events followed and the meetings of the groups followed, with one row to
+// put them all on a calendar (lib/community/calendar.ts).
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowDownUp, ChevronDown, ChevronRight, ExternalLink, MapPin } from 'lucide-react'
+import { ArrowDownUp, CalendarPlus, ChevronDown, ChevronRight, ExternalLink, MapPin } from 'lucide-react'
 import { CitySheet } from '@/components/community/CitySheet'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
@@ -30,6 +34,8 @@ import { groupHighlight } from '@/lib/community/stats'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
+import { followedEvents, followedGroups, groupEvents } from '@/lib/community/calendar'
+import { downloadIcs } from '@/lib/community/downloadIcs'
 import { FEED_SOURCES, nextPostSort, POST_SORTS, resolvePostSort, sortPosts } from '@/lib/community/feed'
 import { conceptNames, studyLinks } from '@/lib/community/studyLinks'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
@@ -106,6 +112,8 @@ export default function Community() {
 
   const events = useMemo(() => eventLists(COMMUNITY_EVENTS, today, home, radiusKm), [today, home, radiusKm])
   const groups = useMemo(() => groupLists(COMMUNITY_PLACES, home, radiusKm), [home, radiusKm])
+  const following = useMemo(() => followedEvents(store.follows, COMMUNITY_EVENTS, COMMUNITY_PLACES, today), [store.follows, today])
+  const followingGroups = useMemo(() => followedGroups(store.follows, COMMUNITY_PLACES), [store.follows])
   const { syllabi } = useWikiSyllabus()
   const names = useMemo(() => conceptNames(syllabi), [syllabi])
   const posts = useMemo(() => sortPosts(filterPosts(feed.posts, filter, mine), sort), [feed.posts, filter, mine, sort])
@@ -207,6 +215,14 @@ export default function Community() {
           {map}
           {tab === 'events' && (
             <>
+              {following.length > 0 && (
+                <Group title="Following" count={following.length}>
+                  <ListPanel>
+                    {following.map(f => eventRow({ item: f.event, km: null }))}
+                    <AddAllRow count={following.length} onAdd={() => downloadIcs(following.map(f => f.event), 'Actuarial events I follow')} />
+                  </ListPanel>
+                </Group>
+              )}
               {askCity}
               {home && (
                 <Group title={nearHeading} count={events.near.length}>
@@ -226,6 +242,11 @@ export default function Community() {
 
           {tab === 'groups' && (
             <>
+              {followingGroups.length > 0 && (
+                <Group title="Following" count={followingGroups.length}>
+                  <ListPanel>{followingGroups.map(item => groupRow({ item, km: null }))}</ListPanel>
+                </Group>
+              )}
               {askCity}
               {home && (
                 <Group title={nearHeading} count={groups.near.length}>
@@ -330,6 +351,8 @@ export default function Community() {
             host={host}
             home={home}
             km={km}
+            following={store.follows.events.includes(event.id)}
+            onFollow={() => store.toggleEvent(event.id)}
             onOpenHost={() => host && setOpen({ kind: 'group', id: host.id })}
             onViewInMap={event.virtual ? undefined : viewInMap(event.location)}
             onClose={() => setOpen(null)}
@@ -346,6 +369,9 @@ export default function Community() {
             next={next}
             stats={stats.groups[place.id]}
             now={now}
+            following={store.follows.groups.includes(place.id)}
+            onFollow={() => store.toggleGroup(place.id)}
+            meetings={groupEvents(place, COMMUNITY_EVENTS, today)}
             onOpenNext={() => next && setOpen({ kind: 'event', id: next.id })}
             onViewInMap={viewInMap(place.location)}
             onClose={() => setOpen(null)}
@@ -377,6 +403,21 @@ function CityButton({ home, onClick }: { home: Home | null; onClick: () => void 
       <MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
       <span className="truncate">{city}</span>
       <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+    </button>
+  )
+}
+
+/** The last row of Following: every event on it, as one calendar file. */
+function AddAllRow({ count, onAdd }: { count: number; onAdd: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onAdd}
+      data-testid="community-following-calendar"
+      className="relative flex min-h-[56px] w-full items-center gap-3 py-2 pl-4 pr-3 text-left text-base font-semibold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring before:pointer-events-none before:absolute before:left-4 before:right-0 before:top-0 before:h-px before:bg-border before:content-['']"
+    >
+      <CalendarPlus className="h-[22px] w-[22px] shrink-0" strokeWidth={2} aria-hidden />
+      <span className="flex-1">{count === 1 ? 'Add it to your calendar' : `Add all ${count} to your calendar`}</span>
     </button>
   )
 }

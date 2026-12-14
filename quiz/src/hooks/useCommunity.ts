@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { NO_FOLLOWS, parseFollows, toggled, type Follows } from '@/lib/community/calendar'
 import { parseHome, type Home } from '@/lib/community/places'
 
 /**
@@ -11,8 +12,11 @@ import { parseHome, type Home } from '@/lib/community/places'
  * raw fix. The tab and filter are kept as written and checked when read
  * (`resolveTab`, `resolvePostFilter` in lib/community/screen.ts).
  *
- * The key is the one the topic and place follows were kept under before the
- * redesign; those are dropped the first time anything is saved.
+ * And what they follow: events, and groups whose meetings then join the
+ * Following list (`lib/community/calendar.ts`). The topic and place follows
+ * kept under this key before the 2026-11-30 redesign read as nothing
+ * (`parseFollows` keeps only event and group ids) and are dropped the first
+ * time anything is saved.
  */
 
 const STORAGE_KEY = 'community.v1'
@@ -22,9 +26,10 @@ interface Persisted {
   radiusKm: number | null
   tab: string | null
   topic: string | null
+  follows: Follows
 }
 
-const EMPTY: Persisted = { home: null, radiusKm: 250, tab: null, topic: null }
+const EMPTY: Persisted = { home: null, radiusKm: 250, tab: null, topic: null, follows: NO_FOLLOWS }
 
 function load(): Persisted {
   try {
@@ -36,6 +41,7 @@ function load(): Persisted {
       radiusKm: parsed.radiusKm === null || (typeof parsed.radiusKm === 'number' && parsed.radiusKm > 0) ? (parsed.radiusKm ?? null) : EMPTY.radiusKm,
       tab: typeof parsed.tab === 'string' ? parsed.tab : null,
       topic: typeof parsed.topic === 'string' ? parsed.topic : null,
+      follows: parseFollows(parsed.follows),
     }
   } catch {
     return EMPTY
@@ -53,12 +59,16 @@ interface CommunityState extends Persisted {
   setRadius: (km: number | null) => void
   setTab: (tab: string) => void
   setTopic: (topic: string) => void
+  /** Follow an event, or stop. */
+  toggleEvent: (id: string) => void
+  /** Follow a group, or stop. */
+  toggleGroup: (id: string) => void
 }
 
 export const useCommunity = create<CommunityState>((set, get) => {
   const commit = (patch: Partial<Persisted>) => {
-    const { home, radiusKm, tab, topic } = { ...get(), ...patch }
-    persist({ home, radiusKm, tab, topic })
+    const { home, radiusKm, tab, topic, follows } = { ...get(), ...patch }
+    persist({ home, radiusKm, tab, topic, follows })
     set(patch)
   }
   return {
@@ -67,5 +77,13 @@ export const useCommunity = create<CommunityState>((set, get) => {
     setRadius: radiusKm => commit({ radiusKm }),
     setTab: tab => commit({ tab }),
     setTopic: topic => commit({ topic }),
+    toggleEvent: id => {
+      const { follows } = get()
+      commit({ follows: { ...follows, events: toggled(follows.events, id) } })
+    },
+    toggleGroup: id => {
+      const { follows } = get()
+      commit({ follows: { ...follows, groups: toggled(follows.groups, id) } })
+    },
   }
 })

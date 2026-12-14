@@ -65,7 +65,8 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | From a post to the material: exams and concepts it names | `lib/community/studyLinks.ts` (pure, tested) |
 | Group figures: the endpoint, and its client half | `quiz/api/community-stats.js` (tested by `lib/communityStatsEndpoint.test.ts`); `lib/community/stats.ts` (pure, tested), read by `hooks/useCommunityStats.ts` |
 | Catalogue | `data/communityPlaces.ts`, `data/communityEvents.ts` (held to their shape by `data/communityContent.test.ts`) |
-| Reader's state: city, radius, last tab and filter | `hooks/useCommunity.ts` (localStorage, `community.v1`) |
+| Reader's state: city, radius, last tab and filter, what is followed | `hooks/useCommunity.ts` (localStorage, `community.v1`) |
+| Following and calendars: the Following list, add-event links, the .ics file | `lib/community/calendar.ts` (pure, tested); `lib/community/downloadIcs.ts` |
 | The map: cities, views, the move between them, marks | `lib/community/map.ts` (pure, tested) |
 | The map's drawing | `components/community/CommunityMap.tsx` (canvas, d3-geo) |
 | Coastlines, lakes, borders; regions, rivers, towns | `data/communityMap.json` and `data/communityMapDetail.json`, written by `quiz/scripts/community-map.mjs` (never hand-edited) |
@@ -107,10 +108,34 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 - **No colour.** One text colour on the ground, outlined lists, nothing under 13px, at most one
   filled button on screen. The topic hues, the gradient hero, each author's colour, the flame and
   the Live dot were removed with the redesign.
-- **Nothing is followed.** Following a topic fed a For you list that *Your exams* replaces;
-  following a place filled a list and did nothing else. Both were removed, as was the
-  screen's own search box (R18, one search) and each topic's page:
-  `/community/topic/<id>` opens Posts on that topic.
+- **Topics are not followed.** Following a topic fed a For you list that *Your exams* replaces,
+  and it was removed, as was the screen's own search box (R18, one search) and each topic's page:
+  `/community/topic/<id>` opens Posts on that topic. Events and groups are followed (below).
+
+## Following and calendars
+
+Added 2026-12-14. A reader follows an **event** or a **group** from its popup, and puts events on
+their own calendar. The logic is `lib/community/calendar.ts` (pure, tested); the download is
+`lib/community/downloadIcs.ts`.
+
+- **Follow** sits under the popup's button out, outlined beside **Add to calendar**, so the button
+  out stays the one filled button. It reads *Following* with a tick while on (`aria-pressed`).
+- **Following** leads Events and Groups, above the city question. On Events it lists, soonest
+  first and still to come, every event followed and every meeting of a group followed, each once
+  (`followedEvents`), then one row, *Add all N to your calendar*, that downloads them as one file.
+  On Groups it lists the groups followed (`followedGroups`). A followed item stays in its usual
+  list too. With nothing followed, there is no section.
+- **Add to calendar** on an event unfolds three choices: **Google Calendar** and **Outlook** open
+  their own add-event pages filled in (`googleCalendarUrl`, `outlookCalendarUrl`), and **Apple
+  Calendar or another** downloads an iCalendar file (`eventsIcs`, RFC 5545). A group with meetings
+  coming up offers *Add N meetings*, one file with all of them (`groupEvents`).
+- **Every entry is all day.** The catalogue dates its events and doesn't time them, so DTSTART is
+  the first day and DTEND the day after the last (`dayAfter`). The entry holds the title, the
+  venue and city, the summary and the organiser's page with a line to check the dates there,
+  nothing more. Its UID is the catalogue id, so opening a file again updates the entries rather
+  than copying them.
+- **Kept in the browser** with the city (`follows` in `community.v1`), like the rest of the
+  screen while it is in Preview.
 
 ## The feed
 
@@ -186,7 +211,9 @@ isn't in the catalogue.
 - **A refresh routine for the events table.** Events go stale fastest.
 - **More sources in the feed.** GoActuary is a Discourse forum, and Discourse serves
   `latest.json`.
-- **A server table for the city and filter**, once the screen leaves Preview, so they cross devices.
+- **A server table for the city, filter and follows**, once the screen leaves Preview, so they cross devices.
+- **A calendar feed to subscribe to** (`webcal://`), so a followed event's change reaches the reader's
+  calendar on its own. It needs the follows on the server first.
 
 ## The map
 

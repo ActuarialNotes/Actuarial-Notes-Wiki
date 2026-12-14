@@ -156,4 +156,43 @@ test.describe('community', () => {
     await expect(page).toHaveURL(/\/community\?tab=posts&topic=exams$/)
     await expect(page.getByRole('radio', { name: 'Exams', exact: true })).toHaveAttribute('aria-checked', 'true')
   })
+
+  test('follows an event and a group, and puts them on a calendar', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=events')
+    await expect(page.getByRole('region', { name: 'Following' })).toHaveCount(0)
+
+    // Follow one event; its popup offers the calendars. With no city, in-person events are folded.
+    await page.getByRole('button', { name: /^In person/ }).click()
+    await page.getByTestId('community-event').filter({ hasText: 'Seminar on Reinsurance' }).first().click()
+    const popup = page.getByRole('dialog', { name: /Seminar on Reinsurance/ })
+    await popup.getByTestId('community-follow').click()
+    await expect(popup.getByTestId('community-follow')).toHaveAttribute('aria-pressed', 'true')
+    await popup.getByTestId('community-add-calendar').click()
+    const choices = popup.getByTestId('community-calendar-choices')
+    await expect(choices.getByRole('link', { name: 'Google Calendar' })).toHaveAttribute('href', /calendar\.google\.com.*dates=20270601%2F20270604/)
+    const download = page.waitForEvent('download')
+    await choices.getByTestId('community-calendar-ics').click()
+    expect((await download).suggestedFilename()).toMatch(/\.ics$/)
+    await page.keyboard.press('Escape')
+
+    const following = page.getByRole('region', { name: 'Following' })
+    await expect(following.getByTestId('community-event')).toHaveCount(1)
+
+    // Follow a group: its meetings join Following on Events.
+    await page.getByRole('tab', { name: 'Groups' }).click()
+    await page.getByRole('button', { name: /^In person/ }).click()
+    await page.getByTestId('community-group').filter({ hasText: 'Chicago Actuarial Association' }).first().click()
+    await page.getByRole('dialog', { name: 'Chicago Actuarial Association' }).getByTestId('community-follow').click()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('region', { name: 'Following' }).getByTestId('community-group')).toHaveCount(1)
+    await page.getByRole('tab', { name: 'Events' }).click()
+    await expect(following.getByTestId('community-event').filter({ hasText: 'Chicago' })).not.toHaveCount(0)
+
+    // Following is kept across a reload, and goes on a calendar in one file.
+    await page.reload()
+    const all = page.waitForEvent('download')
+    await page.getByTestId('community-following-calendar').click()
+    expect((await all).suggestedFilename()).toBe('actuarial-events-i-follow.ics')
+  })
 })

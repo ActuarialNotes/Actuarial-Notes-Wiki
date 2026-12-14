@@ -66,6 +66,8 @@ const DEFAULT_HOSTS = [
   'www.ipcc.ch',
   // The Institute for Catastrophic Loss Reduction's homeowner guides.
   'www.iclr.org',
+  // The USDA Natural Resources Conservation Service's National Engineering Handbook.
+  'directives.nrcs.usda.gov',
 ];
 
 // A publisher that serves its PDFs through a download script rather than at a

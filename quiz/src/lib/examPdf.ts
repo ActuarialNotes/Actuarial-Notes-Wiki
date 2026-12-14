@@ -65,6 +65,8 @@ export const EXAM_PDF_HOSTS = [
   'www.ipcc.ch',
   // The Institute for Catastrophic Loss Reduction's homeowner guides.
   'www.iclr.org',
+  // The USDA Natural Resources Conservation Service's National Engineering Handbook.
+  'directives.nrcs.usda.gov',
 ]
 
 /**

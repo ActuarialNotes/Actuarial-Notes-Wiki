@@ -21,7 +21,7 @@ import { buildPastExamRows, examSourceLabel, PRACTICE_EXAM_LABEL, practiceExamQu
 import { PUBLISHER_ORDER, questionPublisher } from '@/lib/questionPublisher'
 import { examStatus } from '@/lib/examStatus'
 import { difficultyLevelsToParam, inDifficultyLevels } from '@/lib/quizDifficulty'
-import { formatPace, paceForExam } from '@/lib/quizTiming'
+import { formatPace, paceForExam, practiceExamSeconds } from '@/lib/quizTiming'
 import { estimateSeconds, formatEstimate, topicPills } from '@/lib/quizSetup'
 import {
   conceptLevels,
@@ -50,6 +50,7 @@ import {
 import {
   papersCountDetail,
   practiceExamDetail,
+  rowDuration,
   settingPills,
   toggleTopic,
   toggleTopicConcept,
@@ -432,7 +433,8 @@ export default function Landing() {
     return s === null ? null : formatEstimate(s)
   }
   const quizEstimate = estimateFor(quizPool, quizCount)
-  const practiceSeconds = estimateSeconds(practicePool, practiceCount)
+  // The row, its popup and the clock say one time (lib/quizTiming.ts).
+  const practiceSeconds = practiceExamSeconds(practicePool[0]?.exam, practiceCount)
 
   // The card's two buttons: the topics picked, and Settings.
   const pills = useMemo(
@@ -770,7 +772,7 @@ export default function Landing() {
         <PaperPopup
           title={PRACTICE_EXAM_LABEL}
           questionCount={practiceCount}
-          duration={practiceSeconds === null ? null : formatEstimate(practiceSeconds).replace('~', '')}
+          duration={practiceSeconds === null ? null : rowDuration(practiceSeconds)}
           note={practiceCount > 0
             ? `Drawn from the whole ${examLabel} bank, in the real paper's shape and mix of difficulty.`
             : 'This exam has no questions to draw a Practice Exam from yet.'}
@@ -786,7 +788,7 @@ export default function Landing() {
         <PaperPopup
           title={examSourceName}
           questionCount={practiceCount}
-          duration={practiceSeconds === null ? null : formatEstimate(practiceSeconds).replace('~', '')}
+          duration={practiceSeconds === null ? null : rowDuration(practiceSeconds)}
           note={`A Practice Exam drawn from the ${examLabel} bank. The published questions and solutions open here to read.`}
           documents={sampleLinks}
           documentSubtitle={examLabel}

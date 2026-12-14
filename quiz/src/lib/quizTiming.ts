@@ -105,6 +105,22 @@ export function timeAllowanceSeconds(
   return Math.round(total)
 }
 
+/**
+ * The time a **drawn Practice Exam** gets, the same figure on the Quiz
+ * screen's row, its popup and the clock. A paper paced by the point (Exam 5,
+ * ALTAM, ASTAM, F1PC) is drawn toward its point total and lands near it, not on
+ * it, so its time is the sitting's own (Exam 5: four hours) rather than the
+ * draw's points; a paper paced by the question gets its pace for each of
+ * `count` questions. Null with no pace on file. A past paper sat whole is not
+ * a draw: its clock is `timeAllowanceSeconds` of its own questions.
+ */
+export function practiceExamSeconds(exam: string | null | undefined, count: number): number | null {
+  const pace = paceForExam(exam)
+  if (!pace || count <= 0) return null
+  if (pace.per === 'point') return pace.minutes * 60
+  return Math.round(count * secondsPerUnit(pace))
+}
+
 /** "6:00 per question", "4:22 per point" — the pace as the settings menu says it. */
 export function formatPace(pace: ExamPace): string {
   return `${formatClock(Math.round(secondsPerUnit(pace)))} per ${pace.per}`

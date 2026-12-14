@@ -1,5 +1,7 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ABOUT_SECTIONS, aboutPath, aboutSection, nextAboutSection } from './about'
+import { ABOUT_SECTIONS, FACT_CHECK_AGENT, aboutPath, aboutSection, nextAboutSection } from './about'
 import { isYouRoute } from './you'
 import { deskPlace } from './viewTransition'
 
@@ -26,5 +28,12 @@ describe('about', () => {
     expect(isYouRoute('/you/about/how-its-made')).toBe(true)
     expect(deskPlace('/you/about')).toEqual({ tab: deskPlace('/you').tab, depth: 1 })
     expect(deskPlace('/you/about/what')).toEqual({ tab: deskPlace('/you').tab, depth: 2 })
+  })
+
+  it('names the fact-check agent by its real file and the version its checks are signed with', () => {
+    const root = join(__dirname, '../../..')
+    expect(existsSync(join(root, FACT_CHECK_AGENT.path))).toBe(true)
+    const script = readFileSync(join(root, 'scripts/verify_record.py'), 'utf8')
+    expect(script).toContain(`DEFAULT_AUTHOR = "agent:${FACT_CHECK_AGENT.name}-${FACT_CHECK_AGENT.version}"`)
   })
 })

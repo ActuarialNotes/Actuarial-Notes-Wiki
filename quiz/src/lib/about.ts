@@ -38,3 +38,15 @@ export function nextAboutSection(id: AboutSectionId): AboutSection | null {
   const i = ABOUT_SECTIONS.findIndex(s => s.id === id)
   return ABOUT_SECTIONS[i + 1] ?? null
 }
+
+/**
+ * The fact-check agent, as the About page names it: its definition in the
+ * repository and the version every check it writes is signed with
+ * (`agent:validate-v1`, `DEFAULT_AUTHOR` in scripts/verify_record.py).
+ * about.test.ts holds both to the repository.
+ */
+export const FACT_CHECK_AGENT = {
+  name: 'validate',
+  version: 'v1',
+  path: '.claude/agents/validate.md',
+} as const

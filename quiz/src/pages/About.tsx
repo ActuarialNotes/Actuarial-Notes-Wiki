@@ -10,9 +10,9 @@
 import type { ReactElement, ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { usePageLabel } from '@/hooks/useBack'
-import { ABOUT_SECTIONS, aboutPath, aboutSection, nextAboutSection, type AboutSectionId } from '@/lib/about'
+import { ABOUT_SECTIONS, FACT_CHECK_AGENT, aboutPath, aboutSection, nextAboutSection, type AboutSectionId } from '@/lib/about'
 import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3 } from '@/lib/mastery'
-import { VAULT_REPO_URL } from '@/lib/github'
+import { VAULT_REPO_URL, githubBlobUrl } from '@/lib/github'
 import { SETTINGS_PATH, YOU_PATH } from '@/lib/you'
 import { Row, YouScreen } from '@/components/you/rows'
 import { AboutVisual } from '@/components/about/AboutVisuals'
@@ -152,8 +152,11 @@ function FactCheckAgent() {
   return (
     <>
       <P>
-        Fact checks are run by an AI agent. It is started by hand, on one batch of pages at a time,
-        and never runs on a schedule.
+        Fact checks are run by an AI agent,{' '}
+        <a href={githubBlobUrl(FACT_CHECK_AGENT.path)} target="_blank" rel="noopener noreferrer" className={LINK}>
+          {FACT_CHECK_AGENT.name} {FACT_CHECK_AGENT.version}
+        </a>
+        . It is started by hand, on one batch of pages at a time, and never runs on a schedule.
       </P>
       <P>
         It starts with what is known to be wrong, then pages edited since they were checked, then

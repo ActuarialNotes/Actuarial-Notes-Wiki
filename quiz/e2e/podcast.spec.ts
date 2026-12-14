@@ -131,36 +131,31 @@ test('closing the player minimises it, and the episode plays on', async ({ page 
   await expect(player.getByRole('button', { name: 'Pause' })).toBeVisible()
 })
 
-test('the read-along shows the words being read', async ({ page }) => {
+test('the player opens on the read-along, the words being read', async ({ page }) => {
   await setUp(page)
   await page.goto('/dashboard')
   await page.getByTestId('podcast-play').click({ timeout: 30_000 })
   const panel = page.getByRole('dialog', { name: /Today's episode/ })
   await expect(panel.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 })
+  // No second screen: the words are in the player itself.
+  const readAlong = panel.getByTestId('podcast-read-along')
+  await expect(readAlong).toBeVisible()
+  await expect(panel.getByRole('button', { name: 'Read along' })).toHaveCount(0)
   // The first concept, held still so the test isn't racing three-second clips.
   await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').nth(1).getByRole('button').first().click()
   await panel.getByRole('button', { name: 'Pause' }).click()
-  await panel.getByRole('button', { name: 'Read along' }).click()
-  await expect(panel).toBeHidden()
-  const readAlong = page.getByTestId('podcast-read-along')
-  await expect(readAlong).toBeVisible()
-  const reader = page.getByRole('dialog').filter({ has: readAlong })
-  await expect(reader.locator('h2').first()).not.toHaveText('Intro')
   // The concept's name, its page's words, and the word at the playhead marked.
-  await expect(reader.locator('[data-tok]').first()).toBeVisible({ timeout: 10_000 })
-  await expect(reader.locator('.tts-tok--active')).toHaveCount(1)
-  await expect(reader.getByRole('button', { name: 'Read the whole page' })).toBeVisible()
+  await expect(readAlong.locator('[data-tok]').first()).toBeVisible({ timeout: 10_000 })
+  await expect(readAlong.locator('.tts-tok--active')).toHaveCount(1)
   await page.screenshot({ path: 'test-results/podcast-read-along.png' })
   // Back to the start: the intro's fixed sentence.
-  await readAlong.getByRole('button', { name: 'Chapters' }).click()
   await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').first().getByRole('button').click()
   await panel.getByRole('button', { name: 'Pause' }).click()
-  await panel.getByRole('button', { name: 'Read along' }).click()
-  await expect(reader).toContainText("Welcome to today's study session")
+  await expect(readAlong).toContainText("Welcome to today's study session")
   // The intro has the recorder's timings, and the word marked is the one they name.
-  await expect(reader.locator('.tts-tok--active')).toHaveText('plan.')
+  await expect(readAlong.locator('.tts-tok--active')).toHaveText('plan.')
   // Minimised, the pill stays.
-  await readAlong.getByRole('button', { name: 'Minimise the read-along' }).click()
-  await expect(readAlong).toBeHidden()
+  await panel.getByRole('button', { name: 'Minimise the player' }).click()
+  await expect(panel).toBeHidden()
   await expect(page.getByTestId('podcast-player').getByRole('button', { name: /^(Play|Pause)$/ })).toBeVisible()
 })

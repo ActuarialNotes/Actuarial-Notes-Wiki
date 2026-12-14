@@ -137,7 +137,7 @@ export function WeekRow({
           if (next !== shown) playSound('weekFlip')
           setShown(next)
         }}
-        className="flex min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:w-[340px] lg:flex-none [&::-webkit-scrollbar]:hidden"
+        className="flex min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {weeks.map((week, w) => (
           <div key={week[0].day} className="flex w-full shrink-0 snap-start justify-between overflow-hidden px-2.5 py-1.5" data-week={week[0].day}>

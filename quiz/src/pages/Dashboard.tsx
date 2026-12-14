@@ -519,6 +519,14 @@ export default function Dashboard() {
     </Suspense>
   ) : null
 
+  // The week row lives in the day's card, under its title (the days to pick
+  // a plan from); only the empty and loading cards leave it under them.
+  const weekRow = (
+    <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-2.5 -my-1.5', dim)} />
+  )
+  const weekInCard = !!(otherDay || vacationToday || session.view)
+  const weekOutside = weekInCard ? null : <div className={cn('pt-4', dim)}>{weekRow}</div>
+
   const sessionCard = otherDay && dayView ? (
     <SessionCard
       view={dayView}
@@ -532,6 +540,7 @@ export default function Dashboard() {
       expanded={wide}
       otherDay={{ title: dayTitle(shownDay), onToday: backToToday }}
       reading={otherDayReading}
+      week={weekRow}
     />
   ) : otherDay ? (
     <DayNoteCard
@@ -545,10 +554,11 @@ export default function Dashboard() {
         isVacation(shownDay),
       )}
       onToday={backToToday}
+      week={weekRow}
       upgradeTo={!isPro && !subscriptionLoading && shownDay > today ? upgradePath('plan') : undefined}
     />
   ) : vacationToday ? (
-    <VacationTodayCard onStudyAnyway={() => setStudyAnyway(true)} onEditPlan={() => setPlanPanel('plan')} />
+    <VacationTodayCard week={weekRow} onStudyAnyway={() => setStudyAnyway(true)} onEditPlan={() => setPlanPanel('plan')} />
   ) : session.view ? (
     <SessionCard
       view={session.view}
@@ -564,6 +574,7 @@ export default function Dashboard() {
       reading={todayReading}
       reveal={reveal}
       listen={podcast}
+      week={weekRow}
       pace={!isPro && !subscriptionLoading && !previewShown ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
   ) : session.empty ? (
@@ -697,7 +708,7 @@ export default function Dashboard() {
               <div className="w-full max-w-[460px] flex-1 basis-[380px]">
                 {debrief && <div className="mb-2.5">{debrief}</div>}
                 {outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}
-                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('pt-4', dim)} />
+                {weekOutside}
                 {classRow}
               </div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
@@ -755,7 +766,7 @@ export default function Dashboard() {
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
               {debrief && <div className="pt-4">{debrief}</div>}
               <div className="pt-4">{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
-              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
+              {weekOutside}
               {classRow}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} plan={planPart} />

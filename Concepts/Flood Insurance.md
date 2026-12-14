@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3cb9bcbed9b96f63fefa896661b5f58a12cd28a2db62021545daf1c4f74056fd
+  content_hash: sha256:5954ed8c54e5756006d3c3edc889b22dffe304173f472ba7a63bb8518eea1c93
   sources: []
   open_findings: 0
   open_critical: 0
@@ -14,6 +14,24 @@ verification:
 ![[Media/Figures/Flood_Insurance.svg|340]]
 
 **Flood Insurance** covers damage from overland water (river, coastal and surface flooding), as distinct from sewer backup or water escaping from plumbing. Until roughly 2015 residential overland flood was uninsurable in Canada. It was excluded from every homeowner policy, and losses were met by ad hoc government payments under [[Disaster Financial Assistance Arrangements|DFAA]].
+
+## Water damage and its three covers
+
+[[The State of the Flood Insurance Market in Canada (IBC - 2026)|IBC (2026)]] describes how a Canadian home policy splits water damage:
+
+| Cover | Pays for |
+| :--- | :--- |
+| The base home policy | Sudden and accidental water damage inside the home, such as a burst pipe |
+| Sewer backup, an optional add-on | Water or sewage backing up through sewers, drains or plumbing |
+| Overland flood, an optional add-on | Excessive rainfall or snowmelt, and lakes, rivers and other fresh water overflowing and entering the home |
+
+The two add-ons are [[Sewer Backup Coverage|sewer backup coverage]] and [[Overland Flood Coverage|overland flood coverage]]. Some insurers exclude coastal flooding from overland flood, and the term may refer to one product or several. For its 2024 Flood Survey, IBC counted as flood the damage from riverine and surface flooding and, where the policy covers it, seepage and groundwater, and left out sewer backup even where it is bundled with overland flood. Whether seepage and groundwater are covered is therefore read from each policy's wording.
+
+> [!example]- A river overflows into a home's basement while its washing machine hose also bursts. Which cover pays for each? {Example}
+> - River water overflowing and entering the home is overland flood, so it is paid only if the owner bought the overland flood add-on.
+> - The burst hose is sudden and accidental water damage inside the home, so the base home policy pays for it.
+
+Before 2013, overland flood insurance was largely unavailable to Canadian homeowners. By IBC's survey, about 94% of residential properties were eligible for it in 2024, and [[Insurance Take-Up|take-up]] rose from about 26% in 2017 to more than 70% in 2023.
 
 ## Why flood was uninsurable
 

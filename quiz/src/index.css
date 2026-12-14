@@ -2802,6 +2802,27 @@ summary .katex-display,
   .done-reveal .done-strike.line-through { background-size: 100% 1.5px; }
 }
 
+/* ── Feedback, read ──────────────────────────────────────────────────────
+   The feedback confirmation's mark (components/feedback/ReadMark.tsx): an
+   ink stroke runs along each line of the sheet in turn (`--read-delay`),
+   then the checkmark pops onto its corner. */
+@keyframes read-ink {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.read-mark .read-mark-ink {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: read-ink 260ms var(--paper-ease, ease-out) var(--read-delay, 0ms) forwards;
+}
+.read-mark .read-mark-check {
+  animation: done-pop 340ms var(--paper-ease, ease-out) var(--read-delay, 0ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-mark .read-mark-ink { animation: none; stroke-dashoffset: 0; }
+  .read-mark .read-mark-check { animation: none; }
+}
+
 /* ── Fact Check on the page ────────────────────────────────────────────────
    The article's text marked by its fact-check record (lib/factCheckMarks.ts,
    components/wiki/FactCheckLayer.tsx): green checked, yellow not checked since

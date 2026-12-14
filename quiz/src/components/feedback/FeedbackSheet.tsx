@@ -18,6 +18,7 @@ import {
   type FeedbackKind,
 } from '@/lib/feedback'
 import { cn } from '@/lib/utils'
+import { ReadMark } from './ReadMark'
 
 // Outlined fields on the ground (style guide §13.1).
 const FIELD =
@@ -54,12 +55,25 @@ export default function FeedbackSheet({ onClose }: { onClose: () => void }) {
   }
 
   if (status === 'sent') {
+    const kindLabel = FEEDBACK_KINDS.find(k => k.value === kind)?.label
     return (
       <Popup onClose={onClose} labelledBy={titleId}>
-        <PopupTitle id={titleId}>Thank you</PopupTitle>
-        <p className="text-[16px] leading-normal" data-testid="feedback-sent">
+        <div className="flex justify-center pt-1">
+          <ReadMark />
+        </div>
+        <PopupTitle id={titleId} className="text-center">Thank you</PopupTitle>
+        <p className="text-center text-[16px] leading-normal" data-testid="feedback-sent">
           We received your message{user || draft.email ? ' and will reply by email' : ''}.
         </p>
+        <figure className="rounded-[14px] border border-border px-3.5 py-3" data-testid="feedback-sent-message">
+          <figcaption className="mb-1.5 text-[13px] font-semibold">{kindLabel}</figcaption>
+          <blockquote className="max-h-48 overflow-y-auto whitespace-pre-wrap break-words text-[15px] leading-normal">
+            {body.trim()}
+          </blockquote>
+          {draft.page && (
+            <p className="mt-2 break-all font-mono text-[13px]">{draft.page}</p>
+          )}
+        </figure>
         <Button size="main" className="w-full" onClick={onClose}>Done</Button>
       </Popup>
     )

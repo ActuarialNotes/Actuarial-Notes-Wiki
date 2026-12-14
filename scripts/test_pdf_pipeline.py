@@ -1549,6 +1549,11 @@ class TestFurnitureAndReflow(unittest.TestCase):
         # `age-\nto-age` is one compound broken at a real hyphen, not a wrap.
         self.assertEqual(px.reflow_block("age-\nto-age factors"), "age-to-age factors")
 
+    def test_reflow_keeps_a_listed_compound_whole(self):
+        # CIA F1PC June 2025, Q5: "a per-\noccurrence limit" read as "peroccurrence".
+        self.assertEqual(px.reflow_block("a per-\noccurrence limit"), "a per-occurrence limit")
+        self.assertEqual(px.reflow_block("their per-\nformance"), "their performance")
+
     def test_columnar_lines_become_a_table(self):
         md = px.columnar_table([
             "Policy   Number of Vehicles   Effective Date",

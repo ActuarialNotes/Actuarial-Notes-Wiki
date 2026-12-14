@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aboutRows, sourceRows } from './sittingInfo'
+import { aboutRows, factKind, sourceRows } from './sittingInfo'
 
 describe('aboutRows', () => {
   it('puts the fee first and sends a long value under its label', () => {
@@ -23,5 +23,20 @@ describe('sourceRows', () => {
     const four = sourceRows([src('a'), src('b'), src('c'), src('d')], false)
     expect([four.shown.length, four.hidden]).toEqual([2, 2])
     expect(sourceRows([src('a'), src('b'), src('c'), src('d')], true).shown).toHaveLength(4)
+  })
+})
+
+describe('factKind', () => {
+  it('reads the kind of fact off its label', () => {
+    expect([
+      'Fee', 'Fees', 'Exam', 'Questions', 'Exam question types', 'Length', 'Time', 'Format', 'Sat as',
+      'Delivery', 'Exam delivery', 'Course', 'Test window', 'Offered', 'Grades', 'Exam result',
+      'Unofficial result', 'Access', 'Eligibility', 'Credit', 'Apply', 'Project', 'Places',
+    ].map(factKind)).toEqual([
+      'fee', 'fee', 'questions', 'questions', 'questions', 'length', 'length', 'format', 'format',
+      'delivery', 'delivery', 'course', 'window', 'window', 'results', 'results',
+      'results', 'access', 'eligibility', 'credit', 'apply', 'project', 'places',
+    ])
+    expect(factKind('Something new')).toBe('other')
   })
 })

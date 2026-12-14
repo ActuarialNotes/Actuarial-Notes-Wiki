@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 // The panel's Report button reaches Supabase through the report modal.
 vi.mock('@/lib/supabase', () => ({ supabase: {} }))
 
-import { EntryDetail } from './FactCheckPanel'
+import { EntryDetail, SentReports } from './FactCheckPanel'
 import { FactCheckSection } from './FactCheckSection'
 import { summarizeLog } from '@/lib/verification'
 import { parseVerificationLog } from '@/lib/verificationParse'
@@ -112,5 +112,45 @@ describe('FactCheckSection', () => {
     expect(open).toContain('aria-expanded="true"')
     expect(open).toContain('1 major · 1 minor')
     expect(open).toContain('<p>row</p>')
+  })
+})
+
+describe('SentReports', () => {
+  const report = {
+    id: 'r1',
+    contentPath: 'questions/exam-pa/pa-an-001.md',
+    category: 'wrong answer' as const,
+    body: 'I get C, not B.',
+    reporterName: null,
+    createdAt: '2026-12-14T07:35:00Z',
+    inLog: false,
+  }
+
+  it('lists a sent report straight away, tagged Being reviewed', () => {
+    const html = renderToStaticMarkup(<SentReports reports={[report]} />)
+    expect(html).toContain('Your reports')
+    expect(html).toContain('Being reviewed')
+    expect(html).toContain('Wrong answer')
+    expect(html).toContain('I get C, not B.')
+    expect(html).toContain('14 Dec 2026 · Anonymous')
+  })
+
+  it('gives a waiting report an estimate and a bar, and a recorded one neither', () => {
+    const waiting = renderToStaticMarkup(
+      <SentReports reports={[report]} now={new Date('2026-12-16T07:35:00Z')} />)
+    expect(waiting).toContain('Estimated · About 5 days left')
+    expect(waiting).toContain('role="progressbar"')
+    const recorded = renderToStaticMarkup(<SentReports reports={[{ ...report, inLog: true }]} />)
+    expect(recorded).not.toContain('progressbar')
+  })
+
+  it('says In the record once the report is in the log', () => {
+    const html = renderToStaticMarkup(<SentReports reports={[{ ...report, inLog: true }]} />)
+    expect(html).toContain('In the record')
+    expect(html).not.toContain('Being reviewed')
+  })
+
+  it('draws nothing when the reader has sent none', () => {
+    expect(renderToStaticMarkup(<SentReports reports={[]} />)).toBe('')
   })
 })

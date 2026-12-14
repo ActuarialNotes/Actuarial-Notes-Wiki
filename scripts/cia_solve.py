@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""
+cia_solve.py — Actuarial Notes' own solutions to the parts of a CIA paper that
+the CIA published no answer for.
+
+The CIA prints a participant's passing answer where it has one and "No
+solutions deemed sufficient were available." where it has none, so a reader
+can't grade those parts. Each has a solution written for it here, labelled as
+Actuarial Notes' and unchecked by a person until someone checks it, and kept to
+the vault's two rules for written content (docs/pdf-question-pipeline.md and
+the question-writer skill):
+
+- **No figure is typed.** A calculation part has a *solver* in this file that
+  reads the question's own tables (the markdown `cia_extract.py` placed in the
+  stem, itself moved cell by cell from the CIA's workbook) and computes every
+  figure; the solution's words are a template whose figures are placeholders
+  (`{premium:,.2f}`) filled from the solver's results. The last step of a
+  rate goes through the app's own calculator engine
+  (`quiz/api/_tools/engine.js`, the Tools page's and the AI connector's), and
+  the solution links that run so a reader can open it. `stray_figures` refuses
+  a template that types a number the question doesn't print.
+- **Nothing is claimed without a source.** A written part's solution names the
+  documents it rests on (`sources`), each one the fact check can fetch.
+
+The solutions sidecar is `scripts/cia_solutions/<manifest id>.json`, keyed
+`q<n><part>` like the translations and error notes:
+
+    {"q7a": {"reviewed": false, "solver": "f1pc_2025_q7a",
+             "md": "… {premium:,.2f} …", "sources": [{"title": …, "url": …, "locator": …}]}}
+
+`cia_extract.py` renders it under the CIA's "No solutions…" line. Run on its
+own, this prints each solution as it would render:
+
+    python3 scripts/cia_solve.py --source cia-f1pc-june-2025-paper --questions questions/exam-f1pc
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+ENGINE = REPO / "quiz" / "api" / "_tools" / "engine.js"
+SITE = "https://quiz.actuarialnotes.com"
+
+
+# ─── Reading the question's tables ────────────────────────────────────────────
+
+def md_tables(text: str) -> list[list[list[str]]]:
+    """Every GFM table in `text`, as rows of cells (the header row first, the rule dropped)."""
+    tables, cur = [], []
+    for line in text.splitlines() + [""]:
+        s = line.strip()
+        if s.startswith("|") and s.endswith("|"):
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", s[1:-1])]
+            if not all(re.fullmatch(r":?-{3,}:?", c) for c in cells if c):
+                cur.append(cells)
+        elif cur:
+            tables.append(cur)
+            cur = []
+    return tables
+
+
+def number(cell: str) -> float | None:
+    """A cell's figure as printed: `$1,000,000`, `7,723.52`, `84567`; None for words."""
+    m = re.fullmatch(r"\\?\$?\s*(-?[\d,]*\.?\d+)\s*%?", cell.strip())
+    return float(m.group(1).replace(",", "")) if m else None
+
+
+def percent(cell: str) -> float:
+    """A rate as the sheet prints it: `5%` is 0.05."""
+    value = number(cell)
+    if value is None or not cell.strip().endswith("%"):
+        raise ValueError(f"not a percentage: {cell!r}")
+    return value / 100
+
+
+def table_with(text: str, *headings: str) -> list[list[str]]:
+    """The first table whose header holds every heading (case folded): its first
+    two rows, since a sheet's table often carries its title above the columns."""
+    for t in md_tables(text):
+        head = " ".join(t[0] + (t[1] if len(t) > 1 else [])).lower()
+        if all(h.lower() in head for h in headings):
+            return t
+    raise ValueError(f"no table headed {headings}")
+
+
+# ─── The app's calculator engine ──────────────────────────────────────────────
+
+def engine(tool_id: str, tool_input: dict) -> dict:
+    """One run of a Tools calculator: its values and the address that opens the run in the app."""
+    script = (
+        "const [id, input] = JSON.parse(process.argv[1]);"
+        f"import({json.dumps(ENGINE.as_uri())}).then(m => {{"
+        "  const spec = m.toolById(id);"
+        "  const r = m.runTool(spec, input);"
+        "  process.stdout.write(JSON.stringify({values: r.values, warnings: r.warnings,"
+        "    path: m.runPath(m.toolSlug(spec), input, spec.area)}));"
+        "});"
+    )
+    out = subprocess.run(["node", "--input-type=module", "-e", script, json.dumps([tool_id, tool_input])],
+                         capture_output=True, text=True, check=True)
+    res = json.loads(out.stdout)
+    return {"values": res["values"], "warnings": res["warnings"], "url": SITE + res["path"]}
+
+
+# ─── Solvers: F1PC June 2025 ──────────────────────────────────────────────────
+
+def _claims(text: str) -> list[tuple[float, int]]:
+    t = table_with(text, "Claim number", "Reported amount", "Loss year")
+    return [(number(r[1]), int(number(r[2]))) for r in t[1:] if number(r[1]) is not None]
+
+
+def _given(text: str, pattern: str) -> float:
+    """A figure the question states in words, read off its text: `pattern` has one group."""
+    m = re.search(pattern, text, re.I | re.S)
+    if not m:
+        raise ValueError(f"the question does not state {pattern!r}")
+    return float(m.group(1).replace(",", ""))
+
+
+def _q7_terms(text: str) -> dict:
+    return {
+        "retention": _given(text, r"maximum amount of \\?\$([\d,]+) per claim"),
+        "alae": _given(text, r"ALAE estimated at ([\d.]+)% of ground-up") / 100,
+        "variable": _given(text, r"variable and represent ([\d.]+)% of the premium") / 100,
+        "profit": _given(text, r"profit and contingencies factor on self-insured retention policies is set to ([\d.]+)%") / 100,
+        "doubled": _given(text, r"In January (\d{4}).{0,120}?doubled"),
+    }
+
+
+def _sir_layer(claims: list[tuple[float, int]], terms: dict, trend: float = 1.0) -> dict:
+    """The excess layer at current exposure: years before the doubling count twice."""
+    years = sorted({y for _, y in claims})
+    rows, tot_x, tot_gu, tot_n = [], 0.0, 0.0, 0
+    for y in years:
+        weight = 2 if y < terms["doubled"] else 1
+        amounts = [a * trend for a, yy in claims if yy == y]
+        over = [a for a in amounts if a > terms["retention"]]
+        excess = sum(a - terms["retention"] for a in over)
+        gu = sum(over)
+        rows.append((y, len(amounts), len(over), excess, gu, weight))
+        tot_x += weight * excess
+        tot_gu += weight * gu
+        tot_n += 1
+    return {"years": rows, "excess": tot_x / tot_n, "ground_up": tot_gu / tot_n, "n_years": tot_n}
+
+
+def _sir_table(layer: dict, retention: float) -> str:
+    lines = ["| Loss year | Claims | Above the retention | Excess of the retention | Their ground-up losses | Exposure weight |",
+             "|---|---:|---:|---:|---:|---:|"]
+    for y, n, k, x, gu, w in layer["years"]:
+        lines.append(f"| {y} | {n} | {k} | {x:,.2f} | {gu:,.2f} | {w} |")
+    return "\n".join(lines)
+
+
+def f1pc_2025_q7a(text: str) -> dict:
+    terms = _q7_terms(text)
+    layer = _sir_layer(_claims(text), terms)
+    alae = terms["alae"] * layer["ground_up"]
+    run = engine("ratemaking.pure_premium_method", {
+        "pure_premium": round(layer["excess"] + alae, 2), "fixed": 0,
+        "variable": terms["variable"], "profit": terms["profit"]})
+    all_gu = sum(a * (2 if y < terms["doubled"] else 1) for a, y in _claims(text)) / layer["n_years"]
+    alt = (layer["excess"] + terms["alae"] * all_gu) / (1 - terms["variable"] - terms["profit"])
+    return {**terms, "table": _sir_table(layer, terms["retention"]), "excess": layer["excess"],
+            "ground_up": layer["ground_up"], "alae_cost": alae, "loss_cost": layer["excess"] + alae,
+            "plr": 1 - terms["variable"] - terms["profit"], "premium": run["values"]["indicated_rate"],
+            "premium_all_alae": alt, "run": run["url"], "n_years": layer["n_years"],
+            "first_year": layer["years"][0][0], "last_year": layer["years"][-1][0]}
+
+
+def f1pc_2025_q7c(text: str) -> dict:
+    terms = _q7_terms(text)
+    trend = 1 + _given(text, r"claim costs are expected to increase by ([\d.]+)% annually") / 100
+    base = f1pc_2025_q7a(text)
+    layer = _sir_layer(_claims(text), terms, trend)
+    alae = terms["alae"] * layer["ground_up"]
+    run = engine("ratemaking.pure_premium_method", {
+        "pure_premium": round(layer["excess"] + alae, 2), "fixed": 0,
+        "variable": terms["variable"], "profit": terms["profit"], "current": round(base["premium"], 2)})
+    v = run["values"]
+    return {**terms, "trend": trend, "trend_pct": (trend - 1) * 100, "table": _sir_table(layer, terms["retention"]),
+            "excess": layer["excess"], "ground_up": layer["ground_up"], "alae_cost": alae,
+            "loss_cost": layer["excess"] + alae, "premium": v["indicated_rate"],
+            "premium_2025": base["premium"], "change_pct": v["indicated_change"] * 100,
+            "excess_2025": base["excess"], "excess_change_pct": (layer["excess"] / base["excess"] - 1) * 100,
+            "run": run["url"]}
+
+
+def _q8_coefficients(text: str) -> dict:
+    loc = table_with(text, "Location", "Coefficient")
+    mat = table_with(text, "Material", "Coefficient")
+    out = {"intercept": next(number(r[1]) for r in mat if r[0].lower().startswith("intercept"))}
+    for r in loc[1:]:
+        out[r[0][0]] = number(r[1])
+    for r in mat[1:]:
+        if len(r[0]) == 1:
+            out[r[0]] = number(r[1])
+    return out
+
+
+def f1pc_2025_q8b(text: str) -> dict:
+    c = _q8_coefficients(text)
+    up = 1 + _given(text, r"increase by (\d+)% when compared") / 100
+    lines = ["| Location | Material | Probability now | Probability next year (× " + f"{up:g}" + ") | Intercept that gives it | With the intercept moved by ln(" + f"{up:g}" + ") |",
+             "|---|---|---:|---:|---:|---:|"]
+    shifted = c["intercept"] + math.log(up)
+    rows = {}
+    for loc in ("A", "B"):
+        for mat in ("D", "E", "F"):
+            eta = c["intercept"] + c[loc] + c[mat]
+            p = 1 / (1 + math.exp(-eta))
+            target = up * p
+            b0 = math.log(target / (1 - target)) - c[loc] - c[mat]
+            approx = 1 / (1 + math.exp(-(shifted + c[loc] + c[mat])))
+            rows[loc + mat] = (p, target, b0, approx)
+            lines.append(f"| {loc} | {mat} | {p:.5f} | {target:.5f} | {b0:.4f} | {approx:.5f} |")
+    p, target, b0, approx = rows["AE"]
+    return {"up": up, "up_pct": (up - 1) * 100, "intercept": c["intercept"], "shifted": shifted,
+            "ln_up": math.log(up), "table": "\n".join(lines), "p_ae": p, "target_ae": target,
+            "b0_ae": b0, "approx_ae": approx, "approx_rise_pct": (approx / p - 1) * 100,
+            "b0_min": min(r[2] for r in rows.values()), "b0_max": max(r[2] for r in rows.values())}
+
+
+def _loss_bands(text: str) -> list[tuple[float, float | None, int, float, float]]:
+    t = table_with(text, "Claim counts", "Total losses", "ALAE")
+    out = []
+    for r in t[1:]:
+        lo, hi = number(r[0]), number(r[2])
+        if lo is None or number(r[3]) is None:
+            continue
+        out.append((lo, hi, int(number(r[3])), number(r[4]), number(r[5])))
+    return out
+
+
+def f1pc_2025_q8d(text: str) -> dict:
+    other = table_with(text, "Other relevant information")
+    ulae = next(percent(r[-1]) for r in other if r[0].lower().startswith("unallocated loss adjustment"))
+    bands = _loss_bands(text)
+    n = sum(b[2] for b in bands)
+    ground_up = sum(b[3] for b in bands)
+    alae = sum(b[4] for b in bands)
+
+    def las(limit: float) -> float:
+        # Uncensored, and every band ends at a multiple of 100,000, so a band lies wholly below or above.
+        return (sum(b[3] for b in bands if b[1] is not None and b[1] <= limit)
+                + limit * sum(b[2] for b in bands if b[1] is None or b[1] > limit)) / n
+
+    out = {"n": n, "alae_avg": alae / n, "ulae_rate": ulae, "ground_up_avg": ground_up / n}
+    lae = alae / n + ulae * ground_up / n
+    out["lae_avg"] = lae
+    rows = ["| House value (limit) | Limited average severity | ALAE and ULAE per claim | Severity with LAE | ILF | ILF, losses alone |",
+            "|---:|---:|---:|---:|---:|---:|"]
+    base = None
+    for name, limit in (("1m", 1_000_000), ("15m", 1_500_000), ("2m", 2_000_000)):
+        s = las(limit)
+        base = base or (s, s + lae)
+        out[f"las_{name}"] = s
+        out[f"ilf_{name}"] = (s + lae) / base[1]
+        out[f"ilf_loss_{name}"] = s / base[0]
+        rows.append(f"| {limit:,.0f} | {s:,.2f} | {lae:,.2f} | {s + lae:,.2f} | {out[f'ilf_{name}']:.4f} | {out[f'ilf_loss_{name}']:.4f} |")
+    out["table"] = "\n".join(rows)
+    return out
+
+
+SOLVERS = {
+    "f1pc_2025_q7a": f1pc_2025_q7a,
+    "f1pc_2025_q7c": f1pc_2025_q7c,
+    "f1pc_2025_q8b": f1pc_2025_q8b,
+    "f1pc_2025_q8d": f1pc_2025_q8d,
+}
+
+
+# ─── Rendering ────────────────────────────────────────────────────────────────
+
+PLACEHOLDER_RE = re.compile(r"\{(\w+)(?::[^}]*)?\}")
+FIGURE_RE = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
+
+
+def _norm(fig: str) -> str:
+    return fig.replace(",", "").rstrip("0").rstrip(".") if "." in fig else fig.replace(",", "")
+
+
+def stray_figures(template: str, question: str) -> list[str]:
+    """Numbers the template types itself that the question doesn't print (1 to 10 aside: counts and steps)."""
+    printed = {_norm(f) for f in FIGURE_RE.findall(question)}
+    bare = PLACEHOLDER_RE.sub(" ", re.sub(r"\]\([^)]*\)", "]", template))
+    return [f for f in FIGURE_RE.findall(bare)
+            if _norm(f) not in printed and not (f.isdigit() and int(f) <= 10)]
+
+
+def solution_note(reviewed: bool, computed: bool) -> str:
+    who = "checked by a person" if reviewed else "not yet checked by a person"
+    how = " Its figures are computed from the question's own data, not typed." if computed else ""
+    return f"*Solution by Actuarial Notes ({who}). The CIA published no answer to this part.{how}*"
+
+
+def render(entry: dict, question: str, key: str, warnings: list[str]) -> str | None:
+    """A solution's markdown, its figures filled in; None (with a warning) when it can't be trusted."""
+    md = entry.get("md", "").strip()
+    if not md:
+        return None
+    sources = entry.get("sources") or []
+    # A figure a cited source's title or locator prints (a section number, a year) is the source's.
+    stray = stray_figures(md, question + "\n" + " ".join(f"{x.get('title', '')} {x.get('locator', '')}" for x in sources))
+    if stray:
+        warnings.append(f"{key}: the solution types figures the question doesn't print: {stray[:6]}; left out")
+        return None
+    solver = entry.get("solver")
+    if solver:
+        try:
+            md = md.format_map(SOLVERS[solver](question))
+        except (KeyError, ValueError) as e:
+            warnings.append(f"{key}: solver {solver} failed ({e}); left out")
+            return None
+    if sources:
+        cited = "; ".join(
+            f"[{s['title']}]({s['url']})" + (f", {s['locator']}" if s.get("locator") else "") for s in sources)
+        md = f"{md}\n\nSources: {cited}."
+    return f"{solution_note(bool(entry.get('reviewed')), bool(solver))}\n\n{md}"
+
+
+def question_text(md: str) -> str:
+    """A question file's stem and part prompts: the explanations, and the frontmatter, cut out."""
+    body = re.sub(r"\A---\n.*?\n---\n", "", md, flags=re.S)
+    return re.sub(r"### Explanation\n.*?(?=^## Part |\Z)", "", body, flags=re.S | re.M)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--source", required=True)
+    ap.add_argument("--questions", type=Path, required=True, help="the bank folder the paper was written to")
+    args = ap.parse_args(argv)
+    entries = json.loads((HERE / "cia_solutions" / f"{args.source}.json").read_text(encoding="utf-8"))
+    warnings: list[str] = []
+    for key, entry in entries.items():
+        num = re.match(r"q(\d+)", key).group(1)
+        path = next(args.questions.glob(f"*-q{num}.md"))
+        question = question_text(path.read_text(encoding="utf-8"))
+        print(f"===== {key}\n{render(entry, question, key, warnings)}\n")
+    for w in warnings:
+        print(f"warning: {w}", file=sys.stderr)
+    return 1 if warnings else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

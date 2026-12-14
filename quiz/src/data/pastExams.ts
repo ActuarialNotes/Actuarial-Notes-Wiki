@@ -117,6 +117,13 @@ export const PAST_EXAM_SITTINGS: PastExamSitting[] = [
   { exam: 'Exam 6U', year: 2013, session: 'Fall' },
   { exam: 'Exam 6U', year: 2012, session: 'Fall' },
 
+  // ── CIA Exam F1PC ─── FCIA Exam 1, property and casualty. The CIA publishes
+  //    its papers from October 2024: that one with no solutions, June 2025
+  //    with its participants' sample solutions (docs/question-sources.md,
+  //    Appendix C). October is filed Fall, June Spring ───────────────────────
+  { exam: 'Exam F1PC', year: 2025, session: 'Spring' },
+  { exam: 'Exam F1PC', year: 2024, session: 'Fall' },
+
   // ── CAS Exam 7 ─── sat once a year, in the spring. Released papers run from
   //    May 2012, the first with an Examiner's Report, to Spring 2019. Their
   //    ERM questions now sit in the Exam 9 bank (`originally_exam`), so a

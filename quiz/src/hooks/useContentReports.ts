@@ -12,10 +12,18 @@
 // follow-up. The account identity never reaches the log: a report is credited
 // to the reader's display name, or to nobody if they report anonymously.
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/hooks/useAuth'
-import { REPORT_MAX_LENGTH, reportCreditName, type ReportCategory } from '@/lib/reportIssue'
+import {
+  REPORT_MAX_LENGTH,
+  reportCreditName,
+  sentReportFromRow,
+  withSentReport,
+  type ContentReportRow,
+  type ReportCategory,
+  type SentReport,
+} from '@/lib/reportIssue'
 
 export interface ContentReportDraft {
   contentPath: string
@@ -26,7 +34,8 @@ export interface ContentReportDraft {
 }
 
 export interface UseContentReportsResult {
-  submit: (draft: ContentReportDraft) => Promise<void>
+  /** Resolves to the report as sent, or null when it wasn't. */
+  submit: (draft: ContentReportDraft) => Promise<SentReport | null>
   submitting: boolean
   error: string | null
   submitted: boolean
@@ -55,31 +64,95 @@ export function useContentReports(): UseContentReportsResult {
   const submit = useCallback(async (draft: ContentReportDraft) => {
     if (!user) {
       setError('Sign in to report an issue.')
-      return
+      return null
     }
-    const body = draft.body.trim()
+    const body = draft.body.trim().slice(0, REPORT_MAX_LENGTH)
     if (!body) {
       setError('Tell us what looks wrong.')
-      return
+      return null
     }
+    const reporterName = draft.anonymous ? null : creditName
     setSubmitting(true)
     setError(null)
     try {
-      const { error: insertError } = await supabase.from('content_reports').insert({
+      // Read the row back (the reader may select their own) so the panel can
+      // list it at once with its real id and time.
+      const { data, error: insertError } = await supabase.from('content_reports').insert({
         content_path: draft.contentPath,
         user_id: user.id,
-        reporter_name: draft.anonymous ? null : creditName,
-        body: body.slice(0, REPORT_MAX_LENGTH),
+        reporter_name: reporterName,
+        body,
         severity: draft.category ?? null,
-      })
+      }).select(REPORT_COLUMNS).single()
       if (insertError) throw insertError
       setSubmitted(true)
+      return data
+        ? sentReportFromRow(data as ContentReportRow)
+        : {
+            id: `local-${Date.now()}`,
+            contentPath: draft.contentPath,
+            category: draft.category ?? null,
+            body,
+            reporterName,
+            createdAt: new Date().toISOString(),
+            inLog: false,
+          }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not send that report. Try again.')
+      return null
     } finally {
       setSubmitting(false)
     }
   }, [user, creditName])
 
   return { submit, submitting, error, submitted, reset, canReport: Boolean(user), creditName }
+}
+
+const REPORT_COLUMNS = 'id, content_path, severity, body, reporter_name, created_at, synced_to_log'
+
+export interface UseSentReportsResult {
+  reports: SentReport[]
+  /** List a report the moment it is sent, ahead of any reload. */
+  add: (report: SentReport) => void
+}
+
+/**
+ * The reports this reader has sent about one page, newest first, each with
+ * where it stands (`sentReportStatus`). Nobody else's: the table's select
+ * policy returns a reader's own rows only. Empty for a visitor.
+ */
+export function useSentReports(contentPath: string): UseSentReportsResult {
+  const { user } = useAuth()
+  const userId = user?.id ?? null
+  const [reports, setReports] = useState<SentReport[]>([])
+
+  useEffect(() => {
+    setReports([])
+    if (!userId) return
+    let cancelled = false
+    void (async () => {
+      try {
+        const { data, error } = await supabase
+          .from('content_reports')
+          .select(REPORT_COLUMNS)
+          .eq('user_id', userId)
+          .eq('content_path', contentPath)
+          .order('created_at', { ascending: false })
+          .limit(20)
+        if (cancelled || error || !data) return
+        const fetched = (data as ContentReportRow[]).map(sentReportFromRow)
+        // A report sent while this was loading stays listed.
+        setReports((current) => current.reduce(withSentReport, fetched))
+      } catch {
+        // The list is a courtesy; the report itself is safe in the table.
+      }
+    })()
+    return () => { cancelled = true }
+  }, [userId, contentPath])
+
+  const add = useCallback((report: SentReport) => {
+    setReports((current) => withSentReport(current, report))
+  }, [])
+
+  return { reports, add }
 }

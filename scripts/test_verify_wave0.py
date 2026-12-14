@@ -128,6 +128,35 @@ In force = 400.
 """
 
 
+class ZipMemberTests(unittest.TestCase):
+    URL = "https://example.org/dl.php?p=1&fid=2"
+
+    def test_a_member_address_round_trips(self) -> None:
+        address = S.member_url(self.URL, "June 2025 F1PC Exam.pdf")
+        self.assertEqual(address, self.URL + "#member=June%202025%20F1PC%20Exam.pdf")
+        self.assertEqual(S.split_member(address), (self.URL, "June 2025 F1PC Exam.pdf"))
+        self.assertEqual(S.split_member(self.URL), (self.URL, None))
+        self.assertEqual(S.split_member(self.URL + "#page=3"), (self.URL + "#page=3", None))
+
+    def test_a_member_is_cached_as_a_document_of_its_own(self) -> None:
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = S.source_dir(self.URL, root)
+            folder.mkdir(parents=True)
+            with zipfile.ZipFile(folder / "source.bin", "w") as z:
+                z.writestr("notes.html", "<html><body><p>Per-occurrence limit</p></body></html>")
+            (folder / "meta.json").write_text(json.dumps({
+                "url": self.URL, "final_url": self.URL, "sha256": "abc", "kind": "other",
+                "file": "source.bin", "pages": 0}), encoding="utf-8")
+            members = S.zip_members(self.URL, root)
+            self.assertEqual(members, [S.member_url(self.URL, "notes.html")])
+            meta = S.fetch(members[0], root=root)
+            self.assertEqual((meta["kind"], meta["member"], meta["container_sha256"]),
+                             ("html", "notes.html", "abc"))
+            self.assertIn("Per-occurrence", S.read_pages(members[0], root=root)[0][1])
+
+
 class PaperTests(unittest.TestCase):
     def test_the_paper_table_is_read_from_the_apps_links(self) -> None:
         text = """
@@ -142,6 +171,12 @@ class PaperTests(unittest.TestCase):
             ("Exam 5", "2019", "fall"): "https://www.casact.org/f19-5.pdf",
             ("Exam MAS-II", "2018", "fall"): "https://www.casact.org/masii.pdf",
         })
+
+    def test_a_cia_paper_comes_from_the_manifest(self) -> None:
+        papers = P.manifest_papers()
+        self.assertIn(("Exam F1PC", "2025", "spring"), papers)
+        self.assertIn(("Exam F1PC", "2024", "fall"), papers)
+        self.assertTrue(all(k[0].startswith("Exam ") for k in papers))
 
     def test_every_dated_question_in_the_vault_has_a_paper(self) -> None:
         """A packet is keyed by paper; a dated question with no paper in the app's
@@ -344,6 +379,29 @@ Calculate the 2015 total investment gain for the Homeowners line of business.
 
 
 class ReverseDiffTests(unittest.TestCase):
+    def test_a_part_lead_is_left_to_the_heading(self) -> None:
+        pages = {2: "(a) (2 points) Outline four questions regarding the loss-amount data provided"}
+        stems = ["## Part a (2 points)\n\nOutline four questions regarding the loss-amount data provided"]
+        self.assertEqual(P.missing_booklet_lines(pages, [P.diffable(s) for s in stems]), [])
+
+    def test_figures_the_paper_leaves_to_a_workbook_are_found_there(self) -> None:
+        loc = {"pages": [11], "missing_numbers": ["7723.52", "2020"], "all_missing_words": ["reported"],
+               "missing_words": ["reported"], "word_recall": 0.9, "stem_words": 10, "verdict": "diverges"}
+        out = P.with_extra(loc, {1001: "Reported amount | 7,723.52 | 2020"})
+        self.assertEqual((out["verdict"], out["missing_numbers"], out["extra_pages"]), ("clean", [], [1001]))
+        self.assertEqual(P.with_extra(loc, {1001: "nothing here"})["verdict"], "check")
+
+    def test_a_workbook_row_the_question_dropped_is_found(self) -> None:
+        sheet = ("## F1PC Q8c\n | F1PC Question 8 (7 points)\n"
+                 " | c) (2 points) Calculate the indicated premium.\n"
+                 " |  | 12 - Ult | 1.200\n"
+                 " |  | Expenses (as a % of the premium) |  |  | 15%\n")
+        kept = "Calculate the indicated premium.\n\n| 12-Ult | 1.200 |"
+        gaps = P.workbook_gaps({1014: sheet}, {8: kept})
+        self.assertEqual([g["line"] for g in gaps[8]], ["Expenses (as a % of the premium) |  |  | 15%"])
+        fixed = kept + "\n\n| Expenses (as a % of the premium) | 15% |"
+        self.assertEqual(P.workbook_gaps({1014: sheet}, {8: fixed}), {})
+
     def test_a_booklet_line_the_file_dropped_is_found(self) -> None:
         stem = P.diffable(P.blind_stem(Q11_BEFORE))
         # The one-way diff calls it clean: every word the file kept is on the page.

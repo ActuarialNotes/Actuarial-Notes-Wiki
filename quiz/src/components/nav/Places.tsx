@@ -8,7 +8,7 @@
 
 import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ChevronDown, ChevronLeft, Plus } from 'lucide-react'
+import { ChevronDown, ChevronLeft, MessageSquare, Plus } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
 import { ProBadge, NAME_PILL } from '@/components/ProBadge'
@@ -19,6 +19,7 @@ import { backLabel, type Back } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useExamSwitcher } from '@/stores/examSwitcher'
+import { useFeedback } from '@/stores/feedback'
 import { parseBanner, DESIGNATION_BANNERS } from '@/lib/banners'
 import { awardById } from '@/lib/awards'
 import { PLACES, isSessionRoute, learnTarget, showsPlaceBar, type PlaceId } from '@/lib/places'
@@ -281,6 +282,22 @@ function RailExam() {
   )
 }
 
+/** Send feedback, just above You at the foot of the rail. */
+function RailFeedback() {
+  const show = useFeedback(s => s.show)
+  return (
+    <button
+      type="button"
+      onClick={show}
+      data-testid="rail-feedback"
+      className={cn('mt-auto flex h-[42px] shrink-0 items-center gap-3 rounded-xl px-3 text-[15px] font-medium hover:bg-foreground/10', FOCUS)}
+    >
+      <MessageSquare className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+      Send feedback
+    </button>
+  )
+}
+
 /** You at the foot of the rail: the character, the name and what the account carries. */
 function RailYou() {
   const { user } = useAuth()
@@ -299,7 +316,7 @@ function RailYou() {
     ? banner.id.toUpperCase()
     : null
   return (
-    <div className="mt-auto flex items-center gap-2">
+    <div className="flex items-center gap-2">
       <Link
         to={YOU_PATH}
         aria-label={user ? `You, ${name}` : 'You'}
@@ -358,6 +375,7 @@ export function PlaceRail() {
           {place.label}
         </Link>
       ))}
+      <RailFeedback />
       <RailYou />
     </nav>
   )

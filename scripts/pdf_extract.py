@@ -568,6 +568,22 @@ DEHYPHEN_RE = re.compile(r"([a-z])-\n([a-z])")
 # broken at a real hyphen, and de-hyphenating it yields `ageto-age`. Closing
 # the break first leaves nothing for `DEHYPHEN_RE` to match.
 COMPOUND_WRAP_RE = re.compile(r"([a-z]-)\n(?=[a-z]+-)")
+# Nor when the two halves make a compound the exams spell with its hyphen:
+# `per-\noccurrence` is "per-occurrence", never "peroccurrence". A short list,
+# because a typesetter also breaks one word after the same letters (`per-\nformance`).
+HYPHENATED_COMPOUNDS = frozenset(
+    "per-occurrence per-claim per-risk per-event per-policy per-exposure per-unit "
+    "self-insured self-insurance ground-up non-renewal non-renewals cross-subsidy "
+    "cross-subsidization well-being loss-sensitive".split())
+COMPOUND_PAIR_RE = re.compile(r"\b([A-Za-z]+)-\n([a-z]+)\b")
+
+
+def keep_compound_hyphens(text: str) -> str:
+    """Close a line break inside one of `HYPHENATED_COMPOUNDS`, keeping its hyphen."""
+    def join(m: re.Match) -> str:
+        word = f"{m.group(1)}-{m.group(2)}"
+        return word if word.lower() in HYPHENATED_COMPOUNDS else m.group(0)
+    return COMPOUND_PAIR_RE.sub(join, text)
 # Lines that carry document structure. A publisher's section markers are what
 # the segmenters key on, so they are never folded into the line above. The
 # all-caps heading test has to stay case-sensitive — under IGNORECASE it would
@@ -695,7 +711,7 @@ def reflow_block(text: str, width: int = 0) -> str:
     Being conservative costs nothing on screen: a single newline inside a
     markdown paragraph renders as a space either way.
     """
-    text = DEHYPHEN_RE.sub(r"\1\2", COMPOUND_WRAP_RE.sub(r"\1", text))
+    text = DEHYPHEN_RE.sub(r"\1\2", COMPOUND_WRAP_RE.sub(r"\1", keep_compound_hyphens(text)))
     out: list[str] = []
     for raw in merge_lone_bullets(text.splitlines()):
         # A nested item keeps its indent; markdown nests it by that alone.

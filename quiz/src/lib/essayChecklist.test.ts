@@ -8,6 +8,12 @@ const texts = (sample: string) =>
 const part = (stem: string, explanation: string, examiner_report?: string) => ({ stem, answer: '', explanation, examiner_report })
 
 describe('sampleChecklist', () => {
+  it('leaves a note set in italics about the answer as text', () => {
+    expect(points('*Answers are provided as submitted by participants, unedited.* (CIA, sample solutions)\n\nReview the case reserves for adequacy.')).toEqual([
+      'Review the case reserves for adequacy.',
+    ])
+  })
+
   it('makes each top-level bullet a point, without its marker, keeping its sub-bullets', () => {
     expect(points('- **Retention falls.** Policyholders shop.\n- **New business falls.**\n  - the close ratio drops')).toEqual([
       '**Retention falls.** Policyholders shop.',

@@ -184,6 +184,9 @@ function isPoint(text: string, listItem: boolean): boolean {
   if (/^(?:#{1,6}\s|\$\$|\||>|!\[|<)/.test(t)) return false
   // A heading set in bold or italics on its own line: "**Recommendation**".
   if (!t.includes('\n') && /^(\*\*|__|\*|_)[^*_]+\1:?$/.test(t)) return false
+  // A note set in italics about the answer, not part of it: "*Answers are
+  // provided as submitted by participants…* (CIA, sample solutions)".
+  if (!t.includes('\n') && /^(\*|_)[^*_]+\1(?:\s*\([^()]*\))?$/.test(t)) return false
   if (/:\s*$/.test(t)) return false
   if (ALSO_ACCEPTED.test(t)) return false
   if (isPoolHeading(t)) return false

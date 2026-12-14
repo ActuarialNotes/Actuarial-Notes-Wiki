@@ -223,6 +223,8 @@ export const PRACTICE_EXAM_QUESTIONS: Readonly<Record<string, number>> = {
   'Exam 7': 25,
   'Exam 8': 22,
   'Exam 9': 25,
+  // The June 2025 F1PC paper: 10 questions (its question headings).
+  'Exam F1PC': 10,
 }
 
 /**

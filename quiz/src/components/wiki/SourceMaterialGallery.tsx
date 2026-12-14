@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { X } from 'lucide-react'
-import { Card } from '@/components/ui/card'
+import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { buildWikiIndex, bundledWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
 import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
@@ -230,10 +230,11 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
           // as the resource page's own card does.
           const publisher = meta?.publisher === meta?.author ? undefined : meta?.publisher
           const card = (
-            <Card
+            <div
               className={cn(
-                'transition-all duration-150 overflow-hidden flex flex-row items-stretch',
-                ref && 'hover:bg-accent/40',
+                OUTLINE_TILE,
+                'transition-colors duration-150 overflow-hidden flex flex-row items-stretch',
+                ref && 'hover:border-foreground active:border-foreground',
                 change && VINTAGE_CHANGE_RING[change],
               )}
             >
@@ -247,7 +248,7 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
                   <img
                     src={meta.coverImage}
                     alt={title}
-                    className="w-16 sm:w-20 rounded-md object-contain max-h-28 bg-muted/20"
+                    className="w-16 sm:w-20 rounded-[5px] border border-border object-contain max-h-28"
                     loading="lazy"
                     onError={e => {
                       const p = e.currentTarget.parentElement
@@ -286,7 +287,7 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
                   </p>
                 )}
               </div>
-            </Card>
+            </div>
           )
           const key = `${item.path || 'stub'}:${item.name}`
           if (!ref) return <div key={key} data-flip={key}>{card}</div>
@@ -296,7 +297,7 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
               data-flip={key}
               href={wikiRoute(ref)}
               data-wikiref={`${ref.kind}:${ref.name.toLowerCase()}`}
-              className="source-card block no-underline text-inherit rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="source-card block no-underline text-inherit rounded-[18px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={e => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
                 onOpen(ref, e)

@@ -154,6 +154,7 @@ const EMAIL_BANK_LABELS: Record<string, string> = {
   'CAS-7': 'Exam 7',
   'CAS-8': 'Exam 8',
   'CAS-9': 'Exam 9',
+  'CIA-F1PC': 'Exam F1PC',
 }
 
 /** Most concepts a quiz link carries, so the address stays a sensible length. */

@@ -2,6 +2,8 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Copy, MoreHorizontal, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { useWorkflows } from '@/hooks/useWorkflows'
+import { useBack } from '@/hooks/useBack'
+import { HeaderBack } from '@/components/nav/Places'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { TEMPLATES, fromTemplate, type Workflow, type WorkflowTemplate } from '@/lib/workflow'
 import { editedLabel, libraryWorkflows, workflowThumbnail } from '@/lib/workflowLibrary'
@@ -30,6 +32,8 @@ export function WorkflowLibrary() {
   const { play } = useSoundEffects()
   const [query, setQuery] = useState('')
   const [now] = useState(() => Date.now())
+  // Workflows is a card of Apply: back to the page left, else up to Apply.
+  const back = useBack({ to: '/apply', label: 'Apply' })
 
   // A workflow left empty is a New that was never used: let it go. Done on
   // arriving here (not on leaving a board), so a board is never pulled out
@@ -51,7 +55,8 @@ export function WorkflowLibrary() {
     <div className={cn('min-h-screen', GROUND)}>
       <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-4 sm:px-6 sm:py-6">
         <header className="flex items-center gap-2">
-          <h1 className="min-w-0 flex-1 truncate text-[28px] font-bold tracking-tight">Workflows</h1>
+          <HeaderBack back={back} restoreScroll testId="workflows-back" />
+          <h1 className="-ml-1 min-w-0 flex-1 truncate text-[28px] font-bold tracking-tight">Workflows</h1>
           {all.length > SEARCH_FROM && (
             <label className="relative w-44 sm:w-64">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground" aria-hidden />

@@ -35,11 +35,11 @@ A homeowner's handbook from the Institute for Catastrophic Loss Reduction (ICLR)
 ## First steps
 - 1 Talk to your local government
     - Visit the municipal website, or contact the public works, utilities or building department, about its programs on reducing basement flooding.
-    - The questions listed: what advice they offer, whether there are engineering studies on your subdivision, how to report basement flooding, what they suggest you do, whether they offer financial assistance for plumbing installations, whether they recommend contractors or plumbers, and what permits you need.
 - 2 Talk to your insurance agent or broker
     - Find out which types of water damage your policy covers before a claim, including whether overland flooding is uninsurable.
 - 3 Get a plumber to conduct a plumbing investigation of your home
     - A plumber or contractor versed in home and municipal drainage systems can assess your plumbing and sewer connections; your municipality may help you find one.
+- A checklist on the same page: what advice they offer, whether there are engineering studies on your subdivision, how to report basement flooding, what your local government suggests, whether it offers financial assistance for plumbing installations, whether it recommends contractors or plumbers, and what permits you need.
 
 ## 1 Taking action on your own
 - Seal cracks in foundation walls and basement floors
@@ -88,4 +88,4 @@ A homeowner's handbook from the Institute for Catastrophic Loss Reduction (ICLR)
 
 ## Sources
 - [Protect your home from basement flooding (ICLR)](https://www.iclr.org/wp-content/uploads/2025/10/protect-your-home-from-basement-flooding.pdf) — the document, read 2026-12-14: all 16 PDF pages (cover, inside cover, booklet pages 1–13, back cover); sha256 8397d3406331e5127383a8aaf21a1564b53aba90622548bff47a1b2f4e1fd6c8. Copyright 2011 and ISBN from the inside cover; no edition is stated, and the PDF file itself was produced in October 2019.
-- [Protect your home from basement flooding (ICLR on Issuu)](https://issuu.com/iclr/docs/basementfloodbooklet) — the citation the reading list gives (2012); not read, as Issuu is a viewer.
+- [Protect your home from basement flooding (ICLR on Issuu)](https://issuu.com/iclr/docs/basementfloodbooklet) — the same booklet in Issuu's viewer, where it is dated 2012; not read.

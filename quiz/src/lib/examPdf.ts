@@ -58,6 +58,9 @@ export const EXAM_PDF_HOSTS = [
   'a.storyblok.com',
   // The Intact Centre on Climate Adaptation (University of Waterloo).
   'www.intactcentreclimateadaptation.ca',
+  // The Municipal Natural Assets Initiative's reports.
+  'naturalassetsinitiative.ca',
+  'www.naturalassetsinitiative.ca',
 ]
 
 /**

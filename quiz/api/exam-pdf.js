@@ -59,6 +59,9 @@ const DEFAULT_HOSTS = [
   'a.storyblok.com',
   // The Intact Centre on Climate Adaptation (University of Waterloo).
   'www.intactcentreclimateadaptation.ca',
+  // The Municipal Natural Assets Initiative's reports.
+  'naturalassetsinitiative.ca',
+  'www.naturalassetsinitiative.ca',
 ];
 
 // A publisher that serves its PDFs through a download script rather than at a

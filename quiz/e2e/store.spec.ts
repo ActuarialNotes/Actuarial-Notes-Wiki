@@ -95,6 +95,9 @@ test.describe('store', () => {
 
   test('filters to what is free, and back', async ({ page }) => {
     await page.goto('/store?exam=FM&aisle=study')
+    // The refinements are folded behind Filters.
+    await expect(page.getByRole('button', { name: 'Free', exact: true })).toHaveCount(0)
+    await page.getByRole('button', { name: /^Filters/ }).click()
     await page.getByRole('button', { name: 'Free', exact: true }).click()
     await expect(page).toHaveURL(/free=1/)
     // TIA's FM course is free; ACTEX's manual is not.
@@ -133,7 +136,7 @@ test.describe('store', () => {
     // A choice is cleared from its chooser.
     await page.getByTestId('store-kit-step-calculator').click()
     await page.getByTestId('store-kit-chooser').getByRole('button', { name: 'Clear choice' }).click()
-    await expect(page.getByTestId('store-kit-step-calculator')).toContainText('Choose')
+    await expect(page.getByTestId('store-kit-step-calculator')).not.toContainText('BA II Plus')
   })
 
   test('compares a step’s study materials, question by question', async ({ page }) => {

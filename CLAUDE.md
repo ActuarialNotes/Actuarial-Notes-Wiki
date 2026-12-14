@@ -422,6 +422,11 @@ before touching that area**:
   its place, and the surface-by-surface list to work through. The Exam Readiness popup (§3.1)
   is done and is the worked example; the rest is not. Read alongside the style guide before
   adding a `text-xs text-muted-foreground` line under anything.
+- `docs/cas-disc-growth.md` — **grow where the buyers come from** (roadmap G13, the maintainer's
+  direction of 2026-12-14): both paying customers are CAS candidates, one from a DISC study guide
+  found on Google, so a CAS or DISC piece of work goes before an SOA one of the same worth. The
+  search evidence (GA4: the DISC guides are the site's best search pages; CAS question pages are
+  almost never found) and the plan in order. Read before choosing what to work on next.
 - `docs/seo.md` — **how each page is found**: one record per exam, concept and resource
   page — and per practice question (`lib/seoQuestions.ts`, `/wiki/question/<id>`: the
   quiz's own card, answered in place with no setup screen — its static file and structured

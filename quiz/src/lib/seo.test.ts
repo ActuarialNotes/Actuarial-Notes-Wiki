@@ -20,6 +20,8 @@ import {
   jsonForScript,
   latexToText,
   leadParagraph,
+  movedPageHtml,
+  movedSyllabusPages,
   pageHead,
   resourceSeo,
   sitemapXml,
@@ -27,6 +29,7 @@ import {
   type SeoPage,
 } from './seo'
 import { isSyllabusPage } from './wikiParser'
+import { fromSlug, renamedSyllabusPage, wikiRoute } from './wikiRoutes'
 
 const QUIZ_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const REPO_ROOT = path.resolve(QUIZ_ROOT, '..')
@@ -326,6 +329,33 @@ function readQuestions(): string[] {
   }
   return out
 }
+
+describe('moved syllabus pages', () => {
+  it('sends the old address of a page that dropped "Exam" to its new one, and its HTML says so', () => {
+    const page = { kind: 'exam', path: wikiRoute({ kind: 'exam', name: 'DISC-RM (CAS)' }), name: 'DISC-RM', title: '', description: '', source: 'DISC-RM (CAS).md' } as SeoPage
+    const exam = { ...page, path: wikiRoute({ kind: 'exam', name: 'Exam 5 (CAS)' }), name: 'Exam 5', source: 'Exam 5 (CAS).md' }
+    expect(movedSyllabusPages([page, exam])).toEqual([{ from: '/wiki/exam/Exam+DISC-RM+(CAS)', to: '/wiki/exam/DISC-RM+(CAS)' }])
+    const html = movedPageHtml(page.path, page.name)
+    expect(html).toContain('<meta http-equiv="refresh" content="0; url=https://quiz.actuarialnotes.com/wiki/exam/DISC-RM+(CAS)">')
+    expect(html).toContain('<link rel="canonical" href="https://quiz.actuarialnotes.com/wiki/exam/DISC-RM+(CAS)">')
+    expect(html).toContain('<meta name="robots" content="noindex">')
+  })
+
+  it('covers every requirement the app redirects, and lands on a page that exists', () => {
+    const pages = buildSeoPages(readVault(), {})
+    const moved = movedSyllabusPages(pages)
+    const paths = new Set(pages.map(p => p.path))
+    expect(moved.map(m => fromSlug(m.from.replace('/wiki/exam/', '')))).toEqual(expect.arrayContaining([
+      'Exam DISC-DA (CAS)', 'Exam DISC-RM (CAS)', 'Exam DISC-IA (CAS)', 'Exam ASF (SOA)', 'Exam ATPA (SOA)', 'Exam VEE-MS (SOA)',
+    ]))
+    for (const { from, to } of moved) {
+      expect(paths.has(to), to).toBe(true)
+      expect(paths.has(from), from).toBe(false)
+      const old = fromSlug(from.replace('/wiki/exam/', ''))
+      expect(wikiRoute({ kind: 'exam', name: renamedSyllabusPage(old)! }), old).toBe(to)
+    }
+  })
+})
 
 describe('every page in the vault', () => {
   const files = readVault()

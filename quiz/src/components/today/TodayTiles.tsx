@@ -407,6 +407,27 @@ export function PaceMyPlanRow({ to, dateLabel, className }: { to: string; dateLa
   )
 }
 
+/** The debrief for a reader without Pro: one row to Upgrade. */
+export function DebriefLockedRow({ to, className }: { to: string; className?: string }) {
+  return (
+    <Link
+      to={to}
+      aria-label="Your past 7 days, a Pro feature"
+      data-testid="today-debrief"
+      className={cn(
+        'flex h-[52px] items-center gap-3 rounded-2xl border-[1.5px] border-border px-5 text-[15px] font-medium',
+        OUTLINE_TILE_PRESSABLE,
+        PRO_LOCKED_EDGE,
+        className,
+      )}
+    >
+      <Lock className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+      <span className="min-w-0 flex-1 truncate">Your past 7 days</span>
+      <ProBadge />
+    </Link>
+  )
+}
+
 /** Quiz history for a reader without Pro: one row to Upgrade, opened on it. */
 export function QuizHistoryLockedRow({ to, className }: { to: string; className?: string }) {
   return (

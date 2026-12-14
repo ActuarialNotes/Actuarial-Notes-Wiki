@@ -23,6 +23,7 @@ import { accuracyColumns, marksBars, paceReadout, tileColumns, totalMarksLost, w
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import { ANSWER_FILL } from '@/lib/answerState'
 import { AnalyticsTileChart, Columns } from './AnalyticsScreen'
+import { DEBRIEF_SPAN, debriefOf } from '@/lib/todayDebrief'
 
 /** The span Today's tile and summary cover. */
 export const PEEK_SPAN = 30
@@ -197,5 +198,79 @@ export function AnalyticsPanel({
         )}
       </section>
     </div>
+  )
+}
+
+/**
+ * The performance debrief at the top of Today (Pro): the past week's accuracy
+ * with its change on the week before, how many questions were answered, the
+ * days studied, and the concept costing the most marks. The heading opens the
+ * Analytics overlay; the concept opens in the reader.
+ */
+export function DebriefCard({
+  trends, rows, examLabel, syllabus, questions, onOpen, onConcept, className,
+}: {
+  trends: AccuracyTrends
+  rows: readonly AnswerRow[]
+  examLabel: string
+  syllabus: WikiExamSyllabus
+  questions: readonly Question[]
+  onOpen: () => void
+  onConcept?: (name: string) => void
+  className?: string
+}) {
+  const today = todayISO()
+  const d = useMemo(() => debriefOf(trends[DEBRIEF_SPAN]), [trends])
+  const bank = useMemo(() => questions.filter(q => q.exam === examLabel), [questions, examLabel])
+  const win = useMemo(() => {
+    const byId = new Map(bank.map(q => [q.id, q]))
+    const span = rowsInSpan(rows, today, { span: DEBRIEF_SPAN }).filter(r => byId.has(r.question_id))
+    return biggestWin(span, bank, syllabus)
+  }, [rows, bank, syllabus, today])
+
+  return (
+    <section aria-label="Debrief" data-testid="today-debrief" className={cn(OUTLINE_TILE, 'flex flex-col gap-3 px-5 py-4', className)}>
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-haspopup="dialog"
+        className="-m-1 flex items-center justify-between rounded-md p-1 text-left text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        Your past {DEBRIEF_SPAN} days
+        <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+      </button>
+      {d.answered === 0 ? (
+        <p className="text-[15px] leading-normal">No questions answered on this exam in the past {DEBRIEF_SPAN} days.</p>
+      ) : (
+        <div className="grid grid-cols-3 gap-3">
+          <span className="flex flex-col gap-1">
+            <span className="text-sm">Accuracy</span>
+            <span className="flex items-baseline gap-1.5">
+              <span className="text-[28px] font-bold leading-none tabular-nums">{d.percent}%</span>
+              {d.change !== null && d.change !== 0 && (
+                <span className={cn('text-xs font-bold tabular-nums', d.change > 0 ? 'text-answer-correct' : 'text-answer-incorrect')}>
+                  <span aria-hidden="true">{d.change > 0 ? '▲' : '▼'}{Math.abs(d.change)}</span>
+                  <span className="sr-only">{d.change > 0 ? 'Up' : 'Down'} {Math.abs(d.change)} points on the week before</span>
+                </span>
+              )}
+            </span>
+          </span>
+          <Figure label="Answered" value={String(d.answered)} />
+          <Figure label="Days" value={`${d.daysStudied}/${DEBRIEF_SPAN}`} />
+        </div>
+      )}
+      {win && (
+        <button
+          type="button"
+          onClick={() => onConcept?.(win.name)}
+          disabled={!onConcept}
+          className="-mx-1 flex items-center gap-2 rounded-md border-t border-border px-1 pt-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="shrink-0">Most marks lost</span>
+          <span className="min-w-0 flex-1 truncate text-right font-semibold">{win.name}</span>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+        </button>
+      )}
+    </section>
   )
 }

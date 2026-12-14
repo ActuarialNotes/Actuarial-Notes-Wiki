@@ -307,6 +307,6 @@ export const CLASSES_OPEN_TO_ALL: boolean = import.meta.env.VITE_CLASSES_PREVIEW
 // on Apply, a cohort page and a project workspace under `/apply/team`. Access
 // comes from a cohort membership (Supabase), not from Pro: an account with
 // none never sees a card, and its reads come back empty. Off hides the card
-// and sends `/apply/team/…` back to Apply. Turn it on once the migration
-// (20261215_team_projects.sql) is applied and the cohort is seeded.
-export const TEAM_PROJECTS_ENABLED: boolean = import.meta.env.VITE_TEAM_PROJECTS_PREVIEW === 'on'
+// and sends `/apply/team/…` back to Apply. On: the migrations are applied, and
+// membership is the gate, so a second lock in the build adds nothing.
+export const TEAM_PROJECTS_ENABLED: boolean = true

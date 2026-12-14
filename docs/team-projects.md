@@ -7,8 +7,8 @@
 team's shared code, and Phase 2, the team's edits from the app, are built. The first project is Hamilton Flood Insurance
 Coverage and Affordability.
 
-Behind `TEAM_PROJECTS_ENABLED` (`lib/featureFlags.ts`, on with
-`VITE_TEAM_PROJECTS_PREVIEW=on`; the e2e build sets it). **Access comes from
+Behind `TEAM_PROJECTS_ENABLED` (`lib/featureFlags.ts`, on since 2026-12-14).
+**Access comes from
 cohort membership, not Pro.** An account with no membership sees nothing: no
 card on Apply, no cohort, no project.
 

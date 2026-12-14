@@ -109,7 +109,7 @@ An item is ✅ only when all of the following are true:
 | **Actuarial Tools**: 32 calculators + 3 data sources | People and agents | ✅ live at `/tools` (calculators) and `/data-sources` (one catalogue of values, tables and documents since 2026-11-15), and over MCP | `TOOLS_ENABLED` | §4.5; `actuarial-tools.md` |
 | **Workflows** (was Cowork, its own mode until 2026-11-14; Data Sources' sources and documents opened to everyone on 2026-11-14). The work product since 2026-11-29 (A14) | Practitioners | 🟡 Preview, one approved account; to be shown to everyone as *In Development* (A15) | `COWORK_ENABLED` + `PREVIEW_APPROVED_EMAILS` (`workflowsAccess.ts`) | §4.5; `cowork.md`, `workflows.md`, `cowork-source-inventory.md` |
 | **Projects**: the PCPA simulator | PCPA candidates (Pro) | ✅ live, 3 briefs, Pro only | — | `pcpa-project.md` |
-| **Team projects**: student teams on a partner's real project, by cohort (A16) | Program cohorts (membership, not Pro) | 🟡 Phases 1 and 2 built (the hub, shared code, the team's edits), off until a build sets it; the first project is Hamilton flood coverage | `TEAM_PROJECTS_ENABLED` | `team-projects.md` |
+| **Team projects**: student teams on a partner's real project, by cohort (A16) | Program cohorts (membership, not Pro) | 🟡 Phases 1 and 2 built (the hub, shared code, the team's edits), on, seen only by cohort members; the first project is Hamilton flood coverage | `TEAM_PROJECTS_ENABLED` | `team-projects.md` |
 | **Quiz Battle** | Candidates | ✅ live | — | `quiz-battle.md` |
 | **Concept Craft** | Candidates | ✅ live. Its relation labels are AI-written and not yet reviewed | — | `concept-craft.md` |
 | **Store** and Gem Shop | Candidates | ✅ live. Sells nothing; links to sellers | — | `store.md` |

@@ -58,7 +58,10 @@ export type TaskKind = 'core' | 'stretch' | 'cut-first'
 
 export interface TeamTask {
   id: string
+  /** What the task is and how it is done, in full: shown once the task is open. */
   title: string
+  /** Two to four words naming the task, for its row (`taskName`). */
+  short?: string
   kind: TaskKind
   /** Concept pages the task relies on, by name: each a chip that opens the page. */
   concepts: string[]
@@ -322,7 +325,7 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
     const tasks = arr(r.tasks).map(t => {
       const tt = obj(t)
       const kind = TASK_KINDS.find(k => k === tt.kind) ?? 'core'
-      return { id: str(tt.id), title: str(tt.title), kind, concepts: strs(tt.concepts), gate: optStr(tt.gate) }
+      return { id: str(tt.id), title: str(tt.title), short: optStr(tt.short), kind, concepts: strs(tt.concepts), gate: optStr(tt.gate) }
     }).filter(t => t.id && t.title)
     return { id: str(r.id), title: str(r.title), question: optStr(r.question), tasks }
   }).filter(o => o.id && o.title)
@@ -547,6 +550,40 @@ export function objectiveProgress(project: TeamProject, state: TeamState): { obj
       progress: { done: statuses.filter(s => s === 'done').length, total: statuses.filter(s => s !== 'dropped').length },
     }
   })
+}
+
+/** A task's name on its row: its short title, else its title. */
+export function taskName(task: TeamTask): string {
+  return task.short ?? task.title
+}
+
+/** Each task's status in brief order, a dropped one left out: one pip each beside a section's title. */
+export function objectivePips(project: TeamProject, state: TeamState, objective: TeamObjective): TaskStatus[] {
+  return objective.tasks.map(t => taskStatus(state, project.id, t.id)).filter(s => s !== 'dropped')
+}
+
+/**
+ * The task to do next: the first one in progress, else the first not
+ * started, in brief order. A stretch or cut-first task waits until every core
+ * task is done or dropped. Null once nothing is left.
+ */
+export function upNextTask(project: TeamProject, state: TeamState): TeamTask | null {
+  const tasks = project.brief.objectives.flatMap(o => o.tasks)
+  const open = (t: TeamTask) => {
+    const s = taskStatus(state, project.id, t.id)
+    return s === 'not-started' || s === 'in-progress'
+  }
+  const core = tasks.filter(t => t.kind === 'core' && open(t))
+  const pool = core.length ? core : tasks.filter(open)
+  return pool.find(t => taskStatus(state, project.id, t.id) === 'in-progress') ?? pool[0] ?? null
+}
+
+/** A member's initials for their face on a task's row: "Ada Lovelace" → "AL". */
+export function initials(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean)
+  if (words.length === 0) return '?'
+  const letters = words.length === 1 ? words[0].slice(0, 2) : words[0][0] + words[words.length - 1][0]
+  return letters.toUpperCase()
 }
 
 export function projectProgress(project: TeamProject, state: TeamState): Progress {

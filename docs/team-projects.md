@@ -26,6 +26,17 @@ One lazy chunk, `pages/Team/index.tsx`. The views are `components/team/TeamViews
 the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (pure, tested);
 reads are `hooks/useTeamProjects.ts`.
 
+**Tasks** is a list of one-line rows under each objective's title and its pips (one square
+per task, filled when done, half filled while under way, a dropped task left out). A row is
+the task's ring (its status, with no word beside it), its name, a dashed Stretch or Cut first
+tag, a level square per concept and the initials of who is on it. The name is the brief's
+`short` for the task (two to four words) where it has one, else its `title`. Tapped, the row
+opens in place: the full title, the status while it isn't Not started, the gate, the concepts
+as chips and, for the team, **Edit** (the task's popup). The task to do next (`upNextTask`: the
+first core task under way, else the first not started; stretch and cut-first tasks only once
+the core is done) is outlined, and the team's held foot names it: **Start** marks it In progress
+with the reader on it, **Open** opens it once it is under way.
+
 A task's concepts are chips that open the concept page over the project, with the
 reader's level square, so the project leads back into Learn.
 
@@ -70,7 +81,7 @@ team's project draws no edit control at all.
 
 | Record | Where | Who writes it |
 | --- | --- | --- |
-| A task's status and who is on it | Tasks, a task's title | The project's team and the lead mentor. An assignee must be on the team. |
+| A task's status and who is on it | Tasks, an open task's Edit, or Start for the task up next | The project's team and the lead mentor. An assignee must be on the team. |
 | This week's update (Done, Next, Blockers) | Team, *Post this week's update* | The team, once a week (dated by its Monday); only its author edits it. Mentors and the cohort read it; the cohort page tells a mentor whether each project's is in. |
 | A deliverable's link | Tasks, *Deliverables*, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
 | A deliverable's status | the same popup | Mentor reviewed: the project's team mentor or the lead mentor. Partner reviewed and Releasable: the lead mentor only. |

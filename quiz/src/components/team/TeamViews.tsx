@@ -15,13 +15,17 @@ import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/Ou
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
   canEditUpdate, dataSourceTone, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  objectiveProgress, overviewRows, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
+  initials, objectivePips, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
   type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
 import { DataRequestSheet, DeliverableSheet, MilestoneSheet, TaskSheet, UpdateSheet } from './TeamEdits'
-import { ConceptChips, ProgressBar, SectionLabel } from './TeamParts'
+import { ConceptChips, SectionLabel } from './TeamParts'
+import { LevelSquares } from '@/components/LevelSquare'
+import { StickyFoot } from '@/components/ui/StickyFoot'
+import { useConceptLevels } from '@/hooks/useConceptLevels'
+import { teamWrites } from '@/hooks/useTeamProjects'
 
 /**
  * Who is changing the project, for a viewer who may (`canEditProject`): their
@@ -185,60 +189,152 @@ function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone 
 // ── Tasks ───────────────────────────────────────────────────────────────────
 
 export function TasksView({ project, state, names, editor, own }: { project: TeamProject; state: TeamState; names: Map<string, string>; editor: TeamEditor | null; own: boolean }) {
-  const [open, setOpen] = useState<TeamTask | null>(null)
+  const [open, setOpen] = useState<string | null>(null)
+  const [editing, setEditing] = useState<TeamTask | null>(null)
+  const [starting, setStarting] = useState(false)
+  const next = upNextTask(project, state)
+  const nextStatus = next ? taskStatus(state, project.id, next.id) : null
+
+  const show = (taskId: string) => {
+    setOpen(taskId)
+    requestAnimationFrame(() => document.querySelector(`[data-task="${taskId}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
+  }
+  // Start: the team member is on it, and the task is under way.
+  const start = async (task: TeamTask) => {
+    if (!editor) return
+    setStarting(true)
+    const who = taskAssignees(state, project.id, task.id)
+    const me = editor.team.some(m => m.userId === editor.userId) && !who.includes(editor.userId) ? [editor.userId] : []
+    await teamWrites.saveTask(project.id, task.id, 'in-progress', [...who, ...me])
+    setStarting(false)
+    show(task.id)
+  }
+
   return (
-    <div className={PAGE} data-testid="team-tasks">
-      {objectiveProgress(project, state).map(({ objective, progress }, i) => (
-        <section key={objective.id} className="flex flex-col gap-2">
-          <div className="flex flex-col gap-1.5">
-            <SectionLabel>{i + 1} · {objective.title}</SectionLabel>
-            <ProgressBar progress={progress} label={`${progress.done} of ${progress.total}`} />
-          </div>
-          <ul className="flex flex-col gap-2">
-            {objective.tasks.map(task => {
-              const status = taskStatus(state, project.id, task.id)
-              const who = taskAssignees(state, project.id, task.id).map(id => names.get(id) ?? 'A member')
-              return (
-                <li key={task.id} className={cn(OUTLINE_TILE, 'flex flex-col gap-2 px-3.5 py-3')} data-testid="team-task" data-status={status}>
-                  {editor ? (
-                    <button type="button" onClick={() => setOpen(task)} className={cn('-m-1 flex items-start gap-2.5 rounded-[12px] p-1 text-left', FOCUS)} data-testid="team-task-edit">
-                      <StatusDot status={status} />
-                      <span className={cn('flex-1 text-[15px] font-semibold leading-snug', status === 'dropped' && 'line-through')}>{task.title}</span>
-                      <Chevron />
-                    </button>
-                  ) : (
-                    <span className="flex items-start gap-2.5">
-                      <StatusDot status={status} />
-                      <span className={cn('flex-1 text-[15px] font-semibold leading-snug', status === 'dropped' && 'line-through')}>{task.title}</span>
-                    </span>
-                  )}
-                  <span className="flex flex-wrap items-center gap-1.5 pl-7 text-xs">
-                    <span><span className={cn('font-semibold', TONE_TEXT[TASK_TONE[status]])}>{TASK_STATUS_LABEL[status]}</span>{who.length ? ` · ${who.join(', ')}` : ''}</span>
-                    {task.kind !== 'core' && (
-                      <span className="rounded-full border-[1.5px] border-foreground px-2 py-px font-bold">{task.kind === 'stretch' ? 'Stretch' : 'Cut first'}</span>
-                    )}
-                  </span>
-                  {task.gate && <p className="pl-7 text-[13px] leading-snug">{task.gate}</p>}
-                  {task.concepts.length > 0 && <div className="pl-7"><ConceptChips names={task.concepts} /></div>}
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      ))}
-      {open && editor && (
-        <TaskSheet
-          projectId={project.id}
-          task={open}
-          status={taskStatus(state, project.id, open.id)}
-          assignees={taskAssignees(state, project.id, open.id)}
-          team={editor.team}
-          userId={editor.userId}
-          onClose={() => setOpen(null)}
-        />
+    <>
+      <div className={PAGE} data-testid="team-tasks">
+        {project.brief.objectives.map((objective, i) => {
+          const pips = objectivePips(project, state, objective)
+          const done = pips.filter(s => s === 'done').length
+          return (
+            <section key={objective.id} className="flex flex-col gap-1">
+              <h2 className="flex items-center gap-2.5 px-1 pb-1 text-[15px] font-bold leading-snug">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-[7px] border-[1.5px] border-foreground text-[13px] tabular-nums">{i + 1}</span>
+                <span className="min-w-0 flex-1">{objective.title}</span>
+                <span className="flex shrink-0 gap-[3px]" role="img" aria-label={`${done} of ${pips.length} done`} data-testid="team-pips">
+                  {pips.map((st, k) => (
+                    <span
+                      key={k}
+                      className={cn(
+                        'h-2.5 w-2.5 rounded-[3px] border-[1.5px] border-foreground',
+                        st === 'done' && 'bg-foreground',
+                        st === 'in-progress' && 'bg-[linear-gradient(90deg,hsl(var(--foreground))_50%,transparent_50%)]',
+                      )}
+                    />
+                  ))}
+                </span>
+              </h2>
+              <ul className="flex flex-col gap-1">
+                {objective.tasks.map(task => (
+                  <TaskRow
+                    key={task.id}
+                    task={task}
+                    status={taskStatus(state, project.id, task.id)}
+                    who={taskAssignees(state, project.id, task.id).map(id => names.get(id) ?? 'A member')}
+                    upNext={next?.id === task.id}
+                    open={open === task.id}
+                    onToggle={() => setOpen(o => (o === task.id ? null : task.id))}
+                    onEdit={editor ? () => setEditing(task) : undefined}
+                  />
+                ))}
+              </ul>
+            </section>
+          )
+        })}
+        {editing && editor && (
+          <TaskSheet
+            projectId={project.id}
+            task={editing}
+            status={taskStatus(state, project.id, editing.id)}
+            assignees={taskAssignees(state, project.id, editing.id)}
+            team={editor.team}
+            userId={editor.userId}
+            onClose={() => setEditing(null)}
+          />
+        )}
+        <DeliverablesSection project={project} state={state} own={own} editor={editor} />
+      </div>
+      {editor && next && (
+        <StickyFoot innerClassName="max-w-2xl flex-row items-center gap-3" testId="team-up-next">
+          <span className="min-w-0 flex-1 truncate text-[15px]">Up next: <b>{taskName(next)}</b></span>
+          {nextStatus === 'not-started' ? (
+            <Button size="main" className="shrink-0" disabled={starting} onClick={() => void start(next)} data-testid="team-start">Start</Button>
+          ) : (
+            <Button size="main" className="shrink-0" onClick={() => show(next.id)} data-testid="team-start">Open</Button>
+          )}
+        </StickyFoot>
       )}
-      <DeliverablesSection project={project} state={state} own={own} editor={editor} />
-    </div>
+    </>
+  )
+}
+
+/**
+ * One task as one line: its ring (the status), its name, a Stretch or Cut
+ * first tag, a level square per concept and who is on it. Tapped, it opens in
+ * place: the full title, the gate, the concepts by name, and Edit.
+ */
+function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
+  task: TeamTask
+  status: TaskStatus
+  who: string[]
+  upNext: boolean
+  open: boolean
+  onToggle: () => void
+  onEdit?: () => void
+}) {
+  const { levelOf } = useConceptLevels()
+  const dropped = status === 'dropped'
+  const full = task.short && task.short !== task.title ? task.title : null
+  return (
+    <li className={cn('rounded-[14px] border-[1.5px]', upNext ? 'border-foreground' : 'border-transparent')} data-testid="team-task" data-task={task.id} data-status={status} data-up-next={upNext || undefined}>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className={cn('flex min-h-12 w-full items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-left hover:bg-muted/60', FOCUS)}
+        data-testid="team-task-open"
+      >
+        <StatusDot status={status} />
+        <span className={cn('min-w-0 flex-1 text-[15px] font-semibold leading-snug', (dropped || status === 'done') && 'line-through', status === 'done' && 'text-muted-foreground')}>
+          {taskName(task)}
+        </span>
+        {task.kind !== 'core' && (
+          <span className="shrink-0 rounded-full border-[1.5px] border-dashed border-foreground px-2 text-xs font-bold">{task.kind === 'stretch' ? 'Stretch' : 'Cut first'}</span>
+        )}
+        {task.concepts.length > 0 && (
+          <LevelSquares states={task.concepts.map(levelOf)} size="xs" className="shrink-0 flex-nowrap gap-[3px]" />
+        )}
+        {who.length > 0 && (
+          <span className="flex shrink-0 pl-1.5" aria-label={`On it: ${who.join(', ')}`} title={who.join(', ')}>
+            {who.slice(0, 3).map((name, k) => (
+              <span key={k} aria-hidden="true" className="-ml-1.5 grid h-6 w-6 place-items-center rounded-full border-2 border-ground bg-foreground text-[10px] font-extrabold text-background">{initials(name)}</span>
+            ))}
+            {who.length > 3 && <span aria-hidden="true" className="-ml-1.5 grid h-6 w-6 place-items-center rounded-full border-2 border-ground bg-muted text-[10px] font-extrabold">+{who.length - 3}</span>}
+          </span>
+        )}
+      </button>
+      {open && (
+        <div className="flex flex-col gap-2.5 pb-3 pl-[2.6rem] pr-3 pt-0.5" data-testid="team-task-detail">
+          {full && <p className="text-sm leading-snug">{full}</p>}
+          {status !== 'not-started' && <p className={cn('text-[13px] font-semibold', TONE_TEXT[TASK_TONE[status]])}>{TASK_STATUS_LABEL[status]}{who.length ? ` · ${who.join(', ')}` : ''}</p>}
+          {task.gate && <p className="text-[13px] leading-snug">{task.gate}</p>}
+          <ConceptChips names={task.concepts} />
+          {onEdit && (
+            <Button variant="edge" size="sm" className="self-start" onClick={onEdit} data-testid="team-task-edit">Edit</Button>
+          )}
+        </div>
+      )}
+    </li>
   )
 }
 

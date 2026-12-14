@@ -9,6 +9,8 @@ import { useBack } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { GROUND, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { cn } from '@/lib/utils'
+import { holdFollowUps } from '@/lib/soundEngine'
+import type { SoundEvent } from '@/lib/soundConfig'
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
@@ -61,11 +63,14 @@ export function RowGroup({ title, label, children }: { title?: string; label?: s
   )
 }
 
+/** How long a row's own cue covers the page move it makes. */
+const ROW_SOUND_COVERS_MS = 600
+
 const ROW = 'flex min-h-[56px] w-full items-center gap-3.5 text-left'
 
 /** A row that goes somewhere or opens something: its label, its value, a chevron. */
 export function Row({
-  label, value, tag, leading, to, onClick, testId,
+  label, value, tag, leading, to, onClick, testId, sound,
 }: {
   label: string
   value?: string | null
@@ -75,6 +80,11 @@ export function Row({
   to?: string
   onClick?: () => void
   testId?: string
+  /**
+   * The row's own cue (`data-sound`). On a row that goes somewhere it stands
+   * for the page move too, so the move's `navigate` is held back.
+   */
+  sound?: SoundEvent
 }) {
   const inner = (
     <>
@@ -87,7 +97,19 @@ export function Row({
       {(to || onClick) && <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
     </>
   )
-  if (to) return <Link to={to} className={cn(ROW, FOCUS)} data-testid={testId}>{inner}</Link>
+  if (to) {
+    return (
+      <Link
+        to={to}
+        className={cn(ROW, FOCUS)}
+        data-testid={testId}
+        data-sound={sound}
+        onClick={sound ? () => holdFollowUps(ROW_SOUND_COVERS_MS) : undefined}
+      >
+        {inner}
+      </Link>
+    )
+  }
   if (onClick) {
     return (
       <button type="button" onClick={onClick} aria-haspopup="dialog" className={cn(ROW, FOCUS)} data-testid={testId}>
@@ -142,12 +164,14 @@ export function SwitchRow({
 
 /** Two or three choices on one row, the chosen one filled. */
 export function ChoiceRow<T extends string>({
-  label, value, options, onChange,
+  label, value, options, onChange, sound,
 }: {
   label: string
   value: T
   options: readonly { value: T; label: string }[]
   onChange: (next: T) => void
+  /** The cue for choosing another option (`data-sound`); the chosen one is a plain press. */
+  sound?: SoundEvent
 }) {
   return (
     <div className={ROW}>
@@ -160,6 +184,7 @@ export function ChoiceRow<T extends string>({
               key={option.value}
               type="button"
               aria-pressed={on}
+              data-sound={on ? undefined : sound}
               onClick={() => { if (!on) onChange(option.value) }}
               className={cn(
                 'flex h-[30px] items-center rounded-full px-3 text-sm',

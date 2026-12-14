@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
 import {
+  crossesChapter,
   navProgressPercent,
   navSegments,
   scrubKeyTarget,
@@ -225,7 +226,8 @@ export function NavProgressBar({
    */
   function moveTo(next: number) {
     if (next === position) return
-    playSound('ruffle')
+    // Over a chapter mark, the divider tab is brushed instead of a page.
+    playSound(crossesChapter(chapters, position, next) ? 'chapterTab' : 'ruffle')
     onScrub!(next)
   }
 

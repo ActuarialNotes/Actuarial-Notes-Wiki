@@ -191,6 +191,7 @@ export default function You() {
               value={`${unlockedCount(stickers)} of ${STICKERS.length}`}
               to={STICKERS_PATH}
               testId="you-stickers"
+              sound="albumPage"
             />
           )}
           {/* Coming soon to everyone until leagues open (roadmap X14). */}

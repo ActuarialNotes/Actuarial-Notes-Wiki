@@ -119,6 +119,7 @@ function Results({
       primary={gone ? null : {
         label: !host && iAsked ? 'Rematch asked for' : `Rematch ${oppName}`,
         onClick: onRematch,
+        sound: 'regather',
         disabled: !host && iAsked,
         testid: 'battle-rematch',
       }}

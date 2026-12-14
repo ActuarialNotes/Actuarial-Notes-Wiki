@@ -43,11 +43,14 @@ import {
   levelledUp,
   recordsBefore,
   resultRows,
+  syllabusCountMs,
   syllabusGain,
   timeTaken,
   toFix,
   type FixRow,
 } from '@/lib/sessionResults'
+import { playSound } from '@/lib/soundEngine'
+import { readStickers } from '@/lib/stickerStore'
 import type { Question } from '@/lib/parser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
@@ -69,6 +72,23 @@ const STATE_ORDER: Record<MasteryState, number> = {
 }
 
 // ─── After the quiz ───────────────────────────────────────────────────────────
+
+const FIRST_QUIZ_CUE_KEY = 'actuarial_first_quiz_cue'
+
+// A reader's first finished quiz: a new notebook's spine cracked open, once,
+// after the results' own ceremonies and the syllabus count-up. "First" is the
+// sticker record's quiz count (bumped as the quiz finished), and the browser
+// keeps a note so a reload never plays it twice.
+function playFirstQuizCue(syllabusPoints: number) {
+  try {
+    if (localStorage.getItem(FIRST_QUIZ_CUE_KEY)) return
+    if ((readStickers().counts.quizzes ?? 0) !== 1) return
+    localStorage.setItem(FIRST_QUIZ_CUE_KEY, '1')
+  } catch {
+    return
+  }
+  window.setTimeout(() => playSound('spineCrack'), syllabusCountMs(syllabusPoints) + 250)
+}
 
 // The popups after the level-up ceremony, one at a time: the streak (when
 // today's first right answer grew it), then Rewards (quests the quiz cleared,
@@ -128,6 +148,26 @@ export interface PastResultsView {
 const ONLY_TODAY = {
   skip: (path: string) => path.split(/[?#]/)[0] === '/quiz',
   only: (path: string) => path.split(/[?#]/)[0] === '/dashboard',
+}
+
+/** At most this many rows of To fix get their underline heard. */
+const UNDERLINES = 4
+const UNDERLINE_GAP_MS = 110
+
+/**
+ * Each row of To fix underlined in pencil (`fixUnderline`), once the
+ * after-quiz popups have played: a stroke a row, a few at most. Draws nothing.
+ */
+function FixUnderlines({ rows, ready }: { rows: number; ready: boolean }) {
+  const played = useRef(false)
+  useEffect(() => {
+    if (!ready || played.current || rows === 0) return
+    played.current = true
+    for (let i = 0; i < Math.min(rows, UNDERLINES); i++) {
+      window.setTimeout(() => playSound('fixUnderline'), i * UNDERLINE_GAP_MS)
+    }
+  }, [ready, rows])
+  return null
 }
 
 export default function Review({ past }: { past?: PastResultsView } = {}) {
@@ -401,7 +441,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
         quizGems={user ? quizGems : 0}
         quizDetail={quizDetail}
         planBonus={planBonus}
-        onDone={() => setCelebrationsDone(true)}
+        onDone={() => { setCelebrationsDone(true); playFirstQuizCue(syllabusFigures?.gain ?? 0) }}
       />
     )}
     {/* A guest's first finished quiz: ask them to save it, once, last. */}
@@ -474,6 +514,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           syllabus={syllabus}
           isPro={isPro}
           onPractice={ids => handleTryAgain(ids, 'quiz')}
+          quiet={isPast}
         />
       )}
 
@@ -481,6 +522,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
       {fixRows.length > 0 && (
         <section aria-labelledby="results-to-fix" className="flex flex-col">
           <h2 id="results-to-fix" className="mb-1 text-lg font-bold">To fix</h2>
+          <FixUnderlines rows={fixRows.length} ready={!isPast && celebrationsReady && celebrationsDone} />
           <ul>
             {fixRows.map(row => (
               <ResultRow

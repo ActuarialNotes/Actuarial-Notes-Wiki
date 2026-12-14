@@ -24,6 +24,7 @@ export function StartPopup({
   startLabel,
   startDisabled,
   onStart,
+  startSound = 'begin',
   emptyNote,
   focus,
   children,
@@ -34,6 +35,8 @@ export function StartPopup({
   startLabel?: string
   startDisabled?: boolean
   onStart?: () => void
+  /** Start's cue: the quiz launch, or a past paper's seal broken (`paperSeal`). */
+  startSound?: 'begin' | 'paperSeal'
   /** Said above Start when there is nothing to start. */
   emptyNote?: string
   /** The section (`data-sheet-section`) to open scrolled to. */
@@ -71,7 +74,7 @@ export function StartPopup({
       <div className="sticky bottom-0 mt-[18px] flex flex-col gap-2 bg-ground pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2">
         {startDisabled && emptyNote && <p className="text-center text-[15px]">{emptyNote}</p>}
         {startLabel && onStart && (
-          <Button size="main" data-sound="begin" onClick={onStart} disabled={startDisabled} className="w-full rounded-full">
+          <Button size="main" data-sound={startSound} onClick={onStart} disabled={startDisabled} className="w-full rounded-full">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 fill-current">
               <path d="M7 4l13 8-13 8z" />
             </svg>

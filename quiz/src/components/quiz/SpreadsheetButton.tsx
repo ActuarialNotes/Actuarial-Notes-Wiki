@@ -24,6 +24,8 @@ export function SpreadsheetPartButton({ locked = false }: { locked?: boolean }) 
       type="button"
       onClick={() => (locked ? setProPrompt(true) : setSheetOpen(!open))}
       aria-pressed={locked ? undefined : open}
+      // Opening the pane: a ledger's cover laid open (docs/sound-ideas.md).
+      data-sound={!locked && !open ? 'ledgerOpen' : undefined}
       aria-haspopup={locked ? 'dialog' : undefined}
       data-testid={locked ? 'part-spreadsheet-pro' : undefined}
       title={open ? 'Close the spreadsheet' : 'Open in spreadsheet'}

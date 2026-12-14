@@ -166,7 +166,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
       return
     }
     const reopened = useConceptPopup.getState().pages.slice(0, from + 1).some(p => samePage(p, ref))
-    play(reopened ? 'page' : 'open')
+    play(reopened ? 'page' : 'pageStack')
     pushPage(from, ref)
   }, [close, play, pushPage, routerNavigate])
 

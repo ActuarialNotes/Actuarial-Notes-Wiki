@@ -6,6 +6,7 @@
 
 import { supabase } from '@/lib/supabase'
 import { trackXpEarned, trackDailyGoalMet } from '@/lib/analytics'
+import { playSound } from '@/lib/soundEngine'
 import { localDayKey } from '@/lib/streak'
 import { resolveTimeZone } from '@/lib/streakStore'
 import {
@@ -83,12 +84,18 @@ function xpStateToRow(userId: string, state: XpState, timeZone: string) {
 
 // ── Awarding XP ───────────────────────────────────────────────────────────────
 
+/** How long `goalReached` waits for a finished quiz's `complete` to ring out. */
+const GOAL_CUE_DELAY_MS = 1400
+
 /** Fire analytics + notify hooks after a record. `justMet` = goal met this call. */
 function afterRecord(next: XpState, amount: number, justMet: boolean, today: string): void {
   trackXpEarned({ amount, total: next.totalXp })
   if (justMet) {
     const prog = goalProgress(next, today)
     trackDailyGoalMet({ goal: prog.goal.id, xp: prog.target })
+    // The day's cards banded together (`goalReached`), once the quiz's own
+    // desk bell has rung out.
+    if (typeof window !== 'undefined') window.setTimeout(() => playSound('goalReached'), GOAL_CUE_DELAY_MS)
   }
   dispatchXpUpdated()
 }

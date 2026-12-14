@@ -536,6 +536,7 @@ function NumberControl({
               key={f.id}
               type="button"
               onClick={() => { setPicking(false); onPickFigure?.(f.id) }}
+              data-sound="ledgerTab"
               aria-label={`${field.label}: ${f.label}, ${printedFigure(f)}, ${f.publisher} ${f.edition}`}
               className="flex w-full items-baseline justify-between gap-3 rounded-lg border border-border px-3 py-2 text-left hover:bg-accent"
             >

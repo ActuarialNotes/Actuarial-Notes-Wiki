@@ -21,11 +21,13 @@ import {
   edgeKind,
   edgeLabel,
   evaluateWorkflow,
+  figureArrived,
   fromTemplate,
   moveStep,
   newWorkflow,
   nextNodeId,
   parseWorkflow,
+  pipedValues,
   removeStep,
   runOrder,
   sourceStep,
@@ -34,6 +36,7 @@ import {
   stepOwnInput,
   updateEdge,
   updateStep,
+  type StepRun,
   type Workflow,
 } from './workflow'
 
@@ -416,5 +419,25 @@ describe('a source in a workflow', () => {
     let wf = addStep(newWorkflow('w', 0), sourceStep(fsra), 1).workflow
     wf = updateStep(wf, 'n1', { csv: { ...wf.nodes[0].csv!, rows: [['Collision', '8%', '6%', '10%']] } }, 2)
     expect(parseWorkflow(JSON.parse(JSON.stringify(wf)))).toEqual(wf)
+  })
+})
+
+describe('a figure arriving down a link', () => {
+  const run = (input: Record<string, unknown>, piped: { from: string; fields: string[] }[]) =>
+    ({ input, result: null, error: null, piped, exits: [] }) as unknown as StepRun
+  const runs = (trend: number) => new Map([['b', run({ trend, n: 3 }, [{ from: 'a', fields: ['trend'] }])]])
+
+  it('reads each piped field by step, source and field', () => {
+    expect([...pipedValues(runs(0.05))]).toEqual([['b|a|trend', '0.05']])
+  })
+
+  it('is a new value down the same connections', () => {
+    expect(figureArrived(pipedValues(runs(0.05)), pipedValues(runs(0.06)))).toBe(true)
+    expect(figureArrived(pipedValues(runs(0.05)), pipedValues(runs(0.05)))).toBe(false)
+  })
+
+  it('is not a connection drawn or removed', () => {
+    expect(figureArrived(new Map(), pipedValues(runs(0.05)))).toBe(false)
+    expect(figureArrived(pipedValues(runs(0.05)), new Map())).toBe(false)
   })
 })

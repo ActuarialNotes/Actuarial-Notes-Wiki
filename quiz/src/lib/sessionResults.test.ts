@@ -9,6 +9,7 @@ import {
   resultRows,
   rowConcept,
   syllabusGain,
+  syllabusCountMs,
   syllabusTickMs,
   timeTaken,
   toFix,
@@ -138,5 +139,14 @@ describe('syllabusTickMs', () => {
 
   it('keeps a whole count under about a second and a half until the floor', () => {
     for (const gain of [6, 10, 15, 23]) expect(gain * syllabusTickMs(gain)).toBeLessThanOrEqual(1400)
+  })
+})
+
+describe('syllabusCountMs', () => {
+  it('is nothing without a gain, and ends a tick after the last point', () => {
+    expect(syllabusCountMs(0)).toBe(0)
+    expect(syllabusCountMs(1)).toBe(300 + 260)
+    // The last point lands at 300 + 9 × 140; the count is over a tick later.
+    expect(syllabusCountMs(10)).toBe(300 + 10 * 140)
   })
 })

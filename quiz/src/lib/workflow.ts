@@ -582,6 +582,38 @@ export function evaluateWorkflow(
   return runs
 }
 
+/**
+ * What every connection carried on this run: each piped field's value, keyed
+ * by the step it reached, the step it came from and the field.
+ */
+export function pipedValues(runs: Map<string, StepRun>): Map<string, string> {
+  const out = new Map<string, string>()
+  for (const [id, run] of runs) {
+    for (const p of run.piped) {
+      for (const field of p.fields) {
+        out.set(`${id}|${p.from}|${field}`, JSON.stringify((run.input as Record<string, unknown> | null)?.[field] ?? null))
+      }
+    }
+  }
+  return out
+}
+
+/**
+ * Did a figure arrive down a link — the same connections carrying a value
+ * they didn't before? A connection drawn or removed changes what is carried
+ * too, but that is the connection's own moment, not a figure arriving.
+ */
+export function figureArrived(before: Map<string, string>, after: Map<string, string>): boolean {
+  if (before.size !== after.size) return false
+  let changed = false
+  for (const [key, value] of after) {
+    const was = before.get(key)
+    if (was === undefined) return false
+    if (was !== value) changed = true
+  }
+  return changed
+}
+
 /** How many of a sub-workflow's calculations can't run on what they have — said on its card. */
 export function innerErrors(run: StepRun | undefined): number {
   if (!run?.inner) return 0

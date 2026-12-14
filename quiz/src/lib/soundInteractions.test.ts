@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import {
   PRESS_SLOP_PX,
   isSoundEvent,
@@ -178,5 +180,24 @@ describe('zoomCue', () => {
     expect(zoomCue(2, 2)).toBeNull()
     expect(zoomCue(0, 2)).toBeNull()
     expect(zoomCue(1, 2, 0)).toBeNull()
+  })
+})
+
+describe('every data-sound in the app', () => {
+  // A `data-sound` naming no cue is silent: the control plays nothing at all.
+  // Nineteen controls once said `tap`, a cue since removed, and made no sound.
+  const SRC = join(__dirname, '..')
+  const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
+    entry.isDirectory() ? files(join(dir, entry.name)) : /\.tsx?$/.test(entry.name) ? [join(dir, entry.name)] : [])
+
+  it('names a cue, or none', () => {
+    const wrong: string[] = []
+    for (const file of files(SRC)) {
+      if (file.endsWith('.test.ts') || file.endsWith('.test.tsx')) continue
+      for (const [, name] of readFileSync(file, 'utf8').matchAll(/data-sound=(?:\{)?["'`]([a-zA-Z]+)["'`]/g)) {
+        if (name !== 'none' && !isSoundEvent(name)) wrong.push(`${file.slice(SRC.length)}: ${name}`)
+      }
+    }
+    expect(wrong).toEqual([])
   })
 })

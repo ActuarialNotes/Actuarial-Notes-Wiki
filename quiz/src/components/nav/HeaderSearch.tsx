@@ -61,6 +61,8 @@ export function SearchButton({ className }: { className?: string }) {
         onClick={onClick}
         aria-label="Search"
         title="Search"
+        // The search's own drawer is the cue (SearchOverlay in App.tsx).
+        data-sound="none"
         data-testid="header-search"
         className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10', FOCUS)}
       >
@@ -78,6 +80,7 @@ export function RailSearch() {
       to={to}
       state={state}
       onClick={onClick}
+      data-sound="none"
       data-testid="rail-search"
       aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
       className={cn(

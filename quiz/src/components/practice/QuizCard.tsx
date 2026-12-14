@@ -43,7 +43,7 @@ export function QuizCard({
   return (
     <section aria-label="Your quiz" className={cn(OUTLINE_CARD, 'flex flex-col gap-[18px] p-5')}>
       <div className="flex items-center justify-between gap-2">
-        <StepButton label="One question fewer" disabled={!canLess} onClick={() => onCountChange(count - 1)}>
+        <StepButton label="One question fewer" sound="countDown" disabled={!canLess} onClick={() => onCountChange(count - 1)}>
           <Minus className="h-6 w-6" aria-hidden="true" />
         </StepButton>
         <div className="flex min-w-0 flex-col items-center gap-0.5">
@@ -52,7 +52,7 @@ export function QuizCard({
             ? <span className="text-center text-[15px]">{emptyNote}</span>
             : estimate && <span className="text-[15px] tabular-nums">{estimate}</span>}
         </div>
-        <StepButton label="One question more" disabled={!canMore} onClick={() => onCountChange(count + 1)}>
+        <StepButton label="One question more" sound="countUp" disabled={!canMore} onClick={() => onCountChange(count + 1)}>
           <Plus className="h-6 w-6" aria-hidden="true" />
         </StepButton>
       </div>
@@ -108,9 +108,11 @@ function PillIcon({ pill }: { pill: SettingPill }) {
 
 /** The round minus and plus either side of the count. */
 function StepButton({
-  label, disabled, onClick, children,
+  label, sound, disabled, onClick, children,
 }: {
   label: string
+  /** The tally counter's click: up for the plus, back for the minus. */
+  sound: 'countUp' | 'countDown'
   disabled: boolean
   onClick: () => void
   children: ReactNode
@@ -119,6 +121,7 @@ function StepButton({
     <button
       type="button"
       aria-label={label}
+      data-sound={sound}
       disabled={disabled}
       onClick={onClick}
       className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground transition-colors enabled:hover:bg-foreground/10 disabled:border-border disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"

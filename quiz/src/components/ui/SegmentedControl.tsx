@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
+import type { SoundEvent } from '@/lib/soundConfig'
 
 /**
  * The app's segmented control: a small row of mutually exclusive choices.
@@ -51,6 +52,8 @@ interface SegmentedControlProps<T extends string> {
    * in space beside a long one that nearly fills its segment.
    */
   fit?: boolean
+  /** A cue in place of `select` for picking an option (docs/sound-design.md). */
+  sound?: SoundEvent
   className?: string
 }
 
@@ -70,6 +73,7 @@ export function SegmentedControl<T extends string>({
   size = 'md',
   pill = false,
   fit = false,
+  sound,
   className,
 }: SegmentedControlProps<T>) {
   const groupRef = useRef<HTMLDivElement>(null)
@@ -87,7 +91,7 @@ export function SegmentedControl<T extends string>({
     const at = enabled.findIndex(o => o.value === value)
     const next = enabled[(at + delta + enabled.length) % enabled.length]
     // An arrow key is a pick the delegated press listener never sees.
-    if (next.value !== value) playSound('select')
+    if (next.value !== value) playSound(sound ?? 'select')
     onChange(next.value)
     // Move focus with the selection so the next arrow press continues from here.
     const btn = groupRef.current?.querySelector<HTMLButtonElement>(
@@ -119,6 +123,7 @@ export function SegmentedControl<T extends string>({
             aria-checked={isActive}
             aria-label={option.ariaLabel}
             data-segment={option.value}
+            data-sound={sound}
             disabled={option.disabled}
             // Only the selected option is in the tab order; arrows move within
             // the group. This is the standard radiogroup interaction.

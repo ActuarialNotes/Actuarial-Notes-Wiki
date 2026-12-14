@@ -31,7 +31,8 @@ import {
   type DistParams,
   type DistributionSpec,
 } from '@/lib/distributions'
-import { drawSamples, formatKpi, formatStat, summarizeSamples } from '@/lib/distributionPlot'
+import { drawSamples, formatKpi, formatStat, isSliderDetent, summarizeSamples } from '@/lib/distributionPlot'
+import { playSound } from '@/lib/soundEngine'
 
 /**
  * How many variates one press of "Simulate" draws. Fixed, and deliberately not
@@ -250,7 +251,12 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
                 max={max}
                 step={param.step}
                 value={value}
-                onChange={e => setParam(param.key, Number(e.target.value))}
+                onChange={e => {
+                  const next = Number(e.target.value)
+                  // A slide rule's notch at a round value; the rest of a drag is quiet.
+                  if (next !== value && isSliderDetent(next)) playSound('sliderDetent')
+                  setParam(param.key, next)
+                }}
                 className="sim-slider"
                 style={{ '--sim-fill': `${fill}%` } as CSSProperties}
               />
@@ -264,7 +270,7 @@ export function DistributionSimulator({ spec, caption, size = 'inline', classNam
           batch size; reset (in the header) clears the draws with the
           parameters. Outlined, not filled: on a concept page the one filled
           button is Practice (style guide §13.4). */}
-      <Button type="button" variant="edge" onClick={runSimulation} className="h-11 w-full rounded-full text-[15px]">
+      <Button type="button" variant="edge" data-sound="diceRun" onClick={runSimulation} className="h-11 w-full rounded-full text-[15px]">
         Simulate
       </Button>
 

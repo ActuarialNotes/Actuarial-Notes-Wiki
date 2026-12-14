@@ -337,14 +337,14 @@ export function PdfDocumentView({
     return () => window.clearTimeout(timer)
   }, [zoom, renderZoom])
 
-  // Stepping pages is paper moving, not a press — the same `ruffle` the
-  // concept popup's Previous/Next makes, and the same one the bar above this
-  // footer makes when it's dragged.
+  // Stepping pages is paper moving, not a press: a heavy page of a report
+  // turned (`pdfTurn`), weightier than the concept popup's `ruffle`. A drag
+  // along the bar above this footer still ruffles, a stop at a time.
   const turnPage = useCallback((direction: -1 | 1) => {
     setPage(current => {
       const next = clampPage(current + direction, pageCount)
       // A page past the first or the last knocks against the end of the stack.
-      play(next !== current ? 'ruffle' : 'viewEdge')
+      play(next !== current ? 'pdfTurn' : 'viewEdge')
       return next
     })
   }, [pageCount, play])

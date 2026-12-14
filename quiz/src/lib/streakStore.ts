@@ -75,6 +75,8 @@ export interface StreakCelebration {
   day: string
   streak: number
   increased: boolean
+  /** A streak freeze bridged a missed day on the way (heard as `freezeUsed`). */
+  froze?: boolean
 }
 
 export function readStreakCelebration(): StreakCelebration | null {
@@ -118,12 +120,13 @@ export function consumeStreakCelebration(): void {
 function settleStreak(before: StreakState, after: StreakState, today: string): void {
   const streak = effectiveStreak(after, today)
   const increased = streak > effectiveStreak(before, today)
-  writeStreakCelebration({ day: today, streak, increased })
+  const froze = after.freezes < before.freezes
+  writeStreakCelebration({ day: today, streak, increased, ...(froze ? { froze } : {}) })
   trackGrowth(before, after)
   dispatchStreakUpdated()
   try {
     window.dispatchEvent(
-      new CustomEvent(STREAK_CELEBRATION_EVENT, { detail: { increased, streak } }),
+      new CustomEvent(STREAK_CELEBRATION_EVENT, { detail: { increased, streak, froze } }),
     )
   } catch {
     /* non-browser */

@@ -299,6 +299,7 @@ export function ToolTemplate({
             <SegmentedControl
               size="sm"
               label="Solve for"
+              sound="abacus"
               value={String(m.valueOf(solveField))}
               onChange={v => m.set(solveField.key, v)}
               options={solveField.options.map(o => ({ value: o.value, label: o.label }))}

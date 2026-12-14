@@ -20,6 +20,7 @@ export function InsertCellButton({ questionId, onInsert }: { questionId: string;
       type="button"
       onMouseDown={e => e.preventDefault()}
       onClick={() => onInsert(selected.value)}
+      data-sound="cellStamp"
       className="inline-flex h-9 max-w-full items-center gap-1.5 rounded-full border border-border px-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`Insert cell ${selected.address}, ${selected.value}, into your answer`}
     >

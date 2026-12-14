@@ -107,13 +107,15 @@ function SheetGroup({ label, children }: { label: string; children: ReactNode })
 }
 
 /** One option of a sheet: the radio, what it is, and its value. */
-function OptionRow({ on, onPick, label, detail, value, testId }: {
+function OptionRow({ on, onPick, label, detail, value, testId, sound }: {
   on: boolean
   onPick: () => void
   label: ReactNode
   detail?: ReactNode
   value?: ReactNode
   testId?: string
+  /** A cue in place of the radio's own, as `data-sound`. */
+  sound?: string
 }) {
   return (
     <button
@@ -121,6 +123,7 @@ function OptionRow({ on, onPick, label, detail, value, testId }: {
       role="radio"
       aria-checked={on}
       onClick={onPick}
+      data-sound={sound}
       className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-foreground/5"
       data-testid={testId}
     >
@@ -248,6 +251,7 @@ export function NumberSheet({
           <OptionRow
             on={source.kind === 'default' && !typing}
             onPick={() => { setText(''); onDefault() }}
+            sound="keypadClear"
             label="Back to the default"
             value={format(field.default)}
           />
@@ -258,6 +262,7 @@ export function NumberSheet({
               key={k}
               type="button"
               onClick={() => press(k)}
+              data-sound="keypadKey"
               disabled={(k === '.' && field.integer) || false}
               aria-label={k === '⌫' ? 'Delete' : k === '.' ? 'Point' : k}
               className="flex h-11 items-center justify-center rounded-[14px] border border-border text-lg font-semibold tabular-nums transition-colors hover:bg-foreground/5 active:bg-foreground/10 disabled:opacity-30"
@@ -269,6 +274,7 @@ export function NumberSheet({
             <button
               type="button"
               onClick={() => press('±')}
+              data-sound="keypadKey"
               aria-label="Change sign"
               className="col-span-3 flex h-10 items-center justify-center rounded-[14px] border border-border text-[15px] font-semibold transition-colors hover:bg-foreground/5 active:bg-foreground/10"
             >

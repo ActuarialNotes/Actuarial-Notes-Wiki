@@ -197,7 +197,7 @@ export function FactCheckPanel({
             Full record
           </a>
         ) : <span />}
-        <Button size="sm" variant="outline" onClick={() => setReporting(true)} data-sound="tap">
+        <Button size="sm" variant="outline" onClick={() => setReporting(true)} data-sound="click">
           <Flag className="mr-2 h-4 w-4" />
           Report
         </Button>
@@ -378,7 +378,7 @@ function CheckRow({ entry }: { entry: LogEntry }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        data-sound="tap"
+        data-sound="click"
         className={cn('flex w-full items-center gap-2.5 px-3 py-3 text-left transition-colors hover:bg-foreground/10', ROW_FOCUS)}
       >
         <span className={cn('min-w-0 flex-1 text-sm tabular-nums', open && 'font-medium')}>{date}</span>
@@ -403,7 +403,7 @@ function CheckRow({ entry }: { entry: LogEntry }) {
                 type="button"
                 onClick={() => setShowChecks((v) => !v)}
                 aria-expanded={showChecks}
-                data-sound="tap"
+                data-sound="click"
                 className={cn('inline-flex items-center gap-1 rounded-md text-[13px] font-medium underline-offset-2 hover:underline', ROW_FOCUS)}
               >
                 What was compared
@@ -447,7 +447,7 @@ function EntryRow({ group }: { group: LogEntryGroup }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        data-sound="tap"
+        data-sound="click"
         className={cn('flex w-full items-start gap-2.5 px-3 py-3 text-left transition-colors hover:bg-foreground/10', ROW_FOCUS)}
       >
         {applied && <CheckMark className="mt-0.5 h-4 w-4" />}

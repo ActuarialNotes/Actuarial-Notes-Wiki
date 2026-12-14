@@ -27,6 +27,7 @@ import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { usePageHead } from '@/hooks/usePageHead'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
+import { SETTLE_MS, useSettledSound } from '@/hooks/useSettledSound'
 import { useWorkflowResolver, useWorkflows } from '@/hooks/useWorkflows'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { WorkflowLibrary } from '@/components/workflow/WorkflowLibrary'
@@ -49,6 +50,8 @@ import {
   disconnect,
   edgeKey,
   evaluateWorkflow,
+  figureArrived,
+  pipedValues,
   link,
   moveStep,
   removeStep,
@@ -174,6 +177,18 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
 
   // Every calculation, run live: what each card shows and each panel opens on.
   const runs = useMemo(() => evaluateWorkflow(workflow, resolve), [workflow, resolve])
+
+  // A figure carried down a link because its upstream changed: a pneumatic
+  // tube's whoosh and thunk, once the edit settles. Drawing or removing a
+  // connection is `connect`'s moment, and loading the board is silent. It
+  // lands a beat after the edited step's own adding machine: cause, then effect.
+  const carried = useMemo(() => pipedValues(runs), [runs])
+  const lastCarried = useRef(carried)
+  const tube = useSettledSound('pneumaticTube', SETTLE_MS + 300)
+  useEffect(() => {
+    if (figureArrived(lastCarried.current, carried)) tube()
+    lastCarried.current = carried
+  }, [carried, tube])
 
   useEffect(() => {
     if (!notice) return
@@ -493,7 +508,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
             <ControlGroup>
               <MapButton label="Zoom in" onClick={() => boardRef.current?.zoom(1.25)}><ZoomIn className="h-6 w-6" /></MapButton>
               <MapButton label="Zoom out" onClick={() => boardRef.current?.zoom(0.8)}><ZoomOut className="h-6 w-6" /></MapButton>
-              <MapButton label="Fit the workflow" onClick={() => boardRef.current?.fit()}><Maximize className="h-6 w-6" /></MapButton>
+              <MapButton label="Fit the workflow" data-sound="chairBack" onClick={() => boardRef.current?.fit()}><Maximize className="h-6 w-6" /></MapButton>
               <ClearButton
                 label="Clear the workflow"
                 data-testid="workflow-clear"

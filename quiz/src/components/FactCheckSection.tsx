@@ -52,7 +52,7 @@ export function FactCheckSection({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          data-sound="tap"
+          data-sound="click"
           className="flex w-full items-center gap-3 px-3.5 py-3 text-left text-[15px] font-normal transition-colors hover:bg-foreground/10 focus-visible:bg-foreground/10 focus-visible:outline-none"
         >
           <span

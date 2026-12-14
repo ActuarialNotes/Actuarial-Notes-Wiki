@@ -155,6 +155,18 @@ export function syllabusGain(beforePct: number, afterPct: number): { pct: number
  * slowly enough to hear each click; a big gain speeds up so the whole count
  * stays under about a second and a half.
  */
+/** How long the syllabus gain waits before its first point, in ms. */
+export const SYLLABUS_LEAD_IN_MS = 300
+
+/**
+ * When the syllabus gain's count-up has played its last point, in ms from its
+ * start (0 for no gain): what a cue after it waits for so the two don't overlap.
+ */
+export function syllabusCountMs(gain: number): number {
+  if (!(gain > 0)) return 0
+  return SYLLABUS_LEAD_IN_MS + Math.ceil(gain) * syllabusTickMs(gain)
+}
+
 export function syllabusTickMs(gain: number): number {
   if (!(gain > 0)) return 0
   return Math.floor(Math.min(260, Math.max(60, 1400 / gain)))

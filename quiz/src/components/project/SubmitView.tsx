@@ -17,6 +17,7 @@ import { countBodyImages, submissionIssues } from '@/lib/pcpaReport'
 import type { ConsoleKind, RuntimeLanguage } from '@/lib/project/runtimeTypes'
 import { buildZip, downloadBlob } from '@/lib/xlsx'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 /**
  * Submission, as the CAS project portal runs it: the final checklist, the
@@ -115,6 +116,8 @@ export function SubmitView({
     const appendixPaths = attempt.report.appendices.map(a => a.path)
     // Kept with the attempt, so its overview can say whether the code runs clean.
     update(attempt.id, { cleanRun: { at: Date.now(), ok } })
+    // The carriage returned on a clean run; a failed one is silent, like every miss.
+    if (ok) playSound('carriageReturn')
     setCheck({
       status: 'done',
       lines: [...lines],
@@ -328,7 +331,7 @@ export function SubmitView({
           onClose={() => setConfirming(false)}
           footer={<>
             <Button variant="outline" size="sm" onClick={() => setConfirming(false)}>Keep working</Button>
-            <Button size="sm" onClick={submit}>Submit</Button>
+            <Button size="sm" onClick={submit} data-sound="mailSlot" data-sound-covers>Submit</Button>
           </>}
         >
           <p className="text-sm text-muted-foreground">

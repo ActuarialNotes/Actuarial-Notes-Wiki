@@ -735,6 +735,15 @@ function FlashcardsDeck() {
     }
   }, [deckSize])
 
+  // Focus mode is the desk lamp: its pull chain clicks on the way in and out,
+  // however it was toggled (the button, F, Esc, the ground). Not on mount.
+  const focusSeen = useRef(focusMode)
+  useEffect(() => {
+    if (focusSeen.current === focusMode) return
+    focusSeen.current = focusMode
+    playSound(focusMode ? 'focusOn' : 'focusOff')
+  }, [focusMode])
+
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape' && focusMode) setFocusMode(false)
@@ -917,6 +926,8 @@ function FlashcardsDeck() {
 
   function handleShuffle() {
     if (groupBy === 'shuffle') {
+      // Shuffle off is an undo: the deck back in the order it had before.
+      playSound('unerase')
       setGroupBy(beforeShuffleRef.current)
       resetActiveIndex()
       return
@@ -947,8 +958,9 @@ function FlashcardsDeck() {
       updateTodayGot(nextGot)
       const flags = orderedCards.map(c => nextGot.has(c.name.toLowerCase()))
       const next = nextIncompleteIndex(flags, index)
-      // Every card Got it: the page shows today's deck as done.
-      if (next === -1) window.setTimeout(() => playSound('complete'), 380)
+      // Every card Got it: the page shows today's deck as done, and the deck
+      // is squared on the desk (tap, tap, tap) once the last Got it has rung.
+      if (next === -1) window.setTimeout(() => playSound('deckSquare'), 380)
       else if (next === index) studyAreaRef.current?.flip()
       else setActiveIndex(next)
       return
@@ -1301,6 +1313,7 @@ function FlashcardsDeck() {
         <button
           type="button"
           onClick={() => setFocusMode(false)}
+          data-sound="none"
           className={cn(PRACTICE_HEADER_BUTTON, 'fixed right-4 top-3 z-[60] bg-ground', FOCUS_QUIET)}
           title="Exit focus mode (Esc)"
           aria-label="Exit focus mode"
@@ -1419,6 +1432,7 @@ function FlashcardsDeck() {
           <button
             type="button"
             data-testid="flashcards-focus"
+            data-sound="none"
             aria-pressed={focusMode}
             title={focusMode ? 'Exit focus (Esc)' : 'Focus mode (F)'}
             onClick={() => setFocusMode(v => !v)}

@@ -24,6 +24,12 @@ export function SampleChecklist({
   name?: string
 }) {
   let number = 0
+  // The points proper (not the other-accepted-answers box): the one that
+  // completes them is a paperclip slid onto the sheet (`checklistDone`), in
+  // place of its tick.
+  const points = sample.blocks.flatMap(b => (b.kind !== 'text' && !b.also ? [b.index] : []))
+  const completes = (index: number) =>
+    points.length > 1 && points.includes(index) && points.every(p => p === index || ticked.includes(p))
   return (
     <div>
       {sample.blocks.map((block, i) => {
@@ -42,6 +48,7 @@ export function SampleChecklist({
               aria-checked={on}
               aria-label={label}
               onClick={() => onToggle(block.index)}
+              data-sound={!on && completes(block.index) ? 'checklistDone' : undefined}
               className={[
                 '-m-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',

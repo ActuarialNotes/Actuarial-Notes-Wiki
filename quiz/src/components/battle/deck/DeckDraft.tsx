@@ -351,6 +351,13 @@ function StrikeStep({ snapshot, draft, onStrike, onLeave, passAndPlay }: {
     heardOpp.current = theyStruck
   }, [theyStruck])
 
+  // Both hands in, and the other player's turned face up: the first time
+  // either sees what the other drew.
+  const revealed = theirs.length > 0
+  useEffect(() => {
+    if (revealed) playSound('cardReveal')
+  }, [revealed, draft.game])
+
   function commit(topic: string) {
     if (myStrike) return
     playSound('strike')

@@ -457,7 +457,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
                       </span>
                     </button>
                     {secondOpen && <div className="mt-2"><StepList route={second} courses={second.rule?.id === 'p1-acia' ? tally : null} /></div>}
-                    <Button variant="outline" size="main" className="mt-3 w-full" disabled={busy} onClick={() => void choose(second)} data-testid="route-second-choose">
+                    <Button variant="outline" size="main" className="mt-3 w-full" disabled={busy} onClick={() => void choose(second)} data-testid="route-second-choose" data-sound="mapPin">
                       Make {second.designation} my credential
                     </Button>
                   </div>
@@ -566,6 +566,8 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
             disabled={step === 'result' ? busy : !canNext[step]}
             onClick={() => (step === 'result' && best ? void choose(best) : next())}
             data-testid={step === 'result' ? 'save-credits' : 'finder-next'}
+            // Choosing the route is a pin in the map (`mapPin`).
+            data-sound={step === 'result' && best ? 'mapPin' : undefined}
           >
             {footLabel}
           </Button>

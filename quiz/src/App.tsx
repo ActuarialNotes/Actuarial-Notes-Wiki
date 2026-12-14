@@ -15,6 +15,7 @@ import MathFocus from '@/components/MathFocus'
 import OverlayExit from '@/components/OverlayExit'
 import OverlaySound from '@/components/OverlaySound'
 import LoadingSound from '@/components/LoadingSound'
+import NewDaySound from '@/components/NewDaySound'
 import PickSlide from '@/components/PickSlide'
 import SwipeNav from '@/components/SwipeNav'
 import PaperRouter from '@/components/PaperRouter'
@@ -51,6 +52,7 @@ import { captureError } from '@/lib/errorMonitoring'
 import { lazyRoute, retryFailedChunks } from '@/lib/lazyRoute'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { RotateCw } from 'lucide-react'
+import { msSinceSound, playSound } from '@/lib/soundEngine'
 
 // Each lazy page is a `lazyRoute`, which hands back its preloader beside the
 // component. `React.lazy` alone suspends on a page's first render even when
@@ -356,11 +358,19 @@ function ShownRoutes({ children }: { children: ReactNode }) {
 /** The search, over the page it was opened on. Back, or its own back arrow, lifts it off. */
 function SearchOverlay() {
   useBodyScrollLock(true)
+  // A card catalogue's drawer: slid out as the search opens, pushed home as it
+  // is lifted off. In place of the overlay observer's open and close.
+  useEffect(() => {
+    playSound('searchDrawer')
+    // A result opened from it has its own cue (`resultPull`) and the page move's.
+    return () => { if (msSinceSound('resultPull') > 600) playSound('loaded') }
+  }, [])
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Search"
+      data-overlay-sound="none"
       data-testid="search-overlay"
       className="paper-scrim fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-ground lg:left-[var(--sidebar-width)]"
     >
@@ -545,6 +555,7 @@ export default function App({ initialSession }: { initialSession: Session | null
       <SoundEffects />
       <OverlaySound />
       <LoadingSound />
+      <NewDaySound />
       <OverlayExit />
       <PickSlide />
       <AuthProvider initialSession={initialSession}>

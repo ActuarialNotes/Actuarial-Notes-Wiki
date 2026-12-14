@@ -9,6 +9,7 @@ import {
 import type { PodcastClip } from '@/lib/podcast'
 import { trackPodcastComplete, trackPodcastPlay } from '@/lib/analytics'
 import { claimAudio, releaseAudio } from '@/lib/audioFocus'
+import { playSound } from '@/lib/soundEngine'
 
 // The daily podcast's player (docs/daily-podcast.md), held above the page.
 //
@@ -146,6 +147,8 @@ export const usePodcast = create<PodcastState>((set, get) => {
     audio.addEventListener('ratechange', updatePosition)
     audio.addEventListener('ended', () => {
       set({ playing: false })
+      // The last clip run out: a tape reel spinning down. Nothing is speaking now.
+      playSound('reelDown')
       const ep = get().episode
       if (ep) trackPodcastComplete({ exam: ep.examKey, minutes: Math.round(ep.seconds / 60), concepts: ep.concepts })
     })

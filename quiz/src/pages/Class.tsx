@@ -57,6 +57,7 @@ import { PRACTICE_SIZE, objectivePracticeUrl } from '@/lib/practiceLaunch'
 import { trackClassChat, trackClassCheck, trackClassStart, trackClassVote } from '@/lib/analytics'
 import { fromSlug, wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 import { classBands, classTrackTime, playAside, prefetchClips, useClassStore } from '@/stores/classStore'
 import { recordReviewAnswers } from '@/stores/quizStore'
 import { canvasCues } from '@/lib/classCanvas'
@@ -341,6 +342,24 @@ function ClassScreen({
     const keys = openVote.options.flatMap(o => planFor([...room.path, { c: o.concept, w: openVote.seconds }]).steps.map(s => s.key))
     prefetchClips(keys)
   }, [openVote, planFor, room.path])
+
+  // The room's news is heard only between Ami's words. A vote decided grows the
+  // path by one: the gavel (a joiner adopting a longer path hears nothing). A
+  // message from someone else is a folded note slid across the desk, kept quiet
+  // while Ami is teaching; the reader's own Send makes that sound on its press.
+  const pathLength = room.path.length
+  const heardPath = useRef(pathLength)
+  useEffect(() => {
+    if (joined && heardPath.current > 0 && pathLength === heardPath.current + 1) playSound('gavel')
+    heardPath.current = pathLength
+  }, [pathLength, joined])
+  const lastMessage = visibleMessages[visibleMessages.length - 1]
+  const heardMessage = useRef(lastMessage?.id)
+  useEffect(() => {
+    if (!lastMessage || lastMessage.id === heardMessage.current) return
+    heardMessage.current = lastMessage.id
+    if (lastMessage.from !== room.me && moment !== 'teaching') playSound('noteSlide')
+  }, [lastMessage, room.me, moment])
 
   // The words follow Ami until the reader scrolls them; Follow along takes them back.
   const [followWords, setFollowWords] = useState(true)
@@ -679,6 +698,8 @@ function VoteCard({
               role="radio"
               aria-checked={picked}
               disabled={!open}
+              // A ballot dropped in the box.
+              data-sound="ballot"
               onClick={() => vote(o.id)}
               className={cn(
                 'flex min-h-[60px] items-center gap-3 rounded-2xl border px-4 py-3.5 text-left disabled:cursor-default',
@@ -1043,7 +1064,7 @@ function ChatPanel({ room, examKey, lines, replies, onClose, className }: { room
           aria-label="Message the class"
           className="h-12 min-w-0 flex-1 rounded-full border border-border bg-transparent px-4 text-[16px] focus:outline-none focus:ring-2 focus:ring-ring"
         />
-        <Button type="submit" variant="edge" size="icon" className="h-12 w-12 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
+        <Button type="submit" variant="edge" size="icon" data-sound="noteSlide" className="h-12 w-12 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
           <Send className="h-4 w-4" aria-hidden />
         </Button>
       </form>

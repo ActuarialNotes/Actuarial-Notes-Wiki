@@ -124,7 +124,7 @@ export function InfoBanner({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          data-sound="tap"
+          data-sound="click"
           className={INFO_CLOSE}
         >
           <X className="h-5 w-5" />

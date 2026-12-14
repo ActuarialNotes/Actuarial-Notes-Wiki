@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { holdFollowUps, playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { factCheckBadge, factCheckOverview, formatCheckedDate, type Verification } from '@/lib/verification'
@@ -56,7 +57,7 @@ export function FactCheckBadge({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        data-sound="tap"
+        data-sound="click"
         title={`${badge.label}. ${badge.detail}`}
         aria-label={`Fact check: ${badge.label}. ${badge.detail}`}
         className={cn(
@@ -128,6 +129,15 @@ function FactCheckSheet({
   }, [onClose, readingPdf])
 
   const badge = factCheckBadge(verification)
+  // A verified page's record opens under a notary's embosser rather than the
+  // plain `open`: a layout effect, so the hold is in place before the overlay
+  // observer hears the sheet arrive.
+  const sealed = badge.kind === 'checked'
+  useLayoutEffect(() => {
+    if (!sealed) return
+    holdFollowUps(400)
+    playSound('verifiedSeal')
+  }, [sealed])
   const overview = factCheckOverview(verification)
   const VerdictIcon = FACT_CHECK_ICONS[badge.kind]
   const checked = badge.kind === 'checked' || badge.kind === 'checked-open' || badge.kind === 'issue'

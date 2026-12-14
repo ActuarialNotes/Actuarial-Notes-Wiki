@@ -39,6 +39,7 @@ import {
   type ReportStep,
 } from '@/lib/reportIssue'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 /**
  * "Report an issue" — the reader's way into the fact-check record.
@@ -133,6 +134,11 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
     else headingRef.current?.focus()
   }, [open, step, submitted, canReport])
 
+  // The report is in: a slip dropped through the suggestion box's slot.
+  useEffect(() => {
+    if (submitted) playSound('reportSent')
+  }, [submitted])
+
   if (!open) return null
 
   function update(patch: Partial<ReportDraft>) {
@@ -181,7 +187,7 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
           type="button"
           onClick={onClose}
           aria-label="Close"
-          data-sound="tap"
+          data-sound="click"
           className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <X className="h-5 w-5" />
@@ -321,17 +327,17 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
       )}
       <div className="flex items-center justify-between gap-2">
         {showSteps && stepIndex > 0 ? (
-          <Button type="button" variant="edge" onClick={goBack} data-sound="tap">
+          <Button type="button" variant="edge" onClick={goBack} data-sound="click">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back
           </Button>
         ) : showSteps ? (
-          <Button type="button" variant="edge" onClick={onClose} data-sound="tap">
+          <Button type="button" variant="edge" onClick={onClose} data-sound="click">
             Cancel
           </Button>
         ) : <span />}
         {!showSteps ? (
-          <Button type="button" onClick={onClose} data-sound="tap">
+          <Button type="button" onClick={onClose} data-sound="click">
             Close
           </Button>
         ) : step === 'send' ? (
@@ -339,13 +345,13 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
             type="button"
             onClick={send}
             disabled={submitting || !canContinue('send', draft)}
-            data-sound="tap"
+            data-sound="click"
           >
             <Send className="mr-2 h-4 w-4" />
             {submitting ? 'Sending…' : 'Send report'}
           </Button>
         ) : (
-          <Button type="button" onClick={goNext} disabled={!canContinue(step, draft)} data-sound="tap">
+          <Button type="button" onClick={goNext} disabled={!canContinue(step, draft)} data-sound="click">
             Next
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>

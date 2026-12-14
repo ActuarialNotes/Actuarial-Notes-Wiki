@@ -78,7 +78,7 @@ def _h1(z):
     return _npdf(z, MU1)
 
 
-def _test_frame(f, regions=(), h1_dx=0):
+def _test_frame(f, regions=(), h1_dx=0, h1=True):
     """The shared picture: regions first (each (fn, lo, hi, kind) with kind
     'solid' or 'hatch'), then both densities as outlines, the baseline, the
     critical value and the three ticks."""
@@ -89,16 +89,17 @@ def _test_frame(f, regions=(), h1_dx=0):
             density(f, fn, lo, hi, _tpx, _tpy, T_YB, fill=hatch(f), stroke=INK,
                     sub=(lo, hi))
     solid_lo = min((lo for _, lo, _, k in regions if k == "solid"), default=None)
-    for fn in (_h0, _h1):
+    for fn in ((_h0, _h1) if h1 else (_h0,)):
         _curve(f, fn, Z_LO, Z_HI, _tpx, _tpy, halo=solid_lo is not None)
     baseline(f, _tpx(Z_LO), _tpx(Z_HI), T_YB)
     f.line(_tpx(CRIT), T_YB, _tpx(CRIT), _tpy(_h0(0)) - 4, cls="", stroke=INK,
            stroke_width="2.4")
-    for z, s in ((0, "μ₀"), (CRIT, "c"), (MU1, "μ₁")):
+    for z, s in ((0, "μ₀"), (CRIT, "c")) + (((MU1, "μ₁"),) if h1 else ()):
         f.line(_tpx(z), T_YB, _tpx(z), T_YB + 6, cls="", stroke=INK, stroke_width="2")
         label(f, _tpx(z), T_YB + 24, s, size=13)
     label(f, _tpx(0), _tpy(_h0(0)) - 12, "H₀", size=14)
-    label(f, _tpx(MU1) + h1_dx, _tpy(_h1(MU1)) - 12, "H₁", size=14)
+    if h1:
+        label(f, _tpx(MU1) + h1_dx, _tpy(_h1(MU1)) - 12, "H₁", size=14)
 
 
 def _region_label(f, x, y, text, tx, ty):
@@ -151,17 +152,18 @@ def power_of_a_test():
     return f
 
 
-@mass("p-Value", "Two normal densities, H0 and H1, with the same critical value c and "
-      "the observed statistic at 2.50: the sliver of H0 beyond it is solid, the p-value "
-      "0.0062")
+@mass("p-Value", "The null density H0 with its critical value c and the observed "
+      "statistic 2.50 as a heavy line beyond it: the solid tail of H0 past the observed "
+      "value is the p-value, 0.0062")
 def p_value():
     f = vcard()
-    _test_frame(f, [(_h0, MU1, Z_HI, "solid")], h1_dx=-18)
-    # the observed statistic, a heavy line at 2.50
-    f.line(_tpx(MU1), T_YB, _tpx(MU1), _tpy(_h1(MU1)) - 30, cls="", stroke=INK,
-           stroke_width="4")
-    label(f, _tpx(MU1) + 8, _tpy(_h1(MU1)) - 18, "observed", anchor="start", size=12)
-    _region_label(f, 294, 176, "p = 0.0062", _tpx(2.9), T_YB - 4)
+    z = 2.5                     # the page's worked example: z = 2.50
+    _test_frame(f, [(_h0, z, Z_HI, "solid")], h1=False)
+    f.line(_tpx(z), T_YB + 8, _tpx(z), T_YB - 150, cls="", stroke=INK, stroke_width="4")
+    label(f, _tpx(z), T_YB + 26, "2.50", size=13)
+    label(f, _tpx(z) + 8, T_YB - 136, "observed", anchor="start", size=12)
+    # the tail is a few pixels tall: the arrow lands on it, just past the line
+    _region_label(f, 296, 250, "p = 0.0062", _tpx(z) + 8, T_YB - 6)
     return f
 
 
@@ -333,27 +335,33 @@ def linear_regression():
     return f
 
 
-@mass("Generalized Linear Model", "A rising mean curve e^eta starting at the base rate "
-      "0.10, and at three points along it the Poisson distribution of the claim count "
-      "drawn sideways as solid bars, spreading upward as the mean grows")
+@mass("Generalized Linear Model", "Claim counts against a rating variable: at three "
+      "levels, ten policies drawn as dots at the number of claims each had, a ring at "
+      "each group's mean, and the fitted mean e^eta curving up through the rings from "
+      "the base rate 0.10")
 def generalized_linear_model():
     f = vcard()
-    px = lambda x: 44 + x * 23.6
-    py = lambda c: 330 - c * 58
+    px = lambda x: 60 + x * 22
+    py = lambda c: 314 - c * 52
     mean = lambda x: math.exp(-2.3 + 0.35 * x)      # 0.10 at x = 0
-    for x0 in (0, 4, 9):
-        m = mean(x0)
-        ps = [math.exp(-m) * m ** k / math.factorial(k) for k in range(5)]
-        top = max(ps)
-        for k, p in enumerate(ps):     # each distribution's shape, its mode 60 px
-            if p / top * 60 >= 3:
-                f.rect(px(x0), py(k) - 9, p / top * 60, 18, fill=INK)
-    _curve(f, mean, 0, 8.6, px, py, width=3.4, halo=True)
-    for k in (0, 1, 2, 3, 4):
-        label(f, 30, py(k) + 5, str(k), anchor="end", size=12)
-    baseline(f, 30, 330, py(0) + 14)
-    label(f, px(1.6), py(0) - 26, "0.10", size=13)
-    label(f, px(7.4), py(mean(8.6)) - 4, "e^η", anchor="end", size=15)
+    # ten policies a group, each a dot at its claim count; the counts follow the
+    # group's Poisson mean (0.10, 0.41, 2.34): sample means 0.1, 0.4 and 2.2
+    counts = {0: [9, 1], 4: [6, 4], 9: [1, 2, 3, 2, 2]}
+    for x0, row in counts.items():
+        for k, n in enumerate(row):
+            for j in range(n):
+                f.circle(px(x0) + 14 + j * 9.6, py(k), 4.2, fill=INK)
+    _curve(f, mean, 0, 9, px, py, width=3.4, halo=True)
+    for x0 in counts:                                 # the group's mean, on the curve
+        f.circle(px(x0), py(mean(x0)), 7.5, fill=SURF, stroke=INK, stroke_width="3")
+    for k in range(5):
+        label(f, 44, py(k) + 5, str(k), anchor="end", size=12)
+    label(f, 26, py(4) - 32, "claims", anchor="start", size=11)
+    baseline(f, 44, 336, py(0) + 16)
+    for x0, mu in zip(counts, ("0.10", "0.41", "2.3")):
+        label(f, px(x0) + 4, py(0) + 40, "μ = " + mu, anchor="start", size=11)
+    label(f, 336, py(0) + 62, "rating variable", anchor="end", size=11)
+    label(f, px(6.2), py(mean(6.2)) - 16, "mean e^η", anchor="end", size=13)
     return f
 
 

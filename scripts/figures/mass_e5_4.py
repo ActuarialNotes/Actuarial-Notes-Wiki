@@ -389,8 +389,10 @@ def lifetime_value():
             label(f, cx, base + 20, str(i + 1), size=12, bold=False)
     label(f, x0, base - 9, "1", size=12, bold=False)
     label(f, x0, base - profit[0] * k + 20, "−34", size=12)
-    # the lifetime column: the later profits stacked, the first year's loss taken off
-    cx, cw = 278, 56
+    label(f, (x0 + x0 + 5 * step) / 2, base + 44, "policy year", size=11, bold=False)
+    # the lifetime column: the later profits stacked solid, and the first
+    # year's loss cut off their top, hatched, leaving the lifetime value
+    cx, cw = 272, 50
     pos = [v for v in profit if v > 0]
     total = sum(pos)
     life = total + profit[0]
@@ -402,9 +404,12 @@ def lifetime_value():
         if acc < life:
             cuts.append(base - acc * k)
     knockout_lines(f, ys=cuts, box=(cx - cw / 2, 0, cx + cw / 2, 0))
-    label(f, cx, base - life * k + 26, f"{life}", size=15, on_ink=True)
+    f.line(cx - cw / 2 - 8, base - life * k, cx + cw / 2 + 8, base - life * k, cls="",
+           stroke=INK, stroke_width="2.4", stroke_dasharray="5 4")
+    label(f, cx + cw / 2 + 6, base - total * k - profit[0] * k / 2 + 5, "−34",
+          anchor="start", size=12)
+    label(f, cx + cw / 2 + 6, base - life * k + 22, "81", anchor="start", size=15)
     label(f, cx, base - total * k - 12, "lifetime", size=12)
-    f.arrow(x0 + 5 * step + 22, base - 60, cx - cw / 2 - 10, base - 60, colour=INK, width=2)
     baseline(f, BX0 + 8, BX1 - 8, base)
     return f
 

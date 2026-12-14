@@ -51,7 +51,6 @@ text {
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="118" y="181" width="62" height="62" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/>
     <rect x="92.32" y="243" width="87.68" height="113.2" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
     <rect x="180" y="186.4" width="87.68" height="56.6" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
     <line x1="30" y1="243" x2="330" y2="243" stroke="var(--s1)" stroke-width="2"/>
@@ -61,7 +60,8 @@ text {
     <circle cx="180" cy="186.4" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
     <circle cx="223.84" cy="243" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
     <circle cx="267.68" cy="186.4" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
-    <text x="149.00" y="169.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">σ</tspan><tspan font-size="10.4" dy="3.74">X</tspan><tspan font-size="14.4" dy="-3.74"> σ</tspan><tspan font-size="10.4" dy="3.74">Y</tspan><tspan dy="-3.74"></tspan></text>
+    <rect x="118" y="243" width="62" height="62" fill="none" stroke="var(--surf)" stroke-width="2.4" stroke-dasharray="6 4"/>
+    <text x="149.00" y="280.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)"><tspan font-size="14.4">σ</tspan><tspan font-size="10.4" dy="3.74">X</tspan><tspan font-size="14.4" dy="-3.74"> σ</tspan><tspan font-size="10.4" dy="3.74">Y</tspan><tspan dy="-3.74"></tspan></text>
     <text x="263.70" y="317.40" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">r = 0.77</tspan></text>
     <text x="332.00" y="233.00" text-anchor="end" class="bold" style="font-size:15.6px"><tspan font-size="15.6">X</tspan></text>
     <text x="190.00" y="84.00" text-anchor="start" class="bold" style="font-size:15.6px"><tspan font-size="15.6">Y</tspan></text>

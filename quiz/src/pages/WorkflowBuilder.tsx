@@ -144,7 +144,7 @@ function BoardPage({ id }: { id: string }) {
     // Always dark, as Concept Craft's board is: a canvas the steps are laid
     // out on. It gives up the bottom of the screen to the concept popup.
     <div
-      className="dark relative flex flex-col overflow-hidden bg-background text-foreground"
+      className="dark relative flex flex-col overflow-hidden bg-ground text-foreground"
       style={{ colorScheme: 'dark', height: 'calc(100dvh - var(--concept-split-height, 0px))' }}
     >
       {currentId === id && <Builder key={id} workflow={workflow} />}
@@ -478,8 +478,8 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
             <div className="pointer-events-auto flex w-full max-w-md flex-col items-center gap-4 text-center" data-testid="workflow-empty">
               <WorkflowLogo size="lg" />
               <div className="space-y-1.5">
-                <h2 className="text-lg font-semibold">Build a workflow</h2>
-                <p className="text-sm text-muted-foreground">
+                <h2 className="text-[22px] font-bold">Build a workflow</h2>
+                <p className="text-[15px] text-foreground">
                   Add documents from your sources, data, calculations and the concepts behind them, then drag from a
                   step&rsquo;s dot to the next to say what flows where. A calculation joined to one that takes its
                   result fills that one in as you go.
@@ -489,7 +489,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
                 type="button"
                 data-workflow-add
                 onClick={() => setAddOpen(true)}
-                className="flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="flex h-11 items-center gap-2 rounded-full border-[1.5px] border-foreground px-5 text-[15px] font-semibold text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
               >
                 <Plus className="h-4 w-4" aria-hidden />
                 Add a step
@@ -531,7 +531,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
               aria-expanded={addOpen}
               data-testid="workflow-add"
               className={cn(
-                'flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                'flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
                 addOpen && 'rotate-45',
               )}
             >
@@ -557,7 +557,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
 
         <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 flex flex-col items-center gap-2 px-24">
           {notice && (
-            <p role="status" className="toast-fade-in rounded-full bg-card px-4 py-2 text-sm text-muted-foreground shadow-lg" data-testid="workflow-notice">
+            <p role="status" className="toast-fade-in rounded-full border-[1.5px] border-foreground bg-ground px-4 py-2 text-[15px] text-foreground" data-testid="workflow-notice">
               {notice}
             </p>
           )}
@@ -596,7 +596,7 @@ function Header({
         onClick={back.go}
         aria-label={backLabel(back)}
         title={backLabel(back)}
-        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/10"
         data-testid="workflow-back"
       >
         <ChevronLeft className="h-5 w-5" aria-hidden />
@@ -612,12 +612,12 @@ function Header({
           data-testid="workflow-title"
         >
           <span className="min-w-0">
-            <span className="block truncate text-sm font-semibold leading-tight sm:text-base">{workflow.title}</span>
-            <span className="block truncate text-xs tabular-nums text-muted-foreground" data-testid="workflow-tally">
+            <span className="block truncate text-[15px] font-semibold leading-tight sm:text-[17px]">{workflow.title}</span>
+            <span className="block truncate text-[13px] tabular-nums text-foreground" data-testid="workflow-tally">
               {workflow.nodes.length} {workflow.nodes.length === 1 ? 'step' : 'steps'} · {workflow.edges.length} {workflow.edges.length === 1 ? 'connection' : 'connections'}
             </span>
           </span>
-          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+          <ChevronDown className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
         </button>
         {menuOpen && <WorkflowMenu workflow={workflow} onDuplicated={onDuplicated} onClose={() => setMenuOpen(false)} />}
       </div>
@@ -626,8 +626,8 @@ function Header({
         onClick={onClaude}
         aria-pressed={forClaude}
         className={cn(
-          'flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-          forClaude ? 'bg-primary text-primary-foreground' : 'bg-card text-foreground ring-1 ring-border hover:bg-accent',
+          'flex h-11 shrink-0 items-center gap-2 rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          forClaude ? 'bg-foreground text-ground' : 'text-foreground hover:bg-foreground/10',
         )}
         data-testid="workflow-open-claude"
         aria-label="Run in Claude or ChatGPT"

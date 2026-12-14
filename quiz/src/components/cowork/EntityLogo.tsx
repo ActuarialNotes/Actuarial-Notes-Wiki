@@ -16,23 +16,17 @@ import { cn } from '@/lib/utils'
  * invented citation.
  *
  * Two things fall back to the **monogram**: an entity whose site publishes no
- * usable mark, and a mark that fails to load. The fallback is tinted by
- * *category*, not by publisher: a reader scanning the list asks "regulator or
- * trade press?" far more often than "which regulator?", and there is no
- * per-publisher palette that would not turn into a brand imitation.
+ * usable mark, and a mark that fails to load. The fallback is neutral: an
+ * outlined tile with the letters in the text colour (style guide §13.1: no
+ * hue outside an answer), and no per-publisher palette, which would turn
+ * into a brand imitation.
  *
  * It is branding rather than information — every surface that shows one also
  * names the publisher beside it — so the tile is `aria-hidden` via `LogoTile`.
  */
 
-const CATEGORY_TONE: Record<SourceEntity['category'], string> = {
-  regulator: 'bg-blue-500/15 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300',
-  standards: 'bg-violet-500/15 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300',
-  insurer: 'bg-teal-500/15 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300',
-  'industry-data': 'bg-cyan-500/15 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300',
-  consulting: 'bg-orange-500/15 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300',
-  media: 'bg-rose-500/15 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300',
-}
+/** The monogram's tile: an outline on the ground, the letters in the text colour. */
+const MONOGRAM_TILE = 'border border-border bg-ground text-foreground'
 
 export function EntityLogo({
   entity,
@@ -53,7 +47,7 @@ export function EntityLogo({
       // drawn for their own site's background — most of these are dark ink on
       // white — and letting a dark theme show through turns half of them into
       // a smudge. The tile is the plate, so the mark keeps its own colours.
-      <LogoTile size={size} className={cn('overflow-hidden bg-white shadow-sm ring-1 ring-black/5', className)}>
+      <LogoTile size={size} className={cn('overflow-hidden border border-border bg-white', className)}>
         <img
           src={entity.logo}
           alt=""
@@ -75,7 +69,7 @@ export function EntityLogo({
   )
 
   return (
-    <LogoTile size={size} className={cn('font-extrabold tracking-tight', CATEGORY_TONE[entity.category], className)}>
+    <LogoTile size={size} className={cn('font-extrabold tracking-tight', MONOGRAM_TILE, className)}>
       <span style={{ fontSize, lineHeight: 1 }}>{short}</span>
     </LogoTile>
   )

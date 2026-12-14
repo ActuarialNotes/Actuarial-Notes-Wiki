@@ -202,7 +202,7 @@ export function CoworkTopBar({
 
               <ul className="max-h-[50vh] space-y-0.5 overflow-y-auto">
                 {found === 0 ? (
-                  <li className="px-2 py-2 text-xs text-muted-foreground">No matches.</li>
+                  <li className="px-2 py-2 text-[15px] text-foreground">No matches.</li>
                 ) : (
                   <>
                     {placeHits.map(place => {
@@ -213,12 +213,12 @@ export function CoworkTopBar({
                             type="button"
                             onClick={() => openPlace(place)}
                             data-sound="open"
-                            className="flex w-full min-w-0 items-start gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent/60"
+                            className="flex w-full min-w-0 items-start gap-2 min-h-11 rounded-[14px] px-2 py-1.5 text-left transition-colors hover:bg-foreground/5"
                           >
-                            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground" aria-hidden />
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate text-sm">{highlightMatch(place.name, query)}</span>
-                              <span className="block truncate text-[11px] text-muted-foreground">{place.subtitle}</span>
+                              <span className="block truncate text-[15px] font-semibold">{highlightMatch(place.name, query)}</span>
+                              <span className="block truncate text-[13px] text-foreground">{place.subtitle}</span>
                             </span>
                           </button>
                         </li>
@@ -230,12 +230,12 @@ export function CoworkTopBar({
                           type="button"
                           onClick={() => openEntity(entity)}
                           data-sound="open"
-                          className="flex w-full min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent/60"
+                          className="flex w-full min-w-0 items-center gap-2 min-h-11 rounded-[14px] px-2 py-1.5 text-left transition-colors hover:bg-foreground/5"
                         >
                           <EntityLogo entity={entity} size="sm" />
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm">{highlightMatch(entity.name, query)}</span>
-                            <span className="block truncate text-[11px] text-muted-foreground">
+                            <span className="block truncate text-[15px] font-semibold">{highlightMatch(entity.name, query)}</span>
+                            <span className="block truncate text-[13px] text-foreground">
                               {entity.jurisdiction}
                             </span>
                           </span>
@@ -254,12 +254,12 @@ export function CoworkTopBar({
                             onClick={() => openResource(resource)}
                             disabled={!openable}
                             data-sound="open"
-                            className="flex w-full min-w-0 items-start gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent/60 disabled:cursor-default disabled:opacity-60"
+                            className="flex w-full min-w-0 items-start gap-2 min-h-11 rounded-[14px] px-2 py-1.5 text-left transition-colors hover:bg-foreground/5 disabled:cursor-default disabled:opacity-60"
                           >
-                            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground" aria-hidden />
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate text-sm">{highlightMatch(resource.title, query)}</span>
-                              <span className="block truncate text-[11px] text-muted-foreground">
+                              <span className="block truncate text-[15px] font-semibold">{highlightMatch(resource.title, query)}</span>
+                              <span className="block truncate text-[13px] text-foreground">
                                 {[publisher?.short, formatPublished(resource.published)].filter(Boolean).join(' · ')}
                               </span>
                             </span>

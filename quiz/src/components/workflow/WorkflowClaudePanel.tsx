@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, ClipboardCopy, Copy, X } from 'lucide-react'
+import { ClipboardCopy, Copy, X } from 'lucide-react'
+import { CheckMark } from '@/components/CheckMark'
 import { connectorUrl } from '@/lib/aiConnector'
 import type { StepRun, Workflow, WorkflowResolver } from '@/lib/workflow'
 import { describeWorkflow, type SourceLookup } from '@/lib/workflowBrief'
@@ -53,35 +54,35 @@ export function WorkflowClaudePanel({
   }
 
   const textArea =
-    'w-full resize-y rounded-lg border border-border bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+    'w-full resize-y rounded-[14px] border-[1.5px] border-foreground bg-ground px-3.5 py-2.5 text-[15px] text-foreground placeholder:text-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
   return (
     <aside
       aria-label="Run in Claude or ChatGPT"
       className={cn(
-        'flex flex-col bg-card text-card-foreground shadow-2xl',
-        layout === 'drawer' ? 'craft-drawer-in h-full w-[26rem] max-w-[calc(100vw-1.5rem)] rounded-xl' : 'craft-sheet-in max-h-[80dvh] w-full rounded-t-2xl',
+        'flex flex-col border-[1.5px] border-foreground bg-ground text-foreground',
+        layout === 'drawer' ? 'craft-drawer-in h-full w-[26rem] max-w-[calc(100vw-1.5rem)] rounded-[22px]' : 'craft-sheet-in max-h-[80dvh] w-full rounded-t-[22px] border-b-0',
       )}
       data-testid="workflow-claude-panel"
     >
       <div className="flex items-start gap-2 px-4 pb-2 pt-4">
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Run in Claude or ChatGPT</p>
-          <h2 className="truncate text-lg font-semibold leading-snug">{workflow.title}</h2>
+          <p className="text-[13px] font-semibold text-foreground">Run in Claude or ChatGPT</p>
+          <h2 className="truncate text-[22px] font-bold leading-snug">{workflow.title}</h2>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="-mr-1 -mt-1 rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="-mr-1 -mt-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5" />
         </button>
       </div>
 
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-4 [scrollbar-width:thin]">
         <label className="block space-y-1.5">
-          <span className="block text-xs font-semibold text-muted-foreground">Goal</span>
+          <span className="block text-[15px] font-bold text-foreground">Goal</span>
           <textarea
             value={workflow.goal}
             onChange={e => onGoal(e.target.value)}
@@ -96,30 +97,30 @@ export function WorkflowClaudePanel({
           type="button"
           onClick={() => copy('brief', brief)}
           disabled={!steps}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-base font-semibold text-primary-foreground shadow-[var(--shadow-card)] transition-[filter] hover:brightness-110 disabled:opacity-50 disabled:hover:brightness-100"
+          className="flex h-[58px] w-full items-center justify-center gap-2.5 rounded-full bg-foreground px-8 text-lg font-bold text-ground transition-colors hover:bg-foreground/90 disabled:opacity-50 disabled:hover:bg-foreground"
           data-testid="workflow-copy-brief"
         >
-          {copied === 'brief' ? <Check className="h-5 w-5" aria-hidden /> : <ClipboardCopy className="h-5 w-5" aria-hidden />}
+          {copied === 'brief' ? <CheckMark className="h-5 w-5 text-ground" /> : <ClipboardCopy className="h-5 w-5" aria-hidden />}
           {copied === 'brief' ? 'Copied' : 'Copy the workflow'}
         </button>
 
-        <ol className="space-y-3 text-sm">
+        <ol className="space-y-3 text-[15px]">
           <li className="flex gap-3">
             <Num n={1} />
             <div className="min-w-0 flex-1 space-y-1.5">
               <p>Add the Actuarial Notes connector to Claude or ChatGPT, once.</p>
-              <div className="flex items-center gap-1 rounded-lg bg-muted/60 py-1 pl-3 pr-1">
-                <code className="min-w-0 flex-1 truncate text-xs">{url}</code>
+              <div className="flex items-center gap-1 rounded-[14px] border border-border py-0.5 pl-3.5 pr-0.5">
+                <code className="min-w-0 flex-1 truncate text-[13px]">{url}</code>
                 <button
                   type="button"
                   onClick={() => copy('url', url)}
                   aria-label="Copy the connector address"
-                  className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5"
                 >
-                  {copied === 'url' ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+                  {copied === 'url' ? <CheckMark className="h-4 w-4 text-foreground" /> : <Copy className="h-4 w-4" aria-hidden />}
                 </button>
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[13px] text-foreground">
                 How, step by step: <Link to="/settings#ai" className="underline underline-offset-2">Settings → AI assistants</Link>.
               </p>
             </div>
@@ -134,9 +135,9 @@ export function WorkflowClaudePanel({
         </ol>
 
         {steps > 0 && (
-          <details className="group text-sm">
-            <summary className="cursor-pointer select-none py-1 text-muted-foreground hover:text-foreground">What the assistant is given</summary>
-            <pre className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap rounded-lg bg-muted/60 p-3 font-mono text-[11px] leading-relaxed" data-testid="workflow-brief">
+          <details className="group text-[15px]">
+            <summary className="cursor-pointer select-none py-2 font-semibold text-foreground">What the assistant is given</summary>
+            <pre className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap rounded-[14px] border border-border p-3 font-mono text-[13px] leading-relaxed" data-testid="workflow-brief">
               {brief}
             </pre>
           </details>
@@ -148,7 +149,7 @@ export function WorkflowClaudePanel({
 
 function Num({ n }: { n: number }) {
   return (
-    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold tabular-nums" aria-hidden>
+    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-[13px] font-semibold tabular-nums" aria-hidden>
       {n}
     </span>
   )

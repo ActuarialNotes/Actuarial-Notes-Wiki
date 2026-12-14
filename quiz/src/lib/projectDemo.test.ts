@@ -93,8 +93,25 @@ describe('projectDemo', () => {
       if (range) expect(range).toBe(resultRange(t))
     })
 
-    it('ends with checks and the examiner’s note', () => {
-      expect(c.results.checks).toHaveLength(3)
+    it('briefs the facts the work starts from', () => {
+      expect(c.brief.context).toMatch(/\.$/)
+      expect(c.brief.context.length).toBeLessThanOrEqual(100)
+    })
+
+    it('submits a figure with its value and what it means', () => {
+      expect(c.submit.value).toMatch(/\S/)
+      expect(c.submit.value.length).toBeLessThanOrEqual(18)
+      expect(c.submit.conclusion).toMatch(/\.$/)
+      expect(c.submit.conclusion.length).toBeLessThanOrEqual(80)
+    })
+
+    it('ends with checks, each with its reason, and the examiner’s note', () => {
+      expect(c.results.checks.map(k => k.mark)).toEqual(['correct', 'correct', 'partial'])
+      for (const k of c.results.checks) {
+        expect(k.reason).toMatch(/\S/)
+        expect(k.reason).not.toMatch(/\.$/)
+        expect(k.reason.length).toBeLessThanOrEqual(44)
+      }
       expect(c.results.note).toMatch(/\.$/)
     })
   })
@@ -115,6 +132,18 @@ describe('projectDemo', () => {
     expect(Math.round(bornhuetterFerguson().unpaid)).toBe(9676 + 9104 + 8314 + 7582 - 25000)
     expect(experienceMod().mod).toBeCloseTo(0.4 * (355 / 390) + 0.6, 6)
     expect(returnsOnCapital().short).toEqual([1])
+  })
+
+  it('submits the figure the work arrives at', () => {
+    const fm = demoCase('FM')
+    expect(fm.brief.context).toBe('$10,000 at 5% annual effective, repaid in 4 level yearly payments.')
+    expect(fm.submit).toMatchObject({ value: '2,820.12', conclusion: 'Interest over the 4 years: 1,280.48.' })
+    expect(demoCase('CAS-5').submit).toMatchObject({ value: '2.51', conclusion: 'AY 2023 is 40% paid, so 60% is still to come.' })
+    expect(demoCase('MAS-I').submit.conclusion).toBe('They claim 82% more often than the base driver.')
+    expect(demoCase('CAS-8').submit).toMatchObject({ value: '0.96', conclusion: 'A 4% credit on the manual premium.' })
+    expect(demoCase('CAS-9').submit).toMatchObject({ value: 'Home 10.0%', conclusion: 'Auto 13.0% and Comml 14.0% clear it.' })
+    expect(demoCase('CAS-IA').submit.value).toBe('$16,500')
+    expect(demoCase('FSA-GH101').submit).toMatchObject({ value: '1', conclusion: '2024’s ratio is 68.0%, not 86.0%.' })
   })
 
   it('names the cells a result row is in', () => {

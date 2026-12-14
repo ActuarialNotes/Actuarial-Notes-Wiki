@@ -710,7 +710,9 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
     update for MAS-II, the triangle for Exam 5, Bornhuetter-Ferguson for 7, an experience mod
     for 8, return on capital for 9, a memo's points for Exam 6, the DISCs and the COP, and a
     colleague's workbook audited for any other exam. Every result row is computed from the
-    rows above it.
+    rows above it. Each step carries the detail a reader needs and no more: the brief states
+    the facts the work starts from, the submission shows its headline figure with what it
+    means, and each check gives the reason for its mark.
   - **Built with it: Flashcards follows the exam in focus** (decided with the maintainer): a
     switch between that exam's cards and all of them; the Deck popup grouped by learning
     objective (or by the reader's exams, then *Not on your exams*), each card's level square

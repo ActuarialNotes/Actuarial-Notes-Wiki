@@ -33,7 +33,8 @@ import {
   type CommunityPlace,
   type Home,
 } from '@/lib/community/places'
-import { kmLabel } from '@/lib/community/screen'
+import { kindColour, kmLabel } from '@/lib/community/screen'
+import { KindDot } from './CommunityRows'
 import type { StudyLinks } from '@/lib/community/studyLinks'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -183,7 +184,10 @@ export function EventPopup({
         {distance && <Fact label={`From ${home!.label}`}>{distance}</Fact>}
         {host ? (
           <FactButton label="Organiser" onClick={onOpenHost} testId="community-event-host">
-            {host.name}
+            <span className="inline-flex items-center gap-1.5">
+              <KindDot colour={kindColour(host.kind)} />
+              {host.name}
+            </span>
           </FactButton>
         ) : (
           <Fact label="Organiser">{event.host}</Fact>
@@ -272,7 +276,12 @@ export function GroupPopup({
     <Popup onClose={onClose} labelledBy={titleId}>
       <PopupTitle id={titleId}>{place.name}</PopupTitle>
       <Facts>
-        <Fact label="Kind">{PLACE_KIND_LABEL[place.kind]}</Fact>
+        <Fact label="Kind">
+          <span className="inline-flex items-center gap-1.5">
+            <KindDot colour={kindColour(place.kind)} />
+            {PLACE_KIND_LABEL[place.kind]}
+          </span>
+        </Fact>
         {place.location && <Fact label="Meets in">{cityLabel(place.location)}</Fact>}
         {place.covers && <Fact label="Serves">{place.covers}</Fact>}
         {!place.location && place.country && <Fact label="Country">{countryName(place.country)}</Fact>}

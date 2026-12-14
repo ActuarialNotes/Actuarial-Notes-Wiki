@@ -19,7 +19,7 @@ import { ArrowDownUp, CalendarPlus, ChevronDown, ChevronRight, ExternalLink, Map
 import { CitySheet } from '@/components/community/CitySheet'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
-import { EventRow, GroupRow, PostRow } from '@/components/community/CommunityRows'
+import { EventRow, GroupRow, KindDot, PostRow } from '@/components/community/CommunityRows'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel } from '@/components/ui/ListPanel'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
@@ -47,6 +47,7 @@ import {
   eventLists,
   examTopics,
   filterPosts,
+  eventColour,
   groupFilterOptions,
   groupLists,
   inGroupFilter,
@@ -153,7 +154,7 @@ export default function Community() {
   }
 
   const eventRow = ({ item, km }: Placed<(typeof COMMUNITY_EVENTS)[number]>) => (
-    <EventRow key={item.id} event={item} km={km} host={hostName(item, COMMUNITY_PLACES)} today={today} onOpen={() => setOpen({ kind: 'event', id: item.id })} />
+    <EventRow key={item.id} event={item} km={km} host={hostName(item, COMMUNITY_PLACES)} colour={eventColour(item, COMMUNITY_PLACES)?.colour ?? null} today={today} onOpen={() => setOpen({ kind: 'event', id: item.id })} />
   )
   const groupRow = ({ item, km }: Placed<(typeof COMMUNITY_PLACES)[number]>) => (
     <GroupRow
@@ -477,7 +478,7 @@ function ChipRow<V extends string>({
   testId,
 }: {
   label: string
-  options: readonly { value: V; label: string; count?: number }[]
+  options: readonly { value: V; label: string; count?: number; colour?: string }[]
   value: V
   onChoose: (v: V) => void
   testId?: string
@@ -504,10 +505,11 @@ function ChipRow<V extends string>({
             aria-checked={on}
             onClick={() => onChoose(o.value)}
             className={cn(
-              'h-9 shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border-[1.5px] px-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               on ? 'border-foreground bg-foreground text-ground' : 'border-border',
             )}
           >
+            {o.colour && <KindDot colour={o.colour} className="mr-1.5" />}
             {o.label}
             {o.count !== undefined && <span className={cn('ml-1.5 tabular-nums', on ? 'opacity-70' : 'text-muted-foreground')}>{o.count}</span>}
           </button>

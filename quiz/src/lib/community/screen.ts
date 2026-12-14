@@ -214,13 +214,50 @@ export function inGroupFilter(place: CommunityPlace, filter: GroupFilter): boole
 }
 
 /** The filter row: All, then every kind the catalogue holds a group of, each with its count. */
-export function groupFilterOptions(places: readonly CommunityPlace[]): { value: GroupFilter; label: string; count: number }[] {
-  const options: { value: GroupFilter; label: string; count: number }[] = [{ value: 'all', label: GROUP_FILTER_LABEL.all, count: places.length }]
+export function groupFilterOptions(places: readonly CommunityPlace[]): { value: GroupFilter; label: string; count: number; colour?: string }[] {
+  const options: { value: GroupFilter; label: string; count: number; colour?: string }[] = [{ value: 'all', label: GROUP_FILTER_LABEL.all, count: places.length }]
   for (const value of Object.keys(GROUP_FILTER_KINDS) as Exclude<GroupFilter, 'all'>[]) {
     const count = places.filter(p => inGroupFilter(p, value)).length
-    if (count) options.push({ value, label: GROUP_FILTER_LABEL[value], count })
+    if (count) options.push({ value, label: GROUP_FILTER_LABEL[value], count, colour: GROUP_FILTER_COLOUR[value] })
   }
   return options
+}
+
+/**
+ * The colour of each kind of group: a dot beside a group's kind, an event's
+ * organiser and the filter chip that shows them, so the list reads as its
+ * kinds at a glance. One colour per filter, so the chips are the key. Mid
+ * tones that hold on the light and the dark ground; no green or red, which
+ * mean right and wrong elsewhere in the app.
+ */
+export const GROUP_FILTER_COLOUR: Record<Exclude<GroupFilter, 'all'>, string> = {
+  societies: '#6366f1',
+  clubs: '#0d9488',
+  sections: '#8b5cf6',
+  affinity: '#db2777',
+  students: '#d4a106',
+  online: '#0ea5e9',
+  media: '#ea580c',
+  volunteer: '#65a30d',
+}
+
+/** The filter a kind of group is under. */
+export function kindFilter(kind: PlaceKind): Exclude<GroupFilter, 'all'> {
+  const found = (Object.keys(GROUP_FILTER_KINDS) as Exclude<GroupFilter, 'all'>[]).find(f => GROUP_FILTER_KINDS[f].includes(kind))
+  if (!found) throw new Error(`No group filter for kind ${kind}`)
+  return found
+}
+
+/** A kind of group's colour. */
+export function kindColour(kind: PlaceKind): string {
+  return GROUP_FILTER_COLOUR[kindFilter(kind)]
+}
+
+/** An event's colour: its organiser's kind, matched by id or by name; none for an organiser not in the catalogue. */
+export function eventColour(event: CommunityEvent, places: readonly CommunityPlace[]): { colour: string; label: string } | null {
+  const host = hostOf(event, places) ?? places.find(p => p.name === event.host) ?? null
+  if (!host) return null
+  return { colour: kindColour(host.kind), label: GROUP_FILTER_LABEL[kindFilter(host.kind)] }
 }
 
 /** The group an event is hosted by, when the host is in the catalogue. */

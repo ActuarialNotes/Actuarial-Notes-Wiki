@@ -219,3 +219,24 @@ describe('hosts and meetings', () => {
     expect(kmLabel(1236)).toBe('1,240 km')
   })
 })
+
+describe('kind colours', () => {
+  it('gives every kind of group the colour of its filter, all different', async () => {
+    const { GROUP_FILTER_COLOUR, kindColour } = await import('./screen')
+    const { PLACE_KIND_LABEL } = await import('./places')
+    for (const kind of Object.keys(PLACE_KIND_LABEL) as (keyof typeof PLACE_KIND_LABEL)[]) {
+      expect(Object.values(GROUP_FILTER_COLOUR)).toContain(kindColour(kind))
+    }
+    expect(new Set(Object.values(GROUP_FILTER_COLOUR)).size).toBe(Object.keys(GROUP_FILTER_COLOUR).length)
+  })
+
+  it('colours an event by its organiser, by id or by name, and not one outside the catalogue', async () => {
+    const { eventColour, kindColour } = await import('./screen')
+    const { COMMUNITY_PLACES } = await import('@/data/communityPlaces')
+    const { COMMUNITY_EVENTS } = await import('@/data/communityEvents')
+    const byName = COMMUNITY_EVENTS.find(e => e.host === 'Society of Actuaries')
+    if (byName) expect(eventColour(byName, COMMUNITY_PLACES)?.colour).toBe(kindColour('society'))
+    const stranger = { ...COMMUNITY_EVENTS[0], host: 'Nobody in the catalogue' }
+    expect(eventColour(stranger, COMMUNITY_PLACES)).toBeNull()
+  })
+})

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, ExternalLink, PenLine, Timer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { WINDOW_DAYS, type ProjectCase } from '@/data/pcpaProjects'
@@ -12,6 +13,7 @@ import { examAccentStyle } from '@/lib/examColors'
 import { attemptRoute, type AttemptMode, type Language, type ProjectAttempt } from '@/lib/pcpaAttempt'
 import { briefRoute } from '@/lib/attemptViews'
 import { wikiRoute } from '@/lib/wikiRoutes'
+import { cn } from '@/lib/utils'
 import { BriefTile } from './BriefTile'
 import { ChoiceCards, Pill, ProjectDialog } from './shared'
 
@@ -54,22 +56,22 @@ function BriefOption({ brief, attempts, onSelect }: { brief: ProjectCase; attemp
       type="button"
       onClick={onSelect}
       data-sound="select"
-      className="group flex w-full items-start gap-3 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-[var(--exam-accent-muted)] hover:bg-[var(--exam-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--exam-accent)]"
+      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'group flex w-full items-start gap-3 p-3 text-left')}
     >
       <BriefTile caseId={brief.id} size="md" className="mt-0.5" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{brief.title}</span>
-          {submitted && <CheckMark className="h-4 w-4 shrink-0" label="Submitted" />}
+          <span className="min-w-0 flex-1 text-[17px] font-semibold leading-snug">{brief.title}</span>
+          {submitted && <CheckMark className="h-4 w-4 shrink-0 text-foreground" label="Submitted" />}
         </span>
-        <span className="mt-0.5 block text-xs text-muted-foreground">{brief.company}</span>
+        <span className="mt-0.5 block text-[15px]">{brief.company}</span>
         <span className="mt-2 flex flex-wrap gap-1.5">
           <Pill>{brief.line}</Pill>
           <Pill>{files === 1 ? '1 data set' : `${files} data sets`}</Pill>
           {inProgress && <Pill tone="info">In progress</Pill>}
         </span>
       </span>
-      <ChevronRight className="mt-2.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+      <ChevronRight className="mt-2.5 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden />
     </button>
   )
 }
@@ -92,18 +94,18 @@ function ProgrammeGroup({
           {/* The way into the exam's own page, as the Study Guides track heading is. */}
           <Link
             to={wikiRoute({ kind: 'exam', name: programme.examPage })}
-            className="block text-sm font-semibold underline-offset-4 hover:underline"
+            className="block text-[17px] font-semibold underline-offset-4 hover:underline"
           >
             {programme.label}
           </Link>
-          <p className="truncate text-xs text-muted-foreground">{programme.name}</p>
+          <p className="truncate text-[13px]">{programme.name}</p>
         </div>
         <a
           href={programme.source.url}
           target="_blank"
           rel="noreferrer"
           title={programme.source.label}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-medium underline-offset-4 hover:underline"
         >
           Source <ExternalLink className="h-3 w-3" aria-hidden />
         </a>
@@ -154,7 +156,7 @@ function StartFields({
     <>
       <div className="-mt-2 flex items-center gap-3">
         <BriefTile caseId={projectCase.id} size="md" />
-        <p className="min-w-0 flex-1 text-sm text-muted-foreground">{projectCase.company} · {projectCase.line}</p>
+        <p className="min-w-0 flex-1 text-[15px]">{projectCase.company} · {projectCase.line}</p>
         {readTo && (
           <Link to={readTo} className="shrink-0 text-sm font-semibold underline underline-offset-4" data-testid="read-brief">
             Read the brief
@@ -263,7 +265,7 @@ export function NewProjectDialog({
       wide
       onClose={onClose}
       footer={<>
-        <Button variant="ghost" size="sm" className="mr-auto gap-1 pl-2" onClick={() => setBrief(null)}>
+        <Button variant="edge" size="sm" className="mr-auto gap-1 pl-3" onClick={() => setBrief(null)}>
           <ChevronLeft className="h-4 w-4" aria-hidden /> All projects
         </Button>
         <Button size="sm" onClick={start}>Start project</Button>

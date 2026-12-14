@@ -89,8 +89,9 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
       <div
         key={f.path}
         className={cn(
-          'group flex items-center rounded-md pr-1 text-sm',
-          activePath === f.path ? 'bg-accent font-medium text-foreground' : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
+          'group flex items-center rounded-[10px] pr-1 text-[15px]',
+          // The open file: its name in bold beside a bar in the text colour.
+          activePath === f.path ? 'font-semibold shadow-[inset_2px_0_0_hsl(var(--foreground))]' : 'hover:bg-foreground/5',
         )}
       >
         <button
@@ -114,12 +115,12 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex shrink-0 items-center gap-1 border-b border-border px-2 py-1">
-        <span className="flex-1 px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Files</span>
+        <span className="flex-1 px-1 text-[15px] font-bold">Files</span>
         <PopMenu label="New file" trigger={<><FilePlus className="h-4 w-4" /> New</>} items={newItems} align="right" />
         <button
           type="button"
           onClick={() => upload.current?.click()}
-          className="flex h-8 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+          className="flex h-9 items-center gap-1 rounded-full px-2.5 text-[13px] font-medium hover:bg-foreground/5"
           title="Upload files into the project"
         >
           <Upload className="h-4 w-4" />
@@ -144,16 +145,16 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
               <button
                 type="button"
                 onClick={() => setCollapsed(c => ({ ...c, [folder]: !closed }))}
-                className="flex w-full items-center gap-1.5 rounded-md px-1.5 py-1.5 text-left text-sm font-medium hover:bg-accent/60"
+                className="flex w-full items-center gap-1.5 rounded-[10px] px-1.5 py-1.5 text-left text-[15px] font-semibold hover:bg-foreground/5"
                 aria-expanded={!closed}
               >
-                {closed ? <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" /> : <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />}
-                <Folder className="h-4 w-4 text-muted-foreground" aria-hidden />
+                {closed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                <Folder className="h-4 w-4" aria-hidden />
                 {folder}
-                {folder === 'data' && <Lock className="h-3 w-3 text-muted-foreground" aria-label="read-only" />}
+                {folder === 'data' && <Lock className="h-3 w-3" aria-label="read-only" />}
               </button>
               {!closed && (list.length ? list.map(f => row(f, 1)) : (
-                <p className="py-1 pl-9 text-xs text-muted-foreground">Empty</p>
+                <p className="py-1 pl-9 text-[13px]">Empty</p>
               ))}
             </div>
           )

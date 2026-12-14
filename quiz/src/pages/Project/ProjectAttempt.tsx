@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { Notice } from '@/components/ui/Notice'
 import { BriefView } from '@/components/project/BriefView'
 import { WorkspaceView } from '@/components/project/WorkspaceView'
 import { ReportView } from '@/components/project/ReportView'
@@ -161,13 +162,14 @@ export default function ProjectAttemptPage() {
         />
       </ProjectTopBar>
       {!persistent && (
-        <p className="shrink-0 bg-amber-50 px-4 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
-          This browser isn't letting the app store files, so the project's files last only while this tab is open.
-        </p>
+        <Notice
+          className="mx-3 mt-2 shrink-0"
+          title="This browser isn't letting the app store files, so the project's files last only while this tab is open."
+        />
       )}
       <div className={fullHeight ? 'min-h-0 flex-1' : 'min-h-0 flex-1 overflow-y-auto'}>
         {status !== 'ready' ? (
-          <div className="flex items-center gap-2 p-8 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 p-8 text-[15px]">
             <Loader2 className="h-4 w-4 animate-spin" /> Preparing the project files…
           </div>
         ) : view === 'brief' ? (

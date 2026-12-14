@@ -119,6 +119,7 @@ export default function Community() {
   }
   const chooseTab = (t: CommunityTab) => {
     store.setTab(t)
+    setFocusPlace(null)
     set({ tab: t })
   }
   const chooseFilter = (f: string) => {

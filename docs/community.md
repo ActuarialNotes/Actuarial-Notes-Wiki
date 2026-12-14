@@ -25,6 +25,14 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
   archive states them. The excerpt is the start of the post's own text, cut at a word and
   marked with an ellipsis. Nothing is summarised or reworded. The endpoint drops any post the
   archive marks removed, deleted or NSFW.
+- **Replies.** A post's top replies are its top-level replies as the archive holds them, the
+  highest scored first (the score as the archive read it, usually soon after the reply was
+  written), each cut at a word past 600 characters. A moderator's, a bot's, a removed or a
+  deleted reply is dropped.
+- **Links into the app.** What a post leads to is read off its words by plain rules too
+  (`lib/community/studyLinks.ts`): each exam topic it is tagged with, and each syllabus concept
+  whose name of two words or more it writes out. One-word names are left out, since in a post
+  they are as often plain English.
 - **Places and events.** Every name, date, venue, link and territory is copied from the
   organiser's own page. Each entry records that page (`source`) and the day it was read
   (`checked`). If a page doesn't state something, the entry leaves it out: an event with no
@@ -53,6 +61,8 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | The feed's client half: parse, tag, sort | `lib/community/feed.ts` (pure, tested) |
 | Places and events: upcoming, distance, affiliate territories, dates | `lib/community/places.ts` (pure, tested) |
 | The feed endpoint | `quiz/api/community-feed.js` (tested by `lib/communityFeedEndpoint.test.ts`) |
+| A post's top replies | `quiz/api/community-replies.js` (tested by `lib/communityRepliesEndpoint.test.ts`), `lib/community/replies.ts`, `hooks/useCommunityReplies.ts` |
+| From a post to the material: exams and concepts it names | `lib/community/studyLinks.ts` (pure, tested) |
 | Catalogue | `data/communityPlaces.ts`, `data/communityEvents.ts` (held to their shape by `data/communityContent.test.ts`) |
 | Reader's state: city, radius, last tab and filter | `hooks/useCommunity.ts` (localStorage, `community.v1`) |
 | The map: cities, views, the move between them, marks | `lib/community/map.ts` (pure, tested) |
@@ -80,7 +90,14 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 - **Posts** is the one list with a filter: a row of topics, led by **Your exams** (the topics of
   the exams the reader studies, the exam in focus first: `examTopics`), then All and the
   top-level topics. A reader with no exam a topic names opens on All. The choice rides the address
-  (`?topic=`) and is remembered; a sort switches Newest and Most discussed (`?sort=discussed`).
+  (`?topic=`) and is remembered; a sort steps through Newest, Top (by score) and Most discussed
+  (`?sort=top`, `?sort=discussed`). A row's line says *No replies yet* for a post nobody has
+  answered, and its score when sorted by Top.
+- **A post's popup** (2026-12-14) holds its start, score and comments, then **In Actuarial
+  Notes** — the study guide and questions of each exam it names, and the concepts it names, each
+  opening in the concept reader — then its **Top replies** (up to three, fetched when the popup
+  opens and not for a post with no comments), then *Read the thread* (*Answer it* when nobody
+  has).
 - **A row opens a popup** (`CommunityPopups.tsx`), never another site: the facts as an outlined
   list, the page's own words, one filled button out (*Open the organiser's page*, *Visit <group>*,
   *Read the thread on r/actuary*), and a line saying where it was read and when. An event's
@@ -106,6 +123,11 @@ neither Reddit nor the archive sends CORS headers.
 - **When the archive can't be read.** The endpoint answers `{ posts: [] }`. The page then says
   plainly that the feed couldn't be read and links to the subreddit, rather than showing an
   empty feed as if nobody had posted.
+
+`GET /api/community-replies?post=<id>` reads one post's comments through the same archive and
+answers its top three top-level replies. The archive answers a busy moment with
+`{ data: null, error }`; the endpoint reports that as `unavailable`, which the popup says, rather
+than as a post with no replies.
 
 ## Near me
 

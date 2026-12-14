@@ -28,7 +28,10 @@ import { useCommunityFeed } from '@/hooks/useCommunityFeed'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
-import { FEED_SOURCES, sortPosts, type PostSort } from '@/lib/community/feed'
+import { FEED_SOURCES, nextPostSort, POST_SORTS, resolvePostSort, sortPosts } from '@/lib/community/feed'
+import { conceptNames, studyLinks } from '@/lib/community/studyLinks'
+import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import { quizExamFor } from '@/lib/quizBuilder'
 import { mapCities, mapMarks } from '@/lib/community/map'
 import { homeCities, localDay, PLACE_KIND_LABEL, type Home } from '@/lib/community/places'
 import {
@@ -89,11 +92,14 @@ export default function Community() {
 
   const tab = resolveTab(params.get('tab'), store.tab)
   const filter = resolvePostFilter(params.get('topic'), store.topic, mine)
-  const sort: PostSort = params.get('sort') === 'discussed' ? 'discussed' : 'new'
+  const sort = resolvePostSort(params.get('sort'))
+  const sortLabel = POST_SORTS.find(o => o.value === sort)!.label
   const { home, radiusKm } = store
 
   const events = useMemo(() => eventLists(COMMUNITY_EVENTS, today, home, radiusKm), [today, home, radiusKm])
   const groups = useMemo(() => groupLists(COMMUNITY_PLACES, home, radiusKm), [home, radiusKm])
+  const { syllabi } = useWikiSyllabus()
+  const names = useMemo(() => conceptNames(syllabi), [syllabi])
   const posts = useMemo(() => sortPosts(filterPosts(feed.posts, filter, mine), sort), [feed.posts, filter, mine, sort])
 
   // An old topic page's address opens Posts on that topic.
@@ -239,12 +245,15 @@ export default function Community() {
                   {feed.status === 'ready' && (
                     <button
                       type="button"
-                      onClick={() => set({ sort: sort === 'new' ? 'discussed' : null })}
+                      onClick={() => {
+                        const next = nextPostSort(sort)
+                        set({ sort: next === 'new' ? null : next })
+                      }}
                       className="-mr-2 inline-flex h-10 items-center gap-1.5 rounded-full px-2 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      aria-label={`Sorted by ${sort === 'new' ? 'newest' : 'most discussed'}. Change`}
+                      aria-label={`Sorted by ${sortLabel.toLowerCase()}. Change`}
                     >
                       <ArrowDownUp className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-                      {sort === 'new' ? 'Newest' : 'Most discussed'}
+                      {sortLabel}
                     </button>
                   )}
                 </div>
@@ -255,7 +264,7 @@ export default function Community() {
                 ) : posts.length ? (
                   <ListPanel>
                     {posts.map(p => (
-                      <PostRow key={p.id} post={p} now={now} onOpen={() => setOpen({ kind: 'post', id: p.id })} />
+                      <PostRow key={p.id} post={p} now={now} sort={sort} onOpen={() => setOpen({ kind: 'post', id: p.id })} />
                     ))}
                   </ListPanel>
                 ) : (
@@ -315,7 +324,9 @@ export default function Community() {
       })()}
       {open?.kind === 'post' && (() => {
         const post = feed.posts.find(p => p.id === open.id)
-        return post ? <PostPopup post={post} now={now} onClose={() => setOpen(null)} /> : null
+        if (!post) return null
+        const links = studyLinks(post, syllabi, names, focus.exams.map(x => x.examId), bank => !!quizExamFor(bank))
+        return <PostPopup post={post} now={now} links={links} onClose={() => setOpen(null)} />
       })()}
     </YouScreen>
   )

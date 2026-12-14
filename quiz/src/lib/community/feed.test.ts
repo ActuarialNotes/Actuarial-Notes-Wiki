@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agoLabel, parseFeed, parsePost, postsForYou, postsInLastDay, postsInTopic, searchPosts, sortPosts } from './feed'
+import { agoLabel, commentsLabel, nextPostSort, parseFeed, parsePost, postMeta, postsForYou, postsInLastDay, postsInTopic, resolvePostSort, searchPosts, sortPosts } from './feed'
 
 const wire = (over: Record<string, unknown> = {}) => ({
   id: 'abc123',
@@ -95,9 +95,9 @@ describe('agoLabel', () => {
 describe('sortPosts and postsInLastDay', () => {
   const posts = parseFeed({
     posts: [
-      wire({ id: 'old-busy', createdAt: '2026-10-10T00:00:00Z', comments: 90 }),
-      wire({ id: 'new-quiet', createdAt: '2026-10-19T10:00:00Z', comments: 1 }),
-      wire({ id: 'mid', createdAt: '2026-10-18T20:00:00Z', comments: 90 }),
+      wire({ id: 'old-busy', createdAt: '2026-10-10T00:00:00Z', comments: 90, score: 5 }),
+      wire({ id: 'new-quiet', createdAt: '2026-10-19T10:00:00Z', comments: 1, score: 200 }),
+      wire({ id: 'mid', createdAt: '2026-10-18T20:00:00Z', comments: 90, score: 5 }),
     ],
   }).posts
 
@@ -106,7 +106,33 @@ describe('sortPosts and postsInLastDay', () => {
     expect(sortPosts(posts, 'discussed').map(p => p.id)).toEqual(['mid', 'old-busy', 'new-quiet'])
   })
 
+  it('sorts by score for Top, newest breaking ties', () => {
+    expect(sortPosts(posts, 'top').map(p => p.id)).toEqual(['new-quiet', 'mid', 'old-busy'])
+  })
+
+  it('reads the sort off the address and steps through the three', () => {
+    expect(resolvePostSort(null)).toBe('new')
+    expect(resolvePostSort('top')).toBe('top')
+    expect(resolvePostSort('nonsense')).toBe('new')
+    expect(nextPostSort('new')).toBe('top')
+    expect(nextPostSort('top')).toBe('discussed')
+    expect(nextPostSort('discussed')).toBe('new')
+  })
+
   it('counts the last day', () => {
     expect(postsInLastDay(posts, new Date('2026-10-19T12:00:00Z'))).toBe(2)
+  })
+})
+
+describe('postMeta', () => {
+  const now = new Date('2026-10-18T14:00:00Z')
+  it('says a post with no comments has no replies yet', () => {
+    const post = parsePost(wire({ comments: 0 }))!
+    expect(postMeta(post, now, 'new')).toBe('u/someone · 2h · No replies yet · Exams')
+    expect(commentsLabel(1)).toBe('1 comment')
+  })
+  it('puts the score in when sorted by Top', () => {
+    const post = parsePost(wire())!
+    expect(postMeta(post, now, 'top')).toBe('u/someone · 2h · 40 points · 12 comments · Exams')
   })
 })

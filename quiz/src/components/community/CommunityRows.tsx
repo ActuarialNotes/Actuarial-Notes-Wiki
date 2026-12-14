@@ -6,7 +6,7 @@
 
 import type { ReactNode } from 'react'
 import { ChevronRight, Coffee, GraduationCap, Landmark, MapPinned, MessageCircle, MessagesSquare, Users, type LucideIcon } from 'lucide-react'
-import { agoLabel, type CommunityPost } from '@/lib/community/feed'
+import { postMeta, type CommunityPost, type PostSort } from '@/lib/community/feed'
 import { eventTile, isHappening, type CommunityEvent, type CommunityPlace, type PlaceKind } from '@/lib/community/places'
 import { kmLabel } from '@/lib/community/screen'
 import { cn } from '@/lib/utils'
@@ -139,7 +139,7 @@ export function GroupRow({ place, kind, km, onOpen }: { place: CommunityPlace; k
   )
 }
 
-export function PostRow({ post, now, onOpen }: { post: CommunityPost; now: Date; onOpen: () => void }) {
-  const meta = [post.author ? `u/${post.author}` : null, agoLabel(post.createdAt, now), `${post.comments} comments`, post.flair].filter(Boolean).join(' · ')
+export function PostRow({ post, now, sort, onOpen }: { post: CommunityPost; now: Date; sort: PostSort; onOpen: () => void }) {
+  const meta = postMeta(post, now, sort)
   return <Row testId="community-post" onClick={onOpen} title={post.title} detail={post.excerpt} meta={meta} />
 }

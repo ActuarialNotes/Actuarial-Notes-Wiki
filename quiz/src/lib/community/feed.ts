@@ -126,16 +126,67 @@ export function agoLabel(at: Date, now: Date): string {
   return at.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 }
 
-export type PostSort = 'new' | 'discussed'
+export type PostSort = 'new' | 'top' | 'discussed'
 
-/** Posts in an order: newest first, or most commented first (newest breaking ties). */
+/** The sorts in the order the sort button steps through them, with what it says. */
+export const POST_SORTS: readonly { value: PostSort; label: string }[] = [
+  { value: 'new', label: 'Newest' },
+  { value: 'top', label: 'Top' },
+  { value: 'discussed', label: 'Most discussed' },
+]
+
+/** The sort an address asks for (`?sort=`), Newest when it names none. */
+export function resolvePostSort(raw: string | null): PostSort {
+  return POST_SORTS.find(s => s.value === raw)?.value ?? 'new'
+}
+
+/** The sort after this one, round to Newest. */
+export function nextPostSort(sort: PostSort): PostSort {
+  const i = POST_SORTS.findIndex(s => s.value === sort)
+  return POST_SORTS[(i + 1) % POST_SORTS.length].value
+}
+
+/**
+ * Posts in an order: newest first, highest score first (Top), or most
+ * commented first; newest breaks every tie.
+ */
 export function sortPosts(posts: readonly CommunityPost[], sort: PostSort): CommunityPost[] {
   const byNew = (a: CommunityPost, b: CommunityPost) => b.createdAt.getTime() - a.createdAt.getTime()
-  return [...posts].sort(sort === 'new' ? byNew : (a, b) => b.comments - a.comments || byNew(a, b))
+  const order =
+    sort === 'top'
+      ? (a: CommunityPost, b: CommunityPost) => b.score - a.score || byNew(a, b)
+      : sort === 'discussed'
+        ? (a: CommunityPost, b: CommunityPost) => b.comments - a.comments || byNew(a, b)
+        : byNew
+  return [...posts].sort(order)
+}
+
+/** "No replies yet", "1 comment", "9 comments". */
+export function commentsLabel(comments: number): string {
+  if (comments === 0) return 'No replies yet'
+  return comments === 1 ? '1 comment' : `${comments} comments`
+}
+
+/** "1 point", "42 points". */
+export function pointsLabel(score: number): string {
+  return score === 1 ? '1 point' : `${score} points`
 }
 
 /** How many posts went up in the last day — the hero's "N posts today". */
 export function postsInLastDay(posts: readonly CommunityPost[], now: Date): number {
   const since = now.getTime() - 86_400_000
   return posts.filter(p => p.createdAt.getTime() >= since).length
+}
+
+/** "u/someone · 2h · 9 comments · Exams"; sorted by Top, the score before the comments. */
+export function postMeta(post: CommunityPost, now: Date, sort: PostSort): string {
+  return [
+    post.author ? `u/${post.author}` : null,
+    agoLabel(post.createdAt, now),
+    sort === 'top' ? pointsLabel(post.score) : null,
+    commentsLabel(post.comments),
+    post.flair,
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }

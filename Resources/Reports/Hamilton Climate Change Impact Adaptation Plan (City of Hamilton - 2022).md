@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1d482443f5b3ad993331bee07623dbc20de9f20c3c88c0ca1c52b22878e0d2b6
+  content_hash: sha256:93941b0d5879eef2374a4afb8ecb73f84f5895e794be6e585167a8f0ba44a829
   sources: []
   open_findings: 0
   open_critical: 0
@@ -103,7 +103,7 @@ The City of Hamilton's first plan to prepare for the impacts of climate change, 
 
 ## 11 Implementation
 - The implementation schedule (Appendix A) gives each action a timeline (short-term under 2 years, medium-term 2-5 years, long-term over 5 years), immediate next steps, lead organizations, monitoring metrics and the priority impacts addressed. It is a living document and leaves out programs already underway.
-- Monitoring and Review: indicators are process-based or outcome-based; most in the Plan are process-based.
+- Monitoring and Review (p. 58): indicators are process-based (progress toward a target, activity or output) or outcome-based (whether expected effects or changes are achieved); many in the Plan are process-based, with outcome-based ones identified where feasible.
 - Central Climate Change Office and Plan Review: a "City-led and Community Supported" model with a Central Climate Change Office, a Director-level Multi-Departmental Working Group and Climate Advisory Committees. A formal review is planned every three to five years, and a report to Council every year once implementation begins.
 - Advancing Adaptation Project: Hamilton was one of 32 Ontario municipalities working with ICLEI Canada for 18 months; its project, an Extreme Heat Working Group, addressed extreme heat in four City Housing downtown apartment complexes. The project team states that extreme heat is the number one problem in the community and that cooling centres are largely going unused during heat events.
 

@@ -2,11 +2,16 @@ import { describe, expect, it } from 'vitest'
 import { COMMUNITY_EVENTS } from '@/data/communityEvents'
 import { COMMUNITY_PLACES } from '@/data/communityPlaces'
 import mapData from '@/data/communityMap.json'
+import detailData from '@/data/communityMapDetail.json'
 import { homeCities, type PlaceLocation } from './places'
 import {
   angleBetween,
   cityView,
+  decodeLine,
   decodeRing,
+  linesToGeometry,
+  townsInView,
+  type StoredTown,
   globeView,
   hitTest,
   mapCities,
@@ -99,12 +104,45 @@ describe('the coastlines', () => {
     for (const s of Object.values(mapData.sources)) expect(s.sha256).toMatch(/^[0-9a-f]{64}$/)
     expect(mapData.land.length).toBeGreaterThan(50)
     expect(mapData.lakes.length).toBeGreaterThan(5)
+    expect(mapData.borders.length).toBeGreaterThan(50)
+  })
+
+  it('keeps what only a city needs in a file of its own', () => {
+    expect(detailData.publisher).toBe('Natural Earth')
+    for (const s of Object.values(detailData.sources)) expect(s.sha256).toMatch(/^[0-9a-f]{64}$/)
+    expect(detailData.regions.length).toBeGreaterThan(50)
+    expect(detailData.rivers.length).toBeGreaterThan(50)
+    const towns = detailData.towns as unknown as StoredTown[]
+    expect(towns.some(t => t[0] === 'Tianjin')).toBe(true)
+    const lines = linesToGeometry(detailData.rivers)
+    expect(lines.coordinates.flat().every(([x, y]) => Math.abs(x) <= 180 && Math.abs(y) <= 90)).toBe(true)
   })
 
   it('decodes a ring and closes it', () => {
-    expect(decodeRing([0, 0, 100, 0, 100, 100])).toEqual([[0, 0], [1, 0], [1, 1], [0, 0]])
+    expect(decodeRing([0, 0, 100, 0, 0, 100])).toEqual([[0, 0], [1, 0], [1, 1], [0, 0]])
+    expect(decodeLine([-7900, 4365, 10, -5])).toEqual([[-79, 43.65], [-78.9, 43.6]])
     const g = ringsToGeometry(mapData.land)
     expect(g.coordinates.every(p => p[0].length >= 4)).toBe(true)
     expect(g.coordinates.flat(2).every(([x, y]) => Math.abs(x) <= 180 && Math.abs(y) <= 90)).toBe(true)
+  })
+})
+
+describe('the towns around a city', () => {
+  const towns: StoredTown[] = [
+    ['Toronto', -7942, 4370, 0],
+    ['Hamilton', -7985, 4325, 1],
+    ['Mississauga', -7965, 4360, 1],
+    ['Montreal', -7360, 4550, 0],
+  ]
+  const view = cityView({ label: 'Toronto, ON', ...TORONTO }, 100)
+
+  it('names the towns in the frame, biggest first, but not the city or a marked one', () => {
+    const shown = townsInView(towns, view, [{ label: 'Toronto, ON', ...TORONTO }])
+    expect(shown.map(t => t.name)).toEqual(['Hamilton', 'Mississauga'])
+  })
+
+  it('leaves out a town standing where a marked city is', () => {
+    const shown = townsInView(towns, view, [{ label: 'Toronto, ON', ...TORONTO }, { lng: -79.86, lat: 43.26 }])
+    expect(shown.map(t => t.name)).toEqual(['Mississauga'])
   })
 })

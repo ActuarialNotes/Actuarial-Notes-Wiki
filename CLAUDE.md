@@ -818,8 +818,9 @@ before touching that area**:
   radius, last tab and filter are localStorage (`hooks/useCommunity.ts`). Events and Groups open on a
   **map** (`components/community/CommunityMap.tsx` over `lib/community/map.ts`, d3-geo on a canvas): a
   slowly turning globe with the catalogue's cities marked while no city is chosen, zoomed in on the
-  city and its reach once one is; its coastlines are Natural Earth's, `data/communityMap.json`, written
-  by `quiz/scripts/community-map.mjs` (never hand-edit it). Read before touching
+  city and its reach once one is, with borders, rivers and nearby towns faded in; its geography is
+  Natural Earth's, `data/communityMap.json` (the globe) and `data/communityMapDetail.json` (fetched
+  once a city is chosen), written by `quiz/scripts/community-map.mjs` (never hand-edit them). Read before touching
   anything named `community*` or `Community`.
 - `docs/ai-connector.md` — the **AI connector**: Actuarial Notes as an MCP server that Claude and
   ChatGPT add as a custom connector (facts = the build-time vault export, tools = search / fetch /

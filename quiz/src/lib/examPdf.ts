@@ -54,6 +54,10 @@ export const EXAM_PDF_HOSTS = [
   // ICLEI Canada's cost-of-climate-change case studies.
   'icleicanada.org',
   'www.icleicanada.org',
+  // Insurance Bureau of Canada's reports, served from its Storyblok asset CDN.
+  'a.storyblok.com',
+  // The Intact Centre on Climate Adaptation (University of Waterloo).
+  'www.intactcentreclimateadaptation.ca',
 ]
 
 /**

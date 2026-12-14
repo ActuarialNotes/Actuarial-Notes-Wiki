@@ -39,8 +39,23 @@ const FEED = {
   ],
 }
 
+const REPLIES = {
+  asOf: new Date(now).toISOString(),
+  replies: [
+    {
+      id: 'ccc333',
+      author: 'helper',
+      createdAt: new Date(now - 2 * 3600_000).toISOString(),
+      score: 9,
+      body: 'Congrats! The second sitting is where it clicks.',
+      url: 'https://www.reddit.com/r/actuary/comments/aaa111/passed_exam_fm/ccc333/',
+    },
+  ],
+}
+
 async function stubFeed(page: Page) {
   await page.route('**/api/community-feed', route => route.fulfill({ json: FEED }))
+  await page.route('**/api/community-replies*', route => route.fulfill({ json: REPLIES }))
 }
 
 test.describe('community', () => {
@@ -81,6 +96,27 @@ test.describe('community', () => {
     await expect(page.getByRole('region', { name: 'Near Toronto, ON' })).toBeVisible()
   })
 
+  test('shows an event on the map from its popup, and goes back to the city', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=events')
+    await page.getByTestId('community-city-button').click()
+    await page.getByTestId('community-city-search').fill('Toronto')
+    await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
+    const map = page.getByTestId('community-map')
+    await expect(map).toHaveAttribute('data-view', 'city')
+
+    await page.getByTestId('community-event').first().click()
+    const popup = page.getByRole('dialog')
+    await popup.getByTestId('community-view-in-map').click()
+    await expect(popup).toBeHidden()
+    await expect(map).toHaveAttribute('data-view', 'place')
+    await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of /)
+
+    await map.getByTestId('community-map-back').click()
+    await expect(map).toHaveAttribute('data-view', 'city')
+    await expect(map.getByTestId('community-map-back')).toHaveCount(0)
+  })
+
   test('filters posts by topic and opens one', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/community?tab=posts')
@@ -93,6 +129,25 @@ test.describe('community', () => {
     await page.getByTestId('community-post').click()
     const popup = page.getByRole('dialog', { name: 'Entry level salary in Toronto?' })
     await expect(popup.getByRole('link', { name: 'Read the thread on r/actuary' })).toHaveAttribute('href', FEED.posts[1].url)
+  })
+
+  test('opens a post with its top replies and where it leads in the app', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=posts&topic=all')
+    await page.getByTestId('community-post').filter({ hasText: 'Passed Exam FM' }).click()
+    const popup = page.getByRole('dialog', { name: 'Passed Exam FM on the second try' })
+    await expect(popup.getByTestId('community-post-replies')).toContainText('The second sitting is where it clicks.')
+    const links = popup.getByTestId('community-post-links')
+    await expect(links.getByRole('link', { name: /Exam FM study guide/ })).toHaveAttribute('href', /\/wiki\/exam\//)
+    await expect(links.getByRole('link', { name: /Exam FM questions/ })).toBeVisible()
+  })
+
+  test('sorts posts by Top', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=posts&topic=all')
+    await page.getByRole('button', { name: /Sorted by newest/ }).click()
+    await expect(page).toHaveURL(/sort=top/)
+    await expect(page.getByTestId('community-post').first()).toContainText('52 points')
   })
 
   test('sends an old topic page to Posts on that topic', async ({ page }) => {

@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:58380c11c76bf6caff9769dd972d4702833b0ffe78435613d15d024b5f83881c
+  content_hash: sha256:76da9a702dd74b6ff325b779730520226436c80698190a08f292bc43b70ce4a1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -83,6 +83,11 @@ The August 2022 report of Canada's Task Force on Flood Insurance and Relocation 
 - 6.2 Insurance Model Design Features
     - High-risk homeowners are those whose flood premium would exceed 0.1% of the coverage amount (\$300 for a \$300,000 policy), about 10% of households.
 - 6.3 Insurance Models for Actuarial Costing
+    - Every model covers up to \$300,000 per event with a \$5,000 deductible; the pool or Crown corporation is stabilized by reinsurance and an automatic government backstop.
+    - Model 1, Flat Cap High-Risk Pool: high-risk homes only; mandatory offer, optional purchase; a \$500 premium cap; a \$20 levy on all residential property policies.
+    - Model 2, Tiered High-Risk Pool: high-risk homes only; premium caps of \$250, \$500, \$1,000, \$2,000 and \$4,000 by quintile of reconstruction cost; purchase mandatory with a mortgage; a \$40 levy.
+    - Model 3, Public Insurer: a Crown corporation covers all overland flood risk through private insurers; offer and purchase mandatory, bundled with home insurance; a \$3,000 premium cap with an income-based subsidy; a \$45 levy.
+    - Model 4, Public Reinsurer (Layered): a first layer to \$25,000 sold privately at the full risk-based price with optional purchase, and a mandatory second layer to \$300,000 capped at \$3,000, reinsured by a Crown corporation; a \$20 levy.
 - 6.4 Actuarial Results of Four Models
     - The two high-risk pools need less funding but leave significant residual risk; the Public Insurer costs governments the most in absolute terms; the layered Public Reinsurer gives strong risk reduction incentives with reduced funding.
 - 6.5 The Effect of Risk Reduction
@@ -122,5 +127,5 @@ The August 2022 report of Canada's Task Force on Flood Insurance and Relocation 
 
 ## Sources
 - [Adapting to Rising Flood Risk: An Analysis of Insurance Solutions for Canada (Public Safety Canada, 2022)](https://www.publicsafety.gc.ca/cnt/rsrcs/pblctns/dptng-rsng-fld-rsk-2022/index-en.aspx) — the publisher's page for the report: its title and the linked PDF
-- [Adapting to Rising Flood Risk (CAS copy of the report, PDF)](https://www.casact.org/sites/default/files/2023-05/6C_Insurance_Bureau_of_Canada_Adapting_to_Rising_Flood_Risks.pdf) — the document as read: title page, imprint (Public Safety Canada, ISBN, catalogue number PS9-24/2022E-PDF), the contents on pp. 6–7, the Executive Summary, and the text of Sections 1–3 and 5–8
+- [Adapting to Rising Flood Risk (CAS copy of the report, PDF)](https://www.casact.org/sites/default/files/2023-05/6C_Insurance_Bureau_of_Canada_Adapting_to_Rising_Flood_Risks.pdf) — the document as read: title page, imprint (Public Safety Canada, ISBN, catalogue number PS9-24/2022E-PDF), the contents on pp. 6–7, the Executive Summary, and the text of Sections 1–3 and 5–8; the design features of the four models (Sections 6.2–6.3, Tables 3–6, pp. 60–67) read 2026-12-14 (sha256 d09fe1c8c934c8d821b412cdf382b87fb003f0dde2e8687eb5ffb3ee869ebb42)
 - [CAS Exam 6C Content Outline, Fall 2026](https://www.casact.org/sites/default/files/2026-03/Exam_6C_CO_2026_Fall.pdf) — the citation and the assigned sections

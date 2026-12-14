@@ -11,7 +11,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:702efb07e68cd2aafef6a4c2b83b6ef096c1ee2d21abf86411a3f1e8c5ca643d
+  content_hash: sha256:7900b36d8a8815377250748dee08568c9fed46dbf4951c44f6748109cdb3014d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,7 +29,10 @@ The glossary of Climate Change 2022: Impacts, Adaptation and Vulnerability, the 
     - Ecosystem services (p. 2907): "Ecological processes or functions having monetary or non-monetary value to individuals or society at large." The entry classifies them as supporting, provisioning, regulating and cultural services.
     - Exposure (p. 2908): "The presence of people; livelihoods; species or ecosystems; environmental functions, services, and resources; infrastructure; or economic, social, or cultural assets in places and settings that could be adversely affected."
     - Hazard (p. 2911): "The potential occurrence of a natural or human-induced physical event or trend that may cause loss of life, injury or other health impacts, as well as damage and loss to property, infrastructure, livelihoods, service provision, ecosystems and environmental resources."
+    - Justice (p. 2913): "Justice is concerned with, setting out the moral or legal principles of fairness and equity in the way people are treated, often based on the ethics and values of society." Its subterms are climate justice, procedural justice and social justice.
     - Climate justice, a subterm of Justice (p. 2913): "Justice that links development and human rights to achieve a human-centred approach to addressing climate change, safeguarding the rights of the most vulnerable people and sharing the burdens and benefits of climate change and its impacts equitably and fairly (MRFJC, 2018)." The entry "Climate justice" on p. 2903 reads "See Justice."
+    - Procedural justice, a subterm of Justice (p. 2913): "Justice in the way outcomes are brought about, including who participates and is heard in the processes of decision-making."
+    - Social justice, a subterm of Justice (p. 2913): "Just or fair relations within society that seek to address the distribution of wealth, access to resources, opportunity and support according to principles of justice and fairness."
     - Maladaptive actions (Maladaptation) (p. 2915): "Actions that may lead to increased risk of adverse climate-related outcomes, including via increased greenhouse gas (GHG) emissions, increased or shifted vulnerability to climate change, more inequitable outcomes, or diminished welfare, now or in the future. Most often, maladaptation is an unintended consequence."
     - Nature-based solution (NBS) (p. 2916): "Actions to protect, sustainably manage and restore natural or modified ecosystems that address societal challenges effectively and adaptively, simultaneously providing human well-being and biodiversity benefits. (IUCN, 2016)."
     - Resilience (pp. 2920–2921): "The capacity of interconnected social, economic and ecological systems to cope with a hazardous event, trend or disturbance, responding or reorganising in ways that maintain their essential function, identity and structure. Resilience is a positive attribute when it maintains capacity for adaptation, learning and/or transformation (Arctic Council, 2016)."

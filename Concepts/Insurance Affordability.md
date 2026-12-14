@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b63574e8c638cd239c802e9342269aa3a23ccbba7f6abfb9bda3d2edf275559a
+  content_hash: sha256:373f4834531fc654d82dbbae661ef0e790c2413411c106dfaa75721111e40c3a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -36,7 +36,7 @@ A coverage is called unaffordable for a household when its ratio is above a chos
 | Expensive | 1.8% to 3.0% |
 | Very expensive | 3.0% and above |
 
-They deem premiums above 1.8% of after-tax income unaffordable. The threshold comes from the United Kingdom's Flood Re, which uses a 1.8% ratio of premium to median income to set its maximum premium. Household income was estimated from the 2021 Census median after-tax income of each dissemination area.
+They deem premiums above 1.8% of after-tax income unaffordable. The threshold comes from the United Kingdom's [[Flood Re]], which uses a 1.8% ratio of premium to median income to set its maximum premium. Household income was estimated from the 2021 Census median after-tax income of each dissemination area.
 
 Under a [[Risk-Based Premium|risk-based premium]] with no deductible or limit, they found flood insurance affordable for over 95% of Canadian households and unaffordable for 3.2%. For high and very-high risk properties, the mean ratio was 5.4%.
 

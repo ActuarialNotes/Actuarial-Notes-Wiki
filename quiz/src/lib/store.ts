@@ -93,6 +93,22 @@ export function formatPrice(price: Pick<StorePrice, 'amount' | 'currency'>): str
 }
 
 /**
+ * A price to the nearest whole unit, with the bare symbol ("$1,069"): for a
+ * total whose currency is named beside it (`CURRENCY_FLAG` and the code).
+ */
+export function formatWholePrice(price: Pick<StorePrice, 'amount' | 'currency'>): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: price.currency,
+    currencyDisplay: 'narrowSymbol',
+    maximumFractionDigits: 0,
+  }).format(Math.round(price.amount))
+}
+
+/** The flag that goes beside a currency's code. */
+export const CURRENCY_FLAG: Readonly<Record<Currency, string>> = { USD: '🇺🇸', CAD: '🇨🇦' }
+
+/**
  * What a card prints for a set of prices: the one price, or the lowest with
  * "From" when they differ. Prices in two currencies aren't compared — the
  * first currency listed wins and the rest are left to the product sheet.

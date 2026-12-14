@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:96b7bef67853c997825527e32a8bf40db84b9ca128143e2a0e8132328d4cfb47
+  content_hash: sha256:07a965a183aebddefec8fb2d92d7797e3d65a1aac20dd63106ac0343b78c864d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -95,3 +95,37 @@ For a risk-averse decision maker the certainty equivalent is lower than the EMV,
 ## Simulation
 
 When the uncertain inputs are many or continuous, the tree is replaced by Monte Carlo simulation, as in Bertsimas and Freund. The analyst samples the inputs from their distributions, computes the outcome for each draw, and reads off the mean, the spread and the probability of a loss. The [[Expected Value|expected value]] alone hides the downside that simulation shows.
+
+## Multi-criteria prioritization
+
+When the choice is which of many actions to do first, and the outcomes are not priced, each action can be scored against a fixed list of criteria instead. The [[Hamilton Climate Change Impact Adaptation Plan (City of Hamilton - 2022)|City of Hamilton's adaptation plan]] scored its shortlisted actions from 1 to 4 on six criteria adapted from the *Canadian Communities Guidebook for Adaptation to Climate Change* (Figure 6, p. 29):
+
+| Criterion | One end of the scale | The other end |
+| :--- | :--- | :--- |
+| Effectiveness and urgency | Minor contribution to managing the risk; not urgent | Vital to managing the risk and meeting objectives; high urgency |
+| Affordability | Needs a significant budget | Can be done within planned budgets |
+| Feasibility | Lacks the human, legal, knowledge, technical or administrative capacity | Has that capacity |
+| Acceptability | Significant pushback likely from stakeholders or elected officials | Supported by most stakeholders and elected officials |
+| Equity | Minimal improvement for equity-seeking groups | Clear and distinct benefits for equity-seeking groups |
+| Flexibility | Difficult to reverse, inflexible | Easy to scale up or down, flexible, no-regret |
+
+City staff scored the actions relevant to their work on all six criteria, and community organizations on three: feasibility, acceptability and equity. From the scores, each action was put in one of three priorities by when it should be done (p. 28):
+
+1. **Urgent**: in the short term, 2 years or less.
+2. **High**: in the medium term, 2 to 5 years.
+3. **Medium**: in the long term, 5 years or more.
+
+A review with City staff then moved some actions to timings that allowed for funding and delivery. The result was 2 urgent, 19 high and 6 medium priority actions, 27 in all (p. 29).
+
+> [!example]- A community organization is asked to score a proposed tree-planting action. On which criteria does it score it? {Example}
+> - Community organizations scored actions on three criteria only.
+> - It scores feasibility, acceptability and equity.
+> - Effectiveness and urgency, affordability and flexibility are scored by City staff.
+
+> [!example]- An action can be completed within planned budgets but would face significant pushback from elected officials. Where does it sit on affordability and acceptability? {Example}
+> - Completed within planned budgets is the favourable end of affordability.
+> - Significant pushback from elected officials is the unfavourable end of acceptability.
+> - A favourable score on one criterion does not offset the other unless the method says how scores combine.
+
+> [!trap] Assuming the scores were added
+> Hamilton's plan does not say whether the six scores were summed, averaged or weighted, or what scores set the line between urgent, high and medium. A ranking rebuilt from the plan by adding the scores is a new method, and should be called one.

@@ -41,6 +41,14 @@ export function cityView(home: GeoPoint, radiusKm: number | null): MapView {
   return { lng: home.lng, lat: home.lat, span: Math.max(span, 0.3) }
 }
 
+/** How far the map reaches round one place opened from a popup: the city and the towns round it. */
+export const PLACE_SPAN = 1.5
+
+/** The view that faces one place (an event's or a group's city), close enough to name the towns round it. */
+export function placeView(point: GeoPoint): MapView {
+  return { lng: point.lng, lat: point.lat, span: PLACE_SPAN }
+}
+
 /** The reach circle's angular radius in degrees, or null for Anywhere. */
 export function reachDegrees(radiusKm: number | null): number | null {
   return radiusKm === null ? null : (radiusKm / EARTH_KM) * DEG

@@ -7,6 +7,8 @@ import { homeCities, type PlaceLocation } from './places'
 import {
   angleBetween,
   cityView,
+  placeView,
+  PLACE_SPAN,
   decodeLine,
   decodeRing,
   linesToGeometry,
@@ -144,5 +146,13 @@ describe('the towns around a city', () => {
   it('leaves out a town standing where a marked city is', () => {
     const shown = townsInView(towns, view, [{ label: 'Toronto, ON', ...TORONTO }, { lng: -79.86, lat: 43.26 }])
     expect(shown.map(t => t.name)).toEqual(['Mississauga'])
+  })
+})
+
+describe('a place opened from a popup', () => {
+  it('faces the place, closer in than a city with a reach', () => {
+    const v = placeView({ lat: 45.5, lng: -73.57 })
+    expect(v).toEqual({ lat: 45.5, lng: -73.57, span: PLACE_SPAN })
+    expect(v.span).toBeLessThan(cityView({ lat: 45.5, lng: -73.57 }, null).span)
   })
 })

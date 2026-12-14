@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8c3ef994746d77df3e5e9ebd36e1d353627f9e503ac7c44c4ae9dfe46c661e90
+  content_hash: sha256:93941b0d5879eef2374a4afb8ecb73f84f5895e794be6e585167a8f0ba44a829
   sources: []
   open_findings: 0
   open_critical: 0
@@ -79,6 +79,9 @@ The City of Hamilton's first plan to prepare for the impacts of climate change, 
     - Power Outages: impact 12, prolonged winter outages from ice storms, most serious for residents depending on electricity for medical or mobility needs.
     - Food Insecurity: impact 13, higher temperatures reducing local crop yields and raising food costs.
 - Action Development and Prioritization: 71 action options came from the community workshop and over 200 from the corporate workshop. Shortlisted actions were scored 1 to 4 on effectiveness/urgency, affordability, feasibility, acceptability, equity and flexibility (Figure 6), giving 2 urgent, 19 high and 6 medium priority actions.
+    - The criteria were adapted from the *Canadian Communities Guidebook for Adaptation to Climate Change*. City staff ranked the actions relevant to their work on all six; community organizations ranked them on feasibility, acceptability and equity (p. 28).
+    - Urgent means completed in the short term (2 years or less), high in the medium term (2 to 5 years) and medium in the long term (5+ years); a strategic analysis with City staff then updated some actions' timing (pp. 28–29). The executive summary gives the bands as under 2 years, 3 to 5 years and 5 to 10 years (p. 5).
+    - Figure 6 describes the two ends of each criterion's scale only, and the plan does not say how the six scores were combined (p. 29).
 
 ## 10 The Path to a Climate Resilient Hamilton: Themes, Objectives, and Actions
 - Enabling Actions: E.1, establish a Climate Change Office to implement and track the Plan; E.2, designate key metrics for climate impacts and track the data over time, such as traffic accident reports and basement flood reports.
@@ -100,7 +103,7 @@ The City of Hamilton's first plan to prepare for the impacts of climate change, 
 
 ## 11 Implementation
 - The implementation schedule (Appendix A) gives each action a timeline (short-term under 2 years, medium-term 2-5 years, long-term over 5 years), immediate next steps, lead organizations, monitoring metrics and the priority impacts addressed. It is a living document and leaves out programs already underway.
-- Monitoring and Review: indicators are process-based or outcome-based; most in the Plan are process-based.
+- Monitoring and Review (p. 58): indicators are process-based (progress toward a target, activity or output) or outcome-based (whether expected effects or changes are achieved); many in the Plan are process-based, with outcome-based ones identified where feasible.
 - Central Climate Change Office and Plan Review: a "City-led and Community Supported" model with a Central Climate Change Office, a Director-level Multi-Departmental Working Group and Climate Advisory Committees. A formal review is planned every three to five years, and a report to Council every year once implementation begins.
 - Advancing Adaptation Project: Hamilton was one of 32 Ontario municipalities working with ICLEI Canada for 18 months; its project, an Extreme Heat Working Group, addressed extreme heat in four City Housing downtown apartment complexes. The project team states that extreme heat is the number one problem in the community and that cooling centres are largely going unused during heat events.
 

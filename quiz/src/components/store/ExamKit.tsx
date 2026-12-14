@@ -29,8 +29,11 @@ import {
   daysBetween,
   dayLabel,
   formatPrice,
+  formatWholePrice,
+  CURRENCY_FLAG,
   inDays,
   registrationStatus,
+  type Currency,
   type StoreAisle,
   type StoreItem,
   type StudyKind,
@@ -226,24 +229,35 @@ function chooseNoun(id: KitStepId): string {
 
 /** What the kit costs: the total, with each part's share folded under it. */
 function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
-  const money = (amount: number) => formatPrice({ amount, currency: cost.currency as 'USD' })
-  // Neutral shades, darkest first: the bar tells the parts apart without the exam's colour.
-  const shades = ['bg-foreground', 'bg-foreground/60', 'bg-foreground/35', 'bg-foreground/20']
+  const currency = cost.currency as Currency
+  const money = (amount: number) => formatWholePrice({ amount, currency })
+  // Shades of the card's own ink, darkest first: the bar tells the parts apart without the exam's colour.
+  const shades = ['bg-background', 'bg-background/60', 'bg-background/35', 'bg-background/20']
   return (
-    <details className={cn(OUTLINE_CARD, 'group p-5')} data-testid="store-kit-cost" aria-label="What your kit costs">
+    <details
+      className="group rounded-[22px] bg-foreground p-5 text-background"
+      data-testid="store-kit-cost"
+      aria-label="What your kit costs"
+    >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-        <span className="flex items-center gap-1 text-[17px] font-semibold">
-          Your kit costs
-          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
+        <span className="flex flex-col gap-1">
+          <span className="flex items-center gap-1 text-[17px] font-semibold">
+            Your kit costs
+            <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
+          </span>
+          <span className="text-[12px] font-semibold tracking-wide opacity-70" data-testid="store-kit-currency">
+            <span aria-hidden className="mr-1">{CURRENCY_FLAG[currency]}</span>
+            {currency}
+          </span>
         </span>
-        <span className="text-[34px] font-bold leading-none tabular-nums">
+        <span className="whitespace-nowrap text-[34px] font-bold leading-none tabular-nums">
           {cost.from && <span className="mr-1 text-[17px] font-semibold">from</span>}
           {money(cost.total)}
         </span>
       </summary>
       <div className="space-y-3 pt-4">
       {cost.parts.length > 1 && (
-        <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-border" aria-hidden>
+        <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-background/10" aria-hidden>
           {cost.parts.map((p, i) => (
             <span key={p.step} className={shades[i % shades.length]} style={{ flex: `${p.amount} 1 0` }} />
           ))}
@@ -259,7 +273,7 @@ function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
         ))}
       </ul>
       {cost.leftOut > 0 && (
-        <p className="text-[13px]">
+        <p className="text-[13px] opacity-80">
           {cost.leftOut === 1 ? 'One choice is' : `${cost.leftOut} choices are`} priced in another currency and not added in.
         </p>
       )}

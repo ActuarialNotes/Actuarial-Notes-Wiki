@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Clock, RefreshCw } from 'lucide-react'
+import { AlertTriangle, Check, HelpCircle, Clock, Minus } from 'lucide-react'
 import type { FactCheckKind, FactCheckTone, LogEntrySeverity } from '@/lib/verification'
 
 /**
@@ -27,30 +27,29 @@ export const FACT_CHECK_TONE_CLASSES: Record<FactCheckTone, string> = {
 }
 
 /**
- * The verdict mark's colour where it stands bare on a row (Question info's Fact
- * Check row): the tone as a plain text colour, which a `CheckMark` fills its
- * disc with. Set on the mark's slot so it reaches the mark through `currentColor`.
+ * The verdict mark's colour: the tone as a plain text colour, which the round
+ * mark (`components/FactCheckMark.tsx`) fills its disc with. These are the
+ * answer colours (`docs/style-guide.md` §13): a fact check that passed is the
+ * same green as a right answer, a known issue the same red as a wrong one.
  */
 export const FACT_CHECK_MARK_COLORS: Record<FactCheckTone, string> = {
-  green: 'text-green-600 dark:text-green-500',
-  amber: 'text-amber-600 dark:text-amber-500',
-  red: 'text-red-600 dark:text-red-500',
-  grey: 'text-muted-foreground',
+  green: 'text-answer-correct',
+  amber: 'text-answer-partial',
+  red: 'text-answer-incorrect',
+  grey: 'text-answer-unanswered',
 }
 
 /**
- * A check mark is the feature's mark, so every verdict that is *about* checking
- * wears one: the check for a page checked against a source — amber or green,
- * with or without something still open on it — and the same check, in grey, for
- * one nobody has got to yet. The verdicts that are not about a finished
- * check say what they are instead: a page edited since (the re-check arrows), a
- * check under way, and something known wrong.
+ * Each verdict's glyph: a tick only for a page checked against a source (amber
+ * or green), a dash for one nobody has checked, a question mark for one edited
+ * since its check, a clock for a check under way, and a warning for something
+ * known wrong. `components/FactCheckMark.tsx` cuts these out of one round disc.
  */
 export const FACT_CHECK_ICONS: Record<FactCheckKind, typeof Check> = {
   checked: Check,
   'checked-open': Check,
-  unchecked: Check,
-  stale: RefreshCw,
+  unchecked: Minus,
+  stale: HelpCircle,
   review: Clock,
   issue: AlertTriangle,
   disputed: AlertTriangle,

@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
-import { BookOpen, Check, ChevronDown, ExternalLink, Info } from 'lucide-react'
+import { BookOpen, ChevronDown, ExternalLink, Info } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { githubBlobUrl } from '@/lib/github'
 import { conceptLabel } from '@/lib/questionFilters'
@@ -11,8 +11,7 @@ import { GROUP_ACTION_ROW, RowChevron, RowTile } from '@/components/ui/infoRows'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
 import { ExamLogo } from '@/components/ExamLogo'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
-import { FACT_CHECK_MARK_COLORS, FACT_CHECK_ICONS } from '@/lib/factCheckTone'
-import { CheckMark } from '@/components/CheckMark'
+import { FactCheckMark } from '@/components/FactCheckMark'
 import { factCheckBadge, formatCheckedDate } from '@/lib/verification'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
@@ -83,7 +82,6 @@ export function QuestionInfoDialog({
 
   const source = questionSource(question)
   const factCheck = factCheckBadge(question.verification)
-  const FactCheckIcon = FACT_CHECK_ICONS[factCheck.kind]
   // The record is addressed by the question's own vault path, which only the
   // `verification:` block carries (`contentPathFromVerification`). With no
   // block there is nothing to open and nothing to report against.
@@ -154,8 +152,8 @@ export function QuestionInfoDialog({
             aria-label={`Fact check: ${factCheck.label}. ${factCheck.detail}`}
             className={GROUP_ACTION_ROW}
           >
-            <RowTile className={FACT_CHECK_MARK_COLORS[factCheck.tone]}>
-              {FactCheckIcon === Check ? <CheckMark className="text-current" /> : <FactCheckIcon />}
+            <RowTile>
+              <FactCheckMark badge={factCheck} />
             </RowTile>
             <span className="min-w-0 flex-1">{factCheckRowLabel(factCheck.label)}</span>
             {factCheckDate(question) && (

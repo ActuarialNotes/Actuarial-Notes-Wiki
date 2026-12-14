@@ -12,6 +12,11 @@
 // the Vancouver Actuaries Club meet through LinkedIn groups the CIA links to,
 // so those are their links; r/actuary's own page can't be fetched by a
 // server, so its description is only what its name already says.
+//
+// A `logo` is the community's own icon, copied from its site into
+// `quiz/public/community-logos/` (or the copies the Store already keeps of
+// Reddit's, the SOA's and the CAS's); the Coaching Actuaries Discord shows
+// Discord's, the place it is. Read 2026-12-14.
 
 import type { CommunityPlace } from '@/lib/community/places'
 
@@ -30,6 +35,7 @@ export const COMMUNITY_PLACES: readonly CommunityPlace[] = [
     "location": null,
     "covers": null,
     "description": "Describes itself as a social network for the actuarial community, with exam forums where students study together and ask questions.",
+    "logo": "/community-logos/actuarial-outpost.png",
     "source": "https://www.actuarialoutpost.com/",
     "checked": "2026-10-19"
   },
@@ -44,6 +50,7 @@ export const COMMUNITY_PLACES: readonly CommunityPlace[] = [
     "location": null,
     "covers": null,
     "description": "An actuarial discussion forum (Discourse) with categories for exam study groups and discussion, professional actuarial topics and career topics.",
+    "logo": "/community-logos/goactuary.png",
     "source": "https://community.goactuary.com/",
     "checked": "2026-10-19"
   },
@@ -58,6 +65,7 @@ export const COMMUNITY_PLACES: readonly CommunityPlace[] = [
     "location": null,
     "covers": null,
     "description": "A Reddit community (subreddit) for actuaries.",
+    "logo": "/review-sources/reddit.png",
     "source": "https://www.reddit.com/r/actuary/",
     "checked": "2026-10-19"
   },
@@ -72,6 +80,7 @@ export const COMMUNITY_PLACES: readonly CommunityPlace[] = [
     "location": null,
     "covers": null,
     "description": "The Society of Actuaries' online community site, where members collaborate, share perspectives and approaches, and find groups to join.",
+    "logo": "/store-sellers/soa.png",
     "source": "https://engage.soa.org/home",
     "checked": "2026-10-19"
   },
@@ -86,6 +95,7 @@ export const COMMUNITY_PLACES: readonly CommunityPlace[] = [
     "location": null,
     "covers": null,
     "description": "The Casualty Actuarial Society's online communities, a place to collaborate on common issues, accessed with a CAS login; each CAS regional affiliate has its own community there.",
+    "logo": "/store-sellers/cas.png",
     "source": "https://www.casact.org/article/new-cas-online-community-now-live",
     "checked": "2026-10-19"
   },
@@ -100,6 +110,7 @@ export const COMMUNITY_PLACES: readonly CommunityPlace[] = [
     "location": null,
     "covers": null,
     "description": "The official Discord of the exam-prep company Coaching Actuaries, built as a hub for connection and community with its coaches and students rather than for Q&A or support.",
+    "logo": "/community-logos/discord.png",
     "source": "https://www.coachingactuaries.com/blog/announcements/coaching-actuaries-discord-a-new-way-to-connect",
     "checked": "2026-10-19"
   },
@@ -114,6 +125,7 @@ export const COMMUNITY_PLACES: readonly CommunityPlace[] = [
     "location": null,
     "covers": null,
     "description": "The Canadian actuarial profession's national body, which lists its events, courses and exams and keeps a directory of actuarial clubs and associations across Canada.",
+    "logo": "/community-logos/cia.png",
     "source": "https://www.cia-ica.ca/",
     "checked": "2026-10-19"
   },

@@ -58,10 +58,10 @@ describe('postFromRecord', () => {
   })
 
   it('cuts a long body at a word', () => {
-    const long = Array.from({ length: 100 }, (_, i) => `word${i}`).join(' ')
+    const long = Array.from({ length: 200 }, (_, i) => `word${i}`).join(' ')
     const excerpt = excerptOf(long)!
     expect(excerpt.endsWith('…')).toBe(true)
-    expect(excerpt.length).toBeLessThanOrEqual(281)
+    expect(excerpt.length).toBeLessThanOrEqual(601)
     expect(long.startsWith(excerpt.slice(0, -1))).toBe(true)
     expect(excerptOf('')).toBeNull()
   })

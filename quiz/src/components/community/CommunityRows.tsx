@@ -2,11 +2,12 @@
 // group and a post, each one row of an outlined list (`ListPanel`). A row
 // opens its popup (`CommunityPopups.tsx`); nothing leaves the app on the
 // first tap. Drawn in the redesign's base: no colour, one text colour, a
-// 48px outlined tile leading an event (its date) or a group (its kind).
+// 48px outlined tile leading an event (its date) or a group (its own logo
+// where the catalogue keeps one, else its kind).
 
 import type { ReactNode } from 'react'
 import { ChevronRight, Coffee, GraduationCap, Landmark, MapPinned, MessageCircle, MessagesSquare, Users, type LucideIcon } from 'lucide-react'
-import { agoLabel, type CommunityPost } from '@/lib/community/feed'
+import { postMeta, type CommunityPost, type PostSort } from '@/lib/community/feed'
 import { eventTile, isHappening, type CommunityEvent, type CommunityPlace, type PlaceKind } from '@/lib/community/places'
 import { kmLabel } from '@/lib/community/screen'
 import { cn } from '@/lib/utils'
@@ -65,6 +66,24 @@ function Tile({ children }: { children: ReactNode }) {
     <span aria-hidden className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-[14px] border-[1.5px] border-border leading-none">
       {children}
     </span>
+  )
+}
+
+/** A community's own logo in the tile's place: the same 48px and corner, the
+ *  picture filling it. The name beside it says which, so it is decoration. */
+export function PlaceLogo({ src, className }: { src: string; className?: string }) {
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden
+      loading="lazy"
+      decoding="async"
+      width={48}
+      height={48}
+      data-testid="community-place-logo"
+      className={cn('h-12 w-12 shrink-0 rounded-[14px] border-[1.5px] border-border bg-white object-contain', className)}
+    />
   )
 }
 
@@ -151,9 +170,13 @@ export function GroupRow({
       testId="community-group"
       onClick={onOpen}
       leading={
-        <Tile>
-          <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
-        </Tile>
+        place.logo ? (
+          <PlaceLogo src={place.logo} />
+        ) : (
+          <Tile>
+            <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
+          </Tile>
+        )
       }
       title={place.name}
       meta={groupLine(place, kind, km)}
@@ -162,7 +185,7 @@ export function GroupRow({
   )
 }
 
-export function PostRow({ post, now, onOpen }: { post: CommunityPost; now: Date; onOpen: () => void }) {
-  const meta = [post.author ? `u/${post.author}` : null, agoLabel(post.createdAt, now), `${post.comments} comments`, post.flair].filter(Boolean).join(' · ')
+export function PostRow({ post, now, sort, onOpen }: { post: CommunityPost; now: Date; sort: PostSort; onOpen: () => void }) {
+  const meta = postMeta(post, now, sort)
   return <Row testId="community-post" onClick={onOpen} title={post.title} detail={post.excerpt} meta={meta} />
 }

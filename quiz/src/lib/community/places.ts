@@ -46,6 +46,8 @@ export interface CommunityPlace {
   description: string
   /** Topics beyond the ones its name and description carry. */
   extraTopics?: readonly TopicId[]
+  /** Its own logo, a local copy under `quiz/public/` (never a hotlink); the kind's icon when absent. */
+  logo?: string
   source: string
   checked: string
 }

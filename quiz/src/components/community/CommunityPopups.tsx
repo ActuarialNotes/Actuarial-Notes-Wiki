@@ -8,10 +8,14 @@
 // docs/community.md); the line at the foot says where it was read and when.
 
 import { useId, type ReactNode } from 'react'
-import { ChevronRight, ExternalLink, MapPin } from 'lucide-react'
+import { BookOpen, ChevronRight, ExternalLink, Lightbulb, ListChecks, MapPin } from 'lucide-react'
+import { LoadingMark } from '@/components/LoadingMark'
+import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { useCommunityReplies } from '@/hooks/useCommunityReplies'
+import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
-import { agoLabel, FEED_SOURCES, type CommunityPost } from '@/lib/community/feed'
+import { agoLabel, commentsLabel, FEED_SOURCES, type CommunityPost } from '@/lib/community/feed'
 import {
   cityLabel,
   eventDateLabel,
@@ -21,8 +25,10 @@ import {
   type Home,
 } from '@/lib/community/places'
 import { kmLabel } from '@/lib/community/screen'
+import type { StudyLinks } from '@/lib/community/studyLinks'
+import { quizScreenPath } from '@/lib/practiceHome'
+import { wikiRoute } from '@/lib/wikiRoutes'
 import { agoText, groupFacts, type GroupStats } from '@/lib/community/stats'
-import { topicById } from '@/lib/community/topics'
 import { cn } from '@/lib/utils'
 
 const OUT_LINK = cn(buttonVariants({ size: 'main' }), 'w-full')
@@ -228,15 +234,66 @@ export function GroupPopup({
   )
 }
 
-export function PostPopup({ post, now, onClose }: { post: CommunityPost; now: Date; onClose: () => void }) {
+/** Where the post leads in the app: each exam's study guide and questions, then the concepts it names. */
+function InTheApp({ links, onClose }: { links: StudyLinks; onClose: () => void }) {
+  if (!links.exams.length && !links.concepts.length) return null
+  return (
+    <section className="flex flex-col gap-2" data-testid="community-post-links">
+      <h3 className="text-[17px] font-bold">In Actuarial Notes</h3>
+      <ListPanel>
+        {links.exams.flatMap(e => [
+          <ListRow key={`${e.topic}-guide`} icon leading={<BookOpen className="h-[22px] w-[22px]" strokeWidth={2} aria-hidden />} title={`${e.label} study guide`} to={wikiRoute({ kind: 'exam', name: e.page })} />,
+          ...(e.bank
+            ? [<ListRow key={`${e.topic}-quiz`} icon leading={<ListChecks className="h-[22px] w-[22px]" strokeWidth={2} aria-hidden />} title={`${e.label} questions`} to={quizScreenPath(e.bank)} />]
+            : []),
+        ])}
+        {links.concepts.map(name => (
+          <ListRow
+            key={name}
+            icon
+            leading={<Lightbulb className="h-[22px] w-[22px]" strokeWidth={2} aria-hidden />}
+            title={name}
+            onClick={() => {
+              onClose()
+              openConceptOverlay([name])
+            }}
+          />
+        ))}
+      </ListPanel>
+    </section>
+  )
+}
+
+/** The post's top replies, as the archive holds them. */
+function TopReplies({ post, now }: { post: CommunityPost; now: Date }) {
+  const state = useCommunityReplies(post.id, post.comments)
+  if (post.comments === 0) return null
+  return (
+    <section className="flex flex-col gap-2" data-testid="community-post-replies">
+      <h3 className="text-[17px] font-bold">Top replies</h3>
+      {state.status === 'loading' ? (
+        <LoadingMark className="flex justify-center py-6" />
+      ) : state.replies.length ? (
+        <ol className="flex flex-col gap-2">
+          {state.replies.map(r => (
+            <li key={r.id} className="flex flex-col gap-1 rounded-[18px] border border-border px-4 py-3">
+              <p className="text-sm font-medium">{[`u/${r.author}`, agoLabel(r.createdAt, now)].join(' · ')}</p>
+              <p className="whitespace-pre-line break-words text-[15px] leading-normal">{r.body}</p>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="text-[15px]">
+          {state.unavailable ? 'The replies couldn’t be read just now.' : 'The archive doesn’t have its replies yet.'} They are on the thread.
+        </p>
+      )}
+    </section>
+  )
+}
+
+export function PostPopup({ post, now, links, onClose }: { post: CommunityPost; now: Date; links: StudyLinks; onClose: () => void }) {
   const titleId = useId()
   const source = FEED_SOURCES[post.source]
-  // The most specific first (an exam says more than Exams), and none the flair already says.
-  const mentions = [...post.topics]
-    .map(t => topicById(t))
-    .filter((t): t is NonNullable<typeof t> => !!t && t.label.toLowerCase() !== post.flair?.toLowerCase())
-    .sort((a, b) => Number(!a.parent) - Number(!b.parent))
-    .map(t => t.label)
   const byline = [post.author ? `u/${post.author}` : null, agoLabel(post.createdAt, now), post.flair].filter(Boolean).join(' · ')
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
@@ -247,11 +304,12 @@ export function PostPopup({ post, now, onClose }: { post: CommunityPost; now: Da
       {post.excerpt && <p className="whitespace-pre-line text-base leading-normal">{post.excerpt}</p>}
       <Facts>
         <Fact label="Score">{post.score}</Fact>
-        <Fact label="Comments">{post.comments}</Fact>
-        {mentions.length > 0 && <Fact label="Mentions">{mentions.join(', ')}</Fact>}
+        <Fact label="Comments">{post.comments === 0 ? commentsLabel(0) : post.comments}</Fact>
       </Facts>
-      <OutLink href={post.url}>Read the thread on {source.name}</OutLink>
-      <p className="text-sm">Shown as posted on {source.name}: the start of its own text, cut at a word.</p>
+      <InTheApp links={links} onClose={onClose} />
+      <TopReplies post={post} now={now} />
+      <OutLink href={post.url}>{post.comments === 0 ? 'Answer it' : 'Read the thread'} on {source.name}</OutLink>
+      <p className="text-sm">Shown as posted on {source.name}: the start of each post and reply, cut at a word. Replies are the highest scored when the archive read them.</p>
     </Popup>
   )
 }

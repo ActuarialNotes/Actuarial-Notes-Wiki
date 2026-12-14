@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9dab3ccace0f7fc40e4b9c30582e937367a8eae0a624921396a99ba048257a25
+  content_hash: sha256:63e843b787cfa213a0e304f9b6f75a20b63b41c960ec26ac51d242b00ba57d4f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -53,7 +53,7 @@ The Ontario regulation, made under the *Infrastructure for Jobs and Prosperity A
 - Each table gives, for a service attribute, the community levels of service (qualitative descriptions) and the technical levels of service (technical metrics).
 - Table 1, Water Assets. Scope: percentage of properties connected to the municipal water system, and percentage where fire flow is available. Reliability: connection-days per year under a boil water advisory, and connection-days due to water main breaks, each compared to the number of connected properties.
 - Table 2, Wastewater Assets. Scope: percentage of properties connected. Reliability: the descriptions include how combined sewers are designed with overflow structures "to prevent backups into homes", and how stormwater can get into sanitary sewers "causing sewage to overflow into streets or backup into homes". The metrics are events per year where combined sewer flow exceeds system capacity, connection-days per year due to wastewater backups, and effluent violations per year, each compared to the number of connected properties.
-- Table 3, Stormwater Management Assets. Scope: a description, which may include maps, of the areas protected from flooding and the extent of that protection. Metrics: the "percentage of properties in municipality resilient to a 100-year storm" and the "percentage of the municipal stormwater management system resilient to a 5-year storm".
+- Table 3, Stormwater Management Assets. Scope: a description, which may include maps, of the areas protected from flooding and the extent of that protection. Metrics, each a [[Return Period|return period]]: the "percentage of properties in municipality resilient to a 100-year storm" and the "percentage of the municipal stormwater management system resilient to a 5-year storm".
 - Table 4, Roads. Scope: lane-kilometres of arterial, collector and local roads per square kilometre of land area. Quality: the average pavement condition index for paved roads and the average surface condition for unpaved roads.
 - Table 5, Bridges and Culverts. Scope: percentage of bridges with loading or dimensional restrictions. Quality: the average bridge condition index for bridges and for structural culverts.
 - Section 11 (coming into force) is omitted from the consolidation.

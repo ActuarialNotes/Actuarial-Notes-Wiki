@@ -13,8 +13,8 @@ import { cn } from '@/lib/utils'
 import { readFigure, readLabel } from './figureRead'
 
 const BUTTON = 'inline-flex h-9 flex-1 items-center justify-center rounded-full px-3 text-sm font-semibold transition-colors'
-const SOLID = `${BUTTON} bg-foreground text-background hover:bg-foreground/85`
-const GHOST = `${BUTTON} ring-1 ring-inset ring-border hover:bg-muted`
+const SOLID = `${BUTTON} border-[1.5px] border-foreground font-bold hover:bg-foreground/5`
+const GHOST = `${BUTTON} border border-border hover:border-foreground`
 
 /** Level 1: the value and what it is, its context under it; a button that opens level 2. */
 export function FigureLine({ figure, open, onToggle }: { figure: BankFigure; open: boolean; onToggle: () => void }) {
@@ -28,9 +28,9 @@ export function FigureLine({ figure, open, onToggle }: { figure: BankFigure; ope
     >
       <span className="min-w-0 flex-1 text-sm">
         <b className="font-bold tabular-nums">{printedFigure(figure)}</b> {figure.label}{' '}
-        <span className="block text-xs text-muted-foreground">{contextLine(figure)}</span>
+        <span className="block text-[13px] text-foreground">{contextLine(figure)}</span>
       </span>
-      <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} aria-hidden />
+      <ChevronDown className={cn('h-4 w-4 shrink-0 text-foreground transition-transform', open && 'rotate-180')} aria-hidden />
     </button>
   )
 }
@@ -57,12 +57,12 @@ export function FigureDetails({
   return (
     <div className="space-y-2 border-l-2 border-[var(--exam-accent,hsl(var(--foreground)/0.4))] pb-1 pl-3" data-testid="figure-details">
       {(figure.meaning || figure.lead) && <p className="text-sm">{figure.meaning || figure.lead}</p>}
-      <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-0.5 text-xs">
-        <dt className="text-muted-foreground">What it is</dt><dd>{figure.label}</dd>
-        {where && <><dt className="text-muted-foreground">Where</dt><dd>{where}</dd></>}
-        {basis && <><dt className="text-muted-foreground">Basis</dt><dd>{basis.charAt(0).toUpperCase() + basis.slice(1)}</dd></>}
-        <dt className="text-muted-foreground">In force</dt><dd>From {effectiveLabel(figure.effective)}</dd>
-        <dt className="text-muted-foreground">Source</dt>
+      <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-0.5 text-[13px]">
+        <dt className="font-semibold">What it is</dt><dd>{figure.label}</dd>
+        {where && <><dt className="font-semibold">Where</dt><dd>{where}</dd></>}
+        {basis && <><dt className="font-semibold">Basis</dt><dd>{basis.charAt(0).toUpperCase() + basis.slice(1)}</dd></>}
+        <dt className="font-semibold">In force</dt><dd>From {effectiveLabel(figure.effective)}</dd>
+        <dt className="font-semibold">Source</dt>
         <dd>
           <button type="button" onClick={() => readFigure(figure)} className="text-left underline underline-offset-2 hover:no-underline">
             {figure.publisher}, {figure.edition}, {figure.locator}
@@ -70,7 +70,7 @@ export function FigureDetails({
         </dd>
       </dl>
       {(unchecked || against || noUse) && (
-        <p className="rounded-lg bg-amber-500/15 px-2.5 py-1.5 text-xs text-amber-800 dark:text-amber-300" data-testid="figure-warning">
+        <p className="rounded-[14px] border-[1.5px] border-foreground px-2.5 py-1.5 text-[13px] font-medium text-foreground" data-testid="figure-warning">
           {[unchecked ? 'Not fact checked yet.' : null, noUse ?? null, against].filter(Boolean).join(' ')}
         </p>
       )}
@@ -92,7 +92,7 @@ export function LinkDetails({ tool, shown, onOpen, onUnlink }: {
   return (
     <div className="space-y-2 border-l-2 border-[var(--exam-accent,hsl(var(--foreground)/0.4))] pb-1 pl-3" data-testid="link-details">
       <p className="text-sm">Taken from <b className="font-semibold">{tool}</b>: {shown}.</p>
-      <p className="text-xs text-muted-foreground">A change in {tool} doesn’t reach here. Change the value here and it becomes yours.</p>
+      <p className="text-[13px] text-foreground">A change in {tool} doesn’t reach here. Change the value here and it becomes yours.</p>
       <div className="flex gap-2">
         {onOpen && <button type="button" onClick={onOpen} className={GHOST}>Open {tool}</button>}
         <button type="button" onClick={onUnlink} className={GHOST}>Unlink</button>

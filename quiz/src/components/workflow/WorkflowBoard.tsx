@@ -420,7 +420,7 @@ export const WorkflowBoard = forwardRef<WorkflowBoardCommands, WorkflowBoardProp
         {/* Where a dragged card would land. */}
         {dropCell && (
           <div
-            className="absolute left-0 top-0 rounded-xl border-2 border-dashed border-primary bg-primary/10"
+            className="absolute left-0 top-0 rounded-xl border-2 border-dashed border-foreground"
             style={{
               width: NODE.w,
               height: NODE.h,
@@ -504,8 +504,8 @@ export const WorkflowBoard = forwardRef<WorkflowBoardCommands, WorkflowBoardProp
               data-testid="workflow-edge-label"
               className={cn(
                 'absolute z-[5] whitespace-nowrap rounded-full font-medium leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                small ? 'h-3 w-3 p-0' : 'px-2 py-1 text-[10px]',
-                lit ? 'bg-primary text-primary-foreground' : 'bg-card text-muted-foreground ring-1 ring-border hover:text-foreground',
+                small ? 'h-3 w-3 p-0' : 'px-2.5 py-1 text-[13px]',
+                lit ? 'bg-primary text-primary-foreground' : 'bg-ground text-foreground ring-1 ring-border hover:ring-foreground',
               )}
               style={{ left: mid.x, top: mid.y, transform: `translate(-50%, -50%) scale(${small ? 1 / Math.max(k, 0.4) : 1})` }}
             >
@@ -557,36 +557,38 @@ export const WorkflowBoard = forwardRef<WorkflowBoardCommands, WorkflowBoardProp
                 aria-current={isSelected ? 'true' : undefined}
                 aria-label={`${KIND_LABEL[node.kind]}: ${name}${tile ? `, ${tile.label} ${formatValue(tile.value, tile.unit)}` : ''}`}
                 className={cn(
-                  'relative flex h-full w-full cursor-grab flex-col justify-between overflow-hidden rounded-xl py-2 pl-3.5 pr-4 text-left shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-150',
-                  'bg-card text-card-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                  'relative flex h-full w-full cursor-grab flex-col justify-between overflow-hidden rounded-xl py-2 pl-3.5 pr-4 text-left transition-[transform,border-color] duration-150',
+                  'bg-ground text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                  isSelected || isTarget || isLinking ? 'border-[1.5px] border-foreground' : 'border border-border hover:border-foreground',
                   concept && flashcardFoilClass(levels.isCollected(node.ref), levels.levelOf(node.ref), { tile: true }),
                   (isSelected || isTarget || isLinking) && 'outline outline-2 outline-offset-2 outline-primary',
                   isLinking && 'outline-dashed',
                   isTarget && 'scale-105',
-                  isDragging && 'cursor-grabbing opacity-90 shadow-xl',
+                  isDragging && 'cursor-grabbing opacity-90',
                 )}
-                style={nested ? { boxShadow: '4px 4px 0 -1px hsl(var(--card)), 4px 4px 0 0 hsl(var(--border)), var(--shadow-card)' } : undefined}
+                // A sub-workflow is a stack: a second outline offset behind it, not a shadow.
+                style={nested ? { boxShadow: '4px 4px 0 -1px hsl(var(--ground)), 4px 4px 0 0 hsl(var(--border))' } : undefined}
               >
                 <span className="absolute inset-y-0 left-0 w-1" style={{ background: KIND_TINT[node.kind] }} aria-hidden />
-                <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  <Icon className="h-3 w-3 shrink-0" style={{ color: KIND_TINT[node.kind] }} aria-hidden />
+                <span className="flex items-center gap-1.5 text-[13px] font-semibold leading-none text-foreground">
+                  <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: KIND_TINT[node.kind] }} aria-hidden />
                   {KIND_LABEL[node.kind]}
                 </span>
                 <span className="line-clamp-2 text-[13px] font-semibold leading-tight">{name}</span>
                 {run?.error ? (
-                  <span className="truncate text-[11px] text-amber-500">{nested ? run.error : 'Needs input'}</span>
+                  <span className="truncate text-[13px] font-semibold text-foreground">{nested ? run.error : 'Needs input'}</span>
                 ) : node.kind === 'source' && node.csv && blankCells(node.csv) > 0 ? (
-                  <span className="truncate text-[11px] text-amber-500" data-testid="workflow-source-blanks">
+                  <span className="truncate text-[13px] font-semibold text-foreground" data-testid="workflow-source-blanks">
                     {blankCells(node.csv)} {blankCells(node.csv) === 1 ? 'figure' : 'figures'} to fill in
                   </span>
                 ) : node.csv ? (
-                  <span className="truncate text-[11px] tabular-nums text-muted-foreground">
+                  <span className="truncate text-[13px] tabular-nums text-foreground">
                     {node.csv.rows.length} {node.csv.rows.length === 1 ? 'row' : 'rows'} · {node.csv.columns.length} columns
                   </span>
                 ) : !tile && stuck > 0 ? (
-                  <span className="truncate text-[11px] text-amber-500">{stuck} {stuck === 1 ? 'step needs' : 'steps need'} input</span>
+                  <span className="truncate text-[13px] font-semibold text-foreground">{stuck} {stuck === 1 ? 'step needs' : 'steps need'} input</span>
                 ) : tile ? (
-                  <span className="truncate text-[11px] tabular-nums text-muted-foreground" data-testid="workflow-step-value">
+                  <span className="truncate text-[13px] tabular-nums text-foreground" data-testid="workflow-step-value">
                     {tile.symbol} ={' '}
                     <span
                       className={cn('font-semibold text-foreground', isMarked && 'rounded bg-primary px-1 py-px text-primary-foreground')}
@@ -596,7 +598,7 @@ export const WorkflowBoard = forwardRef<WorkflowBoardCommands, WorkflowBoardProp
                     </span>
                   </span>
                 ) : node.note ? (
-                  <span className="truncate text-[11px] text-muted-foreground">{node.note}</span>
+                  <span className="truncate text-[13px] text-foreground">{node.note}</span>
                 ) : (
                   <span className="h-[14px]" aria-hidden />
                 )}
@@ -621,12 +623,12 @@ export const WorkflowBoard = forwardRef<WorkflowBoardCommands, WorkflowBoardProp
                 <span
                   className={cn(
                     'block h-3 w-3 rounded-full border-2 transition-transform',
-                    isLinking ? 'scale-125 border-primary bg-primary' : 'border-muted-foreground bg-background hover:scale-125 hover:border-primary',
+                    isLinking ? 'scale-125 border-primary bg-primary' : 'border-foreground bg-ground hover:scale-125 hover:border-primary',
                   )}
                 />
               </button>
               {/* Where a connection arrives. */}
-              <span className="pointer-events-none absolute -left-[5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-muted-foreground/60 bg-background" aria-hidden />
+              <span className="pointer-events-none absolute -left-[5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-border bg-ground" aria-hidden />
             </div>
           )
         })}

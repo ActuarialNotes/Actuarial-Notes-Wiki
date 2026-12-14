@@ -8,6 +8,7 @@ import { editedLabel, libraryWorkflows, workflowThumbnail } from '@/lib/workflow
 import { KIND_TINT } from './kindTint'
 import { cn } from '@/lib/utils'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
+import { GROUND, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 
 /** Past this many workflows the library offers a search. */
 const SEARCH_FROM = 8
@@ -47,20 +48,20 @@ export function WorkflowLibrary() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className={cn('min-h-screen', GROUND)}>
       <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-4 sm:px-6 sm:py-6">
         <header className="flex items-center gap-2">
-          <h1 className="min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">Workflows</h1>
+          <h1 className="min-w-0 flex-1 truncate text-[28px] font-bold tracking-tight">Workflows</h1>
           {all.length > SEARCH_FROM && (
             <label className="relative w-44 sm:w-64">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground" aria-hidden />
               <input
                 type="search"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="Search workflows"
                 aria-label="Search workflows"
-                className="w-full rounded-full border border-border bg-background py-2 pl-9 pr-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-11 w-full rounded-full border-[1.5px] border-foreground bg-ground pl-9 pr-3 text-[15px] text-foreground placeholder:text-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="workflow-search"
               />
             </label>
@@ -69,15 +70,15 @@ export function WorkflowLibrary() {
 
         {/* Start: a blank board, or one of the templates. */}
         <section className="space-y-3" aria-labelledby="workflows-start">
-          <h2 id="workflows-start" className="px-1 text-sm font-semibold text-muted-foreground">Start a workflow</h2>
+          <h2 id="workflows-start" className="px-1 text-[15px] font-bold text-foreground">Start a workflow</h2>
           <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4">
             <button
               type="button"
               onClick={() => start()}
-              className="flex w-40 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border p-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent/50 sm:w-auto sm:min-h-[9.5rem]"
+              className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex w-40 shrink-0 flex-col items-center justify-center gap-2 border-dashed p-4 text-[15px] font-semibold sm:w-auto sm:min-h-[9.5rem]')}
               data-testid="workflow-new"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-foreground text-foreground">
                 <Plus className="h-6 w-6" aria-hidden />
               </span>
               New workflow
@@ -89,13 +90,13 @@ export function WorkflowLibrary() {
         </section>
 
         <section className="space-y-3" aria-labelledby="workflows-yours">
-          <h2 id="workflows-yours" className="px-1 text-sm font-semibold text-muted-foreground">Your workflows</h2>
+          <h2 id="workflows-yours" className="px-1 text-[15px] font-bold text-foreground">Your workflows</h2>
           {all.length === 0 ? (
-            <p className="rounded-2xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground" data-testid="workflow-library-empty">
+            <p className={cn(OUTLINE_TILE, 'border-dashed px-4 py-10 text-center text-[15px]')} data-testid="workflow-library-empty">
               Workflows you build show up here.
             </p>
           ) : shown.length === 0 ? (
-            <p className="px-1 text-sm text-muted-foreground">No workflows match “{query.trim()}”.</p>
+            <p className="px-1 text-[15px] text-foreground">No workflows match “{query.trim()}”.</p>
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="workflow-library">
               {shown.map(w => (
@@ -114,7 +115,7 @@ function Thumbnail({ workflow, className }: { workflow: Workflow; className?: st
   const thumb = useMemo(() => workflowThumbnail(workflow), [workflow])
   const dots = `wf-dots-${useId().replace(/:/g, '')}`
   return (
-    <div className={cn('dark overflow-hidden rounded-xl bg-background', className)} style={{ colorScheme: 'dark' }} aria-hidden>
+    <div className={cn('dark overflow-hidden rounded-xl bg-ground', className)} style={{ colorScheme: 'dark' }} aria-hidden>
       <svg viewBox={`0 0 ${thumb.width} ${thumb.height}`} className="block h-full w-full">
         <defs>
           <pattern id={dots} width="12" height="12" patternUnits="userSpaceOnUse">
@@ -129,14 +130,14 @@ function Thumbnail({ workflow, className }: { workflow: Workflow; className?: st
               key={i}
               d={`M${l.x1} ${l.y1} C${mid} ${l.y1} ${mid} ${l.y2} ${l.x2} ${l.y2}`}
               fill="none"
-              stroke="hsl(var(--muted-foreground) / 0.6)"
+              stroke="hsl(var(--foreground) / 0.6)"
               strokeWidth={1.25}
             />
           )
         })}
         {thumb.cards.map(c => (
           <g key={c.id}>
-            <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={Math.min(4, c.h / 4)} fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth={0.75} />
+            <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={Math.min(4, c.h / 4)} fill="hsl(var(--ground))" stroke="hsl(var(--border))" strokeWidth={0.75} />
             <rect x={c.x} y={c.y} width={Math.max(1.5, c.w * 0.04)} height={c.h} rx={1} fill={KIND_TINT[c.kind]} />
           </g>
         ))}
@@ -152,14 +153,14 @@ function TemplateTile({ template, onStart }: { template: WorkflowTemplate; onSta
     <button
       type="button"
       onClick={onStart}
-      className="flex w-56 shrink-0 flex-col gap-2 rounded-2xl bg-card p-2 text-left shadow-[var(--shadow-card)] ring-1 ring-border/60 transition-colors hover:bg-accent sm:w-auto"
+      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex w-56 shrink-0 flex-col gap-2 p-2 text-left sm:w-auto')}
       data-testid="workflow-template"
       data-template={template.id}
     >
       <Thumbnail workflow={preview} className="aspect-[16/9] w-full" />
       <span className="px-1 pb-1">
-        <span className="block truncate text-sm font-semibold">{template.title}</span>
-        <span className="line-clamp-2 text-xs text-muted-foreground">{template.goal}</span>
+        <span className="block truncate text-[15px] font-semibold">{template.title}</span>
+        <span className="line-clamp-2 text-[13px] text-foreground">{template.goal}</span>
       </span>
     </button>
   )
@@ -180,7 +181,7 @@ function WorkflowCard({ workflow, now }: { workflow: Workflow; now: number }) {
   }
 
   return (
-    <div className="relative rounded-2xl bg-card p-2 shadow-[var(--shadow-card)] ring-1 ring-border/60" data-testid="workflow-card" data-workflow={workflow.id}>
+    <div className={cn(OUTLINE_TILE, 'relative p-2')} data-testid="workflow-card" data-workflow={workflow.id}>
       <Link to={`/workflows/${workflow.id}`} className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${workflow.title}`} data-testid="workflow-card-open">
         <Thumbnail workflow={workflow} className="aspect-[16/9] w-full" />
       </Link>
@@ -200,15 +201,15 @@ function WorkflowCard({ workflow, now }: { workflow: Workflow; now: number }) {
                 }
               }}
               aria-label="Workflow name"
-              className="w-full rounded-md border border-border bg-background px-2 py-0.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-full rounded-[10px] border-[1.5px] border-foreground bg-ground px-2 py-0.5 text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="workflow-card-rename"
             />
           ) : (
-            <Link to={`/workflows/${workflow.id}`} className="block truncate text-sm font-semibold hover:underline" data-testid="workflow-card-title">
+            <Link to={`/workflows/${workflow.id}`} className="block truncate text-[15px] font-semibold hover:underline" data-testid="workflow-card-title">
               {workflow.title}
             </Link>
           )}
-          <p className="truncate text-xs text-muted-foreground">
+          <p className="truncate text-[13px] text-foreground">
             {steps} {steps === 1 ? 'step' : 'steps'} · {editedLabel(workflow.updatedAt, now)}
           </p>
         </div>
@@ -218,10 +219,10 @@ function WorkflowCard({ workflow, now }: { workflow: Workflow; now: number }) {
           aria-label={`More for ${workflow.title}`}
           aria-haspopup="menu"
           aria-expanded={menuOpen}
-          className="-mr-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          className="-mr-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5"
           data-testid="workflow-card-menu"
         >
-          <MoreHorizontal className="h-4 w-4" aria-hidden />
+          <MoreHorizontal className="h-5 w-5" aria-hidden />
         </button>
       </div>
       {menuOpen && (

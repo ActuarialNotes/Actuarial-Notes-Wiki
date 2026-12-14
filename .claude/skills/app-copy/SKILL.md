@@ -123,8 +123,7 @@ One thing, one name. Use these exactly.
 | Fact Check verdicts | **Fact checked** / **Not fact checked**; a problem is an **issue** | Verified, finding |
 | Exam status | **Not started**, **In progress**, **Passed**; **In Development** ("Syllabus outline only. No practice questions yet."); **Beta** ("Questions and pages are still being added and checked.") | Completed, In Progress, Not Started |
 | Concept levels | **New**, **Level 1**, **Level 2**, **Level 3**, **Forgotten**; "levelled up" | L1, mastered, Decayed, Cleared |
-| The readiness forecast (older screens only: the heatmap's info panel) | **Projected readiness** | Predicted |
-| The readiness slide of the Dashboard guide (older screens only; redesigned screens say **Syllabus**) | **Exam Readiness** | Study Guide |
+| The coverage figure, everywhere including the Help guide's slide | **Syllabus** | Exam Readiness, Projected readiness, Study Guide |
 | A credential's requirements | **track** | path |
 | The profile screen | **You** (its rows: **League**, **Settings**, **Store**, **Help**) | Profile, Account, Me |
 | The settings screen | **Settings**, in four groups: **Studying**, **App**, **Account**, **Your data** | Preferences, Options, Privacy (the group is Your data) |
@@ -407,6 +406,10 @@ By screen: **About** 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem S
   number by what 100% means. Explain a mechanism with the app's real figures
   (30/14/7 days, five a day, ⅓ ⅔ full), read from the code, and say each fact on
   one slide only.
+- 2026-12-14 · Help guide ("Guide to Today") · Rewritten for Today: How It Works,
+  Concept Levels, Today's Session, Today's Study Plan, Syllabus. Exam Readiness is
+  now **Syllabus** (coverage, as Today's tile says it) and Projected Readiness is gone,
+  since Today shows no projection. → Name a figure in the guide as its tile names it.
 
 - 2026-10-31 · Upgrade page · Removed the "Track Learning Progress" card and
   bullet because levels are free now, and the "Fund New Exams and Questions" card

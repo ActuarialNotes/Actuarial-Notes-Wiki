@@ -42,9 +42,9 @@ export function LiftChart({ lift, oracle }: { lift: LiftBin[]; oracle: LiftBin[]
 
   return (
     <figure className="pcpa-lift space-y-3">
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-hidden>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]" aria-hidden>
         {SERIES.map(s => (
-          <span key={s.key} className="flex items-center gap-1.5 text-muted-foreground">
+          <span key={s.key} className="flex items-center gap-1.5">
             <svg width="18" height="8"><line x1="1" y1="4" x2="17" y2="4" stroke={s.color} strokeWidth="2" strokeDasharray={s.dash} strokeLinecap="round" /></svg>
             {s.label}
           </span>
@@ -55,15 +55,15 @@ export function LiftChart({ lift, oracle }: { lift: LiftBin[]; oracle: LiftBin[]
           {ticks.map(t => (
             <g key={t}>
               <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="hsl(var(--border))" strokeWidth="1" />
-              <text x={PAD.left - 8} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-[10px]">{step < 0.5 ? t.toFixed(2) : t.toFixed(1)}</text>
+              <text x={PAD.left - 8} y={y(t)} dy="0.32em" textAnchor="end" className="fill-foreground text-[13px]">{step < 0.5 ? t.toFixed(2) : t.toFixed(1)}</text>
             </g>
           ))}
-          <line x1={PAD.left} x2={W - PAD.right} y1={y(1)} y2={y(1)} stroke="hsl(var(--muted-foreground))" strokeWidth="1" opacity="0.6" />
+          <line x1={PAD.left} x2={W - PAD.right} y1={y(1)} y2={y(1)} stroke="hsl(var(--foreground))" strokeWidth="1" opacity="0.6" />
           {lift.map((b, i) => (
-            <text key={b.bin} x={x(i)} y={H - PAD.bottom + 16} textAnchor="middle" className="fill-muted-foreground text-[10px]">{b.bin}</text>
+            <text key={b.bin} x={x(i)} y={H - PAD.bottom + 16} textAnchor="middle" className="fill-foreground text-[13px]">{b.bin}</text>
           ))}
-          <text x={(PAD.left + W - PAD.right) / 2} y={H - 4} textAnchor="middle" className="fill-muted-foreground text-[10px]">Decile of predicted rate (lowest → highest)</text>
-          {hover !== null && <rect x={x(hover) - band / 2} y={PAD.top} width={band} height={H - PAD.top - PAD.bottom} fill="hsl(var(--muted))" opacity="0.7" />}
+          <text x={(PAD.left + W - PAD.right) / 2} y={H - 4} textAnchor="middle" className="fill-foreground text-[13px]">Decile of predicted rate (lowest → highest)</text>
+          {hover !== null && <rect x={x(hover) - band / 2} y={PAD.top} width={band} height={H - PAD.top - PAD.bottom} fill="hsl(var(--foreground))" opacity="0.06" />}
           {SERIES.map(s => (
             <g key={s.key}>
               <polyline
@@ -76,7 +76,7 @@ export function LiftChart({ lift, oracle }: { lift: LiftBin[]; oracle: LiftBin[]
                 strokeLinecap="round"
               />
               {values[s.key].map((v, i) => (
-                <circle key={i} cx={x(i)} cy={y(v)} r={hover === i ? 5 : 4} fill={s.color} stroke="hsl(var(--card))" strokeWidth="2" />
+                <circle key={i} cx={x(i)} cy={y(v)} r={hover === i ? 5 : 4} fill={s.color} stroke="hsl(var(--ground))" strokeWidth="2" />
               ))}
             </g>
           ))}
@@ -96,14 +96,14 @@ export function LiftChart({ lift, oracle }: { lift: LiftBin[]; oracle: LiftBin[]
         </svg>
         {hover !== null && (
           <div
-            className="pointer-events-none absolute top-2 z-10 rounded-lg bg-popover px-3 py-2 text-xs text-popover-foreground shadow-lg"
+            className="pointer-events-none absolute top-2 z-10 rounded-[14px] border-[1.5px] border-foreground bg-ground px-3 py-2 text-[13px] text-foreground"
             style={{ left: `${(x(hover) / W) * 100}%`, transform: `translateX(${hover > lift.length / 2 ? '-110%' : '10%'})` }}
           >
             <p className="mb-1 font-semibold">Decile {lift[hover].bin}</p>
             {SERIES.map(s => (
               <p key={s.key} className="flex items-center gap-2">
                 <span className="inline-block h-2 w-2 rounded-full" style={{ background: s.color }} />
-                <span className="flex-1 text-muted-foreground">{s.label}</span>
+                <span className="flex-1">{s.label}</span>
                 <span className="font-medium tabular-nums">{values[s.key][hover].toFixed(2)}</span>
               </p>
             ))}
@@ -111,17 +111,17 @@ export function LiftChart({ lift, oracle }: { lift: LiftBin[]; oracle: LiftBin[]
         )}
       </div>
       <figcaption className="overflow-x-auto">
-        <table className="w-full text-xs tabular-nums">
+        <table className="w-full text-[13px] tabular-nums">
           <thead>
-            <tr className="text-muted-foreground">
+            <tr>
               <th className="py-1 pr-2 text-left font-medium">Decile</th>
               {lift.map(b => <th key={b.bin} className="px-1 py-1 text-right font-medium">{b.bin}</th>)}
             </tr>
           </thead>
           <tbody>
             {SERIES.map(s => (
-              <tr key={s.key} className="border-t border-border/60">
-                <td className="whitespace-nowrap py-1 pr-2 text-muted-foreground">{s.label}</td>
+              <tr key={s.key} className="border-t border-border">
+                <td className="whitespace-nowrap py-1 pr-2 font-medium">{s.label}</td>
                 {values[s.key].map((v, i) => <td key={i} className="px-1 py-1 text-right">{v.toFixed(2)}</td>)}
               </tr>
             ))}

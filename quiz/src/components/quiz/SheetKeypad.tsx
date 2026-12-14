@@ -87,14 +87,14 @@ export default function SheetKeypad({
     }
   }, [typing])
 
-  const keyClass = 'flex h-11 select-none items-center justify-center rounded-lg text-lg font-medium active:bg-muted-foreground/25'
+  const keyClass = 'flex h-11 select-none items-center justify-center rounded-lg text-lg font-medium active:bg-foreground/15'
 
   return (
-    <div className="shrink-0 border-t border-border bg-muted/60 px-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5" data-sound="none" aria-label="Keypad" role="group">
+    <div className="shrink-0 border-t border-border bg-ground px-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5" data-sound="none" aria-label="Keypad" role="group">
       <div className="flex items-center gap-1.5">
         <span className="w-12 shrink-0 text-center text-sm font-semibold tabular-nums">{address ?? '—'}</span>
         <div className={cn(
-          'relative h-10 min-w-0 flex-1 rounded-lg border border-border bg-background focus-within:border-[var(--exam-accent,hsl(var(--primary)))]',
+          'relative h-10 min-w-0 flex-1 rounded-lg border border-border bg-ground focus-within:border-foreground',
         )}>
         {colored && (
           <div
@@ -131,7 +131,7 @@ export default function SheetKeypad({
           }}
           className={cn(
             'relative h-full w-full rounded-lg bg-transparent px-2.5 font-mono text-[18px] outline-none',
-            entry.mode === 'ready' && 'text-muted-foreground',
+            entry.mode === 'ready' && 'text-foreground/60',
             colored && 'text-transparent caret-foreground [-webkit-text-fill-color:transparent]',
           )}
         />
@@ -141,7 +141,7 @@ export default function SheetKeypad({
           aria-label={typing ? 'Number pad' : 'Keyboard'}
           aria-pressed={typing}
           onPointerDown={press(() => onTyping(!typing))}
-          className={cn('flex h-10 w-11 shrink-0 items-center justify-center rounded-lg text-sm font-semibold', typing ? 'bg-pick text-pick-foreground' : 'hover:bg-muted')}
+          className={cn('flex h-10 w-11 shrink-0 items-center justify-center rounded-lg text-sm font-semibold', typing ? 'bg-pick text-pick-foreground' : 'hover:bg-foreground/5')}
         >
           {typing ? '123' : <Keyboard className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -149,7 +149,7 @@ export default function SheetKeypad({
           type="button"
           aria-label="Hide keypad"
           onPointerDown={press(onHide)}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-muted"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-foreground/5"
         >
           <ChevronDown className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -164,7 +164,7 @@ export default function SheetKeypad({
                 type="button"
                 onPointerDown={keepFocus}
                 onClick={() => onFunction(name)}
-                className="h-8 shrink-0 rounded-full border border-border bg-background px-3 font-mono text-[13px] font-semibold active:bg-muted"
+                className="h-8 shrink-0 rounded-full border border-border bg-ground px-3 font-mono text-[13px] font-semibold active:bg-foreground/10"
               >
                 {name}
               </button>
@@ -179,8 +179,8 @@ export default function SheetKeypad({
                 onPointerDown={press(() => (key.action ? onKey(key.action) : onType(key.insert!)))}
                 className={cn(
                   keyClass,
-                  key.action === 'down' ? 'bg-[var(--exam-accent-vivid,hsl(var(--primary)))] text-white'
-                    : /\d/.test(key.label) ? 'bg-background shadow-sm' : 'bg-background/60',
+                  key.action === 'down' ? 'bg-foreground text-ground'
+                    : /\d/.test(key.label) ? 'border border-border bg-ground' : 'bg-ground',
                 )}
               >
                 {key.label}

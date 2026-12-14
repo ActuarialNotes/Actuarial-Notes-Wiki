@@ -47,7 +47,7 @@ export function inkChevron(open: boolean, className?: string): string {
  * draws it, so a dropdown, a ⋯ menu and a + menu are the same object.
  */
 export const INK_MENU =
-  'overflow-hidden rounded-[22px] border-[1.5px] border-foreground bg-ground text-foreground shadow-lg divide-y divide-border'
+  'overflow-hidden rounded-[22px] border-[1.5px] border-foreground bg-ground text-foreground divide-y divide-border'
 
 /** A menu's heading line ("Sitting"), or a group's name inside a long menu. */
 export const INK_MENU_HEADING = 'px-4 pt-3 pb-2 text-[15px] font-bold text-foreground'

@@ -21,7 +21,7 @@ export function FigureHideButton({ label, onHide }: { label: string; onHide: () 
       type="button"
       data-sound="figureHide"
       onClick={onHide}
-      className="absolute right-2 top-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="absolute right-2 top-2 rounded-full border border-border bg-ground px-3 py-1 text-[13px] font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`Hide ${label}`}
     >
       Hide

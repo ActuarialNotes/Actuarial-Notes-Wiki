@@ -18,7 +18,7 @@
 
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDownToLine, BadgeCheck, BookOpen, Database, ListChecks, RotateCcw, Undo2 } from 'lucide-react'
+import { AlertTriangle, ArrowDownToLine, BadgeCheck, BookOpen, Database, ListChecks, RotateCcw, Undo2 } from 'lucide-react'
 import {
   checksFor,
   figuresFor,
@@ -42,6 +42,7 @@ import { EditableTable, ResultTableView, TriangleGrid, type DraftRow, type Draft
 import { ToolMenu } from './ToolMenu'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
 import { cn } from '@/lib/utils'
+import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { openResourcePage } from './openResource'
 import { useToolCard } from './useToolCard'
 
@@ -80,7 +81,7 @@ export function ToolCard({
   } = useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded, persist })
 
   return (
-    <div className="rounded-xl border border-border bg-card p-3 text-card-foreground space-y-2.5 sm:space-y-3 sm:p-4" data-testid="tool-card">
+    <div className={cn(OUTLINE_TILE, 'space-y-2.5 p-3 sm:space-y-3 sm:p-4')} data-testid="tool-card">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           {onOpenMethod ? (
@@ -91,7 +92,7 @@ export function ToolCard({
               title="Read about the method"
             >
               {spec.name}
-              <BookOpen className="h-3.5 w-3.5 shrink-0 text-muted-foreground group-hover:text-foreground" aria-hidden />
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden />
             </button>
           ) : (
             <p className="text-base font-semibold leading-tight">{spec.name}</p>
@@ -103,7 +104,7 @@ export function ToolCard({
             <button
               type="button"
               onClick={undoReset}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium transition-colors hover:bg-accent"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-sm font-medium transition-colors hover:bg-foreground/5"
               data-testid="tool-undo-reset"
             >
               <Undo2 className="h-4 w-4" aria-hidden /> Undo
@@ -114,7 +115,7 @@ export function ToolCard({
               onClick={reset}
               aria-label="Reset to the example"
               title="Reset to the example"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5"
             >
               <RotateCcw className="h-5 w-5" aria-hidden />
             </button>
@@ -126,9 +127,9 @@ export function ToolCard({
       {result && result.tiles.length > 0 && (
         <div className={cn('grid gap-2', result.tiles.length === 1 ? 'grid-cols-1' : result.tiles.length === 2 ? 'grid-cols-2' : 'grid-cols-3', stale && 'opacity-50')}>
           {result.tiles.map(t => (
-            <div key={t.symbol + t.label} className="flex min-w-0 flex-col justify-between rounded-lg bg-muted/50 px-2.5 py-1.5" title={`${t.symbol} ${t.label}`}>
+            <div key={t.symbol + t.label} className="flex min-w-0 flex-col justify-between rounded-[14px] border border-border px-2.5 py-1.5" title={`${t.symbol} ${t.label}`}>
               {/* The label wraps rather than being cut: "e40 Life exp…" said nothing. */}
-              <p className="line-clamp-2 text-[11px] leading-[13px] text-muted-foreground">
+              <p className="line-clamp-2 text-[13px] leading-4 text-foreground">
                 <Sym className="font-semibold text-foreground">{t.symbol}</Sym> {t.label === 'Total' ? '' : t.label}
               </p>
               <p className="mt-1 truncate text-lg font-semibold leading-none tabular-nums" data-testid="tool-tile">{formatValue(t.value, t.unit)}</p>
@@ -146,7 +147,11 @@ export function ToolCard({
 
       {looseError && <FieldError message={looseError} />}
       {!stale && result?.warnings.filter(w => !shownUnderField.has(w)).map(w => (
-        <p key={w} className="text-sm text-amber-700 dark:text-amber-400">{w}</p>
+        // A warning is words, not a hue (style guide §13.3): the icon and the weight say it.
+        <p key={w} className="flex items-start gap-1.5 text-sm font-medium text-foreground">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <span className="min-w-0">{w}</span>
+        </p>
       ))}
 
       {triangles.map(t => (
@@ -226,13 +231,13 @@ export function ToolCard({
 
       {result && result.trace.length > 0 && (
         <details className="group text-sm">
-          <summary className="cursor-pointer select-none py-1 text-muted-foreground hover:text-foreground">Show working</summary>
+          <summary className="cursor-pointer select-none py-1 font-semibold text-foreground">Show working</summary>
           <ol className="mt-1 space-y-1.5" data-math-scope>
             {result.trace.map((step, k) => (
-              <li key={k} className="flex items-baseline justify-between gap-3 border-b border-border/50 pb-1.5 last:border-0">
+              <li key={k} className="flex items-baseline justify-between gap-3 border-b border-border pb-1.5 last:border-0">
                 <span className="min-w-0">
                   <span className="block text-foreground">{step.label}</span>
-                  <span className="block truncate font-mono text-xs text-muted-foreground">{step.formula}</span>
+                  <span className="block truncate font-mono text-[13px] text-foreground">{step.formula}</span>
                 </span>
                 <span className="shrink-0 font-semibold tabular-nums">{formatValue(step.result, step.unit)}</span>
               </li>
@@ -266,7 +271,7 @@ export function MenuHeader({ spec, onRead }: { spec: ToolSpec; onRead: () => voi
           {datasets.map(ds => (
             <p key={ds.id} className="leading-snug">
               <a href={ds.report} target="_blank" rel="noreferrer" className="text-foreground hover:underline">{ds.title}</a>
-              <span className="block text-xs">
+              <span className="block text-[13px]">
                 {ds.publisher} · edition {ds.edition} · read {ds.sources.map(s => s.read).sort().pop()} ·{' '}
                 <a href={ds.licence.url} target="_blank" rel="noreferrer" className="hover:underline">{ds.licence.name}</a>
               </span>
@@ -277,7 +282,7 @@ export function MenuHeader({ spec, onRead }: { spec: ToolSpec; onRead: () => voi
       {sources.length > 0 && (
         <div className="space-y-1">
           <p className="flex items-center gap-1 font-medium text-foreground">
-            <BadgeCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden /> Tested against
+            <BadgeCheck className="h-3.5 w-3.5 text-foreground" aria-hidden /> Tested against
           </p>
           {groupSources(sources).map(s =>
             s.kind === 'questions' ? (
@@ -295,7 +300,7 @@ export function MenuHeader({ spec, onRead }: { spec: ToolSpec; onRead: () => voi
                 page={s.page}
                 chip={false}
                 onOpen={onRead}
-                className="text-left text-xs"
+                className="text-left text-[13px]"
               />
             ),
           )}
@@ -315,9 +320,9 @@ function Lead({ question, notation }: { question: string | null; notation: strin
   const [open, setOpen] = useState(false)
   const clamp = !open && 'line-clamp-1 sm:line-clamp-none'
   return (
-    <div onClick={() => setOpen(o => !o)} className="mt-0.5 cursor-default text-sm leading-snug text-muted-foreground" data-testid="tool-lead">
+    <div onClick={() => setOpen(o => !o)} className="mt-0.5 cursor-default text-sm leading-snug text-foreground" data-testid="tool-lead">
       {question && <p title={question} className={cn(clamp)}>{question}</p>}
-      <p title={notation} className={cn('min-h-[1.5em] tabular-nums', question && 'text-xs leading-4', clamp)}>{notation}</p>
+      <p title={notation} className={cn('min-h-[1.5em] tabular-nums', question && 'text-[13px] leading-5', clamp)}>{notation}</p>
     </div>
   )
 }
@@ -346,7 +351,7 @@ function InputBlock({
   const body = (
     <>
       {label && !inline && <h3 className="text-sm"><FieldName symbol={symbol} label={label} /></h3>}
-      <div className={cn(error && 'rounded-lg ring-2 ring-destructive/70 ring-offset-2 ring-offset-card')}>{children}</div>
+      <div className={cn(error && 'rounded-lg ring-2 ring-destructive/70 ring-offset-2 ring-offset-ground')}>{children}</div>
       {error && <FieldError message={error} />}
     </>
   )
@@ -363,7 +368,7 @@ export function FieldName({ symbol, label }: { symbol?: string; label: string })
   return (
     <>
       {symbol && <Sym className="font-semibold">{symbol}</Sym>}
-      <span className="text-muted-foreground">{symbol ? ' — ' : ''}{label}</span>
+      <span>{symbol ? ' — ' : ''}{label}</span>
     </>
   )
 }
@@ -395,7 +400,7 @@ export function Sym({ children, className }: { children: string; className?: str
 
 /** A date input: the browser's own picker, holding the ISO date the engine reads. */
 /** A linked value's paint: the primary colour, which is what a link is (docs/workflows.md). */
-const LINKED = 'border-primary bg-primary text-primary-foreground'
+const LINKED = 'border-pick bg-pick text-pick-foreground'
 
 export function DateControl({ field, value, linked = false, onChange }: { field: DateField; value: string; linked?: boolean; onChange: (v: string) => void }) {
   const id = `tool-${field.key}`
@@ -409,7 +414,7 @@ export function DateControl({ field, value, linked = false, onChange }: { field:
         type="date"
         value={value}
         onChange={e => { if (e.target.value) onChange(e.target.value) }}
-        className={cn('h-9 rounded-lg border border-border bg-background px-2 text-sm tabular-nums', linked && LINKED)}
+        className={cn('h-9 rounded-full border-[1.5px] border-foreground bg-ground px-3 text-sm tabular-nums', linked && LINKED)}
       />
     </div>
   )
@@ -419,7 +424,7 @@ export function DateControl({ field, value, linked = false, onChange }: { field:
 function DefaultDot({ show }: { show: boolean }) {
   if (!show) return null
   return (
-    <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-muted-foreground/60 align-middle" title="Default, not yet chosen" aria-label="default, not yet chosen" />
+    <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-foreground align-middle" title="Default, not yet chosen" aria-label="default, not yet chosen" />
   )
 }
 
@@ -475,7 +480,7 @@ function NumberControl({
               aria-label={choices === 1 && sources.length === 1 ? `${field.label} from ${sources[0].label}` : figures.length ? `${field.label} from a tool or a published figure` : `${field.label} from another tool`}
               aria-expanded={choices > 1 || figures.length ? picking : undefined}
               title={choices === 1 && sources.length === 1 ? `Take it from ${sources[0].label}` : figures.length ? 'Take it from a tool or a published figure' : 'Take it from another tool'}
-              className="inline-flex h-7 items-center gap-1 rounded-full border border-border px-2.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="inline-flex h-7 items-center gap-1 rounded-full border-[1.5px] border-foreground px-2.5 text-[13px] font-medium text-foreground hover:bg-foreground/5"
             >
               <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden /> From…
             </button>
@@ -494,12 +499,12 @@ function NumberControl({
             }}
             onBlur={() => setText(null)}
             className={cn(
-              'h-7 w-20 rounded-md border border-border/60 bg-background/60 px-1.5 text-right text-base font-semibold tabular-nums outline-none hover:border-border focus:border-ring focus:bg-background',
-              linked && cn(LINKED, 'focus:bg-primary'),
+              'h-7 w-20 rounded-md border border-border bg-ground px-1.5 text-right text-base font-semibold tabular-nums outline-none hover:border-foreground focus:border-ring',
+              linked && cn(LINKED, 'focus:bg-pick'),
             )}
             data-testid={linked ? 'tool-linked-value' : undefined}
           />
-          {field.unit === 'percent' && <span className="text-sm text-muted-foreground">%</span>}
+          {field.unit === 'percent' && <span className="text-sm text-foreground">%</span>}
         </span>
       </div>
       <input
@@ -513,12 +518,12 @@ function NumberControl({
         className="sim-slider"
       />
       {figure && (
-        <p className="flex flex-wrap items-baseline gap-x-1.5 pb-1 text-xs text-muted-foreground" data-testid="tool-figure-source">
+        <p className="flex flex-wrap items-baseline gap-x-1.5 pb-1 text-[13px] text-foreground" data-testid="tool-figure-source">
           <Database className="h-3 w-3 shrink-0 self-center" aria-hidden />
           <span>
             {figure.publisher}, {figure.edition} · {figure.locator}
           </span>
-          <span className={figure.verdict === 'verified' ? 'font-medium text-emerald-700 dark:text-emerald-400' : 'font-medium text-amber-700 dark:text-amber-400'}>
+          <span className="font-semibold">
             {figure.verdict === 'verified' ? 'Fact checked' : 'Not fact checked'}
           </span>
           {onOpenSource && (
@@ -530,7 +535,7 @@ function NumberControl({
       )}
       {picking && figures.length > 0 && (
         <div className="space-y-1 pb-2" role="group" aria-label={`${field.label} from the Assumptions Bank`} data-testid="tool-bank-figures">
-          <p className="text-xs font-medium text-muted-foreground">From the Assumptions Bank</p>
+          <p className="text-[13px] font-bold text-foreground">From the Assumptions Bank</p>
           {figures.map(f => (
             <button
               key={f.id}
@@ -538,11 +543,11 @@ function NumberControl({
               onClick={() => { setPicking(false); onPickFigure?.(f.id) }}
               data-sound="ledgerTab"
               aria-label={`${field.label}: ${f.label}, ${printedFigure(f)}, ${f.publisher} ${f.edition}`}
-              className="flex w-full items-baseline justify-between gap-3 rounded-lg border border-border px-3 py-2 text-left hover:bg-accent"
+              className="flex w-full items-baseline justify-between gap-3 rounded-[14px] border border-border px-3 py-2 text-left transition-colors hover:border-foreground"
             >
               <span className="min-w-0">
                 <span className="block text-sm font-medium">{f.label}</span>
-                <span className="block truncate text-xs text-muted-foreground">{f.publisher}, {f.edition}{f.verdict === 'verified' ? '' : ' · Not fact checked'}</span>
+                <span className="block truncate text-[13px] text-foreground">{f.publisher}, {f.edition}{f.verdict === 'verified' ? '' : ' · Not fact checked'}</span>
               </span>
               <span className="shrink-0 text-sm font-semibold tabular-nums">{printedFigure(f)}</span>
             </button>
@@ -557,7 +562,7 @@ function NumberControl({
               type="button"
               onClick={() => { setPicking(false); s.open() }}
               aria-label={`${field.label} from ${s.label}`}
-              className="inline-flex h-8 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90"
+              className="inline-flex h-8 items-center gap-1 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-medium hover:bg-foreground/5"
             >
               <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden /> {s.label}
             </button>
@@ -570,7 +575,7 @@ function NumberControl({
 
 export function ChoiceControl({ field, value, chosen, linked = false, onChange }: { field: ChoiceField; value: string; chosen: boolean; linked?: boolean; onChange: (v: string) => void }) {
   const label = (
-    <span className="text-sm text-muted-foreground">
+    <span className="text-sm text-foreground">
       {field.label}
       {field.judgment && <DefaultDot show={!chosen} />}
     </span>
@@ -579,7 +584,7 @@ export function ChoiceControl({ field, value, chosen, linked = false, onChange }
   // a select once they would wrap.
   if (field.options.length <= 3 && field.options.reduce((n, o) => n + o.label.length, 0) <= 20) {
     return (
-      <div className={cn('flex items-center justify-between gap-3 py-1', linked && 'rounded-lg bg-primary/15 px-1.5')} data-field={field.key} data-linked={linked || undefined}>
+      <div className={cn('flex items-center justify-between gap-3 py-1', linked && 'rounded-lg border-[1.5px] border-foreground px-1.5')} data-field={field.key} data-linked={linked || undefined}>
         {label}
         <SegmentedControl size="sm" label={field.label} value={value} onChange={onChange} options={field.options.map(o => ({ value: o.value, label: o.label }))} />
       </div>
@@ -591,7 +596,7 @@ export function ChoiceControl({ field, value, chosen, linked = false, onChange }
       <select
         value={value}
         onChange={e => onChange(e.target.value)}
-        className={cn('h-9 max-w-[72%] rounded-lg border border-border bg-background px-2 text-sm', linked && LINKED)}
+        className={cn('h-9 max-w-[72%] rounded-full border-[1.5px] border-foreground bg-ground px-3 text-sm', linked && LINKED)}
       >
         {field.options.map(o => (
           <option key={o.value} value={o.value}>{o.label}</option>

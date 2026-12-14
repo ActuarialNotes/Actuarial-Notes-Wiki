@@ -122,14 +122,14 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
       <div className="sticky -top-3 z-10 -mx-5 -mt-3 bg-ground px-5 pb-4 pt-3 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6" data-testid="podcast-read-along">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-sm text-muted-foreground">Read along · {episode.examLabel}</p>
+            <p className="text-[15px] text-foreground">Read along · {episode.examLabel}</p>
             <h2 id={headingId} className="truncate text-lg font-bold leading-snug">{chapter ? chapterLabel(chapter) : "Today's episode"}</h2>
           </div>
           <button
             type="button"
             onClick={openPanel}
             aria-label="Chapters"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-muted"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5"
           >
             <ListMusic className="h-5 w-5" aria-hidden />
           </button>
@@ -137,7 +137,7 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
             type="button"
             onClick={closeReadAlong}
             aria-label="Minimise the read-along"
-            className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-muted"
+            className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5"
           >
             <ChevronDown className="h-5 w-5" aria-hidden />
           </button>
@@ -146,7 +146,7 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
           <PlayButton size="sm" />
           <SkipButton seconds={-15} size="sm" />
           <SkipButton seconds={15} size="sm" />
-          <span className="ml-auto text-sm tabular-nums text-muted-foreground">
+          <span className="ml-auto text-[15px] tabular-nums text-foreground">
             {clockLabel(time)} / {clockLabel(episode.seconds)}
           </span>
         </div>
@@ -158,7 +158,7 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
         aria-live="off"
       >
         {loading && (
-          <div className="flex justify-center py-12 text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading" /></div>
+          <div className="flex justify-center py-12 text-foreground"><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading" /></div>
         )}
         {failed && <p>This page didn't load. The episode plays on.</p>}
         {!loading && !failed && !words && <p>There are no words to show for this part.</p>}
@@ -169,7 +169,7 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
             className={cn(
               'cursor-pointer',
               block.role === 'title' && 'text-[28px] font-bold leading-tight [&_p]:my-2',
-              block.role === 'label' && 'mt-5 text-sm font-semibold [&_p]:mb-1',
+              block.role === 'label' && 'mt-5 text-[15px] font-semibold [&_p]:mb-1',
               block.role === 'formula' && 'my-3 rounded-[18px] border border-border px-4 py-1',
             )}
           >
@@ -182,7 +182,7 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
         <button
           type="button"
           onClick={readPage}
-          className="flex h-12 w-full shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-base font-semibold hover:bg-muted"
+          className="flex h-12 w-full shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-base font-semibold hover:bg-foreground/5"
         >
           Read the whole page
         </button>

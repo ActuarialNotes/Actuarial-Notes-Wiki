@@ -123,7 +123,8 @@ function forExam(benefit: Benefit, exam: UpgradeExam | null): Benefit {
   }
 }
 
-const ACCENT_TEXT = 'text-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]'
+// The text colour: the exam's hue belongs on its logo only (style guide §13.1).
+const ACCENT_TEXT = 'text-foreground'
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 

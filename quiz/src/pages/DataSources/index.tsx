@@ -7,6 +7,7 @@ import { GROUND, OUTLINE_CARD, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useFlipList } from '@/hooks/useFlipList'
+import { HeaderBack } from '@/components/nav/Places'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
 import { useCoworkLibrary } from '@/hooks/useCoworkLibrary'
@@ -179,8 +180,9 @@ function Catalogue({ entityId }: { entityId: string | null }) {
 
   // A publisher's way back leads to the page the reader came from (a
   // workflow's source step, a search), and up to the catalogue for one who
-  // landed here — `hooks/useBack.ts`.
-  const back = useBack({ to: DATA_SOURCES_ROUTE, label: 'Data Sources' })
+  // landed here — `hooks/useBack.ts`. The catalogue's own leads back to the
+  // page left, and up to Tools, whose foot row opens it.
+  const back = useBack(entity ? { to: DATA_SOURCES_ROUTE, label: 'Data Sources' } : { to: '/tools', label: 'Tools' })
   usePageLabel(entity?.name ?? 'Data Sources')
 
   const libraryOnly = params.get('library') === '1'
@@ -281,7 +283,10 @@ function Catalogue({ entityId }: { entityId: string | null }) {
           <PublisherHeader entity={entity} />
         ) : (
           <header className="space-y-1">
-            <h1 className="text-[28px] font-bold tracking-tight">Data Sources</h1>
+            <div className="flex items-center gap-1">
+              <HeaderBack back={back} restoreScroll testId="data-sources-back" />
+              <h1 className="text-[28px] font-bold tracking-tight">Data Sources</h1>
+            </div>
             <p className="max-w-xl text-[15px] text-foreground">
               Published values and tables to put in a model, each with the page it was read from.
             </p>

@@ -26,6 +26,8 @@ import { useExamProgress } from '@/contexts/examProgress'
 import { useSubscription } from '@/hooks/useSubscription'
 import { ProBadge } from '@/components/ProBadge'
 import { usePageHead } from '@/hooks/usePageHead'
+import { useBack } from '@/hooks/useBack'
+import { HeaderBack } from '@/components/nav/Places'
 import { STORE_HEAD } from '@/lib/seoHead'
 import {
   AISLE_LABEL,
@@ -81,6 +83,9 @@ const SHELF_PREVIEW = 6
  */
 export default function Store() {
   usePageHead(STORE_HEAD)
+  // The Store is a row of You (and of the account menu): back to the page
+  // left, else up to You.
+  const back = useBack({ to: '/you', label: 'You' })
   const [params, setParams] = useSearchParams()
   // What stays on the shelf through a change of exam, aisle or filter slides to its new place.
   const shelfRef = useFlipList<HTMLDivElement>(params.toString())
@@ -243,7 +248,8 @@ export default function Store() {
       <div className="container mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
         {/* The Resources page's title row: this exam, or every exam. */}
         <header className="flex items-center gap-2">
-          <h1 className="min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">Store</h1>
+          <HeaderBack back={back} restoreScroll testId="store-back" />
+          <h1 className="-ml-1 min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">Store</h1>
           {(exam || homeExam) && (
             <SegmentedControl
               label="Exams shown"

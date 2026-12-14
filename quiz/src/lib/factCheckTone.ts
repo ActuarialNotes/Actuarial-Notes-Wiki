@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Clock, RefreshCw } from 'lucide-react'
+import { AlertTriangle, Check, HelpCircle, Clock, Minus } from 'lucide-react'
 import type { FactCheckKind, FactCheckTone, LogEntrySeverity } from '@/lib/verification'
 
 /**
@@ -40,18 +40,16 @@ export const FACT_CHECK_MARK_COLORS: Record<FactCheckTone, string> = {
 }
 
 /**
- * A check mark is the feature's mark, so every verdict that is *about* checking
- * wears one: the check for a page checked against a source — amber or green,
- * with or without something still open on it — and the same check, in grey, for
- * one nobody has got to yet. The verdicts that are not about a finished
- * check say what they are instead: a page edited since (the re-check arrows), a
- * check under way, and something known wrong.
+ * Each verdict's glyph: a tick only for a page checked against a source (amber
+ * or green), a dash for one nobody has checked, a question mark for one edited
+ * since its check, a clock for a check under way, and a warning for something
+ * known wrong. `components/FactCheckMark.tsx` cuts these out of one round disc.
  */
 export const FACT_CHECK_ICONS: Record<FactCheckKind, typeof Check> = {
   checked: Check,
   'checked-open': Check,
-  unchecked: Check,
-  stale: RefreshCw,
+  unchecked: Minus,
+  stale: HelpCircle,
   review: Clock,
   issue: AlertTriangle,
   disputed: AlertTriangle,

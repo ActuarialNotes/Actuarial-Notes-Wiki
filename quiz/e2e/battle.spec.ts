@@ -249,7 +249,7 @@ test.describe('quiz battle', () => {
     // Out to a screen and back up to the start screen is the same visit: no intro.
     await startMode(page, 'local')
     await expect(page.getByTestId('battle-seating')).toBeVisible()
-    await page.getByRole('button', { name: 'Back' }).first().click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page.getByTestId('battle-home')).toBeVisible()
     await expect(page.getByTestId('battle-intro')).toHaveCount(0)
   })

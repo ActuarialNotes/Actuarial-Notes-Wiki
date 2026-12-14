@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { orderBySteps, sessionQuizSteps, stepsFromStored } from './sessionSteps'
+import { isFixAttempt, orderBySteps, sessionQuizSteps, stepsFromStored } from './sessionSteps'
 
 const cover = [
   { id: 'r1', wiki_link: ['Concepts/Variance'] },
@@ -47,5 +47,19 @@ describe('stepsFromStored', () => {
     expect(stepsFromStored('{}')).toBeNull()
     expect(stepsFromStored('{"a":"later"}')).toBeNull()
     expect(stepsFromStored('["fix"]')).toBeNull()
+  })
+})
+
+describe('isFixAttempt', () => {
+  const none = new URLSearchParams()
+  it('is the Fix mistakes step of today\'s session', () => {
+    expect(isFixAttempt(['fix', 'learn', 'review'], 0, none)).toBe(true)
+    expect(isFixAttempt(['fix', 'learn', 'review'], 1, none)).toBe(false)
+    expect(isFixAttempt(null, 0, none)).toBe(false)
+  })
+  it('is every question of a quiz launched as a fix', () => {
+    const fix = new URLSearchParams('selection=stored&fix=1')
+    expect(isFixAttempt(null, 3, fix)).toBe(true)
+    expect(isFixAttempt(['learn'], 0, fix)).toBe(true)
   })
 })

@@ -58,6 +58,25 @@ export function orderBySteps<Q extends { id: string }>(
   return { questions: ordered, steps: ordered.map(q => steps[q.id]) }
 }
 
+/**
+ * The address flag a quiz of past mistakes is launched with (the results
+ * screen's Fix these N), so every question in it is a mistake being fixed.
+ */
+export const FIX_PARAM = 'fix'
+
+/**
+ * Is the question at `index` a past mistake tried again: in the Fix mistakes
+ * step of today's session, or anywhere in a quiz launched as a fix? A right
+ * answer to one is scribbled over before it is ticked (the `fix` cue).
+ */
+export function isFixAttempt(
+  steps: readonly StepKind[] | null | undefined,
+  index: number,
+  params: { get(name: string): string | null },
+): boolean {
+  return steps?.[index] === 'fix' || params.get(FIX_PARAM) === '1'
+}
+
 // ── The hand-off ─────────────────────────────────────────────────────────────
 
 export const QUIZ_STEPS_KEY = 'actuarial_quiz_steps'

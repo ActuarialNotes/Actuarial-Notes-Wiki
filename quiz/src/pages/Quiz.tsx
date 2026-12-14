@@ -56,7 +56,8 @@ import { examAccentStyle } from '@/lib/examColors'
 import { lazyRoute } from '@/lib/lazyRoute'
 import { PRACTICE_EXAM_LABEL } from '@/lib/pastExams'
 import { progressLabel, segmentGroups, sessionSegments } from '@/lib/sessionProgress'
-import { orderBySteps, readQuizSteps } from '@/lib/sessionSteps'
+import { isFixAttempt, orderBySteps, readQuizSteps } from '@/lib/sessionSteps'
+import { FIX_LEAD_MS } from '@/lib/soundConfig'
 import { useSimilarQuestion } from '@/hooks/useSimilarQuestion'
 import { cn } from '@/lib/utils'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
@@ -594,8 +595,15 @@ export default function Quiz() {
     // right answer in a row, and this drops it back to where it started.
     // With the answers held back for the review screen the arpeggio would give
     // the verdict away, so it only plays when the answer is revealed anyway.
+    // A past mistake put right is scribbled out first (scritch-scratch), and
+    // the arpeggio lands once the pencil lifts — still climbing the same run.
     if (correct && !isChangingAnswer && reveal === 'during') {
-      playSound('correct')
+      if (isFixAttempt(steps, currentIndex, searchParams)) {
+        playSound('fix')
+        window.setTimeout(() => playSound('correct'), FIX_LEAD_MS)
+      } else {
+        playSound('correct')
+      }
     } else if (!correct) {
       resetSoundCombo('correct')
     }

@@ -53,6 +53,7 @@ import { wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 import { QUIZ_HISTORY_PATH } from '@/lib/quizHistory'
+import { FIX_PARAM } from '@/lib/sessionSteps'
 
 // Shared "quiz these exact questions" seam (same key RecentMistakesCard and
 // MasteryAnalyticsCard write) — keeps the retry URL small for a long miss list.
@@ -318,6 +319,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
       selection: 'stored',
       mode,
       count: String(ids.length),
+      [FIX_PARAM]: '1',
     })
     // Carry the reveal the finished session ran under; with none in the URL the
     // quiz falls back to the reader's saved choice for this mode, which is a

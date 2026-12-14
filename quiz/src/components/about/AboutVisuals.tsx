@@ -73,43 +73,6 @@ function WhatVisual() {
   )
 }
 
-/** The four places, then a concept's level going up on right answers and back down with time. */
-function HowItWorksVisual() {
-  const places = ['Today', 'Learn', 'Practice', 'Apply']
-  // Forgotten, New, Level 1, Level 2, Level 3, left to right.
-  const xs = [10, 75, 140, 205, 270]
-  const names = ['Forgotten', 'New', 'Level 1', 'Level 2', 'Level 3']
-  const mid = (i: number) => xs[i]! + 20
-  const up = (a: number, b: number) => `M${mid(a) + 6} 118Q${(mid(a) + mid(b)) / 2} 96 ${mid(b) - 6} 118`
-  const down = (a: number, b: number, depth: number) => `M${mid(a)} 192Q${(mid(a) + mid(b)) / 2} ${192 + depth} ${mid(b)} 192`
-  return (
-    <Figure viewBox="0 0 350 244">
-      {places.map((p, i) => (
-        <g key={p}>
-          <Box x={i * 89} y={4} w={78} h={34} label={p} solid={i === 0} />
-          {i < 3 && <Arrow d={`M${i * 89 + 79} 21h8`} />}
-        </g>
-      ))}
-      <text x={175} y={82} {...SMALL} stroke="none">Right answer: up a level</text>
-      <Arrow d={up(1, 2)} />
-      <Arrow d={up(2, 3)} />
-      <Arrow d={up(3, 4)} />
-      <rect x={xs[0]} y={122} width={40} height={40} rx={6} strokeDasharray="4 3" />
-      <rect x={xs[1]} y={122} width={40} height={40} rx={6} style={{ stroke: 'hsl(var(--border))' }} />
-      <rect x={xs[2]} y={122} width={40} height={40} rx={6} stroke="none" style={{ fill: 'hsl(var(--level-1))' }} />
-      <rect x={xs[3]} y={122} width={40} height={40} rx={6} stroke="none" style={{ fill: 'hsl(var(--level-2))' }} />
-      <rect x={xs[4]} y={122} width={40} height={40} rx={6} fill={INK} stroke="none" />
-      {names.map((n, i) => <text key={n} x={mid(i)} y={178} {...SMALL} stroke="none">{n}</text>)}
-      <Arrow d={down(4, 3, 26)} dashed />
-      <Arrow d={down(3, 2, 26)} dashed />
-      <Arrow d={down(2, 0, 50)} dashed />
-      <text x={(mid(4) + mid(3)) / 2} y={220} {...SMALL} stroke="none">30 days</text>
-      <text x={(mid(3) + mid(2)) / 2} y={220} {...SMALL} stroke="none">14 days</text>
-      <text x={(mid(2) + mid(0)) / 2} y={232} {...SMALL} stroke="none">7 days</text>
-    </Figure>
-  )
-}
-
 /**
  * How it's made, as one flow down the page: the official PDFs read into the
  * notes, the notes built into the app. Beside each step, what else goes into
@@ -190,9 +153,10 @@ function FactCheckAgentVisual() {
   )
 }
 
-const VISUALS: Record<AboutSectionId, () => ReactElement> = {
+// How it works draws no picture of its own over the page: each of its
+// sections has a small one beside it (`HowItWorksIcon`, below).
+const VISUALS: Partial<Record<AboutSectionId, () => ReactElement>> = {
   'what': WhatVisual,
-  'how-it-works': HowItWorksVisual,
   'how-its-made': HowItsMadeVisual,
   'how-its-checked': HowItsCheckedVisual,
   'fact-check-agent': FactCheckAgentVisual,
@@ -200,5 +164,141 @@ const VISUALS: Record<AboutSectionId, () => ReactElement> = {
 
 export function AboutVisual({ id }: { id: AboutSectionId }) {
   const Visual = VISUALS[id]
-  return <Visual />
+  return Visual ? <Visual /> : null
+}
+
+// ── How it works: one small picture a section ───────────────────────────────
+
+/** The sections of How it works that carry a picture, in the page's order. */
+export type HowItWorksPart = 'today' | 'learn' | 'practice' | 'apply' | 'levels' | 'account' | 'ai'
+
+const LEVEL_FILL = (n: 1 | 2) => ({ fill: `hsl(var(--level-${n}))` })
+
+function Icon({ children }: { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 72 72" width="56" height="56" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0 text-foreground">
+      <defs>
+        <marker id="about-icon-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill={INK} stroke="none" />
+        </marker>
+      </defs>
+      {children}
+    </svg>
+  )
+}
+
+/** Today: mistakes first, then new concepts, then concepts due for review. */
+function TodayIcon() {
+  return (
+    <Icon>
+      <circle cx={14} cy={14} r={7} />
+      <path d="M11 11l6 6M17 11l-6 6" />
+      <rect x={7} y={29} width={14} height={14} rx={3} />
+      <rect x={7} y={51} width={14} height={14} rx={3} stroke="none" style={LEVEL_FILL(2)} />
+      {[14, 36, 58].map(y => <path key={y} d={`M30 ${y}H64`} />)}
+      <path d="M14 22V27M14 44V49" strokeWidth={1.5} strokeDasharray="2 2" />
+    </Icon>
+  )
+}
+
+/** Learn: an objective, its concepts, and a concept's page. */
+function LearnIcon() {
+  return (
+    <Icon>
+      <rect x={10} y={4} width={52} height={14} rx={7} fill={INK} />
+      <path d="M36 18V24M36 24H14V30M36 24V30M36 24H58V30" strokeWidth={1.5} />
+      {[4, 27, 50].map(x => <rect key={x} x={x} y={30} width={18} height={11} rx={5.5} />)}
+      <path d="M36 41V47" strokeWidth={1.5} />
+      <path d="M24 47h17l7 7v14H24z" />
+      <path d="M41 47v7h7M29 59h14M29 64h10" strokeWidth={1.5} />
+    </Icon>
+  )
+}
+
+/** Practice: a question card with its options, a flashcard behind it. */
+function PracticeIcon() {
+  return (
+    <Icon>
+      <path d="M18 8V6a4 4 0 0 1 4-4h42a4 4 0 0 1 4 4v50a4 4 0 0 1-4 4h-2" strokeWidth={1.5} />
+      <rect x={6} y={10} width={54} height={58} rx={5} className="fill-ground" />
+      <path d="M14 20H50M14 27H40" strokeWidth={1.5} />
+      {[39, 49, 59].map((y, i) => (
+        <g key={y}>
+          <circle cx={18} cy={y} r={4} fill={i === 1 ? INK : 'none'} />
+          <path d={`M27 ${y}H${i === 1 ? 50 : 44}`} strokeWidth={1.5} />
+        </g>
+      ))}
+    </Icon>
+  )
+}
+
+/** Apply: a table of figures run through to an answer. */
+function ApplyIcon() {
+  return (
+    <Icon>
+      <rect x={6} y={4} width={60} height={36} rx={4} />
+      <path d="M6 16H66M6 28H66M26 4V40M46 4V40" strokeWidth={1.5} />
+      <rect x={46} y={16} width={20} height={12} stroke="none" style={LEVEL_FILL(1)} />
+      <path d="M36 42V52" markerEnd="url(#about-icon-arrow)" />
+      <rect x={14} y={56} width={44} height={14} rx={7} fill={INK} />
+      <path d="M30 61H42M30 65H42" className="stroke-ground" strokeWidth={1.5} />
+    </Icon>
+  )
+}
+
+/** Levels: up a step on each right answer, back down when left alone. */
+function LevelsIcon() {
+  return (
+    <Icon>
+      <rect x={4} y={46} width={14} height={14} rx={3} />
+      <rect x={20} y={33} width={14} height={14} rx={3} stroke="none" style={LEVEL_FILL(1)} />
+      <rect x={36} y={20} width={14} height={14} rx={3} stroke="none" style={LEVEL_FILL(2)} />
+      <rect x={52} y={7} width={14} height={14} rx={3} fill={INK} stroke="none" />
+      <path d="M8 40Q16 26 28 26M24 27Q32 13 44 13" strokeWidth={1.5} markerEnd="url(#about-icon-arrow)" />
+      <path d="M62 26Q64 66 18 66" strokeWidth={1.5} strokeDasharray="3 3" markerEnd="url(#about-icon-arrow)" />
+    </Icon>
+  )
+}
+
+/** An account: the same progress on a phone and a laptop. */
+function AccountIcon() {
+  return (
+    <Icon>
+      <rect x={4} y={20} width={20} height={34} rx={4} />
+      <path d="M11 48H17" strokeWidth={1.5} />
+      <rect x={36} y={22} width={30} height={22} rx={3} />
+      <path d="M31 50H70" />
+      <path d="M16 14Q32 0 50 16" strokeWidth={1.5} markerEnd="url(#about-icon-arrow)" />
+      <path d="M50 56Q34 72 16 60" strokeWidth={1.5} markerEnd="url(#about-icon-arrow)" />
+    </Icon>
+  )
+}
+
+/** The connector: an assistant's chat reading the notes. */
+function AiIcon() {
+  return (
+    <Icon>
+      <path d="M4 10a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H16l-8 7v-7a6 6 0 0 1-4-6z" />
+      {[14, 22, 30].map(x => <circle key={x} cx={x} cy={17} r={2} fill={INK} stroke="none" />)}
+      <path d="M40 34h18l10 10v24H40z" />
+      <path d="M58 34v10h10M46 52h16M46 59h12" strokeWidth={1.5} />
+      <path d="M26 36Q26 52 36 52" strokeWidth={1.5} strokeDasharray="3 3" markerEnd="url(#about-icon-arrow)" />
+    </Icon>
+  )
+}
+
+const HOW_IT_WORKS_ICONS: Record<HowItWorksPart, () => ReactElement> = {
+  today: TodayIcon,
+  learn: LearnIcon,
+  practice: PracticeIcon,
+  apply: ApplyIcon,
+  levels: LevelsIcon,
+  account: AccountIcon,
+  ai: AiIcon,
+}
+
+/** The small picture beside one section of How it works. Decorative, like the rest. */
+export function HowItWorksIcon({ part }: { part: HowItWorksPart }) {
+  const Drawn = HOW_IT_WORKS_ICONS[part]
+  return <Drawn />
 }

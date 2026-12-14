@@ -15,7 +15,7 @@ import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3 } from '@/lib/m
 import { VAULT_REPO_URL } from '@/lib/github'
 import { SETTINGS_PATH, YOU_PATH } from '@/lib/you'
 import { Row, YouScreen } from '@/components/you/rows'
-import { AboutVisual } from '@/components/about/AboutVisuals'
+import { AboutVisual, HowItWorksIcon, type HowItWorksPart } from '@/components/about/AboutVisuals'
 
 const LINK = 'rounded-sm font-semibold underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
@@ -24,11 +24,11 @@ function P({ children }: { children: ReactNode }) {
 }
 
 /** The four places, in the order the navigation draws them. */
-const PLACES: readonly { name: string; does: string }[] = [
-  { name: 'Today', does: 'Your daily session, sized to the time you have. It starts with the questions you got wrong, then new concepts, then concepts due for review.' },
-  { name: 'Learn', does: 'The study guide for your exam. Each learning objective lists its concepts, and each concept has a page with its definition, formula and a worked example.' },
-  { name: 'Practice', does: 'Quizzes, Practice Exams, past papers and flashcards, drawn from the question bank.' },
-  { name: 'Apply', does: 'Projects, calculators and published tables, for using the material the way the work does.' },
+const PLACES: readonly { part: HowItWorksPart; name: string; does: string }[] = [
+  { part: 'today', name: 'Today', does: 'Your daily session, sized to the time you have. It starts with the questions you got wrong, then new concepts, then concepts due for review.' },
+  { part: 'learn', name: 'Learn', does: 'The study guide for your exam. Each learning objective lists its concepts, and each concept has a page with its definition, formula and a worked example.' },
+  { part: 'practice', name: 'Practice', does: 'Quizzes, Practice Exams, past papers and flashcards, drawn from the question bank.' },
+  { part: 'apply', name: 'Apply', does: 'Projects, calculators and published tables, for using the material the way the work does.' },
 ]
 
 function What() {
@@ -48,37 +48,53 @@ function What() {
   )
 }
 
+/** One section of How it works: its small picture beside its words. */
+function Part({ part, children }: { part: HowItWorksPart; children: ReactNode }) {
+  return (
+    <div className="flex items-start gap-4">
+      <HowItWorksIcon part={part} />
+      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+    </div>
+  )
+}
+
 function HowItWorks() {
   return (
-    <>
-      <dl className="flex flex-col gap-3">
+    <div className="flex flex-col gap-5">
+      <dl className="flex flex-col gap-5">
         {PLACES.map(p => (
-          <div key={p.name}>
+          <Part key={p.name} part={p.part}>
             <dt className="text-[16px] font-bold">{p.name}</dt>
             <dd className="text-[16px] leading-relaxed">{p.does}</dd>
-          </div>
+          </Part>
         ))}
       </dl>
-      <P>
-        Every concept has a level. Your first correct answer on it takes it to Level 1, a second
-        to Level 2 and a third to Level 3, one level a day at most. A concept you leave alone
-        slips back: Level 3 drops after {DECAY_DAYS_LEVEL3} days without a correct answer,
-        Level 2 after {DECAY_DAYS_LEVEL2} more and Level 1 to Forgotten after {DECAY_DAYS_LEVEL1}{' '}
-        more. The Syllabus figure on Today adds up your levels across the syllabus, weighted the
-        way the exam weights it. 100% means every concept is at Level 3.
-      </P>
-      <P>
-        You can read and practice without an account. Signing in keeps your progress on every
-        device. <Link to="/upgrade" className={LINK}>Pro</Link> paces Today’s Study Plan to your
-        exam date and adds Analytics and the daily podcast.
-      </P>
-      <P>
-        You can also add the notes to Claude or ChatGPT as a connector. The assistant can then
-        search them, quiz you and mark your answer against the official solution.{' '}
-        <Link to={`${SETTINGS_PATH}#ai`} className={LINK}>AI assistants</Link> in Settings has
-        the address.
-      </P>
-    </>
+      <Part part="levels">
+        <P>
+          Every concept has a level. Your first correct answer on it takes it to Level 1, a second
+          to Level 2 and a third to Level 3, one level a day at most. A concept you leave alone
+          slips back: Level 3 drops after {DECAY_DAYS_LEVEL3} days without a correct answer,
+          Level 2 after {DECAY_DAYS_LEVEL2} more and Level 1 to Forgotten after {DECAY_DAYS_LEVEL1}{' '}
+          more. The Syllabus figure on Today adds up your levels across the syllabus, weighted the
+          way the exam weights it. 100% means every concept is at Level 3.
+        </P>
+      </Part>
+      <Part part="account">
+        <P>
+          You can read and practice without an account. Signing in keeps your progress on every
+          device. <Link to="/upgrade" className={LINK}>Pro</Link> paces Today’s Study Plan to your
+          exam date and adds Analytics and the daily podcast.
+        </P>
+      </Part>
+      <Part part="ai">
+        <P>
+          You can also add the notes to Claude or ChatGPT as a connector. The assistant can then
+          search them, quiz you and mark your answer against the official solution.{' '}
+          <Link to={`${SETTINGS_PATH}#ai`} className={LINK}>AI assistants</Link> in Settings has
+          the address.
+        </P>
+      </Part>
+    </div>
   )
 }
 

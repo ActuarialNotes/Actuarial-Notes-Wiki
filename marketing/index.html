@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actuarial Notes film</title>
-<meta name="claude:search" content="A long-form marketing animation for the Actuarial Notes study app, version 4: one phone in the app's own moves, 72 seconds cut to a 120 bpm score in the app's sound palette, played in nine parts on a 16:9 stage. It follows Pure Premium through the study guide, Practice, the next day's session and the syllabus figure, then Fact Check and the Claude and ChatGPT connector. The page lists what changed in versions 4 and 3, the copy review and the visual and motion review with every item applied, and the plan in parts with voiceover.">
+<meta name="claude:search" content="A long-form marketing animation for the Actuarial Notes study app, version 4: one phone in the app's own moves, 72 seconds cut to a swinging jazz score (Rhodes, upright bass, vibraphone, drums), played in nine parts on a 16:9 stage. It follows Pure Premium through the study guide, Practice, the next day's session and the syllabus figure, then Fact Check and the Claude and ChatGPT connector. The page lists what changed in versions 4 and 3, the copy review and the visual and motion review with every item applied, and the plan in parts with voiceover.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -230,7 +230,7 @@ body.rec .wrap{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;a
 <body>
 <header class="band chrome"><div class="in">
 <h1>Actuarial Notes, the film <span style="color:var(--mute);font-weight:600">v4</span></h1>
-<p>A 72-second marketing animation in nine parts, cut to a 120 bpm score. One phone, moving the way the app moves, follows one concept, Pure Premium, from the syllabus to a right answer, back the next day and into the syllabus figure. Press Music to hear it with the film.</p>
+<p>A 72-second marketing animation in nine parts, cut to a swinging jazz score. One phone, moving the way the app moves, follows one concept, Pure Premium, from the syllabus to a right answer, back the next day and into the syllabus figure. Press Music to hear it with the film.</p>
 </div></header>
 
 <div class="band" style="padding-top:0"><div class="in">
@@ -391,7 +391,7 @@ body.rec .wrap{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;a
 </div></div>
 
 <section class="band chrome" style="padding-top:8px"><div class="in">
-<h2 class="sec">Version 4: faster, with music</h2>
+<h2 class="sec">Version 4: faster, set to jazz</h2>
 <p class="lead">The same film, cut to a beat. These are the changes from Version 3.</p>
 <div class="rv" id="rv4"></div>
 </div></section>
@@ -421,7 +421,7 @@ body.rec .wrap{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;a
 <div class="demo">
  <div><b>The move: Version 2's curve against the app's</b><p>Top: Version 2, an ease-out over 800 ms. Bottom: the app's smear cut over 400 ms. It eases off its place, skips the middle of the journey in one frame and eases in.</p>
   <div class="trk"><i id="dA"></i><span>Version 2, 800 ms</span></div><div class="trk"><i id="dB"></i><span>Smear cut, 400 ms</span></div></div>
- <div><b>The change of scene: through white against a sheet laid over</b><p>Left: Version 2, fading out to white and back in. Right: the app's push, which Version 3 uses, which Version 3 uses, which Version 3 uses, which Version 3 uses, where the new sheet comes in from the right with a shadowed edge and the one it covers slips left and shades.</p>
+ <div><b>The change of scene: through white against a sheet laid over</b><p>Left: Version 2, fading out to white and back in. Right: the app's push, which Version 3 uses, which Version 3 uses, which Version 3 uses, which Version 3 uses, which Version 3 uses, where the new sheet comes in from the right with a shadowed edge and the one it covers slips left and shades.</p>
   <div class="frs"><div class="fr" id="fA"><div class="sh2 a">Learn</div><div class="sh2 b">Practice</div></div><div class="fr" id="fB"><div class="sh2 a">Learn</div><div class="sh2 b">Practice</div></div></div></div>
 </div>
 <div class="cr vr" id="vr"></div>
@@ -582,8 +582,10 @@ $('#parts').innerHTML=P.map((p,i)=>`<button data-i="${i}"><span class="tm"><b>Pa
 $('#scrub').innerHTML=P.map(p=>`<i style="flex:${p.d}"><b></b></i>`).join('');
 const RV4=[
  ['Faster','100 seconds, every part at its own pace.','72 seconds. Each part plays faster, by a third to a half, and is a whole number of bars long, so every change of part lands on a bar line.'],
- ['Set to music','Silent.','A 120 bpm score in the app\'s own sound palette: wooden marimba strikes with a soft mallet, a low pad and bass, light drums. Every note is from C major pentatonic, the one key the app\'s sounds are in.'],
- ['The film\'s moments, heard','Nothing marked a tap, a cut or a level.','The app\'s desk cues are scored into the track, on the frame: paper on each sheet move, a pencil tick and one wooden note on Check, a rising note per level and per square, and the brass desk bell when the end card lands.'],
+ ['Set to jazz','Silent.','A small jazz combo at 120 bpm, swung: a Rhodes comping rootless voicings, an upright bass walking, a vibraphone on the melody and drums on a ride cymbal, with brushes while the exam is added. Every sound is synthesized by the score\'s own script, so there is nothing to license.'],
+ ['The harmony','None to speak of.','ii-V-I changes in F, with a side-slip (Abm9 to Db13 to Gm9), a backdoor cadence (Bbm9, Eb13) and altered dominants. For Fact Check and the connector it lifts a whole step to G, and Ab13#11, the tritone substitution, lands the end card on G6/9.'],
+ ['The rhythm','Each part ran to its own length.','72 seconds. Every part is a whole number of bars, so each change of part lands on a downbeat. The bass walks into each chord by a half step, the ride swings, and a triplet fill marks each new section.'],
+ ['The film\'s moments, heard','Nothing marked a tap, a cut or a level.','Scored on the frame, in the chord of the moment: paper on each sheet move, a vibraphone note on Check, rising notes for each level and each syllabus square, and the brass desk bell, in G, when the end card lands.'],
  ['Built to be muted','Most social video plays silent.','Every point is still a caption, so the film reads with the sound off; the music adds pace, never information.'],
 ];
 $('#rv4').innerHTML=RV4.map(([a,b,c])=>`<div><b>${a}</b><p>${b}</p><p class="n">${c}</p></div>`).join('');

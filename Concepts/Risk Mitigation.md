@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:02d93adfdc0d6810e73633bc41d0023cc584a701c7c338dcb40d3aea2c54299b
+  content_hash: sha256:a9fa8c3c31355878ee0240a9132cd6f7605f8b23dcde18d36232c46b299aa1e4
   sources:
     - "CAS Exam 9 Content Outline, Fall 2026 (v01, 2026-03-18), PDF pp.3-7: Domains B, C and D tasks and readings; complete text references (Brehm et al.: D1-D6, Chapters 1, 2 excl. 2.6, 3 excl. 3.4, 4, 5.4; source SK), sha256:be1980d41470fed30dec1b9af9412f4e936d666e65d01237684acde11f3e7fc8 — https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf"
     - "CAS Enterprise Risk Management Committee, Overview of Enterprise Risk Management (CAS Forum, Summer 2003), pp.109-114 (PDF pp.11-16: definition, four risk types and lists, process steps, treat/exploit: avoid, retain, reduce, transfer, exploit); pp.117-118 (PDF pp.19-20: solvency- and performance-related measures); PDF pp.23, 25 (DFA as structural simulation model; ESG linking interest rates and inflation; natural hedge), sha256:f433c8300785640b2f4fd168d3b38878d1bfbc9b9f8f74c08e43de8e98982efd — https://www.casact.org/sites/default/files/database/forum_03sforum_03sf099.pdf"
@@ -122,3 +122,30 @@ Contracts are complex. An excess-of-loss recovery is a non-linear function of th
 
 > [!trap] Taking the percentile of the difference between programmes
 > The benefit at 1-in-100 is the programme's 1-in-100 net result minus the bare position's 1-in-100 net result, the difference between the percentiles of two distributions. The 1-in-100 of the scenario-by-scenario difference is a different number, and it describes no distribution the company could end up with.
+
+## Mitigation by a property owner
+
+For a household, risk mitigation is work on the property that lowers its expected flood loss. [[The State of the Flood Insurance Market in Canada (IBC - 2026)|IBC (2026)]] names backwater valves, sump pumps, foundation waterproofing and improved drainage, and calls for retrofit programs to support them. [[A Comparison of Residential Flood Insurance Markets in 25 Countries (Atreya et al. - 2015)|Atreya et al.]] list the ways insurers give owners a reason to do this work:
+
+1. **Warranties or must-do clauses**: a condition that the insured takes named measures.
+2. **Premium or deductible discounts** for a measure taken.
+3. **Awareness raising**: telling clients about their risk and how to reduce it.
+
+A **mitigation credit** is a premium discount of this kind. With a credit $c$, the premium is
+
+> $$\text{Premium after credit} = \text{Premium} \times (1 - c)$$
+
+- $c$ is the credit as a share of the premium.
+
+Atreya et al. found limited evidence that governments or insurers link the cost of flood insurance to individual efforts. Their exception is the United States' Community Rating System, where a community's flood preparedness earns its residents premium rebates of up to 45%.
+
+> [!example]- A flood policy costs $\$1{,}200$ a year in a community with the Community Rating System's largest rebate. What does it cost after the rebate? {Example}
+> - The largest rebate is $c = 45\%$.
+> - The premium after the rebate is $1{,}200 \times (1 - 0.45) = \$660$.
+
+A mainline [[Sewer Backup Coverage#Backwater valves|backwater valve]] is the measure Canadian guidance names most often. [[Protect your home from basement flooding (ICLR - 2011)|ICLR's homeowner guide]] says installing one may reduce the cost of insurance or be required as a condition of insurability. The City of Hamilton pays part of its cost through the [[Hamilton Protective Plumbing Program (City of Hamilton - 2026)|Protective Plumbing Program]], a grant of up to $\$2{,}000$ with a pre-qualified contractor and up to $\$500$ with any other.
+
+> [!example]- A pre-qualified contractor charges $\$1{,}562$ plus HST for a backwater valve. How much of the fee before HST can Hamilton's grant cover? {Example}
+> - With a pre-qualified contractor the grant is up to $\$2{,}000$.
+> - $1{,}562 < 2{,}000$, so the grant can cover the whole fee before HST, with $2{,}000 - 1{,}562 = \$438$ of the grant left.
+> - With a contractor not on the list, the grant would be at most $\$500$.

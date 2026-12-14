@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9ca9f70da9889a7fe0e630c4aca5c490118b0cb27f512499bc5a6392227bb00e
+  content_hash: sha256:1a315c9b8d157e86162a9c4909f3cfb6de0a0ae2b0fffe6b728201ff08f6e4a0
   sources:
     - "Rejda & McNamara, Principles of Risk Management and Insurance, 12th ed. (Pearson 2014), Ch.3 pp.51-53 (PDF pp.70-72), sha256:d287eea5870c8b2d7dcfd205f5c26283d5c3cb4f536965eb8c21a344c428aed0"
     - "Baranoff et al., Risk Management for Enterprises and Individuals v1.0 (Saylor Academy 2012), s10-02 pooling and transfer, sha256:a643d7b54dd325ce18405f2c482ebef89986853c6894651046d3f112a552cc04 — https://saylordotorg.github.io/text_risk-management-for-enterprises-and-individuals/s10-02-nature-of-insurance.html"
@@ -86,3 +86,24 @@ Risk transfer is assessed on the **contract as a whole**, including side letters
 
 > [!trap] Reading the significance test as a probability threshold
 > The IFRS 17 test asks whether a scenario with commercial substance exists in which the issuer loses on a present-value basis. It is a possibility test, unlike the US statutory "$10$-$10$" rule of thumb (a $10\%$ chance of a $10\%$ loss).
+
+## Sharing a flood loss
+
+A household's flood loss in Ontario can be shared among four parties, in this order:
+
+1. The **insurer** pays the covered part of the loss, above the policy's [[Deductible|deductible]] and up to its limits.
+2. **Ontario** pays under [[Guidelines to Apply for Disaster Recovery Assistance for Ontarians (Ontario MMAH - 2018)|Disaster Recovery Assistance for Ontarians]] (DRAO), where the Minister has activated it for the area. It covers essential property only, after the insurer, with its own $\$500$ deductible, 90% of the eligible amount after that deductible, and at most $\$250{,}000$ an application.
+3. The **federal government** reimburses the province for a share of its costs under the [[Disaster Financial Assistance Arrangements|DFAA]].
+4. The **household** keeps the rest, including its insurance deductible, which DRAO does not pay.
+
+DRAO says it is designed to address gaps in the insurance market. It does not pay for [[Sewer Backup Coverage|sewer backup]] damage, which can be insured, except for low-income households, who can also have its $\$500$ deductible waived.
+
+> [!example]- How is this household's flood loss shared? {Example}
+> A household has $\$10{,}000$ of eligible costs. Its insurer pays $\$8{,}000$ after a $\$600$ policy deductible, and DRAO is activated for its area.
+>
+> > [!answer]-
+> > - After the insurance payment and the policy deductible, $10{,}000 - 8{,}000 - 600 = \$1{,}400$ is left for DRAO.
+> > - DRAO takes off its $\$500$ deductible and pays 90% of the rest, $0.9 \times (1{,}400 - 500) = \$810$.
+> > - The household keeps $10{,}000 - 8{,}000 - 810 = \$1{,}190$, which is its $\$600$ policy deductible, DRAO's $\$500$ deductible and the 10% DRAO does not pay.
+
+The figures are the worked example in DRAO's guidelines.

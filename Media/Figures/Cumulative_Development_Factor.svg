@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>AY 2024's row of the running triangle: the 1,500 reported at 12 months solid, then the dashed cells still to come, each marked with the factor that steps into it, multiplied along the row to 1.900</title>
+  <title>AY 2024's row of the running triangle: the 1,500 reported at 12 months solid, then the dashed cells still to come, each marked × and the factor that steps into it, multiplied along the row to 1.900</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -89,12 +89,17 @@ text {
     <rect x="296" y="190" width="40" height="40" rx="2" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="296" y="234" width="40" height="40" rx="2" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="296" y="278" width="40" height="40" rx="2" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <text x="86.00" y="303.00" text-anchor="middle" class="bold" style="font-size:12.0px;fill:var(--surf)">1,500</text>
-    <text x="130.00" y="303.00" text-anchor="middle" class="bold" style="font-size:12.0px">1.500</text>
-    <text x="174.00" y="303.00" text-anchor="middle" class="bold" style="font-size:12.0px">1.160</text>
-    <text x="218.00" y="303.00" text-anchor="middle" class="bold" style="font-size:12.0px">1.060</text>
-    <text x="262.00" y="303.00" text-anchor="middle" class="bold" style="font-size:12.0px">1.020</text>
-    <text x="316.00" y="303.00" text-anchor="middle" class="bold" style="font-size:12.0px">1.010</text>
+    <text x="86.00" y="303.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">1,500</text>
+    <text x="130.00" y="295.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan></text>
+    <text x="130.00" y="312.00" text-anchor="middle" class="bold" style="font-size:13.2px">1.500</text>
+    <text x="174.00" y="295.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan></text>
+    <text x="174.00" y="312.00" text-anchor="middle" class="bold" style="font-size:13.2px">1.160</text>
+    <text x="218.00" y="295.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan></text>
+    <text x="218.00" y="312.00" text-anchor="middle" class="bold" style="font-size:13.2px">1.060</text>
+    <text x="262.00" y="295.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan></text>
+    <text x="262.00" y="312.00" text-anchor="middle" class="bold" style="font-size:13.2px">1.020</text>
+    <text x="316.00" y="295.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan></text>
+    <text x="316.00" y="312.00" text-anchor="middle" class="bold" style="font-size:13.2px">1.010</text>
     <line x1="66" y1="330" x2="336" y2="330" stroke="var(--s1)" stroke-width="2"/>
     <line x1="66" y1="322" x2="66" y2="330" stroke="var(--s1)" stroke-width="2"/>
     <line x1="336" y1="322" x2="336" y2="330" stroke="var(--s1)" stroke-width="2"/>

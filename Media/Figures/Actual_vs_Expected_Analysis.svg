@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The 5×5 triangle with its 2024 diagonal solid and, beside each accident year, the claims expected to emerge in 2024 as an outline bar over what did emerge as a solid bar; 2022 and 2023 ran over at 1.17 and 1.24</title>
+  <title>The 5×5 triangle with its 2024 diagonal solid and, joined to each diagonal cell, the claims expected to emerge in 2024 as an outline bar over what did emerge as a solid bar; 2022 and 2023 ran over at 1.17 and 1.24</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -53,34 +53,39 @@ text {
     <rect x="113" y="110" width="22" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="137" y="110" width="22" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="161" y="110" width="22" height="22" fill="var(--s1)" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="186" y1="121" x2="194" y2="121" stroke="var(--s1)" stroke-width="2"/>
     <text x="56.00" y="126.00" text-anchor="end" style="font-size:12.0px">2020</text>
-    <rect x="198" y="106" width="7.75" height="13" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="198" y="123" width="6.98" height="13" fill="var(--s1)"/>
+    <rect x="198" y="103.5" width="7.75" height="16" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="198" y="122.5" width="6.98" height="16" fill="var(--s1)"/>
     <rect x="65" y="168" width="22" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="89" y="168" width="22" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="113" y="168" width="22" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="137" y="168" width="22" height="22" fill="var(--s1)" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="162" y1="179" x2="194" y2="179" stroke="var(--s1)" stroke-width="2"/>
     <text x="56.00" y="184.00" text-anchor="end" style="font-size:12.0px">2021</text>
-    <rect x="198" y="164" width="17.44" height="13" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="198" y="181" width="16.28" height="13" fill="var(--s1)"/>
+    <rect x="198" y="161.5" width="17.44" height="16" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="198" y="180.5" width="16.28" height="16" fill="var(--s1)"/>
     <rect x="65" y="226" width="22" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="89" y="226" width="22" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="113" y="226" width="22" height="22" fill="var(--s1)" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="138" y1="237" x2="194" y2="237" stroke="var(--s1)" stroke-width="2"/>
     <text x="56.00" y="242.00" text-anchor="end" style="font-size:12.0px">2022</text>
-    <rect x="198" y="222" width="34.88" height="13" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="198" y="239" width="40.69" height="13" fill="var(--s1)"/>
+    <rect x="198" y="219.5" width="34.88" height="16" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="198" y="238.5" width="40.69" height="16" fill="var(--s1)"/>
     <text x="246.69" y="243.00" text-anchor="start" class="bold" style="font-size:14.4px">1.17</text>
     <rect x="65" y="284" width="22" height="22" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="89" y="284" width="22" height="22" fill="var(--s1)" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="114" y1="295" x2="194" y2="295" stroke="var(--s1)" stroke-width="2"/>
     <text x="56.00" y="300.00" text-anchor="end" style="font-size:12.0px">2023</text>
-    <rect x="198" y="280" width="65.88" height="13" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="198" y="297" width="81.38" height="13" fill="var(--s1)"/>
+    <rect x="198" y="277.5" width="65.88" height="16" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="198" y="296.5" width="81.38" height="16" fill="var(--s1)"/>
     <text x="287.38" y="301.00" text-anchor="start" class="bold" style="font-size:14.4px">1.24</text>
     <rect x="65" y="342" width="22" height="22" fill="var(--s1)" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="90" y1="353" x2="194" y2="353" stroke="var(--s1)" stroke-width="2"/>
     <text x="56.00" y="358.00" text-anchor="end" style="font-size:12.0px">2024</text>
-    <rect x="198" y="338" width="124" height="13" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="198" y="355" width="118.19" height="13" fill="var(--s1)"/>
-    <text x="215.75" y="117.00" text-anchor="start" class="bold" style="font-size:12.0px">expected</text>
-    <text x="214.97" y="135.00" text-anchor="start" class="bold" style="font-size:12.0px">actual</text>
+    <rect x="198" y="335.5" width="124" height="16" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="198" y="354.5" width="118.19" height="16" fill="var(--s1)"/>
+    <text x="204.00" y="347.50" text-anchor="start" class="bold" style="font-size:12.0px">expected</text>
+    <text x="204.00" y="367.00" text-anchor="start" class="bold" style="font-size:12.0px;fill:var(--surf)">actual</text>
   </g>
 </svg>

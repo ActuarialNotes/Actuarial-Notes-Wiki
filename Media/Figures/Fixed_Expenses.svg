@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The $557.97 rate as one column cut into losses, fixed expense, variable expense and profit, with only the $25 fixed expense piece solid</title>
+  <title>The $557.97 rate as one column cut into losses, fixed expense, variable expense and profit, with only the $25 fixed expense piece solid; the losses piece is broken and drawn short so the fixed expense can be seen</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -48,18 +48,21 @@ text {
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="92" y="196.96" width="92" height="169.04" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="92" y="186.72" width="92" height="8.74" fill="var(--s1)"/>
-    <rect x="92" y="117.1" width="92" height="68.12" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="92" y="104" width="92" height="13.1" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="92" y="262" width="92" height="104" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="92" y="243.55" width="92" height="16.95" fill="var(--s1)"/>
+    <rect x="92" y="126.27" width="92" height="115.78" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="92" y="104" width="92" height="22.27" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <polygon points="87,335.64 189,325.64 189,333.64 87,343.64" fill="var(--surf)"/>
+    <line x1="87" y1="335.64" x2="189" y2="325.64" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="87" y1="343.64" x2="189" y2="333.64" stroke="var(--s1)" stroke-width="2"/>
     <text x="138.00" y="90.00" text-anchor="middle" class="bold" style="font-size:18.0px">$557.97</text>
-    <line x1="190" y1="281.48" x2="204" y2="281.48" stroke="var(--s1)" stroke-width="2"/>
-    <text x="210.00" y="286.48" text-anchor="start" style="font-size:14.4px">losses $360</text>
-    <line x1="190" y1="191.09" x2="204" y2="191.09" stroke="var(--s1)" stroke-width="2"/>
-    <text x="210.00" y="196.09" text-anchor="start" class="bold" style="font-size:15.6px">fixed $25</text>
-    <line x1="190" y1="151.16" x2="204" y2="151.16" stroke="var(--s1)" stroke-width="2"/>
-    <text x="210.00" y="156.16" text-anchor="start" style="font-size:14.4px">variable 26%</text>
-    <line x1="190" y1="110.55" x2="204" y2="110.55" stroke="var(--s1)" stroke-width="2"/>
-    <text x="210.00" y="115.55" text-anchor="start" style="font-size:14.4px">profit 5%</text>
+    <line x1="190" y1="314" x2="204" y2="314" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="319.00" text-anchor="start" style="font-size:14.4px">losses $360</text>
+    <line x1="190" y1="252.02" x2="204" y2="252.02" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="257.02" text-anchor="start" class="bold" style="font-size:15.6px">fixed $25</text>
+    <line x1="190" y1="184.16" x2="204" y2="184.16" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="189.16" text-anchor="start" style="font-size:14.4px">variable 26%</text>
+    <line x1="190" y1="115.13" x2="204" y2="115.13" stroke="var(--s1)" stroke-width="2"/>
+    <text x="210.00" y="120.13" text-anchor="start" style="font-size:14.4px">profit 5%</text>
   </g>
 </svg>

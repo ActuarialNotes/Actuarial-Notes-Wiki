@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Eight claims cut at a 250 retention: the part of each up to the line solid, kept by the entity (a building), and what rises above it outlined, paid by the excess insurer (an outline tower)</title>
+  <title>Eight claims cut at a 250 retention: the part of each up to the line solid, kept by the entity (a building), and what rises above it outlined, paid by the excess insurer (an outline tower), each named</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -48,31 +48,34 @@ text {
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="34" y="324.03" width="20" height="27.97" fill="var(--s1)"/>
-    <rect x="63" y="293.74" width="20" height="58.26" fill="var(--s1)"/>
-    <rect x="63" y="272.77" width="20" height="20.97" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="92" y="331.03" width="20" height="20.97" fill="var(--s1)"/>
-    <rect x="121" y="293.74" width="20" height="58.26" fill="var(--s1)"/>
-    <rect x="121" y="170.23" width="20" height="123.51" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="150" y="293.74" width="20" height="58.26" fill="var(--s1)"/>
-    <rect x="179" y="338.02" width="20" height="13.98" fill="var(--s1)"/>
-    <rect x="208" y="293.74" width="20" height="58.26" fill="var(--s1)"/>
-    <rect x="208" y="84" width="20" height="209.74" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="237" y="305.39" width="20" height="46.61" fill="var(--s1)"/>
-    <line x1="26" y1="293.74" x2="334" y2="293.74" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <line x1="26" y1="352" x2="334" y2="352" stroke="var(--s1)" stroke-width="2"/>
-    <text x="336.00" y="283.74" text-anchor="end" class="bold" style="font-size:14.4px">SIR 250</text>
-    <polygon points="284,317.67 304,304.87 324,317.67" fill="var(--s1)"/>
-    <rect x="284" y="320.07" width="40" height="24.8" fill="var(--s1)"/>
-    <rect x="289.6" y="324.07" width="4.8" height="16.8" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <rect x="301.6" y="324.07" width="4.8" height="16.8" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <rect x="313.6" y="324.07" width="4.8" height="16.8" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <rect x="288.4" y="167.74" width="31.2" height="52" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="294.64" y="175.02" width="6.24" height="6.24" fill="var(--s1)"/>
-    <rect x="307.12" y="175.02" width="6.24" height="6.24" fill="var(--s1)"/>
-    <rect x="294.64" y="187.5" width="6.24" height="6.24" fill="var(--s1)"/>
-    <rect x="307.12" y="187.5" width="6.24" height="6.24" fill="var(--s1)"/>
-    <rect x="294.64" y="199.98" width="6.24" height="6.24" fill="var(--s1)"/>
-    <rect x="307.12" y="199.98" width="6.24" height="6.24" fill="var(--s1)"/>
+    <rect x="28" y="316.66" width="20" height="27.34" fill="var(--s1)"/>
+    <rect x="54" y="287.04" width="20" height="56.96" fill="var(--s1)"/>
+    <rect x="54" y="266.54" width="20" height="20.5" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="80" y="323.5" width="20" height="20.5" fill="var(--s1)"/>
+    <rect x="106" y="287.04" width="20" height="56.96" fill="var(--s1)"/>
+    <rect x="106" y="166.3" width="20" height="120.75" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="132" y="287.04" width="20" height="56.96" fill="var(--s1)"/>
+    <rect x="158" y="330.33" width="20" height="13.67" fill="var(--s1)"/>
+    <rect x="184" y="287.04" width="20" height="56.96" fill="var(--s1)"/>
+    <rect x="184" y="82" width="20" height="205.04" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="210" y="298.43" width="20" height="45.57" fill="var(--s1)"/>
+    <line x1="26" y1="287.04" x2="334" y2="287.04" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="26" y1="344" x2="334" y2="344" stroke="var(--s1)" stroke-width="2"/>
+    <text x="336.00" y="277.04" text-anchor="end" class="bold" style="font-size:14.4px">SIR 250</text>
+    <polygon points="270,310.32 290,297.52 310,310.32" fill="var(--s1)"/>
+    <rect x="270" y="312.72" width="40" height="24.8" fill="var(--s1)"/>
+    <rect x="275.6" y="316.72" width="4.8" height="16.8" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="287.6" y="316.72" width="4.8" height="16.8" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <rect x="299.6" y="316.72" width="4.8" height="16.8" fill="var(--surf)" stroke="none" stroke-width="2"/>
+    <text x="290.00" y="370.00" text-anchor="middle" class="bold" style="font-size:14.4px">entity keeps</text>
+    <rect x="275.6" y="143.04" width="28.8" height="48" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="281.36" y="149.76" width="5.76" height="5.76" fill="var(--s1)"/>
+    <rect x="292.88" y="149.76" width="5.76" height="5.76" fill="var(--s1)"/>
+    <rect x="281.36" y="161.28" width="5.76" height="5.76" fill="var(--s1)"/>
+    <rect x="292.88" y="161.28" width="5.76" height="5.76" fill="var(--s1)"/>
+    <rect x="281.36" y="172.8" width="5.76" height="5.76" fill="var(--s1)"/>
+    <rect x="292.88" y="172.8" width="5.76" height="5.76" fill="var(--s1)"/>
+    <text x="290.00" y="211.04" text-anchor="middle" class="bold" style="font-size:14.4px">excess</text>
+    <text x="290.00" y="229.04" text-anchor="middle" class="bold" style="font-size:14.4px">insurer</text>
   </g>
 </svg>

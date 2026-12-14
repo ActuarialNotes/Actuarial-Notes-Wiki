@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The triangle with each reported cell part solid, the share of the 91% loss ratio territory: a fifth of the book for 2020 to 2022, then 30% and 40%, so the combined results move with no territory changing</title>
+  <title>The triangle with each reported cell part solid, the share of the 91% loss ratio territory, marked as such: 20% of the book for 2020 to 2022, then 30% and 40%, so the combined results move with no territory changing</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -66,32 +66,28 @@ text {
     <rect x="182" y="156" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="236" y="156" width="8.4" height="42" fill="var(--s1)"/>
     <rect x="236" y="156" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="290" y="156" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="74" y="210" width="8.4" height="42" fill="var(--s1)"/>
     <rect x="74" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="128" y="210" width="8.4" height="42" fill="var(--s1)"/>
     <rect x="128" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="182" y="210" width="8.4" height="42" fill="var(--s1)"/>
     <rect x="182" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="236" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="290" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="74" y="264" width="12.6" height="42" fill="var(--s1)"/>
     <rect x="74" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="128" y="264" width="12.6" height="42" fill="var(--s1)"/>
     <rect x="128" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="182" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="236" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="290" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="74" y="318" width="16.8" height="42" fill="var(--s1)"/>
     <rect x="74" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="128" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="182" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="236" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="290" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <text x="64.00" y="128.00" text-anchor="end" style="font-size:13.2px">2020</text>
     <text x="64.00" y="182.00" text-anchor="end" style="font-size:13.2px">2021</text>
     <text x="64.00" y="236.00" text-anchor="end" style="font-size:13.2px">2022</text>
     <text x="64.00" y="290.00" text-anchor="end" style="font-size:13.2px">2023</text>
     <text x="64.00" y="344.00" text-anchor="end" style="font-size:13.2px">2024</text>
+    <text x="286.00" y="182.00" text-anchor="start" style="font-size:14.4px">20%</text>
+    <text x="232.00" y="236.00" text-anchor="start" style="font-size:14.4px">20%</text>
+    <text x="178.00" y="290.00" text-anchor="start" class="bold" style="font-size:15.6px">30%</text>
+    <text x="124.00" y="344.00" text-anchor="start" class="bold" style="font-size:15.6px">40%</text>
+    <line x1="78.2" y1="100" x2="78.2" y2="88" stroke="var(--s1)" stroke-width="2"/>
+    <text x="76.20" y="82.00" text-anchor="start" class="bold" style="font-size:14.4px">high-LR territory 20%</text>
   </g>
 </svg>

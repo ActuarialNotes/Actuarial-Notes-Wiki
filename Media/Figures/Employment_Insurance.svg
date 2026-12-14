@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Weekly earnings of $700, $1,200 and $2,400 as outline bars, the part above the $1,200 maximum hatched, and inside each the 55% benefit solid: $385, $660 and $660, replacing 55%, 55% and 27.5%</title>
+  <title>Weekly earnings of $700, $1,200 and $2,400 as outline bars (earnings), the part above the $1,200 maximum hatched, and inside each the 55% benefit solid: $385, $660 and $660, each with the share it replaces under it, 55%, 55% and 27.5%</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -53,20 +53,22 @@ text {
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
     <rect x="44" y="277.17" width="64" height="68.83" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="44" y="308.14" width="64" height="37.86" fill="var(--s1)"/>
-    <text x="76.00" y="333.07" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">385</text>
+    <text x="76.00" y="326.07" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">385</text>
+    <text x="76.00" y="342.07" text-anchor="middle" style="font-size:13.2px;fill:var(--surf)">55%</text>
     <text x="76.00" y="370.00" text-anchor="middle" style="font-size:13.2px">$700</text>
-    <text x="76.00" y="267.17" text-anchor="middle" class="bold" style="font-size:15.6px">55%</text>
     <rect x="140" y="228" width="64" height="118" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="140" y="281.1" width="64" height="64.9" fill="var(--s1)"/>
-    <text x="172.00" y="319.55" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">660</text>
+    <text x="172.00" y="259.55" text-anchor="middle" class="bold" style="font-size:13.2px">earnings</text>
+    <text x="172.00" y="300.55" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">benefit</text>
+    <text x="172.00" y="320.55" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">660</text>
+    <text x="172.00" y="336.55" text-anchor="middle" style="font-size:13.2px;fill:var(--surf)">55%</text>
     <text x="172.00" y="370.00" text-anchor="middle" style="font-size:13.2px">$1,200</text>
-    <text x="172.00" y="218.00" text-anchor="middle" class="bold" style="font-size:15.6px">55%</text>
     <rect x="236" y="228" width="64" height="118" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="236" y="110" width="64" height="118" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
     <rect x="236" y="281.1" width="64" height="64.9" fill="var(--s1)"/>
-    <text x="268.00" y="319.55" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">660</text>
+    <text x="268.00" y="312.55" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">660</text>
+    <text x="268.00" y="328.55" text-anchor="middle" style="font-size:13.2px;fill:var(--surf)">27.5%</text>
     <text x="268.00" y="370.00" text-anchor="middle" style="font-size:13.2px">$2,400</text>
-    <text x="268.00" y="100.00" text-anchor="middle" class="bold" style="font-size:15.6px">27.5%</text>
     <line x1="30" y1="228" x2="330" y2="228" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/>
     <text x="36.00" y="220.00" text-anchor="start" class="bold" style="font-size:13.2px">max</text>
     <line x1="30" y1="346" x2="330" y2="346" stroke="var(--s1)" stroke-width="2"/>

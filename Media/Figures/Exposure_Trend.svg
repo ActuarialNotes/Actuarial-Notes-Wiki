@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Losses drawn as a rectangle whose width is payroll and whose height is the pure premium; over four years payroll widens it 3.5% a year (the solid strip), so losses growing 6% a year raise its height only 2.4% a year</title>
+  <title>Losses drawn as a rectangle whose width is payroll and whose height is the pure premium; over four years payroll widens it 3.5% a year (the solid strip on its right), and losses growing 6% a year raise its height only 2.4% a year (the solid strip on top)</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -48,13 +48,13 @@ text {
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="56" y="174" width="176" height="148" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="56" y="159.17" width="176" height="10.83" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="235" y="159.17" width="22.96" height="162.83" fill="var(--s1)"/>
-    <text x="144.00" y="246.00" text-anchor="middle" class="bold" style="font-size:16.8px">losses</text>
-    <text x="144.00" y="266.00" text-anchor="middle" style="font-size:14.4px">+6% a year</text>
-    <text x="144.00" y="348.00" text-anchor="middle" class="bold" style="font-size:15.6px">payroll</text>
-    <text x="267.96" y="245.59" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">+3.5%</tspan></text>
-    <text x="144.00" y="147.17" text-anchor="middle" class="bold" style="font-size:14.4px">pure premium +2.4%</text>
+    <rect x="48" y="182" width="176" height="148" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="226" y="167.17" width="23.96" height="162.83" fill="var(--s1)"/>
+    <rect x="48" y="167.17" width="178" height="12.83" fill="var(--s1)"/>
+    <text x="136.00" y="254.00" text-anchor="middle" class="bold" style="font-size:16.8px">losses</text>
+    <text x="136.00" y="274.00" text-anchor="middle" style="font-size:14.4px">+6% a year</text>
+    <text x="259.96" y="252.00" text-anchor="start" class="bold" style="font-size:15.6px">payroll</text>
+    <text x="259.96" y="272.00" text-anchor="start" class="bold" style="font-size:15.6px"><tspan font-size="15.6">+3.5%</tspan></text>
+    <text x="148.98" y="155.17" text-anchor="middle" class="bold" style="font-size:15.6px">pure premium +2.4%</text>
   </g>
 </svg>

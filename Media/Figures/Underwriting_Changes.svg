@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The triangle with accident years 2022 to 2024 drawn as smaller solid cells inside the dashed outline of the expected cell: a book written under new guidelines runs at a lower claim level</title>
+  <title>The triangle with accident years 2022 to 2024 drawn as smaller solid cells inside the solid outline of the expected cell, labelled new guidelines: a book written under them runs at a lower claim level</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -58,23 +58,23 @@ text {
     <rect x="182" y="156" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="236" y="156" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
     <rect x="290" y="156" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="74" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="80.72" y="216.72" width="28.56" height="28.56" fill="var(--s1)"/>
-    <rect x="128" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="134.72" y="216.72" width="28.56" height="28.56" fill="var(--s1)"/>
-    <rect x="182" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="188.72" y="216.72" width="28.56" height="28.56" fill="var(--s1)"/>
+    <rect x="74" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="81.98" y="217.98" width="26.04" height="26.04" fill="var(--s1)"/>
+    <rect x="128" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="135.98" y="217.98" width="26.04" height="26.04" fill="var(--s1)"/>
+    <rect x="182" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="189.98" y="217.98" width="26.04" height="26.04" fill="var(--s1)"/>
     <rect x="236" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="290" y="210" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="74" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="80.72" y="270.72" width="28.56" height="28.56" fill="var(--s1)"/>
-    <rect x="128" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="134.72" y="270.72" width="28.56" height="28.56" fill="var(--s1)"/>
+    <rect x="74" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="81.98" y="271.98" width="26.04" height="26.04" fill="var(--s1)"/>
+    <rect x="128" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="135.98" y="271.98" width="26.04" height="26.04" fill="var(--s1)"/>
     <rect x="182" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="236" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="290" y="264" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="74" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="80.72" y="324.72" width="28.56" height="28.56" fill="var(--s1)"/>
+    <rect x="74" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="81.98" y="325.98" width="26.04" height="26.04" fill="var(--s1)"/>
     <rect x="128" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="182" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="236" y="318" width="42" height="42" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
@@ -84,5 +84,6 @@ text {
     <text x="64.00" y="236.00" text-anchor="end" style="font-size:13.2px">2022</text>
     <text x="64.00" y="290.00" text-anchor="end" style="font-size:13.2px">2023</text>
     <text x="64.00" y="344.00" text-anchor="end" style="font-size:13.2px">2024</text>
+    <text x="74.00" y="382.00" text-anchor="start" class="bold" style="font-size:14.4px">new guidelines</text>
   </g>
 </svg>

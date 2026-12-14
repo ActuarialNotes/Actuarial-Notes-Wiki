@@ -453,7 +453,7 @@ export function StrategyStep({
     <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="plan-strategy">
       <StepHeader exam={exam} onBack={onBack} onClose={onClose} />
       <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">How do you want to study?</h2>
-      <StrategyPicture strategy={strategy} />
+      <StrategyPicture strategy={strategy} examId={exam.examId} />
       <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-2.5">
         {STRATEGIES.map(o => {
           const on = strategy === o.value

@@ -1,0 +1,179 @@
+// The Community map (docs/community.md, "The map"): with no city chosen, a
+// globe turning slowly with the catalogue's cities marked; with one, the same
+// globe turned to face it and zoomed in until the reach fits, the groups or
+// events in reach marked. This module is the map as data: which cities to
+// mark and how strongly, the view for a city and a reach, the move between
+// two views, the marks for a list, and which mark a tap lands on. The drawing
+// is components/community/CommunityMap.tsx. Pure and tested.
+//
+// A city's coordinates are approximate centres (places.ts); the map draws
+// them where the distances are measured from, and prints no coordinate.
+
+import { cityLabel, type CommunityEvent, type CommunityPlace, type GeoPoint, type Home, type PlaceLocation } from './places'
+
+const EARTH_KM = 6371
+const DEG = 180 / Math.PI
+
+/** Where the map looks: its centre, and the angle (degrees) from centre to the edge of the frame. */
+export interface MapView {
+  lng: number
+  lat: number
+  /** 90 is the whole facing hemisphere; a few degrees is a region. */
+  span: number
+}
+
+/** The globe's tilt: the north leans toward the reader, where most of the catalogue is. */
+export const GLOBE_TILT = 22
+/** Degrees of longitude the globe turns a second. Slow enough to read a label. */
+export const GLOBE_SPEED = 6
+/** How far the map reaches when the reader's reach is Anywhere. */
+const ANYWHERE_SPAN = 28
+/** Room around the reach circle, as a share of it. */
+const MARGIN = 1.25
+
+export function globeView(lng: number): MapView {
+  return { lng: wrapLng(lng), lat: GLOBE_TILT, span: 90 }
+}
+
+/** The view that faces `home` with the reach circle (and a margin) in frame. */
+export function cityView(home: GeoPoint, radiusKm: number | null): MapView {
+  const span = radiusKm === null ? ANYWHERE_SPAN : Math.min(90, (radiusKm / EARTH_KM) * DEG * MARGIN)
+  return { lng: home.lng, lat: home.lat, span: Math.max(span, 0.3) }
+}
+
+/** The reach circle's angular radius in degrees, or null for Anywhere. */
+export function reachDegrees(radiusKm: number | null): number | null {
+  return radiusKm === null ? null : (radiusKm / EARTH_KM) * DEG
+}
+
+/** The orthographic scale (px a radian at the centre) that puts `span` at `radiusPx`. */
+export function viewScale(view: MapView, radiusPx: number): number {
+  return radiusPx / Math.sin(Math.min(90, view.span) / DEG)
+}
+
+export function wrapLng(lng: number): number {
+  return ((((lng + 180) % 360) + 360) % 360) - 180
+}
+
+/**
+ * The view `t` of the way (0–1) from `a` to `b`: the centre along the great
+ * circle, the span in log space so a zoom feels even, and in the middle of a
+ * long move a little zoomed out, so the reader sees where the map is going.
+ */
+export function viewBetween(a: MapView, b: MapView, t: number): MapView {
+  const k = Math.max(0, Math.min(1, t))
+  const [lng, lat] = slerp(a, b, k)
+  const travel = angleBetween(a, b)
+  const lift = Math.min(90, Math.max(a.span, b.span, travel)) // never zoomed in tighter than the trip
+  const base = Math.exp(Math.log(a.span) * (1 - k) + Math.log(b.span) * k)
+  const hump = Math.sin(Math.PI * k)
+  const span = Math.min(90, Math.exp(Math.log(base) * (1 - hump) + Math.log(Math.max(base, lift)) * hump))
+  return { lng, lat, span }
+}
+
+function toVec(p: GeoPoint): [number, number, number] {
+  const la = p.lat / DEG
+  const lo = p.lng / DEG
+  return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)]
+}
+
+/** Angle between two points, in degrees. */
+export function angleBetween(a: GeoPoint, b: GeoPoint): number {
+  const [x1, y1, z1] = toVec(a)
+  const [x2, y2, z2] = toVec(b)
+  return Math.acos(Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2))) * DEG
+}
+
+function slerp(a: GeoPoint, b: GeoPoint, t: number): [number, number] {
+  const va = toVec(a)
+  const vb = toVec(b)
+  const w = angleBetween(a, b) / DEG
+  if (w < 1e-9) return [a.lng, a.lat]
+  const s = Math.sin(w)
+  const ka = Math.sin((1 - t) * w) / s
+  const kb = Math.sin(t * w) / s
+  const x = ka * va[0] + kb * vb[0]
+  const y = ka * va[1] + kb * vb[1]
+  const z = ka * va[2] + kb * vb[2]
+  return [Math.atan2(y, x) * DEG, Math.atan2(z, Math.hypot(x, y)) * DEG]
+}
+
+/** A city the globe marks: where it is and how many groups and in-person events the catalogue has there. */
+export interface MapCity {
+  home: Home
+  count: number
+}
+
+/**
+ * Every city in the catalogue, with how much is there, the busiest first
+ * (ties alphabetically). An online-only event or place is in no city.
+ */
+export function mapCities(places: readonly CommunityPlace[], events: readonly CommunityEvent[]): MapCity[] {
+  const byLabel = new Map<string, MapCity>()
+  const add = (loc: PlaceLocation | null) => {
+    if (!loc) return
+    const label = cityLabel(loc)
+    const seen = byLabel.get(label)
+    if (seen) seen.count++
+    else byLabel.set(label, { home: { label, lat: loc.lat, lng: loc.lng, region: loc.region, country: loc.country }, count: 1 })
+  }
+  places.forEach(p => add(p.location))
+  events.forEach(e => add(e.virtual ? null : e.location))
+  return [...byLabel.values()].sort((a, b) => b.count - a.count || a.home.label.localeCompare(b.home.label))
+}
+
+/** A mark on the zoomed map: one city, and how many of the list are there. */
+export interface MapMark extends GeoPoint {
+  /** The city's name alone, which is what the map has room for. */
+  label: string
+  count: number
+}
+
+/** The list's in-person items as marks, one a city, the busiest first. */
+export function mapMarks(locations: readonly (PlaceLocation | null)[]): MapMark[] {
+  const byLabel = new Map<string, MapMark>()
+  for (const loc of locations) {
+    if (!loc) continue
+    const key = cityLabel(loc)
+    const seen = byLabel.get(key)
+    if (seen) seen.count++
+    else byLabel.set(key, { label: loc.city, lat: loc.lat, lng: loc.lng, count: 1 })
+  }
+  return [...byLabel.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+}
+
+/** The index of the point nearest (x, y) within `maxPx`, or -1. */
+export function hitTest(points: readonly ({ x: number; y: number } | null)[], x: number, y: number, maxPx: number): number {
+  let best = -1
+  let bestD = maxPx
+  points.forEach((p, i) => {
+    if (!p) return
+    const d = Math.hypot(p.x - x, p.y - y)
+    if (d <= bestD) {
+      bestD = d
+      best = i
+    }
+  })
+  return best
+}
+
+/** A ring stored as integer hundredths of a degree, flat, back to [lng, lat] pairs. */
+export function decodeRing(flat: readonly number[]): [number, number][] {
+  const out: [number, number][] = []
+  for (let i = 0; i + 1 < flat.length; i += 2) out.push([flat[i] / 100, flat[i + 1] / 100])
+  if (out.length && (out[0][0] !== out[out.length - 1][0] || out[0][1] !== out[out.length - 1][1])) out.push([out[0][0], out[0][1]])
+  return out
+}
+
+/** The stored rings as one GeoJSON MultiPolygon, for d3-geo. */
+export function ringsToGeometry(rings: readonly (readonly number[])[]): { type: 'MultiPolygon'; coordinates: [number, number][][][] } {
+  return { type: 'MultiPolygon', coordinates: rings.map(r => [decodeRing(r)]) }
+}
+
+/** What the map says to a screen reader. */
+export function mapLabel(home: Home | null, marks: number, what: 'events' | 'groups', radiusKm: number | null, cities: number): string {
+  if (!home) return `A globe turning slowly, with the ${cities} cities that have actuarial groups or events marked.`
+  const reach = radiusKm === null ? 'around it' : `within ${radiusKm.toLocaleString('en-US')} km`
+  const n = marks === 1 ? `1 city with ${what}` : `${marks} cities with ${what}`
+  return `Map of ${home.label}, with ${n} ${reach}.`
+}

@@ -52,6 +52,8 @@ test.describe('community', () => {
     await expect(page.getByRole('heading', { name: 'Community', level: 1 })).toBeVisible()
     await expect(page.getByRole('tab', { name: 'Events' })).toHaveAttribute('aria-selected', 'true')
     await expect(page.getByTestId('community-ask-city')).toBeVisible()
+    // With no city, the map is the turning globe.
+    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'globe')
   })
 
   test('sets the city once, and lists the CAS affiliate serving it under Groups', async ({ page }) => {
@@ -61,6 +63,10 @@ test.describe('community', () => {
     await page.getByTestId('community-city-search').fill('Toronto')
     await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
     await expect(page.getByTestId('community-city-button')).toContainText('Toronto')
+    // The map flies in to the city, and says what is in reach.
+    const map = page.getByTestId('community-map')
+    await expect(map).toHaveAttribute('data-view', 'city')
+    await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of Toronto, ON, with \d+ cit/)
     const near = page.getByRole('region', { name: 'Near Toronto, ON' })
     await expect(near.getByTestId('community-group').filter({ hasText: 'Ontario Conference of Casualty Actuaries' })).toBeVisible()
 

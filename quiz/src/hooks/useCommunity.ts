@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { NO_FOLLOWS, parseFollows, toggled, type Follows } from '@/lib/community/calendar'
+import { NO_FOLLOWS, parseFollows, toggled, withRsvp, type Follows, type Rsvp } from '@/lib/community/calendar'
 import { parseHome, type Home } from '@/lib/community/places'
 
 /**
@@ -12,8 +12,10 @@ import { parseHome, type Home } from '@/lib/community/places'
  * raw fix. The tab and filter are kept as written and checked when read
  * (`resolveTab`, `resolvePostFilter` in lib/community/screen.ts).
  *
- * And what they follow: events, and groups whose meetings then join the
- * Following list (`lib/community/calendar.ts`). The topic and place follows
+ * And what they follow: their replies to events (going, interested, not
+ * going), and groups whose meetings then join the Following list and the
+ * reader's calendar (`lib/community/calendar.ts`). An event followed before
+ * replies existed reads as interested. The topic and place follows
  * kept under this key before the 2026-11-30 redesign read as nothing
  * (`parseFollows` keeps only event and group ids) and are dropped the first
  * time anything is saved.
@@ -63,8 +65,8 @@ interface CommunityState extends Persisted {
   setTab: (tab: string) => void
   setTopic: (topic: string) => void
   setKind: (kind: string) => void
-  /** Follow an event, or stop. */
-  toggleEvent: (id: string) => void
+  /** Reply to an event, or clear the reply (null, or the reply already given). */
+  setRsvp: (id: string, reply: Rsvp | null) => void
   /** Follow a group, or stop. */
   toggleGroup: (id: string) => void
 }
@@ -82,9 +84,9 @@ export const useCommunity = create<CommunityState>((set, get) => {
     setTab: tab => commit({ tab }),
     setTopic: topic => commit({ topic }),
     setKind: kind => commit({ kind }),
-    toggleEvent: id => {
+    setRsvp: (id, reply) => {
       const { follows } = get()
-      commit({ follows: { ...follows, events: toggled(follows.events, id) } })
+      commit({ follows: { ...follows, rsvp: withRsvp(follows.rsvp, id, reply) } })
     },
     toggleGroup: id => {
       const { follows } = get()

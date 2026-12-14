@@ -105,12 +105,15 @@ export function EventRow({
   km,
   host,
   today,
+  reply,
   onOpen,
 }: {
   event: CommunityEvent
   km: number | null
   host: string
   today: string
+  /** The reader's reply, said first on the row ("Going"). */
+  reply?: string | null
   onOpen: () => void
 }) {
   const tile = eventTile(event.start)
@@ -131,7 +134,7 @@ export function EventRow({
         </Tile>
       }
       title={event.title}
-      meta={`${host} · ${eventPlaceLine(event, km)}`}
+      meta={[reply, host, eventPlaceLine(event, km)].filter(Boolean).join(' · ')}
     />
   )
 }

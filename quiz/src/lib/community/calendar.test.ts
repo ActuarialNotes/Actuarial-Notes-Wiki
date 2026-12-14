@@ -12,6 +12,7 @@ import {
   outlookCalendarUrl,
   parseFollows,
   toggled,
+  withRsvp,
 } from './calendar'
 import type { CommunityEvent, CommunityPlace } from './places'
 
@@ -49,8 +50,13 @@ const event = (id: string, start: string, patch: Partial<CommunityEvent> = {}): 
 
 describe('follows', () => {
   it('parses only lists of strings, each once', () => {
-    expect(parseFollows(null)).toEqual({ events: [], groups: [] })
-    expect(parseFollows({ events: ['a', 'a', 3], groups: 'x' })).toEqual({ events: ['a'], groups: [] })
+    expect(parseFollows(null)).toEqual({ rsvp: {}, groups: [] })
+    expect(parseFollows({ rsvp: { a: 'going', b: 'maybe', c: 'not-going' }, groups: 'x' })).toEqual({ rsvp: { a: 'going', c: 'not-going' }, groups: [] })
+  })
+
+  it('reads an event followed before replies as interested', () => {
+    expect(parseFollows({ events: ['a', 'a', 3], groups: ['g'] })).toEqual({ rsvp: { a: 'interested' }, groups: ['g'] })
+    expect(parseFollows({ events: ['a'], rsvp: { a: 'going' } }).rsvp).toEqual({ a: 'going' })
   })
 
   it('toggles, newest first', () => {
@@ -67,14 +73,28 @@ describe('follows', () => {
       event('both', '2027-03-01', { host: 'club' }),
       event('other', '2027-01-01'),
     ]
-    const got = followedEvents({ events: ['late', 'both'], groups: ['club'] }, events, [club], '2026-12-14')
+    const got = followedEvents({ rsvp: { late: 'going', both: 'interested' }, groups: ['club'] }, events, [club], '2026-12-14')
     expect(got.map(f => [f.event.id, f.reason.kind])).toEqual([
       ['meet', 'group'],
       ['both', 'event'],
       ['late', 'event'],
     ])
-    expect(followedGroups({ events: [], groups: ['gone', 'club'] }, [club])).toEqual([club])
+    expect(followedGroups({ rsvp: {}, groups: ['gone', 'club'] }, [club])).toEqual([club])
     expect(groupEvents(club, events, '2026-12-14').map(e => e.id)).toEqual(['meet', 'both'])
+  })
+
+  it('leaves off an event the reader isn’t going to, even from a group followed', () => {
+    const club = place('club')
+    const events = [event('meet', '2027-02-01', { host: 'club' }), event('skip', '2027-03-01', { host: 'club' })]
+    const got = followedEvents({ rsvp: { skip: 'not-going' }, groups: ['club'] }, events, [club], '2026-12-14')
+    expect(got.map(f => f.event.id)).toEqual(['meet'])
+  })
+
+  it('sets, changes and clears a reply', () => {
+    expect(withRsvp({}, 'a', 'going')).toEqual({ a: 'going' })
+    expect(withRsvp({ a: 'going' }, 'a', 'interested')).toEqual({ a: 'interested' })
+    expect(withRsvp({ a: 'going' }, 'a', 'going')).toEqual({})
+    expect(withRsvp({ a: 'going' }, 'a', null)).toEqual({})
   })
 })
 

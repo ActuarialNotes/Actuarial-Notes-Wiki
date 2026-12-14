@@ -38,20 +38,20 @@ export function TutorPanel({ character, onClose, children }: Props) {
         }
       }}
       className={[
-        'tutor-panel tutor-panel-frame fixed z-[58] flex flex-col bg-card text-card-foreground shadow-2xl outline-none',
-        'inset-x-0 rounded-t-2xl border-t border-border',
-        'sm:inset-x-auto sm:right-4 sm:w-[min(40rem,calc(100vw-2rem))] sm:rounded-2xl sm:border',
+        'tutor-panel tutor-panel-frame fixed z-[58] flex flex-col bg-ground text-foreground outline-none',
+        'inset-x-0 rounded-t-[22px] border-[1.5px] border-b-0 border-foreground',
+        'sm:inset-x-auto sm:right-4 sm:w-[min(40rem,calc(100vw-2rem))] sm:rounded-[22px] sm:border-b-[1.5px]',
       ].join(' ')}
     >
-      <header className="flex h-12 shrink-0 items-center gap-2 pl-4 pr-1">
+      <header className="flex h-14 shrink-0 items-center gap-2 pl-4 pr-1.5">
         <TutorCharacter avatarUrl={character.avatarUrl} size={24} />
-        <h2 className="min-w-0 flex-1 truncate text-sm font-semibold">Tutor</h2>
+        <h2 className="min-w-0 flex-1 truncate text-[17px] font-bold">Tutor</h2>
         <button
           type="button"
           onClick={onClose}
           data-sound="none"
           aria-label="Close the Tutor"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5"
         >
           <X className="h-5 w-5" />
         </button>

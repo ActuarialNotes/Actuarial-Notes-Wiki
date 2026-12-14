@@ -81,7 +81,7 @@ export function PageLink({
   return (
     <a
       href={wikiRoute(refTo)}
-      className={cn('underline decoration-muted-foreground/50 underline-offset-2 hover:decoration-foreground', className)}
+      className={cn('underline decoration-foreground/40 underline-offset-2 hover:decoration-foreground', className)}
       onClick={e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
         onOpen(refTo, e)
@@ -96,7 +96,7 @@ export function ItemTile({ item }: { item: PathItem }) {
   if (item.exam) return <ExamLogo examKey={item.exam} size="sm" />
   const Icon = item.icon
   return (
-    <LogoTile size="sm" className="bg-muted text-muted-foreground">
+    <LogoTile size="sm" className="border-[1.5px] border-border bg-ground text-foreground">
       {Icon && <Icon className="h-3.5 w-3.5" />}
     </LogoTile>
   )
@@ -115,18 +115,18 @@ function ItemStatus({
             type="button"
             aria-expanded={open}
             onClick={onToggle}
-            className="text-xs font-medium text-muted-foreground underline decoration-dotted underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="min-h-11 text-[13px] font-semibold text-foreground underline decoration-dotted underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             data-testid="by-credit"
           >
             By credit
           </button>
         )}
-        <CheckMark className="mt-0.5 h-4 w-4" label={credited ? 'Done by credit' : 'Done'} />
+        <CheckMark className="mt-0.5 h-4 w-4 text-foreground" label={credited ? 'Done by credit' : 'Done'} />
       </span>
     )
   }
   return (
-    <span className="shrink-0 pt-0.5 text-xs tabular-nums text-muted-foreground">
+    <span className="shrink-0 pt-0.5 text-[13px] tabular-nums text-foreground">
       {progress.readyPct !== undefined ? `${Math.round(progress.readyPct)}% ready` : 'Studying'}
     </span>
   )
@@ -141,17 +141,17 @@ export function ItemRow({ item, progress, onOpen }: { item: PathItem; progress: 
     <li className="flex items-start gap-3 py-2">
       <ItemTile item={item} />
       <div className="min-w-0 flex-1 leading-snug">
-        <p className="text-sm font-medium text-foreground">
+        <p className="text-[15px] font-medium text-foreground">
           {item.ref ? <PageLink refTo={item.ref} onOpen={onOpen}>{item.name}</PageLink> : item.name}
         </p>
-        {item.note && <p className="mt-0.5 text-sm text-muted-foreground">{item.note}</p>}
+        {item.note && <p className="mt-0.5 text-[13px] text-foreground">{item.note}</p>}
         {progress?.readyPct !== undefined && (
-          <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
-            <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, progress.readyPct)}%` }} />
+          <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
+            <div className="h-full rounded-full bg-foreground" style={{ width: `${Math.min(100, progress.readyPct)}%` }} />
           </div>
         )}
         {credited && why && (
-          <p className="mt-0.5 text-sm text-foreground" data-testid="by-credit-rule">
+          <p className="mt-0.5 text-[13px] text-foreground" data-testid="by-credit-rule">
             {claims.map(c => `${requirementName(c.id)}: ${ruleLabel(c.rule)}`).join('. ')}
           </p>
         )}
@@ -197,18 +197,18 @@ function Stop({
           aria-hidden="true"
           className={cn(
             'absolute bottom-0 left-[9px] top-6 border-l-2',
-            nextIsOngoing ? 'border-dashed border-muted-foreground/40' : complete ? 'border-green-500' : 'border-border',
+            nextIsOngoing ? 'border-dashed border-border' : complete ? 'border-foreground' : 'border-border',
           )}
         />
       )}
       <span
         aria-hidden="true"
         className={cn(
-          'absolute left-0 top-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-background',
-          complete ? 'border-transparent' : here ? 'border-foreground ring-4 ring-foreground/15' : 'border-border',
+          'absolute left-0 top-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-ground',
+          complete ? 'border-transparent' : here ? 'border-foreground ring-2 ring-foreground ring-offset-2 ring-offset-ground' : 'border-border',
         )}
       >
-        {complete && <CheckMark className="h-5 w-5" />}
+        {complete && <CheckMark className="h-5 w-5 text-foreground" />}
       </span>
 
       <button
@@ -223,39 +223,39 @@ function Stop({
             {stage.kind === 'ongoing' && <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />}
             {stage.short}
             {here && (
-              <span className="ml-1 rounded-full bg-foreground px-2 py-0.5 text-[11px] font-semibold leading-none text-background">
+              <span className="ml-1 rounded-full border-[1.5px] border-foreground px-2 py-0.5 text-[13px] font-semibold leading-none text-foreground">
                 This page
               </span>
             )}
           </span>
           {!open && (
-            <span className="mt-0.5 block text-sm text-muted-foreground">
+            <span className="mt-0.5 block text-[15px] text-foreground">
               {stage.items.map(i => i.name).join(' · ')}
             </span>
           )}
         </span>
         <ChevronDown
           aria-hidden="true"
-          className={cn('mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')}
+          className={cn('mt-1 h-4 w-4 shrink-0 text-foreground transition-transform', open && 'rotate-180')}
         />
       </button>
 
       {open && (
         <div id={panelId} className="mt-1">
           {stage.ref && !here && (
-            <p className="text-sm font-medium">
+            <p className="text-[15px] font-medium">
               <PageLink refTo={stage.ref} onOpen={onOpen}>{stage.title}</PageLink>
             </p>
           )}
-          <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{stage.blurb}</p>
+          <p className="mt-0.5 text-[15px] leading-relaxed text-foreground">{stage.blurb}</p>
           <ul className="mt-1">
             {stage.items.map(item => (
               <ItemRow key={item.name} item={item} progress={itemProgress(item, data.progress, data.readiness)} onOpen={onOpen} />
             ))}
           </ul>
           {stage.optional && (
-            <div className="mt-2 border-t border-border/60 pt-2">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{stage.optional.heading}</p>
+            <div className="mt-2 border-t border-border pt-2">
+              <p className="text-[13px] font-bold text-foreground">{stage.optional.heading}</p>
               <ul className="mt-1">
                 {stage.optional.items.map(item => (
                   <ItemRow key={item.name} item={item} progress={null} onOpen={onOpen} />
@@ -294,13 +294,13 @@ function Route({ onOpen, start, data }: { onOpen: OpenRef; start?: PathPosition;
     <section
       data-credential-path=""
       aria-label={`${path.name} track`}
-      className="not-prose my-6 first:mt-0 rounded-xl border border-border/70 p-4 sm:p-5"
+      className="not-prose my-6 first:mt-0 rounded-[22px] border border-border p-4 sm:p-5"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="min-w-0 text-sm font-medium text-foreground">
+        <p className="min-w-0 text-[15px] font-semibold text-foreground">
           {tally ? (
             <>
-              Your path <span className="text-muted-foreground">· {tally.done} of {tally.total} done</span>
+              Your path <span className="font-normal">· {tally.done} of {tally.total} done</span>
             </>
           ) : (
             path.name

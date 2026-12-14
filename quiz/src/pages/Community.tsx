@@ -13,6 +13,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowDownUp, ChevronDown, ChevronRight, ExternalLink, MapPin } from 'lucide-react'
 import { CitySheet } from '@/components/community/CitySheet'
+import { CommunityMap } from '@/components/community/CommunityMap'
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
 import { EventRow, GroupRow, PostRow } from '@/components/community/CommunityRows'
 import { LoadingMark } from '@/components/LoadingMark'
@@ -28,6 +29,7 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
 import { FEED_SOURCES, sortPosts, type PostSort } from '@/lib/community/feed'
+import { mapCities, mapMarks } from '@/lib/community/map'
 import { homeCities, localDay, PLACE_KIND_LABEL, type Home } from '@/lib/community/places'
 import {
   COMMUNITY_TABS,
@@ -57,6 +59,7 @@ const HEAD: PageHead = {
 }
 
 const CITIES = homeCities(COMMUNITY_PLACES, COMMUNITY_EVENTS)
+const MAP_CITIES = mapCities(COMMUNITY_PLACES, COMMUNITY_EVENTS)
 const PLACE_BY_ID = new Map(COMMUNITY_PLACES.map(p => [p.id, p]))
 const EVENT_BY_ID = new Map(COMMUNITY_EVENTS.map(e => [e.id, e]))
 
@@ -122,6 +125,17 @@ export default function Community() {
     <GroupRow key={item.id} place={item} kind={PLACE_KIND_LABEL[item.kind]} km={km} onOpen={() => setOpen({ kind: 'group', id: item.id })} />
   )
   const askCity = !home && <AskCity onChoose={() => setOpen({ kind: 'city' })} />
+  // The map: a turning globe with no city, the city and what is in reach with one.
+  const map = tab !== 'posts' && (
+    <CommunityMap
+      cities={MAP_CITIES}
+      home={home}
+      radiusKm={radiusKm}
+      marks={tab === 'events' ? mapMarks(events.near.map(n => (n.item.virtual ? null : n.item.location))) : mapMarks(groups.near.map(n => n.item.location))}
+      what={tab === 'events' ? 'events' : 'groups'}
+      onPickCity={store.setHome}
+    />
+  )
   const nearHeading = home ? `Near ${home.label}` : ''
 
   return (
@@ -158,6 +172,7 @@ export default function Community() {
         </div>
 
         <div role="tabpanel" className="flex flex-col gap-6">
+          {map}
           {tab === 'events' && (
             <>
               {askCity}
@@ -330,7 +345,7 @@ function AskCity({ onChoose }: { onChoose: () => void }) {
   return (
     <section className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5')} data-testid="community-ask-city">
       <h2 className="text-xl font-bold">Where are you?</h2>
-      <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city.</p>
+      <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city. Choose one here, or tap a city on the globe.</p>
       <button type="button" onClick={onChoose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
         Choose a city
       </button>

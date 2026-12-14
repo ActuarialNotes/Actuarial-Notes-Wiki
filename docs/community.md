@@ -55,6 +55,9 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | The feed endpoint | `quiz/api/community-feed.js` (tested by `lib/communityFeedEndpoint.test.ts`) |
 | Catalogue | `data/communityPlaces.ts`, `data/communityEvents.ts` (held to their shape by `data/communityContent.test.ts`) |
 | Reader's state: city, radius, last tab and filter | `hooks/useCommunity.ts` (localStorage, `community.v1`) |
+| The map: cities, views, the move between them, marks | `lib/community/map.ts` (pure, tested) |
+| The map's drawing | `components/community/CommunityMap.tsx` (canvas, d3-geo) |
+| Coastlines and lakes | `data/communityMap.json`, written by `quiz/scripts/community-map.mjs` (never hand-edited) |
 | Page | `pages/Community.tsx` (lazy); rows, popups and the city sheet in `components/community/` |
 | Flow | `e2e/community.spec.ts` |
 
@@ -139,3 +142,25 @@ isn't in the catalogue.
 - **More sources in the feed.** GoActuary is a Discourse forum, and Discourse serves
   `latest.json`.
 - **A server table for the city and filter**, once the screen leaves Preview, so they cross devices.
+
+## The map
+
+Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.tsx` over
+`lib/community/map.ts`), above the lists.
+
+- **No city chosen:** a globe turning slowly (`GLOBE_SPEED`, tilted north by `GLOBE_TILT`), every
+  city in the catalogue a dot (`mapCities`), the busiest six with a pulsing ring and named where
+  the name fits. Tapping a city chooses it; dragging turns the globe, which picks up its spin
+  again after a pause. *Where are you?* still offers the city popup.
+- **A city chosen:** the globe turns to face it and zooms in until the reach fits
+  (`cityView`, `viewBetween` on the app's smear cut): the reach as a dashed circle, the city as a
+  ringed pin, and a dot for each other city in reach with what the open tab lists
+  (`mapMarks`). Anywhere shows a region about 3,000 km across.
+- Drawn on a canvas in the element's own two colours, so it follows the theme. Under reduced
+  motion the globe holds still and a move is a cut. The frame loop stops while the map is off
+  screen or the tab is hidden.
+- **Coastlines and lakes** are Natural Earth's 1:50m land and lakes (public domain), read off its
+  GeoJSON by `quiz/scripts/community-map.mjs`, simplified, and written with each file's URL,
+  sha256 and the day read to `quiz/src/data/communityMap.json` (about 100 KB gzipped, fetched
+  with the map, not with the page). Re-run the script to refresh it.
+- The map prints no coordinate; like the distances, the dots sit on approximate city centres.

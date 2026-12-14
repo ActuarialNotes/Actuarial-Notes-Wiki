@@ -1,0 +1,110 @@
+import { describe, expect, it } from 'vitest'
+import { COMMUNITY_EVENTS } from '@/data/communityEvents'
+import { COMMUNITY_PLACES } from '@/data/communityPlaces'
+import mapData from '@/data/communityMap.json'
+import { homeCities, type PlaceLocation } from './places'
+import {
+  angleBetween,
+  cityView,
+  decodeRing,
+  globeView,
+  hitTest,
+  mapCities,
+  mapLabel,
+  mapMarks,
+  reachDegrees,
+  ringsToGeometry,
+  viewBetween,
+  viewScale,
+  wrapLng,
+} from './map'
+
+const TORONTO = { lat: 43.65, lng: -79.38 }
+const loc = (city: string, lat: number, lng: number, region = 'ON'): PlaceLocation => ({ city, region, country: 'CA', lat, lng })
+
+describe('views', () => {
+  it('shows the whole facing hemisphere as the globe, tilted north', () => {
+    const v = globeView(200)
+    expect(v.span).toBe(90)
+    expect(v.lng).toBe(-160)
+    expect(v.lat).toBeGreaterThan(0)
+  })
+
+  it('fits the reach with a margin, and a smaller reach zooms in further', () => {
+    const near = cityView(TORONTO, 50)
+    const far = cityView(TORONTO, 1000)
+    expect(near.lng).toBe(TORONTO.lng)
+    expect(near.span).toBeGreaterThan(reachDegrees(50)!)
+    expect(near.span).toBeLessThan(far.span)
+    expect(cityView(TORONTO, null).span).toBeGreaterThan(far.span)
+  })
+
+  it('puts the span at the radius it is given', () => {
+    expect(viewScale(globeView(0), 100)).toBeCloseTo(100)
+    expect(viewScale(cityView(TORONTO, 250), 100)).toBeGreaterThan(1000)
+  })
+
+  it('moves along the great circle, from one view to the other', () => {
+    const a = globeView(0)
+    const b = cityView(TORONTO, 250)
+    expect(viewBetween(a, b, 0)).toEqual(expect.objectContaining({ span: 90 }))
+    const end = viewBetween(a, b, 1)
+    expect(end.lng).toBeCloseTo(b.lng)
+    expect(end.lat).toBeCloseTo(b.lat)
+    expect(end.span).toBeCloseTo(b.span)
+    const mid = viewBetween(a, b, 0.5)
+    expect(angleBetween(a, mid) + angleBetween(mid, b)).toBeCloseTo(angleBetween(a, b))
+    // Zoomed out in the middle of a long trip, never past the whole globe.
+    expect(mid.span).toBeGreaterThan(b.span)
+    expect(mid.span).toBeLessThanOrEqual(90)
+  })
+
+  it('wraps longitude into -180..180', () => {
+    expect(wrapLng(190)).toBe(-170)
+    expect(wrapLng(-190)).toBe(170)
+    expect(wrapLng(540)).toBe(-180)
+  })
+})
+
+describe('cities and marks', () => {
+  it('marks every city the catalogue has, the busiest first', () => {
+    const cities = mapCities(COMMUNITY_PLACES, COMMUNITY_EVENTS)
+    expect(cities.map(c => c.home.label).sort()).toEqual(homeCities(COMMUNITY_PLACES, COMMUNITY_EVENTS).map(h => h.label).sort())
+    for (let i = 1; i < cities.length; i++) expect(cities[i - 1].count).toBeGreaterThanOrEqual(cities[i].count)
+  })
+
+  it('folds a list into one mark a city, with its count', () => {
+    const marks = mapMarks([loc('Toronto', 43.65, -79.38), null, loc('Waterloo', 43.46, -80.52), loc('Toronto', 43.65, -79.38)])
+    expect(marks).toEqual([
+      { label: 'Toronto', lat: 43.65, lng: -79.38, count: 2 },
+      { label: 'Waterloo', lat: 43.46, lng: -80.52, count: 1 },
+    ])
+  })
+
+  it('finds the mark a tap lands on, within reach', () => {
+    const pts = [{ x: 10, y: 10 }, null, { x: 50, y: 50 }]
+    expect(hitTest(pts, 48, 52, 10)).toBe(2)
+    expect(hitTest(pts, 30, 30, 10)).toBe(-1)
+  })
+
+  it('says what is on the map', () => {
+    expect(mapLabel(null, 0, 'events', 250, 12)).toContain('12 cities')
+    expect(mapLabel({ label: 'Toronto, ON', ...TORONTO }, 2, 'groups', 250, 12)).toBe('Map of Toronto, ON, with 2 cities with groups within 250 km.')
+  })
+})
+
+describe('the coastlines', () => {
+  it('is Natural Earth, with its sources hashed', () => {
+    expect(mapData.publisher).toBe('Natural Earth')
+    for (const s of Object.values(mapData.sources)) expect(s.sha256).toMatch(/^[0-9a-f]{64}$/)
+    expect(mapData.land.length).toBeGreaterThan(50)
+    expect(mapData.lakes.length).toBeGreaterThan(5)
+  })
+
+  it('decodes a ring and closes it', () => {
+    expect(decodeRing([0, 0, 100, 0, 100, 100])).toEqual([[0, 0], [1, 0], [1, 1], [0, 0]])
+    const g = ringsToGeometry(mapData.land)
+    expect(g.coordinates.every(p => p[0].length >= 4)).toBe(true)
+    expect(g.coordinates.flat(2).every(([x, y]) => Math.abs(x) <= 180 && Math.abs(y) <= 90)).toBe(true)
+  })
+})

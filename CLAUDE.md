@@ -815,7 +815,11 @@ before touching that area**:
   `servingHome`), Posts alone has a **topic** filter (`lib/community/topics.ts` — plain word
   patterns, never a model) and opens on the reader's own exams (`examTopics`), and a row opens a
   popup whose one filled button goes out (`components/community/`). Nothing is followed. City,
-  radius, last tab and filter are localStorage (`hooks/useCommunity.ts`). Read before touching
+  radius, last tab and filter are localStorage (`hooks/useCommunity.ts`). Events and Groups open on a
+  **map** (`components/community/CommunityMap.tsx` over `lib/community/map.ts`, d3-geo on a canvas): a
+  slowly turning globe with the catalogue's cities marked while no city is chosen, zoomed in on the
+  city and its reach once one is; its coastlines are Natural Earth's, `data/communityMap.json`, written
+  by `quiz/scripts/community-map.mjs` (never hand-edit it). Read before touching
   anything named `community*` or `Community`.
 - `docs/ai-connector.md` — the **AI connector**: Actuarial Notes as an MCP server that Claude and
   ChatGPT add as a custom connector (facts = the build-time vault export, tools = search / fetch /

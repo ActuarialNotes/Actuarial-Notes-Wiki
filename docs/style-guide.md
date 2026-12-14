@@ -145,7 +145,8 @@ it wherever exams are listed, at one of its three sizes, rather than drawing a s
 
 `muted` holds the colour back to `--exam-accent-soft` rather than draining it: an exam whose
 material is still in development keeps its place on the ladder, it just stops looking like
-something to study from. A non-exam key has no accent and falls back to a neutral tile.
+something to study from. A non-exam key has no accent and falls back to a neutral tile: an
+outline in the line colour, its monogram in the text colour, never a grey fill.
 
 The tile's **shape** — the three edge lengths and the radius that tracks them — is
 `components/LogoTile.tsx`, one level down, because an exam is not the only thing that leads a
@@ -616,10 +617,14 @@ guide's sitting panel (`ExamSittingInfoButton`):
 - **A header** leads (`InfoBanner`): a tile (the exam logo, a verdict mark), a small line
   naming what the title belongs to, the title, and close (`INFO_CLOSE`, a 44px target). Under
   it, a **stat strip** (`Stat`) of the two to four figures that matter, outlined. Nothing is
-  tinted and no figure takes the exam's colour; the one hue is Fact Check's verdict tile. A
+  tinted and no figure takes the exam's colour; the one hue is Fact Check's verdict. A
   figure that isn't known is left out, never estimated: the strip has fewer columns.
-- **Rows** below, in grouped lists: a link or button row is `GROUP_ACTION_ROW` with a small
-  `RowTile` or `PublisherChip` and a `RowChevron`; a fact is a `GroupRow`. A group gets a
+- **Rows** below, in grouped lists: a link or button row is `GROUP_ACTION_ROW` with a
+  `RowTile` (a bare 20px icon with no tile behind it, as a menu row draws one — the lists are
+  already outlines, and a box inside them was a third) or a `PublisherChip` (initials, which
+  keep their outline), and a `RowChevron`; a fact is a `GroupRow`. A Fact Check row's verdict
+  is the `CheckMark` in its tone's colour (§10.1), or the verdict's own icon when it isn't a
+  check. A group gets a
   label only when it has a neighbour to be told apart from.
 - **Fine print** last (`InfoFinePrint`): an id, a link to the file, a secondary action.
 - **No captions.** A heading over a list that says what the list plainly is, a line repeating

@@ -188,7 +188,7 @@ function QuizExamInfoDialog({
       {onBrowse && info.total > 0 && (
         <Group>
           <button type="button" onClick={onBrowse} className={GROUP_ACTION_ROW}>
-            <RowTile><ListChecks className="h-3.5 w-3.5" /></RowTile>
+            <RowTile><ListChecks /></RowTile>
             <span className="min-w-0 flex-1">Browse questions</span>
             <RowChevron />
           </button>

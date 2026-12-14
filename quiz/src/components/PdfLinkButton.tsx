@@ -133,7 +133,7 @@ export function PdfLinkButton({
     >
       {variant === 'row' ? (
         <>
-          <RowTile><Icon className="h-3.5 w-3.5" /></RowTile>
+          <RowTile><Icon /></RowTile>
           <span className="min-w-0 flex-1">{shortLabel ?? label}</span>
           {chip && <span className="shrink-0 text-xs text-muted-foreground">PDF</span>}
           <RowChevron />

@@ -135,8 +135,12 @@ node quiz/scripts/team-seed.mjs <seed.json> --dry-run   # checks it, writes noth
 ```
 
 The script checks the seed first (every reference resolves, every brief has
-objectives, no non-public source carries a link), upserts every row, and adds
-mentors by email among existing accounts. Tests use a made-up cohort
+objectives, no non-public source carries a link or a vault page, every
+`page` is a vault file that exists), upserts every row, and adds
+mentors by email among existing accounts. A public source may name the vault
+page that describes it (`"page": "Resources/Data/….md"`): its row on the Data
+view then opens that page in the reader, over the project, instead of linking
+out, and Previous / Next walk the other sources with a page. Tests use a made-up cohort
 (`lib/teamProjects.test.ts`, `e2e/team-projects.spec.ts`).
 
 ## Not built yet

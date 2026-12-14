@@ -23,7 +23,6 @@ import { examStatus } from '@/lib/examStatus'
 import { difficultyLevelsToParam, inDifficultyLevels } from '@/lib/quizDifficulty'
 import { formatPace, paceForExam } from '@/lib/quizTiming'
 import { estimateSeconds, formatEstimate, topicPills } from '@/lib/quizSetup'
-import { questionPreview } from '@/lib/questionPreview'
 import {
   conceptLevels,
   drawIdsAtRandom,
@@ -70,7 +69,8 @@ import { PracticeBack, PracticeHeader } from '@/components/practice/PracticeHead
 import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
 import { GROUND } from '@/components/ui/OutlineCard'
-import { QuizCard } from '@/components/practice/QuizCard'
+import { questionPreview } from '@/lib/questionPreview'
+import { QuizCard, TriedChoices } from '@/components/practice/QuizCard'
 import { PaperPopup } from '@/components/practice/PaperPopup'
 import {
   DifficultyButtons,
@@ -99,7 +99,7 @@ const AllExamsList = lazy(() => import('@/components/switcher/AllExamsList'))
 const RegistrationNudge = lazy(() => import('@/components/RegistrationNudge'))
 
 /** Which popup is open. */
-type Sheet = 'quiz' | 'practice' | 'samples'
+type Sheet = 'topics' | 'settings' | 'practice' | 'samples'
 
 /** Who published an exam's undated questions: "SOA", "SOA, Actuarial Notes". */
 function sourceDetail(questions: readonly Question[]): string {
@@ -169,12 +169,8 @@ export default function Landing() {
   const [count, setCount] = useState<number>(3)
   const [sheet, setSheet] = useState<Sheet | null>(null)
   const closeSheet = useCallback(() => setSheet(null), [])
-  // Where the quiz's popup opens: the section of the pill that was pressed.
-  const [sheetFocus, setSheetFocus] = useState<PillSection | undefined>()
-  const openQuizSheet = (section: PillSection) => {
-    setSheetFocus(section)
-    setSheet('quiz')
-  }
+  // The card's two buttons each open their own popup.
+  const openQuizSheet = (section: PillSection) => setSheet(section)
 
   // The settings each format remembers apart: the card's quiz, and a whole
   // paper, which is sat as a Practice Exam.
@@ -438,7 +434,7 @@ export default function Landing() {
   const quizEstimate = estimateFor(quizPool, quizCount)
   const practiceSeconds = estimateSeconds(practicePool, practiceCount)
 
-  // The card's four pills: each setting's current value.
+  // The card's two buttons: the topics picked, and Settings.
   const pills = useMemo(
     () => settingPills({
       topics: selectedConcept
@@ -449,8 +445,9 @@ export default function Landing() {
       levels: difficulties,
       timed: quizSettings.timed,
       revealDuring: quizSettings.reveal === 'during',
+      tried,
     }),
-    [selectedConcept, noTopics, groupedConcepts, selectedConcepts, difficulties, quizSettings.timed, quizSettings.reveal],
+    [selectedConcept, noTopics, groupedConcepts, selectedConcepts, difficulties, quizSettings.timed, quizSettings.reveal, tried],
   )
 
   // Each topic's questions under the levels picked, for the popup's counts.
@@ -670,7 +667,6 @@ export default function Landing() {
               onStart={startQuiz}
               onShuffle={shuffleDraw}
               drawn={heldDraw ? drawn : null}
-              tried={attemptsTracked ? { value: tried, counts: triedCountsNow, onChange: changeTried } : null}
               emptyNote={allQuestions.length > 0 ? 'No questions match.' : undefined}
             />
           </div>
@@ -705,19 +701,18 @@ export default function Landing() {
         </div>
       </div>
 
-      {sheet === 'quiz' && (
+      {sheet === 'topics' && (
         <StartPopup
-          title="Your quiz"
+          title="Topics"
           onClose={closeSheet}
           startLabel={`Start ${quizCount} ${questionsWord(quizCount)}`}
           startDisabled={quizCount === 0}
-          emptyNote={noTopics ? undefined : 'No questions match. Pick other topics or levels.'}
+          emptyNote={noTopics ? undefined : 'No questions match. Pick other topics.'}
           onStart={startQuiz}
-          focus={sheetFocus}
         >
           <PopupSection
             section="topics"
-            title="Topics"
+            title="Learning objectives"
             aside={(selectedConcept || selectedConcepts === null || selectedConcepts.length > 0) && (
               <button
                 type="button"
@@ -739,9 +734,26 @@ export default function Landing() {
               onToggleConcept={concept => changeTopics(current => toggleTopicConcept(groupedConcepts, current, concept))}
             />
           </PopupSection>
+        </StartPopup>
+      )}
+
+      {sheet === 'settings' && (
+        <StartPopup
+          title="Settings"
+          onClose={closeSheet}
+          startLabel={`Start ${quizCount} ${questionsWord(quizCount)}`}
+          startDisabled={quizCount === 0}
+          emptyNote={noTopics ? undefined : 'No questions match. Pick other levels.'}
+          onStart={startQuiz}
+        >
           <PopupSection section="difficulty" title="Difficulty">
             <DifficultyButtons levels={difficulties} counts={difficultyCounts} onChange={quizSettings.onDifficultiesChange} />
           </PopupSection>
+          {attemptsTracked && (
+            <PopupSection section="tried" title="Questions">
+              <TriedChoices value={tried} counts={triedCountsNow} onChange={changeTried} />
+            </PopupSection>
+          )}
           <SittingSwitches
             reveal={quizSettings.reveal}
             onRevealChange={quizSettings.onRevealChange}

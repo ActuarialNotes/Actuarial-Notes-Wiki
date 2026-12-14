@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { BarChart3, ChevronRight, Eye, EyeOff, List, Minus, Plus, Shuffle, Timer, TimerOff } from 'lucide-react'
+import { ChevronRight, List, Minus, Plus, Shuffle, SlidersHorizontal } from 'lucide-react'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
@@ -15,11 +15,11 @@ import { cn } from '@/lib/utils'
 /**
  * Practice's quiz card (docs/redesign-spec.md §7a.1, canvas `Practice`): the
  * reader's own quiz as an outline. The count between a minus and a plus, the
- * time it should take under it, the four settings as pills that each say
- * their current value (R16), the reader's record (All / Not tried / Tried),
- * Shuffle, and Start, the page's one filled button. A pill opens the setup
- * sheet at its section; the count itself can be typed. Shuffle draws the
- * questions now and lists them, and Start then sits that draw.
+ * time it should take under it, two buttons — **Topics**, saying the topics
+ * picked, and **Settings**, marked with how many settings are changed —
+ * Shuffle, and Start, the page's one filled button. Each button opens its own
+ * popup; the count itself can be typed. Shuffle draws the questions now and
+ * lists them, and Start then sits that draw.
  */
 export function QuizCard({
   count,
@@ -31,7 +31,6 @@ export function QuizCard({
   onStart,
   onShuffle,
   drawn,
-  tried,
   emptyNote,
 }: {
   /** How many questions Start launches. */
@@ -42,19 +41,13 @@ export function QuizCard({
   estimate: string | null
   pills: readonly SettingPill[]
   onCountChange: (next: number) => void
-  /** Open the setup sheet at a section. */
+  /** Open the topics or the settings popup. */
   onOpen: (section: PillSection) => void
   onStart: () => void
   /** Draw the questions at random now. */
   onShuffle: () => void
   /** The questions Shuffle drew, in order; null before a shuffle. */
   drawn: readonly DrawnQuestion[] | null
-  /** The All / Not tried / Tried box; null for a visitor, who has no record. */
-  tried: {
-    value: TriedFilter
-    counts: Record<TriedFilter, number>
-    onChange: (next: TriedFilter) => void
-  } | null
   /** Said in place of the time when nothing matches. */
   emptyNote?: string
 }) {
@@ -78,7 +71,7 @@ export function QuizCard({
         </StepButton>
       </div>
 
-      <div role="group" aria-label="Settings" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Settings" className="grid grid-cols-2 gap-2">
         {pills.map(pill => (
           <button
             key={pill.id}
@@ -87,42 +80,20 @@ export function QuizCard({
             aria-label={`${pill.name}. Change`}
             aria-haspopup="dialog"
             onClick={() => onOpen(pill.section)}
-            className="flex h-11 max-w-full items-center gap-[7px] rounded-full border-[1.5px] border-foreground px-[13px] text-sm font-semibold transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+            className="flex h-12 min-w-0 items-center justify-center gap-[7px] rounded-full border-[1.5px] border-foreground px-[13px] text-[15px] font-semibold transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
           >
-            <PillIcon pill={pill} />
+            {pill.id === 'topics'
+              ? <List className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
+              : <SlidersHorizontal className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />}
             <span className="truncate">{pill.value}</span>
+            {pill.changed > 0 && (
+              <span aria-hidden="true" className={cn(PICK, 'flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-bold tabular-nums')}>
+                {pill.changed}
+              </span>
+            )}
           </button>
         ))}
       </div>
-
-      {tried && (
-        <div
-          role="radiogroup"
-          aria-label="Questions you have tried"
-          data-testid="quiz-tried"
-          className="grid grid-cols-3 gap-1 rounded-2xl border-[1.5px] border-border p-1"
-        >
-          {TRIED_FILTERS.map(option => {
-            const on = option.id === tried.value
-            return (
-              <button
-                key={option.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => tried.onChange(option.id)}
-                className={cn(
-                  'flex min-h-11 flex-col items-center justify-center rounded-xl px-1 py-1 text-sm font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  on ? PICK : 'hover:bg-foreground/10',
-                )}
-              >
-                <span className="whitespace-nowrap">{option.label}</span>
-                <span className="text-xs font-medium tabular-nums opacity-80">{tried.counts[option.id]}</span>
-              </button>
-            )
-          })}
-        </div>
-      )}
 
       {drawn && drawn.length > 0 ? (
         // The draw takes the Shuffle button's own row, at its height, so
@@ -158,6 +129,48 @@ export function QuizCard({
         Start
       </Button>
     </section>
+  )
+}
+
+/**
+ * The reader's record as a filter — All / Not tried / Tried, each with its
+ * count — in the Settings popup. Not drawn for a visitor, who has no record.
+ */
+export function TriedChoices({
+  value, counts, onChange,
+}: {
+  value: TriedFilter
+  counts: Record<TriedFilter, number>
+  onChange: (next: TriedFilter) => void
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Questions you have tried"
+      data-testid="quiz-tried"
+      className="mt-2 grid grid-cols-3 gap-1 rounded-2xl border-[1.5px] border-border p-1"
+    >
+      {TRIED_FILTERS.map(option => {
+        const on = option.id === value
+        return (
+          <button
+            key={option.id}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            data-sound="tick"
+            onClick={() => onChange(option.id)}
+            className={cn(
+              'flex min-h-11 flex-col items-center justify-center rounded-xl px-1 py-1 text-sm font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              on ? PICK : 'hover:bg-foreground/10',
+            )}
+          >
+            <span className="whitespace-nowrap">{option.label}</span>
+            <span className="text-xs font-medium tabular-nums opacity-80">{counts[option.id]}</span>
+          </button>
+        )
+      })}
+    </div>
   )
 }
 
@@ -292,20 +305,6 @@ function useDealt(key: string, count: number): number {
     return () => timers.forEach(t => window.clearTimeout(t))
   }, [key, count, reduce])
   return dealt
-}
-
-function PillIcon({ pill }: { pill: SettingPill }) {
-  const cls = 'h-[17px] w-[17px] shrink-0'
-  if (pill.id === 'topics') return <List className={cls} aria-hidden="true" />
-  if (pill.id === 'levels') return <BarChart3 className={cls} aria-hidden="true" />
-  if (pill.id === 'timed') {
-    return pill.value === 'Timed'
-      ? <Timer className={cls} aria-hidden="true" />
-      : <TimerOff className={cls} aria-hidden="true" />
-  }
-  return pill.value === 'As you go'
-    ? <Eye className={cls} aria-hidden="true" />
-    : <EyeOff className={cls} aria-hidden="true" />
 }
 
 /** The round minus and plus either side of the count. */

@@ -1,10 +1,10 @@
 import { test, expect } from './test'
 import { PLACEHOLDER, USER_ID, signIn } from './fixtures/signedIn'
 
-// The quiz card's Shuffle and its All / Not tried / Tried box
-// (components/practice/QuizCard.tsx, pages/Landing.tsx): Shuffle draws the
-// questions at random (listed in a popup), Start sits that very draw, and the box
-// narrows the pool by the reader's own record.
+// The quiz card's Shuffle, and the All / Not tried / Tried box in its Settings
+// popup (components/practice/QuizCard.tsx, pages/Landing.tsx): the box narrows
+// the pool by the reader's own record, Shuffle draws from it (listed in a
+// popup), and Start sits that very draw.
 
 const TRIED = ['cas5-2013f-q1', 'cas5-2013f-q2', 'cas5-2013f-q3', 'cas5-2013f-q4']
 
@@ -22,11 +22,15 @@ test.beforeEach(async ({ page }) => {
 test('Tried narrows the pool to the questions answered, and Start sits the shuffled draw', async ({ page }) => {
   await page.goto('/practice/quiz?topic=Exam%205')
   const card = page.getByRole('region', { name: 'Your quiz' })
-  const box = card.getByRole('radiogroup', { name: 'Questions you have tried' })
+  await page.getByTestId('quiz-pill-settings').click()
+  const settings = page.getByRole('dialog', { name: 'Settings' })
+  const box = settings.getByRole('radiogroup', { name: 'Questions you have tried' })
   await expect(box.getByRole('radio', { name: /^Tried/ })).toContainText('4')
 
   await box.getByRole('radio', { name: /^Tried/ }).click()
   await expect(box.getByRole('radio', { name: /^Tried/ })).toHaveAttribute('aria-checked', 'true')
+  await settings.getByRole('button', { name: 'Close' }).click()
+  await expect(page.getByTestId('quiz-pill-settings')).toContainText('1')
 
   const startBox = await card.getByRole('button', { name: 'Start', exact: true }).boundingBox()
   await card.getByTestId('quiz-shuffle').click()
@@ -54,7 +58,10 @@ test('Tried narrows the pool to the questions answered, and Start sits the shuff
 test('Not tried leaves the answered questions out of the draw', async ({ page }) => {
   await page.goto('/practice/quiz?topic=Exam%205')
   const card = page.getByRole('region', { name: 'Your quiz' })
-  await card.getByRole('radio', { name: /^Not tried/ }).click()
+  await page.getByTestId('quiz-pill-settings').click()
+  const settings = page.getByRole('dialog', { name: 'Settings' })
+  await settings.getByRole('radio', { name: /^Not tried/ }).click()
+  await settings.getByRole('button', { name: 'Close' }).click()
   await card.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page).toHaveURL(/selection=stored/)
   const ids: string[] = await page.evaluate(() => JSON.parse(sessionStorage.getItem('actuarial_selected_ids') ?? '[]'))

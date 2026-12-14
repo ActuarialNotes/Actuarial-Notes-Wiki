@@ -8,39 +8,43 @@ import { signIn } from './fixtures/signedIn'
 // guide's link is.
 
 test.describe('practice home', () => {
-  test('a pill opens the setup popup, with topics, difficulty and the switches', async ({ page }) => {
+  test('Topics and Settings each open their own popup', async ({ page }) => {
     await page.goto('/?topic=Exam%205')
     const card = page.getByRole('region', { name: 'Your quiz' })
-    await expect(card.getByRole('group', { name: 'Settings' }).getByRole('button')).toHaveCount(4)
+    await expect(card.getByRole('group', { name: 'Settings' }).getByRole('button')).toHaveCount(2)
     await expect(card).toContainText('All topics')
-    await expect(card).toContainText('All levels')
 
     await page.getByTestId('quiz-pill').click()
-    const sheet = page.getByRole('dialog', { name: 'Your quiz' })
-    await expect(sheet).toBeVisible()
-    await expect(sheet.getByRole('heading', { name: 'Topics' })).toBeVisible()
-    await expect(sheet.getByRole('switch')).toHaveCount(3)
+    const topics = page.getByRole('dialog', { name: 'Topics' })
+    await expect(topics).toBeVisible()
+    await expect(topics.getByRole('switch')).toHaveCount(0)
 
     // Unticking one topic leaves the others, and the card says how many.
-    const topics = sheet.locator('[data-sheet-section="topics"]').getByRole('checkbox')
-    await expect(topics.first()).toHaveAttribute('aria-checked', 'true')
-    await topics.first().click()
-    await expect(topics.first()).toHaveAttribute('aria-checked', 'false')
+    const boxes = topics.locator('[data-sheet-section="topics"]').getByRole('checkbox')
+    await expect(boxes.first()).toHaveAttribute('aria-checked', 'true')
+    await boxes.first().click()
+    await expect(boxes.first()).toHaveAttribute('aria-checked', 'false')
+    await topics.getByRole('button', { name: 'Close' }).click()
+    await expect(topics).toBeHidden()
+    await expect(card).not.toContainText('All topics')
 
-    // Difficulty is a filter: Hard out changes the pill.
-    const hard = sheet.getByRole('group', { name: 'Difficulty' }).getByRole('checkbox', { name: /Hard/ })
+    const settingsButton = page.getByTestId('quiz-pill-settings')
+    await settingsButton.click()
+    const settings = page.getByRole('dialog', { name: 'Settings' })
+    await expect(settings.getByRole('switch')).toHaveCount(3)
+
+    // Difficulty is a filter, and each change is counted on the button.
+    const hard = settings.getByRole('group', { name: 'Difficulty' }).getByRole('checkbox', { name: /Hard/ })
     await hard.click()
     await expect(hard).toHaveAttribute('aria-checked', 'false')
-
-    const timed = sheet.getByRole('switch', { name: 'Timed' })
+    const timed = settings.getByRole('switch', { name: 'Timed' })
     await timed.click()
     await expect(timed).toHaveAttribute('aria-checked', 'true')
 
-    await sheet.getByRole('button', { name: 'Close' }).click()
-    await expect(sheet).toBeHidden()
-    await expect(card).toContainText('Easy + Medium')
-    await expect(card).toContainText('Timed')
-    await expect(card).not.toContainText('All topics')
+    await settings.getByRole('button', { name: 'Close' }).click()
+    await expect(settings).toBeHidden()
+    await expect(settingsButton).toHaveAccessibleName(/Easy \+ Medium, timed/)
+    await expect(settingsButton).toContainText('2')
   })
 
   test('the minus and plus step the count, and the count takes any number', async ({ page }) => {

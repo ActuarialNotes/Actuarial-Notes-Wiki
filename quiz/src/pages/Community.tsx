@@ -9,11 +9,11 @@
 // button goes out to where the thing lives. What each tab lists is
 // lib/community/screen.ts.
 
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowDownUp, ChevronDown, ChevronRight, ExternalLink, MapPin } from 'lucide-react'
 import { CitySheet } from '@/components/community/CitySheet'
-import { CommunityMap } from '@/components/community/CommunityMap'
+import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
 import { EventRow, GroupRow, PostRow } from '@/components/community/CommunityRows'
 import { LoadingMark } from '@/components/LoadingMark'
@@ -32,7 +32,7 @@ import { usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
 import { FEED_SOURCES, sortPosts, type PostSort } from '@/lib/community/feed'
 import { mapCities, mapMarks } from '@/lib/community/map'
-import { homeCities, localDay, PLACE_KIND_LABEL, type Home } from '@/lib/community/places'
+import { homeCities, localDay, PLACE_KIND_LABEL, type Home, type PlaceLocation } from '@/lib/community/places'
 import {
   COMMUNITY_TABS,
   eventLists,
@@ -82,6 +82,8 @@ export default function Community() {
   const [now] = useState(() => new Date())
   const today = localDay(now)
   const [open, setOpen] = useState<Open>(null)
+  // A place a popup's View in map put on the map, for the tab it was opened on.
+  const [focusPlace, setFocusPlace] = useState<(MapFocus & { tab: CommunityTab }) | null>(null)
 
   // The exam in focus first, then the reader's other exams.
   const mine = useMemo(() => {
@@ -94,6 +96,9 @@ export default function Community() {
   const filter = resolvePostFilter(params.get('topic'), store.topic, mine)
   const sort: PostSort = params.get('sort') === 'discussed' ? 'discussed' : 'new'
   const { home, radiusKm } = store
+  // A new city or reach goes back to the city's view.
+  const homeKey = home ? `${home.lat},${home.lng},${radiusKm}` : ''
+  useEffect(() => setFocusPlace(null), [homeKey])
 
   const events = useMemo(() => eventLists(COMMUNITY_EVENTS, today, home, radiusKm), [today, home, radiusKm])
   const groups = useMemo(() => groupLists(COMMUNITY_PLACES, home, radiusKm), [home, radiusKm])
@@ -133,6 +138,15 @@ export default function Community() {
       highlight={groupHighlight(stats.groups[item.id], now)}
       onOpen={() => setOpen({ kind: 'group', id: item.id })} />
   )
+  // View in map: the popup closes and the map, scrolled into view, flies to the place.
+  const viewInMap = (loc: PlaceLocation | null) =>
+    loc
+      ? () => {
+          setOpen(null)
+          setFocusPlace({ lat: loc.lat, lng: loc.lng, label: loc.city, tab })
+          document.querySelector('[data-testid="community-map"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+        }
+      : undefined
   const askCity = !home && <AskCity onChoose={() => setOpen({ kind: 'city' })} />
   // The map: a turning globe with no city, the city and what is in reach with one.
   const map = tab !== 'posts' && (
@@ -143,6 +157,8 @@ export default function Community() {
       marks={tab === 'events' ? mapMarks(events.near.map(n => (n.item.virtual ? null : n.item.location))) : mapMarks(groups.near.map(n => n.item.location))}
       what={tab === 'events' ? 'events' : 'groups'}
       onPickCity={store.setHome}
+      focus={focusPlace?.tab === tab ? focusPlace : null}
+      onClearFocus={() => setFocusPlace(null)}
     />
   )
   const nearHeading = home ? `Near ${home.label}` : ''
@@ -305,6 +321,7 @@ export default function Community() {
             home={home}
             km={km}
             onOpenHost={() => host && setOpen({ kind: 'group', id: host.id })}
+            onViewInMap={event.virtual ? undefined : viewInMap(event.location)}
             onClose={() => setOpen(null)}
           />
         )
@@ -320,6 +337,7 @@ export default function Community() {
             stats={stats.groups[place.id]}
             now={now}
             onOpenNext={() => next && setOpen({ kind: 'event', id: next.id })}
+            onViewInMap={viewInMap(place.location)}
             onClose={() => setOpen(null)}
           />
         )

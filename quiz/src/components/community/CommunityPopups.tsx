@@ -8,7 +8,7 @@
 // docs/community.md); the line at the foot says where it was read and when.
 
 import { useId, type ReactNode } from 'react'
-import { ChevronRight, ExternalLink } from 'lucide-react'
+import { ChevronRight, ExternalLink, MapPin } from 'lucide-react'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { agoLabel, FEED_SOURCES, type CommunityPost } from '@/lib/community/feed'
@@ -62,6 +62,18 @@ function FactButton({ label, children, onClick, testId }: { label: string; child
   )
 }
 
+const SECONDARY = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
+
+/** The secondary button: the place on the Community map, the popup closed. */
+function ViewInMap({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} data-testid="community-view-in-map" className={SECONDARY}>
+      <MapPin className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+      View in map
+    </button>
+  )
+}
+
 function OutLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={OUT_LINK}>
@@ -79,6 +91,7 @@ export function EventPopup({
   home,
   km,
   onOpenHost,
+  onViewInMap,
   onClose,
 }: {
   event: CommunityEvent
@@ -87,6 +100,8 @@ export function EventPopup({
   home: Home | null
   km: number | null
   onOpenHost: () => void
+  /** Shows the venue on the map; absent for an event held online. */
+  onViewInMap?: () => void
   onClose: () => void
 }) {
   const titleId = useId()
@@ -112,6 +127,7 @@ export function EventPopup({
       </Facts>
       <p className="text-base leading-normal">{event.summary}</p>
       <OutLink href={event.url}>Open the organiser’s page</OutLink>
+      {onViewInMap && !event.virtual && event.location && <ViewInMap onClick={onViewInMap} />}
       <p className="text-sm">From the organiser’s page, read {readOn(event.checked)}. Check the dates there before you go.</p>
     </Popup>
   )
@@ -158,6 +174,7 @@ export function GroupPopup({
   stats,
   now,
   onOpenNext,
+  onViewInMap,
   onClose,
 }: {
   place: CommunityPlace
@@ -167,6 +184,8 @@ export function GroupPopup({
   stats?: GroupStats | null
   now: Date
   onOpenNext: () => void
+  /** Shows where it meets on the map; absent for a group with no city. */
+  onViewInMap?: () => void
   onClose: () => void
 }) {
   const titleId = useId()
@@ -187,11 +206,12 @@ export function GroupPopup({
       <p className="text-base leading-normal">{place.description}</p>
       <OutLink href={place.url}>Visit {place.short ?? place.name}</OutLink>
       {place.eventsUrl && (
-        <a href={place.eventsUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')}>
+        <a href={place.eventsUrl} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
           Its events page
           <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
         </a>
       )}
+      {onViewInMap && place.location && <ViewInMap onClick={onViewInMap} />}
       <p className="text-sm">
         From its own page, read {readOn(place.checked)}.
         {stats && (

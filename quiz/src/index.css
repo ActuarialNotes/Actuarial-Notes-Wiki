@@ -65,6 +65,13 @@
     --answer-incorrect: 4 80% 44%;
     --answer-partial: 32 95% 35%;
     --answer-unanswered: 0 0% 46%;
+    /* Where a project's action stands (Community Projects, lib/teamProjects.ts
+       `StatusTone`): blue under way, amber waiting on a review, green done,
+       red overdue. To do stays ink. */
+    --status-active: 217 85% 45%;
+    --status-review: 32 95% 35%;
+    --status-done: 147 75% 28%;
+    --status-late: 4 80% 44%;
   }
 
   .dark {
@@ -99,6 +106,10 @@
     --answer-incorrect: 4 100% 64%;
     --answer-partial: 39 100% 57%;
     --answer-unanswered: 0 0% 54%;
+    --status-active: 214 95% 66%;
+    --status-review: 39 100% 57%;
+    --status-done: 147 69% 55%;
+    --status-late: 4 100% 64%;
   }
 }
 

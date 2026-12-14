@@ -572,6 +572,56 @@ export function dataSourceStatus(source: TeamDataSource, request: DataRequest | 
   return source.neededBy ? `Needed by ${milestoneDate({ date: source.neededBy })}` : 'Not requested'
 }
 
+// Status colours
+
+/**
+ * Where an action stands, as one of five tones every status in a project is
+ * drawn in: `todo` (nothing yet, ink), `active` (under way), `review` (waiting
+ * on someone to review or send it), `done` and `late` (its date has passed and
+ * it isn't done). A dropped task or deleted data is `todo`: nothing to act on.
+ */
+export type StatusTone = 'todo' | 'active' | 'review' | 'done' | 'late'
+
+export const TASK_TONE: Record<TaskStatus, StatusTone> = {
+  'not-started': 'todo',
+  'in-progress': 'active',
+  done: 'done',
+  dropped: 'todo',
+}
+
+export const DELIVERABLE_TONE: Record<DeliverableStatus | 'none', StatusTone> = {
+  none: 'todo',
+  draft: 'active',
+  'mentor-reviewed': 'review',
+  'partner-reviewed': 'review',
+  releasable: 'done',
+}
+
+/**
+ * A milestone's tone: waiting once the team marks it ready, done once
+ * reviewed, and late while still Upcoming after its day (or its week's last
+ * day) has passed.
+ */
+export function milestoneTone(m: Pick<TeamMilestone, 'date' | 'week'>, status: MilestoneStatus, now: number): StatusTone {
+  if (status === 'reviewed') return 'done'
+  if (status === 'ready') return 'review'
+  return daysBetween(m.date, localDay(now)) > (m.week ? 6 : 0) ? 'late' : 'todo'
+}
+
+/** A milestone's pill: its status, or Overdue when it is late. */
+export function milestonePill(m: Pick<TeamMilestone, 'date' | 'week'>, status: MilestoneStatus, now: number): { label: string; tone: StatusTone } {
+  const tone = milestoneTone(m, status, now)
+  return { tone, label: tone === 'late' ? 'Overdue' : MILESTONE_STATUS_LABEL[status] }
+}
+
+/** A data source's tone: waiting while requested, late once it was needed and isn't in. */
+export function dataSourceTone(source: TeamDataSource, request: DataRequest | null, now: number): StatusTone {
+  if (request?.status === 'received') return 'done'
+  if (request?.status === 'deleted') return 'todo'
+  if (source.neededBy && daysBetween(source.neededBy, localDay(now)) > 0) return 'late'
+  return request?.status === 'requested' ? 'review' : 'todo'
+}
+
 /** Shared data received and not yet deleted: what handover has to clear. */
 export function dataToDelete(project: TeamProject, state: TeamState): TeamDataSource[] {
   return project.brief.dataSources.filter(s =>

@@ -148,8 +148,7 @@ test.describe('the deck follows the exam in focus', () => {
     await page.goto('/flashcards')
 
     // No session today, so My deck: Exam P's two cards, the card saying where it sits.
-    await expect(page.getByTestId('deck-switch-mine')).toHaveAttribute('aria-pressed', 'true', { timeout: 30_000 })
-    await expect(page.getByTestId('deck-scope')).toHaveText(/Exam P.* · 2/)
+    await expect(page.getByTestId('deck-menu')).toHaveText('My deck · 2', { timeout: 30_000 })
     await expect(page.getByTestId('flashcard-exam')).toBeVisible()
     await page.getByRole('button', { name: /^Deck, 2 cards/ }).click()
     const deck = page.getByRole('dialog', { name: 'Deck' })
@@ -196,8 +195,7 @@ test.describe('the deck follows the exam in focus', () => {
     await page.goto('/flashcards')
 
     // Today's deck opens first: Learn's card, then Review's. Nothing is added here.
-    await expect(page.getByTestId('deck-switch-today')).toHaveAttribute('aria-pressed', 'true', { timeout: 30_000 })
-    await expect(page.getByTestId('deck-switch-today')).toHaveText('Today · 0 of 2')
+    await expect(page.getByTestId('deck-menu')).toHaveText('Today · 0 of 2', { timeout: 30_000 })
     await expect(page.getByTestId('flashcard-exam')).toContainText('Learn')
     await expect(page.getByTestId('flashcard')).toContainText('Combination')
     await expect(page.getByRole('button', { name: 'Add cards' })).toHaveCount(0)
@@ -215,11 +213,11 @@ test.describe('the deck follows the exam in focus', () => {
       await page.getByRole('button', { name: 'Got it' }).click()
     }
     await expect(page.getByTestId('today-done')).toContainText('Today’s 2 cards are done'.replace('’', "'"))
-    await expect(page.getByTestId('deck-switch-today')).toHaveText('Today · Done')
+    await expect(page.getByTestId('deck-menu')).toHaveText('Today · Done')
 
     // My deck is untouched: its one card, and the way to add more.
     await page.getByRole('button', { name: 'Keep going in My deck' }).click()
-    await expect(page.getByTestId('deck-switch-mine')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByTestId('deck-menu')).toHaveText(/^My deck/)
     await expect(page.getByRole('button', { name: 'Add cards' })).toBeVisible()
   })
 })

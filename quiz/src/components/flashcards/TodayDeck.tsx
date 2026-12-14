@@ -1,7 +1,7 @@
 // Flashcards' two decks: Today's deck (the cards of today's session, read only)
 // and My deck (everything collected or added). This file is the pieces only the
-// two-deck screen draws: the switch between them, the list of today's cards,
-// the screen once today's cards are done, and My deck's exam choice.
+// two-deck screen draws: the menu between them (and My deck's exam), the list
+// of today's cards and the screen once today's cards are done.
 // The rules are `lib/todayDeck.ts`.
 
 import { useId, useState, type ReactNode } from 'react'
@@ -15,81 +15,77 @@ import { cn } from '@/lib/utils'
 
 export type DeckChoice = 'today' | 'mine'
 
-/** Today or My deck, under the top row. */
-export function DeckSwitch({
-  value, onChange, todayLabel, mineLabel,
-}: {
-  value: DeckChoice
-  onChange: (next: DeckChoice) => void
-  todayLabel: ReactNode
-  mineLabel: ReactNode
-}) {
-  const options: { value: DeckChoice; label: ReactNode; testId: string }[] = [
-    { value: 'today', label: todayLabel, testId: 'deck-switch-today' },
-    { value: 'mine', label: mineLabel, testId: 'deck-switch-mine' },
-  ]
-  return (
-    <div role="group" aria-label="Decks" data-testid="deck-switch" className="mt-4 grid grid-cols-2 gap-1 rounded-3xl border border-border p-1">
-      {options.map(o => (
-        <button
-          key={o.value}
-          type="button"
-          data-testid={o.testId}
-          aria-pressed={o.value === value}
-          onClick={() => onChange(o.value)}
-          className={cn(
-            'flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-[20px] px-2 text-[15px] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            o.value === value ? 'bg-foreground font-bold text-background' : 'font-semibold',
-          )}
-        >
-          <span className="truncate">{o.label}</span>
-        </button>
-      ))}
-    </div>
-  )
+/** One view of the cards the deck menu offers: Today, or My deck for an exam or for all. */
+export interface DeckView {
+  id: string
+  /** The row's words in the menu, and the trigger's when it is the one showing. */
+  label: ReactNode
+  /** The trigger's words when this view is showing, where they differ from the row's. */
+  title?: ReactNode
+  picked: boolean
+  testId?: string
+  /** Drawn under a "My deck" heading in the menu. */
+  mine?: boolean
 }
 
-/** My deck's exam: the exam in focus's cards or all of them, as a chip that opens the choice. */
-export function ScopeChip({
-  label, options, onPick,
-}: {
-  label: ReactNode
-  options: { id: string; label: ReactNode; picked: boolean }[]
-  onPick: (id: string) => void
-}) {
+/**
+ * Which cards are showing, as the screen's title: its words and a chevron,
+ * opening the views (Today, the exam in focus's cards, all of them). It
+ * replaced the Today / My deck switch and the exam chip under it, two rows
+ * between the top row and the card.
+ */
+export function DeckMenu({ views, onPick }: { views: DeckView[]; onPick: (id: string) => void }) {
   const [open, setOpen] = useState(false)
   const titleId = useId()
+  const current = views.find(v => v.picked) ?? views[0]
+  const today = views.filter(v => !v.mine)
+  const mine = views.filter(v => v.mine)
+  const row = (v: DeckView, i: number) => (
+    <button
+      key={v.id}
+      type="button"
+      data-testid={v.testId}
+      aria-pressed={v.picked}
+      onClick={() => { onPick(v.id); setOpen(false) }}
+      className={cn(
+        'flex min-h-[52px] items-center gap-3 px-4 text-left text-[17px] font-semibold tabular-nums hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+        i > 0 && 'border-t border-border',
+      )}
+    >
+      <span className="flex min-w-0 flex-1 items-center gap-2">{v.label}</span>
+      {v.picked && <CheckMark className="h-5 w-5 shrink-0 text-foreground" label="Showing" />}
+    </button>
+  )
+  if (views.length < 2) {
+    return <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold leading-tight tabular-nums" data-testid="deck-menu">{current?.title ?? current?.label}</h1>
+  }
   return (
     <>
-      <button
-        type="button"
-        data-testid="deck-scope"
-        aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
-        className="mt-4 flex h-11 max-w-full items-center gap-2 rounded-full border border-border pl-2.5 pr-3.5 text-[15px] font-semibold tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <span className="flex min-w-0 items-center gap-2 truncate">{label}</span>
-        <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-      </button>
+      <h1 className="min-w-0 flex-1">
+        <button
+          type="button"
+          data-testid="deck-menu"
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+          className="-ml-1 flex h-11 max-w-full items-center gap-1.5 rounded-full px-1 text-[20px] font-bold leading-tight tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="flex min-w-0 items-center gap-2 truncate">{current?.title ?? current?.label}</span>
+          <ChevronDown className="h-5 w-5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+        </button>
+      </h1>
       {open && (
         <Popup onClose={() => setOpen(false)} labelledBy={titleId} sound="menu">
           <PopupTitle id={titleId}>Show cards from</PopupTitle>
-          <div className="flex flex-col overflow-hidden rounded-2xl border border-border">
-            {options.map((o, i) => (
-              <button
-                key={o.id}
-                type="button"
-                aria-pressed={o.picked}
-                onClick={() => { onPick(o.id); setOpen(false) }}
-                className={cn(
-                  'flex min-h-[52px] items-center gap-3 px-4 text-left text-[17px] font-semibold tabular-nums hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-                  i > 0 && 'border-t border-border',
-                )}
-              >
-                <span className="flex min-w-0 flex-1 items-center gap-2">{o.label}</span>
-                {o.picked && <CheckMark className="h-5 w-5 shrink-0 text-foreground" label="Showing" />}
-              </button>
-            ))}
+          <div className="flex flex-col gap-4">
+            {today.length > 0 && (
+              <div className="flex flex-col overflow-hidden rounded-2xl border border-border">{today.map(row)}</div>
+            )}
+            {mine.length > 0 && (
+              <section aria-label="My deck" className="flex flex-col overflow-hidden rounded-2xl border border-border">
+                <h3 className="px-4 pb-1.5 pt-3 text-[13px] font-semibold uppercase tracking-wide">My deck</h3>
+                {mine.map((v, i) => row(v, i + 1))}
+              </section>
+            )}
           </div>
         </Popup>
       )}

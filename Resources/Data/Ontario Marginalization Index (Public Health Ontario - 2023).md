@@ -6,6 +6,16 @@ Year: "2023"
 date: "2023"
 Type: "Dataset"
 Code: "ON-Marg"
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:50d5c2c34d8f1b9fd080b78de1b02f6dc796c150aa553b2dec16279fbf473413
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Resources/Data/Ontario Marginalization Index (Public Health Ontario - 2023).md
 ---
 ![[Ontario Marginalization Index (Public Health Ontario - 2023) - Cover.svg]]
 

@@ -19,6 +19,7 @@ import { formatScore } from '@/lib/quizScore'
 import type { Question, SelfGrade } from '@/lib/parser'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { PopupFoot } from '@/components/ui/Popup'
 import { OutlineCard } from '@/components/ui/OutlineCard'
 import { MarkdownText } from '@/components/MarkdownText'
 
@@ -201,9 +202,11 @@ export function WrittenGroupView({ rows, questions, today, span, group, onBack, 
         {parts.map(p => <li key={p.facts.key}><PartCard part={p} /></li>)}
       </ul>
       {ids.length > 0 && (
-        <Button size="main" className="w-full" onClick={() => onPractice(ids)}>
-          Practice {ids.length === 1 ? 'this question' : `these ${ids.length}`}
-        </Button>
+        <PopupFoot>
+          <Button size="main" className="w-full" onClick={() => onPractice(ids)}>
+            Practice {ids.length === 1 ? 'this question' : `these ${ids.length}`}
+          </Button>
+        </PopupFoot>
       )}
     </div>
   )

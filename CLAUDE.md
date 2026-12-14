@@ -151,11 +151,16 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   mounted once by `PracticeOverlayHost`, opened through `stores/practiceOverlay.ts`; the link's
   `/search?tab=questions&concept=…` is still what a new tab gets): the reader ticks the ones to
   practise, or steps a count (3 to start, `PRACTICE_DEFAULT`) drawn at random (`practiceCount` / `drawIds` / `pickedIds` in `lib/oneSearch.ts`). **An exam's title is text too and opens no menu**: the exam page
-  (`pages/wiki/WikiExam.tsx`) prints the syllabus bar in its header, starts a quiz from an
-  opened objective's **Practice**, and keeps Fact Check as a row at its foot. A
+  (`pages/wiki/WikiExam.tsx`) prints the syllabus bar in its header, holds **Practice** at its
+  foot (`StickyFoot`: the opened objective's questions, else the exam's on the Quiz screen), and
+  keeps Fact Check as a row at the end. A
   surface adds only rows about *itself* (a card's Study and Remove) through `leading` /
   `trailing`. The menu always portals to the body and is placed by `lib/menuPlacement.ts`, so
   no host's stacking context or viewport edge can clip it.
+  `components/ui/StickyFoot.tsx` (a page) and `PopupFoot` in `components/ui/Popup.tsx` (a popup)
+  are **the held foot**: a screen's one filled button kept at the bottom while the rest scrolls,
+  above the place bar, publishing `--action-bar-height`. Use them rather than a hand-made
+  `sticky bottom-0` bar. Where it goes and where it doesn't is `docs/style-guide.md` §13.12.
   `components/ExamRow.tsx` is **the** exam row — logo, name with its Beta / In Development
   tag, topic, a line of facts as plain text, and a chevron. The exam lists it was drawn in are
   gone (the exam switcher replaced them, `examFocus.ts` below): Study Guides draws it once, for
@@ -518,7 +523,7 @@ before touching that area**:
   — the page's markdown read into objectives, their lines and each line's concepts as pills, a
   concept once per objective under the first line that names it, the set `parseExamSyllabus`
   counts (`examPage.test.ts` holds every exam page to it) — with `components/learn/ObjectiveCard.tsx`
-  (one open at a time, ending in **Practice**), the labelled **Official syllabus**
+  (one open at a time; its **Practice** is the page's held foot), the labelled **Official syllabus**
   and **Dates and fees** buttons (the sitting picker is in that panel), and foot rows for
   Readings (the Source Material shelf), the page's notes and Fact Check. **A pill opens the
   concept in the concept popup**, over the exam page, never by navigating; the open concept's

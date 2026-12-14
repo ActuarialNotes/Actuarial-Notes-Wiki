@@ -9,7 +9,7 @@
 import { useId, useState } from 'react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import {
   DEFAULT_SESSION_LENGTH,
   PLAN_LENGTH,
@@ -106,9 +106,11 @@ export function SessionLengthSheet({
         })}
       </div>
 
-      <Button size="main" className="w-full" onClick={close}>
-        Done
-      </Button>
+      <PopupFoot>
+        <Button size="main" className="w-full" onClick={close}>
+          Done
+        </Button>
+      </PopupFoot>
     </Popup>
   )
 }

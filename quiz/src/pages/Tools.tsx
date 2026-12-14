@@ -13,7 +13,7 @@
 // file's `ToolPage`. An old `/tools/<table>` or `/tools/assumptions` link is
 // sent there with its run kept.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
 import { AREAS, decodeRunInput, toolBySlug, toolPath, toolSlug, type PracticeArea, type ToolSpec } from '@/lib/tools'
@@ -28,7 +28,7 @@ import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { backLabel, useBack, usePageLabel, type Back } from '@/hooks/useBack'
-import { useActionBarHeight } from '@/hooks/useActionBarHeight'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -257,9 +257,7 @@ export function ToolPage({ slug }: { slug: string }) {
   const { levelOf } = useConceptLevels()
   const inPlan = useInTodaysPlan()
   const questionCount = useConceptQuestionCount(concept)
-  const footRef = useRef<HTMLDivElement>(null)
   const hasFoot = !!concept && !!questionCount
-  useActionBarHeight(footRef, hasFoot)
   if (!spec) return <Navigate to={table === false ? '/tools' : '/data-sources'} replace />
   const areaLabel = AREAS.find(a => a.id === spec.area)?.label ?? spec.area
   const senderPath = sender ? toolPath(sender) : null
@@ -299,16 +297,11 @@ export function ToolPage({ slug }: { slug: string }) {
       {/* The page's one filled button (docs/redesign-spec.md §7c.3): a quiz on the
           tool's concept. Not drawn for a concept no question is tagged with. */}
       {hasFoot && (
-        <div
-          ref={footRef}
-          className="sticky bottom-[var(--place-bar-height,0px)] z-30 border-t border-border bg-background px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3"
-        >
-          <div className="mx-auto max-w-2xl">
-            <PracticeButton to={conceptPracticeUrl(concept)} concept={concept} aside={questionCountLabel(questionCount)}>
-              Practice
-            </PracticeButton>
-          </div>
-        </div>
+        <StickyFoot className="bg-background px-4" innerClassName="max-w-2xl">
+          <PracticeButton to={conceptPracticeUrl(concept)} concept={concept} aside={questionCountLabel(questionCount)}>
+            Practice
+          </PracticeButton>
+        </StickyFoot>
       )}
     </>
   )

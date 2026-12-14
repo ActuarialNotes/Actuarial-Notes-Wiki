@@ -6,7 +6,7 @@
 
 import { useId } from 'react'
 import { Link } from 'react-router-dom'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { upgradePath } from '@/lib/upgradeBenefits'
 import { projectPreview } from '@/lib/projectPreview'
@@ -63,7 +63,7 @@ export function ProjectPreview({
         {' '}Every case is invented and says so, and the time limit and marking are ours, not the examining body’s.
       </p>
 
-      <div className="flex flex-col gap-2.5">
+      <PopupFoot>
         {isPro ? (
           <p className="text-[15px] font-semibold" data-testid="project-preview-pro">
             Projects are part of Pro, so this one is yours when it opens.
@@ -87,7 +87,7 @@ export function ProjectPreview({
         >
           See the PCPA project
         </Link>
-      </div>
+      </PopupFoot>
     </Popup>
   )
 }

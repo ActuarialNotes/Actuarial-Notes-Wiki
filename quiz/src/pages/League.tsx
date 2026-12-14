@@ -33,6 +33,7 @@ import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { YouScreen } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 
 const RESULT_ACK_PREFIX = 'actuarial_league_result_ack_'
 
@@ -166,10 +167,12 @@ export default function League() {
             Your league sees this name and character, and your XP for the week. It never sees your email or what you
             study. Leaving deletes all three.
           </p>
+        </div>
+        <StickyFoot>
           <Button size="main" className="w-full" disabled={busy} onClick={() => void join()} data-testid="league-join" data-sound="nameCard">
             {busy ? 'Joining…' : 'Join the league'}
           </Button>
-        </div>
+        </StickyFoot>
       </>
     )
   } else {

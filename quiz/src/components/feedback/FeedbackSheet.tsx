@@ -5,7 +5,7 @@
 import { useId, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { inkChip } from '@/components/ui/ink'
 import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
@@ -125,9 +125,11 @@ export default function FeedbackSheet({ onClose }: { onClose: () => void }) {
             <a href={feedbackMailto(draft)} className="font-semibold underline">Send it by email instead</a>
           </p>
         )}
-        <Button type="submit" size="main" className="w-full" disabled={!body.trim() || status === 'sending'} data-testid="feedback-send">
-          {status === 'sending' ? 'Sending…' : 'Send'}
-        </Button>
+        <PopupFoot>
+          <Button type="submit" size="main" className="w-full" disabled={!body.trim() || status === 'sending'} data-testid="feedback-send">
+            {status === 'sending' ? 'Sending…' : 'Send'}
+          </Button>
+        </PopupFoot>
       </form>
     </Popup>
   )

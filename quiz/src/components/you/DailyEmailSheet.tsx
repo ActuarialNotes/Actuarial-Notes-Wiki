@@ -15,7 +15,7 @@ import { detectTimezone } from '@/lib/dailyEmail'
 import { hourValue } from '@/lib/you'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 import { upgradePath } from '@/lib/upgradeBenefits'
@@ -83,7 +83,9 @@ export function DailyEmailSheet({
             </p>
           )}
           {error && <p role="alert" className="text-[15px] font-semibold">The change wasn’t saved. Try again in a minute.</p>}
-          <Button size="main" className="w-full" onClick={onClose}>Done</Button>
+          <PopupFoot>
+            <Button size="main" className="w-full" onClick={onClose}>Done</Button>
+          </PopupFoot>
         </>
       )}
     </Popup>

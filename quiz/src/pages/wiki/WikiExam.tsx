@@ -43,7 +43,10 @@ import { examFootNotes, objectiveOf, objectiveWalk, parseExamPage, stopOf, type 
 import { examStatus } from '@/lib/examStatus'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
-import { objectivePracticeUrl } from '@/lib/practiceLaunch'
+import { objectivePracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
+import { quizScreenPath } from '@/lib/practiceHome'
+import { StickyFoot } from '@/components/ui/StickyFoot'
+import questionCounts from 'virtual:question-counts'
 import { formatExamLength, formatExamUnits } from '@/lib/quizBankInfo'
 import { paceForExam } from '@/lib/quizTiming'
 import { computeExamReadiness } from '@/lib/readiness'
@@ -278,17 +281,33 @@ function WikiExamPage() {
   // objective is opened, never for a reader who only looks.
   const questions = useQuestionBank(openObjective !== null && !!bankLabel)
 
+  // The page's one filled button, held at its foot (StickyFoot): the open
+  // objective's questions once the bank has counted them, else the whole
+  // exam's on the Quiz screen. An exam with no bank has no foot.
+  const examCount = bankLabel ? questionCounts[bankLabel.toLowerCase()] ?? 0 : 0
   const practice = useMemo(() => {
-    if (!openObjective || !bankLabel) return null
-    const concepts = openObjective.concepts.map(p => p.name)
-    const available = countQuestions(questions, { exam: bankLabel, concepts })
-    if (!available) return null
+    if (!bankLabel) return null
+    if (openObjective) {
+      const concepts = openObjective.concepts.map(p => p.name)
+      const available = countQuestions(questions, { exam: bankLabel, concepts })
+      if (available) {
+        return (
+          <PracticeButton
+            to={objectivePracticeUrl(bankLabel, concepts, available, practiceSettings())}
+            aside={questionCountLabel(available)}
+          >
+            Practice
+          </PracticeButton>
+        )
+      }
+    }
+    if (!examCount) return null
     return (
-      <PracticeButton to={objectivePracticeUrl(bankLabel, concepts, available, practiceSettings())}>
+      <PracticeButton to={quizScreenPath(bankLabel)} aside={questionCountLabel(examCount)}>
         Practice
       </PracticeButton>
     )
-  }, [openObjective, bankLabel, questions])
+  }, [openObjective, bankLabel, questions, examCount])
 
   // ── The reader over this page: readings, and old `?concept=` links ────────
   const pageRefs = useMemo(
@@ -572,7 +591,6 @@ function WikiExamPage() {
                   pillState={pillState}
                   from={wikiExamId}
                   onOpenPill={onOpenPill}
-                  practice={openIndex === i ? practice : null}
                 />
               </div>
             ))}
@@ -630,6 +648,12 @@ function WikiExamPage() {
               </button>
             )}
           </div>
+
+          {practice && (
+            <StickyFoot className="-mx-4 -mb-8 mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none" testId="exam-foot">
+              {practice}
+            </StickyFoot>
+          )}
 
           <FactCheckDialog
             open={showFactCheck}

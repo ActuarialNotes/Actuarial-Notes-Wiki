@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { X } from 'lucide-react'
 import type { ToolInput, ToolResult, ToolSpec } from '@/lib/tools'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { Button } from '@/components/ui/button'
 import { ToolCard } from './ToolCard'
 
@@ -45,7 +45,7 @@ export function SourceSheet({ sourcing, onClose }: { sourcing: Sourcing; onClose
           </button>
         </div>
         <ToolCard spec={sourcing.tool} initialInput={sourcing.initial} onResult={onResult} embedded />
-        <div className="flex flex-col gap-2.5">
+        <PopupFoot>
           <Button
             size="main"
             className="w-full"
@@ -61,7 +61,7 @@ export function SourceSheet({ sourcing, onClose }: { sourcing: Sourcing; onClose
           <Button variant="edge" size="lg" className="w-full text-[17px]" onClick={onClose}>
             Cancel
           </Button>
-        </div>
+        </PopupFoot>
       </div>
     </Popup>
   )

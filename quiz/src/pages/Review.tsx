@@ -54,6 +54,7 @@ import { readStickers } from '@/lib/stickerStore'
 import type { Question } from '@/lib/parser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 import { QUIZ_HISTORY_PATH } from '@/lib/quizHistory'
 import { FIX_PARAM } from '@/lib/sessionSteps'
@@ -518,7 +519,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
         />
       )}
 
-      {/* 3: what to fix, and the screen's one filled button. */}
+      {/* 3: what to fix. Its button, the screen's one filled one, is in the foot. */}
       {fixRows.length > 0 && (
         <section aria-labelledby="results-to-fix" className="flex flex-col">
           <h2 id="results-to-fix" className="mb-1 text-lg font-bold">To fix</h2>
@@ -535,9 +536,6 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
               </ResultRow>
             ))}
           </ul>
-          <Button size="main" className="mt-2.5 w-full" onClick={() => handleTryAgain()}>
-            Fix {retryIds.length === 1 ? 'this 1' : `these ${retryIds.length}`}
-          </Button>
         </section>
       )}
 
@@ -597,10 +595,25 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
         </section>
       )}
 
-      {/* 6: the way back. */}
-      <Button variant="edge" className="mt-auto h-[52px] w-full text-base" onClick={leave}>
-        {leaveLabel}
-      </Button>
+      {/* 6: the foot, held at the bottom while the solutions above it open:
+          Fix these N when there is something to fix, with the way back after
+          the results; else the way back alone. */}
+      {fixRows.length > 0 && (
+        <Button variant="edge" className="mt-auto h-[52px] w-full text-base" onClick={leave}>
+          {leaveLabel}
+        </Button>
+      )}
+      <StickyFoot className={cn('-mx-5 -mb-6 px-5', fixRows.length > 0 && 'mt-0')} innerClassName="max-w-none" testId="results-foot">
+        {fixRows.length > 0 ? (
+          <Button size="main" className="w-full" onClick={() => handleTryAgain()}>
+            Fix {retryIds.length === 1 ? 'this 1' : `these ${retryIds.length}`}
+          </Button>
+        ) : (
+          <Button variant="edge" className="h-[52px] w-full text-base" onClick={leave}>
+            {leaveLabel}
+          </Button>
+        )}
+      </StickyFoot>
     </div>
     </div>
     </>

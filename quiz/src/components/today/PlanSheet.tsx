@@ -8,7 +8,7 @@
 import { useId } from 'react'
 import { CalendarDays, Flag, ListOrdered, Palmtree, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { Row } from '@/components/you/rows'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { RowTile } from '@/components/ui/infoRows'
@@ -123,9 +123,11 @@ export function PlanSheet({
 
       <RestAdvice />
 
-      <Button size="main" className="w-full" onClick={onClose}>
-        Done
-      </Button>
+      <PopupFoot>
+        <Button size="main" className="w-full" onClick={onClose}>
+          Done
+        </Button>
+      </PopupFoot>
     </Popup>
   )
 }

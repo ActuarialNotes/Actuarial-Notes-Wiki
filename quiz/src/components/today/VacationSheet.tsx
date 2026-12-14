@@ -5,7 +5,7 @@
 import { useId, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { RestAdvice } from '@/components/today/RestAdvice'
 import { WEEKDAY_LABELS, addMonths, compareMonths, monthGrid, monthLabel, monthOf } from '@/lib/monthCalendar'
 import {
@@ -140,11 +140,11 @@ export function VacationSheet({
       <RestAdvice />
 
       {/* Done stays on screen while the calendar scrolls, clear of a phone's browser toolbar. */}
-      <div className="sticky -bottom-7 z-10 -mx-5 -mb-7 mt-auto bg-ground px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-3 sm:-bottom-6 sm:-mx-6 sm:-mb-6 sm:px-6 sm:pb-6">
+      <PopupFoot>
         <Button size="main" className="w-full" onClick={save} data-testid="vacation-done">
           Done
         </Button>
-      </div>
+      </PopupFoot>
     </Popup>
   )
 }

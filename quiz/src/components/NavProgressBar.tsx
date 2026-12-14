@@ -90,6 +90,12 @@ export interface NavProgressBarProps {
    * pieces are spaced out as separate steps rather than hairline-cut chapters.
    */
   segmentClassName?: string
+  /**
+   * Draw the scrubber's handle at rest too, not only once it is reached for:
+   * for a bar whose being draggable is its point (the Listen player's), on a
+   * phone, which has no hover to show it.
+   */
+  showHandle?: boolean
 }
 
 /** The fill itself, shared by the readout and the scrubber. */
@@ -171,6 +177,7 @@ export function NavProgressBar({
   formatValue,
   segments,
   segmentClassName,
+  showHandle = false,
 }: NavProgressBarProps) {
   const percentage = navProgressPercent(current, total)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -370,6 +377,8 @@ export function NavProgressBar({
           'transition-transform duration-150 ease-paper',
           scrubbing
             ? 'scale-110'
+            : showHandle
+            ? 'scale-100 group-focus-visible:ring-ring'
             : 'scale-0 group-hover:scale-100 group-focus-visible:scale-100 group-focus-visible:ring-ring',
           fillClassName,
         )}

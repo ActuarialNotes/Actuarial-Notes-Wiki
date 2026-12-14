@@ -6,11 +6,12 @@
 // plays the plan forming in the sheet's place (PlanRefreshSheet below).
 
 import { useId } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { CalendarDays, Flag, ListOrdered, Palmtree, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Row } from '@/components/you/rows'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { RowTile } from '@/components/ui/infoRows'
 import { PlanForming } from '@/components/switcher/PlanForming'
 import { ExamDateStep, ReadyDateStep, StrategyStep, type ExamChoice } from '@/components/switcher/AddExamFlow'
 import { RestAdvice } from '@/components/today/RestAdvice'
@@ -80,20 +81,22 @@ export function PlanSheet({
       </div>
 
       <div className={cn(OUTLINE_TILE, 'flex flex-col divide-y divide-border px-4')}>
-        <Row label="Exam date" value={examDate ? shortDate(examDate) : 'Not set'} onClick={onExamDate} testId="plan-exam-date" />
+        <Row leading={<RowTile><CalendarDays strokeWidth={2.25} /></RowTile>} label="Exam date" value={examDate ? shortDate(examDate) : 'Not set'} onClick={onExamDate} testId="plan-exam-date" />
         <Row
+          leading={<RowTile><Flag strokeWidth={2.25} /></RowTile>}
           label="Ready by"
           value={readyByValue(config.targetReadyDate, examDate, readyDate, today)}
           onClick={onReadyDate}
           testId="plan-ready-date"
         />
         <Row
+          leading={<RowTile><ListOrdered strokeWidth={2.25} /></RowTile>}
           label="Order"
           value={config.targetStrengthLevel === 'strong_key' ? 'Heaviest topics first' : 'Syllabus order'}
           onClick={onOrder}
           testId="plan-order"
         />
-        <Row label="Study vacation" value={vacation ?? 'None'} onClick={onVacation} testId="plan-vacation" />
+        <Row leading={<RowTile><Palmtree strokeWidth={2.25} /></RowTile>} label="Study vacation" value={vacation ?? 'None'} onClick={onVacation} testId="plan-vacation" />
       </div>
 
       {restless && (

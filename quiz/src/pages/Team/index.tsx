@@ -9,7 +9,7 @@ import { TeamViewNav } from '@/components/team/TeamViewNav'
 import { WorkspaceView } from '@/components/project/WorkspaceView'
 import { ProjectCardLink, SectionLabel, TermLine } from '@/components/team/TeamParts'
 import {
-  BriefView, DataView, DeliverablesView, OverviewView, TasksView, TeamMembersView, type TeamEditor,
+  DataView, OverviewView, TasksView, TeamMembersView, type TeamEditor,
 } from '@/components/team/TeamViews'
 import { TeamImportDialog } from '@/components/team/TeamImportDialog'
 import { usePcpaWorkspace } from '@/hooks/usePcpaWorkspace'
@@ -18,8 +18,8 @@ import { redeemTeamInvite, useTeamProjects, type TeamData } from '@/hooks/useTea
 import {
   TEAM_JOIN, canEditProject, cohortRoute, homeCohort, isCohortAdmin, isCohortWide, isOwnProject,
   isProjectMentor, membershipsIn, nextLine, projectTeam, updateLine, nextMilestone, orderProjects, ownProjectId, progressLabel,
-  projectMilestones, projectProgress, resolveTeamView, teamProjectRoute,
-  termTimeline, type TeamProject, type TeamView,
+  projectMilestones, projectProgress, resolveTeamView, teamProjectRoute, teamSection,
+  termTimeline, type TeamProject, type TeamSection, type TeamView,
 } from '@/lib/teamProjects'
 import { teamSeedFiles, teamWorkspaceId } from '@/lib/teamWorkspace'
 
@@ -177,6 +177,7 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
   const canEdit = canEditProject(data.memberships, userId, project)
   const own = isOwnProject(data.memberships, userId, project)
   const view = resolveTeamView(params.get('view'), canEdit)
+  const section = teamSection(params.get('view'))
   const cohort = data.cohorts.find(c => c.id === project.cohortId)!
   const now = Date.now()
   const milestones = useMemo(() => projectMilestones(cohort, project), [cohort, project])
@@ -192,8 +193,13 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
     admin: isCohortAdmin(data.memberships, userId, project.cohortId),
   } : null
 
+  // A link to a section (the brief, the deliverables) opens its view scrolled to it.
+  useEffect(() => {
+    if (section) document.querySelector(`[data-section="${section}"]`)?.scrollIntoView({ block: 'start' })
+  }, [section])
+
   // Views are one history entry: switching replaces it, so Back leaves the project.
-  const setView = (next: TeamView) => setParams(p => {
+  const setView = (next: TeamView | TeamSection) => setParams(p => {
     const q = new URLSearchParams(p)
     if (next === 'overview') q.delete('view')
     else q.set('view', next)
@@ -214,11 +220,9 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
           {view === 'overview' ? <OverviewView project={project} state={data.state} milestones={milestones} now={now} onOpen={setView} editor={editor} names={names} />
-            : view === 'tasks' ? <TasksView project={project} state={data.state} names={names} editor={editor} />
+            : view === 'tasks' ? <TasksView project={project} state={data.state} names={names} editor={editor} own={own || canEdit} />
             : view === 'data' ? <DataView project={project} state={data.state} editor={editor} now={now} />
-            : view === 'deliverables' ? <DeliverablesView project={project} state={data.state} own={own || canEdit} editor={editor} />
-            : view === 'team' ? <TeamMembersView project={project} state={data.state} members={members} mentors={mentors} editor={editor} now={now} />
-            : <BriefView project={project} />}
+            : <TeamMembersView project={project} state={data.state} members={members} mentors={mentors} editor={editor} now={now} />}
         </div>
       )}
     </div>

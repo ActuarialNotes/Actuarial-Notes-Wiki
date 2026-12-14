@@ -237,10 +237,23 @@ export function cohortRoute(cohortId: string): string {
   return `${TEAM_HOME}/${encodeURIComponent(cohortId)}`
 }
 
-export type TeamView = 'overview' | 'tasks' | 'code' | 'data' | 'deliverables' | 'team' | 'brief'
+export type TeamView = 'overview' | 'tasks' | 'data' | 'code' | 'team'
 
-/** The project's views, in the switcher's order: its stages', Plan then Work. */
-export const TEAM_VIEWS: readonly TeamView[] = ['overview', 'brief', 'team', 'tasks', 'data', 'code', 'deliverables']
+/**
+ * A part of a view a link can open on: the brief folded at the foot of the
+ * overview, the deliverables at the foot of the tasks. Both were views of their
+ * own until 2026-12-14, and their old `?view=` links still land here.
+ */
+export type TeamSection = 'brief' | 'deliverables'
+
+const SECTION_VIEW: Record<TeamSection, TeamView> = { brief: 'overview', deliverables: 'tasks' }
+
+/**
+ * The project's views, in the order of the work: where it stands and what it
+ * asks, the tasks and what they hand in, the data, the code, and the people
+ * with their weekly updates.
+ */
+export const TEAM_VIEWS: readonly TeamView[] = ['overview', 'tasks', 'data', 'code', 'team']
 
 /**
  * The views a reader has. **Code**, the team's R, Python and spreadsheet
@@ -251,52 +264,30 @@ export function teamViewsFor(canEdit: boolean): TeamView[] {
   return TEAM_VIEWS.filter(v => v !== 'code' || canEdit)
 }
 
-/**
- * Which page of a paged strip is in view: the nearest whole page to where it
- * is scrolled, kept within the pages there are. Pure.
- */
-export function pageInView(scrollLeft: number, pageWidth: number, pages: number): number {
-  if (pageWidth <= 0 || pages <= 0) return 0
-  return Math.min(pages - 1, Math.max(0, Math.round(scrollLeft / pageWidth)))
-}
-
-/**
- * The views in stages, each a page of the switcher on a phone: **Plan** (where
- * the project stands, what it asks, who is on it), then **Work** (the tasks,
- * the data, the code and what is handed in).
- */
-export const TEAM_VIEW_STAGES: readonly { name: string; views: readonly TeamView[] }[] = [
-  { name: 'Plan', views: ['overview', 'brief', 'team'] },
-  { name: 'Work', views: ['tasks', 'data', 'code', 'deliverables'] },
-]
-
-/** The stages a reader sees, empty ones dropped. */
-export function teamViewStagesFor(canEdit: boolean): { name: string; views: TeamView[] }[] {
-  const shown = new Set(teamViewsFor(canEdit))
-  return TEAM_VIEW_STAGES
-    .map(g => ({ name: g.name, views: g.views.filter(v => shown.has(v)) }))
-    .filter(g => g.views.length > 0)
-}
-
 export const TEAM_VIEW_LABEL: Record<TeamView, string> = {
   overview: 'Overview',
   tasks: 'Tasks',
-  code: 'Code',
   data: 'Data',
-  deliverables: 'Deliverables',
+  code: 'Code',
   team: 'Team',
-  brief: 'Brief',
 }
 
 /** A project's workspace, opened on `view` when it isn't the overview. */
-export function teamProjectRoute(cohortId: string, projectId: string, view?: TeamView): string {
+export function teamProjectRoute(cohortId: string, projectId: string, view?: TeamView | TeamSection): string {
   const base = `${cohortRoute(cohortId)}/${encodeURIComponent(projectId)}`
   return view && view !== 'overview' ? `${base}?view=${view}` : base
 }
 
 /** The view a `?view=` opens; anything else, or a view the reader doesn't have, opens the overview. */
 export function resolveTeamView(requested: string | null, canEdit = true): TeamView {
+  const section = teamSection(requested)
+  if (section) return SECTION_VIEW[section]
   return teamViewsFor(canEdit).find(v => v === requested) ?? 'overview'
+}
+
+/** The section a `?view=` asks to open on, if it names one. */
+export function teamSection(requested: string | null): TeamSection | null {
+  return requested === 'brief' || requested === 'deliverables' ? requested : null
 }
 
 // ---------------------------------------------------------------------------
@@ -664,7 +655,8 @@ export function updatesNewestFirst(state: TeamState, projectId: string): TeamUpd
 // The overview: one row per view, each saying where the project stands there
 
 export interface OverviewRow {
-  view: TeamView
+  /** Where the row opens: a view, or a section of one. */
+  view: TeamView | TeamSection
   title: string
   value: string
   body: string

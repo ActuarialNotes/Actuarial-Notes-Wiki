@@ -1,5 +1,5 @@
-// A team project's views (docs/team-projects.md): Overview, Tasks, Data,
-// Deliverables, Team and Brief. Each is read from the brief and the team's
+// A team project's views (docs/team-projects.md): Overview (with the brief
+// folded at its foot), Tasks (with the deliverables at theirs), Data and Team. Each is read from the brief and the team's
 // state through lib/teamProjects.ts; none accepts a file, and shared data is a
 // name and a status, never a link. With an `editor` (a viewer who may change
 // the project), a task, a milestone, a deliverable, a shared source and this
@@ -7,7 +7,7 @@
 // is read only.
 
 import { useState, type ReactNode } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ChevronDown, ExternalLink } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
@@ -17,7 +17,7 @@ import {
   canEditUpdate, dataSourceTone, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
   objectiveProgress, overviewRows, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
   type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
-  type TeamProject, type TeamState, type TeamTask, type TeamView,
+  type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
 import { DataRequestSheet, DeliverableSheet, MilestoneSheet, TaskSheet, UpdateSheet } from './TeamEdits'
@@ -91,7 +91,7 @@ export function OverviewView({
   state: TeamState
   milestones: TeamMilestone[]
   now: number
-  onOpen: (view: TeamView) => void
+  onOpen: (view: TeamView | TeamSection) => void
   editor: TeamEditor | null
   names: Map<string, string>
 }) {
@@ -157,6 +157,7 @@ export function OverviewView({
           </ul>
         </section>
       )}
+      <BriefSection project={project} />
       {open && editor && (
         <MilestoneSheet
           projectId={project.id}
@@ -183,7 +184,7 @@ function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone 
 
 // ── Tasks ───────────────────────────────────────────────────────────────────
 
-export function TasksView({ project, state, names, editor }: { project: TeamProject; state: TeamState; names: Map<string, string>; editor: TeamEditor | null }) {
+export function TasksView({ project, state, names, editor, own }: { project: TeamProject; state: TeamState; names: Map<string, string>; editor: TeamEditor | null; own: boolean }) {
   const [open, setOpen] = useState<TeamTask | null>(null)
   return (
     <div className={PAGE} data-testid="team-tasks">
@@ -236,6 +237,7 @@ export function TasksView({ project, state, names, editor }: { project: TeamProj
           onClose={() => setOpen(null)}
         />
       )}
+      <DeliverablesSection project={project} state={state} own={own} editor={editor} />
     </div>
   )
 }
@@ -308,11 +310,14 @@ function SourceStatus({ source, request, now }: { source: TeamDataSource; reques
 
 // ── Deliverables ────────────────────────────────────────────────────────────
 
-export function DeliverablesView({ project, state, own, editor }: { project: TeamProject; state: TeamState; own: boolean; editor: TeamEditor | null }) {
+/** What the tasks hand in, at the foot of Tasks: each deliverable, its link and its review. */
+function DeliverablesSection({ project, state, own, editor }: { project: TeamProject; state: TeamState; own: boolean; editor: TeamEditor | null }) {
   const restricted = project.releaseLevel === 'restricted' && !own
   const [open, setOpen] = useState<TeamDeliverable | null>(null)
+  if (project.brief.deliverables.length === 0) return null
   return (
-    <div className={PAGE} data-testid="team-deliverables">
+    <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="deliverables" data-testid="team-deliverables">
+      <SectionLabel>Deliverables</SectionLabel>
       {project.brief.release && <RuleNote title="Release rule." testId="team-release-rule">{project.brief.release}</RuleNote>}
       {project.brief.wording.length > 0 && (
         <ul className="flex list-disc flex-col gap-1 pl-5 text-sm leading-snug">
@@ -361,7 +366,7 @@ export function DeliverablesView({ project, state, own, editor }: { project: Tea
           onClose={() => setOpen(null)}
         />
       )}
-    </div>
+    </section>
   )
 }
 
@@ -438,9 +443,27 @@ export function TeamMembersView({ project, state, members, mentors, editor, now 
 
 // ── Brief ───────────────────────────────────────────────────────────────────
 
-export function BriefView({ project }: { project: TeamProject }) {
+/** One part of the brief, folded under its title. */
+function Fold({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
+  return (
+    <details open={open} className={cn(OUTLINE_ROW_RULE, 'group')}>
+      <summary className={cn('flex min-h-12 cursor-pointer list-none items-center gap-3 py-2.5 text-[15px] font-semibold [&::-webkit-details-marker]:hidden', FOCUS)}>
+        <span className="flex-1">{title}</span>
+        <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
+      <div className="pb-3.5 text-[15px] leading-relaxed">{children}</div>
+    </details>
+  )
+}
+
+/**
+ * The brief, at the foot of the overview: what the partner asked for, each part
+ * folded so the project's state stays on top. The research question is the
+ * overview's first line, so it isn't repeated here.
+ */
+function BriefSection({ project }: { project: TeamProject }) {
   const b = project.brief
-  const sections: [string, string][] = [
+  const parts: [string, string][] = ([
     ['Context', b.context],
     ['Problem', b.problem],
     ['Success', b.success],
@@ -449,41 +472,35 @@ export function BriefView({ project }: { project: TeamProject }) {
     ['In scope', b.inScope],
     ['Out of scope', b.outOfScope],
     ['Release', b.release],
-  ]
+  ] as [string, string][]).filter(([, body]) => body)
   return (
-    <div className={PAGE} data-testid="team-brief">
-      {b.researchQuestions.length > 0 && (
-        <section className="flex flex-col gap-2">
-          <SectionLabel>{b.researchQuestions.length > 1 ? 'Research questions' : 'Research question'}</SectionLabel>
-          {b.researchQuestions.map(q => <p key={q} className="text-[17px] font-medium leading-snug">{q}</p>)}
-        </section>
-      )}
-      {sections.filter(([, body]) => body).map(([title, body]) => (
-        <section key={title} className="flex flex-col gap-1.5">
-          <SectionLabel>{title}</SectionLabel>
-          <p className="whitespace-pre-line text-[15px] leading-relaxed">{body}</p>
-        </section>
-      ))}
-      <section className="flex flex-col gap-1.5">
-        <SectionLabel>Objectives</SectionLabel>
-        <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-relaxed">
-          {b.objectives.map(o => <li key={o.id}>{o.question ?? o.title}</li>)}
-        </ol>
-      </section>
-      {b.risks.length > 0 && (
-        <section className="flex flex-col gap-2">
-          <SectionLabel>Top risks</SectionLabel>
-          <ul className={cn(OUTLINE_CARD, 'px-4')}>
-            {b.risks.map(r => (
-              <li key={r.id} className={cn(OUTLINE_ROW_RULE, 'flex flex-col gap-1 py-3 text-sm leading-snug')}>
-                <span className="text-[15px] font-semibold">{r.risk}</span>
-                <span>{r.mitigation}</span>
-                <span className="text-[13px]">Owner: {r.owner}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+    <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="brief" data-testid="team-brief">
+      <SectionLabel>The brief</SectionLabel>
+      <div className={cn(OUTLINE_CARD, 'px-4')}>
+        {parts.map(([title, body]) => (
+          <Fold key={title} title={title}><p className="whitespace-pre-line">{body}</p></Fold>
+        ))}
+        {b.objectives.length > 0 && (
+          <Fold title="Objectives">
+            <ol className="flex list-decimal flex-col gap-1.5 pl-5">
+              {b.objectives.map(o => <li key={o.id}>{o.question ?? o.title}</li>)}
+            </ol>
+          </Fold>
+        )}
+        {b.risks.length > 0 && (
+          <Fold title="Top risks">
+            <ul className="flex flex-col gap-3">
+              {b.risks.map(r => (
+                <li key={r.id} className="flex flex-col gap-0.5 text-sm leading-snug">
+                  <span className="text-[15px] font-semibold">{r.risk}</span>
+                  <span>{r.mitigation}</span>
+                  <span className="text-[13px]">Owner: {r.owner}</span>
+                </li>
+              ))}
+            </ul>
+          </Fold>
+        )}
+      </div>
       {b.agreementUrl && (
         <a
           href={b.agreementUrl}
@@ -496,6 +513,6 @@ export function BriefView({ project }: { project: TeamProject }) {
           <ExternalLink className="h-4 w-4" aria-hidden />
         </a>
       )}
-    </div>
+    </section>
   )
 }

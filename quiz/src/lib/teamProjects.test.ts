@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   isOwnProject, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamViewStagesFor, pageInView,
+  overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -84,19 +84,18 @@ describe('routes', () => {
     expect(resolveTeamView('code', false)).toBe('overview')
   })
 
-  it('puts every view in one stage, in the switcher order, and drops Code for a reader', () => {
-    expect(teamViewStagesFor(true).flatMap(g => g.views)).toEqual([...TEAM_VIEWS])
-    expect(teamViewStagesFor(true).map(g => g.name)).toEqual(['Plan', 'Work'])
-    expect(teamViewStagesFor(false).flatMap(g => g.views)).not.toContain('code')
+  it('has five views in the order of the work, Code only for the team', () => {
+    expect([...TEAM_VIEWS]).toEqual(['overview', 'tasks', 'data', 'code', 'team'])
+    expect(teamViewsFor(false)).toEqual(['overview', 'tasks', 'data', 'team'])
   })
 
-  it('reads the page in view off the scroll', () => {
-    expect(pageInView(0, 360, 2)).toBe(0)
-    expect(pageInView(170, 360, 2)).toBe(0)
-    expect(pageInView(200, 360, 2)).toBe(1)
-    expect(pageInView(9999, 360, 2)).toBe(1)
-    expect(pageInView(-40, 360, 2)).toBe(0)
-    expect(pageInView(100, 0, 2)).toBe(0)
+  it('lands the old Brief and Deliverables links on their sections', () => {
+    expect(resolveTeamView('brief')).toBe('overview')
+    expect(resolveTeamView('deliverables', false)).toBe('tasks')
+    expect(teamSection('brief')).toBe('brief')
+    expect(teamSection('deliverables')).toBe('deliverables')
+    expect(teamSection('tasks')).toBeNull()
+    expect(teamSection(null)).toBeNull()
   })
 })
 

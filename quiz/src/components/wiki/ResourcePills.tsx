@@ -11,7 +11,7 @@ import { FileText } from 'lucide-react'
 
 export function MetaPill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">
+    <span className="rounded-full border border-border px-2 py-0.5 text-[10px] text-muted-foreground">
       {children}
     </span>
   )
@@ -36,7 +36,7 @@ export function PdfPill() {
   return (
     <span
       title="PDF, opens in the app"
-      className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-foreground"
+      className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold text-foreground"
     >
       <FileText className="h-3 w-3 shrink-0 text-primary" aria-hidden />
       PDF

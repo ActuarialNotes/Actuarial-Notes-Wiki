@@ -13,7 +13,7 @@ import { useAllQuestions } from '@/hooks/useAllQuestions'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { conceptLabel, type QuestionFacet } from '@/lib/questionFilters'
 
-const FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'source', 'exam', 'sitting']
+const FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'source', 'exam', 'sitting', 'attempt']
 
 export default function PracticeOverlay({ concept, onClose }: { concept: string; onClose: () => void }) {
   const { questions, error } = useAllQuestions()

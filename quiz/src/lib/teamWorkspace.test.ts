@@ -49,7 +49,8 @@ describe('import rules', () => {
   it('names a free path', () => {
     const taken = new Set(['code/fit.py', 'code/fit-2.py'])
     expect(freePath('code', 'fit.py', p => taken.has(p))).toBe('code/fit-3.py')
-    expect(freePath('public/census', '../../etc/My File (1).CSV', () => false)).toBe('public/census/My_File_1.csv')
+    expect(freePath('code', 'model.R', () => false)).toBe('code/model.R')
+    expect(freePath('public/census', '../../etc/My File (1).CSV', () => false)).toBe('public/census/My_File_1.CSV')
   })
 
   it('plans a batch', () => {

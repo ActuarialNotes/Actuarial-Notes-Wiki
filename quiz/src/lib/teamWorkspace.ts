@@ -74,7 +74,7 @@ function safeName(name: string): string {
   const base = name.split(/[\\/]/).pop() ?? 'file'
   const dot = base.lastIndexOf('.')
   const stem = (dot > 0 ? base.slice(0, dot) : base).replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '') || 'file'
-  const ext = dot > 0 ? base.slice(dot + 1).replace(/[^\w]+/g, '').toLowerCase() : 'txt'
+  const ext = dot > 0 ? base.slice(dot + 1).replace(/[^\w]+/g, '') : 'txt'
   return `${stem}.${ext || 'txt'}`
 }
 

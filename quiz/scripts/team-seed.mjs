@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+/**
+ * Load a team-projects seed into Supabase (docs/team-projects.md).
+ *
+ *   SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node quiz/scripts/team-seed.mjs <seed.json> [--dry-run]
+ *
+ * The seed is kept OUTSIDE this repository: briefs name partner staff and are
+ * unsigned partner documents, and the repository is public. Its shape:
+ *
+ *   {
+ *     "programs":  [{ "id", "name", "full_name", "host", "description" }],
+ *     "cohorts":   [{ "id", "program_id", "term", "starts_on", "ends_on", "team_size", "hours_per_student", "milestones": [...] }],
+ *     "projects":  [{ "id", "cohort_id", "title", "partner", "release_level", "sort", "brief": {...} }],
+ *     "invites":   [{ "code", "cohort_id", "role", "expires_at", "uses_left" }],
+ *     "members":   [{ "email", "cohort_id", "role", "project_id"?, "display_name"? }]
+ *   }
+ *
+ * A brief is what quiz/src/lib/teamProjects.ts `parseBrief` reads. Every row
+ * is upserted, so running a seed again updates it. Members are looked up by
+ * email among existing accounts (a mentor signs in once first); students join
+ * with an invite code instead.
+ *
+ * Standard library only. The service-role key bypasses row-level security:
+ * run this from your own machine, never from the app.
+ */
+
+import { readFileSync } from 'node:fs'
+
+const [file, ...flags] = process.argv.slice(2)
+const dryRun = flags.includes('--dry-run')
+if (!file) {
+  console.error('Usage: node quiz/scripts/team-seed.mjs <seed.json> [--dry-run]')
+  process.exit(2)
+}
+
+const seed = JSON.parse(readFileSync(file, 'utf8'))
+const url = process.env.SUPABASE_URL?.replace(/\/$/, '')
+const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+
+function check() {
+  const problems = []
+  const ids = kind => new Set((seed[kind] ?? []).map(r => r.id))
+  const programs = ids('programs')
+  const cohorts = ids('cohorts')
+  const projects = ids('projects')
+  for (const c of seed.cohorts ?? []) if (!programs.has(c.program_id)) problems.push(`cohort ${c.id}: no program ${c.program_id}`)
+  for (const p of seed.projects ?? []) {
+    if (!cohorts.has(p.cohort_id)) problems.push(`project ${p.id}: no cohort ${p.cohort_id}`)
+    if (!Array.isArray(p.brief?.objectives) || p.brief.objectives.length === 0) problems.push(`project ${p.id}: a brief needs objectives`)
+    for (const d of p.brief?.dataSources ?? []) {
+      if (d.tier !== 'public' && d.url) problems.push(`project ${p.id}: ${d.id} is not public and must carry no link`)
+    }
+  }
+  for (const i of seed.invites ?? []) if (!cohorts.has(i.cohort_id)) problems.push(`invite ${i.code}: no cohort ${i.cohort_id}`)
+  for (const m of seed.members ?? []) {
+    if (!cohorts.has(m.cohort_id)) problems.push(`member ${m.email}: no cohort ${m.cohort_id}`)
+    if (m.project_id && !projects.has(m.project_id)) problems.push(`member ${m.email}: no project ${m.project_id}`)
+  }
+  return problems
+}
+
+async function rest(path, init = {}) {
+  const res = await fetch(`${url}${path}`, {
+    ...init,
+    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...init.headers },
+  })
+  const text = await res.text()
+  if (!res.ok) throw new Error(`${init.method ?? 'GET'} ${path}: ${res.status} ${text}`)
+  return text ? JSON.parse(text) : null
+}
+
+const upsert = (table, rows, onConflict) => rows.length === 0 ? null : rest(
+  `/rest/v1/${table}${onConflict ? `?on_conflict=${onConflict}` : ''}`,
+  { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows) },
+)
+
+async function userIdByEmail(email) {
+  for (let page = 1; page < 50; page++) {
+    const { users } = await rest(`/auth/v1/admin/users?page=${page}&per_page=200`)
+    const hit = users.find(u => u.email?.toLowerCase() === email.toLowerCase())
+    if (hit) return hit.id
+    if (users.length < 200) return null
+  }
+  return null
+}
+
+const problems = check()
+if (problems.length) {
+  console.error(problems.map(p => `  ${p}`).join('\n'))
+  process.exit(1)
+}
+const counts = ['programs', 'cohorts', 'projects', 'invites', 'members'].map(k => `${(seed[k] ?? []).length} ${k}`).join(', ')
+if (dryRun) {
+  console.log(`The seed reads: ${counts}.`)
+  process.exit(0)
+}
+if (!url || !key) {
+  console.error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.')
+  process.exit(2)
+}
+
+await upsert('team_programs', seed.programs ?? [])
+await upsert('team_cohorts', seed.cohorts ?? [])
+await upsert('team_projects', seed.projects ?? [])
+await upsert('team_invites', (seed.invites ?? []).map(i => ({ ...i, code: i.code.trim().toUpperCase() })))
+for (const m of seed.members ?? []) {
+  const userId = await userIdByEmail(m.email)
+  if (!userId) {
+    console.warn(`  ${m.email}: no account yet; sign in once, then run the seed again.`)
+    continue
+  }
+  await upsert('team_memberships', [{
+    user_id: userId, cohort_id: m.cohort_id, role: m.role, project_id: m.project_id ?? null, display_name: m.display_name ?? '',
+  }], 'user_id,cohort_id,role')
+}
+console.log(`Loaded ${counts}.`)

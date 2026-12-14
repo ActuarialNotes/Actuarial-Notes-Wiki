@@ -78,6 +78,8 @@ describe('routes', () => {
     expect(resolveTeamView(null)).toBe('overview')
     expect(resolveTeamView('nonsense')).toBe('overview')
     expect(resolveTeamView('data')).toBe('data')
+    expect(resolveTeamView('code')).toBe('code')
+    expect(resolveTeamView('code', false)).toBe('overview')
   })
 })
 

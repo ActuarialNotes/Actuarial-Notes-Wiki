@@ -230,14 +230,24 @@ export function cohortRoute(cohortId: string): string {
   return `${TEAM_HOME}/${encodeURIComponent(cohortId)}`
 }
 
-export type TeamView = 'overview' | 'tasks' | 'data' | 'deliverables' | 'team' | 'brief'
+export type TeamView = 'overview' | 'tasks' | 'code' | 'data' | 'deliverables' | 'team' | 'brief'
 
-/** The workspace's views, in the switcher's order: the work first, the brief last. */
-export const TEAM_VIEWS: readonly TeamView[] = ['overview', 'tasks', 'data', 'deliverables', 'team', 'brief']
+/** The project's views, in the switcher's order: the work first, the brief last. */
+export const TEAM_VIEWS: readonly TeamView[] = ['overview', 'tasks', 'code', 'data', 'deliverables', 'team', 'brief']
+
+/**
+ * The views a reader has. **Code**, the team's R, Python and spreadsheet
+ * workspace, is for those who can edit the project: another team reads the
+ * project's progress, never its files.
+ */
+export function teamViewsFor(canEdit: boolean): TeamView[] {
+  return TEAM_VIEWS.filter(v => v !== 'code' || canEdit)
+}
 
 export const TEAM_VIEW_LABEL: Record<TeamView, string> = {
   overview: 'Overview',
   tasks: 'Tasks',
+  code: 'Code',
   data: 'Data',
   deliverables: 'Deliverables',
   team: 'Team',
@@ -250,9 +260,9 @@ export function teamProjectRoute(cohortId: string, projectId: string, view?: Tea
   return view && view !== 'overview' ? `${base}?view=${view}` : base
 }
 
-/** The view a `?view=` opens; anything else opens the overview. */
-export function resolveTeamView(requested: string | null): TeamView {
-  return TEAM_VIEWS.find(v => v === requested) ?? 'overview'
+/** The view a `?view=` opens; anything else, or a view the reader doesn't have, opens the overview. */
+export function resolveTeamView(requested: string | null, canEdit = true): TeamView {
+  return teamViewsFor(canEdit).find(v => v === requested) ?? 'overview'
 }
 
 // ---------------------------------------------------------------------------

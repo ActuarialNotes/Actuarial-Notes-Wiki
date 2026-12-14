@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CalendarDays, ChevronDown, ExternalLink, Info, X } from 'lucide-react'
+import {
+  Award, BadgeCheck, CalendarDays, CalendarRange, ChevronDown, Clock, ExternalLink, FileText, FolderOpen,
+  GraduationCap, Info, KeyRound, ListChecks, MapPin, Send, UserCheck, Users, Wallet, X, type LucideIcon,
+} from 'lucide-react'
 import { ExamVersionMenu } from '@/components/wiki/ExamVersionMenu'
 import { LABELLED_HEADER_BUTTON } from '@/components/wiki/ExamSyllabusButton'
 import { ExamLogo } from '@/components/ExamLogo'
@@ -11,7 +14,7 @@ import { sittingVersionLabel, type ExamSitting } from '@/data/examSittings'
 import { sittingTimeline } from '@/lib/sittingTimeline'
 import { SittingDates, SittingStatus } from '@/components/SittingTimeline'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
-import { aboutRows, sourceRows } from '@/lib/sittingInfo'
+import { aboutRows, factKind, sourceRows, type FactKind } from '@/lib/sittingInfo'
 import { todayISO } from '@/lib/studyPlan'
 import { inkToolTile } from '@/components/ui/ink'
 
@@ -189,6 +192,7 @@ function ExamSittingInfoDialog({
               {facts.map(f => (
                 <GroupRow
                   key={f.label}
+                  marker={<FactIcon label={f.label} />}
                   label={f.label}
                   value={f.inline ? f.value : undefined}
                   detail={f.inline ? undefined : f.value}
@@ -226,6 +230,30 @@ function ExamSittingInfoDialog({
           )}
     </InfoSheet>
   )
+}
+
+/** One icon per kind of fact, so the rows of The exam can be told apart at a glance. */
+const FACT_ICONS: Record<FactKind, LucideIcon> = {
+  fee: Wallet,
+  questions: ListChecks,
+  length: Clock,
+  format: FileText,
+  delivery: MapPin,
+  course: GraduationCap,
+  window: CalendarRange,
+  results: Award,
+  access: KeyRound,
+  eligibility: UserCheck,
+  credit: BadgeCheck,
+  apply: Send,
+  project: FolderOpen,
+  places: Users,
+  other: Info,
+}
+
+function FactIcon({ label }: { label: string }) {
+  const Icon = FACT_ICONS[factKind(label)]
+  return <Icon className="h-4 w-4" strokeWidth={2} aria-hidden />
 }
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

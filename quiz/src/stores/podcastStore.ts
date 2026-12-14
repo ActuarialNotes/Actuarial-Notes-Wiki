@@ -10,6 +10,7 @@ import type { PodcastClip } from '@/lib/podcast'
 import { trackPodcastComplete, trackPodcastPlay } from '@/lib/analytics'
 import { claimAudio, releaseAudio } from '@/lib/audioFocus'
 import { playSound } from '@/lib/soundEngine'
+import { claimPodcastGems, heardEnough, markHeard } from '@/lib/podcastGems'
 
 // The daily podcast's player (docs/daily-podcast.md), held above the page.
 //
@@ -48,6 +49,8 @@ interface PodcastState {
   time: number
   rate: number
   panelOpen: boolean
+  /** Gems paid for hearing the loaded episode to the end (lib/podcastGems.ts), else null. */
+  gems: number | null
   /**
    * An exam whose episode was asked for before it could be built — the daily
    * email's link, `/dashboard?episode=<exam>`. That exam's Play button takes
@@ -86,6 +89,9 @@ export function podcastClock(): number {
 let objectUrl: string | null = null
 let loadToken = 0
 let lastChapter = -1
+/** The seconds of the loaded episode heard, each once: what its gems are paid on. */
+let heard = new Set<number>()
+let lastTime = 0
 const played = new Set<string>()
 
 function episodeId(ep: PodcastEpisode): string {
@@ -128,6 +134,8 @@ export const usePodcast = create<PodcastState>((set, get) => {
     audio.addEventListener('timeupdate', () => {
       const ep = get().episode
       const time = audio!.currentTime
+      if (!audio!.paused) markHeard(heard, lastTime, time)
+      lastTime = time
       set({ time })
       if (ep) {
         const index = chapterIndexAt(ep.chapters, time)
@@ -146,6 +154,14 @@ export const usePodcast = create<PodcastState>((set, get) => {
       playSound('reelDown')
       const ep = get().episode
       if (ep) trackPodcastComplete({ exam: ep.examKey, minutes: Math.round(ep.seconds / 60), concepts: ep.concepts })
+      // Heard to the end, not skipped there: the day's gems.
+      if (ep && get().gems == null && heardEnough(heard, ep.seconds)) {
+        void claimPodcastGems(ep.examKey, ep.date).then(amount => {
+          if (amount <= 0 || get().episode !== ep) return
+          set({ gems: amount })
+          playSound('reward')
+        })
+      }
     })
     if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
       const ms = navigator.mediaSession
@@ -181,6 +197,8 @@ export const usePodcast = create<PodcastState>((set, get) => {
       el.src = objectUrl
       el.playbackRate = get().rate
       lastChapter = -1
+      heard = new Set()
+      lastTime = 0
       return true
     } catch (err) {
       if (token === loadToken) set({ status: 'error' })
@@ -196,6 +214,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
     time: 0,
     rate: 1,
     panelOpen: false,
+    gems: null,
     requested: null,
 
     request: examKey => set({ requested: examKey }),
@@ -214,7 +233,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
       }
       audio?.pause()
       claimAudio('podcast', () => get().stop())
-      set({ episode: ep, status: 'loading', playing: false, time: 0, panelOpen: true })
+      set({ episode: ep, status: 'loading', playing: false, time: 0, panelOpen: true, gems: null })
       void load(ep).then(ok => {
         if (!ok) return
         set({ status: 'ready' })
@@ -240,6 +259,8 @@ export const usePodcast = create<PodcastState>((set, get) => {
       if (!audio || get().status !== 'ready') return
       const end = get().episode?.seconds ?? audio.duration
       audio.currentTime = Math.max(0, Math.min(time, Number.isFinite(audio.duration) ? audio.duration : end))
+      // A jump hears nothing: the next reading starts from where it landed.
+      lastTime = audio.currentTime
       set({ time: audio.currentTime })
       updatePosition()
     },
@@ -268,7 +289,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
       if (audio) audio.removeAttribute('src')
       if (objectUrl) URL.revokeObjectURL(objectUrl)
       objectUrl = null
-      set({ episode: null, status: 'idle', playing: false, time: 0, panelOpen: false })
+      set({ episode: null, status: 'idle', playing: false, time: 0, panelOpen: false, gems: null })
       if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) navigator.mediaSession.metadata = null
     },
   }

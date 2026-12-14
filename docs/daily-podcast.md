@@ -31,6 +31,12 @@ playing as the reader moves around the app, with controls on a phone's lock scre
   (`lib/podcastReadAlong.ts`). A clip without them (recorded before they were, or by ElevenLabs)
   falls back to an estimate: the clip's length, less the recorder's pauses, shared among the
   lines and their words by length in characters, which can put a word a second or so off.
+- **Gems** (`lib/podcastGems.ts`): hearing the day's episode to the end pays 20 gems, once a day
+  per exam the reader has added (`claim_podcast_gems`,
+  `supabase/migrations/20261214_podcast_gems.sql`). "Heard" is the seconds of the track that
+  played, each counted once: a skip or a drag of the scrubber hears nothing, and nine tenths of
+  the episode must be heard. Until it is paid the button carries the gems (*· 💎 20*); once paid
+  the player says so above its controls and the glass beads (`reward`) sound.
 - **The email**: each exam's section gets *🎧 Listen to today's plan · 9 min*, linking to
   `/dashboard?episode=<exam key>` — the Dashboard switches to that exam and opens its episode.
 

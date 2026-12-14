@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actuarial Notes film</title>
-<meta name="claude:search" content="A long-form marketing animation for the Actuarial Notes study app, played in nine parts on a 16:9 stage. It follows one concept through Learn, Practice, the next day's session and the syllabus figure, then Fact Check and the Claude and ChatGPT connector, with a review of what changed in version 2. Below the player, the plan lists each part with its timing, what is on screen and a voiceover line. Like a product explainer video or a launch trailer.">
+<meta name="claude:search" content="A long-form marketing animation for the Actuarial Notes study app, played in nine parts on a 16:9 stage. It follows one concept through Learn, Practice, the next day's session and the syllabus figure, then Fact Check and the Claude and ChatGPT connector, with a review of what changed in version 2 and a line-by-line copy review of suggested rewrites. Below the player, the plan lists each part with its timing, what is on screen and a voiceover line. Like a product explainer video or a launch trailer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -43,6 +43,15 @@ h2.sec{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:8px 0 6px;letter-sp
 .rv p{margin:0;font-size:15px;color:var(--mute)}
 .rv p.n{color:var(--ink);font-size:16px;margin-top:6px}
 .nx{margin:0;padding-left:20px;max-width:75ch}.nx li{margin:6px 0}
+.cr{border-top:1.5px solid var(--ink)}
+.cr>div{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cr>div.h{font-weight:700;font-size:14px;color:var(--mute);padding:10px 0}
+.cr .w{font-weight:600}
+.cr .o{color:var(--mute);text-decoration:line-through;text-decoration-color:light-dark(#c9c9c9,#555)}
+.cr .n{font-size:16px}
+.cr .y{color:var(--mute)}
+.cr em{font-style:normal;font-weight:700;font-size:12px;border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+@media(max-width:800px){.cr>div{grid-template-columns:minmax(0,1fr);gap:4px}.cr>div.h{display:none}.cr .o:before{content:"Now: "}.cr .n:before{content:"Suggested: ";color:var(--mute)}}
 .ladder{display:flex;height:6px;margin-top:22px;border-radius:3px;overflow:hidden}
 .ladder i{flex:1}
 @media(max-width:700px){.parts button{grid-template-columns:minmax(0,1fr)}.time{min-width:0}}
@@ -348,6 +357,12 @@ body.rec .wrap{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;a
 </div>
 </div></div>
 
+<section class="band chrome" style="padding-top:8px" id="copy-review"><div class="in">
+<h2 class="sec">Copy review</h2>
+<p class="lead">Every line in the film and its voiceover, read against <i>docs/writing-style.md</i> and the <i>app-copy</i> glossary and decisions log, and checked against the code. 33 suggested changes; nothing in the film has changed yet. A line marked <b>Your call</b> needs a decision the rules don't make.</p>
+<div class="cr" id="cr"></div>
+</div></section>
+
 <section class="band chrome" style="padding-top:8px"><div class="in">
 <h2 class="sec">Version 2: what changed and why</h2>
 <p class="lead">Version 1 showed the app's features one after another. A marketing film works when the viewer sees themselves in the first seconds, follows one thread and is told what to do at the end. These are the changes, each against what it fixes.</p>
@@ -522,6 +537,42 @@ const RV=[
  ['Reads on mute','Most social video plays silent.','Kept: every point is the caption on screen; the voiceover is optional.'],
 ];
 $('#rv').innerHTML=RV.map(([a,b,c])=>`<div><b>${a}</b><p>${b}</p><p class="n">${c}</p></div>`).join('');
+const CR=[
+ ['Part 1, caption','Studying for an actuarial exam?','For anyone studying for an actuarial exam','A rhetorical question is on the tells list. Keeping the question is defensible as a hook, but it would be an exception to the rules, like the exclamation mark allowed for a passed exam.',1],
+ ['Part 1, logo line','Everything your exam asks of you, in one place.','Each exam\'s syllabus, concepts, readings and past papers, in one place.','Things don\'t act like people ("your exam asks"). "Everything" overclaims: the readings are described, not reproduced.'],
+ ['Part 2, caption','Every exam on the ladder','One study guide per exam','"Ladder" is a word the app doesn\'t use on screen, and Part 5 uses it for the levels, so one word names two things. "Study guide" is what Learn calls an exam\'s page.'],
+ ['Part 2, body','Each syllabus broken into its learning objectives, its concepts and its readings.','Each exam\'s learning objectives, with the concepts and readings they name.','"its … its … its" is a three-beat rhythm that reads as generated.'],
+ ['Part 2, figure','55 syllabus pages','55 study guides','Glossary: the reader knows an exam\'s page as its study guide.'],
+ ['Part 2, figure','800 source documents','800 resources','Glossary: Resources is the shelf\'s name.'],
+ ['Part 2, figure','4,400 practice questions','4,000 practice questions','4,426 question files, but 352 are off the syllabus and kept out of quizzes. Rule 1: every sentence is a claim. A figure in a film also goes stale; the page could add "as of December 2026".'],
+ ['Part 2, caption','One exam in focus','Add your exam','Glossary: "exam in focus" is never written on screen. Taking an exam on is "Add an exam".'],
+ ['Part 2, body','Pick the one you\'re sitting, and every screen opens on it.','Today, the study guide and Practice open on the exam you add.','"Every screen" overclaims, and the glossary\'s verb is add, not pick. Naming the screens is concrete.'],
+ ['Part 3, caption','Every objective, opened up','The syllabus, word for word','A clever title for a plain fact. The fact is that the syllabus is transcribed as the examining body wrote it.'],
+ ['Part 3, body','The syllabus as the CAS and SOA write it. Every concept it names is a page: the definition, the formula, a worked example.','Tap a concept the syllabus names, and its definition, formula and a worked example open over the study guide.','A colon reveal into a rule of three. The new line says what the viewer is watching happen.'],
+ ['Part 3, screen','45–55%','45–55% of the exam','Glossary: an objective\'s weight is "23–30% of the exam", as the syllabus prints it.'],
+ ['Part 4, caption','Practice that explains itself','Check each answer as you go','Things don\'t act like people. "Check" is the button\'s own name, and "As you go" is the setting.'],
+ ['Part 4, body','Check each answer as you go, with the working beside it. Miss one and a similar question is ready.','Press Check and your answer is marked, with the working under it. Miss one, and Try a similar one gives you another on the same concept.','Glossary: the button is "Try a similar one". It only appears when another question exists, so "gives you" describes the button, not a promise.'],
+ ['Part 4, screen','"Correct" over the explanation','The chosen row filled green with a tick, read as "Your answer, correct", then the explanation','The app has no "Correct" heading (AnswerFeedback.tsx). Show what the app draws.'],
+ ['Part 4, caption','See what moved','Level up each concept','Vague, like "See what\'s sticking", which the log rejected. The title names the thing: levels.'],
+ ['Part 4, body','Every concept climbs the ladder: New, Level 1, 2 and 3. Your first right answer collects a concept\'s flashcard.','Right answers move a concept from New to Level 1, 2 and 3. The first one collects its flashcard.','"Ladder" names two things (see Part 2), and the colon introduces a list.'],
+ ['Part 5, caption','Tomorrow, it comes back','Your misses come back tomorrow','"It" names nothing. The film\'s concept was answered right, so the reliable thing to come back is the misses: Fix mistakes goes first.'],
+ ['Part 5, body','Today builds one session to fit your time: what you missed, the next concepts on your syllabus, and what you\'re starting to forget.','Choose a session length. Today\'s session starts with the questions you missed, then new concepts, then review.','A colon into a list of three. Glossary: "session length". The order is the app\'s: Fix mistakes, Learn, Review.'],
+ ['Part 5, screen','"Done for today" and "12 of 12 answered" in a panel','A tick in the card\'s header, and each step struck through as Fixed, Learned and Reviewed','Neither line is in the app. The card ticks its header (SessionCard.tsx) and the glossary names the finished steps.'],
+ ['Part 6, caption and body','Watch the syllabus fill in. Every concept you level up counts toward its objective, weighted as the exam weights it.','See how much of the syllabus you\'ve covered. Syllabus adds up your concept levels, weighted the way the exam weights each objective. 100% means every concept is at Level 3.','Define a number by what 100% means (decisions log, 2026-11-02, the wording the maintainer picked). "Syllabus" is the figure\'s name.'],
+ ['Part 6, screen','B. Estimating Claim Liabilities','B. Estimating Claim Liabilities (Reserving)','A syllabus heading is transcribed as written, never shortened.'],
+ ['Part 7, body and legend','Every page and question carries its fact-check record: what it was checked against, when, and what is still open. Legend: "Written since the check".','Turn on Fact Check, and a page shows which sentences were checked against the source and which weren\'t. Legend: "Not checked".','"Carries" is personification and the list is three beats. "Every page" reads as every page is checked, but most concept pages read Not fact checked. The app\'s legend says "Not checked" (FactCheckLayer.tsx).'],
+ ['Part 8, body','Your assistant searches the notes, draws questions without their answers, then marks yours.','Add Actuarial Notes as a connector, and Claude or ChatGPT can quiz you from the question bank and mark your answer against the official solution.','A rule of three, and it names the assistants, as the glossary does when the connector serves both.'],
+ ['Part 8, screen','get_practice_questions, check_answer','Actuarial Notes: practice questions; Actuarial Notes: check answer','No code words: a tool\'s call name never reaches a reader.'],
+ ['Part 8, screen','A question written for the film','A real Exam 5 question from the bank, with its real answer','The connector only returns bank questions, so a made-up one shows an output the tool can\'t give.',1],
+ ['End card','Today\'s session is free. SOA, CAS and CIA exams.','Today\'s session is free.','A hand-typed list goes stale, and every CIA exam is In Development with no questions yet. The second line is a fragment.'],
+ ['Voiceover, Part 1','Actuarial Notes puts it in one place.','Actuarial Notes breaks each syllabus into its concepts, describes the readings and works through the past papers.','"Puts it in one place" overclaims for textbooks the app only describes.'],
+ ['Voiceover, Part 2','Pick the exam you are sitting, and the whole app opens on it.','Add the exam you\'re sitting, and Today, the study guide and Practice open on it.','As the caption: add, not pick, and name the screens.'],
+ ['Voiceover, Part 4','Practice checks each answer and explains it.','Each answer is marked as you go, with the working beside it.','Things don\'t act like people.'],
+ ['Voiceover, Part 5','Tomorrow, Today brings it back. One session sized to the time you have…','Tomorrow, the questions you missed come first. Today fits one session to the length you choose: Fix mistakes, then Learn, then Review.','"Tomorrow, Today" is wordplay that stumbles aloud, and "it" names nothing.'],
+ ['Voiceover, Part 6','And you can see it adding up.','The Syllabus figure adds up your levels. 100% means every concept is at Level 3.','Define the number; "it adding up" is vague.'],
+ ['Voiceover, Part 7','And every page shows how it was checked: against which source, when, and anything still open.','Turn on Fact Check, and a page shows which sentences were checked against the source.','The same overclaim and rule of three as the caption.'],
+];
+$('#cr').innerHTML='<div class="h"><span>Where</span><span>Now</span><span>Suggested</span><span>Why</span></div>'+CR.map(([w,o,n,y,c])=>`<div><span class="w">${w}${c?'<em>Your call</em>':''}</span><span class="o">${o}</span><span class="n">${n}</span><span class="y">${y}</span></div>`).join('');
 const sbs=$$('#scrub i b'),pbtn=$$('#parts button');
 
 let T=0,playing=true,last=null,cur=-1;

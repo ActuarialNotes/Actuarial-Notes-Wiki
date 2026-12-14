@@ -150,8 +150,14 @@ function WikiExamPage() {
   const pageId = useMemo(() => examPageIdFromFile(examFileName), [examFileName])
   const { exams: myExams, loading: examsLoading } = useExamInFocus()
   const isMine = addressFocus(pageId, myExams) !== null
+  // Once per arrival: an exam added or chosen while this page is open (the
+  // switcher's Add an exam) is the focus from then on, so the page must not
+  // put its own exam straight back when the focus moves.
+  const claimedRef = useRef<string | null>(null)
   useEffect(() => {
-    if (!examsLoading && isMine && focusId !== pageId) setFocusId(pageId)
+    if (examsLoading || !isMine || claimedRef.current === pageId) return
+    claimedRef.current = pageId
+    if (focusId !== pageId) setFocusId(pageId)
   }, [examsLoading, isMine, focusId, pageId, setFocusId])
 
   // The wiki exam id (`p-1`, `5-1`, `mas-i`) — how the syllabus link is keyed.

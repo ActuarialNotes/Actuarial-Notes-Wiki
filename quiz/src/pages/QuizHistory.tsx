@@ -4,7 +4,7 @@
 // on a wide screen and grouped by day on a phone. A row opens the quiz's
 // results screen again (pages/QuizHistoryResult.tsx).
 
-import { useMemo } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
 import { PaperResultBar } from '@/components/practice/PaperPopup'
@@ -39,6 +39,7 @@ import {
   SPAN_FILTERS,
   summarize,
   type HistoryEntry,
+  type HistoryFilters,
   type StateCounts,
 } from '@/lib/quizHistory'
 import { upgradePath } from '@/lib/upgradeBenefits'
@@ -79,11 +80,56 @@ function Locked({ signedIn }: { signedIn: boolean }) {
 
 export default function QuizHistory() {
   usePageLabel('Quiz history')
+  const [params, setParams] = useSearchParams()
+  const filters = filtersFrom(params)
+  return (
+    <div className={cn(GROUND, 'min-h-full')} data-testid="quiz-history">
+      <div className="mx-auto flex w-full max-w-5xl flex-col px-5 pb-12 pt-3 lg:px-8 lg:pt-8">
+        <PracticeHeader title="Quiz history" />
+        <QuizHistoryBody
+          filters={filters}
+          onFilters={next => setParams(filtersInto(params, next), { replace: true })}
+          pageKey={`quiz-history:${params.toString()}`}
+        />
+      </div>
+    </div>
+  )
+}
+
+/**
+ * A row's way into a quiz's results: a link on the page, a button in the
+ * overlay on Today, which opens the results in place.
+ */
+function EntryLink({ id, onOpen, className, children, ...rest }: {
+  id: string
+  onOpen?: (id: string) => void
+  className?: string
+  children: ReactNode
+  'aria-label'?: string
+  'data-testid'?: string
+  tabIndex?: number
+}) {
+  if (onOpen) {
+    return <button type="button" onClick={() => onOpen(id)} className={cn('w-full text-left', className)} {...rest}>{children}</button>
+  }
+  return <Link to={historyResultPath(id)} className={className} {...rest}>{children}</Link>
+}
+
+/**
+ * Everything under the title: the filters, the figures and the rows. The page
+ * keeps the filters in its address; the overlay on Today keeps them itself.
+ */
+export function QuizHistoryBody({ filters, onFilters, pageKey, onOpen }: {
+  filters: HistoryFilters
+  onFilters: (next: HistoryFilters) => void
+  /** Keeps how far the list was opened, per list and filter choice. */
+  pageKey: string
+  /** Opens a quiz's results in place; without it a row is a link to its page. */
+  onOpen?: (id: string) => void
+}) {
   const { user, loading: authLoading } = useAuth()
   const { isPro, loading: subLoading } = useSubscription()
   const { active } = useExamInFocus()
-  const [params, setParams] = useSearchParams()
-  const filters = filtersFrom(params)
   const unlocked = !!user && isPro
 
   const examLabel = active ? questionExamLabel(active) : null
@@ -101,12 +147,11 @@ export default function QuizHistory() {
   )
   const summary = useMemo(() => summarize(rows), [rows])
   const columns = useMemo(() => scoreColumns(rows), [rows])
-  const paged = usePagedList(rows, `quiz-history:${params.toString()}`)
+  const paged = usePagedList(rows, pageKey)
   const states = useHistoryStates(user?.id ?? null, paged.shown.map(e => e.id))
   const now = new Date()
 
-  const setFilters = (patch: Partial<typeof filters>) =>
-    setParams(filtersInto(params, { ...filters, ...patch }), { replace: true })
+  const setFilters = (patch: Partial<HistoryFilters>) => onFilters({ ...filters, ...patch })
 
   const showExam = allExams
 
@@ -114,10 +159,7 @@ export default function QuizHistory() {
     [showExam ? e.exam : null, e.detail].filter(Boolean).join(' · ')
 
   return (
-    <div className={cn(GROUND, 'min-h-full')} data-testid="quiz-history">
-      <div className="mx-auto flex w-full max-w-5xl flex-col px-5 pb-12 pt-3 lg:px-8 lg:pt-8">
-        <PracticeHeader title="Quiz history" />
-
+      <>
         {authLoading || subLoading ? (
           <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading" /></div>
         ) : !unlocked ? (
@@ -215,10 +257,10 @@ export default function QuizHistory() {
                             <span className="block text-[13px]">{clockLabel(e.at)}</span>
                           </td>
                           <td className="border-b border-border px-3 py-3.5 align-middle">
-                            <Link to={historyResultPath(e.id)} className={cn('block rounded-sm', FOCUS)}>
+                            <EntryLink id={e.id} onOpen={onOpen} className={cn('block rounded-sm', FOCUS)}>
                               <span className="block font-semibold group-hover:underline">{e.title}</span>
                               {detailLine(e) && <span className="block text-[13px]">{detailLine(e)}</span>}
-                            </Link>
+                            </EntryLink>
                           </td>
                           <td className="border-b border-border px-3 py-3.5 text-right align-middle tabular-nums">{e.questions}</td>
                           <td className="border-b border-border px-3 py-3.5 align-middle">
@@ -229,14 +271,15 @@ export default function QuizHistory() {
                             {e.seconds === null ? '—' : hoursMinutes(e.seconds)}
                           </td>
                           <td className="border-b border-border px-3 py-3.5 text-right align-middle">
-                            <Link
-                              to={historyResultPath(e.id)}
+                            <EntryLink
+                              id={e.id}
+                              onOpen={onOpen}
                               aria-label={`Open the results of ${e.title}, ${dayLabel(e.at, now)} ${clockLabel(e.at)}`}
                               className={cn('inline-flex h-9 w-9 items-center justify-center rounded-full', FOCUS)}
                               tabIndex={-1}
                             >
                               <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                            </Link>
+                            </EntryLink>
                           </td>
                         </tr>
                       ))}
@@ -252,8 +295,9 @@ export default function QuizHistory() {
                       <ul className={cn(OUTLINE_TILE, 'flex flex-col divide-y divide-border overflow-hidden')}>
                         {group.entries.map(e => (
                           <li key={e.id}>
-                            <Link
-                              to={historyResultPath(e.id)}
+                            <EntryLink
+                              id={e.id}
+                              onOpen={onOpen}
                               data-testid="quiz-history-entry"
                               className={cn('flex items-center gap-3 px-4 py-3.5', FOCUS, 'focus-visible:ring-inset')}
                             >
@@ -269,7 +313,7 @@ export default function QuizHistory() {
                                 </span>
                               </span>
                               <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-                            </Link>
+                            </EntryLink>
                           </li>
                         ))}
                       </ul>
@@ -282,7 +326,6 @@ export default function QuizHistory() {
             )}
           </>
         )}
-      </div>
-    </div>
+      </>
   )
 }

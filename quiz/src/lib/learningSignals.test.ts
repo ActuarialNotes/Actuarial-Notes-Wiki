@@ -142,13 +142,17 @@ describe('reminder attribution', () => {
 
   // The edge function can't import from quiz/src, so its links are held to the
   // table here by reading its source — the same contract as dailyEmail.ts.
-  it('every link the daily email sends to the app carries a known utm_source', () => {
-    const source = readFileSync(
-      resolve(__dirname, '../../../supabase/functions/daily-plan-email/index.ts'),
-      'utf8',
-    )
-    const match = source.match(/utm_source=([a-z-]+)/)
-    expect(match).not.toBeNull()
-    expect(REMINDER_SOURCES[match![1]]).toBe('email')
-  })
+  it.each(['daily-plan-email', 'exam-countdown-email'])(
+    'every link the %s function sends to the app carries a known utm_source',
+    fn => {
+      const source = readFileSync(
+        resolve(__dirname, `../../../supabase/functions/${fn}/index.ts`),
+        'utf8',
+      )
+      const sources = [...source.matchAll(/utm_source=([a-z-]+)/g)].map(m => m[1])
+      expect(sources.length).toBeGreaterThan(0)
+      for (const s of sources) expect(REMINDER_SOURCES[s]).toBe('email')
+      expect(sources).toContain(fn)
+    },
+  )
 })

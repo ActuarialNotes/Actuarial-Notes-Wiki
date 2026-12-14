@@ -109,6 +109,7 @@ An item is ✅ only when all of the following are true:
 | **Actuarial Tools**: 32 calculators + 3 data sources | People and agents | ✅ live at `/tools` (calculators) and `/data-sources` (one catalogue of values, tables and documents since 2026-11-15), and over MCP | `TOOLS_ENABLED` | §4.5; `actuarial-tools.md` |
 | **Workflows** (was Cowork, its own mode until 2026-11-14; Data Sources' sources and documents opened to everyone on 2026-11-14). The work product since 2026-11-29 (A14) | Practitioners | 🟡 Preview, one approved account; to be shown to everyone as *In Development* (A15) | `COWORK_ENABLED` + `PREVIEW_APPROVED_EMAILS` (`workflowsAccess.ts`) | §4.5; `cowork.md`, `workflows.md`, `cowork-source-inventory.md` |
 | **Projects**: the PCPA simulator | PCPA candidates (Pro) | ✅ live, 3 briefs, Pro only | — | `pcpa-project.md` |
+| **Team projects**: student teams on a partner's real project, by cohort (A16) | Program cohorts (membership, not Pro) | 🟡 Phases 1 and 2 built (the hub, shared code, the team's edits), off until a build sets it; the first project is Hamilton flood coverage | `TEAM_PROJECTS_ENABLED` | `team-projects.md` |
 | **Quiz Battle** | Candidates | ✅ live | — | `quiz-battle.md` |
 | **Concept Craft** | Candidates | ✅ live. Its relation labels are AI-written and not yet reviewed | — | `concept-craft.md` |
 | **Store** and Gem Shop | Candidates | ✅ live. Sells nothing; links to sellers | — | `store.md` |
@@ -456,6 +457,20 @@ order below stands.
 ### 3.4 Proposed (not yet ranked)
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
+
+- **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14; Phase 2 built 2026-12-14).** Student teams working a
+  partner's real project, program → cohort → project, access by cohort membership through an invite
+  code, never Pro, held by row-level security. Built: the model (`lib/teamProjects.ts`), the
+  migration and its SQL tests, the cohort and project pages (Overview, Tasks, Code, Data,
+  Deliverables, Team, Brief), and a **Code** view that is the PCPA workspace on files the team
+  shares (`team_files`), whose import takes scripts and only data from a public source, logged in
+  `public/SOURCES.md`. No brief or seed is committed; `quiz/scripts/team-seed.mjs` loads one kept
+  elsewhere. Phase 2 is the team's edits from the app (`components/team/TeamEdits.tsx`): task
+  status and assignees, the weekly update, deliverable links (and a mentor's and the lead
+  mentor's review steps), data request dates and milestones, which the team marks ready and only
+  the lead mentor records as reviewed by the partner. `20261216_team_projects_edits.sql` adds the
+  rules as triggers, each tested both ways in `supabase/tests/team_projects.sql`. Next: Phase 3,
+  the project's toolkit of Tools, and a teammate's edits shown while a view is open.
 
 - **L37: the CAS's new question formats (proposed 2026-12-12).** Since the October/November 2023
   exams the CAS sets seven item types (the SOBE): Multiple Choice, Multiple Selection, Point and
@@ -1363,11 +1378,12 @@ Subplans: `daily-plan-email.md`, `daily-podcast.md`, `leagues.md`, `seo.md`,
 | G1 | Confirm the daily email sends | 🟢 built; live state unknown | **Now** | Maintainer: Resend, the secrets, the smoke test. Record the outcome in the doc. |
 | G10 | **The daily podcast** (Pro) | 🟢 built 2026-11-02; nothing recorded yet | Now | `daily-podcast.md`. Today's Study Plan read aloud: each concept's definition, two formulas, a few bullets, *The idea* and first exam trap, from its page through the Listen pipeline, with fixed links between (no model). Clips are shared and named by script hash; the browser joins them into one track. Played from the plan card and the email's Listen button; keeps playing across the app and on the lock screen. Kokoro-82M (`af_heart`) records nightly in Actions. Maintainer: apply the bucket migration and run the workflow once. Next: ElevenLabs (D35), a personal intro, an RSS feed. |
 | G13 | **Grow where the buyers come from: the CAS and DISC study guides** | 🟡 step 1 ✅ 2026-12-14 | **Now** | `cas-disc-growth.md`. The maintainer's direction: both paying customers are CAS candidates, one from a DISC guide found on Google. Step 1: the renamed requirements' old addresses (the DISC guides' among them) answered 404; they now redirect (`movedSyllabusPages`). Next: Search Console (G2), the DISCs and CAS exams first in Phase R, the usage report by body, a DISC landing's way into practice, CAS question pages named as candidates search, more DISC-DA questions. Review at ten paying customers. |
+| G12 | The exam countdown email: bring early planners back at 60 days | 🟢 built 2026-12-14; dry run only | Next | `exam-countdown-email.md`. One email per exam date to an account that set its date more than 60 days ahead and hasn't practiced since signing up, when the exam is 7 to 60 days away, linking to Today on that exam. Eight such accounts on 2026-12-14, five already inside 60 days. Maintainer: apply `20261214_exam_countdown_email.sql`, read a dry run, settle D47, set `EXAM_COUNTDOWN_EMAIL_LIVE=on`. Measured by `reminder_opened` / `reminder_session`. |
 | G2 | SEO outside the repo | ⬜ | **Now** (G13) | A path-preserving `wiki.actuarialnotes.com` redirect (today it sends every path to the home page); submitting the sitemap.  Also `VERCEL_DEEP_CLONE=true` on the Vercel project, so every sitemap entry gets its `lastmod` (a shallow clone dates only the last few commits' pages). |
 | G8 | Search: question pages, real 404s, a dated sitemap | ✅ 2026-10-30 | — | Every served question has a page of its own, `/wiki/question/<id>` (stem, options, parts — the answer behind a click into the quiz; `lib/seoQuestions.ts`); a missing exam, concept, resource or question URL answers 404, not a 200 soft 404; sitemap entries carry `lastmod` from git. See `seo.md`. |
 | G11 | Search visitors answer first, then give their exam date | 🟢 built 2026-12-11; nothing measured yet | Next | The 2027 business plan's first recommendation: only 8% of Google visitors started a quiz. A question page was already answered in place (G8); a visitor's first answer there is now followed by **When is your exam?** under the solution (`components/question/ExamDateAsk.tsx`, `lib/examDateAsk.ts`), which adds the exam with its date (or fills in the date) without leaving the question. Measured by `question_page_answered`, `exam_date_asked`, `exam_date_set` and `exam_date_skipped`, which the usage report reads for Google landings on a question page (`usage-report.md`). Next: a month of data against the 8% baseline; mark `question_page_answered` and `exam_date_set` as key events in GA4. |
 | G3 | The GA4 admin checklist | ⬜ checked 2026-10-19: steps 1, 2, 5, 6 not done | Next | 8 manual steps in `analytics-and-monitoring.md`. The audit (`analytics-audit-2026-10-19.md`) found history-change page views still on (~47% of page views are duplicates), the Internal Traffic filter in Testing (internal devices are 66% of engagement time), and no custom definitions or key events. Steps 3, 4, 7, 8 can't be read through the API. |
-| G4 | Monetization packaging | 🟡 "Pro" rename; Today's Study Plan is Pro-only | Later | Stripe hasn't changed since July. Waits on D13. Rule: never paywall the core retrieval loop. Was P4.3. |
+| G4 | Monetization packaging | 🟡 "Pro" rename; Today's Study Plan is Pro-only, previewed on Today to a free reader whose exam is within 60 days (2026-12-14, `lib/planPreview.ts`; events `plan_preview_shown` / `plan_preview_clicked`) | Later | Stripe hasn't changed since July. Waits on D13. Rule: never paywall the core retrieval loop. Was P4.3. |
 | G5 | Referrals | 🅿️ | Parked | Was P4.2. Comes back once the gem economy's metrics (§7) are actually read. |
 | G6 | Leagues' deliberate deferrals | ⬜ | Later | Realtime boards, study-group leagues, league history. Leagues are *Coming soon* since 2026-11-30 and will reopen as cohorts with classes (X14, D40). |
 | G7 | README is stale | ✅ 2026-10-17 | — | The exam table follows `examStatus.ts` (MAS-I, 7 and the DISCs complete; the SOA exams past FM listed as in development), and the counts are current (43 exam pages, ~1,400 concepts, ~750 sources, 3,300+ questions). |
@@ -1469,6 +1485,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D44 | Move the vault's faked matching questions to the new type (stales their fact check) | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **yes** for the CAS banks that list matching (7); no for ATPA and PA |
 | D45 | Accept a percentage typed as a decimal; keep writing ordering questions for SOA and CAS banks | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **no, and no** (existing ones stay) |
 | D46 | Build Enhanced Matching as plain matching until the CAS's samples show the difference | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **yes** |
+| D47 | Send the **exam countdown email** to accounts that never opted into email (one email per exam date the reader set, one-click opt-out; CASL / CAN-SPAM) | `exam-countdown-email.md` | G12 | Don't send: the function runs as a dry run until `EXAM_COUNTDOWN_EMAIL_LIVE=on` |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason

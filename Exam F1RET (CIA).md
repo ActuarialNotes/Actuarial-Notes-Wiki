@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:063df1cca05db93a736c28cb843c77a8a658143517f0f05f797745cd3782d8b2
+  content_hash: sha256:afd8dc644e548f1cf8e13bc6d3ec58cd9a39dc37bac5cf6dc076c4e3a2c45ce4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,13 +25,15 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main provisions, principles, regulation, professional standards, governance, and techniques of funding and administration applicable to retirement benefits.
->
 > 2. Apply these principles and techniques within the context of pension plans.
->
 > 3. Evaluate hypothetical scenarios, including using judgment to assess the implications of possible actions and to develop appropriate proposals or recommendations relating to the funding and administration of pension plans.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA’s learning management system. The ranges of weights (expressed in parentheses) attached to the examination topics further below apply to most of exams administered. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 

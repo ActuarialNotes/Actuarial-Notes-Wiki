@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:53429422db92651e9964731597ba473c7fb1e124d7fd14450c43b9e49c83e180
+  content_hash: sha256:6ae03d6ab4d8cd1551d1840effd54e1bce632f2f3f2b9507eadb88660d43d26d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,13 +25,15 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main principles and techniques of financial reporting relevant to retirement benefits.
->
 > 2. Apply these principles and techniques within the context of pension plans.
->
 > 3. Evaluate hypothetical scenarios, including using judgment to assess the implications of possible actions and to develop appropriate proposals or recommendations relating to financial reporting of pension plans.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA’s learning management system. The ranges of weights (expressed in parentheses) attached to the examination topics further below apply to most of exams administered. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 

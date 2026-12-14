@@ -192,6 +192,11 @@ concept's row stays lit (canvas: `Open`). The reader's footer is Previous, **Pra
 - **Free plan** (`Free`): the same card and the same session (R1). Under it one outlined row,
   a lock, "Pace my plan to Jan 14" and a Pro tag, leading to Upgrade. The Analytics tile shows
   a lock and a Pro tag in place of the figure. There are no other upsells on the screen.
+  **Within 60 days of the exam** (decided 2026-12-14) the row is replaced by a preview of
+  Today's Study Plan under the session card: the plan the app builds for the reader, its pace
+  ("2 new concepts a day, ready by Jan 14"), today's concepts by name, the next 7 days as bars,
+  and an outlined **Follow this plan with Pro** to Upgrade (`lib/planPreview.ts`,
+  `components/today/PlanPreviewCard.tsx`). The session itself stays the free one.
 
 ### 4.3 How the session is built
 

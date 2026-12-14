@@ -3,7 +3,8 @@ import { PLACEHOLDER, signIn } from './fixtures/signedIn'
 
 // Analytics is Pro. A free account sees its tile locked, with a way to
 // upgrade, and none of its answers are read for it. The daily session itself
-// is free; the one other mention of Pro on Today is the pacing row.
+// is free; with the exam 33 days away, the other mention of Pro on Today is the
+// preview of Today's Study Plan (lib/planPreview.ts), in place of the pacing row.
 
 test.use({ viewport: { width: 390, height: 844 } })
 
@@ -21,7 +22,9 @@ test('a free account sees Analytics locked, and nothing is read for it', async (
   await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
   const tile = page.getByRole('link', { name: 'Analytics, a Pro feature' })
   await expect(tile).toBeVisible()
-  await expect(page.getByRole('link', { name: /Pace my plan to Dec 3/ })).toBeVisible()
+  await expect(page.getByTestId('today-plan-preview')).toBeVisible()
+  await expect(page.getByTestId('plan-preview-upgrade')).toHaveAttribute('href', '/upgrade?for=plan')
+  await expect(page.getByRole('link', { name: /Pace my plan/ })).toHaveCount(0)
   await page.screenshot({ path: 'test-results/analytics-locked.png' })
   expect(answersRead).toBe(0)
   await tile.click()

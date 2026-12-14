@@ -12,7 +12,7 @@
 
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Calculator, FlaskConical, Workflow as WorkflowIcon } from 'lucide-react'
+import { Calculator, FlaskConical, Users, Workflow as WorkflowIcon } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { StepBar } from '@/components/apply/StepBar'
 import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
@@ -31,7 +31,12 @@ import { useWorkflows } from '@/hooks/useWorkflows'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { openAttempts, projectsCount, recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
-import { TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
+import { TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
+import { useTeamProjects } from '@/hooks/useTeamProjects'
+import { ProgressBar } from '@/components/team/TeamParts'
+import {
+  cohortRoute, homeCohort, nextLine, ownProjectId, progressLabel, projectMilestones, projectProgress, teamProjectRoute,
+} from '@/lib/teamProjects'
 import { attemptRoute, visibleTo } from '@/lib/pcpaAttempt'
 import { CATALOGUE_TOOLS } from '@/lib/toolCatalogue'
 import { toolConcept, toolsForExam } from '@/lib/toolExam'
@@ -39,6 +44,34 @@ import { readRecent } from '@/lib/toolRecent'
 import { toolBySlug, toolPath } from '@/lib/tools'
 import { libraryWorkflows } from '@/lib/workflowLibrary'
 import { cn } from '@/lib/utils'
+
+/**
+ * A team project the reader is on (docs/team-projects.md): drawn only for a
+ * member of a cohort, so for everyone else Apply is unchanged. The way in for
+ * a new student is the invite link their lead mentor sends.
+ */
+function TeamProjectsCard() {
+  const { userId, ready, data } = useTeamProjects()
+  if (!ready || !userId) return null
+  const cohortId = homeCohort(data.memberships, userId)
+  const cohort = cohortId ? data.cohorts.find(c => c.id === cohortId) : undefined
+  if (!cohortId || !cohort) return null
+  const program = data.programs.find(p => p.id === cohort.programId)
+  const ownId = ownProjectId(data.memberships, userId, cohortId)
+  const project = ownId ? data.projects.find(p => p.id === ownId) : undefined
+  const progress = project ? projectProgress(project, data.state) : null
+  return (
+    <PlaceCard to={cohortRoute(cohortId)} icon={Users} title="Community Projects" count={program ? `${program.name} ${cohort.term}` : cohort.term} testId="apply-team">
+      {project && progress && (
+        <Link to={teamProjectRoute(cohortId, project.id)} className={cn('flex flex-col gap-2 rounded-lg', FOCUS)} data-testid="apply-team-project">
+          <span className="truncate text-base font-semibold">{project.title}</span>
+          <span className="text-[13px]">{nextLine(projectMilestones(cohort, project), Date.now())}</span>
+          <ProgressBar progress={progress} label={progressLabel(progress)} />
+        </Link>
+      )}
+    </PlaceCard>
+  )
+}
 
 function ProjectsCard({ examKey }: { examKey: string }) {
   const { user } = useAuth()
@@ -142,6 +175,7 @@ export default function Apply() {
     <div className={cn(GROUND, 'min-h-dvh')}>
       <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10">
         <h1 className="px-2 pb-3 text-[28px] font-bold tracking-tight">Apply</h1>
+        {TEAM_PROJECTS_ENABLED && <TeamProjectsCard />}
         {activeKey && hasProject
           ? <ProjectsCard examKey={activeKey} />
           : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} />}

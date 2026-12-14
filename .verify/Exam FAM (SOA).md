@@ -90,3 +90,9 @@ created: 2026-10-09
 - checks_run: Repointed to the February 2027 syllabus: SOURCES fam-1 (scripts/syllabus_extract.py) and examPdfLinks.ts set to the 2027-2 PDF; syllabus_extract.py --wiki-id fam-1 re-extracted .syllabus/fam-1/syllabus.json (git diff: only sitting, source_url, source_sha256, extracted_at changed); syllabus_write.py fam-1 re-rendered the page (git diff: only the four syllabus: block lines changed, body byte-identical); syllabus_write --all --check clean; syllabus_lint 0 errors; examCatalog.test.ts 753/753 pass.
 - sources_checked: SOA, February 2027 syllabus PDF for FAM, all pages, sha256:da98474b74b0a9e9153b8ce198f30195dfbe394b3e300e785e58f12663b447e4 — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-2-fam-syllabus.pdf
 - note: Verified high against the February 2027 FAM syllabus, the next sitting. Metadata-only re-render; words, weights, objectives and readings unchanged from the verified version.
+
+## [C-009] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- date: 2026-12-14
+- note: Layout-only edit (syllabus_write.py + scripts/syllabus_about.json): the About the exam note is divided under bold labels and its paragraphs regrouped; the syllabus's words are unchanged except for extraction debris (a sentence split mid-line joined, run-in headings bolded, a stray footnote marker removed). Re-checking against the same source should restore verified.

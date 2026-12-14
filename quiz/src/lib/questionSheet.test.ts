@@ -4,8 +4,9 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { parseQuestion } from './questionParser'
 import {
-  cellAddress, clampDockWidth, columnWidths, clampWindowRect, defaultWindowRect, formulaFunctions, insertAtCaret,
-  markdownTables, offListCells, offListFunctions, parseCell, partWantsSheet, questionMarkdown, questionWorkbook, shownValue,
+  cellAddress, cellAt, clampDockWidth, columnWidths, clampWindowRect, defaultWindowRect, formatStat, formulaFunctions,
+  gridStarts, insertAtCaret, markdownTables, offListCells, offListFunctions, parseCell, partWantsSheet, phoneRowCount,
+  questionMarkdown, questionWorkbook, rowHeights, selectionStats, shownValue, wrappedLines,
 } from './questionSheet'
 import type { RichCell } from './project/sheetFile'
 import pearsonVue from '../data/pearsonVueFunctions.json'
@@ -164,6 +165,83 @@ describe('columnWidths', () => {
   it('still knows a caption once the editor has saved it', () => {
     const saved = { version: 1 as const, sheets: [{ name: 'Sheet1', rows: [[{ v: 'A very long caption over the table', bl: 1 }], ['AY', 'Ult'], [2013, 220]] }] }
     expect(columnWidths(saved)[0]).toBe(73)
+  })
+})
+
+describe('the question’s data on a phone', () => {
+  // cas5-2019f-q13, the table a reader sent a screenshot of.
+  const ILF = `Given the following information:
+
+| Policy Limit | Claims | % of Claims at Policy Limit |
+|---|---|---|
+| \\$50,000 | 145 | 100% |
+| \\$100,000 | 550 | 60% |
+| \\$200,000 | 875 | 40% |
+
+Calculate the indicated increased limit factor for the \\$200,000 limit.`
+
+  it('leaves out a lead-in that names nothing', () => {
+    const rows = questionWorkbook([ILF]).sheets[0].rows
+    expect((rows[0][0] as RichCell).v).toBe('Policy Limit')
+    expect(markdownTables('You are given the following data:\n\n| a |\n|---|\n| 1 |')[0].caption).toBeNull()
+    // A real caption stays.
+    expect(markdownTables('**Paid Claims**\n\n| a |\n|---|\n| 1 |')[0].caption).toBe('Paid Claims')
+  })
+
+  it('wraps a long heading instead of widening its column', () => {
+    const book = questionWorkbook([ILF])
+    const heading = book.sheets[0].rows[0][2] as RichCell
+    expect(heading.tb).toBe('2')
+    expect((book.sheets[0].rows[0][0] as RichCell).tb).toBeUndefined()
+    const widths = columnWidths(book)
+    expect(widths[2]).toBe(130)
+    const heights = rowHeights(book, widths)
+    expect(heights[0]).toBeGreaterThan(19)
+    expect(heights[1]).toBeUndefined()
+  })
+
+  it('counts the lines a wrapped text takes', () => {
+    expect(wrappedLines('Claims', 130)).toBe(1)
+    expect(wrappedLines('% of Claims at Policy Limit', 130)).toBe(2)
+  })
+
+  it('opens with the question’s rows and a few spare', () => {
+    expect(phoneRowCount(questionWorkbook([ILF]))).toBe(8)
+    expect(phoneRowCount(questionWorkbook([STEM]))).toBe(12)
+    expect(phoneRowCount(questionWorkbook(['No tables.']))).toBe(8)
+  })
+
+  it('reads a typed figure the way a table’s is read', () => {
+    expect(parseCell('$1,200')).toMatchObject({ value: 1200, format: '"$"#,##0' })
+    expect(parseCell('15%')).toMatchObject({ value: 0.15, format: '0%' })
+  })
+})
+
+describe('what a selection adds up to', () => {
+  it('sums and averages the numbers and counts what is filled', () => {
+    expect(selectionStats([145, 550, 875])).toEqual({ count: 3, numbers: 3, sum: 1570, average: 1570 / 3 })
+    expect(selectionStats(['Claims', 145, null, ''])).toEqual({ count: 2, numbers: 1, sum: 145, average: 145 })
+  })
+
+  it('says nothing for one cell or an empty range', () => {
+    expect(selectionStats([145])).toBeNull()
+    expect(selectionStats([null, '', undefined])).toBeNull()
+  })
+
+  it('prints a figure without float noise', () => {
+    expect(formatStat(0.1 + 0.2)).toBe('0.3')
+    expect(formatStat(1570 / 3)).toBe('523.3333')
+    expect(formatStat(150695)).toBe('150,695')
+  })
+
+  it('finds the cell under a point of the grid', () => {
+    const x = gridStarts({ 0: 99, 1: 49 }, 2)
+    const y = gridStarts({ 0: 19, 1: 19, 2: 19 }, 2)
+    expect(x).toEqual([0, 100, 150, 151])
+    expect(cellAt(x, y, 120, 25)).toEqual({ row: 1, column: 1 })
+    expect(cellAt(x, y, 5, 5)).toEqual({ row: 0, column: 0 })
+    // Past the last row or column: held to it.
+    expect(cellAt(x, y, 999, 999)).toEqual({ row: 2, column: 2 })
   })
 })
 

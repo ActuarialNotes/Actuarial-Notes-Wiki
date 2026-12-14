@@ -89,8 +89,8 @@ import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import { FROM_SEARCH, examDisplayName, pathToEntryRef, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 
 /** The filters the Questions tab offers. Results span exams, so Exam is one of them. */
-const QUESTION_FACETS_SHOWN: readonly QuestionFacet[] = ['difficulty', 'type', 'source', 'exam', 'sitting']
-const QUESTION_FACETS_WITH_CONCEPT: readonly QuestionFacet[] = ['difficulty', 'type', 'concept', 'source', 'exam', 'sitting']
+const QUESTION_FACETS_SHOWN: readonly QuestionFacet[] = ['difficulty', 'type', 'source', 'exam', 'sitting', 'attempt']
+const QUESTION_FACETS_WITH_CONCEPT: readonly QuestionFacet[] = ['difficulty', 'type', 'concept', 'source', 'exam', 'sitting', 'attempt']
 
 
 /**
@@ -228,6 +228,8 @@ export default function Search() {
   const { levelOf } = useConceptLevels()
   const { byQuestionId: attempts, tracked } = useQuestionAttempts()
   const quizSettings = useQuizBuilderSettings('quiz')
+  // The Attempts filter reads the history; a signed-out reader has none.
+  const attemptLookup = tracked ? attempts : undefined
 
   const [index, setIndex] = useState<WikiIndexItem[]>([])
   const [indexLoading, setIndexLoading] = useState(true)
@@ -250,8 +252,8 @@ export default function Search() {
   // over, and what the results are narrowed from. Found once per query.
   const questionPool = useMemo(() => matchQuestions(questions, query), [questions, query])
   const results = useMemo(
-    () => runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, tools: SEARCH_TOOLS, focusTools }),
-    [query, index, questions, syllabi, focus, facets, onExams, questionPool, focusTools],
+    () => runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, attempts: attemptLookup, tools: SEARCH_TOOLS, focusTools }),
+    [query, index, questions, syllabi, focus, facets, onExams, questionPool, attemptLookup, focusTools],
   )
   const conceptExamOptions = useMemo(() => examFilterOptions(results.conceptPool), [results.conceptPool])
   const resourceExamOptions = useMemo(() => examFilterOptions(results.resourcePool), [results.resourcePool])
@@ -728,6 +730,7 @@ export default function Search() {
                   selection={facets}
                   onToggle={(facet, value) => update({ facets: toggleFacet(facets, facet, value) })}
                   facets={facets.concept.size > 0 ? QUESTION_FACETS_WITH_CONCEPT : QUESTION_FACETS_SHOWN}
+                  attempts={attemptLookup}
                 />
               </div>
               {questionsLoading ? (

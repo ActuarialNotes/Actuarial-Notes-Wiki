@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Four assessed awards as bars: $350,000, $120,000 and $40,000 above the threshold line, each with the $45,000 deductible hatched off its start so $305,000, $75,000 and $0 are paid, and the $18,000 claim below the line dashed, failing the threshold</title>
+  <title>Four assessed awards as bars: $350,000, $120,000 and $40,000 above the threshold line, each with the $45,000 deductible hatched off its start so $305,000, $75,000 and $0 are paid, and the $18,000 claim below the line dashed, failing the threshold; each row is named by its award</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -51,23 +51,24 @@ text {
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <text x="38.00" y="116.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">D</tspan></text>
-    <rect x="52" y="96" width="34.2" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="86.2" y="96" width="231.8" height="28" fill="var(--s1)"/>
-    <text x="202.10" y="116.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">$305,000</text>
-    <text x="38.00" y="192.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">C</tspan></text>
-    <rect x="52" y="172" width="34.2" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="86.2" y="172" width="57" height="28" fill="var(--s1)"/>
-    <text x="153.20" y="192.00" text-anchor="start" class="bold" style="font-size:14.4px">$75,000</text>
-    <text x="38.00" y="268.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">B</tspan></text>
-    <rect x="52" y="248" width="30.4" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="92.40" y="268.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text>
+    <text x="62.00" y="115.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$350k</tspan></text>
+    <rect x="70" y="96" width="33.3" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="103.3" y="96" width="225.7" height="28" fill="var(--s1)"/>
+    <text x="216.15" y="116.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">$305,000</text>
+    <text x="62.00" y="185.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$120k</tspan></text>
+    <rect x="70" y="166" width="33.3" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="103.3" y="166" width="55.5" height="28" fill="var(--s1)"/>
+    <text x="168.80" y="186.00" text-anchor="start" class="bold" style="font-size:14.4px">$75,000</text>
+    <text x="62.00" y="255.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$40k</tspan></text>
+    <rect x="70" y="236" width="29.6" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="109.60" y="256.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text>
     <line x1="28" y1="304" x2="332" y2="304" stroke="var(--s1)" stroke-width="3"/>
-    <text x="332.00" y="294.00" text-anchor="end" class="bold" style="font-size:14.4px">threshold</text>
-    <text x="38.00" y="346.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">A</tspan></text>
-    <rect x="52" y="326" width="13.68" height="28" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <text x="75.68" y="346.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text>
-    <line x1="86.2" y1="84" x2="86.2" y2="300" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="92.20" y="80.00" text-anchor="start" class="bold" style="font-size:14.4px">deductible</text>
+    <text x="332.00" y="294.00" text-anchor="end" class="bold" style="font-size:14.4px">meets threshold</text>
+    <text x="332.00" y="326.00" text-anchor="end" class="bold" style="font-size:14.4px">fails</text>
+    <text x="62.00" y="349.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$18k</tspan></text>
+    <rect x="70" y="330" width="13.32" height="28" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="93.32" y="350.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text>
+    <line x1="103.3" y1="84" x2="103.3" y2="278" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="109.30" y="80.00" text-anchor="start" class="bold" style="font-size:14.4px">deductible</text>
   </g>
 </svg>

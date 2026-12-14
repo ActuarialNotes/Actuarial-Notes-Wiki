@@ -68,15 +68,23 @@ RATE_PIECES = [("losses", PP, "losses $360"),
                ("profit", PROF * IND_RATE, "profit 5%")]
 
 
-def _rate_column(f, solid: set[str]):
+def _rate_column(f, solid: set[str], short_losses: bool = False):
     """The indicated rate as one column cut into its four pieces; the pieces in
-    `solid` are ink, the rest outline. Labels sit to the right of each piece."""
+    `solid` are ink, the rest outline. Labels sit to the right of each piece.
+
+    `short_losses` draws the $360 of losses shorter than its share, with a break
+    across it, so the pieces above it are drawn larger: the $25 fixed expense is
+    otherwise a sliver at phone width."""
     x0, w, base, top = 92, 92, 366, 104
     k = (base - top) / IND_RATE
+    loss_h = PP * k
+    if short_losses:
+        loss_h = 104.0
+        k = (base - top - loss_h) / (IND_RATE - PP)
     y = base
     mids = []
     for name, value, text in RATE_PIECES:
-        h = value * k
+        h = loss_h if name == "losses" else value * k
         if name in solid:
             # a gap of ground between two solid pieces, so each reads alone
             f.rect(x0, y - h + 1.5, w, h - 3, fill=INK)
@@ -84,6 +92,13 @@ def _rate_column(f, solid: set[str]):
             f.rect(x0, y - h, w, h, fill="none", stroke=INK, stroke_width="2")
         mids.append((y - h / 2, text, name in solid))
         y -= h
+    if short_losses:
+        # the break: a band of ground across the losses, edged by two slants
+        yb = base - loss_h * 0.34
+        xa, xb = x0 - 5, x0 + w + 5
+        f.polygon([(xa, yb + 5), (xb, yb - 5), (xb, yb + 3), (xa, yb + 13)], fill=SURF)
+        for d in (0, 8):
+            f.line(xa, yb + 5 + d, xb, yb - 5 + d, cls="", stroke=INK, stroke_width="2")
     label(f, x0 + w / 2, top - 14, "$557.97", size=15)
     for ym, text, on in mids:
         f.line(x0 + w + 6, ym, x0 + w + 20, ym, cls="", stroke=INK, stroke_width="2")
@@ -101,10 +116,11 @@ def expense_provisions():
 
 
 @mass("Fixed Expenses", "The $557.97 rate as one column cut into losses, fixed expense, "
-      "variable expense and profit, with only the $25 fixed expense piece solid")
+      "variable expense and profit, with only the $25 fixed expense piece solid; the "
+      "losses piece is broken and drawn short so the fixed expense can be seen")
 def fixed_expenses():
     f = vcard()
-    _rate_column(f, {"fixed"})
+    _rate_column(f, {"fixed"}, short_losses=True)
     return f
 
 
@@ -188,23 +204,20 @@ def loss_ratio():
     return f
 
 
-@mass("Loss Development", "AY 2024's reported losses of 1,500 at 12 months, a solid bar, "
-      "carried to each later age as an outline with the development still to come hatched "
-      "on top, reaching an ultimate of 2,850 at a factor of 1.900")
+@mass("Loss Development", "AY 2024's losses drawn at each age as a column the height "
+      "of the 2,850 ultimate: the part reported so far solid, growing from 1,500 at 12 "
+      "months, and the development still to come hatched above it, shrinking to nothing "
+      "at ultimate, a factor of 1.900")
 def loss_development():
     f = vcard()
-    xs = time_axis(f, 60, 300, AY, 5, labels=["12", "24", "36", "48", "60", "ult"])
+    xs = time_axis(f, 56, 304, AY, 5, labels=["12", "24", "36", "48", "60", "ult"])
     pattern = [1500, 2250, 2610, 2767, 2822, 2850]
-    u, w = 196 / 2850, 28
-    payment(f, xs[0], AY, 1500 * u, width=w)
-    label(f, xs[0], AY - 1500 * u - 12, "1,500", size=12)
-    for j in range(1, 6):
-        blocks = [(1500 * u, "out")]
-        for a, b in zip(pattern[:j], pattern[1:j + 1]):
-            blocks.append(((b - a) * u, "hatch"))
-        top = _stack(f, xs[j], AY, blocks, w)
-    label(f, xs[5], top - 12, "2,850", size=12)
-    carry(f, xs[0] + 20, xs[5] - 24, AY - 2850 * u - 34, "× 1.900")
+    u, w = 196 / 2850, 38
+    for j, rep in enumerate(pattern):
+        _stack(f, xs[j], AY, [(rep * u, "solid"), ((2850 - rep) * u, "hatch")], w)
+    label(f, xs[0], AY - 14, "1,500", size=10, on_ink=True)
+    label(f, xs[5], AY - 14, "2,850", size=10, on_ink=True)
+    carry(f, xs[0] + 20, xs[5] - 24, AY - 2850 * u - 22, "× 1.900")
     label(f, BCX, AY + 46, "months", size=12, bold=False)
     return f
 
@@ -238,52 +251,50 @@ def loss_trend():
 
 
 @mass("Premium Trend", "Average premium at the current rate level carried forward a year "
-      "at a time: an outline bar at each date, cut short, with the drift from 496 solid on "
-      "top, reaching 520 and a dashed forecast of 529")
+      "at a time: an outline bar of 496 at each date with the drift since then solid on "
+      "top, 505, 512 and 520, and a dashed forecast of 529")
 def premium_trend():
     f = vcard()
-    xs = time_axis(f, 64, 296, AY, 4, labels=["0", "1", "2", "3", "4"])
-    label(f, BCX, AY + 46, "years", size=12, bold=False)
+    xs = time_axis(f, 64, 256, AY, 4, labels=["0", "1", "2", "3", "4"])
+    label(f, 160, AY + 46, "years", size=12, bold=False)
     vals = [496, 505, 512, 520, 529]
-    base_h, u, w = 120, 4.0, 38
-    payment(f, xs[0], AY, base_h, width=w)
-    label(f, xs[0], AY - base_h + 30, "496", size=13, on_ink=True)
+    u, w = 0.46, 36
+    payment(f, xs[0], AY, vals[0] * u, width=w)
+    label(f, xs[0], AY - vals[0] * u + 22, "496", size=12, on_ink=True)
     for j in range(1, 5):
-        blocks = [(base_h, "out")]
-        for a, b in zip(vals[:j], vals[1:j + 1]):
-            blocks.append(((b - a) * u, "dash" if j == 4 and b == 529 else "cut"))
+        blocks = [(vals[0] * u, "out")]
+        known = min(vals[j], 520)
+        blocks.append(((known - vals[0]) * u, "solid"))
+        if vals[j] > known:
+            blocks.append(((vals[j] - known) * u, "dash"))
         top = _stack(f, xs[j], AY, blocks, w)
-        if j in (3, 4):
-            label(f, xs[j], top - 12, str(vals[j]), size=13)
-    # every bar is cut short: a break across its lower part, in the ground's colour
-    yb = AY - 30
-    for j, x in enumerate(xs):
-        x0, x1 = x - w / 2 - 3, x + w / 2 + 3
-        f.polygon([(x0, yb + 4), (x1, yb - 6), (x1, yb + 2), (x0, yb + 12)], fill=SURF)
-        for d in (0, 8):
-            f.line(x0 + 2, yb + 4 + d, x1 - 2, yb - 6 + d, cls="", stroke=INK,
-                   stroke_width="2")
+        label(f, xs[j], top - 10, str(vals[j]), size=12)
+    # name the solid tops once, on the last bar's
+    ym = AY - vals[0] * u - (520 - vals[0]) * u / 2
+    f.line(xs[4] + w / 2 + 4, ym, xs[4] + w / 2 + 16, ym, cls="", stroke=INK, stroke_width="2")
+    label(f, xs[4] + w / 2 + 20, ym + 5, "drift", anchor="start", size=12)
     return f
 
 
 @mass("Exposure Trend", "Losses drawn as a rectangle whose width is payroll and whose "
       "height is the pure premium; over four years payroll widens it 3.5% a year (the "
-      "solid strip), so losses growing 6% a year raise its height only 2.4% a year")
+      "solid strip on its right), and losses growing 6% a year raise its height only "
+      "2.4% a year (the solid strip on top)")
 def exposure_trend():
     f = vcard()
-    x0, yb = 56, 322
+    x0, yb = 48, 330
     w, h = 176, 148
     wp, hp = w * 1.035 ** 4, h * (1.06 / 1.035) ** 4
-    # today's losses, the net growth in height dashed, payroll's widening solid
+    # today's losses in outline; the four years' growth solid, flush on its
+    # right (payroll widening) and its top (the pure premium rising)
     f.rect(x0, yb - h, w, h, fill="none", stroke=INK, stroke_width="2")
-    f.rect(x0, yb - hp, w, hp - h - 4, fill="none", stroke=INK, stroke_width="2",
-           stroke_dasharray="5 4")
-    f.rect(x0 + w + 3, yb - hp, wp - w - 3, hp, fill=INK)
+    f.rect(x0 + w + 2, yb - hp, wp - w - 2, hp, fill=INK)
+    f.rect(x0, yb - hp, w + 2, hp - h - 2, fill=INK)
     label(f, x0 + w / 2, yb - h / 2 - 2, "losses", size=14)
     label(f, x0 + w / 2, yb - h / 2 + 18, "+6% a year", size=12, bold=False)
-    label(f, x0 + w / 2, yb + 26, "payroll", size=13)
-    label(f, x0 + wp + 10, yb - hp / 2 + 5, "+3.5%", anchor="start", size=14)
-    label(f, x0 + w / 2, yb - hp - 12, "pure premium +2.4%", size=12)
+    label(f, x0 + wp + 10, yb - h / 2 - 4, "payroll", anchor="start", size=13)
+    label(f, x0 + wp + 10, yb - h / 2 + 16, "+3.5%", anchor="start", size=13)
+    label(f, x0 + wp / 2, yb - hp - 12, "pure premium +2.4%", size=13)
     return f
 
 

@@ -48,6 +48,26 @@ const DEFAULT_HOSTS = [
   'www.pacicc.ca',
   'www.airbfordrivers.ca',
   'www.cia-ica.ca',
+  // The City of Hamilton's climate and asset-management reports (the
+  // project's own redirect lands on www.).
+  'hamilton.ca',
+  'www.hamilton.ca',
+  // ICLEI Canada's cost-of-climate-change case studies.
+  'icleicanada.org',
+  'www.icleicanada.org',
+  // Insurance Bureau of Canada's reports, served from its Storyblok asset CDN.
+  'a.storyblok.com',
+  // The Intact Centre on Climate Adaptation (University of Waterloo).
+  'www.intactcentreclimateadaptation.ca',
+  // The Municipal Natural Assets Initiative's reports.
+  'naturalassetsinitiative.ca',
+  'www.naturalassetsinitiative.ca',
+  // IPCC report chapters and annexes.
+  'www.ipcc.ch',
+  // The Institute for Catastrophic Loss Reduction's homeowner guides.
+  'www.iclr.org',
+  // The USDA Natural Resources Conservation Service's National Engineering Handbook.
+  'directives.nrcs.usda.gov',
 ];
 
 // A publisher that serves its PDFs through a download script rather than at a

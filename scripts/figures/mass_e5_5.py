@@ -264,7 +264,7 @@ def age_to_age_factor():
 
 @mass("Cumulative Development Factor", "AY 2024's row of the running triangle: the "
       "1,500 reported at 12 months solid, then the dashed cells still to come, each "
-      "marked with the factor that steps into it, multiplied along the row to 1.900")
+      "marked × and the factor that steps into it, multiplied along the row to 1.900")
 def cumulative_development_factor():
     f = vcard()
     x0, y0, cw, ch = 64, 100, 44, 44
@@ -274,11 +274,14 @@ def cumulative_development_factor():
     for i in range(5):
         _cell(f, tx + 2, y0 + ch * i + 2, cw - 4, ch - 4, "dash")
     cy = at[(4, 0)][1]
-    label(f, at[(4, 0)][0], cy + 5, "1,500", size=10, on_ink=True)
+    label(f, at[(4, 0)][0], cy + 5, "1,500", size=11, on_ink=True)
+    # each factor in the cell it steps into, under a × so it reads as a
+    # multiplier and not as an amount like the 1,500 beside it
     facs = LDF + [TAIL]
     for k, fac in enumerate(facs):
         x = at[(4, k + 1)][0] if k < 4 else tx + cw / 2
-        label(f, x, cy + 5, f"{fac:.3f}", size=10)
+        label(f, x, cy - 3, "×", size=12)
+        label(f, x, cy + 14, f"{fac:.3f}", size=11)
     yb = y0 + ch * 5 + 10
     xl, xr = x0 + 2, tx + cw - 2
     f.line(xl, yb, xr, yb, cls="", stroke=INK, stroke_width="2")

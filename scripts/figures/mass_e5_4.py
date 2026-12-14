@@ -63,26 +63,31 @@ def _hole(f, cx, cy, w, h):
 # Territory
 # ═══════════════════════════════════════════════════════════════════════════
 
-@mass("Territory Ratemaking", "A four-by-four map of territories, each holding a solid "
-      "square whose area is its relativity: 1.45 in the city centre, shrinking smoothly "
-      "to 0.72 at the edge")
+@mass("Territory Ratemaking", "A five-by-five map of territories, each holding a solid "
+      "square whose side is its relativity: 1.45 in the city centre, shrinking toward 0.72 "
+      "at the edge")
 def territory_ratemaking():
     f = vcard()
-    grid = [[0.72, 0.78, 0.88, 0.95],
-            [0.80, 0.95, 1.15, 1.10],
-            [0.90, 1.20, 1.45, 1.22],
-            [0.85, 1.05, 1.18, 1.00]]
-    c = 76
-    x0, y0 = BCX - 2 * c, BCY - 2 * c + 4
-    full = c - 14
+    grid = [[0.72, 0.80, 0.86, 0.82, 0.75],
+            [0.84, 1.02, 1.12, 1.05, 0.88],
+            [0.90, 1.15, 1.45, 1.20, 0.92],
+            [0.82, 1.00, 1.10, 1.04, 0.86],
+            [0.74, 0.80, 0.88, 0.83, 0.78]]
+    c = 60
+    x0, y0 = BCX - 2.5 * c, BCY - 2.5 * c + 4
+    full = c - 12
     for i, row in enumerate(grid):
         for j, rel in enumerate(row):
             cx, cy = x0 + j * c + c / 2, y0 + i * c + c / 2
             f.rect(x0 + j * c, y0 + i * c, c, c, **OUT)
-            s = full * math.sqrt(rel / 1.45)
+            s = full * rel / 1.45
+            if rel == 0.72:
+                # the corner's square sits low, its value above it in the cell
+                cy += 8
+                label(f, cx, y0 + i * c + 14, "0.72", size=10)
             f.rect(cx - s / 2, cy - s / 2, s, s, fill=INK)
-            if rel in (0.72, 1.45):
-                label(f, cx, cy + 5, f"{rel:.2f}", size=12, on_ink=True)
+            if rel == 1.45:
+                label(f, cx, cy + 5, "1.45", size=12, on_ink=True)
     return f
 
 
@@ -319,13 +324,13 @@ def retrospective_rating():
 
 @mass("Self-Insured Retention", "Eight claims cut at a 250 retention: the part of each up to "
       "the line solid, kept by the entity (a building), and what rises above it outlined, "
-      "paid by the excess insurer (an outline tower)")
+      "paid by the excess insurer (an outline tower), each named")
 def self_insured_retention():
     f = vcard()
     claims = [120, 340, 90, 780, 250, 60, 1150, 200]
     R = 250
-    base, k = 352, 268 / 1150
-    w, step, x0 = 20, 29, 44
+    base, k = 344, 262 / 1150
+    w, step, x0 = 20, 26, 38
     for i, v in enumerate(claims):
         cx = x0 + i * step
         lo = min(v, R)
@@ -336,20 +341,24 @@ def self_insured_retention():
     f.line(BX0 + 6, yr, BX1 - 6, yr, **DASH)
     baseline(f, BX0 + 6, BX1 - 6, base)
     label(f, BX1 - 4, yr - 10, "SIR 250", anchor="end", size=12)
-    building(f, 304, (yr + base) / 2 + 2, 40, solid=True)
-    tower(f, 304, yr - 100, 52, solid=False)
+    building(f, 290, (yr + base) / 2 + 2, 40, solid=True)
+    label(f, 290, base + 26, "entity keeps", size=12)
+    tower(f, 290, yr - 120, 48, solid=False)
+    label(f, 290, yr - 76, "excess", size=12)
+    label(f, 290, yr - 58, "insurer", size=12)
     return f
 
 
 @mass("Reinsurance", "Seven claims cut by a 1,500 xs 500 excess-of-loss treaty: the "
-      "cedant's 500 retention outlined beside an outline tower, the reinsured layer solid "
-      "beside a solid tower, and what tops the 2,000 limit hatched")
+      "cedant's 500 retention outlined beside an outline tower, the reinsured layer up to "
+      "the 2,000 limit solid beside a solid tower, the reinsurer, and what tops the limit "
+      "hatched")
 def reinsurance():
     f = vcard()
     claims = [180, 620, 300, 1400, 2600, 240, 900]
     R, L = 500, 1500
-    base, k = 352, 272 / 2600
-    w, step, x0 = 22, 33, 42
+    base, k = 344, 262 / 2600
+    w, step, x0 = 22, 30, 36
     for i, v in enumerate(claims):
         cx = x0 + i * step
         a = min(v, R)
@@ -362,9 +371,13 @@ def reinsurance():
     for v in (R, R + L):
         f.line(BX0 + 6, base - k * v, BX1 - 6, base - k * v, **DASH)
     baseline(f, BX0 + 6, BX1 - 6, base)
-    tower(f, 300, base - k * R / 2, 40, solid=False)
-    tower(f, 300, base - k * (R + L / 2), 56, solid=True)
-    label(f, 300, base - k * (R + L) - 12, "1,500 xs 500", anchor="middle", size=12)
+    label(f, BX1 - 4, base - k * R - 9, "retention 500", anchor="end", size=12)
+    label(f, BX1 - 4, base - k * (R + L) - 9, "limit 2,000", anchor="end", size=12)
+    tower(f, 292, base - k * R / 2 + 2, 40, solid=False)
+    label(f, 292, base + 26, "cedant", size=12)
+    yt = base - k * (R + L / 2) - 12
+    tower(f, 292, yt, 52, solid=True)
+    label(f, 292, yt + 46, "reinsurer", size=12)
     return f
 
 
@@ -389,8 +402,10 @@ def lifetime_value():
             label(f, cx, base + 20, str(i + 1), size=12, bold=False)
     label(f, x0, base - 9, "1", size=12, bold=False)
     label(f, x0, base - profit[0] * k + 20, "−34", size=12)
-    # the lifetime column: the later profits stacked, the first year's loss taken off
-    cx, cw = 278, 56
+    label(f, (x0 + x0 + 5 * step) / 2, base + 44, "policy year", size=11, bold=False)
+    # the lifetime column: the later profits stacked solid, and the first
+    # year's loss cut off their top, hatched, leaving the lifetime value
+    cx, cw = 272, 50
     pos = [v for v in profit if v > 0]
     total = sum(pos)
     life = total + profit[0]
@@ -402,9 +417,12 @@ def lifetime_value():
         if acc < life:
             cuts.append(base - acc * k)
     knockout_lines(f, ys=cuts, box=(cx - cw / 2, 0, cx + cw / 2, 0))
-    label(f, cx, base - life * k + 26, f"{life}", size=15, on_ink=True)
+    f.line(cx - cw / 2 - 8, base - life * k, cx + cw / 2 + 8, base - life * k, cls="",
+           stroke=INK, stroke_width="2.4", stroke_dasharray="5 4")
+    label(f, cx + cw / 2 + 6, base - total * k - profit[0] * k / 2 + 5, "−34",
+          anchor="start", size=12)
+    label(f, cx + cw / 2 + 6, base - life * k + 22, "81", anchor="start", size=15)
     label(f, cx, base - total * k - 12, "lifetime", size=12)
-    f.arrow(x0 + 5 * step + 22, base - 60, cx - cw / 2 - 10, base - 60, colour=INK, width=2)
     baseline(f, BX0 + 8, BX1 - 8, base)
     return f
 
@@ -484,40 +502,56 @@ def unpaid_claims():
     return f
 
 
-# four coverages told apart without a hue: solid, outline, solid with a hole,
-# outline with a dot
+# four coverages told apart without a hue: solid, outline, hatched, solid
+# with a hole
 def _cov(f, x, y, s, kind):
     if kind == 0:
         f.rect(x, y, s, s, fill=INK)
     elif kind == 1:
         f.rect(x + 1, y + 1, s - 2, s - 2, **OUT)
     elif kind == 2:
-        f.rect(x, y, s, s, fill=INK)
-        f.rect(x + s * 0.32, y + s * 0.32, s * 0.36, s * 0.36, fill=SURF)
+        f.rect(x + 1, y + 1, s - 2, s - 2, fill=hatch(f, gap=4), stroke=INK, stroke_width="2")
     else:
-        f.rect(x + 1, y + 1, s - 2, s - 2, **OUT)
-        f.rect(x + s * 0.32, y + s * 0.32, s * 0.36, s * 0.36, fill=INK)
+        f.rect(x, y, s, s, fill=INK)
+        f.rect(x + s * 0.3, y + s * 0.3, s * 0.4, s * 0.4, fill=SURF)
 
 
-@mass("Reserving Data Organization", "The running triangle with every reported cell a mix "
-      "of four coverages, drawn four ways, and below it the same claims split into four "
-      "small triangles, each a single coverage: BI, PD, Coll and Comp")
+def _mixed(f, x, y, s):
+    """A reported cell holding all four coverages: its four quarters, one each."""
+    q = (s - 2) / 2
+    for kk in range(4):
+        _cov(f, x + (kk % 2) * (q + 2), y + (kk // 2) * (q + 2), q, kk)
+
+
+@mass("Reserving Data Organization", "The running triangle with every reported cell split "
+      "into four quarters, one per coverage, and below it the same claims split into four "
+      "triangles, each a single coverage: BI, PD, Coll and Comp")
 def reserving_data_organization():
     f = vcard()
-    c = 30
-    x0, y0 = BCX - 2.5 * c + 14, BY0 + 26
-    mix = lambda i, j: (2 * i + 3 * j + i * j) % 4
-    _grid(f, x0, y0, c, cell=lambda f_, x, y, s, i, j: _cov(f_, x, y, s, mix(i, j)))
-    sc = 15
-    ys = 290
+    c = 38
+    x0, y0 = BCX - 2.5 * c + 14, BY0 + 22
+    s = c - 4
+    for i in range(5):
+        for j in range(5):
+            x, y = x0 + j * c + 2, y0 + i * c + 2
+            if i + j <= 4:
+                _mixed(f, x, y, s)
+            else:
+                f.rect(x + 1, y + 1, s - 2, s - 2, **OUT, stroke_dasharray="4 3")
+    for j, a in enumerate(AGES):
+        label(f, x0 + j * c + c / 2, y0 - 8, a, size=11, bold=False)
+    for i, a in enumerate(AYS):
+        label(f, x0 - 6, y0 + i * c + c / 2 + 5, a, anchor="end", size=11, bold=False)
+    sc = 20
+    ys = 306
     for kk, name in enumerate(["BI", "PD", "Coll", "Comp"]):
-        cx = 58 + 81 * kk
-        f.arrow(BCX + 14 + (kk - 1.5) * 26, y0 + 5 * c + 8, cx, ys - 12, colour=INK, width=2)
-        tx = cx - 2.5 * sc
-        for i in range(5):
-            for j in range(5 - i):
-                _cov(f, tx + j * sc + 1.5, ys + i * sc + 1.5, sc - 3, kk)
-        label(f, cx, ys + 5 * sc + 20, name, size=12)
+        cx = 60 + 80 * kk
+        f.arrow(BCX + 14 + (kk - 1.5) * 30, y0 + 5 * c + 6, cx, ys - 10, colour=INK, width=2)
+        tx = cx - 1.5 * sc
+        for i in range(3):
+            for j in range(3 - i):
+                _cov(f, tx + j * sc + 2, ys + i * sc + 2, sc - 4, kk)
+        label(f, cx, ys + 3 * sc + 18, name, size=12)
     return f
 
 

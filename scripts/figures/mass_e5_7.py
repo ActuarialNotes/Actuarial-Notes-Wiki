@@ -205,7 +205,7 @@ AYS = ["2020", "2021", "2022", "2023", "2024"]
 
 
 @mass("Actual vs Expected Analysis", "The 5×5 triangle with its 2024 diagonal solid "
-      "and, beside each accident year, the claims expected to emerge in 2024 as an "
+      "and, joined to each diagonal cell, the claims expected to emerge in 2024 as an "
       "outline bar over what did emerge as a solid bar; 2022 and 2023 ran over at "
       "1.17 and 1.24")
 def actual_vs_expected_analysis():
@@ -213,7 +213,7 @@ def actual_vs_expected_analysis():
     expected = [40, 90, 180, 340, 640]
     actual = [36, 84, 210, 420, 610]
     c, x0, y0, rh = 24, 64, 92, 58
-    bx, bs = x0 + 5 * c + 14, 124 / 640
+    bx, bs, bh = x0 + 5 * c + 14, 124 / 640, 16
     for r in range(5):
         yc = y0 + r * rh + rh / 2
         n = 5 - r
@@ -222,16 +222,19 @@ def actual_vs_expected_analysis():
             last = k == n - 1
             f.rect(x + 1, yc - c / 2 + 1, c - 2, c - 2, fill=INK if last else "none",
                    stroke=INK, stroke_width="2")
+        # the diagonal cell joined to its pair of bars
+        f.line(x0 + n * c + 2, yc, bx - 4, yc, cls="", stroke=INK, stroke_width="2")
         label(f, x0 - 8, yc + 5, AYS[r], anchor="end", size=10, bold=False)
-        f.rect(bx, yc - 15, expected[r] * bs, 13, fill="none", stroke=INK,
+        f.rect(bx, yc - bh - 1.5, expected[r] * bs, bh, fill="none", stroke=INK,
                stroke_width="2")
-        f.rect(bx, yc + 2, actual[r] * bs, 13, fill=INK)
+        f.rect(bx, yc + 1.5, actual[r] * bs, bh, fill=INK)
         if actual[r] > expected[r] * 1.05:
             label(f, bx + max(actual[r], expected[r]) * bs + 8, yc + 6,
                   f"{actual[r] / expected[r]:.2f}", anchor="start", size=12)
-    yc = y0 + rh / 2
-    label(f, bx + expected[0] * bs + 10, yc - 4, "expected", anchor="start", size=10)
-    label(f, bx + actual[0] * bs + 10, yc + 14, "actual", anchor="start", size=10)
+    # the 2024 pair, the longest, names the two bars
+    yc = y0 + 4 * rh + rh / 2
+    label(f, bx + 6, yc - 5.5, "expected", anchor="start", size=10)
+    label(f, bx + 6, yc + 14, "actual", anchor="start", size=10, on_ink=True)
     return f
 
 

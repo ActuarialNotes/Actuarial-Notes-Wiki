@@ -26,7 +26,7 @@ describe('placeOf', () => {
   })
 
   it('puts Projects, Tools, Workflows and Data Sources in Apply', () => {
-    for (const path of ['/apply', '/project', '/project/pcpa/p-1', '/tools', '/tools/chain-ladder', '/workflows/w-1', '/data-sources/osfi']) {
+    for (const path of ['/apply', '/project', '/project/pcpa/p-1', '/apply/team/care-w27', '/apply/team/care-w27/flood', '/tools', '/tools/chain-ladder', '/workflows/w-1', '/data-sources/osfi']) {
       expect(placeOf(path)).toBe('apply')
     }
   })
@@ -72,7 +72,7 @@ describe('showsPlaceBar', () => {
   })
 
   it('is off a project being worked and a workflow\'s board', () => {
-    for (const path of ['/project/pcpa/p-1', '/project/brief/collision', '/workflows/w-1']) {
+    for (const path of ['/project/pcpa/p-1', '/project/brief/collision', '/workflows/w-1', '/apply/team/care-w27/flood']) {
       expect(showsPlaceBar(path)).toBe(false)
     }
   })
@@ -80,7 +80,7 @@ describe('showsPlaceBar', () => {
 
 describe('drawsOwnTopRow', () => {
   it('claims the pages that open on a row of their own', () => {
-    for (const path of ['/', '/dashboard', '/wiki', '/wiki/concept/Bayes+Theorem', '/research/projects', '/flashcards', '/papers', '/search', '/project/pcpa/p-1', '/craft', '/store', '/store/gems', '/community', '/community/topic/exams', '/tools', '/tools/chain-ladder', '/workflows', '/data-sources', '/you', '/you/league', '/settings', '/upgrade', '/quiz', '/review']) {
+    for (const path of ['/', '/dashboard', '/wiki', '/wiki/concept/Bayes+Theorem', '/research/projects', '/flashcards', '/papers', '/search', '/project/pcpa/p-1', '/apply/team/care-w27', '/apply/team/care-w27/flood', '/craft', '/store', '/store/gems', '/community', '/community/topic/exams', '/tools', '/tools/chain-ladder', '/workflows', '/data-sources', '/you', '/you/league', '/settings', '/upgrade', '/quiz', '/review']) {
       expect(drawsOwnTopRow(path)).toBe(true)
     }
   })

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a29d07a5967e25dca6638ef986ca52a6288f89bc04463eb0a3bff1399057e7b0
+  content_hash: sha256:54abf5160897740f2a63a8d19eb5d3a2b2b7845db653664ced1dcd51498d9372
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,15 +25,16 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main principles and techniques of enterprise risk management (ERM) and investment risk management that are relevant to retirement benefits.
->
 > 2. Apply these principles and techniques within the context of pension plans.
->
 > 3. Evaluate and propose recommendations related to the risk management of pension plans.
->
 > 4. Evaluate hypothetical scenarios, including using judgment to assess the implications of possible actions.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA’s learning management system. The ranges of weights (expressed in parentheses) attached to the examination topics further below apply to most of exams administered. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 

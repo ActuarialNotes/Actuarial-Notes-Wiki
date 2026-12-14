@@ -2,7 +2,7 @@ import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, type
 import { usePageLabel } from '@/hooks/useBack'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
-import { ExamStatusLine } from '@/components/practice/ExamStatusLine'
+import { ExamStatusBanner } from '@/components/FloatingSearchBar'
 import { useExamProgress } from '@/contexts/examProgress'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -644,9 +644,14 @@ export default function Landing() {
                 questions={examBank}
               />
             )}
-          </PlaceTopRow>} />
-
-          <ExamStatusLine status={status} className="mt-3" />
+          </PlaceTopRow>} banner={status !== 'ready' && (
+            // The study guide's line, as it stands there: full width under the
+            // top row, held at the top of the screen as the page scrolls, and
+            // Beta opening what it means over the page.
+            <div data-testid="exam-status-line" className={cn('sticky top-0 z-40 mt-2 bg-ground', TOP_ROW_EDGES, 'max-lg:px-0')}>
+              <ExamStatusBanner status={status} />
+            </div>
+          )} />
 
           {currentExam?.progressKey && (
             <Suspense fallback={null}>

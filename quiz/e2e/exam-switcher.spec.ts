@@ -242,6 +242,20 @@ test('an exam page\'s address puts the reader\'s exam in focus; any other exam i
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam MAS-I', { timeout: 30_000 })
 })
 
+test('an exam added while reading another of the reader\'s exam pages is the one Today opens on', async ({ page }) => {
+  await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }])
+  await page.goto('/wiki/exam/Exam+P-1+(SOA)')
+  const control = page.getByTestId('exam-switcher')
+  await expect(control).toHaveAccessibleName('Switch exam, Exam P-1', { timeout: 30_000 })
+  await control.click()
+  await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add an exam' }).click()
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam FM\b/ }).click()
+  await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam FM' }).click()
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam FM', { timeout: 30_000 })
+  expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
+})
+
 test('the Quiz screen opens on the exam in focus, and the switcher changes it', async ({ page }) => {
   await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }, { exam_id: 'FM', target_date: '2027-04-14' }])
   await page.goto('/practice/quiz')

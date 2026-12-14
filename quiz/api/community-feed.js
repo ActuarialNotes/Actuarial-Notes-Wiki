@@ -24,7 +24,9 @@ const ARCHIVE = 'https://arctic-shift.photon-reddit.com/api/posts/search'
 const SUBREDDIT = 'actuary'
 const LIMIT = 100
 const FETCH_TIMEOUT_MS = 8000
-const EXCERPT_CHARS = 280
+// Long enough to read the question a post asks in its popup, and for its topic
+// tags and links into the app to see what it names; a row clamps it to two lines.
+const EXCERPT_CHARS = 600
 
 // A quarter hour at the edge; a failure only briefly, so a hiccup at the
 // archive doesn't blank the feed for the rest of the window.

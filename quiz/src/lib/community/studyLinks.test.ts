@@ -13,7 +13,7 @@ const syllabus = (examId: string, examLabel: string, fileName: string, concepts:
 
 const SYLLABI = [
   syllabus('P-1', 'Exam P', 'Exam P-1 (SOA)', ['Bayes Theorem', 'Probability']),
-  syllabus('5', 'Exam 5', 'Exam 5 (CAS)', ['Loss Development Factor', 'Loss Development', 'Bornhuetter-Ferguson Method']),
+  syllabus('5', 'Exam 5', 'Exam 5 (CAS)', ['Loss Development Factor', 'Loss Development', 'Bornhuetter-Ferguson Method', 'Loss Reserving', 'Book Value']),
   syllabus('6C', 'Exam 6C', 'Exam 6C (CAS)'),
   syllabus('6U', 'Exam 6U', 'Exam 6U (CAS)'),
 ]
@@ -49,6 +49,15 @@ describe('conceptsIn', () => {
       'Loss Development Factor',
       'Bornhuetter-Ferguson Method',
     ])
+  })
+
+  it('finds a name in its words’ other forms', () => {
+    expect(conceptsIn('An insurer’s book value is only as good as its loss reserves.', names)).toEqual(['Book Value', 'Loss Reserving'])
+    expect(conceptsIn('We reserved the losses', names)).toEqual([])
+  })
+
+  it('holds a short word to its own spelling', () => {
+    expect(conceptsIn('lossy reserving', names)).toEqual([])
   })
 
   it('finds nothing inside a longer word', () => {

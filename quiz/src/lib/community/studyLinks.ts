@@ -5,7 +5,8 @@
 // Read off the post's own words by plain rules, like its topic tags
 // (lib/community/topics.ts): an exam is one of the post's exam topics, and a
 // concept is a syllabus concept whose name of two words or more is written
-// out in the title or the excerpt. One-word names ("Exposure", "Credibility")
+// out in the title or the excerpt, in any of its words' forms ("loss reserves"
+// for Loss Reserving). One-word names ("Exposure", "Credibility")
 // are left out: in a post they are as often plain English as the concept.
 // Pure and tested.
 
@@ -80,10 +81,22 @@ export function conceptNames(syllabi: readonly WikiExamSyllabus[]): string[] {
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-/** A name as a pattern: whole words, any case, hyphen or space alike, an optional plural. */
+/**
+ * One word of a name as a pattern. A word of five letters or more matches its
+ * other forms ("Reserving", "reserves", "reserved"): its stem, less a final
+ * -ing, -es, -ed, -s or -e, then any of those endings. A shorter word
+ * ("Loss", "Tax") must be written as it is, plural aside.
+ */
+function wordPattern(word: string): string {
+  if (word.length < 5 || !/^[a-z]+$/i.test(word)) return `${escape(word)}(?:s|es)?`
+  const stem = word.replace(/(?:ing|es|ed|s|e)$/i, '')
+  return stem.length >= 4 ? `${escape(stem)}(?:e|es|s|ed|d|ing|ings)?` : `${escape(word)}(?:s|es)?`
+}
+
+/** A name as a pattern: whole words, any case, hyphen or space alike, each word in any of its forms. */
 function namePattern(name: string): RegExp {
-  const words = name.split(/[\s-]+/).map(escape)
-  return new RegExp(`(?<![\\w-])${words.join('[\\s-]+')}(?:s|es)?(?![\\w-])`, 'i')
+  const words = name.split(/[\s-]+/).filter(Boolean).map(wordPattern)
+  return new RegExp(`(?<![\\w-])${words.join('[\\s-]+')}(?![\\w-])`, 'i')
 }
 
 /**

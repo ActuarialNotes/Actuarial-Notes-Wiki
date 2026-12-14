@@ -1,0 +1,216 @@
+// Community's **calendar and follows** (docs/community.md, "Following and
+// calendars"): what the reader follows, the list those follows make, and an
+// event put on the reader's own calendar — Google Calendar's and Outlook's
+// "add event" links, or an iCalendar file (RFC 5545) that Apple Calendar,
+// Outlook and every other calendar opens.
+//
+// The catalogue's events are dated, not timed (YYYY-MM-DD, `end` inclusive),
+// so every entry is an all-day one: DTEND is the day after the last day, as
+// iCalendar and Google count it. Nothing is added that the catalogue doesn't
+// hold: the title, the dates, the venue and city, the summary and the
+// organiser's page. Pure and tested.
+
+import { upcomingEvents, type CommunityEvent, type CommunityPlace } from './places'
+
+/** What the reader follows: event ids and group (place) ids, each once. */
+export interface Follows {
+  events: string[]
+  groups: string[]
+}
+
+export const NO_FOLLOWS: Follows = { events: [], groups: [] }
+
+/** Read a stored value back, keeping only lists of strings. */
+export function parseFollows(raw: unknown): Follows {
+  const ids = (v: unknown) => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string'))] : [])
+  if (!raw || typeof raw !== 'object') return NO_FOLLOWS
+  const r = raw as Record<string, unknown>
+  return { events: ids(r.events), groups: ids(r.groups) }
+}
+
+/** Follow or unfollow one id; a new follow goes first. */
+export function toggled(list: readonly string[], id: string): string[] {
+  return list.includes(id) ? list.filter(x => x !== id) : [id, ...list]
+}
+
+/** Why an event is on the Following list. */
+export type FollowReason = { kind: 'event' } | { kind: 'group'; group: CommunityPlace }
+
+export interface FollowedEvent {
+  event: CommunityEvent
+  reason: FollowReason
+}
+
+/**
+ * The events the reader follows, still to come, soonest first: every event
+ * followed itself, and every meeting of a group followed. An event followed
+ * both ways is listed once, as followed itself.
+ */
+export function followedEvents(
+  follows: Follows,
+  events: readonly CommunityEvent[],
+  places: readonly CommunityPlace[],
+  today: string,
+): FollowedEvent[] {
+  const groups = new Map(places.filter(p => follows.groups.includes(p.id)).map(p => [p.id, p]))
+  const out: FollowedEvent[] = []
+  for (const event of upcomingEvents(events, today)) {
+    if (follows.events.includes(event.id)) out.push({ event, reason: { kind: 'event' } })
+    else {
+      const group = groups.get(event.host)
+      if (group) out.push({ event, reason: { kind: 'group', group } })
+    }
+  }
+  return out
+}
+
+/** The groups the reader follows, in catalogue order (a removed one is skipped). */
+export function followedGroups(follows: Follows, places: readonly CommunityPlace[]): CommunityPlace[] {
+  return places.filter(p => follows.groups.includes(p.id))
+}
+
+/** A group's meetings still to come, soonest first. */
+export function groupEvents(place: CommunityPlace, events: readonly CommunityEvent[], today: string): CommunityEvent[] {
+  return upcomingEvents(events, today).filter(e => e.host === place.id)
+}
+
+// ---------------------------------------------------------------------------
+// Dates
+
+const compact = (day: string) => day.replaceAll('-', '')
+
+/** The day after `day`, as YYYY-MM-DD (the exclusive end an all-day entry needs). */
+export function dayAfter(day: string): string {
+  const [y, m, d] = day.split('-').map(Number)
+  const next = new Date(Date.UTC(y, m - 1, d + 1))
+  return next.toISOString().slice(0, 10)
+}
+
+/** The event's dates as an all-day span: first day, and the day after the last. */
+function span(event: CommunityEvent): { from: string; until: string } {
+  return { from: event.start, until: dayAfter(event.end ?? event.start) }
+}
+
+/** "Fairmont Washington D.C. Georgetown, Washington, DC"; "Online" for an online event. */
+export function eventLocation(event: CommunityEvent): string {
+  if (event.virtual || !event.location) return 'Online'
+  const { city, region } = event.location
+  return [event.venue, city, region].filter(Boolean).join(', ')
+}
+
+/** The description every calendar gets: the summary and the organiser's page. */
+function details(event: CommunityEvent): string {
+  return `${event.summary}\n\nCheck the dates on the organiser's page before you go: ${event.url}`
+}
+
+// ---------------------------------------------------------------------------
+// Links
+
+/** Google Calendar's "add event" page, filled in. */
+export function googleCalendarUrl(event: CommunityEvent): string {
+  const { from, until } = span(event)
+  const q = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: event.title,
+    dates: `${compact(from)}/${compact(until)}`,
+    details: details(event),
+    location: eventLocation(event),
+  })
+  return `https://calendar.google.com/calendar/render?${q}`
+}
+
+/** Outlook on the web's "add event" page, filled in. */
+export function outlookCalendarUrl(event: CommunityEvent): string {
+  const { from, until } = span(event)
+  const q = new URLSearchParams({
+    path: '/calendar/action/compose',
+    rru: 'addevent',
+    allday: 'true',
+    subject: event.title,
+    startdt: from,
+    enddt: until,
+    body: details(event),
+    location: eventLocation(event),
+  })
+  return `https://outlook.live.com/calendar/0/deeplink/compose?${q}`
+}
+
+// ---------------------------------------------------------------------------
+// iCalendar
+
+/** Escape a TEXT value (RFC 5545 §3.3.11). */
+function escapeText(s: string): string {
+  return s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1')
+}
+
+/** Fold a content line at 75 octets (§3.1), never inside a UTF-8 character. */
+export function foldLine(line: string): string {
+  const enc = new TextEncoder()
+  if (enc.encode(line).length <= 75) return line
+  const out: string[] = []
+  let cur = ''
+  let bytes = 0
+  for (const ch of line) {
+    const n = enc.encode(ch).length
+    // The first line holds 75 octets; each continuation line, after its leading space, 74.
+    const limit = out.length ? 74 : 75
+    if (bytes + n > limit) {
+      out.push(cur)
+      cur = ''
+      bytes = 0
+    }
+    cur += ch
+    bytes += n
+  }
+  out.push(cur)
+  return out.join('\r\n ')
+}
+
+function stamp(now: Date): string {
+  return now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+}
+
+/**
+ * An iCalendar file holding the events, one all-day VEVENT each. The UID is
+ * the catalogue id, so opening the file again updates the same entries rather
+ * than adding copies.
+ */
+export function eventsIcs(events: readonly CommunityEvent[], now: Date, name = 'Actuarial events'): string {
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Actuarial Notes//Community//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${escapeText(name)}`,
+  ]
+  for (const e of events) {
+    const { from, until } = span(e)
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${e.id}@community.actuarialnotes.com`,
+      `DTSTAMP:${stamp(now)}`,
+      `DTSTART;VALUE=DATE:${compact(from)}`,
+      `DTEND;VALUE=DATE:${compact(until)}`,
+      `SUMMARY:${escapeText(e.title)}`,
+      `DESCRIPTION:${escapeText(details(e))}`,
+      `LOCATION:${escapeText(eventLocation(e))}`,
+      `URL:${e.url}`,
+      'TRANSP:TRANSPARENT',
+      'END:VEVENT',
+    )
+  }
+  lines.push('END:VCALENDAR')
+  return lines.map(foldLine).join('\r\n') + '\r\n'
+}
+
+/** A file name for the download: "seminar-on-reinsurance-2027.ics". */
+export function icsFileName(base: string): string {
+  const slug = base
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60)
+  return `${slug || 'events'}.ics`
+}

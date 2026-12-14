@@ -4,13 +4,21 @@
 // where the thing lives. An event's organiser and a group's next meeting are
 // rows of the list that open the other popup.
 //
+// Under the button out sit the reader's own two: **Follow** (an event, or a
+// group whose meetings then join the Following list) and **Add to calendar**
+// (Google Calendar, Outlook, or an iCalendar file for Apple Calendar and the
+// rest — `lib/community/calendar.ts`). Both are outlined: the button out stays
+// the one filled button.
+//
 // Every fact is the catalogue's or the feed's, as transcribed (the rule in
 // docs/community.md); the line at the foot says where it was read and when.
 
-import { useId, type ReactNode } from 'react'
-import { ChevronRight, ExternalLink } from 'lucide-react'
+import { useId, useState, type ReactNode } from 'react'
+import { CalendarPlus, Check, ChevronRight, Download, ExternalLink, Plus } from 'lucide-react'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
+import { googleCalendarUrl, outlookCalendarUrl } from '@/lib/community/calendar'
+import { downloadIcs } from '@/lib/community/downloadIcs'
 import { agoLabel, FEED_SOURCES, type CommunityPost } from '@/lib/community/feed'
 import {
   cityLabel,
@@ -73,15 +81,63 @@ function OutLink({ href, children }: { href: string; children: ReactNode }) {
 
 const readOn = (day: string) => eventDateLabel(day, null)
 
+const EDGE = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2 px-4')
+
+/** Follow, or Following with a tick; pressed while followed. */
+export function FollowButton({ following, onToggle, what }: { following: boolean; onToggle: () => void; what: string }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={following}
+      aria-label={following ? `Following ${what}. Stop following` : `Follow ${what}`}
+      onClick={onToggle}
+      data-testid="community-follow"
+      className={EDGE}
+    >
+      {following ? <Check className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden /> : <Plus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />}
+      {following ? 'Following' : 'Follow'}
+    </button>
+  )
+}
+
+const CHOICE = 'flex min-h-[52px] w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] font-semibold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
+
+/** The calendars one event can go on, unfolded under the button. */
+function CalendarChoices({ event }: { event: CommunityEvent }) {
+  return (
+    <div className="flex flex-col divide-y divide-border overflow-hidden rounded-[18px] border border-border" data-testid="community-calendar-choices">
+      <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className={CHOICE}>
+        <span className="flex-1">Google Calendar</span>
+        <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      </a>
+      <a href={outlookCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className={CHOICE}>
+        <span className="flex-1">Outlook</span>
+        <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      </a>
+      <button type="button" onClick={() => downloadIcs([event], event.title)} className={CHOICE} data-testid="community-calendar-ics">
+        <span className="flex-1">
+          Apple Calendar or another
+          <span className="block text-sm font-medium">An .ics file your calendar opens</span>
+        </span>
+        <Download className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      </button>
+    </div>
+  )
+}
+
 export function EventPopup({
   event,
   host,
   home,
   km,
+  following,
+  onFollow,
   onOpenHost,
   onClose,
 }: {
   event: CommunityEvent
+  following: boolean
+  onFollow: () => void
   /** The hosting group, when it is in the catalogue. */
   host: CommunityPlace | null
   home: Home | null
@@ -90,6 +146,7 @@ export function EventPopup({
   onClose: () => void
 }) {
   const titleId = useId()
+  const [calendars, setCalendars] = useState(false)
   const where = event.virtual || !event.location ? 'Online' : [event.venue, event.location.city].filter(Boolean).join(', ')
   const distance = home && !event.virtual ? kmLabel(km) : null
   return (
@@ -112,6 +169,14 @@ export function EventPopup({
       </Facts>
       <p className="text-base leading-normal">{event.summary}</p>
       <OutLink href={event.url}>Open the organiser’s page</OutLink>
+      <div className="grid grid-cols-2 gap-2">
+        <FollowButton following={following} onToggle={onFollow} what={event.title} />
+        <button type="button" aria-expanded={calendars} onClick={() => setCalendars(c => !c)} className={EDGE} data-testid="community-add-calendar">
+          <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+          Add to calendar
+        </button>
+      </div>
+      {calendars && <CalendarChoices event={event} />}
       <p className="text-sm">From the organiser’s page, read {readOn(event.checked)}. Check the dates there before you go.</p>
     </Popup>
   )
@@ -157,10 +222,17 @@ export function GroupPopup({
   next,
   stats,
   now,
+  following,
+  onFollow,
+  meetings,
   onOpenNext,
   onClose,
 }: {
   place: CommunityPlace
+  following: boolean
+  onFollow: () => void
+  /** Its meetings still to come, for the calendar. */
+  meetings: readonly CommunityEvent[]
   /** Its next meeting in the catalogue. */
   next: CommunityEvent | null
   /** Its figures, when its source gives any (`/api/community-stats`). */
@@ -192,6 +264,16 @@ export function GroupPopup({
           <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
         </a>
       )}
+      <div className={cn('grid gap-2', meetings.length > 0 && 'grid-cols-2')}>
+        <FollowButton following={following} onToggle={onFollow} what={place.name} />
+        {meetings.length > 0 && (
+          <button type="button" onClick={() => downloadIcs(meetings, place.short ?? place.name)} className={EDGE} data-testid="community-group-calendar">
+            <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+            {meetings.length === 1 ? 'Add its meeting' : `Add ${meetings.length} meetings`}
+          </button>
+        )}
+      </div>
+      {following && <p className="text-sm">Its meetings are listed under Following on Events.</p>}
       <p className="text-sm">
         From its own page, read {readOn(place.checked)}.
         {stats && (

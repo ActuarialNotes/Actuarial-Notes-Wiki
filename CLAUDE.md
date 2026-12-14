@@ -814,8 +814,10 @@ before touching that area**:
   groups by distance (`lib/community/places.ts`; an affiliate matched by the territory it names,
   `servingHome`), Posts alone has a **topic** filter (`lib/community/topics.ts` — plain word
   patterns, never a model) and opens on the reader's own exams (`examTopics`), and a row opens a
-  popup whose one filled button goes out (`components/community/`). Nothing is followed. City,
-  radius, last tab and filter are localStorage (`hooks/useCommunity.ts`). Events and Groups open on a
+  popup whose one filled button goes out (`components/community/`). Events and groups are followed from
+  their popups, leading Events and Groups under **Following**, and an event goes on the reader's calendar
+  (Google, Outlook, or an .ics file: `lib/community/calendar.ts`, all-day entries). City,
+  radius, last tab, filter and follows are localStorage (`hooks/useCommunity.ts`). Events and Groups open on a
   **map** (`components/community/CommunityMap.tsx` over `lib/community/map.ts`, d3-geo on a canvas): a
   slowly turning globe with the catalogue's cities marked while no city is chosen, zoomed in on the
   city and its reach once one is, with borders, rivers and nearby towns faded in; its geography is

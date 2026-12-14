@@ -67,7 +67,8 @@ test('Analytics opens over Today and reads the span: a fraction until 20 answers
   await expect(overlay.getByTestId('analytics-gate')).toHaveCount(0)
   await expect(overlay.getByText('3:20 a question. The exam allows 5:00.')).toBeVisible()
   await expect(overlay.getByRole('heading', { name: 'By section' })).toBeVisible()
-  await expect(overlay.getByRole('heading', { name: 'Days practised' })).toBeVisible()
+  // The calendar is its own overlay now, opened from the debrief's circles.
+  await expect(overlay.getByRole('heading', { name: 'Days practised' })).toHaveCount(0)
   await expect(page).toHaveURL(/\/dashboard$/)
   await page.screenshot({ path: 'test-results/analytics-screen.png', fullPage: true })
 
@@ -76,7 +77,7 @@ test('Analytics opens over Today and reads the span: a fraction until 20 answers
   await expect(page.getByTestId('today-session')).toBeVisible()
 })
 
-test('every figure opens what is behind it: the biggest win, a day, a section, repeat misses', async ({ page }) => {
+test('every figure opens what is behind it: the biggest win, a section, repeat misses', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard/analytics')
   const overlay = page.getByRole('dialog', { name: 'Analytics' })
@@ -94,15 +95,6 @@ test('every figure opens what is behind it: the biggest win, a day, a section, r
   await overlay.getByRole('button', { name: /^Missed more than once/ }).click()
   await expect(overlay.getByRole('button', { name: /^Fix (this one|these \d+)$/ })).toBeVisible()
   await overlay.getByRole('button', { name: 'Back to Analytics' }).click()
-
-  // A day of the calendar opens that day's questions.
-  await overlay.getByRole('button', { name: /Oct 30: 4 of 5 right/ }).click()
-  const day = overlay.getByTestId('analytics-day')
-  await expect(day.getByText('4 of 5')).toBeVisible()
-  await expect(day.getByRole('button', { name: 'Retry the miss' })).toBeVisible()
-  await day.getByRole('button', { name: 'Missed 1' }).click()
-  await expect(day.getByRole('listitem')).toHaveCount(1)
-  await day.getByRole('button', { name: 'Back to Analytics' }).click()
 
   // A section opens its learning objectives.
   await overlay.getByRole('button', { name: /^Bonds/ }).click()
@@ -123,4 +115,43 @@ test('Today\'s Analytics tile carries the accuracy and opens the overlay', async
   await expect(page.getByRole('dialog', { name: 'Analytics' }).getByTestId('analytics-headline')).toBeVisible({ timeout: 30_000 })
   await expect(page).toHaveURL(/\/dashboard$/)
   await page.screenshot({ path: 'test-results/analytics-overlay-phone.png' })
+})
+
+test('the debrief opens what is behind each part: Analytics, Days practised and a day\'s questions', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/dashboard')
+  const debrief = page.getByTestId('today-debrief')
+
+  // The accuracy opens Analytics.
+  await debrief.getByTestId('today-debrief-accuracy').click({ timeout: 30_000 })
+  const analytics = page.getByRole('dialog', { name: 'Analytics' })
+  await expect(analytics.getByTestId('analytics-headline')).toBeVisible({ timeout: 30_000 })
+  await analytics.getByRole('button', { name: 'Close' }).click()
+  await expect(analytics).toBeHidden()
+
+  // The circles open Days practised, on the week: two days studied.
+  const days = debrief.getByTestId('today-debrief-days')
+  await expect(days).toHaveAccessibleName('Days practised: 2 of the past 7 days')
+  await days.click()
+  const overlay = page.getByRole('dialog', { name: 'Days practised' })
+  await expect(overlay.getByRole('group', { name: 'Days' }).getByRole('button', { name: '7 days', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  const oct30 = overlay.getByRole('button', { name: /Oct 30: 4 of 5 right/ })
+  await expect(oct30).toBeInViewport()
+  await page.waitForTimeout(400)
+  await page.screenshot({ path: 'test-results/days-overlay.png' })
+
+  // A day opens its questions, and Back returns to the calendar.
+  await oct30.click()
+  const day = overlay.getByTestId('analytics-day')
+  await expect(day.getByText('4 of 5')).toBeVisible()
+  await expect(day.getByRole('button', { name: 'Retry the miss' })).toBeVisible()
+  await day.getByRole('button', { name: 'Missed 1' }).click()
+  await expect(day.getByRole('listitem')).toHaveCount(1)
+  await day.getByRole('button', { name: 'Back to Days practised' }).click()
+
+  // A longer span reaches the older days.
+  await overlay.getByRole('button', { name: '30 days', exact: true }).click()
+  await expect(overlay.getByRole('button', { name: /Oct 21: 1 of 5 right/ })).toBeVisible()
+  await overlay.getByRole('button', { name: 'Close' }).click()
+  await expect(overlay).toBeHidden()
 })

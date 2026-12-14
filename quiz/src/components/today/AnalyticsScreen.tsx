@@ -5,7 +5,7 @@
 // fix next (the Biggest win's concept, with Practice), and am I fast enough
 // (the pace against the exam's). Below the threshold one meter stands in for
 // the figures the answers can't support yet. Every figure opens what is behind
-// it: a section its learning objectives, a day its questions, the pace its
+// it: a section its learning objectives, the pace its
 // slowest questions (`AnalyticsViews.tsx`); repeat misses and written answers
 // are rows at the foot. Presentational: the rows and trends come in from
 // `useAccuracyTrend`, and every figure is one the libs compute
@@ -20,10 +20,9 @@ import { clock, pacing, rowsInSpan, sectionLeaks } from '@/lib/performanceAnalyt
 import { biggestWin, conceptCosts, repeatMisses, slowestAnswers } from '@/lib/analyticsInsights'
 import { paceForExam } from '@/lib/quizTiming'
 import { parseExamPage } from '@/lib/examPage'
-import { localDayKey } from '@/lib/streak'
 import {
-  ANALYTICS_SPAN_KEY, DOT_LIMIT, ENOUGH_ANSWERS, analyticsGate, answerMarks, dayHeading, paceReadout, paceVerdict,
-  practiceCells, sectionRows, spanFromStored, type ChartColumn,
+  ANALYTICS_SPAN_KEY, DOT_LIMIT, ENOUGH_ANSWERS, analyticsGate, answerMarks, paceReadout, paceVerdict,
+  sectionRows, spanFromStored, type ChartColumn,
 } from '@/lib/todayAnalytics'
 import { ANSWER_FILL } from '@/lib/answerState'
 import { todayISO } from '@/lib/studyPlan'
@@ -37,7 +36,7 @@ import { Popup } from '@/components/ui/Popup'
 import { CloseButton } from './SyllabusPanel'
 import { useNavigate } from 'react-router-dom'
 import { WrittenAnswersSection, WrittenGroupView, type WrittenGroup } from './WrittenAnswers'
-import { BackHeader, DayView, QuestionRow, SectionView, SlowView, TryDots } from './AnalyticsViews'
+import { BackHeader, QuestionRow, SectionView, SlowView, TryDots } from './AnalyticsViews'
 import { Button } from '@/components/ui/button'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import { hasWrittenFeedback, type GradeRecord } from '@/lib/writtenFeedback'
@@ -134,13 +133,11 @@ export function AnalyticsOverlay({ trends, rows, onClose, accent, ...rest }: Ana
 type View =
   | { kind: 'main' }
   | { kind: 'section'; name: string }
-  | { kind: 'day'; day: string }
   | { kind: 'slowest' }
   | { kind: 'written'; group: WrittenGroup }
   | { kind: 'written-all' }
   | { kind: 'repeats' }
 
-const dayOf = (iso: string) => localDayKey(new Date(iso))
 
 /** The answers as dots, green right and red missed, oldest first; past `DOT_LIMIT` one bar. */
 export function AnswerMarks({ marks, label, small }: { marks: readonly boolean[]; label: string; small?: boolean }) {
@@ -175,7 +172,6 @@ function FootRow({ label, value, onOpen }: { label: string; value?: string; onOp
   )
 }
 
-const CELL_SHADE = ['bg-border', 'bg-foreground/25', 'bg-foreground/50', 'bg-foreground/75', 'bg-foreground'] as const
 
 function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`
@@ -211,7 +207,6 @@ function AnalyticsBody({
   )
   const sections = useMemo(() => sectionRows(spanRows, examQuestions, syllabus), [spanRows, examQuestions, syllabus])
   const marks = useMemo(() => answerMarks(spanRows), [spanRows])
-  const cells = useMemo(() => practiceCells(trend, today), [trend, today])
   const page = useMemo(() => {
     const md = syllabus.fileName ? (examPages as Record<string, string>)[`${syllabus.fileName}.md`] : undefined
     return md ? parseExamPage(md) : null
@@ -309,18 +304,6 @@ function AnalyticsBody({
     }
   }
 
-  if (view.kind === 'day') {
-    const day = trend.days.find(d => d.day === view.day)
-    if (day) {
-      return (
-        <div data-testid="analytics-overlay">
-          <h2 id={titleId} className="sr-only">Analytics</h2>
-          <DayView day={day} rows={spanRows} questionsById={examQuestions} dayOf={dayOf} onBack={back} onPractice={practice} />
-        </div>
-      )
-    }
-  }
-
   if (view.kind === 'slowest' && pace && slowest.length > 0) {
     return (
       <div data-testid="analytics-overlay">
@@ -338,8 +321,6 @@ function AnalyticsBody({
     )
   }
 
-  const active = cells.filter(c => c.answered > 0).length
-  const pooled = cells.length > 0 && cells[0].days > 1
   const paceShown = gate.enough && pace
 
   return (
@@ -501,31 +482,6 @@ function AnalyticsBody({
               </section>
             )}
 
-            <section aria-labelledby="analytics-days" className="flex flex-col gap-2.5">
-              <div className="flex items-baseline gap-2">
-                <h3 id="analytics-days" className="min-w-0 flex-1 text-base font-semibold">Days practised</h3>
-                <span className="text-[13px] tabular-nums">
-                  {active} of {cells.length}{pooled ? `, ${cells[0].days} days a square` : ''}
-                </span>
-              </div>
-              <div className={cn('grid gap-1', cells.length <= 7 ? 'grid-cols-7' : 'grid-cols-[repeat(15,minmax(0,1fr))]')}>
-                {cells.map(c => {
-                  const cls = cn('aspect-square rounded-[4px]', CELL_SHADE[c.shade])
-                  const day = !pooled && c.answered > 0 ? trend.days.find(d => d.day === c.day) : undefined
-                  return day ? (
-                    <button
-                      key={c.day}
-                      type="button"
-                      onClick={() => setView({ kind: 'day', day: day.day })}
-                      aria-label={`${dayHeading(day.day)}: ${day.correct} of ${day.answered} right`}
-                      className={cls}
-                    />
-                  ) : (
-                    <span key={c.day} aria-hidden="true" className={cls} />
-                  )
-                })}
-              </div>
-            </section>
 
           </>
         )}

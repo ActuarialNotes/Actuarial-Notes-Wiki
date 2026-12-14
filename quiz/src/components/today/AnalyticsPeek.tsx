@@ -206,10 +206,11 @@ export function AnalyticsPanel({
  * the past week's accuracy with its change on the week before, the week's
  * days as circles (filled where studied), every answer as a dot (green right,
  * red missed) and the concept costing the most marks behind a target. The
- * heading opens the Analytics overlay; the concept opens in the reader.
+ * heading, the accuracy and the dots open the Analytics overlay, the circles
+ * the Days practised overlay, and the concept opens in the reader.
  */
 export function DebriefCard({
-  trends, rows, examLabel, syllabus, questions, onOpen, onConcept, className,
+  trends, rows, examLabel, syllabus, questions, onOpen, onDays, onConcept, className,
 }: {
   trends: AccuracyTrends
   rows: readonly AnswerRow[]
@@ -217,6 +218,8 @@ export function DebriefCard({
   syllabus: WikiExamSyllabus
   questions: readonly Question[]
   onOpen: () => void
+  /** Opens the Days practised overlay. */
+  onDays: () => void
   onConcept?: (name: string) => void
   className?: string
 }) {
@@ -243,23 +246,37 @@ export function DebriefCard({
         Your past {DEBRIEF_SPAN} days
         <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
       </button>
-      <div className="flex items-end justify-between gap-4">
-        <span className="flex items-baseline gap-1.5">
-          <span className="text-[34px] font-bold leading-none tabular-nums">{d.percent === null ? '–' : `${d.percent}%`}</span>
-          <span className="sr-only">accuracy</span>
-          {d.change !== null && d.change !== 0 && (
-            <span className={cn('text-sm font-bold tabular-nums', d.change > 0 ? 'text-answer-correct' : 'text-answer-incorrect')}>
-              <span aria-hidden="true">{d.change > 0 ? '▲' : '▼'}{Math.abs(d.change)}</span>
-              <span className="sr-only">{d.change > 0 ? 'Up' : 'Down'} {Math.abs(d.change)} points on the week before</span>
-            </span>
-          )}
-        </span>
-        <ol
-          aria-label={`Studied on ${d.daysStudied} of the past ${DEBRIEF_SPAN} days`}
-          className="flex gap-1.5"
+      <div className="flex items-stretch justify-between gap-4">
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-haspopup="dialog"
+          aria-label={d.percent === null
+            ? 'Analytics: no answers this week'
+            : `Analytics: ${d.percent}% accuracy, ${d.correct} of ${d.answered} answers right${d.change ? `, ${d.change > 0 ? 'up' : 'down'} ${Math.abs(d.change)} points on the week before` : ''}`}
+          data-testid="today-debrief-accuracy"
+          className="-m-1 flex min-w-0 flex-1 flex-col items-start gap-2.5 rounded-lg p-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="flex items-baseline gap-1.5">
+            <span className="text-[34px] font-bold leading-none tabular-nums">{d.percent === null ? '–' : `${d.percent}%`}</span>
+            {d.change !== null && d.change !== 0 && (
+              <span aria-hidden="true" className={cn('text-sm font-bold tabular-nums', d.change > 0 ? 'text-answer-correct' : 'text-answer-incorrect')}>
+                {d.change > 0 ? '▲' : '▼'}{Math.abs(d.change)}
+              </span>
+            )}
+          </span>
+          {marks.length > 0 && <span aria-hidden="true" className="w-full"><AnswerMarks small marks={marks} label="Answers" /></span>}
+        </button>
+        <button
+          type="button"
+          onClick={onDays}
+          aria-haspopup="dialog"
+          aria-label={`Days practised: ${d.daysStudied} of the past ${DEBRIEF_SPAN} days`}
+          data-testid="today-debrief-days"
+          className="-m-1 flex shrink-0 items-start gap-1.5 self-start rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {week.map((w, i) => (
-            <li key={w.day} aria-hidden="true" className="flex flex-col items-center gap-1">
+            <span key={w.day} aria-hidden="true" className="flex flex-col items-center gap-1">
               <span
                 className={cn(
                   'h-4 w-4 rounded-full border-[1.5px]',
@@ -268,13 +285,10 @@ export function DebriefCard({
                 )}
               />
               <span className={cn('text-[11px] leading-none', i === week.length - 1 && 'font-bold')}>{w.letter}</span>
-            </li>
+            </span>
           ))}
-        </ol>
+        </button>
       </div>
-      {marks.length > 0 && (
-        <AnswerMarks small marks={marks} label={`${d.correct} of ${d.answered} answers right`} />
-      )}
       {win && (
         <button
           type="button"

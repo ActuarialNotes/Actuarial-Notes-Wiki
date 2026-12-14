@@ -93,6 +93,7 @@ const DebriefCard = lazy(() => import('@/components/today/AnalyticsPeek').then(m
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const QuizHistoryTile = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryTile })))
 const QuizHistoryPanel = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryPanel })))
+const DaysOverlay = lazy(() => import('@/components/today/DaysOverlay').then(m => ({ default: m.DaysOverlay })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
 const ClassTodayRow = lazy(() => import('@/components/today/ClassTodayRow').then(m => ({ default: m.ClassTodayRow })))
@@ -124,7 +125,7 @@ export default function Dashboard() {
   const readingConcept = useConceptPopup(s => (s.open ? (s.list[s.index]?.name.toLowerCase() ?? null) : null))
 
   const [lengthOpen, setLengthOpen] = useState(false)
-  const [overlay, setOverlay] = useState<'syllabus' | 'analytics' | null>(null)
+  const [overlay, setOverlay] = useState<'syllabus' | 'analytics' | 'days' | null>(null)
   /** The day the session card shows: today, until a day in the week row is picked. */
   const [pickedDay, setPickedDay] = useState<string | null>(null)
   // /dashboard/analytics, the address Analytics had as a screen, lands here as
@@ -568,6 +569,7 @@ export default function Dashboard() {
         syllabus={activeSyllabus}
         questions={allQuestions}
         onOpen={() => setOverlay('analytics')}
+        onDays={() => setOverlay('days')}
         onConcept={openSyllabusConcept}
         className={dim}
       />
@@ -740,6 +742,19 @@ export default function Dashboard() {
         guideTo={syllabusRoute}
         onClose={() => setOverlay(null)}
       />
+    )}
+    {overlay === 'days' && isPro && activeKey && examLabel && (
+      <Suspense fallback={null}>
+        <DaysOverlay
+          accent={examAccentStyle(activeKey)}
+          trends={trends}
+          rows={answerRows}
+          examLabel={examLabel}
+          examKey={activeKey}
+          questions={allQuestions}
+          onClose={() => setOverlay(null)}
+        />
+      </Suspense>
     )}
     {overlay === 'analytics' && isPro && activeSyllabus && activeKey && examLabel && (
       <Suspense fallback={null}>

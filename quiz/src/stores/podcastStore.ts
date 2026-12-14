@@ -48,8 +48,6 @@ interface PodcastState {
   time: number
   rate: number
   panelOpen: boolean
-  /** The read-along is open: the words of the clip playing, the spoken one marked. */
-  readAlong: boolean
   /**
    * An exam whose episode was asked for before it could be built — the daily
    * email's link, `/dashboard?episode=<exam>`. That exam's Play button takes
@@ -69,9 +67,6 @@ interface PodcastState {
   openPanel: () => void
   /** Fold the player back to its pill. The episode keeps playing. */
   closePanel: () => void
-  openReadAlong: () => void
-  /** Fold the read-along back to the pill. The episode keeps playing. */
-  closeReadAlong: () => void
   /** Stop and forget the episode — the pill goes away. */
   stop: () => void
 }
@@ -201,7 +196,6 @@ export const usePodcast = create<PodcastState>((set, get) => {
     time: 0,
     rate: 1,
     panelOpen: false,
-    readAlong: false,
     requested: null,
 
     request: examKey => set({ requested: examKey }),
@@ -214,13 +208,13 @@ export const usePodcast = create<PodcastState>((set, get) => {
     play: (ep, source) => {
       const current = get().episode
       if (current && episodeId(current) === episodeId(ep) && get().status === 'ready') {
-        set({ panelOpen: !get().readAlong })
+        set({ panelOpen: true })
         void audio?.play().catch(() => {})
         return
       }
       audio?.pause()
       claimAudio('podcast', () => get().stop())
-      set({ episode: ep, status: 'loading', playing: false, time: 0, panelOpen: true, readAlong: false })
+      set({ episode: ep, status: 'loading', playing: false, time: 0, panelOpen: true })
       void load(ep).then(ok => {
         if (!ok) return
         set({ status: 'ready' })
@@ -264,10 +258,8 @@ export const usePodcast = create<PodcastState>((set, get) => {
       if (audio) audio.playbackRate = rate
     },
 
-    openPanel: () => set({ panelOpen: true, readAlong: false }),
+    openPanel: () => set({ panelOpen: true }),
     closePanel: () => set({ panelOpen: false }),
-    openReadAlong: () => set({ readAlong: true, panelOpen: false }),
-    closeReadAlong: () => set({ readAlong: false }),
 
     stop: () => {
       loadToken++
@@ -276,7 +268,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
       if (audio) audio.removeAttribute('src')
       if (objectUrl) URL.revokeObjectURL(objectUrl)
       objectUrl = null
-      set({ episode: null, status: 'idle', playing: false, time: 0, panelOpen: false, readAlong: false })
+      set({ episode: null, status: 'idle', playing: false, time: 0, panelOpen: false })
       if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) navigator.mediaSession.metadata = null
     },
   }

@@ -1,21 +1,18 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ListMusic, Loader2 } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Loader2 } from 'lucide-react'
 import { usePodcast, podcastClock, type PodcastEpisode } from '@/stores/podcastStore'
-import { chapterIndexAt, chapterLabel, clipTimingsFile, clockLabel, parseClipTimings, podcastBaseUrl, type ClipTimings } from '@/lib/podcast'
+import { chapterIndexAt, clipTimingsFile, parseClipTimings, podcastBaseUrl, type ClipTimings } from '@/lib/podcast'
 import { blockStart, clipPieces, readAlong, readAlongTokenAt, type ReadAlongBlock } from '@/lib/podcastReadAlong'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath } from '@/lib/wikiRoutes'
-import { openConceptOverlay } from '@/hooks/useConceptPopup'
-import { Popup } from '@/components/ui/Popup'
 import { Block } from '@/components/wiki/ListenText'
 import { useMathHtml } from '@/hooks/useMathHtml'
-import { PlayButton, SkipButton } from '@/components/podcast/PlayerControls'
 import { cn } from '@/lib/utils'
 
 type Page = { name: string; markdown: string | null; failed: boolean }
 
 /**
- * The podcast's read-along (docs/daily-podcast.md, "Read along"): the words of
+ * The podcast's read-along, the body of the episode popup (docs/daily-podcast.md, "Read along"): the words of
  * the clip playing — the concept's name, definition, formulas, bullets, *The
  * idea* and trap, as the voice reads them — with the spoken word marked, kept
  * in view, and moving on to the next concept with the episode. A paragraph
@@ -23,15 +20,14 @@ type Page = { name: string; markdown: string | null; failed: boolean }
  * recorder wrote beside the clip, or estimated from the clip's length for a
  * clip without them (lib/podcastReadAlong.ts). It is drawn as a class's board
  * (pages/Class.tsx): the same large type, formula boxes, and the spoken word
- * inverted in ink (`.class-board` in index.css).
+ * inverted in ink (`.class-board` in index.css). It is what the player opens
+ * on: the controls are held above it and the chapters follow it
+ * (PodcastPlayer.tsx).
  */
 export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
   const time = usePodcast(s => s.time)
   const playing = usePodcast(s => s.playing)
   const seek = usePodcast(s => s.seek)
-  const closeReadAlong = usePodcast(s => s.closeReadAlong)
-  const openPanel = usePodcast(s => s.openPanel)
-  const headingId = useId()
   const index = Math.max(0, chapterIndexAt(episode.chapters, time))
   const chapter = episode.chapters[index]
   const entry = episode.entries[index]
@@ -111,50 +107,11 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
     if (t != null) seek(chapter.start + t + 0.01)
   }
 
-  const readPage = () => {
-    if (!chapter || chapter.kind === 'bridge') return
-    closeReadAlong()
-    openConceptOverlay([chapter.name])
-  }
-
   return (
-    <Popup onClose={closeReadAlong} labelledBy={headingId} full className="gap-0 sm:max-w-2xl sm:pt-4">
-      <div className="sticky -top-3 z-10 -mx-5 -mt-3 bg-ground px-5 pb-4 pt-3 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6" data-testid="podcast-read-along">
-        <div className="flex items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="text-[15px] text-foreground">Read along · {episode.examLabel}</p>
-            <h2 id={headingId} className="truncate text-lg font-bold leading-snug">{chapter ? chapterLabel(chapter) : "Today's episode"}</h2>
-          </div>
-          <button
-            type="button"
-            onClick={openPanel}
-            aria-label="Chapters"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5"
-          >
-            <ListMusic className="h-5 w-5" aria-hidden />
-          </button>
-          <button
-            type="button"
-            onClick={closeReadAlong}
-            aria-label="Minimise the read-along"
-            className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5"
-          >
-            <ChevronDown className="h-5 w-5" aria-hidden />
-          </button>
-        </div>
-        <div className="mt-4 flex items-center gap-3">
-          <PlayButton size="sm" />
-          <SkipButton seconds={-15} size="sm" />
-          <SkipButton seconds={15} size="sm" />
-          <span className="ml-auto text-[15px] tabular-nums text-foreground">
-            {clockLabel(time)} / {clockLabel(episode.seconds)}
-          </span>
-        </div>
-      </div>
-
+    <div data-testid="podcast-read-along">
       <div
         ref={textRef}
-        className="class-board prose max-w-none pb-6 pt-2 text-[19px] dark:prose-invert prose-p:my-3 prose-p:leading-relaxed [&_[data-tok]]:scroll-mb-24 [&_[data-tok]]:scroll-mt-40"
+        className="class-board prose max-w-none pb-6 pt-2 text-[19px] dark:prose-invert prose-p:my-3 prose-p:leading-relaxed [&_[data-tok]]:scroll-mb-24 [&_[data-tok]]:scroll-mt-64"
         aria-live="off"
       >
         {loading && (
@@ -178,15 +135,6 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
         ))}
       </div>
 
-      {isConcept && chapter && (
-        <button
-          type="button"
-          onClick={readPage}
-          className="flex h-12 w-full shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-base font-semibold hover:bg-foreground/5"
-        >
-          Read the whole page
-        </button>
-      )}
-    </Popup>
+    </div>
   )
 }

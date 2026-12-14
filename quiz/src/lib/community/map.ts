@@ -157,10 +157,22 @@ export function hitTest(points: readonly ({ x: number; y: number } | null)[], x:
   return best
 }
 
-/** A ring stored as integer hundredths of a degree, flat, back to [lng, lat] pairs. */
-export function decodeRing(flat: readonly number[]): [number, number][] {
+/** A line stored as integer hundredths of a degree, flat and delta-encoded (each pair after the first a step), back to [lng, lat] pairs. */
+export function decodeLine(flat: readonly number[]): [number, number][] {
   const out: [number, number][] = []
-  for (let i = 0; i + 1 < flat.length; i += 2) out.push([flat[i] / 100, flat[i + 1] / 100])
+  let x = 0
+  let y = 0
+  for (let i = 0; i + 1 < flat.length; i += 2) {
+    x += flat[i]
+    y += flat[i + 1]
+    out.push([x / 100, y / 100])
+  }
+  return out
+}
+
+/** A stored ring, decoded and closed. */
+export function decodeRing(flat: readonly number[]): [number, number][] {
+  const out = decodeLine(flat)
   if (out.length && (out[0][0] !== out[out.length - 1][0] || out[0][1] !== out[out.length - 1][1])) out.push([out[0][0], out[0][1]])
   return out
 }
@@ -168,6 +180,43 @@ export function decodeRing(flat: readonly number[]): [number, number][] {
 /** The stored rings as one GeoJSON MultiPolygon, for d3-geo. */
 export function ringsToGeometry(rings: readonly (readonly number[])[]): { type: 'MultiPolygon'; coordinates: [number, number][][][] } {
   return { type: 'MultiPolygon', coordinates: rings.map(r => [decodeRing(r)]) }
+}
+
+/** The stored lines as one GeoJSON MultiLineString. */
+export function linesToGeometry(lines: readonly (readonly number[])[]): { type: 'MultiLineString'; coordinates: [number, number][][] } {
+  return { type: 'MultiLineString', coordinates: lines.map(decodeLine) }
+}
+
+/** A town as stored: name, lng and lat in hundredths, and its size (0 a million or more, 1 from 300,000, 2 from 100,000). */
+export type StoredTown = readonly [string, number, number, number]
+
+export interface MapTown extends GeoPoint {
+  name: string
+  size: number
+}
+
+/** How near (km) a town may be to a marked city before it is taken for that city and left unnamed. */
+const SAME_PLACE_KM = 15
+
+/**
+ * The towns to name around a view, biggest first: inside the frame, not the
+ * city itself or a marked one (by name or by being within SAME_PLACE_KM), and
+ * at most `max` of them. The drawing then names as many as fit.
+ */
+export function townsInView(towns: readonly StoredTown[], view: MapView, taken: readonly (GeoPoint & { label?: string })[], max = 24): MapTown[] {
+  const out: MapTown[] = []
+  const names = new Set(taken.map(t => (t.label ?? '').split(',')[0].trim().toLowerCase()).filter(Boolean))
+  // The frame is wider than it is tall, and span is measured to its nearer edge.
+  const edge = view.span * 2.2
+  for (const [name, x, y, size] of towns) {
+    if (out.length >= max) break
+    const t = { name, lng: x / 100, lat: y / 100, size }
+    if (angleBetween(t, view) > edge) continue
+    if (names.has(name.toLowerCase())) continue
+    if (taken.some(p => (angleBetween(t, p) / DEG) * EARTH_KM < SAME_PLACE_KM)) continue
+    out.push(t)
+  }
+  return out
 }
 
 /** What the map says to a screen reader. */

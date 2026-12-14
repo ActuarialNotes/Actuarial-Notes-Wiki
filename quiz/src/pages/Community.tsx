@@ -25,6 +25,8 @@ import { COMMUNITY_EVENTS } from '@/data/communityEvents'
 import { COMMUNITY_PLACES } from '@/data/communityPlaces'
 import { useCommunity } from '@/hooks/useCommunity'
 import { useCommunityFeed } from '@/hooks/useCommunityFeed'
+import { useCommunityStats } from '@/hooks/useCommunityStats'
+import { groupHighlight } from '@/lib/community/stats'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
@@ -74,6 +76,7 @@ export default function Community() {
   const [params, setParams] = useSearchParams()
   const store = useCommunity()
   const feed = useCommunityFeed()
+  const stats = useCommunityStats()
   const focus = useExamInFocus()
   usePageHead(HEAD)
   usePageLabel('Community')
@@ -128,7 +131,13 @@ export default function Community() {
     <EventRow key={item.id} event={item} km={km} host={hostName(item, COMMUNITY_PLACES)} today={today} onOpen={() => setOpen({ kind: 'event', id: item.id })} />
   )
   const groupRow = ({ item, km }: Placed<(typeof COMMUNITY_PLACES)[number]>) => (
-    <GroupRow key={item.id} place={item} kind={PLACE_KIND_LABEL[item.kind]} km={km} onOpen={() => setOpen({ kind: 'group', id: item.id })} />
+    <GroupRow
+      key={item.id}
+      place={item}
+      kind={PLACE_KIND_LABEL[item.kind]}
+      km={km}
+      highlight={groupHighlight(stats.groups[item.id], now)}
+      onOpen={() => setOpen({ kind: 'group', id: item.id })} />
   )
   const askCity = !home && <AskCity onChoose={() => setOpen({ kind: 'city' })} />
   // The map: a turning globe with no city, the city and what is in reach with one.
@@ -317,6 +326,8 @@ export default function Community() {
             key={place.id}
             place={place}
             next={next}
+            stats={stats.groups[place.id]}
+            now={now}
             onOpenNext={() => next && setOpen({ kind: 'event', id: next.id })}
             onClose={() => setOpen(null)}
           />

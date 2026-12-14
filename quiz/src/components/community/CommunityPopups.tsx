@@ -28,6 +28,7 @@ import { kmLabel } from '@/lib/community/screen'
 import type { StudyLinks } from '@/lib/community/studyLinks'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { wikiRoute } from '@/lib/wikiRoutes'
+import { agoText, groupFacts, type GroupStats } from '@/lib/community/stats'
 import { cn } from '@/lib/utils'
 
 const OUT_LINK = cn(buttonVariants({ size: 'main' }), 'w-full')
@@ -122,15 +123,55 @@ export function EventPopup({
   )
 }
 
+/** The group's figures and its newest post, as its source gave them. */
+function GroupFigures({ stats, now }: { stats: GroupStats; now: Date }) {
+  const facts = groupFacts(stats, now).filter(f => f.label !== 'Last post')
+  return (
+    <div className="flex flex-col gap-2" data-testid="community-group-figures">
+      {facts.length > 0 && (
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-border bg-border">
+          {facts.map(f => (
+            <div key={f.label} className="flex flex-col gap-0.5 bg-background px-4 py-3">
+              <dd className="text-xl font-bold tabular-nums">{f.value}</dd>
+              <dt className="text-sm font-medium">{f.label}</dt>
+            </div>
+          ))}
+          {facts.length % 2 === 1 && <div aria-hidden className="bg-background" />}
+        </dl>
+      )}
+      {stats.lastPost && (
+        <a
+          href={stats.lastPost.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="community-group-last-post"
+          className="flex items-center gap-3 rounded-[18px] border border-border px-4 py-3 hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-medium">Last post · {agoText(stats.lastPost.at, now)}</span>
+            <span className="line-clamp-2 text-[15px] font-semibold leading-snug">{stats.lastPost.title}</span>
+          </span>
+          <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+        </a>
+      )}
+    </div>
+  )
+}
+
 export function GroupPopup({
   place,
   next,
+  stats,
+  now,
   onOpenNext,
   onClose,
 }: {
   place: CommunityPlace
   /** Its next meeting in the catalogue. */
   next: CommunityEvent | null
+  /** Its figures, when its source gives any (`/api/community-stats`). */
+  stats?: GroupStats | null
+  now: Date
   onOpenNext: () => void
   onClose: () => void
 }) {
@@ -148,6 +189,7 @@ export function GroupPopup({
           </FactButton>
         )}
       </Facts>
+      {stats && <GroupFigures stats={stats} now={now} />}
       <p className="text-base leading-normal">{place.description}</p>
       <OutLink href={place.url}>Visit {place.short ?? place.name}</OutLink>
       {place.eventsUrl && (
@@ -156,7 +198,18 @@ export function GroupPopup({
           <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
         </a>
       )}
-      <p className="text-sm">From its own page, read {readOn(place.checked)}.</p>
+      <p className="text-sm">
+        From its own page, read {readOn(place.checked)}.
+        {stats && (
+          <>
+            {' '}Figures from{' '}
+            <a href={stats.from.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              {stats.from.name}
+            </a>
+            {stats.readAt ? `, read ${agoText(stats.readAt, now)}.` : '.'}
+          </>
+        )}
+      </p>
     </Popup>
   )
 }

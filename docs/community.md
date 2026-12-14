@@ -63,11 +63,12 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | The feed endpoint | `quiz/api/community-feed.js` (tested by `lib/communityFeedEndpoint.test.ts`) |
 | A post's top replies | `quiz/api/community-replies.js` (tested by `lib/communityRepliesEndpoint.test.ts`), `lib/community/replies.ts`, `hooks/useCommunityReplies.ts` |
 | From a post to the material: exams and concepts it names | `lib/community/studyLinks.ts` (pure, tested) |
+| Group figures: the endpoint, and its client half | `quiz/api/community-stats.js` (tested by `lib/communityStatsEndpoint.test.ts`); `lib/community/stats.ts` (pure, tested), read by `hooks/useCommunityStats.ts` |
 | Catalogue | `data/communityPlaces.ts`, `data/communityEvents.ts` (held to their shape by `data/communityContent.test.ts`) |
 | Reader's state: city, radius, last tab and filter | `hooks/useCommunity.ts` (localStorage, `community.v1`) |
 | The map: cities, views, the move between them, marks | `lib/community/map.ts` (pure, tested) |
 | The map's drawing | `components/community/CommunityMap.tsx` (canvas, d3-geo) |
-| Coastlines and lakes | `data/communityMap.json`, written by `quiz/scripts/community-map.mjs` (never hand-edited) |
+| Coastlines, lakes, borders; regions, rivers, towns | `data/communityMap.json` and `data/communityMapDetail.json`, written by `quiz/scripts/community-map.mjs` (never hand-edited) |
 | Page | `pages/Community.tsx` (lazy); rows, popups and the city sheet in `components/community/` |
 | Flow | `e2e/community.spec.ts` |
 
@@ -129,6 +130,28 @@ answers its top three top-level replies. The archive answers a busy moment with
 `{ data: null, error }`; the endpoint reports that as `unavailable`, which the popup says, rather
 than as a post with no replies.
 
+## Group figures
+
+A group's row ends with one figure, set off on the right: its **members**, or, for a group that
+doesn't count them, how long since its **last post**, or its **posts** (`groupHighlight`). Its
+popup shows every figure its source gives as a grid (Members, Online now, Active in the last 30
+days, Topics, Posts, Comments, Posts in the last 30 days), then the **last post** as a row that
+opens it, and the foot says where the figures were read and when.
+
+The figures come from `/api/community-stats`, an hour at the CDN, one public source a group:
+
+| Group | Source | Figures |
+|---|---|---|
+| GoActuary | its Discourse forum's `/about.json` and `/posts.json` | members, active in 30 days, topics, posts, posts in 30 days, last post |
+| Actuarial Outpost | its bbPress forum index (each forum's Topics and Posts, summed) and `/forums/feed/` | topics, posts, last post |
+| r/actuary | the Arctic Shift archive's subreddit record and newest post | members, posts, comments, last post |
+| Coaching Actuaries Discord | Discord's public invite, with counts | members, online now |
+
+SOA Engage, the CAS's community and the CIA publish no counts a server can read, so they show
+none. The rule holds: a figure is the source's, passed through or left out, never estimated. One
+source failing removes only its group's figures, and the screen never waits on them: until they
+arrive a row is drawn as it was.
+
 ## Near me
 
 The reader picks a **city** in one of two ways:
@@ -181,8 +204,16 @@ Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.
 - Drawn on a canvas in the element's own two colours, so it follows the theme. Under reduced
   motion the globe holds still and a move is a cut. The frame loop stops while the map is off
   screen or the tab is hidden.
-- **Coastlines and lakes** are Natural Earth's 1:50m land and lakes (public domain), read off its
-  GeoJSON by `quiz/scripts/community-map.mjs`, simplified, and written with each file's URL,
-  sha256 and the day read to `quiz/src/data/communityMap.json` (about 100 KB gzipped, fetched
-  with the map, not with the page). Re-run the script to refresh it.
+- **The geography** is Natural Earth's (public domain), read off its GeoJSON by
+  `quiz/scripts/community-map.mjs`, simplified, delta-encoded in hundredths of a degree
+  (`decodeLine`), and written with each file's URL, sha256 and the day read, in two files:
+  `quiz/src/data/communityMap.json`, the globe's 1:50m land, lakes and country borders (about
+  80 KB gzipped, fetched with the map, not with the page), and `communityMapDetail.json`, what
+  only a city needs: 1:50m state and province lines, the larger rivers, and the 1:10m towns of
+  100,000 or more (about 75 KB gzipped, fetched the first time a city is chosen). Re-run the
+  script to refresh both.
+- **Zoomed in, the detail fades in** (below a 40° span, whole by 15°): rivers cut into the land
+  like the lakes, state and province lines dashed, borders drawn heavier, and up to ten towns
+  named lighter than the marks, the biggest first (`townsInView`: in the frame, and not the city
+  or a marked one, by name or within 15 km), each only where its name fits.
 - The map prints no coordinate; like the distances, the dots sit on approximate city centres.

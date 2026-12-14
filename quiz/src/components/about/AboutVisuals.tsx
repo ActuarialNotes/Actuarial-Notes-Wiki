@@ -8,6 +8,10 @@
 
 import type { CSSProperties, ReactElement, ReactNode } from 'react'
 import type { AboutSectionId } from '@/lib/about'
+import type { PlaceId } from '@/lib/places'
+import { PlaceIcon } from '@/components/nav/Places'
+import { ProfileRing } from '@/components/nav/ProfileButton'
+import { LevelSquare } from '@/components/LevelSquare'
 
 const INK = 'currentColor'
 /** The outline weight every picture shares, in its own viewBox units. */
@@ -122,107 +126,38 @@ export function AboutVisual({ id }: { id: AboutSectionId }) {
   return Visual ? <Visual /> : null
 }
 
-// ── How it works: one small picture a section ───────────────────────────────
-// Each is one or two large shapes, solid ink against the ground, so it reads
-// at a glance: no thin lines, no labels, no arrows.
+// ── How it works: the app's own symbols ─────────────────────────────────────
+// Each section of How it works is marked with the symbol the app already uses
+// for it, so the page teaches the marks the reader will meet: the place bar's
+// icons, the level squares and the profile ring. Only the AI connector has no
+// mark in the app, and gets a chat bubble on the bar icons' grid and weight.
 
-/** The sections of How it works that carry a picture, in the page's order. */
-export type HowItWorksPart = 'today' | 'learn' | 'practice' | 'apply' | 'levels' | 'account' | 'ai'
+/** The sections of How it works that carry a symbol, in the page's order. */
+export type HowItWorksPart = PlaceId | 'levels' | 'account' | 'ai'
 
-const LEVEL_FILL = (n: 1 | 2) => ({ fill: `hsl(var(--level-${n}))` })
-
-function Icon({ children }: { children: ReactNode }) {
+function AiSymbol({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" width="56" height="56" fill={INK} stroke="none" aria-hidden="true" className="block shrink-0 text-foreground">
-      {children}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-4 3v-3a2 2 0 0 1-2-2z" />
     </svg>
   )
 }
 
-/** Today: a session sized by time, a clock face with today's share filled. */
-function TodayIcon() {
-  return (
-    <Icon>
-      <circle cx={32} cy={32} r={28} fill="none" stroke={INK} strokeWidth={RULE} />
-      <path d="M32 32V12A20 20 0 0 1 52 32z" />
-    </Icon>
-  )
-}
-
-/** Learn: the study guide, one page with its corner turned. */
-function LearnIcon() {
-  return (
-    <Icon>
-      <path d="M10 4H36V24H54V60H10z" />
-      <path d="M42 4L54 16V18H42z" />
-    </Icon>
-  )
-}
-
-/** Practice: a card on top of the pile. */
-function PracticeIcon() {
-  return (
-    <Icon>
-      <rect x={17} y={4} width={42} height={42} rx={8} fill="none" stroke={INK} strokeWidth={RULE} />
-      <rect x={5} y={18} width={42} height={42} rx={8} />
-    </Icon>
-  )
-}
-
-/** Apply: a table of figures, one cell worked out. */
-function ApplyIcon() {
-  return (
-    <Icon>
-      <rect x={4} y={4} width={26} height={26} rx={6} />
-      <rect x={34} y={4} width={26} height={26} rx={6} />
-      <rect x={4} y={34} width={26} height={26} rx={6} />
-      <rect x={37} y={37} width={20} height={20} rx={4} fill="none" stroke={INK} strokeWidth={RULE} />
-    </Icon>
-  )
-}
-
-/** Levels: three steps, each shaded as its level is. */
-function LevelsIcon() {
-  return (
-    <Icon>
-      <rect x={4} y={42} width={16} height={18} rx={4} style={LEVEL_FILL(1)} />
-      <rect x={24} y={24} width={16} height={36} rx={4} style={LEVEL_FILL(2)} />
-      <rect x={44} y={4} width={16} height={56} rx={4} />
-    </Icon>
-  )
-}
-
-/** Account: you. */
-function AccountIcon() {
-  return (
-    <Icon>
-      <circle cx={32} cy={18} r={14} />
-      <path d="M6 60a26 22 0 0 1 52 0z" />
-    </Icon>
-  )
-}
-
-/** The connector: an assistant's chat. */
-function AiIcon() {
-  return (
-    <Icon>
-      <path d="M4 14A10 10 0 0 1 14 4h36a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H26L12 60V48A10 10 0 0 1 4 38z" />
-    </Icon>
-  )
-}
-
-const HOW_IT_WORKS_ICONS: Record<HowItWorksPart, () => ReactElement> = {
-  today: TodayIcon,
-  learn: LearnIcon,
-  practice: PracticeIcon,
-  apply: ApplyIcon,
-  levels: LevelsIcon,
-  account: AccountIcon,
-  ai: AiIcon,
-}
-
-/** The small picture beside one section of How it works. Decorative, like the rest. */
+/** The symbol beside one section of How it works, in a 40px column so the words line up. */
 export function HowItWorksIcon({ part }: { part: HowItWorksPart }) {
-  const Drawn = HOW_IT_WORKS_ICONS[part]
-  return <Drawn />
+  const symbol =
+    part === 'levels' ? (
+      <span aria-hidden="true" className="grid grid-cols-2 gap-1">
+        {(['new', 'level1', 'level2', 'level3'] as const).map(state => (
+          <LevelSquare key={state} state={state} size="sm" decorative />
+        ))}
+      </span>
+    ) : part === 'account' ? (
+      <ProfileRing size={32} />
+    ) : part === 'ai' ? (
+      <AiSymbol className="h-8 w-8" />
+    ) : (
+      <PlaceIcon place={part} className="h-8 w-8" />
+    )
+  return <span className="flex h-10 w-10 shrink-0 items-center justify-center text-foreground">{symbol}</span>
 }

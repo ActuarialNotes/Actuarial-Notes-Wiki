@@ -39,7 +39,7 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 export const TOP_ROW_EDGES = 'max-lg:mx-[calc(50%_-_50vw)] max-lg:px-5'
 
 /** A place's icon: outlined at rest, filled for the place the reader is in. */
-function PlaceIcon({ place, filled = false, className }: { place: PlaceId; filled?: boolean; className?: string }) {
+export function PlaceIcon({ place, filled = false, className }: { place: PlaceId; filled?: boolean; className?: string }) {
   const shape = {
     today: (
       <>

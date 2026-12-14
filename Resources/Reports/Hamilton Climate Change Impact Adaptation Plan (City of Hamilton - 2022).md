@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8c3ef994746d77df3e5e9ebd36e1d353627f9e503ac7c44c4ae9dfe46c661e90
+  content_hash: sha256:1d482443f5b3ad993331bee07623dbc20de9f20c3c88c0ca1c52b22878e0d2b6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -79,6 +79,9 @@ The City of Hamilton's first plan to prepare for the impacts of climate change, 
     - Power Outages: impact 12, prolonged winter outages from ice storms, most serious for residents depending on electricity for medical or mobility needs.
     - Food Insecurity: impact 13, higher temperatures reducing local crop yields and raising food costs.
 - Action Development and Prioritization: 71 action options came from the community workshop and over 200 from the corporate workshop. Shortlisted actions were scored 1 to 4 on effectiveness/urgency, affordability, feasibility, acceptability, equity and flexibility (Figure 6), giving 2 urgent, 19 high and 6 medium priority actions.
+    - The criteria were adapted from the *Canadian Communities Guidebook for Adaptation to Climate Change*. City staff ranked the actions relevant to their work on all six; community organizations ranked them on feasibility, acceptability and equity (p. 28).
+    - Urgent means completed in the short term (2 years or less), high in the medium term (2 to 5 years) and medium in the long term (5+ years); a strategic analysis with City staff then updated some actions' timing (pp. 28–29). The executive summary gives the bands as under 2 years, 3 to 5 years and 5 to 10 years (p. 5).
+    - Figure 6 describes the two ends of each criterion's scale only, and the plan does not say how the six scores were combined (p. 29).
 
 ## 10 The Path to a Climate Resilient Hamilton: Themes, Objectives, and Actions
 - Enabling Actions: E.1, establish a Climate Change Office to implement and track the Plan; E.2, designate key metrics for climate impacts and track the data over time, such as traffic accident reports and basement flood reports.

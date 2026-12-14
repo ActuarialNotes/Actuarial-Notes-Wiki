@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9bd2920f2309610b45c174ddcab181d271ad5cba7035ad873227bff372bb7d7a
+  content_hash: sha256:cd65972b5f48038de8cba9d53bc495d4ddd4f329ca996ff2f0f61c1194cd1e24
   sources: []
   open_findings: 0
   open_critical: 0
@@ -20,7 +20,7 @@ Residential overland flood coverage was largely unavailable before 2015. Insurer
 
 ## Pricing at the property level
 
-Risk-based pricing aligns a home's premium with its expected loss. The pure premium for the coverage is the home's average annual flood loss, the [[Expected Annual Damage|expected annual damage]] to that one property, before any deductible or limit:
+[[Risk-Based Premium|Risk-based pricing]] aligns a home's premium with its expected loss. The pure premium for the coverage is the home's average annual flood loss, the [[Expected Annual Damage|expected annual damage]] to that one property, before any deductible or limit:
 
 > $$\text{Pure Premium} \approx \sum_{i=1}^{k-1} \left(p_i - p_{i+1}\right) \frac{D_i + D_{i+1}}{2}$$
 

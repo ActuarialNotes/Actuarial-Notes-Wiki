@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b12b422b7dd55775c9c4d2e58616f0d5581f633b00bab7a07ea8cdbe14e14b3e
+  content_hash: sha256:ae09c7d7b290d3b8a48a17b7316b037a652d572dde1fbaf0e88815c183ccfe6c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -23,6 +23,8 @@ verification:
 | Overland flood | Excessive rainfall or snowmelt, and lakes, rivers and other fresh water overflowing and entering the home | Optional add-on |
 
 Before 2013, when overland [[Flood Insurance|flood insurance]] was largely unavailable, sewer backup was the coverage a homeowner could buy against flood-related water. [[Overland Flood Coverage|Overland flood coverage]] has been widely available since 2015. [[The State of the Flood Insurance Market in Canada (IBC - 2026)|IBC (2026)]] notes that sewer backup losses are often closely associated with extreme rainfall events, when the municipal sewers cannot handle the water.
+
+Sewer backup is one of the ways [[Basement Flooding|basement flooding]] happens.
 
 ## What the coverage pays
 

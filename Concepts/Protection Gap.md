@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:daa2a97065c5c0c51e72da763028384276d0bdf0c28f90f436fbf748e8a9d0f8
+  content_hash: sha256:3b420aa37629d77ad04110f309e9a15756125e051310627777fe7fa7a2ea2cf2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -48,7 +48,7 @@ Across a country, deductibles and limits move a large share of the loss out of i
 
 ## Where the gap is concentrated
 
-Flood losses sit in a few properties. [[The State of the Flood Insurance Market in Canada (IBC - 2026)|IBC (2026)]] reports that approximately 2% of residential properties account for 57% of potential flood losses, and that the remaining protection gap is concentrated among properties exposed to severe or recurring flood risk, where coverage may be unavailable, unaffordable or economically difficult to provide. Losses there are highly predictable and recurrent, which strains the conditions of an [[Insurable Risk|insurable risk]].
+Flood losses sit in a few properties. [[The State of the Flood Insurance Market in Canada (IBC - 2026)|IBC (2026)]] reports that approximately 2% of residential properties account for 57% of potential flood losses, and that the remaining protection gap is concentrated among properties exposed to severe or recurring flood risk, where coverage may be unavailable, [[Insurance Affordability|unaffordable]] or economically difficult to provide. Losses there are highly predictable and recurrent, which strains the conditions of an [[Insurable Risk|insurable risk]].
 
 Uninsured flood losses fall on the household and, after a large event, on governments through programs such as the [[Disaster Financial Assistance Arrangements]].
 
@@ -57,7 +57,7 @@ Uninsured flood losses fall on the household and, after a large event, on govern
 A gap is narrowed by insuring more of the loss or by making the loss smaller:
 
 - **Insuring more of the loss**: a public program for the highest-risk homes, such as the national [[Flood Insurance|flood insurance]] program under discussion, with subsidies for the premiums those homes cannot afford. The most generous of Bourdeau-Brien et al.'s designs leaves 37.3% of flood losses uninsured, with take-up of 97.2%, at a public cost of $\$733.6$ million.
-- **Making the loss smaller**: [[Risk Mitigation|mitigation]], land-use rules that stop new building in flood-prone areas, property retrofits such as backwater valves, and voluntary buyouts and relocation from the highest-risk properties. IBC's policy priorities put these first.
+- **Making the loss smaller**: [[Risk Mitigation|mitigation]], land-use rules that stop new building in flood-prone areas such as the [[Floodplain|floodplain]], property retrofits such as backwater valves, and voluntary buyouts and relocation from the highest-risk properties. IBC's policy priorities put these first.
 
 The Task Force concluded that greater public intervention can more fully close protection gaps, but at a cost.
 

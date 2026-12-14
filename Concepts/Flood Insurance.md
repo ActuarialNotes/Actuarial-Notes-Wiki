@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9636e6d4ff634c9366b7c972c7049539fd8bd9589bda992f9623fd45d9bdcd53
+  content_hash: sha256:3cb9bcbed9b96f63fefa896661b5f58a12cd28a2db62021545daf1c4f74056fd
   sources: []
   open_findings: 0
   open_critical: 0
@@ -19,7 +19,7 @@ verification:
 
 Flood violated the conditions for private insurability in three ways:
 
-1. Losses are spatially correlated: one event hits every property in the floodplain at once.
+1. Losses are spatially correlated: one event hits every property in the [[Floodplain|floodplain]] at once.
 2. Severe [[Adverse Selection|adverse selection]] means only floodplain residents would buy.
 3. The risk could not be mapped at the property level without modern elevation and hydrological data.
 

@@ -27,15 +27,16 @@ export const FACT_CHECK_TONE_CLASSES: Record<FactCheckTone, string> = {
 }
 
 /**
- * The verdict mark's colour where it stands bare on a row (Question info's Fact
- * Check row): the tone as a plain text colour, which a `CheckMark` fills its
- * disc with. Set on the mark's slot so it reaches the mark through `currentColor`.
+ * The verdict mark's colour: the tone as a plain text colour, which the round
+ * mark (`components/FactCheckMark.tsx`) fills its disc with. These are the
+ * answer colours (`docs/style-guide.md` §13): a fact check that passed is the
+ * same green as a right answer, a known issue the same red as a wrong one.
  */
 export const FACT_CHECK_MARK_COLORS: Record<FactCheckTone, string> = {
-  green: 'text-green-600 dark:text-green-500',
-  amber: 'text-amber-600 dark:text-amber-500',
-  red: 'text-red-600 dark:text-red-500',
-  grey: 'text-muted-foreground',
+  green: 'text-answer-correct',
+  amber: 'text-answer-partial',
+  red: 'text-answer-incorrect',
+  grey: 'text-answer-unanswered',
 }
 
 /**

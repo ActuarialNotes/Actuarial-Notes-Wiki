@@ -31,12 +31,14 @@ export interface CheckMarkProps {
   strokeWidth?: number
   /** Accessible name. Omitted — the default — renders the mark decorative. */
   label?: string
+  /** What is cut out of the disc: the tick (default), or a cross for *wrong*. */
+  glyph?: 'check' | 'cross'
 }
 
 /** The exam's accent where one is in scope, else the "done" green. */
 export const CHECK_COLOR = 'text-[color:var(--exam-accent-vivid,theme(colors.green.500))]'
 
-export function CheckMark({ className, strokeWidth = 2.75, label }: CheckMarkProps) {
+export function CheckMark({ className, strokeWidth = 2.75, label, glyph = 'check' }: CheckMarkProps) {
   // One mask per instance: ids are document-global, and two marks with the
   // same id would share whichever definition rendered last.
   const maskId = `checkmark-void-${useId().replace(/:/g, '')}`
@@ -53,7 +55,7 @@ export function CheckMark({ className, strokeWidth = 2.75, label }: CheckMarkPro
         {/* White keeps the disc, black cuts the tick back out of it. */}
         <circle cx="12" cy="12" r="12" fill="white" />
         <path
-          d="M6.6 12.4 L10.3 16.1 L17.4 8.5"
+          d={glyph === 'cross' ? 'M8 8 L16 16 M16 8 L8 16' : 'M6.6 12.4 L10.3 16.1 L17.4 8.5'}
           fill="none"
           stroke="black"
           strokeWidth={strokeWidth}

@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ae09c7d7b290d3b8a48a17b7316b037a652d572dde1fbaf0e88815c183ccfe6c
+  content_hash: sha256:ccebf077d59cf4d7431e164652e8710db84dd8bf6679cb5bc653cd9000fad5c0
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,7 +43,7 @@ The loss is the average claim of the July 2024 flash floods in Toronto and south
 
 ## Backwater valves
 
-A mainline backwater valve in the sewer lateral at the foot of the basement wall lets sewage flow only out of the house, and closes when sewage moves toward the basement. [[Protect your home from basement flooding (ICLR - 2011)|ICLR's homeowner guide]] says installing one may reduce the cost of insurance or be required as a condition of insurability. Some municipalities subsidize installation, as the City of Hamilton does through its [[Hamilton Climate Action Strategy Implementation Update (City of Hamilton - 2026)|Protective Plumbing Program]]. A valve is a form of [[Risk Mitigation|risk mitigation]] that lowers the expected loss the coverage is priced on.
+A mainline backwater valve in the sewer lateral at the foot of the basement wall lets sewage flow only out of the house, and closes when sewage moves toward the basement. [[Protect your home from basement flooding (ICLR - 2011)|ICLR's homeowner guide]] says installing one may reduce the cost of insurance or be required as a condition of insurability. Some municipalities subsidize installation, as the City of Hamilton does through its [[Hamilton Protective Plumbing Program (City of Hamilton - 2026)|Protective Plumbing Program]]. A valve is a form of [[Risk Mitigation|risk mitigation]] that lowers the expected loss the coverage is priced on.
 
 > [!example]- In a storm, sewage comes up through a basement floor drain and rainwater pours in through a window well. Which coverage pays for each? {Example}
 > - Sewage coming up through the floor drain is backing up through the plumbing system, so sewer backup coverage pays for it.

@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6d36780b461c920186a10a33ae5784b6520d3b39dfc75bc09db17f665450a86b
+  content_hash: sha256:7ebd9b8c52f98b58ecda2e5ea13a79ff2022493e34ba97ba653117225995d53c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,7 +41,7 @@ In the July 2024 Toronto and southern Ontario floods, much of the damage to home
 
 Some measures are free, such as keeping fats, oils and grease out of the drains and clearing the storm sewer grates on the street. Others need a licensed plumber and a permit. A sump-pump stops in a power failure, so it needs a back-up system.
 
-Some municipalities subsidize the work. Hamilton's Protective Plumbing Program counted 349 backwater valves and 31 downspout disconnections in 2023, 216 and 57 in 2024, and 75 and 44 in 2025, as its [[Hamilton Climate Action Strategy Implementation Update (City of Hamilton - 2026)|2026 implementation update]] reports.
+Some municipalities subsidize the work. Hamilton's [[Hamilton Protective Plumbing Program (City of Hamilton - 2026)|Protective Plumbing Program]] counted 349 backwater valves and 31 downspout disconnections in 2023, 216 and 57 in 2024, and 75 and 44 in 2025, as its [[Hamilton Climate Action Strategy Implementation Update (City of Hamilton - 2026)|2026 implementation update]] reports.
 
 > [!example]- How many backwater valves and downspout disconnections did Hamilton's program count from 2023 to 2025? {Example}
 > - The backwater valves were $349 + 216 + 75 = 640$.

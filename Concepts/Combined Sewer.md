@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b4e83311b80e65374be60393a5ce570d9c1de9a30e6bc2704231f6139515400c
+  content_hash: sha256:e8569fdd854803fda51df85130456f67d4129ded50f57307da93285e9607585e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -19,6 +19,8 @@ verification:
 A **Combined Sewer** is a municipal sewer that carries wastewater and stormwater in the same pipe. A separated sewer system carries them in two pipes, a sanitary sewer for wastewater and a storm sewer for stormwater. In a heavy storm the stormwater can fill a combined sewer past its capacity, and the combined sewage then backs up into basements or overflows into a river, lake or harbour.
 
 A combined sewer is designed with overflow structures that let it overflow during storm events, to prevent backups into homes. That release is a **combined sewer overflow** (CSO). The City of Hamilton monitors its combined sewer overflows in real time, and its combined sewage overflows into Hamilton Harbour.
+
+In Hamilton, the older parts of the city, such as the lower city and the mountain north of Mohawk Road, have combined sewers, and the newer parts, such as Binbrook and Waterdown, have separated ones. The [[Hamilton Sewer Systems (City of Hamilton - 2026)|City's sewer systems page]] says building combined sewers was the accepted practice for over 100 years, and that nine large CSO tanks hold more than 314,000 cubic metres of diluted wastewater.
 
 ## Levels of service for a wastewater system
 

@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3b420aa37629d77ad04110f309e9a15756125e051310627777fe7fa7a2ea2cf2
+  content_hash: sha256:4bdca147852b54ccb35a0b4a277ae88d8672e63090fac8d5bafbbd1d86478e0f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -50,7 +50,7 @@ Across a country, deductibles and limits move a large share of the loss out of i
 
 Flood losses sit in a few properties. [[The State of the Flood Insurance Market in Canada (IBC - 2026)|IBC (2026)]] reports that approximately 2% of residential properties account for 57% of potential flood losses, and that the remaining protection gap is concentrated among properties exposed to severe or recurring flood risk, where coverage may be unavailable, [[Insurance Affordability|unaffordable]] or economically difficult to provide. Losses there are highly predictable and recurrent, which strains the conditions of an [[Insurable Risk|insurable risk]].
 
-Uninsured flood losses fall on the household and, after a large event, on governments through programs such as the [[Disaster Financial Assistance Arrangements]].
+Uninsured flood losses fall on the household and, after a large event, on governments through programs such as the [[Disaster Financial Assistance Arrangements]] and Ontario's [[Guidelines to Apply for Disaster Recovery Assistance for Ontarians (Ontario MMAH - 2018)|Disaster Recovery Assistance for Ontarians]].
 
 ## Closing the gap
 

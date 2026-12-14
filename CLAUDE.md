@@ -897,7 +897,7 @@ before touching that area**:
   its exam weighting), the bands and the insight line. `computeExamReadiness` is the *one* readiness
   number — the exam-page card, the Dashboard radial, the exam grid and the readiness
   projection all call it. Read before changing `lib/readiness.ts` or any readiness readout.
-- `docs/team-projects.md` — **Team projects** (`TEAM_PROJECTS_ENABLED`, Phase 1): student teams
+- `docs/team-projects.md` — **Team projects** (`TEAM_PROJECTS_ENABLED`, Phases 1 and 2): student teams
   working a partner's real project in Apply (CARE: program → cohort → project). Access is cohort
   membership, joined by invite code (`redeem_team_invite`), never Pro; a non-member sees nothing.
   `/apply/team/<cohort>` and `/apply/team/<cohort>/<project>?view=…` (`pages/Team/`), rules in
@@ -906,7 +906,11 @@ before touching that area**:
   `team_files`, `lib/project/projectSync.ts`); its import (`lib/teamWorkspace.ts`) takes scripts
   straight in and data only under a public source, logged in `public/SOURCES.md`. **No brief or
   seed is committed** (the repo is public): `quiz/scripts/team-seed.mjs` loads one from a file kept
-  elsewhere. Read before touching anything named `team*`.
+  elsewhere. **Phase 2** is the team's edits (`components/team/TeamEdits.tsx`, `teamWrites` in
+  `hooks/useTeamProjects.ts`): tasks, the weekly update, deliverable links, data request dates and
+  milestones, only the lead mentor recording a partner's review; the rules are triggers in
+  `20261216_team_projects_edits.sql`, tested both ways in `supabase/tests/team_projects.sql`. Read
+  before touching anything named `team*`.
 - `docs/pcpa-project.md` — the **Projects tab** (`/project`, the first card of Apply's home — working a project is a **Pro** feature, while anyone can read a brief on its own page; an attempt opens on its overview, with
   its Brief / Workspace / Report / Submit views in its top bar's switcher — `lib/attemptViews.ts`;
   the PCPA study guide's **Project** button leads there too) and the **PCPA project simulator**

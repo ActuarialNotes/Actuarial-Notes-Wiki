@@ -12,15 +12,15 @@ import { ProjectTopBar } from '@/components/project/ProjectTopBar'
 import { WorkspaceView } from '@/components/project/WorkspaceView'
 import { ProjectCardLink, SectionLabel, TermLine } from '@/components/team/TeamParts'
 import {
-  BriefView, DataView, DeliverablesView, OverviewView, TasksView, TeamMembersView,
+  BriefView, DataView, DeliverablesView, OverviewView, TasksView, TeamMembersView, type TeamEditor,
 } from '@/components/team/TeamViews'
 import { TeamImportDialog } from '@/components/team/TeamImportDialog'
 import { usePcpaWorkspace } from '@/hooks/usePcpaWorkspace'
 import { useProjectRuntime } from '@/hooks/useProjectRuntime'
 import { redeemTeamInvite, useTeamProjects, type TeamData } from '@/hooks/useTeamProjects'
 import {
-  TEAM_JOIN, TEAM_VIEW_LABEL, canEditProject, cohortRoute, homeCohort, isOwnProject,
-  membershipsIn, nextLine, nextMilestone, orderProjects, ownProjectId, progressLabel,
+  TEAM_JOIN, TEAM_VIEW_LABEL, canEditProject, cohortRoute, homeCohort, isCohortAdmin, isCohortWide, isOwnProject,
+  isProjectMentor, membershipsIn, nextLine, projectTeam, updateLine, nextMilestone, orderProjects, ownProjectId, progressLabel,
   projectMilestones, projectProgress, resolveTeamView, teamProjectRoute, teamViewsFor,
   termTimeline, type TeamProject, type TeamView,
 } from '@/lib/teamProjects'
@@ -138,6 +138,8 @@ function CohortPage({ data, userId, cohortId }: { data: TeamData; userId: string
   const upcoming = milestones.filter(m => nextMilestone([m], now)).slice(0, 3)
   const mine = membershipsIn(data.memberships, userId, cohortId)
   const waiting = !own && mine.every(m => m.role === 'student' || m.role === 'team-mentor')
+  // A mentor reads the cohort by its updates: each card says whether this week's is in.
+  const wide = isCohortWide(data.memberships, userId, cohortId)
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
@@ -158,7 +160,7 @@ function CohortPage({ data, userId, cohortId }: { data: TeamData; userId: string
                 partner={p.partner}
                 own={mineToo}
                 tag={mineToo ? 'Your project' : canEditProject(data.memberships, userId, p) ? undefined : 'Read only'}
-                line={mineToo ? nextLine(projectMilestones(cohort, p), now) : undefined}
+                line={mineToo ? nextLine(projectMilestones(cohort, p), now) : wide ? updateLine(data.state, p.id, now) : undefined}
                 progress={{ progress, label: progressLabel(progress) }}
                 testId="team-project-card"
               />
@@ -195,6 +197,13 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
   const members = inCohort.filter(m => m.projectId === project.id && (m.role === 'student' || m.role === 'team-mentor'))
   const mentors = inCohort.filter(m => m.role === 'lead-mentor' || m.role === 'faculty-lead')
   const names = useMemo(() => new Map(inCohort.map(m => [m.userId, m.displayName || 'A member'])), [inCohort])
+  const editor: TeamEditor | null = canEdit ? {
+    userId,
+    author: names.get(userId) ?? '',
+    team: projectTeam(data.memberships, project.id),
+    mentor: isProjectMentor(data.memberships, userId, project),
+    admin: isCohortAdmin(data.memberships, userId, project.cohortId),
+  } : null
 
   // Views are one history entry: switching replaces it, so Back leaves the project.
   const setView = (next: TeamView) => setParams(p => {
@@ -232,11 +241,11 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
         </div>
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
-          {view === 'overview' ? <OverviewView project={project} state={data.state} milestones={milestones} now={now} onOpen={setView} />
-            : view === 'tasks' ? <TasksView project={project} state={data.state} names={names} />
-            : view === 'data' ? <DataView project={project} state={data.state} />
-            : view === 'deliverables' ? <DeliverablesView project={project} state={data.state} own={own || canEdit} />
-            : view === 'team' ? <TeamMembersView project={project} state={data.state} members={members} mentors={mentors} />
+          {view === 'overview' ? <OverviewView project={project} state={data.state} milestones={milestones} now={now} onOpen={setView} editor={editor} names={names} />
+            : view === 'tasks' ? <TasksView project={project} state={data.state} names={names} editor={editor} />
+            : view === 'data' ? <DataView project={project} state={data.state} editor={editor} />
+            : view === 'deliverables' ? <DeliverablesView project={project} state={data.state} own={own || canEdit} editor={editor} />
+            : view === 'team' ? <TeamMembersView project={project} state={data.state} members={members} mentors={mentors} editor={editor} now={now} />
             : <BriefView project={project} />}
         </div>
       )}

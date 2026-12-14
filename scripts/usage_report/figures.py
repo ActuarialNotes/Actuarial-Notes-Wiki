@@ -393,6 +393,28 @@ def _exam_dates(r: dict) -> list[tuple[str, str]]:
     return out
 
 
+SOA_EXAMS = {"P", "FM", "FAM", "SRM", "ALTAM", "ASTAM", "PA", "ATPA"}
+ARCHETYPES = ("CAS closer", "SOA crammer", "Early planner", "Browser")
+
+
+def archetype(exams: list[tuple[str, str]], created: str, practised_days: int, end: str, horizon: int = 60) -> str:
+    """Which of the archetypes in docs/usage-report.md an account is.
+
+    The exam it is measured against is the nearest one to come, else the latest
+    one past. No dated exam: a Browser. Signed up more than `horizon` days before
+    that exam and practised on one day at most: an Early planner. Otherwise its
+    exam's body decides: an SOA exam makes an SOA crammer, anything else (the
+    CAS exams and the DISCs) a CAS closer.
+    """
+    if not exams:
+        return "Browser"
+    ahead = sorted((d, x) for x, d in exams if d >= end)
+    date, exam = ahead[0] if ahead else max((d, x) for x, d in exams)
+    if created and (day(date) - day(created[:10])).days > horizon and practised_days <= 1:
+        return "Early planner"
+    return "SOA crammer" if exam in SOA_EXAMS or exam.startswith("FSA") else "CAS closer"
+
+
 def watchlist(rows: list[dict], paying: list[dict], db: dict, end: str, horizon: int = 60) -> list[dict]:
     """The accounts worth a look today: active in the last seven days (today
     included), paying or on a Pro key, or with an exam in the next `horizon` days.
@@ -436,6 +458,7 @@ def watchlist(rows: list[dict], paying: list[dict], db: dict, end: str, horizon:
             tags.append("New")
         out.append({
             "uid": r["uid"], "masked": r["masked"], "tags": tags, "created": r["created"],
+            "archetype": archetype(all_exams, r["created"], len(practised_days), end, horizon),
             "week_days": len(visits), "week_answers": answered, "week_right": right,
             "answers": sum(int(k["quiz"]["s"] or 0) for k in r["days"].values() if "quiz" in k),
             "correct": sum(int(k["qc"]["s"] or 0) for k in r["days"].values() if "qc" in k),
@@ -460,7 +483,7 @@ def watchlist(rows: list[dict], paying: list[dict], db: dict, end: str, horizon:
             "created": meta.get(uid, {}).get("created", ""), "week_days": 0, "week_answers": 0, "week_right": 0,
             "answers": 0, "correct": 0, "last_answered": None, "last_seen": last, "practised_days": 0,
             "practice_exams": 0, "exam": None, "exam_date": None, "countdown": None, "renews": sub.get("period_end"),
-            "sat": None, "after_sat": [],
+            "sat": None, "after_sat": [], "archetype": None,
         })
     # This week's practice first, then the rest of the week's visitors, then the quiet ones.
     out.sort(key=lambda w: (-w["week_answers"], -w["week_days"], w["countdown"] if w["countdown"] is not None else 999))

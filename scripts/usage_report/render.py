@@ -365,6 +365,20 @@ def rolling_kpis(F: dict) -> str:
     return f'<div class="kpis">{"".join(cells)}</div><p class="small muted">{span}</p>'
 
 
+def archetype_key(F: dict) -> str:
+    """One line under the Watchlist: how many of its accounts are each archetype, and what each means."""
+    from figures import ARCHETYPES
+    rows = F.get("watchlist", [])
+    meaning = {
+        "CAS closer": "a CAS or DISC exam, signed up within 60 days of it or practising (both paying customers)",
+        "SOA crammer": "an SOA exam, signed up within 60 days of it or practising",
+        "Early planner": "signed up more than 60 days before their exam and practised on one day at most",
+        "Browser": "no exam date",
+    }
+    parts = [f'<b>{a}</b> {sum(w.get("archetype") == a for w in rows)}: {meaning[a]}' for a in ARCHETYPES]
+    return '<p class="small muted">' + "; ".join(parts) + ".</p>"
+
+
 def watchlist_table(F: dict) -> str:
     rows = F.get("watchlist", [])
     if not rows:
@@ -373,6 +387,8 @@ def watchlist_table(F: dict) -> str:
     body = []
     for w in rows:
         tags = "".join(f'<span class="tag t-{t.split()[0].lower()}">{esc(t)}</span>' for t in w["tags"])
+        if w.get("archetype"):
+            tags += f'<br><span class="arch">{esc(w["archetype"])}</span>'
         week = (f'{w["week_answers"]} answered, {round(100*w["week_right"]/w["week_answers"])}% right'
                 if w["week_answers"] else ("opened the app" if w["week_days"] else '<span class="muted">not seen</span>'))
         if w["week_days"]:
@@ -481,7 +497,7 @@ EXTRA_CSS = """
 .kpi .delta .up{color:var(--good)} .kpi .delta .down{color:var(--bad)} .kpi .delta i{font-style:normal}
 .watch table{font-size:13.5px} .watch td{line-height:1.45} .watch td:first-child{white-space:nowrap}
 .watch table{min-width:680px}
-.t-paying{background:var(--fg);color:var(--surface);font-weight:700} .t-pro{background:var(--fg);color:var(--surface)}
+.t-paying{background:var(--fg);color:var(--surface);font-weight:700} .watch .arch{font-size:12px;color:var(--muted)} .t-pro{background:var(--fg);color:var(--surface)}
 .t-new{background:var(--good-soft);color:var(--good-ink)}
 .lanes-scroll{overflow-x:auto;border-radius:var(--radius);background:var(--surface)}
 .lanes{min-width:600px;display:flex;flex-direction:column;gap:2px;padding:10px 14px}
@@ -588,6 +604,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
   <h2>Watchlist</h2>
   {revenue_html(F)}
   <p class="small muted">Accounts active in the last seven days, every paying or Pro account, every account with an exam in the next 60 days, and every account whose exam was in the last 30. Answers here are questions in finished quizzes.</p>
+  {archetype_key(F)}
   {watchlist_table(F)}
 </section>
 

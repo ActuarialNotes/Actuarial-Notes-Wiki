@@ -181,6 +181,16 @@ class Compute(unittest.TestCase):
         self.assertTrue(c["Answers saved"]["ok"])
         self.assertEqual([x["name"] for x in figures.checks(self.S, None)], ["Answers saved"])
 
+    def test_archetype(self):
+        a = figures.archetype
+        self.assertEqual(a([], "2026-11-01", 3, "2026-12-01"), "Browser")
+        self.assertEqual(a([("DISC-IA", "2026-12-15")], "2026-12-07", 4, "2026-12-13"), "CAS closer")
+        self.assertEqual(a([("FM", "2026-12-14")], "2026-12-08", 4, "2026-12-13"), "SOA crammer")
+        self.assertEqual(a([("P", "2027-01-21")], "2026-11-08", 0, "2026-12-13"), "Early planner")
+        self.assertEqual(a([("P", "2027-01-21")], "2026-11-08", 2, "2026-12-13"), "SOA crammer")   # practising: no longer an early planner
+        self.assertEqual(a([("5", "2026-10-27")], "2026-09-15", 0, "2026-12-13"), "CAS closer")   # past exam only
+        self.assertTrue(all(w.get("archetype") in figures.ARCHETYPES for w in self.F["watchlist"] if w["tags"] != ["Paying"] or w["created"]))
+
     def test_weekly_funnel(self):
         w = self.F["weekly_funnel"][0]
         self.assertEqual((w["monday"], w["new"], w["quiz"], w["answered"], w["returned"]), ("2026-10-26", 10, 4, 2, 0))

@@ -5,11 +5,14 @@ import {
   eventLists,
   examTopics,
   filterPosts,
+  groupFilterOptions,
   groupLists,
+  inGroupFilter,
   hostName,
   kmLabel,
   nextMeeting,
   postFilterOptions,
+  resolveGroupFilter,
   resolvePostFilter,
   resolveTab,
 } from './screen'
@@ -151,6 +154,47 @@ describe('groupLists', () => {
     const l = groupLists(places, null, 250)
     expect(l.near).toEqual([])
     expect(l.elsewhere).toHaveLength(5)
+  })
+
+  it('puts the national bodies of the reader\'s country under Near, and others elsewhere', () => {
+    const bodies = [
+      place({ id: 'cia', kind: 'society', location: null, country: 'CA' }),
+      place({ id: 'dav', kind: 'society', location: null, country: 'DE' }),
+    ]
+    const l = groupLists(bodies, HOME, 250)
+    expect(l.near.map(n => n.item.id)).toEqual(['cia'])
+    expect(l.elsewhere.map(n => n.item.id)).toEqual(['dav'])
+  })
+})
+
+describe('the Groups kind filter', () => {
+  const places = [
+    place({ id: 'a', kind: 'society', location: null }),
+    place({ id: 'b', kind: 'local-club' }),
+    place({ id: 'c', kind: 'regional-affiliate', location: null, covers: 'Ontario' }),
+    place({ id: 'd', kind: 'webinars', online: true, location: null }),
+    place({ id: 'e', kind: 'media', online: true, location: null }),
+  ]
+
+  it('reads the address, then the last choice, then All', () => {
+    expect(resolveGroupFilter('clubs', 'media')).toBe('clubs')
+    expect(resolveGroupFilter(null, 'media')).toBe('media')
+    expect(resolveGroupFilter('nonsense', 'also nonsense')).toBe('all')
+  })
+
+  it('counts each kind and offers only the kinds the catalogue holds', () => {
+    expect(groupFilterOptions(places).map(o => [o.value, o.count])).toEqual([
+      ['all', 5],
+      ['societies', 1],
+      ['clubs', 2],
+      ['media', 2],
+    ])
+  })
+
+  it('takes local clubs and CAS affiliates together, and webinars with media', () => {
+    expect(places.filter(p => inGroupFilter(p, 'clubs')).map(p => p.id)).toEqual(['b', 'c'])
+    expect(places.filter(p => inGroupFilter(p, 'media')).map(p => p.id)).toEqual(['d', 'e'])
+    expect(places.filter(p => inGroupFilter(p, 'all'))).toHaveLength(5)
   })
 })
 

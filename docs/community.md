@@ -43,6 +43,17 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
   - Some pages list a meeting by date and venue but give it no title (SEAC's conferences, the
     Chicago Actuarial Association's workshop). For those, the title is the organiser's own
     name for the meeting.
+- **The community repository sheet** (2026-12-14,
+  <https://claude.ai/artifact/JiLKdepY3MtHfnCkpfCcsA>) is the second source. Its 375 rows were
+  researched with each one's page, status and the day it was read. Only rows it marks **Active**
+  and links to a page of their own are in the catalogue (88 groups, after leaving out what was
+  already there, directories, scholarships, one-off past events and sites only next to the
+  profession); its 170 Unverified, 6 Possibly inactive and 3 Defunct rows are not. A group's
+  `audience`, `cost`, `cadence` and `join` are that row's cells; its one-sentence description is
+  written from the same cells and says nothing they don't. Its dated meetings joined the events
+  where the catalogue had none for them. The national bodies the sheet lists with no link (the
+  Nordic, German, Dutch, French, Belgian, Spanish, Portuguese, Italian, Japanese, Korean and other
+  associations) wait for one.
 - **Coordinates.** A city's coordinates are approximate city centres. They are the one thing
   worked out rather than read, they are used only to measure distance, and they are never
   printed.
@@ -86,9 +97,15 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 - **Events** lists *Near <city>* (in person within reach, nearest first), *Online* (online, or
   out of reach but joinable online) and *Farther away*, folded under one row with its count. With
   no city the tab first asks *Where are you?*, once.
-- **Groups** lists *Near <city>*, which holds the clubs in reach and the CAS regional affiliates
-  whose territory takes in the city's province or state, then *Online*, then *Everywhere else*,
-  folded (`groupLists`). A group's tile is its kind as an icon.
+- **Groups** opens on a row of **kinds** (2026-12-14): All, Societies, Local clubs (with the CAS
+  affiliates), Sections, Affinity groups, Students, Forums and chats, Webinars and media and
+  Volunteering, each with its count and only where the catalogue holds one (`groupFilterOptions`).
+  The choice rides the address (`?kind=`) and is remembered. Then *Near <city>*, which holds the
+  clubs in reach, the CAS regional affiliates whose territory takes in the city's province or
+  state and the national bodies of the city's country (`servingCountry`), then *Online*, then
+  *Everywhere else*, folded (`groupLists`). A group's tile is its kind as an icon; a national body
+  with no city reads *Society · Germany*. Its popup adds the facts the source gives: who it is
+  *For*, *How often*, *Cost* and *How to join*.
 - **Posts** is the one list with a filter: a row of topics, led by **Your exams** (the topics of
   the exams the reader studies, the exam in focus first: `examTopics`), then All and the
   top-level topics. A reader with no exam a topic names opens on All. The choice rides the address

@@ -3,20 +3,23 @@
 // heading. Pure and tested; `pages/Community.tsx` draws it.
 //
 // Three tabs, one question each: Events (what is coming up), Groups (where to
-// join) and Posts (what people are saying). Only Posts has a filter: its
-// hundred posts are many, while the catalogue's events and groups fit on a
-// screen or two once they are sorted by distance from the reader's city.
+// join) and Posts (what people are saying). Posts has a topic filter, its
+// hundred posts being many; Groups has a kind filter, since the catalogue holds
+// societies, sections, clubs, affinity groups, webinars and volunteering side by
+// side. Events fit on a screen or two once sorted by distance.
 
 import { postsForYou, postsInTopic, type CommunityPost } from './feed'
 import {
   distanceKm,
   eventWhere,
+  servingCountry,
   servingHome,
   splitByDistance,
   upcomingEvents,
   type CommunityEvent,
   type CommunityPlace,
   type Home,
+  type PlaceKind,
 } from './places'
 import { ROOT_TOPICS, isTopicId, type TopicId } from './topics'
 
@@ -143,7 +146,8 @@ export function eventLists(events: readonly CommunityEvent[], today: string, hom
 export interface GroupLists {
   /**
    * In person within reach, nearest first, then the CAS regional affiliates
-   * whose territory takes in the reader's province or state.
+   * whose territory takes in the reader's province or state and the national
+   * bodies of the reader's country.
    */
   near: Placed<CommunityPlace>[]
   /** Online. */
@@ -153,7 +157,7 @@ export interface GroupLists {
 }
 
 export function groupLists(places: readonly CommunityPlace[], home: Home | null, radiusKm: number | null): GroupLists {
-  const serving = new Set(servingHome(places, home).map(p => p.id))
+  const serving = new Set([...servingHome(places, home), ...servingCountry(places, home)].map(p => p.id))
   const near: Placed<CommunityPlace>[] = []
   const online: Placed<CommunityPlace>[] = []
   const elsewhere: Placed<CommunityPlace>[] = []
@@ -167,6 +171,56 @@ export function groupLists(places: readonly CommunityPlace[], home: Home | null,
   // Measured ones nearest first; a territory (no distance) after them, in catalogue order.
   near.sort((a, b) => (a.km ?? Infinity) - (b.km ?? Infinity))
   return { near, online, elsewhere }
+}
+
+/** The Groups tab's one filter: what kind of group. Each value is a set of kinds. */
+export type GroupFilter = 'all' | 'societies' | 'clubs' | 'sections' | 'affinity' | 'students' | 'online' | 'media' | 'volunteer'
+
+const GROUP_FILTER_KINDS: Record<Exclude<GroupFilter, 'all'>, readonly PlaceKind[]> = {
+  societies: ['society'],
+  clubs: ['local-club', 'regional-affiliate'],
+  sections: ['section'],
+  affinity: ['affinity'],
+  students: ['student'],
+  online: ['forum', 'social', 'chat'],
+  media: ['media', 'webinars'],
+  volunteer: ['volunteer'],
+}
+
+const GROUP_FILTER_LABEL: Record<GroupFilter, string> = {
+  all: 'All',
+  societies: 'Societies',
+  clubs: 'Local clubs',
+  sections: 'Sections',
+  affinity: 'Affinity groups',
+  students: 'Students',
+  online: 'Forums and chats',
+  media: 'Webinars and media',
+  volunteer: 'Volunteering',
+}
+
+export function isGroupFilter(v: unknown): v is GroupFilter {
+  return typeof v === 'string' && v in GROUP_FILTER_LABEL
+}
+
+/** The filter an address asks for, else the one last used, else All. */
+export function resolveGroupFilter(raw: string | null, last: unknown): GroupFilter {
+  if (isGroupFilter(raw)) return raw
+  return isGroupFilter(last) ? last : 'all'
+}
+
+export function inGroupFilter(place: CommunityPlace, filter: GroupFilter): boolean {
+  return filter === 'all' || GROUP_FILTER_KINDS[filter].includes(place.kind)
+}
+
+/** The filter row: All, then every kind the catalogue holds a group of, each with its count. */
+export function groupFilterOptions(places: readonly CommunityPlace[]): { value: GroupFilter; label: string; count: number }[] {
+  const options: { value: GroupFilter; label: string; count: number }[] = [{ value: 'all', label: GROUP_FILTER_LABEL.all, count: places.length }]
+  for (const value of Object.keys(GROUP_FILTER_KINDS) as Exclude<GroupFilter, 'all'>[]) {
+    const count = places.filter(p => inGroupFilter(p, value)).length
+    if (count) options.push({ value, label: GROUP_FILTER_LABEL[value], count })
+  }
+  return options
 }
 
 /** The group an event is hosted by, when the host is in the catalogue. */

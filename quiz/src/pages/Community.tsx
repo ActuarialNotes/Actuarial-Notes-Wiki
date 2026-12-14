@@ -47,11 +47,14 @@ import {
   eventLists,
   examTopics,
   filterPosts,
+  groupFilterOptions,
   groupLists,
+  inGroupFilter,
   hostName,
   hostOf,
   nextMeeting,
   postFilterOptions,
+  resolveGroupFilter,
   resolvePostFilter,
   resolveTab,
   type CommunityTab,
@@ -103,6 +106,7 @@ export default function Community() {
 
   const tab = resolveTab(params.get('tab'), store.tab)
   const filter = resolvePostFilter(params.get('topic'), store.topic, mine)
+  const groupFilter = resolveGroupFilter(params.get('kind'), store.kind)
   const sort = resolvePostSort(params.get('sort'))
   const sortLabel = POST_SORTS.find(o => o.value === sort)!.label
   const { home, radiusKm } = store
@@ -111,7 +115,10 @@ export default function Community() {
   useEffect(() => setFocusPlace(null), [homeKey])
 
   const events = useMemo(() => eventLists(COMMUNITY_EVENTS, today, home, radiusKm), [today, home, radiusKm])
-  const groups = useMemo(() => groupLists(COMMUNITY_PLACES, home, radiusKm), [home, radiusKm])
+  const groups = useMemo(
+    () => groupLists(COMMUNITY_PLACES.filter(p => inGroupFilter(p, groupFilter)), home, radiusKm),
+    [home, radiusKm, groupFilter],
+  )
   const following = useMemo(() => followedEvents(store.follows, COMMUNITY_EVENTS, COMMUNITY_PLACES, today), [store.follows, today])
   const followingGroups = useMemo(() => followedGroups(store.follows, COMMUNITY_PLACES), [store.follows])
   const { syllabi } = useWikiSyllabus()
@@ -139,6 +146,10 @@ export default function Community() {
   const chooseFilter = (f: string) => {
     store.setTopic(f)
     set({ topic: f })
+  }
+  const chooseGroupFilter = (f: string) => {
+    store.setKind(f)
+    set({ kind: f === 'all' ? null : f })
   }
 
   const eventRow = ({ item, km }: Placed<(typeof COMMUNITY_EVENTS)[number]>) => (
@@ -242,7 +253,8 @@ export default function Community() {
 
           {tab === 'groups' && (
             <>
-              {followingGroups.length > 0 && (
+              <ChipRow label="Kind of group" options={groupFilterOptions(COMMUNITY_PLACES)} value={groupFilter} onChoose={chooseGroupFilter} testId="community-group-filter" />
+              {followingGroups.length > 0 && groupFilter === 'all' && (
                 <Group title="Following" count={followingGroups.length}>
                   <ListPanel>{followingGroups.map(item => groupRow({ item, km: null }))}</ListPanel>
                 </Group>
@@ -253,11 +265,13 @@ export default function Community() {
                   {groups.near.length ? <ListPanel>{groups.near.map(groupRow)}</ListPanel> : <Empty>No group within this distance. Change it from the city button.</Empty>}
                 </Group>
               )}
-              <Group title="Online" count={groups.online.length}>
-                <ListPanel>{groups.online.map(groupRow)}</ListPanel>
-              </Group>
+              {groups.online.length > 0 && (
+                <Group title="Online" count={groups.online.length}>
+                  <ListPanel>{groups.online.map(groupRow)}</ListPanel>
+                </Group>
+              )}
               {groups.elsewhere.length > 0 && (
-                <Fold title={home ? 'Everywhere else' : 'In person'} count={groups.elsewhere.length}>
+                <Fold title={home ? 'Everywhere else' : 'In person and national'} count={groups.elsewhere.length}>
                   <ListPanel>{groups.elsewhere.map(groupRow)}</ListPanel>
                 </Fold>
               )}
@@ -266,26 +280,7 @@ export default function Community() {
 
           {tab === 'posts' && (
             <>
-              <div role="radiogroup" aria-label="Topic" className="-mx-5 -mb-2 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-no-swipe>
-                {postFilterOptions(mine).map(o => {
-                  const on = o.value === filter
-                  return (
-                    <button
-                      key={o.value}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      onClick={() => chooseFilter(o.value)}
-                      className={cn(
-                        'h-9 shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                        on ? 'border-foreground bg-foreground text-ground' : 'border-border',
-                      )}
-                    >
-                      {o.label}
-                    </button>
-                  )
-                })}
-              </div>
+              <ChipRow label="Topic" options={postFilterOptions(mine)} value={filter} onChoose={chooseFilter} />
               <section className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="text-[17px] font-bold">{FEED_SOURCES.reddit.name}</h2>
@@ -471,4 +466,43 @@ function Fold({ title, count, children }: { title: string; count: number; childr
 
 function Empty({ children }: { children: ReactNode }) {
   return <p className="text-[15px] leading-normal">{children}</p>
+}
+
+/** A row of filter chips, one chosen, scrolling sideways on a phone. */
+function ChipRow<V extends string>({
+  label,
+  options,
+  value,
+  onChoose,
+  testId,
+}: {
+  label: string
+  options: readonly { value: V; label: string; count?: number }[]
+  value: V
+  onChoose: (v: V) => void
+  testId?: string
+}) {
+  return (
+    <div role="radiogroup" aria-label={label} className="-mx-5 -mb-2 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-no-swipe data-testid={testId}>
+      {options.map(o => {
+        const on = o.value === value
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => onChoose(o.value)}
+            className={cn(
+              'h-9 shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              on ? 'border-foreground bg-foreground text-ground' : 'border-border',
+            )}
+          >
+            {o.label}
+            {o.count !== undefined && <span className={cn('ml-1.5 tabular-nums', on ? 'opacity-70' : 'text-muted-foreground')}>{o.count}</span>}
+          </button>
+        )
+      })}
+    </div>
+  )
 }

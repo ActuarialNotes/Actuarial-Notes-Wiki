@@ -6,9 +6,9 @@
 // where the catalogue keeps one, else its kind).
 
 import type { ReactNode } from 'react'
-import { ChevronRight, Coffee, GraduationCap, Landmark, MapPinned, MessageCircle, MessagesSquare, Users, type LucideIcon } from 'lucide-react'
+import { ChevronRight, Coffee, GraduationCap, HandHelping, HeartHandshake, Landmark, Layers, MapPinned, MessageCircle, MessagesSquare, Newspaper, Users, Video, type LucideIcon } from 'lucide-react'
 import { postMeta, type CommunityPost, type PostSort } from '@/lib/community/feed'
-import { eventTile, isHappening, type CommunityEvent, type CommunityPlace, type PlaceKind } from '@/lib/community/places'
+import { countryName, eventTile, isHappening, type CommunityEvent, type CommunityPlace, type PlaceKind } from '@/lib/community/places'
 import { kmLabel } from '@/lib/community/screen'
 import { cn } from '@/lib/utils'
 
@@ -138,11 +138,17 @@ const KIND_ICON: Record<PlaceKind, LucideIcon> = {
   'local-club': Coffee,
   student: GraduationCap,
   chat: MessageCircle,
+  section: Layers,
+  affinity: HeartHandshake,
+  media: Newspaper,
+  webinars: Video,
+  volunteer: HandHelping,
 }
 
-/** "Local club · Toronto", "CAS regional affiliate · Serves Ontario", "Forum". */
+/** "Local club · Toronto", "CAS regional affiliate · Serves Ontario", "Society · Germany", "Forum". */
 function groupLine(place: CommunityPlace, kind: string, km: number | null): string {
   if (place.location) return [kind, place.location.city, kmLabel(km)].filter(Boolean).join(' · ')
+  if (place.country) return `${kind} · ${countryName(place.country)}`
   if (place.covers) {
     const first = place.covers.split(',')[0].trim()
     return `${kind} · Serves ${first}${place.covers.includes(',') ? ' and more' : ''}`

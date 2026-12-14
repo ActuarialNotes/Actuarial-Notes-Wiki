@@ -9,8 +9,9 @@
 // saved or sent. They are drawn the way the redesigned screens are (style
 // guide §13): outlines on the one ground, one text colour, a chosen option a
 // 2px outline with the CheckMark, and the answer colours only where answers
-// are counted (Analytics). Each frame carries a "Try it" tag until it is first
-// touched. Fills and marks are the text colour; the exam's hue is on the
+// are counted (Analytics). There is no "Try it" tag: every control in a demo
+// looks pressable on its own (TAP: a pointer, a hover wash, a press), and an
+// unticked row shows the empty ring it will tick. Fills and marks are the text colour; the exam's hue is on the
 // project's logo alone. Each demo can be handed the exam's own concepts and
 // sections; without them it draws the defaults below. Nothing in a demo is set
 // under 13px. ListenArt and CoworkArt, at the foot, are for benefits not on
@@ -40,8 +41,10 @@ const ACCENT_TEXT = 'text-foreground'
 const ACCENT_OUTLINE = 'outline outline-2 -outline-offset-2 outline-foreground'
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const EASE = 'duration-300 ease-[var(--paper-ease)] motion-reduce:transition-none'
+/** What every control in a demo wears, so it reads as pressable: a pointer, a wash on hover, a press. */
+const TAP = 'cursor-pointer transition-colors hover:bg-foreground/[0.07] active:bg-foreground/[0.12] disabled:cursor-default disabled:hover:bg-transparent'
 /** A small outlined control inside a demo. */
-const CHIP = cn('rounded-full border border-border px-2.5 py-1 text-[13px] font-semibold', FOCUS)
+const CHIP = cn('inline-flex min-h-8 items-center rounded-full border border-foreground/40 px-3 py-1 text-[13px] font-semibold hover:border-foreground', TAP, FOCUS)
 
 /**
  * The frame every demo sits in, so they read as one set. A demo is a group of
@@ -54,7 +57,6 @@ function ArtFrame({ children, className, label, still = false }: {
   label?: string
   still?: boolean
 }) {
-  const [tried, setTried] = useState(false)
   if (still) {
     return (
       <div aria-hidden="true" className={cn('pointer-events-none min-w-0 select-none rounded-[14px] border border-border p-4 text-[13px] leading-tight', className)}>
@@ -65,22 +67,10 @@ function ArtFrame({ children, className, label, still = false }: {
   return (
     <div
       role="group"
-      aria-label={label ? `Try it: ${label}` : 'Try it'}
-      onPointerDownCapture={() => setTried(true)}
-      onKeyDownCapture={() => setTried(true)}
+      aria-label={label}
       data-pro-demo
-      className={cn('relative min-w-0 select-none rounded-[14px] border border-border p-4 text-[13px] leading-tight', className)}
+      className={cn('relative min-w-0 select-none rounded-[14px] border border-border p-4 text-[13px] leading-tight transition-colors hover:border-foreground/40', className)}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          'pointer-events-none absolute -top-3 right-3 rounded-full border-[1.5px] border-foreground bg-ground px-2 py-0.5 text-[13px] font-bold leading-tight text-foreground transition-opacity',
-          EASE,
-          tried ? 'opacity-0' : 'animate-pulse motion-reduce:animate-none',
-        )}
-      >
-        Try it
-      </span>
       {children}
     </div>
   )
@@ -150,11 +140,14 @@ export function StudyPlanArt({ concepts, daysLeft }: { concepts?: string[]; days
                 type="button"
                 aria-pressed={done}
                 onClick={() => setPlan(p => toggleConcept(p, name))}
-                className={cn('-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2.5 rounded-[8px] px-1.5 py-0.5 text-left', FOCUS)}
+                className={cn('-mx-2 flex min-h-9 w-[calc(100%+1rem)] items-center gap-2.5 rounded-[10px] px-2 py-1.5 text-left', TAP, FOCUS)}
               >
                 <LevelSquare state={done ? 'level1' : 'new'} size="sm" decorative />
                 <span className="min-w-0 flex-1 truncate">{name}</span>
-                <CheckMark className={cn('h-4 w-4 transition-opacity', EASE, ACCENT_TEXT, done ? 'opacity-100' : 'opacity-0')} />
+                <span className="relative grid h-5 w-5 shrink-0 place-items-center">
+                  <span aria-hidden="true" className={cn('absolute inset-0 rounded-full border-[1.5px] border-foreground/50 transition-opacity', EASE, done ? 'opacity-0' : 'opacity-100')} />
+                  <CheckMark className={cn('h-5 w-5 transition-opacity', EASE, ACCENT_TEXT, done ? 'opacity-100' : 'opacity-0')} />
+                </span>
               </button>
             </li>
           )
@@ -172,10 +165,10 @@ export function StudyPlanArt({ concepts, daysLeft }: { concepts?: string[]; days
           {plan.daysLeft > 1 ? `Then ${daily} a day` : 'Exam tomorrow'}
         </span>
         <span className="flex shrink-0 gap-1.5">
-          <button type="button" onClick={() => setPlan(start)} aria-label="Start over" className={cn(CHIP, 'px-2')}>
+          <button type="button" onClick={() => setPlan(start)} aria-label="Start over" className={cn(CHIP, 'px-2.5')}>
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <button type="button" onClick={() => setPlan(p => nextDay(p, pool))} disabled={plan.daysLeft <= 1} className={cn(CHIP, 'disabled:opacity-40')}>
+          <button type="button" onClick={() => setPlan(p => nextDay(p, pool))} disabled={plan.daysLeft <= 1} className={cn(CHIP, 'border-foreground disabled:opacity-40')}>
             Next day
           </button>
         </span>
@@ -209,7 +202,8 @@ export function StrategyArt({ sections }: { sections?: DemoSection[] }) {
         onClick={() => setOrder(value)}
         className={cn(
           'flex items-center gap-2 rounded-[12px] px-3 py-2.5 text-left font-semibold',
-          on ? 'border-2 border-foreground' : 'border border-border',
+          on ? 'border-2 border-foreground' : 'border border-foreground/40 hover:border-foreground',
+          TAP,
           FOCUS,
         )}
       >
@@ -267,7 +261,7 @@ export function ProjectArt({ inExam = false, limit = 1250 }: { inExam?: boolean;
           type="button"
           onClick={() => setMode(m => (m === 'Rehearsal' ? 'Practice' : 'Rehearsal'))}
           aria-label={`${mode}. Switch to ${mode === 'Rehearsal' ? 'Practice' : 'Rehearsal'}`}
-          className={cn('shrink-0 rounded-full border border-foreground px-2 py-0.5 text-[13px] font-semibold', FOCUS)}
+          className={cn('inline-flex min-h-8 shrink-0 items-center rounded-full border border-foreground px-3 py-1 text-[13px] font-semibold', TAP, FOCUS)}
         >
           {mode}
         </button>
@@ -282,7 +276,7 @@ export function ProjectArt({ inExam = false, limit = 1250 }: { inExam?: boolean;
           onClick={() => setRun('running')}
           disabled={run === 'running'}
           aria-label="Run the code"
-          className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-foreground', FOCUS)}
+          className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-foreground', TAP, FOCUS)}
         >
           <Play className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />
         </button>
@@ -388,7 +382,7 @@ export function SpreadsheetArt({ name }: { name?: string | null }) {
               aria-label={`${key}${shown ? `, ${shown}` : ', empty'}`}
               className={cn(
                 'border-b border-r border-border px-2 py-1.5 text-right [&:nth-child(4n)]:border-r-0 [&:nth-last-child(-n+4)]:border-b-0',
-                head && 'font-bold',
+                head ? 'font-bold' : TAP,
                 !cell && key in filled && cn('font-semibold', ACCENT_TEXT),
                 isSel && ACCENT_OUTLINE,
                 FOCUS,
@@ -404,7 +398,7 @@ export function SpreadsheetArt({ name }: { name?: string | null }) {
           {message ?? (Object.keys(filled).length ? 'Filled in by your formula.' : 'Tap an empty cell, then Enter.')}
         </span>
         {Object.keys(filled).length > 0 && (
-          <button type="button" onClick={() => { setFilled({}); pick(2, 3) }} aria-label="Start over" className={cn(CHIP, 'shrink-0 px-2')}>
+          <button type="button" onClick={() => { setFilled({}); pick(2, 3) }} aria-label="Start over" className={cn(CHIP, 'shrink-0 px-2.5')}>
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         )}
@@ -435,7 +429,7 @@ export function DebriefArt({ sitting, sections }: { sitting?: string | null; sec
         value={share}
         onChange={e => setShare(Number(e.target.value))}
         aria-label="Your score, as a share of the pass mark"
-        className="w-full accent-foreground"
+        className="w-full cursor-pointer accent-foreground"
       />
       <ul className="flex flex-col">
         {names.map((name, i) => [name, DEBRIEF_LINES[i]]).map(([name, line]) => (
@@ -475,7 +469,7 @@ export function AnalyticsArt({ section, sections }: { section?: string | null; s
               role="radio"
               aria-checked={span === s}
               onClick={() => { setSpan(s); setPicked(null) }}
-              className={cn('rounded-full px-1.5 py-0.5 text-[13px] font-semibold tabular-nums', span === s ? 'bg-pick text-pick-foreground' : '', FOCUS)}
+              className={cn('inline-flex min-h-8 items-center rounded-full border px-2.5 py-1 text-[13px] font-semibold tabular-nums', span === s ? 'border-transparent bg-pick text-pick-foreground' : cn('border-foreground/40 hover:border-foreground', TAP), FOCUS)}
             >
               {s}d
             </button>
@@ -491,7 +485,7 @@ export function AnalyticsArt({ section, sections }: { section?: string | null; s
             aria-pressed={picked === i}
             onClick={() => setPicked(p => (p === i ? null : i))}
             className={cn(
-              'flex h-full flex-1 flex-col justify-end gap-0.5 rounded-sm transition-opacity',
+              'flex h-full flex-1 cursor-pointer flex-col justify-end gap-0.5 rounded-sm transition-opacity hover:opacity-80',
               EASE,
               picked !== null && picked !== i && 'opacity-35',
               FOCUS,
@@ -506,10 +500,11 @@ export function AnalyticsArt({ section, sections }: { section?: string | null; s
         type="button"
         onClick={() => setLossAt(i => i + 1)}
         aria-label={loss ? `Marks lost: ${loss.name}, ${loss.marks}. Show the next section` : 'Marks lost'}
-        className={cn('-mx-1 flex items-baseline justify-between rounded-[8px] border-t border-border px-1 pt-3 text-left', FOCUS)}
+        className={cn('-mx-2 flex min-h-10 items-center justify-between rounded-[10px] border border-foreground/40 px-2.5 py-2 text-left hover:border-foreground', TAP, FOCUS)}
       >
         <span className="shrink-0 font-semibold">Marks lost</span>
         <span className="min-w-0 truncate pl-3 tabular-nums">{loss ? `${loss.name} ${loss.marks}` : '0'}</span>
+        <ChevronRight aria-hidden="true" className="ml-1 h-4 w-4 shrink-0" />
       </button>
     </ArtFrame>
   )
@@ -538,7 +533,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
     const score = historyScore(open)
     return (
       <ArtFrame label="Look back at every quiz" className="flex flex-col gap-2.5">
-        <button type="button" onClick={() => setOpen(null)} className={cn('-ml-1 flex items-center gap-0.5 self-start rounded-[8px] px-1 font-semibold', FOCUS)}>
+        <button type="button" onClick={() => setOpen(null)} className={cn('-ml-1.5 flex min-h-8 items-center gap-0.5 self-start rounded-[8px] px-1.5 font-semibold', TAP, FOCUS)}>
           <ChevronLeft aria-hidden="true" className="h-4 w-4" />
           Quiz history
         </button>
@@ -576,7 +571,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
             role="radio"
             aria-checked={kind === k}
             onClick={() => setKind(k)}
-            className={cn('rounded-full px-2 py-0.5 text-[13px] font-semibold', kind === k ? 'bg-pick text-pick-foreground' : '', FOCUS)}
+            className={cn('inline-flex min-h-8 items-center rounded-full border px-2.5 py-1 text-[13px] font-semibold', kind === k ? 'border-transparent bg-pick text-pick-foreground' : cn('border-foreground/40 hover:border-foreground', TAP), FOCUS)}
           >
             {k}
           </button>
@@ -591,7 +586,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
                 type="button"
                 onClick={() => setOpen(q)}
                 aria-label={`${q.kind}, ${q.day}: ${score.label}. Open its results`}
-                className={cn('flex w-full items-center gap-2 py-1.5 text-left', FOCUS)}
+                className={cn('-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2 rounded-[8px] px-1.5 py-2 text-left', TAP, FOCUS)}
               >
                 <span className="flex w-[7rem] shrink-0 flex-col leading-tight">
                   <span className="truncate font-semibold">{q.day}</span>
@@ -635,7 +630,7 @@ export function PodcastArt({ concept, concepts }: { concept?: string | null; con
           onClick={() => { if (at >= EPISODE_SECONDS) setAt(0); setPlaying(p => !p) }}
           aria-label={playing ? 'Pause' : 'Play'}
           aria-pressed={playing}
-          className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-current', ACCENT_TEXT, FOCUS)}
+          className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-current', ACCENT_TEXT, TAP, FOCUS)}
         >
           {playing
             ? <Pause className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />

@@ -35,6 +35,7 @@ import {
   reportCategory,
   type ReportCategory,
   type ReportDraft,
+  type SentReport,
   type ReportStep,
 } from '@/lib/reportIssue'
 import { cn } from '@/lib/utils'
@@ -61,6 +62,8 @@ interface ReportIssueModalProps {
   /** Repo-relative vault path, e.g. `questions/exam-5/cas5-2013f-009.md`. */
   contentPath: string
   contentName?: string
+  /** Called with the report once it is in, so the Fact Check panel lists it at once. */
+  onSent?: (report: SentReport) => void
 }
 
 const CATEGORY_ICONS: Record<ReportCategory, LucideIcon> = {
@@ -97,7 +100,7 @@ const SHOW_COUNT_FROM = REPORT_MAX_LENGTH - 500
 // a report is the thing a reader opts into, not out of.
 const EMPTY_DRAFT: ReportDraft = { category: null, body: '', anonymous: true, consent: false }
 
-export function ReportIssueModal({ open, onClose, contentPath, contentName }: ReportIssueModalProps) {
+export function ReportIssueModal({ open, onClose, contentPath, contentName, onSent }: ReportIssueModalProps) {
   const { submit, submitting, error, submitted, reset, canReport, creditName } = useContentReports()
   const [stepIndex, setStepIndex] = useState(0)
   const [draft, setDraft] = useState<ReportDraft>(EMPTY_DRAFT)
@@ -152,6 +155,7 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName }: Re
   function send() {
     if (!canContinue('send', draft) || !draft.category || submitting) return
     void submit({ contentPath, body: draft.body, category: draft.category, anonymous })
+      .then((sent) => { if (sent) onSent?.(sent) })
   }
 
   const title = !canReport ? 'Report an issue' : submitted ? 'Report sent' : STEP_TITLES[step]
@@ -193,8 +197,8 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName }: Re
           <div className="space-y-3 py-4 text-center">
             <CheckMark className="mx-auto h-8 w-8 text-foreground" />
             <p className="text-[15px]">
-              Thank you. It will be added to this page's public fact-check log and read in
-              full at the next review.
+              Thank you. It's listed on this page's Fact Check as Being reviewed, and
+              will be added to its public log and read in full at the next review.
             </p>
           </div>
         ) : step === 'category' ? (

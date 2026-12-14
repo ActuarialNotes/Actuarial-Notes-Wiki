@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5954ed8c54e5756006d3c3edc889b22dffe304173f472ba7a63bb8518eea1c93
+  content_hash: sha256:a03044289562daf77c485ab34736cff74c7c4c4595b6bcce6fa056420025d1a1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -72,6 +72,32 @@ The highest-risk properties, those in frequent-flood zones, remain effectively u
 Proposals for a national flood insurance program centre on a public high-risk pool with a federal backstop, private delivery, and risk-based pricing with the subsidy made explicit rather than hidden. Such a pool needs an explicit, funded subsidy and a mitigation or relocation requirement, paired with land-use rules that stop the high-risk zone from growing.
 
 [[Moral Hazard|Moral hazard]] at the land-use level is the defining policy problem. Government disaster assistance after every flood, and any subsidised premium, both reduce the incentive to avoid building in floodplains or to invest in mitigation. A well-designed program prices the risk and subsidises the household, not the location.
+
+## Options for a national program
+
+Canada's Task Force on Flood Insurance and Relocation costed four models in its 2022 report, [[GOC Flood Risks|Adapting to Rising Flood Risk]]. Each would last about 25 years, to give the market time to move to full risk-based pricing and owners time to reduce their risk. For the costing, a home is high risk when its flood premium would be more than 0.1% of its coverage:
+
+> $$\frac{\text{Flood Premium}}{\text{Coverage Amount}} > 0.1\%$$
+
+The threshold is $\$300$ for a $\$300{,}000$ policy, and about 10% of households are above it. In the two pool models, the private market is assumed to cover the other 90%.
+
+| Model | Who it covers | Premium cap | Purchase | Levy on every home policy |
+| :--- | :--- | :--- | :--- | ---: |
+| Flat Cap High-Risk Pool | High-risk homes | $500 | Optional | $20 |
+| Tiered High-Risk Pool | High-risk homes | $250 to $4,000, by quintile of reconstruction cost | Required with a mortgage | $40 |
+| Public Insurer | All homes, through a Crown corporation | $3,000, with an income-based subsidy | Required, bundled with home insurance | $45 |
+| Public Reinsurer (Layered) | All homes | None on the first $25,000 of cover; $3,000 above it | Optional on the first layer, required above | $20 |
+
+Every model's cover reaches $\$300{,}000$ per event, with a $\$5{,}000$ deductible, and its public part has an automatic government backstop. Governments fund the premium caps and the subsidies, and the levy on every home policy lowers what governments must fund. The two pools need the least funding but leave significant residual risk with the uninsured. The Public Insurer costs governments the most but covers the most homes. The report notes that the $\$2.9$ billion of annual flood risk "does not go away with different arrangements, costs are simply shared differently".
+
+> [!example]- What would a $\$2{,}400$ premium on $\$300{,}000$ of cover cost the homeowner under each model? {Example}
+> - The premium is $2{,}400 / 300{,}000 = 0.8\%$ of the coverage, above 0.1%, so the home is high risk.
+> - Flat Cap pool: the cap of $\$500$ applies, and governments and the levy fund the other $\$1{,}900$.
+> - Tiered pool: the homeowner pays the lesser of $\$2{,}400$ and the cap for the home's quintile of reconstruction cost, which is $\$250$ to $\$4{,}000$.
+> - Public Insurer: the $\$2{,}400$ is under the $\$3{,}000$ cap, so it is charged in full, less any income-based subsidy.
+> - Public Reinsurer: the first $\$25{,}000$ of cover is at its full risk-based price, and the cover above it is capped at $\$3{,}000$ with the same subsidy.
+
+In its July 2026 report, [[The State of the Flood Insurance Market in Canada (IBC - 2026)|IBC]] says the industry's position is that most households now have flood insurance through the private market, so a public program should be narrowly focused on the highest-risk properties. It should complement private coverage rather than replace it, and keep the incentives to reduce risk.
 
 > [!trap] Pricing from the flood record
 > The historical record understates future flood losses because climate change is shifting the hazard. Price from catastrophe models of the current hazard, not from experience or historical return periods.

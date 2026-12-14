@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Workbook, type WorkbookInstance } from '@fortune-sheet/react'
 import '@fortune-sheet/react/dist/index.css'
-import { AlertTriangle, Calculator, ChevronDown, Download, ExternalLink, Maximize2, Minimize2, MoreHorizontal, PanelRight, RotateCcw, X } from 'lucide-react'
+import { AlertTriangle, Calculator, ChevronDown, Download, ExternalLink, Maximize2, Minimize2, MoreHorizontal, PanelRight, Redo2, RotateCcw, Undo2, X } from 'lucide-react'
+import { MarkdownText } from '@/components/MarkdownText'
+import { questionPreview } from '@/lib/questionPreview'
+import { applyAppFontToSheets } from '@/lib/sheetFont'
 import { cn } from '@/lib/utils'
 import { CheckMark } from '@/components/CheckMark'
 import { INK_MENU, INK_MENU_DETAIL, INK_MENU_HEADING, INK_MENU_ICON, inkChevron, inkMenuDanger, inkMenuItem, inkTrigger } from '@/components/ui/ink'
@@ -14,7 +17,8 @@ import { downloadWorkbook } from '@/lib/xlsx'
 import { cellSelection } from '@/lib/sheetSelection'
 import {
   cellAddress, clampDockHeight, columnWidths, clampDockWidth, clampWindowRect, defaultDockWidth, defaultWindowRect,
-  offListCells, offListFunctions, questionMarkdown, questionWorkbook, shownValue, type WindowRect,
+  formatStat, offListCells, offListFunctions, parseCell, phoneRowCount, questionMarkdown, questionWorkbook, rowHeights,
+  selectionStats, shownValue, type SelectionStats, type WindowRect,
 } from '@/lib/questionSheet'
 import {
   SHEET_RULES, SHEET_RULES_LABEL, isBlockedFunctionKey, loadSheetRules, saveSheetRules, type SheetRules,
@@ -24,10 +28,12 @@ import type { Question, QuizMode } from '@/lib/parser'
 import pearsonVue from '@/data/pearsonVueFunctions.json'
 import {
   KEYPAD_FUNCTIONS, backspace, cellContent, closeBrackets, editEntry, isPointing, pointAt, readyEntry, typeFunction, typeInto,
-  valueAsFormula, type Entry, type KeypadKey,
+  valueAsFormula, type Entry, type KeypadFormat, type KeypadKey,
 } from '@/lib/sheetKeypad'
 import SheetKeypad from './SheetKeypad'
 import FormulaRefBoxes from './FormulaRefBoxes'
+import SelectionHandle from './SelectionHandle'
+import type { SheetRange } from '@/lib/sheetSelection'
 import { formulaRefs } from '@/lib/formulaRefs'
 
 /**
@@ -42,8 +48,15 @@ import { formulaRefs } from '@/lib/formulaRefs'
  * screen, docked or popped, until it is pressed again or Esc.
  *
  * The header is the concept reader's: the name, then the exam-day rules as a
- * dropdown, and More (pop out or dock, download, reset), full screen and close
- * as 44px round buttons.
+ * dropdown ("Exam rules: Warn"), and More (pop out or dock, download, reset),
+ * full screen and close as 44px round buttons. In full screen a strip under it
+ * keeps the question in reach, one line until it is tapped.
+ *
+ * On a phone the grid's desktop toolbar is hidden (undo, redo and the number
+ * formats are on the keypad and in the footer), the sheet opens with the
+ * question's rows and a few spare rather than a hundred, and the footer
+ * shows what a selected range adds up to instead of repeating the cell the
+ * formula bar already names.
  *
  * The sheet starts with the question's own tables (`questionWorkbook`) and is
  * kept per question with the quiz session. The exam day's rules — Off, Warn,
@@ -56,6 +69,11 @@ import { formulaRefs } from '@/lib/formulaRefs'
  * Lazy: Fortune-sheet is the heaviest thing in the quiz, and most questions
  * never open it.
  */
+
+applyAppFontToSheets()
+
+/** Rows the phone's add-rows button adds, and Enter adds past the last row. */
+const PHONE_ADD_ROWS = 5
 
 // A profile's published function list, or null where the exam's spreadsheet
 // is Excel itself and there is no list to check a formula against.
@@ -175,14 +193,27 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   )
   const initialData = useMemo(() => {
     const sheets = toFortune(opening)
-    if (sheets[0]) sheets[0].config = { columnlen: columnWidths(opening) }
+    if (sheets[0]) {
+      const widths = columnWidths(opening)
+      sheets[0].config = { columnlen: widths, rowlen: rowHeights(opening, widths) }
+      // A phone shows the question's rows and a few spare, not a hundred.
+      if (narrow) sheets[0].row = phoneRowCount(opening)
+    }
     return sheets
+    // The grid reads its data once, when it mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [opening])
   const [current, setCurrent] = useState<SheetFile>(opening)
   useEffect(() => { setCurrent(opening) }, [opening])
 
   const flagged = useMemo(() => (rules === 'off' || !allowed ? [] : offListCells(current, allowed)), [current, rules, allowed])
   const [flagIndex, setFlagIndex] = useState(0)
+
+  // The selected range, what it adds up to and the number format its cells share.
+  const range = useRef<{ row: [number, number]; column: [number, number] } | null>(null)
+  const [stats, setStats] = useState<SelectionStats | null>(null)
+  const [rangeFormat, setRangeFormat] = useState<string | null>(null)
+  const [shownRange, setShownRange] = useState<SheetRange | null>(null)
 
   // ── Geometry ──────────────────────────────────────────────────────────────
   const [dockWidth, setDockWidth] = useState(() => clampDockWidth(readNumber(DOCK_WIDTH_KEY) ?? defaultDockWidth(viewport()), viewport()))
@@ -265,6 +296,39 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     return () => clearTimeout(t)
   }, [notice])
 
+  // Fortune-sheet calls onChange again whenever the pane re-renders, so this
+  // sets state only when something changed: a new object every time would
+  // render, call onChange, and never let the save timer below run out.
+  const measured = useRef('')
+  const measure = useCallback(() => {
+    const a = api.current
+    const r = range.current
+    let next: { range: SheetRange | null; stats: SelectionStats | null; format: string | null } = { range: null, stats: null, format: null }
+    // A whole column or row selected is a lot of cells; stop at a sheet's worth.
+    if (a && r && (r.row[1] - r.row[0] + 1) * (r.column[1] - r.column[0] + 1) <= 20000) {
+      const values: unknown[] = []
+      const formats = new Set<string>()
+      for (let row = r.row[0]; row <= r.row[1]; row++) {
+        for (let column = r.column[0]; column <= r.column[1]; column++) {
+          values.push(a.getCellValue(row, column, { type: 'v' }))
+          const ct = a.getCellValue(row, column, { type: 'ct' }) as { fa?: string } | null | undefined
+          formats.add(ct?.fa ?? 'General')
+        }
+      }
+      next = { range: { row: r.row, column: r.column }, stats: selectionStats(values), format: formats.size === 1 ? [...formats][0] : null }
+    } else if (r) {
+      next = { range: { row: r.row, column: r.column }, stats: null, format: null }
+    }
+    const key = JSON.stringify(next)
+    if (key === measured.current) return
+    measured.current = key
+    setShownRange(next.range)
+    setStats(next.stats)
+    setRangeFormat(next.format)
+  }, [])
+  const measureRef = useRef(measure)
+  measureRef.current = measure
+
   const publishSelection = useCallback((row: number, column: number, cell: { v?: unknown; m?: unknown } | null) => {
     focus.current = { row, column }
     setSelected({ questionId: question.id, address: cellAddress(row, column), value: shownValue(cell) })
@@ -286,6 +350,14 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
       const v = api.current.getCellValue(row, column, { type: 'v' })
       if (onSelect.current(row, column) === 'pointed') return
       publishSelection(row, column, { m, v })
+      if (selection.row?.length === 2 && selection.column?.length === 2) {
+        const rows = [...selection.row].sort((x, y) => x - y) as [number, number]
+        const columns = [...selection.column].sort((x, y) => x - y) as [number, number]
+        range.current = { row: rows, column: columns }
+      } else {
+        range.current = { row: [row, row], column: [column, column] }
+      }
+      measureRef.current()
     },
   }), [allowed, profile.name, publishSelection, say])
 
@@ -318,12 +390,17 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     if (text === cellContent(a.getCellValue(cell.row, cell.column, { type: 'f' }), a.getCellValue(cell.row, cell.column, { type: 'v' }))) return
     if (text === '') { a.clearCell(cell.row, cell.column); return }
     if (text.startsWith('=')) { a.setCellValue(cell.row, cell.column, text); return }
+    // A figure typed as the question prints them ($1,200, 15%) is a number
+    // in that format, as the question's own tables are.
+    const parsed = parseCell(text)
+    const value = typeof parsed.value === 'number' && parsed.format ? parsed.value : text
     // A plain value. Fortune-sheet recalculates the formulas that use a cell
     // only when it is entered as a formula, so it goes in as one first.
     a.clearCell(cell.row, cell.column)
-    a.setCellValue(cell.row, cell.column, valueAsFormula(text))
+    a.setCellValue(cell.row, cell.column, valueAsFormula(String(value)))
     a.clearCell(cell.row, cell.column)
-    a.setCellValue(cell.row, cell.column, text)
+    a.setCellValue(cell.row, cell.column, value)
+    if (value !== text && parsed.format) a.setCellFormat(cell.row, cell.column, 'ct', { fa: parsed.format, t: 'n' })
   }, [])
 
   // A cell selected while the keypad is open: a formula waiting for an
@@ -403,8 +480,29 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     // Ready before the move, so the move enters nothing twice.
     setEntry(readyEntry(''))
     const next = action === 'down' ? { row: cell.row + 1, column: cell.column } : { row: cell.row, column: cell.column + 1 }
+    // Enter on the last row adds rows, as the button under it does.
+    const rowCount = api.current?.getSheet().data?.length ?? 0
+    if (rowCount && next.row >= rowCount) api.current?.insertRowOrColumn('row', rowCount - 1, PHONE_ADD_ROWS, 'rightbottom')
     api.current?.setSelection(cellSelection(next.row, next.column))
   }
+
+  /** A number format from the keypad, on the selected cells. */
+  function applyFormat(format: KeypadFormat) {
+    const a = api.current
+    const r = range.current
+    if (!a || !r) return
+    // What is being typed goes in first, so the format lands on it.
+    const cell = editCell.current
+    if (cell && entryRef.current.mode === 'edit') {
+      enter(entryRef.current, cell)
+      setEntry(readyEntry(contentOf(cell.row, cell.column)))
+    }
+    a.setCellFormatByRange('ct', { fa: format.fa, t: format.t }, { row: r.row, column: r.column })
+    measure()
+  }
+
+  const undo = () => { api.current?.handleUndo(); setTimeout(measure) }
+  const redo = () => { api.current?.handleRedo(); setTimeout(measure) }
 
   function hideKeypad() {
     const cell = editCell.current
@@ -445,6 +543,10 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   useEffect(() => {
     setSelected(null)
     focus.current = null
+    range.current = null
+    measured.current = ''
+    setStats(null)
+    setShownRange(null)
     editCell.current = null
     setEntry(readyEntry(''))
   }, [question.id, resetCount, setSelected, setEntry])
@@ -457,6 +559,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     const list = sheets as FortuneSheet[]
     const data = (list.find(s => s.status === 1) ?? list[0])?.data
     if (f && data) publishSelection(f.row, f.column, data[f.row]?.[f.column] ?? null)
+    measure()
     if (saveTimer.current) clearTimeout(saveTimer.current)
     saveTimer.current = setTimeout(() => {
       if (!pending.current) return
@@ -629,7 +732,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
           full && 'pt-[env(safe-area-inset-top)] box-content',
         )}
       >
-        <h2 className="mr-1 min-w-0 truncate text-lg font-bold sm:text-xl">Spreadsheet</h2>
+        <h2 className="mr-1 min-w-0 truncate text-lg font-bold max-[399px]:sr-only sm:text-xl">Spreadsheet</h2>
 
         <div ref={menuRef} className="relative min-w-0">
           <button
@@ -637,11 +740,12 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
             onClick={() => { setMenuOpen(o => !o); setMoreOpen(false) }}
             aria-haspopup="menu"
             aria-expanded={menuOpen}
-            title="Exam-day rules"
+            title={`Exam-day rules · ${profile.name}`}
             className={inkTrigger(menuOpen, 'max-w-full')}
           >
-            <span className="hidden truncate font-normal sm:inline">{profile.name} ·</span>
+            <span className="truncate font-normal">Exam rules:</span>
             <span>{SHEET_RULES_LABEL[rules]}</span>
+            <span className="sr-only">, {profile.name}</span>
             <ChevronDown className={inkChevron(menuOpen)} aria-hidden="true" />
           </button>
           {menuOpen && (
@@ -743,9 +847,11 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
         </HeaderButton>
       </header>
 
+      {full && <QuestionStrip question={question} />}
+
       <div
         ref={gridRef}
-        className={cn('question-sheet-grid relative min-h-0 flex-1 overflow-hidden', keypadOn && 'question-sheet-keypad')}
+        className={cn('question-sheet-grid relative min-h-0 flex-1 overflow-hidden', keypadOn && 'question-sheet-keypad', narrow && 'question-sheet-phone')}
         style={{ colorScheme: 'light' }}
       >
         <Workbook
@@ -755,13 +861,23 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
           lang="en"
           showFormulaBar
           showSheetTabs={!profile.singleSheet}
+          addRows={narrow ? PHONE_ADD_ROWS : 50}
           hooks={hooks as never}
           onChange={onChange}
         />
         {keypadOn && entry.mode === 'edit' && (
           <FormulaRefBoxes refs={formulaRefs(entry.text)} grid={gridRef} api={api} />
         )}
+        {narrow && shownRange && !(keypadOn && entry.mode === 'edit' && entry.text.startsWith('=')) && (
+          <SelectionHandle range={shownRange} grid={gridRef} api={api} />
+        )}
       </div>
+
+      {keypadOn && !notice && stats && (
+        <p className="shrink-0 border-t border-border px-3 py-1.5 text-sm" aria-live="polite">
+          <StatsLine stats={stats} />
+        </p>
+      )}
 
       {keypadOn && notice && (
         <p className="flex shrink-0 items-center gap-1.5 border-t border-border px-3 py-1.5 text-xs" aria-live="polite">
@@ -785,13 +901,22 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
           }}
           onTyping={setTyping}
           onHide={hideKeypad}
+          format={rangeFormat}
+          onFormat={applyFormat}
+          onUndo={undo}
+          onRedo={redo}
         />
       ) : (
       <footer className={cn('flex min-h-12 shrink-0 items-center justify-between gap-3 border-t border-border pl-4 pr-2 text-sm', (full || narrow) && 'pb-[env(safe-area-inset-bottom)]')}>
-        <span className="truncate text-muted-foreground">
-          {mine ? <><span className="font-semibold text-foreground">{mine.address}</span>{mine.value && <> · {mine.value}</>}</> : 'Select a cell to insert it into your answer'}
+        <span className="min-w-0 truncate text-muted-foreground">
+          {stats
+            ? <StatsLine stats={stats} compact={narrow} />
+            // On a phone the formula bar already names the cell: no second copy here.
+            : narrow
+              ? (mine ? 'Tap again to edit' : 'Tap a cell')
+              : mine ? <><span className="font-semibold text-foreground">{mine.address}</span>{mine.value && <> · {mine.value}</>}</> : 'Select a cell to insert it into your answer'}
         </span>
-        <span className="flex min-w-0 items-center gap-2" aria-live="polite">
+        <span className="flex min-w-0 shrink-0 items-center gap-2" aria-live="polite">
           {notice ? (
             <span className="flex items-center gap-1.5 truncate text-foreground">
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
@@ -812,6 +937,16 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
           ) : rules === 'off' ? (
             <span className="text-muted-foreground">Exam-day checks off</span>
           ) : null}
+          {narrow && (
+            <>
+              <button type="button" aria-label="Undo" title="Undo" onClick={undo} className="flex h-11 w-10 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10">
+                <Undo2 className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button type="button" aria-label="Redo" title="Redo" onClick={redo} className="flex h-11 w-10 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10">
+                <Redo2 className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </>
+          )}
           {narrow && (
             <button
               type="button"
@@ -865,5 +1000,55 @@ function HeaderButton({ label, title, onClick, expanded, pressed, children }: {
     >
       {children}
     </button>
+  )
+}
+
+/** Sum, Average and Count of the selected range, as a desktop spreadsheet's status bar shows them. */
+function StatsLine({ stats, compact }: { stats: SelectionStats; compact?: boolean }) {
+  return (
+    <span className={cn('flex min-w-0 overflow-hidden whitespace-nowrap tabular-nums text-muted-foreground', compact ? 'gap-2' : 'gap-3')}>
+      {stats.numbers > 0 && (
+        <>
+          <span>Sum <b className="font-semibold text-foreground">{formatStat(stats.sum)}</b></span>
+          <span>{compact ? <abbr title="Average" className="no-underline">Avg</abbr> : 'Average'} <b className="font-semibold text-foreground">{formatStat(stats.average)}</b></span>
+        </>
+      )}
+      <span>Count <b className="font-semibold text-foreground">{stats.count}</b></span>
+    </span>
+  )
+}
+
+/**
+ * The question, kept in reach while the sheet covers the screen: one line (its
+ * points and its opening words) until it is tapped, then the whole question,
+ * scrolling within a part of the screen.
+ */
+function QuestionStrip({ question }: { question: Question }) {
+  const [open, setOpen] = useState(false)
+  const points = question.points ? `${question.points} ${question.points === 1 ? 'pt' : 'pts'}` : null
+  return (
+    <div className="shrink-0 border-b border-border">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(o => !o)}
+        className="flex min-h-11 w-full items-center gap-2 px-4 py-2 text-left text-sm sm:px-5"
+      >
+        <span className="shrink-0 font-semibold">Question{points && ` · ${points}`}</span>
+        {!open && <span className="min-w-0 flex-1 truncate text-muted-foreground">{questionPreview(question)}</span>}
+        {open && <span className="flex-1" />}
+        <ChevronDown className={inkChevron(open)} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="max-h-[40vh] overflow-y-auto overscroll-contain px-4 pb-3 text-[15px] sm:px-5">
+          <MarkdownText>{question.stem}</MarkdownText>
+          {question.parts?.filter(part => part.stem.trim()).map(part => (
+            <div key={part.label} className="mt-2">
+              <MarkdownText>{`**${part.label.toUpperCase()}.** ${part.stem}`}</MarkdownText>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }

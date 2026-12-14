@@ -19,6 +19,20 @@ export const KEYPAD_FUNCTIONS = [
   'SUM', 'AVERAGE', 'ROUND', 'SQRT', 'EXP', 'LN', 'POWER', 'SUMPRODUCT', 'PRODUCT', 'MIN', 'MAX', 'ABS', 'COUNT',
 ] as const
 
+/**
+ * The number formats offered on the keypad, applied to the selected cells.
+ * `fa` is the format code a spreadsheet stores; General clears it.
+ */
+export const KEYPAD_FORMATS = [
+  { label: 'General', name: 'General format', fa: 'General', t: 'g' },
+  { label: '0', name: 'Whole number', fa: '#,##0', t: 'n' },
+  { label: '0.00', name: 'Two decimals', fa: '#,##0.00', t: 'n' },
+  { label: '%', name: 'Percent', fa: '0.0%', t: 'n' },
+  { label: '$', name: 'Dollars', fa: '"$"#,##0.00', t: 'n' },
+] as const
+
+export type KeypadFormat = (typeof KEYPAD_FORMATS)[number]
+
 export interface KeypadKey {
   /** What the key shows. */
   label: string

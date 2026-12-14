@@ -3,6 +3,9 @@ import { Workbook } from '@fortune-sheet/react'
 import '@fortune-sheet/react/dist/index.css'
 import { useSheetTouchScroll } from '@/hooks/useSheetTouchScroll'
 import { fromFortune, parseSheetFile, toFortune, type FortuneSheet } from '@/lib/project/sheetFile'
+import { applyAppFontToSheets } from '@/lib/sheetFont'
+
+applyAppFontToSheets()
 
 /**
  * The workspace's spreadsheet: Fortune-sheet, an open-source (MIT) Excel-style

@@ -1183,7 +1183,10 @@ Other important `lib/` modules:
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in
   focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions): `QuizCard`, the reader's quiz as an
   outline (the count between a minus and a plus, typed when pressed, the time it should take, four
-  pills that each say a setting's current value — `settingPills` — and Start, the page's one filled
+  pills that each say a setting's current value — `settingPills` — an **All / Not tried / Tried** box
+  for a signed-in reader (`keepsTried`, `triedCounts`, remembered in localStorage), **Shuffle**, which
+  draws the questions now at random (`drawIdsAtRandom`), lists them and is what Start then sits
+  (a stored-ids launch; any change to the card clears the draw), and Start, the page's one filled
   button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
   **Sample questions**, a popup, for an exam with no released sittings). A pill
   opens `StartPopup` (`SetupSheet.tsx`, a black popup) at its section: topics as checkboxes with

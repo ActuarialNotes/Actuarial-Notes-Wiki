@@ -24,9 +24,16 @@ import { examStatus } from '@/lib/examStatus'
 import { difficultyLevelsToParam, inDifficultyLevels } from '@/lib/quizDifficulty'
 import { formatPace, paceForExam } from '@/lib/quizTiming'
 import { estimateSeconds, formatEstimate, topicPills } from '@/lib/quizSetup'
+import { questionPreview } from '@/lib/questionPreview'
 import {
   conceptLevels,
+  drawIdsAtRandom,
   groupConceptsBySyllabus,
+  keepsTried,
+  TRIED_FILTER_KEY,
+  triedCounts,
+  triedFromStored,
+  type TriedFilter,
   loadSavedConcepts,
   orderConceptsBySyllabus,
   quizExamFor,
@@ -130,7 +137,23 @@ export default function Landing() {
   const { syllabi } = useWikiSyllabus()
   const { isPro, loading: subLoading } = useSubscription()
   // Attempt history, for the pools' counts of questions not yet tried.
-  const { byQuestionId: attemptsByQuestionId } = useQuestionAttempts()
+  const { byQuestionId: attemptsByQuestionId, tracked: attemptsTracked } = useQuestionAttempts()
+
+  // All / Not tried / Tried: which questions the card's quiz draws from by the
+  // reader's own record. Attempt history is an account's, so a visitor has
+  // no choice and draws from every question.
+  const [triedChoice, setTriedChoice] = useState<TriedFilter>(() => {
+    try { return triedFromStored(localStorage.getItem(TRIED_FILTER_KEY)) } catch { return 'all' }
+  })
+  const tried: TriedFilter = attemptsTracked ? triedChoice : 'all'
+  const changeTried = (next: TriedFilter) => {
+    setTriedChoice(next)
+    try { localStorage.setItem(TRIED_FILTER_KEY, next) } catch { /* ignore */ }
+  }
+  const keepTried = useMemo(
+    () => (tried === 'all' ? undefined : keepsTried(tried, attemptsByQuestionId)),
+    [tried, attemptsByQuestionId],
+  )
 
   // A link with `mode=mock-exam` (the old Past Papers tab's) goes on to the
   // Past papers screen.
@@ -372,7 +395,7 @@ export default function Landing() {
   const timedPace = topicPace ? formatPace(topicPace) : undefined
 
   // ── The three pools: the card's quiz, a practice exam, the past papers ──
-  const { pool: quizPool, difficultyCounts } = useBuilderPool({
+  const { pool: quizPool, difficultyCounts, beforeKeep: quizPoolEveryRecord } = useBuilderPool({
     questions: allQuestions,
     topic,
     source: 'custom',
@@ -383,7 +406,12 @@ export default function Landing() {
     inLevels,
     attempted: attemptsByQuestionId,
     mode: 'quiz',
+    keep: keepTried,
   })
+  const triedCountsNow = useMemo(
+    () => triedCounts(quizPoolEveryRecord, attemptsByQuestionId),
+    [quizPoolEveryRecord, attemptsByQuestionId],
+  )
   const { pool: practicePool } = useBuilderPool({
     questions: allQuestions,
     topic,
@@ -428,12 +456,44 @@ export default function Landing() {
 
   // Each topic's questions under the levels picked, for the popup's counts.
   const examPool = useMemo(
-    () => (topic ? filterQuestions(allQuestions, { exam: topic }).filter(inLevels) : []),
-    [allQuestions, topic, inLevels],
+    () => {
+      if (!topic) return []
+      const pool = filterQuestions(allQuestions, { exam: topic }).filter(inLevels)
+      return keepTried ? pool.filter(keepTried) : pool
+    },
+    [allQuestions, topic, inLevels, keepTried],
   )
   const topicCounts = useMemo(() => topicQuestionCounts(groupedConcepts, examPool), [groupedConcepts, examPool])
 
+  // The **Shuffle** button's draw: the very questions Start will launch, picked
+  // at random from the pool the card describes. Anything that changes the
+  // pool or the count clears it, so Start never launches a draw that no
+  // longer matches what is on screen.
+  const drawKey = [topic, selectedConcept, (selectedConcepts ?? ['∅']).join(','), levelsParam ?? '', tried, quizCount].join('§')
+  const [draw, setDraw] = useState<{ key: string; ids: string[] } | null>(null)
+  const heldDraw = draw && draw.key === drawKey ? draw.ids : null
+  const quizById = useMemo(() => new Map(quizPool.map(q => [q.id, q])), [quizPool])
+  const drawn = useMemo(
+    () => (heldDraw ?? []).flatMap(id => {
+      const q = quizById.get(id)
+      return q ? [{ id, preview: plainPreview(questionPreview(q, '', 110)), difficulty: q.difficulty }] : []
+    }),
+    [heldDraw, quizById],
+  )
+  function shuffleDraw() {
+    if (quizCount === 0) return
+    setDraw({ key: drawKey, ids: drawIdsAtRandom(quizPool, quizCount) })
+  }
+  function launchDraw(ids: string[]) {
+    storeSelectedIds(ids)
+    navigate(quizLaunchUrl({ kind: 'draw', count: ids.length }, quizLaunch))
+  }
+
   function startQuiz() {
+    // A held shuffle is sat as drawn. A pool narrowed by the reader's record
+    // is drawn here, since the quiz page knows nothing of attempts.
+    if (heldDraw && heldDraw.length > 0) return launchDraw(heldDraw)
+    if (keepTried) return launchDraw(drawIdsAtRandom(quizPool, quizCount))
     if (selectedConcept) {
       navigate(quizLaunchUrl({
         kind: 'concept',
@@ -612,6 +672,9 @@ export default function Landing() {
               onCountChange={handleCountChange}
               onOpen={openQuizSheet}
               onStart={startQuiz}
+              onShuffle={shuffleDraw}
+              drawn={heldDraw ? drawn : null}
+              tried={attemptsTracked ? { value: tried, counts: triedCountsNow, onChange: changeTried } : null}
               emptyNote={allQuestions.length > 0 ? 'No questions match.' : undefined}
             />
           </div>
@@ -731,3 +794,7 @@ export default function Landing() {
   )
 }
 
+/** A preview line with the vault's markdown escapes taken out, for a one-line list. */
+function plainPreview(text: string): string {
+  return text.replace(/\\[*_]/g, '').replace(/\\([\\[\]`#])/g, '$1')
+}

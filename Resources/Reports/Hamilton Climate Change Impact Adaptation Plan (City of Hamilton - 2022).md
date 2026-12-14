@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:adebd2f748c513a8ee34e85b5a4536af12e576c14c66b9ca362647d478cccfc3
+  content_hash: sha256:8c3ef994746d77df3e5e9ebd36e1d353627f9e503ac7c44c4ae9dfe46c661e90
   sources: []
   open_findings: 0
   open_critical: 0
@@ -115,10 +115,20 @@ The City of Hamilton's first plan to prepare for the impacts of climate change, 
     - Action 3.1 (medium-term): metrics include weather-related emergency room visits, deaths and paramedic calls for residents of Hamilton.
     - Action 3.2 (medium-term): next steps include investigating similar programs elsewhere (the City of Montreal) and mapping areas to be contacted, with lists by climate hazard (extreme heat, extreme cold, flooding, wind); metrics are the registry created, its number of users and the number of people reached during a climate emergency.
     - Action 6.3 (long-term): next steps include an ongoing weather-related health event monitoring system and making real-time City-collected rainfall data available as open data; metrics include flow and level meters in creeks and municipal sewer networks.
-- Appendix B: Climate Science Infographic
+- The schedule ends with Objective 11, to improve the resilience of energy infrastructure to weather-related disruptions (pp. 81–82):
+    - Action 11.1 (medium-term): work with local partners to assess the vulnerability and risk of local energy systems and to increase local energy generation, such as microgrids; utilities (Alectra, Hydro One, Enbridge) lead.
+    - Action 11.2 (long-term): establish low-carbon back-up power in all City-owned facilities to serve as community hubs during emergencies, with a policy promoting low- or no-carbon emergency energy supplies for residents and businesses.
+- Appendix B: Climate Science Infographic, "City of Hamilton Future Climate Projections" (pp. 83–85), giving a baseline, 2021–2050 and 2051–2080 for each variable:
+    - Annual mean temperature: 8.3 °C, 10.4 °C and 12.5 °C. Each season's mean rises too.
+    - Annual mean precipitation: 844 mm, 898 mm and 923 mm. Winter rises from 187 mm to 207 mm and 221 mm, spring from 217 mm to 240 mm and 254 mm, summer prints 217 mm, 219 mm and 217 mm, and fall 223 mm, 232 mm and 232 mm.
+    - Days at or above 30 °C: 16.1 at baseline, 37.2 in the 2050s and 63.3 in the 2080s. Days at or below −15 °C: 13.8, 5.3 and 1.3. Freeze-thaw days: 66.4, 58.2 and 48.9.
+    - The average heatwave, three or more days in a row at or above 30 °C, lengthens from 3.8 to 8.4 days by 2080, and nights above 20 °C increase fivefold by 2080.
+    - Precipitation events: rain falls at a faster rate, shorter storms have higher intensity, and the return periods of heavy storms shorten. The 5-minute rate of the 100-year rainfall is 189.76 mm/h at baseline, 214.53 mm/h in 2050 and 209.35 mm/h in 2080.
+    - Its sources: Health Canada (2011), the Prairie Climate Centre's Climate Atlas of Canada (2020) and Western University's IDF_CC Tool 4.5 (2021).
 
 ## 14 References
+- Eight endnotes (i to viii, p. 86): the Provincial Policy Statement, 2020; the IPCC's 2022 Working Group II Summary for Policymakers (three notes); ICLEI Canada's *Changing Climate, Changing Communities* (2010); the IPCC's 2014 Synthesis Report glossary; Richardson's *Adapting to Climate Change: An Introduction for Canadian Municipalities* (Natural Resources Canada, 2010); and ICLEI Canada's *Introducing Indicators* (2022).
 
 ## Sources
-- [Climate Change Impact Adaptation Plan (City of Hamilton, 2022)](https://pub-hamilton.escribemeetings.com/filestream.ashx?DocumentId=335322) — the document, Appendix "D" to Report CM22016/PED22058(a)/HSC22030(a), 86 pages; the server refuses automated downloads, so its text was read on 2026-12-14 from a copy of the same PDF. The text read covers pages 1 to 80 of 86: the table of contents, Sections 1 to 12 and Appendix A up to Action 10.1. Pages 81 to 86 (the rest of Appendix A, Appendix B and the References) were not read, and the Message from the Mayor (page 10) carries no text in the copy
+- [Climate Change Impact Adaptation Plan (City of Hamilton, 2022)](https://pub-hamilton.escribemeetings.com/filestream.ashx?DocumentId=335322) — the document, Appendix "D" to Report CM22016/PED22058(a)/HSC22030(a), 86 pages; the server refuses automated downloads, so its text was read on 2026-12-14 from a copy of the same PDF (sha256 1e76db5778e335ee0c9efbd425c81634388088cbccd770ae36e9f362f5358b77). All 86 pages were read; the infographic of Appendix B (pages 83 to 85) was read off the rendered pages, and the Message from the Mayor (page 10) carries no text in the copy
 - [Hamilton's Climate Change Impact Adaptation Plan (City of Hamilton)](https://www.hamilton.ca/home-neighbourhood/environmental-stewardship/environmental-plans-strategies/hamiltons-climate-1) — the City's page for the plan, read 2026-12-14, which links the document above

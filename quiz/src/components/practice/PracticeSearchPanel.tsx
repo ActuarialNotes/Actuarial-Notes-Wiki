@@ -28,7 +28,7 @@ import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
 import { cn } from '@/lib/utils'
 import { useFlipList } from '@/hooks/useFlipList'
 
-const FACETS_SHOWN: readonly QuestionFacet[] = ['exam', 'difficulty', 'type', 'source', 'sitting']
+const FACETS_SHOWN: readonly QuestionFacet[] = ['exam', 'difficulty', 'type', 'source', 'sitting', 'attempt']
 
 /** The filters as they were left , or the exam the page shows. */
 function startingFacets(exam: string, stored: Record<string, string[]> | undefined): FacetSelection {
@@ -58,6 +58,8 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
   const navigate = useNavigate()
   const quizSettings = useQuizBuilderSettings('quiz')
   const { byQuestionId: attempts, tracked } = useQuestionAttempts()
+  // The Attempts filter reads the history; a signed-out reader has none.
+  const attemptLookup = tracked ? attempts : undefined
   // The field is drawn at once; the results follow when the browser has a moment.
   const query = useDeferredValue(typed)
 
@@ -82,8 +84,9 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
       focus: exam ? { examId: '', bank: exam, resourceLabel: '' } : null,
       facets,
       matched: pool,
+      attempts: attemptLookup,
     }).questions,
-    [query, questions, exam, facets, pool],
+    [query, questions, exam, facets, pool, attemptLookup],
   )
   const paged = usePagedList(results, `practice-search:${query}:${facetKey}`)
 
@@ -132,6 +135,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
           selection={facets}
           onToggle={(facet, value) => setFacets(prev => toggleFacet(prev, facet, value))}
           facets={facetsShown}
+          attempts={attemptLookup}
         />
       </div>
 

@@ -81,3 +81,50 @@ export function saveSkipped(examKey: string, store: KeyValueStore | null = defau
     /* storage full or blocked: the question is asked again next time */
   }
 }
+
+// ── On Today ─────────────────────────────────────────────────────────────────
+// Today asks about the exam in focus until it has a date. "Not sure yet" there
+// puts the question off until tomorrow, not for good: the date is what Today's
+// plan, the days-left count and the week row are built on, so a reader with an
+// exam and no date is asked again each day until they give one.
+
+/** Where Today's "Not sure yet" answers are kept: exam progress key → the day it was said. */
+export const EXAM_DATE_TODAY_SKIPPED_KEY = 'actuarial_exam_date_ask_today_skipped'
+
+/** Read Today's "Not sure yet" days; anything unreadable reads as none. */
+export function parseSkippedDays(raw: string | null): Record<string, string> {
+  if (!raw) return {}
+  try {
+    const value: unknown = JSON.parse(raw)
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+    const out: Record<string, string> = {}
+    for (const [key, day] of Object.entries(value)) if (typeof day === 'string') out[key] = day
+    return out
+  } catch {
+    return {}
+  }
+}
+
+/** The exams the reader said "Not sure yet" to on Today on this day (`YYYY-MM-DD`). */
+export function skippedOnDay(days: Readonly<Record<string, string>>, day: string): string[] {
+  return Object.entries(days).filter(([, d]) => d === day).map(([key]) => key)
+}
+
+export function loadSkippedToday(day: string, store: KeyValueStore | null = defaultStore()): string[] {
+  if (!store) return []
+  try {
+    return skippedOnDay(parseSkippedDays(store.getItem(EXAM_DATE_TODAY_SKIPPED_KEY)), day)
+  } catch {
+    return []
+  }
+}
+
+export function saveSkippedToday(examKey: string, day: string, store: KeyValueStore | null = defaultStore()): void {
+  if (!store) return
+  try {
+    const days = parseSkippedDays(store.getItem(EXAM_DATE_TODAY_SKIPPED_KEY))
+    store.setItem(EXAM_DATE_TODAY_SKIPPED_KEY, JSON.stringify({ ...days, [examKey]: day }))
+  } catch {
+    /* storage full or blocked: the question is asked again on the next visit */
+  }
+}

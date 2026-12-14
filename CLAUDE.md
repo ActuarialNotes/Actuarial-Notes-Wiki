@@ -351,7 +351,7 @@ before touching that area**:
   header, which is what makes that work. The one `<audio>` and its lock-screen controls are
   `stores/podcastStore.ts`; the player is a pill in the resume dock
   (`components/podcast/PodcastPlayer.tsx`, lazy) that opens a popup — closing it minimises, only
-  *End episode* stops — and **Read along** (`components/podcast/ReadAlong.tsx`) shows the clip's
+  *End episode* stops — and opens on **Read along** (`components/podcast/ReadAlong.tsx`, the popup's body under its held controls), which shows the clip's
   words with the spoken one marked, at the times the recorder wrote beside each clip (Kokoro's
   own phoneme durations, matched to the script's words — `podcast_tts_kokoro.py`; an estimate
   for a clip without them, `lib/podcastReadAlong.ts`); a formula box is read by a second voice

@@ -3,6 +3,7 @@
 // a reader with no exams opens it from the Add an exam row (ExamScope.tsx).
 // What each lists is lib/examFocus.ts.
 
+import { BetaMark } from '@/components/BetaMark'
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react'
@@ -589,7 +590,7 @@ function ExamListRow({ row, onPick }: { row: AddExamRow; onPick: (row: AddExamRo
       <span className="flex items-center gap-2 text-[17px] font-semibold">
         <span className="truncate">{row.name}</span>
         {row.status === 'beta' && (
-          <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
+          <BetaMark />
         )}
       </span>
       <span className="truncate text-sm">{row.passed ? `Passed · ${row.topic}` : row.topic}</span>
@@ -680,7 +681,7 @@ function RegionalExamRow({ group, onOpen }: { group: RegionalExamGroup; onOpen: 
           <span className="flex items-center gap-2 text-[17px] font-semibold">
             <span className="truncate">{group.name}</span>
             {status === 'beta' && (
-              <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
+              <BetaMark />
             )}
           </span>
           <span className="truncate text-sm">
@@ -734,7 +735,7 @@ function RegionStep({
               <span className="flex items-center gap-2 text-[17px] font-semibold">
                 <span className="truncate">{region}</span>
                 {row.status === 'beta' && (
-                  <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
+                  <BetaMark />
                 )}
               </span>
               <span className="truncate text-sm">

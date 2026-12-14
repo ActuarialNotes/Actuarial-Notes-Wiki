@@ -4,6 +4,7 @@
 // bank. The in-development exams are folded under one row per credential, as
 // on Add an exam.
 
+import { BetaMark } from '@/components/BetaMark'
 import { useId, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronRight } from 'lucide-react'
@@ -40,7 +41,7 @@ function ExamLink({ row, to, muted = false, flip }: { row: AddExamRow; to: strin
           <span className="flex items-center gap-2 text-[17px] font-semibold">
             <span className="truncate">{row.name}</span>
             {row.status === 'beta' && (
-              <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
+              <BetaMark />
             )}
           </span>
           <span className="truncate text-sm">{row.topic}</span>

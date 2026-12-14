@@ -201,6 +201,11 @@ Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.
   (`cityView`, `viewBetween` on the app's smear cut): the reach as a dashed circle, the city as a
   ringed pin, and a dot for each other city in reach with what the open tab lists
   (`mapMarks`). Anywhere shows a region about 3,000 km across.
+- **View in map** (2026-12-14): an event's popup (not one held online) and a group's popup with a
+  city carry it as the secondary button under the way out. It closes the popup, scrolls the map
+  into view and flies to that city (`placeView`, a span of `PLACE_SPAN`), pinned and named with the
+  towns round it, whether or not a city is chosen (`data-view="place"`). *Back to <city>* (or
+  *Back to the globe*) in the map's corner returns; changing the city, the reach or the tab does too.
 - Drawn on a canvas in the element's own two colours, so it follows the theme. Under reduced
   motion the globe holds still and a move is a cut. The frame loop stops while the map is off
   screen or the tab is hidden.

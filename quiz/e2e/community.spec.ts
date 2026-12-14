@@ -96,6 +96,27 @@ test.describe('community', () => {
     await expect(page.getByRole('region', { name: 'Near Toronto, ON' })).toBeVisible()
   })
 
+  test('shows an event on the map from its popup, and goes back to the city', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=events')
+    await page.getByTestId('community-city-button').click()
+    await page.getByTestId('community-city-search').fill('Toronto')
+    await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
+    const map = page.getByTestId('community-map')
+    await expect(map).toHaveAttribute('data-view', 'city')
+
+    await page.getByTestId('community-event').first().click()
+    const popup = page.getByRole('dialog')
+    await popup.getByTestId('community-view-in-map').click()
+    await expect(popup).toBeHidden()
+    await expect(map).toHaveAttribute('data-view', 'place')
+    await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of /)
+
+    await map.getByTestId('community-map-back').click()
+    await expect(map).toHaveAttribute('data-view', 'city')
+    await expect(map.getByTestId('community-map-back')).toHaveCount(0)
+  })
+
   test('filters posts by topic and opens one', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/community?tab=posts')

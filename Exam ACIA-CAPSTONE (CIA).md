@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:96512ef10287ce383c732a3148fd762a4c2297bf39636b785b94a0d1d91f24d3
+  content_hash: sha256:8787e38e977451fc74fca8eea2a9a8594d8ad602ac65969a66d3f5eb0dd935d5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,42 +25,44 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 
 > [!question]- About the exam
 >
+> **Purpose**
+>
 > The overarching goal of the ACIA Capstone Exam is to help participants prepare for the actuarial profession and tasks related to entry-level actuarial positions. Participants are expected to demonstrate integration of knowledge of actuarial concepts and communicate results with a few short assignments. The exam assumes knowledge acquired in a recognized university degree, as well as from the ACIA module, focusing on application and communication.
+>
+> **Format**
 >
 > The ACIA Capstone Exam is administered as an open-book, six-hour exam, requiring analysis in the context of a problem and submission of written responses to specified tasks. The exam is split into two sections: a four-hour mandatory common section and a two-hour specialized section, long- or short-term, selected at exam registration.
 >
 > Participants will complete the exam through the learning management system, with secure online proctoring. The exam is open book and participants are responsible for bringing their own reference material to the exam. Strict adherence to the exam rules and regulations, which will be communicated in advance, is mandatory.
 >
+> **General learning objectives**
+>
 > General learning objectives are shown below, with Bloom’s taxonomy classification in parentheses.
 >
 > 1. Demonstrate a clear understanding of actuarial problems. (B5)
->
 > 2. Apply mathematical, statistical, and financial models and methods to solve actuarial problems. (C3)
->
 > 3. Produce efficient and readable computer codes to implement actuarial models in various platforms, such as R and Excel. (C6)
->
 > 4. Perform an actuarial analysis to support decision-making in a given business environment. (C4)
->
 > 5. Formulate and support recommendations based on actuarial analysis in a business context. (C6)
->
 > 6. Write an effective communication (e.g., executive summary, email, presentation, excerpts from a report) on assumptions, methods, and results of actuarial analysis to an appropriate audience (e.g., peers, internal stakeholders, management). (C6)
+>
+> **Parts of the exam**
 >
 > The exam is composed of two parts – Part 1 Common (C) and Part 2a Specialized Long-term (SLT) or 2b Specialized Short-term (SST), as outlined below. Please refer to the Appendix to the CIA Capstone Exam Syllabus and to the ACIA Module Syllabus for more details on the background knowledge.
 >
-> - 1. C (4 hours) — from an accredited university degree: A3.9 to A3.13; A4.1 to A4.4; A4.7 to A4.14; A5, except A5.3, A5.4 and A5.5 — from the ACIA module: A, B, C
->
+> - 1\. C (4 hours) — from an accredited university degree: A3.9 to A3.13; A4.1 to A4.4; A4.7 to A4.14; A5, except A5.3, A5.4 and A5.5 — from the ACIA module: A, B, C
 > - 2a. SLT (2 hours) — from an accredited university degree: Common knowledge, A4.5 and A4.6 — from the ACIA module: A, B, C, D1, E
->
 > - 2b. SST (2 hours) — from an accredited university degree: Common knowledge and A4.15; A5.3 and A5.4 — from the ACIA module: A, B, C, D2, E
 >
 > Note: Prerequisite knowledge is expected to be acquired either through the accredited university degree or another actuarial organizations and ACIA modules. While some references relative to the Capstone Exam topics are found in the appendix, it is not possible to provide all potential references to all sections as accredited universities and other actuarial organizations use various source materials.
+>
+> **Grading**
 >
 > Performance of a participant’s answers will be evaluated on the following principles:
 >
 > 1. The overall quality of the answers’ technical components:
 >    - a. The accuracy of the steps leading to the results (e.g., method, code, answers, formulas used in worksheets).
 >    - b. The relevance and coherence of the analyses performed with code and worksheets provided.
->
 > 2. The overall quality of the communication:
 >    - a. The ability to effectively communicate a complex analysis and solution to the targeted audience for the appropriate purpose.
 >    - b. The ability to appropriately address the problem or the given mandate.

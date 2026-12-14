@@ -46,3 +46,9 @@ created: 2026-10-09
 - checks_run: Re-fetched the January 2027 SRM syllabus 2026-10-31: sha256 identical to the page's syllabus block (2165c0de…). Re-extracted with syllabus_extract.extract() into a scratch dir and diffed against the committed .syllabus/srm-1/syllabus.json: only extracted_at differs. syllabus_lint on the page: 0 errors.
 - sources_checked: SOA, January 2027 syllabus PDF for SRM, all pages, sha256:2165c0dec2c26a810a100a504f6a38ac05f02348c1af26e4c8ad71b679eb56af — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-srm-syllabus.pdf; SOA SRM exam study page (https://www.soa.org/education/exam-req/edu-exam-srm-detail/study/), read 2026-10-31: lists the September 2026 and January 2027 syllabi; January 2027 is the newest
 - note: Verified high. The page was already generated from the January 2027 syllabus, which is still the newest the SOA posts; nothing to change.
+
+## [C-005] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- date: 2026-12-14
+- note: Layout-only edit (syllabus_write.py + scripts/syllabus_about.json): the About the exam note is divided under bold labels and its paragraphs regrouped; the syllabus's words are unchanged except for extraction debris (a sentence split mid-line joined, run-in headings bolded, a stray footnote marker removed). Re-checking against the same source should restore verified.

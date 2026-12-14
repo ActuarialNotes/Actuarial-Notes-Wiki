@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3cb309a92f93edf8d6378be15fe015b16f300cd73cbedffa6f99111d0c5d16fe
+  content_hash: sha256:53dd65fd7424a957aa788a77f6cffc60a67f44434495a525beac5f8dda248684
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,15 +25,16 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > - Understand the main principles and techniques of pricing that are relevant to P&C insurance (including reinsurance), including techniques to estimate the key components of a technical price.
->
 > - Apply these principles and techniques within the context of P&C insurance.
->
 > - Understand how pricing links to wider business processes (e.g., business planning, estimating unpaid claims, and capital setting.
->
 > - Create and evaluate hypothetical scenarios, including using judgement to assess the implications of possible actions and to develop appropriate proposals or recommendations relating to pricing P&C insurance products.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA’s learning management system. The ranges of weights (expressed in parentheses) attached to the examination topics further below apply to most of exams administered. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 

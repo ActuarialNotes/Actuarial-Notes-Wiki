@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 1f1c46424d78ac04c297bf6c121bf9d03aec7d451560335cc9e07c7c533a4d84
   extracted_at: 2026-10-05
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ba3d2e16023f69bb81822ad4639daee7684e11a0ebebe2e54e847769f664c325
+  content_hash: sha256:a17831e68a4532c0482a1a8e0f87d440224ef1d72832d23dcc84d9bb0050cea1
   sources:
     - "SOA, October 2026 syllabus PDF for PA, all pages, sha256:1f1c46424d78ac04c297bf6c121bf9d03aec7d451560335cc9e07c7c533a4d84 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-exam-pa-syllabus.pdf"
   open_findings: 0
@@ -26,13 +26,21 @@ The Predictive Analytics exam is administered as a three hour and thirty-minute 
 
 > [!question]- About the exam
 >
+> **What it assumes**
+>
 > Exam PA assumes knowledge of probability, mathematical statistics, and selected analytical techniques as covered in Exam P (Probability), VEE Mathematical Statistics, and Exam SRM (Statistics for Risk Modeling).
 >
-> Please check the Updates section on this exam's home page for any changes to the exam or syllabus.
+> **Learning objectives and weights**
 >
 > The learning objectives and outcomes provided on the following pages follow the five modules of the e-Learning support provided. There is an additional module that is an Introduction to R. That knowledge is not part of the learning objectives for the course, but is needed to be able to work with the material in the other modules. The ranges of weights shown in the Learning Objectives below are intended to apply to the large majority of exams administered. On occasion, the weights of topics on an individual exam may fall outside the published range. Candidates should also recognize that tasks often cover multiple learning objectives, including some weight for communication in most tasks.
 >
-> 1 The Prometric computers will have the 2016 versions of Microsoft Word and Excel.
+> **Software**
+>
+> The Prometric computers will have the 2016 versions of Microsoft Word and Excel.
+>
+> **Updates**
+>
+> Please check the Updates section on this exam's home page for any changes to the exam or syllabus.
 
 ## Learning Objectives
 

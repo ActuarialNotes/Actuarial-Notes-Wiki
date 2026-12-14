@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:73217ed99edf3afecd3241d91e0ee6cf615d31eac04ebe5cf36060cf1694643b
+  content_hash: sha256:28e4506cc491992f4d0468b4592f33d1bf1d4f0350b027a93801b7e724ad5cb5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,15 +25,23 @@ verification:
 
 > [!question]- About the module
 >
+> **Purpose**
+>
 > The ACIA modules are a core educational requirement toward ACIA designation. They are intended to bridge accredited university education or education obtained via other actuarial organizations with the work environment.
+>
+> **Format**
 >
 > They are administered online via the CIA learning management system.
 >
-> The modules assume some knowledge of the topics acquired via a recognized university degree or through other Associate-level education. Outcomes that participants are expected to achieve often cover multiple learning objectives, with an emphasis on communications in most tasks.
->
 > The modules contain recordings, short readings, and/or quizzes. Each module includes a case study that includes various deliverables such as emails, reports, memorandums, recorded presentations, or spreadsheets. These case studies apply theoretical topics covered in the participant’s university degree or other recognized Associate-level education to practical actuarial scenarios; the content should not be new to the participant, but the application may be.
 >
+> **What it assumes**
+>
+> The modules assume some knowledge of the topics acquired via a recognized university degree or through other Associate-level education. Outcomes that participants are expected to achieve often cover multiple learning objectives, with an emphasis on communications in most tasks.
+>
 > There is no formal prerequisite for the ACIA modules. Participants in an accredited university will be expected to have completed some actuarial courses prior to completing the first ACIA module, likely in their second year of university.
+>
+> **When to take the second module**
 >
 > The second module should be completed when a participant has nearly completed all courses relevant to the ACIA Capstone Exam. It is expected that these participants undertake the second module in the last year of their university program. Participants are responsible for ensuring they have the appropriate knowledge.
 

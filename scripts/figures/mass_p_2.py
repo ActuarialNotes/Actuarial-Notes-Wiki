@@ -238,9 +238,10 @@ def variance():
     baseline(f, 26, 334, yb)
     for v, t in ((0, "0"), (100, "100"), (500, "500")):
         _tick(f, px(v), yb, t)
-    f.line(m, yb, m, yb + 8, cls="", stroke=INK, stroke_width="3")
-    label(f, m + 2, yb + 22, "μ", size=15, anchor="start")
-    label(f, px(315), yb - 222 * 0.2 / 2 + 5, "68,450", on_ink=True, size=12)
+    # μ's tick runs below the value ticks, so its label sits clear of 100's
+    f.line(m, yb, m, yb + 28, cls="", stroke=INK, stroke_width="3")
+    label(f, m, yb + 46, "μ", size=15)
+    label(f, px(315), yb - 222 * 0.2 / 2 + 5, "27,380", on_ink=True, size=12)   # 0.2 × 370²
     label(f, px(65), yb - 78 * 0.5 / 2 + 5, "8,450", on_ink=True, size=11)
     label(f, px(315), yb - 130, "370²", size=13)
     label(f, px(55), yb - 52, "130²", size=12)

@@ -351,12 +351,19 @@ before touching that area**:
   header, which is what makes that work. The one `<audio>` and its lock-screen controls are
   `stores/podcastStore.ts`; the player is a pill in the resume dock
   (`components/podcast/PodcastPlayer.tsx`, lazy) that opens a popup — closing it minimises, only
-  *End episode* stops — and **Read along** (`components/podcast/ReadAlong.tsx`) shows the clip's
+  *End episode* stops — and opens on **Read along** (`components/podcast/ReadAlong.tsx`, the popup's body under its held controls), which shows the clip's
   words with the spoken one marked, at the times the recorder wrote beside each clip (Kokoro's
   own phoneme durations, matched to the script's words — `podcast_tts_kokoro.py`; an estimate
   for a clip without them, `lib/podcastReadAlong.ts`); a formula box is read by a second voice
   (`FORMULA_VOICE` in `podcast-segments.mjs`). Read before touching anything named
   `podcast*`.
+- `docs/exam-countdown-email.md` — the **exam countdown email** (roadmap G12): one email per
+  exam date to an account that set its date more than 60 days ahead and hasn't practiced since
+  signing up, when the exam is 7 to 60 days away, linking to Today on it (`/dashboard?exam=`). The
+  rule is `lib/examCountdown.ts`, mirrored in `supabase/functions/exam-countdown-email/` and held to
+  it by `duplicationContracts.test.ts`; a send log (`exam_countdown_emails`) and an opt-out
+  (`user_email_prefs.exam_countdown_email`, signed one-click link). It only dry-runs until
+  `EXAM_COUNTDOWN_EMAIL_LIVE=on`, which waits on D47 (consent).
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
   (snapshot-on-join / delete-on-leave, RPC-only board reads).

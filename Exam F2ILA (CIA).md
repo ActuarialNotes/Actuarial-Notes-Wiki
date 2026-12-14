@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a70e16f40847a62a6c7124b545997dc393b0b1d001c373171c25a442abed1b1e
+  content_hash: sha256:acac701b4b1852b64572c5b0904eff0df5cd48b29e675468979d3cdc2509f6e1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,15 +25,16 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main principles and techniques of pricing that are relevant to life insurance, including techniques to estimate the key components of a technical price.
->
 > 2. Apply these principles and techniques within the context of life insurance.
->
 > 3. Understand how pricing links to wider business processes (e.g., business planning, estimating reserves, and capital setting).
->
 > 4. Create and evaluate hypothetical scenarios, including using judgment to assess the implications of possible actions and to develop appropriate proposals or recommendations relating to pricing life insurance products.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA learning management system. The ranges of weights (in parentheses) attached to the examination topics further below apply to most of the administered exams. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 

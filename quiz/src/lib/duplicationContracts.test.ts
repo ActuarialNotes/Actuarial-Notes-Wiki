@@ -8,6 +8,8 @@
 //   • lib/podcast.ts ↔ the same edge function — the episode the email's Listen
 //     button times (podcastSlug, podcastClipKey, planEpisode,
 //     episodeMinutesLabel), run against the vectors lib/podcast.test.ts uses.
+//   • lib/examCountdown.ts ↔ supabase/functions/exam-countdown-email/index.ts —
+//     who the exam countdown email goes to, and its subject line.
 //   • lib/leagues.ts ↔ league_rollover_if_due() in the leagues migration — the
 //     week-end promotion/demotion maths, in SQL. Postgres doesn't run in this
 //     suite (supabase/tests/ does, by hand), so the SQL's constants are read
@@ -36,6 +38,15 @@ import { EXAM_ID_TO_LABEL } from './examIds'
 import { vacationTester } from './studyVacation'
 import { episodeMinutesLabel, planEpisode, podcastClipKey, podcastSlug } from './podcast'
 import { EPISODE_CLIPS } from './podcast.fixtures'
+import {
+  COUNTDOWN_DAYS,
+  EARLY_LEAD_DAYS,
+  LAST_SEND_DAYS,
+  countdownDaysBetween,
+  countdownExams,
+  countdownKey,
+  countdownSubject,
+} from './examCountdown'
 import { COHORT_CAP, LEAGUE_TIERS, TOP_TIER_INDEX, demoteCount, promoteCount, zoneForRank } from './leagues'
 
 const REPO = resolve(__dirname, '../../..')
@@ -292,6 +303,72 @@ describe('daily email: the edge function mirrors the podcast episode in lib/podc
       expect(mirror.podcastClipKey('refresher', name)).toBe(podcastClipKey('refresher', name))
     }
     for (const seconds of [1, 59.9, 60, 61, 899]) expect(mirror.episodeMinutesLabel(seconds)).toBe(episodeMinutesLabel(seconds))
+  })
+})
+
+describe('exam countdown email: the edge function mirrors lib/examCountdown.ts', () => {
+  const source = readFileSync(resolve(REPO, 'supabase/functions/exam-countdown-email/index.ts'), 'utf8')
+  const constant = (name: string) => {
+    const m = source.match(new RegExp(`const ${name} = (\\d+)`))
+    if (!m) throw new Error(`${name} not found in the edge function`)
+    return Number(m[1])
+  }
+  const names = ['countdownDaysBetween', 'countdownKey', 'countdownExams', 'countdownSubject'] as const
+  const consts = ['COUNTDOWN_DAYS', 'EARLY_LEAD_DAYS', 'LAST_SEND_DAYS']
+    .map(n => `const ${n} = ${constant(n)};`).join('\n')
+  const js = ts.transpileModule(names.map(n => functionSource(source, n)).join('\n\n'), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  const mirror = new Function(`${consts}\n${js}\nreturn { ${names.join(', ')} }`)() as {
+    countdownDaysBetween: typeof countdownDaysBetween
+    countdownKey: typeof countdownKey
+    countdownExams: typeof countdownExams
+    countdownSubject: typeof countdownSubject
+  }
+
+  it('the windows agree', () => {
+    expect(constant('COUNTDOWN_DAYS')).toBe(COUNTDOWN_DAYS)
+    expect(constant('EARLY_LEAD_DAYS')).toBe(EARLY_LEAD_DAYS)
+    expect(constant('LAST_SEND_DAYS')).toBe(LAST_SEND_DAYS)
+  })
+
+  it('countdownExams: the same exams for both, on every day around the window', () => {
+    const exams = [
+      { examId: 'MAS-II', status: 'in_progress', targetDate: '2027-01-27' },
+      { examId: 'MAS-I', status: 'in_progress', targetDate: '2027-01-27' },
+      { examId: 'P', status: 'in_progress', targetDate: '2027-01-21' },
+      { examId: 'FM', status: 'not_started', targetDate: '2027-01-21' },
+      { examId: 'CAS-5', status: 'in_progress', targetDate: '2027-04-13' },
+      { examId: 'SRM', status: 'in_progress', targetDate: null },
+    ]
+    const accounts = [
+      { signupDate: '2026-11-11', practicedSince: false, optedOut: false },
+      { signupDate: '2026-12-01', practicedSince: false, optedOut: false },
+      { signupDate: '2026-11-11', practicedSince: true, optedOut: false },
+      { signupDate: '2026-11-11', practicedSince: false, optedOut: true },
+    ]
+    const sent = [new Set<string>(), new Set([countdownKey('P', '2027-01-21')])]
+    for (let d = 0; d < 160; d += 3) {
+      const today = new Date(Date.UTC(2026, 10, 1 + d)).toISOString().slice(0, 10)
+      for (const a of accounts) {
+        for (const s of sent) {
+          expect(mirror.countdownExams(a, exams, s, today)).toEqual(countdownExams(a, exams, s, today))
+        }
+      }
+    }
+    expect(mirror.countdownDaysBetween('2026-12-14', '2027-02-04')).toBe(52)
+    expect(mirror.countdownKey('FM', '2027-02-04')).toBe(countdownKey('FM', '2027-02-04'))
+  })
+
+  it('countdownSubject: the same subject line for both', () => {
+    const vectors = [
+      [],
+      [{ label: 'Exam FM', daysLeft: 52 }],
+      [{ label: 'Exam FM', daysLeft: 1 }],
+      [{ label: 'Exam MAS-I', daysLeft: 44 }, { label: 'Exam MAS-II', daysLeft: 44 }],
+      [{ label: 'Exam P', daysLeft: 38 }, { label: 'Exam MAS-I', daysLeft: 44 }],
+    ]
+    for (const v of vectors) expect(mirror.countdownSubject(v)).toBe(countdownSubject(v))
   })
 })
 

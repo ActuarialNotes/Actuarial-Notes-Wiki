@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   isOwnProject, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamViewGroupsFor,
+  overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -84,9 +84,18 @@ describe('routes', () => {
     expect(resolveTeamView('code', false)).toBe('overview')
   })
 
-  it('groups every view once, in the switcher order, and drops Code for a reader', () => {
-    expect(teamViewGroupsFor(true).flatMap(g => g.views)).toEqual([...TEAM_VIEWS])
-    expect(teamViewGroupsFor(false).flatMap(g => g.views)).not.toContain('code')
+  it('has five views in the order of the work, Code only for the team', () => {
+    expect([...TEAM_VIEWS]).toEqual(['overview', 'tasks', 'data', 'code', 'team'])
+    expect(teamViewsFor(false)).toEqual(['overview', 'tasks', 'data', 'team'])
+  })
+
+  it('lands the old Brief and Deliverables links on their sections', () => {
+    expect(resolveTeamView('brief')).toBe('overview')
+    expect(resolveTeamView('deliverables', false)).toBe('tasks')
+    expect(teamSection('brief')).toBe('brief')
+    expect(teamSection('deliverables')).toBe('deliverables')
+    expect(teamSection('tasks')).toBeNull()
+    expect(teamSection(null)).toBeNull()
   })
 })
 

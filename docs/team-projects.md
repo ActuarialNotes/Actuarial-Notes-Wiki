@@ -20,7 +20,7 @@ card on Apply, no cohort, no project.
 | `/apply/team` | Redirects to the reader's cohort, or the join screen. |
 | `/apply/team/join?code=…` | The invite code (prefilled from the link the lead mentor sends); signs in first if needed. |
 | `/apply/team/<cohort>` | The term as one line with today marked, the reader's project first, the others tagged *Read only*. |
-| `/apply/team/<cohort>/<project>?view=…` | A project's views: Overview, Tasks, **Code**, Data, Deliverables, Team, Brief. One history entry, so Back leaves the project. |
+| `/apply/team/<cohort>/<project>?view=…` | A project's five views, in the order of the work: Overview (the brief folded at its foot), Tasks (the deliverables at theirs), Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). `?view=brief` and `?view=deliverables`, views of their own until 2026-12-14, open their section (`teamSection`). One history entry, so Back leaves the project. |
 
 One lazy chunk, `pages/Team/index.tsx`. The views are `components/team/TeamViews.tsx`,
 the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (pure, tested);
@@ -72,7 +72,7 @@ team's project draws no edit control at all.
 | --- | --- | --- |
 | A task's status and who is on it | Tasks, a task's title | The project's team and the lead mentor. An assignee must be on the team. |
 | This week's update (Done, Next, Blockers) | Team, *Post this week's update* | The team, once a week (dated by its Monday); only its author edits it. Mentors and the cohort read it; the cohort page tells a mentor whether each project's is in. |
-| A deliverable's link | Deliverables, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
+| A deliverable's link | Tasks, *Deliverables*, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
 | A deliverable's status | the same popup | Mentor reviewed: the project's team mentor or the lead mentor. Partner reviewed and Releasable: the lead mentor only. |
 | A shared source's dates | Data, the source's row | The team: requested, received, working copies deleted, in that order. The status is read off the dates. |
 | A milestone's status | Overview, *Milestones* | The team marks one ready for review. Only the lead mentor (or a program admin) records the partner's review, with an optional link to its notes, and only they take it back. |

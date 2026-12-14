@@ -6,7 +6,7 @@
 //
 // Every entry is read from the data the route finder uses: the requirements of
 // `data/tracks.ts`, the SOA's and CAS's transition tables in
-// `data/retiredExams.ts`, the VEE routes and the CIA's pathways in
+// `data/retiredExams.ts` (with the CAS's waivers for IFoA exams), the VEE routes and the CIA's pathways in
 // `data/examCredits.ts`, and the designations the credit record holds. Nothing
 // is added here: an entry grants what its row grants. Pure and tested.
 
@@ -22,6 +22,8 @@ export type CreditEntry =
   | { kind: 'requirement'; key: string; id: string }
   /** An exam the SOA or CAS has retired, and what it counts for now. */
   | { kind: 'retired'; key: string; row: RetiredExam }
+  /** Another body's exam the CAS gives a waiver for (an IFoA subject). */
+  | { kind: 'waiver'; key: string; row: RetiredExam }
   /** A course or another exam that gives VEE credit. */
   | { kind: 'route'; key: string; route: CreditRoute }
   /** A designation held. */
@@ -41,6 +43,11 @@ export const DESIGNATION_NAMES: Record<Designation, string> = {
   DAV: 'Deutsche Aktuarvereinigung',
 }
 
+/** What else a designation is typed as: the IFoA's Fellows write FIA (or FFA, from the Faculty). */
+const DESIGNATION_ALIASES: Partial<Record<Designation, string[]>> = {
+  IFoA: ['FIA', 'FFA', 'Fellow of the Institute and Faculty of Actuaries'],
+}
+
 const REQUIREMENT_IDS: string[] = (() => {
   const ids: string[] = []
   for (const t of TRACKS) for (const s of t.sections) for (const i of s.items) if (!ids.includes(i.id)) ids.push(i.id)
@@ -55,7 +62,8 @@ const NAMED_ROUTES: CreditRoute[] = VEE_ROUTES.filter(r => r.kind !== 'transitio
 
 export const CREDIT_ENTRIES: readonly CreditEntry[] = [
   ...REQUIREMENT_IDS.map(id => ({ kind: 'requirement' as const, key: `req:${id}`, id })),
-  ...RETIRED_EXAMS.map(row => ({ kind: 'retired' as const, key: `retired:${row.id}`, row })),
+  ...RETIRED_EXAMS.filter(row => !row.from).map(row => ({ kind: 'retired' as const, key: `retired:${row.id}`, row })),
+  ...RETIRED_EXAMS.filter(row => row.from).map(row => ({ kind: 'waiver' as const, key: `waiver:${row.id}`, row })),
   ...NAMED_ROUTES.map(route => ({ kind: 'route' as const, key: `route:${route.id}`, route })),
   ...DESIGNATIONS.map(designation => ({ kind: 'designation' as const, key: `designation:${designation}`, designation })),
 ]
@@ -65,6 +73,7 @@ export function entryTitle(entry: CreditEntry): string {
   switch (entry.kind) {
     case 'requirement': return completedName(entry.id)
     case 'retired': return entry.row.code
+    case 'waiver': return entry.row.name
     case 'route': return routeHeading(entry.route)
     case 'designation': return entry.designation
   }
@@ -79,8 +88,9 @@ function fields(entry: CreditEntry): (string | null)[] {
   switch (entry.kind) {
     case 'requirement': return [completedName(entry.id), requirementName(entry.id), entry.id]
     case 'retired': return [entry.row.code, spokenCode(entry.row), entry.row.name, `${entry.row.body} ${entry.row.code}`]
+    case 'waiver': return [entry.row.code, entry.row.name]
     case 'route': return [routeHeading(entry.route), `${requirementName(entry.route.requirement)} ${routeHeading(entry.route)}`]
-    case 'designation': return [entry.designation, DESIGNATION_NAMES[entry.designation]]
+    case 'designation': return [entry.designation, DESIGNATION_NAMES[entry.designation], ...(DESIGNATION_ALIASES[entry.designation] ?? [])]
   }
 }
 
@@ -88,7 +98,8 @@ function fields(entry: CreditEntry): (string | null)[] {
 export function entryGrants(entry: CreditEntry): string[] {
   switch (entry.kind) {
     case 'requirement': return [entry.id]
-    case 'retired': return entry.row.grants
+    case 'retired':
+    case 'waiver': return entry.row.grants
     case 'route': return [entry.route.requirement]
     case 'designation': return []
   }
@@ -97,6 +108,7 @@ export function entryGrants(entry: CreditEntry): string[] {
 export const ENTRY_GROUPS: { kind: CreditEntry['kind']; label: string }[] = [
   { kind: 'requirement', label: 'Exams and courses today' },
   { kind: 'retired', label: 'Retired exams' },
+  { kind: 'waiver', label: 'Another body’s exams' },
   { kind: 'route', label: 'Courses and other ways' },
   { kind: 'designation', label: 'Designations' },
 ]
@@ -173,6 +185,8 @@ export function missingHalf(row: RetiredExam, before: readonly string[]): 'FAM-L
 export interface Ways {
   /** Retired exams that count for it on their own. */
   retired: RetiredExam[]
+  /** Another body's exams the CAS waives it for, on their own. */
+  waivers: RetiredExam[]
   /** Retired exams that count for it with another (the halves of Exam FAM, GIINT with GIFREU). */
   together: RetiredExam[]
   /** Courses and other exams, for a VEE. */
@@ -190,7 +204,8 @@ export function waysFor(id: string): Ways {
     }
   }
   return {
-    retired: RETIRED_EXAMS.filter(r => r.grants.includes(id)),
+    retired: RETIRED_EXAMS.filter(r => !r.from && r.grants.includes(id)),
+    waivers: RETIRED_EXAMS.filter(r => r.from && r.grants.includes(id)),
     together,
     routes: NAMED_ROUTES.filter(r => r.requirement === id),
     pathways: PATHWAY_RULES.filter(r => pathwaysFor(id).credits.includes(r.id)),
@@ -198,5 +213,5 @@ export function waysFor(id: string): Ways {
 }
 
 export function hasWays(ways: Ways): boolean {
-  return ways.retired.length + ways.together.length + ways.routes.length + ways.pathways.length > 0
+  return ways.retired.length + ways.waivers.length + ways.together.length + ways.routes.length + ways.pathways.length > 0
 }

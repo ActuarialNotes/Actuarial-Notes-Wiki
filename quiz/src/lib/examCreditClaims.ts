@@ -192,9 +192,14 @@ export function ruleLabel(rule: string): string {
   const pathway = PATHWAY_RULES.find(r => r.id === rule)
   if (pathway) return `CIA Pathway ${pathway.pathway}`
   const retired = RETIRED_EXAMS.find(r => r.id === rule)
-  if (retired) return `Transition from ${retired.code} (${retired.body})`
+  if (retired) return retired.from ? `CAS waiver for ${retired.from} ${retired.code}` : `Transition from ${retired.code} (${retired.body})`
   const combo = RETIRED_COMBOS.find(c => c.id === rule)
-  if (combo) return combo.id === 'soa-fam-halves' ? 'Transition from FAM-L and FAM-S (SOA)' : 'Transition from GIINT and GIFREU (SOA)'
+  if (combo) {
+    if (combo.id === 'soa-fam-halves') return 'Transition from FAM-L and FAM-S (SOA)'
+    if (combo.id === 'soa-giint-gifreu') return 'Transition from GIINT and GIFREU (SOA)'
+    const codes = (combo.needs.rows ?? []).map(id => RETIRED_EXAMS.find(r => r.id === id)?.code ?? id)
+    return `CAS waiver for IFoA ${codes.slice(0, -1).join(', ')} and ${codes[codes.length - 1]}`
+  }
   return 'Credit'
 }
 

@@ -400,6 +400,57 @@ export const FAST_TRACK_EXAMS: { track: string; exam: string; title: string; id:
   { track: 'RET', exam: 'F1RET', title: 'Pension Funding and Regulation', id: 'CIA-F1RET', when: 'In all other cases.' },
 ]
 
+// ── The CAS's mutual recognition ───────────────────────────────────────────
+
+/**
+ * Admission as an FCAS without the CAS's exams, under a Mutual Recognition
+ * Agreement with another body. The CAS lists agreements with four bodies; only
+ * the IFoA's application has been read, so only it is here.
+ */
+export interface MutualRecognition {
+  id: string
+  /** The designation held, as the credit record keeps it. */
+  designation: Designation
+  /** The designation it leads to. */
+  to: 'FCAS'
+  /** The page's own words: why the route is open. */
+  words: string
+  /** What the applicant must have done before admission, in the page's words and order. */
+  requires: string[]
+  /** What admission brings, in the page's words. */
+  after: string[]
+  source: CreditSource
+}
+
+export const MUTUAL_RECOGNITION: MutualRecognition[] = [
+  {
+    id: 'cas-mra-ifoa',
+    designation: 'IFoA',
+    to: 'FCAS',
+    words: 'The CAS board is extending the prior Mutual Recognition Agreement process that ended in 2022 to Fellows of IFoA. Applicants should meet all prior terms as stated below.',
+    requires: [
+      'have attained the designation of Fellow of the Institute and Faculty of Actuaries (FIA) by examination and not in recognition of membership of another actuarial association;',
+      'have successfully completed the general insurance specialization within the education and examination system of the Institute and Faculty of Actuaries; (Please provide a copy of your transcript)',
+      'have successfully completed the CAS Course on Professionalism;',
+      'have completed and documented a three-year period of full-time practical general insurance actuarial work experience within the six-year period immediately prior to the application for FCAS status;',
+      'disclose to the CAS any public disciplinary sanctions that have been imposed against you by any actuarial organization of which you are a member as well as give your permission to the CAS to contact the appropriate disciplinary body of the Institute and Faculty of Actuaries.',
+    ],
+    after: [
+      'Upon approval as a Fellow of the CAS, the applicant is subject to the same rights, privileges, and obligations as all other Members.',
+      'In the United States, applicable actuarial standards of qualification are promulgated by the American Academy of Actuaries, and applicable standards of practice are promulgated by the Actuarial Standards Board.',
+    ],
+    source: {
+      label: 'CAS: Mutual Recognition Application, Institute and Faculty of Actuaries (U.K.)',
+      url: 'https://www.casact.org/application/mutual-recognition-institute-faculty-actuaries-uk',
+      checked: '2026-12-14',
+    },
+  },
+]
+
+export function mutualRecognitionFor(designation: Designation): MutualRecognition | undefined {
+  return MUTUAL_RECOGNITION.find(m => m.designation === designation)
+}
+
 // The CIA's accredited universities, their programs and mandatory courses are
 // `data/ciaPrograms.json`, read off the CIA's page by `scripts/cia_programs.py`
 // (`lib/ciaCourses.ts` searches them).

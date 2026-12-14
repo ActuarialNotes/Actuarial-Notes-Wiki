@@ -112,4 +112,18 @@ describe('waysFor', () => {
   it('has no ways for an exam only sat', () => {
     expect(hasWays(waysFor('CAS-5'))).toBe(false)
   })
+
+  it('finds an IFoA Fellow by FIA, and an IFoA subject as another body’s exam', () => {
+    expect(keys('FIA')[0]).toBe('designation:IFoA')
+    const [group] = searchCredit('CS1', nothing)
+    expect(group.kind).toBe('waiver')
+    expect(group.entries[0].key).toBe('waiver:ifoa-cs1')
+    expect(keys('CS1')).not.toContain('retired:ifoa-cs1')
+  })
+
+  it('lists the IFoA subjects among the ways to have a CAS requirement', () => {
+    expect(waysFor('FM').waivers.map(r => r.code)).toEqual(['CT1', 'CM1'])
+    expect(waysFor('FM').retired.every(r => !r.from)).toBe(true)
+    expect(waysFor('MAS-I').together.map(r => r.code)).toEqual(expect.arrayContaining(['CS1', 'CS2', 'CT3', 'CT4', 'CT6']))
+  })
 })

@@ -24,7 +24,8 @@ import { CheckMark } from '@/components/CheckMark'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { TRACKS } from '@/data/tracks'
-import { holdsMet, type Designation } from '@/data/examCredits'
+import { holdsMet, mutualRecognitionFor, type Designation } from '@/data/examCredits'
+import { RETIRED_EXAMS, combosWith, type RetiredCombo, type RetiredExam } from '@/data/retiredExams'
 import {
   ACIA_PATHWAYS,
   aciaPathway,
@@ -107,10 +108,47 @@ function Chevron() {
 function entryLine(entry: CreditEntry): string {
   switch (entry.kind) {
     case 'requirement': return isVee(entry.id) ? 'Ways to have it' : 'I passed it'
-    case 'retired': return entry.row.grants.length > 0 || entry.row.half ? `Counts for ${retiredOutcome(entry.row)}` : 'No credit by this rule'
+    case 'retired':
+    case 'waiver': return rowLine(entry.row)
     case 'route': return `${completedName(entry.route.requirement)}, ${entry.route.body}`
-    case 'designation': return DESIGNATION_NAMES[entry.designation]
+    case 'designation': {
+      const mra = mutualRecognitionFor(entry.designation)
+      return mra ? `${DESIGNATION_NAMES[entry.designation]}. Fellows: ${mra.to} by mutual recognition` : DESIGNATION_NAMES[entry.designation]
+    }
   }
+}
+
+/** What a retired exam's or a waiver's row counts for, alone or with the other rows it needs. */
+function rowLine(row: RetiredExam): string {
+  if (row.grants.length > 0 || row.half) return `Counts for ${retiredOutcome(row)}`
+  const combo = combosWith(row.id)[0]
+  if (combo) return `Counts for ${combo.grants.map(completedName).join(' and ')} with ${partners(row.id, combo)}`
+  return 'No credit by this rule'
+}
+
+/** The other rows a combination needs besides this one, by code. */
+function partners(rowId: string, combo: RetiredCombo): string {
+  const codes = (combo.needs.rows ?? []).filter(id => id !== rowId).map(id => RETIRED_EXAMS.find(r => r.id === id)?.code ?? id)
+  return codes.length > 1 ? `${codes.slice(0, -1).join(', ')} and ${codes[codes.length - 1]}` : codes[0]
+}
+
+/** The FCAS by mutual recognition, for a designation that has it. */
+function MutualRecognitionGroup({ designation }: { designation: Designation }) {
+  const mra = mutualRecognitionFor(designation)
+  if (!mra) return null
+  return (
+    <Group title={`${mra.to} by mutual recognition`}>
+      <div className={cn(OUTLINE_TILE, 'flex flex-col gap-2 px-4 py-3')} data-testid="path-mutual-recognition">
+        <p className="text-[15px] leading-snug">{mra.words}</p>
+        <p className="text-[15px] font-semibold">Before admission, an applicant must:</p>
+        <ul className="list-disc space-y-1 pl-5 text-sm leading-snug">
+          {mra.requires.map(r => <li key={r}>{r}</li>)}
+        </ul>
+        {mra.after.map(a => <p key={a} className="text-sm leading-snug">{a}</p>)}
+        <SourceLine source={mra.source} />
+      </div>
+    </Group>
+  )
 }
 
 export default function YourPathSheet({ start, onClose }: { start: YourPathView; onClose: () => void }) {
@@ -264,15 +302,16 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
         </Popup>
       )
     }
-    if (entry.kind === 'retired') {
+    if (entry.kind === 'retired' || entry.kind === 'waiver') {
       const row = entry.row
+      const combo = combosWith(row.id)[0]
       const plan = retiredPlan(row.id, record.retired, done)
       const half = missingHalf(row, record.retired)
       const famDone = plan.grants.some(g => g.id === 'FAM')
       return (
         <Popup onClose={onClose} labelledBy={titleId}>
-          {header(row.code)}
-          <p className="text-[17px]">{row.name !== row.code ? `${row.name}, ` : ''}{row.body}: {row.table}</p>
+          {header(row.from ? row.name : row.code)}
+          <p className="text-[17px]">{row.from ? `A waiver from the ${row.body}: ${row.table}` : `${row.name !== row.code ? `${row.name}, ` : ''}${row.body}: ${row.table}`}</p>
           {plan.grants.length > 0 || row.half ? (
             <Group title="Counts for">
               <ul className={LIST} data-testid="path-grants">
@@ -298,6 +337,8 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
                 )}
               </ul>
             </Group>
+          ) : combo ? (
+            <p className="text-[17px] font-semibold" data-testid="path-combo">{rowLine(row)}</p>
           ) : (
             <p className="text-[17px] font-semibold">This rule records no credit.</p>
           )}
@@ -305,7 +346,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
           {row.notes?.map(n => <p key={n} className="text-sm leading-snug">{n}</p>)}
           <SourceLine source={row.source} />
           {failure}
-          {plan.claims.length > 0 ? (
+          {plan.claims.length > 0 || (combo && !record.retired.includes(row.id)) ? (
             <Button
               size="main"
               className="w-full"
@@ -352,6 +393,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
       <Popup onClose={onClose} labelledBy={titleId}>
         {header(d)}
         <p className="text-[17px]">{DESIGNATION_NAMES[d]}</p>
+        <MutualRecognitionGroup designation={d} />
         <p className="text-[15px] leading-snug">It is kept as a designation you hold. Help me choose counts it when it suggests your next credential.</p>
         <Button size="main" className="w-full" data-testid="path-save" onClick={() => { setDesignation(d, true); home() }}>I hold it</Button>
       </Popup>
@@ -365,6 +407,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
       <Popup onClose={onClose} labelledBy={titleId}>
         {header(d)}
         <p className="text-[17px]">{DESIGNATION_NAMES[d]}</p>
+        <MutualRecognitionGroup designation={d} />
         <Button variant="outline" size="main" className="w-full" onClick={() => { setDesignation(d, false); home() }} data-testid="path-remove-designation">
           I don't hold it
         </Button>
@@ -426,10 +469,17 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
                 </ul>
               </Group>
             )}
+            {ways.waivers.length > 0 && (
+              <Group title="From another body’s exam">
+                <ul className={LIST}>
+                  {ways.waivers.map(r => row(r.id, r.name, `A waiver from the ${r.body}`, () => go({ kind: 'entry', key: `waiver:${r.id}` }), `ways-waiver-${r.id}`))}
+                </ul>
+              </Group>
+            )}
             {ways.together.length > 0 && (
               <Group title="From two retired exams together">
                 <ul className={LIST}>
-                  {ways.together.map(r => row(r.id, r.code, r.half ? `${r.half}, half of Exam FAM` : `${r.body}: ${r.table}`, () => go({ kind: 'entry', key: `retired:${r.id}` })))}
+                  {ways.together.map(r => row(r.id, r.from ? r.name : r.code, r.half ? `${r.half}, half of Exam FAM` : `${r.body}: ${r.table}`, () => go({ kind: 'entry', key: `${r.from ? 'waiver' : 'retired'}:${r.id}` })))}
                 </ul>
               </Group>
             )}

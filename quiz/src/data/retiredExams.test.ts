@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { TRACKS } from './tracks'
-import { RETIRED_COMBOS, RETIRED_EXAMS, RETIRED_SOURCES, retiredCredits } from './retiredExams'
+import { RETIRED_COMBOS, RETIRED_EXAMS, RETIRED_SOURCES, combosWith, retiredCredits } from './retiredExams'
 
 const TRACK_IDS = new Set(TRACKS.flatMap(t => t.sections.flatMap(s => s.items.map(i => i.id))))
 
@@ -17,7 +17,10 @@ describe('retiredExams', () => {
       expect(row.source.url).toMatch(/^https:\/\/www\.(soa\.org|casact\.org)\//)
       expect(row.source.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     }
-    for (const row of RETIRED_EXAMS) expect(row.source).toBe(row.body === 'SOA' ? RETIRED_SOURCES.soa : RETIRED_SOURCES.cas)
+    for (const row of RETIRED_EXAMS) {
+      const own = row.body === 'SOA' ? RETIRED_SOURCES.soa : RETIRED_SOURCES.cas
+      expect(row.source).toBe(row.from ? RETIRED_SOURCES.casOther : own)
+    }
   })
 
   it('has one row per id, and names the credit or says why there is none', () => {
@@ -26,7 +29,8 @@ describe('retiredExams', () => {
     for (const row of RETIRED_EXAMS) {
       expect(row.current.length).toBeGreaterThan(0)
       // A row with no credit says, in the page's words, what it gives instead.
-      if (row.grants.length === 0) expect(row.current).toMatch(/Choice|No credit|additional course|waiver/)
+      // A row that counts only with others is in a combination that grants it.
+      if (row.grants.length === 0 && !combosWith(row.id).length) expect(row.current).toMatch(/Choice|No credit|additional course|waiver/)
     }
   })
 
@@ -54,5 +58,19 @@ describe('retiredExams', () => {
     expect(gi302(['soa-gifreu'])).toBe(false)
     expect(gi302(['soa-giint'])).toBe(false)
     expect(gi302(['soa-giint', 'soa-gifreu'])).toBe(true)
+  })
+
+  it('gives the CAS’s waivers for IFoA subjects, alone and together', () => {
+    expect(retiredCredits(['ifoa-cs1'])).toEqual([{ id: 'P', rule: 'ifoa-cs1' }])
+    expect(retiredCredits(['ifoa-cm1', 'ifoa-cb1', 'ifoa-cb2'])).toEqual([
+      { id: 'VEE-AF', rule: 'ifoa-cb1' },
+      { id: 'VEE-ECON', rule: 'ifoa-cb2' },
+      { id: 'FM', rule: 'ifoa-cm1' },
+    ])
+    expect(retiredCredits(['ifoa-cs2'])).toEqual([])
+    expect(retiredCredits(['ifoa-cs1', 'ifoa-cs2']).map(c => c.rule)).toEqual(['ifoa-cs1', 'ifoa-cs1-cs2'])
+    expect(retiredCredits(['ifoa-ct3', 'ifoa-ct4']).some(c => c.id === 'MAS-I')).toBe(false)
+    expect(retiredCredits(['ifoa-ct3', 'ifoa-ct4', 'ifoa-ct6']).some(c => c.id === 'MAS-I')).toBe(true)
+    expect(retiredCredits(['ifoa-ct8'])).toEqual([{ id: 'CAS-DA', rule: 'ifoa-ct8' }])
   })
 })

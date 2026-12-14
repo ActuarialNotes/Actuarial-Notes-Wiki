@@ -36,6 +36,14 @@ Below are the questions I'd want answered if I were starting over. Open whicheve
 >
 > The UK has the Institute and Faculty of Actuaries, and many other countries have a national body with its own exams. Some of these have recognition agreements with the SOA or CAS, but the details differ from one to the next. Check with the body you'd actually be practicing under before assuming a credential carries over.
 
+> [!question]- I'm already qualified with another actuarial body. Do I have to start over?
+>
+> Usually not. The CAS has mutual recognition agreements with a few other bodies. Since the earlier process ended in 2022, it has reopened it to Fellows of the Institute and Faculty of Actuaries. An FIA who earned it by examination, took the IFoA's general insurance specialization, has three years of full-time general insurance work within the last six, and has passed the CAS [[COP (CAS)|Course on Professionalism]] can apply to be admitted as an [[Fellow of the Casualty Actuarial Society (FCAS)|FCAS]] without sitting the CAS exams. The FCAS page lists the terms.
+>
+> If you don't qualify for that, you can still ask the CAS to waive some of its exams. It gives credit for some IFoA, Actuaries Institute (Australia), ASSA and Institute of Actuaries of India subjects (CS1 for Exam 1, CM1 for Exam 2, CS1 and CS2 together for MAS-I, and so on). Separately, a holder of the highest designation of an IAA member body who has practiced for at least two years since qualifying can have Exams 1, 2 and 3F and the VEEs waived. Your path, on your profile, lists what each of your exams counts for.
+>
+> A credential and the right to sign are separate questions. In the United States, the qualification standards for signing an actuarial opinion come from the American Academy of Actuaries, whatever designation you hold, and many jobs never ask you to sign one. Ask the employer what the role needs.
+
 ## The path to a credential
 
 > [!question]- How long does it take?

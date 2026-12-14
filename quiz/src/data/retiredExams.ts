@@ -28,6 +28,11 @@ export const RETIRED_SOURCES = {
     url: 'https://www.casact.org/exams-admissions/transition-rules',
     checked: READ,
   },
+  casOther: {
+    label: 'CAS: Members of Other Actuarial Organizations',
+    url: 'https://www.casact.org/exams-admissions/waiver-policy/members-other-actuarial-organizations',
+    checked: '2026-12-14',
+  },
 } satisfies Record<string, CreditSource>
 
 export interface RetiredExam {
@@ -47,6 +52,11 @@ export interface RetiredExam {
   half?: 'FAM-L' | 'FAM-S'
   /** The page's footnotes and conditions for the row, in its words. */
   notes?: string[]
+  /**
+   * Another body's exam the CAS waives, not one of its own retired exams: the
+   * body that set it. Its `body` is the CAS, whose page grants the credit.
+   */
+  from?: 'IFoA'
   source: CreditSource
 }
 
@@ -70,6 +80,48 @@ const FSA_2023 = 'FSA Exams Given 2023-2025'
 
 const soa = (row: Omit<RetiredExam, 'body' | 'source'>): RetiredExam => ({ ...row, body: 'SOA', source: RETIRED_SOURCES.soa })
 const cas = (row: Omit<RetiredExam, 'body' | 'source'>): RetiredExam => ({ ...row, body: 'CAS', source: RETIRED_SOURCES.cas })
+
+const IFOA_TABLE = 'Members of Other Actuarial Organizations'
+const IFOA_3F =
+  'Candidates who earned CT8 or CM1 from the Institute and Faculty of Actuaries (U.K.), Actuaries Institute (Australia), and Institute of Actuaries of India or who eared A205 or A214 from the Actuarial Society of South Africa prior to 2023 can receive credit for Exam 3F and do not need to take DISC DA.'
+const IFOA_CONDITIONS = [
+  'The CAS will not grant credit for examinations waived on account of academic records achieved in U.S. universities, nor for credit granted to candidates not qualifying directly in obtaining membership through the normal qualification/examination process.',
+  'Credit will not be given to Fellows of these actuarial organizations who have attained their designation through mutual recognition rather than through the organization’s standard credentialing process. Fellows by mutual recognition should pursue examination waivers based on their original credentials.',
+  'Please address all waiver requests to exam-waivers@casact.org.',
+]
+const IFOA_MAS_I = 'CT3, CT4, and CT6 (passed after 9/1/2016) or CS1 and CS2: Exam MAS-I'
+
+/** One IFoA subject: its code, the table's row for it (in the page's words) and what that row is tracked as. */
+const IFOA_ROWS: { code: string; current: string; grants: string[]; notes?: string[] }[] = [
+  { code: 'CT2', current: 'CT2 or CB1: VEE-Accounting and Finance', grants: ['VEE-AF'] },
+  { code: 'CB1', current: 'CT2 or CB1: VEE-Accounting and Finance', grants: ['VEE-AF'] },
+  { code: 'CT7', current: 'CT7 or CB2: VEE-Economics', grants: ['VEE-ECON'] },
+  { code: 'CB2', current: 'CT7 or CB2: VEE-Economics', grants: ['VEE-ECON'] },
+  { code: 'CT3', current: 'CT3 or CS1: Exam 1', grants: ['P'] },
+  { code: 'CS1', current: 'CT3 or CS1: Exam 1', grants: ['P'] },
+  { code: 'CT1', current: 'CT1 or CM1: Exam 2', grants: ['FM'] },
+  // Exam 3F has no tracks id, and CM1's DISC DA credit depends on when it was
+  // earned, which the row can't test; the note says so and the reader claims DISC DA itself.
+  { code: 'CM1', current: 'CT1 or CM1: Exam 2', grants: ['FM'], notes: [IFOA_3F] },
+  // CT8 was last set before 2023, so its note always applies: DISC DA.
+  { code: 'CT8', current: IFOA_3F, grants: ['CAS-DA'] },
+  { code: 'CT4', current: IFOA_MAS_I, grants: [] },
+  { code: 'CT6', current: IFOA_MAS_I, grants: [] },
+  { code: 'CS2', current: IFOA_MAS_I, grants: [] },
+]
+
+const ifoa = (row: (typeof IFOA_ROWS)[number]): RetiredExam => ({
+  id: `ifoa-${row.code.toLowerCase()}`,
+  body: 'CAS',
+  from: 'IFoA',
+  code: row.code,
+  name: `IFoA ${row.code}`,
+  table: IFOA_TABLE,
+  current: row.current,
+  grants: row.grants,
+  notes: [...(row.notes ?? []), ...IFOA_CONDITIONS],
+  source: RETIRED_SOURCES.casOther,
+})
 
 export const RETIRED_EXAMS: RetiredExam[] = [
   // ── SOA: the ASA's exams ──
@@ -125,6 +177,14 @@ export const RETIRED_EXAMS: RetiredExam[] = [
     current: 'Candidates who have completed Exam 3F by the end of 2022, will follow the current requirements of submitting a waiver request for credit towards their ACAS credential.',
     grants: [],
   }),
+
+  // ── IFoA: the CAS's waivers for another body's exams ──
+  // The CAS's table puts the IFoA, the Actuaries Institute (Australia) and the
+  // Institute of Actuaries of India in one column, so a row's subject is any of
+  // the three's; the app names the IFoA, whose subject codes they are. Its
+  // "Exam 1" and "Exam 2" are tracked as P and FM, as `examCredits.ts` reads
+  // them for the CIA. The page's ASSA column is left out.
+  ...IFOA_ROWS.map(ifoa),
 ]
 
 /** Credit that two rows give only together, in the page's words. */
@@ -152,7 +212,26 @@ export const RETIRED_COMBOS: RetiredCombo[] = [
     grants: ['FSA-GI201', 'FSA-GI302'],
     source: RETIRED_SOURCES.soa,
   },
+  {
+    id: 'ifoa-ct3-ct4-ct6',
+    needs: { rows: ['ifoa-ct3', 'ifoa-ct4', 'ifoa-ct6'] },
+    current: IFOA_MAS_I,
+    grants: ['MAS-I'],
+    source: RETIRED_SOURCES.casOther,
+  },
+  {
+    id: 'ifoa-cs1-cs2',
+    needs: { rows: ['ifoa-cs1', 'ifoa-cs2'] },
+    current: IFOA_MAS_I,
+    grants: ['MAS-I'],
+    source: RETIRED_SOURCES.casOther,
+  },
 ]
+
+/** The combinations a row is part of: the other rows each needs. */
+export function combosWith(rowId: string): RetiredCombo[] {
+  return RETIRED_COMBOS.filter(c => c.needs.rows?.includes(rowId))
+}
 
 /** Every rule id a retired exam's credit can be recorded under. */
 export const RETIRED_RULE_IDS: readonly string[] = [...RETIRED_EXAMS.map(r => r.id), ...RETIRED_COMBOS.map(c => c.id)]

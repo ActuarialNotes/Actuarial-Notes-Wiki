@@ -4,8 +4,11 @@
 // a city, the globe turns to face it and zooms in until the reach fits: the
 // reach as a dashed circle, the city, and the cities in reach with groups or
 // events (whichever tab is open). The view's maths is lib/community/map.ts;
-// the coastlines and lakes are Natural Earth's (src/data/communityMap.json,
-// written by scripts/community-map.mjs), fetched with this component.
+// the geography is Natural Earth's, written by scripts/community-map.mjs: the
+// coastlines, lakes and country borders (src/data/communityMap.json), fetched
+// with this component, and the states and provinces, rivers and towns
+// (src/data/communityMapDetail.json), fetched once a city is chosen and faded
+// in as the map zooms.
 //
 // Drawn on a canvas in the two colours of the page (read off the element, so
 // the theme is followed), and still under reduced motion: the globe holds and
@@ -24,9 +27,12 @@ import {
   ringsToGeometry,
   viewBetween,
   viewScale,
+  linesToGeometry,
+  townsInView,
   type MapCity,
   type MapMark,
   type MapView,
+  type StoredTown,
 } from '@/lib/community/map'
 import { smearAt } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -34,6 +40,13 @@ import { cn } from '@/lib/utils'
 interface Geometry {
   land: GeoPermissibleObjects
   lakes: GeoPermissibleObjects
+  borders: GeoPermissibleObjects
+}
+
+interface Detail {
+  regions: GeoPermissibleObjects
+  rivers: GeoPermissibleObjects
+  towns: readonly StoredTown[]
 }
 
 let geometry: Promise<Geometry> | null = null
@@ -41,9 +54,26 @@ function loadGeometry(): Promise<Geometry> {
   geometry ??= import('@/data/communityMap.json').then(m => ({
     land: ringsToGeometry(m.default.land),
     lakes: ringsToGeometry(m.default.lakes),
+    borders: linesToGeometry(m.default.borders),
   }))
   return geometry
 }
+
+let detailGeometry: Promise<Detail> | null = null
+function loadDetail(): Promise<Detail> {
+  detailGeometry ??= import('@/data/communityMapDetail.json').then(m => ({
+    regions: linesToGeometry(m.default.regions),
+    rivers: linesToGeometry(m.default.rivers),
+    towns: m.default.towns as unknown as StoredTown[],
+  }))
+  return detailGeometry
+}
+
+/** The detail fades in from this span (degrees) and is whole by DETAIL_FULL. */
+const DETAIL_FROM = 40
+const DETAIL_FULL = 15
+/** How many towns round a city are named, at most. */
+const NAMED_TOWNS = 10
 
 /** How many of the busiest cities the globe names. */
 const NAMED_CITIES = 6
@@ -65,6 +95,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
+  const [detail, setDetail] = useState<Detail | null>(null)
   const graticule = useMemo(() => geoGraticule10(), [])
 
   // Everything the frame loop reads, kept in a ref so the loop is started once.
@@ -80,10 +111,10 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     visible: true,
     hits: [] as ({ x: number; y: number } | null)[],
     still: false,
-    props: { cities, home, radiusKm, marks, onPickCity, geo, graticule },
+    props: { cities, home, radiusKm, marks, onPickCity, geo, detail, graticule },
     dirty: true,
   })
-  live.current.props = { cities, home, radiusKm, marks, onPickCity, geo, graticule }
+  live.current.props = { cities, home, radiusKm, marks, onPickCity, geo, detail, graticule }
   live.current.dirty = true
 
   useEffect(() => {
@@ -93,6 +124,17 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       alive = false
     }
   }, [])
+
+  // What only a city needs, the first time one is chosen.
+  const wantsDetail = home !== null
+  useEffect(() => {
+    if (!wantsDetail) return
+    let alive = true
+    loadDetail().then(d => alive && setDetail(d), () => undefined)
+    return () => {
+      alive = false
+    }
+  }, [wantsDetail])
 
   // A new city or reach starts a move to its view; clearing the city flies back out to the globe.
   const homeKey = home ? `${home.lat},${home.lng}` : ''
@@ -256,12 +298,13 @@ type Live = {
     radiusKm: number | null
     marks: readonly MapMark[]
     geo: Geometry | null
+    detail: Detail | null
     graticule: GeoPermissibleObjects
   }
 }
 
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: Live) {
-  const { cities, home, radiusKm, marks, geo, graticule } = s.props
+  const { cities, home, radiusKm, marks, geo, detail, graticule } = s.props
   const canvas = ctx.canvas
   const style = getComputedStyle(canvas.parentElement ?? canvas)
   const ink = style.color
@@ -324,24 +367,59 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.globalAlpha = 0.6
     ctx.stroke()
   }
+
+  // Zoomed in: rivers cut into the land like the lakes, then state and province lines, dashed.
+  const near = detail ? Math.max(0, Math.min(1, (DETAIL_FROM - view.span) / (DETAIL_FROM - DETAIL_FULL))) : 0
+  if (detail && near > 0) {
+    ctx.beginPath()
+    path(detail.rivers)
+    ctx.globalAlpha = near
+    ctx.strokeStyle = ground
+    ctx.lineWidth = 2
+    ctx.stroke()
+    ctx.globalAlpha = 0.25 * near
+    ctx.strokeStyle = ink
+    ctx.lineWidth = 0.75
+    ctx.stroke()
+
+    ctx.beginPath()
+    path(detail.regions)
+    ctx.globalAlpha = 0.35 * near
+    ctx.setLineDash([3, 3])
+    ctx.lineWidth = 0.75
+    ctx.stroke()
+    ctx.setLineDash([])
+  }
+
+  // Country borders: faint on the globe, plain once zoomed in.
+  if (geo) {
+    ctx.beginPath()
+    path(geo.borders)
+    ctx.globalAlpha = 0.3 + 0.3 * near
+    ctx.strokeStyle = ink
+    ctx.lineWidth = 0.75 + 0.5 * near
+    ctx.stroke()
+  }
   ctx.globalAlpha = 1
 
-  const label = (text: string, x: number, y: number, weight: number, size: number, align: CanvasTextAlign = 'left') => {
+  const label = (text: string, x: number, y: number, weight: number, size: number, alpha = 1) => {
     ctx.font = `${weight} ${size}px ${font}`
-    ctx.textAlign = align
+    ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
     ctx.lineWidth = 4
     ctx.strokeStyle = ground
     ctx.strokeText(text, x, y)
+    ctx.globalAlpha = alpha
     ctx.fillStyle = ink
     ctx.fillText(text, x, y)
+    ctx.globalAlpha = 1
   }
   // A label beside its dot, to the right or else the left, never over another or off the frame.
   const taken: { x0: number; x1: number; y0: number; y1: number }[] = []
   const free = (b: { x0: number; x1: number; y0: number; y1: number }) =>
     b.x0 >= 2 && b.x1 <= width - 2 && b.y0 >= 2 && b.y1 <= height - 2 &&
     !taken.some(t => b.x0 < t.x1 && b.x1 > t.x0 && b.y0 < t.y1 && b.y1 > t.y0)
-  const place = (text: string, x: number, y: number, gap: number, weight: number, size: number): boolean => {
+  const place = (text: string, x: number, y: number, gap: number, weight: number, size: number, alpha = 1): boolean => {
     ctx.font = `${weight} ${size}px ${font}`
     const w = ctx.measureText(text).width
     const half = size * 0.65
@@ -350,7 +428,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     const box = free(right) ? right : free(left) ? left : null
     if (!box) return false
     taken.push(box)
-    label(text, box.x0, y, weight, size)
+    label(text, box.x0, y, weight, size, alpha)
     return true
   }
   const dot = (x: number, y: number, r: number, filled = true) => {
@@ -434,6 +512,24 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   for (const { m, x, y } of shown) {
     dot(x, y, 4)
     place(m.label, x, y, 8, 600, 12)
+  }
+
+  // The towns round about, for bearings: a small ring and a lighter name, only where the name fits.
+  if (detail && near > 0) {
+    let named = 0
+    for (const t of townsInView(detail.towns, view, [home, ...marks])) {
+      if (named >= NAMED_TOWNS) break
+      if (!facing(t.lng, t.lat)) continue
+      const p = projection([t.lng, t.lat])
+      if (!p) continue
+      const r = t.size === 0 ? 2.5 : 2
+      if (!place(t.name, p[0], p[1], 6, t.size === 0 ? 500 : 400, t.size === 0 ? 12 : 11, 0.7 * near)) continue
+      taken.push({ x0: p[0] - r - 1, x1: p[0] + r + 1, y0: p[1] - r - 1, y1: p[1] + r + 1 })
+      ctx.globalAlpha = near
+      dot(p[0], p[1], r, false)
+      ctx.globalAlpha = 1
+      named++
+    }
   }
 
   if (homePt) {

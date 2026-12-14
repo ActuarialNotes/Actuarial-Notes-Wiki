@@ -57,7 +57,7 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | Reader's state: city, radius, last tab and filter | `hooks/useCommunity.ts` (localStorage, `community.v1`) |
 | The map: cities, views, the move between them, marks | `lib/community/map.ts` (pure, tested) |
 | The map's drawing | `components/community/CommunityMap.tsx` (canvas, d3-geo) |
-| Coastlines and lakes | `data/communityMap.json`, written by `quiz/scripts/community-map.mjs` (never hand-edited) |
+| Coastlines, lakes, borders; regions, rivers, towns | `data/communityMap.json` and `data/communityMapDetail.json`, written by `quiz/scripts/community-map.mjs` (never hand-edited) |
 | Page | `pages/Community.tsx` (lazy); rows, popups and the city sheet in `components/community/` |
 | Flow | `e2e/community.spec.ts` |
 
@@ -159,8 +159,16 @@ Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.
 - Drawn on a canvas in the element's own two colours, so it follows the theme. Under reduced
   motion the globe holds still and a move is a cut. The frame loop stops while the map is off
   screen or the tab is hidden.
-- **Coastlines and lakes** are Natural Earth's 1:50m land and lakes (public domain), read off its
-  GeoJSON by `quiz/scripts/community-map.mjs`, simplified, and written with each file's URL,
-  sha256 and the day read to `quiz/src/data/communityMap.json` (about 100 KB gzipped, fetched
-  with the map, not with the page). Re-run the script to refresh it.
+- **The geography** is Natural Earth's (public domain), read off its GeoJSON by
+  `quiz/scripts/community-map.mjs`, simplified, delta-encoded in hundredths of a degree
+  (`decodeLine`), and written with each file's URL, sha256 and the day read, in two files:
+  `quiz/src/data/communityMap.json`, the globe's 1:50m land, lakes and country borders (about
+  80 KB gzipped, fetched with the map, not with the page), and `communityMapDetail.json`, what
+  only a city needs: 1:50m state and province lines, the larger rivers, and the 1:10m towns of
+  100,000 or more (about 75 KB gzipped, fetched the first time a city is chosen). Re-run the
+  script to refresh both.
+- **Zoomed in, the detail fades in** (below a 40° span, whole by 15°): rivers cut into the land
+  like the lakes, state and province lines dashed, borders drawn heavier, and up to ten towns
+  named lighter than the marks, the biggest first (`townsInView`: in the frame, and not the city
+  or a marked one, by name or within 15 km), each only where its name fits.
 - The map prints no coordinate; like the distances, the dots sit on approximate city centres.

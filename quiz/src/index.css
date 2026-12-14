@@ -271,9 +271,9 @@
 @keyframes project-demo-select { from { background: hsl(var(--muted) / 0.4); color: transparent; } to { background: hsl(var(--foreground)); color: hsl(var(--background)); } }
 @keyframes project-demo-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
 @keyframes project-demo-send {
-  0% { transform: none; }
-  30% { transform: translateY(-5px); }
-  100% { transform: translateY(14px); }
+  0% { opacity: 1; transform: none; }
+  25% { transform: translateY(-6px) scale(0.94); }
+  100% { opacity: 0; transform: translateY(96px) scale(0.5); }
 }
 @keyframes project-demo-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .project-demo-in { animation: project-demo-in 350ms var(--paper-ease, ease) both; }
@@ -282,11 +282,13 @@
 .project-demo-cell { background: hsl(var(--muted)); animation: project-demo-cell 250ms ease-out both; }
 .project-demo-select { background: hsl(var(--foreground)); color: hsl(var(--background)); animation: project-demo-select 300ms ease-out both; }
 .project-demo-pop { animation: project-demo-pop 300ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
-.project-demo-send { animation: project-demo-send 0.7s ease-in-out 1.2s both; }
+.project-demo-send { animation: project-demo-send 1.3s ease-in 0.9s both; }
 .project-demo-fill { animation: project-demo-fill linear both; }
+.project-demo-still .project-demo-send { animation: none; opacity: 0.35; }
 .project-demo-still [class*="project-demo-"] { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   [class*="project-demo-"] { animation: none !important; }
+  .project-demo-send { opacity: 0.35; }
 }
 /* Highlight KaTeX equations as a single unit when their token is active.
    Target .katex directly (inline-block) so background fills the equation area. */

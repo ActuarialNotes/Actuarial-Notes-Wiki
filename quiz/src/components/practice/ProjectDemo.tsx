@@ -52,7 +52,7 @@ export function ProjectDemo({ examKey }: { examKey: string | null }) {
       <div
         role="img"
         aria-label={scenes[step]}
-        className="relative h-[292px] overflow-hidden rounded-[18px] border-[1.5px] border-foreground"
+        className="relative h-[262px] overflow-hidden rounded-[18px] border-[1.5px] border-foreground"
       >
         <div key={play} className="project-demo-in absolute inset-0 p-[18px]" data-testid="project-demo-scene" data-step={PROJECT_LOOP[step].title}>
           {step === 0 && <BriefScene brief={demo.brief} />}
@@ -128,12 +128,11 @@ function Lines({ widths, className }: { widths: string[]; className?: string }) 
 function BriefScene({ brief }: { brief: DemoCase['brief'] }) {
   return (
     <>
-      <div className="project-demo-rise mx-auto mt-1 flex w-64 max-w-full flex-col gap-[7px] rounded-[10px] bg-foreground px-4 py-3.5 text-background" style={at(0.1)}>
+      <div className="project-demo-rise mx-auto mt-1.5 flex w-60 flex-col gap-[7px] rounded-[10px] bg-foreground px-4 py-3.5 text-background" style={at(0.1)}>
         <div className="text-[11px] font-extrabold tracking-[0.12em]">MEMO</div>
         <div className="text-xs opacity-75">From: {brief.from}</div>
         <div className="text-sm font-bold leading-tight">{brief.ask}</div>
-        <div className="project-demo-rise text-xs leading-snug opacity-85" style={at(0.5)}>{brief.context}</div>
-        <Lines widths={['72%']} className="bg-background/25" />
+        <Lines widths={['100%', '82%', '64%']} className="bg-background/25" />
       </div>
       <div className="project-demo-clip absolute bottom-[30px] right-[42px] flex items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background px-3 py-1 text-[13px] font-semibold" style={at(0.8)}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -227,22 +226,19 @@ function Row({ label, strong, children }: { label: string; strong?: boolean; chi
   )
 }
 
-// The deliverable's headline figure and what it means, then the paper drops
-// into the tray, still readable, and is stamped Submitted.
 function SubmitScene({ submit }: { submit: DemoCase['submit'] }) {
   return (
-    <div className="mx-auto mt-1 flex w-[244px] max-w-full flex-col">
-      <div className="project-demo-send relative z-10 mx-3 flex flex-col gap-1.5 rounded-lg bg-foreground p-3 text-background">
+    <div className="flex flex-col items-center">
+      <div className="project-demo-send flex w-[170px] flex-col gap-1.5 rounded-lg bg-foreground p-3 text-background">
         <div className="text-xs font-extrabold">{submit.title}</div>
-        <div className="flex items-baseline justify-between gap-2 rounded-md border-[1.5px] border-background px-2 py-1">
-          <span className="truncate text-[11px] font-semibold">{submit.figure}</span>
-          <span className="shrink-0 text-[15px] font-extrabold tabular-nums">{submit.value}</span>
+        <div className="flex items-center gap-2 rounded-md border-[1.5px] border-background px-1.5 py-1 text-[11px] font-semibold">
+          {submit.figure}
+          <span className="h-1.5 flex-1 rounded-full bg-background/40" />
         </div>
-        <div className="text-[11px] leading-snug opacity-85">{submit.conclusion}</div>
-        <Lines widths={['100%', '70%']} className="bg-background/25" />
+        <Lines widths={['100%', '86%', '70%']} className="bg-background/25" />
       </div>
-      <div className="-mt-6 flex h-[62px] items-end justify-center rounded-b-xl border-[1.5px] border-t-0 border-foreground pb-2">
-        <span className="project-demo-pop text-sm font-extrabold tracking-wide" style={at(2)}>Submitted</span>
+      <div className="absolute bottom-[26px] left-1/2 flex h-[46px] w-[200px] -translate-x-1/2 items-center justify-center rounded-b-xl border-[1.5px] border-t-0 border-foreground">
+        <span className="project-demo-pop text-sm font-extrabold tracking-wide" style={at(2.1)}>Submitted</span>
       </div>
     </div>
   )
@@ -265,15 +261,11 @@ function Mark({ tone, delay, children }: { tone: 'correct' | 'partial'; delay: n
 function ResultsScene({ results }: { results: DemoCase['results'] }) {
   const row = 'flex items-center gap-2.5 text-sm'
   return (
-    <div className="flex flex-col gap-[7px]">
+    <div className="flex flex-col gap-[9px]">
       <div className="text-[13px] font-bold text-muted-foreground">Results</div>
       {results.checks.map((c, i) => (
         <div key={c.label} className={row}>
-          <Mark tone={c.mark} delay={0.4 * (i + 1)}>{c.mark === 'correct' ? '✓' : '½'}</Mark>
-          <span className="min-w-0 leading-tight">
-            {c.label}
-            <span className="project-demo-rise block text-xs text-muted-foreground" style={at(0.4 * (i + 1) + 0.15)}>{c.reason}</span>
-          </span>
+          <Mark tone={c.mark} delay={0.4 * (i + 1)}>{c.mark === 'correct' ? '✓' : '½'}</Mark>{c.label}
         </div>
       ))}
       <div className="project-demo-pop mt-1 rounded-xl border-[1.5px] border-foreground px-3 py-2.5 text-[13px] leading-snug" style={at(0.4 * results.checks.length + 0.5)}>

@@ -46,17 +46,14 @@ export interface DemoTable {
 }
 
 export interface DemoCase {
-  /** Who asks, what, the facts the work starts from, and the file attached. */
-  brief: { from: string; ask: string; context: string; file: string }
+  brief: { from: string; ask: string; file: string }
   /** The workspace pills; the first is the one the work is shown in. */
   workspaces: string[]
   work: { kind: 'table'; table: DemoTable } | { kind: 'notes'; heading: string; points: string[] }
   /** What the work step's picture shows, for a screen reader. */
   workScene: string
-  /** The deliverable: its headline figure, that figure's value, and what it means. */
-  submit: { title: string; figure: string; value: string; conclusion: string }
-  /** Each check says why it got its mark; the last is the one that lost credit. */
-  results: { checks: { label: string; mark: 'correct' | 'partial'; reason: string }[]; note: string }
+  submit: { title: string; figure: string }
+  results: { checks: { label: string; mark: 'correct' | 'partial' }[]; note: string }
 }
 
 // ── Formatting ───────────────────────────────────────────────────────────────
@@ -66,7 +63,6 @@ const fixed = (x: number, d = 2) => x.toFixed(d)
 const whole = (x: number) => Math.round(x).toLocaleString('en-US')
 const money = (x: number) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`
-const percent = (x: number) => `${Math.round(x * 100)}%`
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
 const mean = (xs: number[]) => sum(xs) / xs.length
 
@@ -79,11 +75,6 @@ export function resultRange(table: Pick<DemoTable, 'rows' | 'result'>): string {
 /** A table and the line under it, the line given the result row's cells. */
 function withFormula(table: Omit<DemoTable, 'formula'>, formula: (range: string) => string): DemoTable {
   return { ...table, formula: formula(resultRange(table)) }
-}
-
-/** Three checks, the first two kept in full and the last given half. */
-function checks(...rows: [label: string, reason: string][]): DemoCase['results']['checks'] {
-  return rows.map(([label, reason], i) => ({ label, reason, mark: i < rows.length - 1 ? 'correct' : 'partial' }))
 }
 
 /** A column's letter in the spreadsheet: the labels are in A, the first column B. */
@@ -136,31 +127,18 @@ function reservingCase(): DemoCase {
     })),
     result: { label: 'Selected', cells: selections.map(f => fixed(f)) },
   }, range => `12 to ultimate: =PRODUCT(${range}) → ${fixed(demoUltimateFactor(selections))}`)
-  const ultimate = demoUltimateFactor(selections)
-  const first = DEMO_TRIANGLE[0].year
-  const last = DEMO_TRIANGLE[DEMO_TRIANGLE.length - 1].year
   return {
-    brief: {
-      from: 'Head of Reserving',
-      ask: 'Are our reserves for auto liability enough?',
-      context: `Paid claims for accident years ${first} to ${last}, valued at the end of ${last + 1}.`,
-      file: 'claims.csv',
-    },
+    brief: { from: 'Head of Reserving', ask: 'Are our reserves for auto liability enough?', file: 'claims.csv' },
     workspaces: ['Spreadsheet', 'R', 'Python'],
     work: { kind: 'table', table },
     workScene: 'In a spreadsheet, the development factors fill a triangle and a factor is selected for each age.',
-    submit: {
-      title: 'Reserve review',
-      figure: '12 to ultimate',
-      value: fixed(ultimate),
-      conclusion: `AY ${last} is ${percent(1 / ultimate)} paid, so ${percent(1 - 1 / ultimate)} is still to come.`,
-    },
+    submit: { title: 'Reserve review', figure: 'Indicated reserve' },
     results: {
-      checks: checks(
-        ['Development factors', 'Each age averaged'],
-        ['12 to ultimate', 'Tail included'],
-        ['Report', `Didn’t say why the tail is ${fixed(DEMO_TAIL)}`],
-      ),
+      checks: [
+        { label: 'Development factors', mark: 'correct' },
+        { label: 'Indicated reserve', mark: 'correct' },
+        { label: 'Report', mark: 'partial' },
+      ],
       note: 'The data hid a change in case reserving in 2021. You found it.',
     },
   }
@@ -187,12 +165,7 @@ function probabilityCase(): DemoCase {
   const runs = sum(P_SIMULATED)
   const exact = poissonColumns()
   return {
-    brief: {
-      from: 'Claims manager',
-      ask: 'How often will a day bring more than three claims?',
-      context: `${P_MEAN} claims a day on average, logged over ${whole(runs)} days.`,
-      file: 'daily_claims.csv',
-    },
+    brief: { from: 'Claims manager', ask: 'How often will a day bring more than three claims?', file: 'daily_claims.csv' },
     workspaces: ['Simulator', 'Calculator'],
     work: {
       kind: 'table',
@@ -204,18 +177,13 @@ function probabilityCase(): DemoCase {
       },
     },
     workScene: `A simulator counts claims over ${whole(runs)} days, then the exact Poisson chances are worked out beside them.`,
-    submit: {
-      title: 'Claims forecast',
-      figure: 'Chance of more than 3',
-      value: fixed(exact[4], 3),
-      conclusion: `About one day in ${Math.round(1 / exact[4])}.`,
-    },
+    submit: { title: 'Claims forecast', figure: 'Chance of more than 3' },
     results: {
-      checks: checks(
-        ['Simulated estimate', `${fixed(P_SIMULATED[4] / runs, 3)}, close to exact`],
-        ['Exact probability', 'One minus the first four'],
-        ['Working', 'Didn’t say why Poisson fits'],
-      ),
+      checks: [
+        { label: 'Simulated estimate', mark: 'correct' },
+        { label: 'Exact probability', mark: 'correct' },
+        { label: 'Working', mark: 'partial' },
+      ],
       note: 'One day was logged twice in the data. You counted it once.',
     },
   }
@@ -240,14 +208,8 @@ export function loanSchedule({ amount, rate, years } = FM_LOAN) {
 
 function loanCase(): DemoCase {
   const { payment, rows } = loanSchedule()
-  const { amount, rate, years } = FM_LOAN
   return {
-    brief: {
-      from: 'Treasurer',
-      ask: 'What will the new loan cost us each year?',
-      context: `$${whole(amount)} at ${percent(rate)} annual effective, repaid in ${years} level yearly payments.`,
-      file: 'loan_terms.pdf',
-    },
+    brief: { from: 'Treasurer', ask: 'What will the new loan cost us each year?', file: 'loan_terms.pdf' },
     workspaces: ['Spreadsheet', 'R', 'Python'],
     work: {
       kind: 'table',
@@ -262,18 +224,13 @@ function loanCase(): DemoCase {
       },
     },
     workScene: 'In a spreadsheet, a loan is amortized year by year down to a zero balance.',
-    submit: {
-      title: 'Loan schedule',
-      figure: 'Annual payment',
-      value: money(payment),
-      conclusion: `Interest over the ${years} years: ${money(round(payment, 2) * years - amount)}.`,
-    },
+    submit: { title: 'Loan schedule', figure: 'Annual payment' },
     results: {
-      checks: checks(
-        ['Annual payment', 'Matches to the cent'],
-        ['Schedule', `Balance reaches zero in year ${years}`],
-        ['Report', 'Didn’t compare it with the old loan'],
-      ),
+      checks: [
+        { label: 'Annual payment', mark: 'correct' },
+        { label: 'Schedule', mark: 'correct' },
+        { label: 'Report', mark: 'partial' },
+      ],
       note: 'The term sheet’s 5% was an annual effective rate, not a nominal one. You checked.',
     },
   }
@@ -298,12 +255,7 @@ function termCase(): DemoCase {
   const years = termInsurance()
   const apv = sum(years.map(y => y.cost))
   return {
-    brief: {
-      from: 'Pricing lead',
-      ask: 'What should a 3-year term policy at age 60 cost?',
-      context: `Pays ${whole(FAM_TERM.benefit)} at the end of the year of death, at ${percent(FAM_TERM.rate)} interest.`,
-      file: 'mortality.csv',
-    },
+    brief: { from: 'Pricing lead', ask: 'What should a 3-year term policy at age 60 cost?', file: 'mortality.csv' },
     workspaces: ['Spreadsheet', 'R', 'Python'],
     work: {
       kind: 'table',
@@ -318,18 +270,13 @@ function termCase(): DemoCase {
         }, range => `Net single premium: =SUM(${range}) → ${fixed(apv)} per 1,000`),
     },
     workScene: 'In a spreadsheet, each policy year’s chance of a death claim is discounted and summed.',
-    submit: {
-      title: 'Pricing memo',
-      figure: 'Net single premium',
-      value: fixed(apv),
-      conclusion: `Per ${whole(FAM_TERM.benefit)} of cover, paid once at issue.`,
-    },
+    submit: { title: 'Pricing memo', figure: 'Net single premium' },
     results: {
-      checks: checks(
-        ['Mortality rates', `Ages ${FAM_TERM.age} to ${FAM_TERM.age + years.length - 1}`],
-        ['Net single premium', 'Discounted from each year’s end'],
-        ['Report', 'No expense loading discussed'],
-      ),
+      checks: [
+        { label: 'Mortality rates', mark: 'correct' },
+        { label: 'Net single premium', mark: 'correct' },
+        { label: 'Report', mark: 'partial' },
+      ],
       note: 'The table mixed smoker and non-smoker rates. You split them.',
     },
   }
@@ -356,14 +303,8 @@ export function multipleState(years = 4, matrix = ALTAM_MATRIX, rate = 0.05, ben
 
 function multipleStateCase(): DemoCase {
   const years = multipleState()
-  const total = sum(years.map(y => y.value))
   return {
-    brief: {
-      from: 'Disability product lead',
-      ask: 'What does sick pay cost per policy over four years?',
-      context: 'Pays 1,000 a year while sick, at 5% interest. Every policy starts healthy.',
-      file: 'transitions.csv',
-    },
+    brief: { from: 'Disability product lead', ask: 'What does sick pay cost per policy over four years?', file: 'transitions.csv' },
     workspaces: ['Spreadsheet', 'R', 'Python'],
     work: {
       kind: 'table',
@@ -375,21 +316,16 @@ function multipleStateCase(): DemoCase {
           { label: 'Dead', cells: years.map(y => fixed(y.dead, 3)) },
         ],
         result: { label: 'Value', cells: years.map(y => fixed(y.value)) },
-      }, range => `Expected cost: =SUM(${range}) → ${fixed(total)}`),
+      }, range => `Expected cost: =SUM(${range}) → ${fixed(sum(years.map(y => y.value)))}`),
     },
     workScene: 'In a spreadsheet, a transition matrix moves a healthy life between healthy, sick and dead, and the sick pay is valued.',
-    submit: {
-      title: 'Benefit costing',
-      figure: 'Expected cost',
-      value: fixed(total),
-      conclusion: `By year ${years.length}, ${percent(years[years.length - 1].sick)} of lives are sick.`,
-    },
+    submit: { title: 'Benefit costing', figure: 'Expected cost' },
     results: {
-      checks: checks(
-        ['Transition matrix', 'Each row sums to 1'],
-        ['Expected cost', 'Paid at each year’s end'],
-        ['Report', 'Didn’t test a higher sickness rate'],
-      ),
+      checks: [
+        { label: 'Transition matrix', mark: 'correct' },
+        { label: 'Expected cost', mark: 'correct' },
+        { label: 'Report', mark: 'partial' },
+      ],
       note: 'Recoveries were recorded late after 2022. You found the break.',
     },
   }
@@ -416,12 +352,7 @@ function credibilityCase(): DemoCase {
   const names = Object.keys(ASTAM_GROUPS)
   const { z, premiums } = buhlmann()
   return {
-    brief: {
-      from: 'Group benefits manager',
-      ask: 'How much should each group’s own claims count at renewal?',
-      context: `${names.length} groups, ${ASTAM_GROUPS[names[0]].length} years of losses each, in $000.`,
-      file: 'group_claims.csv',
-    },
+    brief: { from: 'Group benefits manager', ask: 'How much should each group’s own claims count at renewal?', file: 'group_claims.csv' },
     workspaces: ['Spreadsheet', 'R', 'Python'],
     work: {
       kind: 'table',
@@ -433,18 +364,13 @@ function credibilityCase(): DemoCase {
       },
     },
     workScene: 'In a spreadsheet, each group’s claims are weighted against the whole book by Bühlmann credibility.',
-    submit: {
-      title: 'Renewal rates',
-      figure: 'Credibility Z',
-      value: fixed(z),
-      conclusion: `Group ${names[1]} renews at ${fixed(premiums[1])}, group ${names[2]} at ${fixed(premiums[2])}.`,
-    },
+    submit: { title: 'Renewal rates', figure: 'Credibility premiums' },
     results: {
-      checks: checks(
-        ['Credibility factor', 'EPV and VHM from the data'],
-        ['Premiums', 'Own mean blended with the book’s'],
-        ['Report', 'Didn’t say what so high a Z means'],
-      ),
+      checks: [
+        { label: 'Credibility factor', mark: 'correct' },
+        { label: 'Premiums', mark: 'correct' },
+        { label: 'Report', mark: 'partial' },
+      ],
       note: 'One of group B’s claims was entered twice. You found it.',
     },
   }
@@ -468,12 +394,7 @@ export function crossValidation(folds = SRM_FOLDS) {
 function cvCase(): DemoCase {
   const { errors, best } = crossValidation()
   return {
-    brief: {
-      from: 'Analytics lead',
-      ask: 'How many predictors should the claim cost model keep?',
-      context: `Models with 1 to ${errors.length} predictors, each tested on ${SRM_FOLDS.length} folds.`,
-      file: 'claims_model.csv',
-    },
+    brief: { from: 'Analytics lead', ask: 'How many predictors should the claim cost model keep?', file: 'claims_model.csv' },
     workspaces: ['R', 'Python', 'Notebook'],
     work: {
       kind: 'table',
@@ -485,18 +406,13 @@ function cvCase(): DemoCase {
       },
     },
     workScene: 'In R, models with one to four predictors are compared by their cross-validated error.',
-    submit: {
-      title: 'Model report',
-      figure: 'Predictors kept',
-      value: String(best + 1),
-      conclusion: `Error ${fixed(errors[best])}, against ${fixed(errors[errors.length - 1])} with all ${errors.length}.`,
-    },
+    submit: { title: 'Model report', figure: 'Chosen model' },
     results: {
-      checks: checks(
-        ['Cross-validation', 'Same folds for every model'],
-        ['Chosen model', 'Lowest error'],
-        ['Write-up', `Didn’t explain why ${errors.length} overfits`],
-      ),
+      checks: [
+        { label: 'Cross-validation', mark: 'correct' },
+        { label: 'Chosen model', mark: 'correct' },
+        { label: 'Write-up', mark: 'partial' },
+      ],
       note: 'Two predictors were one field in different units. You dropped one.',
     },
   }
@@ -518,12 +434,7 @@ export function cutoffCosts() {
 function cutoffCase(): DemoCase {
   const { costs, best } = cutoffCosts()
   return {
-    brief: {
-      from: 'Fraud unit manager',
-      ask: 'Which claims should we send for investigation?',
-      context: `A false alarm costs $${whole(PA_COSTS.falseAlarm)} to investigate; a missed fraud costs $${whole(PA_COSTS.missed)}.`,
-      file: 'claims_scored.csv',
-    },
+    brief: { from: 'Fraud unit manager', ask: 'Which claims should we send for investigation?', file: 'claims_scored.csv' },
     workspaces: ['R', 'Python', 'Notebook'],
     work: {
       kind: 'table',
@@ -538,18 +449,13 @@ function cutoffCase(): DemoCase {
       },
     },
     workScene: 'In R, a fraud model’s cutoffs are compared by what their false alarms and missed frauds cost.',
-    submit: {
-      title: 'Model report',
-      figure: 'Cutoff',
-      value: fixed(PA_CUTOFFS[best], 1),
-      conclusion: `Investigate claims scored above it: $${whole(costs[best])}, the lowest cost.`,
-    },
+    submit: { title: 'Model report', figure: 'Cutoff' },
     results: {
-      checks: checks(
-        ['Model', 'Scored on held-out claims'],
-        ['Cutoff', 'Lowest total cost'],
-        ['Report', 'Costs not tested for change'],
-      ),
+      checks: [
+        { label: 'Model', mark: 'correct' },
+        { label: 'Cutoff', mark: 'correct' },
+        { label: 'Report', mark: 'partial' },
+      ],
       note: 'The fraud flag was set after the investigation, so it gave the answer away. You left it out.',
     },
   }
@@ -564,14 +470,8 @@ export const ATPA_ROWS = 5000
 
 function dataCase(): DemoCase {
   const flagged = ATPA_FIELDS.map((_, i) => ATPA_MISSING[i] + ATPA_OUT_OF_RANGE[i])
-  const worst = flagged.indexOf(Math.max(...flagged))
   return {
-    brief: {
-      from: 'Head of Analytics',
-      ask: 'Can this customer data support a churn model?',
-      context: `${whole(ATPA_ROWS)} customers, ${ATPA_FIELDS.length} fields: ${ATPA_FIELDS.join(', ').toLowerCase()}.`,
-      file: 'customers.csv',
-    },
+    brief: { from: 'Head of Analytics', ask: 'Can this customer data support a churn model?', file: 'customers.csv' },
     workspaces: ['R', 'Python', 'Notebook'],
     work: {
       kind: 'table',
@@ -585,18 +485,13 @@ function dataCase(): DemoCase {
       }, range => `Values to fix: =SUM(${range}) → ${whole(sum(flagged))} in ${whole(ATPA_ROWS)} rows`),
     },
     workScene: 'In R, each field of a customer file is checked for missing and impossible values.',
-    submit: {
-      title: 'Data report',
-      figure: 'Values to fix',
-      value: whole(sum(flagged)),
-      conclusion: `${percent(sum(flagged) / (ATPA_ROWS * ATPA_FIELDS.length))} of all values, most in ${ATPA_FIELDS[worst].toLowerCase()}. Usable once fixed.`,
-    },
+    submit: { title: 'Data report', figure: 'Values to fix' },
     results: {
-      checks: checks(
-        ['Problems found', 'Every field checked'],
-        ['Fixes', 'Each one explained'],
-        ['Report', 'Didn’t say how fixes change the model'],
-      ),
+      checks: [
+        { label: 'Problems found', mark: 'correct' },
+        { label: 'Fixes', mark: 'correct' },
+        { label: 'Report', mark: 'partial' },
+      ],
       note: 'Income was in dollars for one region and thousands for the rest. You found it.',
     },
   }
@@ -610,14 +505,8 @@ export const MAS1_ERRORS = [0.05, 0.09, 0.06]
 
 function glmCase(): DemoCase {
   const relativities = MAS1_ESTIMATES.map(b => Math.exp(b))
-  const both = round(relativities[1], 2) * round(relativities[2], 2)
   return {
-    brief: {
-      from: 'Pricing manager',
-      ask: 'How much more often do young urban drivers claim?',
-      context: 'Claim counts by driver age and territory, with each policy’s exposure in years.',
-      file: 'auto_policies.csv',
-    },
+    brief: { from: 'Pricing manager', ask: 'How much more often do young urban drivers claim?', file: 'auto_policies.csv' },
     workspaces: ['R', 'Python', 'Notebook'],
     work: {
       kind: 'table',
@@ -628,22 +517,17 @@ function glmCase(): DemoCase {
           { label: 'Std error', cells: MAS1_ERRORS.map(s => fixed(s)) },
         ],
         result: { label: 'exp(β)', cells: relativities.map(r => fixed(r)) },
-        formula: `Young and urban: ${fixed(relativities[1])} × ${fixed(relativities[2])} → ${fixed(both)}`,
+        formula: `Young and urban: ${fixed(relativities[1])} × ${fixed(relativities[2])} → ${fixed(relativities[1] * relativities[2])}`,
       },
     },
     workScene: 'In R, a Poisson GLM is fitted to claim counts and its coefficients turned into relativities.',
-    submit: {
-      title: 'GLM report',
-      figure: 'Young and urban',
-      value: fixed(both),
-      conclusion: `They claim ${percent(round(both, 2) - 1)} more often than the base driver.`,
-    },
+    submit: { title: 'GLM report', figure: 'Relativities' },
     results: {
-      checks: checks(
-        ['Model fit', 'Poisson with a log link'],
-        ['Relativities', 'exp of each estimate'],
-        ['Report', 'Didn’t test an age and territory interaction'],
-      ),
+      checks: [
+        { label: 'Model fit', mark: 'correct' },
+        { label: 'Relativities', mark: 'correct' },
+        { label: 'Report', mark: 'partial' },
+      ],
       note: 'Some policies ran a month, not a year. You used exposure as the offset.',
     },
   }
@@ -667,14 +551,8 @@ export function gammaPoisson(prior = MAS2_PRIOR, claims = MAS2_CLAIMS) {
 function bayesCase(): DemoCase {
   const years = gammaPoisson()
   const last = years[years.length - 1]
-  const prior = MAS2_PRIOR.alpha / MAS2_PRIOR.beta
   return {
-    brief: {
-      from: 'Fleet underwriter',
-      ask: 'How many claims should we expect from this fleet next year?',
-      context: `A gamma prior with a mean of ${fixed(prior)} claims a year, and ${MAS2_CLAIMS.length} years of the fleet’s own claims.`,
-      file: 'fleet_claims.csv',
-    },
+    brief: { from: 'Fleet underwriter', ask: 'How many claims should we expect from this fleet next year?', file: 'fleet_claims.csv' },
     workspaces: ['R', 'Python', 'Notebook'],
     work: {
       kind: 'table',
@@ -686,22 +564,17 @@ function bayesCase(): DemoCase {
           { label: 'β', cells: years.map(y => String(y.beta)) },
         ],
         result: { label: 'Mean', cells: years.map(y => fixed(y.mean)) },
-        formula: `Posterior mean: (${MAS2_PRIOR.alpha} + ${sum(MAS2_CLAIMS)}) ÷ (${MAS2_PRIOR.beta} + ${MAS2_CLAIMS.length}) → ${fixed(last.mean)}`,
+        formula: `Posterior mean: (2 + 3) ÷ (4 + 3) → ${fixed(last.mean)}`,
       },
     },
     workScene: 'In R, a gamma prior on the claim rate is updated year by year with the fleet’s claims.',
-    submit: {
-      title: 'Underwriting memo',
-      figure: 'Expected claims',
-      value: fixed(last.mean),
-      conclusion: `Up from the prior’s ${fixed(prior)}, after ${sum(MAS2_CLAIMS)} claims in ${MAS2_CLAIMS.length} years.`,
-    },
+    submit: { title: 'Underwriting memo', figure: 'Expected claims' },
     results: {
-      checks: checks(
-        ['Prior', 'Gamma, conjugate to Poisson'],
-        ['Posterior mean', 'α and β updated each year'],
-        ['Memo', 'No range given around the mean'],
-      ),
+      checks: [
+        { label: 'Prior', mark: 'correct' },
+        { label: 'Posterior mean', mark: 'correct' },
+        { label: 'Memo', mark: 'partial' },
+      ],
       note: 'A reopened claim was listed in two years. You counted it once.',
     },
   }
@@ -723,12 +596,7 @@ export function bornhuetterFerguson() {
 function bfCase(): DemoCase {
   const { ultimates, unpaid } = bornhuetterFerguson()
   return {
-    brief: {
-      from: 'Chief Actuary',
-      ask: 'Do the reserves for the newest years lean too hard on thin data?',
-      context: `Accident years ${CAS7_YEARS[0]} to ${CAS7_YEARS[CAS7_YEARS.length - 1]}: paid to date and an expected loss for each.`,
-      file: 'paid_triangle.csv',
-    },
+    brief: { from: 'Chief Actuary', ask: 'Do the reserves for the newest years lean too hard on thin data?', file: 'paid_triangle.csv' },
     workspaces: ['Triangle workbench', 'Spreadsheet', 'R'],
     work: {
       kind: 'table',
@@ -744,18 +612,13 @@ function bfCase(): DemoCase {
       },
     },
     workScene: 'In the triangle workbench, each accident year’s ultimate is a blend of its paid losses and the expected losses.',
-    submit: {
-      title: 'Reserve memo',
-      figure: 'Unpaid estimate',
-      value: whole(unpaid),
-      conclusion: `AY ${CAS7_YEARS[CAS7_YEARS.length - 1]} is ${percent(1 / CAS7_CDF[CAS7_CDF.length - 1])} paid, so BF leans on its expected loss.`,
-    },
+    submit: { title: 'Reserve memo', figure: 'Unpaid estimate' },
     results: {
-      checks: checks(
-        ['Development factors', 'Cumulative to ultimate'],
-        ['BF ultimates', 'Paid plus expected unpaid'],
-        ['Memo', 'Didn’t compare with the chain ladder'],
-      ),
+      checks: [
+        { label: 'Development factors', mark: 'correct' },
+        { label: 'BF ultimates', mark: 'correct' },
+        { label: 'Memo', mark: 'partial' },
+      ],
       note: 'Claims settled faster from 2023. You adjusted the factors.',
     },
   }
@@ -775,12 +638,7 @@ export function experienceMod() {
 function modCase(): DemoCase {
   const { ratio, mod } = experienceMod()
   return {
-    brief: {
-      from: 'Commercial underwriter',
-      ask: 'What experience mod should this contractor get at renewal?',
-      context: `${CAS8_EXPECTED.length} years of losses in $000 against expected, at ${percent(CAS8_CREDIBILITY)} credibility.`,
-      file: 'loss_runs.csv',
-    },
+    brief: { from: 'Commercial underwriter', ask: 'What experience mod should this contractor get at renewal?', file: 'loss_runs.csv' },
     workspaces: ['Spreadsheet', 'R', 'Python'],
     work: {
       kind: 'table',
@@ -791,22 +649,17 @@ function modCase(): DemoCase {
           { label: 'Actual', cells: [...CAS8_ACTUAL, sum(CAS8_ACTUAL)].map(String) },
         ],
         result: { label: 'A ÷ E', cells: [...CAS8_ACTUAL.map((a, i) => a / CAS8_EXPECTED[i]), ratio].map(r => fixed(r)) },
-        formula: `Mod = ${fixed(CAS8_CREDIBILITY)} × ${fixed(ratio)} + ${fixed(1 - CAS8_CREDIBILITY)} → ${fixed(mod)}`,
+        formula: `Mod = 0.40 × ${fixed(ratio)} + 0.60 → ${fixed(mod)}`,
       },
     },
     workScene: 'In a spreadsheet, a contractor’s actual losses are set against expected and given partial credibility.',
-    submit: {
-      title: 'Rating memo',
-      figure: 'Experience mod',
-      value: fixed(mod),
-      conclusion: `A ${percent(1 - round(mod, 2))} credit on the manual premium.`,
-    },
+    submit: { title: 'Rating memo', figure: 'Experience mod' },
     results: {
-      checks: checks(
-        ['Expected losses', 'All three years used'],
-        ['Experience mod', 'Credibility-weighted'],
-        ['Memo', 'Didn’t document the loss limit'],
-      ),
+      checks: [
+        { label: 'Expected losses', mark: 'correct' },
+        { label: 'Experience mod', mark: 'correct' },
+        { label: 'Memo', mark: 'partial' },
+      ],
       note: 'One large loss should have been capped. You limited it.',
     },
   }
@@ -828,14 +681,8 @@ export function returnsOnCapital() {
 function capitalCase(): DemoCase {
   const { returns, short } = returnsOnCapital()
   const line = short[0]
-  const clear = CAS9_LINES.flatMap((name, i) => (short.includes(i) ? [] : [`${name} ${pct(returns[i])}`]))
   return {
-    brief: {
-      from: 'CFO',
-      ask: 'Which lines earn their cost of capital?',
-      context: `Premium, allocated capital and profit by line, in $M. The hurdle is ${percent(CAS9_HURDLE)}.`,
-      file: 'line_results.csv',
-    },
+    brief: { from: 'CFO', ask: 'Which lines earn their cost of capital?', file: 'line_results.csv' },
     workspaces: ['Spreadsheet', 'R', 'Python'],
     work: {
       kind: 'table',
@@ -847,22 +694,17 @@ function capitalCase(): DemoCase {
           { label: 'Profit', cells: CAS9_PROFIT.map(String) },
         ],
         result: { label: 'Return', cells: returns.map(pct) },
-        formula: `Below the ${percent(CAS9_HURDLE)} hurdle: ${CAS9_LINES[line]} → ${pct(returns[line])}`,
+        formula: `Below the ${Math.round(CAS9_HURDLE * 100)}% hurdle: ${CAS9_LINES[line]} → ${pct(returns[line])}`,
       },
     },
     workScene: 'In a spreadsheet, each line’s profit is set against the capital allocated to it.',
-    submit: {
-      title: 'Capital memo',
-      figure: 'Below the hurdle',
-      value: `${CAS9_LINES[line]} ${pct(returns[line])}`,
-      conclusion: `${clear.join(' and ')} clear it.`,
-    },
+    submit: { title: 'Capital memo', figure: 'Returns by line' },
     results: {
-      checks: checks(
-        ['Capital allocation', 'Allocated by risk'],
-        ['Returns', 'Profit over capital'],
-        ['Memo', `No action proposed for ${CAS9_LINES[line]}`],
-      ),
+      checks: [
+        { label: 'Capital allocation', mark: 'correct' },
+        { label: 'Returns', mark: 'correct' },
+        { label: 'Memo', mark: 'partial' },
+      ],
       note: 'Home’s capital left out catastrophe risk. You added it.',
     },
   }
@@ -870,100 +712,75 @@ function capitalCase(): DemoCase {
 
 // ── Memos: Exam 6, the DISCs and the Course on Professionalism ───────────────
 
-function memoCase({ brief, heading, points, submit, marks, note }: {
-  brief: DemoCase['brief']
-  heading: string
-  points: string[]
-  submit: Omit<DemoCase['submit'], 'title'>
-  marks: [label: string, reason: string][]
-  note: string
-}): DemoCase {
+function memoCase(
+  brief: DemoCase['brief'],
+  heading: string,
+  points: string[],
+  figure: string,
+  checks: [string, string, string],
+  note: string,
+): DemoCase {
   return {
     brief,
     workspaces: ['Notebook', 'Inbox'],
     work: { kind: 'notes', heading, points },
     workScene: `In a notebook, the memo’s points are written one by one: ${points.join('; ')}.`,
-    submit: { title: 'Memo', ...submit },
-    results: { checks: checks(...marks), note },
+    submit: { title: 'Memo', figure },
+    results: {
+      checks: [
+        { label: checks[0], mark: 'correct' },
+        { label: checks[1], mark: 'correct' },
+        { label: checks[2], mark: 'partial' },
+      ],
+      note,
+    },
   }
 }
 
-const regulationCase = () => memoCase({
-  brief: {
-    from: 'CFO',
-    ask: 'The regulator asks why our capital ratio fell. What do we tell them?',
-    context: 'The ratio fell from 245% to 210% this year. The target is 150%.',
-    file: 'annual_statement.pdf',
-  },
-  heading: 'Memo to the regulator',
-  points: ['Required capital rose with premium growth', 'Reserve strengthening cut available capital', 'The ratio is still above the target', 'Plan: more reinsurance to restore the margin'],
-  submit: { figure: 'Recommendation', value: 'More reinsurance', conclusion: 'The ratio stays above 150% while the margin is rebuilt.' },
-  marks: [['Cause of the fall', 'Growth and reserves both named'], ['Where the ratio stands', 'Set against the target'], ['Plan', 'The dividend left out']],
-  note: 'The statement also showed a large dividend. The examiners expected you to name it.',
-})
+const regulationCase = () => memoCase(
+  { from: 'CFO', ask: 'The regulator asks why our capital ratio fell. What do we tell them?', file: 'annual_statement.pdf' },
+  'Memo to the regulator',
+  ['Required capital rose with premium growth', 'Reserve strengthening cut available capital', 'The ratio is still above the target', 'Plan: more reinsurance to restore the margin'],
+  'Recommendation',
+  ['Cause of the fall', 'Where the ratio stands', 'Plan'],
+  'The statement also showed a large dividend. The examiners expected you to name it.',
+)
 
-const analyticsCase = () => memoCase({
-  brief: {
-    from: 'Marketing director',
-    ask: 'Which customers should we call before they renew?',
-    context: '40,000 policies renew each year, and 12% of them leave.',
-    file: 'renewals.csv',
-  },
-  heading: 'Project plan',
-  points: ['Question: who is likely not to renew', 'Data: policy and contact history', 'Method: a classification model', 'Measure: renewals kept in a test group'],
-  submit: { figure: 'Plan', value: 'Call the riskiest', conclusion: 'A model ranks who may leave; a group not called measures the effect.' },
-  marks: [['Business question', 'Stated as a decision'], ['Data and method', 'Fit for a yes or no outcome'], ['Measure', 'No size set for the test group']],
-  note: 'Contact history was only kept for two years. You said so.',
-})
+const analyticsCase = () => memoCase(
+  { from: 'Marketing director', ask: 'Which customers should we call before they renew?', file: 'renewals.csv' },
+  'Project plan',
+  ['Question: who is likely not to renew', 'Data: policy and contact history', 'Method: a classification model', 'Measure: renewals kept in a test group'],
+  'Plan',
+  ['Business question', 'Data and method', 'Measure'],
+  'Contact history was only kept for two years. You said so.',
+)
 
-const riskCase = () => memoCase({
-  brief: {
-    from: 'Board chair',
-    ask: 'Which risks go at the top of our register?',
-    context: 'Twelve risks, each scored 1 to 5 for likelihood and for impact.',
-    file: 'risk_register.xlsx',
-  },
-  heading: 'Risk register',
-  points: ['Rank each risk by likelihood and impact', 'Cyber: high impact and rising', 'Treat it: transfer part by insurance', 'Watch it with a key risk indicator'],
-  submit: { figure: 'Top risk', value: 'Cyber', conclusion: 'Part of it insured, the rest watched with an indicator.' },
-  marks: [['Assessment', 'Likelihood times impact'], ['Treatment', 'Matched to each risk'], ['Monitoring', 'The indicator has no threshold']],
-  note: 'Two risks in the register were the same risk under different names. You merged them.',
-})
+const riskCase = () => memoCase(
+  { from: 'Board chair', ask: 'Which risks go at the top of our register?', file: 'risk_register.xlsx' },
+  'Risk register',
+  ['Rank each risk by likelihood and impact', 'Cyber: high impact and rising', 'Treat it: transfer part by insurance', 'Watch it with a key risk indicator'],
+  'Top risks',
+  ['Assessment', 'Treatment', 'Monitoring'],
+  'Two risks in the register were the same risk under different names. You merged them.',
+)
 
-/** The water claim: the damage, and the deductible as the endorsement set it. */
-export const IA_CLAIM = { damage: 18000, deductible: 1500 }
+const coverageCase = () => memoCase(
+  { from: 'Claims director', ask: 'Does the homeowner’s policy cover this water damage?', file: 'policy_wording.pdf' },
+  'Coverage memo',
+  ['Insuring agreement: sudden water damage', 'Exclusion: seepage over 14 days', 'The claim: a burst pipe, found the same day', 'Advice: covered, less the deductible'],
+  'Coverage decision',
+  ['Insuring agreement', 'Exclusions', 'Advice'],
+  'An endorsement changed the deductible. You applied it.',
+)
 
-const coverageCase = () => memoCase({
-  brief: {
-    from: 'Claims director',
-    ask: 'Does the homeowner’s policy cover this water damage?',
-    context: `A pipe burst in the kitchen and was found the same day. The damage is $${whole(IA_CLAIM.damage)}.`,
-    file: 'policy_wording.pdf',
-  },
-  heading: 'Coverage memo',
-  points: ['Insuring agreement: sudden water damage', 'Exclusion: seepage over 14 days', 'The claim: a burst pipe, found the same day', 'Advice: covered, less the deductible'],
-  submit: {
-    figure: 'Payable',
-    value: `$${whole(IA_CLAIM.damage - IA_CLAIM.deductible)}`,
-    conclusion: `Covered, less the endorsement’s $${whole(IA_CLAIM.deductible)} deductible.`,
-  },
-  marks: [['Insuring agreement', 'Sudden and accidental'], ['Exclusions', 'Seepage ruled out'], ['Advice', 'Didn’t quote the clauses']],
-  note: 'An endorsement changed the deductible. You applied it.',
-})
-
-const professionalismCase = () => memoCase({
-  brief: {
-    from: 'Your manager',
-    ask: 'Sign off the reserve opinion by Friday?',
-    context: 'The opinion relies on reserves you haven’t reviewed.',
-    file: 'opinion_draft.docx',
-  },
-  heading: 'Notes to self',
-  points: ['Act with integrity and competence', 'Document the work and the disagreement', 'Raise it with the manager first', 'Don’t sign what you can’t support'],
-  submit: { figure: 'Response', value: 'Not yet', conclusion: 'Sign once the reserves are reviewed and the work documented.' },
-  marks: [['The Code', 'Integrity and competence named'], ['Documentation', 'Kept with the work'], ['Next step', 'No date offered to sign']],
-  note: 'The draft relied on another actuary’s work without saying so. You disclosed it.',
-})
+const professionalismCase = () => memoCase(
+  { from: 'Your manager', ask: 'Sign off the reserve opinion by Friday?', file: 'opinion_draft.docx' },
+  'Notes to self',
+  ['Act with integrity and competence', 'Document the work and the disagreement', 'Raise it with the manager first', 'Don’t sign what you can’t support'],
+  'Response',
+  ['The Code', 'Documentation', 'Next step'],
+  'The draft relied on another actuary’s work without saying so. You disclosed it.',
+)
 
 // ── Any other exam: an audit ─────────────────────────────────────────────────
 
@@ -976,14 +793,8 @@ export const AUDIT_TYPED = ['65.0%', '70.0%', '86.0%']
 function auditCase(): DemoCase {
   const ratios = AUDIT_YEARS.map((_, i) => pct(AUDIT_LOSSES[i] / AUDIT_PREMIUM[i]))
   const wrong = ratios.findIndex((r, i) => r !== AUDIT_TYPED[i])
-  const found = ratios.filter((r, i) => r !== AUDIT_TYPED[i]).length
   return {
-    brief: {
-      from: 'Senior actuary',
-      ask: 'Can you check my loss ratio workbook before it goes out?',
-      context: `Premium and losses in $000 for ${AUDIT_YEARS[0]} to ${AUDIT_YEARS[AUDIT_YEARS.length - 1]}, loss ratios typed by hand.`,
-      file: 'loss_ratios.xlsx',
-    },
+    brief: { from: 'Senior actuary', ask: 'Can you check my loss ratio workbook before it goes out?', file: 'loss_ratios.xlsx' },
     workspaces: ['Spreadsheet'],
     work: {
       kind: 'table',
@@ -999,18 +810,13 @@ function auditCase(): DemoCase {
       },
     },
     workScene: 'In a spreadsheet, a colleague’s loss ratios are worked out again and one is found typed wrong.',
-    submit: {
-      title: 'Review notes',
-      figure: 'Errors found',
-      value: String(found),
-      conclusion: `${AUDIT_YEARS[wrong]}’s ratio is ${ratios[wrong]}, not ${AUDIT_TYPED[wrong]}.`,
-    },
+    submit: { title: 'Review notes', figure: 'Errors found' },
     results: {
-      checks: checks(
-        ['Errors found', `The ${AUDIT_YEARS[wrong]} ratio caught`],
-        ['Corrections', 'Worked out again from the data'],
-        ['Notes', 'A total short a row was missed'],
-      ),
+      checks: [
+        { label: 'Errors found', mark: 'correct' },
+        { label: 'Corrections', mark: 'correct' },
+        { label: 'Notes', mark: 'partial' },
+      ],
       note: 'Two errors were planted. The second was a total missing a row.',
     },
   }
@@ -1051,9 +857,9 @@ export function demoCase(examKey: string | null): DemoCase {
 /** What each step's picture shows, for a screen reader. */
 export function demoScenes(c: DemoCase): string[] {
   return [
-    `A memo. ${c.brief.from} asks: ${c.brief.ask} ${c.brief.context} Attached: ${c.brief.file}.`,
+    `A memo. ${c.brief.from} asks: ${c.brief.ask} Attached: ${c.brief.file}.`,
     c.workScene,
-    `The ${c.submit.title.toLowerCase()} is submitted. ${c.submit.figure}: ${c.submit.value}. ${c.submit.conclusion}`,
-    `Results: ${c.results.checks.map(k => `${k.label}, ${k.mark === 'correct' ? 'full credit' : 'half credit'}: ${k.reason}`).join('. ')}. The examiner’s notes say: ${c.results.note}`,
+    `The ${c.submit.title.toLowerCase()} with the ${c.submit.figure.toLowerCase()} is submitted.`,
+    `Each deliverable gets a check, and the examiner’s notes say: ${c.results.note}`,
   ]
 }

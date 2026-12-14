@@ -10,6 +10,9 @@ import {
   reportCategoriesFor,
   reportCategory,
   reportCreditName,
+  sentReportFromRow,
+  sentReportStatus,
+  withSentReport,
   type ReportDraft,
 } from './reportIssue'
 
@@ -136,5 +139,35 @@ describe('canContinue', () => {
   it('never sends a report with a hole in it, whatever the consent', () => {
     expect(canContinue('send', { ...empty, consent: true })).toBe(false)
     expect(canContinue('send', { ...empty, body: 'teh', consent: true })).toBe(false)
+  })
+})
+
+describe('sent reports', () => {
+  const row = {
+    id: 'r1',
+    content_path: 'questions/exam-pa/pa-an-001.md',
+    severity: 'wrong answer',
+    body: 'C, not B.',
+    reporter_name: null,
+    created_at: '2026-12-14T07:35:00Z',
+    synced_to_log: false,
+  }
+
+  it('reads a row back, and says it is being reviewed until it reaches the log', () => {
+    const report = sentReportFromRow(row)
+    expect(report).toMatchObject({ category: 'wrong answer', inLog: false, reporterName: null })
+    expect(sentReportStatus(report)).toEqual({ label: 'Being reviewed', tone: 'amber' })
+    expect(sentReportStatus({ inLog: true }).label).toBe('In the record')
+  })
+
+  it('drops a category the app no longer offers rather than inventing a label', () => {
+    expect(sentReportFromRow({ ...row, severity: 'gibberish' }).category).toBeNull()
+  })
+
+  it('lists the newest first and never twice', () => {
+    const older = sentReportFromRow({ ...row, id: 'r0', created_at: '2026-12-01T00:00:00Z' })
+    const a = sentReportFromRow(row)
+    const list = withSentReport(withSentReport([older], a), a)
+    expect(list.map((r) => r.id)).toEqual(['r1', 'r0'])
   })
 })

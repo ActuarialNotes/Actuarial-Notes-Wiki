@@ -181,3 +181,63 @@ export function canContinue(step: ReportStep, draft: ReportDraft): boolean {
   if (step === 'details') return hasCategory && hasBody
   return hasCategory && hasBody && draft.consent
 }
+
+/**
+ * A report the reader sent, as the Fact Check panel lists it back to them. Read
+ * from `content_reports` (the reader may select their own rows), or built from
+ * the draft the moment it is sent, so it shows before any reload.
+ */
+export interface SentReport {
+  id: string
+  contentPath: string
+  category: ReportCategory | null
+  body: string
+  /** Null when sent anonymously. */
+  reporterName: string | null
+  /** ISO timestamp. */
+  createdAt: string
+  /** `scripts/sync_reports.py` has copied it into the page's fact-check log. */
+  inLog: boolean
+}
+
+export type SentReportStatus = { label: string; tone: 'amber' | 'grey' }
+
+/**
+ * Where a sent report stands. Until the sync copies it into the page's log it
+ * is waiting for the next review; after that it is part of the page's record
+ * (its Notes), and the review's outcome is the record's to say.
+ */
+export function sentReportStatus(report: Pick<SentReport, 'inLog'>): SentReportStatus {
+  return report.inLog
+    ? { label: 'In the record', tone: 'grey' }
+    : { label: 'Being reviewed', tone: 'amber' }
+}
+
+/** A `content_reports` row, as the panel reads it back. */
+export interface ContentReportRow {
+  id: string
+  content_path: string
+  severity: string | null
+  body: string
+  reporter_name: string | null
+  created_at: string
+  synced_to_log: boolean
+}
+
+export function sentReportFromRow(row: ContentReportRow): SentReport {
+  return {
+    id: row.id,
+    contentPath: row.content_path,
+    category: reportCategory(row.severity as ReportCategory)?.value ?? null,
+    body: row.body,
+    reporterName: row.reporter_name,
+    createdAt: row.created_at,
+    inLog: row.synced_to_log,
+  }
+}
+
+/** Newest first, a report already listed (by id) not listed twice. */
+export function withSentReport(reports: readonly SentReport[], report: SentReport): SentReport[] {
+  return [report, ...reports.filter((r) => r.id !== report.id)]
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}

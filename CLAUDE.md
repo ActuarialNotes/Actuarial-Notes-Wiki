@@ -419,7 +419,8 @@ before touching that area**:
   by `Review.tsx`'s `past` mode, which replays no ceremony, streak or rewards). Rows on the Quiz
   screen and on You (`components/practice/QuizHistoryEntry.tsx`; a free reader's opens a Pro
   popup), and a card on Today (`components/today/QuizHistoryCard.tsx`, lazy: the last 30 days, a
-  free reader's a locked row to Upgrade). Logic `lib/quizHistory.ts`, reads `hooks/useQuizHistory.ts`; the store writes
+  free reader's a locked row to Upgrade), which opens the history and a quiz's results **over
+  Today**, like Analytics (`components/today/QuizHistoryOverlay.tsx`). Logic `lib/quizHistory.ts`, reads `hooks/useQuizHistory.ts`; the store writes
   `quiz_sessions.kind`/`sitting`/points, `question_responses.position` and
   `concept_level_events.session_id` (`20261209_quiz_history.sql`), each insert retried without
   them on a database that lacks them. `recordReviewAnswers`' rows are `kind = 'review'` and are

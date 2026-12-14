@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
-  EMPTY_TEAM_STATE, canEditProject, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
+  EMPTY_TEAM_STATE, canEditProject, canEditUpdate, deliverableMoves, isCohortAdmin, isLink, isProjectMentor,
+  linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
+  thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   isOwnProject, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
   overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView,
   teamProjectRoute, termTimeline,
@@ -213,5 +215,78 @@ describe('progress and the overview', () => {
     expect(dataSourceStatus(shared, null)).toBe('Needed by Feb 1')
     expect(dataSourceStatus(open, null)).toBe('Open')
     expect(dataSourceStatus(shared, state.dataRequests[0])).toBe('Received')
+  })
+})
+
+describe('what the viewer may change (Phase 2)', () => {
+  const memberships = [
+    member({ projectId: 'flood' }),
+    member({ userId: 'u2', projectId: 'index', displayName: 'Bo' }),
+    member({ userId: 'u3', role: 'lead-mentor', displayName: 'Lea' }),
+    member({ userId: 'u5', role: 'team-mentor', projectId: 'flood', displayName: 'Tim' }),
+  ]
+
+  it('knows the lead mentor and the project\'s mentors', () => {
+    expect(isCohortAdmin(memberships, 'u3', COHORT.id)).toBe(true)
+    expect(isCohortAdmin(memberships, 'u5', COHORT.id)).toBe(false)
+    expect(isProjectMentor(memberships, 'u5', PROJECT)).toBe(true)
+    expect(isProjectMentor(memberships, 'u5', OTHER)).toBe(false)
+    expect(isProjectMentor(memberships, 'u3', OTHER)).toBe(true)
+    expect(isProjectMentor(memberships, 'u1', PROJECT)).toBe(false)
+    expect(projectTeam(memberships, 'flood').map(m => m.userId)).toEqual(['u1', 'u5'])
+  })
+
+  it('keeps https links only', () => {
+    expect(isLink(' https://drive.example/memo ')).toBe(true)
+    expect(isLink('http://drive.example/memo')).toBe(false)
+    expect(isLink('https://')).toBe(false)
+    expect(isLink('drive.example')).toBe(false)
+  })
+
+  it('dates an update by the Monday its week starts', () => {
+    expect(weekStart(at('2027-01-18'))).toBe('2027-01-18')
+    expect(weekStart(at('2027-01-24'))).toBe('2027-01-18')
+    expect(weekStart(at('2027-01-20'))).toBe('2027-01-18')
+    const state: TeamState = { ...EMPTY_TEAM_STATE, updates: [{ id: 'a', projectId: 'flood', authorId: 'u1', author: 'Ada', weekOf: '2027-01-18', done: 'x', next: '', blockers: 'Waiting' }] }
+    expect(thisWeeksUpdate(state, 'flood', at('2027-01-22'))?.id).toBe('a')
+    expect(thisWeeksUpdate(state, 'flood', at('2027-01-25'))).toBeNull()
+    expect(canEditUpdate(state.updates[0], 'u1')).toBe(true)
+    expect(canEditUpdate(state.updates[0], 'u5')).toBe(false)
+    expect(updateLine(state, 'flood', at('2027-01-22'))).toBe('Update posted · Week of Jan 18 · Blockers')
+    expect(updateLine(state, 'flood', at('2027-01-25'))).toBe('No update this week')
+  })
+
+  it('offers each role the deliverable statuses the database allows it', () => {
+    expect(deliverableMoves('draft', false, false)).toEqual([])
+    expect(deliverableMoves('draft', true, false)).toEqual(['mentor-reviewed'])
+    expect(deliverableMoves('partner-reviewed', true, false)).toEqual([])
+    expect(deliverableMoves('mentor-reviewed', true, true)).toEqual(['draft', 'partner-reviewed', 'releasable'])
+    expect(linkResetsReview('partner-reviewed', false)).toBe(true)
+    expect(linkResetsReview('partner-reviewed', true)).toBe(false)
+    expect(linkResetsReview('draft', false)).toBe(false)
+    expect(linkResetsReview(undefined, false)).toBe(false)
+  })
+
+  it('reads a request\'s status off its dates, and refuses them out of order', () => {
+    const d = (requestedOn: string | null, receivedOn: string | null = null, deletedOn: string | null = null) => ({ requestedOn, receivedOn, deletedOn })
+    expect(requestStatus(d('2027-01-11'))).toBe('requested')
+    expect(requestStatus(d('2027-01-11', '2027-01-20'))).toBe('received')
+    expect(requestStatus(d('2027-01-11', '2027-01-20', '2027-04-30'))).toBe('deleted')
+    expect(requestDatesError(d('2027-01-11', '2027-01-20'))).toBeNull()
+    expect(requestDatesError(d(null))).toBe('Add the date it was requested.')
+    expect(requestDatesError(d('2027-01-11', '2027-01-01'))).toMatch(/before it was requested/)
+    expect(requestDatesError(d('2027-01-11', null, '2027-04-30'))).toMatch(/arrived first/)
+    expect(requestDatesError(d('2027-01-11', '2027-01-20', '2027-01-19'))).toMatch(/before it arrived/)
+  })
+
+  it('lets the team mark a milestone ready and only the lead mentor record the review', () => {
+    const state: TeamState = { ...EMPTY_TEAM_STATE, milestones: [{ projectId: 'flood', milestoneId: 'sc1', status: 'reviewed' }] }
+    expect(milestoneStatus(state, 'flood', 'sc1')).toBe('reviewed')
+    expect(milestoneStatus(state, 'flood', 'sc2')).toBe('upcoming')
+    expect(milestoneMoves('upcoming', true, false)).toEqual(['ready'])
+    expect(milestoneMoves('ready', true, false)).toEqual(['upcoming'])
+    expect(milestoneMoves('reviewed', true, false)).toEqual([])
+    expect(milestoneMoves('upcoming', false, false)).toEqual([])
+    expect(milestoneMoves('ready', true, true)).toEqual(['upcoming', 'reviewed'])
   })
 })

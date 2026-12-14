@@ -1,22 +1,43 @@
 // A team project's views (docs/team-projects.md): Overview, Tasks, Data,
 // Deliverables, Team and Brief. Each is read from the brief and the team's
 // state through lib/teamProjects.ts; none accepts a file, and shared data is a
-// name and a status, never a link. Phase 1 is read only: the team changes its
-// records in Phase 2.
+// name and a status, never a link. With an `editor` (a viewer who may change
+// the project), a task, a milestone, a deliverable, a shared source and this
+// week's update each open their popup in TeamEdits.tsx; without one the view
+// is read only.
 
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
+import { Button } from '@/components/ui/button'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
 import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import {
-  DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, TASK_STATUS_LABEL,
-  dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, nextMilestone,
-  objectiveProgress, overviewRows, relativeDays, taskAssignees, taskStatus, updatesNewestFirst,
-  type DataTier, type TaskStatus, type TeamMembership, type TeamMilestone, type TeamProject, type TeamState, type TeamView,
+  DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, MILESTONE_STATUS_LABEL, TASK_STATUS_LABEL,
+  canEditUpdate, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
+  objectiveProgress, overviewRows, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
+  type DataTier, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
+  type TeamProject, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
+import { DataRequestSheet, DeliverableSheet, MilestoneSheet, TaskSheet, UpdateSheet } from './TeamEdits'
 import { ConceptChips, ProgressBar, SectionLabel } from './TeamParts'
+
+/**
+ * Who is changing the project, for a viewer who may (`canEditProject`): their
+ * account, their name on an update, the project's team, and whether they are
+ * one of its mentors or the cohort's lead mentor. The database checks each of
+ * these again on every write.
+ */
+export interface TeamEditor {
+  userId: string
+  author: string
+  team: TeamMembership[]
+  mentor: boolean
+  admin: boolean
+}
+
+const ROW_BUTTON = cn('w-full text-left hover:border-foreground', FOCUS)
 
 const PAGE = 'mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pb-16 pt-5 sm:px-6'
 
@@ -47,16 +68,19 @@ function StatusDot({ status }: { status: TaskStatus }) {
 // ── Overview ────────────────────────────────────────────────────────────────
 
 export function OverviewView({
-  project, state, milestones, now, onOpen,
+  project, state, milestones, now, onOpen, editor, names,
 }: {
   project: TeamProject
   state: TeamState
   milestones: TeamMilestone[]
   now: number
   onOpen: (view: TeamView) => void
+  editor: TeamEditor | null
+  names: Map<string, string>
 }) {
   const next = nextMilestone(milestones, now)
   const rows = overviewRows(project, state)
+  const [open, setOpen] = useState<TeamMilestone | null>(null)
   return (
     <div className={PAGE} data-testid="team-overview">
       {project.brief.researchQuestions.length > 0 && (
@@ -91,13 +115,58 @@ export function OverviewView({
           </li>
         ))}
       </ul>
+      {milestones.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <SectionLabel>Milestones</SectionLabel>
+          <ul className={cn(OUTLINE_CARD, 'px-4')}>
+            {milestones.map(m => {
+              const status = milestoneState(state, project.id, m.id)?.status ?? 'upcoming'
+              const inner = (
+                <>
+                  <span className="w-24 shrink-0 text-[13px]">{milestoneDate(m)}</span>
+                  <span className="min-w-0 flex-1 text-[15px]">{m.title}{m.tentative ? ' (tentative)' : ''}</span>
+                  <StatusPill filled={status === 'reviewed'}>{MILESTONE_STATUS_LABEL[status]}</StatusPill>
+                </>
+              )
+              return (
+                <li key={m.id} className={OUTLINE_ROW_RULE} data-testid="team-milestone" data-status={status}>
+                  {editor ? (
+                    <button type="button" onClick={() => setOpen(m)} className={cn('flex min-h-12 w-full items-center gap-3 py-2.5 text-left', FOCUS)}>{inner}</button>
+                  ) : <span className="flex min-h-12 items-center gap-3 py-2.5">{inner}</span>}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+      {open && editor && (
+        <MilestoneSheet
+          projectId={project.id}
+          milestone={open}
+          record={milestoneState(state, project.id, open.id)}
+          canEdit
+          admin={editor.admin}
+          names={names}
+          userId={editor.userId}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </div>
+  )
+}
+
+function StatusPill({ children, filled }: { children: ReactNode; filled?: boolean }) {
+  return (
+    <span className={cn('shrink-0 rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-xs font-bold', filled && 'bg-foreground text-ground')}>
+      {children}
+    </span>
   )
 }
 
 // ── Tasks ───────────────────────────────────────────────────────────────────
 
-export function TasksView({ project, state, names }: { project: TeamProject; state: TeamState; names: Map<string, string> }) {
+export function TasksView({ project, state, names, editor }: { project: TeamProject; state: TeamState; names: Map<string, string>; editor: TeamEditor | null }) {
+  const [open, setOpen] = useState<TeamTask | null>(null)
   return (
     <div className={PAGE} data-testid="team-tasks">
       {objectiveProgress(project, state).map(({ objective, progress }, i) => (
@@ -112,10 +181,18 @@ export function TasksView({ project, state, names }: { project: TeamProject; sta
               const who = taskAssignees(state, project.id, task.id).map(id => names.get(id) ?? 'A member')
               return (
                 <li key={task.id} className={cn(OUTLINE_TILE, 'flex flex-col gap-2 px-3.5 py-3')} data-testid="team-task" data-status={status}>
-                  <span className="flex items-start gap-2.5">
-                    <StatusDot status={status} />
-                    <span className={cn('flex-1 text-[15px] font-semibold leading-snug', status === 'dropped' && 'line-through')}>{task.title}</span>
-                  </span>
+                  {editor ? (
+                    <button type="button" onClick={() => setOpen(task)} className={cn('-m-1 flex items-start gap-2.5 rounded-[12px] p-1 text-left', FOCUS)} data-testid="team-task-edit">
+                      <StatusDot status={status} />
+                      <span className={cn('flex-1 text-[15px] font-semibold leading-snug', status === 'dropped' && 'line-through')}>{task.title}</span>
+                      <Chevron />
+                    </button>
+                  ) : (
+                    <span className="flex items-start gap-2.5">
+                      <StatusDot status={status} />
+                      <span className={cn('flex-1 text-[15px] font-semibold leading-snug', status === 'dropped' && 'line-through')}>{task.title}</span>
+                    </span>
+                  )}
                   <span className="flex flex-wrap items-center gap-1.5 pl-7 text-xs">
                     <span>{TASK_STATUS_LABEL[status]}{who.length ? ` · ${who.join(', ')}` : ''}</span>
                     {task.kind !== 'core' && (
@@ -130,6 +207,17 @@ export function TasksView({ project, state, names }: { project: TeamProject; sta
           </ul>
         </section>
       ))}
+      {open && editor && (
+        <TaskSheet
+          projectId={project.id}
+          task={open}
+          status={taskStatus(state, project.id, open.id)}
+          assignees={taskAssignees(state, project.id, open.id)}
+          team={editor.team}
+          userId={editor.userId}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </div>
   )
 }
@@ -138,8 +226,9 @@ export function TasksView({ project, state, names }: { project: TeamProject; sta
 
 const TIER_ORDER: readonly DataTier[] = ['shared-agreement', 'city', 'public', 'to-confirm']
 
-export function DataView({ project, state }: { project: TeamProject; state: TeamState }) {
+export function DataView({ project, state, editor }: { project: TeamProject; state: TeamState; editor: TeamEditor | null }) {
   const sources = project.brief.dataSources
+  const [open, setOpen] = useState<TeamDataSource | null>(null)
   return (
     <div className={PAGE} data-testid="team-data">
       <RuleNote title="No partner data here." testId="team-data-rule">
@@ -159,13 +248,22 @@ export function DataView({ project, state }: { project: TeamProject; state: Team
                       <span className="flex-1">{source.name}</span>
                       <ExternalLink className="h-4 w-4 shrink-0" aria-label="Opens in a new tab" />
                     </a>
+                  ) : editor && tier !== 'public' ? (
+                    <button type="button" onClick={() => setOpen(source)} className={cn(ROW_BUTTON, 'flex items-center gap-3')} data-testid="team-source-edit">
+                      <span className="flex flex-1 flex-col">
+                        <span>{source.name}</span>
+                        {source.owner && <span className="text-[13px]">{source.owner}</span>}
+                      </span>
+                      <span className="shrink-0 text-[13px] font-semibold" data-testid="team-source-status">{dataSourceStatus(source, dataRequest(state, project.id, source.id))}</span>
+                      <Chevron />
+                    </button>
                   ) : (
                     <>
                       <span className="flex flex-1 flex-col">
                         <span>{source.name}</span>
                         {source.owner && <span className="text-[13px]">{source.owner}</span>}
                       </span>
-                      {tier !== 'public' && <span className="shrink-0 text-[13px] font-semibold">{dataSourceStatus(source, dataRequest(state, project.id, source.id))}</span>}
+                      {tier !== 'public' && <span className="shrink-0 text-[13px] font-semibold" data-testid="team-source-status">{dataSourceStatus(source, dataRequest(state, project.id, source.id))}</span>}
                     </>
                   )}
                 </li>
@@ -174,14 +272,18 @@ export function DataView({ project, state }: { project: TeamProject; state: Team
           </section>
         )
       })}
+      {open && editor && (
+        <DataRequestSheet projectId={project.id} source={open} request={dataRequest(state, project.id, open.id)} onClose={() => setOpen(null)} />
+      )}
     </div>
   )
 }
 
 // ── Deliverables ────────────────────────────────────────────────────────────
 
-export function DeliverablesView({ project, state, own }: { project: TeamProject; state: TeamState; own: boolean }) {
+export function DeliverablesView({ project, state, own, editor }: { project: TeamProject; state: TeamState; own: boolean; editor: TeamEditor | null }) {
   const restricted = project.releaseLevel === 'restricted' && !own
+  const [open, setOpen] = useState<TeamDeliverable | null>(null)
   return (
     <div className={PAGE} data-testid="team-deliverables">
       {project.brief.release && <RuleNote title="Release rule." testId="team-release-rule">{project.brief.release}</RuleNote>}
@@ -205,13 +307,33 @@ export function DeliverablesView({ project, state, own }: { project: TeamProject
                 ) : <span className="text-[15px] font-semibold">{d.title}</span>}
                 {meta && <span className="text-[13px]">{meta}</span>}
               </span>
-              <span className="shrink-0 rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-xs font-bold">
-                {DELIVERABLE_STATUS_LABEL[st?.status ?? 'none']}
-              </span>
+              <StatusPill filled={st?.status === 'releasable'}>{DELIVERABLE_STATUS_LABEL[st?.status ?? 'none']}</StatusPill>
+              {editor && (
+                <button
+                  type="button"
+                  onClick={() => setOpen(d)}
+                  className={cn('-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10', FOCUS)}
+                  aria-label={`Edit ${d.title}`}
+                  data-testid="team-deliverable-edit"
+                >
+                  <Chevron />
+                </button>
+              )}
             </li>
           )
         })}
       </ul>
+      {open && editor && (
+        <DeliverableSheet
+          projectId={project.id}
+          deliverable={open}
+          current={deliverableState(state, project.id, open.id)}
+          canEdit
+          mentor={editor.mentor}
+          admin={editor.admin}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </div>
   )
 }
@@ -235,8 +357,19 @@ function PeopleList({ label, people }: { label: string; people: { name: string; 
   )
 }
 
-export function TeamMembersView({ project, state, members, mentors }: { project: TeamProject; state: TeamState; members: TeamMembership[]; mentors: TeamMembership[] }) {
+export function TeamMembersView({ project, state, members, mentors, editor, now }: {
+  project: TeamProject
+  state: TeamState
+  members: TeamMembership[]
+  mentors: TeamMembership[]
+  editor: TeamEditor | null
+  now: number
+}) {
   const updates = updatesNewestFirst(state, project.id)
+  const current = thisWeeksUpdate(state, project.id, now)
+  // One update a week: post it, edit your own, or read a teammate's.
+  const action = !editor ? null : !current ? 'post' : canEditUpdate(current, editor.userId) ? 'edit' : null
+  const [writing, setWriting] = useState(false)
   const orgs = [...new Set(project.brief.contacts.map(c => c.org))]
   return (
     <div className={PAGE} data-testid="team-team">
@@ -251,6 +384,11 @@ export function TeamMembersView({ project, state, members, mentors }: { project:
       ))}
       <section className="flex flex-col gap-2">
         <SectionLabel>Weekly updates</SectionLabel>
+        {action && (
+          <Button variant="edge" className="self-start" onClick={() => setWriting(true)} data-testid="team-update-open">
+            {action === 'post' ? 'Post this week\'s update' : 'Edit this week\'s update'}
+          </Button>
+        )}
         {updates.length === 0 ? <p className="text-[15px]">No updates yet.</p> : (
           <ul className="flex flex-col gap-2.5">
             {updates.map(u => (
@@ -264,6 +402,9 @@ export function TeamMembersView({ project, state, members, mentors }: { project:
           </ul>
         )}
       </section>
+      {writing && editor && (
+        <UpdateSheet projectId={project.id} existing={current} author={editor.author} userId={editor.userId} now={now} onClose={() => setWriting(false)} />
+      )}
     </div>
   )
 }

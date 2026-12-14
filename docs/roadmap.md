@@ -109,7 +109,7 @@ An item is ✅ only when all of the following are true:
 | **Actuarial Tools**: 32 calculators + 3 data sources | People and agents | ✅ live at `/tools` (calculators) and `/data-sources` (one catalogue of values, tables and documents since 2026-11-15), and over MCP | `TOOLS_ENABLED` | §4.5; `actuarial-tools.md` |
 | **Workflows** (was Cowork, its own mode until 2026-11-14; Data Sources' sources and documents opened to everyone on 2026-11-14). The work product since 2026-11-29 (A14) | Practitioners | 🟡 Preview, one approved account; to be shown to everyone as *In Development* (A15) | `COWORK_ENABLED` + `PREVIEW_APPROVED_EMAILS` (`workflowsAccess.ts`) | §4.5; `cowork.md`, `workflows.md`, `cowork-source-inventory.md` |
 | **Projects**: the PCPA simulator | PCPA candidates (Pro) | ✅ live, 3 briefs, Pro only | — | `pcpa-project.md` |
-| **Team projects**: student teams on a partner's real project, by cohort (A16) | Program cohorts (membership, not Pro) | 🟡 Phase 1 built, off until a build sets it; the first project is Hamilton flood coverage | `TEAM_PROJECTS_ENABLED` | `team-projects.md` |
+| **Team projects**: student teams on a partner's real project, by cohort (A16) | Program cohorts (membership, not Pro) | 🟡 Phases 1 and 2 built (the hub, shared code, the team's edits), off until a build sets it; the first project is Hamilton flood coverage | `TEAM_PROJECTS_ENABLED` | `team-projects.md` |
 | **Quiz Battle** | Candidates | ✅ live | — | `quiz-battle.md` |
 | **Concept Craft** | Candidates | ✅ live. Its relation labels are AI-written and not yet reviewed | — | `concept-craft.md` |
 | **Store** and Gem Shop | Candidates | ✅ live. Sells nothing; links to sellers | — | `store.md` |
@@ -446,16 +446,19 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
-- **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14).** Student teams working a
+- **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14; Phase 2 built 2026-12-14).** Student teams working a
   partner's real project, program → cohort → project, access by cohort membership through an invite
   code, never Pro, held by row-level security. Built: the model (`lib/teamProjects.ts`), the
   migration and its SQL tests, the cohort and project pages (Overview, Tasks, Code, Data,
   Deliverables, Team, Brief), and a **Code** view that is the PCPA workspace on files the team
   shares (`team_files`), whose import takes scripts and only data from a public source, logged in
   `public/SOURCES.md`. No brief or seed is committed; `quiz/scripts/team-seed.mjs` loads one kept
-  elsewhere. Next, Phase 2: task status, weekly updates, deliverable links, data request dates and
-  the lead mentor's milestone review, all written in the app (tables and policies exist). Later:
-  a teammate's edits shown while the Code view is open.
+  elsewhere. Phase 2 is the team's edits from the app (`components/team/TeamEdits.tsx`): task
+  status and assignees, the weekly update, deliverable links (and a mentor's and the lead
+  mentor's review steps), data request dates and milestones, which the team marks ready and only
+  the lead mentor records as reviewed by the partner. `20261216_team_projects_edits.sql` adds the
+  rules as triggers, each tested both ways in `supabase/tests/team_projects.sql`. Next: Phase 3,
+  the project's toolkit of Tools, and a teammate's edits shown while a view is open.
 
 - **L37: the CAS's new question formats (proposed 2026-12-12).** Since the October/November 2023
   exams the CAS sets seven item types (the SOBE): Multiple Choice, Multiple Selection, Point and

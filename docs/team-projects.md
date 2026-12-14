@@ -2,8 +2,8 @@
 
 Student teams working a partner's real project inside **Apply**: a program
 (CARE, the Community Actuarial Real-World Experience), its cohorts (Winter
-2027), and each cohort's projects, one team each. Phase 1, a read-only hub with
-the team's shared code, is built. The first project is Hamilton Flood Insurance
+2027), and each cohort's projects, one team each. Phase 1, the hub with the
+team's shared code, and Phase 2, the team's edits from the app, are built. The first project is Hamilton Flood Insurance
 Coverage and Affordability.
 
 Behind `TEAM_PROJECTS_ENABLED` (`lib/featureFlags.ts`, on with
@@ -44,6 +44,33 @@ reads every project's progress. Row-level security enforces all of it
   reviewed* or *releasable*, and the trigger records who and when.
 - Joining is `redeem_team_invite`, never an insert. The lead mentor then puts a
   student on a project.
+
+## The team's edits (Phase 2)
+
+Everything a team changes from the app is a popup over the view it belongs to
+(`components/team/TeamEdits.tsx`), opened from the row it changes. Each popup
+offers only what the viewer's role may do (`lib/teamProjects.ts` mirrors the
+database's rules) and saves one row through `teamWrites` in
+`hooks/useTeamProjects.ts`; the store changes only when the database takes the
+row, and a refusal is shown in the popup in the database's own words. Another
+team's project draws no edit control at all.
+
+| Record | Where | Who writes it |
+| --- | --- | --- |
+| A task's status and who is on it | Tasks, a task's title | The project's team and the lead mentor. An assignee must be on the team. |
+| This week's update (Done, Next, Blockers) | Team, *Post this week's update* | The team, once a week (dated by its Monday); only its author edits it. Mentors and the cohort read it; the cohort page tells a mentor whether each project's is in. |
+| A deliverable's link | Deliverables, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
+| A deliverable's status | the same popup | Mentor reviewed: the project's team mentor or the lead mentor. Partner reviewed and Releasable: the lead mentor only. |
+| A shared source's dates | Data, the source's row | The team: requested, received, working copies deleted, in that order. The status is read off the dates. |
+| A milestone's status | Overview, *Milestones* | The team marks one ready for review. Only the lead mentor (or a program admin) records the partner's review, with an optional link to its notes, and only they take it back. |
+
+The rules are `supabase/migrations/20261216_team_projects_edits.sql`: triggers
+that stamp who changed a task and who recorded a review, keep an update's week
+and author, reset a reviewed deliverable's status when its link changes, read a
+request's status off its dates and refuse a review from anyone but the lead
+mentor. `supabase/tests/team_projects.sql` tests each record both ways (who can
+write it and who can't); `e2e/team-projects.spec.ts` tests what each role is
+offered.
 
 ## The workspace (the Code view)
 
@@ -90,7 +117,5 @@ mentors by email among existing accounts. Tests use a made-up cohort
 
 ## Not built yet
 
-Phase 2: the team's edits from the app (task status and assignees, weekly
-updates, deliverable links, data request dates, milestone review). The tables
-and policies are in place; the views read them. Phase 3: a toolkit of the
-Tools a project uses.
+Phase 3: a toolkit of the Tools a project uses. Later: a teammate's edits shown
+while a view is open (today they arrive when the page is next loaded).

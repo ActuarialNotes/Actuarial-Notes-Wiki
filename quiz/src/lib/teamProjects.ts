@@ -181,11 +181,18 @@ export interface MilestoneState {
   projectId: string
   milestoneId: string
   status: MilestoneStatus
+  /** A link to the review's notes, set by the lead mentor. */
+  notesUrl?: string | null
+  /** Who recorded the partner's review, and when (the database stamps both). */
+  reviewedBy?: string | null
+  reviewedAt?: string | null
 }
 
 export interface TeamUpdate {
   id: string
   projectId: string
+  /** The account that posted it: only they edit it. */
+  authorId?: string | null
   author: string
   weekOf: string
   done: string
@@ -646,4 +653,127 @@ export function nextLine(milestones: TeamMilestone[], now: number): string {
   const next = nextMilestone(milestones, now)
   if (!next) return 'The term is over.'
   return `Next: ${next.milestone.title} · ${milestoneDate(next.milestone)} · ${relativeDays(next.days)}`
+}
+
+// ---------------------------------------------------------------------------
+// Phase 2: what the viewer may change, mirroring the database's rules
+// (supabase/migrations/20261216_team_projects_edits.sql). The database decides;
+// these only keep the screens from offering a change it would refuse.
+
+/** The cohort's lead mentor or a program admin: who records a partner's review. */
+export function isCohortAdmin(memberships: TeamMembership[], userId: string, cohortId: string): boolean {
+  return membershipsIn(memberships, userId, cohortId).some(m => m.role === 'lead-mentor' || m.role === 'program-admin')
+}
+
+/** The project's own team mentor, or the cohort's lead mentor or a program admin. */
+export function isProjectMentor(memberships: TeamMembership[], userId: string, project: Pick<TeamProject, 'id' | 'cohortId'>): boolean {
+  return isCohortAdmin(memberships, userId, project.cohortId)
+    || membershipsIn(memberships, userId, project.cohortId).some(m => m.role === 'team-mentor' && m.projectId === project.id)
+}
+
+/** The project's team, the people a task can be assigned to. */
+export function projectTeam(memberships: TeamMembership[], projectId: string): TeamMembership[] {
+  return memberships.filter(m => m.projectId === projectId && (m.role === 'student' || m.role === 'team-mentor'))
+}
+
+export const TASK_STATUSES: readonly TaskStatus[] = ['not-started', 'in-progress', 'done', 'dropped']
+
+/** A link the database keeps: https only. Leading and trailing spaces aside. */
+export function isLink(url: string): boolean {
+  const u = url.trim()
+  if (!/^https:\/\//i.test(u)) return false
+  try { return !!new URL(u).hostname } catch { return false }
+}
+
+// Weekly updates
+
+/** The Monday that starts `now`'s week, as an ISO date: what an update is dated by. */
+export function weekStart(now: number): string {
+  const d = new Date(now)
+  const back = (d.getDay() + 6) % 7
+  return localDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() - back, 12).getTime())
+}
+
+/** This week's update for the project, if one is posted. */
+export function thisWeeksUpdate(state: TeamState, projectId: string, now: number): TeamUpdate | null {
+  const week = weekStart(now)
+  return state.updates.find(u => u.projectId === projectId && u.weekOf === week) ?? null
+}
+
+/** Whether the viewer may edit an update: only the account that posted it. */
+export function canEditUpdate(update: TeamUpdate, userId: string): boolean {
+  return !!update.authorId && update.authorId === userId
+}
+
+/** The cohort card's line for a mentor: this week's update, or that there is none. */
+export function updateLine(state: TeamState, projectId: string, now: number): string {
+  const update = thisWeeksUpdate(state, projectId, now)
+  if (!update) return 'No update this week'
+  const blockers = update.blockers.trim() ? ' · Blockers' : ''
+  return `Update posted · ${milestoneDate({ date: update.weekOf, week: true })}${blockers}`
+}
+
+// Deliverables
+
+/**
+ * The statuses the viewer may move a deliverable to from `current`. The lead
+ * mentor and program admins: any. The team mentor: Draft and Mentor reviewed,
+ * and nothing once the partner has reviewed it. A student: none (a link
+ * changes, the status doesn't).
+ */
+export function deliverableMoves(current: DeliverableStatus, mentor: boolean, admin: boolean): DeliverableStatus[] {
+  const all: DeliverableStatus[] = ['draft', 'mentor-reviewed', 'partner-reviewed', 'releasable']
+  if (admin) return all.filter(s => s !== current)
+  if (!mentor || current === 'partner-reviewed' || current === 'releasable') return []
+  return (['draft', 'mentor-reviewed'] as DeliverableStatus[]).filter(s => s !== current)
+}
+
+/** Whether a new link sends the deliverable back to Draft (a reviewed one, changed by anyone but the lead mentor). */
+export function linkResetsReview(current: DeliverableStatus | undefined, admin: boolean): boolean {
+  return !admin && !!current && current !== 'draft'
+}
+
+// Data requests
+
+/** What the dates make the request: the database reads its status off them the same way. */
+export function requestStatus(dates: { requestedOn: string | null; receivedOn: string | null; deletedOn: string | null }): DataRequestStatus {
+  return dates.deletedOn ? 'deleted' : dates.receivedOn ? 'received' : 'requested'
+}
+
+/** Why a request's dates can't be saved, or null when they can. */
+export function requestDatesError(dates: { requestedOn: string | null; receivedOn: string | null; deletedOn: string | null }): string | null {
+  const { requestedOn, receivedOn, deletedOn } = dates
+  if (!requestedOn) return receivedOn || deletedOn ? 'Add the date it was requested first.' : 'Add the date it was requested.'
+  if (receivedOn && receivedOn < requestedOn) return 'It can\'t arrive before it was requested.'
+  if (deletedOn && !receivedOn) return 'Add the date it arrived first.'
+  if (deletedOn && receivedOn && deletedOn < receivedOn) return 'It can\'t be deleted before it arrived.'
+  return null
+}
+
+// Milestones
+
+export const MILESTONE_STATUS_LABEL: Record<MilestoneStatus, string> = {
+  upcoming: 'Upcoming',
+  ready: 'Ready for review',
+  reviewed: 'Reviewed',
+}
+
+export function milestoneState(state: TeamState, projectId: string, milestoneId: string): MilestoneState | null {
+  return state.milestones.find(m => m.projectId === projectId && m.milestoneId === milestoneId) ?? null
+}
+
+/** The milestone's status for the project: Upcoming until the team or the lead mentor moves it. */
+export function milestoneStatus(state: TeamState, projectId: string, milestoneId: string): MilestoneStatus {
+  return milestoneState(state, projectId, milestoneId)?.status ?? 'upcoming'
+}
+
+/**
+ * The statuses the viewer may move a milestone to. The team marks one ready
+ * (or takes that back); only the lead mentor or a program admin records the
+ * partner's review, or takes a review back.
+ */
+export function milestoneMoves(current: MilestoneStatus, canEdit: boolean, admin: boolean): MilestoneStatus[] {
+  if (admin) return (['upcoming', 'ready', 'reviewed'] as MilestoneStatus[]).filter(s => s !== current)
+  if (!canEdit || current === 'reviewed') return []
+  return current === 'ready' ? ['upcoming'] : ['ready']
 }

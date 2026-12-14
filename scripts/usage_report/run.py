@@ -74,6 +74,7 @@ def main() -> None:
     ap.add_argument("--start")
     ap.add_argument("--end", help="last day, YYYY-MM-DD (default: today in the configured time zone)")
     ap.add_argument("--out", help="output directory (default: usage-reports/<end>)")
+    ap.add_argument("--exec-notes", help="HTML fragment: the executive edition's 'What to do next'")
     ap.add_argument("--notes", help="HTML fragment for the 'what changed and what to do' section")
     ap.add_argument("--previous", help="a previous report.html (e.g. the published page) or figures.json")
     ap.add_argument("--from-data", help="re-render from a saved data.json instead of pulling")
@@ -99,6 +100,8 @@ def main() -> None:
     F["checks"] = figures.checks(F["scalars"], prev)
     F["facts"] = figures.auto_facts(F, blob)
     (out / "report.html").write_text(render.render(F, notes, now.strftime("%Y-%m-%d %H:%M %Z")))
+    exec_notes = Path(a.exec_notes).read_text() if a.exec_notes else ""
+    (out / "brief.html").write_text(render.render_exec(F, exec_notes, now.strftime("%Y-%m-%d %H:%M %Z")))
     print(f"Wrote {out / 'report.html'}", file=sys.stderr)
     if a.previous:
         md = diff(prev, F["scalars"])

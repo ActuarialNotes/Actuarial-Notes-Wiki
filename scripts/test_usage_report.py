@@ -191,6 +191,11 @@ class Compute(unittest.TestCase):
         self.assertEqual(a([("5", "2026-10-27")], "2026-09-15", 0, "2026-12-13"), "CAS closer")   # past exam only
         self.assertTrue(all(w.get("archetype") in figures.ARCHETYPES for w in self.F["watchlist"] if w["tags"] != ["Paying"] or w["created"]))
 
+    def test_brief(self):
+        page = render.render_exec(self.F, "<ol><li>Act.</li></ol>", "now")
+        self.assertEqual(page.count('class="act"'), 3)
+        self.assertIn("Act.", page)
+
     def test_weekly_funnel(self):
         w = self.F["weekly_funnel"][0]
         self.assertEqual((w["monday"], w["new"], w["quiz"], w["answered"], w["returned"]), ("2026-10-26", 10, 4, 2, 0))

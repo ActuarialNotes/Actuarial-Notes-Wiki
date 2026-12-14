@@ -288,7 +288,7 @@ def swimlanes(rows: list[dict], end: str) -> str:
     for r in rows:
         pct = f", {round(100*r['correct']/r['answers'])}% right" if r["answers"] else ""
         label = (f'<div class="lane-head"><span><b>{esc(r["masked"])}</b> <code>{r["uid"]}</code></span>'
-                 f'<span class="lane-sum">{n(r["answers"])} answers{pct} · {plural(len(r["active"]), "active day")} · last {fmt_day(r["last"], False)}</span></div>')
+                 f'<span class="lane-sum">{n(r["answers"])} answers saved{pct} · {plural(len(r["active"]), "active day")} · last {fmt_day(r["last"], False)}</span></div>')
         g = [f'<svg viewBox="0 0 {W} {H}" class="chart lane" role="img" aria-label="Journey of {esc(r["masked"])}">']
         for tk in ticks:
             xx = x(tk.isoformat())
@@ -533,7 +533,8 @@ def funnel_weeks(F: dict, N: int = 8) -> str:
     return ("<h3>New visitors, week by week</h3>"
             '<p class="small muted">People per week (from Monday): first visits, first quizzes (with the share of that week\'s new people), '
             "people who answered a question and people who came back on a later day. The last two include earlier visitors active that week, "
-            "so they aren't a share of the week's new people. The last week is partial.</p>"
+            "so they aren't a share of the week's new people. The last week is partial. "
+            "A week with far more new visitors than usual and no more quizzes is a bot, as on Dec 9–10 2026.</p>"
             + table(["Week of", "New", "First quiz", "Answered", "Came back"], body))
 
 
@@ -627,8 +628,10 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
     jrows = journey_rows(F)
     lane_rows = [r for r in jrows if r["answers"] or len(r["active"]) > 1]
     quiet = [r for r in jrows if r not in lane_rows]
-    quiet_line = (f"<p class=\"small muted\">{plural(len(quiet), 'more account')} signed up and did nothing else: "
-                  + ", ".join(f"{esc(r['masked'])} ({fmt_day(r['created'], False)})" for r in quiet) + ".</p>") if quiet else ""
+    paying_uids = {p["uid"] for p in F["paying"]}
+    quiet_line = (f"<p class=\"small muted\">{plural(len(quiet), 'more account')} signed up and practised nothing since: "
+                  + ", ".join(f"{esc(r['masked'])} ({fmt_day(r['created'], False)}{', paying' if r['uid'] in paying_uids else ''})"
+                              for r in quiet) + ".</p>") if quiet else ""
     paying = "".join(
         f"<li>A paying subscriber (<code>{p['uid']}</code>) renews {fmt_day(p['period_end'])}" +
         (" and has answered no questions." if not next((r["answers"] for r in F["account_rows"] if r["uid"] == p["uid"]), 0) else ".") + "</li>"
@@ -700,7 +703,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
 
 <section id="journeys">
   <h2>3. Account journeys</h2>
-  <p>Every reader account active in the window, one line each, most answers first. Guests can't be followed one by one: GA4 doesn't link a browser's visits to a person.</p>
+  <p>Every reader account active in the window, one line each, most answers first. Answers here are the ones saved to the account, so they run lower than the Watchlist's finished-quiz questions wherever an account practised during the Nov 30–Dec 7 gap. Guests can't be followed one by one: GA4 doesn't link a browser's visits to a person.</p>
   <div class="legend">
     <span><svg width="14" height="14" class="sw"><circle cx="7" cy="7" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/></svg>Signed up</span>
     <span><svg width="16" height="16" class="sw"><circle cx="8" cy="8" r="7" fill="var(--accent)"/></svg>Practised (size = questions answered)</span>
@@ -755,3 +758,118 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
   </details>
 </section>
 </main>"""
+
+
+# ── the executive edition ─────────────────────────────────────────────────────
+# Three graphics in a situation → complication → resolution story (Minto's SCR):
+# where we are, what stands in the way, what to do next. The numbers are the
+# detailed report's; the actions are the one hand-written part (--exec-notes).
+
+def _hbars(rows: list[tuple[str, float, str]], W: int = 760, rh: int = 34, label_w: int = 230,
+           colour: str = "var(--fg)", soft: set | None = None) -> str:
+    """Horizontal bars: (label, value 0..1 of the widest, text at the bar's end)."""
+    soft = soft or set()
+    H = len(rows) * rh + 6
+    pw = W - label_w - 190
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" class="chart">']
+    for k, (label, v, txt) in enumerate(rows):
+        y = 4 + k * rh
+        w = max(pw * v, 3)
+        fill = "var(--accent-soft)" if label in soft else colour
+        s.append(f'<text x="{label_w-12}" y="{y+rh/2+1:.1f}" class="tick" text-anchor="end" style="font-size:13px">{esc(label)}</text>'
+                 f'<rect x="{label_w}" y="{y+5}" width="{w:.1f}" height="{rh-12}" rx="4" fill="{fill}"/>'
+                 f'<text x="{label_w+w+8:.1f}" y="{y+rh/2+1:.1f}" class="val" style="font-size:13px">{txt}</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def exec_weeks_chart(F: dict, N: int = 10) -> str:
+    weeks = F.get("weekly_engaged", [])[-N:]
+    if not weeks:
+        return ""
+    W, H, L, B, T = 760, 230, 40, 40, 24
+    mx = max(v for _w, v in weeks) or 1
+    mx = ((mx // 50) + 1) * 50
+    pw, ph = W - L - 10, H - B - T
+    bw = pw / len(weeks)
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Engaged people per week" class="chart">']
+    for v in range(0, mx + 1, 50):
+        y = T + ph - ph * v / mx
+        s.append(f'<line x1="{L}" x2="{W-10}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
+                 f'<text x="{L-6}" y="{y+4:.1f}" class="tick" text-anchor="end">{v}</text>')
+    for k, (wk, v) in enumerate(weeks):
+        monday = dt.date.fromisocalendar(int(wk[:4]), int(wk[4:]), 1)
+        x, w = L + k * bw + bw * 0.18, bw * 0.64
+        y = T + ph - ph * v / mx
+        last = k == len(weeks) - 1
+        s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{T+ph-y:.1f}" rx="3" '
+                 f'fill="{"var(--accent-soft)" if last else "var(--fg)"}"><title>Week of {monday:%b %-d}: {v}</title></rect>'
+                 f'<text x="{x+w/2:.1f}" y="{y-6:.1f}" class="val" text-anchor="middle" style="font-size:12px">{v}</text>'
+                 f'<text x="{x+w/2:.1f}" y="{H-B+18}" class="tick" text-anchor="middle">{monday:%b %-d}</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def render_exec(F: dict, actions_html: str = "", generated: str = "") -> str:
+    S = F["scalars"]
+    weeks = F.get("weekly_engaged", [])
+    full = weeks[-11:-1] if len(weeks) > 1 else weeks       # the last week is partial: compare full weeks
+    first, last = (full[0][1], full[-1][1]) if full else (0, 0)
+    ladder = [("Engaged on the site", S["engaged"]), ("Opened a quiz", S["first_quiz"]),
+              ("Created an account", S["accounts_created"]),
+              ("Practised on 2+ days", S["accounts_practised_2plus_days"]), ("Paying", S["paying_subscribers"])]
+    top = ladder[0][1] or 1
+    funnel = _hbars([(a, v / top, f'<tspan font-weight="700">{n(v)}</tspan>'
+                      + (f' · {v*100/top:.1f}%' if k else "")) for k, (a, v) in enumerate(ladder)])
+    buckets = [b for b in F.get("by_sitting", []) if b["eligible"]]
+    timing = _hbars([(b["label"], (b["practised_later"] / b["eligible"]),
+                      f'<tspan font-weight="700">{b["practised_later"]} of {b["eligible"]}</tspan> practised again')
+                     for b in buckets], colour="var(--good)")
+    paying = S["paying_subscribers"]
+    practised = S["accounts_practised_2plus_days"]
+    recent = sorted(v for _w, v in full[-6:]) or [0]
+    typical = int(round(recent[len(recent) // 2], -1))
+    cas = sum(1 for p in F.get("archetype_points", []) if p["paying"] and p["archetype"] == "CAS closer")
+    if paying and cas == paying:
+        pay_line = (", both" if paying == 2 else ", all") + " CAS closers: CAS or DISC candidates who signed up within weeks of their exam"
+    else:
+        pay_line = f", {cas} of them CAS closers" if cas else ""
+    by = {b["label"]: b for b in F.get("by_sitting", [])}
+    near = [by[k] for k in ("Within 2 weeks", "2 weeks to 2 months") if k in by]
+    far = by.get("More than 2 months")
+    timing_line = (f'Of the accounts that signed up within two months of their exam, {sum(b["practised_later"] for b in near)} of '
+                   f'{sum(b["eligible"] for b in near)} came back to practise. Of those who signed up more than two months out, '
+                   f'{far["practised_later"] if far else 0} of {far["eligible"] if far else 0} did.')
+    css = (Path(__file__).parent / "report.css").read_text()
+    window = f'{fmt_day(F["start"], False)} – {fmt_day(F["end"], False)}'
+    actions = actions_html.strip() or '<p class="muted">No actions written for this edition. Pass them with <code>--exec-notes</code>.</p>'
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usage in brief</title><style>{css}{EXTRA_CSS}
+.exec main{{max-width:820px}} .act{{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:40px 0 4px}}
+.exec h2{{font-size:24px;line-height:1.25;margin:0 0 10px}} .exec .lede{{font-size:17px;line-height:1.55}}
+.exec .figure{{margin:18px 0 6px}} .exec ol li{{margin:10px 0;line-height:1.5}}
+</style></head><body class="exec"><main>
+<header>
+  <div class="eyebrow">Usage in brief · {window} · generated {esc(generated)}</div>
+  <h1>Who pays, and what to do next</h1>
+  <p class="muted">The short version of the usage report: three pictures and what they mean. People are real readers, with bots and the team taken out.</p>
+</header>
+
+<div class="act">1 · Situation</div>
+<h2>People are finding the notes: about {typical} engaged people a week.</h2>
+<p class="lede">{n(S["engaged"])} people engaged with the site since {fmt_day(F["start"], False)}. Ten full weeks ago it was {first} a week; last week it was {last}. More than half of them arrive from Google search.</p>
+<div class="figure"><div class="legend"><span><i style="background:var(--fg)"></i>Engaged people per week</span><span><i style="background:var(--accent-soft)"></i>This week so far</span></div>{exec_weeks_chart(F)}</div>
+
+<div class="act">2 · Complication</div>
+<h2>Very few readers become practising customers: {paying} of {n(S["engaged"])}.</h2>
+<p class="lede">Reading is where most people stop. About one in five opens a quiz, {S["accounts_created"]} have made an account, and {practised} practised on more than one day. {paying} pay{pay_line}.</p>
+<div class="figure">{funnel}<p class="small muted">The first two steps are GA4's people (browsers), the rest are accounts in the database. Each share is of everyone engaged.</p></div>
+
+<div class="act">3 · Resolution</div>
+<h2>Timing decides it: catch people within two months of their exam.</h2>
+<p class="lede">{timing_line} The people who pay are the ones studying now, so the work is to be in front of them at that moment.</p>
+<div class="figure">{timing}<p class="small muted">Accounts created since {fmt_day(F["start"], False)}, by how far off the exam they set was when they signed up. Small numbers: a direction, not a rate.</p></div>
+<h3>What to do next</h3>
+{actions}
+<p class="small muted" style="margin-top:40px">The full report, with every figure, the watchlist and how each number is made, is the detailed edition.</p>
+</main></body></html>"""

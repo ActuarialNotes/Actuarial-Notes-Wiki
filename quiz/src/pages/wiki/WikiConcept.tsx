@@ -19,6 +19,8 @@ import { findSyllabiForConcept } from '@/lib/conceptMatch'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
+import { useFactCheckLayer } from '@/hooks/useFactCheckLayer'
+import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { ListenView } from '@/components/wiki/ListenView'
 import { LevelSquare } from '@/components/LevelSquare'
 import { ConceptLevelButton, useConceptLevel } from '@/components/learn/ConceptLevelButton'
@@ -152,6 +154,14 @@ export default function WikiConcept() {
   const questionCount = useConceptQuestionCount(status === 'ready' ? conceptName : null)
   // How often the past papers tested it and what the examiners said: a row of More.
   const pastPapers = usePastPapers(status === 'ready' ? conceptName : null, guide?.syllabus.fileName)
+  // Fact Check on the page: the article's text marked by its record, the strip
+  // held above the fixed foot (components/wiki/FactCheckLayer.tsx).
+  const factCheck = useFactCheckLayer({
+    content: FACT_CHECK_UI_ENABLED ? content : null,
+    contentPath: `Concepts/${conceptName}.md`,
+    contentName: conceptName,
+    className: 'sticky mt-4 border-t bottom-[var(--action-bar-height,0px)] bg-[hsl(var(--ground))]',
+  })
   const footRef = useRef<HTMLDivElement>(null)
   const hasFoot = !!questionCount
   useActionBarHeight(footRef, hasFoot)
@@ -176,6 +186,7 @@ export default function WikiConcept() {
             <ConceptMoreButton
               entry={conceptEntry}
               content={content}
+              factCheckInPage
               rows={close => (
                 <>
                   <MoreRow icon={<Headphones />} pressed={listen} onClick={() => { setListen(v => !v); close() }}>
@@ -223,14 +234,18 @@ export default function WikiConcept() {
           {listen ? (
             <ListenView markdown={content} recordingFor={conceptName} />
           ) : (
-            <WikiArticle
-              markdown={content}
-              sourcePath={`Concepts/${conceptName}.md`}
-              // Section headings pin just under the floating search bar.
-              stickyHeadings
-              onWikiLink={standalonePage.onWikiLink}
-              className="[--sticky-heading-bg:hsl(var(--ground))] [--sticky-heading-top:var(--floating-search-height,0px)]"
-            />
+            <div data-fact-check-page={`Concepts/${conceptName}.md`}>
+              <WikiArticle
+                markdown={content}
+                sourcePath={`Concepts/${conceptName}.md`}
+                // Section headings pin just under the floating search bar.
+                stickyHeadings
+                onWikiLink={standalonePage.onWikiLink}
+                className="[--sticky-heading-bg:hsl(var(--ground))] [--sticky-heading-top:var(--floating-search-height,0px)]"
+                factCheckMarks={factCheck.marks}
+              />
+              {factCheck.strip}
+            </div>
           )}
         </div>
       )}

@@ -4,6 +4,8 @@ import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { recallPageScroll, rememberPageScroll } from '@/lib/pageScrollMemory'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
+import { useFactCheckLayer } from '@/hooks/useFactCheckLayer'
+import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { usePastPapers } from '@/hooks/usePastPapers'
 import { extractImages } from '@/lib/wikiMarkdown'
 import { ResourceReferenceCard } from '@/components/wiki/ResourceReferenceCard'
@@ -230,6 +232,16 @@ export function ConceptPagePanel({
   }, [content, entry.kind])
 
   const sourcePath = entryRefToRepoPath(entry)
+  // Fact Check on the page: the article's text marked by its record, with the
+  // strip a row of its own under the header, outside the scroller, so a pane
+  // at half height still shows it (components/wiki/FactCheckLayer.tsx).
+  const factCheck = useFactCheckLayer({
+    content: entry.kind !== 'guide' && FACT_CHECK_UI_ENABLED ? content : null,
+    contentPath: sourcePath,
+    contentName: entry.name,
+    prepare: entry.kind === 'resource' ? preprocessResourceMarkdown : undefined,
+    className: `relative mt-0 shrink-0 border-b border-t-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-4 sm:px-6'}`,
+  })
   // A resource's header names the document by its own title, not the vault's
   // file name ("A First Course in Probability (Ross - 2019)" was cut off at the
   // bracket on a phone).
@@ -257,6 +269,7 @@ export function ConceptPagePanel({
             entry={entry}
             content={content}
             levelRow={entry.kind === 'concept'}
+            factCheckInPage
             rows={close => (
               <>
                 <MoreRow
@@ -324,6 +337,8 @@ export function ConceptPagePanel({
       </div>
       )}
 
+      {!listenView && content !== null && factCheck.strip}
+
       {/* Body — overflow-y:scroll (not auto) keeps this a scroll container even when
           content is short, so overscroll-contain traps wheel events and the dashboard
           behind never scrolls. Scrollbar is hidden via CSS. */}
@@ -333,6 +348,7 @@ export function ConceptPagePanel({
         // The body is one math-focus scope: tapping any equation on the page
         // steps through all of them. See lib/mathFocus.ts.
         data-math-scope=""
+        data-fact-check-page={sourcePath}
         className={`flex-1 min-h-0 w-full overflow-y-scroll overscroll-contain px-4 sm:px-6 pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] ${focusMode ? 'max-w-4xl mx-auto' : ''} ${listenView ? 'pt-0' : 'pt-4'}`}
       >
         {status === 'loading' && (
@@ -390,6 +406,7 @@ export function ConceptPagePanel({
                   onOpenLink(ref)
                   return true
                 }}
+                factCheckMarks={factCheck.marks}
               />
             </>
           )

@@ -233,7 +233,39 @@ Where the way in sits depends on the surface:
   menu (`components/wiki/ConceptPagePanel.tsx`), a check mark with the current
   verdict as a tinted pill beside it. The standalone `/wiki/concept/…` and
   `/wiki/resource/…` pages, which have no action menu, keep the badge in the
-  title row.
+  title row. On a concept, in the reader and on its own page, the row turns on
+  **Fact Check on the page** (below) instead, and the record opens from its ⓘ.
+
+### Fact Check on the page
+
+A verdict covers a whole page, and one edit turns the whole page *Re-check
+needed*. With the more menu's **Fact Check** row on, the article's own text is
+marked instead (`lib/factCheckMarks.ts`, `hooks/useFactCheckMarks.ts`,
+`components/wiki/FactCheckLayer.tsx`; one switch for every page, kept in the
+browser, `stores/factCheckMarks.ts`):
+
+- **Green, Checked**: on the page when it was last checked, and still there.
+- **Yellow, Not checked**: written after that check; or the whole page when no
+  check covers every sentence (`unverified`, `in_review`), or when the checked
+  version can't be loaded.
+- **Red, Open issue**: a sentence an open finding is about.
+
+For a `stale` page the checked version is the file at the first parent of the
+first commit after `last_checked` (the commit list *Edited since the check*
+already fetches, then raw.githubusercontent.com). A word of the page now counts
+as checked when some run of five words around it, compared without case or
+punctuation, is on the checked version too: an inserted word, a changed figure or
+a new heading fails that, and a sentence moved from one paragraph to another
+passes. A finding is placed on the sentences holding a fragment its `locus`
+quotes, else on sentences of six or more words mostly made of its `claim`'s
+words; an answerability gap (`locus: answerability record`) is about something
+the page lacks and is never placed. A finding nothing matches is not guessed at:
+the strip counts it and points to the record. The marks are offsets into
+`articleSource` (`lib/articleSource.ts`, what `WikiArticle` parses), wrapped by
+a remark plugin, so math, links and callouts keep working. A tap on marked text
+says why it has its colour, in the strip at the foot of the page (a row under the
+header in the reader), beside an ⓘ that opens the full record and an × that
+turns the marks off.
 - **Questions** — two ways in, because a question is met at two moments. The
   badge on the explanation panel (`ExplanationPanel`, on the question page and the
   other surfaces outside a quiz; a quiz's own feedback no longer carries it)

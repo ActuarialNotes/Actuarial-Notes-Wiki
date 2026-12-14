@@ -2801,3 +2801,31 @@ summary .katex-display,
   .done-reveal .done-strike.line-through { animation: none; }
   .done-reveal .done-strike.line-through { background-size: 100% 1.5px; }
 }
+
+/* ── Fact Check on the page ────────────────────────────────────────────────
+   The article's text marked by its fact-check record (lib/factCheckMarks.ts,
+   components/wiki/FactCheckLayer.tsx): green checked, yellow not checked since
+   it was written, red under an open issue. A highlighter's stroke, so the text
+   reads in its own colour; green the faintest, since the eye should go to what
+   still needs a check. */
+.fact-check-marks .fc-mark {
+  color: inherit;
+  border-radius: 2px;
+  padding: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+}
+.fc-checked { background: rgb(34 197 94 / 0.13); }
+.fc-changed { background: rgb(234 179 8 / 0.38); }
+.fc-issue {
+  background: rgb(239 68 68 / 0.30);
+  text-decoration: underline wavy rgb(239 68 68);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.dark .fc-checked { background: rgb(34 197 94 / 0.16); }
+.dark .fc-changed { background: rgb(234 179 8 / 0.42); }
+.dark .fc-issue { background: rgb(239 68 68 / 0.34); }
+div.fc-mark { display: block; padding: 0.25em 0; }
+.fc-swatch { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 3px; }

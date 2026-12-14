@@ -14,6 +14,7 @@ export function ConceptMoreButton({
   content,
   rows,
   levelRow,
+  factCheckInPage,
   className,
 }: {
   entry: WikiEntryRef
@@ -22,6 +23,8 @@ export function ConceptMoreButton({
   rows?: (close: () => void) => ReactNode
   /** Lead the menu with the reader's level (a header with no level button). */
   levelRow?: boolean
+  /** The page marks its text by Fact Check: the row turns the marks on and off. */
+  factCheckInPage?: boolean
   className?: string
 }) {
   const ref = useRef<HTMLButtonElement>(null)
@@ -65,6 +68,7 @@ export function ConceptMoreButton({
         content={content}
         rows="more"
         levelRow={levelRow}
+        factCheckInPage={factCheckInPage}
         leading={rows?.(close)}
       />
     </>

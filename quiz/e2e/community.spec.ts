@@ -174,17 +174,17 @@ test.describe('community', () => {
     await expect(popup).toContainText('Free')
   })
 
-  test('follows an event and a group, and puts them on a calendar', async ({ page }) => {
+  test('replies to an event, follows a group, and puts them on a calendar', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/community?tab=events')
     await expect(page.getByRole('region', { name: 'Following' })).toHaveCount(0)
 
-    // Follow one event; its popup offers the calendars. With no city, in-person events are folded.
+    // Reply Going to one event; its popup offers the calendars. With no city, in-person events are folded.
     await page.getByRole('button', { name: /^In person/ }).click()
     await page.getByTestId('community-event').filter({ hasText: 'Seminar on Reinsurance' }).first().click()
     const popup = page.getByRole('dialog', { name: /Seminar on Reinsurance/ })
-    await popup.getByTestId('community-follow').click()
-    await expect(popup.getByTestId('community-follow')).toHaveAttribute('aria-pressed', 'true')
+    await popup.getByTestId('community-rsvp-going').click()
+    await expect(popup.getByTestId('community-rsvp-going')).toHaveAttribute('aria-checked', 'true')
     await popup.getByTestId('community-add-calendar').click()
     const choices = popup.getByTestId('community-calendar-choices')
     await expect(choices.getByRole('link', { name: 'Google Calendar' })).toHaveAttribute('href', /calendar\.google\.com.*dates=20270601%2F20270604/)
@@ -195,6 +195,7 @@ test.describe('community', () => {
 
     const following = page.getByRole('region', { name: 'Following' })
     await expect(following.getByTestId('community-event')).toHaveCount(1)
+    await expect(following.getByTestId('community-event')).toContainText('Going')
 
     // Follow a group: its meetings join Following on Events.
     await page.getByRole('tab', { name: 'Groups' }).click()
@@ -211,5 +212,41 @@ test.describe('community', () => {
     const all = page.waitForEvent('download')
     await page.getByTestId('community-following-calendar').click()
     expect((await all).suggestedFilename()).toBe('actuarial-events-i-follow.ics')
+  })
+
+  test('shows your calendar, a group’s, and filters by reply', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=calendar')
+    const calendar = page.getByTestId('community-calendar')
+    await expect(calendar).toContainText('Reply to an event or follow a group')
+
+    // Interested in the Seminar on Reinsurance: your calendar opens on its month, its days ringed.
+    await page.getByRole('tab', { name: 'Events' }).click()
+    await page.getByRole('button', { name: /^In person/ }).click()
+    await page.getByTestId('community-event').filter({ hasText: 'Seminar on Reinsurance' }).first().click()
+    await page.getByRole('dialog', { name: /Seminar on Reinsurance/ }).getByTestId('community-rsvp-interested').click()
+    await page.keyboard.press('Escape')
+    await page.getByRole('tab', { name: 'Calendar' }).click()
+    await expect(page.getByTestId('community-calendar-month')).toHaveText('June 2027')
+    await expect(page.locator('[data-testid="community-calendar-day"][data-mark="interested"]')).toHaveCount(3)
+    await expect(calendar.getByTestId('community-event')).toContainText('Interested')
+
+    // A day tapped lists its events; the reply filter narrows the calendar.
+    await page.locator('[data-day="2027-06-02"]').click()
+    await expect(calendar.getByRole('heading', { name: /Wednesday, June 2/ })).toBeVisible()
+    await page.getByTestId('community-calendar-rsvp').getByRole('radio', { name: /^Interested/ }).click()
+    await expect(page).toHaveURL(/rsvp=interested/)
+    await expect(calendar.getByTestId('community-event')).toHaveCount(1)
+
+    // A group's calendar, from its popup.
+    await page.getByRole('tab', { name: 'Groups' }).click()
+    await page.getByRole('button', { name: /^In person/ }).click()
+    await page.getByTestId('community-group').filter({ hasText: 'Chicago Actuarial Association' }).first().click()
+    await page.getByRole('dialog', { name: 'Chicago Actuarial Association' }).getByTestId('community-group-view-calendar').click()
+    await expect(page).toHaveURL(/cal=chicago-actuarial-association/)
+    await expect(page).not.toHaveURL(/rsvp=/)
+    await expect(page.getByTestId('community-calendar-source').getByRole('radio', { name: 'CAA' })).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('community-calendar-month')).toHaveText('May 2027')
+    await expect(page.locator('[data-day="2027-05-11"]')).toHaveAttribute('data-mark', 'event')
   })
 })

@@ -8,7 +8,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3700e95d75a937d983be9d49a45a3f2905310dc1b68e8d0c493edc3fcd0835fc
+  content_hash: sha256:13dac6e8154671655947ac565c9fc3d165858a8610abff5c506550e3d9b5a6b0
   sources: []
   open_findings: 0
   open_critical: 0
@@ -68,10 +68,43 @@ The change $\Delta T$ is computed for each model of an ensemble of climate model
 > - The scaling factor is $1.07^{2.5} = 1.184$.
 > - The projected intensity is $45 \times 1.184 = 53.3$ mm/h, 18% more than the historical value.
 
+### Choosing the projection period
+
+The future period is set by the asset's life. In ClimateData.ca's worked example, an asset built in 2020 with a 50-year design life ends its life around 2070, so the future temperature is the 30-year mean for 2061–2090, which brackets 2070. The historical temperature is the 30-year mean centred on the middle of the years of rainfall records behind the historical curve. $\Delta T$ is the difference between the two for each climate model and emissions scenario.
+
+> [!example]- A culvert is built in 2030 with a 50-year design life. Which 30-year period gives its future temperature? {Example}
+> - Its life ends around $2030 + 50 = 2080$.
+> - A 30-year period bracketing 2080 is 2071–2100.
+
+### Summarising an ensemble
+
+Each climate model gives its own $\Delta T$, so each gives its own future intensity. ClimateData.ca's example summarises them for each scenario by percentiles, such as the 10th, 50th and 90th, and suggests the upper end of the high-emissions (RCP 8.5) results where the consequences of failure are severe.
+
+> [!example]- What is the median projected intensity from these five models? {Example}
+> The historical 1-in-100 year 1-hour intensity is 45 mm/h. Five climate models project these temperature changes for 2061–2090 under one scenario:
+>
+> | Model | $\Delta T$ (°C) | $R_P$ (mm/h) |
+> | :--- | ---: | ---: |
+> | 1 | 1.8 | 50.8 |
+> | 2 | 2.2 | 52.2 |
+> | 3 | 2.5 | 53.3 |
+> | 4 | 3.0 | 55.1 |
+> | 5 | 3.6 | 57.4 |
+>
+> > [!answer]-
+> > - Each $R_P$ is $45 \times 1.07^{\Delta T}$, so model 1's is $45 \times 1.07^{1.8} = 50.8$ mm/h.
+> > - The median of five sorted values is the third, $53.3$ mm/h.
+> > - The highest, $57.4$ mm/h, is 28% above the historical intensity.
+
+### Quantile matching
+
+Temperature scaling is one of two methods in Western University's [[IDF_CC Tool (Western University - 2026)|IDF_CC tool]]. The other, Equidistant Quantile Matching, takes the change in a climate model's distribution of annual maximum rainfall between its baseline and future periods and applies it to the observed sub-daily annual maxima.
+
 > [!trap] A return period is not a schedule
 > A 1-in-25 year rainfall does not come every 25 years. It has a 4% chance in each year, so it can happen in two years running or not at all in 30 years.
 
 ## Sources
 
 - [[IDF Data and Climate Change (ClimateData.ca - 2025)]]
+- [[IDF_CC Tool (Western University - 2026)]]
 - [IDF Curves 101 (ClimateData.ca)](https://climatedata.ca/resource/idf-curves-101/), read 2026-12-14.

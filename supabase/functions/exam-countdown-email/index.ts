@@ -124,7 +124,11 @@ const EXAM_LABEL_EXCEPTIONS: Record<string, string> = {
 function examLabel(key: string): string {
   const named = EXAM_LABEL_EXCEPTIONS[key]
   if (named) return named
-  return `Exam ${key.replace(/^(CAS|CIA|FSA)-/, '')}`
+  const code = key.replace(/^(CAS|CIA|FSA)-/, '')
+  // A CIA module (ACIA-M1, PC-M2) and a VEE aren't exams; their pages are
+  // titled by the code alone (isSyllabusPage in quiz/src/lib/wikiParser.ts).
+  if (/-M\d$/.test(code) || code.startsWith('VEE-')) return code
+  return `Exam ${code}`
 }
 
 /** "Thursday, February 4", read at UTC noon so no zone moves the day. */

@@ -9,6 +9,7 @@ import { ArrowUpDown, ChevronRight, Columns3 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CheckMark } from '@/components/CheckMark'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { PriceTag } from '@/components/store/StoreCards'
 import { STORE_SELLERS } from '@/data/storeCatalog'
 import { STUDY_KIND_LABEL, formatPrice, type StoreItem, type StudyKind } from '@/lib/store'
 import {
@@ -126,8 +127,8 @@ export function KitChooser({
                 picked={pending === item.id}
                 label={item.name}
                 onPick={() => setPending(item.id)}
-                kind={item.type === 'study' ? STUDY_KIND_LABEL[item.study.kind] : undefined}
                 price={range}
+                priceIsTag={!!span}
                 detail={seller?.name}
                 bar={scale ? bar : undefined}
                 onOpen={() => onOpen(item)}
@@ -201,8 +202,8 @@ function Option({
   picked,
   label,
   onPick,
-  kind,
   price,
+  priceIsTag = true,
   detail,
   bar,
   onOpen,
@@ -211,8 +212,9 @@ function Option({
   picked: boolean
   label: string
   onPick: () => void
-  kind?: string
   price?: string
+  /** A price, drawn as a tag; false for words in its place ("Discontinued"). */
+  priceIsTag?: boolean
   detail?: ReactNode
   bar?: { left: number; width: number } | null
   onOpen?: () => void
@@ -235,14 +237,11 @@ function Option({
           <span aria-hidden className="mt-0.5 h-5 w-5 shrink-0 rounded-full border-[1.5px] border-border" />
         )}
         <span className="min-w-0 flex-1 space-y-1">
-          {kind && <span className="block text-[13px]">{kind}</span>}
-          <span className="block text-[15px] font-semibold leading-snug">{label}</span>
-          {(detail || price) && (
-            <span className="flex flex-wrap justify-between gap-x-3 text-[13px]">
-              <span>{detail}</span>
-              {price && <span className="font-semibold tabular-nums text-foreground">{price}</span>}
-            </span>
-          )}
+          <span className="flex items-start justify-between gap-3">
+            <span className="text-[15px] font-semibold leading-snug">{label}</span>
+            {price && (priceIsTag ? <PriceTag>{price}</PriceTag> : <span className="shrink-0 text-[13px] font-semibold">{price}</span>)}
+          </span>
+          {detail && <span className="block text-[13px]">{detail}</span>}
           {bar !== undefined && (
             <span className="relative block h-1 rounded-full bg-border" aria-hidden>
               {bar && (

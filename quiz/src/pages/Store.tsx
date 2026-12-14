@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { ChevronRight, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, SlidersHorizontal, X } from 'lucide-react'
 import booksBundle from 'virtual:store-books'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlipList } from '@/hooks/useFlipList'
@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { inkChip } from '@/components/ui/ink'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
-import { BookCard, ProductCard, RegistrationTicket } from '@/components/store/StoreCards'
+import { BookCard, PriceTag, ProductCard, RegistrationTicket } from '@/components/store/StoreCards'
 import { ProductSheet } from '@/components/store/ProductSheet'
 import { CompareSheet } from '@/components/store/CompareSheet'
 import { ExamKit } from '@/components/store/ExamKit'
@@ -21,7 +21,6 @@ import { examKit } from '@/lib/storeKit'
 import { QUIZ_EXAMS } from '@/lib/quizBuilder'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
-import { STORE_REVIEWS } from '@/data/storeReviews'
 import { CALCULATORS, STUDY_PRODUCTS } from '@/data/storeCatalog'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -38,7 +37,6 @@ import {
   hasRefinement,
   makerOptions,
   parsePriceBands,
-  reviewsFor,
   type PriceBand,
   type ShelfFilter,
   isoDay,
@@ -99,6 +97,9 @@ export default function Store() {
   const kitTicks = useStoreKit()
   const [today] = useState(() => isoDay(new Date()))
   const [open, setOpen] = useState<StoreItem | null>(null)
+  // The refinements are folded behind one Filters button until asked for
+  // (open on arrival when the address already applies one).
+  const [filtersOpen, setFiltersOpen] = useState<boolean | null>(null)
   const shelfTop = useRef<HTMLDivElement>(null)
   const { isPro } = useSubscription()
   const { progress, focusId, setFocusId } = useExamProgress()
@@ -132,14 +133,11 @@ export default function Store() {
     [exam, aisle, free, prices, makers, variant, query],
   )
   const refined = hasRefinement(filter)
+  const refinementCount = (free ? 1 : 0) + prices.length + makers.length
+  const filtersShown = filtersOpen ?? refinementCount > 0
   const shelf = useMemo(() => storeShelf(items, filter), [items, filter])
   const counts = useMemo(() => aisleCounts(items, { ...filter, aisle: null }), [items, filter])
   const comparable = useMemo(() => comparableExams(items), [items])
-  const reviewCounts = useMemo(() => {
-    const counts = new Map<string, number>()
-    for (const item of items) counts.set(item.id, reviewsFor(item.id, STORE_REVIEWS).length)
-    return counts
-  }, [items])
   // The kit is one exam's shelf as steps; any aisle, search or refinement
   // is browsing instead, and shows the shelves.
   const kitMode = !!exam && !aisle && !refined
@@ -234,12 +232,7 @@ export default function Store() {
           </LogoTile>
         }
         title="Actuarial Notes Pro"
-        subtitle="A daily study plan paced to your exam date"
-        trailing={
-          isPro
-            ? <span className="text-[15px] font-semibold">Active</span>
-            : <span className="text-[15px] font-semibold tabular-nums">$10 / month</span>
-        }
+        trailing={isPro ? <span className="text-[15px] font-semibold">Active</span> : <PriceTag>$10 / month</PriceTag>}
       />
     </ListPanel>
   )
@@ -296,6 +289,19 @@ export default function Store() {
               <div className="-mt-3 flex flex-wrap items-center gap-1" data-testid="store-filters">
                 <button
                   type="button"
+                  aria-expanded={filtersShown}
+                  onClick={() => setFiltersOpen(!filtersShown)}
+                  className={inkChip(false, 'text-foreground')}
+                >
+                  <SlidersHorizontal className="h-4 w-4" aria-hidden />
+                  Filters
+                  {refinementCount > 0 && <span className="tabular-nums">{refinementCount}</span>}
+                  <ChevronDown className={cn('h-4 w-4 transition-transform', filtersShown && 'rotate-180')} aria-hidden />
+                </button>
+                {filtersShown && (
+                <>
+                <button
+                  type="button"
                   aria-pressed={free}
                   onClick={() => refine({ free: !free })}
                   data-sound="select"
@@ -331,6 +337,8 @@ export default function Store() {
                     <X className="h-3.5 w-3.5" aria-hidden />
                     Clear
                   </button>
+                )}
+                </>
                 )}
               </div>
             )}
@@ -398,7 +406,7 @@ export default function Store() {
                         ) : item.type === 'book' ? (
                           <BookCard key={item.id} item={item} onOpen={() => setOpen(item)} />
                         ) : (
-                          <ProductCard key={item.id} item={item} reviewCount={reviewCounts.get(item.id) ?? 0} onOpen={() => setOpen(item)} />
+                          <ProductCard key={item.id} item={item} onOpen={() => setOpen(item)} />
                         ),
                       )}
                     </Aisle>
@@ -410,9 +418,16 @@ export default function Store() {
           </>
         )}
 
-        <footer className="mx-auto max-w-2xl space-y-2 border-t border-border pt-6 text-[13px] leading-relaxed" data-testid="store-disclaimer">
-          <h2 className="font-bold">Disclaimer</h2>
-          {storeDisclaimer(null, null).map(p => <p key={p}>{p}</p>)}
+        <footer className="mx-auto max-w-2xl border-t border-border pt-4 text-[13px] leading-relaxed" data-testid="store-disclaimer">
+          <details className="group">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 font-semibold [&::-webkit-details-marker]:hidden">
+              Nothing is sold here. Disclaimer
+              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <div className="space-y-2 pt-1">
+              {storeDisclaimer(null, null).map(p => <p key={p}>{p}</p>)}
+            </div>
+          </details>
         </footer>
 
         {open && <ProductSheet item={open} today={today} onClose={() => setOpen(null)} />}

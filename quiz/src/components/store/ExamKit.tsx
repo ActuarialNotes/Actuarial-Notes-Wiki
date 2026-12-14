@@ -15,13 +15,14 @@
 // Nothing is sold here.
 
 import { useEffect, useState, type ReactNode } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { KitChooser } from '@/components/store/KitChooser'
+import { PriceTag } from '@/components/store/StoreCards'
 import {
   AISLE_LABEL,
   STORE_AISLES,
@@ -177,8 +178,7 @@ export function ExamKit({
             to="/upgrade"
             leading={<ProBadge size="sm" />}
             title="Actuarial Notes Pro"
-            subtitle="A daily study plan paced to your exam date"
-            trailing={<span className="text-[15px] font-semibold tabular-nums">{isPro ? 'Active' : '$10 / month'}</span>}
+            trailing={isPro ? <span className="text-[15px] font-semibold">Active</span> : <PriceTag>$10 / month</PriceTag>}
           />
         </ListPanel>
       </section>
@@ -224,20 +224,24 @@ function chooseNoun(id: KitStepId): string {
   return KIT_STEP_TITLE[id].toLowerCase()
 }
 
-/** What the kit costs, with a bar showing each part's share. */
+/** What the kit costs: the total, with each part's share folded under it. */
 function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
   const money = (amount: number) => formatPrice({ amount, currency: cost.currency as 'USD' })
   // Neutral shades, darkest first: the bar tells the parts apart without the exam's colour.
   const shades = ['bg-foreground', 'bg-foreground/60', 'bg-foreground/35', 'bg-foreground/20']
   return (
-    <section aria-label="What your kit costs" className={cn(OUTLINE_CARD, 'space-y-3 p-5')} data-testid="store-kit-cost">
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[17px] font-semibold">Your kit costs</span>
+    <details className={cn(OUTLINE_CARD, 'group p-5')} data-testid="store-kit-cost" aria-label="What your kit costs">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-1 text-[17px] font-semibold">
+          Your kit costs
+          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
+        </span>
         <span className="text-[34px] font-bold leading-none tabular-nums">
           {cost.from && <span className="mr-1 text-[17px] font-semibold">from</span>}
           {money(cost.total)}
         </span>
-      </div>
+      </summary>
+      <div className="space-y-3 pt-4">
       {cost.parts.length > 1 && (
         <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-border" aria-hidden>
           {cost.parts.map((p, i) => (
@@ -259,7 +263,8 @@ function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
           {cost.leftOut === 1 ? 'One choice is' : `${cost.leftOut} choices are`} priced in another currency and not added in.
         </p>
       )}
-    </section>
+      </div>
+    </details>
   )
 }
 
@@ -280,27 +285,24 @@ function RegistrationCard({
   onOpen: () => void
 }) {
   const status = registrationStatus(examKey, today)
-  const [title, body] = registered
-    ? ['Registered', 'You marked this exam registered.']
+  const title = registered
+    ? 'Registered'
     : status.state === 'open' && status.deadline
-      ? ['Open', `Closes ${dayLabel(status.deadline, today)} · ${inDays(status.daysLeft ?? 0)}`]
+      ? `Open until ${dayLabel(status.deadline, today)}`
       : status.state === 'opens' && status.opens
-        ? ['Not open yet', `Opens ${status.opensWeekOf ? 'the week of ' : ''}${dayLabel(status.opens, today)}`]
+        ? `Opens ${status.opensWeekOf ? 'the week of ' : ''}${dayLabel(status.opens, today)}`
         : status.state === 'closed'
-          ? ['Closed', 'Registration for the next sitting has closed.']
-          : ['Not open yet', 'The registration dates for the next sitting aren’t published yet.']
+          ? 'Closed'
+          : 'Dates not out yet'
   const price = fee.prices[0] ? formatPrice(fee.prices[0]) : null
   return (
     <div className={cn(OUTLINE_CARD, 'space-y-4 p-5')} data-testid="store-kit-registration">
-      <div className="flex justify-between gap-3">
-        <div className="min-w-0 space-y-0.5">
-          <p className="flex items-center gap-2 text-[17px] font-semibold">
-            {registered && <CheckMark className="h-5 w-5 text-foreground" />}
-            {title}
-          </p>
-          <p className="text-[15px] leading-snug">{body}</p>
-        </div>
-        {price && <span className="shrink-0 text-[17px] font-semibold tabular-nums">{price}</span>}
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex min-w-0 items-center gap-2 text-[17px] font-semibold">
+          {registered && <CheckMark className="h-5 w-5 shrink-0 text-foreground" />}
+          {title}
+        </p>
+        {price && <PriceTag>{price}</PriceTag>}
       </div>
       <div className="flex flex-wrap gap-2">
         <OutlineButton onClick={onOpen} testId={`store-item-${fee.id}`}>
@@ -344,20 +346,23 @@ function StepRow({
   const span = item ? priceSpan(item) : null
   const covered = pick !== undefined || !!included
 
-  let sub: string
-  let trailing: string
+  // A row says as little as it can: the step, what was picked (if anything),
+  // and a price tag. How many options there are is in the chooser it opens.
+  let sub: string | null = null
+  let trailing: ReactNode = null
   if (item) {
     sub = id === 'calculator' ? `You have the ${item.name}` : item.name
-    trailing = span ? (span.low === 0 ? 'Free' : (span.high > span.low ? 'from ' : '') + formatPrice({ amount: span.low, currency: span.currency as 'USD' })) : 'Chosen'
+    if (span) trailing = <PriceTag from={span.high > span.low}>{formatPrice({ amount: span.low, currency: span.currency as 'USD' })}</PriceTag>
   } else if (pick === KIT_OWN) {
-    sub = id === 'calculator' ? 'You have one' : id === 'register' ? 'You’ve registered' : 'Something not listed here'
-    trailing = 'Chosen'
+    sub = id === 'calculator' ? 'You have one' : id === 'register' ? 'You’ve registered' : 'Not listed here'
   } else if (included) {
-    sub = step ? `${included.label} · or add a paid one` : included.label
-    trailing = 'Included'
+    trailing = <span className="text-[15px] font-semibold">Included</span>
   } else {
-    sub = optionsLine(id, step)
-    trailing = 'Choose'
+    const low = lowestPrice(step)
+    // A step with a free option says so, rather than "from Free".
+    trailing = low === null
+      ? <span className="text-[15px] font-semibold">Choose</span>
+      : <PriceTag from={low > 0}>{low > 0 ? USD(low) : 'Free option'}</PriceTag>
   }
 
   return (
@@ -378,23 +383,16 @@ function StepRow({
       )}
       <span className="min-w-0 flex-1">
         <span className="block text-[17px] font-semibold">{title}</span>
-        <span className="line-clamp-2 text-[15px] leading-snug">{sub}</span>
+        {sub && <span className="block truncate text-[15px] leading-snug">{sub}</span>}
       </span>
-      <span className={cn('shrink-0 text-[15px] tabular-nums', trailing === 'Choose' && 'font-semibold')}>{trailing}</span>
+      {trailing}
       {step && <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />}
     </button>
   )
 }
 
-/** What an unchosen step offers: "6 allowed · from $13.49", "7 options · $159 to $1,755". */
-function optionsLine(id: KitStepId, step: KitStep | null): string {
-  if (!step) return ''
-  const n = step.items.length
-  const count = id === 'calculator' ? `${n} allowed` : `${n} ${n === 1 ? 'option' : 'options'}`
-  const spans = step.items.map(priceSpan).filter(s => s !== null && s.currency === 'USD')
-  if (spans.length === 0) return count
-  const low = Math.min(...spans.map(s => s!.low))
-  const high = Math.max(...spans.map(s => s!.high))
-  if (id === 'calculator' || low === high) return `${count} · from ${USD(low)}`
-  return `${count} · ${USD(low)} to ${USD(high)}`
+/** The lowest price a step's products are sold at, in US dollars, or null. */
+function lowestPrice(step: KitStep | null): number | null {
+  const lows = (step?.items ?? []).map(priceSpan).filter(s => s !== null && s.currency === 'USD').map(s => s!.low)
+  return lows.length ? Math.min(...lows) : null
 }

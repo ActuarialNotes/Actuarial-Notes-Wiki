@@ -1,11 +1,12 @@
 import { forwardRef, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
-import { BadgeInfo, ChevronLeft, ChevronRight, FlaskConical, Hammer, Search, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Hammer, Search, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSearchTracking } from '@/hooks/useSearchTracking'
 import { backLabel, type Back } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
 import { inkChip } from '@/components/ui/ink'
+import { BetaMark } from '@/components/BetaMark'
 import type { ExamStatus } from '@/lib/examStatus'
 
 const BetaExamInfo = lazy(() => import('@/components/wiki/BetaExamInfo'))
@@ -237,9 +238,13 @@ export function FloatingSearchStrip({ title, icon, backLink, children }: Floatin
  * with room draws (the quiz builder); `short` is the banner's, which has to fit
  * on one line beside the title on the narrowest phone.
  */
+function BetaIcon({ className }: { className?: string }) {
+  return <BetaMark size="xs" className={className} />
+}
+
 export const EXAM_STATUS_NOTICE = {
   development: { icon: Hammer, title: 'In Development', line: 'Syllabus outline only. No practice questions yet.', short: 'Syllabus outline only.' },
-  beta: { icon: FlaskConical, title: 'Beta', line: 'Questions and pages are still being added and checked.', short: 'Still being added and checked.' },
+  beta: { icon: BetaIcon, title: 'Beta', line: 'Questions and pages are still being added and checked.', short: 'Still being added and checked.' },
 } as const
 
 /**
@@ -264,7 +269,7 @@ export function ExamStatusBanner({ status }: { status: ExamStatus }) {
           data-sound="tap"
           className="flex w-full items-center justify-center gap-1.5 border-t border-border px-4 py-2 text-[13px] font-semibold leading-snug text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
-          <BadgeInfo className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <BetaMark size="xs" />
           This exam is in Beta
           <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </button>

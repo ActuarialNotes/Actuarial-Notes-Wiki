@@ -132,6 +132,23 @@ export const EXAM_STATUS_LABEL: Record<ExamStatus, string | null> = {
 }
 
 /**
+ * What a status means, point by point: the Quiz screen's status line unfolds
+ * them and the study guide's Beta sheet lists them (`BetaExamInfo`).
+ */
+export const EXAM_STATUS_POINTS: Record<Exclude<ExamStatus, 'ready'>, readonly { label: string; detail: string }[]> = {
+  beta: [
+    { label: 'Not everything is fact checked yet', detail: 'Each page and question has a Fact Check that says whether it has been checked against its source.' },
+    { label: 'More is on the way', detail: 'Concept pages, readings and questions are still being written for parts of the syllabus.' },
+    { label: 'When it leaves Beta', detail: 'Once its pages are checked, every syllabus link leads to a written page and every concept has a question.' },
+    { label: 'Found a mistake?', detail: 'Open Fact Check on the page or question and press Report.' },
+  ],
+  development: [
+    { label: 'Syllabus outline only', detail: 'The learning objectives and readings are listed. Concept pages are still being written.' },
+    { label: 'No practice questions yet', detail: 'Questions are added once the concept pages they are tagged with exist.' },
+  ],
+}
+
+/**
  * What the end of a credential-path row offers.
  *
  *   'add'  — nothing started and there is material to study: the Add button,

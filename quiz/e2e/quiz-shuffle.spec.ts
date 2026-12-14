@@ -3,7 +3,7 @@ import { PLACEHOLDER, USER_ID, signIn } from './fixtures/signedIn'
 
 // The quiz card's Shuffle and its All / Not tried / Tried box
 // (components/practice/QuizCard.tsx, pages/Landing.tsx): Shuffle draws the
-// questions at random and lists them, Start sits that very draw, and the box
+// questions at random (listed in a popup), Start sits that very draw, and the box
 // narrows the pool by the reader's own record.
 
 const TRIED = ['cas5-2013f-q1', 'cas5-2013f-q2', 'cas5-2013f-q3', 'cas5-2013f-q4']
@@ -28,16 +28,22 @@ test('Tried narrows the pool to the questions answered, and Start sits the shuff
   await box.getByRole('radio', { name: /^Tried/ }).click()
   await expect(box.getByRole('radio', { name: /^Tried/ })).toHaveAttribute('aria-checked', 'true')
 
+  const startBox = await card.getByRole('button', { name: 'Start', exact: true }).boundingBox()
   await card.getByTestId('quiz-shuffle').click()
   const drawn = card.getByTestId('quiz-drawn')
-  await expect(drawn.getByRole('listitem')).toHaveCount(3)
-  await expect(card.getByTestId('quiz-shuffle')).toHaveText(/Shuffle again/)
+  await expect(drawn.locator('[data-difficulty]')).toHaveCount(3)
+  await expect(card.getByTestId('quiz-shuffle')).toHaveAccessibleName('Shuffle again')
+  // The draw takes the Shuffle button's row: Start doesn't move.
+  expect((await card.getByRole('button', { name: 'Start', exact: true }).boundingBox())?.y).toBe(startBox?.y)
+  await card.getByTestId('quiz-drawn-open').click()
+  await expect(page.getByTestId('quiz-drawn-list').getByRole('listitem')).toHaveCount(3)
+  await page.keyboard.press('Escape')
 
   // Changing the count clears the draw: it no longer matches the card.
   await card.getByRole('button', { name: 'One question more' }).click()
   await expect(drawn).toBeHidden()
   await card.getByTestId('quiz-shuffle').click()
-  await expect(drawn).toContainText('and 1 more')
+  await expect(drawn.locator('[data-difficulty]')).toHaveCount(4)
 
   await card.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page).toHaveURL(/selection=stored/)

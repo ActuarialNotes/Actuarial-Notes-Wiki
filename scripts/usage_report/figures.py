@@ -216,6 +216,7 @@ def compute(data: dict) -> dict:
         S[f"last7_{key}"] = now
     F["watchlist"] = watchlist(F["account_rows"], F["paying"], db, data["end"])
     F["by_sitting"] = by_sitting(F["account_rows"], data["start"], data["end"])
+    F["archetype_points"] = archetype_points(F["account_rows"], F["paying"], data["end"])
     F["weekly_funnel"] = weekly_funnel(g)
     F["revenue"] = revenue(db, data["end"])
     S["mrr"] = F["revenue"]["mrr"]
@@ -413,6 +414,26 @@ def archetype(exams: list[tuple[str, str]], created: str, practised_days: int, e
     if created and (day(date) - day(created[:10])).days > horizon and practised_days <= 1:
         return "Early planner"
     return "SOA crammer" if exam in SOA_EXAMS or exam.startswith("FSA") else "CAS closer"
+
+
+def archetype_points(rows: list[dict], paying: list[dict], end: str) -> list[dict]:
+    """Every account as a point for the archetype chart: days from sign-up to its
+    exam (None with no dated exam), questions answered, days practised, archetype."""
+    paying_ids = {s["uid"] for s in paying}
+    out = []
+    for r in rows:
+        exams = _exam_dates(r)
+        practised = sum(1 for k in r["days"].values() if "quiz" in k or "ans" in k)
+        lead = None
+        if exams:
+            ahead = sorted((d, x) for x, d in exams if d >= end)
+            date = ahead[0][0] if ahead else max(d for _x, d in exams)
+            lead = (day(date) - day(r["created"][:10])).days
+        out.append({"uid": r["uid"], "masked": r["masked"], "lead": lead, "practised_days": practised,
+                    "answers": sum(int(k["quiz"]["s"] or 0) for k in r["days"].values() if "quiz" in k),
+                    "paying": r["uid"] in paying_ids,
+                    "archetype": archetype(exams, r["created"], practised, end)})
+    return out
 
 
 def watchlist(rows: list[dict], paying: list[dict], db: dict, end: str, horizon: int = 60) -> list[dict]:

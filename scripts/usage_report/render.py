@@ -365,6 +365,68 @@ def rolling_kpis(F: dict) -> str:
     return f'<div class="kpis">{"".join(cells)}</div><p class="small muted">{span}</p>'
 
 
+ARCH_COLOUR = {"CAS closer": "var(--good)", "SOA crammer": "var(--warn)",
+               "Early planner": "var(--fg)", "Browser": "var(--muted)"}
+
+
+def archetype_chart(F: dict) -> str:
+    """Every account: days from sign-up to its exam across, questions answered up, coloured by archetype."""
+    pts = F.get("archetype_points", [])
+    if not pts:
+        return ""
+    import math
+    W, H, L, R, T, B = 760, 300, 46, 16, 16, 44
+    strip = 70                      # the "no exam date" column on the left
+    x0, x1 = L + strip + 20, W - R
+    cap = 180
+    top = max([p["answers"] for p in pts] + [100])
+    ymax = next(v for v in (100, 200, 400, 800, 1600, 10**9) if v >= top)
+    ys = lambda v: T + (H - T - B) * (1 - math.sqrt(v) / math.sqrt(ymax))
+    xs = lambda d: x0 + (x1 - x0) * min(max(d, 0), cap) / cap
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Accounts by days from sign-up to exam and questions answered" class="chart">']
+    for v in (0, 10, 50, 100, 200, 400, 800, 1600):
+        if v <= ymax:
+            y = ys(v)
+            s.append(f'<line x1="{L}" x2="{W-R}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
+                     f'<text x="{L-6}" y="{y+4:.1f}" class="tick" text-anchor="end">{v}</text>')
+    for d in (0, 30, 60, 90, 120, 150, 180):
+        s.append(f'<text x="{xs(d):.1f}" y="{H-B+18}" class="tick" text-anchor="middle">{d}{"+" if d == cap else ""}</text>')
+    s.append(f'<text x="{(x0+x1)/2:.1f}" y="{H-6}" class="tick" text-anchor="middle">Days from sign-up to exam</text>'
+             f'<text x="{L+strip/2:.1f}" y="{H-B+18}" class="tick" text-anchor="middle">No exam</text>'
+             f'<text x="{L+strip/2:.1f}" y="{H-B+32}" class="tick" text-anchor="middle">date</text>')
+    x60 = xs(60)
+    s.append(f'<line x1="{x60:.1f}" x2="{x60:.1f}" y1="{T}" y2="{H-B}" stroke="var(--muted)" stroke-dasharray="3 4"/>'
+             f'<text x="{x60+6:.1f}" y="{T+10}" class="tick">60 days</text>')
+    seen: dict = {}
+    for p in sorted(pts, key=lambda p: p["answers"]):
+        base = L + strip / 2 if p["lead"] is None else xs(p["lead"])
+        key = (round(base / 6), round(ys(p["answers"]) / 6))
+        k = seen[key] = seen.get(key, -1) + 1          # spread points that land on each other
+        x = base + (0, 8, -8, 16, -16, 24, -24)[k % 7]
+        y = ys(p["answers"]) - (k // 7) * 9
+        c = ARCH_COLOUR[p["archetype"]]
+        r = 4 + min(p["practised_days"], 15) * 0.5
+        ring = (' stroke="var(--fg)" stroke-width="2.5"' if p["paying"] else
+                ' stroke="var(--muted)" stroke-width="1.5"' if p["archetype"] == "Browser" else ' stroke="var(--surface)" stroke-width="1"')
+        if p["archetype"] == "Browser":
+            c = "var(--surface)"
+        tip = (f'<title>{esc(p["masked"])}: {p["archetype"]}, {p["answers"]} answered on {plural(p["practised_days"], "day")}'
+               + (f', signed up {p["lead"]} days before the exam' if p["lead"] is not None else "") + "</title>")
+        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{c}"{ring}>{tip}</circle>')
+        if p["paying"] or p["practised_days"] >= 2:
+            s.append(f'<text x="{x+r+4:.1f}" y="{y+4:.1f}" class="tick">{esc(p["masked"].split("@")[0])}</text>')
+    s.append("</svg>")
+    legend = "".join(f'<span><svg width="12" height="12" class="sw"><circle cx="6" cy="6" r="5" fill="{c}"/></svg>{a}</span>'
+                     for a, c in ARCH_COLOUR.items() if a != "Browser")
+    legend += ('<span><svg width="12" height="12" class="sw"><circle cx="6" cy="6" r="4.5" fill="var(--surface)" '
+               'stroke="var(--muted)" stroke-width="1.5"/></svg>Browser</span>')
+    legend += ('<span><svg width="14" height="14" class="sw"><circle cx="7" cy="7" r="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="2.5"/></svg>Paying</span>'
+               '<span>Bigger = more days practised</span>')
+    return (f'<h3>Archetypes</h3><p class="small muted">Every account. Across: days from sign-up to the exam it is measured against '
+            f'(its next one, else its last); up: questions answered in finished quizzes. Hover a point for the account.</p>'
+            f'<div class="figure"><div class="legend">{legend}</div>{"".join(s)}</div>')
+
+
 def archetype_key(F: dict) -> str:
     """One line under the Watchlist: how many of its accounts are each archetype, and what each means."""
     from figures import ARCHETYPES
@@ -605,6 +667,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
   {revenue_html(F)}
   <p class="small muted">Accounts active in the last seven days, every paying or Pro account, every account with an exam in the next 60 days, and every account whose exam was in the last 30. Answers here are questions in finished quizzes.</p>
   {archetype_key(F)}
+  {archetype_chart(F)}
   {watchlist_table(F)}
 </section>
 

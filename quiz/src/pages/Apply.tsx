@@ -61,7 +61,7 @@ function TeamProjectsCard() {
   const project = ownId ? data.projects.find(p => p.id === ownId) : undefined
   const progress = project ? projectProgress(project, data.state) : null
   return (
-    <PlaceCard to={cohortRoute(cohortId)} icon={Users} title="Team project" count={program ? `${program.name} ${cohort.term}` : cohort.term} testId="apply-team">
+    <PlaceCard to={cohortRoute(cohortId)} icon={Users} title="Community Projects" count={program ? `${program.name} ${cohort.term}` : cohort.term} testId="apply-team">
       {project && progress && (
         <Link to={teamProjectRoute(cohortId, project.id)} className={cn('flex flex-col gap-2 rounded-lg', FOCUS)} data-testid="apply-team-project">
           <span className="truncate text-base font-semibold">{project.title}</span>

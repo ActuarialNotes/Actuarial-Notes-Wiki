@@ -94,7 +94,7 @@ function JoinPage({ team }: { team: ReturnType<typeof useTeamProjects> }) {
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <ProjectTopBar backTo="/apply" backLabel="Apply" title="Join a team project" />
+      <ProjectTopBar backTo="/apply" backLabel="Apply" title="Join Community Projects" />
       <form onSubmit={e => void join(e)} className={PAGE} data-testid="team-join">
         <p className="text-[17px] leading-snug">
           Your program's lead mentor gives each student an invite code. It adds you to your cohort; the lead mentor then puts you on a project.

@@ -155,3 +155,30 @@ SELECT test.ok((SELECT status FROM team_milestone_state WHERE project_id = 'one'
 SELECT set_config('request.jwt.claim.sub', :'lea', false) \gset
 UPDATE team_milestone_state SET status = 'ready' WHERE project_id = 'one';
 SELECT test.ok((SELECT reviewed_by IS NULL FROM team_milestone_state WHERE project_id = 'one'), 'the lead mentor takes it back, and the record goes with it');
+
+-- Community Projects admins (20261217): an account on team_admins claims a
+-- program-admin membership in every cohort, and gets every new cohort's.
+RESET ROLE;
+\set adm '00000000-0000-0000-0000-0000000000ad'
+INSERT INTO auth.users (id, email) VALUES (:'adm', 'Admin@Example.com');
+INSERT INTO team_admins (email) VALUES ('admin@example.com');
+SET ROLE authenticated;
+
+SELECT set_config('request.jwt.claim.sub', :'cat', false) \gset
+SELECT test.ok(claim_team_admin() = false, 'an account not on the list claims nothing');
+SELECT test.ok((SELECT count(*) FROM team_projects) = 0, 'and still sees no project');
+
+SELECT set_config('request.jwt.claim.sub', :'adm', false) \gset
+SELECT test.ok((SELECT count(*) FROM team_projects) = 0, 'an admin sees nothing before claiming');
+SELECT test.ok(claim_team_admin() = true, 'an admin on the list claims, the email''s case aside');
+SELECT test.ok((SELECT role FROM team_memberships WHERE user_id = auth.uid()) = 'program-admin', 'as a program admin of the cohort');
+SELECT test.ok((SELECT count(*) FROM team_projects) = 3, 'and sees every project');
+SELECT test.ok(claim_team_admin() = true AND (SELECT count(*) FROM team_memberships WHERE user_id = auth.uid()) = 1, 'claiming again adds nothing');
+UPDATE team_milestone_state SET status = 'reviewed' WHERE project_id = 'one';
+SELECT test.ok((SELECT reviewed_by = :'adm' FROM team_milestone_state WHERE project_id = 'one'), 'an admin records a partner''s review');
+
+RESET ROLE;
+INSERT INTO team_cohorts (id, program_id, term, starts_on, ends_on) VALUES ('demo-f', 'demo', 'Fall', '2027-09-06', '2027-12-17');
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', :'adm', false) \gset
+SELECT test.ok((SELECT count(*) FROM team_memberships WHERE user_id = auth.uid() AND cohort_id = 'demo-f' AND role = 'program-admin') = 1, 'a new cohort makes the admin its program admin');

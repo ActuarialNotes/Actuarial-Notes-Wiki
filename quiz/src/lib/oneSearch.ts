@@ -25,7 +25,7 @@ import {
 import type { AttemptCounts } from './questionAttempts'
 import type { AnswerState } from './answerState'
 import type { WikiIndexItem } from './wikiIndex'
-import type { WikiExamSyllabus } from './wikiParser'
+import { wikiExamIdToProgressKey, type WikiExamSyllabus } from './wikiParser'
 import { compareExamLabels } from './resourceExams'
 import { examDisplayName } from './wikiRoutes'
 
@@ -123,8 +123,11 @@ export interface SearchFocus {
 
 export interface ConceptResult {
   item: WikiIndexItem
-  /** Where it sits on a syllabus: the exam, the learning objective under it, and the exam page's name. */
-  place: { exam: string; topic: string; examFile: string } | null
+  /**
+   * Where it sits on a syllabus: the exam, its progress key (what its logo is
+   * drawn from), the learning objective under it, and the exam page's name.
+   */
+  place: { exam: string; examKey: string; topic: string; examFile: string } | null
   /** The exam it belongs to, when that isn't the exam in focus. */
   otherExam: string | null
   /** Every exam whose syllabus names it, as the Exam filter spells them ("Exam P-1"). */
@@ -259,7 +262,7 @@ function conceptPlace(
   const mine = focus ? on.find(p => p.syllabus.examId === focus.examId) : undefined
   const at = mine ?? on[0]!
   return {
-    place: { exam: at.syllabus.examLabel, topic: at.topic, examFile: at.syllabus.fileName ?? at.syllabus.examLabel },
+    place: { exam: at.syllabus.examLabel, examKey: wikiExamIdToProgressKey(at.syllabus.examId), topic: at.topic, examFile: at.syllabus.fileName ?? at.syllabus.examLabel },
     inFocus: !!mine,
     exams,
   }
@@ -507,10 +510,9 @@ export function questionMetaLine(result: QuestionResult): string {
   return [concept, DIFFICULTY_WORD[question.difficulty] ?? '', otherExam ?? ''].filter(Boolean).join(' · ')
 }
 
-/** A concept row's second line: "Exam P · Univariate Random Variables". */
-export function conceptPlaceLine(result: ConceptResult): string {
-  if (!result.place) return ''
-  return [result.place.exam, result.place.topic].filter(Boolean).join(' · ')
+/** The exam a concept row's logo names: its progress key and its label, or null for a concept on no syllabus. */
+export function conceptExamMark(result: ConceptResult): { key: string; label: string } | null {
+  return result.place ? { key: result.place.examKey, label: result.place.exam } : null
 }
 
 /** A resource row's second line: "Ross · 2019", and its exam when that is another exam's. */

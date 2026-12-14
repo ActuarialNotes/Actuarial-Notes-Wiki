@@ -7,7 +7,7 @@ import {
   drawIds,
   pickedIds,
   practiceCount,
-  conceptPlaceLine,
+  conceptExamMark,
   focusFirst,
   matchQuestions,
   practiceIds,
@@ -90,8 +90,8 @@ describe('runSearch', () => {
     ])
   })
 
-  it('says where a concept sits and labels one from another exam', () => {
-    expect(conceptPlaceLine(results.concepts[0]!)).toBe('Exam P · Univariate Random Variables')
+  it('names the exam a concept sits on and labels one from another exam', () => {
+    expect(conceptExamMark(results.concepts[0]!)).toEqual({ key: 'P', label: 'Exam P' })
     expect(results.concepts[0]!.otherExam).toBeNull()
     expect(results.concepts[1]!.otherExam).toBe('Exam MAS-I')
   })

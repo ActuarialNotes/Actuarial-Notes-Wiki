@@ -48,7 +48,6 @@ text {
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars1454512" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
-    <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
@@ -66,15 +65,17 @@ text {
     <text x="196.00" y="320.00" text-anchor="middle" style="font-size:14.4px">6</text>
     <text x="46.00" y="291.00" text-anchor="middle" style="font-size:14.4px">1</text>
     <text x="46.00" y="377.80" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−34</tspan></text>
-    <rect x="250" y="162.3" width="56" height="137.7" fill="var(--s1)"/>
-    <rect x="250" y="104.5" width="56" height="57.8" fill="url(#hvars1454512)"/>
-    <rect x="250" y="104.5" width="56" height="57.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="250" y1="262.6" x2="306" y2="262.6" stroke="var(--surf)" stroke-width="2"/>
-    <line x1="250" y1="211.6" x2="306" y2="211.6" stroke="var(--surf)" stroke-width="2"/>
-    <line x1="250" y1="167.4" x2="306" y2="167.4" stroke="var(--surf)" stroke-width="2"/>
-    <text x="278.00" y="188.30" text-anchor="middle" class="bold" style="font-size:18.0px;fill:var(--surf)">81</text>
-    <text x="278.00" y="92.50" text-anchor="middle" class="bold" style="font-size:14.4px">lifetime</text>
-    <line x1="218.00" y1="240.00" x2="240.00" y2="240.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <text x="121.00" y="344.00" text-anchor="middle" style="font-size:13.2px">policy year</text>
+    <rect x="247" y="162.3" width="50" height="137.7" fill="var(--s1)"/>
+    <rect x="247" y="104.5" width="50" height="57.8" fill="url(#hvars1454512)"/>
+    <rect x="247" y="104.5" width="50" height="57.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="247" y1="262.6" x2="297" y2="262.6" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="247" y1="211.6" x2="297" y2="211.6" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="247" y1="167.4" x2="297" y2="167.4" stroke="var(--surf)" stroke-width="2"/>
+    <line x1="239" y1="162.3" x2="305" y2="162.3" stroke="var(--s1)" stroke-width="2.4" stroke-dasharray="5 4"/>
+    <text x="303.00" y="138.40" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−34</tspan></text>
+    <text x="303.00" y="184.30" text-anchor="start" class="bold" style="font-size:18.0px">81</text>
+    <text x="272.00" y="92.50" text-anchor="middle" class="bold" style="font-size:14.4px">lifetime</text>
     <line x1="28" y1="300" x2="332" y2="300" stroke="var(--s1)" stroke-width="2"/>
   </g>
 </svg>

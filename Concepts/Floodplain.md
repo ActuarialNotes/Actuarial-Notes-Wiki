@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:53aaa344ab309ded228ebb5bf2db194e892de767870f238247ac08340e03136f
+  content_hash: sha256:e7310bcc6d8153b3b1b00338274e2f847ec4b88360e2c947a7f6b2ff1964cba8
   sources: []
   open_findings: 0
   open_critical: 0
@@ -34,23 +34,6 @@ Flood damage does not stop at the flood line. A high water table can damage base
 > [!example]- A study counts damage only inside the 1-in-100 year flood line. What does it leave out? {Example}
 > - It leaves out basements in the adjacent-to area, which can flood from sewer backup or seepage when the design flood comes.
 > - The guidelines add the area within two dwelling units or 75 m of the flood line to the count.
-
-## The regulated area
-
-In Ontario, a conservation authority regulates development in and around floodplains. The [[HCA Regulation and Permits (Hamilton Conservation Authority)|Hamilton Conservation Authority]] regulates these kinds of land:
-
-1. Ravines, valleys, sections of the Niagara Escarpment and other steep slopes.
-2. Wetlands, including swamps, marshes, bogs, fens and ponds.
-3. Any river, creek, stream, flood plain or Dundas Valley land.
-4. The Hamilton Harbour and Lake Ontario shoreline.
-5. Adjacent lands to these features.
-
-On regulated land, site grading, placing or removing fill, building or enlarging a structure, and altering a watercourse need the Authority's written approval first. An application can be denied for "an unacceptable risk to life and property from natural hazards (i.e. flooding)".
-
-> [!example]- A homeowner whose lot backs onto a creek wants to add a deck. Do they need the conservation authority's approval? {Example}
-> - A lot backing onto a creek is on or next to land the Authority regulates.
-> - A deck is a structure, and placing one on regulated land needs written approval.
-> - So the homeowner needs the Authority's permit, as well as any municipal building permit, which does not replace it.
 
 ## Floodplains and insurance
 

@@ -139,6 +139,66 @@ export function formatTargetDate(dateStr: string): string {
   return d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' })
 }
 
+/**
+ * Which questions the card's quiz draws from by the reader's own record: every
+ * question, only those never answered, or only those answered before. Read
+ * off the same attempt history as `newQuestionCount`, which is server-side,
+ * so a reader who isn't signed in has no choice but `all`.
+ */
+export type TriedFilter = 'all' | 'new' | 'tried'
+
+export const TRIED_FILTERS: readonly { id: TriedFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'new', label: 'Not tried' },
+  { id: 'tried', label: 'Tried' },
+]
+
+/** Whether a question stays in a pool under `filter`. */
+export function keepsTried(
+  filter: TriedFilter,
+  attempted: { has(id: string): boolean },
+): (q: { id: string }) => boolean {
+  if (filter === 'new') return q => !attempted.has(q.id)
+  if (filter === 'tried') return q => attempted.has(q.id)
+  return () => true
+}
+
+/** How many of a pool each choice of `TriedFilter` leaves. */
+export function triedCounts(
+  pool: readonly { id: string }[],
+  attempted: { has(id: string): boolean },
+): Record<TriedFilter, number> {
+  const tried = pool.reduce((n, q) => n + (attempted.has(q.id) ? 1 : 0), 0)
+  return { all: pool.length, new: pool.length - tried, tried }
+}
+
+/** Where the card's choice is remembered. */
+export const TRIED_FILTER_KEY = 'actuarial_quiz_tried_v1'
+
+/** A stored choice, or `all` for anything that isn't one. */
+export function triedFromStored(raw: string | null): TriedFilter {
+  return raw === 'new' || raw === 'tried' ? raw : 'all'
+}
+
+/**
+ * `count` questions picked at random from `pool`, every question equally
+ * likely and none twice (a partial Fisher–Yates). The **Shuffle** button's
+ * draw: the ids the quiz is then sat on, in the order drawn.
+ */
+export function drawIdsAtRandom(
+  pool: readonly { id: string }[],
+  count: number,
+  random: () => number = Math.random,
+): string[] {
+  const ids = pool.map(q => q.id)
+  const n = Math.max(0, Math.min(count, ids.length))
+  for (let i = 0; i < n; i++) {
+    const j = i + Math.floor(random() * (ids.length - i))
+    ;[ids[i], ids[j]] = [ids[j], ids[i]]
+  }
+  return ids.slice(0, n)
+}
+
 // ─── The builder's choices ────────────────────────────────────────────────────
 
 /**

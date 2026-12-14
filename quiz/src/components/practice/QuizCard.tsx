@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { BarChart3, Eye, EyeOff, List, Minus, Plus, Timer, TimerOff } from 'lucide-react'
+import { BarChart3, Eye, EyeOff, List, Minus, Plus, Shuffle, Timer, TimerOff } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { PICK } from '@/components/ui/ink'
+import { TRIED_FILTERS, type TriedFilter } from '@/lib/quizBuilder'
+import type { Difficulty } from '@/lib/parser'
 import { questionsWord } from '@/lib/quizSetup'
 import type { PillSection, SettingPill } from '@/lib/practiceHome'
 import { cn } from '@/lib/utils'
@@ -10,8 +13,10 @@ import { cn } from '@/lib/utils'
  * Practice's quiz card (docs/redesign-spec.md §7a.1, canvas `Practice`): the
  * reader's own quiz as an outline. The count between a minus and a plus, the
  * time it should take under it, the four settings as pills that each say
- * their current value (R16), and Start, the page's one filled button. A pill
- * opens the setup sheet at its section; the count itself can be typed.
+ * their current value (R16), the reader's record (All / Not tried / Tried),
+ * Shuffle, and Start, the page's one filled button. A pill opens the setup
+ * sheet at its section; the count itself can be typed. Shuffle draws the
+ * questions now and lists them, and Start then sits that draw.
  */
 export function QuizCard({
   count,
@@ -21,6 +26,9 @@ export function QuizCard({
   onCountChange,
   onOpen,
   onStart,
+  onShuffle,
+  drawn,
+  tried,
   emptyNote,
 }: {
   /** How many questions Start launches. */
@@ -34,6 +42,16 @@ export function QuizCard({
   /** Open the setup sheet at a section. */
   onOpen: (section: PillSection) => void
   onStart: () => void
+  /** Draw the questions at random now. */
+  onShuffle: () => void
+  /** The questions Shuffle drew, in order; null before a shuffle. */
+  drawn: readonly DrawnQuestion[] | null
+  /** The All / Not tried / Tried box; null for a visitor, who has no record. */
+  tried: {
+    value: TriedFilter
+    counts: Record<TriedFilter, number>
+    onChange: (next: TriedFilter) => void
+  } | null
   /** Said in place of the time when nothing matches. */
   emptyNote?: string
 }) {
@@ -74,6 +92,50 @@ export function QuizCard({
         ))}
       </div>
 
+      {tried && (
+        <div
+          role="radiogroup"
+          aria-label="Questions you have tried"
+          data-testid="quiz-tried"
+          className="grid grid-cols-3 gap-1 rounded-2xl border-[1.5px] border-border p-1"
+        >
+          {TRIED_FILTERS.map(option => {
+            const on = option.id === tried.value
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => tried.onChange(option.id)}
+                className={cn(
+                  'flex min-h-11 flex-col items-center justify-center rounded-xl px-1 py-1 text-sm font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  on ? PICK : 'hover:bg-foreground/10',
+                )}
+              >
+                <span className="whitespace-nowrap">{option.label}</span>
+                <span className="text-xs font-medium tabular-nums opacity-80">{tried.counts[option.id]}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {drawn && drawn.length > 0 && <DrawnList drawn={drawn} />}
+
+      <Button
+        variant="edge"
+        size="main"
+        data-testid="quiz-shuffle"
+        data-sound="shuffle"
+        onClick={onShuffle}
+        disabled={empty}
+        className="w-full rounded-full"
+      >
+        <Shuffle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+        {drawn ? 'Shuffle again' : 'Shuffle'}
+      </Button>
+
       <Button
         size="main"
         data-tour="start-quiz"
@@ -88,6 +150,36 @@ export function QuizCard({
         </svg>
         Start
       </Button>
+    </section>
+  )
+}
+
+/** One question Shuffle drew. */
+export interface DrawnQuestion {
+  id: string
+  preview: string
+  difficulty: Difficulty
+}
+
+const DIFFICULTY_WORD: Record<Difficulty, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }
+/** How many of the draw are listed before the rest is a count. */
+const DRAWN_SHOWN = 3
+
+/** The draw, listed: the first few questions' openings, then how many more. */
+function DrawnList({ drawn }: { drawn: readonly DrawnQuestion[] }) {
+  const more = drawn.length - DRAWN_SHOWN
+  return (
+    <section aria-label="Your draw" aria-live="polite" data-testid="quiz-drawn" className="flex flex-col">
+      <ol key={drawn.map(d => d.id).join(',')} className="flex flex-col divide-y divide-border">
+        {drawn.slice(0, DRAWN_SHOWN).map((d, i) => (
+          <li key={d.id} className="flex items-start gap-3 py-2.5">
+            <span className="w-5 shrink-0 pt-px text-sm font-semibold tabular-nums">{i + 1}</span>
+            <span className="min-w-0 flex-1 text-[15px] leading-snug line-clamp-2">{d.preview || d.id}</span>
+            <span className="shrink-0 pt-px text-xs font-medium">{DIFFICULTY_WORD[d.difficulty]}</span>
+          </li>
+        ))}
+      </ol>
+      {more > 0 && <p className="pt-1 text-sm">and {more} more</p>}
     </section>
   )
 }

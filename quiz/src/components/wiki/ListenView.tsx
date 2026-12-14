@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Loader2, Pause, Play, SkipBack, SkipForward, Sparkles, Volume2 } from 'lucide-react'
+import { Loader2, Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react'
 import { buildListenContent, toSegments } from '@/lib/listenTokens'
 import { Block } from '@/components/wiki/ListenText'
 import { useMathHtml } from '@/hooks/useMathHtml'
@@ -7,6 +7,7 @@ import { useListenSpeech } from '@/hooks/useListenSpeech'
 import { useListenRecording } from '@/hooks/useListenRecording'
 import { listenSlug } from '@/lib/listenNarration'
 import { listenRate, setListenRate, setListenReading } from '@/hooks/useListenCarry'
+import { unlockListen } from '@/lib/listenUnlock'
 
 interface Props {
   markdown: string
@@ -14,10 +15,9 @@ interface Props {
   recordingFor?: string
 }
 
-const RATE_MIN = 0.5
-const RATE_MAX = 2.5
-const RATE_STEP = 0.25
-// A drag across the slider passes several speeds; only the one it rests on is applied.
+// The speed button steps through these, back to the first after the last.
+const RATES = [0.75, 1, 1.25, 1.5, 1.75, 2]
+// Tapping through several speeds applies only the one it rests on.
 const RATE_SETTLE_MS = 250
 
 export function ListenView({ markdown, recordingFor }: Props) {
@@ -27,7 +27,7 @@ export function ListenView({ markdown, recordingFor }: Props) {
   const [rate, setRate] = useState(listenRate)
   const [rateDraft, setRateDraft] = useState(listenRate)
   const recording = useListenRecording(recordingFor ? listenSlug(recordingFor) : undefined, segments)
-  const { status, activeIndex, engine, play, pause, resume, rewind, applyRate, skipForward } = useListenSpeech(
+  const { status, activeIndex, engine, play, pause, resume, rewind, applyRate, skipForward, jumpTo } = useListenSpeech(
     segments,
     rate,
     recording.status === 'ready' ? recording : null,
@@ -76,77 +76,111 @@ export function ListenView({ markdown, recordingFor }: Props) {
     el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [activeIndex])
 
+  const segmentOfToken = useMemo(() => {
+    const map = new Map<number, number>()
+    segments.forEach((seg, s) => seg.ranges.forEach(r => map.set(r.index, s)))
+    return map
+  }, [segments])
+  const current = activeIndex == null
+    ? (status === 'ended' ? segments.length : 0)
+    : segmentOfToken.get(activeIndex) ?? 0
+
+  // Every press is a tap, which is what lets Safari play (lib/listenUnlock.ts).
+  const press = (action: () => void) => () => { unlockListen(); action() }
   const onToggle = () => {
-    if (status === 'playing') pause()
+    if (status === 'playing' || status === 'loading') pause()
     else if (status === 'paused') resume()
     else play()
+  }
+  const nextRate = () => {
+    const after = RATES.find(r => r > rateDraft + 1e-9)
+    setRateDraft(after ?? RATES[0])
   }
 
   if (status === 'unsupported') {
     return (
-      <div className="flex flex-col items-center justify-center py-12 gap-3 text-muted-foreground">
+      <div className="flex flex-col items-center justify-center py-12 gap-3">
         <Volume2 className="h-8 w-8 opacity-30" />
-        <span className="text-sm">Text-to-speech isn't supported in this browser.</span>
+        <span className="text-sm">This browser can't read pages aloud.</span>
       </div>
     )
   }
 
+  const playing = status === 'playing' || status === 'loading'
+  const voice = engine === 'studio' ? 'Recorded voice' : engine === 'pro' ? 'Pro voice' : 'Browser voice'
+  const shown = Math.min(current + 1, segments.length)
+
   return (
     <div>
-      {/* Control bar */}
-      <div className="sticky top-0 z-10 px-2 py-1.5 mb-3 flex items-center gap-2 rounded-full bg-muted/80 backdrop-blur">
+      {/* Player */}
+      <div className="not-prose sticky top-0 z-10 -mx-1 mb-4 border-b border-border bg-ground px-1 pb-3 pt-1">
+        {/* Where the voice is; a tap reads from that paragraph. */}
         <button
           type="button"
-          onClick={onToggle}
-          className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shrink-0"
-          title={status === 'playing' ? 'Pause' : status === 'paused' ? 'Resume' : 'Play'}
-          aria-label={status === 'playing' ? 'Pause' : 'Play'}
+          onClick={e => {
+            const box = e.currentTarget.getBoundingClientRect()
+            const at = Math.floor(((e.clientX - box.left) / box.width) * segments.length)
+            unlockListen()
+            jumpTo(Math.max(0, Math.min(segments.length - 1, at)))
+          }}
+          data-sound="none"
+          className="group relative block h-5 w-full"
+          aria-label="Read from a paragraph"
         >
-          {status === 'loading'
-            ? <Loader2 className="h-4 w-4 animate-spin" />
-            : status === 'playing'
-            ? <Pause className="h-4 w-4" />
-            : <Play className="h-4 w-4" />}
-        </button>
-        <button
-          type="button"
-          onClick={() => rewind()}
-          className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-background hover:bg-accent text-foreground shrink-0"
-          title="Previous paragraph"
-          aria-label="Previous paragraph"
-        >
-          <SkipBack className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => skipForward()}
-          className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-background hover:bg-accent text-foreground shrink-0"
-          title="Next paragraph"
-          aria-label="Next paragraph"
-        >
-          <SkipForward className="h-4 w-4" />
-        </button>
-        <label className="flex items-center gap-2 ml-1 min-w-0">
-          <input
-            type="range"
-            min={RATE_MIN}
-            max={RATE_MAX}
-            step={RATE_STEP}
-            value={rateDraft}
-            onChange={e => setRateDraft(Number(e.target.value))}
-            className="w-24 sm:w-32 accent-primary cursor-pointer"
-            aria-label="Speed"
-            aria-valuetext={`${rateDraft}×`}
+          <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground/15" />
+          <span
+            className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground transition-[width] duration-300"
+            style={{ width: `${(Math.min(current, segments.length) / Math.max(1, segments.length)) * 100}%` }}
           />
-          <span className="text-xs font-semibold tabular-nums text-foreground w-9 shrink-0">{rateDraft}×</span>
-        </label>
-        <span className="ml-auto pr-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground shrink-0">
-          {engine === 'studio'
-            ? <><Sparkles className="h-3 w-3" /> Recorded voice</>
-            : engine === 'pro'
-            ? <><Sparkles className="h-3 w-3" /> Pro voice</>
-            : <><Volume2 className="h-3 w-3" /> Browser voice</>}
-        </span>
+        </button>
+        <div className="mt-1 flex items-center gap-1">
+          <button
+            type="button"
+            onClick={press(rewind)}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/10"
+            title="Previous paragraph"
+            aria-label="Previous paragraph"
+          >
+            <SkipBack className="h-5 w-5" strokeWidth={2.25} />
+          </button>
+          <button
+            type="button"
+            onClick={press(onToggle)}
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-foreground text-foreground transition-colors hover:bg-foreground/10"
+            title={playing ? 'Pause' : status === 'paused' ? 'Resume' : 'Play'}
+            aria-label={playing ? 'Pause' : status === 'paused' ? 'Resume' : 'Play'}
+          >
+            {status === 'loading'
+              ? <Loader2 className="h-5 w-5 animate-spin" />
+              : playing
+              ? <Pause className="h-5 w-5 fill-current" />
+              : <Play className="ml-0.5 h-5 w-5 fill-current" />}
+          </button>
+          <button
+            type="button"
+            onClick={press(skipForward)}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/10"
+            title="Next paragraph"
+            aria-label="Next paragraph"
+          >
+            <SkipForward className="h-5 w-5" strokeWidth={2.25} />
+          </button>
+          <div className="ml-2 min-w-0 flex-1 leading-tight">
+            <div className="truncate text-[15px] font-semibold tabular-nums">
+              {status === 'ended' ? 'Finished' : `Paragraph ${shown} of ${segments.length}`}
+            </div>
+            <div className="truncate text-[13px] text-muted-foreground">{voice}</div>
+          </div>
+          <button
+            type="button"
+            onClick={nextRate}
+            className="inline-flex h-9 min-w-[3.75rem] shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground px-3 text-sm font-bold tabular-nums transition-colors hover:bg-foreground/10"
+            title="Speed"
+            aria-label={`Speed ${rateDraft}×. Change speed`}
+          >
+            {rateDraft}×
+          </button>
+        </div>
       </div>
 
       {/* Reading area */}

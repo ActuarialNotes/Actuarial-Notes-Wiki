@@ -49,7 +49,7 @@ A cue whose moment the app doesn't have yet is kept, unwired: `partTurn` (every 
 | 29 | `cellStamp` | Cell inserted | Insert H3 under an answer box | A numbering stamp's wheel clicking round |
 | 30 | `examSealed` | Practice Exam handed in | Finishing a Practice Exam | The envelope sealed |
 | 31 | `gradeReveal` | Estimated grade shown | The debrief's grade | The envelope torn open |
-| 32 | `conceptDeal` | New concepts listed | Before a quiz, every New concept: one card each, paced by `drawSchedule` (`lib/drawRun.ts`), unthrottled | One card dealt onto the desk |
+| 32 | `conceptDeal` | New concepts listed | Before a quiz, on the New concepts list: one card per question of the quiz, paced by `drawSchedule` (`lib/drawRun.ts`), unthrottled | One card dealt onto the desk |
 | 33 | `mentionTab` | Concept tapped in a question | A concept-mention button | An index tab lifted |
 | 34 | `infoCard` | Question info | Question info sheet | A library card pulled from its pocket |
 | 35 | `fixUnderline` | To fix underlined | Each row of To fix on the results | A pencil underline |

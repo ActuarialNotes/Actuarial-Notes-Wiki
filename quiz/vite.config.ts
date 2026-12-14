@@ -27,7 +27,7 @@ import {
 import { PUBLIC_SITE_URL, SKILL_ASSET, connectorUrl, skillUrl } from './src/lib/aiConnector'
 import { buildZip } from './src/lib/xlsx'
 import { VAULT_MEDIA_DIR, vaultMediaUrl } from './src/lib/vaultAssets'
-import { buildSeoPages, countQuestionsByExam, lastModifiedFromGitLog, NOT_FOUND_HEAD, pageHead, sitemapXml, SITEMAP_APP_PATHS, type SeoCrumb, type SeoPage } from './src/lib/seo'
+import { buildSeoPages, countQuestionsByExam, lastModifiedFromGitLog, movedPageHtml, movedSyllabusPages, NOT_FOUND_HEAD, pageHead, sitemapXml, SITEMAP_APP_PATHS, type SeoCrumb, type SeoPage } from './src/lib/seo'
 import { renderStaticPage, staticBody } from './src/lib/seoPrerender'
 import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, questionMarkdown, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
 import { filterQuestions, type Question } from './src/lib/parser'
@@ -1146,6 +1146,17 @@ function seoPagesPlugin(): Plugin {
         await mkdir(path.dirname(file), { recursive: true })
         await writeFile(file, renderStaticPage(template, pageHead(page), body))
       }
+      // A syllabus page's old address (`Exam DISC-RM (CAS)`, before 2026-11-28)
+      // is still in search results and bookmarks: a page that moves them on,
+      // rather than the 404 below (lib/seo.ts, movedSyllabusPages).
+      const moved = movedSyllabusPages(pages)
+      const names = new Map(pages.map(p => [p.path, p.name]))
+      for (const { from, to } of moved) {
+        const file = path.join(outDir, ...decodeURIComponent(from).split('/'), 'index.html')
+        if (!file.startsWith(outDir + path.sep)) throw new Error(`Moved page would be written outside dist: ${from}`)
+        await mkdir(path.dirname(file), { recursive: true })
+        await writeFile(file, movedPageHtml(to, names.get(to) ?? to))
+      }
       // Any other path under a page kind has no file, and is a real 404 — not
       // the SPA rewrite (quiz/vercel.json). Vercel serves this for it: the app
       // still boots and handles the path (an alias, an old link it redirects),
@@ -1162,7 +1173,7 @@ function seoPagesPlugin(): Plugin {
       ]
       await writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml(listed))
       const dated = listed.filter(e => typeof e !== 'string' && e.lastmod).length
-      logger?.info(`seo: ${pages.length} static pages (${pages.length - indexable.length} noindex stubs), ${questionPages.length} question pages, ${listed.length} URLs in sitemap.xml (${dated} dated)`)
+      logger?.info(`seo: ${pages.length} static pages (${pages.length - indexable.length} noindex stubs), ${moved.length} moved addresses, ${questionPages.length} question pages, ${listed.length} URLs in sitemap.xml (${dated} dated)`)
     },
   }
 }

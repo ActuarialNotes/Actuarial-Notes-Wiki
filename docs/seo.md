@@ -116,6 +116,16 @@ nothing — `NotFound`, a wiki page that fails to load — writes `NOT_FOUND_HEA
 which is `noindex`. Outside the three page kinds the app still answers every
 path 200, so without it a typo'd URL would be indexed as a page.
 
+## Moved pages
+
+A page whose file is renamed keeps its old address in search results. The requirements that
+aren't exams (the DISCs, the VEEs, ATPA, the CIA's modules) were filed as `Exam DISC-RM (CAS).md`
+until 2026-11-28; with no static file at the old address, Vercel answered it 404 and Google began
+dropping the DISC guides, the site's best search pages (`cas-disc-growth.md`). The build now writes
+a page at each old address (`movedSyllabusPages`, `movedPageHtml` in `lib/seo.ts`): a zero-second
+refresh to the new address, which Google reads as a permanent redirect, the new one as canonical,
+and `noindex` on itself. Rename a page again and add its old name the same way, or it 404s.
+
 ## Question pages — `lib/seoQuestions.ts`
 
 Every question in the bank has a page, `/wiki/question/<id>`: what a search for

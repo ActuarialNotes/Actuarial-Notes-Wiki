@@ -361,6 +361,19 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    manual itself is read. Then `publication_readiness.py
    --check 8`, and the promotion is the maintainer's.
 
+**Lane 4, growth (the maintainer's direction, 2026-12-14): grow where the buyers come from.**
+Both paying customers are CAS candidates, one found through a DISC study guide on Google; the
+DISC guides are the site's best search pages (15.7 landings a page since August, 46 of 47 engaged).
+While it holds, a CAS or DISC piece of work goes before an SOA one of the same worth. The plan and
+its evidence: `cas-disc-growth.md`.
+1. **G13: the CAS and DISC study guides first.** 🟡 Step 1 ✅ 2026-12-14: the old addresses of the
+   DISC guides (and the 23 other requirements renamed on 2026-11-28) answered HTTP 404, while 11 of
+   December's 12 DISC search landings still arrived on them. Each now has a page that redirects to
+   the new address (`movedSyllabusPages` in `lib/seo.ts`). Next: Search Console (G2), the DISCs and
+   CAS exams first in Phase R's page re-checks, and the usage report split by body.
+2. **G2: Search Console and the `wiki.` redirect**, moved from Next. Maintainer: needed to see what
+   CAS and DISC candidates search for, and to ask Google to re-crawl the moved DISC pages.
+
 ### 3.2 Next
 
 These are in order within each lane.
@@ -404,7 +417,6 @@ order below stands.
 - **A3:** Cowork's corpus — the IFRS 17 page (blocked on reading the standard), and entities for the 106 publishers whose 121 practice pages Cowork doesn't list yet.
 
 **Growth:**
-- **G2:** a path-preserving redirect from `wiki.actuarialnotes.com`, and Search Console.
 - **G3:** confirm the GA4 admin checklist is done.
 
 ### 3.3 Later and parked
@@ -1365,8 +1377,9 @@ Subplans: `daily-plan-email.md`, `daily-podcast.md`, `leagues.md`, `seo.md`,
 |---|---|---|---|---|
 | G1 | Confirm the daily email sends | 🟢 built; live state unknown | **Now** | Maintainer: Resend, the secrets, the smoke test. Record the outcome in the doc. |
 | G10 | **The daily podcast** (Pro) | 🟢 built 2026-11-02; nothing recorded yet | Now | `daily-podcast.md`. Today's Study Plan read aloud: each concept's definition, two formulas, a few bullets, *The idea* and first exam trap, from its page through the Listen pipeline, with fixed links between (no model). Clips are shared and named by script hash; the browser joins them into one track. Played from the plan card and the email's Listen button; keeps playing across the app and on the lock screen. Kokoro-82M (`af_heart`) records nightly in Actions. Maintainer: apply the bucket migration and run the workflow once. Next: ElevenLabs (D35), a personal intro, an RSS feed. |
+| G13 | **Grow where the buyers come from: the CAS and DISC study guides** | 🟡 step 1 ✅ 2026-12-14 | **Now** | `cas-disc-growth.md`. The maintainer's direction: both paying customers are CAS candidates, one from a DISC guide found on Google. Step 1: the renamed requirements' old addresses (the DISC guides' among them) answered 404; they now redirect (`movedSyllabusPages`). Next: Search Console (G2), the DISCs and CAS exams first in Phase R, the usage report by body, a DISC landing's way into practice, CAS question pages named as candidates search, more DISC-DA questions. Review at ten paying customers. |
 | G12 | The exam countdown email: bring early planners back at 60 days | 🟢 built 2026-12-14; dry run only | Next | `exam-countdown-email.md`. One email per exam date to an account that set its date more than 60 days ahead and hasn't practiced since signing up, when the exam is 7 to 60 days away, linking to Today on that exam. Eight such accounts on 2026-12-14, five already inside 60 days. Maintainer: apply `20261214_exam_countdown_email.sql`, read a dry run, settle D47, set `EXAM_COUNTDOWN_EMAIL_LIVE=on`. Measured by `reminder_opened` / `reminder_session`. |
-| G2 | SEO outside the repo | ⬜ | Next | A path-preserving `wiki.actuarialnotes.com` redirect (today it sends every path to the home page); submitting the sitemap.  Also `VERCEL_DEEP_CLONE=true` on the Vercel project, so every sitemap entry gets its `lastmod` (a shallow clone dates only the last few commits' pages). |
+| G2 | SEO outside the repo | ⬜ | **Now** (G13) | A path-preserving `wiki.actuarialnotes.com` redirect (today it sends every path to the home page); submitting the sitemap.  Also `VERCEL_DEEP_CLONE=true` on the Vercel project, so every sitemap entry gets its `lastmod` (a shallow clone dates only the last few commits' pages). |
 | G8 | Search: question pages, real 404s, a dated sitemap | ✅ 2026-10-30 | — | Every served question has a page of its own, `/wiki/question/<id>` (stem, options, parts — the answer behind a click into the quiz; `lib/seoQuestions.ts`); a missing exam, concept, resource or question URL answers 404, not a 200 soft 404; sitemap entries carry `lastmod` from git. See `seo.md`. |
 | G11 | Search visitors answer first, then give their exam date | 🟢 built 2026-12-11; nothing measured yet | Next | The 2027 business plan's first recommendation: only 8% of Google visitors started a quiz. A question page was already answered in place (G8); a visitor's first answer there is now followed by **When is your exam?** under the solution (`components/question/ExamDateAsk.tsx`, `lib/examDateAsk.ts`), which adds the exam with its date (or fills in the date) without leaving the question. Measured by `question_page_answered`, `exam_date_asked`, `exam_date_set` and `exam_date_skipped`, which the usage report reads for Google landings on a question page (`usage-report.md`). Next: a month of data against the 8% baseline; mark `question_page_answered` and `exam_date_set` as key events in GA4. |
 | G3 | The GA4 admin checklist | ⬜ checked 2026-10-19: steps 1, 2, 5, 6 not done | Next | 8 manual steps in `analytics-and-monitoring.md`. The audit (`analytics-audit-2026-10-19.md`) found history-change page views still on (~47% of page views are duplicates), the Internal Traffic filter in Testing (internal devices are 66% of engagement time), and no custom definitions or key events. Steps 3, 4, 7, 8 can't be read through the API. |
@@ -1532,6 +1545,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | Document | Role | Covers | State | Last touched |
 |---|---|---|---|---|
 | `docs/roadmap.md` | **This file**: governance, priorities, status | Everything | Active | 2026-11-01 |
+| `docs/cas-disc-growth.md` | Plan: grow where the buyers come from, the CAS and DISC study guides; the search evidence | G13 | Active, step 1 built | 2026-12-14 |
 | `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Active, nothing built | 2026-11-29 |
 | `docs/design-review.md` | Review: the whole app against the Laws of UX, and a redesign proposal (mock-ups in `design-review-mockups.html`) | X11 (§3.4) | Active. Phase 0 built | 2026-11-15 |
 | `docs/redesign-spec.md` | Build spec for the redesign: visual rules, decisions, each designed screen mapped to its code, phases A–I (screens on a linked design canvas) | X11 (§3.4) | Active. Every place designed on a phone; every phase, A to I, built (F, the navigation, last, 2026-11-24); see the spec | 2026-11-23 |
@@ -1658,6 +1672,12 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-12-14, grow where the buyers come from (G13).** The maintainer's direction: both paying
+  customers are CAS candidates, one found through a DISC study guide on Google, so the CAS and DISC
+  guides come first. GA4 shows the DISC guides are the site's best search pages, and that their old
+  addresses had answered 404 since the 2026-11-28 rename; they redirect now. G2 moved to Now;
+  Phase R's page re-checks start with the DISCs and the CAS exams.
 
 - **2026-12-09, quiz history (L35).** Asked for, designed on a canvas and built the same day, Pro:
   the list of finished quizzes and each one's results screen read back. One migration adds what the

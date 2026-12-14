@@ -23,7 +23,7 @@
 
 import fm from 'front-matter'
 import { absoluteUrl, SITE_LOGO, SITE_NAME, SITE_ORIGIN, type PageHead } from './seoHead'
-import { examDisplayName, wikiRoute } from './wikiRoutes'
+import { examDisplayName, isNonExamRequirement, wikiRoute } from './wikiRoutes'
 import { findSyllabiForConcept, isSyllabusPage, parseExamMetadata, parseExamSyllabus, type WikiExamSyllabus } from './wikiParser'
 import { bankLabelFor } from './examIds'
 import { buildResourceExamMap, compareExamLabels, examsForResource } from './resourceExams'
@@ -540,6 +540,53 @@ export function examSeo(input: { fileName: string; markdown: string; questions: 
     title: `${name}${body ? ` (${body})` : ''} Study Guide & Syllabus | ${SITE_NAME}`,
     description: authored ? clampText(authored) : withContext(clampText(facts), lead),
   }
+}
+
+/**
+ * Where a syllabus page used to be. A requirement that isn't an exam (a DISC,
+ * a VEE, ATPA, a CIA module) was filed as `Exam DISC-RM (CAS)` until
+ * 2026-11-28, and its old address is what search engines indexed: the DISC
+ * study guides were the study guides most often landed on from Google. With
+ * no file there it answered 404 and dropped out of the index, so each old
+ * address gets a page that sends the visitor, and the crawler, to the new one
+ * (`movedPageHtml`). The inverse of `renamedSyllabusPage` in lib/wikiRoutes.ts.
+ */
+export function movedSyllabusPages(pages: SeoPage[]): { from: string; to: string }[] {
+  const moved: { from: string; to: string }[] = []
+  for (const page of pages) {
+    if (page.kind !== 'exam' || !page.source) continue
+    const file = page.source.replace(/\.md$/, '')
+    const m = /^([A-Z0-9-]+) \((SOA|CAS|CIA)\)$/.exec(file)
+    if (!m || !isNonExamRequirement(m[1]!)) continue
+    moved.push({ from: wikiRoute({ kind: 'exam', name: `Exam ${file}` }), to: page.path })
+  }
+  return moved
+}
+
+/**
+ * The page left at a moved address: a permanent move in the only form a
+ * static file can say it (a zero-second refresh, which Google reads as a
+ * permanent redirect), the new address as its canonical, kept out of the
+ * index itself, and a plain link for anything that follows none of those.
+ */
+export function movedPageHtml(to: string, name: string): string {
+  const url = escapeHtml(absoluteUrl(to))
+  const title = escapeHtml(`${name} | ${SITE_NAME}`)
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="utf-8">',
+    `<title>${title}</title>`,
+    '<meta name="robots" content="noindex">',
+    `<link rel="canonical" href="${url}">`,
+    `<meta http-equiv="refresh" content="0; url=${url}">`,
+    `<script>location.replace(${jsonForScript(to)} + location.search + location.hash)</script>`,
+    '</head>',
+    `<body><p>This page has moved to <a href="${url}">${escapeHtml(name)}</a>.</p></body>`,
+    '</html>',
+    '',
+  ].join('\n')
 }
 
 // A resource page ends in `## Related readings` and `## Sources` (docs/resource-pages.md):

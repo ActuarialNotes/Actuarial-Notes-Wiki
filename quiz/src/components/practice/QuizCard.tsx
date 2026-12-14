@@ -7,6 +7,8 @@ import { TRIED_FILTERS, type TriedFilter } from '@/lib/quizBuilder'
 import type { Difficulty } from '@/lib/parser'
 import { questionsWord } from '@/lib/quizSetup'
 import type { PillSection, SettingPill } from '@/lib/practiceHome'
+import { drawSchedule } from '@/lib/drawRun'
+import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
 /**
@@ -165,13 +167,19 @@ const DIFFICULTY_WORD: Record<Difficulty, string> = { easy: 'Easy', medium: 'Med
 /** How many of the draw are listed before the rest is a count. */
 const DRAWN_SHOWN = 3
 
-/** The draw, listed: the first few questions' openings, then how many more. */
+/**
+ * The draw, listed: the first few questions' openings, then how many more.
+ * Each question is dealt in with its own `draw` cue, so what is heard is the
+ * size of the draw, and the list counts up with it (`lib/drawRun.ts`).
+ */
 function DrawnList({ drawn }: { drawn: readonly DrawnQuestion[] }) {
-  const more = drawn.length - DRAWN_SHOWN
+  const key = drawn.map(d => d.id).join(',')
+  const dealt = useDealt(key, drawn.length)
+  const more = Math.max(0, dealt - DRAWN_SHOWN)
   return (
-    <section aria-label="Your draw" aria-live="polite" data-testid="quiz-drawn" className="flex flex-col">
-      <ol key={drawn.map(d => d.id).join(',')} className="flex flex-col divide-y divide-border">
-        {drawn.slice(0, DRAWN_SHOWN).map((d, i) => (
+    <section aria-label="Your draw" aria-live="polite" aria-busy={dealt < drawn.length} data-testid="quiz-drawn" className="flex flex-col">
+      <ol key={key} className="flex flex-col divide-y divide-border">
+        {drawn.slice(0, Math.min(DRAWN_SHOWN, dealt)).map((d, i) => (
           <li key={d.id} className="flex items-start gap-3 py-2.5">
             <span className="w-5 shrink-0 pt-px text-sm font-semibold tabular-nums">{i + 1}</span>
             <span className="min-w-0 flex-1 text-[15px] leading-snug line-clamp-2">{d.preview || d.id}</span>
@@ -179,9 +187,31 @@ function DrawnList({ drawn }: { drawn: readonly DrawnQuestion[] }) {
           </li>
         ))}
       </ol>
-      {more > 0 && <p className="pt-1 text-sm">and {more} more</p>}
+      {more > 0 && <p className="pt-1 text-sm tabular-nums">and {more} more</p>}
     </section>
   )
+}
+
+/**
+ * How many of a new draw have been dealt: one `draw` cue per question, on the
+ * schedule `drawSchedule` sets. With reduced motion the whole draw is there at
+ * once, unheard, as the session intro does.
+ */
+function useDealt(key: string, count: number): number {
+  const reduce = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const [dealt, setDealt] = useState(reduce ? count : 0)
+  useEffect(() => {
+    if (reduce) { setDealt(count); return }
+    setDealt(0)
+    // One timer a card, each against the press rather than the one before, so
+    // every question drawn is heard once and a late timer doesn't drag the rest.
+    const timers = drawSchedule(count).map((at, i) => window.setTimeout(() => {
+      playSound('draw')
+      setDealt(d => Math.max(d, i + 1))
+    }, at))
+    return () => timers.forEach(t => window.clearTimeout(t))
+  }, [key, count, reduce])
+  return dealt
 }
 
 function PillIcon({ pill }: { pill: SettingPill }) {

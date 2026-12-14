@@ -1,8 +1,14 @@
-// "When is your exam?" on a question page, right after the first answer there
-// (lib/examDateAsk.ts; docs/seo.md, "Question pages"). The date is saved where
-// it is asked: the exam is added (or its date filled in) without leaving the
-// question, so the reader keeps the solution they just opened. Lazy, so the
-// add-exam code stays out of the question page's chunk.
+// "When is your exam?", asked in two places (lib/examDateAsk.ts):
+//
+// - on a question page, right after the first answer there (docs/seo.md,
+//   "Question pages"). The date is saved where it is asked: the exam is added
+//   (or its date filled in) without leaving the question, so the reader keeps
+//   the solution they just opened. "Not sure yet" there is for good, on this
+//   device.
+// - on Today, above the session, while the exam in focus has no date. "Not sure
+//   yet" there puts it off until tomorrow: Today asks until it is answered.
+//
+// Lazy, so the add-exam code stays out of the question page's and Today's chunks.
 
 import { useEffect, useId, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -14,22 +20,33 @@ import { examChoiceFor, useAddExam } from '@/components/switcher/AddExamFlow'
 import { useExamProgress } from '@/contexts/examProgress'
 import { daysAwayLabel, daysUntil, isUsableExamDate, offeredSittings, variantForPage, type ExamPage } from '@/lib/examFocus'
 import { isExamInDevelopment } from '@/lib/examStatus'
-import { loadSkipped, saveSkipped, shouldAskExamDate } from '@/lib/examDateAsk'
+import { loadSkipped, loadSkippedToday, saveSkipped, saveSkippedToday, shouldAskExamDate } from '@/lib/examDateAsk'
 import { trackExamDateAsked, trackExamDateSet, trackExamDateSkipped } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
-const SURFACE = 'question_page'
+/** Where the question is asked: `question_page` or `today` (the analytics events' `surface`). */
+export type ExamDateSurface = 'question_page' | 'today'
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 const ROW = cn(
   'flex min-h-[52px] w-full items-center gap-3 rounded-[14px] border-[1.5px] border-border px-4 py-2 text-left hover:border-foreground disabled:opacity-50',
   FOCUS_RING,
 )
 
+function isoDay(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 function longDay(iso: string): string {
   return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })
 }
 
-export default function ExamDateAsk({ page }: { page: ExamPage }) {
+export default function ExamDateAsk({ page, surface = 'question_page', className }: {
+  page: ExamPage
+  surface?: ExamDateSurface
+  className?: string
+}) {
+  const SURFACE = surface
+  const onToday = surface === 'today'
   const titleId = useId()
   const exam = useMemo(() => examChoiceFor(page), [page])
   const { progress, targetDates, loadingExams, updateTargetDate } = useExamProgress()
@@ -50,11 +67,11 @@ export default function ExamDateAsk({ page }: { page: ExamPage }) {
       inDevelopment: isExamInDevelopment(exam.key, exam.examId),
       status: progress[exam.key],
       targetDate: targetDates[exam.key],
-      skipped: loadSkipped(),
+      skipped: onToday ? loadSkippedToday(isoDay(today)) : loadSkipped(),
     })
     setAsk(yes)
     if (yes) trackExamDateAsked({ exam: exam.key, surface: SURFACE })
-  }, [ask, loadingExams, exam, progress, targetDates])
+  }, [ask, loadingExams, exam, progress, targetDates, onToday, today, SURFACE])
 
   const [other, setOther] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -81,7 +98,8 @@ export default function ExamDateAsk({ page }: { page: ExamPage }) {
   }
 
   function notNow() {
-    saveSkipped(exam.key)
+    if (onToday) saveSkippedToday(exam.key, isoDay(today))
+    else saveSkipped(exam.key)
     trackExamDateSkipped({ exam: exam.key, surface: SURFACE })
     setAsk(false)
   }
@@ -89,17 +107,23 @@ export default function ExamDateAsk({ page }: { page: ExamPage }) {
   if (saved) {
     const days = daysUntil(saved, today)
     return (
-      <OutlineCard className="space-y-3" data-testid="exam-date-saved" role="status">
+      <OutlineCard className={cn('space-y-3', className)} data-testid="exam-date-saved" role="status">
         <div className="flex items-center gap-3">
           <ExamLogo examKey={exam.key} size="md" />
           <p className="text-[15px] font-semibold">
             {exam.name} on {longDay(saved)}{days > 0 ? `, ${days === 1 ? 'tomorrow' : `${days} days away`}` : ''}.
           </p>
         </div>
-        <p className="text-sm">Today plans your study up to that date, and your answers here count toward it.</p>
-        <Link to="/dashboard" className={cn('inline-flex text-sm font-semibold underline-offset-4 hover:underline', FOCUS_RING)}>
-          Go to Today
-        </Link>
+        {onToday ? (
+          <p className="text-sm">Today now plans your study up to that date.</p>
+        ) : (
+          <>
+            <p className="text-sm">Today plans your study up to that date, and your answers here count toward it.</p>
+            <Link to="/dashboard" className={cn('inline-flex text-sm font-semibold underline-offset-4 hover:underline', FOCUS_RING)}>
+              Go to Today
+            </Link>
+          </>
+        )}
       </OutlineCard>
     )
   }
@@ -107,7 +131,7 @@ export default function ExamDateAsk({ page }: { page: ExamPage }) {
   const otherOk = other !== null && isUsableExamDate(other, today)
 
   return (
-    <OutlineCard className="space-y-4" data-testid="exam-date-ask" role="group" aria-labelledby={titleId}>
+    <OutlineCard className={cn('space-y-4', className)} data-testid="exam-date-ask" data-surface={surface} role="group" aria-labelledby={titleId}>
       <div className="flex items-center gap-3">
         <ExamLogo examKey={exam.key} size="md" />
         <h2 id={titleId} className="text-lg font-bold leading-tight">When is your {exam.name}?</h2>
@@ -135,7 +159,7 @@ export default function ExamDateAsk({ page }: { page: ExamPage }) {
               <input
                 type="date"
                 value={other}
-                min={`${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`}
+                min={isoDay(today)}
                 onChange={e => setOther(e.target.value)}
                 autoFocus
                 className={cn('h-11 min-w-0 flex-1 rounded-xl border-[1.5px] border-border bg-ground px-3 text-base text-foreground [color-scheme:light] dark:[color-scheme:dark]', FOCUS_RING)}

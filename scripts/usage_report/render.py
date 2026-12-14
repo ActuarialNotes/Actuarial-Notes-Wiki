@@ -774,11 +774,11 @@ def _hbars(rows: list[tuple[str, float, str]], W: int = 760, rh: int = 34, label
     s = [f'<svg viewBox="0 0 {W} {H}" role="img" class="chart">']
     for k, (label, v, txt) in enumerate(rows):
         y = 4 + k * rh
-        w = max(pw * v, 3)
+        w = max(pw * v, 3) if v else 0          # a zero is no bar, not a sliver
         fill = "var(--accent-soft)" if label in soft else colour
         s.append(f'<text x="{label_w-12}" y="{y+rh/2+1:.1f}" class="tick" text-anchor="end" style="font-size:13px">{esc(label)}</text>'
-                 f'<rect x="{label_w}" y="{y+5}" width="{w:.1f}" height="{rh-12}" rx="4" fill="{fill}"/>'
-                 f'<text x="{label_w+w+8:.1f}" y="{y+rh/2+1:.1f}" class="val" style="font-size:13px">{txt}</text>')
+                 + (f'<rect x="{label_w}" y="{y+5}" width="{w:.1f}" height="{rh-12}" rx="4" fill="{fill}"/>' if w else "")
+                 + f'<text x="{label_w+w+(8 if w else 11):.1f}" y="{y+rh/2+1:.1f}" class="val" style="font-size:13px">{txt}</text>')
     s.append("</svg>")
     return "".join(s)
 
@@ -801,7 +801,7 @@ def exec_weeks_chart(F: dict, N: int = 10) -> str:
         monday = dt.date.fromisocalendar(int(wk[:4]), int(wk[4:]), 1)
         x, w = L + k * bw + bw * 0.18, bw * 0.64
         y = T + ph - ph * v / mx
-        last = k == len(weeks) - 1
+        last = monday + dt.timedelta(days=6) >= dt.date.fromisoformat(F["end"])   # this week, still partial
         s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{T+ph-y:.1f}" rx="3" '
                  f'fill="{"var(--accent-soft)" if last else "var(--fg)"}"><title>Week of {monday:%b %-d}: {v}</title></rect>'
                  f'<text x="{x+w/2:.1f}" y="{y-6:.1f}" class="val" text-anchor="middle" style="font-size:12px">{v}</text>'
@@ -813,7 +813,10 @@ def exec_weeks_chart(F: dict, N: int = 10) -> str:
 def render_exec(F: dict, actions_html: str = "", generated: str = "") -> str:
     S = F["scalars"]
     weeks = F.get("weekly_engaged", [])
-    full = weeks[-11:-1] if len(weeks) > 1 else weeks       # the last week is partial: compare full weeks
+    def _monday(wk):
+        return dt.date.fromisocalendar(int(wk[:4]), int(wk[4:]), 1)
+    # A week is full once its Sunday is before the run's day; GA4 has no row yet for a week with no data.
+    full = [w for w in weeks if _monday(w[0]) + dt.timedelta(days=6) < dt.date.fromisoformat(F["end"])][-10:]
     first, last = (full[0][1], full[-1][1]) if full else (0, 0)
     ladder = [("Engaged on the site", S["engaged"]), ("Opened a quiz", S["first_quiz"]),
               ("Created an account", S["accounts_created"]),
@@ -823,7 +826,8 @@ def render_exec(F: dict, actions_html: str = "", generated: str = "") -> str:
                       + (f' · {v*100/top:.1f}%' if k else "")) for k, (a, v) in enumerate(ladder)])
     buckets = [b for b in F.get("by_sitting", []) if b["eligible"]]
     timing = _hbars([(b["label"], (b["practised_later"] / b["eligible"]),
-                      f'<tspan font-weight="700">{b["practised_later"]} of {b["eligible"]}</tspan> practised again')
+                      f'<tspan font-weight="700">{b["practised_later"]} of {b["eligible"]}</tspan> practised again'
+                      + (" so far" if b["label"] == "More than 2 months" else ""))
                      for b in buckets], colour="var(--good)")
     paying = S["paying_subscribers"]
     practised = S["accounts_practised_2plus_days"]
@@ -831,15 +835,27 @@ def render_exec(F: dict, actions_html: str = "", generated: str = "") -> str:
     typical = int(round(recent[len(recent) // 2], -1))
     cas = sum(1 for p in F.get("archetype_points", []) if p["paying"] and p["archetype"] == "CAS closer")
     if paying and cas == paying:
-        pay_line = (", both" if paying == 2 else ", all") + " CAS closers: CAS or DISC candidates who signed up within weeks of their exam"
+        pay_line = (". Both are" if paying == 2 else ". All are") + " CAS or DISC candidates who signed up within weeks of their exam"
     else:
         pay_line = f", {cas} of them CAS closers" if cas else ""
     by = {b["label"]: b for b in F.get("by_sitting", [])}
     near = [by[k] for k in ("Within 2 weeks", "2 weeks to 2 months") if k in by]
     far = by.get("More than 2 months")
+    none = by.get("No exam date")
+    recent6 = [v for _w, v in full[-6:]]
+    peak_w = max(full, key=lambda t: t[1]) if full else None
+    since = dt.date.fromisocalendar(int(full[-6][0][:4]), int(full[-6][0][4:]), 1) if len(full) >= 6 else None
+    steady_line = ((f"After a spike in the week of {dt.date.fromisocalendar(int(peak_w[0][:4]), int(peak_w[0][4:]), 1):%b %-d}, it has "
+                    if peak_w and peak_w[1] > max(recent6) else "It has ")
+                   + (f"held at {min(recent6)} to {max(recent6)} a week since {since:%b %-d}" if since else f"been {first} to {last} a week")
+                   + (f", and this week has already reached {weeks[-1][1]}." if weeks and weeks[-1] not in full and weeks[-1][1] > max(recent6)
+                      else f"; this week so far it is {weeks[-1][1]}." if weeks and weeks[-1] not in full else "."))
     timing_line = (f'Of the accounts that signed up within two months of their exam, {sum(b["practised_later"] for b in near)} of '
                    f'{sum(b["eligible"] for b in near)} came back to practise. Of those who signed up more than two months out, '
-                   f'{far["practised_later"] if far else 0} of {far["eligible"] if far else 0} did.')
+                   f'{far["practised_later"] if far else 0} of {far["eligible"] if far else 0} have so far, though some of them have not yet reached their last two months.'
+                   + (f' The largest group, {none["eligible"]} accounts with no exam date, has {plural(none["practised_later"], "return")}.'
+                      if none and none["eligible"] >= max(b["eligible"] for b in F["by_sitting"]) else "")
+                   + " Knowing the date is what lets the app reach someone at the right moment.")
     css = (Path(__file__).parent / "report.css").read_text()
     window = f'{fmt_day(F["start"], False)} – {fmt_day(F["end"], False)}'
     actions = actions_html.strip() or '<p class="muted">No actions written for this edition. Pass them with <code>--exec-notes</code>.</p>'
@@ -856,20 +872,20 @@ def render_exec(F: dict, actions_html: str = "", generated: str = "") -> str:
 </header>
 
 <div class="act">1 · Situation</div>
-<h2>People are finding the notes: about {typical} engaged people a week.</h2>
-<p class="lede">{n(S["engaged"])} people engaged with the site since {fmt_day(F["start"], False)}. Ten full weeks ago it was {first} a week; last week it was {last}. More than half of them arrive from Google search.</p>
-<div class="figure"><div class="legend"><span><i style="background:var(--fg)"></i>Engaged people per week</span><span><i style="background:var(--accent-soft)"></i>This week so far</span></div>{exec_weeks_chart(F)}</div>
+<h2>People are finding the notes: steady at about {typical} engaged people a week.</h2>
+<p class="lede">{n(S["engaged"])} people engaged with the site since {fmt_day(F["start"], False)}. {steady_line} More than half arrive from Google search.</p>
+<div class="figure"><div class="legend"><span><i style="background:var(--fg)"></i>Engaged people per week</span>{'<span><i style="background:var(--accent-soft)"></i>This week so far</span>' if weeks and weeks[-1] not in full else ''}</div>{exec_weeks_chart(F)}</div>
 
 <div class="act">2 · Complication</div>
 <h2>Very few readers become practising customers: {paying} of {n(S["engaged"])}.</h2>
-<p class="lede">Reading is where most people stop. About one in five opens a quiz, {S["accounts_created"]} have made an account, and {practised} practised on more than one day. {paying} pay{pay_line}.</p>
-<div class="figure">{funnel}<p class="small muted">The first two steps are GA4's people (browsers), the rest are accounts in the database. Each share is of everyone engaged.</p></div>
+<p class="lede">Most readers never open a quiz, but the steepest drop comes after that: of the {n(S["first_quiz"])} who opened one, only {S["accounts_created"]} made an account ({round(100*S["accounts_created"]/max(S["first_quiz"],1))}%). {practised} practised on more than one day, and {paying} pay{pay_line}.</p>
+<div class="figure">{funnel}<p class="small muted">The first two steps are GA4's people (browsers), the rest are accounts in the database. Each share is of everyone engaged. GA4 can count one phone as several people, so the first two rows run high and the later shares are lower bounds.</p></div>
 
 <div class="act">3 · Resolution</div>
-<h2>Timing decides it: catch people within two months of their exam.</h2>
-<p class="lede">{timing_line} The people who pay are the ones studying now, so the work is to be in front of them at that moment.</p>
-<div class="figure">{timing}<p class="small muted">Accounts created since {fmt_day(F["start"], False)}, by how far off the exam they set was when they signed up. Small numbers: a direction, not a rate.</p></div>
+<h2>Timing matters: the people who come back are the ones studying now.</h2>
+<p class="lede">{timing_line}</p>
+<div class="figure">{timing}<p class="small muted">Accounts created since {fmt_day(F["start"], False)}, by how far off the exam they set was when they signed up. Small numbers: a direction, not a rate. An account counts as practising again if it practised on a later day before {fmt_day(F["end"], False)}.</p></div>
 <h3>What to do next</h3>
 {actions}
-<p class="small muted" style="margin-top:40px">The full report, with every figure, the watchlist and how each number is made, is the detailed edition.</p>
+<p class="small muted" style="margin-top:40px">The full report, with every figure, the watchlist and how each number is made, is the detailed edition, generated with this one by <code>scripts/usage_report/run.py</code>.</p>
 </main></body></html>"""

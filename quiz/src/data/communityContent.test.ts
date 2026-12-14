@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { COMMUNITY_EVENTS } from './communityEvents'
 import { COMMUNITY_PLACES } from './communityPlaces'
@@ -17,6 +19,14 @@ const isHttps = (u: string) => {
 }
 
 describe('community places', () => {
+  it('draws each logo from a local copy that exists', () => {
+    for (const p of COMMUNITY_PLACES) {
+      if (!p.logo) continue
+      expect(p.logo, p.id).toMatch(/^\/[\w/.-]+\.png$/)
+      expect(existsSync(resolve(__dirname, '../../public', p.logo.slice(1))), p.id).toBe(true)
+    }
+  })
+
   it('has unique ids', () => {
     const ids = COMMUNITY_PLACES.map(p => p.id)
     expect(new Set(ids).size).toBe(ids.length)

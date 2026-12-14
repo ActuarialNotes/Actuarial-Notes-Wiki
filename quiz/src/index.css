@@ -2436,6 +2436,20 @@ summary .katex-display,
 /* The keypad (SheetKeypad) stands in for the grid's toolbar, formula bar and
    sheet tabs. */
 .question-sheet-keypad :is(.fortune-toolbar, .fortune-fx-editor, .luckysheet-sheet-area) { display: none !important; }
+/* On a phone the desktop toolbar (paint format, currency, decimals…) is gone:
+   undo, redo and the number formats are on the keypad and in the footer. Hidden,
+   not unmounted, for the same reason as above. */
+.question-sheet-phone .fortune-toolbar { display: none !important; }
+/* The add-rows control under the last row, cut to one button: "Add 5 more
+   rows" (the count is the Workbook's addRows). Its count field would raise the
+   phone's keyboard, and "Back to the top" is a flick away. */
+.question-sheet-phone .luckysheet-bottom-controll-row { left: 0 !important; }
+.question-sheet-phone .luckysheet-bottom-controll-row :is(input, span) { display: none !important; }
+.question-sheet-phone .luckysheet-bottom-controll-row .fortune-add-row-button:first-child {
+  margin: 6px 0 0 8px; padding: 6px 14px; border: 1px solid #d4d4d4; border-radius: 999px;
+  font-weight: 600; font-size: 15px; color: #111; background: #fff;
+}
+.question-sheet-phone .luckysheet-bottom-controll-row .fortune-add-row-button:first-child::after { content: ' 5 more rows'; white-space: pre; }
 /* A phone zooms in on a field it focuses whose type is under 16px. The grid's
    own cell editor, formula bar and name box are smaller, so a tap into one
    zoomed the page; on a touch screen they are 16px. */

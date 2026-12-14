@@ -66,11 +66,18 @@ export function plainText(text: string): string {
     .trim()
 }
 
+/**
+ * A lead-in that introduces the data without naming it ("Given the following
+ * information:"). It says nothing a column heading doesn't, so it isn't laid
+ * into the sheet.
+ */
+const LEAD_IN = /^(?:you are )?given the following(?: (?:information|data))?$|^the following (?:information|data) (?:is|are) (?:given|provided|available)$/i
+
 function captionFrom(line: string | undefined): string | null {
   if (!line) return null
   const text = plainText(line.replace(/^#+\s*/, '')).replace(/:$/, '').trim()
   // A caption is a label, not a paragraph of the question.
-  if (!text || text.length > 90 || TABLE_LINE.test(line)) return null
+  if (!text || text.length > 90 || TABLE_LINE.test(line) || LEAD_IN.test(text)) return null
   return text
 }
 
@@ -136,6 +143,9 @@ export function parseCell(raw: string): ParsedCell {
   return { value: n, shown, format: null }
 }
 
+/** A heading longer than this wraps onto more lines rather than widening its column. */
+export const WRAP_HEADING_AT = 16
+
 function storedCell(parsed: ParsedCell, bold = false): StoredCell {
   if (parsed.value === '' && !bold) return null
   if (!parsed.format && !bold) return parsed.value
@@ -145,6 +155,7 @@ function storedCell(parsed: ParsedCell, bold = false): StoredCell {
     cell.m = parsed.shown
   }
   if (bold) cell.bl = 1
+  if (bold && typeof parsed.value === 'string' && parsed.value.length > WRAP_HEADING_AT) cell.tb = '2'
   return cell
 }
 
@@ -169,10 +180,27 @@ export function questionWorkbook(markdown: readonly string[]): SheetFile {
   return { version: 1, sheets: [{ name: QUESTION_SHEET_NAME, rows }] }
 }
 
+const CHAR_PX = 7.5
+const CELL_PAD_PX = 18
+const MIN_COLUMN_PX = 73
+/** The widest a wrapped heading makes its column. */
+const WRAPPED_COLUMN_PX = 130
+const LINE_PX = 17
+
+function wraps(cell: StoredCell): boolean {
+  return typeof cell === 'object' && cell !== null && cell.tb === '2'
+}
+
+function textPx(text: string): number {
+  return text.length * CHAR_PX + CELL_PAD_PX
+}
+
 /**
  * Column widths (px) wide enough for what each column holds, so a header like
  * "Accident Year" or a figure like "$1,709,000" isn't cut off. A caption — a
- * row's lone label — runs over its neighbours instead, so it doesn't count.
+ * row's lone label — runs over its neighbours instead, so it doesn't count. A
+ * long heading wraps (`WRAP_HEADING_AT`), so it asks for no more than
+ * `WRAPPED_COLUMN_PX`, or its longest word.
  */
 export function columnWidths(file: SheetFile, sheetIndex = 0): Record<string, number> {
   const widths: Record<string, number> = {}
@@ -183,11 +211,115 @@ export function columnWidths(file: SheetFile, sheetIndex = 0): Record<string, nu
     row.forEach((cell, c) => {
       const text = shownValue(cell)
       if (!text) return
-      const px = Math.round(Math.min(240, Math.max(73, text.length * 7.5 + 18)))
+      const wanted = wraps(cell)
+        ? Math.max(Math.min(textPx(text), WRAPPED_COLUMN_PX), ...text.split(/\s+/).map(textPx))
+        : textPx(text)
+      const px = Math.round(Math.min(240, Math.max(MIN_COLUMN_PX, wanted)))
       if (px > (widths[c] ?? 0)) widths[c] = px
     })
   }
   return widths
+}
+
+/** How many lines a text takes in a column `px` wide, breaking between words. */
+export function wrappedLines(text: string, px: number): number {
+  const room = Math.max(1, px - CELL_PAD_PX)
+  let lines = 1
+  let used = 0
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const w = word.length * CHAR_PX
+    const next = used === 0 ? w : used + CHAR_PX + w
+    if (next > room && used > 0) { lines++; used = w } else used = next
+  }
+  return lines
+}
+
+/** Row heights (px) for the rows whose wrapped headings need more than one line. */
+export function rowHeights(file: SheetFile, widths: Record<string, number>, sheetIndex = 0): Record<string, number> {
+  const heights: Record<string, number> = {}
+  ;(file.sheets[sheetIndex]?.rows ?? []).forEach((row, r) => {
+    let lines = 1
+    row.forEach((cell, c) => {
+      if (wraps(cell)) lines = Math.max(lines, wrappedLines(shownValue(cell), widths[c] ?? MIN_COLUMN_PX))
+    })
+    if (lines > 1) heights[r] = lines * LINE_PX + 6
+  })
+  return heights
+}
+
+/** Blank rows a phone's sheet keeps under the question's data; more are a tap away. */
+export const PHONE_SPARE_ROWS = 4
+/** The fewest rows a phone's sheet opens with. */
+export const PHONE_MIN_ROWS = 8
+
+/** How many rows a phone's sheet opens with: what it holds and a few spare, not a hundred. */
+export function phoneRowCount(file: SheetFile, sheetIndex = 0): number {
+  const rows = file.sheets[sheetIndex]?.rows ?? []
+  let used = 0
+  rows.forEach((row, r) => { if (row.some(cell => shownValue(cell) !== '' || (typeof cell === 'object' && cell?.f))) used = r + 1 })
+  return Math.max(PHONE_MIN_ROWS, used + PHONE_SPARE_ROWS)
+}
+
+// ── Where a cell is on the grid ─────────────────────────────────────────────
+
+/**
+ * Where each row (or column) starts, from their sizes: Fortune-sheet places
+ * one after another, each plus one pixel of grid line. One more entry than
+ * there are sizes, so `starts[i + 1]` is where the last one ends.
+ */
+export function gridStarts(sizes: Record<number, number>, last: number): number[] {
+  const at = [0]
+  for (let i = 0; i <= last; i++) at.push(at[i] + (sizes[i] ?? 0) + 1)
+  return at
+}
+
+/** The cell at a point of the grid's content (scroll included), held to the grid's last row and column. */
+export function cellAt(xStarts: readonly number[], yStarts: readonly number[], x: number, y: number): { row: number; column: number } | null {
+  const index = (starts: readonly number[], p: number) => {
+    if (starts.length < 2) return -1
+    let i = 0
+    while (i < starts.length - 2 && p >= starts[i + 1]) i++
+    return i
+  }
+  const row = index(yStarts, Math.max(0, y))
+  const column = index(xStarts, Math.max(0, x))
+  return row < 0 || column < 0 ? null : { row, column }
+}
+
+// ── What a selection adds up to ─────────────────────────────────────────────
+
+export interface SelectionStats {
+  /** Cells holding anything. */
+  count: number
+  /** Cells holding a number. */
+  numbers: number
+  sum: number
+  average: number
+}
+
+/**
+ * Sum, Average and Count of a selection's values, as a desktop spreadsheet's
+ * status bar shows them. Null for a single cell, or a range with no numbers
+ * and nothing to count.
+ */
+export function selectionStats(values: readonly unknown[]): SelectionStats | null {
+  if (values.length < 2) return null
+  let count = 0
+  let numbers = 0
+  let sum = 0
+  for (const v of values) {
+    if (v === null || v === undefined || v === '') continue
+    count++
+    if (typeof v === 'number' && Number.isFinite(v)) { numbers++; sum += v }
+  }
+  if (!count) return null
+  return { count, numbers, sum, average: numbers ? sum / numbers : 0 }
+}
+
+/** A status-bar figure: grouped, at most four decimals, no float noise. */
+export function formatStat(n: number): string {
+  const clean = Number(n.toPrecision(12))
+  return clean.toLocaleString('en-US', { maximumFractionDigits: 4 })
 }
 
 /** The markdown a question's tables are read from: the stem, then each part's. */

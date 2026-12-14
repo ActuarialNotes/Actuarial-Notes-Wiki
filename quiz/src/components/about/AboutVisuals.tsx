@@ -168,6 +168,8 @@ export function AboutVisual({ id }: { id: AboutSectionId }) {
 }
 
 // ── How it works: one small picture a section ───────────────────────────────
+// Each is one or two large shapes, solid ink against the ground, so it reads
+// at a glance: no thin lines, no labels, no arrows.
 
 /** The sections of How it works that carry a picture, in the page's order. */
 export type HowItWorksPart = 'today' | 'learn' | 'practice' | 'apply' | 'levels' | 'account' | 'ai'
@@ -176,113 +178,80 @@ const LEVEL_FILL = (n: 1 | 2) => ({ fill: `hsl(var(--level-${n}))` })
 
 function Icon({ children }: { children: ReactNode }) {
   return (
-    <svg viewBox="0 0 72 72" width="56" height="56" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0 text-foreground">
-      <defs>
-        <marker id="about-icon-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10z" fill={INK} stroke="none" />
-        </marker>
-      </defs>
+    <svg viewBox="0 0 64 64" width="56" height="56" fill={INK} stroke="none" aria-hidden="true" className="block shrink-0 text-foreground">
       {children}
     </svg>
   )
 }
 
-/** Today: mistakes first, then new concepts, then concepts due for review. */
+/** Today: a session sized by time, a clock face with today's share filled. */
 function TodayIcon() {
   return (
     <Icon>
-      <circle cx={14} cy={14} r={7} />
-      <path d="M11 11l6 6M17 11l-6 6" />
-      <rect x={7} y={29} width={14} height={14} rx={3} />
-      <rect x={7} y={51} width={14} height={14} rx={3} stroke="none" style={LEVEL_FILL(2)} />
-      {[14, 36, 58].map(y => <path key={y} d={`M30 ${y}H64`} />)}
-      <path d="M14 22V27M14 44V49" strokeWidth={1.5} strokeDasharray="2 2" />
+      <circle cx={32} cy={32} r={28} fill="none" stroke={INK} strokeWidth={6} />
+      <path d="M32 32V12A20 20 0 0 1 52 32z" />
     </Icon>
   )
 }
 
-/** Learn: an objective, its concepts, and a concept's page. */
+/** Learn: the study guide, one page with its corner turned. */
 function LearnIcon() {
   return (
     <Icon>
-      <rect x={10} y={4} width={52} height={14} rx={7} fill={INK} />
-      <path d="M36 18V24M36 24H14V30M36 24V30M36 24H58V30" strokeWidth={1.5} />
-      {[4, 27, 50].map(x => <rect key={x} x={x} y={30} width={18} height={11} rx={5.5} />)}
-      <path d="M36 41V47" strokeWidth={1.5} />
-      <path d="M24 47h17l7 7v14H24z" />
-      <path d="M41 47v7h7M29 59h14M29 64h10" strokeWidth={1.5} />
+      <path d="M10 4H36V24H54V60H10z" />
+      <path d="M42 4L54 16V18H42z" />
     </Icon>
   )
 }
 
-/** Practice: a question card with its options, a flashcard behind it. */
+/** Practice: a card on top of the pile. */
 function PracticeIcon() {
   return (
     <Icon>
-      <path d="M18 8V6a4 4 0 0 1 4-4h42a4 4 0 0 1 4 4v50a4 4 0 0 1-4 4h-2" strokeWidth={1.5} />
-      <rect x={6} y={10} width={54} height={58} rx={5} className="fill-ground" />
-      <path d="M14 20H50M14 27H40" strokeWidth={1.5} />
-      {[39, 49, 59].map((y, i) => (
-        <g key={y}>
-          <circle cx={18} cy={y} r={4} fill={i === 1 ? INK : 'none'} />
-          <path d={`M27 ${y}H${i === 1 ? 50 : 44}`} strokeWidth={1.5} />
-        </g>
-      ))}
+      <rect x={17} y={4} width={42} height={42} rx={8} fill="none" stroke={INK} strokeWidth={6} />
+      <rect x={5} y={18} width={42} height={42} rx={8} />
     </Icon>
   )
 }
 
-/** Apply: a table of figures run through to an answer. */
+/** Apply: a table of figures, one cell worked out. */
 function ApplyIcon() {
   return (
     <Icon>
-      <rect x={6} y={4} width={60} height={36} rx={4} />
-      <path d="M6 16H66M6 28H66M26 4V40M46 4V40" strokeWidth={1.5} />
-      <rect x={46} y={16} width={20} height={12} stroke="none" style={LEVEL_FILL(1)} />
-      <path d="M36 42V52" markerEnd="url(#about-icon-arrow)" />
-      <rect x={14} y={56} width={44} height={14} rx={7} fill={INK} />
-      <path d="M30 61H42M30 65H42" className="stroke-ground" strokeWidth={1.5} />
+      <rect x={4} y={4} width={26} height={26} rx={6} />
+      <rect x={34} y={4} width={26} height={26} rx={6} />
+      <rect x={4} y={34} width={26} height={26} rx={6} />
+      <rect x={37} y={37} width={20} height={20} rx={4} fill="none" stroke={INK} strokeWidth={6} />
     </Icon>
   )
 }
 
-/** Levels: up a step on each right answer, back down when left alone. */
+/** Levels: three steps, each shaded as its level is. */
 function LevelsIcon() {
   return (
     <Icon>
-      <rect x={4} y={46} width={14} height={14} rx={3} />
-      <rect x={20} y={33} width={14} height={14} rx={3} stroke="none" style={LEVEL_FILL(1)} />
-      <rect x={36} y={20} width={14} height={14} rx={3} stroke="none" style={LEVEL_FILL(2)} />
-      <rect x={52} y={7} width={14} height={14} rx={3} fill={INK} stroke="none" />
-      <path d="M8 40Q16 26 28 26M24 27Q32 13 44 13" strokeWidth={1.5} markerEnd="url(#about-icon-arrow)" />
-      <path d="M62 26Q64 66 18 66" strokeWidth={1.5} strokeDasharray="3 3" markerEnd="url(#about-icon-arrow)" />
+      <rect x={4} y={42} width={16} height={18} rx={4} style={LEVEL_FILL(1)} />
+      <rect x={24} y={24} width={16} height={36} rx={4} style={LEVEL_FILL(2)} />
+      <rect x={44} y={4} width={16} height={56} rx={4} />
     </Icon>
   )
 }
 
-/** An account: the same progress on a phone and a laptop. */
+/** Account: you. */
 function AccountIcon() {
   return (
     <Icon>
-      <rect x={4} y={20} width={20} height={34} rx={4} />
-      <path d="M11 48H17" strokeWidth={1.5} />
-      <rect x={36} y={22} width={30} height={22} rx={3} />
-      <path d="M31 50H70" />
-      <path d="M16 14Q32 0 50 16" strokeWidth={1.5} markerEnd="url(#about-icon-arrow)" />
-      <path d="M50 56Q34 72 16 60" strokeWidth={1.5} markerEnd="url(#about-icon-arrow)" />
+      <circle cx={32} cy={18} r={14} />
+      <path d="M6 60a26 22 0 0 1 52 0z" />
     </Icon>
   )
 }
 
-/** The connector: an assistant's chat reading the notes. */
+/** The connector: an assistant's chat. */
 function AiIcon() {
   return (
     <Icon>
-      <path d="M4 10a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H16l-8 7v-7a6 6 0 0 1-4-6z" />
-      {[14, 22, 30].map(x => <circle key={x} cx={x} cy={17} r={2} fill={INK} stroke="none" />)}
-      <path d="M40 34h18l10 10v24H40z" />
-      <path d="M58 34v10h10M46 52h16M46 59h12" strokeWidth={1.5} />
-      <path d="M26 36Q26 52 36 52" strokeWidth={1.5} strokeDasharray="3 3" markerEnd="url(#about-icon-arrow)" />
+      <path d="M4 14A10 10 0 0 1 14 4h36a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H26L12 60V48A10 10 0 0 1 4 38z" />
     </Icon>
   )
 }

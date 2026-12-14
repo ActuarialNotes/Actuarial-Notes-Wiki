@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { ChevronDown, ChevronRight, SlidersHorizontal, X } from 'lucide-react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
 import booksBundle from 'virtual:store-books'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlipList } from '@/hooks/useFlipList'
@@ -31,13 +31,14 @@ import { HeaderBack } from '@/components/nav/Places'
 import { STORE_HEAD } from '@/lib/seoHead'
 import {
   AISLE_LABEL,
-  PRICE_BANDS,
   STORE_AISLES,
   aisleCounts,
   buildStoreItems,
   comparableExams,
   hasRefinement,
   makerOptions,
+  priceOptions,
+  FREE_PRICE,
   parsePriceBands,
   type PriceBand,
   type ShelfFilter,
@@ -102,9 +103,6 @@ export default function Store() {
   const kitTicks = useStoreKit()
   const [today] = useState(() => isoDay(new Date()))
   const [open, setOpen] = useState<StoreItem | null>(null)
-  // The refinements are folded behind one Filters button until asked for
-  // (open on arrival when the address already applies one).
-  const [filtersOpen, setFiltersOpen] = useState<boolean | null>(null)
   const shelfTop = useRef<HTMLDivElement>(null)
   const { isPro } = useSubscription()
   const { progress, focusId, setFocusId } = useExamProgress()
@@ -138,8 +136,6 @@ export default function Store() {
     [exam, aisle, free, prices, makers, variant, query],
   )
   const refined = hasRefinement(filter)
-  const refinementCount = (free ? 1 : 0) + prices.length + makers.length
-  const filtersShown = filtersOpen ?? refinementCount > 0
   const shelf = useMemo(() => storeShelf(items, filter), [items, filter])
   const counts = useMemo(() => aisleCounts(items, { ...filter, aisle: null }), [items, filter])
   const comparable = useMemo(() => comparableExams(items), [items])
@@ -203,6 +199,7 @@ export default function Store() {
 
   const toggle = <T,>(list: readonly T[], value: T) => (list.includes(value) ? list.filter(v => v !== value) : [...list, value])
   const options = makerOptions(items, filter)
+  const priceChoices = priceOptions(items, filter)
   function openCompare() {
     const start = exam && comparable.some(e => e.key === exam) ? exam : [...studying].find(k => comparable.some(e => e.key === k)) ?? comparable[0]?.key ?? null
     if (start) setComparing({ exam: start, kinds: null, title: null })
@@ -289,42 +286,20 @@ export default function Store() {
           />
         ) : (
           <>
-            {/* The refinements, one row of pills under the aisles. Registration is
-                one fee per exam — nothing to narrow by price or maker — so it has none. */}
+            {/* The refinements: the filter row every list in the app carries
+                (Resources, the question search), Price then Publisher. Registration
+                is one fee per exam, nothing to narrow by price or maker, so it has none. */}
             {aisle !== 'registration' && (
-              <div className="-mt-3 flex flex-wrap items-center gap-1" data-testid="store-filters">
-                <button
-                  type="button"
-                  aria-expanded={filtersShown}
-                  onClick={() => setFiltersOpen(!filtersShown)}
-                  className={inkChip(false, 'text-foreground')}
-                >
-                  <SlidersHorizontal className="h-4 w-4" aria-hidden />
-                  Filters
-                  {refinementCount > 0 && <span className="tabular-nums">{refinementCount}</span>}
-                  <ChevronDown className={cn('h-4 w-4 transition-transform', filtersShown && 'rotate-180')} aria-hidden />
-                </button>
-                {filtersShown && (
-                <>
-                <button
-                  type="button"
-                  aria-pressed={free}
-                  onClick={() => refine({ free: !free })}
-                  data-sound="select"
-                  className={inkChip(free)}
-                >
-                  Free
-                </button>
+              <div className="-mt-2 flex flex-wrap items-center gap-2" data-testid="store-filters">
                 <MultiSelectDropdown
                   label="Price"
-                  shape="pill"
-                  options={PRICE_BANDS.map(b => ({ value: b.id, label: b.label }))}
-                  selected={new Set(prices)}
-                  onToggle={v => refine({ prices: toggle(prices, v as PriceBand) })}
+                  options={priceChoices}
+                  selected={new Set([...(free ? [FREE_PRICE] : []), ...prices])}
+                  onToggle={v => (v === FREE_PRICE ? refine({ free: !free }) : refine({ prices: toggle(prices, v as PriceBand) }))}
+                  getCount={v => priceChoices.find(o => o.value === v)?.count ?? 0}
                 />
                 <MultiSelectDropdown
                   label="Publisher"
-                  shape="pill"
                   options={[
                     ...options.publishers.map(([name]) => ({ value: name, label: name, group: 'Publishers' })),
                     ...options.authors.filter(([name]) => !options.publishers.some(([p]) => p === name)).map(([name]) => ({ value: name, label: name, group: 'Authors' })),
@@ -334,18 +309,6 @@ export default function Store() {
                   getCount={v => (options.publishers.find(([n]) => n === v) ?? options.authors.find(([n]) => n === v))?.[1] ?? 0}
                   emptyTitle="Nothing on this shelf names a publisher or author"
                 />
-                {refined && (
-                  <button
-                    type="button"
-                    onClick={() => refine({ free: false, prices: [], makers: [], query: '' })}
-                    className={inkChip(false)}
-                  >
-                    <X className="h-3.5 w-3.5" aria-hidden />
-                    Clear
-                  </button>
-                )}
-                </>
-                )}
               </div>
             )}
 

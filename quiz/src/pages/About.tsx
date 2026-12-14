@@ -102,7 +102,7 @@ function HowItWorks() {
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-[14px] font-semibold">{n}</span>
+      <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-foreground text-[14px] font-bold text-background">{n}</span>
       <div className="flex min-w-0 flex-col gap-1">
         <h2 className="text-[16px] font-bold">{title}</h2>
         <p className="text-[16px] leading-relaxed">{children}</p>

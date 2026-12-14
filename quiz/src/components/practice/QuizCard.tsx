@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { BarChart3, ChevronRight, Eye, EyeOff, List, Minus, Plus, Shuffle, Timer, TimerOff } from 'lucide-react'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Button } from '@/components/ui/button'
@@ -196,7 +196,7 @@ function DrawnRow({
         className="min-w-0 flex-1 justify-between rounded-full !px-6"
       >
         <span className="sr-only">{dealt} {questionsWord(dealt)} drawn: {difficultyTally(drawn.slice(0, dealt))}</span>
-        <span aria-hidden="true" className="flex min-w-0 items-end gap-1.5">
+        <span aria-hidden="true" className="flex min-w-0 items-center gap-[5px]">
           {drawn.slice(0, Math.min(dealt, MARKS_SHOWN)).map(d => <DifficultyMark key={d.id} difficulty={d.difficulty} />)}
           {dealt > MARKS_SHOWN && <span className="pl-0.5 text-sm font-semibold leading-none tabular-nums">+{dealt - MARKS_SHOWN}</span>}
         </span>
@@ -243,6 +243,7 @@ function DrawnRow({
 
 /** How many marks fit the row on a phone before the rest is a count. */
 const MARKS_SHOWN = 10
+/** A difficulty's share of the card, in thirds. */
 const BARS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 }
 
 /** "3 easy, 4 medium, 1 hard", what the row of marks says aloud. */
@@ -254,26 +255,19 @@ function difficultyTally(drawn: readonly DrawnQuestion[]): string {
     .join(', ')
 }
 
-/** One question of the draw: three rising bars, as many filled as its difficulty. */
+/**
+ * One question of the draw, as a small card filled to its difficulty: a third
+ * for Easy, two thirds for Medium, the whole card for Hard. A row of them reads
+ * as the draw's mix at a glance, the solid cards the hard ones.
+ */
 function DifficultyMark({ difficulty }: { difficulty: Difficulty }) {
-  const filled = BARS[difficulty]
+  const fill = (BARS[difficulty] / 3) * 18
+  const id = useId()
   return (
-    <svg viewBox="0 0 14 16" className="h-4 w-[14px] shrink-0" data-difficulty={difficulty}>
-      {[0, 1, 2].map(i => {
-        const h = 6 + i * 5
-        return (
-          <rect
-            key={i}
-            x={i * 5 + 0.75}
-            y={16 - h + 0.75}
-            width={3}
-            height={h - 1.5}
-            rx={1}
-            className={i < filled ? 'fill-current stroke-current' : 'fill-none stroke-current'}
-            strokeWidth={1.5}
-          />
-        )
-      })}
+    <svg viewBox="0 0 16 22" className="h-[22px] w-4 shrink-0" data-difficulty={difficulty}>
+      <clipPath id={id}><rect x="2" y="2" width="12" height="18" rx="2" /></clipPath>
+      <rect x="2" y={20 - fill} width="12" height={fill} clipPath={`url(#${id})`} className="fill-current" />
+      <rect x="0.75" y="0.75" width="14.5" height="20.5" rx="3.25" strokeWidth="1.5" className="fill-none stroke-current" />
     </svg>
   )
 }

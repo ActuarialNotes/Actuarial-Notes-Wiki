@@ -1187,16 +1187,16 @@ Other important `lib/` modules:
   **The Quiz screen** (`docs/redesign-spec.md` §7a, built as Phase G; its own screen since X12) opens on the exam in focus
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in
   focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions): `QuizCard`, the reader's quiz as an
-  outline (the count between a minus and a plus, typed when pressed, the time it should take, four
-  pills that each say a setting's current value — `settingPills` — an **All / Not tried / Tried** box
-  for a signed-in reader (`keepsTried`, `triedCounts`, remembered in localStorage), **Shuffle**, which
-  draws the questions now at random (`drawIdsAtRandom`), lists them and is what Start then sits
-  (a stored-ids launch; any change to the card clears the draw), and Start, the page's one filled
+  outline (the count between a minus and a plus, typed when pressed, the time it should take, two
+  buttons — **Topics**, saying the topics picked, and **Settings**, marked with how many settings are
+  changed (`settingPills`; simplified 2026-12-14, which removed Shuffle) — and Start, the page's one filled
   button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
-  **Sample questions**, a popup, for an exam with no released sittings). A pill
-  opens `StartPopup` (`SetupSheet.tsx`, a black popup) at its section: topics as checkboxes with
-  their question counts (`topicQuestionCounts`, `toggleTopic`; a chevron unfolds a topic's
-  concepts), difficulty as three buttons with counts, three switches, and its own Start. Today's
+  **Sample questions**, a popup, for an exam with no released sittings). Each
+  opens its own `StartPopup` (`SetupSheet.tsx`, a black popup): **Topics** the learning objectives as
+  checkboxes with their question counts (`topicQuestionCounts`, `toggleTopic`; a chevron unfolds a
+  topic's concepts), **Settings** difficulty as three buttons with counts, the **All / Not tried /
+  Tried** box for a signed-in reader (`keepsTried`, `triedCounts`, remembered in localStorage) and
+  three switches; each with its own Start. Today's
   Study Plan has no tile here; the page still launches the session Today's Start hands over
   (`useDashboardAutostart`, `useTodaysPlanQuiz`). What the card says is `lib/quizSetup.ts` and
   `lib/practiceHome.ts`. Pure and tested; the flows are `e2e/quiz-format.spec.ts`.

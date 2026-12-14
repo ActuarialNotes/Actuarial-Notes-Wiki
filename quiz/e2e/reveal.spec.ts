@@ -44,8 +44,8 @@ test.describe('answer reveal', () => {
 
   test('the setup switch is remembered across visits', async ({ page }) => {
     const label = 'Show answers after each question'
-    // The choice lives in the setup popup, which the card's pill for it opens.
-    const settings = page.getByTestId('quiz-pill-reveal')
+    // The choice lives in the card's Settings popup.
+    const settings = page.getByTestId('quiz-pill-settings')
     await page.goto('/?topic=Probability')
     await settings.click()
     const box = page.getByRole('switch', { name: label })
@@ -55,7 +55,7 @@ test.describe('answer reveal', () => {
 
     await box.click()
     await expect(box).toHaveAttribute('aria-checked', 'false')
-    await expect(settings).toContainText('At the end')
+    await expect(settings).toHaveAccessibleName(/answers at the end/)
 
     await page.goto('/?topic=Probability')
     await settings.click()

@@ -40,6 +40,7 @@ import {
   storeDisclaimer,
   type ShelfFilter,
   type StoreReview,
+  formatWholePrice,
 } from './store'
 import { EXAM_FEES } from '../data/examFees'
 import { EXAM_HUES } from './examColors'
@@ -548,5 +549,13 @@ describe('coverTitle', () => {
     const { size, lines } = coverTitle(Array.from({ length: 40 }, () => 'Reserving').join(' '))
     expect(size).toBe(9)
     expect(lines[lines.length - 1]).toMatch(/…$/)
+  })
+})
+
+describe('formatWholePrice', () => {
+  it('rounds to the whole dollar and prints the bare symbol', () => {
+    expect(formatWholePrice({ amount: 1069.19, currency: 'USD' })).toBe('$1,069')
+    expect(formatWholePrice({ amount: 60.5, currency: 'USD' })).toBe('$61')
+    expect(formatWholePrice({ amount: 850, currency: 'CAD' })).toBe('$850')
   })
 })

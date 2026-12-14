@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ef1e7c453421d4573b0166e9ab8a13d4c97d98d9bf82b62b13896c4a8ee9d9b7
+  content_hash: sha256:48d8720c6d10a18deac7fc5ad1657c80f4077a5830a87beaa6bae71b088f3ac1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -47,7 +47,7 @@ Each year is treated as independent, so the probability that a 1-in-$T$ year eve
 
 Infrastructure is sized to carry the event of a chosen return period. The return period and the storm's duration are read off an [[Intensity-Duration-Frequency Curve|intensity-duration-frequency curve]] to give the rainfall a drain must handle. Ontario's [[O. Reg. 588-17 Asset Management Planning for Municipal Infrastructure (Ontario - 2017)|O. Reg. 588/17]] asks a municipality to report two levels of service for its stormwater assets: the percentage of properties resilient to a 100-year storm, and the percentage of the stormwater management system resilient to a 5-year storm.
 
-Flood damage is estimated in the same way for floods of several return periods, and the damages are combined into the [[Stage-Damage Curve#Expected annual damage|expected annual damage]].
+Flood damage is estimated in the same way for floods of several return periods, and the damages are combined into the [[Expected Annual Damage|expected annual damage]].
 
 ## Changing return periods
 

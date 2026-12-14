@@ -80,6 +80,8 @@ import { examRowName } from '@/components/switcher/AddExamFlow'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
 import { upgradePath } from '@/lib/upgradeBenefits'
+import { planPreview, showsPlanPreview } from '@/lib/planPreview'
+import { PlanPreviewCard } from '@/components/today/PlanPreviewCard'
 
 // The concept reader (the wiki's article renderer, math, Listen, the PDF reader
 // behind it) is its own chunk: Today draws without it, and it arrives just
@@ -494,6 +496,22 @@ export default function Dashboard() {
     session.start()
   }
 
+  // A reader without Pro whose exam is close sees the plan they would follow,
+  // in place of the "Pace my plan" row (lib/planPreview.ts).
+  const preview = !subscriptionLoading && showsPlanPreview(isPro, daysLeft) && !otherDay
+    ? planPreview(computedPlan, today)
+    : null
+  const previewShown = preview !== null && session.view !== null
+  const planPreviewCard = previewShown && preview && examLabel && daysLeft !== null ? (
+    <PlanPreviewCard
+      preview={preview}
+      exam={examLabel}
+      daysLeft={daysLeft}
+      to={upgradePath('plan')}
+      className={cn('mt-2.5', dim)}
+    />
+  ) : null
+
   // The daily podcast (Pro): today's plan read aloud, the session card's secondary button.
   const podcast = PODCAST_ENABLED && isPro && activeSyllabus && activeKey && planConcepts.length > 0 ? (
     <Suspense fallback={null}>
@@ -546,7 +564,7 @@ export default function Dashboard() {
       reading={todayReading}
       reveal={reveal}
       listen={podcast}
-      pace={!isPro && !subscriptionLoading ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
+      pace={!isPro && !subscriptionLoading && !previewShown ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
   ) : session.empty ? (
     <section aria-label="Today's session" className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5 lg:rounded-3xl lg:p-7')}>
@@ -678,7 +696,7 @@ export default function Dashboard() {
             <div className="flex items-start gap-10">
               <div className="w-full max-w-[460px] flex-1 basis-[380px]">
                 {debrief && <div className="mb-2.5">{debrief}</div>}
-                {outcomeNotice}{dateAsk}{sessionCard}
+                {outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}
                 <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('pt-4', dim)} />
                 {classRow}
               </div>
@@ -736,7 +754,7 @@ export default function Dashboard() {
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
               {debrief && <div className="pt-4">{debrief}</div>}
-              <div className="pt-4">{outcomeNotice}{dateAsk}{sessionCard}</div>
+              <div className="pt-4">{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
               {classRow}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>

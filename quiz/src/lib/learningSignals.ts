@@ -129,11 +129,12 @@ export function parseRetentionKeys(raw: string | null): string[] {
 /**
  * The `utm_source` each reminder channel's links carry. GA4 reads the same
  * parameters for session attribution, so the email's visits are also its
- * traffic source in every standard report. The daily-plan-email edge function
- * writes the email's — keep the two in step.
+ * traffic source in every standard report. The daily-plan-email and
+ * exam-countdown-email edge functions write their emails' — keep them in step.
  */
 export const REMINDER_SOURCES: Readonly<Record<string, string>> = {
   'daily-plan-email': 'email',
+  'exam-countdown-email': 'email',
 }
 
 /** The reminder channel a landing URL's query names, or null. */

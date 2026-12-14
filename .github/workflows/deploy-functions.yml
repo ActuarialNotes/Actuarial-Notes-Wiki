@@ -51,5 +51,8 @@ jobs:
           # Called by pg_cron, which sends no user JWT: the function checks its own
           # x-cron-secret header instead, so the gateway's JWT check must be off.
           deploy daily-plan-email --no-verify-jwt
+          # Called by pg_cron and by its email's unsubscribe link, neither of which
+          # carries a JWT: it checks its own x-cron-secret and link signature.
+          deploy exam-countdown-email --no-verify-jwt
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

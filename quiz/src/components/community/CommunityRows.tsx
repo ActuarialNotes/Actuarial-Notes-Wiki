@@ -61,9 +61,16 @@ function Row({
 }
 
 /** The 48px outlined tile a row leads with. */
-function Tile({ children }: { children: ReactNode }) {
+function Tile({ children, solid = false }: { children: ReactNode; solid?: boolean }) {
   return (
-    <span aria-hidden className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-[14px] border-[1.5px] border-border leading-none">
+    <span
+      aria-hidden
+      className={cn(
+        'flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-[14px] border-[1.5px] leading-none',
+        // An event's date is solid ink, so the day reads first down the list.
+        solid ? 'border-foreground bg-foreground text-background' : 'border-border',
+      )}
+    >
       {children}
     </span>
   )
@@ -112,12 +119,12 @@ export function EventRow({
       testId="community-event"
       onClick={onOpen}
       leading={
-        <Tile>
+        <Tile solid>
           {isHappening(event, today) ? (
             <span className="text-[13px] font-bold">Now</span>
           ) : (
             <>
-              <span className="text-[13px] font-semibold">{tile.month}</span>
+              <span className="text-[13px] font-bold uppercase tracking-wide">{tile.month}</span>
               <span className="mt-0.5 text-xl font-bold">{tile.day}</span>
             </>
           )}

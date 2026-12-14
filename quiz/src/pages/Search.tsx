@@ -17,6 +17,7 @@
 
 import { PRACTICE_EXAM_KEY } from '@/lib/practiceHome'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { ExamLogo } from '@/components/ExamLogo'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Calculator, ChevronRight, GraduationCap, History, LayoutGrid, Play, Search as SearchIcon, X } from 'lucide-react'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
@@ -56,7 +57,7 @@ import {
   PRACTICE_LIMIT,
   SEARCH_TABS,
   attemptDot,
-  conceptPlaceLine,
+  conceptExamMark,
   drawIds,
   examFilterOptions,
   matchQuestions,
@@ -844,7 +845,7 @@ function ConceptRow({ result, query, level, open, onOpen }: {
   open: boolean
   onOpen: () => void
 }) {
-  const place = conceptPlaceLine(result)
+  const mark = conceptExamMark(result)
   const inPlan = useInTodaysPlan()
   const ref = pathToEntryRef(result.item.path) ?? { kind: 'concept' as const, name: result.item.name }
   const href = result.place
@@ -863,12 +864,11 @@ function ConceptRow({ result, query, level, open, onOpen }: {
         className={cn('-mx-2 flex min-h-14 items-center gap-3 rounded-lg px-2 py-1.5 transition-colors', open && OPEN_ROW, ROW_FOCUS, ROW_SCROLL)}
       >
         <LevelSquare state={level} size="sm" today={inPlan(result.item.name)} />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[16px] font-semibold leading-snug">
-            {highlightMatch(result.item.title ?? result.item.name, query, INK_MARK)}
-          </span>
-          {place && <span className="truncate text-[14px] leading-snug">{place}</span>}
+        <span className="min-w-0 flex-1 text-[16px] font-semibold leading-snug">
+          {highlightMatch(result.item.title ?? result.item.name, query, INK_MARK)}
+          {mark && <span className="sr-only">, {mark.label}</span>}
         </span>
+        {mark && <ExamLogo examKey={mark.key} size="xs" />}
         <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
       </Link>
     </li>

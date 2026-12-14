@@ -149,7 +149,7 @@ export function QuizResumeButton() {
         {/* The timer keeps its own chip, on the page's ground, so its amber and
             red read in either theme rather than against the inverted fill. */}
         {timer && (
-          <span className="rounded-full bg-background">
+          <span className="rounded-full bg-ground">
             <QuizTimer startedAt={timer.startedAt} allowanceSeconds={timer.allowanceSeconds} />
           </span>
         )}

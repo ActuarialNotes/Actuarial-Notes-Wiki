@@ -221,7 +221,7 @@ export function PlaceBar() {
     <nav
       aria-label="Places"
       data-testid="place-bar"
-      className="paper-chrome-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-background px-2 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-2 lg:hidden"
+      className="paper-chrome-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-ground px-2 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-2 lg:hidden"
     >
       {links.map(place => (
         <Link
@@ -355,7 +355,7 @@ export function PlaceRail() {
     <nav
       aria-label="Places"
       data-testid="place-rail"
-      className="paper-chrome-rail sticky top-0 hidden h-screen w-[var(--sidebar-width)] shrink-0 flex-col gap-1.5 overflow-y-auto border-r border-border bg-background px-4 py-5 lg:flex"
+      className="paper-chrome-rail sticky top-0 hidden h-screen w-[var(--sidebar-width)] shrink-0 flex-col gap-1.5 overflow-y-auto border-r border-border bg-ground px-4 py-5 lg:flex"
     >
       <RailExam />
       <RailSearch />

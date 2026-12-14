@@ -691,8 +691,8 @@ export function CalloutBlockquote(props: ComponentProps<'blockquote'> & ExtraPro
         // overlay it opens plays the panel cue. See components/MathFocus.tsx.
         data-math-block={isMathBlock ? '' : undefined}
         data-sound={isMathBlock ? 'none' : undefined}
-        className={`not-prose my-4 bg-background ${CALLOUT_ROUND} px-6 py-4 text-center [&_p]:m-0${
-          isMathBlock ? ' cursor-zoom-in hover:ring-2 hover:ring-primary/40 transition-shadow' : ''
+        className={`not-prose my-4 border border-border bg-ground ${CALLOUT_ROUND} px-6 py-4 text-center [&_p]:m-0${
+          isMathBlock ? ' cursor-zoom-in hover:border-foreground transition-colors' : ''
         }`}
       >
         {children}

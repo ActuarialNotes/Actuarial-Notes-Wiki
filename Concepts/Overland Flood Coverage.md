@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3d0a6c7f076b61c56512ce243071b63ec6c8af470225f345c35efdbad45ca83a
+  content_hash: sha256:9bd2920f2309610b45c174ddcab181d271ad5cba7035ad873227bff372bb7d7a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -54,7 +54,7 @@ Eligibility is whether an insurer will offer a property the coverage at all. Tak
 - The share of homeowners with overland flood coverage rose from approximately 26% in 2017 to more than 70% in 2023.
 - Approximately 2% of residential properties account for roughly 57% of potential flood losses.
 
-High-risk properties may not qualify for the coverage, or may be offered it with reduced coverage limits. The properties left without coverage are where the uninsured flood losses concentrate.
+High-risk properties may not qualify for the coverage, or may be offered it with reduced coverage limits. The properties left without coverage are where the [[Protection Gap|protection gap]] concentrates.
 
 > [!trap] Reading the wording before assuming every flood is covered
 > Overland flood coverage does not cover sewage backing up through the drains, which is sewer backup coverage. Some insurers also exclude coastal flooding. What is covered is read from the policy wording, not from the coverage's name.

@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5bcaba1f72c24f01d87194fa208afd531de6afed8e16c7482a31a2077c496162
+  content_hash: sha256:b12b422b7dd55775c9c4d2e58616f0d5581f633b00bab7a07ea8cdbe14e14b3e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,7 @@ Sewer backup coverage can carry its own [[Deductible|deductible]] $d$ and a [[Po
 
 > $$\text{Payment} = \min(L - d,\ u)$$
 
-The homeowner pays the rest, $L - \text{Payment}$.
+The homeowner pays the rest, $L - \text{Payment}$, which is the home's [[Protection Gap|protection gap]] for the loss.
 
 > [!example]- A basement backup does $\$39{,}000$ of damage. The coverage has a $\$1{,}000$ deductible and a $\$25{,}000$ limit. What does the insurer pay? {Example}
 > - The loss after the deductible is $39{,}000 - 1{,}000 = \$38{,}000$.

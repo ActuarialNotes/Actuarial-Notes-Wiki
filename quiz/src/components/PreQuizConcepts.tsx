@@ -6,15 +6,13 @@
 
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
+import { drawSchedule } from '@/lib/drawRun'
 import { msSinceSound, playSound } from '@/lib/soundEngine'
 import { LevelSquare } from '@/components/LevelSquare'
 import { GROUND, OUTLINE_CARD, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-/** The concepts are dealt onto the desk, a card each, up to this many. */
-const DEALT = 5
-const DEAL_GAP_MS = 120
 /** The Start Quiz count-in (`begin`) is let finish before the first card lands. */
 const AFTER_BEGIN_MS = 650
 
@@ -36,12 +34,13 @@ interface Props {
 export function PreQuizConcepts({ concepts, planConcepts, onStart, onQuit }: Props) {
   const isInPlan = (name: string) => planConcepts?.has(name.toLowerCase()) ?? false
 
-  // Each New concept dealt onto the desk (`conceptDeal`), once the count-in
-  // that brought the reader here has finished.
+  // Every New concept dealt onto the desk, one card (`conceptDeal`) each, so
+  // what is heard is how many are listed, once the count-in that brought the
+  // reader here has finished. A long list deals faster, not longer (`drawSchedule`).
   useEffect(() => {
     const wait = Math.max(0, AFTER_BEGIN_MS - msSinceSound('begin'))
-    const timers = Array.from({ length: Math.min(concepts.length, DEALT) }, (_, i) =>
-      window.setTimeout(() => playSound('conceptDeal'), wait + i * DEAL_GAP_MS))
+    const timers = drawSchedule(concepts.length, wait).map(at =>
+      window.setTimeout(() => playSound('conceptDeal'), at))
     return () => timers.forEach(t => window.clearTimeout(t))
     // eslint-disable-next-line react-hooks/exhaustive-deps -- dealt once, on arrival
   }, [])

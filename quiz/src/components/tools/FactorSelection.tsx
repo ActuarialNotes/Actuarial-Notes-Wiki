@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { formatValue, type ToolInput } from '@/lib/tools'
 import { averageRows, type Selection } from '@/lib/toolColumns'
 import { cn } from '@/lib/utils'
+import { PICK } from '@/components/ui/ink'
 
 /**
  * The selection exhibit every reserving workpaper has (docs/actuarial-tools.md
@@ -39,26 +40,26 @@ export function FactorSelection({
 
   return (
     <section className="space-y-1" aria-label="Selection">
-      <h3 className="text-sm text-muted-foreground">Select</h3>
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <h3 className="px-1 text-[15px] font-bold text-foreground">Select</h3>
+      <div className="overflow-x-auto rounded-[18px] border border-border bg-ground">
         <table className="w-full border-collapse text-sm" data-testid="factor-selection">
           <thead>
-            <tr className="border-b border-border text-xs text-muted-foreground">
-              <th scope="col" className="sticky left-0 z-[1] bg-card px-2 py-1.5 text-left font-medium">Average</th>
+            <tr className="border-b border-border text-[13px] text-foreground">
+              <th scope="col" className="sticky left-0 z-[1] bg-ground px-2 py-1.5 text-left font-semibold">Average</th>
               {intervals.map(label => (
-                <th key={label} scope="col" className="px-2 py-1.5 text-right font-medium">{label}</th>
+                <th key={label} scope="col" className="px-2 py-1.5 text-right font-semibold">{label}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {rows.map(row => (
-              <tr key={row.label} className="border-b border-border/60">
-                <th scope="row" className="sticky left-0 z-[1] bg-card p-0.5 text-left font-normal">
+              <tr key={row.label} className="border-b border-border">
+                <th scope="row" className="sticky left-0 z-[1] bg-ground p-0.5 text-left font-normal">
                   <button
                     type="button"
                     onClick={() => pickRow(row.label, row.values)}
                     aria-label={`Select ${row.label} at every age`}
-                    className="whitespace-nowrap rounded px-1.5 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+                    className="whitespace-nowrap rounded px-1.5 py-1 text-[13px] text-foreground hover:bg-foreground/5"
                   >
                     {row.label}
                   </button>
@@ -76,7 +77,7 @@ export function FactorSelection({
                           aria-label={`${row.label}, ${label}: ${formatValue(v, 'factor')}`}
                           className={cn(
                             'w-full rounded px-1.5 py-1 text-right tabular-nums transition-colors',
-                            on ? 'bg-primary text-primary-foreground' : 'hover:bg-accent',
+                            on ? PICK : 'hover:bg-foreground/5',
                           )}
                         >
                           {formatValue(v, 'factor')}
@@ -90,14 +91,14 @@ export function FactorSelection({
           </tbody>
           <tfoot>
             <tr className="border-t border-border font-semibold">
-              <th scope="row" className="sticky left-0 z-[1] bg-card px-2 py-1.5 text-left">Selected</th>
+              <th scope="row" className="sticky left-0 z-[1] bg-ground px-2 py-1.5 text-left">Selected</th>
               {intervals.map((label, j) => {
                 const s = selections[j]
                 const v = s?.value ?? averages[j]
                 return (
                   <td key={label} className="px-2 py-1.5 text-right tabular-nums" data-testid="selected-factor">
                     <span className="block">{v == null ? '' : formatValue(v, 'factor')}</span>
-                    <span className="block text-[11px] font-normal text-muted-foreground">{s ? s.from : 'default'}</span>
+                    <span className="block text-[13px] font-normal text-foreground">{s ? s.from : 'default'}</span>
                   </td>
                 )
               })}

@@ -181,7 +181,7 @@ function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
     <nav aria-label="Breadcrumb" className="min-w-0 flex-1" data-testid="tool-breadcrumb">
       <ol className="flex min-w-0 items-center gap-1 text-sm">
         {folded && (
-          <li className="flex shrink-0 items-center gap-1 text-muted-foreground sm:hidden" aria-hidden>
+          <li className="flex shrink-0 items-center gap-1 text-foreground sm:hidden" aria-hidden>
             … <ChevronRight className="h-3.5 w-3.5" />
           </li>
         )}
@@ -198,11 +198,11 @@ function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
                     to={c.back?.to ?? c.to ?? '/tools'}
                     state={RESTORE_SCROLL}
                     onClick={c.back?.onLinkClick}
-                    className="truncate text-muted-foreground transition-colors hover:text-foreground"
+                    className="truncate text-foreground underline-offset-2 hover:underline"
                   >
                     {c.label}
                   </Link>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden />
                 </>
               )}
             </li>
@@ -215,7 +215,7 @@ function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
 
 /** The dropdown's rows: a tool's name and its question, the matched run marked. */
 function ToolResults({ tools, query, onOpen }: { tools: ToolSpec[]; query: string; onOpen: (t: ToolSpec) => void }) {
-  if (!tools.length) return <p className="px-2 py-2 text-xs text-muted-foreground">No tools match.</p>
+  if (!tools.length) return <p className="px-2 py-2 text-[13px] text-foreground">No tools match.</p>
   return (
     <ul className="max-h-[50vh] space-y-0.5 overflow-y-auto" data-testid="tool-search-results">
       {tools.map(t => (
@@ -223,13 +223,13 @@ function ToolResults({ tools, query, onOpen }: { tools: ToolSpec[]; query: strin
           <button
             type="button"
             onClick={() => onOpen(t)}
-            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent/60"
+            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-foreground/5"
           >
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium">{highlightMatch(t.name, query)}</span>
-              <span className="block truncate text-xs text-muted-foreground">{highlightMatch(t.answers, query)}</span>
+              <span className="block truncate text-[13px] text-foreground">{highlightMatch(t.answers, query)}</span>
             </span>
-            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+            <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
           </button>
         </li>
       ))}

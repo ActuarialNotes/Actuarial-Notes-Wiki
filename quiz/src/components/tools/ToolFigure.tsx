@@ -383,7 +383,7 @@ export function ToolFigure({
       </svg>
       {!compact && figure.kind === 'bars' && <BarsLegend figure={figure} />}
       {!compact && label && (
-        <p className="pointer-events-none absolute left-1 top-0 max-w-full truncate text-[11px] leading-4 text-muted-foreground tabular-nums" aria-live="polite">{label}</p>
+        <p className="pointer-events-none absolute left-1 top-0 max-w-full truncate text-[13px] leading-4 text-foreground tabular-nums" aria-live="polite">{label}</p>
       )}
     </div>
   )
@@ -403,7 +403,7 @@ function BarsLegend({ figure }: { figure: Extract<FigureSpec, { kind: 'bars' }> 
   if (figure.line) items.push({ name: figure.line.name, swatch: <span className="inline-block w-3 border-t-2 border-dashed border-current opacity-60" /> })
   if (items.length < 2) return null
   return (
-    <ul className="flex flex-wrap justify-center gap-x-3 gap-y-0.5 text-[11px] leading-4 text-muted-foreground" data-testid="figure-legend">
+    <ul className="flex flex-wrap justify-center gap-x-3 gap-y-0.5 text-[13px] leading-4 text-foreground" data-testid="figure-legend">
       {items.map(i => (
         <li key={i.name} className="inline-flex items-center gap-1">{i.swatch}{i.name}</li>
       ))}

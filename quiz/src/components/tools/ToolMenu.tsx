@@ -84,7 +84,7 @@ export function ToolMenu({ items, header }: { items: ToolMenuItem[]; header?: Re
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen(o => !o)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5"
       >
         <MoreHorizontal className="h-5 w-5" aria-hidden />
       </button>

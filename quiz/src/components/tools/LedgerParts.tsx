@@ -8,6 +8,8 @@ import { Link } from 'react-router-dom'
 import { Database } from 'lucide-react'
 import { datasetsFor, formatValue, toolById, toolPath, type ToolResult } from '@/lib/tools'
 import { chainPlace } from '@/lib/toolChains'
+import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { cn } from '@/lib/utils'
 
 /** Where the tool sits in its chain: the steps before it, then it, then its alternatives. */
 export function ChainStrip({ toolId }: { toolId: string }) {
@@ -17,15 +19,15 @@ export function ChainStrip({ toolId }: { toolId: string }) {
   const link = (id: string) => {
     const spec = toolById(id)
     return spec ? (
-      <Link to={toolPath(spec)} className="underline-offset-2 hover:text-foreground hover:underline">{spec.name}</Link>
+      <Link to={toolPath(spec)} className="font-semibold underline-offset-2 hover:underline">{spec.name}</Link>
     ) : id
   }
   // Two steps back is enough to say where the tool is; earlier ones fold into "…".
   const shown = place.before.slice(-2)
   return (
-    <nav aria-label={place.chain.label} className="rounded-xl bg-card px-3.5 py-2.5 text-xs" data-testid="tool-chain">
-      <p className="mb-1 text-muted-foreground">{place.chain.label}</p>
-      <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-muted-foreground">
+    <nav aria-label={place.chain.label} className={cn(OUTLINE_TILE, 'px-3.5 py-2.5 text-[13px]')} data-testid="tool-chain">
+      <p className="mb-1 font-bold">{place.chain.label}</p>
+      <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {place.before.length > shown.length && <><span aria-hidden>…</span><span aria-hidden>›</span></>}
         {shown.map((step, k) => (
           <Fragment key={k}>
@@ -54,13 +56,13 @@ export function DataSourceLine({ toolId }: { toolId: string }) {
   // One line per publisher, its licence beside it; Life Table reads two.
   const byPublisher = [...new Map(datasets.map(d => [d.publisher, d])).values()]
   return (
-    <div className="flex items-start gap-2 px-1 text-xs text-muted-foreground" data-testid="tool-data-source">
+    <div className="flex items-start gap-2 px-1 text-[13px] text-foreground" data-testid="tool-data-source">
       <Database className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
       <p className="min-w-0 leading-snug">
         {byPublisher.map((d, k) => (
           <Fragment key={d.id}>
             {k > 0 && ' · '}
-            {d.publisher}, <a href={d.licence.url} target="_blank" rel="noreferrer" className="underline-offset-2 hover:text-foreground hover:underline">{d.licence.name}</a>
+            {d.publisher}, <a href={d.licence.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">{d.licence.name}</a>
           </Fragment>
         ))}
       </p>
@@ -83,17 +85,17 @@ export function CapitalCard({ result }: { result: ToolResult }) {
   const money = (v: number) => formatValue(v, 'money')
   const word = result.values.test === 'BAAT' ? 'net assets available' : 'capital available'
   return (
-    <section className="space-y-2.5 rounded-2xl bg-card px-3.5 py-3" data-testid="tool-capital">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Capital against the minimum</h3>
+    <section className={cn(OUTLINE_TILE, 'space-y-2.5 px-3.5 py-3')} data-testid="tool-capital">
+      <h3 className="text-[15px] font-bold">Capital against the minimum</h3>
       <p className="text-sm leading-snug">
-        <b className="tabular-nums">{money(capital)}</b> <span className="text-muted-foreground">{word} (line {capitalLine}) over</span>{' '}
-        <b className="tabular-nums">{money(minimum)}</b> <span className="text-muted-foreground">minimum required (line 130), $000.</span>
+        <b className="tabular-nums">{money(capital)}</b> <span>{word} (line {capitalLine}) over</span>{' '}
+        <b className="tabular-nums">{money(minimum)}</b> <span>minimum required (line 130), $000.</span>
       </p>
       <div className="space-y-1" aria-hidden>
         <div className="h-3.5 rounded bg-[var(--exam-accent-vivid,hsl(var(--foreground)/0.7))]" style={{ width: `${(capital / top) * 100}%` }} />
         <div className="h-3.5 rounded bg-[color-mix(in_srgb,var(--exam-accent-vivid,hsl(var(--foreground)))_45%,hsl(var(--card)))]" style={{ width: `${(minimum / top) * 100}%` }} />
       </div>
-      <p className="flex justify-between gap-3 text-xs text-muted-foreground">
+      <p className="flex justify-between gap-3 text-[13px]">
         <span>{word.charAt(0).toUpperCase() + word.slice(1)}</span>
         <span>{capital >= minimum ? `The minimum is ${Math.round(share * 100)}% of it` : 'Below the minimum'}</span>
       </p>

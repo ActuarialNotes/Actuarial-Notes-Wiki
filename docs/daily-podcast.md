@@ -12,24 +12,31 @@ playing as the reader moves around the app, with controls on a phone's lock scre
 - **The button**: *Listen to today's plan · 5 concepts · 9 min*. It appears only when there is an
   episode — none of today's concepts recorded yet is no button, not a disabled one.
 - **The player** is a pill in the resume dock (beside the quiz's and Quiz Battle's pills) and,
-  opened, a popup (a sheet on a phone): the exam and the facts the audio can't say (*Day 12 of 56 ·
-  45 days to go · On track*), a scrubber, ±15 s, speed, **Read along**, and one row per chapter —
+  opened, a popup that fills a phone's screen: the exam and the facts the audio can't say (*Day 12
+  of 56 · 45 days to go · On track*), a scrubber, ±15 s and speed, held at the top; under them the
+  **read along**, which is what the player opens on (no button, no second screen); then one row per chapter —
   tap to jump, **Read** to open the concept's page. Concepts on today's plan the episode doesn't
   read (not recorded yet, or past the caps) are listed under *Not in this episode*, each a link.
   **Closing it minimises it**: the X (a chevron), Escape, a tap outside or the sheet pulled down
   fold it back to the pill and the episode plays on. Only **End episode**, at the popup's foot,
   stops it and takes the pill away.
-- **Read along** (`components/podcast/ReadAlong.tsx`, lazy) shows the words of the clip playing —
+- **Read along** (`components/podcast/ReadAlong.tsx`, lazy, the body of the player's popup) shows the words of the clip playing —
   the concept's name, then the lines of its page the voice reads (`briefPieces` /
   `refresherPieces` in `lib/podcastScripts.ts`, the same pieces `briefScript` joins, so the text
   and the audio can't disagree; a bridge's fixed sentence) — drawn as the Listen view draws a
   page (`components/wiki/ListenText.tsx`), with the spoken word marked and kept in view. It moves
-  on with the episode, a paragraph tapped plays from there, and **Read the whole page** opens the
+  on with the episode, a paragraph tapped plays from there, and a chapter's **Read** opens the
   concept in the reader. **Every word is marked when the voice starts it**: the recorder writes
   each clip's word timings beside it (below, "Word timings"), and the read-along reads them
   (`lib/podcastReadAlong.ts`). A clip without them (recorded before they were, or by ElevenLabs)
   falls back to an estimate: the clip's length, less the recorder's pauses, shared among the
   lines and their words by length in characters, which can put a word a second or so off.
+- **Gems** (`lib/podcastGems.ts`): hearing the day's episode to the end pays 20 gems, once a day
+  per exam the reader has added (`claim_podcast_gems`,
+  `supabase/migrations/20261214_podcast_gems.sql`). "Heard" is the seconds of the track that
+  played, each counted once: a skip or a drag of the scrubber hears nothing, and nine tenths of
+  the episode must be heard. Until it is paid the button carries the gems (*· 💎 20*); once paid
+  the player says so above its controls and the glass beads (`reward`) sound.
 - **The email**: each exam's section gets *🎧 Listen to today's plan · 9 min*, linking to
   `/dashboard?episode=<exam key>` — the Dashboard switches to that exam and opens its episode.
 

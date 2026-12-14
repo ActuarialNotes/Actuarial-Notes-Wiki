@@ -38,6 +38,7 @@ function select(partial: Partial<Record<keyof FacetSelection, string[]>>): Facet
     source: new Set(partial.source ?? base.source),
     exam: new Set(partial.exam ?? base.exam),
     sitting: new Set(partial.sitting ?? base.sitting),
+    attempt: new Set(partial.attempt ?? base.attempt),
   }
 }
 
@@ -268,5 +269,35 @@ describe('splitSearchFilter', () => {
     const { scope, initial } = splitSearchFilter({ topic: 'Probability' })
     expect(scope).toEqual({ topic: 'Probability' })
     expect(hasFacetFilters(initial)).toBe(false)
+  })
+})
+
+describe('the Attempts filter', () => {
+  const pool = [
+    q({ id: 'a', difficulty: 'easy' }),
+    q({ id: 'b', difficulty: 'hard' }),
+    q({ id: 'c', difficulty: 'easy' }),
+  ]
+  const history = new Set(['b'])
+
+  it('keeps the questions never answered, or those answered', () => {
+    const untried = select({ attempt: ['untried'] })
+    expect(pool.filter(x => matchesFacets(x, untried, undefined, history)).map(x => x.id)).toEqual(['a', 'c'])
+    const tried = select({ attempt: ['tried'] })
+    expect(pool.filter(x => matchesFacets(x, tried, undefined, history)).map(x => x.id)).toEqual(['b'])
+  })
+
+  it('narrows nothing without a history to read', () => {
+    const tried = select({ attempt: ['tried'] })
+    expect(pool.filter(x => matchesFacets(x, tried)).map(x => x.id)).toEqual(['a', 'b', 'c'])
+    expect(facetOptions(pool, 'attempt', tried)).toEqual([])
+  })
+
+  it('counts each choice with the other filters applied', () => {
+    const opts = facetOptions(pool, 'attempt', select({ difficulty: ['easy'] }), history)
+    expect(opts).toEqual([
+      { value: 'untried', label: 'Not attempted', count: 2 },
+      { value: 'tried', label: 'Attempted', count: 0 },
+    ])
   })
 })

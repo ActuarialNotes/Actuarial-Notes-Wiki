@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
 import { ALL_ITEMS, SHOP_ITEMS } from './gemShop'
 import { CUSTOM_BANNER_PRICE, CUSTOM_BANNER_PURCHASE_ID } from './banners'
 import {
-  GEMS_PER_POINT, MAX_SESSION_GEMS, MAX_STREAK_FREEZES, STREAK_FREEZE_PRICE,
+  GEMS_PER_POINT, MAX_SESSION_GEMS, MAX_STREAK_FREEZES, PODCAST_GEMS, STREAK_FREEZE_PRICE,
   daysAway, gemPace, gemsForAnswers,
 } from './gemEconomy'
 
@@ -90,5 +90,12 @@ describe('the pace', () => {
     expect(daysAway(10, 225)).toBe(1)
     expect(daysAway(0, 225)).toBe(0)
     expect(daysAway(450, null)).toBeNull()
+  })
+})
+
+describe('the podcast', () => {
+  it('pays what the database pays', () => {
+    const podcastSql = readFileSync(resolve(__dirname, '../../../supabase/migrations/20261214_podcast_gems.sql'), 'utf8')
+    expect(podcastSql).toContain(`podcast_gems constant integer := ${PODCAST_GEMS};`)
   })
 })

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e93a697bcf143d5b7295dade2cc2a46a69757a69e1f61f024c919e9d088d1081
+  content_hash: sha256:d358b0af93fcd079eb47d565c4ff2b19586338dd9bb40bdd14150d1e32fd9ccc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,21 +25,19 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main principles and techniques for estimating unpaid claims and claims-related expenses (hereafter referred to simply as “claims”) that are relevant to P&C insurance (including reinsurance).
->
 > 2. Apply these principles and techniques within the context of P&C insurance.
->
 > 3. Evaluate the considerations involved in selecting a best estimate of unpaid claims.
->
 > 4. Understand how estimating unpaid claims links to wider business processes (e.g., business planning, pricing, financial reporting, and capital setting).
->
 > 5. Describe IFRS 17 - Insurance Contracts (hereafter referred to as “IFRS 17”) and calculate actuarial values for financial reporting under IFRS 17.
->
 > 6. Create appropriate proposals and recommendations related to estimates of unpaid claims and IFRS 17 financial reporting in P&C insurance business.
->
 > 7. Evaluate hypothetical scenarios, including using judgement to assess the implications of possible actions.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA’s learning management system. The ranges of weights (expressed in parentheses) attached to the examination topics further below apply to most of exams administered. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 

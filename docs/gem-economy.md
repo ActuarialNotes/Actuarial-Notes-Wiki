@@ -22,6 +22,7 @@ After the shop is collected, gems still buy **streak freezes**.
 |---|---|---|
 | A quiz's answers | 10 per point of credit: a right 1-point answer is 10, Partial on a 2.5-point written part is 13 | `award_session_gems(session_id)` |
 | Today's Study Plan (Pro) | The exam's quiz gems from the last 24 hours, paid again | `claim_plan_bonus(day, exam)` |
+| Today's episode of the podcast (Pro), heard to the end | 20, once a day per exam | `claim_podcast_gems(day, exam)` |
 
 Answers pay by **points of credit**, `questionCredit × questionPoints`, so a
 self-graded written part earns what a multiple-choice question earns for the same
@@ -87,7 +88,9 @@ the session-sized core quest close most of that gap, not all of it.
 - All balances were multiplied by 10 when the scale changed.
 
 **What is still trusted:** `question_responses` is written by the browser, so a
-quiz's gems are as honest as its recorded answers. A forged quiz pays at most 1,000
+quiz's gems are as honest as its recorded answers. The browser also says when the
+podcast was heard; that pays 20 a day for each exam the reader has added
+(`20261214_podcast_gems.sql`). A forged quiz pays at most 1,000
 gems, and quests at most six payments in 24 hours. Banners in `user_banners` are
 still written by the browser (the awards are checked client-side).
 

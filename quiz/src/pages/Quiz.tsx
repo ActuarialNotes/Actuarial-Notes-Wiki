@@ -33,7 +33,7 @@ import { pendingAnswerFor, tagPendingAnswer } from '@/lib/pendingAnswer'
 import { resumesQuiz } from '@/lib/quizResume'
 import { loadRevealMode, parseRevealMode } from '@/lib/revealMode'
 import { DIFFICULTY_LEVELS, difficultyFromParam, difficultyLevelsFromParam } from '@/lib/quizDifficulty'
-import { timeAllowanceSeconds } from '@/lib/quizTiming'
+import { practiceExamSeconds, timeAllowanceSeconds } from '@/lib/quizTiming'
 import { QuizTimer } from '@/components/QuizTimer'
 import { QuizSettingsDialog, type QuizSettings } from '@/components/QuizSettingsButton'
 import { moveScreen, REPLACE_AS_PUSH } from '@/lib/viewTransition'
@@ -382,9 +382,25 @@ export default function Quiz() {
   // list is preparation, not the paper. It lives in the store and keeps
   // running while the reader is elsewhere in the app: time spent looking
   // something up is time spent on the paper.
+  // A Practice Exam drawn to the paper's shape (no sitting, no picked ids)
+  // gets the time the Quiz screen showed for it: on a paper paced by the point
+  // the sitting's own length, since the draw lands near the point total rather
+  // than on it (lib/quizTiming.ts, `practiceExamSeconds`).
+  const drawnPracticeExam =
+    mode === 'mock-exam' && !filters.year && !filters.session && !filters.ids?.length && !!filters.exam
   const timeAllowance = useMemo(
-    () => (timed ? timeAllowanceSeconds(storeQuestions) : null),
-    [timed, storeQuestions],
+    () => {
+      if (!timed) return null
+      if (drawnPracticeExam && storeQuestions.length > 0) {
+        const exam = storeQuestions[0].exam
+        if (storeQuestions.every(q => q.exam === exam)) {
+          const sitting = practiceExamSeconds(exam, storeQuestions.length)
+          if (sitting !== null) return sitting
+        }
+      }
+      return timeAllowanceSeconds(storeQuestions)
+    },
+    [timed, drawnPracticeExam, storeQuestions],
   )
   const questionOnScreen =
     status !== 'idle' && status !== 'complete' && !showConceptList && !awaitingConceptListDecision

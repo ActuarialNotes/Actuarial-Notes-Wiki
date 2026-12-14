@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:09813ba6d2ebfc695317cc8d3577acd9b82351bd4d2675bc2b9eaf344b07202b
+  content_hash: sha256:d2d87046281fccc364e6bd16914b1cd3971c7735820db6a1b6569a517b22987b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,17 +25,17 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main principles and techniques of design that are relevant to group insurance.
->
 > 2. Apply these principles and techniques within the context of group insurance.
->
 > 3. Evaluate hypothetical scenarios, including using judgment to assess the implications of possible actions and to develop appropriate proposals or recommendations relating to pricing group insurance products.
->
 > 4. Understand the Canadian health insurance environment.
->
 > 5. Understand US and other health insurance environments.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA’s learning management system. The ranges of weights (expressed in parentheses) attached to the examination topics further below apply to most of exams administered. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 

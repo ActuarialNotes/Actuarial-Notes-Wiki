@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9cc2298b5b53bbdfd086c01e9bd73d35602e1070a697dd51ad79be0b20ce3370
+  content_hash: sha256:8600345bbf76cf4f3d71fc741c90928d68275f54493eaadbe1ec7be8f6e01dbb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,15 +25,16 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main principles and techniques of enterprise risk management (ERM) and economic capital modelling that are relevant to life insurance.
->
 > 2. Apply these principles and techniques within the context of investments.
->
 > 3. Understand how ERM and economic capital modelling links to wider business processes (e.g., business planning, pricing, and capital setting).
->
 > 4. Create and evaluate hypothetical scenarios, including using judgement to assess the implications of possible actions and to develop appropriate investment proposals or recommendations.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and written responses to specific questions. Candidates will complete the exam through the CIA learning management system.
 

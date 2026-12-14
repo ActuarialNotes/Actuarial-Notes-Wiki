@@ -261,9 +261,6 @@ def correlation_coefficient():
     pts = [(x / sx, y / sy) for x, y in COV_PTS]
     cx, cy, s = BCX, BCY + 6, 62
     off = hatch(f)
-    # the unit, one standard deviation each way, behind the rectangles
-    f.rect(cx, cy, s, s, fill="none", stroke=INK, stroke_width="2",
-           stroke_dasharray="6 4")
     for x, y in sorted(pts, key=lambda p: -abs(p[0] * p[1])):
         px, py = cx + x * s, cy - y * s
         pos = x * y > 0
@@ -272,9 +269,17 @@ def correlation_coefficient():
                stroke_width="1.4" if not pos else "2")
     f.line(BX0 + 10, cy, BX1 - 10, cy, cls="", stroke=INK, stroke_width="2")
     f.line(cx, BY0 + 8, cx, BY1 - 8, cls="", stroke=INK, stroke_width="2")
+    # the unit, one standard deviation each way: cut out of the lower-left
+    # rectangle, which holds it whole (a positive product)
+    f.rect(cx - s, cy, s, s, fill="none", stroke=SURF, stroke_width="2.4",
+           stroke_dasharray="6 4")
+    label(f, cx - s / 2, cy + s - 10, "σ_X σ_Y", on_ink=True, size=12)
+    # every point drawn alike, a dot in a ring, so it reads the same on the
+    # ground and on a solid rectangle
     for x, y in pts:
-        f.circle(cx + x * s, cy - y * s, 6.5, fill=SURF, stroke=INK, stroke_width="2.4")
-    label(f, cx + s / 2, cy + s + 18, "σ_X σ_Y", size=12)
+        f.circle(cx + x * s, cy - y * s, 9.5, fill=INK)
+        f.circle(cx + x * s, cy - y * s, 7.2, fill=SURF)
+        f.circle(cx + x * s, cy - y * s, 4.6, fill=INK)
     label(f, BX1 - 8, cy - 10, "X", anchor="end")
     label(f, cx + 10, BY0 + 18, "Y", anchor="start")
     return f

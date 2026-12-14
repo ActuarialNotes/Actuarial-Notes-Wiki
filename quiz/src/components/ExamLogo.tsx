@@ -14,7 +14,7 @@
 //
 // A requirement that is not an exam has no accent (VEE, the DISCs, the
 // professionalism courses), so it gets a neutral tile rather than a borrowed
-// colour — same shape, same anchor, no false position on the ladder. PCPA,
+// colour — same shape, outlined, no false position on the ladder. PCPA,
 // sat at a fixed point between Exam 5 and Exam 6, is the one requirement with
 // a hue (`BETWEEN_RUNGS` in `lib/examColors.ts`).
 
@@ -58,7 +58,9 @@ export function ExamLogo({
           ? muted
             ? 'bg-[var(--exam-accent-soft)] text-[var(--exam-accent)]'
             : 'bg-[var(--exam-accent-vivid)] text-white shadow-sm'
-          : 'bg-muted text-muted-foreground',
+          // An outline in the line colour, like the stat strip and lists it
+          // sits among: a grey fill was the one solid shape in an info popup.
+          : 'border border-border text-foreground',
         className,
       )}
     >

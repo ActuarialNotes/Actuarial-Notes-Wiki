@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
-import { BookOpen, ChevronDown, ExternalLink, Info } from 'lucide-react'
+import { BookOpen, Check, ChevronDown, ExternalLink, Info } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { githubBlobUrl } from '@/lib/github'
 import { conceptLabel } from '@/lib/questionFilters'
@@ -11,7 +11,8 @@ import { GROUP_ACTION_ROW, RowChevron, RowTile } from '@/components/ui/infoRows'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
 import { ExamLogo } from '@/components/ExamLogo'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
-import { FACT_CHECK_TONE_CLASSES, FACT_CHECK_ICONS } from '@/lib/factCheckTone'
+import { FACT_CHECK_MARK_COLORS, FACT_CHECK_ICONS } from '@/lib/factCheckTone'
+import { CheckMark } from '@/components/CheckMark'
 import { factCheckBadge, formatCheckedDate } from '@/lib/verification'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
@@ -135,8 +136,8 @@ export function QuestionInfoDialog({
             aria-label={`Fact check: ${factCheck.label}. ${factCheck.detail}`}
             className={GROUP_ACTION_ROW}
           >
-            <RowTile className={FACT_CHECK_TONE_CLASSES[factCheck.tone]}>
-              <FactCheckIcon className="h-3.5 w-3.5" />
+            <RowTile className={FACT_CHECK_MARK_COLORS[factCheck.tone]}>
+              {FactCheckIcon === Check ? <CheckMark className="text-current" /> : <FactCheckIcon />}
             </RowTile>
             <span className="min-w-0 flex-1">{factCheckRowLabel(factCheck.label)}</span>
             {factCheckDate(question) && (
@@ -237,7 +238,7 @@ function QuestionConcepts({
         data-sound="tap"
         className={GROUP_ACTION_ROW}
       >
-        <RowTile><BookOpen className="h-3.5 w-3.5" /></RowTile>
+        <RowTile><BookOpen /></RowTile>
         <span className="min-w-0 flex-1">Concepts</span>
         <span className="shrink-0 tabular-nums">{links.length}</span>
         <ChevronDown

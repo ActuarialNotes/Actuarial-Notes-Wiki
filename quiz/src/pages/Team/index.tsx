@@ -1,14 +1,11 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import {
-  BookOpen, Code2, Database, FileCheck2, LayoutGrid, ListChecks, Loader2, Users,
-  type LucideIcon,
-} from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Notice } from '@/components/ui/Notice'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { ProjectTopBar } from '@/components/project/ProjectTopBar'
+import { TeamViewNav } from '@/components/team/TeamViewNav'
 import { WorkspaceView } from '@/components/project/WorkspaceView'
 import { ProjectCardLink, SectionLabel, TermLine } from '@/components/team/TeamParts'
 import {
@@ -19,9 +16,9 @@ import { usePcpaWorkspace } from '@/hooks/usePcpaWorkspace'
 import { useProjectRuntime } from '@/hooks/useProjectRuntime'
 import { redeemTeamInvite, useTeamProjects, type TeamData } from '@/hooks/useTeamProjects'
 import {
-  TEAM_JOIN, TEAM_VIEW_LABEL, canEditProject, cohortRoute, homeCohort, isCohortAdmin, isCohortWide, isOwnProject,
+  TEAM_JOIN, canEditProject, cohortRoute, homeCohort, isCohortAdmin, isCohortWide, isOwnProject,
   isProjectMentor, membershipsIn, nextLine, projectTeam, updateLine, nextMilestone, orderProjects, ownProjectId, progressLabel,
-  projectMilestones, projectProgress, resolveTeamView, teamProjectRoute, teamViewsFor,
+  projectMilestones, projectProgress, resolveTeamView, teamProjectRoute,
   termTimeline, type TeamProject, type TeamView,
 } from '@/lib/teamProjects'
 import { teamSeedFiles, teamWorkspaceId } from '@/lib/teamWorkspace'
@@ -175,16 +172,6 @@ function CohortPage({ data, userId, cohortId }: { data: TeamData; userId: string
 // ---------------------------------------------------------------------------
 // A project: its views, and the team's code
 
-const VIEW_ICON: Record<TeamView, LucideIcon> = {
-  overview: LayoutGrid,
-  tasks: ListChecks,
-  code: Code2,
-  data: Database,
-  deliverables: FileCheck2,
-  team: Users,
-  brief: BookOpen,
-}
-
 function ProjectPage({ data, userId, project }: { data: TeamData; userId: string; project: TeamProject }) {
   const [params, setParams] = useSearchParams()
   const canEdit = canEditProject(data.memberships, userId, project)
@@ -213,25 +200,10 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
     return q
   }, { replace: true })
 
-  const tabs = teamViewsFor(canEdit).map(value => {
-    const Icon = VIEW_ICON[value]
-    const name = TEAM_VIEW_LABEL[value]
-    return { value, label: <><Icon className="h-4 w-4" /><span className="hidden sm:inline">{name}</span></>, ariaLabel: name }
-  })
-
   return (
     <div className="flex h-[100dvh] flex-col">
-      <ProjectTopBar backTo={cohortRoute(project.cohortId)} backLabel="Cohort" title={project.title} subtitle={project.partner}>
-        <SegmentedControl<TeamView>
-          size="sm"
-          pill
-          label="Project view"
-          value={view}
-          onChange={setView}
-          options={tabs}
-          className="w-full max-w-xl"
-        />
-      </ProjectTopBar>
+      <ProjectTopBar backTo={cohortRoute(project.cohortId)} backLabel="Cohort" title={project.title} subtitle={project.partner} />
+      <TeamViewNav value={view} onChange={setView} canEdit={canEdit} />
       {!canEdit && (
         <Notice className="mx-3 mt-2 shrink-0" title="You're reading another team's project. Only its team changes it." />
       )}

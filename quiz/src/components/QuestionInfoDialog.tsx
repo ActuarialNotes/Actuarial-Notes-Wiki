@@ -125,18 +125,26 @@ export function QuestionInfoDialog({
       >
         {/* Where the question came from: the paper it was sat on, the
             publisher's sample set, or the vault's own. */}
-        <GroupRow label="Source" detail={source.origin} />
-        {source.document && (
-          // The publisher's own paper, read in the app like every other PDF.
-          // This panel closes as it hands over: once the document is up, the
-          // only thing behind it worth returning to is the question.
+        {source.document ? (
+          // The row is the link: a tap reads the publisher's own paper in the
+          // app, like every other PDF. This panel closes as it hands over:
+          // once the document is up, the only thing behind it worth returning
+          // to is the question.
           <PdfLinkButton
             variant="row"
             url={source.document.url}
             label={source.document.label}
             subtitle={source.label}
+            rowText={
+              <>
+                <span className="block">Source</span>
+                <span className="mt-0.5 block text-[13px] leading-relaxed">{source.origin}</span>
+              </>
+            }
             onOpen={onClose}
           />
+        ) : (
+          <GroupRow label="Source" detail={source.origin} />
         )}
         {showFactCheckRow && (
           <button

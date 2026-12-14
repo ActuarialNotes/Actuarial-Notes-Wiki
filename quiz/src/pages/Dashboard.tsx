@@ -667,7 +667,8 @@ export default function Dashboard() {
                     objectives={objectives}
                     onConcept={openSyllabusConcept}
                     current={readingConcept}
-                    onOpen={() => setOverlay('syllabus')}
+                    guideTo={syllabusRoute}
+                    examLabel={activeSyllabus?.examLabel ?? 'Exam'}
                   />
                 </div>
                 <div className="border-t border-border pt-7">
@@ -729,7 +730,7 @@ export default function Dashboard() {
       <ConceptPopup />
     </Suspense>
 
-    {overlay === 'syllabus' && activeSyllabus && (
+    {overlay === 'syllabus' && !wide && activeSyllabus && (
       <SyllabusOverlay
         accent={activeKey ? examAccentStyle(activeKey) : undefined}
         pct={syllabusPct}

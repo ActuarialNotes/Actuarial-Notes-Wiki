@@ -2,9 +2,9 @@
 // percentage, then each learning objective with the reader's percentage, its
 // share of the exam and its concepts as level squares, the ones in today's
 // session outlined. A square names its concept when pointed at and opens it in
-// the reader. On desktop this is drawn on the page; on a phone it is what the
-// Syllabus tile opens (`SyllabusOverlay`), which is also what its heading
-// opens on desktop.
+// the reader. On desktop this is drawn on the page, and its heading goes to the
+// exam's study guide; on a phone it is what the Syllabus tile opens
+// (`SyllabusOverlay`). Desktop never opens the overlay: it would repeat the page.
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useEffect, useId, useRef, type CSSProperties } from 'react'
@@ -58,29 +58,31 @@ function barLabel(pct: number): string {
 }
 
 export function SyllabusPanel({
-  pct, gain, plan, objectives, onConcept, current, onOpen, className,
+  pct, gain, plan, objectives, onConcept, current, guideTo, examLabel, className,
 }: SyllabusProps & {
-  /** Opens the syllabus overlay. */
-  onOpen: () => void
+  /** The exam's study guide, which the heading goes to. */
+  guideTo: string
+  examLabel: string
   className?: string
 }) {
   return (
     <section aria-label="Syllabus" className={cn('flex flex-col gap-[22px]', className)}>
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-haspopup="dialog"
-        aria-label={barLabel(pct)}
-        data-testid="today-syllabus"
-        className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <h2 className="text-xl font-bold">Syllabus</h2>
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4">
+        <Link
+          to={guideTo}
+          aria-label={`${barLabel(pct)}. ${examLabel} study guide`}
+          data-testid="today-syllabus"
+          className="flex items-center gap-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <h2 className="text-xl font-bold">Syllabus</h2>
+          <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+        </Link>
         <SyllabusBar pct={pct} gain={gain} plan={plan} thick />
         <span className="flex items-baseline gap-2 text-xl font-bold tabular-nums">
           <span><AnimatedNumber value={pct} />%</span>
           <GainMark gain={gain} className="text-sm" />
         </span>
-      </button>
+      </div>
       <Objectives objectives={objectives} onConcept={onConcept} current={current} size="md" />
     </section>
   )

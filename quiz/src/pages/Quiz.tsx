@@ -27,7 +27,7 @@ import { mentionWalk } from '@/lib/conceptMentions'
 import { loadConceptLinks, parseConceptLinksParam } from '@/lib/quizConceptLinks'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, toggleSelection } from '@/lib/parser'
+import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, questionOutcome, toggleSelection } from '@/lib/parser'
 import { partResponses, ungradedWrittenParts, writtenParts } from '@/lib/writtenAnswer'
 import { pendingAnswerFor, tagPendingAnswer } from '@/lib/pendingAnswer'
 import { resumesQuiz } from '@/lib/quizResume'
@@ -38,7 +38,7 @@ import { QuizTimer } from '@/components/QuizTimer'
 import { QuizSettingsDialog, type QuizSettings } from '@/components/QuizSettingsButton'
 import { moveScreen, REPLACE_AS_PUSH } from '@/lib/viewTransition'
 import { SWIPE_EVENT, type SwipeDirection } from '@/lib/swipeNav'
-import type { QuestionFilter, Difficulty, QuizMode } from '@/lib/parser'
+import type { Question, QuestionFilter, Difficulty, QuizMode } from '@/lib/parser'
 import { decayIfStale } from '@/lib/mastery'
 import { useTodayPlanConcepts } from '@/hooks/useTodayPlanConcepts'
 import { TOPIC_TO_EXAM_ID } from '@/hooks/useExamProgress'
@@ -56,10 +56,15 @@ import { examAccentStyle } from '@/lib/examColors'
 import { lazyRoute } from '@/lib/lazyRoute'
 import { PRACTICE_EXAM_LABEL } from '@/lib/pastExams'
 import { progressLabel, segmentGroups, sessionSegments } from '@/lib/sessionProgress'
-import { orderBySteps, readQuizSteps } from '@/lib/sessionSteps'
+import { FIX_PARAM, fixCue, isFixAttempt, isFixQuiz, leavesFixStep, orderBySteps, readQuizSteps } from '@/lib/sessionSteps'
+import { useQuestionAttempts } from '@/hooks/useQuestionAttempts'
+import { FIX_LEAD_MS } from '@/lib/soundConfig'
 import { useSimilarQuestion } from '@/hooks/useSimilarQuestion'
 import { cn } from '@/lib/utils'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
+
+/** How long a finish's own cue (an envelope sealed, crumbs brushed) runs before the desk bell. */
+const FINISH_LEAD_MS = 330
 
 // Open in Spreadsheet (docs/question-spreadsheet.md): Fortune-sheet is the
 // heaviest thing the quiz can show, so the pane is its own chunk.
@@ -185,6 +190,9 @@ export default function Quiz() {
   const { isPro, loading: subscriptionLoading } = useSubscription()
   const sheetProPrompt = useQuestionSheetStore(s => s.proPrompt)
   const setSheetProPrompt = useQuestionSheetStore(s => s.setProPrompt)
+  // A quiz of past mistakes reads the answer history, so a fix on a question
+  // missed more than once before is crossed out twice (`fixCue`).
+  const { byQuestionId: attempts } = useQuestionAttempts(isFixQuiz(steps, searchParams))
 
   // A quiz outlives this page: the reader can go anywhere in the app mid-quiz
   // and the "Return to quiz" pill (components/QuizResumeButton.tsx) brings them
@@ -213,7 +221,9 @@ export default function Quiz() {
       advanceQuestion()
       return
     }
-    playSound('page')
+    // Past the last of the Fix mistakes step, the corrected page is stamped
+    // (`fixStepDone`) in place of the turn.
+    playSound(leavesFixStep(steps, currentIndex) ? 'fixStepDone' : 'page')
     moveScreen('turn', advanceQuestion)
   }
 
@@ -313,6 +323,25 @@ export default function Quiz() {
     }
     return result
   }, [storeQuestions, masteryRecords, mode])
+
+  // The quiz's concepts that had decayed to Forgotten when it began: the first
+  // right answer on one blows the dust off its card (`dustOff`) in place of
+  // the arpeggio. Each is revived once a quiz.
+  const forgottenConcepts = useMemo(() => {
+    const now = new Date()
+    const out = new Set<string>()
+    for (const r of masteryRecords) {
+      if (decayIfStale(r, now).state === 'forgotten') out.add(r.concept_slug.toLowerCase())
+    }
+    return out
+  }, [masteryRecords])
+  const revivedConcepts = useRef(new Set<string>())
+  function revives(question: Question): boolean {
+    const keys = question.wiki_link.map(link => slugForLink(link)?.toLowerCase()).filter((k): k is string => !!k)
+    const fresh = keys.filter(k => forgottenConcepts.has(k) && !revivedConcepts.current.has(k))
+    for (const k of fresh) revivedConcepts.current.add(k)
+    return fresh.length > 0
+  }
 
   // Today's study plan for the exam this quiz is drawn from, so the list can
   // mark the concepts that would move the plan forward. The quiz's
@@ -489,7 +518,7 @@ export default function Quiz() {
     },
     'ArrowRight': () => { if (isLocked) handleNextFromAnswer() },
     'ArrowLeft': () => { if (currentIndex > 0) goToPreviousQuestion() },
-    'f': () => { if (currentQuestion) toggleFlag(currentQuestion.id) },
+    'f': () => flagCurrent(),
     // The confirmation is only audible when the toggle just turned sound *on*,
     // which is exactly when the user needs to hear that it worked.
     'm': () => { toggleSound(); playSound('toggleOn') },
@@ -594,8 +623,16 @@ export default function Quiz() {
     // right answer in a row, and this drops it back to where it started.
     // With the answers held back for the review screen the arpeggio would give
     // the verdict away, so it only plays when the answer is revealed anyway.
+    // A past mistake put right is scribbled out first (scritch-scratch), and
+    // the arpeggio lands once the pencil lifts — still climbing the same run.
     if (correct && !isChangingAnswer && reveal === 'during') {
-      playSound('correct')
+      if (isFixAttempt(steps, currentIndex, searchParams)) {
+        // Missed more than once before: crossed out twice (`fixAgain`).
+        playSound(fixCue(attempts.get(currentQuestion.id)))
+        window.setTimeout(() => playSound('correct'), FIX_LEAD_MS)
+      } else {
+        playSound(revives(currentQuestion) ? 'dustOff' : 'correct')
+      }
     } else if (!correct) {
       resetSoundCombo('correct')
     }
@@ -607,10 +644,19 @@ export default function Quiz() {
 
   function handleChangeAnswer() {
     if (!currentQuestion) return
+    // The old mark rubbed out (`eraseAnswer`); the button itself is silent.
+    playSound('eraseAnswer')
     const previous = committedAnswer
     clearAnswer(currentQuestion.id)
     setPending(tagPendingAnswer(currentQuestion, previous))
     setIsChangingAnswer(true)
+  }
+
+  // A flag pressed on the page's edge, or peeled off — from More or the `f` key.
+  function flagCurrent() {
+    if (!currentQuestion) return
+    playSound(flaggedIds.includes(currentQuestion.id) ? 'flagOff' : 'flagOn')
+    toggleFlag(currentQuestion.id)
   }
 
   // Show the explanation inline whenever the reader asked to see answers as they
@@ -646,6 +692,8 @@ export default function Quiz() {
 
   function handleTrySimilar() {
     if (!similar) return
+    // A fresh card slid off the pile, in place of the turn's `page`.
+    playSound('similarCard')
     queueQuestion(similar)
     moveScreen('turn', advanceQuestion)
   }
@@ -661,7 +709,22 @@ export default function Quiz() {
       }).length
       trackQuizCompleted({ mode, exam: storeQuestions[0]?.exam ?? 'Unknown', question_count: storeQuestions.length, correct_count: correctCount })
       trackReminderSession({ exam: storeQuestions[0]?.exam ?? 'Unknown', question_count: storeQuestions.length, correct_count: correctCount })
-      playSound('complete')
+      // A Practice Exam is handed in sealed in its envelope (`examSealed`), and
+      // a Fix these N quiz with nothing left to fix has the crumbs brushed off
+      // the page (`fixesCleared`); then the desk bell, as for every finish.
+      const grades = { ...manualGrades, ...essaySelfGrades }
+      const lead = mode === 'mock-exam'
+        ? 'examSealed'
+        : searchParams.get(FIX_PARAM) === '1' &&
+            storeQuestions.every(q => questionOutcome(q, responses[q.id]?.chosen, grades) === 'correct')
+          ? 'fixesCleared'
+          : null
+      if (lead) {
+        playSound(lead)
+        window.setTimeout(() => playSound('complete'), FINISH_LEAD_MS)
+      } else {
+        playSound('complete')
+      }
       // Persist essay self-grades collected on the reveal='end' self-grade screen
       // into the store (keyed `${id}__${label}`) so they're saved with the session
       // and shown on the /review end screen — otherwise they'd be lost.
@@ -848,7 +911,7 @@ export default function Quiz() {
         <SessionMoreMenu
           onClose={() => setShowMore(false)}
           flagged={isFlagged}
-          onFlag={() => toggleFlag(currentQuestion.id)}
+          onFlag={flagCurrent}
           onInfo={() => setShowQuestionInfo(true)}
           spreadsheet={sheetRow}
           soundOn={soundEnabled}
@@ -988,12 +1051,12 @@ export default function Quiz() {
           </Button>
         )}
         {isLocked && showExplanation && missed && similar && (
-          <Button variant="edge" size="main" onClick={handleTrySimilar} className={cn(FOOT_BUTTON, 'rise-in')}>
+          <Button variant="edge" size="main" onClick={handleTrySimilar} data-sound="none" className={cn(FOOT_BUTTON, 'rise-in')}>
             Try a similar one
           </Button>
         )}
         {isLocked && !showExplanation && (
-          <Button variant="edge" size="main" onClick={handleChangeAnswer} className={FOOT_BUTTON}>
+          <Button variant="edge" size="main" onClick={handleChangeAnswer} data-sound="none" className={FOOT_BUTTON}>
             Change Answer
           </Button>
         )}

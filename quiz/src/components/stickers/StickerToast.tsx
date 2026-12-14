@@ -41,7 +41,8 @@ export function StickerToast() {
 
   useEffect(() => {
     if (!current) return
-    playSound('collect')
+    // Peeled off its backing and rubbed down (`stickerPeel`).
+    playSound('stickerPeel')
     const t = window.setTimeout(() => setQueue(q => q.slice(1)), SHOWN_MS)
     return () => window.clearTimeout(t)
   }, [current])

@@ -2,6 +2,14 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, ChevronRight } from 'lucide-react'
 import { useToast, TOAST_DURATION_MS } from '@/hooks/useToast'
+import { msSinceSound, playSound } from '@/lib/soundEngine'
+
+/**
+ * A toast is a sticky note slapped on: unless the action it confirms has just
+ * sounded its own cue (a card filed into the deck), which already says it.
+ */
+const TOAST_COVERED_BY = ['addToDeck'] as const
+const COVER_MS = 400
 
 const pillClass =
   'toast-pop-in flex items-center gap-2 rounded-full bg-green-600 dark:bg-green-500 px-4 py-2 text-sm font-medium text-white shadow-lg'
@@ -17,6 +25,13 @@ const pillClass =
 export default function Toast() {
   const toast = useToast(s => s.toast)
   const dismissToast = useToast(s => s.dismissToast)
+
+  const toastId = toast?.id
+  useEffect(() => {
+    if (toastId === undefined) return
+    if (TOAST_COVERED_BY.some(cue => msSinceSound(cue) < COVER_MS)) return
+    playSound('stickyNote')
+  }, [toastId])
 
   useEffect(() => {
     if (!toast) return

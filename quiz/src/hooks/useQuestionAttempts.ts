@@ -12,7 +12,11 @@ export interface QuestionAttemptSummary {
   last_answered_at: string
 }
 
-export function useQuestionAttempts(): {
+/**
+ * `enabled` false fetches nothing: a surface that only sometimes needs the
+ * history (the question screen, for a quiz of past mistakes) passes it.
+ */
+export function useQuestionAttempts(enabled = true): {
   byQuestionId: Map<string, QuestionAttemptSummary>
   loading: boolean
   /** Whether attempt history is knowable at all. Responses live server-side, so
@@ -59,7 +63,7 @@ export function useQuestionAttempts(): {
       .finally(() => { if (!isStale()) setLoading(false) })
   }, [])
 
-  const userId = user?.id
+  const userId = enabled ? user?.id : undefined
   useEffect(() => {
     if (!userId) {
       setByQuestionId(new Map())

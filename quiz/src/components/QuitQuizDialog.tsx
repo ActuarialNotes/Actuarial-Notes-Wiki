@@ -32,7 +32,9 @@ export function QuitQuizDialog({ mode, onCancel, onConfirm, onFinish, onLater }:
           Keep going
         </Button>
         {onLater && (
-          <Button variant="edge" size="lg" className="h-[52px] w-full text-base" onClick={onLater}>
+          // A bookmark laid in and the book closed: the cue stands for the
+          // dialog closing and the page left.
+          <Button variant="edge" size="lg" className="h-[52px] w-full text-base" onClick={onLater} data-sound="quizBookmark" data-sound-covers>
             Come back later
           </Button>
         )}

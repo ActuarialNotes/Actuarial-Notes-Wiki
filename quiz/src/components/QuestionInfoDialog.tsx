@@ -17,6 +17,7 @@ import { factCheckBadge, formatCheckedDate } from '@/lib/verification'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
 import type { Question } from '@/lib/parser'
+import { playSound } from '@/lib/soundEngine'
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { ConceptPageIcon } from '@/components/ConceptPageIcon'
 
@@ -57,6 +58,14 @@ export function QuestionInfoDialog({
 }: QuestionInfoDialogProps) {
   const [showFactCheck, setShowFactCheck] = useState(false)
   const closeHost = useContext(ClosesForConcept)
+  // The sheet arrives as a library card pulled from its pocket (`infoCard`)
+  // rather than the overlay observer's plain `open`, so it opts out of that
+  // observer and sounds both ends itself.
+  useEffect(() => {
+    playSound('infoCard')
+    return () => playSound('close')
+  }, [])
+
   useEffect(() => {
     // The fact-check sheet opens on top of this one and binds Esc itself, so
     // this panel hands the keys over while it is up — otherwise one Esc closed
@@ -87,6 +96,7 @@ export function QuestionInfoDialog({
     <InfoSheet
       onClose={onClose}
       label="Question info"
+      sound="none"
       // z-[130], the record sheets' layer: a question list that opens this
       // can itself be a z-[130] modal (the concept questions modal, the
       // learning-progress modal), and a later sibling at the same layer
@@ -132,7 +142,7 @@ export function QuestionInfoDialog({
           <button
             type="button"
             onClick={() => setShowFactCheck(true)}
-            data-sound="tap"
+            data-sound="click"
             aria-label={`Fact check: ${factCheck.label}. ${factCheck.detail}`}
             className={GROUP_ACTION_ROW}
           >
@@ -235,7 +245,7 @@ function QuestionConcepts({
         type="button"
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
-        data-sound="tap"
+        data-sound="click"
         className={GROUP_ACTION_ROW}
       >
         <RowTile><BookOpen /></RowTile>
@@ -256,7 +266,7 @@ function QuestionConcepts({
           </>
         )
         return (
-          <button key={link} type="button" data-sound="tap" onClick={() => onRead(i)} className={cn(GROUP_ACTION_ROW, 'pl-6')}>
+          <button key={link} type="button" data-sound="click" onClick={() => onRead(i)} className={cn(GROUP_ACTION_ROW, 'pl-6')}>
             {body}
           </button>
         )

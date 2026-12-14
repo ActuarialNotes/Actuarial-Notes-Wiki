@@ -110,6 +110,7 @@ export function PlanSheet({
           variant="edge"
           className="w-full gap-2"
           data-testid="plan-refresh"
+          data-sound="planRefresh"
           onClick={onRefresh}
         >
           <RefreshCw className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />

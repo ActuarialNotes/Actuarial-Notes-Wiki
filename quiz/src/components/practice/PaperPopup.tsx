@@ -75,6 +75,7 @@ export function PaperPopup({
       onClose={onClose}
       startLabel={canStart ? `Start ${PRACTICE_EXAM_LABEL}` : undefined}
       onStart={onStart}
+      startSound="paperSeal"
     >
       {questionCount > 0 ? (
         <div className="flex items-baseline gap-2">

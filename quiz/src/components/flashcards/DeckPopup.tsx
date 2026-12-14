@@ -255,6 +255,8 @@ export function DeckPopup({
             type="button"
             onClick={() => { setEditing(v => !v); setConfirming(false) }}
             aria-pressed={editing}
+            // Edit picks the pencil up; Done keeps the latch's own cue.
+            data-sound={editing ? undefined : 'pencilUp'}
             data-testid="deck-edit"
             className={cn(
               'min-h-11 rounded-md text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',

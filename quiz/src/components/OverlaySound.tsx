@@ -87,7 +87,9 @@ export default function OverlaySound() {
       }
       const cue = overlayCue(arrived, left)
       if (!cue) return
-      if ((cue === 'close' || cue === 'lay' || cue === 'dismiss') && followUpsHeld()) return
+      // A moment with its own cue covers what it causes: a close after a
+      // removal, an arrival after a press marked `data-sound-covers`.
+      if (followUpsHeld()) return
       playSound(cue)
     })
     observer.observe(document.body, { childList: true, subtree: true })

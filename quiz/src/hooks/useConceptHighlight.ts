@@ -1,5 +1,6 @@
 import { useEffect, type RefObject } from 'react'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
+import { playSound } from '@/lib/soundEngine'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 
 /** The `data-wikiref` a rendered link to `ref` carries — what the highlight looks for. */
@@ -116,6 +117,9 @@ export function useConceptHighlight(
         const visibleHeight = effectiveBottom - stickyOffset
         const scrollBy = rect.top - stickyOffset - (visibleHeight / 2 - rect.height / 2)
         window.scrollBy({ top: scrollBy, behavior: 'smooth' })
+        // The page runs to the mention: a highlighter's felt tip. Only when it
+        // moves, so a step to a mention already on screen stays quiet.
+        playSound('highlightSwipe')
       }
     }
 

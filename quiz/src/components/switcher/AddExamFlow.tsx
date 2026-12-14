@@ -246,7 +246,14 @@ export function ExamDateStep({
 
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
 
-      <Button size="main" className="mt-auto w-full shrink-0" disabled={!ready || saving} onClick={confirm}>
+      <Button
+        size="main"
+        className="mt-auto w-full shrink-0"
+        disabled={!ready || saving}
+        onClick={confirm}
+        // A date set is a pin pushed into the calendar; "Not sure yet" is a plain press.
+        data-sound={date ? 'examDatePin' : undefined}
+      >
         {confirmLabel ?? (mode === 'add' ? `Add ${exam.name}` : 'Save date')}
       </Button>
     </div>

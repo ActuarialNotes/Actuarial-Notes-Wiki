@@ -451,6 +451,8 @@ function ReadStep({
                   type="button"
                   aria-pressed={row.read}
                   aria-label={`${row.title}: read`}
+                  // A reading marked read is a ribbon bookmark laid in.
+                  data-sound={row.read ? undefined : 'readingTick'}
                   onClick={() => onRead(row, !row.read)}
                   className="-mr-2 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl transition-colors hover:bg-foreground/10"
                 >

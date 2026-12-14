@@ -52,6 +52,7 @@ export function ExamSyllabusButton({
         ariaLabel="Official syllabus (PDF)"
         className={LABELLED_HEADER_BUTTON}
         shortLabel="Official syllabus"
+        sound="binderOpen"
       />
     )
   }
@@ -66,6 +67,7 @@ export function ExamSyllabusButton({
       // An Ink tool tile (style guide §7.0), like Info and Quiz beside it.
       className={inkToolTile(false, 'min-h-0 border-0 bg-transparent py-0 pt-0.5 shadow-none [&>svg]:h-[18px] [&>svg]:w-[18px] [&>svg]:text-current')}
       shortLabel="Syllabus"
+      sound="binderOpen"
     />
   )
 }

@@ -30,13 +30,13 @@ export function PracticeCount({ count, most, onChange }: { count: number; most: 
   )
   return (
     <div role="group" aria-label="How many questions" className="flex h-[58px] shrink-0 items-center overflow-hidden rounded-full border-[1.5px] border-foreground">
-      <button type="button" aria-label="One question fewer" disabled={count <= 1} onClick={() => onChange(count - 1)} className={cn(step, 'rounded-l-full')}>
+      <button type="button" aria-label="One question fewer" data-sound="countDown" disabled={count <= 1} onClick={() => onChange(count - 1)} className={cn(step, 'rounded-l-full')}>
         <Minus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
       </button>
       <span aria-live="polite" aria-label={`${count} questions`} className="min-w-[2.5ch] text-center text-[17px] font-bold tabular-nums">
         {count}
       </span>
-      <button type="button" aria-label="One question more" disabled={count >= most} onClick={() => onChange(count + 1)} className={cn(step, 'rounded-r-full')}>
+      <button type="button" aria-label="One question more" data-sound="countUp" disabled={count >= most} onClick={() => onChange(count + 1)} className={cn(step, 'rounded-r-full')}>
         <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
       </button>
     </div>

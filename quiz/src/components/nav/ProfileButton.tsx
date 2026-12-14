@@ -181,6 +181,8 @@ export function ProfileButton({ className }: { className?: string }) {
                     type="button"
                     role="radio"
                     aria-checked={theme === t.value}
+                    // The desk lamp switched; the theme already chosen is a plain press.
+                    data-sound={theme !== t.value ? 'lampSwitch' : undefined}
                     onClick={() => { if (theme !== t.value) toggleTheme() }}
                     className={cn(
                       'h-9 rounded-full px-3.5 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -197,6 +199,10 @@ export function ProfileButton({ className }: { className?: string }) {
                 type="button"
                 role="menuitem"
                 onClick={() => { close(); void signOut() }}
+                // The drawer locked behind you: it stands for the menu closing
+                // and the page move too.
+                data-sound="lockShut"
+                data-sound-covers=""
                 className={inkMenuDanger()}
               >
                 Sign out

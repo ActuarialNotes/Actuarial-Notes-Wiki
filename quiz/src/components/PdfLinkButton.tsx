@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { FileText } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import type { SoundEvent } from '@/lib/soundConfig'
 import { opensInReader } from '@/lib/examPdf'
 import { openPdfReader, type PdfReaderDoc } from '@/hooks/usePdfReader'
 import { GROUP_ACTION_ROW, RowChevron, RowTile } from '@/components/ui/infoRows'
@@ -76,6 +77,12 @@ interface PdfLinkButtonProps {
    * small tile, the label, "PDF" and a chevron, the row's full width.
    */
   variant?: 'button' | 'row'
+  /**
+   * The press's own cue, standing for the reader's arrival too (an exam's
+   * syllabus is a binder snapped open, `binderOpen`). Left out, the press
+   * clicks and the reader slides in with `open`.
+   */
+  sound?: SoundEvent
 }
 
 /** An unmodified left click — what the aria-label is written for. */
@@ -110,6 +117,7 @@ export function PdfLinkButton({
   className,
   shortLabel,
   variant = 'button',
+  sound,
 }: PdfLinkButtonProps) {
   // Whether *a* plain click would open here, for the label a screen reader
   // hears. The click itself re-decides with the modifiers it actually carries.
@@ -120,6 +128,8 @@ export function PdfLinkButton({
       target="_blank"
       rel="noreferrer"
       title={tooltip}
+      data-sound={sound}
+      data-sound-covers={sound ? '' : undefined}
       aria-label={ariaLabel ?? (readsHere ? `View ${label} (PDF)` : `Open ${label} (PDF)`)}
       onClick={e => {
         if (!opensInReader(url, e, linkOnly)) return

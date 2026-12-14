@@ -14,7 +14,8 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { ChoiceRow, SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
-import { playSound } from '@/lib/soundEngine'
+import { holdFollowUps, playSound } from '@/lib/soundEngine'
+import type { SoundEvent } from '@/lib/soundConfig'
 
 const FIELD = 'h-12 w-full rounded-[14px] border-[1.5px] border-border bg-ground px-3.5 text-base text-foreground focus-visible:border-foreground focus-visible:outline-none disabled:opacity-50'
 
@@ -208,15 +209,19 @@ export function ThemeRow({ theme, onToggle }: { theme: 'light' | 'dark'; onToggl
       value={theme}
       options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]}
       onChange={() => onToggle()}
+      sound="lampSwitch"
     />
   )
 }
 
 // ── Account ──────────────────────────────────────────────────────────────────
 
+/** How long a saved field's own cue covers its popup closing. */
+const SAVED_SOUND_COVERS_MS = 500
+
 /** One text field and Save: the name, or the email. */
 export function TextFieldSheet({
-  title, label, type = 'text', initial, autoComplete, note, saved, onSave, onClose,
+  title, label, type = 'text', initial, autoComplete, note, saved, onSave, onClose, savedSound,
 }: {
   title: string
   label: string
@@ -229,6 +234,8 @@ export function TextFieldSheet({
   saved?: (value: string) => string
   onSave: (value: string) => Promise<boolean>
   onClose: () => void
+  /** Heard once the change is saved, standing for the popup closing too. */
+  savedSound?: SoundEvent
 }) {
   const titleId = useId()
   const [value, setValue] = useState(initial)
@@ -244,8 +251,15 @@ export function TextFieldSheet({
     setFailed(false)
     const ok = await onSave(next)
     setBusy(false)
-    if (!ok) setFailed(true)
-    else if (saved) setDone(saved(next))
+    if (!ok) {
+      setFailed(true)
+      return
+    }
+    if (savedSound) {
+      playSound(savedSound)
+      holdFollowUps(SAVED_SOUND_COVERS_MS)
+    }
+    if (saved) setDone(saved(next))
     else onClose()
   }
 

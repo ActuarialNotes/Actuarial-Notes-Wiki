@@ -20,6 +20,7 @@ import { afterReadingLine, reasonOf, tutorSays, type TutorAct, type TutorLine } 
 import { pickItem } from '@/lib/tutor/scheduler'
 import { elapsedDays, type Confidence } from '@/lib/tutor/memory'
 import { tutorCharacter } from '@/lib/tutor/character'
+import { playSound } from '@/lib/soundEngine'
 
 // The Tutor, running (docs/tutor.md): the reader's own character in the
 // corner — the one they dress in the Gem Shop. Tapped, it says one thing about
@@ -127,6 +128,9 @@ export default function TutorApp() {
     })
     if (!offer) return
     useTutorStore.getState().showBubble(offer)
+    // Speaking unasked: two light taps on the shoulder. `nextOffer` has already
+    // kept the quiet rules, so this sounds only when the bubble is drawn.
+    playSound('shoulderTap')
     trackTutorOffer({ kind: offer.kind, exam: exam.label, response: 'shown' })
     setLeftPage(null)
   }, [tick, leftPage, engine.ready, engine.model, engine.phase, settings.quiet, settings.hidden, quietSurface, panelOpen, bubble, servable, exam.label])

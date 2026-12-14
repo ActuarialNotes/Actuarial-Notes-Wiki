@@ -192,11 +192,12 @@ function loudness(recipe: SoundRecipe): number {
 }
 
 /**
- * The two cues allowed to be bright: the gems' glass beads and the desk bell
- * at the end of a session. Both come once a session at most, which is what
- * buys them the metal everything else is kept from.
+ * The cues allowed to be bright: the gems' glass beads, the desk bell at the
+ * end of a session, and Concept Craft's gold and silver medals (the bell, once
+ * a board). Each comes once a session at most, which is what buys them the
+ * metal everything else is kept from.
  */
-const BRIGHT = ['reward', 'complete'] as const
+const BRIGHT = ['reward', 'complete', 'medalGold', 'medalSilver'] as const
 const isBright = (event: string) => (BRIGHT as readonly string[]).includes(event)
 
 // Printed with SOUND_LEVELS=1, for tuning the catalogue by numbers.

@@ -41,7 +41,7 @@ export function PageStackBar({ entry, onOpen, onClose, above }: PageStackBarProp
     >
       <button
         type="button"
-        data-sound="page"
+        data-sound="pageCrease"
         onClick={onOpen}
         title={entry.name}
         aria-label={`Open ${entry.name}`}

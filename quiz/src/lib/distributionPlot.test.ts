@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { createRng } from '@/lib/distributionMath'
 import { DISTRIBUTIONS, defaultParams } from '@/lib/distributions'
 import {
+  isSliderDetent,
   binSamples,
   buildContinuousCurve,
   buildMassPoints,
@@ -204,5 +205,14 @@ describe('formatKpi', () => {
   it('goes exponential before the tile overflows', () => {
     expect(formatKpi(4e7)).toBe('4.0e+7')
     expect(formatKpi(NaN)).toBe('—')
+  })
+})
+
+describe('isSliderDetent', () => {
+  it('is a 1, 2 or 5 times a power of ten', () => {
+    for (const v of [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100]) expect(isSliderDetent(v), String(v)).toBe(true)
+  })
+  it('is nothing between them, and nothing at zero or below', () => {
+    for (const v of [0, -1, 0.3, 1.5, 3, 4, 7, 15, 0.25, NaN]) expect(isSliderDetent(v), String(v)).toBe(false)
   })
 })

@@ -10,6 +10,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
 import { revealProps } from '@/lib/doneReveal'
+import { playSound } from '@/lib/soundEngine'
 import { dayTitle, weekSummary, type WeekDay } from '@/lib/todaySession'
 import type { PlanShare } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
@@ -129,7 +130,12 @@ export function WeekRow({
         data-testid="today-week"
         onScroll={e => {
           const el = e.currentTarget
-          if (el.clientWidth > 0) setShown(Math.round(el.scrollLeft / el.clientWidth))
+          if (el.clientWidth <= 0) return
+          // A week settling into view is a desk calendar's page flipped
+          // (`weekFlip`); the arrows stay silent and let the flip speak.
+          const next = Math.round(el.scrollLeft / el.clientWidth)
+          if (next !== shown) playSound('weekFlip')
+          setShown(next)
         }}
         className="flex min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:w-[340px] lg:flex-none [&::-webkit-scrollbar]:hidden"
       >
@@ -158,6 +164,7 @@ export function WeekRow({
                   type="button"
                   onClick={() => onSelect(d.day)}
                   aria-pressed={d.day === selected}
+                  data-sound="dayPick"
                   aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}${off ? ', study vacation' : ''}${isExam ? ', exam day' : ''}${isReady ? ', ready by' : ''}`}
                   title={isExam ? 'Exam day' : isReady ? 'Ready by' : undefined}
                   data-vacation={off ? '' : undefined}
@@ -223,6 +230,7 @@ function WeekStep({ label, disabled, onClick, children }: { label: string; disab
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
+      data-sound="none"
       className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-30 disabled:hover:bg-transparent"
     >
       {children}

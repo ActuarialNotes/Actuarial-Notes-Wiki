@@ -439,7 +439,10 @@ function SubWorkflowView({
       </ol>
       <button
         type="button"
+        // Into a sub-workflow: a manila folder's flap, standing in for the page move it makes.
         onClick={onOpen}
+        data-sound="folderFlap"
+        data-sound-covers
         className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-base font-semibold text-primary-foreground shadow-[var(--shadow-card)] transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         data-testid="workflow-open-sub"
       >
@@ -713,6 +716,8 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
     const next = { ...map }
     if (value) next[key] = value
     else delete next[key]
+    // A column mapped onto an input: a card punched. Unmapping is a plain pick.
+    if (value) playSound('cardPunch')
     onChange(next)
   }
   // A table whose first column labels its rows (a source's coverages) offers

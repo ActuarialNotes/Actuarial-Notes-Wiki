@@ -280,6 +280,7 @@ export function ReportView({
                     type="button"
                     disabled={used}
                     onClick={() => attach(f.path)}
+                    data-sound="paperclip"
                     className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-accent disabled:opacity-40"
                   >
                     {appendixKind(f.path) === 'image' ? <FileImage className="h-4 w-4 text-muted-foreground" /> : <Table2 className="h-4 w-4 text-muted-foreground" />}

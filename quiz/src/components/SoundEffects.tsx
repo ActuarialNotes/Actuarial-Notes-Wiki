@@ -30,6 +30,13 @@ const INTERACTIVE_SELECTOR = 'a, button, summary, input, textarea, select, [role
 const LAUNCH_COVERS_NAVIGATION_MS = 1400
 
 /**
+ * The cues that launch a quiz: `begin`, and the desk's own launches that
+ * stand in for it — a past paper's seal broken, questions drawn at random,
+ * the hand-picked ones squared and banded. Each covers the move it causes.
+ */
+const LAUNCH_CUES = ['begin', 'paperSeal', 'diceDraw', 'cardsBanded'] as const
+
+/**
  * How long after a touch press the click it produces is ignored. The pointer
  * pass already sounded that press; browsers disagree about the `detail` on a
  * click synthesised from a tap, so the keyboard path is closed for a moment
@@ -118,6 +125,10 @@ export default function SoundEffects() {
       // Removing something is the moment: the menu or sheet it closes and the
       // page it leaves don't need a cue of their own.
       if (event === 'discard') holdFollowUps(MOMENT_COVERS_MS)
+      // So is a press marked `data-sound-covers`: its own cue stands for the
+      // sheet or reader it opens (a binder opened, a ledger laid open), so
+      // that overlay's arrival stays quiet.
+      else if (event && target?.closest('[data-sound-covers]')) holdFollowUps(MOMENT_COVERS_MS)
       return event !== null
     }
 
@@ -208,7 +219,7 @@ export default function SoundEffects() {
     const from = lastSoundedPath
     lastSoundedPath = path
     if (from === null) return
-    if (msSinceSound('begin') < LAUNCH_COVERS_NAVIGATION_MS) return
+    if (LAUNCH_CUES.some(cue => msSinceSound(cue) < LAUNCH_COVERS_NAVIGATION_MS)) return
     if (followUpsHeld()) return
     const cue = routeCue(paperMove(from, path, effectiveAction(action, location.state)))
     if (cue) playSound(cue)

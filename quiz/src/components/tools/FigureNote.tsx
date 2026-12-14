@@ -75,7 +75,7 @@ export function FigureDetails({
         </p>
       )}
       <div className="flex gap-2">
-        {onUse && <button type="button" onClick={onUse} className={SOLID}>Use {printedFigure(figure)}</button>}
+        {onUse && <button type="button" onClick={onUse} data-sound="ledgerTab" className={SOLID}>Use {printedFigure(figure)}</button>}
         <button type="button" onClick={() => readFigure(figure)} className={GHOST}>{readLabel(figure.locator)}</button>
       </div>
     </div>

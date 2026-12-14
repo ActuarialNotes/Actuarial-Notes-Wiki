@@ -761,7 +761,7 @@ export default function Search() {
                 >
                   Clear
                 </button>
-                <Button size="main" data-sound="begin" onClick={() => startPractice(pickedList)} className="min-w-0 flex-1 rounded-full">
+                <Button size="main" data-sound="cardsBanded" onClick={() => startPractice(pickedList)} className="min-w-0 flex-1 rounded-full">
                   <Play className="h-[18px] w-[18px] shrink-0 fill-current" aria-hidden="true" />
                   <span className="truncate">Practice {pickedList.length} picked</span>
                 </Button>
@@ -775,7 +775,7 @@ export default function Search() {
                     onChange={setChosenCount}
                   />
                 )}
-                <Button size="main" data-sound="begin" onClick={() => startPractice(drawIds(results.questions, count))} className="min-w-0 flex-1 rounded-full">
+                <Button size="main" data-sound={count < found ? 'diceDraw' : 'begin'} onClick={() => startPractice(drawIds(results.questions, count))} className="min-w-0 flex-1 rounded-full">
                   <Play className="h-[18px] w-[18px] shrink-0 fill-current" aria-hidden="true" />
                   <span className="truncate">
                     {found === 1
@@ -884,6 +884,7 @@ function ExamRow({ result, query }: { result: ExamResult; query: string }) {
         to={wikiRoute({ kind: 'exam', name: item.name })}
         state={FROM_SEARCH}
         data-result
+        data-sound="resultPull"
         className={cn('flex min-h-14 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}
       >
         <GraduationCap className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
@@ -939,7 +940,7 @@ function ToolRow({ result, query }: { result: ToolResult; query: string }) {
   const { tool } = result
   return (
     <li className={ROW_RULE} data-flip={`tool:${tool.id}`}>
-      <Link to={tool.path} data-result className={cn('flex min-h-14 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
+      <Link to={tool.path} data-result data-sound="resultPull" className={cn('flex min-h-14 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
         <Calculator className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[16px] font-semibold leading-snug">{highlightMatch(tool.name, query, INK_MARK)}</span>
@@ -957,7 +958,7 @@ function PageRow({ page, query }: { page: AppPage; query: string }) {
   const where = place && place !== page.label ? place : null
   return (
     <li className={ROW_RULE} data-flip={`page:${page.to}`}>
-      <Link to={page.to} data-result className={cn('flex min-h-12 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
+      <Link to={page.to} data-result data-sound="resultPull" className={cn('flex min-h-12 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
         <LayoutGrid className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[16px] font-semibold leading-snug">{highlightMatch(page.label, query, INK_MARK)}</span>

@@ -171,6 +171,8 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
             <li key={`${c.kind}-${c.name}`} className={cn('flex min-h-12 items-center gap-1 rounded-xl', i === current && 'bg-muted')}>
               <button
                 type="button"
+                // The tape run forward (or back) to another clip.
+                data-sound={i === current ? undefined : 'tapeSkip'}
                 onClick={() => goToChapter(i)}
                 disabled={!ready}
                 aria-current={i === current ? 'true' : undefined}

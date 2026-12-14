@@ -58,6 +58,55 @@ export function orderBySteps<Q extends { id: string }>(
   return { questions: ordered, steps: ordered.map(q => steps[q.id]) }
 }
 
+/**
+ * The address flag a quiz of past mistakes is launched with (the results
+ * screen's Fix these N), so every question in it is a mistake being fixed.
+ */
+export const FIX_PARAM = 'fix'
+
+/**
+ * Is the question at `index` a past mistake tried again: in the Fix mistakes
+ * step of today's session, or anywhere in a quiz launched as a fix? A right
+ * answer to one is scribbled over before it is ticked (the `fix` cue).
+ */
+export function isFixAttempt(
+  steps: readonly StepKind[] | null | undefined,
+  index: number,
+  params: { get(name: string): string | null },
+): boolean {
+  return steps?.[index] === 'fix' || params.get(FIX_PARAM) === '1'
+}
+
+/**
+ * Is any question of this quiz a fix: a session with a Fix mistakes step, or
+ * a quiz launched as a fix? Only then does the page need the answer history.
+ */
+export function isFixQuiz(
+  steps: readonly StepKind[] | null | undefined,
+  params: { get(name: string): string | null },
+): boolean {
+  return !!steps?.includes('fix') || params.get(FIX_PARAM) === '1'
+}
+
+/**
+ * The scribble a fix gets: `fixAgain`, crossed out twice, for a question
+ * missed more than once before (Analytics' "Missed more than once"), else
+ * `fix`. With no history known, `fix`.
+ */
+export function fixCue(history: { attempt_count: number; correct_count: number } | undefined): 'fix' | 'fixAgain' {
+  if (!history) return 'fix'
+  return history.attempt_count - history.correct_count >= 2 ? 'fixAgain' : 'fix'
+}
+
+/**
+ * Does moving on from the question at `index` finish the Fix mistakes step:
+ * it is the step's last question and another step follows it?
+ */
+export function leavesFixStep(steps: readonly StepKind[] | null | undefined, index: number): boolean {
+  if (!steps || steps[index] !== 'fix') return false
+  return index + 1 < steps.length && steps[index + 1] !== 'fix'
+}
+
 // ── The hand-off ─────────────────────────────────────────────────────────────
 
 export const QUIZ_STEPS_KEY = 'actuarial_quiz_steps'

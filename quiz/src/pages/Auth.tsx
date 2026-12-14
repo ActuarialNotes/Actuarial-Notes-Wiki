@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { authErrorMessage } from '@/lib/authMessages'
 import { supabase } from '@/lib/supabase'
 import { identifyUser, trackLogin, trackSignup } from '@/lib/analytics'
+import { holdFollowUps, playSound } from '@/lib/soundEngine'
 import { useAuth } from '@/hooks/useAuth'
 import { AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -16,6 +17,9 @@ interface LocationState {
   /** Open on the sign-up form (the guest save prompt's "Create an account"). */
   mode?: Mode
 }
+
+/** How long signing in's own cue covers the page move it makes. */
+const SIGN_IN_COVERS_MS = 800
 
 export default function Auth() {
   const navigate = useNavigate()
@@ -75,6 +79,10 @@ export default function Auth() {
         // Identify before the event, so the login carries the account's user_id.
         identifyUser(data.user)
         trackLogin('password')
+        // The key turned in the drawer's lock (`lockOpen`), and the page move
+        // that follows doesn't need a cue of its own.
+        playSound('lockOpen')
+        holdFollowUps(SIGN_IN_COVERS_MS)
         // Let the useEffect above handle the transition: in popup mode it posts
         // the session to window.opener and closes; otherwise it navigates to returnTo.
       } else {

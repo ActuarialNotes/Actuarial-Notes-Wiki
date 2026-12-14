@@ -172,7 +172,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
               >
                 Clear
               </button>
-              <Button size="main" data-sound="begin" onClick={() => startPractice(pickedList)} className="min-w-0 flex-1 rounded-full">
+              <Button size="main" data-sound="cardsBanded" onClick={() => startPractice(pickedList)} className="min-w-0 flex-1 rounded-full">
                 <Play className="h-[18px] w-[18px] shrink-0 fill-current" aria-hidden="true" />
                 <span className="truncate">Practice {pickedList.length} picked</span>
               </Button>
@@ -182,7 +182,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
               {found > 1 && (
                 <PracticeCount count={count} most={Math.min(found, PRACTICE_LIMIT)} onChange={setChosenCount} />
               )}
-              <Button size="main" data-sound="begin" onClick={() => startPractice(drawIds(results, count))} className="min-w-0 flex-1 rounded-full">
+              <Button size="main" data-sound={count < found ? 'diceDraw' : 'begin'} onClick={() => startPractice(drawIds(results, count))} className="min-w-0 flex-1 rounded-full">
                 <Play className="h-[18px] w-[18px] shrink-0 fill-current" aria-hidden="true" />
                 <span className="truncate">
                   {found === 1

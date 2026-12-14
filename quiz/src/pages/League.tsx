@@ -10,7 +10,7 @@
 // docs/community-strategy.md): what a league will be and the live classes taken
 // through it, with no way to join. Everything below it stays compiled.
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { ArrowDown, ArrowUp, ChevronDown, Loader2 } from 'lucide-react'
 import { Notice } from '@/components/ui/Notice'
@@ -20,6 +20,7 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { usePageLabel } from '@/hooks/useBack'
 import { LEAGUES_ENABLED, LEAGUES_OPEN } from '@/lib/featureFlags'
 import { COHORT_CAP } from '@/lib/leagues'
+import { playSound } from '@/lib/soundEngine'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { SETTINGS_PATH, YOU_PATH, leagueResultLine, leagueTable, readerName, weekLeftLabel } from '@/lib/you'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
@@ -41,6 +42,24 @@ function resultAcknowledged(exam: string, week: string): boolean {
 }
 function acknowledgeResult(exam: string, week: string): void {
   try { localStorage.setItem(`${RESULT_ACK_PREFIX}${exam}_${week}`, '1') } catch { /* quota exceeded */ }
+}
+
+const PENNANT_PREFIX = 'actuarial_league_pennant_'
+
+/**
+ * A promotion heard once (`pennant`), the first time its week's result is
+ * shown. A relegation or a week held stays silent, as every setback does.
+ */
+function PromotionSound({ exam, week }: { exam: string; week: string }) {
+  useEffect(() => {
+    const key = `${PENNANT_PREFIX}${exam}_${week}`
+    try {
+      if (localStorage.getItem(key) === '1') return
+      localStorage.setItem(key, '1')
+    } catch { /* private window: play it anyway */ }
+    playSound('pennant')
+  }, [exam, week])
+  return null
 }
 
 const LINE_LABEL = { promoted: 'Promoted', relegated: 'Relegated' } as const
@@ -147,7 +166,7 @@ export default function League() {
             Your league sees this name and character, and your XP for the week. It never sees your email or what you
             study. Leaving deletes all three.
           </p>
-          <Button size="main" className="w-full" disabled={busy} onClick={() => void join()} data-testid="league-join">
+          <Button size="main" className="w-full" disabled={busy} onClick={() => void join()} data-testid="league-join" data-sound="nameCard">
             {busy ? 'Joining…' : 'Join the league'}
           </Button>
         </div>
@@ -165,6 +184,7 @@ export default function League() {
             onDismiss={() => { acknowledgeResult(examKey, result.week); setDismissedWeek(result.week) }}
           />
         )}
+        {result?.result === 'promoted' && examKey && <PromotionSound exam={examKey} week={result.week} />}
         {entries.length === 0 ? (
           <p className="px-5 pt-5 text-[17px] leading-normal">
             Nobody else is in your {league.tier.label} league yet. The table fills as students join this week.

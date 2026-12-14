@@ -73,6 +73,8 @@ export function SessionMoreMenu({
           icon={flagged ? <BookmarkCheck className={icon} /> : <Bookmark className={icon} />}
           label={flagged ? 'Remove flag' : 'Flag question'}
           aria-pressed={flagged}
+          // The flag's own cue (a tab pressed on, or peeled off) is played by the page.
+          data-sound="none"
           onClick={then(onFlag)}
         />
         <Row icon={<Info className={icon} />} label="Question info" onClick={then(onInfo)} />
@@ -90,6 +92,7 @@ export function SessionMoreMenu({
             icon={<Sheet className={icon} />}
             label={spreadsheet.open ? 'Close the spreadsheet' : 'Open in spreadsheet'}
             aria-pressed={spreadsheet.open}
+            data-sound={spreadsheet.open ? undefined : 'ledgerOpen'}
             onClick={then(spreadsheet.onToggle)}
           />
         )}

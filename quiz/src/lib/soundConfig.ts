@@ -27,7 +27,11 @@
  *   • Nothing plays the same twice (`playVariation`).
  */
 
+import { DESK_RECIPES, type DeskSound } from './soundDesk'
+
 export type SoundEvent =
+  // — the desk's small sounds, one per moment (lib/soundDesk.ts) —
+  | DeskSound
   // — interface —
   /** Generic press: any button, link or menu item. Light — no low body. */
   | 'click'
@@ -111,6 +115,11 @@ export type SoundEvent =
   // — reward —
   /** The friendly two-note arpeggio: a right answer, anywhere. */
   | 'correct'
+  /**
+   * A past mistake answered right (Fix mistakes, Fix these N): the old answer
+   * scribbled out in pencil, scritch-scratch, before `correct` marks the new one.
+   */
+  | 'fix'
   /** A card is filed into the study deck (no ceremony — that's `collect`). */
   | 'addToDeck'
   /** A flashcard lands in the deck via the collect ceremony. */
@@ -1235,6 +1244,25 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     ],
     tones: [...bar(G4, { at: 0.1, dur: 0.4, gain: 0.5 })],
   },
+  fix: {
+    // A mistake put right: the old answer scribbled out in pencil before the
+    // new one is ticked. Scritch — three quick strokes back and forth, the
+    // lead rising as it is pushed and falling as it is pulled — then scratch,
+    // one longer stroke across the lot. All paper and graphite, no note: the
+    // note is `correct`'s, which follows it (`FIX_LEAD_MS`) and keeps the
+    // run's climb going. Never played for a miss — a mistake is still silent.
+    gain: 0.55,
+    throttleMs: 300,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.035, from: 2400, to: 3600, type: 'bandpass', q: 1.5, gain: 0.3, swell: 0.15 },
+      { at: 0.045, dur: 0.035, from: 3600, to: 2300, type: 'bandpass', q: 1.5, gain: 0.27, swell: 0.15 },
+      { at: 0.09, dur: 0.035, from: 2500, to: 3800, type: 'bandpass', q: 1.5, gain: 0.29, swell: 0.15 },
+      // The grain of the paper under the lead: a dry rasp riding the strokes.
+      { at: 0, dur: 0.13, from: 5200, type: 'highpass', gain: 0.07, swell: 0.1 },
+      { at: 0.16, dur: 0.11, from: 3900, to: 1900, type: 'bandpass', q: 1.2, gain: 0.34, swell: 0.25 },
+    ],
+  },
   addToDeck: {
     // A card filed into the study deck: the card set down on the pile and one
     // small wooden note. Lighter than `collect`, which is the ceremony.
@@ -1452,6 +1480,9 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
 
   // ---- Quiz Battle --------------------------------------------------------
   ...BATTLE_RECIPES,
+
+  // ---- the desk's small sounds (docs/sound-ideas.md) ----------------------
+  ...DESK_RECIPES,
 }
 
 /**
@@ -1461,6 +1492,12 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
  * Anything left out uses the synthesized recipe above.
  */
 export const SOUND_PATHS: Partial<Record<SoundEvent, string>> = {}
+
+/**
+ * How long `fix`'s scribble runs before `correct` lands on it, in ms: the
+ * scratch is a slip of paper, and the right answer is ticked once it is done.
+ */
+export const FIX_LEAD_MS = 250
 
 /** Default master volume (0–1) before the user touches the slider. */
 export const DEFAULT_VOLUME = 0.6

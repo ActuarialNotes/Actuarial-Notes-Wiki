@@ -82,6 +82,9 @@ export function VacationSheet({
                 aria-pressed={on}
                 aria-label={`${weekdayName(n)}s off`}
                 onClick={() => { setWeekdays(w => toggleRestWeekday(w, n)); setChanged(true) }}
+                // Booking a day off is a sticky note pressed on the calendar;
+                // taking it back is a plain press.
+                data-sound={on ? undefined : 'dayOff'}
                 data-testid={`vacation-weekday-${n}`}
                 className={cn(
                   'flex h-10 min-w-0 flex-1 items-center justify-center rounded-full text-sm',
@@ -200,6 +203,7 @@ function VacationCalendar({
               onClick={() => onToggle(cell.key)}
               disabled={outside}
               aria-pressed={picked}
+              data-sound={picked ? undefined : 'dayOff'}
               aria-label={`${new Date(`${cell.key}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}${weekly ? ', off every week' : ''}`}
               data-day={cell.key}
               className={cn(

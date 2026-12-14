@@ -261,7 +261,7 @@ export function ExamStatusBanner({ status }: { status: ExamStatus }) {
           type="button"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
-          data-sound="tap"
+          data-sound="click"
           className="flex w-full items-center justify-center gap-1.5 border-t border-border px-4 py-2 text-[13px] font-semibold leading-snug text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <BadgeInfo className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

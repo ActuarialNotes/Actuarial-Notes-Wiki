@@ -151,6 +151,8 @@ export function ListenView({ markdown, recordingFor }: Props) {
           </button>
           <button
             type="button"
+            // A pocket recorder's key: pressed down to play, popping up to pause.
+            data-sound={playing ? 'listenPause' : 'listenPlay'}
             onClick={press(onToggle)}
             className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-foreground text-foreground transition-colors hover:bg-foreground/10"
             title={playing ? 'Pause' : status === 'paused' ? 'Resume' : 'Play'}

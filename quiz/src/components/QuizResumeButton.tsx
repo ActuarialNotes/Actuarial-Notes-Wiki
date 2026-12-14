@@ -114,7 +114,8 @@ export function QuizResumeButton() {
             >
               Leave
             </Button>
-            <Button ref={returnRef} size="sm" onClick={handleReturn}>
+            {/* The book opened at its bookmark, standing for the move back to the quiz. */}
+            <Button ref={returnRef} size="sm" onClick={handleReturn} data-sound="quizResume" data-sound-covers>
               Return
             </Button>
           </div>

@@ -42,7 +42,9 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    (`bar`): round, short, nothing sustained above 1 kHz, in a small room. The
    gems (`reward`, glass beads in a dish) and a finished session
    (`complete`, the brass desk bell) are the only metal, and the only cues
-   allowed to be bright, because they come once a session. Bell partials
+   allowed to be bright, because they come once a session; Concept Craft's
+   gold and silver medals (`medalGold`, `medalSilver`) ring the same bell,
+   once a board. Bell partials
    (`BELL_PARTIALS`: 2, 2.76, 5.4) appear nowhere else.
 7. **A right answer is marked, then praised.** `correct` is the pencil tick,
    then one wooden note. One note, not two: it fires forty times a session.
@@ -53,7 +55,9 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    does instead is end the `correct` climb: the next right answer comes back
    at the pitch the run started from. A quiz run with the answers held back
    for /review (reveal `'end'`) plays no `correct` either; `pages/Quiz.tsx`
-   gates it on the reveal.
+   gates it on the reveal. A mistake *fixed* is the one place a past miss is
+   heard: `fix` scribbles the old answer out before `correct` ticks the new
+   one, and only once it is right.
 9. **Loudness is the hierarchy, measured as it is heard.** `correct` fires
    forty times to `complete`'s one, so it sits under the ceremonies; the
    interface sits under `correct`; `ruffle` sits under everything it repeats
@@ -331,6 +335,7 @@ rather than bunching notes together.
 | `shuffle` | Riffling the flashcard deck into a new order |
 | `fileAway` | One finished card going green and collapsing into itself during "Clear Completed Flashcards". Climbs across the sweep — see "The combo" |
 | `correct` | A right answer in a run: quiz, flashcard "Got it". Climbs endlessly across a run — see "The combo". Not the collect check — see "Collecting a card" |
+| `fix` | A past mistake answered right: a question in the Fix mistakes step of Today's session, or in a quiz launched from the results' **Fix these N** or a Practice Exam debrief's section (`fix=1`, `isFixAttempt` in `lib/sessionSteps.ts`). The old answer scribbled out in pencil — scritch, three quick strokes, then scratch, one long one — and `correct` lands `FIX_LEAD_MS` later, still climbing the run. Only where `correct` would play: revealed answers, never a miss |
 | `addToDeck` | A card filed into the study deck ("Add to Flashcards") |
 | `collect` | A flashcard landing in the deck via the collect ceremony — a lone card; in a grid of several, each landing is a `levelUpStep` rung |
 | `levelUp` | A concept climbing the mastery ladder — a lone one, on the quiz-completion ceremony |
@@ -343,6 +348,8 @@ rather than bunching notes together.
 | `launch` | The *second* Start Quiz, on the pre-quiz collect gate: the press that puts a question on screen. Finishes `begin`'s phrase |
 | `study` | Opening the flashcard study view: the Study toggle, a card's "Study" action, "Study again" |
 | `buzz` · `countIn` · `go` · `lockIn` · `opponentIn` · `steal` · `clockTick` · `reaction` · `matchFound` | Quiz Battle's own cues — see "Quiz Battle" below. `clockTick` also sounds once as a Practice Exam's timer turns amber |
+
+The desk's hundred small sounds, one per moment (a stamp on a date, an adding machine when a tool's answer settles, a sticker peeled), are listed with their cue names in [sound-ideas.md](sound-ideas.md); their recipes are `lib/soundDesk.ts`.
 
 Some cues are reused for moments outside their family: `page` turns a quiz's
 question (Next, the arrow keys and a swipe alike) and chooses an exam in the

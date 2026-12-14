@@ -19,7 +19,7 @@ export function FigureHideButton({ label, onHide }: { label: string; onHide: () 
   return (
     <button
       type="button"
-      data-sound="toggleOff"
+      data-sound="figureHide"
       onClick={onHide}
       className="absolute right-2 top-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`Hide ${label}`}
@@ -43,7 +43,7 @@ export function FigureFoldedRow({
   return (
     <button
       type="button"
-      data-sound="toggleOn"
+      data-sound="figureShow"
       onClick={onShow}
       className="flex w-full items-center gap-3 rounded-xl border border-border px-3 py-2 text-left transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`Show ${label}`}

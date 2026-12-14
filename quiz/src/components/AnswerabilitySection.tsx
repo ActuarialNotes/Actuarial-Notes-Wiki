@@ -157,7 +157,7 @@ function EventRow({ event }: { event: AnswerabilityEvent }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        data-sound="tap"
+        data-sound="click"
         className={cn('flex w-full items-center gap-2.5 px-3 py-3 text-left transition-colors hover:bg-foreground/10', ROW_FOCUS)}
       >
         <span className={cn('min-w-0 flex-1 text-sm tabular-nums', open && 'font-medium')}>

@@ -219,6 +219,9 @@ export default function Settings() {
               variant="edge"
               className="h-[52px] w-full text-base"
               onClick={() => { void signOut(); navigate('/') }}
+              // The drawer locked behind you, standing for the page move too.
+              data-sound="lockShut"
+              data-sound-covers=""
             >
               Sign out
             </Button>
@@ -260,6 +263,7 @@ export default function Settings() {
           autoComplete="nickname"
           note="A league you’ve joined shows the name you had when you joined it."
           onSave={value => updateProfile({ displayName: value })}
+          savedSound="signature"
           onClose={close}
         />
       )}

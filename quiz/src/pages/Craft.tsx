@@ -49,7 +49,8 @@ import {
 } from '@/lib/conceptCraft'
 import { MIN_STRENGTH, STRENGTH_TIERS, type Connection, type GraphQuestion } from '@/lib/conceptGraph'
 import { relationOf, relationSentence, type Placement, type Relation, type WrittenRelations } from '@/lib/conceptRelations'
-import { medalPlan, medalStanding, medalsWon, type MedalProgress } from '@/lib/craftMedals'
+import { medalPlan, medalStanding, medalsWon, type MedalId, type MedalProgress } from '@/lib/craftMedals'
+import type { SoundEvent } from '@/lib/soundConfig'
 import writtenRelations from '@/data/craftRelations.json'
 import { examAccentStyle } from '@/lib/examColors'
 import { installWikiBundle } from '@/lib/wikiBundle'
@@ -406,12 +407,18 @@ function CraftPlay({
     const completed = packs.filter((_, i) => done(packGraphs[i], after) && !done(packGraphs[i], before))
     const topic = packOf(connection.key)
     for (const t of completed) trackCraftTopicCompleted({ exam: t.exam, topic: t.id })
-    if (completed.length > 0 || won.length > 0) {
+    if (won.length > 0) {
+      // A medal won: the best of them, once (`won` is gold first). Gold and
+      // silver are the brass bell, the only metal outside the session's end.
+      play(MEDAL_SOUND[won[0].id])
+    } else if (completed.length > 0) {
       play('complete')
     } else {
       // A card landing is `collect`; a line the notes draw, a right answer; a
       // faint inferred one, barely a click.
       play(made.length > 0 ? 'collect' : connection.strength >= MIN_STRENGTH ? 'correct' : 'select')
+      // …then the points popping off the line, as the number swells (craft-score-pop).
+      window.setTimeout(() => play('bubblePop'), POINTS_POP_MS)
     }
     // What it scored and what it says, in one line; the map is the rest.
     const sentence = relationSentence(relate(connection))
@@ -665,7 +672,7 @@ function CraftPlay({
             <ControlGroup>
               <MapButton label="Zoom in" onClick={() => boardRef.current?.zoom(1.25)}><ZoomIn className="h-6 w-6" /></MapButton>
               <MapButton label="Zoom out" onClick={() => boardRef.current?.zoom(0.8)}><ZoomOut className="h-6 w-6" /></MapButton>
-              <MapButton label="Fit the board" onClick={() => boardRef.current?.fit()}><Maximize className="h-6 w-6" /></MapButton>
+              <MapButton label="Fit the board" data-sound="chairBack" onClick={() => boardRef.current?.fit()}><Maximize className="h-6 w-6" /></MapButton>
             </ControlGroup>
           )}
           {/* The packs open upwards from the +, over the board. */}
@@ -776,6 +783,12 @@ function BoardHeader({ tally, scoreboard = null }: { tally: TopicTally | null; s
     </header>
   )
 }
+
+/** The cue for each medal won: the bell for gold and silver, a wooden fifth for bronze. */
+const MEDAL_SOUND: Record<MedalId, SoundEvent> = { gold: 'medalGold', silver: 'medalSilver', bronze: 'medalBronze' }
+
+/** When a find's points swell off its line (14% of craft-score-pop's 1.5 s). */
+const POINTS_POP_MS = 200
 
 /** A medal won — it spins in — or a medal gone, and what is still in play. */
 function MedalBanner({ kind, medal, next }: { kind: 'won' | 'lost'; medal: MedalProgress; next: MedalProgress | null }) {

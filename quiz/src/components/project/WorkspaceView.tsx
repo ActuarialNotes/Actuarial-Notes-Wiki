@@ -130,6 +130,8 @@ export function WorkspaceView({ attempt }: { attempt: ProjectAttempt }) {
     if (!wide) setBottom('console')
     if (narrow) setPane('console')
     await usePcpaWorkspace.getState().flush()
+    // The code going in: a burst of typewriter keys, from a button or a shortcut alike.
+    playSound('typewriter')
     await run(language, code, mode, path)
   }
 
@@ -445,6 +447,7 @@ function FileEditor({
                 const code = editorSelection(hostRef.current)
                 if (code?.trim()) onRun(language, code, 'selection')
               }}
+              data-sound="none"
               title="Run the current line or selection (Ctrl/⌘ + Enter)"
             >
               <Play className="h-3.5 w-3.5" /> Run
@@ -454,6 +457,7 @@ function FileEditor({
               className={toolbarButton}
               disabled={busy}
               onClick={() => onRun(language, text, 'source')}
+              data-sound="none"
               title="Run the whole file (Ctrl/⌘ + Shift + Enter)"
             >
               <PlayCircle className="h-3.5 w-3.5" /> {language === 'r' ? 'Source' : 'Run file'}

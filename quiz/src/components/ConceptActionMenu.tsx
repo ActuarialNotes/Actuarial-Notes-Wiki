@@ -19,6 +19,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { INK_MENU, INK_MENU_HOVER, INK_MENU_ICON, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { factCheckBadge } from '@/lib/verification'
+import { useFactCheckMarksSwitch } from '@/stores/factCheckMarks'
 import { parseVerification } from '@/lib/verificationParse'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
@@ -91,6 +92,12 @@ export interface ConceptActionMenuProps {
    * (the concept popup).
    */
   levelRow?: boolean
+  /**
+   * The host marks its article's text by Fact Check (`components/wiki/FactCheckLayer.tsx`):
+   * the Fact Check row turns the marks on and off instead of opening the record,
+   * which the strip's ⓘ opens.
+   */
+  factCheckInPage?: boolean
 }
 
 export function ConceptActionMenu({
@@ -104,7 +111,10 @@ export function ConceptActionMenu({
   trailing,
   rows = 'all',
   levelRow = false,
+  factCheckInPage = false,
 }: ConceptActionMenuProps) {
+  const marksOn = useFactCheckMarksSwitch(s => s.on)
+  const setMarksOn = useFactCheckMarksSwitch(s => s.setOn)
   const inPlan = useInTodaysPlan()
   const more = rows === 'more'
   const [showQuestionsModal, setShowQuestionsModal] = useState(false)
@@ -355,11 +365,18 @@ export function ConceptActionMenu({
       {FACT_CHECK_UI_ENABLED && markdown !== null && (
         <button
           type="button"
-          onClick={() => { setShowFactCheck(true); onClose() }}
+          onClick={() => {
+            if (factCheckInPage) setMarksOn(!marksOn)
+            else setShowFactCheck(true)
+            onClose()
+          }}
+          aria-pressed={factCheckInPage ? marksOn : undefined}
           className={ACTION_MENU_ROW_CLASS}
         >
           <span className={ACTION_MENU_ICON}><CheckCheck /></span>
-          <span className="flex-1 text-left whitespace-nowrap">Fact Check</span>
+          <span className="flex-1 text-left whitespace-nowrap">
+            {factCheckInPage && marksOn ? 'Hide Fact Check' : 'Fact Check'}
+          </span>
           {/* The verdict in words, in the text colour: hue is for answers alone. */}
           <span className={ACTION_MENU_VALUE}>{factCheck.short}</span>
         </button>

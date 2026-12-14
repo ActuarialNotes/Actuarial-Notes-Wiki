@@ -113,6 +113,18 @@ export async function fetchCommitPatch(sha: string, path: string): Promise<strin
   return body.files?.find((f) => f.filename === path)?.patch ?? ''
 }
 
+/**
+ * A vault file as it was at one commit — raw.githubusercontent.com, so outside
+ * the API's hourly limit. Fact Check on the page reads the page as it was
+ * checked through it (`hooks/useFactCheckMarks.ts`).
+ */
+export async function fetchVaultFileAt(sha: string, path: string): Promise<string> {
+  const encoded = path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')
+  const res = await fetchWithTimeout(`https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/${encodeURIComponent(sha)}/${encoded}`)
+  if (!res.ok) throw new Error(`Failed to load ${path} at ${sha} (${res.status})`)
+  return res.text()
+}
+
 /** A vault file's history on GitHub. */
 export function githubHistoryUrl(path: string): string {
   const encoded = path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')

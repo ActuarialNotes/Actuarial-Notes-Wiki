@@ -999,6 +999,11 @@ Other important `lib/` modules:
   citation into the source's name, the chapters/pages checked and its link (the sha256 never
   reaches the screen), the second splits the log into Open / Fixed / Notes and folds each
   resolution into the finding it closes;
+  On a concept page and in the reader, the more menu's Fact Check row turns on **Fact Check on
+  the page** instead: the article's text marked green (checked and unchanged since), yellow
+  (written after the check, or never checked) and red (a sentence an open finding is about),
+  the strip's ⓘ opening the record (`lib/factCheckMarks.ts`, `hooks/useFactCheckMarks.ts`,
+  `components/wiki/FactCheckLayer.tsx`; docs/verification.md, "Fact Check on the page").
   `lib/factCheckTone.ts` is the feature's one palette (tinted surface + icon per tone, and the
   severity → tone map), shared by the badge, the action-menu pill and the panel. Two rules live
   here rather than

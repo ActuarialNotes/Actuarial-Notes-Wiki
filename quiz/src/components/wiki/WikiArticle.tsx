@@ -2,6 +2,7 @@ import { Suspense, createContext, lazy, useCallback, useContext, useMemo, useRef
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
+import type { PluggableList } from 'unified'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import { remarkDisplayFormulaBoxes } from '@/lib/displayMath'
@@ -22,19 +23,19 @@ import { isCredentialMapMarker, isCreditCheckerMarker, readCredentialPathMarker 
 const CredentialPath = lazy(() => import('@/components/wiki/CredentialPath').then(m => ({ default: m.CredentialPath })))
 const CredentialMap = lazy(() => import('@/components/wiki/CredentialMap').then(m => ({ default: m.CredentialMap })))
 const CreditCheckerRow = lazy(() => import('@/components/credits/CreditCheckerRow'))
-import { extractSourceMaterial, parseSyllabusObjectives, SOURCE_MATERIAL_MARKER } from '@/lib/sourceMaterial'
+import { parseSyllabusObjectives, SOURCE_MATERIAL_MARKER } from '@/lib/sourceMaterial'
 import { headingSlug, hrefToEntryRef, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { isInWikiIndex } from '@/lib/wikiIndex'
 import { distributionForImage } from '@/lib/distributions'
-import { normalizeVaultMath } from '@/lib/vaultMath'
 import { rehypeOutlineItems } from '@/lib/resourceMeta'
 import { rehypeResourceContents } from '@/lib/resourceContents'
 import { rehypeArticleSections } from '@/lib/articleSections'
 import { isThemedFigure } from '@/lib/figureTheme'
 import { ArticleFigure } from '@/components/wiki/FigureFold'
 import { refKey, useConceptHighlight } from '@/hooks/useConceptHighlight'
-import { BREADCRUMB_RE, rewriteWikilinks, stripFrontmatter } from '@/lib/wikiMarkdown'
+import { prepareArticle } from '@/lib/articleSource'
 import { isSyllabusPage } from '@/lib/wikiParser'
+import { remarkFactCheckMarks, type FactCheckMarks } from '@/lib/factCheckMarks'
 
 export interface WikiArticleProps {
   markdown: string
@@ -76,6 +77,12 @@ export interface WikiArticleProps {
    * its fill `--sticky-heading-bg` (a colour), both set by the host.
    */
   stickyHeadings?: boolean
+  /**
+   * Fact Check on the page: the text marked checked, changed or under an open
+   * issue (`lib/factCheckMarks.ts`). The marks are offsets into
+   * `articleSource(markdown)`, which is what the parser reads.
+   */
+  factCheckMarks?: FactCheckMarks | null
 }
 
 export interface WikiTitleAction {
@@ -133,45 +140,28 @@ function ArticleTitle({ children }: { children: ReactNode }) {
   )
 }
 
-// Insert a blank blockquote line before a numbered-list item that immediately
-// follows a paragraph line in the same blockquote, so remark-gfm creates <ol>
-// instead of treating the number as continuation text.
-function fixBlockquoteOrderedLists(md: string): string {
-  return md.replace(
-    /^(> *(?!\d+\. )[^\n]+)\n(> *\d+\. )/gm,
-    '$1\n>\n$2',
-  )
-}
-
-// Strip block-level HTML divs that publish.js embeds for metadata / layout.
-// react-markdown renders them as literal text without rehype-raw, so they must
-// be removed before parsing.
-function stripHtmlBlocks(md: string): string {
-  return md
-    // Multi-line block divs at line start (exam-nav, concept-nav, SVG wrappers …)
-    .replace(/^<div\b[\s\S]*?<\/div> *\n?/gm, '')
-    // Single-line divs inside blockquote lines (highlight-upcoming)
-    .replace(/^> *<div\b.*?<\/div> *\n?/gm, '')
-}
-
-export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, className, titleBadge, titleAction, outlineItems, onReadPdf, stickyHeadings }: WikiArticleProps) {
+export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, className, titleBadge, titleAction, outlineItems, onReadPdf, stickyHeadings, factCheckMarks }: WikiArticleProps) {
   const navigate = useNavigate()
   const articleRef = useRef<HTMLDivElement | null>(null)
   const { processed, sourceMaterial, objectives } = useMemo(() => {
-    // Math delimiters first: the vault is written for Obsidian, whose parser is
-    // looser than remark-math's. See lib/vaultMath.ts.
-    const stripped = normalizeVaultMath(stripFrontmatter(markdown).replace(BREADCRUMB_RE, ''))
-    // An exam page's source-material callout becomes a gallery of resource
-    // cards; lift its entries out before the wikilinks are rewritten.
-    const { markdown: body, entries, objectiveFilter } = extractSourceMaterial(stripped)
+    const { processed, sourceMaterial, body, objectiveFilter } = prepareArticle(markdown)
     return {
-      processed: stripHtmlBlocks(fixBlockquoteOrderedLists(rewriteWikilinks(body))),
-      sourceMaterial: entries,
+      processed,
+      sourceMaterial,
       // The learning objectives name the shelf's filter — read only where
       // there is a shelf to filter, and the page hasn't switched it off.
-      objectives: entries.length > 0 && objectiveFilter ? parseSyllabusObjectives(body) : [],
+      objectives: sourceMaterial.length > 0 && objectiveFilter ? parseSyllabusObjectives(body) : [],
     }
   }, [markdown])
+
+  // Fact Check's marks ride one more remark plugin, last, so every earlier
+  // plugin sees the tree it always has.
+  const remarkPlugins = useMemo<PluggableList>(
+    () => factCheckMarks
+      ? [...REMARK_PLUGINS, [remarkFactCheckMarks, { marks: factCheckMarks, source: processed }]]
+      : REMARK_PLUGINS,
+    [factCheckMarks, processed],
+  )
 
   // The exam a study guide is for, as a resource's `exams` name it — what
   // the shelf's Vintage filter looks the syllabus editions up by.
@@ -333,12 +323,13 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
         'prose-strong:font-semibold ' +
         '[&_li::marker]:text-muted-foreground ' +
         (stickyHeadings ? 'sticky-headings ' : '') +
+        (factCheckMarks ? 'fact-check-marks ' : '') +
         (className ?? '')
       }
     >
       <TitleActionContext.Provider value={titleAction ?? null}>
         <ReactMarkdown
-          remarkPlugins={REMARK_PLUGINS}
+          remarkPlugins={remarkPlugins}
           rehypePlugins={outlineItems ? OUTLINE_REHYPE_PLUGINS : stickyHeadings ? SECTION_REHYPE_PLUGINS : REHYPE_PLUGINS}
           components={components}
         >

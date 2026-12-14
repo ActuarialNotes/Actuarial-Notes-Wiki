@@ -217,15 +217,19 @@ export default function Dashboard() {
   }, [popupConcept])
 
   // The daily email's Listen button links to /dashboard?episode=<exam key>:
-  // show that exam and ask for its episode (stores/podcastStore.ts).
+  // show that exam and ask for its episode (stores/podcastStore.ts). The exam
+  // countdown email links to /dashboard?exam=<exam key>: show that exam.
   const episodeParamRef = useRef(new URLSearchParams(location.search).get('episode'))
+  const examParamRef = useRef(new URLSearchParams(location.search).get('exam'))
   const { exams, selectByKey } = exam
   useEffect(() => {
-    const key = episodeParamRef.current
+    const episode = episodeParamRef.current
+    const key = episode ?? examParamRef.current
     if (!key || exams.length === 0) return
     episodeParamRef.current = null
+    examParamRef.current = null
     selectByKey(key)
-    usePodcast.getState().request(key)
+    if (episode) usePodcast.getState().request(episode)
     navigate('/dashboard', { replace: true })
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exams])

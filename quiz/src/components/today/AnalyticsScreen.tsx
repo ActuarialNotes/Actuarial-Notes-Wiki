@@ -143,7 +143,7 @@ type View =
 const dayOf = (iso: string) => localDayKey(new Date(iso))
 
 /** The answers as dots, green right and red missed, oldest first; past `DOT_LIMIT` one bar. */
-function AnswerMarks({ marks, label }: { marks: readonly boolean[]; label: string }) {
+export function AnswerMarks({ marks, label, small }: { marks: readonly boolean[]; label: string; small?: boolean }) {
   const right = marks.filter(Boolean).length
   if (marks.length > DOT_LIMIT) {
     return (
@@ -154,9 +154,9 @@ function AnswerMarks({ marks, label }: { marks: readonly boolean[]; label: strin
     )
   }
   return (
-    <span role="img" aria-label={label} className="flex flex-wrap gap-1.5">
+    <span role="img" aria-label={label} className={cn('flex flex-wrap', small ? 'gap-1' : 'gap-1.5')}>
       {marks.map((m, i) => (
-        <span key={i} className={cn('h-4 w-4 rounded-full', m ? ANSWER_FILL.correct : ANSWER_FILL.incorrect)} />
+        <span key={i} className={cn(small ? 'h-2.5 w-2.5 rounded-full' : 'h-4 w-4 rounded-full', m ? ANSWER_FILL.correct : ANSWER_FILL.incorrect)} />
       ))}
     </span>
   )

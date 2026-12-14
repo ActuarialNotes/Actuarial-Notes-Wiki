@@ -22,6 +22,7 @@ import { SyllabusOverlay, SyllabusPanel, type SyllabusObjective } from '@/compon
 import {
   AnalyticsLockedPanel,
   AnalyticsLockedTile,
+  DebriefLockedRow,
   AnalyticsTile,
   QuizHistoryLockedRow,
   DaysLeft,
@@ -88,6 +89,7 @@ const ConceptPopup = lazy(() => import('@/components/wiki/ConceptPopup').then(m 
 
 // Lazy: none of these is on Today's first paint.
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
+const DebriefCard = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.DebriefCard })))
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const QuizHistoryTile = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryTile })))
 const QuizHistoryPanel = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryPanel })))
@@ -554,6 +556,24 @@ export default function Dashboard() {
   )
 
 
+  // The debrief (Pro): the past week on this exam, at the top of Today.
+  const debrief = subscriptionLoading || !user ? null : !isPro ? (
+    <DebriefLockedRow to={upgradePath('analytics')} className={dim} />
+  ) : trends && answerRows && examLabel && activeSyllabus ? (
+    <Suspense fallback={<div className="h-[132px]" />}>
+      <DebriefCard
+        trends={trends}
+        rows={answerRows}
+        examLabel={examLabel}
+        syllabus={activeSyllabus}
+        questions={allQuestions}
+        onOpen={() => setOverlay('analytics')}
+        onConcept={openSyllabusConcept}
+        className={dim}
+      />
+    </Suspense>
+  ) : null
+
   // Quiz history (Pro, docs/quiz-history.md): the exam in focus's last 30 days,
   // read only for Pro; a free reader gets one row to Upgrade.
   const historyCard = (layout: 'tile' | 'panel') => {
@@ -629,10 +649,14 @@ export default function Dashboard() {
             // Desktop: the session on the left with its concepts listed, where
             // the reader stands on the right.
             <div className="flex items-start gap-10">
-              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{outcomeNotice}{sessionCard}{classRow}</div>
+              <div className="w-full max-w-[460px] flex-1 basis-[380px]">
+                {debrief && <div className="mb-2.5">{debrief}</div>}
+                {outcomeNotice}{sessionCard}
+                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('pt-4', dim)} />
+                {classRow}
+              </div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
-                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} />
                 <div className="border-t border-border pt-7">
                   <SyllabusPanel
                     pct={syllabusPct}
@@ -683,8 +707,10 @@ export default function Dashboard() {
             // Phone: everything down to Start on the first screen.
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
+              {debrief && <div className="pt-4">{debrief}</div>}
+              <div className="pt-4">{outcomeNotice}{sessionCard}</div>
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
-              <div className="pt-4">{outcomeNotice}{sessionCard}{classRow}</div>
+              {classRow}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}

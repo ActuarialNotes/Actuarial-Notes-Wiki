@@ -60,6 +60,7 @@ describe('timeAllowanceSeconds', () => {
   it('says what a question gets on a paper paced by the point', () => {
     expect(formatPaceDetail(EXAM_PACE['Probability'])).toBe('6:00 per question')
     expect(formatPaceDetail(EXAM_PACE['Exam 9'])).toBe('4:34 per point · about 13 min a question')
+    expect(formatPaceDetail(EXAM_PACE['Exam 9'], 26)).toBe('4:34 per point · about 9 min a question')
     expect(formatPaceDetail(EXAM_PACE['Exam 5'])).toBe('4:22 per point')
   })
 

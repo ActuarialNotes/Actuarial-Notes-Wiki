@@ -102,6 +102,30 @@ export function practiceExamBlueprint(exam: string): PracticeExamBlueprint {
   }
 }
 
+/**
+ * How many questions a practice exam drawn from `pool` holds, as its popup says
+ * it: the paper's length for a paper paced by the question, and for one paced by
+ * the point, the median of a few draws — a points paper's count is whatever its
+ * points, sections and formats come to in this bank, so it is read off the
+ * draw itself rather than estimated beside it. Seeded, so it never flickers.
+ */
+export function practiceExamLength<T extends Question>(
+  pool: readonly T[],
+  blueprint: PracticeExamBlueprint,
+  syllabus: WikiExamSyllabus | null,
+  draws = 21,
+): number {
+  if (!pool.some(q => fitsPaperFormat(blueprint, q))) return 0
+  if (blueprint.points === null) return Math.min(blueprint.questions, pool.filter(q => fitsPaperFormat(blueprint, q)).length)
+  let seed = 7
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296
+    return seed / 4294967296
+  }
+  const counts = Array.from({ length: draws }, () => drawPracticeExam(pool, blueprint, syllabus, random).length)
+  return counts.sort((a, b) => a - b)[Math.floor(draws / 2)]
+}
+
 /** Whether a question is of a format the blueprint's paper sets. */
 export function fitsPaperFormat(blueprint: Pick<PracticeExamBlueprint, 'types'>, q: Pick<Question, 'type'>): boolean {
   return !blueprint.types || blueprint.types.includes(q.type)
@@ -207,6 +231,29 @@ function takeTowardPoints<T extends Pick<Question, 'points'>>(list: readonly T[]
 }
 
 /**
+ * Each section rounds its share up on its own, so together they can run a
+ * whole question past the paper's points (ASTAM's 60 drawn as 73). Drop the
+ * question whose going brings the total nearest the points, while that is
+ * nearer than keeping it.
+ */
+function trimTowardPoints<T extends Pick<Question, 'points'>>(picked: T[], target: number, unprinted: number): T[] {
+  const out = [...picked]
+  let sum = out.reduce((n, q) => n + pointsOf(q, unprinted), 0)
+  while (out.length > 1 && sum > target) {
+    let best = -1
+    let bestGap = sum - target
+    out.forEach((q, i) => {
+      const gap = Math.abs(target - (sum - pointsOf(q, unprinted)))
+      if (gap < bestGap) { best = i; bestGap = gap }
+    })
+    if (best < 0) break
+    sum -= pointsOf(out[best], unprinted)
+    out.splice(best, 1)
+  }
+  return out
+}
+
+/**
  * A practice exam drawn from `pool`: the paper's formats only, each syllabus
  * section at its weight, to the paper's length (or point total), in a random
  * order. Questions no section places only fill what the sections can't. With
@@ -250,6 +297,7 @@ export function drawPracticeExam<T extends Question>(
       const rest = [...bins.flat(), ...unplaced].filter(q => !taken.has(q))
       picked = picked.concat(takeTowardPoints(shuffle(rest, random), target - have, unprinted))
     }
+    picked = trimTowardPoints(picked, target, unprinted)
   } else {
     const n = Math.min(blueprint.questions, eligible.length)
     const quotas = apportion(n, weights, bins.map(b => b.length))

@@ -125,13 +125,14 @@ export function formatPace(pace: ExamPace): string {
 
 /**
  * The pace as said under the Timed switch: per question, and for a paper paced
- * by the point, the point's clock and what its average question gets
- * ("4:34 per point · about 13 min a question").
+ * by the point, the point's clock and what an average question gets over
+ * `questions` — the draw's count where the caller knows it, else the paper's
+ * ("4:34 per point · about 9 min a question").
  */
-export function formatPaceDetail(pace: ExamPace): string {
+export function formatPaceDetail(pace: ExamPace, questions: number | undefined = pace.questions): string {
   const line = formatPace(pace)
-  if (pace.per !== 'point' || !pace.questions) return line
-  const perQuestion = Math.round(pace.minutes / pace.questions)
+  if (pace.per !== 'point' || !questions) return line
+  const perQuestion = Math.round(pace.minutes / questions)
   return `${line} · about ${perQuestion} min a question`
 }
 

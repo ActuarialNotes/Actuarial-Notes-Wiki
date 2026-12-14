@@ -22,6 +22,7 @@ import { PUBLISHER_ORDER, questionPublisher } from '@/lib/questionPublisher'
 import { examStatus } from '@/lib/examStatus'
 import { difficultyLevelsToParam, inDifficultyLevels } from '@/lib/quizDifficulty'
 import { formatPaceDetail, paceForExam } from '@/lib/quizTiming'
+import { practiceExamBlueprint, practiceExamLength, syllabusForBank } from '@/lib/practiceExam'
 import { estimateSeconds, formatEstimate, topicPills } from '@/lib/quizSetup'
 import {
   conceptLevels,
@@ -425,7 +426,16 @@ export default function Landing() {
   }, [quizPool.length, count])
 
   const quizCount = noTopics ? 0 : Math.min(count, quizPool.length)
-  const practiceCount = Math.min(mockExamCount, practicePool.length)
+  // A paper paced by the point is drawn to its points, so its count is what
+  // those points come to in this bank (`practiceExamLength`).
+  const practicePointsCount = useMemo(
+    () => (topicPace?.per === 'point' && topic
+      ? practiceExamLength(practicePool, practiceExamBlueprint(topic), syllabusForBank(syllabi, topic))
+      : null),
+    [topicPace, topic, practicePool, syllabi],
+  )
+  const practiceCount = practicePointsCount ?? Math.min(mockExamCount, practicePool.length)
+  const practicePace = topicPace ? formatPaceDetail(topicPace, practiceCount || undefined) : undefined
 
   const estimateFor = (pool: typeof quizPool, n: number) => {
     const s = estimateSeconds(pool, n)
@@ -433,7 +443,7 @@ export default function Landing() {
   }
   const quizEstimate = estimateFor(quizPool, quizCount)
   // A paper paced by the point is drawn to its point total, so it lasts the
-  // sitting's length; the count beside it is the paper's, not what is timed.
+  // sitting's length.
   const practiceSeconds = topicPace?.per === 'point' && practiceCount > 0
     ? topicPace.minutes * 60
     : estimateSeconds(practicePool, practiceCount)
@@ -779,7 +789,7 @@ export default function Landing() {
             ? `Drawn from the whole ${examLabel} bank, in the real paper's shape and mix of difficulty.`
             : 'This exam has no questions to draw a Practice Exam from yet.'}
           settings={examSettings}
-          timedPace={timedPace}
+          timedPace={practicePace}
           canStart={practiceCount > 0}
           onStart={startPractice}
           onClose={closeSheet}
@@ -795,7 +805,7 @@ export default function Landing() {
           documents={sampleLinks}
           documentSubtitle={examLabel}
           settings={examSettings}
-          timedPace={timedPace}
+          timedPace={practicePace}
           canStart={practiceCount > 0}
           onStart={startPractice}
           onClose={closeSheet}

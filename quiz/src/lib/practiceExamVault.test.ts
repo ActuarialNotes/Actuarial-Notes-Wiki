@@ -9,7 +9,8 @@ import { fileURLToPath } from 'url'
 import { filterQuestions, type Question } from './parser'
 import { parseQuestion } from './questionParser'
 import { parseExamMetadata, parseExamSyllabus, type WikiExamSyllabus } from './wikiParser'
-import { drawPracticeExam, practiceExamBlueprint, sectionOf, syllabusForBank } from './practiceExam'
+import { drawPracticeExam, practiceExamBlueprint, practiceExamLength, sectionOf, syllabusForBank } from './practiceExam'
+import { timeAllowanceSeconds, paceForExam } from './quizTiming'
 import { parseSectionWeight } from './readiness'
 import { QUIZ_EXAMS } from './quizBuilder'
 import { isSyllabusPage } from './wikiParser'
@@ -101,6 +102,30 @@ describe('a practice exam over the vault', () => {
         expect(drawn[i], t.name).toBe(available[i])
       }
     })
+  })
+
+  // What the popup promises — "N questions · 4 h" — against what is drawn:
+  // over many draws, the median count is the popup's within a question, and a
+  // timed draw's budget is the sitting's length, give or take its largest
+  // question (the draw stops at the question that reaches the points).
+  it.each(QUIZ_EXAMS.map(e => e.value))('%s: the popup says the draw', exam => {
+    const pool = filterQuestions(questions, { exam })
+    const pace = paceForExam(exam)
+    if (pool.length === 0 || pace?.per !== 'point') return
+    const blueprint = practiceExamBlueprint(exam)
+    const eligible = pool.filter(q => !blueprint.types || blueprint.types.includes(q.type))
+    if (eligible.reduce((n, q) => n + q.points, 0) < 2 * pace.units) return
+    const syllabus = syllabusForBank(all, exam)
+    const counts: number[] = []
+    const slack = Math.max(...eligible.map(q => q.points)) * (pace.minutes / pace.units)
+    for (let s = 1; s <= 200; s++) {
+      const draw = drawPracticeExam(pool, blueprint, syllabus, seeded(s))
+      counts.push(draw.length)
+      const minutes = (timeAllowanceSeconds(draw) ?? 0) / 60
+      expect(Math.abs(minutes - pace.minutes), `${minutes} min`).toBeLessThanOrEqual(slack)
+    }
+    counts.sort((a, b) => a - b)
+    expect(Math.abs(counts[100] - practiceExamLength(pool, blueprint, syllabus))).toBeLessThanOrEqual(1)
   })
 
   // A question no section places can only fill what the sections leave, so

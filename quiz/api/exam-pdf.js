@@ -48,6 +48,13 @@ const DEFAULT_HOSTS = [
   'www.pacicc.ca',
   'www.airbfordrivers.ca',
   'www.cia-ica.ca',
+  // The City of Hamilton's climate and asset-management reports (the
+  // project's own redirect lands on www.).
+  'hamilton.ca',
+  'www.hamilton.ca',
+  // ICLEI Canada's cost-of-climate-change case studies.
+  'icleicanada.org',
+  'www.icleicanada.org',
 ];
 
 // A publisher that serves its PDFs through a download script rather than at a

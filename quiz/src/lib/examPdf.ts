@@ -47,6 +47,13 @@ export const EXAM_PDF_HOSTS = [
   // The Canadian Institute of Actuaries' syllabi — through the one download
   // endpoint below, never any other path on the host.
   'www.cia-ica.ca',
+  // The City of Hamilton's climate and asset-management reports (the
+  // project's own redirect lands on www.).
+  'hamilton.ca',
+  'www.hamilton.ca',
+  // ICLEI Canada's cost-of-climate-change case studies.
+  'icleicanada.org',
+  'www.icleicanada.org',
 ]
 
 /**

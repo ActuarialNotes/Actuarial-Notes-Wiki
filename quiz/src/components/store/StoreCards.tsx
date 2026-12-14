@@ -33,14 +33,13 @@ import {
   type StoreItem,
 } from '@/lib/store'
 import { cn } from '@/lib/utils'
+import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 
 /** The number of days left at which a registration deadline turns amber — due soon (§4.1). */
 export const DEADLINE_SOON_DAYS = 14
 
-const CARD =
-  'group relative w-full overflow-hidden rounded-xl bg-card text-left text-card-foreground shadow-[var(--shadow-card)] ' +
-  'transition-[box-shadow,transform] duration-200 ease-paper hover:shadow-lg motion-safe:hover:-translate-y-0.5 ' +
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+/** Every card is an outlined tile on the one ground (style guide §13.1); the whole tile is the target. */
+const CARD = cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'group relative w-full overflow-hidden text-left')
 
 /** The exams a product is for, as a row of the ladder's own tiles. */
 export function ExamChips({ exams, max = 4, size = 'xs', className }: { exams: readonly string[]; max?: number; size?: 'xs' | 'sm'; className?: string }) {
@@ -52,7 +51,7 @@ export function ExamChips({ exams, max = 4, size = 'xs', className }: { exams: r
       {shown.map(key => (
         <ExamLogo key={key} examKey={key} size={size} />
       ))}
-      {more > 0 && <span className="text-[11px] font-medium text-muted-foreground">+{more}</span>}
+      {more > 0 && <span className="text-[13px] font-medium text-foreground">+{more}</span>}
       <span className="sr-only">For {exams.map(key => storeExam(key)?.name ?? key).join(', ')}</span>
     </span>
   )
@@ -73,8 +72,8 @@ export function CardPrice({ item, className }: { item: StoreItem; className?: st
   if (!summary) return null
   return (
     <span className={cn('flex items-baseline gap-1 whitespace-nowrap', className)}>
-      {summary.from && <span className="text-[11px] font-medium text-muted-foreground">From</span>}
-      <span className={cn('text-base font-bold tabular-nums tracking-tight', summary.price.amount === 0 && 'text-green-600 dark:text-green-400')}>
+      {summary.from && <span className="text-[13px] font-medium text-foreground">From</span>}
+      <span className="text-base font-bold tabular-nums tracking-tight">
         {formatPrice(summary.price)}
       </span>
     </span>
@@ -84,10 +83,10 @@ export function CardPrice({ item, className }: { item: StoreItem; className?: st
 /** The bodies whose lists allow a calculator, each with its verdict mark. */
 function Allowed({ bodies, plate }: { bodies: readonly ExamBody[]; plate?: boolean }) {
   return (
-    <span className={cn('flex items-center gap-2 text-xs font-medium', plate && 'rounded-full bg-background/90 px-2 py-0.5 text-foreground shadow-sm')}>
+    <span className={cn('flex items-center gap-2 text-[13px] font-medium', plate && 'rounded-full border border-border bg-ground px-2 py-0.5 text-foreground')}>
       {(['SOA', 'CAS'] as const).filter(b => bodies.includes(b)).map(body => (
         <span key={body} className="inline-flex items-center gap-1">
-          <CheckMark className="h-3.5 w-3.5" />
+          <CheckMark className="h-3.5 w-3.5 text-foreground" />
           {body}
         </span>
       ))}
@@ -147,7 +146,7 @@ export function ProductCard({ item, onOpen, reviewCount = 0 }: { item: StoreItem
         {art}
       </ArtStage>
       <span className="flex min-w-0 flex-1 flex-col gap-1 p-3 sm:p-4">
-        <span className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <span className="flex items-center justify-between gap-2 text-[13px] font-semibold uppercase tracking-wider text-foreground">
           <span className="truncate">{kind}</span>
           {reviewCount > 0 && <ReviewCount count={reviewCount} />}
         </span>
@@ -155,13 +154,13 @@ export function ProductCard({ item, onOpen, reviewCount = 0 }: { item: StoreItem
         <span className="sr-only">{item.type === 'calculator' ? `Allowed by ${item.calculator.approvedBy.join(' and ')}` : forExams(item.exams)}</span>
         <span className="mt-auto flex min-w-0 items-center justify-between gap-2 pt-1">
           {seller ? (
-            <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-foreground">
               <SellerLogo seller={seller} size="xs" />
               <span className="truncate">{seller.name}</span>
             </span>
           ) : <span />}
           {item.type === 'calculator' && item.calculator.discontinued ? (
-            <span className="shrink-0 text-xs font-medium text-muted-foreground">Discontinued</span>
+            <span className="shrink-0 text-[13px] font-medium text-foreground">Discontinued</span>
           ) : (
             <CardPrice item={item} className="shrink-0" />
           )}
@@ -209,10 +208,10 @@ export function BookCard({ item, onOpen }: { item: Extract<StoreItem, { type: 'b
         <TextbookArt book={book} examKey={item.exams[0]} />
       </ArtStage>
       <span className="flex min-w-0 flex-1 flex-col gap-1 p-3 sm:p-4">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{book.type}</span>
+        <span className="text-[13px] font-semibold uppercase tracking-wider text-foreground">{book.type}</span>
         <span className="line-clamp-2 text-sm font-semibold leading-snug">{book.title}</span>
         <span className="sr-only">{forExams(item.exams)}</span>
-        <span className="mt-auto flex min-w-0 items-center justify-between gap-2 pt-1 text-xs text-muted-foreground">
+        <span className="mt-auto flex min-w-0 items-center justify-between gap-2 pt-1 text-[13px] text-foreground">
           <span className="line-clamp-1">{book.authors}</span>
           {facts && <span className="shrink-0 tabular-nums">{facts}</span>}
         </span>
@@ -227,13 +226,13 @@ function isFree(item: StoreItem): boolean {
 }
 
 /**
- * A sticker slapped on something given away — a course its seller made free,
- * a textbook its publisher puts online — the one price a shelf can't beat.
- * Green, the meaning map's good news (style guide §4.1).
+ * A label on something given away — a course its seller made free, a textbook
+ * its publisher puts online: an outlined pill in the text colour, since hue is
+ * kept for answers (style guide §13.3).
  */
 function FreeSticker({ label }: { label: string }) {
   return (
-    <span className="absolute right-2 top-2 rotate-6 rounded-full bg-green-600 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-md">
+    <span className="absolute right-2 top-2 rounded-full border-[1.5px] border-foreground bg-ground px-2 py-0.5 text-[13px] font-bold text-foreground">
       {label}
     </span>
   )
@@ -241,14 +240,14 @@ function FreeSticker({ label }: { label: string }) {
 
 /**
  * Where an exam's registration stands, as one line: "Register by Dec 15 · in
- * 74 days" (amber in the last fortnight), "Registration closed Sep 29", or
+ * 74 days" (in bold in the last fortnight), "Registration closed Sep 29", or
  * that the next sitting — or its registration dates — isn't published.
  */
 export function RegistrationLine({ examKey, today, className }: { examKey: string; today: string; className?: string }) {
   const status = registrationStatus(examKey, today)
   if (status.state === 'unscheduled') {
     return (
-      <span className={cn('text-xs text-muted-foreground', className)}>
+      <span className={cn('text-[13px] text-foreground', className)}>
         {status.sitting ? 'Registration dates not out yet' : 'Next sitting not published yet'}
       </span>
     )
@@ -256,7 +255,7 @@ export function RegistrationLine({ examKey, today, className }: { examKey: strin
   if (status.state === 'opens') {
     // "Registration opens week of October 26" is how the SOA dates it: a week, not a day.
     return (
-      <span className={cn('text-xs text-muted-foreground', className)}>
+      <span className={cn('text-[13px] text-foreground', className)}>
         Registration opens {status.opensWeekOf ? 'the week of ' : ''}
         {dayLabel(status.opens!, today)}
       </span>
@@ -264,7 +263,7 @@ export function RegistrationLine({ examKey, today, className }: { examKey: strin
   }
   if (status.state === 'closed') {
     return (
-      <span className={cn('text-xs text-muted-foreground', className)}>
+      <span className={cn('text-[13px] text-foreground', className)}>
         Registration closed{status.deadline ? ` ${dayLabel(status.deadline, today)}` : ''}
       </span>
     )
@@ -273,14 +272,15 @@ export function RegistrationLine({ examKey, today, className }: { examKey: strin
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 text-xs font-medium',
-        soon ? 'text-amber-600 dark:text-amber-400' : 'text-foreground',
+        'inline-flex items-center gap-1 text-[13px] font-medium',
+        // Due soon is set in bold: hue is kept for answers (style guide §13.3).
+        soon ? 'font-bold text-foreground' : 'text-foreground',
         className,
       )}
     >
       <Hourglass className="h-3.5 w-3.5 shrink-0" aria-hidden />
       Register by {dayLabel(status.deadline!, today)}
-      {status.daysLeft !== undefined && <span className="font-normal text-muted-foreground">· {inDays(status.daysLeft)}</span>}
+      {status.daysLeft !== undefined && <span className="font-normal">· {inDays(status.daysLeft)}</span>}
     </span>
   )
 }
@@ -306,11 +306,11 @@ export function RegistrationTicket({ item, today, onOpen }: { item: StoreItem; t
       style={artAccentStyle(examKey)}
       className={cn(CARD, 'flex flex-col')}
     >
-      <span className="flex items-center gap-3 bg-[var(--exam-accent-soft)] px-4 py-3.5">
+      <span className="flex items-center gap-3 px-4 py-3.5">
         <ExamLogo examKey={examKey} size="lg" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-base font-semibold leading-snug">{exam?.name ?? examKey}</span>
-          <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+          <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-foreground">
             {seller && <SellerLogo seller={seller} size="xs" />}
             <span className="truncate">{item.type === 'registration' ? `${seller?.short ?? ''} registration` : seller?.name}</span>
           </span>
@@ -321,15 +321,15 @@ export function RegistrationTicket({ item, today, onOpen }: { item: StoreItem; t
       {/* The perforation: a dashed tear line, notched at both ends. */}
       <span aria-hidden className="relative block h-0">
         <span className="absolute inset-x-4 top-0 border-t-2 border-dashed border-border" />
-        <span className="absolute -left-2 -top-2 h-4 w-4 rounded-full bg-background" />
-        <span className="absolute -right-2 -top-2 h-4 w-4 rounded-full bg-background" />
+        <span className="absolute -left-2 -top-2 h-4 w-4 rounded-full border border-border bg-ground" />
+        <span className="absolute -right-2 -top-2 h-4 w-4 rounded-full border border-border bg-ground" />
       </span>
 
       <span className="flex min-h-[3.25rem] flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
         {item.type === 'registration' ? (
           <>
             {sitting && (
-              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1 text-[13px] text-foreground">
                 <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {formatSittingDate(sitting)}
               </span>
@@ -339,12 +339,12 @@ export function RegistrationTicket({ item, today, onOpen }: { item: StoreItem; t
         ) : item.type === 'study' ? (
           <>
             {item.study.windows?.[0] && (
-              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1 text-[13px] text-foreground">
                 <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {item.study.windows[0]}
               </span>
             )}
-            <span className="text-xs font-medium text-foreground">{STUDY_KIND_LABEL[item.study.kind]} with one exam attempt</span>
+            <span className="text-[13px] font-medium text-foreground">{STUDY_KIND_LABEL[item.study.kind]} with one exam attempt</span>
           </>
         ) : null}
       </span>

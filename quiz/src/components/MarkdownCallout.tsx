@@ -53,34 +53,43 @@ type CalloutStyle = {
 
 const DEFAULT_STYLE: CalloutStyle = {
   icon: Pencil,
-  borderClass: 'border-border',
-  accentClass: 'text-muted-foreground',
+  borderClass: '',
+  accentClass: 'text-foreground',
+  noBorder: true,
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
 }
 
 const SKY: CalloutStyle = {
   icon: Info,
-  borderClass: 'border-sky-500/60',
-  accentClass: 'text-sky-600 dark:text-sky-400',
+  borderClass: '',
+  accentClass: 'text-foreground',
+  noBorder: true,
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
 }
 
 // A concept page's closing "How it appears on the exam" (tip) and "Exam traps"
-// (warning) folds: rounded cards at reading size, the icon carrying the colour
-// instead of a side rule — the same shape as the worked examples above them.
+// (warning) folds: outlined cards at reading size, the icon telling the kinds
+// apart — the same shape as the worked examples above them.
 const TEAL: CalloutStyle = {
   icon: Lightbulb,
-  borderClass: 'border-teal-500/60',
-  accentClass: 'text-teal-600 dark:text-teal-400',
+  borderClass: '',
+  accentClass: 'text-foreground',
   noBorder: true,
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
   contentClass: 'text-base text-foreground',
 }
 
 const EXAMPLE_STYLE: CalloutStyle = {
   icon: null,
-  borderClass: 'border-slate-300 dark:border-slate-500',
+  borderClass: '',
   accentClass: 'text-foreground',
   noBorder: true,
-  bgClass: 'bg-card',
-  contentClass: 'text-base text-muted-foreground',
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
+  contentClass: 'text-base text-foreground',
 }
 
 // A concept page's worked example — one marked `{Example}` in its title. An
@@ -103,27 +112,34 @@ const EXAMPLE_TAG_RE = /\s*\{Example\}\s*$/
 
 const EMERALD: CalloutStyle = {
   icon: CheckCircle2,
-  borderClass: 'border-emerald-500/60',
-  accentClass: 'text-emerald-600 dark:text-emerald-400',
+  borderClass: '',
+  accentClass: 'text-foreground',
   noBorder: true,
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
 }
 
 const AMBER: CalloutStyle = {
   icon: AlertTriangle,
-  borderClass: 'border-amber-500/60',
-  accentClass: 'text-amber-600 dark:text-amber-400',
+  borderClass: '',
+  accentClass: 'text-foreground',
   noBorder: true,
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
   contentClass: 'text-base text-foreground',
 }
 
 const RED: CalloutStyle = {
   icon: AlertOctagon,
-  borderClass: 'border-red-500/60',
-  accentClass: 'text-red-600 dark:text-red-400',
+  borderClass: '',
+  accentClass: 'text-foreground',
+  noBorder: true,
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
 }
 
 // A question on a guide page ("Do I need a degree?"). These stack into an FAQ,
-// so each is a soft grey card rather than an aside hung off a coloured rule:
+// so each is an outlined card rather than an aside hung off a rule:
 // no side border, no icon repeated down the page, and the answer set at the
 // same size as the prose around it.
 const QUESTION_STYLE: CalloutStyle = {
@@ -132,8 +148,8 @@ const QUESTION_STYLE: CalloutStyle = {
   accentClass: 'text-foreground',
   noBorder: true,
   marginClass: 'my-3',
-  bgClass: 'bg-muted/60 dark:bg-white/[0.06]',
-  hoverClass: 'hover:bg-muted dark:hover:bg-white/[0.09]',
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
   headerClass: 'px-5 py-4',
   contentClass: 'text-base text-foreground',
   plainBody: true,
@@ -141,30 +157,39 @@ const QUESTION_STYLE: CalloutStyle = {
 
 const VIOLET: CalloutStyle = {
   icon: AlertOctagon,
-  borderClass: 'border-violet-500/60',
-  accentClass: 'text-violet-500 dark:text-violet-400',
+  borderClass: '',
+  accentClass: 'text-foreground',
+  noBorder: true,
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
 }
 
 const CYAN: CalloutStyle = {
   icon: BookOpen,
-  borderClass: 'border-cyan-500/60',
-  accentClass: 'text-cyan-600 dark:text-cyan-400',
+  borderClass: '',
+  accentClass: 'text-foreground',
+  noBorder: true,
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
 }
 
 const QUOTE_STYLE: CalloutStyle = {
   icon: Quote,
-  borderClass: 'border-border',
-  accentClass: 'text-muted-foreground',
+  borderClass: '',
+  accentClass: 'text-foreground',
+  noBorder: true,
+  bgClass: 'border border-border bg-transparent',
+  hoverClass: 'hover:bg-foreground/5',
 }
 
 // A concept page's "The idea" — why the formula has the shape it has, in
-// words. Violet, which the meaning map (style guide §4.1) keeps for it, so the
-// explanation never reads as a verdict or as the blue examiner's report.
+// words. An outline in the text colour, the trap card's shape: no hue, since on
+// a redesigned screen a colour means an answer's state (style guide §13.3).
 const IDEA_STYLE: CalloutStyle = {
   icon: Sparkles,
   borderClass: '',
-  accentClass: 'text-violet-900 dark:text-violet-100',
-  bgClass: 'bg-violet-50 dark:bg-violet-950/50',
+  accentClass: 'text-foreground',
+  bgClass: 'border-[1.5px] border-foreground bg-transparent',
   card: true,
 }
 
@@ -435,7 +460,7 @@ const TOGGLE_TITLE = 'underline'
 // The hairline under the header and the body's padding below it.
 const BODY_FRAME = 'border-t border-border/40 px-4 pb-4 pt-3'
 // A learning objective's first line is its summary, set apart in muted italics.
-const LEAD_PARAGRAPH = '[&>p:first-of-type]:text-muted-foreground [&>p:first-of-type]:italic [&>p:first-of-type]:mb-3'
+const LEAD_PARAGRAPH = '[&>p:first-of-type]:italic [&>p:first-of-type]:mb-3'
 
 const CONTENT_CLASSES_SHARED = [
   'leading-relaxed',
@@ -445,11 +470,11 @@ const CONTENT_CLASSES_SHARED = [
   '[&_li]:my-1',
   '[&>ul]:my-1.5 [&>ul]:pl-4 [&_ul]:list-disc',
   '[&>ol]:my-1.5 [&>ol]:pl-4 [&_ol]:list-decimal',
-  '[&_li::marker]:text-muted-foreground/60',
+  '[&_li::marker]:text-foreground',
   '[&_strong]:font-semibold',
   '[&_a]:text-primary [&_a]:underline',
   '[&_table]:w-full [&_table]:border-collapse [&_table]:mt-2 [&_table]:text-sm',
-  '[&_th]:py-2 [&_th]:px-3 [&_th]:text-left [&_th]:text-xs [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-muted-foreground [&_th]:border-b [&_th]:border-border/60',
+  '[&_th]:py-2 [&_th]:px-3 [&_th]:text-left [&_th]:text-[13px] [&_th]:font-semibold [&_th]:text-foreground [&_th]:border-b [&_th]:border-border/60',
   '[&_td]:py-2 [&_td]:px-3 [&_td]:border-b [&_td]:border-border/30 [&_td]:align-top',
   '[&_tbody_tr:last-child_td]:border-0',
 ].join(' ')
@@ -462,7 +487,7 @@ const CARD_BODY_CLASSES = `text-base text-foreground [&>*:first-child]:mt-0 [&>*
 function NoteCard({ style, title, titleRest = [], children }: { style: CalloutStyle; title: string; titleRest?: ReactNode[]; children: ReactNode }) {
   const Icon = style.icon
   return (
-    <section aria-label={titleRest.length > 0 ? undefined : title} className={`not-prose my-4 space-y-2 ${CALLOUT_ROUND} p-4 ${style.bgClass ?? 'bg-muted'}`}>
+    <section aria-label={titleRest.length > 0 ? undefined : title} className={`not-prose my-4 space-y-2 ${CALLOUT_ROUND} p-4 ${style.bgClass ?? 'border border-border'}`}>
       <p className={`flex items-center gap-1.5 text-sm font-semibold ${style.accentClass}`}>
         {Icon && <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />}
         <span>{renderTitleLine(title, titleRest)}</span>
@@ -553,17 +578,17 @@ function FoldingCallout({ type, fold, title, titleRest = [], style, pill, childr
       {examWeight && <ExamWeightLabel weight={examWeight} bar={false} />}
       {collapsible && hasBody && (
         <ChevronDown
-          className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? '' : '-rotate-90'}`}
+          className={`h-5 w-5 shrink-0 text-foreground transition-transform duration-200 ${open ? '' : '-rotate-90'}`}
         />
       )}
     </div>
   )
 
   const borderClasses = style.noBorder ? '' : `border-l-[3px] ${style.borderClass}`
-  const bgClass = style.bgClass ?? 'bg-card'
+  const bgClass = style.bgClass ?? 'border border-border bg-transparent'
   const marginClass = style.marginClass ?? 'my-4'
   const headerClass = style.headerClass ?? 'px-4 py-3'
-  const hoverClass = style.hoverClass ?? 'hover:bg-accent/50'
+  const hoverClass = style.hoverClass ?? 'hover:bg-foreground/5'
   const contentClasses = style.plainBody
     ? `${style.contentClass ?? 'text-sm text-foreground'} px-5 pb-5 pt-0 ${CONTENT_CLASSES_SHARED}`
     : style.contentClass
@@ -572,14 +597,14 @@ function FoldingCallout({ type, fold, title, titleRest = [], style, pill, childr
 
   if (isBarGraph) {
     return (
-      <div className={`not-prose my-4 ${CALLOUT_ROUND} overflow-hidden bg-background`}>
-        <div className="relative bg-card">
+      <div className={`not-prose my-4 ${CALLOUT_ROUND} overflow-hidden border border-border bg-transparent`}>
+        <div className="relative border-b border-border">
           {collapsible && hasBody ? (
             <button
               type="button"
               data-callout-toggle
               onClick={toggle}
-              className={`relative z-10 w-full px-5 py-3 text-left hover:bg-accent/30 transition-colors duration-150`}
+              className={`relative z-10 w-full px-5 py-3 text-left hover:bg-foreground/5 transition-colors duration-150`}
               aria-expanded={open}
             >
               {headerContent}

@@ -20,6 +20,8 @@ import { CheckMark } from '@/components/CheckMark'
 import { LogoTile } from '@/components/LogoTile'
 import { ProBadge } from '@/components/ProBadge'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
+import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { Button } from '@/components/ui/button'
 import { KitChooser } from '@/components/store/KitChooser'
 import {
   AISLE_LABEL,
@@ -45,8 +47,8 @@ import {
 } from '@/lib/storeKit'
 import { cn } from '@/lib/utils'
 
-/** The section captions, the grouped list's own (`ListPanel`). */
-const CAPTION = 'px-4 pb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground'
+/** The section captions, the grouped list's own (`ListPanel`): 13px bold, the one text colour. */
+const CAPTION = 'px-4 pb-2 text-[13px] font-bold uppercase tracking-wider text-foreground'
 
 const AISLE_ICON: Record<StoreAisle, LucideIcon> = {
   registration: Ticket,
@@ -130,7 +132,7 @@ export function ExamKit({
   return (
     <div className="space-y-6" data-testid="store-kit">
       {sitting && (
-        <p className="px-1 text-sm text-muted-foreground" data-testid="store-kit-sitting">
+        <p className="px-1 text-sm text-foreground" data-testid="store-kit-sitting">
           Sitting {dayLabel(sitting, today)} · {inDays(daysBetween(today, sitting))}
         </p>
       )}
@@ -153,7 +155,7 @@ export function ExamKit({
 
       <section aria-labelledby="kit-use" className="space-y-2">
         <h2 id="kit-use" className={CAPTION}>What you’ll use</h2>
-        <div className="overflow-hidden rounded-2xl bg-card">
+        <div className={cn(OUTLINE_CARD, 'overflow-hidden')}>
           {rows.map(({ id, step }, i) => (
             <StepRow
               key={id}
@@ -166,7 +168,7 @@ export function ExamKit({
             />
           ))}
         </div>
-        <p className="px-4 text-xs leading-relaxed text-muted-foreground">
+        <p className="px-4 text-[13px] leading-relaxed text-foreground">
           Nothing is sold here. Each product opens what its seller says about it, with the date its page was read.
         </p>
       </section>
@@ -181,27 +183,27 @@ export function ExamKit({
                 key={a}
                 onClick={() => onAisle(a)}
                 leading={
-                  <LogoTile size="sm" className="bg-muted text-foreground">
+                  <LogoTile size="sm" className="border border-border bg-ground text-foreground">
                     <Icon className="h-4 w-4" />
                   </LogoTile>
                 }
                 title={AISLE_LABEL[a]}
-                trailing={<span className="text-sm tabular-nums text-muted-foreground">{aisleCounts[a]}</span>}
+                trailing={<span className="text-sm tabular-nums">{aisleCounts[a]}</span>}
               />
             )
           })}
           <ListRow
             to="/upgrade"
             leading={
-              <LogoTile size="sm" className="bg-foreground text-background">
-                <ProBadge size="sm" className="bg-background text-foreground" />
+              <LogoTile size="sm" className="bg-foreground text-ground">
+                <ProBadge size="sm" className="bg-ground text-foreground" />
               </LogoTile>
             }
             title="Actuarial Notes Pro"
             subtitle="A daily study plan paced to your exam date"
             trailing={
               isPro
-                ? <span className="text-sm font-semibold text-green-700 dark:text-green-400">Active</span>
+                ? <span className="text-sm font-semibold">Active</span>
                 : <span className="text-sm font-semibold tabular-nums">$10 / month</span>
             }
           />
@@ -210,14 +212,16 @@ export function ExamKit({
 
       {next && (
         <div className="sticky bottom-[calc(var(--place-bar-height,0px)+0.75rem)] z-20 flex justify-end pt-2">
-          <button
+          {/* The screen's one filled button, the redesign's main action. */}
+          <Button
             type="button"
+            size="main"
             onClick={next.act}
             data-testid="store-kit-next"
-            className="flex h-12 w-full items-center justify-center rounded-full bg-foreground px-6 sm:w-auto sm:min-w-[18rem] text-base font-semibold text-background shadow-lg transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="w-full rounded-full sm:w-auto sm:min-w-[18rem]"
           >
             {next.label}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -260,32 +264,32 @@ function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
   // Neutral shades, darkest first: the bar tells the parts apart without the exam's colour.
   const shades = ['bg-foreground', 'bg-foreground/60', 'bg-foreground/35', 'bg-foreground/20']
   return (
-    <section aria-label="What your kit costs" className="space-y-3 rounded-2xl border border-border p-4" data-testid="store-kit-cost">
+    <section aria-label="What your kit costs" className={cn(OUTLINE_CARD, 'space-y-3 p-4')} data-testid="store-kit-cost">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-sm text-muted-foreground">Your kit costs</span>
+        <span className="text-sm font-semibold">Your kit costs</span>
         <span className="text-2xl font-bold tabular-nums">
-          {cost.from && <span className="mr-1 text-base font-medium text-muted-foreground">from</span>}
+          {cost.from && <span className="mr-1 text-base font-medium">from</span>}
           {money(cost.total)}
         </span>
       </div>
       {cost.parts.length > 1 && (
-        <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+        <div className="flex h-2 gap-0.5 overflow-hidden rounded-full border border-border" aria-hidden>
           {cost.parts.map((p, i) => (
             <span key={p.step} className={shades[i % shades.length]} style={{ flex: `${p.amount} 1 0` }} />
           ))}
         </div>
       )}
-      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground">
         {cost.parts.map((p, i) => (
           <li key={p.step} className="flex min-w-0 items-center gap-1.5">
             {cost.parts.length > 1 && <span aria-hidden className={cn('h-2 w-2 shrink-0 rounded-full', shades[i % shades.length])} />}
             <span className="truncate">{p.label}</span>
-            <span className="font-semibold tabular-nums text-foreground">{money(p.amount)}</span>
+            <span className="font-semibold tabular-nums">{money(p.amount)}</span>
           </li>
         ))}
       </ul>
       {cost.leftOut > 0 && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-[13px] text-foreground">
           {cost.leftOut === 1 ? 'One choice is' : `${cost.leftOut} choices are`} priced in another currency and not added in.
         </p>
       )}
@@ -321,14 +325,14 @@ function RegistrationCard({
           : ['Not open yet', 'The registration dates for the next sitting aren’t published yet.']
   const price = fee.prices[0] ? formatPrice(fee.prices[0]) : null
   return (
-    <div className="space-y-3 rounded-2xl bg-card p-4" data-testid="store-kit-registration">
+    <div className={cn(OUTLINE_CARD, 'space-y-3 p-4')} data-testid="store-kit-registration">
       <div className="flex justify-between gap-3">
         <div className="min-w-0 space-y-0.5">
           <p className="flex items-center gap-2 font-semibold">
-            {registered && <CheckMark className="h-5 w-5" />}
+            {registered && <CheckMark className="h-5 w-5 text-foreground" />}
             {title}
           </p>
-          <p className="text-sm leading-snug text-muted-foreground">{body}</p>
+          <p className="text-sm leading-snug text-foreground">{body}</p>
         </div>
         {price && <span className="shrink-0 font-semibold tabular-nums">{price}</span>}
       </div>
@@ -352,7 +356,7 @@ function OutlineButton({ onClick, pressed, testId, children }: { onClick: () => 
       aria-pressed={pressed}
       data-testid={testId}
       data-sound={pressed === undefined ? undefined : 'select'}
-      className="inline-flex h-10 items-center rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex h-11 items-center rounded-full border-[1.5px] border-foreground px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {children}
     </button>
@@ -403,21 +407,21 @@ function StepRow({
       disabled={!step}
       data-testid={`store-kit-step-${id}`}
       className={cn(
-        'flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-default disabled:hover:bg-transparent',
+        'flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-default disabled:hover:bg-transparent',
         !first && 'border-t border-border',
       )}
     >
       {covered ? (
-        <CheckMark className="h-6 w-6 shrink-0" />
+        <CheckMark className="h-6 w-6 shrink-0 text-foreground" />
       ) : (
-        <span aria-hidden className="h-6 w-6 shrink-0 rounded-full border-2 border-muted-foreground/50" />
+        <span aria-hidden className="h-6 w-6 shrink-0 rounded-full border-[1.5px] border-foreground" />
       )}
       <span className="min-w-0 flex-1">
         <span className="block font-semibold">{title}</span>
-        <span className="line-clamp-2 text-sm leading-snug text-muted-foreground">{sub}</span>
+        <span className="line-clamp-2 text-sm leading-snug">{sub}</span>
       </span>
-      <span className={cn('shrink-0 text-sm tabular-nums', trailing === 'Choose' ? 'font-semibold' : 'text-muted-foreground')}>{trailing}</span>
-      {step && <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />}
+      <span className={cn('shrink-0 text-sm tabular-nums', trailing === 'Choose' ? 'font-bold' : 'font-normal')}>{trailing}</span>
+      {step && <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />}
     </button>
   )
 }

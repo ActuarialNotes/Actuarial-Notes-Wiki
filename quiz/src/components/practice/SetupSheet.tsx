@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { TickBox } from '@/components/ui/TickBox'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { LevelSquare } from '@/components/LevelSquare'
+import { CheckMark } from '@/components/CheckMark'
 import { useIsReadingPdf } from '@/hooks/usePdfReader'
 import type { MasteryState } from '@/lib/mastery'
 import type { Difficulty } from '@/lib/parser'
@@ -216,11 +217,14 @@ export function DifficultyButtons({
             data-sound="tick"
             onClick={() => onChange(toggleDifficultyLevel([...levels], level))}
             className={cn(
-              'flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-px rounded-2xl border-[1.5px] border-foreground transition-colors',
+              'relative flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-px rounded-2xl transition-colors',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
-              on ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
+              // A chosen level is a 2px edge and the CheckMark, never a fill:
+              // Start stays the popup's one filled button (style guide §13.4).
+              on ? 'border-2 border-foreground' : 'border-[1.5px] border-border hover:border-foreground',
             )}
           >
+            {on && <CheckMark className="absolute right-1.5 top-1.5 h-4 w-4 text-foreground" />}
             <span className="text-[15px] font-bold">{LEVEL_NAME[level]}</span>
             {counts && <span className="text-[13px] tabular-nums">{counts[level]}</span>}
           </button>

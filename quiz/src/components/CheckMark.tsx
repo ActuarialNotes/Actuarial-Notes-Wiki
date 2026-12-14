@@ -10,12 +10,10 @@
 // whose tick is drawn, not subtracted).
 //
 // Colour comes from `currentColor`, so a surface sets it with a text class.
-// The default is the exam's own colour wherever an exam is in scope (an
-// ancestor spreads `examAccentStyle`, which sets `--exam-accent-vivid`), and
-// the semantic "done" green of docs/style-guide.md §4.1 everywhere else. A
-// check picked or finished inside one exam's screen is that exam's, the way
-// the edge under its topic group and its logo are; outside any exam it stays
-// the one green, so a check never has to be decoded.
+// The default is the text colour (style guide §13.4): on a redesigned screen
+// green means a correct answer and the exam's colour belongs on its logo, so a
+// tick that means "done" or "chosen" carries neither. A surface that marks an
+// answer passes `ANSWER_TEXT.correct` itself.
 //
 // Sizing is the caller's: pass `h-4 w-4` (row), `h-5 w-5` (group row) or
 // `h-7 w-7` (card corner). See `CompletionCornerBadge` for the corner overlay.
@@ -24,8 +22,7 @@ import { useId } from 'react'
 import { cn } from '@/lib/utils'
 
 export interface CheckMarkProps {
-  /** Size + colour classes. Colour defaults to the exam's accent in an exam's
-   *  scope, else the "done" green. */
+  /** Size + colour classes. Colour defaults to the text colour. */
   className?: string
   /** Thickness of the cut-out tick, in the 24-unit viewBox. */
   strokeWidth?: number
@@ -34,7 +31,7 @@ export interface CheckMarkProps {
 }
 
 /** The exam's accent where one is in scope, else the "done" green. */
-export const CHECK_COLOR = 'text-[color:var(--exam-accent-vivid,theme(colors.green.500))]'
+export const CHECK_COLOR = 'text-foreground'
 
 export function CheckMark({ className, strokeWidth = 2.75, label }: CheckMarkProps) {
   // One mask per instance: ids are document-global, and two marks with the

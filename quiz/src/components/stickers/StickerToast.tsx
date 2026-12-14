@@ -82,7 +82,7 @@ function Toast({ sticker: current, onOpen }: { sticker: StickerDef; onOpen: () =
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
-        className="sticker-toast pointer-events-auto flex max-w-[360px] items-center gap-3.5 rounded-full border-[1.5px] border-foreground bg-ground py-2 pl-2 pr-5 text-left shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="sticker-toast pointer-events-auto flex max-w-[360px] items-center gap-3.5 rounded-full border-[1.5px] border-foreground bg-ground py-2 pl-2 pr-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         data-testid="sticker-toast"
         data-sound="none"
       >

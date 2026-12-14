@@ -27,9 +27,11 @@ describe('CheckMark', () => {
     expect(new Set(ids).size).toBe(2)
   })
 
-  it("is the exam's colour in an exam's scope, the done green outside one", () => {
+  it('is the text colour by default, with no exam colour or green', () => {
     const html = renderToStaticMarkup(<CheckMark />)
-    expect(html).toContain('var(--exam-accent-vivid,theme(colors.green.500))')
+    expect(html).toContain('text-foreground')
+    expect(html).not.toContain('exam-accent')
+    expect(html).not.toContain('green')
     const custom = renderToStaticMarkup(<CheckMark className="text-orange-500" />)
     expect(custom).toContain('text-orange-500')
     // A surface's own colour replaces the default rather than fighting it.

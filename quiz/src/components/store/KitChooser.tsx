@@ -72,7 +72,7 @@ export function KitChooser({
       <div data-testid="store-kit-chooser" className="contents">
         <div className="space-y-1">
           <PopupTitle id={titleId}>{title}</PopupTitle>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-foreground">
             {id === 'calculator' ? `${n} allowed in the exam room. Which one will you use?` : `${n} ${n === 1 ? 'option' : 'options'}. Which one will you use?`}
           </p>
         </div>
@@ -92,7 +92,7 @@ export function KitChooser({
               onClick={() => setSort(sort === 'price' ? 'shelf' : 'price')}
               aria-pressed={sort === 'price'}
               data-sound="select"
-              className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowUpDown className="h-3.5 w-3.5" aria-hidden />
               {sort === 'price' ? 'Lowest price first' : 'By kind'}
@@ -136,7 +136,7 @@ export function KitChooser({
             )
           })}
           {other && <Option picked={pending === KIT_OWN} label={other} onPick={() => setPending(KIT_OWN)} />}
-          {items.length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">Nothing of this kind for this exam.</p>}
+          {items.length === 0 && <p className="py-4 text-center text-sm text-foreground">Nothing of this kind for this exam.</p>}
         </div>
 
         <div className="sticky -bottom-7 -mx-5 flex flex-wrap items-center gap-2 border-t border-border bg-ground px-5 pb-7 pt-3 sm:-bottom-6 sm:-mx-6 sm:px-6 sm:pb-6">
@@ -145,7 +145,7 @@ export function KitChooser({
               type="button"
               onClick={() => onCompare(compare, title)}
               data-testid={id === 'learn' ? 'store-compare' : `store-compare-${id}`}
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-12 items-center gap-2 rounded-full border-[1.5px] border-foreground px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Columns3 className="h-4 w-4" aria-hidden />
               Compare {n}
@@ -155,7 +155,7 @@ export function KitChooser({
             <button
               type="button"
               onClick={() => onPick(null)}
-              className="inline-flex h-12 items-center px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-12 items-center px-3 text-sm font-semibold text-foreground transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Clear choice
             </button>
@@ -165,7 +165,7 @@ export function KitChooser({
             onClick={confirm}
             disabled={!changed || pending === null}
             data-testid="store-kit-choose"
-            className="ml-auto inline-flex h-12 min-w-[9rem] flex-1 items-center justify-center rounded-full bg-foreground px-5 text-base font-semibold text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground"
+            className="ml-auto inline-flex h-12 min-w-[9rem] flex-1 items-center justify-center rounded-full bg-foreground px-5 text-base font-semibold text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
           >
             {changed ? 'Use this one' : pending === null ? 'Pick one above' : 'Chosen'}
           </button>
@@ -188,7 +188,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       data-sound="select"
       className={cn(
         'inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        on ? 'bg-pick text-pick-foreground' : 'border border-border hover:bg-accent',
+        on ? 'border-[1.5px] border-foreground bg-foreground text-ground' : 'border-[1.5px] border-foreground text-foreground hover:bg-foreground/10',
       )}
     >
       {children}
@@ -230,21 +230,21 @@ function Option({
         className="flex min-w-0 flex-1 items-start gap-3 rounded-l-2xl py-3 pl-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         {picked ? (
-          <CheckMark className="mt-0.5 h-5 w-5 shrink-0" />
+          <CheckMark className="mt-0.5 h-5 w-5 shrink-0 text-foreground" />
         ) : (
-          <span aria-hidden className="mt-0.5 h-5 w-5 shrink-0 rounded-full border-2 border-muted-foreground/50" />
+          <span aria-hidden className="mt-0.5 h-5 w-5 shrink-0 rounded-full border-[1.5px] border-foreground" />
         )}
         <span className="min-w-0 flex-1 space-y-1">
-          {kind && <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{kind}</span>}
+          {kind && <span className="block text-[13px] font-semibold uppercase tracking-wider">{kind}</span>}
           <span className="block text-sm font-semibold leading-snug">{label}</span>
           {(detail || price) && (
-            <span className="flex flex-wrap justify-between gap-x-3 text-xs text-muted-foreground">
+            <span className="flex flex-wrap justify-between gap-x-3 text-[13px]">
               <span>{detail}</span>
-              {price && <span className="font-semibold tabular-nums text-foreground">{price}</span>}
+              {price && <span className="font-semibold tabular-nums">{price}</span>}
             </span>
           )}
           {bar !== undefined && (
-            <span className="relative block h-1 rounded-full bg-muted" aria-hidden>
+            <span className="relative block h-1 rounded-full bg-border" aria-hidden>
               {bar && (
                 <span className="absolute top-0 h-1 min-w-[6px] rounded-full bg-foreground/60" style={{ left: `${bar.left}%`, width: `${bar.width}%` }} />
               )}
@@ -258,7 +258,7 @@ function Option({
           onClick={onOpen}
           aria-label={`What the seller says about ${label}`}
           data-testid={testId}
-          className="flex w-11 shrink-0 items-center justify-center rounded-r-2xl text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="flex w-11 shrink-0 items-center justify-center rounded-r-2xl text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <ChevronRight className="h-4 w-4" aria-hidden />
         </button>

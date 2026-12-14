@@ -86,7 +86,7 @@ export const FloatingSearchBar = forwardRef(function FloatingSearchBar(
     <div
       ref={setRef}
       data-floating-search
-      className={cn('sticky top-0 z-50 border-b bg-background/90 backdrop-blur-md', className)}
+      className={cn('sticky top-0 z-50 border-b border-border bg-ground', className)}
     >
       <div className={cn('mx-auto px-4 sm:px-6', WIDTH_CLASS[width])}>{children}</div>
       {banner}
@@ -161,7 +161,7 @@ export function FloatingSearchInput({
   }
   return (
     <div className="flex h-[calc(3.5rem-1px)] items-center gap-2">
-      <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+      <Search className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
       <input
         ref={inputRef}
         // `type="text"`, not `search`: the field is cleared by the button on its
@@ -175,14 +175,14 @@ export function FloatingSearchInput({
         autoComplete="off"
         spellCheck={false}
         // 16px below `sm` is what stops iOS zooming the page on focus.
-        className="min-w-0 flex-1 border-0 bg-transparent text-[16px] text-foreground placeholder:text-muted-foreground focus:outline-none sm:text-sm"
+        className="min-w-0 flex-1 border-0 bg-transparent text-[16px] text-foreground placeholder:text-foreground/60 focus:outline-none sm:text-sm"
       />
       {value && (
         <button
           type="button"
           onClick={() => (onClear ? onClear() : onChange(''))}
           aria-label="Clear search"
-          className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+          className="shrink-0 text-foreground transition-colors hover:opacity-70"
         >
           <X className="h-4 w-4" />
         </button>
@@ -319,7 +319,7 @@ export function FloatingSearchBack({
   onClick?: () => void
 }) {
   const className =
-    'not-prose -ml-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+    'not-prose -ml-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
   const chevron = <ChevronLeft className="h-6 w-6" aria-hidden />
   if (back) {
     const name = backLabel(back)
@@ -368,7 +368,7 @@ export function SearchScopePill({ active, disabled, onClick, children }: SearchS
 export function SearchBackdrop({ onDismiss }: { onDismiss: () => void }) {
   return (
     <div
-      className="fixed inset-0 z-[44] bg-background/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[44] bg-ground/70"
       onMouseDown={e => {
         e.preventDefault()
         onDismiss()

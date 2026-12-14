@@ -159,3 +159,34 @@ test('the player opens on the read-along, the words being read', async ({ page }
   await expect(panel).toBeHidden()
   await expect(page.getByTestId('podcast-player').getByRole('button', { name: /^(Play|Pause)$/ })).toBeVisible()
 })
+
+test('focus mode lays the read-along alone over the screen, and Esc comes back', async ({ page }) => {
+  await setUp(page)
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  const panel = page.getByRole('dialog', { name: /^Today's episode/ })
+  await expect(panel.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 })
+  await panel.getByRole('button', { name: 'Pause' }).click()
+  await panel.getByRole('button', { name: 'Focus mode' }).click()
+  const focus = page.getByTestId('podcast-focus')
+  await expect(focus).toBeVisible()
+  // The words move into focus mode, with the player's controls at its foot.
+  await expect(focus.getByTestId('podcast-read-along')).toBeVisible()
+  await expect(focus.getByRole('button', { name: 'Play' })).toBeVisible()
+  await expect(panel.getByTestId('podcast-read-along')).toHaveCount(0)
+  await page.screenshot({ path: 'test-results/podcast-focus.png' })
+  // Space plays from anywhere on the page.
+  await focus.click({ position: { x: 5, y: 200 } })
+  await page.keyboard.press(' ')
+  await expect(focus.getByRole('button', { name: 'Pause' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(focus).toBeHidden()
+  // Back in the popup, which Esc didn't close.
+  await expect(panel.getByTestId('podcast-read-along')).toBeVisible()
+  // F opens it again; the X leaves it.
+  await page.keyboard.press('f')
+  await expect(focus).toBeVisible()
+  await focus.getByRole('button', { name: 'Exit focus mode' }).click()
+  await expect(focus).toBeHidden()
+  await expect(panel).toBeVisible()
+})

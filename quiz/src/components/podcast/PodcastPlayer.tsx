@@ -1,12 +1,15 @@
-import { lazy, Suspense, useId, type MouseEvent } from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link } from 'react-router-dom'
-import { ChevronDown, Gem, Headphones, Loader2 } from 'lucide-react'
+import { ChevronDown, Gem, Headphones, Loader2, Maximize2 } from 'lucide-react'
 import { PlayButton, SkipButton } from '@/components/podcast/PlayerControls'
 import { usePodcast, PODCAST_RATES, type PodcastEpisode } from '@/stores/podcastStore'
 import { chapterIndexAt, chapterLabel, clockLabel } from '@/lib/podcast'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { Popup } from '@/components/ui/Popup'
+import { PodcastFocus } from '@/components/podcast/PodcastFocus'
+import { isTypingTarget } from '@/hooks/useKeyboard'
+import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
 // The read-along draws KaTeX and reads the vault's pages: its own chunk, fetched when the player opens.
@@ -20,7 +23,9 @@ const ReadAlong = lazy(() => import('@/components/podcast/ReadAlong').then(m => 
  * below. Closing the popup folds it back to the pill and the
  * episode plays on; only **End episode** stops it. The audio itself is the
  * store's (stores/podcastStore.ts), so it keeps playing as the reader moves
- * around the app; this is only a view of it.
+ * around the app; this is only a view of it. **Focus** (the button right of
+ * the play controls, or F) lays the read-along alone over the whole screen
+ * (PodcastFocus.tsx); leaving it comes back to the popup where it was.
  */
 export function PodcastPlayer() {
   const episode = usePodcast(s => s.episode)
@@ -94,10 +99,39 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
   const headingId = useId()
   const current = chapterIndexAt(episode.chapters, time)
   const ready = status === 'ready'
+  // Focus mode: the read-along alone on the ground. The popup stays mounted
+  // under it (suspended, so Esc and Tab are focus mode's) and the read-along
+  // moves into it, so leaving it lands back where the reader was.
+  const [focus, setFocus] = useState(false)
+  // The desk lamp's pull chain on the way in and out, as on Flashcards.
+  const focusSeen = useRef(focus)
+  useEffect(() => {
+    if (focusSeen.current === focus) return
+    focusSeen.current = focus
+    playSound(focus ? 'focusOn' : 'focusOff')
+  }, [focus])
+  useEffect(() => {
+    if (focus) return
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key !== 'f' && e.key !== 'F') return
+      if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e)) return
+      e.preventDefault()
+      setFocus(true)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [focus])
+  const readAlong = (
+    <Suspense fallback={<div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading" /></div>}>
+      <ReadAlong episode={episode} />
+    </Suspense>
+  )
   const nextRate = PODCAST_RATES[(PODCAST_RATES.indexOf(rate as typeof PODCAST_RATES[number]) + 1) % PODCAST_RATES.length]
 
   return (
-    <Popup onClose={onClose} labelledBy={headingId} full className="gap-0 sm:max-w-2xl sm:pt-4">
+    <>
+    {focus && <PodcastFocus episode={episode} onExit={() => setFocus(false)}>{readAlong}</PodcastFocus>}
+    <Popup onClose={onClose} labelledBy={headingId} full suspended={focus} className="gap-0 sm:max-w-2xl sm:pt-4">
       <div id={id} data-testid="podcast-panel" className="contents">
         {/* The controls stay at the top while the words scroll under them. */}
         <div className="sticky -top-3 z-10 -mx-5 -mt-3 flex flex-col gap-4 border-b border-border bg-ground px-5 pb-3 pt-3 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
@@ -150,7 +184,17 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
             <SkipButton seconds={-15} />
             <PlayButton size="lg" />
             <SkipButton seconds={15} />
-            <span className="w-14" aria-hidden />
+            <button
+              type="button"
+              onClick={() => setFocus(true)}
+              data-sound="none"
+              aria-pressed={focus}
+              aria-label="Focus mode"
+              title="Focus mode (F)"
+              className="flex h-12 w-14 items-center justify-center rounded-full hover:bg-foreground/5"
+            >
+              <Maximize2 className="h-5 w-5" aria-hidden />
+            </button>
           </div>
         </div>
 
@@ -165,9 +209,7 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
           <p className="mt-4 text-[15px] text-foreground" role="alert">The episode didn't load. Check your connection and try again from Today.</p>
         )}
 
-        <Suspense fallback={<div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin" aria-label="Loading" /></div>}>
-          <ReadAlong episode={episode} />
-        </Suspense>
+        {!focus && readAlong}
 
         <h3 className="mt-2 border-t border-border pb-1 pt-4 text-[15px] font-semibold">Chapters</h3>
         <ol className="-mx-2" aria-label="Chapters">
@@ -222,5 +264,6 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
         </button>
       </div>
     </Popup>
+    </>
   )
 }

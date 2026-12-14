@@ -53,6 +53,19 @@ export const EXAM_PACE: Record<string, ExamPace> = {
   // 1,076.5 points and 376 questions in all (their covers, transcribed in
   // docs/question-sources.md, Appendix A §1) — about 77 points in 27 questions.
   'Exam 6U': { minutes: 240, per: 'point', units: 77, questions: 27 },
+  // Exams 6C, 7, 8 and 9 have no format guide. Each exam page gives the sitting
+  // 4 hours and no point total; the total is the latest released paper's, from
+  // the CAS's pass-mark tables (`data/casPassMarks.json`), and its question
+  // count that paper's in the bank (Exam 7's and 8's counting the questions
+  // since moved to Exam 9).
+  // Exam 6-Canada, Fall 2019: 70.25 points, 31 questions.
+  'Exam 6C': { minutes: 240, per: 'point', units: 70.25, questions: 31 },
+  // Exam 7, Spring 2019: 54.75 points, 21 questions.
+  'Exam 7': { minutes: 240, per: 'point', units: 54.75, questions: 21 },
+  // Exam 8, Fall 2019: 52.5 points, 19 questions.
+  'Exam 8': { minutes: 240, per: 'point', units: 52.5, questions: 19 },
+  // Exam 9, Spring 2019: 52.5 points, 19 questions.
+  'Exam 9': { minutes: 240, per: 'point', units: 52.5, questions: 19 },
   // The DISCs have no format guide; CAS's DISC page (transcribed in
   // `data/examSittingDetails.ts`): "100 minutes to complete 75
   // application-based multiple-choice questions" — each of the three alike.
@@ -108,6 +121,18 @@ export function timeAllowanceSeconds(
 /** "6:00 per question", "4:22 per point" — the pace as the settings menu says it. */
 export function formatPace(pace: ExamPace): string {
   return `${formatClock(Math.round(secondsPerUnit(pace)))} per ${pace.per}`
+}
+
+/**
+ * The pace as said under the Timed switch: per question, and for a paper paced
+ * by the point, the point's clock and what its average question gets
+ * ("4:34 per point · about 13 min a question").
+ */
+export function formatPaceDetail(pace: ExamPace): string {
+  const line = formatPace(pace)
+  if (pace.per !== 'point' || !pace.questions) return line
+  const perQuestion = Math.round(pace.minutes / pace.questions)
+  return `${line} · about ${perQuestion} min a question`
 }
 
 /** A duration as a clock: "4:05", "1:02:09". Negative input is read as its size. */

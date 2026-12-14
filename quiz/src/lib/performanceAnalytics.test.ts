@@ -100,7 +100,7 @@ describe('pacing', () => {
   })
 
   it('is null for an exam with no pace on file', () => {
-    expect(pacing([row('a1', true, 30)], questions, 'Exam 9')).toBeNull()
+    expect(pacing([row('a1', true, 30)], questions, 'Exam PA')).toBeNull()
   })
 })
 

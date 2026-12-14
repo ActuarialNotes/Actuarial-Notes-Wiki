@@ -54,7 +54,7 @@ describe('quizBankInfo', () => {
 
   it('carries the paper’s pace, or none for an exam with no pace on file', () => {
     expect(quizBankInfo([], 'Probability').pace).toBe(EXAM_PACE['Probability'])
-    expect(quizBankInfo([], 'Exam 8').pace).toBeNull()
+    expect(quizBankInfo([], 'Exam PA').pace).toBeNull()
   })
 })
 

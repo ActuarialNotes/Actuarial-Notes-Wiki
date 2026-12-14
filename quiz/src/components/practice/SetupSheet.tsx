@@ -247,7 +247,7 @@ export function SittingSwitches({
   onRevealChange: (next: RevealMode) => void
   timed: boolean
   onTimedChange: (next: boolean) => void
-  /** The exam's pace: "6:00 per question". */
+  /** The exam's pace, said under Timed while it is on: "6:00 per question". */
   timedPace?: string
   conceptLinks: boolean
   onConceptLinksChange: (next: boolean) => void
@@ -256,7 +256,7 @@ export function SittingSwitches({
 }) {
   return (
     <div data-sheet-section="sitting" className={cn('flex scroll-mt-2 flex-col', rule && 'border-t border-border pt-1.5')}>
-      <SwitchRow label="Timed" aside={timedPace} on={timed} onToggle={() => onTimedChange(!timed)} />
+      <SwitchRow label="Timed" detail={timed ? timedPace : undefined} on={timed} onToggle={() => onTimedChange(!timed)} />
       <SwitchRow
         label="Show answers after each question"
         on={reveal === 'during'}
@@ -268,10 +268,11 @@ export function SittingSwitches({
 }
 
 function SwitchRow({
-  label, aside, on, onToggle,
+  label, detail, on, onToggle,
 }: {
   label: string
-  aside?: string
+  /** A line under the label. */
+  detail?: string
   on: boolean
   onToggle: () => void
 }) {
@@ -285,8 +286,10 @@ function SwitchRow({
       onClick={onToggle}
       className={cn('flex min-h-[52px] w-full items-center gap-3.5 text-left', ROW_FOCUS)}
     >
-      <span className="min-w-0 flex-1 text-base font-medium leading-snug">{label}</span>
-      {aside && <span className="shrink-0 text-sm tabular-nums">{aside}</span>}
+      <span className="flex min-w-0 flex-1 flex-col py-2">
+        <span className="text-base font-medium leading-snug">{label}</span>
+        {detail && <span className="text-sm leading-snug tabular-nums">{detail}</span>}
+      </span>
       <span
         aria-hidden="true"
         className={cn(

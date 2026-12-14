@@ -174,6 +174,6 @@ describe('debriefSections', () => {
     expect(d.seconds).toBe(1400)
   })
   it('has no allowance for an exam with no pace', () => {
-    expect(debriefSections(qs, responses, {}, syllabus, 'Exam 7').allowed).toBeNull()
+    expect(debriefSections(qs, responses, {}, syllabus, 'Exam PA').allowed).toBeNull()
   })
 })

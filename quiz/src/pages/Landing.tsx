@@ -21,7 +21,7 @@ import { buildPastExamRows, examSourceLabel, PRACTICE_EXAM_LABEL, practiceExamQu
 import { PUBLISHER_ORDER, questionPublisher } from '@/lib/questionPublisher'
 import { examStatus } from '@/lib/examStatus'
 import { difficultyLevelsToParam, inDifficultyLevels } from '@/lib/quizDifficulty'
-import { formatPace, paceForExam } from '@/lib/quizTiming'
+import { formatPaceDetail, paceForExam } from '@/lib/quizTiming'
 import { estimateSeconds, formatEstimate, topicPills } from '@/lib/quizSetup'
 import {
   conceptLevels,
@@ -387,7 +387,7 @@ export default function Landing() {
 
   // The real paper's pace, said beside the Timed switch.
   const topicPace = paceForExam(topic)
-  const timedPace = topicPace ? formatPace(topicPace) : undefined
+  const timedPace = topicPace ? formatPaceDetail(topicPace) : undefined
 
   // ── The three pools: the card's quiz, a practice exam, the past papers ──
   const { pool: quizPool, difficultyCounts, beforeKeep: quizPoolEveryRecord } = useBuilderPool({
@@ -432,7 +432,11 @@ export default function Landing() {
     return s === null ? null : formatEstimate(s)
   }
   const quizEstimate = estimateFor(quizPool, quizCount)
-  const practiceSeconds = estimateSeconds(practicePool, practiceCount)
+  // A paper paced by the point is drawn to its point total, so it lasts the
+  // sitting's length; the count beside it is the paper's, not what is timed.
+  const practiceSeconds = topicPace?.per === 'point' && practiceCount > 0
+    ? topicPace.minutes * 60
+    : estimateSeconds(practicePool, practiceCount)
 
   // The card's two buttons: the topics picked, and Settings.
   const pills = useMemo(

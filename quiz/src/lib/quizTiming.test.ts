@@ -3,6 +3,7 @@ import {
   EXAM_PACE,
   formatClock,
   formatPace,
+  formatPaceDetail,
   paceForExam,
   pointsForPace,
   storedWithTimed,
@@ -49,11 +50,17 @@ describe('timeAllowanceSeconds', () => {
 
   it('gives no budget rather than an invented one', () => {
     expect(timeAllowanceSeconds([])).toBeNull()
-    expect(timeAllowanceSeconds([{ exam: 'Exam 9', points: 1 }])).toBeNull()
+    expect(timeAllowanceSeconds([{ exam: 'Exam PA', points: 1 }])).toBeNull()
     expect(timeAllowanceSeconds([
       { exam: 'Probability', points: 1 },
-      { exam: 'Exam 9', points: 1 },
+      { exam: 'Exam PA', points: 1 },
     ])).toBeNull()
+  })
+
+  it('says what a question gets on a paper paced by the point', () => {
+    expect(formatPaceDetail(EXAM_PACE['Probability'])).toBe('6:00 per question')
+    expect(formatPaceDetail(EXAM_PACE['Exam 9'])).toBe('4:34 per point · about 13 min a question')
+    expect(formatPaceDetail(EXAM_PACE['Exam 5'])).toBe('4:22 per point')
   })
 
   it('covers every exam with a question bank', () => {

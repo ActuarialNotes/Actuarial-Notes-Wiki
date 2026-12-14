@@ -19,7 +19,7 @@ import { buildPastExamRows, examSourceLabel, formatPassRate, type PastExamRow } 
 import { foldPapers, QUIZ_SCREEN, quizScreenPath, rowDuration } from '@/lib/practiceHome'
 import { papersFilter, quizExamFor, quizLaunchUrl, shelfPdfLinks } from '@/lib/quizBuilder'
 import { estimateSeconds } from '@/lib/quizSetup'
-import { formatPace, paceForExam } from '@/lib/quizTiming'
+import { formatPaceDetail, paceForExam } from '@/lib/quizTiming'
 import { cn } from '@/lib/utils'
 
 // Past papers (docs/redesign-spec.md §7a.3, canvas `Papers`): one row per
@@ -158,7 +158,7 @@ export default function PastPapers() {
           documents={documents}
           documentSubtitle={`${examLabel} · ${open.label}`}
           settings={settings}
-          timedPace={pace ? formatPace(pace) : undefined}
+          timedPace={pace ? formatPaceDetail(pace) : undefined}
           canStart={openPool.length > 0}
           onStart={() => start(open)}
           onClose={() => setOpenKey(null)}

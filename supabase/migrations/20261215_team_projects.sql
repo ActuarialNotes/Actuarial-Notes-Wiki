@@ -6,8 +6,12 @@
 --   1. A cohort is invisible to anyone without a membership in it. Briefs name
 --      partner staff and are unsigned partner documents, so nothing here is
 --      readable by an account that hasn't joined.
---   2. Partner data never lands here. There is no file column anywhere; a data
---      source is a name and a status, and a deliverable is a link.
+--   2. Partner data never lands here. A data source is a name and a status,
+--      and a deliverable is a link. The one place files are kept is the team's
+--      code workspace (team_files): scripts, notes and data imported from a
+--      public source, which the app files under public/<source>/ and logs in
+--      public/SOURCES.md (quiz/src/lib/teamWorkspace.ts). The import dialog
+--      never offers a shared-agreement or City source.
 --
 -- The authored content (programs, cohorts, projects) is written only by the
 -- service role, from a seed file kept outside the public repository
@@ -330,3 +334,43 @@ $$;
 
 REVOKE ALL ON FUNCTION redeem_team_invite(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION redeem_team_invite(text) TO authenticated;
+
+-- ---------------------------------------------------------------------------
+-- The team's code workspace: one shared set of files per project, synced the
+-- way a PCPA attempt's are (quiz/src/lib/project/projectSync.ts: last writer
+-- wins per file, deletions as tombstones). Read and written by those who can
+-- edit the project; read by the cohort's faculty leads. Other teams never see
+-- it.
+
+CREATE TABLE IF NOT EXISTS team_files (
+  project_id  text NOT NULL REFERENCES team_projects(id) ON DELETE CASCADE,
+  path        text NOT NULL CHECK (length(path) BETWEEN 1 AND 300 AND path NOT LIKE 'data/%' AND path NOT LIKE '/%' AND position('..' in path) = 0),
+  content     text CHECK (content IS NULL OR length(content) <= 2000000),
+  encoding    text NOT NULL DEFAULT 'text' CHECK (encoding IN ('text', 'base64')),
+  read_only   boolean NOT NULL DEFAULT false,
+  size        integer NOT NULL DEFAULT 0,
+  deleted     boolean NOT NULL DEFAULT false,
+  updated_at  timestamptz NOT NULL DEFAULT now(),
+  updated_by  uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  PRIMARY KEY (project_id, path)
+);
+
+CREATE OR REPLACE FUNCTION team_can_read_files(p_project text) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT team_can_edit_project(p_project) OR EXISTS (
+    SELECT 1 FROM team_memberships m
+    WHERE m.user_id = auth.uid()
+      AND m.cohort_id = team_project_cohort(p_project)
+      AND m.role = 'faculty-lead'
+  )
+$$;
+
+ALTER TABLE team_files ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY team_files_read ON team_files FOR SELECT
+  USING (team_can_read_files(project_id));
+CREATE POLICY team_files_insert ON team_files FOR INSERT
+  WITH CHECK (team_can_edit_project(project_id) AND updated_by = auth.uid());
+CREATE POLICY team_files_update ON team_files FOR UPDATE
+  USING (team_can_edit_project(project_id))
+  WITH CHECK (team_can_edit_project(project_id) AND updated_by = auth.uid());

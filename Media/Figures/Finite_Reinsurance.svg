@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>The reinsurer's result against how bad the cedant's losses turn out: a real treaty's dashed line falls below zero into a hatched loss, while a finite contract is a thin solid band just above zero whatever happens</title>
+  <title>The reinsurer's result against how bad the cedant's losses turn out: a real treaty's dashed line falls below zero into a hatched loss, while a finite contract is a thin solid band just above zero whatever happens; the height is the reinsurer's result, zero marked</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -59,6 +59,10 @@ text {
     <text x="50.00" y="96.00" text-anchor="start" class="bold" style="font-size:14.4px">real treaty</text>
     <text x="50.00" y="198.00" text-anchor="start" class="bold" style="font-size:14.4px">finite</text>
     <text x="318.00" y="378.00" text-anchor="end" class="bold" style="font-size:13.2px">reinsurer loses</text>
+    <text x="30.00" y="231.00" text-anchor="end" class="bold" style="font-size:14.4px">0</text>
+    <g transform="rotate(-90 28.0 290.0)">
+    <text x="28.00" y="290.00" text-anchor="middle" class="bold" style="font-size:13.2px">reinsurer's result</text>
+    </g>
     <line x1="44.00" y1="374.00" x2="164.00" y2="374.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
     <text x="44.00" y="362.00" text-anchor="start" class="bold" style="font-size:13.2px">cedant's losses</text>
   </g>

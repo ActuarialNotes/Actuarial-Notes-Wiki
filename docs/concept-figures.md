@@ -174,6 +174,8 @@ media query's colour while the rest of the figure switched.
 
 ## Adding or changing a figure
 
+The readability review of every figure, with its open findings, is `docs/figure-review.md`.
+
 1. Write the builder in the module for its exam and area under `scripts/figures/` (or a new
    `mass_<exam>_<n>.py`): start with `f = vcard()` from `mass_kit`, draw inside the box
    `BX0..BX1` × `BY0..BY1`, and register it with `@mass("Concept Name", "alt text")`. The

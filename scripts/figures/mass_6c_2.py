@@ -83,7 +83,7 @@ def take_all_comers_rule():
 
 
 @mass("Automobile Insurance Reform", "Ten years of claim cost as bars under the "
-      "approved rate drawn as a stepped line: cost climbs past the rate, the gap "
+      "approved rate drawn as a stepped line, the first bar named claim cost: cost climbs past the rate, the gap "
       "above it hatched as the crisis, a dashed reform line cuts the cost back "
       "below the rate, and the climb starts again")
 def automobile_insurance_reform():
@@ -110,8 +110,13 @@ def automobile_insurance_reform():
     f.line(xr, 112, xr, base, cls="", stroke=INK, stroke_width="2",
            stroke_dasharray="5 4")
     label(f, xr, 100, "reform", size=12)
-    label(f, x0 + 4 * step - 6, base - 212 - 12, "crisis", size=12)
-    label(f, x0 + 9 * step + w / 2, base - 214 - 12, "cost", size=12)
+    # the crisis named on its first hatched block; the bars named once, along
+    # the first of them
+    label(f, x0 + step - 4, base - cost[1] + 4, "crisis", anchor="end", size=12)
+    xc, yc = x0 + w / 2 + 4.5, base - cost[0] / 2
+    f.raw(f'<g transform="rotate(-90 {xc:.1f} {yc:.1f})">')
+    label(f, xc, yc, "claim cost", size=11, on_ink=True)
+    f.raw("</g>")
     label(f, x0 + 6 * step + w / 2, base - 164 - 12, "rate", size=12)
     label(f, 183, base + 24, "years", size=11, bold=False)
     return f
@@ -210,15 +215,16 @@ def catastrophic_impairment():
 @mass("Tort Threshold and Deductible", "Four assessed awards as bars: $350,000, "
       "$120,000 and $40,000 above the threshold line, each with the $45,000 "
       "deductible hatched off its start so $305,000, $75,000 and $0 are paid, and "
-      "the $18,000 claim below the line dashed, failing the threshold")
+      "the $18,000 claim below the line dashed, failing the threshold; each row is "
+      "named by its award")
 def tort_threshold_and_deductible():
     f = vcard()
-    x0, s, h = 52, 0.76, 28
+    x0, s, h = 70, 0.74, 28
     xd = x0 + 45 * s
-    rows = [(96, 350, "D", "$305,000"), (172, 120, "C", "$75,000"),
-            (248, 40, "B", "$0")]
-    for y, amt, who, paid in rows:
-        label(f, x0 - 14, y + h / 2 + 6, who, size=12)
+    rows = [(96, 350, "$350k", "$305,000"), (166, 120, "$120k", "$75,000"),
+            (236, 40, "$40k", "$0")]
+    for y, amt, award, paid in rows:
+        label(f, x0 - 8, y + h / 2 + 5, award, anchor="end", size=11)
         f.rect(x0, y, min(amt, 45) * s, h, fill=hatch(f, gap=4), stroke=INK,
                stroke_width="2")
         if amt > 45:
@@ -227,16 +233,18 @@ def tort_threshold_and_deductible():
             label(f, xd + (amt - 45) * s / 2, y + h / 2 + 6, paid, size=12, on_ink=True)
         else:
             label(f, x0 + amt * s + 10, y + h / 2 + 6, paid, anchor="start", size=12)
-    # the threshold: claims below the line never reach the deductible
+    # the threshold: a divider set apart from the bars, passing above it and
+    # failing below; a claim below it never reaches the deductible
     ty = 304
     f.line(28, ty, 332, ty, cls="", stroke=INK, stroke_width="3")
-    label(f, 332, ty - 10, "threshold", anchor="end", size=12)
-    y = 326
-    label(f, x0 - 14, y + h / 2 + 6, "A", size=12)
+    label(f, 332, ty - 10, "meets threshold", anchor="end", size=12)
+    label(f, 332, ty + 22, "fails", anchor="end", size=12)
+    y = 330
+    label(f, x0 - 8, y + h / 2 + 5, "$18k", anchor="end", size=11)
     f.rect(x0, y, 18 * s, h, fill="none", stroke=INK, stroke_width="2",
            stroke_dasharray="4 3")
     label(f, x0 + 18 * s + 10, y + h / 2 + 6, "$0", anchor="start", size=12)
-    f.line(xd, 84, xd, ty - 4, cls="", stroke=INK, stroke_width="2",
+    f.line(xd, 84, xd, 278, cls="", stroke=INK, stroke_width="2",
            stroke_dasharray="5 4")
     label(f, xd + 6, 80, "deductible", anchor="start", size=12)
     return f
@@ -364,19 +372,23 @@ def code_of_consumer_rights():
 
 @mass("Court Case", "A court's building with its ruling, arrows fanning out to four "
       "open claims, each reserve an outline column topped with the solid increment "
-      "the ruling added")
+      "the ruling added, one column labelled reserve and + ruling")
 def court_case():
     f = vcard()
     building(f, BCX - 26, 110, 58)
     document(f, BCX + 38, 114, 44, solid=False)
     label(f, BCX + 66, 118, "ruling", anchor="start", size=12)
-    base = 348
+    base, w = 348, 56
     for i, old in enumerate([58, 82, 48, 70]):
-        x = 72 + 72 * i
+        x = 78 + 68 * i
         new = old * 1.6
         f.arrow(BCX + (x - BCX) * 0.2, 152, x, base - new - 10, colour=INK, width=2)
-        f.rect(x - 22, base - old, 44, old, fill="none", stroke=INK, stroke_width="2")
-        f.rect(x - 22, base - new, 44, new - old - 2, fill=INK)
+        f.rect(x - w / 2, base - old, w, old, fill="none", stroke=INK, stroke_width="2")
+        f.rect(x - w / 2, base - new, w, new - old - 2, fill=INK)
+        if i == 1:
+            # one column names its two parts
+            label(f, x, base - old / 2 + 5, "reserve", size=11)
+            label(f, x, base - old - (new - old) / 2 + 5, "+ ruling", size=11, on_ink=True)
     baseline(f, 30, 330, base)
     label(f, BCX, base + 24, "open claims", size=12)
     return f

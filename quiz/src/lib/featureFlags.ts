@@ -300,3 +300,13 @@ export const CLASSES_ENABLED: boolean = true
  * (playwright.config.ts), which opens them to every viewer so e2e/class.spec.ts runs.
  */
 export const CLASSES_OPEN_TO_ALL: boolean = import.meta.env.VITE_CLASSES_PREVIEW === 'on'
+
+// ── Team projects (docs/team-projects.md) ───────────────────────────────────
+//
+// Student teams working a partner's real project from a shared brief: a card
+// on Apply, a cohort page and a project workspace under `/apply/team`. Access
+// comes from a cohort membership (Supabase), not from Pro: an account with
+// none never sees a card, and its reads come back empty. Off hides the card
+// and sends `/apply/team/…` back to Apply. Turn it on once the migration
+// (20261215_team_projects.sql) is applied and the cohort is seeded.
+export const TEAM_PROJECTS_ENABLED: boolean = import.meta.env.VITE_TEAM_PROJECTS_PREVIEW === 'on'

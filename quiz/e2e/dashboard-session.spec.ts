@@ -322,3 +322,20 @@ test.describe('the session intro', () => {
     await expect(intro).toHaveCount(0)
   })
 })
+
+test.describe('on a wide screen', () => {
+  test.use({ viewport: { width: 1280, height: 900 } })
+
+  test('the syllabus is on the page, and its heading goes to the study guide rather than an overlay repeating it', async ({ page }) => {
+    await setUp(page, true)
+    await page.goto('/dashboard')
+    const heading = page.getByTestId('today-syllabus')
+    await expect(heading).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole('region', { name: 'Syllabus' }).locator('[data-concept-square]').first()).toBeVisible()
+    await expect(heading).toHaveAttribute('href', /\/wiki\/exam\//)
+    await page.screenshot({ path: 'test-results/today-syllabus-desktop.png' })
+    await heading.click()
+    await expect(page).toHaveURL(/\/wiki\/exam\//, { timeout: 30_000 })
+    await expect(page.getByRole('dialog', { name: 'Syllabus' })).toHaveCount(0)
+  })
+})

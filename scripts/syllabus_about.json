@@ -1,0 +1,71 @@
+{
+  "_doc": [
+    "How syllabus_write.py divides a page's long 'About the exam' note into sections.",
+    "Keyed by wiki id (several ids may share one layout, separated by spaces).",
+    "Each section is a bold label over the paragraphs whose text starts with one of its prefixes,",
+    "in the order listed; a claimed paragraph takes the list items that follow it. Every paragraph",
+    "must be claimed exactly once, or the page is written without sections and a warning printed.",
+    "'runin' bolds a heading the PDF ran into its paragraph ('Past Exams Past LTAM…');",
+    "'fix' removes extraction debris, [old, new] at the start of a paragraph. The syllabus's own",
+    "words are never changed otherwise."
+  ],
+  "acia-capstone": {
+    "sections": [
+      {"label": "Purpose", "starts": ["The overarching goal"]},
+      {"label": "Format", "starts": ["The ACIA Capstone Exam is administered", "Participants will complete"]},
+      {"label": "General learning objectives", "starts": ["General learning objectives"]},
+      {"label": "Parts of the exam", "starts": ["The exam is composed", "Note: Prerequisite"]},
+      {"label": "Grading", "starts": ["Performance of a participant", "Participants are highly encouraged"]}
+    ]
+  },
+  "acia-m1 acia-m2": {
+    "sections": [
+      {"label": "Purpose", "starts": ["The ACIA modules are a core"]},
+      {"label": "Format", "starts": ["They are administered", "The modules contain"]},
+      {"label": "What it assumes", "starts": ["The modules assume", "There is no formal prerequisite"]},
+      {"label": "When to take the second module", "starts": ["The second module should"]}
+    ]
+  },
+  "altam-1 astam-1": {
+    "runin": ["Exam Registration", "Introductory Study Note", "Past Exams", "Updates"],
+    "sections": [
+      {"label": "Format", "starts": ["The exam will be taken", "Five of the questions", "One of the questions", "At the end of the exam"]},
+      {"label": "What it assumes", "starts": ["Knowledge of the FM"]},
+      {"label": "Registration and updates", "starts": ["Exam Registration", "Introductory Study Note", "Past Exams", "Updates"]}
+    ]
+  },
+  "fam-1": {
+    "sections": [
+      {"label": "What it assumes", "starts": ["The Fundamentals of Actuarial Mathematics Exam assumes"]},
+      {"label": "Tables", "starts": ["A variety of tables"]},
+      {"label": "Weights", "starts": ["In the learning outcomes"]},
+      {"label": "Questions and scoring", "starts": ["Each multiple-choice problem", "As part of the computer-based", "Since the CBT exam"]},
+      {"label": "Updates", "starts": ["Check the Updates section"]}
+    ]
+  },
+  "srm-1": {
+    "sections": [
+      {"label": "Purpose", "starts": ["The goal of the syllabus"]},
+      {"label": "What it assumes", "starts": ["A thorough knowledge", "For this exam, ability to solve"]},
+      {"label": "Calculators and tables", "starts": ["The following learning objectives are presented", "A variety of tables"]},
+      {"label": "Weights", "starts": ["In the learning outcomes"]},
+      {"label": "Questions and scoring", "starts": ["Each multiple-choice problem", "As part of the computer-based", "Since the CBT exam", "Unofficial pass/fail"]},
+      {"label": "Updates", "starts": ["Please check the Updates section"]}
+    ]
+  },
+  "pa-1": {
+    "fix": [["1 The Prometric computers", "The Prometric computers"]],
+    "sections": [
+      {"label": "What it assumes", "starts": ["Exam PA assumes"]},
+      {"label": "Learning objectives and weights", "starts": ["The learning objectives and outcomes"]},
+      {"label": "Software", "starts": ["The Prometric computers"]},
+      {"label": "Updates", "starts": ["Please check the Updates section"]}
+    ]
+  },
+  "f1fie-1 f1gb-1 f1ila-1 f1pc-1 f1ret-1 f2gb-1 f2ila-1 f2pc-1 f2ret-1 f3fie-1 f3gb-1 f3ila-1 f3pc-1 f3ret-1": {
+    "sections": [
+      {"label": "Aims", "starts": ["The aim of this exam"]},
+      {"label": "Format", "starts": ["Exams are administered"]}
+    ]
+  }
+}

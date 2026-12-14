@@ -258,6 +258,11 @@ describe('deskPlace', () => {
   it('lays Projects over Apply, with an attempt a sheet over the list', () => {
     expect(deskPlace('/project')).toEqual({ tab: deskPlace('/apply').tab, depth: 1 })
     expect(deskPlace('/project/pcpa/p-123')).toEqual({ tab: deskPlace('/apply').tab, depth: 2 })
+    // Team projects: Apply, a cohort over it, a project's workspace over the cohort.
+    expect(deskPlace('/apply/team')).toEqual({ tab: deskPlace('/apply').tab, depth: 1 })
+    expect(deskPlace('/apply/team/care-w27')).toEqual({ tab: deskPlace('/apply').tab, depth: 2 })
+    expect(deskPlace('/apply/team/care-w27/flood')).toEqual({ tab: deskPlace('/apply').tab, depth: 3 })
+    expect(paperMove('/apply/team/care-w27/flood', '/apply/team/care-w27', 'PUSH')).toBe('pop')
     expect(paperMove('/apply', '/project', 'PUSH')).toBe('push')
     expect(paperMove('/project', '/apply', 'PUSH')).toBe('pop')
     expect(paperMove('/project', '/project/pcpa/p-123', 'PUSH')).toBe('push')

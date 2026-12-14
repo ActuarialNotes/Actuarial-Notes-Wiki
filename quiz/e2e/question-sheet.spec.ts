@@ -21,8 +21,9 @@ async function openQuestion(page: Page, ids: string) {
   await page.getByRole('dialog').getByRole('button', { name: 'Open in spreadsheet' }).click()
   const grid = page.locator('.question-sheet-grid canvas').first()
   await expect(grid).toBeVisible()
-  // The grid selects A1 when it is ready.
-  await expect(page.getByRole('dialog', { name: 'Spreadsheet for this question' }).locator('footer')).toContainText('A1')
+  // The grid selects A1 when it is ready. (A phone's footer doesn't repeat the
+  // cell the formula bar names; it says how to edit it.)
+  await expect(page.getByRole('dialog', { name: 'Spreadsheet for this question' }).locator('footer')).toContainText(/A1|Tap again to edit/)
   return grid
 }
 
@@ -192,11 +193,11 @@ test.describe('question spreadsheet on a phone', () => {
     await expect.poll(scrollLeft).toBeGreaterThan(100)
     expect(await page.evaluate(() => window.scrollY)).toBe(pageScroll)
 
-    // A tap still selects the cell under it.
-    const footer = page.getByRole('dialog', { name: 'Spreadsheet for this question' }).locator('footer')
-    const before = await footer.textContent()
+    // A tap still selects the cell under it: the formula bar's name box names it.
+    const nameBox = page.getByRole('dialog', { name: 'Spreadsheet for this question' }).locator('.fortune-name-box')
+    const before = await nameBox.textContent()
     await page.touchscreen.tap(mid.x, mid.y)
-    await expect(footer).not.toHaveText(before ?? '')
+    await expect(nameBox).not.toHaveText(before ?? '')
   })
 
   test('the keypad enters numbers and formulas, and a second tap edits a cell', async ({ page }) => {
@@ -250,16 +251,56 @@ test.describe('question spreadsheet on a phone', () => {
     await swipe(page, { x: row.x + 200, y: row.y + row.height / 2 }, { x: row.x + 20, y: row.y + row.height / 2 })
     await expect(entry).toHaveValue(`=${x}+1`)
     await keypad.getByRole('button', { name: 'Hide keypad' }).click()
-    await expect(sheet.locator('footer')).toContainText('· 11')
+    await expect(page.getByRole('button', { name: /^Insert cell / }).first()).toHaveAttribute('aria-label', /, 11, into/)
 
     // Tap a cell, then tap it again: the keypad opens on what is in it. (The
     // grid has moved with the keypad gone; the cell is where it was in it.)
     const shifted = (await grid.boundingBox())!
     const q = { x: p.x, y: p.y + shifted.y - box.y }
     await page.touchscreen.tap(q.x, q.y)
-    await expect(sheet.locator('footer')).toContainText(`${x} · 10`)
+    await expect(page.getByRole('button', { name: /^Insert cell / }).first()).toHaveAttribute('aria-label', `Insert cell ${x}, 10, into your answer`)
     await page.touchscreen.tap(q.x, q.y)
     await expect(keypad).toBeVisible()
     await expect(entry).toHaveValue('10')
+  })
+
+  test('a phone sheet: no toolbar, the question’s rows, a handle for a range and its sum, formats on the keypad', async ({ page }) => {
+    await openQuestion(page, 'cas5-2019f-q13')
+    const sheet = page.getByRole('dialog', { name: 'Spreadsheet for this question' })
+    // The desktop toolbar is hidden; the rules say what they are.
+    await expect(sheet.locator('.fortune-toolbar')).toBeHidden()
+    await expect(sheet.getByRole('button', { name: /Exam rules: Warn/ })).toBeVisible()
+    // The question's rows and a few spare, then a way to add more.
+    await expect(sheet.locator('.fortune-add-row-button').first()).toBeVisible()
+
+    // Full screen keeps the question in reach, folded to a line.
+    await sheet.getByRole('button', { name: 'Full screen' }).click()
+    const strip = sheet.getByRole('button', { name: /^Question · 1.75 pts/ })
+    await expect(strip).toHaveAttribute('aria-expanded', 'false')
+    await strip.click()
+    await expect(sheet.getByText('Calculate the indicated increased limit factor')).toBeVisible()
+    await strip.click()
+
+    // Select B2 (Claims, 145), then drag the handle down two rows: the footer adds them up.
+    const area = (await sheet.locator('.fortune-cell-area').boundingBox())!
+    await page.touchscreen.tap(area.x + 130, area.y + 50)
+    const handle = sheet.getByTestId('selection-handle')
+    await expect(handle).toBeVisible()
+    const h = (await handle.boundingBox())!
+    await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(h.x + h.width / 2 - 12, h.y + h.height / 2 + 45, { steps: 6 })
+    await page.mouse.up()
+    const footer = sheet.locator('footer')
+    await expect(footer).toContainText('Sum 1,570')
+    await expect(footer).toContainText('Count 3')
+
+    // The keypad's 0.00 puts two decimals on all three.
+    await sheet.getByRole('button', { name: 'Keypad' }).click()
+    const keypad = sheet.getByRole('group', { name: 'Keypad' })
+    await keypad.getByRole('button', { name: 'Two decimals' }).click()
+    await expect(keypad.getByRole('button', { name: 'Two decimals' })).toHaveAttribute('aria-pressed', 'true')
+    await keypad.getByRole('button', { name: 'Undo' }).click()
+    await expect(keypad.getByRole('button', { name: 'Two decimals' })).toHaveAttribute('aria-pressed', 'false')
   })
 })

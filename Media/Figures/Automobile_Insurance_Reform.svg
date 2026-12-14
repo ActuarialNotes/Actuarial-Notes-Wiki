@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Ten years of claim cost as bars under the approved rate drawn as a stepped line: cost climbs past the rate, the gap above it hatched as the crisis, a dashed reform line cuts the cost back below the rate, and the climb starts again</title>
+  <title>Ten years of claim cost as bars under the approved rate drawn as a stepped line, the first bar named claim cost: cost climbs past the rate, the gap above it hatched as the crisis, a dashed reform line cuts the cost back below the rate, and the climb starts again</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -70,8 +70,10 @@ text {
     <line x1="32" y1="352" x2="334" y2="352" stroke="var(--s1)" stroke-width="2"/>
     <line x1="182.5" y1="112" x2="182.5" y2="352" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="182.50" y="100.00" text-anchor="middle" class="bold" style="font-size:14.4px">reform</text>
-    <text x="152.00" y="128.00" text-anchor="middle" class="bold" style="font-size:14.4px">crisis</text>
-    <text x="313.00" y="126.00" text-anchor="middle" class="bold" style="font-size:14.4px">cost</text>
+    <text x="67.00" y="234.00" text-anchor="end" class="bold" style="font-size:14.4px">crisis</text>
+    <g transform="rotate(-90 56.5 302.0)">
+    <text x="56.50" y="302.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">claim cost</text>
+    </g>
     <text x="226.00" y="176.00" text-anchor="middle" class="bold" style="font-size:14.4px">rate</text>
     <text x="183.00" y="376.00" text-anchor="middle" style="font-size:13.2px">years</text>
   </g>

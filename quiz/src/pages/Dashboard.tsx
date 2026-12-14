@@ -93,11 +93,13 @@ const DebriefCard = lazy(() => import('@/components/today/AnalyticsPeek').then(m
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const QuizHistoryTile = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryTile })))
 const QuizHistoryPanel = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryPanel })))
+const QuizHistoryOverlay = lazy(() => import('@/components/today/QuizHistoryOverlay').then(m => ({ default: m.QuizHistoryOverlay })))
 const DaysOverlay = lazy(() => import('@/components/today/DaysOverlay').then(m => ({ default: m.DaysOverlay })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
 const ClassTodayRow = lazy(() => import('@/components/today/ClassTodayRow').then(m => ({ default: m.ClassTodayRow })))
 const SessionIntro = lazy(() => import('@/components/today/SessionIntro'))
+const ExamDateAsk = lazy(() => import('@/components/question/ExamDateAsk'))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
 
 /** The span the Analytics tile's figure covers, in days. */
@@ -125,7 +127,10 @@ export default function Dashboard() {
   const readingConcept = useConceptPopup(s => (s.open ? (s.list[s.index]?.name.toLowerCase() ?? null) : null))
 
   const [lengthOpen, setLengthOpen] = useState(false)
-  const [overlay, setOverlay] = useState<'syllabus' | 'analytics' | 'days' | null>(null)
+  const [overlay, setOverlay] = useState<'syllabus' | 'analytics' | 'days' | 'history' | null>(null)
+  // Quiz history over Today: the quiz it opens on, when a recent row was tapped.
+  const [historyEntry, setHistoryEntry] = useState<string | null>(null)
+  const openHistory = (id: string | null = null) => { setHistoryEntry(id); setOverlay('history') }
   /** The day the session card shows: today, until a day in the week row is picked. */
   const [pickedDay, setPickedDay] = useState<string | null>(null)
   // /dashboard/analytics, the address Analytics had as a screen, lands here as
@@ -217,15 +222,19 @@ export default function Dashboard() {
   }, [popupConcept])
 
   // The daily email's Listen button links to /dashboard?episode=<exam key>:
-  // show that exam and ask for its episode (stores/podcastStore.ts).
+  // show that exam and ask for its episode (stores/podcastStore.ts). The exam
+  // countdown email links to /dashboard?exam=<exam key>: show that exam.
   const episodeParamRef = useRef(new URLSearchParams(location.search).get('episode'))
+  const examParamRef = useRef(new URLSearchParams(location.search).get('exam'))
   const { exams, selectByKey } = exam
   useEffect(() => {
-    const key = episodeParamRef.current
+    const episode = episodeParamRef.current
+    const key = episode ?? examParamRef.current
     if (!key || exams.length === 0) return
     episodeParamRef.current = null
+    examParamRef.current = null
     selectByKey(key)
-    usePodcast.getState().request(key)
+    if (episode) usePodcast.getState().request(episode)
     navigate('/dashboard', { replace: true })
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exams])
@@ -399,6 +408,11 @@ export default function Dashboard() {
 
   // ── Days left ─────────────────────────────────────────────────────────────
   const daysLeft = targetDate ? daysBetween(today, targetDate) : null
+  const [dateAskFor, setDateAskFor] = useState<string | null>(null)
+  useEffect(() => {
+    if (exam.loading || !activeKey || targetDate || examProgress[activeKey] === 'completed') return
+    setDateAskFor(activeKey)
+  }, [exam.loading, activeKey, targetDate, examProgress])
   const examDay = targetDate ? new Date(`${targetDate}T00:00:00`) : null
   const dateLabel = examDay ? examDay.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : null
   const shortDate = examDay ? examDay.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null
@@ -582,13 +596,24 @@ export default function Dashboard() {
     if (subscriptionLoading) return null
     if (!isPro || !user) return <QuizHistoryLockedRow to={upgradePath('history')} />
     if (!examLabel) return null
-    const Card = layout === 'tile' ? QuizHistoryTile : QuizHistoryPanel
     return (
       <Suspense fallback={<div className={layout === 'tile' ? 'h-[92px]' : 'h-[160px]'} />}>
-        <Card userId={user.id} examLabel={examLabel} />
+        {layout === 'tile'
+          ? <QuizHistoryTile userId={user.id} examLabel={examLabel} onOpen={() => openHistory()} />
+          : <QuizHistoryPanel userId={user.id} examLabel={examLabel} onOpen={() => openHistory()} onOpenEntry={id => openHistory(id)} />}
       </Suspense>
     )
   }
+
+  // When is your exam (lib/examDateAsk.ts): asked above the session while the
+  // exam in focus has no date, each day until it has one. Remembered by exam
+  // once asked, so saving the date doesn't take the card away before it says
+  // what it saved.
+  const dateAsk = dateAskFor && dateAskFor === activeKey && activeSyllabus ? (
+    <Suspense fallback={null}>
+      <ExamDateAsk key={activeKey} page={activeSyllabus} surface="today" className={cn('mb-2.5', dim)} />
+    </Suspense>
+  ) : null
 
   // The exam's class with Ami (docs/classes.md): one per exam, on demand, under the podcast.
   // How did the exam go (roadmap L18): asked once an exam date has gone by.
@@ -653,7 +678,7 @@ export default function Dashboard() {
             <div className="flex items-start gap-10">
               <div className="w-full max-w-[460px] flex-1 basis-[380px]">
                 {debrief && <div className="mb-2.5">{debrief}</div>}
-                {outcomeNotice}{sessionCard}
+                {outcomeNotice}{dateAsk}{sessionCard}
                 <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('pt-4', dim)} />
                 {classRow}
               </div>
@@ -667,7 +692,8 @@ export default function Dashboard() {
                     objectives={objectives}
                     onConcept={openSyllabusConcept}
                     current={readingConcept}
-                    onOpen={() => setOverlay('syllabus')}
+                    guideTo={syllabusRoute}
+                    examLabel={activeSyllabus?.examLabel ?? 'Exam'}
                   />
                 </div>
                 <div className="border-t border-border pt-7">
@@ -710,7 +736,7 @@ export default function Dashboard() {
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
               {debrief && <div className="pt-4">{debrief}</div>}
-              <div className="pt-4">{outcomeNotice}{sessionCard}</div>
+              <div className="pt-4">{outcomeNotice}{dateAsk}{sessionCard}</div>
               <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
               {classRow}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
@@ -729,7 +755,7 @@ export default function Dashboard() {
       <ConceptPopup />
     </Suspense>
 
-    {overlay === 'syllabus' && activeSyllabus && (
+    {overlay === 'syllabus' && !wide && activeSyllabus && (
       <SyllabusOverlay
         accent={activeKey ? examAccentStyle(activeKey) : undefined}
         pct={syllabusPct}
@@ -770,6 +796,15 @@ export default function Dashboard() {
           writtenRows={writtenRows}
           onConcept={openSyllabusConcept}
           onClose={() => setOverlay(null)}
+        />
+      </Suspense>
+    )}
+    {overlay === 'history' && isPro && user && (
+      <Suspense fallback={null}>
+        <QuizHistoryOverlay
+          entryId={historyEntry}
+          accent={activeKey ? examAccentStyle(activeKey) : undefined}
+          onClose={() => { setOverlay(null); setHistoryEntry(null) }}
         />
       </Suspense>
     )}

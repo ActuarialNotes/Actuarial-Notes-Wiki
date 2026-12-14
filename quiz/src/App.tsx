@@ -43,7 +43,7 @@ import { BannerUnlockHost } from '@/components/BannerUnlock'
 import { AwardWatcher } from '@/components/AwardWatcher'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
-import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
+import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
 import { drawsOwnTopRow } from '@/lib/places'
 import { SEARCH_PATH, searchUnder } from '@/lib/searchContext'
 import { useHeaderSearch } from '@/components/nav/HeaderSearch'
@@ -70,6 +70,8 @@ const { Component: Project, preload: loadProject } = lazyRoute(() => import('@/p
 // Apply's home (docs/redesign-spec.md §7c): the way into Projects, Tools and
 // Workflows. Lazy: it reads the tools' registry and the briefs.
 const { Component: Apply, preload: loadApply } = lazyRoute(() => import('@/pages/Apply'))
+// Team projects (docs/team-projects.md): a cohort's page and its projects, one chunk.
+const { Component: Team, preload: loadTeam } = lazyRoute(() => import('@/pages/Team'))
 // The Quiz screen, opened from Practice's Quiz card: out of first paint since Practice's home is `/`.
 const { Component: Landing, preload: loadQuizScreen } = lazyRoute(() => import('@/pages/Landing'))
 // Quiz Battle (docs/quiz-battle.md) — a game two players open on purpose, so
@@ -154,6 +156,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (TOOLS_ENABLED && (route === '/workflows' || route.startsWith('/workflows/'))) return loadWorkflowBuilder()
   if (TOOLS_ENABLED && (route === '/data-sources' || route.startsWith('/data-sources/'))) return loadDataSources()
   if (route === '/apply') return loadApply()
+  if (TEAM_PROJECTS_ENABLED && route.startsWith('/apply/team')) return loadTeam()
   if (route === '/practice/quiz') return loadQuizScreen()
   if (route === '/project' || route.startsWith('/project/')) return loadProject()
   if (route === '/battle') return loadBattle()
@@ -647,6 +650,9 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* The Projects tab: the briefs, and one attempt. `/project/pcpa`
                     was the PCPA portal before projects were a tab of their own. */}
                 <Route path="/apply" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Apply /></Suspense></ErrorBoundary>} />
+                {TEAM_PROJECTS_ENABLED && ['/apply/team', '/apply/team/join', '/apply/team/:cohortId', '/apply/team/:cohortId/:projectId'].map(path => (
+                  <Route key={path} path={path} element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Team /></Suspense></ErrorBoundary>} />
+                ))}
                 <Route path="/project" element={<ProjectRoute />} />
                 <Route path="/project/brief/:caseId" element={<ProjectRoute />} />
                 <Route path="/project/pcpa" element={<Navigate to="/project" replace />} />

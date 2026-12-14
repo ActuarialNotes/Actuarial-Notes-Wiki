@@ -450,8 +450,6 @@ def correlation():
     pts = [((x - mx) / sx, (y - my) / sy) for x, y in CORR_PTS]
     cx, cy, s = BCX, BCY + 14, 62
     off = hatch(f)
-    f.rect(cx - s, cy - s, s, s, fill="none", stroke=INK, stroke_width="2",
-           stroke_dasharray="6 4")
     for x, y in sorted(pts, key=lambda p: -abs(p[0] * p[1])):
         if abs(x * y) < 1e-9:
             continue
@@ -465,7 +463,12 @@ def correlation():
     for x, y in pts:
         f.circle(cx + x * s, cy - y * s, 6.5, fill=SURF, stroke=INK, stroke_width="2.4")
     r = sum(x * y for x, y in pts) / n
-    label(f, cx - s / 2, cy - s - 12, "σ_X σ_Y", size=12)
+    # the unit square, one standard deviation each way, cut out of the
+    # lower-left rectangle it sits inside (a positive product, so it reads as
+    # a share of one, never as a negative piece)
+    f.rect(cx - s, cy, s, s, fill="none", stroke=SURF, stroke_width="2.4",
+           stroke_dasharray="6 4")
+    label(f, cx - s / 2, cy + s / 2 + 6, "σ_X σ_Y", on_ink=True, size=12)
     label(f, cx + 1.35 * s, cy + 1.2 * s, f"r = {r:.2f}", size=14)
     label(f, BX1 - 8, cy - 10, "X", anchor="end")
     label(f, cx + 10, BY0 + 18, "Y", anchor="start")

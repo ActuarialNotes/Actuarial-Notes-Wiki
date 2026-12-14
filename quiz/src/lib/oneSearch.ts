@@ -18,6 +18,7 @@ import {
   conceptLabel,
   emptyFacets,
   matchesFacets,
+  type AttemptLookup,
   type FacetOption,
   type FacetSelection,
   type QuestionFacet,
@@ -197,6 +198,8 @@ export interface SearchInput {
    * filters count their options over the same list), so it is not found twice.
    */
   matched?: readonly Question[]
+  /** The reader's attempt history, for the Attempts filter; none narrows nothing by it. */
+  attempts?: AttemptLookup
   /** The tools to search. None are found without them. */
   tools?: readonly SearchTool[]
   /** The ids of the tools on the exam in focus's syllabus, listed first. */
@@ -430,7 +433,7 @@ export function runSearch(input: SearchInput): SearchResults {
   const conceptPool = focusFirst(concepts, c => !!focus && c.place !== null && c.otherExam === null)
   const resourcePool = focusFirst(resources, r => !!focus && r.otherExam === null && (r.item.exams?.length ?? 0) > 0)
 
-  const matched = (input.matched ?? matchQuestions(questions, q)).filter(question => matchesFacets(question, facets))
+  const matched = (input.matched ?? matchQuestions(questions, q)).filter(question => matchesFacets(question, facets, undefined, input.attempts))
   const questionResults: QuestionResult[] = matched.map(question => ({
     question,
     otherExam: focus?.bank && question.exam !== focus.bank ? question.exam : null,

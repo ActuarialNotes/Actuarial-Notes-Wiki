@@ -5,11 +5,11 @@ syllabus:
   source_sha256: da98474b74b0a9e9153b8ce198f30195dfbe394b3e300e785e58f12663b447e4
   extracted_at: 2026-10-31
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1862f3ddf9381c1def1d1274d49f8fa905ae082d52269185bcf46b3c5db31422
+  content_hash: sha256:28b85212a1d4f460e626bf654d737a88b8cd6e6e3cd0a7af4fc2514f00c0c69b
   sources:
     - "SOA, February 2027 syllabus PDF for FAM, all pages, sha256:da98474b74b0a9e9153b8ce198f30195dfbe394b3e300e785e58f12663b447e4 — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-2-fam-syllabus.pdf"
   open_findings: 0
@@ -26,19 +26,29 @@ The Fundamentals of Actuarial Mathematics exam is a three-and-one-half hour exam
 
 > [!question]- About the exam
 >
+> **What it assumes**
+>
 > The Fundamentals of Actuarial Mathematics Exam assumes knowledge of probability, mathematical statistics, and financial mathematics as covered in Exam P, VEE Mathematical Statistics, and Exam FM.
+>
+> **Tables**
 >
 > A variety of tables are available below for candidate use and will be provided to the candidate at the examination. These include values for the abridged inventories of discrete and continuous probability distributions, and life and decrement tables. This information will be available as a pdf for the CBT exam candidates found under an Exhibit button during the exam. The CBT environment will also include a normal distribution calculator. Paper/pencil exam candidates will receive a hard copy of the tables. Since the tables will be included with the examination no matter which format is taken, candidates will not be allowed to bring copies of the tables into the examination room.
 >
-> Check the Updates section on this exam's home page for any changes to the exam or syllabus.
+> **Weights**
 >
 > In the learning outcomes, weights have been provided to indicate the relative emphasis on different sections. The ranges of weights shown are intended to apply to the large majority of exams administered. On occasion, the weights of topics on an individual exam may fall outside the published range. Candidates should also recognize that some questions may cover multiple learning outcomes.
+>
+> **Questions and scoring**
 >
 > Each multiple-choice problem includes five answer choices identified by the letters A, B, C, D, and E, only one of which is correct. Answers for some questions have been rounded.
 >
 > As part of the computer-based testing process, a few pilot questions will be randomly placed in the exam (both paper and pencil and computer-based forms). These pilot questions are included to judge their effectiveness for future exams, but they will NOT be used in the scoring of this exam. All other questions will be considered in the scoring. All unanswered questions are scored incorrect. Therefore, candidates should answer every question on the exam. There is no set requirement for the distribution of correct answers for the multiple-choice preliminary examinations. It is possible that a particular answer choice could appear many times on an examination or not at all. Candidates are advised to answer each question to the best of their ability, independently from how they have answered other questions on the examination.
 >
 > Since the CBT exam will be offered over a period of a few days, each candidate will receive a test form composed of questions selected from a pool of questions. Statistical scaling methods are used to ensure within reasonable and practical limits that, during the same testing period of a few days, all forms of the test are comparable in content and passing criteria. The methodology that has been adopted is used by many credentialing programs that give multiple forms of an exam. Unofficial pass/fail results will be sent within one hour to the email address you used to schedule your appointment.
+>
+> **Updates**
+>
+> Check the Updates section on this exam's home page for any changes to the exam or syllabus.
 
 ## Learning Objectives
 

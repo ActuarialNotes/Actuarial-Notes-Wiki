@@ -1,7 +1,7 @@
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react'
-import { ChevronDown, Keyboard } from 'lucide-react'
+import { ChevronDown, Keyboard, Redo2, Undo2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { KEYPAD_ROWS, type Entry, type KeypadKey } from '@/lib/sheetKeypad'
+import { KEYPAD_FORMATS, KEYPAD_ROWS, type Entry, type KeypadFormat, type KeypadKey } from '@/lib/sheetKeypad'
 import { formulaRuns } from '@/lib/formulaRefs'
 
 /**
@@ -15,6 +15,10 @@ import { formulaRuns } from '@/lib/formulaRefs'
  * Keys act on pointer down and keep the focus where it was, so a key never
  * steals the caret or raises the keyboard. The function row scrolls, so its
  * keys act on a tap instead: a finger that swipes along it types nothing.
+ *
+ * Above the functions, undo and redo and the number formats (General, 0,
+ * 0.00, %, $), which apply to the selected cells: the grid's own toolbar is
+ * hidden on a phone.
  *
  * While a formula is edited, each cell reference in it takes its own colour
  * (lib/formulaRefs.ts), the same colour its cells are outlined in on the grid.
@@ -36,6 +40,11 @@ export interface SheetKeypadProps {
   onEntry: (text: string, caret: number) => void
   onTyping: (typing: boolean) => void
   onHide: () => void
+  /** The selected cells' number format, if they share one of the keypad's. */
+  format: string | null
+  onFormat: (format: KeypadFormat) => void
+  onUndo: () => void
+  onRedo: () => void
 }
 
 /** Act on press, and keep the focus where it is. */
@@ -52,7 +61,7 @@ function keepFocus(e: ReactPointerEvent) {
 }
 
 export default function SheetKeypad({
-  address, entry, functions, typing, onType, onFunction, onKey, onEntry, onTyping, onHide,
+  address, entry, functions, typing, onType, onFunction, onKey, onEntry, onTyping, onHide, format, onFormat, onUndo, onRedo,
 }: SheetKeypadProps) {
   const input = useRef<HTMLInputElement>(null)
   const mirror = useRef<HTMLDivElement>(null)
@@ -157,6 +166,31 @@ export default function SheetKeypad({
 
       {!typing && (
         <>
+          <div className="-mx-1.5 mt-1.5 flex items-center gap-1.5 overflow-x-auto px-1.5 pb-0.5 [scrollbar-width:none]">
+            <button type="button" aria-label="Undo" onPointerDown={keepFocus} onClick={onUndo} className="flex h-8 w-9 shrink-0 items-center justify-center rounded-full active:bg-foreground/10">
+              <Undo2 className="h-[18px] w-[18px]" aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="Redo" onPointerDown={keepFocus} onClick={onRedo} className="flex h-8 w-9 shrink-0 items-center justify-center rounded-full active:bg-foreground/10">
+              <Redo2 className="h-[18px] w-[18px]" aria-hidden="true" />
+            </button>
+            <span className="mx-0.5 h-5 w-px shrink-0 bg-border" aria-hidden="true" />
+            {KEYPAD_FORMATS.map(f => (
+              <button
+                key={f.label}
+                type="button"
+                aria-label={f.name}
+                aria-pressed={format === f.fa}
+                onPointerDown={keepFocus}
+                onClick={() => onFormat(f)}
+                className={cn(
+                  'h-8 shrink-0 rounded-full border px-3 text-[13px] font-semibold',
+                  format === f.fa ? 'border-pick bg-pick text-pick-foreground' : 'border-border bg-ground active:bg-foreground/10',
+                )}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
           <div className="-mx-1.5 mt-1.5 flex gap-1.5 overflow-x-auto px-1.5 pb-0.5 [scrollbar-width:none]">
             {functions.map(name => (
               <button

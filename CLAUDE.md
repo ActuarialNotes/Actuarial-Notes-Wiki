@@ -351,12 +351,19 @@ before touching that area**:
   header, which is what makes that work. The one `<audio>` and its lock-screen controls are
   `stores/podcastStore.ts`; the player is a pill in the resume dock
   (`components/podcast/PodcastPlayer.tsx`, lazy) that opens a popup — closing it minimises, only
-  *End episode* stops — and **Read along** (`components/podcast/ReadAlong.tsx`) shows the clip's
+  *End episode* stops — and opens on **Read along** (`components/podcast/ReadAlong.tsx`, the popup's body under its held controls), which shows the clip's
   words with the spoken one marked, at the times the recorder wrote beside each clip (Kokoro's
   own phoneme durations, matched to the script's words — `podcast_tts_kokoro.py`; an estimate
   for a clip without them, `lib/podcastReadAlong.ts`); a formula box is read by a second voice
   (`FORMULA_VOICE` in `podcast-segments.mjs`). Read before touching anything named
   `podcast*`.
+- `docs/exam-countdown-email.md` — the **exam countdown email** (roadmap G12): one email per
+  exam date to an account that set its date more than 60 days ahead and hasn't practiced since
+  signing up, when the exam is 7 to 60 days away, linking to Today on it (`/dashboard?exam=`). The
+  rule is `lib/examCountdown.ts`, mirrored in `supabase/functions/exam-countdown-email/` and held to
+  it by `duplicationContracts.test.ts`; a send log (`exam_countdown_emails`) and an opt-out
+  (`user_email_prefs.exam_countdown_email`, signed one-click link). It only dry-runs until
+  `EXAM_COUNTDOWN_EMAIL_LIVE=on`, which waits on D47 (consent).
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
   (snapshot-on-join / delete-on-leave, RPC-only board reads).
@@ -412,7 +419,8 @@ before touching that area**:
   by `Review.tsx`'s `past` mode, which replays no ceremony, streak or rewards). Rows on the Quiz
   screen and on You (`components/practice/QuizHistoryEntry.tsx`; a free reader's opens a Pro
   popup), and a card on Today (`components/today/QuizHistoryCard.tsx`, lazy: the last 30 days, a
-  free reader's a locked row to Upgrade). Logic `lib/quizHistory.ts`, reads `hooks/useQuizHistory.ts`; the store writes
+  free reader's a locked row to Upgrade), which opens the history and a quiz's results **over
+  Today**, like Analytics (`components/today/QuizHistoryOverlay.tsx`). Logic `lib/quizHistory.ts`, reads `hooks/useQuizHistory.ts`; the store writes
   `quiz_sessions.kind`/`sitting`/points, `question_responses.position` and
   `concept_level_events.session_id` (`20261209_quiz_history.sql`), each insert retried without
   them on a database that lacks them. `recordReviewAnswers`' rows are `kind = 'review'` and are
@@ -889,6 +897,20 @@ before touching that area**:
   its exam weighting), the bands and the insight line. `computeExamReadiness` is the *one* readiness
   number — the exam-page card, the Dashboard radial, the exam grid and the readiness
   projection all call it. Read before changing `lib/readiness.ts` or any readiness readout.
+- `docs/team-projects.md` — **Team projects** (`TEAM_PROJECTS_ENABLED`, Phases 1 and 2): student teams
+  working a partner's real project in Apply (CARE: program → cohort → project). Access is cohort
+  membership, joined by invite code (`redeem_team_invite`), never Pro; a non-member sees nothing.
+  `/apply/team/<cohort>` and `/apply/team/<cohort>/<project>?view=…` (`pages/Team/`), rules in
+  `lib/teamProjects.ts`, RLS in `20261215_team_projects.sql` (tested by `supabase/tests/team_projects.sql`).
+  The **Code** view is the PCPA workspace on the team's shared files (`team:<project>` →
+  `team_files`, `lib/project/projectSync.ts`); its import (`lib/teamWorkspace.ts`) takes scripts
+  straight in and data only under a public source, logged in `public/SOURCES.md`. **No brief or
+  seed is committed** (the repo is public): `quiz/scripts/team-seed.mjs` loads one from a file kept
+  elsewhere. **Phase 2** is the team's edits (`components/team/TeamEdits.tsx`, `teamWrites` in
+  `hooks/useTeamProjects.ts`): tasks, the weekly update, deliverable links, data request dates and
+  milestones, only the lead mentor recording a partner's review; the rules are triggers in
+  `20261216_team_projects_edits.sql`, tested both ways in `supabase/tests/team_projects.sql`. Read
+  before touching anything named `team*`.
 - `docs/pcpa-project.md` — the **Projects tab** (`/project`, the first card of Apply's home — working a project is a **Pro** feature, while anyone can read a brief on its own page; an attempt opens on its overview, with
   its Brief / Workspace / Report / Submit views in its top bar's switcher — `lib/attemptViews.ts`;
   the PCPA study guide's **Project** button leads there too) and the **PCPA project simulator**

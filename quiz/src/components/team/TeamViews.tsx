@@ -154,6 +154,9 @@ export function BriefView({
   section?: TeamSection | null
 }) {
   const next = nextMilestone(milestones, now)
+  // The card's first row and the foot name the same thing: the task up next.
+  const upNext = upNextTask(project, state, milestones)
+  const upNextDue = upNext ? dueLine(taskDueState(upNext, taskStatus(state, project.id, upNext.id), milestones, now)) : null
   const rows = overviewRows(project, state)
   const sections = briefSections(project, state, milestones)
   const [openMilestone, setOpenMilestone] = useState<TeamMilestone | null>(null)
@@ -314,9 +317,26 @@ export function BriefView({
       )}
 
       <BriefLead project={project} />
-      {(next || rows.length > 0) && (
+      {(upNext || next || rows.length > 0) && (
         <div className={cn(OUTLINE_CARD, 'px-4')} data-testid="team-standing">
-          {next && (
+          {upNext ? (
+            <button
+              type="button"
+              onClick={() => showTask(upNext.id)}
+              className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 w-full items-center gap-3 py-2.5 text-left', FOCUS)}
+              aria-label={`Up next: ${taskName(upNext)}${upNextDue ? `. ${upNextDue}` : ''}. Open it in Tasks`}
+              data-testid="team-next-action"
+            >
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-background" aria-hidden>
+                <Flag className="h-4 w-4" strokeWidth={2} />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate text-[15px] font-bold leading-snug">{taskName(upNext)}</span>
+                <span className="truncate text-[13px]">{upNextDue ?? 'Up next'}</span>
+              </span>
+              <Chevron />
+            </button>
+          ) : next && (
             <button
               type="button"
               onClick={() => goTo('deliverables')}

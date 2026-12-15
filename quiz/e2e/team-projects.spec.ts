@@ -265,6 +265,9 @@ test.describe('team projects', () => {
 
     // A task: Start, at the Brief's foot, puts the next one under way with the reader on it, and opens it in Tasks.
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
+    // The standing card's first row and the foot name the same task.
+    await expect(page.getByTestId('team-next-action')).toContainText('Cost a flood')
+    await expect(page.getByTestId('team-up-next')).toContainText('Cost a flood')
     await page.getByTestId('team-start').click()
     await expect(page.getByTestId('team-tasks-view')).toBeVisible()
     await expect(page.getByTestId('team-task-detail')).toBeVisible()

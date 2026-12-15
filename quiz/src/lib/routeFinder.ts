@@ -50,6 +50,30 @@ export function questionSteps(start: StartMode, region: Region | null): FinderSt
   return ['field', 'region', ...accredited]
 }
 
+/** Each screen's name, under its bar at the top of the finder. */
+export const STEP_LABELS: Record<FinderStep, string> = {
+  field: 'Field',
+  region: 'Where',
+  accredited: 'University',
+  result: 'Your route',
+  all: 'Every pathway',
+}
+
+/**
+ * The screens a bar at the top can go to: every question up to and including
+ * the first one not answered yet, and the result once all of them are.
+ * `answered` says which questions have an answer.
+ */
+export function reachableSteps(flow: readonly FinderStep[], answered: (step: FinderStep) => boolean): Set<FinderStep> {
+  const out = new Set<FinderStep>()
+  for (const q of flow) {
+    out.add(q)
+    if (!answered(q)) return out
+  }
+  out.add('result')
+  return out
+}
+
 /**
  * Where the reader starts, read off what is done: from a designation held,
  * from the exams of one society or both (P and FM, which both ask for, say

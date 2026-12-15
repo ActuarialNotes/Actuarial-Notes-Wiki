@@ -100,10 +100,9 @@ export function deliverableIcon(title: string): TeamIcon {
 export const BRIEF_ICON: Record<string, TeamIcon> = {
   Context: 'book',
   Problem: 'risk',
-  Success: 'target',
-  'Use of results': 'people',
-  'In scope': 'target',
-  'Out of scope': 'gap',
+  'What success looks like': 'target',
+  'Who uses the results': 'people',
+  Scope: 'target',
   Release: 'flag',
   Objectives: 'objective',
   'Top risks': 'risk',

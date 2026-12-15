@@ -422,6 +422,68 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
 }
 
 // ---------------------------------------------------------------------------
+// The brief, as a student reads it
+
+/** One part of the brief: prose, two labelled halves, or a list. */
+export type BriefPart =
+  | { kind: 'text'; title: string; body: string }
+  | { kind: 'scope'; title: string; inScope: string; outOfScope: string }
+  | { kind: 'objectives'; title: string; items: string[] }
+  | { kind: 'risks'; title: string; risks: TeamRisk[] }
+
+export interface BriefGroup {
+  id: 'ask' | 'background' | 'boundaries' | 'risks'
+  title: string
+  parts: BriefPart[]
+}
+
+/**
+ * The brief in the order a student needs it: what is asked (the problem, the
+ * objectives, what done looks like), the background behind it, the limits on
+ * the work, then what could go wrong. A part with nothing in it is left out,
+ * and so is a group with no parts.
+ */
+export function briefGroups(b: TeamProjectBrief): BriefGroup[] {
+  const text = (title: string, body: string): BriefPart[] => (body ? [{ kind: 'text', title, body }] : [])
+  const groups: BriefGroup[] = [
+    {
+      id: 'ask',
+      title: 'What you are asked',
+      parts: [
+        ...text('Problem', b.problem),
+        ...(b.objectives.length > 0
+          ? [{ kind: 'objectives' as const, title: 'Objectives', items: b.objectives.map(o => o.question ?? o.title) }]
+          : []),
+        ...text('What success looks like', b.success),
+      ],
+    },
+    {
+      id: 'background',
+      title: 'Background',
+      parts: [
+        ...text('Context', b.context),
+        ...text('Who uses the results', b.useOfResults),
+        ...b.extra.flatMap(s => text(s.title, s.body)),
+      ],
+    },
+    {
+      id: 'boundaries',
+      title: 'Boundaries',
+      parts: [
+        ...(b.inScope || b.outOfScope ? [{ kind: 'scope' as const, title: 'Scope', inScope: b.inScope, outOfScope: b.outOfScope }] : []),
+        ...text('Release', b.release),
+      ],
+    },
+    {
+      id: 'risks',
+      title: 'Risks',
+      parts: b.risks.length > 0 ? [{ kind: 'risks', title: 'Top risks', risks: b.risks }] : [],
+    },
+  ]
+  return groups.filter(g => g.parts.length > 0)
+}
+
+// ---------------------------------------------------------------------------
 // Dates
 
 const DAY = 86_400_000

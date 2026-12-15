@@ -20,7 +20,7 @@ card on Apply, no cohort, no project.
 | `/apply/team` | Redirects to the reader's cohort, or the join screen. |
 | `/apply/team/join?code=…` | The invite code (prefilled from the link the lead mentor sends); signs in first if needed. |
 | `/apply/team/<cohort>` | The term as one line with today marked, the reader's project first, the others tagged *Read only*. |
-| `/apply/team/<cohort>/<project>?view=…` | A project's five views, in the order of the work: Overview (the brief folded at its foot), Tasks (the deliverables at theirs), Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). `?view=brief` and `?view=deliverables`, views of their own until 2026-12-14, open their section (`teamSection`). One history entry, so Back leaves the project. |
+| `/apply/team/<cohort>/<project>?view=…` | A project's five views, in the order of the work: Overview (the brief folded at its foot, in four groups a student reads in order — What you are asked, Background, Boundaries, Risks: `briefGroups`), Tasks (the deliverables at theirs), Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). `?view=brief` and `?view=deliverables`, views of their own until 2026-12-14, open their section (`teamSection`). One history entry, so Back leaves the project. |
 
 One lazy chunk, `pages/Team/index.tsx`. The views are `components/team/TeamViews.tsx`,
 the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (pure, tested);

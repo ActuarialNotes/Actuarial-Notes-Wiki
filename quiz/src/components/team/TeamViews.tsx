@@ -16,8 +16,8 @@ import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/Ou
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
   canEditUpdate, dataSourceTone, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
-  type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
+  briefGroups, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
+  type BriefPart, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
@@ -729,51 +729,74 @@ function Fold({ title, children, open }: { title: string; children: ReactNode; o
   )
 }
 
+/** What one part of the brief holds, drawn by its kind. */
+function BriefPartBody({ part }: { part: BriefPart }) {
+  switch (part.kind) {
+    case 'text':
+      return <p className="whitespace-pre-line">{part.body}</p>
+    case 'objectives':
+      return (
+        <ol className="flex list-decimal flex-col gap-1.5 pl-5">
+          {part.items.map(item => <li key={item}>{item}</li>)}
+        </ol>
+      )
+    case 'scope':
+      return (
+        <dl className="flex flex-col gap-3">
+          {part.inScope && (
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-[13px] font-bold uppercase tracking-[0.04em]">In</dt>
+              <dd className="whitespace-pre-line">{part.inScope}</dd>
+            </div>
+          )}
+          {part.outOfScope && (
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-[13px] font-bold uppercase tracking-[0.04em]">Out</dt>
+              <dd className="whitespace-pre-line">{part.outOfScope}</dd>
+            </div>
+          )}
+        </dl>
+      )
+    case 'risks':
+      return (
+        <ul className="flex flex-col gap-3">
+          {part.risks.map(r => (
+            <li key={r.id} className="flex flex-col gap-0.5 text-sm leading-snug">
+              <span className="text-[15px] font-semibold">{r.risk}</span>
+              <span>{r.mitigation}</span>
+              <span className="text-[13px]">Owner: {r.owner}</span>
+            </li>
+          ))}
+        </ul>
+      )
+  }
+}
+
 /**
- * The brief, at the foot of the overview: what the partner asked for, each part
- * folded so the project's state stays on top. The research question is the
- * overview's first line, so it isn't repeated here.
+ * The brief, at the foot of the overview, in the order a student needs it
+ * (`briefGroups`): what is asked, the background, the boundaries, the risks.
+ * The problem is open; everything else is folded so the project's state stays
+ * on top. The research question is the overview's first line, so it isn't
+ * repeated here.
  */
 function BriefSection({ project }: { project: TeamProject }) {
   const b = project.brief
-  const parts: [string, string][] = ([
-    ['Context', b.context],
-    ['Problem', b.problem],
-    ['Success', b.success],
-    ['Use of results', b.useOfResults],
-    ...b.extra.map(s => [s.title, s.body] as [string, string]),
-    ['In scope', b.inScope],
-    ['Out of scope', b.outOfScope],
-    ['Release', b.release],
-  ] as [string, string][]).filter(([, body]) => body)
+  const groups = briefGroups(b)
   return (
     <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="brief" data-testid="team-brief">
       <SectionLabel>The brief</SectionLabel>
-      <div className={cn(OUTLINE_CARD, 'px-4')}>
-        {parts.map(([title, body]) => (
-          <Fold key={title} title={title}><p className="whitespace-pre-line">{body}</p></Fold>
-        ))}
-        {b.objectives.length > 0 && (
-          <Fold title="Objectives">
-            <ol className="flex list-decimal flex-col gap-1.5 pl-5">
-              {b.objectives.map(o => <li key={o.id}>{o.question ?? o.title}</li>)}
-            </ol>
-          </Fold>
-        )}
-        {b.risks.length > 0 && (
-          <Fold title="Top risks">
-            <ul className="flex flex-col gap-3">
-              {b.risks.map(r => (
-                <li key={r.id} className="flex flex-col gap-0.5 text-sm leading-snug">
-                  <span className="text-[15px] font-semibold">{r.risk}</span>
-                  <span>{r.mitigation}</span>
-                  <span className="text-[13px]">Owner: {r.owner}</span>
-                </li>
-              ))}
-            </ul>
-          </Fold>
-        )}
-      </div>
+      {groups.map(group => (
+        <div key={group.id} className="flex flex-col gap-1.5" data-testid="team-brief-group" data-group={group.id}>
+          <h3 className="pt-1 text-[15px] font-semibold">{group.title}</h3>
+          <div className={cn(OUTLINE_CARD, 'px-4')}>
+            {group.parts.map((part, i) => (
+              <Fold key={part.title} title={part.title} open={group.id === 'ask' && i === 0}>
+                <BriefPartBody part={part} />
+              </Fold>
+            ))}
+          </div>
+        </div>
+      ))}
       {b.agreementUrl && (
         <a
           href={b.agreementUrl}

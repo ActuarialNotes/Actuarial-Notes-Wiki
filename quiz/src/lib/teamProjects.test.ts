@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
+  briefGroups, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -400,5 +400,27 @@ describe('status tones', () => {
     expect(dataSourceTone(source, req('requested'), at('2027-01-20'))).toBe('review')
     expect(dataSourceTone(source, req('requested'), at('2027-02-02'))).toBe('late')
     expect(dataSourceTone(source, req('received'), at('2027-02-02'))).toBe('done')
+  })
+})
+
+describe('briefGroups', () => {
+  it('orders the brief as a student needs it: the ask, the background, the boundaries, the risks', () => {
+    const full = parseBrief({
+      ...RAW_BRIEF,
+      problem: 'P', success: 'S', context: 'C', useOfResults: 'U', inScope: 'I', outOfScope: 'O', release: 'R',
+      extra: [{ title: 'Representative homes', body: 'H' }],
+      risks: [{ id: 'r', risk: 'Late data', owner: 'Lead', mitigation: 'Ask early' }],
+    })!
+    const groups = briefGroups(full)
+    expect(groups.map(g => g.id)).toEqual(['ask', 'background', 'boundaries', 'risks'])
+    expect(groups[0].parts.map(p => p.title)).toEqual(['Problem', 'Objectives', 'What success looks like'])
+    expect(groups[1].parts.map(p => p.title)).toEqual(['Context', 'Who uses the results', 'Representative homes'])
+    expect(groups[2].parts[0]).toEqual({ kind: 'scope', title: 'Scope', inScope: 'I', outOfScope: 'O' })
+  })
+
+  it('leaves out an empty part and an empty group', () => {
+    const bare = parseBrief({ ...RAW_BRIEF, problem: '', success: '', context: '', useOfResults: '', inScope: '', outOfScope: '', release: '', extra: [], risks: [] })!
+    expect(briefGroups(bare).map(g => g.id)).toEqual(['ask'])
+    expect(briefGroups(bare)[0].parts.map(p => p.kind)).toEqual(['objectives'])
   })
 })

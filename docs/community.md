@@ -296,6 +296,8 @@ Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.
   into view and flies to that city (`placeView`, a span of `PLACE_SPAN`), pinned and named with the
   towns round it, whether or not a city is chosen (`data-view="place"`). *Back to <city>* (or
   *Back to the globe*) in the map's corner returns; changing the city, the reach or the tab does too.
+  Calendar and Posts draw no map, so from a popup opened there it first goes to Events (an event)
+  or Groups (a group) and shows the place on that tab's map.
 - Drawn on a canvas in the element's own two colours, so it follows the theme. Under reduced
   motion the globe holds still and a move is a cut. The frame loop stops while the map is off
   screen or the tab is hidden.

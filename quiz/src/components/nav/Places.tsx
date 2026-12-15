@@ -11,7 +11,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, MessageSquare, Plus } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
-import { ProBadge, NAME_PILL } from '@/components/ProBadge'
+import { ProBadge } from '@/components/ProBadge'
+import { BannerPill } from '@/components/BannerArt'
 import { ProfileButton, ProfileRing, useProfileName } from '@/components/nav/ProfileButton'
 import { RailSearch, SearchButton } from '@/components/nav/HeaderSearch'
 import { useAuth } from '@/hooks/useAuth'
@@ -331,11 +332,7 @@ function RailYou() {
           <span className="break-words leading-tight" data-testid="rail-you-name">{name}</span>
           {user && (bannerLabel || isPro) && (
             <span className="flex flex-wrap items-center gap-1.5">
-              {bannerLabel && (
-                <span title={designation?.fullName} className={cn(NAME_PILL, designation ? 'designation-foil' : 'border border-foreground')}>
-                  {bannerLabel}
-                </span>
-              )}
+              {bannerLabel && banner && <BannerPill id={banner.id} label={bannerLabel} title={designation?.fullName} />}
               {isPro && <ProBadge title={isBetaTester ? 'Beta Tester' : undefined} />}
             </span>
           )}

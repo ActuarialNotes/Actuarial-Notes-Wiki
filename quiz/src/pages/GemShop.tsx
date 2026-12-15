@@ -10,6 +10,7 @@ import { supabase } from '@/lib/supabase'
 import { playSound } from '@/lib/soundEngine'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { AnimalIcon } from '@/components/AnimalIcon'
+import { BannerCard, BannerPill } from '@/components/BannerArt'
 import { getAnimalPalette } from '@/lib/cosmetics'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { CheckMark } from '@/components/CheckMark'
@@ -29,7 +30,7 @@ import {
 } from '@/lib/banners'
 import { hasSeenUnlock, requestBannerUnlock } from '@/lib/bannerUnlock'
 import { SLOTS, isWorn, readWorn, withAccessory, type Worn } from '@/lib/accessories'
-import { AWARDS, awardById, isAwardId, type AwardId } from '@/lib/awards'
+import { AWARDS, awardById, type AwardId } from '@/lib/awards'
 import {
   ACCESSORY_ITEMS,
   ALL_ITEMS,
@@ -415,13 +416,9 @@ export default function GemShop() {
             <span aria-hidden="true" className="gem-shadow mt-2 block h-3 w-24 rounded-[50%] bg-foreground" />
           </div>
           <p className="mt-3 text-[22px] font-bold leading-tight">{wornSkin?.name ?? worn.name}</p>
-          {bannerWords && (equippedBanner && isAwardId(equippedBanner.id) ? (
-            <p className="mt-3"><span className="credible-stamp text-[15px]">{bannerWords}</span></p>
-          ) : (
-            <p className="mx-auto mt-2 w-fit rounded-full border-[1.5px] border-foreground px-3 py-0.5 text-[13px] font-bold uppercase tracking-[0.18em]">
-              {bannerWords}
-            </p>
-          ))}
+          {bannerWords && equippedBanner && (
+            <p className="mt-3"><BannerPill id={equippedBanner.id} label={bannerWords} /></p>
+          )}
           <div className="mt-5 flex items-baseline justify-between gap-3 text-left">
             <span className="text-[15px] font-bold">Collection</span>
             <span className="text-[15px] tabular-nums" data-testid="gem-collection">
@@ -937,9 +934,7 @@ function Banners({
           const busy = busyId === `equip-banner:${award.id}`
           return (
             <div key={award.id} className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')} data-testid={`gem-award-${award.id}`}>
-              <div className={cn('flex min-h-[88px] items-center justify-center rounded-[14px] px-5 py-4', !owned && 'border border-dashed border-border')}>
-                <span className={cn('credible-stamp text-[22px]', !owned && 'opacity-30')}>{award.label}</span>
-              </div>
+              <BannerCard id={award.id} label={award.label} sub={award.short} locked={!owned} />
               {owned ? (
                 <>
                   {equipped?.id === award.id ? (
@@ -976,10 +971,7 @@ function Banners({
           const busy = busyId === `unlock-banner:${banner.id}` || busyId === `equip-banner:${banner.id}`
           return (
             <div key={banner.id} className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
-              <div className={cn('rounded-[14px] px-5 py-4 text-center', (earned || owned) ? 'designation-foil designation-foil--hero' : 'border border-dashed border-border')}>
-                <div className={cn('text-xl font-bold tracking-[0.25em]', !(earned || owned) && 'opacity-40')}>{banner.label}</div>
-                <div className="mt-1 text-[13px] font-semibold uppercase tracking-wider">{banner.fullName}</div>
-              </div>
+              <BannerCard id={banner.id} label={banner.label} sub={banner.fullName} locked={!(earned || owned)} />
               <div className="flex items-baseline justify-between text-[15px]">
                 <span className="font-bold">Requirements</span>
                 <span className="tabular-nums">{done} of {total}</span>
@@ -1002,10 +994,7 @@ function Banners({
       <section aria-labelledby="gem-beta" className="flex flex-col gap-3">
         <h2 id="gem-beta" className="text-[17px] font-bold">Beta Tester</h2>
         <div className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
-          <div className="rounded-[14px] bg-foreground px-5 py-4 text-center text-ground">
-            <div className="text-xl font-bold tracking-[0.2em] uppercase">Beta Tester</div>
-            <div className="mt-1 text-[13px] font-semibold">Early adopter</div>
-          </div>
+          <BannerCard id="beta_tester" label="Beta Tester" sub="Early adopter" />
           {isBetaTester ? (
             equipped?.id === 'beta_tester' ? (
               <Button variant="edge" disabled className="w-full gap-2"><CheckMark className="h-4 w-4 text-foreground" />Wearing</Button>
@@ -1033,11 +1022,7 @@ function Banners({
           {ownsCustom ? 'Yours. Changing the words is free.' : `Up to ${CUSTOM_BANNER_MAX_CHARS} letters and spaces. Changing them later is free.`}
         </p>
         <div className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
-          <div className="flex min-h-[64px] items-center justify-center rounded-[14px] border-[1.5px] border-foreground px-4 py-3">
-            <span className="text-xl font-bold uppercase tracking-[0.18em]">
-              {customText.trim() || <span className="opacity-30">Your words</span>}
-            </span>
-          </div>
+          <BannerCard id="custom" label={customText.trim() || <span className="opacity-30">Your words</span>} />
           <label className="flex h-12 items-center gap-2 rounded-full border-[1.5px] border-foreground px-4 focus-within:ring-2 focus-within:ring-ring">
             <span className="sr-only">Banner words</span>
             <input

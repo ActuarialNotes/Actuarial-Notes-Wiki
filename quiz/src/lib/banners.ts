@@ -72,10 +72,8 @@ const ASA_REQS: RequirementGroup[] = [
   'ATPA', 'FAP', 'APC',
 ]
 
-// All four designations share one visual treatment — the ".designation-foil"
-// rainbow foil material (index.css) — rather than a distinct flat colour
-// each. They're all "earned achievement" credentials, so one shared,
-// higher-quality material reads better than four muted, near-identical pastels.
+// Each is drawn by components/BannerArt.tsx in its own colour and mark
+// (lib/bannerArt.ts): the CAS's as discs, the SOA's as triangles.
 export const DESIGNATION_BANNERS: DesignationBanner[] = [
   {
     id: 'acas',

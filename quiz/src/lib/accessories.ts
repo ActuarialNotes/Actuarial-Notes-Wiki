@@ -3,7 +3,7 @@
 // `user_cosmetics` under its id (`hat:mortarboard`), bought through
 // `purchase_cosmetic` like a skin, and what is worn rides in the avatar
 // (`avatar_url`'s `hat`, `glasses` and `necklace`, lib/avatar.ts). The drawing
-// is components/AccessoryArt.tsx.
+// is lib/cosmeticArt.ts.
 
 export type AccessorySlot = 'hat' | 'glasses' | 'necklace'
 

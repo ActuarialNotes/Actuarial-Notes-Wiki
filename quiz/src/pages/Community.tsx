@@ -6,7 +6,7 @@
 // played and read in place (components/community/Media.tsx). A screen of You, opened from its
 // Community row; Preview, approved accounts (lib/community/access.ts).
 //
-// One city, in the top row, measures "near" for Events and Groups. Posts is
+// One city, changed from the Near heading itself, measures "near" for Events and Groups. Posts is
 // the one list with a filter, and opens on the reader's own exams. A row
 // opens a popup (components/community/CommunityPopups.tsx) whose one filled
 // button goes out to where the thing lives. What each tab lists is
@@ -67,7 +67,7 @@ import { conceptNames, studyLinks } from '@/lib/community/studyLinks'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { quizExamFor } from '@/lib/quizBuilder'
 import { mapCities, mapMarks, type MapMark } from '@/lib/community/map'
-import { homeCities, localDay, PLACE_KIND_LABEL, type Home, type PlaceLocation } from '@/lib/community/places'
+import { homeCities, localDay, PLACE_KIND_LABEL, RADIUS_OPTIONS, type PlaceLocation } from '@/lib/community/places'
 import {
   COMMUNITY_TABS,
   eventLists,
@@ -336,6 +336,9 @@ export default function Community() {
       : { aside: tile(`Show ${inPerson.length === 1 ? 'this event' : `these ${inPerson.length} events`} on the map`, m, f) }
   }
   const nearHeading = home ? `Near ${home.label}` : ''
+  // The city is changed where it is used: the Near heading is its button.
+  const reach = radiusKm == null ? 'anywhere' : `within ${RADIUS_OPTIONS.find(o => o.km === radiusKm)?.label ?? `${radiusKm.toLocaleString('en-CA')} km`}`
+  const cityControl = { onCity: () => setOpen({ kind: 'city' }), reach }
 
   return (
     <YouScreen
@@ -344,31 +347,45 @@ export default function Community() {
       label="You"
       title="Community"
       testId="community"
-      trailing={
-        <div className="flex items-center gap-2">
-          <span className="hidden rounded-full border-[1.5px] border-border px-2 text-[13px] font-semibold leading-[22px] sm:inline">Preview</span>
-          {(tab === 'events' || tab === 'groups') && <CityButton home={home} onClick={() => setOpen({ kind: 'city' })} />}
-        </div>
-      }
+      trailing={<span className="rounded-full border-[1.5px] border-border px-2 text-[13px] font-semibold leading-[22px]">Preview</span>}
     >
-      <div className="flex flex-col gap-5 px-5 pb-10 pt-3">
-        <div ref={tabRow} role="tablist" aria-label="Show" className="flex gap-1 overflow-x-auto rounded-3xl border-[1.5px] border-foreground p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-no-swipe>
-          {COMMUNITY_TABS.map(t => (
-            <button
-              key={t.value}
-              type="button"
-              role="tab"
-              aria-selected={t.value === tab}
-              onClick={() => chooseTab(t.value)}
-              className={cn(
-                'h-10 min-w-fit flex-1 whitespace-nowrap rounded-[20px] px-2.5 text-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                t.value === tab ? 'bg-foreground font-bold text-ground' : 'font-semibold',
-              )}
-            >
-              {t.label}
-            </button>
-          ))}
+      {/* The tabs: one line under the title, held at the top while the list scrolls. */}
+      <div className="sticky top-0 z-20 bg-ground pt-1">
+        <div
+          ref={tabRow}
+          role="tablist"
+          aria-label="Show"
+          className="relative flex gap-5 overflow-x-auto pl-5 pr-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          data-no-swipe
+          data-pick-slide="none"
+        >
+          {COMMUNITY_TABS.map(t => {
+            const on = t.value === tab
+            return (
+              <button
+                key={t.value}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                data-sound="tick"
+                onClick={() => chooseTab(t.value)}
+                className={cn(
+                  'relative h-11 shrink-0 whitespace-nowrap text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+                  "after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:content-['']",
+                  on ? 'font-bold text-foreground after:bg-foreground' : 'font-semibold text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {t.label}
+              </button>
+            )
+          })}
         </div>
+        {/* More tabs than a phone is wide: the row fades at its end to say it scrolls. */}
+        <div className="pointer-events-none absolute bottom-px right-0 top-1 w-10 bg-gradient-to-l from-ground to-transparent" aria-hidden />
+        <div className="h-px bg-border" aria-hidden />
+      </div>
+
+      <div className="flex flex-col gap-5 px-5 pb-10 pt-4">
 
         <div role="tabpanel" className="flex flex-col gap-6">
           {map}
@@ -376,8 +393,8 @@ export default function Community() {
             <>
               {askCity}
               {home && (
-                <Group title={nearHeading} count={events.near.length} {...(nearMap || {})} what={events.near.length === 1 ? 'event' : 'events'}>
-                  {events.near.length ? <ListPanel>{events.near.map(eventRow)}</ListPanel> : <Empty>Nothing in person within this distance. Change it from the city button.</Empty>}
+                <Group title={nearHeading} count={events.near.length} {...(nearMap || {})} city={cityControl} what={events.near.length === 1 ? 'event' : 'events'}>
+                  {events.near.length ? <ListPanel>{events.near.map(eventRow)}</ListPanel> : <Empty>Nothing in person within this distance. Tap the city above to look farther.</Empty>}
                 </Group>
               )}
               {following.length > 0 && (
@@ -429,9 +446,9 @@ export default function Community() {
             <>
               <ChipRow label="Kind of group" options={groupFilterOptions(COMMUNITY_PLACES)} value={groupFilter} onChoose={chooseGroupFilter} testId="community-group-filter" />
               {askCity}
-              {home && (groups.near.length > 0 || groupFilter === 'all') && (
-                <Group title={nearHeading} count={groups.near.length} {...(nearMap || {})} what={groups.near.length === 1 ? 'group' : 'groups'}>
-                  {groups.near.length ? <ListPanel>{groups.near.map(groupRow)}</ListPanel> : <Empty>No group within this distance. Change it from the city button.</Empty>}
+              {home && (
+                <Group title={nearHeading} count={groups.near.length} {...(nearMap || {})} city={cityControl} what={groups.near.length === 1 ? 'group' : 'groups'}>
+                  {groups.near.length ? <ListPanel>{groups.near.map(groupRow)}</ListPanel> : <Empty>No group within this distance. Tap the city above to look farther.</Empty>}
                 </Group>
               )}
               {followingGroups.length > 0 && groupFilter === 'all' && (
@@ -644,20 +661,24 @@ export default function Community() {
 }
 
 /** The city, as the top row's one control. */
-function CityButton({ home, onClick }: { home: Home | null; onClick: () => void }) {
-  // The city alone: the province is in the popup, and the row has little room.
-  const city = home ? home.label.split(',')[0] : 'Your city'
+/** The Near heading as the city's button: the place, a chevron, and how far "near" reaches. */
+function CityHeading({ title, count, what, reach, onClick }: { title: string; count: number; what?: string; reach: string; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
       data-testid="community-city-button"
-      aria-label={home ? `Your city: ${home.label}. Change` : 'Choose your city'}
-      className="inline-flex h-10 max-w-[11rem] items-center gap-1 rounded-full border-[1.5px] border-foreground pl-2.5 pr-2 text-[15px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      aria-label={`${title}, ${reach}. Change the city`}
+      className="group -ml-1 min-w-0 rounded-xl px-1 py-0.5 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
-      <span className="truncate">{city}</span>
-      <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      <h2 className="flex min-w-0 items-center gap-1 text-[17px] font-bold">
+        <MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+        <span className="truncate">{title}</span>
+        <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      </h2>
+      <p className="text-[15px] font-semibold tabular-nums">
+        {count} {what} <span className="font-medium text-muted-foreground">· {reach}</span>
+      </p>
     </button>
   )
 }
@@ -686,7 +707,7 @@ function AskCity({ onChoose, aside }: { onChoose: () => void; aside: ReactNode }
         {aside}
       </div>
       <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city. Choose one here, or tap a city on the map.</p>
-      <button type="button" onClick={onChoose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
+      <button type="button" onClick={onChoose} data-testid="community-city-button" className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
         Choose a city
       </button>
     </section>
@@ -715,10 +736,13 @@ function Group({
   aside,
   open,
   what,
+  city,
   children,
 }: {
   title: string
   count: number
+  /** The Near heading: tapped to change the city. */
+  city?: { onCity: () => void; reach: string }
   /** The map's tile, in the heading's corner. */
   aside?: ReactNode
   /** The map grown, above the list. */
@@ -728,15 +752,19 @@ function Group({
 }) {
   return (
     <section className="flex flex-col gap-2" aria-label={title}>
-      {aside || open ? (
+      {aside || open || city ? (
         // The map's tile in the heading's corner, the count under the title.
         <div className="flex items-end justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-[17px] font-bold">{title}</h2>
-            <p className="text-[15px] font-semibold tabular-nums">
-              {count} {what}
-            </p>
-          </div>
+          {city ? (
+            <CityHeading title={title} count={count} what={what} reach={city.reach} onClick={city.onCity} />
+          ) : (
+            <div className="min-w-0">
+              <h2 className="text-[17px] font-bold">{title}</h2>
+              <p className="text-[15px] font-semibold tabular-nums">
+                {count} {what}
+              </p>
+            </div>
+          )}
           {aside}
         </div>
       ) : (

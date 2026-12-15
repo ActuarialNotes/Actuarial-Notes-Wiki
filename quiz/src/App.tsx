@@ -93,6 +93,8 @@ const DesignBase = import.meta.env.DEV ? lazyRoute(() => import('@/pages/DesignB
 // Community (docs/community.md) — forums, events and places, by topic. Lazy,
 // and approved accounts only (lib/community/access.ts).
 const { Component: Community, preload: loadCommunity } = lazyRoute(() => import('@/pages/Community'))
+// Community's moderator screen (docs/community-content-policy.md §2): its own chunk.
+const { Component: CommunityModerate } = lazyRoute(() => import('@/pages/CommunityModerate'))
 // Workflows (docs/workflows.md) — sources, data, tools and concepts chained on
 // a board, opened from a library of the reader's workflows. Its own chunk.
 const { Component: WorkflowBuilder, preload: loadWorkflowBuilder } = lazyRoute(() => import('@/pages/WorkflowBuilder'))
@@ -498,13 +500,13 @@ function StoreRoute() {
   )
 }
 
-function CommunityRoute() {
+function CommunityRoute({ moderate = false }: { moderate?: boolean }) {
   const allowed = useCommunityAccess()
   if (!allowed) return <Navigate to="/dashboard" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
-        <Community />
+        {moderate ? <CommunityModerate /> : <Community />}
       </Suspense>
     </ErrorBoundary>
   )
@@ -622,6 +624,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/tools/:slug" element={<ToolsRoute />} />
                 <Route path="/community" element={<CommunityRoute />} />
                 <Route path="/community/topic/:topicId" element={<CommunityRoute />} />
+                <Route path="/community/moderate" element={<CommunityRoute moderate />} />
                 <Route path="/store/gems" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><GemShop /></Suspense></ErrorBoundary>} />
                 <Route path="/research" element={
                   RESEARCH_TAB_ENABLED ? (

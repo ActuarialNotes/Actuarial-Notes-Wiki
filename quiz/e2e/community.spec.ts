@@ -256,4 +256,14 @@ test.describe('community', () => {
     await expect(page).toHaveURL(/tab=events/)
     await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'place')
   })
+
+  test('People asks a signed-out reader to sign in, and posts lead with their author’s pattern', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=people')
+    await expect(page.getByRole('tab', { name: 'People' })).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByTestId('community-people-signed-out')).toBeVisible()
+    await expect(page.getByTestId('community-people-signed-out').getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/auth')
+    await page.getByRole('tab', { name: 'Posts' }).click()
+    await expect(page.getByTestId('community-post').first().getByTestId('community-identicon')).toBeVisible()
+  })
 })

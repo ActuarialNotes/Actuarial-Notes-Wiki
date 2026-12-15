@@ -93,7 +93,8 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 - **The top row** is You's: a back arrow, the title, and the reader's **city** as the one
   control (Events and Groups only). It opens the city popup: search, *Use my location*, the reach
   (50 km, 250 km, 1,000 km, Anywhere) and the list of cities.
-- **Four tabs** (Calendar added 2026-12-14, between Groups and Posts), chosen as a solid pill. The address carries the tab (`?tab=`); with none, the
+- **Five tabs** (Calendar added 2026-12-14, between Groups and Posts; **People** 2026-12-15,
+  after Events: readers with a live profile on the exam in focus — `community-makeover.md` §4.1), chosen as a solid pill. The address carries the tab (`?tab=`); with none, the
   screen opens on the tab last used, and on Events the first time (`resolveTab`).
 - **Events** lists *Near <city>* (in person within reach, nearest first), *Online* (online, or
   out of reach but joinable online) and *Farther away*, folded under one row with its count. With
@@ -141,6 +142,9 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 - **No colour.** One text colour on the ground, outlined lists, nothing under 13px, at most one
   filled button on screen. The topic hues, the gradient hero, each author's colour, the flame and
   the Live dot were removed with the redesign.
+  **Reversed 2026-12-15 by the maintainer:** Community will use colour and pictures again, with
+  intention (`community-makeover.md` §2: colour carries identity, never a verdict). Until that is
+  built, the kind colours below are the only colour on the screen.
 - **Topics are not followed.** Following a topic fed a For you list that *Your exams* replaces,
   and it was removed, as was the screen's own search box (R18, one search) and each topic's page:
   `/community/topic/<id>` opens Posts on that topic. Events and groups are followed (below).
@@ -274,7 +278,8 @@ isn't in the catalogue.
 - **A refresh routine for the events table.** Events go stale fastest.
 - **More sources in the feed.** GoActuary is a Discourse forum, and Discourse serves
   `latest.json`.
-- **A server table for the city, filter and follows**, once the screen leaves Preview, so they cross devices.
+- **A server table for the city and filter.** Replies and group follows are kept with the account
+  since 2026-12-15 (`community_rsvps`, `community_group_follows`, `hooks/useCommunityFollowSync.ts`).
 - **A calendar feed to subscribe to** (`webcal://`), so a followed event's change reaches the reader's
   calendar on its own. It needs the follows on the server first.
 

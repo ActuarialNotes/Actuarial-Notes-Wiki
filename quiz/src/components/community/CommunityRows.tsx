@@ -1,9 +1,11 @@
 // The Community screen's rows (docs/community.md, "The screen"): an event, a
 // group and a post, each one row of an outlined list (`ListPanel`). A row
 // opens its popup (`CommunityPopups.tsx`); nothing leaves the app on the
-// first tap. Drawn in the redesign's base: no colour, one text colour, a
-// 48px outlined tile leading an event (its date) or a group (its own logo
-// where the catalogue keeps one, else its kind).
+// first tap. A 48px tile leads every row: an event's date in solid ink, a
+// group's own logo where the catalogue keeps one, else its kind's icon washed
+// in the kind's colour, and a post its author's pattern (lib/community/identicon.ts).
+// Colour is used with intention (docs/community-makeover.md §2): a kind's
+// colour says what kind of group it is, and nothing else.
 
 import type { ReactNode } from 'react'
 import { ChevronRight, Coffee, GraduationCap, HandHelping, HeartHandshake, Landmark, Layers, MapPinned, MessageCircle, MessagesSquare, Newspaper, Users, Video, type LucideIcon } from 'lucide-react'
@@ -11,6 +13,7 @@ import { postMeta, type CommunityPost, type PostSort } from '@/lib/community/fee
 import { countryName, eventTile, isHappening, type CommunityEvent, type CommunityPlace, type PlaceKind } from '@/lib/community/places'
 import { kindColour, kmLabel } from '@/lib/community/screen'
 import { cn } from '@/lib/utils'
+import { AuthorPattern } from './People'
 
 function Row({
   leading,
@@ -60,16 +63,18 @@ function Row({
   )
 }
 
-/** The 48px outlined tile a row leads with. */
-function Tile({ children, solid = false }: { children: ReactNode; solid?: boolean }) {
+/** The 48px outlined tile a row leads with. A group with no logo is washed in its kind's colour. */
+function Tile({ children, solid = false, colour }: { children: ReactNode; solid?: boolean; colour?: string }) {
   return (
     <span
       aria-hidden
+      data-testid={colour ? 'community-kind-tile' : undefined}
       className={cn(
         'flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-[14px] border-[1.5px] leading-none',
         // An event's date is solid ink, so the day reads first down the list.
         solid ? 'border-foreground bg-foreground text-background' : 'border-border',
       )}
+      style={colour ? { borderColor: colour, backgroundColor: `${colour}1f`, color: colour } : undefined}
     >
       {children}
     </span>
@@ -216,7 +221,7 @@ export function GroupRow({
         place.logo ? (
           <PlaceLogo src={place.logo} />
         ) : (
-          <Tile>
+          <Tile colour={kindColour(place.kind)}>
             <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
           </Tile>
         )
@@ -230,5 +235,6 @@ export function GroupRow({
 
 export function PostRow({ post, now, sort, onOpen }: { post: CommunityPost; now: Date; sort: PostSort; onOpen: () => void }) {
   const meta = postMeta(post, now, sort)
-  return <Row testId="community-post" onClick={onOpen} title={post.title} detail={post.excerpt} meta={meta} />
+  // The author's pattern: the archive gives no picture, and a pattern says nothing about the person.
+  return <Row testId="community-post" onClick={onOpen} leading={<AuthorPattern name={post.author ?? post.id} />} title={post.title} detail={post.excerpt} meta={meta} />
 }

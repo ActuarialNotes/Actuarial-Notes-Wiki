@@ -201,9 +201,12 @@ export function EventPopup({
   onReply,
   onOpenHost,
   onViewInMap,
+  people,
   onClose,
 }: {
   event: CommunityEvent
+  /** The readers going, as a face pile (components/community/People.tsx), from three up. */
+  people?: ReactNode
   /** The reader's reply, if they have given one. */
   reply: Rsvp | null
   onReply: (r: Rsvp) => void
@@ -248,6 +251,7 @@ export function EventPopup({
           <Fact label="Organiser">{event.host}</Fact>
         )}
       </Facts>
+      {people}
       <p className="text-base leading-normal">{event.summary}</p>
       {(event.audience || event.cost || event.credits || reg) && (
         <section aria-labelledby={`${titleId}-signup`} className="flex flex-col gap-2" data-testid="community-event-signup">
@@ -338,9 +342,12 @@ export function GroupPopup({
   onOpenNext,
   onViewInMap,
   onViewCalendar,
+  people,
   onClose,
 }: {
   place: CommunityPlace
+  /** The readers following, as a face pile, from three up. */
+  people?: ReactNode
   /** Opens the Calendar tab on this group's meetings. */
   onViewCalendar: () => void
   following: boolean
@@ -382,6 +389,7 @@ export function GroupPopup({
         )}
       </Facts>
       {stats && <GroupFigures stats={stats} now={now} />}
+      {people}
       <p className="text-base leading-normal">{place.description}</p>
       <OutLink href={place.url}>Visit {place.short ?? place.name}</OutLink>
       {place.eventsUrl && (

@@ -160,6 +160,9 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     drag: null as { x: number; y: number; lastX: number; lastY: number; moved: boolean } | null,
     pinch: null as { dist: number; mx: number; my: number } | null,
     pausedUntil: 0,
+    /** The last tap of a finger, for a double tap (the browser's dblclick doesn't come once touches are the map's). */
+    lastTap: null as { x: number; y: number; at: number } | null,
+    pointerType: 'mouse',
     visible: true,
     tips: [] as Tip[],
     tipShown: false,
@@ -310,9 +313,11 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       const delta = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY))
       zoomBy(Math.exp(delta * 0.004), e.clientX - rect.left, e.clientY - rect.top, false)
     }
-    // Two fingers are the map's: the page neither scrolls nor zooms under them.
+    // Every touch on the map is the map's (touch-action: none, and this for
+    // browsers that start a scroll anyway): sharing a one-finger drag with the
+    // page's scroll cancelled the drag halfway. The page scrolls from outside it.
     const onTouch = (e: TouchEvent) => {
-      if (e.touches.length >= 2) e.preventDefault()
+      if (e.cancelable) e.preventDefault()
     }
     box.addEventListener('wheel', onWheel, { passive: false })
     canvas.addEventListener('touchstart', onTouch, { passive: false })
@@ -398,6 +403,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   const onPointerDown = (e: React.PointerEvent) => {
     const s = live.current
     const p = local(e)
+    s.pointerType = e.pointerType
     s.pointers.set(e.pointerId, p)
     ;(e.target as Element).setPointerCapture?.(e.pointerId)
     if (s.pointers.size >= 2) {
@@ -455,8 +461,21 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     }
     const drag = s.drag
     s.drag = null
-    if (!drag || drag.moved) return
+    if (!drag || drag.moved) {
+      s.lastTap = null
+      return
+    }
     const p = local(e)
+    if (e.pointerType !== 'mouse') {
+      const prev = s.lastTap
+      const now = performance.now()
+      if (prev && now - prev.at < 320 && Math.hypot(p.x - prev.x, p.y - prev.y) < 30) {
+        s.lastTap = null
+        zoomBy(1 / ZOOM_STEP, p.x, p.y)
+        return
+      }
+      s.lastTap = { x: p.x, y: p.y, at: now }
+    }
     const i = hitTest(s.tips, p.x, p.y, 22)
     if (i < 0) {
       setTip(null)
@@ -517,13 +536,14 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
         ref={canvasRef}
         role="img"
         aria-label={focus ? `Map of ${focus.label}` : mapLabel(home, marks.length, what, radiusKm, cities.length)}
-        className="block touch-pan-y"
+        className="block touch-none"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
         onPointerLeave={e => e.pointerType === 'mouse' && !live.current.drag && setTip(t => (t?.pick ? null : t))}
         onDoubleClick={e => {
+          if (live.current.pointerType !== 'mouse') return
           const rect = canvasRef.current?.getBoundingClientRect()
           zoomBy(1 / ZOOM_STEP, e.clientX - (rect?.left ?? 0), e.clientY - (rect?.top ?? 0))
         }}

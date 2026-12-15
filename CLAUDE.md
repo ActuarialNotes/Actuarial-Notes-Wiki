@@ -19,7 +19,7 @@ values, tables and documents, open to everyone, the row at the foot of Tools). W
 
 Across Study Mode floats the **Tutor** — the reader's own Gem Shop character, in the corner of
 every page, walking an Exam 5 candidate through the exam, purely algorithmically (no model).
-Preview, one approved account (`lib/tutor/access.ts`); see "The Tutor" at the end of this file
+Preview, no approved account since 2026-12-15, so off for everyone (`lib/tutor/access.ts`); see "The Tutor" at the end of this file
 and `docs/tutor.md`.
 
 1. **Content vault** (repo root) — an Obsidian-style markdown wiki: exam syllabus pages

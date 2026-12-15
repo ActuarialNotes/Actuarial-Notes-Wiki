@@ -55,7 +55,19 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
   written from the same cells and says nothing they don't. Its dated meetings joined the events
   where the catalogue had none for them. The national bodies the sheet lists with no link (the
   Nordic, German, Dutch, French, Belgian, Spanish, Portuguese, Italian, Japanese, Korean and other
-  associations) wait for one.
+  associations) waited for one.
+- **The sheet's second pass** (2026-12-15, by then 672 rows) added 135 more of its Active rows:
+  the European, Asian and other national bodies it now links, reddits by country, student clubs,
+  forums (ActEd, lifelib, the CAS's GitHub), IFoA practice boards and working parties, and the
+  podcasts, newsletters, blogs and journals the profession reads, as `media` groups. Six dated
+  meetings joined the events and eight feeds the Media tab (Actuarial Talk, The Actuary Podcast,
+  We Are Actuaries, Critical Point, The Reinsurance Podcast and the SAI's, the IAA's and Etched
+  Actuarial's YouTube channels), each read before it was added. Left out, as before: rows with no
+  link of their own, directories, scholarships, one-off past events, sites only next to the
+  profession, a person's own social account, and conferences the sheet gives no date for. A cell
+  the sheet itself marks unconfirmed ("not stated", "not confirmed") is left out of the popup. Feeds
+  the sheet names that couldn't be read when they were added (Cambridge's journal feeds, JuliaActuary,
+  Actuarial Post's non-RSS file) wait, and the SOA sub-series already in SOA Podcasts aren't repeated.
 - **Coordinates.** A city's coordinates are approximate city centres. They are the one thing
   worked out rather than read, they are used only to measure distance, and they are never
   printed.

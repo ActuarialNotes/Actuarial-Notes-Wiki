@@ -11,7 +11,8 @@
     "The Battle House Renaissance": "Battle House Hotel",
     "Omni Shoreham": "Omni Shoreham Hotel",
     "ICC Sydney": "International Convention Centre Sydney",
-    "Westin Bonaventure Hotel & Suites": "Westin Bonaventure Hotel"
+    "Westin Bonaventure Hotel & Suites": "Westin Bonaventure Hotel",
+    "Staple Inn": "Staple Inn"
   },
   "cities": {
     "Pittsburgh|US": "Pittsburgh",
@@ -51,7 +52,14 @@
     "Québec|CA": "Quebec City",
     "St. Louis|US": "St. Louis",
     "Vancouver|CA": "Vancouver",
-    "Waterloo|CA": "Waterloo, Ontario"
+    "Waterloo|CA": "Waterloo, Ontario",
+    "Boston|US": "Boston",
+    "Ottawa|CA": "Ottawa",
+    "Iowa City|US": "Iowa City, Iowa",
+    "Storrs|US": "Storrs, Connecticut",
+    "Guelph|CA": "Guelph",
+    "Brussels|BE": "Brussels",
+    "Rome|IT": "Rome"
   },
   "photos": {
     "David L. Lawrence Convention Center": {
@@ -173,6 +181,18 @@
       "file": "https://commons.wikimedia.org/wiki/File:Westin_Bonaventure_Hotel.jpg",
       "article": "https://en.wikipedia.org/wiki/Westin_Bonaventure_Hotel",
       "sha256": "5f87c1deffb1011093648867456b903217abd0a56e3004e99f9da34da50a0023"
+    },
+    "Staple Inn": {
+      "src": "/community-photos/staple-inn.jpg",
+      "width": 960,
+      "height": 720,
+      "alt": "Staple Inn",
+      "artist": "Edwardx",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "https://commons.wikimedia.org/wiki/File:337-338_High_Holborn%2C_Staple_Inn_01.jpg",
+      "article": "https://en.wikipedia.org/wiki/Staple_Inn",
+      "sha256": "788fd2037e5503f3e44296ad3c7368260898cf65ca33022e7005346fbf7e3fb0"
     },
     "Pittsburgh": {
       "src": "/community-photos/pittsburgh.jpg",
@@ -629,6 +649,90 @@
       "file": "https://commons.wikimedia.org/wiki/File:Uptown_Waterloo_Ontario.JPG",
       "article": "https://en.wikipedia.org/wiki/Waterloo%2C_Ontario",
       "sha256": "24cff37985a1baa05f921238a61ac3dd646dc8d3bc7619b6b99053aa25c9e4a6"
+    },
+    "Boston": {
+      "src": "/community-photos/boston.jpg",
+      "width": 960,
+      "height": 600,
+      "alt": "Boston",
+      "artist": "Ajay Suresh from New York, NY, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "file": "https://commons.wikimedia.org/wiki/File:Boston_-Massachusetts_State_House_(48718911666).jpg",
+      "article": "https://en.wikipedia.org/wiki/Boston",
+      "sha256": "4c461738773be482d09c9b43be4f83e3a1973c3e3658cfca0bc8cecd77d4fd08"
+    },
+    "Ottawa": {
+      "src": "/community-photos/ottawa.jpg",
+      "width": 960,
+      "height": 719,
+      "alt": "Ottawa",
+      "artist": "No machine-readable author provided. Arctic.gnome assumed (based on copyright claims).",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "file": "https://commons.wikimedia.org/wiki/File:Parliament-Ottawa.jpg",
+      "article": "https://en.wikipedia.org/wiki/Ottawa",
+      "sha256": "384fc7e25022e488932515ad2d6599b9cf794ba7ca69d8b4d950a42cb3097a33"
+    },
+    "Iowa City, Iowa": {
+      "src": "/community-photos/iowa-city-iowa.jpg",
+      "width": 960,
+      "height": 479,
+      "alt": "Iowa City, Iowa",
+      "artist": "Stevat20",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "https://commons.wikimedia.org/wiki/File:Iowa_City_Downtown_June_2021_(cropped).jpg",
+      "article": "https://en.wikipedia.org/wiki/Iowa_City%2C_Iowa",
+      "sha256": "5a358a48d338f7152ca4a349943ad9b5c6fe49f455c84493ad3399c5767ca0e9"
+    },
+    "Storrs, Connecticut": {
+      "src": "/community-photos/storrs-connecticut.jpg",
+      "width": 960,
+      "height": 600,
+      "alt": "Storrs, Connecticut",
+      "artist": "ECTran71, based on similar works by Arkyan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "https://commons.wikimedia.org/wiki/File:Tolland_County_Connecticut_Incorporated_and_Unincorporated_areas_Storrs_Highlighted_2010.svg",
+      "article": "https://en.wikipedia.org/wiki/Storrs%2C_Connecticut",
+      "sha256": "60dadb7e3a71624412c10b92d8baecf79d985ddd9ac1206272c8eb5598d4771a"
+    },
+    "Guelph": {
+      "src": "/community-photos/guelph.jpg",
+      "width": 960,
+      "height": 697,
+      "alt": "Guelph",
+      "artist": "J. S. (Steve) Bond",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "https://commons.wikimedia.org/wiki/File:Guelph_Downtown_Aerial.jpg",
+      "article": "https://en.wikipedia.org/wiki/Guelph",
+      "sha256": "deeb376abc80a77c012baa312094c27e26a26dedf5c6045ec1ad445b376c285b"
+    },
+    "Brussels": {
+      "src": "/community-photos/brussels.jpg",
+      "width": 960,
+      "height": 576,
+      "alt": "Brussels",
+      "artist": "Francisco Conde Sánchez",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file": "https://commons.wikimedia.org/wiki/File:Grand_Place_Bruselas_2.jpg",
+      "article": "https://en.wikipedia.org/wiki/Brussels",
+      "sha256": "a9430d343bffcf29bc644e7a1c3249fa9b0df357403045b9148e72bf8c40aba0"
+    },
+    "Rome": {
+      "src": "/community-photos/rome.jpg",
+      "width": 960,
+      "height": 673,
+      "alt": "Rome",
+      "artist": "FeaturedPics",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+      "article": "https://en.wikipedia.org/wiki/Rome",
+      "sha256": "b9e6f0d3c9a2b380d9bcd7ab925fad474afb6f26f5038d4740a555435806121f"
     }
   }
 }

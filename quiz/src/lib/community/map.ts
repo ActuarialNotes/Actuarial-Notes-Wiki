@@ -66,17 +66,71 @@ export function wrapLng(lng: number): number {
 /**
  * The view `t` of the way (0–1) from `a` to `b`: the centre along the great
  * circle, the span in log space so a zoom feels even, and in the middle of a
- * long move a little zoomed out, so the reader sees where the map is going.
+ * long move a little zoomed out, so the reader sees where the map is going
+ * (unless `zoomOut` is false: a zoom the reader asked for runs straight).
  */
-export function viewBetween(a: MapView, b: MapView, t: number): MapView {
+export function viewBetween(a: MapView, b: MapView, t: number, zoomOut = true): MapView {
   const k = Math.max(0, Math.min(1, t))
   const [lng, lat] = slerp(a, b, k)
+  if (!zoomOut) return { lng, lat, span: Math.exp(Math.log(a.span) * (1 - k) + Math.log(b.span) * k) }
   const travel = angleBetween(a, b)
   const lift = Math.min(90, Math.max(a.span, b.span, travel)) // never zoomed in tighter than the trip
   const base = Math.exp(Math.log(a.span) * (1 - k) + Math.log(b.span) * k)
   const hump = Math.sin(Math.PI * k)
   const span = Math.min(90, Math.exp(Math.log(base) * (1 - hump) + Math.log(Math.max(base, lift)) * hump))
   return { lng, lat, span }
+}
+
+/** The closest the reader can zoom: a region about 100 km across, as fine as the map's detail goes. */
+export const MIN_SPAN = 0.45
+/** How far north or south the reader can turn the map. */
+const MAX_LAT = 75
+
+export function clampSpan(span: number): number {
+  return Math.max(MIN_SPAN, Math.min(90, span))
+}
+
+/**
+ * The view zoomed by `factor` (under 1 zooms in, over 1 out), keeping
+ * `anchor` (the point under the cursor or between the fingers) where it was
+ * on screen; with no anchor, the centre stays put.
+ */
+export function zoomAt(view: MapView, factor: number, anchor: GeoPoint | null = null): MapView {
+  const span = clampSpan(view.span * factor)
+  if (!anchor || span === view.span) return { ...view, span }
+  // A point θ from the centre sits scale·θ from it on screen; the centre moves toward the anchor so it stays there.
+  const f = 1 - Math.sin(span / DEG) / Math.sin(view.span / DEG)
+  const [lng, lat] = slerp(view, anchor, f)
+  return { lng: wrapLng(lng), lat: clampLat(lat), span }
+}
+
+/**
+ * The view dragged by (dx, dy) pixels on a map whose span reaches `radiusPx`:
+ * the land follows the finger. Zoomed in, a step east is wider at a high
+ * latitude, so the longitude is stretched to match; on the whole globe a
+ * drag turns it evenly.
+ */
+export function panView(view: MapView, dx: number, dy: number, radiusPx: number): MapView {
+  const per = DEG / viewScale(view, radiusPx)
+  const near = Math.max(0, Math.min(1, (60 - view.span) / 30))
+  const stretch = Math.pow(1 / Math.max(0.2, Math.cos(view.lat / DEG)), near)
+  return { lng: wrapLng(view.lng - dx * per * stretch), lat: clampLat(view.lat + dy * per), span: view.span }
+}
+
+function clampLat(lat: number): number {
+  return Math.max(-MAX_LAT, Math.min(MAX_LAT, lat))
+}
+
+/** Whether two views are the same to the eye. */
+export function sameView(a: MapView, b: MapView): boolean {
+  return Math.abs(a.span - b.span) < a.span * 0.01 && angleBetween(a, b) < a.span * 0.01
+}
+
+/** What a city on the map holds, in words: "2 events", "1 group", "5 groups and events". */
+export function countLine(count: number, what: 'events' | 'groups' | 'both'): string {
+  if (what === 'both') return count === 1 ? '1 group or event' : `${count} groups and events`
+  const one = what === 'events' ? 'event' : 'group'
+  return count === 1 ? `1 ${one}` : `${count} ${one}s`
 }
 
 function toVec(p: GeoPoint): [number, number, number] {

@@ -303,6 +303,19 @@ Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.
   *Back to the globe*) in the map's corner returns; changing the city, the reach or the tab does too.
   Calendar and Posts draw no map, so from a popup opened there it first goes to Events (an event)
   or Groups (a group) and shows the place on that tab's map.
+- **Zoom and move** (2026-12-15), in every view: **+** and **−** in the bottom corner (by twice, round
+  the centre; − off on the whole globe), a double click or tap zooms in round that point, Ctrl or ⌘
+  with the wheel (and a trackpad's pinch) zooms round the cursor, two fingers pinch and move it on a
+  phone (one finger still scrolls the page up and down), and a drag moves it (`zoomAt`, which keeps
+  the point under the cursor where it is, `panView`; closest `MIN_SPAN`, about 100 km across). The
+  wheel alone scrolls the page and says *Hold Ctrl and scroll to zoom*. With the map focused, + and −
+  zoom, the arrows move it and 0 goes back. Once the reader has moved off the map's own view, a
+  **recentre** button above the zoom returns to the city and its reach, the place, or the whole
+  globe (`sameView`). Zooming in on the globe stops its spin and brings in the detail and more city
+  names; zooming back out to the whole globe starts it again.
+- **A city names itself** when pointed at (or tapped, on a zoomed city map): its name and what it
+  holds (`countLine`, "2 events", "5 groups and events"). Pointing at a city on the globe holds the
+  spin; clicking it still chooses it.
 - Drawn on a canvas in the element's own two colours, so it follows the theme. Under reduced
   motion the globe holds still and a move is a cut. The frame loop stops while the map is off
   screen or the tab is hidden.

@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, briefSections, currentObjectiveId, objectiveOfTask, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
+  blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, briefSections, briefLead, askParts, currentObjectiveId, objectiveOfTask, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   isCohortWide, joinRoleFromParam, joinRoleParam, joinKindOf, joinRoleLabel, contactError, cleanContact, hasContact, mailtoHref, telHref, linkName, teamEmails,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
@@ -515,11 +515,23 @@ describe('briefSections', () => {
     expect(ids.indexOf('problem')).toBe(0)
     expect(ids).toEqual([...ids].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)))
     expect(briefSections(project, EMPTY_TEAM_STATE).find(s => s.id === 'scope')!.summary).toMatch(/released/)
+    expect(briefSections(project, EMPTY_TEAM_STATE)[0].summary).toMatch(/^Problem · \d+ objectives? · What success looks like$/)
     const bare = parseBrief({ ...RAW_BRIEF, context: '', useOfResults: '', extra: [], inScope: '', outOfScope: '', release: '', risks: [] })!
     const bareIds = briefSections({ ...PROJECT, brief: bare }, EMPTY_TEAM_STATE).map(s => s.id)
     expect(bareIds).not.toContain('background')
     expect(bareIds).not.toContain('scope')
     expect(bareIds).not.toContain('risks')
+  })
+
+  it('leads with the research question, else the first sentence of the problem', () => {
+    expect(briefLead(PROJECT.brief)).toEqual({ label: 'Research question', lines: ['What would it cost?'] })
+    const two = parseBrief({ ...RAW_BRIEF, researchQuestions: [], problem: 'Floods cost more. Then more.' })!
+    expect(briefLead(two)).toEqual({ label: 'The problem', lines: ['Floods cost more.'] })
+    expect(askParts(two).some(p => p.title === 'Problem')).toBe(true)
+    // A problem the lead printed whole is not repeated under the fold.
+    const one = parseBrief({ ...RAW_BRIEF, researchQuestions: [], problem: 'Nobody knows the price.' })!
+    expect(askParts(one).some(p => p.title === 'Problem')).toBe(false)
+    expect(briefLead(parseBrief({ ...RAW_BRIEF, researchQuestions: [], problem: '' })!)).toBeNull()
   })
 
   it('opens the Tasks view on the objective holding the task up next', () => {

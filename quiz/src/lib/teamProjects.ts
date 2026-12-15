@@ -514,10 +514,35 @@ export function briefGroups(b: TeamProjectBrief): BriefGroup[] {
   return groups.filter(g => g.parts.length > 0)
 }
 
+const firstSentence = (text: string) => text.trim().split(/(?<=[.?!])\s/)[0] ?? ''
+
+/**
+ * What the Brief opens on, above every fold: the partner's research questions,
+ * else the first sentence of the problem. Null for a brief that states neither.
+ */
+export function briefLead(b: TeamProjectBrief): { label: string; lines: string[] } | null {
+  if (b.researchQuestions.length) {
+    return { label: b.researchQuestions.length > 1 ? 'Research questions' : 'Research question', lines: b.researchQuestions }
+  }
+  const first = firstSentence(b.problem)
+  return first ? { label: 'The problem', lines: [first] } : null
+}
+
+/**
+ * What the *Ask* card holds: the problem in full, the
+ * objectives and what success looks like. A problem the lead already printed
+ * whole is not printed again.
+ */
+export function askParts(b: TeamProjectBrief): BriefPart[] {
+  const parts = briefGroups(b).find(g => g.id === 'ask')?.parts ?? []
+  const lead = briefLead(b)
+  return parts.filter(part => !(part.kind === 'text' && part.title === 'Problem' && lead?.lines.length === 1 && lead.lines[0] === part.body.trim()))
+}
+
 /**
  * The Brief's sections, in the order of PCPA's project materials
- * (`components/project/BriefView.tsx`): the problem, what the partner says
- * around it, the scope, the data, then the work (tasks), what is handed in,
+ * (`components/project/BriefView.tsx`), under the lead (`briefLead`): what is
+ * asked, what the partner says around it, the scope, the data, then the work (tasks), what is handed in,
  * and the risks with the agreement. Each is a folded card that says in one
  * line what is inside; a section with nothing in it is left out.
  */
@@ -525,9 +550,8 @@ export type BriefSectionId = 'problem' | 'background' | 'scope' | 'data' | 'deli
 
 export interface BriefSectionSpec {
   id: BriefSectionId
+  /** Its name, on its card and on its chip in the outline. */
   title: string
-  /** The outline's name for it. */
-  short: string
   /** One line of what the folded card holds. */
   summary: string
 }
@@ -537,14 +561,15 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 export function briefSections(project: TeamProject, state: TeamState, milestones: TeamMilestone[] = []): BriefSectionSpec[] {
   const b = project.brief
   const out: BriefSectionSpec[] = []
-  const firstSentence = (text: string) => text.trim().split(/(?<=[.?!])\s/)[0] ?? ''
-  if (b.problem || b.researchQuestions.length || b.success) {
-    out.push({ id: 'problem', title: 'The problem', short: 'Problem', summary: b.researchQuestions[0] ?? firstSentence(b.problem) })
+  const ask = askParts(b)
+  if (ask.length) {
+    const names = ask.map(part => (part.kind === 'objectives' ? plural(part.items.length, 'objective') : part.title))
+    out.push({ id: 'problem', title: 'Ask', summary: names.join(' · ') })
   }
   const background = [b.context && 'Context', b.useOfResults && 'Who uses the results', ...b.extra.filter(e => e.body).map(e => e.title)].filter(Boolean) as string[]
-  if (background.length) out.push({ id: 'background', title: 'Background', short: 'Background', summary: background.join(' · ') })
+  if (background.length) out.push({ id: 'background', title: 'Background', summary: background.join(' · ') })
   if (b.inScope || b.outOfScope || b.release) {
-    out.push({ id: 'scope', title: 'Scope', short: 'Scope', summary: b.release ? 'What is in, what is out, and what may be released' : 'What is in and what is out' })
+    out.push({ id: 'scope', title: 'Scope', summary: b.release ? 'What is in, what is out, and what may be released' : 'What is in and what is out' })
   }
   if (b.dataSources.length) {
     const requested = b.dataSources.filter(s => s.tier === 'shared-agreement' || s.tier === 'city')
@@ -553,17 +578,17 @@ export function briefSections(project: TeamProject, state: TeamState, milestones
       return st === 'received' || st === 'deleted'
     }).length
     out.push({
-      id: 'data', title: 'Data sets', short: 'Data',
+      id: 'data', title: 'Data',
       summary: requested.length ? `${plural(b.dataSources.length, 'source')} · ${received} of ${requested.length} requested in` : plural(b.dataSources.length, 'source'),
     })
   }
   if (b.deliverables.length || milestones.length) {
     const t = deliverablesTally(project, state)
     const parts = [b.deliverables.length && `${plural(b.deliverables.length, 'deliverable')}, ${t.done} releasable`, milestones.length && plural(milestones.length, 'milestone')].filter(Boolean)
-    out.push({ id: 'deliverables', title: 'What to hand in', short: 'Deliverables', summary: parts.join(' · ') })
+    out.push({ id: 'deliverables', title: 'Deliverables', summary: parts.join(' · ') })
   }
   if (b.risks.length || b.agreementUrl) {
-    out.push({ id: 'risks', title: 'Risks and agreement', short: 'Risks', summary: [b.risks.length && plural(b.risks.length, 'risk'), b.agreementUrl && 'the agreement'].filter(Boolean).join(' and ') })
+    out.push({ id: 'risks', title: 'Risks', summary: [b.risks.length && plural(b.risks.length, 'risk'), b.agreementUrl && 'the agreement'].filter(Boolean).join(' and ') })
   }
   return out
 }

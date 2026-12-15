@@ -20,7 +20,7 @@ import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/Ou
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
   blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  briefGroups, briefSections, currentObjectiveId, objectiveOfTask, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst, hasContact, mailtoHref, teamEmails,
+  askParts, briefGroups, briefLead, briefSections, currentObjectiveId, objectiveOfTask, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst, hasContact, mailtoHref, teamEmails,
   type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type BriefSectionSpec, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
@@ -130,7 +130,9 @@ function scrollParent(el: HTMLElement | null): HTMLElement | null {
 
 /**
  * The Brief, laid out as PCPA's project materials are (`components/project/BriefView.tsx`):
- * where the project stands in two lines at the top, then every part of the
+ * an outline of chips held at the top, the project's picture and the question
+ * it asks (`BriefLead`), where the
+ * project stands in two lines, then every other part of the
  * brief as a folded card that names it and says in a line what is inside. An
  * outline of chips stays at the top while the brief scrolls, marks the part
  * being read and opens the one chosen. Every card starts folded. The tasks
@@ -246,9 +248,8 @@ export function BriefView({
       case 'problem':
         return (
           <>
-            <ProjectHero project={project} />
-            {parts('ask').map(part => <BriefPart key={part.title} part={part} />)}
-            <ProjectPhotos project={project} />
+            {askParts(project.brief).map(part => <BriefPart key={part.title} part={part} />)}
+            <PhotoCredits project={project} />
           </>
         )
       case 'background':
@@ -277,6 +278,42 @@ export function BriefView({
   return (
     <>
     <div ref={rootRef} className={PAGE} data-testid="team-brief-view">
+      {sections.length > 1 && (
+        <nav
+          ref={chipsRef}
+          aria-label="Brief outline"
+          className="sticky top-0 z-10 -mx-4 -mb-2 -mt-5 flex gap-2 overflow-x-auto bg-ground px-4 pb-2 pt-3 [scrollbar-width:none] sm:-mx-6 sm:px-6"
+          data-testid="team-brief-outline"
+        >
+          {sections.map(x => (
+            <button
+              key={x.id}
+              type="button"
+              data-chip={x.id}
+              onClick={() => goTo(x.id)}
+              aria-current={x.id === active ? 'location' : undefined}
+              className={cn(
+                'inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-bold transition-colors',
+                x.id === active ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
+                FOCUS,
+              )}
+              data-testid={`team-brief-chip-${x.id}`}
+            >
+              {x.title}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={toggleAll}
+            aria-label={allOpen ? 'Collapse all sections' : 'Expand all sections'}
+            className={cn('ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full', FOCUS)}
+          >
+            {allOpen ? <ChevronsDownUp className="h-4 w-4" aria-hidden /> : <ChevronsUpDown className="h-4 w-4" aria-hidden />}
+          </button>
+        </nav>
+      )}
+
+      <BriefLead project={project} />
       {(next || rows.length > 0) && (
         <div className={cn(OUTLINE_CARD, 'px-4')} data-testid="team-standing">
           {next && (
@@ -317,41 +354,6 @@ export function BriefView({
             </button>
           ))}
         </div>
-      )}
-
-      {sections.length > 1 && (
-        <nav
-          ref={chipsRef}
-          aria-label="Brief outline"
-          className="sticky top-0 z-10 -mx-4 -my-2 flex gap-2 overflow-x-auto bg-ground px-4 py-2 [scrollbar-width:none] sm:-mx-6 sm:px-6"
-          data-testid="team-brief-outline"
-        >
-          {sections.map(x => (
-            <button
-              key={x.id}
-              type="button"
-              data-chip={x.id}
-              onClick={() => goTo(x.id)}
-              aria-current={x.id === active ? 'location' : undefined}
-              className={cn(
-                'inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-bold transition-colors',
-                x.id === active ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
-                FOCUS,
-              )}
-              data-testid={`team-brief-chip-${x.id}`}
-            >
-              {x.short}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={toggleAll}
-            aria-label={allOpen ? 'Collapse all sections' : 'Expand all sections'}
-            className={cn('ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full', FOCUS)}
-          >
-            {allOpen ? <ChevronsDownUp className="h-4 w-4" aria-hidden /> : <ChevronsUpDown className="h-4 w-4" aria-hidden />}
-          </button>
-        </nav>
       )}
 
       <div className="flex flex-col gap-3">
@@ -524,62 +526,59 @@ function conceptsInOrder(project: TeamProject): string[] {
 }
 
 /**
- * The overview's photo, across the top, and under it every photo the project
- * shows with its credit linked to the page its licence was read from — the
- * cards that show them are links themselves, so the credits are kept here.
+ * What the Brief opens on: the project's picture and the question it asks,
+ * above every fold. The picture is the project's photograph with its credit
+ * on it, else (or when the photo can't be loaded) the figure of the concept
+ * the work starts from, which opens that concept.
  */
-function ProjectPhotos({ project }: { project: TeamProject }) {
-  const photos = project.brief.photos
-  const lead = overviewPhoto(photos)
-  if (!lead) return null
-  return (
-    <figure className={cn(OUTLINE_CARD, 'm-0 overflow-hidden')} data-testid="team-overview-photo">
-      <ProjectPhoto photo={lead} credit={false} className="h-40 sm:h-52" />
-      <figcaption className="flex flex-col gap-0.5 border-t border-border px-4 py-2.5 text-[12px]">
-        {photos.map(p => (
-          <span key={p.url}>
-            {p.source
-              ? <a href={p.source} target="_blank" rel="noreferrer" className={cn('underline underline-offset-2', FOCUS)}>{p.credit}</a>
-              : p.credit}
-            {photos.length > 1 && ` (${p.alt || 'photo'})`}, cropped
-          </span>
-        ))}
-      </figcaption>
-    </figure>
-  )
-}
-
-/**
- * The overview's head: the research question beside the figure of the first
- * concept the work starts from, which opens that concept. A project whose
- * concepts have no figure keeps the question alone.
- */
-function ProjectHero({ project }: { project: TeamProject }) {
+function BriefLead({ project }: { project: TeamProject }) {
   const figures = useTeamFigures()
   const concepts = conceptsInOrder(project)
   const fig = projectFigure(concepts, figures, project.title)
-  const qs = project.brief.researchQuestions
-  if (qs.length === 0 && !fig) return null
+  const photo = overviewPhoto(project.brief.photos)
+  const [photoFailed, setPhotoFailed] = useState(false)
+  const lead = briefLead(project.brief)
+  const showPhoto = photo && !photoFailed
+  if (!lead && !showPhoto && !fig) return null
   return (
-    <section className={cn(OUTLINE_CARD, 'flex flex-col overflow-hidden sm:flex-row')} data-testid="team-hero">
-      {fig && (
+    <section className={cn(OUTLINE_CARD, 'flex flex-col overflow-hidden')} data-testid="team-hero">
+      {showPhoto ? (
+        <ProjectPhoto photo={photo} className="h-44 border-b border-border sm:h-60" onFail={() => setPhotoFailed(true)} />
+      ) : fig && (
         <button
           type="button"
           onClick={() => openConceptOverlay(concepts, concepts.indexOf(fig.concept))}
-          className={cn('flex shrink-0 items-center justify-center border-b border-border bg-ground p-4 sm:w-56 sm:border-b-0 sm:border-r', FOCUS)}
+          className={cn('flex items-center justify-center border-b border-border bg-ground p-4', FOCUS)}
           aria-label={`Read ${fig.concept}`}
         >
-          <VaultPicture src={figureUrl(fig.concept) ?? ''} alt={fig.concept} className="h-36 w-full sm:h-40" />
+          <VaultPicture src={figureUrl(fig.concept) ?? ''} alt={fig.concept} className="h-36 w-full sm:h-44" />
         </button>
       )}
-      {qs.length > 0 && (
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 px-4 py-4">
-          <SectionLabel>{qs.length > 1 ? 'Research questions' : 'Research question'}</SectionLabel>
-          {qs.map(q => <p key={q} className="text-[17px] font-medium leading-snug">{q}</p>)}
-          {fig && <span className="text-[13px]">Starts from <b>{fig.concept}</b></span>}
+      {lead && (
+        <div className="flex flex-col gap-2 px-4 py-4 sm:px-5">
+          <SectionLabel>{lead.label}</SectionLabel>
+          {lead.lines.map(line => <p key={line} className="text-[19px] font-semibold leading-snug sm:text-[21px]">{line}</p>)}
         </div>
       )}
     </section>
+  )
+}
+
+/** Every photo the project shows, credited: each links to the page its licence was read from. */
+function PhotoCredits({ project }: { project: TeamProject }) {
+  const photos = project.brief.photos
+  if (photos.length === 0) return null
+  return (
+    <p className="flex flex-col gap-0.5 text-[12px]" data-testid="team-photo-credits">
+      {photos.map(p => (
+        <span key={p.url}>
+          {p.source
+            ? <a href={p.source} target="_blank" rel="noreferrer" className={cn('underline underline-offset-2', FOCUS)}>{p.credit}</a>
+            : p.credit}
+          {photos.length > 1 && ` (${p.alt || 'photo'})`}, cropped
+        </span>
+      ))}
+    </p>
   )
 }
 

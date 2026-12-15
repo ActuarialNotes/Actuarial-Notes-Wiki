@@ -602,7 +602,7 @@ export default function Search() {
           id="search-results"
           role="tabpanel"
           aria-labelledby={`search-tab-${tab}`}
-          className="pt-2.5"
+          className={cn('pt-2.5', openKey && 'search-reading')}
           // A search that led somewhere is one to offer again.
           onClickCapture={e => { if ((e.target as HTMLElement).closest?.('[data-result]')) remember() }}
         >
@@ -828,8 +828,12 @@ function Section({
   )
 }
 
-/** The row being read in the reader, marked like the exam page's open pill. */
-const OPEN_ROW = 'bg-foreground/10'
+/**
+ * The row being read in the reader: shaded and outlined, while every other
+ * result is dimmed (`.search-reading` in index.css), so the eye finds it above
+ * the reader at once.
+ */
+const OPEN_ROW = 'bg-foreground/15 shadow-[inset_0_0_0_1.5px_hsl(var(--foreground))]'
 /** Kept clear of the reader below it when scrolled into sight. */
 const OPEN_SCROLL = { scrollMarginBottom: 'calc(var(--concept-split-height, 0px) + 1rem)' }
 

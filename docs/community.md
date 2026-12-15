@@ -10,6 +10,8 @@ answers three questions, one tab each:
    clubs and student associations.
 3. **Posts:** what are actuaries saying? The newest posts on r/actuary, exactly as they were
    posted.
+4. **Media:** what can I listen to, watch and read? The newest podcast episodes, videos and
+   articles from the feeds the actuarial bodies publish, played and read in the app (below).
 
 The screen is in **Preview**. It is open only to the accounts on `COMMUNITY_APPROVED_EMAILS` in
 `quiz/src/lib/community/access.ts`, which is one account today. Anyone else sees no row on You,
@@ -71,6 +73,8 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | Topics: the catalogue and the classifier | `lib/community/topics.ts` (pure, tested) |
 | The feed's client half: parse, tag, sort | `lib/community/feed.ts` (pure, tested) |
 | Places and events: upcoming, distance, affiliate territories, dates | `lib/community/places.ts` (pure, tested) |
+| Media: the feeds, the endpoint | `quiz/api/community-media.js` (`MEDIA_FEEDS`; tested by `lib/communityMediaEndpoint.test.ts`) |
+| Media: the client half, the tab and popup | `lib/community/media.ts` (pure, tested), `hooks/useCommunityMedia.ts`, `components/community/Media.tsx` |
 | The feed endpoint | `quiz/api/community-feed.js` (tested by `lib/communityFeedEndpoint.test.ts`) |
 | A post's top replies | `quiz/api/community-replies.js` (tested by `lib/communityRepliesEndpoint.test.ts`), `lib/community/replies.ts`, `hooks/useCommunityReplies.ts` |
 | From a post to the material: exams and concepts it names | `lib/community/studyLinks.ts` (pure, tested) |
@@ -221,6 +225,47 @@ neither Reddit nor the archive sends CORS headers.
 answers its top three top-level replies. The archive answers a busy moment with
 `{ data: null, error }`; the endpoint reports that as `unavailable`, which the popup says, rather
 than as a post with no replies.
+
+## Media
+
+Added 2026-12-15. The **Media** tab (between Calendar and Posts) lists, newest first, what the
+publishers' own RSS and Atom feeds hold, a page at a time, under a kind filter (All, Podcasts,
+Videos, Articles; `?media=`). A row is the item's picture (an episode's artwork, a video's frame),
+its title, and the show, when, and an episode's length. A row opens a popup:
+
+- **An episode** plays there, in the browser's own player on the feed's audio file (`preload="none"`,
+  so nothing downloads until play). It takes the speaker through `lib/audioFocus.ts`, so the daily
+  podcast or a class stops. *Copy the feed for a podcast app* copies the show's feed address.
+- **A video** is drawn as its frame with a play button. Only when it is pressed is YouTube's player
+  embedded, from the privacy-enhanced host (`youtube-nocookie.com`, `youtubeEmbedUrl`).
+- **An article** is read there: the feed's own words as paragraphs, cut at 12,000 characters, with
+  *Read on <site>* for the rest.
+- Each ends with the one filled button out, *About <group>* when the publisher is in the catalogue,
+  and a line saying which feed, found on which page, and when it was read.
+
+A group that publishes a feed shows its **Latest** three in its popup. Under the list, *Where these
+come from* names every feed, and one that couldn't be read this time says so.
+
+**The feeds** are `MEDIA_FEEDS` in `quiz/api/community-media.js`, each linked from its publisher's
+own page (`source`, read 2026-12-15) and tied to a group in the catalogue (`place`, which the test
+holds): the SOA's three podcasts (SOA Podcasts, Research Insights, Get Plugged In, from
+soa.org/resources/podcasts), the Akur8 Academy Podcast, the YouTube channels the SOA, CAS, CIA,
+Actuaries Institute and Coaching Actuaries link from their home pages, and Actuarial Review's
+WordPress feed. Not yet: *The Actuary* (SOA) and *Contingencies* refuse a server's request, the
+CIA's feed is empty, and Actuaries Digital was down; the Actuary Voices podcast has no feed on a
+page of its publisher's that a server can read.
+
+`GET /api/community-media` reads every feed in parallel (8 s each), keeps each one's newest 12, and
+answers an hour at the CDN. The rule holds: titles, dates, links, audio files, video ids, pictures
+and words pass through as the feed states them. HTML is cut to plain paragraphs (scripts, styles and
+iframes dropped, entities decoded), never rendered as markup. An item without a title, date or link
+is dropped; an audio file not on https can't play on our page, so that item is an article linking
+out; a video id that isn't YouTube's eleven characters is dropped. WordPress's "The post … appeared
+first on …" line is left out, as the software's rather than the author's. The client reads the
+answer again field by field (`parseMedia`).
+
+To add a feed: find it linked on the publisher's own page, add it to `MEDIA_FEEDS` with `source` and
+`checked`, and give it the `place` of its group (add the group first if it isn't in the catalogue).
 
 ## Group figures
 

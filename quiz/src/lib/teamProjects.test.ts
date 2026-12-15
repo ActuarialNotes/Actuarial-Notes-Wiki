@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
+  blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, briefSections, currentObjectiveId, objectiveOfTask, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -84,16 +84,16 @@ describe('routes', () => {
     expect(resolveTeamView('code', false)).toBe('brief')
   })
 
-  it('has four views in the order of the work, Code only for the team', () => {
-    expect([...TEAM_VIEWS]).toEqual(['brief', 'data', 'code', 'team'])
-    expect(teamViewsFor(false)).toEqual(['brief', 'data', 'team'])
+  it('has five views in the order of the work, Code only for the team', () => {
+    expect([...TEAM_VIEWS]).toEqual(['brief', 'tasks', 'data', 'code', 'team'])
+    expect(teamViewsFor(false)).toEqual(['brief', 'tasks', 'data', 'team'])
   })
 
-  it('lands the old Overview, Tasks and Deliverables links on the brief', () => {
+  it('lands the old Overview and Deliverables links on the brief, and Tasks on its tab', () => {
     expect(resolveTeamView('overview')).toBe('brief')
-    expect(resolveTeamView('tasks')).toBe('brief')
+    expect(resolveTeamView('tasks')).toBe('tasks')
     expect(resolveTeamView('deliverables', false)).toBe('brief')
-    expect(teamSection('tasks')).toBe('tasks')
+    expect(teamSection('tasks')).toBeNull()
     expect(teamSection('deliverables')).toBe('deliverables')
     expect(teamSection('overview')).toBeNull()
     expect(teamSection(null)).toBeNull()
@@ -501,3 +501,32 @@ describe('briefGroups', () => {
     expect(briefGroups(bare)[0].parts.map(p => p.kind)).toEqual(['objectives'])
   })
 })
+
+describe('briefSections', () => {
+  it('follows PCPA\'s order and leaves out an empty section', () => {
+    const full = parseBrief({
+      ...RAW_BRIEF,
+      problem: 'Floods cost more. Then more.', success: 'S', context: 'C', useOfResults: 'U', inScope: 'I', outOfScope: 'O', release: 'R',
+      risks: [{ id: 'r', risk: 'Late data', owner: 'Lead', mitigation: 'Ask early' }],
+    })!
+    const project = { ...PROJECT, brief: full }
+    const ids = briefSections(project, EMPTY_TEAM_STATE).map(s => s.id)
+    expect(ids.indexOf('problem')).toBe(0)
+    expect(ids).toEqual([...ids].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)))
+    expect(briefSections(project, EMPTY_TEAM_STATE).find(s => s.id === 'scope')!.summary).toMatch(/released/)
+    const bare = parseBrief({ ...RAW_BRIEF, context: '', useOfResults: '', extra: [], inScope: '', outOfScope: '', release: '', risks: [] })!
+    const bareIds = briefSections({ ...PROJECT, brief: bare }, EMPTY_TEAM_STATE).map(s => s.id)
+    expect(bareIds).not.toContain('background')
+    expect(bareIds).not.toContain('scope')
+    expect(bareIds).not.toContain('risks')
+  })
+
+  it('opens the Tasks view on the objective holding the task up next', () => {
+    const first = PROJECT.brief.objectives[0]
+    expect(currentObjectiveId(PROJECT, EMPTY_TEAM_STATE)).toBe(first.id)
+    expect(objectiveOfTask(PROJECT, first.tasks[0].id)).toBe(first.id)
+    expect(objectiveOfTask(PROJECT, 'nope')).toBeNull()
+  })
+})
+
+const ORDER = ['problem', 'background', 'scope', 'data', 'deliverables', 'risks']

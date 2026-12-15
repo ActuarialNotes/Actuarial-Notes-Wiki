@@ -93,9 +93,31 @@ export interface CommunityEvent {
   hybrid: boolean
   url: string
   summary: string
+  /** The time of day as the page states it, with its zone ("2 to 3 pm Eastern"). */
+  time?: string
+  /** Who may attend or register, in the page's terms. */
+  audience?: string
+  /** The fees as the page states them, currency kept. */
+  cost?: string
+  /** Continuing-education credit, as the page states it. */
+  credits?: string
+  /** How to sign up, and when, as the page states it. */
+  registration?: EventRegistration
   extraTopics?: readonly TopicId[]
   source: string
   checked: string
+}
+
+/** Signing up for an event: the page's own words and dates, nothing worked out. */
+export interface EventRegistration {
+  /** One or two sentences on how to sign up. */
+  how: string
+  /** The registration page itself. */
+  url?: string
+  /** YYYY-MM-DD, when the page names the day registration opens. */
+  opens?: string
+  /** YYYY-MM-DD, when the page names a deadline. */
+  closes?: string
 }
 
 export const PLACE_KIND_LABEL: Record<PlaceKind, string> = {
@@ -357,6 +379,25 @@ export function eventDateLabel(start: string, end: string | null): string {
   if (a.y !== b.y) return `${MONTHS[a.m - 1]} ${a.d}, ${a.y} – ${MONTHS[b.m - 1]} ${b.d}, ${b.y}`
   if (a.m !== b.m) return `${MONTHS[a.m - 1]} ${a.d} – ${MONTHS[b.m - 1]} ${b.d}, ${a.y}`
   return `${MONTHS[a.m - 1]} ${a.d}–${b.d}, ${a.y}`
+}
+
+/**
+ * Where registration stands on `today` (YYYY-MM-DD), from the dates the page
+ * gives: not yet open, open until a deadline, or closed. Null when the page
+ * gives no date, or the event has ended (nothing to say then).
+ */
+export function registrationStatus(
+  event: Pick<CommunityEvent, 'start' | 'end' | 'registration'>,
+  today: string,
+): { state: 'opens' | 'open' | 'closed'; label: string } | null {
+  const r = event.registration
+  if (!r || (event.end ?? event.start) < today) return null
+  const day = (d: string) => eventDateLabel(d, null)
+  if (r.opens && today < r.opens) return { state: 'opens', label: `Opens ${day(r.opens)}` }
+  if (r.closes && today > r.closes) return { state: 'closed', label: `Closed ${day(r.closes)}` }
+  if (r.closes) return { state: 'open', label: `Open until ${day(r.closes)}` }
+  if (r.opens) return { state: 'open', label: `Open since ${day(r.opens)}` }
+  return null
 }
 
 /** The date tile's two lines: "Nov" over "8". */

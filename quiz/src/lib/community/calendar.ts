@@ -136,9 +136,16 @@ export function eventLocation(event: CommunityEvent): string {
   return [event.venue, city, region].filter(Boolean).join(', ')
 }
 
-/** The description every calendar gets: the summary and the organiser's page. */
-function details(event: CommunityEvent): string {
-  return `${event.summary}\n\nCheck the dates on the organiser's page before you go: ${event.url}`
+/**
+ * The description every calendar gets: the summary, the time and how to sign
+ * up where the page states them (the entry itself stays all-day: the time is
+ * the page's words, not a parsed clock), and the organiser's page.
+ */
+export function details(event: CommunityEvent): string {
+  const lines = [event.summary]
+  if (event.time) lines.push(`Time: ${event.time}`)
+  if (event.registration) lines.push(`Signing up: ${event.registration.how}${event.registration.url ? ` ${event.registration.url}` : ''}`)
+  return `${lines.join('\n')}\n\nCheck the dates on the organiser's page before you go: ${event.url}`
 }
 
 // ---------------------------------------------------------------------------

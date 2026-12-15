@@ -19,6 +19,7 @@ import {
   upcomingEvents,
   type CommunityEvent,
   type CommunityPlace,
+  registrationStatus,
 } from './places'
 
 const TORONTO = { city: 'Toronto', region: 'ON', country: 'CA', lat: 43.6532, lng: -79.3832 }
@@ -177,5 +178,23 @@ describe('servingHome', () => {
   })
   it('puts a place with neither a city nor a site elsewhere', () => {
     expect(splitByDistance([occa], placeWhere, null, null).elsewhere).toEqual([occa])
+  })
+})
+
+describe('registrationStatus', () => {
+  const ev = { start: '2027-03-01', end: null, registration: { how: 'Online.', opens: '2027-01-15', closes: '2027-02-26' } }
+  it('reads the page’s dates against today', () => {
+    expect(registrationStatus(ev, '2027-01-01')).toEqual({ state: 'opens', label: 'Opens Jan 15, 2027' })
+    expect(registrationStatus(ev, '2027-01-15')).toEqual({ state: 'open', label: 'Open until Feb 26, 2027' })
+    expect(registrationStatus(ev, '2027-02-26')?.state).toBe('open')
+    expect(registrationStatus(ev, '2027-02-27')).toEqual({ state: 'closed', label: 'Closed Feb 26, 2027' })
+  })
+  it('says nothing without a date, or once the event is over', () => {
+    expect(registrationStatus({ ...ev, registration: { how: 'Online.' } }, '2027-01-01')).toBeNull()
+    expect(registrationStatus({ ...ev, registration: undefined }, '2027-01-01')).toBeNull()
+    expect(registrationStatus(ev, '2027-03-02')).toBeNull()
+  })
+  it('an opening date alone reads as open once passed', () => {
+    expect(registrationStatus({ ...ev, registration: { how: 'x', opens: '2027-01-15' } }, '2027-02-01')?.label).toBe('Open since Jan 15, 2027')
   })
 })

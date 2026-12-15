@@ -217,9 +217,12 @@ export function MediaPopup({
   asOf,
   placeName,
   onOpenPlace,
+  back,
   onClose,
 }: {
   item: MediaItem
+  /** The popup this one was opened from. */
+  back?: { label: string; onBack: () => void }
   feed: MediaFeed | undefined
   now: Date
   /** When the feeds were read. */
@@ -232,7 +235,7 @@ export function MediaPopup({
   const titleId = useId()
   const byline = [feed?.title, agoLabel(item.publishedAt, now)].filter(Boolean).join(' · ')
   return (
-    <Popup onClose={onClose} labelledBy={titleId}>
+    <Popup onClose={onClose} labelledBy={titleId} back={back}>
       <div className="flex flex-col gap-1.5">
         <p className="text-sm font-medium">{byline}</p>
         <PopupTitle id={titleId}>{item.title}</PopupTitle>

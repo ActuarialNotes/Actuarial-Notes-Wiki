@@ -129,7 +129,7 @@ test.describe('community', () => {
     await expect(page.getByRole('region', { name: 'Near Toronto, ON' })).toBeVisible()
   })
 
-  test('shows an event on the map from its popup, and goes back to the city', async ({ page }) => {
+  test('shows an event on a map in its popup, and opens its organiser over it with a way back', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/community?tab=events')
     await page.getByTestId('community-city-button').click()
@@ -137,19 +137,27 @@ test.describe('community', () => {
     await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
     await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'city')
 
-    // View in map flies the map, on the event's city, with the list still under it.
-    await page.getByTestId('community-event').first().click()
+    // Where unfolds the venue's map inside the popup: the popup stays open.
+    await page.getByRole('button', { name: /^Farther away/ }).click()
+    await page.getByTestId('community-event').filter({ hasText: 'ANÉA-ASNA 2027' }).first().click()
     const popup = page.getByRole('dialog')
+    const title = await popup.getByRole('heading').first().textContent()
     await popup.getByTestId('community-view-in-map').click()
-    await expect(popup).toBeHidden()
-    const map = page.getByTestId('community-map')
-    await expect(map).toHaveAttribute('data-view', 'place')
-    await expect(page.getByRole('region', { name: 'Near Toronto, ON' }).getByTestId('community-event').first()).toBeVisible()
-    await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of /)
+    await expect(popup).toBeVisible()
+    await expect(popup.getByTestId('community-view-in-map')).toHaveAttribute('aria-expanded', 'true')
+    const inPopup = popup.getByTestId('community-popup-map').getByTestId('community-map')
+    await expect(inPopup).toHaveAttribute('data-view', 'place')
+    await expect(inPopup.getByRole('img')).toHaveAttribute('aria-label', /^Map of /)
+    // The page's own map is left on the city.
+    await expect(page.getByRole('region', { name: 'Near Toronto, ON' }).getByTestId('community-map')).toHaveAttribute('data-view', 'city')
 
-    await map.getByTestId('community-map-back').click()
-    await expect(map).toHaveAttribute('data-view', 'city')
-    await expect(map.getByTestId('community-map-back')).toHaveCount(0)
+    // The organiser opens over the event, with a row back to it.
+    await popup.getByTestId('community-event-host').click()
+    const back = page.getByRole('dialog').getByTestId('popup-back')
+    await expect(back).toHaveText(title!.trim())
+    await back.click()
+    await expect(page.getByRole('dialog').getByRole('heading', { name: title!.trim() })).toBeVisible()
+    await expect(page.getByRole('dialog').getByTestId('popup-back')).toHaveCount(0)
   })
 
   test('zooms and moves the map, and goes back to the city', async ({ page }) => {
@@ -313,11 +321,11 @@ test.describe('community', () => {
     await page.locator('[data-day="2027-05-11"]').click()
     await expect(calendar.getByTestId('community-map')).toHaveAttribute('data-view', 'place')
     await expect(calendar.getByTestId('community-map').getByRole('img')).toHaveAttribute('aria-label', 'Map of Chicago')
-    // An event's View in map stays on Calendar.
+    // An event's map opens in its popup, and the page stays on Calendar.
     await calendar.getByTestId('community-event').first().click()
     await page.getByRole('dialog').getByTestId('community-view-in-map').click()
+    await expect(page.getByRole('dialog').getByTestId('community-popup-map').getByTestId('community-map')).toHaveAttribute('data-view', 'place')
     await expect(page).toHaveURL(/tab=calendar/)
-    await expect(calendar.getByTestId('community-map')).toHaveAttribute('data-view', 'place')
   })
 
   test('People asks a signed-out reader to sign in, and posts lead with their author’s pattern', async ({ page }) => {

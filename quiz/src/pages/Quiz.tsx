@@ -827,6 +827,7 @@ export default function Quiz() {
         <PreQuizConcepts
           concepts={newQuizConcepts}
           planConcepts={planConcepts}
+          questionCount={storeQuestions.length}
           onStart={dismissConceptList}
           onQuit={handleQuit}
         />

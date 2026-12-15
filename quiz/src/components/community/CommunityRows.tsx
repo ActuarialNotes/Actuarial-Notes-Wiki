@@ -130,6 +130,7 @@ export function EventRow({
   host,
   colour = null,
   today,
+  reply,
   onOpen,
 }: {
   event: CommunityEvent
@@ -138,6 +139,8 @@ export function EventRow({
   /** Its organiser's kind's colour (`eventColour`), when the organiser is in the catalogue. */
   colour?: string | null
   today: string
+  /** The reader's reply, said first on the row ("Going"). */
+  reply?: string | null
   onOpen: () => void
 }) {
   const tile = eventTile(event.start)
@@ -158,7 +161,7 @@ export function EventRow({
         </Tile>
       }
       title={event.title}
-      meta={<DotLine colour={colour}>{`${host} · ${eventPlaceLine(event, km)}`}</DotLine>}
+      meta={<DotLine colour={colour}>{[reply, host, eventPlaceLine(event, km)].filter(Boolean).join(' · ')}</DotLine>}
     />
   )
 }

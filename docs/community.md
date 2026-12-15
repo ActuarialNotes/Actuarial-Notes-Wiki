@@ -77,7 +77,8 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | Group figures: the endpoint, and its client half | `quiz/api/community-stats.js` (tested by `lib/communityStatsEndpoint.test.ts`); `lib/community/stats.ts` (pure, tested), read by `hooks/useCommunityStats.ts` |
 | Catalogue | `data/communityPlaces.ts`, `data/communityEvents.ts` (held to their shape by `data/communityContent.test.ts`) |
 | Reader's state: city, radius, last tab and filter, what is followed | `hooks/useCommunity.ts` (localStorage, `community.v1`) |
-| Following and calendars: the Following list, add-event links, the .ics file | `lib/community/calendar.ts` (pure, tested); `lib/community/downloadIcs.ts` |
+| Following and calendars: replies, the Following list, add-event links, the .ics file | `lib/community/calendar.ts` (pure, tested); `lib/community/downloadIcs.ts` |
+| The Calendar tab: which calendar, the reply filter, the month and its marked days | `lib/community/calendarView.ts` (pure, tested); `components/community/CommunityCalendar.tsx` |
 | The map: cities, views, the move between them, marks | `lib/community/map.ts` (pure, tested) |
 | The map's drawing | `components/community/CommunityMap.tsx` (canvas, d3-geo) |
 | Coastlines, lakes, borders; regions, rivers, towns | `data/communityMap.json` and `data/communityMapDetail.json`, written by `quiz/scripts/community-map.mjs` (never hand-edited) |
@@ -92,7 +93,7 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 - **The top row** is You's: a back arrow, the title, and the reader's **city** as the one
   control (Events and Groups only). It opens the city popup: search, *Use my location*, the reach
   (50 km, 250 km, 1,000 km, Anywhere) and the list of cities.
-- **Three tabs**, chosen as a solid pill. The address carries the tab (`?tab=`); with none, the
+- **Four tabs** (Calendar added 2026-12-14, between Groups and Posts), chosen as a solid pill. The address carries the tab (`?tab=`); with none, the
   screen opens on the tab last used, and on Events the first time (`resolveTab`).
 - **Events** lists *Near <city>* (in person within reach, nearest first), *Online* (online, or
   out of reach but joinable online) and *Farther away*, folded under one row with its count. With
@@ -137,12 +138,18 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 
 ## Following and calendars
 
-Added 2026-12-14. A reader follows an **event** or a **group** from its popup, and puts events on
-their own calendar. The logic is `lib/community/calendar.ts` (pure, tested); the download is
+Added 2026-12-14. A reader **replies** to an event and follows a **group** from its popup, and puts
+events on their own calendar. The logic is `lib/community/calendar.ts` (pure, tested); the download is
 `lib/community/downloadIcs.ts`.
 
-- **Follow** sits under the popup's button out, outlined beside **Add to calendar**, so the button
-  out stays the one filled button. It reads *Following* with a tick while on (`aria-pressed`).
+- **An event's reply** (2026-12-14, replacing its Follow): *Going*, *Interested* or *Not going*, three
+  outlined choices under the popup's button out, one chosen solid; choosing it again clears it
+  (`withRsvp`). Going and Interested put the event on Following and on the reader's calendar; Not
+  going keeps it off Following even when its group is followed. An event followed before replies
+  existed reads as Interested (`parseFollows`). A row says the reply first ("Going · CAS · …").
+- **Follow** on a group sits under the popup's button out, so the button out stays the one filled
+  button. It reads *Following* with a tick while on (`aria-pressed`). Under it, **View its
+  calendar** opens the Calendar tab on that group.
 - **Following** leads Events and Groups, above the city question. On Events it lists, soonest
   first and still to come, every event followed and every meeting of a group followed, each once
   (`followedEvents`), then one row, *Add all N to your calendar*, that downloads them as one file.
@@ -157,8 +164,32 @@ their own calendar. The logic is `lib/community/calendar.ts` (pure, tested); the
   venue and city, the summary and the organiser's page with a line to check the dates there,
   nothing more. Its UID is the catalogue id, so opening a file again updates the entries rather
   than copying them.
-- **Kept in the browser** with the city (`follows` in `community.v1`), like the rest of the
-  screen while it is in Preview.
+- **Kept in the browser** with the city (`follows` in `community.v1`: `rsvp` by event id and
+  `groups`), like the rest of the screen while it is in Preview.
+
+## The calendar
+
+Added 2026-12-14 (`lib/community/calendarView.ts`, `components/community/CommunityCalendar.tsx`).
+The Calendar tab shows one calendar as a month, Sunday first, with no map and no city button.
+
+- **Which calendar** is the first chip row, on the address as `?cal=` (`resolveSource`): **Yours**
+  (the default: every event replied to, and every meeting of a group followed), **Groups you
+  follow** (their meetings together; offered with a group followed), each **group followed** by its
+  short name, the group opened from a popup's *View its calendar* when it isn't followed, and **All
+  events**.
+- **The reply filter** is the second row, `?rsvp=` (`rsvpFilterOptions`): Any, Going, Interested,
+  Not going and No reply, each with its count on that calendar, a reply with none left off (the
+  chosen one stays, at nought).
+- **Days with an event are marked** by the strongest reply among them (`dayMark`): filled for
+  Going, a ring for Interested, a dashed ring for an event with neither. A meeting over several
+  days marks each (`eventsByDay`). Today carries a dot; a past day with nothing on it is dimmed. A
+  legend sits under the month.
+- **It opens** on this month while the calendar has something in it, else the month of the next
+  event, else the last one held (`openingMonth`). The arrows step a month. Past months still show
+  what was held, while the catalogue keeps it.
+- **Under the month** are its events (*In December*), or a tapped day's (its date, with *Whole
+  month* to go back), each row saying the reader's reply, then *Add these N to your calendar*: one
+  .ics file. An empty month offers a jump to the next (or last) month with an event.
 
 ## The feed
 

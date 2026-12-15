@@ -4,8 +4,10 @@
 // where the thing lives. An event's organiser and a group's next meeting are
 // rows of the list that open the other popup.
 //
-// Under the button out sit the reader's own two: **Follow** (an event, or a
-// group whose meetings then join the Following list) and **Add to calendar**
+// Under the button out sit the reader's own: on an event, a **reply** (Going,
+// Interested, Not going — the first two put it on the Following list and the
+// reader's calendar); on a group, **Follow** (its meetings then join both) and
+// **View its calendar**; and on either, **Add to calendar**
 // (Google Calendar, Outlook, or an iCalendar file for Apple Calendar and the
 // rest — `lib/community/calendar.ts`). Both are outlined: the button out stays
 // the one filled button.
@@ -14,14 +16,14 @@
 // docs/community.md); the line at the foot says where it was read and when.
 
 import { useId, useState, type ReactNode } from 'react'
-import { BookOpen, CalendarPlus, Check, ChevronRight, Download, ExternalLink, Lightbulb, ListChecks, MapPin, Plus } from 'lucide-react'
+import { BookOpen, CalendarDays, CalendarPlus, Check, ChevronRight, Download, ExternalLink, Lightbulb, ListChecks, MapPin, Plus } from 'lucide-react'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { useCommunityReplies } from '@/hooks/useCommunityReplies'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
-import { googleCalendarUrl, outlookCalendarUrl } from '@/lib/community/calendar'
+import { googleCalendarUrl, outlookCalendarUrl, RSVPS, type Rsvp } from '@/lib/community/calendar'
 import { downloadIcs } from '@/lib/community/downloadIcs'
 import { agoLabel, commentsLabel, FEED_SOURCES, type CommunityPost } from '@/lib/community/feed'
 import {
@@ -120,6 +122,37 @@ export function FollowButton({ following, onToggle, what }: { following: boolean
   )
 }
 
+/**
+ * The reader's reply to an event: three buttons, one chosen. Choosing the one
+ * already chosen clears it.
+ */
+export function RsvpChoice({ reply, onReply, what }: { reply: Rsvp | null; onReply: (r: Rsvp) => void; what: string }) {
+  return (
+    <div role="radiogroup" aria-label={`Your reply to ${what}`} className="grid grid-cols-3 gap-1 rounded-3xl border-[1.5px] border-foreground p-1" data-testid="community-rsvp">
+      {RSVPS.map(r => {
+        const on = r.value === reply
+        return (
+          <button
+            key={r.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => onReply(r.value)}
+            data-testid={`community-rsvp-${r.value}`}
+            className={cn(
+              'inline-flex h-10 items-center justify-center gap-1 rounded-[20px] text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              on ? 'bg-foreground font-bold text-ground' : 'font-semibold hover:bg-foreground/5',
+            )}
+          >
+            {on && <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
+            {r.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 const CHOICE = 'flex min-h-[52px] w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] font-semibold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 
 /** The calendars one event can go on, unfolded under the button. */
@@ -150,15 +183,16 @@ export function EventPopup({
   host,
   home,
   km,
-  following,
-  onFollow,
+  reply,
+  onReply,
   onOpenHost,
   onViewInMap,
   onClose,
 }: {
   event: CommunityEvent
-  following: boolean
-  onFollow: () => void
+  /** The reader's reply, if they have given one. */
+  reply: Rsvp | null
+  onReply: (r: Rsvp) => void
   /** The hosting group, when it is in the catalogue. */
   host: CommunityPlace | null
   home: Home | null
@@ -196,13 +230,11 @@ export function EventPopup({
       <p className="text-base leading-normal">{event.summary}</p>
       <OutLink href={event.url}>Open the organiser’s page</OutLink>
       {onViewInMap && !event.virtual && event.location && <ViewInMap onClick={onViewInMap} />}
-      <div className="grid grid-cols-2 gap-2">
-        <FollowButton following={following} onToggle={onFollow} what={event.title} />
-        <button type="button" aria-expanded={calendars} onClick={() => setCalendars(c => !c)} className={EDGE} data-testid="community-add-calendar">
-          <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
-          Add to calendar
-        </button>
-      </div>
+      <RsvpChoice reply={reply} onReply={onReply} what={event.title} />
+      <button type="button" aria-expanded={calendars} onClick={() => setCalendars(c => !c)} className={EDGE} data-testid="community-add-calendar">
+        <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+        Add to calendar
+      </button>
       {calendars && <CalendarChoices event={event} />}
       <p className="text-sm">From the organiser’s page, read {readOn(event.checked)}. Check the dates there before you go.</p>
     </Popup>
@@ -254,9 +286,12 @@ export function GroupPopup({
   meetings,
   onOpenNext,
   onViewInMap,
+  onViewCalendar,
   onClose,
 }: {
   place: CommunityPlace
+  /** Opens the Calendar tab on this group's meetings. */
+  onViewCalendar: () => void
   following: boolean
   onFollow: () => void
   /** Its meetings still to come, for the calendar. */
@@ -305,6 +340,10 @@ export function GroupPopup({
         </a>
       )}
       {onViewInMap && place.location && <ViewInMap onClick={onViewInMap} />}
+      <button type="button" onClick={onViewCalendar} className={SECONDARY} data-testid="community-group-view-calendar">
+        <CalendarDays className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+        View its calendar
+      </button>
       <div className={cn('grid gap-2', meetings.length > 0 && 'grid-cols-2')}>
         <FollowButton following={following} onToggle={onFollow} what={place.name} />
         {meetings.length > 0 && (
@@ -314,7 +353,7 @@ export function GroupPopup({
           </button>
         )}
       </div>
-      {following && <p className="text-sm">Its meetings are listed under Following on Events.</p>}
+      {following && <p className="text-sm">Its meetings are listed under Following on Events and on your calendar.</p>}
       <p className="text-sm">
         From its own page, read {readOn(place.checked)}.
         {stats && (

@@ -1,6 +1,8 @@
-// Community (docs/community.md): where actuaries gather, as three tabs, one
-// question each. Events: what is coming up. Groups: where to join. Posts:
-// what people are saying on r/actuary. A screen of You, opened from its
+// Community (docs/community.md): where actuaries gather, as four tabs, one
+// question each. Events: what is coming up. Groups: where to join. Calendar:
+// the reader's own calendar, the groups they follow, or one group's, as a
+// month (components/community/CommunityCalendar.tsx). Posts: what people are
+// saying on r/actuary. A screen of You, opened from its
 // Community row; Preview, approved accounts (lib/community/access.ts).
 //
 // One city, in the top row, measures "near" for Events and Groups. Posts is
@@ -10,13 +12,15 @@
 // lib/community/screen.ts.
 //
 // What the reader follows leads Events and Groups under **Following**: the
-// events followed and the meetings of the groups followed, with one row to
+// events they replied Going or Interested to and the meetings of the groups
+// followed, with one row to
 // put them all on a calendar (lib/community/calendar.ts).
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowDownUp, CalendarPlus, ChevronDown, ChevronRight, ExternalLink, MapPin } from 'lucide-react'
 import { CitySheet } from '@/components/community/CitySheet'
+import { CommunityCalendar } from '@/components/community/CommunityCalendar'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
 import { EventRow, GroupRow, KindDot, PostRow } from '@/components/community/CommunityRows'
@@ -34,7 +38,8 @@ import { groupHighlight } from '@/lib/community/stats'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
-import { followedEvents, followedGroups, groupEvents } from '@/lib/community/calendar'
+import { followedEvents, followedGroups, groupEvents, RSVPS } from '@/lib/community/calendar'
+import { resolveRsvpFilter, resolveSource, sourceParam } from '@/lib/community/calendarView'
 import { downloadIcs } from '@/lib/community/downloadIcs'
 import { FEED_SOURCES, nextPostSort, POST_SORTS, resolvePostSort, sortPosts } from '@/lib/community/feed'
 import { conceptNames, studyLinks } from '@/lib/community/studyLinks'
@@ -77,6 +82,7 @@ const CITIES = homeCities(COMMUNITY_PLACES, COMMUNITY_EVENTS)
 const MAP_CITIES = mapCities(COMMUNITY_PLACES, COMMUNITY_EVENTS)
 const PLACE_BY_ID = new Map(COMMUNITY_PLACES.map(p => [p.id, p]))
 const EVENT_BY_ID = new Map(COMMUNITY_EVENTS.map(e => [e.id, e]))
+const REPLY_LABEL = Object.fromEntries(RSVPS.map(r => [r.value, r.label])) as Record<string, string>
 
 /** What is open over the screen: one popup at a time. */
 type Open = { kind: 'event'; id: string } | { kind: 'group'; id: string } | { kind: 'post'; id: string } | { kind: 'city' } | null
@@ -109,6 +115,8 @@ export default function Community() {
   const filter = resolvePostFilter(params.get('topic'), store.topic, mine)
   const groupFilter = resolveGroupFilter(params.get('kind'), store.kind)
   const sort = resolvePostSort(params.get('sort'))
+  const calSource = resolveSource(params.get('cal'), store.follows, COMMUNITY_PLACES)
+  const calRsvp = resolveRsvpFilter(params.get('rsvp'))
   const sortLabel = POST_SORTS.find(o => o.value === sort)!.label
   const { home, radiusKm } = store
   // A new city or reach goes back to the city's view.
@@ -154,8 +162,23 @@ export default function Community() {
   }
 
   const eventRow = ({ item, km }: Placed<(typeof COMMUNITY_EVENTS)[number]>) => (
-    <EventRow key={item.id} event={item} km={km} host={hostName(item, COMMUNITY_PLACES)} colour={eventColour(item, COMMUNITY_PLACES)?.colour ?? null} today={today} onOpen={() => setOpen({ kind: 'event', id: item.id })} />
+    <EventRow
+      key={item.id}
+      event={item}
+      km={km}
+      host={hostName(item, COMMUNITY_PLACES)}
+      colour={eventColour(item, COMMUNITY_PLACES)?.colour ?? null}
+      today={today}
+      reply={REPLY_LABEL[store.follows.rsvp[item.id]] ?? null}
+      onOpen={() => setOpen({ kind: 'event', id: item.id })}
+    />
   )
+  // A group's calendar, from its popup: the Calendar tab, on its meetings.
+  const viewCalendar = (id: string) => {
+    setOpen(null)
+    store.setTab('calendar')
+    set({ tab: 'calendar', cal: id, rsvp: null })
+  }
   const groupRow = ({ item, km }: Placed<(typeof COMMUNITY_PLACES)[number]>) => (
     <GroupRow
       key={item.id}
@@ -176,7 +199,7 @@ export default function Community() {
       : undefined
   const askCity = !home && <AskCity onChoose={() => setOpen({ kind: 'city' })} />
   // The map: a turning globe with no city, the city and what is in reach with one.
-  const map = tab !== 'posts' && (
+  const map = (tab === 'events' || tab === 'groups') && (
     <CommunityMap
       cities={MAP_CITIES}
       home={home}
@@ -200,12 +223,12 @@ export default function Community() {
       trailing={
         <div className="flex items-center gap-2">
           <span className="hidden rounded-full border-[1.5px] border-border px-2 text-[13px] font-semibold leading-[22px] sm:inline">Preview</span>
-          {tab !== 'posts' && <CityButton home={home} onClick={() => setOpen({ kind: 'city' })} />}
+          {(tab === 'events' || tab === 'groups') && <CityButton home={home} onClick={() => setOpen({ kind: 'city' })} />}
         </div>
       }
     >
       <div className="flex flex-col gap-5 px-5 pb-10 pt-3">
-        <div role="tablist" aria-label="Show" className="grid grid-cols-3 gap-1 rounded-3xl border-[1.5px] border-foreground p-1">
+        <div role="tablist" aria-label="Show" className="grid grid-cols-4 gap-1 rounded-3xl border-[1.5px] border-foreground p-1">
           {COMMUNITY_TABS.map(t => (
             <button
               key={t.value}
@@ -279,6 +302,23 @@ export default function Community() {
             </>
           )}
 
+          {tab === 'calendar' && (
+            <CommunityCalendar
+              key={sourceParam(calSource)}
+              source={calSource}
+              rsvp={calRsvp}
+              follows={store.follows}
+              events={COMMUNITY_EVENTS}
+              places={COMMUNITY_PLACES}
+              today={today}
+              hostName={e => hostName(e, COMMUNITY_PLACES)}
+              onSource={v => set({ cal: v === 'mine' ? null : v })}
+              onRsvp={v => set({ rsvp: v === 'any' ? null : v })}
+              onOpenEvent={id => setOpen({ kind: 'event', id })}
+              chipRow={props => <ChipRow {...props} />}
+            />
+          )}
+
           {tab === 'posts' && (
             <>
               <ChipRow label="Topic" options={postFilterOptions(mine)} value={filter} onChoose={chooseFilter} />
@@ -347,8 +387,8 @@ export default function Community() {
             host={host}
             home={home}
             km={km}
-            following={store.follows.events.includes(event.id)}
-            onFollow={() => store.toggleEvent(event.id)}
+            reply={store.follows.rsvp[event.id] ?? null}
+            onReply={r => store.setRsvp(event.id, r)}
             onOpenHost={() => host && setOpen({ kind: 'group', id: host.id })}
             onViewInMap={event.virtual ? undefined : viewInMap(event.location)}
             onClose={() => setOpen(null)}
@@ -370,6 +410,7 @@ export default function Community() {
             meetings={groupEvents(place, COMMUNITY_EVENTS, today)}
             onOpenNext={() => next && setOpen({ kind: 'event', id: next.id })}
             onViewInMap={viewInMap(place.location)}
+            onViewCalendar={() => viewCalendar(place.id)}
             onClose={() => setOpen(null)}
           />
         )

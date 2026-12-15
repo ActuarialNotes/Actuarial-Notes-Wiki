@@ -25,21 +25,27 @@ interface Props {
    * getting them right is what moves today's plan forward.
    */
   planConcepts?: Set<string>
+  /**
+   * How many questions the quiz holds: one card is dealt per question, so what
+   * is heard is the size of the quiz the reader is about to sit.
+   */
+  questionCount: number
   /** Proceed into the questions. */
   onStart: () => void
   /** Leave the quiz entirely. */
   onQuit: () => void
 }
 
-export function PreQuizConcepts({ concepts, planConcepts, onStart, onQuit }: Props) {
+export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart, onQuit }: Props) {
   const isInPlan = (name: string) => planConcepts?.has(name.toLowerCase()) ?? false
 
-  // Every New concept dealt onto the desk, one card (`conceptDeal`) each, so
-  // what is heard is how many are listed, once the count-in that brought the
-  // reader here has finished. A long list deals faster, not longer (`drawSchedule`).
+  // The quiz's questions dealt onto the desk, one card (`conceptDeal`) each, so
+  // what is heard is how many questions are coming, once the count-in that
+  // brought the reader here has finished. A long quiz deals faster, not longer
+  // (`drawSchedule`).
   useEffect(() => {
     const wait = Math.max(0, AFTER_BEGIN_MS - msSinceSound('begin'))
-    const timers = drawSchedule(concepts.length, wait).map(at =>
+    const timers = drawSchedule(questionCount, wait).map(at =>
       window.setTimeout(() => playSound('conceptDeal'), at))
     return () => timers.forEach(t => window.clearTimeout(t))
     // eslint-disable-next-line react-hooks/exhaustive-deps -- dealt once, on arrival

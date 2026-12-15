@@ -17,10 +17,13 @@
 // put them all on a calendar (lib/community/calendar.ts).
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Navigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowDownUp, CalendarPlus, ChevronDown, ChevronRight, ExternalLink, MapPin } from 'lucide-react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { ArrowDownUp, CalendarPlus, ChevronDown, ChevronRight, ExternalLink, MapPin, ShieldCheck } from 'lucide-react'
 import { CitySheet } from '@/components/community/CitySheet'
 import { CommunityCalendar } from '@/components/community/CommunityCalendar'
+import { FacePile, PeopleTab } from '@/components/community/People'
+import { ProfileSheet, type ProfileSnapshot } from '@/components/community/ProfileSheet'
+import { ReaderPopup } from '@/components/community/ReaderPopup'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
 import { EventRow, GroupRow, KindDot, PostRow } from '@/components/community/CommunityRows'
@@ -33,6 +36,13 @@ import { COMMUNITY_EVENTS } from '@/data/communityEvents'
 import { COMMUNITY_PLACES } from '@/data/communityPlaces'
 import { useCommunity } from '@/hooks/useCommunity'
 import { useCommunityFeed } from '@/hooks/useCommunityFeed'
+import { useCommunityFollowSync } from '@/hooks/useCommunityFollowSync'
+import { useCommunityPeople, useIsCommunityModerator, useOwnCommunityProfile, useReaderPiles } from '@/hooks/useCommunityProfile'
+import { useAuth } from '@/hooks/useAuth'
+import { useStreak } from '@/hooks/useStreak'
+import { useExamProgress } from '@/contexts/examProgress'
+import { EXAM_ID_TO_LABEL } from '@/lib/examIds'
+import { communityAvatar, examShort, pathFromProgress, sittingOf } from '@/lib/community/profile'
 import { useCommunityStats } from '@/hooks/useCommunityStats'
 import { groupHighlight } from '@/lib/community/stats'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -85,7 +95,20 @@ const EVENT_BY_ID = new Map(COMMUNITY_EVENTS.map(e => [e.id, e]))
 const REPLY_LABEL = Object.fromEntries(RSVPS.map(r => [r.value, r.label])) as Record<string, string>
 
 /** What is open over the screen: one popup at a time. */
-type Open = { kind: 'event'; id: string } | { kind: 'group'; id: string } | { kind: 'post'; id: string } | { kind: 'city' } | null
+type Open =
+  | { kind: 'event'; id: string }
+  | { kind: 'group'; id: string }
+  | { kind: 'post'; id: string }
+  | { kind: 'reader'; handle: string }
+  | { kind: 'profile' }
+  | { kind: 'city' }
+  | null
+
+/** An exam's name by its progress key. Exam 6's variants share a key, so it is just Exam 6 here. */
+function examName(key: string): string {
+  if (key === 'CAS-6') return 'Exam 6'
+  return EXAM_ID_TO_LABEL[key] ?? `Exam ${examShort(key)}`
+}
 
 export default function Community() {
   const { topicId } = useParams()
@@ -94,6 +117,12 @@ export default function Community() {
   const feed = useCommunityFeed()
   const stats = useCommunityStats()
   const focus = useExamInFocus()
+  const { user, loading: authLoading } = useAuth()
+  const { progress, targetDates } = useExamProgress()
+  const streak = useStreak()
+  const own = useOwnCommunityProfile()
+  const moderator = useIsCommunityModerator()
+  useCommunityFollowSync()
   usePageHead(HEAD)
   usePageLabel('Community')
 
@@ -133,6 +162,26 @@ export default function Community() {
   const { syllabi } = useWikiSyllabus()
   const names = useMemo(() => conceptNames(syllabi), [syllabi])
   const posts = useMemo(() => sortPosts(filterPosts(feed.posts, filter, mine), sort), [feed.posts, filter, mine, sort])
+  const signedIn = !!user
+  const people = useCommunityPeople(focus.activeKey, signedIn && tab === 'people')
+  // The readers going to an open event, or following an open group (none under three).
+  const eventPiles = useReaderPiles('event', open?.kind === 'event' ? [open.id] : [], signedIn)
+  const groupPiles = useReaderPiles('group', open?.kind === 'group' ? [open.id] : [], signedIn)
+  // What the profile would show, copied from the account when it is saved.
+  const snapshot = useMemo<ProfileSnapshot>(
+    () => ({
+      avatar: communityAvatar(user?.user_metadata?.avatar_url as string | undefined),
+      examKey: focus.activeKey,
+      sitting: focus.activeKey ? sittingOf(targetDates[focus.activeKey]) : null,
+      city: home?.label ?? null,
+      path: pathFromProgress(progress),
+      streak: streak.currentStreak || null,
+    }),
+    [user, focus.activeKey, targetDates, home, progress, streak.currentStreak],
+  )
+  const openReader = (handle: string) => setOpen({ kind: 'reader', handle })
+  const pileFor = (pile: (typeof eventPiles)[string] | undefined, verb: string) =>
+    pile ? <FacePile pile={pile} verb={verb} selfHandle={own.profile?.live ? own.profile.handle : null} onOpenReader={openReader} /> : null
 
   // An old topic page's address opens Posts on that topic.
   if (topicId) {
@@ -228,7 +277,7 @@ export default function Community() {
       }
     >
       <div className="flex flex-col gap-5 px-5 pb-10 pt-3">
-        <div role="tablist" aria-label="Show" className="grid grid-cols-4 gap-1 rounded-3xl border-[1.5px] border-foreground p-1">
+        <div role="tablist" aria-label="Show" className="grid grid-cols-5 gap-1 rounded-3xl border-[1.5px] border-foreground p-1">
           {COMMUNITY_TABS.map(t => (
             <button
               key={t.value}
@@ -237,7 +286,7 @@ export default function Community() {
               aria-selected={t.value === tab}
               onClick={() => chooseTab(t.value)}
               className={cn(
-                'h-10 rounded-[20px] text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'h-10 min-w-0 truncate rounded-[20px] px-0.5 text-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 t.value === tab ? 'bg-foreground font-bold text-ground' : 'font-semibold',
               )}
             >
@@ -273,6 +322,32 @@ export default function Community() {
                 </Fold>
               )}
             </>
+          )}
+
+          {tab === 'people' && (
+            <PeopleTab
+              status={authLoading ? 'loading' : own.status}
+              own={own.profile}
+              people={people.people}
+              peopleStatus={people.status}
+              examKey={focus.activeKey}
+              examName={examName}
+              onOpenReader={openReader}
+              onSetUp={() => setOpen({ kind: 'profile' })}
+              onRequestReview={() => void own.requestReview('')}
+              signIn={
+                <Link to="/auth" state={{ from: '/community?tab=people' }} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
+                  Sign in
+                </Link>
+              }
+            />
+          )}
+
+          {moderator && tab === 'people' && (
+            <Link to="/community/moderate" className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')} data-testid="community-moderate-link">
+              <ShieldCheck className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+              Reports and hidden profiles
+            </Link>
           )}
 
           {tab === 'groups' && (
@@ -391,6 +466,7 @@ export default function Community() {
             onReply={r => store.setRsvp(event.id, r)}
             onOpenHost={() => host && setOpen({ kind: 'group', id: host.id })}
             onViewInMap={event.virtual ? undefined : viewInMap(event.location)}
+            people={pileFor(eventPiles[event.id], 'going')}
             onClose={() => setOpen(null)}
           />
         )
@@ -411,10 +487,40 @@ export default function Community() {
             onOpenNext={() => next && setOpen({ kind: 'event', id: next.id })}
             onViewInMap={viewInMap(place.location)}
             onViewCalendar={() => viewCalendar(place.id)}
+            people={pileFor(groupPiles[place.id], 'following')}
             onClose={() => setOpen(null)}
           />
         )
       })()}
+      {open?.kind === 'reader' && (
+        <ReaderPopup
+          key={open.handle}
+          handle={open.handle}
+          examName={examName}
+          eventTitle={id => EVENT_BY_ID.get(id)?.title ?? null}
+          groupName={id => PLACE_BY_ID.get(id)?.name ?? null}
+          onOpenEvent={id => setOpen({ kind: 'event', id })}
+          onOpenGroup={id => setOpen({ kind: 'group', id })}
+          onEditOwn={() => setOpen({ kind: 'profile' })}
+          onBlocked={people.reload}
+          onClose={() => setOpen(null)}
+        />
+      )}
+      {open?.kind === 'profile' && (
+        <ProfileSheet
+          own={own.profile}
+          snapshot={snapshot}
+          examName={examName}
+          onSave={async input => {
+            const answer = await own.save(input)
+            if (answer === 'saved') people.reload()
+            return answer
+          }}
+          onPause={own.pause}
+          onDelete={own.remove}
+          onClose={() => setOpen(null)}
+        />
+      )}
       {open?.kind === 'post' && (() => {
         const post = feed.posts.find(p => p.id === open.id)
         if (!post) return null

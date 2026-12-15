@@ -826,7 +826,14 @@ before touching that area**:
   slowly turning globe with the catalogue's cities marked while no city is chosen, zoomed in on the
   city and its reach once one is, with borders, rivers and nearby towns faded in; its geography is
   Natural Earth's, `data/communityMap.json` (the globe) and `data/communityMapDetail.json` (fetched
-  once a city is chosen), written by `quiz/scripts/community-map.mjs` (never hand-edit them). Read before touching
+  once a city is chosen), written by `quiz/scripts/community-map.mjs` (never hand-edit them).
+  **Live profiles** (roadmap X18, Phase 1, `docs/community-makeover.md` §4.1, guidelines
+  `docs/community-content-policy.md`): off by default; a reader 18 or older who accepts the
+  guidelines goes live with a handle, their Gem Shop character (never a photo) and the details
+  they switch on, and shows on the **People** tab and in face piles (three readers up). Another
+  reader is read only through the functions in `20261218_community_profiles.sql` (tested by
+  `supabase/tests/community_profiles.sql`); replies and group follows sync to the account
+  (`lib/community/followSync.ts`); reports go to `/community/moderate`, the maintainer's alone. Read before touching
   anything named `community*` or `Community`.
 - `docs/ai-connector.md` — the **AI connector**: Actuarial Notes as an MCP server that Claude and
   ChatGPT add as a custom connector (facts = the build-time vault export, tools = search / fetch /

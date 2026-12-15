@@ -1,7 +1,9 @@
 # Community guidelines (draft)
 
-Drafted 2026-12-15 for the live profile (`community-makeover.md` §3, roadmap X18). Nothing here is
-built. Part 1 is what a reader sees and accepts before their profile goes live; it follows
+Drafted 2026-12-15 for the live profile (`community-makeover.md` §3, roadmap X18). Phase 1 is
+built: the rules as the app shows them are `quiz/src/lib/community/guidelines.ts`, worded for a
+profile alone (Phase 1 has no posts), with *I am 18 or older* under them. D49 (18) and D50 (the
+maintainer moderates alone) were settled on 2026-12-15. Part 1 is what a reader sees and accepts before their profile goes live; it follows
 `writing-style.md` and goes through the `app-copy` skill before it ships. Part 2 is how it is
 kept, for us. Part 3 is what is still open.
 
@@ -76,8 +78,9 @@ a profile that isn't live, and never shows how many reports a reader has had.
 
 ## 3. Open
 
-- **D49** Minimum age for a live profile (16 or 18).
-- **D50** Who moderates besides the maintainer, and when a second person is needed.
+- **D49** settled 2026-12-15: 18.
+- **D50** settled 2026-12-15: the maintainer moderates alone. The targets above are what that
+  allows; posting (Phase 3) waits on it.
 - **D51** Whether free-text posting comes in Phase 3 at all, or Community stays replies, RSVPs,
   follows and study-together requests.
 - The privacy policy and terms need a section for live profiles before launch (what is public,

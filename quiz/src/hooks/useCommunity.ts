@@ -69,6 +69,8 @@ interface CommunityState extends Persisted {
   setRsvp: (id: string, reply: Rsvp | null) => void
   /** Follow a group, or stop. */
   toggleGroup: (id: string) => void
+  /** Replace every reply and group follow: the account's, once they are read (hooks/useCommunityFollowSync.ts). */
+  replaceFollows: (follows: Follows) => void
 }
 
 export const useCommunity = create<CommunityState>((set, get) => {
@@ -92,5 +94,6 @@ export const useCommunity = create<CommunityState>((set, get) => {
       const { follows } = get()
       commit({ follows: { ...follows, groups: toggled(follows.groups, id) } })
     },
+    replaceFollows: follows => commit({ follows }),
   }
 })

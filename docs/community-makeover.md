@@ -1,7 +1,7 @@
 # Community makeover: pictures, people and live profiles
 
-Proposed 2026-12-15 (roadmap X18). Nothing here is built; `community.md` is still what the code
-does. The design and 100 further ideas are on the canvas
+Proposed 2026-12-15 (roadmap X18). **Phase 1 is built** (2026-12-15, §4.1); Phases 2 and 3 are
+not. `community.md` says what the code does. The design and 100 further ideas are on the canvas
 <https://claude.ai/artifact/25dMTthe5iCK4nZ4VmqqZw> (all readers, handles, counts and posts there
 are sample data; events, groups and logos are real catalogue entries).
 
@@ -66,7 +66,41 @@ screens immediately. Posts are kept for 30 days in case the reader comes back, t
 | 2 | Study-together requests (both accept before contact details or messages) | The first contact between readers, accept-gated |
 | 3 | Posts and replies inside an exam's cohort | Free text, held and checked as the guidelines say (D51) |
 
-Signed-in accounts only, email confirmed, and above the minimum age (D49).
+Signed-in accounts only, 18 or older (D49, settled 2026-12-15: the reader confirms it when they
+first go live, and the database refuses a live profile without it).
+
+### 4.1 Phase 1, as built (2026-12-15)
+
+- **Data.** `supabase/migrations/20261218_community_profiles.sql`: `community_profiles` (one row
+  per account, readable by its owner only; written through `save_community_profile`,
+  `pause_community_profile`, `delete_community_profile`), the reader's replies and group follows
+  (`community_rsvps`, `community_group_follows`, the owner's own rows), reader follows and blocks
+  (written through functions), reports, moderators and the append-only `community_mod_actions`.
+  Another reader is only ever read through a function that returns a live, unhidden, unblocked
+  profile's switched-on fields: `community_people`, `community_profile`, and the face piles
+  (`community_event_readers`, `community_group_readers`, from three readers up). Tested by
+  `supabase/tests/community_profiles.sql`.
+- **The app.** `lib/community/profile.ts` (fields, handle format, rows, lines),
+  `guidelines.ts` (the seven rules and the version, held to the migration by its test),
+  `identicon.ts` (a post author's pattern) and `followSync.ts` (replies and group follows joined
+  into the account once per device, then the account wins). Hooks:
+  `hooks/useCommunityProfile.ts`, `hooks/useCommunityFollowSync.ts`.
+- **The screen.** A **People** tab (`components/community/People.tsx`): the reader's own profile
+  card (or *Set up your profile*), then the live readers on the exam in focus, the reader's own
+  sitting first and readers they follow first within it. A reader who isn't live can see the
+  list; no one sees them. **Your profile** (`ProfileSheet.tsx`): handle, the Gem Shop character
+  (never a photo), a switch per detail (the exam on, the rest off), then the guidelines and *I am
+  18 or older* before going live; *Turn off your profile* and *Delete your profile*. A reader
+  (`ReaderPopup.tsx`): what they show, Follow, Report (which rule, a note) and Block. Event and
+  group popups show the face pile of readers going or following. Posts lead with the author's
+  pattern; a group with no logo has its kind's icon washed in the kind's colour.
+- **Moderation** (D50, settled 2026-12-15: the maintainer alone). `/community/moderate`
+  (`pages/CommunityModerate.tsx`), linked from People for a moderator: open reports and review
+  requests with Hide, Replace handle, Dismiss or Restore, and the hidden profiles. A hidden reader
+  sees which rule on People and can ask for another look. The block list of words is loaded into
+  `community_blocked_terms` with the service role and never committed.
+- **Not yet.** An unblock list, profile settings outside Community, the analytics events (§5.7)
+  and the privacy-policy section (§5.5).
 
 ## 5. What else is recommended
 
@@ -95,7 +129,5 @@ Signed-in accounts only, email confirmed, and above the minimum age (D49).
 | # | Decision | Default until decided |
 |---|---|---|
 | D48 | Who can go live in the pilot: invited readers, Pro, or every signed-in reader | Invited readers in one cohort |
-| D49 | Minimum age for a live profile: 16 or 18 | 18 |
-| D50 | Who moderates besides the maintainer | Maintainer only, which caps how much can be posted |
 | D51 | Whether Phase 3 (free-text posts) is built, or Community stays structured | Phases 1–2 only |
 | D52 | How long a paused profile's posts are kept before deletion | 30 days |

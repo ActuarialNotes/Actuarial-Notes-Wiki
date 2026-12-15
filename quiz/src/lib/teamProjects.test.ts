@@ -5,7 +5,7 @@ import {
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
   blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, briefSections, briefLead, askParts, currentObjectiveId, objectiveOfTask, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
-  teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
+  teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   isCohortWide, joinRoleFromParam, joinRoleParam, joinKindOf, joinRoleLabel, contactError, cleanContact, hasContact, mailtoHref, telHref, linkName, teamEmails,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -181,9 +181,6 @@ describe('the term', () => {
     const b = { url: 'https://img.example/b.jpg', alt: 'B', credit: 'Photo: B' }
     const photos = parsePhotos({ photo: a, photos: [b, { url: 'http://bad' }] })
     expect(photos.map(x => x.alt)).toEqual(['A', 'B'])
-    expect(overviewPhoto(photos)?.alt).toBe('B')
-    expect(overviewPhoto(photos.slice(0, 1))?.alt).toBe('A')
-    expect(overviewPhoto([])).toBeUndefined()
     expect(parseBrief({ ...RAW_BRIEF })?.photos).toEqual([])
   })
 

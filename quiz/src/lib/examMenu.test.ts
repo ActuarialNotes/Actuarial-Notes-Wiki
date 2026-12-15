@@ -4,6 +4,7 @@ import {
   examProgressKeyFromFile,
   examQuizTopic,
   examStudyGuideFor,
+  studyGuideChoices,
   studyGuidesForResource,
   todaysPlanConcepts,
 } from './examMenu'
@@ -120,5 +121,49 @@ describe('examStudyGuideFor', () => {
   it('has none for a bank no page in hand quizzes from', () => {
     expect(examStudyGuideFor(syllabi, 'Exam 9')).toBeUndefined()
     expect(examStudyGuideFor(syllabi, '')).toBeUndefined()
+  })
+})
+
+describe('studyGuideChoices', () => {
+  const page = (fileName: string, examId: string, concepts: string[], readings: string[] = []): WikiExamSyllabus => ({
+    examId,
+    examLabel: fileName,
+    examTopic: '',
+    topics: [{ name: 'T', weight: '', concepts: concepts.map(name => ({ name, target: `Concepts/${name}` })) }],
+    resources: readings.map(name => ({ name, target: name })),
+    fileName,
+  } as unknown as WikiExamSyllabus)
+  const syllabi = [
+    page('Exam 9 (CAS)', '9', ['Loss Ratio']),
+    page('Exam 5 (CAS)', '5', ['Loss Ratio', 'Exposure Base'], ['Basic Ratemaking (Werner - 2016)']),
+    page('Exam MAS-I (CAS)', 'MAS-I', ['Exposure Base'], ['Basic Ratemaking (Werner - 2016)']),
+  ]
+  const labels = (c: { label: string }[]) => c.map(x => x.label)
+
+  it('lists every guide naming the concept in ladder order, each opened at it', () => {
+    const choices = studyGuideChoices(syllabi, { kind: 'concept', name: 'Loss Ratio' })
+    expect(labels(choices)).toEqual(['Exam 5', 'Exam 9'])
+    expect(choices[0]!.href).toMatch(/\?concept=Loss%20Ratio$/)
+    expect(choices[0]!.examKey).toBe('CAS-5')
+  })
+
+  it('puts the open guide first, then the preferred exams in order', () => {
+    const open = studyGuideChoices(syllabi, { kind: 'concept', name: 'Loss Ratio' }, { path: '/wiki/exam/exam-9-cas' })
+    const route9 = open.find(c => c.label === 'Exam 9')!.href.split('?')[0]
+    const onNine = studyGuideChoices(syllabi, { kind: 'concept', name: 'Loss Ratio' }, { path: route9 })
+    expect(labels(onNine)).toEqual(['Exam 9', 'Exam 5'])
+    const focus = studyGuideChoices(syllabi, { kind: 'concept', name: 'Loss Ratio' }, { preferred: [null, 'CAS-9'] })
+    expect(labels(focus)).toEqual(['Exam 9', 'Exam 5'])
+  })
+
+  it('opens a reading at the reading', () => {
+    const choices = studyGuideChoices(syllabi, { kind: 'resource', name: 'Basic Ratemaking (Werner - 2016)' }, { preferred: ['mas-i'] })
+    expect(labels(choices)).toEqual(['Exam MAS-I', 'Exam 5'])
+    expect(choices[0]!.href).toContain('?resource=Basic%20Ratemaking')
+  })
+
+  it('has none for a page no guide has', () => {
+    expect(studyGuideChoices(syllabi, { kind: 'concept', name: 'Nothing' })).toEqual([])
+    expect(studyGuideChoices(syllabi, { kind: 'guide', name: 'Loss Ratio' })).toEqual([])
   })
 })

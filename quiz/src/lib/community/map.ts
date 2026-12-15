@@ -81,6 +81,41 @@ export function viewBetween(a: MapView, b: MapView, t: number, zoomOut = true): 
   return { lng, lat, span }
 }
 
+/**
+ * A flight from `a` to `b`, `t` of the way (0–1): the map rises off the first
+ * place, crosses on the great circle and settles on the second, each part
+ * eased in and out so the whole trip is seen. The farther the trip, the higher
+ * it climbs (up to the whole globe for one between continents).
+ */
+export function flightBetween(a: MapView, b: MapView, t: number): MapView {
+  const k = Math.max(0, Math.min(1, t))
+  const travel = angleBetween(a, b)
+  // The centre waits for the climb and lands before the descent ends.
+  const move = easeInOut(Math.max(0, Math.min(1, (k - 0.12) / 0.76)))
+  const [lng, lat] = slerp(a, b, move)
+  const base = Math.exp(Math.log(a.span) * (1 - move) + Math.log(b.span) * move)
+  const peak = Math.min(90, Math.max(a.span, b.span, travel * 1.6))
+  const hump = Math.pow(Math.sin(Math.PI * k), 0.7)
+  const span = Math.min(90, Math.exp(Math.log(base) * (1 - hump) + Math.log(Math.max(base, peak)) * hump))
+  return { lng, lat, span }
+}
+
+/** How long a flight takes (ms): a short hop about a second, across an ocean under three. */
+export function flightMs(a: MapView, b: MapView): number {
+  const travel = angleBetween(a, b)
+  const zoom = Math.abs(Math.log(a.span / b.span))
+  return Math.round(Math.min(2800, 900 + travel * 16 + zoom * 120))
+}
+
+/** Whether a flight goes far enough to draw its trail and landing. */
+export function isLongFlight(a: GeoPoint, b: GeoPoint): boolean {
+  return angleBetween(a, b) >= 3
+}
+
+function easeInOut(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+}
+
 /** The closest the reader can zoom: a region about 100 km across, as fine as the map's detail goes. */
 export const MIN_SPAN = 0.45
 /** How far north or south the reader can turn the map. */

@@ -27,6 +27,9 @@ import {
   reachDegrees,
   ringsToGeometry,
   viewBetween,
+  flightBetween,
+  flightMs,
+  isLongFlight,
   viewScale,
   wrapLng,
 } from './map'
@@ -204,5 +207,33 @@ describe('zoom and pan', () => {
     expect(countLine(1, 'both')).toBe('1 group or event')
     expect(countLine(4, 'both')).toBe('4 groups and events')
     expect(sameView(cityView(TORONTO, 100), cityView(TORONTO, 100))).toBe(true)
+  })
+})
+
+describe('flightBetween', () => {
+  const baltimore = { lng: -76.6, lat: 39.3, span: 4 }
+  const london = { lng: -0.1, lat: 51.5, span: 4 }
+  const dc = { lng: -77, lat: 38.9, span: 4 }
+  it('starts and lands on the two places', () => {
+    expect(flightBetween(baltimore, london, 0)).toEqual(expect.objectContaining({ span: 4 }))
+    const end = flightBetween(baltimore, london, 1)
+    expect(end.lng).toBeCloseTo(london.lng)
+    expect(end.lat).toBeCloseTo(london.lat)
+    expect(end.span).toBeCloseTo(4)
+  })
+  it('climbs higher across an ocean than for a hop', () => {
+    expect(flightBetween(baltimore, london, 0.5).span).toBeGreaterThan(60)
+    expect(flightBetween(baltimore, dc, 0.5).span).toBeLessThan(6)
+  })
+  it('climbs before it moves', () => {
+    const early = flightBetween(baltimore, london, 0.1)
+    expect(early.lng).toBeCloseTo(baltimore.lng)
+    expect(early.span).toBeGreaterThan(baltimore.span)
+  })
+  it('takes longer the farther it goes, never past 2.8 s', () => {
+    expect(flightMs(baltimore, dc)).toBeLessThan(flightMs(baltimore, london))
+    expect(flightMs(baltimore, { lng: 151, lat: -34, span: 4 })).toBe(2800)
+    expect(isLongFlight(baltimore, london)).toBe(true)
+    expect(isLongFlight(baltimore, dc)).toBe(false)
   })
 })

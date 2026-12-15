@@ -82,8 +82,12 @@ test.describe('community', () => {
     await expect(page.getByRole('tab', { name: 'Events' })).toHaveAttribute('aria-selected', 'true')
     await expect(page.getByTestId('community-ask-city')).toBeVisible()
     // With no city, the map is a small turning globe, grown in place by a tap.
-    await expect(page.getByTestId('community-map')).toHaveCount(0)
+    // The map opens grown; shrunk, it is a tile that grows again by a tap, and stays as the reader left it.
+    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'globe')
+    await page.getByTestId('community-map-collapse').click()
     await expect(page.getByTestId('community-map-mini')).toHaveAttribute('data-view', 'globe')
+    await page.reload()
+    await expect(page.getByTestId('community-map-mini')).toBeVisible()
     await page.getByTestId('community-map-open').click()
     await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'globe')
   })
@@ -95,10 +99,7 @@ test.describe('community', () => {
     await page.getByTestId('community-city-search').fill('Toronto')
     await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
     await expect(page.getByTestId('community-city-button')).toContainText('Toronto')
-    // With a city the lists lead: the map is a tile in the Near heading's corner, grown in place by a tap.
-    await expect(page.getByTestId('community-map')).toHaveCount(0)
-    await expect(page.getByTestId('community-map-mini')).toHaveAttribute('data-view', 'city')
-    await page.getByTestId('community-map-open').click()
+    // With a city the map is grown above the Near list.
     const map = page.getByTestId('community-map')
     await expect(map).toHaveAttribute('data-view', 'city')
     await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of Toronto, ON, with \d+ cit/)
@@ -134,9 +135,9 @@ test.describe('community', () => {
     await page.getByTestId('community-city-button').click()
     await page.getByTestId('community-city-search').fill('Toronto')
     await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
-    await expect(page.getByTestId('community-map-mini')).toBeVisible()
+    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'city')
 
-    // View in map grows the tile in place, on the event's city, with the list still under it.
+    // View in map flies the map, on the event's city, with the list still under it.
     await page.getByTestId('community-event').first().click()
     const popup = page.getByRole('dialog')
     await popup.getByTestId('community-view-in-map').click()
@@ -155,12 +156,10 @@ test.describe('community', () => {
     await stubFeed(page)
     await page.goto('/community?tab=events')
     // On the whole globe there is nothing further out.
-    await page.getByTestId('community-map-open').click()
     await expect(page.getByTestId('community-map-zoom-out')).toBeDisabled()
     await page.getByTestId('community-city-button').click()
     await page.getByTestId('community-city-search').fill('Toronto')
     await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
-    await page.getByTestId('community-map-open').click()
     const map = page.getByTestId('community-map')
     await expect(map).toHaveAttribute('data-view', 'city')
     await expect(map.getByTestId('community-map-recentre')).toHaveCount(0)
@@ -310,10 +309,8 @@ test.describe('community', () => {
     await expect(page.getByTestId('community-calendar-month')).toHaveText('May 2027')
     await expect(page.locator('[data-day="2027-05-11"]')).toHaveAttribute('data-mark', 'event')
 
-    // The day's events have a map tile in the list's corner; it grows in place, the event pinned.
+    // The day's events are on the map above the list, the event pinned.
     await page.locator('[data-day="2027-05-11"]').click()
-    await expect(calendar.getByTestId('community-map-mini')).toHaveAttribute('data-view', 'place')
-    await calendar.getByTestId('community-map-open').click()
     await expect(calendar.getByTestId('community-map')).toHaveAttribute('data-view', 'place')
     await expect(calendar.getByTestId('community-map').getByRole('img')).toHaveAttribute('aria-label', 'Map of Chicago')
     // An event's View in map stays on Calendar.

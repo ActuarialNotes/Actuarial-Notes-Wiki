@@ -103,7 +103,8 @@ Concepts/*.md ──► podcastScripts.ts ──► scripts/podcast-segments.mjs
 | Index, episode planning, chapters (pure, tested) | `quiz/src/lib/podcast.ts`, `podcastPlayback.ts` |
 | Script hashes at build time | `virtual:podcast-scripts` (`podcastScriptsPlugin` in `vite.config.ts`) |
 | Today's plan → an episode | `quiz/src/hooks/usePodcastEpisode.ts` |
-| The one `<audio>`, Media Session, analytics | `quiz/src/stores/podcastStore.ts` |
+| The one `<audio>`, Media Session, analytics (and a Community show's episode, `playShow`) | `quiz/src/stores/podcastStore.ts` |
+| The scrubber: a thick bar, a large thumb, the time (and chapter) in a bubble while dragged | `quiz/src/components/podcast/Scrubber.tsx` |
 | Button / player | `quiz/src/components/podcast/PodcastButton.tsx` (in `ReadinessCard`), `PodcastPlayer.tsx` (in `ResumeDock`), both lazy |
 | Read along | `quiz/src/components/podcast/ReadAlong.tsx` (lazy), `quiz/src/lib/podcastReadAlong.ts` (the timing estimate) |
 | Recorder | `quiz/scripts/podcast-segments.mjs` + `podcast_tts_kokoro.py` |

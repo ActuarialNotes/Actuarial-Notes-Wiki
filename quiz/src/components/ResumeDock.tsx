@@ -28,7 +28,7 @@ export function ResumeDock() {
   const { pathname } = useLocation()
   const quiz = useQuizResumeVisible(pathname)
   const battle = useBattleQueueVisible()
-  const podcast = usePodcast(s => s.episode !== null)
+  const podcast = usePodcast(s => s.episode !== null || s.show !== null)
   useFollowBattleMatch()
 
   if (!quiz && !battle && !podcast) return null

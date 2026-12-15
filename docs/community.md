@@ -235,9 +235,15 @@ publishers' own RSS and Atom feeds hold, a page at a time, under a kind filter (
 Videos, Articles; `?media=`). A row is the item's picture (an episode's artwork, a video's frame),
 its title, and the show, when, and an episode's length. A row opens a popup:
 
-- **An episode** plays there, in the browser's own player on the feed's audio file (`preload="none"`,
-  so nothing downloads until play). It takes the speaker through `lib/audioFocus.ts`, so the daily
-  podcast or a class stops. *Copy the feed for a podcast app* copies the show's feed address.
+- **An episode** has one Play button, which plays the feed's audio file in **the daily podcast's
+  player** (`playShow` in `stores/podcastStore.ts`, a `ShowEpisode`): the same one `<audio>`, the
+  pill in the resume dock, the popup (artwork, the scrubber — `components/podcast/Scrubber.tsx` —
+  speed, ±15 s, the feed's notes, End episode) and the lock-screen controls, so it keeps playing as
+  the reader moves around the app. It streams from the publisher's host, and nothing downloads
+  until play. Where the reader left an episode is kept in this browser
+  (`lib/community/showPosition.ts`) and the button says *Resume from 10:39*. It takes the speaker
+  as the podcast does, so a class stops. *Copy the feed for a podcast app* copies the show's feed
+  address.
 - **A video** is drawn as its frame with a play button. Only when it is pressed is YouTube's player
   embedded, from the privacy-enhanced host (`youtube-nocookie.com`, `youtubeEmbedUrl`).
 - **An article** is read there: the feed's own words as paragraphs, cut at 12,000 characters, with

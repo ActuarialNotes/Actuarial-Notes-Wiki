@@ -342,14 +342,27 @@ test.describe('community', () => {
     await expect(filter.getByRole('radio', { name: /^All/ })).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByTestId('community-media')).toHaveCount(3)
 
-    // An episode plays in its popup, on the feed's own audio file.
+    // An episode plays in the app's podcast player, on the feed's own audio file.
+    await page.route('https://traffic.libsyn.com/**', route => route.fulfill({ status: 404 }))
     await filter.getByRole('radio', { name: /^Podcasts/ }).click()
     await expect(page).toHaveURL(/media=episode/)
     await page.getByTestId('community-media').first().click()
     const episode = page.getByRole('dialog', { name: 'Asset Liability Management' })
-    await expect(episode.locator('audio source')).toHaveAttribute('src', 'https://traffic.libsyn.com/secure/soapodcasts/alm.mp3')
+    await expect(episode.getByTestId('community-media-audio')).toHaveAttribute('data-audio', 'https://traffic.libsyn.com/secure/soapodcasts/alm.mp3')
     await expect(episode.getByRole('link', { name: /Open the episode’s page/ })).toHaveAttribute('href', 'https://soapodcasts.libsyn.com/alm')
+    await episode.getByTestId('community-media-listen').click()
+    const panel = page.getByTestId('podcast-panel')
+    await expect(panel).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'Asset Liability Management' })).toHaveCount(1)
+    await expect(panel.getByRole('link', { name: 'Open the episode’s page' })).toHaveAttribute('href', 'https://soapodcasts.libsyn.com/alm')
+    await expect(panel.getByTestId('show-notes')).toContainText('About ALM.')
+    // Minimised, it is the pill in the dock; End episode there takes it away.
     await page.keyboard.press('Escape')
+    await expect(panel).toHaveCount(0)
+    const pill = page.getByTestId('podcast-player')
+    await expect(pill).toBeVisible()
+    await pill.getByRole('button', { name: 'Stop and close the player' }).click()
+    await expect(pill).toHaveCount(0)
 
     // A video's player isn't loaded until the reader presses play.
     await filter.getByRole('radio', { name: /^Videos/ }).click()

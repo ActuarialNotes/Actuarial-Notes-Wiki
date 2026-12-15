@@ -8,8 +8,8 @@
 // Every word is the feed's own (lib/community/media.ts); the foot of a popup
 // says which feed, found on which page, and when it was read.
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { Check, Copy, ExternalLink, Headphones, Newspaper, Play } from 'lucide-react'
+import { useId, useState, type ReactNode } from 'react'
+import { Check, Copy, ExternalLink, Headphones, Newspaper, Pause, Play } from 'lucide-react'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ShowMore } from '@/components/ShowMore'
 import { ListPanel } from '@/components/ui/ListPanel'
@@ -17,6 +17,8 @@ import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { usePagedList } from '@/hooks/usePagedList'
 import { claimAudio, releaseAudio } from '@/lib/audioFocus'
+import { readShowPosition, resumePoint } from '@/lib/community/showPosition'
+import { usePodcast } from '@/stores/podcastStore'
 import { agoLabel } from '@/lib/community/feed'
 import {
   durationLabel,
@@ -35,6 +37,9 @@ import type { MediaStatus } from '@/hooks/useCommunityMedia'
 import { kindColour } from '@/lib/community/screen'
 import { cn } from '@/lib/utils'
 import { Row, Tile } from './CommunityRows'
+
+/** "10:39": where an episode was left. */
+const clockLabel = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
 const KIND_ICON: Record<MediaKind, typeof Play> = { episode: Headphones, video: Play, article: Newspaper }
 const OUT_LINK = cn(buttonVariants({ size: 'main' }), 'w-full')
@@ -101,32 +106,59 @@ function VideoEmbed({ item }: { item: MediaItem }) {
   )
 }
 
-/** An episode: its artwork, and the browser's own player on the episode's audio file. */
-function EpisodePlayer({ item, feed }: { item: MediaItem; feed: MediaFeed | undefined }) {
-  const audio = useRef<HTMLAudioElement>(null)
-  // Whoever had the speaker (the daily podcast, a class) stops when this plays, and this when they do.
-  useEffect(() => () => releaseAudio('community'), [])
+/**
+ * An episode: its artwork and one Play button. It plays in the app's podcast
+ * player (stores/podcastStore.ts) — the pill in the dock, its popup and the
+ * lock-screen controls the daily episode has — so it keeps playing while the
+ * reader moves around the app, and opens where they left it.
+ */
+function EpisodePlayer({ item, feed, onPlay }: { item: MediaItem; feed: MediaFeed | undefined; onPlay: () => void }) {
+  const loaded = usePodcast(s => s.show?.id === item.id)
+  const playing = usePodcast(s => s.show?.id === item.id && s.playing)
+  const time = usePodcast(s => (s.show?.id === item.id ? s.time : 0))
+  const playShow = usePodcast(s => s.playShow)
+  const saved = loaded ? null : resumePoint(readShowPosition(item.id), item.seconds)
   if (!item.audio) return null
+  const audio = item.audio
+  const at = loaded ? time : saved ?? 0
+  const words = playing ? 'Playing · Open the player' : at > 0 ? `Resume from ${clockLabel(at)}` : 'Play episode'
   return (
-    <div className="flex flex-col gap-3 rounded-[18px] border-[1.5px] border-foreground p-3" data-testid="community-media-audio">
+    <div className="flex flex-col gap-3 rounded-[18px] border-[1.5px] border-foreground p-3" data-testid="community-media-audio" data-audio={audio.url}>
       <div className="flex items-center gap-3">
-        {item.image && <img src={item.image} alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-[12px] border border-border object-cover" />}
+        {item.image ? (
+          <img src={item.image} alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-[12px] border border-border object-cover" />
+        ) : (
+          <Tile colour={kindColour('media')}>
+            <Headphones className="h-[22px] w-[22px]" strokeWidth={2} />
+          </Tile>
+        )}
         <div className="min-w-0 text-sm font-semibold leading-snug">
           <p className="truncate">{feed?.title}</p>
           {durationLabel(item.seconds) && <p className="tabular-nums">{durationLabel(item.seconds)}</p>}
         </div>
       </div>
-      <audio
-        ref={audio}
-        controls
-        preload="none"
-        className="w-full"
-        onPlay={() => claimAudio('community', () => audio.current?.pause())}
-        onPause={() => releaseAudio('community')}
-        onEnded={() => releaseAudio('community')}
+      <button
+        type="button"
+        data-sound="none"
+        data-testid="community-media-listen"
+        onClick={() => {
+          playShow({
+            id: item.id,
+            title: item.title,
+            show: feed?.title ?? hostOf(item.url),
+            image: item.image,
+            audioUrl: audio.url,
+            seconds: item.seconds,
+            pageUrl: item.url,
+            notes: item.body,
+          })
+          onPlay()
+        }}
+        className={cn(buttonVariants({ size: 'lg' }), 'w-full gap-2')}
       >
-        <source src={item.audio.url} type={item.audio.type} />
-      </audio>
+        {playing ? <Pause className="h-[18px] w-[18px] fill-current" aria-hidden /> : <Play className="h-[18px] w-[18px] translate-x-0.5 fill-current" aria-hidden />}
+        {words}
+      </button>
     </div>
   )
 }
@@ -206,7 +238,7 @@ export function MediaPopup({
         <PopupTitle id={titleId}>{item.title}</PopupTitle>
       </div>
       {item.kind === 'video' && <VideoEmbed item={item} />}
-      {item.kind === 'episode' && <EpisodePlayer item={item} feed={feed} />}
+      {item.kind === 'episode' && <EpisodePlayer item={item} feed={feed} onPlay={onClose} />}
       <Words item={item} />
       <a href={item.url} target="_blank" rel="noopener noreferrer" className={OUT_LINK}>
         {OUT_WORDS[item.kind](item)}

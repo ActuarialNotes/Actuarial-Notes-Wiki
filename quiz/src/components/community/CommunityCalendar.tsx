@@ -49,6 +49,7 @@ export function CommunityCalendar({
   onRsvp,
   onOpenEvent,
   chipRow,
+  mapFor,
 }: {
   source: CalendarSource
   rsvp: RsvpFilter
@@ -61,6 +62,11 @@ export function CommunityCalendar({
   onRsvp: (value: RsvpFilter) => void
   onOpenEvent: (id: string) => void
   /** The screen's chip row, so both filters look like every other on Community. */
+  /**
+   * The map for the events listed: a tile in the corner of the list's heading, or
+   * grown above the list (null when none is in person).
+   */
+  mapFor?: (listed: readonly CommunityEvent[]) => { aside?: ReactNode; open?: ReactNode } | null
   chipRow: (props: { label: string; options: readonly { value: string; label: string; count?: number }[]; value: string; onChoose: (v: string) => void; testId: string }) => ReactNode
 }) {
   const all = useMemo(() => sourceEvents(source, follows, events), [source, follows, events])
@@ -72,6 +78,7 @@ export function CommunityCalendar({
   const listed = day ? byDay.get(day) ?? [] : monthEvents(shown, month)
   const nextMonth = nextEventMonth(shown, month, 1)
   const prevMonth = nextEventMonth(shown, month, -1)
+  const map = mapFor?.(listed) ?? null
   const go = (m: string) => {
     setMonth(m)
     setDay(null)
@@ -140,16 +147,21 @@ export function CommunityCalendar({
       </section>
 
       <section className="flex flex-col gap-2" aria-label={day ? dayLabel(day) : monthLabel(month)}>
-        <h2 className="flex items-baseline justify-between gap-3 text-[17px] font-bold">
-          {day ? dayLabel(day) : `In ${monthLabel(month).split(' ')[0]}`}
-          {day ? (
-            <button type="button" onClick={() => setDay(null)} className="text-[15px] font-semibold underline underline-offset-2">
-              Whole month
-            </button>
-          ) : (
-            <span className="text-[15px] font-semibold tabular-nums">{listed.length}</span>
-          )}
-        </h2>
+        <div className="flex items-end justify-between gap-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <h2 className="text-[17px] font-bold">{day ? dayLabel(day) : `In ${monthLabel(month).split(' ')[0]}`}</h2>
+            <p className="flex items-baseline gap-3 text-[15px] font-semibold tabular-nums">
+              {listed.length} {listed.length === 1 ? 'event' : 'events'}
+              {day && (
+                <button type="button" onClick={() => setDay(null)} className="underline underline-offset-2">
+                  Whole month
+                </button>
+              )}
+            </p>
+          </div>
+          {map?.aside}
+        </div>
+        {map?.open && <div className="mb-1">{map.open}</div>}
         {listed.length ? (
           <ListPanel>
             {listed.map(e => {

@@ -78,11 +78,17 @@ test.describe('community', () => {
     await page.getByTestId('community-city-search').fill('Toronto')
     await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
     await expect(page.getByTestId('community-city-button')).toContainText('Toronto')
-    // The map flies in to the city, and says what is in reach.
+    // With a city the lists lead: the map is a tile in the Near heading's corner, grown in place by a tap.
+    await expect(page.getByTestId('community-map')).toHaveCount(0)
+    await expect(page.getByTestId('community-map-mini')).toHaveAttribute('data-view', 'city')
+    await page.getByTestId('community-map-open').click()
     const map = page.getByTestId('community-map')
     await expect(map).toHaveAttribute('data-view', 'city')
     await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of Toronto, ON, with \d+ cit/)
     const near = page.getByRole('region', { name: 'Near Toronto, ON' })
+    await expect(near.getByTestId('community-map')).toBeVisible()
+    await map.getByTestId('community-map-collapse').click()
+    await expect(page.getByTestId('community-map-open')).toBeVisible()
     await expect(near.getByTestId('community-group').filter({ hasText: 'Ontario Conference of Casualty Actuaries' })).toBeVisible()
 
     // A row opens its popup, with one way out to the group's own page.
@@ -102,14 +108,16 @@ test.describe('community', () => {
     await page.getByTestId('community-city-button').click()
     await page.getByTestId('community-city-search').fill('Toronto')
     await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
-    const map = page.getByTestId('community-map')
-    await expect(map).toHaveAttribute('data-view', 'city')
+    await expect(page.getByTestId('community-map-mini')).toBeVisible()
 
+    // View in map grows the tile in place, on the event's city, with the list still under it.
     await page.getByTestId('community-event').first().click()
     const popup = page.getByRole('dialog')
     await popup.getByTestId('community-view-in-map').click()
     await expect(popup).toBeHidden()
+    const map = page.getByTestId('community-map')
     await expect(map).toHaveAttribute('data-view', 'place')
+    await expect(page.getByRole('region', { name: 'Near Toronto, ON' }).getByTestId('community-event').first()).toBeVisible()
     await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of /)
 
     await map.getByTestId('community-map-back').click()
@@ -125,6 +133,7 @@ test.describe('community', () => {
     await page.getByTestId('community-city-button').click()
     await page.getByTestId('community-city-search').fill('Toronto')
     await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
+    await page.getByTestId('community-map-open').click()
     const map = page.getByTestId('community-map')
     await expect(map).toHaveAttribute('data-view', 'city')
     await expect(map.getByTestId('community-map-recentre')).toHaveCount(0)
@@ -274,12 +283,17 @@ test.describe('community', () => {
     await expect(page.getByTestId('community-calendar-month')).toHaveText('May 2027')
     await expect(page.locator('[data-day="2027-05-11"]')).toHaveAttribute('data-mark', 'event')
 
-    // Calendar draws no map: an event's View in map goes to Events, on the place.
+    // The day's events have a map tile in the list's corner; it grows in place, the event pinned.
     await page.locator('[data-day="2027-05-11"]').click()
+    await expect(calendar.getByTestId('community-map-mini')).toHaveAttribute('data-view', 'place')
+    await calendar.getByTestId('community-map-open').click()
+    await expect(calendar.getByTestId('community-map')).toHaveAttribute('data-view', 'place')
+    await expect(calendar.getByTestId('community-map').getByRole('img')).toHaveAttribute('aria-label', 'Map of Chicago')
+    // An event's View in map stays on Calendar.
     await calendar.getByTestId('community-event').first().click()
     await page.getByRole('dialog').getByTestId('community-view-in-map').click()
-    await expect(page).toHaveURL(/tab=events/)
-    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'place')
+    await expect(page).toHaveURL(/tab=calendar/)
+    await expect(calendar.getByTestId('community-map')).toHaveAttribute('data-view', 'place')
   })
 
   test('People asks a signed-out reader to sign in, and posts lead with their author’s pattern', async ({ page }) => {

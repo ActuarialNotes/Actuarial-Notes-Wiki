@@ -811,7 +811,7 @@ before touching that area**:
   the communities themselves (forums, the CAS regional affiliates, local clubs, student
   associations), transcribed from their own pages into `data/communityEvents.ts` /
   `data/communityPlaces.ts` with `source` and `checked`. Since 2026-11-30 it is tabs —
-  Events, Groups, **Calendar** (2026-12-14), **Media** (2026-12-15) and Posts (`lib/community/screen.ts`): one city in the top row sorts events and
+  Events, Groups, **Calendar** (2026-12-14), **Media** (2026-12-15) and Posts (`lib/community/screen.ts`): one city, chosen from the *Near <city>* heading, sorts events and
   groups by distance (`lib/community/places.ts`; an affiliate matched by the territory it names,
   `servingHome`), Posts alone has a **topic** filter (`lib/community/topics.ts` — plain word
   patterns, never a model) and opens on the reader's own exams (`examTopics`), and a row opens a

@@ -5,7 +5,7 @@ import {
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
   overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
-  teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
+  teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
 
@@ -172,6 +172,17 @@ describe('the term', () => {
     expect(parsePhoto({ url: 'http://img.example/a.jpg', credit: 'x' })).toBeUndefined()
     expect(parsePhoto({ url: 'https://img.example/a.jpg' })).toBeUndefined()
     expect(parsePhoto({ url: 'https://img.example/a.jpg', credit: 'x', source: 'javascript:1' })?.source).toBeUndefined()
+  })
+
+  it('reads a brief\'s photos in order, a single photo first', () => {
+    const a = { url: 'https://img.example/a.jpg', alt: 'A', credit: 'Photo: A' }
+    const b = { url: 'https://img.example/b.jpg', alt: 'B', credit: 'Photo: B' }
+    const photos = parsePhotos({ photo: a, photos: [b, { url: 'http://bad' }] })
+    expect(photos.map(x => x.alt)).toEqual(['A', 'B'])
+    expect(overviewPhoto(photos)?.alt).toBe('B')
+    expect(overviewPhoto(photos.slice(0, 1))?.alt).toBe('A')
+    expect(overviewPhoto([])).toBeUndefined()
+    expect(parseBrief({ ...RAW_BRIEF })?.photos).toEqual([])
   })
 
   it('names a cohort by its program and term', () => {

@@ -66,7 +66,7 @@ function TeamProjectsCard() {
     <PlaceCard to={cohortRoute(cohortId)} icon={Users} title={cohortName(cohort, program)} count="" testId="apply-team">
       {project && progress && (
         <Link to={teamProjectRoute(cohortId, project.id)} className={cn('flex items-center gap-3.5 rounded-lg', FOCUS)} data-testid="apply-team-project">
-          <TeamProjectPicture title={project.title} photo={project.brief.photo} concepts={project.brief.objectives.flatMap(o => o.tasks.flatMap(t => t.concepts))} />
+          <TeamProjectPicture title={project.title} photo={project.brief.photos[0]} concepts={project.brief.objectives.flatMap(o => o.tasks.flatMap(t => t.concepts))} />
           <span className="flex min-w-0 flex-1 flex-col gap-1.5">
             <span className="truncate text-[13px]">{project.partner}</span>
             <span className="text-base font-semibold leading-tight">{project.title}</span>

@@ -143,8 +143,12 @@ export interface TeamPhoto {
 }
 
 export interface TeamProjectBrief {
-  /** The project's photo, when the brief names one; else the picture is a concept's figure. */
-  photo?: TeamPhoto
+  /**
+   * The project's photos, in order: the first leads its card (the cohort page,
+   * Apply), the second heads its overview (the first again when there is one).
+   * None, and the picture is a concept's figure.
+   */
+  photos: TeamPhoto[]
   context: string
   problem: string
   researchQuestions: string[]
@@ -354,6 +358,16 @@ export function parsePhoto(v: unknown): TeamPhoto | undefined {
   return { url, alt: str(r.alt), credit, source: source.startsWith('https://') ? source : undefined }
 }
 
+/** A brief's photos: `photos`, an array, after a single `photo`; each one parsed, the rest dropped. */
+export function parsePhotos(b: Record<string, unknown>): TeamPhoto[] {
+  return [b.photo, ...arr(b.photos)].map(parsePhoto).filter((x): x is TeamPhoto => !!x)
+}
+
+/** The photo that heads a project's overview: its second, else its first. */
+export function overviewPhoto(photos: TeamPhoto[]): TeamPhoto | undefined {
+  return photos[1] ?? photos[0]
+}
+
 export function parseBrief(v: unknown): TeamProjectBrief | null {
   const b = obj(v)
   const objectives = arr(b.objectives).map(o => {
@@ -367,7 +381,7 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
   }).filter(o => o.id && o.title)
   if (objectives.length === 0) return null
   return {
-    photo: parsePhoto(b.photo),
+    photos: parsePhotos(b),
     context: str(b.context),
     problem: str(b.problem),
     researchQuestions: strs(b.researchQuestions),

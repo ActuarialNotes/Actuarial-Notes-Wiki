@@ -107,15 +107,18 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   its tasks' concepts with a figure (`projectFigure`). It heads the overview beside
   the research question (a tap opens the concept) and leads the project's card on
   the cohort page.
-- **The project's photo**, when the brief names one, is a real photograph of the
-  project's place: `brief.photo` — `{ url, alt, credit, source }`, an https image
-  with its credit and the page its licence was read from (`parsePhoto`; without a
-  credit it is dropped). It is kept in the brief, in the database, like the rest
-  of a partner's project, and loaded by `quiz/scripts/team-seed.mjs`. It wins over
-  the figure on the cohort page, where the reader's own project leads the page with
-  the photo across its top and the credit on it, and on Apply's card, which is
-  titled with the cohort's name ("CARE Winter 2027", `cohortName`). An image that
-  fails to load falls back to the figure.
+- **The project's photos**, when the brief names any, are real photographs of the
+  project's place: `brief.photos` (and a single `brief.photo`, read first), each
+  `{ url, alt, credit, source }` — an https image, its credit and the page its
+  licence was read from (`parsePhotos`; one without a credit is dropped). They are
+  kept in the brief, in the database, like the rest of a partner's project, and
+  loaded by `quiz/scripts/team-seed.mjs`. The **first** leads the project's card:
+  on the cohort page, where the reader's own project heads the page with the photo
+  across its top and the credit on it, and on Apply's card, which is titled with
+  the cohort's name ("CARE Winter 2027", `cohortName`). The **second** heads the
+  project's overview (the first again when there is one, `overviewPhoto`), with
+  every photo's credit under it linked to its source page and marked cropped, as
+  a CC BY-SA licence asks. A photo that fails to load falls back to the figure.
 - **An open task** shows its concepts' figures as small cards above their chips.
 - **A public source** with a vault page shows the page's cover; any other source
   shows its tier's icon (agreement, City, public, to confirm).

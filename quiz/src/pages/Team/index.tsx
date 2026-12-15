@@ -151,7 +151,7 @@ function CohortPage({ data, userId, cohortId }: { data: TeamData; userId: string
         tag={mineToo ? 'Your project' : canEditProject(data.memberships, userId, p) ? undefined : 'Read only'}
         line={mineToo ? nextLine(projectMilestones(cohort, p), now) : wide ? updateLine(data.state, p.id, now) : undefined}
         progress={{ progress, label: progressLabel(progress) }}
-        photo={p.brief.photo}
+        photo={p.brief.photos[0]}
         concepts={[...new Set(p.brief.objectives.flatMap(o => o.tasks.flatMap(t => t.concepts)))]}
         testId="team-project-card"
       />

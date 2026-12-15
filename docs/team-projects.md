@@ -188,13 +188,16 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   `{ url, alt, credit, source }` — an https image, its credit and the page its
   licence was read from (`parsePhotos`; one without a credit is dropped). They are
   kept in the brief, in the database, like the rest of a partner's project, and
-  loaded by `quiz/scripts/team-seed.mjs`. The **first** leads the project's card:
-  on the cohort page, where the reader's own project heads the page with the photo
-  across its top and the credit on it, and on Apply's card, which is titled with
-  the cohort's name ("CARE Winter 2027", `cohortName`). The **second** heads the
-  Brief, its credit on it (the first again when there is one, `overviewPhoto`);
-  every photo's credit is listed in *Ask*, linked to its source page
-  and marked cropped, as a CC BY-SA licence asks. A photo that fails to load falls back to the figure.
+  loaded by `quiz/scripts/team-seed.mjs`. A project is pictured by the same photos
+  everywhere, in one frame (`ProjectPhotoReel`): the first is up when the frame is
+  drawn, each drifts slowly while it is up, and the next fades in over it every
+  seven seconds with its own credit (a reader who asked for less motion sees the
+  first, still). The frame runs across the top of the project's card on the cohort
+  page (taller and outlined in ink for the reader's own project) and heads the
+  Brief. Apply's card, titled with the cohort's name ("CARE Winter 2027",
+  `cohortName`), shows the first photo small. Every photo's credit is listed in
+  *Ask*, linked to its source page and marked cropped, as a CC BY-SA licence asks.
+  When no photo can be loaded the frame falls back to the figure.
 - **An open task** shows its concepts' figures as small cards above their chips.
 - **A public source** with a vault page shows the page's cover; any other source
   shows its tier's icon (agreement, City, public, to confirm).

@@ -3,7 +3,7 @@
 // vault picture — a concept's figure or a resource page's cover — that hides
 // itself if it fails to load rather than leaving a broken image.
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTheme } from '@/hooks/useTheme'
 import { themedFigureSrc } from '@/lib/figureTheme'
 import type { TeamIcon } from '@/lib/teamMedia'
@@ -85,6 +85,60 @@ export function ProjectPhoto({ photo, className, credit = true, onFail }: { phot
       {credit && (
         <span className="absolute bottom-1.5 right-1.5 max-w-[85%] truncate rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
           {photo.credit}
+        </span>
+      )}
+    </span>
+  )
+}
+
+/** How long one photo of a reel stays up before the next fades in. */
+const REEL_HOLD_MS = 7000
+
+/**
+ * A project's photographs in one frame, the same wherever the project is
+ * pictured: the first is up when the frame is drawn, each drifts slowly while
+ * it is up, and the next fades in over it in turn, its own credit with it. A
+ * reader who asked for less motion sees the first, still. A photo that can't be
+ * loaded is left out, and `onFail` is called once none is left.
+ */
+export function ProjectPhotoReel({ photos, className, onFail }: { photos: TeamPhoto[]; className?: string; onFail?: () => void }) {
+  const [failed, setFailed] = useState<readonly string[]>([])
+  const [turn, setTurn] = useState(0)
+  const shown = useMemo(() => photos.filter(p => !failed.includes(p.url)), [photos, failed])
+  const count = shown.length
+  useEffect(() => {
+    if (count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = window.setInterval(() => { if (!document.hidden) setTurn(t => t + 1) }, REEL_HOLD_MS)
+    return () => window.clearInterval(id)
+  }, [count])
+  useEffect(() => { if (photos.length > 0 && count === 0) onFail?.() }, [photos.length, count, onFail])
+  if (count === 0) return null
+  const at = turn % count
+  return (
+    <span className={cn('relative block overflow-hidden', className)} data-testid="team-photo-reel">
+      {shown.map((photo, i) => (
+        <img
+          key={photo.url}
+          src={photo.url}
+          alt={i === at ? photo.alt : ''}
+          aria-hidden={i === at ? undefined : true}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          draggable={false}
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(f => [...f, photo.url])}
+          className={cn('team-photo-drift absolute inset-0 h-full w-full object-cover transition-opacity duration-1000', i === at ? 'opacity-100' : 'opacity-0', i % 2 === 1 && 'team-photo-drift-back')}
+          data-testid={i === at ? 'team-photo' : undefined}
+        />
+      ))}
+      <span key={shown[at].url} className="team-photo-credit absolute bottom-1.5 right-1.5 max-w-[85%] truncate rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
+        {shown[at].credit}
+      </span>
+      {count > 1 && (
+        <span className="absolute bottom-2.5 left-3 flex gap-1" aria-hidden>
+          {shown.map((photo, i) => (
+            <span key={photo.url} className={cn('h-1.5 rounded-full bg-white transition-all duration-500', i === at ? 'w-4 opacity-100' : 'w-1.5 opacity-60')} />
+          ))}
         </span>
       )}
     </span>

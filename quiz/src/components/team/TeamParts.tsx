@@ -17,7 +17,7 @@ import {
 import { cn } from '@/lib/utils'
 import type { TeamPhoto } from '@/lib/teamProjects'
 import { projectFigure } from '@/lib/teamMedia'
-import { ProjectPhoto, VaultPicture } from './TeamMedia'
+import { ProjectPhotoReel, VaultPicture } from './TeamMedia'
 import { figureUrl, useTeamFigures } from './teamPictures'
 
 /** A section's label: small capitals over what it names. */
@@ -139,15 +139,16 @@ export function useProjectPicture(title: string, concepts: string[]): { concept:
 }
 
 /**
- * A project as a card on the cohort page. The viewer's own is the page's lead:
- * its picture across the top, outlined in ink. Another team's is a row with
- * its picture small at its head.
+ * A project as a card on the cohort page. A project with photos has them
+ * across the card's top (`ProjectPhotoReel`); the viewer's own is the page's
+ * lead, taller and outlined in ink. A project with none is a row with its
+ * figure small at its head.
  */
 export function ProjectCardLink({
-  to, title, partner, line, progress, own, tag, testId, concepts = [], photo,
+  to, title, partner, line, progress, own, tag, testId, concepts = [], photos = [],
 }: {
-  /** The brief's photograph, which wins over a concept's figure. */
-  photo?: TeamPhoto
+  /** The brief's photographs, which win over a concept's figure. */
+  photos?: TeamPhoto[]
   to: string
   title: string
   partner: string
@@ -161,16 +162,16 @@ export function ProjectCardLink({
 }) {
   const picture = useProjectPicture(title, concepts)
   const [photoFailed, setPhotoFailed] = useState(false)
-  const shownPhoto = photo && !photoFailed ? photo : undefined
-  if (own) {
+  const hasPhotos = photos.length > 0 && !photoFailed
+  if (own || hasPhotos) {
     return (
       <Link
         to={to}
         data-testid={testId}
-        className={cn('flex flex-col overflow-hidden rounded-[22px] border-2 border-foreground bg-ground text-left', FOCUS)}
+        className={cn('flex flex-col overflow-hidden rounded-[22px] bg-ground text-left', own ? 'border-2 border-foreground' : 'border border-border transition-colors hover:border-foreground', FOCUS)}
       >
-        {shownPhoto ? (
-          <ProjectPhoto photo={shownPhoto} onFail={() => setPhotoFailed(true)} className="h-48 border-b border-border sm:h-56" />
+        {hasPhotos ? (
+          <ProjectPhotoReel photos={photos} onFail={() => setPhotoFailed(true)} className={cn('border-b border-border', own ? 'h-48 sm:h-56' : 'h-40 sm:h-48')} />
         ) : picture && (
           <span className="relative grid h-44 place-items-center border-b border-border bg-ground px-6 py-4">
             <VaultPicture src={picture.src} alt="" className="h-full w-full" />
@@ -179,7 +180,7 @@ export function ProjectCardLink({
         <span className="flex items-center gap-3 p-5">
           <span className="flex min-w-0 flex-1 flex-col gap-2">
             <span className="flex items-center gap-2 text-[13px]">
-              {tag && <span className="shrink-0 rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">{tag}</span>}
+              {tag && <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs', own ? 'bg-foreground font-semibold text-background' : 'border border-border')}>{tag}</span>}
               <span className="min-w-0 truncate">{partner}</span>
             </span>
             <span className="text-xl font-bold leading-tight">{title}</span>
@@ -197,9 +198,7 @@ export function ProjectCardLink({
       data-testid={testId}
       className={cn('flex items-center gap-3.5 rounded-[22px] border border-border bg-ground p-4 text-left transition-colors hover:border-foreground', FOCUS)}
     >
-      {shownPhoto ? (
-        <ProjectPhoto photo={shownPhoto} credit={false} onFail={() => setPhotoFailed(true)} className="h-14 w-14 shrink-0 rounded-[14px] border border-border" />
-      ) : picture && (
+      {picture && (
         <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[14px] border border-border bg-ground p-1.5">
           <VaultPicture src={picture.src} alt="" className="h-full w-full" />
         </span>

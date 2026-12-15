@@ -165,7 +165,7 @@ export interface TeamPhoto {
 export interface TeamProjectBrief {
   /**
    * The project's photos, in order: the first leads its card (the cohort page,
-   * Apply), the second heads its overview (the first again when there is one).
+   * Apply) and every one is shown in turn on the cohort page's card and the Brief.
    * None, and the picture is a concept's figure.
    */
   photos: TeamPhoto[]
@@ -384,10 +384,6 @@ export function parsePhotos(b: Record<string, unknown>): TeamPhoto[] {
   return [b.photo, ...arr(b.photos)].map(parsePhoto).filter((x): x is TeamPhoto => !!x)
 }
 
-/** The photo that heads a project's overview: its second, else its first. */
-export function overviewPhoto(photos: TeamPhoto[]): TeamPhoto | undefined {
-  return photos[1] ?? photos[0]
-}
 
 export function parseBrief(v: unknown): TeamProjectBrief | null {
   const b = obj(v)

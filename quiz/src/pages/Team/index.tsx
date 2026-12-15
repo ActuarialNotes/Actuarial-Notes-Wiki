@@ -23,7 +23,7 @@ import {
   JOIN_KIND, VOLUNTEER_ROLE, VOLUNTEER_ROLES, cleanContact, contactError, hasContact, joinKindOf, joinRoleFromParam, joinRoleLabel, joinRoleParam,
   type ContactDetails, type JoinKind, type JoinRole,
   TEAM_JOIN, canEditProject, cohortName, cohortRoute, milestoneDate, termHeadline, homeCohort, isCohortAdmin, isCohortWide, isOwnProject,
-  isProjectMentor, membershipsIn, nextLine, projectTeam, updateLine, nextMilestone, orderProjects, ownProjectId, progressLabel,
+  isProjectMentor, membershipsIn, nextLine, projectTeam, updateLine, orderProjects, ownProjectId, progressLabel,
   projectMilestones, projectProgress, resolveTeamView, teamProjectRoute, teamSection,
   termTimeline, type TeamProject, type TeamSection, type TeamView,
 } from '@/lib/teamProjects'
@@ -270,7 +270,6 @@ function CohortPage({ data, userId, cohortId }: { data: TeamData; userId: string
   const projects = orderProjects(data.projects.filter(p => p.cohortId === cohortId), own)
   const milestones = projectMilestones(cohort)
   const timeline = termTimeline(cohort, milestones, now)
-  const upcoming = milestones.filter(m => nextMilestone([m], now)).slice(0, 3)
   const mine = membershipsIn(data.memberships, userId, cohortId)
   const waiting = !own && mine.every(m => m.role === 'student' || m.role === 'team-mentor')
   // A mentor reads the cohort by its updates: each card says whether this week's is in.
@@ -306,7 +305,6 @@ function CohortPage({ data, userId, cohortId }: { data: TeamData; userId: string
         {waiting && <Notice title="Your lead mentor hasn't put you on a project yet. The projects below are read only until then." />}
         <TermLine
           timeline={timeline}
-          upcoming={upcoming}
           headline={termHeadline(timeline, cohort, now)}
           starts={milestoneDate({ date: cohort.startsOn })}
           ends={milestoneDate({ date: timeline.points.reduce((end, p) => (p.milestone.date > end ? p.milestone.date : end), cohort.endsOn) })}

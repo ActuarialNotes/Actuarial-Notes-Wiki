@@ -857,10 +857,12 @@ CIA_TRACKS: dict[str, dict[str, str]] = {
     # `date` is the version's: the PC syllabus was reposted on 30 Oct 2025; the
     # other four are the PDFs created in January 2024 (printed © 2024), which
     # their publication pages still date to their first posting, 3 Feb 2023.
+    # The ILA file was reposted on 6 Nov 2026 under a new id (same bytes, same
+    # sha256); its old link, p=36227&fid=17011, now answers 500.
     "PC": {"name": "Property and casualty track", "page": f"{CIA}/publications/223037e/",
            "url": f"{CIA_DL}?p=36231&fid=17019", "date": "2025-10-30"},
     "ILA": {"name": "Individual life and annuities track", "page": f"{CIA}/publications/223035e/",
-            "url": f"{CIA_DL}?p=36227&fid=17011", "date": "2024-01-29"},
+            "url": f"{CIA_DL}?p=848063&fid=848064", "date": "2024-01-29"},
     "GB": {"name": "Group benefits track", "page": f"{CIA}/publications/223036e/",
            "url": f"{CIA_DL}?p=36229&fid=17015", "date": "2024-01-30"},
     "RET": {"name": "Retirement benefits track", "page": f"{CIA}/publications/223038e/",

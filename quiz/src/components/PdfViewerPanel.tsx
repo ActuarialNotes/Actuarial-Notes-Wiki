@@ -44,9 +44,13 @@ const FOOT_BUTTON =
 /**
  * What the panel shows when it can't show the document. Every failure here —
  * the endpoint isn't deployed, the publisher moved the file, a page won't
- * render — leaves the reader the same two actions, so they share one card.
+ * render — leaves the reader the same actions, so they share one card. A
+ * download goes through the same proxy as the viewer, so it is offered only
+ * when the document itself was fetched (a page that won't draw); when the
+ * fetch failed, the download would fail the same way, and the source is the
+ * one way left.
  */
-function ReadingFailure({ message, url, sourceHost }: { message: string; url: string; sourceHost: string }) {
+function ReadingFailure({ message, url, sourceHost, canDownload }: { message: string; url: string; sourceHost: string; canDownload: boolean }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
       <p className="text-[15px] text-foreground">{message}</p>
@@ -60,14 +64,14 @@ function ReadingFailure({ message, url, sourceHost }: { message: string; url: st
           Open at {sourceHost || 'the source'}
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
         </a>
-        <a
+        {canDownload && <a
           href={pdfDownloadUrl(url)}
           download
           className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5 transition-colors"
         >
           <Download className="h-4 w-4 shrink-0" aria-hidden />
           Download
-        </a>
+        </a>}
       </div>
     </div>
   )
@@ -644,15 +648,17 @@ export function PdfDocumentView({
           <h2 className="truncate font-semibold text-lg sm:text-xl min-w-0">{title}</h2>
           {subtitle && <p className="truncate text-[13px] text-foreground">{subtitle}</p>}
         </div>
-        <a
-          href={pdfDownloadUrl(url)}
-          download
-          className={HEADER_ICON}
-          title="Download PDF"
-          aria-label="Download PDF"
-        >
-          <Download className="h-5 w-5" />
-        </a>
+        {status !== 'error' && (
+          <a
+            href={pdfDownloadUrl(url)}
+            download
+            className={HEADER_ICON}
+            title="Download PDF"
+            aria-label="Download PDF"
+          >
+            <Download className="h-5 w-5" />
+          </a>
+        )}
         {controls}
       </div>
 
@@ -671,9 +677,10 @@ export function PdfDocumentView({
       >
         {status === 'error' ? (
           <ReadingFailure
-            message={`This document couldn't be loaded here${error ? `: ${error.replace(/\.$/, '')}` : ''}. Open it at the source, or download it.`}
+            message={`This document couldn't be loaded here${error ? `: ${error.replace(/\.$/, '')}` : ''}. Open it at the source.`}
             url={url}
             sourceHost={sourceHost}
+            canDownload={false}
           />
         ) : (
           <div className="flex min-h-full w-full p-4">
@@ -721,6 +728,7 @@ export function PdfDocumentView({
               message="This page couldn't be drawn. Open the document at the source, or download it."
               url={url}
               sourceHost={sourceHost}
+              canDownload
             />
           </div>
         )}

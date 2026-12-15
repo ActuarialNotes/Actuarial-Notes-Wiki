@@ -772,17 +772,19 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
   // Each URL is the download link on the document's cia-ica.ca publication page
   // (read 2026-10-19), and is what scripts/syllabus_extract.py read the pages
   // from; the CIA serves it through a script, not a `.pdf` path, which is why
-  // `PDF_DOWNLOAD_ENDPOINTS` in lib/examPdf.ts names it.
+  // `PDF_DOWNLOAD_ENDPOINTS` in lib/examPdf.ts names it. The ILA track's PDF
+  // was reposted on 6 Nov 2026 under a new id (read 2026-12-15: the same file,
+  // sha256 ff0543bc…); the old link, p=36227&fid=17011, answers 500.
   'f1pc-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
   'f2pc-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
   'f3pc-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
   'pc-m1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
   'pc-m2': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
-  'f1ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
-  'f2ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
-  'f3ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
-  'ila-m1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
-  'ila-m2': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
+  'f1ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
+  'f2ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
+  'f3ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
+  'ila-m1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
+  'ila-m2': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
   'f1gb-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015', label: 'Syllabus' },
   'f2gb-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015', label: 'Syllabus' },
   'f3gb-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015', label: 'Syllabus' },

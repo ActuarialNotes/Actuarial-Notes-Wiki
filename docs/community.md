@@ -341,7 +341,8 @@ the map is a **tile** (`mini`: no names, no controls) in the corner of the *Near
 a city shrinks a grown map back to it; on Calendar, in the corner of the day's or month's heading, the
 first event in person pinned and the others as dots. Tapping the tile **grows the map in place**
 above the same list, so planning never leaves the screen; its shrink button (top right) puts the
-tile back. A View in map grows it too, on the place; on Calendar it stays on Calendar, and picking
+tile back, and the **full screen** button beside it lays the same map over the whole screen (Esc or
+the button again puts it back; `data-full`). A View in map grows it too, on the place; on Calendar it stays on Calendar, and picking
 another day moves the pin to that day's events.
 
 - **No city chosen:** a globe turning slowly (`GLOBE_SPEED`, tilted north by `GLOBE_TILT`), every

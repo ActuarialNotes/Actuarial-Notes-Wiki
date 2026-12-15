@@ -104,6 +104,15 @@ test.describe('community', () => {
     await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of Toronto, ON, with \d+ cit/)
     const near = page.getByRole('region', { name: 'Near Toronto, ON' })
     await expect(near.getByTestId('community-map')).toBeVisible()
+    // Full screen covers the window; Esc puts it back in place.
+    await map.getByTestId('community-map-full').click()
+    await expect(map).toHaveAttribute('data-full', 'true')
+    const box = await map.boundingBox()
+    const viewport = page.viewportSize()!
+    expect(box).toMatchObject({ x: 0, y: 0, width: viewport.width, height: viewport.height })
+    await expect(map.getByTestId('community-map-collapse')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(map).not.toHaveAttribute('data-full', 'true')
     await map.getByTestId('community-map-collapse').click()
     await expect(page.getByTestId('community-map-open')).toBeVisible()
     await expect(near.getByTestId('community-group').filter({ hasText: 'Ontario Conference of Casualty Actuaries' })).toBeVisible()

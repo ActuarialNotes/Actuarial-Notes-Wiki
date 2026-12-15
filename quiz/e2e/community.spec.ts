@@ -81,7 +81,10 @@ test.describe('community', () => {
     await expect(page.getByRole('heading', { name: 'Community', level: 1 })).toBeVisible()
     await expect(page.getByRole('tab', { name: 'Events' })).toHaveAttribute('aria-selected', 'true')
     await expect(page.getByTestId('community-ask-city')).toBeVisible()
-    // With no city, the map is the turning globe.
+    // With no city, the map is a small turning globe, grown in place by a tap.
+    await expect(page.getByTestId('community-map')).toHaveCount(0)
+    await expect(page.getByTestId('community-map-mini')).toHaveAttribute('data-view', 'globe')
+    await page.getByTestId('community-map-open').click()
     await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'globe')
   })
 
@@ -101,6 +104,15 @@ test.describe('community', () => {
     await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of Toronto, ON, with \d+ cit/)
     const near = page.getByRole('region', { name: 'Near Toronto, ON' })
     await expect(near.getByTestId('community-map')).toBeVisible()
+    // Full screen covers the window; Esc puts it back in place.
+    await map.getByTestId('community-map-full').click()
+    await expect(map).toHaveAttribute('data-full', 'true')
+    const box = await map.boundingBox()
+    const viewport = page.viewportSize()!
+    expect(box).toMatchObject({ x: 0, y: 0, width: viewport.width, height: viewport.height })
+    await expect(map.getByTestId('community-map-collapse')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(map).not.toHaveAttribute('data-full', 'true')
     await map.getByTestId('community-map-collapse').click()
     await expect(page.getByTestId('community-map-open')).toBeVisible()
     await expect(near.getByTestId('community-group').filter({ hasText: 'Ontario Conference of Casualty Actuaries' })).toBeVisible()
@@ -143,6 +155,7 @@ test.describe('community', () => {
     await stubFeed(page)
     await page.goto('/community?tab=events')
     // On the whole globe there is nothing further out.
+    await page.getByTestId('community-map-open').click()
     await expect(page.getByTestId('community-map-zoom-out')).toBeDisabled()
     await page.getByTestId('community-city-button').click()
     await page.getByTestId('community-city-search').fill('Toronto')

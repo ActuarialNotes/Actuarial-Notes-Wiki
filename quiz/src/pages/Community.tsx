@@ -12,15 +12,14 @@
 // button goes out to where the thing lives. What each tab lists is
 // lib/community/screen.ts.
 //
-// What the reader follows leads Events and Groups under **Following**: the
-// events they replied Going or Interested to and the meetings of the groups
-// followed, with one row to
-// put them all on a calendar (lib/community/calendar.ts).
+// Events and Groups open on what is near the reader's city, then what they
+// follow under **Following**: the events they replied Going or Interested to
+// and the meetings of the groups followed, with one row to put them all on a
+// calendar (lib/community/calendar.ts).
 //
-// The map leads Events and Groups only while no city is chosen, when the globe
-// is how a city is picked. With a city the lists are the screen, and the map is
-// a small tile in the corner of the list's heading (Near on Events and Groups,
-// the day or month on Calendar). Tapping it, or a popup's View in map, grows it
+// The map is never open on arrival. With no city it is a small globe in the
+// corner of the Where are you? card; with one, a small tile in the corner of
+// the list's heading (Near on Events and Groups, the day or month on Calendar). Tapping it, or a popup's View in map, grows it
 // in place above the same list, so planning never leaves the screen: a View in
 // map flies it to the place and pins it, a day picked on the calendar pins that
 // day's events, and its shrink button puts the tile back.
@@ -166,9 +165,12 @@ export default function Community() {
   const calRsvp = resolveRsvpFilter(params.get('rsvp'))
   const sortLabel = POST_SORTS.find(o => o.value === sort)!.label
   const { home, radiusKm } = store
-  // A new city or reach goes back to the city's view.
+  // A new city or reach goes back to the city's view, and the lists lead again under the map's tile.
   const homeKey = home ? `${home.lat},${home.lng},${radiusKm}` : ''
-  useEffect(() => setFocusPlace(null), [homeKey])
+  useEffect(() => {
+    setFocusPlace(null)
+    setMapOpen(false)
+  }, [homeKey])
 
   const events = useMemo(() => eventLists(COMMUNITY_EVENTS, today, home, radiusKm), [today, home, radiusKm])
   const groups = useMemo(
@@ -287,7 +289,6 @@ export default function Community() {
           setMapOpen(true)
         }
       : undefined
-  const askCity = !home && <AskCity onChoose={() => setOpen({ kind: 'city' })} />
   // The map: a turning globe with no city, the city and what is in reach with one.
   const what = tab === 'events' ? 'events' : 'groups'
   const marks = tab === 'events'
@@ -310,12 +311,15 @@ export default function Community() {
       }}
     />
   )
-  // No city: the globe leads the tab, since choosing a city is the first thing to do.
-  const map = !home && (tab === 'events' || tab === 'groups') && fullMap({ collapse: false })
   const tile = (label: string, m: readonly MapMark[], f: MapFocus | null) => (
     <MapTile label={label} onOpen={() => setMapOpen(true)}>
       <CommunityMap cities={MAP_CITIES} home={home} radiusKm={radiusKm} marks={m} what={what} focus={f} onPickCity={store.setHome} mini />
     </MapTile>
+  )
+  // No city: the question leads, the globe a tile in its corner, grown above it by a tap.
+  const map = !home && mapOpen && (tab === 'events' || tab === 'groups') && fullMap()
+  const askCity = !home && (
+    <AskCity onChoose={() => setOpen({ kind: 'city' })} aside={mapOpen ? null : tile('Show the globe', [], null)} />
   )
   // A city: the map is a tile in the corner of the Near heading, or grown above its list.
   const nearMap = home && (mapOpen ? { open: fullMap() } : { aside: tile(`Show ${what} near ${home.label} on the map`, marks, null) })
@@ -370,18 +374,18 @@ export default function Community() {
           {map}
           {tab === 'events' && (
             <>
+              {askCity}
+              {home && (
+                <Group title={nearHeading} count={events.near.length} {...(nearMap || {})} what={events.near.length === 1 ? 'event' : 'events'}>
+                  {events.near.length ? <ListPanel>{events.near.map(eventRow)}</ListPanel> : <Empty>Nothing in person within this distance. Change it from the city button.</Empty>}
+                </Group>
+              )}
               {following.length > 0 && (
                 <Group title="Following" count={following.length}>
                   <ListPanel>
                     {following.map(f => eventRow({ item: f.event, km: null }))}
                     <AddAllRow count={following.length} onAdd={() => downloadIcs(following.map(f => f.event), 'Actuarial events I follow')} />
                   </ListPanel>
-                </Group>
-              )}
-              {askCity}
-              {home && (
-                <Group title={nearHeading} count={events.near.length} {...(nearMap || {})} what={events.near.length === 1 ? 'event' : 'events'}>
-                  {events.near.length ? <ListPanel>{events.near.map(eventRow)}</ListPanel> : <Empty>Nothing in person within this distance. Change it from the city button.</Empty>}
                 </Group>
               )}
               <Group title="Online" count={events.online.length}>
@@ -424,15 +428,15 @@ export default function Community() {
           {tab === 'groups' && (
             <>
               <ChipRow label="Kind of group" options={groupFilterOptions(COMMUNITY_PLACES)} value={groupFilter} onChoose={chooseGroupFilter} testId="community-group-filter" />
-              {followingGroups.length > 0 && groupFilter === 'all' && (
-                <Group title="Following" count={followingGroups.length}>
-                  <ListPanel>{followingGroups.map(item => groupRow({ item, km: null }))}</ListPanel>
-                </Group>
-              )}
               {askCity}
               {home && (groups.near.length > 0 || groupFilter === 'all') && (
                 <Group title={nearHeading} count={groups.near.length} {...(nearMap || {})} what={groups.near.length === 1 ? 'group' : 'groups'}>
                   {groups.near.length ? <ListPanel>{groups.near.map(groupRow)}</ListPanel> : <Empty>No group within this distance. Change it from the city button.</Empty>}
+                </Group>
+              )}
+              {followingGroups.length > 0 && groupFilter === 'all' && (
+                <Group title="Following" count={followingGroups.length}>
+                  <ListPanel>{followingGroups.map(item => groupRow({ item, km: null }))}</ListPanel>
                 </Group>
               )}
               {groups.online.length > 0 && (
@@ -674,11 +678,14 @@ function AddAllRow({ count, onAdd }: { count: number; onAdd: () => void }) {
 }
 
 /** Asked once, where a tab measures distance and no city has been chosen. */
-function AskCity({ onChoose }: { onChoose: () => void }) {
+function AskCity({ onChoose, aside }: { onChoose: () => void; aside: ReactNode }) {
   return (
     <section className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5')} data-testid="community-ask-city">
-      <h2 className="text-xl font-bold">Where are you?</h2>
-      <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city. Choose one here, or tap a city on the globe.</p>
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="text-xl font-bold">Where are you?</h2>
+        {aside}
+      </div>
+      <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city. Choose one here, or tap a city on the map.</p>
       <button type="button" onClick={onChoose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
         Choose a city
       </button>

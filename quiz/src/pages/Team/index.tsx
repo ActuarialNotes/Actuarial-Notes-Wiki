@@ -221,8 +221,13 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
 
   return (
     <div className="flex h-[100dvh] flex-col">
-      <ProjectTopBar backTo={cohortRoute(project.cohortId)} backLabel="Cohort" title={project.title} subtitle={project.partner} />
-      <TeamViewNav value={view} onChange={setView} canEdit={canEdit} />
+      {/* The bar and the views are one sticky block: on a phone whose page
+          scrolls at all (iOS's toolbar, the keyboard), the views stay under the bar
+          rather than sliding beneath it. */}
+      <div className="sticky top-0 z-20 shrink-0">
+        <ProjectTopBar backTo={cohortRoute(project.cohortId)} backLabel="Cohort" title={project.title} subtitle={project.partner} />
+        <TeamViewNav value={view} onChange={setView} canEdit={canEdit} />
+      </div>
       {!canEdit && (
         <Notice className="mx-3 mt-2 shrink-0" title="You're reading another team's project. Only its team changes it." />
       )}
